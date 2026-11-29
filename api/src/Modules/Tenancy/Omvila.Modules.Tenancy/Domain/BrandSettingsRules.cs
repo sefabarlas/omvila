@@ -11,7 +11,7 @@ internal static class BrandSettingsRules
     private const int MaxReminderOffsetMinutes = 4320;
 
     private static readonly int[] ApprovalTimeouts = [30, 60, 120, 240];
-    private static readonly int[] SlotIntervals = [5, 10, 15];
+    private static readonly int[] SlotIntervals = [5, 10, 15, 30, 60];
     private static readonly string[] DepositPolicies = ["None", "RiskyCustomersOnly", "Always"];
 
     public static Dictionary<string, string[]> Validate(BrandSettingsValues v)

@@ -7592,7 +7592,7 @@ components:
         noShowAfterMinutes: { type: integer, minimum: 5, maximum: 120 }
         minNoticeMinutes: { type: integer, minimum: 0, maximum: 10080 }
         maxAdvanceDays: { type: integer, minimum: 1, maximum: 365 }
-        slotIntervalMinutes: { type: integer, enum: [5, 10, 15] }
+        slotIntervalMinutes: { type: integer, enum: [5, 10, 15, 30, 60] }
         defaultBranchTransferMinutes: { type: integer, minimum: 0, maximum: 240 }
         depositPolicy: { type: string, enum: [None, RiskyCustomersOnly, Always] }
         riskyCustomerNoShowThreshold: { type: integer, minimum: 1, maximum: 10 }
@@ -7659,7 +7659,7 @@ components:
         phone: { type: [string, 'null'] }
         email: { type: [string, 'null'] }
         timeZone: { $ref: '#/components/schemas/TimeZoneId' }
-        slotIntervalMinutes: { type: [integer, 'null'], enum: [5, 10, 15, null] }
+        slotIntervalMinutes: { type: [integer, 'null'], enum: [5, 10, 15, 30, 60, null] }
         isActive: { type: boolean }
         version: { $ref: '#/components/schemas/Version' }
     BranchCreate:
@@ -7691,7 +7691,7 @@ components:
         longitude: { type: [number, 'null'] }
         phone: { type: [string, 'null'] }
         email: { type: [string, 'null'] }
-        slotIntervalMinutes: { type: [integer, 'null'], enum: [5, 10, 15, null] }
+        slotIntervalMinutes: { type: [integer, 'null'], enum: [5, 10, 15, 30, 60, null] }
         isActive: { type: boolean }
     TimeInterval:
       type: object

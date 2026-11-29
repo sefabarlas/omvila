@@ -23,7 +23,7 @@ import { SpecialDaysCard } from './SpecialDaysCard';
 import { WeeklyHoursCard } from './WeeklyHoursCard';
 
 const formId = 'sube-saatleri';
-const slotOptions: readonly SlotInterval[] = [5, 10, 15];
+const slotOptions: readonly SlotInterval[] = [5, 10, 15, 30, 60];
 const transferMinutes = [0, 15, 30, 45, 60, 90, 120];
 
 /** "İstanbul (UTC+3)": şehir adı saat diliminden, fark o anki (yaz saati dahil) Intl değerinden. */

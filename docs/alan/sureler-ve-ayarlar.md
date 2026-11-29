@@ -19,7 +19,7 @@ Bu belge, sistemi yöneten her sayının tek kaynağıdır. Kodda süre veya eş
 | `NoShowAfterMinutes` | 15 | 5–120 | Brand | "'Gelmedi' sayılma süresi" | |
 | `MinNoticeMinutes` | 120 | 0–10080 | Brand, Service | "En az ön bildirim: 2 saat" | |
 | `MaxAdvanceDays` | 60 | 1–365 | Brand, Service | "En ileri tarih: 60 gün" | |
-| `SlotIntervalMinutes` | 15 | 5, 10, 15 | Brand, Branch | "Randevu saat aralığı" | |
+| `SlotIntervalMinutes` | 15 | 5, 10, 15, 30, 60 (T-135) | Brand, Branch | "Randevu saat aralığı" | |
 | `DefaultBranchTransferMinutes` | 30 | 0–240 | Brand (çift bazında `BranchTransferTime`) | "Şubeler arası geçiş süresi" | |
 | `CheckInEarliestMinutes` | 60 | sabit | Platform | "Geldi" butonu en erken başlangıçtan 60 dk önce | |
 | `UndoNoShowWindow` | aynı yerel gün | sabit | Platform | "Geldiyse geri al" | |

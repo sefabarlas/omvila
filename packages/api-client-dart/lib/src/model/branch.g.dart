@@ -282,5 +282,7 @@ const _$BranchSlotIntervalMinutesEnumEnumMap = {
   BranchSlotIntervalMinutesEnum.number5: 5,
   BranchSlotIntervalMinutesEnum.number10: 10,
   BranchSlotIntervalMinutesEnum.number15: 15,
+  BranchSlotIntervalMinutesEnum.number30: 30,
+  BranchSlotIntervalMinutesEnum.number60: 60,
   BranchSlotIntervalMinutesEnum.unknownDefaultOpenApi: 11184809,
 };

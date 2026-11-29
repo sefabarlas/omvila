@@ -4332,7 +4332,7 @@ export interface components {
             minNoticeMinutes: number;
             maxAdvanceDays: number;
             /** @enum {integer} */
-            slotIntervalMinutes: 5 | 10 | 15;
+            slotIntervalMinutes: 5 | 10 | 15 | 30 | 60;
             defaultBranchTransferMinutes: number;
             /** @enum {string} */
             depositPolicy: "None" | "RiskyCustomersOnly" | "Always";
@@ -4407,7 +4407,7 @@ export interface components {
             email?: string | null;
             timeZone: components["schemas"]["TimeZoneId"];
             /** @enum {integer|null} */
-            slotIntervalMinutes?: 5 | 10 | 15 | null;
+            slotIntervalMinutes?: 5 | 10 | 15 | 30 | 60 | null;
             isActive: boolean;
             version: components["schemas"]["Version"];
         };
@@ -4439,7 +4439,7 @@ export interface components {
             phone?: string | null;
             email?: string | null;
             /** @enum {integer|null} */
-            slotIntervalMinutes?: 5 | 10 | 15 | null;
+            slotIntervalMinutes?: 5 | 10 | 15 | 30 | 60 | null;
             isActive?: boolean;
         };
         TimeInterval: {
