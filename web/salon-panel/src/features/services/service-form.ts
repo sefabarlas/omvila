@@ -206,7 +206,9 @@ export function serviceFieldFor(path: string): ServerErrorField | undefined {
 
 /** Alana özgü sunucu hatası metni; yoksa genel karşılık kullanılır. */
 export function serviceFieldMessage(field: ServerErrorField, code: string): string | undefined {
-  return field === 'name' && code === 'already_exists' ? 'Bu adda bir hizmet zaten var.' : undefined;
+  return field === 'name' && code === 'already_exists'
+    ? 'Bu adda bir hizmet zaten var.'
+    : undefined;
 }
 
 export function formToWrite(v: ServiceFormValues, base?: Service): ServiceWrite {

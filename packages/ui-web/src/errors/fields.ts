@@ -26,7 +26,9 @@ export function fieldErrorMessage(code: string | undefined): string {
 
 /** 400 validation_failed ise alan hataları (alan yolu → kodlar); başka hata veya hata değilse boş. */
 export function validationErrors(problem: unknown): Record<string, string[]> {
-  return problem instanceof ApiProblem && problem.code === 'validation_failed' ? problem.errors : {};
+  return problem instanceof ApiProblem && problem.code === 'validation_failed'
+    ? problem.errors
+    : {};
 }
 
 export interface ServerFieldErrors<F extends string> {

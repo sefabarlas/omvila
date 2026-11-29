@@ -1,6 +1,11 @@
 import { ApiProblem } from '@omvila/api-client-ts';
 import { describe, expect, it } from 'vitest';
-import { fieldErrorMessage, fieldErrorMessages, serverFieldErrors, validationErrors } from './index';
+import {
+  fieldErrorMessage,
+  fieldErrorMessages,
+  serverFieldErrors,
+  validationErrors,
+} from './index';
 
 // Kural: docs/sozlesme/api-kurallari.md § Hata — 400 validation_failed + errors (alan yolu → kod listesi). Form, sunucunun
 // alan hatasını ilgili alanın altında gösterir; eşlenemeyen alan genel bildirime kalır.

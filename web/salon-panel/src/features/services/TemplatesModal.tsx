@@ -34,7 +34,9 @@ export function TemplatesModal({
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const clearServerError = (id: string) => {
     if (id in serverErrors) {
-      setServerErrors(Object.fromEntries(Object.entries(serverErrors).filter(([key]) => key !== id)));
+      setServerErrors(
+        Object.fromEntries(Object.entries(serverErrors).filter(([key]) => key !== id)),
+      );
     }
   };
   const categories = [...new Set(templates.map((t) => t.categoryName))];
