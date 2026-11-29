@@ -8467,7 +8467,7 @@ export interface components {
             requestedUtc: string;
             /**
              * @description Bağlantının gideceği maskeli adres
-             * @example el***@ornek.com
+             * @example de***@ornek.com
              */
             emailMasked: string;
             /**
@@ -14531,7 +14531,7 @@ export interface operations {
                      *       "exportId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9d01",
                      *       "status": "Queued",
                      *       "requestedUtc": "2026-11-22T10:00:00Z",
-                     *       "emailMasked": "el***@ornek.com"
+                     *       "emailMasked": "de***@ornek.com"
                      *     }
                      */
                     "application/json": components["schemas"]["DataExportRequestResult"];
@@ -14563,7 +14563,7 @@ export interface operations {
                      *       "exportId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9d01",
                      *       "status": "Sent",
                      *       "requestedUtc": "2026-11-22T10:00:00Z",
-                     *       "emailMasked": "el***@ornek.com",
+                     *       "emailMasked": "de***@ornek.com",
                      *       "linkExpiresUtc": "2026-11-29T10:02:00Z"
                      *     }
                      */
@@ -14599,7 +14599,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "status": "Active",
-                     *       "accountEmailMasked": "el***@gmail.com",
+                     *       "accountEmailMasked": "de***@gmail.com",
                      *       "connectedUtc": "2026-11-12T08:30:00Z",
                      *       "lastSyncedUtc": "2026-11-25T09:05:00Z"
                      *     }
