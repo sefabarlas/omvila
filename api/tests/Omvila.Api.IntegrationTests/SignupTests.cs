@@ -212,6 +212,27 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
         (await ScalarAsync<string>("SELECT full_name FROM tenancy.staff")).ShouldBe("Defne Kaya");
     }
 
+    // Koşulların aynı sürümünü daha önce onaylamış, üyeliği kalmamış kullanıcı yeniden kayıt olabilir; onay ikinci kez
+    // yazılmaz (terms_acceptances tekil kısıtı; test ortamında 500 veriyordu).
+    [Fact]
+    public async Task Signup_ByUserWhoAlreadyAcceptedTerms_Succeeds_WithoutDuplicateAcceptance()
+    {
+        await ExecuteAsync($"""
+            INSERT INTO identity.users (id, phone_e164, full_name, language_code, is_active, created_utc)
+              VALUES ('0193a8f0-0000-7000-8000-000000000001', '{Phone}', 'Defne Kaya', 'tr', true, now());
+            INSERT INTO identity.terms_acceptances (id, user_id, document_type, document_version, accepted_utc)
+              VALUES ('0193a8f0-0000-7000-8000-000000000011', '0193a8f0-0000-7000-8000-000000000001', 'TermsOfUse', '2026-11-01', now()),
+                     ('0193a8f0-0000-7000-8000-000000000012', '0193a8f0-0000-7000-8000-000000000001', 'PrivacyNotice', '2026-11-01', now());
+            """);
+        using var client = Client("web");
+
+        var result = await SignupAsync(client, Body(await SignupTokenAsync(client)));
+
+        result.Status.ShouldBe(201);
+        (await ScalarAsync<long>("SELECT count(*) FROM identity.terms_acceptances")).ShouldBe(2);
+        (await ScalarAsync<long>("SELECT count(*) FROM identity.user_memberships")).ShouldBe(1);
+    }
+
     [Fact]
     public async Task Signup_WithoutIdempotencyKey_Returns400()
     {
