@@ -506,7 +506,11 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
           }}
           onCancelled={() => {
             setCancelling(false);
-            onClose();
+            // Alınmış kapora iptalden sonra iade edilir: iptal randevuya takvimden yeniden ulaşılamadığından yan panel
+            // açık kalır ve "Salon iade etti" satırını gösterir (TC-48). Kaporasız iptalde panel eskisi gibi kapanır.
+            if (detail.deposit?.status !== 'Received') {
+              onClose();
+            }
           }}
           onConflict={() => {
             setCancelling(false);

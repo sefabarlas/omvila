@@ -14,9 +14,10 @@ export type NotificationRoute =
   | { to: '/takvim'; search?: { randevu: string } };
 
 /**
- * Bildirime dokununca açılacak sayfa (NotificationTarget). Randevu ve takvim hedefleri takvimi açar. "Havale
- * bildirildi" (Deposit, staff.deposit_reported) takvimde o randevunun yan panelini kapora bölümüyle açar
- * (`?randevu=`; T-84). Henüz yapılmamış sayfalar (değerlendirmeler, kapıda sıra) ana sayfayı açar (T-69). İzni
+ * Bildirime dokununca açılacak sayfa (NotificationTarget). Takvim hedefi takvimi açar. Kimlikli randevu bildirimi
+ * (onay bekleyen talep, müşteri iptali) ve "Havale bildirildi" (Deposit, staff.deposit_reported) takvimde o
+ * randevunun yan panelini açar (`?randevu=`; T-84). İptal randevu takvimde çizilmediğinden müşterinin iptal ettiği
+ * kaporalı randevunun iadesi buradan işaretlenir (TC-48). Henüz yapılmamış sayfalar (değerlendirmeler, kapıda sıra) ana sayfayı açar (T-69). İzni
  * olmayan sayfaya yönlenilmez.
  */
 export function notificationRoute(
@@ -24,9 +25,9 @@ export function notificationRoute(
   can: (permission: string) => boolean,
 ): NotificationRoute {
   switch (target.type) {
-    case 'Appointment':
     case 'Calendar':
       return { to: can('calendar.view') ? '/takvim' : '/' };
+    case 'Appointment':
     case 'Deposit':
       if (!can('calendar.view')) {
         return { to: '/' };
