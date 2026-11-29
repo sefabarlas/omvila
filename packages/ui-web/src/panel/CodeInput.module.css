@@ -12,6 +12,8 @@
 }
 
 .label {
+  /* legend, fieldset'in flex düzenine girmez; .group'taki gap ona uygulanmaz (tasarım: 8px). */
+  margin-bottom: var(--bosluk-2);
   padding: 0;
   color: var(--metin);
   font-size: var(--yazi-etiket-boyut);
