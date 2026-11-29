@@ -4,6 +4,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase Cloud Messaging (T-134 (6)): google-services.json depoya girmez; CI `mobil-yayin` gizli değerden yazar.
+// Dosya yoksa (yerel, fork PR'ı, `ci.yml` hata ayıklama derlemesi) eklenti uygulanmaz; uygulama Firebase'siz açılır
+// ve push jetonu vermez (hatırlatmalar SMS ile).
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 // Yayın imzası (K4): upload key depo dışında (parola yöneticisi ve CI gizli değerleri). Ortam değişkenleri:
 // OMVILA_UPLOAD_STORE_FILE (.jks yolu), OMVILA_UPLOAD_STORE_PASSWORD (PKCS12; anahtar parolası aynı).
 // Yoksa yayın derlemesi hata ayıklama anahtarıyla imzalanır (yerelde `flutter run --release`); mağazaya yüklenemez.

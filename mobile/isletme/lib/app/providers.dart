@@ -24,7 +24,7 @@ final keyValueStoreProvider = Provider<KeyValueStore>(
   (ref) => const SecureKeyValueStore(),
 );
 
-/// Push katmanı (K4: Firebase açılana kadar sahte).
+/// Push katmanı; `main` FCM ile ezer (Firebase yoksa ve testte sahte).
 final pushServiceProvider = Provider<PushService>((ref) => FakePushService());
 
 /// tel: ve sms: bağlantıları (testte sahte).

@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/app/router.dart';
+import 'package:omvila_isletme/features/push/data/device_registration.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -24,6 +25,8 @@ class _IsletmeAppState extends ConsumerState<IsletmeApp> {
   @override
   void initState() {
     super.initState();
+    // Push jetonu oturum ve izin oldukça kayıtlı tutulur.
+    ref.listenManual(deviceRegistrationProvider, (_, _) {});
     // Bildirime dokununca ilgili ekran açılır.
     _pushTaps = ref.read(pushServiceProvider).openedTargets.listen((target) {
       final router = ref.read(routerProvider);

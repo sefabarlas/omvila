@@ -2,7 +2,8 @@ name: mobil-yayin
 
 # İmzalı Android yayın derlemesi (K4, mağaza hazırlığı). Upload key ve parolası GitHub gizli değerlerinden gelir,
 # depoya girmez; derleme sonunda imzanın SHA-256 parmak izi beklenen değerle karşılaştırılır (parmak izi gizli değil).
-# Gizli değerlere erişimi olmayan çalıştırmalar (çatal PR'lar) derlemeyi atlar.
+# Gizli değerlere erişimi olmayan çalıştırmalar (çatal PR'lar) derlemeyi atlar. Firebase yapılandırması
+# (google-services.json, T-134 (6)) da gizli değerden yazılır; yayın derlemesi onsuz push alamayacağı için durur.
 on:
   workflow_dispatch:
   push:
@@ -31,14 +32,17 @@ jobs:
         include:
           - app: musteri
             key: MUSTERI
+            appId: com.omvila.app
             sha256: 2D:C4:D6:54:B7:33:8E:D9:A1:00:ED:20:BE:32:0A:24:23:B0:01:2F:AA:62:66:13:33:9F:1E:2E:A1:20:D5:AB
           - app: isletme
             key: ISLETME
+            appId: com.omvila.isletme
             sha256: 6A:08:E1:D7:6A:F1:8D:4C:80:D2:97:F5:15:07:E8:0A:67:2B:48:27:99:7A:FC:55:B0:59:9B:80:86:88:22:E6
     name: android (${{ matrix.app }})
     env:
       KEYSTORE_B64: ${{ secrets[format('ANDROID_UPLOAD_KEYSTORE_{0}_B64', matrix.key)] }}
       OMVILA_UPLOAD_STORE_PASSWORD: ${{ secrets[format('ANDROID_UPLOAD_KEYSTORE_PASSWORD_{0}', matrix.key)] }}
+      GOOGLE_SERVICES_B64: ${{ secrets[format('GOOGLE_SERVICES_JSON_{0}_B64', matrix.key)] }}
     steps:
       - uses: actions/checkout@v7
       - name: Gizli değerler var mı
@@ -68,6 +72,18 @@ jobs:
         run: |
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           echo "OMVILA_UPLOAD_STORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      # FCM: app/build.gradle.kts google-services eklentisini yalnız bu dosya varsa uygular. Dosya depoya girmez
+      # (.gitignore); paket adı uygulamanınkiyle eşleşmezse derleme durur.
+      - name: Firebase yapılandırması
+        if: steps.guard.outputs.go == 'true'
+        env:
+          APP_ID: ${{ matrix.appId }}
+        run: |
+          [ -n "$GOOGLE_SERVICES_B64" ] || { echo "GOOGLE_SERVICES_JSON_${{ matrix.key }}_B64 gizli değeri yok."; exit 1; }
+          out=mobile/${{ matrix.app }}/android/app/google-services.json
+          echo "$GOOGLE_SERVICES_B64" | base64 -d > "$out"
+          jq -e --arg id "$APP_ID" '[.client[].client_info.android_client_info.package_name] | index($id) != null' "$out" > /dev/null \
+            || { echo "google-services.json içinde $APP_ID yok."; exit 1; }
       # Şimdilik test ortamı API'si; canlı adres barındırma seçilince (T-07).
       - name: App bundle
         if: steps.guard.outputs.go == 'true'
