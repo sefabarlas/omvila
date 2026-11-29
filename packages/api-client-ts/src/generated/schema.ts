@@ -357,7 +357,11 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put?: never;
+        /**
+         * Özel günü düzenle
+         * @description "Özel günü düzenle" penceresi (AyarlarSube). Tek transaction'da düzenlenen satırın günleri (`overrideId` ve çok günlük satırın diğer günleri `replaceIds`) kaldırılır, yeni tarih aralığı eklenir; yeni aralıktaki başka özel gün yenisiyle değiştirilir (T-29). Her kayıt yeni kimlikle yazıldığından If-Match yerine kimlik denetlenir: kaldırılmış veya değiştirilmiş bir kimlik 404 döner, hiçbir şey değişmez. Randevular otomatik iptal edilmez.
+         */
+        put: operations["manageUpdateBranchOverride"];
         post?: never;
         /** Özel günü kaldır */
         delete: operations["manageDeleteBranchOverride"];
@@ -4507,6 +4511,23 @@ export interface components {
             isClosed: boolean;
             intervals?: components["schemas"]["TimeInterval"][];
             note?: string | null;
+        };
+        /** @description WorkingHoursOverrideCreate alanları ve düzenlenen satırın diğer günleri. */
+        WorkingHoursOverrideUpdate: {
+            /** Format: date */
+            fromDate: string;
+            /**
+             * Format: date
+             * @description Çok günlük kapanış için (Ramazan Bayramı · 3 gün)
+             */
+            toDate?: string;
+            /** @enum {string} */
+            kind: "Holiday" | "Closure" | "ExtraOpening" | "ShortDay";
+            isClosed: boolean;
+            intervals?: components["schemas"]["TimeInterval"][];
+            note?: string | null;
+            /** @description Çok günlük satırda yoldaki kimlik dışındaki günlerin kimlikleri; hepsi kaldırılır */
+            replaceIds?: string[];
         };
         ServiceTemplate: {
             /** Format: uuid */
@@ -10367,6 +10388,36 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+        };
+    };
+    manageUpdateBranchOverride: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                branchId: components["parameters"]["BranchIdPath"];
+                overrideId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkingHoursOverrideUpdate"];
+            };
+        };
+        responses: {
+            /** @description Güncellendi (çok günlü aralıkta ilk gün) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkingHoursOverride"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     manageDeleteBranchOverride: {

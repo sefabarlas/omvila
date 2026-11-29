@@ -345,6 +345,7 @@ import 'package:omvila_api/src/model/weekly_hours.dart';
 import 'package:omvila_api/src/model/weekly_hours_days_inner.dart';
 import 'package:omvila_api/src/model/working_hours_override.dart';
 import 'package:omvila_api/src/model/working_hours_override_create.dart';
+import 'package:omvila_api/src/model/working_hours_override_update.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -1175,6 +1176,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return WorkingHoursOverride.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'WorkingHoursOverrideCreate':
           return WorkingHoursOverrideCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'WorkingHoursOverrideUpdate':
+          return WorkingHoursOverrideUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         default:
           RegExpMatch? match;
 

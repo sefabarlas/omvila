@@ -432,3 +432,4 @@ lib/src/model/weekly_hours.dart
 lib/src/model/weekly_hours_days_inner.dart
 lib/src/model/working_hours_override.dart
 lib/src/model/working_hours_override_create.dart
+lib/src/model/working_hours_override_update.dart

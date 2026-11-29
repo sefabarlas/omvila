@@ -434,4 +434,5 @@ export 'package:omvila_api/src/model/weekly_hours.dart';
 export 'package:omvila_api/src/model/weekly_hours_days_inner.dart';
 export 'package:omvila_api/src/model/working_hours_override.dart';
 export 'package:omvila_api/src/model/working_hours_override_create.dart';
+export 'package:omvila_api/src/model/working_hours_override_update.dart';
 

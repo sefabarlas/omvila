@@ -699,6 +699,32 @@ paths:
     parameters:
       - $ref: '#/components/parameters/BranchIdPath'
       - { name: overrideId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [manage-branches]
+      operationId: manageUpdateBranchOverride
+      summary: Özel günü düzenle
+      description: >-
+        "Özel günü düzenle" penceresi (AyarlarSube). Tek transaction'da düzenlenen satırın günleri (`overrideId` ve
+        çok günlük satırın diğer günleri `replaceIds`) kaldırılır, yeni tarih aralığı eklenir; yeni aralıktaki başka
+        özel gün yenisiyle değiştirilir (T-29). Her kayıt yeni kimlikle yazıldığından If-Match yerine kimlik denetlenir:
+        kaldırılmış veya değiştirilmiş bir kimlik 404 döner, hiçbir şey değişmez. Randevular otomatik iptal edilmez.
+      security: [ { manageBearer: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkingHoursOverrideUpdate'
+      responses:
+        '200':
+          description: Güncellendi (çok günlü aralıkta ilk gün)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkingHoursOverride'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
     delete:
       tags: [manage-branches]
       operationId: manageDeleteBranchOverride
@@ -7748,6 +7774,24 @@ components:
           type: array
           items: { $ref: '#/components/schemas/TimeInterval' }
         note: { type: [string, 'null'], maxLength: 200 }
+    WorkingHoursOverrideUpdate:
+      type: object
+      description: WorkingHoursOverrideCreate alanları ve düzenlenen satırın diğer günleri.
+      required: [fromDate, kind, isClosed]
+      properties:
+        fromDate: { type: string, format: date }
+        toDate: { type: string, format: date, description: Çok günlük kapanış için (Ramazan Bayramı · 3 gün) }
+        kind: { type: string, enum: [Holiday, Closure, ExtraOpening, ShortDay] }
+        isClosed: { type: boolean }
+        intervals:
+          type: array
+          items: { $ref: '#/components/schemas/TimeInterval' }
+        note: { type: [string, 'null'], maxLength: 200 }
+        replaceIds:
+          type: array
+          maxItems: 366
+          description: Çok günlük satırda yoldaki kimlik dışındaki günlerin kimlikleri; hepsi kaldırılır
+          items: { type: string, format: uuid }
 
     # ───────── katalog ─────────
     ServiceTemplate:
