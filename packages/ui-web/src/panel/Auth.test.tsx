@@ -34,8 +34,30 @@ it('hatalı kodda kalan denemeyi yazar', async () => {
   await userEvent.click(screen.getByLabelText('Doğrulama kodu, hane 1'));
   await userEvent.keyboard('482193');
   await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }));
-  expect(onVerify).toHaveBeenCalledWith('482193', true);
+  expect(onVerify).toHaveBeenCalledWith('482193', true, challenge);
   expect(await screen.findByText(/4 deneme hakkınız kaldı\./)).toBeTruthy();
+});
+
+it('kod yeniden gönderilince doğrulama yeni kodun kaydıyla yapılır', async () => {
+  const next = { otpId: 'otp-2', phoneMasked: '0532 *** ** 05', resendAfterSeconds: 60 };
+  const onVerify = vi.fn(() => Promise.resolve());
+  const onResend = vi.fn(() => Promise.resolve(next));
+  render(
+    <CodeStep
+      challenge={{ ...challenge, resendAfterSeconds: 0 }}
+      submitLabel="Giriş yap"
+      showRemember={false}
+      onBack={() => undefined}
+      onVerify={onVerify}
+      onResend={onResend}
+    />,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Kodu tekrar gönder' }));
+  expect(onResend).toHaveBeenCalledTimes(1);
+  await userEvent.click(screen.getByLabelText('Doğrulama kodu, hane 1'));
+  await userEvent.keyboard('551904');
+  await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }));
+  expect(onVerify).toHaveBeenCalledWith('551904', true, next);
 });
 
 it('deneme sınırında bekleme süresini verir', () => {

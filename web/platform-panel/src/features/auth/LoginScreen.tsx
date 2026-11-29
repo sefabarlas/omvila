@@ -60,13 +60,9 @@ export function LoginScreen({ redirectTo }: { redirectTo: string | undefined }) 
     }
   });
 
-  const verify = async (code: string) => {
-    if (!challenge) {
-      return;
-    }
-
+  const verify = async (code: string, _remember: boolean, active: OtpChallenge) => {
     const result = await unwrap(
-      api.POST('/api/v1/admin/auth/otp/verify', { body: { otpId: challenge.otpId, code } }),
+      api.POST('/api/v1/admin/auth/otp/verify', { body: { otpId: active.otpId, code } }),
     );
     auth.setTokens(result.accessToken, result.refreshToken);
     await queryClient.invalidateQueries({ queryKey: queryKeys.session() });

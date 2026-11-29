@@ -24,7 +24,8 @@ export interface CodeStepProps {
   showRemember: boolean;
   eyebrow?: string;
   onBack: () => void;
-  onVerify: (code: string, remember: boolean) => Promise<void>;
+  /** `challenge`: etkin kod isteği; kod yeniden gönderildiyse sonuncusu (doğrulama onun `otpId`'siyle yapılır). */
+  onVerify: (code: string, remember: boolean, challenge: OtpChallenge) => Promise<void>;
   onResend: () => Promise<OtpChallenge>;
 }
 
@@ -42,7 +43,8 @@ export function CodeStep({
   const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
-  const [phoneMasked, setPhoneMasked] = useState(challenge.phoneMasked);
+  // Yeniden gönderimde sunucu yeni bir kod isteği açar; eski otpId ile doğrulama yeni kodu reddeder.
+  const [active, setActive] = useState(challenge);
   const [resendIn, setResendIn] = useCountdown(challenge.resendAfterSeconds);
   const [lockedFor, setLockedFor] = useCountdown(0);
 
@@ -56,7 +58,7 @@ export function CodeStep({
     setBusy(true);
     setError(undefined);
     try {
-      await onVerify(code, remember);
+      await onVerify(code, remember, active);
     } catch (problem) {
       const described = describeAuthProblem(problem);
       if (described.retryAfterSeconds !== undefined) {
@@ -75,7 +77,8 @@ export function CodeStep({
     setError(undefined);
     try {
       const next = await onResend();
-      setPhoneMasked(next.phoneMasked);
+      setActive(next);
+      setCode('');
       setResendIn(next.resendAfterSeconds);
     } catch (problem) {
       const described = describeAuthProblem(problem);
@@ -101,7 +104,7 @@ export function CodeStep({
       <div className={styles.header}>
         {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
         <h1 className={styles.title}>Kodu girin</h1>
-        <p className={styles.description}>{phoneMasked} numarasına 6 haneli kod gönderdik.</p>
+        <p className={styles.description}>{active.phoneMasked} numarasına 6 haneli kod gönderdik.</p>
       </div>
       {lockedFor > 0 ? (
         <Banner tone="hata" title="Çok fazla deneme yaptınız.">
