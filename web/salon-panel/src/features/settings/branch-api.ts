@@ -114,6 +114,48 @@ export function useCreateOverride(branchId: string) {
   });
 }
 
+export interface OverrideUpdateInput {
+  /** Düzenlenen satırın günleri (gruptaki kimlik ve tarih). */
+  previous: { ids: readonly string[]; dates: readonly string[] };
+  body: WorkingHoursOverrideCreate;
+}
+
+/**
+ * Özel günü düzenle: sunucuda güncelleme ucu yok; aynı tarihe eklenen özel gün eskisinin yerini aldığından (T-29)
+ * önce yeni kural eklenir, sonra yeni aralığın dışında kalan eski günler kaldırılır. Ekleme başarısız olursa
+ * eski satır olduğu gibi kalır.
+ */
+export function useUpdateOverride(branchId: string) {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ previous, body }: OverrideUpdateInput) => {
+      const saved = await unwrap(
+        api.POST('/api/v1/manage/branches/{branchId}/overrides', {
+          params: { path: { branchId } },
+          body,
+        }),
+      );
+      const last = body.toDate ?? body.fromDate;
+      const stale = previous.ids.filter((_, index) => {
+        const date = previous.dates[index] ?? '';
+        return date < body.fromDate || date > last;
+      });
+      for (const overrideId of stale) {
+        await unwrap(
+          api.DELETE('/api/v1/manage/branches/{branchId}/overrides/{overrideId}', {
+            params: { path: { branchId, overrideId } },
+          }),
+        );
+      }
+
+      return saved;
+    },
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: [...queryKeys.branch(branchId), 'overrides'] }),
+  });
+}
+
 /** Çok günlük satır gün gün kaldırılır (sunucu her günü ayrı saklar). */
 export function useDeleteOverrides(branchId: string) {
   const api = useApi();

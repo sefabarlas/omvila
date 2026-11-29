@@ -1,7 +1,7 @@
 import { formatDate } from '@omvila/ui-web/format';
 import { Button, IconButton, useToast } from '@omvila/ui-web/panel';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Plus, Trash2 } from 'lucide-react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { AddSpecialDayModal } from './AddSpecialDayModal';
@@ -38,13 +38,17 @@ export interface SpecialDaysCardProps {
   today: string;
 }
 
-/** "Özel günler ve tatiller": yaklaşan kapanışlar ve özel saatler; tek gün veya çok günlü (kabul kriteri 6). */
+/**
+ * "Özel günler ve tatiller": yaklaşan kapanışlar ve özel saatler; tek gün veya çok günlü (kabul kriteri 6).
+ * Her satır düzenlenebilir veya kaldırılabilir.
+ */
 export function SpecialDaysCard({ branchId, branchName, today }: SpecialDaysCardProps) {
   const api = useApi();
   const toast = useToast();
   const items = useSuspenseQuery(overridesQuery(api, branchId, today)).data.items;
   const remove = useDeleteOverrides(branchId);
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<OverrideGroup | null>(null);
   const groups = groupOverrides(items);
 
   const onRemove = async (group: OverrideGroup) => {
@@ -73,12 +77,22 @@ export function SpecialDaysCard({ branchId, branchName, today }: SpecialDaysCard
                   {overrideKindLabel(group.override)} ·{' '}
                   {group.dayCount === 1 ? 'Tek gün' : `${String(group.dayCount)} gün`}
                 </span>
-                <IconButton
-                  label={`${date} özel gününü kaldır`}
-                  icon={<Trash2 size={16} />}
-                  disabled={remove.isPending}
-                  onClick={() => void onRemove(group)}
-                />
+                <span className={styles.specialActions}>
+                  <IconButton
+                    label={`${date} özel gününü düzenle`}
+                    icon={<Pencil size={16} />}
+                    disabled={remove.isPending}
+                    onClick={() => {
+                      setEditing(group);
+                    }}
+                  />
+                  <IconButton
+                    label={`${date} özel gününü kaldır`}
+                    icon={<Trash2 size={16} />}
+                    disabled={remove.isPending}
+                    onClick={() => void onRemove(group)}
+                  />
+                </span>
               </li>
             );
           })}
@@ -104,6 +118,17 @@ export function SpecialDaysCard({ branchId, branchName, today }: SpecialDaysCard
           today={today}
           onClose={() => {
             setAdding(false);
+          }}
+        />
+      ) : null}
+      {editing ? (
+        <AddSpecialDayModal
+          branchId={branchId}
+          branchName={branchName}
+          today={today}
+          editing={editing}
+          onClose={() => {
+            setEditing(null);
           }}
         />
       ) : null}
