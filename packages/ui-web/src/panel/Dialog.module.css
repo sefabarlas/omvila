@@ -6,6 +6,7 @@
   display: grid;
   place-items: center;
   padding: var(--bosluk-6);
+  overflow-y: auto;
   background: var(--ust-katman);
   animation: fade 0.12s ease-out;
 }
@@ -29,7 +30,10 @@
 
 .modal {
   max-width: 480px;
+
+  /* Mobil Safari'de 100vh araç çubuklarını da sayar; dvh görünür alanı verir, alt bar kesilmez. */
   max-height: calc(100vh - var(--bosluk-12));
+  max-height: calc(100dvh - var(--bosluk-12));
   border-radius: var(--kose-xl);
 }
 
@@ -88,6 +92,18 @@
   justify-content: flex-end;
   padding: var(--bosluk-4) var(--bosluk-5);
   border-top: 1px solid var(--cizgi);
+}
+
+/* Dar ve kısa ekranda kenar boşluğu küçülür; gövde kayar, başlık ve alt bar görünür kalır. */
+@media (width <= 640px), (height <= 640px) {
+  .overlay:not(.drawerOverlay) {
+    padding: var(--bosluk-3);
+  }
+
+  .modal {
+    max-height: calc(100vh - var(--bosluk-6));
+    max-height: calc(100dvh - var(--bosluk-6));
+  }
 }
 
 @keyframes fade {
