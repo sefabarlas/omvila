@@ -114,7 +114,7 @@ internal static partial class DataExportEndpoints
             : TypedResults.File(export.Content!, "application/zip", export.FileName);
     }
 
-    /// <summary>"el***@ornek.com": yerel kısmın ilk iki harfi, alan adı açık.</summary>
+    /// <summary>"de***@ornek.com": yerel kısmın ilk iki harfi, alan adı açık.</summary>
     internal static string MaskEmail(string email)
     {
         var at = email.IndexOf('@', StringComparison.Ordinal);
