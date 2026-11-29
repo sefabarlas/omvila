@@ -1,7 +1,7 @@
 import { Button, IconButton, Switch, TextField } from '@omvila/ui-web/panel';
 import { Plus, X } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { dayError, dayNames, maxIntervalsPerDay, suggestedIntervals } from './hours';
+import type { Dispatch, ReactNode, SetStateAction } from 'react';
+import { dayError, dayNames, maxIntervalsPerDay, setDayOpen } from './hours';
 import type { DayDraft, IntervalDraft } from './hours';
 import styles from './Settings.module.css';
 import { SettingsCard } from './SettingsLayout';
@@ -9,7 +9,8 @@ import { SettingsCard } from './SettingsLayout';
 export interface WeeklyHoursCardProps {
   branchName: string;
   days: readonly DayDraft[];
-  onChange: (days: DayDraft[]) => void;
+  /** Güncellemeler en son duruma uygulanır (dokunmatikte saat alanı odaktan çıkarken anahtara basılabilir). */
+  onChange: Dispatch<SetStateAction<DayDraft[]>>;
   /** Kaydet denendi mi: hatalar ancak o zaman gösterilir. */
   showErrors: boolean;
   /** Kartın altında eylem (personel ekranında "Saatleri kaydet"). */
@@ -25,7 +26,7 @@ export function WeeklyHoursCard({
   footer,
 }: WeeklyHoursCardProps) {
   const update = (dayOfWeek: number, change: (day: DayDraft) => DayDraft) => {
-    onChange(days.map((day) => (day.dayOfWeek === dayOfWeek ? change(day) : day)));
+    onChange((current) => current.map((day) => (day.dayOfWeek === dayOfWeek ? change(day) : day)));
   };
 
   const setInterval = (day: DayDraft, index: number, patch: Partial<IntervalDraft>) => {
@@ -54,14 +55,7 @@ export function WeeklyHoursCard({
                 checked={day.open}
                 onChange={(event) => {
                   const open = event.target.checked;
-                  update(day.dayOfWeek, (d) => ({
-                    ...d,
-                    open,
-                    intervals:
-                      open && d.intervals.length === 0
-                        ? suggestedIntervals(days, d.dayOfWeek)
-                        : d.intervals,
-                  }));
+                  onChange((current) => setDayOpen(current, day.dayOfWeek, open));
                 }}
               />
               {day.open ? (
