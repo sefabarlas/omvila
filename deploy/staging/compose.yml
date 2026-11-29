@@ -31,8 +31,12 @@ x-api-env: &api-env
   Customers__DataExport__LinkSigningKey: ${DATA_EXPORT_LINK_KEY:?DATA_EXPORT_LINK_KEY}
   Customers__DataExport__DownloadBaseUrl: https://${API_HOST:-api.test.omvila.com.tr}/
   Integrations__Calendar__TokenEncryptionKey: ${CALENDAR_TOKEN_KEY:?CALENDAR_TOKEN_KEY}
-  # Google Takvim: sahte sağlayıcı (K7); gerçek OAuth istemcisi mağaza hazırlığıyla açılır.
-  Integrations__Calendar__Provider: Fake
+  # Google Takvim (K7): varsayılan sahte sağlayıcı.
+  # CALENDAR_PROVIDER=Google ile gerçek OAuth istemcisi (Testing modunda, yalnız test kullanıcıları; T-134). Geçince demo
+  # verisindeki sahte bağlantının jetonu yenilenemez, personel yeniden bağlanır.
+  Integrations__Calendar__Provider: ${CALENDAR_PROVIDER:-Fake}
+  Integrations__Calendar__Google__ClientId: ${CALENDAR_GOOGLE_CLIENT_ID:-}
+  Integrations__Calendar__Google__ClientSecret: ${CALENDAR_GOOGLE_CLIENT_SECRET:-}
   Integrations__Calendar__RedirectUris__Web: ${SALON_URL:-https://salon.test.omvila.com.tr}/ayarlar/google-takvim
   Auth__PanelSignInUrl: ${SALON_URL:-https://salon.test.omvila.com.tr}/giris
   Tenancy__BookingPageBaseUrl: ${RANDEVU_URL:-https://randevu.test.omvila.com.tr}/
