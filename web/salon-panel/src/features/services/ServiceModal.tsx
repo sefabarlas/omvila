@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
-import { errorMessage } from '@omvila/ui-web/errors';
+import { errorMessage, serverFieldErrors } from '@omvila/ui-web/errors';
 import { formatDuration, parseMoneyInput } from '@omvila/ui-web/format';
 import { Button, Modal, Select, Switch, TextField, useToast } from '@omvila/ui-web/panel';
 import { useState } from 'react';
@@ -10,7 +10,13 @@ import { CheckboxGroup } from '@/shared/CheckboxGroup';
 import { Segmented } from '@/shared/Segmented';
 import { useCreateService, useSetBranchPrice, useUpdateService } from './api';
 import type { Service, ServiceCategory, StaffSummary } from './api';
-import { formToWrite, serviceSchema, totalMinutes } from './service-form';
+import {
+  formToWrite,
+  serviceFieldFor,
+  serviceFieldMessage,
+  serviceSchema,
+  totalMinutes,
+} from './service-form';
 import type { ServiceFormValues } from './service-form';
 import styles from './Services.module.css';
 import { StagesEditor } from './StagesEditor';
@@ -113,7 +119,16 @@ export function ServiceModal({
         return;
       }
 
-      toast.show({ tone: 'hata', title: errorMessage(code) });
+      // Sunucunun alan hataları (ör. name: already_exists) alanın altında; eşlenemeyen varsa genel bildirim de.
+      const server = serverFieldErrors(problem, serviceFieldFor, serviceFieldMessage);
+      const fields = Object.entries(server.fields) as [keyof ServiceFormValues, string][];
+      for (const [field, message] of fields) {
+        form.setError(field, { message }, { shouldFocus: true });
+      }
+
+      if (fields.length === 0 || server.unmapped > 0) {
+        toast.show({ tone: 'hata', title: errorMessage(code) });
+      }
     }
   });
 

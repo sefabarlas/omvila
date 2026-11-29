@@ -1,5 +1,5 @@
 import { idempotencyKey } from '@omvila/api-client-ts';
-import { errorMessage } from '@omvila/ui-web/errors';
+import { errorMessage, fieldErrorMessage, validationErrors } from '@omvila/ui-web/errors';
 import { formatDuration, parseMoneyInput } from '@omvila/ui-web/format';
 import { Banner, Button, Checkbox, Modal, TextField, useToast } from '@omvila/ui-web/panel';
 import { ApiProblem } from '@omvila/api-client-ts';
@@ -30,11 +30,22 @@ export function TemplatesModal({
   const [prices, setPrices] = useState<Record<string, string>>({});
   const [error, setError] = useState<string>();
   const [submitted, setSubmitted] = useState(false);
+  /** Sunucunun satır hataları (şablon kimliği → mesaj); satır değişince silinir. */
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
+  const clearServerError = (id: string) => {
+    if (id in serverErrors) {
+      setServerErrors(Object.fromEntries(Object.entries(serverErrors).filter(([key]) => key !== id)));
+    }
+  };
   const categories = [...new Set(templates.map((t) => t.categoryName))];
   /** Fiyat alanının hatası; boş fiyat yalnız gönderme denemesinden sonra işaretlenir. */
   const priceError = (id: string): string | undefined => {
     if (!selected.has(id)) {
       return undefined;
+    }
+
+    if (serverErrors[id]) {
+      return serverErrors[id];
     }
 
     const text = prices[id]?.trim() ?? '';
@@ -59,6 +70,7 @@ export function TemplatesModal({
     }
 
     setSelected(next);
+    clearServerError(id);
   };
 
   const onSubmit = async (event: SyntheticEvent) => {
@@ -87,6 +99,27 @@ export function TemplatesModal({
       toast.show({ tone: 'basari', title: `${String(result.items.length)} hizmet eklendi` });
       onClose();
     } catch (problem) {
+      // Sunucunun satır hataları (items[i].templateId: already_exists, items[i].price…) ilgili satırda.
+      const rows: Record<string, string> = {};
+      for (const [path, codes] of Object.entries(validationErrors(problem))) {
+        const match = /^items\[(\d+)\]\.(\w+)/.exec(path);
+        const template = match ? chosen[Number(match[1])] : undefined;
+        if (!match || !template) {
+          continue;
+        }
+
+        rows[template.id] =
+          match[2] === 'templateId' && codes[0] === 'already_exists'
+            ? 'Bu adda bir hizmet zaten var; seçimi kaldırın.'
+            : fieldErrorMessage(codes[0]);
+      }
+
+      if (Object.keys(rows).length > 0) {
+        setServerErrors(rows);
+        setError('İşaretli satırları düzeltin.');
+        return;
+      }
+
       toast.show({
         tone: 'hata',
         title: errorMessage(problem instanceof ApiProblem ? problem.code : undefined),
@@ -145,6 +178,7 @@ export function TemplatesModal({
                     onChange={(event) => {
                       setPrices({ ...prices, [t.id]: event.target.value });
                       setError(undefined);
+                      clearServerError(t.id);
                     }}
                   />
                 </div>
