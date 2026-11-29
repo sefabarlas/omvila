@@ -104,7 +104,9 @@ export function CodeStep({
       <div className={styles.header}>
         {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
         <h1 className={styles.title}>Kodu girin</h1>
-        <p className={styles.description}>{active.phoneMasked} numarasına 6 haneli kod gönderdik.</p>
+        <p className={styles.description}>
+          {active.phoneMasked} numarasına 6 haneli kod gönderdik.
+        </p>
       </div>
       {lockedFor > 0 ? (
         <Banner tone="hata" title="Çok fazla deneme yaptınız.">
