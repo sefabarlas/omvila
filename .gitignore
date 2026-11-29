@@ -54,3 +54,8 @@ web/tanitim/e2e-report/
 # Next.js (derlemede üretilir)
 web/*/next-env.d.ts
 web/*/.lighthouseci/
+
+# Mağaza gizli dosyaları (K4): parola yöneticisi / CI gizli değerleri; depoya girmez.
+google-services.json
+GoogleService-Info.plist
+*.p8
