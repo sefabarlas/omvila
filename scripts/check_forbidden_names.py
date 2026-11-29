@@ -2,7 +2,7 @@
 """Yasaklı ad taraması (T-133): ürün sahibinin kararıyla demo, test, belge ve örnek verilerde kullanılmayan adlar.
 
 Depodaki izlenen metin dosyalarında adı büyük/küçük harfe duyarsız arar. Python, kabuk ve YAML dosyalarındaki
-dil anahtar sözcüğü (`elif` + boşluk) ve adı içinde taşıyan Türkçe kelimeler (ör. "telif") sayılmaz. İkili dosyalar
+dil anahtar sözcüğü (koşul dalı anahtar sözcüğü ve ardından boşluk) ve adı içinde taşıyan Türkçe kelimeler (ör. "telif") sayılmaz. İkili dosyalar
 (tasarım ekran görüntüleri dahil) taranmaz. Bulursa dosya:satır listesini yazar ve 1 ile çıkar.
 """
 
