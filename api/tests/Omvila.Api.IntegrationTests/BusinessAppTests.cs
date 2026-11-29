@@ -7,7 +7,7 @@ namespace Omvila.Api.IntegrationTests;
 // manageGetToday (yetkiye bağlı kartlar izin yoksa null; telefon yok; iptal edilen yok), manageGetMyCommissionSummary (personel
 // kaydı yoksa 404; ters kayıtlar düşülmüş tamsayı toplam), manageRevealCustomerPhone (denetim, no-store; personel yalnız kendi
 // randevusundaki müşteri, roller-yetkiler.md customer.phone.view dipnotu); T-105.
-// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul; kayıt saati 2 dk ilerletir). Elif (Owner, prim %24), Zeynep (Staff).
+// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul; kayıt saati 2 dk ilerletir). Defne (Owner, prim %24), Zeynep (Staff).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class BusinessAppTests(PostgresFixture db) : IAsyncLifetime
@@ -19,7 +19,7 @@ public sealed class BusinessAppTests(PostgresFixture db) : IAsyncLifetime
     private string _owner = null!;
     private string _zeynepToken = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _zeynep = null!;
     private string _kesim = null!;
     private string _selin = null!;
@@ -33,10 +33,10 @@ public sealed class BusinessAppTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _owner = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _owner = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
         _zeynep = (await PostAsync("/api/v1/manage/staff",
             new { fullName = "Zeynep Aksoy", phone = ZeynepPhone, role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } })).Body.GetProperty("id").GetString()!;
         var week = new
@@ -45,13 +45,13 @@ public sealed class BusinessAppTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _owner);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _owner, hours.ETag)).Status.ShouldBe(200);
-        foreach (var staff in new[] { _elif, _zeynep })
+        foreach (var staff in new[] { _defne, _zeynep })
         {
             var detail = await _api.GetAsync($"/api/v1/manage/staff/{staff}", _owner);
             (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{staff}/branches/{_merkez}/working-hours", week, _owner, detail.ETag)).Status.ShouldBe(200);
         }
 
-        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24 WHERE id = '{_elif}' RETURNING 1");
+        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24 WHERE id = '{_defne}' RETURNING 1");
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = (await PostAsync("/api/v1/manage/services", new
         {
@@ -62,18 +62,18 @@ public sealed class BusinessAppTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif, _zeynep },
+            staffIds = new[] { _defne, _zeynep },
         })).Body.GetProperty("id").GetString()!;
         _zeynepToken = (await _api.SignInAsync(ZeynepPhone)).Body.GetProperty("accessToken").GetString()!;
 
-        // Selin: Elif'te geldi ve tamamlandı (prim 450 ₺ × %24 = 108 ₺). Gizem: Zeynep'te geldi. Okan (Elif) ve Derya (Zeynep) onaylı.
-        var (selin, selinETag) = await CreateAsync("Selin Öztürk", "0532 123 45 67", _elif, "WalkIn", "2026-11-25T09:00:00Z");
+        // Selin: Defne'de geldi ve tamamlandı (prim 450 ₺ × %24 = 108 ₺). Gizem: Zeynep'te geldi. Okan (Defne) ve Derya (Zeynep) onaylı.
+        var (selin, selinETag) = await CreateAsync("Selin Öztürk", "0532 123 45 67", _defne, "WalkIn", "2026-11-25T09:00:00Z");
         _selin = selin;
         (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{selin}/complete",
             new { payments = new[] { new { method = "Cash", amount = new { amountMinor = 45000, currency = "TRY" } } } }, _owner,
             new Dictionary<string, string>(Key(), StringComparer.Ordinal) { ["If-Match"] = selinETag })).Status.ShouldBe(200);
         _gizem = (await CreateAsync("Gizem Arslan", "0532 000 00 11", _zeynep, "WalkIn", "2026-11-25T09:00:00Z")).Id;
-        _okan = (await CreateAsync("Okan Er", "0533 000 00 40", _elif, "Phone", "2026-11-25T11:00:00Z")).Id;
+        _okan = (await CreateAsync("Okan Er", "0533 000 00 40", _defne, "Phone", "2026-11-25T11:00:00Z")).Id;
         _derya = (await CreateAsync("Derya Şahin", "0533 111 22 18", _zeynep, "Phone", "2026-11-25T13:00:00Z")).Id;
     }
 
@@ -135,7 +135,7 @@ public sealed class BusinessAppTests(PostgresFixture db) : IAsyncLifetime
 
         summary.Status.ShouldBe(200, summary.Body.ToString());
         var body = summary.Body;
-        body.GetProperty("staffId").GetString().ShouldBe(_elif);
+        body.GetProperty("staffId").GetString().ShouldBe(_defne);
         (body.GetProperty("month").GetString(), body.GetProperty("from").GetString(), body.GetProperty("to").GetString())
             .ShouldBe(("2026-11", "2026-11-01", "2026-11-25"));
         body.GetProperty("totalMinor").GetInt64().ShouldBe(10800);

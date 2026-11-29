@@ -19,10 +19,10 @@ test('telefon ve kodla giriş, marka detayına gidiş', async ({ page }) => {
   expect(await page.evaluate(() => sessionStorage.getItem('omvila.platform.yenileme'))).toBe(
     'ornek-yenileme-jetonu',
   );
-  await page.getByRole('table', { name: 'Markalar' }).getByText('Kuaför Elif').click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeVisible();
+  await page.getByRole('table', { name: 'Markalar' }).getByText('Kuaför Defne').click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeVisible();
   await expect(page.getByText('Bu görüntüleme denetim kaydına yazıldı.')).toBeVisible();
-  await expect(page.getByText('Elif Kaya · 0532 *** ** 05')).toBeVisible();
+  await expect(page.getByText('Defne Kaya · 0532 *** ** 05')).toBeVisible();
 });
 
 test('üst bar araması (⌘K) Markalar listesini açar', async ({ page }) => {
@@ -30,8 +30,8 @@ test('üst bar araması (⌘K) Markalar listesini açar', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Platform' })).toBeVisible();
   await page.keyboard.press('ControlOrMeta+k');
-  await page.keyboard.type('elif');
+  await page.keyboard.type('defne');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: 'Markalar' })).toBeVisible();
-  await expect(page).toHaveURL(/\/markalar\?q=elif$/);
+  await expect(page).toHaveURL(/\/markalar\?q=defne$/);
 });

@@ -50,7 +50,7 @@ public sealed class AppointmentTransitionTests
         appointment.EndUtc.ShouldBe(Start + Duration.FromMinutes(75));
         appointment.Items.Count.ShouldBe(2);
         appointment.Items.ShouldAllBe(i => i.Status == AppointmentItemStatus.Active && i.AppointmentId == appointment.Id);
-        AllSegments(appointment).ShouldAllBe(s => s.IsActive && s.StaffId == Offers.Elif);
+        AllSegments(appointment).ShouldAllBe(s => s.IsActive && s.StaffId == Offers.Defne);
     }
 
     [Fact]

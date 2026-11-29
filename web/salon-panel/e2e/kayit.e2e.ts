@@ -56,7 +56,7 @@ test('kayıt → kurulum adımları → bağlantıyı kopyalama', async ({ page,
   // T-130: "Adınız soyadınız" ilk alan ve zorunlu; boşken kod istenmez.
   const ownerName = page.getByLabel('Adınız soyadınız');
   await expect(ownerName).toHaveAttribute('autocomplete', 'name');
-  await page.getByLabel('İşletme adı').fill('Kuaför Elif');
+  await page.getByLabel('İşletme adı').fill('Kuaför Defne');
   await page.getByLabel('Ne tür bir işletme?').selectOption('hair_salon');
   await page.getByLabel('Cep telefonunuz').fill('0555 000 00 01');
   await page
@@ -65,7 +65,7 @@ test('kayıt → kurulum adımları → bağlantıyı kopyalama', async ({ page,
   await page.getByRole('button', { name: 'SMS kodu gönder' }).click();
   await expect(page.getByText('Adınızı ve soyadınızı yazın.')).toBeVisible();
   await expect(page.getByText('2 / 2 · Telefon doğrulama')).toBeHidden();
-  await ownerName.fill('  Elif   Kaya ');
+  await ownerName.fill('  Defne   Kaya ');
   const otp = await captureBody(page, '/auth/otp/request', 'POST');
   await page.getByRole('button', { name: 'SMS kodu gönder' }).click();
   expect(await otp()).toEqual({ phone: '+905550000001', purpose: 'Signup' });
@@ -73,8 +73,8 @@ test('kayıt → kurulum adımları → bağlantıyı kopyalama', async ({ page,
   // Kod ekranından geri dönünce alanlar dolu kalır; ad kod doğrulanınca kayıt isteğiyle gider.
   await expect(page.getByText('2 / 2 · Telefon doğrulama')).toBeVisible();
   await page.getByRole('button', { name: 'Geri' }).click();
-  await expect(page.getByLabel('Adınız soyadınız')).toHaveValue('  Elif   Kaya ');
-  await expect(page.getByLabel('İşletme adı')).toHaveValue('Kuaför Elif');
+  await expect(page.getByLabel('Adınız soyadınız')).toHaveValue('  Defne   Kaya ');
+  await expect(page.getByLabel('İşletme adı')).toHaveValue('Kuaför Defne');
   await page.getByRole('button', { name: 'SMS kodu gönder' }).click();
 
   await page.getByLabel('Doğrulama kodu, hane 1').click();
@@ -83,8 +83,8 @@ test('kayıt → kurulum adımları → bağlantıyı kopyalama', async ({ page,
   await page.getByRole('button', { name: 'İşletmeyi oluştur' }).click();
   expect(await signup()).toMatchObject({
     signupToken: 'kayit-jetonu',
-    ownerFullName: 'Elif Kaya',
-    businessName: 'Kuaför Elif',
+    ownerFullName: 'Defne Kaya',
+    businessName: 'Kuaför Defne',
     industryCode: 'hair_salon',
     acceptedTerms: true,
   });

@@ -18,7 +18,7 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _kesim = null!;
     private string _selin = null!;
     private int _requests;
@@ -28,15 +28,15 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync(OwnerPhone, "Kuaför Elif");
+        _token = await _api.SignupAsync(OwnerPhone, "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", Week(), _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", Week(), _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", Week(), _token, defne.ETag)).Status.ShouldBe(200);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = (await PostAsync("/api/v1/manage/services", new
         {
@@ -47,7 +47,7 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
         _selin = (await PostAsync("/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = SelinPhone })).Body.GetProperty("id").GetString()!;
     }
@@ -69,7 +69,7 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
             SELECT string_agg(recipient_phone || '|' || coalesce(reference_id::text, '') || '|' || (payload->>'salon') || '|' || (payload->>'tarih') || '|' || (payload->>'saat')
               || '|' || (payload->>'hizmet') || '|' || (payload->>'personel') || '|' || (payload->>'bağlantı'), ',')
             FROM notifications.notification_outbox WHERE event_code = 'appointment.confirmed'
-            """)).ShouldBe($"{SelinPhone}|{Id(notified)}|Kuaför Elif|Çar 2 Ara|14:30|Saç kesimi|Elif Kaya|omvila.com/r/{code}");
+            """)).ShouldBe($"{SelinPhone}|{Id(notified)}|Kuaför Defne|Çar 2 Ara|14:30|Saç kesimi|Defne Kaya|omvila.com/r/{code}");
         (await RemindersAsync("Pending")).ShouldBe("12-01 11:30|-,12-02 09:30|same_day,12-02 11:30|-,12-03 09:30|same_day", "anahtar kapalı olsa da hatırlatmalar planlanır");
     }
 
@@ -148,7 +148,7 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
         (await _api.ScalarAsync<string>("""
             SELECT string_agg(reference_id::text || '|' || (payload->>'tarih') || ' ' || (payload->>'saat') || '|' || (payload->>'rezervasyon bağlantısı'), ',')
             FROM notifications.notification_outbox WHERE event_code = 'appointment.cancelled_by_salon'
-            """)).ShouldBe($"{Id(first)}|Çar 2 Ara 14:30|omvila.com/kuafor-elif");
+            """)).ShouldBe($"{Id(first)}|Çar 2 Ara 14:30|omvila.com/kuafor-defne");
         (await RemindersAsync("Pending")).ShouldBeNull();
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'appointment.reminder' AND status = 'Cancelled'")).ShouldBe(4);
     }
@@ -287,7 +287,7 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
         await _api.ScalarAsync<int>($"UPDATE tenancy.branches SET time_zone_id = 'Europe/Berlin' WHERE id = '{_merkez}' RETURNING 1");
         SetClock(Instant.FromUtc(2027, 3, 26, 9, 0)); // Cuma
         _token = (await _api.SignInAsync(OwnerPhone)).Body.GetProperty("accessToken").GetString()!;
-        var items = new[] { new { serviceId = _kesim, staffId = _elif } };
+        var items = new[] { new { serviceId = _kesim, staffId = _defne } };
 
         // Rezervasyon sayfası: Cumartesi (CET, +1) ve Pazar (CEST, +2; 02:00 → 03:00) 09:00 yerel.
         var saturday = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/slots", new { items, date = "2027-03-27" });
@@ -369,7 +369,7 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
             brandCustomerId = _selin,
             channel = "Phone",
             startUtc,
-            items = new[] { new { serviceId = _kesim, staffId = _elif } },
+            items = new[] { new { serviceId = _kesim, staffId = _defne } },
             recurrence,
             notifyCustomer = notify,
         });

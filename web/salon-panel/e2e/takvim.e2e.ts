@@ -15,7 +15,7 @@ const cors = {
   'Access-Control-Allow-Origin': 'http://localhost:5180',
   'Access-Control-Allow-Credentials': 'true',
 };
-const elif = demoStaff[0]?.staffId ?? '';
+const defne = demoStaff[0]?.staffId ?? '';
 const zeynep = demoStaff[2]?.staffId ?? '';
 
 type Outcome = 'ok' | 'slot_taken' | 'concurrency_conflict';
@@ -96,9 +96,9 @@ const column = (page: Page, staffId: string) => page.locator(`[data-column="${st
 const derya = (page: Page, staffId: string) =>
   column(page, staffId).getByRole('button', { name: /^Derya Şahin/ });
 
-/** Derya Şahin'i (Elif, 13:00) fareyle Zeynep Aksoy kolonuna `hours` saat kaydırarak bırakır. */
+/** Derya Şahin'i (Defne, 13:00) fareyle Zeynep Aksoy kolonuna `hours` saat kaydırarak bırakır. */
 async function dragDeryaToZeynep(page: Page, hours: number, beforeDrop?: () => Promise<void>) {
-  const block = derya(page, elif);
+  const block = derya(page, defne);
   await expect(block).toBeVisible();
   const from = await block.boundingBox();
   const to = await column(page, zeynep).boundingBox();
@@ -168,7 +168,7 @@ test.describe('Kritik akış 7: panel takvimi', () => {
     });
 
     await expect(derya(page, zeynep)).toBeVisible();
-    await expect(derya(page, elif)).toHaveCount(0);
+    await expect(derya(page, defne)).toHaveCount(0);
     expect(calls).toEqual([
       {
         ifMatch: '3',
@@ -190,7 +190,7 @@ test.describe('Kritik akış 7: panel takvimi', () => {
 
     await expect(page.getByText('Saat dolu: 12:30 artık boş değil.')).toBeVisible();
     await expect(page.getByText('Randevu eski yerine döndü.', { exact: false })).toBeVisible();
-    await expect(derya(page, elif)).toBeVisible();
+    await expect(derya(page, defne)).toBeVisible();
     await expect(derya(page, zeynep)).toHaveCount(0);
     expect(calls).toHaveLength(1);
     await shot(page, 'DurumSaatDolu');
@@ -203,7 +203,7 @@ test.describe('Kritik akış 7: panel takvimi', () => {
     await dragDeryaToZeynep(page, 1);
 
     await expect(page.getByText('Kayıt çakışması')).toBeVisible();
-    await expect(derya(page, elif)).toBeVisible();
+    await expect(derya(page, defne)).toBeVisible();
     await shot(page, 'DurumKayitCakismasi');
     await page.getByRole('button', { name: 'Yenile' }).click();
     await expect(page.getByText('Kayıt çakışması')).toHaveCount(0);

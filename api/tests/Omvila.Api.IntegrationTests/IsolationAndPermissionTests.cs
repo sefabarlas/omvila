@@ -15,9 +15,9 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
 {
     private OmvilaApiFactory _factory = null!;
     private ManageApi _api = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private Dictionary<string, string> _kaanIds = null!;
-    private Dictionary<string, string> _elifIds = null!;
+    private Dictionary<string, string> _defneIds = null!;
     private int _requests;
 
     public async ValueTask InitializeAsync()
@@ -25,8 +25,8 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _elif = await _api.SignupAsync("+905324187705", "Kuaför Elif");
-        _elifIds = await SeedBrandAsync(_elif);
+        _defne = await _api.SignupAsync("+905324187705", "Kuaför Defne");
+        _defneIds = await SeedBrandAsync(_defne);
         var kaan = await _api.SignupAsync("+905330000001", "Berber Kaan");
         _kaanIds = await SeedBrandAsync(kaan);
     }
@@ -42,7 +42,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         foreach (var (method, pattern) in endpoints)
         {
             var path = Fill(pattern, _kaanIds);
-            var result = await SendAsync(method, path, _elif);
+            var result = await SendAsync(method, path, _defne);
             if (result.Status != 404)
             {
                 failures.Add($"{method} {pattern} → {result.Status}");
@@ -55,7 +55,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
                      $"/api/v1/manage/approval-queue?branchId={_kaanIds["branchId"]}",
                  })
         {
-            var result = await SendAsync("GET", path, _elif);
+            var result = await SendAsync("GET", path, _defne);
             if (result.Status != 404)
             {
                 failures.Add($"GET {path} → {result.Status}");
@@ -71,7 +71,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         var foreign = _kaanIds.Values.ToHashSet(StringComparer.Ordinal);
         foreach (var (method, pattern) in ManageEndpoints().Where(e => string.Equals(e.Method, "GET", StringComparison.Ordinal)))
         {
-            var result = await SendAsync(method, Fill(pattern, _elifIds), _elif);
+            var result = await SendAsync(method, Fill(pattern, _defneIds), _defne);
             var leaked = foreign.Where(id => result.Text.Contains(id, StringComparison.OrdinalIgnoreCase)).ToList();
             leaked.ShouldBeEmpty($"{pattern} başka markanın kimliğini döndü");
         }
@@ -80,7 +80,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
     [Fact]
     public async Task StaffRole_GetsForbidden_OnEveryEndpointItsRoleLacks()
     {
-        var staffToken = await _api.AddMemberAndSignInAsync(_elif, "+905382741905", "Staff", _elifIds["branchId"]);
+        var staffToken = await _api.AddMemberAndSignInAsync(_defne, "+905382741905", "Staff", _defneIds["branchId"]);
         var granted = (await _api.GetAsync("/api/v1/manage/session", staffToken)).Body.GetProperty("permissions")
             .EnumerateArray().Select(p => p.GetString()!).ToHashSet(StringComparer.Ordinal);
         var failures = new List<string>();
@@ -89,7 +89,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         denied.Count.ShouldBeGreaterThanOrEqualTo(15, "personelin izni olmayan uçlar bulunamadı");
         foreach (var (method, pattern, permission) in denied)
         {
-            var result = await SendAsync(method, Fill(pattern, _elifIds), staffToken);
+            var result = await SendAsync(method, Fill(pattern, _defneIds), staffToken);
             if (result.Status != 403)
             {
                 failures.Add($"{method} {pattern} ({permission}) → {result.Status}");
@@ -103,14 +103,14 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
     [Fact]
     public async Task BranchManager_OtherBranchIsNotFound_OnEveryBranchScopedEndpoint()
     {
-        var kadikoy = await PostIdAsync(_elif, "/api/v1/manage/branches", new { name = "Kadıköy", addressLine = "Cad. 1", district = "Kadıköy", city = "İstanbul" });
-        var manager = await _api.AddMemberAndSignInAsync(_elif, "+905383333333", "BranchManager", kadikoy);
+        var kadikoy = await PostIdAsync(_defne, "/api/v1/manage/branches", new { name = "Kadıköy", addressLine = "Cad. 1", district = "Kadıköy", city = "İstanbul" });
+        var manager = await _api.AddMemberAndSignInAsync(_defne, "+905383333333", "BranchManager", kadikoy);
         var failures = new List<string>();
 
-        // Yönetici Merkez'i (elifIds.branchId) görmez: şubeye bağlı her uçta 404 (varlık sızdırılmaz).
+        // Yönetici Merkez'i (defneIds.branchId) görmez: şubeye bağlı her uçta 404 (varlık sızdırılmaz).
         foreach (var (method, pattern) in ManageEndpoints().Where(e => RouteParameters(e.Pattern).Contains("branchId", StringComparer.Ordinal)))
         {
-            var result = await SendAsync(method, Fill(pattern, _elifIds), manager);
+            var result = await SendAsync(method, Fill(pattern, _defneIds), manager);
             if (result.Status is not (404 or 403))
             {
                 failures.Add($"{method} {pattern} → {result.Status}");
@@ -122,7 +122,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         }
 
         failures.ShouldBeEmpty();
-        (await SendAsync("GET", $"/api/v1/manage/branches/{_elifIds["branchId"]}", manager)).Status.ShouldBe(404, "kabul kriteri 13");
+        (await SendAsync("GET", $"/api/v1/manage/branches/{_defneIds["branchId"]}", manager)).Status.ShouldBe(404, "kabul kriteri 13");
     }
 
     // Markaya ait olmayan rota parametreleri (platform verisi; her marka aynı değeri kullanır).

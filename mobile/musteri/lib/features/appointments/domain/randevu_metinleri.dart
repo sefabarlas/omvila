@@ -5,13 +5,13 @@ import 'package:omvila_ui/omvila_ui.dart';
 String hizmetlerMetni(List<MeAppointmentItem> items) =>
     items.map((i) => i.serviceName).join(', ');
 
-/// Personel adları, tekrarsız ("Elif Kaya"); personelsiz randevuda boş.
+/// Personel adları, tekrarsız ("Defne Kaya"); personelsiz randevuda boş.
 String personelMetni(List<MeAppointmentItem> items) => {
   for (final i in items)
     if (i.staffName case final name? when name.isNotEmpty) name,
 }.join(', ');
 
-/// "Saç kesimi, Fön · Elif Kaya · Kadıköy": boş parçalar atlanır.
+/// "Saç kesimi, Fön · Defne Kaya · Kadıköy": boş parçalar atlanır.
 String ozetSatiri(Iterable<String> parcalar) =>
     parcalar.where((p) => p.isNotEmpty).join(' · ');
 
@@ -45,14 +45,14 @@ String? kalanSureEtiketi(DateTime startUtc, Clock clock) {
 int sureDakika(DateTime startUtc, DateTime endUtc) =>
     endUtc.difference(startUtc).inMinutes;
 
-/// Özel adın ardına bulunma eki ve geçmiş zaman: "Kuaför Elif" →
-/// "Kuaför Elif'teydi", "Spa Moda" → "Spa Moda'daydı".
+/// Özel adın ardına bulunma eki ve geçmiş zaman: "Kuaför Defne" →
+/// "Kuaför Defne'deydi", "Spa Moda" → "Spa Moda'daydı".
 String bulunmaGecmis(String name) {
   final ek = _bulunmaEki(name);
   return "$name'$ek${ek.endsWith('a') ? 'ydı' : 'ydi'}";
 }
 
-/// Bulunma eki: "Kuaför Elif" → "Kuaför Elif'te", "12 Kasım" → "12 Kasım'da".
+/// Bulunma eki: "Kuaför Defne" → "Kuaför Defne'de", "12 Kasım" → "12 Kasım'da".
 String bulunma(String name) => "$name'${_bulunmaEki(name)}";
 
 String _bulunmaEki(String name) {

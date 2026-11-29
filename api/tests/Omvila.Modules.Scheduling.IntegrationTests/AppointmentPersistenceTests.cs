@@ -20,7 +20,7 @@ public sealed class AppointmentPersistenceTests(PostgresFixture db) : IAsyncLife
     private static readonly Guid BrandA = Guid.Parse("0193a8f0-0000-7000-8000-00000000ab01");
     private static readonly Guid BrandB = Guid.Parse("0193a8f0-0000-7000-8000-00000000ab02");
     private static readonly Guid Branch = Guid.Parse("0193a8f0-0000-7000-8000-00000000ab11");
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-00000000ab21");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-00000000ab21");
     private static readonly Guid Service = Guid.Parse("0193a8f0-0000-7000-8000-00000000ab31");
 
     /// <summary>Sal 25 Kas 2026 10:30 İstanbul.</summary>
@@ -71,16 +71,16 @@ public sealed class AppointmentPersistenceTests(PostgresFixture db) : IAsyncLife
         item.ServiceNameSnapshot.ShouldBe("Boya");
         item.Segments.OrderBy(s => s.SeqNo).Select(s => (s.During, s.StaffBusy, s.Kind, s.IsActive, s.StaffId)).ShouldBe(
         [
-            (new Interval(Start, Start + Duration.FromMinutes(45)), true, SegmentKind.Stage, true, (Guid?)Elif),
-            (new Interval(Start + Duration.FromMinutes(45), Start + Duration.FromMinutes(85)), false, SegmentKind.Stage, true, Elif),
-            (new Interval(Start + Duration.FromMinutes(85), Start + Duration.FromMinutes(120)), true, SegmentKind.Stage, true, Elif),
+            (new Interval(Start, Start + Duration.FromMinutes(45)), true, SegmentKind.Stage, true, (Guid?)Defne),
+            (new Interval(Start + Duration.FromMinutes(45), Start + Duration.FromMinutes(85)), false, SegmentKind.Stage, true, Defne),
+            (new Interval(Start + Duration.FromMinutes(85), Start + Duration.FromMinutes(120)), true, SegmentKind.Stage, true, Defne),
         ]);
 
         (await ScalarAsync<string>(
                 $"SELECT string_agg(lower_inc(during)::text || upper_inc(during)::text || (upper(during) - lower(during))::text, ',' ORDER BY seq_no) FROM scheduling.appointment_item_segments"))
             .ShouldBe("truefalse00:45:00,truefalse00:40:00,truefalse00:35:00", "[Start, End) yarı açık tstzrange");
         (await ScalarAsync<bool>(
-                $"SELECT EXISTS (SELECT 1 FROM scheduling.appointment_item_segments WHERE staff_id = '{Elif}' AND staff_busy AND is_active AND during && tstzrange('{Start.Plus(Duration.FromMinutes(50))}', '{Start.Plus(Duration.FromMinutes(80))}'))"))
+                $"SELECT EXISTS (SELECT 1 FROM scheduling.appointment_item_segments WHERE staff_id = '{Defne}' AND staff_busy AND is_active AND during && tstzrange('{Start.Plus(Duration.FromMinutes(50))}', '{Start.Plus(Duration.FromMinutes(80))}'))"))
             .ShouldBeFalse("bekleme dilimi personel-meşgul değildir (M3)");
     }
 
@@ -148,7 +148,7 @@ public sealed class AppointmentPersistenceTests(PostgresFixture db) : IAsyncLife
         {
             var series = AppointmentSeries.Create(
                 ids.New(), BrandA, Branch, Guid.Parse("0193a8f0-0000-7000-8000-00000000ab41"), Guid.Parse("0193a8f0-0000-7000-8000-00000000ab42"),
-                [new SeriesItemTemplate(Service, Elif, 0)], WeeklyRecurrence.Create(4).Value,
+                [new SeriesItemTemplate(Service, Defne, 0)], WeeklyRecurrence.Create(4).Value,
                 new LocalDate(2026, 11, 25), new LocalTime(10, 30), null, new LocalDate(2027, 2, 24), Start);
             context.AppointmentSeries.Add(series);
             var appointment = NewAppointment(BrandA, ids, series.Id);
@@ -160,7 +160,7 @@ public sealed class AppointmentPersistenceTests(PostgresFixture db) : IAsyncLife
         });
 
         var loaded = await InBrandAsync(BrandA, (context, _) => context.AppointmentSeries.SingleAsync(s => s.Id == seriesId, Ct));
-        loaded.TemplateItems.ShouldBe([new SeriesItemTemplate(Service, Elif, 0)]);
+        loaded.TemplateItems.ShouldBe([new SeriesItemTemplate(Service, Defne, 0)]);
         loaded.Rule.IntervalWeeks.ShouldBe(4);
         loaded.LocalStartTime.ShouldBe(new LocalTime(10, 30));
         (await InBrandAsync(BrandA, (context, _) => context.AppointmentAccessCodes.SingleAsync(c => c.Code == code, Ct))).ExpiresUtc
@@ -184,7 +184,7 @@ public sealed class AppointmentPersistenceTests(PostgresFixture db) : IAsyncLife
         {
             var series = AppointmentSeries.Create(
                 ids.New(), BrandA, Branch, Guid.Parse("0193a8f0-0000-7000-8000-00000000ab41"), Guid.Parse("0193a8f0-0000-7000-8000-00000000ab42"),
-                [new SeriesItemTemplate(Service, Elif, 0)], WeeklyRecurrence.Create(1).Value,
+                [new SeriesItemTemplate(Service, Defne, 0)], WeeklyRecurrence.Create(1).Value,
                 new LocalDate(2026, 11, 25), new LocalTime(10, 30), null, new LocalDate(2027, 2, 24), Start);
             context.AppointmentSeries.Add(series);
             var appointment = NewAppointment(BrandA, ids, series.Id);
@@ -212,7 +212,7 @@ public sealed class AppointmentPersistenceTests(PostgresFixture db) : IAsyncLife
 
     private static AppointmentPlan Plan(Instant start) => AppointmentPlanner.Plan(start,
     [
-        new ItemOffer(Service, Elif, "Boya", Money.Try(120_000), Money.Zero(Currency.TRY), 0, 0,
+        new ItemOffer(Service, Defne, "Boya", Money.Try(120_000), Money.Zero(Currency.TRY), 0, 0,
             [new PlannedStage("Uygulama", 45, true), new PlannedStage("Bekleme", 40, false), new PlannedStage("Yıkama ve fön", 35, true)]),
     ]).Value;
 

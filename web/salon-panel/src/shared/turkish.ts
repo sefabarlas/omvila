@@ -13,8 +13,8 @@ function endsWithVowel(word: string): boolean {
 }
 
 /**
- * Yönelme hâli (-e/-a): "Zeynep Aksoy" → "Zeynep Aksoy'a", "Mert Demir" → "Mert Demir'e", "Elif Kaya" →
- * "Elif Kaya'ya". Ek son kelimenin son ünlüsüne uyar; ünlüyle biten kelimeye kaynaştırma "y" gelir.
+ * Yönelme hâli (-e/-a): "Zeynep Aksoy" → "Zeynep Aksoy'a", "Mert Demir" → "Mert Demir'e", "Defne Kaya" →
+ * "Defne Kaya'ya". Ek son kelimenin son ünlüsüne uyar; ünlüyle biten kelimeye kaynaştırma "y" gelir.
  * @param properNoun Özel ad mı (kesme işareti); "Salı" gibi cins adlarda false.
  */
 export function dative(word: string, properNoun = true): string {
@@ -37,7 +37,7 @@ const genitiveVowel: Record<string, string> = {
 };
 
 /**
- * İlgi hâli (-ın/-in/-un/-ün): "Elif Kaya" → "Elif Kaya'nın", "Mert Demir" → "Mert Demir'in", "Can Yücel" →
+ * İlgi hâli (-ın/-in/-un/-ün): "Defne Kaya" → "Defne Kaya'nın", "Mert Demir" → "Mert Demir'in", "Can Yücel" →
  * "Can Yücel'in", "Zeynep Aksoy" → "Zeynep Aksoy'un". Ünlüyle biten kelimeye kaynaştırma "n" gelir.
  */
 export function genitive(word: string): string {

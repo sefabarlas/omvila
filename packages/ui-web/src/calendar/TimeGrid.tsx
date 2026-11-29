@@ -42,7 +42,7 @@ export interface GridColumn {
   key: string;
   staffId: string;
   date: string;
-  /** Boş alan butonlarının ve varsayılan ipucunun adı: "Elif Kaya" veya "Salı, 25 Kasım". */
+  /** Boş alan butonlarının ve varsayılan ipucunun adı: "Defne Kaya" veya "Salı, 25 Kasım". */
   name: string;
   header: ReactNode;
 }

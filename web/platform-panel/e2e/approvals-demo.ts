@@ -13,7 +13,7 @@ export async function fixedScreenClock(page: Page) {
   await page.clock.setFixedTime(screenMs);
 }
 
-export const elifNoticeId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01';
+export const defneNoticeId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01';
 const money = (amountMinor: number) => ({ amountMinor, currency: 'TRY' });
 const daysAgo = (days: number, hour = 11) => {
   const d = new Date(screenMs);
@@ -53,8 +53,8 @@ export function queueDemoBody() {
     smsSenderCount: 1,
     oldestSubmittedUtc: daysAgo(2),
     items: [
-      notice(elifNoticeId, 'Kuaför Elif', daysAgo(2), {
-        transferCode: 'ABN-KE-1125',
+      notice(defneNoticeId, 'Kuaför Defne', daysAgo(2), {
+        transferCode: 'ABN-KD-1125',
         hasReceipt: true,
         candidate: {
           bankTransactionId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa401',
@@ -141,17 +141,17 @@ const candidate = (
 
 export function noticeDetailBody() {
   return {
-    id: elifNoticeId,
+    id: defneNoticeId,
     brandId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001',
-    brandName: 'Kuaför Elif',
+    brandName: 'Kuaför Defne',
     purpose: 'Subscription',
     planName: 'Salon',
     periodStart: '2026-11-01',
     periodEnd: '2026-11-30',
     credits: null,
     expectedAmount: money(100000),
-    transferCode: 'ABN-KE-1125',
-    senderName: 'Elif Kaya',
+    transferCode: 'ABN-KD-1125',
+    senderName: 'Defne Kaya',
     notifiedUtc: daysAgo(2),
     channel: 'Panel',
     status: 'Pending',
@@ -164,7 +164,7 @@ export function noticeDetailBody() {
     resolution: null,
     candidateWindow: { from: dateAgo(4), to: dateAgo(2) },
     candidates: [
-      candidate('1', 'ELİF KAYA', 'ABN-KE-1125', 2, 11, 100000, true, true),
+      candidate('1', 'DEFNE KAYA', 'ABN-KD-1125', 2, 11, 100000, true, true),
       candidate('2', 'KAAN ÖZTÜRK', null, 2, 8, 100000, false, true),
       candidate('3', 'SPA MODA GÜZ. LTD', 'KNT-SM-0412', 3, 13, 50000, false, false),
     ],
@@ -174,7 +174,7 @@ export function noticeDetailBody() {
 
 export async function noticeDetailDemo(page: Page) {
   await fixedScreenClock(page);
-  await respond(page, `/payment-notices/${elifNoticeId}`, noticeDetailBody());
+  await respond(page, `/payment-notices/${defneNoticeId}`, noticeDetailBody());
 }
 
 const subscription = (n: number, brandName: string, patch: Record<string, unknown>) => ({
@@ -206,7 +206,7 @@ export async function subscriptionsDemo(page: Page) {
         creditBalance: 0,
         nextStep: { type: 'ReactivatesOnPayment', date: null },
       }),
-      subscription(3, 'Kuaför Elif', {
+      subscription(3, 'Kuaför Defne', {
         status: 'Trialing',
         trialDaysLeft: 7,
         creditBalance: 1240,
@@ -254,7 +254,7 @@ export async function auditDemo(page: Page) {
         action: 'View',
         entityType: 'Brand',
         entityId: null,
-        brand: brandRef(1, 'Kuaför Elif'),
+        brand: brandRef(1, 'Kuaför Defne'),
         changes: { section: 'Summary' },
       },
       {
@@ -304,7 +304,7 @@ export async function auditDemo(page: Page) {
         action: 'Anonymize',
         entityType: 'BrandCustomer',
         entityId: null,
-        brand: brandRef(1, 'Kuaför Elif'),
+        brand: brandRef(1, 'Kuaför Defne'),
         changes: { count: 1 },
       },
     ],
@@ -369,8 +369,8 @@ export async function bankDemo(page: Page) {
         valueDate: dateAgo(2),
         receivedUtc: daysAgo(2, 11),
         amount: money(100000),
-        senderName: 'ELİF KAYA',
-        description: 'ABN-KE-1125',
+        senderName: 'DEFNE KAYA',
+        description: 'ABN-KD-1125',
         bankReference: '20261118-001204',
         source: 'Import',
         matchedNoticeId: null,
@@ -410,7 +410,7 @@ export async function captureMatch(
   page: Page,
   captured: { body?: unknown; ifMatch?: string | undefined },
 ) {
-  await page.route(`${api}/payment-notices/${elifNoticeId}/match`, async (route) => {
+  await page.route(`${api}/payment-notices/${defneNoticeId}/match`, async (route) => {
     if (route.request().method() === 'OPTIONS') {
       await route.fulfill({
         status: 204,

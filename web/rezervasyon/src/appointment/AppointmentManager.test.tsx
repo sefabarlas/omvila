@@ -101,8 +101,8 @@ describe('Randevum (/r/[code])', () => {
       await screen.findByRole('heading', { level: 1, name: 'Çar 25 Kas · 14:30' }),
     ).toBeTruthy();
     expect(screen.getByText('Randevunuz · Onaylandı')).toBeTruthy();
-    expect(screen.getByText('Kuaför Elif')).toBeTruthy();
-    expect(screen.getByText('Saç kesimi, Fön · Elif Kaya · 1 sa 15 dk')).toBeTruthy();
+    expect(screen.getByText('Kuaför Defne')).toBeTruthy();
+    expect(screen.getByText('Saç kesimi, Fön · Defne Kaya · 1 sa 15 dk')).toBeTruthy();
     const rows = within(screen.getByRole('region', { name: 'Hizmetler ve tutar' }));
     expect(rows.getByText('500 ₺')).toBeTruthy();
     expect(rows.getByText('250 ₺')).toBeTruthy();
@@ -178,7 +178,7 @@ describe('onay bekleyen talep (Dilim 3)', () => {
     if (!card) throw new Error('kart yok');
     expect(
       within(card).getByText(
-        'Kuaför Elif en geç 1 saat 35 dakika içinde yanıtlar. Onaylandığında SMS ile bildireceğiz; yanıt gelmezse talep iptal olur.',
+        'Kuaför Defne en geç 1 saat 35 dakika içinde yanıtlar. Onaylandığında SMS ile bildireceğiz; yanıt gelmezse talep iptal olur.',
       ),
     ).toBeTruthy();
     expect(screen.queryByText('Randevunuz · Onaylandı')).toBeNull();
@@ -191,12 +191,12 @@ describe('onay bekleyen talep (Dilim 3)', () => {
       appointment: () => ({ ...pendingFixture(), holdExpiresUtc: '2026-11-24T06:59:00Z' }),
     });
     renderPage();
-    expect(await screen.findByText(/Kuaför Elif talebinizi inceleyip yanıtlar\./)).toBeTruthy();
+    expect(await screen.findByText(/Kuaför Defne talebinizi inceleyip yanıtlar\./)).toBeTruthy();
   });
 
   it.each([
-    ['DeclinedBySalon', 'Kuaför Elif bu talebi onaylayamadı.'],
-    ['ApprovalExpired', 'Kuaför Elif talebinizi zamanında yanıtlayamadı.'],
+    ['DeclinedBySalon', 'Kuaför Defne bu talebi onaylayamadı.'],
+    ['ApprovalExpired', 'Kuaför Defne talebinizi zamanında yanıtlayamadı.'],
   ] as const)(
     '%s müşteriye "İptal" olarak gösterilir, "reddedildi" yazılmaz (kriter 3, 4)',
     async (reason, text) => {
@@ -207,7 +207,7 @@ describe('onay bekleyen talep (Dilim 3)', () => {
       expect(screen.getByRole('heading', { name: 'Talebiniz iptal edildi' })).toBeTruthy();
       expect(screen.getByText((content) => content.startsWith(text))).toBeTruthy();
       expect(screen.getByRole('link', { name: 'Yeni randevu al' }).getAttribute('href')).toBe(
-        '/kuafor-elif',
+        '/kuafor-defne',
       );
       expect(document.body.textContent).not.toMatch(/redd/i);
       expect(screen.queryByRole('heading', { name: 'Plan değişti mi?' })).toBeNull();
@@ -236,7 +236,7 @@ describe('kapora (Dilim 4)', () => {
     ).toBeTruthy();
     const hero = within(screen.getByRole('region', { name: 'Kapora bekleniyor' }));
     expect(hero.getByText('1 sa 58 dk kaldı')).toBeTruthy();
-    expect(hero.getByText('Çar 25 Kas · 14:30 · Kuaför Elif')).toBeTruthy();
+    expect(hero.getByText('Çar 25 Kas · 14:30 · Kuaför Defne')).toBeTruthy();
     for (const label of ['Alıcı', 'IBAN', 'Açıklama kodu', 'Tutar']) {
       expect(screen.getByRole('button', { name: `Kopyala ${label}` })).toBeTruthy();
     }
@@ -364,7 +364,7 @@ describe('iptal', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Randevuyu iptal et' }));
     const dialog = within(await screen.findByRole('dialog', { name: 'Randevu iptal edilsin mi?' }));
-    expect(dialog.getByText('Kuaför Elif · Çar 25 Kas · 14:30.')).toBeTruthy();
+    expect(dialog.getByText('Kuaför Defne · Çar 25 Kas · 14:30.')).toBeTruthy();
     expect(window.location.search).toBe('?islem=iptal');
     await user.click(dialog.getByRole('radio', { name: 'Planım değişti' }));
     await user.click(dialog.getByRole('button', { name: 'İptal et' }));
@@ -377,7 +377,7 @@ describe('iptal', () => {
     expect(screen.queryByRole('heading', { name: 'Plan değişti mi?' })).toBeNull();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByRole('link', { name: 'Yeni randevu al' }).getAttribute('href')).toBe(
-      '/kuafor-elif',
+      '/kuafor-defne',
     );
   });
 

@@ -23,7 +23,7 @@ public sealed class MyNotificationPreferencesTests(PostgresFixture db) : IAsyncL
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _owner = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _owner = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body;
         _branchId = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
         _ownerUserId = session.GetProperty("user").GetProperty("id").GetString()!;

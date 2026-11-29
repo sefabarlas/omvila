@@ -17,7 +17,7 @@
 |---|---|---|
 | `https://salon.test.omvila.com.tr` | Salon paneli | Telefon + SMS kodu |
 | `https://admin.test.omvila.com.tr` | Platform paneli (iç ekip) | Platform kullanıcısının telefonu + SMS kodu ([Platform kullanıcısı](#platform-kullanıcısı)) |
-| `https://randevu.test.omvila.com.tr` | Rezervasyon sayfası (demo: `/kuafor-elif`) | Açık |
+| `https://randevu.test.omvila.com.tr` | Rezervasyon sayfası (demo: `/kuafor-defne`) | Açık |
 | `https://www.test.omvila.com.tr` | Tanıtım sitesi (statik; robots.txt ve meta robots ile de kapalı) | Açık |
 | `https://api.test.omvila.com.tr` | API | Açık (tarayıcı çapraz köken isteğinde basic auth göndermez); SMS günlüğü yolu bu adreste 404 |
 | `https://sms.test.omvila.com.tr` | Sahte SMS günlüğü (giriş kodları burada) | Basic auth |
@@ -97,11 +97,11 @@ Test sunucusu 21 Kasım 2026'da bu adımlarla kuruldu. Yeniden kurmak veya ikinc
 
 ## Demo verisi
 
-`--role=seed` "Kuaför Elif" markasını ve abonelik durumu örneği iki küçük markayı (Berber Kemal, Nar Güzellik; Dilim 6) kurar. Kuaför Elif: (`kuafor-elif`; Kadıköy ve Nişantaşı şubeleri, 10 hizmet, 15 müşteri, son ve gelecek iki haftanın randevuları, kapora hesabı, 1000 kontör). Kişiler uydurmadır.
+`--role=seed` "Kuaför Defne" markasını ve abonelik durumu örneği iki küçük markayı (Berber Kemal, Nar Güzellik; Dilim 6) kurar. Kuaför Defne: (`kuafor-defne`; Kadıköy ve Nişantaşı şubeleri, 10 hizmet, 15 müşteri, son ve gelecek iki haftanın randevuları, kapora hesabı, 1000 kontör). Kişiler uydurmadır.
 
 | Telefon | Kişi | Rol |
 |---|---|---|
-| 0555 000 00 01 | Elif Kaya | Sahip |
+| 0555 000 00 01 | Defne Kaya | Sahip |
 | 0555 000 00 02 | Mert Demir | Personel |
 | 0555 000 00 03 | Can Yücel | Personel |
 | 0555 000 00 04 | Zeynep Aksoy | Şube yöneticisi (Nişantaşı) |
@@ -111,18 +111,18 @@ Test sunucusu 21 Kasım 2026'da bu adımlarla kuruldu. Yeniden kurmak veya ikinc
 
 Giriş: salon panelinde telefonu yazın, gelen kodu `https://sms.test.omvila.com.tr`'den okuyun (en yeni üstte; `?telefon=05550000001` ile süzülür).
 
-**Kapora (Dilim 4, T-85):** Kapora ve IBAN'da aktif hesap (Elif Kaya, Ziraat Bankası, uydurma test IBAN'ı `TR29 0006 4000 0011 2345 6789 01`, havale süresi 2 saat); politika "Yalnızca riskli müşterilerde", eşik 2 gelmeme; Balyaj %30, Keratin 150 ₺ kapora. Demo randevularında yarından sonraki ilk iki çalışma gününde Elif Kaya ve Zeynep Aksoy'un günün ikinci randevusu sırayla Kapora bekleniyor, Havale bildirildi, Kapora alındı ve Kaporasız onaylandı'dır. Kapora bekleyen ikisi seed'den 2 saat sonra otomatik iptal olur ve müşteriye "kapora gelmedi" SMS'i gider; demodan hemen önce `--reset` çalıştırın.
+**Kapora (Dilim 4, T-85):** Kapora ve IBAN'da aktif hesap (Defne Kaya, Ziraat Bankası, uydurma test IBAN'ı `TR29 0006 4000 0011 2345 6789 01`, havale süresi 2 saat); politika "Yalnızca riskli müşterilerde", eşik 2 gelmeme; Balyaj %30, Keratin 150 ₺ kapora. Demo randevularında yarından sonraki ilk iki çalışma gününde Defne Kaya ve Zeynep Aksoy'un günün ikinci randevusu sırayla Kapora bekleniyor, Havale bildirildi, Kapora alındı ve Kaporasız onaylandı'dır. Kapora bekleyen ikisi seed'den 2 saat sonra otomatik iptal olur ve müşteriye "kapora gelmedi" SMS'i gider; demodan hemen önce `--reset` çalıştırın.
 
 - **KK2'yi denemek:** Gizem Arslan (0555 001 00 01) ve Ece Koç (0555 001 00 02) 2 kez gelmemiştir. Rezervasyon sayfasında bu numarayla Balyaj veya Keratin alın: Havale ekranı açılır; başka numarayla aynı hizmette kapora istenmez. Kod SMS günlüğündedir.
 - IBAN şifreli yazılır: seed, API ve worker'la aynı `TENANCY_IBAN_KEY`'i kullanır (compose'da ortak). Anahtar değişirse demo IBAN'ı okunamaz; `--reset` ile yeniden kurun.
 
-**Dilim 5 (T-114):** geçmişte biten randevular tamamlanmıştır (Nakit, Kart, Havale tahsilatları; Elif Kaya'ya %24 hizmet primi). Paketler: "Fön paketi" (10 seans, satış primi %10) ve "Saç bakımı paketi"; Selin Öztürk'ün paketinde 2 seans kaldı, Derya Şahin'in paketi 10 gün içinde biter, Melis Tunç'a dün paket satıldı. Kasa'da Kadıköy'ün son nakitli günü (genellikle dün) kapatılmıştır, sayılan beklenenden 50 ₺ az. Değerlendirmeler'de altı kayıt (biri yanıtlı, 2 puanlı biri yanıt bekliyor), bekleme listesinde 2 kişi, kapıda sırada bugün 2 bilet (Kadıköy). Şu an süren randevu Geldi'dir: "Tamamla ve ödeme al" onunla denenir. Personel bildirim tercihleri varsayılandır.
+**Dilim 5 (T-114):** geçmişte biten randevular tamamlanmıştır (Nakit, Kart, Havale tahsilatları; Defne Kaya'ya %24 hizmet primi). Paketler: "Fön paketi" (10 seans, satış primi %10) ve "Saç bakımı paketi"; Selin Öztürk'ün paketinde 2 seans kaldı, Derya Şahin'in paketi 10 gün içinde biter, Melis Tunç'a dün paket satıldı. Kasa'da Kadıköy'ün son nakitli günü (genellikle dün) kapatılmıştır, sayılan beklenenden 50 ₺ az. Değerlendirmeler'de altı kayıt (biri yanıtlı, 2 puanlı biri yanıt bekliyor), bekleme listesinde 2 kişi, kapıda sırada bugün 2 bilet (Kadıköy). Şu an süren randevu Geldi'dir: "Tamamla ve ödeme al" onunla denenir. Personel bildirim tercihleri varsayılandır.
 
 **Dilim 6 (T-131):** üç abonelik durumu ve platform panelinin kuyrukları.
 
 | Marka | Abonelik | Ne görülür |
 |---|---|---|
-| Kuaför Elif | Denemede | Bekleyen kontör havalesi (en küçük paket, `KNT-` kodu), bekleyen SMS gönderen adı başvurusu (`KUAFORELIF`), Elif Kaya'da Google Takvim bağlı (sahte sağlayıcı), Ayarlar → Roller'de beş kullanıcı |
+| Kuaför Defne | Denemede | Bekleyen kontör havalesi (en küçük paket, `KNT-` kodu), bekleyen SMS gönderen adı başvurusu (`KUAFORDEFNE`), Defne Kaya'da Google Takvim bağlı (sahte sağlayıcı), Ayarlar → Roller'de beş kullanıcı |
 | Berber Kemal | Ödeme gecikti (deneme 3 gün önce bitti; 4 gün sonra salt okunur) | Turuncu şerit; bekleyen abonelik havalesi ve iki aday banka hareketi: açıklamasında `ABN-` kodu olan ve olmayan (tutarı 50 ₺ eksik) |
 | Nar Güzellik | Aktif (havalesi eşleşti) | Eşleşmiş bildirim ve banka hareketi, denetim kaydında eşleştirme |
 

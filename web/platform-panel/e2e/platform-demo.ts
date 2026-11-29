@@ -86,7 +86,7 @@ export async function brandsDemo(page: Page) {
   await respond(page, '/brands*', {
     counts: { active: 412, trialing: 64 },
     items: [
-      brand(1, 'Kuaför Elif', 'hair_salon', 'İstanbul', 'Salon', 'Trialing', {
+      brand(1, 'Kuaför Defne', 'hair_salon', 'İstanbul', 'Salon', 'Trialing', {
         trialDaysLeft: 9,
         branchCount: 2,
         appointmentsThisMonth: 412,

@@ -9,7 +9,7 @@ import 'prism.dart';
 // Uçtan uca: gerçek uygulama, gerçek router ve depolar, Prism mock
 // (docs/standartlar/test-stratejisi.md). Çalıştırma: mobile/musteri/AGENTS.md
 // § Komutlar. Ekranlardaki veriler sözleşme örneklerinden gelir (Merve,
-// Kuaför Elif).
+// Kuaför Defne).
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -41,11 +41,11 @@ void main() {
     // Randevu al: salon (meListBrands) → hizmet → kişi → saat → onay
     // (publicCreateAppointment, müşteri jetonuyla).
     await tapText(tester, 'Yeni randevu al', expect: 'Hangi salon?');
-    await tapText(tester, 'Kuaför Elif', expect: 'Saç kesimi');
+    await tapText(tester, 'Kuaför Defne', expect: 'Saç kesimi');
     expect(find.text('Hizmet seçin'), findsOneWidget);
     await tapText(tester, 'Saç kesimi');
     await tapText(tester, 'Devam et', expect: 'Kimden olsun?');
-    await tapText(tester, 'Elif Kaya');
+    await tapText(tester, 'Defne Kaya');
     await tapText(tester, 'Devam et', expect: 'Ne zaman?');
     await tapText(tester, '14:30');
     await tapText(tester, 'Devam et', expect: 'Son kontrol');

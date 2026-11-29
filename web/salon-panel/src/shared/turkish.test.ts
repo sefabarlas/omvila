@@ -7,7 +7,7 @@ describe('yönelme eki', () => {
     ['Zeynep Aksoy', "Zeynep Aksoy'a"],
     ['Mert Demir', "Mert Demir'e"],
     ['Can Yücel', "Can Yücel'e"],
-    ['Elif Kaya', "Elif Kaya'ya"],
+    ['Defne Kaya', "Defne Kaya'ya"],
     ['Deniz Acar', "Deniz Acar'a"],
     ['Tuna Oral', "Tuna Oral'a"],
     ['Buse Kaya', "Buse Kaya'ya"],
@@ -28,10 +28,10 @@ describe('yönelme eki', () => {
   });
 });
 
-// Kural: salon-paneli/OdemeAl ("Elif Kaya'nın primi hak edilir").
+// Kural: salon-paneli/OdemeAl ("Defne Kaya'nın primi hak edilir").
 describe('ilgi eki', () => {
   it.each([
-    ['Elif Kaya', "Elif Kaya'nın"],
+    ['Defne Kaya', "Defne Kaya'nın"],
     ['Mert Demir', "Mert Demir'in"],
     ['Can Yücel', "Can Yücel'in"],
     ['Zeynep Aksoy', "Zeynep Aksoy'un"],
@@ -83,7 +83,7 @@ describe('sayının yönelme eki', () => {
 describe('tamlayan ve belirtme ekleri', () => {
   it.each([
     ['Selin Öztürk', "Selin Öztürk'ün"],
-    ['Elif Kaya', "Elif Kaya'nın"],
+    ['Defne Kaya', "Defne Kaya'nın"],
     ['Tuna Oral', "Tuna Oral'ın"],
     ['Mert Demir', "Mert Demir'in"],
     ['Gül Ufuk', "Gül Ufuk'un"],

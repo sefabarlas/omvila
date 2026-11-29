@@ -78,7 +78,7 @@ export function SmsSenderModal({ open, onClose }: SmsSenderModalProps) {
       <form id={formId} noValidate onSubmit={(e) => void onSubmit(e)}>
         <TextField
           label="Gönderen adı"
-          placeholder="KUAFORELIF"
+          placeholder="KUAFORDEFNE"
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}

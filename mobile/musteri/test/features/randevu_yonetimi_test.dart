@@ -91,7 +91,7 @@ void main() {
         ..detail = detay();
       await tester.tap(find.text('Tekrar dene'));
       await settle(tester);
-      expect(find.text('Kuaför Elif'), findsOneWidget);
+      expect(find.text('Kuaför Defne'), findsOneWidget);
     });
 
     testWidgets('kalemler, kapora, süre notu, Ara ve Yol tarifi', (
@@ -110,7 +110,7 @@ void main() {
       expect(find.text('Onaylandı'), findsOneWidget);
       expect(find.text("1 sa 15 dk · 15:45'te biter"), findsOneWidget);
       expect(find.text('Moda Cad. 42, Kadıköy'), findsOneWidget);
-      expect(find.text('Saç kesimi · Elif'), findsOneWidget);
+      expect(find.text('Saç kesimi · Defne'), findsOneWidget);
       expect(find.text('150\u00a0₺ alındı · havale'), findsOneWidget);
       expect(find.text('500\u00a0₺'), findsOneWidget);
       expect(
@@ -139,7 +139,7 @@ void main() {
       expect(find.text('Randevu iptal edilsin mi?'), findsOneWidget);
       expect(
         find.text(
-          'Kuaför Elif · Yarın 14:30. Saatiniz başka bir müşteriye açılır.',
+          'Kuaför Defne · Yarın 14:30. Saatiniz başka bir müşteriye açılır.',
         ),
         findsOneWidget,
       );
@@ -185,7 +185,7 @@ void main() {
       expect(find.text('Saat değişikliği için geç kaldınız'), findsOneWidget);
       expect(
         find.text(
-          'Kuaför Elif, randevudan 12 saat öncesine kadar değişiklik kabul '
+          'Kuaför Defne, randevudan 12 saat öncesine kadar değişiklik kabul '
           'ediyor. Randevunuza 18 saat kaldı.',
         ),
         findsOneWidget,
@@ -327,7 +327,7 @@ void main() {
       );
       expect(find.text('KAPORA BEKLENİYOR'), findsOneWidget);
       expect(find.text('1 sa 58 dk kaldı'), findsOneWidget);
-      expect(find.text('Elif Kaya'), findsOneWidget);
+      expect(find.text('Defne Kaya'), findsOneWidget);
       expect(find.text('TR12 0006 4000 0011 2345 6789 01'), findsOneWidget);
       expect(find.text('OMV-7K2X'), findsOneWidget);
       await tester.tap(find.bySemanticsLabel('IBAN kopyala'));
@@ -446,9 +446,9 @@ void main() {
       await tester.tap(find.text('Yol tarifi'));
       await tester.tap(find.text('Paylaş'));
       await tester.pump();
-      expect(deps.external.calendar.single.title, 'Kuaför Elif randevusu');
+      expect(deps.external.calendar.single.title, 'Kuaför Defne randevusu');
       expect(deps.external.urls, hasLength(1));
-      expect(copied.single, contains('Kuaför Elif randevusu'));
+      expect(copied.single, contains('Kuaför Defne randevusu'));
     });
 
     testWidgets('hata', (tester) async {
@@ -546,8 +546,8 @@ void main() {
     testWidgets('puan, personel, yorum ve gönderim', (tester) async {
       final repo = FakeAppointmentsRepository()..review = degerlendirme();
       await _pump(tester, const DegerlendirEkrani(appointmentId: 'g1'), repo);
-      expect(find.text("Kuaför Elif'te nasıldı?"), findsOneWidget);
-      expect(find.text('Boya ve fön · Elif Kaya · 12 Kasım'), findsOneWidget);
+      expect(find.text("Kuaför Defne'de nasıldı?"), findsOneWidget);
+      expect(find.text('Boya ve fön · Defne Kaya · 12 Kasım'), findsOneWidget);
       expect(find.text('Sizi bu randevuda ağırlayan kişi'), findsOneWidget);
       expect(
         find.text(

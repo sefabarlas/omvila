@@ -24,7 +24,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _balyaj = null!;
     private int _requests;
 
@@ -38,10 +38,10 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
             ["Auth:PublicBookingTokenMinutes"] = "600",
         });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -49,8 +49,8 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
 
         (await _api.WriteAsync(HttpMethod.Put, BankPath, Account("tr29 0006 4000 0011 2345 6789 01"), _token, "W/\"0\"")).Status.ShouldBe(200);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
@@ -63,7 +63,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit", percent = 30 },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
 
         // Marka varsayılanı: RiskyCustomersOnly, eşik 2. Riskli müşteri 2 kez gelmemiş.
@@ -92,7 +92,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
         var code = deposit.GetProperty("transferCode").GetString()!;
         TransferCodePattern().IsMatch(code).ShouldBeTrue(code);
         var instructions = deposit.GetProperty("instructions");
-        instructions.GetProperty("accountHolderName").GetString().ShouldBe("Elif Kaya");
+        instructions.GetProperty("accountHolderName").GetString().ShouldBe("Defne Kaya");
         instructions.GetProperty("bankName").GetString().ShouldBe("Ziraat Bankası");
         instructions.GetProperty("iban").GetString().ShouldBe("TR29 0006 4000 0011 2345 6789 01");
         instructions.GetProperty("amount").GetProperty("amountMinor").GetInt64().ShouldBe(84000);
@@ -104,7 +104,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
         // T-81: kaporalı talepte "Talebiniz alındı" yerine yalnız deposit.awaiting (her zaman SMS), personele onay bildirimi.
         await DispatchAsync();
         (await SentBodiesAsync(RiskyPhone, code)).ShouldBe(
-            $"Kuaför Elif: Cum 27 Kas 14:30 için 840 TL kaporayı 2 saat içinde gönderin. IBAN TR290006400000112345678901, Elif Kaya, açıklama {code}");
+            $"Kuaför Defne: Cum 27 Kas 14:30 için 840 TL kaporayı 2 saat içinde gönderin. IBAN TR290006400000112345678901, Defne Kaya, açıklama {code}");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'appointment.requested'")).ShouldBe(0);
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.in_app_notifications WHERE event_code = 'staff.approval_needed'")).ShouldBe(1);
     }
@@ -186,7 +186,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
             brandCustomerId = risky,
             channel = "Phone",
             startUtc = FridayAt1430,
-            items = new[] { new { serviceId = _balyaj, staffId = _elif } },
+            items = new[] { new { serviceId = _balyaj, staffId = _defne } },
         });
 
         created.Status.ShouldBe(201, created.Body.ToString());
@@ -234,8 +234,8 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
     private static string Iso(Instant at) => NodaTime.Text.InstantPattern.General.Format(at);
 
     private static object Account(string? iban, int window = 120) => iban is null
-        ? new { accountHolderName = "Elif Kaya", bankName = "Ziraat Bankası", transferCodePrefix = "OMV", transferWindowMinutes = window }
-        : new { accountHolderName = "Elif Kaya", bankName = "Ziraat Bankası", iban, transferCodePrefix = "OMV", transferWindowMinutes = window };
+        ? new { accountHolderName = "Defne Kaya", bankName = "Ziraat Bankası", transferCodePrefix = "OMV", transferWindowMinutes = window }
+        : new { accountHolderName = "Defne Kaya", bankName = "Ziraat Bankası", iban, transferCodePrefix = "OMV", transferWindowMinutes = window };
 
     private async Task DispatchAsync()
     {
@@ -251,7 +251,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
     private async Task<ManageApi.Response> CreateAsync(string phone, string fullName) =>
         await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", new
         {
-            items = new[] { new { serviceId = _balyaj, staffId = _elif } },
+            items = new[] { new { serviceId = _balyaj, staffId = _defne } },
             sameStaffForAll = true,
             startUtc = FridayAt1430,
             fullName,

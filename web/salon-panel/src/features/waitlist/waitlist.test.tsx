@@ -13,7 +13,7 @@ import { preferenceLabel, waitingSinceLabel } from './labels';
 // Saat: Çarşamba 25 Kasım 2026, 12:00 İstanbul (listenin generatedUtc'si de bu an).
 afterEach(cleanup);
 
-const elif = '0193a8f0-0000-7000-8000-0000000000c1';
+const defne = '0193a8f0-0000-7000-8000-0000000000c1';
 const haircut = '0193a8f0-0000-7000-8000-0000000000f1';
 
 function openWaitlist(options: FakeApiOptions = {}) {
@@ -43,9 +43,9 @@ describe('bekleme listesi', () => {
 
     const rows = within(table).getAllByRole('row').slice(1);
     expect(rows.map((row) => row.textContent)).toEqual([
-      expect.stringMatching(/^NANur Ateş3 gündür bekliyorFönPer–Cum · sabahElifTeklif gönderildi/),
+      expect.stringMatching(/^NANur Ateş3 gündür bekliyorFönPer–Cum · sabahDefneTeklif gönderildi/),
       expect.stringMatching(
-        /^TETuğba Er6 gündür bekliyorKeratinHerhangi bir gün · öğleden sonra veya akşamElifBekliyor/,
+        /^TETuğba Er6 gündür bekliyorKeratinHerhangi bir gün · öğleden sonra veya akşamDefneBekliyor/,
       ),
       expect.stringMatching(/^KPKaan Polat2 gündür bekliyorSakal ve kesimCmtMertBekliyor/),
       expect.stringMatching(
@@ -87,7 +87,7 @@ describe('bekleme listesi', () => {
     });
     expect(screen.getAllByText('Teklif gönderildi')).toHaveLength(3);
     const path = `/api/v1/manage/waitlist/${waitlistIds.tugba}/offer`;
-    expect(calls[path]).toEqual([{ startUtc: '2026-11-25T11:30:00.000Z', staffId: elif }]);
+    expect(calls[path]).toEqual([{ startUtc: '2026-11-25T11:30:00.000Z', staffId: defne }]);
     expect(calls[`POST ${path} If-Match`]).toEqual(['W/"1"']);
   });
 
@@ -179,7 +179,7 @@ describe('bekleme listesi', () => {
     renderApp('/bekleme', {
       session: sessionFixture({
         permissions: staffPermissions,
-        membership: { role: 'Staff', branchIds: [], staffId: elif },
+        membership: { role: 'Staff', branchIds: [], staffId: defne },
       }),
     });
     expect(

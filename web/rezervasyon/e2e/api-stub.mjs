@@ -1,6 +1,6 @@
 // Uçtan uca testlerin API önü: salon kartı (publicGetBrand) sunucuda okunduğu için page.route ile yanıtlanamaz.
 // Bu küçük sunucu salon kartlarını test verisiyle verir, diğer her isteği olduğu gibi Prism mock'a iletir.
-// Kurgusal salonlar: kuafor-elif (tek şube), kuafor-elif-subeler (iki şube, Sube.png), kuafor-elif-kapali
+// Kurgusal salonlar: kuafor-defne (tek şube), kuafor-defne-subeler (iki şube, Sube.png), kuafor-defne-kapali
 // (online randevu kapalı, Durumlar.png). Bağımlılık yok (node:http).
 import http from 'node:http';
 
@@ -25,8 +25,8 @@ const branch = (overrides) => ({
 
 const brand = (overrides) => ({
   id: '0190a000-0000-7000-8000-000000000001',
-  name: 'Kuaför Elif',
-  slug: 'kuafor-elif',
+  name: 'Kuaför Defne',
+  slug: 'kuafor-defne',
   shortDescription: 'Saç, bakım ve makyajda 12 yıllık deneyim.',
   logoUrl: null,
   industryLabel: 'Saç, bakım, makyaj',
@@ -39,9 +39,9 @@ const brand = (overrides) => ({
 });
 
 const brands = {
-  'kuafor-elif': brand({}),
-  'kuafor-elif-subeler': brand({
-    slug: 'kuafor-elif-subeler',
+  'kuafor-defne': brand({}),
+  'kuafor-defne-subeler': brand({
+    slug: 'kuafor-defne-subeler',
     branches: [
       branch({}),
       branch({
@@ -58,7 +58,7 @@ const brands = {
       }),
     ],
   }),
-  'kuafor-elif-kapali': brand({ slug: 'kuafor-elif-kapali', bookingEnabled: false }),
+  'kuafor-defne-kapali': brand({ slug: 'kuafor-defne-kapali', bookingEnabled: false }),
 };
 
 const brandPath = /^\/api\/v1\/public\/brands\/([a-z0-9-]+)$/;

@@ -38,7 +38,7 @@ void main() {
       );
       final booking =
           FakeBookingRepository(
-              catalogValue: kuaforElifKatalog(depositLira: 150),
+              catalogValue: kuaforDefneKatalog(depositLira: 150),
               dayResult: gunler(),
               slotResult: saatler(),
             )
@@ -51,18 +51,18 @@ void main() {
           store: signedInStore(),
           appointments: appointments,
           booking: booking,
-          brands: FakeBrandsRepository(brands: [brand('Kuaför Elif')]),
+          brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
         ),
       );
 
       await _tap(tester, 'Yeni randevu al');
       expect(find.text('Hangi salon?'), findsOneWidget);
-      await _tap(tester, 'Kuaför Elif');
+      await _tap(tester, 'Kuaför Defne');
       expect(find.text('Hizmet seçin'), findsOneWidget);
       await _tap(tester, 'Saç kesimi');
       await _tap(tester, 'Devam et');
       expect(find.text('Kimden olsun?'), findsOneWidget);
-      await _tap(tester, 'Elif Kaya');
+      await _tap(tester, 'Defne Kaya');
       await _tap(tester, 'Devam et');
       expect(find.text('Ne zaman?'), findsOneWidget);
       await _tap(tester, '14:30');
@@ -83,7 +83,7 @@ void main() {
       expect(find.text('Randevunuz onaylandı'), findsNothing);
       await _tap(tester, 'Randevularıma dön');
       expect(find.text('Merhaba Merve'), findsOneWidget);
-      expect(booking.created.single.$1.items.single.staffId, 'elif');
+      expect(booking.created.single.$1.items.single.staffId, 'defne');
     },
   );
 

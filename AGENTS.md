@@ -72,6 +72,7 @@ Dal, commit ve PR biçimi: [docs/standartlar/git-akisi.md](docs/standartlar/git-
 - **Boş durum:** her listenin boş hâli vardır; sahte sayı, sayaç veya rozet gösterilmez.
 - **Sabit değer yok:** süre, eşik, fiyat kodda yazılmaz. `sureler-ve-ayarlar.md`'deki ayardan veya veriden okunur. Köşeli parantezli yer tutucular (`[AYLIK FİYAT]`…) kodda geçmez.
 - **Gizlilik:** telefon, ad, IBAN, not içeriği günlüğe yazılmaz. Test verisinde gerçek kişi yok.
+- **Yasaklı ad:** `scripts/check_forbidden_names.py`'deki listede olan adlar demo, test, belge ve örnek verilerde hiçbir yerde kullanılmaz (ürün sahibi kararı, T-133); demo sahibinin adı uydurma "Defne Kaya"dır. CI bu betikle denetler.
 
 ## 6. Yasaklar
 - Sözleşmeyi atlayıp elle `fetch`/`http` ile API çağırmak; üretilmiş istemci kodunu elle düzenlemek.
@@ -99,6 +100,7 @@ pnpm turbo build test lint                 # tüm web paketleri
 (cd api && dotnet test --solution Omvila.slnx)   # backend testleri
 melos bootstrap && melos run test          # Flutter paketleri
 python3 scripts/check_no_payments.py       # ödeme SDK'sı / kart formu taraması (kural 1; CI `odeme-taramasi`)
+python3 scripts/check_forbidden_names.py   # yasaklı ad taraması (T-133; CI `odeme-taramasi` işinde)
 ```
 Projeye özel komutlar ilgili `AGENTS.md`'dedir.
 

@@ -118,7 +118,7 @@ class _Gorsel extends StatelessWidget {
                   ikon: LucideIcons.calendarCheck,
                   ikonZemin: r.blokMarka,
                   baslik: 'OMVILA',
-                  metin: "Yarın 14:30'da Kuaför Elif'te randevunuz var.",
+                  metin: "Yarın 14:30'da Kuaför Defne'de randevunuz var.",
                   zaman: 'şimdi',
                 ),
                 const SizedBox(height: OmvilaBosluk.bosluk6),

@@ -66,7 +66,7 @@ void main() {
       );
       expect(find.text('2 aktif paket'), findsOneWidget);
       expect(find.text('Fön paketi'), findsOneWidget);
-      expect(find.text('Kuaför Elif · Kadıköy'), findsOneWidget);
+      expect(find.text('Kuaför Defne · Kadıköy'), findsOneWidget);
       expect(find.text('Spa Moda'), findsOneWidget);
       expect(find.text('Az kaldı'), findsNWidgets(2));
       expect(find.textContaining('/ 5 seans kaldı'), findsOneWidget);
@@ -74,7 +74,7 @@ void main() {
       expect(find.text('Son kullanım 15 Mart 2027'), findsOneWidget);
       expect(find.text('Biten paketler'), findsOneWidget);
       expect(find.text('Cilt bakımı · 4 seans'), findsOneWidget);
-      expect(find.text("Kuaför Elif · Eylül'de bitti"), findsOneWidget);
+      expect(find.text("Kuaför Defne · Eylül'de bitti"), findsOneWidget);
       expect(find.text('Bitti'), findsOneWidget);
     });
 
@@ -192,7 +192,7 @@ void main() {
     TestDeps deps({AppConfig? config}) => TestDeps(
       brands: FakeBrandsRepository(
         brands: [
-          brand('Kuaför Elif'),
+          brand('Kuaför Defne'),
           brand('Nail Studio', slug: 'nail-studio'),
         ],
       ),
@@ -222,7 +222,7 @@ void main() {
 
     testWidgets('salona dokununca randevu alma başlar', (tester) async {
       await _pump(tester, const ProfilEkrani(), deps());
-      await tester.tap(find.text('Kuaför Elif'));
+      await tester.tap(find.text('Kuaför Defne'));
       await tester.pumpAndSettle();
       expect(find.text('adres:${Routes.yrHizmet}'), findsOneWidget);
     });
@@ -370,7 +370,7 @@ void main() {
       final repo = FakeProfileRepository(consentList: izinler())
         ..consentUpdateError = _server;
       await _pump(tester, const IzinlerEkrani(), TestDeps(profile: repo));
-      await tester.tap(find.text('Kuaför Elif'));
+      await tester.tap(find.text('Kuaför Defne'));
       await tester.pumpAndSettle();
       expect(find.text('Bir sorun oluştu. Tekrar deneyin.'), findsOneWidget);
       expect(tester.widget<Switch>(find.byType(Switch).first).value, isTrue);
@@ -412,7 +412,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.textContaining('Kuaför Elif · 25 Kas, Nail Studio Moda · 3 Ara'),
+        find.textContaining('Kuaför Defne · 25 Kas, Nail Studio Moda · 3 Ara'),
         findsOneWidget,
       );
       expect(find.text('SİLİNENLER'), findsOneWidget);

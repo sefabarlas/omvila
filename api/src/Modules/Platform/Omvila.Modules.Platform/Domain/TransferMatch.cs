@@ -24,7 +24,7 @@ internal readonly record struct TransferMatch(bool CodeFound, bool AmountMatches
     public static TransferMatch Compare(string transferCode, long? expectedAmountMinor, string? description, long amountMinor) =>
         new(ContainsCode(description, transferCode), expectedAmountMinor is { } expected && expected == amountMinor);
 
-    /// <summary>Kod açıklamada geçiyor mu ("abn ke 1125", "ABNKE1125" ve "ABN-KE-1125" aynıdır).</summary>
+    /// <summary>Kod açıklamada geçiyor mu ("abn kd 1125", "ABNKD1125" ve "ABN-KD-1125" aynıdır).</summary>
     public static bool ContainsCode(string? description, string transferCode)
     {
         var code = Normalize(transferCode);

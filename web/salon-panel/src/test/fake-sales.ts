@@ -32,7 +32,7 @@ const rows: Row[] = [
     'Selin Öztürk',
     { serviceNames: ['Boya', 'Fön'], isBalanceAfterDeposit: true },
     'Card',
-    'Elif Kaya',
+    'Defne Kaya',
     124000,
   ],
   ['11:40', 'Okan Er', { serviceNames: ['Saç kesimi'] }, 'Cash', 'Mert Demir', 45000],
@@ -52,7 +52,7 @@ const rows: Row[] = [
     null,
     15000,
   ],
-  ['10:20', 'Ayşe Yılmaz', { serviceNames: ['Saç kesimi'] }, 'Cash', 'Elif Kaya', 45000],
+  ['10:20', 'Ayşe Yılmaz', { serviceNames: ['Saç kesimi'] }, 'Cash', 'Defne Kaya', 45000],
   ['10:05', 'Can Demir', { serviceNames: ['Sakal ve kesim'] }, 'Card', 'Mert Demir', 55000],
   [
     '09:50',
@@ -192,7 +192,7 @@ export function createSalesFake(session: ManageSession, options: SalesFakeOption
                 differenceMinor: -5000,
                 difference: 'Shortage',
                 differenceNote: 'Bozuk para verildi',
-                closedByName: 'Elif Kaya',
+                closedByName: 'Defne Kaya',
                 closedUtc: localDateTimeToUtc(date, '19:10', tz),
               },
             }

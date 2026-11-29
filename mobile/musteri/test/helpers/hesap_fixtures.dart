@@ -6,7 +6,7 @@ import 'fixtures.dart';
 // Paketler, ödemeler, profil, izinler, bildirimler ve bekleme teklifi test
 // verisi (gerçek kişi yok). "Şimdi": 24 Kasım 2026 20:30 İstanbul.
 
-MeBrandRef ref(String name, [String slug = 'kuafor-elif']) =>
+MeBrandRef ref(String name, [String slug = 'kuafor-defne']) =>
     MeBrandRef(id: 'brand-$slug', name: name, slug: slug);
 
 MePackage paket(
@@ -49,7 +49,7 @@ MePackageList paketler() => MePackageList(
   items: [
     paket(
       'Fön paketi',
-      brand: ref('Kuaför Elif'),
+      brand: ref('Kuaför Defne'),
       total: 5,
       left: 2,
       low: true,
@@ -65,7 +65,7 @@ MePackageList paketler() => MePackageList(
     ),
     paket(
       'Cilt bakımı',
-      brand: ref('Kuaför Elif'),
+      brand: ref('Kuaför Defne'),
       total: 4,
       left: 0,
       usable: false,
@@ -118,7 +118,7 @@ MePaymentPage odemeler({String? next}) => MePaymentPage(
     odeme(
       'p2',
       kind: MePaymentKind.deposit,
-      brand: ref('Kuaför Elif'),
+      brand: ref('Kuaför Defne'),
       lira: 150,
       at: '2026-11-24T09:00:00Z',
       appointmentStart: '2026-11-26T11:00:00Z',
@@ -126,7 +126,7 @@ MePaymentPage odemeler({String? next}) => MePaymentPage(
     odeme(
       'p3',
       kind: MePaymentKind.appointmentPayment,
-      brand: ref('Kuaför Elif'),
+      brand: ref('Kuaför Defne'),
       lira: 1240,
       at: '2026-11-12T12:00:00Z',
       method: PaymentMethod.card,
@@ -143,7 +143,7 @@ MePaymentPage odemeler({String? next}) => MePaymentPage(
     odeme(
       'p5',
       kind: MePaymentKind.packagePurchase,
-      brand: ref('Kuaför Elif'),
+      brand: ref('Kuaför Defne'),
       lira: 1000,
       at: '2026-10-02T09:00:00Z',
       packageName: 'Fön paketi',
@@ -164,7 +164,7 @@ MeProfile profil({String? name = 'Merve Yıldız', String? email}) => MeProfile(
 
 List<MeConsent> izinler() => [
   MeConsent(
-    brand: ref('Kuaför Elif'),
+    brand: ref('Kuaför Defne'),
     marketingGranted: true,
     updatedUtc: DateTime.parse('2026-10-01T09:00:00Z'),
   ),
@@ -214,7 +214,7 @@ MeNotificationPage bildirimler() => MeNotificationPage(
       'n1',
       event: MeNotificationEvent.appointmentPeriodConfirmed,
       title: 'Randevunuz onaylandı',
-      body: 'Kuaför Elif · Yarın 14:30. Görüşmek üzere.',
+      body: 'Kuaför Defne · Yarın 14:30. Görüşmek üzere.',
       at: '2026-11-24T09:00:00Z',
       target: MeNotificationTarget(
         type: MeNotificationTargetTypeEnum.appointment,
@@ -239,7 +239,7 @@ MeNotificationPage bildirimler() => MeNotificationPage(
       'n3',
       event: MeNotificationEvent.reviewPeriodInvite,
       title: 'Nasıldı?',
-      body: "Kuaför Elif'teki randevunuzu değerlendirin.",
+      body: "Kuaför Defne'deki randevunuzu değerlendirin.",
       at: '2026-11-12T15:00:00Z',
       read: true,
       target: MeNotificationTarget(
@@ -287,7 +287,7 @@ PublicWaitlistOffer teklif({
 
 DeletionPreview silmeOnizleme({bool upcoming = true, int packages = 1}) =>
     DeletionPreview(
-      upcoming: upcoming ? [yarinKuaforElif, nailStudio] : const [],
+      upcoming: upcoming ? [yarinKuaforDefne, nailStudio] : const [],
       usablePackages: packages,
     );
 
@@ -302,7 +302,7 @@ PublicWaitlistEntry beklemeKaydi() => PublicWaitlistEntry(
   id: 'wl-1',
   accessCode: 'W3nB8xQ2',
   status: WaitlistEntryStatus.waiting,
-  branchId: 'br-kuafor-elif',
+  branchId: 'br-kuafor-defne',
   timeZone: 'Europe/Istanbul',
   serviceNames: const ['Saç kesimi'],
   acceptOtherStaff: false,

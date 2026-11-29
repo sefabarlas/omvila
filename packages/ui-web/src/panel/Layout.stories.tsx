@@ -96,7 +96,7 @@ export const Panel = () => {
         ]}
         branchId={branch}
         onBranchChange={setBranch}
-        user={{ name: 'Elif Kaya', role: 'İşletme sahibi' }}
+        user={{ name: 'Defne Kaya', role: 'İşletme sahibi' }}
         theme={{ preference: theme, onChange: setTheme }}
         onSignOut={() => undefined}
       />

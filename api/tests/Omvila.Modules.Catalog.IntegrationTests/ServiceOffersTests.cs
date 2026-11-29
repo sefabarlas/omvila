@@ -9,7 +9,7 @@ namespace Omvila.Modules.Catalog.IntegrationTests;
 
 // Kural: alan-modeli.md § BranchServicePrice "Fiyat ve süre çözümü" (şube fiyatı + personel ek ücreti; personel süresi
 // son personel-meşgul aşamaya), § ServiceStage (aşamasız hizmet tek örtük aşama), § ServiceStaff (hizmeti yalnız
-// atanmış personel verir); dilim-02 kabul kriteri 2 (Elif'in ek ücreti ve Nişantaşı şube fiyatı kalem fiyatına yansır).
+// atanmış personel verir); dilim-02 kabul kriteri 2 (Defne'nin ek ücreti ve Nişantaşı şube fiyatı kalem fiyatına yansır).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
@@ -21,7 +21,7 @@ public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
     private static readonly Guid Haircut = Guid.Parse("0193a8f0-0000-7000-8000-00000000d052");
     private static readonly Guid Kadikoy = Guid.Parse("0193a8f0-0000-7000-8000-00000000d0b1");
     private static readonly Guid Nisantasi = Guid.Parse("0193a8f0-0000-7000-8000-00000000d0b2");
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-00000000d0e1");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-00000000d0e1");
     private static readonly Guid Zeynep = Guid.Parse("0193a8f0-0000-7000-8000-00000000d0e2");
 
     private ServiceProvider _services = null!;
@@ -47,8 +47,8 @@ public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
                   (gen_random_uuid(), '{Brand}', '{Nisantasi}', '{Color}', 130000, NULL, true),
                   (gen_random_uuid(), '{Brand}', '{Nisantasi}', '{Haircut}', 55000, 50, true);
                 INSERT INTO catalog.service_staff (id, brand_id, service_id, staff_id, duration_override_minutes, surcharge_minor, is_active) VALUES
-                  (gen_random_uuid(), '{Brand}', '{Color}', '{Elif}', 130, 30000, true),
-                  (gen_random_uuid(), '{Brand}', '{Haircut}', '{Elif}', NULL, 0, true),
+                  (gen_random_uuid(), '{Brand}', '{Color}', '{Defne}', 130, 30000, true),
+                  (gen_random_uuid(), '{Brand}', '{Haircut}', '{Defne}', NULL, 0, true),
                   (gen_random_uuid(), '{Brand}', '{Haircut}', '{Zeynep}', NULL, 0, true);
                 """, connection);
             await command.ExecuteNonQueryAsync(Ct);
@@ -62,7 +62,7 @@ public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task BranchPrice_PlusStaffSurcharge_AndStaffDurationOnTheLastBusyStage()
     {
-        var offer = (await ResolveAsync(Brand, Nisantasi, Color, Elif)).Value;
+        var offer = (await ResolveAsync(Brand, Nisantasi, Color, Defne)).Value;
 
         offer.Price.ShouldBe(Money.Try(160_000));
         offer.StaffSurcharge.ShouldBe(Money.Try(30_000));
@@ -88,7 +88,7 @@ public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task BranchDurationOverride_AppliesWhenStaffHasNone()
     {
-        var offer = (await ResolveAsync(Brand, Nisantasi, Haircut, Elif)).Value;
+        var offer = (await ResolveAsync(Brand, Nisantasi, Haircut, Defne)).Value;
 
         offer.Price.ShouldBe(Money.Try(55_000));
         offer.DurationMinutes.ShouldBe(50);
@@ -112,7 +112,7 @@ public sealed class ServiceOffersTests(PostgresFixture db) : IAsyncLifetime
         await session.BeginAsync(Ct);
 
         var results = await scope.ServiceProvider.GetRequiredService<IServiceOffers>().ResolveAsync(
-            Brand, Nisantasi, [new(Haircut, Elif), new(Color, Zeynep), new(Color, Elif)], Ct);
+            Brand, Nisantasi, [new(Haircut, Defne), new(Color, Zeynep), new(Color, Defne)], Ct);
         await session.RollbackAsync(Ct);
 
         results.Select(r => r.IsSuccess ? r.Value.Price.AmountMinor : -1).ShouldBe([55_000, -1, 160_000]);

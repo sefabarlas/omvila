@@ -27,8 +27,8 @@ function setup(
 describe('değerlendirme', () => {
   it('başlık, randevu bilgisi, personel kartı ve görünecek ad', async () => {
     setup(reviewInviteFixture());
-    expect(await screen.findByRole('heading', { name: "Kuaför Elif'te nasıldı?" })).toBeTruthy();
-    expect(screen.getByText('Boya ve fön · Elif Kaya · 12 Kasım')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: "Kuaför Defne'de nasıldı?" })).toBeTruthy();
+    expect(screen.getByText('Boya ve fön · Defne Kaya · 12 Kasım')).toBeTruthy();
     expect(screen.getByText('Sizi bu randevuda ağırlayan kişi')).toBeTruthy();
     expect(screen.getByText(/Adınız "Merve Y." olarak görünür./)).toBeTruthy();
   });
@@ -48,7 +48,7 @@ describe('değerlendirme', () => {
     await user.click(screen.getByRole('button', { name: 'Gönder' }));
 
     expect(await screen.findByRole('heading', { name: 'Teşekkür ederiz' })).toBeTruthy();
-    expect(screen.getByText('Değerlendirmeniz Kuaför Elif ile paylaşıldı.')).toBeTruthy();
+    expect(screen.getByText('Değerlendirmeniz Kuaför Defne ile paylaşıldı.')).toBeTruthy();
     const post = calls.find((request) => request.method === 'POST');
     expect(post?.headers.get('Idempotency-Key')).toBeTruthy();
     expect(await post?.clone().json()).toEqual({

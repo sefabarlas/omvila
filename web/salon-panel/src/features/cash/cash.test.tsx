@@ -84,7 +84,7 @@ describe('Kasa', () => {
     const table = screen.getByRole('table', { name: 'Günün tahsilatları' });
     const rows = within(table).getAllByRole('row');
     expect(rows).toHaveLength(8);
-    expect(rows[1]?.textContent).toBe('12:05Selin ÖztürkBoya ve fön · kalanKartElif1.240\u00a0₺');
+    expect(rows[1]?.textContent).toBe('12:05Selin ÖztürkBoya ve fön · kalanKartDefne1.240\u00a0₺');
     expect(rows[3]?.textContent).toBe('11:35Melis TunçManikür ve pedikürPakettenZeynep0\u00a0₺');
     expect(rows[4]?.textContent).toBe('11:10Gizem ArslanKapora · 14:30 randevusuHavale—150\u00a0₺');
     expect(rows[7]?.textContent).toBe('09:50Hande ErFön paketi · 5 seansHavaleCan500\u00a0₺');
@@ -167,7 +167,7 @@ describe('Kasa', () => {
   it('kapalı gün: sayım özeti, Günü kapat yok', async () => {
     openCash('/kasa', { sales: { cashClosed: true } });
     const closed = await screen.findByRole('region', { name: 'Gün kapatıldı' });
-    expect(within(closed).getByText('Elif Kaya · 19:10')).toBeTruthy();
+    expect(within(closed).getByText('Defne Kaya · 19:10')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Günü kapat' })).toBeNull();
   });
 

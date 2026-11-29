@@ -81,7 +81,7 @@ class SectionLabel extends StatelessWidget {
   /// Metin.
   final String text;
 
-  /// Yanındaki ikincil metin ("· Elif için boş").
+  /// Yanındaki ikincil metin ("· Defne için boş").
   final String? trailing;
 
   @override

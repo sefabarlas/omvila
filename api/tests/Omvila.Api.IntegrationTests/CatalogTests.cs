@@ -21,7 +21,7 @@ public sealed class CatalogTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _ownerStaffId = session.GetProperty("membership").GetProperty("staffId").GetString()!;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;

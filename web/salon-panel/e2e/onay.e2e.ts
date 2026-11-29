@@ -93,10 +93,10 @@ function requestDetail(state: State) {
         detail: 'Online talep oluşturuldu, SMS ile doğrulandı',
       },
       ...(state === 'Confirmed'
-        ? [{ kind: 'Approved', occurredUtc: nowUtc, actorName: 'Elif Kaya', detail: null }]
+        ? [{ kind: 'Approved', occurredUtc: nowUtc, actorName: 'Defne Kaya', detail: null }]
         : []),
       ...(cancelled
-        ? [{ kind: 'Declined', occurredUtc: nowUtc, actorName: 'Elif Kaya', detail: null }]
+        ? [{ kind: 'Declined', occurredUtc: nowUtc, actorName: 'Defne Kaya', detail: null }]
         : []),
     ],
     version: state === 'PendingApproval' ? '7' : '8',
@@ -446,19 +446,19 @@ function depositDetail(state: DepositState, remindedUtc: string | null = null) {
             {
               kind: 'DepositReminded',
               occurredUtc: remindedUtc,
-              actorName: 'Elif Kaya',
+              actorName: 'Defne Kaya',
               detail: null,
             },
           ]
         : []),
       ...(received
-        ? [{ kind: 'DepositReceived', occurredUtc: nowUtc, actorName: 'Elif Kaya', detail: null }]
+        ? [{ kind: 'DepositReceived', occurredUtc: nowUtc, actorName: 'Defne Kaya', detail: null }]
         : []),
       ...(refunded
-        ? [{ kind: 'DepositRefunded', occurredUtc: nowUtc, actorName: 'Elif Kaya', detail: null }]
+        ? [{ kind: 'DepositRefunded', occurredUtc: nowUtc, actorName: 'Defne Kaya', detail: null }]
         : []),
       ...(state === 'Waived'
-        ? [{ kind: 'DepositWaived', occurredUtc: nowUtc, actorName: 'Elif Kaya', detail: null }]
+        ? [{ kind: 'DepositWaived', occurredUtc: nowUtc, actorName: 'Defne Kaya', detail: null }]
         : []),
     ],
     version: pending ? '4' : '5',

@@ -65,9 +65,9 @@ describe('genel bakış', () => {
     const { router } = renderApp('/');
     await userEvent.type(
       await screen.findByRole('searchbox', { name: 'Marka ara' }),
-      'elif{Enter}',
+      'defne{Enter}',
     );
     expect(await screen.findByRole('heading', { level: 1, name: 'Markalar' })).toBeTruthy();
-    expect(router.state.location.search).toEqual({ q: 'elif' });
+    expect(router.state.location.search).toEqual({ q: 'defne' });
   });
 });

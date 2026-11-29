@@ -3,7 +3,7 @@ import { cx } from './internal';
 import styles from './StickyFooter.module.css';
 
 export interface StickyFooterProps {
-  /** Üst satır, kalın: "700 ₺", "Cum 28 Kas · 15:15", "Elif Kaya". */
+  /** Üst satır, kalın: "700 ₺", "Cum 28 Kas · 15:15", "Defne Kaya". */
   summary?: ReactNode;
   /** Alt satır: "2 hizmet · 1 sa 15 dk", "16:30'da biter". */
   detail?: ReactNode;

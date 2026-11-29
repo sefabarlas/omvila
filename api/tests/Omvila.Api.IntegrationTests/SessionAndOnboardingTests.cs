@@ -41,9 +41,9 @@ public sealed class SessionAndOnboardingTests(PostgresFixture db) : IAsyncLifeti
 
         session.Status.ShouldBe(200);
         var body = session.Body;
-        body.GetProperty("user").GetProperty("fullName").GetString().ShouldBe("Elif Kaya");
+        body.GetProperty("user").GetProperty("fullName").GetString().ShouldBe("Defne Kaya");
         body.GetProperty("user").GetProperty("phoneMasked").GetString().ShouldBe("0532 *** ** 05");
-        body.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-elif");
+        body.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-defne");
         body.GetProperty("brand").GetProperty("status").GetString().ShouldBe("Onboarding");
         body.GetProperty("membership").GetProperty("role").GetString().ShouldBe("Owner");
         body.GetProperty("membership").GetProperty("branchIds").GetArrayLength().ShouldBe(0, "boş dizi = tüm şubeler");
@@ -143,9 +143,9 @@ public sealed class SessionAndOnboardingTests(PostgresFixture db) : IAsyncLifeti
             Content = JsonContent.Create(new
             {
                 signupToken,
-                businessName = "Kuaför Elif",
+                businessName = "Kuaför Defne",
                 industryCode = "hair_salon",
-                ownerFullName = "Elif Kaya",
+                ownerFullName = "Defne Kaya",
                 acceptedTerms = true,
                 privacyNoticeVersion = "2026-11-01",
             }),

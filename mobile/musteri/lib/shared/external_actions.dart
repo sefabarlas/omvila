@@ -15,7 +15,7 @@ class CalendarEntry {
     this.location,
   });
 
-  /// "Kuaför Elif randevusu".
+  /// "Kuaför Defne randevusu".
   final String title;
 
   /// Başlangıç.

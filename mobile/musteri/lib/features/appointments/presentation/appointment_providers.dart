@@ -54,7 +54,7 @@ String? kaporaMetni(MeAppointmentDeposit? d) {
   };
 }
 
-/// "Kuaför Elif · Yarın 14:30".
+/// "Kuaför Defne · Yarın 14:30".
 String randevuKisaMetni(MeAppointment a, Clock clock) {
   final day = gunEtiketi(a.startUtc, a.timeZone, clock);
   return ozetSatiri([

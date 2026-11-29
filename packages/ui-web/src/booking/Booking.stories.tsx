@@ -74,7 +74,7 @@ const services = [
 ];
 
 const staff = [
-  { id: 'elif', name: 'Elif Kaya', title: 'Kurucu · son randevunuz onunla' },
+  { id: 'defne', name: 'Defne Kaya', title: 'Kurucu · son randevunuz onunla' },
   { id: 'zeynep', name: 'Zeynep Aksoy', title: 'Saç ve renk uzmanı', priceNote: '+50 ₺' },
   { id: 'mert', name: 'Mert Demir', title: 'Kesim ve sakal' },
 ];
@@ -178,7 +178,7 @@ function ServicesStep({ variant = 'page' }: { variant?: 'page' | 'card' }) {
 export const Hizmet = () => (
   <Phone>
     <SalonHeader
-      name="Kuaför Elif"
+      name="Kuaför Defne"
       category="Kuaför · Saç, bakım, makyaj"
       rating={{ average: 4.9, count: 312 }}
       openStatus={openStatus}
@@ -194,7 +194,7 @@ export const KapakRenkleri = () => (
       {(['petrol', 'mercan', 'kum'] as const).map((color) => (
         <SalonHeader
           key={color}
-          name="Kuaför Elif"
+          name="Kuaför Defne"
           coverColor={color}
           headingLevel={2}
           category="Kuaför · Saç, bakım, makyaj"
@@ -210,7 +210,7 @@ export const KapakRenkleri = () => (
 );
 
 export const Personel = () => {
-  const [value, setValue] = useState<string | null>('elif');
+  const [value, setValue] = useState<string | null>('defne');
   const [same, setSame] = useState(true);
   const chosen = staff.find((s) => s.id === value);
   return (
@@ -277,7 +277,7 @@ export const DoluGun = () => {
           empty={
             <FullDayNotice
               title="Perşembe dolu"
-              description="Elif Kaya'nın 26 Kasım'da boş saati yok. En yakın uygun saat Cuma 10:30."
+              description="Defne Kaya'nın 26 Kasım'da boş saati yok. En yakın uygun saat Cuma 10:30."
               action={{ label: "Cuma 10:30'u seç", onClick: () => undefined }}
             />
           }
@@ -324,13 +324,13 @@ export const Ertele = () => {
 export const Randevum = () => (
   <Phone>
     <AppointmentTicket
-      salonName="Kuaför Elif"
+      salonName="Kuaför Defne"
       branchAddress="Moda Cad. 42, Kadıköy"
       status="onaylandi"
       startUtc="2026-11-24T11:30:00Z"
       timeZone={tz}
       serviceNames={['Saç kesimi', 'Fön']}
-      staffName="Elif Kaya"
+      staffName="Defne Kaya"
       durationMinutes={75}
       actions={
         <>
@@ -373,7 +373,7 @@ export const Havale = () => (
       </p>
       {/* Kapora kartı, geri sayım ve "Salon onayı bekleniyor" uygulamada: web/rezervasyon/src/deposit. */}
       <CopyList>
-        <CopyField label="Alıcı" value="Elif Kaya" onCopy={() => undefined} />
+        <CopyField label="Alıcı" value="Defne Kaya" onCopy={() => undefined} />
         <CopyField
           label="IBAN"
           value="TR120006400000112345678901"
@@ -411,7 +411,7 @@ export const Anahtarlar = () => {
         />
         <SwitchCard
           label="Başka personel de olur"
-          description="Elif Kaya dışında yer açılırsa da haber ver"
+          description="Defne Kaya dışında yer açılırsa da haber ver"
           checked={other}
           onCheckedChange={setOther}
         />
@@ -442,7 +442,7 @@ export const Masaustu = () => (
   >
     <SalonHeader
       variant="card"
-      name="Kuaför Elif"
+      name="Kuaför Defne"
       category="Kuaför · Saç, bakım, makyaj"
       rating={{ average: 4.9, count: 312 }}
       openStatus={openStatus}

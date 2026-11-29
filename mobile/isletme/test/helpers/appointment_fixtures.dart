@@ -5,8 +5,8 @@
 /// Şube.
 const branchId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01';
 
-/// Personel kimlikleri (Elif sahip, Can personel oturumundaki staffId).
-const elifId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42';
+/// Personel kimlikleri (Defne sahip, Can personel oturumundaki staffId).
+const defneId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42';
 const canId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41';
 const zeynepId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e43';
 
@@ -39,8 +39,8 @@ Map<String, Object?> _item({
   required String start,
   required String end,
   required int price,
-  String staffId = elifId,
-  String staffName = 'Elif Kaya',
+  String staffId = defneId,
+  String staffName = 'Defne Kaya',
   bool paidFromPackage = false,
 }) => {
   'id': id,
@@ -293,7 +293,7 @@ Map<String, Object?> calendarJson({
           _block(
             appointmentId: checkedInId,
             itemId: 'i1',
-            staffId: elifId,
+            staffId: defneId,
             start: '2026-11-25T07:30:00Z',
             end: '2026-11-25T09:00:00Z',
             customer: 'Selin Öztürk',
@@ -320,7 +320,7 @@ Map<String, Object?> calendarJson({
           _block(
             appointmentId: confirmedId,
             itemId: 'i2',
-            staffId: elifId,
+            staffId: defneId,
             start: '2026-11-25T10:00:00Z',
             end: '2026-11-25T10:45:00Z',
             customer: 'Derya Şahin',
@@ -355,7 +355,7 @@ Map<String, Object?> calendarJson({
     'from': '2026-11-23',
     'to': '2026-12-06',
     'staff': [
-      _staffColumn(elifId, 'Elif Kaya', '#0F6E5C'),
+      _staffColumn(defneId, 'Defne Kaya', '#0F6E5C'),
       if (!staffOnly) ...[
         _staffColumn(canId, 'Can Yücel', '#C2553D'),
         _staffColumn(zeynepId, 'Zeynep Aksoy', '#8A7A5C'),
@@ -428,14 +428,14 @@ Map<String, Object?> _staff(String id, String name) => {
 /// Personel listesi.
 Map<String, Object?> staffJson() => {
   'items': [
-    _staff(elifId, 'Elif Kaya'),
+    _staff(defneId, 'Defne Kaya'),
     _staff(canId, 'Can Yücel'),
     _staff(zeynepId, 'Zeynep Aksoy'),
   ],
 };
 
-/// Boş saatler (26 Kasım, Elif): 13:15 ve 14:00 boş, 11:30 dolu.
-Map<String, Object?> slotsJson({String staffId = elifId}) => {
+/// Boş saatler (26 Kasım, Defne): 13:15 ve 14:00 boş, 11:30 dolu.
+Map<String, Object?> slotsJson({String staffId = defneId}) => {
   'timeZone': 'Europe/Istanbul',
   'date': '2026-11-26',
   'slots': [
@@ -451,7 +451,7 @@ Map<String, Object?> slotsJson({String staffId = elifId}) => {
           {
             'serviceId': kesimId,
             'staffId': staffId,
-            'staffName': 'Elif Kaya',
+            'staffName': 'Defne Kaya',
             'startUtc': utc,
             'endUtc': utc,
           },

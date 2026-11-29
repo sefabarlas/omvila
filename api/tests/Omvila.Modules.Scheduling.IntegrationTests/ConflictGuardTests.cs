@@ -59,12 +59,12 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     {
         var start = At(Thursday, 15, 0);
 
-        var results = await ParallelAsync(Enumerable.Range(0, 20).Select(_ => Create(Public(start, (_data.Haircut, _data.Elif)))));
+        var results = await ParallelAsync(Enumerable.Range(0, 20).Select(_ => Create(Public(start, (_data.Haircut, _data.Defne)))));
 
         results.Count(r => r.IsSuccess).ShouldBe(1);
         results.Where(r => !r.IsSuccess).ShouldAllBe(r => r.Error!.Code == ErrorCodes.SlotTaken);
         results.Where(r => !r.IsSuccess).Count().ShouldBe(19);
-        (await ActiveSegmentCountAsync(_data.Elif)).ShouldBe(1);
+        (await ActiveSegmentCountAsync(_data.Defne)).ShouldBe(1);
     }
 
     [Fact]
@@ -112,7 +112,7 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task C4_CancelledAppointmentsSlot_IsImmediatelyBookable()
     {
-        var slot = Public(At(Thursday, 15, 0), (_data.Haircut, _data.Elif));
+        var slot = Public(At(Thursday, 15, 0), (_data.Haircut, _data.Defne));
         var first = (await InRequestAsync(Create(slot))).Value.Appointment;
 
         (await InRequestAsync(Create(slot))).Error!.Code.ShouldBe(ErrorCodes.SlotTaken);
@@ -131,7 +131,7 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task C5_Reschedule_OverlappingItsOwnOldTime_Succeeds_OldSegmentsSuperseded()
     {
-        var created = (await InRequestAsync(Create(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Elif))))).Value.Appointment;
+        var created = (await InRequestAsync(Create(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Defne))))).Value.Appointment;
 
         var moved = await InRequestAsync(sp => sp.GetRequiredService<AppointmentWriter>().RescheduleAsync(
             new RescheduleAppointmentCommand(created.Id, At(Thursday, 15, 30), ChangeActor.Salon, Duration.FromHours(12), UserId: null),
@@ -148,8 +148,8 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task C5_Reschedule_OntoAnotherAppointment_IsSlotTaken_AndCanChangeStaff()
     {
-        await InRequestAsync(Create(Public(At(Thursday, 16, 0), (_data.Haircut, _data.Elif))));
-        var created = (await InRequestAsync(Create(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Elif))))).Value.Appointment;
+        await InRequestAsync(Create(Public(At(Thursday, 16, 0), (_data.Haircut, _data.Defne))));
+        var created = (await InRequestAsync(Create(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Defne))))).Value.Appointment;
 
         Task<Result<AppointmentWriteResult>> Move(IReadOnlyList<ItemStaffChange>? changes) => InRequestAsync(sp => sp.GetRequiredService<AppointmentWriter>().RescheduleAsync(
             new RescheduleAppointmentCommand(created.Id, At(Thursday, 16, 0), ChangeActor.Salon, Duration.FromHours(12), null, changes), Ct));
@@ -189,13 +189,13 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
         await using var hold = await holder.BeginTransactionAsync(Ct);
         await using (var command = new NpgsqlCommand("SELECT pg_advisory_xact_lock(hashtext($1))", holder, hold))
         {
-            command.Parameters.Add(new NpgsqlParameter { Value = AppointmentLocks.StaffKey(_data.Elif, Thursday) });
+            command.Parameters.Add(new NpgsqlParameter { Value = AppointmentLocks.StaffKey(_data.Defne, Thursday) });
             await command.ExecuteNonQueryAsync(Ct);
         }
 
         var (timedOut, next) = await InRequestPairAsync(async writer =>
         {
-            var first = await writer.CreateAsync(Command(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Elif))), Ct);
+            var first = await writer.CreateAsync(Command(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Defne))), Ct);
             var second = await writer.CreateAsync(Command(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Mert))), Ct);
             return (first, second);
         });
@@ -211,12 +211,12 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     {
         var evening = At(Thursday, 20, 30);
 
-        (await InRequestAsync(Create(Panel(evening, (_data.Haircut, _data.Elif))))).Error!.Code.ShouldBe(ErrorCodes.OutsideWorkingHours);
-        var confirmed = await InRequestAsync(Create(Panel(evening, (_data.Haircut, _data.Elif)) with { AllowOutsideWorkingHours = true }));
+        (await InRequestAsync(Create(Panel(evening, (_data.Haircut, _data.Defne))))).Error!.Code.ShouldBe(ErrorCodes.OutsideWorkingHours);
+        var confirmed = await InRequestAsync(Create(Panel(evening, (_data.Haircut, _data.Defne)) with { AllowOutsideWorkingHours = true }));
         confirmed.Value.AcceptedWarnings.ShouldBe(SlotViolation.OutsideWorkingHours);
         confirmed.Value.Appointment.Status.ShouldBe(AppointmentStatus.Confirmed);
 
-        (await InRequestAsync(Create(Panel(evening, (_data.Haircut, _data.Elif)) with { AllowOutsideWorkingHours = true })))
+        (await InRequestAsync(Create(Panel(evening, (_data.Haircut, _data.Defne)) with { AllowOutsideWorkingHours = true })))
             .Error!.Code.ShouldBe(ErrorCodes.SlotTaken, "çakışma ikinci onayla geçilemez");
         (await InRequestAsync(Create(Public(At(Thursday, 20, 30), (_data.Haircut, _data.Mert)) with { AllowOutsideWorkingHours = true })))
             .Error!.Code.ShouldBe(ErrorCodes.SlotTaken, "rezervasyon sayfası uyarı geçemez");
@@ -227,8 +227,8 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     {
         var friday = At(Thursday.PlusDays(1), 11, 0);
 
-        (await InRequestAsync(Create(Panel(friday, (_data.Haircut, _data.Elif))))).Error!.Code.ShouldBe(ErrorCodes.StaffOnTimeOff);
-        (await InRequestAsync(Create(Panel(friday, (_data.Haircut, _data.Elif)) with { AllowOutsideWorkingHours = true })))
+        (await InRequestAsync(Create(Panel(friday, (_data.Haircut, _data.Defne))))).Error!.Code.ShouldBe(ErrorCodes.StaffOnTimeOff);
+        (await InRequestAsync(Create(Panel(friday, (_data.Haircut, _data.Defne)) with { AllowOutsideWorkingHours = true })))
             .Value.AcceptedWarnings.ShouldBe(SlotViolation.StaffOnTimeOff);
     }
 
@@ -242,18 +242,18 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
         result.Appointment.Items[0].Segments.ShouldHaveSingleItem().StaffId.ShouldBe(result.Appointment.Items[0].StaffId);
         result.Appointment.TotalAmountMinor.ShouldBe(45_000);
 
-        (await InRequestAsync(Create(Public(At(Thursday, 15, 5), (_data.Haircut, _data.Elif))))).Error!.FieldErrors["startUtc"].ShouldBe(["invalid_format"]);
-        (await InRequestAsync(Create(Public(TestClock.Start + Duration.FromMinutes(30), (_data.Haircut, _data.Elif))))).Error!.Code
+        (await InRequestAsync(Create(Public(At(Thursday, 15, 5), (_data.Haircut, _data.Defne))))).Error!.FieldErrors["startUtc"].ShouldBe(["invalid_format"]);
+        (await InRequestAsync(Create(Public(TestClock.Start + Duration.FromMinutes(30), (_data.Haircut, _data.Defne))))).Error!.Code
             .ShouldBe(ErrorCodes.SlotTaken, "en az ön bildirim geçti: saat artık sunulmuyor");
         (await InRequestAsync(Create(Public(At(Thursday, 15, 0), (_data.Color, _data.Mert))))).Error!.FieldErrors["items"].ShouldBe(["out_of_range"]);
-        (await InRequestAsync(Create(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Elif)) with { BranchId = Guid.Parse("0193a8f0-0000-7000-8000-0000000000ff") })))
+        (await InRequestAsync(Create(Public(At(Thursday, 15, 0), (_data.Haircut, _data.Defne)) with { BranchId = Guid.Parse("0193a8f0-0000-7000-8000-0000000000ff") })))
             .Error!.Code.ShouldBe(ErrorCodes.NotFound);
     }
 
     [Fact]
     public async Task M17_ExpiredHold_IsCancelledOnTheWritePath_AndTheSlotIsTaken()
     {
-        var slot = Public(At(Thursday, 15, 0), (_data.Haircut, _data.Elif));
+        var slot = Public(At(Thursday, 15, 0), (_data.Haircut, _data.Defne));
         var held = (await InRequestAsync(Create(slot, approvalTimeout: Duration.FromMinutes(120)))).Value.Appointment;
         held.Status.ShouldBe(AppointmentStatus.PendingApproval);
         (await InRequestAsync(Create(slot))).Error!.Code.ShouldBe(ErrorCodes.SlotTaken, "tutma henüz geçerli");
@@ -272,10 +272,10 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     public async Task Alternatives_AreTheNearestFreeSlotsOfTheSameDay()
     {
         var start = At(Thursday, 15, 0);
-        await InRequestAsync(Create(Public(start, (_data.Haircut, _data.Elif))));
+        await InRequestAsync(Create(Public(start, (_data.Haircut, _data.Defne))));
 
         var alternatives = await InRequestAsync(async sp => Result<IReadOnlyList<Instant>>.Success(
-            await sp.GetRequiredService<AppointmentWriter>().SuggestAlternativesAsync(_data.BrandId, Public(start, (_data.Haircut, _data.Elif)), 2, null, null, Ct)));
+            await sp.GetRequiredService<AppointmentWriter>().SuggestAlternativesAsync(_data.BrandId, Public(start, (_data.Haircut, _data.Defne)), 2, null, null, Ct)));
 
         alternatives.Value.ShouldBe([At(Thursday, 14, 15), At(Thursday, 15, 45)]);
         AppointmentWriter.AlternativesMeta(alternatives.Value)["alternatives"].ShouldBe(ExpectedAlternatives);
@@ -285,28 +285,28 @@ public sealed class ConflictGuardTests(PostgresFixture db) : IAsyncLifetime
     public async Task Constraint_RejectsADirectOverlappingInsert_ButNotWaitingOrInactiveSegments()
     {
         var start = At(Thursday, 15, 0);
-        await InsertDirectAsync(_data.Elif, start);
+        await InsertDirectAsync(_data.Defne, start);
 
-        var overlap = await Should.ThrowAsync<DbUpdateException>(() => InsertDirectAsync(_data.Elif, start + Duration.FromMinutes(30)));
+        var overlap = await Should.ThrowAsync<DbUpdateException>(() => InsertDirectAsync(_data.Defne, start + Duration.FromMinutes(30)));
         overlap.InnerException.ShouldBeOfType<PostgresException>().SqlState.ShouldBe(PostgresErrorCodes.ExclusionViolation);
         ((PostgresException)overlap.InnerException!).ConstraintName.ShouldBe("ex_segment_staff_overlap");
 
-        await InsertDirectAsync(_data.Elif, start + Duration.FromMinutes(45)); // 15:45'te biten ile başlayan çakışmaz (M1).
+        await InsertDirectAsync(_data.Defne, start + Duration.FromMinutes(45)); // 15:45'te biten ile başlayan çakışmaz (M1).
         await InsertDirectAsync(_data.Mert, start); // başka personel
-        await InsertDirectAsync(_data.Elif, start, cancelled: true); // pasif dilim kapsam dışı
+        await InsertDirectAsync(_data.Defne, start, cancelled: true); // pasif dilim kapsam dışı
     }
 
     [Fact]
     public async Task Constraint_Violation_RollsBackToTheSaveChangesSavepoint_TransactionStaysUsable()
     {
         var start = At(Thursday, 15, 0);
-        await InsertDirectAsync(_data.Elif, start);
+        await InsertDirectAsync(_data.Defne, start);
 
         await InRequestAsync(async sp =>
         {
             var context = sp.GetRequiredService<SchedulingDbContext>();
             var ids = sp.GetRequiredService<IIdGenerator>();
-            var conflicting = NewHaircut(ids, _data.Elif, start);
+            var conflicting = NewHaircut(ids, _data.Defne, start);
             context.Appointments.Add(conflicting);
             await Should.ThrowAsync<DbUpdateException>(() => context.SaveChangesAsync(Ct));
             foreach (var entry in context.ChangeTracker.Entries().ToList())

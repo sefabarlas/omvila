@@ -7,7 +7,7 @@ import { withLocative, withPossessive } from './suffix';
 
 describe('Türkçe ekler', () => {
   it('salon adına bulunma eki', () => {
-    expect(withLocative('Kuaför Elif')).toBe("Kuaför Elif'te");
+    expect(withLocative('Kuaför Defne')).toBe("Kuaför Defne'de");
     expect(withLocative('Spa Moda')).toBe("Spa Moda'da");
     expect(withLocative('Berber Ozan')).toBe("Berber Ozan'da");
     expect(withLocative('Salon 34')).toBeNull();

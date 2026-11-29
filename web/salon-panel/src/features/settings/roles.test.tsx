@@ -21,11 +21,11 @@ describe('Roller ve yetkiler', () => {
     expect(
       within(nav).getByRole('link', { name: 'Roller ve yetkiler' }).getAttribute('aria-current'),
     ).toBe('page');
-    const elif = within(table).getByText('Elif Kaya').closest('tr') as HTMLElement;
-    expect(within(elif).getByText('(siz)')).toBeTruthy();
-    expect(within(elif).getByText('İşletme sahibi')).toBeTruthy();
-    expect(within(elif).getByText('Tümü')).toBeTruthy();
-    expect(within(elif).getByText('Aktif')).toBeTruthy();
+    const defne = within(table).getByText('Defne Kaya').closest('tr') as HTMLElement;
+    expect(within(defne).getByText('(siz)')).toBeTruthy();
+    expect(within(defne).getByText('İşletme sahibi')).toBeTruthy();
+    expect(within(defne).getByText('Tümü')).toBeTruthy();
+    expect(within(defne).getByText('Aktif')).toBeTruthy();
     const deniz = within(table).getByText('Deniz Kara').closest('tr') as HTMLElement;
     expect(within(deniz).getByText('Merkez')).toBeTruthy();
     expect(within(deniz).getByText('Davet gönderildi')).toBeTruthy();
@@ -86,8 +86,8 @@ describe('Roller ve yetkiler', () => {
   it('son işletme sahibi başka role alınamaz: 409 last_owner_required metni pencerede', async () => {
     renderApp('/ayarlar/roller', { access: { updateError: 'last_owner_required' } });
     await usersTable();
-    await userEvent.click(screen.getByRole('button', { name: 'Elif Kaya: düzenle' }));
-    const dialog = await screen.findByRole('dialog', { name: 'Elif Kaya' });
+    await userEvent.click(screen.getByRole('button', { name: 'Defne Kaya: düzenle' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Defne Kaya' });
     await userEvent.selectOptions(within(dialog).getByRole('combobox', { name: 'Rol' }), 'Staff');
     await userEvent.click(within(dialog).getByRole('checkbox', { name: 'Merkez' }));
     await userEvent.click(within(dialog).getByRole('button', { name: 'Kaydet' }));

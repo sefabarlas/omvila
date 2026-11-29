@@ -91,9 +91,9 @@ void main() {
     expect(find.text('ÇAR 25 KASIM · ONLİNE'), findsOneWidget);
     expect(find.text('Geldi · 10:34'), findsOneWidget);
     expect(find.text('10:30–12:00'), findsOneWidget);
-    expect(find.text('Boya ve Fön · Elif · 1 sa 30 dk'), findsOneWidget);
+    expect(find.text('Boya ve Fön · Defne · 1 sa 30 dk'), findsOneWidget);
     expect(find.text('12. ziyaret · son 21 Ekim'), findsOneWidget);
-    expect(find.text('10:30–11:45 · Elif'), findsOneWidget);
+    expect(find.text('10:30–11:45 · Defne'), findsOneWidget);
     expect(find.text(formatMoney(125000)), findsOneWidget);
     expect(find.text(formatMoney(144000)), findsOneWidget);
     expect(find.text('200\u00a0₺ · havale ile alındı'), findsOneWidget);
@@ -211,8 +211,8 @@ void main() {
       tester,
     ) async {
       await openCheckout(tester);
-      expect(find.text('Boya · Elif'), findsOneWidget);
-      expect(find.text('Fön · Elif'), findsOneWidget);
+      expect(find.text('Boya · Defne'), findsOneWidget);
+      expect(find.text('Fön · Defne'), findsOneWidget);
       expect(find.text('Kapora (havale)'), findsOneWidget);
       expect(find.text('Kapora (online)'), findsNothing);
       expect(find.text('−200\u00a0₺'), findsOneWidget);

@@ -86,7 +86,7 @@ class SlotQuery {
       Object.hash(branchId, date, staffId, Object.hashAll(serviceIds));
 }
 
-/// Panel için boş saatler (manageSearchSlots; "Elif için boş").
+/// Panel için boş saatler (manageSearchSlots; "Defne için boş").
 final FutureProviderFamily<SlotSearchResult, SlotQuery> slotsProvider =
     FutureProvider.autoDispose.family<SlotSearchResult, SlotQuery>((
       ref,

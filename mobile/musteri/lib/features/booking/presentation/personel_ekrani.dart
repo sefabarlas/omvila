@@ -142,7 +142,7 @@ class PersonelEkrani extends ConsumerWidget {
   }
 }
 
-/// Alt çubuktaki kişi: "Elif Kaya", "Fark etmez"; ayrı kişilerde "2 kişi".
+/// Alt çubuktaki kişi: "Defne Kaya", "Fark etmez"; ayrı kişilerde "2 kişi".
 String kisiMetni(PublicCatalog catalog, BookingDraft draft) {
   final names = {
     for (final id in draft.serviceIds)

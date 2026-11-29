@@ -34,7 +34,7 @@ describe('Kapora ve IBAN', () => {
       '120',
     );
     expect(within(preview()).getByText('OMV-7K2X')).toBeTruthy();
-    await userEvent.type(field('Alıcı adı'), 'Elif Kaya');
+    await userEvent.type(field('Alıcı adı'), 'Defne Kaya');
     await userEvent.type(field('Banka'), 'Ziraat Bankası');
     await save();
     expect(await screen.findByText('IBAN girin: TR ile başlayan 26 karakter.')).toBeTruthy();
@@ -44,7 +44,7 @@ describe('Kapora ve IBAN', () => {
   it('geçersiz IBAN alanın altında yazar ve alanla ilişkilidir; geçerli IBAN W/"0" ile gönderilir', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/kapora', { calls });
-    await userEvent.type(await screen.findByRole('textbox', { name: 'Alıcı adı' }), 'Elif Kaya');
+    await userEvent.type(await screen.findByRole('textbox', { name: 'Alıcı adı' }), 'Defne Kaya');
     await userEvent.type(field('Banka'), 'Ziraat Bankası');
     const iban = field('IBAN');
     await userEvent.type(iban, 'TR12 0006 4000 0011 2345 6789 01');
@@ -61,12 +61,12 @@ describe('Kapora ve IBAN', () => {
     await userEvent.type(iban, validIban.toLowerCase());
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Havale süresi' }), '240');
     expect(within(preview()).getByText('TR29 … 6789 01')).toBeTruthy();
-    expect(within(preview()).getByText('Elif Kaya')).toBeTruthy();
+    expect(within(preview()).getByText('Defne Kaya')).toBeTruthy();
     await save();
     expect(await screen.findByText('Kapora hesabı kaydedildi')).toBeTruthy();
     expect(calls[`PUT ${path} If-Match`]).toEqual(['W/"0"']);
     expect(calls[path]?.[0]).toEqual({
-      accountHolderName: 'Elif Kaya',
+      accountHolderName: 'Defne Kaya',
       bankName: 'Ziraat Bankası',
       iban: 'TR290006400000112345678901',
       transferCodePrefix: 'OMV',
@@ -89,7 +89,7 @@ describe('Kapora ve IBAN', () => {
     expect(await screen.findByText('Kapora hesabı kaydedildi')).toBeTruthy();
     expect(calls[`PUT ${path} If-Match`]).toEqual(['W/"5521"']);
     expect(calls[path]?.[0]).toEqual({
-      accountHolderName: 'Elif Kaya',
+      accountHolderName: 'Defne Kaya',
       bankName: 'Ziraat Bankası',
       transferCodePrefix: 'ELF',
       transferWindowMinutes: 120,
@@ -151,7 +151,7 @@ describe('Randevu kuralları kapora bölümü', () => {
   it('IBAN tanımlıyken özet, etkin seçenekler ve yalnız gösterilen havale süresi', async () => {
     renderApp('/ayarlar/randevu-kurallari', { depositAvailable: true });
     expect(
-      await screen.findByText('Kapora IBAN’ı tanımlı · Elif Kaya · TR29 •••• 6789 01'),
+      await screen.findByText('Kapora IBAN’ı tanımlı · Defne Kaya · TR29 •••• 6789 01'),
     ).toBeTruthy();
     expect(
       screen.getByRole<HTMLSelectElement>('combobox', { name: 'Kapora istenecek durumlar' })

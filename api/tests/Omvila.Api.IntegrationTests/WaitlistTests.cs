@@ -25,9 +25,9 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _zeynep = null!;
-    private string _elifName = null!;
+    private string _defneName = null!;
     private string _fon = null!;
     private string _selin = null!;
     private int _requests;
@@ -43,17 +43,17 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
         _api = new ManageApi(_factory, db);
         await _api.ScalarAsync<long>(
             $"WITH d AS (DELETE FROM infra.dev_sms_log WHERE phone_e164 IN ('{MervePhone}', '{NurPhone}', '{OtherPhone}') RETURNING 1) SELECT count(*) FROM d");
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
-        _elifName = (await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token)).Body.GetProperty("fullName").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defneName = (await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token)).Body.GetProperty("fullName").GetString()!;
         _zeynep = (await PostAsync("/api/v1/manage/staff",
             new { fullName = "Zeynep Aksoy", phone = "+905382741905", role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } })).Body.GetProperty("id").GetString()!;
 
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", Week(), _token, hours.ETag)).Status.ShouldBe(200);
-        foreach (var staff in new[] { _elif, _zeynep })
+        foreach (var staff in new[] { _defne, _zeynep })
         {
             var current = await _api.GetAsync($"/api/v1/manage/staff/{staff}", _token);
             (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{staff}/branches/{_merkez}/working-hours", Week(), _token, current.ETag)).Status.ShouldBe(200);
@@ -69,7 +69,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif, _zeynep },
+            staffIds = new[] { _defne, _zeynep },
         })).Body.GetProperty("id").GetString()!;
         _selin = (await PostAsync("/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "+905550004418" })).Body.GetProperty("id").GetString()!;
     }
@@ -81,12 +81,12 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion3_CancelledSlot_OfferedToMerve_HeldFor15Minutes_AcceptCreatesAppointment()
     {
-        var appointment = await BookAsync(_elif, Thursday1600);
-        var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences(preferredStaffId: _elif, timeWindows: ["Afternoon"]));
+        var appointment = await BookAsync(_defne, Thursday1600);
+        var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences(preferredStaffId: _defne, timeWindows: ["Afternoon"]));
         merve.Status.ShouldBe(201, merve.Body.ToString());
         merve.Body.GetProperty("status").GetString().ShouldBe("Waiting");
         merve.Body.GetProperty("serviceNames").EnumerateArray().Select(s => s.GetString()).ShouldBe(["Fön"]);
-        merve.Body.GetProperty("preferredStaffName").GetString().ShouldBe(_elifName);
+        merve.Body.GetProperty("preferredStaffName").GetString().ShouldBe(_defneName);
 
         (await CancelAsync(appointment)).Status.ShouldBe(200);
         await DispatchAsync();
@@ -100,9 +100,9 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
         offer.Body.GetProperty("endUtc").GetString().ShouldBe("2026-11-26T13:45:00Z");
         offer.Body.GetProperty("holdExpiresUtc").GetString().ShouldBe(Iso(_factory.Clock.GetCurrentInstant() + Duration.FromMinutes(15)));
         offer.Body.GetProperty("customerFirstName").GetString().ShouldBe("Merve");
-        offer.Body.GetProperty("brand").GetProperty("name").GetString().ShouldBe("Kuaför Elif");
+        offer.Body.GetProperty("brand").GetProperty("name").GetString().ShouldBe("Kuaför Defne");
         offer.Body.GetProperty("items")[0].GetProperty("serviceName").GetString().ShouldBe("Fön");
-        offer.Body.GetProperty("items")[0].GetProperty("staffName").GetString().ShouldBe(_elifName);
+        offer.Body.GetProperty("items")[0].GetProperty("staffName").GetString().ShouldBe(_defneName);
         offer.Body.GetProperty("total").GetProperty("amountMinor").GetInt64().ShouldBe(45000);
         offer.Body.GetProperty("requiresApproval").GetBoolean().ShouldBeFalse();
         offer.Body.GetProperty("waitlistAccessCode").GetString().ShouldBe(merve.Body.GetProperty("accessCode").GetString());
@@ -112,7 +112,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
             "SELECT array_to_string(channel_plan, ',') || '|' || status FROM notifications.notification_outbox WHERE event_code = 'waitlist.offer'"))
             .ShouldBe("Push,Sms|Sent");
         (await _api.ScalarAsync<string>($"SELECT body FROM infra.dev_sms_log WHERE phone_e164 = '{MervePhone}' AND body LIKE '%boşaldı%'"))
-            .ShouldBe($"Kuaför Elif: Beklediğiniz Per 26 Kas 16:00 boşaldı. 15 dk içinde onaylarsanız sizin: omvila.com/b/{code}");
+            .ShouldBe($"Kuaför Defne: Beklediğiniz Per 26 Kas 16:00 boşaldı. 15 dk içinde onaylarsanız sizin: omvila.com/b/{code}");
 
         var accepted = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/waitlist-offers/{code}/accept", null, headers: IfMatch(offer.ETag));
 
@@ -133,7 +133,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion3_OfferExpires_NextInLineGetsOffer_MerveStaysOnList()
     {
-        var appointment = await BookAsync(_elif, Thursday1600);
+        var appointment = await BookAsync(_defne, Thursday1600);
         var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
         _factory.Clock.Advance(Duration.FromMinutes(1));
         var nur = await JoinAsync(NurPhone, "Nur Ateş", Preferences());
@@ -160,7 +160,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     public async Task Accept_InApprovalSalon_CreatesPendingApproval_RequestedEvent()
     {
         await _api.ScalarAsync<int>("UPDATE tenancy.brand_settings SET requires_approval = true RETURNING 1");
-        var appointment = await BookAsync(_elif, Thursday1600);
+        var appointment = await BookAsync(_defne, Thursday1600);
         var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
         await CancelAsync(appointment);
         await DispatchAsync();
@@ -180,28 +180,28 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task HeldSlot_IsClosedToOthers_OpenToOfferee()
     {
-        var appointment = await BookAsync(_elif, Thursday1600);
-        await JoinAsync(MervePhone, "Merve Yıldız", Preferences(preferredStaffId: _elif));
+        var appointment = await BookAsync(_defne, Thursday1600);
+        await JoinAsync(MervePhone, "Merve Yıldız", Preferences(preferredStaffId: _defne));
         await CancelAsync(appointment);
         await DispatchAsync();
 
-        var other = await PublicBookAsync(OtherPhone, "Ece Koç", _elif, Thursday1600);
+        var other = await PublicBookAsync(OtherPhone, "Ece Koç", _defne, Thursday1600);
         other.Status.ShouldBe(409, other.Body.ToString());
         other.Body.GetProperty("code").GetString().ShouldBe("slot_taken");
         var slots = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/slots",
-            new { items = new[] { new { serviceId = _fon, staffId = _elif } }, sameStaffForAll = true, date = Thursday });
+            new { items = new[] { new { serviceId = _fon, staffId = _defne } }, sameStaffForAll = true, date = Thursday });
         slots.Body.GetProperty("slots").EnumerateArray()
             .Any(x => string.Equals(x.GetProperty("startUtc").GetString(), Thursday1600, StringComparison.Ordinal))
             .ShouldBeFalse("teklif süresince saat online gösterilmez");
 
         _factory.Clock.Advance(Duration.FromMinutes(15));
-        (await PublicBookAsync(OtherPhone, "Ece Koç", _elif, Thursday1600)).Status.ShouldBe(201, "tutma bitince saat boşalır");
+        (await PublicBookAsync(OtherPhone, "Ece Koç", _defne, Thursday1600)).Status.ShouldBe(201, "tutma bitince saat boşalır");
     }
 
     [Fact]
     public async Task Decline_OffersToNext_DeclinerStaysWaiting_SameSlotNotReofferedToDecliner()
     {
-        var appointment = await BookAsync(_elif, Thursday1600);
+        var appointment = await BookAsync(_defne, Thursday1600);
         var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
         _factory.Clock.Advance(Duration.FromMinutes(1));
         var nur = await JoinAsync(NurPhone, "Nur Ateş", Preferences());
@@ -225,7 +225,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Eligibility_ByStaffDayAndWindow_FifoAmongMatching()
     {
-        var appointment = await BookAsync(_elif, Thursday1600);
+        var appointment = await BookAsync(_defne, Thursday1600);
         var morning = await JoinAsync(MervePhone, "Merve Yıldız", Preferences(timeWindows: ["Morning"]));
         _factory.Clock.Advance(Duration.FromMinutes(1));
         var zeynepOnly = await JoinAsync(NurPhone, "Nur Ateş", Preferences(preferredStaffId: _zeynep));
@@ -248,7 +248,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task SalonCancel_WithOfferToWaitlistFalse_DoesNotOffer()
     {
-        var appointment = await BookAsync(_elif, Thursday1600);
+        var appointment = await BookAsync(_defne, Thursday1600);
         await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
 
         (await CancelAsync(appointment, offerToWaitlist: false)).Status.ShouldBe(200);
@@ -260,7 +260,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task CustomerCancelFromLink_TriggersOffer()
     {
-        var booked = await PublicBookAsync(OtherPhone, "Ece Koç", _elif, Thursday1600);
+        var booked = await PublicBookAsync(OtherPhone, "Ece Koç", _defne, Thursday1600);
         var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
         var code = booked.Body.GetProperty("accessCode").GetString()!;
 
@@ -276,7 +276,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Panel_ListOverview_OfferSlot_Withdraw_SlotFreedWithoutAutoOffer()
     {
-        var nur = await AddAsync(new { fullName = "Nur Ateş", phone = NurPhone }, Preferences(preferredStaffId: _elif), note: "Sabah erken arayın");
+        var nur = await AddAsync(new { fullName = "Nur Ateş", phone = NurPhone }, Preferences(preferredStaffId: _defne), note: "Sabah erken arayın");
         nur.Status.ShouldBe(201, nur.Body.ToString());
         nur.ETag.ShouldNotBeNull();
         nur.Body.GetProperty("source").GetString().ShouldBe("Panel");
@@ -293,11 +293,11 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
         list.Body.GetProperty("overview").GetProperty("convertedThisMonth").GetInt32().ShouldBe(0);
 
         var id = nur.Body.GetProperty("id").GetString()!;
-        var offered = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = Thursday1600, staffId = _elif }, _token, IfMatch(nur.ETag));
+        var offered = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = Thursday1600, staffId = _defne }, _token, IfMatch(nur.ETag));
         offered.Status.ShouldBe(200, offered.Body.ToString());
         offered.Body.GetProperty("pendingOffer").GetProperty("status").GetString().ShouldBe("Pending");
-        offered.Body.GetProperty("pendingOffer").GetProperty("staffName").GetString().ShouldBe(_elifName);
-        var twice = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = "2026-11-26T14:00:00Z", staffId = _elif }, _token, IfMatch(offered.ETag));
+        offered.Body.GetProperty("pendingOffer").GetProperty("staffName").GetString().ShouldBe(_defneName);
+        var twice = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = "2026-11-26T14:00:00Z", staffId = _defne }, _token, IfMatch(offered.ETag));
         twice.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
         (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer/withdraw", null, _token, IfMatch(nur.ETag))).Status.ShouldBe(412);
 
@@ -307,7 +307,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
         withdrawn.Body.GetProperty("pendingOffer").ValueKind.ShouldBe(JsonValueKind.Null);
         withdrawn.Body.GetProperty("status").GetString().ShouldBe("Waiting");
         (await _api.ScalarAsync<long>($"SELECT count(*) FROM scheduling.waitlist_offers WHERE waitlist_entry_id = '{EntryId(merve)}'")).ShouldBe(0, "geri alınan saat sıradakine gitmez");
-        (await PublicBookAsync(OtherPhone, "Ece Koç", _elif, Thursday1600)).Status.ShouldBe(201, "saat yeniden online");
+        (await PublicBookAsync(OtherPhone, "Ece Koç", _defne, Thursday1600)).Status.ShouldBe(201, "saat yeniden online");
         var again = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer/withdraw", null, _token, IfMatch(withdrawn.ETag));
         again.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
         await DispatchAsync();
@@ -317,16 +317,16 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Panel_OfferSlot_TakenSlot_IsSlotTaken_NoCredits_IsInsufficientCredits()
     {
-        await BookAsync(_elif, Thursday1600);
+        await BookAsync(_defne, Thursday1600);
         var nur = await AddAsync(new { fullName = "Nur Ateş", phone = NurPhone }, Preferences());
         var id = nur.Body.GetProperty("id").GetString()!;
 
-        var taken = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = Thursday1600, staffId = _elif }, _token, IfMatch(nur.ETag));
+        var taken = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = Thursday1600, staffId = _defne }, _token, IfMatch(nur.ETag));
         taken.Status.ShouldBe(409, taken.Body.ToString());
         taken.Body.GetProperty("code").GetString().ShouldBe("slot_taken");
 
         await _api.ScalarAsync<int>("DELETE FROM notifications.credit_transactions RETURNING 1");
-        var broke = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = "2026-11-26T14:00:00Z", staffId = _elif }, _token, IfMatch(nur.ETag));
+        var broke = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/waitlist/{id}/offer", new { startUtc = "2026-11-26T14:00:00Z", staffId = _defne }, _token, IfMatch(nur.ETag));
         broke.Status.ShouldBe(409, broke.Body.ToString());
         broke.Body.GetProperty("code").GetString().ShouldBe("insufficient_credits");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM scheduling.waitlist_offers")).ShouldBe(0);
@@ -394,7 +394,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Leave_WithPendingOffer_Cancelled_OfferPassesToNext_Idempotent()
     {
-        var appointment = await BookAsync(_elif, Thursday1600);
+        var appointment = await BookAsync(_defne, Thursday1600);
         var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
         _factory.Clock.Advance(Duration.FromMinutes(1));
         var nur = await JoinAsync(NurPhone, "Nur Ateş", Preferences());
@@ -418,7 +418,7 @@ public sealed class WaitlistTests(PostgresFixture db) : IAsyncLifetime
         unknown.Body.GetProperty("code").GetString().ShouldBe("access_code_invalid");
         (await _api.SendAsync(HttpMethod.Post, "/api/v1/public/waitlist/short/leave", null)).Body.GetProperty("code").GetString().ShouldBe("access_code_invalid");
 
-        var appointment = await BookAsync(_elif, Thursday1600);
+        var appointment = await BookAsync(_defne, Thursday1600);
         var merve = await JoinAsync(MervePhone, "Merve Yıldız", Preferences());
         await CancelAsync(appointment);
         await DispatchAsync();

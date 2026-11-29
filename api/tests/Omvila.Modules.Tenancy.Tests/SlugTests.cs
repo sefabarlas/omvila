@@ -9,12 +9,12 @@ namespace Omvila.Modules.Tenancy.Tests;
 // acik-sorular.md T-11 (başkasının adı veya yönlendirmesi süren eski adı alınamaz; kendi eski adına dönebilir)
 public sealed class SlugTests
 {
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-00000000000a");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-00000000000a");
     private static readonly Guid Kaan = Guid.Parse("0193a8f0-0000-7000-8000-00000000000b");
     private static readonly Instant Now = Instant.FromUtc(2026, 11, 25, 9, 0);
 
     [Theory]
-    [InlineData("Kuaför Elif", "kuafor-elif")]
+    [InlineData("Kuaför Defne", "kuafor-defne")]
     [InlineData("Berber Kaan", "berber-kaan")]
     [InlineData("İSTANBUL Güzellik & Spa", "istanbul-guzellik-spa")]
     [InlineData("Çiğdem'in Salonu", "cigdemin-salonu")]
@@ -27,9 +27,9 @@ public sealed class SlugTests
     [Fact]
     public void FirstAvailable_AppendsSuffixWhenTaken()
     {
-        var taken = new HashSet<string>(StringComparer.Ordinal) { "kuafor-elif", "kuafor-elif-2" };
+        var taken = new HashSet<string>(StringComparer.Ordinal) { "kuafor-defne", "kuafor-defne-2" };
 
-        SlugGenerator.FirstAvailable("Kuaför Elif", taken.Contains).Value.ShouldBe("kuafor-elif-3");
+        SlugGenerator.FirstAvailable("Kuaför Defne", taken.Contains).Value.ShouldBe("kuafor-defne-3");
     }
 
     [Theory]
@@ -62,7 +62,7 @@ public sealed class SlugTests
     [Theory]
     [InlineData("ab")]
     [InlineData("Kuafor")]
-    [InlineData("kuafor elif")]
+    [InlineData("kuafor defne")]
     [InlineData("kuaför")]
     public void Create_RejectsInvalidFormat(string value) =>
         Slug.Create(value).Error!.Code.ShouldBe(ErrorCodes.ValidationFailed);
@@ -85,12 +85,12 @@ public sealed class SlugTests
 
     [Fact]
     public void Availability_AllowsReturningToOwnOldSlug() =>
-        Check([new SlugUse(Elif, IsCurrent: false, RedirectExpiresUtc: Now + Duration.FromDays(10))]).IsSuccess.ShouldBeTrue();
+        Check([new SlugUse(Defne, IsCurrent: false, RedirectExpiresUtc: Now + Duration.FromDays(10))]).IsSuccess.ShouldBeTrue();
 
     [Fact]
     public void RedirectExpiry_IsThirtyDays() =>
         SlugAvailability.RedirectExpiry(Now).ShouldBe(Now + Duration.FromDays(30));
 
     private static Result Check(SlugUse[] uses) =>
-        SlugAvailability.Check(Slug.Create("elif-kuafor").Value, Elif, uses, Now);
+        SlugAvailability.Check(Slug.Create("defne-kuafor").Value, Defne, uses, Now);
 }

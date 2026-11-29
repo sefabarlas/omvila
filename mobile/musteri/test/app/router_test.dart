@@ -121,7 +121,7 @@ void main() {
       location: '/d/D1',
       appointments: repo,
     );
-    expect(find.text("Kuaför Elif'te nasıldı?"), findsOneWidget);
+    expect(find.text("Kuaför Defne'de nasıldı?"), findsOneWidget);
   });
 
   testWidgets('girişsiz /r/ bağlantısı girişten sonra açılır', (tester) async {
@@ -133,12 +133,12 @@ void main() {
     final deps = await _start(
       tester,
       store: signedInStore(),
-      location: '/kuafor-elif',
-      brands: FakeBrandsRepository(brands: [brand('Kuaför Elif')]),
+      location: '/kuafor-defne',
+      brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
     );
-    expect(deps.brands.saved, [('kuafor-elif', BrandSource.link)]);
+    expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
     expect(find.text('Merhaba Merve'), findsOneWidget);
-    expect(find.text('Kuaför Elif salonlarınıza eklendi.'), findsOneWidget);
+    expect(find.text('Kuaför Defne salonlarınıza eklendi.'), findsOneWidget);
   });
 
   testWidgets('bulunmayan salon bağlantısı geçersiz', (tester) async {
@@ -157,8 +157,8 @@ void main() {
   ) async {
     final deps = await _start(
       tester,
-      location: '/kuafor-elif',
-      brands: FakeBrandsRepository(brands: [brand('Kuaför Elif')]),
+      location: '/kuafor-defne',
+      brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
     );
     expect(find.text('Kod gönder'), findsOneWidget);
     expect(deps.brands.saved, isEmpty);
@@ -172,7 +172,7 @@ void main() {
     expect(find.text('Randevunuzu kaçırmayın'), findsOneWidget);
     await tester.tap(find.text('Bildirimlere izin ver'));
     await tester.pumpAndSettle();
-    expect(deps.brands.saved, [('kuafor-elif', BrandSource.link)]);
+    expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
     expect(find.text('Merhaba Merve'), findsOneWidget);
   });
 }

@@ -40,7 +40,7 @@ public sealed class OnboardingTests(PostgresFixture db) : IAsyncLifetime
     public async Task AllStepsDone_ActivatesBrand_OnlyAfterLastStep()
     {
         var brandId = await InScopeAsync(null, async sp =>
-            (await sp.GetRequiredService<ITenantProvisioning>().ProvisionBrandAsync("Kuaför Elif", "hair_salon", Owner, null, Ct)).BrandId);
+            (await sp.GetRequiredService<ITenantProvisioning>().ProvisionBrandAsync("Kuaför Defne", "hair_salon", Owner, null, Ct)).BrandId);
 
         await InScopeAsync(brandId, sp => sp.GetRequiredService<OnboardingService>().RecordAsync(brandId, OnboardingEvent.QrDownloaded, Ct));
         (await StatusAsync(brandId)).ShouldBe("Onboarding", "Staff adımı açık");

@@ -17,9 +17,9 @@ using Omvila.TestKit;
 namespace Omvila.Modules.Scheduling.IntegrationTests;
 
 /// <summary>
-/// Müsaitlik bütünleşik testlerinin verisi (tasarım verisi, Kuaför Elif): Merkez (Kadıköy rolünde) ve Nişantaşı; Merkez'de
-/// pazartesi–cumartesi 10:00–20:00 çalışan 12 personel (ilk ikisi Elif ve Mert; Mert Nişantaşı'nda da çalışır), Saç kesimi
-/// (45 dk, 12 personel) ve Boya (45 + 40 bekleme + 35, yalnız Elif, özel süre 130). Saat TestClock: Çar 25 Kas 2026 12:00.
+/// Müsaitlik bütünleşik testlerinin verisi (tasarım verisi, Kuaför Defne): Merkez (Kadıköy rolünde) ve Nişantaşı; Merkez'de
+/// pazartesi–cumartesi 10:00–20:00 çalışan 12 personel (ilk ikisi Defne ve Mert; Mert Nişantaşı'nda da çalışır), Saç kesimi
+/// (45 dk, 12 personel) ve Boya (45 + 40 bekleme + 35, yalnız Defne, özel süre 130). Saat TestClock: Çar 25 Kas 2026 12:00.
 /// </summary>
 internal sealed class AvailabilityData
 {
@@ -51,7 +51,7 @@ internal sealed class AvailabilityData
 
     public IReadOnlyList<Guid> Staff { get; private set; } = [];
 
-    public Guid Elif => Staff[0];
+    public Guid Defne => Staff[0];
 
     public Guid Mert => Staff[1];
 
@@ -135,7 +135,7 @@ internal sealed class AvailabilityData
             var session = scope.ServiceProvider.GetRequiredService<IDbSession>();
             await session.BeginAsync(ct);
             var tenant = await scope.ServiceProvider.GetRequiredService<ITenantProvisioning>()
-                .ProvisionBrandAsync("Kuaför Elif " + ids.New().ToString("N")[..8], "hair_salon", ids.New(), null, ct);
+                .ProvisionBrandAsync("Kuaför Defne " + ids.New().ToString("N")[..8], "hair_salon", ids.New(), null, ct);
             await session.CommitAsync(ct);
             BrandId = tenant.BrandId;
             Merkez = tenant.BranchId;
@@ -166,12 +166,12 @@ internal sealed class AvailabilityData
                 """);
         }
 
-        // Mert Nişantaşı'nda da çalışır (perşembe); Elif cuma tüm gün izinli.
+        // Mert Nişantaşı'nda da çalışır (perşembe); Defne cuma tüm gün izinli.
         sql.Append(CultureInfo.InvariantCulture, $"""
             INSERT INTO tenancy.staff_branches (id, brand_id, staff_id, branch_id, is_primary, is_active)
               VALUES ('{ids.New()}', '{BrandId}', '{Mert}', '{Nisantasi}', false, true);
             INSERT INTO tenancy.time_offs (id, brand_id, staff_id, type, start_utc, end_utc, is_all_day, note, created_utc)
-              VALUES (gen_random_uuid(), '{BrandId}', '{Elif}', 'Leave', '{At(Thursday.PlusDays(1), 0, 0)}', '{At(Thursday.PlusDays(2), 0, 0)}', true, NULL, now());
+              VALUES (gen_random_uuid(), '{BrandId}', '{Defne}', 'Leave', '{At(Thursday.PlusDays(1), 0, 0)}', '{At(Thursday.PlusDays(2), 0, 0)}', true, NULL, now());
             """);
 
         await using var connection = await _db.OpenMigratorConnectionAsync(ct);
@@ -197,7 +197,7 @@ internal sealed class AvailabilityData
               (gen_random_uuid(), '{BrandId}', '{Color}', 2, 'Bekleme', 40, false),
               (gen_random_uuid(), '{BrandId}', '{Color}', 3, 'Yıkama ve fön', 35, true);
             INSERT INTO catalog.service_staff (id, brand_id, service_id, staff_id, duration_override_minutes, surcharge_minor, is_active)
-              VALUES (gen_random_uuid(), '{BrandId}', '{Color}', '{Elif}', 130, 30000, true);
+              VALUES (gen_random_uuid(), '{BrandId}', '{Color}', '{Defne}', 130, 30000, true);
 
             """);
 }

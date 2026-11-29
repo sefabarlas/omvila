@@ -95,7 +95,7 @@ public sealed class NotificationOutboxTests(PostgresFixture db) : IAsyncLifetime
         await DispatchAsync(services);
 
         (await ScalarAsync<string>("SELECT body FROM infra.dev_sms_log"))
-            .ShouldBe("Bugün 14:30'da Kuaför Elif'te görüşmek üzere. Yol tarifi: omvila.com/r/AbCdEfGh12");
+            .ShouldBe("Bugün 14:30'da Kuaför Defne'de görüşmek üzere. Yol tarifi: omvila.com/r/AbCdEfGh12");
         (await ScalarAsync<string>("SELECT reference_type || ':' || reference_id || ':' || template_variant FROM notifications.notification_outbox"))
             .ShouldBe($"Appointment:{appointmentId}:same_day");
     }
@@ -125,7 +125,7 @@ public sealed class NotificationOutboxTests(PostgresFixture db) : IAsyncLifetime
     private static SmsNotification Reminder(Guid appointmentId, Instant at) => new(
         NotificationEvents.AppointmentReminder,
         Phone,
-        new Dictionary<string, string>(StringComparer.Ordinal) { ["saat"] = "14:30", ["salon"] = "Kuaför Elif", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
+        new Dictionary<string, string>(StringComparer.Ordinal) { ["saat"] = "14:30", ["salon"] = "Kuaför Defne", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
         BrandA,
         NotificationReference.ForAppointment(appointmentId),
         at,

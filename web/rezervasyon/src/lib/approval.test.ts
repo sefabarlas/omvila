@@ -29,10 +29,12 @@ describe('responseWindow', () => {
 });
 
 it('responseSentence süreli ve süresiz', () => {
-  expect(responseSentence('Kuaför Elif', '2 saat')).toBe(
-    'Kuaför Elif en geç 2 saat içinde yanıtlar.',
+  expect(responseSentence('Kuaför Defne', '2 saat')).toBe(
+    'Kuaför Defne en geç 2 saat içinde yanıtlar.',
   );
-  expect(responseSentence('Kuaför Elif', null)).toBe('Kuaför Elif talebinizi inceleyip yanıtlar.');
+  expect(responseSentence('Kuaför Defne', null)).toBe(
+    'Kuaför Defne talebinizi inceleyip yanıtlar.',
+  );
 });
 
 describe('iptal metni', () => {
@@ -42,7 +44,7 @@ describe('iptal metni', () => {
     for (const reason of ['DeclinedBySalon', 'ApprovalExpired'] as const) {
       const cancellation = { cancelledUtc: at, cancelledBy: 'Salon' as const, reason };
       expect(isRequestCancellation(cancellation)).toBe(true);
-      expect(cancellationText('Kuaför Elif', cancellation)).not.toMatch(/redd/i);
+      expect(cancellationText('Kuaför Defne', cancellation)).not.toMatch(/redd/i);
     }
   });
 
@@ -53,7 +55,7 @@ describe('iptal metni', () => {
       reason: 'PlanChanged' as const,
     };
     expect(isRequestCancellation(cancellation)).toBe(false);
-    expect(cancellationText('Kuaför Elif', cancellation)).toBe(
+    expect(cancellationText('Kuaför Defne', cancellation)).toBe(
       'İptal salona bildirildi. Yeni randevu için salon sayfasını açabilirsiniz.',
     );
   });

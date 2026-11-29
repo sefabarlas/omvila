@@ -24,7 +24,7 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private int _requests;
 
     public async ValueTask InitializeAsync()
@@ -37,10 +37,10 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
             ["Platform:VatRatePercent"] = "20",
         });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync(OwnerPhone, "Kuaför Elif");
+        _token = await _api.SignupAsync(OwnerPhone, "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
         await _api.ScalarAsync<int>("UPDATE tenancy.brands SET email = 'salon@example.com' RETURNING 1");
     }
 
@@ -60,7 +60,7 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
             brandCustomerId = selin,
             channel = "Panel",
             startUtc = "2026-12-18T09:00:00Z",
-            items = new[] { new { serviceId = kesim, staffId = _elif } },
+            items = new[] { new { serviceId = kesim, staffId = _defne } },
             notifyCustomer = true,
         }, _token, Key());
         existing.Status.ShouldBe(201, existing.Body.ToString());
@@ -90,14 +90,14 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         var readOnly = (await _api.GetAsync("/api/v1/manage/subscription", _token)).Body;
         readOnly.GetProperty("status").GetString().ShouldBe("ReadOnly");
         readOnly.GetProperty("readOnlySince").GetString().ShouldBe("2026-12-16");
-        (await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-elif", null)).Body.GetProperty("bookingEnabled").GetBoolean().ShouldBeFalse();
+        (await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne", null)).Body.GetProperty("bookingEnabled").GetBoolean().ShouldBeFalse();
         var created = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/appointments", new
         {
             branchId = _merkez,
             brandCustomerId = selin,
             channel = "Panel",
             startUtc = "2026-12-21T09:00:00Z",
-            items = new[] { new { serviceId = kesim, staffId = _elif } },
+            items = new[] { new { serviceId = kesim, staffId = _defne } },
             notifyCustomer = true,
         }, _token, Key());
         created.Status.ShouldBe(403);
@@ -147,7 +147,7 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         body.GetProperty("branches").GetProperty("included").ValueKind.ShouldBe(JsonValueKind.Null);
         body.GetProperty("staff").GetProperty("count").GetInt32().ShouldBe(1);
         body.GetProperty("amountDue").ValueKind.ShouldBe(JsonValueKind.Null, "fiyat tanımlı değil (S-14)");
-        body.GetProperty("transferCode").GetString()!.ShouldMatch("^ABN-KE-[0-9]{4}$");
+        body.GetProperty("transferCode").GetString()!.ShouldMatch("^ABN-KD-[0-9]{4}$");
         body.GetProperty("omvilaBankAccount").GetProperty("iban").GetString().ShouldBe(OmvilaIban);
         body.GetProperty("omvilaBankAccount").GetProperty("bankName").ValueKind.ShouldBe(JsonValueKind.Null);
         body.GetProperty("pendingNotice").ValueKind.ShouldBe(JsonValueKind.Null);
@@ -193,16 +193,16 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task NotifyTransfer_Subscription_WithReceipt_ThenPendingConflict_ShownOnDetail()
     {
-        var first = await NotifyAsync(Form("Subscription", senderName: "Elif Kaya", receipt: ("dekont.pdf", "%PDF-1.4 dekont"u8.ToArray())));
+        var first = await NotifyAsync(Form("Subscription", senderName: "Defne Kaya", receipt: ("dekont.pdf", "%PDF-1.4 dekont"u8.ToArray())));
 
         first.Status.ShouldBe(201, first.Text);
         var notice = first.Json;
         notice.GetProperty("purpose").GetString().ShouldBe("Subscription");
-        notice.GetProperty("transferCode").GetString()!.ShouldMatch("^ABN-KE-[0-9]{4}$");
+        notice.GetProperty("transferCode").GetString()!.ShouldMatch("^ABN-KD-[0-9]{4}$");
         notice.GetProperty("hasReceipt").GetBoolean().ShouldBeTrue();
         notice.GetProperty("status").GetString().ShouldBe("Pending");
         notice.GetProperty("credits").ValueKind.ShouldBe(JsonValueKind.Null);
-        notice.GetProperty("senderName").GetString().ShouldBe("Elif Kaya");
+        notice.GetProperty("senderName").GetString().ShouldBe("Defne Kaya");
         (await _api.ScalarAsync<string>("SELECT channel || ':' || receipt_content_type FROM platform.payment_notices")).ShouldBe("Panel:application/pdf");
 
         var second = await NotifyAsync(Form("Subscription"));
@@ -248,7 +248,7 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         purchase.Status.ShouldBe(200);
         purchase.Body.GetProperty("credits").GetInt32().ShouldBe(5000);
         purchase.Body.GetProperty("amount").ValueKind.ShouldBe(JsonValueKind.Null);
-        purchase.Body.GetProperty("transferCode").GetString()!.ShouldMatch("^KNT-KE-[0-9]{4}$");
+        purchase.Body.GetProperty("transferCode").GetString()!.ShouldMatch("^KNT-KD-[0-9]{4}$");
         purchase.Body.GetProperty("omvilaBankAccount").GetProperty("accountHolderName").GetString().ShouldBe("OMVILA Yazılım A.Ş.");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM platform.payment_notices")).ShouldBe(0, "kontör siparişi kaydı yok (K1, T-116)");
         (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/credits/purchase", new { creditPackageId = "0193a8f0-0000-7000-8000-00000000dead" }, _token))
@@ -333,8 +333,8 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
         var category = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/service-categories", new { name = "Saç" }, _token, Key())).Body.GetProperty("id").GetString()!;
         var service = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/services", new
         {
@@ -345,7 +345,7 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         }, _token, Key())).Body.GetProperty("id").GetString()!;
         var customer = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "+905550004418" }, _token, Key()))
             .Body.GetProperty("id").GetString()!;

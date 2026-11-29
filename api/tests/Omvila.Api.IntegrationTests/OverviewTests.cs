@@ -20,7 +20,7 @@ public sealed class OverviewTests(PostgresFixture db) : IAsyncLifetime
     private string _token = null!;
     private string _merkez = null!;
     private string _brand = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _zeynep = null!;
     private string _kesim = null!;
     private string _customer = null!;
@@ -31,18 +31,18 @@ public sealed class OverviewTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "6000" });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
         _brand = session.GetProperty("brand").GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
         _zeynep = (await PostAsync("/api/v1/manage/staff",
             new { fullName = "Zeynep Aksoy", phone = ZeynepPhone, role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } })).Body.GetProperty("id").GetString()!;
 
         await PutHoursAsync($"/api/v1/manage/branches/{_merkez}/working-hours", $"/api/v1/manage/branches/{_merkez}/working-hours",
             Enumerable.Range(1, 6).Select(d => (d, "09:00", "19:00")));
-        // Elif yalnız perşembe 10:00–12:00, Zeynep yalnız çarşamba 14:00–16:00 çalışır (haftada 120'şer dakika).
-        await PutHoursAsync($"/api/v1/manage/staff/{_elif}", $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", [(4, "10:00", "12:00")]);
+        // Defne yalnız perşembe 10:00–12:00, Zeynep yalnız çarşamba 14:00–16:00 çalışır (haftada 120'şer dakika).
+        await PutHoursAsync($"/api/v1/manage/staff/{_defne}", $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", [(4, "10:00", "12:00")]);
         await PutHoursAsync($"/api/v1/manage/staff/{_zeynep}", $"/api/v1/manage/staff/{_zeynep}/branches/{_merkez}/working-hours", [(3, "14:00", "16:00")]);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = (await PostAsync("/api/v1/manage/services", new
@@ -54,7 +54,7 @@ public sealed class OverviewTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Never" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif, _zeynep },
+            staffIds = new[] { _defne, _zeynep },
         })).Body.GetProperty("id").GetString()!;
         _customer = (await PostAsync("/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "0532 123 45 67" })).Body.GetProperty("id").GetString()!;
     }
@@ -64,8 +64,8 @@ public sealed class OverviewTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Overview_TodayRevenueAndCount_WeeklyOccupancyByStaff()
     {
-        await BookAsync(_elif, Instant.FromUtc(2026, 11, 26, 7, 0));
-        await BookAsync(_elif, Instant.FromUtc(2026, 11, 26, 7, 30));
+        await BookAsync(_defne, Instant.FromUtc(2026, 11, 26, 7, 0));
+        await BookAsync(_defne, Instant.FromUtc(2026, 11, 26, 7, 30));
         await BookAsync(_zeynep, Instant.FromUtc(2026, 11, 25, 11, 0));
         var cancelled = await BookAsync(_zeynep, Instant.FromUtc(2026, 11, 25, 12, 0));
         await _api.ScalarAsync<int>(
@@ -93,7 +93,7 @@ public sealed class OverviewTests(PostgresFixture db) : IAsyncLifetime
         weekly.GetProperty("previousWeekPercent").GetInt32().ShouldBe(0);
         weekly.GetProperty("staff").EnumerateArray()
             .Select(s => $"{s.GetProperty("staffName").GetString()}/{s.GetProperty("percent").GetInt32()}/{s.GetProperty("calendarColor").GetString()}")
-            .ShouldBe(["Elif Kaya/50/" + await ColorAsync(_elif), "Zeynep Aksoy/25/#2F5D8A"], "doluluğa göre azalan");
+            .ShouldBe(["Defne Kaya/50/" + await ColorAsync(_defne), "Zeynep Aksoy/25/#2F5D8A"], "doluluğa göre azalan");
     }
 
     [Fact]

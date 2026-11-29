@@ -41,7 +41,7 @@ void main() {
     deps: () => TestDeps(
       brands: FakeBrandsRepository(
         brands: [
-          brand('Kuaför Elif'),
+          brand('Kuaför Defne'),
           brand('Nail Studio', slug: 'nail-studio'),
           brand('Spa Moda', slug: 'spa-moda'),
         ],
@@ -130,13 +130,13 @@ void main() {
       ),
     ),
     deps: () => TestDeps(
-      booking: FakeBookingRepository(catalogValue: kuaforElifKatalog()),
+      booking: FakeBookingRepository(catalogValue: kuaforDefneKatalog()),
     ),
     overrides: [
       seedBooking(
         taslak(
           services: ['kesim', 'fon'],
-          staff: {'kesim': 'elif', 'fon': 'elif'},
+          staff: {'kesim': 'defne', 'fon': 'defne'},
           date: '2026-11-26',
         ),
       ),
@@ -179,7 +179,7 @@ void main() {
               ),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk4),
-            OnlineRandevuKapaliKutusu(salonAdi: 'Kuaför Elif', onAra: () {}),
+            OnlineRandevuKapaliKutusu(salonAdi: 'Kuaför Defne', onAra: () {}),
             const SizedBox(height: OmvilaBosluk.bosluk4),
             BaglantiGecersizKarti(onHome: () {}),
             const SizedBox(height: OmvilaBosluk.bosluk4),

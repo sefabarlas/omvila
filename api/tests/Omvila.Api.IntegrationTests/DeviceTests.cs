@@ -12,14 +12,14 @@ public sealed class DeviceTests(PostgresFixture db) : IAsyncLifetime
     private const string Token = "fcm-token-0123456789-abcdefghij";
     private OmvilaApiFactory _factory = null!;
     private ManageApi _api = null!;
-    private string _elif = null!;
+    private string _defne = null!;
 
     public async ValueTask InitializeAsync()
     {
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _elif = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _defne = await _api.SignupAsync("+905324187705", "Kuaför Defne");
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
@@ -27,12 +27,12 @@ public sealed class DeviceTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Register_ReturnsDevice_AndSameTokenAgainUpdatesTheSameRecord()
     {
-        var first = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, _elif);
+        var first = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, _defne);
         first.Status.ShouldBe(200, first.Body.ToString());
         first.Body.GetProperty("platform").GetString().ShouldBe("iOS");
 
         _factory.Clock.Advance(NodaTime.Duration.FromMinutes(5));
-        var second = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "Android", pushToken = Token, appVersion = "1.0.4" }, _elif);
+        var second = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "Android", pushToken = Token, appVersion = "1.0.4" }, _defne);
 
         second.Status.ShouldBe(200);
         second.Body.GetProperty("deviceId").GetString().ShouldBe(first.Body.GetProperty("deviceId").GetString());
@@ -46,7 +46,7 @@ public sealed class DeviceTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task TokenMovesToAnotherUser_InAnotherBrand_OldRecordIsDeactivated()
     {
-        await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, _elif);
+        await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, _defne);
         var kaan = await _api.SignupAsync("+905330000001", "Berber Kaan");
 
         var moved = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, kaan);
@@ -59,9 +59,9 @@ public sealed class DeviceTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task TokenMovesToAnotherUser_InTheSameBrand_RecordChangesOwner()
     {
-        var first = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, _elif);
-        var branchId = (await _api.GetAsync("/api/v1/manage/session", _elif)).Body.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        var mert = await _api.AddMemberAndSignInAsync(_elif, "+905382741905", "Staff", branchId);
+        var first = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, _defne);
+        var branchId = (await _api.GetAsync("/api/v1/manage/session", _defne)).Body.GetProperty("branches")[0].GetProperty("id").GetString()!;
+        var mert = await _api.AddMemberAndSignInAsync(_defne, "+905382741905", "Staff", branchId);
 
         var moved = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "iOS", pushToken = Token, appVersion = "1.0.3" }, mert);
 
@@ -74,7 +74,7 @@ public sealed class DeviceTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task InvalidBody_Is400_WithFieldCodes()
     {
-        var result = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "Windows", pushToken = "short", appVersion = new string('1', 21) }, _elif);
+        var result = await _api.SendAsync(HttpMethod.Post, Path, new { platform = "Windows", pushToken = "short", appVersion = new string('1', 21) }, _defne);
 
         result.Status.ShouldBe(400);
         var errors = result.Body.GetProperty("errors");

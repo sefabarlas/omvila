@@ -10,13 +10,13 @@ public sealed class DeviceTests
 {
     private static readonly Instant Now = Instant.FromUtc(2026, 11, 25, 9, 0);
     private static readonly Guid Brand = Guid.Parse("0193a8f0-0000-7000-8000-00000000000a");
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1");
     private static readonly Guid Mert = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c2");
 
     [Fact]
     public void Refresh_MovesTokenToNewOwner_AndReactivates()
     {
-        var device = Device.RegisterForUser(Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1"), Brand, Elif, DevicePlatform.iOS, "token-0123456789abcdefgh", "1.0.0", Now);
+        var device = Device.RegisterForUser(Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1"), Brand, Defne, DevicePlatform.iOS, "token-0123456789abcdefgh", "1.0.0", Now);
         device.Deactivate();
 
         device.Refresh(Mert, DevicePlatform.Android, "1.0.1", Now.Plus(Duration.FromMinutes(5)));

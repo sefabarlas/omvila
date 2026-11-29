@@ -38,7 +38,7 @@ void main() {
           baslangic: '10:30',
           bitis: '12:00',
           musteri: 'Selin Öztürk',
-          ayrinti: 'Boya ve fön · Elif',
+          ayrinti: 'Boya ve fön · Defne',
         ),
       ),
     );
@@ -105,7 +105,7 @@ void main() {
           baslangic: '10:30',
           bitis: '12:00',
           musteri: 'Selin Öztürk',
-          ayrinti: 'Boya ve fön · Elif',
+          ayrinti: 'Boya ve fön · Defne',
           durum: RandevuDurumu.geldi,
         ),
       ],

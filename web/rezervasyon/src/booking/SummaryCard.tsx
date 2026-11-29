@@ -10,7 +10,7 @@ interface SummaryCardProps {
   summary: Summary;
   /** "Salı, 25 Kasım · 14:30–15:45". */
   when: string;
-  /** "Kuaför Elif · Moda Cad. 42, Kadıköy". */
+  /** "Kuaför Defne · Moda Cad. 42, Kadıköy". */
   place: string;
   /** Başlığın sağındaki eylem ("Değiştir"). */
   action?: ReactNode;
@@ -86,7 +86,7 @@ export function SummaryCard({
 
 interface AsideSummaryProps {
   summary: Summary;
-  /** "Elif Kaya", "Fark etmez"; seçilmediyse null. */
+  /** "Defne Kaya", "Fark etmez"; seçilmediyse null. */
   staff: string | null;
   /** "Sal 25 Kas · 14:30–15:45"; seçilmediyse null. */
   when: string | null;

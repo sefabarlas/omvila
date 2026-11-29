@@ -29,7 +29,7 @@ public sealed class ManageAuthTests(PostgresFixture db) : IAsyncLifetime
             TRUNCATE identity.otp_challenges, identity.refresh_tokens, identity.user_memberships, identity.users CASCADE;
             TRUNCATE notifications.notification_outbox;
             INSERT INTO identity.users (id, phone_e164, full_name, language_code, is_active, created_utc)
-              VALUES ('0193a8f0-0000-7000-8000-000000000001', '{OwnerPhone}', 'Elif Kaya', 'tr', true, now()),
+              VALUES ('0193a8f0-0000-7000-8000-000000000001', '{OwnerPhone}', 'Defne Kaya', 'tr', true, now()),
                      ('0193a8f0-0000-7000-8000-000000000002', '{StaffPhone}', 'Deniz Kara', 'tr', true, now());
             INSERT INTO identity.user_memberships (id, user_id, brand_id, role, branch_ids, staff_id, status, created_utc)
               VALUES ('0193a8f0-0000-7000-8000-000000000011', '0193a8f0-0000-7000-8000-000000000001', '{Brand}', 'Owner', ARRAY[]::uuid[], null, 'Active', now()),

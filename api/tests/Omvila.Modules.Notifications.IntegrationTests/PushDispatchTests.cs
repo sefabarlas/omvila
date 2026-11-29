@@ -123,7 +123,7 @@ public sealed class PushDispatchTests(PostgresFixture db) : IAsyncLifetime
 
         (await ScalarAsync<string>("SELECT status || ':' || channel_used || ':' || array_to_string(channel_plan, '>') FROM notifications.notification_outbox"))
             .ShouldBe("Sent:Push:Push>Sms");
-        push.Sent.ShouldHaveSingleItem().Title.ShouldBe("Bugün 14:30 Kuaför Elif");
+        push.Sent.ShouldHaveSingleItem().Title.ShouldBe("Bugün 14:30 Kuaför Defne");
         (await ScalarAsync<long>("SELECT count(*) FROM infra.dev_sms_log")).ShouldBe(0);
     }
 
@@ -196,7 +196,7 @@ public sealed class PushDispatchTests(PostgresFixture db) : IAsyncLifetime
 
         (await ScalarAsync<string>(
             "SELECT event_code || '|' || title || '|' || target_type || '|' || target_appointment_id || '|' || (brand_id = '" + BrandA + "') FROM notifications.customer_notifications"))
-            .ShouldBe($"appointment.reminder|Bugün 14:30 Kuaför Elif|Appointment|{AppointmentId}|true");
+            .ShouldBe($"appointment.reminder|Bugün 14:30 Kuaför Defne|Appointment|{AppointmentId}|true");
     }
 
     [Fact]
@@ -233,7 +233,7 @@ public sealed class PushDispatchTests(PostgresFixture db) : IAsyncLifetime
         await EnqueueSmsAsync(services, new SmsNotification(
             NotificationEvents.DepositReceived,
             Phone,
-            new Dictionary<string, string>(StringComparer.Ordinal) { ["salon"] = "Kuaför Elif", ["tutar"] = "150", ["tarih"] = "Çar 2 Ara", ["saat"] = "14:30", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
+            new Dictionary<string, string>(StringComparer.Ordinal) { ["salon"] = "Kuaför Defne", ["tutar"] = "150", ["tarih"] = "Çar 2 Ara", ["saat"] = "14:30", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
             BrandA,
             NotificationReference.ForAppointment(AppointmentId),
             CustomerId: CustomerId));
@@ -259,7 +259,7 @@ public sealed class PushDispatchTests(PostgresFixture db) : IAsyncLifetime
     private static SmsNotification Reminder(Guid? customerId) => new(
         NotificationEvents.AppointmentReminder,
         Phone,
-        new Dictionary<string, string>(StringComparer.Ordinal) { ["saat"] = "14:30", ["salon"] = "Kuaför Elif", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
+        new Dictionary<string, string>(StringComparer.Ordinal) { ["saat"] = "14:30", ["salon"] = "Kuaför Defne", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
         BrandA,
         NotificationReference.ForAppointment(AppointmentId),
         Variant: "same_day",

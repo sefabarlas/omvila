@@ -84,6 +84,11 @@ public sealed class IdentityDemoData
             user = User.Create(_ids.New(), ownerPhone.E164, ownerFullName, now);
             _db.Users.Add(user);
         }
+        else if (!string.Equals(user.FullName, ownerFullName, StringComparison.Ordinal))
+        {
+            // Demo sahibinin adı değiştiyse (T-133) --reset'te kalan kullanıcı da yeni adı alır.
+            user.Rename(ownerFullName);
+        }
 
         // --reset'te kullanıcı kalır; aynı sürümün onayı yeniden yazılmaz.
         foreach (var (type, version) in new[] { (LegalDocumentType.TermsOfUse, _legal.TermsOfUseVersion), (LegalDocumentType.PrivacyNotice, _legal.PrivacyNoticeVersion) })

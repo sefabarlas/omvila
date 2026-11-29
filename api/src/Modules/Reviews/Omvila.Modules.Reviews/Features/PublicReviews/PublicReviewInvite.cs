@@ -3,7 +3,7 @@ using NodaTime;
 
 namespace Omvila.Modules.Reviews.Features.PublicReviews;
 
-/// <summary>Sözleşme PublicReviewInvite ("Kuaför Elif'te nasıldı?").</summary>
+/// <summary>Sözleşme PublicReviewInvite ("Kuaför Defne'de nasıldı?").</summary>
 internal sealed record PublicReviewInvite(
     PublicReviewBrand Brand,
     string BranchName,

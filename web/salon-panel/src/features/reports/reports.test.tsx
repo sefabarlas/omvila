@@ -95,7 +95,7 @@ describe('Raporlar ve prim', () => {
     const rows = await within(commission).findAllByRole('row');
     // Tutarda bölünmez boşluk (formatMoney): metin karşılaştırması için normal boşluğa çevrilir.
     const first = rows[1]?.textContent.replaceAll('\u00A0', ' ') ?? '';
-    expect(first).toContain('Elif Kaya');
+    expect(first).toContain('Defne Kaya');
     expect(first).toContain('24.300 ₺');
     expect(first).toContain('%24');
     expect(first).toContain('5.832 ₺');
@@ -150,7 +150,7 @@ describe('Primim', () => {
   it('ay toplamı, bu hafta ve son primler', async () => {
     renderApp('/primim', { session: staff });
     expect(await screen.findByRole('heading', { level: 1, name: 'Primim' })).toBeTruthy();
-    expect(await screen.findByText('Elif Kaya · 1–25 Kasım')).toBeTruthy();
+    expect(await screen.findByText('Defne Kaya · 1–25 Kasım')).toBeTruthy();
     const summary = screen.getByRole('group', { name: 'Özet' });
     expect(within(summary).getByText('Kasım primim')).toBeTruthy();
     expect(within(summary).getByText('6.840 ₺')).toBeTruthy();

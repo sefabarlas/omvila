@@ -4,7 +4,7 @@ using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: dilim-05 kabul kriteri 5 ("Tamamla ve ödeme al": Boya 1.250 + Fön 190 − kapora 200 = 1.240 ₺ Kart → Completed, Elif'e %24
+// Kural: dilim-05 kabul kriteri 5 ("Tamamla ve ödeme al": Boya 1.250 + Fön 190 − kapora 200 = 1.240 ₺ Kart → Completed, Defne'ye %24
 // prim Accrued); durum-makinesi.md A11; alan-modeli.md § Payment, PaymentAllocation, CommissionEntry; docs/acik-sorular.md W2, T-88;
 // roller-yetkiler.md appointment.complete (personel 403), payment.collect; sözleşme manageCompleteAppointment.
 // Saat: 2026-11-25 09:00Z (Salı 12:00 İstanbul).
@@ -18,7 +18,7 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _boya = null!;
     private string _fon = null!;
     private int _requests;
@@ -32,10 +32,10 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
             ["Auth:PublicBookingTokenMinutes"] = "600",
         });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -43,14 +43,14 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
-        // KK5 test verisi: Elif'in hizmet primi %24.
-        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24 WHERE id = '{_elif}' RETURNING 1");
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
+        // KK5 test verisi: Defne'nin hizmet primi %24.
+        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24 WHERE id = '{_defne}' RETURNING 1");
 
         (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/bank-account", new
         {
-            accountHolderName = "Elif Kaya",
+            accountHolderName = "Defne Kaya",
             bankName = "Ziraat Bankası",
             iban = "TR29 0006 4000 0011 2345 6789 01",
             transferCodePrefix = "OMV",
@@ -96,11 +96,11 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
             WHERE a.target_id = '{id}' AND NOT p.is_deposit AND p.collected_by_user_id IS NOT NULL
             """)).ShouldBe("Card/124000/false/Recorded/Appointment/124000");
 
-        // Elif'e kalem başına %24: Boya 1.250 → 300 ₺, Fön 190 → 45,60 ₺ (taban tahsil edilen; kapora kalemlere dağıtılmış).
+        // Defne'ye kalem başına %24: Boya 1.250 → 300 ₺, Fön 190 → 45,60 ₺ (taban tahsil edilen; kapora kalemlere dağıtılmış).
         (await _api.ScalarAsync<string>(
             $"""
             SELECT string_agg(c.type || '/' || c.status || '/' || c.basis_minor || '/' || c.percent || '/' || c.amount_minor || '/' || c.period_year_month, ',' ORDER BY c.basis_minor DESC)
-            FROM sales.commission_entries c WHERE c.staff_id = '{_elif}' AND c.branch_id = '{_merkez}'
+            FROM sales.commission_entries c WHERE c.staff_id = '{_defne}' AND c.branch_id = '{_merkez}'
             """)).ShouldBe("Service/Accrued/125000/24.00/30000/202611,Service/Accrued/19000/24.00/4560/202611");
         (await _api.ScalarAsync<long>(
             $"SELECT count(*) FROM sales.commission_entries c JOIN scheduling.appointment_items i ON i.id = c.appointment_item_id WHERE i.appointment_id = '{id}'"))
@@ -116,7 +116,7 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
         payload.GetProperty("branchId").GetString().ShouldBe(_merkez);
         payload.GetProperty("brandCustomerId").GetString().ShouldBe(CustomerId(body));
         payload.GetProperty("completedUtc").GetString().ShouldBe(at);
-        payload.GetProperty("staffIds").EnumerateArray().Select(s => s.GetString()).ShouldBe([_elif]);
+        payload.GetProperty("staffIds").EnumerateArray().Select(s => s.GetString()).ShouldBe([_defne]);
         payload.GetProperty("brandId").GetString().ShouldNotBeNullOrEmpty();
     }
 
@@ -216,7 +216,7 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
             newCustomer = new { fullName = "Derya Şahin", phone = "0533 111 22 18" },
             channel = "Phone",
             startUtc = "2026-11-26T11:30:00Z",
-            items = new[] { new { serviceId = _fon, staffId = _elif } },
+            items = new[] { new { serviceId = _fon, staffId = _defne } },
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         var id = created.Body.GetProperty("appointment").GetProperty("id").GetString()!;
@@ -312,7 +312,7 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
     {
         var created = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", new
         {
-            items = new[] { new { serviceId = _boya, staffId = _elif }, new { serviceId = _fon, staffId = _elif } },
+            items = new[] { new { serviceId = _boya, staffId = _defne }, new { serviceId = _fon, staffId = _defne } },
             sameStaffForAll = true,
             startUtc = FridayAt1430,
             fullName = "Selin Öztürk",
@@ -343,7 +343,7 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
             newCustomer = new { fullName = "Selin Öztürk", phone = "0532 123 45 67" },
             channel = "WalkIn",
             startUtc = "2026-11-25T09:00:00Z",
-            items = services.Select(s => new { serviceId = s, staffId = _elif }).ToArray(),
+            items = services.Select(s => new { serviceId = s, staffId = _defne }).ToArray(),
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         var body = created.Body.GetProperty("appointment");
@@ -361,7 +361,7 @@ public sealed class CompletionTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit,
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
 
     private Task<ManageApi.Response> CompleteAsync(string id, string? etag, object body) =>

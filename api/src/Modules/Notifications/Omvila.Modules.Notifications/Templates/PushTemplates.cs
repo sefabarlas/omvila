@@ -86,7 +86,7 @@ internal static partial class PushTemplates
         return true;
     }
 
-    // {ad|bulunma}: SmsTemplates ile aynı Türkçe bulunma eki ("Kuaför Elif'teki").
+    // {ad|bulunma}: SmsTemplates ile aynı Türkçe bulunma eki ("Kuaför Defne'deki").
     private static string Fill(string eventCode, string text, IReadOnlyDictionary<string, string> values) =>
         Placeholder().Replace(text, match =>
         {

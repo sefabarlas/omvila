@@ -27,7 +27,7 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _balyaj = null!;
     private int _requests;
 
@@ -45,10 +45,10 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
             },
             _logs);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -56,11 +56,11 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
         (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/bank-account", new
         {
-            accountHolderName = "Elif Kaya",
+            accountHolderName = "Defne Kaya",
             bankName = "Ziraat Bankası",
             iban = "TR29 0006 4000 0011 2345 6789 01",
             transferCodePrefix = "OMV",
@@ -76,7 +76,7 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit", percent = 30 },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
     }
 
@@ -441,7 +441,7 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
     private async Task<ManageApi.Response> BookAsync(string phone, string fullName, string startUtc) =>
         await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", new
         {
-            items = new[] { new { serviceId = _balyaj, staffId = _elif } },
+            items = new[] { new { serviceId = _balyaj, staffId = _defne } },
             sameStaffForAll = true,
             startUtc,
             fullName,

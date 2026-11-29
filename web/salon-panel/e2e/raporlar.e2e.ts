@@ -32,7 +32,7 @@ test('raporlar: hak edilen gelir ve tahsilat ayrı kartlarda; prim tablosu (KK6)
   const daily = page.getByRole('table', { name: 'Günlük tahsilat' });
   await expect(daily.getByRole('row').filter({ hasText: 'Cumartesi' })).toContainText('18.450 ₺');
   const staff = page.getByRole('region', { name: 'Personel ve prim' });
-  await expect(staff.getByRole('row').filter({ hasText: 'Elif Kaya' })).toContainText('5.832 ₺');
+  await expect(staff.getByRole('row').filter({ hasText: 'Defne Kaya' })).toContainText('5.832 ₺');
   await expect(staff.getByText('15.665 ₺')).toBeVisible();
 
   // Hafta: Pazartesi – bugün (29 Kasım Pazar). Ay: ayın 1'i – bugün; dönem adreste.

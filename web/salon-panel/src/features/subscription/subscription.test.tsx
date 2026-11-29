@@ -43,7 +43,7 @@ function open(
 async function openPage(subscription: SubscriptionFakeOptions = {}, options: FakeApiOptions = {}) {
   const result = open('/ayarlar/abonelik', subscription, options);
   await screen.findByRole('heading', { level: 1, name: 'Ayarlar' });
-  await screen.findByText('ABN-KE-1125');
+  await screen.findByText('ABN-KD-1125');
   return result;
 }
 
@@ -104,7 +104,7 @@ describe('Abonelik ve fatura', () => {
     expect(writeText).toHaveBeenCalledWith('TR000000000000000000000001');
     expect(await within(transfer).findByRole('button', { name: 'IBAN kopyalandı' })).toBeTruthy();
     await userEvent.click(within(transfer).getByRole('button', { name: 'Açıklama kopyala' }));
-    expect(writeText).toHaveBeenCalledWith('ABN-KE-1125');
+    expect(writeText).toHaveBeenCalledWith('ABN-KD-1125');
   });
 
   it('havaleyi bildir: gönderen adı ve dekont multipart gider', async () => {
@@ -113,7 +113,10 @@ describe('Abonelik ve fatura', () => {
       screen.getByRole('button', { name: 'Havaleyi bildir (dekont isteğe bağlı)' }),
     );
     const dialog = screen.getByRole('dialog', { name: 'Havaleyi bildir' });
-    await userEvent.type(within(dialog).getByLabelText('Gönderen adı (isteğe bağlı)'), 'Elif Kaya');
+    await userEvent.type(
+      within(dialog).getByLabelText('Gönderen adı (isteğe bağlı)'),
+      'Defne Kaya',
+    );
     await userEvent.upload(
       within(dialog).getByLabelText('Dekont dosyası'),
       new File(['png'], 'dekont.png', { type: 'image/png' }),
@@ -122,7 +125,7 @@ describe('Abonelik ve fatura', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Bildir' }));
     expect(await screen.findByText('Havale bildiriminiz alındı')).toBeTruthy();
     expect(notices).toEqual([
-      { purpose: 'Subscription', senderName: 'Elif Kaya', receipt: 'file' },
+      { purpose: 'Subscription', senderName: 'Defne Kaya', receipt: 'file' },
     ]);
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -180,7 +183,7 @@ describe('Abonelik ve fatura', () => {
         pendingNotice: {
           id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
           purpose: 'Subscription',
-          transferCode: 'ABN-KE-1125',
+          transferCode: 'ABN-KD-1125',
           expectedAmount: null,
           credits: null,
           senderName: null,
@@ -237,7 +240,7 @@ describe('Kontör al (K1: yalnız havale)', () => {
     expect(within(dialog).getByText('250 ₺')).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('radio', { name: /Orta/ }));
     await userEvent.click(within(dialog).getByRole('button', { name: 'Havale bilgisini göster' }));
-    expect(await within(dialog).findByText('KNT-KE-1125')).toBeTruthy();
+    expect(await within(dialog).findByText('KNT-KD-1125')).toBeTruthy();
     expect(within(dialog).getByText('5.000 SMS kontörü · havale ile')).toBeTruthy();
     expect(within(dialog).getByText('1.000 ₺')).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Havaleyi bildir' }));
@@ -296,7 +299,7 @@ describe('abonelik şeritleri', () => {
     await waitFor(() => {
       expect(router.state.location.pathname).toBe('/ayarlar/abonelik');
     });
-    expect(await screen.findByText('ABN-KE-1125')).toBeTruthy();
+    expect(await screen.findByText('ABN-KD-1125')).toBeTruthy();
   });
 
   it('ödeme gecikti: ödeme izni olmayan yöneticide buton yok, personelde şerit yok', async () => {

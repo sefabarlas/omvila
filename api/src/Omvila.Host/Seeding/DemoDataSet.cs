@@ -13,13 +13,13 @@ namespace Omvila.Host.Seeding;
 /// </summary>
 internal static class DemoDataSet
 {
-    public const string BusinessName = "Kuaför Elif";
+    public const string BusinessName = "Kuaför Defne";
     public const string IndustryCode = "hair_salon";
 
     /// <summary>Rezervasyon sayfası bağlantı adı (işletme adından türer; başka markada alınmışsa seed durur).</summary>
-    public const string Slug = "kuafor-elif";
+    public const string Slug = "kuafor-defne";
 
-    public const string OwnerName = "Elif Kaya";
+    public const string OwnerName = "Defne Kaya";
     public const string OwnerTitle = "Kurucu · kuaför";
 
     /// <summary>Onay yanıt süresi: izinli en uzun değer (BrandSettingsRules: 30, 60, 120, 240); talepler demoda daha uzun bekler.</summary>
@@ -32,7 +32,7 @@ internal static class DemoDataSet
     public const int DaysBack = 14;
     public const int DaysAhead = 14;
 
-    /// <summary>Onay bekleyen talepler personelin yarından sonraki ilk bu kadar çalışma gününe yazılır (Elif ve Zeynep: 4 talep).</summary>
+    /// <summary>Onay bekleyen talepler personelin yarından sonraki ilk bu kadar çalışma gününe yazılır (Defne ve Zeynep: 4 talep).</summary>
     public const int PendingDays = 2;
 
     public static readonly PhoneNumber OwnerPhone = PhoneNumber.Parse("+905550000001");
@@ -63,7 +63,7 @@ internal static class DemoDataSet
     public static readonly DemoBranch Nisantasi = new(
         "Nişantaşı", "Teşvikiye Mah. Abdi İpekçi Cad. No: 8", "Şişli", "İstanbul", Week(IsoDayOfWeek.Monday, IsoDayOfWeek.Saturday, 10, 19));
 
-    /// <summary>Personel ekranındaki Elif Kaya saatleri (Pazartesi ve Pazar kapalı, öğle molası).</summary>
+    /// <summary>Personel ekranındaki Defne Kaya saatleri (Pazartesi ve Pazar kapalı, öğle molası).</summary>
     public static readonly IReadOnlyList<DemoHours> OwnerHours =
     [
         .. new[] { IsoDayOfWeek.Tuesday, IsoDayOfWeek.Wednesday, IsoDayOfWeek.Thursday }.SelectMany(d => new[]
@@ -89,14 +89,14 @@ internal static class DemoDataSet
     /// <summary>Hizmetler; personel adlarıyla eşlenir. Onay gerektiren hizmetler (Keratin, Balyaj) online talepte Onay bekliyor olur.</summary>
     public static readonly IReadOnlyList<ServiceSeed> Services =
     [
-        new("Saç", "Saç kesimi", null, 45, 45000, StartingFrom: false, RequiresApproval: null, ["Elif Kaya", "Mert Demir", "Can Yücel"]),
-        new("Saç", "Fön", "Kısa ve orta saç", 30, 25000, StartingFrom: false, RequiresApproval: null, ["Elif Kaya", "Zeynep Aksoy", "Mert Demir"]),
+        new("Saç", "Saç kesimi", null, 45, 45000, StartingFrom: false, RequiresApproval: null, ["Defne Kaya", "Mert Demir", "Can Yücel"]),
+        new("Saç", "Fön", "Kısa ve orta saç", 30, 25000, StartingFrom: false, RequiresApproval: null, ["Defne Kaya", "Zeynep Aksoy", "Mert Demir"]),
         new("Saç", "Sakal ve kesim", null, 60, 55000, StartingFrom: false, RequiresApproval: null, ["Mert Demir"]),
-        new("Renk", "Boya", null, 90, 120000, StartingFrom: false, RequiresApproval: null, ["Elif Kaya", "Zeynep Aksoy", "Can Yücel"]),
-        new("Renk", "Dip boya", null, 60, 90000, StartingFrom: false, RequiresApproval: null, ["Elif Kaya", "Zeynep Aksoy"]),
-        new("Renk", "Balyaj", "Uzunluğa göre", 150, 250000, StartingFrom: true, RequiresApproval: true, ["Elif Kaya", "Zeynep Aksoy"], DepositPercent: 30),
-        new("Bakım", "Saç bakımı", "Keratin maske", 45, 60000, StartingFrom: false, RequiresApproval: null, ["Elif Kaya", "Zeynep Aksoy"]),
-        new("Bakım", "Keratin", "Uzunluğa göre", 90, 180000, StartingFrom: true, RequiresApproval: true, ["Elif Kaya", "Zeynep Aksoy"], DepositAmountMinor: 15000),
+        new("Renk", "Boya", null, 90, 120000, StartingFrom: false, RequiresApproval: null, ["Defne Kaya", "Zeynep Aksoy", "Can Yücel"]),
+        new("Renk", "Dip boya", null, 60, 90000, StartingFrom: false, RequiresApproval: null, ["Defne Kaya", "Zeynep Aksoy"]),
+        new("Renk", "Balyaj", "Uzunluğa göre", 150, 250000, StartingFrom: true, RequiresApproval: true, ["Defne Kaya", "Zeynep Aksoy"], DepositPercent: 30),
+        new("Bakım", "Saç bakımı", "Keratin maske", 45, 60000, StartingFrom: false, RequiresApproval: null, ["Defne Kaya", "Zeynep Aksoy"]),
+        new("Bakım", "Keratin", "Uzunluğa göre", 90, 180000, StartingFrom: true, RequiresApproval: true, ["Defne Kaya", "Zeynep Aksoy"], DepositAmountMinor: 15000),
         new("Tırnak", "Manikür", null, 45, 40000, StartingFrom: false, RequiresApproval: null, ["Zeynep Aksoy", "Can Yücel"]),
         new("Tırnak", "Kaş ve kirpik", null, 30, 35000, StartingFrom: false, RequiresApproval: null, ["Zeynep Aksoy"]),
     ];
@@ -109,12 +109,12 @@ internal static class DemoDataSet
     ];
 
     /// <summary>
-    /// Prim oranları (Personel düzenle; hizmet / satış yüzdesi). Elif Kaya %24 hizmet primi (dilim-05 KK5); satış primi pakete özel
+    /// Prim oranları (Personel düzenle; hizmet / satış yüzdesi). Defne Kaya %24 hizmet primi (dilim-05 KK5); satış primi pakete özel
     /// oran yoksa bu orandır.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, (decimal Service, decimal Sale)> Commissions = new Dictionary<string, (decimal, decimal)>(StringComparer.Ordinal)
     {
-        ["Elif Kaya"] = (24m, 5m),
+        ["Defne Kaya"] = (24m, 5m),
         ["Mert Demir"] = (20m, 5m),
         ["Can Yücel"] = (20m, 5m),
         ["Zeynep Aksoy"] = (22m, 5m),
@@ -130,13 +130,13 @@ internal static class DemoDataSet
     /// <summary>
     /// Satılmış müşteri paketleri. <see cref="CustomerPackageSeed.Redeem"/> kadar seans geçmiş randevularda paketten düşülür (o
     /// hizmetin tamamlanan randevuları bu müşteriye yazılır): Selin Öztürk'te 2 seans kalır ("Az kaldı"), Derya Şahin'in paketi 10
-    /// gün içinde biter ("Süresi yaklaşan"), Melis Tunç'a dün Elif Kaya sattı (Kasa'da paket satışı, %10 satış primi).
+    /// gün içinde biter ("Süresi yaklaşan"), Melis Tunç'a dün Defne Kaya sattı (Kasa'da paket satışı, %10 satış primi).
     /// </summary>
     public static readonly IReadOnlyList<CustomerPackageSeed> CustomerPackages =
     [
-        new(Customer: 2, "Saç bakımı paketi", SoldDaysAgo: 20, "Elif Kaya", "Card", Redeem: 2),
+        new(Customer: 2, "Saç bakımı paketi", SoldDaysAgo: 20, "Defne Kaya", "Card", Redeem: 2),
         new(Customer: 3, "Fön paketi", SoldDaysAgo: 170, "Zeynep Aksoy", "Cash", Redeem: 1),
-        new(Customer: 6, "Fön paketi", SoldDaysAgo: 1, "Elif Kaya", "Card", Redeem: 0),
+        new(Customer: 6, "Fön paketi", SoldDaysAgo: 1, "Defne Kaya", "Card", Redeem: 0),
     ];
 
     /// <summary>Tamamlanan randevuların tahsilat yöntemi sırayla (Kasa: nakit, kart, havale).</summary>
@@ -156,7 +156,7 @@ internal static class DemoDataSet
     /// </summary>
     public static readonly IReadOnlyList<ReviewSeed> Reviews =
     [
-        new(5, "Elif Hanım çok ilgiliydi, saçım tam istediğim gibi oldu.", "Teşekkür ederiz, yine bekleriz."),
+        new(5, "Defne Hanım çok ilgiliydi, saçım tam istediğim gibi oldu.", "Teşekkür ederiz, yine bekleriz."),
         new(5, "Randevu saatinde başladı, hiç beklemedim.", null),
         new(4, "Sonuç güzel, yalnız biraz kalabalıktı.", null),
         new(2, "Fön beklediğimden kısa sürdü, kısa süre sonra dağıldı.", null),
@@ -176,7 +176,7 @@ internal static class DemoDataSet
     /// <summary>Bekleme listesi (BeklemeListesi.png): Kadıköy'de iki kişi.</summary>
     public static readonly IReadOnlyList<WaitlistSeed> Waitlist =
     [
-        new(Customer: 9, "Boya", "Elif Kaya", AcceptOtherStaff: false, DatesAhead: 3, ["Afternoon"], Online: true, JoinedAgo: Duration.FromDays(1)),
+        new(Customer: 9, "Boya", "Defne Kaya", AcceptOtherStaff: false, DatesAhead: 3, ["Afternoon"], Online: true, JoinedAgo: Duration.FromDays(1)),
         new(Customer: 11, "Saç kesimi", null, AcceptOtherStaff: true, DatesAhead: 0, ["Evening"], Online: false, JoinedAgo: Duration.FromHours(3)),
     ];
 
@@ -188,7 +188,7 @@ internal static class DemoDataSet
     ];
 
     /// <summary>
-    /// Dilim 6 (T-131): abonelik durumu örnekleri için iki küçük marka (tek şube, sahibi tek personel, iki hizmet). Kuaför Elif
+    /// Dilim 6 (T-131): abonelik durumu örnekleri için iki küçük marka (tek şube, sahibi tek personel, iki hizmet). Kuaför Defne
     /// Denemede kalır; Berber Kemal'in denemesi 3 gün önce bitti (Gecikti, bekleyen havale bildirimi), Nar Güzellik'inki 10 gün
     /// önce bitti ve havalesi eşleşti (Aktif). Telefonlar ayrılmış demo aralığında: +90 555 000 00 11 ve 21.
     /// </summary>
@@ -219,10 +219,10 @@ internal static class DemoDataSet
     public static readonly StaffSeed LateStaff =
         new("Seda Aydın", "Kuaför", "Staff", "+905550000005", "#5B7F5B", IsBookableOnline: false, Branch.Nisantasi, Week(IsoDayOfWeek.Tuesday, IsoDayOfWeek.Saturday, 10, 19));
 
-    /// <summary>Bekleyen SMS gönderen adı başvurusu (Kuaför Elif; 3–11 büyük harf).</summary>
-    public const string SmsSenderName = "KUAFORELIF";
+    /// <summary>Bekleyen SMS gönderen adı başvurusu (Kuaför Defne; 3–11 büyük harf).</summary>
+    public const string SmsSenderName = "KUAFORDEFNE";
 
-    /// <summary>Sahte Google Takvim bağlantısının maskeli hesabı (Elif Kaya; uydurma adres).</summary>
+    /// <summary>Sahte Google Takvim bağlantısının maskeli hesabı (Defne Kaya; uydurma adres).</summary>
     public const string CalendarAccountMasked = "el***@ornek.com";
 
     /// <summary>
@@ -242,7 +242,7 @@ internal static class DemoDataSet
     /// <summary>Demo müşterisinin telefonu: +90 555 001 00xx (sıra 1'den).</summary>
     public static PhoneNumber CustomerPhone(int index) => PhoneNumber.Parse($"+9055500100{index + 1:00}");
 
-    /// <summary>Demo markalarının sahip telefonları (ilk sıra Kuaför Elif); seed markaları bunlarla tanır.</summary>
+    /// <summary>Demo markalarının sahip telefonları (ilk sıra Kuaför Defne); seed markaları bunlarla tanır.</summary>
     public static IEnumerable<PhoneNumber> OwnerPhones() => [OwnerPhone, .. ExtraBrands.Select(b => PhoneNumber.Parse(b.OwnerPhone))];
 
     private static List<DemoHours> Week(IsoDayOfWeek from, IsoDayOfWeek to, int startHour, int endHour) =>

@@ -176,9 +176,9 @@ it('Tabs ok tuşlarıyla dolaşır, sayı yalnız sıfırdan büyükse', async (
 
 it('Avatar: Türkçe baş harfler, ad okunur', () => {
   expect(initials('ilker şahin')).toBe('İŞ');
-  expect(initials('Elif')).toBe('E');
-  render(<Avatar name="Elif Kaya" />);
-  expect(screen.getByRole('img', { name: 'Elif Kaya' }).textContent).toBe('EK');
+  expect(initials('Defne')).toBe('D');
+  render(<Avatar name="Defne Kaya" />);
+  expect(screen.getByRole('img', { name: 'Defne Kaya' }).textContent).toBe('DK');
 });
 
 it('Tooltip öğeye aria-describedby ile bağlanır', () => {

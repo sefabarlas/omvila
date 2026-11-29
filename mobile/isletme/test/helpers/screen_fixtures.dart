@@ -206,7 +206,7 @@ Map<String, Object?> customerAppointmentsJson() => {
       'status': 'CheckedIn',
       'displayStatus': 'CheckedIn',
       'serviceNames': ['Boya', 'Fön'],
-      'staffNames': ['Elif Kaya'],
+      'staffNames': ['Defne Kaya'],
       'total': _money(144000),
     },
     {
@@ -216,7 +216,7 @@ Map<String, Object?> customerAppointmentsJson() => {
       'status': 'Completed',
       'displayStatus': 'Completed',
       'serviceNames': ['Fön'],
-      'staffNames': ['Elif Kaya'],
+      'staffNames': ['Defne Kaya'],
       'total': _money(19000),
     },
     {
@@ -226,7 +226,7 @@ Map<String, Object?> customerAppointmentsJson() => {
       'status': 'Completed',
       'displayStatus': 'Completed',
       'serviceNames': ['Saç kesimi'],
-      'staffNames': ['Elif Kaya'],
+      'staffNames': ['Defne Kaya'],
       'total': _money(45000),
     },
   ],
@@ -309,10 +309,10 @@ Map<String, Object?> notificationsJson({bool empty = false}) => {
         ],
 };
 
-/// Primim (sözleşme örneği; Elif Kaya).
+/// Primim (sözleşme örneği; Defne Kaya).
 Map<String, Object?> commissionJson() => {
-  'staffId': elifId,
-  'staffName': 'Elif Kaya',
+  'staffId': defneId,
+  'staffName': 'Defne Kaya',
   'timeZone': 'Europe/Istanbul',
   'month': '2026-11',
   'from': '2026-11-01',

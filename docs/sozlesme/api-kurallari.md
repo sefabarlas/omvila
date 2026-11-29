@@ -120,4 +120,4 @@ RFC 9457 `application/problem+json`:
 
 ## Örnek ve açıklama zorunluluğu
 - Her şemanın ve her alanın `description`'ı vardır (Türkçe veya İngilizce; ekran adı varsa parantez içinde Türkçe: "Deposit transfer code (Açıklama kodu)").
-- Her işlemin en az bir başarı yanıt örneği vardır. Prism mock bu örnekleri döndürür. Örnekler tasarım ekranlarındaki gerçekçi verilerle yazılır (Kuaför Elif, Selin Öztürk…).
+- Her işlemin en az bir başarı yanıt örneği vardır. Prism mock bu örnekleri döndürür. Örnekler tasarım ekranlarındaki gerçekçi verilerle yazılır (Kuaför Defne, Selin Öztürk…).

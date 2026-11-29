@@ -13,7 +13,7 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private int _requests;
 
     public async ValueTask InitializeAsync()
@@ -21,10 +21,10 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
@@ -35,9 +35,9 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
         var category = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/service-categories", new { name = "Renk" }, _token)).Body.GetProperty("id").GetString();
         var keratin = await ServiceAsync(category!, "Keratin", 60);
         var balyaj = await ServiceAsync(category!, "Balyaj", 120);
-        var current = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
+        var current = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
 
-        var saved = await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/services", new
+        var saved = await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/services", new
         {
             items = new object[]
             {
@@ -50,10 +50,10 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
         var services = saved.Body.GetProperty("services").EnumerateArray().ToDictionary(s => s.GetProperty("serviceId").GetString()!, StringComparer.Ordinal);
         services[keratin].GetProperty("durationOverrideMinutes").GetInt32().ShouldBe(75);
         services[balyaj].GetProperty("surcharge").GetProperty("amountMinor").GetInt64().ShouldBe(30000);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/services", new { items = Array.Empty<object>() }, _token, current.ETag))
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/services", new { items = Array.Empty<object>() }, _token, current.ETag))
             .Status.ShouldBe(412);
 
-        var invalid = await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/services",
+        var invalid = await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/services",
             new { items = new[] { new { serviceId = "0193a8f0-0000-7000-8000-0000000000ff" } } }, _token, saved.ETag);
         invalid.Status.ShouldBe(400);
         invalid.Body.GetProperty("errors").GetProperty("items[0].serviceId")[0].GetString().ShouldBe("invalid_format");
@@ -90,7 +90,7 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task TimeOff_AllDayLeave_ListedAndDeleted_AffectedAppointmentsEmpty()
     {
-        var created = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_elif}/time-off",
+        var created = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_defne}/time-off",
             new { type = "Leave", isAllDay = true, fromDate = "2026-12-02", toDate = "2026-12-04", note = "Yıllık izin" }, _token);
 
         created.Status.ShouldBe(201);
@@ -99,22 +99,22 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
         timeOff.GetProperty("startUtc").GetString().ShouldBe("2026-12-01T21:00:00Z", "İstanbul 2 Aralık 00:00");
         timeOff.GetProperty("endUtc").GetString().ShouldBe("2026-12-04T21:00:00Z", "4 Aralık dahil");
 
-        var list = await _api.GetAsync($"/api/v1/manage/staff/{_elif}/time-off?from=2026-12-01&to=2026-12-31", _token);
+        var list = await _api.GetAsync($"/api/v1/manage/staff/{_defne}/time-off?from=2026-12-01&to=2026-12-31", _token);
         list.Body.GetProperty("items").GetArrayLength().ShouldBe(1);
-        (await _api.GetAsync($"/api/v1/manage/staff/{_elif}/time-off?from=2027-01-01", _token)).Body.GetProperty("items").GetArrayLength().ShouldBe(0);
+        (await _api.GetAsync($"/api/v1/manage/staff/{_defne}/time-off?from=2027-01-01", _token)).Body.GetProperty("items").GetArrayLength().ShouldBe(0);
 
-        (await _api.SendAsync(HttpMethod.Delete, $"/api/v1/manage/staff/{_elif}/time-off/{timeOff.GetProperty("id").GetString()}", null, _token)).Status.ShouldBe(204);
+        (await _api.SendAsync(HttpMethod.Delete, $"/api/v1/manage/staff/{_defne}/time-off/{timeOff.GetProperty("id").GetString()}", null, _token)).Status.ShouldBe(204);
     }
 
     [Fact]
     public async Task TimeOff_Validation()
     {
-        var timed = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_elif}/time-off",
+        var timed = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_defne}/time-off",
             new { type = "Break", isAllDay = false, startUtc = "2026-12-02T12:00:00Z", endUtc = "2026-12-02T11:00:00Z" }, _token);
         timed.Status.ShouldBe(400);
         timed.Body.GetProperty("errors").GetProperty("endUtc")[0].GetString().ShouldBe("invalid_range");
 
-        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_elif}/time-off", new { type = "Vacation", isAllDay = true, fromDate = "2026-12-02" }, _token))
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_defne}/time-off", new { type = "Vacation", isAllDay = true, fromDate = "2026-12-02" }, _token))
             .Status.ShouldBe(400);
     }
 
@@ -128,9 +128,9 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
 
         (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{deniz}/time-off",
             new { type = "Leave", isAllDay = true, fromDate = "2026-12-10" }, token)).Status.ShouldBe(201);
-        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_elif}/time-off",
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{_defne}/time-off",
             new { type = "Leave", isAllDay = true, fromDate = "2026-12-10" }, token)).Status.ShouldBe(404, "başkasının izni (K)");
-        (await _api.GetAsync($"/api/v1/manage/staff/{_elif}/time-off", token)).Status.ShouldBe(404);
+        (await _api.GetAsync($"/api/v1/manage/staff/{_defne}/time-off", token)).Status.ShouldBe(404);
         var current = await _api.GetAsync($"/api/v1/manage/staff/{deniz}", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{deniz}/services", new { items = Array.Empty<object>() }, token, current.ETag))
             .Status.ShouldBe(403, "staff.manage yok");
@@ -151,7 +151,7 @@ public sealed class StaffScheduleTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         }, _token, Key())).Body.GetProperty("id").GetString()!;
 
     private async Task<string> BranchAsync(string name) =>

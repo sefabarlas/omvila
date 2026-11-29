@@ -18,7 +18,7 @@ public sealed class CashDayTests(PostgresFixture db) : IAsyncLifetime
     private string _token = null!;
     private string _merkez = null!;
     private string _brand = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _kesim = null!;
     private int _requests;
 
@@ -27,11 +27,11 @@ public sealed class CashDayTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "6000" });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
         _brand = session.GetProperty("brand").GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -39,8 +39,8 @@ public sealed class CashDayTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = (await PostAsync("/api/v1/manage/services", new
         {
@@ -51,7 +51,7 @@ public sealed class CashDayTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Never" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
     }
 
@@ -369,7 +369,7 @@ public sealed class CashDayTests(PostgresFixture db) : IAsyncLifetime
             newCustomer = new { fullName = "Okan Er", phone = "0532 123 45 67" },
             channel = "WalkIn",
             startUtc = Iso(_factory.Clock.GetCurrentInstant()),
-            items = new[] { new { serviceId = _kesim, staffId = _elif } },
+            items = new[] { new { serviceId = _kesim, staffId = _defne } },
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         var id = created.Body.GetProperty("appointment").GetProperty("id").GetString()!;

@@ -243,7 +243,7 @@ export function createPackagesFake(session: ManageSession, options: PackagesFake
         purchasedUtc: '2026-11-25T09:00:00Z',
         expiresOn: '2027-02-23',
         soldByStaffId: body.soldByStaffId,
-        soldByStaffName: 'Elif Kaya',
+        soldByStaffName: 'Defne Kaya',
         status: 'Active',
         items: pkg.items.map((i, n) => ({
           customerPackageItemId: id(400 + n),

@@ -77,7 +77,7 @@ void main() {
             brands: FakeBrandsRepository(
               brands: [
                 brand(
-                  'Kuaför Elif',
+                  'Kuaför Defne',
                   packages: [
                     MeBrandPackageBadge(
                       customerPackageId: 'p1',
@@ -170,9 +170,9 @@ void main() {
         find.text('Salondaki QR kartı çerçeveye getirin.'),
         findsOneWidget,
       );
-      scan('https://randevu.omvila.com.tr/kuafor-elif');
+      scan('https://randevu.omvila.com.tr/kuafor-defne');
       await tester.pumpAndSettle();
-      expect(find.text('sonuc:kuafor-elif'), findsOneWidget);
+      expect(find.text('sonuc:kuafor-defne'), findsOneWidget);
     });
 
     testWidgets('salon olmayan QR kodunda uyarı', (tester) async {

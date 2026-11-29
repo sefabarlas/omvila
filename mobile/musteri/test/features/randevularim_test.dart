@@ -68,7 +68,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(repo.loads, 2);
-    expect(find.text('Kuaför Elif'), findsOneWidget);
+    expect(find.text('Kuaför Defne'), findsOneWidget);
   });
 
   testWidgets('sunucu hatası metni', (tester) async {
@@ -109,7 +109,7 @@ void main() {
       expect(find.text('18 saat sonra'), findsOneWidget);
       expect(find.text('14:30'), findsOneWidget);
       expect(
-        find.text('Saç kesimi, Fön · Elif Kaya · Kadıköy'),
+        find.text('Saç kesimi, Fön · Defne Kaya · Kadıköy'),
         findsOneWidget,
       );
       expect(find.text('Yaklaşan'), findsOneWidget);
@@ -130,7 +130,7 @@ void main() {
         tester,
         TestDeps(
           appointments: FakeAppointmentsRepository(
-            home: homeData(upcoming: [yarinKuaforElif]),
+            home: homeData(upcoming: [yarinKuaforDefne]),
           ),
         ),
       );
@@ -155,8 +155,8 @@ void main() {
       await tester.tap(find.text('Takvime ekle'));
       await tester.pump();
       final entry = deps.external.calendar.single;
-      expect(entry.title, 'Kuaför Elif randevusu');
-      expect(entry.startUtc, yarinKuaforElif.startUtc);
+      expect(entry.title, 'Kuaför Defne randevusu');
+      expect(entry.startUtc, yarinKuaforDefne.startUtc);
       expect(entry.timeZone, 'Europe/Istanbul');
     });
 
@@ -185,15 +185,15 @@ void main() {
     testWidgets('yapıştırılan bağlantıyla salon eklenir', (tester) async {
       final deps = TestDeps(
         appointments: FakeAppointmentsRepository(home: bosHome),
-        brands: FakeBrandsRepository(brands: [brand('Kuaför Elif')]),
+        brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
       );
-      _clipboard(tester, 'https://randevu.omvila.com.tr/kuafor-elif');
+      _clipboard(tester, 'https://randevu.omvila.com.tr/kuafor-defne');
       await _pump(tester, deps);
       await tester.tap(find.text('Bağlantıyı yapıştır'));
       await tester.pump();
       await tester.pump();
-      expect(deps.brands.saved, [('kuafor-elif', BrandSource.link)]);
-      expect(find.text('Kuaför Elif salonlarınıza eklendi.'), findsOneWidget);
+      expect(deps.brands.saved, [('kuafor-defne', BrandSource.link)]);
+      expect(find.text('Kuaför Defne salonlarınıza eklendi.'), findsOneWidget);
       expect(deps.appointments.loads, 2);
     });
 
@@ -248,11 +248,11 @@ void main() {
       );
       expect(find.text('Yaklaşan randevunuz yok'), findsOneWidget);
       expect(
-        find.text("Son randevunuz 12 Kasım'da Kuaför Elif'teydi."),
+        find.text("Son randevunuz 12 Kasım'da Kuaför Defne'deydi."),
         findsOneWidget,
       );
       expect(
-        find.text('Saç kesimi, Fön · Elif Kaya · Kuaför Elif'),
+        find.text('Saç kesimi, Fön · Defne Kaya · Kuaför Defne'),
         findsOneWidget,
       );
       await tester.tap(find.text('Aynısını tekrar al'));
@@ -263,9 +263,9 @@ void main() {
         tester.element(find.text('adres:${Routes.yrSaat}')),
       );
       final draft = container.read(bookingProvider)!;
-      expect(draft.brandName, 'Kuaför Elif');
+      expect(draft.brandName, 'Kuaför Defne');
       expect(draft.serviceIds, ['svc-Saç kesimi', 'svc-Fön']);
-      expect(draft.staff.values.toSet(), {'stf-Elif Kaya'});
+      expect(draft.staff.values.toSet(), {'stf-Defne Kaya'});
       expect(draft.sameStaffForAll, isTrue);
       tester.state<NavigatorState>(find.byType(Navigator).last).pop();
       await tester.pumpAndSettle();

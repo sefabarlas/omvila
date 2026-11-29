@@ -12,11 +12,11 @@ test('salt okunur salon: online randevu kapalı, akış açılmaz, "Salonu ara" 
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const calls = await bookingApi(page);
-  await page.goto('/kuafor-elif-kapali');
+  await page.goto('/kuafor-defne-kapali');
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeAttached();
+  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeAttached();
   const notice = page.getByRole('status').filter({ hasText: 'online randevu almıyor' });
-  await expect(notice).toContainText('Kuaför Elif şu an online randevu almıyor.');
+  await expect(notice).toContainText('Kuaför Defne şu an online randevu almıyor.');
   await expect(notice).toContainText('Randevu için salonu arayabilirsiniz.');
   await expect(page.getByRole('link', { name: 'Salonu ara' })).toHaveAttribute(
     'href',
@@ -29,7 +29,7 @@ test('salt okunur salon: online randevu kapalı, akış açılmaz, "Salonu ara" 
 
   // Adım adresi elle yazılsa da akış açılmaz.
   await page.goto(
-    `/kuafor-elif-kapali?step=details&services=${ids.sac}&staff=${ids.elif}&date=2026-11-24&time=14:30`,
+    `/kuafor-defne-kapali?step=details&services=${ids.sac}&staff=${ids.defne}&date=2026-11-24&time=14:30`,
   );
   await expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible();
   await expect(page.getByLabel('Telefon numaranız')).toHaveCount(0);
@@ -64,7 +64,7 @@ test('akış sırasında salt okunura geçiş: oluşturma 403 booking_disabled �
     });
   });
   await page.goto(
-    `/kuafor-elif?step=details&services=${ids.sac},${ids.fon}&staff=${ids.elif}&date=2026-11-24&time=14:30`,
+    `/kuafor-defne?step=details&services=${ids.sac},${ids.fon}&staff=${ids.defne}&date=2026-11-24&time=14:30`,
   );
   await page.getByLabel('Ad soyad').fill('Ayşe Yılmaz');
   await page.getByLabel('Telefon numaranız').fill('532 123 45 67');
@@ -73,7 +73,7 @@ test('akış sırasında salt okunura geçiş: oluşturma 403 booking_disabled �
   await page.getByRole('textbox', { name: 'Doğrulama kodu, hane 1' }).fill('482193');
   await page.getByRole('button', { name: 'Randevuyu oluştur' }).click();
 
-  await expect(page.getByText('Kuaför Elif şu an online randevu almıyor.')).toBeVisible();
+  await expect(page.getByText('Kuaför Defne şu an online randevu almıyor.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Randevunuz onaylandı' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Randevuyu oluştur' })).toHaveCount(0);

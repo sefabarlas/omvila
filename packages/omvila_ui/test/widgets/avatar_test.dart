@@ -17,12 +17,12 @@ void main() {
       return hash % 3;
     }
 
-    for (final name in ['Elif Kaya', 'Mert Demir', 'Can Yıldız', 'Zeynep']) {
+    for (final name in ['Defne Kaya', 'Mert Demir', 'Can Yıldız', 'Zeynep']) {
       expect(OmvilaAvatarTonu.adiIcin(name).index, webTone(name));
       expect(OmvilaAvatarTonu.adiIcin(name), OmvilaAvatarTonu.adiIcin(name));
     }
     final tones = {
-      for (final n in ['Elif Kaya', 'Mert Demir', 'Can Yıldız', 'Zeynep Ak'])
+      for (final n in ['Defne Kaya', 'Mert Demir', 'Can Yıldız', 'Zeynep Ak'])
         OmvilaAvatarTonu.adiIcin(n),
     };
     expect(tones.length, greaterThan(1));
@@ -50,7 +50,7 @@ void main() {
       spacing: OmvilaBosluk.bosluk3,
       runSpacing: OmvilaBosluk.bosluk3,
       children: [
-        OmvilaAvatar(ad: 'Elif Kaya', ton: OmvilaAvatarTonu.bir, boyut: 32),
+        OmvilaAvatar(ad: 'Defne Kaya', ton: OmvilaAvatarTonu.bir, boyut: 32),
         OmvilaAvatar(ad: 'Mert Demir', ton: OmvilaAvatarTonu.iki),
         OmvilaAvatar(ad: 'Can Yıldız', ton: OmvilaAvatarTonu.uc, boyut: 56),
         OmvilaAvatar(ad: 'Fark etmez', ikon: Icons.groups),

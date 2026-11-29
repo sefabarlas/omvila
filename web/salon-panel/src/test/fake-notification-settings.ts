@@ -4,7 +4,7 @@
 export interface NotificationSettingsFakeOptions {
   /** Kaydetme yanıtı: 412 kayıt çakışması veya ilk gönderilen şablon için 400 too_long. */
   saveError?: 'concurrency_conflict' | 'template_too_long';
-  /** Gönderen adı durumu (varsayılan: onaylı KUAFORELIF). */
+  /** Gönderen adı durumu (varsayılan: onaylı KUAFORDEFNE). */
   senderStatus?: 'None' | 'Pending' | 'Approved' | 'Rejected';
   /** Kontör tahmini yok (yeni marka, tüketim geçmişi yok). */
   noEstimate?: boolean;
@@ -57,9 +57,9 @@ function smsOverview(options: NotificationSettingsFakeOptions) {
       notificationCount: 1904,
     },
     sender: {
-      name: status === 'None' ? null : 'KUAFORELIF',
+      name: status === 'None' ? null : 'KUAFORDEFNE',
       status,
-      effectiveName: status === 'Approved' ? 'KUAFORELIF' : 'OMVILA',
+      effectiveName: status === 'Approved' ? 'KUAFORDEFNE' : 'OMVILA',
       submittedUtc: status === 'None' ? null : '2026-11-03T10:12:00Z',
       decidedUtc: null,
       rejectionReason: status === 'Rejected' ? 'Ad, işletme unvanıyla eşleşmiyor.' : null,
@@ -119,7 +119,7 @@ export function createNotificationSettingsFake(options: NotificationSettingsFake
       return json(201, {
         name,
         status: 'Pending',
-        effectiveName: options.senderStatus === 'Approved' ? 'KUAFORELIF' : 'OMVILA',
+        effectiveName: options.senderStatus === 'Approved' ? 'KUAFORDEFNE' : 'OMVILA',
         submittedUtc: '2026-11-25T09:30:00Z',
         decidedUtc: null,
         rejectionReason: null,

@@ -34,8 +34,8 @@ Kodun tamamı ajanlarla yazıldığı için testler, ajanın "bitti" iddiasını
 10. Müşteri uygulaması: giriş → randevularım → iptal → değerlendirme
 
 ## Test verisi
-- `Omvila.TestKit`: kurucu (builder) sınıfları `ABrand().WithBranch("Kadıköy").WithStaff("Elif Kaya")…`. Testler ham `new Entity()` ile veri kurmaz.
-- Örnek adlar tasarımdakilerle aynıdır (Kuaför Elif, Selin Öztürk). Gerçek kişi verisi kullanılmaz.
+- `Omvila.TestKit`: kurucu (builder) sınıfları `ABrand().WithBranch("Kadıköy").WithStaff("Defne Kaya")…`. Testler ham `new Entity()` ile veri kurmaz.
+- Örnek adlar tasarımdakilerle aynıdır (Kuaför Defne, Selin Öztürk). Gerçek kişi verisi kullanılmaz.
 - Telefonlar test aralığından: `+90555000xxxx`.
 - Zaman her testte sabittir: `FakeClock` başlangıcı `2026-11-25T09:00:00Z` (Salı, 12:00 İstanbul). Testler gerçek saate bağlı olamaz 🔒.
 - Veritabanı testler arasında Respawn ile sıfırlanır; her test sınıfı kendi markasını kurar ve paralel koşabilir.

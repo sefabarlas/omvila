@@ -16,7 +16,7 @@ const corsJson = (body: unknown) => ({
 export const demoStaff = [
   {
     staffId: '0193a8f0-0000-7000-8000-0000000000c1',
-    fullName: 'Elif Kaya',
+    fullName: 'Defne Kaya',
     calendarColor: '#14857A',
   },
   {
@@ -124,7 +124,7 @@ export function demoCalendar(url: URL) {
       ...s,
       photoUrl: null,
       appointmentCount: appointments.filter((a) => a.staffId === s.staffId).length,
-      hasGapAvailability: s.fullName !== 'Elif Kaya',
+      hasGapAvailability: s.fullName !== 'Defne Kaya',
     })),
     days: dates.map((date) => {
       const closed = !open.includes(date);
@@ -166,7 +166,7 @@ export function demoAppointment(example: Record<string, unknown>) {
         serviceId: '0193a8f0-0000-7000-8000-0000000000f1',
         serviceName: 'Saç kesimi',
         staffId: demoStaff[0]?.staffId,
-        staffName: 'Elif Kaya',
+        staffName: 'Defne Kaya',
         startUtc: utc(today, '13:00'),
         endUtc: utc(today, '13:45'),
         price: { amountMinor: 45000, currency: 'TRY' },

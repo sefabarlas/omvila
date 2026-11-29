@@ -155,13 +155,13 @@ export function BusinessSettingsPage() {
               label="E-posta"
               type="email"
               autoComplete="email"
-              placeholder="merhaba@kuaforelif.com"
+              placeholder="merhaba@kuafordefne.com"
               error={errors.email?.message}
               {...form.register('email')}
             />
             <TextField
               label="Instagram"
-              placeholder="@kuaforelif"
+              placeholder="@kuafordefne"
               maxLength={60}
               {...form.register('instagram')}
             />

@@ -17,7 +17,7 @@ public sealed class WalkInTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _zeynep = null!;
     private string _kesim = null!;
     private string _fon = null!;
@@ -28,16 +28,16 @@ public sealed class WalkInTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
         _zeynep = (await PostAsync("/api/v1/manage/staff",
             new { fullName = "Zeynep Aksoy", phone = ZeynepPhone, role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } })).Body.GetProperty("id").GetString()!;
 
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", Week(), _token, hours.ETag)).Status.ShouldBe(200);
-        foreach (var staff in new[] { _elif, _zeynep })
+        foreach (var staff in new[] { _defne, _zeynep })
         {
             var detail = await _api.GetAsync($"/api/v1/manage/staff/{staff}", _token);
             (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{staff}/branches/{_merkez}/working-hours", Week(), _token, detail.ETag)).Status.ShouldBe(200);
@@ -129,7 +129,7 @@ public sealed class WalkInTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task AlmostTurn_SmsOnce_ToTheTicketWithOnePersonAhead_OnlyWithPhone()
     {
-        var a = await AddAsync("Ali Kaya", serviceId: _kesim, staffId: _elif);
+        var a = await AddAsync("Ali Kaya", serviceId: _kesim, staffId: _defne);
         var b = await AddAsync("Berk Can", phone: "0555 000 00 02");
         var c = await AddAsync("Cem Ak", phone: "0555 000 00 03");
         var d = await AddAsync("Deniz Er");
@@ -137,15 +137,15 @@ public sealed class WalkInTests(PostgresFixture db) : IAsyncLifetime
         (await SmsAsync()).ShouldBe(string.Empty, "katılımda gönderilmez");
 
         (await StartAsync(a)).Status.ShouldBe(200);
-        (await SmsAsync()).ShouldBe("+905550000003|Kuaför Elif", "önünde 1 kişi kalan Cem");
+        (await SmsAsync()).ShouldBe("+905550000003|Kuaför Defne", "önünde 1 kişi kalan Cem");
 
         var leftE = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(e)}/leave", new { }, _token, e.ETag);
         leftE.Status.ShouldBe(200, leftE.Body.ToString());
         leftE.Body.GetProperty("status").GetString().ShouldBe("Left");
-        (await SmsAsync()).ShouldBe("+905550000003|Kuaför Elif", "Cem hâlâ ikinci; bir kez");
+        (await SmsAsync()).ShouldBe("+905550000003|Kuaför Defne", "Cem hâlâ ikinci; bir kez");
 
         (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(b)}/leave", new { }, _token, b.ETag)).Status.ShouldBe(200);
-        (await SmsAsync()).ShouldBe("+905550000003|Kuaför Elif", "ikinci sıradaki Deniz'in telefonu yok");
+        (await SmsAsync()).ShouldBe("+905550000003|Kuaför Defne", "ikinci sıradaki Deniz'in telefonu yok");
         (await ListAsync()).GetProperty("items").EnumerateArray().Select(i => i.GetProperty("customerName").GetString()).ShouldBe(["Cem Ak", "Deniz Er"]);
         d.Status.ShouldBe(201);
         c.Status.ShouldBe(201);
@@ -170,7 +170,7 @@ public sealed class WalkInTests(PostgresFixture db) : IAsyncLifetime
         ticket.Status.ShouldBe(201, "personel sıraya ekler (walkin.manage)");
         (await _api.GetAsync($"/api/v1/manage/walk-in-tickets?branchId={_merkez}", zeynep)).Status.ShouldBe(200);
 
-        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(ticket)}/start", new { staffId = _elif }, zeynep, ticket.ETag))
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(ticket)}/start", new { staffId = _defne }, zeynep, ticket.ETag))
             .Status.ShouldBe(403, "personel yalnız kendine randevu açar");
         var own = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(ticket)}/start", new { staffId = _zeynep }, zeynep, ticket.ETag);
         own.Status.ShouldBe(200, own.Body.ToString());
@@ -186,7 +186,7 @@ public sealed class WalkInTests(PostgresFixture db) : IAsyncLifetime
         var kaan = await _api.SignupAsync("+905330000001", "Berber Kaan");
         (await _api.GetAsync($"/api/v1/manage/walk-in-tickets?branchId={_merkez}", kaan)).Status.ShouldBe(404);
         (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(other)}/leave", new { }, kaan, other.ETag)).Status.ShouldBe(404);
-        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(other)}/start", new { staffId = _elif, serviceId = _kesim }, kaan, other.ETag))
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/walk-in-tickets/{Id(other)}/start", new { staffId = _defne, serviceId = _kesim }, kaan, other.ETag))
             .Status.ShouldBe(404);
         (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/walk-in-tickets", new { branchId = _merkez, fullName = "Okan" }, kaan, Key())).Status.ShouldBe(404);
     }
@@ -229,7 +229,7 @@ public sealed class WalkInTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif, _zeynep },
+            staffIds = new[] { _defne, _zeynep },
         })).Body.GetProperty("id").GetString()!;
 
     private static object Week() => new

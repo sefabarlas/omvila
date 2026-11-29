@@ -28,7 +28,7 @@ async function captureNotices(page: Page): Promise<string[]> {
       body: JSON.stringify({
         id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
         purpose: 'Subscription',
-        transferCode: 'ABN-KE-1125',
+        transferCode: 'ABN-KD-1125',
         expectedAmount: null,
         credits: null,
         senderName: null,
@@ -47,7 +47,7 @@ test('abonelik havalesini bildir: gönderen adı ve dekont multipart gider', asy
   await page.goto('/ayarlar/abonelik');
   await page.getByRole('button', { name: 'Havaleyi bildir (dekont isteğe bağlı)' }).click();
   const dialog = page.getByRole('dialog', { name: 'Havaleyi bildir' });
-  await dialog.getByLabel('Gönderen adı (isteğe bağlı)').fill('Elif Kaya');
+  await dialog.getByLabel('Gönderen adı (isteğe bağlı)').fill('Defne Kaya');
   await dialog.getByLabel('Dekont dosyası').setInputFiles({
     name: 'dekont.pdf',
     mimeType: 'application/pdf',
@@ -57,7 +57,7 @@ test('abonelik havalesini bildir: gönderen adı ve dekont multipart gider', asy
   await expect(page.getByText('Havale bildiriminiz alındı')).toBeVisible();
   expect(bodies).toHaveLength(1);
   expect(bodies[0]).toMatch(/name="purpose"\r\n\r\nSubscription/);
-  expect(bodies[0]).toMatch(/name="senderName"\r\n\r\nElif Kaya/);
+  expect(bodies[0]).toMatch(/name="senderName"\r\n\r\nDefne Kaya/);
   expect(bodies[0]).toMatch(/name="receipt"; filename="dekont.pdf"/);
 });
 
@@ -69,7 +69,7 @@ test('kontör al: paket → KNT- havale bilgisi → bildir (purpose Credits)', a
   const dialog = page.getByRole('dialog', { name: 'Kontör al' });
   await dialog.getByRole('radio', { name: /Büyük/ }).check();
   await dialog.getByRole('button', { name: 'Havale bilgisini göster' }).click();
-  await expect(dialog.getByText('KNT-KE-1125')).toBeVisible();
+  await expect(dialog.getByText('KNT-KD-1125')).toBeVisible();
   await dialog.getByRole('button', { name: 'Havaleyi bildir' }).click();
   await dialog.getByRole('button', { name: 'Bildir' }).click();
   await expect(page.getByText('Havale bildiriminiz alındı')).toBeVisible();

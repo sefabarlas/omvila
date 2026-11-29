@@ -4,7 +4,7 @@ using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Tenancy.Tests;
 
-// Kural: dilim-01 kabul kriteri 12 (Elif'e 2–4 Aralık yıllık izin),
+// Kural: dilim-01 kabul kriteri 12 (Defne'ye 2–4 Aralık yıllık izin),
 // alan-modeli.md § StaffWorkingHours (şubeler arası örtüşme yok), § TimeOff, § Plan
 public sealed class StaffTests
 {

@@ -24,7 +24,7 @@ public sealed class UsersAndPrivacyTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync(Owner, "Kuaför Elif");
+        _token = await _api.SignupAsync(Owner, "Kuaför Defne");
         _merkez = (await _api.GetAsync("/api/v1/manage/session", _token)).Body.GetProperty("branches")[0].GetProperty("id").GetString()!;
     }
 
@@ -50,7 +50,7 @@ public sealed class UsersAndPrivacyTests(PostgresFixture db) : IAsyncLifetime
         deniz.GetProperty("isCurrentUser").GetBoolean().ShouldBeFalse();
         deniz.GetProperty("branchIds")[0].GetString().ShouldBe(_merkez);
         deniz.GetProperty("version").GetString().ShouldStartWith("W/\"");
-        items[0].GetProperty("fullName").GetString().ShouldBe("Deniz Kara", "ada göre sıralı");
+        items.Select(i => i.GetProperty("fullName").GetString()).ShouldBe(["Defne Kaya", "Deniz Kara"], "ada göre sıralı");
 
         (await _api.GetAsync("/api/v1/manage/users", staffToken)).Status.ShouldBe(403);
         (await _api.GetAsync("/api/v1/manage/roles", staffToken)).Status.ShouldBe(403);
@@ -131,7 +131,7 @@ public sealed class UsersAndPrivacyTests(PostgresFixture db) : IAsyncLifetime
         read.Body.GetProperty("allowedRetentionYears").EnumerateArray().Select(y => y.GetInt32()).ShouldBe([3, 5, 10]);
         read.Body.GetProperty("standardNotice").GetProperty("version").GetString().ShouldBe("2026-11-01");
         read.Body.GetProperty("standardNotice").GetProperty("updatedOn").GetString().ShouldBe("2026-11-01");
-        read.Body.GetProperty("standardNotice").GetProperty("text").GetString()!.ShouldStartWith("Kuaför Elif olarak");
+        read.Body.GetProperty("standardNotice").GetProperty("text").GetString()!.ShouldStartWith("Kuaför Defne olarak");
         read.Body.TryGetProperty("customNoticeText", out _).ShouldBeFalse("boş alan yazılmaz");
 
         var missing = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/privacy", new { noticeMode = "Custom", transactionRetentionYears = 7 }, _token, read.ETag);

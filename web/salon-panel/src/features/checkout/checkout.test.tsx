@@ -49,7 +49,7 @@ function kk5Detail(overrides: Partial<AppointmentDetail> = {}): AppointmentDetai
     serviceId,
     serviceName,
     staffId: 's1',
-    staffName: 'Elif Kaya',
+    staffName: 'Defne Kaya',
     startUtc: '2026-11-25T07:30:00Z',
     endUtc: '2026-11-25T09:00:00Z',
     price: money(price),
@@ -214,7 +214,7 @@ describe('tamamla ve ödeme al (OdemeAl)', () => {
     expect(within(modal).getByLabelText<HTMLInputElement>('Tutar').value).toBe('450');
     expect(
       await within(modal).findByText(
-        "Tamamlandığında Elif Kaya'nın primi hak edilir ve müşteriye değerlendirme daveti gider.",
+        "Tamamlandığında Defne Kaya'nın primi hak edilir ve müşteriye değerlendirme daveti gider.",
       ),
     ).toBeTruthy();
 

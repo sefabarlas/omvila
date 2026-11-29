@@ -69,9 +69,9 @@ describe('denetim kaydı', () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/denetim', { calls });
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Yalnız Kuaför Elif kayıtlarını göster' }),
+      await screen.findByRole('button', { name: 'Yalnız Kuaför Defne kayıtlarını göster' }),
     );
-    expect(await screen.findByText(/Kuaför Elif kayıtları/)).toBeTruthy();
+    expect(await screen.findByText(/Kuaför Defne kayıtları/)).toBeTruthy();
     expect(calls['/api/v1/admin/audit-log']?.at(-1)).toMatchObject({
       brandId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001',
     });

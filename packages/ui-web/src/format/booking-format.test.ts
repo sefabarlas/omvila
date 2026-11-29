@@ -93,7 +93,7 @@ describe('withTimeSuffix', () => {
 
 describe('initials', () => {
   it('iki baş harf, Türkçe büyük harf', () => {
-    expect(initials('Kuaför Elif')).toBe('KE');
+    expect(initials('Kuaför Defne')).toBe('KD');
     expect(initials('ilker şahin')).toBe('İŞ');
   });
 });

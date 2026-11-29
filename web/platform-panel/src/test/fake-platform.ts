@@ -6,13 +6,13 @@ import type { components } from '@omvila/api-client-ts';
 type Schemas = components['schemas'];
 
 export const noticeIds = {
-  elif: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
+  defne: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
   spa: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b02',
   kaan: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b03',
 };
 export const senderId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa501';
 export const txIds = {
-  elif: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa401',
+  defne: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa401',
   kaan: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa402',
   spa: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa403',
 };
@@ -38,21 +38,21 @@ const money = (amountMinor: number) => ({ amountMinor, currency: 'TRY' as const 
 const queueItems: Schemas['AdminApprovalQueueItem'][] = [
   {
     type: 'PaymentNotice',
-    id: noticeIds.elif,
+    id: noticeIds.defne,
     brandId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001',
-    brandName: 'Kuaför Elif',
+    brandName: 'Kuaför Defne',
     submittedUtc: '2026-11-18T11:20:00Z',
     paymentNotice: {
       purpose: 'Subscription',
       periodStart: '2026-11-01',
       credits: null,
       expectedAmount: money(100000),
-      transferCode: 'ABN-KE-1125',
+      transferCode: 'ABN-KD-1125',
       senderName: null,
       hasReceipt: true,
       version: 'W/"7001"',
       candidate: {
-        bankTransactionId: txIds.elif,
+        bankTransactionId: txIds.defne,
         verdict: 'CodeMatches',
         codeFound: true,
         amountMatches: true,
@@ -120,15 +120,15 @@ const noticeDetail = (id: string): Schemas['AdminPaymentNoticeDetail'] => {
   return {
     id,
     brandId: kaan ? '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa201' : '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001',
-    brandName: kaan ? 'Berber Kaan' : 'Kuaför Elif',
+    brandName: kaan ? 'Berber Kaan' : 'Kuaför Defne',
     purpose: 'Subscription',
     planName: 'Salon',
     periodStart: '2026-11-01',
     periodEnd: '2026-11-30',
     credits: null,
     expectedAmount: money(100000),
-    transferCode: kaan ? 'ABN-BK-1125' : 'ABN-KE-1125',
-    senderName: kaan ? 'Kaan Ö.' : 'Elif Kaya',
+    transferCode: kaan ? 'ABN-BK-1125' : 'ABN-KD-1125',
+    senderName: kaan ? 'Kaan Ö.' : 'Defne Kaya',
     notifiedUtc: '2026-11-18T11:20:00Z',
     channel: 'Panel',
     status: 'Pending',
@@ -146,9 +146,9 @@ const noticeDetail = (id: string): Schemas['AdminPaymentNoticeDetail'] => {
       ? [candidate(txIds.kaan, 'KAAN ÖZTÜRK', null, '2026-11-18T08:42:00Z', 100000, false, true)]
       : [
           candidate(
-            txIds.elif,
-            'ELİF KAYA',
-            'ABN-KE-1125',
+            txIds.defne,
+            'DEFNE KAYA',
+            'ABN-KD-1125',
             '2026-11-18T11:05:00Z',
             100000,
             true,
@@ -171,12 +171,12 @@ const noticeDetail = (id: string): Schemas['AdminPaymentNoticeDetail'] => {
 
 export const bankTransactionsFixture: Schemas['BankTransaction'][] = [
   {
-    id: txIds.elif,
+    id: txIds.defne,
     valueDate: '2026-11-18',
     receivedUtc: '2026-11-18T11:05:00Z',
     amount: money(100000),
-    senderName: 'ELİF KAYA',
-    description: 'ABN-KE-1125',
+    senderName: 'DEFNE KAYA',
+    description: 'ABN-KD-1125',
     bankReference: '20261118-001204',
     source: 'Import',
     matchedNoticeId: null,
@@ -225,7 +225,7 @@ export const subscriptionsFixture: Schemas['AdminSubscriptionListItem'][] = [
     creditBalance: 0,
     nextStep: { type: 'ReactivatesOnPayment', date: null },
   }),
-  subscription('0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001', 'Kuaför Elif', {
+  subscription('0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001', 'Kuaför Defne', {
     status: 'Trialing',
     trialDaysLeft: 9,
     creditBalance: 1240,
@@ -253,7 +253,7 @@ export const auditFixture: Schemas['AuditLogEntry'][] = [
     action: 'View',
     entityType: 'Brand',
     entityId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001',
-    brand: { id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001', name: 'Kuaför Elif' },
+    brand: { id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001', name: 'Kuaför Defne' },
     changes: { section: 'Summary' },
   },
   {
@@ -378,7 +378,7 @@ const resolvedNotice = (
   resolution: {
     resolvedUtc: '2026-11-20T07:00:00Z',
     resolvedByName: 'Ayşe Demir',
-    matchedBankTransactionId: status === 'Matched' ? txIds.elif : null,
+    matchedBankTransactionId: status === 'Matched' ? txIds.defne : null,
     message,
   },
   version: 'W/"7010"',
@@ -478,7 +478,7 @@ export async function platformRoute(
     case 'POST /api/v1/admin/bank-transactions': {
       if (options.duplicateReference) {
         return problem(409, 'bank_transaction_duplicate', {
-          meta: { bankTransactionId: txIds.elif },
+          meta: { bankTransactionId: txIds.defne },
         });
       }
 

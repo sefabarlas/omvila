@@ -32,13 +32,13 @@ const _ownerPermissions = [
 const Map<String, Object?> ownerSessionJson = {
   'user': {
     'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0001',
-    'fullName': 'Elif Kaya',
+    'fullName': 'Defne Kaya',
     'phoneMasked': '0532 *** ** 05',
   },
   'brand': {
     'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0002',
-    'name': 'Kuaför Elif',
-    'slug': 'kuafor-elif',
+    'name': 'Kuaför Defne',
+    'slug': 'kuafor-defne',
     'status': 'Active',
   },
   'membership': {'role': 'Owner', 'branchIds': <String>[]},
@@ -59,8 +59,8 @@ const Map<String, Object?> staffSessionJson = {
   },
   'brand': {
     'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0002',
-    'name': 'Kuaför Elif',
-    'slug': 'kuafor-elif',
+    'name': 'Kuaför Defne',
+    'slug': 'kuafor-defne',
     'status': 'Active',
   },
   'membership': {
@@ -110,7 +110,7 @@ Map<String, Object?> todayJson({
     'customerName': 'Derya Şahin',
     'isNewCustomer': false,
     'serviceSummary': 'Saç kesimi',
-    'staffNames': ['Elif Kaya'],
+    'staffNames': ['Defne Kaya'],
   },
   'pendingApprovalCount': staff ? null : 2,
   'walkIns': {'waitingCount': 3, 'estimatedWaitMinutesForNew': 35},
@@ -152,7 +152,7 @@ Map<String, Object?> todayJson({
           'customerName': 'Selin Öztürk',
           'isNewCustomer': false,
           'serviceSummary': 'Boya ve fön',
-          'staffNames': ['Elif Kaya'],
+          'staffNames': ['Defne Kaya'],
         },
       ],
 };
@@ -173,8 +173,8 @@ ManageToday today(Map<String, Object?> json) => ManageToday.fromJson(json);
 
 /// Rezervasyon sayfası ayarları.
 const Map<String, Object?> bookingPageJson = {
-  'slug': 'kuafor-elif',
-  'url': 'https://omvila.com/kuafor-elif',
+  'slug': 'kuafor-defne',
+  'url': 'https://omvila.com/kuafor-defne',
   'coverColor': 'petrol',
   'showReviews': true,
   'showPrices': true,

@@ -5,7 +5,7 @@ namespace Omvila.Modules.Notifications.Templates;
 
 /// <summary>
 /// Sistem SMS şablonları (docs/standartlar/bildirimler.md § Olay kataloğu, metinler birebir). Değişken <c>{ad}</c>;
-/// <c>{ad|bulunma}</c> değere Türkçe bulunma ekini ekler ("14:30'da", "Kuaför Elif'te"; bildirimler.md § ek uyumu).
+/// <c>{ad|bulunma}</c> değere Türkçe bulunma ekini ekler ("14:30'da", "Kuaför Defne'de"; bildirimler.md § ek uyumu).
 /// Kullanıcı verisinden gelen değişkenler (salon, hizmet, personel) şablonda "kırpılabilir" olarak işaretlenir: metin
 /// 155 birimi aşarsa sırayla sondan kısaltılır ("şablon kısaltılır veya değişken kırpılır"). Salonun şablon ezmesi ve
 /// NotificationTemplate tablosu D3'te.

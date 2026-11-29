@@ -47,7 +47,7 @@ describe('CalendarGrid (gün)', () => {
   it('bölge adlı, personel başlıkları ve saat etiketleri', () => {
     const { container } = render(<CalendarGrid {...day} />);
     const region = screen.getByRole('region', { name: 'Günlük takvim' });
-    expect(within(region).getByText('Elif Kaya')).toBeTruthy();
+    expect(within(region).getByText('Defne Kaya')).toBeTruthy();
     expect(within(region).getByText('5 randevu')).toBeTruthy();
     expect(within(region).getByText('4 randevu · bekleyen var')).toBeTruthy();
     const gutter = container.querySelector<HTMLElement>('.gutter');
@@ -163,9 +163,9 @@ describe('CalendarGrid (gün)', () => {
 
   it('boş alanlar tek sekme durağı, oklarla gezilir', async () => {
     render(<CalendarGrid {...day} onSlotClick={vi.fn()} />);
-    const first = screen.getByRole('button', { name: 'Randevu ekle: Elif Kaya, 09:00' });
+    const first = screen.getByRole('button', { name: 'Randevu ekle: Defne Kaya, 09:00' });
     expect(first.tabIndex).toBe(0);
-    expect(screen.getByRole('button', { name: 'Randevu ekle: Elif Kaya, 09:15' }).tabIndex).toBe(
+    expect(screen.getByRole('button', { name: 'Randevu ekle: Defne Kaya, 09:15' }).tabIndex).toBe(
       -1,
     );
     first.focus();
@@ -199,7 +199,7 @@ describe('CalendarGrid (gün)', () => {
     const block: CalendarBlock = {
       appointmentId: 'b1',
       itemId: 'b1',
-      staffId: 'elif',
+      staffId: 'defne',
       startUtc: '2026-03-29T08:00:00Z',
       endUtc: '2026-03-29T09:00:00Z',
       status: 'onaylandi',
@@ -217,7 +217,7 @@ describe('CalendarGrid (gün)', () => {
     );
     const element = screen.getByRole('button', { name: /^Ayşe Yılmaz, Saç kesimi, 10:00–11:00/ });
     expect(styleVar(element, '--blok-ust')).toBe('1');
-    await userEvent.click(screen.getByRole('button', { name: 'Randevu ekle: Elif Kaya, 10:00' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Randevu ekle: Defne Kaya, 10:00' }));
     expect(onSlotClick).toHaveBeenCalledWith(
       expect.objectContaining({ startUtc: '2026-03-29T08:00:00.000Z' }),
     );
@@ -334,7 +334,7 @@ describe('sürükle-bırak (klavye)', () => {
 
 describe('WeekCalendar (hafta)', () => {
   const week = {
-    staff: { id: 'elif', name: 'Elif Kaya' },
+    staff: { id: 'defne', name: 'Defne Kaya' },
     days: previewWeekDays,
     timeZone: previewTimeZone,
     openTime: '09:00',
@@ -344,7 +344,7 @@ describe('WeekCalendar (hafta)', () => {
 
   it('gün başlıkları, bugün işaretli, çizgi yalnız bugünde', () => {
     const { container } = render(<WeekCalendar {...week} now={previewNow} />);
-    expect(screen.getByRole('region', { name: 'Elif Kaya haftalık takvim' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Defne Kaya haftalık takvim' })).toBeTruthy();
     expect(screen.getByText('Pzt')).toBeTruthy();
     expect(screen.getByText('Salı, 25 Kasım, bugün')).toBeTruthy();
     const lines = container.querySelectorAll('[class*="now "], [class$="now"]');
@@ -363,7 +363,7 @@ describe('WeekCalendar (hafta)', () => {
       screen.getByRole('button', { name: 'Randevu ekle: Cumartesi, 29 Kasım, 15:30' }),
     );
     expect(onSlotClick).toHaveBeenCalledWith({
-      staffId: 'elif',
+      staffId: 'defne',
       date: '2025-11-29',
       startUtc: '2025-11-29T12:30:00.000Z',
     });
@@ -374,7 +374,7 @@ describe('AppointmentBlock', () => {
   const base: CalendarBlock = {
     appointmentId: 'a',
     itemId: 'a',
-    staffId: 'elif',
+    staffId: 'defne',
     startUtc: '2025-11-25T08:00:00Z',
     endUtc: '2025-11-25T08:30:00Z',
     status: 'onay',

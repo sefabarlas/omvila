@@ -21,7 +21,7 @@ export function linkAppointmentFixture(
     items: [
       {
         serviceName: 'Saç kesimi',
-        staffName: 'Elif Kaya',
+        staffName: 'Defne Kaya',
         startUtc: '2026-11-25T11:30:00Z',
         endUtc: '2026-11-25T12:15:00Z',
         price: tl(500),
@@ -29,7 +29,7 @@ export function linkAppointmentFixture(
       },
       {
         serviceName: 'Fön',
-        staffName: 'Elif Kaya',
+        staffName: 'Defne Kaya',
         startUtc: '2026-11-25T12:15:00Z',
         endUtc: '2026-11-25T12:45:00Z',
         price: tl(250),

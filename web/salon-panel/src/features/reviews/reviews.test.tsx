@@ -32,7 +32,7 @@ describe('değerlendirmeler', () => {
     expect(within(blocks).getByText('düşük puanlılar önce')).toBeTruthy();
     expect(within(blocks).getByText('31')).toBeTruthy();
     expect(within(blocks).getByText("davet edilenlerin %38'i")).toBeTruthy();
-    expect(within(blocks).getByText('Elif Kaya')).toBeTruthy();
+    expect(within(blocks).getByText('Defne Kaya')).toBeTruthy();
     expect(within(blocks).getByText('4,9 · 96 değerlendirme')).toBeTruthy();
     expect(screen.getByText('Merkez · 214 değerlendirme')).toBeTruthy();
   });
@@ -47,12 +47,12 @@ describe('değerlendirmeler', () => {
     expect(within(first).getByPlaceholderText('Yanıtınızı yazın, müşteri görür')).toBeTruthy();
     const second = await card('Selin Öztürk');
     expect(within(second).getByText('Yorum yazılmadı, yalnızca puan.')).toBeTruthy();
-    expect(within(second).getByText(/Keratin · Elif · dün/)).toBeTruthy();
+    expect(within(second).getByText(/Keratin · Defne · dün/)).toBeTruthy();
     // Yanıtlanmış değerlendirme bu filtrede yok.
     expect(screen.queryByText(/Yanıtınız ·/)).toBeNull();
   });
 
-  it('Yanıtla: metin gönderilir, kart "Yanıtınız · Elif Kaya" bloğunu gösterir', async () => {
+  it('Yanıtla: metin gönderilir, kart "Yanıtınız · Defne Kaya" bloğunu gösterir', async () => {
     const { calls } = open();
     const first = await card('Gizem Arslan');
     const submit = within(first).getByRole('button', { name: 'Yanıtla' });
@@ -72,7 +72,7 @@ describe('değerlendirmeler', () => {
     });
     await userEvent.click(screen.getByLabelText('Tümü'));
     const answered = await card('Gizem Arslan');
-    expect(within(answered).getByText('Yanıtınız · Elif Kaya')).toBeTruthy();
+    expect(within(answered).getByText('Yanıtınız · Defne Kaya')).toBeTruthy();
     expect(within(answered).getByText('Geri bildiriminiz için teşekkür ederiz.')).toBeTruthy();
   });
 
@@ -93,7 +93,7 @@ describe('değerlendirmeler', () => {
     await waitFor(() => {
       expect(screen.getAllByRole('article')).toHaveLength(3);
     });
-    expect(screen.getByText('Yanıtınız · Elif Kaya')).toBeTruthy();
+    expect(screen.getByText('Yanıtınız · Defne Kaya')).toBeTruthy();
     await userEvent.click(screen.getByLabelText('3 yıldız ve altı'));
     await waitFor(() => {
       expect(screen.getAllByRole('article')).toHaveLength(1);

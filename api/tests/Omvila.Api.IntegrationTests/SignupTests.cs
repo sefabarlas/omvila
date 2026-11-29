@@ -45,11 +45,11 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
         var claims = JwtPayload(result.Body.GetProperty("accessToken").GetString()!);
         claims.GetProperty("role").GetString().ShouldBe("Owner");
 
-        (await ScalarAsync<string>("SELECT slug || '/' || status FROM tenancy.brands")).ShouldBe("kuafor-elif/Onboarding");
+        (await ScalarAsync<string>("SELECT slug || '/' || status FROM tenancy.brands")).ShouldBe("kuafor-defne/Onboarding");
         (await ScalarAsync<string>("SELECT name || '/' || time_zone_id FROM tenancy.branches")).ShouldBe("Merkez/Europe/Istanbul");
         (await ScalarAsync<string>("SELECT role || '/' || status FROM identity.user_memberships")).ShouldBe("Owner/Active");
         (await ScalarAsync<bool>("SELECT m.staff_id = s.id AND s.user_id = m.user_id FROM identity.user_memberships m, tenancy.staff s")).ShouldBeTrue();
-        (await ScalarAsync<string>("SELECT full_name FROM tenancy.staff")).ShouldBe("Elif Kaya");
+        (await ScalarAsync<string>("SELECT full_name FROM tenancy.staff")).ShouldBe("Defne Kaya");
 
         // TestClock: 25 Kasım 2026 12:00 İstanbul → deneme bitişi 9 Aralık 2026.
         (await ScalarAsync<string>("SELECT status || '/' || trial_ends_on::text FROM platform.subscriptions")).ShouldBe("Trialing/2026-12-09");
@@ -136,7 +136,7 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
     [InlineData(null, "required")]
     [InlineData("   ", "required")]
     [InlineData("A", "too_short")]
-    [InlineData("Elif Kaya 2", "invalid_format")]
+    [InlineData("Defne Kaya 2", "invalid_format")]
     public async Task Signup_WithInvalidOwnerName_Returns400_AndCreatesNothing(string? ownerFullName, string expected)
     {
         using var client = Client("web");
@@ -160,7 +160,7 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
         var result = await SignupAsync(client, new
         {
             signupToken = token,
-            businessName = "Kuaför Elif",
+            businessName = "Kuaför Defne",
             industryCode = "hair_salon",
             acceptedTerms = true,
             privacyNoticeVersion = "2026-11-01",
@@ -208,8 +208,8 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
         var result = await SignupAsync(client, Body(await SignupTokenAsync(client)));
 
         result.Status.ShouldBe(201);
-        (await ScalarAsync<string>("SELECT string_agg(full_name, ',') FROM identity.users")).ShouldBe("Elif Kaya");
-        (await ScalarAsync<string>("SELECT full_name FROM tenancy.staff")).ShouldBe("Elif Kaya");
+        (await ScalarAsync<string>("SELECT string_agg(full_name, ',') FROM identity.users")).ShouldBe("Defne Kaya");
+        (await ScalarAsync<string>("SELECT full_name FROM tenancy.staff")).ShouldBe("Defne Kaya");
     }
 
     [Fact]
@@ -220,7 +220,7 @@ public sealed class SignupTests(PostgresFixture db) : IAsyncLifetime
         (await SignupAsync(client, Body(await SignupTokenAsync(client)), idempotencyKey: null)).Status.ShouldBe(400);
     }
 
-    private static object Body(string token, string businessName = "Kuaför Elif", string? ownerFullName = "Elif Kaya") => new
+    private static object Body(string token, string businessName = "Kuaför Defne", string? ownerFullName = "Defne Kaya") => new
     {
         signupToken = token,
         businessName,

@@ -1,7 +1,7 @@
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Personelin ilk adı ("Elif Kaya" → "Elif").
+/// Personelin ilk adı ("Defne Kaya" → "Defne").
 String firstNameOf(String? fullName) =>
     (fullName ?? '').trim().split(RegExp(r'\s+')).first;
 
@@ -25,7 +25,7 @@ String timeRange(DateTime start, DateTime end, String timeZone) =>
 String servicesOf(AppointmentDetail a) =>
     activeItems(a).map((i) => i.serviceName).join(' ve ');
 
-/// "Boya ve fön · Elif · 90 dk".
+/// "Boya ve fön · Defne · 90 dk".
 String summaryLine(AppointmentDetail a) {
   final staff = {
     for (final i in activeItems(a))

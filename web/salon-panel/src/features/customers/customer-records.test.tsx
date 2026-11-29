@@ -104,7 +104,7 @@ describe('müşteri kartı sekmeleri', () => {
     const cards = await screen.findAllByRole('article', { name: 'Selin Öztürk değerlendirmesi' });
     expect(cards).toHaveLength(2);
     expect(screen.getByText('Yorum yazılmadı, yalnızca puan.')).toBeTruthy();
-    expect(screen.getByText('Yanıtınız · Elif Kaya')).toBeTruthy();
+    expect(screen.getByText('Yanıtınız · Defne Kaya')).toBeTruthy();
   });
 
   it('personel: Ödemeler, Değerlendirmeler ve kayıt işlemleri yok', async () => {

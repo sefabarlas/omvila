@@ -230,7 +230,7 @@ _responseData = rawData == null ? null : deserialize<BankTransactionImportResult
   /// İçe aktarılan ve elle girilen banka hareketleri (PlatformBankTransaction), değer tarihine göre yeniden eskiye. q gönderen adında, açıklamada ve banka referansında arar; unmatchedOnly eşleşmemişleri süzer. Tarih aralığı en fazla 92 gün. İzin: platform.payments.match (bütün platform rolleri). 
   ///
   /// Parameters:
-  /// * [q] - Gönderen adı, açıklama (ör. ABN-KE-1125) veya banka referansı
+  /// * [q] - Gönderen adı, açıklama (ör. ABN-KD-1125) veya banka referansı
   /// * [from] - Değer tarihi alt sınırı (dahil)
   /// * [to] - Değer tarihi üst sınırı (dahil)
   /// * [unmatchedOnly] - Yalnız eşleşmemiş hareketler

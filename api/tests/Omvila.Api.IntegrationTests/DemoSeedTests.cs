@@ -10,14 +10,14 @@ namespace Omvila.Api.IntegrationTests;
 
 // Kural: acik-sorular.md T-74 (demo verisi komutu `--role=seed [--reset]`): idempotent, Production'da red, --reset yalnız
 // demo markasını siler ve yeniden kurar, sahip ve personel panele girebilir, kurulum SMS üretmez.
-// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul); onay bekleyen talepler Perşembe ve Cuma, Elif ve Zeynep (4 talep).
+// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul); onay bekleyen talepler Perşembe ve Cuma, Defne ve Zeynep (4 talep).
 // T-85: kapora hesabı ve politikası, aynı günlerin ikinci randevusunda dört kapora durumu (Awaiting, CustomerReported, Received
 // tahsilatla, Waived); --reset Sales tahsilatlarını da siler (RowsAsync brand_id taşıyan bütün tablolar).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
 {
-    private const string Brand = "(SELECT id FROM tenancy.brands WHERE slug = 'kuafor-elif')";
+    private const string Brand = "(SELECT id FROM tenancy.brands WHERE slug = 'kuafor-defne')";
     private const string AuditTable = "platform.audit_logs";
     private OmvilaApiFactory _factory = null!;
     private ManageApi _api = null!;
@@ -38,7 +38,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
     {
         var first = await SeedAsync(reset: false);
         first.Code.ShouldBe(0);
-        first.Output.ShouldContain("kuafor-elif");
+        first.Output.ShouldContain("kuafor-defne");
         first.Output.ShouldContain("0555 000 00 01");
 
         (await CountAsync($"SELECT count(*) FROM tenancy.brands WHERE id = {Brand} AND status = 'Active'")).ShouldBe(1);
@@ -74,7 +74,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         second.Code.ShouldBe(0);
         second.Output.ShouldContain("zaten var");
         (await RowsAsync(await BrandIdAsync())).ShouldBe(before);
-        (await CountAsync("SELECT count(*) FROM tenancy.brands")).ShouldBe(3, "Kuaför Elif ve iki küçük demo markası (T-131)");
+        (await CountAsync("SELECT count(*) FROM tenancy.brands")).ShouldBe(3, "Kuaför Defne ve iki küçük demo markası (T-131)");
     }
 
     [Fact]
@@ -113,7 +113,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         seeded.Code.ShouldBe(0);
         seeded.Output.ShouldContain("Kasa: 2026-11-24 kapatıldı");
 
-        // Geçmişte biten randevular tamamlanmıştır: yöntem başına tahsilat, Elif'e %24 hizmet primi; Geldi yalnız şu an süren.
+        // Geçmişte biten randevular tamamlanmıştır: yöntem başına tahsilat, Defne'ye %24 hizmet primi; Geldi yalnız şu an süren.
         (await CountAsync($"SELECT count(*) FROM scheduling.appointments WHERE brand_id = {Brand} AND status = 'CheckedIn' AND end_utc <= '2026-11-25T09:00:00Z'")).ShouldBe(0);
         (await CountAsync($"SELECT count(*) FROM scheduling.appointments WHERE brand_id = {Brand} AND status = 'Completed' AND end_utc <= '2026-11-25T09:00:00Z'")).ShouldBeGreaterThan(20);
         foreach (var method in new[] { "Cash", "Card", "Transfer" })
@@ -124,8 +124,8 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await CountAsync(
             "SELECT count(*) FROM scheduling.appointments s WHERE s.brand_id = " + Brand + " AND s.status = 'Completed' AND NOT EXISTS "
             + "(SELECT 1 FROM sales.payment_allocations a WHERE a.target_id = s.id)")).ShouldBe(0, "her tamamlanan randevunun tahsilatı (veya paket kaydı) var");
-        const string Elif = "(SELECT id FROM tenancy.staff WHERE full_name = 'Elif Kaya')";
-        (await CountAsync($"SELECT count(*) FROM sales.commission_entries WHERE staff_id = {Elif} AND type = 'Service' AND percent = 24 AND status = 'Accrued' AND amount_minor > 0"))
+        const string Defne = "(SELECT id FROM tenancy.staff WHERE full_name = 'Defne Kaya')";
+        (await CountAsync($"SELECT count(*) FROM sales.commission_entries WHERE staff_id = {Defne} AND type = 'Service' AND percent = 24 AND status = 'Accrued' AND amount_minor > 0"))
             .ShouldBeGreaterThan(0);
         (await CountAsync($"SELECT count(*) FROM customers.brand_customers WHERE brand_id = {Brand} AND visit_count > 0")).ShouldBeGreaterThan(5);
 
@@ -143,9 +143,9 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await CountAsync($"SELECT count(*) FROM sales.customer_packages WHERE brand_id = {Brand} AND expires_on = '2026-12-05'")).ShouldBe(1, "süresi yaklaşan");
         (await CountAsync($"SELECT count(*) FROM sales.payments WHERE brand_id = {Brand} AND method = 'PackageRedemption' AND amount_minor = 0")).ShouldBe(3);
         (await CountAsync(
-            $"SELECT count(*) FROM sales.commission_entries WHERE staff_id = {Elif} AND type = 'Sale' AND percent = 10 AND basis_minor = 225000 AND amount_minor = 22500 AND period_year_month = 202611"))
+            $"SELECT count(*) FROM sales.commission_entries WHERE staff_id = {Defne} AND type = 'Sale' AND percent = 10 AND basis_minor = 225000 AND amount_minor = 22500 AND period_year_month = 202611"))
             .ShouldBe(1, "Fön paketi: pakete özel %10 (Melis, dün)");
-        (await CountAsync($"SELECT count(*) FROM sales.commission_entries WHERE staff_id = {Elif} AND type = 'Sale' AND percent = 5 AND basis_minor = 216000"))
+        (await CountAsync($"SELECT count(*) FROM sales.commission_entries WHERE staff_id = {Defne} AND type = 'Sale' AND percent = 5 AND basis_minor = 216000"))
             .ShouldBe(1, "bakım paketi: satan personelin oranı (Selin)");
 
         // Kasa: dün Kadıköy kapatıldı, fark −50 ₺ ve açıklama; beklenen o günün nakit tahsilatları (KK7 örneği).
@@ -217,7 +217,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         var owner = await _api.SignInAsync("+905550000001");
         owner.Status.ShouldBe(200);
         var session = (await _api.GetAsync("/api/v1/manage/session", owner.Body.GetProperty("accessToken").GetString()!)).Body;
-        session.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-elif");
+        session.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-defne");
         session.GetProperty("brand").GetProperty("status").GetString().ShouldBe("Active");
         session.GetProperty("membership").GetProperty("role").GetString().ShouldBe("Owner");
         session.GetProperty("branches").GetArrayLength().ShouldBe(2);
@@ -228,7 +228,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         account.Status.ShouldBe(200);
         account.Body.GetProperty("configured").GetBoolean().ShouldBeTrue();
         account.Body.GetProperty("ibanMasked").GetString().ShouldBe("TR29 •••• 6789 01");
-        account.Body.GetProperty("accountHolderName").GetString().ShouldBe("Elif Kaya");
+        account.Body.GetProperty("accountHolderName").GetString().ShouldBe("Defne Kaya");
 
         var manager = await _api.SignInAsync("+905550000004");
         manager.Status.ShouldBe(200);
@@ -288,6 +288,18 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await _api.SignInAsync("+905550000001")).Status.ShouldBe(200);
     }
 
+    // T-133: demo sahibinin adı değişince --reset kalan kullanıcıya yeni adı yazar (test ortamında eski ad kalmasın).
+    [Fact]
+    public async Task Reset_RenamesKeptOwnerUser()
+    {
+        (await SeedAsync(reset: false)).Code.ShouldBe(0);
+        await ScalarAsync("UPDATE identity.users SET full_name = 'Eski Demo Adı' WHERE phone_e164 = '+905550000001'");
+
+        (await SeedAsync(reset: true)).Code.ShouldBe(0);
+
+        (await ScalarAsync("SELECT full_name FROM identity.users WHERE phone_e164 = '+905550000001'")).ShouldBe("Defne Kaya");
+    }
+
     // T-131: Dilim 6 verisi. Plan fiyatı tanımlı değil (S-14): fatura kesilmez, bildirimlerin beklenen tutarı boş.
     [Fact]
     public async Task Seed_AddsDilim6Data()
@@ -323,7 +335,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
             + "AND n.matched_bank_transaction_id = t.id")).ShouldBe(1);
         var packages = await CountAsync("SELECT count(*) FROM platform.credit_packages WHERE is_active");
         (await CountAsync($"SELECT count(*) FROM platform.payment_notices WHERE brand_id = {Brand} AND purpose = 'Credits' AND status = 'Pending'")).ShouldBe(Math.Min(1, packages));
-        (await CountAsync($"SELECT count(*) FROM notifications.brand_sms_senders WHERE brand_id = {Brand} AND status = 'Pending' AND name = 'KUAFORELIF'")).ShouldBe(1);
+        (await CountAsync($"SELECT count(*) FROM notifications.brand_sms_senders WHERE brand_id = {Brand} AND status = 'Pending' AND name = 'KUAFORDEFNE'")).ShouldBe(1);
 
         // Platform kullanıcıları (üç rol), denetim kaydı (giriş, görüntüleme, eşleştirme), Google Takvim, yeni personel.
         (await CountAsync("SELECT count(DISTINCT platform_role) FROM identity.users WHERE phone_e164 LIKE '+9055500099%'")).ShouldBe(3);
@@ -331,7 +343,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await CountAsync($"SELECT count(*) FROM platform.audit_logs WHERE brand_id = {Nar} AND action = 'Match' AND actor_type = 'PlatformUser'")).ShouldBe(1);
         (await CountAsync("SELECT count(*) FROM platform.audit_logs WHERE action = 'View' AND entity_type = 'Brand' AND occurred_utc < '2026-11-25T09:00:00Z'")).ShouldBe(3);
         (await CountAsync(
-            $"SELECT count(*) FROM integrations.calendar_links l JOIN tenancy.staff s ON s.id = l.staff_id WHERE l.brand_id = {Brand} AND l.status = 'Active' AND s.full_name = 'Elif Kaya'"))
+            $"SELECT count(*) FROM integrations.calendar_links l JOIN tenancy.staff s ON s.id = l.staff_id WHERE l.brand_id = {Brand} AND l.status = 'Active' AND s.full_name = 'Defne Kaya'"))
             .ShouldBe(1);
         (await CountAsync(
             "SELECT count(*) FROM identity.user_memberships m JOIN identity.users u ON u.id = m.user_id "

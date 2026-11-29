@@ -17,7 +17,7 @@ PublicCatalogServicesInner service(
   int lira, {
   bool startingFrom = false,
   String? description,
-  List<String> staff = const ['elif', 'zeynep', 'mert'],
+  List<String> staff = const ['defne', 'zeynep', 'mert'],
   int depositLira = 0,
 }) => PublicCatalogServicesInner(
   id: id,
@@ -34,9 +34,9 @@ PublicCatalogServicesInner service(
   staffIds: staff,
 );
 
-/// Kuaför Elif Kadıköy kataloğu (YRHizmet, YRPersonel).
-PublicCatalog kuaforElifKatalog({int depositLira = 0}) => PublicCatalog(
-  branchId: 'br-kuafor-elif',
+/// Kuaför Defne Kadıköy kataloğu (YRHizmet, YRPersonel).
+PublicCatalog kuaforDefneKatalog({int depositLira = 0}) => PublicCatalog(
+  branchId: 'br-kuafor-defne',
   timeZone: istanbul,
   allowStaffSelection: true,
   allowAnyStaffOption: true,
@@ -63,13 +63,13 @@ PublicCatalog kuaforElifKatalog({int depositLira = 0}) => PublicCatalog(
       90,
       1100,
       startingFrom: true,
-      staff: ['elif', 'zeynep'],
+      staff: ['defne', 'zeynep'],
     ),
   ],
   staff: [
     PublicCatalogStaffInner(
-      id: 'elif',
-      displayName: 'Elif Kaya',
+      id: 'defne',
+      displayName: 'Defne Kaya',
       title: 'Kurucu',
     ),
     PublicCatalogStaffInner(
@@ -100,7 +100,7 @@ final UsablePackageItem fonPaketi = UsablePackageItem(
   totalSessions: 5,
 );
 
-/// Akışın taslağı: Kuaför Elif Kadıköy.
+/// Akışın taslağı: Kuaför Defne Kadıköy.
 BookingDraft taslak({
   List<String> services = const [],
   Map<String, String?> staff = const {},
@@ -109,9 +109,9 @@ BookingDraft taslak({
   String? date,
   Slot? slot,
 }) => BookingDraft(
-  brandSlug: 'kuafor-elif',
-  brandName: 'Kuaför Elif',
-  branchId: 'br-kuafor-elif',
+  brandSlug: 'kuafor-defne',
+  brandName: 'Kuaför Defne',
+  branchId: 'br-kuafor-defne',
   branchName: 'Kadıköy',
   serviceIds: services,
   staff: staff,
@@ -136,8 +136,8 @@ DaySearchResult gunler({bool allFull = false, DateTime? nextUtc}) =>
       nextAvailableUtc: nextUtc,
     );
 
-/// Bir saat (Elif Kaya; 75 dk).
-Slot saat(String date, String local, {String staff = 'Elif Kaya'}) {
+/// Bir saat (Defne Kaya; 75 dk).
+Slot saat(String date, String local, {String staff = 'Defne Kaya'}) {
   final [h, m] = local.split(':').map(int.parse).toList();
   final [y, mo, d] = date.split('-').map(int.parse).toList();
   final start = DateTime.utc(y, mo, d, h - 3, m);
@@ -152,14 +152,14 @@ Slot saat(String date, String local, {String staff = 'Elif Kaya'}) {
     items: [
       SlotItemsInner(
         serviceId: 'kesim',
-        staffId: 'elif',
+        staffId: 'defne',
         staffName: staff,
         startUtc: start,
         endUtc: start.add(const Duration(minutes: 45)),
       ),
       SlotItemsInner(
         serviceId: 'fon',
-        staffId: 'elif',
+        staffId: 'defne',
         staffName: staff,
         startUtc: start.add(const Duration(minutes: 45)),
         endUtc: start.add(const Duration(minutes: 75)),
@@ -190,7 +190,7 @@ SlotSearchResult bosSaatler(String date) => SlotSearchResult(
 
 /// Kapora talimatı: 150 ₺, son 2 saat sonra.
 DepositInstructions havaleBilgisi() => DepositInstructions(
-  accountHolderName: 'Elif Kaya',
+  accountHolderName: 'Defne Kaya',
   bankName: 'Ziraat Bankası',
   iban: 'TR12 0006 4000 0011 2345 6789 01',
   amount: tl(150),
@@ -206,7 +206,7 @@ MeAppointmentDeposit kapora(DepositStatus status, {bool instructions = true}) =>
       instructions: instructions ? havaleBilgisi() : null,
     );
 
-/// Randevu detayı (RandevuDetay): Çarşamba 26 Kasım 14:30, Kuaför Elif.
+/// Randevu detayı (RandevuDetay): Çarşamba 26 Kasım 14:30, Kuaför Defne.
 MeAppointment detay({
   DisplayStatus status = DisplayStatus.confirmed,
   MeAppointmentDeposit? deposit,
@@ -223,9 +223,9 @@ MeAppointment detay({
   return MeAppointment(
     id: 'a1',
     reference: 'A-20512',
-    brand: MeBrandRef(id: 'b', name: 'Kuaför Elif', slug: 'kuafor-elif'),
+    brand: MeBrandRef(id: 'b', name: 'Kuaför Defne', slug: 'kuafor-defne'),
     branch: MeAppointmentBranch(
-      id: 'br-kuafor-elif',
+      id: 'br-kuafor-defne',
       name: 'Kadıköy',
       addressLine: 'Moda Cad. 42',
       district: 'Kadıköy',
@@ -248,8 +248,8 @@ MeAppointment detay({
       MeAppointmentItem(
         serviceId: 'kesim',
         serviceName: 'Saç kesimi',
-        staffId: 'elif',
-        staffName: 'Elif Kaya',
+        staffId: 'defne',
+        staffName: 'Defne Kaya',
         startUtc: startUtc,
         endUtc: startUtc.add(const Duration(minutes: 45)),
         price: tl(450),
@@ -258,8 +258,8 @@ MeAppointment detay({
       MeAppointmentItem(
         serviceId: 'fon',
         serviceName: 'Fön',
-        staffId: 'elif',
-        staffName: 'Elif Kaya',
+        staffId: 'defne',
+        staffName: 'Defne Kaya',
         startUtc: startUtc.add(const Duration(minutes: 45)),
         endUtc: startUtc.add(const Duration(minutes: 75)),
         price: tl(250),
@@ -293,9 +293,9 @@ PublicAppointment olusan({
       ? AppointmentStatus.confirmed
       : AppointmentStatus.pendingApproval,
   displayStatus: status,
-  brand: PublicAppointmentBrand(name: 'Kuaför Elif', slug: 'kuafor-elif'),
+  brand: PublicAppointmentBrand(name: 'Kuaför Defne', slug: 'kuafor-defne'),
   branch: PublicAppointmentBranch(
-    id: 'br-kuafor-elif',
+    id: 'br-kuafor-defne',
     name: 'Kadıköy',
     addressLine: 'Moda Cad. 42',
     district: 'Kadıköy',
@@ -334,7 +334,7 @@ MeAppointmentSummary gecmisSatiri({
     brand: brand,
     start: start,
     status: status,
-    items: [item(service, start, 45, staff: 'Elif Kaya', price: lira)],
+    items: [item(service, start, 45, staff: 'Defne Kaya', price: lira)],
     dueLira: lira,
   );
   return MeAppointmentSummary(
@@ -366,7 +366,7 @@ MeAppointmentSummary gecmisSatiri({
 List<MeAppointmentSummary> gecmisListesi() => [
   gecmisSatiri(
     id: 'g1',
-    brand: 'Kuaför Elif',
+    brand: 'Kuaför Defne',
     start: '2026-11-12T11:00:00Z',
     service: 'Boya ve fön',
     lira: 1440,
@@ -401,9 +401,9 @@ List<MeAppointmentSummary> gecmisListesi() => [
 ReviewTarget degerlendirme({int? existing, String? code}) => ReviewTarget(
   appointmentId: code == null ? 'g1' : null,
   accessCode: code,
-  brandName: 'Kuaför Elif',
+  brandName: 'Kuaför Defne',
   serviceNames: const ['Boya ve fön'],
-  staffName: 'Elif Kaya',
+  staffName: 'Defne Kaya',
   startUtc: DateTime.utc(2026, 11, 12, 11),
   timeZone: istanbul,
   displayName: 'Merve Y.',

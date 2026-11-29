@@ -82,11 +82,11 @@ const appointment = (
 });
 
 const demoAppointments = [
-  appointment(1, '2026-11-25T10:30', 'Boya ve fön', 'Elif Kaya', 'CheckedIn', 1440),
-  appointment(2, '2026-10-21T14:00', 'Fön', 'Elif Kaya', 'Completed', 350),
-  appointment(3, '2026-10-02T11:00', 'Saç kesimi', 'Elif Kaya', 'Completed', 450),
+  appointment(1, '2026-11-25T10:30', 'Boya ve fön', 'Defne Kaya', 'CheckedIn', 1440),
+  appointment(2, '2026-10-21T14:00', 'Fön', 'Defne Kaya', 'Completed', 350),
+  appointment(3, '2026-10-02T11:00', 'Saç kesimi', 'Defne Kaya', 'Completed', 450),
   appointment(4, '2026-09-12T16:30', 'Boya', 'Zeynep Aksoy', 'Completed', 1250),
-  appointment(5, '2026-08-20T10:00', 'Keratin', 'Elif Kaya', 'Cancelled', 1800),
+  appointment(5, '2026-08-20T10:00', 'Keratin', 'Defne Kaya', 'Cancelled', 1800),
 ];
 
 function matches(customer: (typeof customers)[number], q: string) {
@@ -181,7 +181,7 @@ const demoPackages = [
     purchasedUtc: '2026-10-01T08:00:00Z',
     expiresOn: '2026-12-31',
     soldByStaffId: null,
-    soldByStaffName: 'Elif Kaya',
+    soldByStaffName: 'Defne Kaya',
     status: 'Active',
     items: [
       {
@@ -251,7 +251,7 @@ const demoReviews = [
     comment: 'Fön çok güzel oldu, teşekkürler.',
     customer: selinRef,
     serviceNames: ['Fön'],
-    staffName: 'Elif Kaya',
+    staffName: 'Defne Kaya',
     createdUtc: '2026-10-21T15:00:00Z',
     isPublished: true,
     reply: null,

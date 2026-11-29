@@ -40,7 +40,7 @@ const review = (
   createdUtc,
   isPublished: true,
   reply: reply
-    ? { text: reply, repliedUtc: '2026-11-18T12:00:00Z', repliedByName: 'Elif Kaya' }
+    ? { text: reply, repliedUtc: '2026-11-18T12:00:00Z', repliedByName: 'Defne Kaya' }
     : null,
 });
 
@@ -64,14 +64,14 @@ export async function reviewsDemo(page: Page, { empty = false } = {}) {
           '2026-11-22T13:20:00Z',
           null,
         ),
-        review(2, 'Buse Kaya', 5, null, 'Keratin', 'Elif Kaya', '2026-11-24T15:00:00Z', null),
+        review(2, 'Buse Kaya', 5, null, 'Keratin', 'Defne Kaya', '2026-11-24T15:00:00Z', null),
         review(
           3,
           'Ayşe Yılmaz',
           5,
-          'Elif Hanım’ın eline sağlık, tam istediğim gibi oldu.',
+          'Defne Hanım’ın eline sağlık, tam istediğim gibi oldu.',
           'Saç kesimi',
-          'Elif Kaya',
+          'Defne Kaya',
           '2026-11-18T10:00:00Z',
           'Teşekkür ederiz Ayşe Hanım, tekrar bekleriz.',
         ),
@@ -114,7 +114,7 @@ export async function reviewsDemo(page: Page, { empty = false } = {}) {
               thisMonthInviteResponsePercent: 38,
               topStaff: {
                 staffId: '0193a8f0-0000-7000-8000-0000000000c1',
-                fullName: 'Elif Kaya',
+                fullName: 'Defne Kaya',
                 averageRating: 4.9,
                 count: 96,
               },
@@ -139,7 +139,7 @@ export async function reviewsDemo(page: Page, { empty = false } = {}) {
     target.reply = {
       text: body.text,
       repliedUtc: new Date(demoNow).toISOString(),
-      repliedByName: 'Elif Kaya',
+      repliedByName: 'Defne Kaya',
     };
     await route.fulfill(corsJson(target));
   });

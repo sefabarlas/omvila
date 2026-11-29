@@ -110,7 +110,7 @@ const selinAppointments: CustomerAppointmentRow[] = [
     status: 'CheckedIn',
     displayStatus: 'CheckedIn',
     serviceNames: ['Boya ve fön'],
-    staffNames: ['Elif Kaya'],
+    staffNames: ['Defne Kaya'],
     total: money(1440),
   },
   {
@@ -120,7 +120,7 @@ const selinAppointments: CustomerAppointmentRow[] = [
     status: 'Completed',
     displayStatus: 'Completed',
     serviceNames: ['Saç kesimi'],
-    staffNames: ['Elif Kaya'],
+    staffNames: ['Defne Kaya'],
     total: money(450),
   },
   {
@@ -130,7 +130,7 @@ const selinAppointments: CustomerAppointmentRow[] = [
     status: 'Cancelled',
     displayStatus: 'Cancelled',
     serviceNames: ['Keratin'],
-    staffNames: ['Elif Kaya'],
+    staffNames: ['Defne Kaya'],
     total: money(1800),
   },
 ];
@@ -142,7 +142,7 @@ const packageBase = {
   branchId: branchMerkez,
   isAvailableAllBranches: true,
   soldByStaffId: '0193a8f0-0000-7000-8000-0000000000c1',
-  soldByStaffName: 'Elif Kaya',
+  soldByStaffName: 'Defne Kaya',
 };
 
 /**
@@ -192,12 +192,12 @@ export const selinPackages: CustomerPackage[] = [
 const paymentBase = {
   branchId: branchMerkez,
   status: 'Recorded' as const,
-  collectedByName: 'Elif Kaya',
+  collectedByName: 'Defne Kaya',
   reference: null,
   customer: { brandCustomerId: customerIds.selin, fullName: 'Selin Öztürk' },
   serviceNames: [],
   isBalanceAfterDeposit: false,
-  staffName: 'Elif Kaya',
+  staffName: 'Defne Kaya',
   customerPackageId: null,
   packageName: null,
   packageSessionCount: null,

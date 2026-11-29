@@ -46,7 +46,7 @@ export const reviewsFixture: ReviewView[] = [
     customer: { brandCustomerId: customerIds.selin, fullName: 'Selin Öztürk' },
     serviceNames: ['Keratin'],
     staffId: '0193a8f0-0000-7000-8000-0000000000c1',
-    staffName: 'Elif Kaya',
+    staffName: 'Defne Kaya',
     createdUtc: '2026-11-24T15:00:00Z',
     isPublished: true,
     reply: null,
@@ -56,17 +56,17 @@ export const reviewsFixture: ReviewView[] = [
     appointmentId: '0193a8f0-0000-7000-8000-00000000a203',
     branchId: branch,
     rating: 5,
-    comment: 'Elif Hanım’ın eline sağlık, tam istediğim gibi oldu.',
+    comment: 'Defne Hanım’ın eline sağlık, tam istediğim gibi oldu.',
     customer: { brandCustomerId: customerIds.selin, fullName: 'Selin Öztürk' },
     serviceNames: ['Saç kesimi'],
     staffId: '0193a8f0-0000-7000-8000-0000000000c1',
-    staffName: 'Elif Kaya',
+    staffName: 'Defne Kaya',
     createdUtc: '2026-11-18T10:00:00Z',
     isPublished: true,
     reply: {
       text: 'Teşekkür ederiz Selin Hanım, tekrar bekleriz.',
       repliedUtc: '2026-11-18T12:00:00Z',
-      repliedByName: 'Elif Kaya',
+      repliedByName: 'Defne Kaya',
     },
   },
 ];
@@ -93,7 +93,7 @@ function overviewOf(store: ReviewView[]): ReviewOverview {
     thisMonthInviteResponsePercent: 38,
     topStaff: {
       staffId: '0193a8f0-0000-7000-8000-0000000000c1',
-      fullName: 'Elif Kaya',
+      fullName: 'Defne Kaya',
       averageRating: 4.9,
       count: 96,
     },
@@ -164,7 +164,7 @@ export function createReviewsFake(options: ReviewsFakeOptions) {
         review.reply = {
           text: body.text,
           repliedUtc: '2026-11-25T09:00:00Z',
-          repliedByName: 'Elif Kaya',
+          repliedByName: 'Defne Kaya',
         };
         return json(200, review);
       }

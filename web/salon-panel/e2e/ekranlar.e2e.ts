@@ -67,7 +67,7 @@ const screens: ScreenCase[] = [
   {
     path: '/',
     name: 'GenelBakis',
-    heading: 'İyi günler, Elif',
+    heading: 'İyi günler, Defne',
     setup: overviewDemo,
     act: async (page) => {
       await expect(page.getByText('2 online talep onay bekliyor')).toBeVisible();
@@ -178,7 +178,7 @@ const screens: ScreenCase[] = [
     heading: 'Takvim',
     setup: calendarDemo,
     act: (page) =>
-      expect(page.getByRole('region', { name: 'Elif Kaya haftalık takvim' })).toBeVisible(),
+      expect(page.getByRole('region', { name: 'Defne Kaya haftalık takvim' })).toBeVisible(),
   },
   {
     path: `/takvim?tarih=${demoSunday}`,
@@ -447,7 +447,7 @@ const screens: ScreenCase[] = [
     name: 'DegerlendirmelerTumu',
     heading: 'Değerlendirmeler',
     setup: reviewsDemo,
-    act: (page) => expect(page.getByText('Yanıtınız · Elif Kaya')).toBeVisible(),
+    act: (page) => expect(page.getByText('Yanıtınız · Defne Kaya')).toBeVisible(),
   },
   {
     path: '/degerlendirmeler',
@@ -695,14 +695,14 @@ const screens: ScreenCase[] = [
       const dialog = page.getByRole('dialog', { name: 'Kontör al' });
       await dialog.getByRole('radio', { name: /Orta/ }).check();
       await dialog.getByRole('button', { name: 'Havale bilgisini göster' }).click();
-      await expect(dialog.getByText('KNT-KE-1125')).toBeVisible();
+      await expect(dialog.getByText('KNT-KD-1125')).toBeVisible();
       await settle(page);
     },
   },
   {
     path: '/',
     name: 'GenelBakisGecikti',
-    heading: 'İyi günler, Elif',
+    heading: 'İyi günler, Defne',
     setup: async (page) => {
       await overviewDemo(page);
       await subscriptionSession(page, {
@@ -741,7 +741,7 @@ const screens: ScreenCase[] = [
   {
     path: '/',
     name: 'ProfilMenu',
-    heading: 'İyi günler, Elif',
+    heading: 'İyi günler, Defne',
     setup: overviewDemo,
     act: async (page) => {
       await page.getByRole('button', { name: 'Profil menüsü' }).click();

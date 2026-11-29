@@ -34,7 +34,7 @@ const problem = (status: number, code: string, errors?: Record<string, string[]>
   json(status, { code, title: code, status, ...(errors ? { errors } : {}) });
 
 export const userIds = {
-  elif: '0193a8f0-0000-7000-8000-000000000001',
+  defne: '0193a8f0-0000-7000-8000-000000000001',
   can: '0193a8f0-0000-7000-8000-000000000003',
   deniz: '0193a8f0-0000-7000-8000-000000000004',
 };
@@ -65,8 +65,8 @@ export function usersFixture(): ManageUser[] {
       version: 'W/"44"',
     },
     {
-      userId: userIds.elif,
-      fullName: 'Elif Kaya',
+      userId: userIds.defne,
+      fullName: 'Defne Kaya',
       phoneMasked: '0532 *** ** 05',
       role: 'Owner',
       branchIds: [],
@@ -138,9 +138,9 @@ function privacyFixture(mode: 'Standard' | 'Custom'): PrivacySettings {
     standardNotice: {
       version: '2026-11-01',
       updatedOn: '2026-11-01',
-      text: 'Kuaför Elif olarak kişisel verilerinizi randevu hizmeti sunmak amacıyla işliyoruz.',
+      text: 'Kuaför Defne olarak kişisel verilerinizi randevu hizmeti sunmak amacıyla işliyoruz.',
     },
-    customNoticeText: mode === 'Custom' ? 'Kuaför Elif aydınlatma metni.' : null,
+    customNoticeText: mode === 'Custom' ? 'Kuaför Defne aydınlatma metni.' : null,
     customNoticeUpdatedUtc: mode === 'Custom' ? '2026-11-10T09:00:00Z' : null,
     transactionRetentionYears: 3,
     allowedRetentionYears: [3, 5, 10],

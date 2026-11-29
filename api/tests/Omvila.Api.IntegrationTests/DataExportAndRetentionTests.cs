@@ -31,7 +31,7 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         _merkez = (await _api.GetAsync("/api/v1/manage/session", _token)).Body.GetProperty("branches")[0].GetProperty("id").GetString()!;
     }
 
@@ -44,10 +44,10 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
         missing.Status.ShouldBe(400);
         missing.Body.GetProperty("errors").GetProperty("email")[0].GetString().ShouldBe("required");
 
-        var first = await _api.SendAsync(HttpMethod.Post, Path, new { email = "elif@ornek.com" }, _token, Key());
+        var first = await _api.SendAsync(HttpMethod.Post, Path, new { email = "defne@ornek.com" }, _token, Key());
         first.Status.ShouldBe(202, first.Body.ToString());
         first.Body.GetProperty("status").GetString().ShouldBe("Queued");
-        first.Body.GetProperty("emailMasked").GetString().ShouldBe("el***@ornek.com");
+        first.Body.GetProperty("emailMasked").GetString().ShouldBe("de***@ornek.com");
         var second = await _api.SendAsync(HttpMethod.Post, Path, new { email = "baska@ornek.com" }, _token, Key());
         second.Status.ShouldBe(202);
         second.Body.GetProperty("exportId").GetString().ShouldBe(first.Body.GetProperty("exportId").GetString(), "açık istek varken yenisi açılmaz");
@@ -70,12 +70,12 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
         (await _api.SendAsync(HttpMethod.Post, Path, new { email = "ali@ornek.com" }, other, Key())).Status.ShouldBe(202);
         (await _api.GetAsync(Path + "/latest", _token)).Status.ShouldBe(204, "başka markanın isteği görünmez");
 
-        var requested = await _api.SendAsync(HttpMethod.Post, Path, new { email = "elif@ornek.com" }, _token, Key());
+        var requested = await _api.SendAsync(HttpMethod.Post, Path, new { email = "defne@ornek.com" }, _token, Key());
         var queued = await _api.GetAsync(Path + "/latest", _token);
         queued.Status.ShouldBe(200, queued.Body.ToString());
         queued.Body.GetProperty("exportId").GetString().ShouldBe(requested.Body.GetProperty("exportId").GetString());
         queued.Body.GetProperty("status").GetString().ShouldBe("Queued");
-        queued.Body.GetProperty("emailMasked").GetString().ShouldBe("el***@ornek.com");
+        queued.Body.GetProperty("emailMasked").GetString().ShouldBe("de***@ornek.com");
         queued.Body.GetProperty("requestedUtc").GetString().ShouldBe(requested.Body.GetProperty("requestedUtc").GetString());
         queued.Body.TryGetProperty("linkExpiresUtc", out _).ShouldBeFalse("bağlantı henüz gönderilmedi");
 
@@ -103,16 +103,16 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
         await CreateCustomerAsync(_token, "Selin Öztürk", "+905550004418", "Kısa saç sever");
         var other = await _api.SignupAsync("+905321112233", "Berber Ali");
         await CreateCustomerAsync(other, "Okan Yıldız", "+905550009999", null);
-        var requested = await _api.SendAsync(HttpMethod.Post, Path, new { email = "elif@ornek.com" }, _token, Key());
+        var requested = await _api.SendAsync(HttpMethod.Post, Path, new { email = "defne@ornek.com" }, _token, Key());
         var exportId = Guid.Parse(requested.Body.GetProperty("exportId").GetString()!);
 
         await _api.RunJobAsync(ProcessDataExportsJob);
 
         (await _api.ScalarAsync<string>($"SELECT status FROM customers.data_exports WHERE id = '{exportId}'")).ShouldBe("Sent");
         var mail = _factory.Services.GetRequiredService<FakeEmailSender>().Sent.Single(m => string.Equals(m.EventCode, "owner.data_export_ready", StringComparison.Ordinal));
-        mail.To.ShouldBe("elif@ornek.com");
+        mail.To.ShouldBe("defne@ornek.com");
         mail.Subject.ShouldBe("Verileriniz hazır");
-        mail.TextBody.ShouldContain("Kuaför Elif için");
+        mail.TextBody.ShouldContain("Kuaför Defne için");
         var link = Regex.Match(mail.TextBody, @"https://api\.omvila\.com/api/v1/public/data-exports/(?<token>[A-Za-z0-9_-]+)", RegexOptions.None, TimeSpan.FromSeconds(1));
         link.Success.ShouldBeTrue(mail.TextBody);
         var token = link.Groups["token"].Value;
@@ -129,7 +129,7 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
         files["odemeler.csv"].ShouldStartWith("Ödeme kimliği;");
 
         // Yeni istek açılabilir (hazır istek açık sayılmaz); bozuk ve süresi dolan bağlantı 404.
-        (await _api.SendAsync(HttpMethod.Post, Path, new { email = "elif@ornek.com" }, _token, Key())).Body.GetProperty("exportId").GetString()
+        (await _api.SendAsync(HttpMethod.Post, Path, new { email = "defne@ornek.com" }, _token, Key())).Body.GetProperty("exportId").GetString()
             .ShouldNotBe(exportId.ToString(), StringComparer.Ordinal);
         (await DownloadAsync(token[..^2] + "AA")).Status.ShouldBe(404);
         _factory.Clock.Advance(Duration.FromDays(8));

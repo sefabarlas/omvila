@@ -39,7 +39,7 @@ internal static partial class AuditMask
         }
     }
 
-    /// <summary>"Elif Kaya" → "Elif K."; tek sözcük olduğu gibi kalır.</summary>
+    /// <summary>"Defne Kaya" → "Defne K."; tek sözcük olduğu gibi kalır.</summary>
     public static string Name(string fullName)
     {
         ArgumentNullException.ThrowIfNull(fullName);

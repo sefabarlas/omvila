@@ -10,7 +10,7 @@ export const ANY_STAFF = 'any';
 
 export interface StaffOption {
   id: string;
-  /** "Elif Kaya". */
+  /** "Defne Kaya". */
   name: string;
   /** "Kurucu · son randevunuz onunla". */
   title?: string | null;

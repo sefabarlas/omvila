@@ -40,7 +40,7 @@ class BookingDraft {
   /// Salonun bağlantı adı.
   final String brandSlug;
 
-  /// "Kuaför Elif".
+  /// "Kuaför Defne".
   final String brandName;
 
   /// Şube.

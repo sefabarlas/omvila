@@ -106,9 +106,9 @@ public sealed class AppointmentPlannerTests
     [Fact]
     public void PriceSnapshot_IncludesBranchPriceAndStaffSurcharge_AndTotalIsTheSum()
     {
-        // Nişantaşı şube fiyatı 2.800 ₺ + Elif'in Balyaj ek ücreti 300 ₺ (Catalog çözümü); kriter 2.
+        // Nişantaşı şube fiyatı 2.800 ₺ + Defne'nin Balyaj ek ücreti 300 ₺ (Catalog çözümü); kriter 2.
         var balayage = new ItemOffer(
-            Guid.Parse("0193a8f0-0000-7000-8000-0000000005a4"), Offers.Elif, "Balyaj", Money.Try(310_000), Money.Try(30_000), 0, 0,
+            Guid.Parse("0193a8f0-0000-7000-8000-0000000005a4"), Offers.Defne, "Balyaj", Money.Try(310_000), Money.Try(30_000), 0, 0,
             [new PlannedStage("Balyaj", 180, true)]);
 
         var plan = AppointmentPlanner.Plan(Start, [balayage, Offers.BlowDry()]).Value;

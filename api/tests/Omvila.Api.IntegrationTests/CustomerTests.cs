@@ -25,7 +25,7 @@ public sealed class CustomerTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         _merkez = (await _api.GetAsync("/api/v1/manage/session", _token)).Body.GetProperty("branches")[0].GetProperty("id").GetString()!;
     }
 
@@ -156,18 +156,18 @@ public sealed class CustomerTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task OtherBrand_SharesGlobalCustomer_ButNotTheCard()
     {
-        var elifCard = (await CreateAsync(new { fullName = "Selin Öztürk", phone = Selin, birthYear = 1992, notes = "Elif'in notu" })).Body.GetProperty("id").GetString();
+        var defneCard = (await CreateAsync(new { fullName = "Selin Öztürk", phone = Selin, birthYear = 1992, notes = "Defne'nin notu" })).Body.GetProperty("id").GetString();
         var kaan = await _api.SignupAsync("+905330000001", "Berber Kaan");
 
         var kaanCard = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/customers", new { fullName = "Selin", phone = Selin }, kaan, Key());
 
         kaanCard.Status.ShouldBe(201, "başka markadaki kayıt bu markada çakışma değildir");
         kaanCard.Body.GetProperty("fullName").GetString().ShouldBe("Selin");
-        kaanCard.Body.TryGetProperty("birthYear", out _).ShouldBeFalse("Elif'in girdiği doğum yılı Kaan'a görünmez");
-        kaanCard.Body.TryGetProperty("notes", out _).ShouldBeFalse("Elif'in notu Kaan'a görünmez");
+        kaanCard.Body.TryGetProperty("birthYear", out _).ShouldBeFalse("Defne'nin girdiği doğum yılı Kaan'a görünmez");
+        kaanCard.Body.TryGetProperty("notes", out _).ShouldBeFalse("Defne'nin notu Kaan'a görünmez");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM customers.customers")).ShouldBe(1);
-        (await _api.GetAsync($"/api/v1/manage/customers/{elifCard}", kaan)).Status.ShouldBe(404);
-        (await _api.GetAsync($"/api/v1/manage/customers/{elifCard}/appointments", kaan)).Status.ShouldBe(404);
+        (await _api.GetAsync($"/api/v1/manage/customers/{defneCard}", kaan)).Status.ShouldBe(404);
+        (await _api.GetAsync($"/api/v1/manage/customers/{defneCard}/appointments", kaan)).Status.ShouldBe(404);
         Names((await _api.GetAsync("/api/v1/manage/customers", kaan)).Body).ShouldBe(["Selin"]);
     }
 

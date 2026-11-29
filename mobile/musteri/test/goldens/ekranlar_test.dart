@@ -133,7 +133,7 @@ void main() {
     deps: () => TestDeps(
       brands: FakeBrandsRepository(
         brands: [
-          brand('Kuaför Elif'),
+          brand('Kuaför Defne'),
           brand('Spa Moda', slug: 'spa-moda', lastVisit: '2026-10-02'),
         ],
       ),
@@ -160,7 +160,7 @@ void main() {
     screen: () => const HizmetEkrani(),
     deps: () => TestDeps(
       booking: FakeBookingRepository(
-        catalogValue: kuaforElifKatalog(),
+        catalogValue: kuaforDefneKatalog(),
         usable: [fonPaketi],
       ),
     ),
@@ -176,13 +176,13 @@ void main() {
     fileName: 'yr_personel',
     screen: () => const PersonelEkrani(),
     deps: () => TestDeps(
-      booking: FakeBookingRepository(catalogValue: kuaforElifKatalog()),
+      booking: FakeBookingRepository(catalogValue: kuaforDefneKatalog()),
     ),
     overrides: [
       seedBooking(
         taslak(
           services: ['kesim', 'fon'],
-          staff: {'kesim': 'elif', 'fon': 'elif'},
+          staff: {'kesim': 'defne', 'fon': 'defne'},
           packages: {'fon': 'cpi-fon'},
         ),
       ),
@@ -195,7 +195,7 @@ void main() {
     screen: () => const SaatEkrani(),
     deps: () => TestDeps(
       booking: FakeBookingRepository(
-        catalogValue: kuaforElifKatalog(),
+        catalogValue: kuaforDefneKatalog(),
         dayResult: gunler(),
         slotResult: saatler(),
       ),
@@ -204,7 +204,7 @@ void main() {
       seedBooking(
         taslak(
           services: ['kesim', 'fon'],
-          staff: {'kesim': 'elif', 'fon': 'elif'},
+          staff: {'kesim': 'defne', 'fon': 'defne'},
           date: '2026-11-25',
           slot: saat('2026-11-25', '14:30'),
         ),
@@ -218,7 +218,7 @@ void main() {
     screen: () => const OnayEkrani(),
     deps: () => TestDeps(
       booking: FakeBookingRepository(
-        catalogValue: kuaforElifKatalog(depositLira: 150),
+        catalogValue: kuaforDefneKatalog(depositLira: 150),
         usable: [fonPaketi],
       ),
     ),
@@ -226,7 +226,7 @@ void main() {
       seedBooking(
         taslak(
           services: ['kesim', 'fon'],
-          staff: {'kesim': 'elif', 'fon': 'elif'},
+          staff: {'kesim': 'defne', 'fon': 'defne'},
           packages: {'fon': 'cpi-fon'},
           date: '2026-11-25',
           slot: saat('2026-11-25', '14:30'),

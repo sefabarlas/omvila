@@ -24,24 +24,24 @@ describe('banka hareketleri', () => {
     open('/onay/banka-hareketleri');
     const table = await screen.findByRole('table', { name: 'Banka hareketleri' });
     expect(within(table).getByText('18 Kas 14:05')).toBeTruthy();
-    expect(within(table).getByText('ABN-KE-1125')).toBeTruthy();
+    expect(within(table).getByText('ABN-KD-1125')).toBeTruthy();
     expect(within(table).getByText('Eşleşti · Spa Moda')).toBeTruthy();
     expect(within(table).getByText('Eşleşmedi')).toBeTruthy();
     expect(within(table).getByText('Elle')).toBeTruthy();
   });
 
   it('arama ve eşleşmemiş süzgeci sözleşme parametrelerini gönderir', async () => {
-    const calls = open('/onay/banka-hareketleri?q=ABN-KE-1125');
+    const calls = open('/onay/banka-hareketleri?q=ABN-KD-1125');
     const table = await screen.findByRole('table', { name: 'Banka hareketleri' });
     expect(calls['/api/v1/admin/bank-transactions']?.at(-1)).toEqual({
       limit: '25',
-      q: 'ABN-KE-1125',
+      q: 'ABN-KD-1125',
     });
     await userEvent.click(screen.getByRole('switch', { name: 'Yalnız eşleşmemiş' }));
-    await within(table).findByText('ELİF KAYA');
+    await within(table).findByText('DEFNE KAYA');
     expect(calls['/api/v1/admin/bank-transactions']?.at(-1)).toEqual({
       limit: '25',
-      q: 'ABN-KE-1125',
+      q: 'ABN-KD-1125',
       unmatchedOnly: 'true',
     });
   });
@@ -69,8 +69,8 @@ describe('banka hareketleri', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Hareketi ekle' }));
     expect(await within(dialog).findByText('Tutarı yazın (ör. 1.000 veya 850,50).')).toBeTruthy();
     await userEvent.type(within(dialog).getByLabelText('Tutar (₺)'), '1.000');
-    await userEvent.type(within(dialog).getByLabelText('Gönderen'), 'ELİF KAYA');
-    await userEvent.type(within(dialog).getByLabelText('Açıklama'), 'ABN-KE-1125');
+    await userEvent.type(within(dialog).getByLabelText('Gönderen'), 'DEFNE KAYA');
+    await userEvent.type(within(dialog).getByLabelText('Açıklama'), 'ABN-KD-1125');
     await userEvent.type(within(dialog).getByLabelText('Banka referansı'), '20261120-0001');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Hareketi ekle' }));
     expect(await screen.findByText('Hareket eklendi')).toBeTruthy();
@@ -81,8 +81,8 @@ describe('banka hareketleri', () => {
     ).toEqual({
       valueDate: '2026-11-20',
       amount: { amountMinor: 100000, currency: 'TRY' },
-      senderName: 'ELİF KAYA',
-      description: 'ABN-KE-1125',
+      senderName: 'DEFNE KAYA',
+      description: 'ABN-KD-1125',
       bankReference: '20261120-0001',
     });
   });

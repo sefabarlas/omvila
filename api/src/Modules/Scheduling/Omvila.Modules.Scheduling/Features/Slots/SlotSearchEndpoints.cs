@@ -14,7 +14,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Scheduling.Features.Slots;
 
 /// <summary>
-/// Panel için boş saatler ("Elif için boş saatler"; sözleşme manageSearchSlots). Motor panel kipinde çalışır: en az ön
+/// Panel için boş saatler ("Defne için boş saatler"; sözleşme manageSearchSlots). Motor panel kipinde çalışır: en az ön
 /// bildirim ve en ileri tarih uygulanmaz, online kapalı personel ve hizmet dahildir (T-48). Yeni randevu akışının parçası
 /// olduğu için appointment.create ister; personel (K) yalnız kendi saatlerini arar (fark etmez kalem kendisine bağlanır).
 /// </summary>

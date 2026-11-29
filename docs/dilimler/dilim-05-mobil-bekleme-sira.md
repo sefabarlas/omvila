@@ -28,7 +28,7 @@ Büyük bir dilimdir. Alt dilimlere bölünerek yürütülür: **5a** müşteri 
 2. Geçmişi olan ama yaklaşan randevusu olmayan kullanıcı boş ekran yerine "Aynısını tekrar al" görür.
 3. İptal edilen 16:00 saati Waitlist'teki Merve'ye teklif edilir (push → SMS), 15 dk tutulur; Merve kabul ederse randevu oluşur; süre dolarsa sıradakine geçer ve Merve listede kalır.
 4. Kapıda sırada 3 kişi; numaralar şube ve gün bazında 1'den; "Başlat" ile `CheckedIn` randevu oluşur ve takvimde "Kapıdan" kanalıyla görünür.
-5. "Tamamla ve ödeme al": Boya 1.250 + Fön 190 − kapora 200 = 1.240 ₺ Kart → randevu `Completed`, Elif'e %24 prim `Accrued`, 2 saat sonra değerlendirme daveti.
+5. "Tamamla ve ödeme al": Boya 1.250 + Fön 190 − kapora 200 = 1.240 ₺ Kart → randevu `Completed`, Defne'ye %24 prim `Accrued`, 2 saat sonra değerlendirme daveti.
 6. 10 seanslık Fön paketi satılır (satış primi %10); online randevuda "Fön paketinizden düşülsün" → seans ayrılır; randevu iptal → seans geri döner ve tarihli görünür; gelmedi → seans geri dönmez.
 7. Gün kapatma: beklenen nakit 3.450 ₺, sayılan 3.400 ₺ → fark −50 ₺ ve açıklama kaydı.
 8. Değerlendirme yalnız tamamlanan randevuda ve bir kez; ikinci deneme `already_reviewed`.

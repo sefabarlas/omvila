@@ -18,7 +18,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _zeynep = null!;
     private string _category = null!;
     private string _kesim = null!;
@@ -30,21 +30,21 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         await SetBranchHoursAsync(_merkez, Week(1, 2, 3, 4, 5, 6));
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", Week(1, 2, 3, 4, 5, 6), _token, elif.ETag))
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", Week(1, 2, 3, 4, 5, 6), _token, defne.ETag))
             .Status.ShouldBe(200);
         _zeynep = (await PostAsync("/api/v1/manage/staff",
             new { fullName = "Zeynep Aksoy", phone = "+905382741905", role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } })).Body.GetProperty("id").GetString()!;
 
         _category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
-        _kesim = await ServiceAsync("Saç kesimi", 45, 45000, [_elif, _zeynep]);
-        _fon = await ServiceAsync("Fön", 30, 30000, [_elif, _zeynep]);
+        _kesim = await ServiceAsync("Saç kesimi", 45, 45000, [_defne, _zeynep]);
+        _fon = await ServiceAsync("Fön", 30, 30000, [_defne, _zeynep]);
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
@@ -52,9 +52,9 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion1_BrandCardAndCatalog_ForBookingPageOpening()
     {
-        var brand = await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-elif", null);
+        var brand = await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne", null);
         brand.Status.ShouldBe(200, brand.Body.ToString());
-        brand.Body.GetProperty("name").GetString().ShouldBe("Kuaför Elif");
+        brand.Body.GetProperty("name").GetString().ShouldBe("Kuaför Defne");
         brand.Body.GetProperty("bookingEnabled").GetBoolean().ShouldBeTrue();
         brand.Body.GetProperty("industryLabel").GetString().ShouldBe("Kuaför");
         var branch = brand.Body.GetProperty("branches")[0];
@@ -72,7 +72,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion1_HappyPath_SlotsOtpCreate_Confirmed_ManageUrl_ConsentAndOutbox()
     {
-        var items = new[] { new { serviceId = _kesim, staffId = (string?)_elif }, new { serviceId = _fon, staffId = (string?)null } };
+        var items = new[] { new { serviceId = _kesim, staffId = (string?)_defne }, new { serviceId = _fon, staffId = (string?)null } };
         var slots = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/slots", new { items, date = "2026-11-26" });
         slots.Status.ShouldBe(200, slots.Body.ToString());
         var slot = slots.Body.GetProperty("slots").EnumerateArray().Single(s => string.Equals(s.GetProperty("localTime").GetString(), "14:30", StringComparison.Ordinal));
@@ -98,7 +98,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
         body.GetProperty("total").GetProperty("amountMinor").GetInt64().ShouldBe(75000);
         body.GetProperty("canCancel").GetBoolean().ShouldBeTrue();
         body.GetProperty("cancelDeadlineUtc").GetString().ShouldBe("2026-11-25T11:30:00Z");
-        body.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-elif");
+        body.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-defne");
 
         (await _api.ScalarAsync<string>("SELECT payload::jsonb->>'channel' FROM infra.outbox_events WHERE type LIKE '%AppointmentConfirmed'")).ShouldBe("Online");
         (await _api.ScalarAsync<string>("SELECT channel || '/' || client_app FROM scheduling.appointments")).ShouldBe("Online/BookingPage");
@@ -108,7 +108,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
             .ShouldBe("MarketingEmail:2026-11-01:Web,MarketingSms:2026-11-01:Web,PrivacyNoticeAcknowledged:2026-11-01:Web");
 
         var calendar = await _api.GetAsync($"/api/v1/manage/calendar?branchId={_merkez}&from=2026-11-26&to=2026-11-26", _token);
-        calendar.Body.GetProperty("appointments").EnumerateArray().ShouldContain(a => string.Equals(a.GetProperty("staffId").GetString(), _elif, StringComparison.Ordinal) && string.Equals(a.GetProperty("status").GetString(), "Confirmed", StringComparison.Ordinal));
+        calendar.Body.GetProperty("appointments").EnumerateArray().ShouldContain(a => string.Equals(a.GetProperty("staffId").GetString(), _defne, StringComparison.Ordinal) && string.Equals(a.GetProperty("status").GetString(), "Confirmed", StringComparison.Ordinal));
 
         // Outbox: appointment.confirmed (hemen) ve 24 sa / 2 sa hatırlatmaları (Per 26 Kas 14:30 İstanbul).
         await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
@@ -119,7 +119,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<string>("""
             SELECT recipient_phone || '|' || (payload->>'salon') || '|' || (payload->>'tarih') || '|' || (payload->>'saat') || '|' || (payload->>'hizmet') || '|' || (payload->>'bağlantı')
             FROM notifications.notification_outbox WHERE event_code = 'appointment.confirmed'
-            """)).ShouldBe($"{AyşePhone}|Kuaför Elif|Per 26 Kas|14:30|Saç kesimi +1|omvila.com/r/{code}");
+            """)).ShouldBe($"{AyşePhone}|Kuaför Defne|Per 26 Kas|14:30|Saç kesimi +1|omvila.com/r/{code}");
     }
 
     [Fact]
@@ -152,7 +152,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     public async Task Criterion4_TwentyParallelCreates_ExactlyOneCreated_OthersSlotTakenWithAlternatives()
     {
         var token = await VerifyAsync(AyşePhone);
-        var items = new[] { new { serviceId = _kesim, staffId = (string?)_elif } };
+        var items = new[] { new { serviceId = _kesim, staffId = (string?)_defne } };
 
         var results = await Task.WhenAll(Enumerable.Range(0, 20).Select(_ => CreateAsync(token, items, "2026-11-26T11:30:00Z")));
 
@@ -202,30 +202,30 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
 
         var slots = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/slots", new { items, date = "2026-11-27" });
         var at14 = slots.Body.GetProperty("slots").EnumerateArray().Single(s => string.Equals(s.GetProperty("localTime").GetString(), "14:00", StringComparison.Ordinal));
-        at14.GetProperty("items")[0].GetProperty("staffId").GetString().ShouldBe(_elif, "o gün doluluğu daha az olan");
+        at14.GetProperty("items")[0].GetProperty("staffId").GetString().ShouldBe(_defne, "o gün doluluğu daha az olan");
         var again = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/slots", new { items, date = "2026-11-27" });
         again.Body.GetProperty("slots").EnumerateArray().Single(s => string.Equals(s.GetProperty("localTime").GetString(), "14:00", StringComparison.Ordinal))
-            .GetProperty("items")[0].GetProperty("staffId").GetString().ShouldBe(_elif, "deterministik");
+            .GetProperty("items")[0].GetProperty("staffId").GetString().ShouldBe(_defne, "deterministik");
 
         var created = await CreateAsync(await VerifyAsync(AyşePhone), items, "2026-11-27T11:00:00Z");
         created.Status.ShouldBe(201, created.Body.ToString());
         created.Body.GetProperty("items")[0].GetProperty("staffName").GetString().ShouldBe(at14.GetProperty("items")[0].GetProperty("staffName").GetString());
-        (await _api.ScalarAsync<string>($"SELECT staff_id::text FROM scheduling.appointment_items WHERE appointment_id = '{created.Body.GetProperty("id").GetString()}'")).ShouldBe(_elif);
+        (await _api.ScalarAsync<string>($"SELECT staff_id::text FROM scheduling.appointment_items WHERE appointment_id = '{created.Body.GetProperty("id").GetString()}'")).ShouldBe(_defne);
     }
 
     [Fact]
     public async Task Criterion7_FullDay_NoDotInStrip_NextAvailableReturned()
     {
-        var gelin = await ServiceAsync("Gelin paketi", 600, 900000, [_elif]);
+        var gelin = await ServiceAsync("Gelin paketi", 600, 900000, [_defne]);
         (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/appointments", new
         {
             branchId = _merkez,
             newCustomer = new { fullName = "Selin Öztürk", phone = "+905550004418" },
             channel = "Panel",
             startUtc = "2026-11-26T06:00:00Z",
-            items = new[] { new { serviceId = gelin, staffId = _elif } },
+            items = new[] { new { serviceId = gelin, staffId = _defne } },
         }, _token, Key())).Status.ShouldBe(201);
-        var items = new[] { new { serviceId = _kesim, staffId = _elif } };
+        var items = new[] { new { serviceId = _kesim, staffId = _defne } };
 
         var strip = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/days", new { items, from = "2026-11-26", to = "2026-11-28" });
         strip.Status.ShouldBe(200, strip.Body.ToString());
@@ -246,7 +246,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     public async Task Criterion8_Window_MinNoticeFirstSlotToday_And61stDayNotSelectable()
     {
         _factory.Clock.Reset(Instant.FromUtc(2026, 11, 26, 7, 5));
-        var items = new[] { new { serviceId = _kesim, staffId = _elif } };
+        var items = new[] { new { serviceId = _kesim, staffId = _defne } };
 
         (await FirstSlotAsync(_merkez, new { items, date = "2026-11-26" })).ShouldBe("12:15", "10:05 + 120 dk → ızgarada 12:15");
 
@@ -275,7 +275,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
         setCookie.ShouldContain("httponly", Case.Insensitive);
         setCookie.ShouldContain("path=/api/v1/public/otp", Case.Insensitive);
         var cookie = setCookie.Split(';')[0];
-        (await CreateAsync(verified.Body.GetProperty("bookingToken").GetString()!, new[] { new { serviceId = _kesim, staffId = (string?)_elif } }, "2026-11-26T11:30:00Z"))
+        (await CreateAsync(verified.Body.GetProperty("bookingToken").GetString()!, new[] { new { serviceId = _kesim, staffId = (string?)_defne } }, "2026-11-26T11:30:00Z"))
             .Status.ShouldBe(201);
         var smsBefore = await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'otp.code'");
 
@@ -287,7 +287,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
         booking.GetProperty("knownCustomerFirstName").GetString().ShouldBe("Ayşe");
         booking.GetProperty("phoneMasked").GetString().ShouldBe("0532 *** ** 67");
         booking.GetProperty("expiresInSeconds").GetInt32().ShouldBe(1800);
-        (await CreateAsync(booking.GetProperty("bookingToken").GetString()!, new[] { new { serviceId = _fon, staffId = (string?)_elif } }, "2026-11-27T11:30:00Z"))
+        (await CreateAsync(booking.GetProperty("bookingToken").GetString()!, new[] { new { serviceId = _fon, staffId = (string?)_defne } }, "2026-11-27T11:30:00Z"))
             .Status.ShouldBe(201);
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'otp.code'")).ShouldBe(smsBefore);
 
@@ -298,7 +298,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion16_SundayClosed_ExtraOpeningOverrideOpensIt()
     {
-        var items = new[] { new { serviceId = _kesim, staffId = _elif } };
+        var items = new[] { new { serviceId = _kesim, staffId = _defne } };
         var closed = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/days", new { items, from = "2026-11-29", to = "2026-11-29" });
         closed.Body.GetProperty("days")[0].GetProperty("isClosed").GetBoolean().ShouldBeTrue();
         closed.Body.GetProperty("days")[0].GetProperty("hasAvailability").GetBoolean().ShouldBeFalse();
@@ -316,9 +316,9 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     {
         var token = await VerifyAsync(AyşePhone);
         await _api.ScalarAsync<int>("UPDATE platform.subscriptions SET status = 'ReadOnly' RETURNING 1");
-        var items = new[] { new { serviceId = _kesim, staffId = (string?)_elif } };
+        var items = new[] { new { serviceId = _kesim, staffId = (string?)_defne } };
 
-        (await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-elif", null)).Body.GetProperty("bookingEnabled").GetBoolean().ShouldBeFalse();
+        (await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne", null)).Body.GetProperty("bookingEnabled").GetBoolean().ShouldBeFalse();
         await ShouldBeBookingDisabledAsync(await _api.SendAsync(HttpMethod.Get, $"/api/v1/public/branches/{_merkez}/catalog", null));
         await ShouldBeBookingDisabledAsync(await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/days", new { items, from = "2026-11-26", to = "2026-11-26" }));
         await ShouldBeBookingDisabledAsync(await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/slots", new { items, date = "2026-11-26" }));
@@ -331,7 +331,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
         var customer = await PostAsync("/api/v1/manage/customers", new { fullName = "Ayşe Yılmaz", phone = AyşePhone });
         await _api.ScalarAsync<int>($"UPDATE customers.brand_customers SET is_blocked = true WHERE id = '{customer.Body.GetProperty("id").GetString()}' RETURNING 1");
 
-        var result = await CreateAsync(await VerifyAsync(AyşePhone), new[] { new { serviceId = _kesim, staffId = (string?)_elif } }, "2026-11-26T11:30:00Z");
+        var result = await CreateAsync(await VerifyAsync(AyşePhone), new[] { new { serviceId = _kesim, staffId = (string?)_defne } }, "2026-11-26T11:30:00Z");
 
         result.Status.ShouldBe(403);
         result.Body.GetProperty("code").GetString().ShouldBe("customer_blocked");
@@ -344,7 +344,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     {
         var token = await VerifyAsync(AyşePhone);
         var key = new Dictionary<string, string>(StringComparer.Ordinal) { ["Idempotency-Key"] = "0193a8f0-0000-7000-8000-00000000d201" };
-        var body = Body(new[] { new { serviceId = _kesim, staffId = (string?)_elif } }, "2026-11-26T11:30:00Z", marketing: false);
+        var body = Body(new[] { new { serviceId = _kesim, staffId = (string?)_defne } }, "2026-11-26T11:30:00Z", marketing: false);
 
         var first = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", body, token, key);
         var second = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", body, token, key);
@@ -360,7 +360,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task BookingToken_MissingInvalidExpiredOrManage_Is401()
     {
-        var items = new[] { new { serviceId = _kesim, staffId = (string?)_elif } };
+        var items = new[] { new { serviceId = _kesim, staffId = (string?)_defne } };
         var token = await VerifyAsync(AyşePhone);
 
         (await CreateAsync(null, items, "2026-11-26T11:30:00Z")).Status.ShouldBe(401);
@@ -389,7 +389,7 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
 
         await _api.ScalarAsync<int>("UPDATE tenancy.brand_settings SET allow_staff_selection = false RETURNING 1");
         var withStaff = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/slots",
-            new { items = new[] { new { serviceId = _kesim, staffId = _elif } }, date = "2026-11-26" });
+            new { items = new[] { new { serviceId = _kesim, staffId = _defne } }, date = "2026-11-26" });
         withStaff.Status.ShouldBe(400);
         withStaff.Body.GetProperty("errors").GetProperty("items[0].staffId")[0].GetString().ShouldBe("out_of_range");
 
@@ -402,13 +402,13 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     {
         var page = await _api.GetAsync("/api/v1/manage/brand/booking-page", _token);
         (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page",
-            new { slug = "elif-salon", coverColor = "kum", showReviews = true, showPrices = false, preAppointmentNote = (string?)null }, _token, page.ETag)).Status.ShouldBe(200);
+            new { slug = "defne-salon", coverColor = "kum", showReviews = true, showPrices = false, preAppointmentNote = (string?)null }, _token, page.ETag)).Status.ShouldBe(200);
 
         using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
-        using var old = await client.GetAsync(new Uri("/api/v1/public/brands/kuafor-elif", UriKind.Relative), TestContext.Current.CancellationToken);
+        using var old = await client.GetAsync(new Uri("/api/v1/public/brands/kuafor-defne", UriKind.Relative), TestContext.Current.CancellationToken);
         ((int)old.StatusCode).ShouldBe(301);
-        old.Headers.Location!.OriginalString.ShouldBe("/api/v1/public/brands/elif-salon");
-        var current = await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/elif-salon", null);
+        old.Headers.Location!.OriginalString.ShouldBe("/api/v1/public/brands/defne-salon");
+        var current = await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/defne-salon", null);
         current.Body.GetProperty("coverColor").GetString().ShouldBe("kum");
         current.Body.GetProperty("showPrices").GetBoolean().ShouldBeFalse();
 

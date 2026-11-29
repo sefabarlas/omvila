@@ -27,7 +27,7 @@ void main() {
       ..on('POST', slotsPath, (r) {
         final items = (r.body! as Map)['items'] as List;
         final staffId = (items.first as Map)['staffId'] as String?;
-        return FakeResponse(200, slotsJson(staffId: staffId ?? elifId));
+        return FakeResponse(200, slotsJson(staffId: staffId ?? defneId));
       });
     await h.pumpApp(tester);
     h.push.simulateOpen(const AppointmentTarget(confirmedId));

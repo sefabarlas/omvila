@@ -57,7 +57,7 @@ async function pickHaircut(dialog: HTMLElement) {
 const bodies = (calls: Record<string, unknown[]>) => (calls[createPath] ?? []) as CreateBody[];
 
 describe('yeni randevu (kriter 11)', () => {
-  it('Derya Şahin · Saç kesimi · Elif · Çar 14:30, Telefonla, SMS açık', async () => {
+  it('Derya Şahin · Saç kesimi · Defne · Çar 14:30, Telefonla, SMS açık', async () => {
     const { calls, dialog } = await openModal();
     await pickDerya(dialog);
     expect(within(dialog).getByText('Derya Şahin')).toBeTruthy();
@@ -70,12 +70,12 @@ describe('yeni randevu (kriter 11)', () => {
         .getByRole('button', { name: 'Saç kesimi · 45 dk' })
         .getAttribute('aria-pressed'),
     ).toBe('true');
-    expect(within(dialog).getByLabelText<HTMLSelectElement>('Personel').value).toBe(staffIds.elif);
+    expect(within(dialog).getByLabelText<HTMLSelectElement>('Personel').value).toBe(staffIds.defne);
     await userEvent.selectOptions(within(dialog).getByLabelText('Nasıl geldi?'), 'Telefonla');
     const slots = await within(dialog).findByRole('radiogroup', {
-      name: 'Çarşamba, 25 Kasım · Elif Kaya için boş saatler',
+      name: 'Çarşamba, 25 Kasım · Defne Kaya için boş saatler',
     });
-    expect(within(dialog).getByText('Çarşamba, 25 Kasım · Elif için boş saatler')).toBeTruthy();
+    expect(within(dialog).getByText('Çarşamba, 25 Kasım · Defne için boş saatler')).toBeTruthy();
     expect(within(slots).getByText('Sabah')).toBeTruthy();
     expect(within(slots).getByText('Öğleden sonra')).toBeTruthy();
     expect(
@@ -83,7 +83,7 @@ describe('yeni randevu (kriter 11)', () => {
     ).toBe(true);
     await userEvent.click(within(slots).getByRole('radio', { name: '14:30' }));
     expect(within(dialog).getByText('Çar 25 Kas · 14:30–15:15')).toBeTruthy();
-    expect(within(dialog).getByText(/^Saç kesimi · Elif Kaya · 450/)).toBeTruthy();
+    expect(within(dialog).getByText(/^Saç kesimi · Defne Kaya · 450/)).toBeTruthy();
     expect(
       within(dialog).getByRole<HTMLInputElement>('switch', { name: /Müşteriye SMS gönder/ })
         .checked,
@@ -99,7 +99,7 @@ describe('yeni randevu (kriter 11)', () => {
       branchId,
       channel: 'Phone',
       brandCustomerId: customerIds.derya,
-      items: [{ serviceId: haircut, staffId: staffIds.elif }],
+      items: [{ serviceId: haircut, staffId: staffIds.defne }],
       notifyCustomer: true,
     });
     expect(Date.parse(body?.startUtc ?? '')).toBe(Date.parse('2026-11-25T11:30:00Z'));

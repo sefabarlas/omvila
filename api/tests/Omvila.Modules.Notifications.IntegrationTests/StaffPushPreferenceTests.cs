@@ -21,7 +21,7 @@ namespace Omvila.Modules.Notifications.IntegrationTests;
 public sealed class StaffPushPreferenceTests(PostgresFixture db) : IAsyncLifetime
 {
     private static readonly Guid BrandA = Guid.Parse("0193a8f0-0000-7000-8000-00000000000a");
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1");
     private static readonly Guid Mert = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c2");
     private static readonly Guid AppointmentId = Guid.Parse("0193a8f0-0000-7000-8000-0000000000a1");
 
@@ -43,9 +43,9 @@ public sealed class StaffPushPreferenceTests(PostgresFixture db) : IAsyncLifetim
     public async Task DisabledKey_WritesNoPush_ForThatUserOnly()
     {
         await using var services = Services();
-        await SetPreferenceAsync(services, Elif, Values() with { NewReview = false });
+        await SetPreferenceAsync(services, Defne, Values() with { NewReview = false });
 
-        await EnqueueAsync(services, Review([Elif, Mert]));
+        await EnqueueAsync(services, Review([Defne, Mert]));
 
         (await RecipientsAsync()).ShouldBe([Mert.ToString()]);
     }
@@ -54,11 +54,11 @@ public sealed class StaffPushPreferenceTests(PostgresFixture db) : IAsyncLifetim
     public async Task NonClosableEvent_IsNotFiltered()
     {
         await using var services = Services();
-        await SetPreferenceAsync(services, Elif, new NotificationPreferenceValues(false, false, false, false, false, false, false));
+        await SetPreferenceAsync(services, Defne, new NotificationPreferenceValues(false, false, false, false, false, false, false));
 
-        await EnqueueAsync(services, DepositReported([Elif]));
+        await EnqueueAsync(services, DepositReported([Defne]));
 
-        (await RecipientsAsync()).ShouldBe([Elif.ToString()]);
+        (await RecipientsAsync()).ShouldBe([Defne.ToString()]);
     }
 
     [Fact]
@@ -68,9 +68,9 @@ public sealed class StaffPushPreferenceTests(PostgresFixture db) : IAsyncLifetim
         ((FakeClock)services.GetRequiredService<IClock>()).Reset(Instant.FromUtc(2026, 11, 25, 20, 30)); // İstanbul 23:30
         await SetPreferenceAsync(services, Mert, Values() with { QuietHoursEnabled = false });
 
-        await EnqueueAsync(services, Review([Elif, Mert]));
+        await EnqueueAsync(services, Review([Defne, Mert]));
 
-        (await ScalarAsync<string>($"SELECT to_char(scheduled_utc AT TIME ZONE 'UTC', 'HH24:MI') FROM notifications.notification_outbox WHERE recipient_id = '{Elif}'"))
+        (await ScalarAsync<string>($"SELECT to_char(scheduled_utc AT TIME ZONE 'UTC', 'HH24:MI') FROM notifications.notification_outbox WHERE recipient_id = '{Defne}'"))
             .ShouldBe("05:00", "08:00 İstanbul");
         (await ScalarAsync<string>($"SELECT to_char(scheduled_utc AT TIME ZONE 'UTC', 'HH24:MI') FROM notifications.notification_outbox WHERE recipient_id = '{Mert}'"))
             .ShouldBe("20:30");
@@ -82,8 +82,8 @@ public sealed class StaffPushPreferenceTests(PostgresFixture db) : IAsyncLifetim
         await using var services = Services();
         var clock = (FakeClock)services.GetRequiredService<IClock>();
         clock.Reset(Instant.FromUtc(2026, 11, 25, 20, 30));
-        await EnqueueAsync(services, Review([Elif]));
-        await SetPreferenceAsync(services, Elif, Values() with { NewReview = false });
+        await EnqueueAsync(services, Review([Defne]));
+        await SetPreferenceAsync(services, Defne, Values() with { NewReview = false });
 
         clock.Reset(Instant.FromUtc(2026, 11, 26, 5, 0));
         (await services.GetRequiredService<JobRunner>().RunOnceAsync(typeof(DispatchNotifications), Ct)).ShouldBe(JobOutcome.Succeeded);
@@ -98,9 +98,9 @@ public sealed class StaffPushPreferenceTests(PostgresFixture db) : IAsyncLifetim
         ((FakeClock)services.GetRequiredService<IClock>()).Reset(Instant.FromUtc(2026, 11, 25, 20, 30));
         await SetPreferenceAsync(services, Mert, Values() with { QuietHoursEnabled = false });
 
-        await EnqueueAsync(services, Review([Elif, Mert]) with { NotAfterUtc = Instant.FromUtc(2026, 11, 25, 22, 30) });
+        await EnqueueAsync(services, Review([Defne, Mert]) with { NotAfterUtc = Instant.FromUtc(2026, 11, 25, 22, 30) });
 
-        (await RecipientsAsync()).ShouldBe([Mert.ToString()], "Elif'in push'u sabaha ertelenecekti");
+        (await RecipientsAsync()).ShouldBe([Mert.ToString()], "Defne'nin push'u sabaha ertelenecekti");
     }
 
     private static NotificationPreferenceValues Values() => new(true, true, true, true, true, false, true);

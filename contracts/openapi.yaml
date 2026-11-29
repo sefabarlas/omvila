@@ -420,7 +420,7 @@ paths:
       summary: Kaporanın gönderileceği hesap (Kapora ve IBAN)
       description: |
         Ayarlar → Kapora ve IBAN (AyarlarOdeme) formu ve Randevu kuralları (Ayarlar) kapora bölümündeki
-        "Kapora IBAN'ı tanımlı · Elif Kaya · TR12 •••• 6789 01" özeti. Markada tek hesap vardır (tekil kaynak).
+        "Kapora IBAN'ı tanımlı · Defne Kaya · TR12 •••• 6789 01" özeti. Markada tek hesap vardır (tekil kaynak).
         Hesap hiç tanımlanmadıysa da 200 döner: configured = false, alıcı, banka ve IBAN alanları yoktur; transferCodePrefix ve
         transferWindowMinutes varsayılanlarla (OMV, 120) gelir ki form varsayılanlarla açılsın. Bu durumda ETag W/"0" olur ve ilk PUT bu değerle gönderilir.
         IBAN'ın tamamı bu uçtan hiç dönmez (ibanMasked + ibanLast4). Tam IBAN yalnız müşteriye, randevunun havale bilgisinde
@@ -441,7 +441,7 @@ paths:
                   value:
                     configured: true
                     isActive: true
-                    accountHolderName: Elif Kaya
+                    accountHolderName: Defne Kaya
                     bankName: Ziraat Bankası
                     ibanMasked: 'TR29 •••• 6789 01'
                     ibanLast4: '8901'
@@ -484,7 +484,7 @@ paths:
             schema:
               $ref: '#/components/schemas/BankAccountWrite'
             example:
-              accountHolderName: Elif Kaya
+              accountHolderName: Defne Kaya
               bankName: Ziraat Bankası
               iban: 'TR29 0006 4000 0011 2345 6789 01'
               transferCodePrefix: OMV
@@ -501,7 +501,7 @@ paths:
               example:
                 configured: true
                 isActive: true
-                accountHolderName: Elif Kaya
+                accountHolderName: Defne Kaya
                 bankName: Ziraat Bankası
                 ibanMasked: 'TR29 •••• 6789 01'
                 ibanLast4: '8901'
@@ -1360,7 +1360,7 @@ paths:
                 purchasedUtc: '2026-11-22T09:15:00Z'
                 expiresOn: '2027-02-20'
                 soldByStaffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42
-                soldByStaffName: Elif Kaya
+                soldByStaffName: Defne Kaya
                 status: Active
                 items:
                   - { customerPackageItemId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7c01, serviceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d35, serviceName: Manikür, totalSessions: 6, remainingSessions: 6 }
@@ -1785,7 +1785,7 @@ paths:
     post:
       tags: [manage-calendar]
       operationId: manageSearchSlots
-      summary: Panel için boş saatler ("Elif için boş saatler")
+      summary: Panel için boş saatler ("Defne için boş saatler")
       description: Public motorun aynısıdır; MinNotice ve MaxAdvance sınırları panelde uygulanmaz, online kapalı personel ve hizmetler dahildir.
       security: [ { manageBearer: [] } ]
       requestBody:
@@ -2112,7 +2112,7 @@ paths:
                 history:
                   - { occurredUtc: '2026-11-25T08:40:00Z', kind: Created, actorName: null, detail: 'Online talep oluşturuldu, SMS ile doğrulandı' }
                   - { occurredUtc: '2026-11-25T08:52:00Z', kind: DepositReported, actorName: Gizem Arslan, detail: null }
-                  - { occurredUtc: '2026-11-25T09:10:00Z', kind: DepositReceived, actorName: Elif Kaya, detail: null }
+                  - { occurredUtc: '2026-11-25T09:10:00Z', kind: DepositReceived, actorName: Defne Kaya, detail: null }
                 version: 'W/"8840"'
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -2252,7 +2252,7 @@ paths:
                     serviceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d32
                     serviceName: Boya
                     staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42
-                    staffName: Elif Kaya
+                    staffName: Defne Kaya
                     startUtc: '2026-11-25T07:30:00Z'
                     endUtc: '2026-11-25T08:30:00Z'
                     price: { amountMinor: 125000, currency: TRY }
@@ -2264,7 +2264,7 @@ paths:
                     serviceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d33
                     serviceName: Fön
                     staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42
-                    staffName: Elif Kaya
+                    staffName: Defne Kaya
                     startUtc: '2026-11-25T08:30:00Z'
                     endUtc: '2026-11-25T09:00:00Z'
                     price: { amountMinor: 19000, currency: TRY }
@@ -2292,7 +2292,7 @@ paths:
                     isDeposit: true
                     status: Recorded
                     paidUtc: '2026-11-11T09:40:00Z'
-                    collectedByName: Elif Kaya
+                    collectedByName: Defne Kaya
                     reference: OMV-4H8Q
                     purpose: Appointment
                     appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a72
@@ -2303,16 +2303,16 @@ paths:
                     isDeposit: false
                     status: Recorded
                     paidUtc: '2026-11-25T09:05:00Z'
-                    collectedByName: Elif Kaya
+                    collectedByName: Defne Kaya
                     reference: null
                     purpose: Appointment
                     appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a72
                     isBalanceAfterDeposit: true
                 history:
                   - { occurredUtc: '2026-11-11T09:00:00Z', kind: Created, actorName: null, detail: 'Online talep oluşturuldu, SMS ile doğrulandı' }
-                  - { occurredUtc: '2026-11-11T09:40:00Z', kind: DepositReceived, actorName: Elif Kaya, detail: null }
-                  - { occurredUtc: '2026-11-25T07:28:00Z', kind: CheckedIn, actorName: Elif Kaya, detail: null }
-                  - { occurredUtc: '2026-11-25T09:05:00Z', kind: Completed, actorName: Elif Kaya, detail: null }
+                  - { occurredUtc: '2026-11-11T09:40:00Z', kind: DepositReceived, actorName: Defne Kaya, detail: null }
+                  - { occurredUtc: '2026-11-25T07:28:00Z', kind: CheckedIn, actorName: Defne Kaya, detail: null }
+                  - { occurredUtc: '2026-11-25T09:05:00Z', kind: Completed, actorName: Defne Kaya, detail: null }
                 version: 'W/"9120"'
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -2559,7 +2559,7 @@ paths:
       summary: SMS özeti (kontör, bu ay gönderilen, gönderen adı)
       description: |
         AyarlarBildirim üst kartları: "SMS kontörü 1.240 · bu tempoyla ~18 gün yeter", "Bu ay gönderilen 862 SMS · 1.904 bildirim",
-        "Gönderen adı KUAFORELIF · operatör onaylı" ve alttaki "Bakiye 200'ün altına düşünce size haber veririz" uyarısı.
+        "Gönderen adı KUAFORDEFNE · operatör onaylı" ve alttaki "Bakiye 200'ün altına düşünce size haber veririz" uyarısı.
         Kontör markaya aittir (şube kırılımı yok). "Bu ay" markanın ana şubesinin saat dilimindeki takvim ayıdır.
         İzin: settings.manage.
       security: [ { manageBearer: [] } ]
@@ -2581,9 +2581,9 @@ paths:
                   creditsUsed: 862
                   notificationCount: 1904
                 sender:
-                  name: KUAFORELIF
+                  name: KUAFORDEFNE
                   status: Approved
-                  effectiveName: KUAFORELIF
+                  effectiveName: KUAFORDEFNE
                   submittedUtc: '2026-11-03T10:12:00Z'
                   decidedUtc: '2026-11-05T14:30:00Z'
                   rejectionReason: null
@@ -2619,7 +2619,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SmsSender'
               example:
-                name: KUAFORELIF
+                name: KUAFORDEFNE
                 status: Pending
                 effectiveName: OMVILA
                 submittedUtc: '2026-11-25T09:30:00Z'
@@ -2767,14 +2767,14 @@ paths:
                     isDeposit: false
                     status: Recorded
                     paidUtc: '2026-11-25T09:05:00Z'
-                    collectedByName: Elif Kaya
+                    collectedByName: Defne Kaya
                     purpose: Appointment
                     customer: { brandCustomerId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12, fullName: Selin Öztürk }
                     appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a72
                     appointmentStartUtc: '2026-11-25T07:30:00Z'
                     serviceNames: [Boya, Fön]
                     isBalanceAfterDeposit: true
-                    staffName: Elif Kaya
+                    staffName: Defne Kaya
                     recordedAfterDayClose: false
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6a05
                     branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
@@ -2864,7 +2864,7 @@ paths:
                   differenceMinor: -5000
                   difference: Shortage
                   differenceNote: Bozuk para verildi
-                  closedByName: Elif Kaya
+                  closedByName: Defne Kaya
                   closedUtc: '2026-11-25T17:10:00Z'
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -3032,7 +3032,7 @@ paths:
                   awaitingReplyCount: 2
                   thisMonthCount: 31
                   thisMonthInviteResponsePercent: 38
-                  topStaff: { staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42, fullName: Elif Kaya, averageRating: 4.9, count: 96 }
+                  topStaff: { staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42, fullName: Defne Kaya, averageRating: 4.9, count: 96 }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
@@ -3100,7 +3100,7 @@ paths:
                     serviceIds: [0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d33]
                     serviceNames: [Fön]
                     preferredStaffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42
-                    preferredStaffName: Elif Kaya
+                    preferredStaffName: Defne Kaya
                     acceptOtherStaff: false
                     dates: ['2026-11-27', '2026-11-28']
                     timeWindows: [Morning]
@@ -3113,7 +3113,7 @@ paths:
                       startUtc: '2026-11-27T08:00:00Z'
                       endUtc: '2026-11-27T08:45:00Z'
                       staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42
-                      staffName: Elif Kaya
+                      staffName: Defne Kaya
                       offeredUtc: '2026-11-25T09:00:00Z'
                       holdExpiresUtc: '2026-11-25T09:15:00Z'
                     version: 'W/"9410"'
@@ -3411,7 +3411,7 @@ paths:
                   customerName: Derya Şahin
                   isNewCustomer: false
                   serviceSummary: Saç kesimi
-                  staffNames: [Elif Kaya]
+                  staffNames: [Defne Kaya]
                 pendingApprovalCount: 2
                 walkIns: { waitingCount: 3, estimatedWaitMinutesForNew: 35 }
                 commission:
@@ -3432,7 +3432,7 @@ paths:
                     customerName: Selin Öztürk
                     isNewCustomer: false
                     serviceSummary: Boya ve fön
-                    staffNames: [Elif Kaya]
+                    staffNames: [Defne Kaya]
                   - appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a62
                     startUtc: '2026-11-25T09:00:00Z'
                     endUtc: '2026-11-25T09:45:00Z'
@@ -3476,7 +3476,7 @@ paths:
                 $ref: '#/components/schemas/MyCommissionSummary'
               example:
                 staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41
-                staffName: Elif Kaya
+                staffName: Defne Kaya
                 timeZone: Europe/Istanbul
                 month: '2026-11'
                 from: '2026-11-01'
@@ -3551,7 +3551,7 @@ paths:
                 branches: { count: 2, included: 1, extra: 1 }
                 staff: { count: 5, limit: null }
                 amountDue: null
-                transferCode: ABN-KE-1125
+                transferCode: ABN-KD-1125
                 omvilaBankAccount: null
                 pendingNotice: null
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -3651,10 +3651,10 @@ paths:
               example:
                 id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01
                 purpose: Subscription
-                transferCode: ABN-KE-1125
+                transferCode: ABN-KD-1125
                 expectedAmount: null
                 credits: null
-                senderName: Elif Kaya
+                senderName: Defne Kaya
                 hasReceipt: true
                 status: Pending
                 notifiedUtc: '2026-11-18T11:20:00Z'
@@ -3718,7 +3718,7 @@ paths:
                 creditPackageId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9c02
                 credits: 5000
                 amount: null
-                transferCode: KNT-KE-1125
+                transferCode: KNT-KD-1125
                 omvilaBankAccount: null
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -3766,7 +3766,7 @@ paths:
                   percent: 74
                   previousWeekPercent: 68
                   staff:
-                    - { staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41, staffName: Elif Kaya, calendarColor: '#0F6E5C', percent: 86 }
+                    - { staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41, staffName: Defne Kaya, calendarColor: '#0F6E5C', percent: 86 }
                     - { staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42, staffName: Mert Demir, calendarColor: '#C2410C', percent: 72 }
                     - { staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e43, staffName: Can Yücel, calendarColor: '#1D4ED8', percent: 68 }
                     - { staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e44, staffName: Zeynep Aksoy, calendarColor: '#8B7355', percent: 61 }
@@ -3858,7 +3858,7 @@ paths:
                 currency: TRY
                 items:
                   - staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41
-                    staffName: Elif Kaya
+                    staffName: Defne Kaya
                     appointmentCount: 38
                     serviceRevenueMinor: 2430000
                     serviceCommissionPercent: 24
@@ -3900,7 +3900,7 @@ paths:
               example:
                 items:
                   - userId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01
-                    fullName: Elif Kaya
+                    fullName: Defne Kaya
                     phoneMasked: '0532 *** ** 05'
                     role: Owner
                     branchIds: []
@@ -4009,7 +4009,7 @@ paths:
                 standardNotice:
                   version: '2026-11-01'
                   updatedOn: '2026-11-01'
-                  text: 'Kuaför Elif olarak kişisel verilerinizi randevu hizmeti sunmak amacıyla işliyoruz.'
+                  text: 'Kuaför Defne olarak kişisel verilerinizi randevu hizmeti sunmak amacıyla işliyoruz.'
                 customNoticeText: null
                 customNoticeUpdatedUtc: null
                 transactionRetentionYears: 3
@@ -4497,7 +4497,7 @@ paths:
                 manageUrl: 'https://omvila.com/r/7Kx2Pq9a'
                 status: PendingApproval
                 displayStatus: DepositPending
-                brand: { name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                brand: { name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                 branch:
                   id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
                   name: Kadıköy
@@ -4524,7 +4524,7 @@ paths:
                   customerReportedUtc: '2026-11-25T08:52:00Z'
                   receivedUtc: null
                   instructions:
-                    accountHolderName: Elif Kaya
+                    accountHolderName: Defne Kaya
                     bankName: Ziraat Bankası
                     iban: 'TR29 0006 4000 0011 2345 6789 01'
                     amount: { amountMinor: 15000, currency: TRY }
@@ -4776,7 +4776,7 @@ paths:
     get:
       tags: [public-review]
       operationId: publicGetReviewInvite
-      summary: Değerlendirme bağlantısı ("Kuaför Elif'te nasıldı?")
+      summary: Değerlendirme bağlantısı ("Kuaför Defne'de nasıldı?")
       description: |
         review.invite bağlantısı (omvila.com/d/{accessCode}); müşteri uygulamasındaki Degerlendir ekranının web karşılığı. Giriş istemez.
         Değerlendirilmişse alreadyReviewed = true ve review dolu döner. Kod geçersiz veya süresi dolmuşsa 404 access_code_invalid.
@@ -4788,12 +4788,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublicReviewInvite'
               example:
-                brand: { name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                brand: { name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                 branchName: Kadıköy
                 appointmentStartUtc: '2026-11-12T11:00:00Z'
                 timeZone: Europe/Istanbul
                 serviceNames: [Boya ve fön]
-                staff: { name: Elif Kaya, photoUrl: null }
+                staff: { name: Defne Kaya, photoUrl: null }
                 customerDisplayName: Merve Y.
                 alreadyReviewed: false
                 review: null
@@ -5056,7 +5056,7 @@ paths:
                 $ref: '#/components/schemas/MeConsentList'
               example:
                 items:
-                  - brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                  - brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     marketingGranted: true
                     updatedUtc: '2026-10-21T09:12:00Z'
                   - brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c21, name: Nail Studio Moda, slug: nail-studio-moda, logoUrl: null }
@@ -5158,7 +5158,7 @@ paths:
         scope = Past: geri kalanlar (Completed, Cancelled, NoShow ve bitişi geçmiş olanlar), başlangıca göre azalan (Gecmis; ay başlıkları istemcide şubenin saat diliminden).
         notReviewed = true yalnız scope = Past ile kullanılır ve canReview = true olanları döndürür ("Değerlendirilmedi" sekmesi); Upcoming ile 400 validation_failed.
         "Aynısını tekrar al" (MainYaklasanYok, KK2): Upcoming boşsa uygulama scope = Past, limit = 1 ister; satırdaki branch, items (serviceId, staffId) ve canRebook
-        rezervasyon akışını doldurur (publicSearchDays / publicSearchSlots). "Son randevunuz 12 Kasım'da Kuaför Elif'teydi" aynı satırdan üretilir.
+        rezervasyon akışını doldurur (publicSearchDays / publicSearchSlots). "Son randevunuz 12 Kasım'da Kuaför Defne'deydi" aynı satırdan üretilir.
       security: [ { meBearer: [] } ]
       parameters:
         - name: scope
@@ -5184,7 +5184,7 @@ paths:
                 nextCursor: null
                 items:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c30
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     branch: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01, name: Kadıköy, district: Kadıköy }
                     timeZone: Europe/Istanbul
                     startUtc: '2026-11-12T11:00:00Z'
@@ -5195,7 +5195,7 @@ paths:
                       - serviceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d31
                         serviceName: Boya ve fön
                         staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41
-                        staffName: Elif Kaya
+                        staffName: Defne Kaya
                         startUtc: '2026-11-12T11:00:00Z'
                         endUtc: '2026-11-12T13:15:00Z'
                         price: { amountMinor: 144000, currency: TRY }
@@ -5255,7 +5255,7 @@ paths:
               example:
                 id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c32
                 reference: A-20512
-                brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                 branch:
                   id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
                   name: Kadıköy
@@ -5274,7 +5274,7 @@ paths:
                   - serviceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d32
                     serviceName: Saç kesimi
                     staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41
-                    staffName: Elif Kaya
+                    staffName: Defne Kaya
                     startUtc: '2026-11-26T11:30:00Z'
                     endUtc: '2026-11-26T12:15:00Z'
                     price: { amountMinor: 45000, currency: TRY }
@@ -5282,7 +5282,7 @@ paths:
                   - serviceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d33
                     serviceName: Fön
                     staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41
-                    staffName: Elif Kaya
+                    staffName: Defne Kaya
                     startUtc: '2026-11-26T12:15:00Z'
                     endUtc: '2026-11-26T12:45:00Z'
                     price: { amountMinor: 25000, currency: TRY }
@@ -5502,8 +5502,8 @@ paths:
               example:
                 items:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20
-                    name: Kuaför Elif
-                    slug: kuafor-elif
+                    name: Kuaför Defne
+                    slug: kuafor-defne
                     logoUrl: null
                     coverColor: kum
                     bookingEnabled: true
@@ -5593,7 +5593,7 @@ paths:
                 activeCount: 1
                 items:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c70
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     branchName: Kadıköy
                     isAvailableAllBranches: false
                     packageName: Fön paketi
@@ -5607,7 +5607,7 @@ paths:
                     isRunningLow: true
                     finishedOn: null
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c71
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     branchName: null
                     isAvailableAllBranches: true
                     packageName: Cilt bakımı
@@ -5662,7 +5662,7 @@ paths:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c80
                     kind: Deposit
                     status: Recorded
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     amount: { amountMinor: 15000, currency: TRY }
                     method: Transfer
                     occurredUtc: '2026-11-24T19:30:00Z'
@@ -5673,7 +5673,7 @@ paths:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c81
                     kind: AppointmentPayment
                     status: Recorded
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     amount: { amountMinor: 124000, currency: TRY }
                     method: Card
                     occurredUtc: '2026-11-12T13:20:00Z'
@@ -5684,7 +5684,7 @@ paths:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c82
                     kind: PackagePurchase
                     status: Recorded
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     amount: { amountMinor: 100000, currency: TRY }
                     method: Transfer
                     occurredUtc: '2026-10-02T10:00:00Z'
@@ -5762,19 +5762,19 @@ paths:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c91
                     event: appointment.confirmed
                     title: Randevunuz onaylandı
-                    body: Kuaför Elif · Yarın 14:30. Görüşmek üzere.
+                    body: Kuaför Defne · Yarın 14:30. Görüşmek üzere.
                     createdUtc: '2026-11-25T07:30:00Z'
                     readUtc: null
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
-                    target: { type: Appointment, appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c32, accessCode: null, brandSlug: kuafor-elif }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
+                    target: { type: Appointment, appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c32, accessCode: null, brandSlug: kuafor-defne }
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c92
                     event: review.invite
                     title: Nasıldı?
-                    body: Kuaför Elif'teki randevunuzu değerlendirin.
+                    body: Kuaför Defne'deki randevunuzu değerlendirin.
                     createdUtc: '2026-11-12T15:15:00Z'
                     readUtc: '2026-11-12T16:00:00Z'
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Elif, slug: kuafor-elif, logoUrl: null }
-                    target: { type: Review, appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c30, accessCode: null, brandSlug: kuafor-elif }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
+                    target: { type: Review, appointmentId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c30, accessCode: null, brandSlug: kuafor-defne }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
@@ -6014,7 +6014,7 @@ paths:
                 counts: { active: 412, trialing: 64 }
                 items:
                   - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001
-                    name: Kuaför Elif
+                    name: Kuaför Defne
                     industryCode: hair_salon
                     city: İstanbul
                     brandStatus: Active
@@ -6057,21 +6057,21 @@ paths:
                 $ref: '#/components/schemas/AdminBrandDetail'
               example:
                 id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001
-                name: Kuaför Elif
-                slug: kuafor-elif
+                name: Kuaför Defne
+                slug: kuafor-defne
                 industryCode: hair_salon
                 city: İstanbul
                 brandStatus: Active
                 createdUtc: '2026-11-11T09:00:00Z'
-                bookingUrl: 'https://omvila.com/kuafor-elif'
-                owner: { fullName: Elif Kaya, phoneMasked: '0532 *** ** 05' }
+                bookingUrl: 'https://omvila.com/kuafor-defne'
+                owner: { fullName: Defne Kaya, phoneMasked: '0532 *** ** 05' }
                 branches:
                   - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01, name: Kadıköy }
                   - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a02, name: Moda }
                 activeStaffCount: 6
                 customerCount: 1284
                 googleCalendarConnectedStaffCount: 3
-                smsSender: { name: KUAFORELIF, status: None, effectiveName: OMVILA }
+                smsSender: { name: KUAFORDEFNE, status: None, effectiveName: OMVILA }
                 subscription:
                   status: Trialing
                   planCode: salon
@@ -6082,7 +6082,7 @@ paths:
                   trialDaysLeft: 9
                   pastDueSince: null
                   readOnlyOn: null
-                  transferCode: ABN-KE-1125
+                  transferCode: ABN-KD-1125
                   pendingNoticeId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01
                   pendingNoticeNotifiedUtc: '2026-11-18T11:20:00Z'
                 credits: { balance: 1240, estimatedDaysLeft: 26 }
@@ -6322,15 +6322,15 @@ paths:
                   - type: PaymentNotice
                     id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01
                     brandId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001
-                    brandName: Kuaför Elif
+                    brandName: Kuaför Defne
                     submittedUtc: '2026-11-18T11:20:00Z'
                     paymentNotice:
                       purpose: Subscription
                       periodStart: '2026-11-01'
                       credits: null
                       expectedAmount: null
-                      transferCode: ABN-KE-1125
-                      senderName: Elif Kaya
+                      transferCode: ABN-KD-1125
+                      senderName: Defne Kaya
                       hasReceipt: true
                       version: 'W/"7001"'
                       candidate: { bankTransactionId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa401, verdict: CodeMatches, codeFound: true, amountMatches: true }
@@ -6372,15 +6372,15 @@ paths:
               example:
                 id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01
                 brandId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001
-                brandName: Kuaför Elif
+                brandName: Kuaför Defne
                 purpose: Subscription
                 planName: Salon
                 periodStart: '2026-11-01'
                 periodEnd: '2026-11-30'
                 credits: null
                 expectedAmount: null
-                transferCode: ABN-KE-1125
-                senderName: Elif Kaya
+                transferCode: ABN-KD-1125
+                senderName: Defne Kaya
                 notifiedUtc: '2026-11-18T11:20:00Z'
                 channel: Panel
                 status: Pending
@@ -6392,8 +6392,8 @@ paths:
                     valueDate: '2026-11-18'
                     receivedUtc: '2026-11-18T11:05:00Z'
                     amount: { amountMinor: 100000, currency: TRY }
-                    senderName: ELİF KAYA
-                    description: ABN-KE-1125
+                    senderName: DEFNE KAYA
+                    description: ABN-KD-1125
                     codeFound: true
                     amountMatches: true
                     verdict: CodeMatches
@@ -6630,7 +6630,7 @@ paths:
         - name: q
           in: query
           required: false
-          description: Gönderen adı, açıklama (ör. ABN-KE-1125) veya banka referansı
+          description: Gönderen adı, açıklama (ör. ABN-KD-1125) veya banka referansı
           schema: { type: string, minLength: 2, maxLength: 100 }
         - name: from
           in: query
@@ -6691,8 +6691,8 @@ paths:
             example:
               valueDate: '2026-11-18'
               amount: { amountMinor: 100000, currency: TRY }
-              senderName: ELİF KAYA
-              description: ABN-KE-1125
+              senderName: DEFNE KAYA
+              description: ABN-KD-1125
               bankReference: '20261118-001204'
       responses:
         '201':
@@ -6790,7 +6790,7 @@ paths:
                     creditsLow: false
                     nextStep: { type: ReadOnlyOn, date: '2026-11-21' }
                   - brandId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001
-                    brandName: Kuaför Elif
+                    brandName: Kuaför Defne
                     planName: Salon
                     status: Trialing
                     pastDueDays: null
@@ -6839,7 +6839,7 @@ paths:
                     action: View
                     entityType: Brand
                     entityId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001
-                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001, name: Kuaför Elif }
+                    brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001, name: Kuaför Defne }
                     changes: { section: Summary }
                   - id: 918203
                     occurredUtc: '2026-11-20T21:58:00Z'
@@ -7423,7 +7423,7 @@ components:
       required: [signupToken, businessName, industryCode, acceptedTerms, privacyNoticeVersion]
       properties:
         signupToken: { type: string }
-        businessName: { type: string, minLength: 2, maxLength: 160, example: Kuaför Elif }
+        businessName: { type: string, minLength: 2, maxLength: 160, example: Kuaför Defne }
         industryCode: { $ref: '#/components/schemas/IndustryCode' }
         ownerFullName:
           type: string
@@ -7435,7 +7435,7 @@ components:
             soyad ayrılmaz. 2-120 karakter; Latin harfleri (Türkçe harfler dahil), kesme işareti, tire ve boşluk; harfle
             başlar, rakam kabul edilmez. Sunucu baştaki ve sondaki boşluğu kırpar, aradaki çoklu boşluğu teke indirir;
             sınırlar bu hâle uygulanır.
-          example: Elif Kaya
+          example: Defne Kaya
         acceptedTerms:
           type: boolean
           const: true
@@ -7466,15 +7466,15 @@ components:
           required: [id, fullName, phoneMasked]
           properties:
             id: { type: string, format: uuid }
-            fullName: { type: string, example: Elif Kaya }
+            fullName: { type: string, example: Defne Kaya }
             phoneMasked: { type: string }
         brand:
           type: object
           required: [id, name, slug, status]
           properties:
             id: { type: string, format: uuid }
-            name: { type: string, example: Kuaför Elif }
-            slug: { type: string, example: kuafor-elif }
+            name: { type: string, example: Kuaför Defne }
+            slug: { type: string, example: kuafor-defne }
             logoUrl: { type: [string, 'null'] }
             status: { type: string, enum: [Onboarding, Active, Suspended, Archived] }
         membership:
@@ -7535,8 +7535,8 @@ components:
       required: [id, name, slug, industryCode, status, version]
       properties:
         id: { type: string, format: uuid }
-        name: { type: string, example: Kuaför Elif }
-        slug: { type: string, example: kuafor-elif }
+        name: { type: string, example: Kuaför Defne }
+        slug: { type: string, example: kuafor-defne }
         industryCode: { $ref: '#/components/schemas/IndustryCode' }
         status: { type: string, enum: [Onboarding, Active, Suspended, Archived] }
         shortDescription: { type: [string, 'null'], maxLength: 160, example: 'Saç, bakım ve makyajda 12 yıllık deneyim.' }
@@ -7619,8 +7619,8 @@ components:
       type: object
       required: [slug, url, coverColor, showReviews, showPrices, version]
       properties:
-        slug: { type: string, example: kuafor-elif }
-        url: { type: string, format: uri, example: 'https://omvila.com/kuafor-elif' }
+        slug: { type: string, example: kuafor-defne }
+        url: { type: string, format: uri, example: 'https://omvila.com/kuafor-defne' }
         coverColor: { type: string, enum: [petrol, mercan, kum] }
         showReviews: { type: boolean }
         showPrices: { type: boolean }
@@ -7784,7 +7784,7 @@ components:
       properties:
         configured: { type: boolean, description: Hesap tanımlı mı (false = "Kapora alınamaz · IBAN ekle") }
         isActive: { type: boolean, description: Hesap kaporada kullanılıyor mu; false iken kapora istenmez (BrandSettings.depositAvailable ile aynı) }
-        accountHolderName: { type: string, maxLength: 120, description: Alıcı adı (müşterinin bankasında görünecek ad), example: Elif Kaya }
+        accountHolderName: { type: string, maxLength: 120, description: Alıcı adı (müşterinin bankasında görünecek ad), example: Defne Kaya }
         bankName: { type: string, maxLength: 80, description: Banka, example: Ziraat Bankası }
         ibanMasked:
           type: string
@@ -7802,7 +7802,7 @@ components:
       description: '"Kaydet" gövdesi. iban ilk kayıtta zorunlu, sonrasında isteğe bağlı (gönderilmezse kayıtlı IBAN korunur)'
       required: [accountHolderName, bankName, transferCodePrefix, transferWindowMinutes]
       properties:
-        accountHolderName: { type: string, minLength: 2, maxLength: 120, description: Alıcı adı; hesap sahibiyle aynı olmalı, example: Elif Kaya }
+        accountHolderName: { type: string, minLength: 2, maxLength: 120, description: Alıcı adı; hesap sahibiyle aynı olmalı, example: Defne Kaya }
         bankName: { type: string, minLength: 2, maxLength: 80, description: Banka, example: Ziraat Bankası }
         iban:
           type: string
@@ -7913,7 +7913,7 @@ components:
       required: [id, fullName, calendarColor, isBookableOnline, isActive, branchIds]
       properties:
         id: { type: string, format: uuid }
-        fullName: { type: string, example: Elif Kaya }
+        fullName: { type: string, example: Defne Kaya }
         displayName: { type: [string, 'null'] }
         title: { type: [string, 'null'], example: 'Kurucu · kuaför' }
         photoUrl: { type: [string, 'null'] }
@@ -8048,7 +8048,7 @@ components:
         notes: { type: [string, 'null'] }
     CustomerAppointmentRow:
       type: object
-      description: Müşteri kartındaki randevu satırı ("21 Eki 14:00 · Fön · Elif · Tamamlandı · 450 ₺")
+      description: Müşteri kartındaki randevu satırı ("21 Eki 14:00 · Fön · Defne · Tamamlandı · 450 ₺")
       required: [appointmentId, branchId, startUtc, status, displayStatus, serviceNames, staffNames, total]
       properties:
         appointmentId: { type: string, format: uuid }
@@ -8063,7 +8063,7 @@ components:
         staffNames:
           type: array
           items: { type: string }
-          example: [Elif Kaya]
+          example: [Defne Kaya]
         total: { $ref: '#/components/schemas/Money' }
     CustomerCreate:
       type: object
@@ -8189,7 +8189,7 @@ components:
         serviceId: { type: string, format: uuid }
         serviceName: { type: string, example: Saç kesimi }
         staffId: { type: [string, 'null'], format: uuid }
-        staffName: { type: [string, 'null'], example: Elif Kaya }
+        staffName: { type: [string, 'null'], example: Defne Kaya }
         startUtc: { type: string, format: date-time }
         endUtc: { type: string, format: date-time }
         price: { $ref: '#/components/schemas/Money' }
@@ -8605,7 +8605,7 @@ components:
       description: Gönderen adı (BrandSmsSender) ve SMS'lerin şu an gittiği ad
       required: [name, status, effectiveName]
       properties:
-        name: { type: [string, 'null'], description: Son başvurulan ad; hiç başvuru yoksa null, example: KUAFORELIF }
+        name: { type: [string, 'null'], description: Son başvurulan ad; hiç başvuru yoksa null, example: KUAFORDEFNE }
         status: { $ref: '#/components/schemas/SmsSenderStatus' }
         effectiveName:
           type: string
@@ -8625,7 +8625,7 @@ components:
           maxLength: 11
           pattern: '^(?=.*[A-Z])[A-Z0-9]{3,11}$'
           description: 3–11 karakter, büyük Latin harfi ve rakam, en az bir harf (operatör başlık kuralı)
-          example: KUAFORELIF
+          example: KUAFORDEFNE
     SmsOverview:
       type: object
       description: AyarlarBildirim üst kartları ve kontör uyarısı
@@ -8793,8 +8793,8 @@ components:
       required: [id, name, slug, bookingEnabled, coverColor, showPrices, branches]
       properties:
         id: { type: string, format: uuid }
-        name: { type: string, example: Kuaför Elif }
-        slug: { type: string, example: kuafor-elif }
+        name: { type: string, example: Kuaför Defne }
+        slug: { type: string, example: kuafor-defne }
         shortDescription: { type: [string, 'null'] }
         logoUrl: { type: [string, 'null'] }
         industryLabel: { type: string, example: 'Saç, bakım, makyaj' }
@@ -8880,7 +8880,7 @@ components:
             required: [id, displayName]
             properties:
               id: { type: string, format: uuid }
-              displayName: { type: string, example: Elif Kaya }
+              displayName: { type: string, example: Defne Kaya }
               title: { type: [string, 'null'], example: 'Kurucu · en çok randevu alan' }
               photoUrl: { type: [string, 'null'] }
               surcharges:
@@ -8959,7 +8959,7 @@ components:
       description: Havale ekranı; tüm alanlar kopyalanabilir
       required: [accountHolderName, iban, amount, transferCode, dueUtc]
       properties:
-        accountHolderName: { type: string, example: Elif Kaya }
+        accountHolderName: { type: string, example: Defne Kaya }
         bankName: { type: [string, 'null'], example: Ziraat Bankası }
         iban: { type: string, description: 'Tam IBAN, boşluklu biçimde (yalnız müşteriye bu alanda döner)', example: 'TR29 0006 4000 0011 2345 6789 01' }
         amount: { $ref: '#/components/schemas/Money' }
@@ -9084,7 +9084,7 @@ components:
         status: { $ref: '#/components/schemas/PaymentStatus' }
         refundedAmount: { $ref: '#/components/schemas/Money', description: '"Salon iade etti" ile işaretlenen tutar; yalnız iade varsa bulunur' }
         paidUtc: { type: string, format: date-time }
-        collectedByName: { type: [string, 'null'], description: Tahsilatı kaydeden kullanıcı, example: Elif Kaya }
+        collectedByName: { type: [string, 'null'], description: Tahsilatı kaydeden kullanıcı, example: Defne Kaya }
         reference: { type: [string, 'null'], description: Havale açıklama kodu vb., example: OMV-7K2X }
         purpose: { $ref: '#/components/schemas/PaymentPurpose' }
         customer: { $ref: '#/components/schemas/CustomerRef' }
@@ -9096,7 +9096,7 @@ components:
           items: { type: string }
           example: [Boya, Fön]
         isBalanceAfterDeposit: { type: boolean, description: Randevuda önceden kapora alınmıştı; bu tahsilat kalan tutardır ("kalan") }
-        staffName: { type: [string, 'null'], description: 'Randevuda hizmeti veren (birden çok personelde ilk kalemin personeli), paket satışında satan personel', example: Elif Kaya }
+        staffName: { type: [string, 'null'], description: 'Randevuda hizmeti veren (birden çok personelde ilk kalemin personeli), paket satışında satan personel', example: Defne Kaya }
         customerPackageId: { type: [string, 'null'], format: uuid }
         packageName: { type: [string, 'null'], example: Fön paketi }
         packageSessionCount: { type: [integer, 'null'], description: Paketteki toplam seans, example: 5 }
@@ -9146,7 +9146,7 @@ components:
         differenceMinor: { type: integer, format: int64, description: 'Sayılan − beklenen, kuruş; eksi olabilir (Money eksi taşımadığı için tamsayı)', example: -5000 }
         difference: { type: string, enum: [None, Shortage, Surplus], description: 'None = fark yok, Shortage = kasada eksik, Surplus = kasada fazla' }
         differenceNote: { type: [string, 'null'], example: Bozuk para verildi }
-        closedByName: { type: [string, 'null'], example: Elif Kaya }
+        closedByName: { type: [string, 'null'], example: Defne Kaya }
         closedUtc: { type: string, format: date-time }
     CashDay:
       type: object
@@ -9302,7 +9302,7 @@ components:
         purchasedUtc: { type: string, format: date-time }
         expiresOn: { type: string, format: date, description: Son kullanım günü (şubenin yerel takvimi) }
         soldByStaffId: { type: [string, 'null'], format: uuid }
-        soldByStaffName: { type: [string, 'null'], example: Elif Kaya }
+        soldByStaffName: { type: [string, 'null'], example: Defne Kaya }
         status: { $ref: '#/components/schemas/CustomerPackageStatus' }
         items:
           type: array
@@ -9369,7 +9369,7 @@ components:
               properties:
                 text: { type: string, example: 'Teşekkür ederiz Ayşe Hanım, tekrar bekleriz.' }
                 repliedUtc: { type: string, format: date-time }
-                repliedByName: { type: [string, 'null'], example: Elif Kaya }
+                repliedByName: { type: [string, 'null'], example: Defne Kaya }
     ReviewOverview:
       type: object
       description: Değerlendirmeler üst kartları
@@ -9389,7 +9389,7 @@ components:
               required: [staffId, fullName, averageRating, count]
               properties:
                 staffId: { type: string, format: uuid }
-                fullName: { type: string, example: Elif Kaya }
+                fullName: { type: string, example: Defne Kaya }
                 averageRating: { type: number, example: 4.9 }
                 count: { type: integer, example: 96 }
     ReviewPage:
@@ -9417,15 +9417,15 @@ components:
         nextCursor: { type: [string, 'null'] }
     PublicReviewInvite:
       type: object
-      description: Değerlendirme bağlantısı (omvila.com/d/{accessCode}) açılışı ("Kuaför Elif'te nasıldı?")
+      description: Değerlendirme bağlantısı (omvila.com/d/{accessCode}) açılışı ("Kuaför Defne'de nasıldı?")
       required: [brand, branchName, appointmentStartUtc, timeZone, serviceNames, customerDisplayName, alreadyReviewed]
       properties:
         brand:
           type: object
           required: [name, slug]
           properties:
-            name: { type: string, example: Kuaför Elif }
-            slug: { type: string, example: kuafor-elif }
+            name: { type: string, example: Kuaför Defne }
+            slug: { type: string, example: kuafor-defne }
             logoUrl: { type: [string, 'null'] }
         branchName: { type: string, example: Kadıköy }
         appointmentStartUtc: { type: string, format: date-time }
@@ -9441,7 +9441,7 @@ components:
             - type: object
               required: [name]
               properties:
-                name: { type: string, example: Elif Kaya }
+                name: { type: string, example: Defne Kaya }
                 photoUrl: { type: [string, 'null'] }
         customerDisplayName: { type: string, description: 'Yorumda görünecek ad ("Merve Y."): ad + soyadın baş harfi', example: Merve Y. }
         alreadyReviewed: { type: boolean, description: true ise form yerine gönderilmiş değerlendirme gösterilir }
@@ -9505,7 +9505,7 @@ components:
         startUtc: { type: string, format: date-time }
         endUtc: { type: string, format: date-time }
         staffId: { type: [string, 'null'], format: uuid }
-        staffName: { type: [string, 'null'], example: Elif Kaya }
+        staffName: { type: [string, 'null'], example: Defne Kaya }
         offeredUtc: { type: string, format: date-time }
         holdExpiresUtc: { type: string, format: date-time }
     WaitlistEntryView:
@@ -9525,7 +9525,7 @@ components:
           items: { type: string }
           example: [Fön]
         preferredStaffId: { type: [string, 'null'], format: uuid }
-        preferredStaffName: { type: [string, 'null'], description: null ise "Fark etmez", example: Elif Kaya }
+        preferredStaffName: { type: [string, 'null'], description: null ise "Fark etmez", example: Defne Kaya }
         acceptOtherStaff: { type: boolean }
         dates:
           type: array
@@ -9954,7 +9954,7 @@ components:
       required: [staffId, staffName, timeZone, month, from, to, totalMinor, serviceRevenueMinor, currency, appointmentCount, noShowPercent, averageRating, daily, thisWeek, entries, nextAccrual]
       properties:
         staffId: { type: string, format: uuid, description: Oturumdaki kullanıcının personel kaydı }
-        staffName: { type: string, example: Elif Kaya }
+        staffName: { type: string, example: Defne Kaya }
         timeZone: { $ref: '#/components/schemas/TimeZoneId' }
         month: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$', description: Yıl-ay, example: '2026-11' }
         from: { type: string, format: date, description: Dönem başı ("1–25 Kasım") }
@@ -10044,8 +10044,8 @@ components:
       required: [id, name, slug]
       properties:
         id: { type: string, format: uuid }
-        name: { type: string, example: Kuaför Elif }
-        slug: { type: string, example: kuafor-elif }
+        name: { type: string, example: Kuaför Defne }
+        slug: { type: string, example: kuafor-defne }
         logoUrl: { type: [string, 'null'] }
     MeBranchRef:
       type: object
@@ -10063,7 +10063,7 @@ components:
         serviceId: { type: string, format: uuid }
         serviceName: { type: string, example: Saç kesimi }
         staffId: { type: [string, 'null'], format: uuid }
-        staffName: { type: [string, 'null'], example: Elif Kaya }
+        staffName: { type: [string, 'null'], example: Defne Kaya }
         startUtc: { type: string, format: date-time }
         endUtc: { type: string, format: date-time }
         price: { $ref: '#/components/schemas/Money' }
@@ -10215,8 +10215,8 @@ components:
       required: [id, name, slug, logoUrl, coverColor, bookingEnabled, hasBooked, savedUtc, lastVisitOn, branches, activePackages]
       properties:
         id: { type: string, format: uuid }
-        name: { type: string, example: Kuaför Elif }
-        slug: { type: string, example: kuafor-elif }
+        name: { type: string, example: Kuaför Defne }
+        slug: { type: string, example: kuafor-defne }
         logoUrl: { type: [string, 'null'] }
         coverColor: { type: string, enum: [petrol, mercan, kum], description: Rozet zemini (rezervasyon sayfası kapak rengi) }
         bookingEnabled: { type: boolean, description: false ise "Online randevu kapalı · Salonu arayın" }
@@ -10246,7 +10246,7 @@ components:
         source: { type: string, enum: [Qr, Link], description: CustomerSavedBrand.Source (Booking yalnız sunucu yazar) }
     MePackage:
       type: object
-      description: Paketlerim kartı ("Fön paketi · Kuaför Elif · Kadıköy · 2 / 5 seans kaldı · Son kullanım 31 Aralık")
+      description: Paketlerim kartı ("Fön paketi · Kuaför Defne · Kadıköy · 2 / 5 seans kaldı · Son kullanım 31 Aralık")
       required: [id, brand, branchName, isAvailableAllBranches, packageName, status, items, totalSessions, remainingSessions, expiresOn, isUsable, isRunningLow, finishedOn]
       properties:
         id: { type: string, format: uuid, description: CustomerPackage }
@@ -10385,7 +10385,7 @@ components:
         id: { type: string, format: uuid }
         event: { $ref: '#/components/schemas/MeNotificationEvent' }
         title: { type: string, maxLength: 80, example: Randevunuz onaylandı }
-        body: { type: string, maxLength: 200, example: Kuaför Elif · Yarın 14:30. Görüşmek üzere. }
+        body: { type: string, maxLength: 200, example: Kuaför Defne · Yarın 14:30. Görüşmek üzere. }
         createdUtc: { type: string, format: date-time }
         readUtc: { type: [string, 'null'], format: date-time }
         brand:
@@ -10470,7 +10470,7 @@ components:
           oneOf:
             - $ref: '#/components/schemas/Money'
             - type: 'null'
-        transferCode: { type: string, description: 'Markanın sabit abonelik havale kodu ("Açıklama")', example: ABN-KE-1125 }
+        transferCode: { type: string, description: 'Markanın sabit abonelik havale kodu ("Açıklama")', example: ABN-KD-1125 }
         omvilaBankAccount:
           description: Alıcı ve IBAN; yapılandırma yoksa null
           oneOf:
@@ -10539,7 +10539,7 @@ components:
       properties:
         id: { type: string, format: uuid, description: Bildirim kimliği }
         purpose: { $ref: '#/components/schemas/PaymentNoticePurpose' }
-        transferCode: { type: string, description: Beklenen açıklama kodu (ABN-… veya KNT-…), example: ABN-KE-1125 }
+        transferCode: { type: string, description: Beklenen açıklama kodu (ABN-… veya KNT-…), example: ABN-KD-1125 }
         expectedAmount:
           description: Beklenen tutar; fiyat tanımlı değilse null
           oneOf:
@@ -10646,7 +10646,7 @@ components:
                 required: [staffId, staffName, calendarColor, percent]
                 properties:
                   staffId: { type: string, format: uuid, description: Personel }
-                  staffName: { type: string, description: Personel adı, example: Elif Kaya }
+                  staffName: { type: string, description: Personel adı, example: Defne Kaya }
                   calendarColor: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', description: Takvim rengi (satırdaki nokta) }
                   percent: { type: integer, minimum: 0, maximum: 100, description: Personelin doluluk yüzdesi, example: 86 }
     ReportOverview:
@@ -10694,7 +10694,7 @@ components:
       required: [staffId, staffName, appointmentCount, serviceRevenueMinor, serviceCommissionPercent, serviceCommissionMinor, saleCommissionMinor, totalCommissionMinor]
       properties:
         staffId: { type: string, format: uuid, description: Personel }
-        staffName: { type: string, description: Personel adı, example: Elif Kaya }
+        staffName: { type: string, description: Personel adı, example: Defne Kaya }
         appointmentCount: { type: integer, minimum: 0, description: '"Randevu": tamamlanan randevu', example: 38 }
         serviceRevenueMinor: { type: integer, format: int64, description: '"Hizmet cirosu" (hizmet primi tabanı, kuruş)', example: 2430000 }
         serviceCommissionPercent: { type: [number, 'null'], minimum: 0, maximum: 100, description: '"Oran": etkin hizmet prim oranı; ciro yoksa null', example: 24 }
@@ -10727,7 +10727,7 @@ components:
       required: [userId, fullName, phoneMasked, role, branchIds, status, staffId, isCurrentUser, version]
       properties:
         userId: { type: string, format: uuid, description: Kullanıcı }
-        fullName: { type: string, description: Ad, example: Elif Kaya }
+        fullName: { type: string, description: Ad, example: Defne Kaya }
         phoneMasked: { type: string, description: Maskeli telefon, example: '0532 *** ** 05' }
         role: { $ref: '#/components/schemas/MembershipRole' }
         branchIds:
@@ -10933,7 +10933,7 @@ components:
       required: [id, name]
       properties:
         id: { type: string, format: uuid, description: Marka }
-        name: { type: string, description: Marka adı, example: Kuaför Elif }
+        name: { type: string, description: Marka adı, example: Kuaför Defne }
     AdminAttentionBrand:
       type: object
       description: '"Dikkat isteyen markalar" satırı'
@@ -11007,7 +11007,7 @@ components:
       required: [id, name, industryCode, city, brandStatus, planCode, planName, subscriptionStatus, trialDaysLeft, pastDueDays, branchCount, appointmentsThisMonth, creditBalance, depositEnabled]
       properties:
         id: { type: string, format: uuid, description: Marka }
-        name: { type: string, description: Marka adı, example: Kuaför Elif }
+        name: { type: string, description: Marka adı, example: Kuaför Defne }
         industryCode: { $ref: '#/components/schemas/IndustryCode' }
         city: { type: [string, 'null'], description: Ana şubenin ili }
         brandStatus: { type: string, enum: [Onboarding, Active, Suspended, Archived], description: Marka durumu }
@@ -11078,8 +11078,8 @@ components:
       required: [id, name, slug, industryCode, city, brandStatus, createdUtc, bookingUrl, owner, branches, activeStaffCount, customerCount, googleCalendarConnectedStaffCount, smsSender, subscription, credits, appointmentsThisMonth, recentCreditTransactions, version]
       properties:
         id: { type: string, format: uuid, description: Marka }
-        name: { type: string, description: Marka adı, example: Kuaför Elif }
-        slug: { type: string, description: Bağlantı adı, example: kuafor-elif }
+        name: { type: string, description: Marka adı, example: Kuaför Defne }
+        slug: { type: string, description: Bağlantı adı, example: kuafor-defne }
         industryCode: { $ref: '#/components/schemas/IndustryCode' }
         city: { type: [string, 'null'], description: Ana şubenin ili }
         brandStatus: { type: string, enum: [Onboarding, Active, Suspended, Archived], description: Marka durumu }
@@ -11090,7 +11090,7 @@ components:
           description: '"Sahip" (telefon maskeli)'
           required: [fullName, phoneMasked]
           properties:
-            fullName: { type: string, description: Sahibin adı, example: Elif Kaya }
+            fullName: { type: string, description: Sahibin adı, example: Defne Kaya }
             phoneMasked: { type: string, description: Maskeli telefon, example: '0532 *** ** 05' }
         branches:
           type: array
@@ -11118,7 +11118,7 @@ components:
             trialDaysLeft: { type: [integer, 'null'], minimum: 0, description: '"9 gün kaldı"' }
             pastDueSince: { type: [string, 'null'], format: date, description: Ödeme gecikti başlangıcı }
             readOnlyOn: { type: [string, 'null'], format: date, description: Salt okunura geçeceği gün }
-            transferCode: { type: string, description: Abonelik havale kodu, example: ABN-KE-1125 }
+            transferCode: { type: string, description: Abonelik havale kodu, example: ABN-KD-1125 }
             pendingNoticeId: { type: [string, 'null'], format: uuid, description: '"Kasım bildirildi · eşleştirme bekliyor"' }
             pendingNoticeNotifiedUtc: { type: [string, 'null'], format: date-time, description: Bekleyen bildirimin anı }
         credits:
@@ -11181,7 +11181,7 @@ components:
         type: { type: string, enum: [PaymentNotice, SmsSender], description: Satır türü }
         id: { type: string, format: uuid, description: PaymentNotice veya BrandSmsSender kimliği }
         brandId: { type: string, format: uuid, description: Marka }
-        brandName: { type: string, description: Marka adı, example: Kuaför Elif }
+        brandName: { type: string, description: Marka adı, example: Kuaför Defne }
         submittedUtc: { type: string, format: date-time, description: Bildirim veya başvuru anı ("2 gündür bekliyor") }
         paymentNotice:
           description: Havale bildirimi ayrıntısı; SMS satırında null
@@ -11244,7 +11244,7 @@ components:
         valueDate: { type: string, format: date, description: Değer tarihi }
         receivedUtc: { type: [string, 'null'], format: date-time, description: Dökümde saat varsa hareketin anı ("18 Kas 14:05") }
         amount: { $ref: '#/components/schemas/Money' }
-        senderName: { type: string, description: Gönderen (dökümdeki gibi), example: ELİF KAYA }
+        senderName: { type: string, description: Gönderen (dökümdeki gibi), example: DEFNE KAYA }
         description: { type: [string, 'null'], description: '"açıklama"; boşsa null ("açıklama: —")' }
         codeFound: { type: boolean, description: Açıklamada markanın kodu var }
         amountMatches: { type: boolean, description: Tutar beklenene eşit }
@@ -11267,7 +11267,7 @@ components:
           oneOf:
             - $ref: '#/components/schemas/Money'
             - type: 'null'
-        transferCode: { type: string, description: '"Açıklama kodu"', example: ABN-KE-1125 }
+        transferCode: { type: string, description: '"Açıklama kodu"', example: ABN-KD-1125 }
         senderName: { type: [string, 'null'], description: '"Gönderen"' }
         notifiedUtc: { type: string, format: date-time, description: '"Bildirim"' }
         channel: { type: string, enum: [Panel, App], description: '"panelden" / uygulamadan' }

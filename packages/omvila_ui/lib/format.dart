@@ -271,7 +271,7 @@ bool isValidIban(String input) {
   return remainder == 1;
 }
 
-/// Baş harfler Türkçe büyük harfle, en çok iki: "Kuaför Elif" → "KE".
+/// Baş harfler Türkçe büyük harfle, en çok iki: "Kuaför Defne" → "KD".
 String initials(String name) => name
     .trim()
     .split(RegExp(r'\s+'))

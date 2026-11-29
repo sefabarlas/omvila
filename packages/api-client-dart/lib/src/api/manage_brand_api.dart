@@ -31,7 +31,7 @@ class ManageBrandApi {
   const ManageBrandApi(this._dio);
 
   /// Kaporanın gönderileceği hesap (Kapora ve IBAN)
-  /// Ayarlar → Kapora ve IBAN (AyarlarOdeme) formu ve Randevu kuralları (Ayarlar) kapora bölümündeki \&quot;Kapora IBAN&#39;ı tanımlı · Elif Kaya · TR12 •••• 6789 01\&quot; özeti. Markada tek hesap vardır (tekil kaynak). Hesap hiç tanımlanmadıysa da 200 döner: configured &#x3D; false, alıcı, banka ve IBAN alanları yoktur; transferCodePrefix ve transferWindowMinutes varsayılanlarla (OMV, 120) gelir ki form varsayılanlarla açılsın. Bu durumda ETag W/\&quot;0\&quot; olur ve ilk PUT bu değerle gönderilir. IBAN&#39;ın tamamı bu uçtan hiç dönmez (ibanMasked + ibanLast4). Tam IBAN yalnız müşteriye, randevunun havale bilgisinde (DepositInstructions) gösterilir. İzin: settings.payment (yalnız Owner); diğer roller 403 forbidden. 
+  /// Ayarlar → Kapora ve IBAN (AyarlarOdeme) formu ve Randevu kuralları (Ayarlar) kapora bölümündeki \&quot;Kapora IBAN&#39;ı tanımlı · Defne Kaya · TR12 •••• 6789 01\&quot; özeti. Markada tek hesap vardır (tekil kaynak). Hesap hiç tanımlanmadıysa da 200 döner: configured &#x3D; false, alıcı, banka ve IBAN alanları yoktur; transferCodePrefix ve transferWindowMinutes varsayılanlarla (OMV, 120) gelir ki form varsayılanlarla açılsın. Bu durumda ETag W/\&quot;0\&quot; olur ve ilk PUT bu değerle gönderilir. IBAN&#39;ın tamamı bu uçtan hiç dönmez (ibanMasked + ibanLast4). Tam IBAN yalnız müşteriye, randevunun havale bilgisinde (DepositInstructions) gösterilir. İzin: settings.payment (yalnız Owner); diğer roller 403 forbidden. 
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

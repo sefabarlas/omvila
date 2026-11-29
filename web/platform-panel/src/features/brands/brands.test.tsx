@@ -29,7 +29,7 @@ describe('markalar', () => {
     await screen.findByRole('table', { name: 'Markalar' });
     await userEvent.click(screen.getByRole('radio', { name: 'Kapora açık' }));
     const table = await screen.findByRole('table', { name: 'Markalar' });
-    expect(await within(table).findByText('Kuaför Elif')).toBeTruthy();
+    expect(await within(table).findByText('Kuaför Defne')).toBeTruthy();
     expect(within(table).queryByText('Berber Kaan')).toBeNull();
     expect(calls['/api/v1/admin/brands']?.at(-1)).toEqual({
       filter: 'DepositEnabled',
@@ -55,7 +55,7 @@ describe('markalar', () => {
 describe('marka detayı', () => {
   it('özet kartları, marka bilgileri, kontör hareketleri ve denetim notu (Destek)', async () => {
     renderApp(`/markalar/${brandId}`);
-    expect(await screen.findByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeTruthy();
     expect(screen.getByText('Kuaför · İstanbul · 2 şube · kayıt 11 Kasım')).toBeTruthy();
     const summary = await screen.findByRole('group', { name: 'Marka özeti' });
     expect(within(summary).getByText('Salon planı · 9 gün kaldı')).toBeTruthy();
@@ -63,8 +63,8 @@ describe('marka detayı', () => {
     expect(within(summary).getByText('18 Kasım bildirildi · eşleştirme bekliyor')).toBeTruthy();
 
     const facts = screen.getByRole('region', { name: 'Marka bilgileri' });
-    expect(within(facts).getByText('Elif Kaya · 0532 *** ** 05')).toBeTruthy();
-    expect(within(facts).getByText('omvila.com/kuafor-elif')).toBeTruthy();
+    expect(within(facts).getByText('Defne Kaya · 0532 *** ** 05')).toBeTruthy();
+    expect(within(facts).getByText('omvila.com/kuafor-defne')).toBeTruthy();
     expect(within(facts).getByText('3 personelde bağlı (tek yönlü)')).toBeTruthy();
     expect(within(facts).getByText('OMVILA (varsayılan) · başvuru yok')).toBeTruthy();
 
@@ -124,7 +124,7 @@ describe('marka detayı', () => {
     await userEvent.selectOptions(within(dialog).getByLabelText('Plan'), 'salon_plus');
     await userEvent.type(within(dialog).getByLabelText('Neden'), 'Şube sayısı arttı');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Planı değiştir' }));
-    expect(await screen.findByText('Kuaför Elif artık Salon Plus planında.')).toBeTruthy();
+    expect(await screen.findByText('Kuaför Defne artık Salon Plus planında.')).toBeTruthy();
     expect(calls[`/api/v1/admin/brands/${brandId}/plan`]?.[0]).toEqual({
       planCode: 'salon_plus',
       billingCycle: 'Monthly',

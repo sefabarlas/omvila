@@ -11,10 +11,10 @@ test('Kritik akış 2: hizmet → personel → saat → telefon → kod → onay
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const calls = await bookingApi(page);
-  await page.goto('/kuafor-elif');
+  await page.goto('/kuafor-defne');
 
   // Hizmet
-  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeVisible();
   await page.getByText('Saç kesimi', { exact: true }).click();
   await page.getByText('Fön', { exact: true }).click();
   await expect(page.getByRole('main').getByText('2 hizmet · 1 sa 15 dk')).toBeVisible();
@@ -57,7 +57,7 @@ test('Kritik akış 2: hizmet → personel → saat → telefon → kod → onay
 
   // Başarı
   await expect(page.getByRole('heading', { name: 'Randevunuz onaylandı' })).toBeVisible();
-  await expect(page).toHaveURL(/\/kuafor-elif$/);
+  await expect(page).toHaveURL(/\/kuafor-defne$/);
   expect(calls.create).toHaveLength(1);
   expect(calls.create[0]).toMatchObject({
     items: [
@@ -75,7 +75,7 @@ test('onaylı salon: talep ekranı "Onay bekliyor" ve yanıt süresi', async ({ 
   page.on('pageerror', (error) => errors.push(error.message));
   const calls = await bookingApi(page, { requiresApproval: true });
   await page.goto(
-    `/kuafor-elif?step=details&services=${ids.sac},${ids.fon}&staff=${ids.elif}&date=2026-11-24&time=14:30`,
+    `/kuafor-defne?step=details&services=${ids.sac},${ids.fon}&staff=${ids.defne}&date=2026-11-24&time=14:30`,
   );
 
   await page.getByLabel('Ad soyad').fill('Ayşe Yılmaz');
@@ -87,14 +87,14 @@ test('onaylı salon: talep ekranı "Onay bekliyor" ve yanıt süresi', async ({ 
 
   await expect(page.getByRole('heading', { name: 'Talebiniz alındı' })).toBeVisible();
   await expect(
-    page.getByText('Kuaför Elif en geç 2 saat içinde yanıtlar.', { exact: false }),
+    page.getByText('Kuaför Defne en geç 2 saat içinde yanıtlar.', { exact: false }),
   ).toBeVisible();
   const card = page.getByRole('region', { name: 'Talep özeti' });
   await expect(card.getByText('Onay bekliyor')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Randevunuz onaylandı' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Salon sayfasına dön' })).toHaveAttribute(
     'href',
-    '/kuafor-elif',
+    '/kuafor-defne',
   );
   expect(calls.create).toHaveLength(1);
   expect(errors).toEqual([]);
@@ -102,7 +102,7 @@ test('onaylı salon: talep ekranı "Onay bekliyor" ve yanıt süresi', async ({ 
 
 test('çok şubeli salonda önce şube seçilir', async ({ page }) => {
   await bookingApi(page);
-  await page.goto('/kuafor-elif-subeler');
+  await page.goto('/kuafor-defne-subeler');
   await expect(
     page.getByRole('heading', { name: 'Hangi şubeye gelmek istersiniz?' }),
   ).toBeVisible();

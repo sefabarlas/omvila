@@ -231,7 +231,7 @@ export interface paths {
         /**
          * Kaporanın gönderileceği hesap (Kapora ve IBAN)
          * @description Ayarlar → Kapora ve IBAN (AyarlarOdeme) formu ve Randevu kuralları (Ayarlar) kapora bölümündeki
-         *     "Kapora IBAN'ı tanımlı · Elif Kaya · TR12 •••• 6789 01" özeti. Markada tek hesap vardır (tekil kaynak).
+         *     "Kapora IBAN'ı tanımlı · Defne Kaya · TR12 •••• 6789 01" özeti. Markada tek hesap vardır (tekil kaynak).
          *     Hesap hiç tanımlanmadıysa da 200 döner: configured = false, alıcı, banka ve IBAN alanları yoktur; transferCodePrefix ve
          *     transferWindowMinutes varsayılanlarla (OMV, 120) gelir ki form varsayılanlarla açılsın. Bu durumda ETag W/"0" olur ve ilk PUT bu değerle gönderilir.
          *     IBAN'ın tamamı bu uçtan hiç dönmez (ibanMasked + ibanLast4). Tam IBAN yalnız müşteriye, randevunun havale bilgisinde
@@ -1039,7 +1039,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Panel için boş saatler ("Elif için boş saatler")
+         * Panel için boş saatler ("Defne için boş saatler")
          * @description Public motorun aynısıdır; MinNotice ve MaxAdvance sınırları panelde uygulanmaz, online kapalı personel ve hizmetler dahildir.
          */
         post: operations["manageSearchSlots"];
@@ -1468,7 +1468,7 @@ export interface paths {
         /**
          * SMS özeti (kontör, bu ay gönderilen, gönderen adı)
          * @description AyarlarBildirim üst kartları: "SMS kontörü 1.240 · bu tempoyla ~18 gün yeter", "Bu ay gönderilen 862 SMS · 1.904 bildirim",
-         *     "Gönderen adı KUAFORELIF · operatör onaylı" ve alttaki "Bakiye 200'ün altına düşünce size haber veririz" uyarısı.
+         *     "Gönderen adı KUAFORDEFNE · operatör onaylı" ve alttaki "Bakiye 200'ün altına düşünce size haber veririz" uyarısı.
          *     Kontör markaya aittir (şube kırılımı yok). "Bu ay" markanın ana şubesinin saat dilimindeki takvim ayıdır.
          *     İzin: settings.manage.
          */
@@ -2777,7 +2777,7 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Değerlendirme bağlantısı ("Kuaför Elif'te nasıldı?")
+         * Değerlendirme bağlantısı ("Kuaför Defne'de nasıldı?")
          * @description review.invite bağlantısı (omvila.com/d/{accessCode}); müşteri uygulamasındaki Degerlendir ekranının web karşılığı. Giriş istemez.
          *     Değerlendirilmişse alreadyReviewed = true ve review dolu döner. Kod geçersiz veya süresi dolmuşsa 404 access_code_invalid.
          */
@@ -3027,7 +3027,7 @@ export interface paths {
          *     scope = Past: geri kalanlar (Completed, Cancelled, NoShow ve bitişi geçmiş olanlar), başlangıca göre azalan (Gecmis; ay başlıkları istemcide şubenin saat diliminden).
          *     notReviewed = true yalnız scope = Past ile kullanılır ve canReview = true olanları döndürür ("Değerlendirilmedi" sekmesi); Upcoming ile 400 validation_failed.
          *     "Aynısını tekrar al" (MainYaklasanYok, KK2): Upcoming boşsa uygulama scope = Past, limit = 1 ister; satırdaki branch, items (serviceId, staffId) ve canRebook
-         *     rezervasyon akışını doldurur (publicSearchDays / publicSearchSlots). "Son randevunuz 12 Kasım'da Kuaför Elif'teydi" aynı satırdan üretilir.
+         *     rezervasyon akışını doldurur (publicSearchDays / publicSearchSlots). "Son randevunuz 12 Kasım'da Kuaför Defne'deydi" aynı satırdan üretilir.
          */
         get: operations["meListAppointments"];
         put?: never;
@@ -4166,7 +4166,7 @@ export interface components {
         };
         SignupRequest: {
             signupToken: string;
-            /** @example Kuaför Elif */
+            /** @example Kuaför Defne */
             businessName: string;
             industryCode: components["schemas"]["IndustryCode"];
             /**
@@ -4176,7 +4176,7 @@ export interface components {
              *     soyad ayrılmaz. 2-120 karakter; Latin harfleri (Türkçe harfler dahil), kesme işareti, tire ve boşluk; harfle
              *     başlar, rakam kabul edilmez. Sunucu baştaki ve sondaki boşluğu kırpar, aradaki çoklu boşluğu teke indirir;
              *     sınırlar bu hâle uygulanır.
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             ownerFullName?: string;
             /**
@@ -4207,16 +4207,16 @@ export interface components {
             user: {
                 /** Format: uuid */
                 id: string;
-                /** @example Elif Kaya */
+                /** @example Defne Kaya */
                 fullName: string;
                 phoneMasked: string;
             };
             brand: {
                 /** Format: uuid */
                 id: string;
-                /** @example Kuaför Elif */
+                /** @example Kuaför Defne */
                 name: string;
-                /** @example kuafor-elif */
+                /** @example kuafor-defne */
                 slug: string;
                 logoUrl?: string | null;
                 /** @enum {string} */
@@ -4286,9 +4286,9 @@ export interface components {
         Brand: {
             /** Format: uuid */
             id: string;
-            /** @example Kuaför Elif */
+            /** @example Kuaför Defne */
             name: string;
-            /** @example kuafor-elif */
+            /** @example kuafor-defne */
             slug: string;
             industryCode: components["schemas"]["IndustryCode"];
             /** @enum {string} */
@@ -4358,11 +4358,11 @@ export interface components {
             version?: components["schemas"]["Version"];
         };
         BookingPageSettings: {
-            /** @example kuafor-elif */
+            /** @example kuafor-defne */
             slug: string;
             /**
              * Format: uri
-             * @example https://omvila.com/kuafor-elif
+             * @example https://omvila.com/kuafor-defne
              */
             url: string;
             /** @enum {string} */
@@ -4545,7 +4545,7 @@ export interface components {
             isActive: boolean;
             /**
              * @description Alıcı adı (müşterinin bankasında görünecek ad)
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             accountHolderName?: string;
             /**
@@ -4586,7 +4586,7 @@ export interface components {
         BankAccountWrite: {
             /**
              * @description Alıcı adı; hesap sahibiyle aynı olmalı
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             accountHolderName: string;
             /**
@@ -4696,7 +4696,7 @@ export interface components {
         StaffSummary: {
             /** Format: uuid */
             id: string;
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             fullName: string;
             displayName?: string | null;
             /** @example Kurucu · kuaför */
@@ -4847,7 +4847,7 @@ export interface components {
             tags: string[];
             notes?: string | null;
         };
-        /** @description Müşteri kartındaki randevu satırı ("21 Eki 14:00 · Fön · Elif · Tamamlandı · 450 ₺") */
+        /** @description Müşteri kartındaki randevu satırı ("21 Eki 14:00 · Fön · Defne · Tamamlandı · 450 ₺") */
         CustomerAppointmentRow: {
             /** Format: uuid */
             appointmentId: string;
@@ -4866,7 +4866,7 @@ export interface components {
             serviceNames: string[];
             /**
              * @example [
-             *       "Elif Kaya"
+             *       "Defne Kaya"
              *     ]
              */
             staffNames: string[];
@@ -4975,7 +4975,7 @@ export interface components {
             serviceName: string;
             /** Format: uuid */
             staffId?: string | null;
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             staffName?: string | null;
             /** Format: date-time */
             startUtc: string;
@@ -5481,7 +5481,7 @@ export interface components {
         SmsSender: {
             /**
              * @description Son başvurulan ad; hiç başvuru yoksa null
-             * @example KUAFORELIF
+             * @example KUAFORDEFNE
              */
             name: string | null;
             status: components["schemas"]["SmsSenderStatus"];
@@ -5507,7 +5507,7 @@ export interface components {
         SmsSenderRequest: {
             /**
              * @description 3–11 karakter, büyük Latin harfi ve rakam, en az bir harf (operatör başlık kuralı)
-             * @example KUAFORELIF
+             * @example KUAFORDEFNE
              */
             name: string;
         };
@@ -5697,9 +5697,9 @@ export interface components {
         PublicBrand: {
             /** Format: uuid */
             id: string;
-            /** @example Kuaför Elif */
+            /** @example Kuaför Defne */
             name: string;
-            /** @example kuafor-elif */
+            /** @example kuafor-defne */
             slug: string;
             shortDescription?: string | null;
             logoUrl?: string | null;
@@ -5773,7 +5773,7 @@ export interface components {
             staff: {
                 /** Format: uuid */
                 id: string;
-                /** @example Elif Kaya */
+                /** @example Defne Kaya */
                 displayName: string;
                 /** @example Kurucu · en çok randevu alan */
                 title?: string | null;
@@ -5857,7 +5857,7 @@ export interface components {
         };
         /** @description Havale ekranı; tüm alanlar kopyalanabilir */
         DepositInstructions: {
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             accountHolderName: string;
             /** @example Ziraat Bankası */
             bankName?: string | null;
@@ -5995,7 +5995,7 @@ export interface components {
             paidUtc: string;
             /**
              * @description Tahsilatı kaydeden kullanıcı
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             collectedByName?: string | null;
             /**
@@ -6021,7 +6021,7 @@ export interface components {
             isBalanceAfterDeposit?: boolean;
             /**
              * @description Randevuda hizmeti veren (birden çok personelde ilk kalemin personeli), paket satışında satan personel
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             staffName?: string | null;
             /** Format: uuid */
@@ -6082,7 +6082,7 @@ export interface components {
             difference: "None" | "Shortage" | "Surplus";
             /** @example Bozuk para verildi */
             differenceNote?: string | null;
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             closedByName?: string | null;
             /** Format: date-time */
             closedUtc: string;
@@ -6293,7 +6293,7 @@ export interface components {
             expiresOn: string;
             /** Format: uuid */
             soldByStaffId?: string | null;
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             soldByStaffName?: string | null;
             status: components["schemas"]["CustomerPackageStatus"];
             items: components["schemas"]["CustomerPackageItemView"][];
@@ -6368,7 +6368,7 @@ export interface components {
                 text: string;
                 /** Format: date-time */
                 repliedUtc: string;
-                /** @example Elif Kaya */
+                /** @example Defne Kaya */
                 repliedByName?: string | null;
             };
         };
@@ -6408,7 +6408,7 @@ export interface components {
             topStaff?: null | {
                 /** Format: uuid */
                 staffId: string;
-                /** @example Elif Kaya */
+                /** @example Defne Kaya */
                 fullName: string;
                 /** @example 4.9 */
                 averageRating: number;
@@ -6430,12 +6430,12 @@ export interface components {
             items: components["schemas"]["ReviewView"][];
             nextCursor: string | null;
         };
-        /** @description Değerlendirme bağlantısı (omvila.com/d/{accessCode}) açılışı ("Kuaför Elif'te nasıldı?") */
+        /** @description Değerlendirme bağlantısı (omvila.com/d/{accessCode}) açılışı ("Kuaför Defne'de nasıldı?") */
         PublicReviewInvite: {
             brand: {
-                /** @example Kuaför Elif */
+                /** @example Kuaför Defne */
                 name: string;
-                /** @example kuafor-elif */
+                /** @example kuafor-defne */
                 slug: string;
                 logoUrl?: string | null;
             };
@@ -6452,7 +6452,7 @@ export interface components {
             serviceNames: string[];
             /** @description "Sizi bu randevuda ağırlayan kişi"; personelsiz randevuda null */
             staff?: null | {
-                /** @example Elif Kaya */
+                /** @example Defne Kaya */
                 name: string;
                 photoUrl?: string | null;
             };
@@ -6517,7 +6517,7 @@ export interface components {
             endUtc: string;
             /** Format: uuid */
             staffId?: string | null;
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             staffName?: string | null;
             /** Format: date-time */
             offeredUtc: string;
@@ -6543,7 +6543,7 @@ export interface components {
             preferredStaffId?: string | null;
             /**
              * @description null ise "Fark etmez"
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             preferredStaffName?: string | null;
             acceptOtherStaff: boolean;
@@ -7230,7 +7230,7 @@ export interface components {
              * @description Oturumdaki kullanıcının personel kaydı
              */
             staffId: string;
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             staffName: string;
             timeZone: components["schemas"]["TimeZoneId"];
             /**
@@ -7367,9 +7367,9 @@ export interface components {
         MeBrandRef: {
             /** Format: uuid */
             id: string;
-            /** @example Kuaför Elif */
+            /** @example Kuaför Defne */
             name: string;
-            /** @example kuafor-elif */
+            /** @example kuafor-defne */
             slug: string;
             logoUrl?: string | null;
         };
@@ -7390,7 +7390,7 @@ export interface components {
             serviceName: string;
             /** Format: uuid */
             staffId?: string | null;
-            /** @example Elif Kaya */
+            /** @example Defne Kaya */
             staffName?: string | null;
             /** Format: date-time */
             startUtc: string;
@@ -7552,9 +7552,9 @@ export interface components {
         MeBrand: {
             /** Format: uuid */
             id: string;
-            /** @example Kuaför Elif */
+            /** @example Kuaför Defne */
             name: string;
-            /** @example kuafor-elif */
+            /** @example kuafor-defne */
             slug: string;
             logoUrl: string | null;
             /**
@@ -7593,7 +7593,7 @@ export interface components {
              */
             source: "Qr" | "Link";
         };
-        /** @description Paketlerim kartı ("Fön paketi · Kuaför Elif · Kadıköy · 2 / 5 seans kaldı · Son kullanım 31 Aralık") */
+        /** @description Paketlerim kartı ("Fön paketi · Kuaför Defne · Kadıköy · 2 / 5 seans kaldı · Son kullanım 31 Aralık") */
         MePackage: {
             /**
              * Format: uuid
@@ -7754,7 +7754,7 @@ export interface components {
             event: components["schemas"]["MeNotificationEvent"];
             /** @example Randevunuz onaylandı */
             title: string;
-            /** @example Kuaför Elif · Yarın 14:30. Görüşmek üzere. */
+            /** @example Kuaför Defne · Yarın 14:30. Görüşmek üzere. */
             body: string;
             /** Format: date-time */
             createdUtc: string;
@@ -7875,7 +7875,7 @@ export interface components {
             amountDue: components["schemas"]["Money"] | null;
             /**
              * @description Markanın sabit abonelik havale kodu ("Açıklama")
-             * @example ABN-KE-1125
+             * @example ABN-KD-1125
              */
             transferCode: string;
             /** @description Alıcı ve IBAN; yapılandırma yoksa null */
@@ -7973,7 +7973,7 @@ export interface components {
             purpose: components["schemas"]["PaymentNoticePurpose"];
             /**
              * @description Beklenen açıklama kodu (ABN-… veya KNT-…)
-             * @example ABN-KE-1125
+             * @example ABN-KD-1125
              */
             transferCode: string;
             /** @description Beklenen tutar; fiyat tanımlı değilse null */
@@ -8141,7 +8141,7 @@ export interface components {
                     staffId: string;
                     /**
                      * @description Personel adı
-                     * @example Elif Kaya
+                     * @example Defne Kaya
                      */
                     staffName: string;
                     /** @description Takvim rengi (satırdaki nokta) */
@@ -8245,7 +8245,7 @@ export interface components {
             staffId: string;
             /**
              * @description Personel adı
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             staffName: string;
             /**
@@ -8326,7 +8326,7 @@ export interface components {
             userId: string;
             /**
              * @description Ad
-             * @example Elif Kaya
+             * @example Defne Kaya
              */
             fullName: string;
             /**
@@ -8584,7 +8584,7 @@ export interface components {
             id: string;
             /**
              * @description Marka adı
-             * @example Kuaför Elif
+             * @example Kuaför Defne
              */
             name: string;
         };
@@ -8690,7 +8690,7 @@ export interface components {
             id: string;
             /**
              * @description Marka adı
-             * @example Kuaför Elif
+             * @example Kuaför Defne
              */
             name: string;
             industryCode: components["schemas"]["IndustryCode"];
@@ -8793,12 +8793,12 @@ export interface components {
             id: string;
             /**
              * @description Marka adı
-             * @example Kuaför Elif
+             * @example Kuaför Defne
              */
             name: string;
             /**
              * @description Bağlantı adı
-             * @example kuafor-elif
+             * @example kuafor-defne
              */
             slug: string;
             industryCode: components["schemas"]["IndustryCode"];
@@ -8823,7 +8823,7 @@ export interface components {
             owner: {
                 /**
                  * @description Sahibin adı
-                 * @example Elif Kaya
+                 * @example Defne Kaya
                  */
                 fullName: string;
                 /**
@@ -8870,7 +8870,7 @@ export interface components {
                 readOnlyOn: string | null;
                 /**
                  * @description Abonelik havale kodu
-                 * @example ABN-KE-1125
+                 * @example ABN-KD-1125
                  */
                 transferCode: string;
                 /**
@@ -8963,7 +8963,7 @@ export interface components {
             brandId: string;
             /**
              * @description Marka adı
-             * @example Kuaför Elif
+             * @example Kuaför Defne
              */
             brandName: string;
             /**
@@ -9053,7 +9053,7 @@ export interface components {
             amount: components["schemas"]["Money"];
             /**
              * @description Gönderen (dökümdeki gibi)
-             * @example ELİF KAYA
+             * @example DEFNE KAYA
              */
             senderName: string;
             /** @description "açıklama"; boşsa null ("açıklama: —") */
@@ -9097,7 +9097,7 @@ export interface components {
             expectedAmount: components["schemas"]["Money"] | null;
             /**
              * @description "Açıklama kodu"
-             * @example ABN-KE-1125
+             * @example ABN-KD-1125
              */
             transferCode: string;
             /** @description "Gönderen" */
@@ -10105,7 +10105,7 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "accountHolderName": "Elif Kaya",
+                 *       "accountHolderName": "Defne Kaya",
                  *       "bankName": "Ziraat Bankası",
                  *       "iban": "TR29 0006 4000 0011 2345 6789 01",
                  *       "transferCodePrefix": "OMV",
@@ -10127,7 +10127,7 @@ export interface operations {
                      * @example {
                      *       "configured": true,
                      *       "isActive": true,
-                     *       "accountHolderName": "Elif Kaya",
+                     *       "accountHolderName": "Defne Kaya",
                      *       "bankName": "Ziraat Bankası",
                      *       "ibanMasked": "TR29 •••• 6789 01",
                      *       "ibanLast4": "8901",
@@ -11145,7 +11145,7 @@ export interface operations {
                      *       "purchasedUtc": "2026-11-22T09:15:00Z",
                      *       "expiresOn": "2027-02-20",
                      *       "soldByStaffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42",
-                     *       "soldByStaffName": "Elif Kaya",
+                     *       "soldByStaffName": "Defne Kaya",
                      *       "status": "Active",
                      *       "items": [
                      *         {
@@ -11972,7 +11972,7 @@ export interface operations {
                      *         {
                      *           "occurredUtc": "2026-11-25T09:10:00Z",
                      *           "kind": "DepositReceived",
-                     *           "actorName": "Elif Kaya",
+                     *           "actorName": "Defne Kaya",
                      *           "detail": null
                      *         }
                      *       ],
@@ -12125,7 +12125,7 @@ export interface operations {
                      *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d32",
                      *           "serviceName": "Boya",
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42",
-                     *           "staffName": "Elif Kaya",
+                     *           "staffName": "Defne Kaya",
                      *           "startUtc": "2026-11-25T07:30:00Z",
                      *           "endUtc": "2026-11-25T08:30:00Z",
                      *           "price": {
@@ -12147,7 +12147,7 @@ export interface operations {
                      *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d33",
                      *           "serviceName": "Fön",
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42",
-                     *           "staffName": "Elif Kaya",
+                     *           "staffName": "Defne Kaya",
                      *           "startUtc": "2026-11-25T08:30:00Z",
                      *           "endUtc": "2026-11-25T09:00:00Z",
                      *           "price": {
@@ -12199,7 +12199,7 @@ export interface operations {
                      *           "isDeposit": true,
                      *           "status": "Recorded",
                      *           "paidUtc": "2026-11-11T09:40:00Z",
-                     *           "collectedByName": "Elif Kaya",
+                     *           "collectedByName": "Defne Kaya",
                      *           "reference": "OMV-4H8Q",
                      *           "purpose": "Appointment",
                      *           "appointmentId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a72"
@@ -12215,7 +12215,7 @@ export interface operations {
                      *           "isDeposit": false,
                      *           "status": "Recorded",
                      *           "paidUtc": "2026-11-25T09:05:00Z",
-                     *           "collectedByName": "Elif Kaya",
+                     *           "collectedByName": "Defne Kaya",
                      *           "reference": null,
                      *           "purpose": "Appointment",
                      *           "appointmentId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a72",
@@ -12232,19 +12232,19 @@ export interface operations {
                      *         {
                      *           "occurredUtc": "2026-11-11T09:40:00Z",
                      *           "kind": "DepositReceived",
-                     *           "actorName": "Elif Kaya",
+                     *           "actorName": "Defne Kaya",
                      *           "detail": null
                      *         },
                      *         {
                      *           "occurredUtc": "2026-11-25T07:28:00Z",
                      *           "kind": "CheckedIn",
-                     *           "actorName": "Elif Kaya",
+                     *           "actorName": "Defne Kaya",
                      *           "detail": null
                      *         },
                      *         {
                      *           "occurredUtc": "2026-11-25T09:05:00Z",
                      *           "kind": "Completed",
-                     *           "actorName": "Elif Kaya",
+                     *           "actorName": "Defne Kaya",
                      *           "detail": null
                      *         }
                      *       ],
@@ -12580,9 +12580,9 @@ export interface operations {
                      *         "notificationCount": 1904
                      *       },
                      *       "sender": {
-                     *         "name": "KUAFORELIF",
+                     *         "name": "KUAFORDEFNE",
                      *         "status": "Approved",
-                     *         "effectiveName": "KUAFORELIF",
+                     *         "effectiveName": "KUAFORDEFNE",
                      *         "submittedUtc": "2026-11-03T10:12:00Z",
                      *         "decidedUtc": "2026-11-05T14:30:00Z",
                      *         "rejectionReason": null
@@ -12620,7 +12620,7 @@ export interface operations {
                 content: {
                     /**
                      * @example {
-                     *       "name": "KUAFORELIF",
+                     *       "name": "KUAFORDEFNE",
                      *       "status": "Pending",
                      *       "effectiveName": "OMVILA",
                      *       "submittedUtc": "2026-11-25T09:30:00Z",
@@ -12811,7 +12811,7 @@ export interface operations {
                      *           "isDeposit": false,
                      *           "status": "Recorded",
                      *           "paidUtc": "2026-11-25T09:05:00Z",
-                     *           "collectedByName": "Elif Kaya",
+                     *           "collectedByName": "Defne Kaya",
                      *           "purpose": "Appointment",
                      *           "customer": {
                      *             "brandCustomerId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12",
@@ -12824,7 +12824,7 @@ export interface operations {
                      *             "Fön"
                      *           ],
                      *           "isBalanceAfterDeposit": true,
-                     *           "staffName": "Elif Kaya",
+                     *           "staffName": "Defne Kaya",
                      *           "recordedAfterDayClose": false
                      *         },
                      *         {
@@ -12982,7 +12982,7 @@ export interface operations {
                      *         "differenceMinor": -5000,
                      *         "difference": "Shortage",
                      *         "differenceNote": "Bozuk para verildi",
-                     *         "closedByName": "Elif Kaya",
+                     *         "closedByName": "Defne Kaya",
                      *         "closedUtc": "2026-11-25T17:10:00Z"
                      *       }
                      *     }
@@ -13187,7 +13187,7 @@ export interface operations {
                      *         "thisMonthInviteResponsePercent": 38,
                      *         "topStaff": {
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42",
-                     *           "fullName": "Elif Kaya",
+                     *           "fullName": "Defne Kaya",
                      *           "averageRating": 4.9,
                      *           "count": 96
                      *         }
@@ -13274,7 +13274,7 @@ export interface operations {
                      *             "Fön"
                      *           ],
                      *           "preferredStaffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42",
-                     *           "preferredStaffName": "Elif Kaya",
+                     *           "preferredStaffName": "Defne Kaya",
                      *           "acceptOtherStaff": false,
                      *           "dates": [
                      *             "2026-11-27",
@@ -13292,7 +13292,7 @@ export interface operations {
                      *             "startUtc": "2026-11-27T08:00:00Z",
                      *             "endUtc": "2026-11-27T08:45:00Z",
                      *             "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42",
-                     *             "staffName": "Elif Kaya",
+                     *             "staffName": "Defne Kaya",
                      *             "offeredUtc": "2026-11-25T09:00:00Z",
                      *             "holdExpiresUtc": "2026-11-25T09:15:00Z"
                      *           },
@@ -13610,7 +13610,7 @@ export interface operations {
                      *         "isNewCustomer": false,
                      *         "serviceSummary": "Saç kesimi",
                      *         "staffNames": [
-                     *           "Elif Kaya"
+                     *           "Defne Kaya"
                      *         ]
                      *       },
                      *       "pendingApprovalCount": 2,
@@ -13646,7 +13646,7 @@ export interface operations {
                      *           "isNewCustomer": false,
                      *           "serviceSummary": "Boya ve fön",
                      *           "staffNames": [
-                     *             "Elif Kaya"
+                     *             "Defne Kaya"
                      *           ]
                      *         },
                      *         {
@@ -13694,7 +13694,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
-                     *       "staffName": "Elif Kaya",
+                     *       "staffName": "Defne Kaya",
                      *       "timeZone": "Europe/Istanbul",
                      *       "month": "2026-11",
                      *       "from": "2026-11-01",
@@ -13804,7 +13804,7 @@ export interface operations {
                      *         "limit": null
                      *       },
                      *       "amountDue": null,
-                     *       "transferCode": "ABN-KE-1125",
+                     *       "transferCode": "ABN-KD-1125",
                      *       "omvilaBankAccount": null,
                      *       "pendingNotice": null
                      *     }
@@ -13923,10 +13923,10 @@ export interface operations {
                      * @example {
                      *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01",
                      *       "purpose": "Subscription",
-                     *       "transferCode": "ABN-KE-1125",
+                     *       "transferCode": "ABN-KD-1125",
                      *       "expectedAmount": null,
                      *       "credits": null,
-                     *       "senderName": "Elif Kaya",
+                     *       "senderName": "Defne Kaya",
                      *       "hasReceipt": true,
                      *       "status": "Pending",
                      *       "notifiedUtc": "2026-11-18T11:20:00Z"
@@ -14020,7 +14020,7 @@ export interface operations {
                      *       "creditPackageId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9c02",
                      *       "credits": 5000,
                      *       "amount": null,
-                     *       "transferCode": "KNT-KE-1125",
+                     *       "transferCode": "KNT-KD-1125",
                      *       "omvilaBankAccount": null
                      *     }
                      */
@@ -14076,7 +14076,7 @@ export interface operations {
                      *         "staff": [
                      *           {
                      *             "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
-                     *             "staffName": "Elif Kaya",
+                     *             "staffName": "Defne Kaya",
                      *             "calendarColor": "#0F6E5C",
                      *             "percent": 86
                      *           },
@@ -14238,7 +14238,7 @@ export interface operations {
                      *       "items": [
                      *         {
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
-                     *           "staffName": "Elif Kaya",
+                     *           "staffName": "Defne Kaya",
                      *           "appointmentCount": 38,
                      *           "serviceRevenueMinor": 2430000,
                      *           "serviceCommissionPercent": 24,
@@ -14289,7 +14289,7 @@ export interface operations {
                      *       "items": [
                      *         {
                      *           "userId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01",
-                     *           "fullName": "Elif Kaya",
+                     *           "fullName": "Defne Kaya",
                      *           "phoneMasked": "0532 *** ** 05",
                      *           "role": "Owner",
                      *           "branchIds": [],
@@ -14446,7 +14446,7 @@ export interface operations {
                      *       "standardNotice": {
                      *         "version": "2026-11-01",
                      *         "updatedOn": "2026-11-01",
-                     *         "text": "Kuaför Elif olarak kişisel verilerinizi randevu hizmeti sunmak amacıyla işliyoruz."
+                     *         "text": "Kuaför Defne olarak kişisel verilerinizi randevu hizmeti sunmak amacıyla işliyoruz."
                      *       },
                      *       "customNoticeText": null,
                      *       "customNoticeUpdatedUtc": null,
@@ -15017,8 +15017,8 @@ export interface operations {
                      *       "status": "PendingApproval",
                      *       "displayStatus": "DepositPending",
                      *       "brand": {
-                     *         "name": "Kuaför Elif",
-                     *         "slug": "kuafor-elif",
+                     *         "name": "Kuaför Defne",
+                     *         "slug": "kuafor-defne",
                      *         "logoUrl": null
                      *       },
                      *       "branch": {
@@ -15063,7 +15063,7 @@ export interface operations {
                      *         "customerReportedUtc": "2026-11-25T08:52:00Z",
                      *         "receivedUtc": null,
                      *         "instructions": {
-                     *           "accountHolderName": "Elif Kaya",
+                     *           "accountHolderName": "Defne Kaya",
                      *           "bankName": "Ziraat Bankası",
                      *           "iban": "TR29 0006 4000 0011 2345 6789 01",
                      *           "amount": {
@@ -15402,8 +15402,8 @@ export interface operations {
                     /**
                      * @example {
                      *       "brand": {
-                     *         "name": "Kuaför Elif",
-                     *         "slug": "kuafor-elif",
+                     *         "name": "Kuaför Defne",
+                     *         "slug": "kuafor-defne",
                      *         "logoUrl": null
                      *       },
                      *       "branchName": "Kadıköy",
@@ -15413,7 +15413,7 @@ export interface operations {
                      *         "Boya ve fön"
                      *       ],
                      *       "staff": {
-                     *         "name": "Elif Kaya",
+                     *         "name": "Defne Kaya",
                      *         "photoUrl": null
                      *       },
                      *       "customerDisplayName": "Merve Y.",
@@ -15718,8 +15718,8 @@ export interface operations {
                      *         {
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "marketingGranted": true,
@@ -15863,8 +15863,8 @@ export interface operations {
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c30",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "branch": {
@@ -15882,7 +15882,7 @@ export interface operations {
                      *               "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d31",
                      *               "serviceName": "Boya ve fön",
                      *               "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
-                     *               "staffName": "Elif Kaya",
+                     *               "staffName": "Defne Kaya",
                      *               "startUtc": "2026-11-12T11:00:00Z",
                      *               "endUtc": "2026-11-12T13:15:00Z",
                      *               "price": {
@@ -15986,8 +15986,8 @@ export interface operations {
                      *       "reference": "A-20512",
                      *       "brand": {
                      *         "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *         "name": "Kuaför Elif",
-                     *         "slug": "kuafor-elif",
+                     *         "name": "Kuaför Defne",
+                     *         "slug": "kuafor-defne",
                      *         "logoUrl": null
                      *       },
                      *       "branch": {
@@ -16010,7 +16010,7 @@ export interface operations {
                      *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d32",
                      *           "serviceName": "Saç kesimi",
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
-                     *           "staffName": "Elif Kaya",
+                     *           "staffName": "Defne Kaya",
                      *           "startUtc": "2026-11-26T11:30:00Z",
                      *           "endUtc": "2026-11-26T12:15:00Z",
                      *           "price": {
@@ -16023,7 +16023,7 @@ export interface operations {
                      *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d33",
                      *           "serviceName": "Fön",
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
-                     *           "staffName": "Elif Kaya",
+                     *           "staffName": "Defne Kaya",
                      *           "startUtc": "2026-11-26T12:15:00Z",
                      *           "endUtc": "2026-11-26T12:45:00Z",
                      *           "price": {
@@ -16280,8 +16280,8 @@ export interface operations {
                      *       "items": [
                      *         {
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *           "name": "Kuaför Elif",
-                     *           "slug": "kuafor-elif",
+                     *           "name": "Kuaför Defne",
+                     *           "slug": "kuafor-defne",
                      *           "logoUrl": null,
                      *           "coverColor": "kum",
                      *           "bookingEnabled": true,
@@ -16413,8 +16413,8 @@ export interface operations {
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c70",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "branchName": "Kadıköy",
@@ -16441,8 +16441,8 @@ export interface operations {
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c71",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "branchName": null,
@@ -16525,8 +16525,8 @@ export interface operations {
                      *           "status": "Recorded",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "amount": {
@@ -16549,8 +16549,8 @@ export interface operations {
                      *           "status": "Recorded",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "amount": {
@@ -16572,8 +16572,8 @@ export interface operations {
                      *           "status": "Recorded",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "amount": {
@@ -16671,40 +16671,40 @@ export interface operations {
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c91",
                      *           "event": "appointment.confirmed",
                      *           "title": "Randevunuz onaylandı",
-                     *           "body": "Kuaför Elif · Yarın 14:30. Görüşmek üzere.",
+                     *           "body": "Kuaför Defne · Yarın 14:30. Görüşmek üzere.",
                      *           "createdUtc": "2026-11-25T07:30:00Z",
                      *           "readUtc": null,
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "target": {
                      *             "type": "Appointment",
                      *             "appointmentId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c32",
                      *             "accessCode": null,
-                     *             "brandSlug": "kuafor-elif"
+                     *             "brandSlug": "kuafor-defne"
                      *           }
                      *         },
                      *         {
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c92",
                      *           "event": "review.invite",
                      *           "title": "Nasıldı?",
-                     *           "body": "Kuaför Elif'teki randevunuzu değerlendirin.",
+                     *           "body": "Kuaför Defne'deki randevunuzu değerlendirin.",
                      *           "createdUtc": "2026-11-12T15:15:00Z",
                      *           "readUtc": "2026-11-12T16:00:00Z",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20",
-                     *             "name": "Kuaför Elif",
-                     *             "slug": "kuafor-elif",
+                     *             "name": "Kuaför Defne",
+                     *             "slug": "kuafor-defne",
                      *             "logoUrl": null
                      *           },
                      *           "target": {
                      *             "type": "Review",
                      *             "appointmentId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c30",
                      *             "accessCode": null,
-                     *             "brandSlug": "kuafor-elif"
+                     *             "brandSlug": "kuafor-defne"
                      *           }
                      *         }
                      *       ]
@@ -17007,7 +17007,7 @@ export interface operations {
                      *       "items": [
                      *         {
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001",
-                     *           "name": "Kuaför Elif",
+                     *           "name": "Kuaför Defne",
                      *           "industryCode": "hair_salon",
                      *           "city": "İstanbul",
                      *           "brandStatus": "Active",
@@ -17055,15 +17055,15 @@ export interface operations {
                     /**
                      * @example {
                      *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001",
-                     *       "name": "Kuaför Elif",
-                     *       "slug": "kuafor-elif",
+                     *       "name": "Kuaför Defne",
+                     *       "slug": "kuafor-defne",
                      *       "industryCode": "hair_salon",
                      *       "city": "İstanbul",
                      *       "brandStatus": "Active",
                      *       "createdUtc": "2026-11-11T09:00:00Z",
-                     *       "bookingUrl": "https://omvila.com/kuafor-elif",
+                     *       "bookingUrl": "https://omvila.com/kuafor-defne",
                      *       "owner": {
-                     *         "fullName": "Elif Kaya",
+                     *         "fullName": "Defne Kaya",
                      *         "phoneMasked": "0532 *** ** 05"
                      *       },
                      *       "branches": [
@@ -17080,7 +17080,7 @@ export interface operations {
                      *       "customerCount": 1284,
                      *       "googleCalendarConnectedStaffCount": 3,
                      *       "smsSender": {
-                     *         "name": "KUAFORELIF",
+                     *         "name": "KUAFORDEFNE",
                      *         "status": "None",
                      *         "effectiveName": "OMVILA"
                      *       },
@@ -17094,7 +17094,7 @@ export interface operations {
                      *         "trialDaysLeft": 9,
                      *         "pastDueSince": null,
                      *         "readOnlyOn": null,
-                     *         "transferCode": "ABN-KE-1125",
+                     *         "transferCode": "ABN-KD-1125",
                      *         "pendingNoticeId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01",
                      *         "pendingNoticeNotifiedUtc": "2026-11-18T11:20:00Z"
                      *       },
@@ -17397,15 +17397,15 @@ export interface operations {
                      *           "type": "PaymentNotice",
                      *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01",
                      *           "brandId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001",
-                     *           "brandName": "Kuaför Elif",
+                     *           "brandName": "Kuaför Defne",
                      *           "submittedUtc": "2026-11-18T11:20:00Z",
                      *           "paymentNotice": {
                      *             "purpose": "Subscription",
                      *             "periodStart": "2026-11-01",
                      *             "credits": null,
                      *             "expectedAmount": null,
-                     *             "transferCode": "ABN-KE-1125",
-                     *             "senderName": "Elif Kaya",
+                     *             "transferCode": "ABN-KD-1125",
+                     *             "senderName": "Defne Kaya",
                      *             "hasReceipt": true,
                      *             "version": "W/\"7001\"",
                      *             "candidate": {
@@ -17464,15 +17464,15 @@ export interface operations {
                      * @example {
                      *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01",
                      *       "brandId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001",
-                     *       "brandName": "Kuaför Elif",
+                     *       "brandName": "Kuaför Defne",
                      *       "purpose": "Subscription",
                      *       "planName": "Salon",
                      *       "periodStart": "2026-11-01",
                      *       "periodEnd": "2026-11-30",
                      *       "credits": null,
                      *       "expectedAmount": null,
-                     *       "transferCode": "ABN-KE-1125",
-                     *       "senderName": "Elif Kaya",
+                     *       "transferCode": "ABN-KD-1125",
+                     *       "senderName": "Defne Kaya",
                      *       "notifiedUtc": "2026-11-18T11:20:00Z",
                      *       "channel": "Panel",
                      *       "status": "Pending",
@@ -17496,8 +17496,8 @@ export interface operations {
                      *             "amountMinor": 100000,
                      *             "currency": "TRY"
                      *           },
-                     *           "senderName": "ELİF KAYA",
-                     *           "description": "ABN-KE-1125",
+                     *           "senderName": "DEFNE KAYA",
+                     *           "description": "ABN-KD-1125",
                      *           "codeFound": true,
                      *           "amountMatches": true,
                      *           "verdict": "CodeMatches"
@@ -17762,7 +17762,7 @@ export interface operations {
     adminListBankTransactions: {
         parameters: {
             query?: {
-                /** @description Gönderen adı, açıklama (ör. ABN-KE-1125) veya banka referansı */
+                /** @description Gönderen adı, açıklama (ör. ABN-KD-1125) veya banka referansı */
                 q?: string;
                 /** @description Değer tarihi alt sınırı (dahil) */
                 from?: string;
@@ -17834,8 +17834,8 @@ export interface operations {
                  *         "amountMinor": 100000,
                  *         "currency": "TRY"
                  *       },
-                 *       "senderName": "ELİF KAYA",
-                 *       "description": "ABN-KE-1125",
+                 *       "senderName": "DEFNE KAYA",
+                 *       "description": "ABN-KD-1125",
                  *       "bankReference": "20261118-001204"
                  *     }
                  */
@@ -17950,7 +17950,7 @@ export interface operations {
                      *         },
                      *         {
                      *           "brandId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001",
-                     *           "brandName": "Kuaför Elif",
+                     *           "brandName": "Kuaför Defne",
                      *           "planName": "Salon",
                      *           "status": "Trialing",
                      *           "pastDueDays": null,
@@ -18019,7 +18019,7 @@ export interface operations {
                      *           "entityId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001",
                      *           "brand": {
                      *             "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001",
-                     *             "name": "Kuaför Elif"
+                     *             "name": "Kuaför Defne"
                      *           },
                      *           "changes": {
                      *             "section": "Summary"

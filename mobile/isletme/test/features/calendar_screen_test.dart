@@ -82,7 +82,7 @@ void main() {
 
     expect(find.text('Kasım 2026 · Kadıköy'), findsOneWidget);
     expect(find.text('Takvim'), findsWidgets);
-    for (final name in ['Elif', 'Can', 'Zeynep']) {
+    for (final name in ['Defne', 'Can', 'Zeynep']) {
       expect(find.text(name), findsOneWidget);
     }
 
@@ -137,12 +137,12 @@ void main() {
     expect(
       request.uri.queryParametersAll['staffIds'],
       [
-        ([elifId, zeynepId]..sort()).join(','),
+        ([defneId, zeynepId]..sort()).join(','),
       ],
     );
     expect(find.text('Can'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('Gizem Arslan')), findsNothing);
-    expect(find.text('Elif'), findsOneWidget);
+    expect(find.text('Defne'), findsOneWidget);
 
     // Filtre sayfası filtreli yanıtta da bütün personeli listeler.
     await tester.tap(find.byTooltip('Personeli filtrele'));
@@ -208,6 +208,6 @@ void main() {
     expect(find.text('Takvimim'), findsWidgets);
     expect(find.byTooltip('Personeli filtrele'), findsNothing);
     expect(find.text('Can'), findsNothing);
-    expect(find.text('Elif'), findsOneWidget);
+    expect(find.text('Defne'), findsOneWidget);
   });
 }

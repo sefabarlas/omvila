@@ -22,7 +22,7 @@ export interface QueuesFakeOptions {
 
 export const queuesNowUtc = '2026-11-25T09:00:00Z';
 const branchId = '0193a8f0-0000-7000-8000-0000000000b1';
-const elif = '0193a8f0-0000-7000-8000-0000000000c1';
+const defne = '0193a8f0-0000-7000-8000-0000000000c1';
 const mert = '0193a8f0-0000-7000-8000-0000000000c2';
 const haircut = '0193a8f0-0000-7000-8000-0000000000f1';
 const keratin = '0193a8f0-0000-7000-8000-0000000000f2';
@@ -76,7 +76,7 @@ const entry = (
 });
 
 function waitlistFixture(): WaitlistEntry[] {
-  const elifStaff = { id: elif, name: 'Elif Kaya' };
+  const defneStaff = { id: defne, name: 'Defne Kaya' };
   return [
     {
       ...entry(
@@ -85,7 +85,7 @@ function waitlistFixture(): WaitlistEntry[] {
         '+905301175212',
         'Fön',
         haircut,
-        elifStaff,
+        defneStaff,
         '2026-11-22T10:00:00Z',
         ['2026-11-26', '2026-11-27'],
         ['Morning'],
@@ -96,8 +96,8 @@ function waitlistFixture(): WaitlistEntry[] {
         status: 'Pending',
         startUtc: '2026-11-26T08:00:00Z',
         endUtc: '2026-11-26T08:45:00Z',
-        staffId: elif,
-        staffName: 'Elif Kaya',
+        staffId: defne,
+        staffName: 'Defne Kaya',
         offeredUtc: '2026-11-25T08:56:00Z',
         holdExpiresUtc: '2026-11-25T09:11:00Z',
       },
@@ -108,7 +108,7 @@ function waitlistFixture(): WaitlistEntry[] {
       '+905321234401',
       'Keratin',
       keratin,
-      elifStaff,
+      defneStaff,
       '2026-11-19T12:30:00Z',
       [],
       ['Afternoon', 'Evening'],

@@ -33,23 +33,23 @@ describe('SalonHeader', () => {
   it('ad başlık, kategori, puan, açık durumu ve adres', () => {
     render(
       <SalonHeader
-        name="Kuaför Elif"
+        name="Kuaför Defne"
         category="Kuaför · Saç, bakım, makyaj"
         rating={{ average: 4.9, count: 312 }}
         openStatus={{ open: true, label: "Şu an açık · 20:00'ye kadar" }}
         address="Moda Cad. 42, Kadıköy · İstanbul"
       />,
     );
-    expect(screen.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeTruthy();
     expect(screen.getByText('Kuaför · Saç, bakım, makyaj')).toBeTruthy();
     expect(screen.getByText('Puan 5 üzerinden 4,9, 312 değerlendirme')).toBeTruthy();
     expect(screen.getByText("Şu an açık · 20:00'ye kadar")).toBeTruthy();
     expect(screen.getByText('Moda Cad. 42, Kadıköy · İstanbul')).toBeTruthy();
-    expect(screen.getByText('KE')).toBeTruthy();
+    expect(screen.getByText('KD')).toBeTruthy();
   });
 
   it('puan yoksa satır gizlenir; kapak rengi sınıfı', () => {
-    const { container } = render(<SalonHeader name="Kuaför Elif" coverColor="mercan" />);
+    const { container } = render(<SalonHeader name="Kuaför Defne" coverColor="mercan" />);
     expect(screen.queryByText(/değerlendirme/)).toBeNull();
     expect(container.querySelector('.mercan')).toBeTruthy();
   });
@@ -193,13 +193,13 @@ describe('CategoryChips', () => {
 });
 
 const staff = [
-  { id: 'elif', name: 'Elif Kaya', title: 'Kurucu · son randevunuz onunla' },
+  { id: 'defne', name: 'Defne Kaya', title: 'Kurucu · son randevunuz onunla' },
   { id: 'zeynep', name: 'Zeynep Aksoy', title: 'Saç ve renk uzmanı', priceNote: '+50 ₺' },
   { id: 'mert', name: 'Mert Demir', title: 'Kesim ve sakal' },
 ];
 
 function StaffHarness({ anyStaff = true }: { anyStaff?: boolean }) {
-  const [value, setValue] = useState<string | null>('elif');
+  const [value, setValue] = useState<string | null>('defne');
   return (
     <StaffPicker
       staff={staff}
@@ -233,8 +233,8 @@ describe('StaffPicker', () => {
 
   it('oklar seçer ve odağı taşır; sondan başa döner', async () => {
     render(<StaffHarness />);
-    const elif = screen.getByRole('radio', { name: /Elif Kaya/ });
-    elif.focus();
+    const defne = screen.getByRole('radio', { name: /Defne Kaya/ });
+    defne.focus();
     await userEvent.keyboard('{ArrowDown}');
     const zeynep = screen.getByRole('radio', { name: /Zeynep Aksoy/ });
     expect(zeynep.getAttribute('aria-checked')).toBe('true');
@@ -399,7 +399,7 @@ describe('TimeSlotGrid', () => {
         empty={
           <FullDayNotice
             title="Perşembe dolu"
-            description="Elif Kaya'nın 26 Kasım'da boş saati yok. En yakın uygun saat Cuma 10:30."
+            description="Defne Kaya'nın 26 Kasım'da boş saati yok. En yakın uygun saat Cuma 10:30."
             action={{ label: "Cuma 10:30'u seç", onClick: onAction }}
           />
         }
@@ -465,27 +465,27 @@ describe('AppointmentTicket', () => {
   it('durum satırı, şube saatinde büyük tarih/saat, ayrıntı ve eylemler', () => {
     render(
       <AppointmentTicket
-        salonName="Kuaför Elif"
+        salonName="Kuaför Defne"
         branchAddress="Moda Cad. 42, Kadıköy"
         status="onaylandi"
         startUtc="2026-11-24T11:30:00Z"
         timeZone={tz}
         serviceNames={['Saç kesimi', 'Fön']}
-        staffName="Elif Kaya"
+        staffName="Defne Kaya"
         durationMinutes={75}
         actions={<BookingButton variant="secondary">Takvime ekle</BookingButton>}
       />,
     );
     expect(screen.getByText('Randevunuz · Onaylandı')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1, name: 'Sal 24 Kas · 14:30' })).toBeTruthy();
-    expect(screen.getByText('Saç kesimi, Fön · Elif Kaya · 1 sa 15 dk')).toBeTruthy();
+    expect(screen.getByText('Saç kesimi, Fön · Defne Kaya · 1 sa 15 dk')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Takvime ekle' })).toBeTruthy();
   });
 
   it('gece yarısına yakın saat şubenin gününe düşer', () => {
     render(
       <AppointmentTicket
-        salonName="Kuaför Elif"
+        salonName="Kuaför Defne"
         status="onay"
         startUtc="2026-11-24T21:30:00Z"
         timeZone={tz}

@@ -67,7 +67,7 @@ describe('oturum', () => {
       within(nav).getByRole('link', { name: 'Genel bakış' }).getAttribute('aria-current'),
     ).toBe('page');
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Elif' }),
+      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Defne' }),
     ).toBeTruthy();
   });
 
@@ -102,7 +102,7 @@ describe('abonelik şeridi', () => {
 
   it('deneme 14 gün: şerit yok, kurulumda bağlamda yazar', async () => {
     renderApp('/');
-    expect(await screen.findByText('Kuaför Elif · deneme 14 gün')).toBeTruthy();
+    expect(await screen.findByText('Kuaför Defne · deneme 14 gün')).toBeTruthy();
     expect(screen.queryByRole('status')).toBeNull();
   });
 
@@ -113,7 +113,7 @@ describe('abonelik şeridi', () => {
 
   it('aktif abonelikte şerit yok', async () => {
     renderApp('/', { session: sessionFixture({ subscription: { status: 'Active' } }) });
-    await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Elif' });
+    await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Defne' });
     expect(screen.queryByRole('status')).toBeNull();
   });
 });

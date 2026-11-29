@@ -36,7 +36,7 @@ class AkisSayfasi extends StatelessWidget {
     super.key,
   });
 
-  /// "Kuaför Elif", "Son kontrol".
+  /// "Kuaför Defne", "Son kontrol".
   final String baslik;
 
   /// Adım çubuğu; null ise gösterilmez.

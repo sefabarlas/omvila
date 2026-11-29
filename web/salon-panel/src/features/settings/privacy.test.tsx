@@ -21,7 +21,7 @@ describe('KVKK ve veri: aydınlatma metni, veri saklama, dışa aktarma', () => 
     expect(screen.getByText(/^Son güncelleme 1 Kasım 2026 · /)).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Önizle' }));
     const preview = await screen.findByRole('dialog', { name: 'OMVILA standart aydınlatma metni' });
-    expect(within(preview).getByText(/^Kuaför Elif olarak kişisel verilerinizi/)).toBeTruthy();
+    expect(within(preview).getByText(/^Kuaför Defne olarak kişisel verilerinizi/)).toBeTruthy();
     await userEvent.keyboard('{Escape}');
     const retention = screen.getByRole<HTMLSelectElement>('combobox', {
       name: 'İşlem kayıtlarını saklama süresi',
@@ -63,7 +63,7 @@ describe('KVKK ve veri: aydınlatma metni, veri saklama, dışa aktarma', () => 
     renderApp('/ayarlar/kvkk', { calls });
     await userEvent.click(await screen.findByRole('button', { name: 'Dışa aktarma iste' }));
     const dialog = await screen.findByRole('dialog', { name: 'Tüm verileri dışa aktar' });
-    await userEvent.type(within(dialog).getByRole('textbox', { name: 'E-posta' }), 'elif@');
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'E-posta' }), 'defne@');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Dışa aktarma iste' }));
     expect(
       await within(dialog).findByText('Geçerli bir e-posta adresi girin: ornek@alanadi.com'),
@@ -74,7 +74,7 @@ describe('KVKK ve veri: aydınlatma metni, veri saklama, dışa aktarma', () => 
     expect(screen.getByText('Hazırlanıyor')).toBeTruthy();
     expect(screen.getByText(/el\*\*\*@ornek\.com adresine gönderilecek/)).toBeTruthy();
     const exportPath = '/api/v1/manage/brand/data-exports';
-    expect(calls[exportPath]).toEqual([{ email: 'elif@ornek.com' }]);
+    expect(calls[exportPath]).toEqual([{ email: 'defne@ornek.com' }]);
     expect(calls[`${exportPath} Idempotency-Key`]).toHaveLength(1);
     // KVKK formu dışa aktarma penceresinden gönderilmez.
     expect(calls[path]).toBeUndefined();

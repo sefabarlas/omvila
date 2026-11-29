@@ -15,7 +15,7 @@ export interface SalonRating {
 }
 
 export interface SalonHeaderProps {
-  /** Marka adı: "Kuaför Elif". */
+  /** Marka adı: "Kuaför Defne". */
   name: string;
   logoUrl?: string | null;
   coverColor?: CoverColor;

@@ -20,7 +20,7 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
     private string _token = null!;
     private string _merkez = null!;
     private string _brand = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _kesim = null!;
     private string _fon = null!;
     private string _customer = null!;
@@ -31,11 +31,11 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "6000" });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
         _brand = session.GetProperty("brand").GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         // Pazartesi–cumartesi 09:00–19:00, pazar kapalı.
         var week = new
@@ -44,9 +44,9 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
-        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24, sale_commission_percent = 5 WHERE id = '{_elif}' RETURNING 1");
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
+        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24, sale_commission_percent = 5 WHERE id = '{_defne}' RETURNING 1");
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = await ServiceAsync(category, "Saç kesimi", 45000);
         _fon = await ServiceAsync(category, "Fön", 19000);
@@ -90,7 +90,7 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
             isActive = true,
         })).Body.GetProperty("id").GetString()!;
         var sold = await PostAsync($"/api/v1/manage/customers/{_customer}/packages",
-            new { packageId = package, branchId = _merkez, soldByStaffId = _elif, paymentMethod = "Card" });
+            new { packageId = package, branchId = _merkez, soldByStaffId = _defne, paymentMethod = "Card" });
         sold.Status.ShouldBe(201, sold.Body.ToString());
         var packageItem = sold.Body.GetProperty("items")[0].GetProperty("customerPackageItemId").GetString()!;
 
@@ -156,9 +156,9 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
         Amount(report, "earnedRevenue").ShouldBe(45000, "gelmeyen randevu hak edilmez");
 
         var commissions = (await CommissionsAsync(Today, Today, _token)).Body;
-        var elif = commissions.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
-        elif.GetProperty("appointmentCount").GetInt32().ShouldBe(1, "gelmeyen randevu sayılmaz");
-        elif.GetProperty("serviceCommissionMinor").GetInt64().ShouldBe(10800);
+        var defne = commissions.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
+        defne.GetProperty("appointmentCount").GetInt32().ShouldBe(1, "gelmeyen randevu sayılmaz");
+        defne.GetProperty("serviceCommissionMinor").GetInt64().ShouldBe(10800);
     }
 
     [Fact]
@@ -189,19 +189,19 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
         await InsertCommissionAsync(zeynep, "Sale", "Approved", 40000, 2000, Instant.FromUtc(2026, 11, 24, 11, 0));
         await InsertCommissionAsync(zeynep, "Service", "Reversed", -4000, -1000, Instant.FromUtc(2026, 11, 25, 8, 0), reverses: accrued);
         await InsertCommissionAsync(zeynep, "Service", "Paid", 99900, 9990, Instant.FromUtc(2026, 11, 1, 10, 0));
-        await InsertCommissionAsync(_elif, "Service", "Accrued", 30000, 7200, Instant.FromUtc(2026, 11, 24, 10, 0), branchId: kadikoy);
+        await InsertCommissionAsync(_defne, "Service", "Accrued", 30000, 7200, Instant.FromUtc(2026, 11, 24, 10, 0), branchId: kadikoy);
 
         var owner = await CommissionsAsync("2026-11-24", Today, _token);
 
         owner.Status.ShouldBe(200, owner.Body.ToString());
         var rows = owner.Body.GetProperty("items").EnumerateArray().ToList();
-        rows.Select(r => r.GetProperty("staffId").GetString()).ShouldBe([_elif, zeynep], "toplam prime göre azalan");
-        var elif = rows[0];
-        elif.GetProperty("staffName").GetString().ShouldBe("Elif Kaya");
-        elif.GetProperty("appointmentCount").GetInt32().ShouldBe(1);
-        elif.GetProperty("serviceRevenueMinor").GetInt64().ShouldBe(45000);
-        elif.GetProperty("serviceCommissionMinor").GetInt64().ShouldBe(10800 + 7200);
-        elif.GetProperty("totalCommissionMinor").GetInt64().ShouldBe(18000);
+        rows.Select(r => r.GetProperty("staffId").GetString()).ShouldBe([_defne, zeynep], "toplam prime göre azalan");
+        var defne = rows[0];
+        defne.GetProperty("staffName").GetString().ShouldBe("Defne Kaya");
+        defne.GetProperty("appointmentCount").GetInt32().ShouldBe(1);
+        defne.GetProperty("serviceRevenueMinor").GetInt64().ShouldBe(45000);
+        defne.GetProperty("serviceCommissionMinor").GetInt64().ShouldBe(10800 + 7200);
+        defne.GetProperty("totalCommissionMinor").GetInt64().ShouldBe(18000);
         var z = rows[1];
         z.GetProperty("appointmentCount").GetInt32().ShouldBe(0);
         z.GetProperty("serviceRevenueMinor").GetInt64().ShouldBe(0);
@@ -279,7 +279,7 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
             brandCustomerId = _customer,
             channel = "Phone",
             startUtc = Iso(start),
-            items = new[] { new { serviceId = service, staffId = _elif } },
+            items = new[] { new { serviceId = service, staffId = _defne } },
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         return created.Body.GetProperty("appointment").GetProperty("id").GetString()!;
@@ -294,7 +294,7 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
             brandCustomerId = _customer,
             channel = "WalkIn",
             startUtc = Iso(_factory.Clock.GetCurrentInstant()),
-            items = services.Select(s => new { serviceId = s, staffId = _elif }).ToArray(),
+            items = services.Select(s => new { serviceId = s, staffId = _defne }).ToArray(),
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         var body = created.Body.GetProperty("appointment");
@@ -349,7 +349,7 @@ public sealed class ReportTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Never" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
 
     private static long Amount(JsonElement body, string name) => body.GetProperty(name).GetProperty("amountMinor").GetInt64();

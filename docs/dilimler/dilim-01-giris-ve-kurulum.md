@@ -33,22 +33,22 @@ Giris, GirisKod, Kayit, KayitKurulum, GenelBakisBos (yalnız ilk hafta bağlant�
 - Plan sınırları (`Plan.StaffLimit`, `IncludedBranchCount`) personel ve şube eklerken kontrol edilir. Değerler veriden okunur (geliştirmede sınırsız seed).
 
 ## Kabul kriterleri
-1. **Kayıt:** Kayıtlı olmayan `0532 418 77 05` ile "İşletmenizi oluşturun" → ad soyad "Elif Kaya", işletme adı "Kuaför Elif", tür "Kuaför" → kod → panel açılır; kenar menüde ve personel listesinde "Elif Kaya"; `GET /manage/session` rol `Owner`, abonelik `Trialing`, deneme bitişi 14 gün sonra; kurulum ekranında 1/5 tamamlandı.
+1. **Kayıt:** Kayıtlı olmayan `0532 418 77 05` ile "İşletmenizi oluşturun" → ad soyad "Defne Kaya", işletme adı "Kuaför Defne", tür "Kuaför" → kod → panel açılır; kenar menüde ve personel listesinde "Defne Kaya"; `GET /manage/session` rol `Owner`, abonelik `Trialing`, deneme bitişi 14 gün sonra; kurulum ekranında 1/5 tamamlandı.
 2. **Giriş:** Kayıtlı numarayla giriş → kod → panel. Yanlış kod → `otp_invalid` + kalan deneme; 5. yanlışta `otp_attempts_exceeded` ve 5 dk bekleme; 60 sn dolmadan tekrar kod → `otp_resend_too_soon`.
 3. **Numara sızdırmaz:** Kayıtlı olmayan numarayla "Panele giriş" de 202 döner; doğrulamada `SignupRequired` gelir ve kayıt ekranına yönlendirilir.
 4. **Hatırla:** "Bu bilgisayarda 30 gün hatırla" işaretliyken tarayıcı kapanıp açılınca oturum sürer; işaretsizken düşer.
 5. **Şube saatleri:** Salı 10:00–13:00 ve 13:45–19:00 kaydedilir, okunur; örtüşen aralık `validation_failed`; gece yarısını aşan aralık `validation_failed`.
 6. **Özel gün:** 1 Ocak kapalı ve Ramazan Bayramı (3 gün) eklenir; listede "Tek gün" ve "3 gün" görünür.
-7. **Hizmet:** "Saç kesimi · 45 dk · 450 ₺ · Elif, Mert, Can" eklenir. "Boya" 45 uygulama + 40 bekleme (personel boşta) + 35 fön aşamalarıyla eklenir; süre 120 dk olarak hesaplanır. IBAN yokken kapora "Her zaman iste" → `deposit_unavailable_no_iban`.
+7. **Hizmet:** "Saç kesimi · 45 dk · 450 ₺ · Defne, Mert, Can" eklenir. "Boya" 45 uygulama + 40 bekleme (personel boşta) + 35 fön aşamalarıyla eklenir; süre 120 dk olarak hesaplanır. IBAN yokken kapora "Her zaman iste" → `deposit_unavailable_no_iban`.
 8. **Hazır liste:** Kuaför sektörü şablonlarından 6 hizmet seçilir → kategoriler ve hizmetler oluşur.
 9. **Şube fiyatı:** Nişantaşı için "Saç kesimi 550 ₺" → `GET /manage/services?branchId=nisantasi` 550 ₺ ve `isBranchPrice: true` döner; Kadıköy 450 ₺.
 10. **Personel:** "Deniz Kara · Personel · Kadıköy" telefonla eklenir; davet SMS'i sahte sağlayıcı günlüğüne düşer; listede "Davet gönderildi". Deniz aynı numarayla giriş yapınca üyelik `Active` olur ve menüde yalnız Takvimim, Müşteriler, Kapıda sıra, Primim görünür.
-11. **Personel hizmetleri:** Elif için "Keratin 75 dk (özel)" ve "Balyaj +300 ₺" kaydedilir; okunur.
-12. **İzin:** Elif'e 2–4 Aralık yıllık izin eklenir; yanıt `affectedAppointments` boş liste (henüz randevu yok).
+11. **Personel hizmetleri:** Defne için "Keratin 75 dk (özel)" ve "Balyaj +300 ₺" kaydedilir; okunur.
+12. **İzin:** Defne'ye 2–4 Aralık yıllık izin eklenir; yanıt `affectedAppointments` boş liste (henüz randevu yok).
 13. **Yetki:** Staff rolüyle `PUT /manage/brand/settings` → 403; BranchManager (Kadıköy) ile Nişantaşı şubesini `GET` → 404.
-14. **Kiracı izolasyonu:** İkinci marka "Berber Kaan" oluşturulur; Kuaför Elif jetonuyla Berber Kaan'ın şube, hizmet ve personel kimlikleri her uçta 404 döner (otomatik izolasyon testi).
+14. **Kiracı izolasyonu:** İkinci marka "Berber Kaan" oluşturulur; Kuaför Defne jetonuyla Berber Kaan'ın şube, hizmet ve personel kimlikleri her uçta 404 döner (otomatik izolasyon testi).
 15. **Eşzamanlı düzenleme:** İki oturum aynı hizmeti açar; ilki kaydeder, ikincisi eski `If-Match` ile kaydedince 412 `concurrency_conflict` alır ve panel "Kayıt çakışması · Yenile" şeridini gösterir.
-16. **Rezervasyon bağlantısı:** Bağlantı adı `kuafor-elif` → `elif-kuafor` yapılır; eski adres `GET /public/brands/kuafor-elif` 301 ile yeniye yönlenir (Dilim 2 public ucu; bu dilimde yönlendirme tablosu yazılır).
+16. **Rezervasyon bağlantısı:** Bağlantı adı `kuafor-defne` → `defne-kuafor` yapılır; eski adres `GET /public/brands/kuafor-defne` 301 ile yeniye yönlenir (Dilim 2 public ucu; bu dilimde yönlendirme tablosu yazılır).
 17. **Tasarım:** Listelenen ekranlar açık ve koyu temada tasarımla yan yana karşılaştırılır; boş hâller (HizmetlerBos, PersonelBos, GenelBakisBos) tasarımdaki gibidir.
 
 ## Teknik temel (bu dilimde kurulur)

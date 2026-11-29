@@ -181,7 +181,7 @@ void main() {
             seedBooking(
               taslak(
                 services: ['kesim'],
-                staff: {'kesim': 'elif'},
+                staff: {'kesim': 'defne'},
                 date: '2026-11-26',
               ),
             ),
@@ -196,7 +196,7 @@ void main() {
     TestDeps deps({Object? joinError, String? name = 'Merve Yıldız'}) =>
         TestDeps(
           booking: FakeBookingRepository(
-            catalogValue: kuaforElifKatalog(),
+            catalogValue: kuaforDefneKatalog(),
             name: name,
           ),
           waitlist: FakeWaitlistRepository(entry: beklemeKaydi())
@@ -208,7 +208,10 @@ void main() {
     ) async {
       final d = await open(tester, deps());
       expect(find.text('Bekleme listesine katılın'), findsOneWidget);
-      expect(find.text('Saç kesimi · Elif Kaya · Kuaför Elif'), findsOneWidget);
+      expect(
+        find.text('Saç kesimi · Defne Kaya · Kuaför Defne'),
+        findsOneWidget,
+      );
       // Tutma süresi sözleşmede yok: sayı yazılmaz.
       expect(find.textContaining('dakika'), findsNothing);
       await tester.tap(find.text('Cum 27'));
@@ -219,10 +222,10 @@ void main() {
       await tester.tap(find.text('Listeye katıl'));
       await tester.pumpAndSettle();
       final (branch, body, _) = d.waitlist.joins.single;
-      expect(branch, 'br-kuafor-elif');
+      expect(branch, 'br-kuafor-defne');
       expect(body.fullName, 'Merve Yıldız');
       expect(body.preferences.serviceIds, ['kesim']);
-      expect(body.preferences.preferredStaffId, 'elif');
+      expect(body.preferences.preferredStaffId, 'defne');
       expect(body.preferences.acceptOtherStaff, isTrue);
       expect(
         body.preferences.dates.map(localDateOf),
@@ -254,7 +257,7 @@ void main() {
       await tester.tap(find.text('Listeye katıl'));
       await tester.pumpAndSettle();
       expect(
-        find.text('Kuaför Elif şu an online randevu almıyor.'),
+        find.text('Kuaför Defne şu an online randevu almıyor.'),
         findsOneWidget,
       );
       expect(find.byType(OnlineRandevuKapaliKutusu), findsOneWidget);

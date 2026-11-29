@@ -128,14 +128,14 @@ export function AddBankTransactionModal({ onClose }: { onClose: () => void }) {
         />
         <TextField
           label="Gönderen"
-          placeholder="ELİF KAYA"
+          placeholder="DEFNE KAYA"
           hint="Dökümdeki gibi yazın."
           error={form.formState.errors.senderName?.message}
           {...form.register('senderName')}
         />
         <TextField
           label="Açıklama"
-          placeholder="ABN-KE-1125"
+          placeholder="ABN-KD-1125"
           hint="İsteğe bağlı. Açıklama kodu varsa eşleştirmede aranır."
           error={form.formState.errors.description?.message}
           {...form.register('description')}

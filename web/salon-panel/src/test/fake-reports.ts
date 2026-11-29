@@ -24,7 +24,7 @@ const money = (amountMinor: number) => ({ amountMinor, currency: 'TRY' as const 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 const staffIds = {
-  elif: '0193a8f0-0000-7000-8000-0000000000c1',
+  defne: '0193a8f0-0000-7000-8000-0000000000c1',
   mert: '0193a8f0-0000-7000-8000-0000000000c2',
   can: '0193a8f0-0000-7000-8000-0000000000c3',
   zeynep: '0193a8f0-0000-7000-8000-0000000000c4',
@@ -111,7 +111,7 @@ function commissionFixture(
   const all = empty
     ? []
     : [
-        row(staffIds.elif, 'Elif Kaya', 38, 2430000, 24),
+        row(staffIds.defne, 'Defne Kaya', 38, 2430000, 24),
         row(staffIds.can, 'Can Yücel', 27, 1620000, 22),
         row(staffIds.mert, 'Mert Demir', 31, 1595000, 22),
         row(staffIds.zeynep, 'Zeynep Aksoy', 22, 1150000, 24),
@@ -156,8 +156,8 @@ function overviewFixture(
           previousWeekPercent: 68,
           staff: [
             {
-              staffId: staffIds.elif,
-              staffName: 'Elif Kaya',
+              staffId: staffIds.defne,
+              staffName: 'Defne Kaya',
               calendarColor: '#0F6E5C',
               percent: 86,
             },
@@ -204,8 +204,8 @@ function myCommissionFixture(month: string, empty: boolean): MyCommissionSummary
     customerPackageId: null,
   });
   return {
-    staffId: staffIds.elif,
-    staffName: 'Elif Kaya',
+    staffId: staffIds.defne,
+    staffName: 'Defne Kaya',
     timeZone: 'Europe/Istanbul',
     month,
     from: `${month}-01`,

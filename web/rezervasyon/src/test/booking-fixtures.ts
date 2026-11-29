@@ -17,7 +17,7 @@ export const ids = {
   fon: '0190b000-0000-7000-8000-000000000002',
   bakim: '0190b000-0000-7000-8000-000000000003',
   dipBoya: '0190b000-0000-7000-8000-000000000004',
-  elif: '0190c000-0000-7000-8000-000000000001',
+  defne: '0190c000-0000-7000-8000-000000000001',
   zeynep: '0190c000-0000-7000-8000-000000000002',
   catSac: '0190d000-0000-7000-8000-000000000001',
   catRenk: '0190d000-0000-7000-8000-000000000002',
@@ -44,7 +44,7 @@ export function catalogFixture(overrides: Partial<Catalog> = {}): Catalog {
         price: tl(450),
         priceDisplay: 'Fixed',
         hasDeposit: false,
-        staffIds: [ids.elif, ids.zeynep],
+        staffIds: [ids.defne, ids.zeynep],
       },
       {
         id: ids.fon,
@@ -54,7 +54,7 @@ export function catalogFixture(overrides: Partial<Catalog> = {}): Catalog {
         price: tl(250),
         priceDisplay: 'Fixed',
         hasDeposit: false,
-        staffIds: [ids.elif, ids.zeynep],
+        staffIds: [ids.defne, ids.zeynep],
       },
       {
         id: ids.bakim,
@@ -76,13 +76,13 @@ export function catalogFixture(overrides: Partial<Catalog> = {}): Catalog {
         price: tl(1100),
         priceDisplay: 'StartingFrom',
         hasDeposit: false,
-        staffIds: [ids.elif],
+        staffIds: [ids.defne],
       },
     ],
     staff: [
       {
-        id: ids.elif,
-        displayName: 'Elif Kaya',
+        id: ids.defne,
+        displayName: 'Defne Kaya',
         title: 'Kurucu',
         surcharges: [{ serviceId: ids.sac, amount: tl(50) }],
       },
@@ -173,7 +173,7 @@ export function appointmentFixture(overrides: Partial<PublicAppointment> = {}): 
     manageUrl: 'https://omvila.com/r/7Kx2Pq9a',
     status: 'Confirmed',
     displayStatus: 'Confirmed',
-    brand: { name: 'Kuaför Elif', slug: 'kuafor-elif', logoUrl: null },
+    brand: { name: 'Kuaför Defne', slug: 'kuafor-defne', logoUrl: null },
     branch: {
       id: branchId,
       name: 'Kadıköy',
@@ -187,7 +187,7 @@ export function appointmentFixture(overrides: Partial<PublicAppointment> = {}): 
     items: [
       {
         serviceName: 'Saç kesimi',
-        staffName: 'Elif Kaya',
+        staffName: 'Defne Kaya',
         startUtc: '2026-11-24T11:30:00Z',
         endUtc: '2026-11-24T12:15:00Z',
         price: tl(500),
@@ -195,7 +195,7 @@ export function appointmentFixture(overrides: Partial<PublicAppointment> = {}): 
       },
       {
         serviceName: 'Fön',
-        staffName: 'Elif Kaya',
+        staffName: 'Defne Kaya',
         startUtc: '2026-11-24T12:15:00Z',
         endUtc: '2026-11-24T12:45:00Z',
         price: tl(250),
@@ -259,7 +259,7 @@ export function depositFixture(
       ...(waiting
         ? {
             instructions: {
-              accountHolderName: 'Elif Kaya',
+              accountHolderName: 'Defne Kaya',
               bankName: 'Ziraat Bankası',
               iban: 'TR12 0006 4000 0011 2345 6789 01',
               amount: required,
