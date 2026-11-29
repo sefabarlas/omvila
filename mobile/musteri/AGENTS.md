@@ -6,7 +6,7 @@ Zorunlu okuma: [kodlama-flutter.md](../../docs/standartlar/kodlama-flutter.md), 
 Ekranlar: `design/ekranlar/musteri-uygulamasi/` (Acilis, Giris, GirisKod, BildirimIzni → Main, MainBos (ilk giriş), MainYaklasanYok, MainBildirimKapali, Paketler(+Bos), Profil → YRSalon(+Bos), YRHizmet, YRPersonel, YRSaat, YROnay, YRHavale, YRBasari → BeklemeKatil, BeklemeTeklif, BeklemeDoldu → RandevuDetay, RandevuErtele, ErteleKapali, Iptal → Gecmis(+Bos), Degerlendir → Odemelerim(+Bos), Izinler, HesapSil, HesapSilindi, ProfilDuzenle, Bildirimler(+Bos), Durumlar).
 
 ## Yapı ve yığın
-`mobile/isletme` ile aynı yığın. Uygulama kimliği `com.omvila.app`; ad "OMVILA"; ikon açık kum zemin. Derin bağlantılar: `randevu.omvila.com.tr/{slug}` (salonu ekle / randevu al), `/r/{code}`, `/b/{code}`, `/d/{code}` (K3; yapıştırma ve QR'da kısa `omvila.com` da tanınır).
+`mobile/isletme` ile aynı yığın. Uygulama kimliği `com.omvila.app`; ad "OMVILA"; ikon petrol zemin (`design/ekranlar/bildirim-dagitim/Ikonlar.png`; ikon ve açılış görselleri `pnpm --filter @omvila/design-tokens app-icons` ile üretilir, elle düzenlenmez). Derin bağlantılar: `randevu.omvila.com.tr/{slug}` (salonu ekle / randevu al), `/r/{code}`, `/b/{code}`, `/d/{code}` (K3; yapıştırma ve QR'da kısa `omvila.com` da tanınır).
 
 | Yol | Ne |
 |---|---|

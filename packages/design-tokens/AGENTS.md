@@ -9,7 +9,7 @@ src/tokens.panel.json   # panel ölçeği (salon ve platform paneli)
 src/tokens.mobil.json   # mobil ölçeği (uygulamalar ve rezervasyon sayfası)
 reference/omvila_theme.dart.txt   # tasarım ekibinin elle hazırladığı ilk Flutter teması (API referansı)
 assets/logos/*.svg      # logolar (omvila-logo-yatay.svg, -ters, amblem, amblem-kucuk, mono…)
-assets/app/*.svg        # uygulama ikonları ve favicon
+assets/app/*.svg        # uygulama ikonları (scripts/app-icons.ts üretir) ve favicon
 fonts/                  # Plus Jakarta Sans (Latin + Latin Ext; ikisi birlikte yüklenir)
 ```
 Üretilenler (`dist/`, commit edilir):
@@ -29,5 +29,6 @@ fonts/                  # Plus Jakarta Sans (Latin + Latin Ext; ikisi birlikte y
 ## Komutlar
 ```bash
 pnpm --filter @omvila/design-tokens build   # dist/ ve omvila_ui/lib/theme/omvila_theme.dart üretir
+pnpm --filter @omvila/design-tokens app-icons   # uygulama ikonları, Android/iOS ikon ve açılış görselleri (sharp)
 pnpm --filter @omvila/design-tokens test    # kontrast (her metin/zemin çifti iki temada ≥ 4.5:1), başvurular, dist/ güncelliği
 ```

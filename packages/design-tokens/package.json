@@ -17,10 +17,12 @@
     "build": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint --max-warnings=0 scripts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "app-icons": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/app-icons.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "sharp": "0.35.5",
     "vitest": "^5.1.1"
   }
 }
