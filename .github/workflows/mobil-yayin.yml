@@ -1,0 +1,93 @@
+name: mobil-yayin
+
+# İmzalı Android yayın derlemesi (K4, mağaza hazırlığı). Upload key ve parolası GitHub gizli değerlerinden gelir,
+# depoya girmez; derleme sonunda imzanın SHA-256 parmak izi beklenen değerle karşılaştırılır (parmak izi gizli değil).
+# Gizli değerlere erişimi olmayan çalıştırmalar (çatal PR'lar) derlemeyi atlar.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/mobil-yayin.yml
+      - mobile/*/android/**
+  pull_request:
+    paths:
+      - .github/workflows/mobil-yayin.yml
+      - mobile/*/android/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobil-yayin-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: musteri
+            key: MUSTERI
+            sha256: 2D:C4:D6:54:B7:33:8E:D9:A1:00:ED:20:BE:32:0A:24:23:B0:01:2F:AA:62:66:13:33:9F:1E:2E:A1:20:D5:AB
+          - app: isletme
+            key: ISLETME
+            sha256: 6A:08:E1:D7:6A:F1:8D:4C:80:D2:97:F5:15:07:E8:0A:67:2B:48:27:99:7A:FC:55:B0:59:9B:80:86:88:22:E6
+    name: android (${{ matrix.app }})
+    env:
+      KEYSTORE_B64: ${{ secrets[format('ANDROID_UPLOAD_KEYSTORE_{0}_B64', matrix.key)] }}
+      OMVILA_UPLOAD_STORE_PASSWORD: ${{ secrets[format('ANDROID_UPLOAD_KEYSTORE_PASSWORD_{0}', matrix.key)] }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Gizli değerler var mı
+        id: guard
+        run: |
+          echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$OMVILA_UPLOAD_STORE_PASSWORD" ]; then
+            echo "Upload key gizli değerleri yok (çatal PR?); atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: subosito/flutter-action@v2
+        if: steps.guard.outputs.go == 'true'
+        with:
+          flutter-version: ${{ steps.guard.outputs.version }}
+          channel: stable
+          cache: true
+      - uses: actions/setup-java@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Bağımlılıklar
+        if: steps.guard.outputs.go == 'true'
+        run: dart pub get
+      # Anahtar yalnız çalıştırıcının geçici klasörüne yazılır; iş bitince çalıştırıcı silinir.
+      - name: Upload key
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "OMVILA_UPLOAD_STORE_FILE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      # Şimdilik test ortamı API'si; canlı adres barındırma seçilince (T-07).
+      - name: App bundle
+        if: steps.guard.outputs.go == 'true'
+        working-directory: mobile/${{ matrix.app }}
+        run: >-
+          flutter build appbundle --release
+          --build-number=${{ github.run_number }}
+          --dart-define=API_URL=https://api.test.omvila.com.tr
+      - name: İmza parmak izi
+        if: steps.guard.outputs.go == 'true'
+        env:
+          EXPECTED: ${{ matrix.sha256 }}
+        run: |
+          aab=mobile/${{ matrix.app }}/build/app/outputs/bundle/release/app-release.aab
+          actual=$(keytool -printcert -jarfile "$aab" | sed -n 's/^[[:space:]]*SHA256: //p' | head -1)
+          echo "İmza: $actual"
+          [ "$actual" = "$EXPECTED" ] || { echo "Beklenen: $EXPECTED"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          name: ${{ matrix.app }}-aab
+          path: mobile/${{ matrix.app }}/build/app/outputs/bundle/release/app-release.aab
+          retention-days: 7

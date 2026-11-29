@@ -4,6 +4,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Yayın imzası (K4): upload key depo dışında (parola yöneticisi ve CI gizli değerleri). Ortam değişkenleri:
+// OMVILA_UPLOAD_STORE_FILE (.jks yolu), OMVILA_UPLOAD_STORE_PASSWORD (PKCS12; anahtar parolası aynı).
+// Yoksa yayın derlemesi hata ayıklama anahtarıyla imzalanır (yerelde `flutter run --release`); mağazaya yüklenemez.
+val uploadStoreFile: String? = System.getenv("OMVILA_UPLOAD_STORE_FILE")
+val uploadStorePassword: String? = System.getenv("OMVILA_UPLOAD_STORE_PASSWORD")
+val hasUploadKey = !uploadStoreFile.isNullOrBlank() && !uploadStorePassword.isNullOrBlank()
+
 android {
     namespace = "com.omvila.isletme"
     compileSdk = flutter.compileSdkVersion
@@ -29,11 +36,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasUploadKey) {
+            create("upload") {
+                storeFile = file(uploadStoreFile!!)
+                storeType = "pkcs12"
+                storePassword = uploadStorePassword
+                keyAlias = "upload"
+                keyPassword = uploadStorePassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (hasUploadKey) "upload" else "debug")
         }
     }
 }
