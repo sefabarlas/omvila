@@ -108,7 +108,11 @@ describe('ekip', () => {
 
   it('personel ekle: telefonla davet (kabul kriteri 10)', async () => {
     const calls: Record<string, unknown[]> = {};
-    renderApp('/personel', { calls, withServices: true });
+    renderApp('/personel', {
+      calls,
+      withServices: true,
+      session: sessionFixture({ smsCredits: { balance: 500, isLow: false } }),
+    });
     await screen.findByRole('list', { name: 'Personel' });
     await userEvent.click(screen.getByRole('button', { name: 'Personel ekle' }));
     const drawer = await screen.findByRole('dialog', { name: 'Personel ekle' });
@@ -136,6 +140,37 @@ describe('ekip', () => {
       isBookableOnline: true,
       sendInvite: true,
     });
+  });
+
+  // Kural: bildirimler.md § Kontör (bakiye yetersizse SMS Skipped); issue #182, acik-sorular.md T-136.
+  async function addWithInvite() {
+    await screen.findByRole('list', { name: 'Personel' });
+    await userEvent.click(screen.getByRole('button', { name: 'Personel ekle' }));
+    const drawer = await screen.findByRole('dialog', { name: 'Personel ekle' });
+    await userEvent.type(within(drawer).getByRole('textbox', { name: 'Ad soyad' }), 'Deniz Kara');
+    await userEvent.type(
+      within(drawer).getByRole('textbox', { name: 'Cep telefonu' }),
+      '0538 274 19 05',
+    );
+    await userEvent.click(within(drawer).getByRole('button', { name: 'Personeli ekle' }));
+    expect(await screen.findByText('Deniz Kara eklendi')).toBeTruthy();
+  }
+
+  it("kontör bitmişse davet SMS'inin gönderilmediğini söyler", async () => {
+    renderApp('/personel', {
+      withServices: true,
+      session: sessionFixture({ smsCredits: { balance: 0, isLow: true } }),
+    });
+    await addWithInvite();
+    expect(screen.getByText("SMS kontörünüz bittiği için davet SMS'i gönderilmedi.")).toBeTruthy();
+    expect(screen.queryByText("Davet SMS'i gönderildi.")).toBeNull();
+  });
+
+  it('kontörü göremeyen rolde "gönderildi" demez', async () => {
+    renderApp('/personel', { withServices: true });
+    await addWithInvite();
+    expect(screen.getByText("Davet SMS'i sıraya alındı.")).toBeTruthy();
+    expect(screen.queryByText("Davet SMS'i gönderildi.")).toBeNull();
   });
 
   it('geçersiz telefon gönderilmez', async () => {
