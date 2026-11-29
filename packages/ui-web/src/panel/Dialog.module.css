@@ -11,6 +11,7 @@
 }
 
 .drawerOverlay {
+  grid-template-rows: minmax(0, 1fr);
   place-items: stretch end;
   padding: 0;
 }
@@ -39,6 +40,7 @@
 .drawer {
   max-width: 560px;
   height: 100%;
+  min-height: 0;
   animation: slide 0.18s ease-out;
 }
 
@@ -75,6 +77,7 @@
   flex: 1;
   flex-direction: column;
   gap: var(--bosluk-4);
+  min-height: 0;
   padding: var(--bosluk-5);
   overflow-y: auto;
 }
