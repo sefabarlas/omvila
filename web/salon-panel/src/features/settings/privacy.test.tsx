@@ -72,7 +72,7 @@ describe('KVKK ve veri: aydınlatma metni, veri saklama, dışa aktarma', () => 
     await userEvent.click(within(dialog).getByRole('button', { name: 'Dışa aktarma iste' }));
     expect(await screen.findByText('Dışa aktarma isteğiniz alındı')).toBeTruthy();
     expect(screen.getByText('Hazırlanıyor')).toBeTruthy();
-    expect(screen.getByText(/el\*\*\*@ornek\.com adresine gönderilecek/)).toBeTruthy();
+    expect(screen.getByText(/de\*\*\*@ornek\.com adresine gönderilecek/)).toBeTruthy();
     const exportPath = '/api/v1/manage/brand/data-exports';
     expect(calls[exportPath]).toEqual([{ email: 'defne@ornek.com' }]);
     expect(calls[`${exportPath} Idempotency-Key`]).toHaveLength(1);
@@ -83,7 +83,7 @@ describe('KVKK ve veri: aydınlatma metni, veri saklama, dışa aktarma', () => 
   const exportFixture = {
     exportId: '0193a8f0-0000-7000-8000-000000009d01',
     requestedUtc: '2026-11-22T10:00:00Z',
-    emailMasked: 'el***@ornek.com',
+    emailMasked: 'de***@ornek.com',
   };
 
   it('hazırlanan istek sayfa açılışında okunur: rozet yenilemeden sonra da görünür', async () => {
@@ -91,7 +91,7 @@ describe('KVKK ve veri: aydınlatma metni, veri saklama, dışa aktarma', () => 
       access: { latestExport: { ...exportFixture, status: 'Processing' } },
     });
     expect(await screen.findByText('Hazırlanıyor')).toBeTruthy();
-    expect(screen.getByText(/el\*\*\*@ornek\.com adresine gönderilecek/)).toBeTruthy();
+    expect(screen.getByText(/de\*\*\*@ornek\.com adresine gönderilecek/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Dışa aktarma iste' })).toBeTruthy();
   });
 
@@ -104,7 +104,7 @@ describe('KVKK ve veri: aydınlatma metni, veri saklama, dışa aktarma', () => 
     expect(await screen.findByText('Gönderildi')).toBeTruthy();
     expect(
       screen.getByText(
-        'İndirme bağlantısı el***@ornek.com adresine gönderildi. Bağlantı 29 Kasım 2026 tarihine kadar geçerli.',
+        'İndirme bağlantısı de***@ornek.com adresine gönderildi. Bağlantı 29 Kasım 2026 tarihine kadar geçerli.',
       ),
     ).toBeTruthy();
   });
