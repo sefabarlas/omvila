@@ -7,6 +7,7 @@
   box-sizing: border-box;
   width: min(400px, calc(100vw - 2 * var(--bosluk-4)));
   max-height: min(560px, calc(100vh - var(--ustbar-yukseklik) - var(--bosluk-8)));
+  max-height: min(560px, calc(100dvh - var(--ustbar-yukseklik) - var(--bosluk-8)));
   overflow-y: auto;
   padding: var(--bosluk-2) var(--bosluk-4) var(--bosluk-2);
   border-radius: var(--kose-xl);
