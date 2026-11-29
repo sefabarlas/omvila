@@ -28,7 +28,8 @@ type Dialog = 'none' | 'add' | 'timeOff' | 'services';
 
 /**
  * Personel (salon-paneli/Personel, PersonelBos): kartlar, seçili kişinin saatleri, verdiği hizmetler ve prim;
- * personel ekleme ve izin. Yalnız sahip varken ekip davet ekranı.
+ * personel ekleme ve izin. Yalnız sahip varken ekip davet ekranı; sahibin saatleri, hizmetleri ve primi
+ * altında yine düzenlenir (tek kişilik salon, #184).
  */
 export function StaffPage() {
   const api = useApi();
@@ -105,7 +106,7 @@ export function StaffPage() {
           ))}
         </ul>
       )}
-      {selected && !onlyOwner ? (
+      {selected ? (
         <Suspense fallback={null}>
           <StaffDetailView
             key={`${selected.id}-${branchId}`}

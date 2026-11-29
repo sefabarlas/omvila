@@ -26,6 +26,20 @@ describe('ekip boşken', () => {
     expect(calls['/api/v1/manage/onboarding/events']).toEqual([{ event: 'SoloConfirmed' }]);
   });
 
+  it('tek kişilik salonda sahibin çalışma saatleri düzenlenir (#184)', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', { calls, onlyOwner: true });
+    expect(await screen.findByRole('heading', { name: 'Ekibinizi ekleyin' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { name: 'Defne Kaya · çalışma saatleri' }),
+    ).toBeTruthy();
+    await userEvent.click(screen.getByRole('switch', { name: 'Cumartesi açık' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Saatleri kaydet' }));
+    expect(await screen.findByText('Saatler kaydedildi')).toBeTruthy();
+    const path = `/api/v1/manage/staff/${defne}/branches/${branchId}/working-hours`;
+    expect(calls[path]).toHaveLength(1);
+  });
+
   it('personel izni olmayan kullanıcı 403 görür', async () => {
     renderApp('/personel', {
       session: sessionFixture({
