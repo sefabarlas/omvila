@@ -95,7 +95,7 @@ Dilim: D2 · İlgili belgeler: docs/alan/musaitlik.md · Açık soru: S-04
 7. Bağımlılık güvenlik taraması (yüksek ve kritik bulgu birleştirmeyi durdurur)
 
 ## Issue'dan otomatik PR (Claude)
-- `.github/workflows/claude.yml`: bir issue'ya `claude` etiketi konunca veya issue/PR yorumunda `@claude` yazılınca Claude Code çalışır, `agent/` önekli dalda değişikliği yapar ve PR açar.
+- `.github/workflows/claude.yml`: bir issue'ya `claude` etiketi konunca, issue açılırken metnine veya issue/PR yorumuna `@claude` yazılınca Claude Code çalışır, `agent/` önekli dalda değişikliği yapar ve PR açar.
 - Yalnız yazma yetkisi olanlar tetikler; her issue'da kendiliğinden çalışmaz. PR, diğerleri gibi CI'dan ve insan incelemesinden geçer; Claude birleştirmez.
 - Küçük, net işler için uygundur (hata düzeltmesi, metin, tek uç nokta). Dilim düzeyindeki işler yerelde yapılır.
 - Gerekenler: Claude GitHub uygulaması depoya kurulu ve `CLAUDE_CODE_OAUTH_TOKEN` depo gizli değeri (`claude setup-token` ile üretilir).

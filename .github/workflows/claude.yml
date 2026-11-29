@@ -1,13 +1,13 @@
 name: claude
 
 # Issue'dan otomatik PR (docs/standartlar/git-akisi.md § Issue'dan otomatik PR).
-# Tetikleyiciler: bir issue'ya `claude` etiketi konması veya issue/PR yorumunda `@claude` yazılması.
+# Tetikleyiciler: bir issue'ya `claude` etiketi konması, issue metninde (açılışta) veya issue/PR yorumunda `@claude` yazılması.
 # Yalnız depoda yazma yetkisi olanlar tetikleyebilir (eylem ayrıca kendisi de denetler); issue metni dışarıdan
-# gelen girdidir, bu yüzden her issue'da değil yalnız etiketle çalışır. Claude PR açar, birleştirmez.
+# gelen girdidir, bu yüzden her issue'da kendiliğinden değil, yalnız etiket veya `@claude` ile çalışır. Claude PR açar, birleştirmez.
 # Gerekenler: Claude GitHub uygulaması kurulu, `CLAUDE_CODE_OAUTH_TOKEN` gizli değeri (`claude setup-token`).
 on:
   issues:
-    types: [labeled]
+    types: [opened, labeled]
   issue_comment:
     types: [created]
   pull_request_review_comment:
@@ -20,7 +20,9 @@ concurrency:
 jobs:
   claude:
     if: >-
-      (github.event_name == 'issues' && github.event.label.name == 'claude') ||
+      (github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'claude') ||
+      (github.event_name == 'issues' && github.event.action == 'opened' && contains(github.event.issue.body, '@claude') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)) ||
       (github.event_name != 'issues' && contains(github.event.comment.body, '@claude') &&
        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
