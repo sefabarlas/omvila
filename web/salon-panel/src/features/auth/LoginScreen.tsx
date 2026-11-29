@@ -42,15 +42,11 @@ export function LoginScreen({ redirectTo }: { redirectTo: string | undefined }) 
     }
   });
 
-  const verify = async (code: string, remember: boolean) => {
-    if (!challenge) {
-      return;
-    }
-
-    const result = await authApi.verifyOtp(challenge.otpId, code, remember);
+  const verify = async (code: string, remember: boolean, active: OtpChallenge) => {
+    const result = await authApi.verifyOtp(active.otpId, code, remember);
     if (result.result === 'SignupRequired' && result.signupToken) {
       // Numara kayıtlı değil: doğrulanmış telefonla kayıt ekranına (kabul kriteri 3).
-      signupHandoff.set({ signupToken: result.signupToken, phoneMasked: challenge.phoneMasked });
+      signupHandoff.set({ signupToken: result.signupToken, phoneMasked: active.phoneMasked });
       await navigate({ to: '/kayit' });
       return;
     }
