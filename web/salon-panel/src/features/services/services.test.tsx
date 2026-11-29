@@ -24,7 +24,9 @@ describe('boş hizmet listesi', () => {
     expect(await screen.findByText('3 hizmet; fiyatları siz girersiniz.')).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Hazır listeden başla' }));
     const dialog = await screen.findByRole('dialog', { name: 'Kuaför hazır listesi' });
-    expect(within(dialog).getByText('Verdiğiniz hizmetleri seçin ve fiyatlarını girin.')).toBeTruthy();
+    expect(
+      within(dialog).getByText('Verdiğiniz hizmetleri seçin ve fiyatlarını girin.'),
+    ).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('checkbox', { name: 'Boya' }));
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Saç kesimi fiyatı' }), '450');
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Fön fiyatı' }), '85,50');
