@@ -11,7 +11,8 @@ import styles from './Services.module.css';
 
 /**
  * Hazır listeden başla (kabul kriteri 8): sektörün şablonlarından seçilenler eklenir, kategoriler yoksa oluşur.
- * Fiyat isteğe bağlı (boşsa 0 ₺ eklenir, sonra düzenlenir). Tasarımı yok (acik-sorular.md T-43). Açıkken bağlanır.
+ * Seçilen her hizmetin fiyatı zorunludur ve 0'dan büyüktür (acik-sorular.md S-24; sunucu da fiyatsız kalemi reddeder).
+ * Eksik fiyat ilk gönderme denemesinden sonra alanında işaretlenir. Tasarımı yok (T-43). Açıkken bağlanır.
  */
 export function TemplatesModal({
   industryLabel,
@@ -28,10 +29,25 @@ export function TemplatesModal({
   const [selected, setSelected] = useState<Set<string>>(() => new Set(templates.map((t) => t.id)));
   const [prices, setPrices] = useState<Record<string, string>>({});
   const [error, setError] = useState<string>();
+  const [submitted, setSubmitted] = useState(false);
   const categories = [...new Set(templates.map((t) => t.categoryName))];
-  const invalidPrice = (id: string) => {
+  /** Fiyat alanının hatası; boş fiyat yalnız gönderme denemesinden sonra işaretlenir. */
+  const priceError = (id: string): string | undefined => {
+    if (!selected.has(id)) {
+      return undefined;
+    }
+
     const text = prices[id]?.trim() ?? '';
-    return text !== '' && parseMoneyInput(text) === null;
+    if (text === '') {
+      return submitted ? 'Fiyat girin.' : undefined;
+    }
+
+    const amount = parseMoneyInput(text);
+    if (amount === null) {
+      return 'Fiyatı kontrol edin.';
+    }
+
+    return amount > 0 ? undefined : "Fiyat 0'dan büyük olmalı.";
   };
 
   const toggle = (id: string) => {
@@ -53,23 +69,20 @@ export function TemplatesModal({
       return;
     }
 
-    if (chosen.some((t) => invalidPrice(t.id))) {
-      setError('İşaretli fiyatları düzeltin: 450 veya 85,50 gibi.');
+    const amounts = chosen.map((t) => parseMoneyInput(prices[t.id]?.trim() ?? ''));
+    if (amounts.some((amount) => amount === null || amount <= 0)) {
+      setSubmitted(true);
+      setError('İşaretli hizmetlerin fiyatını girin: 450 veya 85,50 gibi.');
       return;
     }
 
     try {
       const result = await create.mutateAsync({
         key,
-        items: chosen.map((t) => {
-          const amount = parseMoneyInput(prices[t.id]?.trim() ?? '');
-          return {
-            templateId: t.id,
-            ...(amount !== null
-              ? { price: { amountMinor: amount, currency: 'TRY' as const } }
-              : {}),
-          };
-        }),
+        items: chosen.map((t, index) => ({
+          templateId: t.id,
+          price: { amountMinor: amounts[index] ?? 0, currency: 'TRY' as const },
+        })),
       });
       toast.show({ tone: 'basari', title: `${String(result.items.length)} hizmet eklendi` });
       onClose();
@@ -87,7 +100,7 @@ export function TemplatesModal({
       size="lg"
       onClose={onClose}
       title={`${industryLabel} hazır listesi`}
-      description="Verdiğiniz hizmetleri seçin; fiyatı şimdi veya sonra girebilirsiniz."
+      description="Verdiğiniz hizmetleri seçin ve fiyatlarını girin."
       footer={
         <>
           <Button onClick={onClose}>Vazgeç</Button>
@@ -127,7 +140,7 @@ export function TemplatesModal({
                     placeholder="Fiyat"
                     suffix="₺"
                     disabled={!selected.has(t.id)}
-                    error={invalidPrice(t.id) ? 'Fiyatı kontrol edin.' : undefined}
+                    error={priceError(t.id)}
                     value={prices[t.id] ?? ''}
                     onChange={(event) => {
                       setPrices({ ...prices, [t.id]: event.target.value });
