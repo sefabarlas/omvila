@@ -41,3 +41,4 @@ fvm flutter analyze --fatal-infos
 fvm flutter --show-test-device test integration_test -d flutter-tester --dart-define=API_URL=http://127.0.0.1:4010   # uçtan uca, Prism'e karşı (önce kökte `pnpm --filter @omvila/contracts mock`); emülatörsüz
 fvm flutter build apk --debug                   # CI'da da derlenir
 ```
+Yayın imzası: `android/app/build.gradle.kts` upload key'i `OMVILA_UPLOAD_STORE_FILE` ve `OMVILA_UPLOAD_STORE_PASSWORD` ortam değişkenlerinden okur; yoksa hata ayıklama anahtarı (mağazaya yüklenemez). Anahtar, parola, `google-services.json` depoya girmez; imzalı app bundle CI'da `mobil-yayin` iş akışında üretilir (T-134).
