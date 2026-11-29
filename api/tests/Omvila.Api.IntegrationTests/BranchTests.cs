@@ -134,6 +134,24 @@ public sealed class BranchTests(PostgresFixture db) : IAsyncLifetime
         errors.GetProperty("copyWorkingHoursFromBranchId")[0].GetString().ShouldBe("invalid_format");
     }
 
+    // Kural: T-135 (şubenin randevu saat aralığı 30 ve 60 dakika da olabilir; listede olmayan değer 400).
+    [Theory]
+    [InlineData(30, 200)]
+    [InlineData(60, 200)]
+    [InlineData(45, 400)]
+    public async Task PatchBranch_SlotInterval_AcceptsListedValuesOnly(int minutes, int expected)
+    {
+        var current = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}", _token);
+        var updated = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/branches/{_merkez}",
+            new { slotIntervalMinutes = minutes }, _token, current.ETag);
+
+        updated.Status.ShouldBe(expected);
+        if (expected == 200)
+        {
+            updated.Body.GetProperty("slotIntervalMinutes").GetInt32().ShouldBe(minutes);
+        }
+    }
+
     [Fact]
     public async Task PatchBranch_UpdatesAddress_AndLastActiveBranchCannotBeClosed()
     {

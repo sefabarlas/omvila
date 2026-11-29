@@ -32,6 +32,22 @@ public sealed class BrandSettingsTests
         errors["depositPolicy"].ShouldBe(["invalid_format"]);
     }
 
+    // Kural: T-135 (randevu saat aralığı 5, 10, 15, 30, 60 dakika).
+    [Theory]
+    [InlineData(5)]
+    [InlineData(10)]
+    [InlineData(15)]
+    [InlineData(30)]
+    [InlineData(60)]
+    public void SlotInterval_AcceptsListedValues(int minutes) =>
+        BrandSettingsRules.Validate(Defaults with { SlotIntervalMinutes = minutes }).ShouldBeEmpty();
+
+    [Theory]
+    [InlineData(45)]
+    [InlineData(90)]
+    public void SlotInterval_RejectsOtherValues(int minutes) =>
+        BrandSettingsRules.Validate(Defaults with { SlotIntervalMinutes = minutes })["slotIntervalMinutes"].ShouldBe(["out_of_range"]);
+
     [Theory]
     [InlineData(new[] { 1440, 120, 60, 30 }, "too_long")]
     [InlineData(new[] { 20 }, "out_of_range")]
