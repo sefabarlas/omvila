@@ -115,41 +115,27 @@ export function useCreateOverride(branchId: string) {
 }
 
 export interface OverrideUpdateInput {
-  /** Düzenlenen satırın günleri (gruptaki kimlik ve tarih). */
-  previous: { ids: readonly string[]; dates: readonly string[] };
+  /** Düzenlenen satırın günlerinin kimlikleri (çok günlü satırda gün başına bir kayıt). */
+  previousIds: readonly string[];
   body: WorkingHoursOverrideCreate;
 }
 
 /**
- * Özel günü düzenle: sunucuda güncelleme ucu yok; aynı tarihe eklenen özel gün eskisinin yerini aldığından (T-29)
- * önce yeni kural eklenir, sonra yeni aralığın dışında kalan eski günler kaldırılır. Ekleme başarısız olursa
- * eski satır olduğu gibi kalır.
+ * Özel günü düzenle (manageUpdateBranchOverride): sunucu satırın bütün günlerini tek transaction'da yeni aralıkla
+ * değiştirir (T-136); ilk kimlik yolda, diğerleri `replaceIds`'te gider.
  */
 export function useUpdateOverride(branchId: string) {
   const api = useApi();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ previous, body }: OverrideUpdateInput) => {
-      const saved = await unwrap(
-        api.POST('/api/v1/manage/branches/{branchId}/overrides', {
-          params: { path: { branchId } },
-          body,
+    mutationFn: ({ previousIds, body }: OverrideUpdateInput) => {
+      const [overrideId = '', ...replaceIds] = previousIds;
+      return unwrap(
+        api.PUT('/api/v1/manage/branches/{branchId}/overrides/{overrideId}', {
+          params: { path: { branchId, overrideId } },
+          body: { ...body, ...(replaceIds.length > 0 ? { replaceIds } : {}) },
         }),
       );
-      const last = body.toDate ?? body.fromDate;
-      const stale = previous.ids.filter((_, index) => {
-        const date = previous.dates[index] ?? '';
-        return date < body.fromDate || date > last;
-      });
-      for (const overrideId of stale) {
-        await unwrap(
-          api.DELETE('/api/v1/manage/branches/{branchId}/overrides/{overrideId}', {
-            params: { path: { branchId, overrideId } },
-          }),
-        );
-      }
-
-      return saved;
     },
     onSettled: () =>
       queryClient.invalidateQueries({ queryKey: [...queryKeys.branch(branchId), 'overrides'] }),

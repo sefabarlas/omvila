@@ -129,8 +129,6 @@ export function formatIntervals(intervals: readonly IntervalDraft[]): string {
 
 export interface OverrideGroup {
   ids: string[];
-  /** `ids` ile aynı sırada her satırın tarihi. */
-  dates: string[];
   fromDate: string;
   toDate: string;
   dayCount: number;
@@ -154,13 +152,11 @@ export function groupOverrides(items: readonly WorkingHoursOverride[]): Override
     const last = groups.at(-1);
     if (last && daysBetween(last.toDate, item.date) === 1 && sameRule(last.override, item)) {
       last.ids.push(item.id);
-      last.dates.push(item.date);
       last.toDate = item.date;
       last.dayCount += 1;
     } else {
       groups.push({
         ids: [item.id],
-        dates: [item.date],
         fromDate: item.date,
         toDate: item.date,
         dayCount: 1,

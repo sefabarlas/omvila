@@ -138,7 +138,7 @@ export function AddSpecialDayModal({
     };
     try {
       if (editing) {
-        await update.mutateAsync({ previous: editing, body });
+        await update.mutateAsync({ previousIds: editing.ids, body });
         toast.show({ tone: 'basari', title: 'Özel gün güncellendi' });
       } else {
         await create.mutateAsync(body);

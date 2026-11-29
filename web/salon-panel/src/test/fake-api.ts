@@ -753,6 +753,14 @@ export function fakeFetch({
       });
     }
 
+    if (path.startsWith(`${branchBase}/overrides/`) && request.method === 'PUT') {
+      const updated = await body();
+      return json(200, {
+        ...closedDay(path.slice(`${branchBase}/overrides/`.length), String(updated.fromDate), ''),
+        ...updated,
+      });
+    }
+
     if (path.startsWith(`${branchBase}/overrides/`) && request.method === 'DELETE') {
       return Promise.resolve(new Response(null, { status: 204 }));
     }

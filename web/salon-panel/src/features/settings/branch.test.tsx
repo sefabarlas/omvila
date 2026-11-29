@@ -157,7 +157,7 @@ describe('Özel günler', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('çok günlü kapanış düzenlenir: yeni kural eklenir, aralık dışında kalan eski gün kaldırılır', async () => {
+  it('çok günlü kapanış tek güncelleme isteğiyle düzenlenir, satırın bütün günleri değişir', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/sube', { calls });
     const card = await screen.findByRole('region', { name: 'Özel günler ve tatiller' });
@@ -179,18 +179,22 @@ describe('Özel günler', () => {
     await userEvent.type(note, 'Bayram tatili');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Özel günü kaydet' }));
     expect(await screen.findByText('Özel gün güncellendi')).toBeTruthy();
-    expect(calls[`${base}/overrides`]?.[0]).toEqual({
-      fromDate: '2027-03-21',
-      toDate: '2027-03-22',
-      kind: 'Closure',
-      isClosed: true,
-      intervals: [],
-      note: 'Bayram tatili',
-    });
-    // 21 ve 22 Mart yeni kayıtla değişti (T-29); yalnız 20 Mart kaldırılır.
-    expect(Object.keys(calls).filter((path) => path.startsWith(`${base}/overrides/`))).toEqual([
-      `${base}/overrides/0193a8f0-0000-7000-8000-0000000000d3`,
+    // İlk günün kimliği yolda, diğer günler replaceIds'te; ayrı ekleme veya kaldırma isteği yok (T-136).
+    expect(calls[`${base}/overrides/0193a8f0-0000-7000-8000-0000000000d3`]).toEqual([
+      {
+        fromDate: '2027-03-21',
+        toDate: '2027-03-22',
+        kind: 'Closure',
+        isClosed: true,
+        intervals: [],
+        note: 'Bayram tatili',
+        replaceIds: [
+          '0193a8f0-0000-7000-8000-0000000000d4',
+          '0193a8f0-0000-7000-8000-0000000000d5',
+        ],
+      },
     ]);
+    expect(calls[`${base}/overrides`]).toBeUndefined();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
@@ -207,14 +211,18 @@ describe('Özel günler', () => {
     await userEvent.type(within(dialog).getByLabelText('Kapanış'), '15:00');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Özel günü kaydet' }));
     expect(await screen.findByText('Özel gün güncellendi')).toBeTruthy();
-    expect(calls[`${base}/overrides`]?.[0]).toEqual({
-      fromDate: '2026-12-31',
-      kind: 'ShortDay',
-      isClosed: false,
-      intervals: [{ start: '10:00', end: '15:00' }],
-      note: 'Erken kapanış',
-    });
-    expect(Object.keys(calls).filter((path) => path.startsWith(`${base}/overrides/`))).toEqual([]);
+    const edited = Object.keys(calls).filter((path) => path.startsWith(`${base}/overrides/`));
+    expect(edited).toHaveLength(1);
+    expect(calls[edited[0] ?? '']).toEqual([
+      {
+        fromDate: '2026-12-31',
+        kind: 'ShortDay',
+        isClosed: false,
+        intervals: [{ start: '10:00', end: '15:00' }],
+        note: 'Erken kapanış',
+      },
+    ]);
+    expect(calls[`${base}/overrides`]).toBeUndefined();
   });
 
   it('özel saatte kapanış açılıştan sonra olmalı', async () => {
