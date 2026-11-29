@@ -68,7 +68,7 @@ describe('hizmet listesi', () => {
 
     expect(first.textContent).toContain('45 dk');
     expect(first.textContent).toContain('450\u00a0₺');
-    expect(within(first).getByLabelText('Elif Kaya, Mert Demir, Can Yücel')).toBeTruthy();
+    expect(within(first).getByLabelText('Defne Kaya, Mert Demir, Can Yücel')).toBeTruthy();
     expect(second.textContent).toContain("1.800\u00a0₺'den");
     // IBAN yokken kapora istenemez.
     expect(second.textContent).toContain('Yok');

@@ -23,7 +23,7 @@ public sealed class StaffTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
         _ownerStaffId = session.GetProperty("membership").GetProperty("staffId").GetString()!;
@@ -43,9 +43,9 @@ public sealed class StaffTests(PostgresFixture db) : IAsyncLifetime
         created.Body.GetProperty("role").GetString().ShouldBe("Staff");
         created.Body.GetProperty("phoneMasked").GetString().ShouldBe("0538 *** ** 05");
         (await _api.ScalarAsync<string>($"SELECT payload->>'salon' FROM notifications.notification_outbox WHERE event_code = 'staff.invite' AND recipient_phone = '{Deniz}'"))
-            .ShouldBe("Kuaför Elif");
+            .ShouldBe("Kuaför Defne");
         var list = (await _api.GetAsync("/api/v1/manage/staff", _token)).Body.GetProperty("items").EnumerateArray().ToList();
-        list.Select(s => s.GetProperty("fullName").GetString()).ShouldBe(["Elif Kaya", "Deniz Kara"]);
+        list.Select(s => s.GetProperty("fullName").GetString()).ShouldBe(["Defne Kaya", "Deniz Kara"]);
         list[0].GetProperty("role").GetString().ShouldBe("Owner");
 
         var login = await _api.SignInAsync(Deniz);
@@ -102,7 +102,7 @@ public sealed class StaffTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task AddStaff_PhoneAlreadyMember_Returns409_AndValidation()
     {
-        var taken = await CreateAsync(new { fullName = "Elif Kaya", phone = "0532 418 77 05", role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } });
+        var taken = await CreateAsync(new { fullName = "Defne Kaya", phone = "0532 418 77 05", role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } });
         taken.Status.ShouldBe(409);
         taken.Body.GetProperty("code").GetString().ShouldBe("phone_already_exists");
 

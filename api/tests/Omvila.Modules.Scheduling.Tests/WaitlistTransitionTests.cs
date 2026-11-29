@@ -11,7 +11,7 @@ public sealed class WaitlistTransitionTests
 {
     private static readonly Instant Now = Instant.FromUtc(2026, 11, 25, 9, 0);
     private static readonly Duration Hold = Duration.FromMinutes(PlatformDefaults.WaitlistOfferHoldMinutes);
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1");
     private static readonly Guid Mert = Guid.Parse("0193a8f0-0000-7000-8000-0000000000e2");
     private static readonly Guid Fon = Guid.Parse("0193a8f0-0000-7000-8000-0000000000d1");
     private static readonly Interval At1600 = new(Instant.FromUtc(2026, 11, 25, 13, 0), Instant.FromUtc(2026, 11, 25, 13, 45));
@@ -35,8 +35,8 @@ public sealed class WaitlistTransitionTests
     {
         var any = Preferences(dates: [], windows: []);
 
-        any.Accepts(Elif, Today.At(new LocalTime(9, 0))).ShouldBeTrue();
-        any.Accepts(Elif, Today.PlusDays(30).At(new LocalTime(19, 30))).ShouldBeTrue();
+        any.Accepts(Defne, Today.At(new LocalTime(9, 0))).ShouldBeTrue();
+        any.Accepts(Defne, Today.PlusDays(30).At(new LocalTime(19, 30))).ShouldBeTrue();
     }
 
     [Fact]
@@ -44,17 +44,17 @@ public sealed class WaitlistTransitionTests
     {
         var p = Preferences(dates: [Today], windows: [WaitlistTimeWindow.Afternoon]);
 
-        p.Accepts(Elif, Today.At(new LocalTime(16, 0))).ShouldBeTrue();
-        p.Accepts(Elif, Today.At(new LocalTime(10, 0))).ShouldBeFalse("Sabah seçilmedi");
-        p.Accepts(Elif, Today.PlusDays(1).At(new LocalTime(16, 0))).ShouldBeFalse("gün listede yok");
+        p.Accepts(Defne, Today.At(new LocalTime(16, 0))).ShouldBeTrue();
+        p.Accepts(Defne, Today.At(new LocalTime(10, 0))).ShouldBeFalse("Sabah seçilmedi");
+        p.Accepts(Defne, Today.PlusDays(1).At(new LocalTime(16, 0))).ShouldBeFalse("gün listede yok");
     }
 
     [Fact]
     public void Accepts_PreferredStaff_OtherStaffOnlyWhenAccepted()
     {
-        Preferences(preferred: Elif).Accepts(Mert, Today.At(new LocalTime(16, 0))).ShouldBeFalse();
-        Preferences(preferred: Elif).Accepts(Elif, Today.At(new LocalTime(16, 0))).ShouldBeTrue();
-        Preferences(preferred: Elif, acceptOther: true).Accepts(Mert, Today.At(new LocalTime(16, 0))).ShouldBeTrue();
+        Preferences(preferred: Defne).Accepts(Mert, Today.At(new LocalTime(16, 0))).ShouldBeFalse();
+        Preferences(preferred: Defne).Accepts(Defne, Today.At(new LocalTime(16, 0))).ShouldBeTrue();
+        Preferences(preferred: Defne, acceptOther: true).Accepts(Mert, Today.At(new LocalTime(16, 0))).ShouldBeTrue();
         Preferences(preferred: null).Accepts(Mert, Today.At(new LocalTime(16, 0))).ShouldBeTrue("fark etmez");
     }
 
@@ -75,7 +75,7 @@ public sealed class WaitlistTransitionTests
     {
         var entry = Entry();
 
-        var offer = entry.Offer(_ids.New(), Elif, At1600, Hold, Code(1), Now, userId: null).Value;
+        var offer = entry.Offer(_ids.New(), Defne, At1600, Hold, Code(1), Now, userId: null).Value;
 
         offer.Status.ShouldBe(WaitlistOfferStatus.Pending);
         offer.HoldExpiresUtc.ShouldBe(Now + Duration.FromMinutes(15));
@@ -83,20 +83,20 @@ public sealed class WaitlistTransitionTests
         offer.OfferedEndUtc.ShouldBe(At1600.End);
         offer.CustomerId.ShouldBe(entry.CustomerId);
         entry.PendingOffer.ShouldBeSameAs(offer);
-        entry.WasOffered(Elif, At1600.Start).ShouldBeTrue();
+        entry.WasOffered(Defne, At1600.Start).ShouldBeTrue();
     }
 
     [Fact]
     public void Offer_WithPendingOffer_OrNotWaiting_IsInvalidTransition()
     {
         var entry = Entry();
-        entry.Offer(_ids.New(), Elif, At1600, Hold, Code(1), Now, null);
+        entry.Offer(_ids.New(), Defne, At1600, Hold, Code(1), Now, null);
 
         entry.Offer(_ids.New(), Mert, At1600, Hold, Code(2), Now, null).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
 
         var left = Entry();
         left.Leave(Now);
-        left.Offer(_ids.New(), Elif, At1600, Hold, Code(3), Now, null).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
+        left.Offer(_ids.New(), Defne, At1600, Hold, Code(3), Now, null).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
     }
 
     // ───────── Pending → Accepted ─────────
@@ -174,7 +174,7 @@ public sealed class WaitlistTransitionTests
 
         offer.Status.ShouldBe(WaitlistOfferStatus.Expired);
         entry.Status.ShouldBe(WaitlistEntryStatus.Waiting);
-        entry.Offer(_ids.New(), Elif, new Interval(At1600.Start + Duration.FromDays(1), At1600.End + Duration.FromDays(1)), Hold, Code(9), Now + Hold, null)
+        entry.Offer(_ids.New(), Defne, new Interval(At1600.Start + Duration.FromDays(1), At1600.End + Duration.FromDays(1)), Hold, Code(9), Now + Hold, null)
             .IsSuccess.ShouldBeTrue();
     }
 
@@ -230,7 +230,7 @@ public sealed class WaitlistTransitionTests
         Entry(Preferences(dates: [])).Expire(Today.PlusDays(400), Now).IsSuccess.ShouldBeFalse("herhangi bir gün");
 
         var offered = Entry(Preferences(dates: [Today.PlusDays(-1)]));
-        offered.Offer(_ids.New(), Elif, At1600, Hold, Code(5), Now, null);
+        offered.Offer(_ids.New(), Defne, At1600, Hold, Code(5), Now, null);
         offered.Expire(Today, Now).IsSuccess.ShouldBeFalse("bekleyen teklif sonuçlanana kadar");
     }
 
@@ -248,7 +248,7 @@ public sealed class WaitlistTransitionTests
     private (WaitlistEntry Entry, WaitlistOffer Offer) Offered()
     {
         var entry = Entry();
-        return (entry, entry.Offer(_ids.New(), Elif, At1600, Hold, Code(7), Now, null).Value);
+        return (entry, entry.Offer(_ids.New(), Defne, At1600, Hold, Code(7), Now, null).Value);
     }
 
     private WaitlistEntry Entry(WaitlistPreferences? preferences = null) =>

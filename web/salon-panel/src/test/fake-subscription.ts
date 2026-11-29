@@ -54,7 +54,7 @@ export function subscriptionFixture(configured: boolean): SubscriptionDetail {
     branches: { count: 2, included: 1, extra: 1 },
     staff: { count: 5, limit: null },
     amountDue: configured ? money(120000) : null,
-    transferCode: 'ABN-KE-1125',
+    transferCode: 'ABN-KD-1125',
     omvilaBankAccount: configured ? omvilaAccountFixture : null,
     pendingNotice: null,
   };
@@ -148,7 +148,7 @@ export function createSubscriptionFake(session: ManageSession, options: Subscrip
       return json(201, {
         id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
         purpose: fields.purpose,
-        transferCode: credits ? 'KNT-KE-1125' : 'ABN-KE-1125',
+        transferCode: credits ? 'KNT-KD-1125' : 'ABN-KD-1125',
         expectedAmount: null,
         credits: credits?.credits ?? null,
         senderName: fields.senderName ?? null,
@@ -175,7 +175,7 @@ export function createSubscriptionFake(session: ManageSession, options: Subscrip
             creditPackageId: found.id,
             credits: found.credits,
             amount: configured ? money(prices[found.code] ?? 0) : null,
-            transferCode: 'KNT-KE-1125',
+            transferCode: 'KNT-KD-1125',
             omvilaBankAccount: configured ? omvilaAccountFixture : null,
           })
         : json(404, { code: 'not_found' });

@@ -30,7 +30,7 @@ export function itemAmount(item: AppointmentDetail['items'][number]): number {
   );
 }
 
-/** Personelin ilk adı ("Boya · Elif"). */
+/** Personelin ilk adı ("Boya · Defne"). */
 export function firstName(fullName: string | null | undefined): string | null {
   return fullName?.trim().split(/\s+/)[0] ?? null;
 }

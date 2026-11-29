@@ -23,13 +23,13 @@ test('kaporalı randevu: Onay kapora kutusu → Havale → bildir → Salon onay
   page.on('pageerror', (error) => errors.push(error.message));
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const calls = await bookingApi(page, { deposit: true });
-  await page.goto('/kuafor-elif');
+  await page.goto('/kuafor-defne');
 
   await expect(page.getByText('45 dk · Kapora 150 ₺')).toBeVisible();
   await page.getByText('Saç kesimi', { exact: true }).click();
   await page.getByText('Fön', { exact: true }).click();
   await next(page);
-  await page.getByRole('radio', { name: /Elif Kaya/ }).click();
+  await page.getByRole('radio', { name: /Defne Kaya/ }).click();
   await next(page);
   await page.getByRole('radio', { name: '14:30' }).click();
   await next(page);
@@ -60,7 +60,7 @@ test('kaporalı randevu: Onay kapora kutusu → Havale → bildir → Salon onay
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('OMV-7K2X');
   // KK3: dört alanın dördü de kopyalanır (alıcı ve tutar da).
   await page.getByRole('button', { name: 'Kopyala Alıcı' }).click();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Elif Kaya');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Defne Kaya');
   await page.getByRole('button', { name: 'Kopyala Tutar' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('150');
 

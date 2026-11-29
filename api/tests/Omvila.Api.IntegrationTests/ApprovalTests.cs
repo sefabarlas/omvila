@@ -7,7 +7,7 @@ namespace Omvila.Api.IntegrationTests;
 // personel 403, müşteri saat değiştirince yeniden onay); durum-makinesi.md A1, A2, A4, A5, A13 ve § Sistem işleri
 // (ExpireAppointmentHolds); sözleşme manageApproveAppointment, manageDeclineAppointment, manageListPendingApprovals
 // (If-Match, hold_expired); T-62, T-63.
-// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul). Şube ve Elif Pzt–Cmt 09:00–19:00. Talep Cuma 14:30 (11:30Z), 45 dk.
+// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul). Şube ve Defne Pzt–Cmt 09:00–19:00. Talep Cuma 14:30 (11:30Z), 45 dk.
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
@@ -20,7 +20,7 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _kesim = null!;
     private string _bookingToken = null!;
     private int _requests;
@@ -35,10 +35,10 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
             ["Auth:PublicBookingTokenMinutes"] = "600",
         });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -46,8 +46,8 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
 
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = (await PostAsync("/api/v1/manage/services", new
@@ -59,7 +59,7 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
         await _api.ScalarAsync<int>("UPDATE tenancy.brand_settings SET requires_approval = true RETURNING 1");
         _bookingToken = await VerifyAsync();
@@ -290,7 +290,7 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
             newCustomer = new { fullName = "Selin Öztürk", phone = "+905550004418" },
             channel = "Phone",
             startUtc = FridayAt1430,
-            items = new[] { new { serviceId = _kesim, staffId = _elif } },
+            items = new[] { new { serviceId = _kesim, staffId = _defne } },
             notifyCustomer = false,
         });
         created.Status.ShouldBe(201, created.Body.ToString());
@@ -308,9 +308,9 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         await DispatchAsync();
 
         (await PayloadsAsync("appointment.requested", "salon", "tarih", "saat", "bağlantı"))
-            .ShouldBe($"{AyşePhone}|Kuaför Elif|Cum 27 Kas|14:30|omvila.com/r/{code}");
+            .ShouldBe($"{AyşePhone}|Kuaför Defne|Cum 27 Kas|14:30|omvila.com/r/{code}");
         (await SentBodiesAsync()).ShouldContain(
-            $"Kuaför Elif: Talebiniz alındı. Cum 27 Kas 14:30 için salon onayladığında size haber vereceğiz. omvila.com/r/{code}");
+            $"Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onayladığında size haber vereceğiz. omvila.com/r/{code}");
         (await RemindersAsync("Pending")).ShouldBeNull();
     }
 
@@ -327,8 +327,8 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         await DispatchAsync();
 
         (await PayloadsAsync("appointment.approved", "salon", "tarih", "saat", "hizmet", "bağlantı"))
-            .ShouldBe($"{AyşePhone}|Kuaför Elif|Cum 27 Kas|14:30|Saç kesimi|omvila.com/r/{code}");
-        (await SentBodiesAsync()).ShouldContain($"Kuaför Elif talebinizi onayladı: Cum 27 Kas 14:30, Saç kesimi. Görüşmek üzere. omvila.com/r/{code}");
+            .ShouldBe($"{AyşePhone}|Kuaför Defne|Cum 27 Kas|14:30|Saç kesimi|omvila.com/r/{code}");
+        (await SentBodiesAsync()).ShouldContain($"Kuaför Defne talebinizi onayladı: Cum 27 Kas 14:30, Saç kesimi. Görüşmek üzere. omvila.com/r/{code}");
         (await RemindersAsync("Pending")).ShouldBe("11-26 11:30|-,11-27 09:30|same_day");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'appointment.confirmed'")).ShouldBe(0);
     }
@@ -344,9 +344,9 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         await DispatchAsync();
 
         (await PayloadsAsync("appointment.declined", "salon", "tarih", "saat", "rezervasyon bağlantısı"))
-            .ShouldBe($"{AyşePhone}|Kuaför Elif|Cum 27 Kas|14:30|omvila.com/kuafor-elif");
+            .ShouldBe($"{AyşePhone}|Kuaför Defne|Cum 27 Kas|14:30|omvila.com/kuafor-defne");
         var bodies = await SentBodiesAsync();
-        bodies.ShouldContain("Kuaför Elif, Cum 27 Kas 14:30 talebinizi onaylayamadı, talep iptal edildi. Başka bir saat seçin: omvila.com/kuafor-elif");
+        bodies.ShouldContain("Kuaför Defne, Cum 27 Kas 14:30 talebinizi onaylayamadı, talep iptal edildi. Başka bir saat seçin: omvila.com/kuafor-defne");
         bodies.ShouldNotContain("reddedil", Case.Insensitive);
         (await RemindersAsync("Pending")).ShouldBeNull();
     }
@@ -363,9 +363,9 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         await DispatchAsync();
 
         (await PayloadsAsync("appointment.approval_expired", "salon", "tarih", "saat", "rezervasyon bağlantısı"))
-            .ShouldBe($"{AyşePhone}|Kuaför Elif|Cum 27 Kas|14:30|omvila.com/kuafor-elif");
+            .ShouldBe($"{AyşePhone}|Kuaför Defne|Cum 27 Kas|14:30|omvila.com/kuafor-defne");
         (await SentBodiesAsync()).ShouldContain(
-            "Kuaför Elif, Cum 27 Kas 14:30 talebinizi zamanında yanıtlayamadı, talep iptal edildi. Başka bir saat seçin: omvila.com/kuafor-elif");
+            "Kuaför Defne, Cum 27 Kas 14:30 talebinizi zamanında yanıtlayamadı, talep iptal edildi. Başka bir saat seçin: omvila.com/kuafor-defne");
     }
 
     // Kriter 6 + A13: onaylı randevunun saati müşteri tarafından değişip yeniden onaya düşünce hatırlatmalar düşer, "Talebiniz
@@ -539,7 +539,7 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
     private Task<ManageApi.Response> CreateAsync(string startUtc) =>
         _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", new
         {
-            items = new[] { new { serviceId = _kesim, staffId = _elif } },
+            items = new[] { new { serviceId = _kesim, staffId = _defne } },
             sameStaffForAll = true,
             startUtc,
             fullName = "Ayşe Yılmaz",

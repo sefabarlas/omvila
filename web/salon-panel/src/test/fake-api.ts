@@ -75,13 +75,13 @@ export function sessionFixture(overrides: Partial<ManageSession> = {}): ManageSe
   return {
     user: {
       id: '0193a8f0-0000-7000-8000-000000000001',
-      fullName: 'Elif Kaya',
+      fullName: 'Defne Kaya',
       phoneMasked: '0532 *** ** 05',
     },
     brand: {
       id: '0193a8f0-0000-7000-8000-00000000000a',
-      name: 'Kuaför Elif',
-      slug: 'kuafor-elif',
+      name: 'Kuaför Defne',
+      slug: 'kuafor-defne',
       status: 'Onboarding',
     },
     membership: { role: 'Owner', branchIds: [], staffId: '0193a8f0-0000-7000-8000-0000000000c1' },
@@ -165,7 +165,7 @@ export const branchFixture = {
 export const secondBranchId = '0193a8f0-0000-7000-8000-0000000000b2';
 const categoryHair = '0193a8f0-0000-7000-8000-0000000000e1';
 const categoryColor = '0193a8f0-0000-7000-8000-0000000000e2';
-const staffElif = '0193a8f0-0000-7000-8000-0000000000c1';
+const staffDefne = '0193a8f0-0000-7000-8000-0000000000c1';
 const staffMert = '0193a8f0-0000-7000-8000-0000000000c2';
 const staffCan = '0193a8f0-0000-7000-8000-0000000000c3';
 
@@ -189,7 +189,7 @@ const staffMember = (id: string, fullName: string, role: string) => ({
 });
 
 export const staffFixture = [
-  staffMember(staffElif, 'Elif Kaya', 'Owner'),
+  staffMember(staffDefne, 'Defne Kaya', 'Owner'),
   staffMember(staffMert, 'Mert Demir', 'Staff'),
   staffMember(staffCan, 'Can Yücel', 'Staff'),
 ];
@@ -219,7 +219,7 @@ export const servicesFixture = [
     deposit: { mode: 'Never' },
     isOnlineBookable: true,
     sortOrder: 1,
-    staffIds: [staffElif, staffMert, staffCan],
+    staffIds: [staffDefne, staffMert, staffCan],
     version: '4',
   },
   {
@@ -235,21 +235,21 @@ export const servicesFixture = [
     deposit: { mode: 'Always', amount: { amountMinor: 30000, currency: 'TRY' } },
     isOnlineBookable: false,
     sortOrder: 2,
-    staffIds: [staffElif],
+    staffIds: [staffDefne],
     version: '2',
   },
 ];
 
-/** Personel ayrıntısı: Elif'in Merkez saatleri ve hizmetleri (Keratin 75 dk özel). */
+/** Personel ayrıntısı: Defne'nin Merkez saatleri ve hizmetleri (Keratin 75 dk özel). */
 export function staffDetail(person: (typeof staffFixture)[number]) {
-  const isElif = person.fullName === 'Elif Kaya';
+  const isDefne = person.fullName === 'Defne Kaya';
   return {
     ...person,
     phoneMasked: '0532 *** ** 05',
     bio: null,
-    serviceCommissionPercent: isElif ? 24 : 20,
+    serviceCommissionPercent: isDefne ? 24 : 20,
     saleCommissionPercent: 10,
-    services: isElif
+    services: isDefne
       ? [
           { serviceId: '0193a8f0-0000-7000-8000-0000000000f1', durationOverrideMinutes: null },
           {
@@ -334,15 +334,15 @@ export const overridesFixture = [
 
 export const brandFixture = {
   id: '0193a8f0-0000-7000-8000-00000000000a',
-  name: 'Kuaför Elif',
-  slug: 'kuafor-elif',
+  name: 'Kuaför Defne',
+  slug: 'kuafor-defne',
   industryCode: 'hair_salon',
   status: 'Onboarding',
   shortDescription: null,
   logoUrl: null,
   phone: '+902163451212',
   email: null,
-  instagram: '@kuaforelif',
+  instagram: '@kuafordefne',
   website: null,
   legalName: null,
   taxOffice: null,
@@ -374,8 +374,8 @@ export function brandSettingsFixture(depositAvailable: boolean) {
 }
 
 export const bookingPageFixture = {
-  slug: 'kuafor-elif',
-  url: 'https://omvila.com/kuafor-elif',
+  slug: 'kuafor-defne',
+  url: 'https://omvila.com/kuafor-defne',
   coverColor: 'petrol',
   showReviews: true,
   showPrices: true,
@@ -389,7 +389,7 @@ export function bankAccountFixture(configured: boolean) {
     ? {
         configured: true,
         isActive: true,
-        accountHolderName: 'Elif Kaya',
+        accountHolderName: 'Defne Kaya',
         bankName: 'Ziraat Bankası',
         ibanMasked: 'TR29 •••• 6789 01',
         ibanLast4: '8901',
@@ -661,7 +661,7 @@ export function fakeFetch({
 
       const created = await body();
       return json(201, {
-        ...staffDetail(staffMember(staffElif, 'Elif Kaya', 'Owner')),
+        ...staffDetail(staffMember(staffDefne, 'Defne Kaya', 'Owner')),
         ...created,
         id: '0193a8f0-0000-7000-8000-0000000000c9',
         role: created.role,

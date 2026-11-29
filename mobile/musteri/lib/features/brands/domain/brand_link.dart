@@ -5,7 +5,7 @@ const linkPrefixes = {'r', 'b', 'd'};
 final _slug = RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$');
 
 /// Yapıştırılan metinden veya QR değerinden salon bağlantı adını çıkarır
-/// ("randevu.omvila.com.tr/kuafor-elif" → "kuafor-elif"). Salon bağlantısı
+/// ("randevu.omvila.com.tr/kuafor-defne" → "kuafor-defne"). Salon bağlantısı
 /// değilse null.
 String? brandSlugFromText(String text, Set<String> hosts) {
   for (final token in text.trim().split(RegExp(r'\s+'))) {

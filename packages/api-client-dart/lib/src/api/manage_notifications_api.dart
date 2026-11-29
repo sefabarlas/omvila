@@ -183,7 +183,7 @@ _responseData = rawData == null ? null : deserialize<NotificationSettings, Notif
   }
 
   /// SMS özeti (kontör, bu ay gönderilen, gönderen adı)
-  /// AyarlarBildirim üst kartları: \&quot;SMS kontörü 1.240 · bu tempoyla ~18 gün yeter\&quot;, \&quot;Bu ay gönderilen 862 SMS · 1.904 bildirim\&quot;, \&quot;Gönderen adı KUAFORELIF · operatör onaylı\&quot; ve alttaki \&quot;Bakiye 200&#39;ün altına düşünce size haber veririz\&quot; uyarısı. Kontör markaya aittir (şube kırılımı yok). \&quot;Bu ay\&quot; markanın ana şubesinin saat dilimindeki takvim ayıdır. İzin: settings.manage. 
+  /// AyarlarBildirim üst kartları: \&quot;SMS kontörü 1.240 · bu tempoyla ~18 gün yeter\&quot;, \&quot;Bu ay gönderilen 862 SMS · 1.904 bildirim\&quot;, \&quot;Gönderen adı KUAFORDEFNE · operatör onaylı\&quot; ve alttaki \&quot;Bakiye 200&#39;ün altına düşünce size haber veririz\&quot; uyarısı. Kontör markaya aittir (şube kırılımı yok). \&quot;Bu ay\&quot; markanın ana şubesinin saat dilimindeki takvim ayıdır. İzin: settings.manage. 
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

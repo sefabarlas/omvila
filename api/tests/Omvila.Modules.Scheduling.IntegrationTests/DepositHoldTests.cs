@@ -116,7 +116,7 @@ public sealed class DepositHoldTests(PostgresFixture db) : IAsyncLifetime
         await session.SetTenantAsync(TenantScope.ForBrand(_data.BrandId), Ct);
         await session.BeginAsync(Ct);
         var mode = channel == AppointmentChannel.Online ? AvailabilityMode.Public : AvailabilityMode.Panel;
-        var slot = new SlotRequest(_data.Merkez, start, [new RequestedItem(_data.Haircut, _data.Elif)], SameStaffForAll: false, mode);
+        var slot = new SlotRequest(_data.Merkez, start, [new RequestedItem(_data.Haircut, _data.Defne)], SameStaffForAll: false, mode);
         var result = await scope.ServiceProvider.GetRequiredService<AppointmentWriter>().CreateAsync(
             new CreateAppointmentCommand(
                 _data.BrandId,

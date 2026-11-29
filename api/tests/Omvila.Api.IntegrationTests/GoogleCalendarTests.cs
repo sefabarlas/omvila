@@ -22,7 +22,7 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _kesim = null!;
     private string _selin = null!;
     private int _requests;
@@ -34,14 +34,14 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", Week(), _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", Week(), _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", Week(), _token, defne.ETag)).Status.ShouldBe(200);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = (await PostAsync("/api/v1/manage/services", new
         {
@@ -52,7 +52,7 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
         _selin = (await PostAsync("/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "+905550004418" })).Body.GetProperty("id").GetString()!;
     }
@@ -121,7 +121,7 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
         var current = await _api.GetAsync($"/api/v1/manage/appointments/{id}", _token);
         var itemId = current.Body.GetProperty("items")[0].GetProperty("id").GetString();
         (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{id}/reschedule",
-            new { startUtc = "2026-11-26T10:00:00Z", items = new[] { new { itemId, staffId = _elif } } }, _token, current.ETag)).Status.ShouldBe(200);
+            new { startUtc = "2026-11-26T10:00:00Z", items = new[] { new { itemId, staffId = _defne } } }, _token, current.ETag)).Status.ShouldBe(200);
         await _api.RunJobAsync(SyncJob);
         Store.Events.Keys.Single().ShouldBe(eventId);
         Store.Events[eventId].StartUtc.ShouldBe(Instant.FromUtc(2026, 11, 26, 10, 0));
@@ -146,7 +146,7 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
 
         var broken = await _api.GetAsync(Path, _token);
         broken.Body.GetProperty("status").GetString().ShouldBe("TokenExpired", "Google Takvim bağlantısı koptu");
-        (await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token)).Body.GetProperty("googleCalendarStatus").GetString().ShouldBe("TokenExpired");
+        (await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token)).Body.GetProperty("googleCalendarStatus").GetString().ShouldBe("TokenExpired");
 
         // Yenileme de reddedilirse bağlantı kopuk kalır; yeniden bağlanınca Active ve randevular yeniden yazılır.
         Store.Reset();
@@ -202,7 +202,7 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
         brandCustomerId = _selin,
         channel = "Panel",
         startUtc,
-        items = new[] { new { serviceId = _kesim, staffId = _elif } },
+        items = new[] { new { serviceId = _kesim, staffId = _defne } },
         notifyCustomer = false,
     });
 

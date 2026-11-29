@@ -42,7 +42,7 @@ void main() {
       ..on('POST', slotsPath, (r) {
         final items = (r.body! as Map)['items'] as List;
         final staffId = (items.first as Map)['staffId'] as String?;
-        return FakeResponse(200, slotsJson(staffId: staffId ?? elifId));
+        return FakeResponse(200, slotsJson(staffId: staffId ?? defneId));
       });
     await h.pumpApp(tester);
     if (viaRoute) {
@@ -74,7 +74,7 @@ void main() {
     await tester.pumpAndSettle();
     await tapCentered(tester, find.text('Saç kesimi · 45 dk'));
     await tester.pumpAndSettle();
-    await tapCentered(tester, find.bySemanticsLabel('Elif'));
+    await tapCentered(tester, find.bySemanticsLabel('Defne'));
     await tester.pumpAndSettle();
     final thursday = find.bySemanticsLabel('Perşembe 26 Kasım');
     await tapCentered(tester, thursday);
@@ -151,7 +151,7 @@ void main() {
     expect((slotRequest.body! as Map)['date'], '2026-11-26');
     expect(
       find.text(
-        'Saat · Elif için boş',
+        'Saat · Defne için boş',
         findRichText: true,
         skipOffstage: false,
       ),
@@ -161,7 +161,7 @@ void main() {
     final taken = tester.widget<Text>(find.text('11:30', skipOffstage: false));
     expect(taken.style?.decoration, TextDecoration.lineThrough);
     expect(find.text('Per 26 Kas · 14:00'), findsOneWidget);
-    expect(find.text('Saç kesimi · Elif · 450\u00a0₺'), findsOneWidget);
+    expect(find.text('Saç kesimi · Defne · 450\u00a0₺'), findsOneWidget);
 
     await tapCentered(tester, find.text('Her hafta'));
     await tester.pump();
@@ -176,7 +176,7 @@ void main() {
       'channel': 'Phone',
       'startUtc': '2026-11-26T11:00:00.000Z',
       'items': [
-        {'serviceId': kesimId, 'staffId': elifId},
+        {'serviceId': kesimId, 'staffId': defneId},
       ],
       'staffNote': null,
       'recurrence': {'frequency': 'Weekly', 'intervalWeeks': 1, 'endsOn': null},
@@ -270,7 +270,7 @@ void main() {
     await openForm(tester, session: staffSessionJson);
     expect(find.text('Fark etmez'), findsNothing);
     expect(find.bySemanticsLabel('Can'), findsOneWidget);
-    expect(find.bySemanticsLabel('Elif'), findsNothing);
+    expect(find.bySemanticsLabel('Defne'), findsNothing);
   });
 
   testWidgets('salt okunur abonelik: şerit ve Oluştur pasif', (tester) async {

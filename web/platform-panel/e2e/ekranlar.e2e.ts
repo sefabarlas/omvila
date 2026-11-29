@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import {
   auditDemo,
   bankDemo,
-  elifNoticeId,
+  defneNoticeId,
   emptyQueueDemo,
   noticeDetailDemo,
   plansDemo,
@@ -59,7 +59,7 @@ const screens: ScreenCase[] = [
   {
     path: `/markalar/${demoBrandId}`,
     name: 'PMarkaDetay',
-    heading: 'Kuaför Elif',
+    heading: 'Kuaför Defne',
     setup: brandDetailDemo,
     act: async (page) => {
       await expect(page.getByText('Bu görüntüleme denetim kaydına yazıldı.')).toBeVisible();
@@ -70,7 +70,7 @@ const screens: ScreenCase[] = [
   {
     path: `/markalar/${demoBrandId}`,
     name: 'PMarkaDetayYonetici',
-    heading: 'Kuaför Elif',
+    heading: 'Kuaför Defne',
     setup: async (page) => {
       await asAdmin(page);
       await brandDetailDemo(page);
@@ -83,7 +83,7 @@ const screens: ScreenCase[] = [
   {
     path: `/markalar/${demoBrandId}`,
     name: 'PMarkaDetayKontorEkle',
-    heading: 'Kuaför Elif',
+    heading: 'Kuaför Defne',
     setup: async (page) => {
       await asAdmin(page);
       await brandDetailDemo(page);
@@ -97,7 +97,7 @@ const screens: ScreenCase[] = [
   {
     path: `/markalar/${demoBrandId}?sekme=kontor`,
     name: 'PMarkaDetayKontor',
-    heading: 'Kuaför Elif',
+    heading: 'Kuaför Defne',
     act: (page) => expect(page.getByRole('table', { name: 'Kontör hareketleri' })).toBeVisible(),
   },
   {
@@ -122,16 +122,16 @@ const screens: ScreenCase[] = [
     act: (page) => expect(page.getByRole('heading', { name: 'Bekleyen onay yok' })).toBeVisible(),
   },
   {
-    path: `/onay/havale/${elifNoticeId}`,
+    path: `/onay/havale/${defneNoticeId}`,
     name: 'POnayDetay',
-    heading: 'Kuaför Elif · havale bildirimi',
+    heading: 'Kuaför Defne · havale bildirimi',
     setup: noticeDetailDemo,
-    act: (page) => expect(page.getByRole('radio', { name: /ELİF KAYA/ })).toBeChecked(),
+    act: (page) => expect(page.getByRole('radio', { name: /DEFNE KAYA/ })).toBeChecked(),
   },
   {
-    path: `/onay/havale/${elifNoticeId}`,
+    path: `/onay/havale/${defneNoticeId}`,
     name: 'POnayDetayKontrol',
-    heading: 'Kuaför Elif · havale bildirimi',
+    heading: 'Kuaför Defne · havale bildirimi',
     setup: noticeDetailDemo,
     act: async (page) => {
       await page.getByRole('radio', { name: /KAAN ÖZTÜRK/ }).check();

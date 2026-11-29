@@ -26,7 +26,7 @@ public sealed class NotificationCenterTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _owner = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _owner = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body;
         _brandId = session.GetProperty("brand").GetProperty("id").GetString()!;
         _branchId = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
@@ -130,13 +130,13 @@ public sealed class NotificationCenterTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task SenderRequest_IsPending_UntilApproved_AndSecondRequestConflicts()
     {
-        var created = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/brand/sms-sender", new { name = "KUAFORELIF" }, _owner, Key());
-        var again = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/brand/sms-sender", new { name = "ELIF" }, _owner, Key());
+        var created = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/brand/sms-sender", new { name = "KUAFORDEFNE" }, _owner, Key());
+        var again = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/brand/sms-sender", new { name = "DEFNE" }, _owner, Key());
         var invalid = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/brand/sms-sender", new { name = "Kuaför" }, _owner, Key());
 
         created.Status.ShouldBe(201, created.Body.ToString());
         created.Body.GetProperty("status").GetString().ShouldBe("Pending");
-        created.Body.GetProperty("name").GetString().ShouldBe("KUAFORELIF");
+        created.Body.GetProperty("name").GetString().ShouldBe("KUAFORDEFNE");
         created.Body.GetProperty("effectiveName").GetString().ShouldBe("OMVILA");
         again.Status.ShouldBe(409);
         again.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");

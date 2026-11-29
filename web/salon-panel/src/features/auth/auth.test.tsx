@@ -28,7 +28,7 @@ describe('giriş', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Elif' }),
+      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Defne' }),
     ).toBeTruthy();
     expect(calls['/api/v1/manage/auth/otp/request']?.[0]).toEqual({
       phone: '+905324187705',
@@ -79,20 +79,20 @@ describe('giriş', () => {
 
     expect(await screen.findByText('0532 *** ** 05 numarası doğrulandı.')).toBeTruthy();
     expect(screen.queryByLabelText('Cep telefonunuz')).toBeNull();
-    await userEvent.type(screen.getByLabelText('Adınız soyadınız'), 'Elif Kaya');
-    await userEvent.type(screen.getByLabelText('İşletme adı'), 'Kuaför Elif');
+    await userEvent.type(screen.getByLabelText('Adınız soyadınız'), 'Defne Kaya');
+    await userEvent.type(screen.getByLabelText('İşletme adı'), 'Kuaför Defne');
     await userEvent.click(
       screen.getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' }),
     );
     await userEvent.click(screen.getByRole('button', { name: 'İşletmeyi oluştur' }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Elif' }),
+      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Defne' }),
     ).toBeTruthy();
     expect(calls['/api/v1/manage/auth/signup']?.[0]).toEqual({
       signupToken: 'kayit-jetonu',
-      ownerFullName: 'Elif Kaya',
-      businessName: 'Kuaför Elif',
+      ownerFullName: 'Defne Kaya',
+      businessName: 'Kuaför Defne',
       industryCode: 'hair_salon',
       acceptedTerms: true,
       privacyNoticeVersion: '2026-11-01',
@@ -102,7 +102,7 @@ describe('giriş', () => {
   it('oturumu süren kullanıcı girişten panele döner', async () => {
     renderApp('/giris');
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Elif' }),
+      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Defne' }),
     ).toBeTruthy();
   });
 });
@@ -130,7 +130,7 @@ describe('kayıt', () => {
     await userEvent.click(screen.getByRole('button', { name: 'İşletmeyi oluştur' }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Elif' }),
+      await screen.findByRole('heading', { level: 1, name: 'Hoş geldiniz, Defne' }),
     ).toBeTruthy();
     expect(calls['/api/v1/manage/auth/otp/request']?.[0]).toEqual({
       phone: '+905324187705',
@@ -158,7 +158,7 @@ describe('kayıt', () => {
   // Kural: T-130 (ürün sahibi kararı 2026-11-23): kayıt formunda "Adınız soyadınız" ilk alan ve zorunlu; kurallar
   // sunucuyla aynı (ui-web personNameError).
   const fillSignupExceptName = async () => {
-    await userEvent.type(screen.getByLabelText('İşletme adı'), 'Kuaför Elif');
+    await userEvent.type(screen.getByLabelText('İşletme adı'), 'Kuaför Defne');
     await userEvent.type(screen.getByLabelText('Cep telefonunuz'), '0532 418 77 05');
     await userEvent.click(
       screen.getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' }),
@@ -211,7 +211,7 @@ describe('kayıt', () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/kayit', { signedIn: false, calls });
     const name = await screen.findByLabelText('Adınız soyadınız');
-    await userEvent.type(name, 'Elif Kaya 2');
+    await userEvent.type(name, 'Defne Kaya 2');
     await fillSignupExceptName();
     await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
     expect(
@@ -248,7 +248,7 @@ describe('kayıt', () => {
 
     const name = await screen.findByLabelText<HTMLInputElement>('Adınız soyadınız');
     expect(name.value).toBe('Çağrı Işık');
-    expect(screen.getByLabelText<HTMLInputElement>('İşletme adı').value).toBe('Kuaför Elif');
+    expect(screen.getByLabelText<HTMLInputElement>('İşletme adı').value).toBe('Kuaför Defne');
     expect(screen.getByLabelText<HTMLInputElement>('Cep telefonunuz').value).toBe('0532 418 77 05');
   });
 });

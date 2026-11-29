@@ -167,7 +167,7 @@ export function SignupScreen() {
         {submitError ? <Banner tone="hata" title={submitError} /> : null}
         <TextField
           label="Adınız soyadınız"
-          placeholder="Elif Kaya"
+          placeholder="Defne Kaya"
           autoComplete="name"
           autoCapitalize="words"
           error={errors.ownerFullName?.message}
@@ -175,7 +175,7 @@ export function SignupScreen() {
         />
         <TextField
           label="İşletme adı"
-          placeholder="Kuaför Elif"
+          placeholder="Kuaför Defne"
           autoComplete="organization"
           error={errors.businessName?.message}
           {...form.register('businessName')}

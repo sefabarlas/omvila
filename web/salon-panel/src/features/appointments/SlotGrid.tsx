@@ -36,7 +36,7 @@ export function groupSlots(result: SlotSearchResult): { period: Period; cells: C
 
 interface SlotGridProps {
   result: SlotSearchResult;
-  /** Grup adı (radyo grubu): "Çarşamba, 25 Kasım · Elif Kaya için boş saatler". */
+  /** Grup adı (radyo grubu): "Çarşamba, 25 Kasım · Defne Kaya için boş saatler". */
   legend: string;
   value: string | null;
   onChange: (time: string) => void;

@@ -21,7 +21,7 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _owner = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _fon = null!;
     private int _requests;
 
@@ -36,10 +36,10 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
         _api = new ManageApi(_factory, db);
         await _api.ScalarAsync<long>(
             $"WITH d AS (DELETE FROM infra.dev_sms_log WHERE phone_e164 IN ('{MervePhone}', '{NurPhone}') RETURNING 1) SELECT count(*) FROM d");
-        _owner = await _api.SignupAsync(OwnerPhone, "Kuaför Elif");
+        _owner = await _api.SignupAsync(OwnerPhone, "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
@@ -181,11 +181,11 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
     {
         var token = await SignInTokenAsync(MervePhone);
 
-        var saved = await SaveBrandAsync(token, "kuafor-elif", "Qr");
+        var saved = await SaveBrandAsync(token, "kuafor-defne", "Qr");
 
         saved.Status.ShouldBe(200, saved.Body.ToString());
-        saved.Body.GetProperty("name").GetString().ShouldBe("Kuaför Elif");
-        saved.Body.GetProperty("slug").GetString().ShouldBe("kuafor-elif");
+        saved.Body.GetProperty("name").GetString().ShouldBe("Kuaför Defne");
+        saved.Body.GetProperty("slug").GetString().ShouldBe("kuafor-defne");
         saved.Body.GetProperty("hasBooked").GetBoolean().ShouldBeFalse();
         saved.Body.GetProperty("savedUtc").GetString().ShouldBe("2026-11-25T09:04:00Z");
         saved.Body.GetProperty("lastVisitOn").ValueKind.ShouldBe(JsonValueKind.Null);
@@ -197,14 +197,14 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/manage/customers", _owner)).Body.GetProperty("items").GetArrayLength().ShouldBe(0, "salon randevu almamış kişiyi görmez");
 
         _factory.Clock.Advance(Duration.FromMinutes(5));
-        var again = await SaveBrandAsync(token, "kuafor-elif", "Link");
+        var again = await SaveBrandAsync(token, "kuafor-defne", "Link");
         again.Status.ShouldBe(200);
         again.Body.GetProperty("savedUtc").GetString().ShouldBe("2026-11-25T09:04:00Z", "kendiliğinden idempotent: aynı satır");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM customers.customer_saved_brands")).ShouldBe(1);
 
         var list = await _api.GetAsync("/api/v1/me/brands", token);
         list.Status.ShouldBe(200);
-        list.Body.GetProperty("items").EnumerateArray().Select(b => b.GetProperty("slug").GetString()).ShouldBe(["kuafor-elif"]);
+        list.Body.GetProperty("items").EnumerateArray().Select(b => b.GetProperty("slug").GetString()).ShouldBe(["kuafor-defne"]);
     }
 
     [Fact]
@@ -238,7 +238,7 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
         });
         package.Status.ShouldBe(201, package.Body.ToString());
         var sold = await PostAsync($"/api/v1/manage/customers/{customer.Body.GetProperty("id").GetString()}/packages",
-            new { packageId = package.Body.GetProperty("id").GetString(), branchId = _merkez, soldByStaffId = _elif, paymentMethod = "Cash" });
+            new { packageId = package.Body.GetProperty("id").GetString(), branchId = _merkez, soldByStaffId = _defne, paymentMethod = "Cash" });
         sold.Status.ShouldBe(201, sold.Body.ToString());
         var merve = await SignInTokenAsync(MervePhone);
         var nur = await SignInTokenAsync(NurPhone);
@@ -312,12 +312,12 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
         var item = page.Body.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
         item.GetProperty("event").GetString().ShouldBe("appointment.confirmed");
         item.GetProperty("title").GetString().ShouldBe("Randevunuz onaylandı");
-        item.GetProperty("body").GetString().ShouldBe("Kuaför Elif · Çar 2 Ara 14:30. Görüşmek üzere.");
+        item.GetProperty("body").GetString().ShouldBe("Kuaför Defne · Çar 2 Ara 14:30. Görüşmek üzere.");
         item.GetProperty("readUtc").ValueKind.ShouldBe(JsonValueKind.Null);
-        item.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-elif");
+        item.GetProperty("brand").GetProperty("slug").GetString().ShouldBe("kuafor-defne");
         item.GetProperty("target").GetProperty("type").GetString().ShouldBe("Appointment");
         item.GetProperty("target").GetProperty("appointmentId").GetString().ShouldBe(appointment);
-        item.GetProperty("target").GetProperty("brandSlug").GetString().ShouldBe("kuafor-elif");
+        item.GetProperty("target").GetProperty("brandSlug").GetString().ShouldBe("kuafor-defne");
 
         var read = await _api.SendAsync(HttpMethod.Post, "/api/v1/me/notifications/read", new { all = true }, merve);
         read.Status.ShouldBe(200);
@@ -404,8 +404,8 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _owner);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _owner, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _owner);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _owner, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _owner);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _owner, defne.ETag)).Status.ShouldBe(200);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _fon = (await PostAsync("/api/v1/manage/services", new
         {
@@ -416,7 +416,7 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
     }
 
@@ -429,7 +429,7 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
             brandCustomerId = customer.Body.GetProperty("id").GetString(),
             channel = "Phone",
             startUtc,
-            items = new[] { new { serviceId = _fon, staffId = _elif } },
+            items = new[] { new { serviceId = _fon, staffId = _defne } },
             notifyCustomer = true,
         });
         created.Status.ShouldBe(201, created.Body.ToString());

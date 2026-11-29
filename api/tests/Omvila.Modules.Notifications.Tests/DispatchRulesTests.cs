@@ -108,22 +108,22 @@ public sealed class DispatchRulesTests
     {
         BrandSmsSender.EffectiveName(null, "OMVILA").ShouldBe("OMVILA");
 
-        var sender = BrandSmsSender.Submit(Guid.Empty, "KUAFORELIF", Now);
+        var sender = BrandSmsSender.Submit(Guid.Empty, "KUAFORDEFNE", Now);
         sender.Status.ShouldBe(SmsSenderStatus.Pending);
         BrandSmsSender.EffectiveName(sender, "OMVILA").ShouldBe("OMVILA");
 
         sender.Approve(Now);
-        BrandSmsSender.EffectiveName(sender, "OMVILA").ShouldBe("KUAFORELIF");
+        BrandSmsSender.EffectiveName(sender, "OMVILA").ShouldBe("KUAFORDEFNE");
 
-        sender.Resubmit("ELIF2", Now);
-        BrandSmsSender.EffectiveName(sender, "OMVILA").ShouldBe("KUAFORELIF");
+        sender.Resubmit("DEFNE2", Now);
+        BrandSmsSender.EffectiveName(sender, "OMVILA").ShouldBe("KUAFORDEFNE");
         sender.Reject("Belge eksik", Now);
-        BrandSmsSender.EffectiveName(sender, "OMVILA").ShouldBe("KUAFORELIF");
+        BrandSmsSender.EffectiveName(sender, "OMVILA").ShouldBe("KUAFORDEFNE");
     }
 
     [Theory]
     [InlineData("AB")]
-    [InlineData("KUAFORELIF12")]
+    [InlineData("KUAFORDEFNE12")]
     [InlineData("kuafor")]
     [InlineData("12345")]
     [InlineData("KUAFÖR")]

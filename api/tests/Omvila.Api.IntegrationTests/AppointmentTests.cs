@@ -17,7 +17,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _zeynep = null!;
     private string _boya = null!;
     private string _fon = null!;
@@ -30,15 +30,15 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", Week(), _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", Week(), _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", Week(), _token, defne.ETag)).Status.ShouldBe(200);
         _zeynep = (await PostAsync("/api/v1/manage/staff",
             new { fullName = "Zeynep Aksoy", phone = "+905382741905", role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } })).Body.GetProperty("id").GetString()!;
 
@@ -59,11 +59,11 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion3_StagedService_WaitingSlotBookable_BusyStageIsSlotTaken_CalendarShowsWaitingSegment()
     {
-        var boya = await CreateAsync(_elif, _boya, "2026-11-26T07:30:00Z");
+        var boya = await CreateAsync(_defne, _boya, "2026-11-26T07:30:00Z");
         boya.Status.ShouldBe(201, boya.Body.ToString());
 
-        (await CreateAsync(_elif, _fon, "2026-11-26T08:15:00Z")).Status.ShouldBe(201, "11:15–11:45 bekleme dilimi");
-        var busy = await CreateAsync(_elif, _fon, "2026-11-26T07:45:00Z");
+        (await CreateAsync(_defne, _fon, "2026-11-26T08:15:00Z")).Status.ShouldBe(201, "11:15–11:45 bekleme dilimi");
+        var busy = await CreateAsync(_defne, _fon, "2026-11-26T07:45:00Z");
         busy.Status.ShouldBe(409);
         busy.Body.GetProperty("code").GetString().ShouldBe("slot_taken");
         busy.Body.GetProperty("meta").GetProperty("alternatives").GetArrayLength().ShouldBeGreaterThan(0);
@@ -90,7 +90,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
             newCustomer = new { fullName = "Derya Şahin", phone = "0533 111 22 18" },
             channel = "Phone",
             startUtc = "2026-12-02T11:30:00Z",
-            items = new[] { new { serviceId = _kesim, staffId = _elif } },
+            items = new[] { new { serviceId = _kesim, staffId = _defne } },
             notifyCustomer = true,
         });
 
@@ -114,7 +114,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
             brandCustomerId = appointment.GetProperty("customer").GetProperty("brandCustomerId").GetString(),
             channel = "Phone",
             startUtc = "2026-12-02T17:00:00Z",
-            items = new[] { new { serviceId = _kesim, staffId = _elif } },
+            items = new[] { new { serviceId = _kesim, staffId = _defne } },
         };
         var warned = await PostAsync("/api/v1/manage/appointments", outside);
         warned.Status.ShouldBe(409);
@@ -133,7 +133,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion12_DragToOtherStaff_Saved_OccupiedIsSlotTaken_StaleIfMatchIs412()
     {
-        var created = await CreateAsync(_elif, _kesim, "2026-12-02T11:30:00Z");
+        var created = await CreateAsync(_defne, _kesim, "2026-12-02T11:30:00Z");
         var id = Id(created);
         var itemId = created.Body.GetProperty("appointment").GetProperty("items")[0].GetProperty("id").GetString();
 
@@ -161,9 +161,9 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion13_EveryFourWeeks_ConflictingDateSkipped_CancelThisOnlyKeepsOthers()
     {
-        (await CreateAsync(_elif, _kesim, "2026-12-24T13:00:00Z")).Status.ShouldBe(201);
+        (await CreateAsync(_defne, _kesim, "2026-12-24T13:00:00Z")).Status.ShouldBe(201);
 
-        var created = await CreateAsync(_elif, _kesim, "2026-11-26T13:00:00Z", recurrence: new { frequency = "Weekly", intervalWeeks = 4 });
+        var created = await CreateAsync(_defne, _kesim, "2026-11-26T13:00:00Z", recurrence: new { frequency = "Weekly", intervalWeeks = 4 });
 
         created.Status.ShouldBe(201, created.Body.ToString());
         created.Body.GetProperty("skippedOccurrences").EnumerateArray().Select(d => d.GetString()).ShouldBe(["2026-12-24"]);
@@ -183,7 +183,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion13_CancelThisAndFollowing_CancelsLaterOccurrences_EarlierStay()
     {
-        var created = await CreateAsync(_elif, _kesim, "2026-11-26T07:00:00Z",
+        var created = await CreateAsync(_defne, _kesim, "2026-11-26T07:00:00Z",
             recurrence: new { frequency = "Weekly", intervalWeeks = 2, endsOn = "2027-01-07" });
         var series = await SeriesAsync(Id(created));
         series.Select(s => s.Start).ShouldBe(["2026-11-26", "2026-12-10", "2026-12-24", "2027-01-07"]);
@@ -200,7 +200,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion13_RescheduleThisAndFollowing_MovesLaterOccurrences_AndSplitsSeries()
     {
-        var created = await CreateAsync(_elif, _kesim, "2026-11-26T07:00:00Z",
+        var created = await CreateAsync(_defne, _kesim, "2026-11-26T07:00:00Z",
             recurrence: new { frequency = "Weekly", intervalWeeks = 1, endsOn = "2026-12-10" });
         var series = await SeriesAsync(Id(created));
         var second = await _api.GetAsync($"/api/v1/manage/appointments/{series[1].Id}", _token);
@@ -218,7 +218,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion14_UndoNoShow_SameDay_CheckedIn_CounterDrops_TakenSlotIsSlotTaken()
     {
-        var created = await CreateAsync(_elif, _kesim, "2026-11-25T09:30:00Z");
+        var created = await CreateAsync(_defne, _kesim, "2026-11-25T09:30:00Z");
         var id = Id(created);
         await AdvanceAsync(Duration.FromMinutes(46));
         await MarkNoShowAsync(id);
@@ -237,10 +237,10 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Criterion14_UndoNoShow_WhenSlotWasGivenAway_IsSlotTaken()
     {
-        var created = await CreateAsync(_elif, _kesim, "2026-11-25T09:30:00Z");
+        var created = await CreateAsync(_defne, _kesim, "2026-11-25T09:30:00Z");
         await AdvanceAsync(Duration.FromMinutes(46));
         await MarkNoShowAsync(Id(created));
-        (await CreateAsync(_elif, _fon, "2026-11-25T09:50:00Z", allowOutside: true)).Status.ShouldBe(201);
+        (await CreateAsync(_defne, _fon, "2026-11-25T09:50:00Z", allowOutside: true)).Status.ShouldBe(201);
 
         var current = await _api.GetAsync($"/api/v1/manage/appointments/{Id(created)}", _token);
         var undone = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{Id(created)}/undo-no-show", new { }, _token, current.ETag);
@@ -253,11 +253,11 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task CheckIn_AllowedFromOneHourBefore_TooEarlyIsInvalidTransition()
     {
-        var early = await CreateAsync(_elif, _kesim, "2026-11-25T12:00:00Z");
+        var early = await CreateAsync(_defne, _kesim, "2026-11-25T12:00:00Z");
         (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{Id(early)}/check-in", new { }, _token, early.ETag))
             .Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
 
-        var soon = await CreateAsync(_elif, _kesim, "2026-11-25T09:30:00Z");
+        var soon = await CreateAsync(_defne, _kesim, "2026-11-25T09:30:00Z");
         var checkedIn = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{Id(soon)}/check-in", new { }, _token, soon.ETag);
         checkedIn.Status.ShouldBe(200);
         checkedIn.Body.GetProperty("status").GetString().ShouldBe("CheckedIn");
@@ -276,8 +276,8 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
         var open = await _api.GetAsync($"/api/v1/manage/calendar?branchId={_merkez}&from=2026-11-29&to=2026-11-29", _token);
         var day = open.Body.GetProperty("days")[0];
         day.GetProperty("isClosed").GetBoolean().ShouldBeFalse();
-        var elif = day.GetProperty("staffHours").EnumerateArray().Single(s => string.Equals(s.GetProperty("staffId").GetString(), _elif, StringComparison.Ordinal));
-        elif.GetProperty("intervals")[0].GetProperty("start").GetString().ShouldBe("10:00");
+        var defne = day.GetProperty("staffHours").EnumerateArray().Single(s => string.Equals(s.GetProperty("staffId").GetString(), _defne, StringComparison.Ordinal));
+        defne.GetProperty("intervals")[0].GetProperty("start").GetString().ShouldBe("10:00");
     }
 
     [Fact]
@@ -292,7 +292,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task StaffRole_SeesOnlyOwnColumnAndAppointments_CannotCancelOrBookForOthers()
     {
-        var elifs = await CreateAsync(_elif, _kesim, "2026-11-26T08:00:00Z");
+        var defnes = await CreateAsync(_defne, _kesim, "2026-11-26T08:00:00Z");
         (await CreateAsync(_zeynep, _kesim, "2026-11-26T08:00:00Z")).Status.ShouldBe(201);
         var token = (await _api.SignInAsync("+905382741905")).Body.GetProperty("accessToken").GetString()!;
 
@@ -301,10 +301,10 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
         calendar.Body.GetProperty("staff").EnumerateArray().Select(s => s.GetProperty("staffId").GetString()).ShouldBe([_zeynep]);
         calendar.Body.GetProperty("appointments").EnumerateArray().Select(a => a.GetProperty("staffId").GetString()).ShouldBe([_zeynep]);
 
-        (await _api.GetAsync($"/api/v1/manage/appointments/{Id(elifs)}", token)).Status.ShouldBe(404, "başkasının randevusu (K)");
-        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{Id(elifs)}/cancel", new { reason = "Other" }, token, elifs.ETag))
+        (await _api.GetAsync($"/api/v1/manage/appointments/{Id(defnes)}", token)).Status.ShouldBe(404, "başkasının randevusu (K)");
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{Id(defnes)}/cancel", new { reason = "Other" }, token, defnes.ETag))
             .Status.ShouldBe(403, "appointment.cancel yok");
-        (await CreateAsync(_elif, _fon, "2026-11-27T08:00:00Z", token: token)).Status.ShouldBe(403, "yalnız kendine");
+        (await CreateAsync(_defne, _fon, "2026-11-27T08:00:00Z", token: token)).Status.ShouldBe(403, "yalnız kendine");
         var own = await CreateAsync(_zeynep, _fon, "2026-11-27T08:00:00Z", token: token);
         own.Status.ShouldBe(201);
         own.Body.GetProperty("appointment").GetProperty("customer").TryGetProperty("phone", out _).ShouldBeFalse("personel maskeli görür");
@@ -329,7 +329,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     public async Task C6_SameIdempotencyKeyTwice_OneAppointment_Replayed()
     {
         var key = new Dictionary<string, string>(StringComparer.Ordinal) { ["Idempotency-Key"] = "0193a8f0-0000-7000-8000-00000000c006" };
-        var body = Body(_elif, _kesim, "2026-11-26T08:00:00Z");
+        var body = Body(_defne, _kesim, "2026-11-26T08:00:00Z");
 
         var first = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/appointments", body, _token, key);
         var second = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/appointments", body, _token, key);
@@ -344,8 +344,8 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task CustomerCard_ListsAppointments_NewestFirst_AndNextAppointment()
     {
-        await CreateAsync(_elif, _kesim, "2026-11-26T08:00:00Z");
-        await CreateAsync(_elif, _boya, "2026-12-03T08:00:00Z");
+        await CreateAsync(_defne, _kesim, "2026-11-26T08:00:00Z");
+        await CreateAsync(_defne, _boya, "2026-12-03T08:00:00Z");
 
         var list = await _api.GetAsync($"/api/v1/manage/customers/{_selin}/appointments?limit=1", _token);
         list.Status.ShouldBe(200);
@@ -364,7 +364,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
     {
         await _api.ScalarAsync<int>("UPDATE platform.subscriptions SET status = 'ReadOnly' RETURNING 1");
 
-        var result = await CreateAsync(_elif, _kesim, "2026-11-26T08:00:00Z");
+        var result = await CreateAsync(_defne, _kesim, "2026-11-26T08:00:00Z");
 
         result.Status.ShouldBe(403);
         result.Body.GetProperty("code").GetString().ShouldBe("subscription_read_only");
@@ -425,7 +425,7 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
             stages,
-            staffIds = new[] { _elif, _zeynep },
+            staffIds = new[] { _defne, _zeynep },
         })).Body.GetProperty("id").GetString()!;
 
     private static object Week() => new

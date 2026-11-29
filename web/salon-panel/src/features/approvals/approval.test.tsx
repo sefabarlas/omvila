@@ -131,11 +131,11 @@ describe('genel bakış (GenelBakis)', () => {
     const flow = await screen.findByRole('region', { name: 'Gün akışı' });
     const rows = await within(flow).findAllByRole('button');
     expect(rows.map((row) => row.textContent)).toEqual([
-      '09:30Ayşe Yılmaz · Saç kesimi · ElifTamamlandı',
-      '10:30Selin Öztürk · Boya · ElifGeldi',
+      '09:30Ayşe Yılmaz · Saç kesimi · DefneTamamlandı',
+      '10:30Selin Öztürk · Boya · DefneGeldi',
       '10:30Ece Koç · Kaş ve kirpik · ZeynepGelmedi',
       '11:00Okan Er · Saç kesimi · MertGeldi',
-      '13:00Derya Şahin · Saç kesimi · ElifOnaylandı',
+      '13:00Derya Şahin · Saç kesimi · DefneOnaylandı',
       '14:00Aslı Kurt · Balyaj · CanOnaylandı',
       '16:00Pınar Yalçın · Cilt bakımı · ZeynepOnay bekliyor',
     ]);

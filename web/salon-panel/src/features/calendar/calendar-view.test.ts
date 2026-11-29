@@ -55,7 +55,7 @@ describe('özet blokları', () => {
       staff: [
         {
           staffId: 's1',
-          fullName: 'Elif Kaya',
+          fullName: 'Defne Kaya',
           calendarColor: '#000',
           appointmentCount: 3,
           hasGapAvailability: false,
@@ -72,7 +72,7 @@ describe('özet blokları', () => {
     expect(summary.next).toEqual({
       inMinutes: 60,
       time: '13:00',
-      line: 'Selin Öztürk · Saç kesimi · Elif',
+      line: 'Selin Öztürk · Saç kesimi · Defne',
     });
     expect(summary.today).toEqual({ appointments: 3, completed: 1 });
   });
@@ -147,7 +147,7 @@ describe('ızgara', () => {
       staff: [
         {
           staffId: 's1',
-          fullName: 'Elif Kaya',
+          fullName: 'Defne Kaya',
           calendarColor: '#000',
           appointmentCount: 0,
           hasGapAvailability: false,

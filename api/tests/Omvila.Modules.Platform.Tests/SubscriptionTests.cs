@@ -23,8 +23,8 @@ public sealed class SubscriptionTests
         subscription.TrialEndsOn.ShouldBe(new LocalDate(2026, 12, 9));
         subscription.CurrentPeriodStart.ShouldBe(SignupDay);
         subscription.CurrentPeriodEnd.ShouldBe(TrialEnd);
-        subscription.TransferCode.ShouldBe("ABN-KE-1125");
-        subscription.CreditTransferCode.ShouldBe("KNT-KE-1125");
+        subscription.TransferCode.ShouldBe("ABN-KD-1125");
+        subscription.CreditTransferCode.ShouldBe("KNT-KD-1125");
         subscription.PaymentMethod.ShouldBeNull();
     }
 
@@ -213,7 +213,7 @@ public sealed class SubscriptionTests
     internal static Subscription Trial() =>
         Subscription.StartTrial(
             Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1"), Brand, Guid.Parse("0193a8f0-0000-7000-8000-0000000000d1"), SignupDay,
-            TrialDays, new TransferCodes("ABN-KE-1125", "KNT-KE-1125"), Now);
+            TrialDays, new TransferCodes("ABN-KD-1125", "KNT-KD-1125"), Now);
 
     private static Subscription Active(LocalDate periodStart)
     {

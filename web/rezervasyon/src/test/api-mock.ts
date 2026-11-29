@@ -5,8 +5,8 @@ import { vi } from 'vitest';
 export function brandFixture(overrides: Partial<PublicBrand> = {}): PublicBrand {
   return {
     id: '0190a000-0000-7000-8000-000000000001',
-    name: 'Kuaför Elif',
-    slug: 'kuafor-elif',
+    name: 'Kuaför Defne',
+    slug: 'kuafor-defne',
     shortDescription: 'Saç, bakım, makyaj',
     logoUrl: null,
     industryLabel: 'Kuaför',

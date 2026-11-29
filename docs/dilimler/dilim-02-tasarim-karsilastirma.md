@@ -43,7 +43,7 @@ Tam sayfa görüntülerde kenar menü pencere yüksekliğinde (900 px) biter; bu
 | Main (hizmet) | Main | MainKoyu | 390 | ✓ | |
 | Personel | Personel | PersonelKoyu | 390 | ✓ | Tasarım görüntüsünde personel listesi boş çıkmış (dışa aktarım hatası); Main ve Masaustu'daki kart deseni esas alındı. |
 | Saat | Saat | SaatKoyu | 390 | ✓ | |
-| DoluGun | DoluGun | DoluGunKoyu | 390 | ≈ | Bekleme listesi formu D5. Tasarımda ilerleme çubuğu ve "Kasım 2026" satırı yok, metin personel adıyla ("Elif Kaya'nın 27 Kasım'da boş saati yok"); uygulamada akışın diğer adımlarıyla aynı üst bölüm ve "26 Kasım için boş saat yok". |
+| DoluGun | DoluGun | DoluGunKoyu | 390 | ≈ | Bekleme listesi formu D5. Tasarımda ilerleme çubuğu ve "Kasım 2026" satırı yok, metin personel adıyla ("Defne Kaya'nın 27 Kasım'da boş saati yok"); uygulamada akışın diğer adımlarıyla aynı üst bölüm ve "26 Kasım için boş saat yok". |
 | Telefon | Telefon | TelefonKoyu | 390 | ✓ | |
 | Kod | Kod | KodKoyu | 390 | ✓ | |
 | Onay | Onay | OnayKoyu | 390 | ✓ | "Fark etmez"de atanan ad kritik akış 2 testinde doğrulanır. |
@@ -66,7 +66,7 @@ Tam sayfa görüntülerde kenar menü pencere yüksekliğinde (900 px) biter; bu
 
 | Adres | Performans | Erişilebilirlik | En iyi uygulamalar | SEO | FCP | LCP | TBT | CLS | İlk yükleme JS (gzip) |
 |---|---|---|---|---|---|---|---|---|---|
-| `/kuafor-elif` | 100 | 100 | 96 | 100 | 0,6 sn | 0,6 sn | 2–4 ms | 0 | 158 KB |
+| `/kuafor-defne` | 100 | 100 | 96 | 100 | 0,6 sn | 0,6 sn | 2–4 ms | 0 | 158 KB |
 | `/r/7Kx2Pq9a` | 100 | 100 | 96 | 50 | 0,9 sn | 0,9 sn | 2–11 ms | 0 | 149 KB |
 
 Bütçe: performans ≥ 0,9, erişilebilirlik ≥ 0,95, LCP ≤ 2,5 sn, CLS ≤ 0,1 geçer. JS ölçütü (< 120 KB gzip) yalnız uyarı ve aşılıyor: iskelette ~133 KB olan aktarım akış ve SMS sayfasıyla 158 KB'a çıktı (T-55 (1), karar bekliyor). `/r` SEO puanı sayfa arama motoruna bilerek kapalı olduğu için düşük (`noindex`).

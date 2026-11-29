@@ -13,7 +13,7 @@ public sealed class PackageTests
     private static readonly Guid Kadikoy = Guid.Parse("0193a8f0-0000-7000-8000-0000000000b2");
     private static readonly Guid Nisantasi = Guid.Parse("0193a8f0-0000-7000-8000-0000000000b3");
     private static readonly Guid Customer = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c2");
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1");
     private static readonly Guid User = Guid.Parse("0193a8f0-0000-7000-8000-0000000000a1");
     private static readonly Guid Fon = Guid.Parse("0193a8f0-0000-7000-8000-0000000000f1");
     private static readonly Guid Kesim = Guid.Parse("0193a8f0-0000-7000-8000-0000000000f2");
@@ -90,7 +90,7 @@ public sealed class PackageTests
         sold.PricePaid.ShouldBe(Money.Try(150000));
         sold.BranchId.ShouldBe(Kadikoy);
         sold.BrandCustomerId.ShouldBe(Customer);
-        sold.SoldByStaffId.ShouldBe(Elif);
+        sold.SoldByStaffId.ShouldBe(Defne);
         sold.SoldByUserId.ShouldBe(User);
         sold.PurchasedUtc.ShouldBe(Now);
         sold.ExpiresOn.ShouldBe(new LocalDate(2027, 2, 20));
@@ -219,7 +219,7 @@ public sealed class PackageTests
     {
         var customerPackage = Guid.Parse("0193a8f0-0000-7000-8000-0000000000d4");
 
-        var entry = CommissionEntry.AccrueSale(new Ids(), Brand, Kadikoy, Elif, customerPackage, Money.Try(150000), 10m, Today, Now);
+        var entry = CommissionEntry.AccrueSale(new Ids(), Brand, Kadikoy, Defne, customerPackage, Money.Try(150000), 10m, Today, Now);
 
         entry.Type.ShouldBe(CommissionType.Sale);
         entry.Status.ShouldBe(CommissionStatus.Accrued);
@@ -229,14 +229,14 @@ public sealed class PackageTests
         entry.Percent.ShouldBe(10m);
         entry.AmountMinor.ShouldBe(15000);
         entry.PeriodYearMonth.ShouldBe(202611);
-        entry.StaffId.ShouldBe(Elif);
+        entry.StaffId.ShouldBe(Defne);
         entry.BranchId.ShouldBe(Kadikoy);
     }
 
     [Fact]
     public void Reverse_PartialAndFull_NegativeReversedEntry_OriginalUnchanged()
     {
-        var sale = CommissionEntry.AccrueSale(new Ids(), Brand, Kadikoy, Elif, Customer, Money.Try(150005), 10m, Today, Now);
+        var sale = CommissionEntry.AccrueSale(new Ids(), Brand, Kadikoy, Defne, Customer, Money.Try(150005), 10m, Today, Now);
         sale.AmountMinor.ShouldBe(15001);
 
         var partial = sale.Reverse(new Ids(10), 90000, new LocalDate(2026, 12, 3), Now);
@@ -305,7 +305,7 @@ public sealed class PackageTests
     }
 
     private static Result<CustomerPackage> Sell(Package package) =>
-        CustomerPackage.Sell(new Ids(1000), package, Kadikoy, Customer, Elif, Today, User, Now);
+        CustomerPackage.Sell(new Ids(1000), package, Kadikoy, Customer, Defne, Today, User, Now);
 
     private static PackageDraft Draft(
         string name = "Fön paketi",

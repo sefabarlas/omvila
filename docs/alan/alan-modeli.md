@@ -156,7 +156,7 @@ Kiracı (tenant). Platform panelinde "Marka", salon tarafında "İşletme" diye 
 
 | Alan | Tip | Not |
 |---|---|---|
-| Name | string(160) | "Kuaför Elif" |
+| Name | string(160) | "Kuaför Defne" |
 | Slug | string(120) | UNIQUE; rezervasyon adresi `omvila.com/{slug}` |
 | IndustryId | uuid | Kayıt ekranındaki "Ne tür bir işletme?" |
 | Status | enum | `Onboarding`, `Active`, `Suspended`, `Archived` |
@@ -245,7 +245,7 @@ Değişmez: bir personelin farklı şubelerdeki aralıkları aynı anda örtüş
 
 ### TimeOff (İzin)
 `StaffId`, `StartUtc`, `EndUtc`, `Type` (`Leave`, `Break`, `Training`, `Sick`, `Other`), `IsAllDay`, `Note?`.
-İzin tüm şubelerde geçerlidir. Var olan randevuların üstüne izin eklenebilir; arayüz etkilenen randevu sayısını gösterir ("Bu tarihlerde Elif'in 5 randevusu var") ve izni kaydettikten sonra o randevulara yönlendirir. İzin randevuları otomatik iptal **etmez**.
+İzin tüm şubelerde geçerlidir. Var olan randevuların üstüne izin eklenebilir; arayüz etkilenen randevu sayısını gösterir ("Bu tarihlerde Defne'nin 5 randevusu var") ve izni kaydettikten sonra o randevulara yönlendirir. İzin randevuları otomatik iptal **etmez**.
 
 ---
 
@@ -588,7 +588,7 @@ Müşteri uygulamasının bildirim listesi (`meListNotifications`) aynı kaydın
 `BrandId?` (`null` = sistem şablonu), `EventCode`, `Channel`, `LanguageCode`, `Subject?`, `Body`, `IsActive`. Salon yalnız izin verilen şablonları ezebilir ("Salon metniniz" / "Sistem şablonu").
 
 ### BrandSmsSender (Gönderen adı)
-Marka başına tek satır. `Name` (son başvuru, 3–11 büyük harf/rakam, ör. `KUAFORELIF`), `Status` (`Pending`, `Approved`, `Rejected`; satır yoksa `None`), `ApprovedName?` (şu an kullanılan onaylı ad; yeni başvuru beklerken veya reddedilince sürer), `SubmittedUtc`, `DecidedUtc?`, `RejectionReason?`. Onaylı ad yoksa mesajlar `OMVILA` adıyla gider (T-64).
+Marka başına tek satır. `Name` (son başvuru, 3–11 büyük harf/rakam, ör. `KUAFORDEFNE`), `Status` (`Pending`, `Approved`, `Rejected`; satır yoksa `None`), `ApprovedName?` (şu an kullanılan onaylı ad; yeni başvuru beklerken veya reddedilince sürer), `SubmittedUtc`, `DecidedUtc?`, `RejectionReason?`. Onaylı ad yoksa mesajlar `OMVILA` adıyla gider (T-64).
 
 ### CreditTransaction (SMS kontör defteri)
 `Type` (`Purchase`, `Consume`, `Refund`, `Grant`, `Expire`), `Amount` (+/−), `BalanceAfter`, `ReferenceType?`, `ReferenceId?`, `UnitPriceMinor?`.
@@ -614,7 +614,7 @@ Google Takvim'e **tek yönlü** aktarım (OMVILA → Google). `CalendarLink`: `S
 Fiyat değerleri yer tutucudur (`[AYLIK FİYAT]`, `[FİYAT]`); kod sabit değer içermez, veriden okur.
 
 ### Subscription
-`BrandId`, `PlanId`, `BillingCycle` (`Monthly`, `Yearly`), `Status` (bkz. durum makinesi), `TrialEndsOn?`, `CurrentPeriodStart`, `CurrentPeriodEnd`, `PastDueSince?`, `ReadOnlySince?`, `CancelAtPeriodEnd`, `CancelledUtc?`, `PaymentMethod` (`Card`, `BankTransfer`), `BranchCount`, `StaffCount`, `TransferCode` (`ABN-KE-1125` biçiminde sabit marka kodu), `CreditTransferCode` (`KNT-…` biçiminde sabit kontör havale kodu; kontör siparişi kaydı yoktur, paket havale bildiriminde seçilir, T-116).
+`BrandId`, `PlanId`, `BillingCycle` (`Monthly`, `Yearly`), `Status` (bkz. durum makinesi), `TrialEndsOn?`, `CurrentPeriodStart`, `CurrentPeriodEnd`, `PastDueSince?`, `ReadOnlySince?`, `CancelAtPeriodEnd`, `CancelledUtc?`, `PaymentMethod` (`Card`, `BankTransfer`), `BranchCount`, `StaffCount`, `TransferCode` (`ABN-KD-1125` biçiminde sabit marka kodu), `CreditTransferCode` (`KNT-…` biçiminde sabit kontör havale kodu; kontör siparişi kaydı yoktur, paket havale bildiriminde seçilir, T-116).
 Kartla ödeme için kart bilgisi OMVILA'da tutulmaz; ödeme sağlayıcısının saklı kart referansı tutulur (sağlayıcı kararı açık soru).
 
 ### SubscriptionInvoice

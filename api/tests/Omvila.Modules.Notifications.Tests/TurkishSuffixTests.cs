@@ -6,7 +6,7 @@ namespace Omvila.Modules.Notifications.Tests;
 public sealed class TurkishSuffixTests
 {
     [Theory]
-    [InlineData("Kuaför Elif", "Kuaför Elif'te")]
+    [InlineData("Kuaför Defne", "Kuaför Defne'de")]
     [InlineData("Berber Ali", "Berber Ali'de")]
     [InlineData("Saç Stüdyo", "Saç Stüdyo'da")]
     [InlineData("Güzel Kadın", "Güzel Kadın'da")]

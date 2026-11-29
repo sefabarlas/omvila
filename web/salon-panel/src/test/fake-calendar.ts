@@ -20,14 +20,14 @@ const tz = 'Europe/Istanbul';
 export const calendarDate = '2026-11-25';
 export const closedSunday = '2026-11-29';
 export const staffIds = {
-  elif: '0193a8f0-0000-7000-8000-0000000000c1',
+  defne: '0193a8f0-0000-7000-8000-0000000000c1',
   mert: '0193a8f0-0000-7000-8000-0000000000c2',
   can: '0193a8f0-0000-7000-8000-0000000000c3',
   zeynep: '0193a8f0-0000-7000-8000-0000000000c4',
 } as const;
 
 const staff = [
-  { staffId: staffIds.elif, fullName: 'Elif Kaya', calendarColor: '#14857A' },
+  { staffId: staffIds.defne, fullName: 'Defne Kaya', calendarColor: '#14857A' },
   { staffId: staffIds.mert, fullName: 'Mert Demir', calendarColor: '#C2410C' },
   { staffId: staffIds.zeynep, fullName: 'Zeynep Aksoy', calendarColor: '#7C3AED' },
   { staffId: staffIds.can, fullName: 'Can Yücel', calendarColor: '#2563EB' },
@@ -102,7 +102,7 @@ const depositRows: Row[] = [
   },
   {
     id: depositAppointmentIds.buse,
-    staffId: staffIds.elif,
+    staffId: staffIds.defne,
     start: '15:30',
     end: '16:30',
     customer: 'Buse Kaya',
@@ -118,7 +118,7 @@ const depositRows: Row[] = [
   },
   {
     id: depositAppointmentIds.nur,
-    staffId: staffIds.elif,
+    staffId: staffIds.defne,
     start: '17:00',
     end: '17:45',
     customer: 'Nur Ateş',
@@ -164,7 +164,7 @@ const depositRows: Row[] = [
 const rows: Row[] = [
   {
     id: appointmentIds.ayse,
-    staffId: staffIds.elif,
+    staffId: staffIds.defne,
     start: '09:30',
     end: '10:15',
     customer: 'Ayşe Yılmaz',
@@ -174,7 +174,7 @@ const rows: Row[] = [
   // Aşamalı Boya (45 + 40 bekleme + 35), kabul kriteri 3.
   {
     id: appointmentIds.selin,
-    staffId: staffIds.elif,
+    staffId: staffIds.defne,
     start: '10:30',
     end: '12:30',
     customer: 'Selin Öztürk',
@@ -184,7 +184,7 @@ const rows: Row[] = [
   },
   {
     id: appointmentIds.derya,
-    staffId: staffIds.elif,
+    staffId: staffIds.defne,
     start: '13:00',
     end: '13:45',
     customer: 'Derya Şahin',
@@ -195,7 +195,7 @@ const rows: Row[] = [
   },
   {
     id: appointmentIds.deryaNext,
-    staffId: staffIds.elif,
+    staffId: staffIds.defne,
     date: '2026-12-23',
     start: '13:00',
     end: '13:45',
@@ -617,7 +617,7 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
 
     if (/^\/api\/v1\/manage\/branches\/[^/]+\/availability\/slots$/.test(path)) {
       const body = (await request.clone().json()) as SlotSearchRequest;
-      const staffId = body.items[0]?.staffId ?? staffIds.elif;
+      const staffId = body.items[0]?.staffId ?? staffIds.defne;
       const staffName = staff.find((m) => m.staffId === staffId)?.fullName ?? '';
       return json(200, {
         timeZone: tz,
@@ -693,7 +693,7 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
       const stored: Stored = {
         row: {
           id: createdAppointmentId,
-          staffId: body.items[0]?.staffId ?? staffIds.elif,
+          staffId: body.items[0]?.staffId ?? staffIds.defne,
           start: local,
           end: local,
           customer: name,
@@ -702,7 +702,7 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
           channel: body.channel,
         },
         date: calendarDate,
-        staffId: body.items[0]?.staffId ?? staffIds.elif,
+        staffId: body.items[0]?.staffId ?? staffIds.defne,
         startUtc: new Date(body.startUtc).toISOString(),
         endUtc: shift(body.startUtc, minutes * 60_000),
         status: 'Confirmed',

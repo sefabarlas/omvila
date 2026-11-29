@@ -10,7 +10,7 @@ public sealed class CommissionTests
 {
     private static readonly Guid Brand = Guid.Parse("0193a8f0-0000-7000-8000-0000000000b1");
     private static readonly Guid Branch = Guid.Parse("0193a8f0-0000-7000-8000-0000000000b2");
-    private static readonly Guid Elif = Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1");
+    private static readonly Guid Defne = Guid.Parse("0193a8f0-0000-7000-8000-0000000000e1");
     private static readonly Guid Item = Guid.Parse("0193a8f0-0000-7000-8000-0000000000f1");
     private static readonly Instant Now = Instant.FromUtc(2026, 11, 25, 9, 5);
 
@@ -74,9 +74,9 @@ public sealed class CommissionTests
     }
 
     [Fact]
-    public void AccrueService_Criterion5_Elif24Percent_AccruedWithCopiedPercentAndLocalPeriod()
+    public void AccrueService_Criterion5_Defne24Percent_AccruedWithCopiedPercentAndLocalPeriod()
     {
-        var entry = CommissionEntry.AccrueService(new Ids(), Brand, Branch, Elif, Item, Money.Try(125000), 24m, new LocalDate(2026, 11, 25), Now);
+        var entry = CommissionEntry.AccrueService(new Ids(), Brand, Branch, Defne, Item, Money.Try(125000), 24m, new LocalDate(2026, 11, 25), Now);
 
         entry.Type.ShouldBe(CommissionType.Service);
         entry.Status.ShouldBe(CommissionStatus.Accrued);
@@ -85,7 +85,7 @@ public sealed class CommissionTests
         entry.AmountMinor.ShouldBe(30000);
         entry.CurrencyCode.ShouldBe("TRY");
         entry.PeriodYearMonth.ShouldBe(202611);
-        entry.StaffId.ShouldBe(Elif);
+        entry.StaffId.ShouldBe(Defne);
         entry.BrandId.ShouldBe(Brand);
         entry.BranchId.ShouldBe(Branch);
         entry.AppointmentItemId.ShouldBe(Item);
@@ -99,15 +99,15 @@ public sealed class CommissionTests
     public void AccrueService_HalfCent_RoundsAwayFromZero()
     {
         // 19.000 × %12,5 = 2.375 ; 19.001 × %12,5 = 2.375,125 → 2.375 ; 19.004 × %12,5 = 2.375,5 → 2.376
-        CommissionEntry.AccrueService(new Ids(), Brand, Branch, Elif, Item, Money.Try(19004), 12.5m, new LocalDate(2027, 1, 1), Now)
+        CommissionEntry.AccrueService(new Ids(), Brand, Branch, Defne, Item, Money.Try(19004), 12.5m, new LocalDate(2027, 1, 1), Now)
             .ShouldSatisfyAllConditions(e => e.AmountMinor.ShouldBe(2376), e => e.PeriodYearMonth.ShouldBe(202701));
     }
 
     [Fact]
     public void AccrueService_InvalidPercent_Throws()
     {
-        Should.Throw<DomainException>(() => CommissionEntry.AccrueService(new Ids(), Brand, Branch, Elif, Item, Money.Try(100), 101m, new LocalDate(2026, 11, 25), Now));
-        Should.Throw<ArgumentNullException>(() => CommissionEntry.AccrueService(null!, Brand, Branch, Elif, Item, Money.Try(100), 10m, new LocalDate(2026, 11, 25), Now));
+        Should.Throw<DomainException>(() => CommissionEntry.AccrueService(new Ids(), Brand, Branch, Defne, Item, Money.Try(100), 101m, new LocalDate(2026, 11, 25), Now));
+        Should.Throw<ArgumentNullException>(() => CommissionEntry.AccrueService(null!, Brand, Branch, Defne, Item, Money.Try(100), 10m, new LocalDate(2026, 11, 25), Now));
     }
 
     [Theory]

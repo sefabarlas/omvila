@@ -24,7 +24,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
     private string _token = null!;
     private string _brandId = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _balyaj = null!;
     private int _requests;
 
@@ -41,11 +41,11 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
         // Sahte SMS günlüğü ResetAsync ile boşalmaz: bu sınıfın müşteri telefonlarının eski kayıtları silinir.
         await _api.ScalarAsync<long>(
             $"WITH d AS (DELETE FROM infra.dev_sms_log WHERE phone_e164 IN ('{RiskyPhone}', '{OtherPhone}') RETURNING 1) SELECT count(*) FROM d");
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _brandId = session.GetProperty("brand").GetProperty("id").GetString()!;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -53,12 +53,12 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
 
         (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/bank-account", new
         {
-            accountHolderName = "Elif Kaya",
+            accountHolderName = "Defne Kaya",
             bankName = "Ziraat Bankası",
             iban = "TR29 0006 4000 0011 2345 6789 01",
             transferCodePrefix = "OMV",
@@ -74,7 +74,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit", percent = 30 },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
 
         // Marka varsayılanı RiskyCustomersOnly, eşik 2: bu müşteri kapora öder, diğeri ödemez.
@@ -302,7 +302,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
         await DispatchAsync();
         (await _api.ScalarAsync<string>(
             $"SELECT body FROM infra.dev_sms_log WHERE phone_e164 = '{RiskyPhone}' AND body LIKE '%iptal etti%'"))
-            .ShouldBe("Kuaför Elif, Cum 27 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. omvila.com/kuafor-elif");
+            .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. omvila.com/kuafor-defne");
 
         var refunded = await RefundAsync(id, cancelled.ETag, new { amount = new { amountMinor = 84000, currency = "TRY" } }, _token);
 
@@ -382,7 +382,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
         detail.GetProperty("status").GetString().ShouldBe("Cancelled");
         detail.GetProperty("cancellation").GetProperty("reason").GetString().ShouldBe("DepositNotReceived");
         (await _api.ScalarAsync<string>($"SELECT body FROM infra.dev_sms_log WHERE phone_e164 = '{RiskyPhone}' AND body LIKE '%gelmediği için%'"))
-            .ShouldBe("Kuaför Elif: 840 TL kapora 2 saat içinde gelmediği için Cum 27 Kas 14:30 randevunuz iptal edildi. Havale yaptıysanız salonu arayın.");
+            .ShouldBe("Kuaför Defne: 840 TL kapora 2 saat içinde gelmediği için Cum 27 Kas 14:30 randevunuz iptal edildi. Havale yaptıysanız salonu arayın.");
         (await _api.ScalarAsync<string>(
             "SELECT array_to_string(channel_plan, ',') || '|' || credits_consumed || '|' || status FROM notifications.notification_outbox WHERE event_code = 'deposit.not_received'"))
             .ShouldBe("Sms|1|Sent", "yalnız SMS, tek parça");
@@ -489,7 +489,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
     private async Task<ManageApi.Response> CreateAsync(string phone, string fullName, string startUtc) =>
         await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", new
         {
-            items = new[] { new { serviceId = _balyaj, staffId = _elif } },
+            items = new[] { new { serviceId = _balyaj, staffId = _defne } },
             sameStaffForAll = true,
             startUtc,
             fullName,

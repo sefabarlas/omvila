@@ -28,7 +28,7 @@ public sealed class AvailabilitySnapshotLoaderTests(PostgresFixture db) : IAsync
             // Mert Nişantaşı'nda perşembe 10:30–11:15 ve 11:15–12:00.
             (_data.Mert, _data.Nisantasi, At(Thursday, 10, 30)),
             (_data.Mert, _data.Nisantasi, At(Thursday, 11, 15)),
-            (_data.Elif, _data.Merkez, At(Thursday, 14, 0)),
+            (_data.Defne, _data.Merkez, At(Thursday, 14, 0)),
         ], Ct);
     }
 
@@ -53,13 +53,13 @@ public sealed class AvailabilitySnapshotLoaderTests(PostgresFixture db) : IAsync
             (_data.Nisantasi, new Interval(At(Thursday, 10, 30), At(Thursday, 11, 15))),
             (_data.Nisantasi, new Interval(At(Thursday, 11, 15), At(Thursday, 12, 0))),
         ], ignoreOrder: true);
-        snapshot.Staff[_data.Elif].TimeOffs.ShouldBe([new Interval(At(Thursday.PlusDays(1), 0, 0), At(Thursday.PlusDays(2), 0, 0))]);
+        snapshot.Staff[_data.Defne].TimeOffs.ShouldBe([new Interval(At(Thursday.PlusDays(1), 0, 0), At(Thursday.PlusDays(2), 0, 0))]);
 
         snapshot.Services[_data.Haircut].OffersByStaff.Count.ShouldBe(StaffCount, "sahip hizmeti vermiyor");
         var color = snapshot.Services[_data.Color];
         color.MinNoticeMinutes.ShouldBe(30);
-        color.OffersByStaff.Keys.ShouldBe([_data.Elif]);
-        color.OffersByStaff[_data.Elif].Stages.Select(s => (s.DurationMinutes, s.StaffBusy)).ShouldBe([(45, true), (40, false), (45, true)], "özel süre 130 son personel-meşgul aşamaya");
+        color.OffersByStaff.Keys.ShouldBe([_data.Defne]);
+        color.OffersByStaff[_data.Defne].Stages.Select(s => (s.DurationMinutes, s.StaffBusy)).ShouldBe([(45, true), (40, false), (45, true)], "özel süre 130 son personel-meşgul aşamaya");
         snapshot.Transfers.Between(_data.Nisantasi, _data.Merkez).ShouldBe(Duration.FromMinutes(30));
     }
 
@@ -73,14 +73,14 @@ public sealed class AvailabilitySnapshotLoaderTests(PostgresFixture db) : IAsync
     }
 
     [Fact]
-    public async Task Criterion16_RealData_SundayOpenedByOverride_ElifOnTimeOffFriday()
+    public async Task Criterion16_RealData_SundayOpenedByOverride_DefneOnTimeOffFriday()
     {
         var snapshot = (await LoadAsync(Thursday, Sunday, [_data.Haircut], null))!;
-        var elif = AvailabilityRequest.Create([new RequestedItem(_data.Haircut, _data.Elif)], false, AvailabilityMode.Public).Value;
+        var defne = AvailabilityRequest.Create([new RequestedItem(_data.Haircut, _data.Defne)], false, AvailabilityMode.Public).Value;
 
-        var days = AvailabilityEngine.GetDays(snapshot, elif, Thursday, Sunday);
+        var days = AvailabilityEngine.GetDays(snapshot, defne, Thursday, Sunday);
 
-        // Elif'in pazar saati yok; "Yalnızca bu gün için aç" (11:00–16:00) onu da açar (M7). Cuma izinli.
+        // Defne'nin pazar saati yok; "Yalnızca bu gün için aç" (11:00–16:00) onu da açar (M7). Cuma izinli.
         days.Select(d => (d.IsClosed, d.HasAvailability)).ShouldBe([(false, true), (false, false), (false, true), (false, true)]);
         days[0].FirstSlot!.LocalTime.ShouldBe(new LocalTime(10, 0));
         days[3].FirstSlot!.LocalTime.ShouldBe(new LocalTime(11, 0));
@@ -96,7 +96,7 @@ public sealed class AvailabilitySnapshotLoaderTests(PostgresFixture db) : IAsync
 
         slot.IsAvailable.ShouldBeTrue();
         var assigned = slot.Candidate!.Items[0].StaffId;
-        assigned.ShouldNotBe(_data.Elif, "Elif 14:00'te dolu");
+        assigned.ShouldNotBe(_data.Defne, "Defne 14:00'te dolu");
         assigned.ShouldNotBe(_data.Mert, "Mert'in o gün meşguliyeti var");
         assigned.ShouldBe(_data.Staff.Skip(2).Min());
     }
@@ -104,7 +104,7 @@ public sealed class AvailabilitySnapshotLoaderTests(PostgresFixture db) : IAsync
     [Fact]
     public async Task StaffFilter_AndUnknownBranch()
     {
-        (await LoadAsync(Thursday, Thursday, [_data.Haircut], [_data.Elif]))!.Staff.Keys.ShouldBe([_data.Elif]);
+        (await LoadAsync(Thursday, Thursday, [_data.Haircut], [_data.Defne]))!.Staff.Keys.ShouldBe([_data.Defne]);
         (await _data.InBrandAsync(
             sp => sp.GetRequiredService<AvailabilitySnapshotLoader>().LoadAsync(_data.BrandId, Guid.Parse("0193a8f0-0000-7000-8000-0000000000ff"), Thursday, Thursday, [_data.Haircut], null, Ct),
             Ct)).ShouldBeNull();
@@ -113,9 +113,9 @@ public sealed class AvailabilitySnapshotLoaderTests(PostgresFixture db) : IAsync
     [Fact]
     public async Task QueryCount_IsIndependentOfDaysStaffAndServices()
     {
-        await LoadAsync(Thursday, Thursday, [_data.Haircut], [_data.Elif]);
+        await LoadAsync(Thursday, Thursday, [_data.Haircut], [_data.Defne]);
         _counter.Reset();
-        await LoadAsync(Thursday, Thursday, [_data.Haircut], [_data.Elif]);
+        await LoadAsync(Thursday, Thursday, [_data.Haircut], [_data.Defne]);
         var small = _counter.Count;
 
         _counter.Reset();

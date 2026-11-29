@@ -22,13 +22,13 @@ type State =
   | { kind: 'failed' }
   | { kind: 'ready'; invite: ReviewInvite; justSent: boolean };
 
-/** "Kuaför Elif'te nasıldı?"; ek kurulamayan adda "Randevunuz nasıldı?". */
+/** "Kuaför Defne'de nasıldı?"; ek kurulamayan adda "Randevunuz nasıldı?". */
 function question(brandName: string): string {
   const located = withLocative(brandName);
   return located ? `${located} nasıldı?` : 'Randevunuz nasıldı?';
 }
 
-/** "Boya ve fön · Elif Kaya · 12 Kasım". */
+/** "Boya ve fön · Defne Kaya · 12 Kasım". */
 function subtitle(invite: ReviewInvite): string {
   const date = toBranchDate(new Date(invite.appointmentStartUtc), invite.timeZone);
   return [invite.serviceNames.join(', '), invite.staff?.name, formatDate(date, 'dayMonth')]

@@ -19,7 +19,7 @@ test('değerlendirmeye yanıt: kart "Yanıtınız" bloğuyla Tümü filtresinde'
   await expect(
     page
       .getByRole('article', { name: 'Ece Koç değerlendirmesi' })
-      .getByText('Yanıtınız · Elif Kaya'),
+      .getByText('Yanıtınız · Defne Kaya'),
   ).toBeVisible();
 });
 

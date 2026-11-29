@@ -21,24 +21,24 @@ describe('salon sayfası', () => {
       request.url.endsWith('/catalog') ? json(200, catalogFixture()) : json(200, brandFixture()),
     );
 
-    render(await SalonPage(props('kuafor-elif')));
+    render(await SalonPage(props('kuafor-defne')));
     expect(await screen.findByRole('heading', { name: 'Hizmet seçin' })).toBeTruthy();
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeTruthy();
     expect(screen.getByText('Kuaför · Saç, bakım, makyaj')).toBeTruthy();
     expect(screen.getByText('Moda Cad. 42, Kadıköy · İstanbul')).toBeTruthy();
     expect(screen.queryByText(/online randevu almıyor/)).toBeNull();
-    expect(calls[0]?.url).toBe('http://localhost:4010/api/v1/public/brands/kuafor-elif');
+    expect(calls[0]?.url).toBe('http://localhost:4010/api/v1/public/brands/kuafor-defne');
     expect(calls[0]?.headers.get('X-Client')).toBe('booking-page');
   });
 
   it('online randevu kapalıysa durumu ve arama bağlantısını gösterir', async () => {
     mockApi(() => json(200, brandFixture({ bookingEnabled: false })));
 
-    render(await SalonPage(props('kuafor-elif')));
+    render(await SalonPage(props('kuafor-defne')));
 
     const status = screen.getByRole('status');
-    expect(status.textContent).toContain('Kuaför Elif şu an online randevu almıyor.');
+    expect(status.textContent).toContain('Kuaför Defne şu an online randevu almıyor.');
     expect(status.textContent).toContain('Randevu için salonu arayabilirsiniz.');
     const call = screen.getByRole('link', { name: 'Salonu ara' });
     expect(call.getAttribute('href')).toBe('tel:+905321234567');
@@ -61,7 +61,7 @@ describe('salon sayfası', () => {
       ),
     );
 
-    render(await SalonPage(props('kuafor-elif')));
+    render(await SalonPage(props('kuafor-defne')));
 
     expect(screen.getByRole('link', { name: 'Kadıköy şubesini ara' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Bostancı şubesini ara' })).toBeTruthy();
@@ -76,7 +76,7 @@ describe('salon sayfası', () => {
 
   it('sözleşme desenine uymayan adı API’ye sormadan bulunamadı sayar', async () => {
     const calls = mockApi(() => json(200, brandFixture()));
-    await expect(SalonPage(props('Kuafor_Elif'))).rejects.toThrow('notFound');
+    await expect(SalonPage(props('Kuafor_Defne'))).rejects.toThrow('notFound');
     expect(calls).toHaveLength(0);
   });
 
@@ -85,25 +85,25 @@ describe('salon sayfası', () => {
       () =>
         new Response(null, {
           status: 301,
-          headers: { Location: '/api/v1/public/brands/elif-guzellik' },
+          headers: { Location: '/api/v1/public/brands/defne-guzellik' },
         }),
     );
-    await expect(SalonPage(props('kuafor-elif'))).rejects.toThrow(
-      'permanentRedirect /elif-guzellik',
+    await expect(SalonPage(props('kuafor-defne'))).rejects.toThrow(
+      'permanentRedirect /defne-guzellik',
     );
     expect(calls[0]?.redirect).toBe('manual');
   });
 
   it('yönlendirme izlenip başka ad gelirse de yönlendirir', async () => {
-    mockApi(() => json(200, brandFixture({ slug: 'elif-guzellik' })));
-    await expect(SalonPage(props('kuafor-elif'))).rejects.toThrow(
-      'permanentRedirect /elif-guzellik',
+    mockApi(() => json(200, brandFixture({ slug: 'defne-guzellik' })));
+    await expect(SalonPage(props('kuafor-defne'))).rejects.toThrow(
+      'permanentRedirect /defne-guzellik',
     );
   });
 
   it('5xx hatayı error.tsx’e bırakır', async () => {
     mockApi(() => problem(503, 'try_again'));
-    await expect(SalonPage(props('kuafor-elif'))).rejects.toThrow('publicGetBrand 503');
+    await expect(SalonPage(props('kuafor-defne'))).rejects.toThrow('publicGetBrand 503');
   });
 });
 
@@ -111,28 +111,28 @@ describe('salon sayfası metadatası', () => {
   it('Open Graph etiketlerini salondan üretir', async () => {
     mockApi(() => json(200, brandFixture({ logoUrl: 'https://cdn.example.test/logo.png' })));
 
-    const metadata = await generateMetadata(props('kuafor-elif'));
+    const metadata = await generateMetadata(props('kuafor-defne'));
 
-    expect(metadata.title).toBe('Kuaför Elif · Online randevu');
+    expect(metadata.title).toBe('Kuaför Defne · Online randevu');
     expect(metadata.description).toBe('Saç, bakım, makyaj');
-    expect(metadata.alternates?.canonical).toBe('http://localhost:3000/kuafor-elif');
+    expect(metadata.alternates?.canonical).toBe('http://localhost:3000/kuafor-defne');
     expect(metadata.openGraph).toMatchObject({
       type: 'website',
       locale: 'tr_TR',
       siteName: 'OMVILA',
-      title: 'Kuaför Elif · Online randevu',
-      url: 'http://localhost:3000/kuafor-elif',
-      images: [{ url: 'https://cdn.example.test/logo.png', alt: 'Kuaför Elif' }],
+      title: 'Kuaför Defne · Online randevu',
+      url: 'http://localhost:3000/kuafor-defne',
+      images: [{ url: 'https://cdn.example.test/logo.png', alt: 'Kuaför Defne' }],
     });
   });
 
   it('açıklama ve logo yoksa varsayılan metni kullanır, görsel eklemez', async () => {
     mockApi(() => json(200, brandFixture({ shortDescription: null })));
 
-    const metadata = await generateMetadata(props('kuafor-elif'));
+    const metadata = await generateMetadata(props('kuafor-defne'));
 
     expect(metadata.description).toBe(
-      'Kuaför Elif için hizmetinizi ve saatinizi seçin, üye olmadan randevu alın.',
+      'Kuaför Defne için hizmetinizi ve saatinizi seçin, üye olmadan randevu alın.',
     );
     expect(metadata.openGraph).not.toHaveProperty('images');
     expect(metadata.twitter).not.toHaveProperty('images');

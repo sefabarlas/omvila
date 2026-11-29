@@ -98,7 +98,7 @@ Oluşturma uçları `Idempotency-Key` başlığı ister. Aynı anahtarla gelen t
 Aynı transaction'da eski segmentler `is_active = false`, yeni segmentler `is_active = true`. Kısıt yalnız aktifleri kapsadığı için randevu kendi eski saatiyle çakışmaz. Kilitler eski ve yeni günlerin ikisi için alınır.
 
 ## Panelden elle ekleme
-Salon personeli çalışma saati dışına randevu ekleyebilir ("Elif için boş saatler" önerir ama zorlamaz). İzin ve çalışma saati ihlali panelde **uyarı**dır, ikinci onayla geçilir (`allowOutsideWorkingHours: true`). Çakışma ise **asla** geçilemez: kısıt panel için de geçerlidir.
+Salon personeli çalışma saati dışına randevu ekleyebilir ("Defne için boş saatler" önerir ama zorlamaz). İzin ve çalışma saati ihlali panelde **uyarı**dır, ikinci onayla geçilir (`allowOutsideWorkingHours: true`). Çakışma ise **asla** geçilemez: kısıt panel için de geçerlidir.
 
 ## Zorunlu testler
 

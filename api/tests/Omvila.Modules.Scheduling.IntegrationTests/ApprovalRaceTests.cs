@@ -110,7 +110,7 @@ public sealed class ApprovalRaceTests(PostgresFixture db) : IAsyncLifetime
     {
         await using var scope = _services.CreateAsyncScope();
         var session = await BeginAsync(scope, TenantScope.ForBrand(_data.BrandId));
-        var slot = new SlotRequest(_data.Merkez, At(Thursday, 15, 0), [new RequestedItem(_data.Haircut, _data.Elif)], SameStaffForAll: false, AvailabilityMode.Public);
+        var slot = new SlotRequest(_data.Merkez, At(Thursday, 15, 0), [new RequestedItem(_data.Haircut, _data.Defne)], SameStaffForAll: false, AvailabilityMode.Public);
         var written = await scope.ServiceProvider.GetRequiredService<AppointmentWriter>().CreateAsync(
             new CreateAppointmentCommand(
                 _data.BrandId, slot, Guid.Parse("0193a8f0-0000-7000-8000-00000000cc01"), Guid.Parse("0193a8f0-0000-7000-8000-00000000cc02"),

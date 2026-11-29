@@ -19,7 +19,7 @@ public sealed class BranchTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var list = await _api.GetAsync("/api/v1/manage/branches", _token);
         _merkez = list.Body.GetProperty("items")[0].GetProperty("id").GetString()!;
     }

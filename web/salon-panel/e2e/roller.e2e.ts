@@ -47,8 +47,8 @@ test('son işletme sahibi başka role alınamaz', async ({ page }) => {
       : route.fallback(),
   );
   await page.goto('/ayarlar/roller');
-  await page.getByRole('button', { name: 'Elif Kaya: düzenle' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Elif Kaya' });
+  await page.getByRole('button', { name: 'Defne Kaya: düzenle' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Defne Kaya' });
   await dialog.getByRole('combobox', { name: 'Rol' }).selectOption('Staff');
   await dialog.getByRole('checkbox', { name: 'Kadıköy' }).check();
   await dialog.getByRole('button', { name: 'Kaydet' }).click();

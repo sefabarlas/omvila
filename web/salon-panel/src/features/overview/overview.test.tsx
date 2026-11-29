@@ -30,17 +30,21 @@ describe('kurulum', () => {
         .getByRole('link', { name: /Çalışma saatlerinizi girin/ })
         .getAttribute('href'),
     ).toBe('/ayarlar/sube');
-    expect(await screen.findByText('omvila.com/kuafor-elif')).toBeTruthy();
+    expect(await screen.findByText('omvila.com/kuafor-defne')).toBeTruthy();
     expect(screen.getByText('Merkez şubesi · 2 dk')).toBeTruthy();
   });
 
   it('"Sonra yaparım" ilk hafta görünümüne geçer ve tarayıcıda hatırlanır', async () => {
     renderApp('/');
     await userEvent.click(await screen.findByRole('button', { name: 'Sonra yaparım' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'İyi günler, Elif' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'İyi günler, Defne' }),
+    ).toBeTruthy();
     cleanup();
     renderApp('/');
-    expect(await screen.findByRole('heading', { level: 1, name: 'İyi günler, Elif' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'İyi günler, Defne' }),
+    ).toBeTruthy();
   });
 });
 
@@ -57,7 +61,9 @@ describe('ilk hafta', () => {
       calls,
     });
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'İyi günler, Elif' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'İyi günler, Defne' }),
+    ).toBeTruthy();
     expect(screen.getByText('Çarşamba, 25 Kasım · Merkez')).toBeTruthy();
     // Takvim ve kuyruk yüklenince boş gün: bağlantı kartı ve ilk hafta blokları.
     expect(await screen.findByText('Kurulum tamam')).toBeTruthy();
@@ -66,7 +72,7 @@ describe('ilk hafta', () => {
     expect(within(summary).getByText('—')).toBeTruthy();
 
     await userEvent.click(screen.getByRole('button', { name: 'Kopyala' }));
-    expect(writeText).toHaveBeenCalledWith('https://omvila.com/kuafor-elif');
+    expect(writeText).toHaveBeenCalledWith('https://omvila.com/kuafor-defne');
     expect(await screen.findByText('Bağlantı kopyalandı')).toBeTruthy();
     expect(calls['/api/v1/manage/onboarding/events']?.[0]).toEqual({ event: 'BookingLinkCopied' });
   });
@@ -108,7 +114,7 @@ describe('bu hafta doluluk', () => {
     const card = screen.getByRole('region', { name: 'Bu hafta doluluk' });
     const meters = within(card).getAllByRole('meter');
     expect(meters.map((m) => m.getAttribute('aria-label'))).toEqual([
-      'Elif Kaya doluluk',
+      'Defne Kaya doluluk',
       'Mert Demir doluluk',
       'Can Yücel doluluk',
       'Zeynep Aksoy doluluk',

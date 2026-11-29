@@ -26,7 +26,7 @@ public sealed class BankAccountTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
         _ownerStaffId = session.GetProperty("membership").GetProperty("staffId").GetString()!;
@@ -57,7 +57,7 @@ public sealed class BankAccountTests(PostgresFixture db) : IAsyncLifetime
         saved.Status.ShouldBe(200, saved.Body.ToString());
         saved.Body.GetProperty("configured").GetBoolean().ShouldBeTrue();
         saved.Body.GetProperty("isActive").GetBoolean().ShouldBeTrue();
-        saved.Body.GetProperty("accountHolderName").GetString().ShouldBe("Elif Kaya");
+        saved.Body.GetProperty("accountHolderName").GetString().ShouldBe("Defne Kaya");
         saved.Body.GetProperty("ibanMasked").GetString().ShouldBe("TR29 •••• 6789 01");
         saved.Body.GetProperty("ibanLast4").GetString().ShouldBe("8901");
         saved.Body.GetProperty("updatedUtc").GetString().ShouldNotBeNull();
@@ -78,11 +78,11 @@ public sealed class BankAccountTests(PostgresFixture db) : IAsyncLifetime
     {
         var first = await _api.WriteAsync(HttpMethod.Put, Path, Body(iban: ValidIban), _token, "W/\"0\"");
 
-        var updated = await _api.WriteAsync(HttpMethod.Put, Path, Body(iban: null, prefix: "ELIF", window: 240), _token, first.ETag);
+        var updated = await _api.WriteAsync(HttpMethod.Put, Path, Body(iban: null, prefix: "DEFNE", window: 240), _token, first.ETag);
 
         updated.Status.ShouldBe(200, updated.Body.ToString());
         updated.Body.GetProperty("ibanMasked").GetString().ShouldBe("TR29 •••• 6789 01");
-        updated.Body.GetProperty("transferCodePrefix").GetString().ShouldBe("ELIF");
+        updated.Body.GetProperty("transferCodePrefix").GetString().ShouldBe("DEFNE");
         updated.Body.GetProperty("transferWindowMinutes").GetInt32().ShouldBe(240);
 
         var stale = await _api.WriteAsync(HttpMethod.Put, Path, Body(iban: null), _token, first.ETag);
@@ -215,6 +215,6 @@ public sealed class BankAccountTests(PostgresFixture db) : IAsyncLifetime
             new Dictionary<string, string>(StringComparer.Ordinal) { ["Idempotency-Key"] = $"0193a8f0-0000-7000-8000-{++_requests:D12}" });
 
     private static object Body(string? iban, string prefix = "OMV", int window = 120) => iban is null
-        ? new { accountHolderName = "Elif Kaya", bankName = "Ziraat Bankası", transferCodePrefix = prefix, transferWindowMinutes = window }
-        : new { accountHolderName = "Elif Kaya", bankName = "Ziraat Bankası", iban, transferCodePrefix = prefix, transferWindowMinutes = window };
+        ? new { accountHolderName = "Defne Kaya", bankName = "Ziraat Bankası", transferCodePrefix = prefix, transferWindowMinutes = window }
+        : new { accountHolderName = "Defne Kaya", bankName = "Ziraat Bankası", iban, transferCodePrefix = prefix, transferWindowMinutes = window };
 }

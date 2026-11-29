@@ -25,13 +25,13 @@ class ReviewTarget {
   /// Değerlendirme bağlantısının kodu.
   final String? accessCode;
 
-  /// "Kuaför Elif".
+  /// "Kuaför Defne".
   final String brandName;
 
   /// "Boya ve fön".
   final List<String> serviceNames;
 
-  /// "Elif Kaya"; personelsiz randevuda null.
+  /// "Defne Kaya"; personelsiz randevuda null.
   final String? staffName;
 
   /// Randevu başlangıcı.

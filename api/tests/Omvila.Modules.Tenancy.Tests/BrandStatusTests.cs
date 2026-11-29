@@ -25,7 +25,7 @@ public sealed class BrandStatusTests
     [Fact]
     public void Platform_CannotChangeOnboardingBrand_OrSetTheSameStatus()
     {
-        var onboarding = Brand.Register(Guid.Parse("0193a8f0-0000-7000-8000-00000000000a"), "Kuaför Elif", Slug.Create("kuafor-elif").Value, "hair_salon", "TRY", Now);
+        var onboarding = Brand.Register(Guid.Parse("0193a8f0-0000-7000-8000-00000000000a"), "Kuaför Defne", Slug.Create("kuafor-defne").Value, "hair_salon", "TRY", Now);
 
         var fromOnboarding = onboarding.ChangeStatusByPlatform(BrandStatus.Suspended);
         fromOnboarding.Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);

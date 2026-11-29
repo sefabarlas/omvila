@@ -45,10 +45,10 @@ internal sealed class Subscription
     /// <summary>Son kullanılan ödeme yolu; henüz ödeme yoksa boş.</summary>
     public SubscriptionPaymentMethod? PaymentMethod { get; private set; }
 
-    /// <summary>Sabit abonelik havale kodu (ABN-KE-1125); her dönem aynı.</summary>
+    /// <summary>Sabit abonelik havale kodu (ABN-KD-1125); her dönem aynı.</summary>
     public string TransferCode { get; private set; } = string.Empty;
 
-    /// <summary>Sabit kontör havale kodu (KNT-KE-1125; T-116).</summary>
+    /// <summary>Sabit kontör havale kodu (KNT-KD-1125; T-116).</summary>
     public string CreditTransferCode { get; private set; } = string.Empty;
 
     public int BranchCount { get; private set; }

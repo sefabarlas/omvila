@@ -5,7 +5,7 @@ using Omvila.Modules.Scheduling.Domain.Availability;
 namespace Omvila.Modules.Scheduling.Tests.Availability;
 
 /// <summary>
-/// Müsaitlik anlık görüntüsü kurucusu (tasarım verisi: Kuaför Elif, Kadıköy ve Nişantaşı). Varsayılan: şube pazartesi–
+/// Müsaitlik anlık görüntüsü kurucusu (tasarım verisi: Kuaför Defne, Kadıköy ve Nişantaşı). Varsayılan: şube pazartesi–
 /// cumartesi 10:00–20:00, pazar kapalı; personel şube saatlerinde çalışır; şimdi Pzt 23 Kas 2026 08:00; MinNotice 0,
 /// MaxAdvance 60, ızgara 15 dk, geçiş 30 dk.
 /// </summary>
@@ -13,7 +13,7 @@ internal sealed class Scenario
 {
     public static readonly Guid Kadikoy = Guid.Parse("0193a8f0-0000-7000-8000-0000000000b1");
     public static readonly Guid Nisantasi = Guid.Parse("0193a8f0-0000-7000-8000-0000000000b2");
-    public static readonly Guid Elif = Offers.Elif;
+    public static readonly Guid Defne = Offers.Defne;
     public static readonly Guid Zeynep = Offers.Zeynep;
     public static readonly Guid Mert = Guid.Parse("0193a8f0-0000-7000-8000-00000000e13b");
     public static readonly Guid Customer = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1");

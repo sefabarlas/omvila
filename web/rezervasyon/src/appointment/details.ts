@@ -15,7 +15,7 @@ export function durationMinutes(appointment: Pick<PublicAppointment, 'startUtc' 
   );
 }
 
-/** Kalemlerdeki personel adları, tekrarsız: "Elif Kaya". */
+/** Kalemlerdeki personel adları, tekrarsız: "Defne Kaya". */
 export function staffNames(appointment: PublicAppointment): string | null {
   const names = [
     ...new Set(appointment.items.map((item) => item.staffName).filter((name) => name != null)),
@@ -23,7 +23,7 @@ export function staffNames(appointment: PublicAppointment): string | null {
   return names.length > 0 ? names.join(', ') : null;
 }
 
-/** "Saç kesimi, Fön · Elif Kaya · 1 sa 15 dk". */
+/** "Saç kesimi, Fön · Defne Kaya · 1 sa 15 dk". */
 export function detailsLine(appointment: PublicAppointment): string {
   return [
     appointment.items.map((item) => item.serviceName).join(', '),

@@ -172,7 +172,7 @@ void main() {
 
   test('Türkçe büyük harf ve baş harfler', () {
     expect(toUpperTr('Sıradaki'), 'SIRADAKİ');
-    expect(initials('Kuaför Elif'), 'KE');
+    expect(initials('Kuaför Defne'), 'KD');
     expect(initials('ilker şahin'), 'İŞ');
   });
 }

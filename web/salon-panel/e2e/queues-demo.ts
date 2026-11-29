@@ -16,14 +16,14 @@ const corsJson = (body: unknown, status = 200) => ({
 
 const nowUtc = new Date(demoNow).toISOString();
 const branchId = '0193a8f0-0000-7000-8000-0000000000b1';
-const elif = { id: '0193a8f0-0000-7000-8000-0000000000c1', name: 'Elif Kaya' };
+const defne = { id: '0193a8f0-0000-7000-8000-0000000000c1', name: 'Defne Kaya' };
 const mert = { id: '0193a8f0-0000-7000-8000-0000000000c2', name: 'Mert Demir' };
 
 // [ad, hizmet, personel, katılma (yerel), günler, saat dilimleri]
-type DemoEntry = [string, string, typeof elif | null, string, string[], string[]];
+type DemoEntry = [string, string, typeof defne | null, string, string[], string[]];
 const demoEntries: DemoEntry[] = [
-  ['Nur Ateş', 'Fön', elif, '2026-11-22T10:00', ['2026-11-26', '2026-11-27'], ['Morning']],
-  ['Tuğba Er', 'Keratin', elif, '2026-11-19T15:30', [], ['Afternoon', 'Evening']],
+  ['Nur Ateş', 'Fön', defne, '2026-11-22T10:00', ['2026-11-26', '2026-11-27'], ['Morning']],
+  ['Tuğba Er', 'Keratin', defne, '2026-11-19T15:30', [], ['Afternoon', 'Evening']],
   ['Kaan Polat', 'Sakal ve kesim', mert, '2026-11-23T12:00', ['2026-11-28'], []],
   ['İrem Sarı', 'Manikür', null, '2026-11-24T18:00', [], []],
 ];
@@ -55,8 +55,8 @@ const waitlistItems = demoEntries.map(([fullName, service, staff, joined, dates,
           status: 'Pending',
           startUtc: '2026-11-26T08:00:00Z',
           endUtc: '2026-11-26T08:45:00Z',
-          staffId: elif.id,
-          staffName: elif.name,
+          staffId: defne.id,
+          staffName: defne.name,
           offeredUtc: '2026-11-25T09:06:00Z',
           holdExpiresUtc: '2026-11-25T09:21:00Z',
         }

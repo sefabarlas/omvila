@@ -21,7 +21,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _fon = null!;
     private string _kesim = null!;
     private string _customer = null!;
@@ -36,10 +36,10 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
             ["Auth:PublicBookingTokenMinutes"] = "600000",
         });
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -47,14 +47,14 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
-        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24, sale_commission_percent = 5 WHERE id = '{_elif}' RETURNING 1");
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
+        await _api.ScalarAsync<int>($"UPDATE tenancy.staff SET service_commission_percent = 24, sale_commission_percent = 5 WHERE id = '{_defne}' RETURNING 1");
 
         // KK8: Fön her zaman kapora ister; paketten düşülünce istenmez.
         (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/bank-account", new
         {
-            accountHolderName = "Elif Kaya",
+            accountHolderName = "Defne Kaya",
             bankName = "Ziraat Bankası",
             iban = "TR29 0006 4000 0011 2345 6789 01",
             transferCodePrefix = "OMV",
@@ -80,7 +80,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         body.GetProperty("status").GetString().ShouldBe("Active");
         body.GetProperty("price").GetProperty("amountMinor").GetInt64().ShouldBe(150000);
         body.GetProperty("expiresOn").GetString().ShouldBe("2027-02-23");
-        body.GetProperty("soldByStaffId").GetString().ShouldBe(_elif);
+        body.GetProperty("soldByStaffId").GetString().ShouldBe(_defne);
         body.GetProperty("customer").GetProperty("fullName").GetString().ShouldBe("Selin Öztürk");
         body.GetProperty("remainingSessions").GetInt32().ShouldBe(10);
         var packageItem = body.GetProperty("items")[0].GetProperty("customerPackageItemId").GetString()!;
@@ -90,7 +90,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
             "SELECT p.method || '/' || p.amount_minor || '/' || a.target_type FROM sales.payments p JOIN sales.payment_allocations a ON a.payment_id = p.id"))
             .ShouldBe("Card/150000/CustomerPackage");
         (await _api.ScalarAsync<string>("SELECT type || '/' || status || '/' || basis_minor || '/' || percent || '/' || amount_minor || '/' || staff_id FROM sales.commission_entries"))
-            .ShouldBe($"Sale/Accrued/150000/10.00/15000/{_elif}", "pakete özel %10, personelin %5'ini ezer");
+            .ShouldBe($"Sale/Accrued/150000/10.00/15000/{_defne}", "pakete özel %10, personelin %5'ini ezer");
     }
 
     [Fact]
@@ -189,7 +189,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         completed.Body.GetProperty("payments").EnumerateArray()
             .Select(p => $"{p.GetProperty("method").GetString()}/{p.GetProperty("amount").GetProperty("amountMinor").GetInt64()}")
             .ShouldBe(["PackageRedemption/0"]);
-        // W2: taban paket fiyatının seans payı 15.000; Elif %24 → 3.600.
+        // W2: taban paket fiyatının seans payı 15.000; Defne %24 → 3.600.
         (await _api.ScalarAsync<string>("SELECT basis_minor || '/' || amount_minor FROM sales.commission_entries WHERE type = 'Service'")).ShouldBe("15000/3600");
         (await _api.ScalarAsync<long>($"SELECT total_spent_minor FROM customers.brand_customers WHERE id = '{_customer}'")).ShouldBe(0);
         (await CardAsync()).GetProperty("items")[0].GetProperty("remainingSessions").GetInt32().ShouldBe(9);
@@ -472,7 +472,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
             new { amount = Amount(1000) }, other, Headers(sold.ETag, Key()))).Status.ShouldBe(404);
         var otherBranch = (await _api.GetAsync("/api/v1/manage/session", other)).Body.GetProperty("branches")[0].GetProperty("id").GetString();
         (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{_customer}/packages",
-            new { packageId = package, branchId = otherBranch, soldByStaffId = _elif, paymentMethod = "Cash" }, other, Key())).Status.ShouldBe(404);
+            new { packageId = package, branchId = otherBranch, soldByStaffId = _defne, paymentMethod = "Cash" }, other, Key())).Status.ShouldBe(404);
     }
 
     // alan-modeli.md § Birleştirme (paketler hedefe taşınır), § Anonimleştirme ("Aktif paket varsa arayüz önce uyarır"); T-92, T-95.
@@ -535,7 +535,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         return created.Body.GetProperty("id").GetString()!;
     }
 
-    private object SaleBody(string package, string method) => new { packageId = package, branchId = _merkez, soldByStaffId = _elif, paymentMethod = method };
+    private object SaleBody(string package, string method) => new { packageId = package, branchId = _merkez, soldByStaffId = _defne, paymentMethod = method };
 
     private Task<ManageApi.Response> SellAsync(string package, string method) =>
         PostAsync($"/api/v1/manage/customers/{_customer}/packages", SaleBody(package, method));
@@ -557,7 +557,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
     private Task<ManageApi.Response> BookAsync(string token, string startUtc, string packageItem) =>
         _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", new
         {
-            items = new[] { new { serviceId = _fon, staffId = _elif } },
+            items = new[] { new { serviceId = _fon, staffId = _defne } },
             sameStaffForAll = true,
             startUtc,
             fullName = "Selin Öztürk",
@@ -575,7 +575,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
             brandCustomerId = _customer,
             channel = "WalkIn",
             startUtc = Iso(_factory.Clock.GetCurrentInstant()),
-            items = services.Select(s => new { serviceId = s, staffId = _elif }).ToArray(),
+            items = services.Select(s => new { serviceId = s, staffId = _defne }).ToArray(),
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         var body = created.Body.GetProperty("appointment");
@@ -596,7 +596,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit,
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
 
     private async Task<string> VerifyAsync(string phone)

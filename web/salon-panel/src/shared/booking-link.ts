@@ -17,7 +17,7 @@ export function bookingPageQuery(api: Api) {
   });
 }
 
-/** "https://omvila.com/kuafor-elif" → "omvila.com/kuafor-elif" */
+/** "https://omvila.com/kuafor-defne" → "omvila.com/kuafor-defne" */
 export function displayUrl(url: string | undefined): string {
   return url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 }

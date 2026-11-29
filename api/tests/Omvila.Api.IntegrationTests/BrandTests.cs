@@ -17,7 +17,7 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
@@ -28,7 +28,7 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
         var brand = await _api.GetAsync("/api/v1/manage/brand", _token);
 
         brand.Status.ShouldBe(200);
-        brand.Body.GetProperty("name").GetString().ShouldBe("Kuaför Elif");
+        brand.Body.GetProperty("name").GetString().ShouldBe("Kuaför Defne");
         brand.Body.GetProperty("industryCode").GetString().ShouldBe("hair_salon");
         brand.ETag.ShouldBe($"W/\"{brand.Body.GetProperty("version").GetString()}\"");
     }
@@ -38,7 +38,7 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
     {
         var current = await _api.GetAsync("/api/v1/manage/brand", _token);
         var first = await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand",
-            new { shortDescription = "Saç ve bakım", phone = "0216 555 12 34", instagram = "kuaforelif" }, _token, current.ETag);
+            new { shortDescription = "Saç ve bakım", phone = "0216 555 12 34", instagram = "kuafordefne" }, _token, current.ETag);
         first.Status.ShouldBe(200);
         string.Equals(first.ETag, current.ETag, StringComparison.Ordinal).ShouldBeFalse();
 
@@ -49,14 +49,14 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
         second.Body.GetProperty("shortDescription").GetString().ShouldBe("Saç ve bakım");
         (second.Body.TryGetProperty("instagram", out var instagram) && instagram.ValueKind != System.Text.Json.JsonValueKind.Null)
             .ShouldBeFalse("null değeri temizler (yanıtta boş alan yazılmaz)");
-        second.Body.GetProperty("name").GetString().ShouldBe("Kuaför Elif");
+        second.Body.GetProperty("name").GetString().ShouldBe("Kuaför Defne");
     }
 
     [Fact]
     public async Task PatchBrand_WithStaleVersion_Returns412_WithoutIfMatch_Returns428()
     {
         var current = await _api.GetAsync("/api/v1/manage/brand", _token);
-        (await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { name = "Kuaför Elif Kaya" }, _token, current.ETag)).Status.ShouldBe(200);
+        (await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { name = "Kuaför Defne Kaya" }, _token, current.ETag)).Status.ShouldBe(200);
 
         var stale = await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { name = "Başka" }, _token, current.ETag);
         stale.Status.ShouldBe(412);
@@ -70,7 +70,7 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
         var current = await _api.GetAsync("/api/v1/manage/brand", _token);
 
         var result = await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand",
-            new { name = "K", industryCode = "kuafor", email = "elif@", phone = "12" }, _token, current.ETag);
+            new { name = "K", industryCode = "kuafor", email = "defne@", phone = "12" }, _token, current.ETag);
 
         result.Status.ShouldBe(400);
         var errors = result.Body.GetProperty("errors");
@@ -113,30 +113,30 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
     public async Task BookingPage_SlugChange_KeepsOldSlugRedirecting_AndBlocksOthers()
     {
         var page = await _api.GetAsync("/api/v1/manage/brand/booking-page", _token);
-        page.Body.GetProperty("url").GetString().ShouldBe("https://omvila.com/kuafor-elif");
+        page.Body.GetProperty("url").GetString().ShouldBe("https://omvila.com/kuafor-defne");
 
-        var changed = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("elif-salon"), _token, page.ETag);
+        var changed = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("defne-salon"), _token, page.ETag);
 
         changed.Status.ShouldBe(200);
-        changed.Body.GetProperty("url").GetString().ShouldBe("https://omvila.com/elif-salon");
+        changed.Body.GetProperty("url").GetString().ShouldBe("https://omvila.com/defne-salon");
         changed.Body.GetProperty("coverColor").GetString().ShouldBe("mercan");
         (await _api.ScalarAsync<string>("SELECT slug || '/' || (redirect_expires_utc - changed_utc)::text FROM tenancy.brand_slug_history"))
-            .ShouldBe("kuafor-elif/30 days");
+            .ShouldBe("kuafor-defne/30 days");
 
         var other = await _api.SignupAsync("+905330000001", "Berber Kaan");
         var otherPage = await _api.GetAsync("/api/v1/manage/brand/booking-page", other);
-        var taken = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("kuafor-elif"), other, otherPage.ETag);
+        var taken = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("kuafor-defne"), other, otherPage.ETag);
         taken.Status.ShouldBe(409);
         taken.Body.GetProperty("code").GetString().ShouldBe("slug_unavailable");
-        (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("elif-salon"), other, otherPage.ETag)).Status.ShouldBe(409);
+        (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("defne-salon"), other, otherPage.ETag)).Status.ShouldBe(409);
 
-        var back = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("kuafor-elif"), _token, changed.ETag);
+        var back = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page", Page("kuafor-defne"), _token, changed.ETag);
         back.Status.ShouldBe(200, "işletme kendi eski adına dönebilir (T-11)");
     }
 
     [Theory]
     [InlineData("admin", 409, "slug_unavailable")]
-    [InlineData("Kuafor_Elif", 400, "validation_failed")]
+    [InlineData("Kuafor_Defne", 400, "validation_failed")]
     public async Task BookingPage_ReservedOrInvalidSlug_IsRejected(string slug, int status, string code)
     {
         var page = await _api.GetAsync("/api/v1/manage/brand/booking-page", _token);

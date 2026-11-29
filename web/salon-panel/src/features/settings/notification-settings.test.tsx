@@ -31,7 +31,7 @@ describe('Bildirimler ve SMS', () => {
     expect(within(sent).getByText('862')).toBeTruthy();
     expect(within(sent).getByText('SMS · 1.904 bildirim')).toBeTruthy();
     const sender = screen.getByRole('region', { name: 'Gönderen adı' });
-    expect(within(sender).getByText('KUAFORELIF')).toBeTruthy();
+    expect(within(sender).getByText('KUAFORDEFNE')).toBeTruthy();
     expect(within(sender).getByText('operatör onaylı')).toBeTruthy();
     expect(screen.getByText(/Bakiye 200 kontörün altına/)).toBeTruthy();
     // Kontör yalnız havaleyle alınır (K1); "Kontör al" işletme sahibinde üst barda (T-125).
@@ -161,13 +161,13 @@ describe('Bildirimler ve SMS', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Gönderen adı başvurusu' });
     await userEvent.type(
       within(dialog).getByRole('textbox', { name: 'Gönderen adı' }),
-      'Kuaför Elif',
+      'Kuaför Defne',
     );
     await userEvent.click(within(dialog).getByRole('button', { name: 'Başvur' }));
     expect(await screen.findByText('Başvurunuz alındı')).toBeTruthy();
-    expect(calls['/api/v1/manage/brand/sms-sender']?.[0]).toEqual({ name: 'KUAFORELIF' });
+    expect(calls['/api/v1/manage/brand/sms-sender']?.[0]).toEqual({ name: 'KUAFORDEFNE' });
     expect(calls['/api/v1/manage/brand/sms-sender Idempotency-Key']).toHaveLength(1);
-    expect(within(sender).getByText('KUAFORELIF için operatör onayı bekleniyor')).toBeTruthy();
+    expect(within(sender).getByText('KUAFORDEFNE için operatör onayı bekleniyor')).toBeTruthy();
     expect(within(sender).getByText('OMVILA')).toBeTruthy();
     expect(within(sender).queryByRole('button')).toBeNull();
   });

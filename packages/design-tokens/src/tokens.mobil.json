@@ -939,7 +939,7 @@
       "lineHeight": "30px",
       "fontWeight": 700,
       "letterSpacing": "-0.01em",
-      "sample": "Kuaför Elif",
+      "sample": "Kuaför Defne",
       "usage": "Detay ekranı başlığı, rezervasyon sayfasında salon adı."
      },
      {
@@ -1002,7 +1002,7 @@
       "fontSize": "14px",
       "lineHeight": "20px",
       "fontWeight": 400,
-      "sample": "Saç kesimi · Elif Kaya",
+      "sample": "Saç kesimi · Defne Kaya",
       "usage": "Liste öğesinin ikinci satırı, yardımcı metin."
      },
      {

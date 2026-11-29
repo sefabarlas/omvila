@@ -51,7 +51,7 @@ describe('Sidebar', () => {
       <Sidebar
         groups={groups}
         active="genel"
-        user={{ name: 'Elif Kaya', role: 'İşletme sahibi' }}
+        user={{ name: 'Defne Kaya', role: 'İşletme sahibi' }}
         onSignOut={onSignOut}
         theme={{ preference: 'system', onChange }}
       />,
@@ -62,7 +62,7 @@ describe('Sidebar', () => {
 
     await userEvent.click(trigger);
     const menu = screen.getByRole('menu', { name: 'Profil menüsü' });
-    expect(within(menu).getByText('Elif Kaya')).toBeTruthy();
+    expect(within(menu).getByText('Defne Kaya')).toBeTruthy();
     const options = within(menu)
       .getAllByRole('menuitemradio')
       .map((o) => [o.textContent, o.getAttribute('aria-checked')]);
@@ -91,11 +91,11 @@ describe('Sidebar', () => {
       <Sidebar
         groups={groups}
         active="genel"
-        user={{ name: 'Elif Kaya', role: 'İşletme sahibi' }}
+        user={{ name: 'Defne Kaya', role: 'İşletme sahibi' }}
       />,
     );
     expect(screen.queryByRole('button', { name: 'Profil menüsü' })).toBeNull();
-    expect(screen.getByText('Elif Kaya')).toBeTruthy();
+    expect(screen.getByText('Defne Kaya')).toBeTruthy();
   });
 
   it('şube seçici yalnız birden çok şubede', async () => {

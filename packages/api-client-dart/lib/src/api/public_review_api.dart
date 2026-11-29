@@ -120,7 +120,7 @@ _responseData = rawData == null ? null : deserialize<PublicReviewInvite, PublicR
     );
   }
 
-  /// Değerlendirme bağlantısı (\&quot;Kuaför Elif&#39;te nasıldı?\&quot;)
+  /// Değerlendirme bağlantısı (\&quot;Kuaför Defne&#39;de nasıldı?\&quot;)
   /// review.invite bağlantısı (omvila.com/d/{accessCode}); müşteri uygulamasındaki Degerlendir ekranının web karşılığı. Giriş istemez. Değerlendirilmişse alreadyReviewed &#x3D; true ve review dolu döner. Kod geçersiz veya süresi dolmuşsa 404 access_code_invalid. 
   ///
   /// Parameters:

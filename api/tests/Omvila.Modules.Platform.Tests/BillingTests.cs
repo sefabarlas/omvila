@@ -63,7 +63,7 @@ public sealed class BillingTests
     }
 
     [Theory]
-    [InlineData("Kuaför Elif", "KE")]
+    [InlineData("Kuaför Defne", "KD")]
     [InlineData("şık salon", "SS")]
     [InlineData("İpek Güzellik", "IG")]
     [InlineData("Berber", "BB")]
@@ -75,9 +75,9 @@ public sealed class BillingTests
     [Fact]
     public void TransferCodes_SameSuffixForBothPrefixes()
     {
-        var codes = TransferCodes.Create("Kuaför Elif", 4);
+        var codes = TransferCodes.Create("Kuaför Defne", 4);
 
-        codes.Subscription.ShouldMatch("^ABN-KE-[0-9]{4}$");
+        codes.Subscription.ShouldMatch("^ABN-KD-[0-9]{4}$");
         codes.Credits.ShouldBe("KNT" + codes.Subscription[3..]);
     }
 
@@ -85,12 +85,12 @@ public sealed class BillingTests
     public void PaymentNotice_TrialingSubscription_PaysFirstPeriodAfterTrial()
     {
         var notice = PaymentNotice.ForSubscription(
-            Guid.Parse("0193a8f0-0000-7000-8000-0000000000f2"), SubscriptionTests.Trial(), null, PaymentNoticeChannel.Panel, "  Elif Kaya ", null, Now);
+            Guid.Parse("0193a8f0-0000-7000-8000-0000000000f2"), SubscriptionTests.Trial(), null, PaymentNoticeChannel.Panel, "  Defne Kaya ", null, Now);
 
         notice.Status.ShouldBe(PaymentNoticeStatus.Pending);
-        notice.TransferCode.ShouldBe("ABN-KE-1125");
+        notice.TransferCode.ShouldBe("ABN-KD-1125");
         notice.PeriodStart.ShouldBe(new LocalDate(2026, 12, 9));
-        notice.SenderName.ShouldBe("Elif Kaya");
+        notice.SenderName.ShouldBe("Defne Kaya");
         notice.ExpectedAmountMinor.ShouldBeNull();
     }
 
@@ -101,7 +101,7 @@ public sealed class BillingTests
         var notice = PaymentNotice.ForCredits(
             Guid.Parse("0193a8f0-0000-7000-8000-0000000000f4"), SubscriptionTests.Trial(), package, PaymentNoticeChannel.App, null, null, Now);
 
-        notice.TransferCode.ShouldBe("KNT-KE-1125");
+        notice.TransferCode.ShouldBe("KNT-KD-1125");
         notice.Credits.ShouldBe(5000);
         notice.CreditPackageId.ShouldBe(package.Id);
         notice.Channel.ShouldBe(PaymentNoticeChannel.App);
@@ -157,7 +157,7 @@ public sealed class BillingTests
     public void SimplePdf_PeriodDashAndCurlyQuotes_UseWinAnsiCodes()
     {
         SimplePdf.Escape("09.12.2026 – 08.01.2027").ShouldBe("09.12.2026 \u0096 08.01.2027");
-        SimplePdf.Escape("Elif’in Salonu").ShouldBe("Elif\u0092in Salonu");
+        SimplePdf.Escape("Defne’nin Salonu").ShouldBe("Defne\u0092nin Salonu");
         SimplePdf.Escape("“Nar” — güzellik…").ShouldBe("\u0093Nar\u0094 \u0097 g\u00fczellik\u0085");
     }
 

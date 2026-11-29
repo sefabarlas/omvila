@@ -148,7 +148,7 @@ export function BankTransactionsPage({ q, unmatchedOnly }: { q: string; unmatche
                 <EmptyState
                   icon={<Search size={22} />}
                   title="Süzgece uyan hareket yok"
-                  description="Gönderen adının bir kısmını, açıklama kodunu (ör. ABN-KE-1125) veya banka referansını deneyin."
+                  description="Gönderen adının bir kısmını, açıklama kodunu (ör. ABN-KD-1125) veya banka referansını deneyin."
                 />
               ) : (
                 <EmptyState

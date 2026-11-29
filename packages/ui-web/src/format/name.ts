@@ -1,6 +1,6 @@
 // Ad baş harfleri (panel Avatar ve rezervasyon bileşenleri ortak kullanır).
 
-/** Baş harfler Türkçe büyük harfle (İlker → İ), en çok iki: "Kuaför Elif" → "KE". */
+/** Baş harfler Türkçe büyük harfle (İlker → İ), en çok iki: "Kuaför Defne" → "KD". */
 export function initials(name: string): string {
   return name
     .trim()

@@ -25,7 +25,7 @@ test('ödeme gecikti: uyarı şeridi; takvimde yeni randevu açık (KK1)', async
 
   await expect(page.getByRole('button', { name: 'Randevu ekle', exact: true })).toBeEnabled();
   await expect(
-    calendar.getByRole('button', { name: 'Randevu ekle: Elif Kaya, 09:00' }),
+    calendar.getByRole('button', { name: 'Randevu ekle: Defne Kaya, 09:00' }),
   ).toBeVisible();
 });
 

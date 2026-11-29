@@ -16,7 +16,7 @@ public sealed class BankAccountTests
     [Fact]
     public void Validate_FirstSaveWithAllFields_IsValid()
     {
-        var errors = BankAccountRules.Validate("Elif Kaya", "Ziraat Bankası", "OMV", 120, ValidIban, isFirstSave: true, out var iban);
+        var errors = BankAccountRules.Validate("Defne Kaya", "Ziraat Bankası", "OMV", 120, ValidIban, isFirstSave: true, out var iban);
 
         errors.ShouldBeEmpty();
         iban!.Value.ShouldBe("TR290006400000112345678901");
@@ -24,12 +24,12 @@ public sealed class BankAccountTests
 
     [Fact]
     public void Validate_FirstSaveWithoutIban_RequiresIban() =>
-        BankAccountRules.Validate("Elif Kaya", "Ziraat Bankası", "OMV", 120, null, isFirstSave: true, out _)["iban"].ShouldBe(["required"]);
+        BankAccountRules.Validate("Defne Kaya", "Ziraat Bankası", "OMV", 120, null, isFirstSave: true, out _)["iban"].ShouldBe(["required"]);
 
     [Fact]
     public void Validate_UpdateWithoutIban_KeepsStoredIban()
     {
-        var errors = BankAccountRules.Validate("Elif Kaya", "Ziraat Bankası", "OMV", 60, null, isFirstSave: false, out var iban);
+        var errors = BankAccountRules.Validate("Defne Kaya", "Ziraat Bankası", "OMV", 60, null, isFirstSave: false, out var iban);
 
         errors.ShouldBeEmpty();
         iban.ShouldBeNull();
@@ -52,7 +52,7 @@ public sealed class BankAccountTests
     [InlineData("OMVILA")]
     [InlineData("OM1")]
     public void Validate_PrefixOutsideTwoToFiveUpperLetters_IsInvalid(string prefix) =>
-        BankAccountRules.Validate("Elif Kaya", "Ziraat Bankası", prefix, 120, ValidIban, isFirstSave: true, out _)["transferCodePrefix"]
+        BankAccountRules.Validate("Defne Kaya", "Ziraat Bankası", prefix, 120, ValidIban, isFirstSave: true, out _)["transferCodePrefix"]
             .ShouldBe(["invalid_format"]);
 
     [Fact]
@@ -68,10 +68,10 @@ public sealed class BankAccountTests
     public void Create_IsActive_AndTrimsNames()
     {
         var account = BrandBankAccount.Create(
-            BrandId, new BankAccountValues("  Elif Kaya ", " Ziraat Bankası", "OMV", 120), new EncryptedIban([1, 2, 3], "8901"), Now);
+            BrandId, new BankAccountValues("  Defne Kaya ", " Ziraat Bankası", "OMV", 120), new EncryptedIban([1, 2, 3], "8901"), Now);
 
         account.IsActive.ShouldBeTrue();
-        account.AccountHolderName.ShouldBe("Elif Kaya");
+        account.AccountHolderName.ShouldBe("Defne Kaya");
         account.BankName.ShouldBe("Ziraat Bankası");
         account.IbanLast4.ShouldBe("8901");
         account.CreatedUtc.ShouldBe(Now);
@@ -82,14 +82,14 @@ public sealed class BankAccountTests
     public void Update_WithoutIban_KeepsStoredIban()
     {
         var account = BrandBankAccount.Create(
-            BrandId, new BankAccountValues("Elif Kaya", "Ziraat Bankası", "OMV", 120), new EncryptedIban([1, 2, 3], "8901"), Now);
+            BrandId, new BankAccountValues("Defne Kaya", "Ziraat Bankası", "OMV", 120), new EncryptedIban([1, 2, 3], "8901"), Now);
         var later = Now.Plus(Duration.FromHours(1));
 
-        account.Update(new BankAccountValues("Kuaför Elif Ltd.", "Ziraat Bankası", "ELIF", 240), iban: null, later);
+        account.Update(new BankAccountValues("Kuaför Defne Ltd.", "Ziraat Bankası", "DEFNE", 240), iban: null, later);
 
         account.IbanEncrypted.ShouldBe(new byte[] { 1, 2, 3 });
         account.IbanLast4.ShouldBe("8901");
-        account.TransferCodePrefix.ShouldBe("ELIF");
+        account.TransferCodePrefix.ShouldBe("DEFNE");
         account.TransferWindowMinutes.ShouldBe(240);
         account.UpdatedUtc.ShouldBe(later);
         account.CreatedUtc.ShouldBe(Now);

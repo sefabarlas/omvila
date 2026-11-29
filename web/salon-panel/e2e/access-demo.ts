@@ -20,7 +20,7 @@ export const kadikoy = '0193a8f0-0000-7000-8000-0000000000b1';
 const ownStaffId = '497f6eca-6276-4993-bfeb-53cbbbba6f08';
 
 export const demoUsers = [
-  ['0193a8f0-0000-7000-8000-000000000001', 'Elif Kaya', 'Owner', 'Active', ownStaffId],
+  ['0193a8f0-0000-7000-8000-000000000001', 'Defne Kaya', 'Owner', 'Active', ownStaffId],
   [
     '0193a8f0-0000-7000-8000-000000000003',
     'Can Yücel',
@@ -73,7 +73,7 @@ const matrix = {
 };
 
 const staff = [
-  [ownStaffId, 'Elif Kaya', 'Kurucu · kuaför', 'Owner', '#0F6E5C', true],
+  [ownStaffId, 'Defne Kaya', 'Kurucu · kuaför', 'Owner', '#0F6E5C', true],
   ['0193a8f0-0000-7000-8000-0000000000c2', 'Mert Demir', 'Berber', 'Staff', '#C2410C', true],
   [
     '0193a8f0-0000-7000-8000-0000000000c4',
@@ -127,7 +127,7 @@ export async function rolesDemo(page: Page) {
   await fulfill(page, /\/api\/v1\/manage\/roles$/, () => matrix);
 }
 
-/** Personel: dört kişi; seçili kişi (Elif Kaya) oturumdaki kullanıcı, Google Takvim bağlı (Prism örneği). */
+/** Personel: dört kişi; seçili kişi (Defne Kaya) oturumdaki kullanıcı, Google Takvim bağlı (Prism örneği). */
 export async function staffDemo(page: Page) {
   await ownerSession(page);
   await fulfill(page, /\/api\/v1\/manage\/staff(\?.*)?$/, () => ({ items: staff }));

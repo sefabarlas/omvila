@@ -87,7 +87,7 @@ void main() {
 
   test('tutar: paketten düşülen hariç, kişi farkı dahil', () {
     final s = BookingSummary.of(
-      kuaforElifKatalog(depositLira: 150),
+      kuaforDefneKatalog(depositLira: 150),
       taslak(
         services: ['kesim', 'fon'],
         staff: {'kesim': 'zeynep', 'fon': 'zeynep'},
@@ -106,15 +106,15 @@ void main() {
       await _pump(
         tester,
         const SalonSecimiEkrani(),
-        brands: FakeBrandsRepository(brands: [brand('Kuaför Elif')]),
+        brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
       );
-      await tester.tap(find.text('Kuaför Elif'));
+      await tester.tap(find.text('Kuaför Defne'));
       await tester.pumpAndSettle();
       expect(find.text('adres:${Routes.yrHizmet}'), findsOneWidget);
       final draft = ProviderScope.containerOf(
         tester.element(find.text('adres:${Routes.yrHizmet}')),
       ).read(bookingProvider)!;
-      expect(draft.branchId, 'br-kuafor-elif');
+      expect(draft.branchId, 'br-kuafor-defne');
       expect(draft.branchName, 'Kadıköy');
     });
 
@@ -171,7 +171,7 @@ void main() {
       expect(find.text('Bağlantı yok'), findsOneWidget);
       booking
         ..catalogError = null
-        ..catalogValue = kuaforElifKatalog();
+        ..catalogValue = kuaforDefneKatalog();
       await tester.tap(find.text('Tekrar dene'));
       await settle(tester);
       expect(find.text('Saç kesimi'), findsOneWidget);
@@ -202,7 +202,7 @@ void main() {
         const HizmetEkrani(),
         draft: taslak(),
         booking: FakeBookingRepository(
-          catalogValue: kuaforElifKatalog(),
+          catalogValue: kuaforDefneKatalog(),
           usable: [fonPaketi],
         ),
       );
@@ -246,7 +246,7 @@ void main() {
         tester,
         const PersonelEkrani(),
         draft: taslak(services: ['kesim', 'fon']),
-        booking: FakeBookingRepository(catalogValue: kuaforElifKatalog()),
+        booking: FakeBookingRepository(catalogValue: kuaforDefneKatalog()),
       );
       expect(find.text('Fark etmez'), findsOneWidget);
       expect(find.text('En erken uygun saat'), findsOneWidget);
@@ -288,17 +288,17 @@ void main() {
   group('Ne zaman? (YRSaat)', () {
     BookingDraft draft() => taslak(
       services: ['kesim', 'fon'],
-      staff: {'kesim': 'elif', 'fon': 'elif'},
+      staff: {'kesim': 'defne', 'fon': 'defne'},
     );
 
     testWidgets('gün şeridi, ızgara ve saat seçimi', (tester) async {
       final booking = FakeBookingRepository(
-        catalogValue: kuaforElifKatalog(),
+        catalogValue: kuaforDefneKatalog(),
         dayResult: gunler(),
         slotResult: saatler(),
       );
       await _pump(tester, const SaatEkrani(), draft: draft(), booking: booking);
-      expect(find.text('Elif Kaya · 1 sa 15 dk'), findsOneWidget);
+      expect(find.text('Defne Kaya · 1 sa 15 dk'), findsOneWidget);
       // İlk boş gün (25 Kasım) seçili.
       expect(booking.slotRequests, ['2026-11-25']);
       expect(find.text('Öğleden sonra'), findsOneWidget);
@@ -308,7 +308,7 @@ void main() {
       await tester.tap(find.text('14:30'));
       await tester.pump();
       expect(find.text('Çar 25 Kas · 14:30'), findsOneWidget);
-      expect(find.text("Elif Kaya · 15:45'te biter"), findsOneWidget);
+      expect(find.text("Defne Kaya · 15:45'te biter"), findsOneWidget);
       await tester.tap(find.text('Devam et'));
       await tester.pumpAndSettle();
       expect(find.text('adres:${Routes.yrOnay}'), findsOneWidget);
@@ -316,7 +316,7 @@ void main() {
 
     testWidgets('dolu gün: en yakın boş gün', (tester) async {
       final booking = FakeBookingRepository(
-        catalogValue: kuaforElifKatalog(),
+        catalogValue: kuaforDefneKatalog(),
         dayResult: gunler(),
         slotResult: saatler(),
       )..slotsByDate['2026-11-25'] = bosSaatler('2026-11-25');
@@ -336,7 +336,7 @@ void main() {
         const SaatEkrani(),
         draft: draft(),
         booking: FakeBookingRepository(
-          catalogValue: kuaforElifKatalog(),
+          catalogValue: kuaforDefneKatalog(),
           dayResult: gunler(
             allFull: true,
             nextUtc: DateTime.utc(2026, 12, 28, 7, 30),
@@ -358,7 +358,7 @@ void main() {
         tester,
         const SaatEkrani(),
         draft: draft(),
-        booking: FakeBookingRepository(catalogValue: kuaforElifKatalog())
+        booking: FakeBookingRepository(catalogValue: kuaforDefneKatalog())
           ..daysError = const ApiProblem(status: 500, code: 'try_again'),
       );
       expect(find.text('Sayfa yüklenemedi'), findsOneWidget);
@@ -372,7 +372,7 @@ void main() {
         const SaatEkrani(),
         draft: draft(),
         booking: FakeBookingRepository(
-          catalogValue: kuaforElifKatalog(),
+          catalogValue: kuaforDefneKatalog(),
           dayResult: gunler(),
           slotResult: saatler(),
         ),
@@ -386,7 +386,7 @@ void main() {
   group('Son kontrol (YROnay)', () {
     BookingDraft draft({Map<String, String> packages = const {}}) => taslak(
       services: ['kesim', 'fon'],
-      staff: {'kesim': 'elif', 'fon': 'elif'},
+      staff: {'kesim': 'defne', 'fon': 'defne'},
       packages: packages,
       date: '2026-11-25',
       slot: saat('2026-11-25', '14:30'),
@@ -398,13 +398,13 @@ void main() {
         const OnayEkrani(),
         draft: draft(packages: {'fon': 'cpi-fon'}),
         booking: FakeBookingRepository(
-          catalogValue: kuaforElifKatalog(depositLira: 150),
+          catalogValue: kuaforDefneKatalog(depositLira: 150),
           usable: [fonPaketi],
         ),
       );
       expect(find.text('ÇARŞAMBA 25 KASIM'), findsOneWidget);
       expect(find.text('14:30–15:45'), findsOneWidget);
-      expect(find.text('Kuaför Elif · Kadıköy · Elif Kaya'), findsOneWidget);
+      expect(find.text('Kuaför Defne · Kadıköy · Defne Kaya'), findsOneWidget);
       expect(find.text('Paketten'), findsOneWidget);
       expect(find.text('-150\u00a0₺'), findsOneWidget);
       expect(find.text('300\u00a0₺'), findsOneWidget);
@@ -432,7 +432,7 @@ void main() {
 
     testWidgets('oluşturunca onaylı randevuda başarı ekranı', (tester) async {
       final booking = FakeBookingRepository(
-        catalogValue: kuaforElifKatalog(),
+        catalogValue: kuaforDefneKatalog(),
         usable: [fonPaketi],
       )..createAnswers.add(olusan());
       await _pump(
@@ -453,8 +453,8 @@ void main() {
       expect(body.privacyNoticeAcknowledged, isTrue);
       expect(body.privacyNoticeVersion, 'musteri-v1');
       expect(body.items.map((i) => (i.serviceId, i.staffId)), [
-        ('kesim', 'elif'),
-        ('fon', 'elif'),
+        ('kesim', 'defne'),
+        ('fon', 'defne'),
       ]);
       expect(
         body.usePackageItems!.map(
@@ -465,7 +465,7 @@ void main() {
     });
 
     testWidgets('kapora bekleniyorsa havale ekranı', (tester) async {
-      final booking = FakeBookingRepository(catalogValue: kuaforElifKatalog())
+      final booking = FakeBookingRepository(catalogValue: kuaforDefneKatalog())
         ..createAnswers.add(
           olusan(status: DisplayStatus.depositPending, deposit: true),
         );
@@ -477,7 +477,7 @@ void main() {
 
     testWidgets('profilde ad yoksa ad sorulur', (tester) async {
       final booking = FakeBookingRepository(
-        catalogValue: kuaforElifKatalog(),
+        catalogValue: kuaforDefneKatalog(),
         name: null,
       )..createAnswers.add(olusan());
       await _pump(tester, const OnayEkrani(), draft: draft(), booking: booking);
@@ -496,7 +496,7 @@ void main() {
     testWidgets('saat dolduysa alternatif saatler; yeni anahtarla tekrar', (
       tester,
     ) async {
-      final booking = FakeBookingRepository(catalogValue: kuaforElifKatalog())
+      final booking = FakeBookingRepository(catalogValue: kuaforDefneKatalog())
         ..createAnswers.addAll([
           const ApiProblem(
             status: 409,
@@ -525,7 +525,7 @@ void main() {
     });
 
     testWidgets('online randevu kapalıysa mesaj', (tester) async {
-      final booking = FakeBookingRepository(catalogValue: kuaforElifKatalog())
+      final booking = FakeBookingRepository(catalogValue: kuaforDefneKatalog())
         ..createAnswers.add(
           const ApiProblem(status: 403, code: 'booking_disabled'),
         );

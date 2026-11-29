@@ -191,13 +191,13 @@ public sealed class DispatchNotificationsTests(PostgresFixture db) : IAsyncLifet
         await EnqueueAsync(services, Reminder());
         await DispatchAsync(services);
 
-        (await ScalarAsync<string>("SELECT string_agg(sender, ',' ORDER BY sent_utc, sender) FROM infra.dev_sms_log")).ShouldBe("KUAFORELIF,OMVILA");
+        (await ScalarAsync<string>("SELECT string_agg(sender, ',' ORDER BY sent_utc, sender) FROM infra.dev_sms_log")).ShouldBe("KUAFORDEFNE,OMVILA");
     }
 
     private static SmsNotification Reminder() => new(
         NotificationEvents.AppointmentReminder,
         Phone,
-        new Dictionary<string, string>(StringComparer.Ordinal) { ["saat"] = "14:30", ["salon"] = "Kuaför Elif", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
+        new Dictionary<string, string>(StringComparer.Ordinal) { ["saat"] = "14:30", ["salon"] = "Kuaför Defne", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
         BrandA,
         NotificationReference.ForAppointment(Guid.Parse("0193a8f0-0000-7000-8000-0000000000a1")),
         null,
@@ -243,7 +243,7 @@ public sealed class DispatchNotificationsTests(PostgresFixture db) : IAsyncLifet
         await InBrandAsync(services, async sp =>
         {
             var context = sp.GetRequiredService<NotificationsDbContext>();
-            var sender = BrandSmsSender.Submit(BrandA, "KUAFORELIF", sp.GetRequiredService<IClock>().GetCurrentInstant());
+            var sender = BrandSmsSender.Submit(BrandA, "KUAFORDEFNE", sp.GetRequiredService<IClock>().GetCurrentInstant());
             if (approve)
             {
                 sender.Approve(sp.GetRequiredService<IClock>().GetCurrentInstant());

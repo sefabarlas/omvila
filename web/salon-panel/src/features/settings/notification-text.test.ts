@@ -62,15 +62,15 @@ describe('templateProblem', () => {
 
 describe('normalizeSenderName', () => {
   it('büyük Latin harfe çevirir, boşluk ve noktalamayı atar', () => {
-    expect(normalizeSenderName('Kuaför Elif')).toBe('KUAFORELIF');
+    expect(normalizeSenderName('Kuaför Defne')).toBe('KUAFORDEFNE');
     expect(normalizeSenderName('çiğdem-şişli')).toBe('CIGDEMSISLI');
     expect(normalizeSenderName('ıhlamur ü.')).toBe('IHLAMURU');
   });
 
   it('desen: 3–11 karakter, en az bir harf', () => {
-    expect(senderNamePattern.test('KUAFORELIF')).toBe(true);
+    expect(senderNamePattern.test('KUAFORDEFNE')).toBe(true);
     expect(senderNamePattern.test('AB')).toBe(false);
     expect(senderNamePattern.test('123456')).toBe(false);
-    expect(senderNamePattern.test('KUAFORELIFKD')).toBe(false);
+    expect(senderNamePattern.test('KUAFORDEFNEKD')).toBe(false);
   });
 });

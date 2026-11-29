@@ -8,7 +8,7 @@ import { cx } from './internal';
 import styles from './AppointmentTicket.module.css';
 
 export interface AppointmentTicketProps {
-  /** "Kuaför Elif". */
+  /** "Kuaför Defne". */
   salonName: string;
   logoUrl?: string | null;
   /** "Moda Cad. 42, Kadıköy". */

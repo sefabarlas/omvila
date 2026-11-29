@@ -23,10 +23,10 @@ test('dolu gün: bekleme listesine katıl → telefon → kod → listeye katıl
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const calls = await bookingApi(page);
-  await page.goto('/kuafor-elif');
+  await page.goto('/kuafor-defne');
   await page.getByText('Saç kesimi', { exact: true }).click();
   await next(page);
-  await page.getByRole('radio', { name: /Elif Kaya/ }).click();
+  await page.getByRole('radio', { name: /Defne Kaya/ }).click();
   await next(page);
   await page.getByRole('radio', { name: '26 Kasım Perşembe, boş saat yok' }).click();
 
@@ -44,7 +44,7 @@ test('dolu gün: bekleme listesine katıl → telefon → kod → listeye katıl
   expect(calls.waitlist[0]).toMatchObject({
     preferences: {
       serviceIds: [ids.sac],
-      preferredStaffId: ids.elif,
+      preferredStaffId: ids.defne,
       acceptOtherStaff: true,
       dates: ['2026-11-26'],
       timeWindows: ['Afternoon', 'Evening'],
@@ -109,7 +109,7 @@ test('değerlendirme: 4 yıldız + yorum → teşekkür; yeniden açınca "zaten
 }) => {
   const calls = await reviewApi(page);
   await page.goto(`/d/${reviewCode}`);
-  await expect(page.getByRole('heading', { name: "Kuaför Elif'te nasıldı?" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Kuaför Defne'de nasıldı?" })).toBeVisible();
   await page.getByRole('radio', { name: '4 yıldız, Çok iyi' }).check({ force: true });
   await page.getByLabel('Yorum (isteğe bağlı)').fill('Boya tam istediğim gibi oldu.');
   await page.getByRole('button', { name: 'Gönder' }).click();
@@ -128,11 +128,11 @@ test('paket kutusu: Fön paketinden düşülür, kapora yalnız Saç kesiminden 
   page,
 }) => {
   const calls = await bookingApi(page, { deposit: true, packages: true });
-  await page.goto('/kuafor-elif');
+  await page.goto('/kuafor-defne');
   await page.getByText('Saç kesimi', { exact: true }).click();
   await page.getByText('Fön', { exact: true }).click();
   await next(page);
-  await page.getByRole('radio', { name: /Elif Kaya/ }).click();
+  await page.getByRole('radio', { name: /Defne Kaya/ }).click();
   await next(page);
   await page.getByRole('radio', { name: '14:30' }).click();
   await next(page);

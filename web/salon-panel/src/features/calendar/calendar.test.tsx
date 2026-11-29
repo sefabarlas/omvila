@@ -28,7 +28,7 @@ describe('takvim gün görünümü', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Takvim' })).toBeTruthy();
     expect(screen.getByText('Çarşamba, 25 Kasım · Merkez')).toBeTruthy();
     const grid = await screen.findByRole('region', { name: 'Günlük takvim' });
-    for (const name of ['Elif Kaya', 'Mert Demir', 'Zeynep Aksoy', 'Can Yücel']) {
+    for (const name of ['Defne Kaya', 'Mert Demir', 'Zeynep Aksoy', 'Can Yücel']) {
       expect(within(grid).getByText(name)).toBeTruthy();
     }
 
@@ -42,7 +42,7 @@ describe('takvim gün görünümü', () => {
     const summary = screen.getByRole('group', { name: 'Bugünün özeti' });
     expect(within(summary).getByText('Sıradaki · 1 sa sonra')).toBeTruthy();
     expect(within(summary).getByText('13:00')).toBeTruthy();
-    expect(within(summary).getByText('Derya Şahin · Saç kesimi · Elif')).toBeTruthy();
+    expect(within(summary).getByText('Derya Şahin · Saç kesimi · Defne')).toBeTruthy();
     expect(within(summary).getByText('Onay bekliyor')).toBeTruthy();
     expect(within(summary).getByText('ilki 1 sa 35 dk içinde iptal olur')).toBeTruthy();
     // Bugün bloğu kasayı görebilen sahipte günün tahsilatıdır (manageGetCashDay, T-97).
@@ -72,11 +72,11 @@ describe('takvim gün görünümü', () => {
 
   it('hafta görünümü: kendi kolonu, kapalı pazar gösterilmez', async () => {
     openCalendar('/takvim?gorunum=hafta');
-    const week = await screen.findByRole('region', { name: 'Elif Kaya haftalık takvim' });
+    const week = await screen.findByRole('region', { name: 'Defne Kaya haftalık takvim' });
     expect(screen.getByRole('heading', { level: 2, name: '23–28 Kasım' })).toBeTruthy();
     expect(within(week).getByText('Çarşamba, 25 Kasım, bugün')).toBeTruthy();
     expect(within(week).queryByText(/Pazar, 29 Kasım/)).toBeNull();
-    expect(screen.getByText('23–28 Kasım · Elif Kaya · Merkez')).toBeTruthy();
+    expect(screen.getByText('23–28 Kasım · Defne Kaya · Merkez')).toBeTruthy();
   });
 
   it('salt okunur abonelikte kırmızı şerit; takvim açık (kriter 17)', async () => {
@@ -131,7 +131,7 @@ describe('randevu yan paneli', () => {
     const drawer = await screen.findByRole('dialog', { name: 'Randevu · Telefonla' });
     expect(await within(drawer).findByText('13:00–13:45')).toBeTruthy();
     expect(within(drawer).getByText('Bugün · Tekrarlayan')).toBeTruthy();
-    expect(within(drawer).getByText('Saç kesimi · Elif Kaya · 450 ₺')).toBeTruthy();
+    expect(within(drawer).getByText('Saç kesimi · Defne Kaya · 450 ₺')).toBeTruthy();
     expect(within(drawer).getByText('0532 760 21 18 · 6 ziyaret')).toBeTruthy();
     expect(within(drawer).getByText('Gelmezse 13:15\'te otomatik "Gelmedi" olur.')).toBeTruthy();
     expect(within(drawer).queryByRole('button', { name: /Tamamla/ })).toBeNull();
@@ -177,7 +177,7 @@ describe('randevu yan paneli', () => {
     );
     const dialog = await screen.findByRole('dialog', { name: 'Tekrarlayan randevuyu iptal et' });
     expect(
-      within(dialog).getByText('Derya Şahin · Saç kesimi · Çarşamba 13:00 · Elif Kaya'),
+      within(dialog).getByText('Derya Şahin · Saç kesimi · Çarşamba 13:00 · Defne Kaya'),
     ).toBeTruthy();
     expect(within(dialog).getByLabelText<HTMLInputElement>(/Yalnızca bu randevu/).checked).toBe(
       true,
@@ -305,7 +305,7 @@ describe('sürükle-bırak (kriter 12)', () => {
     await dragDeryaToZeynep();
     await press('Space');
     expect(await screen.findByText('Saat dolu: 14:00 artık boş değil.')).toBeTruthy();
-    const derya = within(column(staffIds.elif)).getByRole('button', { name: /^Derya Şahin/ });
+    const derya = within(column(staffIds.defne)).getByRole('button', { name: /^Derya Şahin/ });
     expect(derya.style.getPropertyValue('--blok-ust')).toBe('4');
     expect(
       within(column(staffIds.zeynep)).queryByRole('button', { name: /^Derya Şahin/ }),
@@ -363,7 +363,7 @@ describe('personel rolü', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Takvimim' })).toBeTruthy();
     const grid = await screen.findByRole('region', { name: 'Günlük takvim' });
     expect(within(grid).getByText('Mert Demir')).toBeTruthy();
-    expect(within(grid).queryByText('Elif Kaya')).toBeNull();
+    expect(within(grid).queryByText('Defne Kaya')).toBeNull();
     expect(document.querySelectorAll('[data-column]')).toHaveLength(1);
     const nav = screen.getByRole('navigation', { name: 'Ana menü' });
     expect(within(nav).getByRole('link', { name: 'Takvimim' }).getAttribute('aria-current')).toBe(

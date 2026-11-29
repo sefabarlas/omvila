@@ -11,7 +11,7 @@ import type { BookingOptions } from './support';
 interface ScreenCase {
   name: string;
   desktop?: boolean;
-  /** Salon bağlantı adı; varsayılan kuafor-elif (tek şube). */
+  /** Salon bağlantı adı; varsayılan kuafor-defne (tek şube). */
   slug?: string;
   api?: BookingOptions;
   /** Salon sayfası yerine açılacak adres (SMS bağlantıları: /b/, /d/). */
@@ -32,7 +32,7 @@ async function services(page: Page) {
 async function time(page: Page) {
   await services(page);
   await next(page);
-  await page.getByRole('radio', { name: /Elif Kaya/ }).click();
+  await page.getByRole('radio', { name: /Defne Kaya/ }).click();
   await next(page);
   await page.getByRole('radio', { name: '14:30' }).click();
 }
@@ -60,7 +60,7 @@ async function confirm(page: Page) {
 const screens: ScreenCase[] = [
   {
     name: 'Sube',
-    slug: 'kuafor-elif-subeler',
+    slug: 'kuafor-defne-subeler',
     reach: (page) =>
       expect(page.getByRole('heading', { name: 'Hangi şubeye gelmek istersiniz?' })).toBeVisible(),
   },
@@ -70,7 +70,7 @@ const screens: ScreenCase[] = [
     reach: async (page) => {
       await services(page);
       await next(page);
-      await page.getByRole('radio', { name: /Elif Kaya/ }).click();
+      await page.getByRole('radio', { name: /Defne Kaya/ }).click();
     },
   },
   { name: 'Saat', reach: time },
@@ -194,7 +194,7 @@ const screens: ScreenCase[] = [
     path: `/d/${reviewCode}`,
     setup: (page) => reviewApi(page),
     reach: async (page) => {
-      await expect(page.getByRole('heading', { name: "Kuaför Elif'te nasıldı?" })).toBeVisible();
+      await expect(page.getByRole('heading', { name: "Kuaför Defne'de nasıldı?" })).toBeVisible();
       await page.getByRole('radio', { name: '4 yıldız, Çok iyi' }).check({ force: true });
     },
   },
@@ -209,7 +209,7 @@ const screens: ScreenCase[] = [
   },
   {
     name: 'DurumOnlineKapali',
-    slug: 'kuafor-elif-kapali',
+    slug: 'kuafor-defne-kapali',
     reach: (page) => expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible(),
   },
 ];
@@ -223,9 +223,9 @@ for (const theme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: theme });
       if (screen.setup) await screen.setup(page);
       else await bookingApi(page, screen.api);
-      await page.goto(screen.path ?? `/${screen.slug ?? 'kuafor-elif'}`);
+      await page.goto(screen.path ?? `/${screen.slug ?? 'kuafor-defne'}`);
       if (!screen.path) {
-        await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeAttached();
+        await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeAttached();
       }
       await screen.reach(page);
       await page.screenshot({

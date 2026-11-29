@@ -21,7 +21,7 @@ export function entryFixture(overrides: Partial<WaitlistEntry> = {}): WaitlistEn
     branchId,
     timeZone: 'Europe/Istanbul',
     serviceNames: ['Saç kesimi', 'Fön'],
-    preferredStaffName: 'Elif Kaya',
+    preferredStaffName: 'Defne Kaya',
     acceptOtherStaff: false,
     dates: ['2026-11-26'],
     timeWindows: ['Afternoon', 'Evening'],
@@ -55,12 +55,12 @@ export function offerFixture(overrides: Partial<WaitlistOffer> = {}): WaitlistOf
 
 export function reviewInviteFixture(overrides: Partial<ReviewInvite> = {}): ReviewInvite {
   return {
-    brand: { name: 'Kuaför Elif', slug: 'kuafor-elif', logoUrl: null },
+    brand: { name: 'Kuaför Defne', slug: 'kuafor-defne', logoUrl: null },
     branchName: 'Kadıköy',
     appointmentStartUtc: '2026-11-12T11:00:00Z',
     timeZone: 'Europe/Istanbul',
     serviceNames: ['Boya ve fön'],
-    staff: { name: 'Elif Kaya', photoUrl: null },
+    staff: { name: 'Defne Kaya', photoUrl: null },
     customerDisplayName: 'Merve Y.',
     alreadyReviewed: false,
     review: null,

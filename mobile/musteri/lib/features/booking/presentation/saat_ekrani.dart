@@ -91,7 +91,7 @@ String? firstAvailableDay(DaySearchResult days) {
   return day == null ? null : localDateOf(day.date);
 }
 
-/// "Elif Kaya · 15:45'te biter".
+/// "Defne Kaya · 15:45'te biter".
 String bitisMetni(String? kisi, Slot slot, String timeZone) {
   final end = slot.items.isEmpty
       ? null

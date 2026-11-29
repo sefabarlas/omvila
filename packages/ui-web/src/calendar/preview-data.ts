@@ -50,7 +50,7 @@ function toBlock(row: Row): CalendarBlock {
 
 const dayRows: Row[] = [
   {
-    staffId: 'elif',
+    staffId: 'defne',
     start: '09:30',
     end: '10:15',
     customer: 'Ayşe Yılmaz',
@@ -58,7 +58,7 @@ const dayRows: Row[] = [
     status: 'tamamlandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     start: '10:30',
     end: '12:30',
     customer: 'Selin Öztürk',
@@ -67,7 +67,7 @@ const dayRows: Row[] = [
     gap: ['10:45', '11:30'],
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     start: '13:00',
     end: '13:45',
     customer: 'Derya Şahin',
@@ -76,7 +76,7 @@ const dayRows: Row[] = [
     recurring: true,
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     start: '15:30',
     end: '16:30',
     customer: 'Buse Kaya',
@@ -84,7 +84,7 @@ const dayRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     start: '17:00',
     end: '17:45',
     customer: 'Nur Ateş',
@@ -184,7 +184,7 @@ const dayRows: Row[] = [
 export const previewBlocks: CalendarBlock[] = dayRows.map(toBlock);
 
 const staffBase = [
-  { id: 'elif', name: 'Elif Kaya', color: '#14857A' },
+  { id: 'defne', name: 'Defne Kaya', color: '#14857A' },
   { id: 'mert', name: 'Mert Demir', color: '#D85E40' },
   { id: 'zeynep', name: 'Zeynep Aksoy', color: '#9C8566' },
   { id: 'can', name: 'Can Yücel', color: '#2F6BB8' },
@@ -211,7 +211,7 @@ export const previewWeekDays = [
 
 const weekRows: Row[] = [
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-25',
     start: '09:30',
     end: '10:15',
@@ -220,7 +220,7 @@ const weekRows: Row[] = [
     status: 'tamamlandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-25',
     start: '10:30',
     end: '12:00',
@@ -229,7 +229,7 @@ const weekRows: Row[] = [
     status: 'geldi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-25',
     start: '13:00',
     end: '13:45',
@@ -238,7 +238,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-25',
     start: '15:30',
     end: '16:30',
@@ -247,7 +247,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-26',
     start: '10:00',
     end: '10:45',
@@ -256,7 +256,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-26',
     start: '14:00',
     end: '14:45',
@@ -265,7 +265,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-26',
     start: '16:00',
     end: '17:30',
@@ -274,7 +274,7 @@ const weekRows: Row[] = [
     status: 'kapora',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-27',
     start: '11:00',
     end: '11:30',
@@ -283,7 +283,7 @@ const weekRows: Row[] = [
     status: 'onay',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-27',
     start: '13:00',
     end: '14:30',
@@ -292,7 +292,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-28',
     start: '10:00',
     end: '11:00',
@@ -301,7 +301,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-28',
     start: '15:00',
     end: '16:00',
@@ -310,7 +310,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-29',
     start: '09:00',
     end: '10:00',
@@ -319,7 +319,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-29',
     start: '11:00',
     end: '12:30',
@@ -328,7 +328,7 @@ const weekRows: Row[] = [
     status: 'onaylandi',
   },
   {
-    staffId: 'elif',
+    staffId: 'defne',
     date: '2025-11-29',
     start: '14:00',
     end: '14:45',

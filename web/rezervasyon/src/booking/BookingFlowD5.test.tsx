@@ -14,7 +14,7 @@ import { BookingFlow } from './BookingFlow';
 const clock = fixedClock(nowUtc);
 
 function renderFlow(search = '', brand: PublicBrand = brandFixture()) {
-  window.history.replaceState(null, '', `/kuafor-elif${search}`);
+  window.history.replaceState(null, '', `/kuafor-defne${search}`);
   const user = userEvent.setup();
   render(<BookingFlow brand={brand} initialSearch={search} clock={clock} />);
   return user;
@@ -32,10 +32,10 @@ async function verifyPhone(user: ReturnType<typeof userEvent.setup>) {
   await user.type(await screen.findByRole('textbox', { name: 'Doğrulama kodu, hane 1' }), '482193');
 }
 
-const confirmSearch = `?step=details&services=${ids.sac},${ids.fon}&staff=${ids.elif}&date=2026-11-24&time=14:30`;
+const confirmSearch = `?step=details&services=${ids.sac},${ids.fon}&staff=${ids.defne}&date=2026-11-24&time=14:30`;
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/kuafor-elif');
+  window.history.replaceState(null, '', '/kuafor-defne');
 });
 
 describe('bekleme listesi (KK3)', () => {
@@ -43,7 +43,7 @@ describe('bekleme listesi (KK3)', () => {
     const calls = mockBooking({
       routes: [(request) => (isPath(request, '/waitlist') ? json(201, entryFixture()) : undefined)],
     });
-    const user = renderFlow(`?step=time&services=${ids.sac},${ids.fon}&staff=${ids.elif}`);
+    const user = renderFlow(`?step=time&services=${ids.sac},${ids.fon}&staff=${ids.defne}`);
 
     await user.click(await screen.findByRole('radio', { name: '26 Kasım Perşembe, boş saat yok' }));
     expect(screen.getByRole('heading', { name: 'Bekleme listesine katılın' })).toBeTruthy();
@@ -53,7 +53,7 @@ describe('bekleme listesi (KK3)', () => {
     await user.click(afternoon);
     expect(afternoon.getAttribute('aria-pressed')).toBe('true');
     const other = screen.getByRole('switch', { name: 'Başka personel de olur' });
-    expect(screen.getByText('Elif Kaya dışında yer açılırsa da haber ver')).toBeTruthy();
+    expect(screen.getByText('Defne Kaya dışında yer açılırsa da haber ver')).toBeTruthy();
     await user.click(other);
     await user.click(screen.getByRole('button', { name: 'Bekleme listesine katıl' }));
 
@@ -73,7 +73,7 @@ describe('bekleme listesi (KK3)', () => {
     expect(join?.body).toEqual({
       preferences: {
         serviceIds: [ids.sac, ids.fon],
-        preferredStaffId: ids.elif,
+        preferredStaffId: ids.defne,
         acceptOtherStaff: true,
         dates: ['2026-11-26'],
         timeWindows: ['Afternoon', 'Evening'],

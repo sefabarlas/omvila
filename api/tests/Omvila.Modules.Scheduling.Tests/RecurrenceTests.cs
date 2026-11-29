@@ -145,7 +145,7 @@ public sealed class RecurrenceTests
         Guid.Parse("0193a8f0-0000-7000-8000-0000000000b2"),
         Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1"),
         Guid.Parse("0193a8f0-0000-7000-8000-0000000000c2"),
-        [new SeriesItemTemplate(Offers.HaircutId, Offers.Elif, 0)],
+        [new SeriesItemTemplate(Offers.HaircutId, Offers.Defne, 0)],
         Every4Weeks,
         Tuesday,
         At1430,

@@ -36,13 +36,13 @@ public sealed class TenantProvisioningTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Provision_CreatesBrandInOnboarding_WithFirstBranchOwnerStaffAndDefaults()
     {
-        var tenant = await ProvisionAsync("Kuaför Elif", OwnerA, "Elif Kaya");
+        var tenant = await ProvisionAsync("Kuaför Defne", OwnerA, "Defne Kaya");
 
-        tenant.Slug.ShouldBe("kuafor-elif");
+        tenant.Slug.ShouldBe("kuafor-defne");
         await InBrandAsync(tenant.BrandId, async ctx =>
         {
             var brand = await ctx.Brands.SingleAsync(Ct);
-            brand.Name.ShouldBe("Kuaför Elif");
+            brand.Name.ShouldBe("Kuaför Defne");
             brand.Status.ShouldBe(BrandStatus.Onboarding);
             brand.IndustryCode.ShouldBe("hair_salon");
             brand.DefaultCurrencyCode.ShouldBe("TRY");
@@ -57,7 +57,7 @@ public sealed class TenantProvisioningTests(PostgresFixture db) : IAsyncLifetime
             var staff = await ctx.Staff.SingleAsync(Ct);
             staff.Id.ShouldBe(tenant.OwnerStaffId);
             staff.UserId.ShouldBe(OwnerA);
-            staff.FullName.ShouldBe("Elif Kaya");
+            staff.FullName.ShouldBe("Defne Kaya");
             staff.IsBookableOnline.ShouldBeTrue();
 
             var link = await ctx.StaffBranches.SingleAsync(Ct);
@@ -88,8 +88,8 @@ public sealed class TenantProvisioningTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Provision_SameNameTwice_SecondGetsSuffix()
     {
-        (await ProvisionAsync("Kuaför Elif", OwnerA, null)).Slug.ShouldBe("kuafor-elif");
-        (await ProvisionAsync("Kuafor Elif", OwnerB, null)).Slug.ShouldBe("kuafor-elif-2");
+        (await ProvisionAsync("Kuaför Defne", OwnerA, null)).Slug.ShouldBe("kuafor-defne");
+        (await ProvisionAsync("Kuafor Defne", OwnerB, null)).Slug.ShouldBe("kuafor-defne-2");
     }
 
     [Fact]

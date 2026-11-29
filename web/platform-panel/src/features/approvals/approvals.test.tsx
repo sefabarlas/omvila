@@ -39,10 +39,10 @@ describe('onay kuyrukları', () => {
     expect(screen.getByText('3 bekleyen · en eskisi 2 gün')).toBeTruthy();
     expect(screen.getByRole('tab', { name: /Havale bildirimi/ }).textContent).toContain('2');
     expect(screen.getByRole('tab', { name: /SMS başlığı/ }).textContent).toContain('1');
-    const [elif = list, kaan = list] = within(list).getAllByRole('listitem');
-    expect(within(elif).getByText('· Abonelik · Kasım · havale bildirildi')).toBeTruthy();
-    expect(within(elif).getByText(/tutar ve açıklama tutuyor · dekont yüklendi/)).toBeTruthy();
-    expect(within(elif).getByText('Bankada eşleşen hareket var')).toBeTruthy();
+    const [defne = list, kaan = list] = within(list).getAllByRole('listitem');
+    expect(within(defne).getByText('· Abonelik · Kasım · havale bildirildi')).toBeTruthy();
+    expect(within(defne).getByText(/tutar ve açıklama tutuyor · dekont yüklendi/)).toBeTruthy();
+    expect(within(defne).getByText('Bankada eşleşen hareket var')).toBeTruthy();
     expect(within(kaan).getByText(/gönderen “Kaan Ö.”/)).toBeTruthy();
     expect(within(kaan).getByText('Kontrol edin:')).toBeTruthy();
     expect(
@@ -62,13 +62,13 @@ describe('onay kuyrukları', () => {
   it('"Kod tutuyor" adayı listeden eşleştirilir (If-Match)', async () => {
     const { calls } = open('/onay');
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Kuaför Elif havalesini eşleştir' }),
+      await screen.findByRole('button', { name: 'Kuaför Defne havalesini eşleştir' }),
     );
-    expect(await screen.findByText('Kuaför Elif markasına bildirim gitti.')).toBeTruthy();
-    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.elif}/match`]?.[0]).toEqual({
-      bankTransactionId: txIds.elif,
+    expect(await screen.findByText('Kuaför Defne markasına bildirim gitti.')).toBeTruthy();
+    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.defne}/match`]?.[0]).toEqual({
+      bankTransactionId: txIds.defne,
     });
-    expect(calls[`POST /api/v1/admin/payment-notices/${noticeIds.elif}/match If-Match`]?.[0]).toBe(
+    expect(calls[`POST /api/v1/admin/payment-notices/${noticeIds.defne}/match If-Match`]?.[0]).toBe(
       'W/"7001"',
     );
     // Kuyruk tazelenir; eşleşen bildirim düşer.
@@ -78,7 +78,7 @@ describe('onay kuyrukları', () => {
   it('hareket başka bildirime bağlıysa (409) nedenini yazar', async () => {
     open('/onay', { matchError: 'bank_transaction_already_matched' });
     await userEvent.click(
-      await screen.findByRole('button', { name: 'Kuaför Elif havalesini eşleştir' }),
+      await screen.findByRole('button', { name: 'Kuaför Defne havalesini eşleştir' }),
     );
     expect(await screen.findByText('Hareket başka bildirime bağlı.')).toBeTruthy();
     expect(
@@ -127,12 +127,12 @@ describe('onay kuyrukları', () => {
 });
 
 describe('havale bildirimi eşleştirme (POnayDetay)', () => {
-  const detail = `/onay/havale/${noticeIds.elif}`;
+  const detail = `/onay/havale/${noticeIds.defne}`;
 
   it('bildirim, dekont ve adaylar; "Kod tutuyor" aday seçili gelir', async () => {
     open(detail);
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Kuaför Elif · havale bildirimi' }),
+      await screen.findByRole('heading', { level: 1, name: 'Kuaför Defne · havale bildirimi' }),
     ).toBeTruthy();
     expect(screen.getByText('Abonelik · Kasım 2026 · 2 gündür bekliyor')).toBeTruthy();
     expect(screen.getByText('Salon planı · Kasım 2026')).toBeTruthy();
@@ -140,8 +140,8 @@ describe('havale bildirimi eşleştirme (POnayDetay)', () => {
     expect(screen.getByText('11–21 Kasım')).toBeTruthy();
     const radios = screen.getAllByRole('radio');
     expect(radios).toHaveLength(3);
-    expect(screen.getByRole<HTMLInputElement>('radio', { name: /ELİF KAYA/ }).checked).toBe(true);
-    expect(screen.getByText('18 Kas 14:05 · açıklama: ABN-KE-1125')).toBeTruthy();
+    expect(screen.getByRole<HTMLInputElement>('radio', { name: /DEFNE KAYA/ }).checked).toBe(true);
+    expect(screen.getByText('18 Kas 14:05 · açıklama: ABN-KD-1125')).toBeTruthy();
     expect(screen.getByText('Kod tutuyor')).toBeTruthy();
     expect(screen.queryByText('Kontrol edin:')).toBeNull();
     expect(
@@ -162,7 +162,7 @@ describe('havale bildirimi eşleştirme (POnayDetay)', () => {
     ).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Seçili hareketle eşleştir' }));
     expect(await screen.findByText('Havale eşleştirildi')).toBeTruthy();
-    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.elif}/match`]?.[0]).toEqual({
+    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.defne}/match`]?.[0]).toEqual({
       bankTransactionId: txIds.spa,
     });
     expect(router.state.location.pathname).toBe('/onay');
@@ -181,8 +181,8 @@ describe('havale bildirimi eşleştirme (POnayDetay)', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Bulunamadı, markaya yaz' });
     await userEvent.type(within(dialog).getByLabelText('Markaya not'), 'Havale görünmüyor.');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Markaya yaz' }));
-    expect(await screen.findByText('Kuaför Elif havalenin bulunamadığını görecek.')).toBeTruthy();
-    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.elif}/not-found`]?.[0]).toEqual({
+    expect(await screen.findByText('Kuaför Defne havalenin bulunamadığını görecek.')).toBeTruthy();
+    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.defne}/not-found`]?.[0]).toEqual({
       message: 'Havale görünmüyor.',
     });
     expect(await screen.findByText('Bulunamadı olarak markaya yazıldı')).toBeTruthy();
@@ -197,7 +197,7 @@ describe('havale bildirimi eşleştirme (POnayDetay)', () => {
     await userEvent.type(within(dialog).getByLabelText('Markaya not'), 'Yinelenen bildirim.');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Bildirimi reddet' }));
     expect(await screen.findByText('Bildirim reddedildi')).toBeTruthy();
-    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.elif}/reject`]?.[0]).toEqual({
+    expect(calls[`/api/v1/admin/payment-notices/${noticeIds.defne}/reject`]?.[0]).toEqual({
       message: 'Yinelenen bildirim.',
     });
   });

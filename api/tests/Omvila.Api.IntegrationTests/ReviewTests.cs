@@ -26,7 +26,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
     private string _token = null!;
     private Guid _brandId;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _boya = null!;
     private string _merve = null!;
     private static int _requests;
@@ -39,11 +39,11 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
         _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "600" });
         _api = new ManageApi(_factory, db);
         await _api.ScalarAsync<long>($"WITH d AS (DELETE FROM infra.dev_sms_log WHERE phone_e164 = '{CustomerPhone}' RETURNING 1) SELECT count(*) FROM d");
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _brandId = session.GetProperty("brand").GetProperty("id").GetGuid();
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -51,8 +51,8 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _boya = (await PostAsync("/api/v1/manage/services", new
         {
@@ -63,7 +63,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
         _merve = (await PostAsync("/api/v1/manage/customers", new { fullName = "Merve Yıldız", phone = CustomerPhone })).Body.GetProperty("id").GetString()!;
     }
@@ -91,7 +91,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
         _factory.Clock.Advance(Duration.FromMinutes(121));
         await _api.RunJobAsync(DispatchSmsJob);
         (await _api.ScalarAsync<string>($"SELECT body FROM infra.dev_sms_log WHERE phone_e164 = '{CustomerPhone}' AND body LIKE '%nasıldı%'"))
-            .ShouldBe($"Kuaför Elif'teki randevunuz nasıldı? 10 saniyenizi alır: omvila.com/d/{code}");
+            .ShouldBe($"Kuaför Defne'deki randevunuz nasıldı? 10 saniyenizi alır: omvila.com/d/{code}");
     }
 
     // T-88 → T-89: tamamla ucunun outbox'a yazdığı AppointmentCompleted olayı daveti planlar (ScheduleReviewInvite işleyicisi).
@@ -137,7 +137,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
 
         var invite = await _api.GetAsync($"/api/v1/public/reviews/{code}", token: null!);
         invite.Status.ShouldBe(200, invite.Body.ToString());
-        invite.Body.GetProperty("brand").GetProperty("name").GetString().ShouldBe("Kuaför Elif");
+        invite.Body.GetProperty("brand").GetProperty("name").GetString().ShouldBe("Kuaför Defne");
         invite.Body.GetProperty("branchName").GetString().ShouldBe("Merkez");
         invite.Body.GetProperty("appointmentStartUtc").GetString().ShouldBe("2026-11-25T06:00:00Z");
         invite.Body.GetProperty("timeZone").GetString().ShouldBe("Europe/Istanbul");
@@ -153,7 +153,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
         created.Body.GetProperty("review").GetProperty("rating").GetInt32().ShouldBe(4);
         created.Body.GetProperty("review").GetProperty("comment").GetString().ShouldBe("Boya tam istediğim gibi oldu.");
         (await _api.ScalarAsync<string>("SELECT is_published || '|' || staff_id || '|' || array_to_string(service_names, ',') FROM reviews.reviews"))
-            .ShouldBe($"true|{_elif}|Boya ve fön", "yayınlanmış kaydedilir (S-15)");
+            .ShouldBe($"true|{_defne}|Boya ve fön", "yayınlanmış kaydedilir (S-15)");
 
         var again = await SubmitAsync(code, new { rating = 5 });
         again.Status.ShouldBe(409, again.Body.ToString());
@@ -230,7 +230,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
         first.GetProperty("customer").GetProperty("fullName").GetString().ShouldBe("Merve Yıldız");
         first.GetProperty("customer").TryGetProperty("phone", out _).ShouldBeFalse();
         first.GetProperty("serviceNames")[0].GetString().ShouldBe("Boya ve fön");
-        first.GetProperty("staffId").GetString().ShouldBe(_elif);
+        first.GetProperty("staffId").GetString().ShouldBe(_defne);
         first.GetProperty("staffName").GetString().ShouldNotBeNullOrEmpty();
         first.GetProperty("isPublished").GetBoolean().ShouldBeTrue();
         first.GetProperty("reply").ValueKind.ShouldBe(JsonValueKind.Null);
@@ -324,7 +324,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
         rating.GetProperty("average").GetDouble().ShouldBe(4.8);
         rating.GetProperty("count").GetInt32().ShouldBe(5);
         var top = (await _api.GetAsync("/api/v1/manage/reviews", _token)).Body.GetProperty("overview").GetProperty("topStaff");
-        top.GetProperty("staffId").GetString().ShouldBe(_elif);
+        top.GetProperty("staffId").GetString().ShouldBe(_defne);
         top.GetProperty("averageRating").GetDouble().ShouldBe(4.8);
         top.GetProperty("count").GetInt32().ShouldBe(5);
 
@@ -349,7 +349,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
         {
             await _api.ScalarAsync<int>($"""
                 INSERT INTO reviews.reviews (id, brand_id, branch_id, appointment_id, brand_customer_id, staff_id, rating, service_names, is_published, created_utc)
-                VALUES (gen_random_uuid(), '{_brandId}', '{_merkez}', gen_random_uuid(), '{_merve}', '{_elif}', {rating}, ARRAY['Boya ve fön'], true, now())
+                VALUES (gen_random_uuid(), '{_brandId}', '{_merkez}', gen_random_uuid(), '{_merve}', '{_defne}', {rating}, ARRAY['Boya ve fön'], true, now())
                 RETURNING 1
                 """);
         }
@@ -363,7 +363,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
             brandCustomerId = _merve,
             channel = "Phone",
             startUtc,
-            items = new[] { new { serviceId = _boya, staffId = _elif } },
+            items = new[] { new { serviceId = _boya, staffId = _defne } },
             notifyCustomer = false,
             allowOutsideWorkingHours = true,
         });

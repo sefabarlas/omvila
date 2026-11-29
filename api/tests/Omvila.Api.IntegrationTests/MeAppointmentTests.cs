@@ -24,7 +24,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
     private ManageApi _api = null!;
     private string _owner = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _fon = null!;
     private string _balyaj = null!;
     private int _requests;
@@ -34,14 +34,14 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "600" });
         _api = new ManageApi(_factory, db);
-        _owner = await _api.SignupAsync(OwnerPhone, "Kuaför Elif");
+        _owner = await _api.SignupAsync(OwnerPhone, "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
-        await OpenWeekAsync(_owner, _merkez, _elif);
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        await OpenWeekAsync(_owner, _merkez, _defne);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
-        _fon = await ServiceAsync(_owner, category, "Fön", 45000, _elif);
-        _balyaj = await ServiceAsync(_owner, category, "Balyaj", 280000, _elif, depositPercent: 30);
+        _fon = await ServiceAsync(_owner, category, "Fön", 45000, _defne);
+        _balyaj = await ServiceAsync(_owner, category, "Balyaj", 280000, _defne, depositPercent: 30);
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();
@@ -74,7 +74,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         row.GetProperty("timeZone").GetString().ShouldBe("Europe/Istanbul");
         var item = row.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
         item.GetProperty("serviceId").GetString().ShouldBe(_fon);
-        item.GetProperty("staffId").GetString().ShouldBe(_elif);
+        item.GetProperty("staffId").GetString().ShouldBe(_defne);
         row.GetProperty("canRebook").GetBoolean().ShouldBeTrue();
         row.GetProperty("canReview").GetBoolean().ShouldBeFalse();
         upcoming.GetProperty("nextCursor").ValueKind.ShouldBe(JsonValueKind.Null);
@@ -97,7 +97,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
 
         var joined = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/waitlist", new
         {
-            preferences = new { serviceIds = new[] { _fon }, preferredStaffId = _elif, acceptOtherStaff = false, dates = WaitlistDates, timeWindows = Array.Empty<string>() },
+            preferences = new { serviceIds = new[] { _fon }, preferredStaffId = _defne, acceptOtherStaff = false, dates = WaitlistDates, timeWindows = Array.Empty<string>() },
             privacyNoticeAcknowledged = true,
             privacyNoticeVersion = "2026-11-01",
         }, merve, Key());
@@ -205,7 +205,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         var owner = await _api.ScalarAsync<Guid>("SELECT user_id FROM identity.user_memberships LIMIT 1");
         (await _api.ScalarAsync<string>(
             "SELECT recipient_id::text || '|' || (payload->>'müşteri') || '|' || (payload->>'neden') || '|' || template_variant FROM notifications.notification_outbox WHERE event_code = 'staff.appointment_changed'"))
-            .ShouldBe($"{owner}|Merve Y.|Rahatsızlandım|cancelled", "Elif hem personel hem sahip: tek kez");
+            .ShouldBe($"{owner}|Merve Y.|Rahatsızlandım|cancelled", "Defne hem personel hem sahip: tek kez");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.in_app_notifications WHERE event_code = 'staff.appointment_changed'")).ShouldBe(1);
 
         var preferences = new
@@ -249,7 +249,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         var moved = await _api.SendAsync(HttpMethod.Post, $"/api/v1/me/appointments/{id}/reschedule", new { startUtc = starts[0] }, merve, IfMatch(etag));
         moved.Status.ShouldBe(200, moved.Body.ToString());
         moved.Body.GetProperty("startUtc").GetString().ShouldBe(starts[0]);
-        moved.Body.GetProperty("items")[0].GetProperty("staffId").GetString().ShouldBe(_elif);
+        moved.Body.GetProperty("items")[0].GetProperty("staffId").GetString().ShouldBe(_defne);
         (await _api.ScalarAsync<string>("SELECT payload::jsonb->>'changedBy' FROM infra.outbox_events WHERE type LIKE '%AppointmentRescheduled'")).ShouldBe("Customer");
     }
 
@@ -260,7 +260,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
     {
         (await _api.WriteAsync(HttpMethod.Put, BankPath, new
         {
-            accountHolderName = "Elif Kaya",
+            accountHolderName = "Defne Kaya",
             bankName = "Ziraat Bankası",
             iban = "TR29 0006 4000 0011 2345 6789 01",
             transferCodePrefix = "OMV",
@@ -512,7 +512,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         _api.ScalarAsync<string>("SELECT payload->>'kod' FROM notifications.notification_outbox WHERE event_code = 'otp.code' ORDER BY created_utc DESC, id DESC LIMIT 1");
 
     private Task<ManageApi.Response> BookAsync(string token, string serviceId, string startUtc, string fullName = "Merve Yıldız", string? packageItem = null) =>
-        BookOnBranchAsync(token, _merkez, _elif, serviceId, startUtc, fullName, packageItem);
+        BookOnBranchAsync(token, _merkez, _defne, serviceId, startUtc, fullName, packageItem);
 
     private Task<ManageApi.Response> BookOnBranchAsync(
         string token, string branchId, string staffId, string serviceId, string startUtc, string fullName = "Merve Yıldız", string? packageItem = null)
@@ -558,7 +558,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         });
         package.Status.ShouldBe(201, package.Body.ToString());
         var sold = await PostAsync($"/api/v1/manage/customers/{card}/packages",
-            new { packageId = package.Body.GetProperty("id").GetString(), branchId = _merkez, soldByStaffId = _elif, paymentMethod = "Cash" });
+            new { packageId = package.Body.GetProperty("id").GetString(), branchId = _merkez, soldByStaffId = _defne, paymentMethod = "Cash" });
         sold.Status.ShouldBe(201, sold.Body.ToString());
     }
 

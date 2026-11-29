@@ -53,7 +53,7 @@ final class NoExternalActions implements ExternalActions {
 // tutarsız veri üretir (kategorisi olmayan hizmet, 2019 tarihleri). Web
 // uçtan uca testleri gibi (web/rezervasyon/e2e) bu üç uç test verisiyle
 // yanıtlanır, diğer her istek Prism'e gider. Kimlikler sözleşme
-// örneklerindeki salonla aynı (Kuaför Elif, Kadıköy şubesi).
+// örneklerindeki salonla aynı (Kuaför Defne, Kadıköy şubesi).
 const _staffId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41';
 const _serviceId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5d32';
 const _categoryId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c01';
@@ -84,7 +84,7 @@ Map<String, Object?> _catalog(String branchId) => {
     },
   ],
   'staff': [
-    {'id': _staffId, 'displayName': 'Elif Kaya', 'title': 'Kurucu'},
+    {'id': _staffId, 'displayName': 'Defne Kaya', 'title': 'Kurucu'},
   ],
 };
 
@@ -113,7 +113,7 @@ Map<String, Object?> _slots(String date) {
         {
           'serviceId': _serviceId,
           'staffId': _staffId,
-          'staffName': 'Elif Kaya',
+          'staffName': 'Defne Kaya',
           'startUtc': start.toIso8601String(),
           'endUtc': start.add(const Duration(minutes: 45)).toIso8601String(),
           'price': _money(450),

@@ -57,7 +57,7 @@ export function oldestLabel(joinedDate: string, today: string): string {
   return days <= 0 ? 'en eskisi bugün eklendi' : `en eskisi ${String(days)} gündür`;
 }
 
-/** Tabloda personelin ilk adı ("Elif"); tercih yoksa "Fark etmez". */
+/** Tabloda personelin ilk adı ("Defne"); tercih yoksa "Fark etmez". */
 export function staffFirstName(fullName: string | null | undefined): string {
   return fullName ? (fullName.split(' ')[0] ?? fullName) : 'Fark etmez';
 }

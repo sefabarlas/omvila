@@ -46,7 +46,7 @@ public sealed class ReviewTests
     public void Reply_Overwrites_UpdatesTimeAndAuthor()
     {
         var review = Submit(3, "İşlem güzeldi ama 20 dakika bekledim.");
-        review.Reply("Teşekkür ederiz.", User, "Elif Kaya", Now);
+        review.Reply("Teşekkür ederiz.", User, "Defne Kaya", Now);
 
         review.Reply("  Geri bildiriminiz için teşekkür ederiz.  ", null, null, Now + Duration.FromHours(1));
 

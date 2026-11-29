@@ -213,7 +213,7 @@ void main() {
     expect(find.text('RANDEVU'), findsOneWidget);
     expect(find.text('Bugün randevunuz yok'), findsOneWidget);
     expect(find.text('Rezervasyon bağlantısını paylaş'), findsOneWidget);
-    expect(find.text('omvila.com/kuafor-elif'), findsOneWidget);
+    expect(find.text('omvila.com/kuafor-defne'), findsOneWidget);
     expect(find.text('Gün akışı'), findsNothing);
 
     await tester.tap(find.text('Kapıdan gelen müşteriyi sıraya al'));

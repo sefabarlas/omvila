@@ -235,7 +235,7 @@ jobs:
         run: |
           pnpm --filter @omvila/contracts mock > prism.log 2>&1 &
           for _ in $(seq 1 30); do
-            curl -s -o /dev/null http://localhost:4010/api/v1/public/brands/kuafor-elif && exit 0
+            curl -s -o /dev/null http://localhost:4010/api/v1/public/brands/kuafor-defne && exit 0
             sleep 1
           done
           cat prism.log; exit 1
@@ -322,7 +322,7 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm --filter @omvila/contracts mock > prism.log 2>&1 &
           for _ in $(seq 1 30); do
-            curl -s -o /dev/null http://127.0.0.1:4010/api/v1/public/brands/kuafor-elif && exit 0
+            curl -s -o /dev/null http://127.0.0.1:4010/api/v1/public/brands/kuafor-defne && exit 0
             sleep 1
           done
           cat prism.log; exit 1
@@ -361,6 +361,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Ödeme SDK'sı ve kart formu taraması
         run: python3 scripts/check_no_payments.py
+      - name: Yasaklı ad taraması
+        run: python3 scripts/check_forbidden_names.py
 
   gitleaks:
     runs-on: ubuntu-latest

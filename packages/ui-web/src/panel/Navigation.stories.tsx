@@ -30,7 +30,7 @@ export const Sekmeler = () => {
 
 export const Avatarlar = () => (
   <div style={previewRow}>
-    <Avatar name="Elif Kaya" size="sm" />
+    <Avatar name="Defne Kaya" size="sm" />
     <Avatar name="Mert Demir" />
     <Avatar name="İlker Şahin" size="lg" />
     <Avatar name="Selin Öztürk" />

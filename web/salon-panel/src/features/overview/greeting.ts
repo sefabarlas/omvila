@@ -1,4 +1,4 @@
-/** Gün içi selamlama (GenelBakisBos "Günaydın, Elif"), şubenin saatine göre. */
+/** Gün içi selamlama (GenelBakisBos "Günaydın, Defne"), şubenin saatine göre. */
 export function greeting(hour: number): string {
   if (hour >= 5 && hour < 12) {
     return 'Günaydın';

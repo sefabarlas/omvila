@@ -3,7 +3,7 @@ import { calendarDemo } from './calendar-demo';
 import { customersDemo } from './customers-demo';
 
 // Yeni randevu ekran görüntüsü için salon-paneli/YeniRandevu verisi: takvim (calendar-demo), müşteriler
-// (customers-demo), hizmet çipleri ve Elif'in boş saatleri. Saatler İstanbul yerel saatidir (UTC+3). Kurgusal kişiler.
+// (customers-demo), hizmet çipleri ve Defne'nin boş saatleri. Saatler İstanbul yerel saatidir (UTC+3). Kurgusal kişiler.
 const corsJson = (body: unknown) => ({
   status: 200,
   contentType: 'application/json',
@@ -81,7 +81,7 @@ function demoSlots(body: {
         items: body.items.map((item) => ({
           serviceId: item.serviceId,
           staffId: item.staffId ?? staffIds[0],
-          staffName: 'Elif Kaya',
+          staffName: 'Defne Kaya',
           startUtc: utc(body.date, time),
           endUtc: utc(body.date, endLocalTime),
         })),

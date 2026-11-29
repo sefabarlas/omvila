@@ -117,7 +117,7 @@ const brandItem = (
 });
 
 export const brandsFixture: Schemas['AdminBrandListItem'][] = [
-  brandItem(brandId, 'Kuaför Elif', {
+  brandItem(brandId, 'Kuaför Defne', {
     subscriptionStatus: 'Trialing',
     trialDaysLeft: 9,
     branchCount: 2,
@@ -167,14 +167,14 @@ export const creditTransactions: Schemas['AdminCreditTransaction'][] = [
 
 export const brandDetailFixture: Schemas['AdminBrandDetail'] = {
   id: brandId,
-  name: 'Kuaför Elif',
-  slug: 'kuafor-elif',
+  name: 'Kuaför Defne',
+  slug: 'kuafor-defne',
   industryCode: 'hair_salon',
   city: 'İstanbul',
   brandStatus: 'Active',
   createdUtc: '2026-11-11T09:00:00Z',
-  bookingUrl: 'https://omvila.com/kuafor-elif',
-  owner: { fullName: 'Elif Kaya', phoneMasked: '0532 *** ** 05' },
+  bookingUrl: 'https://omvila.com/kuafor-defne',
+  owner: { fullName: 'Defne Kaya', phoneMasked: '0532 *** ** 05' },
   branches: [
     { id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01', name: 'Kadıköy' },
     { id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a02', name: 'Moda' },
@@ -182,7 +182,7 @@ export const brandDetailFixture: Schemas['AdminBrandDetail'] = {
   activeStaffCount: 6,
   customerCount: 1284,
   googleCalendarConnectedStaffCount: 3,
-  smsSender: { name: 'KUAFORELIF', status: 'None', effectiveName: 'OMVILA' },
+  smsSender: { name: 'KUAFORDEFNE', status: 'None', effectiveName: 'OMVILA' },
   subscription: {
     status: 'Trialing',
     planCode: 'salon',
@@ -193,7 +193,7 @@ export const brandDetailFixture: Schemas['AdminBrandDetail'] = {
     trialDaysLeft: 9,
     pastDueSince: null,
     readOnlyOn: null,
-    transferCode: 'ABN-KE-1125',
+    transferCode: 'ABN-KD-1125',
     pendingNoticeId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
     pendingNoticeNotifiedUtc: '2026-11-18T11:20:00Z',
   },

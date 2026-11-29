@@ -1,4 +1,4 @@
-// Türkçe ekler (ünlü ve ünsüz uyumu): salon adına bulunma eki ("Kuaför Elif'te", "Spa Moda'da") ve sayıya iyelik eki
+// Türkçe ekler (ünlü ve ünsüz uyumu): salon adına bulunma eki ("Kuaför Defne'de", "Spa Moda'da") ve sayıya iyelik eki
 // ("10 seansın 7'si"). Saat ekleri @omvila/ui-web/format withTimeSuffix'tedir.
 
 const vowels = 'aeıioöuü';
@@ -21,7 +21,7 @@ function highVowel(vowel: string): string {
 }
 
 /**
- * Adın son sözcüğüne bulunma eki: "Kuaför Elif" → "Kuaför Elif'te", "Spa Moda" → "Spa Moda'da". Son sözcük harfle
+ * Adın son sözcüğüne bulunma eki: "Kuaför Defne" → "Kuaför Defne'de", "Spa Moda" → "Spa Moda'da". Son sözcük harfle
  * bitmiyorsa veya ünlüsü yoksa (kısaltma, sayı) null: çağıran eksiz bir cümle kurar.
  */
 export function withLocative(name: string): string | null {

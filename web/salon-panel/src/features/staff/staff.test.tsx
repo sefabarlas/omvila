@@ -6,11 +6,11 @@ import { branchId, sessionFixture, staffPermissions } from '../../test/fake-api'
 import { renderApp } from '../../test/render-app';
 
 // Kural: dilim-01 kabul kriteri 10 (Deniz Kara telefonla eklenir, davet), 11 (Keratin 75 dk özel, ek ücret),
-// 12 (Elif'e 2–4 Aralık yıllık izin; etkilenen randevu yok), § Alan kuralları (Staff adımı: "tek başıma çalışıyorum"),
+// 12 (Defne'ye 2–4 Aralık yıllık izin; etkilenen randevu yok), § Alan kuralları (Staff adımı: "tek başıma çalışıyorum"),
 // salon-paneli/Personel, PersonelBos, PersonelEkle, IzinEkle.
 afterEach(cleanup);
 
-const elif = '0193a8f0-0000-7000-8000-0000000000c1';
+const defne = '0193a8f0-0000-7000-8000-0000000000c1';
 
 describe('ekip boşken', () => {
   it('sahibin satırı ve davet; "tek başıma çalışıyorum" kurulum adımını bildirir', async () => {
@@ -46,11 +46,11 @@ describe('ekip', () => {
     expect(within(cards).getAllByRole('button')).toHaveLength(3);
     expect(
       within(cards)
-        .getByRole('button', { name: /Elif Kaya/ })
+        .getByRole('button', { name: /Defne Kaya/ })
         .getAttribute('aria-pressed'),
     ).toBe('true');
     expect(
-      await screen.findByRole('heading', { name: 'Elif Kaya · çalışma saatleri' }),
+      await screen.findByRole('heading', { name: 'Defne Kaya · çalışma saatleri' }),
     ).toBeTruthy();
     expect(screen.getByLabelText<HTMLInputElement>('Salı 2. aralık başlangıç').value).toBe('13:45');
     const services = screen.getByRole('region', { name: 'Verdiği hizmetler' });
@@ -62,11 +62,11 @@ describe('ekip', () => {
   it('saatler kişinin şube saatine sürümle kaydedilir', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/personel', { calls, withServices: true });
-    await screen.findByRole('heading', { name: 'Elif Kaya · çalışma saatleri' });
+    await screen.findByRole('heading', { name: 'Defne Kaya · çalışma saatleri' });
     await userEvent.click(screen.getByRole('switch', { name: 'Cumartesi açık' }));
     await userEvent.click(screen.getByRole('button', { name: 'Saatleri kaydet' }));
     expect(await screen.findByText('Saatler kaydedildi')).toBeTruthy();
-    const path = `/api/v1/manage/staff/${elif}/branches/${branchId}/working-hours`;
+    const path = `/api/v1/manage/staff/${defne}/branches/${branchId}/working-hours`;
     expect(calls[`PUT ${path} If-Match`]).toEqual(['6']);
     expect(
       (calls[path]?.[0] as { days: { dayOfWeek: number }[] }).days.map((d) => d.dayOfWeek),
@@ -88,7 +88,7 @@ describe('ekip', () => {
     );
     await userEvent.click(within(dialog).getByRole('button', { name: 'Hizmetleri kaydet' }));
     expect(await screen.findByText('Hizmetler kaydedildi')).toBeTruthy();
-    const path = `/api/v1/manage/staff/${elif}/services`;
+    const path = `/api/v1/manage/staff/${defne}/services`;
     expect(calls[`PUT ${path} If-Match`]).toEqual(['7']);
     expect(calls[path]?.[0]).toEqual({
       items: [
@@ -158,7 +158,7 @@ describe('ekip', () => {
 });
 
 describe('izin', () => {
-  it("Elif'e 2–4 Aralık yıllık izin (kabul kriteri 12)", async () => {
+  it("Defne'ye 2–4 Aralık yıllık izin (kabul kriteri 12)", async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/personel', { calls, withServices: true });
     await screen.findByRole('list', { name: 'Personel' });
@@ -168,7 +168,7 @@ describe('izin', () => {
     await userEvent.type(within(dialog).getByLabelText('Bitiş'), '2026-12-04');
     await userEvent.click(within(dialog).getByRole('button', { name: 'İzni kaydet' }));
     expect(await screen.findByText('İzin eklendi')).toBeTruthy();
-    expect(calls[`/api/v1/manage/staff/${elif}/time-off`]?.[0]).toEqual({
+    expect(calls[`/api/v1/manage/staff/${defne}/time-off`]?.[0]).toEqual({
       type: 'Leave',
       isAllDay: true,
       fromDate: '2026-12-02',
@@ -189,9 +189,9 @@ describe('izin', () => {
     await userEvent.type(within(dialog).getByLabelText('Bitiş saati'), '16:00');
     await userEvent.click(within(dialog).getByRole('button', { name: 'İzni kaydet' }));
     expect(
-      await within(dialog).findByText('Bu tarihlerde Elif Kaya 5 randevusu var.'),
+      await within(dialog).findByText('Bu tarihlerde Defne Kaya 5 randevusu var.'),
     ).toBeTruthy();
-    expect(calls[`/api/v1/manage/staff/${elif}/time-off`]?.[0]).toMatchObject({
+    expect(calls[`/api/v1/manage/staff/${defne}/time-off`]?.[0]).toMatchObject({
       isAllDay: false,
       startUtc: '2026-12-02T11:00:00.000Z',
       endUtc: '2026-12-02T13:00:00.000Z',

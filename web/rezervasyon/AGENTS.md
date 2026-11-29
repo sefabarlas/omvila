@@ -43,7 +43,7 @@ Kart formu, ödeme SDK'sı, salon arama/keşif, giriş/kayıt zorunluluğu, üç
 
 ## Komutlar
 ```bash
-pnpm --filter @omvila/rezervasyon dev     # http://localhost:3000/kuafor-elif
+pnpm --filter @omvila/rezervasyon dev     # http://localhost:3000/kuafor-defne
 pnpm --filter @omvila/rezervasyon test
 pnpm --filter @omvila/rezervasyon e2e
 pnpm --filter @omvila/rezervasyon lighthouse

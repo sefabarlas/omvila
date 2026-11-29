@@ -215,7 +215,7 @@ export async function packagesDemo(page: Page, { empty = false }: { empty?: bool
           purchasedUtc: new Date(demoNow).toISOString(),
           expiresOn: '2027-05-25',
           soldByStaffId: body.soldByStaffId,
-          soldByStaffName: 'Elif Kaya',
+          soldByStaffName: 'Defne Kaya',
           status: 'Active',
           items: (pkg?.items ?? []).map((i, n) => ({
             customerPackageItemId: id(400 + n),

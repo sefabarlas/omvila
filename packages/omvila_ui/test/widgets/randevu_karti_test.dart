@@ -60,8 +60,8 @@ void main() {
       children: [
         kart(not: 'Salon onaylayınca SMS ile bildireceğiz'),
         RandevuKarti(
-          salonAdi: 'Kuaför Elif',
-          hizmetVePersonel: 'Saç kesimi, Fön · Elif Kaya',
+          salonAdi: 'Kuaför Defne',
+          hizmetVePersonel: 'Saç kesimi, Fön · Defne Kaya',
           durum: RandevuDurumu.onaylandi,
           tarih: formatDate('2026-11-26', DateStyle.compact),
           saat: '14:30',

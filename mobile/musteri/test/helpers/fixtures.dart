@@ -64,14 +64,14 @@ MeAppointmentSummary appointment({
   );
 }
 
-/// Yarın 14:30 Kuaför Elif (Main.png kahraman kartı).
-final MeAppointmentSummary yarinKuaforElif = appointment(
+/// Yarın 14:30 Kuaför Defne (Main.png kahraman kartı).
+final MeAppointmentSummary yarinKuaforDefne = appointment(
   id: 'a1',
-  brand: 'Kuaför Elif',
+  brand: 'Kuaför Defne',
   start: '2026-11-25T11:30:00Z',
   items: [
-    item('Saç kesimi', '2026-11-25T11:30:00Z', 45, staff: 'Elif Kaya'),
-    item('Fön', '2026-11-25T12:15:00Z', 30, staff: 'Elif Kaya'),
+    item('Saç kesimi', '2026-11-25T11:30:00Z', 45, staff: 'Defne Kaya'),
+    item('Fön', '2026-11-25T12:15:00Z', 30, staff: 'Defne Kaya'),
   ],
   dueLira: 1440,
 );
@@ -86,15 +86,15 @@ final MeAppointmentSummary nailStudio = appointment(
   dueLira: 350,
 );
 
-/// 12 Kasım Kuaför Elif, tamamlandı.
-final MeAppointmentSummary gecenKuaforElif = appointment(
+/// 12 Kasım Kuaför Defne, tamamlandı.
+final MeAppointmentSummary gecenKuaforDefne = appointment(
   id: 'a0',
-  brand: 'Kuaför Elif',
+  brand: 'Kuaför Defne',
   start: '2026-11-12T11:30:00Z',
   status: DisplayStatus.completed,
   items: [
-    item('Saç kesimi', '2026-11-12T11:30:00Z', 45, staff: 'Elif Kaya'),
-    item('Fön', '2026-11-12T12:15:00Z', 30, staff: 'Elif Kaya'),
+    item('Saç kesimi', '2026-11-12T11:30:00Z', 45, staff: 'Defne Kaya'),
+    item('Fön', '2026-11-12T12:15:00Z', 30, staff: 'Defne Kaya'),
   ],
 );
 
@@ -110,13 +110,13 @@ HomeData homeData({
   hasBrands: hasBrands,
 );
 
-final HomeData doluHome = homeData(upcoming: [yarinKuaforElif, nailStudio]);
+final HomeData doluHome = homeData(upcoming: [yarinKuaforDefne, nailStudio]);
 final HomeData bosHome = homeData(hasBrands: false);
-final HomeData yaklasanYokHome = homeData(last: gecenKuaforElif);
+final HomeData yaklasanYokHome = homeData(last: gecenKuaforDefne);
 
 MeBrand brand(
   String name, {
-  String slug = 'kuafor-elif',
+  String slug = 'kuafor-defne',
   String? lastVisit = '2026-11-12',
   List<MeBrandPackageBadge> packages = const [],
 }) => MeBrand(
@@ -138,7 +138,7 @@ MeBrand brand(
 MeAppointment appointmentDetail({num? latitude, num? longitude}) =>
     MeAppointment(
       id: 'a1',
-      brand: MeBrandRef(id: 'b', name: 'Kuaför Elif', slug: 'kuafor-elif'),
+      brand: MeBrandRef(id: 'b', name: 'Kuaför Defne', slug: 'kuafor-defne'),
       branch: MeAppointmentBranch(
         id: 'br',
         name: 'Kadıköy',
@@ -148,11 +148,11 @@ MeAppointment appointmentDetail({num? latitude, num? longitude}) =>
         longitude: longitude,
       ),
       timeZone: 'Europe/Istanbul',
-      startUtc: yarinKuaforElif.startUtc,
-      endUtc: yarinKuaforElif.endUtc,
+      startUtc: yarinKuaforDefne.startUtc,
+      endUtc: yarinKuaforDefne.endUtc,
       status: AppointmentStatus.confirmed,
       displayStatus: DisplayStatus.confirmed,
-      items: yarinKuaforElif.items,
+      items: yarinKuaforDefne.items,
       total: tl(1440),
       amountDue: tl(1440),
       deposit: null,

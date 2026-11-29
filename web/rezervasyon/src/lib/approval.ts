@@ -21,7 +21,7 @@ export function responseWindow(holdExpiresUtc: string | null | undefined, clock:
   return rest === 0 ? `${String(hours)} saat` : `${String(hours)} saat ${String(rest)} dakika`;
 }
 
-/** "Kuaför Elif en geç 2 saat içinde yanıtlar." (Talep.png); süre bilinmiyorsa süresiz. */
+/** "Kuaför Defne en geç 2 saat içinde yanıtlar." (Talep.png); süre bilinmiyorsa süresiz. */
 export function responseSentence(salonName: string, window: string | null): string {
   return window
     ? `${salonName} en geç ${window} içinde yanıtlar.`

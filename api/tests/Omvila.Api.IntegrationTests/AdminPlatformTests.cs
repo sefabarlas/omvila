@@ -17,12 +17,12 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
     private const string AdminPhone = "+905550009901";
     private const string SupportPhone = "+905550009902";
     private const string FinancePhone = "+905550009903";
-    private const string ElifPhone = "+905324187705";
+    private const string DefnePhone = "+905324187705";
     private const string KaanPhone = "+905324187706";
     private OmvilaApiFactory _factory = null!;
     private ManageApi _api = null!;
-    private string _elifToken = null!;
-    private string _elifBrand = null!;
+    private string _defneToken = null!;
+    private string _defneBrand = null!;
     private string _kaanBrand = null!;
     private int _requests;
 
@@ -33,8 +33,8 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "600" });
         _api = new ManageApi(_factory, db);
-        _elifToken = await _api.SignupAsync(ElifPhone, "Kuaför Elif");
-        _elifBrand = (await _api.GetAsync("/api/v1/manage/session", _elifToken)).Body.GetProperty("brand").GetProperty("id").GetString()!;
+        _defneToken = await _api.SignupAsync(DefnePhone, "Kuaför Defne");
+        _defneBrand = (await _api.GetAsync("/api/v1/manage/session", _defneToken)).Body.GetProperty("brand").GetProperty("id").GetString()!;
         var kaanToken = await _api.SignupAsync(KaanPhone, "Berber Kaan");
         _kaanBrand = (await _api.GetAsync("/api/v1/manage/session", kaanToken)).Body.GetProperty("brand").GetProperty("id").GetString()!;
         (await CreatePlatformUserAsync(AdminPhone, "Deniz Yılmaz", "PlatformAdmin")).ShouldBe(0);
@@ -66,15 +66,15 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
             .ShouldBe("PlatformFinance:1");
 
         // Marka üyesi platform kullanıcısı olabilir (T-128); adı boşsa komuttaki ad yazılır, doluysa salonda görünen adı değişmez.
-        await _api.ScalarAsync<int>($"UPDATE identity.users SET full_name = NULL WHERE phone_e164 = '{ElifPhone}' RETURNING 1");
+        await _api.ScalarAsync<int>($"UPDATE identity.users SET full_name = NULL WHERE phone_e164 = '{DefnePhone}' RETURNING 1");
         var member = new StringWriter();
-        (await CreatePlatformUserAsync(ElifPhone, "Elif Kaya", "PlatformAdmin", member)).ShouldBe(0);
+        (await CreatePlatformUserAsync(DefnePhone, "Defne Kaya", "PlatformAdmin", member)).ShouldBe(0);
         member.ToString().ShouldContain("güncellendi: 0532 *** ** 05 (PlatformAdmin)");
-        (await _api.ScalarAsync<string>($"SELECT full_name || ':' || platform_role FROM identity.users WHERE phone_e164 = '{ElifPhone}'"))
-            .ShouldBe("Elif Kaya:PlatformAdmin");
-        (await CreatePlatformUserAsync(ElifPhone, "Başka Ad", "PlatformSupport")).ShouldBe(0);
-        (await _api.ScalarAsync<string>($"SELECT full_name || ':' || platform_role FROM identity.users WHERE phone_e164 = '{ElifPhone}'"))
-            .ShouldBe("Elif Kaya:PlatformSupport");
+        (await _api.ScalarAsync<string>($"SELECT full_name || ':' || platform_role FROM identity.users WHERE phone_e164 = '{DefnePhone}'"))
+            .ShouldBe("Defne Kaya:PlatformAdmin");
+        (await CreatePlatformUserAsync(DefnePhone, "Başka Ad", "PlatformSupport")).ShouldBe(0);
+        (await _api.ScalarAsync<string>($"SELECT full_name || ':' || platform_role FROM identity.users WHERE phone_e164 = '{DefnePhone}'"))
+            .ShouldBe("Defne Kaya:PlatformSupport");
 
         (await CreatePlatformUserAsync("+905550009909", "Deniz Kara", "Owner")).ShouldBe(1);
         (await CreatePlatformUserAsync("02124445566", "Deniz Kara", "PlatformAdmin")).ShouldBe(1);
@@ -84,14 +84,14 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task BrandOwnerWithPlatformRole_SignsInToBothPanels_WithSeparateTokens()
     {
-        (await CreatePlatformUserAsync(ElifPhone, "Elif Kaya", "PlatformAdmin")).ShouldBe(0);
+        (await CreatePlatformUserAsync(DefnePhone, "Defne Kaya", "PlatformAdmin")).ShouldBe(0);
 
-        var salon = await _api.SignInAsync(ElifPhone);
+        var salon = await _api.SignInAsync(DefnePhone);
         salon.Status.ShouldBe(200, salon.Body.ToString());
         salon.Body.GetProperty("result").GetString().ShouldBe("SignedIn");
         var manageToken = salon.Body.GetProperty("accessToken").GetString()!;
 
-        var (adminToken, _) = await AdminSignInAsync(ElifPhone);
+        var (adminToken, _) = await AdminSignInAsync(DefnePhone);
         (await _api.GetAsync("/api/v1/admin/overview", adminToken)).Status.ShouldBe(200);
         (await _api.GetAsync("/api/v1/admin/overview", manageToken)).Status.ShouldBe(401, "salon jetonu admin yüzeyinde geçmez");
         (await _api.GetAsync("/api/v1/manage/branches", adminToken)).Status.ShouldBe(401, "admin jetonu salon yüzeyinde geçmez");
@@ -119,8 +119,8 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
 
         // Bir yüzeyin jetonu diğerinde geçmez (ADR-0007).
         (await _api.GetAsync("/api/v1/manage/session", access)).Status.ShouldBe(401);
-        (await _api.GetAsync("/api/v1/admin/session", _elifToken)).Status.ShouldBe(401);
-        (await _api.GetAsync("/api/v1/admin/overview", _elifToken)).Status.ShouldBe(401);
+        (await _api.GetAsync("/api/v1/admin/session", _defneToken)).Status.ShouldBe(401);
+        (await _api.GetAsync("/api/v1/admin/overview", _defneToken)).Status.ShouldBe(401);
 
         // Yenileme jetonu döner; kullanılmış jeton yeniden gelirse zincir iptal; salon yenileme ucu admin jetonunu kabul etmez.
         var rotated = await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", new { refreshToken = refresh });
@@ -179,17 +179,17 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         var finance = (await AdminSignInAsync(FinancePhone)).Access;
         var admin = (await AdminSignInAsync(AdminPhone)).Access;
         var grant = new { credits = 500, reason = "Destek talebi #4821" };
-        var etag = (await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}", support)).ETag!;
+        var etag = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).ETag!;
 
-        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/credits", grant, support, Key())).Status.ShouldBe(403);
-        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/credits", grant, finance, Key())).Status.ShouldBe(403);
-        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/plan", new { planCode = "salon_plus", reason = "Deneme" }, support, etag))
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/credits", grant, support, Key())).Status.ShouldBe(403);
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/credits", grant, finance, Key())).Status.ShouldBe(403);
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/plan", new { planCode = "salon_plus", reason = "Deneme" }, support, etag))
             .Status.ShouldBe(403);
-        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/status", new { status = "Suspended", reason = "Deneme" }, support, etag))
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/status", new { status = "Suspended", reason = "Deneme" }, support, etag))
             .Status.ShouldBe(403);
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.credit_transactions WHERE type = 'Grant' AND reference_type = 'PlatformGrant'")).ShouldBe(0);
 
-        var granted = await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/credits", grant, admin, Key());
+        var granted = await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/credits", grant, admin, Key());
         granted.Status.ShouldBe(201, granted.Body.ToString());
         granted.Body.GetProperty("balance").GetInt32().ShouldBe(600, "deneme hediyesi 100 + 500");
         var transaction = granted.Body.GetProperty("transaction");
@@ -201,12 +201,12 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
             FROM platform.audit_logs WHERE entity_type = 'CreditTransaction'
             """)).ShouldBe("Create:PlatformUser:500:Destek talebi #4821");
 
-        var tooMuch = await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/credits", new { credits = -601, reason = "Düzeltme" }, admin, Key());
+        var tooMuch = await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/credits", new { credits = -601, reason = "Düzeltme" }, admin, Key());
         tooMuch.Status.ShouldBe(409);
         tooMuch.Body.GetProperty("code").GetString().ShouldBe("insufficient_credits");
-        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/credits", new { credits = 0, reason = "Düzeltme" }, admin, Key())).Status.ShouldBe(400);
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/credits", new { credits = 0, reason = "Düzeltme" }, admin, Key())).Status.ShouldBe(400);
 
-        var credits = await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}/credit-transactions", support);
+        var credits = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/credit-transactions", support);
         credits.Status.ShouldBe(200, credits.Body.ToString());
         var rows = credits.Body.GetProperty("items").EnumerateArray().Select(r => $"{r.GetProperty("type").GetString()}:{r.GetProperty("credits").GetInt32()}:{r.GetProperty("balanceAfter").GetInt32()}:{Text(r.GetProperty("note"))}").ToList();
         rows.ShouldBe(["Grant:500:600:Destek talebi #4821", "TrialGift:100:100:-"]);
@@ -225,35 +225,35 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
               ON CONFLICT DO NOTHING RETURNING 1)
             SELECT count(*) FROM p
             """);
-        var onboarding = await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}", admin);
+        var onboarding = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", admin);
         var notActive = await _api.WriteAsync(
-            HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/status", new { status = "Suspended", reason = "Kullanım koşulları ihlali" }, admin, onboarding.ETag);
+            HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/status", new { status = "Suspended", reason = "Kullanım koşulları ihlali" }, admin, onboarding.ETag);
         notActive.Status.ShouldBe(409, "kurulumu bitmemiş marka askıya alınmaz");
         notActive.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
 
         await ActivateBrandsAsync();
-        var before = await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}", admin);
+        var before = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", admin);
         var suspended = await _api.WriteAsync(
-            HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/status", new { status = "Suspended", reason = "Kullanım koşulları ihlali" }, admin, before.ETag);
+            HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/status", new { status = "Suspended", reason = "Kullanım koşulları ihlali" }, admin, before.ETag);
         suspended.Status.ShouldBe(200, suspended.Body.ToString());
         suspended.Body.GetProperty("brandStatus").GetString().ShouldBe("Suspended");
         string.Equals(suspended.ETag, before.ETag, StringComparison.Ordinal).ShouldBeFalse();
-        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/status", new { status = "Active", reason = "Yeniden açıldı" }, admin, before.ETag))
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/status", new { status = "Active", reason = "Yeniden açıldı" }, admin, before.ETag))
             .Status.ShouldBe(412);
         (await _api.ScalarAsync<string>("SELECT (changes->'status'->>1) || ':' || (changes->>'reason') FROM platform.audit_logs WHERE entity_type = 'Brand' AND action = 'Update'"))
             .ShouldBe("Suspended:Kullanım koşulları ihlali");
 
-        var tiny = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/plan", new { planCode = "tiny", reason = "Deneme" }, admin, suspended.ETag);
+        var tiny = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/plan", new { planCode = "tiny", reason = "Deneme" }, admin, suspended.ETag);
         tiny.Status.ShouldBe(409);
         tiny.Body.GetProperty("code").GetString().ShouldBe("plan_limit_exceeded");
         tiny.Body.GetProperty("meta").GetProperty("staffLimit").GetInt32().ShouldBe(0);
         tiny.Body.GetProperty("meta").GetProperty("staffCount").GetInt32().ShouldBe(1);
-        var retired = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/plan", new { planCode = "retired", reason = "Deneme" }, admin, suspended.ETag);
+        var retired = await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/plan", new { planCode = "retired", reason = "Deneme" }, admin, suspended.ETag);
         retired.Status.ShouldBe(400);
         retired.Body.GetProperty("errors").GetProperty("planCode")[0].GetString().ShouldBe("invalid_format");
 
         var changed = await _api.WriteAsync(
-            HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/plan", new { planCode = "solo", billingCycle = "Yearly", reason = "Tek kişi çalışıyor" }, admin, suspended.ETag);
+            HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/plan", new { planCode = "solo", billingCycle = "Yearly", reason = "Tek kişi çalışıyor" }, admin, suspended.ETag);
         changed.Status.ShouldBe(200, changed.Body.ToString());
         changed.Body.GetProperty("subscription").GetProperty("planCode").GetString().ShouldBe("solo");
         changed.Body.GetProperty("subscription").GetProperty("planName").GetString().ShouldBe("Tekil");
@@ -262,7 +262,7 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
             SELECT (changes->'planCode'->>0) || '>' || (changes->'planCode'->>1) || ':' || (changes->>'reason')
             FROM platform.audit_logs WHERE entity_type = 'Subscription' AND action = 'Update'
             """)).ShouldBe("salon_plus>solo:Tek kişi çalışıyor");
-        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_elifBrand}/plan", new { planCode = "salon_plus", reason = "Geri" }, admin, suspended.ETag))
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/admin/brands/{_defneBrand}/plan", new { planCode = "salon_plus", reason = "Geri" }, admin, suspended.ETag))
             .Status.ShouldBe(412);
     }
 
@@ -275,12 +275,12 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         var supportId = await _api.ScalarAsync<Guid>($"SELECT id FROM identity.users WHERE phone_e164 = '{SupportPhone}'");
         await SeedCalendarLinksAsync();
 
-        var detail = await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}", support);
+        var detail = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support);
         detail.Status.ShouldBe(200, detail.Body.ToString());
-        detail.Body.GetProperty("name").GetString().ShouldBe("Kuaför Elif");
+        detail.Body.GetProperty("name").GetString().ShouldBe("Kuaför Defne");
         detail.Body.GetProperty("owner").GetProperty("phoneMasked").GetString().ShouldBe("0532 *** ** 05");
         detail.Body.ToString().ShouldNotContain("4187705");
-        detail.Body.GetProperty("bookingUrl").GetString().ShouldBe("https://omvila.com/kuafor-elif");
+        detail.Body.GetProperty("bookingUrl").GetString().ShouldBe("https://omvila.com/kuafor-defne");
         detail.Body.GetProperty("subscription").GetProperty("status").GetString().ShouldBe("Trialing");
         detail.Body.GetProperty("subscription").GetProperty("trialDaysLeft").GetInt32().ShouldBe(14);
         detail.Body.GetProperty("subscription").GetProperty("paymentMethod").ValueKind.ShouldBe(JsonValueKind.Null);
@@ -291,37 +291,37 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         detail.Body.GetProperty("activeStaffCount").GetInt32().ShouldBe(1);
         detail.Body.GetProperty("googleCalendarConnectedStaffCount").GetInt32().ShouldBe(1);
         detail.ETag.ShouldBe(detail.Body.GetProperty("version").GetString());
-        await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}", support);
+        await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support);
 
         // Fatura ve havale bildirimi sekmeleri markanın gerçek satırlarını döner (T-118); satırlar doğrudan yazılır.
         await _api.ScalarAsync<int>($"""
             INSERT INTO platform.subscription_invoices (id, brand_id, subscription_id, invoice_number, period_start, period_end, amount_minor, tax_minor, currency, status, issued_utc, due_on)
             SELECT gen_random_uuid(), brand_id, id, 'OMV-2026-000007', current_period_start, current_period_end, 100000, 20000, 'TRY', 'Issued', now(), current_period_start
-            FROM platform.subscriptions WHERE brand_id = '{_elifBrand}';
+            FROM platform.subscriptions WHERE brand_id = '{_defneBrand}';
             INSERT INTO platform.payment_notices (id, brand_id, purpose, channel, transfer_code, notified_utc, status)
-            SELECT gen_random_uuid(), brand_id, 'Subscription', 'Panel', transfer_code, now(), 'Pending' FROM platform.subscriptions WHERE brand_id = '{_elifBrand}';
+            SELECT gen_random_uuid(), brand_id, 'Subscription', 'Panel', transfer_code, now(), 'Pending' FROM platform.subscriptions WHERE brand_id = '{_defneBrand}';
             SELECT 1
             """);
-        var invoices = (await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}/invoices", support)).Body.GetProperty("items");
+        var invoices = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/invoices", support)).Body.GetProperty("items");
         invoices.GetArrayLength().ShouldBe(1);
         invoices[0].GetProperty("invoiceNumber").GetString().ShouldBe("OMV-2026-000007");
         invoices[0].GetProperty("total").GetProperty("amountMinor").GetInt64().ShouldBe(120000);
-        var notices = await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}/payment-notices", support);
+        var notices = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/payment-notices", support);
         notices.Status.ShouldBe(200);
         notices.Body.GetProperty("items")[0].GetProperty("status").GetString().ShouldBe("Pending");
         notices.Body.GetProperty("items")[0].GetProperty("transferCode").GetString()!.ShouldStartWith("ABN-");
         notices.Body.GetProperty("nextCursor").ValueKind.ShouldBe(JsonValueKind.Null);
         Card((await _api.GetAsync("/api/v1/admin/overview", support)).Body, "pendingApprovals").ShouldBe("total=1,paymentNotices=1,smsSenders=0");
-        (await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}/credit-transactions", support)).Status.ShouldBe(200);
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/credit-transactions", support)).Status.ShouldBe(200);
         (await _api.GetAsync("/api/v1/admin/brands", support)).Status.ShouldBe(200);
 
         (await _api.ScalarAsync<string>($"""
             SELECT string_agg(changes->>'section', ',' ORDER BY id) FROM platform.audit_logs
-            WHERE action = 'View' AND entity_type = 'Brand' AND brand_id = '{_elifBrand}' AND entity_id = '{_elifBrand}'
+            WHERE action = 'View' AND entity_type = 'Brand' AND brand_id = '{_defneBrand}' AND entity_id = '{_defneBrand}'
               AND actor_type = 'PlatformUser' AND actor_id = '{supportId}'
             """)).ShouldBe("Summary,Summary,Invoices,Payments,Credits", "liste görüntülemesi denetime yazılmaz");
-        var card = (await _api.GetAsync($"/api/v1/admin/brands/{_elifBrand}", support)).Body.GetProperty("subscription");
-        card.GetProperty("transferCode").GetString()!.ShouldStartWith("ABN-KE-");
+        var card = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body.GetProperty("subscription");
+        card.GetProperty("transferCode").GetString()!.ShouldStartWith("ABN-KD-");
         card.GetProperty("pendingNoticeId").GetString().ShouldBe(notices.Body.GetProperty("items")[0].GetProperty("id").GetString());
 
         (await _api.GetAsync("/api/v1/admin/brands/0193a8f0-0000-7000-8000-00000000dead", support)).Status.ShouldBe(404);
@@ -338,8 +338,8 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         (await _api.WriteAsync(
             HttpMethod.Put,
             "/api/v1/manage/brand/bank-account",
-            new { accountHolderName = "Elif Kaya", bankName = "Ziraat Bankası", iban = "TR29 0006 4000 0011 2345 6789 01", transferCodePrefix = "OMV", transferWindowMinutes = 120 },
-            _elifToken,
+            new { accountHolderName = "Defne Kaya", bankName = "Ziraat Bankası", iban = "TR29 0006 4000 0011 2345 6789 01", transferCodePrefix = "OMV", transferWindowMinutes = 120 },
+            _defneToken,
             "W/\"0\"")).Status.ShouldBe(200);
         var finance = (await AdminSignInAsync(FinancePhone)).Access;
 
@@ -347,7 +347,7 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         all.Status.ShouldBe(200, all.Body.ToString());
         all.Body.GetProperty("counts").GetProperty("active").GetInt32().ShouldBe(2);
         all.Body.GetProperty("counts").GetProperty("trialing").GetInt32().ShouldBe(1);
-        Names(all.Body).ShouldBe(["Berber Kaan", "Kuaför Elif"]);
+        Names(all.Body).ShouldBe(["Berber Kaan", "Kuaför Defne"]);
         var kaan = all.Body.GetProperty("items")[0];
         kaan.GetProperty("subscriptionStatus").GetString().ShouldBe("PastDue");
         kaan.GetProperty("pastDueDays").GetInt32().ShouldBe(6);
@@ -357,11 +357,11 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         kaan.GetProperty("depositEnabled").GetBoolean().ShouldBeFalse();
         all.Body.GetProperty("items")[1].GetProperty("depositEnabled").GetBoolean().ShouldBeTrue();
 
-        Names((await _api.GetAsync("/api/v1/admin/brands?filter=Trialing", finance)).Body).ShouldBe(["Kuaför Elif"]);
+        Names((await _api.GetAsync("/api/v1/admin/brands?filter=Trialing", finance)).Body).ShouldBe(["Kuaför Defne"]);
         Names((await _api.GetAsync("/api/v1/admin/brands?filter=PastDue", finance)).Body).ShouldBe(["Berber Kaan"]);
         Names((await _api.GetAsync("/api/v1/admin/brands?filter=ReadOnly", finance)).Body).ShouldBeEmpty();
-        Names((await _api.GetAsync("/api/v1/admin/brands?filter=DepositEnabled", finance)).Body).ShouldBe(["Kuaför Elif"]);
-        Names((await _api.GetAsync("/api/v1/admin/brands?q=kuaf", finance)).Body).ShouldBe(["Kuaför Elif"]);
+        Names((await _api.GetAsync("/api/v1/admin/brands?filter=DepositEnabled", finance)).Body).ShouldBe(["Kuaför Defne"]);
+        Names((await _api.GetAsync("/api/v1/admin/brands?q=kuaf", finance)).Body).ShouldBe(["Kuaför Defne"]);
         Names((await _api.GetAsync("/api/v1/admin/brands?q=berber-kaan", finance)).Body).ShouldBe(["Berber Kaan"]);
         Names((await _api.GetAsync("/api/v1/admin/brands?q=7706", finance)).Body).ShouldBe(["Berber Kaan"], "sahibin telefonunun son 4 hanesi");
         (await _api.GetAsync("/api/v1/admin/brands?filter=Archived", finance)).Status.ShouldBe(400);
@@ -371,7 +371,7 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         Names(first.Body).ShouldBe(["Berber Kaan"]);
         var cursor = first.Body.GetProperty("nextCursor").GetString()!;
         var second = await _api.GetAsync($"/api/v1/admin/brands?limit=1&cursor={Uri.EscapeDataString(cursor)}", finance);
-        Names(second.Body).ShouldBe(["Kuaför Elif"]);
+        Names(second.Body).ShouldBe(["Kuaför Defne"]);
         second.Body.GetProperty("nextCursor").ValueKind.ShouldBe(JsonValueKind.Null);
     }
 
@@ -379,13 +379,13 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
     public async Task Overview_CountsCardsFunnelAndAttentionBrands_AndSessionBadgeFollowsRole()
     {
         await ActivateBrandsAsync();
-        await SetSubscriptionAsync(_elifBrand, "trial_ends_on = '2026-11-27'");
+        await SetSubscriptionAsync(_defneBrand, "trial_ends_on = '2026-11-27'");
         await SetSubscriptionAsync(_kaanBrand, "status = 'PastDue', past_due_since = '2026-11-19'");
-        var elifSession = (await _api.GetAsync("/api/v1/manage/session", _elifToken)).Body;
-        var merkez = elifSession.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        var hours = await _api.GetAsync($"/api/v1/manage/branches/{merkez}/working-hours", _elifToken);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{merkez}/working-hours", Week(), _elifToken, hours.ETag)).Status.ShouldBe(200);
-        var category = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/service-categories", new { name = "Saç" }, _elifToken, Key())).Body.GetProperty("id").GetString()!;
+        var defneSession = (await _api.GetAsync("/api/v1/manage/session", _defneToken)).Body;
+        var merkez = defneSession.GetProperty("branches")[0].GetProperty("id").GetString()!;
+        var hours = await _api.GetAsync($"/api/v1/manage/branches/{merkez}/working-hours", _defneToken);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{merkez}/working-hours", Week(), _defneToken, hours.ETag)).Status.ShouldBe(200);
+        var category = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/service-categories", new { name = "Saç" }, _defneToken, Key())).Body.GetProperty("id").GetString()!;
         (await _api.SendAsync(
             HttpMethod.Post,
             "/api/v1/manage/services",
@@ -398,11 +398,11 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
                 priceDisplay = "Fixed",
                 deposit = new { mode = "Inherit" },
                 isOnlineBookable = true,
-                staffIds = new[] { elifSession.GetProperty("membership").GetProperty("staffId").GetString() },
+                staffIds = new[] { defneSession.GetProperty("membership").GetProperty("staffId").GetString() },
             },
-            _elifToken,
+            _defneToken,
             Key())).Status.ShouldBe(201);
-        (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/brand/sms-sender", new { name = "KUAFORELIF" }, _elifToken, Key())).Status.ShouldBe(201);
+        (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/brand/sms-sender", new { name = "KUAFORDEFNE" }, _defneToken, Key())).Status.ShouldBe(201);
         var support = (await AdminSignInAsync(SupportPhone)).Access;
 
         var overview = await _api.GetAsync("/api/v1/admin/overview", support);
@@ -415,7 +415,7 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         Card(body, "funnel").ShouldBe("windowDays=30,signedUp=2,addedServices=1,setWorkingHours=1,firstOnlineAppointment=0");
         body.GetProperty("attentionBrands").EnumerateArray()
             .Select(a => $"{a.GetProperty("brandName").GetString()}:{a.GetProperty("reason").GetString()}:{Text(a.GetProperty("pastDueDays"))}:{Text(a.GetProperty("trialDaysLeft"))}")
-            .ShouldBe(["Berber Kaan:PastDue:6:-", "Kuaför Elif:TrialEnding:-:2"]);
+            .ShouldBe(["Berber Kaan:PastDue:6:-", "Kuaför Defne:TrialEnding:-:2"]);
 
         (await _api.GetAsync("/api/v1/admin/session", support)).Body.GetProperty("pendingApprovalCount").GetInt32().ShouldBe(1);
         var finance = (await AdminSignInAsync(FinancePhone)).Access;
@@ -450,8 +450,8 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
     // Google Takvim bağlantısı (Integrations, IPlatformCalendarLinks): bir etkin, bir kesilmiş bağlantı.
     private Task<int> SeedCalendarLinksAsync() => _api.ScalarAsync<int>($"""
         INSERT INTO integrations.calendar_links (id, brand_id, staff_id, user_id, provider, external_calendar_id, status, connected_utc, connect_nonce)
-        VALUES (gen_random_uuid(), '{_elifBrand}', gen_random_uuid(), gen_random_uuid(), 'Google', 'primary', 'Active', now(), gen_random_uuid()),
-               (gen_random_uuid(), '{_elifBrand}', gen_random_uuid(), gen_random_uuid(), 'Google', 'primary', 'Revoked', now(), gen_random_uuid())
+        VALUES (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), gen_random_uuid(), 'Google', 'primary', 'Active', now(), gen_random_uuid()),
+               (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), gen_random_uuid(), 'Google', 'primary', 'Revoked', now(), gen_random_uuid())
         RETURNING 1
         """);
 

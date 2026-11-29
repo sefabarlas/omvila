@@ -20,7 +20,7 @@ public sealed class ServiceTemplateTests(PostgresFixture db) : IAsyncLifetime
 
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
     }
 
     public async ValueTask DisposeAsync() => await _factory.DisposeAsync();

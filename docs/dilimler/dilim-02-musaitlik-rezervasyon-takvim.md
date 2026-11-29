@@ -35,17 +35,17 @@ Müşteri, salonun bağlantısından üyeliksiz randevu alır (onaysız salon ak
 - ReadOnly abonelik bu dilimde test için elle ayarlanabilir: public uçlar `403 booking_disabled`.
 
 ## Kabul kriterleri
-1. **Online randevu (mutlu yol):** `kuafor-elif` → Kadıköy → Saç kesimi + Fön → Elif → Sal 25 Kas 14:30 → telefon → kod → Onay → `Confirmed`; yanıtta `manageUrl`; panel takviminde Elif kolonunda 14:30–15:45 "Onaylandı" bloğu; outbox'ta `appointment.confirmed` (SMS planı) ve 24 sa / 2 sa hatırlatmaları.
-2. **Fiyat:** Elif'in Balyaj ek ücreti (+300 ₺) ve Nişantaşı şube fiyatı yanıttaki kalem fiyatlarına yansır. Sonradan hizmet fiyatı değişince var olan randevunun tutarı değişmez.
-3. **Aşamalı hizmet:** Elif'e 10:30 Boya (45+40+35) yazılır; aynı gün 11:15–11:45 (bekleme dilimi) için Elif'e 30 dk'lık Fön yazılabilir; 10:45 Fön yazılamaz (`slot_taken`). Takvimde Boya bloğunda taralı "Bekleme · müsait" şeridi görünür.
+1. **Online randevu (mutlu yol):** `kuafor-defne` → Kadıköy → Saç kesimi + Fön → Defne → Sal 25 Kas 14:30 → telefon → kod → Onay → `Confirmed`; yanıtta `manageUrl`; panel takviminde Defne kolonunda 14:30–15:45 "Onaylandı" bloğu; outbox'ta `appointment.confirmed` (SMS planı) ve 24 sa / 2 sa hatırlatmaları.
+2. **Fiyat:** Defne'nin Balyaj ek ücreti (+300 ₺) ve Nişantaşı şube fiyatı yanıttaki kalem fiyatlarına yansır. Sonradan hizmet fiyatı değişince var olan randevunun tutarı değişmez.
+3. **Aşamalı hizmet:** Defne'ye 10:30 Boya (45+40+35) yazılır; aynı gün 11:15–11:45 (bekleme dilimi) için Defne'ye 30 dk'lık Fön yazılabilir; 10:45 Fön yazılamaz (`slot_taken`). Takvimde Boya bloğunda taralı "Bekleme · müsait" şeridi görünür.
 4. **Paralel istek:** Aynı slota 20 paralel online istek → tam 1 `201`, 19 `409 slot_taken`; her birinde `meta.alternatives`.
 5. **İki şube:** Mert Kadıköy'de 12:00'ye kadar dolu; Nişantaşı'nda ilk aday 12:30 (30 dk geçiş).
 6. **Fark etmez:** Saç kesimi, fark etmez, 14:00 için iki personel boş → deterministik kurala göre biri atanır ve onay ekranında adı görünür.
-7. **Dolu gün:** Perşembe Elif dolu → gün şeridinde Perşembe noktasız; seçilince "Perşembe dolu · en yakın uygun saat Cuma 10:30".
+7. **Dolu gün:** Perşembe Defne dolu → gün şeridinde Perşembe noktasız; seçilince "Perşembe dolu · en yakın uygun saat Cuma 10:30".
 8. **Pencere:** Saat 10:05'te `MinNoticeMinutes=120` → bugünün ilk adayı 12:15; 61. gün seçilemez.
 9. **Güvenilir cihaz:** Aynı tarayıcıda ikinci randevuda telefon girilince kod adımı atlanır (`AlreadyVerified`), "Tekrar hoş geldiniz, Ayşe" görünür.
 10. **SMS bağlantısı:** `/r/{code}` randevuyu gösterir; 24 saatten fazla varken iptal (neden "Planım değişti") → `Cancelled`, salon takviminde blok kalkar ve saat yeniden alınabilir. 12 saatten az kala "Saati değiştir" → `cutoff_passed` ve "Salonu ara" deseni. Geçersiz kod → "Bu randevu bulunamadı".
-11. **Panel yeni randevu:** Telefonla gelen "Derya Şahin · Saç kesimi · Elif · Çar 14:30", "Müşteriye SMS gönder" açık → `Confirmed`, `Channel=Phone`; outbox'ta onay mesajı. Çalışma saati dışı 20:00 → önce `outside_working_hours` uyarısı, onayla eklenir.
+11. **Panel yeni randevu:** Telefonla gelen "Derya Şahin · Saç kesimi · Defne · Çar 14:30", "Müşteriye SMS gönder" açık → `Confirmed`, `Channel=Phone`; outbox'ta onay mesajı. Çalışma saati dışı 20:00 → önce `outside_working_hours` uyarısı, onayla eklenir.
 12. **Sürükle-bırak:** Derya'nın randevusu Zeynep'in 14:00 kolonuna sürüklenir → "Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye SMS gider" ipucu → bırakınca kaydedilir. Dolu bir yere bırakılırsa blok geri döner, "Saat dolu" uyarısı.
 13. **Tekrarlayan:** "Her 4 haftada bir" randevu oluşur, 3 aylık tekrarlar görünür; bir tekrar "Yalnızca bu randevu" iptal edilince diğerleri durur; "Bu ve sonraki randevular" iptal edilince sonrakiler iptal, öncekiler durur.
 14. **Gelmedi:** 12:30 randevusu 12:45'te check-in yoksa (saat ileri alınarak) `NoShow` olur, sayaç artar; panelde "Geldiyse geri al" → `CheckedIn`, sayaç azalır.

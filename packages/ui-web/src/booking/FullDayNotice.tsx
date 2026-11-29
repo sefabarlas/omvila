@@ -7,7 +7,7 @@ import styles from './FullDayNotice.module.css';
 export interface FullDayNoticeProps {
   /** "Perşembe dolu". */
   title: string;
-  /** "Elif Kaya'nın 27 Kasım'da boş saati yok. En yakın uygun saat Cuma 10:30." */
+  /** "Defne Kaya'nın 27 Kasım'da boş saati yok. En yakın uygun saat Cuma 10:30." */
   description?: ReactNode;
   /** En yakın uygun saate geçiş: { label: "Cuma 10:30'u seç" }. */
   action?: { label: string; onClick: () => void };

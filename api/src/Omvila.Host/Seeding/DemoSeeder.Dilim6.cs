@@ -11,7 +11,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Host.Seeding;
 
 /// <summary>
-/// Dilim 6 demo verisi (acik-sorular.md T-131): platform kullanıcıları, Kuaför Elif'te (Denemede) bekleyen kontör havalesi, SMS
+/// Dilim 6 demo verisi (acik-sorular.md T-131): platform kullanıcıları, Kuaför Defne'de (Denemede) bekleyen kontör havalesi, SMS
 /// gönderen adı başvurusu, sahte Google Takvim bağlantısı ve randevusuz yeni personel; Gecikti ve Aktif abonelikli iki küçük marka;
 /// denetim kaydı satırları. Fiyat ve OMVILA hesabı uydurulmaz: plan fiyatı yoksa fatura kesilmez (S-14).
 /// </summary>

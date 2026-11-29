@@ -19,33 +19,36 @@ void main() {
 
     test('yapıştırılan bağlantıdan ad çıkar', () {
       expect(
-        brandSlugFromText('https://randevu.omvila.com.tr/kuafor-elif', hosts),
-        'kuafor-elif',
+        brandSlugFromText('https://randevu.omvila.com.tr/kuafor-defne', hosts),
+        'kuafor-defne',
       );
       expect(
-        brandSlugFromText('omvila.com/Kuafor-Elif/', hosts),
-        'kuafor-elif',
+        brandSlugFromText('omvila.com/Kuafor-Defne/', hosts),
+        'kuafor-defne',
       );
       expect(
         brandSlugFromText(
-          "Kuaför Elif'ten randevu: www.omvila.com.tr/kuafor-elif",
+          "Kuaför Defne'den randevu: www.omvila.com.tr/kuafor-defne",
           hosts,
         ),
-        'kuafor-elif',
+        'kuafor-defne',
       );
     });
 
     test('kişiye özel, yabancı ve bozuk bağlantı salon değildir', () {
       expect(brandSlugFromText('omvila.com/r/ABC123', hosts), isNull);
       expect(brandSlugFromText('omvila.com/r', hosts), isNull);
-      expect(brandSlugFromText('https://ornek.com/kuafor-elif', hosts), isNull);
+      expect(
+        brandSlugFromText('https://ornek.com/kuafor-defne', hosts),
+        isNull,
+      );
       expect(brandSlugFromText('omvila.com/', hosts), isNull);
-      expect(brandSlugFromText('omvila.com/-elif', hosts), isNull);
+      expect(brandSlugFromText('omvila.com/-defne', hosts), isNull);
       expect(brandSlugFromText('merhaba', hosts), isNull);
     });
 
     test('uygulama içi adres', () {
-      expect(isBrandSlug('kuafor-elif'), isTrue);
+      expect(isBrandSlug('kuafor-defne'), isTrue);
       expect(isBrandSlug('d'), isFalse);
       expect(isBrandSlug('Kuafor'), isFalse);
     });
@@ -72,13 +75,13 @@ void main() {
     });
 
     test('hizmet ve personel', () {
-      expect(hizmetlerMetni(yarinKuaforElif.items), 'Saç kesimi, Fön');
-      expect(personelMetni(yarinKuaforElif.items), 'Elif Kaya');
+      expect(hizmetlerMetni(yarinKuaforDefne.items), 'Saç kesimi, Fön');
+      expect(personelMetni(yarinKuaforDefne.items), 'Defne Kaya');
       expect(ozetSatiri(['Manikür', '', 'Kadıköy']), 'Manikür · Kadıköy');
     });
 
     test('bulunma eki', () {
-      expect(bulunmaGecmis('Kuaför Elif'), "Kuaför Elif'teydi");
+      expect(bulunmaGecmis('Kuaför Defne'), "Kuaför Defne'deydi");
       expect(bulunmaGecmis('Spa Moda'), "Spa Moda'daydı");
       expect(bulunmaGecmis('Nail Studio Moda'), "Nail Studio Moda'daydı");
       expect(bulunmaGecmis('Diyetisyen Ece'), "Diyetisyen Ece'deydi");

@@ -68,7 +68,7 @@ void main() {
 
   testWidgets('dolu: prim, sayaçlar, hafta, son primler', (tester) async {
     await open(tester);
-    expect(find.text('Elif Kaya'), findsOneWidget);
+    expect(find.text('Defne Kaya'), findsOneWidget);
     expect(find.text('İşletme sahibi · Kadıköy'), findsOneWidget);
     expect(find.text('KASIM PRİMİM'), findsOneWidget);
     expect(find.text('1–25 Kasım'), findsOneWidget);

@@ -36,7 +36,7 @@ describe('İşletme bilgileri', () => {
       within(nav).getByRole('link', { name: 'İşletme bilgileri' }).getAttribute('aria-current'),
     ).toBe('page');
     expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'İşletme adı' }).value).toBe(
-      'Kuaför Elif',
+      'Kuaför Defne',
     );
     expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'İşletme telefonu' }).value).toBe(
       '0216 345 12 12',
@@ -51,18 +51,18 @@ describe('İşletme bilgileri', () => {
     renderApp('/ayarlar/isletme', { calls });
     const name = await screen.findByRole('textbox', { name: 'İşletme adı' });
     await userEvent.clear(name);
-    await userEvent.type(name, 'Kuaför Elif Kadıköy');
+    await userEvent.type(name, 'Kuaför Defne Kadıköy');
     await userEvent.type(screen.getByRole('textbox', { name: 'E-posta' }), 'merhaba@ornek.com');
     await save();
     expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
     expect(calls['PATCH /api/v1/manage/brand If-Match']).toEqual(['7']);
     expect(calls['/api/v1/manage/brand']?.[0]).toEqual({
-      name: 'Kuaför Elif Kadıköy',
+      name: 'Kuaför Defne Kadıköy',
       industryCode: 'hair_salon',
       shortDescription: null,
       phone: '0216 345 12 12',
       email: 'merhaba@ornek.com',
-      instagram: '@kuaforelif',
+      instagram: '@kuafordefne',
       website: null,
       legalName: null,
       taxOffice: null,
@@ -167,22 +167,22 @@ describe('Rezervasyon sayfası', () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/rezervasyon', { calls });
     const slug = await screen.findByRole('textbox', { name: 'Bağlantı adı' });
-    expect(screen.getAllByText('omvila.com/kuafor-elif').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('omvila.com/kuafor-defne').length).toBeGreaterThan(0);
     expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Petrol' }).checked).toBe(true);
     await userEvent.clear(slug);
-    await userEvent.type(slug, 'elif-kadikoy');
+    await userEvent.type(slug, 'defne-kadikoy');
     await userEvent.click(screen.getByRole('radio', { name: 'Mercan' }));
     await userEvent.click(screen.getByRole('switch', { name: 'Fiyatları göster' }));
     await save();
     expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
     expect(calls['/api/v1/manage/brand/booking-page']?.[0]).toEqual({
-      slug: 'elif-kadikoy',
+      slug: 'defne-kadikoy',
       coverColor: 'mercan',
       showReviews: true,
       showPrices: false,
       preAppointmentNote: null,
     });
-    expect((await screen.findAllByText('omvila.com/elif-kadikoy')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('omvila.com/defne-kadikoy')).length).toBeGreaterThan(0);
   });
 
   it('geçersiz bağlantı adı gönderilmez; alınmış ad alanın altında yazar', async () => {
@@ -190,7 +190,7 @@ describe('Rezervasyon sayfası', () => {
     renderApp('/ayarlar/rezervasyon', { calls, saveError: 'slug_unavailable' });
     const slug = await screen.findByRole('textbox', { name: 'Bağlantı adı' });
     await userEvent.clear(slug);
-    await userEvent.type(slug, 'Elif K');
+    await userEvent.type(slug, 'Defne K');
     await save();
     expect(
       await screen.findByText('Küçük harf, rakam ve tire kullanın; 3–60 karakter.'),

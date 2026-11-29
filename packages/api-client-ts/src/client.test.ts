@@ -255,10 +255,10 @@ describe('tipler', () => {
         },
       }),
       // @ts-expect-error If-Match verilmeden düzenleme yapılamaz
-      client.PATCH('/api/v1/manage/brand', { body: { name: 'Kuaför Elif' } }),
+      client.PATCH('/api/v1/manage/brand', { body: { name: 'Kuaför Defne' } }),
       client.PATCH('/api/v1/manage/brand', {
         params: { header: ifMatch('W/"8812"') },
-        body: { name: 'Kuaför Elif' },
+        body: { name: 'Kuaför Defne' },
       }),
     ];
     expect(typeof checks).toBe('function');

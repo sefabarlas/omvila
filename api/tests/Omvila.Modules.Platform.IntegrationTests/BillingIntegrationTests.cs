@@ -66,7 +66,7 @@ public sealed class BillingIntegrationTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task Match_SubscriptionPastDue_IssuesAndPaysInvoice_Activates_WritesAuditAndEvent()
     {
-        var brandId = await NewBrandAsync("Kuaför Elif");
+        var brandId = await NewBrandAsync("Kuaför Defne");
         await ExecuteAsync($"UPDATE platform.subscriptions SET status = 'PastDue', past_due_since = trial_ends_on, current_period_start = trial_ends_on, current_period_end = trial_ends_on + 30 WHERE brand_id = '{brandId}'");
         var noticeId = await NotifyAsync(brandId, credits: false);
 
@@ -122,13 +122,13 @@ public sealed class BillingIntegrationTests(PostgresFixture db) : IAsyncLifetime
     [Fact]
     public async Task StartTrial_AssignsUniqueTransferCodesFromBrandName()
     {
-        var first = await NewBrandAsync("Kuaför Elif");
-        var second = await NewBrandAsync("Kuaför Elif");
+        var first = await NewBrandAsync("Kuaför Defne");
+        var second = await NewBrandAsync("Kuaför Defne");
 
         var codes = await ScalarAsync<string>($"SELECT string_agg(transfer_code || '/' || credit_transfer_code, ',' ORDER BY transfer_code) FROM platform.subscriptions WHERE brand_id IN ('{first}', '{second}')");
         var pairs = codes.Split(',');
         pairs.Length.ShouldBe(2);
-        pairs.ShouldAllBe(p => p.StartsWith("ABN-KE-", StringComparison.Ordinal) && p.Contains("/KNT-KE-", StringComparison.Ordinal));
+        pairs.ShouldAllBe(p => p.StartsWith("ABN-KD-", StringComparison.Ordinal) && p.Contains("/KNT-KD-", StringComparison.Ordinal));
         pairs[0].ShouldNotBe(pairs[1], StringComparer.Ordinal);
     }
 
@@ -171,7 +171,7 @@ public sealed class BillingIntegrationTests(PostgresFixture db) : IAsyncLifetime
             var notice = credits
                 ? PaymentNotice.ForCredits(
                     ids.New(), subscription, await platform.CreditPackages.SingleAsync(p => p.Code == "medium", Ct), PaymentNoticeChannel.Panel, null, Owner, now)
-                : PaymentNotice.ForSubscription(ids.New(), subscription, 100000, PaymentNoticeChannel.Panel, "Elif Kaya", Owner, now);
+                : PaymentNotice.ForSubscription(ids.New(), subscription, 100000, PaymentNoticeChannel.Panel, "Defne Kaya", Owner, now);
             platform.PaymentNotices.Add(notice);
             await platform.SaveChangesAsync(Ct);
             return notice.Id;

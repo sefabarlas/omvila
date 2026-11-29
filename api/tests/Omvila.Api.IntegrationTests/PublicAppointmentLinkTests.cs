@@ -6,7 +6,7 @@ namespace Omvila.Api.IntegrationTests;
 // Kural: dilim-02 kabul kriteri 10 (SMS bağlantısı: görüntüle, 24 saatten fazla varken iptal → Cancelled ve saat yeniden
 // alınabilir, 12 saatten az kala saat değişikliği cutoff_passed, geçersiz kod "Bu randevu bulunamadı"); durum-makinesi.md
 // A6, A14; alan-modeli.md § AppointmentAccessCode; sözleşme public-appointment-link (If-Match, ETag); T-52.
-// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul). Şube ve Elif Pzt–Cmt 09:00–19:00. Randevu Cuma 14:30 (11:30Z), 45 dk.
+// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul). Şube ve Defne Pzt–Cmt 09:00–19:00. Randevu Cuma 14:30 (11:30Z), 45 dk.
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifetime
@@ -17,7 +17,7 @@ public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifet
     private ManageApi _api = null!;
     private string _token = null!;
     private string _merkez = null!;
-    private string _elif = null!;
+    private string _defne = null!;
     private string _kesim = null!;
     private string _bookingToken = null!;
     private int _requests;
@@ -27,10 +27,10 @@ public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifet
         await ManageApi.ResetAsync(db);
         _factory = new OmvilaApiFactory(db);
         _api = new ManageApi(_factory, db);
-        _token = await _api.SignupAsync("+905324187705", "Kuaför Elif");
+        _token = await _api.SignupAsync("+905324187705", "Kuaför Defne");
         var session = (await _api.GetAsync("/api/v1/manage/session", _token)).Body;
         _merkez = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
-        _elif = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        _defne = session.GetProperty("membership").GetProperty("staffId").GetString()!;
 
         var week = new
         {
@@ -38,8 +38,8 @@ public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifet
         };
         var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
         (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", week, _token, hours.ETag)).Status.ShouldBe(200);
-        var elif = await _api.GetAsync($"/api/v1/manage/staff/{_elif}", _token);
-        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_elif}/branches/{_merkez}/working-hours", week, _token, elif.ETag)).Status.ShouldBe(200);
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", week, _token, defne.ETag)).Status.ShouldBe(200);
 
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;
         _kesim = (await PostAsync("/api/v1/manage/services", new
@@ -51,7 +51,7 @@ public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifet
             priceDisplay = "Fixed",
             deposit = new { mode = "Inherit" },
             isOnlineBookable = true,
-            staffIds = new[] { _elif },
+            staffIds = new[] { _defne },
         })).Body.GetProperty("id").GetString()!;
         _bookingToken = await VerifyAsync();
     }
@@ -238,7 +238,7 @@ public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifet
         (await CancelAsync(code, new { reason = "PlanChanged" }, shown.ETag)).Status.ShouldBe(200);
     }
 
-    private object[] Items() => [new { serviceId = _kesim, staffId = _elif }];
+    private object[] Items() => [new { serviceId = _kesim, staffId = _defne }];
 
     private async Task<string> BookAsync(string startUtc)
     {
@@ -250,7 +250,7 @@ public sealed class PublicAppointmentLinkTests(PostgresFixture db) : IAsyncLifet
     private Task<ManageApi.Response> CreateAsync(string startUtc) =>
         _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/appointments", new
         {
-            items = new[] { new { serviceId = _kesim, staffId = _elif } },
+            items = new[] { new { serviceId = _kesim, staffId = _defne } },
             sameStaffForAll = true,
             startUtc,
             fullName = "Ayşe Yılmaz",

@@ -5,7 +5,7 @@ using System.Text;
 namespace Omvila.Modules.Platform.Domain;
 
 /// <summary>
-/// Markanın sabit havale kodları (alan-modeli.md § Subscription): abonelik <c>ABN-KE-1125</c>, kontör <c>KNT-KE-1125</c>. Orta
+/// Markanın sabit havale kodları (alan-modeli.md § Subscription): abonelik <c>ABN-KD-1125</c>, kontör <c>KNT-KD-1125</c>. Orta
 /// kısım işletme adının ilk iki sözcüğünün baş harfleri (ASCII), son kısım rastgele rakamlar; ikisi aynı soneki paylaşır.
 /// Benzersizlik veritabanı indeksiyle güvence altındadır; üretici çakışmayı önceden sorar.
 /// </summary>

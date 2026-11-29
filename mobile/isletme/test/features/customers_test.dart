@@ -251,7 +251,7 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('Geçmiş'), 200);
     expect(find.text('Boya, Fön'), findsOneWidget);
-    expect(find.text('Bugün · Elif · ${formatMoney(144000)}'), findsOneWidget);
+    expect(find.text('Bugün · Defne · ${formatMoney(144000)}'), findsOneWidget);
     expect(find.text('Saç kesimi'), findsNothing);
     await tapCentered(tester, find.text('Tümü'));
     await tester.pumpAndSettle();

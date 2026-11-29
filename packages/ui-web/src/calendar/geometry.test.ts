@@ -120,11 +120,11 @@ describe('bırakma hedefi', () => {
   const block = {
     appointmentId: 'a1',
     itemId: 'i1',
-    staffId: 'elif',
+    staffId: 'defne',
     startUtc: '2026-11-25T10:00:00Z', // 13:00
     endUtc: '2026-11-25T10:45:00Z',
   };
-  const from = { staffId: 'elif', date: '2026-11-25' };
+  const from = { staffId: 'defne', date: '2026-11-25' };
 
   it('başka personele ve 64 px aşağı: 14:00–14:45, süre korunur', () => {
     const target = computeDropTarget({
@@ -174,7 +174,7 @@ describe('bırakma hedefi', () => {
     const target = computeDropTarget({
       block,
       from,
-      to: { staffId: 'elif', date: '2026-11-27' },
+      to: { staffId: 'defne', date: '2026-11-27' },
       deltaY: 0,
       timeZone: IST,
       range,

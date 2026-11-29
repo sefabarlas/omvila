@@ -198,7 +198,7 @@ class OtpSiniriKutusu extends StatelessWidget {
 bool isBookingDisabled(Object? error) =>
     error is ApiProblem && error.code == ErrorCode.bookingDisabled.value;
 
-/// "Kuaför Elif şu an online randevu almıyor." (Durumlar.png): şube telefonu
+/// "Kuaför Defne şu an online randevu almıyor." (Durumlar.png): şube telefonu
 /// biliniyorsa "Salonu ara".
 class OnlineRandevuKapaliKutusu extends StatelessWidget {
   /// Kutu.
@@ -208,7 +208,7 @@ class OnlineRandevuKapaliKutusu extends StatelessWidget {
     super.key,
   });
 
-  /// "Kuaför Elif".
+  /// "Kuaför Defne".
   final String salonAdi;
 
   /// "Salonu ara"; telefon yoksa null.

@@ -82,12 +82,12 @@ async function approvalSalon(page: Page) {
 /** Hizmet → personel → saat → telefon → kod → onay → "Talebiniz alındı". */
 async function requestAppointment(page: Page) {
   const next = () => page.getByRole('button', { name: 'Devam et' }).click();
-  await page.goto('/kuafor-elif');
-  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeVisible();
+  await page.goto('/kuafor-defne');
+  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeVisible();
   await page.getByText('Saç kesimi', { exact: true }).click();
   await page.getByText('Fön', { exact: true }).click();
   await next();
-  await page.getByRole('radio', { name: /Elif Kaya/ }).click();
+  await page.getByRole('radio', { name: /Defne Kaya/ }).click();
   await next();
   await page.getByRole('radio', { name: '14:30' }).click();
   await next();
@@ -100,7 +100,7 @@ async function requestAppointment(page: Page) {
   await page.getByRole('button', { name: 'Randevuyu oluştur' }).click();
 
   await expect(page.getByRole('heading', { name: 'Talebiniz alındı' })).toBeVisible();
-  await expect(page.getByText('Kuaför Elif en geç 2 saat içinde yanıtlar.')).toBeVisible();
+  await expect(page.getByText('Kuaför Defne en geç 2 saat içinde yanıtlar.')).toBeVisible();
   await expect(
     page.getByRole('region', { name: 'Talep özeti' }).getByText('Onay bekliyor'),
   ).toBeVisible();
@@ -112,7 +112,7 @@ async function openPendingLink(page: Page) {
   await page.goto(`/r/${accessCode}`);
   await expect(page.getByText('Randevunuz · Onay bekliyor')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Salon onayı bekleniyor' })).toBeVisible();
-  await expect(page.getByText('Kuaför Elif en geç 2 saat içinde yanıtlar.')).toBeVisible();
+  await expect(page.getByText('Kuaför Defne en geç 2 saat içinde yanıtlar.')).toBeVisible();
 }
 
 const noRejectedWording = async (page: Page) => {
@@ -128,8 +128,8 @@ test.describe('Kritik akış 3: onaylı salonda talep → salonun kararı → m�
     expect(salon.calls.create).toHaveLength(1);
     expect(salon.calls.create[0]).toMatchObject({
       items: [
-        { serviceId: ids.sac, staffId: ids.elif },
-        { serviceId: ids.fon, staffId: ids.elif },
+        { serviceId: ids.sac, staffId: ids.defne },
+        { serviceId: ids.fon, staffId: ids.defne },
       ],
     });
     await openPendingLink(page);
@@ -155,12 +155,12 @@ test.describe('Kritik akış 3: onaylı salonda talep → salonun kararı → m�
     await expect(page.getByRole('heading', { name: 'Talebiniz iptal edildi' })).toBeVisible();
     await expect(
       page.getByText(
-        'Kuaför Elif bu talebi onaylayamadı. Başka bir saat seçerek yeni randevu alabilirsiniz.',
+        'Kuaför Defne bu talebi onaylayamadı. Başka bir saat seçerek yeni randevu alabilirsiniz.',
       ),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Yeni randevu al' })).toHaveAttribute(
       'href',
-      '/kuafor-elif',
+      '/kuafor-defne',
     );
     await expect(page.getByRole('button', { name: 'Randevuyu iptal et' })).toHaveCount(0);
     await noRejectedWording(page);
@@ -182,7 +182,7 @@ test.describe('Kritik akış 3: onaylı salonda talep → salonun kararı → m�
     await expect(page.getByRole('heading', { name: 'Talebiniz iptal edildi' })).toBeVisible();
     await expect(
       page.getByText(
-        'Kuaför Elif talebinizi zamanında yanıtlayamadı. Başka bir saat seçerek yeni randevu alabilirsiniz.',
+        'Kuaför Defne talebinizi zamanında yanıtlayamadı. Başka bir saat seçerek yeni randevu alabilirsiniz.',
       ),
     ).toBeVisible();
     await noRejectedWording(page);

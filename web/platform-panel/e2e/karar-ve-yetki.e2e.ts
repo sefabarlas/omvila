@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import {
-  elifNoticeId,
+  defneNoticeId,
   noticeDetailBody,
   noticeDetailDemo,
   queueDemo,
@@ -30,7 +30,7 @@ test('uyuşmayan harekette "Kontrol edin" nedeni; "Bulunamadı, markaya yaz" →
   await signedIn(page);
   await queueDemo(page);
   await noticeDetailDemo(page);
-  await page.route(`${api}/payment-notices/${elifNoticeId}/not-found`, async (route) => {
+  await page.route(`${api}/payment-notices/${defneNoticeId}/not-found`, async (route) => {
     if (route.request().method() === 'OPTIONS') {
       await route.fulfill(preflight);
       return;
@@ -54,9 +54,9 @@ test('uyuşmayan harekette "Kontrol edin" nedeni; "Bulunamadı, markaya yaz" →
     );
   });
 
-  await page.goto(`/onay/havale/${elifNoticeId}`);
+  await page.goto(`/onay/havale/${defneNoticeId}`);
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Kuaför Elif · havale bildirimi' }),
+    page.getByRole('heading', { level: 1, name: 'Kuaför Defne · havale bildirimi' }),
   ).toBeVisible();
 
   // Kod yok, tutar tutuyor.
@@ -74,7 +74,7 @@ test('uyuşmayan harekette "Kontrol edin" nedeni; "Bulunamadı, markaya yaz" →
   await dialog.getByLabel('Markaya not').fill(note);
   await dialog.getByRole('button', { name: 'Markaya yaz' }).click();
 
-  await expect(page.getByText('Kuaför Elif havalenin bulunamadığını görecek.')).toBeVisible();
+  await expect(page.getByText('Kuaför Defne havalenin bulunamadığını görecek.')).toBeVisible();
   expect(captured.body).toEqual({ message: note });
   expect(captured.ifMatch).toBe('W/"7001"');
 });
@@ -92,7 +92,7 @@ test('Destek: "Kontör ekle" ve "Planı değiştir" kilitli, nedeni ipucunda (KK
     }
   });
   await page.goto(`/markalar/${demoBrandId}`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Elif' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeVisible();
 
   const hints = page.getByRole('tooltip', { name: 'Yönetici yetkisi ister', includeHidden: true });
   for (const [index, name] of ['Kontör ekle', 'Planı değiştir'].entries()) {

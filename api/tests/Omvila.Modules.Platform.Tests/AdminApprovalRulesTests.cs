@@ -11,13 +11,13 @@ public sealed class AdminApprovalRulesTests
     private static readonly DateTimeZone Istanbul = DateTimeZoneProviders.Tzdb["Europe/Istanbul"];
 
     [Theory]
-    [InlineData("ABN-KE-1125", true)]
-    [InlineData("havale abn ke 1125 kasım", true)]
-    [InlineData("ABNKE1125", true)]
-    [InlineData("ABN-KE-1126", false)]
+    [InlineData("ABN-KD-1125", true)]
+    [InlineData("havale abn kd 1125 kasım", true)]
+    [InlineData("ABNKD1125", true)]
+    [InlineData("ABN-KD-1126", false)]
     [InlineData(null, false)]
     public void CodeFound_IgnoresCaseSpacesAndDashes(string? description, bool expected) =>
-        TransferMatch.ContainsCode(description, "ABN-KE-1125").ShouldBe(expected);
+        TransferMatch.ContainsCode(description, "ABN-KD-1125").ShouldBe(expected);
 
     [Fact]
     public void Verdict_CodeMatchesOnlyWhenCodeAndAmountBothMatch()
@@ -54,10 +54,10 @@ public sealed class AdminApprovalRulesTests
     [Fact]
     public void Csv_CommaDelimited_HeaderInAnyOrder_TimeColumnInIstanbul()
     {
-        var parsed = BankStatementCsv.Parse("REFERANS,saat,tutar,GONDEREN,tarih\nR-1,14:05,\"1.000,00\",ELİF KAYA,2026-11-18\n", Istanbul)!;
+        var parsed = BankStatementCsv.Parse("REFERANS,saat,tutar,GONDEREN,tarih\nR-1,14:05,\"1.000,00\",DEFNE KAYA,2026-11-18\n", Istanbul)!;
 
         var row = parsed.Rows.ShouldHaveSingleItem();
-        row.ShouldBe(new BankStatementCsv.Row(2, new LocalDate(2026, 11, 18), Instant.FromUtc(2026, 11, 18, 11, 5), 100000, "ELİF KAYA", null, "R-1"));
+        row.ShouldBe(new BankStatementCsv.Row(2, new LocalDate(2026, 11, 18), Instant.FromUtc(2026, 11, 18, 11, 5), 100000, "DEFNE KAYA", null, "R-1"));
         parsed.Errors.ShouldBeEmpty();
     }
 
@@ -110,6 +110,6 @@ public sealed class AdminApprovalRulesTests
     private static Subscription Trial() =>
         Subscription.StartTrial(
             Guid.Parse("0193a8f0-0000-7000-8000-0000000000a1"), Guid.Parse("0193a8f0-0000-7000-8000-0000000000b1"),
-            Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1"), new LocalDate(2026, 11, 25), 14, TransferCodes.Create("Kuaför Elif", 4),
+            Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1"), new LocalDate(2026, 11, 25), 14, TransferCodes.Create("Kuaför Defne", 4),
             Instant.FromUtc(2026, 11, 25, 9, 0));
 }

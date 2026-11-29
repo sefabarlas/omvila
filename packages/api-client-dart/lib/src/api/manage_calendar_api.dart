@@ -1199,7 +1199,7 @@ _responseData = rawData == null ? null : deserialize<AppointmentDetail, Appointm
     );
   }
 
-  /// Panel için boş saatler (\&quot;Elif için boş saatler\&quot;)
+  /// Panel için boş saatler (\&quot;Defne için boş saatler\&quot;)
   /// Public motorun aynısıdır; MinNotice ve MaxAdvance sınırları panelde uygulanmaz, online kapalı personel ve hizmetler dahildir.
   ///
   /// Parameters:

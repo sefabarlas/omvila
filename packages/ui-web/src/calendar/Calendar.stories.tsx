@@ -119,13 +119,13 @@ export const GunMolaIle = () => (
   />
 );
 
-/** salon-paneli/HaftaTakvim.png: Elif Kaya, 24–29 Kasım. */
+/** salon-paneli/HaftaTakvim.png: Defne Kaya, 24–29 Kasım. */
 export const Hafta = () => {
   const [blocks, setBlocks] = useState(previewWeekBlocks);
   return (
     <WeekCalendar
       {...hours}
-      staff={{ id: 'elif', name: 'Elif Kaya' }}
+      staff={{ id: 'defne', name: 'Defne Kaya' }}
       days={previewWeekDays}
       blocks={blocks}
       now={previewNow}

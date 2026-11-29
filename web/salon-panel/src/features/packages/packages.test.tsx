@@ -16,11 +16,11 @@ afterEach(() => {
   localStorage.clear();
 });
 
-const elif = '0193a8f0-0000-7000-8000-0000000000c1';
+const defne = '0193a8f0-0000-7000-8000-0000000000c1';
 const owner = sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } });
 const manager = sessionFixture({
   brand: { ...sessionFixture().brand, status: 'Active' },
-  membership: { role: 'BranchManager', branchIds: [branchId], staffId: elif },
+  membership: { role: 'BranchManager', branchIds: [branchId], staffId: defne },
   permissions: ownerPermissions.filter((p) => p !== 'package.manage'),
 });
 
@@ -176,7 +176,7 @@ describe('Paketler', () => {
     await userEvent.selectOptions(await within(dialog).findByLabelText('Paket'), 'Saç kesimi');
     // Satışta olmayan paket listede yok.
     expect(within(dialog).queryByRole('option', { name: 'Keratin bakım' })).toBeNull();
-    expect(within(dialog).getByLabelText<HTMLSelectElement>('Satan personel').value).toBe(elif);
+    expect(within(dialog).getByLabelText<HTMLSelectElement>('Satan personel').value).toBe(defne);
     expect(within(dialog).getByText('6 × Saç kesimi')).toBeTruthy();
     expect(within(dialog).getByText("23 Şubat 2027'ye kadar")).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('radio', { name: 'Nakit' }));
@@ -189,7 +189,7 @@ describe('Paketler', () => {
         {
           packageId: '0193a8f0-0000-7000-8000-0000000e0005',
           branchId,
-          soldByStaffId: elif,
+          soldByStaffId: defne,
           paymentMethod: 'Cash',
         },
       ]);
@@ -270,7 +270,7 @@ describe('Paketler', () => {
   it('personel menüde görmez, adresten 403', async () => {
     open('/paketler', {
       session: sessionFixture({
-        membership: { role: 'Staff', branchIds: [], staffId: elif },
+        membership: { role: 'Staff', branchIds: [], staffId: defne },
         permissions: staffPermissions,
       }),
     });

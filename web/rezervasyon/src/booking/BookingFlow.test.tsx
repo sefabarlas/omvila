@@ -21,7 +21,7 @@ import { BookingFlow } from './BookingFlow';
 const clock = fixedClock(nowUtc);
 
 function renderFlow(search = '', brand: PublicBrand = brandFixture()) {
-  window.history.replaceState(null, '', `/kuafor-elif${search}`);
+  window.history.replaceState(null, '', `/kuafor-defne${search}`);
   const user = userEvent.setup();
   render(<BookingFlow brand={brand} initialSearch={search} clock={clock} />);
   return user;
@@ -38,8 +38,8 @@ function footer() {
   return within(element);
 }
 
-/** Saç kesimi + Fön, Elif, 24 Kas 14:30: doğrudan bilgiler adımı (adres çubuğundan). */
-const detailsSearch = (staff: string = ids.elif) =>
+/** Saç kesimi + Fön, Defne, 24 Kas 14:30: doğrudan bilgiler adımı (adres çubuğundan). */
+const detailsSearch = (staff: string = ids.defne) =>
   `?step=details&services=${ids.sac},${ids.fon}&staff=${staff}&date=2026-11-24&time=14:30`;
 
 async function fillDetails(user: ReturnType<typeof userEvent.setup>) {
@@ -50,7 +50,7 @@ async function fillDetails(user: ReturnType<typeof userEvent.setup>) {
 }
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/kuafor-elif');
+  window.history.replaceState(null, '', '/kuafor-defne');
 });
 
 describe('online randevu akışı', () => {
@@ -68,18 +68,18 @@ describe('online randevu akışı', () => {
     expect(await screen.findByRole('heading', { name: 'Personel seçin' })).toBeTruthy();
     expect(await screen.findByRole('switch', { name: 'İki hizmet de aynı kişiden' })).toBeTruthy();
     expect(footerButton()).toHaveProperty('disabled', true);
-    await user.click(screen.getByRole('radio', { name: /Elif Kaya/ }));
-    // Elif'in Saç kesimi ek ücreti toplamda.
+    await user.click(screen.getByRole('radio', { name: /Defne Kaya/ }));
+    // Defne'nin Saç kesimi ek ücreti toplamda.
     expect(footer().getByText('750 ₺')).toBeTruthy();
     await user.click(footerButton());
 
     expect(await screen.findByRole('heading', { name: 'Gün ve saat' })).toBeTruthy();
-    expect(await screen.findByText('Elif Kaya için uygun saatler')).toBeTruthy();
+    expect(await screen.findByText('Defne Kaya için uygun saatler')).toBeTruthy();
     const days = lastCall(calls, '/availability/days');
     expect(days?.body).toEqual({
       items: [
-        { serviceId: ids.sac, staffId: ids.elif },
-        { serviceId: ids.fon, staffId: ids.elif },
+        { serviceId: ids.sac, staffId: ids.defne },
+        { serviceId: ids.fon, staffId: ids.defne },
       ],
       sameStaffForAll: true,
       from: '2026-11-24',
@@ -118,7 +118,7 @@ describe('online randevu akışı', () => {
 
     expect(await screen.findByRole('heading', { name: 'Son kontrol' })).toBeTruthy();
     const summary = await screen.findByRole('region', { name: 'Randevu özeti' });
-    expect(within(summary).getByText('Saç kesimi · Elif Kaya')).toBeTruthy();
+    expect(within(summary).getByText('Saç kesimi · Defne Kaya')).toBeTruthy();
     expect(within(summary).getByText('500 ₺')).toBeTruthy();
     expect(within(summary).getByText('750 ₺')).toBeTruthy();
     await user.click(screen.getByRole('button', { name: 'Randevuyu oluştur' }));
@@ -133,8 +133,8 @@ describe('online randevu akışı', () => {
     const create = lastCall(calls, '/appointments');
     expect(create?.body).toEqual({
       items: [
-        { serviceId: ids.sac, staffId: ids.elif },
-        { serviceId: ids.fon, staffId: ids.elif },
+        { serviceId: ids.sac, staffId: ids.defne },
+        { serviceId: ids.fon, staffId: ids.defne },
       ],
       sameStaffForAll: true,
       startUtc: '2026-11-24T11:30:00Z',
@@ -176,19 +176,19 @@ describe('online randevu akışı', () => {
     expect(await screen.findByRole('heading', { name: 'Talebiniz alındı' })).toBeTruthy();
     expect(
       screen.getByText(
-        'Kuaför Elif en geç 2 saat içinde yanıtlar. Onaylandığında 0532 *** ** 67 numarasına SMS göndereceğiz.',
+        'Kuaför Defne en geç 2 saat içinde yanıtlar. Onaylandığında 0532 *** ** 67 numarasına SMS göndereceğiz.',
       ),
     ).toBeTruthy();
     const card = within(screen.getByRole('region', { name: 'Talep özeti' }));
     expect(card.getByText('Onay bekliyor')).toBeTruthy();
-    expect(card.getByText('Saç kesimi, Fön · Elif Kaya')).toBeTruthy();
+    expect(card.getByText('Saç kesimi, Fön · Defne Kaya')).toBeTruthy();
     expect(card.getByText('24 Kas Sal')).toBeTruthy();
     expect(card.getByText('14:30')).toBeTruthy();
     expect(card.getByText('1 sa 15 dk')).toBeTruthy();
     expect(card.getByText('750 ₺')).toBeTruthy();
     expect(screen.getByText(/Saat sizin için ayrıldı\./)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Salon sayfasına dön' }).getAttribute('href')).toBe(
-      '/kuafor-elif',
+      '/kuafor-defne',
     );
     expect(screen.queryByRole('heading', { name: 'Randevunuz onaylandı' })).toBeNull();
     expect(document.body.textContent).not.toMatch(/redd/i);
@@ -225,7 +225,7 @@ describe('online randevu akışı', () => {
 
   it('dolu gün en yakın uygun saate geçer (kriter 7)', async () => {
     mockBooking();
-    const user = renderFlow(`?step=time&services=${ids.sac}&staff=${ids.elif}`);
+    const user = renderFlow(`?step=time&services=${ids.sac}&staff=${ids.defne}`);
 
     const thursday = await screen.findByRole('radio', {
       name: '26 Kasım Perşembe, boş saat yok',
@@ -250,7 +250,7 @@ describe('online randevu akışı', () => {
 
   it('kapalı gün seçilemez, en ileri tarihten sonrası şeritte yok (kriter 8, 16)', async () => {
     mockBooking();
-    renderFlow(`?step=time&services=${ids.sac}&staff=${ids.elif}`);
+    renderFlow(`?step=time&services=${ids.sac}&staff=${ids.defne}`);
 
     const sunday = await screen.findByRole('radio', { name: '29 Kasım Pazar, kapalı' });
     expect(sunday).toHaveProperty('disabled', true);
@@ -430,7 +430,7 @@ describe('online randevu akışı', () => {
     });
     renderFlow();
     expect((await screen.findByRole('status')).textContent).toContain(
-      'Kuaför Elif şu an online randevu almıyor.',
+      'Kuaför Defne şu an online randevu almıyor.',
     );
   });
 
@@ -450,8 +450,8 @@ describe('online randevu akışı', () => {
 
   it('adres çubuğundaki seçimle kaldığı adımdan açılır, geçersiz seçim geri çekilir', async () => {
     mockBooking();
-    renderFlow(`?step=time&services=${ids.bakim}&staff=${ids.elif}`);
-    // Elif Saç bakımı vermiyor: personel adımına döner.
+    renderFlow(`?step=time&services=${ids.bakim}&staff=${ids.defne}`);
+    // Defne Saç bakımı vermiyor: personel adımına döner.
     expect(await screen.findByRole('heading', { name: 'Personel seçin' })).toBeTruthy();
   });
 });
@@ -512,8 +512,8 @@ describe('kapora havalesi (Dilim 4)', () => {
     const hero = within(screen.getByRole('region', { name: 'Kapora bekleniyor' }));
     expect(hero.getByText('1 sa 58 dk kaldı')).toBeTruthy();
     expect(hero.getByText('150 ₺')).toBeTruthy();
-    expect(hero.getByText('Sal 24 Kas · 14:30 · Kuaför Elif')).toBeTruthy();
-    expect(screen.getByText('Elif Kaya')).toBeTruthy();
+    expect(hero.getByText('Sal 24 Kas · 14:30 · Kuaför Defne')).toBeTruthy();
+    expect(screen.getByText('Defne Kaya')).toBeTruthy();
     expect(screen.getByText('TR12 0006 4000 0011 2345 6789 01')).toBeTruthy();
     expect(screen.getByText('OMV-7K2X')).toBeTruthy();
     expect(

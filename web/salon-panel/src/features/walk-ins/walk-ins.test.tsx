@@ -13,7 +13,7 @@ afterEach(cleanup);
 
 const path = '/takvim/kapida-sira';
 const haircut = '0193a8f0-0000-7000-8000-0000000000f1';
-const elif = '0193a8f0-0000-7000-8000-0000000000c1';
+const defne = '0193a8f0-0000-7000-8000-0000000000c1';
 
 function openQueue(options: FakeApiOptions = {}) {
   const calls: Record<string, unknown[]> = {};
@@ -80,11 +80,11 @@ describe('kapıda sıra', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Randevuya çevir' });
     expect(within(dialog).getByText('No 9 · Murat Çelik · şimdi başlar')).toBeTruthy();
     await userEvent.selectOptions(within(dialog).getByLabelText('Hizmet'), haircut);
-    await userEvent.selectOptions(within(dialog).getByLabelText('Personel'), elif);
+    await userEvent.selectOptions(within(dialog).getByLabelText('Personel'), defne);
     await userEvent.click(within(dialog).getByRole('button', { name: 'Randevuya çevir' }));
     await waitFor(() => {
       expect(calls[`/api/v1/manage/walk-in-tickets/${walkInIds.murat}/start`]).toEqual([
-        { serviceId: haircut, staffId: elif },
+        { serviceId: haircut, staffId: defne },
       ]);
     });
     await waitFor(() => {
@@ -160,7 +160,7 @@ describe('kapıda sıra', () => {
       withServices: true,
       session: sessionFixture({
         permissions: staffPermissions,
-        membership: { role: 'Staff', branchIds: [], staffId: elif },
+        membership: { role: 'Staff', branchIds: [], staffId: defne },
       }),
     });
     expect(await screen.findByRole('table', { name: 'Sıradakiler' })).toBeTruthy();

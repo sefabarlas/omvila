@@ -8,7 +8,7 @@ module.exports = {
       startServerCommand: 'pnpm start',
       startServerReadyPattern: 'Ready in',
       // Salon sayfası ve SMS bağlantısı (/r/{kod}; Prism örnek randevuyu döner, kod sözleşme desenine uyar).
-      url: ['http://localhost:3000/kuafor-elif', 'http://localhost:3000/r/7Kx2Pq9a'],
+      url: ['http://localhost:3000/kuafor-defne', 'http://localhost:3000/r/7Kx2Pq9a'],
       numberOfRuns: 3,
       settings: {
         // Yerelde ve CI'da kök olmayan kapsayıcıda Chrome'un açılabilmesi için.

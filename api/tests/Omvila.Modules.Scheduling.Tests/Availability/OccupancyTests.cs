@@ -14,10 +14,10 @@ public sealed class OccupancyTests
     [Fact]
     public void Measure_WorkingIsStaffHoursWithinBranchHours_SundayClosed()
     {
-        var scenario = new Scenario().Staff(Scenario.Elif, hours: Scenario.Week(new LocalTime(9, 0), new LocalTime(21, 0), sunday: true));
+        var scenario = new Scenario().Staff(Scenario.Defne, hours: Scenario.Week(new LocalTime(9, 0), new LocalTime(21, 0), sunday: true));
         var snapshot = scenario.Build();
 
-        var (booked, working) = Occupancy.Measure(snapshot, snapshot.Staff[Scenario.Elif], Monday, Sunday, []);
+        var (booked, working) = Occupancy.Measure(snapshot, snapshot.Staff[Scenario.Defne], Monday, Sunday, []);
 
         working.ShouldBe(60 * Hour, "6 gün × 10 saat; şube saatleri dışı ve kapalı pazar sayılmaz");
         booked.ShouldBe(0);
@@ -26,8 +26,8 @@ public sealed class OccupancyTests
     [Fact]
     public void Measure_TimeOffIsDeducted_BookingOutsideWorkingIgnored()
     {
-        var scenario = new Scenario().Staff(Scenario.Elif);
-        scenario.TimeOff(Scenario.Elif, scenario.At(Scenario.Tuesday, 0, 0), scenario.At(Scenario.Tuesday.PlusDays(1), 0, 0));
+        var scenario = new Scenario().Staff(Scenario.Defne);
+        scenario.TimeOff(Scenario.Defne, scenario.At(Scenario.Tuesday, 0, 0), scenario.At(Scenario.Tuesday.PlusDays(1), 0, 0));
         var snapshot = scenario.Build();
         var wednesday = Scenario.Tuesday.PlusDays(1);
         Interval[] busy =
@@ -37,7 +37,7 @@ public sealed class OccupancyTests
             new(scenario.At(wednesday, 20, 0), scenario.At(wednesday, 21, 0)),
         ];
 
-        var (booked, working) = Occupancy.Measure(snapshot, snapshot.Staff[Scenario.Elif], Monday, Sunday, busy);
+        var (booked, working) = Occupancy.Measure(snapshot, snapshot.Staff[Scenario.Defne], Monday, Sunday, busy);
 
         working.ShouldBe(50 * Hour, "izinli salı düşülür");
         booked.ShouldBe(Hour * 5 / 2, "örtüşen dilimler bir kez, çalışma saati dışı sayılmaz");
@@ -47,9 +47,9 @@ public sealed class OccupancyTests
     [Fact]
     public void Measure_BranchClosedOverride_IsDeducted()
     {
-        var snapshot = new Scenario().Staff(Scenario.Elif).BranchOverride(Scenario.Tuesday, []).Build();
+        var snapshot = new Scenario().Staff(Scenario.Defne).BranchOverride(Scenario.Tuesday, []).Build();
 
-        Occupancy.Measure(snapshot, snapshot.Staff[Scenario.Elif], Monday, Sunday, []).WorkingSeconds.ShouldBe(50 * Hour);
+        Occupancy.Measure(snapshot, snapshot.Staff[Scenario.Defne], Monday, Sunday, []).WorkingSeconds.ShouldBe(50 * Hour);
     }
 
     [Theory]
