@@ -114,12 +114,8 @@ export function SignupScreen() {
     }
   });
 
-  const verify = async (code: string) => {
-    if (!challenge) {
-      return;
-    }
-
-    const result = await authApi.verifyOtp(challenge.otpId, code, false);
+  const verify = async (code: string, _remember: boolean, active: OtpChallenge) => {
+    const result = await authApi.verifyOtp(active.otpId, code, false);
     if (result.result === 'SignedIn') {
       // Numara zaten kayıtlı: yeni işletme açılmaz, panele girilir.
       await authApi.signedIn(result.accessToken, '/');

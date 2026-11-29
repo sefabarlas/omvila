@@ -165,6 +165,52 @@ function depositRule(v: ServiceFormValues): DepositRule {
 }
 
 /** Form → yazma gövdesi. Boş bırakılan gelişmiş alanlar genel ayarı kullanır (null). */
+/** Alanın altında gösterilebilen form alanları (sunucu alan hatası eşlemesi). */
+type ServerErrorField =
+  | 'name'
+  | 'categoryId'
+  | 'duration'
+  | 'price'
+  | 'depositMode'
+  | 'depositValue'
+  | 'minNoticeHours'
+  | 'maxAdvanceDays'
+  | 'bufferAfter';
+
+/**
+ * Sunucunun alan yolu (ServiceWrite) → form alanı. Eşlenemeyen yol (ör. staffIds, stages) genel bildirime kalır.
+ */
+export function serviceFieldFor(path: string): ServerErrorField | undefined {
+  if (path === 'price' || path.startsWith('price.')) {
+    return 'price';
+  }
+
+  if (path === 'deposit' || path === 'deposit.mode') {
+    return 'depositMode';
+  }
+
+  if (path.startsWith('deposit.')) {
+    return 'depositValue';
+  }
+
+  const direct: Record<string, ServerErrorField> = {
+    name: 'name',
+    categoryId: 'categoryId',
+    durationMinutes: 'duration',
+    minNoticeMinutes: 'minNoticeHours',
+    maxAdvanceDays: 'maxAdvanceDays',
+    bufferAfterMinutes: 'bufferAfter',
+  };
+  return direct[path];
+}
+
+/** Alana özgü sunucu hatası metni; yoksa genel karşılık kullanılır. */
+export function serviceFieldMessage(field: ServerErrorField, code: string): string | undefined {
+  return field === 'name' && code === 'already_exists'
+    ? 'Bu adda bir hizmet zaten var.'
+    : undefined;
+}
+
 export function formToWrite(v: ServiceFormValues, base?: Service): ServiceWrite {
   const stages: ServiceStage[] = v.stages;
   return {
