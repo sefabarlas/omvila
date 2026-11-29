@@ -1,19 +1,52 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
+import 'package:omvila_musteri/features/notifications/data/device_registration.dart';
+import 'package:omvila_musteri/features/notifications/data/push_service.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Türkçe yerel ayar (dil yalnız tr).
 const trLocale = Locale('tr', 'TR');
 
 /// Uygulama kökü: tema sistem ayarını izler, dil Türkçe.
-class OmvilaMusteriApp extends ConsumerWidget {
+class OmvilaMusteriApp extends ConsumerStatefulWidget {
   /// Uygulama.
   const OmvilaMusteriApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+  ConsumerState<OmvilaMusteriApp> createState() => _OmvilaMusteriAppState();
+}
+
+class _OmvilaMusteriAppState extends ConsumerState<OmvilaMusteriApp> {
+  StreamSubscription<PushTarget>? _pushTaps;
+
+  @override
+  void initState() {
+    super.initState();
+    // Push jetonu oturum ve izin oldukça kayıtlı tutulur.
+    ref.listenManual(deviceRegistrationProvider, (_, _) {});
+    // Bildirime dokununca ilgili randevu açılır.
+    _pushTaps = ref.read(pushServiceProvider).openedTargets.listen((target) {
+      final router = ref.read(routerProvider);
+      switch (target) {
+        case AppointmentTarget(:final appointmentId):
+          unawaited(router.push(Routes.randevu(appointmentId)));
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    unawaited(_pushTaps?.cancel());
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
     title: 'OMVILA',
     debugShowCheckedModeBanner: false,
     theme: OmvilaTema.acik(),

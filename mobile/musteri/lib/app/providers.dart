@@ -114,7 +114,7 @@ final waitlistRepositoryProvider = Provider<WaitlistRepository>(
   (ref) => ApiWaitlistRepository(ref.watch(omvilaApiProvider)),
 );
 
-/// Push katmanı; Firebase/APNs açılana kadar sahte (K4).
+/// Push katmanı; `main` FCM ile ezer (Firebase yoksa ve testte sahte).
 final pushServiceProvider = Provider<PushService>((_) => FakePushService());
 
 /// SMS kodu otomatik okuma.

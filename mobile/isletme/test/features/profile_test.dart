@@ -134,11 +134,14 @@ void main() {
     expect(request.options.queryParameters, isEmpty);
   });
 
-  testWidgets('Çıkış yap: girişe döner', (tester) async {
-    await open(tester);
+  testWidgets('Çıkış yap: girişe döner, push jetonu cihazda silinir', (
+    tester,
+  ) async {
+    final h = await open(tester);
     await tapCentered(tester, find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(find.text('Kod gönder'), findsOneWidget);
+    expect(h.push.deletedTokens, 1);
   });
 
   group('Bildirim ayarları', () {

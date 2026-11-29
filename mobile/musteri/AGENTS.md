@@ -11,7 +11,7 @@ Ekranlar: `design/ekranlar/musteri-uygulamasi/` (Acilis, Giris, GirisKod, Bildir
 | Yol | Ne |
 |---|---|
 | `lib/app/` | `providers.dart` (bütün bağımlılıklar; testler `ProviderScope` ile değiştirir), `router.dart` (adresler, oturum ve bildirim izni yönlendirmesi, derin bağlantılar), `app.dart`, `config.dart` (`--dart-define`: `API_URL`, `PRIVACY_NOTICE_URL`, `PRIVACY_NOTICE_VERSION`, `SUPPORT_EMAIL`) |
-| `lib/features/<özellik>/{data,domain,presentation}` | `auth` (oturum, giriş, kod), `notifications` (push arayüzü + sahte, izin, şerit), `appointments` (Randevularım), `brands` (salon ekleme, QR, derin bağlantı), `booking` (randevu alma akışı), `wallet` (Paketlerim, Ödemelerim), `profile` (Profil, Profil bilgilerim, İzinlerim, hesap silme; metinler `domain/hesap_silme_metinleri.dart`), `waitlist` (BeklemeKatil, `/b/` teklifi), `shell` (sekmeler) |
+| `lib/features/<özellik>/{data,domain,presentation}` | `auth` (oturum, giriş, kod), `notifications` (push arayüzü, `FirebasePushService` + sahte, cihaz kaydı, izin, şerit), `appointments` (Randevularım), `brands` (salon ekleme, QR, derin bağlantı), `booking` (randevu alma akışı), `wallet` (Paketlerim, Ödemelerim), `profile` (Profil, Profil bilgilerim, İzinlerim, hesap silme; metinler `domain/hesap_silme_metinleri.dart`), `waitlist` (BeklemeKatil, `/b/` teklifi), `shell` (sekmeler) |
 | `lib/shared/` | API çağrısı (`apiCall` → `ApiProblem`), cihaz deposu, dış eylemler (harita, takvim), durum desenleri |
 | `test/helpers/` | Sahte depolar (`fakes.dart`), test verisi ve sabit saat (`fixtures.dart`), `screenApp`/`screenGoldenTest` (`harness.dart`) |
 
@@ -42,3 +42,5 @@ fvm flutter --show-test-device test integration_test -d flutter-tester --dart-de
 fvm flutter build apk --debug                   # CI'da da derlenir
 ```
 Yayın imzası: `android/app/build.gradle.kts` upload key'i `OMVILA_UPLOAD_STORE_FILE` ve `OMVILA_UPLOAD_STORE_PASSWORD` ortam değişkenlerinden okur; yoksa hata ayıklama anahtarı (mağazaya yüklenemez). Anahtar, parola, `google-services.json` depoya girmez; imzalı app bundle CI'da `mobil-yayin` iş akışında üretilir (T-134).
+
+Push (T-134 (6)): `android/settings.gradle.kts` `com.google.gms.google-services` eklentisini `apply false` ile tanımlar, `android/app/build.gradle.kts` yalnız `android/app/google-services.json` varsa uygular. Dosyayı `mobil-yayin` gizli değerden (`GOOGLE_SERVICES_JSON_MUSTERI_B64`) yazar; yerelde ve `ci.yml`'de dosya yoktur, `main` `createPushService` ile Firebase'i açamayınca jetonsuz `FakePushService`'e düşer (iOS'ta `GoogleService-Info.plist` gelene kadar da). Gerçek push denemek için dosyayı Firebase konsolundan indirip yerelde aynı yola koyun; depoya eklemeyin. Jeton oturum ve izin varken açılışta ve yenilenince kaydedilir (`deviceRegistrationProvider`); bildirime dokunma `referenceType` `Appointment` ise randevu detayını açar.

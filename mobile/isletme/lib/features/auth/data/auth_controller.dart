@@ -92,13 +92,16 @@ class AuthController extends AsyncNotifier<ManageSession?> {
     state = AsyncData(session);
   }
 
-  /// "Çıkış yap": sunucu oturumu kapanamasa da yerel jetonlar silinir.
+  /// "Çıkış yap": sunucu oturumu kapanamasa da yerel jetonlar silinir; push
+  /// jetonu cihazda silinir (sözleşme manageRegisterDevice).
   Future<void> logout() async {
     try {
       await _api.getManageAuthApi().manageLogout();
     } on DioException {
       // Çevrimdışıyken de çıkış yapılabilir; jeton süresiyle düşer.
     }
+
+    await ref.read(pushServiceProvider).deleteToken();
 
     await ref.read(authTokensProvider).clear();
     state = const AsyncData(null);

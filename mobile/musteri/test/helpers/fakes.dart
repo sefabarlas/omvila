@@ -343,10 +343,12 @@ final class FakePush implements PushService {
   FakePush({this.grant = true, this.pushToken});
 
   final bool grant;
-  final String? pushToken;
+  String? pushToken;
   PushPermission current = PushPermission.notDetermined;
   int requests = 0;
   int settingsOpened = 0;
+  final refreshes = StreamController<String>.broadcast();
+  final opened = StreamController<PushTarget>.broadcast();
 
   @override
   Future<PushPermission> permission() async => current;
@@ -359,6 +361,12 @@ final class FakePush implements PushService {
 
   @override
   Future<String?> token() async => pushToken;
+
+  @override
+  Stream<String> get tokenRefreshes => refreshes.stream;
+
+  @override
+  Stream<PushTarget> get openedTargets => opened.stream;
 
   @override
   Future<void> openSystemSettings() async => settingsOpened++;
