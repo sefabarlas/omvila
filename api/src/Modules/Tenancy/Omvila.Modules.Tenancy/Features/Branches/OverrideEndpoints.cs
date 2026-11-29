@@ -27,6 +27,8 @@ internal static class OverrideEndpoints
         branches.MapGet("/{branchId:guid}/overrides", ListAsync).WithName("manageListBranchOverrides").RequireAuthenticated(Audiences.Manage);
         branches.MapPost("/{branchId:guid}/overrides", CreateAsync).WithName("manageCreateBranchOverride")
             .RequirePermission(Permissions.Settings.Manage);
+        branches.MapPut("/{branchId:guid}/overrides/{overrideId:guid}", UpdateAsync).WithName("manageUpdateBranchOverride")
+            .RequirePermission(Permissions.Settings.Manage);
         branches.MapDelete("/{branchId:guid}/overrides/{overrideId:guid}", DeleteAsync).WithName("manageDeleteBranchOverride")
             .RequirePermission(Permissions.Settings.Manage);
     }
@@ -71,53 +73,104 @@ internal static class OverrideEndpoints
             return Error.NotFound().ToProblem();
         }
 
-        var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
-        if (body.FromDate is null)
-        {
-            errors["fromDate"] = ["required"];
-        }
-
-        if (!Enum.TryParse<OverrideKind>(body.Kind, out var kind) || !Enum.GetNames<OverrideKind>().Contains(body.Kind, StringComparer.Ordinal))
-        {
-            errors["kind"] = [body.Kind is null ? "required" : "invalid_format"];
-        }
-
-        if (body.IsClosed is null)
-        {
-            errors["isClosed"] = ["required"];
-        }
-
-        if (body.Note?.Trim().Length > 200)
-        {
-            errors["note"] = ["too_long"];
-        }
-
-        if (body.FromDate is { } start && body.ToDate is { } end && Period.Between(start, end, PeriodUnits.Days).Days >= MaxDaysPerRequest)
-        {
-            errors["toDate"] = ["out_of_range"];
-        }
-
-        var intervals = TimeText.Parse(body.Intervals, "intervals", errors);
-        if (errors.Count > 0)
-        {
-            return Error.Validation(errors).ToProblem();
-        }
-
-        var days = DayOverrides.Create(body.FromDate!.Value, body.ToDate, kind, body.IsClosed!.Value, intervals!, body.Note);
+        var days = ToDays(body.FromDate, body.ToDate, body.Kind, body.IsClosed, body.Intervals, body.Note, replaceCount: 0);
         if (!days.IsSuccess)
         {
             return days.Error.ToProblem();
         }
 
-        var dates = days.Value.Select(d => d.Date).ToList();
-        await db.Overrides.Where(o => o.BranchId == branchId && dates.Contains(o.Date)).ExecuteDeleteAsync(ct);
-        var now = clock.GetCurrentInstant();
-        var rows = days.Value.Select(day => WorkingHoursOverride.ForBranch(ids.New(), branch.BrandId, branchId, day, now)).ToList();
-        db.Overrides.AddRange(rows);
-        await db.SaveChangesAsync(ct);
+        var rows = await ReplaceAsync(db, ids, clock, branch.BrandId, branchId, days.Value, ct);
 
         // Sözleşme tek özel gün döner; çok günlü kapanışta ilk gün.
         return TypedResults.Created($"/api/v1/manage/branches/{branchId}/overrides/{rows[0].Id}", ToDto(rows[0]));
+    }
+
+    /// <summary>
+    /// Özel günü düzenle (T-136): düzenlenen satırın günleri (yoldaki kimlik + <c>replaceIds</c>) kaldırılır, yeni aralık
+    /// eklenir; hepsi istek transaction'ında. Her kayıt yeni kimlikle yazıldığından If-Match yerine kimlik denetlenir:
+    /// kimliklerden biri artık yoksa (kaldırılmış veya başka bir düzenlemeyle değişmiş) 404 döner, hiçbir şey değişmez.
+    /// </summary>
+    private static async Task<IResult> UpdateAsync(
+        Guid branchId, Guid overrideId, OverrideUpdateRequest body, HttpContext http, ITenantContext tenant, TenancyDbContext db, IIdGenerator ids, IClock clock, CancellationToken ct)
+    {
+        var branch = await BranchEndpoints.FindAsync(db, tenant, http.User, branchId, track: false, ct);
+        if (branch is null)
+        {
+            return Error.NotFound().ToProblem();
+        }
+
+        var replaced = new HashSet<Guid>(body.ReplaceIds ?? []) { overrideId };
+        var found = await db.Overrides.CountAsync(o => o.BranchId == branchId && replaced.Contains(o.Id), ct);
+        if (found != replaced.Count)
+        {
+            return Error.NotFound().ToProblem();
+        }
+
+        var days = ToDays(body.FromDate, body.ToDate, body.Kind, body.IsClosed, body.Intervals, body.Note, body.ReplaceIds?.Count ?? 0);
+        if (!days.IsSuccess)
+        {
+            return days.Error.ToProblem();
+        }
+
+        await db.Overrides.Where(o => o.BranchId == branchId && replaced.Contains(o.Id)).ExecuteDeleteAsync(ct);
+        var rows = await ReplaceAsync(db, ids, clock, branch.BrandId, branchId, days.Value, ct);
+        return TypedResults.Ok(ToDto(rows[0]));
+    }
+
+    private static Result<IReadOnlyList<DayOverride>> ToDays(
+        LocalDate? fromDate, LocalDate? toDate, string? kindText, bool? isClosed, IReadOnlyList<TimeIntervalDto>? intervalDtos, string? note, int replaceCount)
+    {
+        var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        if (fromDate is null)
+        {
+            errors["fromDate"] = ["required"];
+        }
+
+        if (!Enum.TryParse<OverrideKind>(kindText, out var kind) || !Enum.GetNames<OverrideKind>().Contains(kindText, StringComparer.Ordinal))
+        {
+            errors["kind"] = [kindText is null ? "required" : "invalid_format"];
+        }
+
+        if (isClosed is null)
+        {
+            errors["isClosed"] = ["required"];
+        }
+
+        if (note?.Trim().Length > 200)
+        {
+            errors["note"] = ["too_long"];
+        }
+
+        if (fromDate is { } start && toDate is { } end && Period.Between(start, end, PeriodUnits.Days).Days >= MaxDaysPerRequest)
+        {
+            errors["toDate"] = ["out_of_range"];
+        }
+
+        if (replaceCount > MaxDaysPerRequest)
+        {
+            errors["replaceIds"] = ["out_of_range"];
+        }
+
+        var intervals = TimeText.Parse(intervalDtos, "intervals", errors);
+        if (errors.Count > 0)
+        {
+            return Error.Validation(errors);
+        }
+
+        return DayOverrides.Create(fromDate!.Value, toDate, kind, isClosed!.Value, intervals!, note);
+    }
+
+    // Aynı tarihte var olan özel gün yenisiyle değiştirilir (T-29).
+    private static async Task<List<WorkingHoursOverride>> ReplaceAsync(
+        TenancyDbContext db, IIdGenerator ids, IClock clock, Guid brandId, Guid branchId, IReadOnlyList<DayOverride> days, CancellationToken ct)
+    {
+        var dates = days.Select(d => d.Date).ToList();
+        await db.Overrides.Where(o => o.BranchId == branchId && dates.Contains(o.Date)).ExecuteDeleteAsync(ct);
+        var now = clock.GetCurrentInstant();
+        var rows = days.Select(day => WorkingHoursOverride.ForBranch(ids.New(), brandId, branchId, day, now)).ToList();
+        db.Overrides.AddRange(rows);
+        await db.SaveChangesAsync(ct);
+        return rows;
     }
 
     private static async Task<IResult> DeleteAsync(

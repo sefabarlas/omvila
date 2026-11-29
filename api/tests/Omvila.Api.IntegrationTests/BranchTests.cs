@@ -90,6 +90,58 @@ public sealed class BranchTests(PostgresFixture db) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task UpdateOverride_NarrowsThreeDayHoliday_AndReplacesItsDays()
+    {
+        var bayram = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/branches/{_merkez}/overrides",
+            new { fromDate = "2027-05-16", toDate = "2027-05-18", kind = "Holiday", isClosed = true, note = "Kurban Bayramı" }, _token);
+        var days = await OverrideIdsAsync("2027-05-01", "2027-05-31");
+
+        var updated = await _api.SendAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/overrides/{days[0].Id}",
+            new
+            {
+                fromDate = "2027-05-17",
+                kind = "ShortDay",
+                isClosed = false,
+                intervals = new[] { new { start = "10:00", end = "14:00" } },
+                note = "Arife",
+                replaceIds = days.Skip(1).Select(d => d.Id).ToArray(),
+            }, _token);
+
+        bayram.Status.ShouldBe(201);
+        updated.Status.ShouldBe(200, updated.Body.ToString());
+        updated.Body.GetProperty("date").GetString().ShouldBe("2027-05-17");
+        updated.Body.GetProperty("kind").GetString().ShouldBe("ShortDay");
+        updated.Body.GetProperty("intervals")[0].GetProperty("end").GetString().ShouldBe("14:00");
+        var list = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/overrides?from=2027-05-01&to=2027-05-31", _token);
+        var item = list.Body.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
+        item.GetProperty("id").GetString().ShouldBe(updated.Body.GetProperty("id").GetString());
+        item.GetProperty("note").GetString().ShouldBe("Arife");
+    }
+
+    [Fact]
+    public async Task UpdateOverride_StaleOrInvalid_ChangesNothing()
+    {
+        var created = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/branches/{_merkez}/overrides",
+            new { fromDate = "2027-06-01", kind = "Closure", isClosed = true }, _token);
+        var id = created.Body.GetProperty("id").GetString();
+
+        var invalid = await _api.SendAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/overrides/{id}",
+            new { fromDate = "2027-06-02", kind = "ExtraOpening", isClosed = false }, _token);
+        var stale = await _api.SendAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/overrides/{id}",
+            new { fromDate = "2027-06-02", kind = "Closure", isClosed = true, replaceIds = new List<string> { "0193a8f0-0000-7000-8000-000000000001" } }, _token);
+
+        invalid.Status.ShouldBe(400);
+        stale.Status.ShouldBe(404);
+        (await OverrideIdsAsync("2027-06-01", "2027-06-30")).ShouldBe([(id!, "2027-06-01")]);
+    }
+
+    private async Task<List<(string Id, string Date)>> OverrideIdsAsync(string from, string to)
+    {
+        var list = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/overrides?from={from}&to={to}", _token);
+        return [.. list.Body.GetProperty("items").EnumerateArray().Select(i => (i.GetProperty("id").GetString()!, i.GetProperty("date").GetString()!))];
+    }
+
+    [Fact]
     public async Task Overrides_ExtraOpeningNeedsHours_ClosureCannotHaveHours()
     {
         var open = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/branches/{_merkez}/overrides",
