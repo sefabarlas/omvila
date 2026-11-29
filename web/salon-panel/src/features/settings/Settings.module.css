@@ -344,6 +344,11 @@
   font-weight: 700;
 }
 
+.specialActions {
+  display: flex;
+  gap: var(--bosluk-1);
+}
+
 .specialKind {
   color: var(--metin-ikincil);
   font-size: var(--yazi-kucuk-boyut);
