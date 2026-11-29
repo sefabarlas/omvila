@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Üretildi: packages/design-tokens/scripts/app-icons.ts; elle düzenlemeyin. -->
+<resources>
+    <color name="ic_launcher_background">#0B3B37</color>
+    <color name="launch_background">#0B3B37</color>
+</resources>
