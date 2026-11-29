@@ -211,6 +211,7 @@ dc exec -T postgres pg_restore -U omvila_migrator -d omvila --clean --if-exists 
 ## Bilinen sınırlar
 
 - **Sahte SMS ve push:** hiçbir telefona SMS gitmez; kodlar ve mesajlar yalnız SMS günlüğü sayfasındadır. Gerçek sağlayıcı canlıya çıkışta (T-03).
+- **Push:** varsayılan sahte. `staging.env`'de `PUSH_FCM_PROJECT_ID` ve `PUSH_FCM_CREDENTIALS_JSON` (yalnız FCM gönderim rolü olan hizmet hesabı) var; `PUSH_PROVIDER=Fcm` ile gerçek FCM'e geçilir (T-134).
 - **E-posta:** e-posta altyapısı henüz yok; Mailpit boş kalır.
 - **DataProtection anahtarları** kapsayıcı içinde: api yeniden başlayınca açılışta uyarı yazar. Şu an bu anahtarlarla korunan kalıcı veri yok (T-75 (12)).
 - **Tek sunucu:** yedeklilik ve ölçekleme yok; bakım sırasında ortam kapalıdır.

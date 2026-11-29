@@ -17,7 +17,10 @@ x-api-env: &api-env
   # Staging'de sahte SMS/push sağlayıcısına izin (T-73); gerçek SMS sağlayıcısı canlıya çıkışta (T-03).
   Staging__AllowFakeProviders: 'true'
   Sms__Provider: Fake
-  Push__Provider: Fake
+  # Push: varsayılan sahte; PUSH_PROVIDER=Fcm ile gerçek FCM (hizmet hesabı yalnız staging.env'de, T-134).
+  Push__Provider: ${PUSH_PROVIDER:-Fake}
+  Push__Fcm__ProjectId: ${PUSH_FCM_PROJECT_ID:-}
+  Push__Fcm__CredentialsJson: ${PUSH_FCM_CREDENTIALS_JSON:-}
   Sms__Providers__fake__WebhookSecret: ${SMS_FAKE_WEBHOOK_SECRET:?SMS_FAKE_WEBHOOK_SECRET}
   ConnectionStrings__Default: Host=postgres;Database=omvila;Username=omvila_app;Password=${OMVILA_APP_DB_PASSWORD:?OMVILA_APP_DB_PASSWORD};Gss Encryption Mode=Disable
   ConnectionStrings__Migrator: Host=postgres;Database=omvila;Username=omvila_migrator;Password=${OMVILA_MIGRATOR_DB_PASSWORD:?OMVILA_MIGRATOR_DB_PASSWORD};Gss Encryption Mode=Disable
