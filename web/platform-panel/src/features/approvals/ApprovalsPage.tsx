@@ -92,7 +92,7 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
   ];
 
   return (
-    <>
+    <div className={styles.queue}>
       <Tabs
         label="Onay kuyrukları"
         idPrefix="onay"
@@ -129,7 +129,7 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
         Eşleşen havale aboneliği ya da kontörü hemen açar ve markaya bildirim gider. Müşteri
         kaporaları buraya düşmez; onları salon kendisi işaretler.
       </p>
-    </>
+    </div>
   );
 }
 

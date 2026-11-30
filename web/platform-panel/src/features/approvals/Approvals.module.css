@@ -1,4 +1,13 @@
 /* platform-paneli/POnay, POnayBos, POnayDetay ve banka hareketleri. */
+
+/* POnay: sekmeler, kartlar ve not tasarımdaki en fazla genişlikte (1044 px; sağda boşluk), aralar 12 px. */
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  width: 100%;
+  max-width: 1044px;
+}
 .list {
   display: flex;
   flex-direction: column;
