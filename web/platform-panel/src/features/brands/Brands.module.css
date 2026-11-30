@@ -52,15 +52,21 @@
   gap: var(--bosluk-2);
 }
 
+/* Bilgi listesi (PMarkaDetay "Marka bilgileri", POnayDetay, PPlanlar "Ortak kurallar"): başlığa 6 px, satır 41 px,
+   kartın altında 16 px. */
 .facts {
-  margin: 0;
+  margin: calc(var(--bosluk-1-5) - var(--bosluk-4)) 0 0;
+}
+
+.facts:last-child {
+  margin-bottom: calc(var(--bosluk-4) - var(--bosluk-6));
 }
 
 .fact {
   display: flex;
   gap: var(--bosluk-4);
   justify-content: space-between;
-  padding: var(--bosluk-3) 0;
+  padding: calc(var(--bosluk-2) + var(--bosluk-0-5)) 0;
   border-top: 1px solid var(--cizgi);
 }
 

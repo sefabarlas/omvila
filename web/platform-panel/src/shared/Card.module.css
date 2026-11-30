@@ -33,6 +33,16 @@
   padding: 0 var(--bosluk-5);
 }
 
+/* Kenarsız kartta tablo başlığa yakın durur ve kartın kendi zemininde kalır (ayrı gölgeli bant yok; PMarkaDetay, PPlanlar). */
+.flush {
+  gap: var(--bosluk-1-5);
+}
+
+.flush > :not(.cardHead) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .cardTitle {
   margin: 0;
   font-size: var(--yazi-kart-basligi-boyut);
