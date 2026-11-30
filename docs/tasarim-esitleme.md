@@ -80,5 +80,5 @@ Bu ekranlar e2e'de tasarımdaki adla çekilmiyor; eşitlemeden önce `ekranlar.e
 2. **Görüntüleri düzelt:** öncelikli bulgu 3 ve "Görüntüsü olmayan tasarım ekranları"; e2e yeniden koşulur.
 3. **Hataları düzelt:** yüzey başına `fix` PR'ları (önce 1 ve 2).
 4. ~~**Tuvali güncelle**~~ Yapıldı (1 Aralık 2026): altı tuvalde bilinçli farklar, "uygulama kalır" ve "yeni çözüm" kararları işlendi; 33 yeni ekran (açık + koyu) eklendi. Fiyat ve OMVILA banka hesabı tuvallerde "Belirlenmedi" (S-14). Bildirim ve dağıtım tuvaline dokunulmadı (fark kaydı yok).
-5. ~~**Görüntüleri depoya al**~~ Yapıldı: tuvallerden "All artboards (.png)" ile alınan görüntüler `design/ekranlar/`'da (324 güncellendi, 66 yeni); envanter `scripts/gen_inventory.py` ile üretildi. Salon panelinde AyarlarBildirim, KontorAl ve KontorAlHavale (açık + koyu) görüntülerinde üst barda iki "Kontör al" butonu var; tuval düzeltildi, bu altı görüntü bir sonraki dışa aktarmada yenilenmeli.
+5. ~~**Görüntüleri depoya al**~~ Yapıldı: tuvallerden "All artboards (.png)" ile alınan görüntüler `design/ekranlar/`'da (324 güncellendi, 66 yeni); envanter `scripts/gen_inventory.py` ile üretildi.
 6. Bu dosya kapanır; bundan sonra [tasarim-akisi.md](standartlar/tasarim-akisi.md) § 2 kuralı istisnasız uygulanır.
