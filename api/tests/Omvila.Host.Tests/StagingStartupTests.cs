@@ -6,7 +6,8 @@ using Omvila.TestKit;
 namespace Omvila.Host.Tests;
 
 // Kural: T-73 — test sunucusu (Staging): sahte SMS/push yalnız Staging:AllowFakeProviders=true iken, Production'da hiçbir
-// ayarla; imza, OTP ve IBAN (T-78) anahtarı gizli değerden, eksikse açılış durur; CORS kökenleri https (T-60).
+// ayarla; imza, OTP ve IBAN (T-78) anahtarı gizli değerden, eksikse açılış durur; CORS kökenleri https (T-60); e-posta
+// Zoho SMTP'den gerçek (T-05): sunucu ortamdan, yoksa açılış durur.
 // appsettings.Staging.json gerçek dosyadır (Sms/Push Provider=Fake); gizli değerler ortam değişkeni gibi verilir.
 public sealed class StagingStartupTests
 {
@@ -58,6 +59,19 @@ public sealed class StagingStartupTests
         error.ShouldContain(expectedHint);
     }
 
+    [Theory]
+    [InlineData("Email:Smtp:Host")]
+    [InlineData("Email:Smtp:Password")]
+    public async Task Staging_WithoutSmtpSetting_FailsAtStartup(string missingKey)
+    {
+        var settings = Secrets(allowFake: "true");
+        settings.Remove(missingKey);
+
+        var error = await StartupErrorAsync("Staging", settings);
+
+        error.ShouldContain("\"Email\"");
+    }
+
     [Fact]
     public async Task Staging_WithHttpCorsOrigin_FailsAtStartup()
     {
@@ -81,6 +95,9 @@ public sealed class StagingStartupTests
             ["Integrations:Calendar:TokenEncryptionKey"] = TestSigningKey.CalendarTokenKey,
             ["Cors:Surfaces:Manage:Origins:0"] = "https://salon.test.omvila.com.tr",
             ["Cors:Surfaces:Public:Origins:0"] = "https://randevu.test.omvila.com.tr",
+            ["Email:Smtp:Host"] = "smtp.zoho.test",
+            ["Email:Smtp:UserName"] = "bildirim@omvila.com.tr",
+            ["Email:Smtp:Password"] = "uygulama-parolasi",
         };
         if (allowFake is not null)
         {
