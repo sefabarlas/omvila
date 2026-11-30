@@ -17,7 +17,7 @@ export function Page({ children, ...topbar }: PageProps) {
   const { session } = useSession();
   const navigate = useNavigate();
   return (
-    <>
+    <div className={styles.page}>
       <Topbar
         search={{
           placeholder: 'Marka, telefon veya bağlantı ara',
@@ -34,6 +34,6 @@ export function Page({ children, ...topbar }: PageProps) {
         {...topbar}
       />
       <div className={styles.content}>{children}</div>
-    </>
+    </div>
   );
 }
