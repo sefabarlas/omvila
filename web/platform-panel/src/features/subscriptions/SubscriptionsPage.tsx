@@ -8,7 +8,6 @@ import {
   DataTable,
   EmptyState,
   FilterChips,
-  PersonCell,
 } from '@omvila/ui-web/panel';
 import type { BadgeTone } from '@omvila/ui-web/panel';
 import { addDays, branchToday } from '@omvila/ui-web/time';
@@ -21,6 +20,7 @@ import { useClock } from '@/app/clock';
 import { platformTimeZone } from '@/app/config';
 import { queryKeys } from '@/app/query-keys';
 import { BrandBadge } from '@/features/brands/BrandBadge';
+import { BrandCell } from '@/features/brands/BrandCell';
 import brandStyles from '@/features/brands/Brands.module.css';
 import { subscriptionLabels } from '@/features/brands/labels';
 import { Page } from '@/shared/Page';
@@ -180,7 +180,7 @@ export function SubscriptionsPage({ filter, q }: { filter: SubscriptionFilter; q
               {
                 key: 'brand',
                 label: 'Marka',
-                render: (row) => <PersonCell name={row.brandName} />,
+                render: (row) => <BrandCell name={row.brandName} />,
               },
               { key: 'plan', label: 'Plan', render: (row) => row.planName },
               {

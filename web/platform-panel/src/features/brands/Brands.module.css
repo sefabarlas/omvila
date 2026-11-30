@@ -1,4 +1,27 @@
 /* platform-paneli/PMarkalar ve PMarkaDetay. */
+
+/* Tablo ilk kolonu (BrandCell): marka adı kalın. */
+.brandCell {
+  display: flex;
+  gap: var(--bosluk-2);
+  align-items: center;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brandName {
+  font-weight: 700;
+}
+
+.brandDetail {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
 .toolbar {
   display: flex;
   flex-wrap: wrap;
