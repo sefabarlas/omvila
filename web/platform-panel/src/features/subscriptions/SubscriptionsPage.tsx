@@ -64,7 +64,7 @@ function subscriptionsQuery(api: Api, filter: SubscriptionFilter, q: string) {
 
 const tones: Record<Row['status'], BadgeTone> = {
   Trialing: 'notr',
-  Active: 'basari',
+  Active: 'marka',
   PastDue: 'uyari',
   ReadOnly: 'hata',
   Cancelled: 'notr',

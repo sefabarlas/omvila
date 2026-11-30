@@ -217,7 +217,7 @@ function NoticeItem({ item, notice }: { item: ApprovalItem; notice: QueueNotice 
       </div>
       {codeMatches ? (
         <div className={styles.badgeRow}>
-          <Badge tone="basari">Bankada eşleşen hareket var</Badge>
+          <Badge tone="marka">Bankada eşleşen hareket var</Badge>
         </div>
       ) : candidate ? (
         <Banner tone="uyari" title="Kontrol edin:">
