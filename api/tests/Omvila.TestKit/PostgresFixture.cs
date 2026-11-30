@@ -178,7 +178,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Platform:SeedCreditPackages:1:Name"] = "Orta",
         ["Platform:SeedCreditPackages:1:Credits"] = "5000",
         ["Email:Provider"] = "Fake",
-        ["Email:FromAddress"] = "bildirim@omvila.com.tr",
+        ["Email:FromAddress"] = "bildirim@omvila.com",
         ["Email:FromName"] = "OMVILA",
         ["Email:PanelBaseUrl"] = "https://salon.omvila.com/",
         ["FileStorage:RootPath"] = Path.Combine(Path.GetTempPath(), "omvila-test-files"),

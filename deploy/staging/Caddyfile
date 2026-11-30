@@ -1,6 +1,6 @@
 # Test ortamının kenar sunucusu: otomatik HTTPS (Let's Encrypt), alan adına göre yönlendirme.
 # Alan adları ve portlar ortamdan gelir (varsayılanlar test ortamı); yerel deneme: deploy/staging/compose.local.yml.
-# Basic auth yalnız geliştirici aracında (sms: giriş kodları). Ürün yüzeyleri (salon, admin, randevu,
+# Basic auth yalnız geliştirici araçlarında (sms: giriş kodları, posta: Mailpit). Ürün yüzeyleri (salon, admin, randevu,
 # www) ürün sahibinin kararıyla açık; kendi girişleri (telefon + SMS kodu) korur, arama motorlarına noindex ile kapalı.
 {
 	http_port {$CADDY_HTTP_PORT:80}
@@ -58,4 +58,10 @@
 	@root path /
 	rewrite @root {$SMS_LOG_PATH:/dev/sms}
 	reverse_proxy api:8080
+}
+
+{$POSTA_HOST:posta.test.omvila.com.tr} {
+	import common
+	import protected
+	reverse_proxy mailpit:8025
 }

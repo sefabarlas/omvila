@@ -1,8 +1,8 @@
 namespace Omvila.Infrastructure.Email;
 
 /// <summary>
-/// İşletmeye giden OMVILA e-postası (bildirimler.md § E-posta). Gönderen <see cref="EmailOptions.FromAddress"/>. Sağlayıcı SMTP
-/// (test sunucusunda ve üretimde Zoho Mail, T-05; yerelde Mailpit); boş sağlayıcı kapalı demektir. Adres ve metin günlüğe yazılmaz.
+/// İşletmeye giden OMVILA e-postası (bildirimler.md § E-posta). Gönderen <see cref="EmailOptions.FromAddress"/>. Sağlayıcı T-05
+/// seçilene kadar SMTP (Mailpit); boş sağlayıcı kapalı demektir. Adres ve metin günlüğe yazılmaz.
 /// </summary>
 public interface IEmailSender
 {
