@@ -24,8 +24,12 @@ describe('boş hizmet listesi', () => {
     expect(await screen.findByText('3 hizmet; fiyatları siz girersiniz.')).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Hazır listeden başla' }));
     const dialog = await screen.findByRole('dialog', { name: 'Kuaför hazır listesi' });
+    expect(
+      within(dialog).getByText('Verdiğiniz hizmetleri seçin ve fiyatlarını girin.'),
+    ).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('checkbox', { name: 'Boya' }));
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Saç kesimi fiyatı' }), '450');
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Fön fiyatı' }), '85,50');
     await userEvent.click(within(dialog).getByRole('button', { name: '2 hizmeti ekle' }));
     expect(await screen.findByText('2 hizmet eklendi')).toBeTruthy();
     expect(calls['/api/v1/manage/services/from-templates']?.[0]).toEqual({
@@ -34,9 +38,71 @@ describe('boş hizmet listesi', () => {
           templateId: '0193a8f0-0000-7000-8000-000000000a01',
           price: { amountMinor: 45000, currency: 'TRY' },
         },
-        { templateId: '0193a8f0-0000-7000-8000-000000000a02' },
+        {
+          templateId: '0193a8f0-0000-7000-8000-000000000a02',
+          price: { amountMinor: 8550, currency: 'TRY' },
+        },
       ],
     });
+  });
+
+  it('hazır listede seçilen her hizmetin fiyatı zorunlu; boş ve 0 fiyat gönderilmez (S-24, TC-12)', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/hizmetler', { calls });
+    await userEvent.click(await screen.findByRole('button', { name: 'Hazır listeden başla' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Kuaför hazır listesi' });
+    await userEvent.click(within(dialog).getByRole('checkbox', { name: 'Boya' }));
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Saç kesimi fiyatı' }), '0');
+    await userEvent.click(within(dialog).getByRole('button', { name: '2 hizmeti ekle' }));
+
+    expect(
+      within(dialog).getByText('İşaretli hizmetlerin fiyatını girin: 450 veya 85,50 gibi.'),
+    ).toBeTruthy();
+    expect(within(dialog).getByText('Fiyat girin.')).toBeTruthy();
+    expect(within(dialog).getByText("Fiyat 0'dan büyük olmalı.")).toBeTruthy();
+    expect(calls['/api/v1/manage/services/from-templates']).toBeUndefined();
+
+    const cut = within(dialog).getByRole('textbox', { name: 'Saç kesimi fiyatı' });
+    await userEvent.clear(cut);
+    await userEvent.type(cut, '450');
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Fön fiyatı' }), '250');
+    await userEvent.click(within(dialog).getByRole('button', { name: '2 hizmeti ekle' }));
+    expect(await screen.findByText('2 hizmet eklendi')).toBeTruthy();
+    expect(calls['/api/v1/manage/services/from-templates']?.[0]).toEqual({
+      items: [
+        {
+          templateId: '0193a8f0-0000-7000-8000-000000000a01',
+          price: { amountMinor: 45000, currency: 'TRY' },
+        },
+        {
+          templateId: '0193a8f0-0000-7000-8000-000000000a02',
+          price: { amountMinor: 25000, currency: 'TRY' },
+        },
+      ],
+    });
+  });
+
+  it('hazır listede markada zaten olan hizmet satırında işaretlenir, genel bildirim çıkmaz', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/hizmetler', { calls, existingServiceNames: ['Fön'] });
+    await userEvent.click(await screen.findByRole('button', { name: 'Hazır listeden başla' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Kuaför hazır listesi' });
+    await userEvent.click(within(dialog).getByRole('checkbox', { name: 'Boya' }));
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Saç kesimi fiyatı' }), '450');
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Fön fiyatı' }), '250');
+    await userEvent.click(within(dialog).getByRole('button', { name: '2 hizmeti ekle' }));
+    expect(
+      await within(dialog).findByText('Bu adda bir hizmet zaten var; seçimi kaldırın.'),
+    ).toBeTruthy();
+    expect(within(dialog).getByText('İşaretli satırları düzeltin.')).toBeTruthy();
+    expect(
+      screen.queryByText('Bazı alanlar eksik veya hatalı. İşaretli alanları düzeltin.'),
+    ).toBeNull();
+
+    await userEvent.click(within(dialog).getByRole('checkbox', { name: 'Fön' }));
+    expect(within(dialog).queryByText('Bu adda bir hizmet zaten var; seçimi kaldırın.')).toBeNull();
+    await userEvent.click(within(dialog).getByRole('button', { name: '1 hizmeti ekle' }));
+    expect(await screen.findByText('1 hizmet eklendi')).toBeTruthy();
   });
 
   it('ayar izni olmayan personel 403 görür', async () => {
@@ -153,6 +219,23 @@ describe('hizmet listesi', () => {
     expect(calls['/api/v1/manage/services']?.[0]).toMatchObject({
       staffIds: ['0193a8f0-0000-7000-8000-0000000000c1'],
     });
+  });
+
+  it('sunucu aynı adı reddederse hata ad alanında görünür, genel bildirim çıkmaz', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/hizmetler', { calls, withServices: true });
+    await screen.findByRole('table', { name: 'Hizmetler' });
+    await userEvent.click(screen.getByRole('button', { name: 'Hizmet ekle' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Hizmet ekle' });
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Hizmet adı' }), 'Saç kesimi');
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Süre' }), '45');
+    await userEvent.type(within(dialog).getByRole('textbox', { name: 'Fiyat' }), '450');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Hizmeti ekle' }));
+    expect(await within(dialog).findByText('Bu adda bir hizmet zaten var.')).toBeTruthy();
+    expect(calls['/api/v1/manage/services']).toHaveLength(1);
+    expect(
+      screen.queryByText('Bazı alanlar eksik veya hatalı. İşaretli alanları düzeltin.'),
+    ).toBeNull();
   });
 
   it('eksik ad, süre ve fiyat gönderilmez', async () => {

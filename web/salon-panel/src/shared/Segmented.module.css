@@ -1,7 +1,9 @@
 /* Parçalı seçim: "5 dk / 10 dk / 15 dk", "Sabit / En az", "Tutar / Yüzde". */
 .group {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: var(--bosluk-1);
+  max-width: 100%;
   margin: 0;
   padding: var(--bosluk-1);
   border: 0;

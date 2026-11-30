@@ -28,7 +28,7 @@ namespace Omvila.Modules.Tenancy.Features.Branches;
 /// </summary>
 internal static class BranchEndpoints
 {
-    private static readonly int?[] SlotIntervals = [5, 10, 15];
+    private static readonly int?[] SlotIntervals = [5, 10, 15, 30, 60];
 
     public static void Map(IEndpointRouteBuilder app)
     {

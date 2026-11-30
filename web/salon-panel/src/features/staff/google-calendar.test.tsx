@@ -33,7 +33,7 @@ describe('Google Takvim', () => {
   it('bağlı: maskeli hesap, tek yönlü aktarım notu; "Bağlantıyı kes"', async () => {
     renderApp('/personel', { withServices: true, access: { google: 'Active' } });
     expect((await screen.findByText('Google Takvim · bağlı')).textContent).toBeTruthy();
-    expect(screen.getByText(/^el\*\*\*@gmail\.com · randevular tek yönlü aktarılır/)).toBeTruthy();
+    expect(screen.getByText(/^de\*\*\*@gmail\.com · randevular tek yönlü aktarılır/)).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Bağlantıyı kes' }));
     expect(await screen.findByText('Google Takvim bağlantısı kesildi')).toBeTruthy();
     expect(await screen.findByText('Google Takvim · bağlı değil')).toBeTruthy();

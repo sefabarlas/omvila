@@ -108,6 +108,8 @@ export interface FakeApiOptions {
     | 'slug_unavailable'
     | 'validation_failed:phone'
     | 'validation_failed:iban';
+  /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
+  existingServiceNames?: string[];
   /** Aktif IBAN var mı (kapora ayarları; bank-account GET configured). */
   depositAvailable?: boolean;
   /** Şube eklerken plan sınırı (403 + meta.planLimit). */
@@ -416,6 +418,7 @@ export function fakeFetch({
   calls = {},
   doneSteps = ['BusinessCreated'],
   saveError,
+  existingServiceNames = [],
   depositAvailable = false,
   branchLimitReached = false,
   withServices = false,
@@ -593,6 +596,11 @@ export function fakeFetch({
       }
 
       const created = await body();
+      // Sunucu gibi: aynı adlı etkin hizmet 400 validation_failed, errors.name = [already_exists].
+      if (services.some((service) => service.name === created.name)) {
+        return json(400, { code: 'validation_failed', errors: { name: ['already_exists'] } });
+      }
+
       if (
         created.deposit &&
         (created.deposit as { mode: string }).mode === 'Always' &&
@@ -628,8 +636,17 @@ export function fakeFetch({
     }
 
     if (path === '/api/v1/manage/services/from-templates') {
-      const { items } = (await body()) as { items: unknown[] };
-      return json(201, { items: items.map(() => servicesFixture[0]) });
+      const { items } = (await body()) as { items: { templateId: string }[] };
+      const taken: Record<string, string[]> = {};
+      items.forEach((item, index) => {
+        const template = templatesFixture.find((t) => t.id === item.templateId);
+        if (template && existingServiceNames.includes(template.name)) {
+          taken[`items[${String(index)}].templateId`] = ['already_exists'];
+        }
+      });
+      return Object.keys(taken).length > 0
+        ? json(400, { code: 'validation_failed', errors: taken })
+        : json(201, { items: items.map(() => servicesFixture[0]) });
     }
 
     if (path === '/api/v1/manage/service-categories') {
@@ -638,8 +655,9 @@ export function fakeFetch({
       }
 
       const { name } = (await body()) as { name: string };
+      // Sunucu gibi: aynı ad 400 validation_failed, errors.name = [already_exists].
       return categoriesFixture.some((category) => category.name === name) && withServices
-        ? json(409, { code: 'conflict' })
+        ? json(400, { code: 'validation_failed', errors: { name: ['already_exists'] } })
         : json(201, {
             id: '0193a8f0-0000-7000-8000-0000000000e9',
             name,

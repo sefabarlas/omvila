@@ -3,6 +3,7 @@ import {
   dayError,
   groupOverrides,
   overrideKindLabel,
+  setDayOpen,
   suggestedIntervals,
   toDrafts,
   toWeeklyHours,
@@ -68,6 +69,36 @@ describe('haftalık saatler', () => {
     expect(suggestedIntervals(drafts, 3)).toEqual([{ start: '10:00', end: '20:00' }]);
     expect(suggestedIntervals(drafts, 1)).toEqual([{ start: '10:00', end: '20:00' }]);
     expect(suggestedIntervals(toDrafts({ days: [] }), 1)).toEqual([{ start: '', end: '' }]);
+  });
+
+  // Android tablette görüldü: gün, Pazartesi doldurulmadan açılıp kapatılınca boş aralık kalıyor ve yeniden açılınca
+  // saatler taşınmıyordu.
+  it('boş aralığı kalmış gün yeniden açılınca saatler önerilir; boş aralıklı gün kaynak olmaz', () => {
+    let drafts = toDrafts({ days: [] });
+    drafts = setDayOpen(drafts, 2, true);
+    drafts = setDayOpen(drafts, 2, false);
+    drafts = drafts.map((d) =>
+      d.dayOfWeek === 1 ? { ...d, open: true, intervals: [{ start: '09:00', end: '18:00' }] } : d,
+    );
+
+    drafts = setDayOpen(drafts, 2, true);
+
+    expect(drafts[1]?.intervals).toEqual([{ start: '09:00', end: '18:00' }]);
+    const withEmptyMonday = drafts.map((d) =>
+      d.dayOfWeek === 1 ? { ...d, intervals: [{ start: '', end: '' }] } : d,
+    );
+    expect(suggestedIntervals(withEmptyMonday, 3)).toEqual([{ start: '09:00', end: '18:00' }]);
+  });
+
+  it('dolu saatleri olan gün kapatılıp açılınca kendi saatlerini korur', () => {
+    let drafts = toDrafts({
+      days: [
+        { dayOfWeek: 1, intervals: [{ start: '09:00', end: '18:00' }] },
+        { dayOfWeek: 2, intervals: [{ start: '10:00', end: '14:00' }] },
+      ],
+    });
+    drafts = setDayOpen(setDayOpen(drafts, 2, false), 2, true);
+    expect(drafts[1]?.intervals).toEqual([{ start: '10:00', end: '14:00' }]);
   });
 });
 

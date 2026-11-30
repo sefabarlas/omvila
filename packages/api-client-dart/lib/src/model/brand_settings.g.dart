@@ -424,6 +424,8 @@ const _$BrandSettingsSlotIntervalMinutesEnumEnumMap = {
   BrandSettingsSlotIntervalMinutesEnum.number5: 5,
   BrandSettingsSlotIntervalMinutesEnum.number10: 10,
   BrandSettingsSlotIntervalMinutesEnum.number15: 15,
+  BrandSettingsSlotIntervalMinutesEnum.number30: 30,
+  BrandSettingsSlotIntervalMinutesEnum.number60: 60,
   BrandSettingsSlotIntervalMinutesEnum.unknownDefaultOpenApi: 11184809,
 };
 
