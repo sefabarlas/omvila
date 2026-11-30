@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   AppointmentBlock,
+  CalendarClosedBanner,
   CalendarClosedDay,
   CalendarEmptyDay,
   CalendarGrid,
@@ -424,6 +425,17 @@ describe('Gün bildirimleri', () => {
     expect(screen.getByText(/Bu güne randevu alınmaz/)).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Yalnızca bu gün için aç' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Randevu ekle/ })).toBeNull();
+  });
+
+  it('kapalı gün şeridi: başlık ve gerekçe durum olarak okunur (TakvimKapali)', () => {
+    render(
+      <CalendarClosedBanner title="Salon bugün kapalı.">
+        Pazar haftalık kapalı gün. Online randevu sayfasında bu gün seçilemez.
+      </CalendarClosedBanner>,
+    );
+    const status = screen.getByRole('status');
+    expect(within(status).getByText('Salon bugün kapalı.')).toBeTruthy();
+    expect(status.textContent).toContain('Pazar haftalık kapalı gün.');
   });
 
   it('çalışma saati olmayan gün', () => {
