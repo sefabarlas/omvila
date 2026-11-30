@@ -270,6 +270,7 @@ function SenderItem({ item, sender }: { item: ApprovalItem; sender: QueueSender 
         <div className={styles.actions}>
           <Button
             size="sm"
+            variant="danger"
             onClick={() => {
               setRejecting(true);
             }}
