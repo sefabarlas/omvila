@@ -242,6 +242,29 @@ describe('DataTable', () => {
     expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining({ id: '2' }));
   });
 
+  it('eylem sütunu başlığı görünmez, ekran okuyucuya okunur', () => {
+    render(
+      <DataTable<Row>
+        caption="Paketler"
+        rows={[{ id: '1', name: 'Fön paketi', visits: 5 }]}
+        rowKey={(row) => row.id}
+        columns={[
+          { key: 'name', label: 'Paket', render: (row) => row.name },
+          {
+            key: 'actions',
+            label: 'İşlemler',
+            hideLabel: true,
+            align: 'right',
+            render: () => '…',
+          },
+        ]}
+      />,
+    );
+    const header = screen.getByRole('columnheader', { name: 'İşlemler' });
+    expect(header.firstElementChild?.className).toContain('caption');
+    expect(screen.getByRole('columnheader', { name: 'Paket' }).firstElementChild).toBeNull();
+  });
+
   it('boş listede tablo yerine boş durum', () => {
     render(
       <DataTable
