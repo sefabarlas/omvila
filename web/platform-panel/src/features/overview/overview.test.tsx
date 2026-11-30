@@ -1,6 +1,6 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { overviewFixture } from '@/test/fake-api';
 import { renderApp } from '@/test/render-app';
 
@@ -69,5 +69,25 @@ describe('genel bakış', () => {
     );
     expect(await screen.findByRole('heading', { level: 1, name: 'Markalar' })).toBeTruthy();
     expect(router.state.location.search).toEqual({ q: 'defne' });
+  });
+
+  it('geniş ekranda uzun, 1199 px ve altında kısa arama yer tutucusu (Main1199)', async () => {
+    renderApp('/');
+    const wide = await screen.findByRole('searchbox', { name: 'Marka ara' });
+    expect(wide.getAttribute('placeholder')).toBe('Marka, telefon veya bağlantı ara');
+    cleanup();
+
+    const original = window.matchMedia;
+    window.matchMedia = vi.fn((query: string) => ({
+      ...original(query),
+      matches: query === '(width <= 1199px)',
+    })) as typeof window.matchMedia;
+    try {
+      renderApp('/');
+      const narrow = await screen.findByRole('searchbox', { name: 'Marka ara' });
+      expect(narrow.getAttribute('placeholder')).toBe('Marka ara');
+    } finally {
+      window.matchMedia = original;
+    }
   });
 });
