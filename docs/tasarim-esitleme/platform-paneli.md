@@ -1,0 +1,127 @@
+# Platform paneli: tasarım ↔ uygulama görsel farkları
+
+Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-results/ekranlar/*.png` (1440×900). Demo verisi farkları (marka adları, tarih, sayılar, saatler) fark sayılmadı. Koyu görüntüler açılmadı: açık temadaki farkların hepsi bileşen/metin düzeyinde, temaya özgü şüphe yok.
+
+### Ortak (bütün ekranlarda; aşağıda yinelenmez)
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| O1 | Üst bar araması "Marka, telefon veya kayıt ara" → "Marka, telefon veya bağlantı ara" | bilinçli | dilim-06-tasarim-karsilastirma.md § Platform paneli "Ortak farklar" (T-123 (4)) |
+| O2 | Sayfa üstündeki "Dışa aktar" (Markalar, Abonelikler) yok | bilinçli | T-123 (4), T-126 (6): sözleşmede uç yok |
+| O3 | Tablolarda son sütuna "Aç" başlığı eklendi (tasarımda boş) | bilinçli | dilim-06-tasarim-karsilastirma.md "Ortak farklar" (T-xx yok; erişilebilirlik) |
+| O4 | Kullanıcı satırında profil menüsü oku (chevrons-up-down); avatar zemini ada göre renkli | bilinçli | T-129; dilim-06 "Ortak farklar" |
+| O5 | Zil: tasarımda beyaz, çerçeveli kare buton → uygulamada çerçevesiz ikon | belirsiz | Ortak `@omvila/ui-web` Topbar; salon paneli tasarımında da çerçeveli (ör. salon-paneli/AyarlarAbonelik). Belgede kayıt yok |
+| O6 | Kenar menü: OMVILA logosu ve yazısı belirgin küçük; menü öğe yazısı ve satır aralığı daha küçük, öğeler daha yukarıda | belirsiz | Ortak Sidebar bileşeni; T-37'de ölçü kararı yok. Tasarım sistemine karşı ölçülmeli |
+| O7 | Üst bar ve içerik daha sıkı: başlık bloğu ~10 px yukarıda, içerik ile bento arası daha dar; içerik sağ/sol kenara daha yakın (276 → 272 px, sağda 1412 → 1416) | belirsiz | Küçük ölçü farkı; T-37 (1) Topbar ekranları izler diyor |
+| O8 | Süzgeç çipleri: tasarımda kalın (semibold) yazı → uygulamada normal ağırlık | belirsiz | Ortak `FilterChips` (`@omvila/ui-web/panel`, T-123 (2)); salon paneli tasarımıyla kıyaslanmalı |
+| O9 | "Aktif", "Bankada eşleşen hareket var", "Kod tutuyor" rozetleri: tasarımda petrol/teal metin → uygulamada yeşil (`basari` tonu) | belirsiz | `brands/labels.ts` `Active: 'basari'`; tasarım bu rozetlerde marka tonunu kullanıyor gibi. Tasarım sistemindeki rozet tonu ile karar verilmeli |
+| O10 | Tablo/liste marka adları: tasarımda kalın (semibold) → uygulamada orta ağırlık (Abonelikler, Markalar, Genel bakış) | belirsiz | Görsel ağırlık farkı; belgede kayıt yok |
+
+### Main (Genel bakış)
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | "Dikkat isteyen markalar"da ilk marka adı altı çizili bağlantı (hover durumu) → düz | bilinçli | Tasarım hover anını çizmiş; dilim-06 PMarkalar notu "marka adı bağlantı altı çizgisiz" |
+| 2 | Bento başlık satırı ve iki kart arası boşluklar daha sıkı | belirsiz | O7 ile aynı kök |
+
+### PAbonelikler
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | "Dışa aktar" butonu yok | bilinçli | T-126 (6) |
+| 2 | Ödeme gecikti kartı "7 günlük hatırlatma süresinde" → "hatırlatma süresinde"; dipnotta "Ödeme gecikti (7 gün)" → "Ödeme gecikti" | bilinçli | T-126 (6); kök AGENTS "sabit değer yok" |
+| 3 | Salt okunur satırı "Kart eklenince açılır" → "Ödeme gelince açılır" | bilinçli | T-06 (kart çekimi yok); dilim-06 PAbonelikler notu |
+| 4 | Son sütun "Aç" başlığı | bilinçli | O3 |
+
+### PDenetim
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | İlk çip "Son 24 saat" → "Tümü"; zaman aralığı ayrı açılır seçim ("Son 24 saat") olarak aramanın soluna eklendi | bilinçli | T-126 (5) |
+| 2 | "Dışa aktar" Destek rolünde kilitli (kilit ikonlu, pasif) | bilinçli | T-126 (5); platform-panel AGENTS "Destek rolünde … pasif" |
+| 3 | Dipnot "Kayıtlar 2 yıl saklanır" → "Kayıtlar saklama süresi boyunca tutulur" | bilinçli | T-126 (5) |
+| 4 | Ayrıntı metinleri daha kısa: "Ödeme gecikmesi 7 günü aştı" → "Ödeme gecikti → Salt okunur"; "1 müşteri kaydı anonimleştirildi" → "1 kayıt" | belirsiz | `features/audit/labels.ts` üretiyor; ilki sabit gün yazmamak için anlaşılır (sureler-ve-ayarlar), ikincisi tasarımdan daha az bilgi veriyor. KVKK satırı için "1 müşteri kaydı anonimleştirildi" kalıbı ürün sahibine sorulmalı |
+| 5 | Tasarımda dünkü satırlar "Dün 23:40" biçiminde; görüntüde hepsi bugün | bilinçli (veri) | Demo verisi aynı gün; görünür fark değil. "Dün" biçimi ayrıca e2e verisiyle doğrulanabilir |
+
+### PMarkaDetay
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Bento "%61'i online" → "Online oranı %61" | bilinçli | T-123 (7) |
+| 2 | Abonelik ödemesi alt satırı "Kasım bildirildi" → "18 Kasım bildirildi" | belirsiz | Belgede kayıt yok; daha bilgili ama tasarım metninden farklı |
+| 3 | Kontör hareketleri: "Hatırlatma SMS'leri (günlük)", "Onay ve hatırlatma" → ikisi de "SMS gönderimi (günlük)" | bilinçli | T-123 (7) (sözleşme ayrım vermiyor) |
+| 4 | SMS gönderen adı "OMVILA (varsayılan) · KUAFORDEFNE başvurusu yok" → "OMVILA (varsayılan) · başvuru yok" | bilinçli | dilim-06 PMarkaDetay notu ("sözleşmedeki alanlardan") |
+| 5 | Denetim notu "Destek rolü görüntüler; …" → "Rolünüz görüntüler; …" | bilinçli | dilim-06 PMarkalar notu (rol adından bağımsız); T-123 (5) |
+| 6 | Marka bilgileri satırları daha yüksek (kart ~40 px uzun); Kontör hareketleri başlık satırı ile tablo arasında ayrı zemin bandı | belirsiz | Ölçü farkı; ortak liste/tablo bileşeni |
+
+### PMarkalar
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | "Dışa aktar" yok | bilinçli | T-123 (4) |
+| 2 | Dipnot "Destek rolü markaları görüntüler… Her açılış denetim kaydına yazılır." → "Rolünüz markaları görüntüler… Her marka açılışı denetim kaydına yazılır." | bilinçli | dilim-06 PMarkalar notu |
+| 3 | Ödeme gecikti markasında "Bu ay randevu" tasarımda "—", uygulamada "0" (Genel bakış'ta aynı marka "—") | belirsiz | Veri olabilir; ama iki ekranda aynı marka için biri "—" biri "0". Boş/sıfır gösterim kuralı netleşmeli |
+| 4 | Marka adı altı çizili bağlantı (hover) → düz | bilinçli | dilim-06 PMarkalar notu |
+
+### POnay
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Havale sekmesinde SMS gönderen adı satırı (Nail Studio Moda) yok; SMS sekmesine taşındı | bilinçli | T-126 (1) |
+| 2 | Kart genişliği: tasarımda kartlar ve sekme çizgisi ~1044 px'te biter (sağda boşluk) → uygulamada tam genişlik | belirsiz | Belgede kayıt yok; tasarım okunabilir satır genişliği istemiş olabilir |
+| 3 | 1. satır (kod tutan): tasarımda yalnız birincil "İncele" → uygulamada ikincil "İncele" + birincil "Eşleştir" | bilinçli | T-126 (2) |
+| 4 | 2. satır (Spa Moda): "Banka hareketlerinde ara" + "Eşleştir" → "İncele" + "Eşleştir"; ayrıca "Bankada eşleşen hareket var" rozeti eklendi | bilinçli | T-126 (2) |
+| 5 | 3. satır (Kontrol edin): "Banka hareketlerinde ara" + "Eşleştir" → "Banka hareketlerinde ara" + birincil "İncele" (listeden eşleştirme yok) | bilinçli | T-126 (2) |
+| 6 | 3. satır metni "Açıklama kodu yazılmamış · gönderen …" → "Açıklama ABN-BK-1125 · 1.000 ₺ · gönderen …"; altındaki şerit yine "açıklama kodu yok" diyor (satır kodu gösterirken şerit "kod yok" diyor) | belirsiz | Satır bildirimin kodunu, şerit banka hareketini anlatıyor; yan yana çelişkili okunuyor. Metin ürün sahibine sorulmalı |
+| 7 | 1. satırda tutar ("[AYLIK FİYAT]") yok, yerine "tutar ve açıklama tutuyor" | bilinçli | Yer tutucu veriden (platform-panel AGENTS; S-14 fiyat yok) |
+| 8 | Satır sonlarına "N gündür bekliyor" eklendi | bilinçli | T-126 (3); dilim-06 POnay notu |
+| 9 | Üst bağlam "4 bekleyen" iken menü ve zil rozeti 7 | bilinçli (görüntü) | dilim-06 POnayBos notu: sayaç Prism oturum örneğinden |
+
+### POnayBos
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | "Bekleyen onay yok" başlığı ve ikon kutusu daha küçük; açıklama metni daha dar sütunda üç satıra kırılıyor | bilinçli | T-131 (12): `EmptyState` ölçüsü tasarım sistemi bileşenindeki gibi bırakıldı |
+| 2 | Menüde ve zilde 7 rozeti (tasarımda yok) | bilinçli (görüntü) | dilim-06 POnayBos notu (Prism oturum örneği) |
+
+### POnayDetay
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Karar kartına ikincil "Reddet" eklendi | bilinçli | T-126 (2) |
+| 2 | Uyuşmayan adaylarda "Kontrol edin" rozeti | bilinçli | KK3; dilim-06 POnayDetay notu |
+| 3 | Sütun oranı: tasarımda sol ~%45 / sağ ~%55 → uygulamada eşit iki sütun | belirsiz | Belgede kayıt yok; sağ sütundaki aday satırları tasarımda daha geniş |
+| 4 | Karar kartının altında fazladan boşluk (kart ~50 px uzun) | belirsiz | Küçük ölçü farkı |
+| 5 | Yer tutucular ("[AYLIK FİYAT]", "[FİYAT]") yerine tutar | bilinçli | dilim-06 POnayDetay notu; platform-panel AGENTS |
+
+### PPlanlar
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | "[AYLIK FİYAT]" → "Fiyat belirlenmedi" (küçük yazı); "[FİYAT]", "[DENEME KONTÖRÜ]" → "Belirlenmedi"; "[PLAN SINIRI]" → "Sınırsız" | bilinçli | T-126 (7); S-14 |
+| 2 | Kontör paketleri kartına kilitli "Paketleri düzenle" eklendi | bilinçli | T-126 (7) |
+| 3 | Plan adı (Tekil/Salon/Salon Plus) daha küçük yazı; özellik satırları daha sık | belirsiz | Ölçü farkı; belgede kayıt yok |
+| 4 | Salon planı "1 şube dahil, ek şube ücretli" → "1 şube"; Salon Plus'ta alt planın özellikleri de listeleniyor (6 satır) | bilinçli (veri) | `plans/labels.ts` veriden üretir (ek şube ücreti yoksa yazmaz); T-126 (7) |
+
+## Tasarımda olmayan ekranlar
+
+| Görüntü | Ne | Not / öneri |
+|---|---|---|
+| Main1199 | Genel bakış, 1199 px: kenar menü ikonlara daralır | **Varyant** (Main'in kırılımı); tasarıma ayrı ekran gerekmez. **Hata:** üst bar arama kutusunun yer tutucusu kesiliyor ("Marka, telefon veya b…"); kutu daralınca metin kısaltılmalı veya kutu genişliği korunmalı |
+| Main899 | Genel bakış, 899 px: bento 2×2, huni ve liste alt alta, arama gizli | **Varyant**; ayrı ekran gerekmez. Arama kutusunun gizlenmesi belgede yok (belirsiz) |
+| PBankaHareketleri | Onay kuyruklarının alt sayfası: arama, "Yalnız eşleşmemiş" anahtarı, kilitli "CSV içe aktar" / "Hareket ekle", tablo (Tarih, Gönderen, Açıklama, Referans, Tutar, Durum, Kaynak) | **Yeni ekran olarak tasarıma eklenmeli** (T-126 (4): tasarımda yok, PMarkalar deseniyle yapıldı). CSV önizleme ve "Hareket ekle" penceresi de çizilmeli |
+| PMarkaDetayKontor | Marka detayı "Kontör" sekmesi: tablo + "Daha fazla göster" | **Yeni ekran (sekme) olarak eklenmeli**: PMarkaDetay'ın diğer sekmeleri (Abonelik ve fatura, Ödemeler, Denetim kaydı) de tasarımsız (T-123 (6)). Görüntüde tek satır varken "Daha fazla göster" görünüyor (Prism `hasMore`); boş/son sayfa hâli tasarlanırken netleşmeli |
+| PMarkaDetayKontorEkle | "Kontör ekle" penceresi (Kontör, Neden, Vazgeç / Kontörü ekle) | **Yeni ekran (pencere) olarak eklenmeli**; panel pencere deseni (T-123 (6)) |
+| PMarkaDetayYonetici | PMarkaDetay, Yönetici rolü: "Kontör ekle", "Planı değiştir" açık; denetim notunda rol cümlesi yok | **Varyant** (PMarkaDetay'ın rol durumu); ayrı ekran gerekmez |
+| POnayDetayKontrol | POnayDetay, uyuşmayan aday seçili: Karar kartında "Kontrol edin:" şeridi | **Varyant** (POnayDetay durumu, KK3); ayrı ekran gerekmez, şerit tasarımda POnay'da var |
+| POnaySms | Onay kuyrukları, "SMS başlığı" sekmesi | **Varyant** (POnay'ın sekmesi; T-126 (1)). Not: satır metni tasarımdaki "operatör başvurusu için hazır" yerine "şu an OMVILA adıyla gidiyor · bugün geldi" (belirsiz); tasarımda "Reddet" kırmızı (tehlike) çerçeveli, uygulamada nötr ikincil buton (**hata** gibi duruyor, tasarımla eşitlenmeli); havale dipnotu ("Eşleşen havale aboneliği …") SMS sekmesinde de görünüyor (belirsiz, sekmeye göre değişmeli mi?) |
+| ProfilMenu | Kenar menü kullanıcı satırından açılan menü: kimlik, Tema (Açık · Koyu · Sistem), "Oturumu kapat" | **Yeni ekran olarak eklenmeli** (bileşen durumu): ürün sahibinin 23 Kasım tasarımı var ama `design/ekranlar/` altında görüntüsü yok (T-129, T-131 (12)); salon paneliyle ortak bileşen |
+
+## Özet
+
+- Karşılaştırılan ekran: 9 çift + 9 tasarımsız görüntü.
+- Ekran farkları (ortak bölüm dahil): 51 madde → bilinçli 35, belirsiz 16, hata 0 (çiftlerde).
+  - Ortak: 10 (bilinçli 4, belirsiz 6).
+- Tasarımsız görüntüler: tasarıma yeni ekran olarak eklenmeli 4 (PBankaHareketleri, PMarkaDetayKontor, PMarkaDetayKontorEkle, ProfilMenu); varyant 5 (Main1199, Main899, PMarkaDetayYonetici, POnayDetayKontrol, POnaySms).
+- Hata adayı 2: Main1199 arama yer tutucusunun kesilmesi; POnaySms'te "Reddet" butonunun tehlike rengi yerine nötr olması.
+- En çok sorulacak konular: ortak kabuk ölçüleri (zil butonu, logo/menü boyutu, çip ağırlığı, rozet tonu), POnay kart genişliği, POnayDetay sütun oranı, Berber Kaan satırındaki "kod var/kod yok" çelişkisi, "—" ile "0" gösterimi.
