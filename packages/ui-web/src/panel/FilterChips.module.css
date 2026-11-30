@@ -18,7 +18,9 @@
   background: var(--zemin-yukseltilmis);
   color: var(--metin);
   font-size: var(--yazi-kucuk-boyut);
-  font-weight: 600;
+
+  /* Ekran tasarımlarındaki kalın çip yazısı (platform-paneli/PMarkalar, salon-paneli/Musteriler); 600 belirgin ince kalıyordu. */
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   box-shadow: var(--golge-sm);
