@@ -18,15 +18,53 @@
 
 .brand {
   display: flex;
+  gap: calc(var(--bosluk-2) + var(--bosluk-0-5));
+  align-items: center;
   padding: var(--bosluk-1) var(--bosluk-2);
 }
 
-.brand img {
-  height: var(--bosluk-6);
+/* Logo boyutu 24–32 px (tasarım sistemi Logo); ekran tasarımlarında 28 px. */
+.emblem {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 28px;
 }
 
-.emblem {
-  display: none;
+/* .ov-logo-word: 15 px, 600, harf aralığı .12em; ters tonda açık metin. */
+.wordmark {
+  color: var(--sidebar-metin-aktif);
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* Tek şube: seçici değil, seçilemez etiket (seçiciyle aynı yükseklik ve zemin, ok yok). */
+.branchStatic {
+  display: flex;
+  gap: var(--bosluk-2);
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--kontrol-md);
+  padding: 0 calc(var(--bosluk-2) + var(--bosluk-0-5));
+  border: 1px solid var(--sidebar-cizgi);
+  border-radius: var(--kose-md);
+  background: var(--sidebar-hover);
+  color: var(--sidebar-metin-aktif);
+  font-size: var(--yazi-etiket-boyut);
+  font-weight: 500;
+}
+
+.branchStaticIcon {
+  display: flex;
+  flex: none;
+}
+
+.branchName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .branch {
@@ -85,7 +123,7 @@
 }
 
 .title {
-  padding: 0 var(--bosluk-2) var(--bosluk-1);
+  padding: 0 calc(var(--bosluk-2) + var(--bosluk-0-5)) var(--bosluk-1);
   color: var(--sidebar-metin);
   font-size: var(--yazi-ust-etiket-boyut);
   line-height: var(--yazi-ust-etiket-satir);
@@ -96,13 +134,13 @@
 
 .item {
   display: flex;
-  gap: var(--bosluk-2);
+  gap: calc(var(--bosluk-2) + var(--bosluk-0-5));
   align-items: center;
   height: var(--kontrol-md);
-  padding: 0 var(--bosluk-2);
+  padding: 0 calc(var(--bosluk-2) + var(--bosluk-0-5));
   border-radius: var(--kose-md);
   color: var(--sidebar-metin);
-  font-size: var(--yazi-etiket-boyut);
+  font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
 }
@@ -365,15 +403,9 @@
     padding: var(--bosluk-1) 0;
   }
 
-  .logo {
-    display: none;
-  }
-
-  .emblem {
-    display: block;
-  }
-
   .title,
+  .wordmark,
+  .branchName,
   .label,
   .userText,
   .branchChevron {
@@ -394,6 +426,12 @@
   .branchIcon {
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  .branchStatic {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
   }
 
   .item {

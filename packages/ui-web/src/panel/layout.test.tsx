@@ -98,12 +98,22 @@ describe('Sidebar', () => {
     expect(screen.getByText('Defne Kaya')).toBeTruthy();
   });
 
-  it('şube seçici yalnız birden çok şubede', async () => {
+  it('logo: amblem ve "OMVILA" kelime markası (tasarım sistemi Logo)', () => {
+    render(<Sidebar groups={groups} active="genel" />);
+    const nav = screen.getByRole('navigation', { name: 'Ana menü' });
+    expect(within(nav).getByText('OMVILA').className).toContain('wordmark');
+    expect(nav.querySelector('img')?.className).toContain('emblem');
+  });
+
+  it('şube seçici yalnız birden çok şubede; tek şubede ad seçilemez etiket', async () => {
     const onBranchChange = vi.fn();
     const { rerender } = render(
       <Sidebar groups={groups} active="genel" branches={[{ id: 'k', name: 'Kadıköy' }]} />,
     );
     expect(screen.queryByLabelText('Şube')).toBeNull();
+    expect(screen.queryByRole('combobox')).toBeNull();
+    const branch = screen.getByText('Kadıköy');
+    expect(branch.parentElement?.textContent).toBe('Şube: Kadıköy');
     rerender(
       <Sidebar
         groups={groups}
@@ -138,6 +148,11 @@ describe('Topbar', () => {
     await userEvent.keyboard('Ayşe{Enter}');
     expect(onSearch).toHaveBeenCalledWith('Ayşe');
     expect(screen.getByRole('button', { name: 'Bildirimler, 3 okunmamış' })).toBeTruthy();
+  });
+
+  it('zil yüzey zeminli, çerçeveli buton (secondary)', () => {
+    render(<Topbar title="Genel bakış" notifications={{ onOpen: () => undefined }} />);
+    expect(screen.getByRole('button', { name: 'Bildirimler' }).className).toContain('secondary');
   });
 
   it('bildirim yoksa rozet yok', () => {
