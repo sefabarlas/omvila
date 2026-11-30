@@ -1,5 +1,6 @@
 import { ApiProblem } from '@omvila/api-client-ts';
 import {
+  CalendarClosedBanner,
   CalendarClosedDay,
   CalendarEmptyDay,
   CalendarGrid,
@@ -26,6 +27,7 @@ import { NewAppointmentModal } from '@/features/appointments/NewAppointmentModal
 import type { NewAppointmentPrefill } from '@/features/appointments/NewAppointmentModal';
 import { ConflictBanner } from '@/shared/ConflictBanner';
 import { OutsideHoursDialog } from '@/shared/OutsideHoursDialog';
+import { overridesQuery } from '@/features/settings/branch-api';
 import { walkInsQuery } from '@/features/walk-ins/api';
 import { Page } from '@/shared/Page';
 import { Segmented } from '@/shared/Segmented';
@@ -37,6 +39,8 @@ import styles from './Calendar.module.css';
 import { useDayRevenue } from '@/features/cash/api';
 import { CalendarSummaryBlocks } from './CalendarSummaryBlocks';
 import {
+  closureReason,
+  dayContextDate,
   findDay,
   gridHours,
   toBlocks,
@@ -72,7 +76,8 @@ const modes = [
  * Takvim (salon-paneli/Main, HaftaTakvim, TakvimBos, TakvimKapali): özet blokları, gün (personel kolonları) ve hafta
  * (tek personel) görünümü, randevu yan paneli, sürükle-bırak. Tarih ve görünüm adresin arama parametresindedir.
  * "Randevu ekle" ve boş alana tıklama yeni randevu ekranını açar (appointment.create); salt okunur abonelikte buton
- * pasif ve nedeni yazar, boş alan tıklanmaz (T-58).
+ * pasif ve nedeni yazar, boş alan tıklanmaz (T-58). Kapalı günde şerit nötr tondadır ve gerekçeyi yazar; "Randevu ekle"
+ * pasiftir ve nedeni yazar (ürün sahibi kararı), tarih gezinme satırı kalır.
  */
 export function CalendarPage({ search }: { search: CalendarSearch }) {
   const api = useApi();
@@ -197,12 +202,18 @@ export function CalendarPage({ search }: { search: CalendarSearch }) {
   const day = findDay(view, date);
   const closedEmpty = mode === 'gun' && day?.isClosed === true && hours === null;
   const closedDay = mode === 'gun' && day?.isClosed === true;
+  // Kapalı günün gerekçesi: haftalık mı özel kapanış mı, şubenin özel günlerinden (TakvimKapali).
+  const overrides = useQuery({
+    ...overridesQuery(api, branchId, date),
+    enabled: closedDay && !day.closureNote && branchId !== '',
+  });
+  const closedReason = closedDay ? closureReason(date, day, overrides.data?.items) : null;
   const openDefaults = findDay(todayQuery.data, today)?.branchIntervals ?? [];
   const heading = mode === 'hafta' ? weekLabel(shownDates) : formatDate(date, 'panel');
   const context =
     mode === 'hafta'
       ? [weekLabel(shownDates), weekStaffName, branchName].filter(Boolean).join(' · ')
-      : `${formatDate(date, 'panel')} · ${branchName}`;
+      : `${dayContextDate(date)} · ${branchName}`;
   const weekday = formatDate(date, 'panel').split(',')[0] ?? '';
   const nextWeekday = formatDate(addDays(date, 1), 'panel').split(',')[0] ?? '';
 
@@ -215,6 +226,9 @@ export function CalendarPage({ search }: { search: CalendarSearch }) {
             action: (
               <NewAppointmentButton
                 readOnly={readOnly}
+                disabledReason={
+                  closedDay ? 'Salon bu gün kapalı; randevu eklenemez.' : undefined
+                }
                 onClick={() => {
                   setCreating({ date });
                 }}
@@ -269,9 +283,9 @@ export function CalendarPage({ search }: { search: CalendarSearch }) {
         </Banner>
       ) : null}
       {closedDay ? (
-        <Banner title={date === today ? 'Salon bugün kapalı.' : 'Salon bu gün kapalı.'}>
-          Online randevu sayfasında bu gün seçilemez.
-        </Banner>
+        <CalendarClosedBanner title={date === today ? 'Salon bugün kapalı.' : 'Salon bu gün kapalı.'}>
+          {[closedReason, 'Online randevu sayfasında bu gün seçilemez.'].filter(Boolean).join(' ')}
+        </CalendarClosedBanner>
       ) : null}
       <div className={styles.toolbar}>
         <div className={styles.nav}>
