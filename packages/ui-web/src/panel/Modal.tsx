@@ -21,7 +21,7 @@ export interface DialogProps {
 }
 
 export interface ModalProps extends DialogProps {
-  size?: 'md' | 'lg';
+  size?: 'md' | 'lg' | 'xl';
 }
 
 export interface DrawerProps extends DialogProps {
@@ -92,7 +92,9 @@ function DialogFrame({
 
 /** Odaklı kısa görev. Uzun formlar modal değil sayfa veya yan panel olur. */
 export function Modal({ size = 'md', ...props }: ModalProps) {
-  return <DialogFrame kind="modal" className={size === 'lg' && styles.lg} {...props} />;
+  return (
+    <DialogFrame kind="modal" className={size === 'md' ? undefined : styles[size]} {...props} />
+  );
 }
 
 /** Yan panel: uzun formlar ve ayrıntılar (personel saatleri, hizmet tanımı) sağdan açılır. */

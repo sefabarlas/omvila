@@ -41,6 +41,11 @@
   max-width: 640px;
 }
 
+/* Geniş form penceresi (salon-paneli/YeniRandevu: 720 px). */
+.xl {
+  max-width: 720px;
+}
+
 .drawer {
   max-width: 560px;
   height: 100%;
