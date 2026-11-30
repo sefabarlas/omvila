@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { rolesDemo, staffDemo } from './access-demo';
-import { calendarDemo, demoSunday, overviewDemo } from './calendar-demo';
+import { ownerSession, ownerSessionPatch, rolesDemo, staffDemo } from './access-demo';
+import { calendarDemo, demoNow, demoSunday, overviewDemo } from './calendar-demo';
 import { cashDemo, checkoutDemo } from './cash-demo';
 import { customersDemo, demoCustomerId } from './customers-demo';
 import { newAppointmentDemo } from './new-appointment-demo';
@@ -9,6 +9,7 @@ import { packagesDemo } from './packages-demo';
 import { queuesDemo } from './queues-demo';
 import { myCommissionDemo, reportsDemo } from './reports-demo';
 import { reviewsDemo } from './reviews-demo';
+import { servicesDemo } from './services-demo';
 import { subscriptionDemo, subscriptionSession } from './subscription-demo';
 import { depositSetup, signedOut } from './support';
 
@@ -46,6 +47,20 @@ const rolesScreen = async (page: Page) => {
 const customerTable = (page: Page) =>
   expect(page.getByRole('table', { name: 'Müşteriler' })).toBeVisible();
 
+/** Tam yetkili sahip oturumu ve sabit saat: menü ve ayar alt menüsü tasarımdaki gibi tam (Prism oturum örneği dar). */
+const ownerScreen = async (page: Page) => {
+  await page.clock.setFixedTime(demoNow);
+  await ownerSession(page);
+};
+const ownerDeposit = (depositAvailable?: boolean) => async (page: Page) => {
+  await page.clock.setFixedTime(demoNow);
+  await depositSetup(page, depositAvailable, ownerSessionPatch);
+};
+const ownerStaff = async (page: Page) => {
+  await page.clock.setFixedTime(demoNow);
+  await staffDemo(page);
+};
+
 const screens: ScreenCase[] = [
   // T-130: kayıt formu "Adınız soyadınız" alanıyla; tasarımdaki değerlerle (Kayit, KayitKoyu).
   {
@@ -77,36 +92,44 @@ const screens: ScreenCase[] = [
       ).toBeVisible();
     },
   },
-  { path: '/hizmetler', name: 'Hizmetler', heading: 'Hizmetler' },
-  { path: '/personel', name: 'Personel', heading: 'Personel' },
-  { path: '/ayarlar/isletme', name: 'AyarlarIsletme', heading: 'Ayarlar' },
-  { path: '/ayarlar/sube', name: 'AyarlarSube', heading: 'Ayarlar' },
+  {
+    path: '/hizmetler',
+    name: 'Hizmetler',
+    heading: 'Hizmetler',
+    setup: servicesDemo,
+    act: (page) =>
+      expect(page.getByRole('button', { name: 'Gelin saçı Prova dahil' })).toBeVisible(),
+  },
+  // Personel tasarımı dört kişilik dolu hâl (staffDemo); tek kişilik hâl PersonelBos'tur.
+  { path: '/personel', name: 'Personel', heading: 'Personel', setup: ownerStaff },
+  { path: '/ayarlar/isletme', name: 'AyarlarIsletme', heading: 'Ayarlar', setup: ownerScreen },
+  { path: '/ayarlar/sube', name: 'AyarlarSube', heading: 'Ayarlar', setup: ownerScreen },
   {
     path: '/ayarlar/randevu-kurallari',
     name: 'Ayarlar',
     heading: 'Ayarlar',
-    setup: (page) => depositSetup(page, true),
+    setup: ownerDeposit(true),
     act: (page) => expect(page.getByText(/^Kapora IBAN’ı tanımlı · /)).toBeVisible(),
   },
   {
     path: '/ayarlar/randevu-kurallari',
     name: 'AyarlarKaporaYok',
     heading: 'Ayarlar',
-    setup: (page) => depositSetup(page, false),
+    setup: ownerDeposit(false),
     act: (page) => expect(page.getByRole('button', { name: 'IBAN ekle' })).toBeVisible(),
   },
   {
     path: '/ayarlar/kapora',
     name: 'AyarlarOdeme',
     heading: 'Ayarlar',
-    setup: (page) => depositSetup(page),
+    setup: ownerDeposit(),
     act: (page) => expect(page.getByText('OMVILA ödeme almaz.')).toBeVisible(),
   },
   {
     path: '/ayarlar/kapora',
     name: 'AyarlarOdeme1199',
     heading: 'Ayarlar',
-    setup: (page) => depositSetup(page),
+    setup: ownerDeposit(),
     act: (page) => expect(page.getByText('OMVILA ödeme almaz.')).toBeVisible(),
     viewport: { width: 1199, height: 900 },
   },
@@ -114,21 +137,28 @@ const screens: ScreenCase[] = [
     path: '/ayarlar/kapora',
     name: 'AyarlarOdeme899',
     heading: 'Ayarlar',
-    setup: (page) => depositSetup(page),
+    setup: ownerDeposit(),
     act: (page) => expect(page.getByText('OMVILA ödeme almaz.')).toBeVisible(),
     viewport: { width: 899, height: 1200 },
   },
-  { path: '/ayarlar/rezervasyon', name: 'AyarlarRezervasyon', heading: 'Ayarlar' },
+  {
+    path: '/ayarlar/rezervasyon',
+    name: 'AyarlarRezervasyon',
+    heading: 'Ayarlar',
+    setup: ownerScreen,
+  },
   {
     path: '/ayarlar/bildirimler',
     name: 'AyarlarBildirim',
     heading: 'Ayarlar',
+    setup: ownerScreen,
     act: (page) => expect(page.getByRole('heading', { name: 'Mesaj şablonları' })).toBeVisible(),
   },
   {
     path: '/ayarlar/bildirimler',
     name: 'AyarlarBildirim899',
     heading: 'Ayarlar',
+    setup: ownerScreen,
     act: (page) => expect(page.getByRole('heading', { name: 'Mesaj şablonları' })).toBeVisible(),
     viewport: { width: 899, height: 1200 },
   },
