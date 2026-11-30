@@ -54,10 +54,43 @@ export function suggestedIntervals(
   drafts: readonly DayDraft[],
   dayOfWeek: number,
 ): IntervalDraft[] {
-  const open = drafts.filter((d) => d.open && d.intervals.length > 0);
+  const open = drafts.filter((d) => d.open && hasHours(d));
   const before = [...open].reverse().find((d) => d.dayOfWeek < dayOfWeek);
   const source = before ?? open.find((d) => d.dayOfWeek > dayOfWeek);
-  return source ? source.intervals.map((i) => ({ ...i })) : [{ start: '', end: '' }];
+  return source
+    ? source.intervals.filter(isFilled).map((i) => ({ ...i }))
+    : [{ start: '', end: '' }];
+}
+
+const isFilled = (interval: IntervalDraft) => interval.start !== '' && interval.end !== '';
+
+/** Günün en az bir dolu (başlangıç ve bitişi girilmiş) aralığı var mı. */
+const hasHours = (day: DayDraft) => day.intervals.some(isFilled);
+
+/**
+ * Günü açar veya kapatır. Açılan günün dolu saati yoksa (ör. önceden açılıp boş bırakılmış) önerilen saatler gelir;
+ * dolu saatleri olan gün kendi saatlerini korur. Kapanan günün saatleri, yeniden açılırsa diye tutulur.
+ */
+export function setDayOpen(
+  drafts: readonly DayDraft[],
+  dayOfWeek: number,
+  open: boolean,
+): DayDraft[] {
+  return drafts.map((d) => {
+    if (d.dayOfWeek !== dayOfWeek) {
+      return d;
+    }
+
+    if (!open) {
+      return { ...d, open: false };
+    }
+
+    return {
+      ...d,
+      open: true,
+      intervals: hasHours(d) ? d.intervals : suggestedIntervals(drafts, dayOfWeek),
+    };
+  });
 }
 
 /**

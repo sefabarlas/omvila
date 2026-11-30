@@ -1,12 +1,15 @@
 import { ApiProblem } from '@omvila/api-client-ts';
-import { errorMessage } from '@omvila/ui-web/errors';
+import { errorMessage, serverFieldErrors } from '@omvila/ui-web/errors';
 import { Button, Modal, TextField, useToast } from '@omvila/ui-web/panel';
 import { useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import { useCreateCategory } from './api';
 import type { ServiceCategory } from './api';
 
-/** salon-paneli/KategoriEkle. Aynı adda kategori varsa sunucu 409 döner. Açıkken bağlanır. */
+/**
+ * salon-paneli/KategoriEkle. Aynı adda kategori varsa sunucu 400 validation_failed (name: already_exists) döner;
+ * ad alanının hatası olarak gösterilir. Açıkken bağlanır.
+ */
 export function CategoryModal({
   onClose,
   onCreated,
@@ -33,6 +36,16 @@ export function CategoryModal({
       onCreated(category);
       onClose();
     } catch (problem) {
+      const server = serverFieldErrors(
+        problem,
+        (path) => (path === 'name' ? 'name' : undefined),
+        (_, code) => (code === 'already_exists' ? 'Bu adda bir kategori zaten var.' : undefined),
+      );
+      if (server.fields.name) {
+        setError(server.fields.name);
+        return;
+      }
+
       if (problem instanceof ApiProblem && problem.status === 409) {
         setError('Bu adda bir kategori zaten var.');
         return;

@@ -152,7 +152,7 @@ function connection(status: GoogleCalendarConnection['status']): GoogleCalendarC
   return status === 'Active' || status === 'TokenExpired'
     ? {
         status,
-        accountEmailMasked: 'el***@gmail.com',
+        accountEmailMasked: 'de***@gmail.com',
         connectedUtc: '2026-11-12T08:30:00Z',
         lastSyncedUtc: '2026-11-25T08:55:00Z',
       }
@@ -237,7 +237,7 @@ export function createAccessFake(options: AccessFakeOptions) {
         exportId: '0193a8f0-0000-7000-8000-000000009d01',
         status: 'Queued',
         requestedUtc: '2026-11-25T09:00:00Z',
-        emailMasked: 'el***@ornek.com',
+        emailMasked: 'de***@ornek.com',
       };
       return json(202, latestExport);
     }

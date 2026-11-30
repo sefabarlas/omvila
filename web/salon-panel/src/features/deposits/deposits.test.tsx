@@ -246,6 +246,34 @@ describe('yan panel: alınmış kapora ve iade (V7)', () => {
     expect(within(reopened).queryByRole('button', { name: /havale ile alındı/ })).toBeNull();
   });
 
+  it('kaporası alınmış randevu iptal edilince yan panel açık kalır ve iade işaretlenebilir (TC-48)', async () => {
+    const { calls, drawer } = await openFromCalendar(/^Nur Ateş/);
+    await userEvent.click(within(drawer).getByRole('button', { name: /Randevuyu iptal et/ }));
+    const modal = await screen.findByRole('dialog', { name: 'Randevuyu iptal et' });
+    await userEvent.click(within(modal).getByRole('button', { name: 'Randevuyu iptal et' }));
+    expect(await screen.findByText('Randevu iptal edildi')).toBeTruthy();
+    expect(calls[`${path(depositAppointmentIds.nur)}/cancel`]).toHaveLength(1);
+
+    const reopened = await screen.findByRole('dialog');
+    const refund = await within(reopened).findByRole('button', {
+      name: /Kapora 150\u00a0₺ · havale ile alındı/,
+    });
+    expect(within(reopened).queryByRole('button', { name: /Randevuyu iptal et/ })).toBeNull();
+    await userEvent.click(refund);
+    expect(await screen.findByRole('dialog', { name: 'Kapora iadesini işaretle' })).toBeTruthy();
+  });
+
+  it('kaporasız iptalde yan panel eskisi gibi kapanır', async () => {
+    const { drawer } = await openFromCalendar(/^Hande Er/);
+    await userEvent.click(within(drawer).getByRole('button', { name: /Randevuyu iptal et/ }));
+    const modal = await screen.findByRole('dialog', { name: 'Randevuyu iptal et' });
+    await userEvent.click(within(modal).getByRole('button', { name: 'Randevuyu iptal et' }));
+    expect(await screen.findByText('Randevu iptal edildi')).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
+  });
+
   it('iade edilmiş ve kaporasız onaylanmış randevu bilgi satırı gösterir, eylem yok', async () => {
     const { drawer } = await openFromCalendar(/^Kerem Aydın/);
     expect(within(drawer).getByText('Salon iade etti · 100 ₺')).toBeTruthy();
@@ -378,6 +406,19 @@ describe('bildirim: Havale bildirildi', () => {
     ).toEqual({
       to: '/',
     });
+  });
+
+  it('kimlikli randevu bildirimi (ör. müşteri iptali) takvimde yan paneli açar; iade sonradan işaretlenebilir', () => {
+    const can = () => true;
+    expect(notificationRoute({ type: 'Appointment', id: depositNotificationTarget }, can)).toEqual({
+      to: '/takvim',
+      search: { randevu: depositNotificationTarget },
+    });
+    expect(notificationRoute({ type: 'Appointment', id: null }, can)).toEqual({ to: '/takvim' });
+    expect(notificationRoute({ type: 'Calendar', id: null }, can)).toEqual({ to: '/takvim' });
+    expect(
+      notificationRoute({ type: 'Appointment', id: depositNotificationTarget }, () => false),
+    ).toEqual({ to: '/' });
   });
 
   it('bildirime dokununca kapora bölümü açılır; kapatınca adresten silinir', async () => {

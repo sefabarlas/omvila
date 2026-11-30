@@ -8,6 +8,7 @@ import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
+import type { ManageSession } from '@/app/api';
 import { useSession } from '@/app/session';
 import { CheckboxGroup } from '@/shared/CheckboxGroup';
 import type { Service } from '@/features/services/api';
@@ -54,6 +55,25 @@ const roles = [
   { value: 'Staff', label: 'Personel' },
   { value: 'BranchManager', label: 'Şube müdürü' },
 ];
+
+/**
+ * Davet SMS'i outbox'tan gönderilir ve salon kontöründen düşer; bakiye yetersizse sunucu mesajı atlar (bildirimler.md
+ * § Kontör). Bu yüzden "gönderildi" yalnız bakiye görünür ve sıfırdan büyükken yazılır. Bakiye sıfırsa uyarı verilir;
+ * bakiyeyi göremeyen rolde (smsCredits yalnız settings.manage'e döner) sonuç bilinmediği için "sıraya alındı" denir
+ * (acik-sorular.md T-136).
+ */
+function inviteNotice(smsCredits: ManageSession['smsCredits']): {
+  tone: 'basari' | 'uyari';
+  message: string;
+} {
+  if (!smsCredits) {
+    return { tone: 'basari', message: "Davet SMS'i sıraya alındı." };
+  }
+
+  return smsCredits.balance > 0
+    ? { tone: 'basari', message: "Davet SMS'i gönderildi." }
+    : { tone: 'uyari', message: "SMS kontörünüz bittiği için davet SMS'i gönderilmedi." };
+}
 
 /**
  * Personel ekle (salon-paneli/PersonelEkle, kabul kriteri 10). Telefon verilirse kişi OMVILA İşletme'ye bu numarayla
@@ -121,10 +141,11 @@ export function AddStaffDrawer({
         },
       });
       const invited = values.phone !== '' && values.sendInvite;
+      const invite = invited ? inviteNotice(session.smsCredits) : null;
       toast.show({
-        tone: 'basari',
+        tone: invite?.tone ?? 'basari',
         title: `${staff.fullName} eklendi`,
-        ...(invited ? { message: "Davet SMS'i gönderildi." } : {}),
+        ...(invite ? { message: invite.message } : {}),
       });
       onCreated(staff);
       onClose();

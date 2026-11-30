@@ -220,5 +220,7 @@ const _$BranchUpdateSlotIntervalMinutesEnumEnumMap = {
   BranchUpdateSlotIntervalMinutesEnum.number5: 5,
   BranchUpdateSlotIntervalMinutesEnum.number10: 10,
   BranchUpdateSlotIntervalMinutesEnum.number15: 15,
+  BranchUpdateSlotIntervalMinutesEnum.number30: 30,
+  BranchUpdateSlotIntervalMinutesEnum.number60: 60,
   BranchUpdateSlotIntervalMinutesEnum.unknownDefaultOpenApi: 11184809,
 };

@@ -3,6 +3,8 @@ import { captureBody, sessionAs } from './support';
 
 // Dilim 1 uçtan uca: personel daveti → personel girişi sonrası kısıtlı menü (kabul kriteri 10).
 test('personel ekle: telefonla davet gönderilir', async ({ page }) => {
+  // "Gönderildi" yalnız kontör varken yazılır (issue #182, T-136).
+  await sessionAs(page, { smsCredits: { balance: 180, isLow: false } });
   await page.goto('/personel');
   await expect(page.getByRole('heading', { level: 1, name: 'Personel' })).toBeVisible();
   await page.getByRole('button', { name: 'Personel ekle' }).first().click();

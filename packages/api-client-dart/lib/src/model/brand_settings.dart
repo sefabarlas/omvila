@@ -381,6 +381,10 @@ number5('5'),
 number10('10'),
 @JsonValue(15)
 number15('15'),
+@JsonValue(30)
+number30('30'),
+@JsonValue(60)
+number60('60'),
 @JsonValue(11184809)
 unknownDefaultOpenApi('11184809');
 

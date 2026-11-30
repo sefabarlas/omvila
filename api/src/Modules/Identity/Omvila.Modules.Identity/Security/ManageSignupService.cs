@@ -61,10 +61,16 @@ internal sealed class ManageSignupService(
         }
 
         user.RecordLogin(now);
-        db.TermsAcceptances.Add(TermsAcceptance.Record(
-            ids.New(), user.Id, LegalDocumentType.TermsOfUse, legal.Value.TermsOfUseVersion, command.IpAddress, now));
-        db.TermsAcceptances.Add(TermsAcceptance.Record(
-            ids.New(), user.Id, LegalDocumentType.PrivacyNotice, legal.Value.PrivacyNoticeVersion, command.IpAddress, now));
+
+        // Aynı sürümü daha önce onaylamış kullanıcının (üyeliği kalmamış) onayı yeniden yazılmaz: kayıt tekildir.
+        foreach (var (type, version) in new[] { (LegalDocumentType.TermsOfUse, legal.Value.TermsOfUseVersion), (LegalDocumentType.PrivacyNotice, legal.Value.PrivacyNoticeVersion) })
+        {
+            if (!await db.TermsAcceptances.AnyAsync(t => t.UserId == user.Id && t.DocumentType == type && t.DocumentVersion == version, ct))
+            {
+                db.TermsAcceptances.Add(TermsAcceptance.Record(ids.New(), user.Id, type, version, command.IpAddress, now));
+            }
+        }
+
         await db.SaveChangesAsync(ct);
 
         // Buradan sonra oturum yeni markanın bağlamındadır (ITenantProvisioning).

@@ -223,7 +223,7 @@ internal static class DemoDataSet
     public const string SmsSenderName = "KUAFORDEFNE";
 
     /// <summary>Sahte Google Takvim bağlantısının maskeli hesabı (Defne Kaya; uydurma adres).</summary>
-    public const string CalendarAccountMasked = "el***@ornek.com";
+    public const string CalendarAccountMasked = "de***@ornek.com";
 
     /// <summary>
     /// Plan fiyatı tanımlı değilken (S-14) demo banka hareketinin tutarı (kuruş). Fiyat değildir: beklenen tutar yokken hareket
