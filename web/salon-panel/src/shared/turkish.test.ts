@@ -1,5 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { accusativeCount, dative, dativeCount, genitive, locativeTime } from './turkish';
+import {
+  accusativeCount,
+  dative,
+  dativeCount,
+  genitive,
+  joinNames,
+  locativeTime,
+} from './turkish';
+
+// Kural: tasarım eşitleme (MusteriKarti): çok hizmetli randevu "Boya ve Fön"; adlar küçültülmez.
+describe('ad listesi', () => {
+  it.each([
+    [[], ''],
+    [['Fön'], 'Fön'],
+    [['Boya', 'Fön'], 'Boya ve Fön'],
+    [['Saç kesimi', 'Fön', 'Maske'], 'Saç kesimi, Fön ve Maske'],
+  ])('%j → %s', (names: string[], expected: string) => {
+    expect(joinNames(names)).toBe(expected);
+  });
+});
 
 // Kural: dilim-02 kabul kriteri 12 ("Zeynep Aksoy'a taşı"), RandevuOnayli ("Gelmezse 13:15'te otomatik").
 describe('yönelme eki', () => {
