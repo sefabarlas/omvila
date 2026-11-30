@@ -21,9 +21,8 @@
 | `https://www.test.omvila.com.tr` | Tanıtım sitesi (statik; robots.txt ve meta robots ile de kapalı) | Açık |
 | `https://api.test.omvila.com.tr` | API | Açık (tarayıcı çapraz köken isteğinde basic auth göndermez); SMS günlüğü yolu bu adreste 404 |
 | `https://sms.test.omvila.com.tr` | Sahte SMS günlüğü (giriş kodları burada) | Basic auth |
-| `https://posta.test.omvila.com.tr` | Mailpit (e-posta altyapısı gelince) | Basic auth |
 
-Bütün yanıtlarda `X-Robots-Tag: noindex, nofollow` vardır. Basic auth yalnız geliştirici araçlarındadır (sms, posta: giriş kodları ve e-postalar); ürün yüzeyleri ürün sahibinin kararıyla açıktır (2026-11-23). Basic auth kullanıcısı tektir; parolayı ürün sahibi ve geliştiriciler bilir, depoya girmez.
+Bütün yanıtlarda `X-Robots-Tag: noindex, nofollow` vardır. Basic auth yalnız geliştirici aracındadır (sms: giriş kodları); ürün yüzeyleri ürün sahibinin kararıyla açıktır (2026-11-23). Basic auth kullanıcısı tektir; parolayı ürün sahibi ve geliştiriciler bilir, depoya girmez.
 
 ## Yapı
 
@@ -35,15 +34,15 @@ flowchart LR
   C --> RZ[rezervasyon<br/>Next.js, :3000]
   C --> TN[tanitim<br/>statik, :8080]
   C --> API[api<br/>--role=api, :8080]
-  C --> MP[mailpit<br/>:8025]
   RZ -->|SSR, iç ağ| C
   API --> PG[(postgres 17)]
   W[worker<br/>--role=worker] --> PG
+  W -->|SMTP 587, STARTTLS| Z[Zoho Mail]
   M[migrate<br/>tek seferlik] --> PG
 ```
 
 - Tanım: [`deploy/staging/compose.yml`](../../deploy/staging/compose.yml), kenar sunucusu [`deploy/staging/Caddyfile`](../../deploy/staging/Caddyfile), ortam değişkenleri [`deploy/staging/env.example`](../../deploy/staging/env.example).
-- Dışarı yalnız Caddy açılır (80, 443/tcp, 443/udp). Postgres, API, worker ve Mailpit yalnız compose iç ağındadır.
+- Dışarı yalnız Caddy açılır (80, 443/tcp, 443/udp). Postgres, API ve worker yalnız compose iç ağındadır.
 - İç ağın alt ağı sabittir (`STAGING_SUBNET`, varsayılan `172.30.0.0/24`). API, `X-Forwarded-For` ve `X-Forwarded-Proto` başlıklarına yalnız bu ağdan gelirse güvenir; OTP'nin IP başına sınırı böylece ziyaretçinin gerçek IP'sini görür.
 - api, worker, migrate ve seed aynı imajdır; yalnız `--role` değişir. `migrate` her açılışta önce çalışır ve çıkar; api ve worker onu bekler.
 - İmajlar: `ghcr.io/sefabarlas/omvila-<api|salon-panel|platform-panel|rezervasyon|tanitim>:<TAG>`. API ve site adresleri web imajlarına derlemede gömülür; adres değişirse web imajları yeniden derlenir.
@@ -83,6 +82,7 @@ Test sunucusu 21 Kasım 2026'da bu adımlarla kuruldu. Yeniden kurmak veya ikinc
    | `AUTH_SIGNING_KEY_ID`, `AUTH_SIGNING_KEY_PEM` | JWT imza anahtarı (ES256, P-256) | `openssl ecparam -name prime256v1 -genkey -noout \| openssl pkcs8 -topk8 -nocrypt` |
    | `AUTH_OTP_HMAC_KEY` | OTP kod özeti anahtarı | `openssl rand -base64 32` |
    | `TENANCY_IBAN_KEY` | Kapora IBAN'ı şifreleme anahtarı (AES-256-GCM, tam 32 bayt; değişirse kayıtlı IBAN'lar okunamaz) | `openssl rand -base64 32` |
+   | `EMAIL_SMTP_HOST`, `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASSWORD` | Zoho Mail SMTP sunucusu, posta kutusu ve uygulama parolası (T-05); port 587 + STARTTLS varsayılan | Zoho hesabından |
    | `SMS_FAKE_WEBHOOK_SECRET` | Sahte sağlayıcının teslim raporu imzası | `openssl rand -hex 32` |
    | `BASIC_AUTH_USER`, `BASIC_AUTH_HASH` | Basic auth kullanıcısı ve bcrypt özeti | `docker run --rm caddy:2 caddy hash-password --plaintext '<parola>'` |
 
@@ -212,11 +212,11 @@ dc exec -T postgres pg_restore -U omvila_migrator -d omvila --clean --if-exists 
 
 - **Sahte SMS ve push:** hiçbir telefona SMS gitmez; kodlar ve mesajlar yalnız SMS günlüğü sayfasındadır. Gerçek sağlayıcı canlıya çıkışta (T-03).
 - **Push:** varsayılan sahte. `staging.env`'de `PUSH_FCM_PROJECT_ID` ve `PUSH_FCM_CREDENTIALS_JSON` (yalnız FCM gönderim rolü olan hizmet hesabı) var; `PUSH_PROVIDER=Fcm` ile gerçek FCM'e geçilir (T-134).
-- **E-posta:** e-posta altyapısı henüz yok; Mailpit boş kalır.
+- **E-posta gerçektir:** test sunucusu Zoho Mail'den gönderir (T-05; ürün sahibi kararı 2026-12-01). İşletme e-postası girilmiş her markaya ve dışa aktarma isteyen adrese e-posta gerçekten gider; denemede kendi adresinizi kullanın. Mailpit yalnız yerelde (kök `docker-compose.yml`) ve yerel staging denemesindedir; otomatik testler sahte sağlayıcı (`Fake`) kullanır.
 - **DataProtection anahtarları** kapsayıcı içinde: api yeniden başlayınca açılışta uyarı yazar. Şu an bu anahtarlarla korunan kalıcı veri yok (T-75 (12)).
 - **Tek sunucu:** yedeklilik ve ölçekleme yok; bakım sırasında ortam kapalıdır.
 - **Deneme kontörü:** kayıt akışıyla açılan markaya deneme hediyesi kontörü yazılmaz (değer belirlenmedi, T-73 (5)); demo markasında 1000 kontör vardır.
 
 ## Yerel deneme
 
-Staging yığınını kendi bilgisayarınızda `*.localhost:8443` adresleriyle çalıştırmak için [`deploy/staging/compose.local.yml`](../../deploy/staging/compose.local.yml) (Caddy iç CA kullanır; tarayıcı sertifika uyarısı verir). Gizli değerleri `deploy/staging/.env.local`'e veya kabuk ortamına yazın; her denemede yeni parola üretiyorsanız önce `down -v` ile birimi silin, yoksa veritabanı eski parolayı bekler.
+Staging yığınını kendi bilgisayarınızda `*.localhost:8443` adresleriyle çalıştırmak için [`deploy/staging/compose.local.yml`](../../deploy/staging/compose.local.yml) (Caddy iç CA kullanır; tarayıcı sertifika uyarısı verir). Gizli değerleri `deploy/staging/.env.local`'e veya kabuk ortamına yazın; her denemede yeni parola üretiyorsanız önce `down -v` ile birimi silin, yoksa veritabanı eski parolayı bekler. Yerel denemede e-posta Zoho'ya değil yığındaki Mailpit'e gider (`.env.local`'de `EMAIL_SMTP_HOST=mailpit`, `EMAIL_SMTP_PORT=1025`, `EMAIL_SMTP_SSL=false`; arayüz `http://localhost:8026`).

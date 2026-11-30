@@ -74,6 +74,7 @@ public sealed class DevSmsLogMappingTests
             builder.UseSetting("Tenancy:IbanEncryptionKey", TestSigningKey.IbanEncryptionKey);
             builder.UseSetting("Customers:DataExport:LinkSigningKey", TestSigningKey.DataExportLinkKey);
             builder.UseSetting("Integrations:Calendar:TokenEncryptionKey", TestSigningKey.CalendarTokenKey);
+            builder.UseSetting("Email:Smtp:Host", "smtp.zoho.test");
             if (allowFake is not null)
             {
                 builder.UseSetting("Staging:AllowFakeProviders", allowFake);
