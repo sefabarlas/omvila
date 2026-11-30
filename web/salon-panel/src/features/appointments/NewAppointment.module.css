@@ -254,9 +254,15 @@
   align-items: center;
 }
 
-.reason {
+.reason,
+.reasonMuted {
   max-width: 220px;
   color: var(--hata);
   font-size: var(--yazi-kucuk-boyut);
   line-height: var(--yazi-kucuk-satir);
+}
+
+/* Kapalı gün: hata değil bilgi; nötr ikincil metin (TakvimKapali). */
+.reasonMuted {
+  color: var(--metin-ikincil);
 }
