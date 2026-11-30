@@ -68,6 +68,7 @@ Dilim: D2 · İlgili belgeler: docs/alan/musaitlik.md · Açık soru: S-04
 
 ## Nasıl doğrulandı
 - [ ] Testler (hangi kurallar kapsandı)
+- [ ] Tasarım: önce güncellendi (tuval + design/ekranlar/…) / gerekmedi, çünkü …
 - [ ] Ekran görüntüsü (açık + koyu), tasarım ekranıyla yan yana: design/ekranlar/…
 - [ ] Sözleşme lint + breaking + generate
 
