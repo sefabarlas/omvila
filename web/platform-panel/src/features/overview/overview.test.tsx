@@ -77,17 +77,21 @@ describe('genel bakış', () => {
     expect(wide.getAttribute('placeholder')).toBe('Marka, telefon veya bağlantı ara');
     cleanup();
 
-    const original = window.matchMedia;
-    window.matchMedia = vi.fn((query: string) => ({
-      ...original(query),
-      matches: query === '(width <= 1199px)',
-    })) as typeof window.matchMedia;
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          matches: query === '(width <= 1199px)',
+          media: query,
+          addEventListener: () => undefined,
+          removeEventListener: () => undefined,
+        }) as unknown as MediaQueryList,
+    );
     try {
       renderApp('/');
       const narrow = await screen.findByRole('searchbox', { name: 'Marka ara' });
       expect(narrow.getAttribute('placeholder')).toBe('Marka ara');
     } finally {
-      window.matchMedia = original;
+      vi.restoreAllMocks();
     }
   });
 });
