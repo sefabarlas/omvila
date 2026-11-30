@@ -8,8 +8,8 @@ Fark sayılmayanlar: durum çubuğu ve cihaz çerçevesinin olmaması; demo veri
 
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| O1 | Detay ve akış ekranlarının başlıkları tasarımda ExtraBold (800), sıkı harf aralıklı ve kimi ekranda yaklaşık 28 px. Uygulamada `baslik1` 24 px/700. Fark belirgin olanlar: BeklemeDoldu, BeklemeTeklif, BeklemeKatil, Degerlendir, HesapSil, HesapSilindi, Iptal, ErteleKapali, YRHavale. `buyukBaslik` kullanan ekranlar (Bildirimler, Geçmiş, Ne zaman?, Kimden olsun?, Hangi salon?) tasarımla aynı. | belirsiz | Tasarım sistemi (`design/tasarim-sistemleri/mobil/tokens.json`: baslik-1 24/700, baslik-2 20/600; README §47) uygulamayla aynı. Ekran PNG'leri ise daha kalın ve büyük çiziyor. Tasarım içi çelişki olduğu için ürün sahibine sorulmalı. T-115 (10) YRHavale'yi `baslik-1`'e getirmişti. |
-| O2 | Boş durum ve kart başlıkları ("Bildiriminiz yok", "Henüz geçmiş randevunuz yok", "Ödeme kaydı yok", "Henüz paketiniz yok", "Yaklaşan randevunuz yok", MainBos "İlk randevunuzu alın", YRSalonBos "Henüz bir salonunuz yok") tasarımda ExtraBold. Uygulamada 600–700. | belirsiz | O1 ile aynı token/ekran çelişkisi (README §50: bölüm başlıkları 18px ExtraBold). |
+| O1 | Detay ve akış ekranlarının başlıkları tasarımda ExtraBold (800), sıkı harf aralıklı ve kimi ekranda yaklaşık 28 px. Uygulamada `baslik1` 24 px/700. Fark belirgin olanlar: BeklemeDoldu, BeklemeTeklif, BeklemeKatil, Degerlendir, HesapSil, HesapSilindi, Iptal, ErteleKapali, YRHavale. `buyukBaslik` kullanan ekranlar (Bildirimler, Geçmiş, Ne zaman?, Kimden olsun?, Hangi salon?) tasarımla aynı. | **karar: tasarıma dön** | Tasarım sistemi (`design/tasarim-sistemleri/mobil/tokens.json`: baslik-1 24/700, baslik-2 20/600; README §47) uygulamayla aynı. Ekran PNG'leri ise daha kalın ve büyük çiziyor. Tasarım içi çelişki olduğu için ürün sahibine sorulmalı. T-115 (10) YRHavale'yi `baslik-1`'e getirmişti. · **Karar (1 Ara 2026):** ekran tasarımı esas: başlık tokenları ekranlara göre büyür (tasarım sistemi değişir; ayrı PR, ürün sahibi onayıyla) |
+| O2 | Boş durum ve kart başlıkları ("Bildiriminiz yok", "Henüz geçmiş randevunuz yok", "Ödeme kaydı yok", "Henüz paketiniz yok", "Yaklaşan randevunuz yok", MainBos "İlk randevunuzu alın", YRSalonBos "Henüz bir salonunuz yok") tasarımda ExtraBold. Uygulamada 600–700. | **karar: tasarıma dön** | O1 ile aynı token/ekran çelişkisi (README §50: bölüm başlıkları 18px ExtraBold). · **Karar (1 Ara 2026):** ekran tasarımı esas: boş durum ve kart başlıkları ExtraBold (web ve mobil boş durum başlıkları dahil) |
 | O3 | Kapat (X) düğmesi tasarımda köşeleri yuvarlatılmış kare ve `zemin-ikincil` zeminli. Uygulamada Bekleme ekranlarında yuvarlak, Değerlendir'de zeminsiz. | hata | dilim-05-tasarim-karsilastirma.md Değerlendir satırında "Kapat düğmesi zeminsiz" yazıyor ama buna dair bir karar yok. |
 
 ### Acilis
@@ -32,7 +32,7 @@ Fark yok.
 ### BeklemeTeklif
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Hizmet süresi "Masaj · 60 dk" → "Masaj · 1 sa" | belirsiz | Ortak `formatDuration` biçimi. Tasarım başka yerlerde "1 sa 15 dk" yazıyor, buradaki "60 dk" tutarsız. Küçük. |
+| 1 | Hizmet süresi "Masaj · 60 dk" → "Masaj · 1 sa" | **karar: uygulama kalır** | Ortak `formatDuration` biçimi. Tasarım başka yerlerde "1 sa 15 dk" yazıyor, buradaki "60 dk" tutarsız. Küçük. · **Karar (1 Ara 2026):** "1 sa" ortak biçim kalır; tasarım düzeltilir |
 | 2 | İlerleme çubuğu açılışta tam dolu | bilinçli | T-100 (4); dilim-05 karşılaştırma |
 | 3 | Özet tablosunda satır ayırıcıları tasarımda içten girintili, uygulamada kart kenarından kenarına | hata | Küçük görsel fark; belgede karar yok |
 
@@ -61,7 +61,7 @@ Ayrıca O1 (başlık) ve O3 (kapat düğmesi). Golden yalnız puansız durumu ç
 |---|---|---|---|
 | 1 | "Saat az önce doldu" kutu deseni (saat çipleriyle) yok | bilinçli | T-115 (11): YROnay'da satır içi uyarı ve saat çipleri |
 | 2 | "Kapora gelmedi" kutu deseni yok | bilinçli | T-115 (11): randevunun İptal durumu olarak gösteriliyor |
-| 3 | Bağlantı geçersiz deseni: "Bu randevu bulunamadı / Bağlantının süresi dolmuş ya da randevu iptal edilmiş olabilir." → "Bu bağlantı geçersiz / Bağlantı yanlış yazılmış ya da salon bağlantısını değiştirmiş olabilir…" | belirsiz | T-106 (6) ve T-108 (7): /r/ 404 için de "Bu bağlantı geçersiz" deniyor. Tasarımdaki randevuya özel metin hiç kullanılmıyor. |
+| 3 | Bağlantı geçersiz deseni: "Bu randevu bulunamadı / Bağlantının süresi dolmuş ya da randevu iptal edilmiş olabilir." → "Bu bağlantı geçersiz / Bağlantı yanlış yazılmış ya da salon bağlantısını değiştirmiş olabilir…" | **karar: yeni çözüm** | T-106 (6) ve T-108 (7): /r/ 404 için de "Bu bağlantı geçersiz" deniyor. Tasarımdaki randevuya özel metin hiç kullanılmıyor. · **Karar (1 Ara 2026):** salon bağlantısı için uygulamadaki metin, randevu bağlantısı için tasarımdaki metin; tasarıma salon varyantı eklenir |
 | 4 | Online randevu kapalı kutusundaki "Salonu ara" düğmesi tasarımda nötr dolgulu (ikincil), uygulamada beyaz yüzey zeminli | hata | T-115 (1): ikincil buton `zemin-ikincil` dolu |
 
 ### ErteleKapali
@@ -103,7 +103,7 @@ Fark yok.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Zil düğmesinin zemini açık temada tasarımda `zemin-ikincil` (gri), uygulamada beyaz yüzey. MainBos, MainYaklasanYok, MainBildirimKapali ve main_yukleniyor'da da aynı. | hata | Küçük; koyu temada tasarımla aynı |
-| 2 | Açık temada "Yol tarifi" düğmesi tasarımda beyaz, uygulamada kum (krem) zeminli | belirsiz | dilim-05 karşılaştırmada "≈" diye not edilmiş, karar yok |
+| 2 | Açık temada "Yol tarifi" düğmesi tasarımda beyaz, uygulamada kum (krem) zeminli | **karar: tasarıma dön** | dilim-05 karşılaştırmada "≈" diye not edilmiş, karar yok · **Karar (1 Ara 2026):** "Yol tarifi" açık temada beyaz zemin |
 
 ### MainBildirimKapali
 Fark yok (yalnız Main #1).
@@ -129,7 +129,7 @@ Fark yok.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "kalan seanslarınızı ve son kullanma tarihini" → "kalan seanslarınızı ve paketin bitiş gününü" | hata | Tasarım metninden sapma, belgede karar yok (`lib/features/wallet/presentation/paketler_ekrani.dart:42`) |
-| 2 | Bilgi kartındaki ⓘ ikonu tasarımda çıplak, uygulamada kutulu (dolu Paketler ekranındaki desen) | belirsiz | Küçük; tasarımın iki ekranı birbirini tutmuyor |
+| 2 | Bilgi kartındaki ⓘ ikonu tasarımda çıplak, uygulamada kutulu (dolu Paketler ekranındaki desen) | **karar: uygulama kalır** | Küçük; tasarımın iki ekranı birbirini tutmuyor · **Karar (1 Ara 2026):** kutulu ikon kalır (dolu Paketler ile aynı) |
 
 ### Profil
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -152,7 +152,7 @@ Fark yok.
 ### RandevuErtele
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Saat ızgarasının üstünde tasarımda seçili günün adı ("Cuma 28 Kasım") var. Uygulamada dönem grupları ("Öğleden sonra", "Akşam") var. | belirsiz | Ortak `SaatSecimi`; YRSaat tasarımı dönem gruplu. İki tasarım ekranı birbirini tutmuyor. |
+| 1 | Saat ızgarasının üstünde tasarımda seçili günün adı ("Cuma 28 Kasım") var. Uygulamada dönem grupları ("Öğleden sonra", "Akşam") var. | **karar: uygulama kalır** | Ortak `SaatSecimi`; YRSaat tasarımı dönem gruplu. İki tasarım ekranı birbirini tutmuyor. · **Karar (1 Ara 2026):** dönem grupları kalır (randevu alma ile tutarlı) |
 | 2 | Bilgi kutusunda "**12 saat**" kalın değil | hata | Küçük |
 
 ### YRBasari
@@ -175,12 +175,12 @@ Fark yok ("Bakım" çipinin olmaması test verisinden).
 | 1 | Kapora metni: "havaleyi **2 saat** içinde" → "belirtilen süre içinde", ayrıca "Kesin tutar randevu oluşunca gösterilir." eklendi | bilinçli | T-108 (1) |
 | 2 | Kapora kutusundaki "İptal 24, saat değişikliği 12 saat öncesine kadar." satırı (saat ikonlu) yok | bilinçli | T-108 (1): süreler katalogda yok |
 | 3 | Kapora kutusunda tutar ("150 ₺") tasarımda büyük ve ExtraBold, uygulamada normal ağırlık | hata | Küçük |
-| 4 | "Kuaför Defne'nin IBAN bilgisini" → "Kuaför Defne salonunun IBAN bilgisini" | belirsiz | Ek uyumundan kaçınmak için olabilir; belgelenmemiş |
+| 4 | "Kuaför Defne'nin IBAN bilgisini" → "Kuaför Defne salonunun IBAN bilgisini" | **karar: tasarıma dön** | Ek uyumundan kaçınmak için olabilir; belgelenmemiş · **Karar (1 Ara 2026):** ada doğrudan iyelik eki ("Kuaför Defne'nin"); özel ad ek yardımcısı yazılır |
 
 ### YRPersonel
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Personel alt metnindeki "· son randevunuz onunla" ipucu yok | belirsiz | Ne kodda ne belgede var. Son personel verisi gerekiyor (`meListBrands` ya da katalog); ürün sahibine sorulmalı. |
+| 1 | Personel alt metnindeki "· son randevunuz onunla" ipucu yok | **karar: tasarıma dön** | Ne kodda ne belgede var. Son personel verisi gerekiyor (`meListBrands` ya da katalog); ürün sahibine sorulmalı. · **Karar (1 Ara 2026):** "· son randevunuz onunla" ipucu; sözleşmeye son personel bilgisi eklenir (önce sözleşme; ayrı iş) |
 
 ### YRSaat
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |

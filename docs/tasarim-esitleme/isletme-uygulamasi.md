@@ -20,7 +20,7 @@ Ekranlara yayılan ortak bir fark var: boş durum başlığı (`OmvilaBosDurum`,
 ### Acilis
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Dekor şekillerinin tonu ve biçimi farklı: açık temada alttaki nane şekil tasarımda açık, golden'da koyu (koyu temada tersine açık); mercan şekil daha koyu ve köşeli | belirsiz | Belgede yok; dilim-05 Acilis'i ✓ sayıyor (yalnız amblem notu var) |
+| 1 | Dekor şekillerinin tonu ve biçimi farklı: açık temada alttaki nane şekil tasarımda açık, golden'da koyu (koyu temada tersine açık); mercan şekil daha koyu ve köşeli | **karar: tasarıma dön** | Belgede yok; dilim-05 Acilis'i ✓ sayıyor (yalnız amblem notu var) · **Karar (1 Ara 2026):** açılış dekor şekilleri tasarımdaki ton ve biçim |
 
 ### Giris
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -35,7 +35,7 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "… 2 saat içinde yanıtlayın." ve gövdedeki "2 saat içinde" → süresiz metin ("süresi içinde") | bilinçli | T-107 (7): onay süresi bir ayar, sabit yazılmaz |
-| 2 | Örnek bildirim kartında sağ üstteki "şimdi" zamanı yok | belirsiz | Belgede yok; örnek kart süresiz yapılmış (T-107 (7)), zaman damgasının kaldırılması ayrıca anılmamış |
+| 2 | Örnek bildirim kartında sağ üstteki "şimdi" zamanı yok | **karar: tasarıma dön** | Belgede yok; örnek kart süresiz yapılmış (T-107 (7)), zaman damgasının kaldırılması ayrıca anılmamış · **Karar (1 Ara 2026):** örnek bildirimde "şimdi" |
 | 3 | İkinci kartın ikonu tasarımda nane tonlu kutuda → uygulamada beyaz kutu, mavi ikon | hata (küçük) | Belgelenmemiş stil farkı |
 | 4 | Kahraman alanı daha kısa, mercan şekil yukarıdan başlıyor (tasarımda sağ altta) | hata (küçük) | Belgelenmemiş |
 
@@ -43,8 +43,8 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "50 dk sonra" çipi Sıradaki bloğunun altına sabit değil, açıklamanın hemen altında | bilinçli (açık kalan) | dilim-05 Main satırı; T-115 (11) "Bugün'de çip bloğun altına sabitlenmez" |
-| 2 | "Sırada" kartında sağda ok (›) var, tasarımda yok | belirsiz | Kart Kapıda sıra'ya gidiyor (T-107 (5)); okun eklendiği belgelenmemiş |
-| 3 | Kasım primi çizgisi tasarımda iniş çıkışlı günlük seri → uygulamada ay içi kümülatif (hep artan) çizgi | belirsiz | `today_format.dart:31` `cumulativeCommission`; belgelerde kümülatif kararı yok |
+| 2 | "Sırada" kartında sağda ok (›) var, tasarımda yok | **karar: uygulama kalır** | Kart Kapıda sıra'ya gidiyor (T-107 (5)); okun eklendiği belgelenmemiş · **Karar (1 Ara 2026):** "Sırada" kartında ok kalır; tasarıma eklenir |
+| 3 | Kasım primi çizgisi tasarımda iniş çıkışlı günlük seri → uygulamada ay içi kümülatif (hep artan) çizgi | **karar: uygulama kalır** | `today_format.dart:31` `cumulativeCommission`; belgelerde kümülatif kararı yok · **Karar (1 Ara 2026):** prim grafiği ay içi kümülatif kalır |
 
 ### MainBildirimKapali
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -56,13 +56,13 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "ÇALIŞMA 10–20 bugün açık" bloğu yok | bilinçli | T-107 (6): şubenin bugünkü saati `ManageToday`'de yok |
-| 2 | Bu yüzden "RANDEVU 0" kartı yarım genişlikte kalıyor, sağı boş | belirsiz | (1)'in sonucu; tek kartın tam genişliğe yayılması veya sözleşmeye saat eklenmesi ürün kararı |
+| 2 | Bu yüzden "RANDEVU 0" kartı yarım genişlikte kalıyor, sağı boş | **karar: yeni çözüm** | (1)'in sonucu; tek kartın tam genişliğe yayılması veya sözleşmeye saat eklenmesi ürün kararı · **Karar (1 Ara 2026):** bugünün çalışma saati sözleşmeye eklenir, tasarımdaki blok gelir (önce sözleşme; ayrı iş) |
 | 3 | Seçenek kartı başlıkları ("Kapıdan gelen müşteriyi sıraya al") tasarımda daha kalın | hata (küçük) | Belgelenmemiş yazı ağırlığı farkı |
 
 ### MainSaltOkunur
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Pasif "+ Randevu" tasarımda koyu gri zemin, beyaz yazı → uygulamada açık gri zemin, gri yazı | belirsiz | T-115 (4) pasif butonu tanımlıyor ama rengini belirtmiyor; ortak pasif buton stiliyle uyumlu olabilir |
+| 1 | Pasif "+ Randevu" tasarımda koyu gri zemin, beyaz yazı → uygulamada açık gri zemin, gri yazı | **karar: tasarıma dön** | T-115 (4) pasif butonu tanımlıyor ama rengini belirtmiyor; ortak pasif buton stiliyle uyumlu olabilir · **Karar (1 Ara 2026):** pasif "+ Randevu" koyu gri zemin + beyaz yazı |
 | 2 | Main'deki 2 ve 3 numaralı farklar burada da var | — | Main bölümüne bakın |
 
 ### Takvim
@@ -74,13 +74,13 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 ### TakvimBos
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Başlıkta süzgeç düğmesi var, tasarımda yalnız "+" var | belirsiz | Takvim tasarımında süzgeç var, TakvimBos'ta yok; tutarlılık için bırakılmış olabilir |
+| 1 | Başlıkta süzgeç düğmesi var, tasarımda yalnız "+" var | **karar: uygulama kalır** | Takvim tasarımında süzgeç var, TakvimBos'ta yok; tutarlılık için bırakılmış olabilir · **Karar (1 Ara 2026):** süzgeç her durumda; tasarım tutarlı hâle gelir |
 
 ### TakvimKapali
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Seçili kapalı gün tasarımda gri pasif hücre → uygulamada marka zemininde seçili, altında "Kapalı" | hata (küçük) | dilim-05 TakvimKapali satırı "küçük" diye not ediyor, karar yok |
-| 2 | Başlıkta süzgeç düğmesi var, tasarımda yok | belirsiz | TakvimBos 1 ile aynı |
+| 2 | Başlıkta süzgeç düğmesi var, tasarımda yok | **karar: uygulama kalır** | TakvimBos 1 ile aynı · **Karar (1 Ara 2026):** süzgeç her durumda; tasarım tutarlı hâle gelir |
 | 3 | Boş durum ikon kutusu tasarımda beyaz → uygulamada nane tonlu | hata (küçük) | Taralı zemin üstünde tasarım beyaz kutu kullanıyor |
 
 ### RandevuDetay
@@ -88,7 +88,7 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 |---|---|---|---|
 | 1 | "Telefon gizleme açıksa personel arama ve SMS butonlarını görmez." notu yok | bilinçli | T-109 (4): KK10 ile çelişiyor, butonlar herkese görünür |
 | 2 | Süre "90 dk" → "1 sa 30 dk" | bilinçli | `docs/alan/sozluk.md:143` süre biçimi `1 sa 30 dk` |
-| 3 | Başlık özeti "Boya ve fön" → "Boya ve Fön" (ikinci hizmet büyük harfle) | belirsiz | Hizmet adları olduğu gibi birleştiriliyor; MusteriKarti'nda aynı randevu "Boya, Fön" yazıyor (tutarsız) |
+| 3 | Başlık özeti "Boya ve fön" → "Boya ve Fön" (ikinci hizmet büyük harfle) | **karar: yeni çözüm** | Hizmet adları olduğu gibi birleştiriliyor; MusteriKarti'nda aynı randevu "Boya, Fön" yazıyor (tutarsız) · **Karar (1 Ara 2026):** her yerde "Boya ve Fön" (adlar olduğu gibi, "ve" ile; tek yardımcı); müşteri kartı da düzelir |
 | 4 | Alt eylem çubuğu tasarımda yuvarlak köşeli, gölgeli yükseltilmiş yüzey → uygulamada düz şerit | hata (küçük) | Belgelenmemiş |
 
 ### RandevuIslem
@@ -110,7 +110,7 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "“Havaleyi yaptım” · 11:52" tasarımda tek satırda → uygulamada 1× yazıda iki satıra kırılıyor | hata (küçük) | Değer sütunu dar; tasarımda sığıyor |
-| 2 | "Kapora bekleniyor" rozetinde nokta var, tasarımda yok | belirsiz | Diğer durum rozetlerinde (Main "Onay bekliyor") nokta var; rozet bileşeninin tutarlılığı mı tasarım mı esas, karar yok |
+| 2 | "Kapora bekleniyor" rozetinde nokta var, tasarımda yok | **karar: uygulama kalır** | Diğer durum rozetlerinde (Main "Onay bekliyor") nokta var; rozet bileşeninin tutarlılığı mı tasarım mı esas, karar yok · **Karar (1 Ara 2026):** tüm durum rozetleri noktalı |
 
 ### YeniRandevu
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -167,9 +167,9 @@ Fark yok (yalnız Ortak 1).
 | 1 | Bölüm sırası tasarımda Geçmiş → Notlar, uygulamada Not → Geçmiş | hata | Belgelenmemiş sıra değişikliği |
 | 2 | Başlık "Notlar" → "Not" | hata (küçük) | Tasarım metni (MusteriKarti'nda "Not", yenisinde "Notlar"; birini seçmek gerekiyorsa belirsiz) |
 | 3 | "Not ekle" yok | bilinçli | T-111 (3) |
-| 4 | "Randevu ver" + Ara + SMS eylem satırı eklendi; tasarımda yeni müşteri kartında yok | belirsiz | T-111 (3) "Randevu ver"i anlatıyor ama yeni kartta gösterilmesini ayrıca belirtmiyor |
+| 4 | "Randevu ver" + Ara + SMS eylem satırı eklendi; tasarımda yeni müşteri kartında yok | **karar: uygulama kalır** | T-111 (3) "Randevu ver"i anlatıyor ama yeni kartta gösterilmesini ayrıca belirtmiyor · **Karar (1 Ara 2026):** yeni müşteri kartında da eylem satırı |
 | 5 | "İlk ziyareti bugün 12:00" → "İlk ziyareti Bugün 12:00" (cümle ortasında büyük harf) | hata | Web'de aynı hata `inlineDayLabel` ile düzeltildi (dilim-05 "Bu PR'da düzeltilenler") |
-| 6 | Alt satır "Saç kesimi · sizinle" → "Saç kesimi · Can" | belirsiz | Tasarım, personel oturumdaki kullanıcıysa "sizinle" yazıyor; uygulamada bu kural yok |
+| 6 | Alt satır "Saç kesimi · sizinle" → "Saç kesimi · Can" | **karar: tasarıma dön** | Tasarım, personel oturumdaki kullanıcıysa "sizinle" yazıyor; uygulamada bu kural yok · **Karar (1 Ara 2026):** oturumdaki personelin randevusunda "sizinle" |
 | 7 | Yıldız ikonu tasarımda tonlu kare kutuda → uygulamada çıplak ikon | hata (küçük) | Belgelenmemiş |
 
 ### Bildirimler

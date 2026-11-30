@@ -7,7 +7,7 @@ Kaynak: `design/ekranlar/salon-paneli/<ad>.png` ↔ `web/salon-panel/e2e-results
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | G1 | Üst barda ⌘K genel arama kutusu → yok | bilinçli | T-57 (2) "üst bardaki genel arama ayrı iş"; dilim-02/03/04 karşılaştırma kayıtları |
-| G2 | Kenar menüde şube seçici ("Kadıköy") → yok | belirsiz | `ui-web/panel/Sidebar.tsx` seçiciyi yalnız `branches.length > 1` iken çizer; e2e oturumu tek şubeli. Tek şubede gizlemek hiçbir belgede yazılı değil (T-37 (3) yalnız `select` diyor) |
+| G2 | Kenar menüde şube seçici ("Kadıköy") → yok | **karar: tasarıma dön** | `ui-web/panel/Sidebar.tsx` seçiciyi yalnız `branches.length > 1` iken çizer; e2e oturumu tek şubeli. Tek şubede gizlemek hiçbir belgede yazılı değil (T-37 (3) yalnız `select` diyor) · **Karar (1 Ara 2026):** tek şubede de şube adı kenar menüde görünür (seçilemez etiket) |
 | G3 | Menü sayaç rozetleri (Bekleme listesi 4, Değerlendirmeler 2) → yok | bilinçli | T-98 (2), T-99 (1) |
 | G4 | Kenar menü kullanıcı satırı → profil menüsü düğmesi (chevrons-up-down) | bilinçli | T-129 |
 | G5 | OMVILA logosu: tasarımda ~28 px işaret + 15 px aralıklı yazı → uygulamada 24 px yükseklikte tek görsel; yazı belirgin biçimde küçük | hata | `Sidebar.module.css` `.brand img { height: var(--bosluk-6) }`; tasarım sistemi `.ov-logo-word` 15 px. Kayıt ekranındaki logo da küçük |
@@ -34,7 +34,7 @@ Notlar (fark sayılmadı):
 | 3 | Havale satırlarına "Kopyala" butonları | bilinçli | T-125 (3) |
 | 4 | PERSONEL kartında "[PLAN SINIRI] dahil" alt satırı → yok | bilinçli | T-125 (2) |
 | 5 | Deneme şeridi ("Kart ekleyin ya da…") ve havale kutusu altı metni değişti | bilinçli | T-125 (4), T-06 |
-| 6 | Faturalar tablosuna "PDF" sütun başlığı eklendi | belirsiz | Küçük; "Eylem" başlığı deseniyle (T-98 (6)) uyumlu ama kayıt yok |
+| 6 | Faturalar tablosuna "PDF" sütun başlığı eklendi | **karar: tasarıma dön** | Küçük; "Eylem" başlığı deseniyle (T-98 (6)) uyumlu ama kayıt yok · **Karar (1 Ara 2026):** görünen başlık boş, yalnız ekran okuyucu metni |
 
 ### AyarlarBildirim
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -43,7 +43,7 @@ Notlar (fark sayılmadı):
 | 2 | Gönderen adı kartında "Adı değiştir" bağlantısı | bilinçli | T-70 (3) |
 | 3 | Alt uyarıda kampanya cümlesi yok; "200 kontörün altına" | bilinçli | T-70 (2) |
 | 4 | Şablon önizleme metinleri farklı (`{link}` → `{bağlantı}`, cümleler) | bilinçli | Şablonlar GET yanıtından çizilir (T-70 (2)) |
-| 5 | Bağlam "Kadıköy · işletme sahibi" → "Bildirimler ve SMS" | belirsiz | T-41 (4) yalnız Randevu kuralları için; diğer bölümlerde bölüm adı kullanılmış, kayıt yok |
+| 5 | Bağlam "Kadıköy · işletme sahibi" → "Bildirimler ve SMS" | **karar: tasarıma dön** | T-41 (4) yalnız Randevu kuralları için; diğer bölümlerde bölüm adı kullanılmış, kayıt yok · **Karar (1 Ara 2026):** bağlam satırı "Şube · rol" biçimi |
 | — | Üst bar "Kontör al" görünmüyor | — | Uygulamada var (subscription.manage); G6 |
 
 ### AyarlarIsletme
@@ -102,7 +102,7 @@ Yalnız genel fark: G7 (boş durum ölçüsü).
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Yanıtlanmış kart ("Yanıtınız · …" bloğu) varsayılan filtrede görünmüyor | bilinçli | T-99 (1); dilim-05 karşılaştırma |
-| 2 | Boş yanıt alanında "Yanıtla" pasif (tasarımda etkin birincil) | belirsiz | Küçük; boş gönderimi engelliyor, kayıt yok |
+| 2 | Boş yanıt alanında "Yanıtla" pasif (tasarımda etkin birincil) | **karar: uygulama kalır** | Küçük; boş gönderimi engelliyor, kayıt yok · **Karar (1 Ara 2026):** boş yanıtta "Yanıtla" pasif |
 
 ### DegerlendirmelerBos
 Yalnız genel fark: G7 (başlık küçük, ipucu kutularıyla arası daha açık).
@@ -127,7 +127,7 @@ Yalnız genel fark: G7 (başlık küçük, ipucu kutularıyla arası daha açık
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Araç çubuğunda "Kapıda sıra" geçişi | bilinçli | T-98 (1) |
-| 2 | "Bu hafta" yanında önceki/sonraki okları (hafta tasarımında yok) | belirsiz | Gün görünümü tasarımında oklar var; tutarlılık için eklenmiş olabilir, kayıt yok |
+| 2 | "Bu hafta" yanında önceki/sonraki okları (hafta tasarımında yok) | **karar: uygulama kalır** | Gün görünümü tasarımında oklar var; tutarlılık için eklenmiş olabilir, kayıt yok · **Karar (1 Ara 2026):** hafta okları kalır; tasarıma eklenir |
 
 ### Hizmetler
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -152,20 +152,20 @@ Yalnız genel fark: G7.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | İlk alan "Adınız soyadınız" eklendi | bilinçli | T-130; web/salon-panel/AGENTS.md "Kayıt formu" |
-| 2 | Sol paneldeki dekoratif şekillerin tonu farklı (mercan daha koyu, bej daha açık, nane yerine koyu petrol); logo küçük | belirsiz | Küçük görsel fark; token seçimi kayıtlı değil. Logo: G5 |
+| 2 | Sol paneldeki dekoratif şekillerin tonu farklı (mercan daha koyu, bej daha açık, nane yerine koyu petrol); logo küçük | **karar: tasarıma dön** | Küçük görsel fark; token seçimi kayıtlı değil. Logo: G5 · **Karar (1 Ara 2026):** kayıt ekranı dekor şekilleri tasarımdaki ton |
 
 ### Main (Takvim gün)
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Araç çubuğunda "Kapıda sıra" geçişi | bilinçli | T-98 (1) |
-| 2 | Bağlamda yıl yok ("Salı, 25 Kasım 2026" → "Çarşamba, 25 Kasım") | belirsiz | Küçük; diğer ekran tasarımlarında yıl yok |
-| 3 | "Bugün" bentosu "16 randevu · 6'sı tamamlandı" → "15 randevu · 4 tamamlandı" | belirsiz | Sayıya ek getirmeme yaklaşımı (T-70 (2)'deki gibi) olabilir; bu metin için kayıt yok |
+| 2 | Bağlamda yıl yok ("Salı, 25 Kasım 2026" → "Çarşamba, 25 Kasım") | **karar: tasarıma dön** | Küçük; diğer ekran tasarımlarında yıl yok · **Karar (1 Ara 2026):** takvim bağlamında yıl yazılır |
+| 3 | "Bugün" bentosu "16 randevu · 6'sı tamamlandı" → "15 randevu · 4 tamamlandı" | **karar: uygulama kalır** | Sayıya ek getirmeme yaklaşımı (T-70 (2)'deki gibi) olabilir; bu metin için kayıt yok · **Karar (1 Ara 2026):** "4 tamamlandı" kalır |
 
 ### MusteriBirlestir
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "Birleşecek kayıt" başlığında "Değiştir" (kayıt pencerede aranır) | bilinçli | T-99 (3); dilim-05 karşılaştırma |
-| 2 | Arkadaki müşteri kartı üst barında "SMS gönder" → "Paket sat" | belirsiz | MusteriKarti karşılaştırmasında ele alınmalı |
+| 2 | Arkadaki müşteri kartı üst barında "SMS gönder" → "Paket sat" | **karar: yeni çözüm** | MusteriKarti karşılaştırmasında ele alınmalı · **Karar (1 Ara 2026):** müşteri kartında "Paket sat" + "SMS gönder" ikisi; elle SMS ucu yok, önce sözleşme (ayrı iş) |
 
 ## Özet
 - Ekran: 25. Farksız: 2 (AyarlarKvkk, Kasa). Yalnız genel farkı olan: 4 (BeklemeListesiBos, DegerlendirmelerBos, KapidaSiraBos, KasaBos; G7).
