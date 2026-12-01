@@ -14,6 +14,7 @@ internal static class EmailTemplates
 {
     public const string SubscriptionPath = "ayarlar/abonelik";
     public const string SmsSettingsPath = "ayarlar/bildirimler";
+    public const string DataExportPath = "ayarlar/kvkk";
     private const string TeamNote = "OMVILA ekibinin notu";
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
 
@@ -138,6 +139,70 @@ internal static class EmailTemplates
 
         return builder.Button("Ayarları aç", new Uri(panel, SmsSettingsPath))
             .Build(to, title, approved ? NotificationEvents.OwnerSmsSenderApproved : NotificationEvents.OwnerSmsSenderRejected);
+    }
+
+    // Kural: brif C2 (salt okunur oldu; durum-makinesi.md § 8 PastDue → ReadOnly); tasarım EpostaC2SaltOkunur
+    public static EmailMessage ReadOnly(
+        string to, string brandName, LocalDate today, LocalDate cancelsOn, string transferCode, string? accountHolder, string? iban, int matchDays, Uri panel)
+    {
+        const string title = "Paneliniz salt okunur";
+        var daysLeft = Math.Max(0, Period.DaysBetween(today, cancelsOn));
+        var builder = new EmailBuilder(title, "Yeni randevu, online rezervasyon ve SMS durdu. Ödeme gelince hemen açılır.")
+            .Paragraph($"Merhaba, {brandName} için abonelik ödemesine tanınan süre doldu. Ödeme eşleştiği anda paneliniz yeniden açılır.")
+            .Summary(EmailTone.Uyari, "İptale kalan süre", $"{daysLeft} gün", $"Ödeme gelmezse abonelik {Day(cancelsOn)} tarihinde iptal edilir.")
+            .Row("Duranlar", "Yeni randevu, online rezervasyon, SMS gönderimi")
+            .Row("Sürenler", "Mevcut randevuları görme, verileriniz ve müşteri kartları");
+        if (accountHolder is not null && iban is not null)
+        {
+            builder.Row("Alıcı", accountHolder).Row("IBAN", iban);
+        }
+
+        return builder.Row("Açıklama kodu", transferCode)
+            .Note($"Açıklama koduna başka bir şey eklemeyin. Havale {matchDays} iş günü içinde eşleştirilir.")
+            .Button("Havale ile öde", new Uri(panel, SubscriptionPath))
+            .Build(to, title, NotificationEvents.OwnerSubscriptionReadOnly);
+    }
+
+    // Kural: brif C3 (salt okunurdan önceki son hatırlatma); tasarım EpostaC3SonGun
+    public static EmailMessage ReadOnlySoon(string to, string brandName, LocalDate today, LocalDate readOnlyOn, string transferCode, Uri panel)
+    {
+        var daysLeft = Math.Max(1, Period.DaysBetween(today, readOnlyOn));
+        var title = daysLeft == 1 ? "Paneliniz yarın salt okunur olacak" : $"Paneliniz {daysLeft} gün sonra salt okunur olacak";
+        return new EmailBuilder(title, $"Ödeme gelmezse {Day(readOnlyOn)} tarihinde yeni randevu, online rezervasyon ve SMS durur.")
+            .Paragraph($"Merhaba, {brandName} için abonelik ödemesi henüz eşleşmedi.")
+            .Summary(EmailTone.Uyari, "Salt okunur olacağı tarih", Day(readOnlyOn), "Yeni randevu, online rezervasyon ve SMS durur.")
+            .Row("Açıklama kodu", transferCode)
+            .Paragraph("Havaleyi bugün yaparsanız panel kesintisiz açık kalır. Alıcı ve IBAN bilgisi Abonelik sayfasında.")
+            .Button("Havale ile öde", new Uri(panel, SubscriptionPath))
+            .Build(to, title, NotificationEvents.OwnerSubscriptionReadOnlySoon);
+    }
+
+    // Kural: brif C4 (abonelik iptal; durum-makinesi.md § 8 ReadOnly → Cancelled, veri silinmez, arşiv CancelledArchiveDays sonra)
+    public static EmailMessage Cancelled(string to, string brandName, LocalDate archivesOn, Uri panel)
+    {
+        const string title = "OMVILA aboneliğiniz iptal edildi";
+        return new EmailBuilder(title, $"Hesabınız {Day(archivesOn)} tarihinde arşivlenecek. O güne kadar verilerinizi indirebilirsiniz.")
+            .Paragraph($"Merhaba, {brandName} aboneliği ödeme gelmediği için iptal edildi. Rezervasyon bağlantınız kapandı.")
+            .Summary(EmailTone.Uyari, "Hesabın arşivleneceği tarih", Day(archivesOn), "Bu tarihe kadar verilerinizi dışa aktarabilirsiniz.")
+            .Row("Verileri dışa aktarma", "Açık · CSV olarak")
+            .Row("Dosyalar", "Müşteriler, randevular, ödemeler")
+            .Button("Verileri dışa aktar", new Uri(panel, DataExportPath))
+            .Build(to, title, NotificationEvents.OwnerSubscriptionCancelled);
+    }
+
+    // Kural: brif C5 (arşivden önceki uyarı); tasarım EpostaC5Arsiv
+    public static EmailMessage ArchiveSoon(string to, string brandName, LocalDate today, LocalDate archivesOn, Uri panel)
+    {
+        var daysLeft = Math.Max(1, Period.DaysBetween(today, archivesOn));
+        var title = $"Hesabınız {daysLeft} gün sonra arşivlenecek";
+        return new EmailBuilder(title, $"Verilerinizi {Day(archivesOn)} tarihine kadar indirebilirsiniz.")
+            .Paragraph($"Merhaba, {brandName} hesabı {Day(archivesOn)} tarihinde arşivlenecek. Arşivlendikten sonra verilere panelden ulaşılamaz.")
+            .Summary(EmailTone.Uyari, "Kalan süre", $"{daysLeft} gün", $"Arşiv tarihi: {Day(archivesOn)}")
+            .Row("musteriler.csv", "Müşteri kartları")
+            .Row("randevular.csv", "Randevular")
+            .Row("odemeler.csv", "Tahsilatlar")
+            .Button("Verileri dışa aktar", new Uri(panel, DataExportPath))
+            .Build(to, title, NotificationEvents.OwnerSubscriptionArchiveSoon);
     }
 
     private static string Day(LocalDate date) => date.ToString("d MMMM", Turkish);

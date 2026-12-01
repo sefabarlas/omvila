@@ -136,7 +136,9 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `ReadOnlyToCancelledDays` | 30 | Salt okunurdan 30 gün sonra iptal (durum-makinesi.md § 8 "ReadOnly → Cancelled: 30 gün"; `CancelledArchiveDays`'ten ayrı anahtar, T-118) | |
 | `CancelledArchiveDays` | 30 | İptalden 30 gün sonra arşiv | |
 | `TrialEndingNoticeDays` | 3 | owner.trial_ending e-postası deneme bitmeden 3 gün önce (bildirimler.md § E-posta) | |
-| `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142). Kod bu e-postalarla birlikte okur | ✔ |
+| `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142; `Platform:PaymentNoticeMatchBusinessDays`) | ✔ |
+| `ReadOnlyNoticeDays` | 1 | owner.subscription_read_only_soon e-postası salt okunura geçmeden bu kadar gün önce, gecikme dönemi başına bir kez (T-143) | |
+| `ArchiveNoticeDays` | 7 | owner.subscription_archive_soon e-postası iptal edilen hesabın arşivinden bu kadar gün önce, bir kez (T-143) | |
 | `VatRate` | `[KDV ORANI]` | Fatura KDV oranı (`Platform:VatRatePercent`); tanımlı değilse fatura vergisi 0 yazılır (T-118) | ✔ |
 | `TrialCredits` | `[DENEME KONTÖRÜ]` | Deneme hediyesi SMS | ✔ |
 | `Plan.*Price*`, `CreditPackage.PriceMinor` | `[AYLIK FİYAT]`, `[FİYAT]` | Veride; kodda yok | ✔ |

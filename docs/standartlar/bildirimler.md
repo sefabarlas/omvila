@@ -86,6 +86,10 @@ Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-post
 | `owner.trial_ending` | Deneme bitmeden 3 gün önce |
 | `owner.credits_low` | Kontör eşiğin altına inince (push ile birlikte) |
 | `owner.subscription_payment_failed` | Çekim başarısız / havale gelmedi |
+| `owner.subscription_read_only_soon` | Salt okunura `ReadOnlyNoticeDays` (1) kala, gecikme dönemi başına bir kez. Konu `Paneliniz yarın salt okunur olacak`; tarih ve açıklama kodu; buton `Havale ile öde` (T-143) |
+| `owner.subscription_read_only` | Gecikme süresi doldu, panel salt okunur. Konu `Paneliniz salt okunur`; iptale kalan gün, duranlar/sürenler, OMVILA hesabı (yapılandırıldıysa) ve açıklama kodu, `PaymentNoticeMatchBusinessDays` sözü; buton `Havale ile öde` (T-143) |
+| `owner.subscription_cancelled` | Salt okunurdan sonra abonelik iptal edildi. Konu `OMVILA aboneliğiniz iptal edildi`; arşiv günü; buton `Verileri dışa aktar` (T-143) |
+| `owner.subscription_archive_soon` | İptal edilen hesabın arşivine `ArchiveNoticeDays` (7) kala, bir kez. Konu `Hesabınız 7 gün sonra arşivlenecek`; buton `Verileri dışa aktar` (T-143) |
 | `owner.payment_notice_matched` | Havale bildirimi eşleşti (push ile birlikte). Konu `Havaleniz eşleşti`; abonelikte "Aboneliğiniz aktif", kontörde eklenen SMS sayısı; buton `Aboneliği aç` (T-124) |
 | `owner.data_export_ready` | "Tüm verileri dışa aktar" arşivi hazır: indirme bağlantısı (`DataExportLinkValidityDays` geçerli; alıcı isteği yapanın verdiği adres; metin taslak, T-121) |
 | `owner.payment_notice_not_found` / `owner.payment_notice_rejected` | Havale bulunamadı / bildirim reddedildi (push ile birlikte). Konu `Havaleniz bulunamadı` / `Havale bildiriminiz reddedildi`; "OMVILA ekibinin notu: {not}"; buton `Yeniden bildir` / `Aboneliği aç` (T-124) |

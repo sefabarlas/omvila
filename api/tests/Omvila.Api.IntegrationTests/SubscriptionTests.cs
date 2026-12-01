@@ -116,15 +116,40 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
     {
         await AdvanceToAsync(Instant.FromUtc(2026, 12, 9, 9, 0));
         await _api.RunJobAsync(AdvanceJob);
+
+        // Kural: brif C3–C5 (T-143): salt okunurdan bir gün önce, salt okunur olunca, iptalde ve arşivden 7 gün önce birer e-posta.
+        await AdvanceToAsync(Instant.FromUtc(2026, 12, 15, 9, 0));
+        await RunAdvanceAndDispatchAsync();
+        await RunAdvanceAndDispatchAsync();
+        var soon = SingleEmail("owner.subscription_read_only_soon");
+        soon.Subject.ShouldBe("Paneliniz yarın salt okunur olacak");
+        soon.TextBody.ShouldContain("Salt okunur olacağı tarih: 16 Aralık");
+        soon.TextBody.ShouldContain("Açıklama kodu: ABN-");
+
         await AdvanceToAsync(Instant.FromUtc(2026, 12, 16, 9, 0));
-        await _api.RunJobAsync(AdvanceJob);
+        await RunAdvanceAndDispatchAsync();
+        var readOnly = SingleEmail("owner.subscription_read_only");
+        readOnly.Subject.ShouldBe("Paneliniz salt okunur");
+        readOnly.TextBody.ShouldContain("İptale kalan süre: 30 gün");
+        readOnly.TextBody.ShouldContain("Ödeme gelmezse abonelik 15 Ocak tarihinde iptal edilir.");
+        readOnly.TextBody.ShouldContain($"IBAN: {OmvilaIban}");
+        readOnly.TextBody.ShouldContain("Havale 1 iş günü içinde eşleştirilir.");
 
         await AdvanceToAsync(Instant.FromUtc(2027, 1, 15, 9, 0));
-        await _api.RunJobAsync(AdvanceJob);
+        await RunAdvanceAndDispatchAsync();
         (await _api.ScalarAsync<string>("SELECT status FROM platform.subscriptions")).ShouldBe("Cancelled");
         (await _api.ScalarAsync<string>("SELECT status FROM tenancy.brands")).ShouldNotBe("Archived", StringComparer.Ordinal);
+        var cancelled = SingleEmail("owner.subscription_cancelled");
+        cancelled.Subject.ShouldBe("OMVILA aboneliğiniz iptal edildi");
+        cancelled.TextBody.ShouldContain("Hesabın arşivleneceği tarih: 14 Şubat");
+        cancelled.TextBody.ShouldContain("Verileri dışa aktar: https://salon.omvila.com/ayarlar/kvkk");
 
-        _factory.Clock.Advance(Duration.FromDays(30));
+        _factory.Clock.Advance(Duration.FromDays(23));
+        await RunAdvanceAndDispatchAsync();
+        await RunAdvanceAndDispatchAsync();
+        SingleEmail("owner.subscription_archive_soon").Subject.ShouldBe("Hesabınız 7 gün sonra arşivlenecek");
+
+        _factory.Clock.Advance(Duration.FromDays(7));
         await _api.RunJobAsync(AdvanceJob);
         (await _api.ScalarAsync<string>("SELECT status FROM tenancy.brands")).ShouldBe("Archived");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM platform.subscriptions WHERE brand_archived_utc IS NOT NULL")).ShouldBe(1);
@@ -313,6 +338,14 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         failed.Subject.ShouldBe("Abonelik ödemeniz alınamadı");
         failed.TextBody.ShouldContain("16 Aralık: Panel salt okunur olur");
         failed.HtmlBody.ShouldContain("Havale ile öde");
+    }
+
+    private EmailMessage SingleEmail(string eventCode) => Emails().Where(e => string.Equals(e.EventCode, eventCode, StringComparison.Ordinal)).ShouldHaveSingleItem();
+
+    private async Task RunAdvanceAndDispatchAsync()
+    {
+        await _api.RunJobAsync(AdvanceJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
     }
 
     private IReadOnlyCollection<EmailMessage> Emails() => _factory.Services.GetRequiredService<FakeEmailSender>().Sent;

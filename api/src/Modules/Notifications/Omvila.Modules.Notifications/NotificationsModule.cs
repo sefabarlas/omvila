@@ -88,6 +88,10 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<SmsCreditsLow, EmailCreditsLow>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionPastDue, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnly, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnlySoon, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionCancelled, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionArchiveSoon, EmailOwnerAboutSubscription>();
         // Havale bildirimi sonuçları ve gönderen adı kararı markaya; platform paneli gönderen adı kararı (K4, T-124).
         services.AddScoped<IPlatformSmsSenders, Infrastructure.PlatformSmsSenders>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeMatched, NotifyOwnerAboutPaymentNotice>();

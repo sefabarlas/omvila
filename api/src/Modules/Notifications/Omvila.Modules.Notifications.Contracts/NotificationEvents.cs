@@ -108,6 +108,18 @@ public static class NotificationEvents
     /// <summary>İşletme e-postası (Owner): "Abonelik ödemeniz alınamadı" (PastDue'ya geçiş; kart yok, havale bekleniyor).</summary>
     public const string OwnerSubscriptionPaymentFailed = "owner.subscription_payment_failed";
 
+    /// <summary>İşletme e-postası (Owner): "Paneliniz salt okunur" (PastDue → ReadOnly; brif C2, T-143).</summary>
+    public const string OwnerSubscriptionReadOnly = "owner.subscription_read_only";
+
+    /// <summary>İşletme e-postası (Owner): "Paneliniz yarın salt okunur olacak" (ReadOnlyNoticeDays kala; brif C3, T-143).</summary>
+    public const string OwnerSubscriptionReadOnlySoon = "owner.subscription_read_only_soon";
+
+    /// <summary>İşletme e-postası (Owner): "OMVILA aboneliğiniz iptal edildi" (ReadOnly → Cancelled; brif C4, T-143).</summary>
+    public const string OwnerSubscriptionCancelled = "owner.subscription_cancelled";
+
+    /// <summary>İşletme e-postası (Owner): "Hesabınız N gün sonra arşivlenecek" (ArchiveNoticeDays kala; brif C5, T-143).</summary>
+    public const string OwnerSubscriptionArchiveSoon = "owner.subscription_archive_soon";
+
     /// <summary>İşletme push'u, bildirim paneli ve e-posta (Owner): "Havaleniz eşleşti" (abonelik dönemi ödendi veya kontör eklendi; T-124).</summary>
     public const string OwnerPaymentNoticeMatched = "owner.payment_notice_matched";
 
