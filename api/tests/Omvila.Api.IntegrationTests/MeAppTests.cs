@@ -255,6 +255,26 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/me/brands", nur)).Body.GetProperty("items").GetArrayLength().ShouldBe(0, "başka müşterinin salonları görünmez");
     }
 
+    // Kural: sözleşme MeBrand.lastStaffId (YRPersonel "son randevunuz onunla"; yalnız gelinen veya tamamlanan randevu, T-138)
+    [Fact]
+    public async Task ListBrands_LastStaffId_ComesFromTheLastVisitedAppointment()
+    {
+        await SetUpFonAsync();
+        var appointment = await BookByPanelAsync(MervePhone, "2026-11-25T09:30:00Z");
+        var merve = await SignInTokenAsync(MervePhone);
+
+        var before = (await _api.GetAsync("/api/v1/me/brands", merve)).Body.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
+        before.TryGetProperty("lastStaffId", out _).ShouldBeFalse("onaylı ama gelinmemiş randevu sayılmaz");
+
+        var current = await _api.GetAsync($"/api/v1/manage/appointments/{appointment}", _owner);
+        (await _api.WriteAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{appointment}/check-in", new { }, _owner, current.ETag)).Status.ShouldBe(200);
+
+        var after = (await _api.GetAsync("/api/v1/me/brands", merve)).Body.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
+        after.GetProperty("lastStaffId").GetString().ShouldBe(_defne);
+        var nur = await SignInTokenAsync(NurPhone);
+        (await _api.GetAsync("/api/v1/me/brands", nur)).Body.GetProperty("items").GetArrayLength().ShouldBe(0);
+    }
+
     // ───────── Cihaz ─────────
 
     [Fact]

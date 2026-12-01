@@ -30,13 +30,25 @@ describe('Google Takvim', () => {
     });
   });
 
-  it('bağlı: maskeli hesap, tek yönlü aktarım notu; "Bağlantıyı kes"', async () => {
+  it('bağlı: tam hesap adresi, tek yönlü aktarım notu; "Bağlantıyı kes"', async () => {
     renderApp('/personel', { withServices: true, access: { google: 'Active' } });
     expect((await screen.findByText('Google Takvim · bağlı')).textContent).toBeTruthy();
-    expect(screen.getByText(/^de\*\*\*@gmail\.com · randevular tek yönlü aktarılır/)).toBeTruthy();
+    expect(
+      screen.getByText(/^defne\.kaya@gmail\.com · randevular tek yönlü aktarılır/),
+    ).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Bağlantıyı kes' }));
     expect(await screen.findByText('Google Takvim bağlantısı kesildi')).toBeTruthy();
     expect(await screen.findByText('Google Takvim · bağlı değil')).toBeTruthy();
+  });
+
+  it('bağlı, tam adres yoksa maskeli hesap gösterilir', async () => {
+    renderApp('/personel', {
+      withServices: true,
+      access: { google: 'Active', googleMaskedOnly: true },
+    });
+    expect(
+      await screen.findByText(/^de\*\*\*@gmail\.com · randevular tek yönlü aktarılır/),
+    ).toBeTruthy();
   });
 
   it('bağlantı koptu: uyarı ve "Yeniden bağlan"', async () => {

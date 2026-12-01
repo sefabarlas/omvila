@@ -78,6 +78,7 @@ internal sealed class CalendarConnections(
             actor.UserId,
             state.Nonce,
             authorization.CalendarId,
+            authorization.AccountEmail,
             authorization.AccountEmail is { } email ? MaskEmail(email) : null,
             protector.Protect(link.Id, authorization.AccessToken),
             protector.Protect(link.Id, authorization.RefreshToken),

@@ -11,6 +11,8 @@ abstract class _$GoogleCalendarConnectionCWProxy {
 
   GoogleCalendarConnection accountEmailMasked(String? accountEmailMasked);
 
+  GoogleCalendarConnection accountEmail(String? accountEmail);
+
   GoogleCalendarConnection connectedUtc(DateTime? connectedUtc);
 
   GoogleCalendarConnection lastSyncedUtc(DateTime? lastSyncedUtc);
@@ -24,6 +26,7 @@ abstract class _$GoogleCalendarConnectionCWProxy {
   GoogleCalendarConnection call({
     GoogleCalendarConnectionStatusEnum status,
     String? accountEmailMasked,
+    String? accountEmail,
     DateTime? connectedUtc,
     DateTime? lastSyncedUtc,
   });
@@ -45,6 +48,10 @@ class _$GoogleCalendarConnectionCWProxyImpl
       this(accountEmailMasked: accountEmailMasked);
 
   @override
+  GoogleCalendarConnection accountEmail(String? accountEmail) =>
+      this(accountEmail: accountEmail);
+
+  @override
   GoogleCalendarConnection connectedUtc(DateTime? connectedUtc) =>
       this(connectedUtc: connectedUtc);
 
@@ -62,6 +69,7 @@ class _$GoogleCalendarConnectionCWProxyImpl
   GoogleCalendarConnection call({
     Object? status = const $CopyWithPlaceholder(),
     Object? accountEmailMasked = const $CopyWithPlaceholder(),
+    Object? accountEmail = const $CopyWithPlaceholder(),
     Object? connectedUtc = const $CopyWithPlaceholder(),
     Object? lastSyncedUtc = const $CopyWithPlaceholder(),
   }) {
@@ -74,6 +82,10 @@ class _$GoogleCalendarConnectionCWProxyImpl
           ? _value.accountEmailMasked
           // ignore: cast_nullable_to_non_nullable
           : accountEmailMasked as String?,
+      accountEmail: accountEmail == const $CopyWithPlaceholder()
+          ? _value.accountEmail
+          // ignore: cast_nullable_to_non_nullable
+          : accountEmail as String?,
       connectedUtc: connectedUtc == const $CopyWithPlaceholder()
           ? _value.connectedUtc
           // ignore: cast_nullable_to_non_nullable
@@ -114,6 +126,7 @@ GoogleCalendarConnection _$GoogleCalendarConnectionFromJson(
       'accountEmailMasked',
       (v) => v as String?,
     ),
+    accountEmail: $checkedConvert('accountEmail', (v) => v as String?),
     connectedUtc: $checkedConvert(
       'connectedUtc',
       (v) => v == null ? null : DateTime.parse(v as String),
@@ -131,6 +144,7 @@ Map<String, dynamic> _$GoogleCalendarConnectionToJson(
 ) => <String, dynamic>{
   'status': _$GoogleCalendarConnectionStatusEnumEnumMap[instance.status]!,
   'accountEmailMasked': ?instance.accountEmailMasked,
+  'accountEmail': ?instance.accountEmail,
   'connectedUtc': ?instance.connectedUtc?.toIso8601String(),
   'lastSyncedUtc': ?instance.lastSyncedUtc?.toIso8601String(),
 };

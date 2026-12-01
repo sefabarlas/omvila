@@ -118,6 +118,7 @@ MeBrand brand(
   String name, {
   String slug = 'kuafor-defne',
   String? lastVisit = '2026-11-12',
+  String? lastStaffId,
   List<MeBrandPackageBadge> packages = const [],
 }) => MeBrand(
   id: 'brand-$slug',
@@ -129,6 +130,7 @@ MeBrand brand(
   hasBooked: lastVisit != null,
   savedUtc: null,
   lastVisitOn: lastVisit == null ? null : DateTime.parse(lastVisit),
+  lastStaffId: lastStaffId,
   branches: [
     MeBranchRef(id: 'br-$slug', name: 'Kadıköy', district: 'Kadıköy'),
   ],

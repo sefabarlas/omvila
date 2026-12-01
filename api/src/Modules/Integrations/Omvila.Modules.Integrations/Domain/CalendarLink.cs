@@ -28,8 +28,14 @@ internal sealed class CalendarLink
 
     public string ExternalCalendarId { get; private set; } = string.Empty;
 
-    /// <summary>Bağlı hesabın maskeli e-postası (tam adres saklanmaz).</summary>
+    /// <summary>Bağlı hesabın maskeli e-postası (bağlantı kesilince de kalır).</summary>
     public string? AccountEmailMasked { get; private set; }
+
+    /// <summary>
+    /// Bağlı hesabın tam e-postası (Personel → Google Takvim kartı, yalnız personelin kendisine; T-138). Bağlantı kesilince silinir.
+    /// Günlüğe yazılmaz.
+    /// </summary>
+    public string? AccountEmail { get; private set; }
 
     public byte[]? AccessTokenEncrypted { get; private set; }
 
@@ -57,11 +63,12 @@ internal sealed class CalendarLink
     };
 
     /// <summary>Bağlantı kuruldu veya yenilendi (callback). Eski aktarımlar yeni takvime yeniden yazılır.</summary>
-    public void Connect(Guid userId, Guid nonce, string calendarId, string? accountEmailMasked, byte[] accessToken, byte[] refreshToken, Instant expiresUtc, Instant now)
+    public void Connect(Guid userId, Guid nonce, string calendarId, string? accountEmail, string? accountEmailMasked, byte[] accessToken, byte[] refreshToken, Instant expiresUtc, Instant now)
     {
         UserId = userId;
         ConnectNonce = nonce;
         ExternalCalendarId = calendarId;
+        AccountEmail = accountEmail;
         AccountEmailMasked = accountEmailMasked;
         AccessTokenEncrypted = accessToken;
         RefreshTokenEncrypted = refreshToken;
@@ -94,6 +101,7 @@ internal sealed class CalendarLink
     public void Revoke(Instant now)
     {
         Status = CalendarLinkStatus.Revoked;
+        AccountEmail = null;
         AccessTokenEncrypted = null;
         RefreshTokenEncrypted = null;
         TokenExpiresUtc = null;

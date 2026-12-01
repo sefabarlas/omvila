@@ -122,12 +122,14 @@ function OwnGoogleCalendar() {
   }
 
   const connection = query.data;
+  // Tam adres yalnız kendi bağlantısında gelir (T-138); eski bağlantıda yoksa maskeli.
+  const account = connection.accountEmail ?? connection.accountEmailMasked;
   switch (connection.status) {
     case 'Active':
       return (
         <Card
           title="Google Takvim · bağlı"
-          text={`${connection.accountEmailMasked ? `${connection.accountEmailMasked} · ` : ''}${oneWay}`}
+          text={`${account ? `${account} · ` : ''}${oneWay}`}
           action={
             <Button
               size="sm"

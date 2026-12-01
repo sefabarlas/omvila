@@ -222,7 +222,10 @@ internal static class DemoDataSet
     /// <summary>Bekleyen SMS gönderen adı başvurusu (Kuaför Defne; 3–11 büyük harf).</summary>
     public const string SmsSenderName = "KUAFORDEFNE";
 
-    /// <summary>Sahte Google Takvim bağlantısının maskeli hesabı (Defne Kaya; uydurma adres).</summary>
+    /// <summary>Sahte Google Takvim bağlantısının hesabı (Defne Kaya; uydurma adres).</summary>
+    public const string CalendarAccount = "defne.kaya@ornek.com";
+
+    /// <summary>Aynı hesabın maskeli hâli.</summary>
     public const string CalendarAccountMasked = "de***@ornek.com";
 
     /// <summary>

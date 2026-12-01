@@ -221,6 +221,35 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
         }
     }
 
+    // Kural: sözleşme MeBrand.lastStaffId (son gelinen veya tamamlanan randevu, başlangıca göre; ilk iptal edilmemiş kalem)
+    public async Task<IReadOnlyDictionary<Guid, Guid>> GetLastVisitStaffAsync(Guid customerId, CancellationToken ct)
+    {
+        var previous = session.Scope;
+        await session.SetTenantAsync(TenantScope.Platform, ct);
+        try
+        {
+            var visits = await db.Appointments.AsNoTracking()
+                .Where(a => a.CustomerId == customerId && (a.Status == AppointmentStatus.CheckedIn || a.Status == AppointmentStatus.Completed))
+                .Select(a => new
+                {
+                    a.BrandId,
+                    a.StartUtc,
+                    a.Id,
+                    StaffId = a.Items.Where(i => i.Status != AppointmentItemStatus.Cancelled).OrderBy(i => i.SeqNo).Select(i => i.StaffId).FirstOrDefault(),
+                })
+                .ToListAsync(ct);
+            return visits
+                .GroupBy(v => v.BrandId)
+                .Select(g => g.OrderByDescending(v => v.StartUtc).ThenByDescending(v => v.Id).First())
+                .Where(v => v.StaffId is not null)
+                .ToDictionary(v => v.BrandId, v => v.StaffId!.Value);
+        }
+        finally
+        {
+            await session.SetTenantAsync(previous, ct);
+        }
+    }
+
     public async Task<IReadOnlyDictionary<Guid, AppointmentItemContext>> GetItemContextsAsync(
         Guid brandId, IReadOnlyCollection<Guid> appointmentItemIds, CancellationToken ct)
     {

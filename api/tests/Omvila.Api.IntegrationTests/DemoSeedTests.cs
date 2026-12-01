@@ -343,7 +343,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await CountAsync($"SELECT count(*) FROM platform.audit_logs WHERE brand_id = {Nar} AND action = 'Match' AND actor_type = 'PlatformUser'")).ShouldBe(1);
         (await CountAsync("SELECT count(*) FROM platform.audit_logs WHERE action = 'View' AND entity_type = 'Brand' AND occurred_utc < '2026-11-25T09:00:00Z'")).ShouldBe(3);
         (await CountAsync(
-            $"SELECT count(*) FROM integrations.calendar_links l JOIN tenancy.staff s ON s.id = l.staff_id WHERE l.brand_id = {Brand} AND l.status = 'Active' AND s.full_name = 'Defne Kaya'"))
+            $"SELECT count(*) FROM integrations.calendar_links l JOIN tenancy.staff s ON s.id = l.staff_id WHERE l.brand_id = {Brand} AND l.status = 'Active' AND s.full_name = 'Defne Kaya' AND l.account_email = 'defne.kaya@ornek.com'"))
             .ShouldBe(1);
         (await CountAsync(
             "SELECT count(*) FROM identity.user_memberships m JOIN identity.users u ON u.id = m.user_id "
