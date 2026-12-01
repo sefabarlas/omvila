@@ -191,7 +191,7 @@ class _Govde extends ConsumerWidget {
                     OmvilaBoyut.kontrolSm,
                   ),
                   padding: const EdgeInsets.symmetric(
-                    horizontal: OmvilaBosluk.bosluk2,
+                    horizontal: OmvilaBosluk.bosluk1,
                   ),
                   textStyle: OmvilaYazi.etiketKucuk,
                 ),
@@ -209,7 +209,7 @@ class _Govde extends ConsumerWidget {
                   OmvilaBoyut.kontrolSm,
                 ),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: OmvilaBosluk.bosluk3,
+                  horizontal: OmvilaBosluk.bosluk2,
                 ),
                 textStyle: OmvilaYazi.etiketKucuk,
               ),

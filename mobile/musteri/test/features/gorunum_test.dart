@@ -225,7 +225,9 @@ void main() {
     expect(button.style?.backgroundColor?.resolve({}), acik.zeminIkincil);
   });
 
-  for (final scale in [1.0, 1.3]) {
+  // 1.05×: tek satırın payı var; yazı tipi ölçüsü işletim sistemine göre
+  // birkaç piksel değişse de (CI Linux) eylemler tutarın yanına sığar.
+  for (final scale in [1.0, 1.05, 1.3]) {
     testWidgets('YRBasari #2: tutar ve eylemler, $scale× yazı', (
       tester,
     ) async {
@@ -241,7 +243,7 @@ void main() {
       expect(tester.takeException(), isNull);
       final amount = tester.getRect(find.textContaining('salonda'));
       final action = tester.getRect(find.text('Takvime ekle'));
-      if (scale == 1) {
+      if (scale < 1.2) {
         expect((amount.center.dy - action.center.dy).abs(), lessThan(4));
       } else {
         expect(action.top, greaterThan(amount.bottom));
