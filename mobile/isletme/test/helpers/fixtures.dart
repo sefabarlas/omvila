@@ -166,6 +166,10 @@ Map<String, Object?> emptyTodayJson() => {
   'commission': null,
   'completedCount': 0,
   'totalCount': 0,
+  // "ÇALIŞMA 10–20" (İstanbul 10:00–20:00).
+  'workingHours': [
+    {'startUtc': '2026-11-25T07:00:00Z', 'endUtc': '2026-11-25T17:00:00Z'},
+  ],
 };
 
 /// Bugün modeli.

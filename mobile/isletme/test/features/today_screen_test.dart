@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
+import 'package:omvila_isletme/features/today/presentation/today_format.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/fake_api.dart';
@@ -211,6 +213,9 @@ void main() {
     await h.pumpApp(tester);
 
     expect(find.text('RANDEVU'), findsOneWidget);
+    expect(find.text('ÇALIŞMA'), findsOneWidget);
+    expect(find.text('10–20'), findsOneWidget);
+    expect(find.text('bugün açık'), findsOneWidget);
     expect(find.text('Bugün randevunuz yok'), findsOneWidget);
     expect(find.text('Rezervasyon bağlantısını paylaş'), findsOneWidget);
     expect(find.text('omvila.com/kuafor-defne'), findsOneWidget);
@@ -224,6 +229,53 @@ void main() {
     await tester.tap(find.byTooltip('Geri'));
     await tester.pumpAndSettle();
     expect(find.text('Bugün randevunuz yok'), findsOneWidget);
+  });
+
+  // Kural: sözleşme ManageToday.workingHours (boş dizi: bugün çalışma saati
+  // yok; alan yoksa blok çizilmez); MainBos.
+  testWidgets('boş: çalışma saati yoksa "Kapalı", alan yoksa blok yok', (
+    tester,
+  ) async {
+    final h = Harness()..signIn();
+    h.api.reply('GET', todayPath, {
+      ...emptyTodayJson(),
+      'workingHours': <Object?>[],
+    });
+    await h.pumpApp(tester);
+    expect(find.text('ÇALIŞMA'), findsOneWidget);
+    expect(find.text('Kapalı'), findsOneWidget);
+
+    final old = Harness()..signIn();
+    old.api.reply(
+      'GET',
+      todayPath,
+      {...emptyTodayJson()}..remove('workingHours'),
+    );
+    await old.pumpApp(tester);
+    expect(find.text('ÇALIŞMA'), findsNothing);
+  });
+
+  test('çalışma saati etiketi: tam saat, buçuk ve mola', () {
+    TodayWorkingInterval at(String start, String end) => TodayWorkingInterval(
+      startUtc: DateTime.parse(start),
+      endUtc: DateTime.parse(end),
+    );
+    const tz = 'Europe/Istanbul';
+    expect(workingHoursLabel([], tz), isNull);
+    expect(
+      workingHoursLabel([
+        at('2026-11-25T07:00:00Z', '2026-11-25T17:00:00Z'),
+      ], tz),
+      '10–20',
+    );
+    expect(
+      workingHoursLabel([
+        at('2026-11-25T06:30:00Z', '2026-11-25T10:00:00Z'),
+        at('2026-11-25T11:00:00Z', '2026-11-25T16:00:00Z'),
+      ], tz),
+      '09:30–19:00',
+      reason: 'ilk başlangıç – son bitiş; buçukta dakikalı',
+    );
   });
 
   testWidgets('bildirim kapalı şeridi: aç ve kapat', (tester) async {

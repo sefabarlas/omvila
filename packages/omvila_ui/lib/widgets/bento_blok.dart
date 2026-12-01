@@ -13,6 +13,9 @@ enum BentoTonu {
 
   /// Sakin bilgi (sıra, paket).
   kum,
+
+  /// Yükseltilmiş yüzey, gölgeli beyaz kart (MainBos "ÇALIŞMA 10–20").
+  yuzey,
 }
 
 /// Ana ekran özet bloğu: üst etiket, büyük değer ([OmvilaYazi.metrik]),
@@ -59,12 +62,13 @@ class BentoBlok extends StatelessWidget {
       BentoTonu.marka => (r.blokMarka, r.metinTers),
       BentoTonu.vurgu => (r.blokVurgu, r.blokVurguMetin),
       BentoTonu.kum => (r.blokKum, r.blokKumMetin),
+      BentoTonu.yuzey => (r.zeminYukseltilmis, r.metin),
     };
     final radius = BorderRadius.circular(OmvilaKose.koseXl);
     final title = baslik;
     final description = aciklama;
     final bottom = alt;
-    return Material(
+    final block = Material(
       color: zemin,
       borderRadius: radius,
       child: InkWell(
@@ -115,6 +119,17 @@ class BentoBlok extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (ton != BentoTonu.yuzey) {
+      return block;
+    }
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: context.omvilaGolgeler.golgeSm,
+      ),
+      child: block,
     );
   }
 }

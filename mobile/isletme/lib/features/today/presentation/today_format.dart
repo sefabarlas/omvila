@@ -6,6 +6,27 @@ String todayHeader(ManageToday today) =>
     '${formatDate(localDateOf(today.date), DateStyle.weekdayDayMonth)} · '
     '${today.branchName}';
 
+/// "ÇALIŞMA 10–20" (MainBos): ilk başlangıç – son bitiş, şubenin saat
+/// diliminde. Tam saatlerde dakika yazılmaz; biri buçuklu ise ikisi de
+/// "10:30–19:00". Bugün çalışma saati yoksa null.
+String? workingHoursLabel(
+  List<TodayWorkingInterval> intervals,
+  String timeZone,
+) {
+  if (intervals.isEmpty) {
+    return null;
+  }
+
+  final start = toBranchTime(intervals.first.startUtc, timeZone);
+  final end = toBranchTime(intervals.last.endUtc, timeZone);
+  if (start.minute == 0 && end.minute == 0) {
+    return '${start.hour}–${end.hour}';
+  }
+
+  return '${formatTime(intervals.first.startUtc, timeZone)}–'
+      '${formatTime(intervals.last.endUtc, timeZone)}';
+}
+
 /// "50 dk sonra", "1 sa 20 dk sonra"; başlamışsa "Şimdi".
 String startsIn(DateTime startUtc, DateTime nowUtc) {
   final minutes = (startUtc.difference(nowUtc).inSeconds / 60).ceil();
