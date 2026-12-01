@@ -92,7 +92,7 @@ class OmvilaBosDurum extends StatelessWidget {
             child: Text(
               baslik,
               textAlign: TextAlign.center,
-              style: OmvilaYazi.baslik2.copyWith(color: r.metin),
+              style: OmvilaYazi.bosDurumBasligi.copyWith(color: r.metin),
             ),
           ),
           const SizedBox(height: OmvilaBosluk.bosluk2),

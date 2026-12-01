@@ -57,8 +57,20 @@ class OmvilaAvatar extends StatelessWidget {
   /// Baş harf yerine ikon (ör. "Fark etmez").
   final IconData? ikon;
 
-  /// Baş harf yazı stili; verilmezse `etiket`.
+  /// Baş harf yazı stili; verilmezse çapa göre [varsayilanYazi].
   final TextStyle? yazi;
+
+  /// Tasarımda baş harfler küçük ve kalın (isletme-uygulamasi Musteriler,
+  /// MusteriKarti, Profil): 32–36'lık avatarda 12, 40–44'lükte 14,
+  /// 56'lıkta 17 pt; hepsi 700.
+  static TextStyle varsayilanYazi(double boyut) {
+    final base = boyut < 40
+        ? OmvilaYazi.aciklama
+        : boyut < 56
+        ? OmvilaYazi.etiketKucuk
+        : OmvilaYazi.baslik3;
+    return base.copyWith(fontWeight: FontWeight.w700);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +89,9 @@ class OmvilaAvatar extends StatelessWidget {
             : Text(
                 initials(ad),
                 maxLines: 1,
-                style: (yazi ?? OmvilaYazi.etiket).copyWith(color: metin),
+                style: (yazi ?? varsayilanYazi(boyut)).copyWith(
+                  color: metin,
+                ),
               ),
       ),
     );
