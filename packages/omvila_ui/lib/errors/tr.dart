@@ -63,7 +63,9 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.planLimitExceeded:
       'Markanın personel veya şube sayısı bu planın sınırını aşıyor.',
   ErrorCode.noEligibleAppointment: 'Bu SMS için uygun randevu yok.',
-  ErrorCode.customerSmsUnavailable: 'Bu müşteriye SMS gönderilemiyor. Numarayı ve SMS tercihini kontrol edin.',
+  ErrorCode.customerSmsUnavailable:
+      'Bu müşteriye SMS gönderilemiyor. '
+      'Numarayı ve SMS tercihini kontrol edin.',
 };
 
 /// Bilinmeyen kod (yeni sunucu, eski istemci) için genel mesaj.
