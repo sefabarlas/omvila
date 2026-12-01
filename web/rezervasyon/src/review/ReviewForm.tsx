@@ -3,10 +3,10 @@
 import { BookingAvatar, BookingButton } from '@omvila/ui-web/booking';
 import { formatDate } from '@omvila/ui-web/format';
 import { toBranchDate } from '@omvila/ui-web/time';
-import { Check, Star, WifiOff } from 'lucide-react';
+import { Check, Star } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { LinkMissing } from '@/components/LinkMissing';
-import { StateBanner } from '@/components/StateBanner';
+import { LoadError } from '@/components/LoadError';
 import { messageFor, problemCode } from '@/booking/problem';
 import { withLocative } from '@/lib/suffix';
 import { createReview, fetchReviewInvite } from './review-api';
@@ -96,23 +96,13 @@ export function ReviewForm({ code }: { code: string }) {
     return (
       <main className={styles.page}>
         <h1 className={styles.srOnly}>Değerlendirme</h1>
-        <StateBanner
-          tone="hata"
-          icon={<WifiOff size={20} />}
+        <LoadError
           title="Bilgiler yüklenemedi."
-          description="Bağlantınızı kontrol edip tekrar deneyin."
-        >
-          <BookingButton
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              setState({ kind: 'loading' });
-              setAttempt((value) => value + 1);
-            }}
-          >
-            Tekrar dene
-          </BookingButton>
-        </StateBanner>
+          onRetry={() => {
+            setState({ kind: 'loading' });
+            setAttempt((value) => value + 1);
+          }}
+        />
       </main>
     );
   }

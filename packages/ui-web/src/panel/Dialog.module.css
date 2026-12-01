@@ -11,6 +11,12 @@
   animation: fade 0.12s ease-out;
 }
 
+/* Pencere üstten 72 px açılır (salon-paneli/HizmetEkle, IzinEkle, TekrarIptal); uzun pencerede gövde kayar. */
+.modalOverlay {
+  align-items: start;
+  padding-top: calc(var(--bosluk-12) + var(--bosluk-6));
+}
+
 .drawerOverlay {
   grid-template-rows: minmax(0, 1fr);
   place-items: stretch end;
@@ -32,9 +38,14 @@
   max-width: 480px;
 
   /* Mobil Safari'de 100vh araç çubuklarını da sayar; dvh görünür alanı verir, alt bar kesilmez. */
-  max-height: calc(100vh - var(--bosluk-12));
-  max-height: calc(100dvh - var(--bosluk-12));
+  max-height: calc(100vh - var(--bosluk-12) - var(--bosluk-6) - var(--bosluk-6));
+  max-height: calc(100dvh - var(--bosluk-12) - var(--bosluk-6) - var(--bosluk-6));
   border-radius: var(--kose-xl);
+}
+
+/* Orta-geniş pencere (salon-paneli/TekrarIptal: 560 px). */
+.ml {
+  max-width: 560px;
 }
 
 .lg {
@@ -51,6 +62,11 @@
   height: 100%;
   min-height: 0;
   animation: slide 0.18s ease-out;
+}
+
+/* Geniş yan panel (salon-paneli/PersonelEkle: 600 px). */
+.drawerLg {
+  max-width: 600px;
 }
 
 .modal:focus,
@@ -109,7 +125,7 @@
 
 /* Dar ve kısa ekranda kenar boşluğu küçülür; gövde kayar, başlık ve alt bar görünür kalır. */
 @media (width <= 640px), (height <= 640px) {
-  .overlay:not(.drawerOverlay) {
+  .modalOverlay {
     padding: var(--bosluk-3);
   }
 

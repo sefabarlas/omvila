@@ -534,9 +534,13 @@ class _KaporaKutusu extends StatelessWidget {
                     style: OmvilaYazi.baslik3.copyWith(color: r.metin),
                   ),
                 ),
+                // Tasarım YROnay: tutar büyük ve ExtraBold.
                 Text(
                   amount,
-                  style: OmvilaYazi.baslik2.copyWith(color: r.metin),
+                  style: OmvilaYazi.baslik1.copyWith(
+                    color: r.metin,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ],
             ),

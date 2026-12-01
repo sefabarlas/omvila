@@ -10,7 +10,7 @@ Fark sayılmayanlar: durum çubuğu ve cihaz çerçevesinin olmaması; demo veri
 |---|---|---|---|
 | O1 | Detay ve akış ekranlarının başlıkları tasarımda ExtraBold (800), sıkı harf aralıklı ve kimi ekranda yaklaşık 28 px. Uygulamada `baslik1` 24 px/700. Fark belirgin olanlar: BeklemeDoldu, BeklemeTeklif, BeklemeKatil, Degerlendir, HesapSil, HesapSilindi, Iptal, ErteleKapali, YRHavale. `buyukBaslik` kullanan ekranlar (Bildirimler, Geçmiş, Ne zaman?, Kimden olsun?, Hangi salon?) tasarımla aynı. | **karar: tasarıma dön** | Tasarım sistemi (`design/tasarim-sistemleri/mobil/tokens.json`: baslik-1 24/700, baslik-2 20/600; README §47) uygulamayla aynı. Ekran PNG'leri ise daha kalın ve büyük çiziyor. Tasarım içi çelişki olduğu için ürün sahibine sorulmalı. T-115 (10) YRHavale'yi `baslik-1`'e getirmişti. · **Karar (1 Ara 2026):** ekran tasarımı esas: başlık tokenları ekranlara göre büyür (tasarım sistemi değişir; ayrı PR, ürün sahibi onayıyla) |
 | O2 | Boş durum ve kart başlıkları ("Bildiriminiz yok", "Henüz geçmiş randevunuz yok", "Ödeme kaydı yok", "Henüz paketiniz yok", "Yaklaşan randevunuz yok", MainBos "İlk randevunuzu alın", YRSalonBos "Henüz bir salonunuz yok") tasarımda ExtraBold. Uygulamada 600–700. | **karar: tasarıma dön** | O1 ile aynı token/ekran çelişkisi (README §50: bölüm başlıkları 18px ExtraBold). · **Karar (1 Ara 2026):** ekran tasarımı esas: boş durum ve kart başlıkları ExtraBold (web ve mobil boş durum başlıkları dahil) |
-| O3 | Kapat (X) düğmesi tasarımda köşeleri yuvarlatılmış kare ve `zemin-ikincil` zeminli. Uygulamada Bekleme ekranlarında yuvarlak, Değerlendir'de zeminsiz. | hata | dilim-05-tasarim-karsilastirma.md Değerlendir satırında "Kapat düğmesi zeminsiz" yazıyor ama buna dair bir karar yok. |
+| O3 | Kapat (X) düğmesi tasarımda köşeleri yuvarlatılmış kare ve `zemin-ikincil` zeminli. Uygulamada Bekleme ekranlarında yuvarlak, Değerlendir'de zeminsiz. | hata | dilim-05-tasarim-karsilastirma.md Değerlendir satırında "Kapat düğmesi zeminsiz" yazıyor ama buna dair bir karar yok. · **Düzeltildi (1 Ara 2026):** Bekleme ekranlarında ve Değerlendir'de `KapatDugmesi` (44 px, `kose-md`, `zemin-ikincil`; `lib/shared/widgets/kapat_dugmesi.dart`). Başlıklı akış ekranlarındaki X tasarımdaki gibi zeminsiz kaldı |
 
 ### Acilis
 Fark yok.
@@ -34,7 +34,7 @@ Fark yok.
 |---|---|---|---|
 | 1 | Hizmet süresi "Masaj · 60 dk" → "Masaj · 1 sa" | **karar: uygulama kalır** | Ortak `formatDuration` biçimi. Tasarım başka yerlerde "1 sa 15 dk" yazıyor, buradaki "60 dk" tutarsız. Küçük. · **Karar (1 Ara 2026):** "1 sa" ortak biçim kalır; tasarım düzeltilir |
 | 2 | İlerleme çubuğu açılışta tam dolu | bilinçli | T-100 (4); dilim-05 karşılaştırma |
-| 3 | Özet tablosunda satır ayırıcıları tasarımda içten girintili, uygulamada kart kenarından kenarına | hata | Küçük görsel fark; belgede karar yok |
+| 3 | Özet tablosunda satır ayırıcıları tasarımda içten girintili, uygulamada kart kenarından kenarına | hata | Küçük görsel fark; belgede karar yok · **Düzeltildi (1 Ara 2026):** `GrupKarti(ayirici: GrupAyirici.icten)`: ayırıcılar iki yandan 16 px girintili |
 
 ### BildirimIzni
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -62,7 +62,7 @@ Ayrıca O1 (başlık) ve O3 (kapat düğmesi). Golden yalnız puansız durumu ç
 | 1 | "Saat az önce doldu" kutu deseni (saat çipleriyle) yok | bilinçli | T-115 (11): YROnay'da satır içi uyarı ve saat çipleri |
 | 2 | "Kapora gelmedi" kutu deseni yok | bilinçli | T-115 (11): randevunun İptal durumu olarak gösteriliyor |
 | 3 | Bağlantı geçersiz deseni: "Bu randevu bulunamadı / Bağlantının süresi dolmuş ya da randevu iptal edilmiş olabilir." → "Bu bağlantı geçersiz / Bağlantı yanlış yazılmış ya da salon bağlantısını değiştirmiş olabilir…" | **karar: yeni çözüm** | T-106 (6) ve T-108 (7): /r/ 404 için de "Bu bağlantı geçersiz" deniyor. Tasarımdaki randevuya özel metin hiç kullanılmıyor. · **Karar (1 Ara 2026):** salon bağlantısı için uygulamadaki metin, randevu bağlantısı için tasarımdaki metin; tasarıma salon varyantı eklenir |
-| 4 | Online randevu kapalı kutusundaki "Salonu ara" düğmesi tasarımda nötr dolgulu (ikincil), uygulamada beyaz yüzey zeminli | hata | T-115 (1): ikincil buton `zemin-ikincil` dolu |
+| 4 | Online randevu kapalı kutusundaki "Salonu ara" düğmesi tasarımda nötr dolgulu (ikincil), uygulamada beyaz yüzey zeminli | hata | T-115 (1): ikincil buton `zemin-ikincil` dolu · **Düzeltildi (1 Ara 2026):** "Salonu ara" `zemin-ikincil` dolgulu |
 
 ### ErteleKapali
 Fark yok.
@@ -79,7 +79,7 @@ Fark yok (yalnız O2).
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "aydınlatma metnini" altı çizili bağlantı değil, düz metin | bilinçli | T-106 (5): `PRIVACY_NOTICE_URL` tanımsızken düz metin |
-| 2 | Logodaki "OMVILA" yazısı tasarımda koyu petrol, uygulamada açık marka yeşili | hata | Küçük; yanlış semantik token gibi görünüyor |
+| 2 | Logodaki "OMVILA" yazısı tasarımda koyu petrol, uygulamada açık marka yeşili | hata | Küçük; yanlış semantik token gibi görünüyor · **Düzeltildi (1 Ara 2026):** kelime markası açık temada `blok-marka`, koyu temada `metin` (GirisKoyu.png) |
 
 ### GirisKod
 Fark yok.
@@ -94,7 +94,7 @@ Fark yok (yalnız O1).
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "Hastayım" → "Rahatsızlandım" | bilinçli | T-108 (4), T-101 (4) |
-| 2 | Kapora uyarısı tasarımda ikonsuz, uyarı renginde ve kalın yazılı. Uygulamada ⓘ ikonlu, normal ağırlıkta, gövde rengine yakın. | hata | Küçük görsel fark; belgede karar yok |
+| 2 | Kapora uyarısı tasarımda ikonsuz, uyarı renginde ve kalın yazılı. Uygulamada ⓘ ikonlu, normal ağırlıkta, gövde rengine yakın. | hata | Küçük görsel fark; belgede karar yok · **Düzeltildi (1 Ara 2026):** `BilgiKutusu` ikonsuz (`ikon: null`), `uyari` renginde, 600 ağırlık |
 
 ### Izinler
 Fark yok.
@@ -102,8 +102,8 @@ Fark yok.
 ### Main
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Zil düğmesinin zemini açık temada tasarımda `zemin-ikincil` (gri), uygulamada beyaz yüzey. MainBos, MainYaklasanYok, MainBildirimKapali ve main_yukleniyor'da da aynı. | hata | Küçük; koyu temada tasarımla aynı |
-| 2 | Açık temada "Yol tarifi" düğmesi tasarımda beyaz, uygulamada kum (krem) zeminli | **karar: tasarıma dön** | dilim-05 karşılaştırmada "≈" diye not edilmiş, karar yok · **Karar (1 Ara 2026):** "Yol tarifi" açık temada beyaz zemin |
+| 1 | Zil düğmesinin zemini açık temada tasarımda `zemin-ikincil` (gri), uygulamada beyaz yüzey. MainBos, MainYaklasanYok, MainBildirimKapali ve main_yukleniyor'da da aynı. | hata | Küçük; koyu temada tasarımla aynı · **Düzeltildi (1 Ara 2026):** zil açık temada `zemin-ikincil`, koyu temada `zemin-yukseltilmis` (bütün Main hâllerinde) |
+| 2 | Açık temada "Yol tarifi" düğmesi tasarımda beyaz, uygulamada kum (krem) zeminli | **karar: tasarıma dön** | dilim-05 karşılaştırmada "≈" diye not edilmiş, karar yok · **Karar (1 Ara 2026):** "Yol tarifi" açık temada beyaz zemin · **Düzeltildi (1 Ara 2026):** açık temada `zemin-yukseltilmis` (beyaz), koyu temada değişmedi |
 
 ### MainBildirimKapali
 Fark yok (yalnız Main #1).
@@ -136,7 +136,7 @@ Fark yok.
 |---|---|---|---|
 | 1 | Fazladan "Profil" büyük başlığı | bilinçli | T-112 (2) |
 | 2 | Menü alt metni "Ad, e-posta, dil" → "Ad ve e-posta" | bilinçli | T-112 (2), T-101 (2): dil seçimi yok |
-| 3 | Menü satırları arasında ayırıcı çizgiler var (tasarımda yok) | hata | Küçük görsel fark |
+| 3 | Menü satırları arasında ayırıcı çizgiler var (tasarımda yok) | hata | Küçük görsel fark · **Düzeltildi (1 Ara 2026):** `GrupKarti(ayirici: GrupAyirici.yok)` |
 
 ### ProfilDuzenle
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -146,20 +146,20 @@ Fark yok.
 ### RandevuDetay
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Koyu kart üstündeki "Onaylandı" tasarımda nane dolgulu, noktasız hap. Uygulamada beyaz zeminli, noktalı standart durum rozeti. | hata | dilim-05 bu ekranı ✓ saymış ama görsel fark var. T-115 (10)'daki `blok-marka-hap` tokenı bu iş için uygun. |
+| 1 | Koyu kart üstündeki "Onaylandı" tasarımda nane dolgulu, noktasız hap. Uygulamada beyaz zeminli, noktalı standart durum rozeti. | hata | dilim-05 bu ekranı ✓ saymış ama görsel fark var. T-115 (10)'daki `blok-marka-hap` tokenı bu iş için uygun. · **Düzeltildi (1 Ara 2026):** Onaylandı durumunda `blok-marka-hap` / `blok-marka-hap-metin` noktasız hap; diğer durumlar standart rozetle (rengi durumu anlatır) |
 | 2 | Salon avatarı kum → nane | bilinçli | T-115 (3) |
 
 ### RandevuErtele
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Saat ızgarasının üstünde tasarımda seçili günün adı ("Cuma 28 Kasım") var. Uygulamada dönem grupları ("Öğleden sonra", "Akşam") var. | **karar: uygulama kalır** | Ortak `SaatSecimi`; YRSaat tasarımı dönem gruplu. İki tasarım ekranı birbirini tutmuyor. · **Karar (1 Ara 2026):** dönem grupları kalır (randevu alma ile tutarlı) |
-| 2 | Bilgi kutusunda "**12 saat**" kalın değil | hata | Küçük |
+| 2 | Bilgi kutusunda "**12 saat**" kalın değil | hata | Küçük · **Düzeltildi (1 Ara 2026):** `BilgiKutusu.kalinParca`: süre (`rescheduleDeadlineUtc`'den) kalın |
 
 ### YRBasari
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "Bir gün ve iki saat önce hatırlatacağız." → "Randevudan önce size hatırlatma göndereceğiz." | bilinçli | T-108 (1): süreler katalogda yok |
-| 2 | Kartta tutar ("500 ₺ salonda") ile "İptal et" / "Takvime ekle" tasarımda tek satırda. Uygulamada eylemler 1×'te de alt satırda. | hata | `packages/omvila_ui` `RandevuKarti` eylemleri her zaman ayrı `Wrap` satırına koyuyor. T-115 yalnız ≥ 1.2× yazıda alta almayı kararlaştırmış. |
+| 2 | Kartta tutar ("500 ₺ salonda") ile "İptal et" / "Takvime ekle" tasarımda tek satırda. Uygulamada eylemler 1×'te de alt satırda. | hata | `packages/omvila_ui` `RandevuKarti` eylemleri her zaman ayrı `Wrap` satırına koyuyor. T-115 yalnız ≥ 1.2× yazıda alta almayı kararlaştırmış. · **Düzeltildi (1 Ara 2026):** `RandevuKarti` (omvila_ui) tutar ve eylemleri 1×'te tek satıra koyar, ≥ 1.2× yazıda eylemler alta iner; YRBasari'da eylemler sıkı (14 px), kart kenar boşluğu 16 px (tasarımdaki gibi) |
 
 ### YRHavale
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -174,8 +174,8 @@ Fark yok ("Bakım" çipinin olmaması test verisinden).
 |---|---|---|---|
 | 1 | Kapora metni: "havaleyi **2 saat** içinde" → "belirtilen süre içinde", ayrıca "Kesin tutar randevu oluşunca gösterilir." eklendi | bilinçli | T-108 (1) |
 | 2 | Kapora kutusundaki "İptal 24, saat değişikliği 12 saat öncesine kadar." satırı (saat ikonlu) yok | bilinçli | T-108 (1): süreler katalogda yok |
-| 3 | Kapora kutusunda tutar ("150 ₺") tasarımda büyük ve ExtraBold, uygulamada normal ağırlık | hata | Küçük |
-| 4 | "Kuaför Defne'nin IBAN bilgisini" → "Kuaför Defne salonunun IBAN bilgisini" | **karar: tasarıma dön** | Ek uyumundan kaçınmak için olabilir; belgelenmemiş · **Karar (1 Ara 2026):** ada doğrudan iyelik eki ("Kuaför Defne'nin"); özel ad ek yardımcısı yazılır |
+| 3 | Kapora kutusunda tutar ("150 ₺") tasarımda büyük ve ExtraBold, uygulamada normal ağırlık | hata | Küçük · **Düzeltildi (1 Ara 2026):** tutar `baslik-1` 800 ağırlık |
+| 4 | "Kuaför Defne'nin IBAN bilgisini" → "Kuaför Defne salonunun IBAN bilgisini" | **karar: tasarıma dön** | Ek uyumundan kaçınmak için olabilir; belgelenmemiş · **Karar (1 Ara 2026):** ada doğrudan iyelik eki ("Kuaför Defne'nin"); özel ad ek yardımcısı yazılır · **Düzeltildi (1 Ara 2026):** önceki bir PR'da yapılmış (`withGenitive`); golden "Kuaför Defne'nin" yazıyor |
 
 ### YRPersonel
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -195,7 +195,7 @@ Görevde "YRSalon için golden yok" deniyor, ama dilim-05-tasarim-karsilastirma.
 
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | "son ziyaret 12 Kas" → "son ziyaret 12 Kasım" (uzun ay adı) | hata | Küçük; tasarım kısa biçim kullanıyor |
+| 1 | "son ziyaret 12 Kas" → "son ziyaret 12 Kasım" (uzun ay adı) | hata | Küçük; tasarım kısa biçim kullanıyor · **Düzeltildi (1 Ara 2026):** önceki bir PR'da yapılmış (kısa ay adı; `salon_ve_bildirim_test.dart`) |
 
 Not: "Fön paketiniz var" rozeti (T-106 (8)) test verisinde paket olmadığı için golden'da görünmüyor, bu yüzden doğrulanamadı. Avatar tonları kapak eşlemesine göre (T-115 (3)), demo verisi.
 

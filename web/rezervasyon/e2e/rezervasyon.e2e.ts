@@ -36,7 +36,7 @@ test('Kritik akış 2: hizmet → personel → saat → telefon → kod → onay
 
   // Saat
   await page.getByRole('radio', { name: '14:30' }).click();
-  await expect(page.getByRole('main').getByText('Sal 24 Kas · 14:30–15:45')).toBeVisible();
+  await expect(page.getByRole('main').getByText('Salı 24 Kas · 14:30–15:45')).toBeVisible();
   await page.getByRole('button', { name: 'Devam et' }).click();
 
   // Telefon

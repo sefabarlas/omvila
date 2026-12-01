@@ -214,21 +214,37 @@ const screens: ScreenCase[] = [
     reach: (page) => expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible(),
   },
   // Durumlar.png "Bağlantı yok": personel seçildikten sonra tarayıcı çevrimdışı; Saat adımının istekleri düşer ve
-  // akışın yükleme hatası deseni (BookingFlow loadError) görünür. Ayrı bir çevrimdışı deseni yok (fark kaydı).
+  // çevrimdışı deseni (LoadError: bilgi tonu, "İnternet bağlantısı yok.") görünür.
   {
     name: 'DurumBaglantiYok',
     reach: async (page) => {
-      await services(page);
-      await next(page);
-      await page.getByRole('radio', { name: /Defne Kaya/ }).click();
-      // Test yanıtları (page.route) çevrimdışını aşar; API istekleri ayrıca bağlantı yok hatasıyla düşürülür.
-      await page.context().setOffline(true);
-      await page.route('http://localhost:4011/**', (route) => route.abort('internetdisconnected'));
-      await next(page);
-      await expect(page.getByText('Bilgiler yüklenemedi.')).toBeVisible();
+      await goOfflineOnTimeStep(page);
     },
   },
 ];
+
+async function goOfflineOnTimeStep(page: Page) {
+  await services(page);
+  await next(page);
+  await page.getByRole('radio', { name: /Defne Kaya/ }).click();
+  // Test yanıtları (page.route) çevrimdışını aşar; API istekleri ayrıca bağlantı yok hatasıyla düşürülür.
+  await page.context().setOffline(true);
+  await page.route('http://localhost:4011/**', (route) => route.abort('internetdisconnected'));
+  await next(page);
+  await expect(page.getByText('İnternet bağlantısı yok.')).toBeVisible();
+}
+
+test('bağlantı gelince Saat adımı kendiliğinden yeniden yüklenir (Durumlar.png § Bağlantı yok)', async ({
+  page,
+}) => {
+  await bookingApi(page);
+  await page.goto('/kuafor-defne');
+  await goOfflineOnTimeStep(page);
+  await page.unroute('http://localhost:4011/**');
+  await page.context().setOffline(false);
+  await expect(page.getByRole('radio', { name: '14:30' })).toBeVisible();
+  await expect(page.getByText('İnternet bağlantısı yok.')).toBeHidden();
+});
 
 for (const theme of ['light', 'dark'] as const) {
   for (const screen of screens) {
