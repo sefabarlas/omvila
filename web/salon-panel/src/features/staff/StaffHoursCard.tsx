@@ -2,10 +2,12 @@ import { ApiProblem } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { Button, useToast } from '@omvila/ui-web/panel';
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import { WeeklyHoursCard } from '@/features/settings/WeeklyHoursCard';
 import { dayError, toDrafts, toWeeklyHours } from '@/features/settings/hours';
 import type { DayDraft } from '@/features/settings/hours';
 import { useSetStaffHours } from './api';
+import styles from './Staff.module.css';
 import type { StaffDetail } from './api';
 
 /**
@@ -69,6 +71,16 @@ export function StaffHoursCard({
       days={days}
       onChange={setDays}
       showErrors={showErrors}
+      aside={
+        <span className={styles.colorTag}>
+          Takvim rengi
+          <span
+            className={styles.colorDot}
+            style={{ '--renk': staff.calendarColor } as CSSProperties}
+            aria-hidden="true"
+          />
+        </span>
+      }
       footer={
         <>
           <Button

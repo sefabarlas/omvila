@@ -109,7 +109,7 @@ const selinAppointments: CustomerAppointmentRow[] = [
     startUtc: '2026-11-25T07:30:00Z',
     status: 'CheckedIn',
     displayStatus: 'CheckedIn',
-    serviceNames: ['Boya ve fön'],
+    serviceNames: ['Boya', 'Fön'],
     staffNames: ['Defne Kaya'],
     total: money(1440),
   },

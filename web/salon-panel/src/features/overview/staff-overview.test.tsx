@@ -66,4 +66,10 @@ describe('personel görünümü', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Takvimim' })).toBeTruthy();
     expect(router.state.location.pathname).toBe('/takvim');
   });
+
+  it('üst barda "Randevu ekle" (personel kendine ekler, PersonelRolu): yeni randevu penceresini açar', async () => {
+    renderApp('/', { session: deniz });
+    await userEvent.click(await screen.findByRole('button', { name: 'Randevu ekle' }));
+    expect(await screen.findByRole('dialog', { name: 'Yeni randevu' })).toBeTruthy();
+  });
 });

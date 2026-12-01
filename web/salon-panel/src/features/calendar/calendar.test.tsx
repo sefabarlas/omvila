@@ -26,7 +26,8 @@ describe('takvim gün görünümü', () => {
   it('personel kolonları, bloklar, bekleme şeridi ve özet blokları', async () => {
     openCalendar();
     expect(await screen.findByRole('heading', { level: 1, name: 'Takvim' })).toBeTruthy();
-    expect(screen.getByText('Çarşamba, 25 Kasım · Merkez')).toBeTruthy();
+    // Üst bar bağlamı yıllı (Main: "Salı, 25 Kasım 2026 · Kadıköy").
+    expect(screen.getByText('Çarşamba, 25 Kasım 2026 · Merkez')).toBeTruthy();
     const grid = await screen.findByRole('region', { name: 'Günlük takvim' });
     for (const name of ['Defne Kaya', 'Mert Demir', 'Zeynep Aksoy', 'Can Yücel']) {
       expect(within(grid).getByText(name)).toBeTruthy();
@@ -92,7 +93,18 @@ describe('kapalı gün (kriter 16)', () => {
   it('"Kapalı gün" ve "Yalnızca bu gün için aç" → ExtraOpening; gün açılır', async () => {
     const { calls } = openCalendar(`/takvim?tarih=${closedSunday}`);
     expect(await screen.findByRole('heading', { name: 'Kapalı gün' })).toBeTruthy();
-    expect(screen.getByText('Salon bu gün kapalı.')).toBeTruthy();
+    // Nötr şerit: gerekçe veriden (o gün özel kapanış yok → haftalık kapalı gün); "Randevu ekle" pasif ve nedeni yazar.
+    const strip = screen.getByText('Salon bu gün kapalı.').closest('[role="status"]');
+    await waitFor(() => {
+      expect(strip?.textContent).toContain(
+        'Pazar haftalık kapalı gün. Online randevu sayfasında bu gün seçilemez.',
+      );
+    });
+    const add = screen.getByRole('button', { name: 'Randevu ekle' });
+    expect(add.hasAttribute('disabled')).toBe(true);
+    expect(screen.getByText('Salon bu gün kapalı; randevu eklenemez.')).toBeTruthy();
+    // Tarih gezinme satırı kalır.
+    expect(screen.getByRole('button', { name: 'Sonraki gün' })).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Yalnızca bu gün için aç' }));
     const dialog = await screen.findByRole('dialog', { name: 'Yalnızca bu gün için aç' });
     expect(within(dialog).getByLabelText<HTMLInputElement>('Açılış').value).toBe('09:00');
