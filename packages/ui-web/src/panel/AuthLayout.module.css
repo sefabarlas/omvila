@@ -43,6 +43,9 @@
   width: 18%;
   aspect-ratio: 1;
   background: var(--blok-kum);
+
+  /* Tasarımda kum blok koyu zemin üzerinde bir ton kırık (salon-paneli/Kayit). */
+  opacity: 0.9;
   transform: rotate(-6deg);
 }
 
@@ -51,7 +54,7 @@
   right: -12%;
   width: 52%;
   aspect-ratio: 1;
-  background: var(--blok-vurgu);
+  background: var(--vurgu);
   transform: rotate(16deg);
 }
 
@@ -60,7 +63,9 @@
   left: 48%;
   width: 26%;
   aspect-ratio: 1;
-  background: var(--marka);
+
+  /* Tasarımda nane tonu: marka rengi açılarak (salon-paneli/Kayit). */
+  background: color-mix(in srgb, var(--marka) 70%, var(--marka-ustu));
   opacity: 0.7;
   transform: rotate(-10deg);
 }

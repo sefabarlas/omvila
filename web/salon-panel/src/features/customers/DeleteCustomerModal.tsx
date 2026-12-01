@@ -99,7 +99,7 @@ export function DeleteCustomerModal({
       }
     >
       <div className={styles.dialogBody}>
-        <Banner tone="hata" title="Bu işlem geri alınamaz.">
+        <Banner tone="hata" icon="uyari" title="Bu işlem geri alınamaz.">
           {`${genitive(fullName)} adı, telefonu ve e-postası maskelenir. Randevu, ödeme ve prim kayıtları anonim olarak saklanır.`}
         </Banner>
         {preview.isPending ? (

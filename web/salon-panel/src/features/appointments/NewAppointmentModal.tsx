@@ -285,7 +285,7 @@ export function NewAppointmentModal({
         open={confirm === null}
         onClose={onClose}
         title="Yeni randevu"
-        size="lg"
+        size="xl"
         footer={
           <>
             <div className={styles.summary} aria-live="polite">

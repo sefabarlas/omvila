@@ -129,7 +129,7 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
 
   if (!detail) {
     return (
-      <Drawer open onClose={onClose} title="Randevu">
+      <Drawer open onClose={onClose} title="Randevu" titleStyle="context">
         {query.isError ? (
           <p className={styles.dialogText}>
             {errorMessage(query.error instanceof ApiProblem ? query.error.code : undefined)}
@@ -192,6 +192,7 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
         open={!cancelling && !refunding && !completing}
         onClose={onClose}
         title={title}
+        titleStyle="context"
         {...(showDecision
           ? {
               footer: (

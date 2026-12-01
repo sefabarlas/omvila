@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { demoNow } from './calendar-demo';
 import { captureBody, sessionAs } from './support';
 
 // Dilim 1 uçtan uca: personel daveti → personel girişi sonrası kısıtlı menü (kabul kriteri 10).
@@ -28,6 +29,8 @@ test('personel ekle: telefonla davet gönderilir', async ({ page }) => {
 test('personel girişi: menüde yalnız kişisel bölümler, yönetim sayfaları kapalı', async ({
   page,
 }) => {
+  // Ekran görüntüsü (PersonelRolu) diğer ekranlarla aynı güne sabit.
+  await page.clock.setFixedTime(demoNow);
   await sessionAs(page, {
     user: {
       id: '0193a8f0-0000-7000-8000-000000000002',
@@ -37,6 +40,8 @@ test('personel girişi: menüde yalnız kişisel bölümler, yönetim sayfaları
     membership: { role: 'Staff', branchIds: [], staffId: '0193a8f0-0000-7000-8000-0000000000c9' },
     permissions: [
       'calendar.view',
+      // roller-yetkiler.md: personel kendine randevu ekler (K).
+      'appointment.create',
       'customer.view',
       'customer.edit',
       'timeoff.request',
