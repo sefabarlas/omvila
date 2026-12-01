@@ -5,7 +5,7 @@ namespace Omvila.Modules.Integrations.Features.GoogleCalendar;
 
 /// <summary>
 /// Sözleşme GoogleCalendarConnection. Bağlantı yoksa NotConnected; TokenExpired "Google Takvim bağlantısı koptu" (Durumlar).
-/// Yalnız oturumdaki personelin kendi bağlantısı için kurulur; tam adres yalnız Active iken (T-137).
+/// Yalnız oturumdaki personelin kendi bağlantısı için kurulur; tam adres yalnız Active iken (T-138).
 /// </summary>
 internal sealed record GoogleCalendarConnection(string Status, string? AccountEmailMasked, string? AccountEmail, Instant? ConnectedUtc, Instant? LastSyncedUtc)
 {

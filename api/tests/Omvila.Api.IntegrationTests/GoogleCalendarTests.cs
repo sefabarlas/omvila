@@ -72,7 +72,7 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
         connected.Status.ShouldBe(200, connected.Body.ToString());
         connected.Body.GetProperty("status").GetString().ShouldBe("Active");
         connected.Body.GetProperty("accountEmailMasked").GetString().ShouldBe("pe***@ornek.com");
-        connected.Body.GetProperty("accountEmail").GetString().ShouldBe("personel@ornek.com", "kendi bağlantısında tam adres (T-137)");
+        connected.Body.GetProperty("accountEmail").GetString().ShouldBe("personel@ornek.com", "kendi bağlantısında tam adres (T-138)");
         var status = await _api.GetAsync(Path, _token);
         status.Body.GetProperty("status").GetString().ShouldBe("Active");
         status.Body.GetProperty("accountEmail").GetString().ShouldBe("personel@ornek.com");

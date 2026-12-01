@@ -122,7 +122,7 @@ function OwnGoogleCalendar() {
   }
 
   const connection = query.data;
-  // Tam adres yalnız kendi bağlantısında gelir (T-137); eski bağlantıda yoksa maskeli.
+  // Tam adres yalnız kendi bağlantısında gelir (T-138); eski bağlantıda yoksa maskeli.
   const account = connection.accountEmail ?? connection.accountEmailMasked;
   switch (connection.status) {
     case 'Active':

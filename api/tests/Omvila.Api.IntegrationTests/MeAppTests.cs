@@ -255,7 +255,7 @@ public sealed class MeAppTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/me/brands", nur)).Body.GetProperty("items").GetArrayLength().ShouldBe(0, "başka müşterinin salonları görünmez");
     }
 
-    // Kural: sözleşme MeBrand.lastStaffId (YRPersonel "son randevunuz onunla"; yalnız gelinen veya tamamlanan randevu, T-137)
+    // Kural: sözleşme MeBrand.lastStaffId (YRPersonel "son randevunuz onunla"; yalnız gelinen veya tamamlanan randevu, T-138)
     [Fact]
     public async Task ListBrands_LastStaffId_ComesFromTheLastVisitedAppointment()
     {

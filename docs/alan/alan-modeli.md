@@ -602,7 +602,7 @@ Değişmez: bakiye negatif olamaz. Yetersiz bakiyede SMS gönderilmez (`Skipped`
 ## Integrations
 
 ### CalendarLink, AppointmentCalendarSync
-Google Takvim'e **tek yönlü** aktarım (OMVILA → Google). `CalendarLink`: `StaffId`, `Provider` (`Google`), `ExternalCalendarId`, `AccountEmail` (tam adres, yalnız personelin kendisine; bağlantı kesilince silinir, T-137) ve `AccountEmailMasked`, şifreli `AccessToken`/`RefreshToken`, `TokenExpiresUtc`, `Status` (`Active`, `TokenExpired`, `Revoked`). `AppointmentCalendarSync`: `AppointmentId`, `CalendarLinkId`, `ExternalEventId`, `SyncStatus` (`Synced`, `Deleted`, `Failed`), `LastSyncedUtc`. Google'daki değişiklikler OMVILA'ya geri gelmez.
+Google Takvim'e **tek yönlü** aktarım (OMVILA → Google). `CalendarLink`: `StaffId`, `Provider` (`Google`), `ExternalCalendarId`, `AccountEmail` (tam adres, yalnız personelin kendisine; bağlantı kesilince silinir, T-138) ve `AccountEmailMasked`, şifreli `AccessToken`/`RefreshToken`, `TokenExpiresUtc`, `Status` (`Active`, `TokenExpired`, `Revoked`). `AppointmentCalendarSync`: `AppointmentId`, `CalendarLinkId`, `ExternalEventId`, `SyncStatus` (`Synced`, `Deleted`, `Failed`), `LastSyncedUtc`. Google'daki değişiklikler OMVILA'ya geri gelmez.
 
 ---
 

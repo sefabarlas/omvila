@@ -32,7 +32,7 @@ internal sealed class CalendarLink
     public string? AccountEmailMasked { get; private set; }
 
     /// <summary>
-    /// Bağlı hesabın tam e-postası (Personel → Google Takvim kartı, yalnız personelin kendisine; T-137). Bağlantı kesilince silinir.
+    /// Bağlı hesabın tam e-postası (Personel → Google Takvim kartı, yalnız personelin kendisine; T-138). Bağlantı kesilince silinir.
     /// Günlüğe yazılmaz.
     /// </summary>
     public string? AccountEmail { get; private set; }
