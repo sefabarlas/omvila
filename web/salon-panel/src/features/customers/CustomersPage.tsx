@@ -440,7 +440,7 @@ function CustomersEmpty({
   );
 }
 
-/** MusterilerAramaYok: arama veya filtre sonuçsuz. */
+/** MusterilerAramaYok: arama veya filtre sonuçsuz; seçili filtrenin adı kalın (tasarımdaki gibi). */
 function NoResults({
   q,
   filterText,
@@ -458,7 +458,15 @@ function NoResults({
       icon={<Search size={24} />}
       headingLevel={2}
       title={q !== '' ? `“${q}” için sonuç yok` : 'Bu filtrede müşteri yok'}
-      description={filterText ? `${hint} Seçili filtre: ${filterText}.` : hint}
+      description={
+        filterText ? (
+          <>
+            {hint} Seçili filtre: <strong>{filterText}</strong>.
+          </>
+        ) : (
+          hint
+        )
+      }
       actions={
         <>
           <Button icon={<X size={16} aria-hidden="true" />} onClick={onClear}>

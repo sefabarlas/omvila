@@ -133,7 +133,7 @@ jobs:
         run: pnpm --filter @omvila/design-tokens test
 
   # Salon paneli, platform paneli ve rezervasyon sayfası uçtan uca testleri (Playwright, Prism mock'a karşı; test-stratejisi.md
-  # kritik akışlar 1, 2, 6, 7 ve ekran görüntüleri) ve tanıtım sitesinin gezinme ve ekran görüntüleri. Zorunlu denetimlere eklenmedi; dal koruması ayrıca karar verilir.
+  # kritik akışlar 1, 2, 6, 7 ve ekran görüntüleri) ve tanıtım sitesinin gezinme ve ekran görüntüleri. Zorunlu denetim (main kural seti).
   e2e:
     needs: changes
     runs-on: ubuntu-latest
@@ -208,7 +208,7 @@ jobs:
           retention-days: 7
 
   # Rezervasyon sayfası ve tanıtım sitesi performans bütçesi (Lighthouse CI, Prism mock'a karşı `next start`;
-  # web/rezervasyon/AGENTS.md § Performans). e2e gibi zorunlu denetimlere eklenmedi.
+  # web/rezervasyon/AGENTS.md § Performans). Zorunlu denetimlere eklenmedi.
   lighthouse:
     needs: changes
     runs-on: ubuntu-latest

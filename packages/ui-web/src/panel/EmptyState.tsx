@@ -6,8 +6,8 @@ export interface EmptyStateProps {
   icon?: ReactNode;
   /** Alanı adlandırır: "İlk hizmetinizi ekleyin". */
   title: string;
-  /** Tek satır: neden önemli. */
-  description?: string;
+  /** Tek satır: neden önemli. Vurgu gerekiyorsa (<strong>) düğüm verilebilir. */
+  description?: ReactNode;
   /** Fiille başlayan buton(lar). */
   actions?: ReactNode;
   /** Başlık düzeyi (sayfadaki yerine göre). */
