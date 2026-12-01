@@ -35,7 +35,10 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 | `waitlist.offer` | Teklif oluştu | Push → SMS | `{salon}: Beklediğiniz {tarih} {saat} boşaldı. 15 dk içinde onaylarsanız sizin: {b bağlantısı}` | Beklediğiniz saat boşaldı / `{salon} · {tarih} {saat} · 15 dk.` |
 | `walkin.almost_turn` | Önünde 1 kişi kalınca (telefon verildiyse) | SMS | `{salon}: Sıranız yaklaştı, önünüzde 1 kişi var. Salona yakın olun.` ¹ | — |
 | `review.invite` | Completed + 2 saat | Push → SMS | `{salon}'teki randevunuz nasıldı? 10 saniyenizi alır: {d bağlantısı}` | Nasıldı? / `{salon}'teki randevunuzu değerlendirin.` |
-| `appointment.confirmed.email` | Onay (e-posta adresi varsa) | E-posta | Bkz. `EpostaOnay.png` | |
+| `appointment.confirmed.email` | Onay (doğrudan onay veya salonun talep onayı; "Müşteriye bildir" açık, seride ilk randevu; e-posta adresi varsa) | E-posta (salon adına) | Bkz. `EpostaOnay.png`; konu `Randevunuz onaylandı · {tarih} {saat}` (T-149) | |
+| `appointment.requested.email` | Online talep, onay gerekli (e-posta adresi varsa) | E-posta (salon adına) | Konu `Talebiniz alındı · {tarih} {saat}`; kapora bekleniyorsa tutar, havale bilgisi SMS'te (brif D1, T-149) | |
+| `appointment.rescheduled.email` | A14, "Müşteriye bildir" açık (e-posta adresi varsa) | E-posta (salon adına) | Konu `Randevunuzun saati değişti · {yeni tarih} {saat}`; eski saat satırı (brif D2, T-149) | |
+| `appointment.cancelled.email` | A7 (bildir açık), A4, A5 (onay süresi; kapora gelmedi hariç) (e-posta adresi varsa) | E-posta (salon adına) | Konu `Randevunuz iptal edildi · {tarih} {saat}`; "reddedildi" yazılmaz; kapora alınmışsa iade notu; buton `Başka bir saat seç` (brif D3, T-149) | |
 
 ¹ Tasarımdaki metinde "Lütfen salona yakın olun." yazıyor. Ses-tonu kuralı "lütfen" kullanılmasını yasakladığı için "Salona yakın olun." kullanılır. Tasarım düzeltilmeli (`docs/acik-sorular.md`).
 
@@ -86,6 +89,9 @@ Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-post
 | `owner.trial_ending` | Deneme bitmeden 3 gün önce |
 | `owner.credits_low` | Kontör eşiğin altına inince (push ile birlikte) |
 | `owner.weekly_summary` | Pazartesi 09:00 (markanın saat dilimi), etkin marka ve `weeklySummaryEmailEnabled` açıksa, hafta başına bir kez. Konu `Geçen hafta {marka}: {n} randevu`; randevu, tamamlanan, gelmeyen, net tahsilat ve önceki haftaya göre değişim; boş haftada `Geçen hafta {marka}: randevu yok` (sayı yok); buton `Raporları aç`. Altbilgide kapatma yolu yazılır (T-145, T-146) |
+| `owner.unanswered_requests` | Her gün 09:00 (markanın saat dilimi), dün onay süresi dolduğu için sistemin iptal ettiği talep varsa, gün başına bir kez. Konu `Dün {n} randevu talebi yanıtlanmadığı için iptal oldu`; satırlar müşteri "Ad S.", hizmetler ve istenen saat; not Ayarlar → Randevu kuralları; butonlar `Takvimi aç`, `Ayarları aç`. Kapora gelmedi iptali dahil değil (T-147) |
+| `owner.welcome` | İşletme e-postası ilk kez girilince (Ayarlar → İşletme, boştan dolu), marka başına bir kez. Konu `{marka} OMVILA'da`; rezervasyon bağlantısı, kurulum adımları (Tamam/Bekliyor), denemedeyse bitiş günü; butonlar `Paneli aç`, `Bağlantıyı paylaş` (T-148) |
+| `owner.calendar_disconnected` | Personelin Google Takvim bağlantısı koptuğunda (Active → TokenExpired), kopma başına bir kez. Konu `{personel} için Google Takvim bağlantısı koptu`; kopma anı, maskeli Google hesabı, tek yönlü aktarım; buton `Personeli aç` (T-148) |
 | `owner.credits_exhausted` | Bakiye 0 iken SMS atlanınca, marka başına günde en çok bir kez (`notifications.owner_email_sends`). Konu `SMS kontörünüz bitti; SMS'ler gönderilmiyor`; gönderilmeyenler ve süren push; buton `Kontör paketi al` (T-144) |
 | `owner.payment_notice_received` | Salon havaleyi bildirince (yalnız e-posta). Konu `Havale bildiriminiz alındı`; kontör/tutar (varsa), bildirim tarihi, açıklama kodu, dekont eklendi mi, `PaymentNoticeMatchBusinessDays` sözü; buton `Aboneliği aç`. Dekontun adı ve gönderen adı yazılmaz (T-144) |
 | `owner.subscription_payment_failed` | Çekim başarısız / havale gelmedi |

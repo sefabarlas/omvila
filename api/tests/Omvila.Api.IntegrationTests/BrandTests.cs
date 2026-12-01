@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
@@ -50,6 +51,27 @@ public sealed class BrandTests(PostgresFixture db) : IAsyncLifetime
         (second.Body.TryGetProperty("instagram", out var instagram) && instagram.ValueKind != System.Text.Json.JsonValueKind.Null)
             .ShouldBeFalse("null değeri temizler (yanıtta boş alan yazılmaz)");
         second.Body.GetProperty("name").GetString().ShouldBe("Kuaför Defne");
+    }
+
+    // Kural: brif C1 (T-148): işletme e-postası ilk kez girilince hoş geldiniz e-postası, marka başına bir kez.
+    [Fact]
+    public async Task FirstBrandEmail_SendsWelcomeOnce()
+    {
+        var current = await _api.GetAsync("/api/v1/manage/brand", _token);
+        var first = await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { email = "salon@example.com" }, _token, current.ETag);
+        first.Status.ShouldBe(200);
+        var second = await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { email = (string?)null }, _token, first.ETag);
+        await _api.WriteAsync(HttpMethod.Patch, "/api/v1/manage/brand", new { email = "yeni@example.com" }, _token, second.ETag);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        var mails = _factory.Services.GetRequiredService<Omvila.Infrastructure.Email.FakeEmailSender>().Sent
+            .Where(m => string.Equals(m.EventCode, "owner.welcome", StringComparison.Ordinal)).ToList();
+        var welcome = mails.ShouldHaveSingleItem();
+        welcome.Subject.ShouldBe("Kuaför Defne OMVILA'da");
+        welcome.TextBody.ShouldContain("Rezervasyon bağlantınız: omvila.com/kuafor-defne");
+        welcome.TextBody.ShouldContain("İşletme: Tamam");
+        welcome.TextBody.ShouldContain("Hizmetler: Bekliyor");
+        welcome.TextBody.ShouldContain("Deneme süresi: 9 Aralık tarihine kadar");
     }
 
     [Fact]

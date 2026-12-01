@@ -89,6 +89,10 @@ public static class NotificationsModule
         // Haftalık özet (brif C9, T-146): pazartesi 09:00 adayları, gönderim olay işleyicisinde.
         services.AddPeriodicJob<QueueWeeklySummaries, NotificationsOptions>(o => Duration.FromMinutes(o.QueueWeeklySummariesIntervalMinutes));
         services.AddIntegrationEventHandler<BrandWeeklySummaryDue, EmailWeeklySummary>();
+        services.AddIntegrationEventHandler<UnansweredRequestsDigestReady, EmailUnansweredRequests>();
+        services.AddIntegrationEventHandler<Tenancy.Contracts.BrandEmailAdded, EmailOwnerAboutSetup>();
+        services.AddIntegrationEventHandler<Integrations.Contracts.CalendarLinkDisconnected, EmailOwnerAboutSetup>();
+        AddCustomerEmails(services);
         services.AddIntegrationEventHandler<SmsCreditsLow, EmailCreditsLow>();
         services.AddIntegrationEventHandler<SmsCreditsInsufficient, EmailCreditsLow>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();
@@ -104,6 +108,18 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeRejected, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeSubmitted, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<SmsSenderDecided, NotifyOwnerAboutSmsSender>();
+    }
+
+    // Müşteriye salon adına randevu e-postaları (T-149); SMS ve push işleyicilerinden bağımsız.
+    private static void AddCustomerEmails(IServiceCollection services)
+    {
+        services.AddIntegrationEventHandler<AppointmentConfirmed, EmailCustomerAboutAppointment>();
+        services.AddIntegrationEventHandler<AppointmentApproved, EmailCustomerAboutAppointment>();
+        services.AddIntegrationEventHandler<AppointmentRequested, EmailCustomerAboutAppointment>();
+        services.AddIntegrationEventHandler<AppointmentRescheduled, EmailCustomerAboutAppointment>();
+        services.AddIntegrationEventHandler<AppointmentCancelledBySalon, EmailCustomerAboutAppointment>();
+        services.AddIntegrationEventHandler<AppointmentDeclined, EmailCustomerAboutAppointment>();
+        services.AddIntegrationEventHandler<AppointmentApprovalExpired, EmailCustomerAboutAppointment>();
     }
 
     public static IEndpointRouteBuilder MapNotificationsEndpoints(this IEndpointRouteBuilder app)

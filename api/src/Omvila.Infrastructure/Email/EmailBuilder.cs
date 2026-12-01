@@ -22,6 +22,8 @@ public sealed class EmailBuilder
 
     private readonly string _heading;
     private readonly string _preview;
+    private string? _brandName;
+    private string? _brandLine;
     private readonly StringBuilder _body = new();
     private readonly StringBuilder _text = new();
     private readonly List<(string Label, string Value)> _rows = [];
@@ -32,6 +34,17 @@ public sealed class EmailBuilder
         _heading = heading;
         _preview = preview;
         _text.AppendLine(heading).AppendLine();
+    }
+
+    /// <summary>
+    /// Müşteriye salon adına giden e-posta (tasarım EpostaOnay): başlıkta OMVILA logosu yerine salonun baş harfleri, adı ve
+    /// adres satırı. Gönderen adı <see cref="Build"/>'e ayrıca verilir.
+    /// </summary>
+    public EmailBuilder ForBrand(string brandName, string? addressLine)
+    {
+        _brandName = brandName;
+        _brandLine = addressLine;
+        return this;
     }
 
     /// <summary>Gövde paragrafı. İlk paragraf başlığın altındaki giriş metnidir.</summary>
@@ -47,7 +60,12 @@ public sealed class EmailBuilder
     public EmailBuilder Summary(EmailTone tone, string label, string value, string? detail = null, string? note = null)
     {
         Flush();
-        var (background, color) = tone == EmailTone.Marka ? (EmailColors.ZeminMarka, EmailColors.MetinTers) : (EmailColors.UyariZemin, EmailColors.Uyari);
+        var (background, color) = tone switch
+        {
+            EmailTone.Marka => (EmailColors.ZeminMarka, EmailColors.MetinTers),
+            EmailTone.Notr => (EmailColors.DurumIptalZemin, EmailColors.DurumIptalMetin),
+            _ => (EmailColors.UyariZemin, EmailColors.Uyari),
+        };
         _body.Append("<tr><td style=\"padding:20px 32px 0\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr>")
             .Append(CultureInfo.InvariantCulture, $"<td style=\"padding:24px;border-radius:20px;background:{background};color:{color}\">")
             .Append("<div style=\"font-size:12px;line-height:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase\">").Append(E(label)).Append("</div>")
@@ -104,7 +122,7 @@ public sealed class EmailBuilder
         return this;
     }
 
-    public EmailMessage Build(string to, string subject, string eventCode, string footer = OwnerFooter)
+    public EmailMessage Build(string to, string subject, string eventCode, string footer = OwnerFooter, string? fromName = null)
     {
         Flush();
         _text.AppendLine("--").AppendLine(footer);
@@ -116,15 +134,46 @@ public sealed class EmailBuilder
             .Append(CultureInfo.InvariantCulture, $"<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:{EmailColors.ZeminIkincil}\"><tr><td align=\"center\" style=\"padding:28px 12px\">")
             .Append(CultureInfo.InvariantCulture, $"<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"width:100%;max-width:600px;background:{EmailColors.ZeminYukseltilmis};border-radius:20px;color:{EmailColors.Metin};font-family:{Font}\">")
             .Append("<tr><td style=\"padding:28px 32px 0\">")
-            .Append(CultureInfo.InvariantCulture, $"<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\"><tr><td width=\"36\" height=\"36\" align=\"center\" style=\"width:36px;height:36px;border-radius:10px;background:{EmailColors.ZeminMarka};color:{EmailColors.MetinTers};font-size:13px;font-weight:800\">OM</td>")
-            .Append("<td style=\"padding-left:10px;font-size:15px;font-weight:800;letter-spacing:.04em\">OMVILA</td></tr></table></td></tr>")
+            .Append(Header())
+            .Append("</td></tr>")
             .Append("<tr><td style=\"padding:18px 32px 0\"><h1 style=\"margin:0;font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.03em\">")
             .Append(E(_heading)).Append("</h1></td></tr>")
             .Append(_body)
             .Append("<tr><td style=\"height:28px;line-height:28px\">&nbsp;</td></tr>")
             .Append(CultureInfo.InvariantCulture, $"<tr><td style=\"padding:20px 32px;background:{EmailColors.Zemin};border-top:1px solid {EmailColors.Cizgi};border-radius:0 0 20px 20px;font-size:12px;line-height:18px;color:{EmailColors.MetinIkincil}\">")
             .Append(E(footer)).Append("</td></tr></table></td></tr></table></body></html>");
-        return new EmailMessage(to, subject, _text.ToString(), html.ToString(), eventCode);
+        return new EmailMessage(to, subject, _text.ToString(), html.ToString(), eventCode, fromName);
+    }
+
+    // OMVILA e-postasında koyu kare içinde "OM" ve "OMVILA"; salon adına giden e-postada salonun baş harfleri, adı ve adresi.
+    private string Header()
+    {
+        var (badge, background, color) = _brandName is null
+            ? ("OM", EmailColors.ZeminMarka, EmailColors.MetinTers)
+            : (Initials(_brandName), EmailColors.Avatar2Zemin, EmailColors.Avatar2Metin);
+        var header = new StringBuilder()
+            .Append(CultureInfo.InvariantCulture, $"<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\"><tr><td width=\"36\" height=\"36\" align=\"center\" style=\"width:36px;height:36px;border-radius:10px;background:{background};color:{color};font-size:13px;font-weight:800\">")
+            .Append(E(badge)).Append("</td><td style=\"padding-left:10px\">");
+        if (_brandName is null)
+        {
+            header.Append("<div style=\"font-size:15px;font-weight:800;letter-spacing:.04em\">OMVILA</div>");
+        }
+        else
+        {
+            header.Append("<div style=\"font-size:15px;font-weight:800\">").Append(E(_brandName)).Append("</div>");
+            if (_brandLine is not null)
+            {
+                header.Append(CultureInfo.InvariantCulture, $"<div style=\"font-size:13px;color:{EmailColors.MetinIkincil}\">").Append(E(_brandLine)).Append("</div>");
+            }
+        }
+
+        return header.Append("</td></tr></table>").ToString();
+    }
+
+    private static string Initials(string name)
+    {
+        var letters = name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => char.ToUpper(w[0], CultureInfo.GetCultureInfo("tr-TR")));
+        return string.Concat(letters);
     }
 
     private static string E(string value) => Html.Encode(value);
