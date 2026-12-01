@@ -64,19 +64,25 @@ class BrandBackdrop extends StatelessWidget {
           ),
         ),
       ],
+      // Nane şekil mercanın üstüne biner. Yarı saydam boyama macOS ve
+      // Linux'ta tonu farklı yuvarlar; renkler burada opak hesaplanır,
+      // kesişim ayrı boyanır.
       BrandBackdropLayout.login => [
-        Positioned(
-          right: -64,
-          top: 118,
-          child: _Shape(color: coral, size: 220, angle: 0.2),
-        ),
-        Positioned(
-          right: 71,
-          top: 251,
-          child: _Shape(
-            color: mint.withValues(alpha: 0.55),
-            size: 118,
-            angle: -0.09,
+        Positioned.fill(
+          child: ExcludeSemantics(
+            child: CustomPaint(
+              painter: _LoginShapesPainter(
+                coral: coral,
+                mintOnBackground: Color.alphaBlend(
+                  mint.withValues(alpha: 0.55),
+                  r.zeminMarka,
+                ),
+                mintOnCoral: Color.alphaBlend(
+                  mint.withValues(alpha: 0.55),
+                  coral,
+                ),
+              ),
+            ),
           ),
         ),
       ],
@@ -125,6 +131,59 @@ class _Shape extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Giris yerleşimi: sağda mercan, üstüne binen nane şekil. Konumlar
+/// [_Shape] ile aynı ölçüdedir (sağdan ve üstten uzaklık, kenar, çeyrek tur).
+class _LoginShapesPainter extends CustomPainter {
+  _LoginShapesPainter({
+    required this.coral,
+    required this.mintOnBackground,
+    required this.mintOnCoral,
+  });
+
+  final Color coral;
+  final Color mintOnBackground;
+  final Color mintOnCoral;
+
+  static Path _shape(
+    Size canvas,
+    double right,
+    double top,
+    double size,
+    double angle,
+  ) {
+    final left = canvas.width - right - size;
+    final rect = Rect.fromLTWH(left, top, size, size);
+    final center = rect.center;
+    final matrix = Matrix4.identity()
+      ..translateByDouble(center.dx, center.dy, 0, 1)
+      ..rotateZ(angle * math.pi / 2)
+      ..translateByDouble(-center.dx, -center.dy, 0, 1);
+    return (Path()..addRRect(
+          RRect.fromRectAndRadius(rect, Radius.circular(size * 0.28)),
+        ))
+        .transform(matrix.storage);
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final coralPath = _shape(size, -64, 118, 220, 0.2);
+    final mintPath = _shape(size, 71, 251, 118, -0.09);
+    canvas
+      ..drawPath(coralPath, Paint()..color = coral)
+      ..drawPath(mintPath, Paint()..color = mintOnBackground)
+      ..drawPath(
+        Path.combine(PathOperation.intersect, coralPath, mintPath),
+        Paint()..color = mintOnCoral,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_LoginShapesPainter old) =>
+      old.coral != coral ||
+      old.mintOnBackground != mintOnBackground ||
+      old.mintOnCoral != mintOnCoral;
 }
 
 /// OMVILA amblemi, koyu zemin için (design-tokens omvila-amblem-ters.svg).
