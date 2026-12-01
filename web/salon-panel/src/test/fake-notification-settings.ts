@@ -104,7 +104,8 @@ export function createNotificationSettingsFake(options: NotificationSettingsFake
         ...settings,
         reminderOffsetsMinutes: body.reminderOffsetsMinutes,
         reviewInviteEnabled: body.reviewInviteEnabled,
-        weeklySummaryEmailEnabled: body.weeklySummaryEmailEnabled ?? settings.weeklySummaryEmailEnabled,
+        weeklySummaryEmailEnabled:
+          body.weeklySummaryEmailEnabled ?? settings.weeklySummaryEmailEnabled,
         templates: settings.templates.map((t) => {
           const sent = body.templates?.find((s) => s.eventCode === t.eventCode);
           return sent ? { ...t, customBody: sent.customBody } : t;

@@ -16,6 +16,7 @@ const corsJson = (body: unknown, status = 200) => ({
 });
 
 export const kadikoy = '0193a8f0-0000-7000-8000-0000000000b1';
+const nisantasi = '0193a8f0-0000-7000-8000-0000000000b2';
 /** Prism'in personel ayrıntısı örneğinin kimliği: oturumdaki kullanıcının kendi personel kaydı. */
 export const ownStaffId = '497f6eca-6276-4993-bfeb-53cbbbba6f08';
 
@@ -134,4 +135,42 @@ export async function rolesDemo(page: Page) {
 export async function staffDemo(page: Page) {
   await ownerSession(page);
   await fulfill(page, /\/api\/v1\/manage\/staff(\?.*)?$/, () => ({ items: staff }));
+}
+
+/** PersonelBos: yalnız işletme sahibi (Defne Kaya, oturumdaki kullanıcı). */
+export async function ownerOnlyStaffDemo(page: Page) {
+  await ownerSession(page);
+  await fulfill(page, /\/api\/v1\/manage\/staff(\?.*)?$/, () => ({ items: staff.slice(0, 1) }));
+}
+
+/** PersonelEkle: sahip oturumunda iki şube (tasarımdaki "Çalıştığı şubeler": Kadıköy, Nişantaşı). */
+export async function twoBranchSession(page: Page) {
+  await sessionAs(page, {
+    ...ownerSessionPatch,
+    branches: [...ownerSessionPatch.branches, { id: nisantasi, name: 'Nişantaşı' }],
+  });
+}
+
+/**
+ * IzinEkle: izin kaydı seçilen tarihlerde beş randevuyu etkiler (tasarımdaki "Bu tarihlerde … 5 randevusu var");
+ * etkilenen randevu Prism örneğinden çoğaltılır.
+ */
+export async function timeOffDemo(page: Page) {
+  await staffDemo(page);
+  await page.route(/\/api\/v1\/manage\/staff\/[^/]+\/time-off$/, async (route) => {
+    if (route.request().method() !== 'POST') {
+      await route.fallback();
+      return;
+    }
+
+    const response = await route.fetch();
+    const created = (await response.json()) as {
+      timeOff: unknown;
+      affectedAppointments: unknown[];
+    };
+    const sample = created.affectedAppointments[0];
+    await route.fulfill(
+      corsJson({ ...created, affectedAppointments: Array.from({ length: 5 }, () => sample) }, 201),
+    );
+  });
 }
