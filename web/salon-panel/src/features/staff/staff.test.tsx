@@ -1,8 +1,15 @@
 import { personelRenkleri } from '@omvila/design-tokens';
-import { cleanup, screen, within } from '@testing-library/react';
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
-import { branchId, ownerPermissions, sessionFixture, staffPermissions } from '../../test/fake-api';
+import {
+  branchId,
+  ownerPermissions,
+  secondBranchId,
+  sessionFixture,
+  staffPermissions,
+} from '../../test/fake-api';
+import { calendarDate } from '../../test/fake-calendar';
 import { renderApp } from '../../test/render-app';
 
 // Kural: dilim-01 kabul kriteri 10 (Deniz Kara telefonla eklenir, davet), 11 (Keratin 75 dk özel, ek ücret),
@@ -182,6 +189,42 @@ describe('ekip', () => {
     });
   });
 
+  // Kural: salon-paneli/PersonelEkle (yan panel 600 px; şube altında çalışma günleri; saat seçiminde ilk şubenin adı ve
+  // diğer şubelerin saatleri için alt bilgi; hizmet primi "%22"), kararlar 1 Ara 2026.
+  it('çok şubede şube günleri, saat etiketi ilk şubenin adıyla, diğer şubeler için not', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', {
+      calls,
+      withServices: true,
+      session: sessionFixture({
+        branches: [
+          { id: branchId, name: 'Kadıköy' },
+          { id: secondBranchId, name: 'Nişantaşı' },
+        ],
+      }),
+    });
+    await screen.findByRole('list', { name: 'Personel' });
+    await userEvent.click(screen.getByRole('button', { name: 'Personel ekle' }));
+    const drawer = await screen.findByRole('dialog', { name: 'Personel ekle' });
+    expect(drawer.className).toContain('drawerLg');
+    expect(await within(drawer).findByText('Sal, Cmt')).toBeTruthy();
+    expect(await within(drawer).findByText('Pazartesi')).toBeTruthy();
+    expect(within(drawer).getByRole('combobox', { name: 'Kadıköy çalışma saatleri' })).toBeTruthy();
+    expect(within(drawer).queryByText(/saatleri kaydettikten sonra/)).toBeNull();
+    await userEvent.click(within(drawer).getByRole('checkbox', { name: /Nişantaşı/ }));
+    expect(within(drawer).getByText('Nişantaşı saatleri kaydettikten sonra')).toBeTruthy();
+    const commission = within(drawer).getByRole('textbox', { name: 'Hizmet primi' });
+    expect(commission.previousElementSibling?.textContent).toBe('%');
+    await userEvent.type(commission, '22');
+    await userEvent.type(within(drawer).getByRole('textbox', { name: 'Ad soyad' }), 'Deniz Kara');
+    await userEvent.click(within(drawer).getByRole('button', { name: 'Personeli ekle' }));
+    expect(await screen.findByText('Deniz Kara eklendi')).toBeTruthy();
+    expect(calls['/api/v1/manage/staff']?.[0]).toMatchObject({
+      branchIds: [branchId, secondBranchId],
+      serviceCommissionPercent: 22,
+    });
+  });
+
   // Kural: bildirimler.md § Kontör (bakiye yetersizse SMS Skipped); issue #182, acik-sorular.md T-136.
   async function addWithInvite() {
     await screen.findByRole('list', { name: 'Personel' });
@@ -252,9 +295,13 @@ describe('izin', () => {
     });
   });
 
-  it('saatli izin şube saatinden UTC olur; etkilenen randevular şeritte sayılır', async () => {
+  it('saatli izin UTC olur; başka şubede etkilenen randevular kayıttan sonra, bağlantıyla', async () => {
     const calls: Record<string, unknown[]> = {};
-    renderApp('/personel', { calls, withServices: true, affectedAppointments: 5 });
+    const { router } = renderApp('/personel', {
+      calls,
+      withServices: true,
+      affectedAppointments: 5,
+    });
     await screen.findByRole('list', { name: 'Personel' });
     await userEvent.click(screen.getByRole('button', { name: 'İzin ve tatil' }));
     const dialog = await screen.findByRole('dialog', { name: 'İzin veya tatil ekle' });
@@ -264,12 +311,62 @@ describe('izin', () => {
     await userEvent.type(within(dialog).getByLabelText('Bitiş saati'), '16:00');
     await userEvent.click(within(dialog).getByRole('button', { name: 'İzni kaydet' }));
     expect(
-      await within(dialog).findByText('Bu tarihlerde Defne Kaya 5 randevusu var.'),
+      await within(dialog).findByText("Bu tarihlerde Defne Kaya'nın 5 randevusu var."),
     ).toBeTruthy();
     expect(calls[`/api/v1/manage/staff/${defne}/time-off`]?.[0]).toMatchObject({
       isAllDay: false,
       startUtc: '2026-12-02T11:00:00.000Z',
       endUtc: '2026-12-02T13:00:00.000Z',
     });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Randevulara bak' }));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/takvim');
+    });
+    expect(router.state.location.search).toEqual({
+      tarih: '2026-12-02',
+      gorunum: 'hafta',
+      personel: defne,
+    });
+  });
+
+  // Kural: salon-paneli/IzinEkle: uyarı kaydetmeden önce, buton "İzni kaydet ve randevulara bak"; çok şubede
+  // "İzin her iki şubede de geçerlidir." (kararlar 1 Ara 2026).
+  it('seçili şubede etkilenen randevu varsa uyarı kayıttan önce; kayıt kişinin haftasına götürür', async () => {
+    const { router } = renderApp('/personel', {
+      withServices: true,
+      affectedAppointments: 2,
+      session: sessionFixture({
+        branches: [
+          { id: branchId, name: 'Kadıköy' },
+          { id: secondBranchId, name: 'Nişantaşı' },
+        ],
+      }),
+    });
+    await screen.findByRole('list', { name: 'Personel' });
+    await userEvent.click(screen.getByRole('button', { name: 'İzin ve tatil' }));
+    const dialog = await screen.findByRole('dialog', { name: 'İzin veya tatil ekle' });
+    await userEvent.type(within(dialog).getByLabelText('Başlangıç'), calendarDate);
+    expect(
+      await within(dialog).findByText(/^Bu tarihlerde Defne Kaya'nın \d+ randevusu var\.$/),
+    ).toBeTruthy();
+    expect(within(dialog).getByText(/İzin her iki şubede de geçerlidir\./)).toBeTruthy();
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'İzni kaydet ve randevulara bak' }),
+    );
+    expect(await screen.findByText('İzin eklendi')).toBeTruthy();
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/takvim');
+    });
+    expect(router.state.location.search).toMatchObject({ gorunum: 'hafta', personel: defne });
+  });
+
+  it('tek şubede şube cümlesi yazılmaz', async () => {
+    renderApp('/personel', { withServices: true });
+    await screen.findByRole('list', { name: 'Personel' });
+    await userEvent.click(screen.getByRole('button', { name: 'İzin ve tatil' }));
+    const dialog = await screen.findByRole('dialog', { name: 'İzin veya tatil ekle' });
+    await userEvent.type(within(dialog).getByLabelText('Başlangıç'), calendarDate);
+    expect(await within(dialog).findByText(/randevusu var\.$/)).toBeTruthy();
+    expect(within(dialog).queryByText(/şubede/)).toBeNull();
   });
 });
