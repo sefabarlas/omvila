@@ -55,11 +55,18 @@ export function withGenitive(name: string): string | null {
 
 /**
  * Ayrılma eki: "Kadıköy" → "Kadıköy'den", "Beşiktaş" → "Beşiktaş'tan", "Moda" → "Moda'dan". Son sözcük sayı veya
- * kısaltmaysa null: çağıran eksiz bir metin kurar.
+ * kısaltmaysa null: çağıran eksiz bir metin kurar. Son sözcük dar ünlüyle (ı, i, u, ü) bitip üç ve daha çok heceliyse de
+ * null: iyelik ekiyle biten bileşik ad olabilir ve "n" kaynaştırması alır ("Nişantaşı'ndan", "Caddesi'nden"); kural
+ * bunu ayırt edemez.
  */
 export function withAblative(name: string): string | null {
   const last = lastWord(name);
   if (!last) {
+    return null;
+  }
+
+  const syllables = Array.from(last.word).filter((char) => vowels.includes(char)).length;
+  if ('ıiuü'.includes(last.word.at(-1) ?? '') && syllables >= 3) {
     return null;
   }
 
