@@ -125,6 +125,15 @@ describe('online randevu akışı', () => {
 
     expect(await screen.findByRole('heading', { name: 'Randevunuz onaylandı' })).toBeTruthy();
     expect(screen.getByText('Onay mesajını 0532 *** ** 67 numarasına gönderdik.')).toBeTruthy();
+    // Basari.png: Talep ile aynı açık kart (logo, ad, rozet, Tarih/Saat/Süre, tutar).
+    const ticket = within(screen.getByRole('region', { name: 'Randevu bilgileri' }));
+    expect(ticket.getByText('Kuaför Defne')).toBeTruthy();
+    expect(ticket.getByText('Onaylandı')).toBeTruthy();
+    expect(ticket.getByText('Saç kesimi, Fön · Defne Kaya')).toBeTruthy();
+    expect(ticket.getByText('24 Kas Sal')).toBeTruthy();
+    expect(ticket.getByText('14:30')).toBeTruthy();
+    expect(ticket.getByText('1 sa 15 dk')).toBeTruthy();
+    expect(ticket.getByText('750 ₺ salonda')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'randevu sayfanızdan' }).getAttribute('href')).toBe(
       '/r/7Kx2Pq9a',
     );

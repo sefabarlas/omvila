@@ -653,7 +653,11 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             clock={clock}
           />
         ) : (
-          <DoneStep appointment={appointment} phoneMasked={token?.phoneMasked ?? ''} />
+          <DoneStep
+            appointment={appointment}
+            phoneMasked={token?.phoneMasked ?? ''}
+            showPrices={brand.showPrices}
+          />
         );
       default:
         return null;
