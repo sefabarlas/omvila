@@ -85,6 +85,17 @@ describe('TextField', () => {
     await userEvent.type(input, '45');
     expect((input as HTMLInputElement).value).toBe('45');
   });
+
+  // Kural: Türkçede yüzde işareti sayıdan önce yazılır ("%30"; salon-paneli/HizmetEkle, PersonelEkle).
+  it('ön ek (yüzde) alanın başında, ekran okuyucuya okunmaz', () => {
+    render(<TextField label="Hizmet primi" prefix="%" defaultValue="22" />);
+    const input = screen.getByLabelText('Hizmet primi');
+    expect(input.className).toContain('hasPrefix');
+    const mark = input.previousElementSibling;
+    expect(mark?.textContent).toBe('%');
+    expect(mark?.getAttribute('aria-hidden')).toBe('true');
+    expect(input.getAttribute('prefix')).toBeNull();
+  });
 });
 
 it('TextArea: etiket ve hata alana bağlı, çok satır yazılır', async () => {

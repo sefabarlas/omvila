@@ -1,7 +1,10 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using NodaTime;
 using Omvila.Infrastructure.Files;
+using Omvila.Infrastructure.Messaging;
+using Omvila.Modules.Platform.Contracts;
 using Omvila.Modules.Platform.Domain;
 using Omvila.Modules.Platform.Infrastructure;
 using Omvila.SharedKernel;
@@ -14,7 +17,13 @@ namespace Omvila.Modules.Platform.Features.ManageSubscription;
 /// Salt okunur ve gecikmede de açıktır (ödemenin yolu budur). Aynı amaç için bekleyen bildirim varsa 409.
 /// </summary>
 internal sealed class PaymentNoticeIntake(
-    PlatformDbContext db, SubscriptionBilling billing, IFileStorage files, IIdGenerator ids, IClock clock)
+    PlatformDbContext db,
+    SubscriptionBilling billing,
+    IFileStorage files,
+    IIdGenerator ids,
+    IClock clock,
+    IOutbox outbox,
+    IOptions<PlatformOptions> options)
 {
     public const string ReceiptArea = "payment-notices";
 
@@ -65,6 +74,12 @@ internal sealed class PaymentNoticeIntake(
         }
 
         db.PaymentNotices.Add(notice);
+        // Kural: brif C7 (T-144): "Havale bildiriminiz alındı" e-postası; sonuç e-postaları eşleştirmede (T-124).
+        await outbox.EnqueueAsync(
+            new PaymentNoticeSubmitted(
+                brandId, notice.Credits, notice.ExpectedAmountMinor, notice.TransferCode, notice.ReceiptFileKey is not null,
+                options.Value.PaymentNoticeMatchBusinessDays),
+            ct);
         await db.SaveChangesAsync(ct);
         return PaymentNoticeSummary.From(notice);
     }

@@ -23,7 +23,10 @@ public sealed class SchedulingOptions
     /// <summary>SendDailySummaries turu; gün sonu özeti şubenin yerel 20:00'sinden en fazla bu kadar sonra yazılır (T-120).</summary>
     public int SendDailySummariesIntervalSeconds { get; set; }
 
+    /// <summary>Yanıtlanmayan talepler özeti taraması (SendUnansweredRequestDigests; T-147).</summary>
+    public int SendUnansweredRequestDigestsIntervalMinutes { get; set; }
+
     internal bool IsValid() =>
         ExpireAppointmentHoldsIntervalSeconds > 0 && MarkNoShowsIntervalSeconds > 0 && ExtendRecurringSeriesIntervalMinutes > 0
-        && ExpireWaitlistOffersIntervalSeconds > 0 && ExpireWaitlistEntriesIntervalMinutes > 0 && SendDailySummariesIntervalSeconds > 0;
+        && ExpireWaitlistOffersIntervalSeconds > 0 && ExpireWaitlistEntriesIntervalMinutes > 0 && SendDailySummariesIntervalSeconds > 0 && SendUnansweredRequestDigestsIntervalMinutes > 0;
 }
