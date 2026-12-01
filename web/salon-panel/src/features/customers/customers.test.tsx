@@ -164,11 +164,13 @@ describe('müşteri listesi', () => {
     expect(
       await screen.findByRole('heading', { level: 2, name: '“Kaan Yıl” için sonuç yok' }),
     ).toBeTruthy();
-    expect(
-      screen.getByText(
-        'Ad, soyad ya da telefonun son 4 hanesiyle arayabilirsiniz. Seçili filtre: Düzenli.',
-      ),
-    ).toBeTruthy();
+    const hint = screen.getByText(
+      (_, el) =>
+        el?.tagName === 'P' &&
+        el.textContent ===
+          'Ad, soyad ya da telefonun son 4 hanesiyle arayabilirsiniz. Seçili filtre: Düzenli.',
+    );
+    expect(within(hint).getByText('Düzenli').tagName).toBe('STRONG');
     await userEvent.click(screen.getByRole('button', { name: 'Yeni müşteri olarak ekle' }));
     const dialog = await screen.findByRole('dialog', { name: 'Müşteri ekle' });
     expect(within(dialog).getByLabelText<HTMLInputElement>('Ad soyad').value).toBe('Kaan Yıl');
