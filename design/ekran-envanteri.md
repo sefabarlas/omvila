@@ -78,6 +78,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusteriBirlestir](ekranlar/salon-paneli/MusteriBirlestir.png) | Kayıtları birleştir | 5 | manageMergeCustomers | ✓ |
 | [MusteriIceAktar](ekranlar/salon-paneli/MusteriIceAktar.png) | CSV içe aktar | 5 | managePreviewImport, manageCommitImport | ✓ |
 | [MusteriSil](ekranlar/salon-paneli/MusteriSil.png) | KVKK silme talebi | 5 | manageRequestCustomerDeletion | ✓ |
+| [MusteriSms](ekranlar/salon-paneli/MusteriSms.png) | Müşteri kartı: SMS gönder (şablondan seçmeli) | 5 (T-140) | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
+| [MusteriSmsKontorAz](ekranlar/salon-paneli/MusteriSmsKontorAz.png) | SMS gönder: kontör az, gönder pasif | 5 (T-140) | manageGetCustomerSmsOptions | ✓ |
 | [BeklemeListesi](ekranlar/salon-paneli/BeklemeListesi.png) | Bekleme listesi | 5 | manageListWaitlist, manageOfferSlot | ✓ |
 | [BeklemeListesiBos](ekranlar/salon-paneli/BeklemeListesiBos.png) | Bekleme listesi boş | 5 | — | ✓ |
 | [Kasa](ekranlar/salon-paneli/Kasa.png) | Kasa ve sayım | 5 | manageGetCashDay, manageCloseCashDay | ✓ |
