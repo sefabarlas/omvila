@@ -115,3 +115,13 @@ export function accusativeCount(n: number): string {
   const vowel = highVowel(lastVowel(word) ?? 'e');
   return `${formatCount(n)}'${endsWithVowel(word) ? 'y' : ''}${vowel}`;
 }
+
+/**
+ * Ad listesi cümle içinde, adlar olduğu gibi: "Boya ve Fön", "Saç kesimi, Fön ve Maske"; son ikisi "ve" ile,
+ * öncekiler virgülle (çok hizmetli randevu adı).
+ */
+export function joinNames(names: readonly string[]): string {
+  return names.length <= 1
+    ? (names[0] ?? '')
+    : `${names.slice(0, -1).join(', ')} ve ${names.at(-1) ?? ''}`;
+}

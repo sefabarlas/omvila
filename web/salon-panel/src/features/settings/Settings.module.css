@@ -72,6 +72,14 @@
   gap: var(--bosluk-1);
 }
 
+.cardTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2) var(--bosluk-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
 .cardTitle {
   margin: 0;
   font-size: var(--yazi-bolum-basligi-boyut);
