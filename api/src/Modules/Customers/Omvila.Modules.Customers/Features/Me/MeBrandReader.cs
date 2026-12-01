@@ -4,6 +4,7 @@ using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Customers.Domain;
 using Omvila.Modules.Customers.Infrastructure;
 using Omvila.Modules.Sales.Contracts;
+using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 
@@ -19,6 +20,7 @@ internal sealed class MeBrandReader(
     IDbSession session,
     ICustomerBrandDirectory brands,
     ICustomerPackageBadges packages,
+    IAppointmentQueries appointments,
     IIdGenerator ids,
     IClock clock)
 {
@@ -27,7 +29,7 @@ internal sealed class MeBrandReader(
     {
         var cards = await CardsAsync(customerId, brandId: null, ct);
         var saved = await db.SavedBrands.AsNoTracking().Where(s => s.CustomerId == customerId).ToListAsync(ct);
-        var rows = await BuildAsync(cards, saved, ct);
+        var rows = await BuildAsync(customerId, cards, saved, ct);
         return new MeBrandList([.. rows
             .OrderByDescending(r => r.LastVisitOn.HasValue)
             .ThenByDescending(r => r.LastVisitOn)
@@ -51,15 +53,16 @@ internal sealed class MeBrandReader(
             ON CONFLICT (customer_id, brand_id) DO NOTHING
             """, ct);
         var rows = await db.SavedBrands.AsNoTracking().Where(s => s.CustomerId == customerId && s.BrandId == brandId).ToListAsync(ct);
-        var built = await BuildAsync(await CardsAsync(customerId, brandId, ct), rows, ct);
+        var built = await BuildAsync(customerId, await CardsAsync(customerId, brandId, ct), rows, ct);
         return built.SingleOrDefault();
     }
 
-    private async Task<List<MeBrand>> BuildAsync(List<CardRow> cards, List<CustomerSavedBrand> saved, CancellationToken ct)
+    private async Task<List<MeBrand>> BuildAsync(Guid customerId, List<CardRow> cards, List<CustomerSavedBrand> saved, CancellationToken ct)
     {
         var brandIds = cards.Select(c => c.BrandId).Concat(saved.Select(s => s.BrandId)).Distinct().ToList();
         var brandCards = await brands.GetCardsAsync(brandIds, ct);
         var badges = await packages.ListActiveAsync([.. cards.Select(c => c.Id)], ct);
+        var lastStaff = cards.Count == 0 ? new Dictionary<Guid, Guid>() : await appointments.GetLastVisitStaffAsync(customerId, ct);
         var cardByBrand = cards.ToDictionary(c => c.BrandId);
         var savedByBrand = saved.ToDictionary(s => s.BrandId);
         var rows = new List<MeBrand>();
@@ -82,6 +85,7 @@ internal sealed class MeBrandReader(
                 // Randevuyla eklenen satır (Booking) "kaydedilme" sayılmaz: savedUtc yalnız QR veya bağlantıyla (sözleşme MeBrand.savedUtc).
                 savedByBrand.GetValueOrDefault(brandId) is { Source: not CustomerSavedBrand.BookingSource } s ? s.AddedUtc : null,
                 card?.LastVisitOn,
+                card is not null && lastStaff.TryGetValue(brandId, out var staffId) ? staffId : null,
                 [.. brand.Branches.Select(b => new MeBranchRef(b.Id, b.Name, b.District))],
                 card is not null && badges.TryGetValue(card.Id, out var list)
                     ? [.. list.Select(p => new MeBrandPackageBadge(p.CustomerPackageId, p.PackageName, p.RemainingSessions))]
