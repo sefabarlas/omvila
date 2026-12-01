@@ -431,7 +431,7 @@
   cursor: pointer;
 }
 
-.smsTemplate input {
+.smsTemplate input[type='radio'] {
   margin: var(--bosluk-1) 0 0;
   accent-color: var(--marka);
 }
