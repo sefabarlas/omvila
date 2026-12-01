@@ -433,7 +433,14 @@ describe('online randevu akışı', () => {
     const user = renderFlow('', brandFixture({ branches: [branch, second] }));
 
     expect(screen.getByRole('heading', { name: 'Hangi şubeye gelmek istersiniz?' })).toBeTruthy();
+    // Sube.png: işletme türü + açıklama, ardından "Randevunuzu birkaç adımda alın."; altta OMVILA imzası.
+    expect(
+      screen.getByText('Kuaför · Saç, bakım, makyaj. Randevunuzu birkaç adımda alın.'),
+    ).toBeTruthy();
+    expect(screen.getByText('OMVILA ile randevu', { selector: 'footer p' })).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Nişantaşı/ }));
+    expect(await screen.findByText('Kuaför · Saç, bakım, makyaj')).toBeTruthy();
+    expect(screen.queryByText('OMVILA ile randevu', { selector: 'footer p' })).toBeNull();
     expect(await screen.findByRole('checkbox', { name: 'Saç kesimi' })).toBeTruthy();
     expect(calls[0]?.path).toBe(`/api/v1/public/branches/${second.id}/catalog`);
     expect(window.location.search).toBe(`?branch=${second.id}`);
