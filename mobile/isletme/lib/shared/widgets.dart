@@ -284,3 +284,10 @@ String relativeDay(String localDate, String today) {
       ? formatDate(localDate, DateStyle.short).split(' ').take(2).join(' ')
       : formatDate(localDate, DateStyle.numeric);
 }
+
+/// Cümle içindeki gün: göreli gün küçük harf ("İlk ziyareti bugün 12:00"),
+/// tarih olduğu gibi (web salon-panel `inlineDayLabel`).
+String inlineDay(String localDate, String today) {
+  final label = relativeDay(localDate, today);
+  return RegExp(r'^\d').hasMatch(label) ? label : label.toLowerCase();
+}

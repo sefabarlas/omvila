@@ -92,6 +92,8 @@ void main() {
       (DateStyle.weekdayShort, '2026-11-28', 'Cmt'),
       (DateStyle.day, '2026-11-05', '5'),
       (DateStyle.dayMonth, '2026-12-31', '31 Aralık'),
+      (DateStyle.dayMonthShort, '2026-11-11', '11 Kas'),
+      (DateStyle.dayMonthShort, '2027-01-01', '1 Oca'),
       (DateStyle.panel, '2026-11-24', 'Salı, 24 Kasım'),
       (DateStyle.panel, '2026-11-25', 'Çarşamba, 25 Kasım'),
     ]) {

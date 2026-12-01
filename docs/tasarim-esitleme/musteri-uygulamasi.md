@@ -128,7 +128,7 @@ Fark yok.
 ### PaketlerBos
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | "kalan seanslarınızı ve son kullanma tarihini" → "kalan seanslarınızı ve paketin bitiş gününü" | hata | Tasarım metninden sapma, belgede karar yok (`lib/features/wallet/presentation/paketler_ekrani.dart:42`) |
+| 1 | "kalan seanslarınızı ve son kullanma tarihini" → "kalan seanslarınızı ve paketin bitiş gününü" | **karar: uygulama kalır** | Tasarım metninden sapma, belgede karar yok (`lib/features/wallet/presentation/paketler_ekrani.dart:42`) · **Karar (1 Ara 2026):** uygulama metni kalır; "son kullanma tarihi" ödeme taramasında (`scripts/check_no_payments.py`) kart formu izi sayılır. Tuval metni buna göre düzeltilir |
 | 2 | Bilgi kartındaki ⓘ ikonu tasarımda çıplak, uygulamada kutulu (dolu Paketler ekranındaki desen) | **karar: uygulama kalır** | Küçük; tasarımın iki ekranı birbirini tutmuyor · **Karar (1 Ara 2026):** kutulu ikon kalır (dolu Paketler ile aynı) |
 
 ### Profil
