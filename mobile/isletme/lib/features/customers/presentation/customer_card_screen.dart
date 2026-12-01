@@ -226,7 +226,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
                 .where((a) => a.startUtc == next)
                 .map(
                   (a) =>
-                      '${a.serviceNames.join(', ')} · '
+                      '${joinServiceNames(a.serviceNames)} · '
                       '${appointmentStaffLabel(a, ownStaffId)}',
                 )
                 .firstOrNull,
@@ -301,7 +301,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
         ],
         // Sıra: düzenli müşteride Not → Geçmiş (MusteriKarti), ilk ziyarette
         // Geçmiş → Not (MusteriKartiYeni).
-        if (!firstVisit) ..._notesSection(r, notes),
+        if (!firstVisit) ..._notesSection(r, notes, title: 'Not'),
         const SizedBox(height: OmvilaBosluk.bosluk5),
         SectionHeader(
           'Geçmiş',
@@ -328,14 +328,20 @@ class _CardContentState extends ConsumerState<_CardContent> {
             _HistoryRow(row: a, today: today, ownStaffId: ownStaffId),
             const SizedBox(height: OmvilaBosluk.bosluk2),
           ],
-        if (firstVisit) ..._notesSection(r, notes),
+        if (firstVisit) ..._notesSection(r, notes, title: 'Notlar'),
       ],
     );
   }
 
-  List<Widget> _notesSection(OmvilaRenkler r, String? notes) => [
+  /// Not bölümü; başlık tasarımdaki gibi düzenli kartta "Not", yeni müşteri
+  /// kartında "Notlar".
+  List<Widget> _notesSection(
+    OmvilaRenkler r,
+    String? notes, {
+    required String title,
+  }) => [
     const SizedBox(height: OmvilaBosluk.bosluk5),
-    const SectionHeader('Not'),
+    SectionHeader(title),
     const SizedBox(height: OmvilaBosluk.bosluk2),
     if (notes != null && notes.trim().isNotEmpty)
       SurfaceCard(
@@ -363,7 +369,16 @@ class _FirstVisit extends StatelessWidget {
       color: r.blokKum,
       child: Row(
         children: [
-          Icon(LucideIcons.sparkles, color: r.blokKumMetin),
+          // Tonlu kare kutuda yıldız (MusteriKartiYeni).
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: r.blokKumMetin.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(OmvilaKose.koseMd),
+            ),
+            child: Icon(LucideIcons.sparkles, size: 20, color: r.blokKumMetin),
+          ),
           const SizedBox(width: OmvilaBosluk.bosluk3),
           Expanded(
             child: Column(
@@ -473,7 +488,10 @@ class _PackageCard extends ConsumerWidget {
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: i < used ? r.cizgiGuclu : r.blokMarka,
+                        // Kullanılan seans açık kum tonu (MusteriKarti).
+                        color: i < used
+                            ? r.blokKumMetin.withValues(alpha: 0.14)
+                            : r.blokMarka,
                         borderRadius: BorderRadius.circular(
                           OmvilaKose.koseTam,
                         ),
@@ -533,7 +551,7 @@ class _HistoryRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      row.serviceNames.join(', '),
+                      joinServiceNames(row.serviceNames),
                       style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
                     ),
                     Text(

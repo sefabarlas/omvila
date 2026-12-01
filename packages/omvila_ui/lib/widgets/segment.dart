@@ -63,7 +63,7 @@ class OmvilaSegment<T> extends StatelessWidget {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: OmvilaBosluk.bosluk2,
+                          horizontal: OmvilaBosluk.bosluk1,
                         ),
                         child: Center(
                           child: FittedBox(
@@ -71,7 +71,10 @@ class OmvilaSegment<T> extends StatelessWidget {
                             child: Text(
                               oge.etiket,
                               maxLines: 1,
-                              style: OmvilaYazi.etiket.copyWith(
+                              // bundle.css `.om-seg button`: 14/700; üç
+                              // etiket 1× yazıda aynı boyda kalır.
+                              style: OmvilaYazi.etiketKucuk.copyWith(
+                                fontWeight: FontWeight.w700,
                                 color: oge.deger == secili
                                     ? r.metin
                                     : r.metinIkincil,

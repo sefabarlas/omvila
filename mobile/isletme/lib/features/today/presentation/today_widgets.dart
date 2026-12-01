@@ -56,14 +56,69 @@ class TodayHeader extends StatelessWidget {
           ),
         ),
         if (onNew != null)
-          OmvilaButon(
-            etiket: 'Randevu',
-            ikon: LucideIcons.plus,
-            tur: OmvilaButonTuru.koyu,
-            boyut: OmvilaButonBoyutu.sm,
-            onPressed: newAppointmentEnabled ? onNew : null,
-          ),
+          if (newAppointmentEnabled)
+            OmvilaButon(
+              etiket: 'Randevu',
+              ikon: LucideIcons.plus,
+              tur: OmvilaButonTuru.koyu,
+              boyut: OmvilaButonBoyutu.sm,
+              onPressed: onNew,
+            )
+          else
+            const PassiveNewAppointmentButton(),
       ],
+    );
+  }
+}
+
+/// Salt okunur abonelikte pasif "+ Randevu" (MainSaltOkunur): koyu hap
+/// biçiminde koyu gri zemin ve açık yazı. Tasarımdaki soluk koyu hap yerine
+/// `cizgi-guclu` zemin, `zemin` yazı: iki temada metin kontrastı 4.5:1
+/// üstünde kalır.
+class PassiveNewAppointmentButton extends StatelessWidget {
+  /// Pasif buton.
+  const PassiveNewAppointmentButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: false,
+      label: 'Randevu',
+      excludeSemantics: true,
+      child: Padding(
+        // OmvilaButon sm ile aynı dokunma alanı boşluğu (44).
+        padding: const EdgeInsets.symmetric(
+          vertical: (44 - OmvilaBoyut.kontrolSm) / 2,
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: r.cizgiGuclu,
+            borderRadius: BorderRadius.circular(OmvilaKose.koseTam),
+          ),
+          child: SizedBox(
+            height: OmvilaBoyut.kontrolSm,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: OmvilaBosluk.bosluk4,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(LucideIcons.plus, size: 20, color: r.zemin),
+                  const SizedBox(width: OmvilaBosluk.bosluk2),
+                  Text(
+                    'Randevu',
+                    style: OmvilaYazi.etiketKucuk.copyWith(color: r.zemin),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

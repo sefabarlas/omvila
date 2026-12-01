@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/today/presentation/today_format.dart';
+import 'package:omvila_isletme/features/today/presentation/today_widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/fake_api.dart';
@@ -172,10 +173,28 @@ void main() {
       find.textContaining('Salon salt okunur.', findRichText: true),
       findsOneWidget,
     );
-    final button = tester.widget<OmvilaButon>(
-      find.widgetWithText(OmvilaButon, 'Randevu'),
+    // Pasif "+ Randevu": koyu gri zemin, açık yazı (tasarımdaki desen);
+    // ekran okuyucuya devre dışı buton.
+    expect(find.widgetWithText(OmvilaButon, 'Randevu'), findsNothing);
+    final pill = find.byType(PassiveNewAppointmentButton);
+    expect(
+      tester.getSemantics(pill),
+      matchesSemantics(
+        label: 'Randevu',
+        isButton: true,
+        hasEnabledState: true,
+      ),
     );
-    expect(button.onPressed, isNull);
+    final box = tester.widget<DecoratedBox>(
+      find.descendant(of: pill, matching: find.byType(DecoratedBox)),
+    );
+    final element = tester.element(pill);
+    final r = element.omvilaRenkler;
+    expect((box.decoration as BoxDecoration).color, r.cizgiGuclu);
+    expect(
+      tester.widget<Text>(find.text('Randevu')).style?.color,
+      r.zemin,
+    );
     expect(find.text('Derya Şahin'), findsOneWidget);
   });
 

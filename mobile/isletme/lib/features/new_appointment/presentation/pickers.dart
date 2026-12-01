@@ -42,22 +42,17 @@ class StaffPicker extends StatelessWidget {
               label: 'Fark etmez',
               selected: selected == null,
               onTap: () => onSelect(null),
-              child: Icon(
-                LucideIcons.users,
-                size: 22,
-                color: context.omvilaRenkler.metinIkincil,
-              ),
+              neutral: true,
+              child: (color) => Icon(LucideIcons.users, size: 22, color: color),
             ),
           for (final s in staff)
             _Person(
               label: s.displayName ?? s.fullName.split(' ').first,
               selected: selected == s.id,
               onTap: () => onSelect(s.id),
-              child: Text(
+              child: (color) => Text(
                 initialsOf(s.fullName),
-                style: OmvilaYazi.baslik3.copyWith(
-                  color: context.omvilaRenkler.metin,
-                ),
+                style: OmvilaYazi.baslik3.copyWith(color: color),
               ),
             ),
         ],
@@ -72,16 +67,29 @@ class _Person extends StatelessWidget {
     required this.selected,
     required this.onTap,
     required this.child,
+    this.neutral = false,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final Widget child;
+
+  /// İçerik; verilen renkle çizilir.
+  final Widget Function(Color color) child;
+
+  /// "Fark etmez": seçili değilken nötr zemin.
+  final bool neutral;
 
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
+    // YeniRandevu: seçili nane, seçili olmayan personel kum, "Fark etmez"
+    // nötr.
+    final (background, foreground) = selected
+        ? (r.avatar1Zemin, r.avatar1Metin)
+        : neutral
+        ? (r.zeminIkincil, r.metinIkincil)
+        : (r.avatar2Zemin, r.avatar2Metin);
     return Semantics(
       button: true,
       selected: selected,
@@ -99,14 +107,14 @@ class _Person extends StatelessWidget {
                 height: 56,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: selected ? r.zeminVurguYumusak : r.zeminIkincil,
+                  color: background,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: selected ? r.marka : Colors.transparent,
                     width: 2,
                   ),
                 ),
-                child: child,
+                child: child(foreground),
               ),
               const SizedBox(height: OmvilaBosluk.bosluk1),
               Text(

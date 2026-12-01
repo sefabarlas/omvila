@@ -76,6 +76,8 @@ void main() {
     await h.pumpApp(tester);
 
     expect(find.text('Talepleri anında görün'), findsOneWidget);
+    // BildirimIzni: örnek bildirimin sağ üstünde "şimdi".
+    expect(find.text('şimdi', skipOffstage: false), findsOneWidget);
     await tester.tap(find.text('Şimdi değil'));
     await tester.pumpAndSettle();
     expect(find.text('Bildirimleri aç'), findsOneWidget);
