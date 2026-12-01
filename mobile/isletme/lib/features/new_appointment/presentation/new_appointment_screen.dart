@@ -539,6 +539,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
           child: SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _notify,
+            thumbIcon: switchThumbIcon,
             onChanged: (v) => setState(() => _notify = v),
             title: Text(
               'Müşteriye SMS gönder',

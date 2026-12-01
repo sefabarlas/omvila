@@ -132,6 +132,15 @@ void main() {
     expect(last['filter'], 'WithPackage');
     expect(find.text('“Kaan Yıl” için sonuç yok'), findsOneWidget);
     expect(find.textContaining('“Paketli” filtresi açık.'), findsOneWidget);
+    // MusterilerAramaYok: nötr ikon kutusu; butonlar içeriden, tam genişlik
+    // değil.
+    expect(
+      tester.widget<OmvilaBosDurum>(find.byType(OmvilaBosDurum)).ikonTonu,
+      BosDurumIkonTonu.notr,
+    );
+    final field = tester.getSize(find.byType(TextField)).width;
+    final clear = find.widgetWithText(OmvilaButon, 'Filtreyi temizle');
+    expect(tester.getSize(clear).width, lessThan(field - 40));
 
     await tester.tap(find.text('Filtreyi temizle'));
     await tester.pumpAndSettle();

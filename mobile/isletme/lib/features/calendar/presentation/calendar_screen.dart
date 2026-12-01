@@ -293,6 +293,7 @@ class _DayBody extends StatelessWidget {
             HatchedBox(
               child: OmvilaBosDurum(
                 ikon: LucideIcons.calendarOff,
+                ikonTonu: BosDurumIkonTonu.yuzey,
                 baslik: '${formatDate(date, DateStyle.weekday)} · salon kapalı',
                 aciklama:
                     '${day.closureNote ?? 'Kapalı gün.'} Bu güne randevu '

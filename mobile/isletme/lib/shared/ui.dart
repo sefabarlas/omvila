@@ -488,3 +488,87 @@ InputDecoration phoneDecoration(
   errorText: errorText,
   errorMaxLines: 3,
 );
+
+/// Anahtarın başparmağı kapalıyken de açıktaki boyda (BildirimAyar;
+/// bundle.css `.om-switch-thumb`): Material 3 ikon verilince kapalı
+/// başparmağı büyütür, boş ikon görünmez.
+const switchThumbIcon = WidgetStatePropertyAll<Icon?>(Icon(null));
+
+/// Kesik çizgili çerçeve (Takvim "Bekleme · müsait" kutusu).
+class DashedBorderBox extends StatelessWidget {
+  /// Kutu.
+  const DashedBorderBox({
+    required this.child,
+    required this.color,
+    required this.background,
+    this.radius = OmvilaKose.koseXs,
+    super.key,
+  });
+
+  /// İçerik.
+  final Widget child;
+
+  /// Çizgi rengi.
+  final Color color;
+
+  /// Zemin.
+  final Color background;
+
+  /// Köşe.
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _DashedBorderPainter(
+      color: color,
+      background: background,
+      radius: radius,
+    ),
+    child: child,
+  );
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter({
+    required this.color,
+    required this.background,
+    required this.radius,
+  });
+
+  final Color color;
+  final Color background;
+  final double radius;
+
+  static const _dash = 3.0;
+  static const _gap = 2.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(0.5),
+      Radius.circular(radius),
+    );
+    canvas.drawRRect(rect, Paint()..color = background);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final path = Path()..addRRect(rect);
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        canvas.drawPath(
+          metric.extractPath(distance, distance + _dash),
+          stroke,
+        );
+        distance += _dash + _gap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorderPainter old) =>
+      old.color != color ||
+      old.background != background ||
+      old.radius != radius;
+}
