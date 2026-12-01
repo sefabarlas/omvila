@@ -350,6 +350,15 @@ describe('online randevu akışı', () => {
     expect(lastCall(calls, '/otp/request')).toBeUndefined();
   });
 
+  it('kampanya izninde "(İsteğe bağlı)" ikincil metin renginde (Telefon.png)', async () => {
+    mockBooking();
+    renderFlow(detailsSearch());
+
+    const optional = await screen.findByText('(İsteğe bağlı)');
+    expect(optional.className).toContain('optional');
+    expect(screen.getByRole('checkbox', { name: /kampanyaları.*\(İsteğe bağlı\)/ })).toBeTruthy();
+  });
+
   it('kod hatalıysa kalan deneme hakkını söyler', async () => {
     mockBooking({
       routes: [

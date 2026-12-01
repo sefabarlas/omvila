@@ -2,6 +2,7 @@ import { BookingAvatar, DayStrip, FullDayNotice, TimeSlotGrid } from '@omvila/ui
 import type { TimeSlot } from '@omvila/ui-web/booking';
 import { formatDate, formatTime, withTimeSuffix } from '@omvila/ui-web/format';
 import { daysBetween, toBranchDate } from '@omvila/ui-web/time';
+import { useState } from 'react';
 import { WaitlistForm } from '@/waitlist/WaitlistForm';
 import type { WaitlistChoice } from '@/waitlist/WaitlistForm';
 import type { SlotSearchResult } from '../booking-api';
@@ -24,7 +25,10 @@ interface TimeStepProps {
   onSelectTime: (time: string) => void;
   /** Dolu günden en yakın uygun saate geçiş (kriter 7). */
   onJump: (date: string, time: string) => void;
-  /** Dolu günde "Bekleme listesine katıl" (KK3); telefon doğrulaması sonraki adımda. */
+  /**
+   * "Bekleme listesine katıl" (KK3): dolu günde form doğrudan, uygun saatli günde ızgaranın altındaki
+   * "Uygun saat bulamadınız mı?" bağlantısıyla açılır (Saat.png). Telefon doğrulaması sonraki adımda.
+   */
   onJoinWaitlist: (choice: WaitlistChoice) => void;
 }
 
@@ -40,7 +44,10 @@ function nearest(days: readonly Day[], date: string, nextAvailableUtc: string | 
   return later?.firstSlotUtc ?? nextAvailableUtc;
 }
 
-/** Gün şeridi + saat ızgarası (Saat.png); dolu gün kartı ve bekleme listesi formu (DoluGun.png). */
+/**
+ * Gün şeridi + saat ızgarası (Saat.png); dolu gün kartı ve bekleme listesi formu (DoluGun.png). Uygun saatli
+ * günde ızgaranın altındaki bağlantı aynı formu o gün için açar; kapalı günde ve saatler yüklenirken bağlantı yok.
+ */
 export function TimeStep({
   days,
   maxDate,
@@ -58,6 +65,10 @@ export function TimeStep({
 }: TimeStepProps) {
   const selectedDay = days.find((day) => day.date === date);
   const full = selectedDay !== undefined && !selectedDay.hasAvailability && !selectedDay.isClosed;
+  // Bağlantıyla açılan form hangi gün içinse yalnız o günde açık kalır; gün değişince bağlantı geri gelir.
+  const [waitlistDate, setWaitlistDate] = useState<string | null>(null);
+  const waitlistOpen = date !== null && waitlistDate === date;
+  const canJoinWaitlist = date !== null && selectedDay?.isClosed !== true;
 
   const notice = (() => {
     if (!date) return null;
@@ -119,7 +130,25 @@ export function TimeStep({
       ) : slots === undefined ? (
         <div className={styles.skeleton} aria-hidden="true" />
       ) : (
-        <TimeSlotGrid slots={grid} value={time} onChange={onSelectTime} empty={notice} />
+        <>
+          <TimeSlotGrid slots={grid} value={time} onChange={onSelectTime} empty={notice} />
+          {canJoinWaitlist && waitlistOpen ? (
+            <WaitlistForm date={date} staffName={staffName} onJoin={onJoinWaitlist} focusOnMount />
+          ) : canJoinWaitlist ? (
+            <p className={styles.note}>
+              Uygun saat bulamadınız mı?{' '}
+              <button
+                type="button"
+                className={[styles.linkButton, styles.inlineLink].join(' ')}
+                onClick={() => {
+                  setWaitlistDate(date);
+                }}
+              >
+                Bekleme listesine katılın
+              </button>
+            </p>
+          ) : null}
+        </>
       )}
     </div>
   );

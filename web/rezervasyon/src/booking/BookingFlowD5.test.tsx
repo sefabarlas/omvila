@@ -127,6 +127,54 @@ describe('bekleme listesi (KK3)', () => {
   });
 });
 
+describe('saat ekranından bekleme listesi (Saat.png)', () => {
+  it('ızgaranın altındaki bağlantı seçili gün için katılma formunu açar ve listeye katılır', async () => {
+    const calls = mockBooking({
+      routes: [(request) => (isPath(request, '/waitlist') ? json(201, entryFixture()) : undefined)],
+    });
+    const user = renderFlow(`?step=time&services=${ids.sac}&staff=${ids.defne}&date=2026-11-25`);
+
+    await screen.findByRole('radio', { name: '14:30' });
+    expect(screen.getByText(/Uygun saat bulamadınız mı\?/)).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Bekleme listesine katılın' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Bekleme listesine katılın' }));
+
+    const heading = screen.getByRole('heading', { name: 'Bekleme listesine katılın' });
+    expect(document.activeElement).toBe(heading);
+    expect(screen.queryByRole('button', { name: 'Bekleme listesine katılın' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Akşam' }));
+    await user.click(screen.getByRole('button', { name: 'Bekleme listesine katıl' }));
+
+    expect(await screen.findByText('Çarşamba, 25 Kasım · Akşam')).toBeTruthy();
+    await verifyPhone(user);
+    expect(
+      await screen.findByRole('heading', { name: 'Bekleme listesine katıldınız' }),
+    ).toBeTruthy();
+    const [join] = calledWith(calls, '/waitlist');
+    expect((join?.body as { preferences: unknown }).preferences).toEqual({
+      serviceIds: [ids.sac],
+      preferredStaffId: ids.defne,
+      acceptOtherStaff: false,
+      dates: ['2026-11-25'],
+      timeWindows: ['Evening'],
+    });
+    expect(calledWith(calls, '/appointments')).toHaveLength(0);
+  });
+
+  it('dolu günde bağlantı yok (form doğrudan açık); kapalı günde bağlantı yok', async () => {
+    mockBooking();
+    const user = renderFlow(`?step=time&services=${ids.sac}&staff=${ids.defne}&date=2026-11-29`);
+    await screen.findByRole('radio', { name: '14:30' });
+    expect(screen.queryByText(/Uygun saat bulamadınız mı\?/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Bekleme listesine katılın' })).toBeNull();
+
+    await user.click(await screen.findByRole('radio', { name: '26 Kasım Perşembe, boş saat yok' }));
+    expect(screen.getByRole('heading', { name: 'Bekleme listesine katılın' })).toBeTruthy();
+    expect(screen.queryByText(/Uygun saat bulamadınız mı\?/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Bekleme listesine katılın' })).toBeNull();
+  });
+});
+
 describe('paket kutusu (KK6, KK8)', () => {
   it('Fön paketinden düşülür: "Paketten", "Salonda ödenecek" paket ve kapora düşülmüş; usePackageItems gider', async () => {
     const calls = mockBooking({
