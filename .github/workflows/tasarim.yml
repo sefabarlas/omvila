@@ -1,0 +1,25 @@
+name: tasarim
+
+# Önce tasarım denetimi (docs/standartlar/tasarim-akisi.md § 4): görünümü değiştiren PR ya design/ekranlar/'ı
+# günceller ya açıklamasında "- [x] Tasarım: gerekmedi, çünkü …" yazar. Açıklama düzenlenince yeniden koşar.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  tasarim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Denetimin kendi testleri
+        run: python3 -m unittest scripts/test_check_design_first.py
+      - name: Önce tasarım
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 scripts/check_design_first.py "origin/$BASE_REF"

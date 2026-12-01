@@ -56,6 +56,7 @@ Tasarım değişikliği bir ürün kararı içeriyorsa (yeni özellik, akış de
 ## 4. Denetim
 
 - PR açıklamasında "Tasarım" maddesi işaretlenir: tasarım güncellendi (tuval + görüntü) veya gerekmedi (neden).
+- CI `tasarim` işi (`scripts/check_design_first.py`) görünümü değiştiren dosyalara (web `src/**/*.tsx|css`, Flutter `presentation/`, `shared/`, `app/`, `@omvila/ui-web`, `omvila_ui`; testler hariç) dokunan PR'da `design/ekranlar/` değişikliği arar. Yoksa açıklamada işaretli `- [x] Tasarım: gerekmedi, çünkü <neden>` satırı ister; ikisi de yoksa düşer. Açıklama düzenlenince yeniden koşar.
 - İnceleme ajanı (`/inceleme`) görünümü değiştiren bir diff'te `design/ekranlar/` değişikliğini arar; yoksa ve § 2'deki istisnalara girmiyorsa engelleyici bulgu yazar.
 - Ekranlar e2e'de (`web/*/e2e/ekranlar.e2e.ts`) ve Flutter golden/`integration_test`'lerinde tasarımdaki adla çekilir; fark yan yana gözle karşılaştırılır.
 
