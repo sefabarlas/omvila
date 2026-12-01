@@ -106,3 +106,37 @@ export async function depositSetup(
     await route.fulfill(json({ ...settings, depositAvailable }));
   });
 }
+
+/**
+ * Tam sayfa görüntü için pencereyi belgenin yüksekliğine uzatır. `fullPage` çekim pencereyi büyütmez: `100vh` yüksekliğindeki
+ * yapışkan kenar menü ve `position: fixed` pencere örtüsü pencere yüksekliğinde (900 px; tablette 768/1024 px) kalır, altı
+ * açık zemin görünür. Gerçek tarayıcıda kaydırınca ikisi de görünür alanı kaplar (salon-paneli-2.md G9); bu yüzden kesik
+ * görüntü yöntemin yan etkisidir. Pencere uzayınca `100vh` bağlı öğeler belgeyi büyütebilir; yükseklik sabitlenene dek
+ * tekrarlanır.
+ */
+async function fitViewportToPage(page: Page) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const viewport = page.viewportSize();
+    if (!viewport) return;
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (height <= viewport.height) return;
+    await page.setViewportSize({ width: viewport.width, height });
+    // Yeni yükseklikte yerleşim ve boyama bitsin.
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              resolve();
+            });
+          });
+        }),
+    );
+  }
+}
+
+/** Tam sayfa ekran görüntüsü: `e2e-results/ekranlar/<ad>.png` (pencere önce belgenin yüksekliğine uzatılır). */
+export async function fullPageShot(page: Page, name: string) {
+  await fitViewportToPage(page);
+  await page.screenshot({ path: `e2e-results/ekranlar/${name}.png`, fullPage: true });
+}
