@@ -26,6 +26,8 @@ export interface AccessFakeOptions {
   google?: GoogleCalendarConnection['status'] | 'missing';
   /** Geri dönüşte sunucu state'i reddeder (400 validation_failed). */
   googleCallbackInvalid?: boolean;
+  /** Bağlantıda tam adres yok (alan eklenmeden önce kurulmuş bağlantı; kart maskeliyi gösterir). */
+  googleMaskedOnly?: boolean;
 }
 
 const json = (status: number, body: unknown) =>
@@ -148,11 +150,15 @@ function privacyFixture(mode: 'Standard' | 'Custom'): PrivacySettings {
   };
 }
 
-function connection(status: GoogleCalendarConnection['status']): GoogleCalendarConnection {
+function connection(
+  status: GoogleCalendarConnection['status'],
+  maskedOnly = false,
+): GoogleCalendarConnection {
   return status === 'Active' || status === 'TokenExpired'
     ? {
         status,
         accountEmailMasked: 'de***@gmail.com',
+        ...(status === 'Active' && !maskedOnly ? { accountEmail: 'defne.kaya@gmail.com' } : {}),
         connectedUtc: '2026-11-12T08:30:00Z',
         lastSyncedUtc: '2026-11-25T08:55:00Z',
       }
@@ -256,7 +262,7 @@ export function createAccessFake(options: AccessFakeOptions) {
       }
 
       if (method === 'GET') {
-        return json(200, connection(google));
+        return json(200, connection(google, options.googleMaskedOnly));
       }
 
       if (method === 'DELETE') {
