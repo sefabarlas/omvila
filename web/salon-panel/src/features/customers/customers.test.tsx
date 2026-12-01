@@ -301,9 +301,9 @@ describe('müşteri kartı', () => {
     expect(within(cancelled).getByText('İptal')).toBeTruthy();
     expect(within(cancelled).getByText('—')).toBeTruthy();
     expect(screen.getByText(/Amonyaksız ürün tercih ediyor/)).toBeTruthy();
-    // Randevu ver açık (T-58); paket, KVKK, kayıt işlemleri ve SMS gönder sonraki dilimlerde.
+    // Randevu ver (T-58) ve SMS gönder (T-140; ayrıntısı send-sms.test.tsx) açık.
     expect(screen.getByRole('button', { name: 'Randevu ver' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'SMS gönder' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'SMS gönder' })).toBeTruthy();
   });
 
   it('randevusu olmayan müşteri: boş hâl', async () => {

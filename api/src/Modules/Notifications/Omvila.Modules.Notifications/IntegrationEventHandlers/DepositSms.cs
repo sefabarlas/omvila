@@ -23,25 +23,41 @@ internal sealed class DepositSms(AppointmentSms sms, IBrandBankAccounts bankAcco
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(deposit);
-        if (await bankAccounts.GetActiveAsync(context.BrandId, ct) is not { } account)
+        if (await AwaitingValuesAsync(context, deposit, maskIban: false, ct) is not { } values)
         {
             return false;
         }
 
+        await sms.EnqueueAsync(context, NotificationEvents.DepositAwaiting, values, ct);
+        return true;
+    }
+
+    /// <summary>
+    /// deposit.awaiting değişkenleri (kalan süreyle); aktif hesap yoksa null. <paramref name="maskIban"/> panel önizlemesi içindir
+    /// (müşteri kartı "SMS gönder", T-140): IBAN maskeli yazılır; gönderilen metin her zaman tam IBAN'lıdır.
+    /// </summary>
+    public async Task<Dictionary<string, string>?> AwaitingValuesAsync(
+        AppointmentSmsContext context, AwaitedDepositInfo deposit, bool maskIban, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        ArgumentNullException.ThrowIfNull(deposit);
+        if (await bankAccounts.GetActiveAsync(context.BrandId, ct) is not { } account)
+        {
+            return null;
+        }
+
         var start = context.Appointment.StartUtc;
-        var values = new Dictionary<string, string>(StringComparer.Ordinal)
+        return new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["salon"] = context.Branch.BrandName,
             ["tarih"] = AppointmentSms.Date(context, start),
             ["saat"] = AppointmentSms.Time(context, start),
             ["tutar"] = SmsFormat.Amount(deposit.Amount.AmountMinor),
             ["süre"] = SmsFormat.Duration(deposit.DueUtc - clock.GetCurrentInstant()),
-            ["iban"] = account.Iban.Value,
+            ["iban"] = maskIban ? account.Iban.Masked : account.Iban.Value,
             ["alıcı"] = account.AccountHolderName,
             ["kod"] = deposit.TransferCode,
         };
-        await sms.EnqueueAsync(context, NotificationEvents.DepositAwaiting, values, ct);
-        return true;
     }
 
     /// <summary>

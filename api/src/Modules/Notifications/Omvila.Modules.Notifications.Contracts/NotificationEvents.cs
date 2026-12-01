@@ -64,6 +64,12 @@ public static class NotificationEvents
     public const string AppointmentReminder = "appointment.reminder";
 
     /// <summary>
+    /// Müşteri kartı "SMS gönder" · randevu bağlantısı (T-140): "{salon}: {tarih} {saat} randevunuzun ayrıntısı, değişiklik ve iptal:
+    /// {bağlantı}". Yalnız SMS; sessiz saatte 08:00'e kayar; randevu iptal olunca veya saati değişince bekleyen satır düşer.
+    /// </summary>
+    public const string AppointmentLink = "appointment.link";
+
+    /// <summary>
     /// Değerlendirme daveti (A11; tamamlandıktan ReviewInviteDelayMinutes sonra): "{salon}'teki randevunuz nasıldı? 10 saniyenizi
     /// alır: {d bağlantısı}". Push → SMS; randevu iptal olunca bekleyen satır düşer.
     /// </summary>

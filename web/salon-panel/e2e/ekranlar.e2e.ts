@@ -435,6 +435,55 @@ const screens: ScreenCase[] = [
     setup: customersDemo,
     act: (page) => expect(page.getByRole('table', { name: 'Randevular' })).toBeVisible(),
   },
+  // T-140: "SMS gönder" penceresi tasarımda yok (Modal + Radio deseni); tasarıma eklenince karşılaştırılır.
+  {
+    path: `/musteriler/${demoCustomerId}`,
+    name: 'MusteriKartiSms',
+    heading: 'Selin Öztürk',
+    setup: async (page) => {
+      await customersDemo(page);
+      await page.route(/\/api\/v1\/manage\/customers\/[^/?]+\/sms$/, (route) =>
+        route.fulfill({
+          json: {
+            creditBalance: 842,
+            templates: [
+              {
+                template: 'AppointmentReminder',
+                available: true,
+                appointmentId: '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+                appointmentStartUtc: '2026-11-27T11:30:00Z',
+                timeZone: 'Europe/Istanbul',
+                credits: 1,
+                previewText:
+                  "Hatırlatma: Cum 27 Kas 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: omvila.com/r/K7M2Q9XA",
+              },
+              {
+                template: 'AppointmentLink',
+                available: true,
+                appointmentId: '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+                appointmentStartUtc: '2026-11-27T11:30:00Z',
+                timeZone: 'Europe/Istanbul',
+                credits: 1,
+                previewText:
+                  'Kuaför Defne: Cum 27 Kas 14:30 randevunuzun ayrıntısı, değişiklik ve iptal: omvila.com/r/K7M2Q9XA',
+              },
+              {
+                template: 'DepositReminder',
+                available: false,
+                unavailableReason: 'NoEligibleAppointment',
+              },
+            ],
+          },
+        }),
+      );
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'SMS gönder' }).click();
+      const dialog = page.getByRole('dialog', { name: 'SMS gönder' });
+      await expect(dialog.getByText(/Hatırlatma: Cum 27 Kas/)).toBeVisible();
+      await settle(page);
+    },
+  },
   {
     path: '/bekleme',
     name: 'BeklemeListesi',

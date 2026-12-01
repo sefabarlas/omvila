@@ -22,6 +22,9 @@ import 'package:omvila_api/src/model/customer_package.dart';
 import 'package:omvila_api/src/model/customer_package_page.dart';
 import 'package:omvila_api/src/model/customer_payment_page.dart';
 import 'package:omvila_api/src/model/customer_review_page.dart';
+import 'package:omvila_api/src/model/customer_sms_options.dart';
+import 'package:omvila_api/src/model/customer_sms_send_request.dart';
+import 'package:omvila_api/src/model/customer_sms_send_result.dart';
 import 'package:omvila_api/src/model/customer_summary.dart';
 import 'package:omvila_api/src/model/data_deletion_request_page.dart';
 import 'package:omvila_api/src/model/data_deletion_request_view.dart';
@@ -465,6 +468,84 @@ _responseData = rawData == null ? null : deserialize<CustomerDeletionPreview, Cu
     }
 
     return Response<CustomerDeletionPreview>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Müşteri kartı \&quot;SMS gönder\&quot; penceresi · şablonlar, önizleme ve kalan kontör
+  /// MusteriKarti üst barı \&quot;SMS gönder\&quot; (pencere tasarımda yok; T-140). Serbest metin yoktur, yalnız bilgilendirme şablonları (işlem mesajı, kampanya izni gerekmez; ürün sahibi kararı 1 Aralık 2026). Her şablon için uygun randevu sunucuda seçilir: AppointmentReminder en yakın onaylı (Confirmed) gelecek randevu, AppointmentLink en yakın onaylı veya onay bekleyen gelecek randevu, DepositReminder kapora beklenen en yakın talep (manageRemindDeposit ile aynı kural ve metin, deposit.awaiting). Uygun değilse available&#x3D;false ve unavailableReason döner; önizleme yalnız uygun şablonda döner (kapora metninde IBAN maskeli). Randevu kapsamı: hatırlatma ve bağlantıda calendar.view (personel yalnız kendi randevuları), kaporada appointment.deposit.mark (personel NotPermitted). Salt okunur abonelikte bütün şablonlar SubscriptionReadOnly. İzin: customer.view; kart markada yoksa 404. 
+  ///
+  /// Parameters:
+  /// * [brandCustomerId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CustomerSmsOptions] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CustomerSmsOptions>> manageGetCustomerSmsOptions({ 
+    required String brandCustomerId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/customers/{brandCustomerId}/sms'.replaceAll('{' r'brandCustomerId' '}', brandCustomerId.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CustomerSmsOptions? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<CustomerSmsOptions, CustomerSmsOptions>(rawData, 'CustomerSmsOptions', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CustomerSmsOptions>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1499,6 +1580,108 @@ _responseData = rawData == null ? null : deserialize<CustomerPackage, CustomerPa
     }
 
     return Response<CustomerPackage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Müşteriye şablondan SMS gönder (\&quot;SMS&#39;i gönder\&quot;)
+  /// Seçilen şablonu müşteriye SMS olarak yazar (bildirim outbox&#39;ı; push denenmez, sahte sağlayıcıda infra.dev_sms_log). appointmentId verilmezse sunucu manageGetCustomerSmsOptions ile aynı randevuyu seçer; verilirse müşterinin ve kapsamın randevusu olmalı (değilse 404). Kontör harcar (metnin parça sayısı kadar, gönderimde düşülür); bakiye yetmiyorsa 409 insufficient_credits ve hiçbir şey yazılmaz. Hatırlatma ve bağlantı sessiz saate (22:00–08:00, şube yerel) denk gelirse 08:00&#39;e kaydırılır (deferredUntilUtc); randevu iptal olur veya saati değişirse bekleyen satır düşer. DepositReminder manageRemindDeposit&#39;in aynısıdır: sessiz saate kaydırılmaz, randevu başına bir kez (409 deposit_reminder_already_sent), kapora artık beklenmiyorsa 409 invalid_state_transition / hold_expired, geçmişe DepositReminded yazılır. Hatırlatma ve bağlantı randevu geçmişine yazılmaz. Hatalar: salt okunur abonelik 403 subscription_read_only (T-118 (8) K5); kaporada appointment.deposit.mark yoksa 403 forbidden; uygun randevu yoksa 409 no_eligible_appointment; müşterinin numarası yok veya \&quot;Randevu bilgilendirme SMS&#39;leri\&quot; kapalıysa 409 customer_sms_unavailable. İzin: customer.view (+ yukarıdaki randevu kapsamı). 
+  ///
+  /// Parameters:
+  /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)
+  /// * [brandCustomerId] 
+  /// * [customerSmsSendRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CustomerSmsSendResult] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CustomerSmsSendResult>> manageSendCustomerSms({ 
+    required String idempotencyKey,
+    required String brandCustomerId,
+    required CustomerSmsSendRequest customerSmsSendRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/customers/{brandCustomerId}/sms'.replaceAll('{' r'brandCustomerId' '}', brandCustomerId.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(customerSmsSendRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CustomerSmsSendResult? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<CustomerSmsSendResult, CustomerSmsSendResult>(rawData, 'CustomerSmsSendResult', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CustomerSmsSendResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

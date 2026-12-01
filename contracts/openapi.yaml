@@ -1419,6 +1419,96 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /api/v1/manage/customers/{brandCustomerId}/sms:
+    parameters:
+      - { name: brandCustomerId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [manage-customers]
+      operationId: manageGetCustomerSmsOptions
+      summary: Müşteri kartı "SMS gönder" penceresi · şablonlar, önizleme ve kalan kontör
+      description: |
+        MusteriKarti üst barı "SMS gönder" (pencere tasarımda yok; T-140). Serbest metin yoktur, yalnız bilgilendirme şablonları
+        (işlem mesajı, kampanya izni gerekmez; ürün sahibi kararı 1 Aralık 2026). Her şablon için uygun randevu sunucuda seçilir:
+        AppointmentReminder en yakın onaylı (Confirmed) gelecek randevu, AppointmentLink en yakın onaylı veya onay bekleyen gelecek
+        randevu, DepositReminder kapora beklenen en yakın talep (manageRemindDeposit ile aynı kural ve metin, deposit.awaiting).
+        Uygun değilse available=false ve unavailableReason döner; önizleme yalnız uygun şablonda döner (kapora metninde IBAN maskeli).
+        Randevu kapsamı: hatırlatma ve bağlantıda calendar.view (personel yalnız kendi randevuları), kaporada appointment.deposit.mark
+        (personel NotPermitted). Salt okunur abonelikte bütün şablonlar SubscriptionReadOnly. İzin: customer.view; kart markada yoksa 404.
+      security: [ { manageBearer: [] } ]
+      responses:
+        '200':
+          description: Şablonlar ve kontör
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSmsOptions'
+              example:
+                creditBalance: 842
+                templates:
+                  - template: AppointmentReminder
+                    available: true
+                    appointmentId: 0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01
+                    appointmentStartUtc: '2026-12-03T11:30:00Z'
+                    timeZone: Europe/Istanbul
+                    previewText: "Hatırlatma: Çar 3 Ara 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: omvila.com/r/K7M2Q9XA"
+                    credits: 1
+                  - template: AppointmentLink
+                    available: true
+                    appointmentId: 0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01
+                    appointmentStartUtc: '2026-12-03T11:30:00Z'
+                    timeZone: Europe/Istanbul
+                    previewText: 'Kuaför Defne: Çar 3 Ara 14:30 randevunuzun ayrıntısı, değişiklik ve iptal: omvila.com/r/K7M2Q9XA'
+                    credits: 1
+                  - template: DepositReminder
+                    available: false
+                    unavailableReason: NoEligibleAppointment
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [manage-customers]
+      operationId: manageSendCustomerSms
+      summary: Müşteriye şablondan SMS gönder ("SMS'i gönder")
+      description: |
+        Seçilen şablonu müşteriye SMS olarak yazar (bildirim outbox'ı; push denenmez, sahte sağlayıcıda infra.dev_sms_log). appointmentId
+        verilmezse sunucu manageGetCustomerSmsOptions ile aynı randevuyu seçer; verilirse müşterinin ve kapsamın randevusu olmalı (değilse 404).
+        Kontör harcar (metnin parça sayısı kadar, gönderimde düşülür); bakiye yetmiyorsa 409 insufficient_credits ve hiçbir şey yazılmaz.
+        Hatırlatma ve bağlantı sessiz saate (22:00–08:00, şube yerel) denk gelirse 08:00'e kaydırılır (deferredUntilUtc); randevu iptal
+        olur veya saati değişirse bekleyen satır düşer. DepositReminder manageRemindDeposit'in aynısıdır: sessiz saate kaydırılmaz,
+        randevu başına bir kez (409 deposit_reminder_already_sent), kapora artık beklenmiyorsa 409 invalid_state_transition / hold_expired,
+        geçmişe DepositReminded yazılır. Hatırlatma ve bağlantı randevu geçmişine yazılmaz.
+        Hatalar: salt okunur abonelik 403 subscription_read_only (T-118 (8) K5); kaporada appointment.deposit.mark yoksa 403 forbidden;
+        uygun randevu yoksa 409 no_eligible_appointment; müşterinin numarası yok veya "Randevu bilgilendirme SMS'leri" kapalıysa
+        409 customer_sms_unavailable. İzin: customer.view (+ yukarıdaki randevu kapsamı).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerSmsSendRequest'
+            example:
+              template: AppointmentReminder
+              appointmentId: 0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01
+      responses:
+        '200':
+          description: SMS kuyruğa alındı
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerSmsSendResult'
+              example:
+                template: AppointmentReminder
+                appointmentId: 0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
   /api/v1/manage/customers/{brandCustomerId}/merge:
     parameters:
       - { name: brandCustomerId, in: path, required: true, schema: { type: string, format: uuid } }
@@ -7255,7 +7345,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     Conflict:
-      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded)
+      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -7358,6 +7448,8 @@ components:
         - bank_transaction_duplicate
         - last_owner_required
         - plan_limit_exceeded
+        - no_eligible_appointment
+        - customer_sms_unavailable
     Money:
       type: object
       description: Kuruş cinsinden tutar
@@ -8105,6 +8197,53 @@ components:
       properties:
         serviceName: { type: string, example: Fön }
         fromPackage: { type: boolean, description: Kalem müşterinin paketinden düşüldü }
+    CustomerSmsTemplate:
+      type: string
+      description: 'Müşteri kartı "SMS gönder" şablonu (yalnız bilgilendirme; serbest metin yok). AppointmentReminder = randevu hatırlatma, AppointmentLink = randevu bağlantısı (/r/), DepositReminder = kapora hatırlatma (deposit.awaiting, manageRemindDeposit ile aynı). İstemciler bilinmeyen değeri göstermez'
+      enum: [AppointmentReminder, AppointmentLink, DepositReminder]
+    CustomerSmsUnavailableReason:
+      type: string
+      description: 'Şablon neden seçilemiyor. NoEligibleAppointment = uygun randevu yok (yaklaşan onaylı randevu veya kapora bekleyen talep yok), DepositReminderAlreadySent = bu talep için kapora hatırlatması gönderildi, CustomerSmsUnavailable = numara yok veya "Randevu bilgilendirme SMS''leri" kapalı, NotPermitted = rolün izni yok (kaporada appointment.deposit.mark), SubscriptionReadOnly = salt okunur abonelik. İstemciler bilinmeyen değeri genel "Şu an gönderilemez" olarak gösterir'
+      enum: [NoEligibleAppointment, DepositReminderAlreadySent, CustomerSmsUnavailable, NotPermitted, SubscriptionReadOnly]
+    CustomerSmsTemplateOption:
+      type: object
+      description: '"SMS gönder" penceresinde bir şablon satırı (radyo seçeneği)'
+      required: [template, available]
+      properties:
+        template: { $ref: '#/components/schemas/CustomerSmsTemplate' }
+        available: { type: boolean, description: Seçilebilir mi }
+        unavailableReason: { $ref: '#/components/schemas/CustomerSmsUnavailableReason' }
+        appointmentId: { type: string, format: uuid, description: Mesajın ait olduğu randevu (uygunsa) }
+        appointmentStartUtc: { type: string, format: date-time, description: Randevunun başlangıcı (uygunsa) }
+        timeZone: { $ref: '#/components/schemas/TimeZoneId' }
+        previewText: { type: string, description: 'Gidecek metnin önizlemesi (uygunsa; kapora metninde IBAN maskeli)' }
+        credits: { type: integer, minimum: 1, description: Harcanacak kontör (parça sayısı; uygunsa) }
+        deferredUntilUtc: { type: string, format: date-time, description: 'Şimdi gönderilirse sessiz saat nedeniyle kaydırılacağı an (yalnız hatırlatma ve bağlantıda)' }
+    CustomerSmsOptions:
+      type: object
+      description: '"SMS gönder" penceresi verisi'
+      required: [creditBalance, templates]
+      properties:
+        creditBalance: { type: integer, description: Kalan SMS kontörü }
+        templates:
+          type: array
+          description: Şablonlar sabit sırada (hatırlatma, bağlantı, kapora)
+          items: { $ref: '#/components/schemas/CustomerSmsTemplateOption' }
+    CustomerSmsSendRequest:
+      type: object
+      description: '"SMS''i gönder" gövdesi'
+      required: [template]
+      properties:
+        template: { $ref: '#/components/schemas/CustomerSmsTemplate' }
+        appointmentId: { type: string, format: uuid, description: 'Randevu; verilmezse sunucu şablona uygun en yakın randevuyu seçer' }
+    CustomerSmsSendResult:
+      type: object
+      description: Kuyruğa alınan SMS
+      required: [template, appointmentId]
+      properties:
+        template: { $ref: '#/components/schemas/CustomerSmsTemplate' }
+        appointmentId: { type: string, format: uuid, description: Mesajın ait olduğu randevu }
+        deferredUntilUtc: { type: string, format: date-time, description: 'Sessiz saat nedeniyle gönderileceği an (yoksa hemen gider)' }
     CustomerCreate:
       type: object
       required: [fullName, phone]

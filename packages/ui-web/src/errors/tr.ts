@@ -48,6 +48,9 @@ export const errorMessages: Record<ErrorCode, string> = {
   bank_transaction_duplicate: 'Bu banka referansıyla kayıtlı bir hareket var.',
   last_owner_required: 'İşletmede en az bir işletme sahibi kalmalı.',
   plan_limit_exceeded: 'Markanın personel veya şube sayısı bu planın sınırını aşıyor.',
+  no_eligible_appointment: 'Bu SMS için uygun randevu yok.',
+  customer_sms_unavailable:
+    'Bu müşteriye SMS gönderilemiyor. Numarayı ve SMS tercihini kontrol edin.',
 };
 
 /** Bilinmeyen kod (yeni sunucu, eski istemci) için genel mesaj. */

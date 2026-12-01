@@ -16,7 +16,7 @@ import {
 import { displayStatus } from '@omvila/ui-web/status';
 import { branchToday } from '@omvila/ui-web/time';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { CalendarDays, CalendarPlus, GitMerge, ReceiptText, Trash2 } from 'lucide-react';
+import { CalendarDays, CalendarPlus, GitMerge, Inbox, ReceiptText, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
@@ -45,6 +45,7 @@ import {
   tagTone,
 } from './labels';
 import { MergeCustomersModal } from './MergeCustomersModal';
+import { SendSmsModal } from './SendSmsModal';
 import { customerPackagesQuery } from './records-api';
 
 const breadcrumb = 'Müşteriler / Müşteri kartı';
@@ -53,9 +54,9 @@ const breadcrumb = 'Müşteriler / Müşteri kartı';
  * Müşteri kartı (salon-paneli/MusteriKarti): kimlik, etiketler, metrik blokları (etkin paket kartı dahil), sekmeler
  * (Randevular, Paketler, Ödemeler: payment.collect, Değerlendirmeler: review.view), notlar ve "Kayıt işlemleri"
  * (birleştir: customer.merge, KVKK silme: customer.kvkk). "Randevu ver" yeni randevu ekranını müşteri seçili açar
- * (appointment.create, T-58). "Müşteri since", ilk kanal, tercih ettiği personel, KVKK izinleri ve "SMS gönder"
- * sözleşmede yok; gizli (acik-sorular.md T-57, T-99). "Paket sat" (package.sell) tasarımda yok: "SMS gönder"in yerinde
- * ikincil buton, satış penceresini müşteri seçili açar (T-102).
+ * (appointment.create, T-58). "Müşteri since", ilk kanal, tercih ettiği personel ve KVKK izinleri sözleşmede yok;
+ * gizli (acik-sorular.md T-57, T-99). "Paket sat" (package.sell) satış penceresini müşteri seçili açar (T-102); "SMS gönder"
+ * (customer.view) şablondan SMS penceresini açar (T-140; ürün sahibi kararı: üst barda ikisi birden).
  */
 export function CustomerCardPage({ brandCustomerId }: { brandCustomerId: string }) {
   const api = useApi();
@@ -101,7 +102,7 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
   const api = useApi();
   const [booking, setBooking] = useState(false);
   const [tab, setTab] = useState('randevular');
-  const [dialog, setDialog] = useState<'merge' | 'delete' | 'sell' | null>(null);
+  const [dialog, setDialog] = useState<'merge' | 'delete' | 'sell' | 'sms' | null>(null);
   const packages = useInfiniteQuery(customerPackagesQuery(api, customer.id));
   const active = activePackage(packages.data?.pages.flatMap((page) => page.items) ?? []);
   const tags = cardTags(customer.tags, active !== undefined);
@@ -124,6 +125,16 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
         Paket sat
       </Button>
     ) : null;
+  const smsButton = can('customer.view') ? (
+    <Button
+      icon={<Inbox size={16} aria-hidden="true" />}
+      onClick={() => {
+        setDialog('sms');
+      }}
+    >
+      SMS gönder
+    </Button>
+  ) : null;
   const bookButton =
     can('appointment.create') && branchId ? (
       <NewAppointmentButton
@@ -163,11 +174,12 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
     <Page
       title={customer.fullName}
       context={breadcrumb}
-      {...(sellButton || bookButton
+      {...(sellButton || smsButton || bookButton
         ? {
             action: (
               <div className={styles.topActions}>
                 {sellButton}
+                {smsButton}
                 {bookButton}
               </div>
             ),
@@ -194,6 +206,14 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
       {dialog === 'sell' ? (
         <SellPackageModal
           branchId={branchId}
+          customer={customer}
+          onClose={() => {
+            setDialog(null);
+          }}
+        />
+      ) : null}
+      {dialog === 'sms' ? (
+        <SendSmsModal
           customer={customer}
           onClose={() => {
             setDialog(null);

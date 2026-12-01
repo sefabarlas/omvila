@@ -780,6 +780,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/customers/{brandCustomerId}/sms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Müşteri kartı "SMS gönder" penceresi · şablonlar, önizleme ve kalan kontör
+         * @description MusteriKarti üst barı "SMS gönder" (pencere tasarımda yok; T-140). Serbest metin yoktur, yalnız bilgilendirme şablonları
+         *     (işlem mesajı, kampanya izni gerekmez; ürün sahibi kararı 1 Aralık 2026). Her şablon için uygun randevu sunucuda seçilir:
+         *     AppointmentReminder en yakın onaylı (Confirmed) gelecek randevu, AppointmentLink en yakın onaylı veya onay bekleyen gelecek
+         *     randevu, DepositReminder kapora beklenen en yakın talep (manageRemindDeposit ile aynı kural ve metin, deposit.awaiting).
+         *     Uygun değilse available=false ve unavailableReason döner; önizleme yalnız uygun şablonda döner (kapora metninde IBAN maskeli).
+         *     Randevu kapsamı: hatırlatma ve bağlantıda calendar.view (personel yalnız kendi randevuları), kaporada appointment.deposit.mark
+         *     (personel NotPermitted). Salt okunur abonelikte bütün şablonlar SubscriptionReadOnly. İzin: customer.view; kart markada yoksa 404.
+         */
+        get: operations["manageGetCustomerSmsOptions"];
+        put?: never;
+        /**
+         * Müşteriye şablondan SMS gönder ("SMS'i gönder")
+         * @description Seçilen şablonu müşteriye SMS olarak yazar (bildirim outbox'ı; push denenmez, sahte sağlayıcıda infra.dev_sms_log). appointmentId
+         *     verilmezse sunucu manageGetCustomerSmsOptions ile aynı randevuyu seçer; verilirse müşterinin ve kapsamın randevusu olmalı (değilse 404).
+         *     Kontör harcar (metnin parça sayısı kadar, gönderimde düşülür); bakiye yetmiyorsa 409 insufficient_credits ve hiçbir şey yazılmaz.
+         *     Hatırlatma ve bağlantı sessiz saate (22:00–08:00, şube yerel) denk gelirse 08:00'e kaydırılır (deferredUntilUtc); randevu iptal
+         *     olur veya saati değişirse bekleyen satır düşer. DepositReminder manageRemindDeposit'in aynısıdır: sessiz saate kaydırılmaz,
+         *     randevu başına bir kez (409 deposit_reminder_already_sent), kapora artık beklenmiyorsa 409 invalid_state_transition / hold_expired,
+         *     geçmişe DepositReminded yazılır. Hatırlatma ve bağlantı randevu geçmişine yazılmaz.
+         *     Hatalar: salt okunur abonelik 403 subscription_read_only (T-118 (8) K5); kaporada appointment.deposit.mark yoksa 403 forbidden;
+         *     uygun randevu yoksa 409 no_eligible_appointment; müşterinin numarası yok veya "Randevu bilgilendirme SMS'leri" kapalıysa
+         *     409 customer_sms_unavailable. İzin: customer.view (+ yukarıdaki randevu kapsamı).
+         */
+        post: operations["manageSendCustomerSms"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/customers/{brandCustomerId}/merge": {
         parameters: {
             query?: never;
@@ -4089,7 +4130,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -4914,6 +4955,73 @@ export interface components {
             serviceName: string;
             /** @description Kalem müşterinin paketinden düşüldü */
             fromPackage: boolean;
+        };
+        /**
+         * @description Müşteri kartı "SMS gönder" şablonu (yalnız bilgilendirme; serbest metin yok). AppointmentReminder = randevu hatırlatma, AppointmentLink = randevu bağlantısı (/r/), DepositReminder = kapora hatırlatma (deposit.awaiting, manageRemindDeposit ile aynı). İstemciler bilinmeyen değeri göstermez
+         * @enum {string}
+         */
+        CustomerSmsTemplate: "AppointmentReminder" | "AppointmentLink" | "DepositReminder";
+        /**
+         * @description Şablon neden seçilemiyor. NoEligibleAppointment = uygun randevu yok (yaklaşan onaylı randevu veya kapora bekleyen talep yok), DepositReminderAlreadySent = bu talep için kapora hatırlatması gönderildi, CustomerSmsUnavailable = numara yok veya "Randevu bilgilendirme SMS'leri" kapalı, NotPermitted = rolün izni yok (kaporada appointment.deposit.mark), SubscriptionReadOnly = salt okunur abonelik. İstemciler bilinmeyen değeri genel "Şu an gönderilemez" olarak gösterir
+         * @enum {string}
+         */
+        CustomerSmsUnavailableReason: "NoEligibleAppointment" | "DepositReminderAlreadySent" | "CustomerSmsUnavailable" | "NotPermitted" | "SubscriptionReadOnly";
+        /** @description "SMS gönder" penceresinde bir şablon satırı (radyo seçeneği) */
+        CustomerSmsTemplateOption: {
+            template: components["schemas"]["CustomerSmsTemplate"];
+            /** @description Seçilebilir mi */
+            available: boolean;
+            unavailableReason?: components["schemas"]["CustomerSmsUnavailableReason"];
+            /**
+             * Format: uuid
+             * @description Mesajın ait olduğu randevu (uygunsa)
+             */
+            appointmentId?: string;
+            /**
+             * Format: date-time
+             * @description Randevunun başlangıcı (uygunsa)
+             */
+            appointmentStartUtc?: string;
+            timeZone?: components["schemas"]["TimeZoneId"];
+            /** @description Gidecek metnin önizlemesi (uygunsa; kapora metninde IBAN maskeli) */
+            previewText?: string;
+            /** @description Harcanacak kontör (parça sayısı; uygunsa) */
+            credits?: number;
+            /**
+             * Format: date-time
+             * @description Şimdi gönderilirse sessiz saat nedeniyle kaydırılacağı an (yalnız hatırlatma ve bağlantıda)
+             */
+            deferredUntilUtc?: string;
+        };
+        /** @description "SMS gönder" penceresi verisi */
+        CustomerSmsOptions: {
+            /** @description Kalan SMS kontörü */
+            creditBalance: number;
+            /** @description Şablonlar sabit sırada (hatırlatma, bağlantı, kapora) */
+            templates: components["schemas"]["CustomerSmsTemplateOption"][];
+        };
+        /** @description "SMS'i gönder" gövdesi */
+        CustomerSmsSendRequest: {
+            template: components["schemas"]["CustomerSmsTemplate"];
+            /**
+             * Format: uuid
+             * @description Randevu; verilmezse sunucu şablona uygun en yakın randevuyu seçer
+             */
+            appointmentId?: string;
+        };
+        /** @description Kuyruğa alınan SMS */
+        CustomerSmsSendResult: {
+            template: components["schemas"]["CustomerSmsTemplate"];
+            /**
+             * Format: uuid
+             * @description Mesajın ait olduğu randevu
+             */
+            appointmentId: string;
+            /**
+             * Format: date-time
+             * @description Sessiz saat nedeniyle gönderileceği an (yoksa hemen gider)
+             */
+            deferredUntilUtc?: string;
         };
         CustomerCreate: {
             fullName: string;
@@ -9695,7 +9803,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded) */
+        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
         Conflict: {
             headers: {
                 [name: string]: unknown;
@@ -11335,6 +11443,108 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+        };
+    };
+    manageGetCustomerSmsOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Şablonlar ve kontör */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "creditBalance": 842,
+                     *       "templates": [
+                     *         {
+                     *           "template": "AppointmentReminder",
+                     *           "available": true,
+                     *           "appointmentId": "0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01",
+                     *           "appointmentStartUtc": "2026-12-03T11:30:00Z",
+                     *           "timeZone": "Europe/Istanbul",
+                     *           "previewText": "Hatırlatma: Çar 3 Ara 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: omvila.com/r/K7M2Q9XA",
+                     *           "credits": 1
+                     *         },
+                     *         {
+                     *           "template": "AppointmentLink",
+                     *           "available": true,
+                     *           "appointmentId": "0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01",
+                     *           "appointmentStartUtc": "2026-12-03T11:30:00Z",
+                     *           "timeZone": "Europe/Istanbul",
+                     *           "previewText": "Kuaför Defne: Çar 3 Ara 14:30 randevunuzun ayrıntısı, değişiklik ve iptal: omvila.com/r/K7M2Q9XA",
+                     *           "credits": 1
+                     *         },
+                     *         {
+                     *           "template": "DepositReminder",
+                     *           "available": false,
+                     *           "unavailableReason": "NoEligibleAppointment"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CustomerSmsOptions"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageSendCustomerSms: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "template": "AppointmentReminder",
+                 *       "appointmentId": "0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CustomerSmsSendRequest"];
+            };
+        };
+        responses: {
+            /** @description SMS kuyruğa alındı */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "template": "AppointmentReminder",
+                     *       "appointmentId": "0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CustomerSmsSendResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
         };
     };
     manageMergeCustomers: {

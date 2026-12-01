@@ -176,6 +176,12 @@ lib/src/model/customer_package_status.dart
 lib/src/model/customer_payment_page.dart
 lib/src/model/customer_ref.dart
 lib/src/model/customer_review_page.dart
+lib/src/model/customer_sms_options.dart
+lib/src/model/customer_sms_send_request.dart
+lib/src/model/customer_sms_send_result.dart
+lib/src/model/customer_sms_template.dart
+lib/src/model/customer_sms_template_option.dart
+lib/src/model/customer_sms_unavailable_reason.dart
 lib/src/model/customer_summary.dart
 lib/src/model/data_deletion_request_page.dart
 lib/src/model/data_deletion_request_view.dart

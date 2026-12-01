@@ -156,7 +156,14 @@ internal sealed class AppointmentSms(
         await outbox.CancelPendingAsync(NotificationEvents.ReviewInvite, NotificationReference.ForAppointment(appointmentId), ct);
     }
 
-    /// <summary>Randevunun bekleyen hatırlatmalarını düşürür (bildirimler.md § İptal). Kiracı bağlamı kurulmuş olmalı.</summary>
-    public Task<int> CancelRemindersAsync(Guid appointmentId, CancellationToken ct) =>
-        outbox.CancelPendingAsync(NotificationEvents.AppointmentReminder, NotificationReference.ForAppointment(appointmentId), ct);
+    /// <summary>
+    /// Randevunun bekleyen hatırlatmalarını düşürür (bildirimler.md § İptal); müşteri kartından elle yazılıp sessiz saat nedeniyle
+    /// bekleyen bağlantı SMS'i (appointment.link, T-140) de düşer. Kiracı bağlamı kurulmuş olmalı.
+    /// </summary>
+    public async Task<int> CancelRemindersAsync(Guid appointmentId, CancellationToken ct)
+    {
+        var reference = NotificationReference.ForAppointment(appointmentId);
+        return await outbox.CancelPendingAsync(NotificationEvents.AppointmentReminder, reference, ct)
+            + await outbox.CancelPendingAsync(NotificationEvents.AppointmentLink, reference, ct);
+    }
 }
