@@ -46,6 +46,9 @@ public static class PlatformDefaults
     /// <summary>sureler-ve-ayarlar.md § Bildirim ve iletişim: DailySummaryLocalTime (20:00, şube yerel; "Her akşam 20:00").</summary>
     public const int DailySummaryHour = 20;
 
+    /// <summary>sureler-ve-ayarlar.md § Bildirim ve iletişim: WeeklySummaryLocalTime (pazartesi 09:00, markanın ana şubesinin saat dilimi; T-146).</summary>
+    public const int WeeklySummaryHour = 9;
+
     /// <summary>sureler-ve-ayarlar.md § Bildirim ve iletişim: PushTitleMaxChars (40).</summary>
     public const int PushTitleMaxChars = 40;
 

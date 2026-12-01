@@ -85,6 +85,7 @@ Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-post
 |---|---|
 | `owner.trial_ending` | Deneme bitmeden 3 gün önce |
 | `owner.credits_low` | Kontör eşiğin altına inince (push ile birlikte) |
+| `owner.weekly_summary` | Pazartesi 09:00 (markanın saat dilimi), etkin marka ve `weeklySummaryEmailEnabled` açıksa, hafta başına bir kez. Konu `Geçen hafta {marka}: {n} randevu`; randevu, tamamlanan, gelmeyen, net tahsilat ve önceki haftaya göre değişim; boş haftada `Geçen hafta {marka}: randevu yok` (sayı yok); buton `Raporları aç`. Altbilgide kapatma yolu yazılır (T-145, T-146) |
 | `owner.credits_exhausted` | Bakiye 0 iken SMS atlanınca, marka başına günde en çok bir kez (`notifications.owner_email_sends`). Konu `SMS kontörünüz bitti; SMS'ler gönderilmiyor`; gönderilmeyenler ve süren push; buton `Kontör paketi al` (T-144) |
 | `owner.payment_notice_received` | Salon havaleyi bildirince (yalnız e-posta). Konu `Havale bildiriminiz alındı`; kontör/tutar (varsa), bildirim tarihi, açıklama kodu, dekont eklendi mi, `PaymentNoticeMatchBusinessDays` sözü; buton `Aboneliği aç`. Dekontun adı ve gönderen adı yazılmaz (T-144) |
 | `owner.subscription_payment_failed` | Çekim başarısız / havale gelmedi |

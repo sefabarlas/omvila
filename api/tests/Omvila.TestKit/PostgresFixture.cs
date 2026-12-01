@@ -121,6 +121,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Notifications:MaxAttempts"] = "5",
         ["Notifications:RetryBaseDelaySeconds"] = "30",
         ["Notifications:RetryMaxDelaySeconds"] = "3600",
+        ["Notifications:QueueWeeklySummariesIntervalMinutes"] = "60",
         ["Sales:ExpireCustomerPackagesIntervalMinutes"] = "60",
         ["Customers:DataExport:ProcessIntervalSeconds"] = "60",
         ["Customers:DataExport:ApplyRetentionIntervalMinutes"] = "1440",
