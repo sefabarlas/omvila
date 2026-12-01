@@ -87,7 +87,7 @@ describe('online randevu akışı', () => {
     });
     expect(screen.getByText('60 gün ileriye kadar')).toBeTruthy();
     await user.click(await screen.findByRole('radio', { name: '14:30' }));
-    expect(footer().getByText('Sal 24 Kas · 14:30–15:45')).toBeTruthy();
+    expect(footer().getByText('Salı 24 Kas · 14:30–15:45')).toBeTruthy();
     expect(screen.getByRole('radio', { name: '13:00, dolu' })).toHaveProperty('disabled', true);
     await user.click(footerButton());
 
