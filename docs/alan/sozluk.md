@@ -134,7 +134,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 |---|---|
 | Düzenli | Son 180 günde ≥ 3 tamamlanan randevu |
 | Yeni | İlk ziyaret son 30 günde **veya** hiç tamamlanan randevusu yok |
-| Paketi olan | En az bir `Active` paket |
+| Paketi olan | En az bir `Active` ve kalan seansı olan paket ("Paketli" etiketiyle aynı, T-137) |
 | Gelmeme riski | `NoShowCount >= RiskyCustomerNoShowThreshold` |
 | 60+ gündür gelmeyen | `LastVisitOn < bugün − 60` ve yaklaşan randevu yok |
 | "Ortalama aralık 34 gün" | Son 10 tamamlanan ziyaret arasındaki gün farklarının ortalaması |

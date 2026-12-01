@@ -22,6 +22,9 @@ internal static class CustomerSegments
     public const string RegularTag = "Düzenli";
     public const string NewTag = "Yeni";
 
+    /// <summary>"Paketli": Active ve kalan seansı olan en az bir paket (Sales; T-137).</summary>
+    public const string PackageTag = "Paketli";
+
     public static bool IsNew(CustomerActivity a, LocalDate today) =>
         a.VisitCount == 0 || (a.FirstVisitOn is { } first && first >= today.PlusDays(-NewCustomerDays));
 
@@ -41,10 +44,13 @@ internal static class CustomerSegments
     public static bool IsLapsed(CustomerActivity a, LocalDate today) =>
         a.LastVisitOn is { } last && last < today.PlusDays(-LapsedDays);
 
-    /// <summary>Listedeki etiketler (Musteriler: "Düzenli", "Yeni", "2 kez gelmedi"). "Paketli" Sales modülüyle gelir.</summary>
-    public static IReadOnlyList<string> Tags(CustomerActivity a, LocalDate today, int riskyThreshold)
+    /// <summary>
+    /// Listedeki etiketler, bu sırayla (Musteriler: "Düzenli", "Yeni", "Paketli", "2 kez gelmedi"). Paket bilgisi Sales'tendir;
+    /// çağıran verir.
+    /// </summary>
+    public static IReadOnlyList<string> Tags(CustomerActivity a, LocalDate today, int riskyThreshold, bool hasActivePackage = false)
     {
-        var tags = new List<string>(3);
+        var tags = new List<string>(4);
         if (IsRegular(a, today))
         {
             tags.Add(RegularTag);
@@ -55,11 +61,34 @@ internal static class CustomerSegments
             tags.Add(NewTag);
         }
 
+        if (hasActivePackage)
+        {
+            tags.Add(PackageTag);
+        }
+
         if (IsNoShowRisk(a, riskyThreshold))
         {
             tags.Add($"{a.NoShowCount} kez gelmedi");
         }
 
         return tags;
+    }
+
+    /// <summary>Hesaplanmış etiketlere "Paketli"yi <see cref="Tags"/> ile aynı yere (Düzenli/Yeni'den sonra) bir kez ekler.</summary>
+    public static IReadOnlyList<string> WithPackageTag(IReadOnlyList<string> tags)
+    {
+        ArgumentNullException.ThrowIfNull(tags);
+        if (tags.Contains(PackageTag, StringComparer.Ordinal))
+        {
+            return tags;
+        }
+
+        var at = 0;
+        while (at < tags.Count && (string.Equals(tags[at], RegularTag, StringComparison.Ordinal) || string.Equals(tags[at], NewTag, StringComparison.Ordinal)))
+        {
+            at++;
+        }
+
+        return [.. tags.Take(at), PackageTag, .. tags.Skip(at)];
     }
 }

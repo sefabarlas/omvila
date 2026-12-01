@@ -32,6 +32,7 @@ public static class CustomersModule
         // Platform paneli marka detayı müşteri sayısı (yalnız platform bağlamında).
         services.AddScoped<IPlatformCustomerStats, Infrastructure.PlatformCustomerStats>();
         services.AddScoped<CustomerReader>();
+        services.AddScoped<CustomerSummaryDetails>();
         services.AddScoped<CustomerWriter>();
         services.AddScoped<ICustomerDirectory, CustomerDirectory>();
         // D5 müşteri uygulaması (T-103): hesap, profil, Salonlarım.

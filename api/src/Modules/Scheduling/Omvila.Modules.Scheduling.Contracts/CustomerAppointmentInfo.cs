@@ -12,6 +12,8 @@ namespace Omvila.Modules.Scheduling.Contracts;
 /// <param name="StaffNames">Kalemlerin personel adları (tekrarsız, sırayla).</param>
 /// <param name="TotalAmountMinor">Kopyalanan kalem fiyatlarının toplamı (kuruş).</param>
 /// <param name="CurrencyCode">Para birimi.</param>
+/// <param name="Items">Kalemler (sırayla): hizmet adı ve paketten düşülüp düşülmediği.</param>
+/// <param name="PayableAmountMinor">Toplamdan paketten düşülen (iptal edilmemiş) kalemler çıkarılmış tutar (kuruş).</param>
 public sealed record CustomerAppointmentInfo(
     Guid AppointmentId,
     Guid BranchId,
@@ -21,4 +23,6 @@ public sealed record CustomerAppointmentInfo(
     IReadOnlyList<string> ServiceNames,
     IReadOnlyList<string> StaffNames,
     long TotalAmountMinor,
-    string CurrencyCode);
+    string CurrencyCode,
+    IReadOnlyList<CustomerAppointmentItemInfo> Items,
+    long PayableAmountMinor);
