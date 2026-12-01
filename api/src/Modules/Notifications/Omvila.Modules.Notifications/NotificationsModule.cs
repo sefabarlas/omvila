@@ -90,6 +90,8 @@ public static class NotificationsModule
         services.AddPeriodicJob<QueueWeeklySummaries, NotificationsOptions>(o => Duration.FromMinutes(o.QueueWeeklySummariesIntervalMinutes));
         services.AddIntegrationEventHandler<BrandWeeklySummaryDue, EmailWeeklySummary>();
         services.AddIntegrationEventHandler<UnansweredRequestsDigestReady, EmailUnansweredRequests>();
+        services.AddIntegrationEventHandler<Tenancy.Contracts.BrandEmailAdded, EmailOwnerAboutSetup>();
+        services.AddIntegrationEventHandler<Integrations.Contracts.CalendarLinkDisconnected, EmailOwnerAboutSetup>();
         services.AddIntegrationEventHandler<SmsCreditsLow, EmailCreditsLow>();
         services.AddIntegrationEventHandler<SmsCreditsInsufficient, EmailCreditsLow>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();

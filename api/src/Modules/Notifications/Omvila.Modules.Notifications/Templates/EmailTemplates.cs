@@ -2,6 +2,7 @@ using System.Globalization;
 using NodaTime;
 using Omvila.Infrastructure.Email;
 using Omvila.Modules.Notifications.Contracts;
+using Omvila.Modules.Tenancy.Contracts;
 
 namespace Omvila.Modules.Notifications.Templates;
 
@@ -19,6 +20,7 @@ internal static class EmailTemplates
     public const string BookingPagePath = "ayarlar/rezervasyon";
     public const string CalendarPath = "takvim";
     public const string BookingRulesPath = "ayarlar/randevu-kurallari";
+    public const string StaffPath = "personel";
     private const string WeeklyFooter = "OMVILA · İşletme hesabınızla ilgili bilgilendirme. Haftalık özeti salon panelinde Ayarlar › Bildirimler altından kapatabilirsiniz.";
     private const string TeamNote = "OMVILA ekibinin notu";
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
@@ -301,6 +303,66 @@ internal static class EmailTemplates
             .Button("Ayarları aç", new Uri(panel, BookingRulesPath), primary: false)
             .Build(to, $"Dün {count} randevu talebi yanıtlanmadığı için iptal oldu", NotificationEvents.OwnerUnansweredRequests);
     }
+
+    // Kural: brif C1 (hoş geldiniz; kurulum adımları sözleşme OnboardingChecklist); tasarım EpostaC1Hosgeldiniz
+    public static EmailMessage Welcome(
+        string to, string brandName, Uri bookingUrl, IReadOnlyList<OnboardingProgress> steps, LocalDate? trialEndsOn, Uri panel)
+    {
+        ArgumentNullException.ThrowIfNull(bookingUrl);
+        ArgumentNullException.ThrowIfNull(steps);
+        var remaining = steps.Count(s => !s.Done);
+        var preview = remaining == 0
+            ? "Rezervasyon bağlantınız hazır; kurulum tamam."
+            : $"Rezervasyon bağlantınız hazır; ilk randevuyu almak için {StaffText.Count(remaining)} adım kaldı.";
+        var title = $"{brandName} OMVILA'da";
+        var builder = new EmailBuilder(title, preview)
+            .Paragraph("Merhaba, hesabınız açıldı ve rezervasyon bağlantınız hazır. Kalan adımları tamamladığınızda müşterileriniz online randevu alabilir.")
+            .Summary(EmailTone.Marka, "Rezervasyon bağlantınız", bookingUrl.Host + bookingUrl.AbsolutePath.TrimEnd('/'),
+                "Instagram profilinize, Google işletme kaydınıza ve vitrine koyun.");
+        foreach (var step in steps)
+        {
+            builder.Row(StepName(step.Step), step.Done ? "Tamam" : "Bekliyor");
+        }
+
+        if (trialEndsOn is { } end)
+        {
+            builder.Row("Deneme süresi", $"{Day(end)} tarihine kadar");
+        }
+
+        return builder.Button("Paneli aç", panel)
+            .Button("Bağlantıyı paylaş", new Uri(panel, BookingPagePath), primary: false)
+            .Build(to, title, NotificationEvents.OwnerWelcome);
+    }
+
+    // Kural: brif C11 (Google Takvim bağlantısı koptu; durum-makinesi.md § CalendarLink → TokenExpired); tasarım EpostaC11Takvim
+    public static EmailMessage CalendarDisconnected(string to, string brandName, string staffName, string? accountMasked, LocalDateTime since, Uri panel)
+    {
+        var title = $"{staffName} için Google Takvim bağlantısı koptu";
+        var builder = new EmailBuilder(title, $"{staffName} için randevular Google Takvim'e aktarılmıyor.")
+            .Paragraph($"Merhaba, {brandName} için {staffName} kişisinin Google hesabıyla kurulan bağlantının süresi doldu. OMVILA'daki randevular etkilenmedi.")
+            .Summary(EmailTone.Uyari, "Bağlantı durumu", "Koptu", $"{Day(since.Date)} {SmsFormat.Time(since.TimeOfDay)} itibarıyla",
+                "Bu andan sonraki randevular Google Takvim'e aktarılmıyor.")
+            .Row("Personel", staffName);
+        if (accountMasked is not null)
+        {
+            builder.Row("Google hesabı", accountMasked);
+        }
+
+        return builder.Row("Aktarım", "Tek yönlü · OMVILA'dan Google'a")
+            .Paragraph("Bağlantıyı personelin kendi Google hesabıyla yeniden kurması gerekiyor. Personel sayfasında bağlantı durumunu görebilirsiniz.")
+            .Button("Personeli aç", new Uri(panel, StaffPath))
+            .Build(to, title, NotificationEvents.OwnerCalendarDisconnected);
+    }
+
+    private static string StepName(OnboardingStep step) => step switch
+    {
+        OnboardingStep.BusinessCreated => "İşletme",
+        OnboardingStep.WorkingHours => "Çalışma saatleri",
+        OnboardingStep.Services => "Hizmetler",
+        OnboardingStep.Staff => "Personel",
+        OnboardingStep.ShareBookingLink => "Bağlantıyı paylaşma",
+        _ => step.ToString(),
+    };
 
     private static string Change(long current, long previous) => (current - previous) switch
     {

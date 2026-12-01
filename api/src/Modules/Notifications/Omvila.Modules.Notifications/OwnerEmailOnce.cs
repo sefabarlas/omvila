@@ -10,6 +10,12 @@ namespace Omvila.Modules.Notifications;
 /// </summary>
 internal sealed class OwnerEmailOnce(NotificationsDbContext db, IClock clock)
 {
+    /// <summary>Hiç tekrarlanmayan e-postalar (hoş geldiniz) için sabit damga günü.</summary>
+    private static readonly LocalDate OnceEver = new(2000, 1, 1);
+
+    /// <summary>Marka ve olay başına hiç tekrarlanmayan e-posta (owner.welcome) için damga.</summary>
+    public Task<bool> TryClaimOnceAsync(Guid brandId, string eventCode, CancellationToken ct) => TryClaimAsync(brandId, eventCode, OnceEver, ct);
+
     public async Task<bool> TryClaimAsync(Guid brandId, string eventCode, LocalDate day, CancellationToken ct)
     {
         var now = clock.GetCurrentInstant();
