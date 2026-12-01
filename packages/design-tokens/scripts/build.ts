@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateCss, generateFontsCss, generateTypeScript, scales } from './generate.ts';
 import type { Scale, TokenSource } from './generate.ts';
+import { csharpEmailColorsPath, generateCSharpEmailColors } from './generate-csharp.ts';
 import { generateDart } from './generate-dart.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,6 +28,7 @@ export function outputs(): Record<string, string> {
     'dist/tokens.ts': generateTypeScript(sources),
     'dist/fonts.css': generateFontsCss(sources.panel),
     [dartThemePath]: generateDart(sources.mobil),
+    [csharpEmailColorsPath]: generateCSharpEmailColors(sources.mobil),
   };
   for (const scale of scales) {
     files[`dist/${scale}.css`] = generateCss(scale, sources[scale]);
