@@ -185,6 +185,11 @@ describe('Şube ekle', () => {
       within(dialog).getByRole<HTMLSelectElement>('combobox', { name: 'Çalışma saatleri' })
         .selectedOptions[0]?.textContent,
     ).toBe('İşletme saatleriyle aynı');
+    // salon-paneli/SubeEkle: "Kadıköy'den kopyala" (ayrılma eki şube adına uyar; seçim kutusunda kesilmez).
+    expect(
+      within(dialog).getByRole<HTMLSelectElement>('combobox', { name: 'Hizmet ve fiyatlar' })
+        .selectedOptions[0]?.textContent,
+    ).toBe("Merkez'den kopyala");
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Şube adı' }), 'Moda Sahil');
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'Adres' }), 'Moda Cad. 120');
     await userEvent.type(within(dialog).getByRole('textbox', { name: 'İlçe' }), 'Kadıköy');
@@ -200,6 +205,18 @@ describe('Şube ekle', () => {
       copyWorkingHoursFromBranchId: branchId,
       copyServicePricesFromBranchId: branchId,
     });
+  });
+
+  it('ek güvenli değilse fiyat seçeneği "şubesinden" kalıbıyla', async () => {
+    renderApp('/ayarlar/sube', {
+      session: sessionFixture({ branches: [{ id: branchId, name: 'Nişantaşı' }] }),
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Şube ekle' }));
+    const dialog = screen.getByRole('dialog', { name: 'Şube ekle' });
+    expect(
+      within(dialog).getByRole<HTMLSelectElement>('combobox', { name: 'Hizmet ve fiyatlar' })
+        .selectedOptions[0]?.textContent,
+    ).toBe('Nişantaşı şubesinden kopyala');
   });
 
   it('eksik adres gönderilmez; plan sınırında nedeni yazar', async () => {

@@ -2,13 +2,31 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ApiProblem } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { Banner, Button, Modal, Select, Switch, TextField, useToast } from '@omvila/ui-web/panel';
-import { localDateTimeToUtc } from '@omvila/ui-web/time';
+import { daysBetween, localDateTimeToUtc } from '@omvila/ui-web/time';
+import { useQuery } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
+import { useApi } from '@/app/api-context';
+import { useSession } from '@/app/session';
+import { calendarQuery } from '@/features/calendar/api';
+import type { CalendarAppointment } from '@/features/calendar/api';
 import { useCreateTimeOff } from './api';
 import type { StaffSummary } from './api';
 import styles from './Staff.module.css';
+import {
+  affectedCalendarSearch,
+  affectedTitle,
+  branchScopeSentence,
+  countAffected,
+} from './time-off';
+import type { TimeOffWindow } from './time-off';
+
+/** Takvim sorgusunun en uzun aralığı (manageGetCalendar: en fazla 31 gün). */
+const maxCalendarDays = 31;
+const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value);
+const isTime = (value: string) => /^\d{2}:\d{2}$/.test(value);
 
 const types = [
   { value: 'Leave', label: 'Yıllık izin' },
@@ -50,25 +68,32 @@ const schema = z
 type FormValues = z.infer<typeof schema>;
 
 /**
- * İzin veya tatil ekle (salon-paneli/IzinEkle, kabul kriteri 12). Randevular iptal edilmez; yanıttaki etkilenen
- * randevular şeritte sayılır. İzin bütün şubelerde geçerlidir. Saatli izin şubenin saat diliminden UTC'ye çevrilir.
+ * İzin veya tatil ekle (salon-paneli/IzinEkle, kabul kriteri 12). Randevular iptal edilmez. Kaydetmeden önce seçili
+ * şubenin takviminden kişinin etkilenen randevuları sayılır: varsa uyarı ve "İzni kaydet ve randevulara bak" (kayıttan
+ * sonra kişinin o haftasına gider). Başka şubede etkilenen randevu çıkarsa uyarı kayıttan sonra "Randevulara bak"
+ * bağlantısıyla gelir (T-44 (8)). İzin bütün şubelerde geçerlidir. Saatli izin şubenin saat diliminden UTC'ye çevrilir.
  */
 export function TimeOffModal({
   staff,
   initialStaffId,
+  branchId,
   timeZone,
   today,
   onClose,
 }: {
   staff: readonly StaffSummary[];
   initialStaffId: string;
+  branchId: string;
   timeZone: string;
   today: string;
   onClose: () => void;
 }) {
   const toast = useToast();
+  const api = useApi();
+  const navigate = useNavigate();
+  const { session } = useSession();
   const create = useCreateTimeOff();
-  const [affected, setAffected] = useState<number>();
+  const [saved, setSaved] = useState<readonly Pick<CalendarAppointment, 'startUtc'>[]>();
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -83,7 +108,37 @@ export function TimeOffModal({
     },
   });
   const { errors } = form.formState;
-  const allDay = useWatch({ control: form.control, name: 'allDay' });
+  const [allDay, staffId, fromDate, toDate, start, end] = useWatch({
+    control: form.control,
+    name: ['allDay', 'staffId', 'fromDate', 'toDate', 'start', 'end'],
+  });
+  const lastDate = allDay && toDate !== '' ? toDate : fromDate;
+  const timeWindow: TimeOffWindow | undefined =
+    !allDay && isDate(fromDate) && isTime(start) && isTime(end) && start < end
+      ? {
+          startUtc: localDateTimeToUtc(fromDate, start, timeZone),
+          endUtc: localDateTimeToUtc(fromDate, end, timeZone),
+        }
+      : undefined;
+  const range =
+    isDate(fromDate) &&
+    isDate(lastDate) &&
+    daysBetween(fromDate, lastDate) >= 0 &&
+    daysBetween(fromDate, lastDate) < maxCalendarDays &&
+    (allDay || timeWindow !== undefined);
+  const calendar = useQuery({
+    ...calendarQuery(api, { branchId, from: fromDate, to: lastDate, staffId }),
+    enabled: range,
+  });
+  const expected =
+    range && calendar.data ? countAffected(calendar.data.appointments, staffId, timeWindow) : 0;
+  const goToAppointments = (appointments: readonly Pick<CalendarAppointment, 'startUtc'>[]) => {
+    onClose();
+    void navigate({
+      to: '/takvim',
+      search: affectedCalendarSearch(appointments, staffId, timeZone, fromDate),
+    });
+  };
 
   const onSubmit = form.handleSubmit(async (v) => {
     try {
@@ -105,12 +160,18 @@ export function TimeOffModal({
               note: v.note === '' ? null : v.note,
             },
       });
-      if (result.affectedAppointments.length > 0) {
-        setAffected(result.affectedAppointments.length);
+      const affected = result.affectedAppointments;
+      if (affected.length > 0 && expected === 0) {
+        setSaved(affected);
         return;
       }
 
       toast.show({ tone: 'basari', title: 'İzin eklendi' });
+      if (affected.length > 0) {
+        goToAppointments(affected);
+        return;
+      }
+
       onClose();
     } catch (problem) {
       toast.show({
@@ -120,7 +181,9 @@ export function TimeOffModal({
     }
   });
 
-  const person = staff.find((s) => s.id === form.getValues('staffId'));
+  const person = staff.find((s) => s.id === staffId);
+  const name = person?.fullName ?? '';
+  const scope = branchScopeSentence(session.branches.length);
 
   return (
     <Modal
@@ -128,10 +191,18 @@ export function TimeOffModal({
       onClose={onClose}
       title="İzin veya tatil ekle"
       footer={
-        affected !== undefined ? (
-          <Button variant="primary" onClick={onClose}>
-            Kapat
-          </Button>
+        saved !== undefined ? (
+          <>
+            <Button onClick={onClose}>Kapat</Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                goToAppointments(saved);
+              }}
+            >
+              Randevulara bak
+            </Button>
+          </>
         ) : (
           <>
             <Button onClick={onClose}>Vazgeç</Button>
@@ -142,7 +213,7 @@ export function TimeOffModal({
               loading={create.isPending}
               loadingLabel="Kaydediliyor…"
             >
-              İzni kaydet
+              {expected > 0 ? 'İzni kaydet ve randevulara bak' : 'İzni kaydet'}
             </Button>
           </>
         )
@@ -191,14 +262,18 @@ export function TimeOffModal({
           maxLength={200}
           {...form.register('note')}
         />
-        {affected !== undefined ? (
+        {saved !== undefined || expected > 0 ? (
           <div className={styles.full}>
-            <Banner
-              tone="uyari"
-              title={`Bu tarihlerde ${person?.fullName ?? 'kişinin'} ${String(affected)} randevusu var.`}
-            >
-              İzin kaydedildi. Her randevuyu takvimden başka personele taşıyın veya müşteriyle iptal
-              edin.
+            <Banner tone="uyari" title={affectedTitle(name, saved?.length ?? expected)}>
+              {saved !== undefined
+                ? 'İzin kaydedildi. Her randevuyu takvimden başka personele taşıyın veya müşteriyle iptal edin.'
+                : 'İzni kaydettikten sonra her birini başka personele taşıyın veya müşteriyle iptal edin.'}
+              {scope ? (
+                <>
+                  <br />
+                  {scope}
+                </>
+              ) : null}
             </Banner>
           </div>
         ) : null}

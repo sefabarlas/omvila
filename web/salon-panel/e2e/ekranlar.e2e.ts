@@ -1019,8 +1019,10 @@ const screens: ScreenCase[] = [
       const dialog = page.getByRole('dialog', { name: 'İzin veya tatil ekle' });
       await dialog.getByLabel('Başlangıç').fill('2026-12-02');
       await dialog.getByLabel('Bitiş').fill('2026-12-04');
-      await dialog.getByRole('button', { name: 'İzni kaydet' }).click();
       await expect(dialog.getByText(/5 randevusu var/)).toBeVisible();
+      await expect(
+        dialog.getByRole('button', { name: 'İzni kaydet ve randevulara bak' }),
+      ).toBeVisible();
       await settle(page);
     },
   },

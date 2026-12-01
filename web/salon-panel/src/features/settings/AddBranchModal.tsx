@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
+import { withAblative } from '@omvila/ui-web/format';
 import { Banner, Button, Modal, Select, TextField, useToast } from '@omvila/ui-web/panel';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -58,7 +59,12 @@ export function AddBranchModal({ onClose }: { onClose: () => void }) {
     { value: '', label: 'Sonra gireceğim' },
   ];
   const priceOptions = [
-    ...session.branches.map((b) => ({ value: b.id, label: `${b.name} fiyatlarını kopyala` })),
+    // salon-paneli/SubeEkle: "Kadıköy'den kopyala"; ek güvenli değilse (sayı, kısaltma, "Nişantaşı" gibi iyelikli
+    // bileşik ad olabilecek son sözcük) ek "şube"ye gelir: "Nişantaşı şubesinden kopyala".
+    ...session.branches.map((b) => ({
+      value: b.id,
+      label: `${withAblative(b.name) ?? `${b.name} şubesinden`} kopyala`,
+    })),
     { value: '', label: 'Fiyatları sonra gireceğim' },
   ];
 

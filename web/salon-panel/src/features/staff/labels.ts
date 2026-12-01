@@ -1,3 +1,5 @@
+import { joinNames } from '@/shared/turkish';
+import { dayNames } from '@/features/settings/hours';
 import type { StaffSummary, WeeklyHours } from './api';
 
 const shortDays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
@@ -41,4 +43,31 @@ export function workingSummary(hours: WeeklyHours | undefined): string {
     `${d.intervals[0]?.start ?? ''}–${d.intervals.at(-1)?.end ?? ''}`;
   const same = days.every((d) => span(d) === span(first));
   return `${dayText ?? ''} · ${same ? span(first) : 'farklı saatler'}`;
+}
+
+/**
+ * Şubenin çalışma günleri (PersonelEkle "Çalıştığı şubeler": "Sal–Cmt"): ardışık günler aralık, değilse virgülle; tek
+ * gün tam adıyla ("Pazartesi"). Gün yoksa null.
+ */
+export function workingDays(hours: WeeklyHours | undefined): string | null {
+  const days = [...(hours?.days ?? [])].map((d) => d.dayOfWeek).sort((a, b) => a - b);
+  const first = days[0];
+  const last = days.at(-1);
+  if (first === undefined || last === undefined) {
+    return null;
+  }
+
+  if (days.length === 1) {
+    return dayNames[first - 1] ?? null;
+  }
+
+  const consecutive = days.every((d, i) => i === 0 || d === (days[i - 1] ?? 0) + 1);
+  return consecutive
+    ? `${shortDays[first - 1] ?? ''}–${shortDays[last - 1] ?? ''}`
+    : days.map((d) => shortDays[d - 1]).join(', ');
+}
+
+/** Personel ekle alt bilgisi: ilk şube dışındaki şubelerin saatleri kayıttan sonra girilir. Şube yoksa null. */
+export function otherBranchesNote(branchNames: readonly string[]): string | null {
+  return branchNames.length === 0 ? null : `${joinNames(branchNames)} saatleri kaydettikten sonra`;
 }
