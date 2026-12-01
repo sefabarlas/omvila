@@ -135,7 +135,7 @@ const queue = (state: State) => ({
  * takvim) yansır; `hold_expired`ta sunucu 409 döner (tutma süresi dolmuş, otomatik iptal işi henüz çalışmamış).
  */
 async function approvalDemo(page: Page, outcome: Outcome = 'ok'): Promise<DecisionCall[]> {
-  await overviewDemo(page);
+  await overviewDemo(page, { noShows: false });
   const calls: DecisionCall[] = [];
   let state: State = 'PendingApproval';
   await page.route(/\/api\/v1\/manage\/calendar\?/, async (route) => {
@@ -467,7 +467,7 @@ function depositDetail(state: DepositState, remindedUtc: string | null = null) {
 
 /** Genel bakış ve takvim demosu + kaporalı randevunun ayrıntısı, kuyruğu ve kapora uçları. */
 async function depositDemo(page: Page, initial: DepositState = 'Awaiting'): Promise<DepositCall[]> {
-  await overviewDemo(page);
+  await overviewDemo(page, { noShows: false });
   const calls: DepositCall[] = [];
   let state: DepositState = initial;
   let remindedUtc: string | null = null;
