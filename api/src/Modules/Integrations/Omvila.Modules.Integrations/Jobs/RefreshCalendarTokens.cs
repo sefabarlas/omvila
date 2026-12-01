@@ -1,3 +1,5 @@
+using Omvila.Modules.Integrations.Contracts;
+using Omvila.Infrastructure.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -16,6 +18,7 @@ namespace Omvila.Modules.Integrations.Jobs;
 /// </summary>
 internal sealed partial class RefreshCalendarTokens(
     IntegrationsDbContext db,
+    IOutbox outbox,
     ICalendarProvider provider,
     CalendarTokenProtector protector,
     IOptions<CalendarOptions> options,
@@ -43,7 +46,7 @@ internal sealed partial class RefreshCalendarTokens(
                     link.RefreshAccess(protector.Protect(link.Id, refreshed.AccessToken!), refreshed.ExpiresUtc!.Value);
                     break;
                 case CalendarCallStatus.Revoked:
-                    link.MarkTokenExpired(now);
+                    await DisconnectAsync(link, now, ct);
                     LogDisconnected(logger, link.Id, link.BrandId);
                     break;
                 default:
@@ -52,6 +55,14 @@ internal sealed partial class RefreshCalendarTokens(
         }
 
         await db.SaveChangesAsync(ct);
+    }
+
+    private async Task DisconnectAsync(CalendarLink link, Instant now, CancellationToken ct)
+    {
+        if (link.MarkTokenExpired(now))
+        {
+            await outbox.EnqueueAsync(new CalendarLinkDisconnected(link.BrandId, link.StaffId, link.UserId, link.AccountEmailMasked, now), ct);
+        }
     }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Calendar link {LinkId} of brand {BrandId} lost access (token expired)")]

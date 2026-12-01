@@ -42,9 +42,10 @@
   left: 4%;
   width: 18%;
   aspect-ratio: 1;
-  background: var(--blok-kum);
+  background: var(--dekor-kum);
 
-  /* Tasarımda kum blok koyu zemin üzerinde bir ton kırık (salon-paneli/Kayit). */
+  /* Tasarımda kum blok koyu zemin üzerinde bir ton kırık (salon-paneli/Kayit). Dekor tokenları iki temada aynı
+     (salon-paneli/GirisKoyu: sol panel temadan bağımsız). */
   opacity: 0.9;
   transform: rotate(-6deg);
 }
@@ -54,7 +55,7 @@
   right: -12%;
   width: 52%;
   aspect-ratio: 1;
-  background: var(--vurgu);
+  background: var(--dekor-vurgu);
   transform: rotate(16deg);
 }
 
@@ -65,7 +66,7 @@
   aspect-ratio: 1;
 
   /* Tasarımda nane tonu: marka rengi açılarak (salon-paneli/Kayit). */
-  background: color-mix(in srgb, var(--marka) 70%, var(--marka-ustu));
+  background: var(--dekor-nane);
   opacity: 0.7;
   transform: rotate(-10deg);
 }

@@ -460,6 +460,10 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<Instant?>("ArchiveSoonNotifiedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("archive_soon_notified_utc");
+
                     b.Property<string>("BillingCycle")
                         .IsRequired()
                         .HasMaxLength(10)
@@ -524,6 +528,10 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                     b.Property<LocalDate?>("ReadOnlySince")
                         .HasColumnType("date")
                         .HasColumnName("read_only_since");
+
+                    b.Property<Instant?>("ReadOnlySoonNotifiedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("read_only_soon_notified_utc");
 
                     b.Property<int>("StaffCount")
                         .HasColumnType("integer")

@@ -20,6 +20,7 @@ export const Alanlar = () => (
     />
     <TextField label="Telefon" defaultValue="0532 12" error="Telefon numarası 10 haneli olmalı." />
     <TextField label="Fiyat" suffix="₺" placeholder="450" />
+    <TextField label="Hizmet primi" prefix="%" placeholder="22" />
     <TextField
       label="Ara"
       icon={<Search size={16} />}

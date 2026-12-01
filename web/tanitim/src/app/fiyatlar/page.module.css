@@ -53,8 +53,8 @@
 .badge {
   padding: var(--bosluk-1) var(--bosluk-3);
   border-radius: var(--kose-tam);
-  background: var(--vurgu);
-  color: var(--vurgu-ustu);
+  background: var(--blok-vurgu);
+  color: var(--blok-vurgu-metin);
   font-size: var(--yazi-aciklama-boyut);
   font-weight: 700;
   line-height: var(--yazi-aciklama-satir);
@@ -145,6 +145,10 @@
   border-bottom: 1px solid var(--cizgi);
 }
 
+.package dt {
+  white-space: nowrap;
+}
+
 .package:last-child {
   border-bottom: 0;
 }
@@ -196,6 +200,12 @@
 
   .credits {
     gap: var(--bosluk-6);
+  }
+
+  /* FiyatlarMobil: paket adı ve fiyat metni 390 px'te tek satır. */
+  .package {
+    font-size: var(--yazi-govde-kucuk-boyut);
+    line-height: var(--yazi-govde-kucuk-satir);
   }
 
   .faqTitle {

@@ -2581,6 +2581,7 @@ paths:
               example:
                 reminderOffsetsMinutes: [1440, 120]
                 reviewInviteEnabled: true
+                weeklySummaryEmailEnabled: true
                 templates:
                   - eventCode: appointment.confirmed
                     variant: null
@@ -8735,7 +8736,7 @@ components:
       description: |
         Ayarlar → Bildirimler ve SMS. reminderOffsetsMinutes ve reviewInviteEnabled için kanonik kaynak; BrandSettings'teki aynı adlı alanlar
         aynı saklanan değeri yansıtır (deprecated).
-      required: [reminderOffsetsMinutes, reviewInviteEnabled, templates, version]
+      required: [reminderOffsetsMinutes, reviewInviteEnabled, weeklySummaryEmailEnabled, templates, version]
       properties:
         reminderOffsetsMinutes:
           type: array
@@ -8745,6 +8746,11 @@ components:
           items: { type: integer, minimum: 30, maximum: 4320 }
           example: [1440, 120]
         reviewInviteEnabled: { type: boolean, description: '"Değerlendirme daveti" (randevu tamamlandıktan sonra)' }
+        weeklySummaryEmailEnabled:
+          type: boolean
+          description: |
+            "Haftalık özet e-postası": her pazartesi geçen haftanın özeti işletmenin e-postasına gider (owner.weekly_summary).
+            Varsayılan açık. Diğer işletme e-postaları (abonelik, havale, kontör) kapatılamaz.
         templates:
           type: array
           description: Salonun ezebildiği SMS şablonları
@@ -8763,6 +8769,7 @@ components:
           items: { type: integer, minimum: 30, maximum: 4320 }
           example: [1440, 120]
         reviewInviteEnabled: { type: boolean, description: Değerlendirme daveti açık mı }
+        weeklySummaryEmailEnabled: { type: boolean, description: 'Haftalık özet e-postası açık mı; gönderilmezse değişmez' }
         templates:
           type: array
           description: Değiştirilen şablonlar; gönderilmeyen şablon olduğu gibi kalır

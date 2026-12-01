@@ -134,6 +134,22 @@
     "usage": "`vurgu` dolgusu üzerindeki metin. Beyaz kullanılmaz (kontrast yetmez)."
    },
    {
+    "name": "blok-vurgu",
+    "value": {
+     "light": "{mercan-600}",
+     "dark": "{mercan-600}"
+    },
+    "usage": "Koyu mercan küçük dolgu: tanıtım sitesinde önerilen plan rozeti (`zemin-marka` üzerinde). Üstünde `blok-vurgu-metin`."
+   },
+   {
+    "name": "blok-vurgu-metin",
+    "value": {
+     "light": "{gri-0}",
+     "dark": "{gri-0}"
+    },
+    "usage": "`blok-vurgu` dolgusu üzerindeki metin."
+   },
+   {
     "name": "cizgi",
     "value": {
      "light": "#E3DCCF",

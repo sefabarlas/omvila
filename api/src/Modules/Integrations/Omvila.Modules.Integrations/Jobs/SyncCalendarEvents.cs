@@ -1,3 +1,5 @@
+using Omvila.Modules.Integrations.Contracts;
+using Omvila.Infrastructure.Messaging;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +27,7 @@ namespace Omvila.Modules.Integrations.Jobs;
 /// </summary>
 internal sealed partial class SyncCalendarEvents(
     IntegrationsDbContext db,
+    IOutbox outbox,
     IDbSession session,
     ICalendarProvider provider,
     CalendarTokenProtector protector,
@@ -78,7 +81,7 @@ internal sealed partial class SyncCalendarEvents(
                 : await UpsertAsync(link, access, sync, row, names.TryGetValue(row.BrandCustomerId, out var c) ? c.FullName : null, now, ct);
             if (status == CalendarCallStatus.Revoked)
             {
-                link.MarkTokenExpired(now);
+                await DisconnectAsync(link, now, ct);
                 LogDisconnected(logger, link.Id, link.BrandId);
                 return;
             }
@@ -89,7 +92,7 @@ internal sealed partial class SyncCalendarEvents(
         {
             if (await DeleteAsync(access, orphan, now, ct) == CalendarCallStatus.Revoked)
             {
-                link.MarkTokenExpired(now);
+                await DisconnectAsync(link, now, ct);
                 return;
             }
         }
@@ -159,6 +162,14 @@ internal sealed partial class SyncCalendarEvents(
 
     private static string Hash(CalendarEventData data) =>
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{data.Title}|{data.Description}|{data.StartUtc}|{data.EndUtc}")));
+
+    private async Task DisconnectAsync(CalendarLink link, Instant now, CancellationToken ct)
+    {
+        if (link.MarkTokenExpired(now))
+        {
+            await outbox.EnqueueAsync(new CalendarLinkDisconnected(link.BrandId, link.StaffId, link.UserId, link.AccountEmailMasked, now), ct);
+        }
+    }
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Calendar link {LinkId} of brand {BrandId} lost access during sync (token expired)")]
     private static partial void LogDisconnected(ILogger logger, Guid linkId, Guid brandId);

@@ -12,7 +12,7 @@ internal sealed class NotificationMessageConfiguration : IEntityTypeConfiguratio
         {
             table.HasCheckConstraint("ck_notification_outbox_status", "status IN ('Pending', 'Sent', 'Failed', 'Cancelled', 'Skipped')");
             table.HasCheckConstraint("ck_notification_outbox_category", "category IN ('Transactional', 'Marketing')");
-            table.HasCheckConstraint("ck_notification_outbox_recipient_type", "recipient_type IN ('Customer', 'User', 'Phone')");
+            table.HasCheckConstraint("ck_notification_outbox_recipient_type", "recipient_type IN ('Customer', 'User', 'Phone', 'Email')");
         });
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedNever();

@@ -157,7 +157,7 @@ Tasarımda tek ekran olan Durumlar, uygulamada desenlerin yerleştiği ekranlard
 |---|---|---|---|
 | 1 | Main #1, #2, #4, #6 aynen geçerli (sektör metni, bağlantı metni, yasaklı adlı görüntüler, logo) | Main'deki gibi | Main |
 | 2 | Hero'da kırık görsel → panel ekran görüntüsü; telefon görüntüsü gizli | bilinçli | T-117 (4) |
-| 3 | Deneme şeridindeki iki düğme yan yana → alt alta | **karar: tasarıma dön** | Dar ekranda kırılma; tasarımda 390 px'te yan yana sığıyor · **Karar (1 Ara 2026):** deneme şeridi düğmeleri 390 px'te yan yana |
+| 3 | Deneme şeridindeki iki düğme yan yana → alt alta | **karar: tasarıma dön** | Dar ekranda kırılma; tasarımda 390 px'te yan yana sığıyor · **Karar (1 Ara 2026):** deneme şeridi düğmeleri 390 px'te yan yana · **Düzeltildi (1 Ara 2026):** düğmeler 900 px altında eşit genişlikte yan yana, daha dar ekranda alt alta iner (`src/app/page.module.css`); e2e `duzen.e2e.ts` |
 | 4 | Alt bilgide tema seçici fazladan | bilinçli | T-129 |
 
 ### Fiyatlar
@@ -166,14 +166,14 @@ Tasarımda tek ekran olan Durumlar, uygulamada desenlerin yerleştiği ekranlard
 | 1 | "Salonunuza göre plan" → "İşletmenize göre plan"; "Küçük ve orta salonlar" → "işletmeler" | bilinçli | T-117 (1) |
 | 2 | "[AYLIK FİYAT]", "[KDV NOTU]", "[PLAN SINIRI]", "[FİYAT]" yer tutucuları → "Fiyat yakında açıklanacak", "Personel sınırı / Dahil şube sayısı yakında açıklanacak" | bilinçli | S-14, T-117 (2); köşeli parantezli yer tutucu yasağı (kök AGENTS.md) |
 | 3 | SSS'de beş soru → yalnız "Deneme bitince ne olur?"; cevapta "kartla ya da" yok | bilinçli | T-117 (3), T-06 |
-| 4 | "Önerilen" rozeti koyu mercan zemin + beyaz yazı → açık mercan zemin + koyu yazı | **karar: tasarıma dön** | Kaynak yok; token/kontrast seçimi olabilir · **Karar (1 Ara 2026):** "Önerilen" rozeti koyu mercan + beyaz |
+| 4 | "Önerilen" rozeti koyu mercan zemin + beyaz yazı → açık mercan zemin + koyu yazı | **karar: tasarıma dön** | Kaynak yok; token/kontrast seçimi olabilir · **Karar (1 Ara 2026):** "Önerilen" rozeti koyu mercan + beyaz · **Düzeltildi (1 Ara 2026):** marka ölçeğine `blok-vurgu` / `blok-vurgu-metin` semantik tokenları eklendi (panel ve mobildeki aynı çift, mercan-600 + beyaz, iki temada); rozet bunları kullanır; e2e `duzen.e2e.ts` |
 | 5 | Logo, tema düğmesi, alt bilgi metni ve tema seçici (Main #1, #5, #6) | bilinçli | T-117 (1), T-129, marka README |
 
 ### FiyatlarMobil
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Fiyatlar #1–#5 aynen | bilinçli/belirsiz (Fiyatlar'daki gibi) | Fiyatlar |
-| 2 | Kontör satırlarında "Fiyat yakında açıklanacak" uzun metni iki satıra kırılıyor ("20.000 / SMS" de kırılıyor) | **karar: tasarıma dön** | dilim-06 karşılaştırmasında kayıtlı; fiyat gelince kendiliğinden düzelir. "20.000 SMS"in bölünmemesi (nowrap) yine de iyi olur · **Karar (1 Ara 2026):** "20.000 SMS" bölünmez (nowrap) |
+| 2 | Kontör satırlarında "Fiyat yakında açıklanacak" uzun metni iki satıra kırılıyor ("20.000 / SMS" de kırılıyor) | **karar: tasarıma dön** | dilim-06 karşılaştırmasında kayıtlı; fiyat gelince kendiliğinden düzelir. "20.000 SMS"in bölünmemesi (nowrap) yine de iyi olur · **Karar (1 Ara 2026):** "20.000 SMS" bölünmez (nowrap) · **Düzeltildi (1 Ara 2026):** paket adı `nowrap`; 900 px altında kontör satırı küçük gövde yazısıyla, "Fiyat yakında açıklanacak" 390 px'te tek satır; e2e `duzen.e2e.ts` |
 
 ## Tasarımda olmayan ekranlar
 

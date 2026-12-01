@@ -17,6 +17,8 @@ export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   icon?: ReactNode;
   /** Birim: ₺, dk. */
   suffix?: string;
+  /** Sayıdan önce yazılan işaret: yüzde ("%30"; Türkçede yüzde işareti başta). */
+  prefix?: string;
 }
 
 /** Etiketli tek satır giriş alanı. Placeholder gerçek bir örnektir, etiketin tekrarı değildir. */
@@ -27,6 +29,7 @@ export function TextField({
   hideLabel = false,
   icon,
   suffix,
+  prefix,
   id,
   className,
   ...rest
@@ -46,12 +49,18 @@ export function TextField({
             {icon}
           </span>
         ) : null}
+        {prefix ? (
+          <span className={styles.prefix} aria-hidden="true">
+            {prefix}
+          </span>
+        ) : null}
         <input
           id={inputId}
           className={classNames(
             styles.input,
             icon !== undefined && styles.hasIcon,
             suffix !== undefined && styles.hasSuffix,
+            prefix !== undefined && styles.hasPrefix,
           )}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? hintId : undefined}

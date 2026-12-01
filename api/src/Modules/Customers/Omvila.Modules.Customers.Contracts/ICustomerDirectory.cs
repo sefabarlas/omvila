@@ -33,6 +33,15 @@ public interface ICustomerDirectory
     /// <param name="ct">İptal belirteci.</param>
     Task<IReadOnlyDictionary<Guid, CustomerDisplayInfo>> GetDisplayInfoAsync(Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, CancellationToken ct);
 
+    /// <summary>
+    /// Randevu e-postalarının alıcısı (bildirimler.md appointment.*.email; T-149): kartın bağlı olduğu kişinin e-postası (müşteri
+    /// uygulaması profili veya içe aktarma). Kart etkin değilse (birleşmiş, anonim) veya e-posta yoksa null. Adres salona gösterilmez.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="brandCustomerId">Kart.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<string?> GetAppointmentEmailAsync(Guid brandId, Guid brandCustomerId, CancellationToken ct);
+
     /// <summary>Sayaçları günceller (tamamlanan ziyaret, iptal, gelmeme). Kart yoksa not_found.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="brandCustomerId">Kart.</param>
