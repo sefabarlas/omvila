@@ -124,7 +124,7 @@ export function ServicesPage() {
       {services.length === 0 ? (
         <ServicesEmpty
           industryLabel={industryLabel}
-          templateCount={templates.length}
+          templates={templates}
           onTemplates={() => {
             setDialog({ kind: 'templates' });
           }}
@@ -174,6 +174,7 @@ export function ServicesPage() {
           categories={categories}
           staff={staff}
           depositAvailable={depositAvailable}
+          brandRequiresApproval={settingsResult.data.requiresApproval}
           onClose={close}
         />
       ) : null}
@@ -184,6 +185,7 @@ export function ServicesPage() {
             categories={categories}
             staff={staff}
             depositAvailable={depositAvailable}
+            brandRequiresApproval={settingsResult.data.requiresApproval}
             branchPrice={
               multiBranch && branchId
                 ? {
@@ -277,6 +279,7 @@ function EditService({
   categories: readonly ServiceCategory[];
   staff: readonly StaffSummary[];
   depositAvailable: boolean;
+  brandRequiresApproval: boolean;
   branchPrice: BranchPriceContext | undefined;
   onClose: () => void;
 }) {

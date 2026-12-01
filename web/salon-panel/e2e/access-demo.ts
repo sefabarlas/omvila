@@ -152,11 +152,29 @@ export async function twoBranchSession(page: Page) {
 }
 
 /**
- * IzinEkle: izin kaydı seçilen tarihlerde beş randevuyu etkiler (tasarımdaki "Bu tarihlerde … 5 randevusu var");
- * etkilenen randevu Prism örneğinden çoğaltılır.
+ * IzinEkle (tasarımdaki "Bu tarihlerde … 5 randevusu var", "İzin her iki şubede de geçerlidir."): iki şubeli sahip
+ * oturumu; seçilen tarihlerde kişinin takviminde beş randevu (Prism örneğindeki blok çoğaltılır) ve izin kaydı aynı beş
+ * randevuyu etkiler. Uyarı kaydetmeden önce görünür.
  */
 export async function timeOffDemo(page: Page) {
   await staffDemo(page);
+  await twoBranchSession(page);
+  const five = (sample: Record<string, unknown> | undefined, staffId: string | null) =>
+    Array.from({ length: 5 }, (_, i) => ({
+      ...sample,
+      appointmentId: `0193a1b2-7c4d-7e00-9a11-3f5e2a6b8d0${String(i)}`,
+      itemId: `0193a1b2-7c4d-7e00-9a11-3f5e2a6b8e0${String(i)}`,
+      staffId,
+      status: 'Confirmed',
+      startUtc: `2026-12-0${String(2 + (i % 3))}T${String(7 + i).padStart(2, '0')}:00:00Z`,
+      endUtc: `2026-12-0${String(2 + (i % 3))}T${String(8 + i).padStart(2, '0')}:00:00Z`,
+    }));
+  await page.route(/\/api\/v1\/manage\/calendar\?/, async (route) => {
+    const staffId = new URL(route.request().url()).searchParams.get('staffIds');
+    const response = await route.fetch();
+    const view = (await response.json()) as { appointments: Record<string, unknown>[] };
+    await route.fulfill(corsJson({ ...view, appointments: five(view.appointments[0], staffId) }));
+  });
   await page.route(/\/api\/v1\/manage\/staff\/[^/]+\/time-off$/, async (route) => {
     if (route.request().method() !== 'POST') {
       await route.fallback();
@@ -166,11 +184,14 @@ export async function timeOffDemo(page: Page) {
     const response = await route.fetch();
     const created = (await response.json()) as {
       timeOff: unknown;
-      affectedAppointments: unknown[];
+      affectedAppointments: Record<string, unknown>[];
     };
-    const sample = created.affectedAppointments[0];
+    const staffId = /staff\/([^/]+)\/time-off/.exec(route.request().url())?.[1] ?? null;
     await route.fulfill(
-      corsJson({ ...created, affectedAppointments: Array.from({ length: 5 }, () => sample) }, 201),
+      corsJson(
+        { ...created, affectedAppointments: five(created.affectedAppointments[0], staffId) },
+        201,
+      ),
     );
   });
 }

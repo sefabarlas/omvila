@@ -4,16 +4,20 @@ import { personelRenkleri } from '@omvila/design-tokens';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { formatDuration, parseMobilePhone } from '@omvila/ui-web/format';
 import { Banner, Button, Drawer, Select, Switch, TextField, useToast } from '@omvila/ui-web/panel';
+import { useQueries } from '@tanstack/react-query';
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import type { ManageSession } from '@/app/api';
+import { useApi } from '@/app/api-context';
 import { useSession } from '@/app/session';
 import { CheckboxGroup } from '@/shared/CheckboxGroup';
 import type { Service } from '@/features/services/api';
+import { workingHoursQuery } from '@/features/settings/branch-api';
 import { useCreateStaff } from './api';
 import type { StaffDetail } from './api';
+import { otherBranchesNote, workingDays } from './labels';
 import styles from './Staff.module.css';
 
 const schema = z
@@ -117,9 +121,22 @@ export function AddStaffDrawer({
     },
   });
   const { errors } = form.formState;
-  const phone = useWatch({ control: form.control, name: 'phone' });
+  const api = useApi();
+  const [phone, branchIds] = useWatch({ control: form.control, name: ['phone', 'branchIds'] });
   const multiBranch = session.branches.length > 1;
-  const branchName = session.branches.find((b) => b.id === branchId)?.name ?? '';
+  const nameOf = (id: string | undefined) => session.branches.find((b) => b.id === id)?.name;
+  // Saatler ilk seçilen şubeden kopyalanır (sunucu: birincil şube); diğerlerinin saatleri kayıttan sonra girilir.
+  const hoursBranchName = nameOf(branchIds[0]) ?? nameOf(branchId) ?? '';
+  const footNote = multiBranch
+    ? otherBranchesNote(branchIds.slice(1).flatMap((id) => nameOf(id) ?? []))
+    : null;
+  // Şubenin çalışma günleri ("Sal–Cmt") şube saatlerinden; okunamazsa yazılmaz.
+  const branchHours = useQueries({
+    queries: session.branches.map((b) => ({
+      ...workingHoursQuery(api, b.id),
+      enabled: multiBranch,
+    })),
+  });
 
   const onSubmit = form.handleSubmit(async (values) => {
     try {
@@ -170,10 +187,12 @@ export function AddStaffDrawer({
   return (
     <Drawer
       open
+      size="lg"
       onClose={onClose}
       title="Personel ekle"
       footer={
         <>
+          {footNote ? <p className={styles.footNote}>{footNote}</p> : null}
           <Button onClick={onClose}>Vazgeç</Button>
           <Button
             variant="primary"
@@ -263,13 +282,20 @@ export function AddStaffDrawer({
             <CheckboxGroup
               control={form.control}
               name="branchIds"
-              options={session.branches.map((branch) => ({ value: branch.id, label: branch.name }))}
+              options={session.branches.map((branch, index) => {
+                const days = workingDays(branchHours[index]?.data);
+                return {
+                  value: branch.id,
+                  label: branch.name,
+                  ...(days ? { description: days } : {}),
+                };
+              })}
             />
             {errors.branchIds?.message ? <p role="alert">{errors.branchIds.message}</p> : null}
           </fieldset>
         ) : null}
         <Select
-          label={multiBranch ? 'Çalışma saatleri' : `${branchName} çalışma saatleri`}
+          label={`${hoursBranchName} çalışma saatleri`}
           options={[
             { value: 'yes', label: 'İşletme saatleriyle aynı' },
             { value: 'no', label: 'Sonra gireceğim' },
@@ -279,7 +305,7 @@ export function AddStaffDrawer({
         <TextField
           label="Hizmet primi"
           inputMode="decimal"
-          suffix="%"
+          prefix="%"
           error={errors.commission?.message}
           {...form.register('commission')}
         />

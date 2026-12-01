@@ -1,10 +1,12 @@
 import { Button, EmptyState } from '@omvila/ui-web/panel';
 import { Clock, Plus, Scissors, Sparkles, Tag, Wallet } from 'lucide-react';
+import type { ServiceTemplate } from './api';
+import { templateTeaser } from './labels';
 import styles from './Services.module.css';
 
 export interface ServicesEmptyProps {
   industryLabel: string;
-  templateCount: number;
+  templates: readonly Pick<ServiceTemplate, 'name'>[];
   onTemplates: () => void;
   onBlank: () => void;
 }
@@ -12,7 +14,7 @@ export interface ServicesEmptyProps {
 /** salon-paneli/HizmetlerBos: hazır liste önerisi ve boş hizmet. */
 export function ServicesEmpty({
   industryLabel,
-  templateCount,
+  templates,
   onTemplates,
   onBlank,
 }: ServicesEmptyProps) {
@@ -25,7 +27,7 @@ export function ServicesEmpty({
         description="Online randevu için en az bir hizmet gerekir. Her hizmetin süresi, fiyatı ve kimlerin yaptığı olur."
         actions={
           <>
-            {templateCount > 0 ? (
+            {templates.length > 0 ? (
               <Button
                 variant="primary"
                 icon={<Sparkles size={16} aria-hidden="true" />}
@@ -41,12 +43,12 @@ export function ServicesEmpty({
         }
       />
       <div className={styles.tips}>
-        {templateCount > 0 ? (
+        {templates.length > 0 ? (
           <div className={styles.tip}>
             <Scissors size={18} className={styles.tipIcon} aria-hidden="true" />
             <div>
               <p className={styles.tipTitle}>{industryLabel} hazır listesi</p>
-              <p className={styles.tipText}>{templateCount} hizmet; fiyatları siz girersiniz.</p>
+              <p className={styles.tipText}>{templateTeaser(templates)}</p>
             </div>
           </div>
         ) : null}

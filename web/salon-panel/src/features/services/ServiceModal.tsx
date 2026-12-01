@@ -18,6 +18,7 @@ import {
   totalMinutes,
 } from './service-form';
 import type { ServiceFormValues } from './service-form';
+import { approvalOptions } from './labels';
 import styles from './Services.module.css';
 import { StagesEditor } from './StagesEditor';
 
@@ -35,6 +36,8 @@ export interface ServiceModalProps {
   categories: readonly ServiceCategory[];
   staff: readonly StaffSummary[];
   depositAvailable: boolean;
+  /** Markanın onay ayarı (BrandSettings.requiresApproval): "Genel ayara uy (onaysız)"; yoksa parantezsiz. */
+  brandRequiresApproval?: boolean | undefined;
   /** Birden çok şubede düzenlerken seçili şubenin fiyatı (kabul kriteri 9). */
   branchPrice?: BranchPriceContext;
   /** 412 sonrası "Yenile": güncel kayıt okunur ve pencere onunla yeniden kurulur. */
@@ -48,12 +51,6 @@ const depositModes = [
   { value: 'Never', label: 'İsteme' },
 ];
 
-const approvals = [
-  { value: 'inherit', label: 'Genel ayara uy' },
-  { value: 'yes', label: 'Onay gereksin' },
-  { value: 'no', label: 'Onaysız' },
-];
-
 /**
  * Hizmet ekle / düzenle (salon-paneli/HizmetEkle). Aşama varsa süre aşama toplamıdır. Kapora alanları görünür ama
  * IBAN yoksa pasif (dilim-01). Oda veya cihaz Dilim 1'de gizli. Açıkken bağlanır; her açılışta yeni Idempotency-Key.
@@ -64,6 +61,7 @@ export function ServiceModal({
   categories,
   staff,
   depositAvailable,
+  brandRequiresApproval,
   branchPrice,
   onReload,
   onClose,
@@ -137,7 +135,7 @@ export function ServiceModal({
   return (
     <Modal
       open
-      size="lg"
+      size="xl"
       onClose={onClose}
       title={service ? 'Hizmeti düzenle' : 'Hizmet ekle'}
       footer={
@@ -292,7 +290,7 @@ export function ServiceModal({
           className={styles.span2}
           label="Kapora tutarı"
           inputMode="decimal"
-          suffix={depositKind === 'amount' ? '₺' : '%'}
+          {...(depositKind === 'amount' ? { suffix: '₺' } : { prefix: '%' })}
           disabled={!depositAvailable || depositMode !== 'Always'}
           error={errors.depositValue?.message}
           {...form.register('depositValue')}
@@ -333,7 +331,7 @@ export function ServiceModal({
         <Select
           className={styles.span3}
           label="Onay gereksin mi?"
-          options={approvals}
+          options={approvalOptions(brandRequiresApproval)}
           {...form.register('approval')}
         />
         <div className={`${styles.group ?? ''} ${styles.full ?? ''}`}>

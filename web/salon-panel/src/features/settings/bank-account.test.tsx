@@ -178,4 +178,22 @@ describe('Hizmet formu kapora alanı', () => {
     ).toBe(false);
     expect(within(dialog).queryByText('Kapora için IBAN gerekir.')).toBeNull();
   });
+
+  // Kural: salon-paneli/HizmetEkle "%30": yüzde işareti başta, tutarda "₺" sonda; onay seçeneğinde markanın ayarı.
+  it('yüzde kaporada işaret başta; genel onay ayarı parantezde', async () => {
+    renderApp('/hizmetler', { withServices: true, depositAvailable: true });
+    await screen.findByRole('table', { name: 'Hizmetler' });
+    await userEvent.click(screen.getByRole('button', { name: 'Hizmet ekle' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Hizmet ekle' });
+    expect(within(dialog).getByRole('option', { name: 'Genel ayara uy (onaysız)' })).toBeTruthy();
+    await userEvent.selectOptions(
+      within(dialog).getByRole('combobox', { name: 'Kapora' }),
+      'Always',
+    );
+    const amount = within(dialog).getByRole('textbox', { name: 'Kapora tutarı' });
+    expect(amount.nextElementSibling?.textContent).toBe('₺');
+    await userEvent.click(within(dialog).getByText('Yüzde', { exact: true }));
+    expect(amount.previousElementSibling?.textContent).toBe('%');
+    expect(amount.nextElementSibling).toBeNull();
+  });
 });

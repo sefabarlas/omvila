@@ -140,6 +140,7 @@ export function StaffPage() {
         <TimeOffModal
           staff={people}
           initialStaffId={selected.id}
+          branchId={branchId}
           timeZone={defaultTimeZone}
           today={today}
           onClose={close}

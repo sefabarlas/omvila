@@ -21,7 +21,9 @@ describe('boş hizmet listesi', () => {
     renderApp('/hizmetler', { calls });
     expect(await screen.findByRole('heading', { name: 'İlk hizmetinizi ekleyin' })).toBeTruthy();
     expect(screen.getByText('Merkez fiyatları')).toBeTruthy();
-    expect(await screen.findByText('3 hizmet; fiyatları siz girersiniz.')).toBeTruthy();
+    expect(
+      await screen.findByText('Saç kesimi, fön ve boya: 3 hizmet; fiyatları siz girersiniz.'),
+    ).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Hazır listeden başla' }));
     const dialog = await screen.findByRole('dialog', { name: 'Kuaför hazır listesi' });
     expect(

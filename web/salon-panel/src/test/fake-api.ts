@@ -709,7 +709,12 @@ export function fakeFetch({
         const created = await body();
         return json(201, {
           timeOff: { id: '0193a8f0-0000-7000-8000-0000000000aa', staffId: person.id, ...created },
-          affectedAppointments: Array.from({ length: affectedAppointments }, () => ({})),
+          affectedAppointments: Array.from({ length: affectedAppointments }, (_, i) => ({
+            appointmentId: `0193a8f0-0000-7000-8000-00000000af0${String(i)}`,
+            staffId: person.id,
+            startUtc: `2026-12-0${String(2 + (i % 2))}T08:00:00Z`,
+            endUtc: `2026-12-0${String(2 + (i % 2))}T09:00:00Z`,
+          })),
         });
       }
     }
@@ -733,6 +738,17 @@ export function fakeFetch({
       return request.method === 'GET'
         ? json(200, branchFixture)
         : (saveFailure() ?? json(200, { ...branchFixture, ...(await body()), version: '6' }));
+    }
+
+    // İkinci şube (Nişantaşı) yalnız pazartesi açık (salon-paneli/PersonelEkle "Pazartesi").
+    if (
+      path === `/api/v1/manage/branches/${secondBranchId}/working-hours` &&
+      request.method === 'GET'
+    ) {
+      return json(200, {
+        days: [{ dayOfWeek: 1, intervals: [{ start: '10:00', end: '19:00' }] }],
+        version: '3',
+      });
     }
 
     if (path === `${branchBase}/working-hours`) {
