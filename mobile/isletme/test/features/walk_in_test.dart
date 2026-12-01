@@ -104,7 +104,11 @@ void main() {
     expect(find.text('Randevusuz gelenler'), findsOneWidget);
     expect(find.text('BEKLEYEN'), findsOneWidget);
     expect(find.text('kişi'), findsOneWidget);
-    expect(find.text('~35 dk'), findsOneWidget);
+    // Sira tasarımı: büyük "~35", küçük "dk", altında "tahmini bekleme".
+    expect(find.text('YENİ GELEN İÇİN'), findsOneWidget);
+    expect(find.text('~35'), findsOneWidget);
+    expect(find.text('dk'), findsOneWidget);
+    expect(find.text('tahmini bekleme'), findsOneWidget);
     // generatedUtc 09:10, katılma 08:58.
     expect(
       find.text("Saç kesimi · Zeynep · 12 dk'dır bekliyor"),
@@ -130,6 +134,16 @@ void main() {
     expect(
       find.text('Tahmini bekleme ~35 dk · önünde 3 kişi var.'),
       findsOneWidget,
+    );
+
+    // SiraEkle: yardım metni alanın sol kenarıyla hizalı.
+    expect(
+      tester
+          .getTopLeft(
+            find.text('Telefon isteğe bağlı; girilirse sıra gelince SMS gider'),
+          )
+          .dx,
+      tester.getTopLeft(_field('Ad')).dx,
     );
 
     await tester.enterText(_field('Ad'), 'Burak');

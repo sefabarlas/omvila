@@ -168,12 +168,7 @@ class _QueueContent extends ConsumerWidget {
                   aciklama: 'kişi',
                 ),
               ),
-              Expanded(
-                child: StatTile(
-                  label: 'Yeni gelen için',
-                  value: wait == null ? '—' : '~$wait dk',
-                ),
-              ),
+              Expanded(child: _WaitTile(minutes: wait)),
             ],
           ),
         ),
@@ -364,6 +359,77 @@ class _TicketCardState extends ConsumerState<_TicketCard> {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "YENİ GELEN İÇİN ~35 dk tahmini bekleme" (Sira tasarımı): yükseltilmiş
+/// yüzeyde büyük değer, küçük birim ve alt satır. Süre sunucunun tahmini.
+class _WaitTile extends StatelessWidget {
+  const _WaitTile({required this.minutes});
+
+  final int? minutes;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    final wait = minutes;
+    final radius = BorderRadius.circular(OmvilaKose.koseXl);
+    return Semantics(
+      container: true,
+      label: wait == null
+          ? 'Yeni gelen için tahmini bekleme yok'
+          : 'Yeni gelen için ~$wait dk tahmini bekleme',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.all(OmvilaBosluk.bosluk4),
+        decoration: BoxDecoration(
+          color: r.zeminYukseltilmis,
+          borderRadius: radius,
+          boxShadow: context.omvilaGolgeler.golgeSm,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              toUpperTr('Yeni gelen için'),
+              style: OmvilaYazi.aciklama.copyWith(
+                color: r.metin,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.6,
+              ),
+            ),
+            const SizedBox(height: OmvilaBosluk.bosluk2),
+            if (wait == null)
+              Text('—', style: OmvilaYazi.metrik.copyWith(color: r.metin))
+            else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Flexible(
+                    child: Text(
+                      '~$wait',
+                      style: OmvilaYazi.metrik.copyWith(color: r.metin),
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  Text(
+                    'dk',
+                    style: OmvilaYazi.baslik3.copyWith(
+                      color: r.metin,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
+              ),
+            Text(
+              'tahmini bekleme',
+              style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+            ),
+          ],
+        ),
       ),
     );
   }

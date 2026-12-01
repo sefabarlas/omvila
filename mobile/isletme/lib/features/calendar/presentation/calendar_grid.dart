@@ -301,6 +301,11 @@ class _Block extends StatelessWidget {
     final height = minutes * pxPerMinute;
     final time = formatTime(block.startUtc, timeZone);
     final radius = BorderRadius.circular(OmvilaKose.koseXs + 2);
+    // Blok metninin [count] satırı ve iç boşluğu (3 + 2).
+    final line =
+        MediaQuery.textScalerOf(context).scale(OmvilaYazi.aciklama.fontSize!) *
+        OmvilaYazi.aciklama.height!;
+    double textLines(int count) => line * count + 5;
     final gaps = [
       for (final s in block.segments)
         if (!s.staffBusy) s,
@@ -339,22 +344,20 @@ class _Block extends StatelessWidget {
                     16,
                     g.endUtc.difference(g.startUtc).inMinutes * pxPerMinute,
                   ),
-                  child: Container(
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: r.zeminYukseltilmis,
-                      borderRadius: BorderRadius.circular(OmvilaKose.koseXs),
-                      border: Border.all(color: r.cizgiGuclu),
-                    ),
-                    child: Text(
-                      'Bekleme · müsait',
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: OmvilaYazi.aciklama.copyWith(
-                        color: r.metin,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
+                  child: DashedBorderBox(
+                    color: r.cizgiGuclu,
+                    background: r.zeminYukseltilmis,
+                    child: Center(
+                      child: Text(
+                        'Bekleme · müsait',
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: OmvilaYazi.aciklama.copyWith(
+                          color: r.metin,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -366,8 +369,10 @@ class _Block extends StatelessWidget {
                     time: time,
                     customer: block.customerName,
                     service: block.serviceName,
-                    compact: height < 44,
-                    showService: height >= 56,
+                    // 45 dakikalık blok iki satır (saat, tam ad); servis
+                    // satırı üç satır sığınca (Takvim). Yazı ölçeğine göre.
+                    compact: height < textLines(2),
+                    showService: height >= textLines(3),
                   ),
                 )
               else

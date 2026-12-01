@@ -121,25 +121,37 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
       body = [
         OmvilaBosDurum(
           ikon: LucideIcons.search,
+          ikonTonu: BosDurumIkonTonu.notr,
           baslik: _q.isEmpty ? 'Sonuç yok' : '“$_q” için sonuç yok',
           aciklama: _filter == CustomerFilter.all
               ? 'Ad ya da telefonun son 4 hanesiyle arayabilirsiniz.'
               : '“${_filter.label}” filtresi açık. Ad ya da telefonun son 4 '
                     'hanesiyle arayabilirsiniz.',
         ),
-        OmvilaButon(
-          etiket: 'Filtreyi temizle',
-          ikon: LucideIcons.x,
-          tur: OmvilaButonTuru.ikincil,
-          tamGenislik: true,
-          onPressed: _clear,
-        ),
-        const SizedBox(height: OmvilaBosluk.bosluk2),
-        OmvilaButon(
-          etiket: 'Yeni müşteri olarak ekle',
-          ikon: LucideIcons.userPlus,
-          tamGenislik: true,
-          onPressed: _add,
+        // Butonlar boş durum metniyle aynı içerden (MusterilerAramaYok).
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: OmvilaBosluk.bosluk6 + OmvilaBosluk.bosluk1,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              OmvilaButon(
+                etiket: 'Filtreyi temizle',
+                ikon: LucideIcons.x,
+                tur: OmvilaButonTuru.ikincil,
+                tamGenislik: true,
+                onPressed: _clear,
+              ),
+              const SizedBox(height: OmvilaBosluk.bosluk2),
+              OmvilaButon(
+                etiket: 'Yeni müşteri olarak ekle',
+                ikon: LucideIcons.userPlus,
+                tamGenislik: true,
+                onPressed: _add,
+              ),
+            ],
+          ),
         ),
       ];
     } else if (page != null) {

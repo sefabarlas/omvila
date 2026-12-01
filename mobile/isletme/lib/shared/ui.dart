@@ -156,7 +156,7 @@ class SelectChip extends StatelessWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: OmvilaBosluk.bosluk3 + 2,
+                horizontal: OmvilaBosluk.bosluk3,
                 vertical: OmvilaBosluk.bosluk2,
               ),
               child: Row(
@@ -164,12 +164,16 @@ class SelectChip extends StatelessWidget {
                 children: [
                   if (shownIcon != null) ...[
                     Icon(shownIcon, size: 16, color: foreground),
-                    const SizedBox(width: OmvilaBosluk.bosluk2),
+                    const SizedBox(width: OmvilaBosluk.bosluk1 + 2),
                   ],
+                  // Tasarımdaki çip yazısı (OdemeAl, SiraEkle): dört ödeme
+                  // yöntemi 1× yazıda tek satıra sığar.
                   Flexible(
                     child: Text(
                       label,
-                      style: OmvilaYazi.etiket.copyWith(color: foreground),
+                      style: OmvilaYazi.etiketKucuk.copyWith(
+                        color: foreground,
+                      ),
                     ),
                   ),
                 ],
@@ -223,10 +227,13 @@ class SurfaceCard extends StatelessWidget {
 /// Etiket ve değer satırı ("Toplam 1.440 ₺"); satırlar arası çizgi.
 class LabelValueRows extends StatelessWidget {
   /// Satırlar.
-  const LabelValueRows({required this.rows, super.key});
+  const LabelValueRows({required this.rows, this.dense = false, super.key});
 
   /// (etiket, değer, değer stili) üçlüleri.
   final List<LabelValue> rows;
+
+  /// Küçük yazı (KaporaOnay bilgi kutusu): etiket ve değer 14.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -247,6 +254,8 @@ class LabelValueRows extends StatelessWidget {
                   style:
                       (rows[i].strong
                               ? OmvilaYazi.govdeGuclu
+                              : dense
+                              ? OmvilaYazi.ikincil
                               : OmvilaYazi.govde)
                           .copyWith(
                             color: rows[i].strong ? r.metin : r.metinIkincil,
@@ -257,9 +266,9 @@ class LabelValueRows extends StatelessWidget {
                   child: Text(
                     rows[i].value,
                     textAlign: TextAlign.end,
-                    style: OmvilaYazi.govdeGuclu.copyWith(
-                      color: rows[i].valueColor ?? r.metin,
-                    ),
+                    style:
+                        (dense ? OmvilaYazi.etiketKucuk : OmvilaYazi.govdeGuclu)
+                            .copyWith(color: rows[i].valueColor ?? r.metin),
                   ),
                 ),
               ],
@@ -439,7 +448,8 @@ class LabeledField extends StatelessWidget {
   );
 }
 
-/// Telefon alanının "+90" öneki; alan boşken de görünür (PhoneField).
+/// Telefon alanının "+90" öneki ve numaradan ayıran ince dikey çizgi
+/// (Giris); alan boşken de görünür (PhoneField).
 InputDecoration phoneDecoration(
   BuildContext context, {
   String? hintText,
@@ -450,11 +460,27 @@ InputDecoration phoneDecoration(
       left: OmvilaBosluk.bosluk4,
       right: OmvilaBosluk.bosluk2,
     ),
-    child: Text(
-      '+90',
-      style: OmvilaYazi.govdeGuclu.copyWith(
-        color: context.omvilaRenkler.metin,
-      ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          '+90',
+          style: OmvilaYazi.govdeGuclu.copyWith(
+            color: context.omvilaRenkler.metin,
+          ),
+        ),
+        const SizedBox(width: OmvilaBosluk.bosluk2 + 2),
+        ExcludeSemantics(
+          child: SizedBox(
+            height: 20,
+            child: VerticalDivider(
+              width: 1,
+              thickness: 1,
+              color: context.omvilaRenkler.cizgi,
+            ),
+          ),
+        ),
+      ],
     ),
   ),
   prefixIconConstraints: const BoxConstraints(),
@@ -462,3 +488,87 @@ InputDecoration phoneDecoration(
   errorText: errorText,
   errorMaxLines: 3,
 );
+
+/// Anahtarın başparmağı kapalıyken de açıktaki boyda (BildirimAyar;
+/// bundle.css `.om-switch-thumb`): Material 3 ikon verilince kapalı
+/// başparmağı büyütür, boş ikon görünmez.
+const switchThumbIcon = WidgetStatePropertyAll<Icon?>(Icon(null));
+
+/// Kesik çizgili çerçeve (Takvim "Bekleme · müsait" kutusu).
+class DashedBorderBox extends StatelessWidget {
+  /// Kutu.
+  const DashedBorderBox({
+    required this.child,
+    required this.color,
+    required this.background,
+    this.radius = OmvilaKose.koseXs,
+    super.key,
+  });
+
+  /// İçerik.
+  final Widget child;
+
+  /// Çizgi rengi.
+  final Color color;
+
+  /// Zemin.
+  final Color background;
+
+  /// Köşe.
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    painter: _DashedBorderPainter(
+      color: color,
+      background: background,
+      radius: radius,
+    ),
+    child: child,
+  );
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter({
+    required this.color,
+    required this.background,
+    required this.radius,
+  });
+
+  final Color color;
+  final Color background;
+  final double radius;
+
+  static const _dash = 3.0;
+  static const _gap = 2.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(0.5),
+      Radius.circular(radius),
+    );
+    canvas.drawRRect(rect, Paint()..color = background);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final path = Path()..addRRect(rect);
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        canvas.drawPath(
+          metric.extractPath(distance, distance + _dash),
+          stroke,
+        );
+        distance += _dash + _gap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorderPainter old) =>
+      old.color != color ||
+      old.background != background ||
+      old.radius != radius;
+}

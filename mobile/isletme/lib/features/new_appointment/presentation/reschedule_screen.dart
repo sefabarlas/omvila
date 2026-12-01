@@ -181,6 +181,7 @@ class _RescheduleScreenState extends ConsumerState<RescheduleScreen> {
           const SizedBox(height: OmvilaBosluk.bosluk3),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
+            thumbIcon: switchThumbIcon,
             value: _notify,
             onChanged: (v) => setState(() => _notify = v),
             title: const Text('Müşteriye bildir'),

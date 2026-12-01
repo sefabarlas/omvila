@@ -21,9 +21,21 @@ List<AppointmentItemView> activeItems(AppointmentDetail a) => [
 String timeRange(DateTime start, DateTime end, String timeZone) =>
     '${formatTime(start, timeZone)}–${formatTime(end, timeZone)}';
 
-/// "Boya ve fön": hizmet adları.
+/// Hizmet adları olduğu gibi, "ve" ile: "Boya ve Fön", üç ve üstünde
+/// "Boya, Fön ve Keratin". Randevu ayrıntısı ve müşteri kartı aynı biçimi
+/// kullanır (karar 1 Ara 2026).
+String joinServiceNames(Iterable<String> names) {
+  final list = names.toList();
+  if (list.length < 2) {
+    return list.join();
+  }
+
+  return '${list.take(list.length - 1).join(', ')} ve ${list.last}';
+}
+
+/// "Boya ve Fön": etkin kalemlerin hizmet adları.
 String servicesOf(AppointmentDetail a) =>
-    activeItems(a).map((i) => i.serviceName).join(' ve ');
+    joinServiceNames(activeItems(a).map((i) => i.serviceName));
 
 /// "Boya ve fön · Defne · 90 dk".
 String summaryLine(AppointmentDetail a) {
