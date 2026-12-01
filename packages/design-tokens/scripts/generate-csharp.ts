@@ -17,7 +17,11 @@ function pascal(name: string): string {
 }
 
 function xmlDoc(text: string): string {
-  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('`', '');
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('`', '');
 }
 
 export function generateCSharpEmailColors(source: TokenSource): string {
@@ -39,7 +43,7 @@ export function generateCSharpEmailColors(source: TokenSource): string {
     '// </auto-generated>',
     'namespace Omvila.Infrastructure.Email;',
     '',
-    '/// <summary>E-posta HTML\'inde satır içi kullanılan semantik renkler (e-postada koyu tema yok).</summary>',
+    "/// <summary>E-posta HTML'inde satır içi kullanılan semantik renkler (e-postada koyu tema yok).</summary>",
     'public static class EmailColors',
     '{',
     ...fields.slice(0, -1),
