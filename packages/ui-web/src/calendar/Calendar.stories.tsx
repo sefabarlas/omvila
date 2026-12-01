@@ -12,7 +12,13 @@ import {
   previewWeekBlocks,
   previewWeekDays,
 } from './preview-data';
-import { CalendarClosedDay, CalendarEmptyDay, CalendarGrid, WeekCalendar } from './index';
+import {
+  CalendarClosedBanner,
+  CalendarClosedDay,
+  CalendarEmptyDay,
+  CalendarGrid,
+  WeekCalendar,
+} from './index';
 import type { CalendarBlock, CalendarDropTarget, CalendarMove } from './index';
 
 export default { title: 'Takvim' } satisfies StoryDefault;
@@ -141,16 +147,21 @@ export const Hafta = () => {
 
 /** salon-paneli/TakvimKapali.png. */
 export const KapaliGun = () => (
-  <CalendarClosedDay
-    actions={
-      <>
-        <Button variant="primary" icon={<CalendarPlus size={16} />}>
-          Yalnızca bu gün için aç
-        </Button>
-        <Button icon={<Settings size={16} />}>Çalışma saatleri</Button>
-      </>
-    }
-  />
+  <div style={{ display: 'grid', gap: 'var(--bosluk-4)' }}>
+    <CalendarClosedBanner title="Salon bugün kapalı.">
+      Pazar haftalık kapalı gün. Online randevu sayfasında bu gün seçilemez.
+    </CalendarClosedBanner>
+    <CalendarClosedDay
+      actions={
+        <>
+          <Button variant="primary" icon={<CalendarPlus size={16} />}>
+            Yalnızca bu gün için aç
+          </Button>
+          <Button icon={<Settings size={16} />}>Çalışma saatleri</Button>
+        </>
+      }
+    />
+  </div>
 );
 
 /** salon-paneli/TakvimBos.png. */
