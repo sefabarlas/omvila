@@ -114,6 +114,18 @@ public static class NotificationEvents
     /// <summary>İşletme e-postası (Owner): "{marka} OMVILA'da" (işletme e-postası ilk kez girilince, bir kez; brif C1, T-148).</summary>
     public const string OwnerWelcome = "owner.welcome";
 
+    /// <summary>Müşteri e-postası (salon adına): "Randevunuz onaylandı" (bildirimler.md appointment.confirmed.email; tasarım EpostaOnay; T-149).</summary>
+    public const string AppointmentConfirmedEmail = "appointment.confirmed.email";
+
+    /// <summary>Müşteri e-postası: "Talebiniz alındı" (brif D1, T-149).</summary>
+    public const string AppointmentRequestedEmail = "appointment.requested.email";
+
+    /// <summary>Müşteri e-postası: "Randevunuzun saati değişti" (brif D2, T-149).</summary>
+    public const string AppointmentRescheduledEmail = "appointment.rescheduled.email";
+
+    /// <summary>Müşteri e-postası: "Randevunuz iptal edildi" (salon iptali, onaylanmayan veya süresi dolan talep; brif D3, T-149).</summary>
+    public const string AppointmentCancelledEmail = "appointment.cancelled.email";
+
     /// <summary>İşletme e-postası (Owner): "{personel} için Google Takvim bağlantısı koptu" (brif C11, T-148).</summary>
     public const string OwnerCalendarDisconnected = "owner.calendar_disconnected";
 

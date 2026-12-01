@@ -19,7 +19,7 @@ internal sealed partial class SmtpEmailSender(IOptions<EmailOptions> options, IL
         var settings = options.Value;
         using var mail = new MailMessage
         {
-            From = new MailAddress(settings.FromAddress, settings.FromName, Encoding.UTF8),
+            From = new MailAddress(settings.FromAddress, message.FromName ?? settings.FromName, Encoding.UTF8),
             Subject = message.Subject,
             SubjectEncoding = Encoding.UTF8,
             BodyEncoding = Encoding.UTF8,
