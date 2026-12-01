@@ -1,7 +1,7 @@
 export { Badge } from './Badge';
 export type { BadgeProps, BadgeTone } from './Badge';
 export { Banner } from './Banner';
-export type { BannerProps, BannerTone } from './Banner';
+export type { BannerIcon, BannerProps, BannerTone } from './Banner';
 export { Button } from './Button';
 export type { ButtonProps, ButtonSize, ButtonVariant } from './Button';
 export { Checkbox } from './Checkbox';
@@ -23,7 +23,7 @@ export type { TextAreaProps } from './TextArea';
 export { Avatar, initials } from './Avatar';
 export type { AvatarProps } from './Avatar';
 export { Drawer, Modal } from './Modal';
-export type { DialogProps, ModalProps } from './Modal';
+export type { DialogProps, DrawerProps, ModalProps } from './Modal';
 export { Skeleton } from './Skeleton';
 export type { SkeletonProps } from './Skeleton';
 export { Tabs } from './Tabs';

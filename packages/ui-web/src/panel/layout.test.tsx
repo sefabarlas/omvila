@@ -98,12 +98,22 @@ describe('Sidebar', () => {
     expect(screen.getByText('Defne Kaya')).toBeTruthy();
   });
 
-  it('şube seçici yalnız birden çok şubede', async () => {
+  it('logo: amblem ve "OMVILA" kelime markası (tasarım sistemi Logo)', () => {
+    render(<Sidebar groups={groups} active="genel" />);
+    const nav = screen.getByRole('navigation', { name: 'Ana menü' });
+    expect(within(nav).getByText('OMVILA').className).toContain('wordmark');
+    expect(nav.querySelector('img')?.className).toContain('emblem');
+  });
+
+  it('şube seçici yalnız birden çok şubede; tek şubede ad seçilemez etiket', async () => {
     const onBranchChange = vi.fn();
     const { rerender } = render(
       <Sidebar groups={groups} active="genel" branches={[{ id: 'k', name: 'Kadıköy' }]} />,
     );
     expect(screen.queryByLabelText('Şube')).toBeNull();
+    expect(screen.queryByRole('combobox')).toBeNull();
+    const branch = screen.getByText('Kadıköy');
+    expect(branch.parentElement?.textContent).toBe('Şube: Kadıköy');
     rerender(
       <Sidebar
         groups={groups}
@@ -138,6 +148,11 @@ describe('Topbar', () => {
     await userEvent.keyboard('Ayşe{Enter}');
     expect(onSearch).toHaveBeenCalledWith('Ayşe');
     expect(screen.getByRole('button', { name: 'Bildirimler, 3 okunmamış' })).toBeTruthy();
+  });
+
+  it('zil yüzey zeminli, çerçeveli buton (secondary)', () => {
+    render(<Topbar title="Genel bakış" notifications={{ onOpen: () => undefined }} />);
+    expect(screen.getByRole('button', { name: 'Bildirimler' }).className).toContain('secondary');
   });
 
   it('bildirim yoksa rozet yok', () => {
@@ -225,6 +240,29 @@ describe('DataTable', () => {
     row?.focus();
     await userEvent.keyboard('{Enter}');
     expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining({ id: '2' }));
+  });
+
+  it('eylem sütunu başlığı görünmez, ekran okuyucuya okunur', () => {
+    render(
+      <DataTable<Row>
+        caption="Paketler"
+        rows={[{ id: '1', name: 'Fön paketi', visits: 5 }]}
+        rowKey={(row) => row.id}
+        columns={[
+          { key: 'name', label: 'Paket', render: (row) => row.name },
+          {
+            key: 'actions',
+            label: 'İşlemler',
+            hideLabel: true,
+            align: 'right',
+            render: () => '…',
+          },
+        ]}
+      />,
+    );
+    const header = screen.getByRole('columnheader', { name: 'İşlemler' });
+    expect(header.firstElementChild?.className).toContain('caption');
+    expect(screen.getByRole('columnheader', { name: 'Paket' }).firstElementChild).toBeNull();
   });
 
   it('boş listede tablo yerine boş durum', () => {
