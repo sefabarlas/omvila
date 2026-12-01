@@ -31,12 +31,12 @@ import styles from './Customers.module.css';
 import { ImportCustomersModal } from './ImportCustomersModal';
 import {
   customerPhone,
-  dayLabel,
   filterFromSlug,
   filterLabel,
   filterOptions,
   filterSlug,
   instantLabel,
+  lastVisitLabel,
   looksLikePhone,
   tagTone,
 } from './labels';
@@ -266,7 +266,7 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
                 {
                   key: 'lastVisit',
                   label: 'Son ziyaret',
-                  render: (row) => (row.lastVisitOn ? dayLabel(row.lastVisitOn, today) : '—'),
+                  render: (row) => lastVisitLabel(row, today),
                 },
                 {
                   key: 'next',

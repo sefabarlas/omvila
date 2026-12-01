@@ -28,16 +28,16 @@ type DemoCustomer = [
   number?,
 ];
 const demoCustomers: DemoCustomer[] = [
-  ['Selin Öztürk', '+905324183321', 12, '2026-11-25', null, 14860, ['Düzenli']],
+  ['Selin Öztürk', '+905324183321', 12, '2026-11-25', null, 14860, ['Düzenli', 'Paketli']],
   ['Derya Şahin', '+905327602118', 6, '2026-10-21', '2026-11-25T13:00', 3240, ['Düzenli']],
   ['Pınar Yalçın', '+905335120941', 4, '2026-10-02', '2026-11-25T16:00', 3400, []],
   ['Gizem Arslan', '+905358814009', 3, '2026-09-14', '2026-11-25T14:30', 960, ['2 kez gelmedi'], 2],
   ['Buse Kaya', '+905412331877', 9, '2026-11-18', '2026-11-25T15:30', 7150, ['Düzenli']],
-  ['Melis Tunç', '+905326497064', 15, '2026-11-25', '2026-12-12T11:00', 9900, ['Düzenli']],
+  ['Melis Tunç', '+905326497064', 15, '2026-11-25', '2026-12-12T11:00', 9900, ['Düzenli', 'Paketli']],
   ['Nur Ateş', '+905301175212', 0, null, '2026-11-25T17:00', 0, ['Yeni']],
   ['Ayşe Yılmaz', '+905423906130', 21, '2026-11-25', null, 18300, ['Düzenli']],
   ['Hande Er', '+905367042288', 7, '2026-11-25', '2027-01-06T10:00', 8050, []],
-  ['Ece Koç', '+905394189052', 5, '2026-11-25', null, 2100, ['2 kez gelmedi'], 2],
+  ['Ece Koç', '+905394189052', 5, '2026-11-04', null, 2100, ['2 kez gelmedi'], 2],
 ];
 
 const customers = demoCustomers.map(
@@ -49,6 +49,8 @@ const customers = demoCustomers.map(
     visitCount: visits,
     noShowCount: noShows ?? 0,
     lastVisitOn: last,
+    // Ece Koç (son satır): son sonuçlanan randevu bugün gelmedi → "Bugün (gelmedi)" (T-137).
+    lastVisitNoShowOn: i === demoCustomers.length - 1 ? '2026-11-25' : null,
     nextAppointmentUtc: next ? new Date(`${next}:00+03:00`).toISOString() : null,
     totalSpent: money(total),
     isNew: visits === 0,
@@ -70,6 +72,7 @@ const appointment = (
   staff: string,
   status: string,
   total: number,
+  fromPackage = false,
 ) => ({
   appointmentId: `0193a8f0-0000-7000-8000-0000000a${String(n).padStart(4, '0')}`,
   branchId: '0193a8f0-0000-7000-8000-0000000000b1',
@@ -77,13 +80,15 @@ const appointment = (
   status,
   displayStatus: status,
   serviceNames: [service],
+  items: [{ serviceName: service, fromPackage }],
   staffNames: [staff],
   total: money(total),
+  payable: money(fromPackage ? 0 : total),
 });
 
 const demoAppointments = [
   appointment(1, '2026-11-25T10:30', 'Boya ve fön', 'Defne Kaya', 'CheckedIn', 1440),
-  appointment(2, '2026-10-21T14:00', 'Fön', 'Defne Kaya', 'Completed', 350),
+  appointment(2, '2026-10-21T14:00', 'Fön', 'Defne Kaya', 'Completed', 350, true),
   appointment(3, '2026-10-02T11:00', 'Saç kesimi', 'Defne Kaya', 'Completed', 450),
   appointment(4, '2026-09-12T16:30', 'Boya', 'Zeynep Aksoy', 'Completed', 1250),
   appointment(5, '2026-08-20T10:00', 'Keratin', 'Defne Kaya', 'Cancelled', 1800),

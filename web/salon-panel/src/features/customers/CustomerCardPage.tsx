@@ -36,6 +36,7 @@ import { PackagesTab, PaymentsTab, ReviewsTab } from './CustomerTabs';
 import { DeleteCustomerModal } from './DeleteCustomerModal';
 import {
   activePackage,
+  appointmentServicesLabel,
   customerPhone,
   inlineDayLabel,
   instantLabel,
@@ -388,7 +389,7 @@ function AppointmentsTab({ brandCustomerId, today }: { brandCustomerId: string; 
         {
           key: 'service',
           label: 'Hizmet',
-          render: (row) => <strong>{row.serviceNames.join(', ')}</strong>,
+          render: (row) => <strong>{appointmentServicesLabel(row)}</strong>,
         },
         { key: 'staff', label: 'Personel', render: (row) => row.staffNames.join(', ') || '—' },
         {
@@ -404,7 +405,7 @@ function AppointmentsTab({ brandCustomerId, today }: { brandCustomerId: string; 
           label: 'Tutar',
           numeric: true,
           render: (row) => (
-            <strong>{row.status === 'Cancelled' ? '—' : formatMoney(row.total)}</strong>
+            <strong>{row.status === 'Cancelled' ? '—' : formatMoney(row.payable ?? row.total)}</strong>
           ),
         },
       ]}
