@@ -22,12 +22,18 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 | [Onay](ekranlar/rezervasyon-sayfasi/Onay.png) | Son kontrol: özet, paketten düşme, kapora kutusu | 2 (paket 5, kapora 4) | publicListMyPackages, publicCreateAppointment | ✓ |
 | [Talep](ekranlar/rezervasyon-sayfasi/Talep.png) | "Talebiniz alındı" (onaylı salon) | 3 | publicCreateAppointment | ✓ |
 | [Havale](ekranlar/rezervasyon-sayfasi/Havale.png) | Kapora havale bilgileri, geri sayım, "Havaleyi yaptım" | 4 | publicReportDepositTransfer | ✓ |
+| [HavaleBildirildi](ekranlar/rezervasyon-sayfasi/HavaleBildirildi.png) | Havale bildirildi, salon onayı bekleniyor | 4 | publicGetAppointmentByCode | ✓ |
 | [Basari](ekranlar/rezervasyon-sayfasi/Basari.png) | "Randevunuz onaylandı" | 2 | — | ✓ |
 | [Randevum](ekranlar/rezervasyon-sayfasi/Randevum.png) | SMS bağlantısından randevu | 2 | publicGetAppointmentByCode | ✓ |
+| [RandevumOnayBekliyor](ekranlar/rezervasyon-sayfasi/RandevumOnayBekliyor.png) | Randevum: onay bekliyor | 3 | publicGetAppointmentByCode | ✓ |
+| [RandevumTalepIptal](ekranlar/rezervasyon-sayfasi/RandevumTalepIptal.png) | Randevum: talep iptal edildi | 3 | publicGetAppointmentByCode | ✓ |
+| [RandevumHavale](ekranlar/rezervasyon-sayfasi/RandevumHavale.png) | Randevum: kapora bekleniyor (havale) | 4 | publicGetAppointmentByCode, publicReportDepositTransfer | ✓ |
 | [Ertele](ekranlar/rezervasyon-sayfasi/Ertele.png) | Saat değiştir | 2 | publicSearchRescheduleSlots, publicRescheduleAppointment | ✓ |
 | [Iptal](ekranlar/rezervasyon-sayfasi/Iptal.png) | İptal, neden zorunlu, kapora uyarısı | 2 | publicCancelAppointment | ✓ |
 | [BeklemeTeklif](ekranlar/rezervasyon-sayfasi/BeklemeTeklif.png) | Bekleme teklifi, 15 dk | 5 | publicGetWaitlistOffer, publicAcceptWaitlistOffer | ✓ |
 | [BeklemeDoldu](ekranlar/rezervasyon-sayfasi/BeklemeDoldu.png) | Teklif süresi doldu | 5 | publicDeclineWaitlistOffer, publicLeaveWaitlist | ✓ |
+| [BeklemeKatildi](ekranlar/rezervasyon-sayfasi/BeklemeKatildi.png) | Bekleme listesine katıldınız | 5 | publicJoinWaitlist | ✓ |
+| [Degerlendir](ekranlar/rezervasyon-sayfasi/Degerlendir.png) | Değerlendirme (SMS bağlantısından) | 5 | publicGetReviewInvite, publicCreateReview | ✓ |
 | [Masaustu](ekranlar/rezervasyon-sayfasi/Masaustu.png) | Masaüstü iki kolon düzeni | 2 | — | ✓ |
 | [Durumlar](ekranlar/rezervasyon-sayfasi/Durumlar.png) | Durum desenleri | 2–4 | — | ✓ |
 
@@ -52,6 +58,10 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TakvimSurukle](ekranlar/salon-paneli/TakvimSurukle.png) | Sürükle-bırak | 2 | manageRescheduleAppointment | ✓ |
 | [YeniRandevu](ekranlar/salon-paneli/YeniRandevu.png) | Yeni randevu modalı | 2 | manageSearchSlots, manageCreateAppointment, manageListCustomers | ✓ |
 | [RandevuPanel](ekranlar/salon-paneli/RandevuPanel.png) | Onay bekleyen randevu yan paneli | 3 | manageGetAppointment, manageApproveAppointment, manageDeclineAppointment | ✓ |
+| [RandevuPanelKapora](ekranlar/salon-paneli/RandevuPanelKapora.png) | Kapora bekleyen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived, manageRemindDeposit | ✓ |
+| [RandevuPanelHavale](ekranlar/salon-paneli/RandevuPanelHavale.png) | Havalesi bildirilen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived | ✓ |
+| [RandevuPanelKaporaAlindi](ekranlar/salon-paneli/RandevuPanelKaporaAlindi.png) | Kaporası alınmış randevu yan paneli | 4 | manageGetAppointment, manageMarkDepositRefunded | ✓ |
+| [RandevuPanelKaporaIade](ekranlar/salon-paneli/RandevuPanelKaporaIade.png) | Kapora iade edildi | 4 | manageMarkDepositRefunded | ✓ |
 | [RandevuOnayli](ekranlar/salon-paneli/RandevuOnayli.png) | Onaylı randevu yan paneli, Geldi | 2 | manageGetAppointment, manageCheckInAppointment, manageCancelAppointment | ✓ |
 | [TekrarIptal](ekranlar/salon-paneli/TekrarIptal.png) | Tekrarlayan randevu iptali | 2 | manageCancelAppointment | ✓ |
 | [OdemeAl](ekranlar/salon-paneli/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
@@ -62,6 +72,9 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusterilerAramaYok](ekranlar/salon-paneli/MusterilerAramaYok.png) | Arama sonucu yok | 2 | manageListCustomers | ✓ |
 | [MusteriEkle](ekranlar/salon-paneli/MusteriEkle.png) | Müşteri ekle, aynı numara uyarısı | 2 | manageCreateCustomer | ✓ |
 | [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı | 2 (sekmeler 5) | manageGetCustomer | ✓ |
+| [MusteriKartiPaketler](ekranlar/salon-paneli/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 5 | manageListCustomerPackages | ✓ |
+| [MusteriKartiOdemeler](ekranlar/salon-paneli/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 5 | manageListCustomerPayments | ✓ |
+| [MusteriKartiDegerlendirmeler](ekranlar/salon-paneli/MusteriKartiDegerlendirmeler.png) | Müşteri kartı: Değerlendirmeler sekmesi | 5 | manageListCustomerReviews | ✓ |
 | [MusteriBirlestir](ekranlar/salon-paneli/MusteriBirlestir.png) | Kayıtları birleştir | 5 | manageMergeCustomers | ✓ |
 | [MusteriIceAktar](ekranlar/salon-paneli/MusteriIceAktar.png) | CSV içe aktar | 5 | managePreviewImport, manageCommitImport | ✓ |
 | [MusteriSil](ekranlar/salon-paneli/MusteriSil.png) | KVKK silme talebi | 5 | manageRequestCustomerDeletion | ✓ |
@@ -70,15 +83,18 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [Kasa](ekranlar/salon-paneli/Kasa.png) | Kasa ve sayım | 5 | manageGetCashDay, manageCloseCashDay | ✓ |
 | [KasaBos](ekranlar/salon-paneli/KasaBos.png) | Kasa boş | 5 | — | ✓ |
 | [Degerlendirmeler](ekranlar/salon-paneli/Degerlendirmeler.png) | Değerlendirmeler, yanıt | 5 | manageListReviews, manageReplyReview | ✓ |
+| [DegerlendirmelerTumu](ekranlar/salon-paneli/DegerlendirmelerTumu.png) | Değerlendirmeler: tümü (yanıtlananlar dahil) | 5 | manageListReviews | ✓ |
 | [DegerlendirmelerBos](ekranlar/salon-paneli/DegerlendirmelerBos.png) | Değerlendirme yok | 5 | — | ✓ |
 | [Hizmetler](ekranlar/salon-paneli/Hizmetler.png) | Hizmet listesi | 1 | manageListServices, manageListServiceCategories | ✓ |
 | [HizmetlerBos](ekranlar/salon-paneli/HizmetlerBos.png) | Hizmet yok, hazır liste önerisi | 1 | manageListServiceTemplates | ✓ |
 | [HizmetEkle](ekranlar/salon-paneli/HizmetEkle.png) | Hizmet ekle (aşama, kapora, gelişmiş) | 1 | manageCreateService, manageUpdateService | ✓ |
 | [KategoriEkle](ekranlar/salon-paneli/KategoriEkle.png) | Kategori ekle | 1 | manageCreateServiceCategory | ✓ |
 | [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim | 1 | manageListStaff, manageGetStaff | ✓ |
+| [PersonelHizmetBos](ekranlar/salon-paneli/PersonelHizmetBos.png) | Personel: verdiği hizmet yok | 1 | manageSetStaffServices | ✓ |
 | [PersonelBos](ekranlar/salon-paneli/PersonelBos.png) | Personel yok | 1 | — | ✓ |
 | [PersonelEkle](ekranlar/salon-paneli/PersonelEkle.png) | Personel ekle (yan panel) | 1 | manageCreateStaff, manageSetStaffServices | ✓ |
 | [PersonelRolu](ekranlar/salon-paneli/PersonelRolu.png) | Personel rolüyle panel görünümü | 1 / 2 | manageGetSession | ✓ |
+| [Primim](ekranlar/salon-paneli/Primim.png) | Primim (personel) | 6 | manageGetMyCommissionSummary | ✓ |
 | [IzinEkle](ekranlar/salon-paneli/IzinEkle.png) | İzin veya tatil ekle | 1 | manageCreateTimeOff | ✓ |
 | [Paketler](ekranlar/salon-paneli/Paketler.png) | Paket tanımları, süresi yaklaşanlar | 5 | — | ✓ |
 | [PaketlerBos](ekranlar/salon-paneli/PaketlerBos.png) | Paket yok | 5 | — | ✓ |
@@ -93,10 +109,16 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [SubeEkle](ekranlar/salon-paneli/SubeEkle.png) | Şube ekle | 1 | manageCreateBranch | ✓ |
 | [AyarlarRezervasyon](ekranlar/salon-paneli/AyarlarRezervasyon.png) | Rezervasyon sayfası | 1 | manageGetBookingPageSettings, manageUpdateBookingPageSettings | ✓ |
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
+| [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
 | [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
 | [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler | 6 | — | ✓ |
 | [AyarlarKvkk](ekranlar/salon-paneli/AyarlarKvkk.png) | KVKK ve veri | 5 / 6 | — | ✓ |
 | [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
+| [AyarlarAbonelikTanimsiz](ekranlar/salon-paneli/AyarlarAbonelikTanimsiz.png) | Abonelik: ödeme yöntemi tanımsız | 6 | manageGetSubscription | ✓ |
+| [HavaleBildir](ekranlar/salon-paneli/HavaleBildir.png) | Abonelik havalesini bildir | 6 | manageNotifyTransfer | ✓ |
+| [KontorAl](ekranlar/salon-paneli/KontorAl.png) | Kontör al: paket seç | 6 | manageListCreditPackages, managePurchaseCredits | ✓ |
+| [KontorAlHavale](ekranlar/salon-paneli/KontorAlHavale.png) | Kontör al: havale bilgisi | 6 | managePurchaseCredits, manageNotifyTransfer | ✓ |
+| [ProfilMenu](ekranlar/salon-paneli/ProfilMenu.png) | Profil menüsü: tema, oturumu kapat | 6 | manageLogout | ✓ |
 | [TabletGenel](ekranlar/salon-paneli/TabletGenel.png) | Tablet: genel bakış | 1 | — | ✓ |
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |
@@ -112,12 +134,19 @@ Proje: `web/platform-panel` · Klasör: `design/ekranlar/platform-paneli/`
 | [Main](ekranlar/platform-paneli/Main.png) | Genel bakış, aktivasyon hunisi | 6 | adminGetOverview | ✓ |
 | [PMarkalar](ekranlar/platform-paneli/PMarkalar.png) | Markalar | 6 | adminListBrands | ✓ |
 | [PMarkaDetay](ekranlar/platform-paneli/PMarkaDetay.png) | Marka detayı, kontör hareketleri | 6 | adminGetBrand, adminGrantCredits | ✓ |
+| [PMarkaDetayYonetici](ekranlar/platform-paneli/PMarkaDetayYonetici.png) | Marka detayı: Yönetici rolü | 6 | adminGetBrand | ✓ |
+| [PMarkaDetayKontor](ekranlar/platform-paneli/PMarkaDetayKontor.png) | Marka detayı: Kontör sekmesi | 6 | adminListBrandCreditTransactions | ✓ |
+| [PMarkaDetayKontorEkle](ekranlar/platform-paneli/PMarkaDetayKontorEkle.png) | Kontör ekle penceresi | 6 | adminGrantCredits | ✓ |
 | [POnay](ekranlar/platform-paneli/POnay.png) | Onay kuyrukları | 6 | adminListApprovalQueue | ✓ |
+| [POnaySms](ekranlar/platform-paneli/POnaySms.png) | Onay kuyrukları: SMS başlığı | 6 | adminApproveSmsSender, adminRejectSmsSender | ✓ |
 | [POnayBos](ekranlar/platform-paneli/POnayBos.png) | Bekleyen onay yok | 6 | — | ✓ |
 | [POnayDetay](ekranlar/platform-paneli/POnayDetay.png) | Havale bildirimi eşleştirme | 6 | adminGetPaymentNotice, adminMatchPaymentNotice | ✓ |
+| [POnayDetayKontrol](ekranlar/platform-paneli/POnayDetayKontrol.png) | Havale eşleştirme: uyuşmayan aday (Kontrol edin) | 6 | adminMarkPaymentNoticeNotFound, adminRejectPaymentNotice | ✓ |
+| [PBankaHareketleri](ekranlar/platform-paneli/PBankaHareketleri.png) | Banka hareketleri | 6 | adminListBankTransactions, adminImportBankTransactions, adminCreateBankTransaction | ✓ |
 | [PAbonelikler](ekranlar/platform-paneli/PAbonelikler.png) | Abonelikler | 6 | adminListSubscriptions | ✓ |
 | [PDenetim](ekranlar/platform-paneli/PDenetim.png) | Denetim kaydı | 6 | adminListAuditLog | ✓ |
 | [PPlanlar](ekranlar/platform-paneli/PPlanlar.png) | Planlar ve fiyat | 6 | — | ✓ |
+| [PProfilMenu](ekranlar/platform-paneli/PProfilMenu.png) | Profil menüsü: tema, oturumu kapat | 6 | adminLogout | ✓ |
 
 ## Müşteri uygulaması
 
@@ -133,6 +162,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [MainBos](ekranlar/musteri-uygulamasi/MainBos.png) | İlk giriş: QR / bağlantı | 5 | meSaveBrand | ✓ |
 | [MainYaklasanYok](ekranlar/musteri-uygulamasi/MainYaklasanYok.png) | "Aynısını tekrar al" | 5 | meListAppointments | ✓ |
 | [MainBildirimKapali](ekranlar/musteri-uygulamasi/MainBildirimKapali.png) | Bildirim kapalı şeridi | 5 | — | ✓ |
+| [MainYukleniyor](ekranlar/musteri-uygulamasi/MainYukleniyor.png) | Randevularım yükleniyor | 5 | meListAppointments | ✓ |
 | [Paketler](ekranlar/musteri-uygulamasi/Paketler.png) | Paketlerim | 5 | meListPackages | ✓ |
 | [PaketlerBos](ekranlar/musteri-uygulamasi/PaketlerBos.png) | Paket yok | 5 | — | ✓ |
 | [Profil](ekranlar/musteri-uygulamasi/Profil.png) | Profil | 5 | meGetProfile | ✓ |
@@ -145,6 +175,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol | 5 | publicCreateAppointment | ✓ |
 | [YRHavale](ekranlar/musteri-uygulamasi/YRHavale.png) | Kapora havale | 5 (4) | meReportDepositTransfer | ✓ |
 | [YRBasari](ekranlar/musteri-uygulamasi/YRBasari.png) | Başarı | 5 | — | ✓ |
+| [YRBasariOnayBekliyor](ekranlar/musteri-uygulamasi/YRBasariOnayBekliyor.png) | Talep alındı, onay bekliyor | 5 | — | ✓ |
 | [BeklemeKatil](ekranlar/musteri-uygulamasi/BeklemeKatil.png) | Bekleme listesine katıl | 5 | publicJoinWaitlist | ✓ |
 | [BeklemeTeklif](ekranlar/musteri-uygulamasi/BeklemeTeklif.png) | Teklif | 5 | publicAcceptWaitlistOffer | ✓ |
 | [BeklemeDoldu](ekranlar/musteri-uygulamasi/BeklemeDoldu.png) | Teklif süresi doldu | 5 | — | ✓ |
@@ -163,6 +194,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [Bildirimler](ekranlar/musteri-uygulamasi/Bildirimler.png) | Bildirimler | 5 | meListNotifications | ✓ |
 | [BildirimlerBos](ekranlar/musteri-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
 | [Durumlar](ekranlar/musteri-uygulamasi/Durumlar.png) | Durum desenleri | 5 | — | ✓ |
+| [BaglantiGecersiz](ekranlar/musteri-uygulamasi/BaglantiGecersiz.png) | Salon bağlantısı geçersiz | 5 | meSaveBrand | ✓ |
 
 ## İşletme uygulaması
 
@@ -233,3 +265,4 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [MainMobil](ekranlar/tanitim-sitesi/MainMobil.png) | Ana sayfa (mobil) | 6 | — | ✓ |
 | [Fiyatlar](ekranlar/tanitim-sitesi/Fiyatlar.png) | Fiyatlar (masaüstü) | 6 | — | ✓ |
 | [FiyatlarMobil](ekranlar/tanitim-sitesi/FiyatlarMobil.png) | Fiyatlar (mobil) | 6 | — | ✓ |
+| [TemaMenu](ekranlar/tanitim-sitesi/TemaMenu.png) | Tema menüsü açık | 6 | — | ✓ |
