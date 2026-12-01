@@ -267,7 +267,7 @@ class IlkSalonKarti extends StatelessWidget {
             header: true,
             child: Text(
               baslik,
-              style: OmvilaYazi.baslik2.copyWith(color: r.blokKumMetin),
+              style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.blokKumMetin),
             ),
           ),
           const SizedBox(height: OmvilaBosluk.bosluk2),
@@ -436,10 +436,7 @@ class YaklasanYok extends StatelessWidget {
                 Text(
                   'Yaklaşan randevunuz yok',
                   textAlign: TextAlign.center,
-                  style: OmvilaYazi.baslik3.copyWith(
-                    color: r.metin,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: OmvilaYazi.bosDurumBasligi.copyWith(color: r.metin),
                 ),
                 const SizedBox(height: OmvilaBosluk.bosluk1),
                 Text(

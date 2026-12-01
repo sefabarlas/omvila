@@ -88,7 +88,7 @@ class _Baslik extends StatelessWidget {
               children: [
                 Text(
                   hasName ? name : formatPhone(profil.phone),
-                  style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+                  style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
                 ),
                 if (hasName)
                   Text(
@@ -426,7 +426,7 @@ class YardimSayfasi extends ConsumerWidget {
               header: true,
               child: Text(
                 'Yardım ve iletişim',
-                style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+                style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
               ),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk2),

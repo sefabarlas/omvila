@@ -74,7 +74,7 @@ class AltSayfa extends StatelessWidget {
               header: true,
               child: Text(
                 baslik,
-                style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+                style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
               ),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk2),
