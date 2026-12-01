@@ -128,6 +128,31 @@ public sealed class BusinessAppTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync($"/api/v1/manage/today?branchId={_merkez}", kaan)).Status.ShouldBe(404);
     }
 
+    // Kural: sözleşme ManageToday.workingHours (personel kaydı bu şubedeyse onun bugünkü aralıkları ∩ şube saatleri − izin; yoksa şube saatleri).
+    [Fact]
+    public async Task Today_WorkingHours_OwnStaffHours_OrBranchHoursWithoutStaffRecord()
+    {
+        var detail = await _api.GetAsync($"/api/v1/manage/staff/{_zeynep}", _owner);
+        var split = new
+        {
+            days = new[] { new { dayOfWeek = 3, intervals = new[] { new { start = "08:00", end = "12:00" }, new { start = "13:00", end = "16:00" } } } },
+        };
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_zeynep}/branches/{_merkez}/working-hours", split, _owner, detail.ETag))
+            .Status.ShouldBe(200);
+
+        static List<string> Ranges(JsonElement body) =>
+            [.. body.GetProperty("workingHours").EnumerateArray().Select(r => $"{r.GetProperty("startUtc").GetString()}-{r.GetProperty("endUtc").GetString()}")];
+
+        Ranges((await _api.GetAsync("/api/v1/manage/today", _zeynepToken)).Body)
+            .ShouldBe(["2026-11-25T06:00:00Z-2026-11-25T09:00:00Z", "2026-11-25T10:00:00Z-2026-11-25T13:00:00Z"], "şube 09:00'da açılır; mola boşluktur");
+        Ranges((await _api.GetAsync("/api/v1/manage/today", _owner)).Body).ShouldBe(["2026-11-25T06:00:00Z-2026-11-25T16:00:00Z"]);
+        var manager = await _api.AddMemberAndSignInAsync(_owner, "+905320000077", "BranchManager", _merkez);
+        Ranges((await _api.GetAsync("/api/v1/manage/today", manager)).Body).ShouldBe(["2026-11-25T06:00:00Z-2026-11-25T16:00:00Z"], "personel kaydı yok: şube saatleri");
+
+        await _api.ScalarAsync<int>("WITH d AS (DELETE FROM tenancy.branch_working_hours RETURNING 1) SELECT count(*)::int FROM d");
+        Ranges((await _api.GetAsync("/api/v1/manage/today", _owner)).Body).ShouldBeEmpty("şube bugün kapalı");
+    }
+
     [Fact]
     public async Task CommissionSummary_IsOnlyTheUsersOwn()
     {

@@ -5,8 +5,10 @@ using Omvila.Infrastructure.Security;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Scheduling.Domain;
+using Omvila.Modules.Scheduling.Domain.Availability;
 using Omvila.Modules.Scheduling.Features.WalkIns;
 using Omvila.Modules.Scheduling.Infrastructure;
+using Omvila.Modules.Scheduling.Infrastructure.Availability;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 
@@ -24,6 +26,7 @@ internal sealed class TodayReader(
     ICustomerDirectory customers,
     ICommissionQueries commissions,
     WalkInQueueReader walkIns,
+    AvailabilitySnapshotLoader loader,
     IClock clock)
 {
     private const string ServiceSeparator = " + ";
@@ -84,7 +87,22 @@ internal sealed class TodayReader(
             commission,
             appointments.Count(a => a.Status == AppointmentStatus.Completed),
             appointments.Count,
-            items);
+            items,
+            await WorkingHoursAsync(brandId, branch.Id, today, access.OwnStaffId, ct));
+    }
+
+    // Kural: sözleşme ManageToday.workingHours: personel kaydı bu şubedeyse onun bugünkü çalışma aralıkları, yoksa şubenin açık saatleri
+    // (musaitlik.md § 1–3, WorkingHours).
+    private async Task<IReadOnlyList<TodayWorkingInterval>> WorkingHoursAsync(Guid brandId, Guid branchId, LocalDate today, Guid? staffId, CancellationToken ct)
+    {
+        var snapshot = await loader.LoadAsync(brandId, branchId, today, today, [], staffId is { } id ? [id] : [], ct);
+        if (snapshot is null)
+        {
+            return [];
+        }
+
+        var staff = staffId is { } own && snapshot.Staff.TryGetValue(own, out var schedule) ? schedule : null;
+        return [.. WorkingHours.On(snapshot, staff, today).Intervals.Select(i => new TodayWorkingInterval(i.Start, i.End))];
     }
 
     // branchId verilmezse kullanıcının birincil şubesi: kapsamındaki etkin şubelerin ilki (oluşturulma sırası; T-105).
