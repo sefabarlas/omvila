@@ -14,8 +14,8 @@ Ekranlara yayılan ortak bir fark var: boş durum başlığı (`OmvilaBosDurum`,
 ### Ortak
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Boş durum başlığı tasarımda yaklaşık 22pt/700 → uygulamada `baslik2` 20pt/600 (daha ince, daha küçük) | hata | `packages/omvila_ui/lib/widgets/bos_durum.dart:73`; yedi boş durum ekranının hepsinde aynı |
-| 2 | Avatar baş harfleri tasarımda küçük ve kalın → uygulamada daha büyük ve daire içinde sıkışık (Musteriler, RandevuDetay, MusteriKarti, Profil) | hata (küçük) | Avatar tonu addan türetiliyor (T-115 (3), bilinçli); harf boyutu ise belgelenmemiş |
+| 1 | Boş durum başlığı tasarımda yaklaşık 22pt/700 → uygulamada `baslik2` 20pt/600 (daha ince, daha küçük) | hata | `packages/omvila_ui/lib/widgets/bos_durum.dart:73`; yedi boş durum ekranının hepsinde aynı · **Düzeltildi (2 Ara 2026):** `OmvilaBosDurum` başlığı yeni `bos-durum-basligi` 22/28/800/-0.02em (ölçüm 22–23/800) |
+| 2 | Avatar baş harfleri tasarımda küçük ve kalın → uygulamada daha büyük ve daire içinde sıkışık (Musteriler, RandevuDetay, MusteriKarti, Profil) | hata (küçük) | Avatar tonu addan türetiliyor (T-115 (3), bilinçli); harf boyutu ise belgelenmemiş · **Düzeltildi (2 Ara 2026):** `OmvilaAvatar` baş harfi çapa göre: 32–36'da 12 (`aciklama`), 40–44'te 14 (`etiket-kucuk`), 56'da 17 (`baslik-3`), hepsi 700 (ölçüm: 32'lik avatarda 12, 56'lıkta 18) |
 
 ### Acilis
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
