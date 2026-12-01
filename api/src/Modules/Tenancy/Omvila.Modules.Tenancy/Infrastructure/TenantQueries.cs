@@ -74,7 +74,7 @@ internal sealed class TenantQueries(TenancyDbContext db) : ITenantQueries
     {
         var row = await db.BrandSettings.AsNoTracking()
             .Where(s => s.BrandId == brandId)
-            .Select(s => new { s.ReminderOffsetsMinutes, s.ReviewInviteEnabled })
+            .Select(s => new { s.ReminderOffsetsMinutes, s.ReviewInviteEnabled, s.WeeklySummaryEmailEnabled })
             .SingleOrDefaultAsync(ct);
         if (row is null)
         {
@@ -83,7 +83,7 @@ internal sealed class TenantQueries(TenancyDbContext db) : ITenantQueries
 
         var timeZoneId = await db.Branches.AsNoTracking().Where(b => b.BrandId == brandId && b.IsActive)
             .OrderBy(b => b.CreatedUtc).Select(b => b.TimeZoneId).FirstOrDefaultAsync(ct);
-        return new BrandNotificationSettings(row.ReminderOffsetsMinutes, row.ReviewInviteEnabled, timeZoneId ?? PlatformDefaults.DefaultTimeZoneId);
+        return new BrandNotificationSettings(row.ReminderOffsetsMinutes, row.ReviewInviteEnabled, timeZoneId ?? PlatformDefaults.DefaultTimeZoneId, row.WeeklySummaryEmailEnabled);
     }
 
     public async Task<IReadOnlyDictionary<Guid, StaffCard>> GetStaffCardsAsync(Guid brandId, IReadOnlyCollection<Guid> staffIds, CancellationToken ct)

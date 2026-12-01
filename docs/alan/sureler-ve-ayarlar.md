@@ -79,6 +79,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 |---|---|---|---|---|
 | `ReminderOffsetsMinutes` | `[1440, 120]` | Brand | "Randevu hatırlatma zamanları: 1 gün önce, 2 saat önce" | ✔ |
 | `ReviewInviteEnabled` | `true` | Brand | "Değerlendirme daveti" | |
+| `WeeklySummaryEmailEnabled` | `true` | Brand | "Haftalık özet e-postası": her pazartesi geçen haftanın özeti işletme e-postasına (owner.weekly_summary). İşletme kapatabilir (ürün sahibi kararı 2026-12-01); diğer işletme e-postaları kapatılamaz (T-145) | |
 | `ReviewInviteDelayMinutes` | 120 | Platform | Randevu tamamlandıktan 2 saat sonra | ✔ |
 | `QuietHoursLocal` | 22:00–08:00 | Platform (işletme kullanıcısı kendi tercihini değiştirebilir) | İşletme push'ları sessiz saatte gönderilmez. Müşteri hatırlatması sessiz saate denk gelirse 08:00'e kaydırılır. Doğrulama kodu ve kapora mesajı kaydırılmaz | ✔ |
 | `DailySummaryLocalTime` | 20:00 | Platform | İşletme uygulaması "Gün sonu özeti · Her akşam 20:00" (şube yerel); kullanıcı yalnız açıp kapatır (varsayılan kapalı, NotificationPreference; T-105) | |

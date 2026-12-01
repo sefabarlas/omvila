@@ -14,6 +14,7 @@ export function notificationSettingsFixture() {
   return {
     reminderOffsetsMinutes: [1440, 120],
     reviewInviteEnabled: true,
+    weeklySummaryEmailEnabled: true,
     templates: [
       {
         eventCode: 'appointment.confirmed',
@@ -96,12 +97,14 @@ export function createNotificationSettingsFake(options: NotificationSettingsFake
       const body = (await request.clone().json()) as {
         reminderOffsetsMinutes: number[];
         reviewInviteEnabled: boolean;
+        weeklySummaryEmailEnabled?: boolean;
         templates?: { eventCode: string; variant: string | null; customBody: string | null }[];
       };
       return json(200, {
         ...settings,
         reminderOffsetsMinutes: body.reminderOffsetsMinutes,
         reviewInviteEnabled: body.reviewInviteEnabled,
+        weeklySummaryEmailEnabled: body.weeklySummaryEmailEnabled ?? settings.weeklySummaryEmailEnabled,
         templates: settings.templates.map((t) => {
           const sent = body.templates?.find((s) => s.eventCode === t.eventCode);
           return sent ? { ...t, customBody: sent.customBody } : t;
