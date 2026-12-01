@@ -15,6 +15,7 @@ describe('withGenitive', () => {
     ['Ülkü', "Ülkü'nün"],
     ['  Mert Demir ', "Mert Demir'in"],
     ['Işıl', "Işıl'ın"],
+    ['Nişantaşı', "Nişantaşı'nın"],
   ])('%s → %s', (name, expected) => {
     expect(withGenitive(name)).toBe(expected);
   });
@@ -35,7 +36,10 @@ describe('withAblative', () => {
     ['Etiler', "Etiler'den"],
     ['Beşiktaş', "Beşiktaş'tan"],
     ['Levent', "Levent'ten"],
-    ['Bostancı', "Bostancı'dan"],
+    ['Bakırköy', "Bakırköy'den"],
+    ['Ataşehir', "Ataşehir'den"],
+    ['Göztepe', "Göztepe'den"],
+    ['Koru', "Koru'dan"],
     ['Moda', "Moda'dan"],
   ])('%s → %s', (name, expected) => {
     expect(withAblative(name)).toBe(expected);
@@ -44,4 +48,12 @@ describe('withAblative', () => {
   it.each(['Şube 3', 'AVM', ''])('"%s": ek güvenli değil, null', (name) => {
     expect(withAblative(name)).toBeNull();
   });
+
+  // Dar ünlüyle biten üç ve daha çok heceli son sözcük iyelikli bileşik ad olabilir ("Nişantaşı'ndan"): güvenli kalıp.
+  it.each(['Nişantaşı', 'Bağdat Caddesi', 'Bostancı'])(
+    '"%s": bileşik ad olabilir, null',
+    (name) => {
+      expect(withAblative(name)).toBeNull();
+    },
+  );
 });
