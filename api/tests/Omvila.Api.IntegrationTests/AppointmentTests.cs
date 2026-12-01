@@ -7,7 +7,8 @@ namespace Omvila.Api.IntegrationTests;
 // Kural: dilim-02 kabul kriterleri 3 (aşamalı hizmet, bekleme dilimi), 11 (panel yeni randevu, saat dışı uyarısı),
 // 12 (sürükle-bırak, dolu yer slot_taken), 13 (tekrarlayan: atlanan tarih, yalnız bu / bu ve sonrakiler), 14 (Geldiyse geri
 // al, sayaç), 16 (kapalı gün ve "Yalnızca bu gün için aç"), 17 (salt okunur: yeni randevu yok), C6 (idempotency);
-// roller-yetkiler.md (personel yalnız kendi kolonu ve kendi randevuları); sözleşme manage-calendar.
+// roller-yetkiler.md (personel yalnız kendi kolonu ve kendi randevuları); sözleşme manage-calendar; müşteri kartı satırında
+// staffIds staffNames ile aynı sırada (OMVILA İşletme "sizinle").
 // Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul). Şube Pzt–Cmt 09:00–19:00, Pazar kapalı.
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
@@ -357,6 +358,28 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync($"/api/v1/manage/customers/{_selin}", _token)).Body.GetProperty("nextAppointmentUtc").GetString().ShouldBe("2026-11-26T08:00:00Z");
         var customers = await _api.GetAsync("/api/v1/manage/customers", _token);
         customers.Body.GetProperty("items")[0].GetProperty("nextAppointmentUtc").GetString().ShouldBe("2026-11-26T08:00:00Z");
+    }
+
+    [Fact]
+    public async Task CustomerCard_AppointmentRow_StaffIdsInStaffNamesOrder()
+    {
+        var created = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/appointments", new
+        {
+            branchId = _merkez,
+            brandCustomerId = _selin,
+            channel = "Panel",
+            startUtc = "2026-11-26T08:00:00Z",
+            items = new[] { new { serviceId = _kesim, staffId = _zeynep }, new { serviceId = _fon, staffId = _defne } },
+            notifyCustomer = true,
+        }, _token, Key());
+        created.Status.ShouldBe(201, created.Body.ToString());
+
+        var row = (await _api.GetAsync($"/api/v1/manage/customers/{_selin}/appointments", _token)).Body.GetProperty("items")[0];
+
+        row.GetProperty("staffIds").EnumerateArray().Select(s => s.GetString()).ShouldBe([_zeynep, _defne]);
+        var names = row.GetProperty("staffNames").EnumerateArray().Select(s => s.GetString()).ToList();
+        names.Count.ShouldBe(2);
+        names[0].ShouldBe("Zeynep Aksoy");
     }
 
     [Fact]

@@ -71,6 +71,7 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
     private static CustomerAppointmentInfo ToCustomerRow(Appointment a, IReadOnlyDictionary<Guid, StaffCard> staff)
     {
         var ordered = a.Items.OrderBy(i => i.SeqNo).ToList();
+        var staffIds = ordered.Where(i => i.StaffId is not null && staff.ContainsKey(i.StaffId.Value)).Select(i => i.StaffId!.Value).Distinct().ToList();
         return new CustomerAppointmentInfo(
             a.Id,
             a.BranchId,
@@ -78,11 +79,12 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
             a.Status.ToString(),
             a.DisplayStatus.ToString(),
             [.. ordered.Select(i => i.ServiceNameSnapshot)],
-            [.. ordered.Where(i => i.StaffId is not null && staff.ContainsKey(i.StaffId.Value)).Select(i => staff[i.StaffId!.Value].FullName).Distinct(StringComparer.Ordinal)],
+            [.. staffIds.Select(id => staff[id].FullName)],
             a.TotalAmountMinor,
             a.CurrencyCode,
             [.. ordered.Select(i => new CustomerAppointmentItemInfo(i.ServiceNameSnapshot, i.IsFromPackage))],
-            a.PayableAmountMinor);
+            a.PayableAmountMinor,
+            staffIds);
     }
 
     public async Task<IReadOnlyDictionary<Guid, Instant>> GetNextAppointmentsAsync(
