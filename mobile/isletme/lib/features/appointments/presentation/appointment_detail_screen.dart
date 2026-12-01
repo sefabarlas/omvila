@@ -559,36 +559,47 @@ class _BottomBarState extends ConsumerState<_BottomBar> {
       null => null,
     };
 
-    return Material(
-      color: r.zeminYukseltilmis,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            OmvilaBosluk.bosluk4,
-            OmvilaBosluk.bosluk3,
-            OmvilaBosluk.bosluk4,
-            OmvilaBosluk.bosluk3,
-          ),
-          child: Row(
-            children: [
-              if (actions.isNotEmpty)
-                IconButton(
-                  onPressed: _busy ? null : () => unawaited(_more(actions)),
-                  tooltip: 'Diğer işlemler',
-                  style: IconButton.styleFrom(
-                    backgroundColor: r.zeminIkincil,
-                    fixedSize: const Size.square(OmvilaBoyut.kontrolLg - 8),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(OmvilaKose.koseSm),
+    // Yükseltilmiş alt yüzey: üst köşeler yuvarlak, yukarı gölge
+    // (RandevuDetay).
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: r.zeminYukseltilmis,
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(OmvilaKose.koseXl),
+        ),
+        boxShadow: context.omvilaGolgeler.golgeLg,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              OmvilaBosluk.bosluk4,
+              OmvilaBosluk.bosluk4,
+              OmvilaBosluk.bosluk4,
+              OmvilaBosluk.bosluk3,
+            ),
+            child: Row(
+              children: [
+                if (actions.isNotEmpty)
+                  IconButton(
+                    onPressed: _busy ? null : () => unawaited(_more(actions)),
+                    tooltip: 'Diğer işlemler',
+                    style: IconButton.styleFrom(
+                      backgroundColor: r.zeminIkincil,
+                      fixedSize: const Size.square(OmvilaBoyut.kontrolLg - 8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(OmvilaKose.koseSm),
+                      ),
                     ),
+                    icon: Icon(LucideIcons.ellipsis, color: r.metin),
                   ),
-                  icon: Icon(LucideIcons.ellipsis, color: r.metin),
-                ),
-              if (actions.isNotEmpty && button != null)
-                const SizedBox(width: OmvilaBosluk.bosluk3),
-              if (button != null) Expanded(child: button),
-            ],
+                if (actions.isNotEmpty && button != null)
+                  const SizedBox(width: OmvilaBosluk.bosluk3),
+                if (button != null) Expanded(child: button),
+              ],
+            ),
           ),
         ),
       ),

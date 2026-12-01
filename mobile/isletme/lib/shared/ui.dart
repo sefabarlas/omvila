@@ -156,7 +156,7 @@ class SelectChip extends StatelessWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: OmvilaBosluk.bosluk3 + 2,
+                horizontal: OmvilaBosluk.bosluk3,
                 vertical: OmvilaBosluk.bosluk2,
               ),
               child: Row(
@@ -164,12 +164,16 @@ class SelectChip extends StatelessWidget {
                 children: [
                   if (shownIcon != null) ...[
                     Icon(shownIcon, size: 16, color: foreground),
-                    const SizedBox(width: OmvilaBosluk.bosluk2),
+                    const SizedBox(width: OmvilaBosluk.bosluk1 + 2),
                   ],
+                  // Tasarımdaki çip yazısı (OdemeAl, SiraEkle): dört ödeme
+                  // yöntemi 1× yazıda tek satıra sığar.
                   Flexible(
                     child: Text(
                       label,
-                      style: OmvilaYazi.etiket.copyWith(color: foreground),
+                      style: OmvilaYazi.etiketKucuk.copyWith(
+                        color: foreground,
+                      ),
                     ),
                   ),
                 ],
@@ -223,10 +227,13 @@ class SurfaceCard extends StatelessWidget {
 /// Etiket ve değer satırı ("Toplam 1.440 ₺"); satırlar arası çizgi.
 class LabelValueRows extends StatelessWidget {
   /// Satırlar.
-  const LabelValueRows({required this.rows, super.key});
+  const LabelValueRows({required this.rows, this.dense = false, super.key});
 
   /// (etiket, değer, değer stili) üçlüleri.
   final List<LabelValue> rows;
+
+  /// Küçük yazı (KaporaOnay bilgi kutusu): etiket ve değer 14.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -247,6 +254,8 @@ class LabelValueRows extends StatelessWidget {
                   style:
                       (rows[i].strong
                               ? OmvilaYazi.govdeGuclu
+                              : dense
+                              ? OmvilaYazi.ikincil
                               : OmvilaYazi.govde)
                           .copyWith(
                             color: rows[i].strong ? r.metin : r.metinIkincil,
@@ -257,9 +266,9 @@ class LabelValueRows extends StatelessWidget {
                   child: Text(
                     rows[i].value,
                     textAlign: TextAlign.end,
-                    style: OmvilaYazi.govdeGuclu.copyWith(
-                      color: rows[i].valueColor ?? r.metin,
-                    ),
+                    style:
+                        (dense ? OmvilaYazi.etiketKucuk : OmvilaYazi.govdeGuclu)
+                            .copyWith(color: rows[i].valueColor ?? r.metin),
                   ),
                 ),
               ],

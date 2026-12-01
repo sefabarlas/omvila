@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -303,6 +305,12 @@ void main() {
     testWidgets('Paketten: eşleşen kalem düşülür', (tester) async {
       final h = await openCheckout(tester, packages: fonPackagePageJson());
       h.api.reply('POST', path(checkedInId, '/complete'), checkedInJson());
+      // OdemeAl: dört yöntem çipi 1× yazıda tek satırda.
+      final rowY = tester.getTopLeft(find.text('Nakit')).dy;
+      for (final m in ['Kart', 'Havale', 'Paketten']) {
+        expect(tester.getTopLeft(find.text(m)).dy, rowY);
+      }
+
       await tester.tap(find.text('Paketten'));
       await tester.pumpAndSettle();
       expect(find.text('Paketten (Fön paketi)'), findsOneWidget);
@@ -342,6 +350,14 @@ void main() {
       expect(find.text('150\u00a0₺'), findsOneWidget);
       expect(find.text('OMV-7K2X'), findsOneWidget);
       expect(find.text('“Havaleyi yaptım” · 11:52'), findsOneWidget);
+      // KaporaOnay: bildirim saati 1× yazıda tek satırda.
+      final reported = find.text('“Havaleyi yaptım” · 11:52');
+      expect(
+        tester.getSize(reported).height,
+        lessThan(
+          tester.widget<Text>(reported).style!.fontSize! * 2,
+        ),
+      );
       // Tutma 10:30Z, şimdi 09:10Z.
       expect(find.text('1 sa 20 dk'), findsOneWidget);
 
@@ -425,6 +441,25 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Müşteriye bildir'), findsOneWidget);
       expect(find.text('Saati bekleme listesine aç'), findsNothing);
+    });
+
+    // T-109 (5): "Gelmedi işaretini geri al" yalnız NoShow randevuda.
+    test('geri al yalnız gelmedi durumunda', () {
+      final owner = session(ownerSessionJson);
+      final checkedIn = AppointmentDetail.fromJson(checkedInJson());
+      expect(
+        availableActions(owner, checkedIn),
+        isNot(contains(AppointmentAction.undoNoShow)),
+      );
+      final noShow = AppointmentDetail.fromJson({
+        ...checkedInJson(),
+        'status': 'NoShow',
+        'displayStatus': 'NoShow',
+      });
+      expect(
+        availableActions(owner, noShow),
+        contains(AppointmentAction.undoNoShow),
+      );
     });
 
     testWidgets('gelmiş randevuyu personel iptal edemez', (tester) async {
