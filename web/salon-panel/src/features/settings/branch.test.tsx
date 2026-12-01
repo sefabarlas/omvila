@@ -207,6 +207,18 @@ describe('Şube ekle', () => {
     });
   });
 
+  it('ek güvenli değilse fiyat seçeneği "şubesinden" kalıbıyla', async () => {
+    renderApp('/ayarlar/sube', {
+      session: sessionFixture({ branches: [{ id: branchId, name: 'Nişantaşı' }] }),
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Şube ekle' }));
+    const dialog = screen.getByRole('dialog', { name: 'Şube ekle' });
+    expect(
+      within(dialog).getByRole<HTMLSelectElement>('combobox', { name: 'Hizmet ve fiyatlar' })
+        .selectedOptions[0]?.textContent,
+    ).toBe('Nişantaşı şubesinden kopyala');
+  });
+
   it('eksik adres gönderilmez; plan sınırında nedeni yazar', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/sube', { calls, branchLimitReached: true });

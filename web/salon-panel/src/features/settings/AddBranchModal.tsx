@@ -59,7 +59,8 @@ export function AddBranchModal({ onClose }: { onClose: () => void }) {
     { value: '', label: 'Sonra gireceğim' },
   ];
   const priceOptions = [
-    // salon-paneli/SubeEkle: "Kadıköy'den kopyala"; ad sayı veya kısaltmayla bitiyorsa ek "şube"ye gelir.
+    // salon-paneli/SubeEkle: "Kadıköy'den kopyala"; ek güvenli değilse (sayı, kısaltma, "Nişantaşı" gibi iyelikli
+    // bileşik ad olabilecek son sözcük) ek "şube"ye gelir: "Nişantaşı şubesinden kopyala".
     ...session.branches.map((b) => ({
       value: b.id,
       label: `${withAblative(b.name) ?? `${b.name} şubesinden`} kopyala`,
