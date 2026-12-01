@@ -46,6 +46,7 @@ const schema = z.object({
     )
     .refine((list) => new Set(list).size === list.length, 'Aynı zaman iki kez eklenemez.'),
   reviewInviteEnabled: z.boolean(),
+  weeklySummaryEmailEnabled: z.boolean(),
   /** Şablon anahtarı → salon metni (null = sistem şablonu). */
   templates: z.record(z.string(), z.string().nullable()),
 });
@@ -56,6 +57,7 @@ function toForm(settings: NotificationSettings): FormValues {
   return {
     reminderOffsetsMinutes: [...settings.reminderOffsetsMinutes],
     reviewInviteEnabled: settings.reviewInviteEnabled,
+    weeklySummaryEmailEnabled: settings.weeklySummaryEmailEnabled,
     templates: Object.fromEntries(settings.templates.map((t) => [templateKey(t), t.customBody])),
   };
 }
@@ -68,6 +70,7 @@ function toBody(settings: NotificationSettings, values: FormValues): Notificatio
   return {
     reminderOffsetsMinutes: values.reminderOffsetsMinutes,
     reviewInviteEnabled: values.reviewInviteEnabled,
+    weeklySummaryEmailEnabled: values.weeklySummaryEmailEnabled,
     ...(changed.length > 0
       ? {
           templates: changed.map((t) => ({
@@ -305,6 +308,23 @@ export function NotificationSettingsPage() {
                 hideLabel
                 aria-describedby="degerlendirme-daveti-aciklama"
                 {...form.register('reviewInviteEnabled')}
+              />
+            </SettingRow>
+          </SettingRows>
+        </SettingsCard>
+        <SettingsCard title="İşletme e-postaları">
+          <SettingRows>
+            <SettingRow
+              id="haftalik-ozet"
+              narrow
+              title="Haftalık özet e-postası"
+              description="Her pazartesi geçen haftanın özeti işletme e-postanıza gider. Abonelik, havale ve kontör e-postaları kapatılamaz."
+            >
+              <Switch
+                label="Haftalık özet e-postası"
+                hideLabel
+                aria-describedby="haftalik-ozet-aciklama"
+                {...form.register('weeklySummaryEmailEnabled')}
               />
             </SettingRow>
           </SettingRows>

@@ -46,6 +46,12 @@ internal sealed class CustomerDirectory(CustomersDbContext db, CustomerRegistry 
                 r.NoShowCount, r.IsBlocked, r.AppointmentSmsEnabled, r.VisitCount, r.FirstVisitOn, r.LastVisitOn));
     }
 
+    public Task<string?> GetAppointmentEmailAsync(Guid brandId, Guid brandCustomerId, CancellationToken ct) =>
+        (from b in db.BrandCustomers.AsNoTracking()
+         join c in db.Customers.AsNoTracking() on b.CustomerId equals c.Id
+         where b.BrandId == brandId && b.Id == brandCustomerId && b.MergedIntoId == null && b.AnonymizedUtc == null
+         select c.Email).SingleOrDefaultAsync(ct);
+
     public async Task<Result> ApplyCountersAsync(Guid brandId, Guid brandCustomerId, CustomerCounterChange change, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(change);

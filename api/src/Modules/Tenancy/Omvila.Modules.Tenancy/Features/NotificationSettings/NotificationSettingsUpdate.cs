@@ -4,4 +4,5 @@ namespace Omvila.Modules.Tenancy.Features.NotificationSettings;
 internal sealed record NotificationSettingsUpdate(
     IReadOnlyList<int>? ReminderOffsetsMinutes,
     bool? ReviewInviteEnabled,
-    IReadOnlyList<NotificationTemplateUpdate>? Templates);
+    IReadOnlyList<NotificationTemplateUpdate>? Templates,
+    bool? WeeklySummaryEmailEnabled = null);

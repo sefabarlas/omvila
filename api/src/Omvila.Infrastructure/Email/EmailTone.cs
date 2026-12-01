@@ -5,4 +5,7 @@ public enum EmailTone
 {
     Marka,
     Uyari,
+
+    /// <summary>İptal gibi nötr durum (durum-iptal-zemin / durum-iptal-metin); kırmızı kullanılmaz.</summary>
+    Notr,
 }

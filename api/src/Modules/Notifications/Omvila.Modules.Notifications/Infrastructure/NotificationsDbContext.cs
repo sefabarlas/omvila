@@ -21,6 +21,8 @@ internal sealed class NotificationsDbContext(DbContextOptions<NotificationsDbCon
 
     public DbSet<CustomerNotification> CustomerNotifications => Set<CustomerNotification>();
 
+    public DbSet<OwnerEmailSend> OwnerEmailSends => Set<OwnerEmailSend>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);

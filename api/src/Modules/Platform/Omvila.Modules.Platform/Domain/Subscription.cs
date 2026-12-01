@@ -61,6 +61,12 @@ internal sealed class Subscription
     /// <summary>İptalden CancelledArchiveDays sonra marka arşive alındı (iş bir kez yapar).</summary>
     public Instant? BrandArchivedUtc { get; private set; }
 
+    /// <summary>Salt okunurdan önceki son hatırlatma yazıldı (gecikme dönemi başına bir kez; ödeme gelince sıfırlanır).</summary>
+    public Instant? ReadOnlySoonNotifiedUtc { get; private set; }
+
+    /// <summary>Arşivden önceki uyarı yazıldı (bir kez).</summary>
+    public Instant? ArchiveSoonNotifiedUtc { get; private set; }
+
     public Instant CreatedUtc { get; private set; }
 
     /// <summary>
@@ -223,6 +229,23 @@ internal sealed class Subscription
 
     public void MarkTrialEndingNotified(Instant now) => TrialEndingNotifiedUtc ??= now;
 
+    /// <summary>Salt okunura noticeDays veya daha az kaldı ve hatırlatma bu gecikme döneminde yazılmadı mı (brif C3).</summary>
+    public bool IsDueForReadOnlyNotice(LocalDate today, int graceDays, int noticeDays) =>
+        ReadOnlySoonNotifiedUtc is null && ReadOnlyOn(graceDays) is { } due && today >= due.PlusDays(-noticeDays) && today < due;
+
+    public void MarkReadOnlySoonNotified(Instant now) => ReadOnlySoonNotifiedUtc ??= now;
+
+    /// <summary>İptal edildi, markanın arşivine noticeDays veya daha az kaldı ve uyarı yazılmadı mı (brif C5).</summary>
+    public bool IsDueForArchiveNotice(LocalDate today, int cancelledArchiveDays, int noticeDays) =>
+        Status == SubscriptionStatus.Cancelled && BrandArchivedUtc is null && ArchiveSoonNotifiedUtc is null && ArchivesOn(cancelledArchiveDays) is { } on
+        && today >= on.PlusDays(-noticeDays) && today < on;
+
+    public void MarkArchiveSoonNotified(Instant now) => ArchiveSoonNotifiedUtc ??= now;
+
+    /// <summary>İptal edildiyse markanın arşive alınacağı gün (CancelledOn + CancelledArchiveDays).</summary>
+    public LocalDate? ArchivesOn(int cancelledArchiveDays) =>
+        Status == SubscriptionStatus.Cancelled && CancelledOn is { } on ? on.PlusDays(cancelledArchiveDays) : null;
+
     /// <summary>Faturalanan şube ve personel sayısı (fatura kesilirken güncellenir).</summary>
     public void UpdateCounts(int branchCount, int staffCount)
     {
@@ -238,6 +261,7 @@ internal sealed class Subscription
         TrialEndsOn = null;
         PastDueSince = null;
         ReadOnlySince = null;
+        ReadOnlySoonNotifiedUtc = null;
         PaymentMethod = method;
     }
 }

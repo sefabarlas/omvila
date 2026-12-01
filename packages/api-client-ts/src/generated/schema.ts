@@ -5597,6 +5597,11 @@ export interface components {
             reminderOffsetsMinutes: number[];
             /** @description "Değerlendirme daveti" (randevu tamamlandıktan sonra) */
             reviewInviteEnabled: boolean;
+            /**
+             * @description "Haftalık özet e-postası": her pazartesi geçen haftanın özeti işletmenin e-postasına gider (owner.weekly_summary).
+             *     Varsayılan açık. Diğer işletme e-postaları (abonelik, havale, kontör) kapatılamaz.
+             */
+            weeklySummaryEmailEnabled: boolean;
             /** @description Salonun ezebildiği SMS şablonları */
             templates: components["schemas"]["NotificationTemplateSetting"][];
             version: components["schemas"]["Version"];
@@ -5613,6 +5618,8 @@ export interface components {
             reminderOffsetsMinutes: number[];
             /** @description Değerlendirme daveti açık mı */
             reviewInviteEnabled: boolean;
+            /** @description Haftalık özet e-postası açık mı; gönderilmezse değişmez */
+            weeklySummaryEmailEnabled?: boolean;
             /** @description Değiştirilen şablonlar; gönderilmeyen şablon olduğu gibi kalır */
             templates?: {
                 eventCode: components["schemas"]["CustomerNotificationEvent"];
@@ -12773,6 +12780,7 @@ export interface operations {
                      *         120
                      *       ],
                      *       "reviewInviteEnabled": true,
+                     *       "weeklySummaryEmailEnabled": true,
                      *       "templates": [
                      *         {
                      *           "eventCode": "appointment.confirmed",

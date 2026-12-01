@@ -51,7 +51,7 @@ internal static class NotificationSettingsEndpoints
             return Error.Validation(errors).ToProblem();
         }
 
-        settings.ApplyNotificationSettings(body.ReminderOffsetsMinutes!, body.ReviewInviteEnabled!.Value);
+        settings.ApplyNotificationSettings(body.ReminderOffsetsMinutes!, body.ReviewInviteEnabled!.Value, body.WeeklySummaryEmailEnabled);
         db.Entry(settings).State = EntityState.Modified;
         await db.SaveChangesAsync(ct);
         return Versioned(http, settings.Version, NotificationSettingsResponse.From(settings));

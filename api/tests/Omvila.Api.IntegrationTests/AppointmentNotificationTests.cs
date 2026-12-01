@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using NodaTime;
 using Omvila.TestKit;
 
@@ -132,6 +133,41 @@ public sealed class AppointmentNotificationTests(PostgresFixture db) : IAsyncLif
 
         (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'appointment.rescheduled'")).ShouldBe(0);
         (await RemindersAsync("Pending")).ShouldBe("12-01 12:30|-,12-02 10:30|same_day", "olaylar sırayla işlenir; tek takım hatırlatma kalır");
+    }
+
+    // Kural: brif B1, D4 (T-149, T-150): müşterinin e-postası varsa onay e-postası ve bir gün önceki hatırlatmayla aynı anda
+    // "Randevunuz yarın"; iptal edilen randevunun hatırlatma e-postası düşer. SMS hatırlatmaları etkilenmez.
+    [Fact]
+    public async Task CustomerWithEmail_GetsConfirmation_AndReminderEmail_CancelledOnCancel()
+    {
+        const string DispatchJob = "Omvila.Modules.Notifications.Jobs.DispatchNotifications, Omvila.Modules.Notifications";
+        var kept = await CreateAsync("2026-12-02T11:30:00Z", notify: true);
+        var dropped = await CreateAsync("2026-12-03T11:30:00Z", notify: false);
+        await _api.ScalarAsync<int>($"UPDATE customers.customers SET email = 'selin@example.com' WHERE phone_e164 = '{SelinPhone}' RETURNING 1");
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        var sent = _factory.Services.GetRequiredService<Omvila.Infrastructure.Email.FakeEmailSender>();
+        sent.Sent.Where(e => string.Equals(e.EventCode, "appointment.confirmed.email", StringComparison.Ordinal)).ShouldHaveSingleItem()
+            .Subject.ShouldBe("Randevunuz onaylandı · Çar 2 Ara 14:30");
+        (await _api.ScalarAsync<object>("""
+            SELECT string_agg(to_char(scheduled_utc AT TIME ZONE 'UTC', 'MM-DD HH24:MI') || '|' || status, ',' ORDER BY scheduled_utc)
+            FROM notifications.notification_outbox WHERE event_code = 'appointment.reminder.email'
+            """) as string).ShouldBe("12-01 11:30|Pending,12-02 11:30|Pending");
+
+        (await CancelAsync(dropped, notify: false)).Status.ShouldBe(200);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        (await _api.ScalarAsync<long>("SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'appointment.reminder.email' AND status = 'Cancelled'")).ShouldBe(1);
+
+        _factory.Clock.Advance(Instant.FromUtc(2026, 12, 1, 11, 31) - _factory.Clock.GetCurrentInstant());
+        await _api.RunJobAsync(DispatchJob);
+        var reminder = sent.Sent.Where(e => string.Equals(e.EventCode, "appointment.reminder.email", StringComparison.Ordinal)).ShouldHaveSingleItem();
+        reminder.To.ShouldBe("selin@example.com");
+        reminder.FromName.ShouldBe("Kuaför Defne");
+        reminder.Subject.ShouldBe("Randevunuz yarın · Çar 2 Ara 14:30");
+        reminder.TextBody.ShouldContain("Hizmet: Saç kesimi");
+        (await _api.ScalarAsync<object>("SELECT status || '|' || channel_used FROM notifications.notification_outbox WHERE event_code = 'appointment.reminder.email' AND status = 'Sent'") as string)
+            .ShouldBe("Sent|Email");
+        Id(kept).ShouldNotBeNullOrEmpty();
     }
 
     [Fact]
