@@ -4,6 +4,7 @@ argument-hint: <yüzey/Ekran, ör. salon-paneli/YeniRandevu>
 ---
 `$ARGUMENTS` ekranını uygula.
 
+0. İş tasarımdaki ekranı değiştiriyor veya yeni ekran ekliyorsa önce `docs/standartlar/tasarim-akisi.md` § 3 adımlarıyla tasarımı güncelle (tuval + `design/ekranlar/`), sonra devam et.
 1. `design/ekran-envanteri.md`'de satırını bul: proje, dilim, API işlemleri.
 2. `design/ekranlar/$ARGUMENTS.png` ve `…Koyu.png` görüntülerini aç. Aynı akıştaki komşu ekranlara ve varsa `…Bos` boş hâline de bak.
 3. İlgili tasarım sistemi README'sini (panel veya mobil) ve kullanılan bileşenlerin `components/<Bileşen>/README.md` dosyalarını oku.
