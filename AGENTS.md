@@ -48,17 +48,19 @@ Tam liste ve ses-tonu: [`docs/urun/urun-kurallari.md`](docs/urun/urun-kurallari.
 | Bildirim metni | [docs/standartlar/bildirimler.md](docs/standartlar/bildirimler.md) |
 | Kişisel veri, güvenlik | [docs/standartlar/guvenlik-kvkk.md](docs/standartlar/guvenlik-kvkk.md) |
 | Ekran yaparken | [design/ekran-envanteri.md](design/ekran-envanteri.md) ve ilgili `design/ekranlar/<yüzey>/*.png` |
+| Görünümü değiştiren iş | [docs/standartlar/tasarim-akisi.md](docs/standartlar/tasarim-akisi.md): önce tasarım, sonra kod |
 | Belirsizlik | [docs/acik-sorular.md](docs/acik-sorular.md) |
 
 Belgeler arasında çelişki görürseniz öncelik şöyledir: `docs/urun/KARAR-GUNLUGU.md` > `docs/urun/teslim-notlari.md` > tasarım ekranları > `docs/alan/*` > `docs/referans/*` (eski backend; yalnız fikir). Çelişkiyi düzeltmeden koda geçmeyin; belgeyi düzeltin veya sorun.
 
 ## 4. Çalışma akışı
 1. **Kapsamı netleştirin:** dilim belgesindeki kabul kriterlerini ve ilgili ekranları okuyun. Belirsizse `docs/acik-sorular.md`'ye bakın. Orada da yoksa, geri dönüşü zor bir kararsa sorun. Değilse makul varsayımla ilerleyin ve varsayımı PR'da ve `acik-sorular.md`'de yazın.
-2. **Önce sözleşme:** API değişiyorsa `contracts/openapi.yaml` → `pnpm --filter @omvila/contracts lint` → `generate`. Backend ve istemciler sözleşmeye uyar, tersi olmaz.
-3. **Önce test:** kural için testi yazın (alan kuralı → alan testi; uç nokta → entegrasyon testi), sonra kodu.
-4. **Küçük adım:** bir PR = bir özellik dilimi parçası (< 400 satır üretim kodu).
-5. **Doğrulayın:** derleme, lint, testler, ekranlar için tasarımla yan yana ekran görüntüsü (açık + koyu).
-6. **Teslim:** [tanim-bitti.md](docs/standartlar/tanim-bitti.md) listesini PR açıklamasında işaretleyin; varsayımları yazın.
+2. **Önce tasarım:** iş tasarım görüntüsünde görünen bir şeyi değiştiriyorsa önce tuval ve `design/ekranlar/` güncellenir, tasarım commit'i koddan önce gelir ([tasarim-akisi.md](docs/standartlar/tasarim-akisi.md)).
+3. **Önce sözleşme:** API değişiyorsa `contracts/openapi.yaml` → `pnpm --filter @omvila/contracts lint` → `generate`. Backend ve istemciler sözleşmeye uyar, tersi olmaz.
+4. **Önce test:** kural için testi yazın (alan kuralı → alan testi; uç nokta → entegrasyon testi), sonra kodu.
+5. **Küçük adım:** bir PR = bir özellik dilimi parçası (< 400 satır üretim kodu).
+6. **Doğrulayın:** derleme, lint, testler, ekranlar için tasarımla yan yana ekran görüntüsü (açık + koyu).
+7. **Teslim:** [tanim-bitti.md](docs/standartlar/tanim-bitti.md) listesini PR açıklamasında işaretleyin; varsayımları yazın.
 
 Dal, commit ve PR biçimi: [docs/standartlar/git-akisi.md](docs/standartlar/git-akisi.md). Örnek commit: `feat(api/scheduling): onay süresi dolan talepleri otomatik iptal et`.
 
@@ -83,6 +85,7 @@ Dal, commit ve PR biçimi: [docs/standartlar/git-akisi.md](docs/standartlar/git-
 - Yeni bağımlılığı gerekçesiz eklemek (PR'da neden yazılır).
 - Gizli değeri (anahtar, parola, jeton) depoya koymak.
 - Tasarımda olmayan ekran veya özellik uydurmak. Gerekirse sorun.
+- Tasarımı güncellemeden görünümü değiştirmek ([tasarim-akisi.md](docs/standartlar/tasarim-akisi.md) § 2).
 
 ## 7. Durup sorun
 - Ürün kuralı veya karar günlüğüyle çelişen istek.
