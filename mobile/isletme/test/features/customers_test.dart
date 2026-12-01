@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart'
     show appointmentStaffLabel;
@@ -260,7 +261,8 @@ void main() {
     expect(find.text('İzinler (KVKK)'), findsNothing);
 
     await tester.scrollUntilVisible(find.text('Geçmiş'), 200);
-    expect(find.text('Boya, Fön'), findsOneWidget);
+    // Hizmet adları her yerde "ve" ile (RandevuDetay ile aynı yardımcı).
+    expect(find.text('Boya ve Fön'), findsOneWidget);
     expect(find.text('Bugün · Defne · ${formatMoney(144000)}'), findsOneWidget);
     expect(find.text('Saç kesimi'), findsNothing);
     await tapCentered(tester, find.text('Tümü'));
@@ -337,11 +339,19 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('Sağlık bilgisi yazmayın'), findsOneWidget);
-    // Yeni müşteri kartında sıra Geçmiş → Not (tasarım MusteriKartiYeni).
+    // Yeni müşteri kartında sıra Geçmiş → Notlar (tasarım MusteriKartiYeni;
+    // düzenli müşteri kartında başlık "Not").
+    expect(find.text('Not'), findsNothing);
     expect(
       tester.getTopLeft(find.text('Geçmiş')).dy,
-      lessThan(tester.getTopLeft(find.text('Not')).dy),
+      lessThan(tester.getTopLeft(find.text('Notlar')).dy),
     );
+    // Yıldız ikonu tonlu kare kutuda.
+    final box = find.ancestor(
+      of: find.byIcon(LucideIcons.sparkles),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(box.first), const Size.square(40));
   });
 
   testWidgets('MusteriKartiYeni: oturumdaki personelin randevusu "sizinle"', (
