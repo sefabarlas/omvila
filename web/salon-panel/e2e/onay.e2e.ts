@@ -79,7 +79,7 @@ function requestDetail(state: State) {
     deposit: null,
     total: { amountMinor: 90000, currency: 'TRY' },
     amountDue: { amountMinor: 90000, currency: 'TRY' },
-    customerNote: 'Hassas cildim var, kokusuz ürün tercih ederim.',
+    customerNote: 'Kısa kesim istiyorum, fön çekilmesin.',
     isRecurring: false,
     noShowAtUtc: null,
     cancellation: cancelled
@@ -215,7 +215,7 @@ test.describe('Kritik akış 3: panelde onay bekleyen talep', () => {
     const drawer = await openRequest(page);
 
     await expect(drawer.getByText('1 sa 35 dk içinde yanıtlayın.')).toBeVisible();
-    await expect(drawer.getByText('Hassas cildim var, kokusuz ürün tercih ederim.')).toBeVisible();
+    await expect(drawer.getByText('Kısa kesim istiyorum, fön çekilmesin.')).toBeVisible();
     await drawer.getByRole('button', { name: 'Onayla' }).click();
 
     await expect(page.getByText('Randevu onaylandı')).toBeVisible();
