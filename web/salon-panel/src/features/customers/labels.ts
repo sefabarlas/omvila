@@ -1,6 +1,7 @@
 import { formatDate, formatPhone, formatTime } from '@omvila/ui-web/format';
 import type { BadgeTone } from '@omvila/ui-web/panel';
 import { addDays, toBranchDate } from '@omvila/ui-web/time';
+import { joinNames } from '@/shared/turkish';
 import type { CustomerFilter, CustomerPackage, CustomerSummary, PaymentView } from './api';
 
 /**
@@ -39,6 +40,17 @@ export function tagTone(tag: string): BadgeTone {
   }
 
   return /gelmedi/i.test(tag) ? 'hata' : 'notr';
+}
+
+/** Etkin paketi olan müşterinin sistem etiketi (MusteriKarti; tasarım eşitleme kararı 1 Ara 2026). */
+export const packageTag = 'Paketli';
+
+/**
+ * Kart etiketleri: sunucunun etiketleri + etkin paket varsa "Paketli" (paket listesinden; sunucu da yazarsa tekrar
+ * edilmez).
+ */
+export function cardTags(tags: readonly string[], hasActivePackage: boolean): string[] {
+  return hasActivePackage && !tags.includes(packageTag) ? [...tags, packageTag] : [...tags];
 }
 
 /** Telefon: tam numara yalnız sunucu verirse; personel rolünde maskeli ("0532 *** ** 21"). */
@@ -88,7 +100,7 @@ export function shortDate(localDate: string): string {
 }
 
 /**
- * Ödeme satırının kalemi (sözleşme PaymentView): kapora "Kapora · 10:30 randevusu", kalan "Boya, Fön · kalan", paket
+ * Ödeme satırının kalemi (sözleşme PaymentView): kapora "Kapora · 10:30 randevusu", kalan "Boya ve Fön · kalan", paket
  * satışı "Fön paketi · 5 seans", diğer randevu tahsilatı hizmet adları.
  */
 export function paymentItemLabel(payment: PaymentView, timeZone: string): string {
@@ -99,7 +111,7 @@ export function paymentItemLabel(payment: PaymentView, timeZone: string): string
       : name;
   }
 
-  const services = payment.serviceNames?.join(', ') ?? '';
+  const services = joinNames(payment.serviceNames ?? []);
   if (payment.isDeposit) {
     return payment.appointmentStartUtc
       ? `Kapora · ${formatTime(payment.appointmentStartUtc, timeZone)} randevusu`

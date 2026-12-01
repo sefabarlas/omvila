@@ -34,8 +34,10 @@ import type { CustomerAppointmentRow, CustomerSummary } from './api';
 import styles from './Customers.module.css';
 import { PackagesTab, PaymentsTab, ReviewsTab } from './CustomerTabs';
 import { DeleteCustomerModal } from './DeleteCustomerModal';
+import { joinNames } from '@/shared/turkish';
 import {
   activePackage,
+  cardTags,
   customerPhone,
   inlineDayLabel,
   instantLabel,
@@ -102,6 +104,7 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
   const [dialog, setDialog] = useState<'merge' | 'delete' | 'sell' | null>(null);
   const packages = useInfiniteQuery(customerPackagesQuery(api, customer.id));
   const active = activePackage(packages.data?.pages.flatMap((page) => page.items) ?? []);
+  const tags = cardTags(customer.tags, active !== undefined);
   const tabs = [
     { value: 'randevular', label: 'Randevular' },
     { value: 'paketler', label: 'Paketler' },
@@ -215,9 +218,9 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
                 {phone ? <span className={styles.muted}>{phone}</span> : null}
               </div>
             </div>
-            {customer.tags.length > 0 ? (
+            {tags.length > 0 ? (
               <span className={styles.tags}>
-                {customer.tags.map((tag) => (
+                {tags.map((tag) => (
                   <Badge key={tag} tone={tagTone(tag)}>
                     {tag}
                   </Badge>
@@ -388,7 +391,7 @@ function AppointmentsTab({ brandCustomerId, today }: { brandCustomerId: string; 
         {
           key: 'service',
           label: 'Hizmet',
-          render: (row) => <strong>{row.serviceNames.join(', ')}</strong>,
+          render: (row) => <strong>{joinNames(row.serviceNames)}</strong>,
         },
         { key: 'staff', label: 'Personel', render: (row) => row.staffNames.join(', ') || '—' },
         {
