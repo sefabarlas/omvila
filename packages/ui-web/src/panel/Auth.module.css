@@ -67,4 +67,7 @@
 
 .back {
   align-self: flex-start;
+
+  /* İkon başlığın sol kenarında (salon-paneli/GirisKod): ghost buton dolgusu dışarı taşar. */
+  margin-left: calc(var(--bosluk-2) * -1);
 }
