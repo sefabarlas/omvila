@@ -42,7 +42,7 @@ describe('appointmentServicesLabel', () => {
           { serviceName: 'Fön', fromPackage: true },
         ],
       }),
-    ).toBe('Boya, Fön (paket)');
+    ).toBe('Boya ve Fön (paket)');
   });
 
   it('kalem yoksa hizmet adları', () => {

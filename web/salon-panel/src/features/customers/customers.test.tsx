@@ -92,6 +92,31 @@ describe('müşteri listesi', () => {
     );
   });
 
+  it('satır sonunda açılabilirlik oku (Musteriler)', async () => {
+    open();
+    const selin = await rowOf('Selin Öztürk');
+    expect(selin.querySelector('td:last-child svg')).toBeTruthy();
+  });
+
+  it('dolu aramada temizle butonu: metni siler, filtre kalır, odak kutuda (MusterilerAramaYok)', async () => {
+    const { router } = open('/musteriler?q=derya&filtre=duzenli');
+    const box = await screen.findByRole<HTMLInputElement>('searchbox', { name: 'Müşteri ara' });
+    expect(box.value).toBe('derya');
+    await userEvent.click(screen.getByRole('button', { name: 'Arama metnini temizle' }));
+    expect(box.value).toBe('');
+    expect(document.activeElement).toBe(box);
+    expect(screen.queryByRole('button', { name: 'Arama metnini temizle' })).toBeNull();
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ filtre: 'duzenli' });
+    });
+  });
+
+  it('boş aramada temizle butonu yok', async () => {
+    open();
+    await rowOf('Selin Öztürk');
+    expect(screen.queryByRole('button', { name: 'Arama metnini temizle' })).toBeNull();
+  });
+
   it('filtre: Gelmeme riski', async () => {
     const { router } = open();
     await rowOf('Selin Öztürk');
@@ -265,6 +290,8 @@ describe('müşteri kartı', () => {
       throw new Error('randevu satırları eksik');
     }
 
+    // Çok hizmetli randevu: adlar olduğu gibi, son ikisi "ve" ile (MusteriKarti).
+    expect(within(first).getByText('Boya ve Fön')).toBeTruthy();
     // Paketten düşülen seans: "Fön (paket) · 0 ₺" (T-137).
     expect(within(fromPackage).getByText('Fön (paket)')).toBeTruthy();
     expect(within(fromPackage).getByText('0 ₺')).toBeTruthy();

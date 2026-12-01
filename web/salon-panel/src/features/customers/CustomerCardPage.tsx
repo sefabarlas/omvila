@@ -37,6 +37,7 @@ import { DeleteCustomerModal } from './DeleteCustomerModal';
 import {
   activePackage,
   appointmentServicesLabel,
+  cardTags,
   customerPhone,
   inlineDayLabel,
   instantLabel,
@@ -103,6 +104,7 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
   const [dialog, setDialog] = useState<'merge' | 'delete' | 'sell' | null>(null);
   const packages = useInfiniteQuery(customerPackagesQuery(api, customer.id));
   const active = activePackage(packages.data?.pages.flatMap((page) => page.items) ?? []);
+  const tags = cardTags(customer.tags, active !== undefined);
   const tabs = [
     { value: 'randevular', label: 'Randevular' },
     { value: 'paketler', label: 'Paketler' },
@@ -216,9 +218,9 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
                 {phone ? <span className={styles.muted}>{phone}</span> : null}
               </div>
             </div>
-            {customer.tags.length > 0 ? (
+            {tags.length > 0 ? (
               <span className={styles.tags}>
-                {customer.tags.map((tag) => (
+                {tags.map((tag) => (
                   <Badge key={tag} tone={tagTone(tag)}>
                     {tag}
                   </Badge>

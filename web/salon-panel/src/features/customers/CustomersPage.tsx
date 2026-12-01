@@ -15,8 +15,18 @@ import {
 import { branchToday } from '@omvila/ui-web/time';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { Phone, Plus, Search, ShieldCheck, Upload, UserPlus, Users, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import {
+  ChevronRight,
+  Phone,
+  Plus,
+  Search,
+  ShieldCheck,
+  Upload,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
 import { useClock } from '@/app/clock';
@@ -66,6 +76,7 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
   const q = search.q?.trim() ?? '';
   const filter = filterFromSlug(search.filtre);
   const [text, setText] = useState(q);
+  const searchRef = useRef<HTMLDivElement>(null);
   const [adding, setAdding] = useState<CustomerPrefill | null>(null);
   // Yazarken önceki sonuç ekranda kalır (iskelet yanıp sönmez).
   const query = useInfiniteQuery({
@@ -210,19 +221,38 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
                 setSearch({ q, filtre: filterSlug(value) });
               }}
             />
-            <TextField
+            <div
+              ref={searchRef}
               className={styles.search}
-              label="Müşteri ara"
-              hideLabel
-              type="search"
-              placeholder="Ad veya telefon"
-              icon={<Search size={16} />}
-              value={text}
-              maxLength={80}
-              onChange={(event) => {
-                setText(event.target.value);
-              }}
-            />
+              data-filled={text !== '' ? true : undefined}
+            >
+              <TextField
+                label="Müşteri ara"
+                hideLabel
+                type="search"
+                placeholder="Ad veya telefon"
+                icon={<Search size={16} />}
+                value={text}
+                maxLength={80}
+                onChange={(event) => {
+                  setText(event.target.value);
+                }}
+              />
+              {text !== '' ? (
+                <button
+                  type="button"
+                  className={styles.searchClear}
+                  aria-label="Arama metnini temizle"
+                  onClick={() => {
+                    setText('');
+                    setSearch({ filtre: filterSlug(filter) });
+                    searchRef.current?.querySelector('input')?.focus();
+                  }}
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              ) : null}
+            </div>
           </div>
           {query.isPending ? (
             <Skeleton variant="block" height="320px" />
@@ -301,6 +331,15 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
                         </Badge>
                       ))}
                     </span>
+                  ),
+                },
+                {
+                  // Satır açılır (müşteri kartı): tasarımdaki ">" oku; tıklama satırın kendisinde.
+                  key: 'open',
+                  label: '',
+                  align: 'right',
+                  render: () => (
+                    <ChevronRight size={16} className={styles.rowChevron} aria-hidden="true" />
                   ),
                 },
               ]}

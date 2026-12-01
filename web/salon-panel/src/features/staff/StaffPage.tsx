@@ -1,8 +1,8 @@
 import { formatDuration, formatMoney } from '@omvila/ui-web/format';
 import { Avatar, Button, DataTable, EmptyState, useToast } from '@omvila/ui-web/panel';
 import { branchToday } from '@omvila/ui-web/time';
-import { useSuspenseQueries, useSuspenseQuery } from '@tanstack/react-query';
-import { Calendar, Plus, UserPlus } from 'lucide-react';
+import { useQuery, useSuspenseQueries, useSuspenseQuery } from '@tanstack/react-query';
+import { Calendar, Plus, Scissors, UserPlus } from 'lucide-react';
 import { Suspense, useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
@@ -11,15 +11,18 @@ import { defaultTimeZone } from '@/app/config';
 import { useSession } from '@/app/session';
 import { servicesQuery, staffQuery } from '@/features/services/api';
 import type { Service } from '@/features/services/api';
-import { onboardingQuery } from '@/features/overview/api';
+import { onboardingQuery, overviewQuery } from '@/features/overview/api';
+import { commissionReportQuery } from '@/features/reports/api';
+import { formatPercent, periodRange } from '@/features/reports/period';
 import { Page } from '@/shared/Page';
 import { AddStaffDrawer } from './AddStaffDrawer';
 import { GoogleCalendarCard } from './GoogleCalendarCard';
 import { staffDetailQuery, useConfirmSolo } from './api';
 import type { StaffDetail, StaffSummary } from './api';
-import { roleLabel, workingSummary } from './labels';
+import { roleLabel } from './labels';
 import styles from './Staff.module.css';
 import { StaffCard } from './StaffCard';
+import type { StaffCardMetrics } from './StaffCard';
 import { StaffHoursCard } from './StaffHoursCard';
 import { StaffServicesModal } from './StaffServicesModal';
 import { TimeOffModal } from './TimeOffModal';
@@ -55,6 +58,7 @@ export function StaffPage() {
   };
   const today = branchToday(clock, defaultTimeZone);
   const onlyOwner = people.length <= 1;
+  const metrics = useStaffMetrics(branchId, today, !onlyOwner);
 
   return (
     <Page
@@ -97,6 +101,7 @@ export function StaffPage() {
               <StaffCard
                 person={person}
                 selected={person.id === selected?.id}
+                metrics={metrics(person.id)}
                 onSelect={() => {
                   setSelectedId(person.id);
                 }}
@@ -147,6 +152,51 @@ export function StaffPage() {
       ) : null}
     </Page>
   );
+}
+
+/**
+ * Kart istatistikleri (T-44 (1), T-120 (6)(7)): "Bu hafta" bu haftanın (Pazartesi – bugün) tamamlanan randevuları ve
+ * "Bu ay prim" ayın 1'i – bugün primi manageGetCommissionReport'tan (commission.view), "Doluluk" bu haftanın personel
+ * doluluğu manageGetOverview'dan (report.view). İzin yoksa, yüklenirken, hatada veya satır yoksa değer yok ("—").
+ */
+function useStaffMetrics(
+  branchId: string,
+  today: string,
+  enabled: boolean,
+): (staffId: string) => StaffCardMetrics {
+  const api = useApi();
+  const { can } = useSession();
+  const week = periodRange('hafta', today);
+  const month = periodRange('ay', today);
+  const commissions = enabled && can('commission.view');
+  const weekReport = useQuery({
+    ...commissionReportQuery(api, branchId, week.from, week.to),
+    enabled: commissions,
+  }).data;
+  const monthReport = useQuery({
+    ...commissionReportQuery(api, branchId, month.from, month.to),
+    enabled: commissions,
+  }).data;
+  const overview = useQuery({
+    ...overviewQuery(api, branchId),
+    enabled: enabled && can('report.view'),
+  }).data;
+  return (staffId) => {
+    const weekRow = weekReport?.items.find((r) => r.staffId === staffId);
+    const monthRow = monthReport?.items.find((r) => r.staffId === staffId);
+    const occupancy = overview?.weeklyOccupancy.staff.find((r) => r.staffId === staffId);
+    return {
+      weekAppointments: weekRow ? String(weekRow.appointmentCount) : undefined,
+      occupancy: occupancy ? formatPercent(occupancy.percent) : undefined,
+      monthCommission:
+        monthRow && monthReport
+          ? formatMoney({
+              amountMinor: monthRow.totalCommissionMinor,
+              currency: monthReport.currency,
+            })
+          : undefined,
+    };
+  };
 }
 
 /** PersonelBos: sahibin satırı ve ekip daveti; "tek başıma çalışıyorum" kurulum adımını tamamlar. */
@@ -272,15 +322,15 @@ function StaffDetailView({
             Prim tamamlanan randevulardan hesaplanır, gelmeyen ve iptal edilenlerden hesaplanmaz.
           </p>
         </section>
-        <p className={styles.note}>
-          Çalışma: {workingSummary(staff.workingHours.find((w) => w.branchId === branchId)?.hours)}
-        </p>
       </div>
     </div>
   );
 }
 
-/** "Verdiği hizmetler": hizmet, süre (özel), ek ücret. */
+/**
+ * "Verdiği hizmetler": hizmet, süre (özel), ek ücret. Gösterilecek hizmet yoksa boş hâl ve "Hizmet seç" (aynı
+ * pencere); etkin olmayan veya bu şubede listelenmeyen hizmet satırı yazılmaz.
+ */
 function StaffServicesPanel({
   staff,
   services,
@@ -291,26 +341,36 @@ function StaffServicesPanel({
   onEdit: () => void;
 }) {
   const byId = new Map(services.map((s) => [s.id, s]));
+  const rows = staff.services.flatMap((assignment) => {
+    const service = byId.get(assignment.serviceId);
+    return service ? [{ assignment, service }] : [];
+  });
   return (
     <section className={styles.panel} aria-label="Verdiği hizmetler">
       <div className={styles.panelHead}>
         <h2 className={styles.panelTitle}>Verdiği hizmetler</h2>
-        <Button size="sm" variant="ghost" onClick={onEdit}>
-          Düzenle
-        </Button>
+        {rows.length > 0 ? (
+          <Button size="sm" variant="ghost" onClick={onEdit}>
+            Düzenle
+          </Button>
+        ) : null}
       </div>
-      {staff.services.length === 0 ? (
-        <p className={styles.note}>Henüz hizmet atanmadı.</p>
+      {rows.length === 0 ? (
+        <EmptyState
+          icon={<Scissors size={24} />}
+          title="Henüz hizmet seçilmedi"
+          description="Bu kişiye yalnız seçtiğiniz hizmetler için randevu verilir."
+          actions={
+            <Button size="sm" icon={<Plus size={16} aria-hidden="true" />} onClick={onEdit}>
+              Hizmet seç
+            </Button>
+          }
+        />
       ) : (
         <ul className={styles.list}>
-          {staff.services.flatMap((assignment) => {
-            const service = byId.get(assignment.serviceId);
-            if (!service) {
-              return [];
-            }
-
+          {rows.map(({ assignment, service }) => {
             const custom = assignment.durationOverrideMinutes;
-            return [
+            return (
               <li key={assignment.serviceId} className={styles.line}>
                 <span className={styles.lineName}>{service.name}</span>
                 <span className={styles.muted}>
@@ -323,8 +383,8 @@ function StaffServicesPanel({
                     ? `+${formatMoney(assignment.surcharge)}`
                     : '—'}
                 </span>
-              </li>,
-            ];
+              </li>
+            );
           })}
         </ul>
       )}

@@ -38,6 +38,11 @@ describe('Bildirimler ve SMS', () => {
     expect(screen.getByRole('button', { name: 'Kontör al' })).toBeTruthy();
   });
 
+  it('üst bar bağlamı şube · rol (AyarlarBildirim: "Kadıköy · işletme sahibi" biçimi)', async () => {
+    await open();
+    expect(screen.getByText('Merkez · işletme sahibi')).toBeTruthy();
+  });
+
   it('tahmin yoksa alt satır yazılmaz (sahte sayı yok)', async () => {
     await open({ notificationSettings: { noEstimate: true } });
     const credits = screen.getByRole('region', { name: 'SMS kontörü' });
