@@ -4,9 +4,9 @@ import styles from './StateBanner.module.css';
 interface StateBannerProps {
   /**
    * `hata`: saat doldu, kod deneme sınırı. `uyari`: kapora gelmedi, online randevu kapalı. `basari`: işlem
-   * sonucu (saat değiştirildi).
+   * sonucu (saat değiştirildi). `bilgi`: bağlantı yok.
    */
-  tone: 'hata' | 'uyari' | 'basari';
+  tone: 'hata' | 'uyari' | 'basari' | 'bilgi';
   /** Dekoratif ikon (lucide, 20 px). */
   icon: ReactNode;
   title: string;

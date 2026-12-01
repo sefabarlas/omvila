@@ -105,6 +105,7 @@ public static class SchedulingModule
             o => Duration.FromMinutes(o.ExtendRecurringSeriesIntervalMinutes));
         services.AddScoped<Features.Overview.OverviewReader>();
         services.AddPeriodicJob<SendDailySummaries, SchedulingOptions>(o => Duration.FromSeconds(o.SendDailySummariesIntervalSeconds));
+        services.AddPeriodicJob<SendUnansweredRequestDigests, SchedulingOptions>(o => Duration.FromMinutes(o.SendUnansweredRequestDigestsIntervalMinutes));
     }
 
     // Diğer modüllere açılan sözleşmelerin uygulamaları. Müşteri birleştirme ve KVKK silmesi (T-92): randevular, seriler,

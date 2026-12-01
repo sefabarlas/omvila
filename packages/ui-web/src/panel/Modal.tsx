@@ -21,7 +21,8 @@ export interface DialogProps {
 }
 
 export interface ModalProps extends DialogProps {
-  size?: 'md' | 'lg' | 'xl';
+  /** Genişlik: md 480, ml 560 (TekrarIptal), lg 640, xl 720 px (HizmetEkle, YeniRandevu). */
+  size?: 'md' | 'ml' | 'lg' | 'xl';
 }
 
 export interface DrawerProps extends DialogProps {
@@ -30,6 +31,8 @@ export interface DrawerProps extends DialogProps {
    * (salon-paneli/RandevuPanel, RandevuOnayli). Varsayılan bölüm başlığı.
    */
   titleStyle?: 'section' | 'context';
+  /** Genişlik: md 560, lg 600 px (salon-paneli/PersonelEkle). */
+  size?: 'md' | 'lg';
 }
 
 function DialogFrame({
@@ -56,7 +59,12 @@ function DialogFrame({
   }
 
   return createPortal(
-    <div className={classNames(styles.overlay, kind === 'drawer' && styles.drawerOverlay)}>
+    <div
+      className={classNames(
+        styles.overlay,
+        kind === 'drawer' ? styles.drawerOverlay : styles.modalOverlay,
+      )}
+    >
       <div
         ref={ref}
         role="dialog"
@@ -98,6 +106,8 @@ export function Modal({ size = 'md', ...props }: ModalProps) {
 }
 
 /** Yan panel: uzun formlar ve ayrıntılar (personel saatleri, hizmet tanımı) sağdan açılır. */
-export function Drawer(props: DrawerProps) {
-  return <DialogFrame kind="drawer" {...props} />;
+export function Drawer({ size = 'md', ...props }: DrawerProps) {
+  return (
+    <DialogFrame kind="drawer" className={size === 'lg' ? styles.drawerLg : undefined} {...props} />
+  );
 }

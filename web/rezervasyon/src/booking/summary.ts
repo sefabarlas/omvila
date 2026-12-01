@@ -117,9 +117,9 @@ export function timeRange(slot: Pick<Slot, 'localTime' | 'endLocalTime'>): strin
   return slot.endLocalTime ? `${slot.localTime}–${slot.endLocalTime}` : slot.localTime;
 }
 
-/** Alt çubuk: "Sal 25 Kas · 14:30–15:45". */
+/** Alt çubuk: "Salı 25 Kas · 14:30–15:45" (uzun gün adı, kısa ay; Saat.png). */
 export function compactWhen(date: string, slot: Slot): string {
-  return `${formatDate(date, 'compact')} · ${timeRange(slot)}`;
+  return `${formatDate(date, 'weekday')} ${formatDate(date, 'dayMonthShort')} · ${timeRange(slot)}`;
 }
 
 /** Özet kartı: "Salı, 25 Kasım · 14:30–15:45". */

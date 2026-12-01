@@ -1,16 +1,10 @@
-import { BookingStatusBadge } from '@omvila/ui-web/booking';
-import {
-  formatDate,
-  formatDuration,
-  formatMoney,
-  formatTime,
-  initials,
-} from '@omvila/ui-web/format';
-import { toBranchDate } from '@omvila/ui-web/time';
+import { formatMoney } from '@omvila/ui-web/format';
 import type { Clock } from '@omvila/ui-web/time';
 import { Clock as ClockIcon, Info } from 'lucide-react';
 import { responseSentence, responseWindow } from '@/lib/approval';
 import { sentTo } from '@/lib/sent-to';
+import { AppointmentCard } from '../AppointmentCard';
+import cardStyles from '../AppointmentCard.module.css';
 import type { PublicAppointment } from '../booking-api';
 import styles from './RequestStep.module.css';
 import shared from './steps.module.css';
@@ -28,14 +22,7 @@ interface RequestStepProps {
  * (S-03). Kalan yanıt süresi `holdExpiresUtc`'den; salon yanıtlamazsa talep iptal olur ve müşteriye SMS gider.
  */
 export function RequestStep({ appointment, phoneMasked, showPrices, clock }: RequestStepProps) {
-  const { brand, timeZone, startUtc } = appointment;
-  const minutes = Math.round(
-    (new Date(appointment.endUtc).getTime() - new Date(startUtc).getTime()) / 60_000,
-  );
-  const staff = [...new Set(appointment.items.map((item) => item.staffName).filter(Boolean))];
-  const details = [appointment.items.map((item) => item.serviceName).join(', '), ...staff].join(
-    ' · ',
-  );
+  const { brand } = appointment;
   const window = responseWindow(appointment.holdExpiresUtc, clock);
 
   return (
@@ -51,38 +38,12 @@ export function RequestStep({ appointment, phoneMasked, showPrices, clock }: Req
         </p>
       </div>
 
-      <section className={styles.card} aria-label="Talep özeti">
-        <div className={styles.head}>
-          <span className={styles.logo} aria-hidden="true">
-            {brand.logoUrl ? <img src={brand.logoUrl} alt="" /> : initials(brand.name)}
-          </span>
-          <span className={styles.headText}>
-            <strong className={styles.salon}>{brand.name}</strong>
-            <span className={styles.details}>{details}</span>
-          </span>
-          <BookingStatusBadge status="onay" />
-        </div>
-        <dl className={styles.facts}>
-          <div>
-            <dt>Tarih</dt>
-            <dd>{formatDate(toBranchDate(new Date(startUtc), timeZone), 'short')}</dd>
-          </div>
-          <div>
-            <dt>Saat</dt>
-            <dd>{formatTime(startUtc, timeZone)}</dd>
-          </div>
-          <div>
-            <dt>Süre</dt>
-            <dd>{formatDuration(minutes)}</dd>
-          </div>
-        </dl>
-        <div className={styles.foot}>
-          {showPrices ? (
-            <strong className={styles.total}>{formatMoney(appointment.total)}</strong>
-          ) : null}
-          <span className={styles.footNote}>Salon onaylayınca SMS ile bildireceğiz</span>
-        </div>
-      </section>
+      <AppointmentCard appointment={appointment} status="onay" label="Talep özeti">
+        {showPrices ? (
+          <strong className={cardStyles.total}>{formatMoney(appointment.total)}</strong>
+        ) : null}
+        <span className={cardStyles.footNote}>Salon onaylayınca SMS ile bildireceğiz</span>
+      </AppointmentCard>
 
       <div className={shared.infoBox}>
         <Info size={20} aria-hidden="true" className={styles.infoIcon} />

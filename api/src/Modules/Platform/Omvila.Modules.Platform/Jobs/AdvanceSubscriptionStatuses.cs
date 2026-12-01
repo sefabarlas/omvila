@@ -16,7 +16,8 @@ namespace Omvila.Modules.Platform.Jobs;
 /// deneme bitişine TrialEndingNoticeDays kala owner.trial_ending (bir kez); deneme bitti veya ödenmiş dönem bitti, ödeme yok
 /// → PastDue + dönem faturası (fiyat varsa) + owner.subscription_payment_failed (kart yok, T-06: havale bekleniyor);
 /// PastDue + PastDueGraceDays → ReadOnly; ReadOnly + ReadOnlyToCancelledDays → Cancelled; Cancelled + CancelledArchiveDays
-/// → marka Archived (Tenancy.Contracts <see cref="IBrandBilling"/>, ADR-0006 K4). Ödeme (havale eşleşmesi) durumu ayrıca
+/// → marka Archived (Tenancy.Contracts <see cref="IBrandBilling"/>, ADR-0006 K4). İşletmeye e-posta olayları (T-143): salt okunura
+/// ReadOnlyNoticeDays kala (bir kez), salt okunur olunca, iptal olunca ve arşive ArchiveNoticeDays kala (bir kez). Ödeme (havale eşleşmesi) durumu ayrıca
 /// <c>IPaymentNoticeSettlement</c> ile değiştirir.
 /// </summary>
 internal sealed partial class AdvanceSubscriptionStatuses(
@@ -39,8 +40,10 @@ internal sealed partial class AdvanceSubscriptionStatuses(
 
         await NoticeTrialEndingAsync(today, now, settings, plans, ct);
         await MarkPastDueAsync(today, now, settings, plans, ct);
+        await NoticeReadOnlySoonAsync(today, now, settings, ct);
         await MarkReadOnlyAsync(today, settings, ct);
         await CancelAsync(today, now, settings, ct);
+        await NoticeArchiveSoonAsync(today, now, settings, ct);
         await ArchiveAsync(today, now, settings, ct);
         await db.SaveChangesAsync(ct);
     }
@@ -88,16 +91,34 @@ internal sealed partial class AdvanceSubscriptionStatuses(
         }
     }
 
-    // Kural: durum-makinesi.md § 8 (PastDue → ReadOnly "7 gün geçti")
+    // Kural: brif C3 (salt okunurdan önceki son gün; ReadOnlyNoticeDays, gecikme dönemi başına bir kez)
+    private async Task NoticeReadOnlySoonAsync(LocalDate today, Instant now, PlatformOptions settings, CancellationToken ct)
+    {
+        var due = await db.Subscriptions.Where(s => s.Status == SubscriptionStatus.PastDue && s.ReadOnlySoonNotifiedUtc == null).ToListAsync(ct);
+        foreach (var subscription in due.Where(s => s.IsDueForReadOnlyNotice(today, settings.PastDueGraceDays, settings.ReadOnlyNoticeDays)))
+        {
+            subscription.MarkReadOnlySoonNotified(now);
+            await outbox.EnqueueAsync(
+                new SubscriptionReadOnlySoon(subscription.BrandId, subscription.ReadOnlyOn(settings.PastDueGraceDays)!.Value, subscription.TransferCode), ct);
+        }
+    }
+
+    // Kural: durum-makinesi.md § 8 (PastDue → ReadOnly "7 gün geçti"); e-posta brif C2
     private async Task MarkReadOnlyAsync(LocalDate today, PlatformOptions settings, CancellationToken ct)
     {
         var since = today.PlusDays(-settings.PastDueGraceDays);
         var due = await db.Subscriptions.Where(s => s.Status == SubscriptionStatus.PastDue && s.PastDueSince <= since).ToListAsync(ct);
+        var account = settings.OmvilaBankAccount is { IsConfigured: true } a ? a : null;
         foreach (var subscription in due)
         {
             if (subscription.MarkReadOnly(today, settings.PastDueGraceDays).IsSuccess)
             {
                 LogReadOnly(logger, subscription.BrandId);
+                await outbox.EnqueueAsync(
+                    new SubscriptionReadOnly(
+                        subscription.BrandId, today.PlusDays(settings.ReadOnlyToCancelledDays), subscription.TransferCode,
+                        account?.AccountHolderName, account?.Iban, settings.PaymentNoticeMatchBusinessDays),
+                    ct);
             }
         }
     }
@@ -109,7 +130,23 @@ internal sealed partial class AdvanceSubscriptionStatuses(
         var due = await db.Subscriptions.Where(s => s.Status == SubscriptionStatus.ReadOnly && s.ReadOnlySince <= since).ToListAsync(ct);
         foreach (var subscription in due.Where(s => s.IsReadOnlyExpired(today, settings.ReadOnlyToCancelledDays)))
         {
-            subscription.Cancel(today, now);
+            if (subscription.Cancel(today, now).IsSuccess)
+            {
+                await outbox.EnqueueAsync(new SubscriptionCancelled(subscription.BrandId, subscription.ArchivesOn(settings.CancelledArchiveDays)!.Value), ct);
+            }
+        }
+    }
+
+    // Kural: brif C5 (arşivden ArchiveNoticeDays önce, bir kez)
+    private async Task NoticeArchiveSoonAsync(LocalDate today, Instant now, PlatformOptions settings, CancellationToken ct)
+    {
+        var due = await db.Subscriptions
+            .Where(s => s.Status == SubscriptionStatus.Cancelled && s.BrandArchivedUtc == null && s.ArchiveSoonNotifiedUtc == null)
+            .ToListAsync(ct);
+        foreach (var subscription in due.Where(s => s.IsDueForArchiveNotice(today, settings.CancelledArchiveDays, settings.ArchiveNoticeDays)))
+        {
+            subscription.MarkArchiveSoonNotified(now);
+            await outbox.EnqueueAsync(new SubscriptionArchiveSoon(subscription.BrandId, subscription.ArchivesOn(settings.CancelledArchiveDays)!.Value), ct);
         }
     }
 

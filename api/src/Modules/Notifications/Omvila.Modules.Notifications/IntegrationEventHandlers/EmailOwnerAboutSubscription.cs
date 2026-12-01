@@ -11,13 +11,15 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 
 /// <summary>
-/// Abonelik e-postaları (bildirimler.md § E-posta): owner.trial_ending ve owner.subscription_payment_failed. Alıcı işletmenin
+/// Abonelik e-postaları (bildirimler.md § E-posta): owner.trial_ending, owner.subscription_payment_failed ve yaşam döngüsü (T-143:
+/// salt okunur, salt okunurdan önceki son gün, iptal, arşivden önce uyarı). Alıcı işletmenin
 /// e-postasıdır (AyarlarIsletme); yoksa gönderilmez. Gönderim hatası istisna olarak işleyiciyi yeniden denetir (outbox geri çekilmesi).
 /// Günler OMVILA'nın faturalama takviminde (Europe/Istanbul).
 /// </summary>
 internal sealed class EmailOwnerAboutSubscription(
     IDbSession session, IBrandBilling brands, IEmailSender email, IOptions<EmailOptions> options, IClock clock)
-    : IIntegrationEventHandler<SubscriptionTrialEnding>, IIntegrationEventHandler<SubscriptionPastDue>
+    : IIntegrationEventHandler<SubscriptionTrialEnding>, IIntegrationEventHandler<SubscriptionPastDue>, IIntegrationEventHandler<SubscriptionReadOnly>,
+      IIntegrationEventHandler<SubscriptionReadOnlySoon>, IIntegrationEventHandler<SubscriptionCancelled>, IIntegrationEventHandler<SubscriptionArchiveSoon>
 {
     public async Task HandleAsync(SubscriptionTrialEnding integrationEvent, CancellationToken ct)
     {
@@ -55,6 +57,45 @@ internal sealed class EmailOwnerAboutSubscription(
             EmailTemplates.PaymentFailed(
                 brand.Email!, brand.Name, integrationEvent.PlanName, integrationEvent.PeriodStart, today, integrationEvent.ReadOnlyOn, graceDay, Panel()),
             ct);
+    }
+
+    public Task HandleAsync(SubscriptionReadOnly integrationEvent, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        var e = integrationEvent;
+        return SendAsync(
+            e.BrandId,
+            (to, name) => EmailTemplates.ReadOnly(to, name, Today(), e.CancelsOn, e.TransferCode, e.AccountHolderName, e.Iban, e.MatchBusinessDays, Panel()),
+            ct);
+    }
+
+    public Task HandleAsync(SubscriptionReadOnlySoon integrationEvent, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        return SendAsync(
+            integrationEvent.BrandId,
+            (to, name) => EmailTemplates.ReadOnlySoon(to, name, Today(), integrationEvent.ReadOnlyOn, integrationEvent.TransferCode, Panel()),
+            ct);
+    }
+
+    public Task HandleAsync(SubscriptionCancelled integrationEvent, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        return SendAsync(integrationEvent.BrandId, (to, name) => EmailTemplates.Cancelled(to, name, integrationEvent.ArchivesOn, Panel()), ct);
+    }
+
+    public Task HandleAsync(SubscriptionArchiveSoon integrationEvent, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        return SendAsync(integrationEvent.BrandId, (to, name) => EmailTemplates.ArchiveSoon(to, name, Today(), integrationEvent.ArchivesOn, Panel()), ct);
+    }
+
+    private async Task SendAsync(Guid brandId, Func<string, string, EmailMessage> build, CancellationToken ct)
+    {
+        if (await RecipientAsync(brandId, ct) is { } brand)
+        {
+            await email.SendAsync(build(brand.Email!, brand.Name), ct);
+        }
     }
 
     private async Task<BrandBillingProfile?> RecipientAsync(Guid brandId, CancellationToken ct)
