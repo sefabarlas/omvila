@@ -4946,6 +4946,8 @@ export interface components {
              *     ]
              */
             staffNames: string[];
+            /** @description Personel kimlikleri staffNames ile aynı sırada; OMVILA İşletme müşteri kartında oturumdaki personelin randevusu "sizinle" gösterilir (MusteriKartiYeni) */
+            staffIds?: string[];
             total: components["schemas"]["Money"];
             /** @description Tutar sütunu; total'dan paketten düşülen (iptal edilmemiş) kalemler çıkarılmış hâli ("Fön (paket) · 0 ₺") */
             payable?: components["schemas"]["Money"];

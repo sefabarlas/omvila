@@ -8187,6 +8187,10 @@ components:
           type: array
           items: { type: string }
           example: [Defne Kaya]
+        staffIds:
+          type: array
+          description: 'Personel kimlikleri staffNames ile aynı sırada; OMVILA İşletme müşteri kartında oturumdaki personelin randevusu "sizinle" gösterilir (MusteriKartiYeni)'
+          items: { type: string, format: uuid }
         total: { $ref: '#/components/schemas/Money' }
         payable:
           $ref: '#/components/schemas/Money'

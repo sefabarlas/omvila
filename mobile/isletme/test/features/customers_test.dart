@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart'
+    show appointmentStaffLabel;
 import 'package:omvila_isletme/shared/widgets.dart' show inlineDay;
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -18,7 +21,8 @@ import 'today_screen_test.dart' show tapCentered;
 // temizle", "Yeni müşteri olarak ekle" (Idempotency-Key, kayıtlı numarada
 // "Mevcut kartı aç"); MusteriKarti/MusteriKartiYeni: sayaçlar, paket, not
 // (sağlık bilgisi uyarısı), geçmiş, "Randevu ver" ön dolu; Ara/SMS numara
-// yanıtta yoksa manageRevealCustomerPhone; personel rolünde telefon maskeli.
+// yanıtta yoksa manageRevealCustomerPhone; personel rolünde telefon maskeli;
+// oturumdaki personelin randevusu "sizinle" (MusteriKartiYeni, staffIds).
 void main() {
   const listPath = '/api/v1/manage/customers';
   const selinPath = '/api/v1/manage/customers/$selinId';
@@ -338,6 +342,76 @@ void main() {
       tester.getTopLeft(find.text('Geçmiş')).dy,
       lessThan(tester.getTopLeft(find.text('Not')).dy),
     );
+  });
+
+  testWidgets('MusteriKartiYeni: oturumdaki personelin randevusu "sizinle"', (
+    tester,
+  ) async {
+    const denizPath = '/api/v1/manage/customers/$denizId';
+    final h = await openList(
+      tester,
+      session: staffSessionJson,
+      list: (_) => FakeResponse(200, {
+        'items': [denizJson()],
+        'nextCursor': null,
+      }),
+    );
+    h.api
+      ..reply('GET', denizPath, denizJson())
+      ..reply('GET', '$denizPath/appointments', denizAppointmentsJson())
+      ..reply('GET', '$denizPath/packages', emptyPageJson);
+    await tester.tap(find.text('Deniz Acar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Saç kesimi · sizinle'), findsOneWidget);
+    expect(find.text('Saç kesimi · Can'), findsNothing);
+  });
+
+  group('appointmentStaffLabel', () {
+    CustomerAppointmentRow row(List<String> names, [List<String>? ids]) =>
+        CustomerAppointmentRow.fromJson({
+          'appointmentId': checkedInId,
+          'branchId': branchId,
+          'startUtc': '2026-11-25T07:30:00Z',
+          'status': 'Confirmed',
+          'displayStatus': 'Confirmed',
+          'serviceNames': ['Saç kesimi'],
+          'staffNames': names,
+          'staffIds': ?ids,
+          'total': {'amountMinor': 45000, 'currency': 'TRY'},
+        });
+
+    test('yalnız oturumdaki personel: sizinle', () {
+      expect(
+        appointmentStaffLabel(row(['Can Yücel'], [canId]), canId),
+        'sizinle',
+      );
+    });
+
+    test('başka personel: ad', () {
+      expect(
+        appointmentStaffLabel(row(['Can Yücel'], [canId]), defneId),
+        'Can',
+      );
+    });
+
+    test('birlikte başkası da varsa: sizinle önce, diğerleri adıyla', () {
+      expect(
+        appointmentStaffLabel(
+          row(
+            ['Defne Kaya', 'Can Yücel', 'Zeynep Aksoy'],
+            [defneId, canId, zeynepId],
+          ),
+          canId,
+        ),
+        'sizinle, Defne, Zeynep',
+      );
+    });
+
+    test('staffIds yoksa (eski sunucu) veya oturumda personel yoksa ad', () {
+      expect(appointmentStaffLabel(row(['Can Yücel']), canId), 'Can');
+      expect(appointmentStaffLabel(row(['Can Yücel'], [canId]), null), 'Can');
+    });
   });
 
   test('inlineDay: göreli gün küçük, tarih olduğu gibi', () {

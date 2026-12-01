@@ -18,6 +18,27 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// değil).
 const _visibleHistory = 2;
 
+/// Randevu satırındaki personel: oturumdaki personelin randevusu "sizinle"
+/// (MusteriKartiYeni), başkasınınki ilk adla. Birlikte başka personel de
+/// varsa "sizinle" önce, diğerleri adıyla ("sizinle, Can"). `staffIds`
+/// gelmezse (eski sunucu) veya oturumda personel kaydı yoksa yalnız adlar.
+String appointmentStaffLabel(
+  CustomerAppointmentRow row,
+  String? ownStaffId,
+) {
+  final names = row.staffNames;
+  final ids = row.staffIds;
+  if (ownStaffId == null || ids == null || ids.length != names.length) {
+    return names.map(firstNameOf).join(', ');
+  }
+
+  return [
+    if (ids.contains(ownStaffId)) 'sizinle',
+    for (var i = 0; i < names.length; i++)
+      if (ids[i] != ownStaffId) firstNameOf(names[i]),
+  ].join(', ');
+}
+
 /// Müşteri kartı (MusteriKarti, MusteriKartiYeni): sayaçlar, "Randevu ver",
 /// Ara/SMS (maskeli numara arama anında açılır), etkin paket, not, geçmiş.
 /// Not düzenleme ve KVKK izinleri için manage uç yok (T-111): not salt
@@ -131,6 +152,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
     final r = context.omvilaRenkler;
     final c = widget.customer;
     final session = ref.watch(authControllerProvider).value;
+    final ownStaffId = session?.membership.staffId;
     final today = branchToday(ref.watch(clockProvider), defaultTimeZone);
     final history = ref.watch(customerAppointmentsProvider(c.id));
     final packages = ref.watch(customerPackagesProvider(c.id)).value;
@@ -205,7 +227,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
                 .map(
                   (a) =>
                       '${a.serviceNames.join(', ')} · '
-                      '${a.staffNames.map(firstNameOf).join(', ')}',
+                      '${appointmentStaffLabel(a, ownStaffId)}',
                 )
                 .firstOrNull,
           )
@@ -303,7 +325,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
           )
         else
           for (final a in _allHistory ? rows : rows.take(_visibleHistory)) ...[
-            _HistoryRow(row: a, today: today),
+            _HistoryRow(row: a, today: today, ownStaffId: ownStaffId),
             const SizedBox(height: OmvilaBosluk.bosluk2),
           ],
         if (firstVisit) ..._notesSection(r, notes),
@@ -480,16 +502,21 @@ class _PackageCard extends ConsumerWidget {
 }
 
 class _HistoryRow extends StatelessWidget {
-  const _HistoryRow({required this.row, required this.today});
+  const _HistoryRow({
+    required this.row,
+    required this.today,
+    required this.ownStaffId,
+  });
 
   final CustomerAppointmentRow row;
   final String today;
+  final String? ownStaffId;
 
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final day = relativeDay(toBranchDate(row.startUtc, defaultTimeZone), today);
-    final staff = row.staffNames.map(firstNameOf).join(', ');
+    final staff = appointmentStaffLabel(row, ownStaffId);
     final durum = RandevuDurumu.fromDisplayStatus(row.displayStatus);
     final status = durum == null ? null : OmvilaDurumRozeti(durum: durum);
     return SurfaceCard(

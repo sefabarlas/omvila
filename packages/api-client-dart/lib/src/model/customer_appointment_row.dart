@@ -42,6 +42,8 @@ class CustomerAppointmentRow {
 
     required  this.staffNames,
 
+     this.staffIds,
+
     required  this.total,
 
      this.payable,
@@ -146,6 +148,19 @@ class CustomerAppointmentRow {
 
 
 
+      /// Personel kimlikleri staffNames ile aynı sırada; OMVILA İşletme müşteri kartında oturumdaki personelin randevusu \"sizinle\" gösterilir (MusteriKartiYeni)
+  @JsonKey(
+    
+    name: r'staffIds',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<String>? staffIds;
+
+
+
   @JsonKey(
     
     name: r'total',
@@ -183,6 +198,7 @@ class CustomerAppointmentRow {
       other.serviceNames == serviceNames &&
       other.items == items &&
       other.staffNames == staffNames &&
+      other.staffIds == staffIds &&
       other.total == total &&
       other.payable == payable;
 
@@ -196,6 +212,7 @@ class CustomerAppointmentRow {
         serviceNames.hashCode +
         items.hashCode +
         staffNames.hashCode +
+        staffIds.hashCode +
         total.hashCode +
         payable.hashCode;
 
