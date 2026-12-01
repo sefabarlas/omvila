@@ -1,4 +1,6 @@
+using Microsoft.Extensions.DependencyInjection;
 using NodaTime;
+using Omvila.Infrastructure.Email;
 using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
@@ -205,6 +207,74 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         (await OutboxCountAsync("AppointmentApprovalExpired")).ShouldBe(1, "iş ikinci kez iptal etmez");
         (await CreateAsync(FridayAt1430)).Status.ShouldBe(201, "saat boşaldı");
     }
+
+    // Kural: brif C10 (T-147): ertesi sabah 09:00 (İstanbul) dünün yanıtlanmayan talepleri işletme e-postasına, bir kez.
+    [Fact]
+    public async Task UnansweredRequestsDigest_NextMorningOnce()
+    {
+        const string DigestJob = "Omvila.Modules.Scheduling.Jobs.SendUnansweredRequestDigests, Omvila.Modules.Scheduling";
+        await _api.ScalarAsync<int>("UPDATE tenancy.brands SET email = 'salon@example.com' RETURNING 1");
+        await CreateAsync(FridayAt1430);
+        _factory.Clock.Advance(Duration.FromMinutes(121));
+        await _api.RunJobAsync(ExpireJob);
+
+        await _api.RunJobAsync(DigestJob); // aynı gün 14:01: özet saati değil
+        _factory.Clock.Advance(Instant.FromUtc(2026, 11, 26, 6, 30) - _factory.Clock.GetCurrentInstant()); // Perşembe 09:30
+        await _api.RunJobAsync(DigestJob);
+        await _api.RunJobAsync(DigestJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        var mail = _factory.Services.GetRequiredService<FakeEmailSender>().Sent
+            .Where(e => string.Equals(e.EventCode, "owner.unanswered_requests", StringComparison.Ordinal)).ShouldHaveSingleItem();
+        mail.Subject.ShouldBe("Dün 1 randevu talebi yanıtlanmadığı için iptal oldu");
+        mail.TextBody.ShouldContain("Ayşe Y.: Saç kesimi · Cum 27 Kas 14:30");
+        mail.TextBody.ShouldContain("25 Kasım tarihinde 1 randevu talebi onay süresinde yanıtlanmadı");
+        mail.TextBody.ShouldNotContain("Yılmaz");
+    }
+
+    // Kural: brif D1, B1, D3 (T-149): müşterinin e-postası varsa salon adına talep alındı, onaylandı ve iptal e-postaları;
+    // gönderen adı salon, "reddedildi" yazılmaz; e-postası olmayan müşteriye gitmez.
+    [Fact]
+    public async Task CustomerEmails_Requested_Approved_Declined_FromSalonName()
+    {
+        var first = (await CreateAsync(FridayAt1430)).Body.GetProperty("id").GetString()!;
+        await _api.ScalarAsync<int>("UPDATE customers.customers SET email = 'ayse@example.com' RETURNING 1");
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var requested = CustomerEmail("appointment.requested.email");
+        requested.To.ShouldBe("ayse@example.com");
+        requested.FromName.ShouldBe("Kuaför Defne");
+        requested.Subject.ShouldBe("Talebiniz alındı · Cum 27 Kas 14:30");
+        requested.TextBody.ShouldContain("Onay bekliyor: 14:30");
+        requested.TextBody.ShouldContain("Hizmet: Saç kesimi");
+        requested.TextBody.ShouldContain("Kampanya e-postası değildir");
+
+        (await ApproveAsync(first, (await DetailAsync(first)).ETag)).Status.ShouldBe(200);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var approved = CustomerEmail("appointment.confirmed.email");
+        approved.Subject.ShouldBe("Randevunuz onaylandı · Cum 27 Kas 14:30");
+        approved.TextBody.ShouldContain("Randevunuz onaylandı: 14:30");
+        approved.TextBody.ShouldContain("Cuma, 27 Kasım 2026");
+
+        var second = (await CreateAsync("2026-11-27T13:00:00Z")).Body.GetProperty("id").GetString()!;
+        (await DeclineAsync(second, (await DetailAsync(second)).ETag)).Status.ShouldBe(200);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var cancelled = CustomerEmail("appointment.cancelled.email");
+        cancelled.Subject.ShouldBe("Randevunuz iptal edildi · Cum 27 Kas 16:00");
+        cancelled.TextBody.ShouldContain("Başka bir saat seç: https://omvila.com/kuafor-defne");
+        cancelled.TextBody.ShouldNotContain("reddedildi");
+    }
+
+    [Fact]
+    public async Task CustomerEmails_NotSentWithoutCustomerEmail()
+    {
+        await CreateAsync(FridayAt1430);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        _factory.Services.GetRequiredService<FakeEmailSender>().Sent.Where(e => e.EventCode.StartsWith("appointment.", StringComparison.Ordinal)).ShouldBeEmpty();
+    }
+
+    private EmailMessage CustomerEmail(string eventCode) =>
+        _factory.Services.GetRequiredService<FakeEmailSender>().Sent.Where(e => string.Equals(e.EventCode, eventCode, StringComparison.Ordinal)).ShouldHaveSingleItem();
 
     [Fact]
     public async Task Criterion5_StaffRole_ApproveDeclineQueue_AreForbidden()

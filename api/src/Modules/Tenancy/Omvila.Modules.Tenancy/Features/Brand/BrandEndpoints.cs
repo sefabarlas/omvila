@@ -1,3 +1,6 @@
+using Omvila.Modules.Tenancy.Contracts;
+using Omvila.Modules.Tenancy.Features.Onboarding;
+using Omvila.Infrastructure.Messaging;
 using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -50,7 +53,14 @@ internal static class BrandEndpoints
     }
 
     private static async Task<IResult> UpdateBrandAsync(
-        JsonElement body, HttpContext http, ITenantContext tenant, TenancyDbContext db, CancellationToken ct)
+        JsonElement body,
+        HttpContext http,
+        ITenantContext tenant,
+        TenancyDbContext db,
+        OnboardingService onboarding,
+        IOutbox outbox,
+        IOptions<TenancyOptions> options,
+        CancellationToken ct)
     {
         var brand = await db.Brands.SingleAsync(b => b.Id == BrandOf(tenant), ct);
         if (!Matches(db, brand, brand.Version, http.GetIfMatchVersion()))
@@ -70,8 +80,18 @@ internal static class BrandEndpoints
             return Error.Validation(input.Errors).ToProblem();
         }
 
+        var hadEmail = !string.IsNullOrWhiteSpace(brand.Email);
         brand.UpdateProfile(profile);
         await db.SaveChangesAsync(ct);
+        // Kural: brif C1 (T-148): e-posta ilk kez girilince hoş geldiniz e-postası (Notifications bir kez gönderir).
+        if (!hadEmail && !string.IsNullOrWhiteSpace(brand.Email))
+        {
+            var steps = await onboarding.EvaluateAsync(brand.Id, ct);
+            await outbox.EnqueueAsync(
+                new BrandEmailAdded(brand.Id, new Uri(options.Value.BookingPageBaseUrl!, brand.Slug), [.. steps.Select(s => new OnboardingProgress(s.Step, s.Done))]),
+                ct);
+        }
+
         return Versioned(http, brand.Version, BrandResponse.From(brand));
     }
 

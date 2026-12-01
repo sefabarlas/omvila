@@ -20,6 +20,11 @@
   color: var(--basari);
 }
 
+.bilgi {
+  background: var(--bilgi-zemin);
+  color: var(--bilgi);
+}
+
 .icon {
   display: flex;
   flex-shrink: 0;

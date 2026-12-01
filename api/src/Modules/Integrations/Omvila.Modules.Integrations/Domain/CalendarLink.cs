@@ -86,15 +86,17 @@ internal sealed class CalendarLink
     }
 
     // Kural: durum-makinesi.md § CalendarLink (Active → TokenExpired: yenilenemedi, "Google Takvim bağlantısı koptu")
-    public void MarkTokenExpired(Instant now)
+    /// <returns>Durum bu çağrıyla değiştiyse true (bağlantı koptu e-postası bir kez; T-148).</returns>
+    public bool MarkTokenExpired(Instant now)
     {
         if (Status != CalendarLinkStatus.Active)
         {
-            return;
+            return false;
         }
 
         Status = CalendarLinkStatus.TokenExpired;
         StatusChangedUtc = now;
+        return true;
     }
 
     // Kural: durum-makinesi.md § CalendarLink (→ Revoked: kullanıcı bağlantıyı kesti; jetonlar silinir)

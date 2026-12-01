@@ -6,6 +6,7 @@ import { fixedClock } from '../time';
 import {
   ANY_STAFF,
   AppointmentTicket,
+  BookingAvatar,
   BookingButton,
   BookingStatusBadge,
   BookingSteps,
@@ -445,6 +446,25 @@ describe('StickyFooter', () => {
     expect(button.getAttribute('aria-busy')).toBe('true');
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
+  });
+});
+
+describe('BookingAvatar', () => {
+  it('kişi avatarı daire, tonu addan türetilir', () => {
+    const { container } = render(<BookingAvatar name="Defne Kaya" />);
+    const avatar = container.firstElementChild;
+    expect(avatar?.className).toContain('avatar');
+    expect(avatar?.className).not.toContain('square');
+    expect(avatar?.className).toMatch(/\bt[012]\b/);
+  });
+
+  it('salon logosu nötr zeminli yuvarlatılmış kare (rezervasyon-sayfasi/Havale, Ertele, BeklemeTeklif)', () => {
+    const { container } = render(<BookingAvatar name="Spa Moda" shape="square" decorative />);
+    const avatar = container.firstElementChild;
+    expect(avatar?.className).toContain('square');
+    expect(avatar?.className).toContain('neutral');
+    expect(avatar?.className).not.toMatch(/\bt[012]\b/);
+    expect(avatar?.textContent).toBe('SM');
   });
 });
 

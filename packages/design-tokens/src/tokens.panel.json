@@ -238,6 +238,30 @@
     "usage": "`blok-kum` üzerindeki metin."
    },
    {
+    "name": "dekor-vurgu",
+    "value": {
+     "light": "{mercan-400}",
+     "dark": "{mercan-400}"
+    },
+    "usage": "Giriş ve kayıt sol panelindeki mercan dekor şekli; iki temada aynı ton (salon-paneli/Giris, GirisKoyu)."
+   },
+   {
+    "name": "dekor-kum",
+    "value": {
+     "light": "{kum-200}",
+     "dark": "{kum-200}"
+    },
+    "usage": "Giriş ve kayıt sol panelindeki kum dekor şekli; iki temada aynı ton (salon-paneli/Giris, GirisKoyu)."
+   },
+   {
+    "name": "dekor-nane",
+    "value": {
+     "light": "#57998F",
+     "dark": "#57998F"
+    },
+    "usage": "Giriş ve kayıt sol panelindeki nane dekor şekli (marka renginin açılmışı); iki temada aynı ton (salon-paneli/Giris, GirisKoyu)."
+   },
+   {
     "name": "kapak-petrol",
     "value": {
      "light": "{petrol-900}",

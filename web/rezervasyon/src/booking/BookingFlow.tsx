@@ -12,7 +12,7 @@ import {
 import { formatDate } from '@omvila/ui-web/format';
 import { branchToday, systemClock } from '@omvila/ui-web/time';
 import type { Clock } from '@omvila/ui-web/time';
-import { ArrowLeft, CalendarX, WifiOff } from 'lucide-react';
+import { ArrowLeft, CalendarX } from 'lucide-react';
 import {
   Suspense,
   lazy,
@@ -23,6 +23,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import type { ReactNode } from 'react';
+import { LoadError } from '@/components/LoadError';
 import { BookingDisabled } from '@/components/BookingDisabled';
 import type { WaitlistChoice } from '@/waitlist/WaitlistForm';
 import type { WaitlistEntry } from '@/waitlist/waitlist-api';
@@ -127,6 +128,17 @@ const stepTitles: Partial<Record<Step, string>> = {
 };
 
 /** Adres çubuğundan ilk seçim; tek şubede şube adımı atlanır, bilinmeyen şube şube adımına döner. */
+/**
+ * Salon kartının alt satırı: işletme türü + açıklama ("Kuaför · Saç, bakım, makyaj"; Main.png). Şube adımında
+ * "Randevunuzu birkaç adımda alın." eklenir (Sube.png).
+ */
+function salonCategory(brand: PublicBrand, branchStep: boolean): string {
+  const line = [brand.industryLabel, brand.shortDescription].filter(Boolean).join(' · ');
+  if (!branchStep) return line;
+  if (!line) return 'Randevunuzu birkaç adımda alın.';
+  return `${line}${/[.!?…]$/.test(line) ? '' : '.'} Randevunuzu birkaç adımda alın.`;
+}
+
 function initialSelection(brand: PublicBrand, search: string): Selection {
   const parsed = parseSelection(search);
   const [only, ...rest] = brand.branches;
@@ -406,16 +418,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
   };
 
   const loadError = (onRetry: () => void) => (
-    <StateBanner
-      tone="hata"
-      icon={<WifiOff size={20} />}
-      title="Bilgiler yüklenemedi."
-      description="Bağlantınızı kontrol edip tekrar deneyin."
-    >
-      <BookingButton variant="secondary" size="sm" onClick={onRetry}>
-        Tekrar dene
-      </BookingButton>
-    </StateBanner>
+    <LoadError title="Bilgiler yüklenemedi." onRetry={onRetry} />
   );
   const skeleton = (
     <div className={styles.skeletonList} aria-busy="true" aria-label="Yükleniyor">
@@ -653,7 +656,11 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             clock={clock}
           />
         ) : (
-          <DoneStep appointment={appointment} phoneMasked={token?.phoneMasked ?? ''} />
+          <DoneStep
+            appointment={appointment}
+            phoneMasked={token?.phoneMasked ?? ''}
+            showPrices={brand.showPrices}
+          />
         );
       default:
         return null;
@@ -689,11 +696,13 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
   return (
     <div className={styles.page}>
       <div className={styles.topbar}>
-        <span className={styles.topbarBrand}>
-          <strong>{brand.name}</strong>
-          {branch ? <span>{branch.name} şubesi</span> : null}
-        </span>
-        <span className={styles.topbarNote}>OMVILA ile randevu</span>
+        <div className={styles.topbarInner}>
+          <span className={styles.topbarBrand}>
+            <strong>{brand.name}</strong>
+            {branch ? <span>{branch.name} şubesi</span> : null}
+          </span>
+          <span className={styles.topbarNote}>OMVILA ile randevu</span>
+        </div>
       </div>
       <div className={styles.layout}>
         <div
@@ -705,7 +714,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             name={brand.name}
             logoUrl={brand.logoUrl ?? null}
             coverColor={brand.coverColor}
-            category={[brand.industryLabel, brand.shortDescription].filter(Boolean).join(' · ')}
+            category={salonCategory(brand, shownStep === 'branch')}
             rating={brand.rating ?? null}
             openStatus={branch ? branchOpenStatus(branch, clock) : null}
             address={
@@ -773,6 +782,12 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
           ) : null}
         </main>
       </div>
+      {shownStep === 'branch' ? (
+        // Sube.png: mobilde sayfa altında imza; masaüstünde üst şeritte yazar.
+        <footer className={styles.signature}>
+          <p>OMVILA ile randevu</p>
+        </footer>
+      ) : null}
     </div>
   );
 }

@@ -13,6 +13,10 @@ abstract class _$NotificationSettingsUpdateCWProxy {
 
   NotificationSettingsUpdate reviewInviteEnabled(bool reviewInviteEnabled);
 
+  NotificationSettingsUpdate weeklySummaryEmailEnabled(
+    bool? weeklySummaryEmailEnabled,
+  );
+
   NotificationSettingsUpdate templates(
     List<NotificationSettingsUpdateTemplatesInner>? templates,
   );
@@ -26,6 +30,7 @@ abstract class _$NotificationSettingsUpdateCWProxy {
   NotificationSettingsUpdate call({
     Set<int> reminderOffsetsMinutes,
     bool reviewInviteEnabled,
+    bool? weeklySummaryEmailEnabled,
     List<NotificationSettingsUpdateTemplatesInner>? templates,
   });
 }
@@ -47,6 +52,11 @@ class _$NotificationSettingsUpdateCWProxyImpl
       this(reviewInviteEnabled: reviewInviteEnabled);
 
   @override
+  NotificationSettingsUpdate weeklySummaryEmailEnabled(
+    bool? weeklySummaryEmailEnabled,
+  ) => this(weeklySummaryEmailEnabled: weeklySummaryEmailEnabled);
+
+  @override
   NotificationSettingsUpdate templates(
     List<NotificationSettingsUpdateTemplatesInner>? templates,
   ) => this(templates: templates);
@@ -61,6 +71,7 @@ class _$NotificationSettingsUpdateCWProxyImpl
   NotificationSettingsUpdate call({
     Object? reminderOffsetsMinutes = const $CopyWithPlaceholder(),
     Object? reviewInviteEnabled = const $CopyWithPlaceholder(),
+    Object? weeklySummaryEmailEnabled = const $CopyWithPlaceholder(),
     Object? templates = const $CopyWithPlaceholder(),
   }) {
     return NotificationSettingsUpdate(
@@ -73,6 +84,11 @@ class _$NotificationSettingsUpdateCWProxyImpl
           ? _value.reviewInviteEnabled
           // ignore: cast_nullable_to_non_nullable
           : reviewInviteEnabled as bool,
+      weeklySummaryEmailEnabled:
+          weeklySummaryEmailEnabled == const $CopyWithPlaceholder()
+          ? _value.weeklySummaryEmailEnabled
+          // ignore: cast_nullable_to_non_nullable
+          : weeklySummaryEmailEnabled as bool?,
       templates: templates == const $CopyWithPlaceholder()
           ? _value.templates
           // ignore: cast_nullable_to_non_nullable
@@ -108,6 +124,10 @@ NotificationSettingsUpdate _$NotificationSettingsUpdateFromJson(
       'reviewInviteEnabled',
       (v) => v as bool,
     ),
+    weeklySummaryEmailEnabled: $checkedConvert(
+      'weeklySummaryEmailEnabled',
+      (v) => v as bool?,
+    ),
     templates: $checkedConvert(
       'templates',
       (v) => (v as List<dynamic>?)
@@ -127,5 +147,6 @@ Map<String, dynamic> _$NotificationSettingsUpdateToJson(
 ) => <String, dynamic>{
   'reminderOffsetsMinutes': instance.reminderOffsetsMinutes.toList(),
   'reviewInviteEnabled': instance.reviewInviteEnabled,
+  'weeklySummaryEmailEnabled': ?instance.weeklySummaryEmailEnabled,
   'templates': ?instance.templates?.map((e) => e.toJson()).toList(),
 };
