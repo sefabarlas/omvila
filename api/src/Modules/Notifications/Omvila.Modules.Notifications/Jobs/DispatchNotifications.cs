@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.Email;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -34,6 +35,7 @@ internal sealed partial class DispatchNotifications(
     NotificationsDbContext db,
     ISmsSender sms,
     IPushSender push,
+    IEmailSender email,
     IOutbox outbox,
     IClock clock,
     IIdGenerator ids,
@@ -108,9 +110,41 @@ internal sealed partial class DispatchNotifications(
     private static bool IsUserMessage(NotificationMessage message) =>
         string.Equals(message.RecipientType, Device.UserOwner, StringComparison.Ordinal) && message.RecipientId is not null && message.BrandId is not null;
 
+    // Kural: T-150 (randevu hatırlatma e-postası): kontör düşmez; şablon kurulamazsa kalıcı hata, gönderim hatasında geri çekilmeli tekrar.
+    private async Task SendEmailAsync(NotificationMessage message, Instant now, CancellationToken ct)
+    {
+        EmailMessage mail;
+        try
+        {
+            var values = JsonSerializer.Deserialize<Dictionary<string, string>>(message.Payload) ?? [];
+            mail = CustomerEmailTemplates.FromQueue(message.EventCode, values);
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {
+            message.MarkAttemptFailed(RenderFailed, now, Backoff, options.Value.MaxAttempts, permanent: true);
+            return;
+        }
+
+        try
+        {
+            await email.SendAsync(mail, ct);
+            message.MarkSent(mail.Subject, null);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            message.MarkAttemptFailed(ProviderError, now, Backoff, options.Value.MaxAttempts);
+        }
+    }
+
     private async Task DispatchAsync(
         NotificationMessage message, Dictionary<Guid, BrandSmsSender> senders, RunState run, Instant now, CancellationToken ct)
     {
+        if (message.IsEmail)
+        {
+            await SendEmailAsync(message, now, ct);
+            return;
+        }
+
         if (IsUserMessage(message)
             && run.Preferences.TryGetValue((message.BrandId!.Value, message.RecipientId!.Value), out var preference)
             && !StaffPushPreferences.AllowsPush(preference, message.EventCode))

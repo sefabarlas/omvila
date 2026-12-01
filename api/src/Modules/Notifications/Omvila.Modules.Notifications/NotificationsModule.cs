@@ -120,6 +120,7 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<AppointmentCancelledBySalon, EmailCustomerAboutAppointment>();
         services.AddIntegrationEventHandler<AppointmentDeclined, EmailCustomerAboutAppointment>();
         services.AddIntegrationEventHandler<AppointmentApprovalExpired, EmailCustomerAboutAppointment>();
+        services.AddIntegrationEventHandler<Customers.Contracts.CustomerAccountDeleted, EmailCustomerAboutAccountDeletion>();
     }
 
     public static IEndpointRouteBuilder MapNotificationsEndpoints(this IEndpointRouteBuilder app)

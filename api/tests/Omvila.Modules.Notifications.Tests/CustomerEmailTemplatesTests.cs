@@ -52,4 +52,28 @@ public sealed class CustomerEmailTemplatesTests
         mail.TextBody.ShouldNotContain("karşılayacak");
         mail.TextBody.ShouldContain("Yol tarifi: https://www.google.com/maps/");
     }
+
+    // Kural: T-150: hatırlatma e-postası kuyruk değerlerinden aynı e-postayı kurar; bilinmeyen olay kalıcı hatadır.
+    [Fact]
+    public void Reminder_QueueRoundTrip()
+    {
+        var values = CustomerEmailTemplates.ToQueue("ayse@ornek.com", Sample);
+
+        var mail = CustomerEmailTemplates.FromQueue("appointment.reminder.email", values);
+
+        mail.ShouldBe(CustomerEmailTemplates.Reminder("ayse@ornek.com", Sample));
+        mail.Subject.ShouldBe("Randevunuz yarın · Sal 8 Ara 16:00");
+        mail.TextBody.ShouldContain("Hizmet: Saç kesimi, Fön");
+        Should.Throw<InvalidOperationException>(() => CustomerEmailTemplates.FromQueue("appointment.unknown.email", values));
+    }
+
+    [Fact]
+    public void AccountDeleted_NoAppointments_SaysNone()
+    {
+        var mail = CustomerEmailTemplates.AccountDeleted("ayse@ornek.com", new LocalDate(2026, 12, 1), 0, 0);
+
+        mail.FromName.ShouldBeNull();
+        mail.TextBody.ShouldContain("Yaklaşan randevular: Yok");
+        mail.TextBody.ShouldContain("Kampanya e-postası değildir");
+    }
 }

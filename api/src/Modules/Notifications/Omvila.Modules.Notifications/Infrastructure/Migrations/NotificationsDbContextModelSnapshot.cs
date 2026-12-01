@@ -507,7 +507,7 @@ namespace Omvila.Modules.Notifications.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("ck_notification_outbox_category", "category IN ('Transactional', 'Marketing')");
 
-                            t.HasCheckConstraint("ck_notification_outbox_recipient_type", "recipient_type IN ('Customer', 'User', 'Phone')");
+                            t.HasCheckConstraint("ck_notification_outbox_recipient_type", "recipient_type IN ('Customer', 'User', 'Phone', 'Email')");
 
                             t.HasCheckConstraint("ck_notification_outbox_status", "status IN ('Pending', 'Sent', 'Failed', 'Cancelled', 'Skipped')");
                         });
