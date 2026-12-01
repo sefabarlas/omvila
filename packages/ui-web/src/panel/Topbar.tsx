@@ -78,7 +78,9 @@ export function Topbar({ title, context, search, notifications, action }: Topbar
         ) : null}
         {notifications ? (
           <span className={styles.bell}>
+            {/* Ekran tasarımlarında zil yüzey zeminli, çerçeveli kare buton (IconButton secondary). */}
             <IconButton
+              variant="secondary"
               label={count > 0 ? `Bildirimler, ${String(count)} okunmamış` : 'Bildirimler'}
               icon={<Bell size={18} />}
               onClick={notifications.onOpen}
