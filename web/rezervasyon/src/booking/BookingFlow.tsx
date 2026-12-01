@@ -12,7 +12,7 @@ import {
 import { formatDate } from '@omvila/ui-web/format';
 import { branchToday, systemClock } from '@omvila/ui-web/time';
 import type { Clock } from '@omvila/ui-web/time';
-import { ArrowLeft, CalendarX, WifiOff } from 'lucide-react';
+import { ArrowLeft, CalendarX } from 'lucide-react';
 import {
   Suspense,
   lazy,
@@ -23,6 +23,7 @@ import {
   useSyncExternalStore,
 } from 'react';
 import type { ReactNode } from 'react';
+import { LoadError } from '@/components/LoadError';
 import { BookingDisabled } from '@/components/BookingDisabled';
 import type { WaitlistChoice } from '@/waitlist/WaitlistForm';
 import type { WaitlistEntry } from '@/waitlist/waitlist-api';
@@ -417,16 +418,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
   };
 
   const loadError = (onRetry: () => void) => (
-    <StateBanner
-      tone="hata"
-      icon={<WifiOff size={20} />}
-      title="Bilgiler yüklenemedi."
-      description="Bağlantınızı kontrol edip tekrar deneyin."
-    >
-      <BookingButton variant="secondary" size="sm" onClick={onRetry}>
-        Tekrar dene
-      </BookingButton>
-    </StateBanner>
+    <LoadError title="Bilgiler yüklenemedi." onRetry={onRetry} />
   );
   const skeleton = (
     <div className={styles.skeletonList} aria-busy="true" aria-label="Yükleniyor">
