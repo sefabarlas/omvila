@@ -19,7 +19,12 @@ export interface CustomersFakeOptions {
   importError?: 'too_large' | 'hold_expired';
   /** Silme talebi yok (AyarlarKvkk boş tablo). */
   noDeletionRequests?: boolean;
+  /** "SMS gönder" penceresindeki kalan kontör (varsayılan 842). */
+  smsCreditBalance?: number;
 }
+
+/** Selin'in yaklaşan randevusu ("SMS gönder" penceresi). */
+export const selinNextAppointmentId = '0193a8f0-0000-7000-8000-00000000a0e1';
 
 export const customerIds = {
   selin: '0193a8f0-0000-7000-8000-00000000c002',
@@ -438,7 +443,7 @@ export function createCustomersFake(session: ManageSession, options: CustomersFa
     }
 
     const match =
-      /^\/api\/v1\/manage\/customers\/([^/]+)(\/appointments|\/payments|\/merge|\/deletion)?$/.exec(
+      /^\/api\/v1\/manage\/customers\/([^/]+)(\/appointments|\/payments|\/merge|\/deletion|\/sms)?$/.exec(
         path,
       );
     if (!match) {
@@ -478,6 +483,49 @@ export function createCustomersFake(session: ManageSession, options: CustomersFa
         }
 
         return json(200, view(customer));
+      }
+
+      case '/sms': {
+        // T-137: Selin'in yaklaşan onaylı randevusu var (hatırlatma, bağlantı); kapora bekleyen talebi yok.
+        if (request.method === 'POST') {
+          return json(200, {
+            template: 'AppointmentReminder',
+            appointmentId: selinNextAppointmentId,
+          });
+        }
+
+        const appointment = {
+          available: true,
+          appointmentId: selinNextAppointmentId,
+          appointmentStartUtc: '2026-11-27T11:30:00Z',
+          timeZone: 'Europe/Istanbul',
+          credits: 1,
+        };
+        const none = { available: false, unavailableReason: 'NoEligibleAppointment' };
+        return json(200, {
+          creditBalance: options.smsCreditBalance ?? 842,
+          templates: isSelin
+            ? [
+                {
+                  template: 'AppointmentReminder',
+                  ...appointment,
+                  previewText:
+                    "Hatırlatma: Cum 27 Kas 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: omvila.com/r/K7M2Q9XA",
+                },
+                {
+                  template: 'AppointmentLink',
+                  ...appointment,
+                  previewText:
+                    'Kuaför Defne: Cum 27 Kas 14:30 randevunuzun ayrıntısı, değişiklik ve iptal: omvila.com/r/K7M2Q9XA',
+                },
+                { template: 'DepositReminder', ...none },
+              ]
+            : [
+                { template: 'AppointmentReminder', ...none },
+                { template: 'AppointmentLink', ...none },
+                { template: 'DepositReminder', ...none },
+              ],
+        });
       }
 
       case '/deletion': {
