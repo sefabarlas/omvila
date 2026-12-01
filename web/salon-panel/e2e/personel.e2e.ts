@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { demoNow } from './calendar-demo';
-import { captureBody, sessionAs } from './support';
+import { captureBody, fullPageShot, sessionAs } from './support';
 
 // Dilim 1 uçtan uca: personel daveti → personel girişi sonrası kısıtlı menü (kabul kriteri 10).
 test('personel ekle: telefonla davet gönderilir', async ({ page }) => {
@@ -59,7 +59,7 @@ test('personel girişi: menüde yalnız kişisel bölümler, yönetim sayfaları
     'Primim',
   ]);
   await expect(nav.getByText('Yönetim')).toHaveCount(0);
-  await page.screenshot({ path: 'e2e-results/ekranlar/PersonelRolu.png', fullPage: true });
+  await fullPageShot(page, 'PersonelRolu');
 
   await page.goto('/ayarlar/isletme');
   await expect(
