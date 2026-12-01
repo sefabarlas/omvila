@@ -439,7 +439,8 @@ class LabeledField extends StatelessWidget {
   );
 }
 
-/// Telefon alanının "+90" öneki; alan boşken de görünür (PhoneField).
+/// Telefon alanının "+90" öneki ve numaradan ayıran ince dikey çizgi
+/// (Giris); alan boşken de görünür (PhoneField).
 InputDecoration phoneDecoration(
   BuildContext context, {
   String? hintText,
@@ -450,11 +451,27 @@ InputDecoration phoneDecoration(
       left: OmvilaBosluk.bosluk4,
       right: OmvilaBosluk.bosluk2,
     ),
-    child: Text(
-      '+90',
-      style: OmvilaYazi.govdeGuclu.copyWith(
-        color: context.omvilaRenkler.metin,
-      ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          '+90',
+          style: OmvilaYazi.govdeGuclu.copyWith(
+            color: context.omvilaRenkler.metin,
+          ),
+        ),
+        const SizedBox(width: OmvilaBosluk.bosluk2 + 2),
+        ExcludeSemantics(
+          child: SizedBox(
+            height: 20,
+            child: VerticalDivider(
+              width: 1,
+              thickness: 1,
+              color: context.omvilaRenkler.cizgi,
+            ),
+          ),
+        ),
+      ],
     ),
   ),
   prefixIconConstraints: const BoxConstraints(),

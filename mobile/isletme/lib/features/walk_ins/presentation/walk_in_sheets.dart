@@ -108,13 +108,15 @@ class _WalkInAddFormState extends ConsumerState<WalkInAddForm> {
           child: TextField(
             controller: _name,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(
-              helperText:
-                  'Telefon isteğe bağlı; girilirse sıra gelince SMS gider',
-              helperMaxLines: 2,
-            ),
             onChanged: (_) => setState(() {}),
           ),
+        ),
+        // Yardım metni alanın kenarıyla hizalı (SiraEkle; helperText içerik
+        // boşluğu kadar girintili çiziliyordu).
+        const SizedBox(height: OmvilaBosluk.bosluk1 + 2),
+        Text(
+          'Telefon isteğe bağlı; girilirse sıra gelince SMS gider',
+          style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         LabeledField(

@@ -35,7 +35,7 @@ class NotificationPermissionScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             BrandBackdrop(
-              secondShape: false,
+              layout: BrandBackdropLayout.permission,
               borderRadius: const BorderRadius.vertical(
                 bottom: Radius.circular(28),
               ),
@@ -46,7 +46,7 @@ class NotificationPermissionScreen extends ConsumerWidget {
                     OmvilaBosluk.bosluk6,
                     OmvilaBosluk.bosluk12 + OmvilaBosluk.bosluk6,
                     OmvilaBosluk.bosluk6,
-                    120,
+                    172,
                   ),
                   child: ExcludeSemantics(
                     child: Column(
@@ -55,6 +55,7 @@ class NotificationPermissionScreen extends ConsumerWidget {
                           icon: LucideIcons.clock,
                           title: 'Onay bekliyor',
                           body: 'Selin A. · Yarın 11:00 boya',
+                          time: 'şimdi',
                           background: r.zeminYukseltilmis,
                           foreground: r.metin,
                         ),
@@ -70,6 +71,7 @@ class NotificationPermissionScreen extends ConsumerWidget {
                               alpha: 0.8,
                             ),
                             foreground: r.metin,
+                            compact: true,
                           ),
                         ),
                       ],
@@ -141,35 +143,51 @@ class _SampleNotification extends StatelessWidget {
     required this.background,
     required this.foreground,
     this.title,
+    this.time,
+    this.compact = false,
   });
 
   final IconData icon;
   final String? title;
   final String body;
+  final String? time;
   final Color background;
   final Color foreground;
+
+  /// İkinci (arkadaki) bildirim: küçük, nane tonlu ikon kutusu.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final heading = title;
+    final stamp = time;
+    final iconBox = compact ? 30.0 : 36.0;
     return Container(
-      padding: const EdgeInsets.all(OmvilaBosluk.bosluk3),
+      padding: EdgeInsets.all(
+        compact ? OmvilaBosluk.bosluk3 + 2 : OmvilaBosluk.bosluk3,
+      ),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(OmvilaKose.koseLg),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: compact
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
         children: [
           Container(
-            width: 36,
-            height: 36,
+            width: iconBox,
+            height: iconBox,
             decoration: BoxDecoration(
-              color: r.bilgiZemin,
+              color: compact ? r.marka.withValues(alpha: 0.3) : r.bilgiZemin,
               borderRadius: BorderRadius.circular(OmvilaKose.koseSm),
             ),
-            child: Icon(icon, size: 20, color: r.bilgi),
+            child: Icon(
+              icon,
+              size: compact ? 16 : 20,
+              color: compact ? r.metinMarka : r.bilgi,
+            ),
           ),
           const SizedBox(width: OmvilaBosluk.bosluk3),
           Expanded(
@@ -183,11 +201,19 @@ class _SampleNotification extends StatelessWidget {
                   ),
                 Text(
                   body,
-                  style: OmvilaYazi.ikincil.copyWith(color: foreground),
+                  style: (compact ? OmvilaYazi.aciklama : OmvilaYazi.ikincil)
+                      .copyWith(color: foreground),
                 ),
               ],
             ),
           ),
+          if (stamp != null) ...[
+            const SizedBox(width: OmvilaBosluk.bosluk2),
+            Text(
+              stamp,
+              style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+            ),
+          ],
         ],
       ),
     );

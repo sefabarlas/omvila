@@ -4,60 +4,104 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
+/// Dekor şekillerinin yerleşimi: her ekranın tasarımındaki konum.
+enum BrandBackdropLayout {
+  /// Acilis: sağ üstte mercan, sol altta nane şekil.
+  splash,
+
+  /// Giris: sağda mercan, üstüne binen yarı saydam nane şekil.
+  login,
+
+  /// BildirimIzni: sağ altta mercan.
+  permission,
+}
+
 /// Açılış, giriş ve bildirim izni ekranlarının petrol zemini ve eğik
-/// yuvarlak kareleri (Acilis, Giris, BildirimIzni). Süsleme; ekran okuyucu
-/// okumaz.
+/// yuvarlak kareleri (Acilis, Giris, BildirimIzni). Şekillerin tonu açık ve
+/// koyu temada aynıdır (tasarım). Süsleme; ekran okuyucu okumaz.
 class BrandBackdrop extends StatelessWidget {
   /// Zemin.
   const BrandBackdrop({
     required this.child,
+    this.layout = BrandBackdropLayout.splash,
     this.borderRadius = BorderRadius.zero,
-    this.secondShape = true,
     super.key,
   });
 
   /// İçerik.
   final Widget child;
 
+  /// Şekillerin yerleşimi.
+  final BrandBackdropLayout layout;
+
   /// Alt köşeler (giriş ekranında yuvarlak).
   final BorderRadius borderRadius;
-
-  /// Sol alttaki ikinci şekil.
-  final bool secondShape;
 
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
+    // Mercan: kapak mercanının vurguyla açılmış tonu; nane: blok hapı
+    // tonunun saydamı. İkisi de iki temada aynı değeri verir.
+    final coral = Color.alphaBlend(
+      r.vurgu.withValues(alpha: 0.3),
+      r.kapakMercan,
+    );
+    final mint = r.blokMarkaHap;
+    final shapes = switch (layout) {
+      BrandBackdropLayout.splash => [
+        Positioned(
+          right: -69,
+          top: 120,
+          child: _Shape(color: coral, size: 240, angle: 0.2),
+        ),
+        Positioned(
+          left: -40,
+          bottom: 160,
+          child: _Shape(
+            color: mint.withValues(alpha: 0.4),
+            size: 150,
+            angle: -0.09,
+          ),
+        ),
+      ],
+      BrandBackdropLayout.login => [
+        Positioned(
+          right: -64,
+          top: 118,
+          child: _Shape(color: coral, size: 220, angle: 0.2),
+        ),
+        Positioned(
+          right: 71,
+          top: 251,
+          child: _Shape(
+            color: mint.withValues(alpha: 0.55),
+            size: 118,
+            angle: -0.09,
+          ),
+        ),
+      ],
+      BrandBackdropLayout.permission => [
+        Positioned(
+          right: -104,
+          bottom: -60,
+          child: _Shape(color: coral, size: 240, angle: 0.2),
+        ),
+      ],
+    };
     return ClipRRect(
       borderRadius: borderRadius,
       child: ColoredBox(
         color: r.zeminMarka,
         child: Stack(
           fit: StackFit.passthrough,
-          children: [
-            Positioned(
-              right: -80,
-              top: 110,
-              child: _Shape(color: r.kapakMercan, size: 230, angle: 0.33),
-            ),
-            if (secondShape)
-              Positioned(
-                left: -60,
-                bottom: 160,
-                child: _Shape(
-                  color: r.marka.withValues(alpha: 0.7),
-                  size: 160,
-                  angle: -0.12,
-                ),
-              ),
-            child,
-          ],
+          children: [...shapes, child],
         ),
       ),
     );
   }
 }
 
+/// Eğik yuvarlak kare; [angle] çeyrek tur cinsinden.
 class _Shape extends StatelessWidget {
   const _Shape({required this.color, required this.size, required this.angle});
 
