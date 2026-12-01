@@ -38,8 +38,7 @@ public static class NotificationsModule
         services.AddScoped<IPlatformCredits, Infrastructure.PlatformCredits>();
         services.AddPeriodicJob<DispatchNotifications, NotificationsOptions>(o => Duration.FromSeconds(o.DispatchIntervalSeconds));
         services.AddScoped<SmsDeliveryReportHandler>();
-        services.AddScoped<AppointmentSms>();
-        services.AddScoped<DepositSms>();
+        AddAppointmentSms(services);
         services.AddScoped<InAppNotifier>();
         services.AddScoped<ICustomerDevices, CustomerDevices>();
         services.AddScoped<ICustomerAppDataEraser, CustomerAppDataEraser>();
@@ -72,6 +71,14 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<WaitlistOfferCreated, NotifyWaitlistOffer>();
         services.AddIntegrationEventHandler<WalkInTicketCreated, NotifyWalkInQueue>();
         return services;
+    }
+
+    // Randevu ve kapora SMS'lerinin ortak işleri; müşteri kartı "SMS gönder" metinleri (T-137).
+    private static void AddAppointmentSms(IServiceCollection services)
+    {
+        services.AddScoped<AppointmentSms>();
+        services.AddScoped<DepositSms>();
+        services.AddScoped<ICustomerSmsDrafts, CustomerSmsDrafts>();
     }
 
     /// <summary>Notifications uçları: SMS teslim raporu webhook'u, cihaz kaydı, bildirim paneli, SMS özeti ve gönderen adı.</summary>

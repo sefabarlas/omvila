@@ -59,6 +59,7 @@ public static class SchedulingModule
         services.AddScoped<ApprovalQueueReader>();
         services.AddScoped<DepositReceipts>();
         services.AddScoped<DepositFollowUps>();
+        services.AddScoped<Features.CustomerSms.CustomerSmsSender>();
         services.AddScoped<BranchQueueNumbers>();
         services.AddScoped<WalkInTickets>();
         services.AddScoped<WalkInQueueReader>();
@@ -121,6 +122,7 @@ public static class SchedulingModule
         ManageAppointmentEndpoints.Map(app);
         ApprovalEndpoints.Map(app);
         DepositEndpoints.Map(app);
+        Features.CustomerSms.CustomerSmsEndpoints.Map(app);
         WalkInEndpoints.Map(app);
         TodayEndpoints.Map(app);
         CompletionEndpoints.Map(app);

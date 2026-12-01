@@ -84,6 +84,12 @@ public static class ErrorCodes
 
     public const string PlanLimitExceeded = "plan_limit_exceeded";
 
+    /// <summary>Müşteri kartı "SMS gönder": seçilen şablon için uygun randevu yok (T-137).</summary>
+    public const string NoEligibleAppointment = "no_eligible_appointment";
+
+    /// <summary>Müşteri kartı "SMS gönder": numara yok veya "Randevu bilgilendirme SMS'leri" kapalı (T-137).</summary>
+    public const string CustomerSmsUnavailable = "customer_sms_unavailable";
+
     /// <summary>Bütün kodlar.</summary>
     public static IReadOnlySet<string> All { get; } = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -126,5 +132,7 @@ public static class ErrorCodes
         BankTransactionDuplicate,
         LastOwnerRequired,
         PlanLimitExceeded,
+        NoEligibleAppointment,
+        CustomerSmsUnavailable,
     };
 }

@@ -54,8 +54,22 @@ public sealed class SmsTemplatesTests
             ("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("dakika", "15"), ("b bağlantısı", "omvila.com/b/AbCdEfGh12")),
         [(NotificationEvents.AppointmentReminder, null)] = Values(("salon", Salon30), ("saat", LongTime), ("bağlantı", ManageLink)),
         [(NotificationEvents.AppointmentReminder, SmsTemplates.SameDayVariant)] = Values(("salon", Salon30), ("saat", LongTime), ("bağlantı", ManageLink)),
+        [(NotificationEvents.AppointmentReminder, SmsTemplates.ManualVariant)] = Values(
+            ("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("bağlantı", ManageLink)),
+        [(NotificationEvents.AppointmentLink, null)] = Values(("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("bağlantı", ManageLink)),
         [(NotificationEvents.ReviewInvite, null)] = Values(("salon", Salon30), ("bağlantı", "omvila.com/d/AbCdEfGh12")),
     };
+
+    // Kural: T-137 (müşteri kartı "SMS gönder" şablonları; bildirimler.md § Elle gönderilen SMS'ler)
+    [Fact]
+    public void ManualReminderAndLink_MatchCatalogText()
+    {
+        var values = Values(("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("bağlantı", ManageLink));
+        SmsTemplates.Render(NotificationEvents.AppointmentReminder, values, SmsTemplates.ManualVariant)
+            .ShouldBe("Hatırlatma: Cum 27 Kas 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: omvila.com/r/AbCdEfGh12");
+        SmsTemplates.Render(NotificationEvents.AppointmentLink, values)
+            .ShouldBe("Kuaför Defne: Cum 27 Kas 14:30 randevunuzun ayrıntısı, değişiklik ve iptal: omvila.com/r/AbCdEfGh12");
+    }
 
     [Fact]
     public void ReviewInvite_MatchesCatalogText_WithLocativeSuffix() =>
