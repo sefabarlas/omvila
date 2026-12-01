@@ -81,7 +81,10 @@ export function StaffStep({ catalog, selection, showPrices, onChange }: StaffSte
             }}
           />
         )}
-        <p className={styles.note}>Yalnızca seçtiğiniz hizmetleri veren personel listelenir.</p>
+        <p className={styles.note}>
+          Yalnızca seçtiğiniz hizmetleri veren personel listelenir.
+          {showPrices ? ' Fiyat personele göre değişebilir.' : null}
+        </p>
       </div>
     );
   }

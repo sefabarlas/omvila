@@ -89,7 +89,7 @@ Fark yok. Kapora uyarısı kaporasız randevuda çıkmıyor; IptalKapora görün
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Tasarım görüntüsünde liste boş (dışa aktarma hatası); uygulamada "Fark etmez" + personel kartları | bilinçli | dilim-02 karşılaştırması |
-| 2 | Alt nottaki "Fiyat farkı personelin kıdemine göredir." cümlesi yok | **karar: yeni çözüm** | Kaynak yok. Ek ücret ("+50 ₺") gösterildiği hâlde açıklaması yok. Cümle her salon için doğru olmayabilir (fark kıdemden başka bir sebepten olabilir) · **Karar (1 Ara 2026):** genel not: "Fiyat personele göre değişebilir."; tasarım ve kod |
+| 2 | Alt nottaki "Fiyat farkı personelin kıdemine göredir." cümlesi yok | **karar: yeni çözüm** | Kaynak yok. Ek ücret ("+50 ₺") gösterildiği hâlde açıklaması yok. Cümle her salon için doğru olmayabilir (fark kıdemden başka bir sebepten olabilir) · **Karar (1 Ara 2026):** genel not: "Fiyat personele göre değişebilir."; tasarım ve kod · **Düzeltildi (1 Ara 2026):** `StaffStep` alt notuna eklendi; markada fiyat gösterimi kapalıysa (`showPrices`) cümle gösterilmez |
 
 ### Randevum
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
