@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Route } from '@playwright/test';
 import { ownStaffId, staffDemo } from './access-demo';
 import { demoNow } from './calendar-demo';
 
@@ -108,18 +108,84 @@ const services = (
   }),
 );
 
-/** Hizmetler: tam yetkili sahip, dört personel, tasarımdaki kategori ve hizmetler; saat sabit. */
-export async function servicesDemo(page: Page) {
+// HizmetlerBos: kuaför sektörünün hazır listesi (18 hizmet; tasarımdaki "Kesim, fön, boya, röfle… 18 hizmet").
+const templates = (
+  [
+    ['Saç', 'Saç kesimi', 45],
+    ['Saç', 'Fön', 30],
+    ['Saç', 'Maşa', 45],
+    ['Saç', 'Topuz', 60],
+    ['Saç', 'Gelin saçı', 180],
+    ['Saç', 'Çocuk saç kesimi', 30],
+    ['Renk', 'Dip boya', 90],
+    ['Renk', 'Tüm boya', 120],
+    ['Renk', 'Röfle', 150],
+    ['Renk', 'Balyaj', 180],
+    ['Renk', 'Ombre', 180],
+    ['Bakım', 'Keratin', 90],
+    ['Bakım', 'Saç bakımı', 40],
+    ['Bakım', 'Kaş ve kirpik', 30],
+    ['Bakım', 'Cilt bakımı', 60],
+    ['Tırnak', 'Manikür', 45],
+    ['Tırnak', 'Pedikür', 60],
+    ['Tırnak', 'Kalıcı oje', 60],
+  ] as const
+).map(([categoryName, name, defaultDurationMinutes], index) => ({
+  id: `0193a8f0-0000-7000-8000-0000000003${String(index).padStart(2, '0')}`,
+  categoryName,
+  name,
+  defaultDurationMinutes,
+}));
+
+const get = (body: unknown) => (route: Route) =>
+  route.request().method() === 'GET' ? route.fulfill(corsJson(body)) : route.fallback();
+
+/**
+ * Hizmetler: tam yetkili sahip, dört personel, tasarımdaki kategori ve hizmetler; saat sabit. `empty`: hizmet ve
+ * kategori yok, marka kuaför (HizmetlerBos). `depositAvailable`: kapora IBAN'ı tanımlı (HizmetEkle'de kapora alanları
+ * açık).
+ */
+export async function servicesDemo(
+  page: Page,
+  options: { empty?: boolean; depositAvailable?: boolean } = {},
+) {
   await page.clock.setFixedTime(demoNow);
   await staffDemo(page);
-  await page.route(/\/api\/v1\/manage\/service-categories(\?.*)?$/, (route) =>
-    route.request().method() === 'GET'
-      ? route.fulfill(corsJson({ items: categories }))
-      : route.fallback(),
+  await page.route(
+    /\/api\/v1\/manage\/service-categories(\?.*)?$/,
+    get({ items: options.empty ? [] : categories }),
   );
-  await page.route(/\/api\/v1\/manage\/services(\?.*)?$/, (route) =>
-    route.request().method() === 'GET'
-      ? route.fulfill(corsJson({ items: services }))
-      : route.fallback(),
+  await page.route(
+    /\/api\/v1\/manage\/services(\?.*)?$/,
+    get({ items: options.empty ? [] : services }),
   );
+  if (options.empty) {
+    await page.route(/\/api\/v1\/manage\/brand$/, async (route) => {
+      if (route.request().method() !== 'GET') {
+        await route.fallback();
+        return;
+      }
+
+      const response = await route.fetch();
+      const brand = (await response.json()) as Record<string, unknown>;
+      await route.fulfill(corsJson({ ...brand, industryCode: 'hair_salon' }));
+    });
+    await page.route(
+      /\/api\/v1\/manage\/industries\/hair_salon\/service-templates$/,
+      get({ items: templates }),
+    );
+  }
+
+  if (options.depositAvailable !== undefined) {
+    await page.route(/\/api\/v1\/manage\/brand\/settings$/, async (route) => {
+      if (route.request().method() !== 'GET') {
+        await route.fallback();
+        return;
+      }
+
+      const response = await route.fetch();
+      const settings = (await response.json()) as Record<string, unknown>;
+      await route.fulfill(corsJson({ ...settings, depositAvailable: options.depositAvailable }));
+    });
+  }
 }

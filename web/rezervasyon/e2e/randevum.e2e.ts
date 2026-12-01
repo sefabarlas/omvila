@@ -220,11 +220,21 @@ test.describe('Kritik akış 6: SMS bağlantısından iptal ve saat değiştirme
   });
 });
 
-test('bilinmeyen kod "Bu randevu bulunamadı" gösterir', async ({ page }) => {
-  await appointmentApi(page);
-  await page.goto('/r/Bilinmeyn1');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Bu randevu bulunamadı' }),
-  ).toBeVisible();
-  await page.screenshot({ path: 'e2e-results/ekranlar/DurumBulunamadi.png', fullPage: true });
-});
+// Durumlar.png "Bağlantı geçersiz".
+for (const theme of ['light', 'dark'] as const) {
+  test(`bilinmeyen kod "Bu randevu bulunamadı" gösterir (${theme === 'light' ? 'açık' : 'koyu'})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await appointmentApi(page);
+    await page.goto('/r/Bilinmeyn1');
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Bu randevu bulunamadı' }),
+    ).toBeVisible();
+    await page.screenshot({
+      path: `e2e-results/ekranlar/DurumBulunamadi${theme === 'dark' ? 'Koyu' : ''}.png`,
+      fullPage: true,
+      animations: 'disabled',
+    });
+  });
+}

@@ -239,6 +239,128 @@ Fark yok (yalnız Genel farklar).
 | 5 | Seçili saat koyu (siyaha yakın) zeminde; tasarımda marka petrol | **karar: tasarıma dön** | Belgede yok; panel radyo grubu T-58 (4) · **Karar (1 Ara 2026):** seçili saat marka petrol |
 | 6 | Süre "1 sa 30 dk" (tasarım "90 dk") | bilinçli | dilim-03 karşılaştırma (uygulamanın ortak süre biçimi) |
 
+## Sonradan eklenen görüntüler (Aralık 2026)
+
+"Görüntüsü olmayan tasarım ekranları" listesindeki 14 ekran `ekranlar.e2e.ts`'e tasarımdaki adla eklendi (verisi `e2e/setup-demo.ts`, `services-demo.ts`, `access-demo.ts`). Pencereli ekranlar tasarım görüntüsünün yüksekliğinde çekildi (HizmetEkle 1180, PersonelEkle 1160, SubeEkle ve TekrarIptal 1040 px). Koyu görüntülerden GirisKoyu, GenelBakisBosKoyu ve HizmetEkleKoyu açıldı; koyuya özgü fark yalnız Giris'te. Durumlar çekilmedi: tasarım sistemi katalog sayfası, uygulamada tek ekran karşılığı yok; desenler kendi ekranlarında görünür (GenelBakisGecikti, TakvimSaltOkunur, AyarlarKaporaYok, PersonelGoogle, PersonelRolu'daki 403, kontör şeridi). Demo verisi (Alya/Defne, hizmet adları, alan adı) ve G-farkları (G6 şeritler, G7 zil, G8 logo, G9 tam sayfada kesilen örtü) yazılmadı.
+
+### Giris
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Sol paneldeki dekor şekilleri farklı yer ve tonda (kum kare sol kenara yapışık ve kesik, mercan kare daha açık ve yukarıda); slogan alt metni daha geniş satırda | **karar: tasarıma dön** | Kayit #2 ile aynı ortak düzen (`SalonAuthLayout`); karar orada verildi |
+| 2 | (GirisKoyu) Koyuda mercan şekil soluk somon, kum kare koyu kahve; tasarımda iki şekil de açıktaki tonunda | hata | Tasarımda sol panel iki temada aynı; dekor tokenları koyuda yeniden tanımlanıyor |
+
+### GirisKod
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| — | Sol panel | — | Giris #1, #2 ile aynı |
+| 1 | "Geri" butonu metin hizasından içeride (ghost buton dolgusu); başlık hizasıyla aynı sütunda değil | hata | Küçük hiza farkı; tasarımda ok başlığın sol kenarında |
+
+### GenelBakisBos
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Bağlantı kutusunun altındaki "QR masa kartı" ve "Hikâye görseli" butonları yok | bilinçli | T-40 (2) |
+| 2 | Tarih "Salı, 25 Kasım" → "Çarşamba, 25 Kasım" | bilinçli | GenelBakis #6 |
+
+### HizmetEkle
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Süre "3 sa" → dakika alanı ("120 dk"), aşama varken salt okunur ve "Aşamaların toplamı" | bilinçli | T-43 (3) |
+| 2 | "Oda veya cihaz" alanı yok; "Onay gereksin mi?" yarım genişlikte yalnız | bilinçli | T-43 (6) |
+| 3 | Onay seçeneği "Genel ayara uy (onaysız)" → "Genel ayara uy" (genel ayarın değeri yazmıyor) | **karar: tasarıma dön** | Belgede yok; genel ayar okunup parantezde gösterilebilir · **Karar (1 Ara 2026):** markanın onay ayarı parantezde ("Genel ayara uy (onaysız)") |
+| 4 | Aşama çiplerinde kaldırma (×) ikonu ve bekleme çipinde "(bekleme)" yazısı; tasarımda bekleme çipi taralı zeminli, ikonsuz; "+ Aşama" ayrı satıra kayıyor | **karar: uygulama kalır** | T-43'te yok; kaldırma ikonu düzenleme için gerekli olabilir, tarama yok · **Karar (1 Ara 2026):** kaldırma (×) ikonu ve "(bekleme)" kalır; tuval uygulamadaki gibi |
+| 5 | Kapora alanının etiketi "Kapora" → "Kapora tutarı"; yüzde işareti başta ("%30") → sonda son ek ("30 %") | **karar: tasarıma dön** | Ortak `TextField` son ek deseni; Türkçede yüzde işareti başta yazılır (tasarım) · **Karar (1 Ara 2026):** yüzde işareti başta ("%30"); PersonelEkle #4 ile aynı |
+| 6 | Pencere ~720 px → 640 px; pencere üstten 72 px yerine dikey ortalı | **karar: tasarıma dön** | Ortak `Modal` (MusteriEkle #4'te md genişlik bilinçli); dikey konum hiçbir pencerede kayıtlı değil · **Karar (1 Ara 2026):** pencereler üstten 72 px; Hizmet ekle 720 px |
+| 7 | Tek şubede fiyat altında "Kadıköy şubesi" ipucu yok | bilinçli | T-43 (2) |
+
+### HizmetlerBos
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Hazır liste ipucu "Kesim, fön, boya, röfle… 18 hizmet; fiyatları siz girersiniz." → "18 hizmet; fiyatları siz girersiniz." (örnek hizmet adları yok) | **karar: tasarıma dön** | `ServicesEmpty.tsx` yalnız sayıyı yazar; ilk şablon adları listeden alınabilir · **Karar (1 Ara 2026):** ilk şablonların adları listeden ("Kesim, fön, boya, röfle… 18 hizmet") |
+| — | Boş durum ölçüsü | — | G10 |
+
+### IzinEkle
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Uyarı kaydetmeden önce ve buton "İzni kaydet ve randevulara bak" → buton "İzni kaydet"; uyarı kayıttan sonra çıkar ve tek buton "Kapat", randevulara giden bağlantı yok | hata | T-44 (8) takvim bağlantısını D2'ye bırakmıştı, D2 bitti; sözleşme açıklaması da "İzni kaydet ve randevulara bak" diyor |
+| 2 | Uyarı başlığı "Bu tarihlerde Alya'nın 5 randevusu var." → "Bu tarihlerde Defne Kaya 5 randevusu var." (iyelik eki yok) | hata | `TimeOffModal.tsx` ad + "randevusu"; Türkçe dil bilgisi |
+| 3 | Uyarı metni "İzin her iki şubede de geçerlidir." cümlesi yok | **karar: tasarıma dön** | Tek şubeli oturum; çok şubede de yazılmıyor (izin bütün şubelerde geçerli, `TimeOffModal` yorumu) · **Karar (1 Ara 2026):** çok şubeli markada "İzin her iki şubede de geçerlidir." (üç ve üstünde "bütün şubelerde"); tek şubede yazılmaz |
+| 4 | "Not (isteğe bağlı)" alanı ve Bitiş altında "Tek günse boş bırakın." eklendi | **karar: uygulama kalır** | Sözleşmede `note` var; tasarımda yok · **Karar (1 Ara 2026):** not alanı ve "Tek günse boş bırakın." kalır; tuvale eklenir |
+| 5 | Tarih "2 Aralık 2026" → tarayıcının tarih alanı ("02.12.2026" ve takvim ikonu) | **karar: uygulama kalır** | Yerel `input type="date"`; tasarım biçimi için özel tarih seçici gerekir · **Karar (1 Ara 2026):** tarayıcının tarih alanı kalır; tuval düzeltilir |
+| — | Pencere dikey ortalı | — | HizmetEkle #6 |
+
+### KategoriEkle
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | İpucunda "Sırayı Hizmetler sayfasında sürükleyerek değiştirebilirsiniz." cümlesi yok | bilinçli | T-43 (7) (kategori sırası sürükleme sonra) |
+| — | Pencere dikey ortalı | — | HizmetEkle #6 |
+
+### KayitKurulum
+
+Fark yok (G6 kontör şeridi ve G8 logo dışında).
+
+### PersonelBos
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Tablo kolonları Kişi, Çalışma, Hizmetler ve satır oku → Kişi, Online; satır ayrıntıya gitmiyor | bilinçli | T-44 (2) |
+| 2 | Boş kartta ikinci buton "Tek başıma çalışıyorum" | bilinçli | T-44 (2) (kurulumun ekip adımı tamam değilken) |
+
+### PersonelEkle
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | "Verdiği hizmetler" Süre ve Ek ücret kolonlu tablo → süresi altında yazan onay kutusu listesi; ipucu "Özel süre ve ek ücreti ekledikten sonra girersiniz." | bilinçli | T-44 (4) |
+| 2 | "Çalıştığı şubeler"de şube adının altında çalışma günleri ("Sal–Cmt") yok | **karar: tasarıma dön** | Belgede yok; şube günleri oturum özetinde yok · **Karar (1 Ara 2026):** şube adının altında çalışma günleri ("Sal–Cmt"), şube saatlerinden |
+| 3 | Çok şubede saat seçiminin etiketi "Kadıköy çalışma saatleri" → "Çalışma saatleri"; alt bilgideki "Nişantaşı saatleri kaydettikten sonra" notu yok | **karar: tasarıma dön** | `AddStaffDrawer.tsx` çok şubede genel etiket kullanır; ikinci şubenin saatleri için not tasarımda · **Karar (1 Ara 2026):** etikette ilk şubenin adı ve diğer şubelerin saatleri için not |
+| 4 | Hizmet primi "%22" → "22 %" | **karar: tasarıma dön** | HizmetEkle #5 ile aynı · **Karar (1 Ara 2026):** yüzde işareti başta ("%22") |
+| 5 | Yan panel 600 px → 560 px | **karar: tasarıma dön** | Ortak `Drawer` genişliği; kayıt yok · **Karar (1 Ara 2026):** Personel ekle yan paneli 600 px |
+
+### SubeEkle
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Tek "Adres" alanı → Adres, İlçe, İl | bilinçli | T-42 (7) |
+| 2 | "Aboneliğinize 1 ek şube eklenir." bilgi şeridi yok | bilinçli | T-42 (7); ek şube ücreti S-14'e bağlı |
+| 3 | Fiyat seçeneği "Kadıköy'den kopyala" → "Kadıköy fiyatlarını kopyala"; seçim kutusunda metin kesiliyor ("kopyala" yarım) | hata | Kesik metin; tasarımdaki kısa metin sığar |
+| — | Pencere dikey ortalı | — | HizmetEkle #6 |
+
+### TabletGenel
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| — | "Hedefin %72'si" yok, gün akışı tam gün | — | GenelBakis #2, #4 ile aynı |
+
+### TakvimBos
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Başlık "Pazartesi kapalısınız", metin "Bu gün çalışma saati yok…" → "Pazartesi çalışma saati yok", "Bu gün için şube veya personel saati girilmemiş…" | **karar: uygulama kalır** | Gün kapalı değil, yalnız saat girilmemiş (`CalendarPage.tsx`); tasarım metni kapalı günle karışıyor (TakvimKapali ayrı) · **Karar (1 Ara 2026):** "Pazartesi çalışma saati yok" kalır (gün kapalı değil); tuval düzeltilir |
+| 2 | Tarih gezinme satırı (Bugün, oklar, Kapıda sıra, Gün/Hafta) görünüyor | bilinçli | TakvimKapali #4 kararı (gezinme satırı kalır) |
+| 3 | Tarih "Pazartesi, 24 Kasım" → "Pazartesi, 23 Kasım 2026" | bilinçli | 24 Kasım 2026 salı; görüntü pazartesi 23 Kasım ile çekildi (T-58 (10) ile aynı tarih hatası) |
+
+### TekrarIptal
+
+| # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
+|---|---|---|---|
+| 1 | Özet satırında tekrar sıklığı "her 4 haftada bir" yok | bilinçli | T-54 (6) (sıklık sözleşmede yok) |
+| 2 | "Bu ve sonraki" ipucu "25 Kasım'dan itibaren 3 randevu" → "Bu tarihten itibaren" | bilinçli | T-54 (7) (sayı sözleşmede yok) |
+| 3 | Ayrı "Boşalan saat bekleme listesine teklif edilsin" anahtarı; "Müşteriye bildir" açıklaması "İptal mesajı müşteriye SMS ile gönderilir." | bilinçli | T-98 (6) |
+| 4 | Pencere ~560 px → 480 px; dikey ortalı | **karar: tasarıma dön** | HizmetEkle #6 · **Karar (1 Ara 2026):** üstten 72 px, 560 px |
+
+### Ek özet
+
+- Eklenen ekran: 14 (Durumlar çekilmedi); farksız: KayitKurulum.
+- Fark: 36 (bilinçli 16, hata 5, belirsiz 14, kararı verilmiş 1: Giris #1 = Kayit #2).
+- Hatalar: Giris koyu dekor tonları, GirisKod "Geri" hizası, IzinEkle'de randevulara bağlantı yok ve iyelik eki eksik, SubeEkle'de kesik seçenek metni.
+- Belirsizlerin ortak olanı: pencerelerin dikey ortalanması ve genişliği (HizmetEkle #6), yüzde işaretinin yeri (HizmetEkle #5).
+
 ## Özet
 
 - Ekran: 25; farksız (yalnız Genel farklar): 1 (PaketlerBos).

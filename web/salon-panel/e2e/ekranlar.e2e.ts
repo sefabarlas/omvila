@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { ownerSession, ownerSessionPatch, rolesDemo, staffDemo } from './access-demo';
+import {
+  ownerOnlyStaffDemo,
+  ownerSession,
+  ownerSessionPatch,
+  rolesDemo,
+  staffDemo,
+  timeOffDemo,
+  twoBranchSession,
+} from './access-demo';
 import { calendarDemo, demoNow, demoSunday, overviewDemo } from './calendar-demo';
 import { cashDemo, checkoutDemo } from './cash-demo';
 import { customersDemo, demoCustomerId } from './customers-demo';
@@ -10,6 +18,7 @@ import { queuesDemo } from './queues-demo';
 import { myCommissionDemo, reportsDemo } from './reports-demo';
 import { reviewsDemo } from './reviews-demo';
 import { servicesDemo } from './services-demo';
+import { emptyDayDemo, firstWeekDemo, loginDemo, onboardingDemo } from './setup-demo';
 import { subscriptionDemo, subscriptionSession } from './subscription-demo';
 import { depositSetup, signedOut } from './support';
 
@@ -828,6 +837,209 @@ const screens: ScreenCase[] = [
       await expect(menu.getByRole('menuitem', { name: 'Oturumu kapat' })).toBeVisible();
       await settle(page);
     },
+  },
+  // Tasarım-eşitlemede görüntüsü eksik kalanlar (docs/tasarim-esitleme.md). Pencereli ekranlarda yükseklik tasarım
+  // görüntüsününki. Durumlar çekilmez: tasarım sistemi katalog sayfası, uygulamada tek ekran karşılığı yok (desenler
+  // kendi ekranlarında görünür).
+  {
+    path: '/giris',
+    name: 'Giris',
+    heading: 'Panele giriş',
+    setup: loginDemo,
+    act: (page) => page.getByLabel('Cep telefonu').fill('0532 418 77 05'),
+  },
+  {
+    path: '/giris',
+    name: 'GirisKod',
+    heading: 'Panele giriş',
+    setup: loginDemo,
+    act: async (page) => {
+      await page.getByLabel('Cep telefonu').fill('0532 418 77 05');
+      await page.getByRole('button', { name: 'SMS kodu gönder' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Kodu girin' })).toBeVisible();
+      await page.getByLabel('Doğrulama kodu, hane 1').click();
+      await page.keyboard.type('4821');
+    },
+  },
+  {
+    path: '/',
+    name: 'KayitKurulum',
+    heading: 'Hoş geldiniz, Defne',
+    setup: (page) => onboardingDemo(page, demoNow),
+    act: (page) => expect(page.getByText('1 / 5 tamamlandı')).toBeVisible(),
+  },
+  // Tasarımda sabah ("Günaydın"): saat 09:30.
+  {
+    path: '/',
+    name: 'GenelBakisBos',
+    heading: 'Günaydın, Defne',
+    setup: (page) => firstWeekDemo(page, '2026-11-25T09:30:00+03:00'),
+    act: (page) =>
+      expect(
+        page.getByRole('heading', { name: 'İlk online randevunuz için bağlantınızı paylaşın' }),
+      ).toBeVisible(),
+  },
+  {
+    path: '/',
+    name: 'TabletGenel',
+    heading: 'İyi günler, Defne',
+    setup: overviewDemo,
+    act: (page) => expect(page.getByText('2 online talep onay bekliyor')).toBeVisible(),
+    viewport: { width: 1024, height: 768 },
+  },
+  // Tasarımdaki "Pazartesi, 24 Kasım" (2026'da 24 Kasım Salı): pazartesi 23 Kasım.
+  {
+    path: '/takvim?tarih=2026-11-23',
+    name: 'TakvimBos',
+    heading: 'Takvim',
+    setup: (page) => emptyDayDemo(page, '2026-11-23'),
+    act: (page) =>
+      expect(page.getByRole('heading', { name: 'Pazartesi çalışma saati yok' })).toBeVisible(),
+  },
+  {
+    path: '/takvim',
+    name: 'TekrarIptal',
+    heading: 'Takvim',
+    setup: calendarDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: /^Derya Şahin/ }).click();
+      await page
+        .getByRole('dialog', { name: 'Randevu · #A-20476 · Telefonla' })
+        .getByRole('button', { name: /^Randevuyu iptal et/ })
+        .click();
+      const dialog = page.getByRole('dialog', { name: 'Tekrarlayan randevuyu iptal et' });
+      await expect(dialog.getByText('Bu ve sonraki randevular')).toBeVisible();
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1040 },
+  },
+  {
+    path: '/hizmetler',
+    name: 'HizmetlerBos',
+    heading: 'Hizmetler',
+    setup: (page) => servicesDemo(page, { empty: true }),
+    act: (page) => expect(page.getByText('Kuaför hazır listesi')).toBeVisible(),
+  },
+  {
+    path: '/hizmetler',
+    name: 'HizmetEkle',
+    heading: 'Hizmetler',
+    setup: (page) => servicesDemo(page, { depositAvailable: true }),
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Hizmet ekle', exact: true }).click();
+      const dialog = page.getByRole('dialog', { name: 'Hizmet ekle' });
+      await dialog.getByLabel('Hizmet adı').fill('Balyaj');
+      await dialog.getByLabel('Kategori').selectOption({ label: 'Renk' });
+      await dialog.getByLabel('Fiyat', { exact: true }).fill('2.800');
+      await dialog.getByText('En az', { exact: true }).click();
+      await dialog.getByLabel('Açıklama (isteğe bağlı)').fill('Uzunluğa göre değişir, prova dahil');
+      await dialog.getByRole('checkbox', { name: 'Mert Demir' }).uncheck();
+      await dialog.getByLabel('Kapora', { exact: true }).selectOption({ label: 'Her zaman iste' });
+      await dialog.getByText('Yüzde', { exact: true }).click();
+      await dialog.getByLabel('Kapora tutarı').fill('30');
+      await dialog.getByLabel('En az ön bildirim').fill('2');
+      await dialog.getByLabel('En ileri tarih').fill('60');
+      await dialog.getByLabel('Tampon süre').fill('15');
+      for (const [name, minutes, waiting] of [
+        ['Uygulama', '45', false],
+        ['Bekleme', '40', true],
+        ['Yıkama ve fön', '35', false],
+      ] as const) {
+        await dialog.getByRole('button', { name: 'Aşama', exact: true }).click();
+        await dialog.getByLabel('Aşama adı').fill(name);
+        await dialog.getByLabel('Aşama süresi').fill(minutes);
+        if (waiting) await dialog.getByLabel('Bekleme (personel müsait)').check();
+        await dialog.getByRole('button', { name: 'Aşamayı ekle' }).click();
+      }
+      // Pencere içeriği başa döner (aşama ekleyince sona kaymıştı).
+      await dialog.getByLabel('Hizmet adı').focus();
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1180 },
+  },
+  {
+    path: '/hizmetler',
+    name: 'KategoriEkle',
+    heading: 'Hizmetler',
+    setup: servicesDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Kategori ekle', exact: true }).click();
+      await page
+        .getByRole('dialog', { name: 'Kategori ekle' })
+        .getByLabel('Kategori adı')
+        .fill('Makyaj');
+      await settle(page);
+    },
+  },
+  {
+    path: '/personel',
+    name: 'PersonelBos',
+    heading: 'Personel',
+    setup: async (page) => {
+      await page.clock.setFixedTime(demoNow);
+      await ownerOnlyStaffDemo(page);
+    },
+    act: (page) => expect(page.getByRole('heading', { name: 'Ekibinizi ekleyin' })).toBeVisible(),
+  },
+  {
+    path: '/personel',
+    name: 'PersonelEkle',
+    heading: 'Personel',
+    setup: async (page) => {
+      await servicesDemo(page);
+      await twoBranchSession(page);
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Personel ekle' }).first().click();
+      const drawer = page.getByRole('dialog', { name: 'Personel ekle' });
+      await drawer.getByRole('textbox', { name: 'Ad soyad' }).fill('Deniz Kara');
+      await drawer.getByRole('textbox', { name: 'Cep telefonu' }).fill('0538 274 19 05');
+      await drawer.getByRole('textbox', { name: 'Unvan' }).fill('Renk uzmanı');
+      await drawer.getByRole('radio', { name: 'Renk 5' }).check({ force: true });
+      for (const service of ['Saç kesimi', 'Fön', 'Keratin']) {
+        await drawer.getByRole('checkbox', { name: new RegExp(`^${service}`) }).check();
+      }
+      await drawer.getByRole('checkbox', { name: /^Kadıköy/ }).check();
+      await drawer.getByLabel('Hizmet primi').fill('22');
+      await drawer.getByRole('textbox', { name: 'Ad soyad' }).focus();
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1160 },
+  },
+  {
+    path: '/personel',
+    name: 'IzinEkle',
+    heading: 'Personel',
+    setup: async (page) => {
+      await page.clock.setFixedTime(demoNow);
+      await timeOffDemo(page);
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'İzin ve tatil' }).click();
+      const dialog = page.getByRole('dialog', { name: 'İzin veya tatil ekle' });
+      await dialog.getByLabel('Başlangıç').fill('2026-12-02');
+      await dialog.getByLabel('Bitiş').fill('2026-12-04');
+      await dialog.getByRole('button', { name: 'İzni kaydet' }).click();
+      await expect(dialog.getByText(/5 randevusu var/)).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/ayarlar/sube',
+    name: 'SubeEkle',
+    heading: 'Ayarlar',
+    setup: ownerScreen,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Şube ekle' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Şube ekle' });
+      await dialog.getByLabel('Şube adı').fill('Moda Sahil');
+      await dialog.getByLabel('Şube telefonu').fill('0216 330 40 40');
+      await dialog.getByLabel('Adres').fill('Moda Cad. 120');
+      await dialog.getByLabel('İlçe').fill('Kadıköy');
+      await dialog.getByLabel('İl', { exact: true }).fill('İstanbul');
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1040 },
   },
 ];
 
