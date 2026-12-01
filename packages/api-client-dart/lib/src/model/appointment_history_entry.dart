@@ -43,7 +43,7 @@ class AppointmentHistoryEntry {
 
 
 
-      /// Approved = \"Onaylandı\" (A2), Declined = salon reddetti (A4; müşteriye iptal), HoldExpired = onay veya kapora süresi doldu, otomatik iptal (A5), DepositReported = müşteri havaleyi bildirdi, DepositReceived = \"Kapora geldi\" (A3), DepositWaived = \"Kaporasız onayla\", DepositReminded = \"Hatırlat\" SMS'i, DepositRefunded = \"Salon iade etti\". İstemciler bilinmeyen değeri genel satır olarak gösterir
+      /// Approved = \"Onaylandı\" (A2), Declined = salon reddetti (A4; müşteriye iptal), HoldExpired = onay veya kapora süresi doldu, otomatik iptal (A5), DepositReported = müşteri havaleyi bildirdi, DepositReceived = \"Kapora geldi\" (A3), DepositWaived = \"Kaporasız onayla\", DepositReminded = \"Hatırlat\" SMS'i, DepositRefunded = \"Salon iade etti\", NotificationSent = \"İşletmeye bildirim gönderildi\" (onay bekleyen talep için işletmeye uygulama içi bildirim yazıldı; ilk bildirim anı). İstemciler bilinmeyen değeri genel satır olarak gösterir
   @JsonKey(
     
     name: r'kind',
@@ -108,7 +108,7 @@ class AppointmentHistoryEntry {
 
 }
 
-/// Approved = \"Onaylandı\" (A2), Declined = salon reddetti (A4; müşteriye iptal), HoldExpired = onay veya kapora süresi doldu, otomatik iptal (A5), DepositReported = müşteri havaleyi bildirdi, DepositReceived = \"Kapora geldi\" (A3), DepositWaived = \"Kaporasız onayla\", DepositReminded = \"Hatırlat\" SMS'i, DepositRefunded = \"Salon iade etti\". İstemciler bilinmeyen değeri genel satır olarak gösterir
+/// Approved = \"Onaylandı\" (A2), Declined = salon reddetti (A4; müşteriye iptal), HoldExpired = onay veya kapora süresi doldu, otomatik iptal (A5), DepositReported = müşteri havaleyi bildirdi, DepositReceived = \"Kapora geldi\" (A3), DepositWaived = \"Kaporasız onayla\", DepositReminded = \"Hatırlat\" SMS'i, DepositRefunded = \"Salon iade etti\", NotificationSent = \"İşletmeye bildirim gönderildi\" (onay bekleyen talep için işletmeye uygulama içi bildirim yazıldı; ilk bildirim anı). İstemciler bilinmeyen değeri genel satır olarak gösterir
 enum AppointmentHistoryEntryKindEnum {
 @JsonValue(r'Created')
 created(r'Created'),

@@ -157,6 +157,7 @@ lib/src/model/credit_purchase_instructions.dart
 lib/src/model/credit_purchase_request.dart
 lib/src/model/credit_transaction_type.dart
 lib/src/model/customer_appointment_row.dart
+lib/src/model/customer_appointment_row_item.dart
 lib/src/model/customer_cancel_request.dart
 lib/src/model/customer_create.dart
 lib/src/model/customer_deletion_preview.dart
@@ -299,6 +300,7 @@ lib/src/model/onboarding_checklist.dart
 lib/src/model/onboarding_checklist_steps_inner.dart
 lib/src/model/otp_challenge_response.dart
 lib/src/model/otp_verify_request.dart
+lib/src/model/overview_no_show.dart
 lib/src/model/package_definition.dart
 lib/src/model/package_definition_items_inner.dart
 lib/src/model/package_item_write.dart
@@ -416,6 +418,7 @@ lib/src/model/time_off_created.dart
 lib/src/model/today_appointment.dart
 lib/src/model/today_commission.dart
 lib/src/model/today_walk_in_summary.dart
+lib/src/model/today_working_interval.dart
 lib/src/model/token_pair.dart
 lib/src/model/unread_notification_count.dart
 lib/src/model/usable_package_item.dart

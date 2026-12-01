@@ -39,6 +39,8 @@ class CustomerSummary {
 
      this.lastVisitOn,
 
+     this.lastVisitNoShowOn,
+
      this.nextAppointmentUtc,
 
      this.totalSpent,
@@ -138,6 +140,7 @@ class CustomerSummary {
 
 
 
+      /// Son tamamlanan ziyaretin günü
   @JsonKey(
     
     name: r'lastVisitOn',
@@ -148,6 +151,20 @@ class CustomerSummary {
 
 
   final DateTime? lastVisitOn;
+
+
+
+      /// Son sonuçlanan randevu (Tamamlandı veya Gelmedi, başlangıca göre en yenisi) gelmedi ise o randevunun günü (markanın saat diliminde); değilse null. Doluysa listede son ziyaret bu günle ve \"(gelmedi)\" ekiyle gösterilir (\"Bugün (gelmedi)\"). 
+  @JsonKey(
+    
+    name: r'lastVisitNoShowOn',
+    required: false,
+    includeIfNull: false,
+  )
+  @DateOnlyConverter()
+
+
+  final DateTime? lastVisitNoShowOn;
 
 
 
@@ -199,6 +216,7 @@ class CustomerSummary {
 
 
 
+      /// Hesaplanan sistem etiketleri (saklanmaz; alan-modeli.md § Tag): \"Düzenli\", \"Yeni\", \"Paketli\" (Active ve kalan seansı olan en az bir paket), \"N kez gelmedi\" (gelmeme riski). 
   @JsonKey(
     
     name: r'tags',
@@ -235,6 +253,7 @@ class CustomerSummary {
       other.visitCount == visitCount &&
       other.noShowCount == noShowCount &&
       other.lastVisitOn == lastVisitOn &&
+      other.lastVisitNoShowOn == lastVisitNoShowOn &&
       other.nextAppointmentUtc == nextAppointmentUtc &&
       other.totalSpent == totalSpent &&
       other.isNew == isNew &&
@@ -252,6 +271,7 @@ class CustomerSummary {
         visitCount.hashCode +
         noShowCount.hashCode +
         (lastVisitOn == null ? 0 : lastVisitOn.hashCode) +
+        (lastVisitNoShowOn == null ? 0 : lastVisitNoShowOn.hashCode) +
         (nextAppointmentUtc == null ? 0 : nextAppointmentUtc.hashCode) +
         totalSpent.hashCode +
         isNew.hashCode +

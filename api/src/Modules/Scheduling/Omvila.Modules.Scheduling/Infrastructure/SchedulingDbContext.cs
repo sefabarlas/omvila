@@ -28,6 +28,8 @@ internal sealed class SchedulingDbContext(DbContextOptions<SchedulingDbContext> 
 
     public DbSet<BranchDailySummary> BranchDailySummaries => Set<BranchDailySummary>();
 
+    public DbSet<AppointmentStaffNotification> AppointmentStaffNotifications => Set<AppointmentStaffNotification>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);

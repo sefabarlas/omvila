@@ -352,7 +352,7 @@ Salon panelindeki "Müşteri". Not, etiket ve sayaçlar buradadır; başka marka
 Panel filtreleri ("Düzenli", "Yeni", "Paketi olan", "Gelmeme riski", "60+ gündür gelmeyen") sorgu kurallarıdır; tanımları [sozluk.md](sozluk.md) içindedir.
 
 ### Tag, BrandCustomerTag
-Markaya özel etiketler ("Düzenli", "Ürün tercihi var"). Sistem etiketleri (Düzenli, Yeni, Paketli, 2 kez gelmedi) saklanmaz, hesaplanır. `Tag` yalnız salonun elle eklediği etiketlerdir.
+Markaya özel etiketler ("Düzenli", "Ürün tercihi var"). Sistem etiketleri (Düzenli, Yeni, Paketli, 2 kez gelmedi) saklanmaz, hesaplanır; sıra bu sıradır. "Paketli": Active ve kalan seansı olan en az bir paket (Sales'ten, T-137). `Tag` yalnız salonun elle eklediği etiketlerdir.
 
 ### ConsentRecord (Rıza kaydı)
 Her rıza veya geri çekme bir satırdır; güncellenmez, yeni satır eklenir.
@@ -602,7 +602,7 @@ Değişmez: bakiye negatif olamaz. Yetersiz bakiyede SMS gönderilmez (`Skipped`
 ## Integrations
 
 ### CalendarLink, AppointmentCalendarSync
-Google Takvim'e **tek yönlü** aktarım (OMVILA → Google). `CalendarLink`: `StaffId`, `Provider` (`Google`), `ExternalCalendarId`, şifreli `AccessToken`/`RefreshToken`, `TokenExpiresUtc`, `Status` (`Active`, `TokenExpired`, `Revoked`). `AppointmentCalendarSync`: `AppointmentId`, `CalendarLinkId`, `ExternalEventId`, `SyncStatus` (`Synced`, `Deleted`, `Failed`), `LastSyncedUtc`. Google'daki değişiklikler OMVILA'ya geri gelmez.
+Google Takvim'e **tek yönlü** aktarım (OMVILA → Google). `CalendarLink`: `StaffId`, `Provider` (`Google`), `ExternalCalendarId`, `AccountEmail` (tam adres, yalnız personelin kendisine; bağlantı kesilince silinir, T-138) ve `AccountEmailMasked`, şifreli `AccessToken`/`RefreshToken`, `TokenExpiresUtc`, `Status` (`Active`, `TokenExpired`, `Revoked`). `AppointmentCalendarSync`: `AppointmentId`, `CalendarLinkId`, `ExternalEventId`, `SyncStatus` (`Synced`, `Deleted`, `Failed`), `LastSyncedUtc`. Google'daki değişiklikler OMVILA'ya geri gelmez.
 
 ---
 

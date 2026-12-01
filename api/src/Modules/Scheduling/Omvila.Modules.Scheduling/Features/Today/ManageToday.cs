@@ -16,4 +16,5 @@ internal sealed record ManageToday(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] TodayCommission? Commission,
     int CompletedCount,
     int TotalCount,
-    IReadOnlyList<TodayAppointment> Items);
+    IReadOnlyList<TodayAppointment> Items,
+    IReadOnlyList<TodayWorkingInterval> WorkingHours);

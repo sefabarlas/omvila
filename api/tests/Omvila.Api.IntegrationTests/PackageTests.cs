@@ -138,6 +138,51 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         card.GetProperty("usages").EnumerateArray().Count(u => !u.TryGetProperty("revertedUtc", out var r) || r.ValueKind == JsonValueKind.Null).ShouldBe(1);
     }
 
+    // Kural: alan-modeli.md § Tag (sistem etiketleri hesaplanır: "Paketli" = Active ve kalan seansı olan paket), sozluk.md
+    // § Müşteri listesi filtreleri ("Paketi olan"); sözleşme CustomerSummary.lastVisitNoShowOn ("Bugün (gelmedi)"),
+    // CustomerAppointmentRow.items[].fromPackage ve payable ("Fön (paket) · 0 ₺"); docs/acik-sorular.md T-137.
+    [Fact]
+    public async Task CustomerList_PaketliTag_WithPackageFilter_LastNoShow_AndCardRowFromPackage()
+    {
+        var other = (await PostAsync("/api/v1/manage/customers", new { fullName = "Derya Şahin", phone = "0532 760 21 18" })).Body.GetProperty("id").GetString()!;
+        HasPackageTag((await ListedAsync(null)).Single(c => IsCustomer(c, _customer))).ShouldBeFalse();
+        (await ListedAsync("WithPackage")).ShouldBeEmpty();
+
+        var package = await CreatePackageAsync("Fön paketi", 150000, 1, saleCommissionPercent: 0);
+        var packageItem = (await SellAsync(package, "Cash")).Body.GetProperty("items")[0].GetProperty("customerPackageItemId").GetString()!;
+
+        var listed = await ListedAsync(null);
+        HasPackageTag(listed.Single(c => IsCustomer(c, _customer))).ShouldBeTrue();
+        HasPackageTag(listed.Single(c => IsCustomer(c, other))).ShouldBeFalse();
+        (await ListedAsync("WithPackage")).Select(Id).ShouldBe([_customer]);
+        HasPackageTag((await _api.GetAsync($"/api/v1/manage/customers/{_customer}", _token)).Body).ShouldBeTrue("kart da aynı sistem etiketini döner");
+
+        // Tek seanslık paket online randevuda düşülür: kalan seans 0 → "Paketli" ve "Paketi olan" düşer.
+        var booked = await BookAsync(await VerifyAsync(CustomerPhone), FridayAt1430, packageItem);
+        booked.Status.ShouldBe(201, booked.Body.ToString());
+        var row = (await _api.GetAsync($"/api/v1/manage/customers/{_customer}/appointments", _token)).Body.GetProperty("items")[0];
+        var item = row.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
+        item.GetProperty("serviceName").GetString().ShouldBe("Fön");
+        item.GetProperty("fromPackage").GetBoolean().ShouldBeTrue();
+        row.GetProperty("total").GetProperty("amountMinor").GetInt64().ShouldBe(19000);
+        row.GetProperty("payable").GetProperty("amountMinor").GetInt64().ShouldBe(0);
+        (await ListedAsync("WithPackage")).ShouldBeEmpty();
+        HasPackageTag((await ListedAsync(null)).Single(c => IsCustomer(c, _customer))).ShouldBeFalse();
+        IsNullOrMissing((await ListedAsync(null)).Single(c => IsCustomer(c, _customer)), "lastVisitNoShowOn").ShouldBeTrue("henüz sonuçlanmadı");
+
+        // Gelmedi: son sonuçlanan randevu gelmedi → o günün tarihi (İstanbul).
+        _factory.Clock.Advance(Duration.FromDays(3));
+        await _api.RunJobAsync(ManageApi.MarkNoShowsJob);
+        var noShow = (await ListedAsync(null)).Single(c => IsCustomer(c, _customer));
+        noShow.GetProperty("lastVisitNoShowOn").GetString().ShouldBe("2026-11-27");
+        IsNullOrMissing((await ListedAsync(null)).Single(c => IsCustomer(c, other)), "lastVisitNoShowOn").ShouldBeTrue();
+
+        // Sonra tamamlanan ziyaret gelmediyi geçer.
+        var (id, etag, _) = await WalkInAsync(_kesim);
+        (await CompleteAsync(id, etag, new { payments = new[] { Line("Cash", 45000) } })).Status.ShouldBe(200);
+        IsNullOrMissing((await ListedAsync(null)).Single(c => IsCustomer(c, _customer)), "lastVisitNoShowOn").ShouldBeTrue();
+    }
+
     // durum-makinesi.md A4 (red), A5 (süre dolumu), A6 (müşteri iptali): seans geri döner.
     [Fact]
     public async Task DeclineExpiryAndCustomerCancel_ReturnSessions()
@@ -546,6 +591,20 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         card.Status.ShouldBe(200, card.Body.ToString());
         return card.Body;
     }
+
+    private async Task<List<JsonElement>> ListedAsync(string? filter)
+    {
+        var listed = await _api.GetAsync($"/api/v1/manage/customers{(filter is null ? string.Empty : $"?filter={filter}")}", _token);
+        listed.Status.ShouldBe(200, listed.Body.ToString());
+        return [.. listed.Body.GetProperty("items").EnumerateArray()];
+    }
+
+    private static string Id(JsonElement customer) => customer.GetProperty("id").GetString()!;
+
+    private static bool IsCustomer(JsonElement customer, string id) => string.Equals(Id(customer), id, StringComparison.Ordinal);
+
+    private static bool HasPackageTag(JsonElement customer) =>
+        customer.GetProperty("tags").EnumerateArray().Any(t => string.Equals(t.GetString(), "Paketli", StringComparison.Ordinal));
 
     private async Task<JsonElement> MyPackagesAsync(string token)
     {

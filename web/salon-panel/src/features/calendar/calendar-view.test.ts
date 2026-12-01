@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { CalendarView } from './api';
 import {
+  closureReason,
+  dayContextDate,
   gridHours,
   summarize,
   toBlocks,
@@ -212,5 +214,40 @@ describe('hafta', () => {
     expect(visibleWeekDays(view, dates)).toHaveLength(6);
     expect(weekLabel(visibleWeekDays(view, dates))).toBe('23–28 Kasım');
     expect(weekLabel(weekDates('2026-12-01'))).toBe('30 Kasım–6 Aralık');
+  });
+});
+
+// Kural: salon-paneli/Main üst bar tarihi yıllı; salon-paneli/TakvimKapali kapalı gün gerekçesi veriden (haftalık / özel).
+describe('kapalı gün ve bağlam', () => {
+  const closedDay = { date: '2026-11-29', isClosed: true, closureNote: null, staffHours: [] };
+  const override = (date: string, note: string | null) => ({
+    id: 'o',
+    date,
+    kind: 'Closure' as const,
+    isClosed: true,
+    intervals: [],
+    note,
+  });
+
+  it('gün görünümü bağlamı yıllı', () => {
+    expect(dayContextDate('2026-11-25')).toBe('Çarşamba, 25 Kasım 2026');
+  });
+
+  it('özel kapanış yoksa haftalık; varsa notuyla; sunucu notu önce gelir; yüklenmediyse null', () => {
+    expect(closureReason('2026-11-29', closedDay, [])).toBe('Pazar haftalık kapalı gün.');
+    expect(closureReason('2027-01-01', closedDay, [override('2027-01-01', 'Yılbaşı')])).toBe(
+      'Özel kapalı gün: Yılbaşı.',
+    );
+    expect(closureReason('2027-01-01', closedDay, [override('2027-01-01', null)])).toBe(
+      'Özel kapalı gün.',
+    );
+    expect(
+      closureReason(
+        '2026-11-29',
+        { ...closedDay, closureNote: 'Pazar haftalık kapalı gün' },
+        undefined,
+      ),
+    ).toBe('Pazar haftalık kapalı gün.');
+    expect(closureReason('2026-11-29', closedDay, undefined)).toBeNull();
   });
 });

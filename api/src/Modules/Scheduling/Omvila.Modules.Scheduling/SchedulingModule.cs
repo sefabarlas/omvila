@@ -5,6 +5,7 @@ using NodaTime;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Scheduling.Domain;
 using Omvila.Modules.Scheduling.Features.AppointmentLink;
@@ -74,6 +75,7 @@ public static class SchedulingModule
         services.AddIntegrationEventHandler<AppointmentApprovalExpired, OfferVacatedSlotToWaitlist>();
         services.AddIntegrationEventHandler<AppointmentCancelledByCustomer, OfferVacatedSlotToWaitlist>();
         services.AddIntegrationEventHandler<AppointmentCancelledBySalon, OfferVacatedSlotToWaitlist>();
+        services.AddIntegrationEventHandler<AppointmentStaffNotified, RecordStaffNotification>();
         services.AddPeriodicJob<ExpireWaitlistOffers, SchedulingOptions>(o => Duration.FromSeconds(o.ExpireWaitlistOffersIntervalSeconds));
         services.AddPeriodicJob<ExpireWaitlistEntries, SchedulingOptions>(o => Duration.FromMinutes(o.ExpireWaitlistEntriesIntervalMinutes));
         services.AddPeriodicJob<ExpireAppointmentHolds, SchedulingOptions>(

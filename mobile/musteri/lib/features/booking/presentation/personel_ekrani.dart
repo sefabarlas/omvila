@@ -8,11 +8,14 @@ import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
 import 'package:omvila_musteri/features/booking/presentation/akis_sayfasi.dart';
 import 'package:omvila_musteri/features/booking/presentation/booking_controller.dart';
 import 'package:omvila_musteri/features/booking/presentation/fiyat_metinleri.dart';
+import 'package:omvila_musteri/features/booking/presentation/salon_secimi_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Kimden olsun? (YRPersonel): "Fark etmez" (marka izin veriyorsa), hizmeti
 /// yapabilen kişiler, kişi farkı; birden çok hizmette "aynı kişiden".
+/// Bu salonda son gidilen kişinin altında "· son randevunuz onunla"
+/// (Salonlarım `lastStaffId`; okunamazsa ipucu gösterilmez).
 class PersonelEkrani extends ConsumerWidget {
   /// Ekran.
   const PersonelEkrani({super.key});
@@ -22,12 +25,24 @@ class PersonelEkrani extends ConsumerWidget {
     final draft = ref.watch(bookingProvider)!;
     final catalog = ref.watch(catalogProvider(draft.branchId));
     final value = catalog.value;
+    final lastStaffId = ref
+        .watch(brandsProvider)
+        .value
+        ?.where((b) => b.slug == draft.brandSlug)
+        .firstOrNull
+        ?.lastStaffId;
     final summary = value == null ? null : BookingSummary.of(value, draft);
     return AkisSayfasi(
       baslik: draft.brandName,
       adim: AkisAdimi.personel,
       body: switch (catalog) {
-        AsyncData(:final value) => _list(context, ref, value, draft),
+        AsyncData(:final value) => _list(
+          context,
+          ref,
+          value,
+          draft,
+          lastStaffId,
+        ),
         AsyncError(:final error) => HataDurumu(
           error: error,
           onRetry: () => ref.invalidate(catalogProvider(draft.branchId)),
@@ -54,6 +69,7 @@ class PersonelEkrani extends ConsumerWidget {
     WidgetRef ref,
     PublicCatalog catalog,
     BookingDraft draft,
+    String? lastStaffId,
   ) {
     final r = context.omvilaRenkler;
     final controller = ref.read(bookingProvider.notifier);
@@ -82,7 +98,7 @@ class PersonelEkrani extends ConsumerWidget {
       for (final st in staffFor(ids))
         _KisiSatiri(
           ad: st.displayName,
-          aciklama: st.title,
+          aciklama: kisiAciklamasi(st.title, last: st.id == lastStaffId),
           fark: ids.fold<int>(
             0,
             (sum, id) => sum + BookingSummary.surchargeOf(catalog, st.id, id),
@@ -140,6 +156,18 @@ class PersonelEkrani extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Kişinin alt metni: "Kurucu · son randevunuz onunla" (YRPersonel).
+String? kisiAciklamasi(String? title, {required bool last}) {
+  final t = title?.trim();
+  if (!last) {
+    return t;
+  }
+
+  return t == null || t.isEmpty
+      ? 'Son randevunuz onunla'
+      : '$t · son randevunuz onunla';
 }
 
 /// Alt çubuktaki kişi: "Defne Kaya", "Fark etmez"; ayrı kişilerde "2 kişi".

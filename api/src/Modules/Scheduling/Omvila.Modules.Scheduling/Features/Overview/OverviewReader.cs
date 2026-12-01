@@ -1,7 +1,9 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Security;
+using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Scheduling.Domain;
 using Omvila.Modules.Scheduling.Domain.Availability;
@@ -17,13 +19,14 @@ namespace Omvila.Modules.Scheduling.Features.Overview;
 /// <summary>
 /// Salon paneli Genel bakış (sözleşme manageGetOverview; T-120). Randevular, onay kuyruğu, kapıda sıra ve doluluk Scheduling'in
 /// verisi (çalışma saatleri müsaitlik yükleyicisinden, motorla aynı kurallar); bugünkü ciro Sales.Contracts
-/// <see cref="ICollectionQueries"/>, personel kartları Tenancy.Contracts ile okunur. Gün ve hafta (Pazartesi–Pazar) şubenin saat
+/// <see cref="ICollectionQueries"/>, personel kartları Tenancy.Contracts, gelmedi satırlarının müşteri adları Customers.Contracts ile okunur. Gün ve hafta (Pazartesi–Pazar) şubenin saat
 /// dilimindedir; şube verilmezse kullanıcının birincil şubesi (<see cref="TodayReader.ResolveBranchAsync"/>).
 /// </summary>
 internal sealed class OverviewReader(
     SchedulingDbContext db,
     AvailabilitySnapshotLoader loader,
     ITenantQueries tenants,
+    ICustomerDirectory customers,
     ICollectionQueries collections,
     WalkInQueueReader walkIns,
     IClock clock)
@@ -77,6 +80,8 @@ internal sealed class OverviewReader(
         }
 
         var queue = cards.WalkIns ? await walkIns.LoadAsync(brandId, branch.Id, ct) : null;
+        var appointmentSettings = await tenants.GetAppointmentSettingsAsync(brandId, ct) ?? throw new DomainException("Marka randevu ayarları bulunamadı.");
+        var occupancy = await OccupancyAsync(brandId, snapshot, weekStart!.Value, ct);
         return new ManageOverview(
             branch.Id,
             branch.Name,
@@ -87,7 +92,28 @@ internal sealed class OverviewReader(
             todayCount,
             pending,
             queue is null ? null : new OverviewWalkIns(queue.WaitingCount, queue.EstimatedWaitMinutesForNew),
-            await OccupancyAsync(brandId, snapshot, weekStart!.Value, ct));
+            occupancy,
+            appointmentSettings.NoShowAfterMinutes,
+            await NoShowsAsync(brandId, branch.Id, dayStart, dayEnd, ct));
+    }
+
+    // Kural: sözleşme ManageOverview.noShows; durum-makinesi.md A9 ve sureler-ve-ayarlar.md UndoNoShowWindow ("Geldiyse geri al"
+    // yalnız randevunun başladığı yerel gün): bu yüzden yalnız bugün başlayan ve hâlâ Gelmedi olanlar.
+    private async Task<IReadOnlyList<OverviewNoShow>> NoShowsAsync(Guid brandId, Guid branchId, Instant dayStart, Instant dayEnd, CancellationToken ct)
+    {
+        var rows = await db.Appointments.AsNoTracking()
+            .Where(a => a.BranchId == branchId && a.Status == AppointmentStatus.NoShow && a.StartUtc >= dayStart && a.StartUtc < dayEnd)
+            .OrderBy(a => a.StartUtc).ThenBy(a => a.Id)
+            .Select(a => new { a.Id, a.StartUtc, a.BrandCustomerId, a.Version })
+            .ToListAsync(ct);
+        if (rows.Count == 0)
+        {
+            return [];
+        }
+
+        var people = await customers.GetDisplayInfoAsync(brandId, [.. rows.Select(r => r.BrandCustomerId).Distinct()], ct);
+        return [.. rows.Select(r => new OverviewNoShow(
+            r.Id, r.StartUtc, people.GetValueOrDefault(r.BrandCustomerId)?.FullName ?? string.Empty, ETagVersion.Format(r.Version)))];
     }
 
     private async Task<LocalDate?> LocalTodayAsync(Guid brandId, Guid branchId, Instant now, CancellationToken ct) =>

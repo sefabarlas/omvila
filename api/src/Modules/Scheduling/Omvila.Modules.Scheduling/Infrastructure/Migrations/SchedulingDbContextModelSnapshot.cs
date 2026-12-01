@@ -581,6 +581,29 @@ namespace Omvila.Modules.Scheduling.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Omvila.Modules.Scheduling.Domain.AppointmentStaffNotification", b =>
+                {
+                    b.Property<Guid>("AppointmentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("appointment_id");
+
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<Instant>("NotifiedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("notified_utc");
+
+                    b.HasKey("AppointmentId")
+                        .HasName("pk_appointment_staff_notifications");
+
+                    b.HasIndex("BrandId")
+                        .HasDatabaseName("ix_appointment_staff_notifications_brand_id");
+
+                    b.ToTable("appointment_staff_notifications", "scheduling");
+                });
+
             modelBuilder.Entity("Omvila.Modules.Scheduling.Domain.BranchDailySummary", b =>
                 {
                     b.Property<Guid>("BrandId")
@@ -1015,6 +1038,16 @@ namespace Omvila.Modules.Scheduling.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_appointment_item_segments_appointment_items_appointment_ite");
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Scheduling.Domain.AppointmentStaffNotification", b =>
+                {
+                    b.HasOne("Omvila.Modules.Scheduling.Domain.Appointment", null)
+                        .WithMany()
+                        .HasForeignKey("AppointmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_appointment_staff_notifications_appointments_appointment_id");
                 });
 
             modelBuilder.Entity("Omvila.Modules.Scheduling.Domain.Waitlist.WaitlistOffer", b =>

@@ -96,6 +96,36 @@ public sealed class OverviewTests(PostgresFixture db) : IAsyncLifetime
             .ShouldBe(["Defne Kaya/50/" + await ColorAsync(_defne), "Zeynep Aksoy/25/#2F5D8A"], "doluluğa göre azalan");
     }
 
+    // Kural: sözleşme ManageOverview.noShows (bugün başlayan Gelmedi randevular, başlangıca göre artan; geri alınan çıkar),
+    // noShowAfterMinutes (sureler-ve-ayarlar.md NoShowAfterMinutes); "Geldiyse geri al" satırdaki version ile (manageUndoNoShow).
+    [Fact]
+    public async Task Overview_NoShowsToday_WithThresholdAndVersion_UndoRemovesRow()
+    {
+        var late = await BookAsync(_zeynep, Instant.FromUtc(2026, 11, 25, 11, 30));
+        var early = await BookAsync(_zeynep, Instant.FromUtc(2026, 11, 25, 11, 0));
+        await BookAsync(_zeynep, Instant.FromUtc(2026, 11, 25, 12, 30));
+        _factory.Clock.Reset(Instant.FromUtc(2026, 11, 25, 11, 50));
+        await _api.RunJobAsync(ManageApi.MarkNoShowsJob);
+
+        var body = (await _api.GetAsync(Path, _token)).Body;
+
+        body.GetProperty("noShowAfterMinutes").GetInt32().ShouldBe(15);
+        var rows = body.GetProperty("noShows").EnumerateArray().ToList();
+        rows.Select(r => r.GetProperty("appointmentId").GetString()).ShouldBe([early, late], "henüz eşiği geçmeyen 15:30 randevusu yok");
+        rows[0].GetProperty("startUtc").GetString().ShouldBe("2026-11-25T11:00:00Z");
+        rows[0].GetProperty("customerName").GetString().ShouldBe("Selin Öztürk");
+        var version = rows[0].GetProperty("version").GetString()!;
+        version.ShouldBe((await _api.GetAsync($"/api/v1/manage/appointments/{early}", _token)).ETag);
+
+        var undone = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/appointments/{early}/undo-no-show", null, _token, IfMatch(version));
+        undone.Status.ShouldBe(200, undone.Body.ToString());
+        (await _api.GetAsync(Path, _token)).Body.GetProperty("noShows").EnumerateArray()
+            .Select(r => r.GetProperty("appointmentId").GetString()).ShouldBe([late]);
+
+        _factory.Clock.Reset(Instant.FromUtc(2026, 11, 26, 7, 0));
+        (await _api.GetAsync(Path, _token)).Body.GetProperty("noShows").GetArrayLength().ShouldBe(0, "dünün gelmeyeni geri alınamaz");
+    }
+
     [Fact]
     public async Task Overview_NoWorkingMinutes_PercentNull_StaffEmpty()
     {

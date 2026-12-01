@@ -2,7 +2,7 @@ import { personelRenkleri } from '@omvila/design-tokens';
 import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
-import { branchId, sessionFixture, staffPermissions } from '../../test/fake-api';
+import { branchId, ownerPermissions, sessionFixture, staffPermissions } from '../../test/fake-api';
 import { renderApp } from '../../test/render-app';
 
 // Kural: dilim-01 kabul kriteri 10 (Deniz Kara telefonla eklenir, davet), 11 (Keratin 75 dk özel, ek ücret),
@@ -57,6 +57,46 @@ describe('ekip', () => {
     expect(within(services).getByText('1 sa 15 dk (özel)')).toBeTruthy();
     expect(within(services).getByText('+200 ₺')).toBeTruthy();
     expect(screen.getByText('%24')).toBeTruthy();
+  });
+
+  // Kural: T-44 (1), T-120 (6)(7); bento kuralı (değer yoksa "—"). Bu hafta = bu haftanın tamamlanan randevuları ve
+  // bu ay prim (manageGetCommissionReport), doluluk = haftalık personel doluluğu (manageGetOverview).
+  it('kart istatistikleri rapor uçlarından dolar; etiket üstte, değer altta', async () => {
+    renderApp('/personel', { withServices: true });
+    const cards = await screen.findByRole('list', { name: 'Personel' });
+    const defneCard = within(cards).getByRole('button', { name: /Defne Kaya/ });
+    expect(await within(defneCard).findByText('38')).toBeTruthy();
+    expect(await within(defneCard).findByText('%86')).toBeTruthy();
+    expect(await within(defneCard).findByText('5.832 ₺')).toBeTruthy();
+    const metric = within(defneCard).getByText('Doluluk').parentElement;
+    expect(metric?.textContent).toBe('Doluluk%86');
+  });
+
+  it('rapor ve prim izni yoksa kart istatistikleri "—"', async () => {
+    renderApp('/personel', {
+      withServices: true,
+      session: sessionFixture({
+        permissions: ownerPermissions.filter((p) => p !== 'report.view' && p !== 'commission.view'),
+      }),
+    });
+    const cards = await screen.findByRole('list', { name: 'Personel' });
+    const defneCard = within(cards).getByRole('button', { name: /Defne Kaya/ });
+    expect(within(defneCard).getAllByText('—')).toHaveLength(3);
+  });
+
+  it('saatler kartında takvim rengi görünür; kartın altında başıboş çalışma özeti yok', async () => {
+    renderApp('/personel', { withServices: true });
+    const hours = await screen.findByRole('region', { name: 'Defne Kaya · çalışma saatleri' });
+    expect(within(hours).getByText('Takvim rengi')).toBeTruthy();
+    expect(screen.queryByText(/^Çalışma:/)).toBeNull();
+  });
+
+  it('verdiği hizmet yoksa boş hâl ve hizmet seçme eylemi', async () => {
+    renderApp('/personel');
+    const panel = await screen.findByRole('region', { name: 'Verdiği hizmetler' });
+    expect(within(panel).getByRole('heading', { name: 'Henüz hizmet seçilmedi' })).toBeTruthy();
+    await userEvent.click(within(panel).getByRole('button', { name: 'Hizmet seç' }));
+    expect(await screen.findByRole('dialog', { name: 'Verdiği hizmetler' })).toBeTruthy();
   });
 
   it('saatler kişinin şube saatine sürümle kaydedilir', async () => {

@@ -21,7 +21,7 @@ const historyLabels: Record<HistoryKind, string> = {
   Completed: 'Tamamlandı',
   DepositReported: 'Müşteri kaporayı gönderdiğini bildirdi',
   DepositReceived: 'Kapora geldi',
-  NotificationSent: 'Bildirim gönderildi',
+  NotificationSent: 'İşletmeye bildirim gönderildi',
   DepositWaived: 'Kaporasız onaylandı',
   DepositReminded: 'Kapora hatırlatması gönderildi',
   DepositRefunded: 'Salon kaporayı iade etti',

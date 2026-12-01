@@ -22,8 +22,58 @@
   justify-content: space-between;
 }
 
+/* Arama (MusterilerAramaYok): doluyken ve odakta marka çerçeve, sağda temizle (×). */
 .search {
+  position: relative;
   width: 320px;
+}
+
+.search input {
+  padding-right: var(--bosluk-8);
+}
+
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search input:focus,
+.search[data-filled] input {
+  border-color: var(--marka);
+}
+
+.searchClear {
+  position: absolute;
+  top: 50%;
+  right: var(--bosluk-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kontrol-sm);
+  height: var(--kontrol-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--kose-sm);
+  background: transparent;
+  color: var(--metin-ikincil);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.searchClear:hover {
+  background: var(--zemin-hover);
+  color: var(--metin);
+}
+
+.searchClear:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 1px;
+}
+
+/* Satır sonu ">" oku: satırın açılabildiğini gösterir. */
+.rowChevron {
+  display: block;
+  margin-left: auto;
+  color: var(--metin-ikincil);
 }
 
 .tags {

@@ -13,7 +13,7 @@ namespace Omvila.Modules.Scheduling.Features.Appointments;
 /// <summary>
 /// Randevu yan paneli (sözleşme AppointmentDetail). Müşteri Customers'tan, personel adı ve şube saat dilimi Tenancy'den
 /// toplu okunur. Geçmiş (history) ayrı tabloda tutulmaz; randevunun zaman damgalarından ve saat değişikliğinde işaretlenen
-/// dilimlerden türetilir (T-50).
+/// dilimlerden türetilir (T-50); "İşletmeye bildirim gönderildi" <see cref="AppointmentStaffNotification"/> satırından.
 /// </summary>
 internal sealed class AppointmentDetailReader(
     SchedulingDbContext db, ITenantQueries tenants, ICustomerDirectory customers, IAppointmentPayments payments, IClock clock)
@@ -59,7 +59,7 @@ internal sealed class AppointmentDetailReader(
             Cancellation(appointment),
             appointment.CompletedUtc,
             access.HasPaymentView ? await PaymentsAsync(brandId, appointment, staff, ct) : null,
-            History(appointment),
+            History(appointment, await StaffNotifiedAsync(appointment.Id, ct)),
             appointment.Version.ToString(CultureInfo.InvariantCulture));
     }
 
@@ -135,9 +135,12 @@ internal sealed class AppointmentDetailReader(
     /// Declined, süresi dolan tutma HoldExpired), kapora hatırlatması ve "Salon iade etti" (not detail'de; geçmiş yalnız
     /// panelde döner). Yapan kişinin adı tutulmadığından actorName yazılmaz.
     /// </summary>
-    internal static IReadOnlyList<AppointmentHistoryEntry> History(Appointment a)
+    internal static IReadOnlyList<AppointmentHistoryEntry> History(Appointment a, Instant? staffNotifiedUtc = null)
     {
+        // "İşletmeye bildirim gönderildi": ilk onay bildiriminin anı (AppointmentStaffNotification).
         var entries = new List<(Instant At, int Order, string Kind)> { (a.CreatedUtc, 0, "Created") };
+        entries.AddRange(staffNotifiedUtc is { } notified ? [(notified, 1, "NotificationSent")] : []);
+
         if (a.DepositCustomerReportedUtc is { } reported)
         {
             entries.Add((reported, 1, "DepositReported"));
@@ -194,6 +197,12 @@ internal sealed class AppointmentDetailReader(
         return [.. entries.OrderBy(e => e.At).ThenBy(e => e.Order)
             .Select(e => new AppointmentHistoryEntry(e.At, e.Kind, null, string.Equals(e.Kind, "DepositRefunded", StringComparison.Ordinal) ? a.DepositRefundNote : null))];
     }
+
+    private Task<Instant?> StaffNotifiedAsync(Guid appointmentId, CancellationToken ct) =>
+        db.AppointmentStaffNotifications.AsNoTracking()
+            .Where(n => n.AppointmentId == appointmentId)
+            .Select(n => (Instant?)n.NotifiedUtc)
+            .SingleOrDefaultAsync(ct);
 
     /// <summary>Sözleşme AppointmentHistoryEntry.kind: A4 Declined, A5 HoldExpired, diğer iptaller Cancelled.</summary>
     private static string CancelKind(Appointment a) => a.CancellationReason switch

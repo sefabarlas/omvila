@@ -42,6 +42,8 @@ class MeBrand {
 
     required  this.lastVisitOn,
 
+     this.lastStaffId,
+
     required  this.branches,
 
     required  this.activePackages,
@@ -162,6 +164,19 @@ class MeBrand {
 
 
 
+      /// YRPersonel \"· son randevunuz onunla\": müşterinin bu markadaki en son gelinen veya tamamlanan randevusunun (CheckedIn, Completed; başlangıca göre) ilk kalemindeki personel. Böyle randevu yoksa boş. İstemci yalnız bu personel katalogda varsa ipucunu gösterir. 
+  @JsonKey(
+    
+    name: r'lastStaffId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? lastStaffId;
+
+
+
       /// Şubeler (\"Kadıköy\", \"Online ve Şişli\")
   @JsonKey(
     
@@ -200,6 +215,7 @@ class MeBrand {
       other.hasBooked == hasBooked &&
       other.savedUtc == savedUtc &&
       other.lastVisitOn == lastVisitOn &&
+      other.lastStaffId == lastStaffId &&
       other.branches == branches &&
       other.activePackages == activePackages;
 
@@ -214,6 +230,7 @@ class MeBrand {
         hasBooked.hashCode +
         (savedUtc == null ? 0 : savedUtc.hashCode) +
         (lastVisitOn == null ? 0 : lastVisitOn.hashCode) +
+        (lastStaffId == null ? 0 : lastStaffId.hashCode) +
         branches.hashCode +
         activePackages.hashCode;
 

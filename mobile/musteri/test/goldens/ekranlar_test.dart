@@ -177,6 +177,9 @@ void main() {
     screen: () => const PersonelEkrani(),
     deps: () => TestDeps(
       booking: FakeBookingRepository(catalogValue: kuaforDefneKatalog()),
+      brands: FakeBrandsRepository(
+        brands: [brand('Kuaför Defne', lastStaffId: 'defne')],
+      ),
     ),
     overrides: [
       seedBooking(

@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/money.dart';
 import 'package:omvila_api/src/model/appointment_status.dart';
+import 'package:omvila_api/src/model/customer_appointment_row_item.dart';
 import 'package:omvila_api/src/model/display_status.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -37,9 +38,13 @@ class CustomerAppointmentRow {
 
     required  this.serviceNames,
 
+     this.items,
+
     required  this.staffNames,
 
     required  this.total,
+
+     this.payable,
   });
 
   @JsonKey(
@@ -116,6 +121,19 @@ class CustomerAppointmentRow {
 
 
 
+      /// Kalemler serviceNames ile aynı sırada; paketten düşülen kalem \"Fön (paket)\" gösterilir
+  @JsonKey(
+    
+    name: r'items',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<CustomerAppointmentRowItem>? items;
+
+
+
   @JsonKey(
     
     name: r'staffNames',
@@ -140,6 +158,19 @@ class CustomerAppointmentRow {
 
 
 
+      /// Tutar sütunu; total'dan paketten düşülen (iptal edilmemiş) kalemler çıkarılmış hâli (\"Fön (paket) · 0 ₺\")
+  @JsonKey(
+    
+    name: r'payable',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Money? payable;
+
+
+
 
 
     @override
@@ -150,8 +181,10 @@ class CustomerAppointmentRow {
       other.status == status &&
       other.displayStatus == displayStatus &&
       other.serviceNames == serviceNames &&
+      other.items == items &&
       other.staffNames == staffNames &&
-      other.total == total;
+      other.total == total &&
+      other.payable == payable;
 
     @override
     int get hashCode =>
@@ -161,8 +194,10 @@ class CustomerAppointmentRow {
         status.hashCode +
         displayStatus.hashCode +
         serviceNames.hashCode +
+        items.hashCode +
         staffNames.hashCode +
-        total.hashCode;
+        total.hashCode +
+        payable.hashCode;
 
   factory CustomerAppointmentRow.fromJson(Map<String, dynamic> json) => _$CustomerAppointmentRowFromJson(json);
 

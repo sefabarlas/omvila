@@ -29,6 +29,10 @@ abstract class _$ManageOverviewCWProxy {
 
   ManageOverview weeklyOccupancy(ManageOverviewWeeklyOccupancy weeklyOccupancy);
 
+  ManageOverview noShowAfterMinutes(int? noShowAfterMinutes);
+
+  ManageOverview noShows(List<OverviewNoShow>? noShows);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -46,6 +50,8 @@ abstract class _$ManageOverviewCWProxy {
     ManageOverviewPendingApproval? pendingApproval,
     ManageOverviewWalkIns? walkIns,
     ManageOverviewWeeklyOccupancy weeklyOccupancy,
+    int? noShowAfterMinutes,
+    List<OverviewNoShow>? noShows,
   });
 }
 
@@ -94,6 +100,14 @@ class _$ManageOverviewCWProxyImpl implements _$ManageOverviewCWProxy {
   ) => this(weeklyOccupancy: weeklyOccupancy);
 
   @override
+  ManageOverview noShowAfterMinutes(int? noShowAfterMinutes) =>
+      this(noShowAfterMinutes: noShowAfterMinutes);
+
+  @override
+  ManageOverview noShows(List<OverviewNoShow>? noShows) =>
+      this(noShows: noShows);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -111,6 +125,8 @@ class _$ManageOverviewCWProxyImpl implements _$ManageOverviewCWProxy {
     Object? pendingApproval = const $CopyWithPlaceholder(),
     Object? walkIns = const $CopyWithPlaceholder(),
     Object? weeklyOccupancy = const $CopyWithPlaceholder(),
+    Object? noShowAfterMinutes = const $CopyWithPlaceholder(),
+    Object? noShows = const $CopyWithPlaceholder(),
   }) {
     return ManageOverview(
       branchId: branchId == const $CopyWithPlaceholder()
@@ -154,6 +170,14 @@ class _$ManageOverviewCWProxyImpl implements _$ManageOverviewCWProxy {
           ? _value.weeklyOccupancy
           // ignore: cast_nullable_to_non_nullable
           : weeklyOccupancy as ManageOverviewWeeklyOccupancy,
+      noShowAfterMinutes: noShowAfterMinutes == const $CopyWithPlaceholder()
+          ? _value.noShowAfterMinutes
+          // ignore: cast_nullable_to_non_nullable
+          : noShowAfterMinutes as int?,
+      noShows: noShows == const $CopyWithPlaceholder()
+          ? _value.noShows
+          // ignore: cast_nullable_to_non_nullable
+          : noShows as List<OverviewNoShow>?,
     );
   }
 }
@@ -224,6 +248,16 @@ ManageOverview _$ManageOverviewFromJson(Map<String, dynamic> json) =>
           (v) =>
               ManageOverviewWeeklyOccupancy.fromJson(v as Map<String, dynamic>),
         ),
+        noShowAfterMinutes: $checkedConvert(
+          'noShowAfterMinutes',
+          (v) => (v as num?)?.toInt(),
+        ),
+        noShows: $checkedConvert(
+          'noShows',
+          (v) => (v as List<dynamic>?)
+              ?.map((e) => OverviewNoShow.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
       );
       return val;
     });
@@ -240,4 +274,6 @@ Map<String, dynamic> _$ManageOverviewToJson(ManageOverview instance) =>
       'pendingApproval': instance.pendingApproval?.toJson(),
       'walkIns': instance.walkIns?.toJson(),
       'weeklyOccupancy': instance.weeklyOccupancy.toJson(),
+      'noShowAfterMinutes': ?instance.noShowAfterMinutes,
+      'noShows': ?instance.noShows?.map((e) => e.toJson()).toList(),
     };

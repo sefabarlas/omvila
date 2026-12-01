@@ -1,9 +1,31 @@
+/*
+ * Platform paneli sayfa ölçüleri (platform-paneli/Main): içerik ve üst bar yatayda 28 px kenar boşluğu;
+ * başlık bloğu üstten 24 px, altında 20 px; bağlam ile başlık arası 2 px; bloklar arası 16 px.
+ * Topbar ortak bileşen (@omvila/ui-web); ölçüleri bu panelin tasarımına göre burada ayarlanır.
+ */
+.page {
+  --sayfa-kenar: calc(var(--bosluk-6) + var(--bosluk-1));
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page > header {
+  padding: var(--bosluk-6) var(--sayfa-kenar) var(--bosluk-5);
+}
+
+.page > header > :first-child {
+  gap: var(--bosluk-0-5);
+}
+
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--bosluk-5);
+  gap: var(--bosluk-4);
   box-sizing: border-box;
   width: 100%;
   max-width: var(--icerik-genislik);
-  padding: 0 var(--bosluk-6) var(--bosluk-8);
+  padding: 0 var(--sayfa-kenar) var(--bosluk-8);
 }

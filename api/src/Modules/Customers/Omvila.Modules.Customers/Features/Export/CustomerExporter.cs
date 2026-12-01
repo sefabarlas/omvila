@@ -7,6 +7,7 @@ using Omvila.Modules.Customers.Domain;
 using Omvila.Modules.Customers.Domain.Import;
 using Omvila.Modules.Customers.Features.Customers;
 using Omvila.Modules.Platform.Contracts;
+using Omvila.Modules.Sales.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Customers.Features.Export;
@@ -17,7 +18,7 @@ namespace Omvila.Modules.Customers.Features.Export;
 /// biçimindedir ("0532 123 45 67"); numarası olmayan (kapıda sıra) veya çözülemeyen kayıtta boş. Birleşmiş ve
 /// anonimleştirilmiş kartlar yazılmaz. Her dışa aktarma denetime yazılır (Export; filtre ve satır sayısı, kişisel veri yok).
 /// </summary>
-internal sealed class CustomerExporter(CustomerReader reader, IAuditLog audit)
+internal sealed class CustomerExporter(CustomerReader reader, ICustomerPackageBadges packages, IAuditLog audit)
 {
     public const char Delimiter = ';';
 
@@ -36,16 +37,15 @@ internal sealed class CustomerExporter(CustomerReader reader, IAuditLog audit)
             return Error.Validation("filter", "invalid_format");
         }
 
-        // "Paketi olan": paketler Sales modülüyle gelecek (T-46); boş dosya (yalnız başlık).
-        var rows = parsed == CustomerListFilter.WithPackage
-            ? []
-            : await CustomerReader.Filter(reader.ListedRows(brandId), parsed, view).OrderBy(r => r.FullName).ThenBy(r => r.Id).ToListAsync(ct);
+        var filtered = await reader.FilterAsync(brandId, reader.ListedRows(brandId), parsed, view, ct);
+        var rows = await filtered.OrderBy(r => r.FullName).ThenBy(r => r.Id).ToListAsync(ct);
+        var withPackage = await packages.ListCustomersWithActivePackageAsync(brandId, null, ct);
 
         var csv = new StringBuilder();
         csv.Append('﻿').AppendJoin(Delimiter, Headers).Append("\r\n");
         foreach (var row in rows)
         {
-            csv.AppendJoin(Delimiter, Line(row, view).Select(v => CsvText.Field(v, Delimiter))).Append("\r\n");
+            csv.AppendJoin(Delimiter, Line(row, view, withPackage.Contains(row.Id)).Select(v => CsvText.Field(v, Delimiter))).Append("\r\n");
         }
 
         await audit.WriteAsync(
@@ -73,7 +73,7 @@ internal sealed class CustomerExporter(CustomerReader reader, IAuditLog audit)
     internal static string Lira(long amountMinor) =>
         string.Create(CultureInfo.InvariantCulture, $"{amountMinor / 100},{amountMinor % 100:D2}");
 
-    private static string?[] Line(CustomerRow row, CustomerViewContext view)
+    private static string?[] Line(CustomerRow row, CustomerViewContext view, bool hasActivePackage)
     {
         var activity = new CustomerActivity(row.VisitCount, row.NoShowCount, row.FirstVisitOn, row.LastVisitOn);
         var phone = PhoneNumber.TryParse(row.PhoneE164, out var p) ? p.Display : null;
@@ -88,7 +88,7 @@ internal sealed class CustomerExporter(CustomerReader reader, IAuditLog audit)
             row.VisitCount.ToString(CultureInfo.InvariantCulture),
             row.NoShowCount.ToString(CultureInfo.InvariantCulture),
             Lira(row.TotalSpentMinor),
-            string.Join(", ", CustomerSegments.Tags(activity, view.Today, view.Settings.RiskyCustomerNoShowThreshold)),
+            string.Join(", ", CustomerSegments.Tags(activity, view.Today, view.Settings.RiskyCustomerNoShowThreshold, hasActivePackage)),
             row.Notes,
         ];
     }
