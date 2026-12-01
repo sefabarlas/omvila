@@ -154,6 +154,17 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
         broken.Body.TryGetProperty("accountEmail", out _).ShouldBeFalse("tam adres yalnız Active iken");
         (await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token)).Body.GetProperty("googleCalendarStatus").GetString().ShouldBe("TokenExpired");
 
+        // Kural: brif C11 (T-148): bağlantı koptu e-postası işletmeye, kopma başına bir kez; tam Google adresi yazılmaz.
+        await _api.ScalarAsync<int>("UPDATE tenancy.brands SET email = 'salon@example.com' RETURNING 1");
+        await _api.RunJobAsync(SyncJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var mail = _factory.Services.GetRequiredService<Omvila.Infrastructure.Email.FakeEmailSender>().Sent
+            .Where(m => string.Equals(m.EventCode, "owner.calendar_disconnected", StringComparison.Ordinal)).ShouldHaveSingleItem();
+        mail.Subject.ShouldEndWith(" için Google Takvim bağlantısı koptu");
+        mail.TextBody.ShouldContain("Bağlantı durumu: Koptu");
+        mail.TextBody.ShouldContain("Personeli aç: https://salon.omvila.com/personel");
+        mail.TextBody.ShouldNotContain("@gmail.com");
+
         // Yenileme de reddedilirse bağlantı kopuk kalır; yeniden bağlanınca Active ve randevular yeniden yazılır.
         Store.Reset();
         await ConnectAsync();

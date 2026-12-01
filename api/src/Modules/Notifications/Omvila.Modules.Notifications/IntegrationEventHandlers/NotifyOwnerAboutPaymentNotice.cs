@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Options;
+using NodaTime;
 using Omvila.Infrastructure.Email;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
@@ -24,9 +25,24 @@ internal sealed class NotifyOwnerAboutPaymentNotice(
     InAppNotifier inApp,
     INotificationOutbox outbox,
     IEmailSender email,
+    IClock clock,
     IOptions<EmailOptions> options)
-    : IIntegrationEventHandler<PaymentNoticeMatched>, IIntegrationEventHandler<PaymentNoticeNotFound>, IIntegrationEventHandler<PaymentNoticeRejected>
+    : IIntegrationEventHandler<PaymentNoticeMatched>, IIntegrationEventHandler<PaymentNoticeNotFound>, IIntegrationEventHandler<PaymentNoticeRejected>,
+      IIntegrationEventHandler<PaymentNoticeSubmitted>
 {
+    // Kural: brif C7 (T-144): yalnız e-posta (panel kaydı ve push yok; salon bildirimi kendisi yaptı).
+    public async Task HandleAsync(PaymentNoticeSubmitted integrationEvent, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        var e = integrationEvent;
+        await session.SetTenantAsync(TenantScope.ForBrand(e.BrandId), ct);
+        var today = clock.GetCurrentInstant().InZone(DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId]).Date;
+        await EmailAsync(
+            e.BrandId,
+            (to, name, panel) => EmailTemplates.PaymentNoticeReceived(to, name, e.Credits, e.AmountMinor, e.TransferCode, e.HasReceipt, e.MatchBusinessDays, today, panel),
+            ct);
+    }
+
     public async Task HandleAsync(PaymentNoticeMatched integrationEvent, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(integrationEvent);

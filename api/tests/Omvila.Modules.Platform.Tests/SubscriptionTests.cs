@@ -206,6 +206,41 @@ public sealed class SubscriptionTests
         subscription.IsDueForTrialEndingNotice(TrialEnd.PlusDays(-2), 3).ShouldBeFalse();
     }
 
+    // Kural: brif C3 (T-143): salt okunura ReadOnlyNoticeDays kala bir kez; ödeme gelince yeni gecikme dönemi için sıfırlanır.
+    [Fact]
+    public void ReadOnlyNotice_WindowOncePerPastDuePeriod()
+    {
+        var subscription = Trial();
+        subscription.MarkPastDue(TrialEnd);
+        var due = subscription.ReadOnlyOn(Grace)!.Value;
+
+        subscription.IsDueForReadOnlyNotice(due.PlusDays(-2), Grace, 1).ShouldBeFalse();
+        subscription.IsDueForReadOnlyNotice(due.PlusDays(-1), Grace, 1).ShouldBeTrue();
+        subscription.IsDueForReadOnlyNotice(due, Grace, 1).ShouldBeFalse("salt okunur günü geldi");
+        subscription.MarkReadOnlySoonNotified(Now);
+        subscription.IsDueForReadOnlyNotice(due.PlusDays(-1), Grace, 1).ShouldBeFalse();
+
+        subscription.Activate(TrialEnd, SubscriptionPaymentMethod.BankTransfer);
+        subscription.ReadOnlySoonNotifiedUtc.ShouldBeNull();
+        Trial().IsDueForReadOnlyNotice(TrialEnd.PlusDays(-1), Grace, 1).ShouldBeFalse("gecikmede değil");
+    }
+
+    // Kural: brif C4, C5 (T-143): arşiv günü CancelledOn + CancelledArchiveDays; uyarı ArchiveNoticeDays kala bir kez.
+    [Fact]
+    public void ArchiveNotice_WindowAndOnce()
+    {
+        var subscription = Cancelled();
+        var archivesOn = subscription.CancelledOn!.Value.PlusDays(30);
+
+        subscription.ArchivesOn(30).ShouldBe(archivesOn);
+        subscription.IsDueForArchiveNotice(archivesOn.PlusDays(-8), 30, 7).ShouldBeFalse();
+        subscription.IsDueForArchiveNotice(archivesOn.PlusDays(-7), 30, 7).ShouldBeTrue();
+        subscription.IsDueForArchiveNotice(archivesOn, 30, 7).ShouldBeFalse("arşiv günü geldi");
+        subscription.MarkArchiveSoonNotified(Now);
+        subscription.IsDueForArchiveNotice(archivesOn.PlusDays(-6), 30, 7).ShouldBeFalse();
+        ReadOnly().ArchivesOn(30).ShouldBeNull();
+    }
+
     [Fact]
     public void BillingCalendar_YearlyPeriodEndsDayBeforeAnniversary() =>
         BillingCalendar.PeriodEnd(new LocalDate(2026, 12, 9), BillingCycle.Yearly).ShouldBe(new LocalDate(2027, 12, 8));

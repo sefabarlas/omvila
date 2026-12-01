@@ -27,6 +27,8 @@ class NotificationSettings {
 
     required  this.reviewInviteEnabled,
 
+    required  this.weeklySummaryEmailEnabled,
+
     required  this.templates,
 
     required  this.version,
@@ -55,6 +57,19 @@ class NotificationSettings {
 
 
   final bool reviewInviteEnabled;
+
+
+
+      /// \"Haftalık özet e-postası\": her pazartesi geçen haftanın özeti işletmenin e-postasına gider (owner.weekly_summary). Varsayılan açık. Diğer işletme e-postaları (abonelik, havale, kontör) kapatılamaz. 
+  @JsonKey(
+    
+    name: r'weeklySummaryEmailEnabled',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final bool weeklySummaryEmailEnabled;
 
 
 
@@ -90,6 +105,7 @@ class NotificationSettings {
     bool operator ==(Object other) => identical(this, other) || other is NotificationSettings &&
       other.reminderOffsetsMinutes == reminderOffsetsMinutes &&
       other.reviewInviteEnabled == reviewInviteEnabled &&
+      other.weeklySummaryEmailEnabled == weeklySummaryEmailEnabled &&
       other.templates == templates &&
       other.version == version;
 
@@ -97,6 +113,7 @@ class NotificationSettings {
     int get hashCode =>
         reminderOffsetsMinutes.hashCode +
         reviewInviteEnabled.hashCode +
+        weeklySummaryEmailEnabled.hashCode +
         templates.hashCode +
         version.hashCode;
 
