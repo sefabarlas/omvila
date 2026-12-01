@@ -8,6 +8,7 @@ import { privacyNoticeUrl } from '@/lib/legal';
 import { requestOtp } from '../booking-api';
 import type { BookingToken, OtpChallenge } from '../booking-api';
 import { CheckboxField } from '../fields/CheckboxField';
+import fieldStyles from '../fields/fields.module.css';
 import { TextField } from '../fields/TextField';
 import { fieldErrors, messageFor, metaNumber, problemCode, waitLabel } from '../problem';
 import styles from './steps.module.css';
@@ -192,7 +193,8 @@ export function DetailsStep({
             set('marketing', checked);
           }}
         >
-          {brandName} kampanyaları için SMS ve e-posta almak istiyorum. (İsteğe bağlı)
+          {brandName} kampanyaları için SMS ve e-posta almak istiyorum.{' '}
+          <span className={fieldStyles.optional}>(İsteğe bağlı)</span>
         </CheckboxField>
       )}
       {failure ? (

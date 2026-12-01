@@ -1,7 +1,7 @@
 import { BookingButton, SwitchCard } from '@omvila/ui-web/booking';
 import { formatDate } from '@omvila/ui-web/format';
 import { Check } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { TimeWindow } from './waitlist-api';
 import { timeWindowLabels, timeWindows } from './windows';
 import styles from './waitlist.module.css';
@@ -17,16 +17,22 @@ interface WaitlistFormProps {
   /** Tek personel seçildiyse adı ("Başka personel de olur" anahtarı); "Fark etmez"de null, anahtar gösterilmez. */
   staffName: string | null;
   onJoin: (choice: WaitlistChoice) => void;
+  /** Form bir bağlantıyla açıldıysa (Saat.png) odak başlığa taşınır; ekran okuyucu formu okur. */
+  focusOnMount?: boolean;
 }
 
 /**
  * DoluGun.png "Bekleme listesine katılın": saat dilimi çipleri (çoklu; hiçbiri seçilmezse her saat uyar) ve
  * "Başka personel de olur". Telefon bir sonraki adımda doğrulanır (mevcut bilgiler + kod adımı).
  */
-export function WaitlistForm({ date, staffName, onJoin }: WaitlistFormProps) {
+export function WaitlistForm({ date, staffName, onJoin, focusOnMount = false }: WaitlistFormProps) {
   const [selected, setSelected] = useState<TimeWindow[]>([]);
   const [otherStaff, setOtherStaff] = useState(false);
   const titleId = useId();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (focusOnMount) titleRef.current?.focus();
+  }, [focusOnMount]);
   const toggle = (period: TimeWindow) => {
     setSelected((current) =>
       current.includes(period)
@@ -37,7 +43,12 @@ export function WaitlistForm({ date, staffName, onJoin }: WaitlistFormProps) {
 
   return (
     <section className={styles.form} aria-labelledby={titleId}>
-      <h3 id={titleId} className={styles.title}>
+      <h3
+        id={titleId}
+        ref={titleRef}
+        className={styles.title}
+        tabIndex={focusOnMount ? -1 : undefined}
+      >
         Bekleme listesine katılın
       </h3>
       <p className={styles.text}>

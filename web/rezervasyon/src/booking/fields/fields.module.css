@@ -131,6 +131,11 @@
   line-height: var(--yazi-govde-satir);
 }
 
+/* Telefon.png: "(İsteğe bağlı)" ikincil metin renginde. */
+.optional {
+  color: var(--metin-ikincil);
+}
+
 .checkText a {
   color: var(--metin-marka);
   font-weight: 700;

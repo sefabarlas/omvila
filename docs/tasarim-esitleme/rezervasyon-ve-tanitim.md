@@ -102,7 +102,7 @@ Fark yok. Kapora uyarısı kaporasız randevuda çıkmıyor; IptalKapora görün
 ### Saat
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Izgaranın altındaki "Uygun saat bulamadınız mı? **Bekleme listesine katılın**" bağlantısı yok | hata | T-56 (4) "Bekleme listesi (D5) gizli" demişti. D5'te bekleme listesi yalnız DoluGun'dan açıldı, Saat'teki giriş eklenmedi (`src/` içinde metin yok). T-100'de bu girişin bırakıldığı yazmıyor |
+| 1 | Izgaranın altındaki "Uygun saat bulamadınız mı? **Bekleme listesine katılın**" bağlantısı yok | hata | T-56 (4) "Bekleme listesi (D5) gizli" demişti. D5'te bekleme listesi yalnız DoluGun'dan açıldı, Saat'teki giriş eklenmedi (`src/` içinde metin yok). T-100'de bu girişin bırakıldığı yazmıyor · **Düzeltildi (1 Ara 2026):** bağlantı ızgaranın altında; seçili gün için DoluGun formunu açar (T-100 (9)) |
 | 2 | "Defne Kaya'nın uygun saatleri" → "Defne Kaya için uygun saatler" | bilinçli | T-56 (4): özel adlar için ek yardımcısı yok |
 | 3 | Alt çubuk "Salı 25 Kas" → "Sal 24 Kas" (kısa gün adı) | **karar: tasarıma dön** | Ufak biçim farkı; ortak tarih biçimlendiricisi · **Karar (1 Ara 2026):** alt çubukta uzun gün adı ("Salı 25 Kas") |
 
@@ -123,7 +123,7 @@ Fark yok.
 |---|---|---|---|
 | 1 | "Aydınlatma metnini" bağlantı (altı çizili) → düz metin | bilinçli | T-56 (7): `NEXT_PUBLIC_PRIVACY_NOTICE_URL` yoksa düz metin; hukuk metni bekleniyor (H-01…H-05). Canlıya çıkmadan bağlanmalı |
 | 2 | "Kuaför Defne'nin kampanyalarından SMS ve e-posta ile haberdar olmak istiyorum." → "Kuaför Defne kampanyaları için SMS ve e-posta almak istiyorum." | bilinçli | T-56 (7): ad sonrası iyelik eki yok |
-| 3 | "(İsteğe bağlı)" tasarımda soluk renk → metinle aynı renk | hata | Küçük stil farkı; belgelenmemiş |
+| 3 | "(İsteğe bağlı)" tasarımda soluk renk → metinle aynı renk | hata | Küçük stil farkı; belgelenmemiş · **Düzeltildi (1 Ara 2026):** `--metin-ikincil` |
 | 4 | Özet kartında "14:30" → "14:30–15:45", "Kadıköy" → tam adres | **karar: uygulama kalır** | Onay ekranıyla tutarlı; tasarım burada kısa biçim kullanıyor · **Karar (1 Ara 2026):** özet kartı uzun biçim (Onay ile tutarlı) |
 
 ### Durumlar (tasarım: Durumlar.png ↔ güncel Durum* görüntüleri)
