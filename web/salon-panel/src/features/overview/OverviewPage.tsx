@@ -8,6 +8,9 @@ import { useSelectedBranch } from '@/app/branch';
 import { useClock } from '@/app/clock';
 import { defaultTimeZone } from '@/app/config';
 import { useSession } from '@/app/session';
+import { blocksNewWork } from '@/app/SubscriptionBanner';
+import { NewAppointmentButton } from '@/features/appointments/NewAppointmentButton';
+import { NewAppointmentModal } from '@/features/appointments/NewAppointmentModal';
 import { approvalQueueQuery, splitQueue } from '@/features/approvals/api';
 import { firstExpiresLabel, remainingMinutes } from '@/features/approvals/remaining';
 import { calendarQuery } from '@/features/calendar/api';
@@ -30,7 +33,8 @@ import { ShareLinkCard } from './ShareLinkCard';
  * GenelBakis (bento, "Gün akışı", "Dikkat isteyenler", "Bu hafta doluluk"); hiçbiri yoksa ilk hafta görünümü
  * (GenelBakisBos, bağlantıyı paylaş). Bento ve doluluk manageGetOverview'dan (T-120); "Onay bekliyor" yanındaki
  * "Dikkat isteyenler" ile aynı kuyruktan sayılır, onaylayınca ikisi birlikte güncellenir (T-122). "Hedefin %72'si"
- * sözleşmede yok (hedef ayarı yok, T-116).
+ * sözleşmede yok (hedef ayarı yok, T-116). Üst barda tek primary eylem "Randevu ekle" (appointment.create): takvimdeki
+ * yeni randevu penceresini açar; salt okunur abonelikte pasif ve nedeni yazar.
  */
 export function OverviewPage() {
   const api = useApi();
@@ -42,6 +46,7 @@ export function OverviewPage() {
   const bookingUrl = useQuery(bookingPageQuery(api)).data?.url;
   const [dismissed, setDismissed] = useState(() => isOnboardingDismissed(session.brand.id));
   const [openAppointment, setOpenAppointment] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
 
   const name = firstName(session.user.fullName);
   const branchName =
@@ -137,6 +142,18 @@ export function OverviewPage() {
     <Page
       title={name ? `${hello}, ${name}` : hello}
       context={`${formatDate(today, 'panel')} · ${branchName}`}
+      {...(can('appointment.create')
+        ? {
+            action: (
+              <NewAppointmentButton
+                readOnly={blocksNewWork(session.subscription.status)}
+                onClick={() => {
+                  setCreating(true);
+                }}
+              />
+            ),
+          }
+        : {})}
     >
       {active || loading ? (
         <Bento label="Özet">
@@ -215,6 +232,14 @@ export function OverviewPage() {
           today={today}
           onClose={() => {
             setOpenAppointment(null);
+          }}
+        />
+      ) : null}
+      {creating ? (
+        <NewAppointmentModal
+          branchId={activeBranch}
+          onClose={() => {
+            setCreating(false);
           }}
         />
       ) : null}

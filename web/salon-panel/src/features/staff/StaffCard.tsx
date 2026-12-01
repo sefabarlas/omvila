@@ -3,17 +3,26 @@ import type { CSSProperties } from 'react';
 import type { StaffSummary } from './api';
 import styles from './Staff.module.css';
 
-/**
- * Personel kartı (salon-paneli/Personel). Bu hafta, doluluk ve prim randevu verisiyle (Dilim 2+) dolar; şimdilik
- * "—" (sahte sayı yok). Takvim rengi avatar halkasında.
- */
+/** Kart istatistikleri; değer yoksa (izin yok, yükleniyor, satır yok) "—" (bento kuralı, sahte sayı yok). */
+export interface StaffCardMetrics {
+  /** Bu hafta tamamlanan randevu (manageGetCommissionReport). */
+  weekAppointments?: string | undefined;
+  /** Bu haftanın doluluğu (manageGetOverview weeklyOccupancy). */
+  occupancy?: string | undefined;
+  /** Bu ayın primi (manageGetCommissionReport). */
+  monthCommission?: string | undefined;
+}
+
+/** Personel kartı (salon-paneli/Personel; T-44 (1)). Takvim rengi avatar halkasında. */
 export function StaffCard({
   person,
   selected,
+  metrics = {},
   onSelect,
 }: {
   person: StaffSummary;
   selected: boolean;
+  metrics?: StaffCardMetrics;
   onSelect: () => void;
 }) {
   const name = person.displayName ?? person.fullName;
@@ -30,10 +39,16 @@ export function StaffCard({
         </span>
       </span>
       <span className={styles.metrics}>
-        {['Bu hafta', 'Doluluk', 'Bu ay prim'].map((label) => (
-          <span key={label}>
+        {(
+          [
+            ['Bu hafta', metrics.weekAppointments],
+            ['Doluluk', metrics.occupancy],
+            ['Bu ay prim', metrics.monthCommission],
+          ] as const
+        ).map(([label, value]) => (
+          <span key={label} className={styles.metric}>
             <span className={styles.metricLabel}>{label}</span>
-            <span className={styles.metricValue}>—</span>
+            <span className={styles.metricValue}>{value ?? '—'}</span>
           </span>
         ))}
       </span>

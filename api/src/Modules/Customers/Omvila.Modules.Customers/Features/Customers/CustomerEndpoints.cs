@@ -18,7 +18,8 @@ namespace Omvila.Modules.Customers.Features.Customers;
 /// <summary>
 /// Müşteri uçları (sözleşme manage-customers; Musteriler, MusteriEkle, MusteriKarti; dilim-02 kabul kriteri 15).
 /// Okuma customer.view, ekleme customer.edit ister. Telefon customer.phone.view yoksa ve marka maskeliyorsa maskeli döner.
-/// Yaklaşan randevu (nextAppointmentUtc) ve randevular sekmesi Scheduling'in IAppointmentQueries sözleşmesinden okunur.
+/// Başka modüllerden gelen özet alanları <see cref="CustomerSummaryDetails"/>; randevular sekmesi Scheduling'in IAppointmentQueries
+/// sözleşmesinden okunur.
 /// </summary>
 internal static class CustomerEndpoints
 {
@@ -43,7 +44,7 @@ internal static class CustomerEndpoints
         CustomerReader reader,
         ITenantQueries tenants,
         IPermissionResolver permissions,
-        IAppointmentQueries appointments,
+        CustomerSummaryDetails details,
         IClock clock,
         CancellationToken ct)
     {
@@ -55,7 +56,7 @@ internal static class CustomerEndpoints
             return result.Error.ToProblem();
         }
 
-        var items = await WithNextAppointmentAsync(brandId, result.Value.Items, appointments, clock, ct);
+        var items = await details.FillAsync(brandId, result.Value.Items, view, ct);
         return TypedResults.Ok(result.Value with { Items = items });
     }
 
@@ -90,7 +91,7 @@ internal static class CustomerEndpoints
         CustomerReader reader,
         ITenantQueries tenants,
         IPermissionResolver permissions,
-        IAppointmentQueries appointments,
+        CustomerSummaryDetails details,
         IClock clock,
         CancellationToken ct)
     {
@@ -102,7 +103,7 @@ internal static class CustomerEndpoints
         }
 
         var view = await CustomerViewContext.LoadAsync(brandId, user, tenants, permissions, clock, ct);
-        var items = await WithNextAppointmentAsync(brandId, [row.ToResponse(view)], appointments, clock, ct);
+        var items = await details.FillAsync(brandId, [row.ToResponse(view)], view, ct);
         return TypedResults.Ok(items[0]);
     }
 
@@ -132,17 +133,22 @@ internal static class CustomerEndpoints
         }
 
         var page = await appointments.ListForCustomerAsync(brandId, brandCustomerId, onlyStaffId, limit ?? CustomerReader.DefaultLimit, cursor, ct);
-        return page.ToHttp(p => TypedResults.Ok(new CustomerAppointmentList(
-            [.. p.Items.Select(a => new CustomerAppointmentRow(
-                a.AppointmentId, a.BranchId, a.StartUtc, a.Status, a.DisplayStatus, a.ServiceNames, a.StaffNames,
-                new Money(a.TotalAmountMinor, Enum.TryParse<Currency>(a.CurrencyCode, out var c) ? c : PlatformDefaults.DefaultCurrency)))],
-            p.NextCursor)));
+        return page.ToHttp(p => TypedResults.Ok(new CustomerAppointmentList([.. p.Items.Select(ToRow)], p.NextCursor)));
     }
 
-    internal static async Task<IReadOnlyList<CustomerSummaryResponse>> WithNextAppointmentAsync(
-        Guid brandId, IReadOnlyList<CustomerSummaryResponse> items, IAppointmentQueries appointments, IClock clock, CancellationToken ct)
+    private static CustomerAppointmentRow ToRow(CustomerAppointmentInfo a)
     {
-        var next = await appointments.GetNextAppointmentsAsync(brandId, [.. items.Select(i => i.Id)], clock.GetCurrentInstant(), ct);
-        return [.. items.Select(i => next.TryGetValue(i.Id, out var at) ? i with { NextAppointmentUtc = at } : i)];
+        var currency = Enum.TryParse<Currency>(a.CurrencyCode, out var c) ? c : PlatformDefaults.DefaultCurrency;
+        return new CustomerAppointmentRow(
+            a.AppointmentId,
+            a.BranchId,
+            a.StartUtc,
+            a.Status,
+            a.DisplayStatus,
+            a.ServiceNames,
+            a.StaffNames,
+            new Money(a.TotalAmountMinor, currency),
+            [.. a.Items.Select(i => new CustomerAppointmentRowItem(i.ServiceName, i.FromPackage))],
+            new Money(a.PayableAmountMinor, currency));
     }
 }

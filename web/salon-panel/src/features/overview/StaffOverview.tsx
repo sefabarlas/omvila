@@ -2,10 +2,14 @@ import { formatDate } from '@omvila/ui-web/format';
 import { Banner, Bento, BentoBlock, EmptyState } from '@omvila/ui-web/panel';
 import { branchToday } from '@omvila/ui-web/time';
 import { CalendarCheck, Check, Lock } from 'lucide-react';
+import { useState } from 'react';
 import { useSelectedBranch } from '@/app/branch';
 import { useClock } from '@/app/clock';
 import { defaultTimeZone } from '@/app/config';
 import { useSession } from '@/app/session';
+import { blocksNewWork } from '@/app/SubscriptionBanner';
+import { NewAppointmentButton } from '@/features/appointments/NewAppointmentButton';
+import { NewAppointmentModal } from '@/features/appointments/NewAppointmentModal';
 import { Page } from '@/shared/Page';
 import { firstName } from './greeting';
 import styles from './Overview.module.css';
@@ -26,12 +30,14 @@ function joinTurkish(words: readonly string[]): string {
 
 /**
  * Personel görünümü (salon-paneli/PersonelRolu, kabul kriteri 10): "Merhaba Zeynep", kendi günü ve rolün kapsamı.
- * Randevu ve prim verisi Dilim 2 ve 6'da; bloklar bugün gerçekten 0/— (sahte sayı yok). "Randevu ekle" D2'de.
+ * Randevu ve prim verisi Dilim 2 ve 6'da; bloklar bugün gerçekten 0/— (sahte sayı yok). Üst barda "Randevu ekle"
+ * (appointment.create; personel kendine ekler, roller-yetkiler.md): pencere personeli oturumdaki staffId ile açar.
  */
 export function StaffOverview() {
   const clock = useClock();
   const { session, can } = useSession();
   const { branchId } = useSelectedBranch();
+  const [creating, setCreating] = useState(false);
   const branchName =
     session.branches.find((b) => b.id === branchId)?.name ?? session.branches[0]?.name ?? '';
   const today = branchToday(clock, defaultTimeZone);
@@ -47,6 +53,18 @@ export function StaffOverview() {
     <Page
       title={name ? `Merhaba ${name}` : 'Merhaba'}
       context={`${formatDate(today, 'panel')} · ${branchName} · personel görünümü`}
+      {...(can('appointment.create')
+        ? {
+            action: (
+              <NewAppointmentButton
+                readOnly={blocksNewWork(session.subscription.status)}
+                onClick={() => {
+                  setCreating(true);
+                }}
+              />
+            ),
+          }
+        : {})}
     >
       <Bento label="Özet">
         <BentoBlock tone="marka" label="Bugün" value="0" sub="randevu" />
@@ -93,6 +111,14 @@ export function StaffOverview() {
           )}
         </div>
       </div>
+      {creating ? (
+        <NewAppointmentModal
+          branchId={branchId ?? session.branches[0]?.id ?? ''}
+          onClose={() => {
+            setCreating(false);
+          }}
+        />
+      ) : null}
     </Page>
   );
 }

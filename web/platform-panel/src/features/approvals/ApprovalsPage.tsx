@@ -92,7 +92,7 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
   ];
 
   return (
-    <>
+    <div className={styles.queue}>
       <Tabs
         label="Onay kuyrukları"
         idPrefix="onay"
@@ -129,7 +129,7 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
         Eşleşen havale aboneliği ya da kontörü hemen açar ve markaya bildirim gider. Müşteri
         kaporaları buraya düşmez; onları salon kendisi işaretler.
       </p>
-    </>
+    </div>
   );
 }
 
@@ -217,7 +217,7 @@ function NoticeItem({ item, notice }: { item: ApprovalItem; notice: QueueNotice 
       </div>
       {codeMatches ? (
         <div className={styles.badgeRow}>
-          <Badge tone="basari">Bankada eşleşen hareket var</Badge>
+          <Badge tone="marka">Bankada eşleşen hareket var</Badge>
         </div>
       ) : candidate ? (
         <Banner tone="uyari" title="Kontrol edin:">
@@ -270,6 +270,7 @@ function SenderItem({ item, sender }: { item: ApprovalItem; sender: QueueSender 
         <div className={styles.actions}>
           <Button
             size="sm"
+            variant="danger"
             onClick={() => {
               setRejecting(true);
             }}

@@ -34,6 +34,16 @@ public interface IAppointmentQueries
     Task<IReadOnlyDictionary<Guid, Instant>> GetNextAppointmentsAsync(
         Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, Instant fromUtc, CancellationToken ct);
 
+    /// <summary>
+    /// Son sonuçlanan randevusu (Completed veya NoShow; başlangıca göre en yenisi) gelmedi olan kartlar ve o randevunun başlangıcı
+    /// (sözleşme CustomerSummary.lastVisitNoShowOn, "Bugün (gelmedi)"). Tek sorgu; diğer kartlar sonuçta yer almaz.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="brandCustomerIds">Kartlar.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, Instant>> GetLastNoShowsAsync(
+        Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, CancellationToken ct);
+
     /// <summary>Randevuların başlangıcı (paket seans kullanımlarının görünümü); markada olmayanlar yer almaz.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="appointmentIds">Randevular.</param>

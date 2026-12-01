@@ -99,3 +99,33 @@
   min-height: calc(var(--takvim-saat) * 5);
   justify-content: center;
 }
+
+/* Kapalı gün şeridi (TakvimKapali): Banner ölçüleri, nötr ton. */
+.closedBanner {
+  display: flex;
+  gap: var(--bosluk-3);
+  align-items: flex-start;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+  color: var(--metin);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
+
+.closedBannerIcon {
+  display: flex;
+  flex: none;
+  margin-top: calc(var(--bosluk-0-5) / 2);
+}
+
+.closedBannerText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+}
+
+.closedBannerTitle {
+  font-weight: 600;
+}

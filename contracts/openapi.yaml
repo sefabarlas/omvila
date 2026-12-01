@@ -8039,14 +8039,25 @@ components:
         birthYear: { type: [integer, 'null'] }
         visitCount: { type: integer, example: 12 }
         noShowCount: { type: integer, example: 0 }
-        lastVisitOn: { type: [string, 'null'], format: date }
+        lastVisitOn: { type: [string, 'null'], format: date, description: Son tamamlanan ziyaretin günü }
+        lastVisitNoShowOn:
+          type: [string, 'null']
+          format: date
+          example: null
+          description: |
+            Son sonuçlanan randevu (Tamamlandı veya Gelmedi, başlangıca göre en yenisi) gelmedi ise o randevunun günü (markanın
+            saat diliminde); değilse null. Doluysa listede son ziyaret bu günle ve "(gelmedi)" ekiyle gösterilir ("Bugün (gelmedi)").
         nextAppointmentUtc: { type: [string, 'null'], format: date-time }
         totalSpent: { $ref: '#/components/schemas/Money' }
         isNew: { type: boolean }
         isNoShowRisk: { type: boolean }
         tags:
           type: array
-          items: { type: string, example: Düzenli }
+          description: |
+            Hesaplanan sistem etiketleri (saklanmaz; alan-modeli.md § Tag): "Düzenli", "Yeni", "Paketli" (Active ve kalan seansı
+            olan en az bir paket), "N kez gelmedi" (gelmeme riski).
+          items: { type: string }
+          example: [Düzenli, Paketli]
         notes: { type: [string, 'null'] }
     CustomerAppointmentRow:
       type: object
@@ -8062,11 +8073,27 @@ components:
           type: array
           items: { type: string }
           example: [Boya, Fön]
+        items:
+          type: array
+          description: Kalemler serviceNames ile aynı sırada; paketten düşülen kalem "Fön (paket)" gösterilir
+          items: { $ref: '#/components/schemas/CustomerAppointmentRowItem' }
+          example:
+            - { serviceName: Boya, fromPackage: false }
+            - { serviceName: Fön, fromPackage: true }
         staffNames:
           type: array
           items: { type: string }
           example: [Defne Kaya]
         total: { $ref: '#/components/schemas/Money' }
+        payable:
+          $ref: '#/components/schemas/Money'
+          description: Tutar sütunu; total'dan paketten düşülen (iptal edilmemiş) kalemler çıkarılmış hâli ("Fön (paket) · 0 ₺")
+    CustomerAppointmentRowItem:
+      type: object
+      required: [serviceName, fromPackage]
+      properties:
+        serviceName: { type: string, example: Fön }
+        fromPackage: { type: boolean, description: Kalem müşterinin paketinden düşüldü }
     CustomerCreate:
       type: object
       required: [fullName, phone]

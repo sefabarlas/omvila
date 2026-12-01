@@ -5,7 +5,7 @@ namespace Omvila.Modules.Customers.Tests;
 
 // Kural: sozluk.md § Müşteri listesi filtreleri (Düzenli, Yeni, Gelmeme riski, 60+ gündür gelmeyen), alan-modeli.md
 // § BrandCustomer ("Riskli müşteri" = NoShowCount ≥ RiskyCustomerNoShowThreshold) ve § Tag (sistem etiketleri hesaplanır),
-// Musteriler ekranı etiketleri ("Düzenli", "Yeni", "2 kez gelmedi").
+// Musteriler ekranı etiketleri ("Düzenli", "Yeni", "Paketli", "2 kez gelmedi"; T-137).
 public sealed class CustomerSegmentsTests
 {
     private static readonly LocalDate Today = new(2026, 11, 25);
@@ -65,4 +65,21 @@ public sealed class CustomerSegmentsTests
     [Fact]
     public void NeverVisited_IsNotLapsed() =>
         CustomerSegments.IsLapsed(new CustomerActivity(0, 0, null, null), Today).ShouldBeFalse();
+
+    [Fact]
+    public void ActivePackage_IsTaggedPaketli_BeforeNoShowTag()
+    {
+        var a = new CustomerActivity(VisitCount: 12, NoShowCount: 2, FirstVisitOn: Today.PlusDays(-500), LastVisitOn: Today);
+
+        CustomerSegments.Tags(a, Today, Threshold, hasActivePackage: true).ShouldBe(["Düzenli", "Paketli", "2 kez gelmedi"]);
+        CustomerSegments.Tags(a, Today, Threshold).ShouldBe(["Düzenli", "2 kez gelmedi"]);
+    }
+
+    [Fact]
+    public void WithPackageTag_InsertsOnce_InSameOrderAsTags()
+    {
+        CustomerSegments.WithPackageTag(["Düzenli", "2 kez gelmedi"]).ShouldBe(["Düzenli", "Paketli", "2 kez gelmedi"]);
+        CustomerSegments.WithPackageTag(["Yeni"]).ShouldBe(["Yeni", "Paketli"]);
+        CustomerSegments.WithPackageTag(["Paketli"]).ShouldBe(["Paketli"]);
+    }
 }

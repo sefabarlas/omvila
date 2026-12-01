@@ -59,6 +59,9 @@ describe('müşteri kartı sekmeleri', () => {
     expect(await screen.findByText('3/5')).toBeTruthy();
     expect(screen.getByText('seans kaldı · 31 Ara')).toBeTruthy();
     expect(screen.getByText('Kesim paketi')).toBeTruthy();
+    // Etkin paketi olan müşteride "Paketli" sistem etiketi (MusteriKarti, karar 1 Ara 2026).
+    const card = screen.getByRole('region', { name: 'Müşteri' });
+    expect(within(card).getByText('Paketli')).toBeTruthy();
     const tabs = screen.getByRole('tablist', { name: 'Müşteri kartı' });
     expect(
       within(tabs)
@@ -79,17 +82,19 @@ describe('müşteri kartı sekmeleri', () => {
   });
 
   it('paketi olmayan müşteride paket kartı yok, sekmede boş hâl', async () => {
-    open(selinCard);
+    // Derya: etkin paketi yok, sunucu etiketlerinde de "Paketli" yok (Selin'de sunucu etiketi var, T-137).
+    open(`/musteriler/${customerIds.derya}`);
     await userEvent.click(await screen.findByRole('tab', { name: 'Paketler' }));
     expect(await screen.findByRole('heading', { name: 'Paketi yok' })).toBeTruthy();
     expect(screen.queryByText(/seans kaldı/)).toBeNull();
+    expect(screen.queryByText('Paketli')).toBeNull();
   });
 
   it('Ödemeler: kalem metni, yöntem, iade işareti', async () => {
     open(selinCard);
     await userEvent.click(await screen.findByRole('tab', { name: 'Ödemeler' }));
     const table = await screen.findByRole('table', { name: 'Ödemeler' });
-    expect(within(table).getByText('Boya, Fön · kalan')).toBeTruthy();
+    expect(within(table).getByText('Boya ve Fön · kalan')).toBeTruthy();
     expect(within(table).getByText('Kapora · 10:30 randevusu')).toBeTruthy();
     expect(within(table).getByText('Fön paketi · 5 seans')).toBeTruthy();
     expect(within(table).getByText('Kart')).toBeTruthy();

@@ -4837,13 +4837,31 @@ export interface components {
             visitCount: number;
             /** @example 0 */
             noShowCount: number;
-            /** Format: date */
+            /**
+             * Format: date
+             * @description Son tamamlanan ziyaretin günü
+             */
             lastVisitOn?: string | null;
+            /**
+             * Format: date
+             * @description Son sonuçlanan randevu (Tamamlandı veya Gelmedi, başlangıca göre en yenisi) gelmedi ise o randevunun günü (markanın
+             *     saat diliminde); değilse null. Doluysa listede son ziyaret bu günle ve "(gelmedi)" ekiyle gösterilir ("Bugün (gelmedi)").
+             * @example null
+             */
+            lastVisitNoShowOn?: string | null;
             /** Format: date-time */
             nextAppointmentUtc?: string | null;
             totalSpent?: components["schemas"]["Money"];
             isNew?: boolean;
             isNoShowRisk?: boolean;
+            /**
+             * @description Hesaplanan sistem etiketleri (saklanmaz; alan-modeli.md § Tag): "Düzenli", "Yeni", "Paketli" (Active ve kalan seansı
+             *     olan en az bir paket), "N kez gelmedi" (gelmeme riski).
+             * @example [
+             *       "Düzenli",
+             *       "Paketli"
+             *     ]
+             */
             tags: string[];
             notes?: string | null;
         };
@@ -4865,12 +4883,34 @@ export interface components {
              */
             serviceNames: string[];
             /**
+             * @description Kalemler serviceNames ile aynı sırada; paketten düşülen kalem "Fön (paket)" gösterilir
+             * @example [
+             *       {
+             *         "serviceName": "Boya",
+             *         "fromPackage": false
+             *       },
+             *       {
+             *         "serviceName": "Fön",
+             *         "fromPackage": true
+             *       }
+             *     ]
+             */
+            items?: components["schemas"]["CustomerAppointmentRowItem"][];
+            /**
              * @example [
              *       "Defne Kaya"
              *     ]
              */
             staffNames: string[];
             total: components["schemas"]["Money"];
+            /** @description Tutar sütunu; total'dan paketten düşülen (iptal edilmemiş) kalemler çıkarılmış hâli ("Fön (paket) · 0 ₺") */
+            payable?: components["schemas"]["Money"];
+        };
+        CustomerAppointmentRowItem: {
+            /** @example Fön */
+            serviceName: string;
+            /** @description Kalem müşterinin paketinden düşüldü */
+            fromPackage: boolean;
         };
         CustomerCreate: {
             fullName: string;
