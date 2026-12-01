@@ -17,7 +17,7 @@ const corsJson = (body: unknown, status = 200) => ({
 
 export const kadikoy = '0193a8f0-0000-7000-8000-0000000000b1';
 /** Prism'in personel ayrıntısı örneğinin kimliği: oturumdaki kullanıcının kendi personel kaydı. */
-const ownStaffId = '497f6eca-6276-4993-bfeb-53cbbbba6f08';
+export const ownStaffId = '497f6eca-6276-4993-bfeb-53cbbbba6f08';
 
 export const demoUsers = [
   ['0193a8f0-0000-7000-8000-000000000001', 'Defne Kaya', 'Owner', 'Active', ownStaffId],
@@ -111,13 +111,16 @@ async function fulfill(page: Page, pattern: RegExp, body: () => unknown) {
   );
 }
 
-/** Sahip oturumu: settings.roles ile; şube Kadıköy, kendi personel kaydı Prism örneğindeki kişi. */
+/** Tam yetkili sahip oturumunun özeti: settings.roles ile; şube Kadıköy, kendi personel kaydı Prism örneğindeki kişi. */
+export const ownerSessionPatch = {
+  permissions: [...ownerPermissions, 'settings.roles'],
+  membership: { role: 'Owner', branchIds: [], staffId: ownStaffId },
+  branches: [{ id: kadikoy, name: 'Kadıköy' }],
+};
+
+/** Sahip oturumu (ownerSessionPatch). */
 export async function ownerSession(page: Page) {
-  await sessionAs(page, {
-    permissions: [...ownerPermissions, 'settings.roles'],
-    membership: { role: 'Owner', branchIds: [], staffId: ownStaffId },
-    branches: [{ id: kadikoy, name: 'Kadıköy' }],
-  });
+  await sessionAs(page, ownerSessionPatch);
 }
 
 /** AyarlarRoller: dört kullanıcı ve yedi satırlık matris. */

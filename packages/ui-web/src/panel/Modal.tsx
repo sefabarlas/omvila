@@ -21,7 +21,15 @@ export interface DialogProps {
 }
 
 export interface ModalProps extends DialogProps {
-  size?: 'md' | 'lg';
+  size?: 'md' | 'lg' | 'xl';
+}
+
+export interface DrawerProps extends DialogProps {
+  /**
+   * `context`: başlık küçük bağlam satırıdır ("Randevu · #A-20481"); asıl başlık gövdededir
+   * (salon-paneli/RandevuPanel, RandevuOnayli). Varsayılan bölüm başlığı.
+   */
+  titleStyle?: 'section' | 'context';
 }
 
 function DialogFrame({
@@ -34,7 +42,12 @@ function DialogFrame({
   footer,
   closeLabel = 'Kapat',
   className,
-}: DialogProps & { kind: 'modal' | 'drawer'; className?: string | false | undefined }) {
+  titleStyle = 'section',
+}: DialogProps & {
+  kind: 'modal' | 'drawer';
+  className?: string | false | undefined;
+  titleStyle?: DrawerProps['titleStyle'];
+}) {
   const ref = useDialog(open, onClose);
   const titleId = useId();
   const descriptionId = useId();
@@ -55,7 +68,10 @@ function DialogFrame({
       >
         <div className={styles.head}>
           <div>
-            <h2 id={titleId} className={styles.title}>
+            <h2
+              id={titleId}
+              className={titleStyle === 'context' ? styles.contextTitle : styles.title}
+            >
               {title}
             </h2>
             {description ? (
@@ -76,10 +92,12 @@ function DialogFrame({
 
 /** Odaklı kısa görev. Uzun formlar modal değil sayfa veya yan panel olur. */
 export function Modal({ size = 'md', ...props }: ModalProps) {
-  return <DialogFrame kind="modal" className={size === 'lg' && styles.lg} {...props} />;
+  return (
+    <DialogFrame kind="modal" className={size === 'md' ? undefined : styles[size]} {...props} />
+  );
 }
 
 /** Yan panel: uzun formlar ve ayrıntılar (personel saatleri, hizmet tanımı) sağdan açılır. */
-export function Drawer(props: DialogProps) {
+export function Drawer(props: DrawerProps) {
   return <DialogFrame kind="drawer" {...props} />;
 }
