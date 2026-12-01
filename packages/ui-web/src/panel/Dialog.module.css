@@ -41,6 +41,11 @@
   max-width: 640px;
 }
 
+/* Geniş form penceresi (salon-paneli/YeniRandevu: 720 px). */
+.xl {
+  max-width: 720px;
+}
+
 .drawer {
   max-width: 560px;
   height: 100%;
@@ -67,6 +72,14 @@
   line-height: var(--yazi-bolum-basligi-satir);
   font-weight: 800;
   letter-spacing: var(--yazi-bolum-basligi-harf);
+}
+
+/* Yan panelde bağlam satırı başlığı (salon-paneli/RandevuPanel): küçük, yarı kalın; kapat butonuyla ortalı. */
+.contextTitle {
+  margin: 0;
+  font-size: var(--yazi-govde-guclu-boyut);
+  line-height: var(--kontrol-sm);
+  font-weight: var(--yazi-govde-guclu-agirlik);
 }
 
 .description {

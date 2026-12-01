@@ -110,6 +110,7 @@ export function BrandsPage({ filter, q }: { filter: BrandFilter; q: string }) {
               {
                 key: 'open',
                 label: 'Aç',
+                hideLabel: true,
                 align: 'right',
                 render: () => <ChevronRight size={16} aria-hidden="true" />,
               },
