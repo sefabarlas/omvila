@@ -24,6 +24,7 @@ Bir iş ancak aşağıdaki maddelerin **hepsi** sağlandığında bitmiştir. Aj
 - [ ] Yeni ayar veya süre `sureler-ve-ayarlar.md`'de.
 
 ## Web/mobil ekranı
+- [ ] Görünüm değiştiyse tasarım önce güncellendi: tuval + `design/ekranlar/` görüntüleri, koddan önce gelen ayrı commit ([tasarim-akisi.md](tasarim-akisi.md)). Gerekmediyse nedeni yazıldı.
 - [ ] Tasarım ekranıyla yan yana karşılaştırıldı (`design/ekranlar/<yüzey>/<Ekran>.png` ve `…Koyu.png`). Ekran görüntüleri PR'da.
 - [ ] Açık ve koyu tema.
 - [ ] Durumlar: yükleniyor (150 ms kuralı), boş (tasarımdaki boş hâl), hata (ilgili durum deseni), dolu. Boş durumda sahte sayı yok.

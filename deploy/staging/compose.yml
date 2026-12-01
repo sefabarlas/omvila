@@ -2,7 +2,7 @@
 #   cp deploy/staging/env.example deploy/staging/.env   # değerleri doldurun (depoya girmez)
 #   docker compose -f deploy/staging/compose.yml --env-file deploy/staging/.env up -d            # GHCR imajları
 #   docker compose -f deploy/staging/compose.yml --env-file deploy/staging/.env up -d --build    # yerelde derle
-# Yalnız Caddy dışarı açılır (80/443); postgres, api, mailpit vb. yalnız iç ağda.
+# Yalnız Caddy dışarı açılır (80/443); postgres, api vb. yalnız iç ağda.
 name: omvila-staging
 
 x-api-image: &api-image
@@ -47,8 +47,16 @@ x-api-env: &api-env
   # İstemci IP'si ve şeması Caddy'nin X-Forwarded-For/-Proto başlıklarından (OTP IP sınırı, T-07). Yalnız iç ağdan
   # gelen başlığa güvenilir; ağ aşağıda sabit alt ağla tanımlıdır (T-76).
   ForwardedHeaders__KnownNetworks__0: ${STAGING_SUBNET:-172.30.0.0/24}
-  # Dekontlar (T-118): imajda kök olmayan kullanıcıya açık klasör; api birimle kalıcı tutar. E-posta Mailpit'e (appsettings.Staging).
+  # Dekontlar (T-118): imajda kök olmayan kullanıcıya açık klasör; api birimle kalıcı tutar.
   FileStorage__RootPath: /data/files
+  # E-posta (T-05): test sunucusu Zoho'dan gerçekten gönderir (587 + STARTTLS); kimlik yalnız staging.env'de. Gönderen,
+  # Zoho'da oturum açan posta kutusu veya takma adı olmalı. Mailpit yalnız yerelde (kök docker-compose.yml, compose.local.yml).
+  Email__FromAddress: ${EMAIL_FROM_ADDRESS:-bildirim@omvila.com.tr}
+  Email__Smtp__Host: ${EMAIL_SMTP_HOST:?EMAIL_SMTP_HOST}
+  Email__Smtp__Port: ${EMAIL_SMTP_PORT:-587}
+  Email__Smtp__EnableSsl: ${EMAIL_SMTP_SSL:-true}
+  Email__Smtp__UserName: ${EMAIL_SMTP_USER:-}
+  Email__Smtp__Password: ${EMAIL_SMTP_PASSWORD:-}
 
 services:
   postgres:
@@ -161,11 +169,6 @@ services:
         NEXT_PUBLIC_NOINDEX: ${SITE_NOINDEX:-true}
     restart: unless-stopped
 
-  mailpit:
-    image: axllent/mailpit:v1.27.4
-    restart: unless-stopped
-    # SMTP 1025 yalnız iç ağda (e-posta adaptörü gelince API buraya gönderir); arayüz 8025 Caddy arkasında.
-
   caddy:
     image: caddy:2
     restart: unless-stopped
@@ -181,7 +184,6 @@ services:
       API_HOST: ${API_HOST:-api.test.omvila.com.tr}
       RANDEVU_HOST: ${RANDEVU_HOST:-randevu.test.omvila.com.tr}
       SMS_HOST: ${SMS_HOST:-sms.test.omvila.com.tr}
-      POSTA_HOST: ${POSTA_HOST:-posta.test.omvila.com.tr}
       WWW_HOST: ${WWW_HOST:-www.test.omvila.com.tr}
       SMS_LOG_PATH: ${SMS_LOG_PATH:-/dev/sms}
       BASIC_AUTH_USER: ${BASIC_AUTH_USER:?BASIC_AUTH_USER}
@@ -201,7 +203,6 @@ services:
       - platform-panel
       - rezervasyon
       - tanitim
-      - mailpit
 
 # Sabit alt ağ: API yalnız bu ağdan gelen yönlendirme başlıklarına güvenir. Sunucuda çakışırsa STAGING_SUBNET değişir.
 networks:
