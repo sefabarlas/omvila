@@ -213,7 +213,12 @@ class _Kahraman extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  OmvilaLogo(renk: r.metinMarka),
+                  OmvilaLogo(
+                    // Giris.png: açık temada koyu petrol, koyu temada açık.
+                    renk: Theme.of(context).brightness == Brightness.dark
+                        ? r.metin
+                        : r.blokMarka,
+                  ),
                   const SizedBox(height: 140),
                   Semantics(
                     header: true,

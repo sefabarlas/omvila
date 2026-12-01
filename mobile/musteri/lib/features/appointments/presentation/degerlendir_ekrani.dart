@@ -12,6 +12,7 @@ import 'package:omvila_musteri/features/appointments/presentation/home_provider.
 import 'package:omvila_musteri/features/appointments/presentation/randevu_detay_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/baglanti_gecersiz_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
+import 'package:omvila_musteri/shared/widgets/kapat_dugmesi.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Değerlendirme hedefi: (randevu kimliği, bağlantı kodu).
@@ -116,11 +117,8 @@ class _DegerlendirEkraniState extends ConsumerState<DegerlendirEkrani> {
         backgroundColor: r.zemin,
         surfaceTintColor: r.zemin,
         automaticallyImplyLeading: false,
-        leading: IconButton(
-          tooltip: 'Kapat',
-          icon: const Icon(LucideIcons.x),
-          onPressed: _close,
-        ),
+        leadingWidth: KapatDugmesi.genislik,
+        leading: KapatDugmesi(onPressed: _close),
       ),
       body: switch (target) {
         AsyncData(:final value) => _body(context, value),
