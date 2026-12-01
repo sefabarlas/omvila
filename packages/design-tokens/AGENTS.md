@@ -17,7 +17,7 @@ fonts/                  # Plus Jakarta Sans (Latin + Latin Ext; ikisi birlikte y
 - `dist/fonts.css`: `@font-face` tanımları (yollar `../fonts/`).
 - `dist/tokens.ts`: ölçek başına tip güvenli token adları (`panelTokens.renk`… ve `PanelColorToken` tipi).
 - `../omvila_ui/lib/theme/omvila_theme.dart` (`scripts/generate-dart.ts`, kaynak `tokens.mobil.json`): `OmvilaRenkler` (yalnız semantik renkler, açık/koyu `ThemeExtension`), `OmvilaGolgeler`, `OmvilaBosluk`, `OmvilaKose`, `OmvilaBoyut`, `OmvilaHareket` (süre ve eğri), `OmvilaYazi`, `OmvilaTema` (ThemeData) ve `context.omvilaRenkler`. Sınıf ve alan adları referans dosyayla aynı; referanstaki `OmvilaRampa` (ham palet) üretilmez, snackbar ve switch semantik tokenlarla boyanır (T-87). Hex yalnız bu dosyada geçer.
-- `../../api/src/Omvila.Infrastructure/Email/EmailColors.g.cs` (`scripts/generate-csharp.ts`, kaynak `tokens.mobil.json`): e-posta HTML'inde satır içi kullanılan semantik renkler (yalnız açık tema, saydam değerler hariç). E-posta istemcileri CSS değişkeni okumadığından renk buradan gelir; C# tarafında hex yalnız bu dosyada geçer (T-141).
+- `../../api/src/Omvila.Infrastructure/Email/EmailColors.g.cs` (`scripts/generate-csharp.ts`, kaynak `tokens.mobil.json`): e-posta HTML'inde satır içi kullanılan semantik renkler (yalnız açık tema, saydam değerler hariç). E-posta istemcileri CSS değişkeni okumadığından renk buradan gelir; C# tarafında hex yalnız bu dosyada geçer (T-142).
 - Hareket tokenları (`sure-*`, `egri-*`) yalnız mobil ölçekte; `mobil.css`'e değişken olarak da yazılır. `prefers-reduced-motion` kuralı üretilmez (T-34).
 
 ## Kurallar

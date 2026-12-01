@@ -79,7 +79,7 @@ Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (i�
 | `staff.daily_summary` | Tercihe göre (kapalı varsayılan) | `Gün sonu özeti` | `{n} randevu tamamlandı, {tutar} tahsilat.` | Bugün |
 
 ## E-posta (işletmeye, gönderen OMVILA)
-Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-posta satırları; brif `docs/eposta-tasarim-brifi.md`), kodda `EmailBuilder` (Infrastructure/Email; renkler tasarım tokenlarından üretilen `EmailColors`, T-141). İşletme e-postaları kapatılamaz: altbilgi `OMVILA · İşletme hesabınızla ilgili bilgilendirme.`, tercih cümlesi yazılmaz. OMVILA ekibine e-posta gönderilmez (T-116; günlük onay kuyruğu özeti eklenmedi, ürün sahibi kararı 2026-12-01).
+Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-posta satırları; brif `docs/eposta-tasarim-brifi.md`), kodda `EmailBuilder` (Infrastructure/Email; renkler tasarım tokenlarından üretilen `EmailColors`, T-142). İşletme e-postaları kapatılamaz: altbilgi `OMVILA · İşletme hesabınızla ilgili bilgilendirme.`, tercih cümlesi yazılmaz. OMVILA ekibine e-posta gönderilmez (T-116; günlük onay kuyruğu özeti eklenmedi, ürün sahibi kararı 2026-12-01).
 
 | EventCode | Ne zaman |
 |---|---|

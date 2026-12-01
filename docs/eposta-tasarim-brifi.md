@@ -2,7 +2,7 @@
 
 Bu belge, OMVILA e-postalarının tasarımını Claude'a hazırlatmak için yazıldı. Önce "Ortak tasarım dili" bölümünü, ardından istediğiniz e-postanın kartını verin. Örnek tasarım olarak `design/ekranlar/bildirim-dagitim/` klasöründeki dört dosyayı ekleyin: `EpostaOnay.png`, `EpostaDeneme.png`, `EpostaKontor.png`, `EpostaOdemeHata.png`.
 
-Durum: tasarımlar yapıldı (tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları", E-posta satırları; 2026-12-01). Ürün sahibi kararları: "1 iş günü" eşleştirme sözü kalır (`PaymentNoticeMatchBusinessDays`, `docs/alan/sureler-ve-ayarlar.md`); OMVILA ekibine günlük kuyruk özeti e-postası eklenmez. Uygulama sırası: (1) ortak görünüm, A grubu ve mevcut üç e-posta (T-141); (2) C grubu; (3) D grubu ve B1. C6 (fatura) fiyat ve OMVILA banka hesabı kararını (S-14) bekler.
+Durum: tasarımlar yapıldı (tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları", E-posta satırları; 2026-12-01). Ürün sahibi kararları: "1 iş günü" eşleştirme sözü kalır (`PaymentNoticeMatchBusinessDays`, `docs/alan/sureler-ve-ayarlar.md`); OMVILA ekibine günlük kuyruk özeti e-postası eklenmez. Uygulama sırası: (1) ortak görünüm, A grubu ve mevcut üç e-posta (T-142); (2) C grubu; (3) D grubu ve B1. C6 (fatura) fiyat ve OMVILA banka hesabı kararını (S-14) bekler.
 
 ## Gruplar
 

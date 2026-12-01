@@ -23,6 +23,8 @@ abstract class _$CustomerAppointmentRowCWProxy {
 
   CustomerAppointmentRow staffNames(List<String> staffNames);
 
+  CustomerAppointmentRow staffIds(List<String>? staffIds);
+
   CustomerAppointmentRow total(Money total);
 
   CustomerAppointmentRow payable(Money? payable);
@@ -42,6 +44,7 @@ abstract class _$CustomerAppointmentRowCWProxy {
     List<String> serviceNames,
     List<CustomerAppointmentRowItem>? items,
     List<String> staffNames,
+    List<String>? staffIds,
     Money total,
     Money? payable,
   });
@@ -86,6 +89,10 @@ class _$CustomerAppointmentRowCWProxyImpl
       this(staffNames: staffNames);
 
   @override
+  CustomerAppointmentRow staffIds(List<String>? staffIds) =>
+      this(staffIds: staffIds);
+
+  @override
   CustomerAppointmentRow total(Money total) => this(total: total);
 
   @override
@@ -107,6 +114,7 @@ class _$CustomerAppointmentRowCWProxyImpl
     Object? serviceNames = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
     Object? staffNames = const $CopyWithPlaceholder(),
+    Object? staffIds = const $CopyWithPlaceholder(),
     Object? total = const $CopyWithPlaceholder(),
     Object? payable = const $CopyWithPlaceholder(),
   }) {
@@ -143,6 +151,10 @@ class _$CustomerAppointmentRowCWProxyImpl
           ? _value.staffNames
           // ignore: cast_nullable_to_non_nullable
           : staffNames as List<String>,
+      staffIds: staffIds == const $CopyWithPlaceholder()
+          ? _value.staffIds
+          // ignore: cast_nullable_to_non_nullable
+          : staffIds as List<String>?,
       total: total == const $CopyWithPlaceholder()
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
@@ -219,6 +231,10 @@ CustomerAppointmentRow _$CustomerAppointmentRowFromJson(
       'staffNames',
       (v) => (v as List<dynamic>).map((e) => e as String).toList(),
     ),
+    staffIds: $checkedConvert(
+      'staffIds',
+      (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
+    ),
     total: $checkedConvert(
       'total',
       (v) => Money.fromJson(v as Map<String, dynamic>),
@@ -242,6 +258,7 @@ Map<String, dynamic> _$CustomerAppointmentRowToJson(
   'serviceNames': instance.serviceNames,
   'items': ?instance.items?.map((e) => e.toJson()).toList(),
   'staffNames': instance.staffNames,
+  'staffIds': ?instance.staffIds,
   'total': instance.total.toJson(),
   'payable': ?instance.payable?.toJson(),
 };

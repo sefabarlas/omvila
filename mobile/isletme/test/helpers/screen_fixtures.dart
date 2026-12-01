@@ -207,6 +207,7 @@ Map<String, Object?> customerAppointmentsJson() => {
       'displayStatus': 'CheckedIn',
       'serviceNames': ['Boya', 'Fön'],
       'staffNames': ['Defne Kaya'],
+      'staffIds': [defneId],
       'total': _money(144000),
     },
     {
@@ -217,6 +218,7 @@ Map<String, Object?> customerAppointmentsJson() => {
       'displayStatus': 'Completed',
       'serviceNames': ['Fön'],
       'staffNames': ['Defne Kaya'],
+      'staffIds': [defneId],
       'total': _money(19000),
     },
     {
@@ -227,6 +229,7 @@ Map<String, Object?> customerAppointmentsJson() => {
       'displayStatus': 'Completed',
       'serviceNames': ['Saç kesimi'],
       'staffNames': ['Defne Kaya'],
+      'staffIds': [defneId],
       'total': _money(45000),
     },
   ],
@@ -244,6 +247,7 @@ Map<String, Object?> denizAppointmentsJson() => {
       'displayStatus': 'PendingApproval',
       'serviceNames': ['Saç kesimi'],
       'staffNames': ['Can Yücel'],
+      'staffIds': [canId],
       'total': _money(45000),
     },
   ],

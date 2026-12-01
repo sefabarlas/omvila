@@ -149,6 +149,7 @@ internal static class CustomerEndpoints
             a.StaffNames,
             new Money(a.TotalAmountMinor, currency),
             [.. a.Items.Select(i => new CustomerAppointmentRowItem(i.ServiceName, i.FromPackage))],
-            new Money(a.PayableAmountMinor, currency));
+            new Money(a.PayableAmountMinor, currency),
+            a.StaffIds);
     }
 }
