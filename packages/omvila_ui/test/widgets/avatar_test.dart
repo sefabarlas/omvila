@@ -43,6 +43,29 @@ void main() {
     );
   });
 
+  testWidgets('baş harfler çapa göre küçük ve kalın (isletme Ortak 2)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      omvilaApp(
+        const Row(
+          children: [
+            OmvilaAvatar(ad: 'Defne Kaya', boyut: 32),
+            OmvilaAvatar(ad: 'Mert Demir'),
+            OmvilaAvatar(ad: 'Can Yıldız', boyut: 56),
+          ],
+        ),
+      ),
+    );
+    TextStyle? style(String s) => tester.widget<Text>(find.text(s)).style;
+    expect(style('DK')?.fontSize, OmvilaYazi.aciklama.fontSize);
+    expect(style('MD')?.fontSize, OmvilaYazi.etiketKucuk.fontSize);
+    expect(style('CY')?.fontSize, OmvilaYazi.baslik3.fontSize);
+    for (final s in ['DK', 'MD', 'CY']) {
+      expect(style(s)?.fontWeight, FontWeight.w700);
+    }
+  });
+
   omvilaGoldenTest(
     'OmvilaAvatar',
     fileName: 'avatar',
