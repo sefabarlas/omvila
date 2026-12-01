@@ -93,6 +93,7 @@ export function CancelAppointmentModal({
     <Modal
       open
       onClose={onClose}
+      size="ml"
       title={detail.isRecurring ? 'Tekrarlayan randevuyu iptal et' : 'Randevuyu iptal et'}
       description={summary}
       footer={

@@ -296,7 +296,7 @@ export function PackageFormModal({
             label="Satış primi"
             inputMode="decimal"
             placeholder="10"
-            suffix="%"
+            prefix="%"
             value={commission}
             error={errors.commission}
             hint="Boş bırakırsanız satan personelin oranı kullanılır."
