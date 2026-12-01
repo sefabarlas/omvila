@@ -126,6 +126,12 @@ public static class NotificationEvents
     /// <summary>Müşteri e-postası: "Randevunuz iptal edildi" (salon iptali, onaylanmayan veya süresi dolan talep; brif D3, T-149).</summary>
     public const string AppointmentCancelledEmail = "appointment.cancelled.email";
 
+    /// <summary>Müşteri e-postası: "Randevunuz yarın" (bir gün önceki hatırlatmayla aynı anda; bildirim kuyruğundan; brif D4, T-150).</summary>
+    public const string AppointmentReminderEmail = "appointment.reminder.email";
+
+    /// <summary>Müşteri e-postası (OMVILA): "OMVILA hesabınız silindi" (uygulamadan hesap silme özeti; brif D5, T-150).</summary>
+    public const string CustomerAccountDeletedEmail = "customer.account_deleted.email";
+
     /// <summary>İşletme e-postası (Owner): "{personel} için Google Takvim bağlantısı koptu" (brif C11, T-148).</summary>
     public const string OwnerCalendarDisconnected = "owner.calendar_disconnected";
 
