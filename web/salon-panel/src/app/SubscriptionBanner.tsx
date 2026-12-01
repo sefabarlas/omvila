@@ -115,7 +115,12 @@ export function SubscriptionBanner({
     case 'Cancelled': {
       const days = subscription.pastDueSince ? daysBetween(subscription.pastDueSince, today) : null;
       return (
-        <Banner tone="hata" title="Panel salt okunur" action={payAction('Ödemeyi tamamla')}>
+        <Banner
+          tone="hata"
+          icon="kilit"
+          title="Panel salt okunur"
+          action={payAction('Ödemeyi tamamla')}
+        >
           {days !== null && days > 0
             ? `Abonelik ödemesi ${String(days)} gündür alınamadı. `
             : 'Abonelik ödemesi alınamadı. '}

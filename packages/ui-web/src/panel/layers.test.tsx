@@ -111,6 +111,17 @@ function ToastHarness() {
   );
 }
 
+it('yan panel başlığı bağlam satırı olabilir (salon-paneli/RandevuPanel)', () => {
+  render(
+    <Drawer open onClose={() => undefined} title="Randevu · #A-20481" titleStyle="context">
+      <p>Ayrıntı</p>
+    </Drawer>,
+  );
+  const heading = screen.getByRole('heading', { level: 2, name: 'Randevu · #A-20481' });
+  expect(heading.className).toContain('contextTitle');
+  expect(screen.getByRole('dialog', { name: 'Randevu · #A-20481' })).toBeTruthy();
+});
+
 describe('Toast', () => {
   it('başarı kendiliğinden kapanır, hata kalır; en fazla üç', () => {
     vi.useFakeTimers();
