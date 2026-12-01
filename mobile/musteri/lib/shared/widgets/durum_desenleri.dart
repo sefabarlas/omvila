@@ -50,18 +50,36 @@ class HataDurumu extends StatelessWidget {
   }
 }
 
-/// "Bu bağlantı geçersiz" kartı (Durumlar.png § Bağlantı geçersiz): tanımsız
-/// adres ve bulunamayan salon bağlantısı.
+/// Geçersiz bağlantının türü (Durumlar.png § Bağlantı geçersiz).
+enum BaglantiTuru {
+  /// Salon bağlantısı (`/{brandSlug}`) veya tanımsız adres.
+  salon,
+
+  /// Kişiye özel randevu bağlantısı (`/r/{code}`).
+  randevu,
+}
+
+/// "Bu bağlantı geçersiz" / "Bu randevu bulunamadı" kartı (Durumlar.png
+/// § Bağlantı geçersiz): salon bağlantısı ve tanımsız adres için genel metin,
+/// randevu bağlantısı için randevuya özel metin.
 class BaglantiGecersizKarti extends StatelessWidget {
   /// Kart.
-  const BaglantiGecersizKarti({required this.onHome, super.key});
+  const BaglantiGecersizKarti({
+    required this.onHome,
+    this.tur = BaglantiTuru.salon,
+    super.key,
+  });
 
   /// "Randevularıma git".
   final VoidCallback onHome;
 
+  /// Bağlantının türü.
+  final BaglantiTuru tur;
+
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
+    final randevu = tur == BaglantiTuru.randevu;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: r.zeminYukseltilmis,
@@ -70,10 +88,11 @@ class BaglantiGecersizKarti extends StatelessWidget {
       ),
       child: OmvilaBosDurum(
         ikon: LucideIcons.link,
-        baslik: 'Bu bağlantı geçersiz',
-        aciklama:
-            'Bağlantı yanlış yazılmış ya da salon bağlantısını değiştirmiş '
-            'olabilir. Güncel bağlantıyı salondan isteyebilirsiniz.',
+        baslik: randevu ? 'Bu randevu bulunamadı' : 'Bu bağlantı geçersiz',
+        aciklama: randevu
+            ? 'Bağlantının süresi dolmuş ya da randevu iptal edilmiş olabilir.'
+            : 'Bağlantı yanlış yazılmış ya da salon bağlantısını değiştirmiş '
+                  'olabilir. Güncel bağlantıyı salondan isteyebilirsiniz.',
         eylemEtiketi: 'Randevularıma git',
         onEylem: onHome,
       ),

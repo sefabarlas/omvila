@@ -105,11 +105,20 @@ void main() {
     expect(find.text('Randevuyu iptal et'), findsOneWidget);
   });
 
-  testWidgets('/r/ kodu müşterinin değilse "Bu bağlantı geçersiz"', (
+  testWidgets('/r/ kodu müşterinin değilse "Bu randevu bulunamadı"', (
     tester,
   ) async {
     await _start(tester, store: signedInStore(), location: '/r/BASKA1');
-    expect(find.text('Bu bağlantı geçersiz'), findsOneWidget);
+    // Durumlar.png § Bağlantı geçersiz · randevu bağlantısı.
+    expect(find.text('Bu randevu bulunamadı'), findsOneWidget);
+    expect(
+      find.text(
+        'Bağlantının süresi dolmuş ya da randevu iptal edilmiş olabilir.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Bu bağlantı geçersiz'), findsNothing);
+    expect(find.text('Randevularıma git'), findsOneWidget);
   });
 
   testWidgets('/d/ değerlendirme ekranını açar', (tester) async {

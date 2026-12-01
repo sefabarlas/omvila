@@ -103,8 +103,8 @@ class RandevuDetayEkrani extends ConsumerWidget {
   }
 }
 
-/// `/r/{code}`: kod bu müşterinin randevusuysa detay, değilse "Bu bağlantı
-/// geçersiz".
+/// `/r/{code}`: kod bu müşterinin randevusuysa detay, değilse "Bu randevu
+/// bulunamadı" (Durumlar.png § randevu bağlantısı).
 class KodluRandevuEkrani extends ConsumerWidget {
   /// Ekran.
   const KodluRandevuEkrani({required this.code, super.key});
@@ -118,7 +118,7 @@ class KodluRandevuEkrani extends ConsumerWidget {
     return switch (result) {
       AsyncData(:final value) => RandevuDetayEkrani(id: value.id),
       AsyncError(error: ApiProblem(status: 404)) =>
-        const BaglantiGecersizEkrani(),
+        const BaglantiGecersizEkrani(tur: BaglantiTuru.randevu),
       AsyncError(:final error) => Scaffold(
         body: HataDurumu(
           error: error,
