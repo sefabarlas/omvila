@@ -7576,6 +7576,12 @@ export interface components {
              * @description "son ziyaret 12 Kas" (son tamamlanan randevu, şubenin yerel günü)
              */
             lastVisitOn: string | null;
+            /**
+             * Format: uuid
+             * @description YRPersonel "· son randevunuz onunla": müşterinin bu markadaki en son gelinen veya tamamlanan randevusunun (CheckedIn, Completed; başlangıca göre)
+             *     ilk kalemindeki personel. Böyle randevu yoksa boş. İstemci yalnız bu personel katalogda varsa ipucunu gösterir.
+             */
+            lastStaffId?: string | null;
             /** @description Şubeler ("Kadıköy", "Online ve Şişli") */
             branches: components["schemas"]["MeBranchRef"][];
             activePackages: components["schemas"]["MeBrandPackageBadge"][];
@@ -8485,6 +8491,13 @@ export interface components {
             status: "NotConnected" | "Active" | "TokenExpired" | "Revoked";
             /** @description Bağlı Google hesabı (maskeli) */
             accountEmailMasked?: string | null;
+            /**
+             * Format: email
+             * @description Bağlı Google hesabının tam adresi (Personel → Google Takvim kartı). Yalnız bu yanıtta, yani oturumdaki kullanıcının kendi bağlantısında döner;
+             *     diğer personelin adresi hiçbir yanıtta yoktur (StaffDetail.googleCalendarStatus yalnız durum). Yalnız status = Active iken; bu alan eklenmeden önce
+             *     kurulmuş bağlantıda ve sağlayıcı adresi vermediyse boş (istemci accountEmailMasked'ı gösterir).
+             */
+            accountEmail?: string | null;
             /**
              * Format: date-time
              * @description Bağlandığı an
@@ -14600,6 +14613,7 @@ export interface operations {
                      * @example {
                      *       "status": "Active",
                      *       "accountEmailMasked": "de***@gmail.com",
+                     *       "accountEmail": "defne.kaya@gmail.com",
                      *       "connectedUtc": "2026-11-12T08:30:00Z",
                      *       "lastSyncedUtc": "2026-11-25T09:05:00Z"
                      *     }
@@ -16288,6 +16302,7 @@ export interface operations {
                      *           "hasBooked": true,
                      *           "savedUtc": null,
                      *           "lastVisitOn": "2026-11-12",
+                     *           "lastStaffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01",
                      *           "branches": [
                      *             {
                      *               "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",

@@ -25,6 +25,8 @@ abstract class _$MeBrandCWProxy {
 
   MeBrand lastVisitOn(DateTime? lastVisitOn);
 
+  MeBrand lastStaffId(String? lastStaffId);
+
   MeBrand branches(List<MeBranchRef> branches);
 
   MeBrand activePackages(List<MeBrandPackageBadge> activePackages);
@@ -45,6 +47,7 @@ abstract class _$MeBrandCWProxy {
     bool hasBooked,
     DateTime? savedUtc,
     DateTime? lastVisitOn,
+    String? lastStaffId,
     List<MeBranchRef> branches,
     List<MeBrandPackageBadge> activePackages,
   });
@@ -86,6 +89,9 @@ class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
   MeBrand lastVisitOn(DateTime? lastVisitOn) => this(lastVisitOn: lastVisitOn);
 
   @override
+  MeBrand lastStaffId(String? lastStaffId) => this(lastStaffId: lastStaffId);
+
+  @override
   MeBrand branches(List<MeBranchRef> branches) => this(branches: branches);
 
   @override
@@ -109,6 +115,7 @@ class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
     Object? hasBooked = const $CopyWithPlaceholder(),
     Object? savedUtc = const $CopyWithPlaceholder(),
     Object? lastVisitOn = const $CopyWithPlaceholder(),
+    Object? lastStaffId = const $CopyWithPlaceholder(),
     Object? branches = const $CopyWithPlaceholder(),
     Object? activePackages = const $CopyWithPlaceholder(),
   }) {
@@ -149,6 +156,10 @@ class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
           ? _value.lastVisitOn
           // ignore: cast_nullable_to_non_nullable
           : lastVisitOn as DateTime?,
+      lastStaffId: lastStaffId == const $CopyWithPlaceholder()
+          ? _value.lastStaffId
+          // ignore: cast_nullable_to_non_nullable
+          : lastStaffId as String?,
       branches: branches == const $CopyWithPlaceholder()
           ? _value.branches
           // ignore: cast_nullable_to_non_nullable
@@ -217,6 +228,7 @@ MeBrand _$MeBrandFromJson(Map<String, dynamic> json) => $checkedCreate(
           const DateOnlyConverter().fromJson,
         ),
       ),
+      lastStaffId: $checkedConvert('lastStaffId', (v) => v as String?),
       branches: $checkedConvert(
         'branches',
         (v) => (v as List<dynamic>)
@@ -247,6 +259,7 @@ Map<String, dynamic> _$MeBrandToJson(MeBrand instance) => <String, dynamic>{
     instance.lastVisitOn,
     const DateOnlyConverter().toJson,
   ),
+  'lastStaffId': ?instance.lastStaffId,
   'branches': instance.branches.map((e) => e.toJson()).toList(),
   'activePackages': instance.activePackages.map((e) => e.toJson()).toList(),
 };

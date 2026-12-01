@@ -4136,6 +4136,7 @@ paths:
               example:
                 status: Active
                 accountEmailMasked: 'de***@gmail.com'
+                accountEmail: defne.kaya@gmail.com
                 connectedUtc: '2026-11-12T08:30:00Z'
                 lastSyncedUtc: '2026-11-25T09:05:00Z'
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -5510,6 +5511,7 @@ paths:
                     hasBooked: true
                     savedUtc: null
                     lastVisitOn: '2026-11-12'
+                    lastStaffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01
                     branches:
                       - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01, name: Kadıköy, district: Kadıköy }
                     activePackages:
@@ -10223,6 +10225,12 @@ components:
         hasBooked: { type: boolean, description: Bu markada müşteri kaydı (randevu) var }
         savedUtc: { type: [string, 'null'], format: date-time, description: QR veya bağlantıyla eklendiği an (CustomerSavedBrand); yalnız randevuyla gelen markada null }
         lastVisitOn: { type: [string, 'null'], format: date, description: '"son ziyaret 12 Kas" (son tamamlanan randevu, şubenin yerel günü)' }
+        lastStaffId:
+          type: [string, 'null']
+          format: uuid
+          description: |
+            YRPersonel "· son randevunuz onunla": müşterinin bu markadaki en son gelinen veya tamamlanan randevusunun (CheckedIn, Completed; başlangıca göre)
+            ilk kalemindeki personel. Böyle randevu yoksa boş. İstemci yalnız bu personel katalogda varsa ipucunu gösterir.
         branches:
           type: array
           description: Şubeler ("Kadıköy", "Online ve Şişli")
@@ -10851,6 +10859,13 @@ components:
           description: NotConnected = bağlantı yok; TokenExpired = "Google Takvim bağlantısı koptu"
           enum: [NotConnected, Active, TokenExpired, Revoked]
         accountEmailMasked: { type: [string, 'null'], description: Bağlı Google hesabı (maskeli) }
+        accountEmail:
+          type: [string, 'null']
+          format: email
+          description: |
+            Bağlı Google hesabının tam adresi (Personel → Google Takvim kartı). Yalnız bu yanıtta, yani oturumdaki kullanıcının kendi bağlantısında döner;
+            diğer personelin adresi hiçbir yanıtta yoktur (StaffDetail.googleCalendarStatus yalnız durum). Yalnız status = Active iken; bu alan eklenmeden önce
+            kurulmuş bağlantıda ve sağlayıcı adresi vermediyse boş (istemci accountEmailMasked'ı gösterir).
         connectedUtc: { type: [string, 'null'], format: date-time, description: Bağlandığı an }
         lastSyncedUtc: { type: [string, 'null'], format: date-time, description: Son başarılı aktarım }
     GoogleCalendarConnectUrl:
