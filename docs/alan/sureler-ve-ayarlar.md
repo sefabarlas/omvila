@@ -84,6 +84,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `QuietHoursLocal` | 22:00–08:00 | Platform (işletme kullanıcısı kendi tercihini değiştirebilir) | İşletme push'ları sessiz saatte gönderilmez. Müşteri hatırlatması sessiz saate denk gelirse 08:00'e kaydırılır. Doğrulama kodu ve kapora mesajı kaydırılmaz | ✔ |
 | `DailySummaryLocalTime` | 20:00 | Platform | İşletme uygulaması "Gün sonu özeti · Her akşam 20:00" (şube yerel); kullanıcı yalnız açıp kapatır (varsayılan kapalı, NotificationPreference; T-105) | |
 | `WeeklySummaryLocalTime` | Pazartesi 09:00 | Platform | owner.weekly_summary e-postası markanın saat diliminde pazartesi 09:00–10:00 arasında kuyruğa girer (`QueueWeeklySummaries`, `Notifications:QueueWeeklySummariesIntervalMinutes` 60); o saatte iş çalışmazsa o hafta atlanır (T-146) | |
+| `UnansweredRequestDigestLocalTime` | 09:00 | Platform | owner.unanswered_requests e-postası markanın saat diliminde her gün 09:00–10:00 arasında dünün onay süresi dolan taleplerini listeler (`SendUnansweredRequestDigests`, `Scheduling:SendUnansweredRequestDigestsIntervalMinutes` 60); o saatte iş çalışmazsa o gün atlanır (T-147) | |
 | `LowCreditThreshold` | 200 | Platform | "Bakiye 200'ün altına düşünce" bildirimi | |
 | `SmsUsageWindowDays` | 30 | Platform | "Bu tempoyla ~18 gün yeter": son 30 günün net kontör tüketimi (düşüm − iade) ortalamasıyla; tüketim yoksa tahmin yok (T-71) | |
 | `SmsMaxCharsSingleCredit` | 155 | Platform | Türkçe karakterle 1 kontör sınırı. Şablon testleri bunu doğrular | |

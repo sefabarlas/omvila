@@ -89,6 +89,7 @@ public static class NotificationsModule
         // Haftalık özet (brif C9, T-146): pazartesi 09:00 adayları, gönderim olay işleyicisinde.
         services.AddPeriodicJob<QueueWeeklySummaries, NotificationsOptions>(o => Duration.FromMinutes(o.QueueWeeklySummariesIntervalMinutes));
         services.AddIntegrationEventHandler<BrandWeeklySummaryDue, EmailWeeklySummary>();
+        services.AddIntegrationEventHandler<UnansweredRequestsDigestReady, EmailUnansweredRequests>();
         services.AddIntegrationEventHandler<SmsCreditsLow, EmailCreditsLow>();
         services.AddIntegrationEventHandler<SmsCreditsInsufficient, EmailCreditsLow>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();

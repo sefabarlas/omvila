@@ -138,6 +138,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Integrations:Calendar:SyncIntervalSeconds"] = "300",
         ["Integrations:Calendar:RefreshAheadMinutes"] = "10",
         ["Scheduling:SendDailySummariesIntervalSeconds"] = "300",
+        ["Scheduling:SendUnansweredRequestDigestsIntervalMinutes"] = "60",
         ["Sms:Provider"] = "Fake",
         ["Push:Provider"] = "Fake",
         ["Sms:DefaultSender"] = "OMVILA",
