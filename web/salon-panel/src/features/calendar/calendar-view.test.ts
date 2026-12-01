@@ -242,7 +242,11 @@ describe('kapalı gün ve bağlam', () => {
       'Özel kapalı gün.',
     );
     expect(
-      closureReason('2026-11-29', { ...closedDay, closureNote: 'Pazar haftalık kapalı gün' }, undefined),
+      closureReason(
+        '2026-11-29',
+        { ...closedDay, closureNote: 'Pazar haftalık kapalı gün' },
+        undefined,
+      ),
     ).toBe('Pazar haftalık kapalı gün.');
     expect(closureReason('2026-11-29', closedDay, undefined)).toBeNull();
   });

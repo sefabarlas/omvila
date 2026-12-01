@@ -226,9 +226,7 @@ export function CalendarPage({ search }: { search: CalendarSearch }) {
             action: (
               <NewAppointmentButton
                 readOnly={readOnly}
-                disabledReason={
-                  closedDay ? 'Salon bu gün kapalı; randevu eklenemez.' : undefined
-                }
+                disabledReason={closedDay ? 'Salon bu gün kapalı; randevu eklenemez.' : undefined}
                 onClick={() => {
                   setCreating({ date });
                 }}
@@ -283,7 +281,9 @@ export function CalendarPage({ search }: { search: CalendarSearch }) {
         </Banner>
       ) : null}
       {closedDay ? (
-        <CalendarClosedBanner title={date === today ? 'Salon bugün kapalı.' : 'Salon bu gün kapalı.'}>
+        <CalendarClosedBanner
+          title={date === today ? 'Salon bugün kapalı.' : 'Salon bu gün kapalı.'}
+        >
           {[closedReason, 'Online randevu sayfasında bu gün seçilemez.'].filter(Boolean).join(' ')}
         </CalendarClosedBanner>
       ) : null}
