@@ -93,15 +93,25 @@ export function SettingsLayout({
 export interface SettingsCardProps {
   title: string;
   description?: string;
+  /** Başlığın sağında küçük gösterge (personel saatlerinde "Takvim rengi"). */
+  aside?: ReactNode;
   children: ReactNode;
 }
 
 /** Başlıklı ayar kartı (Marka, İletişim, Online randevu…). */
-export function SettingsCard({ title, description, children }: SettingsCardProps) {
+export function SettingsCard({ title, description, aside, children }: SettingsCardProps) {
+  const heading = <h2 className={styles.cardTitle}>{title}</h2>;
   return (
     <section className={styles.card} aria-label={title}>
       <div className={styles.cardHead}>
-        <h2 className={styles.cardTitle}>{title}</h2>
+        {aside ? (
+          <div className={styles.cardTitleRow}>
+            {heading}
+            {aside}
+          </div>
+        ) : (
+          heading
+        )}
         {description ? <p className={styles.cardText}>{description}</p> : null}
       </div>
       {children}

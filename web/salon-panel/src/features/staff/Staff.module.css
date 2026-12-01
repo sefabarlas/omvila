@@ -78,6 +78,14 @@
   margin: 0;
 }
 
+/* Etiket üstte, değer altta (salon-paneli/Personel). */
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+  min-width: 0;
+}
+
 .metricLabel {
   color: var(--metin-ikincil);
   font-size: var(--yazi-kucuk-boyut);
@@ -88,6 +96,22 @@
   font-size: var(--yazi-kart-basligi-boyut);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+/* Saatler kartı başlığında "Takvim rengi ●" (salon-paneli/Personel); renk veriden (calendarColor). */
+.colorTag {
+  display: inline-flex;
+  gap: var(--bosluk-1);
+  align-items: center;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.colorDot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--kose-tam);
+  background: var(--renk);
 }
 
 .badges {
