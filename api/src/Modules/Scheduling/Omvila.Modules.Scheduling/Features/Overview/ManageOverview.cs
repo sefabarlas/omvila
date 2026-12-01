@@ -15,4 +15,6 @@ internal sealed record ManageOverview(
     int TodayAppointmentCount,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] OverviewPendingApproval? PendingApproval,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] OverviewWalkIns? WalkIns,
-    WeeklyOccupancy WeeklyOccupancy);
+    WeeklyOccupancy WeeklyOccupancy,
+    int NoShowAfterMinutes,
+    IReadOnlyList<OverviewNoShow> NoShows);

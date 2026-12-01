@@ -354,6 +354,8 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
         'Created',
         'Online talep oluşturuldu, SMS ile doğrulandı',
       ],
+      // Onay bildirimi işletmeye yazıldı (RandevuPanel "İşletmeye bildirim gönderildi").
+      [s.row.status === 'PendingApproval' || d ? '11:35' : undefined, 'NotificationSent', null],
       [d?.reported, 'DepositReported', null],
       [d?.reminded, 'DepositReminded', null],
       [d?.received, 'DepositReceived', null],

@@ -458,6 +458,28 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<string>("SELECT status FROM notifications.notification_outbox WHERE event_code = 'staff.approval_needed'")).ShouldBe("Cancelled");
     }
 
+    // Kural: sözleşme AppointmentHistoryEntry NotificationSent ("İşletmeye bildirim gönderildi", RandevuPanel): onay bildirimi
+    // yazılınca olayla geçmişe girer, ilk an kalır; randevunun sürümü değişmez (bildirime tıklayıp onaylayan 412 almaz).
+    [Fact]
+    public async Task Requested_ApproverNotified_HistoryShowsNotificationSent_VersionUnchanged()
+    {
+        var id = (await CreateAsync(FridayAt1430)).Body.GetProperty("id").GetString()!;
+        var before = await DetailAsync(id);
+        before.Body.GetProperty("history").EnumerateArray().Select(e => e.GetProperty("kind").GetString()).ShouldBe(["Created"]);
+
+        _factory.Clock.Advance(Duration.FromMinutes(1));
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        var after = await DetailAsync(id);
+        after.ETag.ShouldBe(before.ETag);
+        var history = after.Body.GetProperty("history").EnumerateArray().ToList();
+        history.Select(e => e.GetProperty("kind").GetString()).ShouldBe(["Created", "NotificationSent"]);
+        (history[1].GetProperty("occurredUtc").GetDateTimeOffset() > history[0].GetProperty("occurredUtc").GetDateTimeOffset())
+            .ShouldBeTrue("bildirim anı, olay işlenince");
+        (await ApproveAsync(id, before.ETag)).Status.ShouldBe(200);
+    }
+
     // T-66 (8): 22:30'da gelen talebin tutması (00:30) sabah 08:00'den önce dolar: push yazılmaz, panel kaydı kalır.
     [Fact]
     public async Task RequestedInQuietHours_HoldEndsBeforeMorning_PanelOnly_NoPush()

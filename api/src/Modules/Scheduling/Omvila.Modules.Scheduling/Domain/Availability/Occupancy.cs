@@ -21,11 +21,9 @@ internal static class Occupancy
         var working = IntervalSet.Empty;
         for (var date = from; date <= to; date = date.PlusDays(1))
         {
-            var open = ZoneTime.ToSet(date, snapshot.BranchHours.RangesOn(date), snapshot.Zone);
-            working = working.Union(ZoneTime.ToSet(date, AvailabilityEngine.StaffHoursOn(snapshot, staff, date), snapshot.Zone).Intersect(open));
+            working = working.Union(WorkingHours.On(snapshot, staff, date));
         }
 
-        working = working.Subtract(IntervalSet.From(staff.TimeOffs));
         var booked = IntervalSet.From(busy).Intersect(working);
         return ((long)booked.TotalDuration.TotalSeconds, (long)working.TotalDuration.TotalSeconds);
     }

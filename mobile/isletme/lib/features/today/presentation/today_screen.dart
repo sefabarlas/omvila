@@ -60,6 +60,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       body = snapshot.today.items.isEmpty
           ? TodayEmpty(
               canQueueWalkIn: session?.can('walkin.manage') ?? false,
+              workingHours: snapshot.today.workingHours,
+              timeZone: snapshot.today.timeZone,
             )
           : _TodayContent(
               snapshot: snapshot,

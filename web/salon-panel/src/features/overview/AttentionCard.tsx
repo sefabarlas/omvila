@@ -2,14 +2,24 @@ import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { formatDuration, formatTime } from '@omvila/ui-web/format';
 import { Button, EmptyState, Skeleton, useToast } from '@omvila/ui-web/panel';
-import { Banknote, CircleCheck, Clock } from 'lucide-react';
+import { Banknote, CircleCheck, Clock, UserX } from 'lucide-react';
 import { useState } from 'react';
 import { splitQueue } from '@/features/approvals/api';
 import type { PendingApprovalItem, PendingApprovalList } from '@/features/approvals/api';
 import { remainingMinutes } from '@/features/approvals/remaining';
 import { useMarkDepositReceivedById, useRemindDeposit } from '@/features/deposits/api';
 import { transferReportedTitle } from '@/features/deposits/deposit-view';
+import { useUndoNoShowById } from './api';
+import type { OverviewNoShow } from './api';
 import styles from './Overview.module.css';
+
+/** Gelmedi satırları (manageGetOverview noShows); Genel bakış yüklenmeden boş. */
+export interface NoShowRows {
+  items: readonly OverviewNoShow[];
+  /** "15 dk içinde check-in yapılmadı" (NoShowAfterMinutes). */
+  afterMinutes: number | undefined;
+  timeZone: string;
+}
 
 interface AttentionCardProps {
   /** Onay kuyruğu; izin yoksa çağrılmaz (undefined, yüklenmiyor). */
@@ -18,8 +28,19 @@ interface AttentionCardProps {
   isError: boolean;
   /** "Hatırlat" ve "Kapora geldi" (appointment.deposit.mark); yoksa satır "İncele" gösterir. */
   canMarkDeposit: boolean;
+  noShows: NoShowRows;
+  /** "Geldiyse geri al" (appointment.checkin); yoksa gelmedi satırı "İncele" gösterir. */
+  canUndoNoShow: boolean;
   onRetry: () => void;
   onOpen: (appointmentId: string) => void;
+}
+
+/** "12:30 randevusu · 15 dk içinde check-in yapılmadı"; eşik bilinmiyorsa yalnız saat. */
+export function noShowLine(item: OverviewNoShow, rows: NoShowRows): string {
+  const time = `${formatTime(item.startUtc, rows.timeZone)} randevusu`;
+  return rows.afterMinutes === undefined
+    ? time
+    : `${time} · ${String(rows.afterMinutes)} dk içinde check-in yapılmadı`;
 }
 
 /** "2 online talep onay bekliyor"; kanallar karışıksa yalnız "talep". */
@@ -42,19 +63,23 @@ export function depositLine(item: PendingApprovalItem, now: string): string {
  * "Dikkat isteyenler" (salon-paneli/GenelBakis): onay bekleyen talepler tek satır ("İncele" en acil talebin yan
  * panelini açar), kapora bekleyen her talep ayrı satır: "Hatırlat" ve "Kapora geldi". Kuyruk satırında hatırlatma anı
  * yok; gönderilen hatırlatma bu oturumda "Hatırlatıldı" olur, ikinci deneme sunucudan 409
- * deposit_reminder_already_sent alır (acik-sorular.md T-84). Gelmedi satırı kendi diliminde eklenir.
+ * deposit_reminder_already_sent alır (acik-sorular.md T-84). Bugün gelmedi olarak işaretlenen her randevu ayrı satır:
+ * "Geldiyse geri al" (manageUndoNoShow, satırdaki version ile); geri alınan satır Genel bakış tazelenince çıkar.
  */
 export function AttentionCard({
   queue,
   loading,
   isError,
   canMarkDeposit,
+  noShows,
+  canUndoNoShow,
   onRetry,
   onOpen,
 }: AttentionCardProps) {
   const toast = useToast();
   const remind = useRemindDeposit();
   const markReceived = useMarkDepositReceivedById();
+  const undo = useUndoNoShowById();
   const [reminded, setReminded] = useState<ReadonlySet<string>>(new Set());
   const { approvals, deposits } = splitQueue(queue?.items ?? []);
   const first = approvals[0];
@@ -62,7 +87,9 @@ export function AttentionCard({
     ? remind.variables
     : markReceived.isPending
       ? markReceived.variables.appointmentId
-      : undefined;
+      : undo.isPending
+        ? undo.variables.appointmentId
+        : undefined;
 
   const showError = (error: unknown) => {
     toast.show({
@@ -107,6 +134,18 @@ export function AttentionCard({
     );
   };
 
+  const undoNoShow = (item: OverviewNoShow) => {
+    undo.mutate(item, {
+      onSuccess: () => {
+        toast.show({ tone: 'basari', title: `${item.customerName} geldi olarak işaretlendi` });
+      },
+      onError: showError,
+    });
+  };
+
+  const hasQueueRows = queue !== undefined && (first !== undefined || deposits.length > 0);
+  const hasRows = hasQueueRows || noShows.items.length > 0;
+
   return (
     <section className={styles.card} aria-labelledby="dikkat-isteyenler">
       <div className={styles.cardHead}>
@@ -123,7 +162,7 @@ export function AttentionCard({
         </div>
       ) : loading ? (
         <Skeleton variant="block" height="72px" />
-      ) : queue && (first || deposits.length > 0) ? (
+      ) : hasRows ? (
         <ul className={styles.attention}>
           {first ? (
             <li className={styles.attentionRow}>
@@ -165,7 +204,7 @@ export function AttentionCard({
                 </span>
                 <span className={styles.attentionText}>
                   <strong>{`${item.customerName} kapora bekliyor`}</strong>
-                  <small>{depositLine(item, queue.generatedUtc)}</small>
+                  <small>{depositLine(item, queue?.generatedUtc ?? item.createdUtc)}</small>
                 </span>
                 <span className={styles.attentionActions}>
                   {canMarkDeposit ? (
@@ -211,12 +250,52 @@ export function AttentionCard({
               </li>
             );
           })}
+          {noShows.items.map((item) => (
+            <li key={item.appointmentId} className={styles.attentionRow}>
+              <span
+                className={[styles.attentionIcon, styles.gelmedi].filter(Boolean).join(' ')}
+                aria-hidden="true"
+              >
+                <UserX size={18} />
+              </span>
+              <span className={styles.attentionText}>
+                <strong>{`${item.customerName} gelmedi olarak işaretlendi`}</strong>
+                <small>{noShowLine(item, noShows)}</small>
+              </span>
+              <span className={styles.attentionActions}>
+                {canUndoNoShow ? (
+                  <Button
+                    size="sm"
+                    aria-label={`Geldiyse geri al: ${item.customerName}`}
+                    disabled={busyId !== undefined}
+                    loading={undo.isPending && busyId === item.appointmentId}
+                    loadingLabel="Geri alınıyor…"
+                    onClick={() => {
+                      undoNoShow(item);
+                    }}
+                  >
+                    Geldiyse geri al
+                  </Button>
+                ) : (
+                  <Button
+                    size="sm"
+                    aria-label={`İncele: ${item.customerName}`}
+                    onClick={() => {
+                      onOpen(item.appointmentId);
+                    }}
+                  >
+                    İncele
+                  </Button>
+                )}
+              </span>
+            </li>
+          ))}
         </ul>
       ) : (
         <EmptyState
           icon={<CircleCheck size={24} />}
           title="Dikkat isteyen bir şey yok"
-          description="Onay ve kapora bekleyen talepler burada görünür."
+          description="Onay ve kapora bekleyen talepler ile gelmeyen randevular burada görünür."
         />
       )}
     </section>

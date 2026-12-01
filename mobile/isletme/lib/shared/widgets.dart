@@ -175,7 +175,7 @@ class StatTile extends StatelessWidget {
       BentoTonu.marka => (r.blokMarka, r.metinTers),
       BentoTonu.vurgu => (r.blokVurgu, r.blokVurguMetin),
       BentoTonu.kum => (r.blokKum, r.blokKumMetin),
-      null => (r.zeminYukseltilmis, r.metin),
+      BentoTonu.yuzey || null => (r.zeminYukseltilmis, r.metin),
     };
     return Semantics(
       container: true,

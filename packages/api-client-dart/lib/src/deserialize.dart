@@ -224,6 +224,7 @@ import 'package:omvila_api/src/model/onboarding_checklist.dart';
 import 'package:omvila_api/src/model/onboarding_checklist_steps_inner.dart';
 import 'package:omvila_api/src/model/otp_challenge_response.dart';
 import 'package:omvila_api/src/model/otp_verify_request.dart';
+import 'package:omvila_api/src/model/overview_no_show.dart';
 import 'package:omvila_api/src/model/package_definition.dart';
 import 'package:omvila_api/src/model/package_definition_items_inner.dart';
 import 'package:omvila_api/src/model/package_item_write.dart';
@@ -328,6 +329,7 @@ import 'package:omvila_api/src/model/time_off_created.dart';
 import 'package:omvila_api/src/model/today_appointment.dart';
 import 'package:omvila_api/src/model/today_commission.dart';
 import 'package:omvila_api/src/model/today_walk_in_summary.dart';
+import 'package:omvila_api/src/model/today_working_interval.dart';
 import 'package:omvila_api/src/model/token_pair.dart';
 import 'package:omvila_api/src/model/unread_notification_count.dart';
 import 'package:omvila_api/src/model/usable_package_item.dart';
@@ -883,6 +885,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return OtpChallengeResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'OtpVerifyRequest':
           return OtpVerifyRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'OverviewNoShow':
+          return OverviewNoShow.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PackageDefinition':
           return PackageDefinition.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PackageDefinitionItemsInner':
@@ -1130,6 +1134,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return TodayCommission.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TodayWalkInSummary':
           return TodayWalkInSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TodayWorkingInterval':
+          return TodayWorkingInterval.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TokenPair':
           return TokenPair.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UnreadNotificationCount':

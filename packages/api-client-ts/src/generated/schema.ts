@@ -1881,6 +1881,7 @@ export interface paths {
          *     branchId verilmezse kullanıcının birincil şubesi. Kapsam: Staff rolü (calendar.view K) yalnız kendi kalemlerinin randevularını görür (KK10); telefon bu
          *     yanıtta hiç dönmez. Yetkiye bağlı kartlar: pendingApprovalCount yalnız appointment.approve izninde, walkIns yalnız walkin.manage izninde, commission yalnız
          *     commission.view izninde ve kullanıcının bu markada personel kaydı varsa dolu; aksi hâlde null (kart gösterilmez). Gün akışında iptal edilen randevular yoktur.
+         *     workingHours ("ÇALIŞMA 10–20 · bugün açık", MainBos): kullanıcının bu şubede personel kaydı varsa onun bugünkü çalışma aralıkları, yoksa şubenin bugünkü açık saatleri.
          */
         get: operations["manageGetToday"];
         put?: never;
@@ -2071,7 +2072,9 @@ export interface paths {
          * Genel bakış (bento kartları ve haftalık doluluk)
          * @description Salon paneli Genel bakış (GenelBakis): "BUGÜNKÜ CİRO 9.840 ₺ · 16 randevu", "ONAY BEKLİYOR 2 · ilki 1 sa 35 dk içinde iptal olur",
          *     "KAPIDA SIRADA 3 · ~35 dk bekleme", "BU HAFTA DOLULUK %74 · geçen hafta %68" ve "Bu hafta doluluk · personel bazında".
-         *     "Gün akışı" manageGetCalendar, "Dikkat isteyenler" manageListPendingApprovals ile gelir; bu uç onları tekrarlamaz.
+         *     "Gün akışı" manageGetCalendar, "Dikkat isteyenler"in onay ve kapora satırları manageListPendingApprovals ile gelir; bu uç onları tekrarlamaz.
+         *     "Dikkat isteyenler"in gelmedi satırı ("Ece Koç gelmedi olarak işaretlendi · 12:30 randevusu · 15 dk içinde check-in yapılmadı · Geldiyse geri al")
+         *     noShows ve noShowAfterMinutes ile gelir; "Geldiyse geri al" manageUndoNoShow'dur (If-Match: satırdaki version).
          *     Gün ve hafta şubenin saat dilimindedir (hafta Pazartesi–Pazar); kalan süreler generatedUtc'ye göre sayılır.
          *     Bugünkü ciro: bugün kaydedilen tahsilatların toplamı (iade düşülmüş; paket satışı ve kapora dahil), appointmentCount bugünün iptal ve taslak dışındaki randevuları.
          *     Doluluk: haftanın dolu dakikaları / personelin çalışma dakikaları (izin ve kapalı gün düşülür); Draft ve Cancelled sayılmaz, NoShow sayılır.
@@ -5062,7 +5065,7 @@ export interface components {
             /** Format: date-time */
             occurredUtc: string;
             /**
-             * @description Approved = "Onaylandı" (A2), Declined = salon reddetti (A4; müşteriye iptal), HoldExpired = onay veya kapora süresi doldu, otomatik iptal (A5), DepositReported = müşteri havaleyi bildirdi, DepositReceived = "Kapora geldi" (A3), DepositWaived = "Kaporasız onayla", DepositReminded = "Hatırlat" SMS'i, DepositRefunded = "Salon iade etti". İstemciler bilinmeyen değeri genel satır olarak gösterir
+             * @description Approved = "Onaylandı" (A2), Declined = salon reddetti (A4; müşteriye iptal), HoldExpired = onay veya kapora süresi doldu, otomatik iptal (A5), DepositReported = müşteri havaleyi bildirdi, DepositReceived = "Kapora geldi" (A3), DepositWaived = "Kaporasız onayla", DepositReminded = "Hatırlat" SMS'i, DepositRefunded = "Salon iade etti", NotificationSent = "İşletmeye bildirim gönderildi" (onay bekleyen talep için işletmeye uygulama içi bildirim yazıldı; ilk bildirim anı). İstemciler bilinmeyen değeri genel satır olarak gösterir
              * @enum {string}
              */
             kind: "Created" | "Approved" | "Declined" | "HoldExpired" | "Rescheduled" | "Cancelled" | "CheckedIn" | "NoShow" | "NoShowUndone" | "Completed" | "DepositReported" | "DepositReceived" | "NotificationSent" | "DepositWaived" | "DepositReminded" | "DepositRefunded";
@@ -7192,6 +7195,26 @@ export interface components {
             totalCount: number;
             /** @description Gün akışı, başlangıca göre artan; iptal edilenler yok. Boşsa MainBos */
             items: components["schemas"]["TodayAppointment"][];
+            /**
+             * @description "ÇALIŞMA 10–20 · bugün açık" (MainBos). Oturumdaki kullanıcının bu şubede personel kaydı varsa onun bugünkü çalışma aralıkları
+             *     (personel saatleri ∩ şubenin açık saatleri, özel günler ve "Yalnızca bu gün için aç" müsaitlik motorundaki gibi; izinler düşülmüş),
+             *     yoksa şubenin bugünkü açık saatleri. Başlangıca göre artan; mola iki aralık arasındaki boşluktur. Boş dizi: bugün çalışma saati yok.
+             *     Zamanlar UTC; gösterim timeZone'da.
+             */
+            workingHours?: components["schemas"]["TodayWorkingInterval"][];
+        };
+        /** @description Bugünkü bir çalışma aralığı */
+        TodayWorkingInterval: {
+            /**
+             * Format: date-time
+             * @description Başlangıç
+             */
+            startUtc: string;
+            /**
+             * Format: date-time
+             * @description Bitiş
+             */
+            endUtc: string;
         };
         /**
          * @description Service = hizmet primi (randevu tamamlanınca), Sale = paket satış primi
@@ -8199,6 +8222,40 @@ export interface components {
                     percent: number;
                 }[];
             };
+            /**
+             * @description Markanın "'Gelmedi' sayılma süresi" ayarı (NoShowAfterMinutes, sureler-ve-ayarlar.md): gelmedi satırındaki "15 dk içinde check-in yapılmadı"
+             * @example 15
+             */
+            noShowAfterMinutes?: number;
+            /**
+             * @description "Dikkat isteyenler" gelmedi satırları: şubenin yerel bugününde başlayan ve şu an Gelmedi (NoShow) durumundaki randevular, başlangıca göre artan.
+             *     Gelmedi yalnız sistem işiyle işaretlenir (NoShowAfterMinutes geçip check-in yapılmayınca); "Geldiyse geri al" aynı yerel gün içinde geçerlidir
+             *     (UndoNoShowWindow), bu yüzden liste yalnız bugünü kapsar. Geri alınan randevu listeden çıkar.
+             */
+            noShows?: components["schemas"]["OverviewNoShow"][];
+        };
+        /** @description Genel bakış gelmedi satırı ("Ece Koç gelmedi olarak işaretlendi · 12:30 randevusu") */
+        OverviewNoShow: {
+            /**
+             * Format: uuid
+             * @description Randevu
+             */
+            appointmentId: string;
+            /**
+             * Format: date-time
+             * @description Randevu başlangıcı ("12:30 randevusu"; şubenin saat diliminde gösterilir)
+             */
+            startUtc: string;
+            /**
+             * @description Müşteri adı
+             * @example Ece Koç
+             */
+            customerName: string;
+            /**
+             * @description Randevunun ETag değeri; "Geldiyse geri al" (manageUndoNoShow) If-Match olarak gönderir
+             * @example W/"5590"
+             */
+            version: string;
         };
         /** @description "Raporlar ve prim" üst kartları ve günlük tahsilat */
         ReportOverview: {
@@ -13716,6 +13773,12 @@ export interface operations {
                      *           ],
                      *           "holdExpiresUtc": "2026-11-25T11:10:00Z"
                      *         }
+                     *       ],
+                     *       "workingHours": [
+                     *         {
+                     *           "startUtc": "2026-11-25T07:00:00Z",
+                     *           "endUtc": "2026-11-25T17:00:00Z"
+                     *         }
                      *       ]
                      *     }
                      */
@@ -14152,7 +14215,16 @@ export interface operations {
                      *             "percent": 61
                      *           }
                      *         ]
-                     *       }
+                     *       },
+                     *       "noShowAfterMinutes": 15,
+                     *       "noShows": [
+                     *         {
+                     *           "appointmentId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6d07",
+                     *           "startUtc": "2026-11-25T09:30:00Z",
+                     *           "customerName": "Ece Koç",
+                     *           "version": "W/\"5590\""
+                     *         }
+                     *       ]
                      *     }
                      */
                     "application/json": components["schemas"]["ManageOverview"];

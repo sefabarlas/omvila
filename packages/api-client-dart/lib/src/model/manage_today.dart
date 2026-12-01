@@ -6,6 +6,7 @@
 import 'package:omvila_api/src/model/today_commission.dart';
 import 'package:omvila_api/src/model/today_walk_in_summary.dart';
 import 'package:omvila_api/src/model/today_appointment.dart';
+import 'package:omvila_api/src/model/today_working_interval.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -48,6 +49,8 @@ class ManageToday {
     required  this.totalCount,
 
     required  this.items,
+
+     this.workingHours,
   });
 
       /// Şube
@@ -210,6 +213,19 @@ class ManageToday {
 
 
 
+      /// \"ÇALIŞMA 10–20 · bugün açık\" (MainBos). Oturumdaki kullanıcının bu şubede personel kaydı varsa onun bugünkü çalışma aralıkları (personel saatleri ∩ şubenin açık saatleri, özel günler ve \"Yalnızca bu gün için aç\" müsaitlik motorundaki gibi; izinler düşülmüş), yoksa şubenin bugünkü açık saatleri. Başlangıca göre artan; mola iki aralık arasındaki boşluktur. Boş dizi: bugün çalışma saati yok. Zamanlar UTC; gösterim timeZone'da. 
+  @JsonKey(
+    
+    name: r'workingHours',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<TodayWorkingInterval>? workingHours;
+
+
+
 
 
     @override
@@ -225,7 +241,8 @@ class ManageToday {
       other.commission == commission &&
       other.completedCount == completedCount &&
       other.totalCount == totalCount &&
-      other.items == items;
+      other.items == items &&
+      other.workingHours == workingHours;
 
     @override
     int get hashCode =>
@@ -240,7 +257,8 @@ class ManageToday {
         (commission == null ? 0 : commission.hashCode) +
         completedCount.hashCode +
         totalCount.hashCode +
-        items.hashCode;
+        items.hashCode +
+        workingHours.hashCode;
 
   factory ManageToday.fromJson(Map<String, dynamic> json) => _$ManageTodayFromJson(json);
 

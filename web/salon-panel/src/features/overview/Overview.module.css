@@ -438,6 +438,12 @@ a.step:focus-visible {
   color: var(--durum-kapora-metin);
 }
 
+/* Gelmedi satırı (GenelBakis "Ece Koç gelmedi olarak işaretlendi"): ikon gelmedi durum renginde. */
+.attentionIcon.gelmedi {
+  background: var(--durum-gelmedi-zemin);
+  color: var(--durum-gelmedi-metin);
+}
+
 .attentionActions {
   display: flex;
   flex: none;

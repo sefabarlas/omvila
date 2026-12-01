@@ -2,30 +2,49 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
+import 'package:omvila_isletme/features/today/presentation/today_format.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
-/// Randevusuz gün (MainBos). "ÇALIŞMA 10–20" bloğu çalışma saati Bugün
-/// yanıtında olmadığı için gösterilmez (T-107).
+/// Randevusuz gün (MainBos): "RANDEVU 0 · bugün" ve yanında "ÇALIŞMA 10–20 ·
+/// bugün açık" (manageGetToday workingHours: personel kaydı varsa kişinin,
+/// yoksa şubenin bugünkü saatleri). Saat yoksa "Kapalı · bugün"; sunucu alanı
+/// hiç göndermezse çalışma bloğu çizilmez.
 class TodayEmpty extends ConsumerWidget {
   /// Boş gün.
-  const TodayEmpty({required this.canQueueWalkIn, super.key});
+  const TodayEmpty({
+    required this.canQueueWalkIn,
+    required this.timeZone,
+    this.workingHours,
+    super.key,
+  });
 
   /// walkin.manage.
   final bool canQueueWalkIn;
 
+  /// Bugünkü çalışma aralıkları (UTC); null = sunucu göndermedi.
+  final List<TodayWorkingInterval>? workingHours;
+
+  /// Şubenin saat dilimi.
+  final String timeZone;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final url = ref.watch(bookingUrlProvider).value;
+    final hours = workingHours;
+    final hoursLabel = hours == null
+        ? null
+        : workingHoursLabel(hours, timeZone);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Row(
+        Row(
           spacing: OmvilaBosluk.bosluk3,
           children: [
-            Expanded(
+            const Expanded(
               child: BentoBlok(
                 ton: BentoTonu.kum,
                 ustEtiket: 'Randevu',
@@ -33,7 +52,17 @@ class TodayEmpty extends ConsumerWidget {
                 aciklama: 'bugün',
               ),
             ),
-            Spacer(),
+            if (hours == null)
+              const Spacer()
+            else
+              Expanded(
+                child: BentoBlok(
+                  ton: BentoTonu.yuzey,
+                  ustEtiket: 'Çalışma',
+                  deger: hoursLabel ?? 'Kapalı',
+                  aciklama: hoursLabel == null ? 'bugün' : 'bugün açık',
+                ),
+              ),
           ],
         ),
         const OmvilaBosDurum(
