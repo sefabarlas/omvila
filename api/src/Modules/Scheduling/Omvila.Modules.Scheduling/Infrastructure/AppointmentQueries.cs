@@ -63,22 +63,26 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
         var page = rows.Take(limit).ToList();
         var staffIds = page.SelectMany(a => a.Items).Where(i => i.StaffId is not null).Select(i => i.StaffId!.Value).Distinct().ToList();
         var staff = await tenants.GetStaffCardsAsync(brandId, staffIds, ct);
-        var items = page.Select(a =>
-        {
-            var ordered = a.Items.OrderBy(i => i.SeqNo).ToList();
-            return new CustomerAppointmentInfo(
-                a.Id,
-                a.BranchId,
-                a.StartUtc,
-                a.Status.ToString(),
-                a.DisplayStatus.ToString(),
-                [.. ordered.Select(i => i.ServiceNameSnapshot)],
-                [.. ordered.Where(i => i.StaffId is not null && staff.ContainsKey(i.StaffId.Value)).Select(i => staff[i.StaffId!.Value].FullName).Distinct(StringComparer.Ordinal)],
-                a.TotalAmountMinor,
-                a.CurrencyCode);
-        }).ToList();
+        var items = page.Select(a => ToCustomerRow(a, staff)).ToList();
         var next = rows.Count > limit ? Encode(page[^1].StartUtc, page[^1].Id) : null;
         return new CustomerAppointmentPage(items, next);
+    }
+
+    private static CustomerAppointmentInfo ToCustomerRow(Appointment a, IReadOnlyDictionary<Guid, StaffCard> staff)
+    {
+        var ordered = a.Items.OrderBy(i => i.SeqNo).ToList();
+        return new CustomerAppointmentInfo(
+            a.Id,
+            a.BranchId,
+            a.StartUtc,
+            a.Status.ToString(),
+            a.DisplayStatus.ToString(),
+            [.. ordered.Select(i => i.ServiceNameSnapshot)],
+            [.. ordered.Where(i => i.StaffId is not null && staff.ContainsKey(i.StaffId.Value)).Select(i => staff[i.StaffId!.Value].FullName).Distinct(StringComparer.Ordinal)],
+            a.TotalAmountMinor,
+            a.CurrencyCode,
+            [.. ordered.Select(i => new CustomerAppointmentItemInfo(i.ServiceNameSnapshot, i.IsFromPackage))],
+            a.PayableAmountMinor);
     }
 
     public async Task<IReadOnlyDictionary<Guid, Instant>> GetNextAppointmentsAsync(
@@ -96,6 +100,31 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
             .Select(g => new { BrandCustomerId = g.Key, Next = g.Min(a => a.StartUtc) })
             .ToListAsync(ct);
         return rows.ToDictionary(r => r.BrandCustomerId, r => r.Next);
+    }
+
+    public async Task<IReadOnlyDictionary<Guid, Instant>> GetLastNoShowsAsync(
+        Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, CancellationToken ct)
+    {
+        if (brandCustomerIds.Count == 0)
+        {
+            return new Dictionary<Guid, Instant>();
+        }
+
+        // Kart başına en son tamamlanan ve en son gelmedi; gelmedi daha yeniyse (veya hiç tamamlanan yoksa) son ziyaret gelmedidir.
+        var rows = await db.Appointments.AsNoTracking()
+            .Where(a => a.BrandId == brandId && brandCustomerIds.Contains(a.BrandCustomerId)
+                && (a.Status == AppointmentStatus.Completed || a.Status == AppointmentStatus.NoShow))
+            .GroupBy(a => a.BrandCustomerId)
+            .Select(g => new
+            {
+                BrandCustomerId = g.Key,
+                LastNoShow = g.Where(a => a.Status == AppointmentStatus.NoShow).Max(a => (Instant?)a.StartUtc),
+                LastCompleted = g.Where(a => a.Status == AppointmentStatus.Completed).Max(a => (Instant?)a.StartUtc),
+            })
+            .ToListAsync(ct);
+        return rows
+            .Where(r => r.LastNoShow is { } noShow && (r.LastCompleted is not { } completed || noShow > completed))
+            .ToDictionary(r => r.BrandCustomerId, r => r.LastNoShow!.Value);
     }
 
     public async Task<IReadOnlyDictionary<Guid, Instant>> GetStartTimesAsync(Guid brandId, IReadOnlyCollection<Guid> appointmentIds, CancellationToken ct)
@@ -185,6 +214,35 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
                 a.DepositCustomerReportedUtc!.Value,
                 a.StartUtc,
                 [.. a.Items.Where(i => i.Status != AppointmentItemStatus.Cancelled).OrderBy(i => i.SeqNo).Select(i => i.ServiceNameSnapshot)]))];
+        }
+        finally
+        {
+            await session.SetTenantAsync(previous, ct);
+        }
+    }
+
+    // Kural: sözleşme MeBrand.lastStaffId (son gelinen veya tamamlanan randevu, başlangıca göre; ilk iptal edilmemiş kalem)
+    public async Task<IReadOnlyDictionary<Guid, Guid>> GetLastVisitStaffAsync(Guid customerId, CancellationToken ct)
+    {
+        var previous = session.Scope;
+        await session.SetTenantAsync(TenantScope.Platform, ct);
+        try
+        {
+            var visits = await db.Appointments.AsNoTracking()
+                .Where(a => a.CustomerId == customerId && (a.Status == AppointmentStatus.CheckedIn || a.Status == AppointmentStatus.Completed))
+                .Select(a => new
+                {
+                    a.BrandId,
+                    a.StartUtc,
+                    a.Id,
+                    StaffId = a.Items.Where(i => i.Status != AppointmentItemStatus.Cancelled).OrderBy(i => i.SeqNo).Select(i => i.StaffId).FirstOrDefault(),
+                })
+                .ToListAsync(ct);
+            return visits
+                .GroupBy(v => v.BrandId)
+                .Select(g => g.OrderByDescending(v => v.StartUtc).ThenByDescending(v => v.Id).First())
+                .Where(v => v.StaffId is not null)
+                .ToDictionary(v => v.BrandId, v => v.StaffId!.Value);
         }
         finally
         {

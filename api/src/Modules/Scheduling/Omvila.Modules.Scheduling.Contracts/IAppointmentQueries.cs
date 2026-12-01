@@ -34,6 +34,16 @@ public interface IAppointmentQueries
     Task<IReadOnlyDictionary<Guid, Instant>> GetNextAppointmentsAsync(
         Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, Instant fromUtc, CancellationToken ct);
 
+    /// <summary>
+    /// Son sonuçlanan randevusu (Completed veya NoShow; başlangıca göre en yenisi) gelmedi olan kartlar ve o randevunun başlangıcı
+    /// (sözleşme CustomerSummary.lastVisitNoShowOn, "Bugün (gelmedi)"). Tek sorgu; diğer kartlar sonuçta yer almaz.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="brandCustomerIds">Kartlar.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, Instant>> GetLastNoShowsAsync(
+        Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, CancellationToken ct);
+
     /// <summary>Randevuların başlangıcı (paket seans kullanımlarının görünümü); markada olmayanlar yer almaz.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="appointmentIds">Randevular.</param>
@@ -61,6 +71,16 @@ public interface IAppointmentQueries
     /// <param name="customerId">Global müşteri.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<IReadOnlyList<ReportedDepositInfo>> ListReportedDepositsAsync(Guid customerId, CancellationToken ct);
+
+    /// <summary>
+    /// "Salonlarım" son personeli (sözleşme MeBrand.lastStaffId, YRPersonel "· son randevunuz onunla"): müşterinin her markadaki en son
+    /// gelinen veya tamamlanan (CheckedIn, Completed) randevusunun, iptal edilmemiş ilk kalemindeki personel; anahtar marka. Personeli
+    /// atanmamış veya böyle randevusu olmayan marka sonuçta yer almaz. Platform bağlamında yalnız global müşteri kimliğiyle süzülür;
+    /// oturumun önceki bağlamı geri yüklenir.
+    /// </summary>
+    /// <param name="customerId">Global müşteri.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, Guid>> GetLastVisitStaffAsync(Guid customerId, CancellationToken ct);
 
     /// <summary>Prim satırları için randevu kalemi bilgisi (toplu, tek sorgu; anahtar kalem kimliği); markada olmayan kalem yer almaz.</summary>
     /// <param name="brandId">Marka.</param>

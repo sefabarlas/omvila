@@ -4147,6 +4147,7 @@ paths:
               example:
                 status: Active
                 accountEmailMasked: 'de***@gmail.com'
+                accountEmail: defne.kaya@gmail.com
                 connectedUtc: '2026-11-12T08:30:00Z'
                 lastSyncedUtc: '2026-11-25T09:05:00Z'
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -5521,6 +5522,7 @@ paths:
                     hasBooked: true
                     savedUtc: null
                     lastVisitOn: '2026-11-12'
+                    lastStaffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01
                     branches:
                       - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01, name: Kadıköy, district: Kadıköy }
                     activePackages:
@@ -8048,14 +8050,25 @@ components:
         birthYear: { type: [integer, 'null'] }
         visitCount: { type: integer, example: 12 }
         noShowCount: { type: integer, example: 0 }
-        lastVisitOn: { type: [string, 'null'], format: date }
+        lastVisitOn: { type: [string, 'null'], format: date, description: Son tamamlanan ziyaretin günü }
+        lastVisitNoShowOn:
+          type: [string, 'null']
+          format: date
+          example: null
+          description: |
+            Son sonuçlanan randevu (Tamamlandı veya Gelmedi, başlangıca göre en yenisi) gelmedi ise o randevunun günü (markanın
+            saat diliminde); değilse null. Doluysa listede son ziyaret bu günle ve "(gelmedi)" ekiyle gösterilir ("Bugün (gelmedi)").
         nextAppointmentUtc: { type: [string, 'null'], format: date-time }
         totalSpent: { $ref: '#/components/schemas/Money' }
         isNew: { type: boolean }
         isNoShowRisk: { type: boolean }
         tags:
           type: array
-          items: { type: string, example: Düzenli }
+          description: |
+            Hesaplanan sistem etiketleri (saklanmaz; alan-modeli.md § Tag): "Düzenli", "Yeni", "Paketli" (Active ve kalan seansı
+            olan en az bir paket), "N kez gelmedi" (gelmeme riski).
+          items: { type: string }
+          example: [Düzenli, Paketli]
         notes: { type: [string, 'null'] }
     CustomerAppointmentRow:
       type: object
@@ -8071,11 +8084,27 @@ components:
           type: array
           items: { type: string }
           example: [Boya, Fön]
+        items:
+          type: array
+          description: Kalemler serviceNames ile aynı sırada; paketten düşülen kalem "Fön (paket)" gösterilir
+          items: { $ref: '#/components/schemas/CustomerAppointmentRowItem' }
+          example:
+            - { serviceName: Boya, fromPackage: false }
+            - { serviceName: Fön, fromPackage: true }
         staffNames:
           type: array
           items: { type: string }
           example: [Defne Kaya]
         total: { $ref: '#/components/schemas/Money' }
+        payable:
+          $ref: '#/components/schemas/Money'
+          description: Tutar sütunu; total'dan paketten düşülen (iptal edilmemiş) kalemler çıkarılmış hâli ("Fön (paket) · 0 ₺")
+    CustomerAppointmentRowItem:
+      type: object
+      required: [serviceName, fromPackage]
+      properties:
+        serviceName: { type: string, example: Fön }
+        fromPackage: { type: boolean, description: Kalem müşterinin paketinden düşüldü }
     CustomerCreate:
       type: object
       required: [fullName, phone]
@@ -10249,6 +10278,12 @@ components:
         hasBooked: { type: boolean, description: Bu markada müşteri kaydı (randevu) var }
         savedUtc: { type: [string, 'null'], format: date-time, description: QR veya bağlantıyla eklendiği an (CustomerSavedBrand); yalnız randevuyla gelen markada null }
         lastVisitOn: { type: [string, 'null'], format: date, description: '"son ziyaret 12 Kas" (son tamamlanan randevu, şubenin yerel günü)' }
+        lastStaffId:
+          type: [string, 'null']
+          format: uuid
+          description: |
+            YRPersonel "· son randevunuz onunla": müşterinin bu markadaki en son gelinen veya tamamlanan randevusunun (CheckedIn, Completed; başlangıca göre)
+            ilk kalemindeki personel. Böyle randevu yoksa boş. İstemci yalnız bu personel katalogda varsa ipucunu gösterir.
         branches:
           type: array
           description: Şubeler ("Kadıköy", "Online ve Şişli")
@@ -10899,6 +10934,13 @@ components:
           description: NotConnected = bağlantı yok; TokenExpired = "Google Takvim bağlantısı koptu"
           enum: [NotConnected, Active, TokenExpired, Revoked]
         accountEmailMasked: { type: [string, 'null'], description: Bağlı Google hesabı (maskeli) }
+        accountEmail:
+          type: [string, 'null']
+          format: email
+          description: |
+            Bağlı Google hesabının tam adresi (Personel → Google Takvim kartı). Yalnız bu yanıtta, yani oturumdaki kullanıcının kendi bağlantısında döner;
+            diğer personelin adresi hiçbir yanıtta yoktur (StaffDetail.googleCalendarStatus yalnız durum). Yalnız status = Active iken; bu alan eklenmeden önce
+            kurulmuş bağlantıda ve sağlayıcı adresi vermediyse boş (istemci accountEmailMasked'ı gösterir).
         connectedUtc: { type: [string, 'null'], format: date-time, description: Bağlandığı an }
         lastSyncedUtc: { type: [string, 'null'], format: date-time, description: Son başarılı aktarım }
     GoogleCalendarConnectUrl:

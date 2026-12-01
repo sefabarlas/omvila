@@ -72,7 +72,12 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
         connected.Status.ShouldBe(200, connected.Body.ToString());
         connected.Body.GetProperty("status").GetString().ShouldBe("Active");
         connected.Body.GetProperty("accountEmailMasked").GetString().ShouldBe("pe***@ornek.com");
-        (await _api.GetAsync(Path, _token)).Body.GetProperty("status").GetString().ShouldBe("Active");
+        connected.Body.GetProperty("accountEmail").GetString().ShouldBe("personel@ornek.com", "kendi bağlantısında tam adres (T-138)");
+        var status = await _api.GetAsync(Path, _token);
+        status.Body.GetProperty("status").GetString().ShouldBe("Active");
+        status.Body.GetProperty("accountEmail").GetString().ShouldBe("personel@ornek.com");
+        var staff = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        staff.Body.ToString().ShouldNotContain("personel@ornek.com", Case.Insensitive, "personel ayrıntısı adres taşımaz");
         var stored = await _api.ScalarAsync<string>("SELECT encode(access_token_encrypted, 'escape') || encode(refresh_token_encrypted, 'escape') FROM integrations.calendar_links");
         stored.ShouldNotContain("fake-", Case.Sensitive, "jetonlar şifreli");
 
@@ -146,6 +151,7 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
 
         var broken = await _api.GetAsync(Path, _token);
         broken.Body.GetProperty("status").GetString().ShouldBe("TokenExpired", "Google Takvim bağlantısı koptu");
+        broken.Body.TryGetProperty("accountEmail", out _).ShouldBeFalse("tam adres yalnız Active iken");
         (await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token)).Body.GetProperty("googleCalendarStatus").GetString().ShouldBe("TokenExpired");
 
         // Yenileme de reddedilirse bağlantı kopuk kalır; yeniden bağlanınca Active ve randevular yeniden yazılır.
@@ -155,8 +161,11 @@ public sealed class GoogleCalendarTests(PostgresFixture db) : IAsyncLifetime
         Store.Events.Count.ShouldBe(1);
 
         (await _api.SendAsync(HttpMethod.Delete, Path, null, _token)).Status.ShouldBe(204);
-        (await _api.GetAsync(Path, _token)).Body.GetProperty("status").GetString().ShouldBe("Revoked");
-        (await _api.ScalarAsync<bool>("SELECT access_token_encrypted IS NULL AND refresh_token_encrypted IS NULL FROM integrations.calendar_links")).ShouldBeTrue();
+        var revoked = await _api.GetAsync(Path, _token);
+        revoked.Body.GetProperty("status").GetString().ShouldBe("Revoked");
+        revoked.Body.TryGetProperty("accountEmail", out _).ShouldBeFalse("tam adres yalnız Active iken");
+        (await _api.ScalarAsync<bool>(
+            "SELECT access_token_encrypted IS NULL AND refresh_token_encrypted IS NULL AND account_email IS NULL FROM integrations.calendar_links")).ShouldBeTrue("kesince jetonlar ve tam adres silinir");
         Store.Events.Count.ShouldBe(1, "aktarılmış olaylar silinmez");
         (await _api.SendAsync(HttpMethod.Delete, Path, null, _token)).Status.ShouldBe(204, "idempotent");
     }

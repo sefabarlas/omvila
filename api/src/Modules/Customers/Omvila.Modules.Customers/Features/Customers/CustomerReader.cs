@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using NodaTime;
 using Omvila.Modules.Customers.Domain;
 using Omvila.Modules.Customers.Infrastructure;
+using Omvila.Modules.Sales.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Customers.Features.Customers;
@@ -10,7 +11,7 @@ namespace Omvila.Modules.Customers.Features.Customers;
 /// Müşteri listesi ve kartı okuma (Musteriler, MusteriKarti). Yalnız markanın kartları; global kişiden yalnız telefon.
 /// Birleştirmeyle arşivlenen kart hiç görünmez (404); anonimleştirilen kart listede ve aramada yoktur, kartı "Silinmiş müşteri" olarak açılır.
 /// </summary>
-internal sealed class CustomerReader(CustomersDbContext db)
+internal sealed class CustomerReader(CustomersDbContext db, ICustomerPackageBadges packages)
 {
     public const int DefaultLimit = 50;
     public const int MaxLimit = 100;
@@ -87,13 +88,7 @@ internal sealed class CustomerReader(CustomersDbContext db)
             return Error.Validation(errors);
         }
 
-        // "Paketi olan": paketler Sales modülüyle gelecek (T-46); o zamana kadar hiçbir müşteri bu filtreye girmez.
-        if (parsedFilter == CustomerListFilter.WithPackage)
-        {
-            return new CustomerList([], null);
-        }
-
-        var query = Filter(Search(ListedRows(brandId), term), parsedFilter, view);
+        var query = await FilterAsync(brandId, Search(ListedRows(brandId), term), parsedFilter, view, ct);
         if (after is { } a)
         {
             query = After(query, a);
@@ -145,6 +140,19 @@ internal sealed class CustomerReader(CustomersDbContext db)
         }
 
         return rows.Where(_ => false);
+    }
+
+    /// <summary>Süzgeç; "Paketi olan" (Active ve kalan seansı olan paket; T-137) kart kimlikleri Sales'ten okunur.</summary>
+    internal async Task<IQueryable<CustomerRow>> FilterAsync(
+        Guid brandId, IQueryable<CustomerRow> rows, CustomerListFilter filter, CustomerViewContext view, CancellationToken ct)
+    {
+        if (filter != CustomerListFilter.WithPackage)
+        {
+            return Filter(rows, filter, view);
+        }
+
+        var holders = (await packages.ListCustomersWithActivePackageAsync(brandId, null, ct)).ToArray();
+        return rows.Where(r => holders.Contains(r.Id));
     }
 
     internal static IQueryable<CustomerRow> Filter(IQueryable<CustomerRow> rows, CustomerListFilter filter, CustomerViewContext view)

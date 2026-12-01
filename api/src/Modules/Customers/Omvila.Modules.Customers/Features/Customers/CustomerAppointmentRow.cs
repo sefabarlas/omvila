@@ -12,4 +12,6 @@ internal sealed record CustomerAppointmentRow(
     string DisplayStatus,
     IReadOnlyList<string> ServiceNames,
     IReadOnlyList<string> StaffNames,
-    Money Total);
+    Money Total,
+    IReadOnlyList<CustomerAppointmentRowItem> Items,
+    Money Payable);

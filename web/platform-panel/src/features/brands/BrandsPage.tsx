@@ -1,5 +1,5 @@
 import { formatCount } from '@omvila/ui-web/format';
-import { Button, DataTable, EmptyState, FilterChips, PersonCell } from '@omvila/ui-web/panel';
+import { Button, DataTable, EmptyState, FilterChips } from '@omvila/ui-web/panel';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { ChevronRight, Search, Store } from 'lucide-react';
@@ -9,6 +9,7 @@ import { Page } from '@/shared/Page';
 import { QueryState } from '@/shared/QueryState';
 import { brandsQuery } from './api';
 import { BrandBadge } from './BrandBadge';
+import { BrandCell } from './BrandCell';
 import styles from './Brands.module.css';
 import { brandFilters, brandStatusBadge, brandSubtitle } from './labels';
 import type { BrandFilter, BrandListItem } from './labels';
@@ -82,7 +83,7 @@ export function BrandsPage({ filter, q }: { filter: BrandFilter; q: string }) {
                 key: 'name',
                 label: 'Marka',
                 render: (brand) => (
-                  <PersonCell
+                  <BrandCell
                     name={brand.name}
                     detail={brandSubtitle(brand.industryCode, brand.city)}
                   />

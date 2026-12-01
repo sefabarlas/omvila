@@ -10,4 +10,13 @@ public interface ICustomerPackageBadges
     /// <param name="brandCustomerIds">Müşterinin markalardaki kartları.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<IReadOnlyDictionary<Guid, IReadOnlyList<PackageBadge>>> ListActiveAsync(IReadOnlyCollection<Guid> brandCustomerIds, CancellationToken ct);
+
+    /// <summary>
+    /// Panel müşteri listesi "Paketli" sistem etiketi ve "Paketi olan" süzgeci (alan-modeli.md § Tag; sozluk.md § Müşteri listesi
+    /// filtreleri): markada Active ve kalan seansı olan en az bir paketi bulunan kartlar. Çağıranın kiracı bağlamında çalışır.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="brandCustomerIds">Bakılacak kartlar; null = markanın bütün kartları.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlySet<Guid>> ListCustomersWithActivePackageAsync(Guid brandId, IReadOnlyCollection<Guid>? brandCustomerIds, CancellationToken ct);
 }

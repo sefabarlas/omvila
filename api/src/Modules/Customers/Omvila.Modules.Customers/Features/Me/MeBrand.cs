@@ -13,6 +13,7 @@ namespace Omvila.Modules.Customers.Features.Me;
 /// <param name="HasBooked">Bu markada müşteri kaydı var.</param>
 /// <param name="SavedUtc">QR veya bağlantıyla eklendiği an.</param>
 /// <param name="LastVisitOn">Son ziyaret (şubenin yerel günü).</param>
+/// <param name="LastStaffId">Son gelinen veya tamamlanan randevunun personeli ("son randevunuz onunla").</param>
 /// <param name="Branches">Şubeler.</param>
 /// <param name="ActivePackages">"Fön paketiniz var" rozeti.</param>
 internal sealed record MeBrand(
@@ -25,5 +26,6 @@ internal sealed record MeBrand(
     bool HasBooked,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? SavedUtc,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] LocalDate? LastVisitOn,
+    Guid? LastStaffId,
     IReadOnlyList<MeBranchRef> Branches,
     IReadOnlyList<MeBrandPackageBadge> ActivePackages);

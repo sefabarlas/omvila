@@ -100,6 +100,7 @@ import 'package:omvila_api/src/model/credit_package_list.dart';
 import 'package:omvila_api/src/model/credit_purchase_instructions.dart';
 import 'package:omvila_api/src/model/credit_purchase_request.dart';
 import 'package:omvila_api/src/model/customer_appointment_row.dart';
+import 'package:omvila_api/src/model/customer_appointment_row_item.dart';
 import 'package:omvila_api/src/model/customer_cancel_request.dart';
 import 'package:omvila_api/src/model/customer_create.dart';
 import 'package:omvila_api/src/model/customer_deletion_preview.dart';
@@ -597,6 +598,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'CustomerAppointmentRow':
           return CustomerAppointmentRow.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerAppointmentRowItem':
+          return CustomerAppointmentRowItem.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerCancelRequest':
           return CustomerCancelRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerCreate':

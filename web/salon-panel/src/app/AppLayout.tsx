@@ -10,13 +10,8 @@ import { BranchContext } from './branch';
 import styles from './AppLayout.module.css';
 import { menuIcons } from './menu-icons';
 import { activeMenuKey, isPersonalView, visibleMenu } from './menu';
+import { roleLabels } from './roles';
 import { useSession } from './session';
-
-const roleLabels: Record<string, string> = {
-  Owner: 'İşletme sahibi',
-  BranchManager: 'Şube yöneticisi',
-  Staff: 'Personel',
-};
 
 /** Oturumlu panel düzeni: izinle süzülmüş kenar menü, abonelik şeridi, sayfa içeriği. */
 export function AppLayout() {

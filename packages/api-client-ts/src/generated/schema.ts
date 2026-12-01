@@ -4840,13 +4840,31 @@ export interface components {
             visitCount: number;
             /** @example 0 */
             noShowCount: number;
-            /** Format: date */
+            /**
+             * Format: date
+             * @description Son tamamlanan ziyaretin günü
+             */
             lastVisitOn?: string | null;
+            /**
+             * Format: date
+             * @description Son sonuçlanan randevu (Tamamlandı veya Gelmedi, başlangıca göre en yenisi) gelmedi ise o randevunun günü (markanın
+             *     saat diliminde); değilse null. Doluysa listede son ziyaret bu günle ve "(gelmedi)" ekiyle gösterilir ("Bugün (gelmedi)").
+             * @example null
+             */
+            lastVisitNoShowOn?: string | null;
             /** Format: date-time */
             nextAppointmentUtc?: string | null;
             totalSpent?: components["schemas"]["Money"];
             isNew?: boolean;
             isNoShowRisk?: boolean;
+            /**
+             * @description Hesaplanan sistem etiketleri (saklanmaz; alan-modeli.md § Tag): "Düzenli", "Yeni", "Paketli" (Active ve kalan seansı
+             *     olan en az bir paket), "N kez gelmedi" (gelmeme riski).
+             * @example [
+             *       "Düzenli",
+             *       "Paketli"
+             *     ]
+             */
             tags: string[];
             notes?: string | null;
         };
@@ -4868,12 +4886,34 @@ export interface components {
              */
             serviceNames: string[];
             /**
+             * @description Kalemler serviceNames ile aynı sırada; paketten düşülen kalem "Fön (paket)" gösterilir
+             * @example [
+             *       {
+             *         "serviceName": "Boya",
+             *         "fromPackage": false
+             *       },
+             *       {
+             *         "serviceName": "Fön",
+             *         "fromPackage": true
+             *       }
+             *     ]
+             */
+            items?: components["schemas"]["CustomerAppointmentRowItem"][];
+            /**
              * @example [
              *       "Defne Kaya"
              *     ]
              */
             staffNames: string[];
             total: components["schemas"]["Money"];
+            /** @description Tutar sütunu; total'dan paketten düşülen (iptal edilmemiş) kalemler çıkarılmış hâli ("Fön (paket) · 0 ₺") */
+            payable?: components["schemas"]["Money"];
+        };
+        CustomerAppointmentRowItem: {
+            /** @example Fön */
+            serviceName: string;
+            /** @description Kalem müşterinin paketinden düşüldü */
+            fromPackage: boolean;
         };
         CustomerCreate: {
             fullName: string;
@@ -7599,6 +7639,12 @@ export interface components {
              * @description "son ziyaret 12 Kas" (son tamamlanan randevu, şubenin yerel günü)
              */
             lastVisitOn: string | null;
+            /**
+             * Format: uuid
+             * @description YRPersonel "· son randevunuz onunla": müşterinin bu markadaki en son gelinen veya tamamlanan randevusunun (CheckedIn, Completed; başlangıca göre)
+             *     ilk kalemindeki personel. Böyle randevu yoksa boş. İstemci yalnız bu personel katalogda varsa ipucunu gösterir.
+             */
+            lastStaffId?: string | null;
             /** @description Şubeler ("Kadıköy", "Online ve Şişli") */
             branches: components["schemas"]["MeBranchRef"][];
             activePackages: components["schemas"]["MeBrandPackageBadge"][];
@@ -8542,6 +8588,13 @@ export interface components {
             status: "NotConnected" | "Active" | "TokenExpired" | "Revoked";
             /** @description Bağlı Google hesabı (maskeli) */
             accountEmailMasked?: string | null;
+            /**
+             * Format: email
+             * @description Bağlı Google hesabının tam adresi (Personel → Google Takvim kartı). Yalnız bu yanıtta, yani oturumdaki kullanıcının kendi bağlantısında döner;
+             *     diğer personelin adresi hiçbir yanıtta yoktur (StaffDetail.googleCalendarStatus yalnız durum). Yalnız status = Active iken; bu alan eklenmeden önce
+             *     kurulmuş bağlantıda ve sağlayıcı adresi vermediyse boş (istemci accountEmailMasked'ı gösterir).
+             */
+            accountEmail?: string | null;
             /**
              * Format: date-time
              * @description Bağlandığı an
@@ -14672,6 +14725,7 @@ export interface operations {
                      * @example {
                      *       "status": "Active",
                      *       "accountEmailMasked": "de***@gmail.com",
+                     *       "accountEmail": "defne.kaya@gmail.com",
                      *       "connectedUtc": "2026-11-12T08:30:00Z",
                      *       "lastSyncedUtc": "2026-11-25T09:05:00Z"
                      *     }
@@ -16360,6 +16414,7 @@ export interface operations {
                      *           "hasBooked": true,
                      *           "savedUtc": null,
                      *           "lastVisitOn": "2026-11-12",
+                     *           "lastStaffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01",
                      *           "branches": [
                      *             {
                      *               "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",

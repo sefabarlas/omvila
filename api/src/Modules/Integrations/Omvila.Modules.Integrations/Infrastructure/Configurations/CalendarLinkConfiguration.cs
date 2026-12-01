@@ -18,6 +18,7 @@ internal sealed class CalendarLinkConfiguration : IEntityTypeConfiguration<Calen
         builder.Property(x => x.Provider).HasMaxLength(20);
         builder.Property(x => x.ExternalCalendarId).HasMaxLength(256);
         builder.Property(x => x.AccountEmailMasked).HasMaxLength(200);
+        builder.Property(x => x.AccountEmail).HasMaxLength(320);
         builder.Property(x => x.Status).HasConversion<string>().HasMaxLength(20);
         // Personel başına tek bağlantı (yeniden bağlanınca aynı satır).
         builder.HasIndex(x => new { x.BrandId, x.StaffId }).IsUnique();

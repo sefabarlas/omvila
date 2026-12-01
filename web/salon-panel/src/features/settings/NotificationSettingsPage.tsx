@@ -7,6 +7,8 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useApi } from '@/app/api-context';
+import { useSelectedBranch } from '@/app/branch';
+import { roleLabels } from '@/app/roles';
 import { useSession } from '@/app/session';
 import { CreditPurchaseModal } from '@/features/subscription/CreditPurchaseModal';
 import { ConflictBanner } from '@/shared/ConflictBanner';
@@ -115,7 +117,15 @@ export function NotificationSettingsPage() {
   const [editing, setEditing] = useState<string | null>(null);
   const [senderOpen, setSenderOpen] = useState(false);
   const [buying, setBuying] = useState(false);
-  const { can } = useSession();
+  const { session, can } = useSession();
+  const { branchId } = useSelectedBranch();
+  // Üst bar bağlamı tasarımdaki gibi şube · rol: "Kadıköy · işletme sahibi".
+  const context = [
+    session.branches.find((b) => b.id === branchId)?.name ?? session.branches[0]?.name,
+    roleLabels[session.membership.role]?.toLocaleLowerCase('tr'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -180,7 +190,7 @@ export function NotificationSettingsPage() {
 
   return (
     <SettingsLayout
-      context="Bildirimler ve SMS"
+      context={context}
       formId={formId}
       saving={update.isPending}
       extraAction={

@@ -26,6 +26,8 @@ class GoogleCalendarConnection {
 
      this.accountEmailMasked,
 
+     this.accountEmail,
+
      this.connectedUtc,
 
      this.lastSyncedUtc,
@@ -55,6 +57,19 @@ class GoogleCalendarConnection {
 
 
   final String? accountEmailMasked;
+
+
+
+      /// Bağlı Google hesabının tam adresi (Personel → Google Takvim kartı). Yalnız bu yanıtta, yani oturumdaki kullanıcının kendi bağlantısında döner; diğer personelin adresi hiçbir yanıtta yoktur (StaffDetail.googleCalendarStatus yalnız durum). Yalnız status = Active iken; bu alan eklenmeden önce kurulmuş bağlantıda ve sağlayıcı adresi vermediyse boş (istemci accountEmailMasked'ı gösterir). 
+  @JsonKey(
+    
+    name: r'accountEmail',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? accountEmail;
 
 
 
@@ -90,6 +105,7 @@ class GoogleCalendarConnection {
     bool operator ==(Object other) => identical(this, other) || other is GoogleCalendarConnection &&
       other.status == status &&
       other.accountEmailMasked == accountEmailMasked &&
+      other.accountEmail == accountEmail &&
       other.connectedUtc == connectedUtc &&
       other.lastSyncedUtc == lastSyncedUtc;
 
@@ -97,6 +113,7 @@ class GoogleCalendarConnection {
     int get hashCode =>
         status.hashCode +
         (accountEmailMasked == null ? 0 : accountEmailMasked.hashCode) +
+        (accountEmail == null ? 0 : accountEmail.hashCode) +
         (connectedUtc == null ? 0 : connectedUtc.hashCode) +
         (lastSyncedUtc == null ? 0 : lastSyncedUtc.hashCode);
 

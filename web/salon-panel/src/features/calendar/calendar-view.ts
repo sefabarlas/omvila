@@ -1,5 +1,6 @@
 // Takvim yanıtını (CalendarView) ui-web/calendar sunum verisine çevirir; özet blokları aynı veriden hesaplanır.
 // Saatler şubenin saat dilimiyle (yanıttaki timeZone) hesaplanır; cihaz saat dilimi kullanılmaz.
+import type { components } from '@omvila/api-client-ts';
 import { formatDate, formatDuration, formatTime } from '@omvila/ui-web/format';
 import { displayStatus } from '@omvila/ui-web/status';
 import type { StatusKey } from '@omvila/ui-web/status';
@@ -217,6 +218,42 @@ export function weekLabel(days: readonly string[]): string {
   }
 
   return `${formatDate(first, 'dayMonth')}–${formatDate(last, 'dayMonth')}`;
+}
+
+/**
+ * Gün görünümünün üst bar tarihi, yıllı (Main: "Salı, 25 Kasım 2026"). Gün şubenin yerel günüdür (yyyy-aa-gg);
+ * ui-web'de yıllı panel biçimi olmadığından panel biçimine yıl eklenir.
+ */
+export function dayContextDate(date: string): string {
+  return `${formatDate(date, 'panel')} ${date.slice(0, 4)}`;
+}
+
+type BranchOverride = components['schemas']['WorkingHoursOverride'];
+
+/**
+ * Kapalı günün gerekçesi (TakvimKapali: "Pazar haftalık kapalı gün."): sunucu closureNote verirse o; o gün kapalı
+ * özel gün varsa "Özel kapalı gün: Yılbaşı."; yoksa haftalık kapalı gün. Özel günler yüklenmediyse null.
+ */
+export function closureReason(
+  date: string,
+  day: CalendarDay | undefined,
+  overrides: readonly BranchOverride[] | undefined,
+): string | null {
+  const sentence = (text: string) => (text.endsWith('.') ? text : `${text}.`);
+  if (day?.closureNote) {
+    return sentence(day.closureNote);
+  }
+
+  if (!overrides) {
+    return null;
+  }
+
+  const special = overrides.find((o) => o.date === date && o.isClosed);
+  if (special) {
+    return special.note ? sentence(`Özel kapalı gün: ${special.note}`) : 'Özel kapalı gün.';
+  }
+
+  return `${formatDate(date, 'weekday')} haftalık kapalı gün.`;
 }
 
 export interface CalendarSummary {

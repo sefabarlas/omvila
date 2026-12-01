@@ -93,6 +93,11 @@ namespace Omvila.Modules.Integrations.Infrastructure.Migrations
                         .HasColumnType("bytea")
                         .HasColumnName("access_token_encrypted");
 
+                    b.Property<string>("AccountEmail")
+                        .HasMaxLength(320)
+                        .HasColumnType("character varying(320)")
+                        .HasColumnName("account_email");
+
                     b.Property<string>("AccountEmailMasked")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")

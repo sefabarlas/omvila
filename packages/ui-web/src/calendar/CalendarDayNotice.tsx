@@ -50,6 +50,32 @@ export interface CalendarEmptyDayProps {
   className?: string;
 }
 
+export interface CalendarClosedBannerProps {
+  /** "Salon bugün kapalı." */
+  title: string;
+  /** Gerekçe veriden: "Pazar haftalık kapalı gün. Online randevu sayfasında bu gün seçilemez." */
+  children?: ReactNode;
+  className?: string;
+}
+
+/**
+ * Kapalı gün şeridi (salon-paneli/TakvimKapali): nötr zemin, takvim-kapalı ikonu, gerekçe cümlesi. Bilgi şeridi
+ * (mavi) değildir; kapalı gün hata veya uyarı değil, haftalık düzenin parçasıdır.
+ */
+export function CalendarClosedBanner({ title, children, className }: CalendarClosedBannerProps) {
+  return (
+    <div role="status" className={classNames(styles.closedBanner, className)}>
+      <span className={styles.closedBannerIcon} aria-hidden="true">
+        <CalendarX2 size={16} />
+      </span>
+      <div className={styles.closedBannerText}>
+        <strong className={styles.closedBannerTitle}>{title}</strong>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /** Çalışma saati olmayan gün (salon-paneli/TakvimBos): düz kart, ızgara çizilmez. */
 export function CalendarEmptyDay({
   title,

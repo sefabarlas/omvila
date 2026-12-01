@@ -33,7 +33,7 @@ public sealed class IntegrationsDemoData
     public bool IsFakeProvider => string.Equals(_options.Provider, CalendarOptions.FakeProvider, StringComparison.Ordinal);
 
     /// <summary>Etkin bağlantı (callback sonrası gibi). Dönüş: yazıldı mı.</summary>
-    public async Task<bool> ConnectAsync(Guid brandId, Guid staffId, Guid userId, string accountEmailMasked, Instant now, CancellationToken ct)
+    public async Task<bool> ConnectAsync(Guid brandId, Guid staffId, Guid userId, string accountEmail, string accountEmailMasked, Instant now, CancellationToken ct)
     {
         if (!IsFakeProvider)
         {
@@ -42,7 +42,7 @@ public sealed class IntegrationsDemoData
 
         var link = CalendarLink.Create(_ids.New(), brandId, staffId, userId);
         link.Connect(
-            userId, _ids.New(), "primary", accountEmailMasked,
+            userId, _ids.New(), "primary", accountEmail, accountEmailMasked,
             _protector.Protect(link.Id, $"fake-access-demo-{link.Id:N}"), _protector.Protect(link.Id, $"fake-refresh-demo-{link.Id:N}"), now + TokenLifetime, now);
         _db.CalendarLinks.Add(link);
         await _db.SaveChangesAsync(ct);

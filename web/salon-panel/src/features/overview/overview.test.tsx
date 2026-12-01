@@ -171,3 +171,40 @@ describe('gelmedi satırı', () => {
     expect(within(attention).queryByRole('button', { name: /Geldiyse geri al/ })).toBeNull();
   });
 });
+
+// Kural: salon-panel/AGENTS.md § Düzen (üst barda tek primary eylem), salon-paneli/GenelBakis ve GenelBakisBos
+// ("Randevu ekle"), dilim-02 kabul kriteri 17 (salt okunurda pasif ve nedeni yazar).
+describe('üst bar "Randevu ekle"', () => {
+  const active = sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } });
+
+  it('yeni randevu penceresini açar', async () => {
+    renderApp('/', { session: active });
+    await userEvent.click(await screen.findByRole('button', { name: 'Randevu ekle' }));
+    expect(await screen.findByRole('dialog', { name: 'Yeni randevu' })).toBeTruthy();
+  });
+
+  it('salt okunur abonelikte pasif ve nedeni yazar', async () => {
+    renderApp('/', {
+      session: sessionFixture({
+        brand: { ...sessionFixture().brand, status: 'Active' },
+        subscription: { status: 'ReadOnly', trialEndsOn: null },
+      }),
+    });
+    const button = await screen.findByRole('button', { name: 'Randevu ekle' });
+    expect(button.hasAttribute('disabled')).toBe(true);
+    expect(screen.getByText('Abonelik salt okunur; yeni randevu eklenemez.')).toBeTruthy();
+  });
+
+  it('appointment.create izni yoksa görünmez', async () => {
+    renderApp('/', {
+      session: sessionFixture({
+        permissions: ['report.view', 'calendar.view', 'customer.view'],
+        membership: { role: 'BranchManager', branchIds: [], staffId: null },
+        brand: { ...sessionFixture().brand, status: 'Active' },
+      }),
+      calendar: { empty: true },
+    });
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('button', { name: 'Randevu ekle' })).toBeNull();
+  });
+});
