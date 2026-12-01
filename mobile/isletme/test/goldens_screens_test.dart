@@ -152,8 +152,9 @@ void main() {
     Map<String, Object?> customer,
     Map<String, Object?> history, {
     bool withPackage = true,
+    Map<String, Object?> sessionJson = ownerSessionJson,
   }) => [
-    ...base(),
+    ...base(sessionJson: sessionJson),
     customerProvider.overrideWith(
       (ref, id) => CustomerSummary.fromJson(customer),
     ),
@@ -179,7 +180,13 @@ void main() {
   screenGoldenTest(
     'Müşteri kartı yeni',
     fileName: 'musteri_karti_yeni',
-    overrides: card(denizJson(), denizAppointmentsJson(), withPackage: false),
+    // Oturumdaki personelin (Can) randevusu: alt satır "Saç kesimi · sizinle".
+    overrides: card(
+      denizJson(),
+      denizAppointmentsJson(),
+      withPackage: false,
+      sessionJson: staffSessionJson,
+    ),
     builder: (_) => const CustomerCardScreen(customerId: denizId),
   );
 

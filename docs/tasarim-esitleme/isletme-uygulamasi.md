@@ -169,7 +169,7 @@ Fark yok (yalnız Ortak 1).
 | 3 | "Not ekle" yok | bilinçli | T-111 (3) |
 | 4 | "Randevu ver" + Ara + SMS eylem satırı eklendi; tasarımda yeni müşteri kartında yok | **karar: uygulama kalır** | T-111 (3) "Randevu ver"i anlatıyor ama yeni kartta gösterilmesini ayrıca belirtmiyor · **Karar (1 Ara 2026):** yeni müşteri kartında da eylem satırı |
 | 5 | "İlk ziyareti bugün 12:00" → "İlk ziyareti Bugün 12:00" (cümle ortasında büyük harf) | hata | Web'de aynı hata `inlineDayLabel` ile düzeltildi (dilim-05 "Bu PR'da düzeltilenler") |
-| 6 | Alt satır "Saç kesimi · sizinle" → "Saç kesimi · Can" | **karar: tasarıma dön** | Tasarım, personel oturumdaki kullanıcıysa "sizinle" yazıyor; uygulamada bu kural yok · **Karar (1 Ara 2026):** oturumdaki personelin randevusunda "sizinle" |
+| 6 | Alt satır "Saç kesimi · sizinle" → "Saç kesimi · Can" | **karar: tasarıma dön** | Tasarım, personel oturumdaki kullanıcıysa "sizinle" yazıyor; uygulamada bu kural yok · **Karar (1 Ara 2026):** oturumdaki personelin randevusunda "sizinle" · **Düzeltildi (1 Ara 2026):** sözleşmede `CustomerAppointmentRow.staffIds`; kartta oturumdaki personelin randevusu "sizinle" (T-141) |
 | 7 | Yıldız ikonu tasarımda tonlu kare kutuda → uygulamada çıplak ikon | hata (küçük) | Belgelenmemiş |
 
 ### Bildirimler
