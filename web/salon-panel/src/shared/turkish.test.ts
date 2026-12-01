@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  accusativeCount,
-  dative,
-  dativeCount,
-  genitive,
-  joinNames,
-  locativeTime,
-} from './turkish';
+import { accusativeCount, dative, dativeCount, genitive, joinNames, locativeTime } from './turkish';
 
 // Kural: tasarım eşitleme (MusteriKarti): çok hizmetli randevu "Boya ve Fön"; adlar küçültülmez.
 describe('ad listesi', () => {

@@ -15,7 +15,17 @@ import {
 import { branchToday } from '@omvila/ui-web/time';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { ChevronRight, Phone, Plus, Search, ShieldCheck, Upload, UserPlus, Users, X } from 'lucide-react';
+import {
+  ChevronRight,
+  Phone,
+  Plus,
+  Search,
+  ShieldCheck,
+  Upload,
+  UserPlus,
+  Users,
+  X,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
