@@ -67,11 +67,16 @@
   padding-left: calc(var(--bosluk-8) + var(--bosluk-0-5));
 }
 
+.hasPrefix {
+  padding-left: calc(var(--bosluk-3) + var(--bosluk-3));
+}
+
 .hasSuffix {
   padding-right: var(--bosluk-8);
 }
 
 .icon,
+.prefix,
 .suffix,
 .chevron {
   position: absolute;
@@ -82,6 +87,17 @@
 
 .icon {
   left: var(--bosluk-3);
+}
+
+/* Ön ek değerle aynı satırda okunur ("%30"): aynı boyut ve renk. */
+.prefix {
+  left: var(--bosluk-3);
+  color: var(--metin);
+  font-size: var(--yazi-govde-boyut);
+}
+
+.prefix:has(+ .input:disabled) {
+  color: var(--metin-devre-disi);
 }
 
 .suffix {

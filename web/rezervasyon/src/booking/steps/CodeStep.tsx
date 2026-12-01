@@ -1,5 +1,5 @@
 import { BookingButton } from '@omvila/ui-web/booking';
-import { ShieldAlert, ShieldCheck } from 'lucide-react';
+import { ClockAlert, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { StateBanner } from '@/components/StateBanner';
 import { requestOtp, verifyOtp } from '../booking-api';
@@ -117,7 +117,7 @@ export function CodeStep({
       {locked ? (
         <StateBanner
           tone="hata"
-          icon={<ShieldAlert size={20} />}
+          icon={<ClockAlert size={20} />}
           title="Çok fazla deneme yaptınız."
           description={`Güvenliğiniz için ${retry ? waitLabel(retry) : 'biraz'} sonra yeni kod isteyebilirsiniz.`}
         />

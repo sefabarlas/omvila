@@ -146,7 +146,11 @@ class KahramanKarti extends ConsumerWidget {
                     child: _KartButonu(
                       etiket: 'Yol tarifi',
                       ikon: LucideIcons.mapPin,
-                      zemin: onCard,
+                      // Main.png: açık temada beyaz yüzey, koyu temada açık
+                      // metin rengi (MainKoyu.png).
+                      zemin: Theme.of(context).brightness == Brightness.dark
+                          ? onCard
+                          : r.zeminYukseltilmis,
                       metin: r.blokMarka,
                       onPressed: () => _directions(context, ref),
                     ),

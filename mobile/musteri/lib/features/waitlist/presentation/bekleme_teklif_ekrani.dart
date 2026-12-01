@@ -12,6 +12,7 @@ import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
 import 'package:omvila_musteri/features/booking/presentation/booking_controller.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_musteri/shared/widgets/ic_sayfa.dart';
+import 'package:omvila_musteri/shared/widgets/kapat_dugmesi.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Teklifin kapanma nedeni.
@@ -264,14 +265,9 @@ class _BeklemeTeklifEkraniState extends ConsumerState<BeklemeTeklifEkrani> {
       appBar: AppBar(
         backgroundColor: r.zemin,
         surfaceTintColor: r.zemin,
-        leading: Padding(
-          padding: const EdgeInsets.all(OmvilaBosluk.bosluk2),
-          child: IconButton.filledTonal(
-            tooltip: 'Kapat',
-            style: IconButton.styleFrom(backgroundColor: r.zeminIkincil),
-            icon: Icon(LucideIcons.x, color: r.metin),
-            onPressed: () => context.go(Routes.randevularim),
-          ),
+        leadingWidth: KapatDugmesi.genislik,
+        leading: KapatDugmesi(
+          onPressed: () => context.go(Routes.randevularim),
         ),
       ),
       body: body,
@@ -393,6 +389,7 @@ class _Teklif extends StatelessWidget {
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
         GrupKarti(
+          ayirici: GrupAyirici.icten,
           children: [
             for (final (label, value) in rows)
               Padding(

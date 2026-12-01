@@ -67,6 +67,10 @@ internal sealed class NotificationMessage
 
     public const string PushChannel = "Push";
 
+    public const string EmailChannel = "Email";
+
+    public bool IsEmail => ChannelPlan is [EmailChannel];
+
     public const string SmsChannel = "Sms";
 
     /// <summary>
@@ -100,6 +104,23 @@ internal sealed class NotificationMessage
             ReferenceType = referenceType,
             ReferenceId = referenceId,
             TemplateVariant = templateVariant,
+        };
+
+    /// <summary>Zamanlanmış e-posta satırı (T-150); alıcı adresi değerlerdedir (<c>eposta</c>).</summary>
+    public static NotificationMessage ForEmail(
+        Guid id, Guid brandId, string eventCode, string payload, Instant now, Instant scheduledUtc, string? referenceType, Guid? referenceId) => new()
+        {
+            Id = id,
+            BrandId = brandId,
+            EventCode = eventCode,
+            RecipientType = EmailChannel,
+            ChannelPlan = [EmailChannel],
+            Payload = payload,
+            ScheduledUtc = scheduledUtc,
+            CreatedUtc = now,
+            Status = NotificationStatus.Pending,
+            ReferenceType = referenceType,
+            ReferenceId = referenceId,
         };
 
     /// <summary>İşletme kullanıcısına push satırı (bildirimler.md § İşletme olayları); SMS'e düşmez.</summary>
@@ -139,7 +160,7 @@ internal sealed class NotificationMessage
         EnsurePending();
         AttemptCount++;
         RenderedBody = body;
-        ChannelUsed = SmsChannel;
+        ChannelUsed = IsEmail ? EmailChannel : SmsChannel;
         ProviderMessageId = providerMessageId;
         CreditsConsumed = credits;
         FailureReason = null;

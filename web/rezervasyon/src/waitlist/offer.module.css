@@ -119,11 +119,12 @@
   align-items: center;
 }
 
+/* Kartın en baskın öğesi: tasarımda metrik ölçeğin yaklaşık 16/9 katı (rezervasyon-sayfasi/BeklemeTeklif). */
 .clock {
   margin: var(--bosluk-2) 0 0;
-  font-size: var(--yazi-metrik-boyut);
+  font-size: calc(var(--yazi-metrik-boyut) * 16 / 9);
   font-weight: 800;
-  line-height: var(--yazi-metrik-satir);
+  line-height: calc(var(--yazi-metrik-satir) * 16 / 9);
   letter-spacing: var(--yazi-metrik-harf);
   font-variant-numeric: tabular-nums;
 }
