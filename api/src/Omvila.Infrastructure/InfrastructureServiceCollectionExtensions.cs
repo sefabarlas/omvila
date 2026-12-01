@@ -101,7 +101,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IValidateOptions<EmailOptions>, FakeProviderOptionsValidator>();
         services.AddOptions<EmailOptions>()
             .Bind(configuration.GetSection(EmailOptions.Section))
-            .Validate(o => o.IsValid(), "E-posta ayarları eksik veya geçersiz (appsettings \"Email\": Provider boş, Fake veya Smtp).")
+            .Validate(o => o.IsValid(), "E-posta ayarları eksik veya geçersiz (appsettings \"Email\": Provider boş, Fake veya Smtp; Smtp'de Host, Port (465 değil: doğrudan TLS desteklenmez, 587 + EnableSsl), UserName varsa Password).")
             .ValidateOnStart();
         services.AddSingleton<FakeEmailSender>();
         services.AddScoped<IEmailSender>(sp => CreateEmailSender(sp));
@@ -144,7 +144,7 @@ public static class InfrastructureServiceCollectionExtensions
         };
     }
 
-    // E-posta sağlayıcısı (T-05): boş → kapalı; Fake ortam izniyle (FakeProviderOptionsValidator); Smtp (Mailpit).
+    // E-posta sağlayıcısı (T-05): boş → kapalı; Fake ortam izniyle (FakeProviderOptionsValidator); Smtp (üretimde Zoho, yerelde Mailpit).
     private static IEmailSender CreateEmailSender(IServiceProvider services)
     {
         var options = services.GetRequiredService<IOptions<EmailOptions>>().Value;

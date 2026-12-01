@@ -1,6 +1,6 @@
 # design/: tasarım referansı (salt okunur)
 
-Tasarım başka bir çalışma alanında tamamlandı. Bu klasör kod yazan ajanlar için **referanstır**; burada değişiklik yapılmaz (`.claude/settings.json` düzenlemeyi engeller). Tasarım değişikliği tasarım oturumunda yapılır, sonra buraya yeni görüntüler kopyalanır.
+Bu klasör kod yazan ajanlar için **referanstır**. Asıl kaynak claude.ai tasarım tuvalleridir; görünümü değiştiren her iş önce tuvali, sonra buradaki görüntüleri günceller, kod en son gelir ([docs/standartlar/tasarim-akisi.md](../docs/standartlar/tasarim-akisi.md)). `ekranlar/` ve `ekran-envanteri.md` bu akışla düzenlenir; `tasarim-sistemleri/` yalnız ürün sahibi onayıyla değişir (`.claude/settings.json` düzenlemeyi engeller).
 
 | Yol | İçerik |
 |---|---|
@@ -12,4 +12,4 @@ Tasarım başka bir çalışma alanında tamamlandı. Bu klasör kod yazan ajanl
 
 Tokenların çalışan kopyası `packages/design-tokens/` içindedir. Kod yalnız oradan beslenir.
 
-Canlı tasarım tuvalleri (düzenlenebilir hâl) claude.ai hesabındaki artifact'lardadır. Bağlantılar `docs/urun/teslim-notlari.md` kaynağındaki "Kaynaklar" tablosundadır.
+Canlı tasarım tuvallerinin (düzenlenebilir hâl) bağlantıları [tasarim-akisi.md § 1](../docs/standartlar/tasarim-akisi.md#1-tasarım-nerede-durur) tablosundadır.

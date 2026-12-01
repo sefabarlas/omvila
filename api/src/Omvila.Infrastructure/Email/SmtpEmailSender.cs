@@ -8,8 +8,8 @@ using Microsoft.Extensions.Options;
 namespace Omvila.Infrastructure.Email;
 
 /// <summary>
-/// SMTP adaptörü (yerelde ve test sunucusunda Mailpit). .NET'in yerleşik istemcisi kullanılır: yeni bağımlılık gerekmez, Mailpit
-/// düz SMTP'dir. Sağlayıcı (T-05) seçilince yalnız bu sınıf değişir.
+/// SMTP adaptörü: test sunucusunda ve üretimde Zoho Mail (T-05; 587 + STARTTLS), yerelde Mailpit. .NET'in yerleşik istemcisi
+/// kullanılır: yeni bağımlılık gerekmez. Yerleşik istemci doğrudan TLS'i (465) bilmez; ayar denetimi o portu reddeder.
 /// </summary>
 internal sealed partial class SmtpEmailSender(IOptions<EmailOptions> options, ILogger<SmtpEmailSender> logger) : IEmailSender
 {
