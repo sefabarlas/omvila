@@ -19,9 +19,13 @@ abstract class _$CustomerAppointmentRowCWProxy {
 
   CustomerAppointmentRow serviceNames(List<String> serviceNames);
 
+  CustomerAppointmentRow items(List<CustomerAppointmentRowItem>? items);
+
   CustomerAppointmentRow staffNames(List<String> staffNames);
 
   CustomerAppointmentRow total(Money total);
+
+  CustomerAppointmentRow payable(Money? payable);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerAppointmentRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
@@ -36,8 +40,10 @@ abstract class _$CustomerAppointmentRowCWProxy {
     AppointmentStatus status,
     DisplayStatus displayStatus,
     List<String> serviceNames,
+    List<CustomerAppointmentRowItem>? items,
     List<String> staffNames,
     Money total,
+    Money? payable,
   });
 }
 
@@ -72,11 +78,18 @@ class _$CustomerAppointmentRowCWProxyImpl
       this(serviceNames: serviceNames);
 
   @override
+  CustomerAppointmentRow items(List<CustomerAppointmentRowItem>? items) =>
+      this(items: items);
+
+  @override
   CustomerAppointmentRow staffNames(List<String> staffNames) =>
       this(staffNames: staffNames);
 
   @override
   CustomerAppointmentRow total(Money total) => this(total: total);
+
+  @override
+  CustomerAppointmentRow payable(Money? payable) => this(payable: payable);
 
   @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerAppointmentRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -92,8 +105,10 @@ class _$CustomerAppointmentRowCWProxyImpl
     Object? status = const $CopyWithPlaceholder(),
     Object? displayStatus = const $CopyWithPlaceholder(),
     Object? serviceNames = const $CopyWithPlaceholder(),
+    Object? items = const $CopyWithPlaceholder(),
     Object? staffNames = const $CopyWithPlaceholder(),
     Object? total = const $CopyWithPlaceholder(),
+    Object? payable = const $CopyWithPlaceholder(),
   }) {
     return CustomerAppointmentRow(
       appointmentId: appointmentId == const $CopyWithPlaceholder()
@@ -120,6 +135,10 @@ class _$CustomerAppointmentRowCWProxyImpl
           ? _value.serviceNames
           // ignore: cast_nullable_to_non_nullable
           : serviceNames as List<String>,
+      items: items == const $CopyWithPlaceholder()
+          ? _value.items
+          // ignore: cast_nullable_to_non_nullable
+          : items as List<CustomerAppointmentRowItem>?,
       staffNames: staffNames == const $CopyWithPlaceholder()
           ? _value.staffNames
           // ignore: cast_nullable_to_non_nullable
@@ -128,6 +147,10 @@ class _$CustomerAppointmentRowCWProxyImpl
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
           : total as Money,
+      payable: payable == const $CopyWithPlaceholder()
+          ? _value.payable
+          // ignore: cast_nullable_to_non_nullable
+          : payable as Money?,
     );
   }
 }
@@ -183,6 +206,15 @@ CustomerAppointmentRow _$CustomerAppointmentRowFromJson(
       'serviceNames',
       (v) => (v as List<dynamic>).map((e) => e as String).toList(),
     ),
+    items: $checkedConvert(
+      'items',
+      (v) => (v as List<dynamic>?)
+          ?.map(
+            (e) =>
+                CustomerAppointmentRowItem.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
+    ),
     staffNames: $checkedConvert(
       'staffNames',
       (v) => (v as List<dynamic>).map((e) => e as String).toList(),
@@ -190,6 +222,10 @@ CustomerAppointmentRow _$CustomerAppointmentRowFromJson(
     total: $checkedConvert(
       'total',
       (v) => Money.fromJson(v as Map<String, dynamic>),
+    ),
+    payable: $checkedConvert(
+      'payable',
+      (v) => v == null ? null : Money.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;
@@ -204,8 +240,10 @@ Map<String, dynamic> _$CustomerAppointmentRowToJson(
   'status': _$AppointmentStatusEnumMap[instance.status]!,
   'displayStatus': _$DisplayStatusEnumMap[instance.displayStatus]!,
   'serviceNames': instance.serviceNames,
+  'items': ?instance.items?.map((e) => e.toJson()).toList(),
   'staffNames': instance.staffNames,
   'total': instance.total.toJson(),
+  'payable': ?instance.payable?.toJson(),
 };
 
 const _$AppointmentStatusEnumMap = {
