@@ -2,6 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 import 'package:omvila_ui/widgets/buton.dart';
 
+/// İkon kutusunun tonu.
+enum BosDurumIkonTonu {
+  /// Nane zemin, marka ikon (varsayılan: boş liste daveti).
+  marka,
+
+  /// Nötr zemin, koyu ikon: arama veya süzgeç sonucu yok
+  /// (MusterilerAramaYok).
+  notr,
+
+  /// Yükseltilmiş yüzey, koyu ikon: taralı zemin üstünde (TakvimKapali).
+  yuzey,
+}
+
 /// Boş listenin davet ekranı (design/tasarim-sistemleri/mobil/README.md § Boş
 /// durumlar): 80'lik ikon kutusu, tek satır başlık ("Henüz … yok"), ne zaman
 /// dolacağını anlatan cümle, varsa tek eylem. Sahte sayı veya rozet yok.
@@ -15,8 +28,12 @@ class OmvilaBosDurum extends StatelessWidget {
     this.eylemIkonu,
     this.onEylem,
     this.eylemTuru = OmvilaButonTuru.ikincil,
+    this.ikonTonu = BosDurumIkonTonu.marka,
     super.key,
   });
+
+  /// İkon kutusunun tonu.
+  final BosDurumIkonTonu ikonTonu;
 
   /// Kutudaki ikon (`lucide_icons`).
   final IconData ikon;
@@ -45,6 +62,11 @@ class OmvilaBosDurum extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final label = eylemEtiketi;
+    final (kutu, ikonRengi) = switch (ikonTonu) {
+      BosDurumIkonTonu.marka => (r.zeminSecili, r.metinMarka),
+      BosDurumIkonTonu.notr => (r.zeminIkincil, r.metin),
+      BosDurumIkonTonu.yuzey => (r.zeminYukseltilmis, r.metin),
+    };
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: OmvilaBosluk.bosluk6,
@@ -58,10 +80,10 @@ class OmvilaBosDurum extends StatelessWidget {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: r.zeminSecili,
+                color: kutu,
                 borderRadius: BorderRadius.circular(OmvilaKose.koseXl),
               ),
-              child: Icon(ikon, size: 32, color: r.metinMarka),
+              child: Icon(ikon, size: 32, color: ikonRengi),
             ),
           ),
           const SizedBox(height: OmvilaBosluk.bosluk6),

@@ -38,6 +38,56 @@ void main() {
     expect(find.byType(FilledButton), findsNothing);
   });
 
+  // Sonuç yok (MusterilerAramaYok) nötr, taralı zeminde (TakvimKapali)
+  // yüzey tonlu ikon kutusu; varsayılan nane.
+  testWidgets('ikon kutusu tonu', (tester) async {
+    Future<(Color?, Color?)> tonesOf(BosDurumIkonTonu? ton) async {
+      await tester.pumpWidget(
+        omvilaApp(
+          ton == null
+              ? const OmvilaBosDurum(
+                  ikon: Icons.search,
+                  baslik: 'Sonuç yok',
+                  aciklama: 'Ad ya da telefonla arayın.',
+                )
+              : OmvilaBosDurum(
+                  ikon: Icons.search,
+                  baslik: 'Sonuç yok',
+                  aciklama: 'Ad ya da telefonla arayın.',
+                  ikonTonu: ton,
+                ),
+        ),
+      );
+      final box = tester.widget<Container>(
+        find.ancestor(
+          of: find.byIcon(Icons.search),
+          matching: find.byType(Container),
+        ),
+      );
+      final icon = tester.widget<Icon>(find.byIcon(Icons.search));
+      return ((box.decoration! as BoxDecoration).color, icon.color);
+    }
+
+    const r = OmvilaRenkler.acik;
+    expect(await tonesOf(null), (r.zeminSecili, r.metinMarka));
+    expect(await tonesOf(BosDurumIkonTonu.notr), (r.zeminIkincil, r.metin));
+    expect(
+      await tonesOf(BosDurumIkonTonu.yuzey),
+      (r.zeminYukseltilmis, r.metin),
+    );
+  });
+
+  omvilaGoldenTest(
+    'OmvilaBosDurum nötr',
+    fileName: 'bos_durum_notr',
+    builder: (_) => const OmvilaBosDurum(
+      ikon: Icons.search,
+      baslik: '“Kaan Yıl” için sonuç yok',
+      aciklama: 'Ad ya da telefonun son 4 hanesiyle arayabilirsiniz.',
+      ikonTonu: BosDurumIkonTonu.notr,
+    ),
+  );
+
   omvilaGoldenTest(
     'OmvilaBosDurum',
     fileName: 'bos_durum',
