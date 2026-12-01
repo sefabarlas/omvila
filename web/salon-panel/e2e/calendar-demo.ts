@@ -271,9 +271,10 @@ export const demoDepositQueueItem = {
 /**
  * Genel bakış (GenelBakis): takvim demosu + kurulumu bitmiş salon. Prism'in oturum örneği Onboarding döner; genel
  * bakış o hâlde kurulum adımlarını (KayitKurulum) gösterir. Onay kuyruğu Prism örneğinden (Pınar Yalçın, Deniz Acar)
- * ve tasarımdaki kapora bekleyen talep (Gizem Arslan) eklenir.
+ * ve tasarımdaki kapora bekleyen talep (Gizem Arslan) eklenir. Bugün gelmeyenler Prism örneğinden (Ece Koç; T-139);
+ * kuyruğun boşalmasını sınayan akışlar `noShows: false` ile listeyi boşaltır.
  */
-export async function overviewDemo(page: Page) {
+export async function overviewDemo(page: Page, options: { noShows?: boolean } = {}) {
   await calendarDemo(page);
   await sessionAs(page, (session) => ({
     permissions: ownerPermissions,
@@ -297,6 +298,18 @@ export async function overviewDemo(page: Page) {
       }),
     );
   });
+  if (options.noShows === false) {
+    await page.route(/\/api\/v1\/manage\/overview(\?.*)?$/, async (route) => {
+      if (route.request().method() !== 'GET') {
+        await route.fallback();
+        return;
+      }
+
+      const response = await route.fetch();
+      const overview = (await response.json()) as Record<string, unknown>;
+      await route.fulfill(corsJson({ ...overview, noShows: [] }));
+    });
+  }
 }
 
 /** Örnek haftanın kapalı pazarı. */
