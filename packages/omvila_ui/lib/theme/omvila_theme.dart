@@ -845,18 +845,29 @@ abstract final class OmvilaYazi {
     letterSpacing: -1.19,
   );
 
-  /// Detay ekranı başlığı, rezervasyon sayfasında salon adı.
+  /// Tam sayfa detay ve akış ekranı başlığı (Değerlendir, Hesabı sil, Havale), rezervasyon sayfasında sayfa başlığı.
   static const TextStyle baslik1 = TextStyle(
+    fontFamily: aile,
+    fontFamilyFallback: yedekAileler,
+    package: paket,
+    fontSize: 28,
+    height: 1.214,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.84,
+  );
+
+  /// Alt sayfa başlığı (İptal, Sıraya ekle), profil ve müşteri kartında kişi adı, büyük bilgi kartı başlığı (İlk randevunuzu alın).
+  static const TextStyle altSayfaBasligi = TextStyle(
     fontFamily: aile,
     fontFamilyFallback: yedekAileler,
     package: paket,
     fontSize: 24,
     height: 1.25,
-    fontWeight: FontWeight.w700,
-    letterSpacing: -0.24,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.48,
   );
 
-  /// Bölüm başlığı, alt sayfa başlığı, adım başlığı.
+  /// Bölüm başlığı, adım başlığı.
   static const TextStyle baslik2 = TextStyle(
     fontFamily: aile,
     fontFamilyFallback: yedekAileler,
@@ -864,6 +875,17 @@ abstract final class OmvilaYazi {
     fontSize: 20,
     height: 1.3,
     fontWeight: FontWeight.w600,
+  );
+
+  /// Boş durum başlığı (`OmvilaBosDurum`) ve boş durum kartı başlığı (Yaklaşan randevunuz yok).
+  static const TextStyle bosDurumBasligi = TextStyle(
+    fontFamily: aile,
+    fontFamilyFallback: yedekAileler,
+    package: paket,
+    fontSize: 22,
+    height: 1.273,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.44,
   );
 
   /// Kart ve liste öğesi başlığı.

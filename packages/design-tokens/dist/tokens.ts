@@ -32,7 +32,7 @@ export const mobilTokens = {
   kose: ['kose-xs', 'kose-sm', 'kose-md', 'kose-lg', 'kose-xl', 'kose-tam'],
   boyut: ['dokunma-min', 'kontrol-sm', 'kontrol-md', 'kontrol-lg', 'ust-bar', 'tabbar', 'saat-dilimi', 'ekran-genislik'],
   hareket: ['sure-anlik', 'sure-hizli', 'sure-cikis', 'sure-orta', 'sure-yavas', 'sure-azaltilmis', 'egri-standart', 'egri-giris', 'egri-cikis'],
-  yazi: ['buyuk-baslik', 'baslik-1', 'baslik-2', 'baslik-3', 'ust-bar-basligi', 'metrik', 'govde', 'govde-guclu', 'ikincil', 'etiket', 'etiket-kucuk', 'aciklama', 'sekme', 'rakam'],
+  yazi: ['buyuk-baslik', 'baslik-1', 'alt-sayfa-basligi', 'baslik-2', 'bos-durum-basligi', 'baslik-3', 'ust-bar-basligi', 'metrik', 'govde', 'govde-guclu', 'ikincil', 'etiket', 'etiket-kucuk', 'aciklama', 'sekme', 'rakam'],
 } as const;
 
 export type MobilColorToken = (typeof mobilTokens.renk)[number];
