@@ -111,6 +111,23 @@ function ToastHarness() {
   );
 }
 
+// Kural: salon-paneli pencereleri üstten 72 px açılır (HizmetEkle 720, TekrarIptal 560 px); Personel ekle yan paneli
+// 600 px (docs/tasarim-esitleme/salon-paneli-2.md, kararlar 1 Ara 2026).
+it('pencere üstten açılır; boyutlar sınıfla, yan panel geniş seçeneğiyle', () => {
+  const { rerender } = render(
+    <Modal open onClose={() => undefined} title="Tekrarlayan randevuyu iptal et" size="ml" />,
+  );
+  const modal = screen.getByRole('dialog');
+  expect(modal.className).toContain('ml');
+  expect(modal.parentElement?.className).toContain('modalOverlay');
+  rerender(<Modal open onClose={() => undefined} title="Hizmet ekle" size="xl" />);
+  expect(screen.getByRole('dialog').className).toContain('xl');
+  rerender(<Drawer open onClose={() => undefined} title="Personel ekle" size="lg" />);
+  const drawer = screen.getByRole('dialog');
+  expect(drawer.className).toContain('drawerLg');
+  expect(drawer.parentElement?.className).not.toContain('modalOverlay');
+});
+
 it('yan panel başlığı bağlam satırı olabilir (salon-paneli/RandevuPanel)', () => {
   render(
     <Drawer open onClose={() => undefined} title="Randevu · #A-20481" titleStyle="context">
