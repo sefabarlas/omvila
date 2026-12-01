@@ -105,6 +105,9 @@ public static class NotificationEvents
     /// <summary>İşletme e-postası (Owner): "SMS kontörünüz bitti" (bakiye 0, SMS atlandı; günde en çok bir kez; brif C8, T-144).</summary>
     public const string OwnerCreditsExhausted = "owner.credits_exhausted";
 
+    /// <summary>İşletme e-postası (Owner): "Geçen hafta {marka}: {n} randevu" (pazartesi 09:00; kapatılabilir; brif C9, T-146).</summary>
+    public const string OwnerWeeklySummary = "owner.weekly_summary";
+
     /// <summary>İşletme e-postası (Owner): "Havale bildiriminiz alındı" (salon havaleyi bildirdi; brif C7, T-144).</summary>
     public const string OwnerPaymentNoticeReceived = "owner.payment_notice_received";
 

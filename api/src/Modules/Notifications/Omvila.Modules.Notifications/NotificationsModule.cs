@@ -43,7 +43,6 @@ public static class NotificationsModule
         services.AddScoped<ICustomerDevices, CustomerDevices>();
         services.AddScoped<ICustomerAppDataEraser, CustomerAppDataEraser>();
         services.AddScoped<SmsUsage>();
-        services.AddScoped<OwnerEmailOnce>();
         // Demo verisi --reset (T-74): markanın bildirim kuyruğu, kontör defteri, cihazları ve panel bildirimleri.
         services.AddDemoData();
         services.AddIntegrationEventHandler<BranchDailySummaryReady, NotifyDailySummary>();
@@ -83,9 +82,13 @@ public static class NotificationsModule
     }
 
     /// <summary>Notifications uçları: SMS teslim raporu webhook'u, cihaz kaydı, bildirim paneli, SMS özeti ve gönderen adı.</summary>
-    // İşletme e-postaları (bildirimler.md § E-posta; T-118): kontör azaldı, deneme bitiyor, abonelik ödemesi alınamadı.
+    // İşletme e-postaları (bildirimler.md § E-posta; T-118, T-143–T-146).
     private static void AddOwnerEmails(IServiceCollection services)
     {
+        services.AddScoped<OwnerEmailOnce>();
+        // Haftalık özet (brif C9, T-146): pazartesi 09:00 adayları, gönderim olay işleyicisinde.
+        services.AddPeriodicJob<QueueWeeklySummaries, NotificationsOptions>(o => Duration.FromMinutes(o.QueueWeeklySummariesIntervalMinutes));
+        services.AddIntegrationEventHandler<BrandWeeklySummaryDue, EmailWeeklySummary>();
         services.AddIntegrationEventHandler<SmsCreditsLow, EmailCreditsLow>();
         services.AddIntegrationEventHandler<SmsCreditsInsufficient, EmailCreditsLow>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();

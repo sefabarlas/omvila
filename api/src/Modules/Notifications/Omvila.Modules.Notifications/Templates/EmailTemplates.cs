@@ -15,6 +15,9 @@ internal static class EmailTemplates
     public const string SubscriptionPath = "ayarlar/abonelik";
     public const string SmsSettingsPath = "ayarlar/bildirimler";
     public const string DataExportPath = "ayarlar/kvkk";
+    public const string ReportsPath = "raporlar";
+    public const string BookingPagePath = "ayarlar/rezervasyon";
+    private const string WeeklyFooter = "OMVILA · İşletme hesabınızla ilgili bilgilendirme. Haftalık özeti salon panelinde Ayarlar › Bildirimler altından kapatabilirsiniz.";
     private const string TeamNote = "OMVILA ekibinin notu";
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
 
@@ -242,6 +245,47 @@ internal static class EmailTemplates
             .Paragraph("Kontör havalesinin açıklama kodu Abonelik sayfasında.")
             .Button("Kontör paketi al", new Uri(panel, SubscriptionPath))
             .Build(to, "SMS kontörünüz bitti; SMS'ler gönderilmiyor", NotificationEvents.OwnerCreditsExhausted);
+
+    // Kural: brif C9 (haftalık özet; boş haftada sayı gösterilmez); tasarım EpostaC9Haftalik, EpostaC9Bos
+    public static EmailMessage WeeklySummary(string to, string brandName, LocalDate weekStart, WeeklyFigures week, WeeklyFigures previous, Uri panel)
+    {
+        var range = $"{Day(weekStart)} – {Day(weekStart.PlusDays(6))}";
+        if (week.IsEmpty)
+        {
+            return new EmailBuilder("Geçen hafta randevu yok", $"{range} haftasında randevu kaydı yok.")
+                .Paragraph($"Merhaba, {brandName} için {range} haftasında randevu kaydı yok. Bu yüzden bu hafta sayı göstermiyoruz.")
+                .Summary(EmailTone.Uyari, range, "Randevu yok", "Online ve panelden randevu kaydı yok")
+                .Paragraph("Rezervasyon bağlantınızı Instagram profilinize ve Google işletme kaydınıza koymak ilk online randevuları getirir.")
+                .Button("Raporları aç", new Uri(panel, ReportsPath))
+                .Button("Bağlantıyı paylaş", new Uri(panel, BookingPagePath), primary: false)
+                .Build(to, $"Geçen hafta {brandName}: randevu yok", NotificationEvents.OwnerWeeklySummary, WeeklyFooter);
+        }
+
+        var change = Change(week.Appointments, previous.Appointments);
+        return new EmailBuilder($"Geçen hafta: {week.Appointments} randevu", $"{week.Completed} tamamlandı. Önceki haftaya göre {change}.")
+            .Paragraph($"Merhaba, {brandName} için {range} haftasının özeti. Parantez içindeki sayılar önceki haftaya göre değişim.")
+            .Summary(EmailTone.Marka, "Tamamlanan", StaffText.Count(week.Completed), $"{range} · önceki hafta {StaffText.Count(previous.Completed)}")
+            .Row("Randevu", $"{StaffText.Count(week.Appointments)} ({Change(week.Appointments, previous.Appointments)})")
+            .Row("Tamamlanan", $"{StaffText.Count(week.Completed)} ({Change(week.Completed, previous.Completed)})")
+            .Row("Gelmeyen", $"{StaffText.Count(week.NoShows)} ({Change(week.NoShows, previous.NoShows)})")
+            .Row("Net tahsilat", $"{StaffText.Amount(week.CollectedMinor)} ({MoneyChange(week.CollectedMinor, previous.CollectedMinor)})")
+            .Button("Raporları aç", new Uri(panel, ReportsPath))
+            .Build(to, $"Geçen hafta {brandName}: {StaffText.Count(week.Appointments)} randevu", NotificationEvents.OwnerWeeklySummary, WeeklyFooter);
+    }
+
+    private static string Change(long current, long previous) => (current - previous) switch
+    {
+        0 => "değişmedi",
+        > 0 and var d => $"+{StaffText.Count((int)d)}",
+        var d => $"−{StaffText.Count((int)-d)}",
+    };
+
+    private static string MoneyChange(long current, long previous) => (current - previous) switch
+    {
+        0 => "değişmedi",
+        > 0 and var d => $"+{StaffText.Amount(d)}",
+        var d => $"−{StaffText.Amount(-d)}",
+    };
 
     private static string Day(LocalDate date) => date.ToString("d MMMM", Turkish);
 }
