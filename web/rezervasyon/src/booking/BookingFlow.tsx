@@ -127,6 +127,17 @@ const stepTitles: Partial<Record<Step, string>> = {
 };
 
 /** Adres çubuğundan ilk seçim; tek şubede şube adımı atlanır, bilinmeyen şube şube adımına döner. */
+/**
+ * Salon kartının alt satırı: işletme türü + açıklama ("Kuaför · Saç, bakım, makyaj"; Main.png). Şube adımında
+ * "Randevunuzu birkaç adımda alın." eklenir (Sube.png).
+ */
+function salonCategory(brand: PublicBrand, branchStep: boolean): string {
+  const line = [brand.industryLabel, brand.shortDescription].filter(Boolean).join(' · ');
+  if (!branchStep) return line;
+  if (!line) return 'Randevunuzu birkaç adımda alın.';
+  return `${line}${/[.!?…]$/.test(line) ? '' : '.'} Randevunuzu birkaç adımda alın.`;
+}
+
 function initialSelection(brand: PublicBrand, search: string): Selection {
   const parsed = parseSelection(search);
   const [only, ...rest] = brand.branches;
@@ -693,11 +704,13 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
   return (
     <div className={styles.page}>
       <div className={styles.topbar}>
-        <span className={styles.topbarBrand}>
-          <strong>{brand.name}</strong>
-          {branch ? <span>{branch.name} şubesi</span> : null}
-        </span>
-        <span className={styles.topbarNote}>OMVILA ile randevu</span>
+        <div className={styles.topbarInner}>
+          <span className={styles.topbarBrand}>
+            <strong>{brand.name}</strong>
+            {branch ? <span>{branch.name} şubesi</span> : null}
+          </span>
+          <span className={styles.topbarNote}>OMVILA ile randevu</span>
+        </div>
       </div>
       <div className={styles.layout}>
         <div
@@ -709,7 +722,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             name={brand.name}
             logoUrl={brand.logoUrl ?? null}
             coverColor={brand.coverColor}
-            category={[brand.industryLabel, brand.shortDescription].filter(Boolean).join(' · ')}
+            category={salonCategory(brand, shownStep === 'branch')}
             rating={brand.rating ?? null}
             openStatus={branch ? branchOpenStatus(branch, clock) : null}
             address={
@@ -777,6 +790,12 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
           ) : null}
         </main>
       </div>
+      {shownStep === 'branch' ? (
+        // Sube.png: mobilde sayfa altında imza; masaüstünde üst şeritte yazar.
+        <footer className={styles.signature}>
+          <p>OMVILA ile randevu</p>
+        </footer>
+      ) : null}
     </div>
   );
 }
