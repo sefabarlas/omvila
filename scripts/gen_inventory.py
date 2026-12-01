@@ -63,6 +63,8 @@ E = {
  ('MusteriBirlestir','Kayıtları birleştir','5','manageMergeCustomers'),
  ('MusteriIceAktar','CSV içe aktar','5','managePreviewImport, manageCommitImport'),
  ('MusteriSil','KVKK silme talebi','5','manageRequestCustomerDeletion'),
+ ('MusteriSms','Müşteri kartı: SMS gönder (şablondan seçmeli)','5 (T-140)','manageGetCustomerSmsOptions, manageSendCustomerSms'),
+ ('MusteriSmsKontorAz','SMS gönder: kontör az, gönder pasif','5 (T-140)','manageGetCustomerSmsOptions'),
  ('BeklemeListesi','Bekleme listesi','5','manageListWaitlist, manageOfferSlot'),
  ('BeklemeListesiBos','Bekleme listesi boş','5','—'),
  ('Kasa','Kasa ve sayım','5','manageGetCashDay, manageCloseCashDay'),
