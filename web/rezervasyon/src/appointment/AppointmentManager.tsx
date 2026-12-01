@@ -1,11 +1,9 @@
 'use client';
 
-import { BookingButton } from '@omvila/ui-web/booking';
 import { systemClock } from '@omvila/ui-web/time';
 import type { Clock } from '@omvila/ui-web/time';
-import { WifiOff } from 'lucide-react';
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { StateBanner } from '@/components/StateBanner';
+import { LoadError } from '@/components/LoadError';
 import { problemCode } from '@/booking/problem';
 import { actionParam, actionSearch, parseAction } from './action';
 import type { Action } from './action';
@@ -158,23 +156,13 @@ export function AppointmentManager({
       <main className={styles.page}>
         <div className={styles.body}>
           <h1 className={styles.srOnly}>Randevunuz</h1>
-          <StateBanner
-            tone="hata"
-            icon={<WifiOff size={20} />}
+          <LoadError
             title="Randevu yüklenemedi."
-            description="Bağlantınızı kontrol edip tekrar deneyin."
-          >
-            <BookingButton
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                setState({ kind: 'loading' });
-                reload();
-              }}
-            >
-              Tekrar dene
-            </BookingButton>
-          </StateBanner>
+            onRetry={() => {
+              setState({ kind: 'loading' });
+              reload();
+            }}
+          />
         </div>
       </main>
     );
