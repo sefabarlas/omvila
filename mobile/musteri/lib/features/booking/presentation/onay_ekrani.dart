@@ -543,8 +543,11 @@ class _KaporaKutusu extends StatelessWidget {
             const SizedBox(height: OmvilaBosluk.bosluk1),
             Text(
               'Bu randevu $amount kapora ile kesinleşir. Randevuyu '
-              'oluşturunca $salon salonunun IBAN bilgisini göstereceğiz; '
-              'havaleyi belirtilen süre içinde yapmanız gerekir. Kapora '
+              // Ada iyelik eki (tasarım YROnay: "Kuaför Defne'nin"); ek
+              // çıkarılamayan adda (sayı, kısaltma) "… salonunun".
+              'oluşturunca ${withGenitive(salon) ?? '$salon salonunun'} '
+              'IBAN bilgisini göstereceğiz; havaleyi belirtilen süre içinde '
+              'yapmanız gerekir. Kapora '
               'salondaki tutardan düşülür. Kesin tutar randevu oluşunca '
               'gösterilir.',
               style: OmvilaYazi.ikincil.copyWith(color: r.metin),
