@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { calendarDemo, demoAppointment, demoCalendar, demoStaff } from './calendar-demo';
 import { newAppointmentDemo } from './new-appointment-demo';
-import { captureBody } from './support';
+import { captureBody, fullPageShot } from './support';
 
 // Kritik akış 7 (test-stratejisi.md): panel takvimi; yeni randevu, sürükle-bırak, çakışma uyarısı (409 slot_taken),
 // eşzamanlı düzenleme çakışması (412). Takvim tasarımdaki veridir (calendar-demo.ts, Çarşamba 25 Kasım 2026); taşıma
@@ -10,7 +10,9 @@ import { captureBody } from './support';
 // görüntüleri (TakvimSurukle, Durumlar) e2e-results/ekranlar altına yazılır.
 // Sürükleme sırasında tam sayfa görüntü alınmaz: görüntü için pencere büyütülünce sürükleme iptal olur.
 const shot = (page: Page, name: string, fullPage = true) =>
-  page.screenshot({ path: `e2e-results/ekranlar/${name}.png`, fullPage });
+  fullPage
+    ? fullPageShot(page, name)
+    : page.screenshot({ path: `e2e-results/ekranlar/${name}.png` });
 const cors = {
   'Access-Control-Allow-Origin': 'http://localhost:5180',
   'Access-Control-Allow-Credentials': 'true',

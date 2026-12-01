@@ -175,10 +175,6 @@
   font-weight: 800;
 }
 
-.brand .brandLogo {
-  border-radius: var(--kose-sm);
-}
-
 .titleGroup {
   display: flex;
   flex-direction: column;

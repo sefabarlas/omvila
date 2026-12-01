@@ -140,14 +140,43 @@
   margin-top: var(--bosluk-6);
 }
 
+/* Sube.png: şube adımında sayfa altında "OMVILA ile randevu" imzası (yalnız mobil). */
+.signature {
+  padding: var(--bosluk-4) var(--bosluk-4) var(--bosluk-6);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-aciklama-boyut);
+  line-height: var(--yazi-aciklama-satir);
+  text-align: center;
+}
+
+.signature p {
+  margin: 0;
+}
+
 @media (width >= 960px) {
+  /* Masaustu.png: gri sayfa zemini, beyaz üst şeritle ayrışır. */
+  .page {
+    background: var(--zemin-ikincil);
+  }
+
+  .signature {
+    display: none;
+  }
+
   .topbar {
+    display: block;
+    padding: var(--bosluk-4) var(--bosluk-6);
+    border-bottom: 1px solid var(--cizgi);
+    background: var(--zemin-yukseltilmis);
+  }
+
+  /* İçerik iki kolonun kabıyla hizalı (380 + boşluk + 680). */
+  .topbarInner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--bosluk-4) var(--bosluk-8);
-    border-bottom: 1px solid var(--cizgi);
-    background: var(--zemin-yukseltilmis);
+    max-width: calc(380px + var(--bosluk-8) + 680px);
+    margin: 0 auto;
   }
 
   .topbarBrand {

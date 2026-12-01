@@ -87,7 +87,7 @@ describe('online randevu akışı', () => {
     });
     expect(screen.getByText('60 gün ileriye kadar')).toBeTruthy();
     await user.click(await screen.findByRole('radio', { name: '14:30' }));
-    expect(footer().getByText('Sal 24 Kas · 14:30–15:45')).toBeTruthy();
+    expect(footer().getByText('Salı 24 Kas · 14:30–15:45')).toBeTruthy();
     expect(screen.getByRole('radio', { name: '13:00, dolu' })).toHaveProperty('disabled', true);
     await user.click(footerButton());
 
@@ -125,6 +125,15 @@ describe('online randevu akışı', () => {
 
     expect(await screen.findByRole('heading', { name: 'Randevunuz onaylandı' })).toBeTruthy();
     expect(screen.getByText('Onay mesajını 0532 *** ** 67 numarasına gönderdik.')).toBeTruthy();
+    // Basari.png: Talep ile aynı açık kart (logo, ad, rozet, Tarih/Saat/Süre, tutar).
+    const ticket = within(screen.getByRole('region', { name: 'Randevu bilgileri' }));
+    expect(ticket.getByText('Kuaför Defne')).toBeTruthy();
+    expect(ticket.getByText('Onaylandı')).toBeTruthy();
+    expect(ticket.getByText('Saç kesimi, Fön · Defne Kaya')).toBeTruthy();
+    expect(ticket.getByText('24 Kas Sal')).toBeTruthy();
+    expect(ticket.getByText('14:30')).toBeTruthy();
+    expect(ticket.getByText('1 sa 15 dk')).toBeTruthy();
+    expect(ticket.getByText('750 ₺ salonda')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'randevu sayfanızdan' }).getAttribute('href')).toBe(
       '/r/7Kx2Pq9a',
     );
@@ -424,7 +433,14 @@ describe('online randevu akışı', () => {
     const user = renderFlow('', brandFixture({ branches: [branch, second] }));
 
     expect(screen.getByRole('heading', { name: 'Hangi şubeye gelmek istersiniz?' })).toBeTruthy();
+    // Sube.png: işletme türü + açıklama, ardından "Randevunuzu birkaç adımda alın."; altta OMVILA imzası.
+    expect(
+      screen.getByText('Kuaför · Saç, bakım, makyaj. Randevunuzu birkaç adımda alın.'),
+    ).toBeTruthy();
+    expect(screen.getByText('OMVILA ile randevu', { selector: 'footer p' })).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /Nişantaşı/ }));
+    expect(await screen.findByText('Kuaför · Saç, bakım, makyaj')).toBeTruthy();
+    expect(screen.queryByText('OMVILA ile randevu', { selector: 'footer p' })).toBeNull();
     expect(await screen.findByRole('checkbox', { name: 'Saç kesimi' })).toBeTruthy();
     expect(calls[0]?.path).toBe(`/api/v1/public/branches/${second.id}/catalog`);
     expect(window.location.search).toBe(`?branch=${second.id}`);

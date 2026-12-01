@@ -249,7 +249,8 @@ class OnlineRandevuKapaliKutusu extends StatelessWidget {
               icon: const Icon(LucideIcons.phone, size: 18),
               label: const Text('Salonu ara'),
               style: FilledButton.styleFrom(
-                backgroundColor: r.zeminYukseltilmis,
+                // İkincil buton: nötr dolgu (T-115 (1)).
+                backgroundColor: r.zeminIkincil,
                 foregroundColor: r.metin,
                 textStyle: OmvilaYazi.etiketKucuk,
                 shape: RoundedRectangleBorder(

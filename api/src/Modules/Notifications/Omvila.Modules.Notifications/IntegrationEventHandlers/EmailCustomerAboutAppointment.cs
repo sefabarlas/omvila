@@ -1,11 +1,9 @@
-using System.Globalization;
 using NodaTime;
 using Omvila.Infrastructure.Email;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Notifications.Templates;
 using Omvila.Modules.Scheduling.Contracts;
-using Omvila.Modules.Tenancy.Contracts;
 
 namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 
@@ -16,7 +14,7 @@ namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 /// (bildirimler.md: kapora mesajları SMS). SMS ve push'tan bağımsız işleyicidir: e-posta düşerse yalnız bu yeniden denenir.
 /// </summary>
 internal sealed class EmailCustomerAboutAppointment(
-    AppointmentSms sms, IPublicBookingQueries booking, ICustomerDirectory customers, IEmailSender email)
+    AppointmentSms sms, ICustomerDirectory customers, IEmailSender email)
     : IIntegrationEventHandler<AppointmentConfirmed>,
       IIntegrationEventHandler<AppointmentApproved>,
       IIntegrationEventHandler<AppointmentRequested>,
@@ -112,26 +110,6 @@ internal sealed class EmailCustomerAboutAppointment(
             return;
         }
 
-        await email.SendAsync(build(to, context, Data(context)), ct);
-    }
-
-    private CustomerAppointmentEmail Data(AppointmentSmsContext context)
-    {
-        var branch = context.Branch;
-        var appointment = context.Appointment;
-        var firstName = context.Customer?.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? string.Empty;
-        var directions = branch is { Latitude: { } lat, Longitude: { } lon }
-            ? new Uri(string.Create(CultureInfo.InvariantCulture, $"https://www.google.com/maps/search/?api=1&query={lat},{lon}"))
-            : null;
-        return new CustomerAppointmentEmail(
-            branch.BrandName,
-            string.IsNullOrWhiteSpace(branch.District) ? branch.AddressLine : $"{branch.AddressLine}, {branch.District}",
-            firstName,
-            appointment.StartUtc.InZone(context.Zone).LocalDateTime,
-            appointment.ServiceNames,
-            appointment.StaffNames,
-            appointment.ManageAccessCode is { } code ? booking.AppointmentPageUrl(code) : null,
-            directions,
-            booking.BookingPageUrl(branch.BrandSlug));
+        await email.SendAsync(build(to, context, sms.EmailData(context)), ct);
     }
 }

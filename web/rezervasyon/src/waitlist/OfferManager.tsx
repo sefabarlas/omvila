@@ -4,12 +4,12 @@ import { BookingAvatar, BookingButton } from '@omvila/ui-web/booking';
 import { formatDate, formatDuration, formatMoney, formatTime } from '@omvila/ui-web/format';
 import { systemClock, toBranchDate } from '@omvila/ui-web/time';
 import type { Clock } from '@omvila/ui-web/time';
-import { Hourglass, Timer, UserRoundX, WifiOff } from 'lucide-react';
+import { Hourglass, Timer, UserRoundX } from 'lucide-react';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { LinkButton } from '@/components/LinkButton';
 import { LinkMissing } from '@/components/LinkMissing';
-import { StateBanner } from '@/components/StateBanner';
+import { LoadError } from '@/components/LoadError';
 import { messageFor, problemCode } from '@/booking/problem';
 import { useNow } from '@/lib/deposit';
 import { acceptOffer, declineOffer, fetchOffer, leaveWaitlist } from './waitlist-api';
@@ -57,7 +57,7 @@ function shortWhen(offer: WaitlistOffer): string {
 function BrandBar({ brand }: { brand: WaitlistOffer['brand'] }) {
   return (
     <div className={styles.brand}>
-      <BookingAvatar name={brand.name} size="sm" decorative />
+      <BookingAvatar name={brand.name} size="sm" shape="square" decorative />
       <span>{brand.name}</span>
     </div>
   );
@@ -114,23 +114,13 @@ export function OfferManager({ code, clock = systemClock }: OfferManagerProps) {
     return (
       <main className={styles.page}>
         <h1 className={styles.srOnly}>Bekleme teklifi</h1>
-        <StateBanner
-          tone="hata"
-          icon={<WifiOff size={20} />}
+        <LoadError
           title="Teklif yüklenemedi."
-          description="Bağlantınızı kontrol edip tekrar deneyin."
-        >
-          <BookingButton
-            variant="secondary"
-            size="sm"
-            onClick={() => {
-              setState({ kind: 'loading' });
-              reload();
-            }}
-          >
-            Tekrar dene
-          </BookingButton>
-        </StateBanner>
+          onRetry={() => {
+            setState({ kind: 'loading' });
+            reload();
+          }}
+        />
       </main>
     );
   }

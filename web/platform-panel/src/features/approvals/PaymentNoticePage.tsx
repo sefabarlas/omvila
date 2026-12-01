@@ -251,7 +251,7 @@ function Decision({ notice, onRefresh }: { notice: NoticeDetail; onRefresh: () =
         </div>
         {chosen?.verdict === 'CheckRequired' ? (
           <Banner tone="uyari" title="Kontrol edin:">
-            {checkReason(chosen)}
+            {checkReason(chosen, 'detail')}
           </Banner>
         ) : null}
         {failure ? (

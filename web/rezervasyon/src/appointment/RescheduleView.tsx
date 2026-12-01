@@ -145,8 +145,8 @@ export function RescheduleView({
               name={appointment.brand.name}
               src={appointment.brand.logoUrl ?? null}
               size="sm"
+              shape="square"
               decorative
-              className={styles.brandLogo ?? ''}
             />
             {appointment.brand.name}
           </span>
