@@ -72,7 +72,8 @@ Salon paneli satırındaki sınıflama dosya adına göredir, görüntüler tek 
 Bu ekranlar e2e'de tasarımdaki adla çekilmiyor; eşitlemeden önce `ekranlar.e2e.ts`'e eklenmeleri gerekir:
 
 - Salon paneli: Durumlar, GenelBakisBos, Giris, GirisKod, HizmetEkle, HizmetlerBos, IzinEkle, KategoriEkle, KayitKurulum, PersonelBos, PersonelEkle, SubeEkle, TabletGenel, TakvimBos, TekrarIptal.
-- Rezervasyon sayfası: Durumlar (Durum* görüntüleri parça parça karşılıyor).
+
+Rezervasyon sayfasının Durumlar ekranı, desenlerin yerleştiği ekranlardaki Durum* parça görüntüleriyle (açık + koyu) karşılanır: [rezervasyon-ve-tanitim.md § Durumlar](tasarim-esitleme/rezervasyon-ve-tanitim.md#durumlar-tasarım-durumlarpng--güncel-durum-görüntüleri).
 
 ## Sonraki adımlar
 
