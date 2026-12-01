@@ -196,7 +196,7 @@ void main() {
       expect(
         find.text(
           'Salonunuzdan bir seans paketi aldığınızda kalan seanslarınızı '
-          've son kullanma tarihini burada takip edersiniz.',
+          've paketin bitiş gününü burada takip edersiniz.',
         ),
         findsOneWidget,
       );
