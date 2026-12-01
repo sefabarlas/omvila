@@ -1,5 +1,6 @@
 import type { components } from '@omvila/api-client-ts';
 import type { ManageSession } from '@/app/api';
+import { appointmentIds } from './fake-calendar';
 
 // Sahte rapor uçları (manageGetOverview, manageGetReportOverview, manageGetCommissionReport,
 // manageGetMyCommissionSummary). Veriler salon-paneli/Raporlar, GenelBakis ve işletme uygulaması Profil'den; kurgusal
@@ -18,6 +19,8 @@ export interface ReportsFakeOptions {
   noStaffRecord?: boolean;
   /** Genel bakışta hiç çalışma dakikası yok (doluluk null). */
   noWorkingMinutes?: boolean;
+  /** Genel bakışta bugün gelmedi olarak işaretlenen Ece Koç (sahte takvimdeki NoShow randevusu). */
+  noShows?: boolean;
 }
 
 const money = (amountMinor: number) => ({ amountMinor, currency: 'TRY' as const });
@@ -134,6 +137,7 @@ function overviewFixture(
   session: ManageSession,
   branchId: string,
   noWorkingMinutes: boolean,
+  noShows: boolean,
 ): ManageOverview {
   const can = (permission: string) => session.permissions.includes(permission);
   return {
@@ -181,6 +185,17 @@ function overviewFixture(
             },
           ],
         },
+    noShowAfterMinutes: 15,
+    noShows: noShows
+      ? [
+          {
+            appointmentId: appointmentIds.ece,
+            startUtc: '2026-11-25T07:30:00Z',
+            customerName: 'Ece Koç',
+            version: '1',
+          },
+        ]
+      : [],
   };
 }
 
@@ -299,6 +314,7 @@ export function createReportsFake(session: ManageSession, options: ReportsFakeOp
               session,
               branchId ?? session.branches[0]?.id ?? '',
               options.noWorkingMinutes ?? false,
+              options.noShows ?? false,
             ),
           )
         : json(403, { code: 'forbidden' });

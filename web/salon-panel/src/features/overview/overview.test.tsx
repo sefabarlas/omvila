@@ -133,3 +133,41 @@ describe('bu hafta doluluk', () => {
     expect(within(summary).getByText('çalışma saati yok')).toBeTruthy();
   });
 });
+
+// Kural: salon-paneli/GenelBakis "Dikkat isteyenler" ("Ece Koç gelmedi olarak işaretlendi · 12:30 randevusu · 15 dk içinde
+// check-in yapılmadı · Geldiyse geri al"); manageGetOverview noShows + noShowAfterMinutes, manageUndoNoShow (If-Match satırdaki
+// version); appointment.checkin yoksa "İncele".
+describe('gelmedi satırı', () => {
+  const active = sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } });
+
+  it('satır metni ve "Geldiyse geri al" satırdaki sürümle geri alır', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/', { session: active, calls, reports: { noShows: true } });
+    const attention = await screen.findByRole('region', { name: 'Dikkat isteyenler' });
+    expect(await within(attention).findByText('Ece Koç gelmedi olarak işaretlendi')).toBeTruthy();
+    expect(
+      within(attention).getByText('10:30 randevusu · 15 dk içinde check-in yapılmadı'),
+    ).toBeTruthy();
+
+    await userEvent.click(
+      within(attention).getByRole('button', { name: 'Geldiyse geri al: Ece Koç' }),
+    );
+    expect(await screen.findByText('Ece Koç geldi olarak işaretlendi')).toBeTruthy();
+    expect(
+      calls[
+        'POST /api/v1/manage/appointments/0193a8f0-0000-7000-8000-00000000a004/undo-no-show If-Match'
+      ],
+    ).toEqual(['1']);
+  });
+
+  it('check-in izni yoksa "İncele"', async () => {
+    const session = sessionFixture({
+      ...active,
+      permissions: active.permissions.filter((p) => p !== 'appointment.checkin'),
+    });
+    renderApp('/', { session, reports: { noShows: true } });
+    const attention = await screen.findByRole('region', { name: 'Dikkat isteyenler' });
+    expect(await within(attention).findByRole('button', { name: 'İncele: Ece Koç' })).toBeTruthy();
+    expect(within(attention).queryByRole('button', { name: /Geldiyse geri al/ })).toBeNull();
+  });
+});

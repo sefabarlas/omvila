@@ -49,7 +49,7 @@ export function appointmentQuery(api: Api, appointmentId: string) {
   });
 }
 
-function invalidateCalendar(queryClient: QueryClient) {
+export function invalidateCalendar(queryClient: QueryClient) {
   return queryClient.invalidateQueries({ queryKey: ['calendar'] });
 }
 

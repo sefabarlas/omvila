@@ -29,7 +29,8 @@ import { ShareLinkCard } from './ShareLinkCard';
  * Genel bakış: marka kurulumdayken adımlar (KayitKurulum). Sonra bugün randevu veya onay bekleyen talep varsa
  * GenelBakis (bento, "Gün akışı", "Dikkat isteyenler", "Bu hafta doluluk"); hiçbiri yoksa ilk hafta görünümü
  * (GenelBakisBos, bağlantıyı paylaş). Bento ve doluluk manageGetOverview'dan (T-120); "Onay bekliyor" yanındaki
- * "Dikkat isteyenler" ile aynı kuyruktan sayılır, onaylayınca ikisi birlikte güncellenir (T-122). "Hedefin %72'si"
+ * "Dikkat isteyenler" ile aynı kuyruktan sayılır, onaylayınca ikisi birlikte güncellenir (T-122); gelmedi satırları
+ * manageGetOverview noShows'tan. "Hedefin %72'si"
  * sözleşmede yok (hedef ayarı yok, T-116).
  */
 export function OverviewPage() {
@@ -196,6 +197,12 @@ export function OverviewPage() {
               loading={queueQuery.isLoading}
               isError={queueQuery.isError}
               canMarkDeposit={can('appointment.deposit.mark')}
+              noShows={{
+                items: summary?.noShows ?? [],
+                afterMinutes: summary?.noShowAfterMinutes,
+                timeZone: summary?.timeZone ?? defaultTimeZone,
+              }}
+              canUndoNoShow={can('appointment.checkin')}
               onRetry={() => void queueQuery.refetch()}
               onOpen={setOpenAppointment}
             />
