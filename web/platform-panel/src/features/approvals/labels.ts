@@ -53,23 +53,33 @@ export function expectedAmountText(amount: QueueNotice['expectedAmount']): strin
   return amount ? formatMoney(amount) : 'Tutar belirlenmedi';
 }
 
-/** "Kontrol edin" uyarısının nedeni (kod ve tutar denetiminden). */
-export function checkReason({
-  codeFound,
-  amountMatches,
-}: {
-  codeFound: boolean;
-  amountMatches: boolean;
-}): string {
+/**
+ * "Kontrol edin" uyarısının nedeni (kod ve tutar denetiminden). Uyarı banka hareketini anlatır; metin bunu söyler
+ * (kuyrukta "banka hareketinde", detayda "seçili harekette"; POnay, POnayDetayKontrol).
+ */
+export function checkReason(
+  {
+    codeFound,
+    amountMatches,
+  }: {
+    codeFound: boolean;
+    amountMatches: boolean;
+  },
+  where: 'queue' | 'detail',
+): string {
+  const subject = where === 'queue' ? 'banka hareketinde' : 'seçili harekette';
+
   if (!codeFound && amountMatches) {
-    return 'açıklama kodu yok; tutar ve gönderen adıyla eşleştirin.';
+    return where === 'queue'
+      ? `${subject} açıklama kodu yok; tutar ve gönderen adıyla eşleştirin.`
+      : `${subject} açıklama kodu yok; tutar ve gönderen adını karşılaştırın.`;
   }
 
   if (codeFound && !amountMatches) {
-    return 'tutar beklenenden farklı; dekontu ve gönderen adını karşılaştırın.';
+    return `${subject} tutar beklenenden farklı; dekontu ve gönderen adını karşılaştırın.`;
   }
 
-  return 'açıklama kodu yok ve tutar farklı; havalenin bu bildirime ait olduğundan emin olun.';
+  return `${subject} açıklama kodu yok ve tutar farklı; havalenin bu bildirime ait olduğundan emin olun.`;
 }
 
 /** "18 Kas" (İstanbul takvimi). */
