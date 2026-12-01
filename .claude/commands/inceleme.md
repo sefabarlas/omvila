@@ -12,6 +12,7 @@ argument-hint: <dal adı veya PR numarası>
 4. **Güvenlik ve kiracı:** izin işareti, 404 kapsam dışı, RLS politikası, istekten marka kimliği okunmuyor, günlükte PII yok.
 5. **Testler:** kural başına test var mı? Atlanan veya gevşetilen test var mı? Paralellik testleri (çakışma) duruyor mu?
 6. **Arayüz:** semantik token, boş/yükleniyor/hata hâlleri, açık/koyu, erişilebilirlik, biçimlendirme yardımcıları, şube saat dilimi.
-7. **Git:** commit/PR biçimi, PR boyutu, varsayımlar yazılmış mı?
+7. **Tasarım** (`docs/standartlar/tasarim-akisi.md`): görünümü değiştiren diff'te `design/ekranlar/` güncellemesi koddan önceki commit'te mi? Yoksa ve § 2 istisnasına girmiyorsa engelleyici.
+8. **Git:** commit/PR biçimi, PR boyutu, varsayımlar yazılmış mı?
 
 Çıktı: her bulgu için dosya:satır, kural kaynağı (belge bağlantısı), önem (engelleyici / önemli / öneri) ve önerilen düzeltme. Sonda "birleştirilebilir mi" kararı ve gerekçesi.

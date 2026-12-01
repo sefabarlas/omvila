@@ -33,7 +33,6 @@
       "Edit(packages/api-client-ts/src/generated/**)",
       "Edit(packages/api-client-dart/lib/**)",
       "Edit(packages/omvila_ui/lib/theme/omvila_theme.dart)",
-      "Edit(design/ekranlar/**)",
       "Edit(design/tasarim-sistemleri/**)",
       "Edit(docs/referans/**)"
     ]
