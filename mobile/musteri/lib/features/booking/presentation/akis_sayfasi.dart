@@ -418,14 +418,16 @@ class BilgiKutusu extends StatelessWidget {
     this.ikon = LucideIcons.info,
     this.zemin,
     this.renk,
+    this.kalin = false,
+    this.kalinParca,
     super.key,
   });
 
   /// Metin.
   final String metin;
 
-  /// İkon.
-  final IconData ikon;
+  /// İkon; `null` ise ikonsuz (İptal'deki kapora uyarısı).
+  final IconData? ikon;
 
   /// Zemin; varsayılan ikincil zemin.
   final Color? zemin;
@@ -433,10 +435,41 @@ class BilgiKutusu extends StatelessWidget {
   /// Metin rengi; varsayılan ikincil metin.
   final Color? renk;
 
+  /// Bütün metin kalın.
+  final bool kalin;
+
+  /// [metin] içinde kalın yazılan parça ("12 saat"); bulunmazsa düz.
+  final String? kalinParca;
+
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final color = renk ?? r.metinIkincil;
+    final style = OmvilaYazi.ikincil.copyWith(
+      color: color,
+      fontWeight: kalin ? FontWeight.w600 : null,
+    );
+    final bold = kalinParca;
+    final at = bold == null || bold.isEmpty ? -1 : metin.indexOf(bold);
+    final text = at < 0
+        ? Text(metin, style: style)
+        : Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: metin.substring(0, at)),
+                TextSpan(
+                  text: bold,
+                  style: TextStyle(
+                    color: r.metin,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                TextSpan(text: metin.substring(at + bold!.length)),
+              ],
+            ),
+            style: style,
+          );
+    final icon = ikon;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: zemin ?? r.zeminIkincil,
@@ -447,14 +480,11 @@ class BilgiKutusu extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(ikon, size: 20, color: color),
-            const SizedBox(width: OmvilaBosluk.bosluk3),
-            Expanded(
-              child: Text(
-                metin,
-                style: OmvilaYazi.ikincil.copyWith(color: color),
-              ),
-            ),
+            if (icon != null) ...[
+              Icon(icon, size: 20, color: color),
+              const SizedBox(width: OmvilaBosluk.bosluk3),
+            ],
+            Expanded(child: text),
           ],
         ),
       ),

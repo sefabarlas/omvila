@@ -282,8 +282,13 @@ class BildirimZili extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final r = context.omvilaRenkler;
     final unread = ref.watch(unreadCountProvider).value ?? 0;
+    // Main.png: açık temada nötr dolgu (`zemin-ikincil`), koyu temada
+    // yükseltilmiş yüzey (MainKoyu.png).
+    final zemin = Theme.of(context).brightness == Brightness.dark
+        ? r.zeminYukseltilmis
+        : r.zeminIkincil;
     return Material(
-      color: r.zeminYukseltilmis,
+      color: zemin,
       borderRadius: BorderRadius.circular(OmvilaKose.koseMd),
       child: InkWell(
         borderRadius: BorderRadius.circular(OmvilaKose.koseMd),
@@ -312,7 +317,7 @@ class BildirimZili extends ConsumerWidget {
                       decoration: BoxDecoration(
                         color: r.vurgu,
                         shape: BoxShape.circle,
-                        border: Border.all(color: r.zeminYukseltilmis),
+                        border: Border.all(color: zemin),
                       ),
                     ),
                   ),
