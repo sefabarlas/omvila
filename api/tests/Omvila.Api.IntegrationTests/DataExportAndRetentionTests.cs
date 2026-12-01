@@ -111,7 +111,7 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
         (await _api.ScalarAsync<string>($"SELECT status FROM customers.data_exports WHERE id = '{exportId}'")).ShouldBe("Sent");
         var mail = _factory.Services.GetRequiredService<FakeEmailSender>().Sent.Single(m => string.Equals(m.EventCode, "owner.data_export_ready", StringComparison.Ordinal));
         mail.To.ShouldBe("defne@ornek.com");
-        mail.Subject.ShouldBe("Verileriniz hazır");
+        mail.Subject.ShouldBe("Verileriniz indirilmeye hazır");
         mail.TextBody.ShouldContain("Kuaför Defne için");
         var link = Regex.Match(mail.TextBody, @"https://api\.omvila\.com/api/v1/public/data-exports/(?<token>[A-Za-z0-9_-]+)", RegexOptions.None, TimeSpan.FromSeconds(1));
         link.Success.ShouldBeTrue(mail.TextBody);

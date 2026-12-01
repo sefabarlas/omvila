@@ -2,7 +2,7 @@
 
 Bu belge, OMVILA e-postalarının tasarımını Claude'a hazırlatmak için yazıldı. Önce "Ortak tasarım dili" bölümünü, ardından istediğiniz e-postanın kartını verin. Örnek tasarım olarak `design/ekranlar/bildirim-dagitim/` klasöründeki dört dosyayı ekleyin: `EpostaOnay.png`, `EpostaDeneme.png`, `EpostaKontor.png`, `EpostaOdemeHata.png`.
 
-Durum: taslak (2026-12-01). Hangi e-postaların ekleneceği ürün kararıdır. Seçilenler `docs/standartlar/bildirimler.md` dosyasına işlenir, sonra kodlanır.
+Durum: tasarımlar yapıldı (tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları", E-posta satırları; 2026-12-01). Ürün sahibi kararları: "1 iş günü" eşleştirme sözü kalır (`PaymentNoticeMatchBusinessDays`, `docs/alan/sureler-ve-ayarlar.md`); OMVILA ekibine günlük kuyruk özeti e-postası eklenmez. Uygulama sırası: (1) ortak görünüm, A grubu ve mevcut üç e-posta (T-141); (2) C grubu; (3) D grubu ve B1. C6 (fatura) fiyat ve OMVILA banka hesabı kararını (S-14) bekler.
 
 ## Gruplar
 
@@ -217,7 +217,7 @@ Bu e-postaların metinleri kodda hazır ([EmailTemplates.cs](../api/src/Modules/
 - **İçerik:** randevuların o takvime artık aktarılmadığı bilgisi ve personelin yeniden bağlanması gerektiği.
 - **Buton:** Personeli aç
 
-**Karar gerektiren öneri (listeye eklenmedi):** OMVILA ekibine günlük onay kuyruğu özeti. Bugün ekibe ayrı bildirim yok; kuyruk platform panelindeki rozetle izleniyor (T-116).
+**Eklenmedi (ürün sahibi kararı, 2026-12-01):** OMVILA ekibine günlük onay kuyruğu özeti. Ekibe ayrı bildirim yok; kuyruk platform panelindeki rozetle izleniyor (T-116).
 
 ---
 
