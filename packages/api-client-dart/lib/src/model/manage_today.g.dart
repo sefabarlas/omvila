@@ -31,6 +31,8 @@ abstract class _$ManageTodayCWProxy {
 
   ManageToday items(List<TodayAppointment> items);
 
+  ManageToday workingHours(List<TodayWorkingInterval>? workingHours);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageToday(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -50,6 +52,7 @@ abstract class _$ManageTodayCWProxy {
     int completedCount,
     int totalCount,
     List<TodayAppointment> items,
+    List<TodayWorkingInterval>? workingHours,
   });
 }
 
@@ -100,6 +103,10 @@ class _$ManageTodayCWProxyImpl implements _$ManageTodayCWProxy {
   ManageToday items(List<TodayAppointment> items) => this(items: items);
 
   @override
+  ManageToday workingHours(List<TodayWorkingInterval>? workingHours) =>
+      this(workingHours: workingHours);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageToday(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -119,6 +126,7 @@ class _$ManageTodayCWProxyImpl implements _$ManageTodayCWProxy {
     Object? completedCount = const $CopyWithPlaceholder(),
     Object? totalCount = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
+    Object? workingHours = const $CopyWithPlaceholder(),
   }) {
     return ManageToday(
       branchId: branchId == const $CopyWithPlaceholder()
@@ -169,6 +177,10 @@ class _$ManageTodayCWProxyImpl implements _$ManageTodayCWProxy {
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<TodayAppointment>,
+      workingHours: workingHours == const $CopyWithPlaceholder()
+          ? _value.workingHours
+          // ignore: cast_nullable_to_non_nullable
+          : workingHours as List<TodayWorkingInterval>?,
     );
   }
 }
@@ -247,6 +259,14 @@ ManageToday _$ManageTodayFromJson(Map<String, dynamic> json) =>
               .map((e) => TodayAppointment.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        workingHours: $checkedConvert(
+          'workingHours',
+          (v) => (v as List<dynamic>?)
+              ?.map(
+                (e) => TodayWorkingInterval.fromJson(e as Map<String, dynamic>),
+              )
+              .toList(),
+        ),
       );
       return val;
     });
@@ -265,4 +285,5 @@ Map<String, dynamic> _$ManageTodayToJson(ManageToday instance) =>
       'completedCount': instance.completedCount,
       'totalCount': instance.totalCount,
       'items': instance.items.map((e) => e.toJson()).toList(),
+      'workingHours': ?instance.workingHours?.map((e) => e.toJson()).toList(),
     };
