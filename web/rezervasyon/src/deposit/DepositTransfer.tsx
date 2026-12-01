@@ -108,6 +108,7 @@ export function DepositTransfer({
           name={appointment.brand.name}
           src={appointment.brand.logoUrl ?? null}
           size="sm"
+          shape="square"
           decorative
         />
         {appointment.brand.name}

@@ -57,7 +57,7 @@ function shortWhen(offer: WaitlistOffer): string {
 function BrandBar({ brand }: { brand: WaitlistOffer['brand'] }) {
   return (
     <div className={styles.brand}>
-      <BookingAvatar name={brand.name} size="sm" decorative />
+      <BookingAvatar name={brand.name} size="sm" shape="square" decorative />
       <span>{brand.name}</span>
     </div>
   );
