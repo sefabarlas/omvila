@@ -328,7 +328,10 @@ class _Kahraman extends StatelessWidget {
                   ),
                 ),
               ),
-              if (status != null) OmvilaDurumRozeti(durum: status),
+              if (status == RandevuDurumu.onaylandi)
+                _KartHapi(status!.etiket)
+              else if (status != null)
+                OmvilaDurumRozeti(durum: status),
             ],
           ),
           const SizedBox(height: OmvilaBosluk.bosluk2),
@@ -344,6 +347,38 @@ class _Kahraman extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Koyu kart üstündeki "Onaylandı" (RandevuDetay.png): nane dolgulu,
+/// noktasız hap (`blok-marka-hap`). Diğer durumlar standart rozetle.
+class _KartHapi extends StatelessWidget {
+  const _KartHapi(this.etiket);
+
+  final String etiket;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: r.blokMarkaHap,
+        borderRadius: BorderRadius.circular(OmvilaKose.koseTam),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: OmvilaBosluk.bosluk2 + 2,
+          vertical: OmvilaBosluk.bosluk1,
+        ),
+        child: Text(
+          etiket,
+          style: OmvilaYazi.aciklama.copyWith(
+            color: r.blokMarkaHapMetin,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
       ),
     );
   }

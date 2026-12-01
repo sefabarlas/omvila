@@ -113,15 +113,18 @@ class _Govde extends ConsumerWidget {
     final (title, subtitle) = basariMetni(a);
     final confirmed = a.displayStatus == DisplayStatus.confirmed;
     final status = RandevuDurumu.fromDisplayStatus(a.displayStatus);
+    // YRBasari.png: kartlar 16, başlık bloğu 20 px kenar boşluğuyla.
+    const header = EdgeInsets.symmetric(horizontal: OmvilaBosluk.bosluk1);
     return ListView(
       padding: const EdgeInsets.fromLTRB(
-        OmvilaBosluk.bosluk5,
+        OmvilaBosluk.bosluk4,
         OmvilaBosluk.bosluk12,
-        OmvilaBosluk.bosluk5,
+        OmvilaBosluk.bosluk4,
         OmvilaBosluk.bosluk5,
       ),
       children: [
-        Align(
+        Container(
+          padding: header,
           alignment: Alignment.centerLeft,
           child: Container(
             width: 80,
@@ -137,17 +140,23 @@ class _Govde extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk5),
-        Semantics(
-          header: true,
-          child: Text(
-            title,
-            style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
+        Padding(
+          padding: header,
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
+            ),
           ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk2),
-        Text(
-          subtitle,
-          style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+        Padding(
+          padding: header,
+          child: Text(
+            subtitle,
+            style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+          ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk5),
         RandevuKarti(
@@ -175,17 +184,34 @@ class _Govde extends ConsumerWidget {
                     tazele(ref, a.id);
                   }
                 },
+                // YRBasari.png: tutarla aynı satıra sığan sıkı eylemler.
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(
+                    OmvilaBoyut.dokunmaMin,
+                    OmvilaBoyut.kontrolSm,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: OmvilaBosluk.bosluk1,
+                  ),
+                  textStyle: OmvilaYazi.etiketKucuk,
+                ),
                 child: const Text('İptal et'),
               ),
             FilledButton.icon(
               onPressed: () => takvimeEkle(ref, a),
-              icon: const Icon(LucideIcons.calendarPlus, size: 18),
+              icon: const Icon(LucideIcons.calendarPlus, size: 16),
               label: const Text('Takvime ekle'),
               style: FilledButton.styleFrom(
                 backgroundColor: r.zeminIkincil,
                 foregroundColor: r.metin,
-                minimumSize: const Size(44, OmvilaBoyut.kontrolSm),
-                textStyle: OmvilaYazi.etiket,
+                minimumSize: const Size(
+                  OmvilaBoyut.dokunmaMin,
+                  OmvilaBoyut.kontrolSm,
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: OmvilaBosluk.bosluk2,
+                ),
+                textStyle: OmvilaYazi.etiketKucuk,
               ),
             ),
           ],

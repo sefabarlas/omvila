@@ -221,7 +221,7 @@ function NoticeItem({ item, notice }: { item: ApprovalItem; notice: QueueNotice 
         </div>
       ) : candidate ? (
         <Banner tone="uyari" title="Kontrol edin:">
-          {checkReason(candidate)}
+          {checkReason(candidate, 'queue')}
         </Banner>
       ) : (
         <p className={styles.note}>Aday aralığında eşleşmemiş banka hareketi yok.</p>

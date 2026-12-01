@@ -52,6 +52,36 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  // Kural: AppointmentTicket (YRBasari.png) — tutar ile eylemler tek satırda;
+  // ≥ 1.2× yazıda eylemler alt satıra iner (T-115).
+  Widget eylemli() => SizedBox(
+    width: 358,
+    child: kart(
+      eylemler: [
+        TextButton(onPressed: () {}, child: const Text('İptal et')),
+        TextButton(onPressed: () {}, child: const Text('Takvime ekle')),
+      ],
+    ),
+  );
+
+  testWidgets('1× yazıda tutar ve eylemler aynı satırda', (tester) async {
+    await tester.pumpWidget(omvilaApp(Center(child: eylemli())));
+    final amount = tester.getCenter(find.text('350\u00a0₺ salonda')).dy;
+    final action = tester.getCenter(find.text('Takvime ekle')).dy;
+    expect((amount - action).abs(), lessThan(4));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('1.3× yazıda eylemler alt satırda, taşma yok', (tester) async {
+    await tester.pumpWidget(
+      omvilaApp(SingleChildScrollView(child: eylemli()), textScale: 1.3),
+    );
+    final amount = tester.getBottomLeft(find.text('350\u00a0₺ salonda')).dy;
+    final action = tester.getTopLeft(find.text('İptal et')).dy;
+    expect(action, greaterThan(amount));
+    expect(tester.takeException(), isNull);
+  });
+
   omvilaGoldenTest(
     'RandevuKarti',
     fileName: 'randevu_karti',

@@ -62,10 +62,12 @@ test('uyuşmayan harekette "Kontrol edin" nedeni; "Bulunamadı, markaya yaz" →
   // Kod yok, tutar tutuyor.
   await page.getByRole('radio', { name: /KAAN ÖZTÜRK/ }).check();
   const warning = page.getByRole('status').filter({ hasText: 'Kontrol edin:' });
-  await expect(warning).toContainText('açıklama kodu yok; tutar ve gönderen adıyla eşleştirin.');
+  await expect(warning).toContainText(
+    'seçili harekette açıklama kodu yok; tutar ve gönderen adını karşılaştırın.',
+  );
   // Kod da tutar da tutmuyor.
   await page.getByRole('radio', { name: /SPA MODA/ }).check();
-  await expect(warning).toContainText('açıklama kodu yok ve tutar farklı');
+  await expect(warning).toContainText('seçili harekette açıklama kodu yok ve tutar farklı');
   // Uyarıya rağmen eşleştirme operatöre açık (T-116 (3)).
   await expect(page.getByRole('button', { name: 'Seçili hareketle eşleştir' })).toBeEnabled();
 

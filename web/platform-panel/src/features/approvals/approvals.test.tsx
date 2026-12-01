@@ -46,7 +46,9 @@ describe('onay kuyrukları', () => {
     expect(within(kaan).getByText(/gönderen “Kaan Ö.”/)).toBeTruthy();
     expect(within(kaan).getByText('Kontrol edin:')).toBeTruthy();
     expect(
-      within(kaan).getByText('açıklama kodu yok; tutar ve gönderen adıyla eşleştirin.'),
+      within(kaan).getByText(
+        'banka hareketinde açıklama kodu yok; tutar ve gönderen adıyla eşleştirin.',
+      ),
     ).toBeTruthy();
     expect(within(kaan).queryByRole('button', { name: /eşleştir/ })).toBeNull();
     expect(screen.queryByText('NAILSTUDIO', { exact: false })).toBeNull();
@@ -157,9 +159,17 @@ describe('havale bildirimi eşleştirme (POnayDetay)', () => {
     expect(screen.getByText('Kontrol edin:')).toBeTruthy();
     expect(
       screen.getByText(
-        'açıklama kodu yok ve tutar farklı; havalenin bu bildirime ait olduğundan emin olun.',
+        'seçili harekette açıklama kodu yok ve tutar farklı; havalenin bu bildirime ait olduğundan emin olun.',
       ),
     ).toBeTruthy();
+    // POnayDetayKontrol: şerit banka hareketini anlattığını söyler.
+    await userEvent.click(screen.getByRole('radio', { name: /KAAN ÖZTÜRK/ }));
+    expect(
+      screen.getByText(
+        'seçili harekette açıklama kodu yok; tutar ve gönderen adını karşılaştırın.',
+      ),
+    ).toBeTruthy();
+    await userEvent.click(screen.getByRole('radio', { name: /SPA MODA/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Seçili hareketle eşleştir' }));
     expect(await screen.findByText('Havale eşleştirildi')).toBeTruthy();
     expect(calls[`/api/v1/admin/payment-notices/${noticeIds.defne}/match`]?.[0]).toEqual({

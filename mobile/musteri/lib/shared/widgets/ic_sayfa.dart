@@ -94,13 +94,32 @@ class IcSayfa extends StatelessWidget {
   }
 }
 
-/// Beyaz, yuvarlak köşeli grup kartı; satırlar arasında çizgi.
+/// Grup kartında satırlar arası çizgi.
+enum GrupAyirici {
+  /// Kart kenarından kenarına (İzinlerim).
+  tam,
+
+  /// İki yandan içten girintili (özet tabloları, BeklemeTeklif).
+  icten,
+
+  /// Çizgi yok (Profil menüsü).
+  yok,
+}
+
+/// Beyaz, yuvarlak köşeli grup kartı; satırlar arasında [ayirici].
 class GrupKarti extends StatelessWidget {
   /// Kart.
-  const GrupKarti({required this.children, super.key});
+  const GrupKarti({
+    required this.children,
+    this.ayirici = GrupAyirici.tam,
+    super.key,
+  });
 
   /// Satırlar.
   final List<Widget> children;
+
+  /// Satırlar arası çizgi.
+  final GrupAyirici ayirici;
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +132,15 @@ class GrupKarti extends StatelessWidget {
       child: Column(
         children: [
           for (final (i, child) in children.indexed) ...[
-            if (i > 0) Divider(height: 1, color: r.cizgi),
+            if (i > 0 && ayirici != GrupAyirici.yok)
+              Divider(
+                height: 1,
+                color: r.cizgi,
+                indent: ayirici == GrupAyirici.icten ? OmvilaBosluk.bosluk4 : 0,
+                endIndent: ayirici == GrupAyirici.icten
+                    ? OmvilaBosluk.bosluk4
+                    : 0,
+              ),
             child,
           ],
         ],

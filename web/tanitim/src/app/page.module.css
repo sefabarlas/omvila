@@ -214,6 +214,17 @@
     padding: var(--bosluk-8) var(--bosluk-6);
   }
 
+  /* MainMobil: iki düğme 390 px'te yan yana; daha dar ekranda alt alta iner. */
+  .ctaActions {
+    width: 100%;
+  }
+
+  .ctaActions > * {
+    flex: 1 1 0;
+    padding-inline: var(--bosluk-4);
+    white-space: nowrap;
+  }
+
   .ctaTitle {
     font-size: var(--yazi-baslik-2-boyut);
     line-height: var(--yazi-baslik-2-satir);
