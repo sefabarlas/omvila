@@ -405,7 +405,9 @@ function AppointmentsTab({ brandCustomerId, today }: { brandCustomerId: string; 
           label: 'Tutar',
           numeric: true,
           render: (row) => (
-            <strong>{row.status === 'Cancelled' ? '—' : formatMoney(row.payable ?? row.total)}</strong>
+            <strong>
+              {row.status === 'Cancelled' ? '—' : formatMoney(row.payable ?? row.total)}
+            </strong>
           ),
         },
       ]}

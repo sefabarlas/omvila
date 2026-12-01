@@ -185,7 +185,9 @@ export function activePackage(packages: readonly CustomerPackage[]): CustomerPac
 }
 
 /** Kart randevu satırının hizmetleri: paketten düşülen kalem "Fön (paket)" (T-137); kalem yoksa hizmet adları. */
-export function appointmentServicesLabel(row: Pick<CustomerAppointmentRow, 'serviceNames' | 'items'>): string {
+export function appointmentServicesLabel(
+  row: Pick<CustomerAppointmentRow, 'serviceNames' | 'items'>,
+): string {
   if (!row.items?.length) {
     return row.serviceNames.join(', ');
   }
