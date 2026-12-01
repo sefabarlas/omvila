@@ -102,6 +102,11 @@
   margin: 0;
 }
 
+/* İkon metin satırıyla orantılı kalır; uzun metinde esneyip küçülmez (rezervasyon-sayfasi/Kod). */
+.infoBox > svg {
+  flex: none;
+}
+
 .staffHint {
   display: flex;
   gap: var(--bosluk-3);
