@@ -221,7 +221,12 @@ void main() {
       context,
       ActionsSheet(
         appointment: AppointmentDetail.fromJson(checkedInJson()),
-        actions: AppointmentAction.values,
+        // Tasarımdaki seçenekler (RandevuIslem); "Gelmedi işaretini geri
+        // al" yalnız NoShow randevuda görünür (T-109 (5)).
+        actions: const [
+          AppointmentAction.reschedule,
+          AppointmentAction.cancel,
+        ],
       ),
     ),
   );

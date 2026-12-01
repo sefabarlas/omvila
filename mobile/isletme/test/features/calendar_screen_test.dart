@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
@@ -88,6 +89,17 @@ void main() {
 
     expect(find.bySemanticsLabel(RegExp('^10:30 Selin Öztürk')), findsOne);
     expect(find.text('Bekleme · müsait'), findsOneWidget);
+    // Takvim: bekleme kutusu kesik çizgili.
+    expect(
+      find.ancestor(
+        of: find.text('Bekleme · müsait'),
+        matching: find.byType(DashedBorderBox),
+      ),
+      findsOneWidget,
+    );
+    // 45 dakikalık blok iki satır: saat ve tam ad (Takvim).
+    expect(find.text('13:00 Derya'), findsNothing);
+    expect(find.text('Derya Şahin'), findsOneWidget);
     expect(find.text('Mola'), findsOneWidget);
     expect(
       find.bySemanticsLabel(RegExp('Gizem Arslan.*Kapora bekleniyor')),
@@ -184,6 +196,19 @@ void main() {
     await tester.tap(sunday);
     await tester.pumpAndSettle();
     expect(find.text('Pazar · salon kapalı'), findsOneWidget);
+    // TakvimKapali: taralı zeminde beyaz ikon kutusu; seçili kapalı gün gri
+    // pasif hücre.
+    expect(
+      tester.widget<OmvilaBosDurum>(find.byType(OmvilaBosDurum)).ikonTonu,
+      BosDurumIkonTonu.yuzey,
+    );
+    final r = tester.element(sunday).omvilaRenkler;
+    final cell = tester.widget<Material>(
+      find
+          .ancestor(of: find.text('Kapalı'), matching: find.byType(Material))
+          .first,
+    );
+    expect(cell.color, r.zeminIkincil);
     expect(
       find.text('Haftalık kapalı gün. Bu güne randevu alınmaz.'),
       findsOneWidget,

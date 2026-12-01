@@ -71,7 +71,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             BrandBackdrop(
-              secondShape: false,
+              layout: BrandBackdropLayout.login,
               borderRadius: const BorderRadius.vertical(
                 bottom: Radius.circular(28),
               ),

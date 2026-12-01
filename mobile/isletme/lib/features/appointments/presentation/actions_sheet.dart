@@ -306,6 +306,7 @@ class _CancelSheetState extends ConsumerState<CancelSheet> {
         const SizedBox(height: OmvilaBosluk.bosluk2),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
+          thumbIcon: switchThumbIcon,
           value: _notify,
           onChanged: (v) => setState(() => _notify = v),
           title: const Text('Müşteriye bildir'),
@@ -314,6 +315,7 @@ class _CancelSheetState extends ConsumerState<CancelSheet> {
         if (canOfferWaitlist)
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
+            thumbIcon: switchThumbIcon,
             value: _offerToWaitlist,
             onChanged: (v) => setState(() => _offerToWaitlist = v),
             title: const Text('Saati bekleme listesine aç'),

@@ -172,6 +172,13 @@ void main() {
         findsOneWidget,
       );
       expect(find.byType(Switch), findsNWidgets(7));
+      // BildirimAyar: kapalı anahtarda da büyük başparmak (tasarımdaki
+      // iOS benzeri anahtar; Material 3'ün küçük kapalı başparmağı yok).
+      for (final tile in tester.widgetList<SwitchListTile>(
+        find.byType(SwitchListTile),
+      )) {
+        expect(tile.thumbIcon?.resolve({}), isNotNull);
+      }
       expect(find.text('Her akşam 20:00'), findsOneWidget);
       expect(find.text('22:00–08:00 arası bildirim gelmez'), findsOneWidget);
       expect(find.textContaining('kapatılamaz'), findsOneWidget);
@@ -219,6 +226,13 @@ void main() {
       await tester.tap(find.text('Tekrar dene'));
       await tester.pumpAndSettle();
       expect(find.byType(Switch), findsNWidgets(7));
+      // BildirimAyar: kapalı anahtarda da büyük başparmak (tasarımdaki
+      // iOS benzeri anahtar; Material 3'ün küçük kapalı başparmağı yok).
+      for (final tile in tester.widgetList<SwitchListTile>(
+        find.byType(SwitchListTile),
+      )) {
+        expect(tile.thumbIcon?.resolve({}), isNotNull);
+      }
     });
 
     testWidgets('personel: kapatılamaz olay notu yok', (tester) async {

@@ -22,6 +22,7 @@ import 'package:omvila_musteri/features/notifications/presentation/bildirim_izni
 import 'package:omvila_musteri/features/shell/sekme_kabugu.dart';
 import 'package:omvila_musteri/features/wallet/presentation/paketler_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/baglanti_gecersiz_ekrani.dart';
+import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 
 import '../helpers/booking_fixtures.dart';
 import '../helpers/fakes.dart';
@@ -144,6 +145,13 @@ void main() {
     'Bağlantı geçersiz',
     fileName: 'baglanti_gecersiz',
     screen: () => const BaglantiGecersizEkrani(),
+    deps: TestDeps.new,
+  );
+
+  screenGoldenTest(
+    'Randevu bağlantısı geçersiz',
+    fileName: 'baglanti_gecersiz_randevu',
+    screen: () => const BaglantiGecersizEkrani(tur: BaglantiTuru.randevu),
     deps: TestDeps.new,
   );
 

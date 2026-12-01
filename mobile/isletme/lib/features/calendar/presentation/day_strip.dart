@@ -130,12 +130,14 @@ class _DayChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
-    final foreground = selected
-        ? r.metinTers
-        : (closed ? r.metinDevreDisi : r.metin);
-    final background = selected
-        ? r.zeminMarka
-        : (closed ? r.zeminIkincil : r.zeminYukseltilmis);
+    // Kapalı gün seçiliyken de gri pasif hücre (TakvimKapali); seçim ekran
+    // okuyucuya `selected` ile bildirilir.
+    final foreground = closed
+        ? r.metinDevreDisi
+        : (selected ? r.metinTers : r.metin);
+    final background = closed
+        ? r.zeminIkincil
+        : (selected ? r.zeminMarka : r.zeminYukseltilmis);
     final radius = BorderRadius.circular(OmvilaKose.koseMd);
     return Semantics(
       button: true,

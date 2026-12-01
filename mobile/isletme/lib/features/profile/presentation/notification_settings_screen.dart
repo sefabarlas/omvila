@@ -83,6 +83,7 @@ class _NotificationSettingsScreenState
           style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
         ),
         value: value,
+        thumbIcon: switchThumbIcon,
         onChanged: _saving ? null : (v) => _save(prefs, apply(on: v)),
       );
 

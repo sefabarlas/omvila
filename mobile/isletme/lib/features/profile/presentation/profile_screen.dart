@@ -366,7 +366,8 @@ class _WeekChart extends StatelessWidget {
                 ? r.zeminIkincil
                 : identical(d, busiest) && busiest.appointmentCount > 0
                 ? r.marka
-                : r.zeminMarkaYumusak,
+                // Vurgusuz gün belirgin nane tonu (Profil).
+                : r.blokMarkaHap.withValues(alpha: 0.6),
             borderRadius: BorderRadius.circular(OmvilaKose.koseSm),
           ),
         ),

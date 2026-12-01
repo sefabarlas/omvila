@@ -132,6 +132,7 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
             vertical: OmvilaBosluk.bosluk1,
           ),
           child: LabelValueRows(
+            dense: true,
             rows: [
               LabelValue('Tutar', money(deposit.required_)),
               if (deposit.transferCode != null)

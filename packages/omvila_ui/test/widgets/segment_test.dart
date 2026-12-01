@@ -60,6 +60,28 @@ void main() {
     expect(a.right, lessThan(b.left));
   });
 
+  // bundle.css `.om-seg button` 14/700: 358 genişlikte 1× yazıda üç etiket
+  // aynı boyda (küçültülmez).
+  testWidgets('1× yazıda etiketler aynı boyda', (tester) async {
+    tester.view
+      ..physicalSize = const Size(358, 200)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      omvilaApp(
+        OmvilaSegment<String>(
+          ogeler: ogeler,
+          secili: 'tumu',
+          onSecildi: (_) {},
+        ),
+      ),
+    );
+    final heights = {
+      for (final o in ogeler) tester.getRect(find.text(o.etiket)).height,
+    };
+    expect(heights, hasLength(1));
+  });
+
   omvilaGoldenTest(
     'OmvilaSegment',
     fileName: 'segment',
