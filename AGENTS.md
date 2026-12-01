@@ -104,6 +104,7 @@ pnpm turbo build test lint                 # tüm web paketleri
 melos bootstrap && melos run test          # Flutter paketleri
 python3 scripts/check_no_payments.py       # ödeme SDK'sı / kart formu taraması (kural 1; CI `odeme-taramasi`)
 python3 scripts/check_forbidden_names.py   # yasaklı ad taraması (T-133; CI `odeme-taramasi` işinde)
+PR_BODY="…" python3 scripts/check_design_first.py origin/main   # önce tasarım (CI `tasarim`)
 ```
 Projeye özel komutlar ilgili `AGENTS.md`'dedir.
 

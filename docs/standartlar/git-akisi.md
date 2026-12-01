@@ -68,7 +68,8 @@ Dilim: D2 · İlgili belgeler: docs/alan/musaitlik.md · Açık soru: S-04
 
 ## Nasıl doğrulandı
 - [ ] Testler (hangi kurallar kapsandı)
-- [ ] Tasarım: önce güncellendi (tuval + design/ekranlar/…) / gerekmedi, çünkü …
+- [ ] Tasarım: önce güncellendi (tuval + design/ekranlar/…)
+- [ ] Tasarım: gerekmedi, çünkü …
 - [ ] Ekran görüntüsü (açık + koyu), tasarım ekranıyla yan yana: design/ekranlar/…
 - [ ] Sözleşme lint + breaking + generate
 
@@ -94,6 +95,7 @@ Dilim: D2 · İlgili belgeler: docs/alan/musaitlik.md · Açık soru: S-04
 5. Mimari testler
 6. Gizli değer taraması (gitleaks)
 7. Bağımlılık güvenlik taraması (yüksek ve kritik bulgu birleştirmeyi durdurur)
+8. Önce tasarım (`tasarim` işi; [tasarim-akisi.md § 4](tasarim-akisi.md#4-denetim))
 
 ## Issue'dan otomatik PR (Claude)
 - `.github/workflows/claude.yml`: bir issue'ya `claude` etiketi konunca, issue açılırken metnine veya issue/PR yorumuna `@claude` yazılınca Claude Code çalışır, `agent/` önekli dalda değişikliği yapar ve PR açar.
