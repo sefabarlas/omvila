@@ -112,7 +112,12 @@ export function CancelSheet({
           <CalendarX2 size={24} />
         </span>
         <div className={styles.titleGroup}>
-          <h2 id={`${id}-baslik`} ref={titleRef} className={styles.title} tabIndex={-1}>
+          <h2
+            id={`${id}-baslik`}
+            ref={titleRef}
+            className={[styles.title, styles.sheetTitle].join(' ')}
+            tabIndex={-1}
+          >
             Randevu iptal edilsin mi?
           </h2>
           <p className={styles.muted}>
