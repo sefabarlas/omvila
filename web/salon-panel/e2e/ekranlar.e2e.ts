@@ -20,7 +20,7 @@ import { reviewsDemo } from './reviews-demo';
 import { servicesDemo } from './services-demo';
 import { emptyDayDemo, firstWeekDemo, loginDemo, onboardingDemo } from './setup-demo';
 import { subscriptionDemo, subscriptionSession } from './subscription-demo';
-import { depositSetup, signedOut } from './support';
+import { depositSetup, fullPageShot, signedOut } from './support';
 
 // Görsel karşılaştırma (test-stratejisi.md): ekranların açık ve koyu ekran görüntüleri e2e-results/ekranlar altına
 // yazılır; tasarım görüntüleriyle (design/ekranlar/salon-paneli) yan yana insan gözüyle karşılaştırılır. Otomatik piksel
@@ -1068,10 +1068,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto(screen.path);
       await expect(page.getByRole('heading', { level: 1, name: screen.heading })).toBeVisible();
       await screen.act?.(page);
-      await page.screenshot({
-        path: `e2e-results/ekranlar/${screen.name}${theme === 'dark' ? 'Koyu' : ''}.png`,
-        fullPage: true,
-      });
+      await fullPageShot(page, `${screen.name}${theme === 'dark' ? 'Koyu' : ''}`);
       expect(errors).toEqual([]);
     });
   }

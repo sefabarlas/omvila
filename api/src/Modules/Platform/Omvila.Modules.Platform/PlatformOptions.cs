@@ -23,6 +23,15 @@ public sealed class PlatformOptions
     /// <summary>TrialEndingNoticeDays: owner.trial_ending e-postası deneme bitmeden kaç gün önce (bildirimler.md: 3).</summary>
     public int TrialEndingNoticeDays { get; set; }
 
+    /// <summary>ReadOnlyNoticeDays: salt okunura geçmeden kaç gün önce son hatırlatma e-postası (brif C3; T-143).</summary>
+    public int ReadOnlyNoticeDays { get; set; }
+
+    /// <summary>ArchiveNoticeDays: arşivden kaç gün önce uyarı e-postası (brif C5; T-143).</summary>
+    public int ArchiveNoticeDays { get; set; }
+
+    /// <summary>PaymentNoticeMatchBusinessDays: havale bildirimi en geç kaç iş günü içinde eşleştirilir (e-postalarda söylenir).</summary>
+    public int PaymentNoticeMatchBusinessDays { get; set; }
+
     /// <summary>AdvanceSubscriptionStatuses turu (dakika). Kurallar gün bazlıdır; saatlik tur yeterlidir.</summary>
     public int AdvanceSubscriptionStatusesIntervalMinutes { get; set; }
 
@@ -53,6 +62,8 @@ public sealed class PlatformOptions
     internal bool IsValid() =>
         TrialDays > 0 && PastDueGraceDays > 0 && ReadOnlyToCancelledDays > 0 && CancelledArchiveDays > 0
         && TrialEndingNoticeDays > 0 && TrialEndingNoticeDays < TrialDays && AdvanceSubscriptionStatusesIntervalMinutes > 0
+        && ReadOnlyNoticeDays > 0 && ReadOnlyNoticeDays < PastDueGraceDays && ArchiveNoticeDays > 0 && ArchiveNoticeDays < CancelledArchiveDays
+        && PaymentNoticeMatchBusinessDays > 0
         && BankImportMaxBytes > 0 && BankImportMaxRows > 0
         && !string.IsNullOrWhiteSpace(TrialPlanCode) && TrialCredits is null or > 0
         && VatRatePercent is null or (>= 0 and <= 100)

@@ -59,6 +59,20 @@ class RandevuKarti extends StatelessWidget {
     final status = durum;
     final amount = tutar;
     final note = not;
+    // Tutar ile eylemler tek satırda (AppointmentTicket, YRBasari.png);
+    // ≥ 1.2× yazıda eylemler alt satıra iner (T-115).
+    final inline =
+        amount != null &&
+        note == null &&
+        eylemler.isNotEmpty &&
+        MediaQuery.textScalerOf(context).scale(10) < 12;
+    final actions = Wrap(
+      alignment: inline ? WrapAlignment.end : WrapAlignment.start,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: OmvilaBosluk.bosluk2,
+      runSpacing: OmvilaBosluk.bosluk2,
+      children: eylemler,
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
@@ -139,7 +153,19 @@ class RandevuKarti extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (amount != null || note != null) ...[
+                if (inline) ...[
+                  const SizedBox(height: OmvilaBosluk.bosluk3),
+                  Row(
+                    children: [
+                      Text(
+                        amount,
+                        style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
+                      ),
+                      const SizedBox(width: OmvilaBosluk.bosluk2),
+                      Expanded(child: actions),
+                    ],
+                  ),
+                ] else if (amount != null || note != null) ...[
                   const SizedBox(height: OmvilaBosluk.bosluk3),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,13 +194,9 @@ class RandevuKarti extends StatelessWidget {
                     ],
                   ),
                 ],
-                if (eylemler.isNotEmpty) ...[
+                if (eylemler.isNotEmpty && !inline) ...[
                   const SizedBox(height: OmvilaBosluk.bosluk3),
-                  Wrap(
-                    spacing: OmvilaBosluk.bosluk2,
-                    runSpacing: OmvilaBosluk.bosluk2,
-                    children: eylemler,
-                  ),
+                  actions,
                 ],
               ],
             ),

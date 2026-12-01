@@ -43,9 +43,25 @@ public sealed class NotificationCenterTests(PostgresFixture db) : IAsyncLifetime
         settings.Status.ShouldBe(200);
         Ints(settings.Body, "reminderOffsetsMinutes").ShouldBe([1440, 120]);
         settings.Body.GetProperty("reviewInviteEnabled").GetBoolean().ShouldBeTrue();
+        settings.Body.GetProperty("weeklySummaryEmailEnabled").GetBoolean().ShouldBeTrue();
         settings.Body.GetProperty("templates").GetArrayLength().ShouldBe(0);
         settings.ETag.ShouldNotBeNull();
         settings.ETag.ShouldBe(brand.ETag);
+    }
+
+    // Kural: brif C9 (T-145): "Haftalık özet e-postası" kapatılabilir; gönderilmezse değişmez.
+    [Fact]
+    public async Task WeeklySummaryEmail_TurnsOff_AndOmittedFieldKeepsValue()
+    {
+        var settings = await _api.GetAsync(SettingsPath, _owner);
+        var off = await _api.WriteAsync(
+            HttpMethod.Put, SettingsPath, new { reminderOffsetsMinutes = Of(1440, 120), reviewInviteEnabled = true, weeklySummaryEmailEnabled = false }, _owner, settings.ETag);
+        off.Status.ShouldBe(200, off.Body.ToString());
+        off.Body.GetProperty("weeklySummaryEmailEnabled").GetBoolean().ShouldBeFalse();
+
+        var kept = await _api.WriteAsync(HttpMethod.Put, SettingsPath, new { reminderOffsetsMinutes = Of(1440), reviewInviteEnabled = true }, _owner, off.ETag);
+        kept.Status.ShouldBe(200, kept.Body.ToString());
+        kept.Body.GetProperty("weeklySummaryEmailEnabled").GetBoolean().ShouldBeFalse();
     }
 
     [Fact]

@@ -16,6 +16,11 @@ public interface INotificationOutbox
     /// </summary>
     Task EnqueueStaffPushAsync(StaffPushNotification notification, CancellationToken ct);
 
+    /// <summary>Zamanlanmış e-posta satırı (randevu hatırlatma e-postası; T-150). Kredi düşmez, sessiz saat uygulanmaz.</summary>
+    /// <param name="notification">E-posta.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task EnqueueEmailAsync(EmailNotification notification, CancellationToken ct);
+
     /// <summary>
     /// Kayda bağlı, henüz gönderilmemiş (Pending) <paramref name="eventCode"/> satırlarını <c>Cancelled</c> yapar
     /// (bildirimler.md § İptal: randevu iptal olunca bekleyen hatırlatmalar düşer, saat değişince yeniden planlanır).

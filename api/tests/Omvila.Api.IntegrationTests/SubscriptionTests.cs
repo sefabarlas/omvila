@@ -116,15 +116,40 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
     {
         await AdvanceToAsync(Instant.FromUtc(2026, 12, 9, 9, 0));
         await _api.RunJobAsync(AdvanceJob);
+
+        // Kural: brif C3–C5 (T-143): salt okunurdan bir gün önce, salt okunur olunca, iptalde ve arşivden 7 gün önce birer e-posta.
+        await AdvanceToAsync(Instant.FromUtc(2026, 12, 15, 9, 0));
+        await RunAdvanceAndDispatchAsync();
+        await RunAdvanceAndDispatchAsync();
+        var soon = SingleEmail("owner.subscription_read_only_soon");
+        soon.Subject.ShouldBe("Paneliniz yarın salt okunur olacak");
+        soon.TextBody.ShouldContain("Salt okunur olacağı tarih: 16 Aralık");
+        soon.TextBody.ShouldContain("Açıklama kodu: ABN-");
+
         await AdvanceToAsync(Instant.FromUtc(2026, 12, 16, 9, 0));
-        await _api.RunJobAsync(AdvanceJob);
+        await RunAdvanceAndDispatchAsync();
+        var readOnly = SingleEmail("owner.subscription_read_only");
+        readOnly.Subject.ShouldBe("Paneliniz salt okunur");
+        readOnly.TextBody.ShouldContain("İptale kalan süre: 30 gün");
+        readOnly.TextBody.ShouldContain("Ödeme gelmezse abonelik 15 Ocak tarihinde iptal edilir.");
+        readOnly.TextBody.ShouldContain($"IBAN: {OmvilaIban}");
+        readOnly.TextBody.ShouldContain("Havale 1 iş günü içinde eşleştirilir.");
 
         await AdvanceToAsync(Instant.FromUtc(2027, 1, 15, 9, 0));
-        await _api.RunJobAsync(AdvanceJob);
+        await RunAdvanceAndDispatchAsync();
         (await _api.ScalarAsync<string>("SELECT status FROM platform.subscriptions")).ShouldBe("Cancelled");
         (await _api.ScalarAsync<string>("SELECT status FROM tenancy.brands")).ShouldNotBe("Archived", StringComparer.Ordinal);
+        var cancelled = SingleEmail("owner.subscription_cancelled");
+        cancelled.Subject.ShouldBe("OMVILA aboneliğiniz iptal edildi");
+        cancelled.TextBody.ShouldContain("Hesabın arşivleneceği tarih: 14 Şubat");
+        cancelled.TextBody.ShouldContain("Verileri dışa aktar: https://salon.omvila.com/ayarlar/kvkk");
 
-        _factory.Clock.Advance(Duration.FromDays(30));
+        _factory.Clock.Advance(Duration.FromDays(23));
+        await RunAdvanceAndDispatchAsync();
+        await RunAdvanceAndDispatchAsync();
+        SingleEmail("owner.subscription_archive_soon").Subject.ShouldBe("Hesabınız 7 gün sonra arşivlenecek");
+
+        _factory.Clock.Advance(Duration.FromDays(7));
         await _api.RunJobAsync(AdvanceJob);
         (await _api.ScalarAsync<string>("SELECT status FROM tenancy.brands")).ShouldBe("Archived");
         (await _api.ScalarAsync<long>("SELECT count(*) FROM platform.subscriptions WHERE brand_archived_utc IS NOT NULL")).ShouldBe(1);
@@ -212,6 +237,17 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
 
         var detail = (await _api.GetAsync("/api/v1/manage/subscription", _token)).Body;
         detail.GetProperty("pendingNotice").GetProperty("id").GetString().ShouldBe(notice.GetProperty("id").GetString());
+
+        // Kural: brif C7 (T-144): bildirim alındı e-postası; dekontun adı ve gönderen adı yazılmaz.
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var received = Emails().ShouldHaveSingleItem();
+        received.EventCode.ShouldBe("owner.payment_notice_received");
+        received.Subject.ShouldBe("Havale bildiriminiz alındı");
+        received.TextBody.ShouldContain($"Açıklama kodu: {notice.GetProperty("transferCode").GetString()}");
+        received.TextBody.ShouldContain("Dekont: Eklendi");
+        received.TextBody.ShouldContain("En geç 1 iş günü içinde yanıt verilir");
+        received.TextBody.ShouldNotContain("dekont.pdf");
+        received.TextBody.ShouldNotContain("Defne Kaya");
     }
 
     [Fact]
@@ -295,6 +331,30 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         Emails().ShouldBeEmpty();
     }
 
+    // Kural: brif C8 (T-144): bakiye 0 iken SMS atlanınca "kontör bitti" e-postası, aynı gün ikinci kez gitmez; bakiye varsa gitmez.
+    [Fact]
+    public async Task CreditsExhaustedEmail_OncePerDay_OnlyAtZeroBalance()
+    {
+        var brandId = (await _api.GetAsync("/api/v1/manage/session", _token)).Body.GetProperty("brand").GetProperty("id").GetString()!;
+        await EnqueueCreditsInsufficientAsync(brandId);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        Emails().Where(e => string.Equals(e.EventCode, "owner.credits_exhausted", StringComparison.Ordinal)).ShouldBeEmpty("deneme kontörü var");
+
+        await _api.ScalarAsync<int>($$"""
+            INSERT INTO notifications.credit_transactions (id, brand_id, type, amount, balance_after, created_utc)
+            SELECT gen_random_uuid(), '{{brandId}}', 'Consume', -SUM(amount), 0, now() FROM notifications.credit_transactions
+            WHERE brand_id = '{{brandId}}' RETURNING 1
+            """);
+        await EnqueueCreditsInsufficientAsync(brandId);
+        await EnqueueCreditsInsufficientAsync(brandId);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        var exhausted = Emails().Where(e => string.Equals(e.EventCode, "owner.credits_exhausted", StringComparison.Ordinal)).ShouldHaveSingleItem();
+        exhausted.Subject.ShouldBe("SMS kontörünüz bitti; SMS'ler gönderilmiyor");
+        exhausted.TextBody.ShouldContain("Kalan: 0 SMS");
+        exhausted.HtmlBody.ShouldContain("Kontör paketi al");
+    }
+
     // Deneme bitti, ödeme yok → PastDue (turuncu şerit) + owner.subscription_payment_failed; fiyat yok → fatura kesilmez.
     private async Task AssertPastDueAtTrialEndAsync()
     {
@@ -315,7 +375,23 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         failed.HtmlBody.ShouldContain("Havale ile öde");
     }
 
+    private EmailMessage SingleEmail(string eventCode) => Emails().Where(e => string.Equals(e.EventCode, eventCode, StringComparison.Ordinal)).ShouldHaveSingleItem();
+
+    private async Task RunAdvanceAndDispatchAsync()
+    {
+        await _api.RunJobAsync(AdvanceJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+    }
+
     private IReadOnlyCollection<EmailMessage> Emails() => _factory.Services.GetRequiredService<FakeEmailSender>().Sent;
+
+    private Task<int> EnqueueCreditsInsufficientAsync(string brandId) =>
+        _api.ScalarAsync<int>($$"""
+            INSERT INTO infra.outbox_events (id, type, payload, occurred_utc, available_utc, attempts)
+            VALUES (gen_random_uuid(), 'Omvila.Modules.Notifications.Contracts.SmsCreditsInsufficient',
+              '{"brandId":"{{brandId}}","skippedCount":1,"balance":0}', '2026-11-25T00:00:00Z', '2026-11-25T00:00:00Z', 0)
+            RETURNING 1
+            """);
 
     private Task<int> EnqueueCreditsLowAsync(string brandId) =>
         _api.ScalarAsync<int>($$"""

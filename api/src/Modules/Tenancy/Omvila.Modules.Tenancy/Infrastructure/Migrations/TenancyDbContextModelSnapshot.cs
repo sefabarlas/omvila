@@ -510,6 +510,10 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         .HasColumnType("xid")
                         .HasColumnName("xmin");
 
+                    b.Property<bool>("WeeklySummaryEmailEnabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("weekly_summary_email_enabled");
+
                     b.HasKey("BrandId")
                         .HasName("pk_brand_settings");
 

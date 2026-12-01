@@ -293,8 +293,10 @@ class _IptalSayfasiState extends ConsumerState<IptalSayfasi> {
                 '${formatMoney(deposit.required_.amountMinor)} kaporanın '
                 'iadesi salonun iade koşullarına bağlıdır. Salon sizinle '
                 'iletişime geçecek.',
+            ikon: null,
             zemin: r.uyariZemin,
-            renk: r.metin,
+            renk: r.uyari,
+            kalin: true,
           ),
           const SizedBox(height: OmvilaBosluk.bosluk4),
         ],

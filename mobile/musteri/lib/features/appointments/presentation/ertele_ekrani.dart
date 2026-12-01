@@ -218,6 +218,7 @@ class _ErteleEkraniState extends ConsumerState<ErteleEkrani> {
             BilgiKutusu(
               ikon: LucideIcons.clock,
               metin: '$changeText$approvalText',
+              kalinParca: change == null ? null : '$change saat',
             ),
           ],
         );
