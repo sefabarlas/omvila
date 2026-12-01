@@ -25,7 +25,8 @@ function subscribeNarrow(onChange: () => void) {
   };
 }
 
-const isNarrow = () => typeof window.matchMedia === 'function' && window.matchMedia(narrowQuery).matches;
+const isNarrow = () =>
+  typeof window.matchMedia === 'function' && window.matchMedia(narrowQuery).matches;
 
 /**
  * Platform sayfası: üst bar (marka araması ⌘K → Markalar listesinde arama; zil rozeti onay kuyruğundaki bekleyenler,

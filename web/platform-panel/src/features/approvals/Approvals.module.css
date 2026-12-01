@@ -8,6 +8,7 @@
   width: 100%;
   max-width: 1044px;
 }
+
 .list {
   display: flex;
   flex-direction: column;
