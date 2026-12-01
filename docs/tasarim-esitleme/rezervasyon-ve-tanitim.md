@@ -9,7 +9,7 @@ Not: tasarım görüntülerinin kendisinde yasaklı ad (T-133) hâlâ geçiyor (
 ### Basari
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Açık renkli kart (logo, ad, "Onaylandı" rozeti, Tarih/Saat/Süre kutusu, tutar) → koyu `AppointmentTicket` kartı (Randevum başlığıyla aynı, adres satırı, "RANDEVUNUZ · ONAYLANDI") | **karar: tasarıma dön** | T-56 (10) yalnız "Kart ui-web `AppointmentTicket`" diyor, gerekçe yazmıyor. Talep ekranı tasarımdaki açık kartı uyguluyor; Basari'nin de aynı kartı kullanması tasarıma daha yakın olur · **Karar (1 Ara 2026):** açık kart (Talep deseni) |
+| 1 | Açık renkli kart (logo, ad, "Onaylandı" rozeti, Tarih/Saat/Süre kutusu, tutar) → koyu `AppointmentTicket` kartı (Randevum başlığıyla aynı, adres satırı, "RANDEVUNUZ · ONAYLANDI") | **karar: tasarıma dön** | T-56 (10) yalnız "Kart ui-web `AppointmentTicket`" diyor, gerekçe yazmıyor. Talep ekranı tasarımdaki açık kartı uyguluyor; Basari'nin de aynı kartı kullanması tasarıma daha yakın olur · **Karar (1 Ara 2026):** açık kart (Talep deseni) · **Düzeltildi (1 Ara 2026):** açık kart Talep ile ortak `AppointmentCard`; alt satır "750 ₺ salonda" (fiyat gösterilmiyorsa yok) |
 | 2 | Alt başlıktaki "Bir gün önce hatırlatacağız." yok | bilinçli | T-56 (10): hatırlatma süresi ayardan gelir, sabit metin olmasın |
 | 3 | Karttaki "İptal et" kısayolu ve "Takvime ekle" düğmesi yok | bilinçli | T-56 (10), T-59 (4): .ics dosyası indirme ayrı karar |
 | 4 | "Randevularınız bir arada" uygulama kartı yok | bilinçli | T-56 (10) "uygulama tanıtımı yok"; T-59 (4) uygulama kartı D5'e bırakılmıştı. Müşteri uygulaması D5'te geldiği hâlde kart eklenmedi: açmak ürün sahibine sorulabilir |
@@ -19,15 +19,15 @@ Not: tasarım görüntülerinin kendisinde yasaklı ad (T-133) hâlâ geçiyor (
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "15 dakikalık süre" → "ayrılan süre" | bilinçli | T-100 (3) |
-| 2 | Üst salon logosu nötr zeminli yuvarlatılmış kare → mercan zeminli daire | **karar: tasarıma dön** | Kaynak yok; aynı fark BeklemeTeklif ve Havale'de de var. Tasarım sistemindeki logo bileşeni kontrol edilmeli · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare |
+| 2 | Üst salon logosu nötr zeminli yuvarlatılmış kare → mercan zeminli daire | **karar: tasarıma dön** | Kaynak yok; aynı fark BeklemeTeklif ve Havale'de de var. Tasarım sistemindeki logo bileşeni kontrol edilmeli · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare · **Düzeltildi (1 Ara 2026):** `BookingAvatar shape="square"` (ui-web): yuvarlatılmış kare, nötr kum zemin (`--avatar-2-*`). **Belirsiz:** tasarımda Spa Moda (BeklemeTeklif, BeklemeDoldu) gri, Kuaför Defne (Havale, Ertele) bej görünüyor; tek nötr ton (kum) seçildi |
 
 ### BeklemeTeklif
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | İlerleme çubuğu kısmen dolu → açılışta tam dolu | bilinçli | T-100 (4): toplam tutma süresi bilinmiyor |
-| 2 | Geri sayım rakamları ("09:05") tasarımda belirgin biçimde daha büyük | hata | Karttaki en baskın öğe küçülmüş. Belgelenmiş bir karar yok |
+| 2 | Geri sayım rakamları ("09:05") tasarımda belirgin biçimde daha büyük | hata | Karttaki en baskın öğe küçülmüş. Belgelenmiş bir karar yok · **Düzeltildi (1 Ara 2026):** metrik ölçeğin 16/9 katı (≈ 64 px), tasarımdaki büyüklük |
 | 3 | Hizmet süresi "60 dk" → "1 sa" | **karar: uygulama kalır** | Ortak süre biçimlendiricisinin çıktısı. Tasarım bu ekranda dakika yazıyor · **Karar (1 Ara 2026):** "1 sa" ortak biçim kalır; tasarım düzeltilir |
-| 4 | Salon logosu daire, mercan zemin (BeklemeDoldu #2) | **karar: tasarıma dön** | Aynı · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare |
+| 4 | Salon logosu daire, mercan zemin (BeklemeDoldu #2) | **karar: tasarıma dön** | Aynı · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare · **Düzeltildi (1 Ara 2026):** BeklemeDoldu #2 ile aynı bileşen |
 
 ### DoluGun
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -42,14 +42,14 @@ Not: tasarım görüntülerinin kendisinde yasaklı ad (T-133) hâlâ geçiyor (
 |---|---|---|---|
 | 1 | "150 ₺ kaporanız yeni saate aktarılır." bilgi kutusu görüntüde yok | bilinçli | Yalnız kaporalı randevuda çıkıyor (T-80 (5)). Test randevusu kaporasız; kaporalı Ertele görüntüsü yok, istenirse eklenebilir |
 | 2 | Gün şeridinde dolu gün ayrımı yok (bütün günler noktalı) | bilinçli | T-59 (5): saat değişikliği için gün uygunluğu ucu yok |
-| 3 | Salon logosu nötr bej kare → turkuaz zeminli kare | **karar: tasarıma dön** | BeklemeDoldu #2 ile aynı konu · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare |
+| 3 | Salon logosu nötr bej kare → turkuaz zeminli kare | **karar: tasarıma dön** | BeklemeDoldu #2 ile aynı konu · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare · **Düzeltildi (1 Ara 2026):** BeklemeDoldu #2 ile aynı bileşen |
 
 ### Havale
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "2 saat içinde gelmezse" → "Kapora 11:58'e kadar gelmezse" | bilinçli | T-80 (2), dilim-04 karşılaştırması |
 | 2 | Tam sayfa görüntüde sabit alt çubuk bilgi kutusunun üstüne biniyor | bilinçli | dilim-04 karşılaştırması: görüntü alma kipi, ürün farkı değil |
-| 3 | Salon logosu daire (BeklemeDoldu #2) | **karar: tasarıma dön** | Aynı · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare |
+| 3 | Salon logosu daire (BeklemeDoldu #2) | **karar: tasarıma dön** | Aynı · **Karar (1 Ara 2026):** nötr zeminli yuvarlatılmış kare · **Düzeltildi (1 Ara 2026):** BeklemeDoldu #2 ile aynı bileşen |
 
 ### Iptal
 Fark yok. Kapora uyarısı kaporasız randevuda çıkmıyor; IptalKapora görüntüsünde var (T-80 (5)).
@@ -58,13 +58,13 @@ Fark yok. Kapora uyarısı kaporasız randevuda çıkmıyor; IptalKapora görün
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Kod eksikken "Doğrula" etkin birincil buton → devre dışı (gri) | **karar: uygulama kalır** | Kaynak yok. Kod tamamlanınca kendiliğinden doğrulandığı için devre dışı hâl mantıklı ama tasarımdan ayrılıyor · **Karar (1 Ara 2026):** kod eksikken "Doğrula" pasif |
-| 2 | Bilgi kutusundaki kalkan ikonu tasarıma göre çok küçük | hata | Görsel ölçü farkı; ikon boyutu metin satırıyla orantısız |
+| 2 | Bilgi kutusundaki kalkan ikonu tasarıma göre çok küçük | hata | Görsel ölçü farkı; ikon boyutu metin satırıyla orantısız · **Düzeltildi (1 Ara 2026):** ikon esneyip küçülmüyor (`flex: none`), 20 px |
 
 ### Main
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Puan satırı ("4,9 (312 değerlendirme)") yok; "Şu an açık" rozeti ayrı satıra iniyor | bilinçli | dilim-02 karşılaştırması: test verisinde puan yok (rating null) |
-| 2 | Alt satır "Kuaför · Saç, bakım, makyaj" → "Saç, bakım, makyaj · <açıklama>" (işletme türü yok, açıklama eklenmiş) | **karar: tasarıma dön** | Kaynak bulunamadı. Tasarım işletme türü + kategoriler gösteriyor, uygulama kategoriler + serbest açıklama gösteriyor · **Karar (1 Ara 2026):** işletme türü + kategoriler ("Kuaför · Saç, bakım, makyaj") |
+| 2 | Alt satır "Kuaför · Saç, bakım, makyaj" → "Saç, bakım, makyaj · <açıklama>" (işletme türü yok, açıklama eklenmiş) | **karar: tasarıma dön** | Kaynak bulunamadı. Tasarım işletme türü + kategoriler gösteriyor, uygulama kategoriler + serbest açıklama gösteriyor · **Karar (1 Ara 2026):** işletme türü + kategoriler ("Kuaför · Saç, bakım, makyaj") · **Düzeltildi (1 Ara 2026):** kod zaten "işletme türü · açıklama" yazıyordu; fark e2e taslağından (`industryLabel` sözleşme örneğindeki gibi "Saç, bakım, makyaj"; API sektör adını yazar, `PublicBrandEndpoints`). Taslak "Kuaför" oldu. Not: sözleşmedeki `industryLabel` örneği ("Saç, bakım, makyaj") yanıltıcı, değiştirilmedi |
 
 ### Masaustu
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -73,8 +73,8 @@ Fark yok. Kapora uyarısı kaporasız randevuda çıkmıyor; IptalKapora görün
 | 2 | Hizmetler başlıksız ızgara → kategori başlıklarıyla gruplu | bilinçli | dilim-02 karşılaştırması |
 | 3 | Alt çubukta yalnız "Devam et" → toplam ve süre de yazıyor | bilinçli | dilim-02 karşılaştırması |
 | 4 | Puan satırı yok | bilinçli | Test verisi (rating null) |
-| 5 | Üst şerit içeriği tasarımda iki kolonun kabıyla hizalı (sol 80 px) → sayfa kenarına yaslı; içerik kabıyla hizasız | hata | Belgelenmemiş düzen farkı. Tasarımda başlık ve kolonlar aynı genişlikte kapta |
-| 6 | Sayfa zemini tasarımda gri (beyaz üst şerit ile ayrışıyor) → açık krem, şeritle kontrast az | **karar: tasarıma dön** | Token seçimi olabilir; koyu temada da bakılmalı · **Karar (1 Ara 2026):** masaüstü zemini tasarımdaki nötr ton |
+| 5 | Üst şerit içeriği tasarımda iki kolonun kabıyla hizalı (sol 80 px) → sayfa kenarına yaslı; içerik kabıyla hizasız | hata | Belgelenmemiş düzen farkı. Tasarımda başlık ve kolonlar aynı genişlikte kapta · **Düzeltildi (1 Ara 2026):** üst şerit içeriği iki kolonun kabında (380 + 32 + 680). **Belirsiz:** tasarımda kap 1120 px ve kolonlar sola yaslı (sol 80 px); uygulamada kolonlar ortalı olduğu için 1280 px'te kenar 94 px |
+| 6 | Sayfa zemini tasarımda gri (beyaz üst şerit ile ayrışıyor) → açık krem, şeritle kontrast az | **karar: tasarıma dön** | Token seçimi olabilir; koyu temada da bakılmalı · **Karar (1 Ara 2026):** masaüstü zemini tasarımdaki nötr ton · **Düzeltildi (1 Ara 2026):** masaüstünde sayfa zemini `--zemin-ikincil`, üst şerit `--zemin-yukseltilmis` (koyu temada da tasarımdaki gibi) |
 
 ### Onay
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -104,16 +104,16 @@ Fark yok. Kapora uyarısı kaporasız randevuda çıkmıyor; IptalKapora görün
 |---|---|---|---|
 | 1 | Izgaranın altındaki "Uygun saat bulamadınız mı? **Bekleme listesine katılın**" bağlantısı yok | hata | T-56 (4) "Bekleme listesi (D5) gizli" demişti. D5'te bekleme listesi yalnız DoluGun'dan açıldı, Saat'teki giriş eklenmedi (`src/` içinde metin yok). T-100'de bu girişin bırakıldığı yazmıyor · **Düzeltildi (1 Ara 2026):** bağlantı ızgaranın altında; seçili gün için DoluGun formunu açar (T-100 (9)) |
 | 2 | "Defne Kaya'nın uygun saatleri" → "Defne Kaya için uygun saatler" | bilinçli | T-56 (4): özel adlar için ek yardımcısı yok |
-| 3 | Alt çubuk "Salı 25 Kas" → "Sal 24 Kas" (kısa gün adı) | **karar: tasarıma dön** | Ufak biçim farkı; ortak tarih biçimlendiricisi · **Karar (1 Ara 2026):** alt çubukta uzun gün adı ("Salı 25 Kas") |
+| 3 | Alt çubuk "Salı 25 Kas" → "Sal 24 Kas" (kısa gün adı) | **karar: tasarıma dön** | Ufak biçim farkı; ortak tarih biçimlendiricisi · **Karar (1 Ara 2026):** alt çubukta uzun gün adı ("Salı 25 Kas") · **Düzeltildi (1 Ara 2026):** alt çubuk "Salı 24 Kas · 14:30–15:45" |
 
 ### Sube
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Kısa koyu kahraman kartı (logo, ad, açıklama) → Main'deki kapaklı salon kartı | bilinçli | T-56 (11), dilim-02 karşılaştırması |
-| 2 | Açıklamadaki "Randevunuzu birkaç adımda alın." yok; yerine "2 şube" satırı var | **karar: tasarıma dön** | Salon kartı değişikliğinin sonucu; ayrı karar yazılmamış · **Karar (1 Ara 2026):** "Randevunuzu birkaç adımda alın." açıklaması geri gelir |
-| 3 | Sayfa altındaki "OMVILA ile randevu" imzası yok | **karar: tasarıma dön** | Kaynak yok. Masaüstünde üst şeritte var, mobilde hiç yok · **Karar (1 Ara 2026):** "OMVILA ile randevu" imzası mobilde de |
+| 2 | Açıklamadaki "Randevunuzu birkaç adımda alın." yok; yerine "2 şube" satırı var | **karar: tasarıma dön** | Salon kartı değişikliğinin sonucu; ayrı karar yazılmamış · **Karar (1 Ara 2026):** "Randevunuzu birkaç adımda alın." açıklaması geri gelir · **Düzeltildi (1 Ara 2026):** şube adımında salon kartı alt satırının sonuna eklenir |
+| 3 | Sayfa altındaki "OMVILA ile randevu" imzası yok | **karar: tasarıma dön** | Kaynak yok. Masaüstünde üst şeritte var, mobilde hiç yok · **Karar (1 Ara 2026):** "OMVILA ile randevu" imzası mobilde de · **Düzeltildi (1 Ara 2026):** şube adımında mobilde sayfa altında; masaüstünde üst şeritte |
 | 4 | Kapalı şube etiketi "Bugün kapalı · Yarın 10:00'da açılır" → "Şu an kapalı" | bilinçli | T-61 (3): testte açılış saati boş (hidrasyon) |
-| 5 | Şube görsel kutusunun rengi (Kadıköy) daha soluk | **karar: tasarıma dön** | Küçük renk farkı; koyu temada da bakılmalı (dilim-02'de koyu tema farkı kayıtlı) · **Karar (1 Ara 2026):** şube görsel kutusu tasarımdaki ton |
+| 5 | Şube görsel kutusunun rengi (Kadıköy) daha soluk | **karar: tasarıma dön** | Küçük renk farkı; koyu temada da bakılmalı (dilim-02'de koyu tema farkı kayıtlı) · **Karar (1 Ara 2026):** şube görsel kutusu tasarımdaki ton · **Düzeltildi (1 Ara 2026):** Kadıköy kutusu `--avatar-1-zemin` (açıkta tasarımdaki ton). **Belirsiz:** koyu tasarımda kutular açık renkli (açık petrol, açık kum) kalıyor; bunu veren semantik token yok, koyuda token'ın koyu tonu kullanılıyor |
 
 ### Talep
 Fark yok.
@@ -133,11 +133,11 @@ Tasarımda tek ekran olan Durumlar, uygulamada desenlerin yerleştiği ekranlard
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Saat az önce doldu (DurumSaatDoldu): metin, çipler, renkler aynı. Desen Onay ekranında satır içi | Fark yok | dilim-02 karşılaştırması ✓ |
-| 2 | SMS kodu deneme sınırı (DurumKodSiniri): metin aynı; ikon saat/uyarı → kalkan | hata | Küçük ikon farkı; belgelenmemiş |
+| 2 | SMS kodu deneme sınırı (DurumKodSiniri): metin aynı; ikon saat/uyarı → kalkan | hata | Küçük ikon farkı; belgelenmemiş · **Düzeltildi (1 Ara 2026):** ikon saat/uyarı (`ClockAlert`), kod adımı ve bilgiler adımında |
 | 3 | Kapora gelmedi (DurumKaporaGelmedi): "Kapora 2 saat içinde gelmedi…" → "Kapora süresinde gelmedi…"; "salon randevuyu yeniden açabilir" yok; "Salonu ara" düğmesi ve Randevum iptal kartı içinde; ikon farklı | bilinçli | T-80 (2), V9, dilim-04 karşılaştırması |
 | 4 | Online randevu kapalı (DurumOnlineKapali): aynı | Fark yok | dilim-02/06 karşılaştırması ✓ |
 | 5 | Bağlantı geçersiz (DurumBulunamadi): "Salon sayfasına dön" düğmesi yok | bilinçli | `src/appointment/AppointmentMissing.tsx` yorumu: 404'te koddan salon bilinmiyor. Kararı acik-sorular.md'ye de yazmak iyi olur |
-| 6 | "Bağlantı yok" (DurumBaglantiYok): uygulamada ayrı bir çevrimdışı deseni yok. Tarayıcı çevrimdışıyken akış isteği düşünce genel yükleme hatası görünür: bilgi (mavi) tonu → hata (kırmızı) tonu; yenile ikonu → kesik Wi-Fi ikonu; "İnternet bağlantısı yok…" → "Bilgiler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin." + "Tekrar dene"; `navigator.onLine` / `offline` olayı dinlenmiyor, bağlantı gelince kendiliğinden yenilenmiyor. Tasarım görüntüsünde desen yarım kaldığı için metnin tamamı ve düğme karşılaştırılamadı | **karar: tasarıma dön** | dilim-02 belgesi deseni kapsamda sayıyor; müşteri uygulamasında var (T-115). e2e: `ekranlar.e2e.ts` DurumBaglantiYok (`context.setOffline(true)` + API isteklerini `internetdisconnected` ile düşürme, Saat adımı; kaynak `src/booking/BookingFlow.tsx` `loadError`). **Karar (1 Ara 2026):** "Bağlantı yok" deseni uygulanır; ayrı `fix` PR'ında (bu görüntü o PR'da tasarıma yaklaşır) |
+| 6 | "Bağlantı yok" (DurumBaglantiYok): uygulamada ayrı bir çevrimdışı deseni yok. Tarayıcı çevrimdışıyken akış isteği düşünce genel yükleme hatası görünür: bilgi (mavi) tonu → hata (kırmızı) tonu; yenile ikonu → kesik Wi-Fi ikonu; "İnternet bağlantısı yok…" → "Bilgiler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin." + "Tekrar dene"; `navigator.onLine` / `offline` olayı dinlenmiyor, bağlantı gelince kendiliğinden yenilenmiyor. Tasarım görüntüsünde desen yarım kaldığı için metnin tamamı ve düğme karşılaştırılamadı | **karar: tasarıma dön** | dilim-02 belgesi deseni kapsamda sayıyor; müşteri uygulamasında var (T-115). e2e: `ekranlar.e2e.ts` DurumBaglantiYok (`context.setOffline(true)` + API isteklerini `internetdisconnected` ile düşürme, Saat adımı; kaynak `src/booking/BookingFlow.tsx` `loadError`). **Karar (1 Ara 2026):** "Bağlantı yok" deseni uygulanır; ayrı `fix` PR'ında (bu görüntü o PR'da tasarıma yaklaşır) · **Düzeltildi (1 Ara 2026):** çevrimdışıyken bilgi tonu, yenile ikonu, "İnternet bağlantısı yok."; açıklama müşteri uygulamasının aynı deseninden ("İnternet bağlantınızı kontrol edip tekrar deneyin."), "Tekrar dene" düğmesi korunur; `online` olayında okuma kendiliğinden yenilenir (akış, Randevum, bekleme teklifi, değerlendirme; `LoadError`). **Belirsiz:** tasarım görüntüsü yarım; açıklama satırı ve düğme tasarımla karşılaştırılamadı |
 
 ## Tanıtım sitesi
 
