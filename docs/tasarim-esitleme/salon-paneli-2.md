@@ -270,17 +270,17 @@ Fark yok (yalnız Genel farklar).
 |---|---|---|---|
 | 1 | Süre "3 sa" → dakika alanı ("120 dk"), aşama varken salt okunur ve "Aşamaların toplamı" | bilinçli | T-43 (3) |
 | 2 | "Oda veya cihaz" alanı yok; "Onay gereksin mi?" yarım genişlikte yalnız | bilinçli | T-43 (6) |
-| 3 | Onay seçeneği "Genel ayara uy (onaysız)" → "Genel ayara uy" (genel ayarın değeri yazmıyor) | belirsiz | Belgede yok; genel ayar okunup parantezde gösterilebilir |
-| 4 | Aşama çiplerinde kaldırma (×) ikonu ve bekleme çipinde "(bekleme)" yazısı; tasarımda bekleme çipi taralı zeminli, ikonsuz; "+ Aşama" ayrı satıra kayıyor | belirsiz | T-43'te yok; kaldırma ikonu düzenleme için gerekli olabilir, tarama yok |
-| 5 | Kapora alanının etiketi "Kapora" → "Kapora tutarı"; yüzde işareti başta ("%30") → sonda son ek ("30 %") | belirsiz | Ortak `TextField` son ek deseni; Türkçede yüzde işareti başta yazılır (tasarım) |
-| 6 | Pencere ~720 px → 640 px; pencere üstten 72 px yerine dikey ortalı | belirsiz | Ortak `Modal` (MusteriEkle #4'te md genişlik bilinçli); dikey konum hiçbir pencerede kayıtlı değil |
+| 3 | Onay seçeneği "Genel ayara uy (onaysız)" → "Genel ayara uy" (genel ayarın değeri yazmıyor) | **karar: tasarıma dön** | Belgede yok; genel ayar okunup parantezde gösterilebilir · **Karar (1 Ara 2026):** markanın onay ayarı parantezde ("Genel ayara uy (onaysız)") |
+| 4 | Aşama çiplerinde kaldırma (×) ikonu ve bekleme çipinde "(bekleme)" yazısı; tasarımda bekleme çipi taralı zeminli, ikonsuz; "+ Aşama" ayrı satıra kayıyor | **karar: uygulama kalır** | T-43'te yok; kaldırma ikonu düzenleme için gerekli olabilir, tarama yok · **Karar (1 Ara 2026):** kaldırma (×) ikonu ve "(bekleme)" kalır; tuval uygulamadaki gibi |
+| 5 | Kapora alanının etiketi "Kapora" → "Kapora tutarı"; yüzde işareti başta ("%30") → sonda son ek ("30 %") | **karar: tasarıma dön** | Ortak `TextField` son ek deseni; Türkçede yüzde işareti başta yazılır (tasarım) · **Karar (1 Ara 2026):** yüzde işareti başta ("%30"); PersonelEkle #4 ile aynı |
+| 6 | Pencere ~720 px → 640 px; pencere üstten 72 px yerine dikey ortalı | **karar: tasarıma dön** | Ortak `Modal` (MusteriEkle #4'te md genişlik bilinçli); dikey konum hiçbir pencerede kayıtlı değil · **Karar (1 Ara 2026):** pencereler üstten 72 px; Hizmet ekle 720 px |
 | 7 | Tek şubede fiyat altında "Kadıköy şubesi" ipucu yok | bilinçli | T-43 (2) |
 
 ### HizmetlerBos
 
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Hazır liste ipucu "Kesim, fön, boya, röfle… 18 hizmet; fiyatları siz girersiniz." → "18 hizmet; fiyatları siz girersiniz." (örnek hizmet adları yok) | belirsiz | `ServicesEmpty.tsx` yalnız sayıyı yazar; ilk şablon adları listeden alınabilir |
+| 1 | Hazır liste ipucu "Kesim, fön, boya, röfle… 18 hizmet; fiyatları siz girersiniz." → "18 hizmet; fiyatları siz girersiniz." (örnek hizmet adları yok) | **karar: tasarıma dön** | `ServicesEmpty.tsx` yalnız sayıyı yazar; ilk şablon adları listeden alınabilir · **Karar (1 Ara 2026):** ilk şablonların adları listeden ("Kesim, fön, boya, röfle… 18 hizmet") |
 | — | Boş durum ölçüsü | — | G10 |
 
 ### IzinEkle
@@ -289,9 +289,9 @@ Fark yok (yalnız Genel farklar).
 |---|---|---|---|
 | 1 | Uyarı kaydetmeden önce ve buton "İzni kaydet ve randevulara bak" → buton "İzni kaydet"; uyarı kayıttan sonra çıkar ve tek buton "Kapat", randevulara giden bağlantı yok | hata | T-44 (8) takvim bağlantısını D2'ye bırakmıştı, D2 bitti; sözleşme açıklaması da "İzni kaydet ve randevulara bak" diyor |
 | 2 | Uyarı başlığı "Bu tarihlerde Alya'nın 5 randevusu var." → "Bu tarihlerde Defne Kaya 5 randevusu var." (iyelik eki yok) | hata | `TimeOffModal.tsx` ad + "randevusu"; Türkçe dil bilgisi |
-| 3 | Uyarı metni "İzin her iki şubede de geçerlidir." cümlesi yok | belirsiz | Tek şubeli oturum; çok şubede de yazılmıyor (izin bütün şubelerde geçerli, `TimeOffModal` yorumu) |
-| 4 | "Not (isteğe bağlı)" alanı ve Bitiş altında "Tek günse boş bırakın." eklendi | belirsiz | Sözleşmede `note` var; tasarımda yok |
-| 5 | Tarih "2 Aralık 2026" → tarayıcının tarih alanı ("02.12.2026" ve takvim ikonu) | belirsiz | Yerel `input type="date"`; tasarım biçimi için özel tarih seçici gerekir |
+| 3 | Uyarı metni "İzin her iki şubede de geçerlidir." cümlesi yok | **karar: tasarıma dön** | Tek şubeli oturum; çok şubede de yazılmıyor (izin bütün şubelerde geçerli, `TimeOffModal` yorumu) · **Karar (1 Ara 2026):** çok şubeli markada "İzin her iki şubede de geçerlidir." (üç ve üstünde "bütün şubelerde"); tek şubede yazılmaz |
+| 4 | "Not (isteğe bağlı)" alanı ve Bitiş altında "Tek günse boş bırakın." eklendi | **karar: uygulama kalır** | Sözleşmede `note` var; tasarımda yok · **Karar (1 Ara 2026):** not alanı ve "Tek günse boş bırakın." kalır; tuvale eklenir |
+| 5 | Tarih "2 Aralık 2026" → tarayıcının tarih alanı ("02.12.2026" ve takvim ikonu) | **karar: uygulama kalır** | Yerel `input type="date"`; tasarım biçimi için özel tarih seçici gerekir · **Karar (1 Ara 2026):** tarayıcının tarih alanı kalır; tuval düzeltilir |
 | — | Pencere dikey ortalı | — | HizmetEkle #6 |
 
 ### KategoriEkle
@@ -317,10 +317,10 @@ Fark yok (G6 kontör şeridi ve G8 logo dışında).
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "Verdiği hizmetler" Süre ve Ek ücret kolonlu tablo → süresi altında yazan onay kutusu listesi; ipucu "Özel süre ve ek ücreti ekledikten sonra girersiniz." | bilinçli | T-44 (4) |
-| 2 | "Çalıştığı şubeler"de şube adının altında çalışma günleri ("Sal–Cmt") yok | belirsiz | Belgede yok; şube günleri oturum özetinde yok |
-| 3 | Çok şubede saat seçiminin etiketi "Kadıköy çalışma saatleri" → "Çalışma saatleri"; alt bilgideki "Nişantaşı saatleri kaydettikten sonra" notu yok | belirsiz | `AddStaffDrawer.tsx` çok şubede genel etiket kullanır; ikinci şubenin saatleri için not tasarımda |
-| 4 | Hizmet primi "%22" → "22 %" | belirsiz | HizmetEkle #5 ile aynı |
-| 5 | Yan panel 600 px → 560 px | belirsiz | Ortak `Drawer` genişliği; kayıt yok |
+| 2 | "Çalıştığı şubeler"de şube adının altında çalışma günleri ("Sal–Cmt") yok | **karar: tasarıma dön** | Belgede yok; şube günleri oturum özetinde yok · **Karar (1 Ara 2026):** şube adının altında çalışma günleri ("Sal–Cmt"), şube saatlerinden |
+| 3 | Çok şubede saat seçiminin etiketi "Kadıköy çalışma saatleri" → "Çalışma saatleri"; alt bilgideki "Nişantaşı saatleri kaydettikten sonra" notu yok | **karar: tasarıma dön** | `AddStaffDrawer.tsx` çok şubede genel etiket kullanır; ikinci şubenin saatleri için not tasarımda · **Karar (1 Ara 2026):** etikette ilk şubenin adı ve diğer şubelerin saatleri için not |
+| 4 | Hizmet primi "%22" → "22 %" | **karar: tasarıma dön** | HizmetEkle #5 ile aynı · **Karar (1 Ara 2026):** yüzde işareti başta ("%22") |
+| 5 | Yan panel 600 px → 560 px | **karar: tasarıma dön** | Ortak `Drawer` genişliği; kayıt yok · **Karar (1 Ara 2026):** Personel ekle yan paneli 600 px |
 
 ### SubeEkle
 
@@ -341,7 +341,7 @@ Fark yok (G6 kontör şeridi ve G8 logo dışında).
 
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Başlık "Pazartesi kapalısınız", metin "Bu gün çalışma saati yok…" → "Pazartesi çalışma saati yok", "Bu gün için şube veya personel saati girilmemiş…" | belirsiz | Gün kapalı değil, yalnız saat girilmemiş (`CalendarPage.tsx`); tasarım metni kapalı günle karışıyor (TakvimKapali ayrı) |
+| 1 | Başlık "Pazartesi kapalısınız", metin "Bu gün çalışma saati yok…" → "Pazartesi çalışma saati yok", "Bu gün için şube veya personel saati girilmemiş…" | **karar: uygulama kalır** | Gün kapalı değil, yalnız saat girilmemiş (`CalendarPage.tsx`); tasarım metni kapalı günle karışıyor (TakvimKapali ayrı) · **Karar (1 Ara 2026):** "Pazartesi çalışma saati yok" kalır (gün kapalı değil); tuval düzeltilir |
 | 2 | Tarih gezinme satırı (Bugün, oklar, Kapıda sıra, Gün/Hafta) görünüyor | bilinçli | TakvimKapali #4 kararı (gezinme satırı kalır) |
 | 3 | Tarih "Pazartesi, 24 Kasım" → "Pazartesi, 23 Kasım 2026" | bilinçli | 24 Kasım 2026 salı; görüntü pazartesi 23 Kasım ile çekildi (T-58 (10) ile aynı tarih hatası) |
 
@@ -352,7 +352,7 @@ Fark yok (G6 kontör şeridi ve G8 logo dışında).
 | 1 | Özet satırında tekrar sıklığı "her 4 haftada bir" yok | bilinçli | T-54 (6) (sıklık sözleşmede yok) |
 | 2 | "Bu ve sonraki" ipucu "25 Kasım'dan itibaren 3 randevu" → "Bu tarihten itibaren" | bilinçli | T-54 (7) (sayı sözleşmede yok) |
 | 3 | Ayrı "Boşalan saat bekleme listesine teklif edilsin" anahtarı; "Müşteriye bildir" açıklaması "İptal mesajı müşteriye SMS ile gönderilir." | bilinçli | T-98 (6) |
-| 4 | Pencere ~560 px → 480 px; dikey ortalı | belirsiz | HizmetEkle #6 |
+| 4 | Pencere ~560 px → 480 px; dikey ortalı | **karar: tasarıma dön** | HizmetEkle #6 · **Karar (1 Ara 2026):** üstten 72 px, 560 px |
 
 ### Ek özet
 
