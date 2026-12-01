@@ -46,10 +46,14 @@ describe('müşteri listesi', () => {
     expect(within(selin).getByText('12')).toBeTruthy();
     expect(within(selin).getByText('14.860 ₺')).toBeTruthy();
     expect(within(selin).getByText('Düzenli')).toBeTruthy();
+    // Sistem etiketi "Paketli" ve "Bugün (gelmedi)" sunucudan hesaplanır (T-137).
+    expect(within(selin).getByText('Paketli')).toBeTruthy();
     const derya = await rowOf('Derya Şahin');
     expect(within(derya).getByText('21 Ekim')).toBeTruthy();
     expect(within(derya).getByText('Bugün 13:00')).toBeTruthy();
-    expect(within(await rowOf('Gizem Arslan')).getByText('2 kez gelmedi')).toBeTruthy();
+    const gizem = await rowOf('Gizem Arslan');
+    expect(within(gizem).getByText('2 kez gelmedi')).toBeTruthy();
+    expect(within(gizem).getByText('Bugün (gelmedi)')).toBeTruthy();
     expect(within(await rowOf('Nur Ateş')).getByText('0 ₺')).toBeTruthy();
     // "Paketi olan" D5'te paketlerle açıldı (T-99).
     const chips = screen.getByRole('group', { name: 'Müşteri filtresi' });
@@ -277,16 +281,21 @@ describe('müşteri kartı', () => {
     const rows = within(appointments).getAllByRole('row').slice(1);
     expect(rows.map((r) => within(r).getAllByRole('cell')[0]?.textContent)).toEqual([
       'Bugün 10:30',
+      '21 Ekim 14:00',
       '2 Ekim 11:00',
       '20 Ağustos 10:00',
     ]);
-    const [first, , cancelled] = rows;
-    if (!first || !cancelled) {
+    const [first, fromPackage, , cancelled] = rows;
+    if (!first || !fromPackage || !cancelled) {
       throw new Error('randevu satırları eksik');
     }
 
     // Çok hizmetli randevu: adlar olduğu gibi, son ikisi "ve" ile (MusteriKarti).
     expect(within(first).getByText('Boya ve Fön')).toBeTruthy();
+    // Paketten düşülen seans: "Fön (paket) · 0 ₺" (T-137).
+    expect(within(fromPackage).getByText('Fön (paket)')).toBeTruthy();
+    expect(within(fromPackage).getByText('0 ₺')).toBeTruthy();
+
     expect(within(first).getByText('Geldi')).toBeTruthy();
     expect(within(first).getByText('1.440 ₺')).toBeTruthy();
     expect(within(cancelled).getByText('İptal')).toBeTruthy();

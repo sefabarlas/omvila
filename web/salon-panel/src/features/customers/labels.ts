@@ -2,7 +2,13 @@ import { formatDate, formatPhone, formatTime } from '@omvila/ui-web/format';
 import type { BadgeTone } from '@omvila/ui-web/panel';
 import { addDays, toBranchDate } from '@omvila/ui-web/time';
 import { joinNames } from '@/shared/turkish';
-import type { CustomerFilter, CustomerPackage, CustomerSummary, PaymentView } from './api';
+import type {
+  CustomerAppointmentRow,
+  CustomerFilter,
+  CustomerPackage,
+  CustomerSummary,
+  PaymentView,
+} from './api';
 
 /**
  * Filtre çipleri (salon-paneli/Musteriler). "Paketi olan" (WithPackage) D5'te paketlerle açıldı (T-99). Adreste Türkçe
@@ -75,6 +81,21 @@ export function dayLabel(date: string, today: string): string {
   return date.slice(0, 4) === today.slice(0, 4)
     ? formatDate(date, 'dayMonth')
     : formatDate(date, 'numeric');
+}
+
+/**
+ * Listede son ziyaret: son sonuçlanan randevu gelmediyse sunucunun verdiği gün ve "(gelmedi)" eki ("Bugün (gelmedi)"; T-137),
+ * yoksa son tamamlanan ziyaretin günü.
+ */
+export function lastVisitLabel(
+  customer: Pick<CustomerSummary, 'lastVisitOn' | 'lastVisitNoShowOn'>,
+  today: string,
+): string {
+  if (customer.lastVisitNoShowOn) {
+    return `${dayLabel(customer.lastVisitNoShowOn, today)} (gelmedi)`;
+  }
+
+  return customer.lastVisitOn ? dayLabel(customer.lastVisitOn, today) : '—';
 }
 
 /** Cümle içinde gün ("son bugün", "son 21 Ekim"): göreli gün küçük harfle, ay adı büyük kalır. */
@@ -173,4 +194,17 @@ export function packageStatusBadge(status: CustomerPackage['status']): {
 /** Müşterinin ilk etkin paketi (liste Active önce gelir); paket kartı ve birleştirme özeti. */
 export function activePackage(packages: readonly CustomerPackage[]): CustomerPackage | undefined {
   return packages.find((p) => p.status === 'Active');
+}
+
+/** Kart randevu satırının hizmetleri: paketten düşülen kalem "Fön (paket)" (T-137); kalem yoksa hizmet adları. */
+export function appointmentServicesLabel(
+  row: Pick<CustomerAppointmentRow, 'serviceNames' | 'items'>,
+): string {
+  if (!row.items?.length) {
+    return joinNames(row.serviceNames);
+  }
+
+  return joinNames(
+    row.items.map((item) => (item.fromPackage ? `${item.serviceName} (paket)` : item.serviceName)),
+  );
 }

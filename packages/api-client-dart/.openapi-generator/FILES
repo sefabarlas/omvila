@@ -157,6 +157,7 @@ lib/src/model/credit_purchase_instructions.dart
 lib/src/model/credit_purchase_request.dart
 lib/src/model/credit_transaction_type.dart
 lib/src/model/customer_appointment_row.dart
+lib/src/model/customer_appointment_row_item.dart
 lib/src/model/customer_cancel_request.dart
 lib/src/model/customer_create.dart
 lib/src/model/customer_deletion_preview.dart

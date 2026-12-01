@@ -7,8 +7,8 @@ using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Customers.Features.Customers;
 
-/// <summary>Bir isteğin müşteri görünümü: marka ayarları, markanın "bugün"ü ve kullanıcının tam numarayı görüp göremeyeceği.</summary>
-internal sealed record CustomerViewContext(BrandCustomerSettings Settings, LocalDate Today, Currency Currency, bool CanSeeFullPhone)
+/// <summary>Bir isteğin müşteri görünümü: marka ayarları, markanın saat dilimi ve "bugün"ü, kullanıcının tam numarayı görüp göremeyeceği.</summary>
+internal sealed record CustomerViewContext(BrandCustomerSettings Settings, LocalDate Today, Currency Currency, bool CanSeeFullPhone, DateTimeZone Zone)
 {
     public static async Task<CustomerViewContext> LoadAsync(
         Guid brandId, ClaimsPrincipal user, ITenantQueries tenants, IPermissionResolver permissions, IClock clock, CancellationToken ct)
@@ -20,6 +20,6 @@ internal sealed record CustomerViewContext(BrandCustomerSettings Settings, Local
         var role = user.FindFirst(OmvilaClaims.Role)?.Value;
         var hasPhoneView = role is not null && permissions.Resolve(role, Permissions.Customer.PhoneView) is not null;
         var currency = Enum.TryParse<Currency>(settings.CurrencyCode, out var c) ? c : PlatformDefaults.DefaultCurrency;
-        return new CustomerViewContext(settings, today, currency, Domain.CustomerPhoneDisplay.CanSeeFullPhone(hasPhoneView, settings.MaskCustomerPhoneFromStaff));
+        return new CustomerViewContext(settings, today, currency, Domain.CustomerPhoneDisplay.CanSeeFullPhone(hasPhoneView, settings.MaskCustomerPhoneFromStaff), zone);
     }
 }

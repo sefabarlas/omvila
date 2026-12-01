@@ -3,7 +3,10 @@ using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Customers.Features.Customers;
 
-/// <summary>Sözleşme CustomerSummary. <see cref="Phone"/> yalnız tam numara gösterilebiliyorsa yazılır.</summary>
+/// <summary>
+/// Sözleşme CustomerSummary. <see cref="Phone"/> yalnız tam numara gösterilebiliyorsa yazılır. Yaklaşan randevu, son ziyaretin
+/// gelmedi günü ve "Paketli" etiketi <see cref="CustomerSummaryDetails"/> ile doldurulur.
+/// </summary>
 internal sealed record CustomerSummaryResponse(
     Guid Id,
     string FullName,
@@ -18,4 +21,5 @@ internal sealed record CustomerSummaryResponse(
     bool IsNew,
     bool IsNoShowRisk,
     IReadOnlyList<string> Tags,
-    string? Notes);
+    string? Notes,
+    LocalDate? LastVisitNoShowOn = null);

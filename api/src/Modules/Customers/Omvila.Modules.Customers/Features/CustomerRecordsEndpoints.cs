@@ -53,7 +53,7 @@ internal static class CustomerRecordsEndpoints
         CustomerReader reader,
         ITenantQueries tenants,
         IPermissionResolver permissions,
-        IAppointmentQueries appointments,
+        CustomerSummaryDetails details,
         IClock clock,
         CancellationToken ct)
     {
@@ -66,7 +66,7 @@ internal static class CustomerRecordsEndpoints
 
         var row = await reader.FindAsync(brandId, brandCustomerId, ct) ?? throw new DomainException("Birleştirilen müşteri okunamadı.");
         var view = await CustomerViewContext.LoadAsync(brandId, http.User, tenants, permissions, clock, ct);
-        var items = await CustomerEndpoints.WithNextAppointmentAsync(brandId, [row.ToResponse(view)], appointments, clock, ct);
+        var items = await details.FillAsync(brandId, [row.ToResponse(view)], view, ct);
         return TypedResults.Ok(items[0]);
     }
 

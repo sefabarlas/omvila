@@ -82,7 +82,8 @@ describe('müşteri kartı sekmeleri', () => {
   });
 
   it('paketi olmayan müşteride paket kartı yok, sekmede boş hâl', async () => {
-    open(selinCard);
+    // Derya: etkin paketi yok, sunucu etiketlerinde de "Paketli" yok (Selin'de sunucu etiketi var, T-137).
+    open(`/musteriler/${customerIds.derya}`);
     await userEvent.click(await screen.findByRole('tab', { name: 'Paketler' }));
     expect(await screen.findByRole('heading', { name: 'Paketi yok' })).toBeTruthy();
     expect(screen.queryByText(/seans kaldı/)).toBeNull();

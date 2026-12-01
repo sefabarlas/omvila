@@ -34,9 +34,9 @@ import type { CustomerAppointmentRow, CustomerSummary } from './api';
 import styles from './Customers.module.css';
 import { PackagesTab, PaymentsTab, ReviewsTab } from './CustomerTabs';
 import { DeleteCustomerModal } from './DeleteCustomerModal';
-import { joinNames } from '@/shared/turkish';
 import {
   activePackage,
+  appointmentServicesLabel,
   cardTags,
   customerPhone,
   inlineDayLabel,
@@ -391,7 +391,7 @@ function AppointmentsTab({ brandCustomerId, today }: { brandCustomerId: string; 
         {
           key: 'service',
           label: 'Hizmet',
-          render: (row) => <strong>{joinNames(row.serviceNames)}</strong>,
+          render: (row) => <strong>{appointmentServicesLabel(row)}</strong>,
         },
         { key: 'staff', label: 'Personel', render: (row) => row.staffNames.join(', ') || '—' },
         {
@@ -407,7 +407,9 @@ function AppointmentsTab({ brandCustomerId, today }: { brandCustomerId: string; 
           label: 'Tutar',
           numeric: true,
           render: (row) => (
-            <strong>{row.status === 'Cancelled' ? '—' : formatMoney(row.total)}</strong>
+            <strong>
+              {row.status === 'Cancelled' ? '—' : formatMoney(row.payable ?? row.total)}
+            </strong>
           ),
         },
       ]}

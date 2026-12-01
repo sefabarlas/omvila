@@ -23,6 +23,8 @@ abstract class _$CustomerSummaryCWProxy {
 
   CustomerSummary lastVisitOn(DateTime? lastVisitOn);
 
+  CustomerSummary lastVisitNoShowOn(DateTime? lastVisitNoShowOn);
+
   CustomerSummary nextAppointmentUtc(DateTime? nextAppointmentUtc);
 
   CustomerSummary totalSpent(Money? totalSpent);
@@ -50,6 +52,7 @@ abstract class _$CustomerSummaryCWProxy {
     int visitCount,
     int noShowCount,
     DateTime? lastVisitOn,
+    DateTime? lastVisitNoShowOn,
     DateTime? nextAppointmentUtc,
     Money? totalSpent,
     bool? isNew,
@@ -93,6 +96,10 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
       this(lastVisitOn: lastVisitOn);
 
   @override
+  CustomerSummary lastVisitNoShowOn(DateTime? lastVisitNoShowOn) =>
+      this(lastVisitNoShowOn: lastVisitNoShowOn);
+
+  @override
   CustomerSummary nextAppointmentUtc(DateTime? nextAppointmentUtc) =>
       this(nextAppointmentUtc: nextAppointmentUtc);
 
@@ -128,6 +135,7 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
     Object? visitCount = const $CopyWithPlaceholder(),
     Object? noShowCount = const $CopyWithPlaceholder(),
     Object? lastVisitOn = const $CopyWithPlaceholder(),
+    Object? lastVisitNoShowOn = const $CopyWithPlaceholder(),
     Object? nextAppointmentUtc = const $CopyWithPlaceholder(),
     Object? totalSpent = const $CopyWithPlaceholder(),
     Object? isNew = const $CopyWithPlaceholder(),
@@ -168,6 +176,10 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
           ? _value.lastVisitOn
           // ignore: cast_nullable_to_non_nullable
           : lastVisitOn as DateTime?,
+      lastVisitNoShowOn: lastVisitNoShowOn == const $CopyWithPlaceholder()
+          ? _value.lastVisitNoShowOn
+          // ignore: cast_nullable_to_non_nullable
+          : lastVisitNoShowOn as DateTime?,
       nextAppointmentUtc: nextAppointmentUtc == const $CopyWithPlaceholder()
           ? _value.nextAppointmentUtc
           // ignore: cast_nullable_to_non_nullable
@@ -233,6 +245,13 @@ CustomerSummary _$CustomerSummaryFromJson(Map<String, dynamic> json) =>
             const DateOnlyConverter().fromJson,
           ),
         ),
+        lastVisitNoShowOn: $checkedConvert(
+          'lastVisitNoShowOn',
+          (v) => _$JsonConverterFromJson<String, DateTime>(
+            v,
+            const DateOnlyConverter().fromJson,
+          ),
+        ),
         nextAppointmentUtc: $checkedConvert(
           'nextAppointmentUtc',
           (v) => v == null ? null : DateTime.parse(v as String),
@@ -263,6 +282,10 @@ Map<String, dynamic> _$CustomerSummaryToJson(CustomerSummary instance) =>
       'noShowCount': instance.noShowCount,
       'lastVisitOn': ?_$JsonConverterToJson<String, DateTime>(
         instance.lastVisitOn,
+        const DateOnlyConverter().toJson,
+      ),
+      'lastVisitNoShowOn': ?_$JsonConverterToJson<String, DateTime>(
+        instance.lastVisitNoShowOn,
         const DateOnlyConverter().toJson,
       ),
       'nextAppointmentUtc': ?instance.nextAppointmentUtc?.toIso8601String(),

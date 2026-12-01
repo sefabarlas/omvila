@@ -159,6 +159,7 @@ export 'package:omvila_api/src/model/credit_purchase_instructions.dart';
 export 'package:omvila_api/src/model/credit_purchase_request.dart';
 export 'package:omvila_api/src/model/credit_transaction_type.dart';
 export 'package:omvila_api/src/model/customer_appointment_row.dart';
+export 'package:omvila_api/src/model/customer_appointment_row_item.dart';
 export 'package:omvila_api/src/model/customer_cancel_request.dart';
 export 'package:omvila_api/src/model/customer_create.dart';
 export 'package:omvila_api/src/model/customer_deletion_preview.dart';
