@@ -198,7 +198,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
         if (firstVisit && next != null)
           _FirstVisit(
             when:
-                '${relativeDay(toBranchDate(next, defaultTimeZone), today)} '
+                '${inlineDay(toBranchDate(next, defaultTimeZone), today)} '
                 '${formatTime(next, defaultTimeZone)}',
             detail: allRows
                 .where((a) => a.startUtc == next)
@@ -277,21 +277,9 @@ class _CardContentState extends ConsumerState<_CardContent> {
           const SizedBox(height: OmvilaBosluk.bosluk2),
           _PackageCard(package: active),
         ],
-        const SizedBox(height: OmvilaBosluk.bosluk5),
-        const SectionHeader('Not'),
-        const SizedBox(height: OmvilaBosluk.bosluk2),
-        if (notes != null && notes.trim().isNotEmpty)
-          SurfaceCard(
-            child: Text(
-              notes,
-              style: OmvilaYazi.govde.copyWith(color: r.metin),
-            ),
-          ),
-        const SizedBox(height: OmvilaBosluk.bosluk2),
-        Text(
-          'Notlar yalnızca salon ekibine görünür. Sağlık bilgisi yazmayın.',
-          style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
-        ),
+        // Sıra: düzenli müşteride Not → Geçmiş (MusteriKarti), ilk ziyarette
+        // Geçmiş → Not (MusteriKartiYeni).
+        if (!firstVisit) ..._notesSection(r, notes),
         const SizedBox(height: OmvilaBosluk.bosluk5),
         SectionHeader(
           'Geçmiş',
@@ -318,9 +306,25 @@ class _CardContentState extends ConsumerState<_CardContent> {
             _HistoryRow(row: a, today: today),
             const SizedBox(height: OmvilaBosluk.bosluk2),
           ],
+        if (firstVisit) ..._notesSection(r, notes),
       ],
     );
   }
+
+  List<Widget> _notesSection(OmvilaRenkler r, String? notes) => [
+    const SizedBox(height: OmvilaBosluk.bosluk5),
+    const SectionHeader('Not'),
+    const SizedBox(height: OmvilaBosluk.bosluk2),
+    if (notes != null && notes.trim().isNotEmpty)
+      SurfaceCard(
+        child: Text(notes, style: OmvilaYazi.govde.copyWith(color: r.metin)),
+      ),
+    const SizedBox(height: OmvilaBosluk.bosluk2),
+    Text(
+      'Notlar yalnızca salon ekibine görünür. Sağlık bilgisi yazmayın.',
+      style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+    ),
+  ];
 }
 
 class _FirstVisit extends StatelessWidget {

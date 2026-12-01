@@ -451,6 +451,11 @@ void main() {
         find.textContaining('150\u00a0₺ kapora ile kesinleşir'),
         findsOneWidget,
       );
+      // Ada doğrudan iyelik eki (tasarım YROnay; withGenitive).
+      expect(
+        find.textContaining("Kuaför Defne'nin IBAN bilgisini"),
+        findsOneWidget,
+      );
       expect(
         find.text(
           'Uygulamadan ödeme alınmaz; havaleyi kendi bankanızdan yaparsınız.',

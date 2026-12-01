@@ -94,7 +94,7 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Hangi salon?'), findsOneWidget);
-      expect(find.text('Kadıköy · son ziyaret 12 Kasım'), findsOneWidget);
+      expect(find.text('Kadıköy · son ziyaret 12 Kas'), findsOneWidget);
       expect(find.text('Fön paketi var'), findsOneWidget);
       expect(find.text('Spa Moda'), findsOneWidget);
     });
@@ -193,6 +193,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Paketlerim'), findsOneWidget);
       expect(find.text('Henüz paketiniz yok'), findsOneWidget);
+      expect(
+        find.text(
+          'Salonunuzdan bir seans paketi aldığınızda kalan seanslarınızı '
+          've paketin bitiş gününü burada takip edersiniz.',
+        ),
+        findsOneWidget,
+      );
       await tester.pumpWidget(screenApp(const ProfilEkrani(), TestDeps()));
       await tester.pumpAndSettle();
       expect(find.text('Merve Yıldız'), findsOneWidget);

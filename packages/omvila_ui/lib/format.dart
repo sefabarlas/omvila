@@ -130,6 +130,9 @@ enum DateStyle {
   /// "31 Aralık"
   dayMonth,
 
+  /// "11 Kas"
+  dayMonthShort,
+
   /// "Cum 28 Kas"
   compact,
 
@@ -191,6 +194,7 @@ String formatDate(String localDate, [DateStyle style = DateStyle.long]) {
     DateStyle.short => '${d.day} $shortMonth $shortWeekday',
     DateStyle.numeric => '${_two(d.day)}.${_two(d.month)}.${d.year}',
     DateStyle.dayMonth => '${d.day} $month',
+    DateStyle.dayMonthShort => '${d.day} $shortMonth',
     DateStyle.compact => '$shortWeekday ${d.day} $shortMonth',
     DateStyle.weekdayDayMonth => '$weekday ${d.day} $month',
     DateStyle.monthYear => '$month ${d.year}',

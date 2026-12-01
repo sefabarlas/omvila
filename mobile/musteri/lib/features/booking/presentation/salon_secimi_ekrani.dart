@@ -205,7 +205,9 @@ class _SalonSatiri extends ConsumerWidget {
     final lastVisit = brand.lastVisitOn;
     final visit = lastVisit == null
         ? ''
-        : 'son ziyaret ${formatDate(_date(lastVisit), DateStyle.dayMonth)}';
+        // Kısa ay adı: "son ziyaret 12 Kas" (tasarım YRSalon).
+        : 'son ziyaret '
+              '${formatDate(_date(lastVisit), DateStyle.dayMonthShort)}';
     final package = brand.activePackages.firstOrNull;
     final enabled = brand.bookingEnabled && brand.branches.isNotEmpty;
     final radius = BorderRadius.circular(OmvilaKose.koseLg);
