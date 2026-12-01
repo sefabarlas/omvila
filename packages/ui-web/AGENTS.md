@@ -5,10 +5,10 @@ Salon paneli, platform paneli, rezervasyon sayfası ve tanıtım sitesinin ortak
 ## İçerik
 | Yol | Ne |
 |---|---|
-| `src/panel/` | Panel tasarım sistemi bileşenleri: Button, IconButton, Input, TextArea, Select, Checkbox, Switch, Tabs, Chip, StatusBadge, Badge, Banner, EmptyState, Modal, Drawer (yan panel), Table, Bento, Avatar, Sidebar, Topbar, Toast, Skeleton, FilterChips; giriş: AuthLayout, CodeStep (salon ve platform paneli) |
+| `src/panel/` | Panel tasarım sistemi bileşenleri: Button, IconButton, Input, TextArea, Select, Checkbox, Switch, Tabs, Chip, StatusBadge, Badge, Banner, EmptyState, Modal (üstten 72 px; md 480, ml 560, lg 640, xl 720 px), Drawer (yan panel; md 560, lg 600 px), Table, Bento, Avatar, Sidebar, Topbar, Toast, Skeleton, FilterChips; giriş: AuthLayout, CodeStep (salon ve platform paneli) |
 | `src/calendar/` | Takvim ızgarası (gün/hafta), blok, bekleme şeridi, şu anki saat çizgisi, sürükle-bırak (`@dnd-kit`); `onSlotClick` verilmezse boş dilimler buton değil düz hücredir (salt okunur takvim, T-125 (8)) |
 | `src/booking/` | Mobil tasarım sisteminin web karşılıkları (rezervasyon, `@omvila/ui-web/booking`): SalonHeader, BookingSteps, ServiceItem, CategoryChips, StaffPicker, SwitchCard, DayStrip, TimeSlotGrid, FullDayNotice, StickyFooter, AppointmentTicket, CopyField, BookingButton, BookingAvatar, BookingStatusBadge; `branchOpenStatus`. Yalnız **mobil** ölçeğin tokenlarını kullanır (test denetler); panel bileşenlerini içe aktarmaz |
-| `src/format/` | `formatMoney`, `formatCount` ("1.240"), `formatPrice`, `formatDate`, `formatTime`, `formatDuration`, `formatPhone`, `maskPhone`, `formatIban`, `isValidIban`, `initials`, `normalizePersonName`, `personNameError` (kayıttaki ad soyad kuralları, T-130), `withTimeSuffix` ("20:00'ye") |
+| `src/format/` | `formatMoney`, `formatCount` ("1.240"), `formatPrice`, `formatDate`, `formatTime`, `formatDuration`, `formatPhone`, `maskPhone`, `formatIban`, `isValidIban`, `initials`, `normalizePersonName`, `personNameError` (kayıttaki ad soyad kuralları, T-130), `withTimeSuffix` ("20:00'ye"), özel ada `withGenitive` ("Defne Kaya'nın") ve `withAblative` ("Kadıköy'den"; sayı veya kısaltmada null) |
 | `src/time/` | Şube saat dilimiyle dönüşüm (`toBranchTime`, `branchToday`, `localDateTimeToUtc`) |
 | `src/errors/tr.ts` | `ErrorCode` → Türkçe kullanıcı mesajı (sözleşmedeki her kod için bir girdi; test eksik kodu yakalar) |
 | `src/status/` | `displayStatus` → etiket ("Onay bekliyor") + token öneki (`durum-onay`) |
