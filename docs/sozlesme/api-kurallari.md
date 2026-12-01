@@ -96,8 +96,8 @@ RFC 9457 `application/problem+json`:
 | 409 | `bank_transaction_already_matched` | Platform: banka hareketi başka bir bildirime bağlı | "Bu hareket başka bildirimle eşleştirildi" · yenile |
 | 409 | `bank_transaction_duplicate` | Platform: aynı banka referanslı hareket zaten kayıtlı | Alan altında mesaj + `meta.bankTransactionId` |
 | 409 | `last_owner_required` | Markadaki son işletme sahibi başka role alınmak istendi | "En az bir işletme sahibi kalmalı" |
-| 409 | `no_eligible_appointment` | Müşteri kartı "SMS gönder": seçilen şablon için uygun randevu yok (yaklaşan onaylı randevu veya kapora bekleyen talep; T-137) | "Bu SMS için uygun randevu yok" · pencereyi yenile |
-| 409 | `customer_sms_unavailable` | Müşteri kartı "SMS gönder": müşterinin numarası yok veya "Randevu bilgilendirme SMS'leri" kapalı (T-137) | "Bu müşteriye SMS gönderilemiyor" |
+| 409 | `no_eligible_appointment` | Müşteri kartı "SMS gönder": seçilen şablon için uygun randevu yok (yaklaşan onaylı randevu veya kapora bekleyen talep; T-140) | "Bu SMS için uygun randevu yok" · pencereyi yenile |
+| 409 | `customer_sms_unavailable` | Müşteri kartı "SMS gönder": müşterinin numarası yok veya "Randevu bilgilendirme SMS'leri" kapalı (T-140) | "Bu müşteriye SMS gönderilemiyor" |
 | 409 | `plan_limit_exceeded` | Platform: markanın personel/şube sayısı yeni planın sınırını aşıyor | Uyarı + `meta.staffCount`, `meta.staffLimit`, `meta.branchCount`, `meta.includedBranchCount` |
 | 412 | `concurrency_conflict` | `If-Match` uyuşmadı | "Kayıt çakışması · Yenile" |
 | 422 | `idempotency_key_reused` | Aynı anahtar, farklı gövde | Geliştirici hatası |

@@ -60,7 +60,7 @@ public sealed class SmsTemplatesTests
         [(NotificationEvents.ReviewInvite, null)] = Values(("salon", Salon30), ("bağlantı", "omvila.com/d/AbCdEfGh12")),
     };
 
-    // Kural: T-137 (müşteri kartı "SMS gönder" şablonları; bildirimler.md § Elle gönderilen SMS'ler)
+    // Kural: T-140 (müşteri kartı "SMS gönder" şablonları; bildirimler.md § Elle gönderilen SMS'ler)
     [Fact]
     public void ManualReminderAndLink_MatchCatalogText()
     {

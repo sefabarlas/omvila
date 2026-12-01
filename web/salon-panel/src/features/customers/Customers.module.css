@@ -357,7 +357,7 @@
   gap: var(--bosluk-2);
 }
 
-/* "SMS gönder" penceresi (T-137; tasarım sistemi Radio deseni) */
+/* "SMS gönder" penceresi (T-140; tasarım sistemi Radio deseni) */
 .smsTemplates {
   display: flex;
   flex-direction: column;

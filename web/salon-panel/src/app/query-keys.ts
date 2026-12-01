@@ -45,7 +45,7 @@ export const queryKeys = {
   customerReviews: (brandCustomerId: string) => ['customers', brandCustomerId, 'reviews'] as const,
   customerDeletionPreview: (brandCustomerId: string) =>
     ['customers', brandCustomerId, 'deletion'] as const,
-  /** Müşteri kartı "SMS gönder" penceresi (şablonlar ve kontör; T-137). */
+  /** Müşteri kartı "SMS gönder" penceresi (şablonlar ve kontör; T-140). */
   customerSmsOptions: (brandCustomerId: string) => ['customers', brandCustomerId, 'sms'] as const,
   /** KVKK silme talepleri (Ayarlar → KVKK ve veri). */
   deletionRequests: () => ['deletion-requests'] as const,

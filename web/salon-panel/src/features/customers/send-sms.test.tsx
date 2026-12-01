@@ -7,7 +7,7 @@ import { customerIds, selinNextAppointmentId } from '../../test/fake-customers';
 import { renderApp } from '../../test/render-app';
 import { unavailableText } from './SendSmsModal';
 
-// Kural: T-137 (ürün sahibi kararı 1 Aralık 2026: müşteri kartında "Paket sat" ve "SMS gönder" ikisi birden; şablondan
+// Kural: T-140 (ürün sahibi kararı 1 Aralık 2026: müşteri kartında "Paket sat" ve "SMS gönder" ikisi birden; şablondan
 // seçmeli, serbest metin yok; pasif şablonda neden; kontör yetmezse gönderilmez); sözleşme manageGetCustomerSmsOptions,
 // manageSendCustomerSms.
 afterEach(() => {

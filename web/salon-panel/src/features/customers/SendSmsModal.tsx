@@ -45,7 +45,7 @@ export function unavailableText(option: CustomerSmsTemplateOption): string {
 }
 
 /**
- * Müşteri kartı "SMS gönder" (T-137; ürün sahibi kararı: şablondan seçmeli, serbest metin yok). Tasarımda bu pencere
+ * Müşteri kartı "SMS gönder" (T-140; ürün sahibi kararı: şablondan seçmeli, serbest metin yok). Tasarımda bu pencere
  * yok; tasarım sistemi Modal + Radio deseniyle yapıldı (tasarıma sonradan eklenecek). Şablon radyoları (pasifte neden),
  * seçili şablonun önizlemesi, harcanacak ve kalan kontör, "SMS'i gönder". Uygun randevuyu sunucu seçer.
  */

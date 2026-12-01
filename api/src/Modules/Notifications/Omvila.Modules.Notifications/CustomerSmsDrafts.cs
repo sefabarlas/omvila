@@ -6,7 +6,7 @@ using Omvila.Modules.Notifications.Templates;
 namespace Omvila.Modules.Notifications;
 
 /// <summary>
-/// Müşteri kartı "SMS gönder" metinleri (T-137; bildirimler.md § Elle gönderilen SMS'ler). Hatırlatma (appointment.reminder çeşit
+/// Müşteri kartı "SMS gönder" metinleri (T-140; bildirimler.md § Elle gönderilen SMS'ler). Hatırlatma (appointment.reminder çeşit
 /// manual) ve bağlantı (appointment.link) yalnız SMS'tir (push metni yok) ve sessiz saatte 08:00'e kayar (QuietHours); kapora
 /// hatırlatması deposit.awaiting metnidir ve Scheduling'in "Hatırlat" akışıyla gider (burada yalnız önizlenir). Randevu durumu
 /// ve yetki çağıranda denetlenir; burada metnin yazılabilirliği (müşteri, bağlantı, aktif hesap) denetlenir. Telefon ve metin

@@ -73,7 +73,7 @@ public static class NotificationsModule
         return services;
     }
 
-    // Randevu ve kapora SMS'lerinin ortak işleri; müşteri kartı "SMS gönder" metinleri (T-137).
+    // Randevu ve kapora SMS'lerinin ortak işleri; müşteri kartı "SMS gönder" metinleri (T-140).
     private static void AddAppointmentSms(IServiceCollection services)
     {
         services.AddScoped<AppointmentSms>();

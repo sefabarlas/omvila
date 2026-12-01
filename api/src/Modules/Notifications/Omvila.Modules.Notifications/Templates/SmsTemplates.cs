@@ -15,7 +15,7 @@ internal static partial class SmsTemplates
     /// <summary>Aynı gün hatırlatması (ReminderOffsetsMinutes 120): "Bugün {saat}'da {salon}'te görüşmek üzere…".</summary>
     public const string SameDayVariant = "same_day";
 
-    /// <summary>Müşteri kartı "SMS gönder" hatırlatması (T-137): tarihli metin, yalnız SMS (push metni yok).</summary>
+    /// <summary>Müşteri kartı "SMS gönder" hatırlatması (T-140): tarihli metin, yalnız SMS (push metni yok).</summary>
     public const string ManualVariant = "manual";
 
     /// <summary>Kalemlerde personel yoksa onay metni personel parantezi olmadan.</summary>
@@ -102,7 +102,7 @@ internal static partial class SmsTemplates
         [Key(NotificationEvents.AppointmentReminder, SameDayVariant)] = new(
             "Bugün {saat|bulunma} {salon|bulunma} görüşmek üzere. Yol tarifi: {bağlantı}", SalonOnly),
 
-        // Müşteri kartı "SMS gönder" (T-137; bildirimler.md § Elle gönderilen SMS'ler): randevu günü sabit olmadığından tarihli.
+        // Müşteri kartı "SMS gönder" (T-140; bildirimler.md § Elle gönderilen SMS'ler): randevu günü sabit olmadığından tarihli.
         [Key(NotificationEvents.AppointmentReminder, ManualVariant)] = new(
             "Hatırlatma: {tarih} {saat|bulunma} {salon|bulunma} randevunuz var. Değişiklik için: {bağlantı}", SalonOnly),
         [Key(NotificationEvents.AppointmentLink, null)] = new(

@@ -791,7 +791,7 @@ export interface paths {
         };
         /**
          * Müşteri kartı "SMS gönder" penceresi · şablonlar, önizleme ve kalan kontör
-         * @description MusteriKarti üst barı "SMS gönder" (pencere tasarımda yok; T-137). Serbest metin yoktur, yalnız bilgilendirme şablonları
+         * @description MusteriKarti üst barı "SMS gönder" (pencere tasarımda yok; T-140). Serbest metin yoktur, yalnız bilgilendirme şablonları
          *     (işlem mesajı, kampanya izni gerekmez; ürün sahibi kararı 1 Aralık 2026). Her şablon için uygun randevu sunucuda seçilir:
          *     AppointmentReminder en yakın onaylı (Confirmed) gelecek randevu, AppointmentLink en yakın onaylı veya onay bekleyen gelecek
          *     randevu, DepositReminder kapora beklenen en yakın talep (manageRemindDeposit ile aynı kural ve metin, deposit.awaiting).

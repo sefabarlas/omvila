@@ -265,7 +265,7 @@ describe('müşteri kartı', () => {
     expect(within(cancelled).getByText('İptal')).toBeTruthy();
     expect(within(cancelled).getByText('—')).toBeTruthy();
     expect(screen.getByText(/Amonyaksız ürün tercih ediyor/)).toBeTruthy();
-    // Randevu ver (T-58) ve SMS gönder (T-137; ayrıntısı send-sms.test.tsx) açık.
+    // Randevu ver (T-58) ve SMS gönder (T-140; ayrıntısı send-sms.test.tsx) açık.
     expect(screen.getByRole('button', { name: 'Randevu ver' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'SMS gönder' })).toBeTruthy();
   });

@@ -158,7 +158,7 @@ internal sealed class AppointmentSms(
 
     /// <summary>
     /// Randevunun bekleyen hatırlatmalarını düşürür (bildirimler.md § İptal); müşteri kartından elle yazılıp sessiz saat nedeniyle
-    /// bekleyen bağlantı SMS'i (appointment.link, T-137) de düşer. Kiracı bağlamı kurulmuş olmalı.
+    /// bekleyen bağlantı SMS'i (appointment.link, T-140) de düşer. Kiracı bağlamı kurulmuş olmalı.
     /// </summary>
     public async Task<int> CancelRemindersAsync(Guid appointmentId, CancellationToken ct)
     {

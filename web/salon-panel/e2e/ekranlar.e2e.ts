@@ -405,7 +405,7 @@ const screens: ScreenCase[] = [
     setup: customersDemo,
     act: (page) => expect(page.getByRole('table', { name: 'Randevular' })).toBeVisible(),
   },
-  // T-137: "SMS gönder" penceresi tasarımda yok (Modal + Radio deseni); tasarıma eklenince karşılaştırılır.
+  // T-140: "SMS gönder" penceresi tasarımda yok (Modal + Radio deseni); tasarıma eklenince karşılaştırılır.
   {
     path: `/musteriler/${demoCustomerId}`,
     name: 'MusteriKartiSms',

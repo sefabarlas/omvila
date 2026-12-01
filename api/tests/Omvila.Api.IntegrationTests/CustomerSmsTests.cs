@@ -4,7 +4,7 @@ using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: T-137 (ürün sahibi kararı 1 Aralık 2026: müşteri kartı "SMS gönder" şablondan seçmeli, serbest metin yok); kontör
+// Kural: T-140 (ürün sahibi kararı 1 Aralık 2026: müşteri kartı "SMS gönder" şablondan seçmeli, serbest metin yok); kontör
 // (yetersizse gönderilmez), salt okunur abonelik 403 subscription_read_only (T-118 (8) K5), sessiz saat (bildirimler.md: müşteri
 // hatırlatması 08:00'e kayar; kapora kaydırılmaz), kapora hatırlatması manageRemindDeposit ile aynı (V6, randevu başına bir kez),
 // izin customer.view + calendar.view (K) / appointment.deposit.mark; sözleşme manageGetCustomerSmsOptions, manageSendCustomerSms.

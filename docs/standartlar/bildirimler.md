@@ -43,7 +43,7 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 
 Türkçe ek uyumu (`'da/'de`, `'te/'ta`) şablon motorunda `{salon|bulunma}` gibi yardımcılarla yapılır. Salon adının son hecesine göre ek seçilir; sabit "'te" yazılmaz.
 
-## Elle gönderilen SMS'ler (müşteri kartı "SMS gönder", T-137)
+## Elle gönderilen SMS'ler (müşteri kartı "SMS gönder", T-140)
 Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (işlem mesajı, kampanya izni gerekmez). Yalnız SMS (push denenmez), kontör harcar, salt okunur abonelikte kapalıdır. Hatırlatma ve bağlantı sessiz saatte 08:00'e kayar; kapora kaydırılmaz.
 
 | Şablon | EventCode | SMS metni (şablon) |

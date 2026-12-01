@@ -15,7 +15,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Scheduling.Features.CustomerSms;
 
 /// <summary>
-/// Müşteri kartı "SMS gönder" (sözleşme manageGetCustomerSmsOptions, manageSendCustomerSms; T-137). Ürün sahibi kararı
+/// Müşteri kartı "SMS gönder" (sözleşme manageGetCustomerSmsOptions, manageSendCustomerSms; T-140). Ürün sahibi kararı
 /// (1 Aralık 2026): şablondan seçmeli, serbest metin yok; yalnız bilgilendirme şablonları. Uygun randevu: hatırlatmada en
 /// yakın onaylı gelecek randevu, bağlantıda en yakın onaylı veya onay bekleyen gelecek randevu (kapsam calendar.view; personel
 /// yalnız kendi randevuları), kaporada kapora beklenen en yakın talep (kapsam appointment.deposit.mark). Kapora hatırlatması
@@ -36,7 +36,7 @@ internal sealed class CustomerSmsSender(
     private static readonly CustomerSmsKind[] Order =
         [CustomerSmsKind.AppointmentReminder, CustomerSmsKind.AppointmentLink, CustomerSmsKind.DepositReminder];
 
-    // Kural: T-137; roller-yetkiler.md customer.view, calendar.view (K), appointment.deposit.mark (Ş)
+    // Kural: T-140; roller-yetkiler.md customer.view, calendar.view (K), appointment.deposit.mark (Ş)
     public async Task<Result<CustomerSmsOptions>> GetOptionsAsync(Guid brandId, Guid brandCustomerId, ClaimsPrincipal user, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(user);
@@ -99,7 +99,7 @@ internal sealed class CustomerSmsSender(
     /// randevu (verildiyse kapsamda ve müşterinin olmalı, değilse 404; uygun değilse 409 no_eligible_appointment) → kontör
     /// (409 insufficient_credits; hiçbir şey yazılmaz) → outbox. Kaporada kalan denetimler "Hatırlat" ile aynıdır.
     /// </summary>
-    // Kural: T-137; T-118 (8) K5 (salonun başlattığı SMS salt okunurda kapalı)
+    // Kural: T-140; T-118 (8) K5 (salonun başlattığı SMS salt okunurda kapalı)
     public async Task<Result<CustomerSmsSendResult>> SendAsync(
         Guid brandId, Guid brandCustomerId, CustomerSmsSendRequest body, ClaimsPrincipal user, Guid? userId, CancellationToken ct)
     {

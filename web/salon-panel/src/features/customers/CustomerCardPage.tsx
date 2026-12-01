@@ -54,7 +54,7 @@ const breadcrumb = 'Müşteriler / Müşteri kartı';
  * (birleştir: customer.merge, KVKK silme: customer.kvkk). "Randevu ver" yeni randevu ekranını müşteri seçili açar
  * (appointment.create, T-58). "Müşteri since", ilk kanal, tercih ettiği personel ve KVKK izinleri sözleşmede yok;
  * gizli (acik-sorular.md T-57, T-99). "Paket sat" (package.sell) satış penceresini müşteri seçili açar (T-102); "SMS gönder"
- * (customer.view) şablondan SMS penceresini açar (T-137; ürün sahibi kararı: üst barda ikisi birden).
+ * (customer.view) şablondan SMS penceresini açar (T-140; ürün sahibi kararı: üst barda ikisi birden).
  */
 export function CustomerCardPage({ brandCustomerId }: { brandCustomerId: string }) {
   const api = useApi();

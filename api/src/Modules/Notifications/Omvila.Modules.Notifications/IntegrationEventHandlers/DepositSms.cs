@@ -34,7 +34,7 @@ internal sealed class DepositSms(AppointmentSms sms, IBrandBankAccounts bankAcco
 
     /// <summary>
     /// deposit.awaiting değişkenleri (kalan süreyle); aktif hesap yoksa null. <paramref name="maskIban"/> panel önizlemesi içindir
-    /// (müşteri kartı "SMS gönder", T-137): IBAN maskeli yazılır; gönderilen metin her zaman tam IBAN'lıdır.
+    /// (müşteri kartı "SMS gönder", T-140): IBAN maskeli yazılır; gönderilen metin her zaman tam IBAN'lıdır.
     /// </summary>
     public async Task<Dictionary<string, string>?> AwaitingValuesAsync(
         AppointmentSmsContext context, AwaitedDepositInfo deposit, bool maskIban, CancellationToken ct)

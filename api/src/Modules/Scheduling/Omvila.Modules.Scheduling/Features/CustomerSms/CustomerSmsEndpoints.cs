@@ -12,7 +12,7 @@ using Omvila.Modules.Identity.Contracts;
 namespace Omvila.Modules.Scheduling.Features.CustomerSms;
 
 /// <summary>
-/// Müşteri kartı "SMS gönder" uçları (sözleşme manage-customers: manageGetCustomerSmsOptions, manageSendCustomerSms; T-137).
+/// Müşteri kartı "SMS gönder" uçları (sözleşme manage-customers: manageGetCustomerSmsOptions, manageSendCustomerSms; T-140).
 /// İkisi de customer.view ister; randevu kapsamı şablona göre <see cref="CustomerSmsSender"/>'da uygulanır. Gönderim kontör
 /// harcadığından çift tıklamaya karşı Idempotency-Key ister.
 /// </summary>

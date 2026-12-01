@@ -486,7 +486,7 @@ export function createCustomersFake(session: ManageSession, options: CustomersFa
       }
 
       case '/sms': {
-        // T-137: Selin'in yaklaşan onaylı randevusu var (hatırlatma, bağlantı); kapora bekleyen talebi yok.
+        // T-140: Selin'in yaklaşan onaylı randevusu var (hatırlatma, bağlantı); kapora bekleyen talebi yok.
         if (request.method === 'POST') {
           return json(200, {
             template: 'AppointmentReminder',

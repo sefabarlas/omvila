@@ -5,7 +5,7 @@ import type { Api } from '@/app/api';
 import { useApi } from '@/app/api-context';
 import { queryKeys } from '@/app/query-keys';
 
-// Müşteri kartı "SMS gönder" (T-137): şablondan seçmeli, serbest metin yok. Yalnız üretilmiş istemciyle (api-client-ts).
+// Müşteri kartı "SMS gönder" (T-140): şablondan seçmeli, serbest metin yok. Yalnız üretilmiş istemciyle (api-client-ts).
 
 export type CustomerSmsOptions = components['schemas']['CustomerSmsOptions'];
 export type CustomerSmsTemplateOption = components['schemas']['CustomerSmsTemplateOption'];

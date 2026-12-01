@@ -1,7 +1,7 @@
 namespace Omvila.Modules.Notifications.Contracts;
 
 /// <summary>
-/// Müşteri kartı "SMS gönder" (T-137; ürün sahibi kararı: şablondan seçmeli, serbest metin yok). Metin Notifications'taki
+/// Müşteri kartı "SMS gönder" (T-140; ürün sahibi kararı: şablondan seçmeli, serbest metin yok). Metin Notifications'taki
 /// şablonlardan (bildirimler.md § Elle gönderilen SMS'ler) üretilir; uygun randevuyu ve yetkiyi çağıran (Scheduling) seçer.
 /// İstek transaction'ı içinde, markanın kiracı bağlamında çağrılır.
 /// </summary>
