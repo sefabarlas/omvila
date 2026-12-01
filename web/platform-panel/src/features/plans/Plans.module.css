@@ -31,11 +31,13 @@
   justify-content: space-between;
 }
 
+/* Plan adı bölüm başlığı ölçüsünde (PPlanlar: "Tekil", "Salon"). */
 .planName {
   margin: 0;
-  font-size: var(--yazi-kart-basligi-boyut);
-  line-height: var(--yazi-kart-basligi-satir);
-  font-weight: var(--yazi-kart-basligi-agirlik);
+  font-size: var(--yazi-bolum-basligi-boyut);
+  line-height: var(--yazi-bolum-basligi-satir);
+  font-weight: var(--yazi-bolum-basligi-agirlik);
+  letter-spacing: var(--yazi-bolum-basligi-harf);
 }
 
 .count,
@@ -71,10 +73,11 @@
   line-height: var(--yazi-kart-basligi-satir);
 }
 
+/* Özellik satırları 38 px aralıkla (PPlanlar). */
 .lines {
   display: flex;
   flex-direction: column;
-  gap: var(--bosluk-3);
+  gap: calc(var(--bosluk-4) + var(--bosluk-0-5));
   margin: 0;
   padding: 0;
   list-style: none;

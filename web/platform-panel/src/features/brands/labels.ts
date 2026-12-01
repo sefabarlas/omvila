@@ -56,7 +56,7 @@ export const subscriptionLabels: Record<SubscriptionStatus, string> = {
 
 const subscriptionTones: Record<SubscriptionStatus, BadgeTone> = {
   Trialing: 'notr',
-  Active: 'basari',
+  Active: 'marka',
   PastDue: 'uyari',
   ReadOnly: 'hata',
   Cancelled: 'notr',

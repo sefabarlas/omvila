@@ -91,6 +91,11 @@ export function auditDetail(entry: AuditEntry): string {
     return `${sectionLabels[section] ?? section} sekmesi`;
   }
 
+  // KVKK silmesi kart başına yazılır (BrandCustomer); toplu kayıtta sayı changes.count'ta gelir.
+  if (entry.action === 'Anonymize' && entry.entityType === 'BrandCustomer') {
+    return `${formatCount(num(c.count) ?? 1)} müşteri kaydı anonimleştirildi`;
+  }
+
   const parts: string[] = [];
   const credits = num(c.credits);
   if (credits !== undefined) {

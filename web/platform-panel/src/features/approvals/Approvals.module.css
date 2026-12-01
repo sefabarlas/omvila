@@ -1,4 +1,14 @@
 /* platform-paneli/POnay, POnayBos, POnayDetay ve banka hareketleri. */
+
+/* POnay: sekmeler, kartlar ve not tasarımdaki en fazla genişlikte (1044 px; sağda boşluk), aralar 12 px. */
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  width: 100%;
+  max-width: 1044px;
+}
+
 .list {
   display: flex;
   flex-direction: column;
@@ -72,10 +82,10 @@
   box-shadow: var(--golge-sm);
 }
 
-/* POnayDetay */
+/* POnayDetay: sol ~%45 (bildirim, dekont), sağ ~%55 (havaleler, karar). */
 .detail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: var(--bosluk-4);
   align-items: start;
 }
