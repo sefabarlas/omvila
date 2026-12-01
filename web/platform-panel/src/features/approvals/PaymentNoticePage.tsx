@@ -337,7 +337,7 @@ function CandidateOption({
       </span>
       <span className={styles.amount}>{formatMoney(candidate.amount)}</span>
       {candidate.verdict === 'CodeMatches' ? (
-        <Badge tone="basari">Kod tutuyor</Badge>
+        <Badge tone="marka">Kod tutuyor</Badge>
       ) : (
         <Badge tone="uyari">Kontrol edin</Badge>
       )}
