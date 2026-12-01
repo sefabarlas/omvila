@@ -1,5 +1,4 @@
 import emblemUrl from '@omvila/design-tokens/assets/logos/omvila-amblem-ters.svg';
-import logoUrl from '@omvila/design-tokens/assets/logos/omvila-logo-yatay-ters.svg';
 import { ChevronDown, ChevronsUpDown, LogOut, Monitor, Moon, Store, Sun } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent, ReactNode } from 'react';
@@ -41,7 +40,7 @@ export interface SidebarProps {
   active: string;
   /** Uygulama yönlendiricisi: verilirse bağlantı tıklaması ona devredilir. */
   onNavigate?: (item: SidebarItem) => void;
-  /** Şube seçici; tek şubeli işletmede gizlenir. */
+  /** Şube seçici; tek şubeli işletmede şube adı seçilemez etiket olarak görünür. */
   branches?: readonly SidebarBranch[];
   branchId?: string;
   onBranchChange?: (branchId: string) => void;
@@ -79,10 +78,20 @@ export function Sidebar({
 
   return (
     <nav className={styles.sidebar} aria-label={label}>
+      {/* Tasarım sistemi Logo (tone="ters"): 28 px amblem + "OMVILA" kelime markası; daralmış menüde yalnız amblem. */}
       <div className={styles.brand}>
-        <img className={styles.logo} src={logoUrl} alt="OMVILA" />
-        <img className={styles.emblem} src={emblemUrl} alt="OMVILA" />
+        <img className={styles.emblem} src={emblemUrl} alt="" />
+        <span className={styles.wordmark}>OMVILA</span>
       </div>
+      {branches.length === 1 && branches[0] ? (
+        <div className={styles.branchStatic} title={branches[0].name}>
+          <span className={styles.branchStaticIcon} aria-hidden="true">
+            <Store size={16} />
+          </span>
+          <span className={styles.visuallyHidden}>Şube: </span>
+          <span className={styles.branchName}>{branches[0].name}</span>
+        </div>
+      ) : null}
       {branches.length > 1 ? (
         <div className={styles.branch}>
           <label htmlFor={branchSelectId} className={styles.visuallyHidden}>

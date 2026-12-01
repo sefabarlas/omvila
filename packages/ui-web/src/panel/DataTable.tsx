@@ -10,6 +10,8 @@ export interface DataTableColumn<Row> {
   align?: 'left' | 'right' | 'center';
   /** Sayı ve tutar: sağa hizalı, tabular-nums. */
   numeric?: boolean;
+  /** Eylem sütunu (satır menüsü, PDF, aç): başlık görünmez, yalnız ekran okuyucuya okunur. */
+  hideLabel?: boolean;
   render: (row: Row) => ReactNode;
 }
 
@@ -103,7 +105,11 @@ export function DataTable<Row>({
               ) : null}
               {columns.map((column) => (
                 <th key={column.key} scope="col" className={cellClass(column)}>
-                  {column.label}
+                  {column.hideLabel ? (
+                    <span className={styles.caption}>{column.label}</span>
+                  ) : (
+                    column.label
+                  )}
                 </th>
               ))}
             </tr>

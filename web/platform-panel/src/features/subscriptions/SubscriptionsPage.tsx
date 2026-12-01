@@ -202,6 +202,7 @@ export function SubscriptionsPage({ filter, q }: { filter: SubscriptionFilter; q
               {
                 key: 'open',
                 label: 'Aç',
+                hideLabel: true,
                 align: 'right',
                 render: () => <ChevronRight size={16} aria-hidden="true" />,
               },
