@@ -127,6 +127,9 @@ Fark yok.
 | 4 | Özet kartında "14:30" → "14:30–15:45", "Kadıköy" → tam adres | **karar: uygulama kalır** | Onay ekranıyla tutarlı; tasarım burada kısa biçim kullanıyor · **Karar (1 Ara 2026):** özet kartı uzun biçim (Onay ile tutarlı) |
 
 ### Durumlar (tasarım: Durumlar.png ↔ güncel Durum* görüntüleri)
+
+Tasarımda tek ekran olan Durumlar, uygulamada desenlerin yerleştiği ekranlarda parça parça çekilir (açık + koyu): DurumSaatDoldu, DurumKodSiniri, DurumOnlineKapali, DurumBaglantiYok (`e2e/ekranlar.e2e.ts`), DurumKaporaGelmedi, DurumBulunamadi (`e2e/randevum.e2e.ts`). Desenleri alt alta gösteren bir sayfa uygulamada yok; yalnız test için sayfa eklenmedi, bu yüzden ayrıca `Durumlar` görüntüsü üretilmez.
+
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Saat az önce doldu (DurumSaatDoldu): metin, çipler, renkler aynı. Desen Onay ekranında satır içi | Fark yok | dilim-02 karşılaştırması ✓ |
@@ -134,7 +137,7 @@ Fark yok.
 | 3 | Kapora gelmedi (DurumKaporaGelmedi): "Kapora 2 saat içinde gelmedi…" → "Kapora süresinde gelmedi…"; "salon randevuyu yeniden açabilir" yok; "Salonu ara" düğmesi ve Randevum iptal kartı içinde; ikon farklı | bilinçli | T-80 (2), V9, dilim-04 karşılaştırması |
 | 4 | Online randevu kapalı (DurumOnlineKapali): aynı | Fark yok | dilim-02/06 karşılaştırması ✓ |
 | 5 | Bağlantı geçersiz (DurumBulunamadi): "Salon sayfasına dön" düğmesi yok | bilinçli | `src/appointment/AppointmentMissing.tsx` yorumu: 404'te koddan salon bilinmiyor. Kararı acik-sorular.md'ye de yazmak iyi olur |
-| 6 | "Bağlantı yok" (çevrimdışı) deseni tasarımda var (görüntüde yarım kalmış), rezervasyon sayfasında görüntüsü yok | **karar: tasarıma dön** | dilim-02 belgesi deseni kapsamda sayıyor ama dilim-02 karşılaştırmasında satırı yok. Müşteri uygulamasında var (T-115). Web'de uygulanıp uygulanmadığı doğrulanmalı · **Karar (1 Ara 2026):** "Bağlantı yok" deseni uygulanır (yoksa) ve e2e'de çekilir |
+| 6 | "Bağlantı yok" (DurumBaglantiYok): uygulamada ayrı bir çevrimdışı deseni yok. Tarayıcı çevrimdışıyken akış isteği düşünce genel yükleme hatası görünür: bilgi (mavi) tonu → hata (kırmızı) tonu; yenile ikonu → kesik Wi-Fi ikonu; "İnternet bağlantısı yok…" → "Bilgiler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin." + "Tekrar dene"; `navigator.onLine` / `offline` olayı dinlenmiyor, bağlantı gelince kendiliğinden yenilenmiyor. Tasarım görüntüsünde desen yarım kaldığı için metnin tamamı ve düğme karşılaştırılamadı | **karar: tasarıma dön** | dilim-02 belgesi deseni kapsamda sayıyor; müşteri uygulamasında var (T-115). e2e: `ekranlar.e2e.ts` DurumBaglantiYok (`context.setOffline(true)` + API isteklerini `internetdisconnected` ile düşürme, Saat adımı; kaynak `src/booking/BookingFlow.tsx` `loadError`). **Karar (1 Ara 2026):** "Bağlantı yok" deseni uygulanır; ayrı `fix` PR'ında (bu görüntü o PR'da tasarıma yaklaşır) |
 
 ## Tanıtım sitesi
 
@@ -180,6 +183,7 @@ Fark yok.
 | BeklemeKatildi | Bekleme listesine katılım sonucu (Talep deseni + tercih özeti + "Salon sayfasına dön") | Yeni ekran olarak tasarıma eklenmeli (T-100 (1): sonuç ekranının tasarımı yok) |
 | Degerlendir | `/d/` değerlendirme formu | Yeni ekran olarak tasarıma eklenmeli (T-100 (5): web tasarımı yok, müşteri uygulamasındaki Degerlendir uyarlandı) |
 | DegerlendirZaten | `/d/` daha önce değerlendirilmiş | Degerlendir'in varyantı. Düzene bakılmalı: salon baş harfi dairesi ile onay ikonu dairesi alt alta, sola yaslı duruyor; iki daire üst üste garip görünüyor (tasarımla birlikte netleşmeli) |
+| DurumBaglantiYok | Bağlantı yok (Saat adımında, çevrimdışıyken yükleme hatası) | Durumlar ekranının parçası; Durumlar #6 |
 | DurumBulunamadi | Bağlantı geçersiz | Durumlar ekranının parçası |
 | DurumKaporaGelmedi | Kapora gelmedi, Randevum iptal kartında | Durumlar ekranının parçası (Randevum iptal varyantına yerleşmiş hâli) |
 | DurumKodSiniri | SMS kodu deneme sınırı (Bilgiler adımında) | Durumlar ekranının parçası |
@@ -210,4 +214,4 @@ Fark yok.
   - hata: 7 (rezervasyon 6, tanıtım 1)
   - belirsiz: 19 (rezervasyon 16, tanıtım 3)
 - En önemli hata: tanıtım sitesi ekran görüntülerinde (`web/tanitim/public/ekranlar/*.webp`) yasaklı ad geçiyor (T-133). Ardından Saat adımında "Bekleme listesine katılın" girişi eksik; BeklemeTeklif geri sayımı küçük; masaüstü üst şeridi içerik kabıyla hizasız.
-- Tasarımda olmayan görüntü: rezervasyon 19 (yeni ekran 2, Durumlar parçası 5, varyant 12), tanıtım 1 (TemaMenu, tasarım depoda yok).
+- Tasarımda olmayan görüntü: rezervasyon 20 (yeni ekran 2, Durumlar parçası 6, varyant 12), tanıtım 1 (TemaMenu, tasarım depoda yok).
