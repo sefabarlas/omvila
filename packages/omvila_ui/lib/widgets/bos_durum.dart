@@ -68,8 +68,10 @@ class OmvilaBosDurum extends StatelessWidget {
       BosDurumIkonTonu.yuzey => (r.zeminYukseltilmis, r.metin),
     };
     return Padding(
+      // Yatay 20: tasarımdaki tek satır başlık ("Henüz geçmiş randevunuz
+      // yok", 22/800) 390 pt ekranda sığar.
       padding: const EdgeInsets.symmetric(
-        horizontal: OmvilaBosluk.bosluk6,
+        horizontal: OmvilaBosluk.bosluk5,
         vertical: OmvilaBosluk.bosluk12,
       ),
       child: Column(
