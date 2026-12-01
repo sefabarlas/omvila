@@ -102,6 +102,12 @@ public static class NotificationEvents
     /// <summary>İşletme push'u ve bildirim paneli (Owner): "SMS kontörü azaldı" (eşik altına iniş veya yetersiz kontör).</summary>
     public const string OwnerCreditsLow = "owner.credits_low";
 
+    /// <summary>İşletme e-postası (Owner): "SMS kontörünüz bitti" (bakiye 0, SMS atlandı; günde en çok bir kez; brif C8, T-144).</summary>
+    public const string OwnerCreditsExhausted = "owner.credits_exhausted";
+
+    /// <summary>İşletme e-postası (Owner): "Havale bildiriminiz alındı" (salon havaleyi bildirdi; brif C7, T-144).</summary>
+    public const string OwnerPaymentNoticeReceived = "owner.payment_notice_received";
+
     /// <summary>İşletme e-postası (Owner): "Deneme sürenizin bitmesine 3 gün kaldı" (bildirimler.md § E-posta).</summary>
     public const string OwnerTrialEnding = "owner.trial_ending";
 

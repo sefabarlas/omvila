@@ -205,5 +205,43 @@ internal static class EmailTemplates
             .Build(to, title, NotificationEvents.OwnerSubscriptionArchiveSoon);
     }
 
+    // Kural: brif C7 (havale bildirimi alındı; sonuç e-postaları owner.payment_notice_*); tasarım EpostaC7HavaleAlindi
+    public static EmailMessage PaymentNoticeReceived(
+        string to, string brandName, int? credits, long? amountMinor, string transferCode, bool hasReceipt, int matchDays, LocalDate today, Uri panel)
+    {
+        const string title = "Havale bildiriminiz alındı";
+        var kind = credits is null ? "abonelik" : "kontör";
+        var builder = new EmailBuilder(title, "OMVILA ekibi inceleyip size haber verecek.")
+            .Paragraph($"Merhaba, {brandName} için bildirdiğiniz {kind} havalesini OMVILA ekibi inceleyip banka hareketiyle eşleştirecek.")
+            .Summary(EmailTone.Marka, "Bildirim durumu", "İnceleniyor", $"En geç {matchDays} iş günü içinde yanıt verilir");
+        if (credits is { } count)
+        {
+            builder.Row("Kontör", $"{StaffText.Count(count)} SMS");
+        }
+
+        if (amountMinor is { } amount)
+        {
+            builder.Row("Bildirilen tutar", StaffText.Amount(amount));
+        }
+
+        return builder.Row("Bildirim tarihi", Day(today))
+            .Row("Açıklama kodu", transferCode)
+            .Row("Dekont", hasReceipt ? "Eklendi" : "Eklenmedi")
+            .Paragraph("Sonucu e-postayla bildireceğiz: havale eşleşti, bulunamadı ya da bildirim kapatıldı.")
+            .Button("Aboneliği aç", new Uri(panel, SubscriptionPath))
+            .Build(to, title, NotificationEvents.OwnerPaymentNoticeReceived);
+    }
+
+    // Kural: brif C8 (kontör bitti; günde en çok bir kez); tasarım EpostaC8KontorBitti
+    public static EmailMessage CreditsExhausted(string to, string brandName, Uri panel) =>
+        new EmailBuilder("SMS kontörünüz bitti", "Kontör yüklenene kadar müşterilerinize SMS gitmiyor. Push bildirimleri devam ediyor.")
+            .Paragraph($"Merhaba, {brandName} için SMS bakiyesi bitti. Kontör yüklenene kadar müşterilerinize SMS gitmiyor.")
+            .Summary(EmailTone.Uyari, "Kalan", "0 SMS", "SMS'ler gönderilmiyor")
+            .Row("Gönderilmeyenler", "Onay, hatırlatma ve bekleme listesi SMS'leri")
+            .Row("Devam edenler", "Uygulaması olan müşterilere push bildirimleri")
+            .Paragraph("Kontör havalesinin açıklama kodu Abonelik sayfasında.")
+            .Button("Kontör paketi al", new Uri(panel, SubscriptionPath))
+            .Build(to, "SMS kontörünüz bitti; SMS'ler gönderilmiyor", NotificationEvents.OwnerCreditsExhausted);
+
     private static string Day(LocalDate date) => date.ToString("d MMMM", Turkish);
 }

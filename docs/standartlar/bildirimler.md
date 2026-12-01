@@ -85,6 +85,8 @@ Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-post
 |---|---|
 | `owner.trial_ending` | Deneme bitmeden 3 gün önce |
 | `owner.credits_low` | Kontör eşiğin altına inince (push ile birlikte) |
+| `owner.credits_exhausted` | Bakiye 0 iken SMS atlanınca, marka başına günde en çok bir kez (`notifications.owner_email_sends`). Konu `SMS kontörünüz bitti; SMS'ler gönderilmiyor`; gönderilmeyenler ve süren push; buton `Kontör paketi al` (T-144) |
+| `owner.payment_notice_received` | Salon havaleyi bildirince (yalnız e-posta). Konu `Havale bildiriminiz alındı`; kontör/tutar (varsa), bildirim tarihi, açıklama kodu, dekont eklendi mi, `PaymentNoticeMatchBusinessDays` sözü; buton `Aboneliği aç`. Dekontun adı ve gönderen adı yazılmaz (T-144) |
 | `owner.subscription_payment_failed` | Çekim başarısız / havale gelmedi |
 | `owner.subscription_read_only_soon` | Salt okunura `ReadOnlyNoticeDays` (1) kala, gecikme dönemi başına bir kez. Konu `Paneliniz yarın salt okunur olacak`; tarih ve açıklama kodu; buton `Havale ile öde` (T-143) |
 | `owner.subscription_read_only` | Gecikme süresi doldu, panel salt okunur. Konu `Paneliniz salt okunur`; iptale kalan gün, duranlar/sürenler, OMVILA hesabı (yapılandırıldıysa) ve açıklama kodu, `PaymentNoticeMatchBusinessDays` sözü; buton `Havale ile öde` (T-143) |

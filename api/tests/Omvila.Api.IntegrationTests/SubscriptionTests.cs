@@ -237,6 +237,17 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
 
         var detail = (await _api.GetAsync("/api/v1/manage/subscription", _token)).Body;
         detail.GetProperty("pendingNotice").GetProperty("id").GetString().ShouldBe(notice.GetProperty("id").GetString());
+
+        // Kural: brif C7 (T-144): bildirim alındı e-postası; dekontun adı ve gönderen adı yazılmaz.
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var received = Emails().ShouldHaveSingleItem();
+        received.EventCode.ShouldBe("owner.payment_notice_received");
+        received.Subject.ShouldBe("Havale bildiriminiz alındı");
+        received.TextBody.ShouldContain($"Açıklama kodu: {notice.GetProperty("transferCode").GetString()}");
+        received.TextBody.ShouldContain("Dekont: Eklendi");
+        received.TextBody.ShouldContain("En geç 1 iş günü içinde yanıt verilir");
+        received.TextBody.ShouldNotContain("dekont.pdf");
+        received.TextBody.ShouldNotContain("Defne Kaya");
     }
 
     [Fact]
@@ -320,6 +331,30 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         Emails().ShouldBeEmpty();
     }
 
+    // Kural: brif C8 (T-144): bakiye 0 iken SMS atlanınca "kontör bitti" e-postası, aynı gün ikinci kez gitmez; bakiye varsa gitmez.
+    [Fact]
+    public async Task CreditsExhaustedEmail_OncePerDay_OnlyAtZeroBalance()
+    {
+        var brandId = (await _api.GetAsync("/api/v1/manage/session", _token)).Body.GetProperty("brand").GetProperty("id").GetString()!;
+        await EnqueueCreditsInsufficientAsync(brandId);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        Emails().Where(e => string.Equals(e.EventCode, "owner.credits_exhausted", StringComparison.Ordinal)).ShouldBeEmpty("deneme kontörü var");
+
+        await _api.ScalarAsync<int>($$"""
+            INSERT INTO notifications.credit_transactions (id, brand_id, type, amount, balance_after, created_utc)
+            SELECT gen_random_uuid(), '{{brandId}}', 'Consume', -SUM(amount), 0, now() FROM notifications.credit_transactions
+            WHERE brand_id = '{{brandId}}' RETURNING 1
+            """);
+        await EnqueueCreditsInsufficientAsync(brandId);
+        await EnqueueCreditsInsufficientAsync(brandId);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        var exhausted = Emails().Where(e => string.Equals(e.EventCode, "owner.credits_exhausted", StringComparison.Ordinal)).ShouldHaveSingleItem();
+        exhausted.Subject.ShouldBe("SMS kontörünüz bitti; SMS'ler gönderilmiyor");
+        exhausted.TextBody.ShouldContain("Kalan: 0 SMS");
+        exhausted.HtmlBody.ShouldContain("Kontör paketi al");
+    }
+
     // Deneme bitti, ödeme yok → PastDue (turuncu şerit) + owner.subscription_payment_failed; fiyat yok → fatura kesilmez.
     private async Task AssertPastDueAtTrialEndAsync()
     {
@@ -349,6 +384,14 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
     }
 
     private IReadOnlyCollection<EmailMessage> Emails() => _factory.Services.GetRequiredService<FakeEmailSender>().Sent;
+
+    private Task<int> EnqueueCreditsInsufficientAsync(string brandId) =>
+        _api.ScalarAsync<int>($$"""
+            INSERT INTO infra.outbox_events (id, type, payload, occurred_utc, available_utc, attempts)
+            VALUES (gen_random_uuid(), 'Omvila.Modules.Notifications.Contracts.SmsCreditsInsufficient',
+              '{"brandId":"{{brandId}}","skippedCount":1,"balance":0}', '2026-11-25T00:00:00Z', '2026-11-25T00:00:00Z', 0)
+            RETURNING 1
+            """);
 
     private Task<int> EnqueueCreditsLowAsync(string brandId) =>
         _api.ScalarAsync<int>($$"""

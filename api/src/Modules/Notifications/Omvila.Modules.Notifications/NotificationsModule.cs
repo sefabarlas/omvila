@@ -43,6 +43,7 @@ public static class NotificationsModule
         services.AddScoped<ICustomerDevices, CustomerDevices>();
         services.AddScoped<ICustomerAppDataEraser, CustomerAppDataEraser>();
         services.AddScoped<SmsUsage>();
+        services.AddScoped<OwnerEmailOnce>();
         // Demo verisi --reset (T-74): markanın bildirim kuyruğu, kontör defteri, cihazları ve panel bildirimleri.
         services.AddDemoData();
         services.AddIntegrationEventHandler<BranchDailySummaryReady, NotifyDailySummary>();
@@ -86,6 +87,7 @@ public static class NotificationsModule
     private static void AddOwnerEmails(IServiceCollection services)
     {
         services.AddIntegrationEventHandler<SmsCreditsLow, EmailCreditsLow>();
+        services.AddIntegrationEventHandler<SmsCreditsInsufficient, EmailCreditsLow>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionPastDue, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnly, EmailOwnerAboutSubscription>();
@@ -97,6 +99,7 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeMatched, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeNotFound, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeRejected, NotifyOwnerAboutPaymentNotice>();
+        services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeSubmitted, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<SmsSenderDecided, NotifyOwnerAboutSmsSender>();
     }
 
