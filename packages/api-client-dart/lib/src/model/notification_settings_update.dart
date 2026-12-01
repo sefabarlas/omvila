@@ -27,6 +27,8 @@ class NotificationSettingsUpdate {
 
     required  this.reviewInviteEnabled,
 
+     this.weeklySummaryEmailEnabled,
+
      this.templates,
   });
 
@@ -56,6 +58,19 @@ class NotificationSettingsUpdate {
 
 
 
+      /// Haftalık özet e-postası açık mı; gönderilmezse değişmez
+  @JsonKey(
+    
+    name: r'weeklySummaryEmailEnabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? weeklySummaryEmailEnabled;
+
+
+
       /// Değiştirilen şablonlar; gönderilmeyen şablon olduğu gibi kalır
   @JsonKey(
     
@@ -75,12 +90,14 @@ class NotificationSettingsUpdate {
     bool operator ==(Object other) => identical(this, other) || other is NotificationSettingsUpdate &&
       other.reminderOffsetsMinutes == reminderOffsetsMinutes &&
       other.reviewInviteEnabled == reviewInviteEnabled &&
+      other.weeklySummaryEmailEnabled == weeklySummaryEmailEnabled &&
       other.templates == templates;
 
     @override
     int get hashCode =>
         reminderOffsetsMinutes.hashCode +
         reviewInviteEnabled.hashCode +
+        weeklySummaryEmailEnabled.hashCode +
         templates.hashCode;
 
   factory NotificationSettingsUpdate.fromJson(Map<String, dynamic> json) => _$NotificationSettingsUpdateFromJson(json);
