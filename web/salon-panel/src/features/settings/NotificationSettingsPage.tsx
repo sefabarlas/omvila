@@ -310,19 +310,6 @@ export function NotificationSettingsPage() {
                 {...form.register('reviewInviteEnabled')}
               />
             </SettingRow>
-            <SettingRow
-              id="haftalik-ozet"
-              narrow
-              title="Haftalık özet e-postası"
-              description="Her pazartesi geçen haftanın özeti işletme e-postanıza gider."
-            >
-              <Switch
-                label="Haftalık özet e-postası"
-                hideLabel
-                aria-describedby="haftalik-ozet-aciklama"
-                {...form.register('weeklySummaryEmailEnabled')}
-              />
-            </SettingRow>
           </SettingRows>
         </SettingsCard>
         <SettingsCard title="İşletme e-postaları">
