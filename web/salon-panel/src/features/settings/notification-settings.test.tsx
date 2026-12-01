@@ -71,6 +71,20 @@ describe('Bildirimler ve SMS', () => {
     expect(calls['/api/v1/manage/brand/notification-settings']?.[0]).toEqual({
       reminderOffsetsMinutes: [1440, 180],
       reviewInviteEnabled: false,
+      weeklySummaryEmailEnabled: true,
+    });
+  });
+
+  it('haftalık özet e-postası kapatılır ve gövdede gider', async () => {
+    const calls: Record<string, unknown[]> = {};
+    await open({ calls });
+    const toggle = screen.getByRole('switch', { name: 'Haftalık özet e-postası' });
+    expect((toggle as HTMLInputElement).checked).toBe(true);
+    await userEvent.click(toggle);
+    await save();
+    expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
+    expect(calls['/api/v1/manage/brand/notification-settings']?.[0]).toMatchObject({
+      weeklySummaryEmailEnabled: false,
     });
   });
 
@@ -105,6 +119,7 @@ describe('Bildirimler ve SMS', () => {
     expect(calls['/api/v1/manage/brand/notification-settings']?.[0]).toEqual({
       reminderOffsetsMinutes: [1440, 120],
       reviewInviteEnabled: true,
+      weeklySummaryEmailEnabled: true,
       templates: [
         {
           eventCode: 'appointment.reminder',

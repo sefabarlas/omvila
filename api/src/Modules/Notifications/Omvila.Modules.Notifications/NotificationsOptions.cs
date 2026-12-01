@@ -18,7 +18,10 @@ public sealed class NotificationsOptions
     /// <summary>Geri çekilme gecikmesinin üst sınırı.</summary>
     public int RetryMaxDelaySeconds { get; set; }
 
+    /// <summary>Haftalık özet adaylarını tarama aralığı (QueueWeeklySummaries; T-146).</summary>
+    public int QueueWeeklySummariesIntervalMinutes { get; set; }
+
     internal bool IsValid() =>
-        DispatchIntervalSeconds > 0 && BatchSize > 0 && MaxAttempts > 0
+        DispatchIntervalSeconds > 0 && BatchSize > 0 && MaxAttempts > 0 && QueueWeeklySummariesIntervalMinutes > 0
         && RetryBaseDelaySeconds > 0 && RetryMaxDelaySeconds >= RetryBaseDelaySeconds;
 }

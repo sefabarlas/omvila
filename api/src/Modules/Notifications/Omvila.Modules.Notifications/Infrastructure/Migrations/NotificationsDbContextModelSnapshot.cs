@@ -570,6 +570,31 @@ namespace Omvila.Modules.Notifications.Infrastructure.Migrations
 
                     b.ToTable("notification_preferences", "notifications");
                 });
+
+            modelBuilder.Entity("Omvila.Modules.Notifications.Domain.OwnerEmailSend", b =>
+                {
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<string>("EventCode")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("event_code");
+
+                    b.Property<LocalDate>("SentOn")
+                        .HasColumnType("date")
+                        .HasColumnName("sent_on");
+
+                    b.Property<Instant>("CreatedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_utc");
+
+                    b.HasKey("BrandId", "EventCode", "SentOn")
+                        .HasName("pk_owner_email_sends");
+
+                    b.ToTable("owner_email_sends", "notifications");
+                });
 #pragma warning restore 612, 618
         }
     }

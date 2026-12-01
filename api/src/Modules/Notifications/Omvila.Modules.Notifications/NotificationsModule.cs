@@ -82,17 +82,27 @@ public static class NotificationsModule
     }
 
     /// <summary>Notifications uçları: SMS teslim raporu webhook'u, cihaz kaydı, bildirim paneli, SMS özeti ve gönderen adı.</summary>
-    // İşletme e-postaları (bildirimler.md § E-posta; T-118): kontör azaldı, deneme bitiyor, abonelik ödemesi alınamadı.
+    // İşletme e-postaları (bildirimler.md § E-posta; T-118, T-143–T-146).
     private static void AddOwnerEmails(IServiceCollection services)
     {
+        services.AddScoped<OwnerEmailOnce>();
+        // Haftalık özet (brif C9, T-146): pazartesi 09:00 adayları, gönderim olay işleyicisinde.
+        services.AddPeriodicJob<QueueWeeklySummaries, NotificationsOptions>(o => Duration.FromMinutes(o.QueueWeeklySummariesIntervalMinutes));
+        services.AddIntegrationEventHandler<BrandWeeklySummaryDue, EmailWeeklySummary>();
         services.AddIntegrationEventHandler<SmsCreditsLow, EmailCreditsLow>();
+        services.AddIntegrationEventHandler<SmsCreditsInsufficient, EmailCreditsLow>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionTrialEnding, EmailOwnerAboutSubscription>();
         services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionPastDue, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnly, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnlySoon, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionCancelled, EmailOwnerAboutSubscription>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionArchiveSoon, EmailOwnerAboutSubscription>();
         // Havale bildirimi sonuçları ve gönderen adı kararı markaya; platform paneli gönderen adı kararı (K4, T-124).
         services.AddScoped<IPlatformSmsSenders, Infrastructure.PlatformSmsSenders>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeMatched, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeNotFound, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeRejected, NotifyOwnerAboutPaymentNotice>();
+        services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeSubmitted, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<SmsSenderDecided, NotifyOwnerAboutSmsSender>();
     }
 

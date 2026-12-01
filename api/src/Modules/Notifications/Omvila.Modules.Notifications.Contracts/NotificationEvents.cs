@@ -102,11 +102,32 @@ public static class NotificationEvents
     /// <summary>İşletme push'u ve bildirim paneli (Owner): "SMS kontörü azaldı" (eşik altına iniş veya yetersiz kontör).</summary>
     public const string OwnerCreditsLow = "owner.credits_low";
 
+    /// <summary>İşletme e-postası (Owner): "SMS kontörünüz bitti" (bakiye 0, SMS atlandı; günde en çok bir kez; brif C8, T-144).</summary>
+    public const string OwnerCreditsExhausted = "owner.credits_exhausted";
+
+    /// <summary>İşletme e-postası (Owner): "Geçen hafta {marka}: {n} randevu" (pazartesi 09:00; kapatılabilir; brif C9, T-146).</summary>
+    public const string OwnerWeeklySummary = "owner.weekly_summary";
+
+    /// <summary>İşletme e-postası (Owner): "Havale bildiriminiz alındı" (salon havaleyi bildirdi; brif C7, T-144).</summary>
+    public const string OwnerPaymentNoticeReceived = "owner.payment_notice_received";
+
     /// <summary>İşletme e-postası (Owner): "Deneme sürenizin bitmesine 3 gün kaldı" (bildirimler.md § E-posta).</summary>
     public const string OwnerTrialEnding = "owner.trial_ending";
 
     /// <summary>İşletme e-postası (Owner): "Abonelik ödemeniz alınamadı" (PastDue'ya geçiş; kart yok, havale bekleniyor).</summary>
     public const string OwnerSubscriptionPaymentFailed = "owner.subscription_payment_failed";
+
+    /// <summary>İşletme e-postası (Owner): "Paneliniz salt okunur" (PastDue → ReadOnly; brif C2, T-143).</summary>
+    public const string OwnerSubscriptionReadOnly = "owner.subscription_read_only";
+
+    /// <summary>İşletme e-postası (Owner): "Paneliniz yarın salt okunur olacak" (ReadOnlyNoticeDays kala; brif C3, T-143).</summary>
+    public const string OwnerSubscriptionReadOnlySoon = "owner.subscription_read_only_soon";
+
+    /// <summary>İşletme e-postası (Owner): "OMVILA aboneliğiniz iptal edildi" (ReadOnly → Cancelled; brif C4, T-143).</summary>
+    public const string OwnerSubscriptionCancelled = "owner.subscription_cancelled";
+
+    /// <summary>İşletme e-postası (Owner): "Hesabınız N gün sonra arşivlenecek" (ArchiveNoticeDays kala; brif C5, T-143).</summary>
+    public const string OwnerSubscriptionArchiveSoon = "owner.subscription_archive_soon";
 
     /// <summary>İşletme push'u, bildirim paneli ve e-posta (Owner): "Havaleniz eşleşti" (abonelik dönemi ödendi veya kontör eklendi; T-124).</summary>
     public const string OwnerPaymentNoticeMatched = "owner.payment_notice_matched";

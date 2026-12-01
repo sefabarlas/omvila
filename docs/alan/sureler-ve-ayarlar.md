@@ -79,9 +79,11 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 |---|---|---|---|---|
 | `ReminderOffsetsMinutes` | `[1440, 120]` | Brand | "Randevu hatırlatma zamanları: 1 gün önce, 2 saat önce" | ✔ |
 | `ReviewInviteEnabled` | `true` | Brand | "Değerlendirme daveti" | |
+| `WeeklySummaryEmailEnabled` | `true` | Brand | "Haftalık özet e-postası": her pazartesi geçen haftanın özeti işletme e-postasına (owner.weekly_summary). İşletme kapatabilir (ürün sahibi kararı 2026-12-01); diğer işletme e-postaları kapatılamaz (T-145) | |
 | `ReviewInviteDelayMinutes` | 120 | Platform | Randevu tamamlandıktan 2 saat sonra | ✔ |
 | `QuietHoursLocal` | 22:00–08:00 | Platform (işletme kullanıcısı kendi tercihini değiştirebilir) | İşletme push'ları sessiz saatte gönderilmez. Müşteri hatırlatması sessiz saate denk gelirse 08:00'e kaydırılır. Doğrulama kodu ve kapora mesajı kaydırılmaz | ✔ |
 | `DailySummaryLocalTime` | 20:00 | Platform | İşletme uygulaması "Gün sonu özeti · Her akşam 20:00" (şube yerel); kullanıcı yalnız açıp kapatır (varsayılan kapalı, NotificationPreference; T-105) | |
+| `WeeklySummaryLocalTime` | Pazartesi 09:00 | Platform | owner.weekly_summary e-postası markanın saat diliminde pazartesi 09:00–10:00 arasında kuyruğa girer (`QueueWeeklySummaries`, `Notifications:QueueWeeklySummariesIntervalMinutes` 60); o saatte iş çalışmazsa o hafta atlanır (T-146) | |
 | `LowCreditThreshold` | 200 | Platform | "Bakiye 200'ün altına düşünce" bildirimi | |
 | `SmsUsageWindowDays` | 30 | Platform | "Bu tempoyla ~18 gün yeter": son 30 günün net kontör tüketimi (düşüm − iade) ortalamasıyla; tüketim yoksa tahmin yok (T-71) | |
 | `SmsMaxCharsSingleCredit` | 155 | Platform | Türkçe karakterle 1 kontör sınırı. Şablon testleri bunu doğrular | |
@@ -136,7 +138,9 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `ReadOnlyToCancelledDays` | 30 | Salt okunurdan 30 gün sonra iptal (durum-makinesi.md § 8 "ReadOnly → Cancelled: 30 gün"; `CancelledArchiveDays`'ten ayrı anahtar, T-118) | |
 | `CancelledArchiveDays` | 30 | İptalden 30 gün sonra arşiv | |
 | `TrialEndingNoticeDays` | 3 | owner.trial_ending e-postası deneme bitmeden 3 gün önce (bildirimler.md § E-posta) | |
-| `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142). Kod bu e-postalarla birlikte okur | ✔ |
+| `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142; `Platform:PaymentNoticeMatchBusinessDays`) | ✔ |
+| `ReadOnlyNoticeDays` | 1 | owner.subscription_read_only_soon e-postası salt okunura geçmeden bu kadar gün önce, gecikme dönemi başına bir kez (T-143) | |
+| `ArchiveNoticeDays` | 7 | owner.subscription_archive_soon e-postası iptal edilen hesabın arşivinden bu kadar gün önce, bir kez (T-143) | |
 | `VatRate` | `[KDV ORANI]` | Fatura KDV oranı (`Platform:VatRatePercent`); tanımlı değilse fatura vergisi 0 yazılır (T-118) | ✔ |
 | `TrialCredits` | `[DENEME KONTÖRÜ]` | Deneme hediyesi SMS | ✔ |
 | `Plan.*Price*`, `CreditPackage.PriceMinor` | `[AYLIK FİYAT]`, `[FİYAT]` | Veride; kodda yok | ✔ |
