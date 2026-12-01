@@ -178,6 +178,22 @@ it('Banner: hata alert, diğerleri status; tek eylem', () => {
   expect(screen.getByRole('button', { name: 'Planları gör' })).toBeTruthy();
 });
 
+it('Banner ikonu: varsayılan tonun ikonu, çağıran değiştirebilir (geri alınamaz üçgen, salt okunur kilit)', () => {
+  const { container } = render(
+    <>
+      <Banner tone="hata" title="Kayıt anonimleştirilemedi" />
+      <Banner tone="hata" icon="uyari" title="Bu işlem geri alınamaz." />
+      <Banner tone="hata" icon="kilit" title="Panel salt okunur" />
+    </>,
+  );
+  const icons = Array.from(container.querySelectorAll('svg')).map((svg) =>
+    svg.getAttribute('class'),
+  );
+  expect(icons[0]).toMatch(/circle-x|x-circle/);
+  expect(icons[1]).toMatch(/triangle-alert|alert-triangle/);
+  expect(icons[2]).toContain('lucide-lock');
+});
+
 it('EmptyState başlık düzeyi ve eylem', () => {
   render(
     <EmptyState

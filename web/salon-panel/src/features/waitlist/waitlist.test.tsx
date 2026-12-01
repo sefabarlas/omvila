@@ -171,7 +171,8 @@ describe('bekleme listesi', () => {
     openWaitlist({ queues: { waitlistEmpty: true } });
     expect(await screen.findByRole('heading', { name: 'Bekleme listesi boş' })).toBeTruthy();
     expect(screen.getByText(/saat 15 dakika onun için tutulur\.$/)).toBeTruthy();
-    expect(screen.getByText('Merkez')).toBeTruthy();
+    // Bağlam satırı (üst bar); kenar menü tek şubede de şube adını gösterir.
+    expect(screen.getByText('Merkez', { selector: 'header *' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Listeye ekle' })).toHaveLength(2);
   });
 

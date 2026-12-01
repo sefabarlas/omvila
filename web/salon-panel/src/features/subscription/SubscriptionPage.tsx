@@ -203,6 +203,7 @@ function InvoicesCard() {
             {
               key: 'pdf',
               label: 'PDF',
+              hideLabel: true,
               align: 'right',
               render: (row) => (
                 <Button

@@ -294,6 +294,7 @@ function DefinitionsTable({
         {
           key: 'actions',
           label: 'İşlemler',
+          hideLabel: true,
           align: 'right',
           render: (p) =>
             canManage ? (
@@ -429,6 +430,7 @@ function CustomerPackagesTab({
             {
               key: 'actions',
               label: 'İşlemler',
+              hideLabel: true,
               align: 'right',
               render: (p) =>
                 canSell && (p.status === 'Active' || p.status === 'Expired') ? (
