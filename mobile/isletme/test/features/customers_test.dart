@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_isletme/shared/widgets.dart' show inlineDay;
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
@@ -245,6 +246,11 @@ void main() {
     expect(find.text('Son kullanım 31 Aralık'), findsOneWidget);
     expect(find.textContaining('Amonyaksız'), findsOneWidget);
     expect(find.textContaining('Sağlık bilgisi yazmayın'), findsOneWidget);
+    // Düzenli müşteri kartında sıra Not → Geçmiş (tasarım MusteriKarti).
+    expect(
+      tester.getTopLeft(find.text('Not')).dy,
+      lessThan(tester.getTopLeft(find.text('Geçmiş')).dy),
+    );
     // Not düzenleme ve KVKK izinleri için uç yok (T-111).
     expect(find.text('Düzenle'), findsNothing);
     expect(find.text('İzinler (KVKK)'), findsNothing);
@@ -318,7 +324,8 @@ void main() {
 
     expect(find.text('Yeni müşteri'), findsOneWidget);
     expect(find.text('0532 *** ** 18'), findsOneWidget);
-    expect(find.text('İlk ziyareti Bugün 12:00'), findsOneWidget);
+    // Cümle içinde göreli gün küçük harf (web inlineDayLabel).
+    expect(find.text('İlk ziyareti bugün 12:00'), findsOneWidget);
     expect(find.text('Saç kesimi · Can'), findsOneWidget);
     expect(find.text('ZİYARET'), findsNothing);
     expect(
@@ -326,6 +333,20 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('Sağlık bilgisi yazmayın'), findsOneWidget);
+    // Yeni müşteri kartında sıra Geçmiş → Not (tasarım MusteriKartiYeni).
+    expect(
+      tester.getTopLeft(find.text('Geçmiş')).dy,
+      lessThan(tester.getTopLeft(find.text('Not')).dy),
+    );
+  });
+
+  test('inlineDay: göreli gün küçük, tarih olduğu gibi', () {
+    const today = '2026-11-25';
+    expect(inlineDay('2026-11-25', today), 'bugün');
+    expect(inlineDay('2026-11-24', today), 'dün');
+    expect(inlineDay('2026-11-26', today), 'yarın');
+    expect(inlineDay('2026-10-21', today), '21 Eki');
+    expect(inlineDay('2025-10-21', today), '21.10.2025');
   });
 
   testWidgets('personel: telefon maskeli, arama çalışır, Ara açma ucuyla', (
