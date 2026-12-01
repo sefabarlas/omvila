@@ -1,4 +1,5 @@
-/* design/tasarim-sistemleri/panel/components/EmptyState. */
+/* design/tasarim-sistemleri/panel/components/EmptyState; ölçüler ekran tasarımlarından (salon-paneli/KasaBos,
+   BeklemeListesiBos): 64 px ikon kutusu, 22 px başlık, 15 px açıklama, en fazla ~440 px genişlik. */
 .empty {
   display: flex;
   flex-direction: column;
@@ -11,9 +12,9 @@
 .icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: var(--bosluk-2);
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--bosluk-3);
   border-radius: var(--kose-lg);
   background: var(--zemin-secili);
   color: var(--metin-marka);
@@ -22,17 +23,18 @@
 .title {
   margin: 0;
   color: var(--metin);
-  font-size: var(--yazi-kart-basligi-boyut);
-  line-height: var(--yazi-kart-basligi-satir);
+  font-size: 22px;
+  line-height: 28px;
   font-weight: 800;
+  letter-spacing: var(--yazi-bolum-basligi-harf);
 }
 
 .description {
-  max-width: 340px;
-  margin: 0 0 var(--bosluk-2);
+  max-width: 440px;
+  margin: 0 0 var(--bosluk-3);
   color: var(--metin-ikincil);
-  font-size: var(--yazi-kucuk-boyut);
-  line-height: var(--yazi-kucuk-satir);
+  font-size: 15px;
+  line-height: 22px;
 }
 
 .actions {

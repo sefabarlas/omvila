@@ -175,6 +175,8 @@ export function demoAppointment(example: Record<string, unknown>) {
       },
     ],
     deposit: null,
+    // Henüz gelmemiş onaylı randevu: tahsilat yok (Prism örneğindeki iade edilmiş nakit kapora tasarımda yok).
+    payments: [],
     total: { amountMinor: 45000, currency: 'TRY' },
     amountDue: { amountMinor: 45000, currency: 'TRY' },
     isRecurring: true,

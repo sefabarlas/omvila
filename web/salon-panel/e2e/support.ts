@@ -78,12 +78,19 @@ export async function captureBody(
 
 /**
  * Kapora: oturuma settings.payment izni eklenir (Prism oturum örneğinde yok) ve isteğe bağlı olarak BrandSettings
- * yanıtında depositAvailable sabitlenir (IBAN tanımlı / tanımsız desenleri).
+ * yanıtında depositAvailable sabitlenir (IBAN tanımlı / tanımsız desenleri). `owner` verilirse oturum o izinlerle
+ * (ekran görüntülerinde tam yetkili sahip menüsü) kurulur.
  */
-export async function depositSetup(page: Page, depositAvailable?: boolean) {
-  await sessionAs(page, (session) => ({
-    permissions: [...(session.permissions as string[]), 'settings.payment'],
-  }));
+export async function depositSetup(
+  page: Page,
+  depositAvailable?: boolean,
+  owner?: { permissions: string[]; membership?: unknown; branches?: unknown },
+) {
+  await sessionAs(page, (session) =>
+    owner
+      ? { ...owner, permissions: [...new Set([...owner.permissions, 'settings.payment'])] }
+      : { permissions: [...(session.permissions as string[]), 'settings.payment'] },
+  );
   if (depositAvailable === undefined) {
     return;
   }
