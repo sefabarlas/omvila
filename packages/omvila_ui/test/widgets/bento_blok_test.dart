@@ -49,10 +49,12 @@ void main() {
     );
     expect(material.color, OmvilaRenkler.acik.zeminYukseltilmis);
     final shadow = tester.widget<DecoratedBox>(
-      find.descendant(
-        of: find.byType(BentoBlok),
-        matching: find.byType(DecoratedBox),
-      ).first,
+      find
+          .descendant(
+            of: find.byType(BentoBlok),
+            matching: find.byType(DecoratedBox),
+          )
+          .first,
     );
     expect((shadow.decoration as BoxDecoration).boxShadow, isNotEmpty);
   });
