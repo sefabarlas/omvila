@@ -29,7 +29,7 @@ const brand = (overrides) => ({
   slug: 'kuafor-defne',
   shortDescription: 'Saç, bakım ve makyajda 12 yıllık deneyim.',
   logoUrl: null,
-  industryLabel: 'Saç, bakım, makyaj',
+  industryLabel: 'Kuaför',
   coverColor: 'petrol',
   showPrices: true,
   bookingEnabled: true,

@@ -252,6 +252,7 @@ class _Menu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final consents = ref.watch(consentsProvider).value;
     return GrupKarti(
+      ayirici: GrupAyirici.yok,
       children: [
         MenuSatiri(
           ikon: LucideIcons.user,

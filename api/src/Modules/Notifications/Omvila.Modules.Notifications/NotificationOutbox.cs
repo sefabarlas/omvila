@@ -37,6 +37,21 @@ internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock
         await db.SaveChangesAsync(ct);
     }
 
+    public async Task EnqueueEmailAsync(EmailNotification notification, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(notification);
+        db.Outbox.Add(NotificationMessage.ForEmail(
+            ids.New(),
+            notification.BrandId,
+            notification.EventCode,
+            JsonSerializer.Serialize(notification.Values),
+            clock.GetCurrentInstant(),
+            notification.ScheduledUtc,
+            notification.Reference.Type,
+            notification.Reference.Id));
+        await db.SaveChangesAsync(ct);
+    }
+
     public async Task EnqueueStaffPushAsync(StaffPushNotification notification, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(notification);

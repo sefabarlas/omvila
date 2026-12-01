@@ -24,6 +24,6 @@ export function OfferResult({ appointment, clock, onChange }: OfferResultProps) 
   return appointment.displayStatus === 'PendingApproval' ? (
     <RequestStep appointment={appointment} phoneMasked="" showPrices clock={clock} />
   ) : (
-    <DoneStep appointment={appointment} phoneMasked="" />
+    <DoneStep appointment={appointment} phoneMasked="" showPrices />
   );
 }

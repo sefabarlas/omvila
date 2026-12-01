@@ -1,6 +1,6 @@
 import { BookingButton } from '@omvila/ui-web/booking';
 import { parseMobilePhone } from '@omvila/ui-web/format';
-import { ShieldAlert } from 'lucide-react';
+import { ClockAlert } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode, SyntheticEvent } from 'react';
 import { StateBanner } from '@/components/StateBanner';
@@ -201,7 +201,7 @@ export function DetailsStep({
         limited ? (
           <StateBanner
             tone="hata"
-            icon={<ShieldAlert size={20} />}
+            icon={<ClockAlert size={20} />}
             title="Çok fazla deneme yaptınız."
             description={`Güvenliğiniz için ${retry ? waitLabel(retry) : 'biraz'} sonra yeni kod isteyebilirsiniz.`}
           />

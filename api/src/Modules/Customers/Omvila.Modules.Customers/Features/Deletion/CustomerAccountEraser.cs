@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.Messaging;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
 using Omvila.Infrastructure.Persistence;
@@ -24,6 +25,7 @@ internal sealed class CustomerAccountEraser(
     IEnumerable<ICustomerErasureParticipant> participants,
     MarketingConsentLedger consents,
     IAuditLog audit,
+    IOutbox outbox,
     IIdGenerator ids,
     IClock clock)
 {
@@ -57,8 +59,15 @@ internal sealed class CustomerAccountEraser(
             var request = DataDeletionRequest.CompletedFromApp(
                 ids.New(), customerId, customer.FullName, now.InZone(zone).Date.PlusDays(PlatformDefaults.DeletionRequestDueDays), now);
             db.DataDeletionRequests.Add(request);
+            var email = customer.Email;
             customer.AnonymizeAccount(now);
             await db.SaveChangesAsync(ct);
+            // Kural: brif D5 (T-150): silme özeti e-postası (adres anonimleştirmeden önce alınır).
+            if (!string.IsNullOrWhiteSpace(email))
+            {
+                await outbox.EnqueueAsync(new CustomerAccountDeleted(email, now, cards.Count, cancelled), ct);
+            }
+
             await audit.WriteAsync(
                 new AuditEntry(null, AuditActorType.Customer, customerId, AuditAction.Anonymize, nameof(Customer), customerId,
                     new Dictionary<string, object?>(StringComparer.Ordinal)

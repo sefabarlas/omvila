@@ -1,15 +1,19 @@
-import { AppointmentTicket } from '@omvila/ui-web/booking';
+import { formatMoney } from '@omvila/ui-web/format';
 import { displayStatus } from '@omvila/ui-web/status';
 import { Check, MapPin, Phone } from 'lucide-react';
 import { LinkButton } from '@/components/LinkButton';
 import { directionsUrl } from '@/lib/directions';
 import { sentTo } from '@/lib/sent-to';
+import { AppointmentCard } from '../AppointmentCard';
+import cardStyles from '../AppointmentCard.module.css';
 import type { PublicAppointment } from '../booking-api';
 import styles from './steps.module.css';
 
 interface DoneStepProps {
   appointment: PublicAppointment;
   phoneMasked: string;
+  /** Marka fiyat göstermiyorsa tutar satırı yazılmaz. */
+  showPrices: boolean;
 }
 
 /** Erişim kodundan bu sitedeki randevu sayfası (manageUrl'nin kökü ortama göre değişir; yol aynıdır). */
@@ -17,15 +21,11 @@ const managePath = (accessCode: string) => `/r/${encodeURIComponent(accessCode)}
 
 /**
  * Başarı (Basari.png). "Randevunuz onaylandı" yalnız gerçekten onaylı randevuda (S-03); onay bekleyen talep
- * RequestStep'te (Talep.png), kapora bekleyen randevu DepositStep'te (Havale.png). Takvime ekleme (dosya indirme) ve
+ * RequestStep'te (Talep.png), kapora bekleyen randevu DepositStep'te (Havale.png). Kart Talep ile aynı açık kart. Takvime ekleme (dosya indirme) ve
  * uygulama tanıtımı bu dilimde yok.
  */
-export function DoneStep({ appointment, phoneMasked }: DoneStepProps) {
+export function DoneStep({ appointment, phoneMasked, showPrices }: DoneStepProps) {
   const confirmed = appointment.status === 'Confirmed';
-  const durationMinutes = Math.round(
-    (new Date(appointment.endUtc).getTime() - new Date(appointment.startUtc).getTime()) / 60_000,
-  );
-  const staff = [...new Set(appointment.items.map((item) => item.staffName).filter(Boolean))];
   const { branch } = appointment;
   const directions = directionsUrl(branch);
 
@@ -44,18 +44,15 @@ export function DoneStep({ appointment, phoneMasked }: DoneStepProps) {
             : `Salon onaylayınca ${sentTo(phoneMasked)} SMS göndeririz.`}
         </p>
       </div>
-      <AppointmentTicket
-        headingLevel={2}
-        salonName={appointment.brand.name}
-        logoUrl={appointment.brand.logoUrl ?? null}
-        branchAddress={`${branch.addressLine}, ${branch.district}`}
+      <AppointmentCard
+        appointment={appointment}
         status={displayStatus(appointment.displayStatus) ?? 'onay'}
-        startUtc={appointment.startUtc}
-        timeZone={appointment.timeZone}
-        serviceNames={appointment.items.map((item) => item.serviceName)}
-        staffName={staff.length > 0 ? staff.join(', ') : null}
-        durationMinutes={durationMinutes}
-      />
+        label="Randevu bilgileri"
+      >
+        {showPrices ? (
+          <strong className={cardStyles.total}>{formatMoney(appointment.total)} salonda</strong>
+        ) : null}
+      </AppointmentCard>
       <div className={styles.actions}>
         {directions ? (
           <LinkButton href={directions} icon={<MapPin size={18} />}>

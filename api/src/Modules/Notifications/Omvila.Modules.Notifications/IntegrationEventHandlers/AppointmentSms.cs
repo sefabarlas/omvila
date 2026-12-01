@@ -1,3 +1,4 @@
+using System.Globalization;
 using NodaTime;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Customers.Contracts;
@@ -87,6 +88,27 @@ internal sealed class AppointmentSms(
     /// <summary>Rezervasyon sayfası bağlantısı (iptal mesajında "Başka bir saat seçin").</summary>
     public string BookingLink(AppointmentSmsContext context) => SmsFormat.Link(booking.BookingPageUrl(context.Branch.BrandSlug));
 
+    /// <summary>Müşteri randevu e-postasının ortak verisi (T-149, T-150).</summary>
+    public CustomerAppointmentEmail EmailData(AppointmentSmsContext context)
+    {
+        var branch = context.Branch;
+        var appointment = context.Appointment;
+        var firstName = context.Customer?.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? string.Empty;
+        var directions = branch is { Latitude: { } lat, Longitude: { } lon }
+            ? new Uri(string.Create(CultureInfo.InvariantCulture, $"https://www.google.com/maps/search/?api=1&query={lat},{lon}"))
+            : null;
+        return new CustomerAppointmentEmail(
+            branch.BrandName,
+            string.IsNullOrWhiteSpace(branch.District) ? branch.AddressLine : $"{branch.AddressLine}, {branch.District}",
+            firstName,
+            appointment.StartUtc.InZone(context.Zone).LocalDateTime,
+            appointment.ServiceNames,
+            appointment.StaffNames,
+            appointment.ManageAccessCode is { } code ? booking.AppointmentPageUrl(code) : null,
+            directions,
+            booking.BookingPageUrl(branch.BrandSlug));
+    }
+
     public static string Date(AppointmentSmsContext context, Instant at) => SmsFormat.Date(at.InZone(context.Zone).Date);
 
     public static string Time(AppointmentSmsContext context, Instant at) => SmsFormat.Time(at.InZone(context.Zone).TimeOfDay);
@@ -100,7 +122,7 @@ internal sealed class AppointmentSms(
     public async Task RescheduleRemindersAsync(AppointmentSmsContext context, CancellationToken ct)
     {
         await CancelRemindersAsync(context.Appointment.AppointmentId, ct);
-        if (!context.IsConfirmed || !CanText(context) || ManageLink(context) is not { } link)
+        if (!context.IsConfirmed)
         {
             return;
         }
@@ -108,7 +130,14 @@ internal sealed class AppointmentSms(
         // Kural: sureler-ve-ayarlar.md ReminderOffsetsMinutes — markanın bildirim ayarı (kanonik uç notification-settings, T-62 (4)).
         var offsets = (await tenants.GetNotificationSettingsAsync(context.BrandId, ct))?.ReminderOffsetsMinutes ?? [];
         var start = context.Appointment.StartUtc;
-        foreach (var reminder in ReminderPlanner.Plan(start, clock.GetCurrentInstant(), context.Zone, offsets))
+        var planned = ReminderPlanner.Plan(start, clock.GetCurrentInstant(), context.Zone, offsets);
+        await PlanReminderEmailAsync(context, planned, ct);
+        if (!CanText(context) || ManageLink(context) is not { } link)
+        {
+            return;
+        }
+
+        foreach (var reminder in planned)
         {
             var values = new Dictionary<string, string>(StringComparer.Ordinal)
             {
@@ -164,6 +193,24 @@ internal sealed class AppointmentSms(
     {
         var reference = NotificationReference.ForAppointment(appointmentId);
         return await outbox.CancelPendingAsync(NotificationEvents.AppointmentReminder, reference, ct)
+            + await outbox.CancelPendingAsync(NotificationEvents.AppointmentReminderEmail, reference, ct)
             + await outbox.CancelPendingAsync(NotificationEvents.AppointmentLink, reference, ct);
+    }
+
+    // Kural: brif D4 (T-150): müşterinin e-postası varsa bir gün önceki hatırlatmayla ("Yarın", varyantsız) aynı anda e-posta;
+    // SMS tercihi ve telefon e-postayı etkilemez. Aynı gün hatırlatması e-posta almaz.
+    private async Task PlanReminderEmailAsync(AppointmentSmsContext context, IReadOnlyList<PlannedReminder> planned, CancellationToken ct)
+    {
+        if (planned.FirstOrDefault(r => r.Variant is null) is not { } dayBefore
+            || await customers.GetAppointmentEmailAsync(context.BrandId, context.Appointment.BrandCustomerId, ct) is not { Length: > 0 } to)
+        {
+            return;
+        }
+
+        await outbox.EnqueueEmailAsync(
+            new EmailNotification(
+                NotificationEvents.AppointmentReminderEmail, context.BrandId, CustomerEmailTemplates.ToQueue(to, EmailData(context)),
+                dayBefore.ScheduledUtc, NotificationReference.ForAppointment(context.Appointment.AppointmentId)),
+            ct);
     }
 }

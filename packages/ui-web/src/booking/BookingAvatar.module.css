@@ -46,3 +46,13 @@
   background: var(--avatar-3-zemin);
   color: var(--avatar-3-metin);
 }
+
+/* Salon logosu: yuvarlatılmış kare, nötr kum zemin (rezervasyon-sayfasi/Havale, Ertele, BeklemeTeklif). */
+.square {
+  border-radius: var(--kose-xs);
+}
+
+.neutral {
+  background: var(--avatar-2-zemin);
+  color: var(--avatar-2-metin);
+}

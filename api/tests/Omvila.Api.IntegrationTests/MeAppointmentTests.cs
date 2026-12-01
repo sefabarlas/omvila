@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
 using NodaTime;
 using Omvila.TestKit;
 
@@ -447,6 +448,7 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         (await _api.SendAsync(HttpMethod.Put, "/api/v1/me/consents",
             new { brandId = await _api.ScalarAsync<Guid>($"SELECT brand_id FROM customers.brand_customers WHERE id = '{card}'"), granted = true }, merve)).Status.ShouldBe(200);
 
+        await _api.ScalarAsync<int>($"UPDATE customers.customers SET email = 'merve@example.com' WHERE id = '{oldCustomerId}' RETURNING 1");
         _factory.Clock.Advance(Duration.FromMinutes(2));
         var otp = await _api.SendAsync(HttpMethod.Post, "/api/v1/me/account/deletion/otp", null, merve);
         otp.Status.ShouldBe(202, otp.Body.ToString());
@@ -461,6 +463,15 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         deleted.Status.ShouldBe(200, deleted.Body.ToString());
         deleted.Body.GetProperty("cancelledAppointmentCount").GetInt32().ShouldBe(2);
         await ShouldBeErasedAsync(oldCustomerId, mine, theirs);
+
+        // Kural: brif D5 (T-150): silme özeti silinmeden önceki adrese, OMVILA adına.
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var summary = _factory.Services.GetRequiredService<Omvila.Infrastructure.Email.FakeEmailSender>().Sent
+            .Where(m => string.Equals(m.EventCode, "customer.account_deleted.email", StringComparison.Ordinal)).ShouldHaveSingleItem();
+        summary.To.ShouldBe("merve@example.com");
+        summary.FromName.ShouldBeNull();
+        summary.TextBody.ShouldContain("Yaklaşan randevular: 2 randevu iptal edildi");
+        summary.TextBody.ShouldContain("Salonlardaki kartlarınız: 2 salonda anonimleştirildi");
 
         (await _api.GetAsync("/api/v1/me/profile", merve)).Status.ShouldBe(401);
         (await _api.SendAsync(HttpMethod.Post, "/api/v1/me/auth/refresh", new { refreshToken = signedIn.GetProperty("refreshToken").GetString() })).Status.ShouldBe(401);
