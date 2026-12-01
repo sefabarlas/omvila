@@ -87,7 +87,7 @@ internal sealed partial class DemoSeeder
         // Jetonlar şifreli yazılır: seed ayrı süreçse (Testing dışı) API'nin de çözebilmesi için anahtar yapılandırılmış olmalı.
         var calendarKeyShared = !environment.DemoDataRequiresIbanKey() || !string.IsNullOrWhiteSpace(configuration[CalendarKeySetting]);
         var calendarLinked = calendarKeyShared
-            && await integrations.ConnectAsync(main.BrandId, main.OwnerStaffId, ownerUserId, DemoDataSet.CalendarAccountMasked, now - Duration.FromDays(5), ct);
+            && await integrations.ConnectAsync(main.BrandId, main.OwnerStaffId, ownerUserId, DemoDataSet.CalendarAccount, DemoDataSet.CalendarAccountMasked, now - Duration.FromDays(5), ct);
         await platform.AddAuditAsync(ViewEntry(main.BrandId, support, "Summary"), now - Duration.FromHours(3), ct);
         audits++;
 
