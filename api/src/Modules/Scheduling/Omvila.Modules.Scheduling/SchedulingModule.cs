@@ -56,11 +56,7 @@ public static class SchedulingModule
         services.AddScoped<PublicAppointmentLinkChanges>();
         services.AddScoped<CalendarReader>();
         AddContractImplementations(services);
-        services.AddScoped<AppointmentApprovals>();
-        services.AddScoped<ApprovalQueueReader>();
-        services.AddScoped<DepositReceipts>();
-        services.AddScoped<DepositFollowUps>();
-        services.AddScoped<Features.CustomerSms.CustomerSmsSender>();
+        AddApprovalsAndDeposits(services);
         services.AddScoped<BranchQueueNumbers>();
         services.AddScoped<WalkInTickets>();
         services.AddScoped<WalkInQueueReader>();
@@ -89,6 +85,16 @@ public static class SchedulingModule
             sp.GetRequiredService<BranchQueueNumbers>(), sp.GetRequiredService<SharedKernel.IIdGenerator>()));
         services.AddBrandDataEraser<SchedulingDbContext>();
         return services;
+    }
+
+    // Onay, kapora ve müşteri kartı SMS'i (T-67, T-82, T-83, T-140).
+    private static void AddApprovalsAndDeposits(IServiceCollection services)
+    {
+        services.AddScoped<AppointmentApprovals>();
+        services.AddScoped<ApprovalQueueReader>();
+        services.AddScoped<DepositReceipts>();
+        services.AddScoped<DepositFollowUps>();
+        services.AddScoped<Features.CustomerSms.CustomerSmsSender>();
     }
 
     // Gelmedi ve seri işleri; Dilim 6 (T-120): Genel bakış ve gün sonu özeti.
