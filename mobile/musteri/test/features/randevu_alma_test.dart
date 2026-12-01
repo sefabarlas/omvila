@@ -283,6 +283,43 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('adres:${Routes.yrSaat}'), findsOneWidget);
     });
+
+    testWidgets('son gidilen kişinin altında "son randevunuz onunla"', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const PersonelEkrani(),
+        draft: taslak(services: ['kesim']),
+        booking: FakeBookingRepository(catalogValue: kuaforDefneKatalog()),
+        brands: FakeBrandsRepository(
+          brands: [
+            brand('Kuaför Defne', lastStaffId: 'zeynep'),
+            brand('Nail Studio', slug: 'nail-studio', lastStaffId: 'defne'),
+          ],
+        ),
+      );
+      expect(
+        find.text('Saç ve renk uzmanı · son randevunuz onunla'),
+        findsOneWidget,
+      );
+      expect(find.text('Kurucu'), findsOneWidget, reason: 'başka salonun');
+      expect(find.textContaining('son randevunuz'), findsOneWidget);
+    });
+
+    testWidgets('Salonlarım okunamazsa ipucu yok, liste yine açılır', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const PersonelEkrani(),
+        draft: taslak(services: ['kesim']),
+        booking: FakeBookingRepository(catalogValue: kuaforDefneKatalog()),
+        brands: FakeBrandsRepository(error: Exception('ağ')),
+      );
+      expect(find.text('Zeynep Aksoy'), findsOneWidget);
+      expect(find.textContaining('son randevunuz'), findsNothing);
+    });
   });
 
   group('Ne zaman? (YRSaat)', () {
