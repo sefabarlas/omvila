@@ -85,6 +85,10 @@ enum ErrorCode {
   lastOwnerRequired(r'last_owner_required'),
   @JsonValue(r'plan_limit_exceeded')
   planLimitExceeded(r'plan_limit_exceeded'),
+  @JsonValue(r'no_eligible_appointment')
+  noEligibleAppointment(r'no_eligible_appointment'),
+  @JsonValue(r'customer_sms_unavailable')
+  customerSmsUnavailable(r'customer_sms_unavailable'),
   @JsonValue(r'unknown_default_open_api')
   unknownDefaultOpenApi(r'unknown_default_open_api');
 

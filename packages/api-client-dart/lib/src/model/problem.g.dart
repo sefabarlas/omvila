@@ -220,5 +220,7 @@ const _$ErrorCodeEnumMap = {
   ErrorCode.bankTransactionDuplicate: 'bank_transaction_duplicate',
   ErrorCode.lastOwnerRequired: 'last_owner_required',
   ErrorCode.planLimitExceeded: 'plan_limit_exceeded',
+  ErrorCode.noEligibleAppointment: 'no_eligible_appointment',
+  ErrorCode.customerSmsUnavailable: 'customer_sms_unavailable',
   ErrorCode.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

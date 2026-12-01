@@ -116,6 +116,10 @@ import 'package:omvila_api/src/model/customer_package_page.dart';
 import 'package:omvila_api/src/model/customer_payment_page.dart';
 import 'package:omvila_api/src/model/customer_ref.dart';
 import 'package:omvila_api/src/model/customer_review_page.dart';
+import 'package:omvila_api/src/model/customer_sms_options.dart';
+import 'package:omvila_api/src/model/customer_sms_send_request.dart';
+import 'package:omvila_api/src/model/customer_sms_send_result.dart';
+import 'package:omvila_api/src/model/customer_sms_template_option.dart';
 import 'package:omvila_api/src/model/customer_summary.dart';
 import 'package:omvila_api/src/model/data_deletion_request_page.dart';
 import 'package:omvila_api/src/model/data_deletion_request_view.dart';
@@ -633,6 +637,20 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CustomerRef.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerReviewPage':
           return CustomerReviewPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerSmsOptions':
+          return CustomerSmsOptions.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerSmsSendRequest':
+          return CustomerSmsSendRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerSmsSendResult':
+          return CustomerSmsSendResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerSmsTemplate':
+          
+          
+        case 'CustomerSmsTemplateOption':
+          return CustomerSmsTemplateOption.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerSmsUnavailableReason':
+          
+          
         case 'CustomerSummary':
           return CustomerSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'DataDeletionRequestPage':
