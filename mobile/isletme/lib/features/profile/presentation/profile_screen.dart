@@ -94,7 +94,9 @@ class ProfileScreen extends ConsumerWidget {
                         header: true,
                         child: Text(
                           session.user.fullName,
-                          style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+                          style: OmvilaYazi.altSayfaBasligi.copyWith(
+                            color: r.metin,
+                          ),
                         ),
                       ),
                       Text(

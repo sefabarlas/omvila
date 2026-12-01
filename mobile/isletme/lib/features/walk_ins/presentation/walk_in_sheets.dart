@@ -99,7 +99,7 @@ class _WalkInAddFormState extends ConsumerState<WalkInAddForm> {
           header: true,
           child: Text(
             'Sıraya ekle',
-            style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+            style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
           ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
