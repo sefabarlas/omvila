@@ -128,7 +128,8 @@ const screens: ScreenCase[] = [
   { name: 'Masaustu', desktop: true, reach: services },
   { name: 'MasaustuSaat', desktop: true, reach: time },
   { name: 'MasaustuOnay', desktop: true, reach: confirm },
-  // Durumlar.png: saat az önce doldu, SMS kodu deneme sınırı, online randevu kapalı.
+  // Durumlar.png: saat az önce doldu, SMS kodu deneme sınırı, online randevu kapalı, bağlantı yok (aşağıda). Kapora
+  // gelmedi ve bağlantı geçersiz randevum.e2e.ts'te.
   {
     name: 'DurumSaatDoldu',
     api: { slotTaken: true },
@@ -211,6 +212,21 @@ const screens: ScreenCase[] = [
     name: 'DurumOnlineKapali',
     slug: 'kuafor-defne-kapali',
     reach: (page) => expect(page.getByRole('link', { name: 'Salonu ara' })).toBeVisible(),
+  },
+  // Durumlar.png "Bağlantı yok": personel seçildikten sonra tarayıcı çevrimdışı; Saat adımının istekleri düşer ve
+  // akışın yükleme hatası deseni (BookingFlow loadError) görünür. Ayrı bir çevrimdışı deseni yok (fark kaydı).
+  {
+    name: 'DurumBaglantiYok',
+    reach: async (page) => {
+      await services(page);
+      await next(page);
+      await page.getByRole('radio', { name: /Defne Kaya/ }).click();
+      // Test yanıtları (page.route) çevrimdışını aşar; API istekleri ayrıca bağlantı yok hatasıyla düşürülür.
+      await page.context().setOffline(true);
+      await page.route('http://localhost:4011/**', (route) => route.abort('internetdisconnected'));
+      await next(page);
+      await expect(page.getByText('Bilgiler yüklenemedi.')).toBeVisible();
+    },
   },
 ];
 
