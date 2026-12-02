@@ -21,7 +21,7 @@ Durum: 🟡 varsayımla ilerlendi · 🔴 karar bekliyor (iş başlamadan) · �
 | S-11 | Müşteri saat değiştirince salon onaylı çalışıyorsa yeniden onaya düşer mi? | ✅ Evet (RandevuErtele ekranı) | 3 |
 | S-12 | Tekrarlayan randevuda çakışan tekrar | 🟡 Atlanır, salona liste gösterilir | 2 |
 | S-13 | Hatırlatma, sessiz saatler, değerlendirme zamanı, havale süresi, iptal/erteleme süreleri | 🟡 Teslim notlarındaki örnek değerler ("Onay" bekleyenler) | 3 |
-| S-14 | Yer tutucular: fiyat, plan sınırı, deneme kontörü, KDV, OMVILA banka, alan adı | 🔴 Değer yok; veriden/yapılandırmadan okunur, kodda yazılmaz. Dilim 1 değer beklemeden ilerler: geliştirmede sınırsız plan seed'i ve yapılandırmadan deneme kontörü (kullanıcı onayı 2026-11-20) | 1, 6 |
+| S-14 | Yer tutucular: fiyat, plan sınırı, deneme kontörü, KDV, OMVILA banka, alan adı | 🔴 Büyük ölçüde karar verildi (2026-12-02): alan adı `omvila.com.tr` (rezervasyon ve SMS bağlantıları çıplak alan adında, panel `salon.`), KDV %20, fiyat, plan sınırları, kontör paketleri ve 200 deneme kontörü (KARAR-GUNLUGU § Yer tutucu kararları; değerler `sureler-ve-ayarlar.md`). Bekleyen: OMVILA banka hesabı (şirket kuruluşundan sonra). Fiyat ve sınırlar veridir: canlıda platform panelinden girilir, kodda yazılmaz | 1, 6 |
 | S-15 | Değerlendirmeler otomatik mi yayınlanır? | 🟡 Evet; salon gizleyemez, yalnız yanıtlar (v1) | 5 |
 | S-16 | Kullanıcı birden çok markaya üye olabilir mi? | 🟡 v1'de hayır | 1 |
 | S-17 | "Kapıda sıra" SMS'inde "Lütfen" geçiyor; ses-tonu kuralı yasaklıyor | 🟡 "Salona yakın olun." kullanılır; tasarım düzeltilmeli | 5 |

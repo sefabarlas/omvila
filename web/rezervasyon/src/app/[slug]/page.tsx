@@ -27,7 +27,7 @@ function searchString(params: Record<string, string | string[] | undefined>): st
 }
 
 /**
- * Salon sayfası (omvila.com/{slug}). Sunucuda salon kartı okunur (Open Graph, 301, 404); randevu adımları
+ * Salon sayfası (omvila.com.tr/{slug}). Sunucuda salon kartı okunur (Open Graph, 301, 404); randevu adımları
  * istemci bileşenidir (T-56). Online randevu kapalıysa akış "Online randevu kapalı · Salonu ara" gösterir.
  */
 export default async function SalonPage({ params, searchParams }: SalonPageProps) {

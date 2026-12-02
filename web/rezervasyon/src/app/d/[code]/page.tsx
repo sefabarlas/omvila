@@ -11,7 +11,7 @@ interface ReviewPageProps {
 export const metadata: Metadata = { title: 'Değerlendirme', robots: privateRobots };
 
 /**
- * Değerlendirme bağlantısı (omvila.com/d/{kod}, review.invite). İstemcide çizilir. Biçimi bozuk kod API'ye gitmeden
+ * Değerlendirme bağlantısı (omvila.com.tr/d/{kod}, review.invite). İstemcide çizilir. Biçimi bozuk kod API'ye gitmeden
  * 404; bilinmeyen veya süresi dolmuş kod istemcide "Bu bağlantı geçersiz".
  */
 export default async function ReviewPage({ params }: ReviewPageProps) {

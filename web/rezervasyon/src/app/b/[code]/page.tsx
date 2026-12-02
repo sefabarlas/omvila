@@ -11,7 +11,7 @@ interface OfferPageProps {
 export const metadata: Metadata = { title: 'Bekleme teklifi', robots: privateRobots };
 
 /**
- * Bekleme teklifi bağlantısı (omvila.com/b/{kod}). İstemcide çizilir: teklif, ETag ve geri sayım tarayıcıda. Biçimi
+ * Bekleme teklifi bağlantısı (omvila.com.tr/b/{kod}). İstemcide çizilir: teklif, ETag ve geri sayım tarayıcıda. Biçimi
  * bozuk kod API'ye gitmeden 404; bilinmeyen kod istemcide "Bu teklif bulunamadı".
  */
 export default async function OfferPage({ params }: OfferPageProps) {

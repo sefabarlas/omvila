@@ -142,15 +142,15 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142; `Platform:PaymentNoticeMatchBusinessDays`) | ✔ |
 | `ReadOnlyNoticeDays` | 1 | owner.subscription_read_only_soon e-postası salt okunura geçmeden bu kadar gün önce, gecikme dönemi başına bir kez (T-143) | |
 | `ArchiveNoticeDays` | 7 | owner.subscription_archive_soon e-postası iptal edilen hesabın arşivinden bu kadar gün önce, bir kez (T-143) | |
-| `VatRate` | `[KDV ORANI]` | Fatura KDV oranı (`Platform:VatRatePercent`); tanımlı değilse fatura vergisi 0 yazılır (T-118) | ✔ |
-| `TrialCredits` | `[DENEME KONTÖRÜ]` | Deneme hediyesi SMS | ✔ |
-| `Plan.*Price*`, `CreditPackage.PriceMinor` | `[AYLIK FİYAT]`, `[FİYAT]` | Veride; kodda yok | ✔ |
-| `Plan.StaffLimit`, `IncludedBranchCount` | `[PLAN SINIRI]` | | ✔ |
-| `VatNote` | `[KDV NOTU]` | Fiyat gösteriminde | ✔ |
+| `VatRate` | 20 | Fatura KDV oranı, yüzde (`Platform:VatRatePercent`; ürün sahibi kararı 2026-12-02, S-14); tanımlı değilse fatura vergisi 0 yazılır (T-118) | ✔ |
+| `TrialCredits` | 200 | Deneme hediyesi SMS (`Platform:TrialCredits`; ürün sahibi kararı 2026-12-02, S-14) | ✔ |
+| `Plan.*Price*`, `CreditPackage.PriceMinor` | KDV hariç, kuruş: Tekil (`solo`) 54900 / yıllık 549000; Salon (`salon`) 129000 / 1290000; Salon Plus (`salon_plus`) 249000 / 2490000. Kontör: 1.000 = 34900, 5.000 = 149000, 20.000 = 499000 | Veride (platform paneli "Planı düzenle"); kodda yok. Ürün sahibi kararı 2026-12-02, S-14; gerekçe [rakip araştırması](../fiyatlandirma/rakip-arastirmasi.md) | ✔ |
+| `Plan.StaffLimit`, `IncludedBranchCount`, `ExtraBranchPriceMinor` | Tekil 1 personel / 1 şube; Salon 10 / 1; Salon Plus sınırsız / 2, ek şube 99000 (aylık, KDV hariç). Ek şube yalnız Salon Plus'ta | Veride; `IncludedSmsCredits` boş (aylık yükleme işi yok) | ✔ |
+| `VatNote` | "KDV hariç" | Fiyat altında "aylık · KDV hariç" (`web/tanitim/content/pricing.json` `vatNote`); faturada %20 eklenir | ✔ |
 | `OmvilaBankAccount` | `[OMVILA ŞİRKET UNVANI]`, `[OMVILA IBAN]` | Abonelik havalesinde gösterilir; yapılandırmadan okunur | ✔ |
 | `ReviewPublicThreshold` | 5 | Rezervasyon sayfasında puan için en az 5 yayınlanmış değerlendirme | ✔ |
 | `ReviewOverviewWindowDays` | 90 | Değerlendirmeler "Ortalama · son 90 gün" ve "En çok övülen" penceresi (T-89); işletme uygulaması Primim "Puan" da aynı pencere (personelin değerlendirmeleri, T-105) | |
-| `BookingDomain` | `omvila.com` (örnek) | Rezervasyon ve kısa bağlantı alanı; yapılandırmadan | ✔ |
+| `BookingDomain` | `omvila.com.tr` | Rezervasyon sayfası ve SMS bağlantıları (`/r`, `/b`, `/d`) çıplak alan adında: `Tenancy:BookingPageBaseUrl` = `https://omvila.com.tr/`. Panel `salon.omvila.com.tr`, tanıtım sitesi `www.omvila.com.tr`. Alt alan adı (`randevu.`) SMS'i 11 karakter uzatıp uzun salon adlarında metni kırptığı için seçilmedi (ürün sahibi kararı 2026-12-02, S-14) | ✔ |
 | `SlugRedirectDays` | 30 | Rezervasyon bağlantı adı değişince eski adres bu kadar gün yeni adrese yönlenir (alan-modeli.md § Brand, `BrandSlugHistory`) | |
 
 ## Yer tutucu kuralı

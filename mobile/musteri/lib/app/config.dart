@@ -21,8 +21,8 @@ final class AppConfig {
     ).copyWithPrivacy(privacy.isEmpty ? null : privacy);
   }
 
-  /// Salon ve SMS bağlantılarının alan adları (K3: randevu.omvila.com.tr;
-  /// SMS'te kısa `omvila.com`).
+  /// Salon ve SMS bağlantılarının alan adları (S-14: omvila.com.tr; eski
+  /// randevu.omvila.com.tr ve omvila.com bağlantıları da açılır).
   static const defaultLinkHosts = {
     'randevu.omvila.com.tr',
     'omvila.com.tr',

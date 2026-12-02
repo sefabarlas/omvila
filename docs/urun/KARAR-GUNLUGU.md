@@ -50,6 +50,20 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 - Önerilen yaklaşım: sözleşme önce (contracts/openapi.yaml tek doğru kaynak), modüler monolit + PostgreSQL + zamanlanmış iş kuyruğu, monorepo, dikey dilimlerle ilerleme (bkz. YAZILIM-OTURUMU-ILK-MESAJ.md).
 - Tasarım ve yazılım ayrı oturumlarda yürür.
 
+## Yer tutucu kararları (Aralık 2026, S-14)
+
+- **Alan adı `omvila.com.tr`** (2 Aralık 2026). Rezervasyon sayfası ve SMS bağlantıları çıplak alan adında: `omvila.com.tr/{salon}`, `/r/{kod}`, `/b/{kod}`, `/d/{kod}`. Panel `salon.omvila.com.tr`, tanıtım sitesi `www.omvila.com.tr`. `randevu.omvila.com.tr` önce seçildi, sonra bırakıldı: bağlantıyı 11 karakter uzatıyor, uzun salon adlarında onay SMS'inde hizmet ve personel adı kırpılıyor, iptal SMS'i 155 karakteri aşıp 2 kontör yiyordu.
+- **KDV oranı %20** (2 Aralık 2026); abonelik faturasında uygulanır. Fiyatın KDV dahil mi hariç mi gösterileceği fiyat kararıyla verilir.
+- **OMVILA banka hesabı** henüz açılmadı; şirket kuruluşundan sonra canlı ortamın yapılandırmasına girer (depoya girmez).
+- **Fiyatlar** (2 Aralık 2026; [rakip araştırması](../fiyatlandirma/rakip-arastirmasi.md) önerisi onaylandı). Orta segment; fiyatlar KDV hariç, yıllık ödeme 10 ay bedeli:
+  - Tekil: 549 TL/ay, 5.490 TL/yıl; 1 personel, 1 şube.
+  - Salon: 1.290 TL/ay, 12.900 TL/yıl; 10 personel, 1 şube.
+  - Salon Plus: 2.490 TL/ay, 24.900 TL/yıl; sınırsız personel, 2 şube; ek şube 990 TL/ay.
+  - SMS kontörü: 1.000 = 349 TL, 5.000 = 1.490 TL, 20.000 = 4.990 TL.
+  - Deneme 14 gün, Salon Plus olarak; 200 deneme kontörü.
+- Planlara aylık SMS dahil edilmedi (yükleme işi yok). Plan özelliklerinin (kapıda sıra, bekleme listesi, paketler, şubeler arası rapor) plana göre kapatılması ayrı karar: şu an planları yalnız personel ve şube sınırı ayırıyor.
+- Fiyatlar veridir: canlıda platform panelinden girilir, kodda yazılmaz.
+
 ## Çalışma tercihleri
 
 - İletişim Türkçe.
