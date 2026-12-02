@@ -238,6 +238,11 @@ class LabelValueRows extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
+    // Kalın satır ("Alınacak") kart başlığı ölçüsünde, ekstra kalın (OdemeAl).
+    final strongStyle = OmvilaYazi.baslik3.copyWith(
+      color: r.metin,
+      fontWeight: FontWeight.w800,
+    );
     return Column(
       children: [
         for (var i = 0; i < rows.length; i++) ...[
@@ -251,15 +256,10 @@ class LabelValueRows extends StatelessWidget {
               children: [
                 Text(
                   rows[i].label,
-                  style:
-                      (rows[i].strong
-                              ? OmvilaYazi.govdeGuclu
-                              : dense
-                              ? OmvilaYazi.ikincil
-                              : OmvilaYazi.govde)
-                          .copyWith(
-                            color: rows[i].strong ? r.metin : r.metinIkincil,
-                          ),
+                  style: rows[i].strong
+                      ? strongStyle
+                      : (dense ? OmvilaYazi.ikincil : OmvilaYazi.govde)
+                            .copyWith(color: r.metinIkincil),
                 ),
                 const SizedBox(width: OmvilaBosluk.bosluk3),
                 Expanded(
@@ -267,7 +267,11 @@ class LabelValueRows extends StatelessWidget {
                     rows[i].value,
                     textAlign: TextAlign.end,
                     style:
-                        (dense ? OmvilaYazi.etiketKucuk : OmvilaYazi.govdeGuclu)
+                        (rows[i].strong
+                                ? strongStyle
+                                : dense
+                                ? OmvilaYazi.etiketKucuk
+                                : OmvilaYazi.govdeGuclu)
                             .copyWith(color: rows[i].valueColor ?? r.metin),
                   ),
                 ),
@@ -300,7 +304,7 @@ class LabelValue {
   /// Değer rengi (kapora düşümü yeşil).
   final Color? valueColor;
 
-  /// Kalın satır ("Alınacak").
+  /// Kalın satır ("Alınacak"): `baslik3` ölçüsünde, 800 ağırlık.
   final bool strong;
 }
 

@@ -57,7 +57,7 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 |---|---|---|---|
 | 1 | "ÇALIŞMA 10–20 bugün açık" bloğu yok | bilinçli | T-107 (6): şubenin bugünkü saati `ManageToday`'de yok |
 | 2 | Bu yüzden "RANDEVU 0" kartı yarım genişlikte kalıyor, sağı boş | **karar: yeni çözüm** | (1)'in sonucu; tek kartın tam genişliğe yayılması veya sözleşmeye saat eklenmesi ürün kararı · **Karar (1 Ara 2026):** bugünün çalışma saati sözleşmeye eklenir, tasarımdaki blok gelir (önce sözleşme; ayrı iş) |
-| 3 | Seçenek kartı başlıkları ("Kapıdan gelen müşteriyi sıraya al") tasarımda daha kalın | hata (küçük) | Belgelenmemiş yazı ağırlığı farkı |
+| 3 | Seçenek kartı başlıkları ("Kapıdan gelen müşteriyi sıraya al") tasarımda daha kalın | hata (küçük) | Belgelenmemiş yazı ağırlığı farkı · **Düzeltildi (2 Ara 2026):** `ActionCard` başlığı `govde-guclu` ölçüsünde 800 ağırlık, -0.02em harf aralığı (`bos-durum-basligi` gibi); iki başlık 1× yazıda tek satırda (`today_empty.dart`) |
 
 ### MainSaltOkunur
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -104,7 +104,7 @@ Fark yok. Golden boş kod hâlinde; düzen, metin ve buton aynı.
 | 2 | Varsayılan yöntem Kart → Nakit | bilinçli | T-109 (7) |
 | 3 | Bilgi metni "… primin hak edilir, müşteriye değerlendirme daveti gider." → "… personelin primi hak edilir. Uygulama ödeme almaz, yalnız salonda alınan ödemeyi kaydeder." | bilinçli | T-109 (7) (değerlendirme daveti anılmaz); ürün kuralı 1 |
 | 4 | Dört yöntem çipi tasarımda tek satırda → uygulamada 1× yazıda bile "Paketten" ikinci satıra iniyor | hata (küçük) | Çip iç boşluğu veya boyutu tasarımdan büyük · **Düzeltildi (1 Ara 2026):** çip yazısı `etiket-kucuk`, iç boşluk 12: dört yöntem 1× yazıda tek satırda |
-| 5 | "Alınacak" satırı ve sayfa başlığı tasarımdan küçük | hata (küçük) | Belgelenmemiş yazı boyutu farkı |
+| 5 | "Alınacak" satırı ve sayfa başlığı tasarımdan küçük | hata (küçük) | Belgelenmemiş yazı boyutu farkı · **Düzeltildi (2 Ara 2026):** sayfa başlığı `alt-sayfa-basligi` (24/800, #237); "Alınacak" satırının etiketi ve tutarı `baslik-3` ölçüsünde 800 ağırlık (`LabelValue.strong`, `shared/ui.dart`; yalnız `checkout_sheet.dart` kullanır) |
 
 ### KaporaOnay
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
