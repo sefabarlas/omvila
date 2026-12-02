@@ -81,8 +81,7 @@ Rezervasyon sayfasının Durumlar ekranı, desenlerin yerleştiği ekranlardaki 
 2. ~~**Görüntüleri düzelt:** öncelikli bulgu 3 ve "Görüntüsü olmayan tasarım ekranları"; e2e yeniden koşulur.~~ Yapıldı (1–2 Aralık 2026; #198, #217, #236). Salon Durumlar görüntüsü bilerek yok.
 3. ~~**Hataları düzelt:** yüzey başına `fix` PR'ları (önce 1 ve 2).~~ Büyük ölçüde yapıldı (#196–#237). Kayıttaki satırlar 2 Aralık 2026'da kodla karşılaştırıldı; düzeltilenlere "Düzeltildi", kalanlara "Kalan" notu düşüldü. Kalanlar:
    - Salon MusteriKarti 5: "Ürün tercihi var" etiketi; T-137 (elle etiket) ile 1 Ara kararı (sistem etiketi) çelişiyor, ürün sahibi kararı gerekir.
-   - Platform POnayDetay 4: aday satırları ve karar kartı alt boşluğu.
-   - Platform Genel bakış "Dikkat isteyen markalar" satırları 63 px (tasarım 48 px) ve kart başlıkları (`yazi-kart-basligi` 15/700; tasarım daha kalın): #201'de kapsam dışı bırakıldı, kayıtta satırı yok.
+   - Platform kart başlıkları: ağırlık 800'e çıktı ("Dikkat isteyen markalar" satırları da 63 → 47 px, POnayDetay 4 düzeltildi); tasarım başlığı 16 px ve -0.02em çiziyor, panel tokenlarında bu ölçüde kart başlığı yok. `yazi-kart-basligi` (15/22/700) salon panelinde de kullanıldığından değişmedi; token kararı gerekir.
    - İşletme MainBos 3 ve OdemeAl 5: seçenek kartı başlığı ve "Alınacak" satırı ağırlığı/boyu.
    - Tasarım sistemleri: panel EmptyState bileşeni 16/13 px (uygulama ve ekranlar 22/15 px); Claude Design'daki mobil ve panel tasarım sistemleri depodaki yeni değerleri almalı.
 4. ~~**Tuvali güncelle**~~ Yapıldı (1 Aralık 2026): altı tuvalde bilinçli farklar, "uygulama kalır" ve "yeni çözüm" kararları işlendi; 33 yeni ekran (açık + koyu) eklendi. Fiyat ve OMVILA banka hesabı tuvallerde "Belirlenmedi" (S-14). Bildirim ve dağıtım tuvaline dokunulmadı (fark kaydı yok).
