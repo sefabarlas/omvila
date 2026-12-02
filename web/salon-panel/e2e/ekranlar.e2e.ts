@@ -5,7 +5,6 @@ import {
   ownerSession,
   ownerSessionPatch,
   rolesDemo,
-  staffDemo,
   timeOffDemo,
   twoBranchSession,
 } from './access-demo';
@@ -17,7 +16,7 @@ import { packagesDemo } from './packages-demo';
 import { queuesDemo } from './queues-demo';
 import { myCommissionDemo, reportsDemo } from './reports-demo';
 import { reviewsDemo } from './reviews-demo';
-import { servicesDemo } from './services-demo';
+import { servicesDemo, staffServicesDemo } from './services-demo';
 import { emptyDayDemo, firstWeekDemo, loginDemo, onboardingDemo } from './setup-demo';
 import { subscriptionDemo, subscriptionSession } from './subscription-demo';
 import { depositSetup, fullPageShot, signedOut } from './support';
@@ -67,7 +66,7 @@ const ownerDeposit = (depositAvailable?: boolean) => async (page: Page) => {
 };
 const ownerStaff = async (page: Page) => {
   await page.clock.setFixedTime(demoNow);
-  await staffDemo(page);
+  await staffServicesDemo(page);
 };
 
 const screens: ScreenCase[] = [
@@ -109,7 +108,7 @@ const screens: ScreenCase[] = [
     act: (page) =>
       expect(page.getByRole('button', { name: 'Gelin saçı Prova dahil' })).toBeVisible(),
   },
-  // Personel tasarımı dört kişilik dolu hâl (staffDemo); tek kişilik hâl PersonelBos'tur.
+  // Personel tasarımı dört kişilik dolu hâl (staffServicesDemo); tek kişilik hâl PersonelBos'tur.
   { path: '/personel', name: 'Personel', heading: 'Personel', setup: ownerStaff },
   { path: '/ayarlar/isletme', name: 'AyarlarIsletme', heading: 'Ayarlar', setup: ownerScreen },
   { path: '/ayarlar/sube', name: 'AyarlarSube', heading: 'Ayarlar', setup: ownerScreen },
@@ -714,7 +713,7 @@ const screens: ScreenCase[] = [
     path: '/personel',
     name: 'PersonelGoogle',
     heading: 'Personel',
-    setup: staffDemo,
+    setup: staffServicesDemo,
     act: (page) => expect(page.getByText('Google Takvim · bağlı')).toBeVisible(),
   },
   {

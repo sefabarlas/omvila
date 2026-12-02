@@ -125,7 +125,6 @@
 
 .candidate:has(input:checked) {
   border-color: var(--marka);
-  background: var(--zemin-yukseltilmis);
 }
 
 .candidate:has(input:focus-visible) {
@@ -168,11 +167,13 @@
   background: var(--zemin-ikincil);
 }
 
+/* Tasarımda dosya simgesi 40 × 48 px beyaz kutu; dosya kutusu 72 px (12 + 48 + 12). */
 .fileIcon {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
-  width: var(--bosluk-10);
-  height: var(--bosluk-10);
+  width: calc(var(--bosluk-8) + var(--bosluk-2));
+  height: var(--bosluk-12);
   border-radius: var(--kose-md);
   background: var(--zemin-yukseltilmis);
   color: var(--metin-ikincil);

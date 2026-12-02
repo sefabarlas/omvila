@@ -310,6 +310,11 @@
   border-top: 1px solid var(--cizgi);
 }
 
+/* Personel kartı (salon-paneli/Personel): gün adı sütunu dar, aralıklar kartın dar sütununa sığar. */
+.narrowRows .dayRow {
+  grid-template-columns: 92px auto minmax(0, 1fr);
+}
+
 .dayRow:last-child {
   padding-bottom: 0;
 }
@@ -323,21 +328,22 @@
   color: var(--metin-ikincil);
 }
 
+/* Aralıklar tek akışta sarar (salon-paneli/Personel, AyarlarSube): dar kartta ikinci aralık ilk satırda başlar,
+   sığmayan alan alt satıra iner. Öğeler arası 8 px. */
 .dayIntervals {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--bosluk-2) var(--bosluk-4);
-  align-items: center;
-}
-
-.interval {
-  display: flex;
   gap: var(--bosluk-2);
   align-items: center;
 }
 
+.interval {
+  display: contents;
+}
+
+/* Tasarımda saat alanı 110 px (Personel, AyarlarSube). */
 .timeField {
-  width: 112px;
+  width: 110px;
 }
 
 .dayError {
@@ -377,7 +383,8 @@
 }
 
 @media (width <= 899px) {
-  .dayRow {
+  .dayRow,
+  .narrowRows .dayRow {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
