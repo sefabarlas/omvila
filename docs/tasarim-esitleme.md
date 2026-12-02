@@ -78,8 +78,14 @@ Rezervasyon sayfasının Durumlar ekranı, desenlerin yerleştiği ekranlardaki 
 ## Sonraki adımlar
 
 1. ~~**Ürün sahibi kararı:** belirsiz satırlar ve öncelikli bulgu 4.~~ Verildi (1 Aralık 2026; öncelikli bulgu 4 → ekran tasarımı esas).
-2. **Görüntüleri düzelt:** öncelikli bulgu 3 ve "Görüntüsü olmayan tasarım ekranları"; e2e yeniden koşulur.
-3. **Hataları düzelt:** yüzey başına `fix` PR'ları (önce 1 ve 2).
+2. ~~**Görüntüleri düzelt:** öncelikli bulgu 3 ve "Görüntüsü olmayan tasarım ekranları"; e2e yeniden koşulur.~~ Yapıldı (1–2 Aralık 2026; #198, #217, #236). Salon Durumlar görüntüsü bilerek yok.
+3. ~~**Hataları düzelt:** yüzey başına `fix` PR'ları (önce 1 ve 2).~~ Büyük ölçüde yapıldı (#196–#237). Kayıttaki satırlar 2 Aralık 2026'da kodla karşılaştırıldı; düzeltilenlere "Düzeltildi", kalanlara "Kalan" notu düşüldü. Kalanlar:
+   - Salon Giris 1 ve Kayit 2: giriş dekorunun konumu, mercan tonu, logo boyu, slogan genişliği.
+   - Salon Personel 4: e2e personel detayını Prism'den alıyor ("string", günler "Kapalı").
+   - Salon MusteriKarti 5: "Ürün tercihi var" etiketi; T-137 (elle etiket) ile 1 Ara kararı (sistem etiketi) çelişiyor, ürün sahibi kararı gerekir.
+   - Platform POnayDetay 4: aday satırları ve karar kartı alt boşluğu.
+   - Platform Genel bakış "Dikkat isteyen markalar" satırları 63 px (tasarım 48 px) ve kart başlıkları (`yazi-kart-basligi` 15/700; tasarım daha kalın): #201'de kapsam dışı bırakıldı, kayıtta satırı yok.
+   - Tasarım sistemleri: panel EmptyState bileşeni 16/13 px (uygulama ve ekranlar 22/15 px); Claude Design'daki mobil ve panel tasarım sistemleri depodaki yeni değerleri almalı.
 4. ~~**Tuvali güncelle**~~ Yapıldı (1 Aralık 2026): altı tuvalde bilinçli farklar, "uygulama kalır" ve "yeni çözüm" kararları işlendi; 33 yeni ekran (açık + koyu) eklendi. Fiyat ve OMVILA banka hesabı tuvallerde "Belirlenmedi" (S-14). Bildirim ve dağıtım tuvaline dokunulmadı (fark kaydı yok).
 5. ~~**Görüntüleri depoya al**~~ Yapıldı: tuvallerden "All artboards (.png)" ile alınan görüntüler `design/ekranlar/`'da (324 güncellendi, 66 yeni); envanter `scripts/gen_inventory.py` ile üretildi.
 6. Bu dosya kapanır; bundan sonra [tasarim-akisi.md](standartlar/tasarim-akisi.md) § 2 kuralı istisnasız uygulanır.
