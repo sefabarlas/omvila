@@ -180,7 +180,7 @@ Fark yok ("Bakım" çipinin olmaması test verisinden).
 ### YRPersonel
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Personel alt metnindeki "· son randevunuz onunla" ipucu yok | **karar: tasarıma dön** | Ne kodda ne belgede var. Son personel verisi gerekiyor (`meListBrands` ya da katalog); ürün sahibine sorulmalı. · **Karar (1 Ara 2026):** "· son randevunuz onunla" ipucu; sözleşmeye son personel bilgisi eklenir (önce sözleşme; ayrı iş) |
+| 1 | Personel alt metnindeki "· son randevunuz onunla" ipucu yok | **karar: tasarıma dön** | Ne kodda ne belgede var. Son personel verisi gerekiyor (`meListBrands` ya da katalog); ürün sahibine sorulmalı. · **Karar (1 Ara 2026):** "· son randevunuz onunla" ipucu; sözleşmeye son personel bilgisi eklenir (önce sözleşme; ayrı iş) · **Düzeltildi (1 Ara 2026):** `MeBrand.lastStaffId` ile "· son randevunuz onunla" ipucu (#203, `personel_ekrani.dart`) |
 
 ### YRSaat
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |

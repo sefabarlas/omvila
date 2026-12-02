@@ -7,12 +7,12 @@ Kaynak: `design/ekranlar/salon-paneli/<ad>.png` ↔ `web/salon-panel/e2e-results
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | G1 | Üst barda ⌘K genel arama kutusu → yok | bilinçli | T-57 (2) "üst bardaki genel arama ayrı iş"; dilim-02/03/04 karşılaştırma kayıtları |
-| G2 | Kenar menüde şube seçici ("Kadıköy") → yok | **karar: tasarıma dön** | `ui-web/panel/Sidebar.tsx` seçiciyi yalnız `branches.length > 1` iken çizer; e2e oturumu tek şubeli. Tek şubede gizlemek hiçbir belgede yazılı değil (T-37 (3) yalnız `select` diyor) · **Karar (1 Ara 2026):** tek şubede de şube adı kenar menüde görünür (seçilemez etiket) |
+| G2 | Kenar menüde şube seçici ("Kadıköy") → yok | **karar: tasarıma dön** | `ui-web/panel/Sidebar.tsx` seçiciyi yalnız `branches.length > 1` iken çizer; e2e oturumu tek şubeli. Tek şubede gizlemek hiçbir belgede yazılı değil (T-37 (3) yalnız `select` diyor) · **Karar (1 Ara 2026):** tek şubede de şube adı kenar menüde görünür (seçilemez etiket) · **Düzeltildi (1 Ara 2026):** tek şubede şube adı kenar menüde seçilemez etiket (`ui-web/panel/Sidebar.tsx`) |
 | G3 | Menü sayaç rozetleri (Bekleme listesi 4, Değerlendirmeler 2) → yok | bilinçli | T-98 (2), T-99 (1) |
 | G4 | Kenar menü kullanıcı satırı → profil menüsü düğmesi (chevrons-up-down) | bilinçli | T-129 |
-| G5 | OMVILA logosu: tasarımda ~28 px işaret + 15 px aralıklı yazı → uygulamada 24 px yükseklikte tek görsel; yazı belirgin biçimde küçük | hata | `Sidebar.module.css` `.brand img { height: var(--bosluk-6) }`; tasarım sistemi `.ov-logo-word` 15 px. Kayıt ekranındaki logo da küçük |
-| G6 | Görüntülerin bir kısmında kenar menü (Bekleme listesi, Kasa, Değerlendirmeler, Paketler) ve ayar alt menüsü (Kapora ve IBAN, Roller ve yetkiler, Abonelik ve fatura, KVKK ve veri) ile izne bağlı üst bar butonları (AyarlarBildirim "Kontör al") eksik | hata (e2e görüntüsü) | Uygulama farkı değil: öğeler izinle gösterilir (`app/menu.ts`, `SettingsLayout.tsx`, `NotificationSettingsPage.tsx` subscription.manage). Ayarlar, AyarlarBildirim, AyarlarIsletme, AyarlarOdeme, AyarlarRezervasyon, AyarlarSube, Hizmetler görüntüleri dar izinli oturumla çekilmiş; aynı sahip oturumuyla yeniden çekilmeli |
-| G7 | Boş durum: tasarım ekranlarında 64 px ikon kutusu, ~22 px başlık, ~15 px açıklama (~440 px genişlik) → uygulamada 48 px, 16 px, 13 px (340 px) | hata | `ui-web/panel/EmptyState.module.css` tasarım sistemi bileşenini (`.ov-empty h3` 16 px) izliyor, ekran tasarımları daha büyük. Öncelik ekran tasarımında (kök AGENTS.md §3; T-37 (1) Topbar için aynı ilke). BeklemeListesiBos, DegerlendirmelerBos, KapidaSiraBos, KasaBos |
+| G5 | OMVILA logosu: tasarımda ~28 px işaret + 15 px aralıklı yazı → uygulamada 24 px yükseklikte tek görsel; yazı belirgin biçimde küçük | hata | `Sidebar.module.css` `.brand img { height: var(--bosluk-6) }`; tasarım sistemi `.ov-logo-word` 15 px. Kayıt ekranındaki logo da küçük · **Düzeltildi (1 Ara 2026):** logo 28 px amblem ve 15 px aralıklı OMVILA yazısı (`Sidebar.module.css`) |
+| G6 | Görüntülerin bir kısmında kenar menü (Bekleme listesi, Kasa, Değerlendirmeler, Paketler) ve ayar alt menüsü (Kapora ve IBAN, Roller ve yetkiler, Abonelik ve fatura, KVKK ve veri) ile izne bağlı üst bar butonları (AyarlarBildirim "Kontör al") eksik | hata (e2e görüntüsü) | Uygulama farkı değil: öğeler izinle gösterilir (`app/menu.ts`, `SettingsLayout.tsx`, `NotificationSettingsPage.tsx` subscription.manage). Ayarlar, AyarlarBildirim, AyarlarIsletme, AyarlarOdeme, AyarlarRezervasyon, AyarlarSube, Hizmetler görüntüleri dar izinli oturumla çekilmiş; aynı sahip oturumuyla yeniden çekilmeli · **Düzeltildi (1 Ara 2026):** Ayarlar, Hizmetler ve Personel görüntüleri tam yetkili sahip oturumuyla çekilir (`e2e/ekranlar.e2e.ts`, `access-demo.ts`) |
+| G7 | Boş durum: tasarım ekranlarında 64 px ikon kutusu, ~22 px başlık, ~15 px açıklama (~440 px genişlik) → uygulamada 48 px, 16 px, 13 px (340 px) | hata | `ui-web/panel/EmptyState.module.css` tasarım sistemi bileşenini (`.ov-empty h3` 16 px) izliyor, ekran tasarımları daha büyük. Öncelik ekran tasarımında (kök AGENTS.md §3; T-37 (1) Topbar için aynı ilke). BeklemeListesiBos, DegerlendirmelerBos, KapidaSiraBos, KasaBos · **Düzeltildi (1 Ara 2026):** 64 px ikon kutusu, 22 px başlık, 15 px açıklama, en fazla 440 px (`ui-web/panel/EmptyState.module.css`); panel tasarım sistemi bileşeni henüz 16/13 px |
 
 Notlar (fark sayılmadı):
 - Her görüntüde "Deneme süreniz bugün bitiyor." ve "SMS kontörünüz 180'e düştü." şeritleri var: e2e oturumunun durumu; desenler Durumlar.png'de.
@@ -34,7 +34,7 @@ Notlar (fark sayılmadı):
 | 3 | Havale satırlarına "Kopyala" butonları | bilinçli | T-125 (3) |
 | 4 | PERSONEL kartında "[PLAN SINIRI] dahil" alt satırı → yok | bilinçli | T-125 (2) |
 | 5 | Deneme şeridi ("Kart ekleyin ya da…") ve havale kutusu altı metni değişti | bilinçli | T-125 (4), T-06 |
-| 6 | Faturalar tablosuna "PDF" sütun başlığı eklendi | **karar: tasarıma dön** | Küçük; "Eylem" başlığı deseniyle (T-98 (6)) uyumlu ama kayıt yok · **Karar (1 Ara 2026):** görünen başlık boş, yalnız ekran okuyucu metni |
+| 6 | Faturalar tablosuna "PDF" sütun başlığı eklendi | **karar: tasarıma dön** | Küçük; "Eylem" başlığı deseniyle (T-98 (6)) uyumlu ama kayıt yok · **Karar (1 Ara 2026):** görünen başlık boş, yalnız ekran okuyucu metni · **Düzeltildi (1 Ara 2026):** PDF sütun başlığı görünmez, yalnız ekran okuyucu okur (`DataTable` `hideLabel`, `SubscriptionPage.tsx`) |
 
 ### AyarlarBildirim
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -43,7 +43,7 @@ Notlar (fark sayılmadı):
 | 2 | Gönderen adı kartında "Adı değiştir" bağlantısı | bilinçli | T-70 (3) |
 | 3 | Alt uyarıda kampanya cümlesi yok; "200 kontörün altına" | bilinçli | T-70 (2) |
 | 4 | Şablon önizleme metinleri farklı (`{link}` → `{bağlantı}`, cümleler) | bilinçli | Şablonlar GET yanıtından çizilir (T-70 (2)) |
-| 5 | Bağlam "Kadıköy · işletme sahibi" → "Bildirimler ve SMS" | **karar: tasarıma dön** | T-41 (4) yalnız Randevu kuralları için; diğer bölümlerde bölüm adı kullanılmış, kayıt yok · **Karar (1 Ara 2026):** bağlam satırı "Şube · rol" biçimi |
+| 5 | Bağlam "Kadıköy · işletme sahibi" → "Bildirimler ve SMS" | **karar: tasarıma dön** | T-41 (4) yalnız Randevu kuralları için; diğer bölümlerde bölüm adı kullanılmış, kayıt yok · **Karar (1 Ara 2026):** bağlam satırı "Şube · rol" biçimi · **Düzeltildi (1 Ara 2026):** bağlam "Kadıköy · işletme sahibi" biçiminde (`NotificationSettingsPage.tsx`) |
 | — | Üst bar "Kontör al" görünmüyor | — | Uygulamada var (subscription.manage); G6 |
 
 ### AyarlarIsletme
@@ -110,9 +110,9 @@ Yalnız genel fark: G7 (başlık küçük, ipucu kutularıyla arası daha açık
 ### GenelBakis
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Üst bar "Randevu ekle" → yok (sayfada birincil eylem yok) | hata | Belgelenmiş eksik, gerekçe yalnız kapsam: dilim-03 kaydı, T-125 (9) "henüz yok, eklenmedi". Panel kuralı "her sayfada üst barda tek primary eylem" |
+| 1 | Üst bar "Randevu ekle" → yok (sayfada birincil eylem yok) | hata | Belgelenmiş eksik, gerekçe yalnız kapsam: dilim-03 kaydı, T-125 (9) "henüz yok, eklenmedi". Panel kuralı "her sayfada üst barda tek primary eylem" · **Düzeltildi (1 Ara 2026):** üst barda "Randevu ekle" birincil eylemi (`OverviewPage.tsx`) |
 | 2 | Ciro bentosunda "hedefin %72'si" → yok | bilinçli | T-122 (4), T-116 |
-| 3 | "Dikkat isteyenler"de "… gelmedi olarak işaretlendi · Geldiyse geri al" satırı → yok | hata | Tasarımda var, uç (`manageUndoNoShow`) hazır; `overview/AttentionCard.tsx` yorumu "Gelmedi satırı kendi diliminde eklenir" ama hiçbir dilimde yapılmamış |
+| 3 | "Dikkat isteyenler"de "… gelmedi olarak işaretlendi · Geldiyse geri al" satırı → yok | hata | Tasarımda var, uç (`manageUndoNoShow`) hazır; `overview/AttentionCard.tsx` yorumu "Gelmedi satırı kendi diliminde eklenir" ama hiçbir dilimde yapılmamış · **Düzeltildi (1 Ara 2026):** bugün gelmeyenler satırı ve "Geldiyse geri al" (`manageGetOverview` `noShows`, `overview/AttentionCard.tsx`) |
 | 4 | Gün akışı günün bütün randevularını listeler (tasarımda şimdiden sonrası) | bilinçli | dilim-03 karşılaştırma |
 | 5 | Selamlama "Günaydın" → saate göre "İyi günler" | bilinçli | dilim-06 karşılaştırma (GenelBakisGecikti) |
 | 6 | Tarih "Salı, 25 Kasım" → "Çarşamba, 25 Kasım" | bilinçli | dilim-03 karşılaştırma (uygulama doğru) |
@@ -132,7 +132,7 @@ Yalnız genel fark: G7 (başlık küçük, ipucu kutularıyla arası daha açık
 ### Hizmetler
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Görüntü dolu hâli göstermiyor: bağlam "1 hizmet · 1 kategori" derken kategori "Saç 0" ve "Bu kategoride hizmet yok"; tablo, "Fiyatlar Kadıköy şubesi için" şeridi ve alt not karşılaştırılamadı | hata (e2e görüntüsü) | Prism örneğinde hizmetin kategorisi listedeki kategoriyle eşleşmiyor; dolu veriyle yeniden çekilmeli. Ayrıca G6 |
+| 1 | Görüntü dolu hâli göstermiyor: bağlam "1 hizmet · 1 kategori" derken kategori "Saç 0" ve "Bu kategoride hizmet yok"; tablo, "Fiyatlar Kadıköy şubesi için" şeridi ve alt not karşılaştırılamadı | hata (e2e görüntüsü) | Prism örneğinde hizmetin kategorisi listedeki kategoriyle eşleşmiyor; dolu veriyle yeniden çekilmeli. Ayrıca G6 · **Düzeltildi (1 Ara 2026):** görüntü tasarımdaki kategori ve hizmetlerle dolu çekilir (`e2e/services-demo.ts`) |
 
 ### KapidaSira
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
@@ -158,7 +158,7 @@ Yalnız genel fark: G7.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Araç çubuğunda "Kapıda sıra" geçişi | bilinçli | T-98 (1) |
-| 2 | Bağlamda yıl yok ("Salı, 25 Kasım 2026" → "Çarşamba, 25 Kasım") | **karar: tasarıma dön** | Küçük; diğer ekran tasarımlarında yıl yok · **Karar (1 Ara 2026):** takvim bağlamında yıl yazılır |
+| 2 | Bağlamda yıl yok ("Salı, 25 Kasım 2026" → "Çarşamba, 25 Kasım") | **karar: tasarıma dön** | Küçük; diğer ekran tasarımlarında yıl yok · **Karar (1 Ara 2026):** takvim bağlamında yıl yazılır · **Düzeltildi (1 Ara 2026):** gün görünümü bağlamı yıllı ("Çarşamba, 25 Kasım 2026"; `calendar-view.ts`) |
 | 3 | "Bugün" bentosu "16 randevu · 6'sı tamamlandı" → "15 randevu · 4 tamamlandı" | **karar: uygulama kalır** | Sayıya ek getirmeme yaklaşımı (T-70 (2)'deki gibi) olabilir; bu metin için kayıt yok · **Karar (1 Ara 2026):** "4 tamamlandı" kalır |
 
 ### MusteriBirlestir
