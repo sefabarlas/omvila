@@ -82,8 +82,7 @@ Rezervasyon sayfasının Durumlar ekranı, desenlerin yerleştiği ekranlardaki 
 3. ~~**Hataları düzelt:** yüzey başına `fix` PR'ları (önce 1 ve 2).~~ Büyük ölçüde yapıldı (#196–#237). Kayıttaki satırlar 2 Aralık 2026'da kodla karşılaştırıldı; düzeltilenlere "Düzeltildi", kalanlara "Kalan" notu düşüldü. Kalanlar:
    - Salon MusteriKarti 5: "Ürün tercihi var" etiketi; T-137 (elle etiket) ile 1 Ara kararı (sistem etiketi) çelişiyor, ürün sahibi kararı gerekir.
    - Platform kart başlıkları: ağırlık 800'e çıktı ("Dikkat isteyen markalar" satırları da 63 → 47 px, POnayDetay 4 düzeltildi); tasarım başlığı 16 px ve -0.02em çiziyor, panel tokenlarında bu ölçüde kart başlığı yok. `yazi-kart-basligi` (15/22/700) salon panelinde de kullanıldığından değişmedi; token kararı gerekir.
-   - İşletme MainBos 3 ve OdemeAl 5: seçenek kartı başlığı ve "Alınacak" satırı ağırlığı/boyu.
-   - Tasarım sistemleri: panel EmptyState bileşeni 16/13 px (uygulama ve ekranlar 22/15 px); Claude Design'daki mobil ve panel tasarım sistemleri depodaki yeni değerleri almalı.
+   - Tasarım sistemleri: depodaki mobil başlık tokenları (#238) ve panel EmptyState ölçüleri (#243) Claude Design'daki tasarım sistemlerine de girilmeli; yoksa sonraki dışa aktarım geri alır.
 4. ~~**Tuvali güncelle**~~ Yapıldı (1 Aralık 2026): altı tuvalde bilinçli farklar, "uygulama kalır" ve "yeni çözüm" kararları işlendi; 33 yeni ekran (açık + koyu) eklendi. Fiyat ve OMVILA banka hesabı tuvallerde "Belirlenmedi" (S-14). Bildirim ve dağıtım tuvaline dokunulmadı (fark kaydı yok).
 5. ~~**Görüntüleri depoya al**~~ Yapıldı: tuvallerden "All artboards (.png)" ile alınan görüntüler `design/ekranlar/`'da (324 güncellendi, 66 yeni); envanter `scripts/gen_inventory.py` ile üretildi.
 6. Bu dosya kapanır; bundan sonra [tasarim-akisi.md](standartlar/tasarim-akisi.md) § 2 kuralı istisnasız uygulanır.

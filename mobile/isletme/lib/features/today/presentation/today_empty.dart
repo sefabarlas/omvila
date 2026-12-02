@@ -162,8 +162,13 @@ class ActionCard extends StatelessWidget {
                     children: [
                       Text(
                         title,
+                        // Tasarımda ekstra kalın ve tek satır (MainBos):
+                        // `bos-durum-basligi` gibi -0.02em harf aralığı.
                         style: OmvilaYazi.govdeGuclu.copyWith(
                           color: foreground,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing:
+                              OmvilaYazi.govdeGuclu.fontSize! * -0.02,
                         ),
                       ),
                       Text(
