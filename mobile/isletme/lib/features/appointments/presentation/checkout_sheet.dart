@@ -226,10 +226,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           header: true,
           child: Text(
             'Tamamla ve ödeme al',
-            style: OmvilaYazi.baslik1.copyWith(
-              color: r.metin,
-              fontWeight: FontWeight.w800,
-            ),
+            style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
           ),
         ),
         Text(

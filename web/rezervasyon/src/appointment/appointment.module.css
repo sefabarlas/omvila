@@ -408,3 +408,11 @@
   font-size: var(--yazi-ikincil-boyut);
   line-height: var(--yazi-ikincil-satir);
 }
+
+/* Alt sayfa başlığı (Iptal.png: 24/800); sayfa başlığı .title baslik-1 (28). */
+.title.sheetTitle {
+  font-size: var(--yazi-alt-sayfa-basligi-boyut);
+  font-weight: var(--yazi-alt-sayfa-basligi-agirlik);
+  line-height: var(--yazi-alt-sayfa-basligi-satir);
+  letter-spacing: var(--yazi-alt-sayfa-basligi-harf);
+}

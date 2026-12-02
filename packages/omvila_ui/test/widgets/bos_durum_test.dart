@@ -21,6 +21,10 @@ void main() {
       ),
     );
     expect(find.text('Yeni bildirim yok'), findsOneWidget);
+    // Tasarım (O2, isletme Ortak 1): boş durum başlığı 22 pt ExtraBold.
+    final title = tester.widget<Text>(find.text('Yeni bildirim yok')).style;
+    expect(title?.fontSize, OmvilaYazi.bosDurumBasligi.fontSize);
+    expect(title?.fontWeight, FontWeight.w800);
     await tester.tap(find.text('Bildirim ayarları'));
     expect(taps, 1);
   });

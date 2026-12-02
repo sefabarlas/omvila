@@ -36,7 +36,7 @@ Ajan raporlarındaki belirsiz sayıları (toplam 88) bir satırı çift saymış
 
 **Önce sözleşme veya tasarım sistemi gerektiren kararlar** (ayrı işler):
 
-- **Başlık ölçüsü:** ekran tasarımı esas. Başlık tokenları ekranlara göre büyür, boş durum başlıkları web ve mobilde ExtraBold olur. Bu `design/tasarim-sistemleri/` ve `packages/design-tokens/` değişikliğidir; ayrı PR, ürün sahibi onayıyla.
+- **Başlık ölçüsü:** ekran tasarımı esas. Başlık tokenları ekranlara göre büyür, boş durum başlıkları web ve mobilde ExtraBold olur. Bu `design/tasarim-sistemleri/` ve `packages/design-tokens/` değişikliğidir; ayrı PR, ürün sahibi onayıyla. **Düzeltildi (2 Ara 2026):** `packages/design-tokens` mobil ölçeğinde `baslik-1` 28/34/800, yeni `alt-sayfa-basligi` 24/30/800 ve `bos-durum-basligi` 22/28/800; `design/tasarim-sistemleri/mobil` kopyasını ürün sahibi günceller.
 - **İşletme uygulaması Bugün boş hâli:** bugünün çalışma saati sözleşmeye eklenir.
 - **Müşteri uygulaması personel adımı:** "son randevunuz onunla" için son personel bilgisi sözleşmeye eklenir.
 - **Salon paneli müşteri kartı:** "Paket sat" yanına "SMS gönder" eklenir. Elle SMS ucu yok; kontör ve salt okunur abonelik denetimiyle birlikte sözleşmeye eklenir.

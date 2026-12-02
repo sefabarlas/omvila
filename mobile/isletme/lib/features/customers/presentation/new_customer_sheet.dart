@@ -101,7 +101,7 @@ class _NewCustomerFormState extends ConsumerState<NewCustomerForm> {
           header: true,
           child: Text(
             'Yeni müşteri',
-            style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+            style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
           ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
