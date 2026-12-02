@@ -152,7 +152,7 @@ Yalnız genel fark: G7.
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | İlk alan "Adınız soyadınız" eklendi | bilinçli | T-130; web/salon-panel/AGENTS.md "Kayıt formu" |
-| 2 | Sol paneldeki dekoratif şekillerin tonu farklı (mercan daha koyu, bej daha açık, nane yerine koyu petrol); logo küçük | **karar: tasarıma dön** | Küçük görsel fark; token seçimi kayıtlı değil. Logo: G5 · **Karar (1 Ara 2026):** kayıt ekranı dekor şekilleri tasarımdaki ton |
+| 2 | Sol paneldeki dekoratif şekillerin tonu farklı (mercan daha koyu, bej daha açık, nane yerine koyu petrol); logo küçük | **karar: tasarıma dön** | Küçük görsel fark; token seçimi kayıtlı değil. Logo: G5 · **Karar (1 Ara 2026):** kayıt ekranı dekor şekilleri tasarımdaki ton · **Düzeltildi (2 Ara 2026):** kum kare `left: 8.6%` (panel kenarından ~54 px, kesik değil), mercan kare tasarımdaki yer ve boyda, slogan başlığı 52 px, alt metni 16/24 px ve `max-width: 380px` ("Salonunuzun"dan sonra kırılır); `dekor-vurgu` → `mercan-500`, `dekor-nane` → `petrol-300` (yarı saydam; mercanla kesişimi tasarımdaki bej); logo 36 px amblem (görünen kare 32 px) + 16 px "OMVILA" kelime markası (`packages/ui-web/src/panel/AuthLayout.tsx`, `AuthLayout.module.css`, `packages/design-tokens/src/tokens.panel.json`) |
 
 ### Main (Takvim gün)
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |

@@ -130,7 +130,7 @@ Fark yok (yalnız Genel farklar).
 | 1 | Görüntü tek kişilik (PersonelBos) hâlde ve kısıtlı menüyle (Bekleme listesi, Kasa, Değerlendirmeler, Paketler yok) alınmış; dört kişilik tasarımla karşılaştırılamıyor | hata | e2e görüntüsü yanlış durum/oturumla (`web/salon-panel/e2e/ekranlar.e2e.ts:81`); dolu hâl yalnız PersonelGoogle.png'de |
 | 2 | (PersonelGoogle.png) Kart istatistiklerinde "—" değeri etiketin yanına kaymış, "Bu ay prim" değeri alt satırda; tasarımdaki etiket-üstte/değer-altta hizası bozuk | hata | Düzen hatası |
 | 3 | (PersonelGoogle.png) "Bu hafta", "Doluluk", prim değerleri "—" | **karar: tasarıma dön** | T-44 (1) "D2+ ile dolar" demişti; Dilim 6'da rapor/prim verisi var (T-120) · **Karar (1 Ara 2026):** Bu hafta, Doluluk, prim gerçek veriye bağlanır |
-| 4 | (PersonelGoogle.png) Başlık "string · çalışma saatleri" | hata | Prism örnek değeri ekranda; test verisi veya ad okunan alan yanlış |
+| 4 | (PersonelGoogle.png) Başlık "string · çalışma saatleri" | hata | Prism örnek değeri ekranda; test verisi veya ad okunan alan yanlış · **Düzeltildi (2 Ara 2026):** e2e `staffDemo` artık `GET /manage/staff/{staffId}` yanıtını veriyor: kişi listedeki kayıttan (Defne Kaya), çalışma saatleri tasarımdaki gibi (Pzt ve Paz kapalı, Sal–Per 10:00–13:00 + 13:45–19:00, Cum 10:00–14:00 + 14:45–20:00, Cmt 09:00–18:00); `web/salon-panel/e2e/access-demo.ts` |
 | 5 | (PersonelGoogle.png) "Verdiği hizmetler" kartı boş ve boş hâli yok | hata | AGENTS.md: "her listenin boş hâli vardır" |
 | 6 | (PersonelGoogle.png) Sayfa altında başıboş "Çalışma: Saat girilmedi" metni | hata | Tasarımda yok |
 | 7 | (PersonelGoogle.png) "Takvim rengi" göstergesi yok | **karar: tasarıma dön** | Belgede yok · **Karar (1 Ara 2026):** takvim rengi göstergesi eklenir |
@@ -247,7 +247,7 @@ Fark yok (yalnız Genel farklar).
 
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | Sol paneldeki dekor şekilleri farklı yer ve tonda (kum kare sol kenara yapışık ve kesik, mercan kare daha açık ve yukarıda); slogan alt metni daha geniş satırda | **karar: tasarıma dön** | Kayit #2 ile aynı ortak düzen (`SalonAuthLayout`); karar orada verildi |
+| 1 | Sol paneldeki dekor şekilleri farklı yer ve tonda (kum kare sol kenara yapışık ve kesik, mercan kare daha açık ve yukarıda); slogan alt metni daha geniş satırda | **karar: tasarıma dön** | Kayit #2 ile aynı ortak düzen (`SalonAuthLayout`); karar orada verildi · **Düzeltildi (2 Ara 2026):** Kayit #2 ile birlikte (`AuthLayout`) |
 | 2 | (GirisKoyu) Koyuda mercan şekil soluk somon, kum kare koyu kahve; tasarımda iki şekil de açıktaki tonunda | hata | Tasarımda sol panel iki temada aynı; dekor tokenları koyuda yeniden tanımlanıyor · **Düzeltildi (1 Ara 2026)** |
 
 ### GirisKod
