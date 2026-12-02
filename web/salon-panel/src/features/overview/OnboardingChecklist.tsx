@@ -58,7 +58,7 @@ export function OnboardingChecklist({
   return (
     <section aria-labelledby="kurulum-baslik">
       <div className={styles.listHead}>
-        <h2 id="kurulum-baslik" className={styles.listTitle}>
+        <h2 id="kurulum-baslik" className={styles.checklistTitle}>
           İlk randevunuza {totalCount - 1} adım
         </h2>
         <span className={styles.progress}>

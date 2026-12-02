@@ -17,6 +17,8 @@ export interface WeeklyHoursCardProps {
   footer?: ReactNode;
   /** Başlığın sağında gösterge (personel ekranında "Takvim rengi"). */
   aside?: ReactNode;
+  /** Başlık kart başlığı ölçüsünde (salon-paneli/Personel). */
+  compactTitle?: boolean;
 }
 
 /** "Kadıköy · çalışma saatleri": her gün açık/kapalı ve en fazla dört aralık (mola iki aralık arasıdır). */
@@ -27,6 +29,7 @@ export function WeeklyHoursCard({
   showErrors,
   footer,
   aside,
+  compactTitle,
 }: WeeklyHoursCardProps) {
   const update = (dayOfWeek: number, change: (day: DayDraft) => DayDraft) => {
     onChange((current) => current.map((day) => (day.dayOfWeek === dayOfWeek ? change(day) : day)));
@@ -43,6 +46,7 @@ export function WeeklyHoursCard({
     <SettingsCard
       title={`${branchName} · çalışma saatleri`}
       aside={aside}
+      compactTitle={compactTitle}
       description="Gün içinde birden fazla aralık tanımlayabilirsiniz (ör. 10:00–13:00 ve 14:00–20:00)."
     >
       <ul className={styles.rows}>
