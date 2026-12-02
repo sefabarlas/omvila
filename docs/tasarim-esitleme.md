@@ -80,8 +80,6 @@ Rezervasyon sayfasının Durumlar ekranı, desenlerin yerleştiği ekranlardaki 
 1. ~~**Ürün sahibi kararı:** belirsiz satırlar ve öncelikli bulgu 4.~~ Verildi (1 Aralık 2026; öncelikli bulgu 4 → ekran tasarımı esas).
 2. ~~**Görüntüleri düzelt:** öncelikli bulgu 3 ve "Görüntüsü olmayan tasarım ekranları"; e2e yeniden koşulur.~~ Yapıldı (1–2 Aralık 2026; #198, #217, #236). Salon Durumlar görüntüsü bilerek yok.
 3. ~~**Hataları düzelt:** yüzey başına `fix` PR'ları (önce 1 ve 2).~~ Büyük ölçüde yapıldı (#196–#237). Kayıttaki satırlar 2 Aralık 2026'da kodla karşılaştırıldı; düzeltilenlere "Düzeltildi", kalanlara "Kalan" notu düşüldü. Kalanlar:
-   - Salon Giris 1 ve Kayit 2: giriş dekorunun konumu, mercan tonu, logo boyu, slogan genişliği.
-   - Salon Personel 4: e2e personel detayını Prism'den alıyor ("string", günler "Kapalı").
    - Salon MusteriKarti 5: "Ürün tercihi var" etiketi; T-137 (elle etiket) ile 1 Ara kararı (sistem etiketi) çelişiyor, ürün sahibi kararı gerekir.
    - Platform kart başlıkları: ağırlık 800'e çıktı ("Dikkat isteyen markalar" satırları da 63 → 47 px, POnayDetay 4 düzeltildi); tasarım başlığı 16 px ve -0.02em çiziyor, panel tokenlarında bu ölçüde kart başlığı yok. `yazi-kart-basligi` (15/22/700) salon panelinde de kullanıldığından değişmedi; token kararı gerekir.
    - İşletme MainBos 3 ve OdemeAl 5: seçenek kartı başlığı ve "Alınacak" satırı ağırlığı/boyu.

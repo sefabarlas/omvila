@@ -240,8 +240,8 @@
    {
     "name": "dekor-vurgu",
     "value": {
-     "light": "{mercan-400}",
-     "dark": "{mercan-400}"
+     "light": "{mercan-500}",
+     "dark": "{mercan-500}"
     },
     "usage": "Giriş ve kayıt sol panelindeki mercan dekor şekli; iki temada aynı ton (salon-paneli/Giris, GirisKoyu)."
    },
@@ -256,10 +256,10 @@
    {
     "name": "dekor-nane",
     "value": {
-     "light": "#57998F",
-     "dark": "#57998F"
+     "light": "{petrol-300}",
+     "dark": "{petrol-300}"
     },
-    "usage": "Giriş ve kayıt sol panelindeki nane dekor şekli (marka renginin açılmışı); iki temada aynı ton (salon-paneli/Giris, GirisKoyu)."
+    "usage": "Giriş ve kayıt sol panelindeki nane dekor şekli; yarı saydam çizilir (mercan şeklin üstünde karışır); iki temada aynı ton (salon-paneli/Giris, GirisKoyu)."
    },
    {
     "name": "kapak-petrol",
