@@ -52,7 +52,7 @@ function Stars({ value, label }: { value: number; label: string }) {
 }
 
 /**
- * Değerlendirme bağlantısı (omvila.com/d/{kod}; KK8). Web tasarımı yok: müşteri uygulamasının Degerlendir ekranı
+ * Değerlendirme bağlantısı (omvila.com.tr/d/{kod}; KK8). Web tasarımı yok: müşteri uygulamasının Degerlendir ekranı
  * rezervasyon sayfasının diline uyarlandı (T-100). Yıldız, personel kartı, isteğe bağlı yorum, "Gönder"; gönderilince
  * teşekkür, daha önce değerlendirildiyse gönderilmiş değerlendirme. Değerlendirme bir kez yapılır (already_reviewed).
  */

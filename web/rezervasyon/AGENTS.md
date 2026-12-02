@@ -1,6 +1,6 @@
 # web/rezervasyon/: Rezervasyon sayfası ajan kuralları
 
-İşletmenin müşterisinin üyeliksiz randevu aldığı sayfa (`omvila.com/{salon}`) ve SMS bağlantılarıyla açılan sayfalar (`/r/{kod}` randevu yönetimi, `/b/{kod}` bekleme teklifi, `/d/{kod}` değerlendirme). Çoğunlukla telefonda, yavaş bağlantıda açılır. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun.
+İşletmenin müşterisinin üyeliksiz randevu aldığı sayfa (`omvila.com.tr/{salon}`) ve SMS bağlantılarıyla açılan sayfalar (`/r/{kod}` randevu yönetimi, `/b/{kod}` bekleme teklifi, `/d/{kod}` değerlendirme). Çoğunlukla telefonda, yavaş bağlantıda açılır. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun.
 
 Zorunlu okuma: [kodlama-typescript.md](../../docs/standartlar/kodlama-typescript.md) (Next.js bölümü dahil), [design/tasarim-sistemleri/mobil/README.md](../../design/tasarim-sistemleri/mobil/README.md) (rezervasyon akışı ve mobil ölçüler), [musaitlik.md](../../docs/alan/musaitlik.md) (ne gösterildiğini anlamak için).
 Ekranlar: `design/ekranlar/rezervasyon-sayfasi/` (akış sırası: Sube → Main(hizmet) → Personel → Saat / DoluGun → Telefon → Kod → Onay → Talep | Havale → Basari; SMS bağlantısı: Randevum, Ertele, Iptal, BeklemeTeklif, BeklemeDoldu; Masaustu; Durumlar).

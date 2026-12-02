@@ -64,7 +64,7 @@ function BrandBar({ brand }: { brand: WaitlistOffer['brand'] }) {
 }
 
 /**
- * Bekleme teklifi bağlantısı (omvila.com/b/{kod}; BeklemeTeklif, BeklemeDoldu; KK3). Bağlantı telefonu doğrular, kod
+ * Bekleme teklifi bağlantısı (omvila.com.tr/b/{kod}; BeklemeTeklif, BeklemeDoldu; KK3). Bağlantı telefonu doğrular, kod
  * istenmez. Geri sayım holdExpiresUtc − generatedUtc ile başlar (cihaz saati değil, açılıştan geçen süre). "Randevuyu
  * al" If-Match ile; randevu online kurallarıyla oluşur (W4): onaylı → Başarı, onay bekleyen → Talep, kapora → Havale.
  */
