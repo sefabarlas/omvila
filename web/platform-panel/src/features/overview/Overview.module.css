@@ -55,8 +55,9 @@
   gap: var(--bosluk-3);
   align-items: center;
 
-  /* Tasarımda satır 48 px: ad (20) ve şehir (18) satırları + 4 px iç boşluk. */
-  padding: var(--bosluk-1) var(--bosluk-4);
+  /* Tasarımda satır 48 px: ad (20) ve şehir (18) satırları + 4 px iç boşluk. Avatar kart kenarından 12 px (tablo
+     hücreleri gibi), ok sağdan 16 px içeride (platform-paneli/Main). */
+  padding: var(--bosluk-1) var(--bosluk-4) var(--bosluk-1) var(--bosluk-3);
   color: var(--metin);
   text-decoration: none;
 }
