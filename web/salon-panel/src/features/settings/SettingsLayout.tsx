@@ -101,7 +101,13 @@ export interface SettingsCardProps {
 }
 
 /** Başlıklı ayar kartı (Marka, İletişim, Online randevu…). */
-export function SettingsCard({ title, description, aside, compactTitle, children }: SettingsCardProps) {
+export function SettingsCard({
+  title,
+  description,
+  aside,
+  compactTitle,
+  children,
+}: SettingsCardProps) {
   const heading = (
     <h2 className={compactTitle ? styles.cardTitleCompact : styles.cardTitle}>{title}</h2>
   );
