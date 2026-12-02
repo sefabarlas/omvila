@@ -71,6 +71,7 @@ export function StaffHoursCard({
       days={days}
       onChange={setDays}
       showErrors={showErrors}
+      compactTitle
       aside={
         <span className={styles.colorTag}>
           Takvim rengi
