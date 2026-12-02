@@ -148,9 +148,9 @@ body { margin: 0; font-family: var(--font-sans); background: var(--zemin); color
 
 /* empty */
 .ov-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--bosluk-12) var(--bosluk-6); gap: var(--bosluk-2); }
-.ov-empty-icon { width: 48px; height: 48px; border-radius: var(--kose-lg); background: var(--zemin-secili); color: var(--metin-marka); display: grid; place-items: center; margin-bottom: var(--bosluk-2); }
-.ov-empty h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 800; }
-.ov-empty p { margin: 0 0 var(--bosluk-2); max-width: 340px; font-size: 13px; line-height: 18px; color: var(--metin-ikincil); }
+.ov-empty-icon { width: 64px; height: 64px; border-radius: var(--kose-lg); background: var(--zemin-secili); color: var(--metin-marka); display: grid; place-items: center; margin-bottom: var(--bosluk-3); }
+.ov-empty h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: var(--yazi-bolum-basligi-harf); }
+.ov-empty p { margin: 0 0 var(--bosluk-3); max-width: 440px; font-size: 15px; line-height: 22px; color: var(--metin-ikincil); }
 
 /* sidebar */
 .ov-sidebar { width: var(--sidebar-genislik); box-sizing: border-box; background: var(--sidebar-zemin); color: var(--sidebar-metin); display: flex; flex-direction: column; padding: var(--bosluk-4) var(--bosluk-3); gap: var(--bosluk-4); min-height: 100%; }
