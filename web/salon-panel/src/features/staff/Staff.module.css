@@ -173,6 +173,33 @@
   border-top: 1px solid var(--cizgi);
 }
 
+/* Kenarsız kart (salon-paneli/Personel "Verdiği hizmetler"): başlık 16 px içeride, tablo kart kenarına dayanır ve
+   hücreler 12 px içeride başlar (DataTable); son satır kartın alt köşelerinde biter. */
+.flush {
+  gap: 0;
+  overflow: hidden;
+  padding: var(--bosluk-4) 0 0;
+}
+
+.flush > .panelHead {
+  padding: 0 var(--bosluk-4);
+}
+
+/* "Düzenle" (28 px) başlık satırını (22 px) uzatmaz; tablo başlığı tasarımdaki gibi başlığın hemen altında. */
+.flush > .panelHead > button {
+  margin-block: calc((var(--yazi-kart-basligi-satir) - var(--kontrol-sm)) / 2);
+}
+
+.servicesTable > div {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Sütunlar tasarımdaki gibi: süre kartın ~%36'sından başlar, ek ücret sağda. */
+.servicesTable th:first-child {
+  width: 36%;
+}
+
 .lineName {
   font-weight: 700;
 }

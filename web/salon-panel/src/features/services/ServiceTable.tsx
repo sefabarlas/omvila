@@ -117,6 +117,7 @@ export function ServiceTable({
         {
           key: 'actions',
           label: 'İşlemler',
+          hideLabel: true,
           align: 'right',
           render: (s) =>
             canEdit ? (

@@ -3,6 +3,7 @@ import {
   dayError,
   groupOverrides,
   overrideKindLabel,
+  removeInterval,
   setDayOpen,
   suggestedIntervals,
   toDrafts,
@@ -99,6 +100,36 @@ describe('haftalık saatler', () => {
     });
     drafts = setDayOpen(setDayOpen(drafts, 2, false), 2, true);
     expect(drafts[1]?.intervals).toEqual([{ start: '10:00', end: '14:00' }]);
+  });
+
+  // salon-paneli/Personel, AyarlarSube: tek aralıklı günde de × var; tek aralığı kaldırmak günü kapatır.
+  it('aralık kaldırılır; tek aralık kaldırılınca gün kapanır ve yeniden açılınca saat önerilir', () => {
+    let drafts = toDrafts({
+      days: [
+        { dayOfWeek: 1, intervals: [{ start: '09:00', end: '18:00' }] },
+        {
+          dayOfWeek: 2,
+          intervals: [
+            { start: '10:00', end: '13:00' },
+            { start: '13:45', end: '19:00' },
+          ],
+        },
+      ],
+    });
+
+    drafts = removeInterval(drafts, 2, 0);
+    expect(drafts[1]).toEqual({
+      dayOfWeek: 2,
+      open: true,
+      intervals: [{ start: '13:45', end: '19:00' }],
+    });
+
+    drafts = removeInterval(drafts, 2, 0);
+    expect(drafts[1]).toEqual({ dayOfWeek: 2, open: false, intervals: [] });
+    expect(toWeeklyHours(drafts).days.map((d) => d.dayOfWeek)).toEqual([1]);
+
+    drafts = setDayOpen(drafts, 2, true);
+    expect(drafts[1]?.intervals).toEqual([{ start: '09:00', end: '18:00' }]);
   });
 });
 

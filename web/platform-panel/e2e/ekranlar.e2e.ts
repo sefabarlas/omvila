@@ -108,6 +108,14 @@ const screens: ScreenCase[] = [
     act: (page) => expect(page.getByText('Bankada eşleşen hareket var')).toHaveCount(2),
   },
   {
+    path: '/onay',
+    name: 'POnay1199',
+    heading: 'Onay kuyrukları',
+    setup: queueDemo,
+    act: (page) => expect(page.getByText('Bankada eşleşen hareket var')).toHaveCount(2),
+    viewport: { width: 1199, height: 900 },
+  },
+  {
     path: '/onay?sekme=sms',
     name: 'POnaySms',
     heading: 'Onay kuyrukları',

@@ -10,7 +10,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--bosluk-4);
-  padding: var(--bosluk-5) var(--bosluk-5) var(--bosluk-6);
+
+  /* Tasarımda yan boşluk 22 px (Main, PMarkaDetay, POnayDetay). */
+  padding: var(--bosluk-5) calc(var(--bosluk-5) + var(--bosluk-0-5)) var(--bosluk-6);
   border-radius: var(--kose-xl);
   background: var(--zemin-yukseltilmis);
   box-shadow: var(--golge-sm);
@@ -30,14 +32,21 @@
   padding-left: 0;
 }
 
-/* Kenarsız kartta tablo başlığa yakın durur ve kartın kendi zemininde kalır (ayrı gölgeli bant yok; PMarkaDetay, PPlanlar). */
+/* Kenarsız kartta tablo başlığa yakın durur ve kartın kendi zemininde kalır (ayrı gölgeli bant yok; PMarkaDetay, PPlanlar).
+   Başlık satırı tasarımda kenardan 16 px içeride (Main "Dikkat isteyen markalar", PMarkaDetay "Kontör hareketleri"). */
 .flush > .cardHead {
-  padding: 0 var(--bosluk-5);
+  padding: 0 var(--bosluk-4);
 }
 
 .flush > :not(.cardHead) {
   border-radius: 0;
   box-shadow: none;
+}
+
+/* Son öğe (tablo) kartın yuvarlak alt köşelerinde biter (PMarkaDetay, PPlanlar); kart taşanı kesmez (başlıktaki
+   kilitli buton ipucu görünür kalır). */
+.flush > :last-child:not(.cardHead) {
+  border-radius: 0 0 var(--kose-xl) var(--kose-xl);
 }
 
 .cardTitle {

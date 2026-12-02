@@ -1,7 +1,7 @@
 import { Button, IconButton, Switch, TextField } from '@omvila/ui-web/panel';
 import { Plus, X } from 'lucide-react';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
-import { dayError, dayNames, maxIntervalsPerDay, setDayOpen } from './hours';
+import { dayError, dayNames, maxIntervalsPerDay, removeInterval, setDayOpen } from './hours';
 import type { DayDraft, IntervalDraft } from './hours';
 import styles from './Settings.module.css';
 import { SettingsCard } from './SettingsLayout';
@@ -17,11 +17,14 @@ export interface WeeklyHoursCardProps {
   footer?: ReactNode;
   /** Başlığın sağında gösterge (personel ekranında "Takvim rengi"). */
   aside?: ReactNode;
-  /** Başlık kart başlığı ölçüsünde (salon-paneli/Personel). */
+  /** Personel ölçüsü (salon-paneli/Personel): başlık kart başlığı ölçüsünde, gün adı sütunu dar. */
   compactTitle?: boolean;
 }
 
-/** "Kadıköy · çalışma saatleri": her gün açık/kapalı ve en fazla dört aralık (mola iki aralık arasıdır). */
+/**
+ * "Kadıköy · çalışma saatleri": her gün açık/kapalı ve en fazla dört aralık (mola iki aralık arasıdır). Her aralıkta ×
+ * vardır; tek aralığı kaldırmak günü kapatır (removeInterval).
+ */
 export function WeeklyHoursCard({
   branchName,
   days,
@@ -49,7 +52,9 @@ export function WeeklyHoursCard({
       compactTitle={compactTitle}
       description="Gün içinde birden fazla aralık tanımlayabilirsiniz (ör. 10:00–13:00 ve 14:00–20:00)."
     >
-      <ul className={styles.rows}>
+      <ul
+        className={compactTitle ? `${styles.rows ?? ''} ${styles.narrowRows ?? ''}` : styles.rows}
+      >
         {days.map((day) => {
           const name = dayNames[day.dayOfWeek - 1] ?? '';
           const error = showErrors ? dayError(day) : undefined;
@@ -97,18 +102,14 @@ export function WeeklyHoursCard({
                             setInterval(day, index, { end: event.target.value });
                           }}
                         />
-                        {day.intervals.length > 1 ? (
-                          <IconButton
-                            label={`${label} kaldır`}
-                            icon={<X size={16} />}
-                            onClick={() => {
-                              update(day.dayOfWeek, (d) => ({
-                                ...d,
-                                intervals: d.intervals.filter((_, n) => n !== index),
-                              }));
-                            }}
-                          />
-                        ) : null}
+                        <IconButton
+                          size="sm"
+                          label={`${label} kaldır`}
+                          icon={<X size={16} />}
+                          onClick={() => {
+                            onChange((current) => removeInterval(current, day.dayOfWeek, index));
+                          }}
+                        />
                       </div>
                     );
                   })}

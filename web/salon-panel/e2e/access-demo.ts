@@ -146,9 +146,10 @@ const designHours = {
 
 /**
  * Personel ayrıntısı: Prism örneğinin ad alanları ("string") ve şubesi listeyle eşleşmediği için kişi listedeki
- * kayıttan, saatler tasarımdan; prim oranları ve Google Takvim durumu Prism örneğinden.
+ * kayıttan, saatler tasarımdan; prim oranları ve Google Takvim durumu Prism örneğinden. `services` verilirse kişinin
+ * verdiği hizmetler onlardır (Prism örneğindeki hizmet kimliği kataloğa uymaz).
  */
-async function staffDetail(page: Page) {
+async function staffDetail(page: Page, services?: readonly unknown[]) {
   await page.route(/\/api\/v1\/manage\/staff\/[^/?]+$/, async (route) => {
     if (route.request().method() !== 'GET') {
       await route.fallback();
@@ -171,16 +172,17 @@ async function staffDetail(page: Page) {
         phoneMasked: null,
         bio: null,
         workingHours: [{ branchId: kadikoy, hours: designHours }],
+        ...(services ? { services } : {}),
       }),
     );
   });
 }
 
 /** Personel: dört kişi; seçili kişi (Defne Kaya) oturumdaki kullanıcı, Google Takvim bağlı (Prism örneği). */
-export async function staffDemo(page: Page) {
+export async function staffDemo(page: Page, services?: readonly unknown[]) {
   await ownerSession(page);
   await fulfill(page, /\/api\/v1\/manage\/staff(\?.*)?$/, () => ({ items: staff }));
-  await staffDetail(page);
+  await staffDetail(page, services);
 }
 
 /** PersonelBos: yalnız işletme sahibi (Defne Kaya, oturumdaki kullanıcı). */

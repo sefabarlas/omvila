@@ -108,6 +108,18 @@ const services = (
   }),
 );
 
+/**
+ * Personel'deki "Verdiği hizmetler" (salon-paneli/Personel): Saç kesimi, Fön, Keratin (75 dk özel süre, +200 ₺) ve
+ * Gelin saçı; hizmetler yukarıdaki katalogdan.
+ */
+const serviceId = (name: string) => services.find((s) => s.name === name)?.id ?? '';
+const staffServices = [
+  { serviceId: serviceId('Saç kesimi'), durationOverrideMinutes: null, surcharge: null },
+  { serviceId: serviceId('Fön'), durationOverrideMinutes: null, surcharge: null },
+  { serviceId: serviceId('Keratin'), durationOverrideMinutes: 75, surcharge: lira(200) },
+  { serviceId: serviceId('Gelin saçı'), durationOverrideMinutes: null, surcharge: null },
+].map((assignment) => ({ ...assignment, commissionPercentOverride: null }));
+
 // HizmetlerBos: kuaför sektörünün hazır listesi (18 hizmet; tasarımdaki "Kesim, fön, boya, röfle… 18 hizmet").
 const templates = (
   [
@@ -139,6 +151,12 @@ const templates = (
 
 const get = (body: unknown) => (route: Route) =>
   route.request().method() === 'GET' ? route.fulfill(corsJson(body)) : route.fallback();
+
+/** Personel (dolu hâl, PersonelGoogle): staffDemo, hizmet kataloğu ve seçili kişinin verdiği hizmetler. */
+export async function staffServicesDemo(page: Page) {
+  await staffDemo(page, staffServices);
+  await page.route(/\/api\/v1\/manage\/services(\?.*)?$/, get({ items: services }));
+}
 
 /**
  * Hizmetler: tam yetkili sahip, dört personel, tasarımdaki kategori ve hizmetler; saat sabit. `empty`: hizmet ve

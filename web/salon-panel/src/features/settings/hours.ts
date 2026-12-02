@@ -94,6 +94,25 @@ export function setDayOpen(
 }
 
 /**
+ * Günün bir aralığını kaldırır. Tek aralık kaldırılınca gün kapanır (salon-paneli/Personel ve AyarlarSube tek
+ * aralıklı günde de × gösterir); saat tutulmaz, gün yeniden açılınca önerilen saatler gelir.
+ */
+export function removeInterval(
+  drafts: readonly DayDraft[],
+  dayOfWeek: number,
+  index: number,
+): DayDraft[] {
+  return drafts.map((d) => {
+    if (d.dayOfWeek !== dayOfWeek) {
+      return d;
+    }
+
+    const intervals = d.intervals.filter((_, n) => n !== index);
+    return intervals.length === 0 ? { ...d, open: false, intervals } : { ...d, intervals };
+  });
+}
+
+/**
  * Bir günün hatası (kabul kriteri 5): eksik saat, gece yarısını aşan veya ters aralık, örtüşen aralıklar.
  * Sunucu da aynı kuralları doğrular (validation_failed).
  */
