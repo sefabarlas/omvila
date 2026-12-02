@@ -329,8 +329,9 @@ function StaffDetailView({
 }
 
 /**
- * "Verdiği hizmetler": hizmet, süre (özel), ek ücret. Gösterilecek hizmet yoksa boş hâl ve "Hizmet seç" (aynı
- * pencere); etkin olmayan veya bu şubede listelenmeyen hizmet satırı yazılmaz.
+ * "Verdiği hizmetler" (salon-paneli/Personel): kenarsız kartta "Hizmet / Süre / Ek ücret" tablosu; süre özelse
+ * "(özel)", ek ücret sağa hizalı. Gösterilecek hizmet yoksa boş hâl ve "Hizmet seç" (aynı pencere); etkin olmayan veya
+ * bu şubede listelenmeyen hizmet satırı yazılmaz.
  */
 function StaffServicesPanel({
   staff,
@@ -346,8 +347,12 @@ function StaffServicesPanel({
     const service = byId.get(assignment.serviceId);
     return service ? [{ assignment, service }] : [];
   });
+  type Row = (typeof rows)[number];
   return (
-    <section className={styles.panel} aria-label="Verdiği hizmetler">
+    <section
+      className={rows.length > 0 ? `${styles.panel ?? ''} ${styles.flush ?? ''}` : styles.panel}
+      aria-label="Verdiği hizmetler"
+    >
       <div className={styles.panelHead}>
         <h2 className={styles.panelTitle}>Verdiği hizmetler</h2>
         {rows.length > 0 ? (
@@ -368,26 +373,42 @@ function StaffServicesPanel({
           }
         />
       ) : (
-        <ul className={styles.list}>
-          {rows.map(({ assignment, service }) => {
-            const custom = assignment.durationOverrideMinutes;
-            return (
-              <li key={assignment.serviceId} className={styles.line}>
-                <span className={styles.lineName}>{service.name}</span>
-                <span className={styles.muted}>
-                  {custom != null
+        <div className={styles.servicesTable}>
+          <DataTable<Row>
+            caption="Verdiği hizmetler"
+            rows={rows}
+            rowKey={({ assignment }) => assignment.serviceId}
+            columns={[
+              {
+                key: 'service',
+                label: 'Hizmet',
+                render: ({ service }) => <span className={styles.lineName}>{service.name}</span>,
+              },
+              {
+                key: 'duration',
+                label: 'Süre',
+                render: ({ assignment, service }) => {
+                  const custom = assignment.durationOverrideMinutes;
+                  return custom != null
                     ? `${formatDuration(custom)} (özel)`
-                    : formatDuration(service.durationMinutes)}
-                </span>
-                <span className={styles.number}>
-                  {assignment.surcharge && assignment.surcharge.amountMinor > 0
-                    ? `+${formatMoney(assignment.surcharge)}`
-                    : '—'}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+                    : formatDuration(service.durationMinutes);
+                },
+              },
+              {
+                key: 'surcharge',
+                label: 'Ek ücret',
+                numeric: true,
+                render: ({ assignment }) => (
+                  <span className={styles.number}>
+                    {assignment.surcharge && assignment.surcharge.amountMinor > 0
+                      ? `+${formatMoney(assignment.surcharge)}`
+                      : '—'}
+                  </span>
+                ),
+              },
+            ]}
+          />
+        </div>
       )}
     </section>
   );

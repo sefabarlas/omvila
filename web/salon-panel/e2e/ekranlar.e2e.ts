@@ -110,6 +110,13 @@ const screens: ScreenCase[] = [
   },
   // Personel tasarımı dört kişilik dolu hâl (staffServicesDemo); tek kişilik hâl PersonelBos'tur.
   { path: '/personel', name: 'Personel', heading: 'Personel', setup: ownerStaff },
+  {
+    path: '/personel',
+    name: 'Personel1199',
+    heading: 'Personel',
+    setup: ownerStaff,
+    viewport: { width: 1199, height: 900 },
+  },
   { path: '/ayarlar/isletme', name: 'AyarlarIsletme', heading: 'Ayarlar', setup: ownerScreen },
   { path: '/ayarlar/sube', name: 'AyarlarSube', heading: 'Ayarlar', setup: ownerScreen },
   {
