@@ -60,6 +60,22 @@ describe('Şubeler ve saatler', () => {
     expect(calls[base]).toBeUndefined();
   });
 
+  // salon-paneli/AyarlarSube: tek aralıklı günde de × var; tek aralığı kaldırmak günü kapatır.
+  it('tek aralık kaldırılınca gün kapanır ve kapalı gün gönderilmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/sube', { calls });
+    await screen.findByRole('heading', { name: 'Merkez · çalışma saatleri' });
+    await userEvent.click(screen.getByRole('button', { name: 'Cumartesi 1. aralık kaldır' }));
+    expect(screen.getByRole<HTMLInputElement>('switch', { name: 'Cumartesi açık' }).checked).toBe(
+      false,
+    );
+    await save();
+    expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
+    expect(calls[`${base}/working-hours`]?.[0]).toEqual({
+      days: [{ dayOfWeek: 2, intervals: [{ start: '10:00', end: '20:00' }] }],
+    });
+  });
+
   it('örtüşen aralık kaydedilmez ve günün altında yazar', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/sube', { calls });

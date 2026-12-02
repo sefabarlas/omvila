@@ -43,6 +43,12 @@
   box-shadow: none;
 }
 
+/* Son öğe (tablo) kartın yuvarlak alt köşelerinde biter (PMarkaDetay, PPlanlar); kart taşanı kesmez (başlıktaki
+   kilitli buton ipucu görünür kalır). */
+.flush > :last-child:not(.cardHead) {
+  border-radius: 0 0 var(--kose-xl) var(--kose-xl);
+}
+
 .cardTitle {
   margin: 0;
   font-size: var(--yazi-kart-basligi-boyut);

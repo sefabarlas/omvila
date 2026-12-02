@@ -76,7 +76,8 @@
 }
 
 .emptyCard {
-  padding: var(--bosluk-10) var(--bosluk-5);
+  /* Tasarımda ikon kutusu ve buton kart kenarından 56 px: EmptyState'in 48 px'i + 8 px (POnayBos). */
+  padding: var(--bosluk-2) var(--bosluk-5);
   border-radius: var(--kose-xl);
   background: var(--zemin-yukseltilmis);
   box-shadow: var(--golge-sm);

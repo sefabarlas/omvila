@@ -80,8 +80,8 @@ Rezervasyon sayfasının Durumlar ekranı, desenlerin yerleştiği ekranlardaki 
 1. ~~**Ürün sahibi kararı:** belirsiz satırlar ve öncelikli bulgu 4.~~ Verildi (1 Aralık 2026; öncelikli bulgu 4 → ekran tasarımı esas).
 2. ~~**Görüntüleri düzelt:** öncelikli bulgu 3 ve "Görüntüsü olmayan tasarım ekranları"; e2e yeniden koşulur.~~ Yapıldı (1–2 Aralık 2026; #198, #217, #236). Salon Durumlar görüntüsü bilerek yok.
 3. ~~**Hataları düzelt:** yüzey başına `fix` PR'ları (önce 1 ve 2).~~ Büyük ölçüde yapıldı (#196–#237). Kayıttaki satırlar 2 Aralık 2026'da kodla karşılaştırıldı; düzeltilenlere "Düzeltildi", kalanlara "Kalan" notu düşüldü. Kalanlar:
-   - Tasarım sistemleri: depodaki mobil başlık tokenları (#238), panel EmptyState ölçüleri (#243) ve panel kart başlığı (`kart-basligi` 16/22/800/-0.02em, 2 Ara kararı) Claude Design'daki tasarım sistemlerine de girilmeli; yoksa sonraki dışa aktarım geri alır.
-   - Kalanlardan sonra görülen küçük farklar (2 Aralık 2026, bu PR'da kapandı):
+   - ~~Tasarım sistemleri: depodaki mobil başlık tokenları (#238), panel EmptyState ölçüleri (#243) ve panel kart başlığı (`kart-basligi` 16/22/800/-0.02em, 2 Ara kararı) Claude Design'daki tasarım sistemlerine de girilmeli; yoksa sonraki dışa aktarım geri alır.~~ Yapıldı (2 Aralık 2026): Claude Design'da Ürün Panel v13 ve Ürün Mobil v10 güncellendi.
+   - Kalanlardan sonra görülen küçük farklar (2 Aralık 2026, #249'da kapandı):
      - Platform paneli kart yan boşluğu 20 → 22 px (`shared/Card.module.css`).
      - Kenarsız kart başlık satırı 20 → 16 px içeride (Main "Dikkat isteyen markalar", PMarkaDetay "Kontör hareketleri").
      - POnayDetay Dekont kutusu 62 → 72 px; dosya simgesi 40 × 48 px beyaz kutuda (tanımsız `--bosluk-10` yerine token hesabı).
@@ -89,6 +89,12 @@ Rezervasyon sayfasının Durumlar ekranı, desenlerin yerleştiği ekranlardaki 
      - Salon paneli çalışma saatleri aralıkları tek akışta sarar (Personel'de ikinci aralık ilk satırda başlar); saat alanı 110 px, kaldır butonu küçük, Personel'de gün sütunu 92 px.
      - PersonelGoogle ve Personel e2e görüntülerinde "Verdiği hizmetler" tasarım verisiyle dolu (`e2e/services-demo.ts` `staffServicesDemo`).
      - Hizmetler tablosunda "İşlemler" başlığı görünmez, ekran okuyucu metni kalır (`hideLabel`).
+   - Son küçük farklar (2 Aralık 2026, bu PR'da kapandı):
+     - Personel "Verdiği hizmetler" kenarsız kartta "Hizmet / Süre / Ek ücret" başlıklı tablo; süre ayrı sütunda solda, ek ücret sağda; hücreler kart kenarından 12 px.
+     - Çalışma saatlerinde tek aralıklı günde de × var; tek aralığı kaldırmak günü kapatır (Personel, AyarlarSube).
+     - Main "Dikkat isteyen markalar" satırları kart kenarından 12 px (16 px idi); kenarsız kartta tablo kartın yuvarlak alt köşelerinde biter (PMarkaDetay, PPlanlar).
+     - POnayBos boş kartında tanımsız `--bosluk-10` yerine `--bosluk-2` (EmptyState'in 48 px'iyle 56 px, tasarımdaki gibi).
+     - Keratin özel süresi "75 dk (özel)" yerine "1 sa 15 dk (özel)" kalır: ortak süre biçimi (`docs/alan/sozluk.md` § Biçimler; rezervasyon-ve-tanitim.md BeklemeTeklif #3 kararı).
 4. ~~**Tuvali güncelle**~~ Yapıldı (1 Aralık 2026): altı tuvalde bilinçli farklar, "uygulama kalır" ve "yeni çözüm" kararları işlendi; 33 yeni ekran (açık + koyu) eklendi. Fiyat ve OMVILA banka hesabı tuvallerde "Belirlenmedi" (S-14). Bildirim ve dağıtım tuvaline dokunulmadı (fark kaydı yok).
 5. ~~**Görüntüleri depoya al**~~ Yapıldı: tuvallerden "All artboards (.png)" ile alınan görüntüler `design/ekranlar/`'da (324 güncellendi, 66 yeni); envanter `scripts/gen_inventory.py` ile üretildi.
 6. Bu dosya kapanır; bundan sonra [tasarim-akisi.md](standartlar/tasarim-akisi.md) § 2 kuralı istisnasız uygulanır.

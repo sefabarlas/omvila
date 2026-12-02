@@ -137,6 +137,9 @@ Fark yok (yalnız Genel farklar).
 | 8 | Satır başı "Düzenle" yerine düzenlenebilir gün satırları + "Saatleri kaydet" + çoklu aralık açıklaması | bilinçli | T-44 (3) |
 | 9 | "Kasım primi" → "Bu ay prim" | bilinçli | T-44 (1) |
 | 10 | Google Takvim kartında e-posta maskeli ("el***@gmail.com") | **karar: tasarıma dön** | Belgede yok (gizlilik kararı olabilir; T-127 (3) yalnız kartın yerini anlatıyor) · **Karar (1 Ara 2026):** Google Takvim kartında tam e-posta (maske sunucudaysa sözleşme/uç da değişir) · **Düzeltildi (1 Ara 2026):** Google Takvim kartında tam e-posta (`accountEmail`, #203, `GoogleCalendarCard.tsx`) |
+| 11 | "Verdiği hizmetler"de "Hizmet / Süre / Ek ücret" başlık satırı yok; süre ek ücretin yanında sağa hizalı | hata | Tasarımda kenarsız kartta üç sütunlu tablo · **Düzeltildi (2 Ara 2026):** kenarsız kartta `DataTable` ("Hizmet / Süre / Ek ücret"); süre solda kendi sütununda, ek ücret sağda; başlık 16 px, hücreler 12 px içeride (`StaffPage.tsx` `StaffServicesPanel`, `Staff.module.css` `.flush`, `.servicesTable`) |
+| 12 | Keratin özel süresi "75 dk (özel)" → "1 sa 15 dk (özel)" | bilinçli | Ortak süre biçimi `docs/alan/sozluk.md` § Biçimler ("1 sa 30 dk"); rezervasyon-ve-tanitim.md BeklemeTeklif #3 kararı (1 Ara 2026: "1 sa" ortak biçim kalır; tasarım düzeltilir). Hizmetler tasarımındaki "60 dk" de aynı karara bağlı |
+| 13 | Tek aralıklı günde (Cumartesi 09:00–18:00) × yok; yalnız birden çok aralıkta | hata | Personel ve AyarlarSube tasarımlarında her aralıkta × · **Düzeltildi (2 Ara 2026):** her aralıkta ×; tek aralığı kaldırmak günü kapatır, yeniden açılınca önerilen saatler gelir (`settings/hours.ts` `removeInterval`, `WeeklyHoursCard.tsx`) |
 
 ### PersonelRolu
 
