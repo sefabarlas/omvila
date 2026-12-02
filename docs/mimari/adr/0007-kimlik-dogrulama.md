@@ -17,7 +17,7 @@ Salon tarafında giriş yalnız telefon + SMS kodudur. Müşteri uygulaması da 
 - **Web paneller:** erişim jetonu bellekte. Yenileme jetonu `HttpOnly; Secure; SameSite=Strict; Path=/api/v1/manage/auth` çerezinde ("Bu bilgisayarda 30 gün hatırla" işaretliyse 30 gün, değilse oturum çerezi). Yenileme ucu ayrıca `X-Requested-With` başlığı ister (CSRF). Panel ve API aynı kayıtlı alan altında (`panel.omvila.com`, `api.omvila.com`).
 - **Mobil:** yenileme jetonu `flutter_secure_storage`'da (Keychain / Keystore).
 - **Rezervasyon sayfası:** OTP sonrası `public-booking` jetonu (bellekte). Ayrıca `TrustedDevice` çerezi (30 gün): aynı tarayıcı aynı telefonla tekrar geldiğinde kod istenmez. Bunun için OTP isteği sunucuda atlanır ve doğrudan jeton verilir.
-- **SMS bağlantısı:** `omvila.com/r/{code}` erişim kodu jeton değildir. Uç nokta kodu doğrular ve yalnız o randevu üzerinde işlem yaptırır.
+- **SMS bağlantısı:** `omvila.com.tr/r/{code}` erişim kodu jeton değildir. Uç nokta kodu doğrular ve yalnız o randevu üzerinde işlem yaptırır.
 - **Kayıt (signup):** `otp/verify` kullanıcı yoksa kısa ömürlü `signupToken` döner. `POST /manage/auth/signup` marka, ilk şube ve Owner üyeliğini tek transaction'da oluşturur.
 - **Personel daveti:** Owner personeli telefonla ekler. "Davet SMS'i gönder" açıksa SMS gider, `UserMembership.Status = Invited`. Personel aynı numarayla ilk girişte `Active` olur.
 

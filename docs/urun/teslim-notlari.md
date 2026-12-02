@@ -123,18 +123,18 @@ Tasarımda köşeli parantezle duran değerler ürün kararı bekliyor; karar ge
 
 | Konu | Şu an | Gereken |
 | --- | --- | --- |
-| Aylık plan fiyatları | [AYLIK FİYAT] | Fiyat kararı |
-| SMS kontör paketleri | [FİYAT] | Fiyat kararı |
-| Plan sınırları | [PLAN SINIRI] | Personel ve şube sayıları |
-| Deneme kontörü | [DENEME KONTÖRÜ] | Kaç SMS verileceği |
-| KDV notu | [KDV NOTU] | Dahil mi, hariç mi |
+| Aylık plan fiyatları | Tekil 549 TL, Salon 1.290 TL, Salon Plus 2.490 TL (KDV hariç; yıllık 10 ay bedeli) | Karar verildi (2026-12-02) |
+| SMS kontör paketleri | 1.000 = 349 TL, 5.000 = 1.490 TL, 20.000 = 4.990 TL (KDV hariç) | Karar verildi (2026-12-02) |
+| Plan sınırları | Tekil 1 personel / 1 şube; Salon 10 / 1; Salon Plus sınırsız / 2 (+990 TL/ay ek şube) | Karar verildi (2026-12-02) |
+| Deneme kontörü | 200 | Karar verildi (2026-12-02) |
+| KDV | %20; fiyatlar KDV hariç gösterilir, faturada eklenir | Karar verildi (2026-12-02) |
 | OMVILA banka bilgisi (abonelik havalesi) | [OMVILA ŞİRKET UNVANI], [OMVILA IBAN] | Gerçek hesap bilgisi |
 | Kapora havale süresi | Varsayılan 2 saat (1 / 2 / 4 saat seçilebilir) | Onay |
 | Hatırlatma zamanları | 24 saat ve 2 saat önce | Onay |
 | Sessiz saatler | 22:00–08:00 | Onay |
 | Değerlendirme mesajı | Randevudan 2 saat sonra | Onay |
 | Sitede puan eşiği | En az 5 değerlendirme | Onay |
-| Alan adı | omvila.com (örnek) | Onay |
+| Alan adı | omvila.com.tr (karar 2026-12-02): rezervasyon ve SMS bağlantıları `omvila.com.tr/…`, panel `salon.omvila.com.tr` | Karar verildi |
 
 - [ ] Sitedeki SSS, hesap silme metni ve kapora/iade cümleleri için hukuk kontrolü
 - [ ] Tanıtım sitesinin yasal sayfaları (KVKK, kullanım koşulları, iletişim)

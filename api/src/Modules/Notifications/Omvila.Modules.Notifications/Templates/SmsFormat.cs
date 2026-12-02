@@ -22,7 +22,7 @@ internal static class SmsFormat
     public static string Time(LocalTime time) => time.ToString("HH:mm", CultureInfo.InvariantCulture);
 
     /// <summary>
-    /// Bağlantı şemasız yazılır ("omvila.com/r/…", bildirimler.md § Bağlantılar): 8 birim kazanılır, telefonlar
+    /// Bağlantı şemasız yazılır ("omvila.com.tr/r/…", bildirimler.md § Bağlantılar): 8 birim kazanılır, telefonlar
     /// alan adını yine bağlantı olarak tanır. Yalnız https kaldırılır (geliştirme ortamındaki http olduğu gibi kalır).
     /// </summary>
     public static string Link(Uri url)

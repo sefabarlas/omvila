@@ -21,7 +21,7 @@ public sealed class EmailOptions
     /// <summary>Gönderen adı (OMVILA).</summary>
     public string FromName { get; set; } = string.Empty;
 
-    /// <summary>E-postadaki panel bağlantılarının kökü (ör. https://salon.omvila.com/).</summary>
+    /// <summary>E-postadaki panel bağlantılarının kökü (ör. https://salon.omvila.com.tr/).</summary>
     public string PanelBaseUrl { get; set; } = string.Empty;
 
     public SmtpOptions Smtp { get; set; } = new();

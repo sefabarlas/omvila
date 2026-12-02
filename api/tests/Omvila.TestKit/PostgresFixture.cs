@@ -165,6 +165,8 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Platform:PastDueGraceDays"] = "7",
         ["Platform:TrialPlanCode"] = "salon_plus",
         ["Platform:TrialCredits"] = "100",
+        // appsettings.json KDV %20 taşır (S-14); testler KDV'siz tutarla yazılır, KDV'li fatura SubscriptionTests'te ("20").
+        ["Platform:VatRatePercent"] = "",
         ["Platform:SeedPlans:0:Code"] = "salon_plus",
         ["Platform:SeedPlans:0:Name"] = "Salon Plus",
         ["Platform:ReadOnlyToCancelledDays"] = "30",

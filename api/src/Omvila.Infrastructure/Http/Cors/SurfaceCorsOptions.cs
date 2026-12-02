@@ -2,7 +2,7 @@ namespace Omvila.Infrastructure.Http.Cors;
 
 /// <summary>
 /// appsettings "Cors" bölümü: yüzey başına izinli kökenler (guvenlik-kvkk.md § CORS; joker yok).
-/// Örnek: <c>Cors:Surfaces:Manage:Origins:0 = https://panel.omvila.com</c>. Production'da ortamdan verilir.
+/// Örnek: <c>Cors:Surfaces:Manage:Origins:0 = https://salon.omvila.com.tr</c>. Production'da ortamdan verilir.
 /// </summary>
 public sealed class SurfaceCorsOptions
 {

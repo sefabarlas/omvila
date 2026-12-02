@@ -68,14 +68,19 @@ describe('ana sayfa', () => {
 });
 
 describe('fiyatlar', () => {
-  it('üç plan, önerilen rozeti ve değer yoksa "Fiyat yakında açıklanacak"', async () => {
+  it("üç plan, önerilen rozeti, fiyatlar ve sınırlar pricing.json'dan (S-14)", async () => {
     await renderPage('pricing');
     const plans = screen.getByRole('region', { name: 'Planlar' });
     const names = within(plans).getAllByRole('heading', { level: 2 });
     expect(names.map((name) => name.textContent)).toEqual(['Tekil', 'Salon', 'Salon Plus']);
     expect(within(plans).getAllByText('Önerilen')).toHaveLength(1);
-    expect(within(plans).getAllByText('Fiyat yakında açıklanacak')).toHaveLength(3);
-    expect(within(plans).getByText('Personel sınırı yakında açıklanacak')).toBeTruthy();
+    for (const price of ['549 ₺', '1.290 ₺', '2.490 ₺']) {
+      expect(within(plans).getByText(price)).toBeTruthy();
+    }
+    expect(within(plans).getAllByText('aylık · KDV hariç')).toHaveLength(3);
+    expect(within(plans).getByText('10 personel')).toBeTruthy();
+    expect(within(plans).getByText('2 şube dahil')).toBeTruthy();
+    expect(within(plans).queryByText(/yakında açıklanacak/)).toBeNull();
   });
 
   it("kontör paketleri ve karakter sınırı pricing.json'dan", async () => {
