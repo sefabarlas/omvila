@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // e2e-results/ekranlar altına yazılır; design/ekranlar/tanitim-sitesi ile yan yana insan gözüyle karşılaştırılır.
 // Otomatik piksel karşılaştırması yok. Dosya adları tasarımla aynı: Main, MainKoyu, MainMobil, MainMobilKoyu…
 const pages = [
-  { name: 'Main', path: '/', heading: 'Randevularınız kendiliğinden dolsun' },
+  { name: 'Main', path: '/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
 ] as const;
 
@@ -16,7 +16,8 @@ for (const mobile of [false, true]) {
         const errors: string[] = [];
         tab.on('pageerror', (error) => errors.push(error.message));
         if (mobile) await tab.setViewportSize({ width: 390, height: 844 });
-        await tab.emulateMedia({ colorScheme: theme });
+        // Kaydırınca belirme tam sayfa görüntüsünde bölümleri gizlemesin (Motion.tsx hareket azaltılınca gizlemez).
+        await tab.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
         await tab.goto(page.path);
         await expect(tab.getByRole('heading', { level: 1, name: page.heading })).toBeVisible();
         await expect(tab.locator('html')).toHaveAttribute('data-theme', theme);

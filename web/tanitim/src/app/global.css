@@ -44,7 +44,51 @@ a {
   outline-offset: 2px;
 }
 
-/* Bölüme kaydırmada başlık üst kenara yapışmasın. */
+/* Bölüme kaydırmada başlık yapışık üst menünün (76 px) altında kalmasın. */
 [id] {
-  scroll-margin-top: var(--bosluk-6);
+  scroll-margin-top: calc(76px + var(--bosluk-6));
+}
+
+/* ---- Hareket (Yön A hareket notu) ----
+   Süre ve eğri tokenları (--sure-*, --egri-*) marka ölçeğinde henüz üretilmiyor (design-tokens AGENTS.md, T-34);
+   yanlarındaki değerler mobil ölçekteki tokenların aynısıdır. En uzun süre sure-yavas. */
+@keyframes omvila-gir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes omvila-sol {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Açılış girişi: data-enter öğeleri sırayla (--enter-step) gelir. */
+[data-enter] {
+  animation: omvila-gir var(--sure-yavas, 360ms) var(--egri-giris, cubic-bezier(0, 0, 0, 1)) both;
+  animation-delay: calc(var(--sure-anlik, 80ms) * var(--enter-step, 0));
+}
+
+/* Kaydırınca belirme: Motion.tsx html'e data-reveal verir, ekrana girene data-shown. */
+html[data-reveal] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html[data-reveal] [data-reveal] {
+  transition:
+    opacity var(--sure-yavas, 360ms) var(--egri-giris, cubic-bezier(0, 0, 0, 1))
+      calc(var(--sure-anlik, 80ms) * var(--reveal-step, 0)),
+    transform var(--sure-yavas, 360ms) var(--egri-giris, cubic-bezier(0, 0, 0, 1))
+      calc(var(--sure-anlik, 80ms) * var(--reveal-step, 0)),
+    translate var(--sure-hizli, 150ms) var(--egri-standart, cubic-bezier(0.2, 0, 0, 1)),
+    box-shadow var(--sure-hizli, 150ms) var(--egri-standart, cubic-bezier(0.2, 0, 0, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] {
+    animation-name: omvila-sol;
+  }
 }

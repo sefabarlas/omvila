@@ -1,9 +1,12 @@
 {
-  "$comment": "Fiyat ve plan bilgisinin tek kaynağı (web/tanitim/AGENTS.md, S-14). null = karar bekleniyor: sitede 'yakında açıklanacak' metni çıkar. Tutarlar kuruş cinsinden tamsayı. İleride platform panelindeki plan verisine bağlanacak (T-117).",
+  "$comment": "Fiyat ve plan bilgisinin tek kaynağı (web/tanitim/AGENTS.md, S-14, KARAR-GUNLUGU 2 Aralık 2026). null = karar bekleniyor: sitede 'yakında açıklanacak' metni çıkar. Tutarlar kuruş cinsinden tamsayı, KDV hariç. staffLimit null = sınırsız. İleride platform panelindeki plan verisine bağlanacak (T-117).",
   "trialDays": 14,
+  "trialCredits": 200,
   "pastDueGraceDays": 7,
   "cardPaymentEnabled": false,
   "vatNote": "KDV hariç",
+  "vatRatePercent": 20,
+  "annualMonthsCharged": 10,
   "smsCharactersPerCredit": 155,
   "currency": "TRY",
   "plans": [
@@ -13,12 +16,10 @@
       "audience": "Tek başına çalışanlar",
       "monthlyPriceMinor": 54900,
       "recommended": false,
-      "features": [
-        { "text": "1 personel, 1 şube" },
-        { "text": "Online randevu bağlantısı" },
-        { "text": "SMS hatırlatma (kontörle)" },
-        { "text": "Havale ile kapora takibi" }
-      ]
+      "staffLimit": 1,
+      "branchesIncluded": 1,
+      "extraBranchMonthlyMinor": null,
+      "features": [{ "text": "Online randevu bağlantısı" }, { "text": "Kapora ve bekleme listesi" }]
     },
     {
       "code": "salon",
@@ -26,12 +27,10 @@
       "audience": "Küçük ve orta işletmeler",
       "monthlyPriceMinor": 129000,
       "recommended": true,
-      "features": [
-        { "limit": 10, "unit": "personel", "pendingText": "Personel sınırı yakında açıklanacak" },
-        { "text": "Kapıda sıra ve bekleme listesi" },
-        { "text": "Paketler, kasa ve prim raporu" },
-        { "text": "Personel uygulaması" }
-      ]
+      "staffLimit": 10,
+      "branchesIncluded": 1,
+      "extraBranchMonthlyMinor": null,
+      "features": [{ "text": "Ekip takvimi ve OMVILA İşletme" }, { "text": "Prim raporu" }]
     },
     {
       "code": "salon_plus",
@@ -39,21 +38,25 @@
       "audience": "Çok şubeli işletmeler",
       "monthlyPriceMinor": 249000,
       "recommended": false,
-      "features": [
-        { "text": "Sınırsız personel" },
-        {
-          "limit": 2,
-          "unit": "şube dahil",
-          "pendingText": "Dahil şube sayısı yakında açıklanacak"
-        },
-        { "text": "Şubeler arası rapor" },
-        { "text": "Öncelikli destek" }
-      ]
+      "staffLimit": null,
+      "branchesIncluded": 2,
+      "extraBranchMonthlyMinor": 99000,
+      "features": [{ "text": "Şubeler arası rapor" }, { "text": "Şube yöneticisi rolü" }]
     }
   ],
   "creditPackages": [
     { "code": "sms_1000", "credits": 1000, "priceMinor": 34900 },
     { "code": "sms_5000", "credits": 5000, "priceMinor": 149000 },
     { "code": "sms_20000", "credits": 20000, "priceMinor": 499000 }
-  ]
+  ],
+  "smsEstimator": {
+    "$comment": "Fiyatlar sayfasındaki SMS hesaplayıcısının varsayımları. Randevu başına mesaj = onay + site.json'daki hatırlatma sayısı. Kapora açıksa randevuların depositSharePercent'inde depositMessages kapora mesajı daha (her zaman SMS).",
+    "appointmentsDefault": 300,
+    "appointmentsMin": 50,
+    "appointmentsMax": 2000,
+    "appointmentsStep": 50,
+    "appUserSharesPercent": [0, 25, 50],
+    "depositSharePercent": 10,
+    "depositMessages": 2
+  }
 }

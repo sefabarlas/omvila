@@ -3,7 +3,6 @@
   overflow: hidden;
   border: 1px solid var(--cizgi);
   background: var(--zemin-yukseltilmis);
-  box-shadow: var(--golge-lg);
 }
 
 .frame img {
@@ -13,10 +12,10 @@
 }
 
 .panel {
-  border-radius: var(--kose-lg);
+  border-radius: var(--kose-xl);
 }
 
+/* Telefon ekranı: kenarlık ince, köşe telefonunkine yakın (Main.png). */
 .phone {
-  border: 6px solid var(--zemin-marka);
-  border-radius: 36px;
+  border-radius: 28px;
 }

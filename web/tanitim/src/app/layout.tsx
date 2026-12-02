@@ -4,6 +4,7 @@ import './global.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
+import { Motion } from '@/components/Motion';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeSync } from '@/components/ThemeSync';
 import { siteUrl } from '@/lib/site';
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <ThemeSync />
+        <Motion />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />

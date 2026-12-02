@@ -1,19 +1,22 @@
 import { cx } from '@/lib/cx';
 import styles from './Screenshot.module.css';
 
-// Ürün ekran görüntüleri public/ekranlar'da (kaynak: salon paneli ve rezervasyon sayfasının Playwright ekran
-// görüntüleri, demo verisi; T-117). Site sistem temasını izlediği için koyu sürüm prefers-color-scheme ile seçilir.
+// Ürün ekran görüntüleri public/ekranlar'da (kaynak: ürün yüzeylerinin tasarım ve Playwright görüntüleri, demo
+// verisi; T-117). Site sistem temasını izlediği için koyu sürüm prefers-color-scheme ile seçilir.
 // Panel görüntüsü telefonda LCP öğesidir: 680 px'lik hafif kopyası srcset ile seçilir (yavaş 4G bütçesi).
 const shots = {
-  panel: {
-    file: 'salon-takvim',
-    width: 960,
-    height: 765,
-    small: 680,
-    sizes: '(width < 900px) calc(100vw - 40px), 640px',
-  },
-  phone: { file: 'rezervasyon-saat', width: 420, height: 909, small: null, sizes: undefined },
+  panel: { file: 'salon-takvim', width: 960, height: 765, small: 680, frame: 'panel' },
+  phone: { file: 'rezervasyon-saat', width: 420, height: 909, small: null, frame: 'phone' },
+  reminder: { file: 'musteri-randevu', width: 390, height: 844, small: null, frame: 'phone' },
+  transfer: { file: 'rezervasyon-havale', width: 390, height: 1000, small: null, frame: 'phone' },
+  waitlist: { file: 'rezervasyon-bekleme', width: 390, height: 844, small: null, frame: 'phone' },
+  deposit: { file: 'salon-kapora', width: 960, height: 694, small: null, frame: 'panel' },
+  import: { file: 'salon-musteri-aktar', width: 960, height: 614, small: null, frame: 'panel' },
 } as const;
+
+export type ScreenshotKind = keyof typeof shots;
+
+const panelSizes = '(width < 900px) calc(100vw - 40px), 640px';
 
 function srcSet(base: string, width: number, small: number | null): string | undefined {
   if (small === null) return undefined;
@@ -26,7 +29,7 @@ export function Screenshot({
   priority = false,
   className,
 }: {
-  kind: keyof typeof shots;
+  kind: ScreenshotKind;
   alt: string;
   /** Hero görseli (LCP): hemen ve yüksek öncelikle yüklenir; diğerleri tembel. */
   priority?: boolean;
@@ -34,17 +37,18 @@ export function Screenshot({
 }) {
   const shot = shots[kind];
   const dark = `${shot.file}-koyu`;
+  const sizes = shot.small === null ? undefined : panelSizes;
   return (
-    <picture className={cx(styles.frame, styles[kind], className)}>
+    <picture className={cx(styles.frame, styles[shot.frame], className)}>
       <source
         srcSet={srcSet(dark, shot.width, shot.small) ?? `/ekranlar/${dark}.webp`}
-        sizes={shot.sizes}
+        sizes={sizes}
         media="(prefers-color-scheme: dark)"
       />
       <img
         src={`/ekranlar/${shot.file}.webp`}
         srcSet={srcSet(shot.file, shot.width, shot.small)}
-        sizes={shot.sizes}
+        sizes={sizes}
         alt={alt}
         width={shot.width}
         height={shot.height}

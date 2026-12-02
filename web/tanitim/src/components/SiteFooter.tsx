@@ -14,7 +14,8 @@ export function SiteFooter() {
         <div className={styles.about}>
           <Logo inverse />
           <p className={styles.muted}>
-            Randevuyla çalışan her işletme için online randevu ve işletme yönetimi.
+            Her randevu tek yerde. Randevuyla çalışan her işletme için online randevu ve işletme
+            yönetimi.
           </p>
         </div>
         <nav aria-labelledby="footer-urun" className={styles.column}>

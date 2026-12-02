@@ -1,11 +1,7 @@
 import { expect, test } from '@playwright/test';
-import type { Locator } from '@playwright/test';
 
 // Tasarım eşitlemesi (docs/tasarim-esitleme/rezervasyon-ve-tanitim.md, tanıtım): MainMobil #3, Fiyatlar #4,
 // FiyatlarMobil #2. Görsel karar ekran görüntüsüyle gözle karşılaştırılır; burada geri dönmesin diye düzeni denetler.
-
-const lineHeight = async (locator: Locator) =>
-  locator.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
 
 test('MainMobil: deneme şeridindeki iki düğme 390 px’te yan yana', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -34,17 +30,28 @@ test('Fiyatlar: "Önerilen" rozeti koyu mercan zemin üstünde beyaz yazı', asy
   }
 });
 
-test('FiyatlarMobil: kontör satırlarında paket ve fiyat metni tek satır', async ({ page }) => {
+test('FiyatlarMobil: kontör tablosu yatay taşmaz, karşılaştırma plan sekmeli', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/fiyatlar/');
-  const rows = page.locator('dl > div');
-  expect(await rows.count()).toBeGreaterThan(0);
-  for (const row of await rows.all()) {
-    for (const cell of [row.locator('dt'), row.locator('dd')]) {
-      const box = await cell.boundingBox();
-      const line = await lineHeight(cell);
-      expect(box, await cell.innerText()).toBeTruthy();
-      expect(box?.height ?? Infinity, await cell.innerText()).toBeLessThan(line * 1.5);
-    }
-  }
+  const table = page.getByRole('table', { name: 'Kontör paketleri' });
+  const box = await table.boundingBox();
+  expect(box?.width ?? Infinity).toBeLessThanOrEqual(390);
+  const tabs = page.getByRole('group', { name: 'Karşılaştırılacak plan' });
+  await expect(tabs.getByRole('button', { name: 'Salon', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await tabs.getByRole('button', { name: 'Salon Plus' }).click();
+  await expect(page.getByRole('table', { name: 'Salon Plus planı' })).toContainText('Sınırsız');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('Ana sayfa: üç dert kartındaki ekranlar aynı hizadan başlar', async ({ page }) => {
+  await page.goto('/');
+  const shots = page.locator('#ozellikler li picture');
+  await expect(shots).toHaveCount(3);
+  const tops = await shots.evaluateAll((els) =>
+    els.map((el) => Math.round(el.getBoundingClientRect().top)),
+  );
+  expect(new Set(tops).size, tops.join(',')).toBe(1);
 });

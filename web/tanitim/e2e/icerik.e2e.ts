@@ -4,16 +4,15 @@ import { expect, test } from '@playwright/test';
 
 // Dilim 6 KK7: sitede köşeli parantezli yer tutucu, uydurma sayı, yorum veya marka logosu yok; fiyatlar ve plan
 // sınırları content/pricing.json'dan (değer yoksa "yakında açıklanacak"); "Ücretsiz dene" salon paneli kaydına gider.
-interface Feature {
-  text?: string;
-  limit?: number | null;
-  unit?: string;
-  pendingText?: string;
-}
 interface Pricing {
   trialDays: number;
   currency: string;
-  plans: { name: string; monthlyPriceMinor: number | null; features: Feature[] }[];
+  plans: {
+    name: string;
+    monthlyPriceMinor: number | null;
+    staffLimit: number | null;
+    features: { text: string }[];
+  }[];
   creditPackages: { credits: number; priceMinor: number | null }[];
 }
 const pricing = JSON.parse(
@@ -73,18 +72,21 @@ test("fiyatlar: plan fiyatı, sınırlar ve kontör paketleri pricing.json'dan (
       plan.monthlyPriceMinor === null ? pending : money(plan.monthlyPriceMinor),
     );
     for (const feature of plan.features) {
-      const expected =
-        feature.text ??
-        (feature.limit == null
-          ? (feature.pendingText ?? '')
-          : `${count(feature.limit)} ${feature.unit ?? ''}`);
-      await expect(card).toContainText(expected);
+      await expect(card).toContainText(feature.text);
     }
+    await expect(card).toContainText(
+      plan.staffLimit === null
+        ? 'Sınırsız personel'
+        : plan.staffLimit === 1
+          ? '1 personel'
+          : `${count(plan.staffLimit)} personele kadar`,
+    );
     await expect(card.getByRole('link')).toHaveAttribute('href', signUp);
   }
 
+  const packages = page.getByRole('table', { name: 'Kontör paketleri' });
   for (const pack of pricing.creditPackages) {
-    const row = page.getByText(`${count(pack.credits)} SMS`, { exact: true }).locator('..');
+    const row = packages.getByRole('row').filter({ hasText: `${count(pack.credits)} kontör` });
     await expect(row).toContainText(pack.priceMinor === null ? pending : money(pack.priceMinor));
   }
 });
