@@ -2,7 +2,7 @@
 .intro {
   display: grid;
   justify-items: center;
-  padding-top: 56px;
+  padding-top: var(--bosluk-12);
   text-align: center;
 }
 
@@ -35,7 +35,7 @@
   justify-content: center;
   gap: var(--bosluk-2);
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 var(--bosluk-4);
   border: 0;
   border-radius: var(--kose-tam);
   background: none;
@@ -56,14 +56,18 @@
   box-shadow: var(--golge-sm);
 }
 
+.inputs .toggle {
+  margin-top: calc(var(--bosluk-5) / 2);
+}
+
 .intro + div > .toggle {
   display: flex;
   width: fit-content;
-  margin: 28px auto 0;
+  margin: var(--bosluk-6) auto 0;
 }
 
 .gift {
-  padding: 2px 8px;
+  padding: calc(var(--bosluk-1) / 2) var(--bosluk-2);
   border-radius: var(--kose-tam);
   background: var(--zemin-vurgu-yumusak);
   color: var(--metin);
@@ -86,7 +90,7 @@
 .plan {
   display: flex;
   flex-direction: column;
-  padding: 28px;
+  padding: var(--bosluk-6);
   border: 1px solid var(--cizgi);
   border-radius: var(--kose-xl);
   background: var(--zemin-yukseltilmis);
@@ -155,14 +159,14 @@
 }
 
 .vatNote {
-  margin-top: 2px;
+  margin-top: calc(var(--bosluk-1) / 2);
   color: var(--metin-ikincil);
   font-size: 13px;
   font-weight: 700;
 }
 
 .vatIncluded {
-  margin-top: 2px;
+  margin-top: calc(var(--bosluk-1) / 2);
   color: var(--metin-ikincil);
   font-size: var(--yazi-govde-kucuk-boyut);
   font-variant-numeric: tabular-nums;
@@ -179,7 +183,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
+  gap: calc(var(--bosluk-5) / 2);
   margin: var(--bosluk-5) 0 var(--bosluk-6);
   padding: 0;
   font-size: 15px;
@@ -188,7 +192,7 @@
 
 .bullets li {
   display: flex;
-  gap: 10px;
+  gap: calc(var(--bosluk-5) / 2);
 }
 
 .bullets svg {
@@ -206,18 +210,18 @@
 }
 
 .payment {
-  margin-top: 6px;
+  margin-top: calc(var(--bosluk-3) / 2);
   color: var(--metin-ikincil);
   font-size: var(--yazi-govde-kucuk-boyut);
   text-align: center;
 }
 
 .section {
-  padding-top: 96px;
+  padding-top: calc(var(--bosluk-12) * 2);
 }
 
 .sectionTitle {
-  margin-top: 10px;
+  margin-top: calc(var(--bosluk-5) / 2);
   font-size: 42px;
   font-weight: 800;
   line-height: 48px;
@@ -284,7 +288,7 @@
 .compareOne td,
 .packages th,
 .packages td {
-  padding: 14px var(--bosluk-3);
+  padding: var(--bosluk-4) var(--bosluk-3);
   border-bottom: 1px solid var(--cizgi);
   text-align: left;
 }
@@ -300,6 +304,10 @@
 .compare tbody th,
 .compareOne tbody th {
   font-weight: 600;
+}
+
+.packages tbody th {
+  font-weight: 700;
 }
 
 .compare td,
@@ -363,7 +371,7 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
@@ -385,7 +393,7 @@
 .inputs {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--bosluk-6);
 }
 
 .inputHead {
@@ -398,10 +406,6 @@
 .inputLabel {
   font-size: 15px;
   font-weight: 700;
-}
-
-.inputs .toggle {
-  margin-top: 10px;
 }
 
 .inputValue {
@@ -446,6 +450,8 @@
 .range::-webkit-slider-thumb {
   width: 28px;
   height: 28px;
+
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- başparmağı ize ortalar: (iz 6px − başparmak 28px) / 2 */
   margin-top: -11px;
   border: 3px solid var(--marka);
   border-radius: 50%;
@@ -523,8 +529,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
-  padding: 28px;
+  gap: calc(var(--bosluk-3) / 2);
+  padding: var(--bosluk-6);
   border-radius: var(--kose-lg);
   background: var(--zemin-marka-yumusak);
 }
@@ -544,7 +550,7 @@
 }
 
 .resultPrice {
-  margin-top: 10px;
+  margin-top: calc(var(--bosluk-5) / 2);
   font-size: 22px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -573,7 +579,7 @@
 }
 
 .packagesSection {
-  padding-top: 64px;
+  padding-top: var(--bosluk-16);
 }
 
 .packages caption {
@@ -581,11 +587,6 @@
   font-size: var(--yazi-govde-boyut);
   font-weight: 800;
   text-align: left;
-}
-
-.packages tbody th,
-.packages tbody td:nth-child(2) {
-  font-weight: 700;
 }
 
 .faqTitle {
@@ -597,7 +598,7 @@
 }
 
 .faqItem > summary {
-  padding-block: 18px;
+  padding-block: var(--bosluk-4);
 }
 
 .question {
@@ -619,7 +620,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--bosluk-6);
-  padding: 56px;
+  padding: var(--bosluk-12);
   border-radius: 32px;
   background: var(--zemin-marka);
   color: var(--metin-ters);
@@ -633,7 +634,7 @@
 }
 
 .ctaText {
-  margin-top: 14px;
+  margin-top: var(--bosluk-4);
   font-size: var(--yazi-govde-buyuk-boyut);
   line-height: var(--yazi-govde-buyuk-satir);
   opacity: 0.82;
@@ -657,7 +658,7 @@
   }
 
   .section {
-    padding-top: 64px;
+    padding-top: var(--bosluk-16);
   }
 
   .sectionTitle,
@@ -685,11 +686,15 @@
 
   .packages th,
   .packages td {
-    padding: var(--bosluk-3) 6px;
+    padding: var(--bosluk-3) calc(var(--bosluk-3) / 2);
     font-size: var(--yazi-govde-kucuk-boyut);
   }
 
   .cta {
-    padding: 32px 24px;
+    padding: var(--bosluk-8) var(--bosluk-6);
   }
+}
+
+.packages tbody td:nth-child(2) {
+  font-weight: 700;
 }

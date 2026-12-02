@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: center;
-  gap: 56px;
+  gap: var(--bosluk-12);
   padding-block: var(--bosluk-12) 0;
 }
 
@@ -13,7 +13,7 @@
 }
 
 .heroTitle {
-  margin-top: 14px;
+  margin-top: var(--bosluk-4);
   font-size: 68px;
   font-weight: 800;
   line-height: 72px;
@@ -28,12 +28,12 @@
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
+  gap: calc(var(--bosluk-5) / 2);
+  margin-top: var(--bosluk-6);
 }
 
 .note {
-  margin-top: 14px;
+  margin-top: var(--bosluk-4);
   color: var(--metin-ikincil);
   font-size: var(--yazi-govde-kucuk-boyut);
   line-height: var(--yazi-govde-kucuk-satir);
@@ -41,7 +41,7 @@
 
 .heroVisual {
   position: relative;
-  padding-bottom: 36px;
+  padding-bottom: var(--bosluk-8);
 }
 
 .heroPhone {
@@ -60,7 +60,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--bosluk-4);
   margin-top: var(--bosluk-12);
-  padding: var(--bosluk-5) 28px;
+  padding: var(--bosluk-5) var(--bosluk-6);
   border-radius: var(--kose-xl);
   background: var(--zemin-ikincil);
   list-style: none;
@@ -80,11 +80,11 @@
 }
 
 .section {
-  padding-top: 112px;
+  padding-top: calc(var(--bosluk-16) + var(--bosluk-12));
 }
 
 .title {
-  margin-top: 10px;
+  margin-top: calc(var(--bosluk-5) / 2);
   font-size: 42px;
   font-weight: 800;
   line-height: 48px;
@@ -102,8 +102,8 @@
 .segments {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 28px;
+  gap: calc(var(--bosluk-3) / 2);
+  margin-top: var(--bosluk-6);
 }
 
 .segments span {
@@ -136,7 +136,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--bosluk-3);
-  padding: 28px;
+  padding: var(--bosluk-6);
   border: 1px solid var(--cizgi);
   border-radius: var(--kose-xl);
   background: var(--zemin-yukseltilmis);
@@ -162,7 +162,7 @@
 
 .badge {
   flex: none;
-  padding: 2px 10px;
+  padding: calc(var(--bosluk-1) / 2) calc(var(--bosluk-5) / 2);
   border-radius: var(--kose-tam);
   background: var(--zemin-ikincil);
   color: var(--metin-ikincil);
@@ -216,7 +216,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center;
-  gap: 56px;
+  gap: var(--bosluk-12);
 }
 
 .splitReverse {
@@ -234,7 +234,7 @@
   display: grid;
   grid-template-columns: 40px 1fr;
   gap: var(--bosluk-4);
-  padding-block: 18px;
+  padding-block: var(--bosluk-4);
   border-top: 1px solid var(--cizgi);
 }
 
@@ -262,7 +262,7 @@
 
 .points {
   display: grid;
-  gap: 14px;
+  gap: var(--bosluk-4);
   margin-top: var(--bosluk-6);
   padding: 0;
   list-style: none;
@@ -276,7 +276,7 @@
 
 .points svg {
   flex: none;
-  margin-top: 1px;
+  margin-top: 0;
   color: var(--metin-marka);
 }
 
@@ -292,7 +292,7 @@
 }
 
 .pricingTitle {
-  margin-top: 10px;
+  margin-top: calc(var(--bosluk-5) / 2);
   font-size: 34px;
   font-weight: 800;
   line-height: 40px;
@@ -316,7 +316,7 @@
 .planTiles li {
   display: flex;
   flex-direction: column;
-  padding: 18px;
+  padding: var(--bosluk-4);
   border-radius: var(--kose-md);
   background: var(--zemin-ikincil);
 }
@@ -334,7 +334,7 @@
 
 .planPrice {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: calc(var(--bosluk-5) / 2);
   font-size: 22px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -351,7 +351,7 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
   gap: var(--bosluk-6);
-  padding: 56px;
+  padding: var(--bosluk-12);
   border-radius: 32px;
   background: var(--zemin-marka);
   color: var(--metin-ters);
@@ -365,7 +365,7 @@
 }
 
 .ctaText {
-  margin-top: 14px;
+  margin-top: var(--bosluk-4);
   font-size: var(--yazi-govde-buyuk-boyut);
   line-height: var(--yazi-govde-buyuk-satir);
   opacity: 0.82;
@@ -375,7 +375,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 10px;
+  gap: calc(var(--bosluk-5) / 2);
 }
 
 @media (width < 900px) {
@@ -409,7 +409,7 @@
   }
 
   .section {
-    padding-top: 64px;
+    padding-top: var(--bosluk-16);
   }
 
   .title,
@@ -419,7 +419,7 @@
   }
 
   .problem {
-    padding: 22px;
+    padding: var(--bosluk-5);
   }
 
   .problemShot {
@@ -437,7 +437,7 @@
   }
 
   .cta {
-    padding: 32px 20px;
+    padding: var(--bosluk-8) var(--bosluk-5);
   }
 
   /* MainMobil: iki düğme 390 px'te yan yana, eşit genişlikte. */

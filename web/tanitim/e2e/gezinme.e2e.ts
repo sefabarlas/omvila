@@ -47,10 +47,13 @@ test('Fiyatlar ↔ Ana sayfa geçişinde üst menü yerinde kalır, bölümler k
   page,
 }) => {
   await page.goto('/');
+  // Motion bağlanınca html[data-reveal] konur; ondan önce kaydırmak gözlemciyi ıskalar.
+  await expect(page.locator('html')).toHaveAttribute('data-reveal', 'on');
   const banner = page.getByRole('banner');
   await page.mouse.wheel(0, 1600);
   await expect(banner).toBeInViewport();
   const card = page.locator('#ozellikler li').first();
+  await card.scrollIntoViewIfNeeded();
   await expect(card).toHaveAttribute('data-shown', '');
   await expect(card).toHaveCSS('opacity', '1');
   await page

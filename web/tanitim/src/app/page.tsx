@@ -35,9 +35,15 @@ export const metadata = pageMetadata({
   path: '/',
 });
 
-/** Açılış girişinde sıra (global.css [data-enter]). */
-function enter(step: number): { 'data-enter': true; style: CSSProperties } {
-  return { 'data-enter': true, style: { '--enter-step': step } as CSSProperties };
+/**
+ * Açılış girişinde sıra (global.css [data-enter]). `slide`: yalnız kayar, saydamlaşmaz; başlık ve giriş
+ * metni ilk boyamada görünür kalır ve LCP adayı olur (Lighthouse bütçesi).
+ */
+function enter(
+  step: number,
+  slide = false,
+): { 'data-enter': true | 'slide'; style: CSSProperties } {
+  return { 'data-enter': slide ? 'slide' : true, style: { '--enter-step': step } as CSSProperties };
 }
 
 const trust: { icon: ReactNode; text: string }[] = [
@@ -136,10 +142,10 @@ export default function HomePage() {
           <p className={ui.eyebrow} {...enter(0)}>
             Randevuyla çalışan işletmeler için
           </p>
-          <h1 className={styles.heroTitle} {...enter(1)}>
+          <h1 className={styles.heroTitle} {...enter(1, true)}>
             Saatiniz boş kalmasın
           </h1>
-          <p className={cx(ui.lead, styles.heroLead)} {...enter(2)}>
+          <p className={cx(ui.lead, styles.heroLead)} {...enter(2, true)}>
             Müşterileriniz bağlantınızdan uygulama indirmeden randevu alır. Hatırlatma kendiliğinden
             gider, gelmeyen müşteriden kapora istenir, boşalan saat bekleyen müşteriye teklif
             edilir.

@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 // FiyatlarMobil #2. Görsel karar ekran görüntüsüyle gözle karşılaştırılır; burada geri dönmesin diye düzeni denetler.
 
 test('MainMobil: deneme şeridindeki iki düğme 390 px’te yan yana', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const cta = page.getByRole('heading', { level: 2, name: /deneyin$/ }).locator('xpath=../..');
@@ -47,6 +48,8 @@ test('FiyatlarMobil: kontör tablosu yatay taşmaz, karşılaştırma plan sekme
 });
 
 test('Ana sayfa: üç dert kartındaki ekranlar aynı hizadan başlar', async ({ page }) => {
+  // Belirme geçişi kartları kademeli kaydırır; düzen hareketsiz ölçülür.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const shots = page.locator('#ozellikler li picture');
   await expect(shots).toHaveCount(3);

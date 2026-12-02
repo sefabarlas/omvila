@@ -59,6 +59,12 @@ a {
   }
 }
 
+@keyframes omvila-kay {
+  from {
+    transform: translateY(16px);
+  }
+}
+
 @keyframes omvila-sol {
   from {
     opacity: 0;
@@ -71,12 +77,11 @@ a {
   animation-delay: calc(var(--sure-anlik, 80ms) * var(--enter-step, 0));
 }
 
-/* Kaydırınca belirme: Motion.tsx html'e data-reveal verir, ekrana girene data-shown. */
-html[data-reveal] [data-reveal]:not([data-shown]) {
-  opacity: 0;
-  transform: translateY(16px);
+[data-enter='slide'] {
+  animation-name: omvila-kay;
 }
 
+/* Kaydırınca belirme: Motion.tsx html'e data-reveal verir, ekrana girene data-shown. */
 html[data-reveal] [data-reveal] {
   transition:
     opacity var(--sure-yavas, 360ms) var(--egri-giris, cubic-bezier(0, 0, 0, 1))
@@ -85,6 +90,11 @@ html[data-reveal] [data-reveal] {
       calc(var(--sure-anlik, 80ms) * var(--reveal-step, 0)),
     translate var(--sure-hizli, 150ms) var(--egri-standart, cubic-bezier(0.2, 0, 0, 1)),
     box-shadow var(--sure-hizli, 150ms) var(--egri-standart, cubic-bezier(0.2, 0, 0, 1));
+}
+
+html[data-reveal] [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
