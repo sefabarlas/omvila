@@ -23,6 +23,7 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 |---|---|---|---|
 | 1 | "Dikkat isteyen markalar"da ilk marka adı altı çizili bağlantı (hover durumu) → düz | bilinçli | Tasarım hover anını çizmiş; dilim-06 PMarkalar notu "marka adı bağlantı altı çizgisiz" |
 | 2 | Bento başlık satırı ve iki kart arası boşluklar daha sıkı | **karar: tasarıma dön** | O7 ile aynı kök · **Karar (1 Ara 2026):** bento boşlukları tasarım ölçüsüne · **Düzeltildi (1 Ara 2026):** başlık bloğu altı 20 px, bento ile kartlar arası 16 px (`shared/Page.module.css`) |
+| 3 | "Dikkat isteyen markalar" satırlarında avatar kart kenarından 16 px (tasarımda 12 px, tablo hücreleri gibi) | hata | Görüntüden ölçüldü · **Düzeltildi (2 Ara 2026):** satır sol iç boşluğu 12 px, sağ 16 px (`Overview.module.css` `.row`) |
 
 ### PAbonelikler
 
@@ -53,6 +54,7 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 | 4 | SMS gönderen adı "OMVILA (varsayılan) · KUAFORDEFNE başvurusu yok" → "OMVILA (varsayılan) · başvuru yok" | bilinçli | dilim-06 PMarkaDetay notu ("sözleşmedeki alanlardan") |
 | 5 | Denetim notu "Destek rolü görüntüler; …" → "Rolünüz görüntüler; …" | bilinçli | dilim-06 PMarkalar notu (rol adından bağımsız); T-123 (5) |
 | 6 | Marka bilgileri satırları daha yüksek (kart ~40 px uzun); Kontör hareketleri başlık satırı ile tablo arasında ayrı zemin bandı | **karar: tasarıma dön** | Ölçü farkı; ortak liste/tablo bileşeni · **Karar (1 Ara 2026):** marka bilgileri satır yüksekliği tasarıma · **Düzeltildi (1 Ara 2026):** bilgi satırı 41 px (`Brands.module.css` `.fact`); kenarsız kartta tablo ayrı bant olmadan (`Card.module.css` `.flush`) |
+| 7 | Kontör hareketleri tablosunun alt köşeleri köşeli (tasarımda kartın yuvarlak köşesi) | hata | `.flush` altındaki tablo köşesi sıfırlanıyordu · **Düzeltildi (2 Ara 2026):** kenarsız kartın son öğesi alt köşelerde `--kose-xl` (`Card.module.css`); PPlanlar "Kontör paketleri" de |
 
 ### PMarkalar
 
@@ -83,6 +85,7 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 |---|---|---|---|
 | 1 | "Bekleyen onay yok" başlığı ve ikon kutusu daha küçük; açıklama metni daha dar sütunda üç satıra kırılıyor | bilinçli | T-131 (12): `EmptyState` ölçüsü tasarım sistemi bileşenindeki gibi bırakıldı |
 | 2 | Menüde ve zilde 7 rozeti (tasarımda yok) | bilinçli (görüntü) | dilim-06 POnayBos notu (Prism oturum örneği) |
+| 3 | Boş kartta ikon ve buton kart kenarından 48 px (tasarımda 56 px) | hata | `.emptyCard` tanımsız `--bosluk-10` kullanıyordu (dolgu düşüyordu) · **Düzeltildi (2 Ara 2026):** `padding: var(--bosluk-2) var(--bosluk-5)` (EmptyState'in 48 px'iyle 56 px; `Approvals.module.css`) |
 
 ### POnayDetay
 

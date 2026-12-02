@@ -81,6 +81,7 @@ Fark yok. (Alt menüde Roller yok: G6.)
 | 3 | Özel gün satırında "· Tek gün" ve silme ikonu | bilinçli | T-42 (3) |
 | 4 | "Şubeler arası geçiş süresi" satırı → yok | bilinçli | T-42 (6) (yalnız 2+ şubede), T-13 |
 | 5 | Randevu saat aralığına "Marka ayarı" seçeneği | bilinçli | T-42 (5) |
+| 6 | Tek aralıklı günlerde (Çarşamba–Cumartesi) × yok | hata | Tasarımda her aralıkta × · **Düzeltildi (2 Ara 2026):** her aralıkta ×; tek aralığı kaldırmak günü kapatır (`settings/hours.ts` `removeInterval`, `WeeklyHoursCard.tsx`) |
 
 ### BeklemeListesi
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
