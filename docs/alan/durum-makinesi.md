@@ -143,7 +143,7 @@ stateDiagram-v2
 | `Trialing` | Her şey açık; "Deneme sürenizin bitmesine 9 gün var" şeridi |
 | `PastDue` | Her şey çalışır; turuncu şerit "Kartı güncelle / Havale ile öde"; 7 gün |
 | `ReadOnly` | Online rezervasyon kapalı (public uçlar `403 booking_disabled`, sayfa "Online randevu kapalı · Salonu arayın"); yeni randevu, SMS ve kampanya kapalı; veriler görünür; kırmızı şerit. Var olan randevular durur, hatırlatmalar gider (işlem mesajı) |
-| `Cancelled` | Panel kapalı; veri silinmez; 30 gün sonra arşiv (`Brand.Status = Archived`) |
+| `Cancelled` | Panel salt okunur kalır (ürün sahibi kararı, 2026-12-02; T-143): `ReadOnly` ile aynı kurallar (online rezervasyon, yeni randevu, SMS ve kampanya kapalı; `SubscriptionBannerInfo.BlocksNewWork`), veriler görünür ve **dışa aktarılabilir**. Ödemeyle geri açılmaz (ödeme yalnız `ReadOnly → Active`). Veri silinmez; `CancelledArchiveDays` (30) gün sonra arşiv (`Brand.Status = Archived`); arşivden 7 gün önce uyarı e-postası (`ArchiveNoticeDays`) |
 
 Not: Teknik kurallardaki eski tabloya göre ReadOnly'de salon elle randevu ekleyebiliyordu. Tasarım ("yeni randevu, online rezervasyon ve SMS kapalı") daha yeni olduğu için yeni randevu da kapalıdır. → `docs/acik-sorular.md` S-05.
 
