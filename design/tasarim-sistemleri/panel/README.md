@@ -101,6 +101,7 @@ Bu bölüm `omvila-teknik-kurallar-ve-kisitlar.md` ile hizalanmıştır.
 
 ## Boş durumlar
 - Her liste sayfasının boş hali tuvalde dolu sayfanın hemen sağında durur.
+- Ölçüler ekran tasarımlarından: 64 px ikon kutusu, 22 px ExtraBold başlık, 15 px açıklama (en fazla 440 px).
 - Yapı: kart içinde ortalanmış ikon, "Henüz … yok" başlığı, verinin nereden geleceğini anlatan bir cümle, en fazla iki eylem, gerekirse altında iki üç ipucu kutusu.
 - Bento sayıları boşta `0` ya da `—` gösterir; menü sayaçları ve bildirim rozeti gizlenir.
 - **Genel bakış** ilk haftada rezervasyon bağlantısını paylaşmayı öne çıkarır.
