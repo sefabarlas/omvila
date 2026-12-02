@@ -340,10 +340,14 @@ abstract final class OmvilaYazi {
   static const String aile = 'PlusJakartaSans';
   /// Sekme kök ekranlarının büyük başlığı; kaydırınca `ust-bar-basligi`na küçülür.
   static const TextStyle buyukBaslik = TextStyle(fontFamily: aile, fontSize: 34.0, height: 1.118, fontWeight: FontWeight.w800, letterSpacing: -1.19);
-  /// Detay ekranı başlığı, rezervasyon sayfasında salon adı.
-  static const TextStyle baslik1 = TextStyle(fontFamily: aile, fontSize: 24.0, height: 1.250, fontWeight: FontWeight.w700, letterSpacing: -0.24);
-  /// Bölüm başlığı, alt sayfa başlığı, adım başlığı.
+  /// Tam sayfa detay ve akış ekranı başlığı (Değerlendir, Hesabı sil, Havale), rezervasyon sayfasında sayfa başlığı.
+  static const TextStyle baslik1 = TextStyle(fontFamily: aile, fontSize: 28.0, height: 1.214, fontWeight: FontWeight.w800, letterSpacing: -0.84);
+  /// Alt sayfa başlığı (İptal, Sıraya ekle), profil ve müşteri kartında kişi adı, büyük bilgi kartı başlığı (İlk randevunuzu alın).
+  static const TextStyle altSayfaBasligi = TextStyle(fontFamily: aile, fontSize: 24.0, height: 1.250, fontWeight: FontWeight.w800, letterSpacing: -0.48);
+  /// Bölüm başlığı, adım başlığı.
   static const TextStyle baslik2 = TextStyle(fontFamily: aile, fontSize: 20.0, height: 1.300, fontWeight: FontWeight.w600);
+  /// Boş durum başlığı (`OmvilaBosDurum`) ve boş durum kartı başlığı (Yaklaşan randevunuz yok).
+  static const TextStyle bosDurumBasligi = TextStyle(fontFamily: aile, fontSize: 22.0, height: 1.273, fontWeight: FontWeight.w800, letterSpacing: -0.44);
   /// Kart ve liste öğesi başlığı.
   static const TextStyle baslik3 = TextStyle(fontFamily: aile, fontSize: 17.0, height: 1.412, fontWeight: FontWeight.w600);
   /// Üst bar ortasındaki başlık.
