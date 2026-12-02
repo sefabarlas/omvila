@@ -108,12 +108,16 @@ export default function PricingPage() {
         <p className={ui.eyebrow} data-enter>
           Fiyatlar
         </p>
-        <h1 className={styles.title} data-enter style={{ '--enter-step': 1 } as CSSProperties}>
+        <h1
+          className={styles.title}
+          data-enter="slide"
+          style={{ '--enter-step': 1 } as CSSProperties}
+        >
           İşletmenize göre plan
         </h1>
         <p
           className={cx(ui.lead, styles.introText)}
-          data-enter
+          data-enter="slide"
           style={{ '--enter-step': 2 } as CSSProperties}
         >
           Bütün planlarda online randevu, hatırlatma, kapora takibi, bekleme listesi ve kapıda sıra
