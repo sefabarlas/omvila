@@ -17,7 +17,7 @@ export interface WeeklyHoursCardProps {
   footer?: ReactNode;
   /** Başlığın sağında gösterge (personel ekranında "Takvim rengi"). */
   aside?: ReactNode;
-  /** Başlık kart başlığı ölçüsünde (salon-paneli/Personel). */
+  /** Personel ölçüsü (salon-paneli/Personel): başlık kart başlığı ölçüsünde, gün adı sütunu dar. */
   compactTitle?: boolean;
 }
 
@@ -49,7 +49,9 @@ export function WeeklyHoursCard({
       compactTitle={compactTitle}
       description="Gün içinde birden fazla aralık tanımlayabilirsiniz (ör. 10:00–13:00 ve 14:00–20:00)."
     >
-      <ul className={styles.rows}>
+      <ul
+        className={compactTitle ? `${styles.rows ?? ''} ${styles.narrowRows ?? ''}` : styles.rows}
+      >
         {days.map((day) => {
           const name = dayNames[day.dayOfWeek - 1] ?? '';
           const error = showErrors ? dayError(day) : undefined;
@@ -99,6 +101,7 @@ export function WeeklyHoursCard({
                         />
                         {day.intervals.length > 1 ? (
                           <IconButton
+                            size="sm"
                             label={`${label} kaldır`}
                             icon={<X size={16} />}
                             onClick={() => {
