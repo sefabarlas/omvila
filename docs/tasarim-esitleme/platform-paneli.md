@@ -10,19 +10,19 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 | O2 | Sayfa üstündeki "Dışa aktar" (Markalar, Abonelikler) yok | bilinçli | T-123 (4), T-126 (6): sözleşmede uç yok |
 | O3 | Tablolarda son sütuna "Aç" başlığı eklendi (tasarımda boş) | bilinçli | dilim-06-tasarim-karsilastirma.md "Ortak farklar" (T-xx yok; erişilebilirlik) |
 | O4 | Kullanıcı satırında profil menüsü oku (chevrons-up-down); avatar zemini ada göre renkli | bilinçli | T-129; dilim-06 "Ortak farklar" |
-| O5 | Zil: tasarımda beyaz, çerçeveli kare buton → uygulamada çerçevesiz ikon | **karar: tasarıma dön** | Ortak `@omvila/ui-web` Topbar; salon paneli tasarımında da çerçeveli (ör. salon-paneli/AyarlarAbonelik). Belgede kayıt yok · **Karar (1 Ara 2026):** zil çerçeveli kare buton (ortak Topbar) |
-| O6 | Kenar menü: OMVILA logosu ve yazısı belirgin küçük; menü öğe yazısı ve satır aralığı daha küçük, öğeler daha yukarıda | **karar: tasarıma dön** | Ortak Sidebar bileşeni; T-37'de ölçü kararı yok. Tasarım sistemine karşı ölçülmeli · **Karar (1 Ara 2026):** logo tasarım boyutuna büyür (ortak Sidebar) |
-| O7 | Üst bar ve içerik daha sıkı: başlık bloğu ~10 px yukarıda, içerik ile bento arası daha dar; içerik sağ/sol kenara daha yakın (276 → 272 px, sağda 1412 → 1416) | **karar: tasarıma dön** | Küçük ölçü farkı; T-37 (1) Topbar ekranları izler diyor · **Karar (1 Ara 2026):** kabuk boşlukları tasarım ölçüsüne |
-| O8 | Süzgeç çipleri: tasarımda kalın (semibold) yazı → uygulamada normal ağırlık | **karar: tasarıma dön** | Ortak `FilterChips` (`@omvila/ui-web/panel`, T-123 (2)); salon paneli tasarımıyla kıyaslanmalı · **Karar (1 Ara 2026):** süzgeç çipi semibold |
-| O9 | "Aktif", "Bankada eşleşen hareket var", "Kod tutuyor" rozetleri: tasarımda petrol/teal metin → uygulamada yeşil (`basari` tonu) | **karar: tasarıma dön** | `brands/labels.ts` `Active: 'basari'`; tasarım bu rozetlerde marka tonunu kullanıyor gibi. Tasarım sistemindeki rozet tonu ile karar verilmeli · **Karar (1 Ara 2026):** rozetler petrol/marka tonu |
-| O10 | Tablo/liste marka adları: tasarımda kalın (semibold) → uygulamada orta ağırlık (Abonelikler, Markalar, Genel bakış) | **karar: tasarıma dön** | Görsel ağırlık farkı; belgede kayıt yok · **Karar (1 Ara 2026):** tablo marka adları semibold |
+| O5 | Zil: tasarımda beyaz, çerçeveli kare buton → uygulamada çerçevesiz ikon | **karar: tasarıma dön** | Ortak `@omvila/ui-web` Topbar; salon paneli tasarımında da çerçeveli (ör. salon-paneli/AyarlarAbonelik). Belgede kayıt yok · **Karar (1 Ara 2026):** zil çerçeveli kare buton (ortak Topbar) · **Düzeltildi (1 Ara 2026):** zil çerçeveli ikincil buton (ortak `Topbar`, #199) |
+| O6 | Kenar menü: OMVILA logosu ve yazısı belirgin küçük; menü öğe yazısı ve satır aralığı daha küçük, öğeler daha yukarıda | **karar: tasarıma dön** | Ortak Sidebar bileşeni; T-37'de ölçü kararı yok. Tasarım sistemine karşı ölçülmeli · **Karar (1 Ara 2026):** logo tasarım boyutuna büyür (ortak Sidebar) · **Düzeltildi (1 Ara 2026):** logo 28 px amblem (ortak `Sidebar`, #199) |
+| O7 | Üst bar ve içerik daha sıkı: başlık bloğu ~10 px yukarıda, içerik ile bento arası daha dar; içerik sağ/sol kenara daha yakın (276 → 272 px, sağda 1412 → 1416) | **karar: tasarıma dön** | Küçük ölçü farkı; T-37 (1) Topbar ekranları izler diyor · **Karar (1 Ara 2026):** kabuk boşlukları tasarım ölçüsüne · **Düzeltildi (1 Ara 2026):** 28 px yan boşluk ve başlık bloğu (`shared/Page.module.css`, #201) |
+| O8 | Süzgeç çipleri: tasarımda kalın (semibold) yazı → uygulamada normal ağırlık | **karar: tasarıma dön** | Ortak `FilterChips` (`@omvila/ui-web/panel`, T-123 (2)); salon paneli tasarımıyla kıyaslanmalı · **Karar (1 Ara 2026):** süzgeç çipi semibold · **Düzeltildi (1 Ara 2026):** süzgeç çipleri 700 (`ui-web/panel/FilterChips.module.css`) |
+| O9 | "Aktif", "Bankada eşleşen hareket var", "Kod tutuyor" rozetleri: tasarımda petrol/teal metin → uygulamada yeşil (`basari` tonu) | **karar: tasarıma dön** | `brands/labels.ts` `Active: 'basari'`; tasarım bu rozetlerde marka tonunu kullanıyor gibi. Tasarım sistemindeki rozet tonu ile karar verilmeli · **Karar (1 Ara 2026):** rozetler petrol/marka tonu · **Düzeltildi (1 Ara 2026):** Aktif, Kod tutuyor, Bankada eşleşen rozetleri `tone="marka"` (#201) |
+| O10 | Tablo/liste marka adları: tasarımda kalın (semibold) → uygulamada orta ağırlık (Abonelikler, Markalar, Genel bakış) | **karar: tasarıma dön** | Görsel ağırlık farkı; belgede kayıt yok · **Karar (1 Ara 2026):** tablo marka adları semibold · **Düzeltildi (1 Ara 2026):** marka adları 700 (`BrandCell`, #201) |
 
 ### Main (Genel bakış)
 
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | "Dikkat isteyen markalar"da ilk marka adı altı çizili bağlantı (hover durumu) → düz | bilinçli | Tasarım hover anını çizmiş; dilim-06 PMarkalar notu "marka adı bağlantı altı çizgisiz" |
-| 2 | Bento başlık satırı ve iki kart arası boşluklar daha sıkı | **karar: tasarıma dön** | O7 ile aynı kök · **Karar (1 Ara 2026):** bento boşlukları tasarım ölçüsüne |
+| 2 | Bento başlık satırı ve iki kart arası boşluklar daha sıkı | **karar: tasarıma dön** | O7 ile aynı kök · **Karar (1 Ara 2026):** bento boşlukları tasarım ölçüsüne · **Düzeltildi (1 Ara 2026):** başlık bloğu altı 20 px, bento ile kartlar arası 16 px (`shared/Page.module.css`) |
 
 ### PAbonelikler
 
@@ -52,7 +52,7 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 | 3 | Kontör hareketleri: "Hatırlatma SMS'leri (günlük)", "Onay ve hatırlatma" → ikisi de "SMS gönderimi (günlük)" | bilinçli | T-123 (7) (sözleşme ayrım vermiyor) |
 | 4 | SMS gönderen adı "OMVILA (varsayılan) · KUAFORDEFNE başvurusu yok" → "OMVILA (varsayılan) · başvuru yok" | bilinçli | dilim-06 PMarkaDetay notu ("sözleşmedeki alanlardan") |
 | 5 | Denetim notu "Destek rolü görüntüler; …" → "Rolünüz görüntüler; …" | bilinçli | dilim-06 PMarkalar notu (rol adından bağımsız); T-123 (5) |
-| 6 | Marka bilgileri satırları daha yüksek (kart ~40 px uzun); Kontör hareketleri başlık satırı ile tablo arasında ayrı zemin bandı | **karar: tasarıma dön** | Ölçü farkı; ortak liste/tablo bileşeni · **Karar (1 Ara 2026):** marka bilgileri satır yüksekliği tasarıma |
+| 6 | Marka bilgileri satırları daha yüksek (kart ~40 px uzun); Kontör hareketleri başlık satırı ile tablo arasında ayrı zemin bandı | **karar: tasarıma dön** | Ölçü farkı; ortak liste/tablo bileşeni · **Karar (1 Ara 2026):** marka bilgileri satır yüksekliği tasarıma · **Düzeltildi (1 Ara 2026):** bilgi satırı 41 px (`Brands.module.css` `.fact`); kenarsız kartta tablo ayrı bant olmadan (`Card.module.css` `.flush`) |
 
 ### PMarkalar
 
@@ -68,7 +68,7 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
 | 1 | Havale sekmesinde SMS gönderen adı satırı (Nail Studio Moda) yok; SMS sekmesine taşındı | bilinçli | T-126 (1) |
-| 2 | Kart genişliği: tasarımda kartlar ve sekme çizgisi ~1044 px'te biter (sağda boşluk) → uygulamada tam genişlik | **karar: tasarıma dön** | Belgede kayıt yok; tasarım okunabilir satır genişliği istemiş olabilir · **Karar (1 Ara 2026):** onay kartı genişliği ~1044 px ile sınırlı |
+| 2 | Kart genişliği: tasarımda kartlar ve sekme çizgisi ~1044 px'te biter (sağda boşluk) → uygulamada tam genişlik | **karar: tasarıma dön** | Belgede kayıt yok; tasarım okunabilir satır genişliği istemiş olabilir · **Karar (1 Ara 2026):** onay kartı genişliği ~1044 px ile sınırlı · **Düzeltildi (1 Ara 2026):** sekmeler, kartlar ve not en fazla 1044 px (`Approvals.module.css` `.queue`) |
 | 3 | 1. satır (kod tutan): tasarımda yalnız birincil "İncele" → uygulamada ikincil "İncele" + birincil "Eşleştir" | bilinçli | T-126 (2) |
 | 4 | 2. satır (Spa Moda): "Banka hareketlerinde ara" + "Eşleştir" → "İncele" + "Eşleştir"; ayrıca "Bankada eşleşen hareket var" rozeti eklendi | bilinçli | T-126 (2) |
 | 5 | 3. satır (Kontrol edin): "Banka hareketlerinde ara" + "Eşleştir" → "Banka hareketlerinde ara" + birincil "İncele" (listeden eşleştirme yok) | bilinçli | T-126 (2) |
@@ -90,8 +90,8 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 |---|---|---|---|
 | 1 | Karar kartına ikincil "Reddet" eklendi | bilinçli | T-126 (2) |
 | 2 | Uyuşmayan adaylarda "Kontrol edin" rozeti | bilinçli | KK3; dilim-06 POnayDetay notu |
-| 3 | Sütun oranı: tasarımda sol ~%45 / sağ ~%55 → uygulamada eşit iki sütun | **karar: tasarıma dön** | Belgede kayıt yok; sağ sütundaki aday satırları tasarımda daha geniş · **Karar (1 Ara 2026):** onay detayında sağ sütun geniş (~%45/%55) |
-| 4 | Karar kartının altında fazladan boşluk (kart ~50 px uzun) | **karar: tasarıma dön** | Küçük ölçü farkı · **Karar (1 Ara 2026):** karar kartı boşluğu tasarıma |
+| 3 | Sütun oranı: tasarımda sol ~%45 / sağ ~%55 → uygulamada eşit iki sütun | **karar: tasarıma dön** | Belgede kayıt yok; sağ sütundaki aday satırları tasarımda daha geniş · **Karar (1 Ara 2026):** onay detayında sağ sütun geniş (~%45/%55) · **Düzeltildi (1 Ara 2026):** sütunlar 5fr/6fr (`Approvals.module.css` `.detail`) |
+| 4 | Karar kartının altında fazladan boşluk (kart ~50 px uzun) | **karar: tasarıma dön** | Küçük ölçü farkı · **Karar (1 Ara 2026):** karar kartı boşluğu tasarıma · **Kalan (2 Ara 2026):** #201 yalnız sütun oranını değiştirdi; aday satırları ~6 px yüksek (`.candidate` padding), karar kartı alt boşluğu 24 px (tasarım ~18) |
 | 5 | Yer tutucular ("[AYLIK FİYAT]", "[FİYAT]") yerine tutar | bilinçli | dilim-06 POnayDetay notu; platform-panel AGENTS |
 
 ### PPlanlar
@@ -100,7 +100,7 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 |---|---|---|---|
 | 1 | "[AYLIK FİYAT]" → "Fiyat belirlenmedi" (küçük yazı); "[FİYAT]", "[DENEME KONTÖRÜ]" → "Belirlenmedi"; "[PLAN SINIRI]" → "Sınırsız" | bilinçli | T-126 (7); S-14 |
 | 2 | Kontör paketleri kartına kilitli "Paketleri düzenle" eklendi | bilinçli | T-126 (7) |
-| 3 | Plan adı (Tekil/Salon/Salon Plus) daha küçük yazı; özellik satırları daha sık | **karar: tasarıma dön** | Ölçü farkı; belgede kayıt yok · **Karar (1 Ara 2026):** plan kartı yazı ölçüleri tasarıma |
+| 3 | Plan adı (Tekil/Salon/Salon Plus) daha küçük yazı; özellik satırları daha sık | **karar: tasarıma dön** | Ölçü farkı; belgede kayıt yok · **Karar (1 Ara 2026):** plan kartı yazı ölçüleri tasarıma · **Düzeltildi (1 Ara 2026):** plan adı `yazi-bolum-basligi` (18/800), özellik satırları 38 px aralık (`Plans.module.css`) |
 | 4 | Salon planı "1 şube dahil, ek şube ücretli" → "1 şube"; Salon Plus'ta alt planın özellikleri de listeleniyor (6 satır) | bilinçli (veri) | `plans/labels.ts` veriden üretir (ek şube ücreti yoksa yazmaz); T-126 (7) |
 
 ## Tasarımda olmayan ekranlar
