@@ -3,10 +3,20 @@ import '@omvila/design-tokens/marka.css';
 import './global.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { preload } from 'react-dom';
 import { SiteFooter } from '@/components/SiteFooter';
+import { Motion } from '@/components/Motion';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeSync } from '@/components/ThemeSync';
 import { siteUrl } from '@/lib/site';
+
+// Yazı tipi ilk boyamadan önce gelsin: geç gelen yazı tipi (font-display: swap) satırları kaydırır (CLS).
+// fonts.css'in çıkardığı dosyayla aynı adres; ikinci indirme olmaz.
+const fontUrls = [
+  new URL('@omvila/design-tokens/fonts/PlusJakartaSans-Latin-Variable.woff2', import.meta.url).href,
+  new URL('@omvila/design-tokens/fonts/PlusJakartaSans-LatinExt-Variable.woff2', import.meta.url)
+    .href,
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -29,6 +39,7 @@ const themeScript =
   'matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  for (const href of fontUrls) preload(href, { as: 'font', type: 'font/woff2', crossOrigin: '' });
   return (
     <html lang="tr" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -36,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <ThemeSync />
+        <Motion />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />

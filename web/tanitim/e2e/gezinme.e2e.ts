@@ -7,7 +7,7 @@ test('masaüstü menüsü bölüme kaydırır ve panel adreslerine gider', async
   await menu.getByRole('link', { name: 'Nasıl çalışır' }).click();
   await expect(page).toHaveURL(/#nasil-calisir$/);
   await expect(
-    page.getByRole('heading', { name: 'Üç adımda ilk online randevu' }),
+    page.getByRole('heading', { name: 'Kapora doğrudan sizin hesabınıza geçer' }),
   ).toBeInViewport();
 
   await expect(page.getByRole('banner').getByRole('link', { name: 'Giriş yap' })).toHaveAttribute(
@@ -41,4 +41,34 @@ test('yasal bağlantılar yer tutucu sayfaya gider', async ({ page }) => {
   await page.getByRole('contentinfo').getByRole('link', { name: 'Kullanım koşulları' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Kullanım koşulları' })).toBeVisible();
   await expect(page.getByText('Bu sayfa hazırlanıyor.')).toBeVisible();
+});
+
+test('Fiyatlar ↔ Ana sayfa geçişinde üst menü yerinde kalır, bölümler kaydırınca belirir', async ({
+  page,
+}) => {
+  await page.goto('/');
+  // Motion bağlanınca html[data-reveal] konur; ondan önce kaydırmak gözlemciyi ıskalar.
+  await expect(page.locator('html')).toHaveAttribute('data-reveal', 'on');
+  const banner = page.getByRole('banner');
+  await page.mouse.wheel(0, 1600);
+  await expect(banner).toBeInViewport();
+  const card = page.locator('#ozellikler li').first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveAttribute('data-shown', '');
+  await expect(card).toHaveCSS('opacity', '1');
+  await page
+    .getByRole('navigation', { name: 'Ana menü' })
+    .getByRole('link', { name: 'Fiyatlar' })
+    .click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'İşletmenize göre plan' }),
+  ).toBeVisible();
+  await expect(banner).toBeInViewport();
+});
+
+test('hareket azaltılmışsa hiçbir bölüm gizlenmez', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveAttribute('data-reveal', /.*/);
+  await expect(page.locator('#nasil-calisir li').last()).toHaveCSS('opacity', '1');
 });

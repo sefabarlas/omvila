@@ -1,3 +1,32 @@
+/* Üst menü yapışıktır; sayfa kayınca alt çizgisi belirir (kaydırma zaman çizelgesi, desteklemeyende çizgi yok). */
+.bar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: var(--zemin);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--cizgi) var(--cizgi-gorunur, 0%), transparent);
+}
+
+@property --cizgi-gorunur {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes cizgi {
+  to {
+    --cizgi-gorunur: 100%;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .bar {
+    animation: cizgi linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 64px;
+  }
+}
+
 .header {
   position: relative;
   display: flex;
