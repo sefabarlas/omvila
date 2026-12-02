@@ -44,7 +44,7 @@ Bileşenler ortaktır ama iki uygulama farklı hissettirir:
 Plus Jakarta Sans, mobil ölçekte:
 
 - Sekme kök ekranlarında `buyuk-baslik` (34, 800, sıkı harf aralığı). Kaydırınca `ust-bar-basligi`na (17) küçülür.
-- Detay başlığı `baslik-1` (24), bölüm başlığı `baslik-2` (20), kart başlığı `baslik-3` (17).
+- Detay başlığı `baslik-1` (28, ExtraBold), alt sayfa başlığı ve kişi adı `alt-sayfa-basligi` (24, ExtraBold), bölüm başlığı `baslik-2` (20), boş durum başlığı `bos-durum-basligi` (22, ExtraBold), kart başlığı `baslik-3` (17).
 - Gövde `govde` (16), ikinci satır `ikincil` (14), buton `etiket` (16, 600).
 - Saat ve tutarlar `rakam`, bloktaki büyük sayılar `metrik` (36, 800). İkisi de tabular rakamlarla yazılır.
 - Bölüm başlıkları küçük gri etiket değil, 18px ExtraBold koyu başlıktır (`om-bolum`).
@@ -105,7 +105,7 @@ Bu bölüm `omvila-teknik-kurallar-ve-kisitlar.md` ile hizalanmıştır; panel s
 
 ## Boş durumlar
 - Listesi olan her ekranın bir boş hali vardır ve tuvalde dolu ekranın hemen sağında durur.
-- Yapı: 80px ikon kutusu (`zemin-secili` üzerinde `metin-marka`), tek satır başlık ("Henüz … yok"), ne zaman dolacağını anlatan bir cümle, varsa tek bir eylem.
+- Yapı: 80px ikon kutusu (`zemin-secili` üzerinde `metin-marka`), tek satır başlık ("Henüz … yok", `bos-durum-basligi` 22/28 ExtraBold; yatay boşluk 20), ne zaman dolacağını anlatan bir cümle, varsa tek bir eylem.
 - **Müşteri ilk girişi:** salon keşfi olmadığı için boş ekran ilk salonun nasıl ekleneceğini anlatır: "QR kodu okut" ve "Bağlantıyı yapıştır".
 - **Geçmişi olan ama yaklaşan randevusu olmayan kullanıcı** boş ekran görmez: son randevudan "Aynısını tekrar al" önerilir.
 - Boş ekranlarda sahte sayı veya rozet gösterilmez (sekme rozeti dahil).
