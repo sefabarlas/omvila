@@ -44,7 +44,9 @@
   margin: 0;
   font-size: var(--yazi-kart-basligi-boyut);
   line-height: var(--yazi-kart-basligi-satir);
-  font-weight: var(--yazi-kart-basligi-agirlik);
+
+  /* Tasarım kart başlıklarını ExtraBold çizer (16/800/-0.02em); 16 px kart başlığı tokenı yok, ağırlık bölüm başlığından. */
+  font-weight: var(--yazi-bolum-basligi-agirlik);
 }
 
 .muted {

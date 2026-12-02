@@ -82,6 +82,11 @@
   box-shadow: var(--golge-sm);
 }
 
+/* POnayDetay'da kutuyla biten kartlar (Dekont, havaleler, Karar) tasarımda altta 18 px boşluk bırakır (.card'ı ezmek için .detail altında). */
+.detail .snug {
+  padding-bottom: calc(var(--bosluk-4) + var(--bosluk-0-5));
+}
+
 /* POnayDetay: sol ~%45 (bildirim, dekont), sağ ~%55 (havaleler, karar). */
 .detail {
   display: grid;
@@ -109,7 +114,9 @@
   display: flex;
   gap: var(--bosluk-3);
   align-items: center;
-  padding: var(--bosluk-3) var(--bosluk-4);
+
+  /* Tasarımda satır 62 px: 2 px çerçeve + 10 px iç boşluk + ad (20) ve açıklama (18) satırları. */
+  padding: calc(var(--bosluk-2) + var(--bosluk-0-5)) var(--bosluk-4);
   border: 2px solid transparent;
   border-radius: var(--kose-lg);
   background: var(--zemin-ikincil);
@@ -137,11 +144,13 @@
   min-width: 0;
   color: var(--metin-ikincil);
   font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
 }
 
 .candidateText strong {
   color: var(--metin);
   font-size: var(--yazi-govde-boyut);
+  line-height: var(--yazi-govde-satir);
 }
 
 .amount {
