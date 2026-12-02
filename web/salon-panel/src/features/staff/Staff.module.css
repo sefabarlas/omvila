@@ -152,8 +152,10 @@
 
 .panelTitle {
   margin: 0;
-  font-size: var(--yazi-bolum-basligi-boyut);
-  font-weight: var(--yazi-bolum-basligi-agirlik);
+  font-size: var(--yazi-kart-basligi-boyut);
+  line-height: var(--yazi-kart-basligi-satir);
+  font-weight: var(--yazi-kart-basligi-agirlik);
+  letter-spacing: var(--yazi-kart-basligi-harf);
 }
 
 .list {

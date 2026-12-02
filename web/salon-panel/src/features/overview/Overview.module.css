@@ -13,11 +13,22 @@
   margin-bottom: var(--bosluk-3);
 }
 
+/* Kart başlığı (GenelBakis: "Dikkat isteyenler", "Gün akışı", "Bu hafta doluluk"). */
 .listTitle {
+  margin: 0;
+  font-size: var(--yazi-kart-basligi-boyut);
+  line-height: var(--yazi-kart-basligi-satir);
+  font-weight: var(--yazi-kart-basligi-agirlik);
+  letter-spacing: var(--yazi-kart-basligi-harf);
+}
+
+/* Kurulum listesinin başlığı bölüm başlığı ölçüsünde (KayitKurulum: "İlk randevunuza 4 adım"). */
+.checklistTitle {
   margin: 0;
   font-size: var(--yazi-bolum-basligi-boyut);
   line-height: var(--yazi-bolum-basligi-satir);
   font-weight: var(--yazi-bolum-basligi-agirlik);
+  letter-spacing: var(--yazi-bolum-basligi-harf);
 }
 
 .progress {

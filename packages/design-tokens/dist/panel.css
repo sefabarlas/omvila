@@ -177,10 +177,10 @@
   --yazi-bolum-basligi-satir: 26px;
   --yazi-bolum-basligi-agirlik: 800;
   --yazi-bolum-basligi-harf: -0.02em;
-  --yazi-kart-basligi-boyut: 15px;
+  --yazi-kart-basligi-boyut: 16px;
   --yazi-kart-basligi-satir: 22px;
-  --yazi-kart-basligi-agirlik: 700;
-  --yazi-kart-basligi-harf: normal;
+  --yazi-kart-basligi-agirlik: 800;
+  --yazi-kart-basligi-harf: -0.02em;
   --yazi-metrik-boyut: 32px;
   --yazi-metrik-satir: 38px;
   --yazi-metrik-agirlik: 800;

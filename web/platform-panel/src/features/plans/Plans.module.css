@@ -120,6 +120,7 @@
   margin-bottom: var(--bosluk-3);
   font-size: var(--yazi-kart-basligi-boyut);
   font-weight: var(--yazi-kart-basligi-agirlik);
+  letter-spacing: var(--yazi-kart-basligi-harf);
 }
 
 .fieldGrid {

@@ -14,12 +14,13 @@
   align-items: center;
 }
 
+/* Araç çubuğundaki tarih başlığı ("Salı, 25 Kasım", "24–29 Kasım") ekranlarda bölüm başlığı ölçüsünde (18/800). */
 .heading {
   margin: 0 0 0 var(--bosluk-2);
-  font-size: var(--yazi-kart-basligi-boyut);
-  line-height: var(--yazi-kart-basligi-satir);
-  font-weight: var(--yazi-kart-basligi-agirlik);
-  letter-spacing: var(--yazi-kart-basligi-harf);
+  font-size: var(--yazi-bolum-basligi-boyut);
+  line-height: var(--yazi-bolum-basligi-satir);
+  font-weight: var(--yazi-bolum-basligi-agirlik);
+  letter-spacing: var(--yazi-bolum-basligi-harf);
 }
 
 .staffSelect {

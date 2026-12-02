@@ -95,12 +95,16 @@ export interface SettingsCardProps {
   description?: string;
   /** Başlığın sağında küçük gösterge (personel saatlerinde "Takvim rengi"). */
   aside?: ReactNode;
+  /** Başlık kart başlığı ölçüsünde (personel ekranındaki saat kartı; ayarlarda bölüm başlığı ölçüsü). */
+  compactTitle?: boolean | undefined;
   children: ReactNode;
 }
 
 /** Başlıklı ayar kartı (Marka, İletişim, Online randevu…). */
-export function SettingsCard({ title, description, aside, children }: SettingsCardProps) {
-  const heading = <h2 className={styles.cardTitle}>{title}</h2>;
+export function SettingsCard({ title, description, aside, compactTitle, children }: SettingsCardProps) {
+  const heading = (
+    <h2 className={compactTitle ? styles.cardTitleCompact : styles.cardTitle}>{title}</h2>
+  );
   return (
     <section className={styles.card} aria-label={title}>
       <div className={styles.cardHead}>
