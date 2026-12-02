@@ -1,4 +1,4 @@
-import logoUrl from '@omvila/design-tokens/assets/logos/omvila-logo-yatay-ters.svg';
+import emblemUrl from '@omvila/design-tokens/assets/logos/omvila-amblem-ters.svg';
 import type { ReactNode } from 'react';
 import styles from './AuthLayout.module.css';
 
@@ -14,7 +14,10 @@ export function AuthLayout({ children, sloganTitle, sloganText }: AuthLayoutProp
   return (
     <div className={styles.layout}>
       <aside className={styles.brand} aria-hidden="true">
-        <img className={styles.logo} src={logoUrl} alt="" />
+        <div className={styles.logo}>
+          <img className={styles.emblem} src={emblemUrl} alt="" />
+          <span className={styles.wordmark}>OMVILA</span>
+        </div>
         <div className={styles.shapes}>
           <span className={`${styles.shape ?? ''} ${styles.shapeKum ?? ''}`} />
           <span className={`${styles.shape ?? ''} ${styles.shapeVurgu ?? ''}`} />

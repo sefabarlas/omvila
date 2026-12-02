@@ -91,7 +91,7 @@ Kaynak: `design/ekranlar/platform-paneli/*.png` ↔ `web/platform-panel/e2e-resu
 | 1 | Karar kartına ikincil "Reddet" eklendi | bilinçli | T-126 (2) |
 | 2 | Uyuşmayan adaylarda "Kontrol edin" rozeti | bilinçli | KK3; dilim-06 POnayDetay notu |
 | 3 | Sütun oranı: tasarımda sol ~%45 / sağ ~%55 → uygulamada eşit iki sütun | **karar: tasarıma dön** | Belgede kayıt yok; sağ sütundaki aday satırları tasarımda daha geniş · **Karar (1 Ara 2026):** onay detayında sağ sütun geniş (~%45/%55) · **Düzeltildi (1 Ara 2026):** sütunlar 5fr/6fr (`Approvals.module.css` `.detail`) |
-| 4 | Karar kartının altında fazladan boşluk (kart ~50 px uzun) | **karar: tasarıma dön** | Küçük ölçü farkı · **Karar (1 Ara 2026):** karar kartı boşluğu tasarıma · **Kalan (2 Ara 2026):** #201 yalnız sütun oranını değiştirdi; aday satırları ~6 px yüksek (`.candidate` padding), karar kartı alt boşluğu 24 px (tasarım ~18) |
+| 4 | Karar kartının altında fazladan boşluk (kart ~50 px uzun) | **karar: tasarıma dön** | Küçük ölçü farkı · **Karar (1 Ara 2026):** karar kartı boşluğu tasarıma · **Düzeltildi (2 Ara 2026):** aday satırı 68 → 62 px (10 px iç boşluk, ad 20 ve açıklama 18 px satır; `Approvals.module.css` `.candidate`); Dekont, havaleler ve Karar kartlarının alt boşluğu 24 → 18 px (`.snug`, `PaymentNoticePage.tsx`) |
 | 5 | Yer tutucular ("[AYLIK FİYAT]", "[FİYAT]") yerine tutar | bilinçli | dilim-06 POnayDetay notu; platform-panel AGENTS |
 
 ### PPlanlar

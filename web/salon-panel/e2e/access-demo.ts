@@ -131,10 +131,56 @@ export async function rolesDemo(page: Page) {
   await fulfill(page, /\/api\/v1\/manage\/roles$/, () => matrix);
 }
 
+const interval = (start: string, end: string) => ({ start, end });
+/** Tasarımdaki çalışma saatleri (salon-paneli/Personel): Pazartesi ve Pazar kapalı, Sal–Cuma öğle arası. */
+const designHours = {
+  days: [
+    ...[2, 3, 4].map((dayOfWeek) => ({
+      dayOfWeek,
+      intervals: [interval('10:00', '13:00'), interval('13:45', '19:00')],
+    })),
+    { dayOfWeek: 5, intervals: [interval('10:00', '14:00'), interval('14:45', '20:00')] },
+    { dayOfWeek: 6, intervals: [interval('09:00', '18:00')] },
+  ],
+};
+
+/**
+ * Personel ayrıntısı: Prism örneğinin ad alanları ("string") ve şubesi listeyle eşleşmediği için kişi listedeki
+ * kayıttan, saatler tasarımdan; prim oranları ve Google Takvim durumu Prism örneğinden.
+ */
+async function staffDetail(page: Page) {
+  await page.route(/\/api\/v1\/manage\/staff\/[^/?]+$/, async (route) => {
+    if (route.request().method() !== 'GET') {
+      await route.fallback();
+      return;
+    }
+
+    const id = /staff\/([^/?]+)$/.exec(route.request().url())?.[1];
+    const summary = staff.find((s) => s.id === id);
+    if (!summary) {
+      await route.fallback();
+      return;
+    }
+
+    const response = await route.fetch();
+    const detail = (await response.json()) as Record<string, unknown>;
+    await route.fulfill(
+      corsJson({
+        ...detail,
+        ...summary,
+        phoneMasked: null,
+        bio: null,
+        workingHours: [{ branchId: kadikoy, hours: designHours }],
+      }),
+    );
+  });
+}
+
 /** Personel: dört kişi; seçili kişi (Defne Kaya) oturumdaki kullanıcı, Google Takvim bağlı (Prism örneği). */
 export async function staffDemo(page: Page) {
   await ownerSession(page);
   await fulfill(page, /\/api\/v1\/manage\/staff(\?.*)?$/, () => ({ items: staff }));
+  await staffDetail(page);
 }
 
 /** PersonelBos: yalnız işletme sahibi (Defne Kaya, oturumdaki kullanıcı). */

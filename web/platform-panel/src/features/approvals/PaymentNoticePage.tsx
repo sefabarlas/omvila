@@ -133,7 +133,10 @@ function Receipt({ notice }: { notice: NoticeDetail }) {
   };
 
   return (
-    <section className={cardStyles.card} aria-labelledby="dekont-baslik">
+    <section
+      className={`${cardStyles.card ?? ''} ${styles.snug ?? ''}`}
+      aria-labelledby="dekont-baslik"
+    >
       <div className={cardStyles.cardHead}>
         <h2 id="dekont-baslik" className={cardStyles.cardTitle}>
           Dekont
@@ -202,7 +205,10 @@ function Decision({ notice, onRefresh }: { notice: NoticeDetail; onRefresh: () =
 
   return (
     <>
-      <section className={cardStyles.card} aria-labelledby="havaleler-baslik">
+      <section
+        className={`${cardStyles.card ?? ''} ${styles.snug ?? ''}`}
+        aria-labelledby="havaleler-baslik"
+      >
         <div className={cardStyles.cardHead}>
           <h2 id="havaleler-baslik" className={cardStyles.cardTitle}>
             OMVILA hesabına gelen havaleler
@@ -243,7 +249,10 @@ function Decision({ notice, onRefresh }: { notice: NoticeDetail; onRefresh: () =
           </fieldset>
         )}
       </section>
-      <section className={cardStyles.card} aria-labelledby="karar-baslik">
+      <section
+        className={`${cardStyles.card ?? ''} ${styles.snug ?? ''}`}
+        aria-labelledby="karar-baslik"
+      >
         <div className={cardStyles.cardHead}>
           <h2 id="karar-baslik" className={cardStyles.cardTitle}>
             Karar
