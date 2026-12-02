@@ -32,6 +32,16 @@ Eski hesaptaki tasarım sohbetinde alınan kararlar, gerekçeleri ve çalışma 
 - Sitenin menüsündeki Özellikler / Nasıl çalışır aynı sayfada bölüme kaydırır.
 - Bilinmeyen değerler her yerde aynı yer tutucuyla yazılır: [AYLIK FİYAT], [FİYAT], [PLAN SINIRI], [DENEME KONTÖRÜ], [KDV NOTU], [OMVILA ŞİRKET UNVANI], [OMVILA IBAN]. Değer gelince hepsi birlikte değiştirilir.
 
+### Tanıtım sitesi yenilemesi (3 Aralık 2026)
+
+Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastirmasi.md) § 9.
+- Açılış başlığı "Saatiniz boş kalmasın"; slogan "Her randevu tek yerde." logo yanında ve alt bilgide.
+- Açılışta "Örnek sayfayı aç": canlıda gerçek kişi içermeyen demo salon; talepleri kimseye SMS göndermez (demo kipi ayrı geliştirme işi).
+- Planlar işletme büyüklüğüne (personel, şube) göre ayrılır, özellik kapatılmaz. "Öncelikli destek" kaldırılır.
+- Fiyat büyük rakamla KDV hariç, altında küçük "KDV dahil" tutar. Fiyatlar sayfasında ilk aşamada SMS maliyet hesaplayıcısı.
+- Görsel yön (sakin ürün vitrini, editoryal fotoğraf, koyu marka blokları) tuvalde üç alternatif olarak çalışıldıktan sonra seçilir.
+- İkinci aşama sayfalar sırayla: kapora → işletme türü sayfaları → müşteriler için.
+
 ## Yazılım kararları (Kasım 2026)
 
 - Eski backend bırakıldı; **.NET ile sıfırdan** yazılacak.

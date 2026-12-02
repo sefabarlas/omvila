@@ -1,6 +1,6 @@
 # Tanıtım sitesi: rakip site araştırması ve yenileme önerisi
 
-Durum: **öneri**. Ürün sahibinin onayını bekliyor. Bu belge kodu, tasarım tuvalini ve `docs/urun/` belgelerini değiştirmez. Akış ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)): öneri onaylanır → tanıtım sitesi tuvali (https://claude.ai/artifact/LnTAHG6NQEwMFyaNT8Mdn8) ayrı oturumda güncellenir ve görüntüler `design/ekranlar/tanitim-sitesi/`'ne alınır → `web/tanitim` en son değişir.
+Durum: **onaylandı** (ürün sahibi, 3 Aralık 2026; kararlar § 9). Görsel yön tuvaldeki üç alternatiften sonra seçilecek. Bu belge kodu, tasarım tuvalini ve `docs/urun/` belgelerini değiştirmez. Akış ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)): öneri onaylanır → tanıtım sitesi tuvali (https://claude.ai/artifact/LnTAHG6NQEwMFyaNT8Mdn8) ayrı oturumda güncellenir ve görüntüler `design/ekranlar/tanitim-sitesi/`'ne alınır → `web/tanitim` en son değişir.
 
 Erişim tarihi: tüm rakip sayfaları için **2026-12-02**. Rakiplerde hesap açılmadı, form doldurulmadı, deneme başlatılmadı, iletişime geçilmedi. Ekran görüntüsü depoya konmadı; görsel dil tarif edildi. Rakip metinlerinden alıntılar 15 kelimeyi geçmez ve kaynağı yazılıdır; geri kalanı özettir. Fiyatlar [fiyat araştırmasından](https://github.com/sefabarlas/omvila/pull/252) (`docs/fiyatlandirma/rakip-arastirmasi.md`) ve bu incelemede sayfada görülenden alınmıştır.
 
@@ -194,7 +194,7 @@ Her satır kod veya belgeyle kontrol edildi. "Sitede söylenebilir" sütunu, can
 | **WhatsApp yok** (ürün kuralı 3) | Altı rakip ana vaat yapıyor | Saldırmadan, SSS'de açık cevap (§ 4.7). WhatsApp karşıtlığı yazılmaz; ileride gelirse metin yanlış kalır |
 | **Kartla kapora yok** | Fresha, Piyzi (ödeme kuruluşu) | Güç olarak anlatılır: komisyon yok, para salonun hesabında, Türkiye'de kapora zaten havaleyle alınıyor (KARAR-GUNLUGU) |
 | **Plan özellikleri kodda kapatılmıyor;** planları yalnız personel ve şube sınırı ayırıyor | Piyzi SSS'de bunu açıkça söylüyor | Mevcut plan kartlarındaki "Kapıda sıra ve bekleme listesi" (Salon), "Paketler, kasa ve prim" (Salon), "Şubeler arası rapor" (Salon Plus) Tekil'de yokmuş izlenimi veriyor; **bu doğru değil.** Öneri § 5.3 |
-| **"Öncelikli destek"** bir hizmet sözü; ölçülebilir karşılığı (destek kanalı, yanıt süresi) tanımlı değil | — | Ürün sahibi tanımlayana kadar plan kartından çıkarılır (§ 5.3) |
+| **"Öncelikli destek"** bir hizmet sözü; ölçülebilir karşılığı (destek kanalı, yanıt süresi) tanımlı değil | — | Plan kartından kaldırılır (karar § 9.4) |
 | **Kanıt yok** (henüz yayında değil) | Çoğu rakipte de yok | Uydurulmaz; gerçek ekran + kayıtsız demo. İlk salonlar izin verirse adlı yorum sonra eklenir (yeni karar) |
 | **Mağaza uygulamaları henüz yayında değil** (K4) | Rakiplerde mağaza rozeti var | Rozet yalnız yayından sonra; o zamana kadar "telefonunuzdan" ifadesi ve ekran görüntüsü |
 | **Kartla abonelik ödemesi yok** (T-06) | UsualBook, Randevu Servisi kartla | Fiyat sayfasında "havale/EFT ile ödersiniz"; `cardPaymentEnabled` açılınca metin değişir |
@@ -257,7 +257,7 @@ Her bölüm: amaç, içerik, metin taslağı, ekran, öncelik. Ekran yolları `d
   - Alt satır: 14 gün ücretsiz · Kart gerekmez · Telefonla giriş
 - **Seçenek B:** Başlık "Her randevu tek yerde" (slogan), alt metin aynı.
 - **Seçenek C:** Mevcut "Randevularınız kendiliğinden dolsun" korunur, alt metin yukarıdaki gibi yenilenir.
-- **"Örnek sayfayı aç":** demo salonun herkese açık rezervasyon sayfası (UsualBook/RandevuNet fikri). **Karar gerekir:** üretimde gerçek kişi içermeyen bir demo marka ve gelen taleplerin kimseye SMS göndermemesi (sahte telefon veya demo kipi). Karar çıkmazsa ikincil buton "Nasıl çalışır?" kalır.
+- **"Örnek sayfayı aç":** demo salonun herkese açık rezervasyon sayfası (UsualBook/RandevuNet fikri). **Karar (§ 9.2): açılır.** Üretimde gerçek kişi içermeyen bir demo marka ve gelen taleplerin kimseye SMS göndermemesi (demo kipi; yeni geliştirme). Demo kipi bitene kadar ikincil buton "Nasıl çalışır?" kalır.
 
 #### B2. Güven şeridi (P1, yeni)
 - **Amaç:** Rakiplerin logo/sayı şeridinin yerine doğrulanabilir sözler.
@@ -383,7 +383,7 @@ Kod planları yalnız personel ve şube sınırıyla ayırıyor (`Plan.Features`
 
 Kartların altında tek satır: **"Bütün planlarda: online randevu, hatırlatma, kapora takibi, bekleme listesi, kapıda sıra, paketler, kasa, raporlar, OMVILA İşletme ve müşteri uygulaması."**
 
-"Şubeler arası rapor" ve "Şube yöneticisi rolü" Salon Plus'a yazılabilir, çünkü birden çok şube yalnız bu planda açılabiliyor; özellik kapatılmadan doğru kalır. "Öncelikli destek" ürün sahibi destek düzeyini (kanal, süre) tanımlayana kadar kaldırılır.
+"Şubeler arası rapor" ve "Şube yöneticisi rolü" Salon Plus'a yazılabilir, çünkü birden çok şube yalnız bu planda açılabiliyor; özellik kapatılmadan doğru kalır. "Öncelikli destek" kaldırılır (karar § 9.4).
 
 **Seçenek B:** `Plan.Features` bayrakları kodda uygulanır (fiyat araştırması § 5.6), site mevcut ayrımı korur. Yeni geliştirme ve ürün kararı gerekir; canlıya çıkışı geciktirir. Önerilmez.
 
@@ -439,7 +439,7 @@ Kurallar: sitedeki görüntüler tasarım PNG'leri değil, ürünün Playwright/
 - Bölümler `zemin` ve `zemin-marka` (koyu petrol) arasında ritimle değişir; zincir (B3) ve kapanış koyu blokta, mercan yalnız adım numaralarında.
 - Artı: güçlü, "ciddi yazılım" havası, Piyzi'nin koyu sektör sayfalarına benzer kalite. Eksi: koyu temada blok ayrımı zayıflar (ek kontrast işi), uzun sayfada ağır.
 
-Öneri: **A** ile başlanır; işletme türü sayfaları (P2) gelince B'nin fotoğraf öğesi yalnız o sayfalarda değerlendirilir.
+Öneri: **A** ile başlanır; işletme türü sayfaları (P2) gelince B'nin fotoğraf öğesi yalnız o sayfalarda değerlendirilir. **Karar (§ 9.7):** üçü de tuvalde alternatif olarak çalışılır, seçim ondan sonra.
 
 ---
 
@@ -454,19 +454,20 @@ Kurallar: sitedeki görüntüler tasarım PNG'leri değil, ürünün Playwright/
 - Kartla abonelik (T-06'ya kadar), mağaza rozeti (K4'e kadar), Google Takvim (K7'ye kadar).
 - Rakip adıyla karşılaştırma sayfası (hukuk riski, metnin eskimesi).
 
-## 9. Karar bekleyen noktalar (ürün sahibi)
-1. **Açılış başlığı:** A "Saatiniz boş kalmasın" (önerilen) / B "Her randevu tek yerde" / C mevcut.
-2. **Kayıtsız örnek sayfa:** üretimde demo marka açılsın mı, gelen talepler nasıl susturulsun? (§ 4.2 B1)
-3. **Plan kartları:** sınıra göre ayırma (A, önerilen) mı, özellik bayraklarını kodda uygulama (B) mı? (§ 5.3)
-4. **"Öncelikli destek":** tanımlanacak mı, kaldırılacak mı?
-5. **KDV gösterimi:** büyük rakam hariç + küçük satırda dahil (önerilen) mı, tersi mi?
-6. **SMS hesaplayıcı:** P1'de mi? Yeni bileşen (kaydırıcı) tasarım sistemine eklenir.
-7. **Görsel yön:** A (önerilen) / B / C.
-8. **İkinci aşama sayfalar:** `/kapora/`, işletme türü sayfaları, `/musteriler/` — hangileri, hangi sırayla?
-9. **`pricing.json` genişletmesi:** `yearlyPriceMinor`, `staffLimit`, `includedBranchCount`, `extraBranchPriceMinor`, `trialCredits`, `vatRatePercent` alanları (kod oturumunda; tuval onayından sonra).
+## 9. Kararlar (ürün sahibi, 3 Aralık 2026)
+1. **Açılış başlığı:** A, "Saatiniz boş kalmasın". Birleşik başlık ("Her randevu tek yerde, hiçbir saat boş kalmasın") da değerlendirildi; başlık tek söz taşısın diye seçilmedi. Slogan "Her randevu tek yerde." logo yanında ve alt bilgide kalır.
+2. **Kayıtsız örnek sayfa:** evet. Canlıda gerçek kişi içermeyen bir demo salon açılır, açılışta "Örnek sayfayı aç" butonu yer alır; demo salondan gelen talepler kimseye SMS göndermez. **Yeni geliştirme gerektirir** (demo kipi: talep kaydı, bildirim ve kontör davranışı); tasarım ve kod bu iş bitmeden butonu yayına almaz.
+3. **Plan kartları:** A, işletme büyüklüğüne (personel, şube) göre ayrılır; özellik kapatılmaz. Gerekçe ürün kararıdır, geliştirme maliyeti değil: kapora ve bekleme listesi ayırt edici değerdir ve en çok tek kişilik işletmeye yarar; prim, roller ve şubeler arası rapor ekip ve birden çok şube olmadan zaten anlamsızdır; deneme sonrası plan düşüren işletme özellik kaybetmez. `Plan.Features` bayrakları kodda uygulanmaz.
+4. **"Öncelikli destek":** kaldırılır; Salon Plus kartında yerine "Şube yöneticisi rolü".
+5. **KDV gösterimi:** büyük rakam KDV hariç, altında küçük satır "KDV dahil …".
+6. **SMS hesaplayıcı:** ilk aşamada (P1). Kaydırıcı bileşeni tasarım sistemine tuvalde eklenir.
+7. **Görsel yön:** henüz seçilmedi. A, B ve C tanıtım sitesi tuvalinde alternatif olarak çalışılır (en az açılış ve Fiyatlar, açık ve koyu); seçim ondan sonra.
+8. **İkinci aşama sayfalar:** üçü de yapılır, bu sırayla: `/kapora/` → işletme türü sayfaları → `/musteriler/`.
+9. **`pricing.json` genişletmesi:** evet (`yearlyPriceMinor`, `staffLimit`, `includedBranchCount`, `extraBranchPriceMinor`, `trialCredits`, `vatRatePercent`); kod oturumunda, tuval onayından sonra.
 
 ## 10. Sonraki adımlar
-1. Ürün sahibi § 9'u karara bağlar.
-2. Tasarım oturumu: tanıtım sitesi tuvalinde Main ve Fiyatlar (açık/koyu, masaüstü/mobil) güncellenir; yeni bölümler (güven şeridi, zincir, veri, fiyat özeti, hesaplayıcı, karşılaştırma) eklenir; görüntüler `design/ekranlar/tanitim-sitesi/`'ne alınır.
+1. Tasarım oturumu: tanıtım sitesi tuvalinde üç görsel yön (A, B, C) alternatif olarak çalışılır; ürün sahibi birini seçer.
+2. Seçilen yönle Main ve Fiyatlar (açık/koyu, masaüstü/mobil) tamamlanır; yeni bölümler (güven şeridi, zincir, veri, fiyat özeti, hesaplayıcı, karşılaştırma) eklenir; görüntüler `design/ekranlar/tanitim-sitesi/`'ne alınır.
 3. Kod oturumu: `pricing.json` (onaylı fiyatlar + yeni alanlar), `site.json` (hesaplayıcı varsayımları), yeni webp ekranlar, bölümler; e2e ekranları ve Lighthouse.
-4. P2 sayfaları ayrı tuval turu ve PR'larla.
+4. Demo kipi (karar 2) ayrı geliştirme işi; "Örnek sayfayı aç" butonu o iş bitince yayına girer.
+5. İkinci aşama sayfalar sırayla, ayrı tuval turu ve PR'larla: `/kapora/` → işletme türü sayfaları → `/musteriler/`.
