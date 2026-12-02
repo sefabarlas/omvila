@@ -40,6 +40,7 @@
   font-size: var(--yazi-kart-basligi-boyut);
   font-weight: var(--yazi-kart-basligi-agirlik);
   line-height: var(--yazi-kart-basligi-satir);
+  letter-spacing: var(--yazi-kart-basligi-harf);
 }
 
 .muted {
