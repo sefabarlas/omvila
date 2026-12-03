@@ -50,6 +50,22 @@
 	reverse_proxy tanitim:8080
 }
 
+# Açılışa kadar çıplak alan adı "Yakında yayında" sayfasını gösterir (T-153). Kök /yakinda/'ya yeniden yazılır;
+# sayfanın kullandığı dosyalar (Next, ürün görselleri, yasal yer tutucular) açıktır, diğer yollar köke döner.
+# DNS: omvila.com.tr ve www için sunucunun IP'sine A kaydı, proxy kapalı (sertifikayı Caddy alır).
+{$YAKINDA_HOST:omvila.com.tr} {
+	import common
+	@root path /
+	rewrite @root /yakinda/
+	@other not path / /yakinda/* /_next/* /ekranlar/* /yasal/* /icon.svg /favicon.ico /robots.txt
+	redir @other / 302
+	reverse_proxy tanitim:8080
+}
+
+www.{$YAKINDA_HOST:omvila.com.tr} {
+	redir https://{$YAKINDA_HOST:omvila.com.tr}{uri} 302
+}
+
 # SMS günlüğü sayfası API kapsayıcısında sunulur (sahte sağlayıcının infra.dev_sms_log kayıtları).
 # SMS_LOG_PATH: API'deki yol (/dev/sms; Sms:DevLog ayarları, T-76).
 {$SMS_HOST:sms.test.omvila.com.tr} {
