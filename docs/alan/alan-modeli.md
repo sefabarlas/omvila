@@ -50,7 +50,7 @@ Backend modüler monolittir. Her modül kendi PostgreSQL şemasına (schema) sah
 | Reviews | `reviews` | Review, ReviewInvitation |
 | Notifications | `notifications` | NotificationOutbox, InAppNotification, NotificationTemplate, BrandSmsSender, CreditTransaction, NotificationPreference, Device |
 | Integrations | `integrations` | CalendarLink, AppointmentCalendarSync |
-| Platform | `platform` | Plan, CreditPackage, Subscription, SubscriptionInvoice, PaymentNotice, PlatformBankTransaction, AuditLog |
+| Platform | `platform` | Plan, CreditPackage, Subscription, SubscriptionInvoice, PaymentNotice, PlatformBankTransaction, AuditLog, LaunchNotification |
 
 Ortak altyapı tabloları (modül değil): `infra.job_runs` (zamanlanmış iş kayıtları), `infra.idempotency_keys`, `infra.outbox_events` (modüller arası olaylar).
 

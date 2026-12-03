@@ -2867,6 +2867,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/launch-notifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Açılışta haber al ("Haber al")
+         * @description "Yakında yayında" ekranının formu (design/ekranlar/tanitim-sitesi/Yakinda.png). Giriş istemez. Adres kırpılıp küçük harfe çevrilerek
+         *     saklanır. Aynı adres yeniden gelirse yeni kayıt açılmaz ve yanıt yine 204'tür: adresin kayıtlı olup olmadığı belli edilmez.
+         *     consent true olmalıdır ("Açılış duyurusu için e-posta almayı kabul ediyorum."); değilse 400 validation_failed (consent required).
+         *     Biçim hatası 400 validation_failed (email invalid_format / too_long). İstemci IP'si başına hız sınırı: 429 rate_limited.
+         *     Adres yalnız açılış duyurusu için kullanılır; günlüğe yazılmaz (docs/acik-sorular.md T-153).
+         */
+        post: operations["publicCreateLaunchNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/auth/otp/request": {
         parameters: {
             query?: never;
@@ -6631,6 +6655,18 @@ export interface components {
                 /** Format: date-time */
                 createdUtc: string;
             };
+        };
+        PublicLaunchNotificationCreate: {
+            /**
+             * Format: email
+             * @description "E-posta adresiniz"
+             */
+            email: string;
+            /**
+             * @description "Açılış duyurusu için e-posta almayı kabul ediyorum." onay kutusu; true olmalıdır
+             * @example true
+             */
+            consent: boolean;
         };
         PublicReviewCreate: {
             /** @example 4 */
@@ -15837,6 +15873,39 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
+        };
+    };
+    publicCreateLaunchNotification: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "email": "defne@kuafordefne.com",
+                 *       "consent": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["PublicLaunchNotificationCreate"];
+            };
+        };
+        responses: {
+            /** @description Kayıt alındı (adres yeni ya da zaten kayıtlı) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     meRequestOtp: {

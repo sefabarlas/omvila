@@ -64,6 +64,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Onay kuyrukları | `PaymentNotice` + `BrandSmsSender` (Pending) | |
 | Özel gün / Kapalı gün | `WorkingHoursOverride` | |
 | İzin / tatil (personel) | `TimeOff` | |
+| Açılış duyurusu kaydı ("Haber al") | `LaunchNotification` | Yakında yayında sayfasında bırakılan e-posta; markaya ait değil (Platform, T-153) |
 
 ## Randevu durumları
 
