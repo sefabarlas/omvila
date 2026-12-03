@@ -42,6 +42,8 @@ x-api-env: &api-env
   Tenancy__BookingPageBaseUrl: ${RANDEVU_URL:-https://randevu.test.omvila.com.tr}/
   Cors__Surfaces__Manage__Origins__0: ${SALON_URL:-https://salon.test.omvila.com.tr}
   Cors__Surfaces__Public__Origins__0: ${RANDEVU_URL:-https://randevu.test.omvila.com.tr}
+  # Tanıtım sitesinin "Yakında yayında" formu (publicCreateLaunchNotification; T-153).
+  Cors__Surfaces__Public__Origins__1: ${WWW_URL:-https://www.test.omvila.com.tr}
   # Platform paneli kökeni (admin yüzeyi; T-119, T-123).
   Cors__Surfaces__Admin__Origins__0: ${ADMIN_URL:-https://admin.test.omvila.com.tr}
   # İstemci IP'si ve şeması Caddy'nin X-Forwarded-For/-Proto başlıklarından (OTP IP sınırı, T-07). Yalnız iç ağdan
@@ -166,6 +168,7 @@ services:
       args:
         NEXT_PUBLIC_SITE_URL: ${WWW_URL:-https://www.test.omvila.com.tr}
         NEXT_PUBLIC_PANEL_URL: ${SALON_URL:-https://salon.test.omvila.com.tr}
+        NEXT_PUBLIC_API_URL: ${API_URL:-https://api.test.omvila.com.tr}
         NEXT_PUBLIC_NOINDEX: ${SITE_NOINDEX:-true}
     restart: unless-stopped
 

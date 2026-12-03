@@ -23,6 +23,8 @@ internal sealed class PlatformDbContext(DbContextOptions<PlatformDbContext> opti
 
     public DbSet<PlatformBankTransaction> BankTransactions => Set<PlatformBankTransaction>();
 
+    public DbSet<LaunchNotification> LaunchNotifications => Set<LaunchNotification>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);

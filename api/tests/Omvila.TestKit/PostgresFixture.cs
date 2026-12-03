@@ -177,6 +177,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Platform:PaymentNoticeMatchBusinessDays"] = "1",
         ["Platform:AdvanceSubscriptionStatusesIntervalMinutes"] = "60",
         ["Platform:BankImportMaxBytes"] = "65536",
+        ["Platform:LaunchNotificationMaxPerIpPerHour"] = "10",
         ["Platform:BankImportMaxRows"] = "50",
         ["Platform:SeedCreditPackages:0:Code"] = "starter",
         ["Platform:SeedCreditPackages:0:Name"] = "Başlangıç",
