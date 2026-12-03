@@ -149,9 +149,11 @@ class _GirisEkraniState extends ConsumerState<GirisEkrani> {
                   Text.rich(
                     TextSpan(
                       children: [
-                        const TextSpan(text: 'Devam ederek '),
+                        const TextSpan(
+                          text: 'Kişisel verilerinizin nasıl işlendiğini ',
+                        ),
                         TextSpan(
-                          text: 'aydınlatma metnini',
+                          text: 'aydınlatma metninde',
                           recognizer: hasPrivacyLink ? _privacyTap : null,
                           style: hasPrivacyLink
                               ? TextStyle(
@@ -161,7 +163,7 @@ class _GirisEkraniState extends ConsumerState<GirisEkrani> {
                                 )
                               : null,
                         ),
-                        const TextSpan(text: ' okuduğunuzu onaylarsınız.'),
+                        const TextSpan(text: ' anlatıyoruz.'),
                       ],
                     ),
                     textAlign: TextAlign.center,

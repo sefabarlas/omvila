@@ -10,7 +10,7 @@ Ekranlar: `design/ekranlar/musteri-uygulamasi/` (Acilis, Giris, GirisKod, Bildir
 
 | Yol | Ne |
 |---|---|
-| `lib/app/` | `providers.dart` (bütün bağımlılıklar; testler `ProviderScope` ile değiştirir), `router.dart` (adresler, oturum ve bildirim izni yönlendirmesi, derin bağlantılar), `app.dart`, `config.dart` (`--dart-define`: `API_URL`, `PRIVACY_NOTICE_URL`, `PRIVACY_NOTICE_VERSION`, `SUPPORT_EMAIL`) |
+| `lib/app/` | `providers.dart` (bütün bağımlılıklar; testler `ProviderScope` ile değiştirir), `router.dart` (adresler, oturum ve bildirim izni yönlendirmesi, derin bağlantılar), `app.dart`, `config.dart` (`--dart-define`: `API_URL`, `PRIVACY_NOTICE_URL` (OMVILA'nın aydınlatma metni), `BOOKING_URL` (rezervasyon sayfası kökü; salonun aydınlatma metni `{kök}/{slug}/aydinlatma`), `PRIVACY_NOTICE_VERSION` (yedek sürüm), `SUPPORT_EMAIL`) |
 | `lib/features/<özellik>/{data,domain,presentation}` | `auth` (oturum, giriş, kod), `notifications` (push arayüzü, `FirebasePushService` + sahte, cihaz kaydı, izin, şerit), `appointments` (Randevularım), `brands` (salon ekleme, QR, derin bağlantı), `booking` (randevu alma akışı), `wallet` (Paketlerim, Ödemelerim), `profile` (Profil, Profil bilgilerim, İzinlerim, hesap silme; metinler `domain/hesap_silme_metinleri.dart`), `waitlist` (BeklemeKatil, `/b/` teklifi), `shell` (sekmeler) |
 | `lib/shared/` | API çağrısı (`apiCall` → `ApiProblem`), cihaz deposu, dış eylemler (harita, takvim), durum desenleri |
 | `test/helpers/` | Sahte depolar (`fakes.dart`), test verisi ve sabit saat (`fixtures.dart`), `screenApp`/`screenGoldenTest` (`harness.dart`) |
@@ -22,6 +22,7 @@ Riverpod kod üretimsiz kullanılır (T-106 (1)); "şimdi" yalnız `clockProvide
 - Sekmeler: Randevularım, Paketlerim, Profil. **Keşif/arama sekmesi yok.**
 - **İlk giriş (boş):** salon keşfi olmadığı için "QR kodu okut" ve "Bağlantıyı yapıştır" (`POST /me/brands`). "Nasıl çalışır" anlatımı.
 - **Yaklaşan randevu yoksa** boş ekran değil, son randevudan "Aynısını tekrar al".
+- **Aydınlatma (T-154):** Giriş yalnız bilgilendirir ("aydınlatma metninde anlatıyoruz"; onay dili yok), bağlantı OMVILA'nın metnine. Randevu verisinin veri sorumlusu salondur: Son kontrol ve Bekleme listesine katıl `SalonAydinlatmaSatiri` ile salonun metnine bağlanır; istekteki `privacyNoticeVersion` salon kartından (`PublicBrand.privacyNoticeVersion`).
 - **Randevu alma** rezervasyon sayfasıyla aynı akış ve kurallar ([web/rezervasyon/AGENTS.md](../../web/rezervasyon/AGENTS.md) § Akış kuralları). Telefon zaten doğrulandığı için kod adımı yoktur.
 - **Ödemelerim salt okunur.** Kapora durumları: "Salon onayı bekleniyor", "Alındı", "Salon iade etti". "Havaleyi yaptım" yalnız salona bildirimdir.
 - **Bildirim izni** kendi ekranımızla; "Şimdi değil" → "Hatırlatmalar SMS ile gelir" şeridi.

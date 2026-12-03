@@ -158,6 +158,7 @@ class AltOzetCubugu extends StatelessWidget {
     this.altBaslik,
     this.yukleniyor = false,
     this.not,
+    this.ek,
     super.key,
   });
 
@@ -178,6 +179,9 @@ class AltOzetCubugu extends StatelessWidget {
 
   /// Butonun altındaki not.
   final String? not;
+
+  /// Notun altındaki ek satır (salonun aydınlatma metni).
+  final Widget? ek;
 
   @override
   Widget build(BuildContext context) {
@@ -244,6 +248,10 @@ class AltOzetCubugu extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
                 ),
+              ],
+              if (ek case final extra?) ...[
+                const SizedBox(height: OmvilaBosluk.bosluk1),
+                extra,
               ],
             ],
           ),

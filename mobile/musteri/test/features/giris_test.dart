@@ -73,7 +73,7 @@ void main() {
       );
       usePhone(tester);
       await tester.pumpWidget(screenApp(const GirisEkrani(), deps));
-      await tester.tapOnText(find.textRange.ofSubstring('aydınlatma metnini'));
+      await tester.tapOnText(find.textRange.ofSubstring('aydınlatma metninde'));
       await tester.pump();
       expect(deps.external.urls.single.path, '/aydinlatma');
     });

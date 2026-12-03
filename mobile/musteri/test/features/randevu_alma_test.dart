@@ -493,7 +493,7 @@ void main() {
       expect(body.startUtc, DateTime.utc(2026, 11, 25, 11, 30));
       expect(body.customerNote, 'Geçen seferki renk');
       expect(body.privacyNoticeAcknowledged, isTrue);
-      expect(body.privacyNoticeVersion, 'musteri-v1');
+      expect(body.privacyNoticeVersion, '2026-12-03');
       expect(body.items.map((i) => (i.serviceId, i.staffId)), [
         ('kesim', 'defne'),
         ('fon', 'defne'),
