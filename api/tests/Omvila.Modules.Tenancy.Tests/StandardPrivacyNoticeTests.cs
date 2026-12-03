@@ -1,0 +1,72 @@
+using Omvila.Modules.Tenancy.Features.Privacy;
+
+namespace Omvila.Modules.Tenancy.Tests;
+
+// Kural: salon adına standart aydınlatma metni (docs/hukuk/aydinlatma-taslak.md § 2; Aydınlatma Tebliği md. 4): veri sorumlusu salon,
+// OMVILA veri işleyen; her amaç için hukuki sebep; aktarım ve yurt dışı; saklama süresi salonun ayarından; md. 11 hakları ve başvuru;
+// kampanya yalnız ayrı onayla; aydınlatma için onay istenmez; ses tonu (ünlem, "lütfen", "başarıyla", "sadece" yok).
+public sealed class StandardPrivacyNoticeTests
+{
+    private static string Render(string? legalName = "Defne Kaya Kuaförlük", string? email = "iletisim@kuafordefne.test", string? phone = null, int years = 3) =>
+        StandardPrivacyNotice.Render("Kuaför Defne", legalName, email, phone, years);
+
+    [Fact]
+    public void NamesSalonAsController_AndOmvilaAsProcessor()
+    {
+        var text = Render();
+
+        text.ShouldStartWith("Kuaför Defne (Defne Kaya Kuaförlük) olarak");
+        text.ShouldContain("veri sorumlusu Kuaför Defne (Defne Kaya Kuaförlük)");
+        text.ShouldContain("OMVILA");
+        text.ShouldContain("veri işleyen");
+    }
+
+    [Fact]
+    public void WithoutLegalName_UsesBrandName()
+    {
+        Render(legalName: null).ShouldStartWith("Kuaför Defne olarak");
+    }
+
+    [Fact]
+    public void ListsLegalBasisTransferAbroadAndRights()
+    {
+        var text = Render();
+
+        text.ShouldContain("sözleşmenin kurulması ve ifası");
+        text.ShouldContain("kanuni yükümlülük");
+        text.ShouldContain("Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir");
+        text.ShouldContain("yurt dışındadır");
+        text.ShouldContain("standart sözleşme");
+        text.ShouldContain("KVKK'nın 11. maddesi");
+        text.ShouldContain("30 gün");
+        text.ShouldNotContain("onaylıyorum");
+    }
+
+    [Theory]
+    [InlineData(3)]
+    [InlineData(10)]
+    public void RetentionComesFromSalonSetting(int years)
+    {
+        Render(years: years).ShouldContain($"son randevunuzdan sonra {years} yıl");
+    }
+
+    [Fact]
+    public void Contact_EmailThenPhoneThenSalon()
+    {
+        Render().ShouldContain("iletisim@kuafordefne.test");
+        Render(email: null, phone: "+905321234567").ShouldContain("0532 123 45 67");
+        Render(email: null, phone: null).ShouldContain("salona doğrudan başvurabilirsiniz");
+    }
+
+    [Fact]
+    public void Tone_NoExclamationOrBannedWords()
+    {
+        var text = Render();
+
+        text.ShouldNotContain("!");
+        foreach (var word in new[] { "lütfen", "başarıyla", "kolayca", "sadece" })
+        {
+            text.ShouldNotContain(word, Case.Insensitive);
+        }
+    }
+}

@@ -1,24 +1,42 @@
-using NodaTime;
-using NodaTime.Text;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Tenancy.Features.Privacy;
 
 /// <summary>
-/// OMVILA standart aydınlatma metni (guvenlik-kvkk.md § Roller: salon veri sorumlusu, OMVILA veri işleyen). Metin salon adına
-/// gösterilir; veri sorumlusunun adı ve iletişim bilgisi sunucuda eklenir. Hukuk onaylı metin gelince (H-04) yalnız burası değişir.
+/// OMVILA standart aydınlatma metni (guvenlik-kvkk.md § Roller: salon veri sorumlusu, OMVILA veri işleyen; taslak ve gerekçe
+/// docs/hukuk/aydinlatma-taslak.md § 2). Metin salon adına gösterilir; veri sorumlusunun adı, iletişim bilgisi ve saklama süresi
+/// salonun ayarlarından eklenir. Metin değişince "Legal:PrivacyNoticeVersion" yükselir. Paragraflar boş satırla ayrılır.
 /// </summary>
 internal static class StandardPrivacyNotice
 {
-    public static string Render(string brandName, string? legalName, string? email, string? phoneE164)
+    public static string Render(string brandName, string? legalName, string? email, string? phoneE164, int retentionYears)
     {
         var controller = string.IsNullOrWhiteSpace(legalName) ? brandName : $"{brandName} ({legalName})";
         var contact = email ?? (phoneE164 is not null && PhoneNumber.TryParse(phoneE164, out var phone) ? phone.Display : null);
-        var reach = contact is null ? "salonumuza doğrudan başvurabilirsiniz" : $"bize {contact} üzerinden ulaşabilirsiniz";
-        return $"{controller} olarak kişisel verilerinizi (ad, telefon numarası, randevu ve ödeme kayıtları) randevu hizmeti sunmak, "
-            + "randevunuzu hatırlatmak ve yasal yükümlülüklerimizi yerine getirmek amacıyla işliyoruz. Verileriniz OMVILA randevu altyapısında "
-            + "saklanır; OMVILA veri işleyen olarak verilerinizi yalnız bizim talimatımızla işler. Verileriniz izniniz olmadan pazarlama amacıyla "
-            + "kullanılmaz ve üçüncü kişilere satılmaz. İşlem kayıtları yasal saklama süresi boyunca tutulur, süre dolunca anonimleştirilir. "
-            + $"KVKK'nın 11. maddesindeki haklarınız (bilgi alma, düzeltme, silme, itiraz) için {reach}.";
+        var reach = contact is null ? "salona doğrudan başvurabilirsiniz" : $"{contact} üzerinden bize başvurabilirsiniz";
+        string[] paragraphs =
+        [
+            $"{controller} olarak, randevunuz için paylaştığınız kişisel verileri 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) "
+                + "uyarınca aşağıda anlatıldığı gibi işliyoruz.",
+            $"Veri sorumlusu: Randevu kayıtlarınızın veri sorumlusu {controller}. Randevu sistemi OMVILA tarafından sağlanır; OMVILA "
+                + "verilerinizi veri işleyen olarak yalnız bizim adımıza ve talimatımızla işler.",
+            "İşlenen veriler ve amaçlar: Ad soyad ve cep telefonu numaranızı randevuyu oluşturmak, onaylamak ve size ulaşmak için; randevu "
+                + "bilgilerini (hizmet, personel, tarih, durum, notunuz) randevuyu yerine getirmek ve geçmiş randevularınızı göstermek için; "
+                + "randevu SMS'lerini ve hatırlatmaları randevunuzu bildirmek için işliyoruz. Bunların hukuki sebebi sözleşmenin kurulması ve "
+                + "ifasıdır (KVKK md. 5/2-c). Kapora ve ödeme kayıtlarını ödemeyi takip etmek için sözleşmenin ifası ve kanuni yükümlülük "
+                + "(md. 5/2-ç) sebebiyle işliyoruz. Değerlendirme yazarsanız hizmeti iyileştirmek için meşru menfaatimize (md. 5/2-f) "
+                + "dayanarak işleriz; yayımlanırsa adınız kısaltılarak gösterilir.",
+            "Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir. Onay vermemeniz randevu almanızı etkilemez.",
+            "Aktarım: Verileriniz randevu sistemini sağlayan OMVILA'ya ve onun altyapı sağlayıcılarına (sunucu, SMS, bildirim) yalnız hizmet "
+                + "için gerektiği kadar, kanunen zorunlu hallerde yetkili kurumlara aktarılır. Hizmet Türkiye'deki sunucularda çalışır; mobil "
+                + "bildirim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği). Bu aktarım KVKK md. 9 uyarınca "
+                + "Kişisel Verileri Koruma Kurulu'nun standart sözleşmesiyle yapılır.",
+            $"Saklama: Verileriniz son randevunuzdan sonra {retentionYears} yıl, fatura ve muhasebe kayıtları kanuni süre boyunca saklanır; "
+                + "süre dolunca silinir veya anonim hale getirilir.",
+            "Haklarınız: KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini veya "
+                + "silinmesini isteme, aktarıldığı kişileri bilme, itiraz etme ve zararınızın giderilmesini isteme haklarınız vardır. "
+                + $"Başvuru için {reach}. Başvurunuz en geç 30 gün içinde ücretsiz yanıtlanır.",
+        ];
+        return string.Join("\n\n", paragraphs);
     }
 }
