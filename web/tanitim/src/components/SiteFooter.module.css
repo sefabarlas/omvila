@@ -1,4 +1,6 @@
+/* Son bölümle arasında tasarımdaki 96 px boşluk (Main, Fiyatlar; masaüstü ve mobil). */
 .footer {
+  margin-top: calc(var(--bosluk-12) * 2);
   padding-block: var(--bosluk-12) var(--bosluk-10);
   background: var(--zemin-marka);
   color: var(--metin-ters);
