@@ -33,6 +33,7 @@ const brand = (overrides) => ({
   coverColor: 'petrol',
   showPrices: true,
   bookingEnabled: true,
+  privacyNoticeVersion: '2026-12-03',
   rating: null,
   branches: [branch({})],
   ...overrides,
@@ -61,12 +62,34 @@ const brands = {
   'kuafor-defne-kapali': brand({ slug: 'kuafor-defne-kapali', bookingEnabled: false }),
 };
 
+// Standart metnin kısaltılmış hâli (api StandardPrivacyNotice; Aydinlatma.png).
+const privacyNotice = {
+  brandName: 'Kuaför Defne',
+  version: '2026-12-03',
+  updatedOn: '2026-12-03',
+  text: [
+    "Kuaför Defne olarak, randevunuz için paylaştığınız kişisel verileri 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca aşağıda anlatıldığı gibi işliyoruz.",
+    "Veri sorumlusu: Randevu kayıtlarınızın veri sorumlusu Kuaför Defne. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi veri işleyen olarak yalnız bizim adımıza ve talimatımızla işler.",
+    "İşlenen veriler ve amaçlar: Ad soyad ve cep telefonu numaranızı randevuyu oluşturmak, onaylamak ve size ulaşmak için işliyoruz. Hukuki sebebi sözleşmenin kurulması ve ifasıdır (KVKK md. 5/2-c).",
+    "Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir. Onay vermemeniz randevu almanızı etkilemez.",
+    "Saklama: Verileriniz son randevunuzdan sonra 3 yıl saklanır; süre dolunca silinir veya anonim hale getirilir.",
+    "Haklarınız: KVKK'nın 11. maddesindeki haklarınız için 0532 123 45 67 üzerinden bize başvurabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz yanıtlanır.",
+  ].join('\n\n'),
+};
+
 const brandPath = /^\/api\/v1\/public\/brands\/([a-z0-9-]+)$/;
+const noticePath = /^\/api\/v1\/public\/brands\/([a-z0-9-]+)\/privacy-notice$/;
 
 http
   .createServer((request, response) => {
     const url = new URL(request.url ?? '/', prism);
     const slug = request.method === 'GET' ? brandPath.exec(url.pathname)?.[1] : undefined;
+    const noticeSlug = request.method === 'GET' ? noticePath.exec(url.pathname)?.[1] : undefined;
+    if (noticeSlug && brands[noticeSlug]) {
+      response.writeHead(200, { 'Content-Type': 'application/json' });
+      response.end(JSON.stringify({ ...privacyNotice, brandName: brands[noticeSlug].name }));
+      return;
+    }
     const stub = slug ? brands[slug] : undefined;
     if (stub) {
       response.writeHead(200, { 'Content-Type': 'application/json' });
