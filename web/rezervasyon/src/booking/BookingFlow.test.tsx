@@ -150,7 +150,7 @@ describe('online randevu akışı', () => {
       fullName: 'Ayşe Yılmaz',
       customerNote: null,
       privacyNoticeAcknowledged: true,
-      privacyNoticeVersion: 'musteri-v1',
+      privacyNoticeVersion: '2026-12-03',
       marketingConsent: false,
     });
     expect(create?.request.headers.get('Authorization')).toBe('Bearer rezervasyon-jetonu');
