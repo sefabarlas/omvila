@@ -14,7 +14,7 @@ const next = (page: Page) => page.getByRole('button', { name: 'Devam et' }).clic
 async function verifyPhone(page: Page) {
   await page.getByLabel('Ad soyad').fill('Ayşe Yılmaz');
   await page.getByLabel('Telefon numaranız').fill('532 123 45 67');
-  await page.getByText(/okudum; (randevu|bekleme listesi) için/).click();
+  await page.getByText(/okudum ve anladım/).click();
   await page.getByRole('button', { name: 'Doğrulama kodu gönder' }).click();
   await page.getByRole('textbox', { name: 'Doğrulama kodu, hane 1' }).fill('482193');
 }

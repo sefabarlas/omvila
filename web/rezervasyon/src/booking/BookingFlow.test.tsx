@@ -337,7 +337,7 @@ describe('online randevu akışı', () => {
     expect(creates.at(-1)?.request.headers.get('Idempotency-Key')).not.toBe(keys[0]);
   });
 
-  it('aydınlatma metni onayı zorunlu, telefon biçimi denetlenir', async () => {
+  it('aydınlatma metnini okuduğunu işaretlemek zorunlu (onay değil, 2026/347), telefon biçimi denetlenir', async () => {
     const calls = mockBooking();
     const user = renderFlow(detailsSearch());
 
@@ -346,16 +346,17 @@ describe('online randevu akışı', () => {
     expect(
       screen.getByText('Cep telefonu numaranızı 0532 123 45 67 biçiminde yazın.'),
     ).toBeTruthy();
-    expect(screen.getByText('Devam etmek için aydınlatma metnini onaylayın.')).toBeTruthy();
+    expect(
+      screen.getByText('Devam etmek için aydınlatma metnini okuduğunuzu işaretleyin.'),
+    ).toBeTruthy();
 
     await user.type(screen.getByLabelText('Ad soyad'), 'Ayşe Yılmaz');
     await user.type(screen.getByLabelText('Telefon numaranız'), '212 123 45 67');
     await user.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
     expect(screen.getByLabelText('Telefon numaranız').getAttribute('aria-invalid')).toBe('true');
-    expect(screen.getByRole('checkbox', { name: /Aydınlatma metnini/ })).toHaveProperty(
-      'checked',
-      false,
-    );
+    expect(
+      screen.getByRole('checkbox', { name: 'Aydınlatma metnini okudum ve anladım.' }),
+    ).toHaveProperty('checked', false);
     expect(lastCall(calls, '/otp/request')).toBeUndefined();
   });
 

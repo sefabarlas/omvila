@@ -52,12 +52,14 @@ function validate(form: DetailsForm): Errors {
   if (!parseMobilePhone(form.phone)) {
     errors.phone = 'Cep telefonu numaranızı 0532 123 45 67 biçiminde yazın.';
   }
-  if (!form.privacy) errors.privacy = 'Devam etmek için aydınlatma metnini onaylayın.';
+  if (!form.privacy)
+    errors.privacy = 'Devam etmek için aydınlatma metnini okuduğunuzu işaretleyin.';
   return errors;
 }
 
 /**
- * Bilgileriniz (Telefon.png): ad, telefon, not, aydınlatma metni (zorunlu) ve kampanya izni (isteğe bağlı,
+ * Bilgileriniz (Telefon.png): ad, telefon, not, aydınlatma metnini okudum ve anladım (zorunlu; onay değil, Kurul ilke
+ * kararı 2026/347: bilgiler randevu sözleşmesi için işlenir) ve kampanya izni (açık rıza; isteğe bağlı,
  * varsayılan kapalı). Kod isteğinde güvenilir cihaz çerezi gider; aynı telefonsa kod adımı atlanır (kriter 9).
  */
 export function DetailsStep({
@@ -183,8 +185,7 @@ export function DetailsStep({
         ) : (
           'Aydınlatma metnini'
         )}{' '}
-        okudum; {waitlist ? 'bekleme listesi' : 'randevu'} için bilgilerimin {brandName} ile
-        paylaşılmasını onaylıyorum.
+        okudum ve anladım.
       </CheckboxField>
       {waitlist ? null : (
         <CheckboxField

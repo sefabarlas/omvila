@@ -42,7 +42,7 @@ test('Kritik akış 2: hizmet → personel → saat → telefon → kod → onay
   // Telefon
   await page.getByLabel('Ad soyad').fill('Ayşe Yılmaz');
   await page.getByLabel('Telefon numaranız').fill('532 123 45 67');
-  await page.getByText(/okudum; randevu için/).click();
+  await page.getByText(/okudum ve anladım/).click();
   await page.getByRole('button', { name: 'Doğrulama kodu gönder' }).click();
 
   // Kod
@@ -80,7 +80,7 @@ test('onaylı salon: talep ekranı "Onay bekliyor" ve yanıt süresi', async ({ 
 
   await page.getByLabel('Ad soyad').fill('Ayşe Yılmaz');
   await page.getByLabel('Telefon numaranız').fill('532 123 45 67');
-  await page.getByText(/okudum; randevu için/).click();
+  await page.getByText(/okudum ve anladım/).click();
   await page.getByRole('button', { name: 'Doğrulama kodu gönder' }).click();
   await page.getByRole('textbox', { name: 'Doğrulama kodu, hane 1' }).fill('482193');
   await page.getByRole('button', { name: 'Randevuyu oluştur' }).click();
