@@ -45,9 +45,11 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 ### Yakında yayında (3 Aralık 2026)
 
 - Açılışa kadar `omvila.com.tr` "Yakında yayında" sayfasını gösterir: tanıtım sitesinin diliyle tek ekran, başlık "Saatiniz boş kalmasın", slogan "Her randevu tek yerde." alt bilgide (sitedeki başlık ve sloganla aynı, ayrı bir slogan yazılmadı).
-- Sayfada "Haber al" e-posta formu var. Onay kutusu zorunlu, çift onay yok. Adres yalnız açılış duyurusu için kullanılır ve duyuru gönderilince silinir. IP ve tarayıcı bilgisi tutulmaz.
+- Sayfada "Haber al" e-posta formu var. Onay kutusu zorunlu, çift onay yok. Adres yalnız açılış duyurusu için kullanılır. Onayın ispatı için (KVKK, 6563) onay zamanı, gösterilen metnin sürümü ve IP adresi saklanır; bu onay kaydı yalnız ispat için 3 yıl tutulur, sonra silinir. Tarayıcı bilgisi tutulmaz (ürün sahibi kararı 2026-12-03; önce "IP tutulmaz" denmişti).
 - Üretim ortamı kurulana kadar `omvila.com.tr` ve `www` test sunucusundan sunulur (Cloudflare A kaydı, Netlify'daki eski sayfanın yerine). Formdan gelen gerçek adresler test veritabanına yazılır; bu, test ortamındaki "gerçek kişi verisi yok" kuralına bilerek tanınmış bir istisnadır. Üretime geçişte adresler taşınır ve test ortamından silinir.
-- Uygulama [PR #259](https://github.com/sefabarlas/omvila/pull/259) ve [PR #260](https://github.com/sefabarlas/omvila/pull/260); varsayımlar T-153 (onaylandı).
+- Onay kutucuğu yalnız rıza beyanıdır ("OMVILA'nın açılış duyurusunu e-postayla almak istiyorum."); aydınlatma bağlantısı kutucuğun dışında durur (Kurul ilke kararı 2026/347). Veri sorumlusu, şirket kurulana kadar ürün sahibinin şahsıdır; adı ve adresi depoda yazılmaz, sunucudaki ortam dosyasından gelir.
+- Canlı ortam Türkiye'deki sunucularda çalışır (yurt dışı aktarımı azaltmak için).
+- Uygulama [PR #259](https://github.com/sefabarlas/omvila/pull/259) ve [PR #260](https://github.com/sefabarlas/omvila/pull/260); varsayımlar T-153 (onaylandı). KVKK metinleri: [docs/hukuk/aydinlatma-taslak.md](../hukuk/aydinlatma-taslak.md).
 
 ## Yazılım kararları (Kasım 2026)
 

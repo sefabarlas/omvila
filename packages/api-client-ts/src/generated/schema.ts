@@ -2880,8 +2880,9 @@ export interface paths {
          * Açılışta haber al ("Haber al")
          * @description "Yakında yayında" ekranının formu (design/ekranlar/tanitim-sitesi/Yakinda.png). Giriş istemez. Adres kırpılıp küçük harfe çevrilerek
          *     saklanır. Aynı adres yeniden gelirse yeni kayıt açılmaz ve yanıt yine 204'tür: adresin kayıtlı olup olmadığı belli edilmez.
-         *     consent true olmalıdır ("Açılış duyurusu için e-posta almayı kabul ediyorum."); değilse 400 validation_failed (consent required).
-         *     Biçim hatası 400 validation_failed (email invalid_format / too_long). İstemci IP'si başına hız sınırı: 429 rate_limited.
+         *     consent true olmalıdır ("OMVILA'nın açılış duyurusunu e-postayla almak istiyorum."); değilse 400 validation_failed (consent required).
+         *     Biçim hatası 400 validation_failed (email invalid_format / too_long, consentVersion invalid_format). İstemci IP'si başına hız sınırı:
+         *     429 rate_limited. Onayın ispatı için onay anı, consentVersion ve istek IP'si saklanır (KVKK, 6563); ilk onay kaydı korunur.
          *     Adres yalnız açılış duyurusu için kullanılır; günlüğe yazılmaz (docs/acik-sorular.md T-153).
          */
         post: operations["publicCreateLaunchNotification"];
@@ -6663,10 +6664,15 @@ export interface components {
              */
             email: string;
             /**
-             * @description "Açılış duyurusu için e-posta almayı kabul ediyorum." onay kutusu; true olmalıdır
+             * @description "OMVILA'nın açılış duyurusunu e-postayla almak istiyorum." onay kutusu; true olmalıdır
              * @example true
              */
             consent: boolean;
+            /**
+             * @description Kullanıcının gördüğü onay ve aydınlatma metninin sürümü (yayım tarihi). Onayın ispatı için zaman ve istek IP'siyle birlikte saklanır.
+             * @example 2026-12-03
+             */
+            consentVersion?: string;
         };
         PublicReviewCreate: {
             /** @example 4 */
@@ -15890,7 +15896,8 @@ export interface operations {
                 /**
                  * @example {
                  *       "email": "defne@kuafordefne.com",
-                 *       "consent": true
+                 *       "consent": true,
+                 *       "consentVersion": "2026-12-03"
                  *     }
                  */
                 "application/json": components["schemas"]["PublicLaunchNotificationCreate"];

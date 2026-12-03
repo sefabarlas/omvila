@@ -14,6 +14,8 @@ internal sealed class LaunchNotificationConfiguration : IEntityTypeConfiguration
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedNever();
         builder.Property(x => x.Email).HasMaxLength(LaunchNotification.EmailMaxLength);
+        builder.Property(x => x.ConsentVersion).HasMaxLength(LaunchNotification.ConsentVersionLength);
+        builder.Property(x => x.ConsentIp).HasMaxLength(LaunchNotification.ConsentIpMaxLength);
         builder.HasIndex(x => x.Email).IsUnique().HasDatabaseName(EmailIndex);
     }
 }

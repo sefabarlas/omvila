@@ -21,7 +21,7 @@ class PublicLaunchApi {
   const PublicLaunchApi(this._dio);
 
   /// Açılışta haber al (\&quot;Haber al\&quot;)
-  /// \&quot;Yakında yayında\&quot; ekranının formu (design/ekranlar/tanitim-sitesi/Yakinda.png). Giriş istemez. Adres kırpılıp küçük harfe çevrilerek saklanır. Aynı adres yeniden gelirse yeni kayıt açılmaz ve yanıt yine 204&#39;tür: adresin kayıtlı olup olmadığı belli edilmez. consent true olmalıdır (\&quot;Açılış duyurusu için e-posta almayı kabul ediyorum.\&quot;); değilse 400 validation_failed (consent required). Biçim hatası 400 validation_failed (email invalid_format / too_long). İstemci IP&#39;si başına hız sınırı: 429 rate_limited. Adres yalnız açılış duyurusu için kullanılır; günlüğe yazılmaz (docs/acik-sorular.md T-153). 
+  /// \&quot;Yakında yayında\&quot; ekranının formu (design/ekranlar/tanitim-sitesi/Yakinda.png). Giriş istemez. Adres kırpılıp küçük harfe çevrilerek saklanır. Aynı adres yeniden gelirse yeni kayıt açılmaz ve yanıt yine 204&#39;tür: adresin kayıtlı olup olmadığı belli edilmez. consent true olmalıdır (\&quot;OMVILA&#39;nın açılış duyurusunu e-postayla almak istiyorum.\&quot;); değilse 400 validation_failed (consent required). Biçim hatası 400 validation_failed (email invalid_format / too_long, consentVersion invalid_format). İstemci IP&#39;si başına hız sınırı: 429 rate_limited. Onayın ispatı için onay anı, consentVersion ve istek IP&#39;si saklanır (KVKK, 6563); ilk onay kaydı korunur. Adres yalnız açılış duyurusu için kullanılır; günlüğe yazılmaz (docs/acik-sorular.md T-153). 
   ///
   /// Parameters:
   /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)

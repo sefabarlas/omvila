@@ -7,6 +7,7 @@ const pages = [
   { name: 'Main', path: '/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
+  { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
 ] as const;
 
 for (const mobile of [false, true]) {
@@ -27,6 +28,10 @@ for (const mobile of [false, true]) {
           await img.scrollIntoViewIfNeeded();
           await expect(img).toHaveJSProperty('complete', true);
         }
+        // Yapışkan üst menü ve bölüm listesi tam sayfa görüntüsünde kaydırılan yerde kalmasın.
+        await tab.evaluate(() => {
+          window.scrollTo(0, 0);
+        });
         await tab.screenshot({
           path: `e2e-results/ekranlar/${name}.png`,
           fullPage: true,
@@ -81,7 +86,9 @@ for (const mobile of [false, true]) {
       await tab.getByRole('checkbox').check();
       await tab.getByRole('button', { name: 'Haber al' }).click();
       await expect(tab.getByText('Kaydınız alındı')).toBeVisible();
-      expect(bodies).toEqual([{ email: 'defne@ornek.com', consent: true }]);
+      expect(bodies).toEqual([
+        { email: 'defne@ornek.com', consent: true, consentVersion: '2026-12-03' },
+      ]);
       for (const img of await tab.locator('img:visible').all()) {
         await img.scrollIntoViewIfNeeded();
         await expect(img).toHaveJSProperty('complete', true);

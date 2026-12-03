@@ -1,0 +1,194 @@
+/* KVKK aydınlatma metni (Kvkk.png, KvkkMobil.png): solda yapışkan bölüm listesi, sağda okuma sütunu. */
+.page {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--bosluk-16);
+  align-items: start;
+  padding-block: var(--bosluk-12) var(--bosluk-16);
+}
+
+/* Metindeki bağlantılar (başvuru e-postası). */
+.section a {
+  color: var(--metin-marka);
+  font-weight: 700;
+}
+
+.contents {
+  position: sticky;
+  top: calc(var(--bosluk-20) + var(--bosluk-5));
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--bosluk-1) / 2);
+  font-size: 15px;
+}
+
+.contentsTitle {
+  margin: 0 0 var(--bosluk-3);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-ust-etiket-boyut);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contents a {
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border-radius: var(--kose-sm);
+  color: var(--metin-ikincil);
+  line-height: 21px;
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--metin);
+}
+
+.contents a[aria-current] {
+  background: var(--zemin-secili);
+  color: var(--metin-marka);
+  font-weight: 700;
+}
+
+.article {
+  max-width: 760px;
+}
+
+.article .title {
+  margin: var(--bosluk-3) 0 0;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 54px;
+  letter-spacing: -0.035em;
+}
+
+.version {
+  margin: var(--bosluk-3) 0 0;
+  color: var(--metin-ikincil);
+  font-size: 14px;
+}
+
+.lead {
+  margin-top: var(--bosluk-5);
+}
+
+.section {
+  margin-top: var(--bosluk-12);
+  scroll-margin-top: calc(var(--bosluk-20) + var(--bosluk-5));
+}
+
+.section h2 {
+  margin: 0 0 var(--bosluk-3);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+}
+
+.section p,
+.section ul {
+  margin: var(--bosluk-3) 0 0;
+  font-size: var(--yazi-govde-boyut);
+  line-height: 26px;
+}
+
+.section ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  padding-left: var(--bosluk-6);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.table thead th {
+  padding: var(--bosluk-3);
+  border-bottom: 1.5px solid var(--cizgi-guclu);
+  color: var(--metin-ikincil);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.table tbody th,
+.table td {
+  padding: var(--bosluk-4) var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.cards {
+  display: none;
+}
+
+@media (width < 900px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: var(--bosluk-8) var(--bosluk-12);
+  }
+
+  .contents {
+    display: none;
+  }
+
+  .article .title {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .section {
+    margin-top: var(--bosluk-10);
+  }
+
+  .table {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-3);
+  }
+
+  .card {
+    padding: var(--bosluk-4);
+    border: 1px solid var(--cizgi);
+    border-radius: var(--kose-lg);
+    background: var(--zemin-yukseltilmis);
+  }
+
+  .card strong {
+    display: block;
+    font-size: var(--yazi-govde-boyut);
+    line-height: 23px;
+  }
+
+  .card dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bosluk-2);
+    margin: var(--bosluk-3) 0 0;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .card dt {
+    color: var(--metin-ikincil);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .card dd {
+    margin: calc(var(--bosluk-1) / 2) 0 0;
+  }
+}

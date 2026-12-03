@@ -9,11 +9,11 @@ import { cx } from '@/lib/cx';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return legalPages.map((page) => ({ slug: page.slug }));
+  return legalPages.filter((page) => page.placeholder).map((page) => ({ slug: page.slug }));
 }
 
 function find(slug: string) {
-  return legalPages.find((page) => page.slug === slug);
+  return legalPages.find((page) => page.placeholder && page.slug === slug);
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

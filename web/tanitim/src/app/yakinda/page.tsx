@@ -68,7 +68,10 @@ export default function ComingSoonPage() {
             </p>
             <div {...enter(3)}>
               <LaunchForm />
-              <p className={styles.note}>Adresiniz yalnız açılış duyurusu için kullanılır.</p>
+              <p className={styles.note}>
+                Adresiniz yalnız açılış duyurusu için kullanılır. Verilerinizi nasıl işlediğimizi{' '}
+                <Link href="/yasal/kvkk/">KVKK aydınlatma metninde</Link> anlatıyoruz.
+              </p>
             </div>
             <ul className={styles.points} {...enter(4)}>
               {points.map((point) => (

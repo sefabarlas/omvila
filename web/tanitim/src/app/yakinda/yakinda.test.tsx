@@ -16,7 +16,9 @@ describe('Yakında yayında', () => {
     render(<Page />);
     return {
       email: screen.getByLabelText('E-posta adresiniz'),
-      consent: screen.getByRole('checkbox'),
+      consent: screen.getByRole('checkbox', {
+        name: "OMVILA'nın açılış duyurusunu e-postayla almak istiyorum.",
+      }),
       submit: screen.getByRole('button', { name: 'Haber al' }),
     };
   }
@@ -28,7 +30,7 @@ describe('Yakında yayında', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Saatiniz boş kalmasın');
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
     expect(
-      screen.getByRole('link', { name: 'KVKK aydınlatma metni' }).getAttribute('href'),
+      screen.getByRole('link', { name: 'KVKK aydınlatma metninde' }).getAttribute('href'),
     ).toMatch(/^\/yasal\/kvkk\/?$/);
     const footer = screen.getByRole('contentinfo');
     expect(footer.textContent).toContain('Her randevu tek yerde.');

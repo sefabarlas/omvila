@@ -4973,8 +4973,9 @@ paths:
       description: |
         "Yakında yayında" ekranının formu (design/ekranlar/tanitim-sitesi/Yakinda.png). Giriş istemez. Adres kırpılıp küçük harfe çevrilerek
         saklanır. Aynı adres yeniden gelirse yeni kayıt açılmaz ve yanıt yine 204'tür: adresin kayıtlı olup olmadığı belli edilmez.
-        consent true olmalıdır ("Açılış duyurusu için e-posta almayı kabul ediyorum."); değilse 400 validation_failed (consent required).
-        Biçim hatası 400 validation_failed (email invalid_format / too_long). İstemci IP'si başına hız sınırı: 429 rate_limited.
+        consent true olmalıdır ("OMVILA'nın açılış duyurusunu e-postayla almak istiyorum."); değilse 400 validation_failed (consent required).
+        Biçim hatası 400 validation_failed (email invalid_format / too_long, consentVersion invalid_format). İstemci IP'si başına hız sınırı:
+        429 rate_limited. Onayın ispatı için onay anı, consentVersion ve istek IP'si saklanır (KVKK, 6563); ilk onay kaydı korunur.
         Adres yalnız açılış duyurusu için kullanılır; günlüğe yazılmaz (docs/acik-sorular.md T-153).
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -4987,6 +4988,7 @@ paths:
             example:
               email: defne@kuafordefne.com
               consent: true
+              consentVersion: '2026-12-03'
       responses:
         '204':
           description: Kayıt alındı (adres yeni ya da zaten kayıtlı)
@@ -9683,8 +9685,14 @@ components:
         email: { type: string, format: email, maxLength: 160, description: '"E-posta adresiniz"' }
         consent:
           type: boolean
-          description: '"Açılış duyurusu için e-posta almayı kabul ediyorum." onay kutusu; true olmalıdır'
+          description: '"OMVILA''nın açılış duyurusunu e-postayla almak istiyorum." onay kutusu; true olmalıdır'
           example: true
+        consentVersion:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+          maxLength: 10
+          description: Kullanıcının gördüğü onay ve aydınlatma metninin sürümü (yayım tarihi). Onayın ispatı için zaman ve istek IP'siyle birlikte saklanır.
+          example: '2026-12-03'
 
     PublicReviewCreate:
       type: object

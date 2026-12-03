@@ -25,6 +25,8 @@ class PublicLaunchNotificationCreate {
     required  this.email,
 
     required  this.consent,
+
+     this.consentVersion,
   });
 
       /// \"E-posta adresiniz\"
@@ -40,7 +42,7 @@ class PublicLaunchNotificationCreate {
 
 
 
-      /// \"Açılış duyurusu için e-posta almayı kabul ediyorum.\" onay kutusu; true olmalıdır
+      /// \"OMVILA'nın açılış duyurusunu e-postayla almak istiyorum.\" onay kutusu; true olmalıdır
   @JsonKey(
     
     name: r'consent',
@@ -53,17 +55,32 @@ class PublicLaunchNotificationCreate {
 
 
 
+      /// Kullanıcının gördüğü onay ve aydınlatma metninin sürümü (yayım tarihi). Onayın ispatı için zaman ve istek IP'siyle birlikte saklanır.
+  @JsonKey(
+    
+    name: r'consentVersion',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? consentVersion;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is PublicLaunchNotificationCreate &&
       other.email == email &&
-      other.consent == consent;
+      other.consent == consent &&
+      other.consentVersion == consentVersion;
 
     @override
     int get hashCode =>
         email.hashCode +
-        consent.hashCode;
+        consent.hashCode +
+        consentVersion.hashCode;
 
   factory PublicLaunchNotificationCreate.fromJson(Map<String, dynamic> json) => _$PublicLaunchNotificationCreateFromJson(json);
 

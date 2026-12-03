@@ -1,0 +1,157 @@
+{
+  "version": "2026-12-03",
+  "title": "KVKK aydınlatma metni",
+  "lead": "OMVILA'yı kullanırken ve bu siteyi ziyaret ederken hangi kişisel verilerinizi, neden ve nasıl işlediğimizi 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi uyarınca anlatıyoruz.",
+  "sections": [
+    {
+      "id": "veri-sorumlusu",
+      "title": "Veri sorumlusu",
+      "blocks": [
+        {
+          "p": "Bu metin, OMVILA'nın veri sorumlusu olarak işlediği kişisel veriler içindir. Veri sorumlusu: {AD_SOYAD}, {ADRES}. İletişim: {EPOSTA}."
+        },
+        {
+          "p": "Salonların müşterilerine ait randevu, iletişim ve ödeme kayıtlarında veri sorumlusu ilgili salondur. OMVILA bu verileri salon adına ve salonun talimatıyla işler (veri işleyen). Bu kayıtlar için salonun rezervasyon sayfasındaki aydınlatma metni geçerlidir."
+        }
+      ]
+    },
+    {
+      "id": "veriler",
+      "title": "Hangi verileri, hangi amaçla işliyoruz",
+      "blocks": [
+        {
+          "table": {
+            "head": ["Kimden", "Veri", "Amaç", "Hukuki sebep (KVKK md. 5)"],
+            "rows": [
+              [
+                "Açılış duyurusuna kaydolanlar",
+                "E-posta adresi, kayıt zamanı, onay metninin sürümü, IP adresi",
+                "Açılışı e-postayla duyurmak ve onayınızı ispat etmek",
+                "Açık rıza ve 6563 sayılı Kanun kapsamında ticari ileti onayı"
+              ],
+              [
+                "İşletme hesabı açanlar (salon sahibi, yönetici, personel)",
+                "Ad soyad, cep telefonu, işletme adı ve türü, şube bilgileri, çalışma saatleri, rol",
+                "Hesabı açmak, telefonla giriş yapmak, hizmeti sunmak",
+                "Sözleşmenin kurulması ve ifası (md. 5/2-c)"
+              ],
+              [
+                "İşletme hesabı sahipleri",
+                "Fatura bilgileri, abonelik ve havale kayıtları",
+                "Abonelik ücretini tahsil etmek, fatura düzenlemek",
+                "Sözleşmenin ifası; kanuni yükümlülük (md. 5/2-ç)"
+              ],
+              [
+                "İşletme hesabı sahipleri",
+                "Kapora için IBAN ve hesap sahibi adı (şifreli saklanır)",
+                "Müşterinin kaporayı salona göndermesi için IBAN'ı göstermek",
+                "Sözleşmenin ifası (md. 5/2-c)"
+              ],
+              [
+                "Tüm kullanıcılar",
+                "Giriş kayıtları, IP adresi, cihaz ve tarayıcı bilgisi, işlem kayıtları",
+                "Güvenliği sağlamak, kötüye kullanımı önlemek, hataları gidermek",
+                "Meşru menfaat (md. 5/2-f); kanuni yükümlülük (md. 5/2-ç)"
+              ],
+              [
+                "Müşteri uygulaması kullanıcıları",
+                "Ad soyad, cep telefonu, doğum yılı, bildirim tercihleri, cihaz bildirim anahtarı",
+                "Uygulama hesabını açmak, randevuları göstermek, bildirim göndermek",
+                "Sözleşmenin kurulması ve ifası (md. 5/2-c)"
+              ],
+              [
+                "Bize yazanlar",
+                "Ad, iletişim bilgisi, mesaj içeriği",
+                "Başvuruyu ve soruyu yanıtlamak",
+                "Meşru menfaat (md. 5/2-f); başvurular için kanuni yükümlülük (md. 5/2-ç)"
+              ]
+            ]
+          }
+        },
+        {
+          "p": "Sağlık verisi ve diğer özel nitelikli kişisel verileri işlemiyoruz. Ödeme kartı bilgisi almıyoruz."
+        }
+      ]
+    },
+    {
+      "id": "toplama",
+      "title": "Verileri nasıl topluyoruz",
+      "blocks": [
+        {
+          "p": "Verileri siz formları doldurduğunuzda, salon panelini ve uygulamaları kullandığınızda elektronik ortamda topluyoruz. Personel bilgilerini personeli ekleyen işletme yöneticisi girer."
+        }
+      ]
+    },
+    {
+      "id": "aktarim",
+      "title": "Kimlere aktarıyoruz",
+      "blocks": [
+        {
+          "ul": [
+            "Altyapı hizmet sağlayıcıları: sunucu barındırma, e-posta gönderimi, SMS gönderimi ve mobil bildirim. Yalnız hizmetin gerektirdiği kadar ve sözleşmeyle.",
+            "Muhasebe hizmeti: fatura ve muhasebe kayıtları için.",
+            "Yetkili kamu kurum ve kuruluşları: kanunun zorunlu kıldığı hallerde."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yurt-disi",
+      "title": "Yurt dışına aktarım",
+      "blocks": [
+        {
+          "p": "Hizmet Türkiye'deki sunucularda çalışır. Mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (Avrupa Birliği) sağlayıcılarının sunucuları yurt dışındadır. Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır."
+        },
+        {
+          "p": "Bu aktarımlar KVKK'nın 9. maddesi uyarınca Kişisel Verileri Koruma Kurulu'nun yayımladığı standart sözleşmeyle yapılır ve sözleşme Kurul'a bildirilir."
+        }
+      ]
+    },
+    {
+      "id": "saklama",
+      "title": "Ne kadar saklıyoruz",
+      "blocks": [
+        {
+          "ul": [
+            "Açılış duyurusu kaydı: duyuru gönderilince ya da onayınızı geri aldığınızda kullanılmaz hale gelir. Onayın ispatı için onay kaydı (adres, onay zamanı, metin sürümü, IP adresi) yalnız bu amaçla 3 yıl saklanır, sonra silinir.",
+            "İşletme hesabı: hesap açık olduğu sürece; kapandıktan sonra ilgili kanunlardaki süre kadar (fatura ve muhasebe kayıtları 5 yıl).",
+            "Güvenlik ve işlem kayıtları: 2 yıl."
+          ]
+        },
+        { "p": "Süre dolunca veriler silinir, yok edilir veya anonim hale getirilir." }
+      ]
+    },
+    {
+      "id": "cerezler",
+      "title": "Çerezler ve yerel depolama",
+      "blocks": [
+        {
+          "p": "Bu site reklam veya ölçüm çerezi kullanmaz. Tema seçiminiz (açık, koyu, sistem) yalnız tarayıcınızda saklanır ve bize gönderilmez. Salon panelindeki oturum bilgisi girişinizi sürdürmek için zorunludur."
+        }
+      ]
+    },
+    {
+      "id": "haklar",
+      "title": "Haklarınız",
+      "blocks": [
+        { "p": "KVKK'nın 11. maddesi uyarınca şu haklara sahipsiniz:" },
+        {
+          "ul": [
+            "Kişisel verinizin işlenip işlenmediğini öğrenmek, işlenmişse bilgi istemek.",
+            "İşleme amacını ve verinin amacına uygun kullanılıp kullanılmadığını öğrenmek.",
+            "Verinin yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilmek.",
+            "Eksik veya yanlış işlenmişse düzeltilmesini istemek.",
+            "KVKK'nın 7. maddesindeki şartlarla silinmesini veya yok edilmesini istemek.",
+            "Düzeltme, silme ve yok etme işlemlerinin verinin aktarıldığı üçüncü kişilere bildirilmesini istemek.",
+            "Yalnız otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etmek.",
+            "Kanuna aykırı işleme nedeniyle zarara uğrarsanız zararın giderilmesini istemek."
+          ]
+        },
+        {
+          "p": "Başvurunuzu {EPOSTA} adresine, kimliğinizi doğrulayabileceğimiz bilgilerle (ad soyad, sistemde kayıtlı telefon veya e-posta) ya da yazılı olarak {ADRES} adresine iletebilirsiniz. Başvurunuzu en geç 30 gün içinde ücretsiz yanıtlarız."
+        },
+        { "p": "Açılış duyurusu onayınızı her e-postadaki bağlantıdan da geri alabilirsiniz." }
+      ]
+    }
+  ]
+}
