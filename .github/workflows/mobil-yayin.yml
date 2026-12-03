@@ -84,7 +84,8 @@ jobs:
           echo "$GOOGLE_SERVICES_B64" | base64 -d > "$out"
           jq -e --arg id "$APP_ID" '[.client[].client_info.android_client_info.package_name] | index($id) != null' "$out" > /dev/null \
             || { echo "google-services.json içinde $APP_ID yok."; exit 1; }
-      # Şimdilik test ortamı API'si; canlı adres barındırma seçilince (T-07).
+      # Şimdilik test ortamı API'si ve rezervasyon sayfası; canlı adres barındırma seçilince (T-07). OMVILA'nın
+      # aydınlatma metni tanıtım sitesinde (müşteri uygulaması Giriş ve Profil; işletme uygulaması okumaz).
       - name: App bundle
         if: steps.guard.outputs.go == 'true'
         working-directory: mobile/${{ matrix.app }}
@@ -92,6 +93,8 @@ jobs:
           flutter build appbundle --release
           --build-number=${{ github.run_number }}
           --dart-define=API_URL=https://api.test.omvila.com.tr
+          --dart-define=BOOKING_URL=https://randevu.test.omvila.com.tr
+          --dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/
       - name: İmza parmak izi
         if: steps.guard.outputs.go == 'true'
         env:

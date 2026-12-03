@@ -7,18 +7,23 @@ final class AppConfig {
     this.linkHosts = defaultLinkHosts,
     this.privacyNoticeVersion = defaultPrivacyNoticeVersion,
     this.supportEmail,
+    this.bookingUrl,
   });
 
   /// `--dart-define` değerlerinden.
   factory AppConfig.fromEnvironment() {
     const privacy = String.fromEnvironment('PRIVACY_NOTICE_URL');
+    const booking = String.fromEnvironment('BOOKING_URL');
     return const AppConfig(
       apiUrl: String.fromEnvironment(
         'API_URL',
         defaultValue: 'http://10.0.2.2:4010',
       ),
       supportEmail: String.fromEnvironment('SUPPORT_EMAIL'),
-    ).copyWithPrivacy(privacy.isEmpty ? null : privacy);
+    ).copyWithLinks(
+      privacyNoticeUrl: privacy.isEmpty ? null : privacy,
+      bookingUrl: booking.isEmpty ? null : booking,
+    );
   }
 
   /// Salon ve SMS bağlantılarının alan adları (S-14: omvila.com.tr; eski
@@ -29,19 +34,39 @@ final class AppConfig {
     'omvila.com',
   };
 
-  /// Rezervasyon sayfasıyla aynı varsayılan sürüm (web/rezervasyon
-  /// lib/legal.ts).
+  /// Rezervasyon sayfasıyla aynı yedek sürüm (web/rezervasyon lib/legal.ts).
   static const defaultPrivacyNoticeVersion = 'musteri-v1';
 
-  /// Girişte gösterilen aydınlatma metninin sürümü; randevu isteğinde
-  /// `privacyNoticeVersion`.
+  /// Salon kartı sürüm göndermezse (eski API) randevu ve bekleme isteğindeki
+  /// `privacyNoticeVersion`; asıl değer `PublicBrand.privacyNoticeVersion`.
   final String privacyNoticeVersion;
 
   /// API kökü (Prism: Android emülatörden `http://10.0.2.2:4010`).
   final String apiUrl;
 
-  /// Aydınlatma metni adresi; yoksa metin bağlantısız yazılır (T-56 (7)).
+  /// OMVILA'nın aydınlatma metni (Giriş, Profil); yoksa metin bağlantısız
+  /// yazılır (T-56 (7)).
   final String? privacyNoticeUrl;
+
+  /// Rezervasyon sayfasının kökü (`BOOKING_URL`); salonun aydınlatma metni
+  /// `{kök}/{slug}/aydinlatma` adresinde. Yoksa metin bağlantısız yazılır.
+  final String? bookingUrl;
+
+  /// Salonun aydınlatma metni adresi.
+  Uri? salonPrivacyNoticeUri(String brandSlug) {
+    final root = bookingUrl;
+    if (root == null) {
+      return null;
+    }
+    final base = Uri.parse(root);
+    return base.replace(
+      pathSegments: [
+        ...base.pathSegments.where((s) => s.isNotEmpty),
+        brandSlug,
+        'aydinlatma',
+      ],
+    );
+  }
 
   /// Uygulamanın tanıdığı bağlantı alan adları.
   final Set<String> linkHosts;
@@ -50,12 +75,14 @@ final class AppConfig {
   /// bilgi metni gösterilir.
   final String? supportEmail;
 
-  /// Aydınlatma metni adresiyle kopya.
-  AppConfig copyWithPrivacy(String? url) => AppConfig(
-    apiUrl: apiUrl,
-    privacyNoticeUrl: url,
-    linkHosts: linkHosts,
-    privacyNoticeVersion: privacyNoticeVersion,
-    supportEmail: supportEmail,
-  );
+  /// Aydınlatma metni ve rezervasyon sayfası adresleriyle kopya.
+  AppConfig copyWithLinks({String? privacyNoticeUrl, String? bookingUrl}) =>
+      AppConfig(
+        apiUrl: apiUrl,
+        privacyNoticeUrl: privacyNoticeUrl,
+        linkHosts: linkHosts,
+        privacyNoticeVersion: privacyNoticeVersion,
+        supportEmail: supportEmail,
+        bookingUrl: bookingUrl,
+      );
 }

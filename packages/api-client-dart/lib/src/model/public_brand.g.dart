@@ -25,6 +25,8 @@ abstract class _$PublicBrandCWProxy {
 
   PublicBrand bookingEnabled(bool bookingEnabled);
 
+  PublicBrand privacyNoticeVersion(String? privacyNoticeVersion);
+
   PublicBrand rating(PublicBrandRating? rating);
 
   PublicBrand branches(List<PublicBrandBranchesInner> branches);
@@ -45,6 +47,7 @@ abstract class _$PublicBrandCWProxy {
     PublicBrandCoverColorEnum coverColor,
     bool showPrices,
     bool bookingEnabled,
+    String? privacyNoticeVersion,
     PublicBrandRating? rating,
     List<PublicBrandBranchesInner> branches,
   });
@@ -88,6 +91,10 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
       this(bookingEnabled: bookingEnabled);
 
   @override
+  PublicBrand privacyNoticeVersion(String? privacyNoticeVersion) =>
+      this(privacyNoticeVersion: privacyNoticeVersion);
+
+  @override
   PublicBrand rating(PublicBrandRating? rating) => this(rating: rating);
 
   @override
@@ -111,6 +118,7 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
     Object? coverColor = const $CopyWithPlaceholder(),
     Object? showPrices = const $CopyWithPlaceholder(),
     Object? bookingEnabled = const $CopyWithPlaceholder(),
+    Object? privacyNoticeVersion = const $CopyWithPlaceholder(),
     Object? rating = const $CopyWithPlaceholder(),
     Object? branches = const $CopyWithPlaceholder(),
   }) {
@@ -151,6 +159,10 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
           ? _value.bookingEnabled
           // ignore: cast_nullable_to_non_nullable
           : bookingEnabled as bool,
+      privacyNoticeVersion: privacyNoticeVersion == const $CopyWithPlaceholder()
+          ? _value.privacyNoticeVersion
+          // ignore: cast_nullable_to_non_nullable
+          : privacyNoticeVersion as String?,
       rating: rating == const $CopyWithPlaceholder()
           ? _value.rating
           // ignore: cast_nullable_to_non_nullable
@@ -205,6 +217,10 @@ PublicBrand _$PublicBrandFromJson(
     ),
     showPrices: $checkedConvert('showPrices', (v) => v as bool),
     bookingEnabled: $checkedConvert('bookingEnabled', (v) => v as bool),
+    privacyNoticeVersion: $checkedConvert(
+      'privacyNoticeVersion',
+      (v) => v as String?,
+    ),
     rating: $checkedConvert(
       'rating',
       (v) => v == null
@@ -234,6 +250,7 @@ Map<String, dynamic> _$PublicBrandToJson(PublicBrand instance) =>
       'coverColor': _$PublicBrandCoverColorEnumEnumMap[instance.coverColor]!,
       'showPrices': instance.showPrices,
       'bookingEnabled': instance.bookingEnabled,
+      'privacyNoticeVersion': ?instance.privacyNoticeVersion,
       'rating': ?instance.rating?.toJson(),
       'branches': instance.branches.map((e) => e.toJson()).toList(),
     };

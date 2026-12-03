@@ -4,7 +4,7 @@ import { ClockAlert } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode, SyntheticEvent } from 'react';
 import { StateBanner } from '@/components/StateBanner';
-import { privacyNoticeUrl } from '@/lib/legal';
+import { privacyNoticePath } from '@/lib/legal';
 import { requestOtp } from '../booking-api';
 import type { BookingToken, OtpChallenge } from '../booking-api';
 import { CheckboxField } from '../fields/CheckboxField';
@@ -33,6 +33,8 @@ type Errors = Partial<Record<'fullName' | 'phone' | 'privacy', string>>;
 
 interface DetailsStepProps {
   brandName: string;
+  /** Salonun bağlantı adı; aydınlatma metni bağlantısı (/{slug}/aydinlatma). */
+  brandSlug: string;
   branchId: string;
   form: DetailsForm;
   onFormChange: (form: DetailsForm) => void;
@@ -64,6 +66,7 @@ function validate(form: DetailsForm): Errors {
  */
 export function DetailsStep({
   brandName,
+  brandSlug,
   branchId,
   form,
   onFormChange,
@@ -178,13 +181,10 @@ export function DetailsStep({
           set('privacy', checked);
         }}
       >
-        {privacyNoticeUrl ? (
-          <a href={privacyNoticeUrl} target="_blank" rel="noreferrer">
-            Aydınlatma metnini
-          </a>
-        ) : (
-          'Aydınlatma metnini'
-        )}{' '}
+        {/* Yeni sekme: yazılan bilgiler kaybolmasın. */}
+        <a href={privacyNoticePath(brandSlug)} target="_blank" rel="noreferrer">
+          Aydınlatma metnini
+        </a>{' '}
         okudum ve anladım.
       </CheckboxField>
       {waitlist ? null : (

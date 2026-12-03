@@ -4,7 +4,6 @@ import { CalendarX, Package } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { StateBanner } from '@/components/StateBanner';
-import { privacyNoticeVersion } from '@/lib/legal';
 import { createAppointment, listMyPackages } from '../booking-api';
 import type {
   ItemRequest,
@@ -29,6 +28,8 @@ interface ConfirmStepProps {
   fullName: string;
   note: string;
   marketingConsent: boolean;
+  /** Salonun aydınlatma metni sürümü (PublicBrand.privacyNoticeVersion). */
+  privacyNoticeVersion: string;
   /** Seçilen hizmetler (paket anahtarının adı: "Fön paketinizden düşülsün"). */
   services: { id: string; name: string }[];
   /** Özet kartı; paketten düşülen hizmetler "Paketten" yazar. */
@@ -69,6 +70,7 @@ export function ConfirmStep({
   fullName,
   note,
   marketingConsent,
+  privacyNoticeVersion,
   services,
   summary,
   depositHintFor,

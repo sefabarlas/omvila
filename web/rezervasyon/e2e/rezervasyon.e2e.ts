@@ -110,3 +110,25 @@ test('çok şubeli salonda önce şube seçilir', async ({ page }) => {
   await expect(page.getByText('Saç kesimi', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/branch=/);
 });
+
+// T-154: onay kutusundaki bağlantı salonun aydınlatma metnini yeni sekmede açar; yazılan bilgiler kaybolmaz.
+test('aydınlatma metni bağlantısı salonun metnini yeni sekmede açar', async ({ page, context }) => {
+  await bookingApi(page);
+  await page.goto('/kuafor-defne');
+  await page.getByText('Saç kesimi', { exact: true }).click();
+  await page.getByRole('button', { name: 'Devam et' }).click();
+  await page.getByRole('radio', { name: /Defne Kaya/ }).click();
+  await page.getByRole('button', { name: 'Devam et' }).click();
+  await page.getByRole('radio', { name: '14:30' }).click();
+  await page.getByRole('button', { name: 'Devam et' }).click();
+  await page.getByLabel('Ad soyad').fill('Ayşe Yılmaz');
+
+  const [notice] = await Promise.all([
+    context.waitForEvent('page'),
+    page.getByRole('link', { name: 'Aydınlatma metnini' }).click(),
+  ]);
+  await expect(notice.getByRole('heading', { level: 1, name: 'Aydınlatma metni' })).toBeVisible();
+  await expect(notice.getByText('Son güncelleme: 3 Aralık 2026')).toBeVisible();
+  await expect(notice.getByText(/^Veri sorumlusu: Randevu kayıtlarınızın/)).toBeVisible();
+  await expect(page.getByLabel('Ad soyad')).toHaveValue('Ayşe Yılmaz');
+});

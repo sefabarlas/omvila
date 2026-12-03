@@ -3,12 +3,14 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using NodaTime;
 using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Reviews.Contracts;
 using Omvila.Modules.Tenancy.Domain;
+using Omvila.Modules.Tenancy.Features.Privacy;
 using Omvila.Modules.Tenancy.Infrastructure;
 using Omvila.SharedKernel;
 
@@ -38,6 +40,9 @@ internal static class PublicBrandEndpoints
 
         // Rezervasyon sayfası üyeliksizdir (ürün kuralı 7): salon kartı herkese açık bağlantıyla görüntülenir.
         group.MapGet("/{brandSlug}", GetAsync).WithName("publicGetBrand").AllowAnonymous();
+
+        // Aydınlatma metni rezervasyondan önce, üyeliksiz okunur (KVKK md. 10; rezervasyon sayfası ve müşteri uygulaması).
+        group.MapGet("/{brandSlug}/privacy-notice", GetPrivacyNoticeAsync).WithName("publicGetPrivacyNotice").AllowAnonymous();
     }
 
     private static async Task<IResult> GetAsync(
@@ -46,6 +51,7 @@ internal static class PublicBrandEndpoints
         TenancyDbContext db,
         PublicBookingQueries booking,
         IReviewRatings ratings,
+        IOptions<PrivacyNoticeOptions> notice,
         IClock clock,
         CancellationToken ct)
     {
@@ -65,6 +71,29 @@ internal static class PublicBrandEndpoints
         await session.SetTenantAsync(TenantScope.ForBrand(brandId), ct);
         var brand = await db.Brands.AsNoTracking().SingleAsync(b => b.Id == brandId, ct);
         var page = await db.BookingPageSettings.AsNoTracking().SingleAsync(p => p.BrandId == brandId, ct);
+        var noticeVersion = BrandPrivacyNotice.Version(await db.BrandSettings.AsNoTracking().SingleAsync(s => s.BrandId == brandId, ct), notice.Value);
+        var cards = await LoadBranchCardsAsync(db, brandId, now, ct);
+
+        // Kural: sureler-ve-ayarlar.md ReviewPublicThreshold; sözleşme PublicBrand.rating (salon gösteriyorsa, tüm yayınlanmışlar)
+        var rating = page.ShowReviews && await ratings.GetPublicRatingAsync(brand.Id, ct) is { } r ? new PublicRating(r.Average, r.Count) : null;
+        return TypedResults.Ok(new PublicBrandResponse(
+            brand.Id,
+            brand.Name,
+            brand.Slug,
+            brand.ShortDescription,
+            brand.LogoUrl,
+            IndustryLabels.GetValueOrDefault(brand.IndustryCode),
+            page.CoverColorToken,
+            page.ShowPrices,
+            await booking.IsBookingEnabledAsync(brand.Id, brand.Status, ct),
+            noticeVersion,
+            rating,
+            cards));
+    }
+
+    /// <summary>Açık şubelerin kartları: adres, bugünkü kapanış ve sonraki açılış (BranchOpening).</summary>
+    private static async Task<List<PublicBranchResponse>> LoadBranchCardsAsync(TenancyDbContext db, Guid brandId, Instant now, CancellationToken ct)
+    {
         var branches = await db.Branches.AsNoTracking().Where(b => b.BrandId == brandId && b.IsActive).OrderBy(b => b.CreatedUtc).ToListAsync(ct);
         var branchIds = branches.Select(b => b.Id).ToList();
         var weekly = (await db.BranchHours.AsNoTracking().Where(h => h.BrandId == brandId && branchIds.Contains(h.BranchId)).ToListAsync(ct))
@@ -79,7 +108,7 @@ internal static class PublicBrandEndpoints
                 .ToListAsync(ct))
             .ToLookup(o => o.BranchId);
 
-        var cards = branches.Select(b =>
+        return branches.Select(b =>
         {
             var zone = DateTimeZoneProviders.Tzdb[b.TimeZoneId];
             var opening = BranchOpening.Compute(
@@ -93,21 +122,40 @@ internal static class PublicBrandEndpoints
                 b.Id, b.Name, b.AddressLine, b.District, b.City, b.Phone, b.Latitude, b.Longitude, b.TimeZoneId,
                 opening.OpenNow, opening.TodayClosesAt?.ToString("HH:mm", CultureInfo.InvariantCulture), opening.NextOpening);
         }).ToList();
+    }
 
-        // Kural: sureler-ve-ayarlar.md ReviewPublicThreshold; sözleşme PublicBrand.rating (salon gösteriyorsa, tüm yayınlanmışlar)
-        var rating = page.ShowReviews && await ratings.GetPublicRatingAsync(brand.Id, ct) is { } r ? new PublicRating(r.Average, r.Count) : null;
-        return TypedResults.Ok(new PublicBrandResponse(
-            brand.Id,
-            brand.Name,
-            brand.Slug,
-            brand.ShortDescription,
-            brand.LogoUrl,
-            IndustryLabels.GetValueOrDefault(brand.IndustryCode),
-            page.CoverColorToken,
-            page.ShowPrices,
-            await booking.IsBookingEnabledAsync(brand.Id, brand.Status, ct),
-            rating,
-            cards));
+    /// <summary>
+    /// Salonun aydınlatma metni (sözleşme publicGetPrivacyNotice): standart metin salonun adı ve iletişim bilgisiyle ya da
+    /// salonun kendi metni. "Son güncelleme" salonun ilk açılan şubesinin saat diliminde gösterilir.
+    /// </summary>
+    private static async Task<IResult> GetPrivacyNoticeAsync(
+        string brandSlug,
+        IDbSession session,
+        TenancyDbContext db,
+        IOptions<PrivacyNoticeOptions> notice,
+        IClock clock,
+        CancellationToken ct)
+    {
+        var resolved = await ResolveAsync(brandSlug, session, db, clock.GetCurrentInstant(), ct);
+        if (resolved is null)
+        {
+            return Error.NotFound().ToProblem();
+        }
+
+        var (brandId, currentSlug) = resolved.Value;
+        if (!string.Equals(currentSlug, brandSlug, StringComparison.Ordinal))
+        {
+            return TypedResults.Redirect($"/api/v1/public/brands/{currentSlug}/privacy-notice", permanent: true);
+        }
+
+        await session.SetTenantAsync(TenantScope.ForBrand(brandId), ct);
+        var brand = await db.Brands.AsNoTracking().SingleAsync(b => b.Id == brandId, ct);
+        var settings = await db.BrandSettings.AsNoTracking().SingleAsync(s => s.BrandId == brandId, ct);
+        var zoneId = await db.Branches.AsNoTracking().Where(b => b.BrandId == brandId).OrderBy(b => b.CreatedUtc)
+            .Select(b => b.TimeZoneId).FirstOrDefaultAsync(ct);
+        var zone = zoneId is null ? DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId] : DateTimeZoneProviders.Tzdb[zoneId];
+        var text = BrandPrivacyNotice.Resolve(brand, settings, notice.Value, zone);
+        return TypedResults.Ok(new PublicPrivacyNoticeResponse(brand.Name, text.Version, text.UpdatedOn, text.Text));
     }
 
     /// <summary>Platform bağlamında: güncel adla marka veya yönlendirmesi süren eski adın markası ve güncel adı.</summary>

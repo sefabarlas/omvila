@@ -121,7 +121,7 @@ Fark yok.
 ### Telefon
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | "Aydınlatma metnini" bağlantı (altı çizili) → düz metin | bilinçli | T-56 (7): `NEXT_PUBLIC_PRIVACY_NOTICE_URL` yoksa düz metin; hukuk metni bekleniyor (H-01…H-05). Canlıya çıkmadan bağlanmalı |
+| 1 | "Aydınlatma metnini" bağlantı (altı çizili) → düz metin | giderildi | T-154 (6): bağlantı salonun aydınlatma metnine (`/{slug}/aydinlatma`) |
 | 2 | "Kuaför Defne'nin kampanyalarından SMS ve e-posta ile haberdar olmak istiyorum." → "Kuaför Defne kampanyaları için SMS ve e-posta almak istiyorum." | bilinçli | T-56 (7): ad sonrası iyelik eki yok |
 | 3 | "(İsteğe bağlı)" tasarımda soluk renk → metinle aynı renk | hata | Küçük stil farkı; belgelenmemiş · **Düzeltildi (1 Ara 2026):** `--metin-ikincil` |
 | 4 | Özet kartında "14:30" → "14:30–15:45", "Kadıköy" → tam adres | **karar: uygulama kalır** | Onay ekranıyla tutarlı; tasarım burada kısa biçim kullanıyor · **Karar (1 Ara 2026):** özet kartı uzun biçim (Onay ile tutarlı) |

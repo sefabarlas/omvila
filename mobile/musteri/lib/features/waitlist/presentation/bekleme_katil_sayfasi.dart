@@ -11,6 +11,7 @@ import 'package:omvila_musteri/features/booking/presentation/hizmet_ekrani.dart'
 import 'package:omvila_musteri/features/booking/presentation/onay_ekrani.dart';
 import 'package:omvila_musteri/features/booking/presentation/personel_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
+import 'package:omvila_musteri/shared/widgets/salon_aydinlatma_satiri.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Gün çiplerinin sayısı (bugünden itibaren).
@@ -73,6 +74,9 @@ class _BeklemeKatilSayfasiState extends ConsumerState<BeklemeKatilSayfasi> {
     });
     final staff = _preferredStaff(draft);
     try {
+      final noticeVersion = await ref.read(
+        salonPrivacyNoticeVersionProvider(draft.brandSlug).future,
+      );
       await ref
           .read(waitlistRepositoryProvider)
           .join(
@@ -93,11 +97,10 @@ class _BeklemeKatilSayfasiState extends ConsumerState<BeklemeKatilSayfasi> {
               fullName: askName
                   ? _name.text.trim()
                   : (ref.read(profileNameProvider).value ?? ''),
-              // Aydınlatma metni girişte onaylandı (Giriş ekranı).
+              // Salonun aydınlatma metni bu ekranda gösterildi
+              // (SalonAydinlatmaSatiri).
               privacyNoticeAcknowledged: true,
-              privacyNoticeVersion: ref
-                  .read(configProvider)
-                  .privacyNoticeVersion,
+              privacyNoticeVersion: noticeVersion,
             ),
             idempotencyKey: _key,
           );
@@ -265,7 +268,12 @@ class _BeklemeKatilSayfasiState extends ConsumerState<BeklemeKatilSayfasi> {
               renk: r.hata,
             ),
         ],
-        const SizedBox(height: OmvilaBosluk.bosluk5),
+        const SizedBox(height: OmvilaBosluk.bosluk4),
+        SalonAydinlatmaSatiri(
+          brandSlug: draft.brandSlug,
+          brandName: draft.brandName,
+        ),
+        const SizedBox(height: OmvilaBosluk.bosluk4),
         OmvilaButon(
           etiket: 'Listeye katıl',
           yukleniyorEtiketi: 'Ekleniyor…',

@@ -42,6 +42,8 @@ class PublicBrand {
 
     required  this.bookingEnabled,
 
+     this.privacyNoticeVersion,
+
      this.rating,
 
     required  this.branches,
@@ -156,6 +158,19 @@ class PublicBrand {
 
 
 
+      /// Salonun yürürlükteki aydınlatma metninin sürümü (publicGetPrivacyNotice); randevu ve bekleme isteğinde privacyNoticeVersion olarak gönderilir
+  @JsonKey(
+    
+    name: r'privacyNoticeVersion',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? privacyNoticeVersion;
+
+
+
   @JsonKey(
     
     name: r'rating',
@@ -193,6 +208,7 @@ class PublicBrand {
       other.coverColor == coverColor &&
       other.showPrices == showPrices &&
       other.bookingEnabled == bookingEnabled &&
+      other.privacyNoticeVersion == privacyNoticeVersion &&
       other.rating == rating &&
       other.branches == branches;
 
@@ -207,6 +223,7 @@ class PublicBrand {
         coverColor.hashCode +
         showPrices.hashCode +
         bookingEnabled.hashCode +
+        privacyNoticeVersion.hashCode +
         (rating == null ? 0 : rating.hashCode) +
         branches.hashCode;
 

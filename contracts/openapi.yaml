@@ -4344,6 +4344,34 @@ paths:
             Location: { schema: { type: string } }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /api/v1/public/brands/{brandSlug}/privacy-notice:
+    get:
+      tags: [public-booking]
+      operationId: publicGetPrivacyNotice
+      summary: Salonun aydınlatma metni
+      description: |
+        Rezervasyon sayfasının "Aydınlatma metni" ekranı (design/ekranlar/rezervasyon-sayfasi/Aydinlatma.png) ve müşteri uygulamasının
+        randevu onayındaki bağlantı. Salon "Standart metin" kullanıyorsa OMVILA standart metni salonun adı, iletişim bilgisi ve saklama
+        süresiyle; "Kendi metnimi kullan" seçiliyse salonun metni döner (manageUpdatePrivacySettings). version randevu isteğindeki
+        privacyNoticeVersion ile aynıdır (PublicBrand.privacyNoticeVersion). Eski ad 301, bulunamazsa 404.
+      parameters:
+        - name: brandSlug
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[a-z0-9-]{3,60}$' }
+      responses:
+        '200':
+          description: Aydınlatma metni
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicPrivacyNotice'
+        '301':
+          description: Bağlantı adı değişti; Location yeni adrese yönlendirir
+          headers:
+            Location: { schema: { type: string } }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /api/v1/public/branches/{branchId}/catalog:
     parameters:
       - $ref: '#/components/parameters/BranchIdPath'
@@ -9024,6 +9052,11 @@ components:
         coverColor: { type: string, enum: [petrol, mercan, kum] }
         showPrices: { type: boolean }
         bookingEnabled: { type: boolean }
+        privacyNoticeVersion:
+          type: string
+          maxLength: 20
+          description: Salonun yürürlükteki aydınlatma metninin sürümü (publicGetPrivacyNotice); randevu ve bekleme isteğinde privacyNoticeVersion olarak gönderilir
+          example: '2026-12-03'
         rating:
           description: Yalnız yayınlanmış değerlendirme sayısı ReviewPublicThreshold'u (5) geçtiyse ve salon gösteriyorsa (showReviews); ortalama son 90 gün değil tüm yayınlanmış değerlendirmelerdendir
           oneOf:
@@ -9054,6 +9087,14 @@ components:
                 type: [string, 'null']
                 format: date-time
                 description: Bugün kapalıysa ("Bugün kapalı · Yarın 10:00'da açılır")
+    PublicPrivacyNotice:
+      type: object
+      required: [brandName, version, updatedOn, text]
+      properties:
+        brandName: { type: string, example: Kuaför Defne }
+        version: { type: string, maxLength: 20, description: 'Standart metinde metnin sürümü, salonun metninde "salon-" + son güncelleme günü', example: '2026-12-03' }
+        updatedOn: { type: string, format: date, description: '"Son güncelleme"', example: '2026-12-03' }
+        text: { type: string, maxLength: 20000, description: Düz metin; paragraflar boş satırla ayrılır }
     PublicCatalog:
       type: object
       required: [branchId, timeZone, allowStaffSelection, allowAnyStaffOption, categories, services, staff]

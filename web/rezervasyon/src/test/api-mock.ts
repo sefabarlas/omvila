@@ -13,6 +13,7 @@ export function brandFixture(overrides: Partial<PublicBrand> = {}): PublicBrand 
     coverColor: 'petrol',
     showPrices: true,
     bookingEnabled: true,
+    privacyNoticeVersion: '2026-12-03',
     rating: null,
     branches: [
       {

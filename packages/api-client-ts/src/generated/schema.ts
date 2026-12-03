@@ -2422,6 +2422,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/brands/{brandSlug}/privacy-notice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salonun aydınlatma metni
+         * @description Rezervasyon sayfasının "Aydınlatma metni" ekranı (design/ekranlar/rezervasyon-sayfasi/Aydinlatma.png) ve müşteri uygulamasının
+         *     randevu onayındaki bağlantı. Salon "Standart metin" kullanıyorsa OMVILA standart metni salonun adı, iletişim bilgisi ve saklama
+         *     süresiyle; "Kendi metnimi kullan" seçiliyse salonun metni döner (manageUpdatePrivacySettings). version randevu isteğindeki
+         *     privacyNoticeVersion ile aynıdır (PublicBrand.privacyNoticeVersion). Eski ad 301, bulunamazsa 404.
+         */
+        get: operations["publicGetPrivacyNotice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/branches/{branchId}/catalog": {
         parameters: {
             query?: never;
@@ -5894,6 +5917,11 @@ export interface components {
             coverColor: "petrol" | "mercan" | "kum";
             showPrices: boolean;
             bookingEnabled: boolean;
+            /**
+             * @description Salonun yürürlükteki aydınlatma metninin sürümü (publicGetPrivacyNotice); randevu ve bekleme isteğinde privacyNoticeVersion olarak gönderilir
+             * @example 2026-12-03
+             */
+            privacyNoticeVersion?: string;
             /** @description Yalnız yayınlanmış değerlendirme sayısı ReviewPublicThreshold'u (5) geçtiyse ve salon gösteriyorsa (showReviews); ortalama son 90 gün değil tüm yayınlanmış değerlendirmelerdendir */
             rating?: null | {
                 /** @example 4.9 */
@@ -5921,6 +5949,23 @@ export interface components {
                  */
                 nextOpeningUtc?: string | null;
             }[];
+        };
+        PublicPrivacyNotice: {
+            /** @example Kuaför Defne */
+            brandName: string;
+            /**
+             * @description Standart metinde metnin sürümü, salonun metninde "salon-" + son güncelleme günü
+             * @example 2026-12-03
+             */
+            version: string;
+            /**
+             * Format: date
+             * @description "Son güncelleme"
+             * @example 2026-12-03
+             */
+            updatedOn: string;
+            /** @description Düz metin; paragraflar boş satırla ayrılır */
+            text: string;
         };
         PublicCatalog: {
             /** Format: uuid */
@@ -15103,6 +15148,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicBrand"];
+                };
+            };
+            /** @description Bağlantı adı değişti; Location yeni adrese yönlendirir */
+            301: {
+                headers: {
+                    Location?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    publicGetPrivacyNotice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Aydınlatma metni */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPrivacyNotice"];
                 };
             };
             /** @description Bağlantı adı değişti; Location yeni adrese yönlendirir */

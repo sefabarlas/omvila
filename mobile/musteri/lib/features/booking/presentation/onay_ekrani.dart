@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:omvila_api/omvila_api.dart';
@@ -12,6 +13,7 @@ import 'package:omvila_musteri/features/booking/presentation/booking_controller.
 import 'package:omvila_musteri/features/booking/presentation/personel_ekrani.dart';
 import 'package:omvila_musteri/features/booking/presentation/salon_secimi_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
+import 'package:omvila_musteri/shared/widgets/salon_aydinlatma_satiri.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Profildeki ad (Onay'da ad alanı yalnız ad yoksa).
@@ -19,6 +21,16 @@ final FutureProvider<String?> profileNameProvider =
     FutureProvider.autoDispose<String?>(
       (ref) => ref.watch(bookingRepositoryProvider).profileName(),
     );
+
+/// Salonun yürürlükteki aydınlatma metni sürümü (PublicBrand
+/// .privacyNoticeVersion); randevu ve bekleme isteğinde gönderilir. Salon kartı
+/// sürüm taşımazsa yapılandırmadaki yedek.
+final FutureProviderFamily<String, String> salonPrivacyNoticeVersionProvider =
+    FutureProvider.autoDispose.family<String, String>((ref, brandSlug) async {
+      final brand = await ref.watch(bookingRepositoryProvider).brand(brandSlug);
+      return brand.privacyNoticeVersion ??
+          ref.read(configProvider).privacyNoticeVersion;
+    });
 
 /// "Fön paketi" → "Fön paketinizden düşülsün".
 String paketDusulsun(String packageName) {
@@ -64,9 +76,11 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
       _sending = true;
       _error = null;
     });
-    final config = ref.read(configProvider);
     final note = _note.text.trim();
     try {
+      final noticeVersion = await ref.read(
+        salonPrivacyNoticeVersionProvider(draft.brandSlug).future,
+      );
       final created = await ref
           .read(bookingRepositoryProvider)
           .create(
@@ -88,9 +102,10 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
                     customerPackageItemId: value,
                   ),
               ],
-              // Aydınlatma metni girişte onaylandı (Giriş ekranı).
+              // Salonun aydınlatma metni bu ekranda gösterildi
+              // (SalonAydinlatmaSatiri).
               privacyNoticeAcknowledged: true,
-              privacyNoticeVersion: config.privacyNoticeVersion,
+              privacyNoticeVersion: noticeVersion,
             ),
             idempotencyKey: _key,
           );
@@ -156,6 +171,11 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
                 not:
                     'Uygulamadan ödeme alınmaz; havaleyi kendi bankanızdan '
                     'yaparsınız.',
+                ek: SalonAydinlatmaSatiri(
+                  brandSlug: draft.brandSlug,
+                  brandName: draft.brandName,
+                  textAlign: TextAlign.center,
+                ),
               ),
             )
           : null,

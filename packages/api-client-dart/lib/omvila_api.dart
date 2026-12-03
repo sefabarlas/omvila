@@ -352,6 +352,7 @@ export 'package:omvila_api/src/model/public_launch_notification_create.dart';
 export 'package:omvila_api/src/model/public_list_my_packages200_response.dart';
 export 'package:omvila_api/src/model/public_otp_request.dart';
 export 'package:omvila_api/src/model/public_otp_request_result.dart';
+export 'package:omvila_api/src/model/public_privacy_notice.dart';
 export 'package:omvila_api/src/model/public_reschedule_appointment_request.dart';
 export 'package:omvila_api/src/model/public_review_create.dart';
 export 'package:omvila_api/src/model/public_review_invite.dart';

@@ -238,6 +238,19 @@ final class FakeBookingRepository implements BookingRepository {
   PublicCatalog? catalogValue;
   Object? catalogError;
   bool catalogPending = false;
+
+  /// Salon kartı; yoksa 404. Varsayılan: aydınlatma metni sürümü
+  /// `2026-12-03`, şubesiz.
+  PublicBrand? brandValue = PublicBrand(
+    id: 'b1',
+    name: 'Kuaför Defne',
+    slug: 'kuafor-defne',
+    coverColor: PublicBrandCoverColorEnum.petrol,
+    showPrices: true,
+    bookingEnabled: true,
+    privacyNoticeVersion: '2026-12-03',
+    branches: const [],
+  );
   List<UsablePackageItem> usable;
   DaySearchResult? dayResult;
   Object? daysError;
@@ -254,8 +267,9 @@ final class FakeBookingRepository implements BookingRepository {
   final slotRequests = <String>[];
 
   @override
-  Future<PublicBrand> brand(String brandSlug) =>
-      Future.error(const ApiProblem(status: 404, code: 'not_found'));
+  Future<PublicBrand> brand(String brandSlug) => brandValue == null
+      ? Future.error(const ApiProblem(status: 404, code: 'not_found'))
+      : Future.value(brandValue);
 
   @override
   Future<PublicCatalog> catalog(String branchId) =>

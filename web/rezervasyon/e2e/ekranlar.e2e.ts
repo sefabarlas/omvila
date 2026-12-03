@@ -83,6 +83,13 @@ const screens: ScreenCase[] = [
     },
   },
   { name: 'Telefon', reach: details },
+  {
+    name: 'Aydinlatma',
+    path: '/kuafor-defne/aydinlatma',
+    setup: () => Promise.resolve(),
+    reach: (page) =>
+      expect(page.getByRole('heading', { level: 1, name: 'Aydınlatma metni' })).toBeVisible(),
+  },
   { name: 'Kod', reach: code },
   { name: 'Onay', reach: confirm },
   {
