@@ -11,5 +11,6 @@ internal sealed record PublicBrandResponse(
     string CoverColor,
     bool ShowPrices,
     bool BookingEnabled,
+    string PrivacyNoticeVersion,
     PublicRating? Rating,
     IReadOnlyList<PublicBranchResponse> Branches);

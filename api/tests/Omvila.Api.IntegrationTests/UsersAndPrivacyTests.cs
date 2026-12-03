@@ -1,11 +1,13 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
 // Kural: dilim-06 K6 (kullanıcılar, rol ve şube düzenleme, salt okunur rol matrisi), roller-yetkiler.md § Salon rolleri
 // ("Owner en az bir tane"), sözleşme manageListUsers / manageUpdateUser / manageGetRoleMatrix (409 last_owner_required,
-// settings.roles yalnız Owner), manageGetPrivacySettings / manageUpdatePrivacySettings (T-86 (7), sureler-ve-ayarlar.md § KVKK).
+// settings.roles yalnız Owner), manageGetPrivacySettings / manageUpdatePrivacySettings (T-86 (7), sureler-ve-ayarlar.md § KVKK),
+// publicGetPrivacyNotice ve PublicBrand.privacyNoticeVersion (salonun aydınlatma metni, T-154).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class UsersAndPrivacyTests(PostgresFixture db) : IAsyncLifetime
@@ -159,6 +161,37 @@ public sealed class UsersAndPrivacyTests(PostgresFixture db) : IAsyncLifetime
 
         var staffToken = await _api.AddMemberAndSignInAsync(_token, Deniz, "BranchManager", _merkez);
         (await _api.GetAsync("/api/v1/manage/brand/privacy", staffToken)).Status.ShouldBe(403);
+    }
+
+    [Fact]
+    public async Task PublicPrivacyNotice_FollowsBrandChoice_VersionMatchesBrand()
+    {
+        var standard = await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne/privacy-notice", null);
+        standard.Status.ShouldBe(200);
+        standard.Body.GetProperty("brandName").GetString().ShouldBe("Kuaför Defne");
+        standard.Body.GetProperty("version").GetString().ShouldBe("2026-11-01");
+        standard.Body.GetProperty("updatedOn").GetString().ShouldBe("2026-11-01");
+        standard.Body.GetProperty("text").GetString()!.ShouldStartWith("Kuaför Defne olarak");
+        (await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne", null)).Body.GetProperty("privacyNoticeVersion").GetString().ShouldBe("2026-11-01");
+
+        var read = await _api.GetAsync("/api/v1/manage/brand/privacy", _token);
+        (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/privacy",
+            new { noticeMode = "Custom", customNoticeText = "Salonumuzun aydınlatma metni.", transactionRetentionYears = 3 }, _token, read.ETag)).Status.ShouldBe(200);
+        var custom = await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne/privacy-notice", null);
+        custom.Body.GetProperty("text").GetString().ShouldBe("Salonumuzun aydınlatma metni.");
+        var version = custom.Body.GetProperty("version").GetString()!;
+        version.ShouldStartWith("salon-");
+        version.Length.ShouldBeLessThanOrEqualTo(20);
+        (await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/kuafor-defne", null)).Body.GetProperty("privacyNoticeVersion").GetString().ShouldBe(version);
+
+        (await _api.SendAsync(HttpMethod.Get, "/api/v1/public/brands/olmayan-salon/privacy-notice", null)).Status.ShouldBe(404);
+        var page = await _api.GetAsync("/api/v1/manage/brand/booking-page", _token);
+        (await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/booking-page",
+            new { slug = "defne-salon", coverColor = "kum", showReviews = true, showPrices = true, preAppointmentNote = (string?)null }, _token, page.ETag)).Status.ShouldBe(200);
+        using var client = _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        using var old = await client.GetAsync(new Uri("/api/v1/public/brands/kuafor-defne/privacy-notice", UriKind.Relative), TestContext.Current.CancellationToken);
+        ((int)old.StatusCode).ShouldBe(301);
+        old.Headers.Location!.OriginalString.ShouldBe("/api/v1/public/brands/defne-salon/privacy-notice");
     }
 
     private static (string, string, string) Levels(JsonElement row) =>
