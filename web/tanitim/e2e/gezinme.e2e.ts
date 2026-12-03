@@ -36,11 +36,17 @@ test('mobilde menü butonu açılır listeyi gösterir', async ({ page }) => {
   await expect(menu).toBeHidden();
 });
 
-test('yasal bağlantılar yer tutucu sayfaya gider', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Kullanım koşulları' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Kullanım koşulları' })).toBeVisible();
-  await expect(page.getByText('Bu sayfa hazırlanıyor.')).toBeVisible();
+test('alt bilgideki yasal bağlantılar kendi sayfalarına gider', async ({ page }) => {
+  for (const [name, heading] of [
+    ['KVKK aydınlatma metni', 'KVKK aydınlatma metni'],
+    ['Kullanım koşulları', 'Kullanım koşulları'],
+    ['İletişim', 'İletişim'],
+  ] as const) {
+    await page.goto('/');
+    await page.getByRole('contentinfo').getByRole('link', { name }).click();
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    await expect(page.getByText('Bu sayfa hazırlanıyor.')).toHaveCount(0);
+  }
 });
 
 test('Fiyatlar ↔ Ana sayfa geçişinde üst menü yerinde kalır, bölümler kaydırınca belirir', async ({

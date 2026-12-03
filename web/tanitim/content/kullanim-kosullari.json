@@ -1,0 +1,214 @@
+{
+  "version": "2026-12-03",
+  "title": "Kullanım koşulları",
+  "lead": "OMVILA'yı işletmeniz için ya da bir işletmeden randevu almak için kullanırken geçerli olan kuralları anlatıyoruz. Hesap açtığınızda veya randevu talebi gönderdiğinizde bu koşulların o günkü sürümü geçerlidir.",
+  "sections": [
+    {
+      "id": "taraflar",
+      "title": "Taraflar ve kapsam",
+      "blocks": [
+        {
+          "p": "OMVILA, {AD_SOYAD} ({ADRES}) tarafından sunulan bir randevu ve işletme yönetimi hizmetidir. Bu metinde \"OMVILA\" ve \"biz\" hizmeti sunan bu tarafı anlatır."
+        },
+        {
+          "ul": [
+            "İşletme: OMVILA'da hesap açan kuaför, berber, güzellik salonu, spa, diyetisyen gibi randevuyla çalışan işletme ve onun adına paneli veya OMVILA İşletme uygulamasını kullanan yönetici ve personel.",
+            "Müşteri: bir işletmenin rezervasyon sayfasından veya OMVILA uygulamasından randevu alan kişi.",
+            "Hizmet: tanıtım sitesi, salon paneli, rezervasyon sayfası, OMVILA İşletme ve OMVILA uygulamaları."
+          ]
+        },
+        {
+          "p": "Hizmetin ücretleri Fiyatlar sayfasında, kişisel verilerin nasıl işlendiği [KVKK aydınlatma metninde](/yasal/kvkk/) yazar. Bu sayfalar koşulların parçasıdır."
+        }
+      ]
+    },
+    {
+      "id": "hizmet",
+      "title": "Hizmetin konusu",
+      "blocks": [
+        {
+          "p": "OMVILA, işletmelerin randevu, müşteri, personel, kasa ve bildirim işlerini yönettiği bir yazılımdır. Randevu, müşteri ile işletme arasında kurulur. OMVILA bu ilişkinin tarafı değildir: verilen hizmetin içeriğinden, fiyatından ve kalitesinden işletme sorumludur."
+        },
+        {
+          "p": "OMVILA işletmeleri listelemez, aramaz veya önermez. Müşteri bir işletmeye o işletmenin paylaştığı bağlantı veya QR kodla ulaşır."
+        }
+      ]
+    },
+    {
+      "id": "odemeler",
+      "title": "Ödemeler ve kapora",
+      "blocks": [
+        {
+          "p": "OMVILA müşterilerden ödeme almaz, kart bilgisi istemez ve işletme adına para tutmaz."
+        },
+        {
+          "ul": [
+            "İşletme bir hizmet için kapora isteyebilir. Kapora, müşterinin işletmenin rezervasyon sayfasında gösterilen IBAN'a yaptığı havaledir.",
+            "Havalenin geldiğini işletme kendi hesabından kontrol eder ve \"Kapora geldi\" ile işaretler. Süresinde işaretlenmeyen talep iptal edilir.",
+            "Kaporanın iadesi, iptal ve gelmeme kuralları işletmenin kararıdır. İadeyi işletme yapar; kapora ve iadeyle ilgili uyuşmazlıklar müşteri ile işletme arasındadır.",
+            "Hizmet bedelinin ödenmesi (nakit, kart, havale) işletme ile müşteri arasında, OMVILA dışında olur. Panelde tutulan tahsilat kaydı işletmenin kendi kaydıdır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isletme-hesabi",
+      "title": "İşletme hesabı",
+      "blocks": [
+        {
+          "ul": [
+            "İşletme hesabı ticari veya mesleki faaliyet için açılır. Hesabı açan kişi 18 yaşını doldurmuş olmalı ve işletmeyi temsile yetkili olmalıdır.",
+            "Giriş cep telefonu ve SMS koduyla yapılır. Telefonunuzun ve kodlarınızın güvenliğinden siz sorumlusunuz; hesabınızın izinsiz kullanıldığını düşünürseniz hemen bize yazın.",
+            "Personeli siz ekler, rolünü ve yetkisini siz belirlersiniz. Personelin panelde yaptığı işlemler işletmenin işlemi sayılır.",
+            "Hesaba girdiğiniz işletme, şube, hizmet, fiyat ve IBAN bilgilerinin doğru ve güncel olmasından siz sorumlusunuz. IBAN'ın işletmeye ait olması gerekir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abonelik",
+      "title": "Abonelik ve ücretler",
+      "blocks": [
+        {
+          "ul": [
+            "Yeni işletme hesabı {DENEME_GUNU} günlük ücretsiz denemeyle başlar. Deneme için ödeme bilgisi istenmez; deneme bitince plan seçmezseniz hesap kendiliğinden ücretli olmaz.",
+            "Plan ücretleri, plan sınırları ve SMS kontörü paketleri [Fiyatlar](/fiyatlar/) sayfasında yazar. Fiyatlara KDV dahil değildir.",
+            "Ödeme, faturadaki açıklama koduyla OMVILA'nın banka hesabına havale veya EFT ile yapılır. Ödeme eşleşince fatura düzenlenir ve panelde görünür.",
+            "Ödeme gününden sonra {GECIKME_GUNU} gün içinde ödeme yapılmazsa hesap salt okunur olur: veriler görünür ve dışa aktarılabilir, ancak online randevu, yeni randevu ve SMS gönderimi kapanır. Var olan randevuların hatırlatmaları gider. Ödeme yapılınca hesap yeniden açılır.",
+            "Salt okunur hesap {SALT_OKUNUR_GUNU} gün içinde ödenmezse abonelik iptal edilir. İptal edilen hesabın verileri görünür ve dışa aktarılabilir kalır.",
+            "Aboneliği dilediğiniz zaman iptal edebilirsiniz; iptal ödenmiş dönemin sonunda geçerli olur. Ödenmiş dönem için kısmi iade yapılmaz.",
+            "Fiyat değişiklikleri en az 30 gün önce e-postayla ve panelde bildirilir ve sonraki dönemden itibaren geçerli olur.",
+            "SMS kontörleri hesabınızda kalır; kullanılmayan kontör paraya çevrilmez."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veriler",
+      "title": "Müşteri verileri ve KVKK",
+      "blocks": [
+        {
+          "p": "İşletmenin müşterilerine ait randevu, iletişim ve ödeme kayıtları işletmenindir. Bu kayıtlar için veri sorumlusu işletmedir; OMVILA bu verileri işletme adına ve işletmenin talimatıyla işler (veri işleyen)."
+        },
+        {
+          "ul": [
+            "Müşterilerinizi aydınlatma yükümlülüğü sizindir. OMVILA rezervasyon sayfanızda sizin adınıza standart bir aydınlatma metni gösterir; panelde kendi metninizi yazabilirsiniz.",
+            "Bir işletme başka bir işletmenin müşteri verisini göremez. OMVILA müşteri verisini kendi amaçları için kullanmaz, satmaz ve başka işletmeyle paylaşmaz.",
+            "Sağlık verisi ve diğer özel nitelikli kişisel verileri not alanlarına veya etiketlere yazmayın. Doğum tarihi yerine yalnız doğum yılı tutulur.",
+            "Verilerinizi panelden dilediğiniz zaman dışa aktarabilirsiniz. Hesap kapandıktan sonra veriler, kanunların öngördüğü saklama süreleri dolunca silinir veya anonim hale getirilir.",
+            "OMVILA kendi veri sorumlusu olduğu veriler için [KVKK aydınlatma metnini](/yasal/kvkk/) uygular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mesajlar",
+      "title": "SMS, bildirim ve e-posta",
+      "blocks": [
+        {
+          "ul": [
+            "Randevu onayı, hatırlatma, değişiklik ve iptal mesajları işlem mesajıdır; randevunun yürümesi için gönderilir ve müşteri tarafından kapatılamaz.",
+            "Kampanya veya tanıtım mesajı göndermek için müşterinin onayını almak ve İleti Yönetim Sistemi'ne (İYS) kaydetmek işletmenin sorumluluğundadır. Onayı olmayan müşteriye OMVILA kampanya mesajı göndermez.",
+            "SMS gönderimi kontör harcar. Kontör biterse SMS gönderilmez; uygulama bildirimi ve e-posta etkilenmez."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "musteriler",
+      "title": "Randevu alan müşteriler için",
+      "blocks": [
+        {
+          "ul": [
+            "Rezervasyon sayfası üyelik istemez; cep telefonunuza gelen SMS koduyla randevu talebi gönderirsiniz. OMVILA uygulaması ücretsizdir.",
+            "Talebiniz işletmenin onayıyla kesinleşir. İşletme belirlediği sürede onaylamazsa talep iptal edilir.",
+            "İptal ve saat değişikliği için son süreleri işletme belirler ve rezervasyon sayfasında gösterilir.",
+            "Hizmetle, fiyatla veya kaporayla ilgili sorularınız ve şikâyetleriniz için doğrudan işletmeye başvurun. Uygulamayla ilgili sorunlar için bize yazabilirsiniz."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kurallar",
+      "title": "Kullanım kuralları",
+      "blocks": [
+        {
+          "p": "Hizmeti kullanırken şunları yapmazsınız:"
+        },
+        {
+          "ul": [
+            "Başkasının telefon numarasıyla veya izni olmadan başkası adına hesap açmak, randevu almak.",
+            "Hukuka aykırı, yanıltıcı veya üçüncü kişilerin haklarını ihlal eden içerik girmek.",
+            "Hizmeti bozmaya, yetkisiz erişime, güvenlik önlemlerini aşmaya veya otomatik araçlarla veri toplamaya çalışmak.",
+            "Onayı olmayan kişilere ticari ileti göndermek için hizmeti kullanmak."
+          ]
+        },
+        {
+          "p": "Bu kurallara aykırı kullanımda hesabı önceden bildirerek, acil durumlarda bildirmeden askıya alabiliriz."
+        }
+      ]
+    },
+    {
+      "id": "sorumluluk",
+      "title": "Hizmetin sürekliliği ve sorumluluk",
+      "blocks": [
+        {
+          "ul": [
+            "Hizmeti kesintisiz ve hatasız sunmak için makul özeni gösteririz. Planlı bakımları önceden duyururuz. SMS ve bildirim teslimi operatörlere ve üçüncü taraf altyapıya bağlıdır.",
+            "İşletmenin müşterisine verdiği hizmetten, kapora ve iadelerden, işletmenin girdiği bilgilerin yanlışlığından OMVILA sorumlu değildir.",
+            "İşletmelere karşı sorumluluğumuz, zararın doğduğu tarihten önceki 12 ayda ödenen abonelik ücretiyle sınırlıdır. Kast ve ağır kusur halleri ile kanunen sınırlanamayan sorumluluklar bu sınırın dışındadır."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fikri-mulkiyet",
+      "title": "Fikri mülkiyet",
+      "blocks": [
+        {
+          "p": "OMVILA adı, logosu, yazılımı ve tasarımı üzerindeki haklar OMVILA'ya aittir. Abonelik, hizmeti işletmeniz için kullanma hakkı verir; yazılımı kopyalama, değiştirme veya başkasına kullandırma hakkı vermez. Hizmete girdiğiniz içerik sizin kalır."
+        }
+      ]
+    },
+    {
+      "id": "kapanis",
+      "title": "Hesabın kapatılması",
+      "blocks": [
+        {
+          "p": "İşletme hesabını dilediğiniz zaman kapatabilirsiniz. Müşteri olarak OMVILA uygulamasındaki hesabınızı uygulamadan silebilirsiniz; işletmelerin kendi kayıtları işletmelerde kalır. Kapatmadan önce verilerinizi dışa aktarmanızı öneririz."
+        }
+      ]
+    },
+    {
+      "id": "degisiklikler",
+      "title": "Koşullarda değişiklik",
+      "blocks": [
+        {
+          "p": "Koşulları güncelleyebiliriz. Önemli değişiklikleri yürürlüğe girmeden en az 15 gün önce işletmelere e-postayla ve panelde bildiririz. Sayfanın başındaki sürüm tarihi son değişikliği gösterir."
+        }
+      ]
+    },
+    {
+      "id": "hukuk",
+      "title": "Uygulanacak hukuk ve uyuşmazlıklar",
+      "blocks": [
+        {
+          "ul": [
+            "Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır.",
+            "İşletmelerle uyuşmazlıklarda kanunun öngördüğü arabuluculuk yoluna başvurulur; anlaşılamazsa OMVILA'nın yerleşim yeri mahkemeleri ve icra daireleri yetkilidir.",
+            "Tüketiciler, 6502 sayılı Kanun uyarınca yerleşim yerlerindeki tüketici hakem heyetine veya tüketici mahkemesine başvurabilir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iletisim",
+      "title": "İletişim",
+      "blocks": [
+        {
+          "p": "Sorularınız için {EPOSTA} adresine yazabilirsiniz. Tüm iletişim bilgilerimiz [İletişim](/yasal/iletisim/) sayfasındadır."
+        }
+      ]
+    }
+  ]
+}

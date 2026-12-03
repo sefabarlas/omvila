@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { siteUrl } from '@/lib/site';
 
-// Statik çıktıda out/sitemap.xml. Yer tutucu yasal sayfalar dahil edilmez. lastModified yazılmaz (derleme saati
+// Statik çıktıda out/sitemap.xml. Yasal sayfalar dahil edilmez (robots.txt onları kapatır). lastModified yazılmaz (derleme saati
 // içeriğin değiştiği an değildir).
 export const dynamic = 'force-static';
 
