@@ -58,3 +58,21 @@ test('Ana sayfa: üç dert kartındaki ekranlar aynı hizadan başlar', async ({
   );
   expect(new Set(tops).size, tops.join(',')).toBe(1);
 });
+
+test('Son bölüm ile alt bilgi arasında 96 px boşluk (Main, Fiyatlar)', async ({ page }) => {
+  for (const [path, width] of [
+    ['/', 1440],
+    ['/fiyatlar/', 1440],
+    ['/', 390],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(path);
+    const gap = await page.evaluate(() => {
+      const footer = document.querySelector('footer');
+      const last = document.querySelector('main')?.lastElementChild;
+      if (!footer || !last) return null;
+      return Math.round(footer.getBoundingClientRect().top - last.getBoundingClientRect().bottom);
+    });
+    expect(gap, `${path} ${String(width)}`).toBe(96);
+  }
+});
