@@ -23,6 +23,7 @@ import 'package:omvila_api/src/model/public_catalog.dart';
 import 'package:omvila_api/src/model/public_list_my_packages200_response.dart';
 import 'package:omvila_api/src/model/public_otp_request.dart';
 import 'package:omvila_api/src/model/public_otp_request_result.dart';
+import 'package:omvila_api/src/model/public_privacy_notice.dart';
 import 'package:omvila_api/src/model/slot_search_request.dart';
 import 'package:omvila_api/src/model/slot_search_result.dart';
 
@@ -274,6 +275,78 @@ _responseData = rawData == null ? null : deserialize<PublicBrand, PublicBrand>(r
     }
 
     return Response<PublicBrand>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Salonun aydınlatma metni
+  /// Rezervasyon sayfasının \&quot;Aydınlatma metni\&quot; ekranı (design/ekranlar/rezervasyon-sayfasi/Aydinlatma.png) ve müşteri uygulamasının randevu onayındaki bağlantı. Salon \&quot;Standart metin\&quot; kullanıyorsa OMVILA standart metni salonun adı, iletişim bilgisi ve saklama süresiyle; \&quot;Kendi metnimi kullan\&quot; seçiliyse salonun metni döner (manageUpdatePrivacySettings). version randevu isteğindeki privacyNoticeVersion ile aynıdır (PublicBrand.privacyNoticeVersion). Eski ad 301, bulunamazsa 404. 
+  ///
+  /// Parameters:
+  /// * [brandSlug] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [PublicPrivacyNotice] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<PublicPrivacyNotice>> publicGetPrivacyNotice({ 
+    required String brandSlug,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/public/brands/{brandSlug}/privacy-notice'.replaceAll('{' r'brandSlug' '}', brandSlug.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    PublicPrivacyNotice? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<PublicPrivacyNotice, PublicPrivacyNotice>(rawData, 'PublicPrivacyNotice', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<PublicPrivacyNotice>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

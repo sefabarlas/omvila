@@ -350,6 +350,7 @@ lib/src/model/public_launch_notification_create.dart
 lib/src/model/public_list_my_packages200_response.dart
 lib/src/model/public_otp_request.dart
 lib/src/model/public_otp_request_result.dart
+lib/src/model/public_privacy_notice.dart
 lib/src/model/public_reschedule_appointment_request.dart
 lib/src/model/public_review_create.dart
 lib/src/model/public_review_invite.dart

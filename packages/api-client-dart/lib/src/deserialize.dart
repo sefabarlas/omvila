@@ -270,6 +270,7 @@ import 'package:omvila_api/src/model/public_launch_notification_create.dart';
 import 'package:omvila_api/src/model/public_list_my_packages200_response.dart';
 import 'package:omvila_api/src/model/public_otp_request.dart';
 import 'package:omvila_api/src/model/public_otp_request_result.dart';
+import 'package:omvila_api/src/model/public_privacy_notice.dart';
 import 'package:omvila_api/src/model/public_reschedule_appointment_request.dart';
 import 'package:omvila_api/src/model/public_review_create.dart';
 import 'package:omvila_api/src/model/public_review_invite.dart';
@@ -1009,6 +1010,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PublicOtpRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicOtpRequestResult':
           return PublicOtpRequestResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicPrivacyNotice':
+          return PublicPrivacyNotice.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicRescheduleAppointmentRequest':
           return PublicRescheduleAppointmentRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicReviewCreate':
