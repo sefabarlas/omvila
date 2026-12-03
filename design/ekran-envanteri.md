@@ -275,3 +275,7 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [YakindaTamamMobil](ekranlar/tanitim-sitesi/YakindaTamamMobil.png) | Yakında yayında, kayıt alındı (mobil) | — | publicCreateLaunchNotification | ✓ |
 | [Kvkk](ekranlar/tanitim-sitesi/Kvkk.png) | KVKK aydınlatma metni (masaüstü) | — | — | ✓ |
 | [KvkkMobil](ekranlar/tanitim-sitesi/KvkkMobil.png) | KVKK aydınlatma metni (mobil) | — | — | ✓ |
+| [KullanimKosullari](ekranlar/tanitim-sitesi/KullanimKosullari.png) | Kullanım koşulları (masaüstü) | — | — | ✓ |
+| [KullanimKosullariMobil](ekranlar/tanitim-sitesi/KullanimKosullariMobil.png) | Kullanım koşulları (mobil) | — | — | ✓ |
+| [Iletisim](ekranlar/tanitim-sitesi/Iletisim.png) | İletişim (masaüstü) | — | — | ✓ |
+| [IletisimMobil](ekranlar/tanitim-sitesi/IletisimMobil.png) | İletişim (mobil) | — | — | ✓ |
