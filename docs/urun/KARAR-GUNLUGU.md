@@ -39,7 +39,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 - Açılışta "Örnek sayfayı aç": canlıda gerçek kişi içermeyen demo salon; talepleri kimseye SMS göndermez (demo kipi ayrı geliştirme işi).
 - Planlar işletme büyüklüğüne (personel, şube) göre ayrılır, özellik kapatılmaz. "Öncelikli destek" kaldırılır.
 - Fiyat büyük rakamla KDV hariç, altında küçük "KDV dahil" tutar. Fiyatlar sayfasında ilk aşamada SMS maliyet hesaplayıcısı.
-- Görsel yön (sakin ürün vitrini, editoryal fotoğraf, koyu marka blokları) tuvalde üç alternatif olarak çalışıldıktan sonra seçilir.
+- **Görsel yön A: sakin ürün vitrini** (3 Aralık 2026). Tuvalde üç yön çalışıldı (A sakin ürün vitrini, B editoryal fotoğraf, C koyu marka blokları); ürün sahibi A'yı seçti, B ve C tuvalden kaldırıldı. Görseller gerçek ürün ekranları; fotoğraf ve koyu tam genişlik bloklar yok (marka zemini yalnız deneme şeridinde ve alt bilgide). Hafif hareket (açılışta giriş, kaydırınca belirme, yapışkan menü) eklendi; azaltılmış harekette kapalı. Uygulama [PR #255](https://github.com/sefabarlas/omvila/pull/255), varsayımlar T-152.
 - İkinci aşama sayfalar sırayla: kapora → işletme türü sayfaları → müşteriler için.
 
 ## Yazılım kararları (Kasım 2026)
