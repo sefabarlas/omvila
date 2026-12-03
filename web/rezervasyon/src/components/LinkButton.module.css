@@ -17,6 +17,15 @@
   background: var(--zemin-hover);
 }
 
+.ghost {
+  background: transparent;
+  color: var(--metin-marka);
+}
+
+.ghost:hover {
+  background: var(--zemin-hover);
+}
+
 .link:focus-visible {
   outline: none;
   box-shadow: var(--odak-halkasi);
