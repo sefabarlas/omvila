@@ -2,7 +2,8 @@ using Omvila.Modules.Platform.Domain;
 
 namespace Omvila.Modules.Platform.Tests;
 
-// Kural: sözleşme publicCreateLaunchNotification (adres kırpılır ve küçük harfe çevrilir; email required / invalid_format / too_long 160), T-153.
+// Kural: sözleşme publicCreateLaunchNotification (adres kırpılır ve küçük harfe çevrilir; email required / invalid_format / too_long 160;
+// consentVersion isteğe bağlı, verilirse YYYY-AA-GG biçiminde geçerli bir tarih), T-153.
 public sealed class LaunchNotificationTests
 {
     [Theory]
@@ -28,4 +29,14 @@ public sealed class LaunchNotificationTests
         LaunchNotification.ValidateEmail(local + "@ornek.com").ShouldBe("too_long");
         LaunchNotification.ValidateEmail(local[1..] + "@ornek.com").ShouldBeNull();
     }
+
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("2026-12-03", null)]
+    [InlineData("", "invalid_format")]
+    [InlineData("2026-13-01", "invalid_format")]
+    [InlineData("03.12.2026", "invalid_format")]
+    [InlineData("2026-12-03x", "invalid_format")]
+    public void ValidateConsentVersion_ReturnsFieldCode(string? version, string? expected) =>
+        LaunchNotification.ValidateConsentVersion(version).ShouldBe(expected);
 }

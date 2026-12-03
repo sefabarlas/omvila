@@ -1,7 +1,6 @@
 'use client';
 
 import { Check } from 'lucide-react';
-import Link from 'next/link';
 import { useId, useRef, useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import { ApiProblem } from '@omvila/api-client-ts';
@@ -143,10 +142,7 @@ export function LaunchForm() {
             setConsent(e.target.checked);
           }}
         />
-        <span>
-          Açılış duyurusu için e-posta almayı kabul ediyorum.{' '}
-          <Link href="/yasal/kvkk/">KVKK aydınlatma metni</Link>
-        </span>
+        <span>OMVILA&apos;nın açılış duyurusunu e-postayla almak istiyorum.</span>
       </label>
       {errors.consent ? (
         <p id={consentError} className={styles.error}>

@@ -10,7 +10,8 @@ Next.js statik üretim (`output: 'export'`, `trailingSlash`), CSS Modules + `@om
 content/pricing.json   # planlar, fiyatlar (kuruş), plan sınırları, kontör paketleri, deneme süresi, KDV notu: tek kaynak
 content/site.json      # sitede anılan varsayılan ayarlar (hatırlatma zamanları, bekleme teklifi süresi), telif yılı
 src/app/               # kök düzen (tema, hareket), not-found, robots.txt, sitemap.xml
-src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /fiyatlar/, /yasal/[slug]/ (yer tutucu)
+src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /fiyatlar/, /yasal/kvkk/, /yasal/[slug]/ (yer tutucu)
+content/kvkk.json      # KVKK aydınlatma metni (taslak ve gerekçe: docs/hukuk/aydinlatma-taslak.md)
 src/app/yakinda/       # Yakında yayında: menüsüz düzen, "Haber al" formu (publicCreateLaunchNotification, T-153)
 src/app/(site)/fiyatlar/ # BillingPlans (aylık/yıllık), Comparison (mobilde plan sekmeli), SmsEstimator (istemci bileşenleri)
 src/components/        # üst menü (yapışkan; 900 px altında menü butonu), alt bilgi, logo, ekran görüntüsü, Motion
@@ -25,7 +26,8 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 - "Giriş yap" → salon paneli `/giris`, "Ücretsiz dene" → salon paneli `/kayit` (`NEXT_PUBLIC_PANEL_URL`).
 - Söz verme sınırları: ödeme doğrudan işletmeye gider; WhatsApp yok; salon keşfi "yakında" bile denmez; "güzellik sektörü yazılımı" diye daraltılmaz ("randevuyla çalışan her işletme için"). Kartla abonelik ödemesi T-06'ya kadar anılmaz (`cardPaymentEnabled`).
 - **Hareket (T-152):** giriş `data-enter` (`--enter-step`), kaydırınca belirme `data-reveal` (yalnız `Motion` `html[data-reveal]` koyunca gizlenir, JS yoksa her şey görünür). Süre ve eğri `var(--sure-*, yedek)`. `prefers-reduced-motion` hiçbir şeyi gizlemez ve canlandırmaz; e2e ekran görüntüleri `reducedMotion: 'reduce'` ile alınır.
-- Yasal sayfalar (KVKK, kullanım koşulları, iletişim) henüz tasarlanmadı. Bağlantılar yer tutucu sayfaya gider; içerik yazılmaz (hukuk bekleniyor).
+- **KVKK aydınlatma metni** (`/yasal/kvkk/`, Kvkk.png): metin `content/kvkk.json`'dan; veri sorumlusunun adı, adresi ve e-postası depoda yazılmaz, `NEXT_PUBLIC_VERI_SORUMLUSU_*` ile derlemede gelir (Docker imajı bunlar olmadan derlenmez). Metin değişince `version` yükselir; "Haber al" onayı bu sürümle gider (`consentVersion`). Aydınlatma ile rıza ayrı durur: onay kutucuğu yalnız rıza beyanıdır, aydınlatma bağlantısı kutucuğun dışındadır (Kurul ilke kararı 2026/347).
+- Kullanım koşulları ve iletişim sayfaları henüz yazılmadı; bağlantılar yer tutucu sayfaya gider.
 - **Yakında yayında (T-153):** açılışa kadar `omvila.com.tr` bu sayfayı gösterir (üretimde ters vekil). Site haritasında yoktur. API'yi yalnız `@omvila/api-client-ts` ile çağırır (`src/lib/api.ts`); elle `fetch` yazılmaz. Form istemcide ve sunucuda aynı kurallarla denetlenir (`launch-form.ts`); adres günlüğe yazılmaz.
 - SEO: her sayfada başlık, açıklama, Open Graph, canonical; `lang="tr"`. `NEXT_PUBLIC_NOINDEX=true` (test ortamı) robots.txt'yi ve meta robots'u kapatır.
 
@@ -36,6 +38,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 | `NEXT_PUBLIC_PANEL_URL` | Salon panelinin kökü | `http://localhost:5173` |
 | `NEXT_PUBLIC_API_URL` | API kökü ("Haber al" formu) | `http://localhost:4010` (Prism) |
 | `NEXT_PUBLIC_NOINDEX` | `true`: arama motorlarına kapalı | kapalı değil |
+| `NEXT_PUBLIC_VERI_SORUMLUSU_AD`, `_ADRES`, `_EPOSTA` | KVKK metnindeki veri sorumlusu | demo (Defne Kaya) |
 
 ## Komutlar
 ```bash

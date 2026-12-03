@@ -176,6 +176,8 @@ E = {
 ]),
 'tanitim-sitesi': ("Tanıtım sitesi", "web/tanitim", [
  ('Main','Ana sayfa (masaüstü)','6','—'),('MainMobil','Ana sayfa (mobil)','6','—'),('Fiyatlar','Fiyatlar (masaüstü)','6','—'),('FiyatlarMobil','Fiyatlar (mobil)','6','—'),('TemaMenu','Tema menüsü açık','6','—'),
+ ('Yakinda','Yakında yayında (masaüstü)','—','publicCreateLaunchNotification'),('YakindaMobil','Yakında yayında (mobil)','—','publicCreateLaunchNotification'),('YakindaTamam','Yakında yayında, kayıt alındı (masaüstü)','—','publicCreateLaunchNotification'),('YakindaTamamMobil','Yakında yayında, kayıt alındı (mobil)','—','publicCreateLaunchNotification'),
+ ('Kvkk','KVKK aydınlatma metni (masaüstü)','—','—'),('KvkkMobil','KVKK aydınlatma metni (mobil)','—','—'),
 ]),
 }
 out = ["# Ekran envanteri", "",

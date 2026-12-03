@@ -1,9 +1,15 @@
+using System.Net;
+using System.Net.Http.Json;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
 // Kural: sözleşme publicCreateLaunchNotification (204; aynı adres yine 204 ve tek satır; consent true değilse 400 consent required;
-// email required / invalid_format; IP başına LaunchNotificationMaxPerIpPerHour aşımında 429 rate_limited), T-153.
+// email required / invalid_format; onay anı, consentVersion ve istek IP'si saklanır, ilk onay korunur; IP başına LaunchNotificationMaxPerIpPerHour aşımında 429 rate_limited), T-153.
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class LaunchNotificationTests(PostgresFixture db) : IAsyncLifetime
@@ -30,6 +36,33 @@ public sealed class LaunchNotificationTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<string>("SELECT email FROM platform.launch_notifications")).ShouldBe("defne.kaya@ornek.com");
         (await _api.ScalarAsync<DateTime>("SELECT consented_utc FROM platform.launch_notifications"))
             .ShouldBe(_factory.Clock.GetCurrentInstant().ToDateTimeUtc());
+    }
+
+    [Fact]
+    public async Task Create_StoresConsentVersion_AndRequestIp()
+    {
+        // TestServer bağlantıya IP koymaz; istemci IP'si ters vekilden sonra gelmiş gibi verilir.
+        await using var withIp = _factory.WithWebHostBuilder(b => b.ConfigureTestServices(s => s.AddSingleton<IStartupFilter>(new RemoteIp())));
+        using var client = withIp.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Post, Path)
+        {
+            Content = JsonContent.Create(new { email = "defne@ornek.com", consent = true, consentVersion = "2026-12-03" }),
+        };
+        request.Headers.Add("Idempotency-Key", Key()["Idempotency-Key"]);
+
+        (await client.SendAsync(request, TestContext.Current.CancellationToken)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+
+        (await _api.ScalarAsync<string>("SELECT consent_version FROM platform.launch_notifications")).ShouldBe("2026-12-03");
+        (await _api.ScalarAsync<string>("SELECT consent_ip FROM platform.launch_notifications")).ShouldBe("203.0.113.7");
+    }
+
+    [Fact]
+    public async Task Create_InvalidConsentVersion_Returns400()
+    {
+        var result = await PostAsync(new { email = "defne@ornek.com", consent = true, consentVersion = "03.12.2026" });
+
+        result.Status.ShouldBe(400);
+        result.Body.GetProperty("errors").GetProperty("consentVersion")[0].GetString().ShouldBe("invalid_format");
     }
 
     [Fact]
@@ -93,4 +126,17 @@ public sealed class LaunchNotificationTests(PostgresFixture db) : IAsyncLifetime
 
     private static Dictionary<string, string> Key() =>
         new(StringComparer.Ordinal) { ["Idempotency-Key"] = $"0193a8f0-0000-7000-8153-{Interlocked.Increment(ref _requests):D12}" };
+
+    private sealed class RemoteIp : IStartupFilter
+    {
+        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
+        {
+            app.Use((context, nextMiddleware) =>
+            {
+                context.Connection.RemoteIpAddress = IPAddress.Parse("203.0.113.7");
+                return nextMiddleware(context);
+            });
+            next(app);
+        };
+    }
 }

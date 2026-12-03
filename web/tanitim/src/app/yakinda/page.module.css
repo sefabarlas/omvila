@@ -132,11 +132,6 @@
   cursor: pointer;
 }
 
-.consent a {
-  color: var(--metin-marka);
-  font-weight: 700;
-}
-
 .checkbox {
   flex: none;
   width: 22px;
@@ -207,6 +202,11 @@
   margin-top: var(--bosluk-3);
   color: var(--metin-ikincil);
   font-size: 14px;
+}
+
+.note a {
+  color: var(--metin-marka);
+  font-weight: 700;
 }
 
 .points {

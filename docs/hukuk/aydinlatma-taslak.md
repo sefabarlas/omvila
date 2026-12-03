@@ -1,0 +1,120 @@
+# KVKK metinleri: taslak (inceleme için)
+
+Durum: **ürün sahibi onayladı (2026-12-03)**, yayına hazırlanıyor. Hukukçu incelemesinden geçmedi; mevzuat araştırmasıyla yazıldı (6698 sayılı KVKK, Aydınlatma Yükümlülüğü Tebliği, Kurul'un 18.02.2026 tarihli 2026/347 sayılı ilke kararı, 6563 sayılı Kanun ve Ticari İletişim Yönetmeliği, yurt dışı aktarım yönetmeliği, RG 10.07.2024).
+
+Veri sorumlusunun kimliği depoda yazılmaz. Sayfada `{AD_SOYAD}`, `{ADRES}`, `{EPOSTA}` alanları derleme sırasında sunucudaki ortam dosyasından doldurulur (`NEXT_PUBLIC_VERI_SORUMLUSU_*`). Şirket kurulunca bu alanlar ticaret unvanı, MERSİS no ve KEP adresiyle değişir.
+
+Üç ayrı metin var. İlke kararı gereği aydınlatma ile rıza aynı metinde birleşmez ve aydınlatma için "kabul ediyorum" istenmez.
+
+---
+
+## 1. OMVILA aydınlatma metni (`/yasal/kvkk/`)
+
+**Sürüm:** 2026-12-03
+
+### Veri sorumlusu
+Bu metin, OMVILA'nın veri sorumlusu olarak işlediği kişisel veriler içindir. Veri sorumlusu: {AD_SOYAD}, {ADRES}. İletişim: {EPOSTA}.
+
+Salonların müşterilerine ait randevu, iletişim ve ödeme kayıtlarında veri sorumlusu ilgili salondur; OMVILA bu verileri salon adına, salonun talimatıyla işler (veri işleyen). Bu kayıtlar için salonun aydınlatma metni geçerlidir (bkz. 2. metin).
+
+### Hangi verileri, hangi amaçla ve hangi hukuki sebeple işliyoruz
+
+| Kimden | Veri | Amaç | Hukuki sebep (KVKK md. 5) |
+|---|---|---|---|
+| Açılış duyurusuna kaydolanlar | E-posta adresi, kayıt zamanı, onay metninin sürümü, IP adresi | Açılışı e-postayla duyurmak | Açık rıza ve 6563 sayılı Kanun kapsamında ticari ileti onayı |
+| İşletme hesabı açanlar (salon sahibi, yönetici, personel) | Ad soyad, cep telefonu, işletme adı ve türü, şube bilgileri, çalışma saatleri, rol | Hesabı açmak, telefonla giriş yapmak, hizmeti sunmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
+| İşletme hesabı sahipleri | Fatura bilgileri, abonelik ve ödeme (havale) kayıtları | Abonelik ücretini tahsil etmek, fatura düzenlemek | Sözleşmenin ifası; kanuni yükümlülük (md. 5/2-ç, VUK) |
+| İşletme hesabı sahipleri | Kapora için IBAN ve hesap sahibi adı (şifreli saklanır) | Müşterinin kaporayı salona göndermesi için IBAN'ı göstermek | Sözleşmenin ifası |
+| Tüm kullanıcılar | Giriş kayıtları, IP adresi, cihaz ve tarayıcı bilgisi, işlem kayıtları | Güvenlik, kötüye kullanımı önleme, hata ayıklama | Meşru menfaat (md. 5/2-f); kanuni yükümlülük |
+| Müşteri uygulaması kullanıcıları | Ad soyad, cep telefonu, doğum yılı, bildirim tercihleri, cihaz bildirim anahtarı | Uygulama hesabını açmak, randevularını göstermek, bildirim göndermek | Sözleşmenin kurulması ve ifası |
+| Bize yazanlar | Ad, iletişim bilgisi, mesaj içeriği | Başvuruyu ve soruyu yanıtlamak | Meşru menfaat; başvurular için kanuni yükümlülük |
+
+Sağlık verisi ve özel nitelikli kişisel veri işlemiyoruz. Ödeme kartı bilgisi almıyoruz.
+
+### Nasıl topluyoruz
+Verileri siz formları doldurduğunuzda, uygulamayı ve paneli kullandığınızda elektronik ortamda topluyoruz. Personel bilgilerini personeli ekleyen işletme yöneticisi girer.
+
+### Kimlere aktarıyoruz
+- **Altyapı hizmet sağlayıcıları:** sunucu barındırma (Türkiye), e-posta gönderimi, SMS gönderimi, mobil bildirim (Google Firebase). Yalnız hizmetin gerektirdiği kadar ve sözleşmeyle.
+- **Yetkili kamu kurumları:** kanunun zorunlu kıldığı hallerde.
+- **Muhasebe hizmeti:** fatura ve kayıtlar için.
+
+### Yurt dışına aktarım
+Hizmet Türkiye'deki sunucularda çalışır. Şu hizmet sağlayıcılarının sunucuları yurt dışındadır: mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (AB). Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır. Bu aktarımlar KVKK md. 9 uyarınca Kurul'un yayımladığı standart sözleşmeyle yapılır ve sözleşme Kurul'a bildirilir.
+
+### Ne kadar saklıyoruz
+- Açılış duyurusu kaydı: duyuru gönderilince ya da onayınızı geri aldığınızda kullanılmaz hale gelir. Onayın ispatı için onay kaydı (adres, onay zamanı, metin sürümü, IP adresi) yalnız bu amaçla 3 yıl saklanır, sonra silinir.
+- İşletme hesabı: hesap açık olduğu sürece; kapandıktan sonra ilgili kanunlardaki süre kadar (fatura ve muhasebe kayıtları 5 yıl, VUK).
+- Güvenlik ve işlem kayıtları: 2 yıl.
+- Süre dolunca veriler silinir, yok edilir veya anonim hale getirilir.
+
+### Çerezler ve yerel depolama
+Tanıtım sitesi reklam veya ölçüm çerezi kullanmaz. Tema seçiminiz (açık, koyu, sistem) yalnız tarayıcınızda saklanır, bize gönderilmez. Salon panelindeki oturum çerezi girişinizi sürdürmek için zorunludur.
+
+### Haklarınız (KVKK md. 11)
+Kişisel verinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlışsa düzeltilmesini, KVKK md. 7 şartlarıyla silinmesini veya yok edilmesini, bu işlemlerin aktarılan kişilere bildirilmesini isteme, yalnız otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğrarsanız tazminat isteme haklarınız vardır.
+
+Başvurunuzu {EPOSTA} adresine, kimliğinizi doğrulayabileceğimiz bilgilerle (ad soyad, sistemde kayıtlı telefon veya e-posta) ya da yazılı olarak {ADRES} adresine iletebilirsiniz. Başvurunuzu en geç 30 gün içinde ücretsiz yanıtlarız. Açılış duyurusu onayınızı her e-postadaki bağlantıdan da geri alabilirsiniz.
+
+---
+
+## 2. Salon adına müşteri aydınlatma metni (standart metin, `StandardPrivacyNotice`)
+
+Salon "Standart metin" seçtiğinde rezervasyon sayfasında ve müşteri uygulamasında bu metin gösterilir. Köşeli değişkenler salonun kendi ayarlarından doldurulur: `{MARKA}`, `{YASAL_UNVAN}`, `{SALON_EPOSTA}`, `{SALON_TELEFON}`, `{SAKLAMA_YIL}`.
+
+**Sürüm:** 2026-12-03
+
+### Veri sorumlusu
+Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {SALON_EPOSTA}, {SALON_TELEFON}. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi yalnız salon adına ve salonun talimatıyla işler.
+
+### Hangi verileri, neden işliyoruz
+| Veri | Amaç | Hukuki sebep |
+|---|---|---|
+| Ad soyad, cep telefonu | Randevuyu oluşturmak, onaylamak, size ulaşmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
+| Randevu bilgileri (hizmet, personel, tarih, durum, notunuz) | Randevuyu yerine getirmek, geçmiş randevularınızı göstermek | Sözleşmenin ifası |
+| Doğum yılı (isterseniz) | Size uygun hizmet sunmak | Sözleşmenin ifası |
+| Kapora ve ödeme kayıtları (tutar, tarih, havale açıklaması) | Kaporayı ve ödemeyi takip etmek | Sözleşmenin ifası; kanuni yükümlülük |
+| Randevu SMS'leri ve hatırlatmalar | Randevunuzu bildirmek ve hatırlatmak | Sözleşmenin ifası |
+| Değerlendirmeniz (isterseniz) | Hizmeti iyileştirmek; yayımlanırsa adınız kısaltılarak gösterilir | Meşru menfaat |
+
+Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir; onay vermemeniz randevu almanızı etkilemez.
+
+### Kimlere aktarılır
+Randevu sistemini sağlayan OMVILA ve onun altyapı sağlayıcıları (sunucu, SMS, bildirim), yalnız hizmet için gerektiği kadar. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, AB); aktarım KVKK md. 9'daki standart sözleşmeyle yapılır. Kanunen zorunlu hallerde yetkili kurumlar.
+
+### Ne kadar saklanır
+Son randevunuzdan sonra {SAKLAMA_YIL} yıl; fatura ve muhasebe kayıtları kanuni süre kadar. Sonra silinir veya anonim hale getirilir.
+
+### Haklarınız
+KVKK md. 11'deki haklarınızı (bilgi isteme, düzeltme, silme, itiraz, tazminat) kullanmak için {SALON_EPOSTA} adresine yazabilir veya salona başvurabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz yanıtlanır.
+
+---
+
+## 3. Açık rıza ve ticari ileti onay metinleri
+
+Aydınlatmadan ayrı gösterilir; kutucuk işaretsiz gelir; onay verilmemesi hizmeti engellemez.
+
+### 3a. Açılış duyurusu (Yakında yayında formu)
+Kutucuk metni (aydınlatma bağlantısı ayrı satırda):
+
+> ☐ OMVILA'nın açılış duyurusunu e-postayla almak istiyorum.
+>
+> Verilerinizi nasıl işlediğimizi [KVKK aydınlatma metninde](/yasal/kvkk/) anlatıyoruz.
+
+Kayıtla birlikte saklanacaklar: onay zamanı, onay metninin sürümü (`2026-12-03`), IP adresi (ürün sahibi kararı, T-153 güncellemesi). Her duyuru e-postasında ücretsiz "Abonelikten çık" bağlantısı.
+
+### 3b. Salonun kampanya mesajları (müşteri)
+> ☐ {MARKA}'nın kampanya ve indirim duyurularını SMS ile almak istiyorum. Onayımı istediğim zaman geri alabilirim.
+
+v1'de kampanya gönderimi yok (T-09); metin ileride gönderim açılınca kullanılır. Gönderen salon olduğu için İYS kaydı ve onay yüklemesi salonun yükümlülüğüdür.
+
+---
+
+## Metin dışı yükümlülükler (karar bekleyenler)
+
+1. **Yurt dışı aktarım.** Canlı ortam Türkiye'deki sunucularda çalışacak (ürün sahibi kararı). Kalan yurt dışı aktarımlar: Firebase (ABD), e-posta sağlayıcısı (AB) ve açılışa kadar test sunucusu (Hostinger, Almanya). Her biri için Kurul'un Türkçe standart sözleşmesi + imzadan sonra 5 iş günü içinde Kurul'a bildirim; sağlayıcı yalnız AB SCC sunuyorsa KVKK için yetmez.
+2. **İYS.** Açılış duyurusu ticari iletidir. Göndermeden önce İYS'ye kayıt ve onayların 3 iş günü içinde yüklenmesi gerekir; yüklenmeyen onay geçersiz sayılır. Şahıs olarak kayıt olunup olunamayacağı İYS'ye sorulmalı.
+3. **Onay kaydı.** Karar: zaman, metin sürümü ve IP saklanır (T-153 güncellenir).
+4. **Veri işleme eki.** Salon aboneliği sözleşmesine, OMVILA'nın veri işleyen olduğu, alt işleyenleri ve ülkelerini sayan bir ek.
+5. **İhlal planı** (72 saat içinde Kurul'a bildirim) ve **saklama-imha politikası**.
+6. VERBİS: bugünkü eşiklerle (50 çalışan, 100 milyon TL bilanço altı) kayıt zorunlu değil.

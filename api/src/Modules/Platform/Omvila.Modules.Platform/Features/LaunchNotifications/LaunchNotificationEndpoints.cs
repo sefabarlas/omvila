@@ -18,7 +18,8 @@ namespace Omvila.Modules.Platform.Features.LaunchNotifications;
 
 /// <summary>
 /// "Yakında yayında" sayfasının "Haber al" formu (publicCreateLaunchNotification, T-153). Aynı adres ikinci kez gelirse yine 204
-/// döner, satır eklenmez (adresin kayıtlı olup olmadığı dışarı sızmaz). Adres günlüğe yazılmaz.
+/// döner, satır eklenmez (adresin kayıtlı olup olmadığı dışarı sızmaz; ilk onay kaydı korunur). Onay anı, metin sürümü ve istek IP'si
+/// onayın ispatı için saklanır. Adres ve IP günlüğe yazılmaz.
 /// </summary>
 internal static class LaunchNotificationEndpoints
 {
@@ -44,13 +45,18 @@ internal static class LaunchNotificationEndpoints
         }));
 
     private static async Task<IResult> CreateAsync(
-        LaunchNotificationCreateBody? body, PlatformDbContext db, IIdGenerator ids, IClock clock, CancellationToken ct)
+        LaunchNotificationCreateBody? body, HttpContext http, PlatformDbContext db, IIdGenerator ids, IClock clock, CancellationToken ct)
     {
         var email = LaunchNotification.Normalize(body?.Email);
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
         if (LaunchNotification.ValidateEmail(email) is { } emailError)
         {
             errors["email"] = [emailError];
+        }
+
+        if (LaunchNotification.ValidateConsentVersion(body?.ConsentVersion) is { } versionError)
+        {
+            errors["consentVersion"] = [versionError];
         }
 
         if (body?.Consent != true)
@@ -63,10 +69,12 @@ internal static class LaunchNotificationEndpoints
             return Error.Validation(errors).ToProblem();
         }
 
-        var entry = LaunchNotification.Create(ids.New(), email, clock.GetCurrentInstant());
+        var ip = http.Connection.RemoteIpAddress;
+        var entry = LaunchNotification.Create(
+            ids.New(), email, clock.GetCurrentInstant(), body?.ConsentVersion, (ip?.IsIPv4MappedToIPv6 == true ? ip.MapToIPv4() : ip)?.ToString());
         await db.Database.ExecuteSqlAsync($"""
-            INSERT INTO platform.launch_notifications (id, email, consented_utc)
-            VALUES ({entry.Id}, {entry.Email}, {entry.ConsentedUtc})
+            INSERT INTO platform.launch_notifications (id, email, consented_utc, consent_version, consent_ip)
+            VALUES ({entry.Id}, {entry.Email}, {entry.ConsentedUtc}, {entry.ConsentVersion}, {entry.ConsentIp})
             ON CONFLICT (email) DO NOTHING
             """, ct);
         return TypedResults.NoContent();

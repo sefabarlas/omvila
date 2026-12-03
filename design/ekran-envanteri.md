@@ -268,7 +268,9 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [Fiyatlar](ekranlar/tanitim-sitesi/Fiyatlar.png) | Fiyatlar (masaüstü) | 6 | — | ✓ |
 | [FiyatlarMobil](ekranlar/tanitim-sitesi/FiyatlarMobil.png) | Fiyatlar (mobil) | 6 | — | ✓ |
 | [TemaMenu](ekranlar/tanitim-sitesi/TemaMenu.png) | Tema menüsü açık | 6 | — | ✓ |
-| [Yakinda](ekranlar/tanitim-sitesi/Yakinda.png) | Yakında yayında: omvila.com.tr açılışa kadar, e-posta ile haber alma formu (masaüstü) | 6 | `publicCreateLaunchNotification` | ✓ |
-| [YakindaMobil](ekranlar/tanitim-sitesi/YakindaMobil.png) | Yakında yayında (mobil) | 6 | `publicCreateLaunchNotification` | ✓ |
-| [YakindaTamam](ekranlar/tanitim-sitesi/YakindaTamam.png) | Yakında yayında: kayıt alındı (masaüstü) | 6 | — | ✓ |
-| [YakindaTamamMobil](ekranlar/tanitim-sitesi/YakindaTamamMobil.png) | Yakında yayında: kayıt alındı (mobil) | 6 | — | ✓ |
+| [Yakinda](ekranlar/tanitim-sitesi/Yakinda.png) | Yakında yayında (masaüstü) | — | publicCreateLaunchNotification | ✓ |
+| [YakindaMobil](ekranlar/tanitim-sitesi/YakindaMobil.png) | Yakında yayında (mobil) | — | publicCreateLaunchNotification | ✓ |
+| [YakindaTamam](ekranlar/tanitim-sitesi/YakindaTamam.png) | Yakında yayında, kayıt alındı (masaüstü) | — | publicCreateLaunchNotification | ✓ |
+| [YakindaTamamMobil](ekranlar/tanitim-sitesi/YakindaTamamMobil.png) | Yakında yayında, kayıt alındı (mobil) | — | publicCreateLaunchNotification | ✓ |
+| [Kvkk](ekranlar/tanitim-sitesi/Kvkk.png) | KVKK aydınlatma metni (masaüstü) | — | — | ✓ |
+| [KvkkMobil](ekranlar/tanitim-sitesi/KvkkMobil.png) | KVKK aydınlatma metni (mobil) | — | — | ✓ |

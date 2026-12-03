@@ -171,6 +171,16 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<string>("ConsentIp")
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)")
+                        .HasColumnName("consent_ip");
+
+                    b.Property<string>("ConsentVersion")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("consent_version");
+
                     b.Property<Instant>("ConsentedUtc")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("consented_utc");

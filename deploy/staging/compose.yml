@@ -172,6 +172,9 @@ services:
         NEXT_PUBLIC_PANEL_URL: ${SALON_URL:-https://salon.test.omvila.com.tr}
         NEXT_PUBLIC_API_URL: ${API_URL:-https://api.test.omvila.com.tr}
         NEXT_PUBLIC_NOINDEX: ${SITE_NOINDEX:-true}
+        NEXT_PUBLIC_VERI_SORUMLUSU_AD: ${VERI_SORUMLUSU_AD:?KVKK veri sorumlusu (ad soyad) staging.env'de zorunlu}
+        NEXT_PUBLIC_VERI_SORUMLUSU_ADRES: ${VERI_SORUMLUSU_ADRES:?KVKK veri sorumlusu adresi staging.env'de zorunlu}
+        NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA: ${VERI_SORUMLUSU_EPOSTA:?KVKK başvuru e-postası staging.env'de zorunlu}
     restart: unless-stopped
 
   caddy:

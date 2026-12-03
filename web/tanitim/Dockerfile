@@ -5,7 +5,9 @@
 #     --build-arg NEXT_PUBLIC_SITE_URL=https://www.test.omvila.com.tr \
 #     --build-arg NEXT_PUBLIC_PANEL_URL=https://salon.test.omvila.com.tr \
 #     --build-arg NEXT_PUBLIC_API_URL=https://api.test.omvila.com.tr \
-#     --build-arg NEXT_PUBLIC_NOINDEX=true .
+#     --build-arg NEXT_PUBLIC_NOINDEX=true \
+#     --build-arg NEXT_PUBLIC_VERI_SORUMLUSU_AD=… --build-arg NEXT_PUBLIC_VERI_SORUMLUSU_ADRES=… \
+#     --build-arg NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA=… .
 # NEXT_PUBLIC_* değerleri statik dosyalara derlemede gömülür; ortam başına ayrı imaj etiketi gerekir.
 
 FROM node:22-alpine AS build
@@ -26,13 +28,23 @@ ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_PANEL_URL
 ARG NEXT_PUBLIC_API_URL
 ARG NEXT_PUBLIC_NOINDEX
+# KVKK aydınlatma metnindeki veri sorumlusu (depoda yazılmaz; sunucudaki ortam dosyasından).
+ARG NEXT_PUBLIC_VERI_SORUMLUSU_AD
+ARG NEXT_PUBLIC_VERI_SORUMLUSU_ADRES
+ARG NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
     NEXT_PUBLIC_PANEL_URL=${NEXT_PUBLIC_PANEL_URL} \
     NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} \
     NEXT_PUBLIC_NOINDEX=${NEXT_PUBLIC_NOINDEX} \
+    NEXT_PUBLIC_VERI_SORUMLUSU_AD=${NEXT_PUBLIC_VERI_SORUMLUSU_AD} \
+    NEXT_PUBLIC_VERI_SORUMLUSU_ADRES=${NEXT_PUBLIC_VERI_SORUMLUSU_ADRES} \
+    NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA=${NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA} \
     NEXT_TELEMETRY_DISABLED=1
 RUN test -n "$NEXT_PUBLIC_SITE_URL" && test -n "$NEXT_PUBLIC_PANEL_URL" && test -n "$NEXT_PUBLIC_API_URL" \
     || (echo "NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_PANEL_URL ve NEXT_PUBLIC_API_URL derleme argümanları zorunlu" >&2 && exit 1)
+# Demo veri sorumlusuyla imaj çıkmasın (lib/kvkk.ts yerel varsayılanı).
+RUN test -n "$NEXT_PUBLIC_VERI_SORUMLUSU_AD" && test -n "$NEXT_PUBLIC_VERI_SORUMLUSU_ADRES" && test -n "$NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA" \
+    || (echo "NEXT_PUBLIC_VERI_SORUMLUSU_AD, _ADRES ve _EPOSTA derleme argümanları zorunlu (KVKK aydınlatma metni)" >&2 && exit 1)
 RUN pnpm --filter @omvila/tanitim build
 
 FROM caddy:2-alpine AS runtime
