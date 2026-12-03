@@ -29,6 +29,7 @@ import type { WaitlistChoice } from '@/waitlist/WaitlistForm';
 import type { WaitlistEntry } from '@/waitlist/waitlist-api';
 import { windowsLabel } from '@/waitlist/windows';
 import { depositHintTotal } from '@/lib/deposit';
+import { privacyNoticeVersionOf } from '@/lib/legal';
 import { StateBanner } from '@/components/StateBanner';
 import type { PublicBrand } from '@/lib/brand';
 import { fetchCatalog, searchSlots } from './booking-api';
@@ -590,6 +591,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
               bookingToken={token.bookingToken}
               preferences={waitlistPreferences(waitlist)}
               fullName={form.fullName}
+              privacyNoticeVersion={privacyNoticeVersionOf(brand)}
               onJoined={onJoined}
               onTokenExpired={onTokenExpired}
               onBookingDisabled={onBookingDisabled}
@@ -617,6 +619,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             fullName={form.fullName}
             note={form.note}
             marketingConsent={form.marketing}
+            privacyNoticeVersion={privacyNoticeVersionOf(brand)}
             services={summary.lines.map((line) => ({ id: line.serviceId, name: line.name }))}
             summary={(packaged) => summaryCard(undefined, depositHintFor(packaged), packaged)}
             depositHintFor={depositHintFor}

@@ -4,7 +4,6 @@ import { BellRing, WifiOff } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { StateBanner } from '@/components/StateBanner';
 import { messageFor, problemCode } from '@/booking/problem';
-import { privacyNoticeVersion } from '@/lib/legal';
 import { joinWaitlist } from './waitlist-api';
 import type { WaitlistEntry, WaitlistJoin as JoinBody } from './waitlist-api';
 import { windowsLabel } from './windows';
@@ -16,6 +15,8 @@ interface WaitlistJoinProps {
   bookingToken: string;
   preferences: JoinBody['preferences'];
   fullName: string;
+  /** Salonun aydınlatma metni sürümü (PublicBrand.privacyNoticeVersion). */
+  privacyNoticeVersion: string;
   onJoined: (entry: WaitlistEntry) => void;
   /** Jetonun süresi doldu: telefon adımına dönülür. */
   onTokenExpired: () => void;
@@ -31,6 +32,7 @@ export function WaitlistJoin({
   bookingToken,
   preferences,
   fullName,
+  privacyNoticeVersion,
   onJoined,
   onTokenExpired,
   onBookingDisabled,

@@ -1,0 +1,55 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100dvh;
+  max-width: var(--ekran-genislik);
+  margin: 0 auto;
+  background: var(--zemin);
+  color: var(--metin);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  padding: var(--bosluk-8) var(--bosluk-4) var(--bosluk-5);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.brand {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-ikincil-boyut);
+  line-height: var(--yazi-ikincil-satir);
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--yazi-baslik-1-boyut);
+  line-height: var(--yazi-baslik-1-satir);
+  letter-spacing: var(--yazi-baslik-1-harf);
+  font-weight: 800;
+}
+
+.updated {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-ikincil-boyut);
+  line-height: var(--yazi-ikincil-satir);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+  padding: var(--bosluk-5) var(--bosluk-4) var(--bosluk-4);
+  font-size: var(--yazi-govde-boyut);
+  line-height: var(--yazi-govde-satir);
+  overflow-wrap: anywhere;
+}
+
+.text p {
+  margin: 0;
+}
+
+.back {
+  padding: var(--bosluk-2) var(--bosluk-4) var(--bosluk-8);
+}
