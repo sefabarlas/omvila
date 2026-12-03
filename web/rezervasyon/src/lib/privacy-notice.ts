@@ -23,11 +23,14 @@ function slugFromLocation(location: string | null): string | undefined {
 export const loadPrivacyNotice = cache(async (slug: string): Promise<PrivacyNoticeResult> => {
   if (!slugPattern.test(slug)) return { kind: 'notFound' };
 
-  const { data, response } = await createApi().GET('/api/v1/public/brands/{brandSlug}/privacy-notice', {
-    params: { path: { brandSlug: slug } },
-    redirect: 'manual',
-    cache: 'no-store',
-  });
+  const { data, response } = await createApi().GET(
+    '/api/v1/public/brands/{brandSlug}/privacy-notice',
+    {
+      params: { path: { brandSlug: slug } },
+      redirect: 'manual',
+      cache: 'no-store',
+    },
+  );
 
   if (response.status === 301 || response.status === 308) {
     const moved = slugFromLocation(response.headers.get('Location'));

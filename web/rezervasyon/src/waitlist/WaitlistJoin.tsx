@@ -61,6 +61,7 @@ export function WaitlistJoin({
     bookingToken,
     preferences,
     fullName,
+    privacyNoticeVersion,
     onJoined,
     onTokenExpired,
     onBookingDisabled,

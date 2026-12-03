@@ -531,6 +531,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             ) : null}
             <DetailsStep
               brandName={brand.name}
+              brandSlug={brand.slug}
               branchId={branch.id}
               form={form}
               onFormChange={setForm}

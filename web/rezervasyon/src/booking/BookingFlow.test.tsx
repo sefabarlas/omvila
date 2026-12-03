@@ -357,6 +357,9 @@ describe('online randevu akışı', () => {
     expect(
       screen.getByRole('checkbox', { name: 'Aydınlatma metnini okudum ve anladım.' }),
     ).toHaveProperty('checked', false);
+    const notice = screen.getByRole('link', { name: 'Aydınlatma metnini' });
+    expect(notice.getAttribute('href')).toBe('/kuafor-defne/aydinlatma');
+    expect(notice.getAttribute('target')).toBe('_blank');
     expect(lastCall(calls, '/otp/request')).toBeUndefined();
   });
 
