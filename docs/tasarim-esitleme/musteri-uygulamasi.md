@@ -78,7 +78,7 @@ Fark yok (yalnız O2).
 ### Giris
 | # | Fark (tasarım → uygulama) | Öneri | Kanıt/gerekçe |
 |---|---|---|---|
-| 1 | "aydınlatma metnini" altı çizili bağlantı değil, düz metin | bilinçli | T-106 (5): `PRIVACY_NOTICE_URL` tanımsızken düz metin |
+| 1 | "aydınlatma metnini" altı çizili bağlantı değil, düz metin | bilinçli | T-106 (5): `PRIVACY_NOTICE_URL` tanımsızken düz metin; mobil yayında tanımlı (T-154 (6)) |
 | 2 | Logodaki "OMVILA" yazısı tasarımda koyu petrol, uygulamada açık marka yeşili | hata | Küçük; yanlış semantik token gibi görünüyor · **Düzeltildi (1 Ara 2026):** kelime markası açık temada `blok-marka`, koyu temada `metin` (GirisKoyu.png) |
 
 ### GirisKod
