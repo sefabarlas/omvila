@@ -8,12 +8,25 @@ interface LinkButtonProps {
   children: ReactNode;
   /** Tam genişlik (Randevum "Yol tarifi", "Salonu ara"). */
   block?: boolean;
+  /** secondary: gri dolgu (varsayılan); ghost: marka renginde metin, zeminsiz (Aydinlatma "Rezervasyon sayfasına dön"). */
+  variant?: 'secondary' | 'ghost';
 }
 
-/** İkincil buton görünümlü bağlantı ("Salonu ara", "Salon sayfasına dön"). Dokunma alanı 44 px. */
-export function LinkButton({ href, icon, children, block = false }: LinkButtonProps) {
+/** Buton görünümlü bağlantı ("Salonu ara", "Salon sayfasına dön"). Dokunma alanı 44 px. */
+export function LinkButton({
+  href,
+  icon,
+  children,
+  block = false,
+  variant = 'secondary',
+}: LinkButtonProps) {
   return (
-    <a className={[styles.link, block && styles.block].filter(Boolean).join(' ')} href={href}>
+    <a
+      className={[styles.link, variant === 'ghost' && styles.ghost, block && styles.block]
+        .filter(Boolean)
+        .join(' ')}
+      href={href}
+    >
       {icon ? (
         <span className={styles.icon} aria-hidden="true">
           {icon}

@@ -41,7 +41,7 @@ export default async function PrivacyNoticePage({ params }: PrivacyNoticePagePro
         ))}
       </div>
       <div className={styles.back}>
-        <LinkButton href={`/${slug}`} block>
+        <LinkButton href={`/${slug}`} variant="ghost" block>
           Rezervasyon sayfasına dön
         </LinkButton>
       </div>
