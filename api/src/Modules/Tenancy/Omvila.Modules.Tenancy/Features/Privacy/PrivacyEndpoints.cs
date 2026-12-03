@@ -109,7 +109,7 @@ internal static class PrivacyEndpoints
     private static PrivacySettingsResponse Response(BrandSettings s, Domain.Brand brand, PrivacyNoticeOptions notice) => new(
         s.PrivacyNoticeMode,
         new StandardNoticeView(
-            notice.PrivacyNoticeVersion, notice.UpdatedOn!.Value, StandardPrivacyNotice.Render(brand.Name, brand.LegalName, brand.Email, brand.Phone)),
+            notice.PrivacyNoticeVersion, notice.UpdatedOn!.Value, StandardPrivacyNotice.Render(brand.Name, brand.LegalName, brand.Email, brand.Phone, s.TransactionRetentionYears)),
         s.CustomPrivacyNoticeText,
         s.CustomPrivacyNoticeUpdatedUtc,
         s.TransactionRetentionYears,
