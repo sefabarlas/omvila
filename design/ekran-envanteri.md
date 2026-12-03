@@ -18,6 +18,7 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 | [Saat](ekranlar/rezervasyon-sayfasi/Saat.png) | Gün şeridi + saat ızgarası | 2 | publicSearchDays, publicSearchSlots | ✓ |
 | [DoluGun](ekranlar/rezervasyon-sayfasi/DoluGun.png) | Dolu gün + bekleme listesi formu | 2 (liste: 5) | publicSearchDays, publicJoinWaitlist | ✓ |
 | [Telefon](ekranlar/rezervasyon-sayfasi/Telefon.png) | Ad, telefon, not, aydınlatma ve kampanya onayı | 2 | publicRequestOtp | ✓ |
+| [Aydinlatma](ekranlar/rezervasyon-sayfasi/Aydinlatma.png) | Salonun aydınlatma metni (Telefon'daki bağlantı, yeni sekme) | 2 | publicGetPrivacyNotice | ✓ |
 | [Kod](ekranlar/rezervasyon-sayfasi/Kod.png) | SMS kodu | 2 | publicVerifyOtp | ✓ |
 | [Onay](ekranlar/rezervasyon-sayfasi/Onay.png) | Son kontrol: özet, paketten düşme, kapora kutusu | 2 (paket 5, kapora 4) | publicListMyPackages, publicCreateAppointment | ✓ |
 | [Talep](ekranlar/rezervasyon-sayfasi/Talep.png) | "Talebiniz alındı" (onaylı salon) | 3 | publicCreateAppointment | ✓ |
@@ -157,7 +158,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | Ekran | Ne | Dilim | API işlemleri | Koyu |
 |---|---|---|---|---|
 | [Acilis](ekranlar/musteri-uygulamasi/Acilis.png) | Açılış | 5 | — | ✓ |
-| [Giris](ekranlar/musteri-uygulamasi/Giris.png) | Giriş (telefon) | 5 | meRequestOtp | ✓ |
+| [Giris](ekranlar/musteri-uygulamasi/Giris.png) | Giriş (telefon); OMVILA aydınlatma metni bağlantısı | 5 | meRequestOtp | ✓ |
 | [GirisKod](ekranlar/musteri-uygulamasi/GirisKod.png) | SMS kodu | 5 | meVerifyOtp | ✓ |
 | [BildirimIzni](ekranlar/musteri-uygulamasi/BildirimIzni.png) | Bildirim izni (önce kendi ekranımız) | 5 | meRegisterDevice | ✓ |
 | [Main](ekranlar/musteri-uygulamasi/Main.png) | Randevularım (yaklaşan kart) | 5 | meListAppointments | ✓ |
@@ -174,11 +175,11 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [YRHizmet](ekranlar/musteri-uygulamasi/YRHizmet.png) | Hizmet | 5 | publicGetBranchCatalog | ✓ |
 | [YRPersonel](ekranlar/musteri-uygulamasi/YRPersonel.png) | Personel | 5 | publicGetBranchCatalog | ✓ |
 | [YRSaat](ekranlar/musteri-uygulamasi/YRSaat.png) | Saat | 5 | publicSearchDays, publicSearchSlots | ✓ |
-| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol | 5 | publicCreateAppointment | ✓ |
+| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol; salonun aydınlatma metni bağlantısı | 5 | publicCreateAppointment, publicGetPrivacyNotice | ✓ |
 | [YRHavale](ekranlar/musteri-uygulamasi/YRHavale.png) | Kapora havale | 5 (4) | meReportDepositTransfer | ✓ |
 | [YRBasari](ekranlar/musteri-uygulamasi/YRBasari.png) | Başarı | 5 | — | ✓ |
 | [YRBasariOnayBekliyor](ekranlar/musteri-uygulamasi/YRBasariOnayBekliyor.png) | Talep alındı, onay bekliyor | 5 | — | ✓ |
-| [BeklemeKatil](ekranlar/musteri-uygulamasi/BeklemeKatil.png) | Bekleme listesine katıl | 5 | publicJoinWaitlist | ✓ |
+| [BeklemeKatil](ekranlar/musteri-uygulamasi/BeklemeKatil.png) | Bekleme listesine katıl; salonun aydınlatma metni bağlantısı | 5 | publicJoinWaitlist, publicGetPrivacyNotice | ✓ |
 | [BeklemeTeklif](ekranlar/musteri-uygulamasi/BeklemeTeklif.png) | Teklif | 5 | publicAcceptWaitlistOffer | ✓ |
 | [BeklemeDoldu](ekranlar/musteri-uygulamasi/BeklemeDoldu.png) | Teklif süresi doldu | 5 | — | ✓ |
 | [RandevuDetay](ekranlar/musteri-uygulamasi/RandevuDetay.png) | Randevu detayı | 5 | meGetAppointment | ✓ |
