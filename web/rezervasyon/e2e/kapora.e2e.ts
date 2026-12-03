@@ -35,7 +35,7 @@ test('kaporalı randevu: Onay kapora kutusu → Havale → bildir → Salon onay
   await next(page);
   await page.getByLabel('Ad soyad').fill('Ayşe Yılmaz');
   await page.getByLabel('Telefon numaranız').fill('532 123 45 67');
-  await page.getByText(/okudum; randevu için/).click();
+  await page.getByText(/okudum ve anladım/).click();
   await page.getByRole('button', { name: 'Doğrulama kodu gönder' }).click();
   await page.getByRole('textbox', { name: 'Doğrulama kodu, hane 1' }).fill('4821');
   await page.getByRole('textbox', { name: 'Doğrulama kodu, hane 5' }).fill('93');
