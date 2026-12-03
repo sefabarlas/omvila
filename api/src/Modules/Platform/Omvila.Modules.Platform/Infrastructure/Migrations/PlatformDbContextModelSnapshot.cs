@@ -165,6 +165,35 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Omvila.Modules.Platform.Domain.LaunchNotification", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Instant>("ConsentedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("consented_utc");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(160)
+                        .HasColumnType("character varying(160)")
+                        .HasColumnName("email");
+
+                    b.HasKey("Id")
+                        .HasName("pk_launch_notifications");
+
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasDatabaseName("ix_launch_notifications_email");
+
+                    b.ToTable("launch_notifications", "platform", t =>
+                        {
+                            t.HasCheckConstraint("ck_launch_notifications_email_lower", "email = lower(email)");
+                        });
+                });
+
             modelBuilder.Entity("Omvila.Modules.Platform.Domain.PaymentNotice", b =>
                 {
                     b.Property<Guid>("Id")

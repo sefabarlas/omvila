@@ -1,6 +1,6 @@
 # web/tanitim/: Tanıtım sitesi ajan kuralları
 
-Ana sayfa ve Fiyatlar; masaüstü, mobil, açık ve koyu. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun. Ekranlar: `design/ekranlar/tanitim-sitesi/`. Marka kuralları: [design/tasarim-sistemleri/marka/README.md](../../design/tasarim-sistemleri/marka/README.md).
+Ana sayfa, Fiyatlar ve Yakında yayında (`/yakinda/`); masaüstü, mobil, açık ve koyu. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun. Ekranlar: `design/ekranlar/tanitim-sitesi/`. Marka kuralları: [design/tasarim-sistemleri/marka/README.md](../../design/tasarim-sistemleri/marka/README.md).
 
 ## Yığın
 Next.js statik üretim (`output: 'export'`, `trailingSlash`), CSS Modules + `@omvila/design-tokens` (`marka.css`), `@omvila/ui-web/format` (tutar, sayı). Görseller gerçek ürün ekranlarının görüntüleri; koyu temada koyu ekranlar. Kaynak: salon paneli ve rezervasyon sayfasının Playwright `ekranlar` görüntüleri (demo verisi), webp'ye çevrilmiş kopyalar `public/ekranlar/` (T-117). Test: Vitest + Testing Library, Playwright, Lighthouse CI.
@@ -9,10 +9,12 @@ Next.js statik üretim (`output: 'export'`, `trailingSlash`), CSS Modules + `@om
 ```
 content/pricing.json   # planlar, fiyatlar (kuruş), plan sınırları, kontör paketleri, deneme süresi, KDV notu: tek kaynak
 content/site.json      # sitede anılan varsayılan ayarlar (hatırlatma zamanları, bekleme teklifi süresi), telif yılı
-src/app/               # / (ana sayfa), /fiyatlar/, /yasal/[slug]/ (yer tutucu), robots.txt, sitemap.xml
-src/app/fiyatlar/      # BillingPlans (aylık/yıllık), Comparison (mobilde plan sekmeli), SmsEstimator (istemci bileşenleri)
+src/app/               # kök düzen (tema, hareket), not-found, robots.txt, sitemap.xml
+src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /fiyatlar/, /yasal/[slug]/ (yer tutucu)
+src/app/yakinda/       # Yakında yayında: menüsüz düzen, "Haber al" formu (publicCreateLaunchNotification, T-153)
+src/app/(site)/fiyatlar/ # BillingPlans (aylık/yıllık), Comparison (mobilde plan sekmeli), SmsEstimator (istemci bileşenleri)
 src/components/        # üst menü (yapışkan; 900 px altında menü butonu), alt bilgi, logo, ekran görüntüsü, Motion
-src/lib/               # pricing.ts, site.ts (ortam adresleri), metadata.ts (SEO), motion.ts
+src/lib/               # pricing.ts, site.ts (ortam adresleri), metadata.ts (SEO), motion.ts, api.ts (üretilmiş istemci)
 scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Dockerfile, Caddyfile)
 ```
 
@@ -24,6 +26,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 - Söz verme sınırları: ödeme doğrudan işletmeye gider; WhatsApp yok; salon keşfi "yakında" bile denmez; "güzellik sektörü yazılımı" diye daraltılmaz ("randevuyla çalışan her işletme için"). Kartla abonelik ödemesi T-06'ya kadar anılmaz (`cardPaymentEnabled`).
 - **Hareket (T-152):** giriş `data-enter` (`--enter-step`), kaydırınca belirme `data-reveal` (yalnız `Motion` `html[data-reveal]` koyunca gizlenir, JS yoksa her şey görünür). Süre ve eğri `var(--sure-*, yedek)`. `prefers-reduced-motion` hiçbir şeyi gizlemez ve canlandırmaz; e2e ekran görüntüleri `reducedMotion: 'reduce'` ile alınır.
 - Yasal sayfalar (KVKK, kullanım koşulları, iletişim) henüz tasarlanmadı. Bağlantılar yer tutucu sayfaya gider; içerik yazılmaz (hukuk bekleniyor).
+- **Yakında yayında (T-153):** açılışa kadar `omvila.com.tr` bu sayfayı gösterir (üretimde ters vekil). Site haritasında yoktur. API'yi yalnız `@omvila/api-client-ts` ile çağırır (`src/lib/api.ts`); elle `fetch` yazılmaz. Form istemcide ve sunucuda aynı kurallarla denetlenir (`launch-form.ts`); adres günlüğe yazılmaz.
 - SEO: her sayfada başlık, açıklama, Open Graph, canonical; `lang="tr"`. `NEXT_PUBLIC_NOINDEX=true` (test ortamı) robots.txt'yi ve meta robots'u kapatır.
 
 ## Ortam (derlemede gömülür)
@@ -31,6 +34,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Sitenin kökü (canonical, sitemap) | `http://localhost:3001` |
 | `NEXT_PUBLIC_PANEL_URL` | Salon panelinin kökü | `http://localhost:5173` |
+| `NEXT_PUBLIC_API_URL` | API kökü ("Haber al" formu) | `http://localhost:4010` (Prism) |
 | `NEXT_PUBLIC_NOINDEX` | `true`: arama motorlarına kapalı | kapalı değil |
 
 ## Komutlar

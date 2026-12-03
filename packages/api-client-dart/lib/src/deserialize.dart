@@ -266,6 +266,7 @@ import 'package:omvila_api/src/model/public_catalog_categories_inner.dart';
 import 'package:omvila_api/src/model/public_catalog_services_inner.dart';
 import 'package:omvila_api/src/model/public_catalog_staff_inner.dart';
 import 'package:omvila_api/src/model/public_catalog_staff_inner_surcharges_inner.dart';
+import 'package:omvila_api/src/model/public_launch_notification_create.dart';
 import 'package:omvila_api/src/model/public_list_my_packages200_response.dart';
 import 'package:omvila_api/src/model/public_otp_request.dart';
 import 'package:omvila_api/src/model/public_otp_request_result.dart';
@@ -1000,6 +1001,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PublicCatalogStaffInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicCatalogStaffInnerSurchargesInner':
           return PublicCatalogStaffInnerSurchargesInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicLaunchNotificationCreate':
+          return PublicLaunchNotificationCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicListMyPackages200Response':
           return PublicListMyPackages200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicOtpRequest':

@@ -111,6 +111,22 @@
   opacity: 1;
 }
 
+/* Sade alt bilgi (Yakinda.png): normal zeminde ikincil hap, seçili dilim yükseltilmiş. */
+.plain {
+  background: var(--zemin-ikincil);
+  color: var(--metin-ikincil);
+}
+
+.plain .segment {
+  opacity: 1;
+}
+
+.plain .segment[aria-pressed='true'] {
+  box-shadow: var(--golge-sm);
+  background: var(--zemin-yukseltilmis);
+  color: var(--metin);
+}
+
 .trigger:focus-visible,
 .option:focus-visible,
 .segment:focus-visible {
@@ -119,7 +135,7 @@
 }
 
 @media (width < 900px) {
-  .root {
+  .root:not(.alwaysVisible) {
     display: none;
   }
 }

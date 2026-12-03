@@ -79,6 +79,8 @@ tags:
     description: Değerlendirme bağlantısı (omvila.com/d/{code})
   - name: public-data-export
     description: '"Tüm verileri dışa aktar" e-postasındaki indirme bağlantısı (Dilim 6)'
+  - name: public-launch
+    description: Yakında yayında sayfası (omvila.com.tr, açılışa kadar) e-posta ile haber alma formu
   - name: me-auth
     description: Müşteri uygulaması girişi (telefon + SMS kodu), jeton yenileme, çıkış
   - name: me-profile
@@ -4962,6 +4964,35 @@ paths:
               schema: { type: string, format: binary }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  # ───────────────────────────── public-launch (Yakında yayında) ─────────────────────────────
+  /api/v1/public/launch-notifications:
+    post:
+      tags: [public-launch]
+      operationId: publicCreateLaunchNotification
+      summary: Açılışta haber al ("Haber al")
+      description: |
+        "Yakında yayında" ekranının formu (design/ekranlar/tanitim-sitesi/Yakinda.png). Giriş istemez. Adres kırpılıp küçük harfe çevrilerek
+        saklanır. Aynı adres yeniden gelirse yeni kayıt açılmaz ve yanıt yine 204'tür: adresin kayıtlı olup olmadığı belli edilmez.
+        consent true olmalıdır ("Açılış duyurusu için e-posta almayı kabul ediyorum."); değilse 400 validation_failed (consent required).
+        Biçim hatası 400 validation_failed (email invalid_format / too_long). İstemci IP'si başına hız sınırı: 429 rate_limited.
+        Adres yalnız açılış duyurusu için kullanılır; günlüğe yazılmaz (docs/acik-sorular.md T-153).
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PublicLaunchNotificationCreate'
+            example:
+              email: defne@kuafordefne.com
+              consent: true
+      responses:
+        '204':
+          description: Kayıt alındı (adres yeni ya da zaten kayıtlı)
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   # ───────────────────────────── me-auth (müşteri uygulaması) ─────────────────────────────
   /api/v1/me/auth/otp/request:
     post:
@@ -9645,6 +9676,16 @@ components:
                 rating: { type: integer, minimum: 1, maximum: 5, example: 4 }
                 comment: { type: [string, 'null'] }
                 createdUtc: { type: string, format: date-time }
+    PublicLaunchNotificationCreate:
+      type: object
+      required: [email, consent]
+      properties:
+        email: { type: string, format: email, maxLength: 160, description: '"E-posta adresiniz"' }
+        consent:
+          type: boolean
+          description: '"Açılış duyurusu için e-posta almayı kabul ediyorum." onay kutusu; true olmalıdır'
+          example: true
+
     PublicReviewCreate:
       type: object
       required: [rating]

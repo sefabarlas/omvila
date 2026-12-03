@@ -41,6 +41,9 @@ public sealed class PlatformOptions
     /// <summary>Banka dökümü CSV'sinde en çok satır (başlık hariç).</summary>
     public int BankImportMaxRows { get; set; }
 
+    /// <summary>LaunchNotificationMaxPerIpPerHour: "Haber al" formunda IP başına saatlik kayıt sınırı (T-153).</summary>
+    public int LaunchNotificationMaxPerIpPerHour { get; set; }
+
     /// <summary>Deneme aboneliğinin bağlandığı plan (Trialing'de her şey açıktır; durum-makinesi.md).</summary>
     public string TrialPlanCode { get; set; } = string.Empty;
 
@@ -64,7 +67,7 @@ public sealed class PlatformOptions
         && TrialEndingNoticeDays > 0 && TrialEndingNoticeDays < TrialDays && AdvanceSubscriptionStatusesIntervalMinutes > 0
         && ReadOnlyNoticeDays > 0 && ReadOnlyNoticeDays < PastDueGraceDays && ArchiveNoticeDays > 0 && ArchiveNoticeDays < CancelledArchiveDays
         && PaymentNoticeMatchBusinessDays > 0
-        && BankImportMaxBytes > 0 && BankImportMaxRows > 0
+        && BankImportMaxBytes > 0 && BankImportMaxRows > 0 && LaunchNotificationMaxPerIpPerHour > 0
         && !string.IsNullOrWhiteSpace(TrialPlanCode) && TrialCredits is null or > 0
         && VatRatePercent is null or (>= 0 and <= 100)
         && OmvilaBankAccount.IsEmptyOrValid()

@@ -11,6 +11,7 @@ using Omvila.Modules.Platform.Features.AdminAudit;
 using Omvila.Modules.Platform.Features.AdminBrands;
 using Omvila.Modules.Platform.Features.AdminFinance;
 using Omvila.Modules.Platform.Features.AdminPlans;
+using Omvila.Modules.Platform.Features.LaunchNotifications;
 using Omvila.Modules.Platform.Features.ManageSubscription;
 using Omvila.Modules.Platform.Features.PaymentNotices;
 using Omvila.Modules.Platform.Infrastructure;
@@ -64,10 +65,12 @@ public static class PlatformModule
             sp.GetRequiredService<PlatformDbContext>(), sp.GetRequiredService<SubscriptionBilling>(), sp.GetRequiredService<InvoiceNumberAllocator>(),
             sp.GetRequiredService<IIdGenerator>(), sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<PlatformOptions>>()));
         services.AddBrandDataEraser<PlatformDbContext>();
+        // "Yakında yayında" sayfasının açılış duyurusu kaydı (T-153).
+        services.AddLaunchNotificationRateLimiting();
         return services;
     }
 
-    /// <summary>Platform uçlarını eşler (admin-overview, admin-brands, admin-approvals, admin-finance, admin-audit, admin-plans, manage-subscription).</summary>
+    /// <summary>Platform uçlarını eşler (admin-overview, admin-brands, admin-approvals, admin-finance, admin-audit, admin-plans, manage-subscription, public-launch).</summary>
     public static IEndpointRouteBuilder MapPlatformEndpoints(this IEndpointRouteBuilder app)
     {
         AdminBrandEndpoints.Map(app);
@@ -76,6 +79,7 @@ public static class PlatformModule
         AdminAuditEndpoints.Map(app);
         AdminPlanEndpoints.Map(app);
         ManageSubscriptionEndpoints.Map(app);
+        LaunchNotificationEndpoints.Map(app);
         return app;
     }
 }

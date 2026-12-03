@@ -36,6 +36,7 @@ lib/src/api/me_wallet_api.dart
 lib/src/api/public_appointment_link_api.dart
 lib/src/api/public_booking_api.dart
 lib/src/api/public_data_export_api.dart
+lib/src/api/public_launch_api.dart
 lib/src/api/public_review_api.dart
 lib/src/api/public_waitlist_api.dart
 lib/src/api/webhooks_api.dart
@@ -345,6 +346,7 @@ lib/src/model/public_catalog_categories_inner.dart
 lib/src/model/public_catalog_services_inner.dart
 lib/src/model/public_catalog_staff_inner.dart
 lib/src/model/public_catalog_staff_inner_surcharges_inner.dart
+lib/src/model/public_launch_notification_create.dart
 lib/src/model/public_list_my_packages200_response.dart
 lib/src/model/public_otp_request.dart
 lib/src/model/public_otp_request_result.dart

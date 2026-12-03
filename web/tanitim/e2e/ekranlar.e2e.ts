@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test';
 const pages = [
   { name: 'Main', path: '/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
+  { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
 ] as const;
 
 for (const mobile of [false, true]) {
@@ -54,4 +55,47 @@ for (const theme of ['light', 'dark'] as const) {
       animations: 'disabled',
     });
   });
+}
+
+// T-153: "Haber al" sonrası (YakindaTamam). API Playwright'ta karşılanır (CORS başlıklarıyla; ön uçuş dahil).
+for (const mobile of [false, true]) {
+  for (const theme of ['light', 'dark'] as const) {
+    const name = `YakindaTamam${mobile ? 'Mobil' : ''}${theme === 'dark' ? 'Koyu' : ''}`;
+    test(name, async ({ page: tab }) => {
+      const bodies: unknown[] = [];
+      await tab.route('**/api/v1/public/launch-notifications', async (route) => {
+        if (route.request().method() === 'POST') bodies.push(route.request().postDataJSON());
+        await route.fulfill({
+          status: 204,
+          headers: {
+            'access-control-allow-origin': '*',
+            'access-control-allow-headers': '*',
+            'access-control-allow-methods': 'POST',
+          },
+        });
+      });
+      if (mobile) await tab.setViewportSize({ width: 390, height: 844 });
+      await tab.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await tab.goto('/yakinda/');
+      await tab.getByLabel('E-posta adresiniz').fill('defne@ornek.com');
+      await tab.getByRole('checkbox').check();
+      await tab.getByRole('button', { name: 'Haber al' }).click();
+      await expect(tab.getByText('Kaydınız alındı')).toBeVisible();
+      expect(bodies).toEqual([{ email: 'defne@ornek.com', consent: true }]);
+      for (const img of await tab.locator('img:visible').all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect(img).toHaveJSProperty('complete', true);
+      }
+      // Tam sayfa çekimi görünüm alanını yeniden boyutlandırır ve gizli telefon görselinin giriş animasyonu baştan
+      // başlar. Görünüm alanı önce sayfa boyuna getirilir, animasyonlar bitince çekilir.
+      const height = await tab.evaluate(() => document.documentElement.scrollHeight);
+      await tab.setViewportSize({ width: mobile ? 390 : 1440, height });
+      await tab.waitForFunction(() =>
+        Array.from(document.querySelectorAll('[data-enter]')).every((el) =>
+          el.getAnimations().every((animation) => animation.playState === 'finished'),
+        ),
+      );
+      await tab.screenshot({ path: `e2e-results/ekranlar/${name}.png`, animations: 'disabled' });
+    });
+  }
 }

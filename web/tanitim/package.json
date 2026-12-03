@@ -15,6 +15,7 @@
     "e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "dependencies": {
+    "@omvila/api-client-ts": "workspace:*",
     "@omvila/design-tokens": "workspace:*",
     "@omvila/ui-web": "workspace:*",
     "lucide-react": "^0.511.0",

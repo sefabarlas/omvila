@@ -4,9 +4,7 @@ import './global.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
-import { SiteFooter } from '@/components/SiteFooter';
 import { Motion } from '@/components/Motion';
-import { SiteHeader } from '@/components/SiteHeader';
 import { ThemeSync } from '@/components/ThemeSync';
 import { siteUrl } from '@/lib/site';
 
@@ -38,6 +36,7 @@ const themeScript =
   'document.documentElement.dataset.theme=p==="dark"||(p!=="light"&&' +
   'matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"';
 
+// Üst menü ve alt bilgi (site) grubunun düzeninde; /yakinda/ kendi sade düzenini kullanır (T-153).
 export default function RootLayout({ children }: { children: ReactNode }) {
   for (const href of fontUrls) preload(href, { as: 'font', type: 'font/woff2', crossOrigin: '' });
   return (
@@ -48,9 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <ThemeSync />
         <Motion />
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );
