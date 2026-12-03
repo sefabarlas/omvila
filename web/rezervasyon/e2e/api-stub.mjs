@@ -68,11 +68,11 @@ const privacyNotice = {
   version: '2026-12-03',
   updatedOn: '2026-12-03',
   text: [
-    "Kuaför Defne olarak, randevunuz için paylaştığınız kişisel verileri 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca aşağıda anlatıldığı gibi işliyoruz.",
-    "Veri sorumlusu: Randevu kayıtlarınızın veri sorumlusu Kuaför Defne. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi veri işleyen olarak yalnız bizim adımıza ve talimatımızla işler.",
-    "İşlenen veriler ve amaçlar: Ad soyad ve cep telefonu numaranızı randevuyu oluşturmak, onaylamak ve size ulaşmak için işliyoruz. Hukuki sebebi sözleşmenin kurulması ve ifasıdır (KVKK md. 5/2-c).",
-    "Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir. Onay vermemeniz randevu almanızı etkilemez.",
-    "Saklama: Verileriniz son randevunuzdan sonra 3 yıl saklanır; süre dolunca silinir veya anonim hale getirilir.",
+    'Kuaför Defne olarak, randevunuz için paylaştığınız kişisel verileri 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca aşağıda anlatıldığı gibi işliyoruz.',
+    'Veri sorumlusu: Randevu kayıtlarınızın veri sorumlusu Kuaför Defne. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi veri işleyen olarak yalnız bizim adımıza ve talimatımızla işler.',
+    'İşlenen veriler ve amaçlar: Ad soyad ve cep telefonu numaranızı randevuyu oluşturmak, onaylamak ve size ulaşmak için işliyoruz. Hukuki sebebi sözleşmenin kurulması ve ifasıdır (KVKK md. 5/2-c).',
+    'Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir. Onay vermemeniz randevu almanızı etkilemez.',
+    'Saklama: Verileriniz son randevunuzdan sonra 3 yıl saklanır; süre dolunca silinir veya anonim hale getirilir.',
     "Haklarınız: KVKK'nın 11. maddesindeki haklarınız için 0532 123 45 67 üzerinden bize başvurabilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz yanıtlanır.",
   ].join('\n\n'),
 };
