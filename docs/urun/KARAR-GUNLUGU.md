@@ -42,6 +42,13 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 - **Görsel yön A: sakin ürün vitrini** (3 Aralık 2026). Tuvalde üç yön çalışıldı (A sakin ürün vitrini, B editoryal fotoğraf, C koyu marka blokları); ürün sahibi A'yı seçti, B ve C tuvalden kaldırıldı. Görseller gerçek ürün ekranları; fotoğraf ve koyu tam genişlik bloklar yok (marka zemini yalnız deneme şeridinde ve alt bilgide). Hafif hareket (açılışta giriş, kaydırınca belirme, yapışkan menü) eklendi; azaltılmış harekette kapalı. Uygulama [PR #255](https://github.com/sefabarlas/omvila/pull/255), varsayımlar T-152.
 - İkinci aşama sayfalar sırayla: kapora → işletme türü sayfaları → müşteriler için.
 
+### Yakında yayında (3 Aralık 2026)
+
+- Açılışa kadar `omvila.com.tr` "Yakında yayında" sayfasını gösterir: tanıtım sitesinin diliyle tek ekran, başlık "Saatiniz boş kalmasın", slogan "Her randevu tek yerde." alt bilgide (sitedeki başlık ve sloganla aynı, ayrı bir slogan yazılmadı).
+- Sayfada "Haber al" e-posta formu var. Onay kutusu zorunlu, çift onay yok. Adres yalnız açılış duyurusu için kullanılır ve duyuru gönderilince silinir. IP ve tarayıcı bilgisi tutulmaz.
+- Üretim ortamı kurulana kadar `omvila.com.tr` ve `www` test sunucusundan sunulur (Cloudflare A kaydı, Netlify'daki eski sayfanın yerine). Formdan gelen gerçek adresler test veritabanına yazılır; bu, test ortamındaki "gerçek kişi verisi yok" kuralına bilerek tanınmış bir istisnadır. Üretime geçişte adresler taşınır ve test ortamından silinir.
+- Uygulama [PR #259](https://github.com/sefabarlas/omvila/pull/259) ve [PR #260](https://github.com/sefabarlas/omvila/pull/260); varsayımlar T-153 (onaylandı).
+
 ## Yazılım kararları (Kasım 2026)
 
 - Eski backend bırakıldı; **.NET ile sıfırdan** yazılacak.
