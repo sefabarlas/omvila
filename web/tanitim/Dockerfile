@@ -4,6 +4,7 @@
 #   docker build -f web/tanitim/Dockerfile \
 #     --build-arg NEXT_PUBLIC_SITE_URL=https://www.test.omvila.com.tr \
 #     --build-arg NEXT_PUBLIC_PANEL_URL=https://salon.test.omvila.com.tr \
+#     --build-arg NEXT_PUBLIC_API_URL=https://api.test.omvila.com.tr \
 #     --build-arg NEXT_PUBLIC_NOINDEX=true .
 # NEXT_PUBLIC_* değerleri statik dosyalara derlemede gömülür; ortam başına ayrı imaj etiketi gerekir.
 
@@ -23,13 +24,15 @@ COPY packages/ui-web packages/ui-web
 COPY web/tanitim web/tanitim
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_PANEL_URL
+ARG NEXT_PUBLIC_API_URL
 ARG NEXT_PUBLIC_NOINDEX
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
     NEXT_PUBLIC_PANEL_URL=${NEXT_PUBLIC_PANEL_URL} \
+    NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} \
     NEXT_PUBLIC_NOINDEX=${NEXT_PUBLIC_NOINDEX} \
     NEXT_TELEMETRY_DISABLED=1
-RUN test -n "$NEXT_PUBLIC_SITE_URL" && test -n "$NEXT_PUBLIC_PANEL_URL" \
-    || (echo "NEXT_PUBLIC_SITE_URL ve NEXT_PUBLIC_PANEL_URL derleme argümanları zorunlu" >&2 && exit 1)
+RUN test -n "$NEXT_PUBLIC_SITE_URL" && test -n "$NEXT_PUBLIC_PANEL_URL" && test -n "$NEXT_PUBLIC_API_URL" \
+    || (echo "NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_PANEL_URL ve NEXT_PUBLIC_API_URL derleme argümanları zorunlu" >&2 && exit 1)
 RUN pnpm --filter @omvila/tanitim build
 
 FROM caddy:2-alpine AS runtime

@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({ notFound: vi.fn() }));
 
 async function renderPage(path: 'home' | 'pricing') {
   vi.stubEnv('NEXT_PUBLIC_PANEL_URL', 'https://salon.example.test');
-  const module = path === 'home' ? await import('./page') : await import('./fiyatlar/page');
+  const module = path === 'home' ? await import('./(site)/page') : await import('./(site)/fiyatlar/page');
   const Page = module.default;
   // <html> jsdom'da body'ye çizilemez; düzenin gövdesi (başlık, alt bilgi) ayrıca sınanır.
   return render(<Page />);

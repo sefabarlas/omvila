@@ -7,7 +7,11 @@ module.exports = {
     collect: {
       startServerCommand: 'pnpm start',
       startServerReadyPattern: 'Ready on',
-      url: ['http://localhost:3001/', 'http://localhost:3001/fiyatlar/'],
+      url: [
+        'http://localhost:3001/',
+        'http://localhost:3001/fiyatlar/',
+        'http://localhost:3001/yakinda/',
+      ],
       numberOfRuns: 3,
       settings: {
         // Yerelde ve CI'da kök olmayan kapsayıcıda Chrome'un açılabilmesi için.

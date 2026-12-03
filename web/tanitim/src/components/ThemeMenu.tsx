@@ -6,6 +6,7 @@ import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 import { setThemePreference, useResolvedDark, useThemePreference } from '@/lib/theme';
 import type { ThemePreference } from '@/lib/theme';
 import styles from './ThemeMenu.module.css';
+import { cx } from '@/lib/cx';
 
 export const themeOptions: readonly {
   value: ThemePreference;
@@ -21,8 +22,11 @@ export const themeOptions: readonly {
   },
 ];
 
-/** Üst bardaki tema düğmesi ve menüsü (tasarım TemaMenu). Esc ve dışarı tıklama kapatır; ok tuşları gezer. */
-export function ThemeMenu() {
+/**
+ * Üst bardaki tema düğmesi ve menüsü (tasarım TemaMenu). Esc ve dışarı tıklama kapatır; ok tuşları gezer.
+ * 900 px altında menü butonundaki seçiciye bırakılır; menüsüz sayfada (`/yakinda/`) `alwaysVisible`.
+ */
+export function ThemeMenu({ alwaysVisible = false }: { alwaysVisible?: boolean }) {
   const preference = useThemePreference();
   const dark = useResolvedDark();
   const [open, setOpen] = useState(false);
@@ -70,7 +74,7 @@ export function ThemeMenu() {
   };
 
   return (
-    <div className={styles.root} ref={rootRef}>
+    <div className={cx(styles.root, alwaysVisible && styles.alwaysVisible)} ref={rootRef}>
       <button
         ref={triggerRef}
         type="button"
@@ -119,11 +123,11 @@ export function ThemeMenu() {
   );
 }
 
-/** Alt bilgideki tema seçici (tasarım TemaMenu, footer). */
-export function ThemeSwitch() {
+/** Alt bilgideki tema seçici (tasarım TemaMenu, footer). `plain`: marka zemini olmayan alt bilgi (Yakinda.png). */
+export function ThemeSwitch({ plain = false }: { plain?: boolean }) {
   const preference = useThemePreference();
   return (
-    <div role="group" aria-label="Tema" className={styles.switch}>
+    <div role="group" aria-label="Tema" className={cx(styles.switch, plain && styles.plain)}>
       {themeOptions.map((option) => (
         <button
           key={option.value}

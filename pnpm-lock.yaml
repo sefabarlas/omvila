@@ -343,6 +343,9 @@ importers:
 
   web/tanitim:
     dependencies:
+      '@omvila/api-client-ts':
+        specifier: workspace:*
+        version: link:../../packages/api-client-ts
       '@omvila/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
