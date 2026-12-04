@@ -46,7 +46,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 |---|---|---|---|---|
 | [Giris](ekranlar/salon-paneli/Giris.png) | Panele giriş (telefon) | 1 | manageRequestOtp | ✓ |
 | [GirisKod](ekranlar/salon-paneli/GirisKod.png) | Kod + 30 gün hatırla | 1 | manageVerifyOtp | ✓ |
-| [Kayit](ekranlar/salon-paneli/Kayit.png) | İşletmenizi oluşturun | 1 | manageRequestOtp, manageSignup | ✓ |
+| [Kayit](ekranlar/salon-paneli/Kayit.png) | İşletmenizi oluşturun; "Kullanım koşullarını okudum, kabul ediyorum" (bağlantı yeni sekmede) ve altında aydınlatma bilgisi (T-156) | 1 | manageRequestOtp, manageSignup | ✓ |
 | [KayitKurulum](ekranlar/salon-paneli/KayitKurulum.png) | İlk randevuya 4 adım | 1 | manageGetOnboarding | ✓ |
 | [GenelBakis](ekranlar/salon-paneli/GenelBakis.png) | Genel bakış (bento, gün akışı, dikkat isteyenler, doluluk) | 3 / 6 | manageGetOverview, manageListPendingApprovals | ✓ |
 | [GenelBakisBos](ekranlar/salon-paneli/GenelBakisBos.png) | İlk hafta: bağlantıyı paylaş | 1 | manageGetBookingPageSettings, manageRecordOnboardingEvent | ✓ |
