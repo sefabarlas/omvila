@@ -82,7 +82,7 @@ describe('giriş', () => {
     await userEvent.type(screen.getByLabelText('Adınız soyadınız'), 'Defne Kaya');
     await userEvent.type(screen.getByLabelText('İşletme adı'), 'Kuaför Defne');
     await userEvent.click(
-      screen.getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' }),
+      screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
     );
     await userEvent.click(screen.getByRole('button', { name: 'İşletmeyi oluştur' }));
 
@@ -95,7 +95,7 @@ describe('giriş', () => {
       businessName: 'Kuaför Defne',
       industryCode: 'hair_salon',
       acceptedTerms: true,
-      privacyNoticeVersion: '2026-11-01',
+      privacyNoticeVersion: '2026-12-03',
     });
   });
 
@@ -119,7 +119,7 @@ describe('kayıt', () => {
     await userEvent.selectOptions(screen.getByLabelText('Ne tür bir işletme?'), 'barber');
     await userEvent.type(screen.getByLabelText('Cep telefonunuz'), '0532 418 77 05');
     await userEvent.click(
-      screen.getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' }),
+      screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
     );
     await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
 
@@ -151,8 +151,24 @@ describe('kayıt', () => {
     await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
 
     expect(await screen.findByText('İşletme adı en az 2 harf olmalı.')).toBeTruthy();
-    expect(screen.getByText('Devam etmek için koşulları onaylayın.')).toBeTruthy();
+    expect(screen.getByText('Devam etmek için kullanım koşullarını kabul edin.')).toBeTruthy();
     expect(calls['/api/v1/manage/auth/otp/request']).toBeUndefined();
+  });
+
+  // Kural: T-156: koşullar kabul edilir (sözleşme), aydınlatma ayrı satırda yalnız bilgilendirir; ikisi de yayımlanan
+  // metne yeni sekmede bağlanır.
+  it('koşul kabulü ile aydınlatma ayrı, bağlantılar yayımlanan metinlere yeni sekmede', async () => {
+    renderApp('/kayit', { signedIn: false });
+    const terms = await screen.findByRole('link', { name: 'Kullanım koşullarını' });
+    expect(terms.getAttribute('href')).toBe('https://omvila.com.tr/yasal/kullanim-kosullari/');
+    expect(terms.getAttribute('target')).toBe('_blank');
+    const notice = screen.getByRole('link', { name: 'aydınlatma metninde' });
+    expect(notice.getAttribute('href')).toBe('https://omvila.com.tr/yasal/kvkk/');
+    expect(notice.getAttribute('target')).toBe('_blank');
+    expect(notice.closest('label')).toBeNull();
+    expect(
+      screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
+    ).toBeTruthy();
   });
 
   // Kural: T-130 (ürün sahibi kararı 2026-11-23): kayıt formunda "Adınız soyadınız" ilk alan ve zorunlu; kurallar
@@ -161,7 +177,7 @@ describe('kayıt', () => {
     await userEvent.type(screen.getByLabelText('İşletme adı'), 'Kuaför Defne');
     await userEvent.type(screen.getByLabelText('Cep telefonunuz'), '0532 418 77 05');
     await userEvent.click(
-      screen.getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' }),
+      screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
     );
   };
 
@@ -175,7 +191,7 @@ describe('kayıt', () => {
       screen.getByLabelText('İşletme adı'),
       screen.getByLabelText('Ne tür bir işletme?'),
       screen.getByLabelText('Cep telefonunuz'),
-      screen.getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' }),
+      screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
       screen.getByRole('button', { name: 'SMS kodu gönder' }),
     ];
     controls.slice(1).forEach((control, index) => {

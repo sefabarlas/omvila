@@ -7606,8 +7606,16 @@ components:
         acceptedTerms:
           type: boolean
           const: true
-          description: Kullanım koşulları ve aydınlatma metni okundu
-        privacyNoticeVersion: { type: string, example: '2026-11-01' }
+          description: |
+            Kullanım koşulları kabul edildi ("Kullanım koşullarını okudum, kabul ediyorum"). Sunucu yürürlükteki koşul
+            sürümünü (Legal:TermsOfUseVersion) zaman ve IP ile kaydeder. Aydınlatma bir onay değildir; ekranda ayrı
+            bilgilendirme satırı olarak gösterilir (T-156).
+        privacyNoticeVersion:
+          type: string
+          description: |
+            Ekranda bağlantısı gösterilen OMVILA aydınlatma metninin sürümü; yürürlüktekiyle (Legal:PrivacyNoticeVersion)
+            aynı olmalıdır, değilse 400 validation_failed (errors.privacyNoticeVersion = out_of_range).
+          example: '2026-12-03'
     RefreshRequest:
       type: object
       properties:

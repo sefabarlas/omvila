@@ -86,7 +86,7 @@ class SignupRequest {
 
 
 
-      /// Kullanım koşulları ve aydınlatma metni okundu
+      /// Kullanım koşulları kabul edildi (\"Kullanım koşullarını okudum, kabul ediyorum\"). Sunucu yürürlükteki koşul sürümünü (Legal:TermsOfUseVersion) zaman ve IP ile kaydeder. Aydınlatma bir onay değildir; ekranda ayrı bilgilendirme satırı olarak gösterilir (T-156). 
   @JsonKey(
     
     name: r'acceptedTerms',
@@ -99,6 +99,7 @@ class SignupRequest {
 
 
 
+      /// Ekranda bağlantısı gösterilen OMVILA aydınlatma metninin sürümü; yürürlüktekiyle (Legal:PrivacyNoticeVersion) aynı olmalıdır, değilse 400 validation_failed (errors.privacyNoticeVersion = out_of_range). 
   @JsonKey(
     
     name: r'privacyNoticeVersion',

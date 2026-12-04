@@ -42,6 +42,13 @@
   font-size: var(--yazi-kucuk-boyut);
 }
 
+/* Kayıtta koşul kabulü, hata ve aydınlatma satırı (T-156). */
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
 .link {
   color: var(--metin-marka);
   font-weight: 700;

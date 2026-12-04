@@ -363,6 +363,8 @@ jobs:
         run: python3 scripts/check_no_payments.py
       - name: Yasaklı ad taraması
         run: python3 scripts/check_forbidden_names.py
+      - name: Yasal metin sürümleri
+        run: python3 scripts/check_legal_versions.py
 
   gitleaks:
     runs-on: ubuntu-latest
