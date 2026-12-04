@@ -82,7 +82,7 @@ const screens: ScreenCase[] = [
       await page.getByLabel('Ne tür bir işletme?').selectOption('hair_salon');
       await page.getByLabel('Cep telefonunuz').fill('0532 418 77 05');
       await page
-        .getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' })
+        .getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' })
         .check();
       await page.getByRole('heading', { level: 1, name: 'İşletmenizi oluşturun' }).click();
     },

@@ -26,6 +26,7 @@ import { industries } from '@/shared/industries';
 import type { IndustryCode } from '@/shared/industries';
 import { SalonAuthLayout as AuthLayout } from './SalonAuthLayout';
 import { signupHandoff } from './handoff';
+import { privacyNoticeUrl, termsOfUseUrl } from '@/app/config';
 
 const industryCodes = industries.map((i) => i.value) as [IndustryCode, ...IndustryCode[]];
 
@@ -60,7 +61,9 @@ function schema(phoneVerified: boolean) {
             (value) => parseMobilePhone(value) !== null,
             'Telefon numarası 10 haneli olmalı.',
           ),
-    acceptedTerms: z.boolean().refine((value) => value, 'Devam etmek için koşulları onaylayın.'),
+    acceptedTerms: z
+      .boolean()
+      .refine((value) => value, 'Devam etmek için kullanım koşullarını kabul edin.'),
   });
 }
 
@@ -193,9 +196,16 @@ export function SignupScreen() {
             {...form.register('phone')}
           />
         )}
-        <div>
+        <div className={styles.legal}>
           <Checkbox
-            label="Kullanım koşullarını ve aydınlatma metnini okudum"
+            label={
+              <span>
+                <a href={termsOfUseUrl} target="_blank" rel="noreferrer" className={styles.link}>
+                  Kullanım koşullarını
+                </a>{' '}
+                okudum, kabul ediyorum
+              </span>
+            }
             {...form.register('acceptedTerms')}
           />
           {errors.acceptedTerms ? (
@@ -203,6 +213,13 @@ export function SignupScreen() {
               {errors.acceptedTerms.message}
             </p>
           ) : null}
+          <p className={styles.footer}>
+            Kişisel verilerinizin nasıl işlendiğini{' '}
+            <a href={privacyNoticeUrl} target="_blank" rel="noreferrer" className={styles.link}>
+              aydınlatma metninde
+            </a>{' '}
+            anlatıyoruz.
+          </p>
         </div>
         <Button
           type="submit"

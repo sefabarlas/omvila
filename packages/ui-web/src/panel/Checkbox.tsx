@@ -1,10 +1,11 @@
 import { Check } from 'lucide-react';
-import type { InputHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import { classNames } from './Button';
 import styles from './Toggle.module.css';
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
-  label: string;
+  /** Metin; içinde bağlantı olabilir (kayıttaki "Kullanım koşullarını okudum, kabul ediyorum"). */
+  label: ReactNode;
   /** İkinci satır açıklama. */
   description?: string;
   /** Etiket yalnız ekran okuyucuya (tablo satırı seçimi gibi bağlamı görünen yerler). */

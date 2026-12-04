@@ -60,7 +60,7 @@ test('kayıt → kurulum adımları → bağlantıyı kopyalama', async ({ page,
   await page.getByLabel('Ne tür bir işletme?').selectOption('hair_salon');
   await page.getByLabel('Cep telefonunuz').fill('0555 000 00 01');
   await page
-    .getByRole('checkbox', { name: 'Kullanım koşullarını ve aydınlatma metnini okudum' })
+    .getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' })
     .check();
   await page.getByRole('button', { name: 'SMS kodu gönder' }).click();
   await expect(page.getByText('Adınızı ve soyadınızı yazın.')).toBeVisible();
