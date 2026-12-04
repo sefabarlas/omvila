@@ -1,4 +1,4 @@
-/* KVKK aydınlatma metni (Kvkk.png, KvkkMobil.png): solda yapışkan bölüm listesi, sağda okuma sütunu. */
+/* Yasal metin sayfası (Kvkk.png, KullanimKosullari.png ve mobil kopyaları): solda yapışkan bölüm listesi, sağda okuma sütunu. */
 .page {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);

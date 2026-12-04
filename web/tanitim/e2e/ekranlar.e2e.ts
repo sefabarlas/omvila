@@ -8,6 +8,8 @@ const pages = [
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
+  { name: 'KullanimKosullari', path: '/yasal/kullanim-kosullari/', heading: 'Kullanım koşulları' },
+  { name: 'Iletisim', path: '/yasal/iletisim/', heading: 'İletişim' },
 ] as const;
 
 for (const mobile of [false, true]) {

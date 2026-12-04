@@ -1,0 +1,140 @@
+/* İletişim (Iletisim.png, IletisimMobil.png): yasal sayfaların okuma düzeni, üç kart ve hizmet sağlayıcı bilgileri. */
+.page {
+  padding-block: var(--bosluk-12) var(--bosluk-16);
+}
+
+.article {
+  max-width: 960px;
+}
+
+.article a {
+  color: var(--metin-marka);
+  font-weight: 700;
+}
+
+.title {
+  margin: var(--bosluk-3) 0 0;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 54px;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  max-width: 760px;
+  margin-top: var(--bosluk-5);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bosluk-5);
+  margin-top: var(--bosluk-10);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-6);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-yukseltilmis);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 27px;
+}
+
+.card p,
+.section p {
+  margin: 0;
+  font-size: var(--yazi-govde-boyut);
+  line-height: 26px;
+}
+
+.mail {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--metin-ikincil);
+  font-size: 14px !important;
+  line-height: 21px !important;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  max-width: 760px;
+  margin-top: var(--bosluk-12);
+}
+
+.section h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+}
+
+.facts {
+  margin: var(--bosluk-2) 0 var(--bosluk-2);
+  border-top: 1.5px solid var(--cizgi-guclu);
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--bosluk-4);
+  padding: var(--bosluk-4) var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.facts dt {
+  color: var(--metin-ikincil);
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 900px) {
+  .page {
+    padding-block: var(--bosluk-8) var(--bosluk-12);
+  }
+
+  .title {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bosluk-3);
+    margin-top: var(--bosluk-8);
+  }
+
+  .card {
+    padding: var(--bosluk-5);
+  }
+
+  .section {
+    margin-top: var(--bosluk-10);
+  }
+
+  .facts div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bosluk-1);
+    padding-inline: 0;
+  }
+}

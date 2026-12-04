@@ -34,6 +34,8 @@ export interface SiteContent {
   copyrightYear: number;
   reminderOffsetsMinutes: number[];
   waitlistOfferHoldMinutes: number;
+  /** Salt okunur abonelik bu kadar gün sonra iptal olur (ReadOnlyToCancelledDays). */
+  readOnlyToCancelledDays: number;
 }
 
 export const site: SiteContent = siteJson;

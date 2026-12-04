@@ -3,7 +3,7 @@ import Link from 'next/link';
 import ui from '@/components/ui.module.css';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
-import styles from './(site)/yasal/[slug]/page.module.css';
+import styles from './not-found.module.css';
 import { cx } from '@/lib/cx';
 
 export const metadata: Metadata = {
