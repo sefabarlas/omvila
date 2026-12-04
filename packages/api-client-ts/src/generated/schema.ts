@@ -4272,11 +4272,17 @@ export interface components {
              */
             ownerFullName?: string;
             /**
-             * @description Kullanım koşulları ve aydınlatma metni okundu
+             * @description Kullanım koşulları kabul edildi ("Kullanım koşullarını okudum, kabul ediyorum"). Sunucu yürürlükteki koşul
+             *     sürümünü (Legal:TermsOfUseVersion) zaman ve IP ile kaydeder. Aydınlatma bir onay değildir; ekranda ayrı
+             *     bilgilendirme satırı olarak gösterilir (T-156).
              * @constant
              */
             acceptedTerms: true;
-            /** @example 2026-11-01 */
+            /**
+             * @description Ekranda bağlantısı gösterilen OMVILA aydınlatma metninin sürümü; yürürlüktekiyle (Legal:PrivacyNoticeVersion)
+             *     aynı olmalıdır, değilse 400 validation_failed (errors.privacyNoticeVersion = out_of_range).
+             * @example 2026-12-03
+             */
             privacyNoticeVersion: string;
         };
         RefreshRequest: {
