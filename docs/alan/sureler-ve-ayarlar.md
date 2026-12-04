@@ -119,6 +119,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `AuditLogRetentionYears` | 2 | Platform | "Kayıtlar 2 yıl saklanır" | ✔ hukuk |
 | `OutboxRetentionDays` | 180 | Platform | Gönderilmiş bildirim gövdeleri sonra silinir, sayaçlar kalır | ✔ hukuk |
 | `PrivacyNoticeVersion` | `2026-12-03` | Platform / Brand | "OMVILA standart aydınlatma metni" veya salonun kendi metni | |
+| `TermsOfUseVersion` | `2026-12-03` | Platform | Kayıtta kabul edilen kullanım koşulları sürümü; zaman ve IP ile `terms_acceptances`'a yazılır. Tanıtım sitesindeki metnin (`web/tanitim/content/kullanim-kosullari.json`) sürümüyle aynı olmalı (`scripts/check_legal_versions.py`, T-156) | |
 | `PrivacyNoticeMode` | `Standard` | Brand (`Standard`, `Custom`) | "Kendi metnimi kullan"; `Custom` iken salonun metni (`CustomPrivacyNoticeText`, en fazla 20.000 karakter) gösterilir (`manageUpdatePrivacySettings`) | |
 | `DataExportLinkValidityDays` | 7 | Platform | "Tüm verileri dışa aktar" e-postasındaki indirme bağlantısının geçerliliği (T-116) | |
 
