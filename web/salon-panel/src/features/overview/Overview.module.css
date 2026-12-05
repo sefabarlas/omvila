@@ -197,6 +197,18 @@ a.step:focus-visible {
   color: var(--metin);
 }
 
+.shareActions {
+  display: grid;
+  gap: var(--bosluk-2);
+}
+
+/* Tasarımda iki eşit buton (QR masa kartı, Hikâye görseli); hikâye görseli gelene kadar ilk sütun dolu. */
+.shareKit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bosluk-2);
+}
+
 .linkText {
   flex: 1;
   min-width: 0;

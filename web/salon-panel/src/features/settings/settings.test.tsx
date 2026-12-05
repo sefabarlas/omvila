@@ -1,8 +1,21 @@
-import { cleanup, screen, within } from '@testing-library/react';
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { sessionFixture, staffPermissions } from '../../test/fake-api';
 import { renderApp } from '../../test/render-app';
+
+// jsdom'da canvas yok: kart çizimi shared/qr-card.test.ts'te.
+const qr = vi.hoisted(() => ({
+  render: vi.fn<(url: string, brandName: string) => Promise<Blob>>(() =>
+    Promise.resolve(new Blob(['png'])),
+  ),
+  download: vi.fn(),
+}));
+vi.mock('@/shared/qr-card', () => ({
+  renderQrCard: qr.render,
+  qrCardFileName: () => 'kuafor-defne-qr-kart.png',
+}));
+vi.mock('@/shared/download', () => ({ downloadFile: qr.download }));
 
 // Kural: dilim-01 kapsamı (Ayarlar: işletme bilgileri, randevu kuralları yalnız kayıt, rezervasyon sayfası),
 // salon-paneli/AyarlarIsletme, Ayarlar, AyarlarRezervasyon; api-kurallari.md (If-Match, 412 "Kayıt çakışması · Yenile",
@@ -183,6 +196,16 @@ describe('Rezervasyon sayfası', () => {
       preAppointmentNote: null,
     });
     expect((await screen.findAllByText('omvila.com/defne-kadikoy')).length).toBeGreaterThan(0);
+  });
+
+  // Kural: T-41 (8), bildirim-dagitim/BaglantiKiti ("QR kartı indir" Ayarlar → Rezervasyon sayfasında).
+  it('"QR kartı indir" bağlantının QR kartını indirir', async () => {
+    renderApp('/ayarlar/rezervasyon');
+    await userEvent.click(await screen.findByRole('button', { name: 'QR kartı indir' }));
+    await waitFor(() => {
+      expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-qr-kart.png');
+    });
+    expect(qr.render).toHaveBeenCalledWith('https://omvila.com/kuafor-defne', expect.any(String));
   });
 
   it('geçersiz bağlantı adı gönderilmez; alınmış ad alanın altında yazar', async () => {

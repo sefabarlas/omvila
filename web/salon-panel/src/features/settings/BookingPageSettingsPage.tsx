@@ -1,12 +1,17 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Switch, TextField, useToast } from '@omvila/ui-web/panel';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ExternalLink, Link2 } from 'lucide-react';
+import { ExternalLink, Link2, QrCode } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useApi } from '@/app/api-context';
-import { bookingPageQuery, displayUrl, useCopyBookingLink } from '@/shared/booking-link';
+import {
+  bookingPageQuery,
+  displayUrl,
+  useCopyBookingLink,
+  useDownloadQrCard,
+} from '@/shared/booking-link';
 import { useUpdateBookingPage } from './api';
 import type { BookingPageSettings, CoverColor } from './api';
 import { ConflictBanner } from '@/shared/ConflictBanner';
@@ -50,12 +55,14 @@ function toForm(settings: BookingPageSettings): FormValues {
 
 /**
  * Ayarlar → Rezervasyon sayfası (salon-paneli/AyarlarRezervasyon). Bağlantı adı değişirse eski bağlantı 30 gün
- * yönlendirilir. QR kod indirme ayrı bir PR'da (acik-sorular.md T-40).
+ * yönlendirilir. "QR kartı indir" bağlantının QR masa kartını PNG indirir (bildirim-dagitim/BaglantiKiti, QrKart;
+ * acik-sorular.md T-41).
  */
 export function BookingPageSettingsPage() {
   const api = useApi();
   const toast = useToast();
   const copy = useCopyBookingLink();
+  const qr = useDownloadQrCard();
   const query = useSuspenseQuery(bookingPageQuery(api));
   const settings = query.data;
   const update = useUpdateBookingPage();
@@ -122,6 +129,14 @@ export function BookingPageSettingsPage() {
         </div>
         <div className={styles.linkActions}>
           <Button onClick={() => void copy(settings.url)}>Kopyala</Button>
+          <Button
+            icon={<QrCode size={16} aria-hidden="true" />}
+            loading={qr.pending}
+            loadingLabel="Hazırlanıyor…"
+            onClick={() => void qr.download(settings.url)}
+          >
+            QR kartı indir
+          </Button>
           {/* Ekranda tek birincil eylem üst bardaki "Değişiklikleri kaydet" (salon-panel/AGENTS.md). */}
           <Button
             icon={<ExternalLink size={16} aria-hidden="true" />}

@@ -13,7 +13,8 @@ import {
   invalidRowsSummary,
   mappedColumnsText,
 } from './import-view';
-import { downloadFile, useCommitImport, usePreviewImport } from './records-api';
+import { downloadFile } from '@/shared/download';
+import { useCommitImport, usePreviewImport } from './records-api';
 
 /**
  * Müşterileri içe aktar (salon-paneli/MusteriIceAktar): CSV seç → önizleme (eklenecek, birleşecek, hatalı satır) →
