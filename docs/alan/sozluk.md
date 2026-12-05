@@ -54,8 +54,8 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Aydınlatma metni okundu | `ConsentType.PrivacyNoticeAcknowledged` | |
 | Kampanya izni | `ConsentType.Marketing*` | |
 | KVKK silme talebi | `DataDeletionRequest` | |
-| Rezervasyon sayfası | `BookingPage` (web/rezervasyon) | `omvila.com.tr/{brandSlug}` |
-| SMS bağlantısı (omvila.com.tr/r/…) | `AppointmentAccessCode` | |
+| Rezervasyon sayfası | `BookingPage` (web/rezervasyon) | `r.omvila.com.tr/{brandSlug}` |
+| SMS bağlantısı (r.omvila.com.tr/r/…) | `AppointmentAccessCode` | |
 | Plan | `Plan` | Tekil = `solo`, Salon = `salon`, Salon Plus = `salon_plus` |
 | Deneme | `SubscriptionStatus.Trialing` | |
 | Ödeme gecikti | `SubscriptionStatus.PastDue` | |

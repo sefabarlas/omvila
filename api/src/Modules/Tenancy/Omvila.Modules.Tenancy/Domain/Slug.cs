@@ -5,7 +5,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Tenancy.Domain;
 
 /// <summary>
-/// Rezervasyon bağlantı adı: <c>omvila.com.tr/{slug}</c> (alan-modeli.md § Brand). Küçük harf, <c>[a-z0-9-]</c>,
+/// Rezervasyon bağlantı adı: <c>r.omvila.com.tr/{slug}</c> (alan-modeli.md § Brand). Küçük harf, <c>[a-z0-9-]</c>,
 /// 3–60 karakter (sözleşme BookingPageSettingsUpdate.slug); ayrılmış adlar kullanılamaz.
 /// </summary>
 internal sealed partial record Slug

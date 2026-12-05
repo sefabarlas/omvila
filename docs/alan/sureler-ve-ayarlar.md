@@ -152,7 +152,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `OmvilaBankAccount` | `[OMVILA ŞİRKET UNVANI]`, `[OMVILA IBAN]` | Abonelik havalesinde gösterilir; yapılandırmadan okunur | ✔ |
 | `ReviewPublicThreshold` | 5 | Rezervasyon sayfasında puan için en az 5 yayınlanmış değerlendirme | ✔ |
 | `ReviewOverviewWindowDays` | 90 | Değerlendirmeler "Ortalama · son 90 gün" ve "En çok övülen" penceresi (T-89); işletme uygulaması Primim "Puan" da aynı pencere (personelin değerlendirmeleri, T-105) | |
-| `BookingDomain` | `omvila.com.tr` | Rezervasyon sayfası ve SMS bağlantıları (`/r`, `/b`, `/d`) çıplak alan adında: `Tenancy:BookingPageBaseUrl` = `https://omvila.com.tr/`. Panel `salon.omvila.com.tr`, tanıtım sitesi `www.omvila.com.tr`. Alt alan adı (`randevu.`) SMS'i 11 karakter uzatıp uzun salon adlarında metni kırptığı için seçilmedi (ürün sahibi kararı 2026-12-02, S-14) | ✔ |
+| `BookingDomain` | `r.omvila.com.tr` | Rezervasyon sayfası ve SMS bağlantıları (`/r`, `/b`, `/d`) alt alan adında: `Tenancy:BookingPageBaseUrl` = `https://r.omvila.com.tr/` (test ortamında `https://r.test.omvila.com.tr/`). Panel `salon.omvila.com.tr`, tanıtım sitesi `www.omvila.com.tr`. Kısa `r.` alt alan adı SMS bağlantısını çıplak alan adına göre yalnız 2 karakter uzatır; bütün şablonlar en uzun değerlerle tek kontöre sığar (`randevu.` sığmıyordu). Ürün sahibi kararı 2026-12-06; 2026-12-02'deki çıplak alan adı kararının yerine (KARAR-GUNLUGU) | ✔ |
 | `SlugRedirectDays` | 30 | Rezervasyon bağlantı adı değişince eski adres bu kadar gün yeni adrese yönlenir (alan-modeli.md § Brand, `BrandSlugHistory`) | |
 
 ## Yer tutucu kuralı

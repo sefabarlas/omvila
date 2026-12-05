@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:randevu.omvila.com.tr</string>
+		<string>applinks:r.omvila.com.tr</string>
 	</array>
 </dict>
 </plist>

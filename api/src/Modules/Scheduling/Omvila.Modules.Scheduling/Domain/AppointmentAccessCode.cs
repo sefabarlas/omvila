@@ -4,7 +4,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Scheduling.Domain;
 
 /// <summary>
-/// SMS'teki <c>omvila.com.tr/r/{code}</c> bağlantısı (alan-modeli.md § AppointmentAccessCode). Bağlantıyı açan kişi o
+/// SMS'teki <c>r.omvila.com.tr/r/{code}</c> bağlantısı (alan-modeli.md § AppointmentAccessCode). Bağlantıyı açan kişi o
 /// randevu için kimliği doğrulanmış sayılır. Randevu bitişinden
 /// <see cref="PlatformDefaults.AccessCodeValidityAfterEndDays"/> gün sonra geçersizdir.
 /// </summary>

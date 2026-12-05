@@ -134,7 +134,7 @@ Tasarımda köşeli parantezle duran değerler ürün kararı bekliyor; karar ge
 | Sessiz saatler | 22:00–08:00 | Onay |
 | Değerlendirme mesajı | Randevudan 2 saat sonra | Onay |
 | Sitede puan eşiği | En az 5 değerlendirme | Onay |
-| Alan adı | omvila.com.tr (karar 2026-12-02): rezervasyon ve SMS bağlantıları `omvila.com.tr/…`, panel `salon.omvila.com.tr` | Karar verildi |
+| Alan adı | omvila.com.tr (karar 2026-12-02; rezervasyon alt alan adı 2026-12-06): rezervasyon ve SMS bağlantıları `r.omvila.com.tr/…`, panel `salon.omvila.com.tr` | Karar verildi |
 
 - [ ] Sitedeki SSS, hesap silme metni ve kapora/iade cümleleri için hukuk kontrolü
 - [ ] Tanıtım sitesinin yasal sayfaları (KVKK, kullanım koşulları, iletişim)

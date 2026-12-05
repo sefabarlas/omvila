@@ -35,7 +35,7 @@ import 'package:omvila_musteri/features/wallet/presentation/odemelerim_ekrani.da
 import 'package:omvila_musteri/features/wallet/presentation/paketler_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/baglanti_gecersiz_ekrani.dart';
 
-/// Uygulama adresleri. Derin bağlantılar (K3) randevu.omvila.com.tr ile aynı
+/// Uygulama adresleri. Derin bağlantılar (K3) r.omvila.com.tr ile aynı
 /// yolları kullanır: `/{brandSlug}`, `/r/{code}`, `/b/{code}`, `/d/{code}`.
 abstract final class Routes {
   /// Açılış.

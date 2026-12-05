@@ -49,7 +49,7 @@ export interface Outcome {
 }
 
 /**
- * SMS bağlantısı (omvila.com.tr/r/{kod}, T-59): Randevum, saat değiştir (Ertele) ve iptal. Randevu istemcide okunur;
+ * SMS bağlantısı (r.omvila.com.tr/r/{kod}, T-59): Randevum, saat değiştir (Ertele) ve iptal. Randevu istemcide okunur;
  * ETag bellekte tutulur ve iptal / saat değişikliği `If-Match` ile gider (T-52 (4)).
  */
 export function AppointmentManager({

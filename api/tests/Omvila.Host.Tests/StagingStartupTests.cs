@@ -94,7 +94,7 @@ public sealed class StagingStartupTests
             ["Customers:DataExport:LinkSigningKey"] = TestSigningKey.DataExportLinkKey,
             ["Integrations:Calendar:TokenEncryptionKey"] = TestSigningKey.CalendarTokenKey,
             ["Cors:Surfaces:Manage:Origins:0"] = "https://salon.test.omvila.com.tr",
-            ["Cors:Surfaces:Public:Origins:0"] = "https://randevu.test.omvila.com.tr",
+            ["Cors:Surfaces:Public:Origins:0"] = "https://r.test.omvila.com.tr",
             ["Email:Smtp:Host"] = "smtp.zoho.test",
             ["Email:Smtp:UserName"] = "bildirim@omvila.com.tr",
             ["Email:Smtp:Password"] = "uygulama-parolasi",

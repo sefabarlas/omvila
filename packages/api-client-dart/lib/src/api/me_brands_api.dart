@@ -99,7 +99,7 @@ _responseData = rawData == null ? null : deserialize<MeBrandList, MeBrandList>(r
   }
 
   /// Salonu ekle (\&quot;QR kodu okut\&quot;, \&quot;Bağlantıyı yapıştır\&quot;)
-  /// MainBos ve derin bağlantı (randevu.omvila.com.tr/{brandSlug}, K3). Uygulama QR veya yapıştırılan bağlantıdan brandSlug&#39;ı çıkarır. CustomerSavedBrand yazılır; BrandCustomer **oluşmaz** ve salon bu kişiyi müşteri listesinde görmez (KK1). Müşteri kaydı ilk randevuda açılır. Eski bağlantı adı yönlendirmesi sürüyorsa güncel markaya kaydedilir. Zaten kayıtlı veya randevu alınmış marka için aynı satır 200 ile döner (kendiliğinden idempotent; Idempotency-Key almaz). Bilinmeyen bağlantı 404 not_found (\&quot;Bu bağlantıda salon bulunamadı\&quot;). 
+  /// MainBos ve derin bağlantı (r.omvila.com.tr/{brandSlug}, K3). Uygulama QR veya yapıştırılan bağlantıdan brandSlug&#39;ı çıkarır. CustomerSavedBrand yazılır; BrandCustomer **oluşmaz** ve salon bu kişiyi müşteri listesinde görmez (KK1). Müşteri kaydı ilk randevuda açılır. Eski bağlantı adı yönlendirmesi sürüyorsa güncel markaya kaydedilir. Zaten kayıtlı veya randevu alınmış marka için aynı satır 200 ile döner (kendiliğinden idempotent; Idempotency-Key almaz). Bilinmeyen bağlantı 404 not_found (\&quot;Bu bağlantıda salon bulunamadı\&quot;). 
   ///
   /// Parameters:
   /// * [meSaveBrandRequest] 

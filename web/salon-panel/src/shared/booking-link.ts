@@ -19,7 +19,7 @@ export function bookingPageQuery(api: Api) {
   });
 }
 
-/** "https://omvila.com.tr/kuafor-defne" → "omvila.com.tr/kuafor-defne" */
+/** "https://r.omvila.com.tr/kuafor-defne" → "r.omvila.com.tr/kuafor-defne" */
 export function displayUrl(url: string | undefined): string {
   return url ? url.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
 }

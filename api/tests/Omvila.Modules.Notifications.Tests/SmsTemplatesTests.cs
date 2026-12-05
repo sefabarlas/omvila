@@ -8,7 +8,7 @@ namespace Omvila.Modules.Notifications.Tests;
 public sealed class SmsTemplatesTests
 {
     private const string Salon30 = "Güzellik ve Bakım Şişli Çağdaş"; // 30 karakter, 5 kaydırma karakteri
-    private const string ManageLink = "omvila.com.tr/r/AbCdEfGh12";
+    private const string ManageLink = "r.omvila.com.tr/r/AbCdEfGh12";
     private const string LongDate = "Çar 30 Ağu";
     private const string LongTime = "23:45";
     private const string Iban = "TR290006400000112345678901";
@@ -48,16 +48,16 @@ public sealed class SmsTemplatesTests
         [(NotificationEvents.DepositNotReceived, null)] = Values(
             ("salon", "Kuaför Defne Moda"), ("tutar", "1.250"), ("süre", "1 sa 30 dk"), ("tarih", LongDate), ("saat", LongTime)),
         [(NotificationEvents.AppointmentCancelledBySalon, SmsTemplates.DepositReceivedVariant)] = Values(
-            ("salon", "Kuaför Defne Moda"), ("tarih", LongDate), ("saat", LongTime), ("rezervasyon bağlantısı", "omvila.com.tr/kuafor-defne-moda")),
+            ("salon", "Kuaför Defne Moda"), ("tarih", LongDate), ("saat", LongTime), ("rezervasyon bağlantısı", "r.omvila.com.tr/kuafor-defne-moda")),
         [(NotificationEvents.WalkInAlmostTurn, null)] = Values(("salon", Salon30)),
         [(NotificationEvents.WaitlistOffer, null)] = Values(
-            ("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("dakika", "15"), ("b bağlantısı", "omvila.com.tr/b/AbCdEfGh12")),
+            ("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("dakika", "15"), ("b bağlantısı", "r.omvila.com.tr/b/AbCdEfGh12")),
         [(NotificationEvents.AppointmentReminder, null)] = Values(("salon", Salon30), ("saat", LongTime), ("bağlantı", ManageLink)),
         [(NotificationEvents.AppointmentReminder, SmsTemplates.SameDayVariant)] = Values(("salon", Salon30), ("saat", LongTime), ("bağlantı", ManageLink)),
         [(NotificationEvents.AppointmentReminder, SmsTemplates.ManualVariant)] = Values(
             ("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("bağlantı", ManageLink)),
         [(NotificationEvents.AppointmentLink, null)] = Values(("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("bağlantı", ManageLink)),
-        [(NotificationEvents.ReviewInvite, null)] = Values(("salon", Salon30), ("bağlantı", "omvila.com.tr/d/AbCdEfGh12")),
+        [(NotificationEvents.ReviewInvite, null)] = Values(("salon", Salon30), ("bağlantı", "r.omvila.com.tr/d/AbCdEfGh12")),
     };
 
     // Kural: T-140 (müşteri kartı "SMS gönder" şablonları; bildirimler.md § Elle gönderilen SMS'ler)
@@ -66,15 +66,15 @@ public sealed class SmsTemplatesTests
     {
         var values = Values(("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("bağlantı", ManageLink));
         SmsTemplates.Render(NotificationEvents.AppointmentReminder, values, SmsTemplates.ManualVariant)
-            .ShouldBe("Hatırlatma: Cum 27 Kas 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Hatırlatma: Cum 27 Kas 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: r.omvila.com.tr/r/AbCdEfGh12");
         SmsTemplates.Render(NotificationEvents.AppointmentLink, values)
-            .ShouldBe("Kuaför Defne: Cum 27 Kas 14:30 randevunuzun ayrıntısı, değişiklik ve iptal: omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Cum 27 Kas 14:30 randevunuzun ayrıntısı, değişiklik ve iptal: r.omvila.com.tr/r/AbCdEfGh12");
     }
 
     [Fact]
     public void ReviewInvite_MatchesCatalogText_WithLocativeSuffix() =>
-        SmsTemplates.Render(NotificationEvents.ReviewInvite, Values(("salon", "Kuaför Defne"), ("bağlantı", "omvila.com.tr/d/AbCdEfGh12")))
-            .ShouldBe("Kuaför Defne'deki randevunuz nasıldı? 10 saniyenizi alır: omvila.com.tr/d/AbCdEfGh12");
+        SmsTemplates.Render(NotificationEvents.ReviewInvite, Values(("salon", "Kuaför Defne"), ("bağlantı", "r.omvila.com.tr/d/AbCdEfGh12")))
+            .ShouldBe("Kuaför Defne'deki randevunuz nasıldı? 10 saniyenizi alır: r.omvila.com.tr/d/AbCdEfGh12");
 
     [Fact]
     public void EveryTemplate_HasLongestValues_AndFitsSingleSms_WithoutTrimming()
@@ -138,7 +138,7 @@ public sealed class SmsTemplatesTests
             ("salon", "Kuaför Defne Güzellik ve Bakım Salonu Kadıköy Moda Şubesi"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"),
             ("hizmet", "Saç kesimi +1"), ("personel", "Defne Kaya"), ("bağlantı", ManageLink)));
 
-        body.ShouldBe("Kuaför Defne Güzellik ve Bakım: Randevunuz onaylandı. Sal 25 Kas 14:30, Saç kesimi +1 (Defne Kaya). Değişiklik ve iptal: omvila.com.tr/r/AbCdEfGh12");
+        body.ShouldBe("Kuaför Defne Güzellik ve Bakım: Randevunuz onaylandı. Sal 25 Kas 14:30, Saç kesimi +1 (Defne Kaya). Değişiklik ve iptal: r.omvila.com.tr/r/AbCdEfGh12");
         GsmLength.Units(body)!.Value.ShouldBeLessThanOrEqualTo(GsmLength.SingleSmsLimit);
     }
 
@@ -146,19 +146,19 @@ public sealed class SmsTemplatesTests
     public void Confirmed_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.AppointmentConfirmed, Values(
             ("salon", "Kuaför Defne"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"), ("hizmet", "Saç kesimi +1"), ("personel", "Defne"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne: Randevunuz onaylandı. Sal 25 Kas 14:30, Saç kesimi +1 (Defne). Değişiklik ve iptal: omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Randevunuz onaylandı. Sal 25 Kas 14:30, Saç kesimi +1 (Defne). Değişiklik ve iptal: r.omvila.com.tr/r/AbCdEfGh12");
 
     [Fact]
     public void Rescheduled_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.AppointmentRescheduled, Values(
             ("salon", "Kuaför Defne"), ("yeni tarih", "Per 26 Kas"), ("saat", "11:00"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne: Randevunuz Per 26 Kas 11:00 olarak güncellendi. Detay: omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Randevunuz Per 26 Kas 11:00 olarak güncellendi. Detay: r.omvila.com.tr/r/AbCdEfGh12");
 
     [Fact]
     public void CancelledBySalon_RendersDocumentText_WithBookingPageLink() =>
         SmsTemplates.Render(NotificationEvents.AppointmentCancelledBySalon, Values(
-            ("salon", "Kuaför Defne"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "omvila.com.tr/kuafor-defne")))
-            .ShouldBe("Kuaför Defne, Sal 25 Kas 14:30 randevunuzu iptal etti. omvila.com.tr/kuafor-defne");
+            ("salon", "Kuaför Defne"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "r.omvila.com.tr/kuafor-defne")))
+            .ShouldBe("Kuaför Defne, Sal 25 Kas 14:30 randevunuzu iptal etti. r.omvila.com.tr/kuafor-defne");
 
     [Fact]
     public void Reminder_DayBefore_And_SameDay_RenderDocumentTexts_WithSuffixHarmony()
@@ -166,9 +166,9 @@ public sealed class SmsTemplatesTests
         var values = Values(("saat", "14:30"), ("salon", "Kuaför Defne"), ("bağlantı", ManageLink));
 
         SmsTemplates.Render(NotificationEvents.AppointmentReminder, values)
-            .ShouldBe("Hatırlatma: Yarın 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Hatırlatma: Yarın 14:30'da Kuaför Defne'de randevunuz var. Değişiklik için: r.omvila.com.tr/r/AbCdEfGh12");
         SmsTemplates.Render(NotificationEvents.AppointmentReminder, values, SmsTemplates.SameDayVariant)
-            .ShouldBe("Bugün 14:30'da Kuaför Defne'de görüşmek üzere. Yol tarifi: omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Bugün 14:30'da Kuaför Defne'de görüşmek üzere. Yol tarifi: r.omvila.com.tr/r/AbCdEfGh12");
         SmsTemplates.Render(NotificationEvents.AppointmentReminder, Values(("saat", "10:00"), ("salon", "Berber Ali"), ("bağlantı", ManageLink)))
             .ShouldStartWith("Hatırlatma: Yarın 10:00'da Berber Ali'de randevunuz var.");
     }
@@ -207,7 +207,7 @@ public sealed class SmsTemplatesTests
     public void DepositReceived_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.DepositReceived, Values(
             ("salon", "Kuaför Defne"), ("tutar", "840"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne: 840 TL kaporanız alındı, Cum 27 Kas 14:30 randevunuz kesinleşti. omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: 840 TL kaporanız alındı, Cum 27 Kas 14:30 randevunuz kesinleşti. r.omvila.com.tr/r/AbCdEfGh12");
 
     // S-17: "Lütfen" yok.
     [Fact]
@@ -219,19 +219,19 @@ public sealed class SmsTemplatesTests
     public void Requested_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.AppointmentRequested, Values(
             ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onayladığında size haber vereceğiz. omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onayladığında size haber vereceğiz. r.omvila.com.tr/r/AbCdEfGh12");
 
     [Fact]
     public void Approved_RendersDocumentText_WithoutExclamation() =>
         SmsTemplates.Render(NotificationEvents.AppointmentApproved, Values(
             ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("hizmet", "Saç kesimi +1"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne talebinizi onayladı: Cum 27 Kas 14:30, Saç kesimi +1. Görüşmek üzere. omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne talebinizi onayladı: Cum 27 Kas 14:30, Saç kesimi +1. Görüşmek üzere. r.omvila.com.tr/r/AbCdEfGh12");
 
     [Fact]
     public void Declined_SaysCancelled_NeverRejected() =>
         SmsTemplates.Render(NotificationEvents.AppointmentDeclined, Values(
-            ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "omvila.com.tr/kuafor-defne")))
-            .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 talebinizi onaylayamadı, talep iptal edildi. Başka bir saat seçin: omvila.com.tr/kuafor-defne");
+            ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "r.omvila.com.tr/kuafor-defne")))
+            .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 talebinizi onaylayamadı, talep iptal edildi. Başka bir saat seçin: r.omvila.com.tr/kuafor-defne");
 
     // Kural: bildirimler.md deposit.not_received (A5, kapora vardı; yalnız SMS)
     [Fact]
@@ -266,9 +266,9 @@ public sealed class SmsTemplatesTests
     [Fact]
     public void CancelledBySalon_DepositReceived_AddsRefundSentence() =>
         SmsTemplates.Render(NotificationEvents.AppointmentCancelledBySalon, Values(
-            ("salon", "Kuaför Defne"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "omvila.com.tr/kuafor-defne")),
+            ("salon", "Kuaför Defne"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "r.omvila.com.tr/kuafor-defne")),
             SmsTemplates.DepositReceivedVariant)
-            .ShouldBe("Kuaför Defne, Sal 25 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. omvila.com.tr/kuafor-defne");
+            .ShouldBe("Kuaför Defne, Sal 25 Kas 14:30 randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek. r.omvila.com.tr/kuafor-defne");
 
     [Fact]
     public void CancelledBySalon_DepositReceived_WithLongSalonName_KeepsSentenceAndLink_FitsSingleSms()
@@ -284,8 +284,8 @@ public sealed class SmsTemplatesTests
     [Fact]
     public void ApprovalExpired_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.AppointmentApprovalExpired, Values(
-            ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "omvila.com.tr/kuafor-defne")))
-            .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 talebinizi zamanında yanıtlayamadı, talep iptal edildi. Başka bir saat seçin: omvila.com.tr/kuafor-defne");
+            ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "r.omvila.com.tr/kuafor-defne")))
+            .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 talebinizi zamanında yanıtlayamadı, talep iptal edildi. Başka bir saat seçin: r.omvila.com.tr/kuafor-defne");
 
     // T-65: 30 karakterlik salon adı + ondan türeyen bağlantıyla katalog metni 155'i aşar; salon adı kırpılmaz, kısa metin gider.
     [Theory]
@@ -352,10 +352,10 @@ public sealed class SmsTemplatesTests
     [Fact]
     public void WaitlistOffer_MatchesCatalogText()
     {
-        var values = Values(("salon", "Kuaför Defne"), ("tarih", "Çar 25 Kas"), ("saat", "16:00"), ("dakika", "15"), ("b bağlantısı", "omvila.com.tr/b/AbCdEfGh12"));
+        var values = Values(("salon", "Kuaför Defne"), ("tarih", "Çar 25 Kas"), ("saat", "16:00"), ("dakika", "15"), ("b bağlantısı", "r.omvila.com.tr/b/AbCdEfGh12"));
 
         SmsTemplates.Render(NotificationEvents.WaitlistOffer, values)
-            .ShouldBe("Kuaför Defne: Beklediğiniz Çar 25 Kas 16:00 boşaldı. 15 dk içinde onaylarsanız sizin: omvila.com.tr/b/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Beklediğiniz Çar 25 Kas 16:00 boşaldı. 15 dk içinde onaylarsanız sizin: r.omvila.com.tr/b/AbCdEfGh12");
     }
 
     private static Dictionary<string, string> Values(params (string Key, string Value)[] pairs) =>

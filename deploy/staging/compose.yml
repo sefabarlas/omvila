@@ -39,9 +39,9 @@ x-api-env: &api-env
   Integrations__Calendar__Google__ClientSecret: ${CALENDAR_GOOGLE_CLIENT_SECRET:-}
   Integrations__Calendar__RedirectUris__Web: ${SALON_URL:-https://salon.test.omvila.com.tr}/ayarlar/google-takvim
   Auth__PanelSignInUrl: ${SALON_URL:-https://salon.test.omvila.com.tr}/giris
-  Tenancy__BookingPageBaseUrl: ${RANDEVU_URL:-https://randevu.test.omvila.com.tr}/
+  Tenancy__BookingPageBaseUrl: ${RANDEVU_URL:-https://r.test.omvila.com.tr}/
   Cors__Surfaces__Manage__Origins__0: ${SALON_URL:-https://salon.test.omvila.com.tr}
-  Cors__Surfaces__Public__Origins__0: ${RANDEVU_URL:-https://randevu.test.omvila.com.tr}
+  Cors__Surfaces__Public__Origins__0: ${RANDEVU_URL:-https://r.test.omvila.com.tr}
   # Tanıtım sitesinin "Yakında yayında" formu (publicCreateLaunchNotification; T-153).
   Cors__Surfaces__Public__Origins__1: ${WWW_URL:-https://www.test.omvila.com.tr}
   # Açılışa kadar çıplak alan adı Yakında sayfasını gösterir (T-153).
@@ -152,7 +152,7 @@ services:
       dockerfile: web/rezervasyon/Dockerfile
       args:
         NEXT_PUBLIC_API_URL: ${API_URL:-https://api.test.omvila.com.tr}
-        NEXT_PUBLIC_SITE_URL: ${RANDEVU_URL:-https://randevu.test.omvila.com.tr}
+        NEXT_PUBLIC_SITE_URL: ${RANDEVU_URL:-https://r.test.omvila.com.tr}
         NEXT_PUBLIC_PRIVACY_NOTICE_VERSION: ${PRIVACY_NOTICE_VERSION:-}
     # Derin bağlantı doğrulama dosyaları (/.well-known/…); boşsa 404 (T-100).
     environment:
@@ -191,7 +191,7 @@ services:
       SALON_HOST: ${SALON_HOST:-salon.test.omvila.com.tr}
       ADMIN_HOST: ${ADMIN_HOST:-admin.test.omvila.com.tr}
       API_HOST: ${API_HOST:-api.test.omvila.com.tr}
-      RANDEVU_HOST: ${RANDEVU_HOST:-randevu.test.omvila.com.tr}
+      RANDEVU_HOST: ${RANDEVU_HOST:-r.test.omvila.com.tr}
       SMS_HOST: ${SMS_HOST:-sms.test.omvila.com.tr}
       WWW_HOST: ${WWW_HOST:-www.test.omvila.com.tr}
       YAKINDA_HOST: ${YAKINDA_HOST:-omvila.com.tr}

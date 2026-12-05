@@ -11,7 +11,7 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 - **Push:** başlık ≤ 40, metin ≤ 90 karakter. Kilit ekranında müşteri adı "Ad S." biçiminde (soyadın baş harfi). Sağlık veya not içeriği yazılmaz.
 - **Gönderen:** SMS'te salonun onaylı başlığı (`BrandSmsSender`), yoksa `OMVILA`. Giriş kodu her zaman `OMVILA`. E-postada müşteriye "Kuaför Defne <bildirim@omvila.com.tr>" (ekranda "OMVILA, Kuaför Defne adına"), işletmeye "OMVILA".
 - **Kontör:** SMS gönderimi öncesi bakiye düşülür (`CreditTransaction.Consume`). Yetersizse SMS `Skipped`, push denenir, salona "Kontör az" uyarısı. Doğrulama kodları (OTP) salon kontöründen değil, OMVILA'dan karşılanır.
-- **Bağlantılar:** kişiye özel ve sürelidir, giriş istemez. `omvila.com.tr/r/{code}` randevu, `omvila.com.tr/b/{code}` bekleme teklifi, `omvila.com.tr/d/{code}` değerlendirme, `omvila.com.tr/{slug}` rezervasyon sayfası. Kodlar `AppointmentAccessCode` tablosundan gelir.
+- **Bağlantılar:** kişiye özel ve sürelidir, giriş istemez. `r.omvila.com.tr/r/{code}` randevu, `r.omvila.com.tr/b/{code}` bekleme teklifi, `r.omvila.com.tr/d/{code}` değerlendirme, `r.omvila.com.tr/{slug}` rezervasyon sayfası. Kodlar `AppointmentAccessCode` tablosundan gelir.
 - **İptal:** randevu iptal olunca o randevuya ait bekleyen hatırlatma ve değerlendirme satırları `Cancelled` yapılır. Saat değişince hatırlatmalar yeniden planlanır.
 - **Müşteriye bildir anahtarı:** panelde "Müşteriye SMS gönder / Müşteriye bildir" kapalıysa ilgili müşteri bildirimi hiç yazılmaz.
 
