@@ -7,12 +7,14 @@ import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/notifications/data/device_registration.dart';
 import 'package:omvila_musteri/features/notifications/data/push_service.dart';
+import 'package:omvila_musteri/shared/tema_tercihi_controller.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Türkçe yerel ayar (dil yalnız tr).
 const trLocale = Locale('tr', 'TR');
 
-/// Uygulama kökü: tema sistem ayarını izler, dil Türkçe.
+/// Uygulama kökü: tema kullanıcının tercihine göre (varsayılan sistem),
+/// dil Türkçe.
 class OmvilaMusteriApp extends ConsumerStatefulWidget {
   /// Uygulama.
   const OmvilaMusteriApp({super.key});
@@ -51,6 +53,8 @@ class _OmvilaMusteriAppState extends ConsumerState<OmvilaMusteriApp> {
     debugShowCheckedModeBanner: false,
     theme: OmvilaTema.acik(),
     darkTheme: OmvilaTema.koyu(),
+    themeMode:
+        ref.watch(temaTercihiProvider).value?.themeMode ?? ThemeMode.system,
     locale: trLocale,
     supportedLocales: const [trLocale],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,

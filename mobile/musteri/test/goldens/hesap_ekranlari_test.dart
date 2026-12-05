@@ -50,6 +50,38 @@ void main() {
     ),
   );
 
+  // ProfilTema: alt sayfa, ekranın altında (tasarımda perde üstünde).
+  screenGoldenTest(
+    'Tema',
+    fileName: 'profil_tema',
+    screen: () => Builder(
+      builder: (context) => Scaffold(
+        backgroundColor: context.omvilaRenkler.zemin,
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: ColoredBox(color: context.omvilaRenkler.ustKatman),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Material(
+                color: context.omvilaRenkler.zeminYukseltilmis,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(OmvilaKose.koseXl),
+                ),
+                child: const Padding(
+                  padding: EdgeInsets.only(top: OmvilaBosluk.bosluk6),
+                  child: TemaSayfasi(),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+    deps: TestDeps.new,
+  );
+
   screenGoldenTest(
     'Profil bilgilerim',
     fileName: 'profil_duzenle',

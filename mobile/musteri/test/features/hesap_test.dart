@@ -253,6 +253,28 @@ void main() {
       expect(d.external.urls.single.toString(), 'mailto:destek@ornek.test');
     });
 
+    testWidgets('Tema: kayıt yoksa Sistem; seçim saklanır ve satıra yazılır', (
+      tester,
+    ) async {
+      final d = await _pump(tester, const ProfilEkrani(), deps());
+      await tester.ensureVisible(find.text('Tema'));
+      expect(find.text('Sistem'), findsOneWidget);
+      await tester.tap(find.text('Tema'));
+      await tester.pumpAndSettle();
+      expect(find.text(OmvilaTemaTercihi.aciklama), findsOneWidget);
+      expect(
+        tester.getSemantics(find.text('Sistem').last),
+        isSemantics(isSelected: true, isButton: true),
+      );
+      await tester.tap(find.text('Koyu'));
+      await tester.pumpAndSettle();
+      expect(d.store.values['tema'], 'koyu');
+      await tester.tap(find.text('Kapat'));
+      await tester.pumpAndSettle();
+      expect(find.text(OmvilaTemaTercihi.aciklama), findsNothing);
+      expect(find.text('Koyu'), findsOneWidget);
+    });
+
     testWidgets('yükleniyor ve hata', (tester) async {
       await _pump(
         tester,

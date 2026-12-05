@@ -203,6 +203,12 @@ void main() {
       await tester.pumpWidget(screenApp(const ProfilEkrani(), TestDeps()));
       await tester.pumpAndSettle();
       expect(find.text('Merve Yıldız'), findsOneWidget);
+      // Menü uzadıkça "Çıkış yap" ilk ekranın altında kalır (tembel liste).
+      await tester.scrollUntilVisible(
+        find.text('Çıkış yap'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Çıkış yap'), findsOneWidget);
     });
   });

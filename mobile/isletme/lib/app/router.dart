@@ -15,6 +15,7 @@ import 'package:omvila_isletme/features/new_appointment/presentation/reschedule_
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
+import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
@@ -103,6 +104,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/musteriler/:id',
         builder: (_, state) =>
             CustomerCardScreen(customerId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: Routes.settings,
+        builder: (_, _) => const SettingsScreen(),
       ),
       GoRoute(
         path: Routes.notificationSettings,
