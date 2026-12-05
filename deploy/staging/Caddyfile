@@ -39,9 +39,14 @@
 	reverse_proxy api:8080
 }
 
-{$RANDEVU_HOST:randevu.test.omvila.com.tr} {
+{$RANDEVU_HOST:r.test.omvila.com.tr} {
 	import common
 	reverse_proxy rezervasyon:3000
+}
+
+# Eski rezervasyon adresi (6 Aralık 2026'ya kadar): demoda paylaşılan bağlantılar ve QR'lar yeni adrese yönlenir.
+randevu.test.omvila.com.tr {
+	redir https://{$RANDEVU_HOST:r.test.omvila.com.tr}{uri} 301
 }
 
 # Tanıtım sitesi (statik). Test ortamında noindex.

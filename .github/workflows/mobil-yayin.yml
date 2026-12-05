@@ -93,7 +93,7 @@ jobs:
           flutter build appbundle --release
           --build-number=${{ github.run_number }}
           --dart-define=API_URL=https://api.test.omvila.com.tr
-          --dart-define=BOOKING_URL=https://randevu.test.omvila.com.tr
+          --dart-define=BOOKING_URL=https://r.test.omvila.com.tr
           --dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/
       - name: İmza parmak izi
         if: steps.guard.outputs.go == 'true'
