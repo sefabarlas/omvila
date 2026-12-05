@@ -33,6 +33,15 @@ internal static partial class PushTemplates
     {
         [Key(NotificationEvents.AppointmentConfirmed, null)] = ("Randevunuz onaylandı", "{salon} · {tarih} {saat}. Görüşmek üzere."),
         [Key(NotificationEvents.AppointmentConfirmed, SmsTemplates.WithoutStaffVariant)] = ("Randevunuz onaylandı", "{salon} · {tarih} {saat}. Görüşmek üzere."),
+        [Key(NotificationEvents.AppointmentRequested, null)] = ("Talebiniz alındı", "Salon onaylayınca haber vereceğiz."),
+        [Key(NotificationEvents.AppointmentApproved, null)] = ("Randevunuz onaylandı", "{salon} · {tarih} {saat}. Görüşmek üzere."),
+        [Key(NotificationEvents.AppointmentRescheduled, null)] = ("Randevu saatiniz değişti", "{salon} · {yeni tarih} {saat}. Ayrıntı için dokunun."),
+        [Key(NotificationEvents.AppointmentCancelledBySalon, null)] = ("Randevunuz iptal edildi", "{salon}, {tarih} {saat} randevunuzu iptal etti."),
+        [Key(NotificationEvents.AppointmentCancelledBySalon, SmsTemplates.DepositReceivedVariant)] = ("Randevunuz iptal edildi", "{salon} · {tarih} {saat}. Kapora iadesi için sizi arayacak."),
+
+        // Talep iptali: "reddedildi" yazılmaz; bildirim rezervasyon akışını açar (Booking hedefi), "Başka bir saat seçin" 90 karaktere sığmadığı için yalnız SMS'te.
+        [Key(NotificationEvents.AppointmentDeclined, null)] = ("Talebiniz iptal edildi", "{salon}, {tarih} {saat} talebinizi onaylayamadı."),
+        [Key(NotificationEvents.AppointmentApprovalExpired, null)] = ("Talebiniz iptal edildi", "{salon}, {tarih} {saat} talebinizi zamanında yanıtlayamadı."),
         [Key(NotificationEvents.AppointmentReminder, null)] = ("Hatırlatma", "Yarın {saat} {salon}."),
         [Key(NotificationEvents.AppointmentReminder, SmsTemplates.SameDayVariant)] = ("Bugün {saat} {salon}", "Görüşmek üzere. Yol tarifi için dokunun."),
         [Key(NotificationEvents.ReviewInvite, null)] = ("Nasıldı?", "{salon|bulunma}ki randevunuzu değerlendirin."),
