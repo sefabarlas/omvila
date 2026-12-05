@@ -17,7 +17,7 @@ import { useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { defaultTimeZone } from '@/app/config';
 import { SubscriptionBanner } from '@/app/SubscriptionBanner';
-import { downloadFile } from '@/features/customers/records-api';
+import { downloadFile } from '@/shared/download';
 import settingsStyles from '@/features/settings/Settings.module.css';
 import { SettingsLayout } from '@/features/settings/SettingsLayout';
 import { fetchInvoicePdf, invoicesQuery, subscriptionQuery } from './api';

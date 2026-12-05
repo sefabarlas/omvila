@@ -1,10 +1,12 @@
 import { unwrap } from '@omvila/api-client-ts';
 import { useToast } from '@omvila/ui-web/panel';
 import { queryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import type { Api } from '@/app/api';
 import { useApi } from '@/app/api-context';
 import { queryKeys } from '@/app/query-keys';
 import { useSession } from '@/app/session';
+import { downloadFile } from './download';
 
 export type OnboardingEvent =
   'BookingLinkCopied' | 'QrDownloaded' | 'StoryImageDownloaded' | 'SoloConfirmed';
@@ -60,4 +62,34 @@ export function useCopyBookingLink() {
       });
     }
   };
+}
+
+/**
+ * QR masa kartını PNG olarak indirir (genel bakış ve Ayarlar → Rezervasyon sayfası). İndirmek kurulumun
+ * `QrDownloaded` olayını bildirir; olayı yalnız ayar yetkisi olan bildirir.
+ */
+export function useDownloadQrCard() {
+  const toast = useToast();
+  const { session, can } = useSession();
+  const record = useRecordOnboardingEvent();
+  const [pending, setPending] = useState(false);
+  const download = async (url: string) => {
+    setPending(true);
+    try {
+      const { qrCardFileName, renderQrCard } = await import('./qr-card');
+      downloadFile(await renderQrCard(url, session.brand.name), qrCardFileName(url));
+      if (can('settings.manage')) {
+        record.mutate('QrDownloaded');
+      }
+    } catch {
+      toast.show({
+        tone: 'hata',
+        title: 'QR kartı hazırlanamadı',
+        message: 'Sayfayı yenileyip tekrar deneyin.',
+      });
+    } finally {
+      setPending(false);
+    }
+  };
+  return { download, pending };
 }

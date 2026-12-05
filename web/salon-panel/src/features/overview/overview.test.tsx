@@ -1,14 +1,29 @@
-import { cleanup, screen, within } from '@testing-library/react';
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { sessionFixture } from '../../test/fake-api';
 import { renderApp } from '../../test/render-app';
+
+// jsdom'da canvas yok: kart çizimi qr-card.test.ts'te; burada üretim ve indirme izlenir.
+const qr = vi.hoisted(() => ({
+  render: vi.fn<(url: string, brandName: string) => Promise<Blob>>(() =>
+    Promise.resolve(new Blob(['png'])),
+  ),
+  download: vi.fn(),
+}));
+vi.mock('@/shared/qr-card', () => ({
+  renderQrCard: qr.render,
+  qrCardFileName: () => 'kuafor-defne-qr-kart.png',
+}));
+vi.mock('@/shared/download', () => ({ downloadFile: qr.download }));
 
 // Kural: dilim-01 kabul kriteri 1 (kurulumda 1/5), § Alan kuralları (adımlar), salon-paneli/KayitKurulum ve GenelBakisBos
 // (selamlama, bloklar 0/—, bağlantı paylaşma), urun-kurallari.md (sahte sayı yok).
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  qr.render.mockClear();
+  qr.download.mockClear();
 });
 
 describe('kurulum', () => {
@@ -94,6 +109,40 @@ describe('ilk hafta', () => {
     });
     await userEvent.click(await screen.findByRole('button', { name: 'Kopyala' }));
     await screen.findByText('Bağlantı kopyalandı');
+    expect(calls['/api/v1/manage/onboarding/events']).toBeUndefined();
+  });
+
+  // Kural: T-40 (2), bildirim-dagitim/QrKart; QR sunucunun verdiği tam adresi taşır, olay QrDownloaded.
+  it('"QR kartı indir" kartı PNG olarak indirir ve olayı bildirir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/', {
+      session: sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } }),
+      calendar: { empty: true },
+      calls,
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'QR kartı indir' }));
+    await waitFor(() => {
+      expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-qr-kart.png');
+    });
+    expect(qr.render).toHaveBeenCalledWith(
+      'https://omvila.com/kuafor-defne',
+      sessionFixture().brand.name,
+    );
+    await waitFor(() => {
+      expect(calls['/api/v1/manage/onboarding/events']?.[0]).toEqual({ event: 'QrDownloaded' });
+    });
+  });
+
+  it('QR kartı üretilemezse hata bildirimi çıkar, olay bildirilmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    qr.render.mockRejectedValueOnce(new Error('canvas'));
+    renderApp('/', {
+      session: sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } }),
+      calendar: { empty: true },
+      calls,
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'QR kartı indir' }));
+    expect(await screen.findByText('QR kartı hazırlanamadı')).toBeTruthy();
     expect(calls['/api/v1/manage/onboarding/events']).toBeUndefined();
   });
 });

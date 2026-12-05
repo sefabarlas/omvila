@@ -50,7 +50,8 @@ import {
   looksLikePhone,
   tagTone,
 } from './labels';
-import { downloadFile, exportCustomers } from './records-api';
+import { downloadFile } from '@/shared/download';
+import { exportCustomers } from './records-api';
 
 export interface CustomersSearch {
   q?: string;
