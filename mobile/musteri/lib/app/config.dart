@@ -75,27 +75,14 @@ final class AppConfig {
   /// bilgi metni gösterilir.
   final String? supportEmail;
 
-  /// Aydınlatma metni ve rezervasyon sayfası adresleriyle kopya. Rezervasyon
-  /// sayfasının alan adı da tanınır: test derlemesi test ortamının QR ve
-  /// bağlantılarını (`r.test.omvila.com.tr/{slug}`) açar.
+  /// Aydınlatma metni ve rezervasyon sayfası adresleriyle kopya.
   AppConfig copyWithLinks({String? privacyNoticeUrl, String? bookingUrl}) =>
       AppConfig(
         apiUrl: apiUrl,
         privacyNoticeUrl: privacyNoticeUrl,
-        linkHosts: withBookingHost(linkHosts, bookingUrl),
+        linkHosts: linkHosts,
         privacyNoticeVersion: privacyNoticeVersion,
         supportEmail: supportEmail,
         bookingUrl: bookingUrl,
       );
-
-  /// Tanınan alan adlarına rezervasyon sayfası kökünün alan adını ekler.
-  static Set<String> withBookingHost(Set<String> hosts, String? bookingUrl) {
-    final host = bookingUrl == null
-        ? ''
-        : (Uri.tryParse(bookingUrl)?.host ?? '').toLowerCase().replaceFirst(
-            RegExp(r'^www\.'),
-            '',
-          );
-    return host.isEmpty ? hosts : {...hosts, host};
-  }
 }

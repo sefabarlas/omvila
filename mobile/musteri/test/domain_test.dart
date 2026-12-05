@@ -35,27 +35,6 @@ void main() {
       );
     });
 
-    test('rezervasyon sayfası kökünün alan adı da tanınır (test ortamı)', () {
-      final config = const AppConfig(apiUrl: 'http://api').copyWithLinks(
-        bookingUrl: 'https://r.test.omvila.com.tr',
-      );
-      expect(
-        brandSlugFromText(
-          'https://r.test.omvila.com.tr/kuafor-defne',
-          config.linkHosts,
-        ),
-        'kuafor-defne',
-      );
-      expect(
-        brandSlugFromText('https://r.test.omvila.com.tr/kuafor-defne', hosts),
-        isNull,
-      );
-      expect(
-        const AppConfig(apiUrl: 'http://api').copyWithLinks().linkHosts,
-        AppConfig.defaultLinkHosts,
-      );
-    });
-
     test('kişiye özel, yabancı ve bozuk bağlantı salon değildir', () {
       expect(brandSlugFromText('omvila.com/r/ABC123', hosts), isNull);
       expect(brandSlugFromText('omvila.com/r', hosts), isNull);
