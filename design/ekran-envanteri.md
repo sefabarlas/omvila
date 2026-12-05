@@ -194,6 +194,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [Izinler](ekranlar/musteri-uygulamasi/Izinler.png) | İzinlerim (kampanya izni) | 5 | meListConsents, meUpdateMarketingConsent | ✓ |
 | [HesapSil](ekranlar/musteri-uygulamasi/HesapSil.png) | Hesabı sil | 5 | meRequestAccountDeletion | ✓ |
 | [HesapSilindi](ekranlar/musteri-uygulamasi/HesapSilindi.png) | Hesap silindi | 5 | — | ✓ |
+| [ProfilTema](ekranlar/musteri-uygulamasi/ProfilTema.png) | Tema seçimi (alt sayfa; yalnız cihazda) | — | — | ✓ |
 | [Bildirimler](ekranlar/musteri-uygulamasi/Bildirimler.png) | Bildirimler | 5 | meListNotifications | ✓ |
 | [BildirimlerBos](ekranlar/musteri-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
 | [Durumlar](ekranlar/musteri-uygulamasi/Durumlar.png) | Durum desenleri | 5 | — | ✓ |
@@ -232,6 +233,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Bildirimler](ekranlar/isletme-uygulamasi/Bildirimler.png) | Bildirimler | 5 | manageListInAppNotifications | ✓ |
 | [BildirimlerBos](ekranlar/isletme-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
 | [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Profil + primim | 5 | manageGetSession, manageGetCommissionReport | ✓ |
+| [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, tema (yalnız cihazda) | — | — | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
 
 ## Bildirim ve dağıtım

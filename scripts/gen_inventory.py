@@ -149,6 +149,7 @@ E = {
  ('Odemelerim','Ödemelerim (salt okunur)','5','meListPayments'),('OdemelerimBos','Ödeme yok','5','—'),
  ('Izinler','İzinlerim (kampanya izni)','5','meListConsents, meUpdateMarketingConsent'),
  ('HesapSil','Hesabı sil','5','meRequestAccountDeletion'),('HesapSilindi','Hesap silindi','5','—'),
+ ('ProfilTema','Tema seçimi (alt sayfa; yalnız cihazda)','—','—'),
  ('Bildirimler','Bildirimler','5','meListNotifications'),('BildirimlerBos','Bildirim yok','5','—'),('Durumlar','Durum desenleri','5','—'),('BaglantiGecersiz','Salon bağlantısı geçersiz','5','meSaveBrand'),
 ]),
 'isletme-uygulamasi': ("İşletme uygulaması", "mobile/isletme", [
@@ -164,7 +165,7 @@ E = {
  ('Musteriler','Müşteriler','5','manageListCustomers'),('MusterilerAramaYok','Arama sonucu yok','5','—'),('MusterilerBos','Müşteri yok','5','—'),
  ('MusteriKarti','Müşteri kartı','5','manageGetCustomer'),('MusteriKartiYeni','Yeni müşteri kartı','5','manageGetCustomer'),
  ('Bildirimler','Bildirimler','5','manageListInAppNotifications'),('BildirimlerBos','Bildirim yok','5','—'),
- ('Profil','Profil + primim','5','manageGetSession, manageGetCommissionReport'),('BildirimAyar','Bildirim ayarları','5','manageGetMyNotificationPreferences'),
+ ('Profil','Profil + primim','5','manageGetSession, manageGetCommissionReport'),('Ayarlar','Ayarlar: bildirim ayarlarına geçiş, tema (yalnız cihazda)','—','—'),('BildirimAyar','Bildirim ayarları','5','manageGetMyNotificationPreferences'),
 ]),
 'bildirim-dagitim': ("Bildirim ve dağıtım", "api (Notifications) + mağaza", [
  ('Main','SMS şablonları (15 olay)','3','—'),('SmsTelefon','SMS telefonda görünüm','3','—'),
