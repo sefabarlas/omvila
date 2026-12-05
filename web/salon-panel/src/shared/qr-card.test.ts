@@ -1,13 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  drawQrCard,
-  fitText,
-  qrCardFileName,
-  qrCardHint,
-  qrModules,
-  readQrCardColors,
-  wrapText,
-} from './qr-card';
+import { drawQrCard, qrCardFileName, qrCardHint, qrModules, readQrCardColors } from './qr-card';
+import { fitText, wrapText } from './share-image';
 import type { QrCardColors } from './qr-card';
 
 // Kural: design/ekranlar/bildirim-dagitim/QrKart.png (QR masa kartı), T-40 (2), T-41 (8). QR sunucunun verdiği tam

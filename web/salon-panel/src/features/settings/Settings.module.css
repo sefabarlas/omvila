@@ -298,6 +298,12 @@
   .linkCard {
     flex-wrap: wrap;
   }
+
+  /* Dört buton bağlantıyı kısaltmasın: butonlar alt satırda. */
+  .linkActions {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
 }
 
 /* salon-paneli/AyarlarSube: gün satırları, özel günler, takvim düzeni. */

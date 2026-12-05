@@ -15,6 +15,15 @@ vi.mock('@/shared/qr-card', () => ({
   renderQrCard: qr.render,
   qrCardFileName: () => 'kuafor-defne-qr-kart.png',
 }));
+const story = vi.hoisted(() => ({
+  render: vi.fn<(url: string, brandName: string, branchName: string | null) => Promise<Blob>>(() =>
+    Promise.resolve(new Blob(['png'])),
+  ),
+}));
+vi.mock('@/shared/story-image', () => ({
+  renderStory: story.render,
+  storyFileName: () => 'kuafor-defne-hikaye.png',
+}));
 vi.mock('@/shared/download', () => ({ downloadFile: qr.download }));
 
 // Kural: dilim-01 kapsamı (Ayarlar: işletme bilgileri, randevu kuralları yalnız kayıt, rezervasyon sayfası),
@@ -206,6 +215,14 @@ describe('Rezervasyon sayfası', () => {
       expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-qr-kart.png');
     });
     expect(qr.render).toHaveBeenCalledWith('https://omvila.com/kuafor-defne', expect.any(String));
+  });
+
+  it('"Hikâye görselini indir" hikâye görselini indirir', async () => {
+    renderApp('/ayarlar/rezervasyon');
+    await userEvent.click(await screen.findByRole('button', { name: 'Hikâye görselini indir' }));
+    await waitFor(() => {
+      expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-hikaye.png');
+    });
   });
 
   it('geçersiz bağlantı adı gönderilmez; alınmış ad alanın altında yazar', async () => {

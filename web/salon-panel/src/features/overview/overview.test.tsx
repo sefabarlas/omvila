@@ -15,6 +15,15 @@ vi.mock('@/shared/qr-card', () => ({
   renderQrCard: qr.render,
   qrCardFileName: () => 'kuafor-defne-qr-kart.png',
 }));
+const story = vi.hoisted(() => ({
+  render: vi.fn<(url: string, brandName: string, branchName: string | null) => Promise<Blob>>(() =>
+    Promise.resolve(new Blob(['png'])),
+  ),
+}));
+vi.mock('@/shared/story-image', () => ({
+  renderStory: story.render,
+  storyFileName: () => 'kuafor-defne-hikaye.png',
+}));
 vi.mock('@/shared/download', () => ({ downloadFile: qr.download }));
 
 // Kural: dilim-01 kabul kriteri 1 (kurulumda 1/5), § Alan kuralları (adımlar), salon-paneli/KayitKurulum ve GenelBakisBos
@@ -24,6 +33,7 @@ afterEach(() => {
   localStorage.clear();
   qr.render.mockClear();
   qr.download.mockClear();
+  story.render.mockClear();
 });
 
 describe('kurulum', () => {
@@ -130,6 +140,27 @@ describe('ilk hafta', () => {
     );
     await waitFor(() => {
       expect(calls['/api/v1/manage/onboarding/events']?.[0]).toEqual({ event: 'QrDownloaded' });
+    });
+  });
+
+  // Kural: T-40 (2), bildirim-dagitim/Hikaye; olay StoryImageDownloaded, şube adı tek şubeli markada.
+  it('"Hikâye görselini indir" görseli indirir ve olayı bildirir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    const session = sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } });
+    renderApp('/', { session, calendar: { empty: true }, calls });
+    await userEvent.click(await screen.findByRole('button', { name: 'Hikâye görselini indir' }));
+    await waitFor(() => {
+      expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-hikaye.png');
+    });
+    expect(story.render).toHaveBeenCalledWith(
+      'https://omvila.com/kuafor-defne',
+      session.brand.name,
+      'Merkez',
+    );
+    await waitFor(() => {
+      expect(calls['/api/v1/manage/onboarding/events']?.[0]).toEqual({
+        event: 'StoryImageDownloaded',
+      });
     });
   });
 

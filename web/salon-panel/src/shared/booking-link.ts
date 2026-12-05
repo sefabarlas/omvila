@@ -64,31 +64,56 @@ export function useCopyBookingLink() {
   };
 }
 
+/** Bağlantının paylaşım görselleri: QR masa kartı ve hikâye görseli (bildirim-dagitim/QrKart, Hikaye). */
+export type ShareImage = 'qr' | 'story';
+
+const shareImageText: Record<ShareImage, { event: OnboardingEvent; error: string }> = {
+  qr: { event: 'QrDownloaded', error: 'QR kartı hazırlanamadı' },
+  story: { event: 'StoryImageDownloaded', error: 'Hikâye görseli hazırlanamadı' },
+};
+
+async function renderShareImage(
+  image: ShareImage,
+  url: string,
+  brandName: string,
+  branchName: string | null,
+): Promise<{ blob: Blob; fileName: string }> {
+  if (image === 'qr') {
+    const { qrCardFileName, renderQrCard } = await import('./qr-card');
+    return { blob: await renderQrCard(url, brandName), fileName: qrCardFileName(url) };
+  }
+
+  const { renderStory, storyFileName } = await import('./story-image');
+  return { blob: await renderStory(url, brandName, branchName), fileName: storyFileName(url) };
+}
+
 /**
- * QR masa kartını PNG olarak indirir (genel bakış ve Ayarlar → Rezervasyon sayfası). İndirmek kurulumun
- * `QrDownloaded` olayını bildirir; olayı yalnız ayar yetkisi olan bildirir.
+ * Paylaşım görselini PNG olarak indirir (genel bakış ve Ayarlar → Rezervasyon sayfası). İndirmek kurulumun
+ * `QrDownloaded` / `StoryImageDownloaded` olayını bildirir; olayı yalnız ayar yetkisi olan bildirir. Bağlantı bütün
+ * şubeler için ortak olduğundan hikâyede şube adı yalnız tek şubeli markada yazar.
  */
-export function useDownloadQrCard() {
+export function useDownloadShareImage() {
   const toast = useToast();
   const { session, can } = useSession();
   const record = useRecordOnboardingEvent();
-  const [pending, setPending] = useState(false);
-  const download = async (url: string) => {
-    setPending(true);
+  const [pending, setPending] = useState<ShareImage | null>(null);
+  const download = async (image: ShareImage, url: string) => {
+    setPending(image);
     try {
-      const { qrCardFileName, renderQrCard } = await import('./qr-card');
-      downloadFile(await renderQrCard(url, session.brand.name), qrCardFileName(url));
+      const branchName = session.branches.length === 1 ? (session.branches[0]?.name ?? null) : null;
+      const { blob, fileName } = await renderShareImage(image, url, session.brand.name, branchName);
+      downloadFile(blob, fileName);
       if (can('settings.manage')) {
-        record.mutate('QrDownloaded');
+        record.mutate(shareImageText[image].event);
       }
     } catch {
       toast.show({
         tone: 'hata',
-        title: 'QR kartı hazırlanamadı',
+        title: shareImageText[image].error,
         message: 'Sayfayı yenileyip tekrar deneyin.',
       });
     } finally {
-      setPending(false);
+      setPending(null);
     }
   };
   return { download, pending };
