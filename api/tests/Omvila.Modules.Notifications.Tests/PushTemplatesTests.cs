@@ -15,6 +15,13 @@ public sealed class PushTemplatesTests
     {
         [(NotificationEvents.AppointmentConfirmed, null)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
         [(NotificationEvents.AppointmentConfirmed, SmsTemplates.WithoutStaffVariant)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
+        [(NotificationEvents.AppointmentRequested, null)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
+        [(NotificationEvents.AppointmentApproved, null)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
+        [(NotificationEvents.AppointmentDeclined, null)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
+        [(NotificationEvents.AppointmentApprovalExpired, null)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
+        [(NotificationEvents.AppointmentRescheduled, null)] = Values(("salon", Salon30), ("yeni tarih", "Çar 30 Ağu"), ("saat", "23:45")),
+        [(NotificationEvents.AppointmentCancelledBySalon, null)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
+        [(NotificationEvents.AppointmentCancelledBySalon, SmsTemplates.DepositReceivedVariant)] = Values(("salon", Salon30), ("tarih", "Çar 30 Ağu"), ("saat", "23:45")),
         [(NotificationEvents.AppointmentReminder, null)] = Values(("salon", Salon30), ("saat", "23:45")),
         [(NotificationEvents.AppointmentReminder, SmsTemplates.SameDayVariant)] = Values(("salon", Salon30), ("saat", "23:45")),
         [(NotificationEvents.ReviewInvite, null)] = Values(("salon", Salon30)),
@@ -104,6 +111,28 @@ public sealed class PushTemplatesTests
         title.Length.ShouldBe(PlatformDefaults.PushTitleMaxChars);
         body.Length.ShouldBe(PlatformDefaults.PushBodyMaxChars);
         body.ShouldEndWith("…");
+    }
+
+    // Kural: bildirimler.md § Müşteri olayları (talep, onay, saat değişikliği, salon iptali ve talep iptali metinleri,
+    // PushKatalog.png; "reddedildi" yazılmaz).
+    [Theory]
+    [InlineData("appointment.requested", null, "Talebiniz alındı", "Salon onaylayınca haber vereceğiz.")]
+    [InlineData("appointment.approved", null, "Randevunuz onaylandı", "Kuaför Alya · Sal 14:30. Görüşmek üzere.")]
+    [InlineData("appointment.rescheduled", null, "Randevu saatiniz değişti", "Kuaför Alya · Sal 16:00. Ayrıntı için dokunun.")]
+    [InlineData("appointment.cancelled_by_salon", null, "Randevunuz iptal edildi", "Kuaför Alya, Sal 14:30 randevunuzu iptal etti.")]
+    [InlineData("appointment.cancelled_by_salon", "deposit_received", "Randevunuz iptal edildi", "Kuaför Alya · Sal 14:30. Kapora iadesi için sizi arayacak.")]
+    [InlineData("appointment.declined", null, "Talebiniz iptal edildi", "Kuaför Alya, Sal 14:30 talebinizi onaylayamadı.")]
+    [InlineData("appointment.approval_expired", null, "Talebiniz iptal edildi", "Kuaför Alya, Sal 14:30 talebinizi zamanında yanıtlayamadı.")]
+    public void CustomerAppointmentEvents_MatchCatalogText(string eventCode, string? variant, string expectedTitle, string expectedBody)
+    {
+        var time = string.Equals(eventCode, NotificationEvents.AppointmentRescheduled, StringComparison.Ordinal) ? "16:00" : "14:30";
+        var values = Values(("salon", "Kuaför Alya"), ("tarih", "Sal"), ("yeni tarih", "Sal"), ("saat", time));
+
+        PushTemplates.TryRender(eventCode, values, variant, out var title, out var body).ShouldBeTrue();
+
+        title.ShouldBe(expectedTitle);
+        body.ShouldBe(expectedBody);
+        body.ShouldNotContain("reddedildi");
     }
 
     [Fact]
