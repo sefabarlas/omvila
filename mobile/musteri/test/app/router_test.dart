@@ -41,6 +41,18 @@ Future<TestDeps> _start(
 }
 
 void main() {
+  ThemeMode themeMode(WidgetTester tester) =>
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
+
+  testWidgets('tema: kayıt yoksa sistem, kayıtlı tercih uygulanır', (
+    tester,
+  ) async {
+    await _start(tester);
+    expect(themeMode(tester), ThemeMode.system);
+    await _start(tester, store: {'tema': 'koyu'});
+    expect(themeMode(tester), ThemeMode.dark);
+  });
+
   testWidgets('oturum yoksa Giriş', (tester) async {
     await _start(tester);
     expect(find.text('Kod gönder'), findsOneWidget);

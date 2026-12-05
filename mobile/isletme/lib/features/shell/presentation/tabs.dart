@@ -51,6 +51,9 @@ abstract final class Routes {
   /// Profil (Primim dahil).
   static const profile = '/profil';
 
+  /// Ayarlar (Ayarlar): bildirim ayarları ve tema.
+  static const settings = '/profil/ayarlar';
+
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
 

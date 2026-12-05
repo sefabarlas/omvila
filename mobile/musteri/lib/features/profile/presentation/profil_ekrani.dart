@@ -9,13 +9,14 @@ import 'package:omvila_musteri/features/auth/presentation/auth_controller.dart';
 import 'package:omvila_musteri/features/booking/presentation/salon_secimi_ekrani.dart';
 import 'package:omvila_musteri/features/profile/presentation/profile_providers.dart';
 import 'package:omvila_musteri/features/shell/sekme_kabugu.dart';
+import 'package:omvila_musteri/shared/tema_tercihi_controller.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_musteri/shared/widgets/ic_sayfa.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Profil sekmesi (Profil): ad ve telefon, yatay "Salonlarım" (dokununca
-/// randevu alma), menü (Profil bilgilerim, Ödemelerim, İzinlerim, Yardım ve
-/// iletişim) ve "Çıkış yap".
+/// randevu alma), menü (Profil bilgilerim, Ödemelerim, İzinlerim, Tema, Yardım
+/// ve iletişim) ve "Çıkış yap".
 class ProfilEkrani extends ConsumerWidget {
   /// Ekran.
   const ProfilEkrani({super.key});
@@ -251,6 +252,8 @@ class _Menu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final consents = ref.watch(consentsProvider).value;
+    final tema =
+        ref.watch(temaTercihiProvider).value ?? OmvilaTemaTercihi.sistem;
     return GrupKarti(
       ayirici: GrupAyirici.yok,
       children: [
@@ -273,6 +276,12 @@ class _Menu extends ConsumerWidget {
               ? 'Kampanya mesajları'
               : izinOzeti(consents),
           onTap: () => context.push(Routes.izinler),
+        ),
+        MenuSatiri(
+          ikon: LucideIcons.smartphone,
+          baslik: 'Tema',
+          altBaslik: tema.etiket,
+          onTap: () => temaGoster(context),
         ),
         MenuSatiri(
           ikon: LucideIcons.messageSquare,
@@ -382,6 +391,63 @@ class _CikisYapState extends ConsumerState<_CikisYap> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Tema" alt sayfası (ProfilTema): Açık / Koyu / Sistem; seçim anında
+/// uygulanır, "Kapat" sayfayı kapatır.
+Future<void> temaGoster(BuildContext context) => showModalBottomSheet<void>(
+  context: context,
+  showDragHandle: true,
+  isScrollControlled: true,
+  backgroundColor: context.omvilaRenkler.zeminYukseltilmis,
+  builder: (_) => const TemaSayfasi(),
+);
+
+/// Tema alt sayfası.
+class TemaSayfasi extends ConsumerWidget {
+  /// Sayfa.
+  const TemaSayfasi({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final r = context.omvilaRenkler;
+    final tema =
+        ref.watch(temaTercihiProvider).value ?? OmvilaTemaTercihi.sistem;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          OmvilaBosluk.bosluk5,
+          0,
+          OmvilaBosluk.bosluk5,
+          OmvilaBosluk.bosluk5,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                'Tema',
+                style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
+              ),
+            ),
+            const SizedBox(height: OmvilaBosluk.bosluk2),
+            OmvilaTemaSecici(
+              aciklamaUstte: true,
+              secili: tema,
+              onSecildi: (t) => ref.read(temaTercihiProvider.notifier).sec(t),
+            ),
+            const SizedBox(height: OmvilaBosluk.bosluk4),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Kapat'),
+            ),
+          ],
         ),
       ),
     );

@@ -16,6 +16,8 @@ import 'today_screen_test.dart' show tapCentered;
 // istenmez; "Çıkış yap". BildirimAyar: anahtar değişince bütün tercihler
 // If-Match ile kaydedilir; 412'de güncel tercihler okunur; sessiz saat
 // aralığı salt okunur; kapatılamaz olaylar yalnız sahip/yöneticiye yazılır.
+// Ayarlar: ayarlar ikonu açar; Tema Açık / Koyu / Sistem, kayıt yoksa Sistem,
+// seçim anında uygulanır ve yalnız cihazda saklanır.
 void main() {
   const commissionPath = '/api/v1/manage/me/commission-summary';
   const prefsPath = '/api/v1/manage/me/notification-preferences';
@@ -144,6 +146,42 @@ void main() {
     expect(h.push.deletedTokens, 1);
   });
 
+  group('Ayarlar', () {
+    ThemeMode themeMode(WidgetTester tester) =>
+        tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
+
+    testWidgets('kayıt yoksa Sistem; Koyu seçilince uygulanır ve saklanır', (
+      tester,
+    ) async {
+      final h = await open(tester);
+      expect(themeMode(tester), ThemeMode.system);
+      await tester.tap(find.byTooltip('Ayarlar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bildirim ayarları'), findsOneWidget);
+      expect(find.text(OmvilaTemaTercihi.aciklama), findsOneWidget);
+      expect(
+        tester.getSemantics(find.text('Sistem')),
+        isSemantics(isSelected: true, isButton: true),
+      );
+      await tester.tap(find.text('Koyu'));
+      await tester.pumpAndSettle();
+      expect(themeMode(tester), ThemeMode.dark);
+      expect(h.store.values['tema'], 'koyu');
+      expect(
+        Theme.of(tester.element(find.text('Ayarlar').first)).brightness,
+        Brightness.dark,
+      );
+    });
+
+    testWidgets('kayıtlı tercihle açılır', (tester) async {
+      final h = Harness()..signIn();
+      h.store.values['tema'] = 'acik';
+      h.api.reply('GET', '/api/v1/manage/today', todayJson());
+      await h.pumpApp(tester);
+      expect(themeMode(tester), ThemeMode.light);
+    });
+  });
+
   group('Bildirim ayarları', () {
     Future<Harness> openSettings(
       WidgetTester tester, {
@@ -155,7 +193,9 @@ void main() {
         h.api.on('GET', prefsPath, (_) => prefs());
       }
 
-      await tester.tap(find.byTooltip('Bildirim ayarları'));
+      await tester.tap(find.byTooltip('Ayarlar'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Bildirim ayarları'));
       await tester.pumpAndSettle();
       return h;
     }

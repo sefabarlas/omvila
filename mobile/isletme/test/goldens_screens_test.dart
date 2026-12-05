@@ -13,6 +13,7 @@ import 'package:omvila_isletme/features/notifications/presentation/notifications
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
+import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
@@ -21,13 +22,14 @@ import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import 'helpers/appointment_fixtures.dart';
+import 'helpers/fake_api.dart' show MemoryKeyValueStore;
 import 'helpers/fixtures.dart';
 import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
 
 // Kural: dilim-05 KK11 — Sira, SiraBos, SiraEkle, Musteriler,
 // MusterilerAramaYok, MusterilerBos, MusteriKarti, MusteriKartiYeni,
-// Bildirimler, BildirimlerBos, Profil, BildirimAyar açık/koyu ve 1.3× yazı
+// Bildirimler, BildirimlerBos, Profil, Ayarlar, BildirimAyar açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -228,6 +230,16 @@ void main() {
       ),
     ],
     builder: (_) => const AppShell(location: '/profil', child: ProfileScreen()),
+  );
+
+  screenGoldenTest(
+    'Ayarlar',
+    fileName: 'ayarlar',
+    overrides: [
+      ...base(),
+      keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+    ],
+    builder: (_) => const SettingsScreen(),
   );
 
   screenGoldenTest(

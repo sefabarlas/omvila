@@ -112,8 +112,8 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Bildirim ayarları',
-                  onPressed: () => context.push(Routes.notificationSettings),
+                  tooltip: 'Ayarlar',
+                  onPressed: () => context.push(Routes.settings),
                   style: IconButton.styleFrom(
                     backgroundColor: r.zeminIkincil,
                     foregroundColor: r.metin,

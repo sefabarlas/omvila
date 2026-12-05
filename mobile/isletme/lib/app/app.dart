@@ -8,9 +8,11 @@ import 'package:omvila_isletme/app/router.dart';
 import 'package:omvila_isletme/features/push/data/device_registration.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
+import 'package:omvila_isletme/shared/tema_tercihi_controller.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// OMVILA İşletme kökü: tema sistemi izler, dil Türkçe.
+/// OMVILA İşletme kökü: tema kullanıcının tercihine göre (varsayılan
+/// sistem), dil Türkçe.
 class IsletmeApp extends ConsumerStatefulWidget {
   /// Uygulama.
   const IsletmeApp({super.key});
@@ -50,6 +52,8 @@ class _IsletmeAppState extends ConsumerState<IsletmeApp> {
       debugShowCheckedModeBanner: false,
       theme: OmvilaTema.acik(),
       darkTheme: OmvilaTema.koyu(),
+      themeMode:
+          ref.watch(temaTercihiProvider).value?.themeMode ?? ThemeMode.system,
       locale: const Locale('tr', 'TR'),
       supportedLocales: const [Locale('tr', 'TR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
