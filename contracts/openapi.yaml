@@ -5698,7 +5698,7 @@ paths:
       operationId: meSaveBrand
       summary: Salonu ekle ("QR kodu okut", "Bağlantıyı yapıştır")
       description: |
-        MainBos ve derin bağlantı (randevu.omvila.com.tr/{brandSlug}, K3). Uygulama QR veya yapıştırılan bağlantıdan brandSlug'ı çıkarır.
+        MainBos ve derin bağlantı (r.omvila.com.tr/{brandSlug}, K3). Uygulama QR veya yapıştırılan bağlantıdan brandSlug'ı çıkarır.
         CustomerSavedBrand yazılır; BrandCustomer **oluşmaz** ve salon bu kişiyi müşteri listesinde görmez (KK1). Müşteri kaydı ilk randevuda açılır.
         Eski bağlantı adı yönlendirmesi sürüyorsa güncel markaya kaydedilir. Zaten kayıtlı veya randevu alınmış marka için aynı satır 200 ile döner
         (kendiliğinden idempotent; Idempotency-Key almaz). Bilinmeyen bağlantı 404 not_found ("Bu bağlantıda salon bulunamadı").

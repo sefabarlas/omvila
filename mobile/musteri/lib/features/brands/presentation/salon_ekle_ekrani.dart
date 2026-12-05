@@ -18,7 +18,7 @@ final _saveBrandProvider = FutureProvider.autoDispose.family<MeBrand, String>(
       ref.read(brandsRepositoryProvider).save(slug, BrandSource.link),
 );
 
-/// Derin bağlantı `randevu.omvila.com.tr/{brandSlug}`: salonu ekler ve
+/// Derin bağlantı `r.omvila.com.tr/{brandSlug}`: salonu ekler ve
 /// Randevularım'a döner. Bilinmeyen bağlantıda "Bu bağlantı geçersiz".
 /// Salonun randevu akışına geçiş randevu alma PR'ında (T-106).
 class SalonEkleEkrani extends ConsumerWidget {

@@ -24,13 +24,13 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Derin bağlantılar (K3): randevu.omvila.com.tr/{slug}, /r/, /b/, /d/.
+            <!-- Derin bağlantılar (K3): r.omvila.com.tr/{slug}, /r/, /b/, /d/.
                  Doğrulama dosyası (assetlinks.json) rezervasyon sitesinden sunulur. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="randevu.omvila.com.tr"/>
+                <data android:scheme="https" android:host="r.omvila.com.tr"/>
             </intent-filter>
             <meta-data android:name="flutter_deeplinking_enabled" android:value="true"/>
         </activity>

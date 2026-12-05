@@ -18,7 +18,7 @@
 
 ## Durum ve yönlendirme
 - Riverpod (kod üretimli `@riverpod`), `AsyncValue` ile yükleme/hata/veri. `setState` yalnız saf görsel yerel durumda.
-- go_router; derin bağlantılar: müşteri uygulamasında `omvila.com.tr/r/{code}` ve `omvila.com.tr/{brandSlug}` (App Links / Universal Links). İşletme uygulamasında bildirimden randevu detayı.
+- go_router; derin bağlantılar: müşteri uygulamasında `r.omvila.com.tr/r/{code}` ve `r.omvila.com.tr/{brandSlug}` (App Links / Universal Links). İşletme uygulamasında bildirimden randevu detayı.
 - Arka plana geçip dönünce kritik veriler yenilenir (Bugün, randevu detayı).
 
 ## API

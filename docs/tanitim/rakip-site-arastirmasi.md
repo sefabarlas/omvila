@@ -215,7 +215,7 @@ Kaynak: ana oturumun bildirdiği onaylı değerler; `chore/d6-s14-alan-adi-kdv` 
 | 5.000 | 1.490 TL | 1.788 TL | 0,30 TL |
 | 20.000 | 4.990 TL | 5.988 TL | 0,25 TL |
 
-Deneme: 14 gün, 200 kontör. `vatNote`: "KDV hariç". Alan adları: site `www.omvila.com.tr`, panel `salon.omvila.com.tr`, rezervasyon sayfası `omvila.com.tr/{salon}`.
+Deneme: 14 gün, 200 kontör. `vatNote`: "KDV hariç". Alan adları: site `www.omvila.com.tr`, panel `salon.omvila.com.tr`, rezervasyon sayfası `r.omvila.com.tr/{salon}`.
 
 ### 3.4 Konumlandırma cümlesi
 Rakipler "her şey tek panelde" ve "WhatsApp" diyor. OMVILA'nın ayrıştığı yer **randevunun güvenliği ve dürüstlüğü**: boş kalmayan saat, gelmeyen müşteriye kapora, paranın ve müşterinin işletmede kalması, saklı maliyet olmaması.

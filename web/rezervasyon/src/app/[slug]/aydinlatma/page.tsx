@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PrivacyNoticePageProps): Prom
 }
 
 /**
- * Salonun aydınlatma metni (omvila.com.tr/{slug}/aydinlatma; rezervasyon-sayfasi/Aydinlatma.png). Bilgiler adımındaki
+ * Salonun aydınlatma metni (r.omvila.com.tr/{slug}/aydinlatma; rezervasyon-sayfasi/Aydinlatma.png). Bilgiler adımındaki
  * bağlantı bu sayfayı yeni sekmede açar; metin salonun seçimine göre standart metin veya salonun kendi metnidir.
  */
 export default async function PrivacyNoticePage({ params }: PrivacyNoticePageProps) {

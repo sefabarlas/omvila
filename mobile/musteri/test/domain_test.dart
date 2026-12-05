@@ -19,7 +19,7 @@ void main() {
 
     test('yapıştırılan bağlantıdan ad çıkar', () {
       expect(
-        brandSlugFromText('https://randevu.omvila.com.tr/kuafor-defne', hosts),
+        brandSlugFromText('https://r.omvila.com.tr/kuafor-defne', hosts),
         'kuafor-defne',
       );
       expect(
