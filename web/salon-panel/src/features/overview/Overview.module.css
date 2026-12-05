@@ -202,7 +202,7 @@ a.step:focus-visible {
   gap: var(--bosluk-2);
 }
 
-/* Tasarımda iki eşit buton (QR masa kartı, Hikâye görseli); hikâye görseli gelene kadar ilk sütun dolu. */
+/* Tasarımda iki eşit buton: QR masa kartı ve Hikâye görseli. */
 .shareKit {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
