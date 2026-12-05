@@ -47,6 +47,25 @@ void main() {
       expect(brandSlugFromText('merhaba', hosts), isNull);
     });
 
+    test('rezervasyon sayfası kökünün alan adı da tanınır', () {
+      final config = const AppConfig(
+        apiUrl: 'https://api.test.omvila.com.tr',
+      ).copyWithLinks(bookingUrl: 'https://randevu.test.omvila.com.tr');
+
+      expect(config.linkHosts, containsAll(AppConfig.defaultLinkHosts));
+      expect(
+        brandSlugFromText(
+          'https://randevu.test.omvila.com.tr/kuafor-defne',
+          config.linkHosts,
+        ),
+        'kuafor-defne',
+      );
+      expect(
+        const AppConfig(apiUrl: 'x').copyWithLinks().linkHosts,
+        AppConfig.defaultLinkHosts,
+      );
+    });
+
     test('uygulama içi adres', () {
       expect(isBrandSlug('kuafor-defne'), isTrue);
       expect(isBrandSlug('d'), isFalse);
