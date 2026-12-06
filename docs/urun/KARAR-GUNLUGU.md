@@ -16,7 +16,7 @@ Eski hesaptaki tasarım sohbetinde alınan kararlar, gerekçeleri ve çalışma 
 | Müşteri iptalde neden seçmek zorunda; iptal ve saat değişikliğinin ayrı son süreleri var. | |
 | Bekleme listesinde açılan saat 15 dk tutulur. | |
 | Salon keşfi yok; müşteri salonu bağlantı veya QR ile ekler. | Ürün pazar yeri değil, salonun kendi aracı. |
-| v1'de WhatsApp yok. Kanallar SMS, push, e-posta. | |
+| v1'de WhatsApp yok. Kanallar SMS, push, e-posta. | WhatsApp v2'ye ertelendi (6 Aralık 2026); bkz. § v2'ye ertelenenler. |
 | Sağlık verisi tutulmaz; doğum tarihi yerine yalnız doğum yılı. Telefon maskesi yalnız Personel rolünde. | KVKK riski. |
 | Prim, randevu Completed olunca doğar. | |
 
@@ -88,3 +88,10 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 - SSS, hesap silme ve kapora/iade metinleri için hukuk kontrolü.
 - 3–4 salon sahibi ve birkaç müşteriyle prototip testi.
 - Backend açık sorular notu (yazılım oturumunda alan modeliyle birlikte ele alınacak).
+
+## v2'ye ertelenenler
+
+- **WhatsApp bildirimleri** (6 Aralık 2026 kararı). Canlıya çıkıştan sonra ele alınır; v1 kuralı (kanallar SMS, push, e-posta) o zamana kadar geçerli. Ele alınırken bakılacaklar:
+  - Ön koşul: Meta işletme doğrulaması (şirket tescili), WhatsApp Business Platform hesabı (Cloud API doğrudan veya aracı firma), her mesaj türü için şablon onayı.
+  - Ücret: Meta, teslim edilen şablon mesajı başına ücret alır (Temmuz 2025'ten beri). Türkiye'de onay ve hatırlatma gibi hizmet mesajı (utility) SMS kontörünün satış fiyatından belirgin şekilde ucuz görünüyor (Aralık 2026 aracı kaynaklarda 0,0009–0,003 $; Meta'nın tarife tablosundan doğrulanmalı). Pazarlama mesajı daha pahalı ve İYS izni ister. Kontör modeline nasıl gireceği (S-14) yeniden kararlaştırılır.
+  - Ürün: WhatsApp'ı olmayan veya mesajı teslim edilmeyen müşteriye SMS'e geri düşme; müşteriden kanal izni (KVKK, İYS, aydınlatma metni); bildirim ayarları ve metinler için önce tasarım.
