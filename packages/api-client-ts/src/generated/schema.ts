@@ -209,6 +209,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/brand/gallery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Galeriye fotoğraf ekle ("Fotoğraf ekle")
+         * @description Ayarlar › İşletme bilgileri › Galeri kartındaki "Fotoğraf ekle" (design/ekranlar/salon-paneli/AyarlarIsletme.png, GaleriKirp.png; T-165).
+         *     Fotoğraf galerinin sonuna eklenir ve hemen kaydedilir; "Değişiklikleri kaydet" beklenmez. Dosya kuralları marka logosuyla aynıdır
+         *     (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden kodlar
+         *     (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Panel 4:3 kırpar; sunucu oranı zorlamaz, rezervasyon sayfası 4:3
+         *     kaplayarak gösterir. Galeri en fazla GalleryMaxPhotos (10; sureler-ve-ayarlar.md) fotoğraf alır. Hatalar 400 validation_failed:
+         *     errors.photo = [required] / [too_large] / [invalid_format] / [too_small] / [limit_reached]. If-Match Brand.version'dır; yanıt güncel
+         *     Brand ve yeni ETag'dir. İzin: settings.manage.
+         */
+        post: operations["manageAddBrandGalleryPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/brand/gallery/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Galeri sırasını değiştir ("Sola taşı", "Sağa taşı")
+         * @description Galeri kartındaki sıra düğmeleri (T-165). photoIds galerideki fotoğrafların tamamıdır, her biri bir kez, yeni sırasıyla; eksik, fazla
+         *     veya tekrarlanan kimlik 400 validation_failed: errors.photoIds = [invalid]. If-Match Brand.version'dır. İzin: settings.manage.
+         */
+        put: operations["manageReorderBrandGallery"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/brand/gallery/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                photoId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Galeri fotoğrafını kaldır ("Fotoğrafı kaldır")
+         * @description Fotoğraf galeriden çıkar ve dosyası silinir; onay sorulmaz (T-165). Galeride olmayan kimlik 404. If-Match Brand.version'dır.
+         *     İzin: settings.manage.
+         */
+        delete: operations["manageDeleteBrandGalleryPhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand/settings": {
         parameters: {
             query?: never;
@@ -2561,6 +2631,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/gallery-photos/{fileName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salon galerisi fotoğrafı
+         * @description Brand.gallery ve PublicBrand.gallery url alanlarının gösterdiği görsel (rezervasyon sayfasında salon kartı; T-165). Oturum gerekmez;
+         *     sunum ve önbellek publicGetBrandLogo ile aynıdır (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış
+         *     dosya 404.
+         */
+        get: operations["publicGetGalleryPhoto"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/staff-photos/{fileName}": {
         parameters: {
             query?: never;
@@ -4543,6 +4635,8 @@ export interface components {
             legalName?: string | null;
             taxOffice?: string | null;
             taxNumber?: string | null;
+            /** @description Salon galerisi, gösterim sırasıyla (T-165); boşsa boş dizi. Ekleme, sıra ve kaldırma ayrı uçlarla (manageAddBrandGalleryPhoto…) */
+            gallery?: components["schemas"]["GalleryPhoto"][];
             version: components["schemas"]["Version"];
         };
         BrandUpdate: {
@@ -4565,6 +4659,28 @@ export interface components {
              * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
              */
             logo: string;
+        };
+        /** @description Salon galerisinde bir fotoğraf (T-165) */
+        GalleryPhoto: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Herkese açık adres (publicGetGalleryPhoto)
+             * @example https://api.omvila.com.tr/api/v1/public/gallery-photos/0193a1b27c4d7e8f9a0b1c2d3e4f5c80.jpg
+             */
+            url: string;
+        };
+        /** @description "Fotoğraf ekle" (multipart) */
+        GalleryPhotoUpload: {
+            /**
+             * Format: binary
+             * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+             */
+            photo: string;
+        };
+        BrandGalleryOrder: {
+            /** @description Galerideki fotoğrafların tamamı, yeni sırasıyla */
+            photoIds: string[];
         };
         /** @description docs/alan/sureler-ve-ayarlar.md */
         BrandSettings: {
@@ -6075,6 +6191,8 @@ export interface components {
             slug: string;
             shortDescription?: string | null;
             logoUrl?: string | null;
+            /** @description Salon galerisi, gösterim sırasıyla (T-165); salon kartında kaydırılabilir şerit. Boşsa boş dizi veya alan yok */
+            gallery?: components["schemas"]["GalleryPhoto"][];
             /** @example Saç, bakım, makyaj */
             industryLabel?: string;
             /** @enum {string} */
@@ -10520,6 +10638,100 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageAddBrandGalleryPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["GalleryPhotoUpload"];
+            };
+        };
+        responses: {
+            /** @description Fotoğraf eklendi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageReorderBrandGallery: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrandGalleryOrder"];
+            };
+        };
+        responses: {
+            /** @description Sıra kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageDeleteBrandGalleryPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                photoId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf kaldırıldı */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             412: components["responses"]["PreconditionFailed"];
         };
     };
@@ -15585,6 +15797,30 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Logo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                    "image/jpeg": string;
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    publicGetGalleryPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf */
             200: {
                 headers: {
                     [name: string]: unknown;

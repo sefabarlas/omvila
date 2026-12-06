@@ -35,6 +35,8 @@ abstract class _$BrandCWProxy {
 
   Brand taxNumber(String? taxNumber);
 
+  Brand gallery(List<GalleryPhoto>? gallery);
+
   Brand version(String version);
 
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Brand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
@@ -58,6 +60,7 @@ abstract class _$BrandCWProxy {
     String? legalName,
     String? taxOffice,
     String? taxNumber,
+    List<GalleryPhoto>? gallery,
     String version,
   });
 }
@@ -113,6 +116,9 @@ class _$BrandCWProxyImpl implements _$BrandCWProxy {
   Brand taxNumber(String? taxNumber) => this(taxNumber: taxNumber);
 
   @override
+  Brand gallery(List<GalleryPhoto>? gallery) => this(gallery: gallery);
+
+  @override
   Brand version(String version) => this(version: version);
 
   @override
@@ -137,6 +143,7 @@ class _$BrandCWProxyImpl implements _$BrandCWProxy {
     Object? legalName = const $CopyWithPlaceholder(),
     Object? taxOffice = const $CopyWithPlaceholder(),
     Object? taxNumber = const $CopyWithPlaceholder(),
+    Object? gallery = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return Brand(
@@ -196,6 +203,10 @@ class _$BrandCWProxyImpl implements _$BrandCWProxy {
           ? _value.taxNumber
           // ignore: cast_nullable_to_non_nullable
           : taxNumber as String?,
+      gallery: gallery == const $CopyWithPlaceholder()
+          ? _value.gallery
+          // ignore: cast_nullable_to_non_nullable
+          : gallery as List<GalleryPhoto>?,
       version: version == const $CopyWithPlaceholder()
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
@@ -259,6 +270,12 @@ Brand _$BrandFromJson(Map<String, dynamic> json) =>
         legalName: $checkedConvert('legalName', (v) => v as String?),
         taxOffice: $checkedConvert('taxOffice', (v) => v as String?),
         taxNumber: $checkedConvert('taxNumber', (v) => v as String?),
+        gallery: $checkedConvert(
+          'gallery',
+          (v) => (v as List<dynamic>?)
+              ?.map((e) => GalleryPhoto.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
         version: $checkedConvert('version', (v) => v as String),
       );
       return val;
@@ -279,6 +296,7 @@ Map<String, dynamic> _$BrandToJson(Brand instance) => <String, dynamic>{
   'legalName': ?instance.legalName,
   'taxOffice': ?instance.taxOffice,
   'taxNumber': ?instance.taxNumber,
+  'gallery': ?instance.gallery?.map((e) => e.toJson()).toList(),
   'version': instance.version,
 };
 
