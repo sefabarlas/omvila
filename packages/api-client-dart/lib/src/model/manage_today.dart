@@ -213,7 +213,7 @@ class ManageToday {
 
 
 
-      /// \"ÇALIŞMA 10–20 · bugün açık\" (MainBos). Oturumdaki kullanıcının bu şubede personel kaydı varsa onun bugünkü çalışma aralıkları (personel saatleri ∩ şubenin açık saatleri, özel günler ve \"Yalnızca bu gün için aç\" müsaitlik motorundaki gibi; izinler düşülmüş), yoksa şubenin bugünkü açık saatleri. Başlangıca göre artan; mola iki aralık arasındaki boşluktur. Boş dizi: bugün çalışma saati yok. Zamanlar UTC; gösterim timeZone'da. 
+      /// \"ÇALIŞMA 10–20 · bugün açık\" (MainBos). Oturumdaki kullanıcının bu şubede personel kaydı varsa onun bugünkü çalışma aralıkları (personel saatleri ∩ şubenin açık saatleri, özel günler ve \"Yalnızca bu gün için aç\" müsaitlik motorundaki gibi; izinler düşülmüş), yoksa şubenin bugünkü açık saatleri. Başlangıca göre artan; mola iki aralık arasındaki boşluktur. Boş dizi: bugün çalışma saati yok. Gece yarısını aşan aralık bütün olarak döner (endUtc ertesi gün); dünden bugüne taşan aralık da bugünün aralığıdır. Zamanlar UTC; gösterim timeZone'da. 
   @JsonKey(
     
     name: r'workingHours',

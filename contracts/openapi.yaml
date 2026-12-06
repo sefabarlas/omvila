@@ -685,7 +685,10 @@ paths:
       tags: [manage-branches]
       operationId: manageSetBranchWorkingHours
       summary: Haftalık saatleri kaydet
-      description: Günde birden çok aralık olabilir; aralıklar örtüşemez, gece yarısını aşamaz.
+      description: |
+        Günde birden çok aralık olabilir; aralıklar örtüşemez. Bitiş başlangıçtan önceyse (veya 00:00 ise) aralık ertesi güne taşar
+        (18:00–02:00); ertesi gün bitişi en geç latestNextDayEnd olabilir (değilse errors.days[n].intervals[i] = invalid_range). Gece
+        yarısını aşan aralık ertesi günün ilk aralığıyla örtüşemez (errors.days[n].intervals = overlapping; n ertesi günün sırası).
       security: [ { manageBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -1235,7 +1238,9 @@ paths:
       tags: [manage-staff]
       operationId: manageSetStaffWorkingHours
       summary: Personelin bir şubedeki haftalık saatleri
-      description: Başka şubedeki saatleriyle örtüşürse 400 validation_failed (errors.days[n].intervals = overlaps_other_branch).
+      description: |
+        Başka şubedeki saatleriyle örtüşürse 400 validation_failed (errors.days[n].intervals = overlaps_other_branch); gece yarısını aşan
+        aralığın ertesi güne taşan kısmı da karşılaştırılır. Aralık kuralları manageSetBranchWorkingHours ile aynıdır.
       security: [ { manageBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -8110,6 +8115,9 @@ components:
         isActive: { type: boolean }
     TimeInterval:
       type: object
+      description: |
+        Yerel saat aralığı [start, end). end ≤ start ise (veya end 00:00 ise) aralık gece yarısını aşar ve ertesi gün end'de biter
+        ("18:00–02:00"); süre en fazla 24 saattir, ertesi gün bitişi en geç WeeklyHours.latestNextDayEnd'dir. start = end geçersizdir.
       required: [start, end]
       properties:
         start: { $ref: '#/components/schemas/LocalTime' }
@@ -8132,6 +8140,10 @@ components:
                 minItems: 1
                 maxItems: 4
                 items: { $ref: '#/components/schemas/TimeInterval' }
+        latestNextDayEnd:
+          $ref: '#/components/schemas/LocalTime'
+          readOnly: true
+          description: Gece yarısını aşan aralığın ertesi gün en geç bitebileceği saat (platform ayarı OvernightLatestEnd); istekte gönderilmez
         version: { $ref: '#/components/schemas/Version' }
       example:
         days:
@@ -8663,6 +8675,9 @@ components:
               closureNote: { type: [string, 'null'], example: 'Pazar haftalık kapalı gün' }
               branchIntervals:
                 type: array
+                description: |
+                  O günün açık aralıkları. Gece yarısını aşan aralık o günün aralığı olarak (end ≤ start) döner; önceki günden bu güne
+                  taşan kısım ayrıca 00:00'da başlayan aralık olarak eklenir (ör. dünkü 18:00–02:00 için bugün 00:00–02:00).
                 items: { $ref: '#/components/schemas/TimeInterval' }
               staffHours:
                 type: array
@@ -8673,6 +8688,7 @@ components:
                     staffId: { type: string, format: uuid }
                     intervals:
                       type: array
+                      description: branchIntervals ile aynı kuralla (gece yarısını aşan aralık ve önceki günden taşan kısım)
                       items: { $ref: '#/components/schemas/TimeInterval' }
         appointments:
           type: array
@@ -10458,6 +10474,7 @@ components:
             "ÇALIŞMA 10–20 · bugün açık" (MainBos). Oturumdaki kullanıcının bu şubede personel kaydı varsa onun bugünkü çalışma aralıkları
             (personel saatleri ∩ şubenin açık saatleri, özel günler ve "Yalnızca bu gün için aç" müsaitlik motorundaki gibi; izinler düşülmüş),
             yoksa şubenin bugünkü açık saatleri. Başlangıca göre artan; mola iki aralık arasındaki boşluktur. Boş dizi: bugün çalışma saati yok.
+            Gece yarısını aşan aralık bütün olarak döner (endUtc ertesi gün); dünden bugüne taşan aralık da bugünün aralığıdır.
             Zamanlar UTC; gösterim timeZone'da.
           items: { $ref: '#/components/schemas/TodayWorkingInterval' }
     TodayWorkingInterval:

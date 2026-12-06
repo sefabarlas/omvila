@@ -343,7 +343,9 @@ export interface paths {
         get: operations["manageGetBranchWorkingHours"];
         /**
          * Haftalık saatleri kaydet
-         * @description Günde birden çok aralık olabilir; aralıklar örtüşemez, gece yarısını aşamaz.
+         * @description Günde birden çok aralık olabilir; aralıklar örtüşemez. Bitiş başlangıçtan önceyse (veya 00:00 ise) aralık ertesi güne taşar
+         *     (18:00–02:00); ertesi gün bitişi en geç latestNextDayEnd olabilir (değilse errors.days[n].intervals[i] = invalid_range). Gece
+         *     yarısını aşan aralık ertesi günün ilk aralığıyla örtüşemez (errors.days[n].intervals = overlapping; n ertesi günün sırası).
          */
         put: operations["manageSetBranchWorkingHours"];
         post?: never;
@@ -649,7 +651,8 @@ export interface paths {
         get?: never;
         /**
          * Personelin bir şubedeki haftalık saatleri
-         * @description Başka şubedeki saatleriyle örtüşürse 400 validation_failed (errors.days[n].intervals = overlaps_other_branch).
+         * @description Başka şubedeki saatleriyle örtüşürse 400 validation_failed (errors.days[n].intervals = overlaps_other_branch); gece yarısını aşan
+         *     aralığın ertesi güne taşan kısmı da karşılaştırılır. Aralık kuralları manageSetBranchWorkingHours ile aynıdır.
          */
         put: operations["manageSetStaffWorkingHours"];
         post?: never;
@@ -4689,6 +4692,10 @@ export interface components {
             slotIntervalMinutes?: 5 | 10 | 15 | 30 | 60 | null;
             isActive?: boolean;
         };
+        /**
+         * @description Yerel saat aralığı [start, end). end ≤ start ise (veya end 00:00 ise) aralık gece yarısını aşar ve ertesi gün end'de biter
+         *     ("18:00–02:00"); süre en fazla 24 saattir, ertesi gün bitişi en geç WeeklyHours.latestNextDayEnd'dir. start = end geçersizdir.
+         */
         TimeInterval: {
             start: components["schemas"]["LocalTime"];
             end: components["schemas"]["LocalTime"];
@@ -4727,6 +4734,8 @@ export interface components {
                 dayOfWeek: components["schemas"]["DayOfWeek"];
                 intervals: components["schemas"]["TimeInterval"][];
             }[];
+            /** @description Gece yarısını aşan aralığın ertesi gün en geç bitebileceği saat (platform ayarı OvernightLatestEnd); istekte gönderilmez */
+            readonly latestNextDayEnd?: components["schemas"]["LocalTime"];
             version?: components["schemas"]["Version"];
         };
         WorkingHoursOverride: {
@@ -5321,10 +5330,15 @@ export interface components {
                 isClosed: boolean;
                 /** @example Pazar haftalık kapalı gün */
                 closureNote?: string | null;
+                /**
+                 * @description O günün açık aralıkları. Gece yarısını aşan aralık o günün aralığı olarak (end ≤ start) döner; önceki günden bu güne
+                 *     taşan kısım ayrıca 00:00'da başlayan aralık olarak eklenir (ör. dünkü 18:00–02:00 için bugün 00:00–02:00).
+                 */
                 branchIntervals?: components["schemas"]["TimeInterval"][];
                 staffHours: {
                     /** Format: uuid */
                     staffId: string;
+                    /** @description branchIntervals ile aynı kuralla (gece yarısını aşan aralık ve önceki günden taşan kısım) */
                     intervals: components["schemas"]["TimeInterval"][];
                 }[];
             }[];
@@ -7567,6 +7581,7 @@ export interface components {
              * @description "ÇALIŞMA 10–20 · bugün açık" (MainBos). Oturumdaki kullanıcının bu şubede personel kaydı varsa onun bugünkü çalışma aralıkları
              *     (personel saatleri ∩ şubenin açık saatleri, özel günler ve "Yalnızca bu gün için aç" müsaitlik motorundaki gibi; izinler düşülmüş),
              *     yoksa şubenin bugünkü açık saatleri. Başlangıca göre artan; mola iki aralık arasındaki boşluktur. Boş dizi: bugün çalışma saati yok.
+             *     Gece yarısını aşan aralık bütün olarak döner (endUtc ertesi gün); dünden bugüne taşan aralık da bugünün aralığıdır.
              *     Zamanlar UTC; gösterim timeZone'da.
              */
             workingHours?: components["schemas"]["TodayWorkingInterval"][];

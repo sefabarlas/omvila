@@ -602,7 +602,7 @@ _responseData = rawData == null ? null : deserialize<ManageListBranches200Respon
   }
 
   /// Haftalık saatleri kaydet
-  /// Günde birden çok aralık olabilir; aralıklar örtüşemez, gece yarısını aşamaz.
+  /// Günde birden çok aralık olabilir; aralıklar örtüşemez. Bitiş başlangıçtan önceyse (veya 00:00 ise) aralık ertesi güne taşar (18:00–02:00); ertesi gün bitişi en geç latestNextDayEnd olabilir (değilse errors.days[n].intervals[i] &#x3D; invalid_range). Gece yarısını aşan aralık ertesi günün ilk aralığıyla örtüşemez (errors.days[n].intervals &#x3D; overlapping; n ertesi günün sırası). 
   ///
   /// Parameters:
   /// * [ifMatch] - GET yanıtındaki ETag değeri
