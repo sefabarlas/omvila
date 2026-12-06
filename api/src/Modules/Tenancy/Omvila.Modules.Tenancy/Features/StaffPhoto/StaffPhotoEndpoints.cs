@@ -18,14 +18,14 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Tenancy.Features.StaffPhoto;
 
 /// <summary>
-/// Personel fotoğrafı (T-159; sözleşme manageUploadStaffPhoto, manageDeleteStaffPhoto, publicGetStaffPhoto). Kurallar marka
-/// logosuyla aynı (T-158): yeniden kodlama, her yüklemede yeni dosya kimliği, herkese açık ve değişmez adres. Yeni yüklemede
+/// Personel fotoğrafı (T-160; sözleşme manageUploadStaffPhoto, manageDeleteStaffPhoto, publicGetStaffPhoto). Kurallar marka
+/// logosuyla aynı (T-159): yeniden kodlama, her yüklemede yeni dosya kimliği, herkese açık ve değişmez adres. Yeni yüklemede
 /// eski dosya silinmez, kaldırmada silinir. Yetki: staff.manage (şube yöneticisi kendi şubelerindeki personel) veya çağıranın
 /// kendi personel kaydı (ürün sahibi kararı); ikisi de değilse 404 (kiracı içinde varlık sızdırılmaz).
 /// </summary>
 internal static class StaffPhotoEndpoints
 {
-    // Kural: T-159 (2): PNG/JPG, ≤ 2 MB, iki kenar ≥ 400 px, uzun kenar ≤ 1024 px.
+    // Kural: T-160 (2): PNG/JPG, ≤ 2 MB, iki kenar ≥ 400 px, uzun kenar ≤ 1024 px.
     private static readonly PublicImageFiles Photos = new(
         "staff-photos",
         "photo",

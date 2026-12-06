@@ -93,7 +93,7 @@ class ProfileScreen extends ConsumerWidget {
                       roleLabel(session.membership.role),
                       ?branch,
                     ].join(' · '),
-                    // Personel kaydı yoksa (404) Profilim yok (T-159).
+                    // Personel kaydı yoksa (404) Profilim yok (T-160).
                     profile: ref.watch(myProfileProvider).value,
                   ),
                 ),

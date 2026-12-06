@@ -1,7 +1,7 @@
 namespace Omvila.Modules.Identity.Contracts;
 
 /// <summary>
-/// Kullanıcının kendi bilgileri (Profilim, T-159; sözleşme manageGetMyProfile, manageUpdateMyProfile). Ad kuralları kayıttaki
+/// Kullanıcının kendi bilgileri (Profilim, T-160; sözleşme manageGetMyProfile, manageUpdateMyProfile). Ad kuralları kayıttaki
 /// ad soyadla aynıdır (T-130). Ad ve telefon kişisel veridir: günlüğe yazılmaz. Panel isteğinin transaction'ı içinde çağrılır.
 /// </summary>
 public interface IUserProfiles

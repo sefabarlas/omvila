@@ -7,7 +7,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Tenancy.Features.PublicImages;
 
 /// <summary>
-/// Herkese açık resim dosyaları (marka logosu T-158, personel fotoğrafı T-159): çok parçalı formdan okuma, doğrulama ve
+/// Herkese açık resim dosyaları (marka logosu T-159, personel fotoğrafı T-160): çok parçalı formdan okuma, doğrulama ve
 /// yeniden kodlama, kaydetme ve herkese açık adres, kaldırmada dosya silme, herkese açık GET yanıtı. Her yükleme yeni
 /// dosya kimliği üretir; adres değişmez içeriğe gider ve yanıt uzun süre önbelleklenir.
 /// </summary>
@@ -79,7 +79,7 @@ internal sealed partial class PublicImageFiles(string area, string field, ImageL
             return Error.NotFound().ToProblem();
         }
 
-        // Her yükleme yeni adres üretir (T-158 (3)): içerik değişmez, uzun süre önbelleklenir.
+        // Her yükleme yeni adres üretir (T-159 (3)): içerik değişmez, uzun süre önbelleklenir.
         http.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
         http.Response.Headers.XContentTypeOptions = "nosniff";
         return TypedResults.Stream(stream, fileName.EndsWith(".png", StringComparison.Ordinal) ? "image/png" : "image/jpeg");

@@ -371,7 +371,7 @@ describe('izin', () => {
   });
 });
 
-describe('personel fotoğrafı (T-159)', () => {
+describe('personel fotoğrafı (T-160)', () => {
   it('seçili kartta kamera düğmesi; dosya seçilince sürümle yüklenir, avatar fotoğrafı gösterir', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/personel', { calls });

@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Galeriden seçilen görsel (Profilim fotoğrafı, işletme logosu; T-158,
-/// T-159). İçerik günlüğe yazılmaz.
+/// Galeriden seçilen görsel (Profilim fotoğrafı, işletme logosu; T-159,
+/// T-160). İçerik günlüğe yazılmaz.
 class PickedImage {
   /// Görsel.
   const PickedImage({required this.bytes, required this.name});

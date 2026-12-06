@@ -18,7 +18,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Tenancy.Features.MyProfile;
 
 /// <summary>
-/// Profilim (T-159; sözleşme manageGetMyProfile, manageUpdateMyProfile): oturumdaki kullanıcının bu markadaki personel kaydı
+/// Profilim (T-160; sözleşme manageGetMyProfile, manageUpdateMyProfile): oturumdaki kullanıcının bu markadaki personel kaydı
 /// (jetondaki staff_id). İzin gerekmez; kaydı yoksa 404. Ad kayıttaki kurallarla (T-130) hem personel kaydına hem kullanıcıya
 /// yazılır; unvanı yalnız staff.manage değiştirir (yoksa 403; aynı unvanın gönderilmesi yok sayılır); telefon giriş numarasıdır, değişmez. Sürüm personel kaydınındır.
 /// </summary>

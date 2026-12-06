@@ -675,7 +675,7 @@ export function fakeFetch({
     }
 
     if (path === '/api/v1/manage/me/profile') {
-      // Profilim (T-159): oturumdaki kullanıcının personel kaydı; staffId yoksa 404, unvan yalnız staff.manage.
+      // Profilim (T-160): oturumdaki kullanıcının personel kaydı; staffId yoksa 404, unvan yalnız staff.manage.
       const staffId = session.membership.staffId;
       if (!staffId) {
         return json(404, { code: 'not_found' });
@@ -730,7 +730,7 @@ export function fakeFetch({
       }
 
       if (rest === '/photo') {
-        // Sunucu gibi: küçük resim 400 validation_failed, errors.photo = [too_small] (T-159).
+        // Sunucu gibi: küçük resim 400 validation_failed, errors.photo = [too_small] (T-160).
         if (saveError === 'validation_failed:photo') {
           return json(400, { code: 'validation_failed', errors: { photo: ['too_small'] } });
         }
@@ -821,7 +821,7 @@ export function fakeFetch({
     }
 
     if (path === '/api/v1/manage/brand/logo') {
-      // Sunucu gibi: küçük resim 400 validation_failed, errors.logo = [too_small] (T-158).
+      // Sunucu gibi: küçük resim 400 validation_failed, errors.logo = [too_small] (T-159).
       if (saveError === 'validation_failed:logo') {
         return json(400, { code: 'validation_failed', errors: { logo: ['too_small'] } });
       }

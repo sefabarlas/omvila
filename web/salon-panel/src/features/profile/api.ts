@@ -43,7 +43,7 @@ export function useUpdateMyProfile() {
   });
 }
 
-/** Kendi fotoğrafı (manageUploadStaffPhoto, kendi personel kaydı; T-159). */
+/** Kendi fotoğrafı (manageUploadStaffPhoto, kendi personel kaydı; T-160). */
 export function useUploadMyPhoto() {
   const api = useApi();
   const queryClient = useQueryClient();

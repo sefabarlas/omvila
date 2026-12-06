@@ -38,7 +38,7 @@ internal sealed class Staff
 
     public string? Bio { get; private set; }
 
-    /// <summary>Fotoğrafın herkese açık adresi (T-159); yoksa null.</summary>
+    /// <summary>Fotoğrafın herkese açık adresi (T-160); yoksa null.</summary>
     public string? PhotoUrl { get; private set; }
 
     /// <summary>Staff.PhotoUrl sütun uzunluğu (Brand.LogoUrl gibi).</summary>
@@ -87,7 +87,7 @@ internal sealed class Staff
     };
 
     /// <summary>
-    /// Yeni fotoğrafın herkese açık adresi (T-159 (2): her yüklemede yeni adres). Önceki adresi döner; eski dosya hemen silinmez.
+    /// Yeni fotoğrafın herkese açık adresi (T-160 (2): her yüklemede yeni adres). Önceki adresi döner; eski dosya hemen silinmez.
     /// </summary>
     public string? SetPhoto(Uri photoUrl)
     {

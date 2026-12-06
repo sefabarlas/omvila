@@ -368,7 +368,7 @@
   font-size: var(--yazi-kucuk-boyut);
 }
 
-/* Seçili kartın avatar köşesindeki kamera düğmesi (T-159): kart düğme olduğu için kardeş öğe, avatarın üstünde. */
+/* Seçili kartın avatar köşesindeki kamera düğmesi (T-160): kart düğme olduğu için kardeş öğe, avatarın üstünde. */
 .cardItem {
   position: relative;
 }

@@ -5,7 +5,7 @@ using SkiaSharp;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: T-158 (marka logosu), sözleşme manageUploadBrandLogo / manageDeleteBrandLogo / publicGetBrandLogo,
+// Kural: T-159 (marka logosu), sözleşme manageUploadBrandLogo / manageDeleteBrandLogo / publicGetBrandLogo,
 // guvenlik-kvkk.md § Dosya yükleme (≤ 2 MB, PNG/JPG içerikten, yeniden kodlama), api-kurallari.md § Eşzamanlı düzenleme.
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
@@ -70,7 +70,7 @@ public sealed class BrandLogoTests(PostgresFixture db) : IAsyncLifetime
         secondUrl.ShouldEndWith(".jpg");
         string.Equals(secondUrl, firstUrl, StringComparison.Ordinal).ShouldBeFalse();
         (await PublicGetAsync(secondUrl)).ContentType.ShouldBe("image/jpeg");
-        (await PublicGetAsync(firstUrl)).Status.ShouldBe(200, "T-158 (3): eski dosya hemen silinmez");
+        (await PublicGetAsync(firstUrl)).Status.ShouldBe(200, "T-159 (3): eski dosya hemen silinmez");
     }
 
     [Fact]

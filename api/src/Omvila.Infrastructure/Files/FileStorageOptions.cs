@@ -9,7 +9,7 @@ public sealed class FileStorageOptions
     public string RootPath { get; set; } = string.Empty;
 
     /// <summary>
-    /// Herkese açık dosya adreslerinin kökü (marka logosu T-158 (3), personel fotoğrafı T-159): API'nin dışarıdan görünen adresi.
+    /// Herkese açık dosya adreslerinin kökü (marka logosu T-159 (3), personel fotoğrafı T-160): API'nin dışarıdan görünen adresi.
     /// Yalnız logo veya fotoğraf yüklenirken gerekir; canlıda ayrı alan adı barındırma kararıyla (T-07).
     /// </summary>
     public Uri? PublicBaseUrl { get; set; }

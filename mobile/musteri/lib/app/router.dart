@@ -10,6 +10,7 @@ import 'package:omvila_musteri/features/appointments/presentation/havale_ekrani.
 import 'package:omvila_musteri/features/appointments/presentation/randevu_detay_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevularim_ekrani.dart';
 import 'package:omvila_musteri/features/auth/presentation/acilis_ekrani.dart';
+import 'package:omvila_musteri/features/auth/presentation/acilis_girisi.dart';
 import 'package:omvila_musteri/features/auth/presentation/auth_controller.dart';
 import 'package:omvila_musteri/features/auth/presentation/giris_ekrani.dart';
 import 'package:omvila_musteri/features/auth/presentation/giris_kod_ekrani.dart';
@@ -136,6 +137,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref
     ..listen(authControllerProvider, (_, _) => refresh.value++)
     ..listen(notificationPrefsProvider, (_, _) => refresh.value++)
+    ..listen(acilisGirisiProvider, (_, _) => refresh.value++)
     ..onDispose(refresh.dispose);
 
   final router = GoRouter(
@@ -324,6 +326,11 @@ String? _redirect(Ref ref, GoRouterState state) {
   final location = state.uri.toString();
   final path = state.uri.path;
   final from = state.uri.queryParameters[Routes.fromParam];
+
+  // Açılışın giriş hareketi bitmeden açılıştan çıkılmaz.
+  if (path == Routes.acilis && !ref.read(acilisGirisiProvider)) {
+    return null;
+  }
 
   if (auth == AuthStatus.loading ||
       (auth == AuthStatus.signedIn && !prefs.hasValue && !prefs.hasError)) {

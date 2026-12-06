@@ -4,7 +4,7 @@ using SkiaSharp;
 
 namespace Omvila.Infrastructure.Tests;
 
-// Kural: guvenlik-kvkk.md § Dosya yükleme (resim yeniden kodlanır), T-158 (2): PNG/JPG içerikten, iki kenar ≥ 400 px,
+// Kural: guvenlik-kvkk.md § Dosya yükleme (resim yeniden kodlanır), T-159 (2): PNG/JPG içerikten, iki kenar ≥ 400 px,
 // uzun kenar ≤ 1024 px, PNG saydamlığı korunur, meta veri atılır.
 public sealed class ImageReencoderTests
 {

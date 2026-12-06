@@ -4,7 +4,7 @@ using SkiaSharp;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: T-159 Profilim (sözleşme manageGetMyProfile, manageUpdateMyProfile): kendi personel kaydı (jetondaki staff_id), izin
+// Kural: T-160 Profilim (sözleşme manageGetMyProfile, manageUpdateMyProfile): kendi personel kaydı (jetondaki staff_id), izin
 // gerekmez, kayıt yoksa 404; ad T-130 kurallarıyla personel kaydına ve kullanıcıya yazılır; unvan yalnız staff.manage (yoksa 403);
 // If-Match personel kaydının sürümü (api-kurallari.md § Eşzamanlı düzenleme).
 [Trait("Category", "Integration")]

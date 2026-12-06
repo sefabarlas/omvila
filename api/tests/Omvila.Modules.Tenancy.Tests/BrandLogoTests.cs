@@ -3,7 +3,7 @@ using Omvila.Modules.Tenancy.Domain;
 
 namespace Omvila.Modules.Tenancy.Tests;
 
-// Kural: T-158 (marka logosu; sözleşme manageUploadBrandLogo, manageDeleteBrandLogo), alan-modeli.md § Brand.LogoUrl.
+// Kural: T-159 (marka logosu; sözleşme manageUploadBrandLogo, manageDeleteBrandLogo), alan-modeli.md § Brand.LogoUrl.
 public sealed class BrandLogoTests
 {
     private static readonly Instant Now = Instant.FromUtc(2026, 11, 25, 9, 0);

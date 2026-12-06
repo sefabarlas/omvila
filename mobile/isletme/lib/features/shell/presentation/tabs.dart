@@ -54,7 +54,7 @@ abstract final class Routes {
   /// Ayarlar (Ayarlar): bildirim ayarları ve tema.
   static const settings = '/profil/ayarlar';
 
-  /// Profilim (kendi fotoğrafı, adı, unvanı; T-159).
+  /// Profilim (kendi fotoğrafı, adı, unvanı; T-160).
   static const myProfile = '/profil/profilim';
 
   /// Bildirim ayarları (BildirimAyar).

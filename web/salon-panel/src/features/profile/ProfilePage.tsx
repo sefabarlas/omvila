@@ -34,7 +34,7 @@ function toForm(profile: MyProfile): FormValues {
 }
 
 /**
- * Profilim (salon-paneli/Profilim; T-159): kişinin kendi fotoğrafı ve adı. Unvan yalnız staff.manage
+ * Profilim (salon-paneli/Profilim; T-160): kişinin kendi fotoğrafı ve adı. Unvan yalnız staff.manage
  * (canEditTitle) ile düzenlenir; telefon giriş numarasıdır, buradan değişmez. Profil menüsünden açılır.
  */
 export function ProfilePage() {

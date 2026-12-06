@@ -64,7 +64,7 @@ internal sealed class Brand
     public const int LogoUrlMaxLength = 500;
 
     /// <summary>
-    /// Yeni logonun herkese açık adresi (T-158 (3): her yüklemede yeni adres). Önceki adresi döner; eski dosya hemen silinmez.
+    /// Yeni logonun herkese açık adresi (T-159 (3): her yüklemede yeni adres). Önceki adresi döner; eski dosya hemen silinmez.
     /// </summary>
     public string? SetLogo(Uri logoUrl)
     {
@@ -79,7 +79,7 @@ internal sealed class Brand
         return previous;
     }
 
-    /// <summary>Logo kaldırılır (T-158 (4)); önceki adresi döner, logo yoksa null.</summary>
+    /// <summary>Logo kaldırılır (T-159 (4)); önceki adresi döner, logo yoksa null.</summary>
     public string? RemoveLogo()
     {
         var previous = LogoUrl;

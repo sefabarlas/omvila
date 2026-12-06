@@ -11,6 +11,7 @@ class OmvilaLogo extends StatelessWidget {
     this.amblem = 32,
     this.dikey = false,
     this.ters = false,
+    this.hazirAmblem,
     super.key,
   });
 
@@ -26,20 +27,41 @@ class OmvilaLogo extends StatelessWidget {
   /// Koyu zemin üzerinde (amblem-ters; components/Logo tone="ters").
   final bool ters;
 
+  /// Önceden çözülmüş amblem (Açılış): ilk karede çizilir.
+  final PictureInfo? hazirAmblem;
+
   @override
   Widget build(BuildContext context) {
-    final icon = SvgPicture.asset(
-      ters ? 'assets/omvila-amblem-ters.svg' : 'assets/omvila-amblem.svg',
-      width: amblem,
-      height: amblem,
-      excludeFromSemantics: true,
+    // Açılışta amblem sistem açılış ekranındaki yerinden kayar, kelime
+    // markası belirir (omvila_ui AcilisGirisi; dışında olduğu gibi çizilir).
+    final hazir = hazirAmblem;
+    final icon = AcilisAmblemi(
+      child: hazir != null
+          ? ExcludeSemantics(
+              child: OnYukluCizim(
+                resim: hazir.picture,
+                cizimBoyutu: hazir.size,
+                boyut: amblem,
+                etiket: 'OMVILA',
+              ),
+            )
+          : SvgPicture.asset(
+              ters
+                  ? 'assets/omvila-amblem-ters.svg'
+                  : 'assets/omvila-amblem.svg',
+              width: amblem,
+              height: amblem,
+              excludeFromSemantics: true,
+            ),
     );
-    final word = Text(
-      'OMVILA',
-      style: (dikey ? OmvilaYazi.baslik1 : OmvilaYazi.etiket).copyWith(
-        color: renk,
-        fontWeight: FontWeight.w800,
-        letterSpacing: dikey ? 0.5 : 3,
+    final word = AcilisBelirme(
+      child: Text(
+        'OMVILA',
+        style: (dikey ? OmvilaYazi.baslik1 : OmvilaYazi.etiket).copyWith(
+          color: renk,
+          fontWeight: FontWeight.w800,
+          letterSpacing: dikey ? 0.5 : 3,
+        ),
       ),
     );
     return Semantics(
@@ -66,7 +88,7 @@ class OmvilaLogo extends StatelessWidget {
   }
 }
 
-/// Giriş ve açılıştaki yuvarlak köşeli dekor karesi.
+/// Giriş ve açılıştaki yuvarlak köşeli dekor karesi; açılışta belirir.
 class DekorKare extends StatelessWidget {
   /// Kare; [aci] radyan.
   const DekorKare({
@@ -86,15 +108,17 @@ class DekorKare extends StatelessWidget {
   final double aci;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Transform.rotate(
-      angle: aci,
-      child: Container(
-        width: boyut,
-        height: boyut,
-        decoration: BoxDecoration(
-          color: renk,
-          borderRadius: BorderRadius.circular(boyut * 0.28),
+  Widget build(BuildContext context) => AcilisBelirme(
+    child: ExcludeSemantics(
+      child: Transform.rotate(
+        angle: aci,
+        child: Container(
+          width: boyut,
+          height: boyut,
+          decoration: BoxDecoration(
+            color: renk,
+            borderRadius: BorderRadius.circular(boyut * 0.28),
+          ),
         ),
       ),
     ),

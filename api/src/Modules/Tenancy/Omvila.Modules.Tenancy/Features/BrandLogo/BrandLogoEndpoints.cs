@@ -18,13 +18,13 @@ using static Omvila.Modules.Tenancy.Features.ManageEndpointSupport;
 namespace Omvila.Modules.Tenancy.Features.BrandLogo;
 
 /// <summary>
-/// Marka logosu (T-158; sözleşme manageUploadBrandLogo, manageDeleteBrandLogo, publicGetBrandLogo). Yükleme resmi yeniden
+/// Marka logosu (T-159; sözleşme manageUploadBrandLogo, manageDeleteBrandLogo, publicGetBrandLogo). Yükleme resmi yeniden
 /// kodlar ve her seferinde yeni dosya kimliği üretir; logoUrl herkese açık uca gider ve yanıt değişmez kabul edilir.
 /// Yeni yüklemede eski dosya silinmez (önbellekteki sayfalar kırılmasın; temizlik ayrı iş), kaldırmada silinir.
 /// </summary>
 internal static class BrandLogoEndpoints
 {
-    // Kural: T-158 (2): PNG/JPG, ≤ 2 MB, iki kenar ≥ 400 px, uzun kenar ≤ 1024 px.
+    // Kural: T-159 (2): PNG/JPG, ≤ 2 MB, iki kenar ≥ 400 px, uzun kenar ≤ 1024 px.
     private static readonly PublicImageFiles Logos = new(
         "brand-logos",
         "logo",

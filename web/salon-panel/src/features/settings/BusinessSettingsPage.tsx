@@ -72,7 +72,7 @@ function toBody(values: FormValues): BrandUpdate {
   };
 }
 
-/** Ayarlar → İşletme bilgileri (salon-paneli/AyarlarIsletme). Logo dosya seçilince hemen yüklenir (T-158). */
+/** Ayarlar → İşletme bilgileri (salon-paneli/AyarlarIsletme). Logo dosya seçilince hemen yüklenir (T-159). */
 export function BusinessSettingsPage() {
   const api = useApi();
   const toast = useToast();

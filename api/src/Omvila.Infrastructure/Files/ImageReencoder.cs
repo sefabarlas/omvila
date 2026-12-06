@@ -3,7 +3,7 @@ using SkiaSharp;
 namespace Omvila.Infrastructure.Files;
 
 /// <summary>
-/// Yüklenen resmi yeniden kodlar (guvenlik-kvkk.md § Dosya yükleme; T-158 (2)). Biçim ilk baytlardan anlaşılır (PNG, JPEG);
+/// Yüklenen resmi yeniden kodlar (guvenlik-kvkk.md § Dosya yükleme; T-159 (2)). Biçim ilk baytlardan anlaşılır (PNG, JPEG);
 /// dosya adına ve başlığa bakılmaz. Resim çözülür, EXIF yönü uygulanır, uzun kenar sınırın üstündeyse en-boy oranıyla
 /// küçültülür ve aynı biçimde yeniden yazılır: PNG saydamlığı korunur, meta veri (EXIF, metin parçaları) atılır.
 /// </summary>

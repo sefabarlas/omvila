@@ -30,7 +30,7 @@ interface BrandLogoFieldProps {
   onConflict: () => void;
 }
 
-/** Marka kartındaki logo satırı (salon-paneli/AyarlarIsletme; T-158): önizleme, açıklama, "Logo yükle". */
+/** Marka kartındaki logo satırı (salon-paneli/AyarlarIsletme; T-159): önizleme, açıklama, "Logo yükle". */
 export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
   const { can } = useSession();
   const toast = useToast();

@@ -10,12 +10,12 @@ import '../helpers/open_tab.dart';
 import '../helpers/screen_fixtures.dart';
 import 'today_screen_test.dart' show tapCentered;
 
-// Kural: T-159 — Profilim: kendi adı (T-130 kuralı, errors.fullName), giriş
+// Kural: T-160 — Profilim: kendi adı (T-130 kuralı, errors.fullName), giriş
 // telefonu salt okunur, unvan yalnız canEditTitle; kayıt If-Match = Profilim
 // sürümü; fotoğraf seçilince hemen yüklenir (manageUploadStaffPhoto, If-Match
 // aynı sürüm), istemcide PNG/JPG ve 2 MB denetimi, sunucunun errors.photo
 // kodları Türkçe; 412'de sürüm yeniden okunur. Personel kaydı yoksa (404)
-// Profil başlığı Profilim'e götürmez. T-158 — Ayarlar › İşletme yalnız
+// Profil başlığı Profilim'e götürmez. T-159 — Ayarlar › İşletme yalnız
 // settings.manage ile; logo manageGetBrand sürümüyle If-Match.
 void main() {
   const profilePath = '/api/v1/manage/me/profile';

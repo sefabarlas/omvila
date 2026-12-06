@@ -33,7 +33,7 @@ function useStaffInvalidation() {
     ]);
 }
 
-/** Personel fotoğrafı (T-159; sözleşme manageUploadStaffPhoto); kart, takvim ve rezervasyon sayfası photoUrl'yi okur. */
+/** Personel fotoğrafı (T-160; sözleşme manageUploadStaffPhoto); kart, takvim ve rezervasyon sayfası photoUrl'yi okur. */
 export function useUploadStaffPhoto() {
   const api = useApi();
   const queryClient = useQueryClient();

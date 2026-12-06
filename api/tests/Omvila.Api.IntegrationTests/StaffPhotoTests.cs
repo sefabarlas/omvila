@@ -5,7 +5,7 @@ using SkiaSharp;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: T-159 (personel fotoğrafı), sözleşme manageUploadStaffPhoto / manageDeleteStaffPhoto / publicGetStaffPhoto,
+// Kural: T-160 (personel fotoğrafı), sözleşme manageUploadStaffPhoto / manageDeleteStaffPhoto / publicGetStaffPhoto,
 // guvenlik-kvkk.md § Dosya yükleme (≤ 2 MB, PNG/JPG içerikten, yeniden kodlama), api-kurallari.md § Eşzamanlı düzenleme,
 // roller-yetkiler.md § Kapsam kuralları (şube yöneticisi başka şubeye 404). Ürün sahibi kararı: personel kendi fotoğrafını
 // değiştirir; başkasınınkine staff.manage olmadan 404.
@@ -115,7 +115,7 @@ public sealed class StaffPhotoTests(PostgresFixture db) : IAsyncLifetime
         var secondUrl = second.Json.GetProperty("photoUrl").GetString()!;
         secondUrl.ShouldEndWith(".jpg");
         string.Equals(secondUrl, firstUrl, StringComparison.Ordinal).ShouldBeFalse();
-        (await PublicGetAsync(firstUrl)).Status.ShouldBe(200, "T-159 (2): eski dosya hemen silinmez");
+        (await PublicGetAsync(firstUrl)).Status.ShouldBe(200, "T-160 (2): eski dosya hemen silinmez");
     }
 
     [Fact]

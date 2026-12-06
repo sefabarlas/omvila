@@ -3,7 +3,7 @@ using Omvila.Modules.Tenancy.Domain;
 
 namespace Omvila.Modules.Tenancy.Tests;
 
-// Kural: T-159 (personel fotoğrafı; sözleşme manageUploadStaffPhoto, manageDeleteStaffPhoto), StaffSummary.photoUrl.
+// Kural: T-160 (personel fotoğrafı; sözleşme manageUploadStaffPhoto, manageDeleteStaffPhoto), StaffSummary.photoUrl.
 public sealed class StaffPhotoTests
 {
     private static readonly Instant Now = Instant.FromUtc(2026, 12, 6, 9, 0);

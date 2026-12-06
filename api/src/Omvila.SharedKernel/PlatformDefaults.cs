@@ -10,22 +10,22 @@ public static class PlatformDefaults
     /// <summary>guvenlik-kvkk.md § Dosya yükleme: dekont en fazla 5 MB (PDF, JPG, PNG).</summary>
     public const long PaymentReceiptMaxBytes = 5L * 1024 * 1024;
 
-    /// <summary>guvenlik-kvkk.md § Dosya yükleme: logo en fazla 2 MB (PNG, JPG; T-158).</summary>
+    /// <summary>guvenlik-kvkk.md § Dosya yükleme: logo en fazla 2 MB (PNG, JPG; T-159).</summary>
     public const long BrandLogoMaxBytes = 2L * 1024 * 1024;
 
-    /// <summary>alan-modeli.md § Brand.LogoUrl "En az 400×400": logonun iki kenarı da en az 400 piksel (T-158).</summary>
+    /// <summary>alan-modeli.md § Brand.LogoUrl "En az 400×400": logonun iki kenarı da en az 400 piksel (T-159).</summary>
     public const int BrandLogoMinSidePixels = 400;
 
-    /// <summary>T-158 (2): sunucu logonun uzun kenarını en fazla 1024 piksele küçültür.</summary>
+    /// <summary>T-159 (2): sunucu logonun uzun kenarını en fazla 1024 piksele küçültür.</summary>
     public const int BrandLogoMaxSidePixels = 1024;
 
-    /// <summary>T-159 (2): personel fotoğrafı logoyla aynı sınırda, en fazla 2 MB (PNG, JPG).</summary>
+    /// <summary>T-160 (2): personel fotoğrafı logoyla aynı sınırda, en fazla 2 MB (PNG, JPG).</summary>
     public const long StaffPhotoMaxBytes = 2L * 1024 * 1024;
 
-    /// <summary>T-159 (2): personel fotoğrafının iki kenarı da en az 400 piksel.</summary>
+    /// <summary>T-160 (2): personel fotoğrafının iki kenarı da en az 400 piksel.</summary>
     public const int StaffPhotoMinSidePixels = 400;
 
-    /// <summary>T-159 (2): sunucu fotoğrafın uzun kenarını en fazla 1024 piksele küçültür.</summary>
+    /// <summary>T-160 (2): sunucu fotoğrafın uzun kenarını en fazla 1024 piksele küçültür.</summary>
     public const int StaffPhotoMaxSidePixels = 1024;
 
     /// <summary>sureler-ve-ayarlar.md § Abonelik ve platform: SlugRedirectDays.</summary>
