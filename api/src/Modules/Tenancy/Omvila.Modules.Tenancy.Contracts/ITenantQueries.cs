@@ -30,6 +30,11 @@ public interface ITenantQueries
     /// <param name="ct">İptal belirteci.</param>
     Task<BrandDepositSettings?> GetDepositSettingsAsync(Guid brandId, CancellationToken ct);
 
+    /// <summary>Personele ek yetkiler (Ayarlar → Roller; T-162); marka satırı yoksa ikisi de kapalı.</summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<BrandStaffPermissions> GetStaffPermissionsAsync(Guid brandId, CancellationToken ct);
+
     /// <summary>Şubenin IANA saat dilimi; şube markada yoksa null.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="branchId">Şube.</param>

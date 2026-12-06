@@ -500,6 +500,14 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("slot_interval_minutes");
 
+                    b.Property<bool>("StaffCanCancelOwnAppointments")
+                        .HasColumnType("boolean")
+                        .HasColumnName("staff_can_cancel_own_appointments");
+
+                    b.Property<bool>("StaffCanMarkDeposit")
+                        .HasColumnType("boolean")
+                        .HasColumnName("staff_can_mark_deposit");
+
                     b.Property<int>("TransactionRetentionYears")
                         .HasColumnType("integer")
                         .HasColumnName("transaction_retention_years");
