@@ -367,3 +367,54 @@
   color: var(--metin-ikincil);
   font-size: var(--yazi-kucuk-boyut);
 }
+
+/* Seçili kartın avatar köşesindeki kamera düğmesi (T-159): kart düğme olduğu için kardeş öğe, avatarın üstünde. */
+.cardItem {
+  position: relative;
+}
+
+.photoButton {
+  --avatar-alt: calc(
+    var(--bosluk-4) + 2px + 2 * var(--bosluk-0-5) + var(--kontrol-md) + var(--bosluk-1-5)
+  );
+
+  position: absolute;
+  top: calc(var(--avatar-alt) - 22px);
+  left: calc(var(--avatar-alt) - 22px);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kose-tam);
+  background: var(--zemin-yukseltilmis);
+  box-shadow:
+    0 0 0 1px var(--cizgi),
+    var(--golge-sm);
+  color: var(--metin);
+  cursor: pointer;
+}
+
+.photoButton:hover:not(:disabled) {
+  background: var(--zemin-secili);
+}
+
+.photoButton:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+.photoButton:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

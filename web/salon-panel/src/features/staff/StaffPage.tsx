@@ -22,6 +22,7 @@ import type { StaffDetail, StaffSummary } from './api';
 import { roleLabel } from './labels';
 import styles from './Staff.module.css';
 import { StaffCard } from './StaffCard';
+import { StaffPhotoButton } from './StaffPhotoButton';
 import type { StaffCardMetrics } from './StaffCard';
 import { StaffHoursCard } from './StaffHoursCard';
 import { StaffServicesModal } from './StaffServicesModal';
@@ -36,7 +37,7 @@ type Dialog = 'none' | 'add' | 'timeOff' | 'services';
 export function StaffPage() {
   const api = useApi();
   const clock = useClock();
-  const { session } = useSession();
+  const { session, can } = useSession();
   const { branchId: selectedBranch } = useSelectedBranch();
   const branchId = selectedBranch ?? session.branches[0]?.id ?? '';
   const branchName = session.branches.find((b) => b.id === branchId)?.name ?? '';
@@ -97,7 +98,7 @@ export function StaffPage() {
       ) : (
         <ul className={styles.cards} aria-label="Personel">
           {people.map((person) => (
-            <li key={person.id}>
+            <li key={person.id} className={styles.cardItem}>
               <StaffCard
                 person={person}
                 selected={person.id === selected?.id}
@@ -106,6 +107,12 @@ export function StaffPage() {
                   setSelectedId(person.id);
                 }}
               />
+              {person.id === selected?.id && can('staff.manage') ? (
+                <StaffPhotoButton
+                  staffId={person.id}
+                  name={person.displayName ?? person.fullName}
+                />
+              ) : null}
             </li>
           ))}
         </ul>
