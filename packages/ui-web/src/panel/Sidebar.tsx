@@ -47,7 +47,7 @@ export interface SidebarProps {
   user?: { name: string; role: string };
   /** Verilirse kullanıcı satırında "Çıkış yap" butonu çıkar. */
   onSignOut?: () => void;
-  /** Verilirse profil menüsünde "Profilim" çıkar (T-159). */
+  /** Verilirse profil menüsünde "Profilim" çıkar (T-160). */
   onProfile?: () => void;
   /** Verilirse profil menüsünde tema seçici çıkar (Açık / Koyu / Sistem). */
   theme?: { preference: ThemePreference; onChange: (preference: ThemePreference) => void };

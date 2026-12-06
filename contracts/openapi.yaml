@@ -1141,9 +1141,9 @@ paths:
         Personel ekranındaki "Fotoğraf yükle" (design/ekranlar/salon-paneli/Personel.png). Dosya hemen kaydedilir. Kurallar marka logosuyla
         aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden
         kodlar ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; photoUrl publicGetStaffPhoto'yu gösterir.
-        Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-159). Hatalar 400 validation_failed: errors.photo =
+        Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-160). Hatalar 400 validation_failed: errors.photo =
         [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel)
-        veya staffId oturumdaki kullanıcının kendi personel kaydı (Profilim, T-159; her rol kendi fotoğrafını değiştirir). Başka personelde
+        veya staffId oturumdaki kullanıcının kendi personel kaydı (Profilim, T-160; her rol kendi fotoğrafını değiştirir). Başka personelde
         staff.manage yoksa veya kayıt kapsam dışıysa 404 (kiracı içinde de varlık sızdırılmaz). If-Match kendi kaydında manageGetMyProfile
         version'ıdır (personel kaydının sürümü).
       security: [ { manageBearer: [] } ]

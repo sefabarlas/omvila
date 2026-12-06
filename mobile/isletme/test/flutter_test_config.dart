@@ -6,6 +6,7 @@ import 'package:alchemist/alchemist.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
+import 'package:omvila_ui/widgets/acilis_girisi.dart';
 
 /// packages/omvila_ui/test/flutter_test_config.dart ile aynı ayar (test
 /// dosyaları paketler arasında içe aktarılamaz; değişiklik ikisine birden).
@@ -17,6 +18,8 @@ import 'package:omvila_ui/theme/omvila_theme.dart';
 /// test --update-goldens` (çıktı `goldens/macos/` gibi, depo dışı).
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // Açılış hareketi ilk karenin çizilmesini bekler; testte motor bildirmez.
+  AcilisGirisi.ilkKareyiBekle = () async {};
   await _loadPackageFonts();
   if (goldenFileComparator case final LocalFileComparator local) {
     goldenFileComparator = _AntiAliasTolerantComparator(

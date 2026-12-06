@@ -47,6 +47,7 @@ flowchart LR
 - İç ağın alt ağı sabittir (`STAGING_SUBNET`, varsayılan `172.30.0.0/24`). API, `X-Forwarded-For` ve `X-Forwarded-Proto` başlıklarına yalnız bu ağdan gelirse güvenir; OTP'nin IP başına sınırı böylece ziyaretçinin gerçek IP'sini görür.
 - api, worker, migrate ve seed aynı imajdır; yalnız `--role` değişir. `migrate` her açılışta önce çalışır ve çıkar; api ve worker onu bekler.
 - İmajlar: `ghcr.io/sefabarlas/omvila-<api|salon-panel|platform-panel|rezervasyon|tanitim>:<TAG>`. API ve site adresleri web imajlarına derlemede gömülür; adres değişirse web imajları yeniden derlenir.
+- Yüklenen dosyalar (dekont, marka logosu, personel fotoğrafı) api'nin `/data/files` biriminde (`FileStorage__RootPath`). Logo adresinin kökü `FileStorage__PublicBaseUrl` (compose'da `https://${API_HOST}/`; yeni gizli değer gerekmez): `logoUrl` = `https://api.test.omvila.com.tr/api/v1/public/brand-logos/<kimlik>.png` (T-159). Personel fotoğrafı aynı kökle: `photoUrl` = `…/api/v1/public/staff-photos/<kimlik>.jpg` (T-160).
 
 ## Sunucu
 

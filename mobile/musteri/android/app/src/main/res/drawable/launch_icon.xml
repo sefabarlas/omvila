@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Üretildi: packages/design-tokens/scripts/app-icons.ts; elle düzenlemeyin. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="288" android:viewportHeight="288">
+    <group android:translateX="116.00" android:translateY="116.00" android:scaleX="0.2800" android:scaleY="0.2800">
+        <path android:fillColor="#FBF8F3" android:fillType="evenOdd" android:pathData="M64 14H136A54 54 0 0 1 190 68V136A54 54 0 0 1 136 190H64A54 54 0 0 1 10 136V68A54 54 0 0 1 64 14zM70 35a8 8 0 1 0 -16 0a8 8 0 1 0 16 0zM146 35a8 8 0 1 0 -16 0a8 8 0 1 0 16 0z"/>
+        <group>
+            <clip-path android:pathData="M0,0H200V54H0z"/>
+            <path android:fillColor="#E9785B" android:fillType="evenOdd" android:pathData="M64 14H136A54 54 0 0 1 190 68V136A54 54 0 0 1 136 190H64A54 54 0 0 1 10 136V68A54 54 0 0 1 64 14zM70 35a8 8 0 1 0 -16 0a8 8 0 1 0 16 0zM146 35a8 8 0 1 0 -16 0a8 8 0 1 0 16 0z"/>
+        </group>
+        <path android:fillColor="#0B3B37" android:pathData="M46,120a54,54 0 1,0 108,0a54,54 0 1,0 -108,0z"/>
+        <path android:fillColor="#14857A" android:pathData="M100,120L145,120A45,45 0 0,1 100,165z"/>
+        <path android:strokeColor="#FBF8F3" android:strokeWidth="12" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M79.86 115.86L94 130L119.71 99.36"/>
+        <path android:fillColor="#E9785B" android:pathData="M89,130a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z"/>
+    </group>
+</vector>

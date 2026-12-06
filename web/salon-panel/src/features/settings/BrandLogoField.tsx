@@ -31,7 +31,7 @@ interface BrandLogoFieldProps {
 }
 
 /**
- * Marka kartındaki logo satırı (salon-paneli/AyarlarIsletme; T-158): önizleme, açıklama ve eylemler.
+ * Marka kartındaki logo satırı (salon-paneli/AyarlarIsletme; T-159): önizleme, açıklama ve eylemler.
  * Logo yokken "Logo yükle"; logo varken "Logoyu değiştir" ve "Kaldır".
  */
 export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {

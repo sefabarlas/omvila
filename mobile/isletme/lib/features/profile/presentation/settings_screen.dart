@@ -12,7 +12,7 @@ import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Ayarlar (Ayarlar): Profil'deki ayarlar ikonu açar. Bildirim ayarlarına
-/// geçiş, işletme logosu (yalnız `settings.manage`; T-158, T-159) ve bu
+/// geçiş, işletme logosu (yalnız `settings.manage`; T-159, T-160) ve bu
 /// telefondaki tema tercihi (Açık / Koyu / Sistem).
 class SettingsScreen extends ConsumerWidget {
   /// Ayarlar.
@@ -120,7 +120,7 @@ class SettingsScreen extends ConsumerWidget {
 
 /// İşletme logosu (Ayarlar › İşletme): önizleme (yoksa marka baş harfleri).
 /// Logo yokken yalnız "Logo yükle"; varken "Logoyu değiştir" ve "Kaldır"
-/// (T-158 (4); tasarımda onay diyaloğu yok). Seçilen dosya hemen yüklenir.
+/// (T-159 (4); tasarımda onay diyaloğu yok). Seçilen dosya hemen yüklenir.
 class _BrandLogoCard extends ConsumerStatefulWidget {
   const _BrandLogoCard({required this.brandName, required this.logoUrl});
 

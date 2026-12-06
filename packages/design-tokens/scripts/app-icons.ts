@@ -27,13 +27,25 @@ const mark = {
   dot: token('mercan-400'),
 };
 
+/** Koyu temadaki değer (`[data-theme='dark']` bloğu). */
+function darkToken(name: string): string {
+  const block = css.slice(css.indexOf("[data-theme='dark']"));
+  const match = new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6});`).exec(block);
+  const value = match?.[1];
+  if (!value) throw new Error(`Koyu token yok: ${name}`);
+  return value.toUpperCase();
+}
+
+// splashMark: Flutter açılış ekranındaki amblemin kenarı (dp/pt). Sistem açılış ekranı amblemi aynı boyda ve ekranın
+// ortasında çizer; Flutter açılışı amblemi oradan tasarımdaki yerine kaydırır (omvila_ui AcilisGirisi).
 const apps = [
-  { app: 'musteri', label: 'OMVILA', background: token('petrol-900') },
-  { app: 'isletme', label: 'OMVILA İşletme', background: token('mercan-600') },
+  { app: 'musteri', label: 'OMVILA', background: token('petrol-900'), splashMark: 56 },
+  { app: 'isletme', label: 'OMVILA İşletme', background: token('mercan-600'), splashMark: 58 },
 ] as const;
 
-/** Splash zemini iki uygulamada da petrol (Acilis ekranı). */
-const splashBackground = token('petrol-900');
+/** Splash zemini iki uygulamada da marka zemini (Acilis ekranı); koyu temada Flutter'daki gibi koyu tonu. */
+const splashBackground = token('zemin-marka');
+const splashBackgroundDark = darkToken('zemin-marka');
 
 // İşaret 200 birimlik kutuda: takvim gövdesi (iki delikli), mercan başlık bandı, onay dairesi, çeyrek dilim, onay işareti.
 const bodyPath =
@@ -86,8 +98,37 @@ const squareIcon = (background: string) =>
 /** Android uyarlanır ikon ön planı: 108 dp tuval, görünen alan ortadaki 72 dp; işaret görünen alanın %56'sı. */
 const adaptiveForeground = () => svg(1024, markGroup(centered(1024, (72 / 108) * 0.56)));
 
-/** Açılış işareti: saydam zeminde yalnız işaret (tuvali dolduracak kadar). */
-const launchMark = () => svg(1024, markGroup(centered(1024, 0.98)));
+/** Açılış işareti: saydam zeminde amblem; tuval amblemin 200 birimlik kutusu (Flutter'daki omvila-amblem-ters.svg gibi). */
+const launchMark = () => svg(1024, markGroup(`scale(${String(1024 / 200)})`));
+
+/**
+ * Android 12+ sistem açılış ikonu, vektör (her yoğunlukta keskin). İkon tuvali 288 dp (ikon zemini yok), görünen alan
+ * ortadaki 192 dp daire; amblem `size` dp kenarlı kutuda tam ortada.
+ */
+function launchIconVector(size: number): string {
+  const canvas = 288;
+  const offset = ((canvas - size) / 2).toFixed(2);
+  const scale = (size / 200).toFixed(4);
+  const circle = (cx: number, cy: number, r: number) =>
+    `M${String(cx - r)},${String(cy)}a${String(r)},${String(r)} 0 1,0 ${String(2 * r)},0a${String(r)},${String(r)} 0 1,0 ${String(-2 * r)},0z`;
+  return (
+    `<vector xmlns:android="http://schemas.android.com/apk/res/android"\n` +
+    `    android:width="${String(canvas)}dp" android:height="${String(canvas)}dp"\n` +
+    `    android:viewportWidth="${String(canvas)}" android:viewportHeight="${String(canvas)}">\n` +
+    `    <group android:translateX="${offset}" android:translateY="${offset}" android:scaleX="${scale}" android:scaleY="${scale}">\n` +
+    `        <path android:fillColor="${mark.body}" android:fillType="evenOdd" android:pathData="${bodyPath}"/>\n` +
+    `        <group>\n` +
+    `            <clip-path android:pathData="M0,0H200V54H0z"/>\n` +
+    `            <path android:fillColor="${mark.band}" android:fillType="evenOdd" android:pathData="${bodyPath}"/>\n` +
+    `        </group>\n` +
+    `        <path android:fillColor="${mark.circle}" android:pathData="${circle(100, 120, 54)}"/>\n` +
+    `        <path android:fillColor="${mark.wedge}" android:pathData="M100,120L145,120A45,45 0 0,1 100,165z"/>\n` +
+    `        <path android:strokeColor="${mark.check}" android:strokeWidth="12" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="${checkPath}"/>\n` +
+    `        <path android:fillColor="${mark.dot}" android:pathData="${circle(94, 130, 5)}"/>\n` +
+    `    </group>\n` +
+    `</vector>\n`
+  );
+}
 
 /** Bildirim küçük ikonu: tek renk beyaz siluet; onay dairesi oyuk, onay işareti dolu. */
 const notificationIcon = () =>
@@ -111,7 +152,7 @@ const densities = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 } as con
 const generated =
   '<!-- Üretildi: packages/design-tokens/scripts/app-icons.ts; elle düzenlemeyin. -->';
 
-for (const { app, label, background } of apps) {
+for (const { app, label, background, splashMark } of apps) {
   writeFileSync(join(pkg, `assets/app/app-icon-${app}.svg`), roundedIcon(background, label) + '\n');
 
   const res = join(repo, `mobile/${app}/android/app/src/main/res`);
@@ -126,7 +167,11 @@ for (const { app, label, background } of apps) {
       Math.round(108 * factor),
       join(res, `mipmap-${name}/ic_launcher_foreground.png`),
     );
-    await png(launchMark(), Math.round(64 * factor), join(res, `drawable-${name}/launch_mark.png`));
+    await png(
+      launchMark(),
+      Math.round(splashMark * factor),
+      join(res, `drawable-${name}/launch_mark.png`),
+    );
     await png(
       notificationIcon(),
       Math.round(24 * factor),
@@ -148,6 +193,17 @@ for (const { app, label, background } of apps) {
       `    <color name="ic_launcher_background">${background}</color>\n` +
       `    <color name="launch_background">${splashBackground}</color>\n` +
       `</resources>\n`,
+  );
+  mkdirSync(join(res, 'values-night'), { recursive: true });
+  writeFileSync(
+    join(res, 'values-night/omvila_colors.xml'),
+    `<?xml version="1.0" encoding="utf-8"?>\n${generated}\n<resources>\n` +
+      `    <color name="launch_background">${splashBackgroundDark}</color>\n` +
+      `</resources>\n`,
+  );
+  writeFileSync(
+    join(res, 'drawable/launch_icon.xml'),
+    `<?xml version="1.0" encoding="utf-8"?>\n${generated}\n${launchIconVector(splashMark)}`,
   );
 
   const ios = join(repo, `mobile/${app}/ios/Runner/Assets.xcassets`);
@@ -172,12 +228,12 @@ for (const { app, label, background } of apps) {
   ] as const) {
     await png(
       launchMark(),
-      64 * factor,
+      splashMark * factor,
       join(ios, `LaunchImage.imageset/LaunchImage${suffix}.png`),
     );
   }
 
-  // Açılış ekranları: petrol zemin, ortada 64 pt/dp işaret (Flutter'daki Acilis ekranına geçiş).
+  // Açılış ekranları: marka zemini, ortada Flutter'daki boyda amblem (Acilis ekranına kesintisiz geçiş).
   const launchLayers =
     `<?xml version="1.0" encoding="utf-8"?>\n${generated}\n` +
     `<layer-list xmlns:android="http://schemas.android.com/apk/res/android">\n` +
@@ -186,7 +242,7 @@ for (const { app, label, background } of apps) {
     `</layer-list>\n`;
   writeFileSync(join(res, 'drawable/launch_background.xml'), launchLayers);
   writeFileSync(join(res, 'drawable-v21/launch_background.xml'), launchLayers);
-  // Android 12+: sistem açılış ekranı (zemin ve uyarlanır ikonun ön planı).
+  // Android 12+: sistem açılış ekranı (zemin ve vektör amblem; uyarlanır ikonun raster ön planı büyütülünce bulanıklaşır).
   // values-night, values-v31'den önce seçilir; koyu temada da aynı açılış için values-night-v31.
   for (const folder of ['values-v31', 'values-night-v31']) {
     mkdirSync(join(res, folder), { recursive: true });
@@ -196,7 +252,7 @@ for (const { app, label, background } of apps) {
         `    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">\n` +
         `        <item name="android:windowBackground">@drawable/launch_background</item>\n` +
         `        <item name="android:windowSplashScreenBackground">@color/launch_background</item>\n` +
-        `        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>\n` +
+        `        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_icon</item>\n` +
         `    </style>\n` +
         `    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">\n` +
         `        <item name="android:windowBackground">?android:colorBackground</item>\n` +
@@ -215,7 +271,7 @@ for (const { app, label, background } of apps) {
     )
     .replace(
       /<image name="LaunchImage" width="[^"]*" height="[^"]*"\/>/,
-      '<image name="LaunchImage" width="64" height="64"/>',
+      `<image name="LaunchImage" width="${String(splashMark)}" height="${String(splashMark)}"/>`,
     );
   writeFileSync(storyboard, updated);
 }

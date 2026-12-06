@@ -260,7 +260,7 @@ void main() {
     builder: (_) => const SettingsScreen(),
   );
 
-  // Logo varken "Logoyu değiştir" ve "Kaldır" (T-158 (4)). Test ortamında
+  // Logo varken "Logoyu değiştir" ve "Kaldır" (T-159 (4)). Test ortamında
   // ağ yok: karo baş harflere düşer.
   screenGoldenTest(
     'Ayarlar (logo var)',

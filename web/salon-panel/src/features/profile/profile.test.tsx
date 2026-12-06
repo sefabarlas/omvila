@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { sessionFixture, staffPermissions } from '../../test/fake-api';
 import { renderApp } from '../../test/render-app';
 
-// Kural: T-159 (Profilim): kişi kendi fotoğrafını ve adını değiştirir; unvan yalnız staff.manage; telefon değişmez.
+// Kural: T-160 (Profilim): kişi kendi fotoğrafını ve adını değiştirir; unvan yalnız staff.manage; telefon değişmez.
 // salon-paneli/Profilim, ProfilMenu.
 afterEach(cleanup);
 

@@ -16,7 +16,7 @@ Eski hesaptaki tasarım sohbetinde alınan kararlar, gerekçeleri ve çalışma 
 | Müşteri iptalde neden seçmek zorunda; iptal ve saat değişikliğinin ayrı son süreleri var. | |
 | Bekleme listesinde açılan saat 15 dk tutulur. | |
 | Salon keşfi yok; müşteri salonu bağlantı veya QR ile ekler. | Ürün pazar yeri değil, salonun kendi aracı. |
-| v1'de WhatsApp yok. Kanallar SMS, push, e-posta. | |
+| v1'de WhatsApp yok. Kanallar SMS, push, e-posta. | WhatsApp v2'ye ertelendi (6 Aralık 2026); bkz. § v2'ye ertelenenler. |
 | Sağlık verisi tutulmaz; doğum tarihi yerine yalnız doğum yılı. Telefon maskesi yalnız Personel rolünde. | KVKK riski. |
 | Prim, randevu Completed olunca doğar. | |
 
@@ -88,3 +88,20 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 - SSS, hesap silme ve kapora/iade metinleri için hukuk kontrolü.
 - 3–4 salon sahibi ve birkaç müşteriyle prototip testi.
 - Backend açık sorular notu (yazılım oturumunda alan modeliyle birlikte ele alınacak).
+
+## v2'ye ertelenenler
+
+Sıra, faz ve durum [yol-haritasi.md](yol-haritasi.md) dosyasındadır; burada kararlar ve gerekçeleri durur.
+
+- **WhatsApp bildirimleri** (6 Aralık 2026 kararı). Canlıya çıkıştan sonra ele alınır; v1 kuralı (kanallar SMS, push, e-posta) o zamana kadar geçerli. Ele alınırken bakılacaklar:
+  - Ön koşul: Meta işletme doğrulaması (şirket tescili), WhatsApp Business Platform hesabı (Cloud API doğrudan veya aracı firma), her mesaj türü için şablon onayı.
+  - Ücret: Meta, teslim edilen şablon mesajı başına ücret alır (Temmuz 2025'ten beri). Türkiye'de onay ve hatırlatma gibi hizmet mesajı (utility) SMS kontörünün satış fiyatından belirgin şekilde ucuz görünüyor (Aralık 2026 aracı kaynaklarda 0,0009–0,003 $; Meta'nın tarife tablosundan doğrulanmalı). Pazarlama mesajı daha pahalı ve İYS izni ister. Kontör modeline nasıl gireceği (S-14) yeniden kararlaştırılır.
+  - Ürün: WhatsApp'ı olmayan veya mesajı teslim edilmeyen müşteriye SMS'e geri düşme; müşteriden kanal izni (KVKK, İYS, aydınlatma metni); bildirim ayarları ve metinler için önce tasarım.
+- **Kampanya SMS'i ve İYS entegrasyonu** (T-09). v1'de kampanya gönderimi yok; aydınlatma metninde ileride kullanılacak bölüm hazır. Gönderen salon olduğu için İYS kaydı salonun yükümlülüğüdür.
+- **Abonelikte kartla otomatik çekim** (T-06). Sağlayıcı seçilene kadar abonelik yalnız havaleyle ödenir; canlıya çıkışa yetişmezse v2'ye kalır.
+- **Birden çok markaya üyelik** (S-16). v1'de bir kullanıcı yalnız bir markaya üyedir (alan-modeli.md).
+- **Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi** (S-07). v1'de kapalı; v2'de marka ayarıyla açılabilir (roller-yetkiler.md).
+- **Panelden eklenen randevuya kapora** (S-08). v1'de yok.
+- **Paralel kalem** (farklı personelle aynı anda iki kalem). v1'de kalemler kesintisiz zincirdir (musaitlik.md).
+- **Gece yarısını aşan çalışma aralığı.** v1'de yok (alan-modeli.md).
+- **Paket:** "Gelmedi" randevuda yanan seansı salonun elle geri vermesi (S-09); paket devri (`IsTransferable`, v1'de yok); kısmi kullanılmış paketin iade hesabı (S-10, karar yok; v1'de tutarı salon elle girer).

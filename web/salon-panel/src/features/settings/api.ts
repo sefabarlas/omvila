@@ -42,7 +42,7 @@ export function useUpdateBrand() {
   });
 }
 
-/** Logoyu yükler (manageUploadBrandLogo; multipart). Dosya hemen kaydedilir; yanıt güncel işletme ve sürümdür (T-158). */
+/** Logoyu yükler (manageUploadBrandLogo; multipart). Dosya hemen kaydedilir; yanıt güncel işletme ve sürümdür (T-159). */
 export function useUploadBrandLogo() {
   const api = useApi();
   const queryClient = useQueryClient();

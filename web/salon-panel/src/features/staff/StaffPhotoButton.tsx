@@ -10,7 +10,7 @@ import { staffDetailQuery, useUploadStaffPhoto } from './api';
 import styles from './Staff.module.css';
 
 /**
- * Seçili personel kartının avatar köşesindeki kamera düğmesi (salon-paneli/Personel; T-159). Kart kendisi düğme
+ * Seçili personel kartının avatar köşesindeki kamera düğmesi (salon-paneli/Personel; T-160). Kart kendisi düğme
  * olduğundan bu düğme kartın kardeşidir ve avatarın üstüne konumlanır. Seçilen dosya hemen yüklenir.
  */
 export function StaffPhotoButton({ staffId, name }: { staffId: string; name: string }) {

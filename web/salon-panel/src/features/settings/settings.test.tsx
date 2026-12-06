@@ -112,7 +112,7 @@ describe('İşletme bilgileri', () => {
     expect(screen.queryByText('Kayıt çakışması')).toBeNull();
   });
 
-  it('logo: dosya seçilince sürümle yüklenir, önizleme logoyu gösterir (T-158)', async () => {
+  it('logo: dosya seçilince sürümle yüklenir, önizleme logoyu gösterir (T-159)', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/isletme', { calls });
     await screen.findByRole('textbox', { name: 'İşletme adı' });

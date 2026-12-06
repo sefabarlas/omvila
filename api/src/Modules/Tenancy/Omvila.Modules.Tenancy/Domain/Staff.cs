@@ -38,6 +38,12 @@ internal sealed class Staff
 
     public string? Bio { get; private set; }
 
+    /// <summary>Fotoğrafın herkese açık adresi (T-160); yoksa null.</summary>
+    public string? PhotoUrl { get; private set; }
+
+    /// <summary>Staff.PhotoUrl sütun uzunluğu (Brand.LogoUrl gibi).</summary>
+    public const int PhotoUrlMaxLength = 500;
+
     /// <summary>"Personel ekle" (StaffRules ile doğrulanmış).</summary>
     public static Staff Create(Guid id, Guid brandId, string fullName, string? title, string calendarColor, decimal serviceCommission, decimal saleCommission, bool isBookableOnline, Instant now) => new()
     {
@@ -79,4 +85,28 @@ internal sealed class Staff
         IsActive = true,
         CreatedUtc = now,
     };
+
+    /// <summary>
+    /// Yeni fotoğrafın herkese açık adresi (T-160 (2): her yüklemede yeni adres). Önceki adresi döner; eski dosya hemen silinmez.
+    /// </summary>
+    public string? SetPhoto(Uri photoUrl)
+    {
+        ArgumentNullException.ThrowIfNull(photoUrl);
+        if (!photoUrl.IsAbsoluteUri || photoUrl.AbsoluteUri.Length > PhotoUrlMaxLength)
+        {
+            throw new ArgumentException("Fotoğraf adresi mutlak ve en fazla 500 karakter olmalı.", nameof(photoUrl));
+        }
+
+        var previous = PhotoUrl;
+        PhotoUrl = photoUrl.AbsoluteUri;
+        return previous;
+    }
+
+    /// <summary>Fotoğraf kaldırılır (manageDeleteStaffPhoto); önceki adresi döner, fotoğraf yoksa null.</summary>
+    public string? RemovePhoto()
+    {
+        var previous = PhotoUrl;
+        PhotoUrl = null;
+        return previous;
+    }
 }
