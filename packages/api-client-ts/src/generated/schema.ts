@@ -179,6 +179,36 @@ export interface paths {
         patch: operations["manageUpdateBrand"];
         trace?: never;
     };
+    "/api/v1/manage/brand/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Logo yükle ("Logo yükle")
+         * @description Ayarlar › İşletme bilgileri › Marka kartındaki "Logo yükle" (design/ekranlar/salon-paneli/AyarlarIsletme.png). Dosya hemen kaydedilir;
+         *     "Değişiklikleri kaydet" beklenmez. PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel (guvenlik-kvkk.md § Dosya yükleme,
+         *     alan-modeli.md Brand.LogoUrl). Biçim dosyanın içeriğinden anlaşılır; dosya adına ve başlığa güvenilmez. Sunucu resmi yeniden kodlar
+         *     (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; logoUrl publicGetBrandLogo'yu gösterir.
+         *     Hatalar 400 validation_failed: errors.logo = [required] / [too_large] / [invalid_format] / [too_small].
+         *     Yanıt güncel Brand ve yeni ETag'dir. İzin: settings.manage.
+         */
+        put: operations["manageUploadBrandLogo"];
+        post?: never;
+        /**
+         * Logoyu kaldır
+         * @description Logo kaldırılır, logoUrl null olur; rezervasyon sayfası ve uygulamalar baş harfleri gösterir. Logo yoksa da 200 döner.
+         *     İzin: settings.manage.
+         */
+        delete: operations["manageDeleteBrandLogo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand/settings": {
         parameters: {
             query?: never;
@@ -2445,6 +2475,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/brand-logos/{fileName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Marka logosu
+         * @description Brand.logoUrl, PublicBrand.logoUrl ve diğer logoUrl alanlarının gösterdiği görsel. Oturum gerekmez. Adres her yüklemede değişir;
+         *     bu yüzden yanıt değişmez kabul edilir (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış dosya 404.
+         *     Canlıda ayrı alan adından sunulur (guvenlik-kvkk.md § Dosya yükleme).
+         */
+        get: operations["publicGetBrandLogo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/branches/{branchId}/catalog": {
         parameters: {
             query?: never;
@@ -4393,6 +4445,10 @@ export interface components {
             status: "Onboarding" | "Active" | "Suspended" | "Archived";
             /** @example Saç, bakım ve makyajda 12 yıllık deneyim. */
             shortDescription?: string | null;
+            /**
+             * @description Logonun herkese açık adresi (publicGetBrandLogo); logo yoksa null
+             * @example https://api.omvila.com.tr/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png
+             */
             logoUrl?: string | null;
             phone?: string | null;
             /** Format: email */
@@ -4416,6 +4472,14 @@ export interface components {
             legalName?: string | null;
             taxOffice?: string | null;
             taxNumber?: string | null;
+        };
+        /** @description "Logo yükle" (multipart) */
+        BrandLogoUpload: {
+            /**
+             * Format: binary
+             * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+             */
+            logo: string;
         };
         /** @description docs/alan/sureler-ve-ayarlar.md */
         BrandSettings: {
@@ -10280,6 +10344,65 @@ export interface operations {
             412: components["responses"]["PreconditionFailed"];
         };
     };
+    manageUploadBrandLogo: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["BrandLogoUpload"];
+            };
+        };
+        responses: {
+            /** @description Logo kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageDeleteBrandLogo: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logo kaldırıldı */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
     manageGetBrandSettings: {
         parameters: {
             query?: never;
@@ -15194,6 +15317,30 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    publicGetBrandLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                    "image/jpeg": string;
+                };
             };
             404: components["responses"]["NotFound"];
         };

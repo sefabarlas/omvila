@@ -327,6 +327,63 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
 
+  /api/v1/manage/brand/logo:
+    put:
+      tags: [manage-brand]
+      operationId: manageUploadBrandLogo
+      summary: Logo yükle ("Logo yükle")
+      description: |
+        Ayarlar › İşletme bilgileri › Marka kartındaki "Logo yükle" (design/ekranlar/salon-paneli/AyarlarIsletme.png). Dosya hemen kaydedilir;
+        "Değişiklikleri kaydet" beklenmez. PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel (guvenlik-kvkk.md § Dosya yükleme,
+        alan-modeli.md Brand.LogoUrl). Biçim dosyanın içeriğinden anlaşılır; dosya adına ve başlığa güvenilmez. Sunucu resmi yeniden kodlar
+        (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; logoUrl publicGetBrandLogo'yu gösterir.
+        Hatalar 400 validation_failed: errors.logo = [required] / [too_large] / [invalid_format] / [too_small].
+        Yanıt güncel Brand ve yeni ETag'dir. İzin: settings.manage.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BrandLogoUpload'
+      responses:
+        '200':
+          description: Logo kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+    delete:
+      tags: [manage-brand]
+      operationId: manageDeleteBrandLogo
+      summary: Logoyu kaldır
+      description: |
+        Logo kaldırılır, logoUrl null olur; rezervasyon sayfası ve uygulamalar baş harfleri gösterir. Logo yoksa da 200 döner.
+        İzin: settings.manage.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      responses:
+        '200':
+          description: Logo kaldırıldı
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
   /api/v1/manage/brand/settings:
     get:
       tags: [manage-brand]
@@ -4372,6 +4429,30 @@ paths:
             Location: { schema: { type: string } }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /api/v1/public/brand-logos/{fileName}:
+    get:
+      tags: [public-booking]
+      operationId: publicGetBrandLogo
+      summary: Marka logosu
+      description: |
+        Brand.logoUrl, PublicBrand.logoUrl ve diğer logoUrl alanlarının gösterdiği görsel. Oturum gerekmez. Adres her yüklemede değişir;
+        bu yüzden yanıt değişmez kabul edilir (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış dosya 404.
+        Canlıda ayrı alan adından sunulur (guvenlik-kvkk.md § Dosya yükleme).
+      parameters:
+        - name: fileName
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9a-f]{32}\.(png|jpg)$', example: 0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png }
+      responses:
+        '200':
+          description: Logo
+          content:
+            image/png:
+              schema: { type: string, format: binary }
+            image/jpeg:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /api/v1/public/branches/{branchId}/catalog:
     parameters:
       - $ref: '#/components/parameters/BranchIdPath'
@@ -7715,7 +7796,7 @@ components:
         industryCode: { $ref: '#/components/schemas/IndustryCode' }
         status: { type: string, enum: [Onboarding, Active, Suspended, Archived] }
         shortDescription: { type: [string, 'null'], maxLength: 160, example: 'Saç, bakım ve makyajda 12 yıllık deneyim.' }
-        logoUrl: { type: [string, 'null'] }
+        logoUrl: { type: [string, 'null'], description: 'Logonun herkese açık adresi (publicGetBrandLogo); logo yoksa null', example: 'https://api.omvila.com.tr/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png' }
         phone: { type: [string, 'null'] }
         email: { type: [string, 'null'], format: email }
         instagram: { type: [string, 'null'] }
@@ -7737,6 +7818,12 @@ components:
         legalName: { type: [string, 'null'], maxLength: 200 }
         taxOffice: { type: [string, 'null'], maxLength: 80 }
         taxNumber: { type: [string, 'null'], maxLength: 20 }
+    BrandLogoUpload:
+      type: object
+      description: '"Logo yükle" (multipart)'
+      required: [logo]
+      properties:
+        logo: { type: string, format: binary, description: 'PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel' }
     BrandSettings:
       type: object
       description: docs/alan/sureler-ve-ayarlar.md

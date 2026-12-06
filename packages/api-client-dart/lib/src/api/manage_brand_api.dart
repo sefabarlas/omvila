@@ -30,6 +30,85 @@ class ManageBrandApi {
 
   const ManageBrandApi(this._dio);
 
+  /// Logoyu kaldır
+  /// Logo kaldırılır, logoUrl null olur; rezervasyon sayfası ve uygulamalar baş harfleri gösterir. Logo yoksa da 200 döner. İzin: settings.manage. 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Brand] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Brand>> manageDeleteBrandLogo({ 
+    required String ifMatch,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/logo';
+    final _options = Options(
+      method: r'DELETE',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Brand? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<Brand, Brand>(rawData, 'Brand', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Brand>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Kaporanın gönderileceği hesap (Kapora ve IBAN)
   /// Ayarlar → Kapora ve IBAN (AyarlarOdeme) formu ve Randevu kuralları (Ayarlar) kapora bölümündeki \&quot;Kapora IBAN&#39;ı tanımlı · Defne Kaya · TR12 •••• 6789 01\&quot; özeti. Markada tek hesap vardır (tekil kaynak). Hesap hiç tanımlanmadıysa da 200 döner: configured &#x3D; false, alıcı, banka ve IBAN alanları yoktur; transferCodePrefix ve transferWindowMinutes varsayılanlarla (OMV, 120) gelir ki form varsayılanlarla açılsın. Bu durumda ETag W/\&quot;0\&quot; olur ve ilk PUT bu değerle gönderilir. IBAN&#39;ın tamamı bu uçtan hiç dönmez (ibanMasked + ibanLast4). Tam IBAN yalnız müşteriye, randevunun havale bilgisinde (DepositInstructions) gösterilir. İzin: settings.payment (yalnız Owner); diğer roller 403 forbidden. 
   ///
@@ -1075,6 +1154,108 @@ _responseData = rawData == null ? null : deserialize<PrivacySettings, PrivacySet
     }
 
     return Response<PrivacySettings>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Logo yükle (\&quot;Logo yükle\&quot;)
+  /// Ayarlar › İşletme bilgileri › Marka kartındaki \&quot;Logo yükle\&quot; (design/ekranlar/salon-paneli/AyarlarIsletme.png). Dosya hemen kaydedilir; \&quot;Değişiklikleri kaydet\&quot; beklenmez. PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel (guvenlik-kvkk.md § Dosya yükleme, alan-modeli.md Brand.LogoUrl). Biçim dosyanın içeriğinden anlaşılır; dosya adına ve başlığa güvenilmez. Sunucu resmi yeniden kodlar (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; logoUrl publicGetBrandLogo&#39;yu gösterir. Hatalar 400 validation_failed: errors.logo &#x3D; [required] / [too_large] / [invalid_format] / [too_small]. Yanıt güncel Brand ve yeni ETag&#39;dir. İzin: settings.manage. 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [logo] - PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Brand] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Brand>> manageUploadBrandLogo({ 
+    required String ifMatch,
+    required MultipartFile logo,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/logo';
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'multipart/form-data',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = FormData.fromMap(<String, dynamic>{
+        r'logo': logo,
+      });
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Brand? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<Brand, Brand>(rawData, 'Brand', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Brand>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
