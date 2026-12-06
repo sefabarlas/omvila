@@ -100,10 +100,6 @@
   cursor: pointer;
 }
 
-.camera:hover:not(:disabled) {
-  background: var(--zemin-secili);
-}
-
 .camera:focus-visible {
   outline: 2px solid var(--odak);
   outline-offset: 2px;
@@ -112,6 +108,10 @@
 .camera:disabled {
   cursor: default;
   opacity: 0.6;
+}
+
+.camera:hover:not(:disabled) {
+  background: var(--zemin-secili);
 }
 
 .photoText {
