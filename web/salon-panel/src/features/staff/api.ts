@@ -33,6 +33,31 @@ function useStaffInvalidation() {
     ]);
 }
 
+/** Personel fotoğrafı (T-159; sözleşme manageUploadStaffPhoto); kart, takvim ve rezervasyon sayfası photoUrl'yi okur. */
+export function useUploadStaffPhoto() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ staffId, version, file }: { staffId: string; version: string; file: File }) =>
+      unwrap(
+        api.PUT('/api/v1/manage/staff/{staffId}/photo', {
+          params: { path: { staffId }, header: ifMatch(version) },
+          // Üretilen tür ikiliyi string sayar; gövde FormData olarak gider.
+          body: { photo: file as unknown as string },
+          bodySerializer: (body) => {
+            const form = new FormData();
+            form.append('photo', body.photo as unknown as Blob);
+            return form;
+          },
+        }),
+      ),
+    onSuccess: async (detail) => {
+      queryClient.setQueryData(queryKeys.staffDetail(detail.id), detail);
+      await queryClient.invalidateQueries({ queryKey: queryKeys.staff(), exact: true });
+    },
+  });
+}
+
 /** Personel ekle (PersonelEkle); telefon verilirse üyelik Invited olur, davet SMS'i isteğe bağlı. */
 export function useCreateStaff() {
   const api = useApi();
