@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_isletme/shared/image_crop.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 
 import '../helpers/fake_api.dart';
@@ -16,7 +17,10 @@ import 'today_screen_test.dart' show tapCentered;
 // aynı sürüm), istemcide PNG/JPG ve 2 MB denetimi, sunucunun errors.photo
 // kodları Türkçe; 412'de sürüm yeniden okunur. Personel kaydı yoksa (404)
 // Profil başlığı Profilim'e götürmez. T-159 — Ayarlar › İşletme yalnız
-// settings.manage ile; logo manageGetBrand sürümüyle If-Match.
+// settings.manage ile; logo manageGetBrand sürümüyle If-Match. Ürün sahibi
+// kararı (6 Aralık 2026): seçimden sonra kare kırpma sayfası; Kaydet yükler,
+// Vazgeç yüklemez; kırpılan kaynak kenarı 400'den küçükse "en az 400" hatası
+// ve yükleme yok; fotoğraf JPEG (çerçeveyi doldurur), logo PNG (sığdırılır).
 void main() {
   const profilePath = '/api/v1/manage/me/profile';
   const photoPath =
@@ -66,6 +70,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Profilim'), findsOneWidget);
     return h;
+  }
+
+  /// Kırpma sayfası açık; Kaydet'e basar.
+  Future<void> cropAndSave(WidgetTester tester, String title) async {
+    await tester.pumpAndSettle();
+    expect(find.text(title), findsOneWidget);
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
   }
 
   Finder field(String label) => find.descendant(
@@ -232,13 +244,123 @@ void main() {
           staffDetailJson(photoUrl: 'https://img.test/p.jpg'),
         );
       await tapCentered(tester, find.text('Fotoğraf yükle'));
-      await tester.pumpAndSettle();
+      await cropAndSave(tester, 'Fotoğrafı kırpın');
+      final render = h.cropper.renders.single;
+      expect(render.target, CropTarget.photo);
+      // 1200 × 900 çerçeveyi doldurur: kırpılan kenar 900, büyütme yok.
+      expect(render.plan.outputSide, 900);
+      expect(render.plan.contentSide.round(), 900);
       final put = h.api.to('PUT', photoPath).single;
       expect(put.header('If-Match'), '7');
       expect(put.body! as String, contains('name="photo"'));
-      expect(put.body! as String, contains('filename="IMG_0001.png"'));
-      expect(put.body! as String, contains('image/png'));
+      expect(put.body! as String, contains('filename="IMG_0001.jpg"'));
+      expect(put.body! as String, contains('image/jpeg'));
       expect(find.text('Fotoğraf kaydedildi'), findsOneWidget);
+      expect(find.text('Fotoğrafı kırpın'), findsNothing);
+    });
+
+    testWidgets('kırpma sayfası: başlık, yönerge, erişilebilirlik etiketi', (
+      tester,
+    ) async {
+      final h = await openMyProfile(tester);
+      h.imagePicker = () async => png();
+      await tapCentered(tester, find.text('Fotoğraf yükle'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fotoğrafı kırpın'), findsOneWidget);
+      expect(find.text('Vazgeç'), findsOneWidget);
+      expect(
+        find.text(
+          'Sürükleyerek konumlayın, iki parmakla yakınlaştırın. '
+          'Fotoğrafınız yuvarlak görünür.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.bySemanticsLabel('Kırpma alanı'), findsOneWidget);
+    });
+
+    testWidgets('kırpma sayfasında Vazgeç: yüklemez, Profilim kalır', (
+      tester,
+    ) async {
+      final h = await openMyProfile(tester);
+      h.imagePicker = () async => png();
+      await tapCentered(tester, find.text('Fotoğraf yükle'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fotoğrafı kırpın'), findsNothing);
+      expect(find.text('Yalnız size ait bilgiler.'), findsOneWidget);
+      expect(h.cropper.renders, isEmpty);
+      expect(h.api.to('PUT', photoPath), isEmpty);
+    });
+
+    testWidgets('kırpılan kenar 400 altı: hata, büyütme ve yükleme yok', (
+      tester,
+    ) async {
+      final h = await openMyProfile(tester);
+      h
+        ..imagePicker = (() async => png())
+        ..cropper.decodedSize = const Size(380, 300);
+      await tapCentered(tester, find.text('Fotoğraf yükle'));
+      await cropAndSave(tester, 'Fotoğrafı kırpın');
+      expect(
+        find.text('Fotoğraf en az 400 × 400 piksel olmalı.'),
+        findsOneWidget,
+      );
+      expect(find.text('Fotoğrafı kırpın'), findsOneWidget);
+      expect(h.cropper.renders, isEmpty);
+      expect(h.api.to('PUT', photoPath), isEmpty);
+    });
+
+    testWidgets('iki parmakla yakınlaştırma 400 altına inerse hata', (
+      tester,
+    ) async {
+      final h = await openMyProfile(tester);
+      h
+        ..imagePicker = (() async => png())
+        ..cropper.decodedSize = const Size(800, 800);
+      await tapCentered(tester, find.text('Fotoğraf yükle'));
+      await tester.pumpAndSettle();
+      final center = tester.getCenter(find.bySemanticsLabel('Kırpma alanı'));
+      final a = await tester.startGesture(center - const Offset(40, 0));
+      final b = await tester.startGesture(
+        center + const Offset(40, 0),
+        pointer: 2,
+      );
+      await tester.pump();
+      await a.moveTo(center - const Offset(130, 0));
+      await b.moveTo(center + const Offset(130, 0));
+      await tester.pump();
+      await a.up();
+      await b.up();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Fotoğraf en az 400 × 400 piksel olmalı.'),
+        findsOneWidget,
+      );
+      expect(h.api.to('PUT', photoPath), isEmpty);
+    });
+
+    testWidgets('sürükleme kırpılan bölgeyi kaydırır', (tester) async {
+      final h = await openMyProfile(tester);
+      h
+        ..imagePicker = (() async => png())
+        ..api.reply('PUT', photoPath, staffDetailJson());
+      await tapCentered(tester, find.text('Fotoğraf yükle'));
+      await tester.pumpAndSettle();
+      // 1200 × 900: yatayda 300 kaynak pikseli taşar; sağa sürükleyince sol
+      // kenara dayanır.
+      await tester.drag(
+        find.bySemanticsLabel('Kırpma alanı'),
+        const Offset(300, 0),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      final rect = h.cropper.renders.single.plan.imageRect;
+      expect(rect.left, closeTo(0, 1e-6));
+      expect(h.api.to('PUT', photoPath), hasLength(1));
     });
 
     testWidgets('vazgeçilirse istek gitmez', (tester) async {
@@ -258,14 +380,34 @@ void main() {
         await tapCentered(tester, find.text('Fotoğraf yükle'));
         await tester.pumpAndSettle();
         expect(find.text('Fotoğraf PNG veya JPG olmalı.'), findsOneWidget);
+        expect(find.text('Fotoğrafı kırpın'), findsNothing);
         expect(h.api.to('PUT', photoPath), isEmpty);
       });
 
-      testWidgets('2 MB üstü istemcide durur', (tester) async {
+      testWidgets('çözülemeyen dosya: biçim hatası, kırpma açılmaz', (
+        tester,
+      ) async {
         final h = await openMyProfile(tester);
-        h.imagePicker = () async => png(size: ImageUploadLimits.maxBytes + 1);
+        h
+          ..imagePicker = (() async => png())
+          ..cropper.failDecode = true;
         await tapCentered(tester, find.text('Fotoğraf yükle'));
         await tester.pumpAndSettle();
+        expect(find.text('Fotoğraf PNG veya JPG olmalı.'), findsOneWidget);
+        expect(find.text('Fotoğrafı kırpın'), findsNothing);
+        expect(h.api.to('PUT', photoPath), isEmpty);
+      });
+
+      testWidgets('kırpılan çıktı 2 MB üstüyse istemcide durur', (
+        tester,
+      ) async {
+        final h = await openMyProfile(tester);
+        h
+          ..imagePicker = (() async => png())
+          ..cropper.renderResult = (Uint8List(ImageUploadLimits.maxBytes + 1)
+            ..setAll(0, const [0xFF, 0xD8, 0xFF]));
+        await tapCentered(tester, find.text('Fotoğraf yükle'));
+        await cropAndSave(tester, 'Fotoğrafı kırpın');
         expect(find.text('Fotoğraf en fazla 2 MB olabilir.'), findsOneWidget);
         expect(h.api.to('PUT', photoPath), isEmpty);
       });
@@ -281,7 +423,7 @@ void main() {
             },
           }, status: 400);
         await tapCentered(tester, find.text('Fotoğraf yükle'));
-        await tester.pumpAndSettle();
+        await cropAndSave(tester, 'Fotoğrafı kırpın');
         expect(
           find.text('Fotoğraf en az 400 × 400 piksel olmalı.'),
           findsOneWidget,
@@ -297,7 +439,7 @@ void main() {
           }, status: 412);
         final before = h.api.to('GET', profilePath).length;
         await tapCentered(tester, find.text('Fotoğraf yükle'));
-        await tester.pumpAndSettle();
+        await cropAndSave(tester, 'Fotoğrafı kırpın');
         expect(find.text(staleRecordMessage), findsOneWidget);
         expect(h.api.to('GET', profilePath).length, greaterThan(before));
       });
@@ -376,7 +518,7 @@ void main() {
           brandJson(version: '4', logoUrl: 'https://img.test/l2.png'),
         );
       await tapCentered(tester, find.text('Logoyu değiştir'));
-      await tester.pumpAndSettle();
+      await cropAndSave(tester, 'Logoyu kırpın');
       expect(h.api.to('PUT', logoPath).single.header('If-Match'), '3');
       expect(find.text('Logo kaydedildi'), findsOneWidget);
     });
@@ -434,10 +576,12 @@ void main() {
         );
       final sessions = h.api.to('GET', '/api/v1/manage/session').length;
       await tapCentered(tester, find.text('Logo yükle'));
-      await tester.pumpAndSettle();
+      await cropAndSave(tester, 'Logoyu kırpın');
       final put = h.api.to('PUT', logoPath).single;
       expect(put.header('If-Match'), '3');
       expect(put.body! as String, contains('name="logo"'));
+      expect(put.body! as String, contains('filename="IMG_0001.png"'));
+      expect(put.body! as String, contains('image/png'));
       expect(find.text('Logo kaydedildi'), findsOneWidget);
       expect(
         h.api.to('GET', '/api/v1/manage/session').length,
@@ -445,15 +589,65 @@ void main() {
       );
     });
 
-    testWidgets('logo hataları: istemci ve sunucu', (tester) async {
+    testWidgets('geniş logo sığdırılır: dolgu saydam, kenar 1024', (
+      tester,
+    ) async {
       final h = await openSettings(tester);
-      h.imagePicker = () async => png(size: ImageUploadLimits.maxBytes + 1);
+      h
+        ..imagePicker = (() async => png())
+        ..cropper.decodedSize = const Size(1600, 400)
+        ..api.reply('GET', brandPath, brandJson())
+        ..api.reply('PUT', logoPath, brandJson(version: '4'));
       await tapCentered(tester, find.text('Logo yükle'));
       await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'Sürükleyerek konumlayın, iki parmakla yakınlaştırın. Geniş logo '
+          'sığsın diye uzaklaştırabilirsiniz; boş kalan alan saydam olur.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      final render = h.cropper.renders.single;
+      expect(render.target, CropTarget.logo);
+      expect(render.plan.outputSide, 1024);
+      expect(render.plan.imageRect.width, closeTo(1024, 1e-6));
+      expect(render.plan.imageRect.height, closeTo(256, 1e-6));
+      expect(h.api.to('PUT', logoPath), hasLength(1));
+    });
+
+    testWidgets('küçük logo: dolgu sayılmaz, en az 400 hatası', (
+      tester,
+    ) async {
+      final h = await openSettings(tester);
+      h
+        ..imagePicker = (() async => png())
+        ..cropper.decodedSize = const Size(300, 120);
+      await tapCentered(tester, find.text('Logo yükle'));
+      await cropAndSave(tester, 'Logoyu kırpın');
+      expect(find.text('Logo en az 400 × 400 piksel olmalı.'), findsOneWidget);
+      expect(h.cropper.renders, isEmpty);
+      expect(h.api.to('PUT', logoPath), isEmpty);
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(find.text('Logo yükle'), findsOneWidget);
+      expect(h.api.to('PUT', logoPath), isEmpty);
+    });
+
+    testWidgets('logo hataları: istemci ve sunucu', (tester) async {
+      final h = await openSettings(tester);
+      h
+        ..imagePicker = (() async => png())
+        ..cropper.renderResult = (Uint8List(ImageUploadLimits.maxBytes + 1)
+          ..setAll(0, const [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]));
+      await tapCentered(tester, find.text('Logo yükle'));
+      await cropAndSave(tester, 'Logoyu kırpın');
       expect(find.text('Logo en fazla 2 MB olabilir.'), findsOneWidget);
       expect(h.api.to('PUT', logoPath), isEmpty);
 
       h
+        ..cropper.renderResult = null
         ..imagePicker = (() async => png())
         ..api.reply('GET', brandPath, brandJson())
         ..api.reply('PUT', logoPath, {
@@ -463,7 +657,7 @@ void main() {
           },
         }, status: 400);
       await tapCentered(tester, find.text('Logo yükle'));
-      await tester.pumpAndSettle();
+      await cropAndSave(tester, 'Logoyu kırpın');
       expect(find.text('Logo PNG veya JPG olmalı.'), findsOneWidget);
     });
   });

@@ -4,6 +4,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
+import 'package:omvila_isletme/shared/image_crop.dart';
+import 'package:omvila_isletme/shared/image_crop_screen.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
@@ -122,14 +124,19 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen> {
   }
 
   Future<void> _pickPhoto(MyProfile profile) async {
-    final image = await ref.read(imagePickerProvider)();
-    if (image == null || !mounted) {
+    final picked = await pickAndCropImage(context, ref, CropTarget.photo);
+    if (!mounted) {
       return;
     }
 
-    final local = localImageProblem(image);
+    final local = picked.problem;
     if (local != null) {
       setState(() => _photoError = imageUploadMessage('Fotoğraf', local));
+      return;
+    }
+
+    final image = picked.image;
+    if (image == null) {
       return;
     }
 

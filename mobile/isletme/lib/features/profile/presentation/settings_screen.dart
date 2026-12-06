@@ -5,6 +5,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
+import 'package:omvila_isletme/shared/image_crop.dart';
+import 'package:omvila_isletme/shared/image_crop_screen.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 import 'package:omvila_isletme/shared/tema_tercihi_controller.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -176,14 +178,19 @@ class _BrandLogoCardState extends ConsumerState<_BrandLogoCard> {
   }
 
   Future<void> _upload() async {
-    final image = await ref.read(imagePickerProvider)();
-    if (image == null || !mounted) {
+    final picked = await pickAndCropImage(context, ref, CropTarget.logo);
+    if (!mounted) {
       return;
     }
 
-    final local = localImageProblem(image);
+    final local = picked.problem;
     if (local != null) {
       setState(() => _error = imageUploadMessage('Logo', local));
+      return;
+    }
+
+    final image = picked.image;
+    if (image == null) {
       return;
     }
 

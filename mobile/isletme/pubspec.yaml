@@ -22,6 +22,9 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   flutter_svg: ^2.5.0
   go_router: ^18.1.4
+  # Kırpılan Profilim fotoğrafını JPEG'e kodlamak için (dart:ui yalnız PNG kodlar). Saf Dart, yerel kod
+  # yok; çözme ve çizim dart:ui'da, bu paket yalnız encodeJpg için.
+  image: ^4.13.1
   # Profilim fotoğrafı ve Ayarlar › İşletme logosu (T-160): galeriden seçim. Flutter ekibinin resmi
   # paketi; iOS'ta PHPicker, Android'de sistem fotoğraf seçicisi (izin istemez).
   image_picker: ^1.2.4
