@@ -16,7 +16,9 @@ import 'today_screen_test.dart' show tapCentered;
 // Idempotency-Key; slot_taken asla geçilmez; çalışma saati dışı onayla
 // tekrar), manageSearchSlots (dolu saat üstü çizili; tarih "yyyy-aa-gg"),
 // roller-yetkiler.md (personel yalnız kendine randevu ekler), salt okunur
-// abonelikte yeni randevu pasif (mobile/isletme/AGENTS.md).
+// abonelikte yeni randevu pasif (mobile/isletme/AGENTS.md). "Kapora iste"
+// (B4, acik-sorular.md T-161): IBAN, kanal, tekrar ve telefon koşulu, tutar
+// önerisi ve sınırı, kapora isterken SMS kapatılamaz.
 void main() {
   const slotsPath = '/api/v1/manage/branches/$branchId/availability/slots';
   const createPath = '/api/v1/manage/appointments';
@@ -25,6 +27,7 @@ void main() {
     WidgetTester tester, {
     Map<String, Object?>? session,
     FutureOr<FakeResponse> Function()? services,
+    bool depositAvailable = false,
     bool settle = true,
     bool viaRoute = false,
   }) async {
@@ -39,6 +42,11 @@ void main() {
       )
       ..reply('GET', '/api/v1/manage/staff', staffJson())
       ..reply('GET', '/api/v1/manage/customers', customersJson())
+      ..reply(
+        'GET',
+        '/api/v1/manage/brand/settings',
+        brandSettingsJson(depositAvailable: depositAvailable),
+      )
       ..on('POST', slotsPath, (r) {
         final items = (r.body! as Map)['items'] as List;
         final staffId = (items.first as Map)['staffId'] as String?;
@@ -288,5 +296,143 @@ void main() {
       find.widgetWithText(OmvilaButon, 'Oluştur'),
     );
     expect(create.onPressed, isNull);
+  });
+
+  /// Saç kesimi 150 ₺ kaporalı (hizmet ayarı).
+  FakeResponse depositServices() {
+    final json = servicesJson();
+    final items = [...json['items']! as List<Object?>];
+    items[0] = {
+      ...items[0]! as Map<String, Object?>,
+      'deposit': {
+        'mode': 'Always',
+        'amount': {'amountMinor': 15000, 'currency': 'TRY'},
+      },
+    };
+    return FakeResponse(200, {'items': items});
+  }
+
+  SwitchListTile switchTile(WidgetTester tester, String title) =>
+      tester.widget<SwitchListTile>(
+        find.widgetWithText(SwitchListTile, title, skipOffstage: false),
+      );
+
+  testWidgets('kapora: IBAN yoksa anahtar pasif ve nedeni yazar', (
+    tester,
+  ) async {
+    await openForm(tester);
+    await fill(tester);
+    expect(switchTile(tester, 'Kapora iste').onChanged, isNull);
+    expect(
+      find.text('Kapora istenemiyor · IBAN tanımlı değil', skipOffstage: false),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('kapora: önerilen tutar, SMS kapatılamaz, gövdede deposit', (
+    tester,
+  ) async {
+    final h = await openForm(
+      tester,
+      services: depositServices,
+      depositAvailable: true,
+    );
+    h.api
+      ..on(
+        'POST',
+        createPath,
+        (_) => FakeResponse(201, {
+          'appointment': confirmedJson(),
+          'skippedOccurrences': <String>[],
+        }),
+      )
+      ..reply(
+        'GET',
+        '/api/v1/manage/appointments/$confirmedId',
+        confirmedJson(),
+      );
+    await fill(tester);
+    await tester.tap(find.text('Müşteriye SMS gönder', skipOffstage: false));
+    await tester.pump();
+    expect(switchTile(tester, 'Müşteriye SMS gönder').value, isFalse);
+
+    await tester.ensureVisible(find.text('Kapora iste', skipOffstage: false));
+    await tester.tap(find.text('Kapora iste'));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<TextField>(find.widgetWithText(TextField, 'Kapora tutarı'))
+          .controller!
+          .text,
+      '150',
+    );
+    expect(find.text('Hizmetin kapora ayarından önerildi'), findsOneWidget);
+    final sms = switchTile(tester, 'Müşteriye SMS gönder');
+    expect(sms.value, isTrue);
+    expect(sms.onChanged, isNull);
+    expect(
+      find.text('Saç kesimi · Defne · 450\u00a0₺ · Kapora 150\u00a0₺'),
+      findsOneWidget,
+    );
+
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Kapora tutarı'),
+      '100',
+    );
+    await tester.pump();
+    await tester.tap(find.text('Oluştur'));
+    await tester.pumpAndSettle();
+    final body = h.api.to('POST', createPath).single.body! as Map;
+    expect(body['deposit'], {
+      'amount': {'amountMinor': 10000, 'currency': 'TRY'},
+    });
+    expect(body['notifyCustomer'], isTrue);
+  });
+
+  testWidgets('kapora: toplamı aşan tutarda hata, Oluştur pasif', (
+    tester,
+  ) async {
+    await openForm(tester, depositAvailable: true);
+    await fill(tester);
+    await tester.ensureVisible(find.text('Kapora iste', skipOffstage: false));
+    await tester.tap(find.text('Kapora iste'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Hizmetin kapora ayarı yok; tutarı girin'),
+      findsOneWidget,
+    );
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Kapora tutarı'),
+      '500',
+    );
+    await tester.pump();
+    expect(find.text('Kapora randevu tutarını geçemez.'), findsOneWidget);
+    final create = tester.widget<OmvilaButon>(
+      find.widgetWithText(OmvilaButon, 'Oluştur'),
+    );
+    expect(create.onPressed, isNull);
+  });
+
+  testWidgets('kapora: Kapıdan ve tekrarda pasif, nedeni yazar', (
+    tester,
+  ) async {
+    await openForm(tester, depositAvailable: true);
+    await fill(tester);
+    await tapCentered(tester, find.text('Her hafta', skipOffstage: false));
+    await tester.pump();
+    expect(switchTile(tester, 'Kapora iste').onChanged, isNull);
+    expect(
+      find.text('Tekrarlayan randevuda kapora istenmez.', skipOffstage: false),
+      findsOneWidget,
+    );
+    await tapCentered(tester, find.text('Kapıdan', skipOffstage: false));
+    await tester.pump();
+    expect(
+      find.text(
+        'Kapıdan gelen randevuda kapora istenmez.',
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
   });
 }
