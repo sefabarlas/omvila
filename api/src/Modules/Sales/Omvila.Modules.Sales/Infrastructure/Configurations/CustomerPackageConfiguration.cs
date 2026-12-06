@@ -30,5 +30,7 @@ internal sealed class CustomerPackageConfiguration : IEntityTypeConfiguration<Cu
         builder.HasIndex(x => new { x.BrandId, x.BrandCustomerId });
         builder.HasIndex(x => new { x.BrandId, x.PackageId });
         builder.HasIndex(x => new { x.Status, x.ExpiresOn });
+        // Devirle açılan paketten devredene (T-164).
+        builder.HasIndex(x => new { x.BrandId, x.TransferredFromCustomerPackageId }).HasFilter("transferred_from_customer_package_id IS NOT NULL");
     }
 }

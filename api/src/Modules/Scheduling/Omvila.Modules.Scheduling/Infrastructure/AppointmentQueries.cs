@@ -141,6 +141,28 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
             .ToDictionaryAsync(a => a.Id, a => a.StartUtc, ct);
     }
 
+    // Kural: sözleşme PackageSessionUsageView (staffName, isNoShow); T-164
+    public async Task<IReadOnlyDictionary<Guid, PackageUsageContext>> GetPackageUsageContextsAsync(
+        Guid brandId, IReadOnlyCollection<Guid> appointmentItemIds, CancellationToken ct)
+    {
+        if (appointmentItemIds.Count == 0)
+        {
+            return new Dictionary<Guid, PackageUsageContext>();
+        }
+
+        var rows = await (from item in db.AppointmentItems.AsNoTracking()
+                          join appointment in db.Appointments.AsNoTracking() on item.AppointmentId equals appointment.Id
+                          where appointment.BrandId == brandId && appointmentItemIds.Contains(item.Id)
+                          select new { item.Id, item.AppointmentId, item.StaffId, appointment.StartUtc, appointment.Status })
+            .ToListAsync(ct);
+        var staff = await tenants.GetStaffCardsAsync(brandId, [.. rows.Where(r => r.StaffId is not null).Select(r => r.StaffId!.Value).Distinct()], ct);
+        return rows.ToDictionary(r => r.Id, r => new PackageUsageContext(
+            r.AppointmentId,
+            r.StartUtc,
+            r.StaffId is { } staffId && staff.TryGetValue(staffId, out var card) ? card.FullName : null,
+            r.Status == AppointmentStatus.NoShow));
+    }
+
     public async Task<AppointmentNotificationInfo?> GetNotificationInfoAsync(Guid brandId, Guid appointmentId, CancellationToken ct)
     {
         var appointment = await db.Appointments.AsNoTracking().Include(a => a.Items)

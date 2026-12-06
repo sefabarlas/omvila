@@ -6,7 +6,7 @@ namespace Omvila.Modules.Sales.Domain;
 /// <summary>
 /// Müşterinin satın aldığı paket (alan-modeli.md § CustomerPackage; durum-makinesi.md § 5). Satışta tanımın adı, fiyatı, içeriği
 /// ve şube kuralı kopyalanır; son kullanma günü satış günü + geçerlilik (şubenin yerel takvimi). Durum: Active → Expired (günlük
-/// iş) | Refunded ("İade et"). Kalan seans defterden hesaplanır.
+/// iş) | Refunded ("İade et") | Transferred ("Paketi devret", T-164). Kalan seans defterden hesaplanır.
 /// </summary>
 internal sealed class CustomerPackage
 {
@@ -50,7 +50,20 @@ internal sealed class CustomerPackage
 
     public CustomerPackageStatus Status { get; private set; }
 
+    /// <summary>Satışta tanımdan kopyalanan "Başka müşteriye devredilebilir" (T-164).</summary>
+    public bool IsTransferable { get; private set; }
+
     public Guid? TransferredToBrandCustomerId { get; private set; }
+
+    /// <summary>Devirle açılan pakette devreden müşteri paketi; satış değildir (kasa, satış primi, satış sayısı yok).</summary>
+    public Guid? TransferredFromCustomerPackageId { get; private set; }
+
+    /// <summary>Devredilen seans sayısı (devreden ve devralan pakette).</summary>
+    public int? TransferredSessionCount { get; private set; }
+
+    public Instant? TransferredUtc { get; private set; }
+
+    public Guid? TransferredByUserId { get; private set; }
 
     public long? RefundedAmountMinor { get; private set; }
 
@@ -113,6 +126,7 @@ internal sealed class CustomerPackage
             PricePaidMinor = package.PriceMinor,
             CurrencyCode = package.CurrencyCode,
             IsAvailableAllBranches = package.IsAvailableAllBranches,
+            IsTransferable = package.IsTransferable,
             PurchasedUtc = now,
             ExpiresOn = saleDate.PlusDays(package.ValidityDays),
             SoldByStaffId = soldByStaffId,
@@ -151,14 +165,74 @@ internal sealed class CustomerPackage
     }
 
     /// <summary>
+    /// "Paketi devret" (T-164): devredilebilir, Active ve son günü geçmemiş paketin kalan seansları aynı markadaki başka müşteriye yeni
+    /// Active paket olarak geçer (kalem başına kalan seans; ad, son gün, şube kuralı ve satan personel aynı). Yeni paketin ödenen tutarı
+    /// seans payı × devredilen seans olduğundan seans payı (prim tabanı, W2) değişmez. Bu paket Transferred olur; ayrılmış seanslı
+    /// randevular bu pakette kalır. Koşul tutmazsa 409 invalid_state_transition.
+    /// </summary>
+    /// <param name="ids">Kimlik üretici.</param>
+    /// <param name="toBrandCustomerId">Devralan müşteri kartı (çağıran aynı markada olduğunu ve farklı olduğunu denetler).</param>
+    /// <param name="remainingByItem">Kalem başına kalan seans (defterden).</param>
+    /// <param name="today">Satıldığı şubenin yerel bugünü.</param>
+    /// <param name="userId">İşlemi yapan kullanıcı.</param>
+    /// <param name="now">An.</param>
+    // Kural: durum-makinesi.md § 5 (Active → Transferred); sözleşme manageTransferCustomerPackage
+    public Result<CustomerPackage> Transfer(
+        IIdGenerator ids, Guid toBrandCustomerId, IReadOnlyDictionary<Guid, int> remainingByItem, LocalDate today, Guid? userId, Instant now)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        ArgumentNullException.ThrowIfNull(remainingByItem);
+        var remaining = _items.Select(i => (Item: i, Count: remainingByItem.GetValueOrDefault(i.Id))).Where(x => x.Count > 0).ToList();
+        var total = remaining.Sum(x => x.Count);
+        if (!IsTransferable || Status != CustomerPackageStatus.Active || ExpiresOn < today || total == 0 || toBrandCustomerId == BrandCustomerId)
+        {
+            return Error.Conflict(ErrorCodes.InvalidStateTransition);
+        }
+
+        var target = new CustomerPackage
+        {
+            Id = ids.New(),
+            BrandId = BrandId,
+            BranchId = BranchId,
+            BrandCustomerId = toBrandCustomerId,
+            PackageId = PackageId,
+            PackageNameSnapshot = PackageNameSnapshot,
+            PricePaidMinor = SessionShareMinor * total,
+            CurrencyCode = CurrencyCode,
+            IsAvailableAllBranches = IsAvailableAllBranches,
+            IsTransferable = IsTransferable,
+            PurchasedUtc = now,
+            ExpiresOn = ExpiresOn,
+            SoldByStaffId = SoldByStaffId,
+            SoldByUserId = userId,
+            Status = CustomerPackageStatus.Active,
+            TransferredFromCustomerPackageId = Id,
+            TransferredSessionCount = total,
+            TransferredUtc = now,
+            TransferredByUserId = userId,
+        };
+        foreach (var (item, count) in remaining.OrderBy(x => x.Item.SeqNo))
+        {
+            target._items.Add(CustomerPackageItem.Create(ids.New(), BrandId, target.Id, item.SeqNo, item.ServiceId, count));
+        }
+
+        Status = CustomerPackageStatus.Transferred;
+        TransferredToBrandCustomerId = toBrandCustomerId;
+        TransferredSessionCount = total;
+        TransferredUtc = now;
+        TransferredByUserId = userId;
+        return target;
+    }
+
+    /// <summary>
     /// "İade et" (S-10, W9): salon iadeyi kendisi yapar, tutarı elle girer. Yalnız Active veya Expired (değilse 409
     /// invalid_state_transition); tutar 0 &lt; tutar ≤ ödenen (değilse 400 <c>errors.amount = [out_of_range]</c>). Kalan seanslar
-    /// kullanılamaz.
+    /// kullanılamaz. Devirle açılan paketin tahsilatı yoktur, iade edilemez (409; T-164).
     /// </summary>
     // Kural: durum-makinesi.md § 5 (→ Refunded); sözleşme manageRefundCustomerPackage
     public Result Refund(Money amount, string? note, Guid? userId, Instant now)
     {
-        if (Status is not (CustomerPackageStatus.Active or CustomerPackageStatus.Expired))
+        if (Status is not (CustomerPackageStatus.Active or CustomerPackageStatus.Expired) || TransferredFromCustomerPackageId is not null)
         {
             return Error.Conflict(ErrorCodes.InvalidStateTransition);
         }

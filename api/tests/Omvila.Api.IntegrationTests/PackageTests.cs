@@ -561,9 +561,139 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<long>("SELECT count(*) FROM sales.payments")).ShouldBe(1);
     }
 
+    // Kural: S-09 (salon Gelmedi'de yanan seansı elle geri verir), T-164; sözleşme manageRestorePackageSession.
+    [Fact]
+    public async Task RestoreSession_OnlyNoShowUsage_WritesLedgerAndAudit()
+    {
+        var package = await CreatePackageAsync("Fön paketi", 150000, 10, saleCommissionPercent: 10);
+        var sold = await SellAsync(package, "Card");
+        var id = sold.Body.GetProperty("id").GetString()!;
+        var packageItem = sold.Body.GetProperty("items")[0].GetProperty("customerPackageItemId").GetString()!;
+        var token = await VerifyAsync(CustomerPhone);
+        (await BookAsync(token, FridayAt1430, packageItem)).Status.ShouldBe(201);
+        var card = (await CardAsync()).GetProperty("items")[0];
+        var usage = card.GetProperty("usages")[0];
+        var usageId = usage.GetProperty("usageId").GetString()!;
+        usage.GetProperty("isNoShow").GetBoolean().ShouldBeFalse();
+        var path = $"/api/v1/manage/customer-packages/{id}/session-usages/{usageId}/restore";
+
+        var notNoShow = await _api.SendAsync(HttpMethod.Post, path, null, _token, Headers(card.GetProperty("version").GetString()));
+        notNoShow.Status.ShouldBe(409, notNoShow.Body.ToString());
+        notNoShow.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
+
+        _factory.Clock.Advance(Duration.FromDays(3));
+        await _api.RunJobAsync(ManageApi.MarkNoShowsJob);
+        card = (await CardAsync()).GetProperty("items")[0];
+        card.GetProperty("remainingSessions").GetInt32().ShouldBe(9);
+        card.GetProperty("usages")[0].GetProperty("isNoShow").GetBoolean().ShouldBeTrue();
+        card.GetProperty("usages")[0].GetProperty("staffName").GetString().ShouldNotBeNullOrEmpty();
+        var etag = card.GetProperty("version").GetString();
+
+        var staff = await _api.AddMemberAndSignInAsync(_token, "+905382741905", "Staff", _merkez);
+        (await _api.SendAsync(HttpMethod.Post, path, null, staff, Headers(etag))).Status.ShouldBe(403);
+        (await _api.SendAsync(HttpMethod.Post, path, null, _token, Headers("W/\"1\""))).Status.ShouldBe(412);
+        var other = await _api.SignupAsync("+905427771122", "Berber Can");
+        (await _api.SendAsync(HttpMethod.Post, path, null, other, Headers(etag))).Status.ShouldBe(404);
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customer-packages/{id}/session-usages/0193a8f0-0000-7000-8000-00000000aa02/restore",
+            null, _token, Headers(etag))).Status.ShouldBe(404);
+
+        var restored = await _api.SendAsync(HttpMethod.Post, path, null, _token, Headers(etag));
+
+        restored.Status.ShouldBe(200, restored.Body.ToString());
+        string.Equals(restored.ETag, etag, StringComparison.Ordinal).ShouldBeFalse();
+        restored.Body.GetProperty("remainingSessions").GetInt32().ShouldBe(10);
+        var back = restored.Body.GetProperty("usages")[0];
+        back.GetProperty("revertReason").GetString().ShouldBe("RestoredBySalon");
+        back.GetProperty("revertedUtc").GetString().ShouldBe(Iso(_factory.Clock.GetCurrentInstant()));
+        (await _api.ScalarAsync<string>("SELECT changes->>'operation' FROM platform.audit_logs WHERE entity_type = 'CustomerPackage'")).ShouldBe("restore_session");
+
+        var again = await _api.SendAsync(HttpMethod.Post, path, null, _token, Headers(restored.ETag));
+        again.Status.ShouldBe(409);
+        again.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
+    }
+
+    // Kural: durum-makinesi.md § 5 (Active → Transferred), T-164; sözleşme manageTransferCustomerPackage.
+    [Fact]
+    public async Task Transfer_MovesRemainingSessions_ToAnotherCustomerOfTheBrand()
+    {
+        var package = await CreatePackageAsync("Fön paketi", 150000, 10, saleCommissionPercent: 10, isTransferable: true);
+        var sold = await SellAsync(package, "Card");
+        var id = sold.Body.GetProperty("id").GetString()!;
+        var packageItem = sold.Body.GetProperty("items")[0].GetProperty("customerPackageItemId").GetString()!;
+        sold.Body.GetProperty("isTransferable").GetBoolean().ShouldBeTrue();
+        (await BookAsync(await VerifyAsync(CustomerPhone), FridayAt1430, packageItem)).Status.ShouldBe(201);
+        var target = (await PostAsync("/api/v1/manage/customers", new { fullName = "Merve Yıldız", phone = "0533 111 22 19" })).Body.GetProperty("id").GetString()!;
+        var path = $"/api/v1/manage/customer-packages/{id}/transfer";
+        var etag = (await CardAsync()).GetProperty("items")[0].GetProperty("version").GetString();
+
+        var key = Key();
+        var moved = await _api.SendAsync(HttpMethod.Post, path, new { toBrandCustomerId = target }, _token, Headers(etag, key));
+        var replay = await _api.SendAsync(HttpMethod.Post, path, new { toBrandCustomerId = target }, _token, Headers(etag, key));
+
+        moved.Status.ShouldBe(200, moved.Body.ToString());
+        moved.Body.GetProperty("status").GetString().ShouldBe("Transferred");
+        moved.Body.GetProperty("remainingSessions").GetInt32().ShouldBe(0);
+        moved.Body.GetProperty("transferredSessions").GetInt32().ShouldBe(9);
+        moved.Body.GetProperty("transferredTo").GetProperty("brandCustomerId").GetString().ShouldBe(target);
+        moved.Body.GetProperty("transferredUtc").GetString().ShouldBe(Iso(_factory.Clock.GetCurrentInstant()));
+        replay.Headers!["Idempotent-Replayed"].ShouldBe("true");
+        (await _api.ScalarAsync<long>("SELECT count(*) FROM sales.customer_packages")).ShouldBe(2);
+
+        var received = (await _api.GetAsync($"/api/v1/manage/customers/{target}/packages", _token)).Body.GetProperty("items").EnumerateArray().ShouldHaveSingleItem();
+        received.GetProperty("status").GetString().ShouldBe("Active");
+        received.GetProperty("remainingSessions").GetInt32().ShouldBe(9);
+        received.GetProperty("totalSessions").GetInt32().ShouldBe(9);
+        received.GetProperty("expiresOn").GetString().ShouldBe(sold.Body.GetProperty("expiresOn").GetString());
+        received.GetProperty("transferredFrom").GetProperty("brandCustomerId").GetString().ShouldBe(_customer);
+        received.GetProperty("usages").GetArrayLength().ShouldBe(0);
+        (await _api.ScalarAsync<long>("SELECT count(*) FROM sales.payments")).ShouldBe(1, "devir para kaydetmez");
+        (await _api.ScalarAsync<long>("SELECT count(*) FROM sales.commission_entries")).ShouldBe(1, "devir prim yazmaz");
+        (await _api.ScalarAsync<string>("SELECT changes->>'operation' FROM platform.audit_logs WHERE entity_type = 'CustomerPackage'")).ShouldBe("transfer");
+
+        var definition = (await _api.GetAsync($"/api/v1/manage/packages/{package}", _token)).Body;
+        definition.GetProperty("soldCount").GetInt32().ShouldBe(1, "devralınan paket satış sayılmaz");
+        definition.GetProperty("activeCount").GetInt32().ShouldBe(1);
+
+        var refund = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customer-packages/{id}/refund", new { amount = Amount(1000) }, _token, Headers(moved.ETag, Key()));
+        refund.Status.ShouldBe(409);
+        var refundReceived = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customer-packages/{received.GetProperty("id").GetString()}/refund", new { amount = Amount(1000) }, _token,
+            Headers(received.GetProperty("version").GetString(), Key()));
+        refundReceived.Status.ShouldBe(409, "devralınan paketin tahsilatı yok");
+        var twice = await _api.SendAsync(HttpMethod.Post, path, new { toBrandCustomerId = target }, _token, Headers(moved.ETag, Key()));
+        twice.Status.ShouldBe(409);
+        twice.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
+    }
+
+    [Fact]
+    public async Task Transfer_Guards_400_403_404_AndNotTransferable409()
+    {
+        var target = (await PostAsync("/api/v1/manage/customers", new { fullName = "Merve Yıldız", phone = "0533 111 22 19" })).Body.GetProperty("id").GetString()!;
+        var transferable = await SellAsync(await CreatePackageAsync("Devredilebilir fön", 150000, 10, saleCommissionPercent: 10, isTransferable: true), "Cash");
+        var path = $"/api/v1/manage/customer-packages/{transferable.Body.GetProperty("id").GetString()}/transfer";
+        var etag = transferable.ETag;
+
+        var self = await _api.SendAsync(HttpMethod.Post, path, new { toBrandCustomerId = _customer }, _token, Headers(etag, Key()));
+        self.Status.ShouldBe(400, self.Body.ToString());
+        self.Body.GetProperty("errors").GetProperty("toBrandCustomerId")[0].GetString().ShouldBe("out_of_range");
+        var staff = await _api.AddMemberAndSignInAsync(_token, "+905382741905", "Staff", _merkez);
+        (await _api.SendAsync(HttpMethod.Post, path, new { toBrandCustomerId = target }, staff, Headers(etag, Key()))).Status.ShouldBe(403);
+        var other = await _api.SignupAsync("+905427771122", "Berber Can");
+        (await _api.SendAsync(HttpMethod.Post, path, new { toBrandCustomerId = target }, other, Headers(etag, Key()))).Status.ShouldBe(404);
+
+        var package = await CreatePackageAsync("Fön paketi", 150000, 10, saleCommissionPercent: 10);
+        var sold = await SellAsync(package, "Cash");
+        sold.Body.GetProperty("isTransferable").GetBoolean().ShouldBeFalse();
+
+        var refused = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customer-packages/{sold.Body.GetProperty("id").GetString()}/transfer",
+            new { toBrandCustomerId = target }, _token, Headers(sold.ETag, Key()));
+
+        refused.Status.ShouldBe(409, refused.Body.ToString());
+        refused.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
+    }
+
     private const string ExpireJob = "Omvila.Modules.Sales.Jobs.ExpireCustomerPackages, Omvila.Modules.Sales";
 
-    private async Task<string> CreatePackageAsync(string name, long price, int sessions, decimal? saleCommissionPercent, int validityDays = 90)
+    private async Task<string> CreatePackageAsync(string name, long price, int sessions, decimal? saleCommissionPercent, int validityDays = 90, bool isTransferable = false)
     {
         var created = await PostAsync("/api/v1/manage/packages", new
         {
@@ -574,6 +704,7 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
             saleCommissionPercent,
             isAvailableAllBranches = true,
             isActive = true,
+            isTransferable,
         });
         created.Status.ShouldBe(201, created.Body.ToString());
         created.ETag.ShouldNotBeNull();

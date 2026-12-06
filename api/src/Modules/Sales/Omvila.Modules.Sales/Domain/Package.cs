@@ -42,6 +42,9 @@ internal sealed class Package
 
     public bool IsActive { get; private set; }
 
+    /// <summary>"Başka müşteriye devredilebilir"; satışta müşteri paketine kopyalanır (T-164).</summary>
+    public bool IsTransferable { get; private set; }
+
     public Instant CreatedUtc { get; private set; }
 
     public Instant? UpdatedUtc { get; private set; }
@@ -117,6 +120,7 @@ internal sealed class Package
         SaleCommissionPercentOverride = draft.SaleCommissionPercent;
         IsAvailableAllBranches = draft.IsAvailableAllBranches;
         IsActive = draft.IsActive;
+        IsTransferable = draft.IsTransferable;
         _items.Clear();
         for (var i = 0; i < draft.Items.Count; i++)
         {

@@ -11,6 +11,7 @@ internal sealed record CustomerPackageView(
     string PackageName,
     Guid BranchId,
     bool IsAvailableAllBranches,
+    bool IsTransferable,
     Money Price,
     Instant PurchasedUtc,
     LocalDate ExpiresOn,
@@ -22,5 +23,9 @@ internal sealed record CustomerPackageView(
     int RemainingSessions,
     Money? RefundedAmount,
     Instant? RefundedUtc,
+    CustomerRefView? TransferredTo,
+    CustomerRefView? TransferredFrom,
+    int? TransferredSessions,
+    Instant? TransferredUtc,
     IReadOnlyList<PackageSessionUsageView>? Usages,
     string Version);

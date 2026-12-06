@@ -11,7 +11,8 @@ internal sealed record PackageWriteRequest(
     int? ValidityDays,
     decimal? SaleCommissionPercent,
     bool? IsAvailableAllBranches,
-    bool? IsActive)
+    bool? IsActive,
+    bool? IsTransferable = null)
 {
     /// <summary>
     /// Biçim denetimi (400 validation_failed). Hizmetlerin markada etkin olması <paramref name="activeServiceIds"/> ile denetlenir;
@@ -59,7 +60,7 @@ internal sealed record PackageWriteRequest(
 
         return errors.Count > 0
             ? null
-            : new PackageDraft(name!, price!.Value, items, ValidityDays!.Value, SaleCommissionPercent, IsAvailableAllBranches!.Value, IsActive!.Value);
+            : new PackageDraft(name!, price!.Value, items, ValidityDays!.Value, SaleCommissionPercent, IsAvailableAllBranches!.Value, IsActive!.Value, IsTransferable ?? false);
     }
 
     private List<PackageDraftItem> ReadItems(IReadOnlySet<Guid> activeServiceIds, Dictionary<string, string[]> errors)

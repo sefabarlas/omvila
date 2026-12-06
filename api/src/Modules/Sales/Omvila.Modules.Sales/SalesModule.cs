@@ -38,6 +38,7 @@ public static class SalesModule
         services.AddScoped<ICustomerPackageBadges, CustomerPackageBadges>();
         services.AddScoped<PackageReader>();
         services.AddScoped<PackageSales>();
+        services.AddScoped<PackageTransfers>();
         services.AddPeriodicJob<ExpireCustomerPackages, SalesOptions>(o => Duration.FromMinutes(o.ExpireCustomerPackagesIntervalMinutes));
         services.AddScoped<PaymentRows>();
         services.AddScoped<CashDays>();

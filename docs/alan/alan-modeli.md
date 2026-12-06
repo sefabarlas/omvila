@@ -310,7 +310,7 @@ Oda ve cihaz ("Oda veya cihaz: Boya odası").
 `Package`: `Name`, `PriceMinor`, `ValidityDays` (geçerlilik), `IsAvailableAllBranches` ("Bütün şubelerde kullanılabilir"), `IsTransferable`, `IsActive`.
 `PackageItem`: `PackageId`, `ServiceId`, `SessionCount`.
 Paket satış primi personelin `SaleCommissionPercent`'inden gelir. "Paket oluştur" ekranındaki "Satış primi %10" pakete özel bir ezme değeridir: `Package.SaleCommissionPercentOverride?`.
-Paket tanımı Sales modülündedir (`sales.packages`, `sales.package_items`): tanım, satış, seans defteri ve üst kartlar tek modülde; hizmet adları Catalog'dan okunur (T-95). `IsTransferable` v1'de yoktur (devir ucu yok; T-86).
+Paket tanımı Sales modülündedir (`sales.packages`, `sales.package_items`): tanım, satış, seans defteri ve üst kartlar tek modülde; hizmet adları Catalog'dan okunur (T-95). `IsTransferable` ("Başka müşteriye devredilebilir", varsayılan kapalı) satışta müşteri paketine kopyalanır; tanım sonradan değişse satılmış paket değişmez (T-164).
 
 ---
 
@@ -523,14 +523,16 @@ OMVILA para almaz. Bu tablo salonun kendi tahsilatlarının **kaydıdır**.
 Bir tahsilatın hedeflere bölünmesi: `PaymentId`, `TargetType` (`Appointment`, `CustomerPackage`), `TargetId`, `AmountMinor`. Bir randevu birden çok tahsilatla kapanabilir (kapora havalesi + salonda nakit + "İkinci ödeme ekle").
 
 ### CustomerPackage, CustomerPackageItem, PackageSessionUsage
-- `CustomerPackage`: `BrandCustomerId`, `PackageId`, `PackageNameSnapshot`, `PricePaidMinor`, `PurchasedUtc`, `ExpiresOn`, `SoldByStaffId?`, `Status` (`Active`, `Expired`, `Refunded`, `Transferred`), `TransferredToBrandCustomerId?`.
+- `CustomerPackage`: `BrandCustomerId`, `PackageId`, `PackageNameSnapshot`, `PricePaidMinor`, `PurchasedUtc`, `ExpiresOn`, `SoldByStaffId?`, `Status` (`Active`, `Expired`, `Refunded`, `Transferred`), `IsTransferable`, `TransferredToBrandCustomerId?` (devreden pakette), `TransferredFromCustomerPackageId?` (devralan pakette), `TransferredSessionCount?`, `TransferredUtc?`, `TransferredByUserId?`.
 - `CustomerPackageItem`: `CustomerPackageId`, `ServiceId`, `TotalSessions`.
-- `PackageSessionUsage`: `CustomerPackageItemId`, `AppointmentItemId`, `UsedUtc`, `RevertedUtc?`.
+- `PackageSessionUsage`: `CustomerPackageItemId`, `AppointmentItemId`, `UsedUtc`, `RevertedUtc?`, `RestoredBySalon` (geri dönüş salonun "Seans geri ver"iyle), `RestoredByUserId?`.
 
 Kurallar:
 - Kalan seans bir sayaç değil, defterden hesaplanır: `TotalSessions − count(usage WHERE RevertedUtc IS NULL)`.
 - Seans randevu **oluşurken** ayrılır (kullanım satırı yazılır), randevu iptal olursa geri döner (`RevertedUtc`).
 - Süresi geçmiş paketin seansı geri dönse de kullanılamaz.
+- Gelmedi'de yanan seans dönmez; salon Active pakette elle geri verebilir ("Seans geri ver": `RevertedUtc` + `RestoredBySalon`, kim ve ne zaman denetim kaydında; S-09, T-164).
+- Devir (`IsTransferable`): kalan seanslar aynı markadaki başka müşteriye yeni bir Active paket olarak geçer (aynı ad, son kullanma ve şube kuralı; `PricePaidMinor` = seans payı × devredilen seans, tahsilat ve prim yok); devreden paket `Transferred` olur, ayrılmış seanslı randevular onda kalır (T-164).
 - Paket marka geneli geçerlidir; `IsAvailableAllBranches = false` ise yalnız satıldığı şubede.
 
 ### CommissionEntry (Prim)

@@ -1,6 +1,6 @@
 namespace Omvila.Modules.Sales.Domain;
 
-/// <summary>Müşteri paketi durumu (durum-makinesi.md § 5). Transferred v1'de yazılmaz (devir ucu yok; T-86 (3)).</summary>
+/// <summary>Müşteri paketi durumu (durum-makinesi.md § 5). Transferred: kalan seanslar başka müşteriye devredildi (T-164).</summary>
 internal enum CustomerPackageStatus
 {
     Active,

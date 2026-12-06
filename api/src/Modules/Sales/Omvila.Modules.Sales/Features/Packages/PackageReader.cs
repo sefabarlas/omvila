@@ -30,7 +30,12 @@ internal sealed class PackageReader(
             .Include(p => p.Items)
             .ToListAsync(ct);
         var names = await ServiceNamesAsync(brandId, packages.SelectMany(p => p.Items).Select(i => i.ServiceId), ct);
-        var items = packages.Select(p => ToView(p, names, sold.Count(s => s.PackageId == p.Id), sold.Count(s => s.PackageId == p.Id && s.Status == CustomerPackageStatus.Active))).ToList();
+        // Devirle açılan paket satış değildir: "Satılan"a girmez, "Aktif"e girer (T-164).
+        var items = packages.Select(p => ToView(
+            p,
+            names,
+            sold.Count(s => s.PackageId == p.Id && s.TransferredFromCustomerPackageId == null),
+            sold.Count(s => s.PackageId == p.Id && s.Status == CustomerPackageStatus.Active))).ToList();
         return new PackageListView(items, await OverviewAsync(sold, today, zone, currency, ct));
     }
 
@@ -40,10 +45,10 @@ internal sealed class PackageReader(
         var names = await ServiceNamesAsync(package.BrandId, package.Items.Select(i => i.ServiceId), ct);
         var counts = await db.CustomerPackages.AsNoTracking()
             .Where(p => p.BrandId == package.BrandId && p.PackageId == package.Id)
-            .GroupBy(p => p.Status)
-            .Select(g => new { g.Key, Count = g.Count() })
+            .GroupBy(p => new { p.Status, Transfer = p.TransferredFromCustomerPackageId != null })
+            .Select(g => new { g.Key.Status, g.Key.Transfer, Count = g.Count() })
             .ToListAsync(ct);
-        return ToView(package, names, counts.Sum(c => c.Count), counts.Where(c => c.Key == CustomerPackageStatus.Active).Sum(c => c.Count));
+        return ToView(package, names, counts.Where(c => !c.Transfer).Sum(c => c.Count), counts.Where(c => c.Status == CustomerPackageStatus.Active).Sum(c => c.Count));
     }
 
     /// <summary>Müşteri paketi satırları; <paramref name="withUsages"/> yalnız müşteri kartında (kullanımlar yeniden eskiye).</summary>
@@ -59,12 +64,17 @@ internal sealed class PackageReader(
         var usages = await db.PackageSessionUsages.AsNoTracking().Where(u => itemIds.Contains(u.CustomerPackageItemId)).ToListAsync(ct);
         var active = usages.Where(u => u.RevertedUtc == null).GroupBy(u => u.CustomerPackageItemId).ToDictionary(g => g.Key, g => g.Count());
         var names = await ServiceNamesAsync(brandId, packages.SelectMany(p => p.Items).Select(i => i.ServiceId), ct);
-        var cards = await customers.GetDisplayInfoAsync(brandId, [.. packages.Select(p => p.BrandCustomerId).Distinct()], ct);
+        var sources = await TransferSourcesAsync(packages, ct);
+        var cardIds = packages.Select(p => p.BrandCustomerId)
+            .Concat(packages.Where(p => p.TransferredToBrandCustomerId is not null).Select(p => p.TransferredToBrandCustomerId!.Value))
+            .Concat(sources.Values)
+            .Distinct().ToList();
+        var cards = await customers.GetDisplayInfoAsync(brandId, cardIds, ct);
         var staff = await tenants.GetStaffCardsAsync(brandId, [.. packages.Where(p => p.SoldByStaffId is not null).Select(p => p.SoldByStaffId!.Value).Distinct()], ct);
-        var starts = withUsages
-            ? await appointments.GetStartTimesAsync(brandId, [.. usages.Select(u => u.AppointmentId).Distinct()], ct)
-            : new Dictionary<Guid, Instant>();
-        return [.. packages.Select(p => ToView(p, cards, staff, names, active, withUsages ? usages : null, starts))];
+        var contexts = withUsages
+            ? await appointments.GetPackageUsageContextsAsync(brandId, [.. usages.Select(u => u.AppointmentItemId).Distinct()], ct)
+            : new Dictionary<Guid, PackageUsageContext>();
+        return [.. packages.Select(p => ToView(p, cards, staff, names, active, withUsages ? usages : null, contexts, sources))];
     }
 
     private static CustomerPackageView ToView(
@@ -74,25 +84,40 @@ internal sealed class PackageReader(
         IReadOnlyDictionary<Guid, string> names,
         Dictionary<Guid, int> active,
         List<PackageSessionUsage>? usages,
-        IReadOnlyDictionary<Guid, Instant> starts)
+        IReadOnlyDictionary<Guid, PackageUsageContext> contexts,
+        IReadOnlyDictionary<Guid, Guid> sources)
     {
+        // Devredilen paketin kalanı devralana geçti; burada 0 (T-164).
+        var transferred = package.Status == CustomerPackageStatus.Transferred;
         var items = package.Items.OrderBy(i => i.SeqNo)
-            .Select(i => new CustomerPackageItemView(i.Id, i.ServiceId, names.GetValueOrDefault(i.ServiceId, string.Empty), i.TotalSessions, i.Remaining(active.GetValueOrDefault(i.Id))))
+            .Select(i => new CustomerPackageItemView(
+                i.Id, i.ServiceId, names.GetValueOrDefault(i.ServiceId, string.Empty), i.TotalSessions, transferred ? 0 : i.Remaining(active.GetValueOrDefault(i.Id))))
             .ToList();
         var card = cards.GetValueOrDefault(package.BrandCustomerId);
         var serviceByItem = package.Items.ToDictionary(i => i.Id, i => i.ServiceId);
         var usageViews = usages?
             .Where(u => serviceByItem.ContainsKey(u.CustomerPackageItemId))
             .OrderByDescending(u => u.UsedUtc).ThenByDescending(u => u.Id)
-            .Select(u => new PackageSessionUsageView(
-                u.AppointmentId,
-                names.GetValueOrDefault(serviceByItem[u.CustomerPackageItemId], string.Empty),
-                starts.TryGetValue(u.AppointmentId, out var start) ? start : u.UsedUtc,
-                u.UsedUtc,
-                u.RevertedUtc))
+            .Select(u =>
+            {
+                var context = contexts.GetValueOrDefault(u.AppointmentItemId);
+                return new PackageSessionUsageView(
+                    u.Id,
+                    u.AppointmentId,
+                    names.GetValueOrDefault(serviceByItem[u.CustomerPackageItemId], string.Empty),
+                    context?.StaffName,
+                    context?.StartUtc ?? u.UsedUtc,
+                    u.UsedUtc,
+                    context?.IsNoShow ?? false,
+                    u.RevertedUtc,
+                    u.RevertedUtc is null ? null : u.RestoredBySalon ? "RestoredBySalon" : "AppointmentCancelled");
+            })
             .ToList();
         var seller = package.SoldByStaffId is { } staffId ? staff.GetValueOrDefault(staffId) : null;
         var currency = Enum.Parse<Currency>(package.CurrencyCode);
+        CustomerRefView? Ref(Guid? id) => id is { } cardId
+            ? new CustomerRefView(cardId, cards.GetValueOrDefault(cardId)?.FullName ?? string.Empty, cards.GetValueOrDefault(cardId)?.PhoneMasked)
+            : null;
         return new CustomerPackageView(
             package.Id,
             new CustomerRefView(package.BrandCustomerId, card?.FullName ?? string.Empty, card?.PhoneMasked),
@@ -100,6 +125,7 @@ internal sealed class PackageReader(
             package.PackageNameSnapshot,
             package.BranchId,
             package.IsAvailableAllBranches,
+            package.IsTransferable,
             package.PricePaid,
             package.PurchasedUtc,
             package.ExpiresOn,
@@ -111,8 +137,21 @@ internal sealed class PackageReader(
             items.Sum(i => i.RemainingSessions),
             package.RefundedAmountMinor is { } refunded ? new Money(refunded, currency) : null,
             package.RefundedUtc,
+            Ref(package.TransferredToBrandCustomerId),
+            Ref(package.TransferredFromCustomerPackageId is { } fromId ? sources.GetValueOrDefault(fromId) : null),
+            package.TransferredSessionCount,
+            package.TransferredUtc,
             usageViews,
             ETagVersion.Format(package.Version));
+    }
+
+    /// <summary>Devirle açılan paketlerin devreden müşterisi: devreden paket kimliği → müşteri kartı.</summary>
+    private async Task<IReadOnlyDictionary<Guid, Guid>> TransferSourcesAsync(IReadOnlyList<CustomerPackage> packages, CancellationToken ct)
+    {
+        var ids = packages.Where(p => p.TransferredFromCustomerPackageId is not null).Select(p => p.TransferredFromCustomerPackageId!.Value).Distinct().ToList();
+        return ids.Count == 0
+            ? new Dictionary<Guid, Guid>()
+            : await db.CustomerPackages.AsNoTracking().Where(p => ids.Contains(p.Id)).ToDictionaryAsync(p => p.Id, p => p.BrandCustomerId, ct);
     }
 
     // Kural: sözleşme PackageOverview
@@ -130,7 +169,7 @@ internal sealed class PackageReader(
         var active = sold.Where(p => p.Status == CustomerPackageStatus.Active).ToList();
         var monthStart = zone.AtStartOfDay(new LocalDate(today.Year, today.Month, 1)).ToInstant();
         var monthEnd = zone.AtStartOfDay(new LocalDate(today.Year, today.Month, 1).PlusMonths(1)).ToInstant();
-        var thisMonth = sold.Where(p => p.PurchasedUtc >= monthStart && p.PurchasedUtc < monthEnd).ToList();
+        var thisMonth = sold.Where(p => p.PurchasedUtc >= monthStart && p.PurchasedUtc < monthEnd && p.TransferredFromCustomerPackageId == null).ToList();
         var expired = sold.Where(p => p.Status == CustomerPackageStatus.Expired).ToList();
         var expiredTotal = expired.Sum(p => p.TotalSessions);
         var expiredUsed = expired.SelectMany(p => p.Items).Sum(i => Math.Min(i.TotalSessions, used.GetValueOrDefault(i.Id)));
@@ -155,6 +194,7 @@ internal sealed class PackageReader(
             package.SaleCommissionPercentOverride,
             package.IsAvailableAllBranches,
             package.IsActive,
+            package.IsTransferable,
             soldCount,
             activeCount,
             ETagVersion.Format(package.Version));

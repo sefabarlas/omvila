@@ -10,6 +10,7 @@ namespace Omvila.Modules.Sales.Domain;
 /// <param name="SaleCommissionPercent">Pakete özel satış primi; null ise satan personelin oranı.</param>
 /// <param name="IsAvailableAllBranches">"Bütün şubelerde kullanılabilir".</param>
 /// <param name="IsActive">"Satışta".</param>
+/// <param name="IsTransferable">"Başka müşteriye devredilebilir" (T-164).</param>
 internal sealed record PackageDraft(
     string Name,
     Money Price,
@@ -17,4 +18,5 @@ internal sealed record PackageDraft(
     int ValidityDays,
     decimal? SaleCommissionPercent,
     bool IsAvailableAllBranches,
-    bool IsActive);
+    bool IsActive,
+    bool IsTransferable = false);

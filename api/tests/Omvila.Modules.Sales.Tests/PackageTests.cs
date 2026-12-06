@@ -304,6 +304,53 @@ public sealed class PackageTests
         Should.Throw<ArgumentNullException>(() => Payment.RecordPackageRedemption(null!, Brand, Kadikoy, Customer, appointment, Currency.TRY, User, Now));
     }
 
+    // Kural: durum-makinesi.md § 5 (Active → Transferred), T-164 (3)
+    [Fact]
+    public void Transfer_MovesRemainingPerItem_AtSessionShare_AndMarksSourceTransferred()
+    {
+        var target = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c3");
+        var sold = Sell(Package.Create(new Ids(), Brand, Draft(items: [new(Fon, 10), new(Kesim, 2)], transferable: true), Now)).Value;
+        sold.IsTransferable.ShouldBeTrue();
+        var fon = sold.Items.Single(i => i.ServiceId == Fon).Id;
+        var kesim = sold.Items.Single(i => i.ServiceId == Kesim).Id;
+        var later = Now + Duration.FromDays(5);
+
+        var moved = sold.Transfer(new Ids(2000), target, new Dictionary<Guid, int> { [fon] = 7, [kesim] = 0 }, Today.PlusDays(5), User, later);
+
+        moved.IsSuccess.ShouldBeTrue();
+        var received = moved.Value;
+        received.BrandCustomerId.ShouldBe(target);
+        received.Status.ShouldBe(CustomerPackageStatus.Active);
+        received.ExpiresOn.ShouldBe(sold.ExpiresOn);
+        received.PricePaidMinor.ShouldBe(12500 * 7, "seans payı (150000 / 12) × 7");
+        received.SessionShareMinor.ShouldBe(sold.SessionShareMinor);
+        received.Items.Select(i => (i.ServiceId, i.TotalSessions)).ShouldBe([(Fon, 7)]);
+        received.TransferredFromCustomerPackageId.ShouldBe(sold.Id);
+        received.TransferredSessionCount.ShouldBe(7);
+        sold.Status.ShouldBe(CustomerPackageStatus.Transferred);
+        sold.TransferredToBrandCustomerId.ShouldBe(target);
+        sold.TransferredUtc.ShouldBe(later);
+        sold.TransferredByUserId.ShouldBe(User);
+        received.Refund(Money.Try(1000), null, User, later).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition, "devirle açılan pakette tahsilat yok");
+        sold.Transfer(new Ids(3000), target, new Dictionary<Guid, int> { [fon] = 7 }, Today, User, later).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
+    }
+
+    [Fact]
+    public void Transfer_RefusesNotTransferable_Expired_Empty_OrSameCustomer()
+    {
+        var plain = Sell(Package.Create(new Ids(), Brand, Draft(), Now)).Value;
+        var transferable = Sell(Package.Create(new Ids(), Brand, Draft(transferable: true), Now)).Value;
+        var other = Guid.Parse("0193a8f0-0000-7000-8000-0000000000c3");
+        Dictionary<Guid, int> Remaining(CustomerPackage p, int count) => new() { [p.Items.Single().Id] = count };
+
+        plain.Transfer(new Ids(2000), other, Remaining(plain, 10), Today, User, Now).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
+        transferable.Transfer(new Ids(2000), other, Remaining(transferable, 0), Today, User, Now).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
+        transferable.Transfer(new Ids(2000), Customer, Remaining(transferable, 10), Today, User, Now).Error!.Code.ShouldBe(ErrorCodes.InvalidStateTransition);
+        transferable.Transfer(new Ids(2000), other, Remaining(transferable, 10), transferable.ExpiresOn.PlusDays(1), User, Now).Error!.Code
+            .ShouldBe(ErrorCodes.InvalidStateTransition);
+        transferable.Status.ShouldBe(CustomerPackageStatus.Active);
+    }
+
     private static Result<CustomerPackage> Sell(Package package) =>
         CustomerPackage.Sell(new Ids(1000), package, Kadikoy, Customer, Defne, Today, User, Now);
 
@@ -314,8 +361,9 @@ public sealed class PackageTests
         int validity = 90,
         decimal? percent = 10m,
         bool allBranches = true,
-        bool active = true) =>
-        new(name, Money.Try(price), items ?? [new(Fon, 10)], validity, percent, allBranches, active);
+        bool active = true,
+        bool transferable = false) =>
+        new(name, Money.Try(price), items ?? [new(Fon, 10)], validity, percent, allBranches, active, transferable);
 
     private sealed class Ids(int start = 0) : IIdGenerator
     {

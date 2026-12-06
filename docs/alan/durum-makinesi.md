@@ -117,6 +117,8 @@ Kaydın `Expired` olması: istenen günlerin hepsi şubenin bugününden önce k
 ## 5. Müşteri paketi (`CustomerPackage.Status`)
 `Active` → `Expired` (sistem, `ExpiresOn` geçti; günlük iş) | `Refunded` (salon iade etti) | `Transferred` (başka müşteriye devredildi; `IsTransferable`).
 
+Devir yalnız `Active`, son kullanma günü şubenin bugününden önce olmayan ve kalan seansı olan pakette; `Transferred` ve devirle açılan paket iade edilemez. Gelmedi'de yanan seansın elle geri verilmesi durum değiştirmez, yalnız `Active` pakette (T-164).
+
 ## 6. Tahsilat (`Payment.Status`)
 `Recorded` → `PartiallyRefunded` → `Refunded`; `Recorded` → `Voided` (yanlış giriş, yalnız aynı gün, yönetici).
 
