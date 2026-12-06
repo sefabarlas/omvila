@@ -278,6 +278,11 @@ const screens: ScreenCase[] = [
       await dialog.getByRole('button', { name: 'Saç kesimi · 45 dk' }).click();
       await dialog.getByRole('radio', { name: '14:30' }).check();
       await expect(dialog.getByText('Çar 25 Kas · 14:30–15:15')).toBeVisible();
+      // Anahtarın kutusu görünmez (Switch); etikete tıklanır.
+      await dialog
+        .locator('label', { has: page.getByRole('switch', { name: /Kapora iste/ }) })
+        .click();
+      await expect(dialog.getByLabel('Kapora tutarı (₺)')).toHaveValue('150');
       await page.waitForFunction(() =>
         document.getAnimations().every((animation) => animation.playState !== 'running'),
       );
