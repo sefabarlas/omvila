@@ -19,6 +19,15 @@ public static class PlatformDefaults
     /// <summary>T-158 (2): sunucu logonun uzun kenarını en fazla 1024 piksele küçültür.</summary>
     public const int BrandLogoMaxSidePixels = 1024;
 
+    /// <summary>T-159 (2): personel fotoğrafı logoyla aynı sınırda, en fazla 2 MB (PNG, JPG).</summary>
+    public const long StaffPhotoMaxBytes = 2L * 1024 * 1024;
+
+    /// <summary>T-159 (2): personel fotoğrafının iki kenarı da en az 400 piksel.</summary>
+    public const int StaffPhotoMinSidePixels = 400;
+
+    /// <summary>T-159 (2): sunucu fotoğrafın uzun kenarını en fazla 1024 piksele küçültür.</summary>
+    public const int StaffPhotoMaxSidePixels = 1024;
+
     /// <summary>sureler-ve-ayarlar.md § Abonelik ve platform: SlugRedirectDays.</summary>
     public const int SlugRedirectDays = 30;
 

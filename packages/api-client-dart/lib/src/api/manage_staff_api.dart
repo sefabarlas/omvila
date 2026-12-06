@@ -227,6 +227,87 @@ _responseData = rawData == null ? null : deserialize<TimeOffCreated, TimeOffCrea
     );
   }
 
+  /// Personel fotoğrafını kaldır (\&quot;Kaldır\&quot;)
+  /// Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin: staff.manage. 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [staffId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [StaffDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<StaffDetail>> manageDeleteStaffPhoto({ 
+    required String ifMatch,
+    required String staffId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/staff/{staffId}/photo'.replaceAll('{' r'staffId' '}', staffId.toString());
+    final _options = Options(
+      method: r'DELETE',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    StaffDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<StaffDetail, StaffDetail>(rawData, 'StaffDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StaffDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// İzni kaldır
   /// 
   ///
@@ -792,6 +873,110 @@ _responseData = rawData == null ? null : deserialize<WeeklyHours, WeeklyHours>(r
 
     try {
       _bodyData = jsonEncode(staffUpdate);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    StaffDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<StaffDetail, StaffDetail>(rawData, 'StaffDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StaffDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Personel fotoğrafı yükle (\&quot;Fotoğraf yükle\&quot;)
+  /// Personel ekranındaki \&quot;Fotoğraf yükle\&quot; (design/ekranlar/salon-paneli/Personel.png). Dosya hemen kaydedilir. Kurallar marka logosuyla aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden kodlar ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; photoUrl publicGetStaffPhoto&#39;yu gösterir. Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-159). Hatalar 400 validation_failed: errors.photo &#x3D; [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel; kapsam dışı 404). 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [staffId] 
+  /// * [photo] - PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [StaffDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<StaffDetail>> manageUploadStaffPhoto({ 
+    required String ifMatch,
+    required String staffId,
+    required MultipartFile photo,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/staff/{staffId}/photo'.replaceAll('{' r'staffId' '}', staffId.toString());
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'multipart/form-data',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = FormData.fromMap(<String, dynamic>{
+        r'photo': photo,
+      });
 
     } catch(error, stackTrace) {
       throw DioException(

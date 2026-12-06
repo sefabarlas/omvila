@@ -50,13 +50,12 @@ internal sealed class PublicBookingQueries(
 
     public async Task<IReadOnlyList<PublicStaffCard>> GetBookableStaffAsync(Guid brandId, Guid branchId, CancellationToken ct)
     {
-        // Fotoğraf alanı modelde henüz yok (StaffCard.PhotoUrl gibi null).
         var rows = await (from sb in db.StaffBranches.AsNoTracking()
                           join s in db.Staff.AsNoTracking() on sb.StaffId equals s.Id
                           where sb.BrandId == brandId && sb.BranchId == branchId && sb.IsActive && s.IsActive && s.IsBookableOnline
-                          select new { s.Id, s.FullName, s.DisplayName, s.Title }).ToListAsync(ct);
+                          select new { s.Id, s.FullName, s.DisplayName, s.Title, s.PhotoUrl }).ToListAsync(ct);
         return [.. rows
-            .Select(r => new PublicStaffCard(r.Id, r.DisplayName ?? r.FullName, r.Title, null))
+            .Select(r => new PublicStaffCard(r.Id, r.DisplayName ?? r.FullName, r.Title, r.PhotoUrl))
             .OrderBy(r => r.DisplayName, StringComparer.Create(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: true))
             .ThenBy(r => r.StaffId)];
     }
