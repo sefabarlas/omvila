@@ -10,6 +10,15 @@ public static class PlatformDefaults
     /// <summary>guvenlik-kvkk.md § Dosya yükleme: dekont en fazla 5 MB (PDF, JPG, PNG).</summary>
     public const long PaymentReceiptMaxBytes = 5L * 1024 * 1024;
 
+    /// <summary>guvenlik-kvkk.md § Dosya yükleme: logo en fazla 2 MB (PNG, JPG; T-158).</summary>
+    public const long BrandLogoMaxBytes = 2L * 1024 * 1024;
+
+    /// <summary>alan-modeli.md § Brand.LogoUrl "En az 400×400": logonun iki kenarı da en az 400 piksel (T-158).</summary>
+    public const int BrandLogoMinSidePixels = 400;
+
+    /// <summary>T-158 (2): sunucu logonun uzun kenarını en fazla 1024 piksele küçültür.</summary>
+    public const int BrandLogoMaxSidePixels = 1024;
+
     /// <summary>sureler-ve-ayarlar.md § Abonelik ve platform: SlugRedirectDays.</summary>
     public const int SlugRedirectDays = 30;
 

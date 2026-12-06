@@ -1,7 +1,7 @@
 namespace Omvila.Infrastructure.Files;
 
 /// <summary>
-/// Yüklenen dosyalar (dekont; ileride logo). Dosya anahtarla saklanır, anahtar veritabanında tutulur. Şimdilik yerel disk
+/// Yüklenen dosyalar (dekont, marka logosu). Dosya anahtarla saklanır, anahtar veritabanında tutulur. Şimdilik yerel disk
 /// (<see cref="DiskFileStorage"/>); barındırma kararıyla (T-07) nesne deposu gelir. Dosyalar API'den değil, yetkili uçtan sunulur
 /// (guvenlik-kvkk.md § Dosya yükleme: ayrı alan adı canlıya çıkışta; T-118).
 /// </summary>
@@ -19,4 +19,9 @@ public interface IFileStorage
     /// <param name="key">Kaydederken dönen anahtar.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<Stream?> OpenReadAsync(string key, CancellationToken ct);
+
+    /// <summary>Dosyayı siler; yoksa veya anahtar geçersizse bir şey yapmaz.</summary>
+    /// <param name="key">Kaydederken dönen anahtar.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task DeleteAsync(string key, CancellationToken ct);
 }

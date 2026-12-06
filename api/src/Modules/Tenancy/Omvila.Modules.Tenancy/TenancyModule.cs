@@ -68,6 +68,7 @@ public static class TenancyModule
     {
         OnboardingEndpoints.Map(app);
         BrandEndpoints.Map(app);
+        Features.BrandLogo.BrandLogoEndpoints.Map(app);
         BankAccountEndpoints.Map(app);
         NotificationSettingsEndpoints.Map(app);
         Features.Privacy.PrivacyEndpoints.Map(app);

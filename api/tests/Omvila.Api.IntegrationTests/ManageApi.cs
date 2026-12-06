@@ -135,8 +135,11 @@ internal sealed class ManageApi(OmvilaApiFactory factory, PostgresFixture db)
             response.Headers.ToDictionary(h => h.Key, h => string.Join(',', h.Value), StringComparer.OrdinalIgnoreCase));
     }
 
-    public sealed record RawResponse(int Status, byte[] Body, string? ContentType, string? ContentDisposition)
+    public sealed record RawResponse(
+        int Status, byte[] Body, string? ContentType, string? ContentDisposition, IReadOnlyDictionary<string, string>? Headers = null)
     {
+        public string? Header(string name) => Headers is not null && Headers.TryGetValue(name, out var value) ? value : null;
+
         public string Text => System.Text.Encoding.UTF8.GetString(Body);
 
         public JsonElement Json => JsonDocument.Parse(Body).RootElement.Clone();
@@ -144,12 +147,16 @@ internal sealed class ManageApi(OmvilaApiFactory factory, PostgresFixture db)
 
     /// <summary>JSON dışı istek veya yanıt (çok parçalı form, CSV).</summary>
     public async Task<RawResponse> SendRawAsync(
-        HttpMethod method, string path, HttpContent? content, string token, IReadOnlyDictionary<string, string>? headers = null)
+        HttpMethod method, string path, HttpContent? content, string? token, IReadOnlyDictionary<string, string>? headers = null)
     {
         using var client = factory.CreateClient();
         client.DefaultRequestHeaders.Add("X-Client-Type", "web");
         using var request = new HttpRequestMessage(method, path) { Content = content };
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        if (token is not null)
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
         foreach (var (name, value) in headers ?? new Dictionary<string, string>(StringComparer.Ordinal))
         {
             request.Headers.TryAddWithoutValidation(name, value);
@@ -160,7 +167,9 @@ internal sealed class ManageApi(OmvilaApiFactory factory, PostgresFixture db)
             (int)response.StatusCode,
             await response.Content.ReadAsByteArrayAsync(Ct),
             response.Content.Headers.ContentType?.ToString(),
-            response.Content.Headers.ContentDisposition?.ToString());
+            response.Content.Headers.ContentDisposition?.ToString(),
+            response.Headers.Concat(response.Content.Headers)
+                .ToDictionary(h => h.Key, h => string.Join(',', h.Value), StringComparer.OrdinalIgnoreCase));
     }
 
     /// <summary>Entegrasyon olaylarını işleyicilere iletir (DispatchIntegrationEvents).</summary>
