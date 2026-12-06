@@ -31,6 +31,8 @@ class MeAppointmentItem {
 
      this.staffName,
 
+     this.staffPhotoUrl,
+
     required  this.startUtc,
 
     required  this.endUtc,
@@ -85,6 +87,19 @@ class MeAppointmentItem {
 
 
   final String? staffName;
+
+
+
+      /// Personel fotoğrafının herkese açık adresi (publicGetStaffPhoto); yoksa veya personel yoksa null, baş harfler gösterilir.
+  @JsonKey(
+    
+    name: r'staffPhotoUrl',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? staffPhotoUrl;
 
 
 
@@ -145,6 +160,7 @@ class MeAppointmentItem {
       other.serviceName == serviceName &&
       other.staffId == staffId &&
       other.staffName == staffName &&
+      other.staffPhotoUrl == staffPhotoUrl &&
       other.startUtc == startUtc &&
       other.endUtc == endUtc &&
       other.price == price &&
@@ -156,6 +172,7 @@ class MeAppointmentItem {
         serviceName.hashCode +
         (staffId == null ? 0 : staffId.hashCode) +
         (staffName == null ? 0 : staffName.hashCode) +
+        (staffPhotoUrl == null ? 0 : staffPhotoUrl.hashCode) +
         startUtc.hashCode +
         endUtc.hashCode +
         price.hashCode +
