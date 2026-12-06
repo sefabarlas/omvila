@@ -81,6 +81,65 @@ export function useDeleteBrandLogo() {
   });
 }
 
+/** Galeriye kırpılmış fotoğraf ekler (manageAddBrandGalleryPhoto). Yanıt güncel işletme ve yeni sürümdür. */
+export function useAddGalleryPhoto() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ version, file }: { version: string; file: File }) =>
+      unwrap(
+        api.POST('/api/v1/manage/brand/gallery', {
+          params: { header: ifMatch(version) },
+          // Üretilmiş tip ikili alanı string sayar; gerçek gövde FormData'dır.
+          body: { photo: file as unknown as string },
+          bodySerializer: (body) => {
+            const form = new FormData();
+            form.append('photo', body.photo as unknown as Blob);
+            return form;
+          },
+        }),
+      ),
+    onSuccess: (brand) => {
+      queryClient.setQueryData(queryKeys.brand(), brand);
+    },
+  });
+}
+
+/** Galeri sırasını kaydeder (manageReorderBrandGallery); liste galerideki kimliklerin tamamıdır. */
+export function useReorderGallery() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ version, photoIds }: { version: string; photoIds: string[] }) =>
+      unwrap(
+        api.PUT('/api/v1/manage/brand/gallery/order', {
+          params: { header: ifMatch(version) },
+          body: { photoIds },
+        }),
+      ),
+    onSuccess: (brand) => {
+      queryClient.setQueryData(queryKeys.brand(), brand);
+    },
+  });
+}
+
+/** Galeriden fotoğraf kaldırır (manageDeleteBrandGalleryPhoto). */
+export function useDeleteGalleryPhoto() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ version, photoId }: { version: string; photoId: string }) =>
+      unwrap(
+        api.DELETE('/api/v1/manage/brand/gallery/{photoId}', {
+          params: { header: ifMatch(version), path: { photoId } },
+        }),
+      ),
+    onSuccess: (brand) => {
+      queryClient.setQueryData(queryKeys.brand(), brand);
+    },
+  });
+}
+
 /** Randevu kurallarını kaydeder ("Değişiklikleri kaydet"). */
 export function useUpdateBrandSettings() {
   const api = useApi();

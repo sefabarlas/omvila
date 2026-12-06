@@ -11,10 +11,10 @@ import { cropResult, initialView, maxScale, minScale, panView, zoomView } from '
 import type { CropMode, CropView } from './cropMath';
 import styles from './ImageCropModal.module.css';
 
-// Kırpma alanı (salon-paneli/FotografKirp, LogoKirp): kare sahne, içinde kare çerçeve; dışı karartılır.
+// Kırpma alanı (salon-paneli/FotografKirp, LogoKirp, GaleriKirp): sahne, içinde çerçeve (kare veya 4:3); dışı karartılır.
 const stage = 400;
 const inset = 40;
-const frame = stage - 2 * inset;
+const frameWidth = stage - 2 * inset;
 const zoomStep = 1.1;
 const panStep = 10;
 const panStepLarge = 50;
@@ -25,6 +25,12 @@ export interface ImageCropModalProps {
   /** photo: yuvarlak önizleme, çerçeveyi doldurur, JPEG. logo: kare önizleme, sığdırılabilir, PNG. */
   mode: CropMode;
   title: string;
+  /** Çerçevenin en-boy oranı (genişlik / yükseklik); varsayılan kare. Galeri 4:3 (T-165 (4)). */
+  aspect?: number;
+  /** Pencerenin altındaki açıklama; verilmezse kipin kare açıklaması. */
+  hint?: string;
+  /** Üretilen dosyanın adı (uzantısız). */
+  fileName?: string;
   /** Kırpılan kaynak 400 pikselden küçükken (mevcut too_small metni). */
   tooSmallMessage: string;
   /** Dosya resim olarak çözülemezse (mevcut invalid_format metni). */
@@ -34,7 +40,7 @@ export interface ImageCropModalProps {
   onCrop: (file: File) => void;
 }
 
-/** Fotoğraf ve logo için kare kırpma penceresi (T-159 (7), T-160 (9); ürün sahibi kararı, 6 Ara 2026). */
+/** Fotoğraf, logo (kare; T-159 (7), T-160 (9)) ve galeri fotoğrafı (4:3; T-165 (4)) için kırpma penceresi. */
 export function ImageCropModal({ file, ...rest }: ImageCropModalProps) {
   // Her dosya için baştan: önceki görünüm ve hata taşınmaz.
   return file ? (
@@ -46,11 +52,16 @@ function CropDialog({
   file,
   mode,
   title,
+  aspect = 1,
+  hint,
+  fileName,
   tooSmallMessage,
   invalidMessage,
   onCancel,
   onCrop,
 }: ImageCropModalProps & { file: File }) {
+  const frame = { width: frameWidth, height: Math.round(frameWidth / aspect) };
+  const round = mode === 'photo' && aspect === 1;
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [view, setView] = useState<CropView | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -71,7 +82,9 @@ function CropDialog({
 
         loaded = result;
         setImage(result);
-        setView(initialView(mode, result, frame));
+        setView(
+          initialView(mode, result, { width: frameWidth, height: Math.round(frameWidth / aspect) }),
+        );
       },
       () => {
         if (alive) setProblem(invalidMessage);
@@ -81,7 +94,7 @@ function CropDialog({
       alive = false;
       loaded?.release();
     };
-  }, [file, mode, invalidMessage]);
+  }, [file, mode, aspect, invalidMessage]);
 
   const update = (change: (current: CropView, size: LoadedImage) => CropView) => {
     if (!image) return;
@@ -103,15 +116,16 @@ function CropDialog({
       const anchor = { x: event.clientX - box.left - inset, y: event.clientY - box.top - inset };
       const factor = event.deltaY < 0 ? zoomStep : 1 / zoomStep;
       setProblem(null);
+      const size = { width: frameWidth, height: Math.round(frameWidth / aspect) };
       setView((current) =>
-        current ? zoomView(mode, current, factor, image, frame, anchor) : current,
+        current ? zoomView(mode, current, factor, image, size, anchor) : current,
       );
     };
     element.addEventListener('wheel', onWheel, { passive: false });
     return () => {
       element.removeEventListener('wheel', onWheel);
     };
-  }, [image, mode]);
+  }, [image, mode, aspect]);
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (!image) return;
@@ -163,7 +177,9 @@ function CropDialog({
 
     setBusy(true);
     try {
-      onCrop(await renderCrop(image, result, mode, mode === 'photo' ? 'fotograf' : 'logo'));
+      onCrop(
+        await renderCrop(image, result, mode, fileName ?? (mode === 'photo' ? 'fotograf' : 'logo')),
+      );
     } catch {
       setProblem(errorMessage(undefined));
       setBusy(false);
@@ -172,7 +188,11 @@ function CropDialog({
 
   const atMin = !image || !view || view.scale <= minScale(mode, image, frame) + 1e-9;
   const atMax = !image || !view || view.scale >= maxScale(mode, image, frame) - 1e-9;
-  const sizes = { '--sahne': `${String(stage)}px`, '--pay': `${String(inset)}px` } as CSSProperties;
+  const sizes = {
+    '--sahne': `${String(stage)}px`,
+    '--sahne-y': `${String(frame.height + 2 * inset)}px`,
+    '--pay': `${String(inset)}px`,
+  } as CSSProperties;
   return (
     <Modal
       open
@@ -225,11 +245,8 @@ function CropDialog({
             }}
           />
         ) : null}
-        <span
-          className={mode === 'photo' ? styles.maskRound : styles.maskSquare}
-          aria-hidden="true"
-        />
-        {mode === 'photo' ? <span className={styles.guide} aria-hidden="true" /> : null}
+        <span className={round ? styles.maskRound : styles.maskSquare} aria-hidden="true" />
+        {round ? <span className={styles.guide} aria-hidden="true" /> : null}
       </div>
       <div className={styles.zoom}>
         <IconButton
@@ -253,9 +270,10 @@ function CropDialog({
         />
       </div>
       <p id={hintId} className={styles.hint}>
-        {mode === 'photo'
-          ? 'Kare kırpılır, her yerde yuvarlak görünür. Kırpılan alan en az 400 × 400 piksel olmalı.'
-          : 'Kare kırpılır. Geniş logoyu sığdırmak için uzaklaştırın; boş kalan alan saydam olur.'}
+        {hint ??
+          (mode === 'photo'
+            ? 'Kare kırpılır, her yerde yuvarlak görünür. Kırpılan alan en az 400 × 400 piksel olmalı.'
+            : 'Kare kırpılır. Geniş logoyu sığdırmak için uzaklaştırın; boş kalan alan saydam olur.')}
       </p>
       {problem ? (
         <p className={styles.problem} role="alert">

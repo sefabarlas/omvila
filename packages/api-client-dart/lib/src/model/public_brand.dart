@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/gallery_photo.dart';
 import 'package:omvila_api/src/model/public_brand_rating.dart';
 import 'package:omvila_api/src/model/public_brand_branches_inner.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -33,6 +34,8 @@ class PublicBrand {
      this.shortDescription,
 
      this.logoUrl,
+
+     this.gallery,
 
      this.industryLabel,
 
@@ -106,6 +109,19 @@ class PublicBrand {
 
 
   final String? logoUrl;
+
+
+
+      /// Salon galerisi, gösterim sırasıyla (T-165); salon kartında kaydırılabilir şerit. Boşsa boş dizi veya alan yok
+  @JsonKey(
+    
+    name: r'gallery',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<GalleryPhoto>? gallery;
 
 
 
@@ -204,6 +220,7 @@ class PublicBrand {
       other.slug == slug &&
       other.shortDescription == shortDescription &&
       other.logoUrl == logoUrl &&
+      other.gallery == gallery &&
       other.industryLabel == industryLabel &&
       other.coverColor == coverColor &&
       other.showPrices == showPrices &&
@@ -219,6 +236,7 @@ class PublicBrand {
         slug.hashCode +
         (shortDescription == null ? 0 : shortDescription.hashCode) +
         (logoUrl == null ? 0 : logoUrl.hashCode) +
+        gallery.hashCode +
         industryLabel.hashCode +
         coverColor.hashCode +
         showPrices.hashCode +

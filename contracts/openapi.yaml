@@ -384,6 +384,103 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
 
+  /api/v1/manage/brand/gallery:
+    post:
+      tags: [manage-brand]
+      operationId: manageAddBrandGalleryPhoto
+      summary: Galeriye fotoğraf ekle ("Fotoğraf ekle")
+      description: |
+        Ayarlar › İşletme bilgileri › Galeri kartındaki "Fotoğraf ekle" (design/ekranlar/salon-paneli/AyarlarIsletme.png, GaleriKirp.png; T-165).
+        Fotoğraf galerinin sonuna eklenir ve hemen kaydedilir; "Değişiklikleri kaydet" beklenmez. Dosya kuralları marka logosuyla aynıdır
+        (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden kodlar
+        (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Panel 4:3 kırpar; sunucu oranı zorlamaz, rezervasyon sayfası 4:3
+        kaplayarak gösterir. Galeri en fazla GalleryMaxPhotos (10; sureler-ve-ayarlar.md) fotoğraf alır. Hatalar 400 validation_failed:
+        errors.photo = [required] / [too_large] / [invalid_format] / [too_small] / [limit_reached]. If-Match Brand.version'dır; yanıt güncel
+        Brand ve yeni ETag'dir. İzin: settings.manage.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/GalleryPhotoUpload'
+      responses:
+        '200':
+          description: Fotoğraf eklendi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /api/v1/manage/brand/gallery/order:
+    put:
+      tags: [manage-brand]
+      operationId: manageReorderBrandGallery
+      summary: Galeri sırasını değiştir ("Sola taşı", "Sağa taşı")
+      description: |
+        Galeri kartındaki sıra düğmeleri (T-165). photoIds galerideki fotoğrafların tamamıdır, her biri bir kez, yeni sırasıyla; eksik, fazla
+        veya tekrarlanan kimlik 400 validation_failed: errors.photoIds = [invalid]. If-Match Brand.version'dır. İzin: settings.manage.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BrandGalleryOrder'
+      responses:
+        '200':
+          description: Sıra kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /api/v1/manage/brand/gallery/{photoId}:
+    parameters:
+      - name: photoId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    delete:
+      tags: [manage-brand]
+      operationId: manageDeleteBrandGalleryPhoto
+      summary: Galeri fotoğrafını kaldır ("Fotoğrafı kaldır")
+      description: |
+        Fotoğraf galeriden çıkar ve dosyası silinir; onay sorulmaz (T-165). Galeride olmayan kimlik 404. If-Match Brand.version'dır.
+        İzin: settings.manage.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      responses:
+        '200':
+          description: Fotoğraf kaldırıldı
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Brand'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
   /api/v1/manage/brand/settings:
     get:
       tags: [manage-brand]
@@ -4583,6 +4680,30 @@ paths:
               schema: { type: string, format: binary }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /api/v1/public/gallery-photos/{fileName}:
+    get:
+      tags: [public-booking]
+      operationId: publicGetGalleryPhoto
+      summary: Salon galerisi fotoğrafı
+      description: |
+        Brand.gallery ve PublicBrand.gallery url alanlarının gösterdiği görsel (rezervasyon sayfasında salon kartı; T-165). Oturum gerekmez;
+        sunum ve önbellek publicGetBrandLogo ile aynıdır (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış
+        dosya 404.
+      parameters:
+        - name: fileName
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9a-f]{32}\.(png|jpg)$', example: 0193a1b27c4d7e8f9a0b1c2d3e4f5c80.jpg }
+      responses:
+        '200':
+          description: Fotoğraf
+          content:
+            image/png:
+              schema: { type: string, format: binary }
+            image/jpeg:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /api/v1/public/staff-photos/{fileName}:
     get:
       tags: [public-booking]
@@ -7962,6 +8083,10 @@ components:
         legalName: { type: [string, 'null'] }
         taxOffice: { type: [string, 'null'] }
         taxNumber: { type: [string, 'null'] }
+        gallery:
+          type: array
+          description: Salon galerisi, gösterim sırasıyla (T-165); boşsa boş dizi. Ekleme, sıra ve kaldırma ayrı uçlarla (manageAddBrandGalleryPhoto…)
+          items: { $ref: '#/components/schemas/GalleryPhoto' }
         version: { $ref: '#/components/schemas/Version' }
     BrandUpdate:
       type: object
@@ -7982,6 +8107,27 @@ components:
       required: [logo]
       properties:
         logo: { type: string, format: binary, description: 'PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel' }
+    GalleryPhoto:
+      type: object
+      description: Salon galerisinde bir fotoğraf (T-165)
+      required: [id, url]
+      properties:
+        id: { type: string, format: uuid }
+        url: { type: string, description: 'Herkese açık adres (publicGetGalleryPhoto)', example: 'https://api.omvila.com.tr/api/v1/public/gallery-photos/0193a1b27c4d7e8f9a0b1c2d3e4f5c80.jpg' }
+    GalleryPhotoUpload:
+      type: object
+      description: '"Fotoğraf ekle" (multipart)'
+      required: [photo]
+      properties:
+        photo: { type: string, format: binary, description: 'PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel' }
+    BrandGalleryOrder:
+      type: object
+      required: [photoIds]
+      properties:
+        photoIds:
+          type: array
+          description: Galerideki fotoğrafların tamamı, yeni sırasıyla
+          items: { type: string, format: uuid }
     BrandSettings:
       type: object
       description: docs/alan/sureler-ve-ayarlar.md
@@ -9316,6 +9462,10 @@ components:
         slug: { type: string, example: kuafor-defne }
         shortDescription: { type: [string, 'null'] }
         logoUrl: { type: [string, 'null'] }
+        gallery:
+          type: array
+          description: Salon galerisi, gösterim sırasıyla (T-165); salon kartında kaydırılabilir şerit. Boşsa boş dizi veya alan yok
+          items: { $ref: '#/components/schemas/GalleryPhoto' }
         industryLabel: { type: string, example: 'Saç, bakım, makyaj' }
         coverColor: { type: string, enum: [petrol, mercan, kum] }
         showPrices: { type: boolean }
