@@ -1,0 +1,143 @@
+/* salon-paneli/Profilim (T-159). Kartlar Ayarlar kartlarıyla aynı ölçüde. */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+  max-width: 760px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+  padding: var(--bosluk-5) var(--bosluk-6);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-yukseltilmis);
+  box-shadow: var(--golge-sm);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--yazi-bolum-basligi-boyut);
+  line-height: var(--yazi-bolum-basligi-satir);
+  font-weight: var(--yazi-bolum-basligi-agirlik);
+  letter-spacing: var(--yazi-bolum-basligi-harf);
+}
+
+.cardText {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bosluk-4);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.photoRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-5);
+  align-items: flex-start;
+}
+
+.photoFrame {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.photo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--kose-tam);
+  background: var(--zemin-secili);
+  box-shadow:
+    0 0 0 3px var(--zemin-yukseltilmis),
+    0 0 0 5px var(--marka);
+  color: var(--metin-marka);
+  font-size: var(--yazi-metrik-boyut);
+  font-weight: var(--yazi-metrik-agirlik);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera {
+  position: absolute;
+  right: calc(-1 * var(--bosluk-0-5));
+  bottom: calc(-1 * var(--bosluk-0-5));
+  display: grid;
+  place-items: center;
+  width: var(--bosluk-8);
+  height: var(--bosluk-8);
+  padding: 0;
+  border: 0;
+  border-radius: var(--kose-tam);
+  background: var(--zemin-yukseltilmis);
+  box-shadow:
+    0 0 0 1px var(--cizgi),
+    var(--golge-sm);
+  color: var(--metin);
+  cursor: pointer;
+}
+
+.camera:hover:not(:disabled) {
+  background: var(--zemin-secili);
+}
+
+.camera:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+.camera:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.photoText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  min-width: 220px;
+}
+
+.fieldError {
+  color: var(--hata);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width <= 899px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

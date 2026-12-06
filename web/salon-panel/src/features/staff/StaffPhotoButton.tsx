@@ -1,35 +1,13 @@
 import { ApiProblem } from '@omvila/api-client-ts';
-import { errorMessage } from '@omvila/ui-web/errors';
 import { useToast } from '@omvila/ui-web/panel';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Camera } from 'lucide-react';
 import { useRef } from 'react';
 import { useApi } from '@/app/api-context';
 import { queryKeys } from '@/app/query-keys';
+import { localPhotoProblem, photoAccept, photoProblemMessage } from '@/shared/photo-upload';
 import { staffDetailQuery, useUploadStaffPhoto } from './api';
 import styles from './Staff.module.css';
-
-// Sözleşme manageUploadStaffPhoto (guvenlik-kvkk.md § Dosya yükleme); sunucu ayrıca denetler.
-const photoMaxBytes = 2 * 1024 * 1024;
-const photoAccept = '.png,.jpg,.jpeg,image/png,image/jpeg';
-const photoTypes = new Set(['image/png', 'image/jpeg']);
-
-const photoErrors: Record<string, string> = {
-  invalid_format: 'Fotoğraf PNG veya JPG olmalı.',
-  too_large: 'Fotoğraf en fazla 2 MB olabilir.',
-  too_small: 'Fotoğraf en az 400 × 400 piksel olmalı.',
-};
-
-function localProblem(file: File): string | undefined {
-  if (file.type !== '' && !photoTypes.has(file.type)) return photoErrors.invalid_format;
-  return file.size > photoMaxBytes ? photoErrors.too_large : undefined;
-}
-
-function serverProblem(error: unknown): string {
-  if (!(error instanceof ApiProblem)) return errorMessage(undefined);
-  const code = error.code === 'validation_failed' ? error.errors.photo?.[0] : undefined;
-  return (code ? photoErrors[code] : undefined) ?? errorMessage(error.code);
-}
 
 /**
  * Seçili personel kartının avatar köşesindeki kamera düğmesi (salon-paneli/Personel; T-159). Kart kendisi düğme
@@ -45,7 +23,7 @@ export function StaffPhotoButton({ staffId, name }: { staffId: string; name: str
   const version = detail.data?.version;
 
   const send = async (file: File) => {
-    const local = localProblem(file);
+    const local = localPhotoProblem(file);
     if (local) {
       toast.show({ tone: 'hata', title: local });
       return;
@@ -61,7 +39,7 @@ export function StaffPhotoButton({ staffId, name }: { staffId: string; name: str
         await queryClient.invalidateQueries({ queryKey: queryKeys.staffDetail(staffId) });
       }
 
-      toast.show({ tone: 'hata', title: serverProblem(error) });
+      toast.show({ tone: 'hata', title: photoProblemMessage(error) });
     }
   };
 
