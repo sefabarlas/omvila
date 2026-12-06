@@ -1,7 +1,7 @@
 namespace Omvila.Infrastructure.Files;
 
 /// <summary>
-/// Yüklenen dosyalar (dekont, marka logosu). Dosya anahtarla saklanır, anahtar veritabanında tutulur. Şimdilik yerel disk
+/// Yüklenen dosyalar (dekont, marka logosu, personel fotoğrafı). Dosya anahtarla saklanır, anahtar veritabanında tutulur. Şimdilik yerel disk
 /// (<see cref="DiskFileStorage"/>); barındırma kararıyla (T-07) nesne deposu gelir. Dosyalar API'den değil, yetkili uçtan sunulur
 /// (guvenlik-kvkk.md § Dosya yükleme: ayrı alan adı canlıya çıkışta; T-118).
 /// </summary>
