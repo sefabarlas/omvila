@@ -109,6 +109,8 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `LaunchNotificationMaxPerIpPerHour` | 10 | Platform | Yakında yayında formu ("Haber al"), IP başına hız sınırı (T-153) | |
 | `AccessCodeValidityAfterEndDays` | 7 | Platform | SMS bağlantısı randevu bitişinden 7 gün sonra geçersiz | |
 | `MaskCustomerPhoneFromStaff` | `true` | Brand | "Telefon numarasını personelden gizle". Personel arama/SMS butonuyla yine ulaşır | |
+| `StaffCanCancelOwnAppointments` | `false` | Brand | Ayarlar → Roller "Personel kendi randevusunu iptal edebilir": yalnız kendi kalemi olan Onaylandı randevu (roller-yetkiler.md K*; T-162) | |
+| `StaffCanMarkDeposit` | `false` | Brand | Ayarlar → Roller "Personel kapora işaretleyebilir": kendi randevusunda "Kapora geldi" ve "Hatırlat"; iade ve kaporasız onay yöneticide (T-162) | |
 
 ## KVKK ve saklama ("Ayarlar → KVKK ve veri")
 
