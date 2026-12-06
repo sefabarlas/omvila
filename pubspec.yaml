@@ -35,7 +35,11 @@ melos:
         ignore: omvila_api
     test:
       description: Testler (test klasörü olan paketler)
-      exec: flutter test --no-pub
+      # Paketler sırayla: üç paketin testleri aynı anda koşunca CI makinesinin
+      # belleği yetmiyor, makine kapanıyor ("runner has received a shutdown signal").
+      run: flutter test --no-pub
+      exec:
+        concurrency: 1
       packageFilters:
         dirExists: test
     # Uçtan uca akışlar (integration_test/) Prism mock'a karşı; önce `pnpm --filter @omvila/contracts mock`.
