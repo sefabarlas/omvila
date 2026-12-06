@@ -240,6 +240,7 @@ import 'package:omvila_api/src/model/package_redemption_request.dart';
 import 'package:omvila_api/src/model/package_refund_request.dart';
 import 'package:omvila_api/src/model/package_sale_request.dart';
 import 'package:omvila_api/src/model/package_session_usage_view.dart';
+import 'package:omvila_api/src/model/package_transfer_request.dart';
 import 'package:omvila_api/src/model/package_write.dart';
 import 'package:omvila_api/src/model/payment_notice_summary.dart';
 import 'package:omvila_api/src/model/payment_view.dart';
@@ -931,6 +932,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PackageSaleRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PackageSessionUsageView':
           return PackageSessionUsageView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PackageTransferRequest':
+          return PackageTransferRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PackageWrite':
           return PackageWrite.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PaymentMethod':

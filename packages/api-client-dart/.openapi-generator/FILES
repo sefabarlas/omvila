@@ -313,6 +313,7 @@ lib/src/model/package_redemption_request.dart
 lib/src/model/package_refund_request.dart
 lib/src/model/package_sale_request.dart
 lib/src/model/package_session_usage_view.dart
+lib/src/model/package_transfer_request.dart
 lib/src/model/package_write.dart
 lib/src/model/payment_method.dart
 lib/src/model/payment_notice_purpose.dart

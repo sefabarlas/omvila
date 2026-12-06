@@ -315,6 +315,7 @@ export 'package:omvila_api/src/model/package_redemption_request.dart';
 export 'package:omvila_api/src/model/package_refund_request.dart';
 export 'package:omvila_api/src/model/package_sale_request.dart';
 export 'package:omvila_api/src/model/package_session_usage_view.dart';
+export 'package:omvila_api/src/model/package_transfer_request.dart';
 export 'package:omvila_api/src/model/package_write.dart';
 export 'package:omvila_api/src/model/payment_method.dart';
 export 'package:omvila_api/src/model/payment_notice_purpose.dart';
