@@ -71,8 +71,17 @@ const Map<ErrorCode, String> errorMessages = {
 /// Bilinmeyen kod (yeni sunucu, eski istemci) için genel mesaj.
 const unknownErrorMessage = 'Bir sorun oluştu. Tekrar deneyin.';
 
+/// Sunucuya hiç ulaşılamadığında (istemcinin `network_error` kodu): sunucu
+/// hatasıyla karışmasın diye ayrı metin (Durumlar.png § Bağlantı yok).
+const networkErrorMessage =
+    'Bağlantı yok. İnternet bağlantınızı kontrol edip tekrar deneyin.';
+
 /// Sunucunun `code` değerine (snake_case) göre mesaj.
 String errorMessage(String? code) {
+  if (code == 'network_error') {
+    return networkErrorMessage;
+  }
+
   for (final entry in errorMessages.entries) {
     if (entry.key.value == code) {
       return entry.value;

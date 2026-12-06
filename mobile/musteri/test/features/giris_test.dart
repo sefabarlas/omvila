@@ -64,6 +64,21 @@ void main() {
       expect(find.text('Yeni kod için biraz bekleyin.'), findsOneWidget);
     });
 
+    testWidgets('sunucuya ulaşılamazsa bağlantı mesajı', (tester) async {
+      final deps = TestDeps()
+        ..auth.requestError = const ApiProblem(
+          status: 0,
+          code: ApiProblem.networkErrorCode,
+        );
+      await tester.pumpWidget(screenApp(const GirisEkrani(), deps));
+      await tester.enterText(find.byType(TextField), '5326112467');
+      await tester.pump();
+      await tester.tap(find.text('Kod gönder'));
+      await tester.pumpAndSettle();
+      expect(find.text(networkErrorMessage), findsOneWidget);
+      expect(find.text(unknownErrorMessage), findsNothing);
+    });
+
     testWidgets('aydınlatma metni bağlantısı ayardan', (tester) async {
       final deps = TestDeps(
         config: const AppConfig(
