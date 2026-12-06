@@ -35,6 +35,7 @@ Durum: 🟡 varsayımla ilerlendi · 🔴 karar bekliyor (iş başlamadan) · �
 | S-25 | "Resmi tatiller otomatik eklenir" (AyarlarSube) | 🟡 Tatiller `PublicHoliday` seed'inden öneri olarak gelir; şube kabul edince `WorkingHoursOverride` oluşur, tatil kendiliğinden kapatmaz | 1 |
 | S-26 | Şube ekle bilgi kutusu ("Aboneliğinize 1 ek şube eklenir") plan verisi ister | 🟡 Dilim 1'de fiyat ve sayı içermeyen sabit bilgi metni; plan verisi Dilim 6'da | 1 |
 | S-27 | Personel takvim rengi: sözleşme hex saklıyor, arayüzde sabit hex yasak | 🟡 Seçenekler token paletinden üretilir; hex yalnız veri olarak saklanır, bileşen kodunda hex geçmez | 1 |
+| S-28 | Müşteri fotoğrafı tutulabilir mi? (ürün sahibi isteği, 6 Aralık 2026; yol-haritasi.md C8) | 🔴 Karar bekliyor. Bugün guvenlik-kvkk.md'de "tutulmayan veri". Profil resmi düşük risk; önce/sonra çalışma fotoğrafı sağlık verisine kayabilir (kural 4). Ürün kararı ve hukuk görüşü (H-02) gerekir | v2 |
 
 ## Teknik
 

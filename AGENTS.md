@@ -50,6 +50,7 @@ Tam liste ve ses-tonu: [`docs/urun/urun-kurallari.md`](docs/urun/urun-kurallari.
 | Ekran yaparken | [design/ekran-envanteri.md](design/ekran-envanteri.md) ve ilgili `design/ekranlar/<yüzey>/*.png` |
 | Görünümü değiştiren iş | [docs/standartlar/tasarim-akisi.md](docs/standartlar/tasarim-akisi.md): önce tasarım, sonra kod |
 | Belirsizlik | [docs/acik-sorular.md](docs/acik-sorular.md) |
+| v1 sonrası plan, sıradaki iş | [docs/urun/yol-haritasi.md](docs/urun/yol-haritasi.md) |
 
 Belgeler arasında çelişki görürseniz öncelik şöyledir: `docs/urun/KARAR-GUNLUGU.md` > `docs/urun/teslim-notlari.md` > tasarım ekranları > `docs/alan/*` > `docs/referans/*` (eski backend; yalnız fikir). Çelişkiyi düzeltmeden koda geçmeyin; belgeyi düzeltin veya sorun.
 
