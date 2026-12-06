@@ -51,6 +51,8 @@ const rolesScreen = async (page: Page) => {
     page.getByRole('table', { name: 'Kullanıcılar' }).getByText('Deniz Kara'),
   ).toBeVisible();
   await expect(page.getByRole('table', { name: 'Rol izinleri' })).toBeVisible();
+  // "Personele ek yetkiler" (B5; rolesDemo): iptal kapalı, kapora açık (tasarımdaki gibi).
+  await expect(page.getByRole('switch', { name: /Personel kapora işaretleyebilir/ })).toBeChecked();
 };
 const customerTable = (page: Page) =>
   expect(page.getByRole('table', { name: 'Müşteriler' })).toBeVisible();
