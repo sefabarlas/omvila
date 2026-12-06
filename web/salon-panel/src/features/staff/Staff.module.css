@@ -410,6 +410,18 @@
   background: var(--zemin-secili);
 }
 
+/* Fotoğraf varken seçili kartın sağ üstünde "Kaldır" (T-160 (1); salon-paneli/Personel). */
+.photoRemove {
+  position: absolute;
+  top: var(--bosluk-3);
+  right: var(--bosluk-3);
+}
+
+/* Ad, Kaldır düğmesinin altına girmez. */
+.cardItem:has(.photoRemove) .personText {
+  padding-inline-end: var(--bosluk-20);
+}
+
 .visuallyHidden {
   position: absolute;
   width: 1px;

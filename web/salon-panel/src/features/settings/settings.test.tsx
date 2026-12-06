@@ -2,6 +2,7 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { sessionFixture, staffPermissions } from '../../test/fake-api';
+import { fakeCropImage, findCropDialog, saveCrop } from '../../test/fake-crop';
 import { renderApp } from '../../test/render-app';
 
 // jsdom'da canvas yok: kart çizimi shared/qr-card.test.ts'te.
@@ -16,6 +17,10 @@ vi.mock('@/shared/qr-card', () => ({
   qrCardFileName: () => 'kuafor-defne-qr-kart.png',
 }));
 vi.mock('@/shared/download', () => ({ downloadFile: qr.download }));
+// jsdom'da resim çözme ve canvas yok: kırpma G/Ç'si sahte (hesap shared/crop/cropMath.test.ts'te).
+vi.mock('@/shared/crop/crop-image', () =>
+  import('../../test/fake-crop').then((module) => module.fakeCropImage),
+);
 
 // Kural: dilim-01 kapsamı (Ayarlar: işletme bilgileri, randevu kuralları yalnız kayıt, rezervasyon sayfası),
 // salon-paneli/AyarlarIsletme, Ayarlar, AyarlarRezervasyon; api-kurallari.md (If-Match, 412 "Kayıt çakışması · Yenile",
@@ -119,9 +124,33 @@ describe('İşletme bilgileri', () => {
     expect(screen.queryByRole('img', { name: 'Logo' })).toBeNull();
     const file = new File(['png'], 'logo.png', { type: 'image/png' });
     await userEvent.upload(screen.getByLabelText('Logo dosyası'), file);
+    // Önce kare kırpma (LogoKirp; T-159 (7)); Kaydet PNG yükler.
+    await findCropDialog('Logoyu kırpın');
+    expect(calls['PUT /api/v1/manage/brand/logo If-Match']).toBeUndefined();
+    await saveCrop('Logoyu kırpın');
     expect(await screen.findByText('Logo kaydedildi')).toBeTruthy();
+    expect(fakeCropImage.renderCrop.mock.lastCall?.[2]).toBe('logo');
     expect(calls['PUT /api/v1/manage/brand/logo If-Match']).toEqual(['7']);
     expect(screen.getByRole('img', { name: 'Logo' }).getAttribute('src')).toContain('brand-logos/');
+  });
+
+  it('logo: Vazgeç ve Esc kırpma penceresini kapatır, yüklenmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { calls });
+    await screen.findByRole('textbox', { name: 'İşletme adı' });
+    const input = screen.getByLabelText('Logo dosyası');
+    await userEvent.upload(input, new File(['png'], 'logo.png', { type: 'image/png' }));
+    const dialog = await findCropDialog('Logoyu kırpın');
+    expect(within(dialog).getByRole('button', { name: 'Yakınlaştır' })).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Vazgeç' }));
+    expect(screen.queryByRole('dialog', { name: 'Logoyu kırpın' })).toBeNull();
+    await userEvent.upload(input, new File(['png'], 'logo.png', { type: 'image/png' }));
+    await findCropDialog('Logoyu kırpın');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Logoyu kırpın' })).toBeNull();
+    });
+    expect(calls['PUT /api/v1/manage/brand/logo If-Match']).toBeUndefined();
   });
 
   it('logo yokken yalnız Logo yükle görünür', async () => {
@@ -172,6 +201,7 @@ describe('İşletme bilgileri', () => {
       screen.getByLabelText('Logo dosyası'),
       new File(['png'], 'logo.png', { type: 'image/png' }),
     );
+    await saveCrop('Logoyu kırpın');
     expect(await screen.findByText('Logo en az 400 × 400 piksel olmalı.')).toBeTruthy();
   });
 

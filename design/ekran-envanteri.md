@@ -92,7 +92,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [HizmetlerBos](ekranlar/salon-paneli/HizmetlerBos.png) | Hizmet yok, hazır liste önerisi | 1 | manageListServiceTemplates | ✓ |
 | [HizmetEkle](ekranlar/salon-paneli/HizmetEkle.png) | Hizmet ekle (aşama, kapora, gelişmiş) | 1 | manageCreateService, manageUpdateService | ✓ |
 | [KategoriEkle](ekranlar/salon-paneli/KategoriEkle.png) | Kategori ekle | 1 | manageCreateServiceCategory | ✓ |
-| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle (T-160) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto | ✓ |
+| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle ve kaldır (T-160) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto, manageDeleteStaffPhoto | ✓ |
 | [PersonelHizmetBos](ekranlar/salon-paneli/PersonelHizmetBos.png) | Personel: verdiği hizmet yok | 1 | manageSetStaffServices | ✓ |
 | [PersonelBos](ekranlar/salon-paneli/PersonelBos.png) | Personel yok | 1 | — | ✓ |
 | [PersonelEkle](ekranlar/salon-paneli/PersonelEkle.png) | Personel ekle (yan panel) | 1 | manageCreateStaff, manageSetStaffServices | ✓ |
@@ -123,6 +123,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [KontorAlHavale](ekranlar/salon-paneli/KontorAlHavale.png) | Kontör al: havale bilgisi | 6 | managePurchaseCredits, manageNotifyTransfer | ✓ |
 | [ProfilMenu](ekranlar/salon-paneli/ProfilMenu.png) | Profil menüsü: Profilim, tema, oturumu kapat | 6 | manageLogout | ✓ |
 | [Profilim](ekranlar/salon-paneli/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
+| [FotografKirp](ekranlar/salon-paneli/FotografKirp.png) | Fotoğrafı kırp: kare çerçeve, yuvarlak önizleme (personel kartı, Profilim; T-159) | B2 | manageUploadStaffPhoto | ✓ |
+| [LogoKirp](ekranlar/salon-paneli/LogoKirp.png) | Logoyu kırp: kare çerçeve, sığdırma ve saydam dolgu (T-159) | B1 | manageUploadBrandLogo | ✓ |
 | [TabletGenel](ekranlar/salon-paneli/TabletGenel.png) | Tablet: genel bakış | 1 | — | ✓ |
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |

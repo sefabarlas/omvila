@@ -3,6 +3,7 @@ import { Button, useToast } from '@omvila/ui-web/panel';
 import { Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useSession } from '@/app/session';
+import { ImageCropModal } from '@/shared/crop/ImageCropModal';
 import { useDeleteBrandLogo, useUploadBrandLogo } from './api';
 import type { Brand } from './api';
 import { describeSaveError } from './save-error';
@@ -13,15 +14,15 @@ const logoMaxBytes = 2 * 1024 * 1024;
 const logoAccept = '.png,.jpg,.jpeg,image/png,image/jpeg';
 const logoTypes = new Set(['image/png', 'image/jpeg']);
 
-const logoErrors: Record<string, string> = {
+const logoErrors = {
   invalid_format: 'Logo PNG veya JPG olmalı.',
   too_large: 'Logo en fazla 2 MB olabilir.',
   too_small: 'Logo en az 400 × 400 piksel olmalı.',
-};
+} satisfies Record<string, string>;
 
 function localProblem(file: File): string | null {
-  if (file.type !== '' && !logoTypes.has(file.type)) return logoErrors.invalid_format ?? null;
-  return file.size > logoMaxBytes ? (logoErrors.too_large ?? null) : null;
+  if (file.type !== '' && !logoTypes.has(file.type)) return logoErrors.invalid_format;
+  return file.size > logoMaxBytes ? logoErrors.too_large : null;
 }
 
 interface BrandLogoFieldProps {
@@ -32,7 +33,8 @@ interface BrandLogoFieldProps {
 
 /**
  * Marka kartındaki logo satırı (salon-paneli/AyarlarIsletme; T-159): önizleme, açıklama ve eylemler.
- * Logo yokken "Logo yükle"; logo varken "Logoyu değiştir" ve "Kaldır".
+ * Logo yokken "Logo yükle"; logo varken "Logoyu değiştir" ve "Kaldır". Seçilen dosya kare kırpılır (LogoKirp;
+ * T-159 (7)): geniş logo sığdırılabilir, boş alan saydam; "Kaydet" yükler.
  */
 export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
   const { can } = useSession();
@@ -41,6 +43,7 @@ export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
   const remove = useDeleteBrandLogo();
   const input = useRef<HTMLInputElement>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  const [picked, setPicked] = useState<File | null>(null);
   // Açılmayan adres (silinmiş dosya, ağ) kırık resim yerine baş harfleri gösterir.
   const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
   const showLogo = brand.logoUrl != null && brand.logoUrl !== brokenUrl;
@@ -67,7 +70,9 @@ export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
     }
 
     const code = view.fields.logo?.[0];
-    setProblem(code ? (logoErrors[code] ?? view.message) : view.message);
+    setProblem(
+      code ? ((logoErrors as Record<string, string>)[code] ?? view.message) : view.message,
+    );
   };
 
   const clear = async () => {
@@ -119,7 +124,10 @@ export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
             onChange={(event) => {
               const file = event.target.files?.[0];
               event.target.value = '';
-              if (file) void send(file);
+              if (!file) return;
+              const local = localProblem(file);
+              setProblem(local);
+              if (!local) setPicked(file);
             }}
           />
           <div className={styles.logoActions}>
@@ -146,6 +154,20 @@ export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
               </Button>
             ) : null}
           </div>
+          <ImageCropModal
+            file={picked}
+            mode="logo"
+            title="Logoyu kırpın"
+            tooSmallMessage={logoErrors.too_small}
+            invalidMessage={logoErrors.invalid_format}
+            onCancel={() => {
+              setPicked(null);
+            }}
+            onCrop={(file) => {
+              setPicked(null);
+              void send(file);
+            }}
+          />
         </>
       ) : null}
     </div>

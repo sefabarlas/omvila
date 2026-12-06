@@ -1,0 +1,99 @@
+/* Kare kırpma penceresi (salon-paneli/FotografKirp, LogoKirp). Ölçüler bileşenden gelir: --sahne, --pay. */
+.stage {
+  position: relative;
+  flex: none;
+  align-self: center;
+  overflow: hidden;
+  width: var(--sahne);
+  height: var(--sahne);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* Logoda saydam kalacak alan dama deseniyle görünür. */
+.checker {
+  position: absolute;
+  inset: var(--pay);
+  background: conic-gradient(
+      var(--zemin-ikincil) 25%,
+      var(--zemin-yukseltilmis) 0 50%,
+      var(--zemin-ikincil) 0 75%,
+      var(--zemin-yukseltilmis) 0
+    )
+    0 0 / 16px 16px;
+}
+
+.maskRound,
+.maskSquare,
+.guide {
+  position: absolute;
+  inset: var(--pay);
+  pointer-events: none;
+}
+
+/* Çerçevenin dışı karartılır; fotoğrafta önizleme yuvarlak (her yerde yuvarlak avatar). */
+.maskRound,
+.maskSquare {
+  outline: 2px solid var(--zemin-yukseltilmis);
+  box-shadow: 0 0 0 var(--sahne) var(--ust-katman);
+}
+
+.maskRound {
+  border-radius: var(--kose-tam);
+}
+
+/* Fotoğrafta kırpılan karenin sınırı. */
+.guide {
+  border: 1px dashed var(--zemin-yukseltilmis);
+}
+
+.zoom {
+  display: flex;
+  gap: var(--bosluk-3);
+  align-items: center;
+  justify-content: center;
+}
+
+.zoomLabel {
+  min-width: 96px;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  text-align: center;
+}
+
+.hint {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+  text-align: center;
+}
+
+.problem {
+  margin: 0;
+  color: var(--hata);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 600;
+  text-align: center;
+}

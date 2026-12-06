@@ -111,6 +111,7 @@ export function StaffPage() {
                 <StaffPhotoButton
                   staffId={person.id}
                   name={person.displayName ?? person.fullName}
+                  hasPhoto={person.photoUrl != null}
                 />
               ) : null}
             </li>

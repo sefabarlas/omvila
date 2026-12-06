@@ -1,7 +1,7 @@
 import { personelRenkleri } from '@omvila/design-tokens';
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   branchId,
   ownerPermissions,
@@ -10,12 +10,18 @@ import {
   staffPermissions,
 } from '../../test/fake-api';
 import { calendarDate } from '../../test/fake-calendar';
+import { fakeCropImage, fakeCropState, findCropDialog, saveCrop } from '../../test/fake-crop';
 import { renderApp } from '../../test/render-app';
 
 // Kural: dilim-01 kabul kriteri 10 (Deniz Kara telefonla eklenir, davet), 11 (Keratin 75 dk özel, ek ücret),
 // 12 (Defne'ye 2–4 Aralık yıllık izin; etkilenen randevu yok), § Alan kuralları (Staff adımı: "tek başıma çalışıyorum"),
 // salon-paneli/Personel, PersonelBos, PersonelEkle, IzinEkle.
 afterEach(cleanup);
+
+// jsdom'da resim çözme ve canvas yok: kırpma G/Ç'si sahte (hesap shared/crop/cropMath.test.ts'te).
+vi.mock('@/shared/crop/crop-image', () =>
+  import('../../test/fake-crop').then((module) => module.fakeCropImage),
+);
 
 const defne = '0193a8f0-0000-7000-8000-0000000000c1';
 
@@ -385,8 +391,101 @@ describe('personel fotoğrafı (T-160)', () => {
       screen.getByLabelText('Defne Kaya için fotoğraf dosyası'),
       new File(['jpg'], 'defne.jpg', { type: 'image/jpeg' }),
     );
+    // Dosya önce kare kırpma penceresinde açılır; Kaydet'e kadar yüklenmez (FotografKirp; T-160 (9)).
+    await findCropDialog('Fotoğrafı kırpın');
+    expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toBeUndefined();
+    await saveCrop('Fotoğrafı kırpın');
     expect(await screen.findByText('Fotoğraf kaydedildi')).toBeTruthy();
     expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toEqual(['7']);
+    expect(screen.queryByRole('dialog', { name: 'Fotoğrafı kırpın' })).toBeNull();
+    // 800 px kare kaynak: büyütme yok, JPEG.
+    const [, result, mode] = fakeCropImage.renderCrop.mock.lastCall ?? [];
+    expect(result?.outputEdge).toBe(800);
+    expect(mode).toBe('photo');
+    expect(await within(cards).findByRole('button', { name: 'Fotoğrafı kaldır' })).toBeTruthy();
+  });
+
+  it('Vazgeç pencereyi kapatır, hiçbir şey yüklenmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', { calls });
+    const button = await screen.findByRole('button', { name: 'Fotoğraf yükle' });
+    await waitFor(() => {
+      expect(button.hasAttribute('disabled')).toBe(false);
+    });
+    await userEvent.upload(
+      screen.getByLabelText('Defne Kaya için fotoğraf dosyası'),
+      new File(['jpg'], 'defne.jpg', { type: 'image/jpeg' }),
+    );
+    const dialog = await findCropDialog('Fotoğrafı kırpın');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Vazgeç' }));
+    expect(screen.queryByRole('dialog', { name: 'Fotoğrafı kırpın' })).toBeNull();
+    expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toBeUndefined();
+  });
+
+  it('kırpılan alan 400 pikselden küçükse büyütülmez, yüklenmez, pencerede neden yazar', async () => {
+    const calls: Record<string, unknown[]> = {};
+    fakeCropState.width = 1200;
+    fakeCropState.height = 900;
+    renderApp('/personel', { calls });
+    try {
+      const button = await screen.findByRole('button', { name: 'Fotoğraf yükle' });
+      await waitFor(() => {
+        expect(button.hasAttribute('disabled')).toBe(false);
+      });
+      await userEvent.upload(
+        screen.getByLabelText('Defne Kaya için fotoğraf dosyası'),
+        new File(['jpg'], 'defne.jpg', { type: 'image/jpeg' }),
+      );
+      const dialog = await findCropDialog('Fotoğrafı kırpın');
+      // Klavyeyle yakınlaştır ve kaydır: 900 px kenar 400'ün altına iner.
+      const stage = within(dialog).getByRole('application', { name: /Kırpma alanı/ });
+      stage.focus();
+      await userEvent.keyboard('++++++++++');
+      await userEvent.keyboard('{ArrowLeft}{ArrowUp}');
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Kaydet' }));
+      expect(within(dialog).getByRole('alert').textContent).toBe(
+        'Fotoğraf en az 400 × 400 piksel olmalı.',
+      );
+      expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toBeUndefined();
+      // Uzaklaştırınca hata kalkar; en uzakta kaydedilir.
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Uzaklaştır' }));
+      expect(within(dialog).queryByRole('alert')).toBeNull();
+      for (let i = 0; i < 12; i += 1) {
+        const zoomOut = within(dialog).getByRole('button', { name: 'Uzaklaştır' });
+        if (zoomOut.hasAttribute('disabled')) break;
+        await userEvent.click(zoomOut);
+      }
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Kaydet' }));
+      expect(await screen.findByText('Fotoğraf kaydedildi')).toBeTruthy();
+      expect(fakeCropImage.renderCrop.mock.lastCall?.[1].outputEdge).toBe(900);
+    } finally {
+      fakeCropState.width = 800;
+      fakeCropState.height = 800;
+    }
+  });
+
+  it('fotoğraf varken kartta Kaldır; onay sormadan sürümle siler, baş harfler döner', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', { calls, staffPhoto: true });
+    const cards = await screen.findByRole('list', { name: 'Personel' });
+    const remove = await within(cards).findByRole('button', { name: 'Fotoğrafı kaldır' });
+    expect(within(cards).getAllByRole('button', { name: 'Fotoğrafı kaldır' })).toHaveLength(1);
+    await waitFor(() => {
+      expect(remove.hasAttribute('disabled')).toBe(false);
+    });
+    await userEvent.click(remove);
+    expect(await screen.findByText('Fotoğraf kaldırıldı')).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(calls[`DELETE /api/v1/manage/staff/${defne}/photo If-Match`]).toEqual(['7']);
+    await waitFor(() => {
+      expect(within(cards).queryByRole('button', { name: 'Fotoğrafı kaldır' })).toBeNull();
+    });
+  });
+
+  it('fotoğraf yokken Kaldır görünmez', async () => {
+    renderApp('/personel');
+    await screen.findByRole('button', { name: 'Fotoğraf yükle' });
+    expect(screen.queryByRole('button', { name: 'Fotoğrafı kaldır' })).toBeNull();
   });
 
   it('PNG/JPG olmayan veya 2 MB üstü dosya gönderilmez', async () => {
@@ -416,6 +515,7 @@ describe('personel fotoğrafı (T-160)', () => {
       screen.getByLabelText('Defne Kaya için fotoğraf dosyası'),
       new File(['png'], 'a.png', { type: 'image/png' }),
     );
+    await saveCrop('Fotoğrafı kırpın');
     expect(await screen.findByText('Fotoğraf en az 400 × 400 piksel olmalı.')).toBeTruthy();
   });
 });
