@@ -113,6 +113,8 @@ export interface FakeApiOptions {
     | 'validation_failed:logo';
   /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
   existingServiceNames?: string[];
+  /** Markanın yüklü logosu var mı (AyarlarIsletme: Logoyu değiştir ve Kaldır). */
+  brandLogo?: boolean;
   /** Aktif IBAN var mı (kapora ayarları; bank-account GET configured). */
   depositAvailable?: boolean;
   /** Şube eklerken plan sınırı (403 + meta.planLimit). */
@@ -337,6 +339,9 @@ export const overridesFixture = [
   closedDay('0193a8f0-0000-7000-8000-0000000000d5', '2027-03-22', 'Ramazan Bayramı'),
 ];
 
+const logoFixtureUrl =
+  'https://api.test/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png';
+
 export const brandFixture = {
   id: '0193a8f0-0000-7000-8000-00000000000a',
   name: 'Kuaför Defne',
@@ -422,6 +427,7 @@ export function fakeFetch({
   doneSteps = ['BusinessCreated'],
   saveError,
   existingServiceNames = [],
+  brandLogo = false,
   depositAvailable = false,
   branchLimitReached = false,
   withServices = false,
@@ -820,6 +826,10 @@ export function fakeFetch({
       return Promise.resolve(new Response(null, { status: 204 }));
     }
 
+    if (path === '/api/v1/manage/brand/logo' && request.method === 'DELETE') {
+      return saveFailure() ?? json(200, { ...brandFixture, logoUrl: null, version: '8' });
+    }
+
     if (path === '/api/v1/manage/brand/logo') {
       // Sunucu gibi: küçük resim 400 validation_failed, errors.logo = [too_small] (T-158).
       if (saveError === 'validation_failed:logo') {
@@ -830,8 +840,7 @@ export function fakeFetch({
         saveFailure() ??
         json(200, {
           ...brandFixture,
-          logoUrl:
-            'https://api.test/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png',
+          logoUrl: logoFixtureUrl,
           version: '8',
         })
       );
@@ -839,7 +848,7 @@ export function fakeFetch({
 
     if (path === '/api/v1/manage/brand') {
       if (request.method === 'GET') {
-        return json(200, brandFixture);
+        return json(200, brandLogo ? { ...brandFixture, logoUrl: logoFixtureUrl } : brandFixture);
       }
 
       return saveFailure() ?? json(200, { ...brandFixture, ...(await body()), version: '8' });

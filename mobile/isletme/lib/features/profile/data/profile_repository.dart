@@ -125,3 +125,15 @@ final uploadBrandLogoProvider = Provider<Future<Brand> Function(PickedImage)>(
     );
   },
 );
+
+/// Marka logosunu kaldırır (manageDeleteBrandLogo): sürüm hemen önce okunur
+/// (manageGetBrand), If-Match ile gider.
+final deleteBrandLogoProvider = Provider<Future<Brand> Function()>(
+  (ref) => () async {
+    final api = ref.read(apiProvider).getManageBrandApi();
+    final brand = await _call(api.manageGetBrand);
+    return _call(
+      () => api.manageDeleteBrandLogo(ifMatch: ifMatch(brand.version)),
+    );
+  },
+);

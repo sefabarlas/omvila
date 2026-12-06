@@ -30,7 +30,7 @@ import 'helpers/screen_golden.dart';
 
 // Kural: dilim-05 KK11 — Sira, SiraBos, SiraEkle, Musteriler,
 // MusterilerAramaYok, MusterilerBos, MusteriKarti, MusteriKartiYeni,
-// Bildirimler, BildirimlerBos, Profil, Profilim, Ayarlar, BildirimAyar açık/koyu ve 1.3× yazı
+// Bildirimler, BildirimlerBos, Profil, Profilim, Ayarlar (logolu ve logosuz), BildirimAyar açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -230,7 +230,7 @@ void main() {
         (ref) => MyCommissionSummary.fromJson(commissionJson()),
       ),
       myProfileProvider.overrideWith(
-        (ref) => MyProfile.fromJson(myProfileJson()),
+        (ref) => MyProfile.fromJson(myProfileJson(title: 'Kuaför')),
       ),
     ],
     builder: (_) => const AppShell(location: '/profil', child: ProfileScreen()),
@@ -255,6 +255,26 @@ void main() {
     fileName: 'ayarlar',
     overrides: [
       ...base(),
+      keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+    ],
+    builder: (_) => const SettingsScreen(),
+  );
+
+  // Logo varken "Logoyu değiştir" ve "Kaldır" (T-158 (4)). Test ortamında
+  // ağ yok: karo baş harflere düşer.
+  screenGoldenTest(
+    'Ayarlar (logo var)',
+    fileName: 'ayarlar_logo',
+    overrides: [
+      ...base(
+        sessionJson: {
+          ...ownerSessionJson,
+          'brand': {
+            ...ownerSessionJson['brand']! as Map<String, Object?>,
+            'logoUrl': 'https://img.test/brand-logos/l.png',
+          },
+        },
+      ),
       keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
     ],
     builder: (_) => const SettingsScreen(),

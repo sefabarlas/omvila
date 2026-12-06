@@ -118,8 +118,9 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-/// İşletme logosu (Ayarlar › İşletme): önizleme (yoksa marka baş harfleri),
-/// "Logo yükle". Seçilen dosya hemen yüklenir (T-158 (1)).
+/// İşletme logosu (Ayarlar › İşletme): önizleme (yoksa marka baş harfleri).
+/// Logo yokken yalnız "Logo yükle"; varken "Logoyu değiştir" ve "Kaldır"
+/// (T-158 (4); tasarımda onay diyaloğu yok). Seçilen dosya hemen yüklenir.
 class _BrandLogoCard extends ConsumerStatefulWidget {
   const _BrandLogoCard({required this.brandName, required this.logoUrl});
 
@@ -132,10 +133,47 @@ class _BrandLogoCard extends ConsumerStatefulWidget {
 
 class _BrandLogoCardState extends ConsumerState<_BrandLogoCard> {
   bool _uploading = false;
+  bool _removing = false;
   String? _error;
 
-  /// Yüklemeden dönen adres (oturum yenilenene dek).
-  String? _uploadedUrl;
+  /// Yükleme veya kaldırmadan dönen adres (oturum yenilenene dek); `null`
+  /// ise oturumdaki adres geçerli.
+  ({String? url})? _changed;
+
+  @override
+  void didUpdateWidget(_BrandLogoCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Oturum yenilenince sunucudaki adres esas alınır.
+    if (oldWidget.logoUrl != widget.logoUrl) {
+      _changed = null;
+    }
+  }
+
+  Future<void> _remove() async {
+    setState(() {
+      _error = null;
+      _removing = true;
+    });
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final brand = await ref.read(deleteBrandLogoProvider)();
+      if (!mounted) {
+        return;
+      }
+
+      setState(() => _changed = (url: brand.logoUrl));
+      messenger.showSnackBar(const SnackBar(content: Text('Logo kaldırıldı')));
+      await ref.read(authControllerProvider.notifier).reloadSession();
+    } on ApiProblem catch (e) {
+      if (mounted) {
+        setState(() => _error = imageProblemMessage('Logo', 'logo', e));
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _removing = false);
+      }
+    }
+  }
 
   Future<void> _upload() async {
     final image = await ref.read(imagePickerProvider)();
@@ -160,7 +198,7 @@ class _BrandLogoCardState extends ConsumerState<_BrandLogoCard> {
         return;
       }
 
-      setState(() => _uploadedUrl = brand.logoUrl);
+      setState(() => _changed = (url: brand.logoUrl));
       messenger.showSnackBar(const SnackBar(content: Text('Logo kaydedildi')));
       await ref.read(authControllerProvider.notifier).reloadSession();
     } on ApiProblem catch (e) {
@@ -177,7 +215,10 @@ class _BrandLogoCardState extends ConsumerState<_BrandLogoCard> {
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
-    final url = _uploadedUrl ?? widget.logoUrl;
+    final changed = _changed;
+    final url = changed == null ? widget.logoUrl : changed.url;
+    final hasLogo = url != null && url.isNotEmpty;
+    final busy = _uploading || _removing;
     final error = _error;
     final initialsText = Center(
       child: Text(
@@ -206,7 +247,7 @@ class _BrandLogoCardState extends ConsumerState<_BrandLogoCard> {
                     borderRadius: BorderRadius.circular(OmvilaKose.koseMd),
                     border: Border.all(color: r.cizgi),
                   ),
-                  child: url == null || url.isEmpty
+                  child: !hasLogo
                       ? initialsText
                       : Image.network(
                           url,
@@ -238,16 +279,43 @@ class _BrandLogoCardState extends ConsumerState<_BrandLogoCard> {
             ],
           ),
           const SizedBox(height: OmvilaBosluk.bosluk3),
-          OmvilaButon(
-            etiket: 'Logo yükle',
-            tur: OmvilaButonTuru.ikincil,
-            tamGenislik: true,
-            yukleniyor: _uploading,
-            onPressed: _uploading ? null : _upload,
-          ),
+          if (hasLogo)
+            Row(
+              children: [
+                Expanded(
+                  child: OmvilaButon(
+                    etiket: 'Logoyu değiştir',
+                    ikon: LucideIcons.upload,
+                    tur: OmvilaButonTuru.ikincil,
+                    tamGenislik: true,
+                    yukleniyor: _uploading,
+                    onPressed: busy ? null : _upload,
+                  ),
+                ),
+                const SizedBox(width: OmvilaBosluk.bosluk2),
+                OmvilaButon(
+                  etiket: 'Kaldır',
+                  ikon: LucideIcons.trash2,
+                  tur: OmvilaButonTuru.hayalet,
+                  yukleniyor: _removing,
+                  onPressed: busy ? null : _remove,
+                ),
+              ],
+            )
+          else
+            OmvilaButon(
+              etiket: 'Logo yükle',
+              tur: OmvilaButonTuru.ikincil,
+              tamGenislik: true,
+              yukleniyor: _uploading,
+              onPressed: busy ? null : _upload,
+            ),
           const SizedBox(height: OmvilaBosluk.bosluk3),
           Text(
-            'PNG veya JPG · en az 400 × 400 piksel · en fazla 2 MB.',
+            hasLogo
+                ? 'PNG veya JPG · en az 400 × 400 piksel · en fazla 2 MB. '
+                      'Logo yokken baş harfler ve yalnız Logo yükle görünür.'
+                : 'PNG veya JPG · en az 400 × 400 piksel · en fazla 2 MB.',
             style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
           ),
           if (error != null) ...[

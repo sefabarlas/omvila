@@ -494,6 +494,12 @@
   background: var(--zemin-yukseltilmis);
 }
 
+.logoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+}
+
 .logoText {
   display: flex;
   flex: 1;
