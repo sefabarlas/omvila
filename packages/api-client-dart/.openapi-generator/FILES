@@ -404,6 +404,8 @@ lib/src/model/staff_create.dart
 lib/src/model/staff_detail.dart
 lib/src/model/staff_detail_all_of_working_hours.dart
 lib/src/model/staff_notification_event.dart
+lib/src/model/staff_permission_settings.dart
+lib/src/model/staff_permission_settings_update.dart
 lib/src/model/staff_service_assignment.dart
 lib/src/model/staff_summary.dart
 lib/src/model/staff_update.dart
