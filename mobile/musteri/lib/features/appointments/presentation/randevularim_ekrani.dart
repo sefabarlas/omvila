@@ -192,6 +192,7 @@ class _RandevuKartiSatiri extends ConsumerWidget {
     return RandevuKarti(
       onTap: () => context.push(Routes.randevu(a.id)),
       salonAdi: a.brand.name,
+      logoUrl: a.brand.logoUrl,
       hizmetVePersonel: ozetSatiri([
         hizmetlerMetni(a.items),
         personelMetni(a.items),

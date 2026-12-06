@@ -289,7 +289,7 @@ class GecmisSatiri extends StatelessWidget {
             padding: const EdgeInsets.all(OmvilaBosluk.bosluk3),
             child: Row(
               children: [
-                SalonRozeti(ad: a.brand.name),
+                SalonRozeti(ad: a.brand.name, logoUrl: a.brand.logoUrl),
                 const SizedBox(width: OmvilaBosluk.bosluk3),
                 Expanded(
                   child: Column(

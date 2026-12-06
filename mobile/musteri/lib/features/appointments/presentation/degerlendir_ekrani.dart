@@ -163,7 +163,11 @@ class _DegerlendirEkraniState extends ConsumerState<DegerlendirEkrani> {
       children: [
         Align(
           alignment: Alignment.centerLeft,
-          child: SalonRozeti(ad: t.brandName, boyut: 64),
+          child: SalonRozeti(
+            ad: t.brandName,
+            boyut: 64,
+            logoUrl: t.brandLogoUrl,
+          ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
         Semantics(
@@ -234,10 +238,20 @@ class _DegerlendirEkraniState extends ConsumerState<DegerlendirEkrani> {
                     CircleAvatar(
                       radius: 16,
                       backgroundColor: r.avatar3Zemin,
-                      child: Text(
-                        initials(staff),
-                        style: OmvilaYazi.aciklama.copyWith(
-                          color: r.avatar3Metin,
+                      // Personel fotoğrafı (T-160); yoksa baş harfler.
+                      child: ClipOval(
+                        clipBehavior: AgGorseli.varMi(t.staffPhotoUrl)
+                            ? Clip.antiAlias
+                            : Clip.none,
+                        child: AgGorseli(
+                          url: t.staffPhotoUrl,
+                          boyut: 32,
+                          yedek: Text(
+                            initials(staff),
+                            style: OmvilaYazi.aciklama.copyWith(
+                              color: r.avatar3Metin,
+                            ),
+                          ),
                         ),
                       ),
                     ),

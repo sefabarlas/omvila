@@ -161,6 +161,7 @@ class _Govde extends ConsumerWidget {
         const SizedBox(height: OmvilaBosluk.bosluk5),
         RandevuKarti(
           salonAdi: a.brand.name,
+          logoUrl: a.brand.logoUrl,
           hizmetVePersonel: ozetSatiri([
             hizmetlerMetni(a.items),
             personelMetni(a.items),

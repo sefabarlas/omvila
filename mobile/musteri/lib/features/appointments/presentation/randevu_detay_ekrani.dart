@@ -406,7 +406,7 @@ class _SalonKarti extends ConsumerWidget {
           children: [
             Row(
               children: [
-                SalonRozeti(ad: a.brand.name),
+                SalonRozeti(ad: a.brand.name, logoUrl: a.brand.logoUrl),
                 const SizedBox(width: OmvilaBosluk.bosluk3),
                 Expanded(
                   child: Column(
@@ -459,13 +459,22 @@ class _SalonKarti extends ConsumerWidget {
   }
 }
 
-/// Salonun baş harf rozeti (52×52).
+/// Salonun rozeti (48×48): logo (`logoUrl`, T-159); yoksa veya
+/// yüklenemezse baş harfler.
 class SalonRozeti extends StatelessWidget {
   /// Rozet.
-  const SalonRozeti({required this.ad, this.boyut = 48, super.key});
+  const SalonRozeti({
+    required this.ad,
+    this.boyut = 48,
+    this.logoUrl,
+    super.key,
+  });
 
   /// Salon adı.
   final String ad;
+
+  /// Logo adresi.
+  final String? logoUrl;
 
   /// Kenar.
   final double boyut;
@@ -480,13 +489,18 @@ class SalonRozeti extends StatelessWidget {
       width: boyut,
       height: boyut,
       alignment: Alignment.center,
+      clipBehavior: AgGorseli.varMi(logoUrl) ? Clip.antiAlias : Clip.none,
       decoration: BoxDecoration(
         color: zemin,
         borderRadius: BorderRadius.circular(OmvilaKose.koseMd),
       ),
-      child: Text(
-        initials(ad),
-        style: OmvilaYazi.govdeGuclu.copyWith(color: metin),
+      child: AgGorseli(
+        url: logoUrl,
+        boyut: boyut,
+        yedek: Text(
+          initials(ad),
+          style: OmvilaYazi.govdeGuclu.copyWith(color: metin),
+        ),
       ),
     );
   }

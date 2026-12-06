@@ -11,9 +11,11 @@ class ReviewTarget {
     required this.serviceNames,
     required this.startUtc,
     required this.timeZone,
+    this.brandLogoUrl,
     this.appointmentId,
     this.accessCode,
     this.staffName,
+    this.staffPhotoUrl,
     this.displayName,
     this.existingRating,
     this.existingComment,
@@ -28,11 +30,17 @@ class ReviewTarget {
   /// "Kuaför Defne".
   final String brandName;
 
+  /// Salon logosu (T-159); yoksa baş harfler.
+  final String? brandLogoUrl;
+
   /// "Boya ve fön".
   final List<String> serviceNames;
 
   /// "Defne Kaya"; personelsiz randevuda null.
   final String? staffName;
+
+  /// Personel fotoğrafı (T-160); yalnız değerlendirme bağlantısında gelir.
+  final String? staffPhotoUrl;
 
   /// Randevu başlangıcı.
   final DateTime startUtc;
