@@ -1,6 +1,6 @@
-import { formatDate } from '@omvila/ui-web/format';
+import { formatDate, withAblative } from '@omvila/ui-web/format';
 import { dative } from '@/shared/turkish';
-import type { CustomerPackageFilter, PackageDefinition } from './api';
+import type { CustomerPackage, CustomerPackageFilter, PackageDefinition } from './api';
 
 /**
  * "Süresi yaklaşan" penceresi: sunucunun ExpiringSoon süzgeci 30 gün içinde biten paketleri verir (sözleşme
@@ -66,3 +66,31 @@ export const customerPackageFilters: readonly { value: CustomerPackageFilter; la
   { value: 'Expired', label: 'Süresi dolan' },
   { value: 'All', label: 'Tümü' },
 ];
+
+/**
+ * Müşteri kartı Paketler satırının alt metni (salon-paneli/MusteriKartiPaketler; T-164): devredilen pakette yalnız
+ * "Derya Şahin'e devredildi · 2 seans"; diğerlerinde kalemler ("Fön 2/5"), gelmedi randevuda yanan seans ve devralınan
+ * paketin kaynağı.
+ */
+export function customerPackageNote(row: CustomerPackage): string {
+  if (row.status === 'Transferred' && row.transferredTo) {
+    return `${dative(row.transferredTo.fullName)} devredildi · ${String(row.transferredSessions ?? 0)} seans`;
+  }
+
+  const burned = (row.usages ?? []).filter((usage) => usage.isNoShow && !usage.revertedUtc).length;
+  const source = row.transferredFrom?.fullName;
+  const ablative = source ? withAblative(source) : null;
+  const from = source ? (ablative ? `${ablative} devralındı` : `Devralındı: ${source}`) : null;
+  return [
+    row.items
+      .map(
+        (item) =>
+          `${item.serviceName} ${String(item.remainingSessions)}/${String(item.totalSessions)}`,
+      )
+      .join(', '),
+    burned > 0 ? `${String(burned)} seans gelmedi randevuda yandı` : null,
+    from,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}

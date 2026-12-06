@@ -60,6 +60,7 @@ export function PackageFormModal({
     pkg?.saleCommissionPercent != null ? String(pkg.saleCommissionPercent) : '',
   );
   const [allBranches, setAllBranches] = useState(pkg?.isAvailableAllBranches ?? true);
+  const [transferable, setTransferable] = useState(pkg?.isTransferable ?? false);
   const [errors, setErrors] = useState<Errors>({});
   const [problem, setProblem] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
@@ -124,6 +125,7 @@ export function PackageFormModal({
       saleCommissionPercent: percent,
       isAvailableAllBranches: allBranches,
       isActive: pkg?.isActive ?? true,
+      isTransferable: transferable,
     };
   };
 
@@ -311,6 +313,14 @@ export function PackageFormModal({
           checked={allBranches}
           onChange={(event) => {
             setAllBranches(event.target.checked);
+          }}
+        />
+        <Switch
+          label="Başka müşteriye devredilebilir"
+          description="Açıksa kalan seanslar müşteri kartından aynı işletmedeki başka bir müşteriye devredilebilir."
+          checked={transferable}
+          onChange={(event) => {
+            setTransferable(event.target.checked);
           }}
         />
       </form>

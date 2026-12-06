@@ -312,3 +312,51 @@
     width: 100%;
   }
 }
+
+/* Seans geri ver ve Paketi devret (salon-paneli/PaketSeansGeriVer, PaketDevret; T-164). */
+.summaryBox {
+  padding: var(--bosluk-1) var(--bosluk-4);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  margin-bottom: var(--bosluk-2);
+  padding: 0;
+}
+
+.choice {
+  display: flex;
+  gap: var(--bosluk-3);
+  align-items: center;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-lg);
+  cursor: pointer;
+}
+
+.choice input[type='radio'] {
+  margin: 0;
+  accent-color: var(--marka);
+}
+
+.choiceSelected {
+  border-color: var(--marka);
+  background: var(--zemin-marka-yumusak);
+}
+
+.choiceText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}

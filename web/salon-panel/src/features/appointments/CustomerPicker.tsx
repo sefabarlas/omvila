@@ -39,6 +39,8 @@ interface CustomerPickerProps {
   newCustomerHint?: string;
   /** Yeni müşteri açılabilir mi (paket satışında yalnız kayıtlı müşteri). */
   allowNew?: boolean;
+  /** Bölüm başlığı (paket devrinde "Devralacak müşteri"). */
+  label?: string;
 }
 
 /** "Derya Şahin · 0532 760 21 18 · 6 ziyaret · son 21 Ekim". */
@@ -63,12 +65,13 @@ export function CustomerPicker({
   draftErrors,
   newCustomerHint = 'Müşteri kartı randevuyla birlikte açılır.',
   allowNew = true,
+  label = 'Müşteri',
 }: CustomerPickerProps) {
   const labelId = useId();
   return (
     <div className={styles.section} role="group" aria-labelledby={labelId}>
       <h3 id={labelId} className={styles.label}>
-        Müşteri
+        {label}
       </h3>
       {value.kind === 'existing' ? (
         <div className={styles.customer}>

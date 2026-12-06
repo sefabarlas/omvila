@@ -45,6 +45,7 @@ function definitions(): PackageDefinition[] {
       saleCommissionPercent: 10,
       isAvailableAllBranches: true,
       isActive,
+      isTransferable: false,
       soldCount: sold,
       activeCount: active,
       version: '1',
@@ -69,6 +70,7 @@ function customerPackages(branchId: string): CustomerPackage[] {
     packageName,
     branchId,
     isAvailableAllBranches: true,
+    isTransferable: false,
     price: money(100000),
     purchasedUtc: '2026-09-01T09:00:00Z',
     expiresOn,
@@ -116,6 +118,7 @@ export function createPackagesFake(session: ManageSession, options: PackagesFake
     saleCommissionPercent: body.saleCommissionPercent ?? null,
     isAvailableAllBranches: body.isAvailableAllBranches,
     isActive: body.isActive,
+    isTransferable: body.isTransferable ?? false,
     version: String(Number(base.version ?? '0') + 1),
   });
 
@@ -239,6 +242,7 @@ export function createPackagesFake(session: ManageSession, options: PackagesFake
         packageName: pkg.name,
         branchId: body.branchId,
         isAvailableAllBranches: pkg.isAvailableAllBranches,
+        isTransferable: pkg.isTransferable,
         price: pkg.price,
         purchasedUtc: '2026-11-25T09:00:00Z',
         expiresOn: '2027-02-23',

@@ -114,6 +114,12 @@ describe('Paketler', () => {
     await userEvent.type(within(dialog).getByLabelText('Keratin seans sayısı'), '2');
     await userEvent.selectOptions(within(dialog).getByLabelText('Geçerlilik'), '6 ay');
     await userEvent.type(within(dialog).getByLabelText('Satış primi'), '10');
+    // T-164: varsayılan kapalı; açılınca kalan seanslar müşteri kartından devredilebilir.
+    const transferable = within(dialog).getByRole('switch', {
+      name: /Başka müşteriye devredilebilir/,
+    });
+    expect((transferable as HTMLInputElement).checked).toBe(false);
+    await userEvent.click(transferable);
     await userEvent.click(within(dialog).getByRole('button', { name: 'Paketi oluştur' }));
 
     await waitFor(() => {
@@ -129,6 +135,7 @@ describe('Paketler', () => {
           saleCommissionPercent: 10,
           isAvailableAllBranches: true,
           isActive: true,
+          isTransferable: true,
         },
       ]);
     });
