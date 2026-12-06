@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/gallery_photo.dart';
 import 'package:omvila_api/src/model/industry_code.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -50,6 +51,8 @@ class Brand {
      this.taxOffice,
 
      this.taxNumber,
+
+     this.gallery,
 
     required  this.version,
   });
@@ -225,6 +228,19 @@ class Brand {
 
 
 
+      /// Salon galerisi, gösterim sırasıyla (T-165); boşsa boş dizi. Ekleme, sıra ve kaldırma ayrı uçlarla (manageAddBrandGalleryPhoto…)
+  @JsonKey(
+    
+    name: r'gallery',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<GalleryPhoto>? gallery;
+
+
+
       /// Kaynak sürümü (ETag ile aynı değer)
   @JsonKey(
     
@@ -256,6 +272,7 @@ class Brand {
       other.legalName == legalName &&
       other.taxOffice == taxOffice &&
       other.taxNumber == taxNumber &&
+      other.gallery == gallery &&
       other.version == version;
 
     @override
@@ -274,6 +291,7 @@ class Brand {
         (legalName == null ? 0 : legalName.hashCode) +
         (taxOffice == null ? 0 : taxOffice.hashCode) +
         (taxNumber == null ? 0 : taxNumber.hashCode) +
+        gallery.hashCode +
         version.hashCode;
 
   factory Brand.fromJson(Map<String, dynamic> json) => _$BrandFromJson(json);

@@ -131,6 +131,7 @@ lib/src/model/branch_ref.dart
 lib/src/model/branch_service_price.dart
 lib/src/model/branch_update.dart
 lib/src/model/brand.dart
+lib/src/model/brand_gallery_order.dart
 lib/src/model/brand_settings.dart
 lib/src/model/brand_update.dart
 lib/src/model/calendar_appointment.dart
@@ -200,6 +201,7 @@ lib/src/model/device_platform.dart
 lib/src/model/device_registration.dart
 lib/src/model/display_status.dart
 lib/src/model/error_code.dart
+lib/src/model/gallery_photo.dart
 lib/src/model/google_calendar_callback_request.dart
 lib/src/model/google_calendar_connect_url.dart
 lib/src/model/google_calendar_connection.dart
