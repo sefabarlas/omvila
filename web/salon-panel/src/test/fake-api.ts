@@ -107,7 +107,8 @@ export interface FakeApiOptions {
     | 'concurrency_conflict'
     | 'slug_unavailable'
     | 'validation_failed:phone'
-    | 'validation_failed:iban';
+    | 'validation_failed:iban'
+    | 'validation_failed:photo';
   /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
   existingServiceNames?: string[];
   /** Aktif IBAN var mı (kapora ayarları; bank-account GET configured). */
@@ -697,6 +698,23 @@ export function fakeFetch({
       const rest = staffMatch[2] ?? '';
       if (rest === '' && request.method === 'GET') {
         return json(200, staffDetail(person));
+      }
+
+      if (rest === '/photo') {
+        // Sunucu gibi: küçük resim 400 validation_failed, errors.photo = [too_small] (T-159).
+        if (saveError === 'validation_failed:photo') {
+          return json(400, { code: 'validation_failed', errors: { photo: ['too_small'] } });
+        }
+
+        return (
+          saveFailure() ??
+          json(200, {
+            ...staffDetail(person),
+            photoUrl:
+              'https://api.test/api/v1/public/staff-photos/0193a1b27c4d7e8f9a0b1c2d3e4f5a61.jpg',
+            version: '8',
+          })
+        );
       }
 
       if (rest === '/services' || rest.endsWith('/working-hours')) {
