@@ -11,6 +11,7 @@ export 'theme/omvila_theme.dart';
 export 'theme/tema_tercihi.dart';
 export 'time.dart';
 export 'turkish_suffix.dart';
+export 'widgets/acilis_girisi.dart';
 export 'widgets/avatar.dart';
 export 'widgets/bento_blok.dart';
 export 'widgets/bos_durum.dart';

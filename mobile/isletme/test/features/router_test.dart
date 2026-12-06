@@ -48,6 +48,26 @@ void main() {
     );
   });
 
+  test('açılış hareketi bitmeden açılışta kalınır', () {
+    expect(
+      redirectFor(
+        location: Routes.splash,
+        auth: owner,
+        prompt: asked,
+        splashIntroDone: false,
+      ),
+      isNull,
+    );
+    expect(
+      redirectFor(
+        location: Routes.splash,
+        auth: owner,
+        prompt: asked,
+      ),
+      Routes.today,
+    );
+  });
+
   test('oturum yoksa giriş; kod adımı serbest', () {
     expect(
       redirectFor(
