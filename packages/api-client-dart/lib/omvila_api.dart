@@ -293,6 +293,8 @@ export 'package:omvila_api/src/model/my_commission_entry.dart';
 export 'package:omvila_api/src/model/my_commission_summary.dart';
 export 'package:omvila_api/src/model/my_commission_summary_next_accrual.dart';
 export 'package:omvila_api/src/model/my_notification_preferences.dart';
+export 'package:omvila_api/src/model/my_profile.dart';
+export 'package:omvila_api/src/model/my_profile_update.dart';
 export 'package:omvila_api/src/model/notification_settings.dart';
 export 'package:omvila_api/src/model/notification_settings_update.dart';
 export 'package:omvila_api/src/model/notification_settings_update_templates_inner.dart';

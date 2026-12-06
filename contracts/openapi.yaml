@@ -1142,8 +1142,10 @@ paths:
         aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden
         kodlar ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; photoUrl publicGetStaffPhoto'yu gösterir.
         Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-159). Hatalar 400 validation_failed: errors.photo =
-        [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel;
-        kapsam dışı 404).
+        [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel)
+        veya staffId oturumdaki kullanıcının kendi personel kaydı (Profilim, T-159; her rol kendi fotoğrafını değiştirir). Başka personelde
+        staff.manage yoksa veya kayıt kapsam dışıysa 404 (kiracı içinde de varlık sızdırılmaz). If-Match kendi kaydında manageGetMyProfile
+        version'ıdır (personel kaydının sürümü).
       security: [ { manageBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -1172,7 +1174,8 @@ paths:
       operationId: manageDeleteStaffPhoto
       summary: Personel fotoğrafını kaldır ("Kaldır")
       description: |
-        Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin: staff.manage.
+        Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin manageUploadStaffPhoto ile
+        aynı: staff.manage veya kendi personel kaydı.
       security: [ { manageBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -3658,6 +3661,69 @@ paths:
                   - { startUtc: '2026-11-25T07:00:00Z', endUtc: '2026-11-25T17:00:00Z' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/manage/me/profile:
+    get:
+      tags: [manage-staff]
+      operationId: manageGetMyProfile
+      summary: Profilim (kişinin kendi bilgileri)
+      description: |
+        Panel Profilim (design/ekranlar/salon-paneli/Profilim.png) ve İşletme uygulaması Profilim (isletme-uygulamasi/Profilim.png).
+        Oturumdaki kullanıcının bu markadaki personel kaydı: ad, unvan, fotoğraf ve giriş telefonu. Her rol kendi kaydını görür; izin gerekmez.
+        Kullanıcının bu markada personel kaydı yoksa 404 not_found (panel Profilim'i göstermez). version personel kaydının sürümüdür;
+        manageUpdateMyProfile ve kendi fotoğrafında (manageUploadStaffPhoto, manageDeleteStaffPhoto) If-Match olarak gider.
+      security: [ { manageBearer: [] } ]
+      responses:
+        '200':
+          description: Profil
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyProfile'
+              example:
+                staffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41
+                fullName: Defne Kaya
+                title: Kurucu · kuaför
+                photoUrl: null
+                phone: '+905321234567'
+                canEditTitle: true
+                version: '7'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [manage-staff]
+      operationId: manageUpdateMyProfile
+      summary: Profilimi güncelle ("Değişiklikleri kaydet", "Kaydet")
+      description: |
+        Kişi kendi adını düzeltir; ad personel kaydına ve kullanıcı adına (session.user.fullName, kenar menü) birlikte yazılır. Ad kuralları
+        kayıttaki ownerFullName ile aynıdır (T-130; errors.fullName). Unvanı (title) yalnız staff.manage izni olan değiştirebilir
+        (canEditTitle); izni yokken title gönderilirse 403 forbidden. Gönderilmeyen alan değişmez. Telefon giriş numarasıdır, bu uçla değişmez.
+        Personel kaydı yoksa 404 not_found.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MyProfileUpdate'
+      responses:
+        '200':
+          description: Güncellendi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyProfile'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
 
   /api/v1/manage/me/commission-summary:
     get:
@@ -10427,6 +10493,30 @@ components:
         date: { type: string, format: date, description: Şubenin yerel günü }
         amountMinor: { type: integer, format: int64, description: Günün prim toplamı (kuruş), example: 42000 }
         appointmentCount: { type: integer, minimum: 0, description: Günün tamamlanan randevu sayısı ("Sal en yoğun"), example: 6 }
+    MyProfile:
+      type: object
+      required: [staffId, fullName, phone, canEditTitle, version]
+      properties:
+        staffId: { type: string, format: uuid }
+        fullName: { type: string, maxLength: 120, example: Defne Kaya }
+        title: { type: [string, 'null'], maxLength: 60 }
+        photoUrl:
+          type: [string, 'null']
+          format: uri
+          description: publicGetStaffPhoto adresi; yoksa baş harfler gösterilir.
+        phone: { $ref: '#/components/schemas/PhoneE164' }
+        canEditTitle:
+          type: boolean
+          description: Kullanıcıda staff.manage var mı; yoksa Unvan salt okunur.
+        version: { $ref: '#/components/schemas/Version' }
+    MyProfileUpdate:
+      type: object
+      properties:
+        fullName:
+          type: string
+          maxLength: 120
+          description: Kurallar ownerFullName ile aynı (T-130); sunucu kırpar ve boşlukları teke indirir. Hata errors.fullName.
+        title: { type: [string, 'null'], maxLength: 60 }
     MyCommissionSummary:
       type: object
       description: Kişisel prim özeti (işletme uygulaması Profil, "Primim")
