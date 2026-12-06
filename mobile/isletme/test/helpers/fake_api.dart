@@ -12,6 +12,7 @@ import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/main.dart';
 import 'package:omvila_isletme/shared/external_launcher.dart';
+import 'package:omvila_isletme/shared/image_upload.dart';
 import 'package:omvila_isletme/shared/key_value_store.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -79,7 +80,13 @@ class FakeApi implements HttpClientAdapter {
     Object? body;
     if (requestStream != null) {
       final bytes = await requestStream.expand((c) => c).toList();
-      body = bytes.isEmpty ? null : jsonDecode(utf8.decode(bytes));
+      final multipart = options.contentType?.startsWith('multipart/') ?? false;
+      // Çok parçalı gövde (görsel yükleme) ham metin olarak kaydedilir.
+      body = bytes.isEmpty
+          ? null
+          : multipart
+          ? latin1.decode(bytes)
+          : jsonDecode(utf8.decode(bytes));
     }
 
     final request = RecordedRequest(options, body);
@@ -140,6 +147,9 @@ class Harness {
   /// Dış bağlantılar.
   final launcher = FakeLauncher();
 
+  /// Galeriden görsel seçici (varsayılan vazgeçer).
+  ImagePickerService imagePicker = () async => null;
+
   /// Sözleşme örneğindeki an (Bugün `generatedUtc`).
   Clock clock = FixedClock.parse('2026-11-25T09:10:00Z');
 
@@ -150,6 +160,7 @@ class Harness {
     pushServiceProvider.overrideWithValue(push),
     clockProvider.overrideWithValue(clock),
     externalLauncherProvider.overrideWithValue(launcher),
+    imagePickerProvider.overrideWithValue(() => imagePicker()),
   ];
 
   /// Yenileme jetonu kayıtlı, oturum ve izin ekranı geçilmiş.

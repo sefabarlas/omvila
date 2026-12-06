@@ -117,6 +117,7 @@ const screens: ScreenCase[] = [
     setup: ownerStaff,
     viewport: { width: 1199, height: 900 },
   },
+  { path: '/profil', name: 'Profilim', heading: 'Profilim', setup: ownerScreen },
   { path: '/ayarlar/isletme', name: 'AyarlarIsletme', heading: 'Ayarlar', setup: ownerScreen },
   { path: '/ayarlar/sube', name: 'AyarlarSube', heading: 'Ayarlar', setup: ownerScreen },
   {

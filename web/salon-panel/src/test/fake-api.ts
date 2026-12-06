@@ -109,6 +109,7 @@ export interface FakeApiOptions {
     | 'validation_failed:phone'
     | 'validation_failed:iban'
     | 'validation_failed:photo'
+    | 'validation_failed:fullName'
     | 'validation_failed:logo';
   /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
   existingServiceNames?: string[];
@@ -671,6 +672,33 @@ export function fakeFetch({
 
     if (path.startsWith('/api/v1/manage/industries/')) {
       return json(200, { items: templatesFixture });
+    }
+
+    if (path === '/api/v1/manage/me/profile') {
+      // Profilim (T-159): oturumdaki kullanıcının personel kaydı; staffId yoksa 404, unvan yalnız staff.manage.
+      const staffId = session.membership.staffId;
+      if (!staffId) {
+        return json(404, { code: 'not_found' });
+      }
+
+      const profile = {
+        staffId,
+        fullName: session.user.fullName,
+        title: 'Kurucu · kuaför',
+        photoUrl: null,
+        phone: '+905321234505',
+        canEditTitle: session.permissions.includes('staff.manage'),
+        version: '7',
+      };
+      if (request.method === 'GET') {
+        return json(200, profile);
+      }
+
+      if (saveError === 'validation_failed:fullName') {
+        return json(400, { code: 'validation_failed', errors: { fullName: ['invalid_format'] } });
+      }
+
+      return saveFailure() ?? json(200, { ...profile, ...(await body()), version: '8' });
     }
 
     const team = onlyOwner ? staffFixture.slice(0, 1) : staffFixture;

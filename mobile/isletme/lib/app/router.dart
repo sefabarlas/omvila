@@ -13,6 +13,7 @@ import 'package:omvila_isletme/features/customers/presentation/customers_screen.
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/reschedule_screen.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
+import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
@@ -108,6 +109,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.settings,
         builder: (_, _) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: Routes.myProfile,
+        builder: (_, _) => const MyProfileScreen(),
       ),
       GoRoute(
         path: Routes.notificationSettings,

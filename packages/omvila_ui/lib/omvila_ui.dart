@@ -7,6 +7,7 @@ export 'api/api_problem.dart';
 export 'errors/tr.dart';
 export 'format.dart';
 export 'motion.dart';
+export 'person_name.dart';
 export 'theme/omvila_theme.dart';
 export 'theme/tema_tercihi.dart';
 export 'time.dart';

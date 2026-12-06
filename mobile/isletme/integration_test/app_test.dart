@@ -6,8 +6,8 @@ import 'package:omvila_isletme/app/app.dart';
 
 import 'prism.dart';
 
-// Uçtan uca: gerçek uygulama, router ve depolar, Prism mock
-// (docs/standartlar/test-stratejisi.md). Çalıştırma: mobile/isletme/AGENTS.md
+// Uçtan uca (giriş, Bugün, randevu detayı, Profilim): gerçek uygulama,
+// router ve depolar, Prism mock (docs/standartlar/test-stratejisi.md). Çalıştırma: mobile/isletme/AGENTS.md
 // § Komutlar. Veriler sözleşme örneklerinden gelir; randevu detayının
 // (manageGetAppointment) örneği olmadığı için Prism şemadan üretir, bu yüzden
 // detayda yalnız ekranın yapısı ve örnekli alanlar denetlenir.
@@ -49,5 +49,19 @@ void main() {
     expect(find.text('Randevu'), findsOneWidget);
     expect(find.text('Toplam'), findsOneWidget);
     expect(find.text('Pınar Yalçın'), findsOneWidget);
+
+    // Profil → Profilim (manageGetMyProfile, T-159).
+    await tester.tap(find.byTooltip('Geri'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel(RegExp(r'^Profil(,|$)')));
+    await settleNetwork(
+      tester,
+      until: find.bySemanticsLabel(RegExp('^Profilim')),
+    );
+    await tester.tap(find.bySemanticsLabel(RegExp('^Profilim')));
+    await settleNetwork(tester, until: find.text('0532 123 45 67'));
+    expect(find.text('Yalnız size ait bilgiler.'), findsOneWidget);
+    expect(find.text('Kurucu · kuaför'), findsOneWidget);
+    expect(find.text('Giriş numaranız; buradan değişmez'), findsOneWidget);
   });
 }
