@@ -103,6 +103,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [PaketlerBos](ekranlar/salon-paneli/PaketlerBos.png) | Paket yok | 5 | — | ✓ |
 | [PaketOlustur](ekranlar/salon-paneli/PaketOlustur.png) | Paket oluştur | 5 | — | ✓ |
 | [PaketSat](ekranlar/salon-paneli/PaketSat.png) | Müşteriye paket sat | 5 | manageSellPackage | ✓ |
+| [PaketSeansGeriVer](ekranlar/salon-paneli/PaketSeansGeriVer.png) | Gelmedi randevuda yanan seansı geri ver (müşteri kartı Paketler; T-164) | B6 | manageRestorePackageSession | ✓ |
+| [PaketDevret](ekranlar/salon-paneli/PaketDevret.png) | Paketi başka müşteriye devret (müşteri kartı Paketler; T-164) | B6 | manageTransferCustomerPackage | ✓ |
 | [Raporlar](ekranlar/salon-paneli/Raporlar.png) | Raporlar ve prim | 6 | manageGetReportOverview, manageGetCommissionReport | ✓ |
 | [RaporlarBos](ekranlar/salon-paneli/RaporlarBos.png) | Rapor yok | 6 | — | ✓ |
 | [BildirimPaneli](ekranlar/salon-paneli/BildirimPaneli.png) | Bildirim paneli | 3 | manageListInAppNotifications | ✓ |
