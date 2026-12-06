@@ -52,6 +52,7 @@ public static class IdentityModule
             .Validate(o => o.IsValid(), "Legal ayarları eksik (appsettings \"Legal\").");
         services.AddScoped<ManageSignupService>();
         services.AddScoped<IStaffMemberships, StaffMemberships>();
+        services.AddScoped<IUserProfiles, UserProfiles>();
         services.AddScoped<IBrandUserDirectory, BrandUserDirectory>();
         // Platform kullanıcısı (K2: --role=platform-user) ve platform paneli okuma servisi (marka sahipleri).
         services.AddScoped<PlatformUsers>();
