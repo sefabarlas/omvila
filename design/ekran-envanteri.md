@@ -92,7 +92,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [HizmetlerBos](ekranlar/salon-paneli/HizmetlerBos.png) | Hizmet yok, hazır liste önerisi | 1 | manageListServiceTemplates | ✓ |
 | [HizmetEkle](ekranlar/salon-paneli/HizmetEkle.png) | Hizmet ekle (aşama, kapora, gelişmiş) | 1 | manageCreateService, manageUpdateService | ✓ |
 | [KategoriEkle](ekranlar/salon-paneli/KategoriEkle.png) | Kategori ekle | 1 | manageCreateServiceCategory | ✓ |
-| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim | 1 | manageListStaff, manageGetStaff | ✓ |
+| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle (T-159) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto | ✓ |
 | [PersonelHizmetBos](ekranlar/salon-paneli/PersonelHizmetBos.png) | Personel: verdiği hizmet yok | 1 | manageSetStaffServices | ✓ |
 | [PersonelBos](ekranlar/salon-paneli/PersonelBos.png) | Personel yok | 1 | — | ✓ |
 | [PersonelEkle](ekranlar/salon-paneli/PersonelEkle.png) | Personel ekle (yan panel) | 1 | manageCreateStaff, manageSetStaffServices | ✓ |
@@ -121,7 +121,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [HavaleBildir](ekranlar/salon-paneli/HavaleBildir.png) | Abonelik havalesini bildir | 6 | manageNotifyTransfer | ✓ |
 | [KontorAl](ekranlar/salon-paneli/KontorAl.png) | Kontör al: paket seç | 6 | manageListCreditPackages, managePurchaseCredits | ✓ |
 | [KontorAlHavale](ekranlar/salon-paneli/KontorAlHavale.png) | Kontör al: havale bilgisi | 6 | managePurchaseCredits, manageNotifyTransfer | ✓ |
-| [ProfilMenu](ekranlar/salon-paneli/ProfilMenu.png) | Profil menüsü: tema, oturumu kapat | 6 | manageLogout | ✓ |
+| [ProfilMenu](ekranlar/salon-paneli/ProfilMenu.png) | Profil menüsü: Profilim, tema, oturumu kapat | 6 | manageLogout | ✓ |
+| [Profilim](ekranlar/salon-paneli/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-159) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [TabletGenel](ekranlar/salon-paneli/TabletGenel.png) | Tablet: genel bakış | 1 | — | ✓ |
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |
@@ -232,8 +233,9 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MusteriKartiYeni](ekranlar/isletme-uygulamasi/MusteriKartiYeni.png) | Yeni müşteri kartı | 5 | manageGetCustomer | ✓ |
 | [Bildirimler](ekranlar/isletme-uygulamasi/Bildirimler.png) | Bildirimler | 5 | manageListInAppNotifications | ✓ |
 | [BildirimlerBos](ekranlar/isletme-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
-| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Profil + primim | 5 | manageGetSession, manageGetCommissionReport | ✓ |
-| [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, tema (yalnız cihazda) | — | — | ✓ |
+| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Profil + primim; başlık Profilim'i açar | 5 | manageGetSession, manageGetCommissionReport | ✓ |
+| [Profilim](ekranlar/isletme-uygulamasi/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-159) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
+| [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-158), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
 
 ## Bildirim ve dağıtım

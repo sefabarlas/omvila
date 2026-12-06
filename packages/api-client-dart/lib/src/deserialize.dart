@@ -218,6 +218,8 @@ import 'package:omvila_api/src/model/my_commission_entry.dart';
 import 'package:omvila_api/src/model/my_commission_summary.dart';
 import 'package:omvila_api/src/model/my_commission_summary_next_accrual.dart';
 import 'package:omvila_api/src/model/my_notification_preferences.dart';
+import 'package:omvila_api/src/model/my_profile.dart';
+import 'package:omvila_api/src/model/my_profile_update.dart';
 import 'package:omvila_api/src/model/notification_settings.dart';
 import 'package:omvila_api/src/model/notification_settings_update.dart';
 import 'package:omvila_api/src/model/notification_settings_update_templates_inner.dart';
@@ -885,6 +887,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MyCommissionSummaryNextAccrual.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MyNotificationPreferences':
           return MyNotificationPreferences.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MyProfile':
+          return MyProfile.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MyProfileUpdate':
+          return MyProfileUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'NotificationSettings':
           return NotificationSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'NotificationSettingsUpdate':
