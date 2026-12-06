@@ -8,33 +8,33 @@ Durum: 🟡 varsayımla ilerlendi · 🔴 karar bekliyor (iş başlamadan) · �
 
 | # | Soru | Varsayım / durum | Etkilediği dilim |
 |---|---|---|---|
-| S-01 | Kapora ve onay birlikte gerekiyorsa tek süre mi? | 🟡 Tek tutma süresi `TransferWindowMinutes`; "Kapora geldi" onay sayılır | 4 |
-| S-02 | Kapora istenmiş talebi salon kapora gelmeden onaylayabilir mi? | 🟡 Evet, açık `waiveDeposit = true` ile ("Kaporasız onayla") | 4 |
-| S-03 | Havale ekranından sonra müşteriye ne gösterilir? Tasarımda `YRBasari` / `Basari` "Randevunuz onaylandı" diyor, `Havale` ise "Salon havaleyi görünce onaylar" diyor | 🟡 "Havaleyi yaptım"dan sonra "Salon onayı bekleniyor" (Talep ekranı deseni). "Randevunuz onaylandı" yalnız gerçekten `Confirmed` olunca. Tasarımda düzeltilmeli | 4 |
-| S-04 | Salon müşteri adına iptal veya erteleme yaparken son süreye tabi mi? | 🟡 Hayır, salon sınırsız | 2 |
-| S-05 | Salt okunur abonelikte salon elle randevu ekleyebilir mi? Eski kural evet, tasarım hayır | 🟡 Tasarım: hayır | 6 |
+| S-01 | Kapora ve onay birlikte gerekiyorsa tek süre mi? | ✅ Tek tutma süresi `TransferWindowMinutes`; "Kapora geldi" onay sayılır. Kullanıcı onayı 2026-12-06 | 4 |
+| S-02 | Kapora istenmiş talebi salon kapora gelmeden onaylayabilir mi? | ✅ Evet, açık `waiveDeposit = true` ile ("Kaporasız onayla"). Kullanıcı onayı 2026-12-06 | 4 |
+| S-03 | Havale ekranından sonra müşteriye ne gösterilir? Tasarımda `YRBasari` / `Basari` "Randevunuz onaylandı" diyor, `Havale` ise "Salon havaleyi görünce onaylar" diyor | ✅ "Havaleyi yaptım"dan sonra "Salon onayı bekleniyor" (Talep ekranı deseni). "Randevunuz onaylandı" yalnız gerçekten `Confirmed` olunca. Tasarımda düzeltilmeli. Kullanıcı onayı 2026-12-06 | 4 |
+| S-04 | Salon müşteri adına iptal veya erteleme yaparken son süreye tabi mi? | ✅ Hayır, salon sınırsız. Kullanıcı onayı 2026-12-06 | 2 |
+| S-05 | Salt okunur abonelikte salon elle randevu ekleyebilir mi? Eski kural evet, tasarım hayır | ✅ Tasarım: hayır. Kullanıcı onayı 2026-12-06 | 6 |
 | S-06 | Online akışta çok hizmetli randevuda hizmet başına farklı personel | ✅ Evet ("İki hizmet de aynı kişiden" anahtarı kapalıyken) | 2 |
-| S-07 | Personel kendi randevusunu iptal edebilir mi, kapora işaretleyebilir mi? | 🟡 v1'de hayır | 3 |
-| S-08 | Panelden eklenen randevuya kapora istenebilir mi? | 🟡 v1'de hayır | 4 |
-| S-09 | "Gelmedi" olan randevunun paket seansı geri döner mi? | 🟡 Hayır (seans yanar); salon elle geri verebilir (v2) | 5 |
+| S-07 | Personel kendi randevusunu iptal edebilir mi, kapora işaretleyebilir mi? | ✅ v1'de hayır. Kullanıcı onayı 2026-12-06 | 3 |
+| S-08 | Panelden eklenen randevuya kapora istenebilir mi? | ✅ v1'de hayır. Kullanıcı onayı 2026-12-06 | 4 |
+| S-09 | "Gelmedi" olan randevunun paket seansı geri döner mi? | ✅ Hayır (seans yanar); salon elle geri verebilir (v2). Kullanıcı onayı 2026-12-06 | 5 |
 | S-10 | Kısmi kullanılmış paketin iade hesabı | 🔴 Karar yok. v1'de iade tutarını salon elle girer | 5 |
 | S-11 | Müşteri saat değiştirince salon onaylı çalışıyorsa yeniden onaya düşer mi? | ✅ Evet (RandevuErtele ekranı) | 3 |
-| S-12 | Tekrarlayan randevuda çakışan tekrar | 🟡 Atlanır, salona liste gösterilir | 2 |
-| S-13 | Hatırlatma, sessiz saatler, değerlendirme zamanı, havale süresi, iptal/erteleme süreleri | 🟡 Teslim notlarındaki örnek değerler ("Onay" bekleyenler) | 3 |
+| S-12 | Tekrarlayan randevuda çakışan tekrar | ✅ Atlanır, salona liste gösterilir. Kullanıcı onayı 2026-12-06 | 2 |
+| S-13 | Hatırlatma, sessiz saatler, değerlendirme zamanı, havale süresi, iptal/erteleme süreleri | ✅ Teslim notlarındaki örnek değerler ("Onay" bekleyenler). Kullanıcı onayı 2026-12-06 | 3 |
 | S-14 | Yer tutucular: fiyat, plan sınırı, deneme kontörü, KDV, OMVILA banka, alan adı | 🔴 Büyük ölçüde karar verildi (2026-12-02): alan adı `omvila.com.tr` (rezervasyon ve SMS bağlantıları `r.omvila.com.tr` alt alan adında, 2026-12-06 kararı; panel `salon.`), KDV %20, fiyat, plan sınırları, kontör paketleri ve 200 deneme kontörü (KARAR-GUNLUGU § Yer tutucu kararları; değerler `sureler-ve-ayarlar.md`). Bekleyen: OMVILA banka hesabı (şirket kuruluşundan sonra). Fiyat ve sınırlar veridir: canlıda platform panelinden girilir, kodda yazılmaz | 1, 6 |
-| S-15 | Değerlendirmeler otomatik mi yayınlanır? | 🟡 Evet; salon gizleyemez, yalnız yanıtlar (v1) | 5 |
-| S-16 | Kullanıcı birden çok markaya üye olabilir mi? | 🟡 v1'de hayır | 1 |
-| S-17 | "Kapıda sıra" SMS'inde "Lütfen" geçiyor; ses-tonu kuralı yasaklıyor | 🟡 "Salona yakın olun." kullanılır; tasarım düzeltilmeli | 5 |
+| S-15 | Değerlendirmeler otomatik mi yayınlanır? | ✅ Evet; salon gizleyemez, yalnız yanıtlar (v1). Kullanıcı onayı 2026-12-06 | 5 |
+| S-16 | Kullanıcı birden çok markaya üye olabilir mi? | ✅ v1'de hayır. Kullanıcı onayı 2026-12-06 | 1 |
+| S-17 | "Kapıda sıra" SMS'inde "Lütfen" geçiyor; ses-tonu kuralı yasaklıyor | ✅ "Salona yakın olun." kullanılır; tasarım düzeltilmeli. Kullanıcı onayı 2026-12-06 | 5 |
 | S-18 | Panelde onay bekleyen talepte "Reddet" butonu var; müşteri tarafında hiçbir zaman "reddedildi" denmez | ✅ `Cancelled` + `DeclinedBySalon`; müşteriye "iptal" metni | 3 |
-| S-19 | SMS bağlantı kodu tasarımda 4 karakter (`7Kx2`) | 🟡 Güvenlik için 8 karakter; SMS uzunluk testleri buna göre | 3 |
-| S-20 | Panel menüsünde henüz yapılmamış bölümler (Takvim, Müşteriler, Bekleme listesi, Kasa, Değerlendirmeler, Paketler, Raporlar) gösterilsin mi? Tasarımda yeni hesapta da rozet var (4, 2, zil 3) | 🟡 Bölüm, ait olduğu dilimde açılana kadar menüde gizlenir. Rozet yalnız gerçek sayıyla gösterilir; tasarımdaki yeni hesap rozetleri düzeltilmeli | 1 |
+| S-19 | SMS bağlantı kodu tasarımda 4 karakter (`7Kx2`) | ✅ Güvenlik için 8 karakter; SMS uzunluk testleri buna göre. Kullanıcı onayı 2026-12-06 | 3 |
+| S-20 | Panel menüsünde henüz yapılmamış bölümler (Takvim, Müşteriler, Bekleme listesi, Kasa, Değerlendirmeler, Paketler, Raporlar) gösterilsin mi? Tasarımda yeni hesapta da rozet var (4, 2, zil 3) | ✅ Geçersiz, kapatıldı (Dilim 1 geçici hâli; bölümler kendi dilimlerinde açıldı). Kullanıcı onayı 2026-12-06 | 1 |
 | S-21 | Kayıt ekranında ad soyad alanı yok; KayitKurulum "Hoş geldiniz, Defne" diyor | ✅ Kayıtta ad sorulur: tasarıma "Adınız soyadınız" alanı eklendi ve `ownerFullName` zorunlu oldu (ürün sahibi kararı 2026-11-23, T-130). Önceki varsayım (ad sorulmaz) kalktı | 1 |
-| S-22 | Randevu kuralları ekranındaki kapora bölümü Dilim 1'de nasıl görünür? | 🟡 "Kapora istenemiyor · IBAN tanımlı değil" deseniyle pasif gösterilir; IBAN ayarı Dilim 4 | 1 |
-| S-23 | Personel kartlarındaki doluluk, "bu hafta" ve Google Takvim kartı | 🟡 Doluluk ve "bu hafta" Dilim 2'ye kadar "—"; Google Takvim kartı Dilim 6'ya kadar gizli | 1 |
-| S-24 | Hazır listeden eklenen hizmetin fiyatı (şablonda fiyat yok, hizmette zorunlu) | 🟡 Hazır liste seçiminde fiyat zorunlu girilir; sıfır fiyatla hizmet oluşturulmaz | 1 |
-| S-25 | "Resmi tatiller otomatik eklenir" (AyarlarSube) | 🟡 Tatiller `PublicHoliday` seed'inden öneri olarak gelir; şube kabul edince `WorkingHoursOverride` oluşur, tatil kendiliğinden kapatmaz | 1 |
-| S-26 | Şube ekle bilgi kutusu ("Aboneliğinize 1 ek şube eklenir") plan verisi ister | 🟡 Dilim 1'de fiyat ve sayı içermeyen sabit bilgi metni; plan verisi Dilim 6'da | 1 |
-| S-27 | Personel takvim rengi: sözleşme hex saklıyor, arayüzde sabit hex yasak | 🟡 Seçenekler token paletinden üretilir; hex yalnız veri olarak saklanır, bileşen kodunda hex geçmez | 1 |
+| S-22 | Randevu kuralları ekranındaki kapora bölümü Dilim 1'de nasıl görünür? | ✅ Geçersiz, kapatıldı (Dilim 1 geçici hâli; kapora ve IBAN Dilim 4'te yapıldı). Kullanıcı onayı 2026-12-06 | 1 |
+| S-23 | Personel kartlarındaki doluluk, "bu hafta" ve Google Takvim kartı | ✅ Geçersiz, kapatıldı (Dilim 1 geçici hâli; doluluk Dilim 2'de, Google Takvim kartı Dilim 6'da geldi). Kullanıcı onayı 2026-12-06 | 1 |
+| S-24 | Hazır listeden eklenen hizmetin fiyatı (şablonda fiyat yok, hizmette zorunlu) | ✅ Hazır liste seçiminde fiyat zorunlu girilir; sıfır fiyatla hizmet oluşturulmaz. Kullanıcı onayı 2026-12-06 | 1 |
+| S-25 | "Resmi tatiller otomatik eklenir" (AyarlarSube) | ✅ Tatiller `PublicHoliday` seed'inden öneri olarak gelir; şube kabul edince `WorkingHoursOverride` oluşur, tatil kendiliğinden kapatmaz. Kullanıcı onayı 2026-12-06 | 1 |
+| S-26 | Şube ekle bilgi kutusu ("Aboneliğinize 1 ek şube eklenir") plan verisi ister | ✅ Geçersiz, kapatıldı (Dilim 1 geçici hâli; plan verisi Dilim 6'da geldi). Kullanıcı onayı 2026-12-06 | 1 |
+| S-27 | Personel takvim rengi: sözleşme hex saklıyor, arayüzde sabit hex yasak | ✅ Seçenekler token paletinden üretilir; hex yalnız veri olarak saklanır, bileşen kodunda hex geçmez. Kullanıcı onayı 2026-12-06 | 1 |
 | S-28 | Müşteri fotoğrafı tutulabilir mi? (ürün sahibi isteği, 6 Aralık 2026; yol-haritasi.md C8) | 🔴 Karar bekliyor. Bugün guvenlik-kvkk.md'de "tutulmayan veri". Profil resmi düşük risk; önce/sonra çalışma fotoğrafı sağlık verisine kayabilir (kural 4). Ürün kararı ve hukuk görüşü (H-02) gerekir | v2 |
 
 ## Teknik
