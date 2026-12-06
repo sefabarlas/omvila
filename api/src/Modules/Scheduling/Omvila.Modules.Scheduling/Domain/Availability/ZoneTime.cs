@@ -23,16 +23,31 @@ internal static class ZoneTime
         return new Interval(zone.AtStartOfDay(date).ToInstant(), zone.AtStartOfDay(date.PlusDays(1)).ToInstant());
     }
 
-    /// <summary>Bir günün yerel saat aralıklarını anlık aralık kümesine çevirir.</summary>
+    /// <summary>
+    /// Bir günün yerel saat aralıklarını anlık aralık kümesine çevirir. Gece yarısını aşan aralık (<see cref="LocalTimeRange.EndsNextDay"/>)
+    /// ertesi günün yerel <c>End</c> anında biter (T-163).
+    /// </summary>
     public static IntervalSet ToSet(LocalDate date, IEnumerable<LocalTimeRange> ranges, DateTimeZone zone)
     {
         ArgumentNullException.ThrowIfNull(ranges);
         return IntervalSet.From(ranges.Select(r =>
         {
             var start = ToInstant(date, r.Start, zone);
-            var end = ToInstant(date, r.End, zone);
+            var end = ToInstant(r.EndsNextDay ? date.PlusDays(1) : date, r.End, zone);
             return end > start ? new Interval(start, end) : new Interval(start, start);
         }));
+    }
+
+    /// <summary>
+    /// Bir günü etkileyen aralıklar: önceki günün gece yarısını aşan aralığı, günün kendisi ve ertesi gün (gece yarısını aşan bir
+    /// kalemin sığması için) birleşik küme olarak (musaitlik.md § 1, T-163). Sonuç günün sınırlarına kırpılmaz.
+    /// </summary>
+    public static IntervalSet Around(LocalDate date, Func<LocalDate, IReadOnlyList<LocalTimeRange>> rangesOn, DateTimeZone zone)
+    {
+        ArgumentNullException.ThrowIfNull(rangesOn);
+        return ToSet(date.PlusDays(-1), rangesOn(date.PlusDays(-1)), zone)
+            .Union(ToSet(date, rangesOn(date), zone))
+            .Union(ToSet(date.PlusDays(1), rangesOn(date.PlusDays(1)), zone));
     }
 
     /// <summary>

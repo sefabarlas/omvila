@@ -6,7 +6,7 @@ namespace Omvila.Modules.Scheduling.Domain.Availability;
 /// Doluluk (sözleşme ManageOverview.weeklyOccupancy; docs/acik-sorular.md T-120): randevulu dakika ÷ çalışma dakikası.
 /// Çalışma = personelin bu şubedeki saatleri ∩ şubenin açık saatleri (özel günler ve "Yalnızca bu gün için aç" motordaki gibi)
 /// − izinler. Randevulu = personelin meşgul dilimleri (bekleme dilimi hariç; taslak ve iptal dışı, Gelmedi dahil) ∩ çalışma;
-/// böylece saat dışına taşan randevu yüzdeyi 100'ün üstüne çıkarmaz. Yüzde tam sayıya yarım yukarı yuvarlanır.
+/// böylece saat dışına taşan randevu yüzdeyi 100'ün üstüne çıkarmaz. Gece yarısını aşan çalışma her güne kendi payıyla sayılır (T-163). Yüzde tam sayıya yarım yukarı yuvarlanır.
 /// </summary>
 internal static class Occupancy
 {
@@ -21,7 +21,7 @@ internal static class Occupancy
         var working = IntervalSet.Empty;
         for (var date = from; date <= to; date = date.PlusDays(1))
         {
-            working = working.Union(WorkingHours.On(snapshot, staff, date));
+            working = working.Union(WorkingHours.On(snapshot, staff, date).Intersect(ZoneTime.Day(date, snapshot.Zone)));
         }
 
         var booked = IntervalSet.From(busy).Intersect(working);

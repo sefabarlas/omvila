@@ -98,7 +98,7 @@ internal sealed class WalkInQueueReader(SchedulingDbContext db, AvailabilitySnap
     }
 
     private static bool IsWorkingNow(AvailabilitySnapshot snapshot, StaffSchedule staff, LocalDate today) =>
-        ZoneTime.ToSet(today, AvailabilityEngine.StaffHoursOn(snapshot, staff, today), snapshot.Zone).Contains(snapshot.Now)
+        ZoneTime.Around(today, d => AvailabilityEngine.StaffHoursOn(snapshot, staff, d), snapshot.Zone).Contains(snapshot.Now)
         && !staff.TimeOffs.Any(t => t.Contains(snapshot.Now));
 
     private async Task<IReadOnlyDictionary<Guid, StaffCard>> StaffNamesAsync(Guid brandId, IEnumerable<WalkInTicket> tickets, CancellationToken ct)

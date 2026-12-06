@@ -37,7 +37,7 @@ Giris, GirisKod, Kayit, KayitKurulum, GenelBakisBos (yalnız ilk hafta bağlant�
 2. **Giriş:** Kayıtlı numarayla giriş → kod → panel. Yanlış kod → `otp_invalid` + kalan deneme; 5. yanlışta `otp_attempts_exceeded` ve 5 dk bekleme; 60 sn dolmadan tekrar kod → `otp_resend_too_soon`.
 3. **Numara sızdırmaz:** Kayıtlı olmayan numarayla "Panele giriş" de 202 döner; doğrulamada `SignupRequired` gelir ve kayıt ekranına yönlendirilir.
 4. **Hatırla:** "Bu bilgisayarda 30 gün hatırla" işaretliyken tarayıcı kapanıp açılınca oturum sürer; işaretsizken düşer.
-5. **Şube saatleri:** Salı 10:00–13:00 ve 13:45–19:00 kaydedilir, okunur; örtüşen aralık `validation_failed`; gece yarısını aşan aralık `validation_failed`.
+5. **Şube saatleri:** Salı 10:00–13:00 ve 13:45–19:00 kaydedilir, okunur; örtüşen aralık `validation_failed`; gece yarısını aşan aralık `validation_failed` (sonradan değişti: T-163 ile 18:00–02:00 gibi aralık ertesi gün en geç 06:00'ya kadar geçerli).
 6. **Özel gün:** 1 Ocak kapalı ve Ramazan Bayramı (3 gün) eklenir; listede "Tek gün" ve "3 gün" görünür.
 7. **Hizmet:** "Saç kesimi · 45 dk · 450 ₺ · Defne, Mert, Can" eklenir. "Boya" 45 uygulama + 40 bekleme (personel boşta) + 35 fön aşamalarıyla eklenir; süre 120 dk olarak hesaplanır. IBAN yokken kapora "Her zaman iste" → `deposit_unavailable_no_iban`.
 8. **Hazır liste:** Kuaför sektörü şablonlarından 6 hizmet seçilir → kategoriler ve hizmetler oluşur.

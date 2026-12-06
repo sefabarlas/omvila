@@ -56,6 +56,23 @@ public sealed class StaffTests
             [IsoDayOfWeek.Saturday], Hours(IsoDayOfWeek.Saturday, (T(9), T(13))), [Hours(IsoDayOfWeek.Saturday, (T(14), T(18)))]).IsSuccess.ShouldBeTrue();
 
     [Fact]
+    public void StaffHours_OvernightSpillOverlappingOtherBranchNextDay_IsRejected() =>
+        StaffHoursRules.CheckAgainstOtherBranches(
+            [IsoDayOfWeek.Friday], Hours(IsoDayOfWeek.Friday, (T(18), T(2))), [Hours(IsoDayOfWeek.Saturday, (T(1), T(5)))])
+            .Error!.FieldErrors["days[0].intervals"].ShouldBe(["overlaps_other_branch"]);
+
+    [Fact]
+    public void StaffHours_OtherBranchSundayNightOverlappingMondayMorning_IsRejected() =>
+        StaffHoursRules.CheckAgainstOtherBranches(
+            [IsoDayOfWeek.Monday], Hours(IsoDayOfWeek.Monday, (T(0), T(4))), [Hours(IsoDayOfWeek.Sunday, (T(22), T(2)))])
+            .Error!.FieldErrors["days[0].intervals"].ShouldBe(["overlaps_other_branch"]);
+
+    [Fact]
+    public void StaffHours_OvernightEndingBeforeOtherBranchOpens_IsValid() =>
+        StaffHoursRules.CheckAgainstOtherBranches(
+            [IsoDayOfWeek.Friday], Hours(IsoDayOfWeek.Friday, (T(18), T(2))), [Hours(IsoDayOfWeek.Saturday, (T(10), T(18)))]).IsSuccess.ShouldBeTrue();
+
+    [Fact]
     public void StaffLimit_IsStrict_AndCarriesPlanLimitMeta()
     {
         var limits = new PlanLimits(StaffLimit: 3, IncludedBranchCount: 1, AllowsExtraBranches: true);

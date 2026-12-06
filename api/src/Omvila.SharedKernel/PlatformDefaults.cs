@@ -1,3 +1,5 @@
+using NodaTime;
+
 namespace Omvila.SharedKernel;
 
 /// <summary>
@@ -45,6 +47,12 @@ public static class PlatformDefaults
 
     /// <summary>sureler-ve-ayarlar.md § Randevu kuralları: RecurringHorizonMonths (tekrarlayan randevuda somut üretilen ufuk).</summary>
     public const int RecurringHorizonMonths = 3;
+
+    /// <summary>
+    /// sureler-ve-ayarlar.md § Randevu kuralları: OvernightLatestEnd 06:00 (gece yarısını aşan çalışma aralığı ertesi gün en geç bu
+    /// saatte biter; yol-haritasi.md B7, T-163).
+    /// </summary>
+    public static readonly LocalTime OvernightLatestEnd = new(6, 0);
 
     /// <summary>sureler-ve-ayarlar.md § Kimlik ve güvenlik: AccessCodeValidityAfterEndDays (SMS bağlantısı randevu bitişinden 7 gün sonra geçersiz).</summary>
     public const int AccessCodeValidityAfterEndDays = 7;

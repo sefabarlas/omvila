@@ -206,7 +206,7 @@ Değişmez: aktif `BrandBankAccount` yoksa hiçbir hizmete kapora konamaz ve kap
 ### BranchWorkingHours
 Şubenin haftalık saatleri; günde birden çok aralık olabilir (öğle arası).
 Alanlar: `BranchId`, `DayOfWeek` (ISO 1=Pazartesi … 7=Pazar), `StartTime`, `EndTime` (yerel), `EffectiveFrom?`, `EffectiveTo?`.
-Değişmez: aynı gün içindeki aralıklar örtüşmez; `StartTime < EndTime` (gece yarısını aşan aralık v1'de yok).
+Değişmez: aynı gün içindeki aralıklar örtüşmez; `StartTime ≠ EndTime`. `EndTime ≤ StartTime` aralığın gece yarısını aşıp ertesi gün `EndTime`'da bittiğini gösterir; ertesi gün bitişi en geç `OvernightLatestEnd` ve taşan kısım ertesi günün aralıklarıyla örtüşmez ([musaitlik.md § Gece yarısını aşan aralık](musaitlik.md), T-163). Aynı kural `StaffWorkingHours` ve `WorkingHoursOverride` aralıkları için geçerlidir.
 
 ### WorkingHoursOverride (Özel gün)
 Belirli bir tarih için şube **veya** personel saatini ezer: kapalı gün, kısa gün, "Yalnızca bu gün için aç".
