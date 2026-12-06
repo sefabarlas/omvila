@@ -396,10 +396,6 @@
   cursor: pointer;
 }
 
-.photoButton:hover:not(:disabled) {
-  background: var(--zemin-secili);
-}
-
 .photoButton:focus-visible {
   outline: 2px solid var(--odak);
   outline-offset: 2px;
@@ -408,6 +404,10 @@
 .photoButton:disabled {
   cursor: default;
   opacity: 0.6;
+}
+
+.photoButton:hover:not(:disabled) {
+  background: var(--zemin-secili);
 }
 
 .visuallyHidden {
