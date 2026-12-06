@@ -93,10 +93,9 @@ internal sealed class TenantQueries(TenancyDbContext db) : ITenantQueries
             return new Dictionary<Guid, StaffCard>();
         }
 
-        // Fotoğraf alanı modelde henüz yok (StaffSummary.photoUrl da null döner).
         return await db.Staff.AsNoTracking()
             .Where(s => s.BrandId == brandId && staffIds.Contains(s.Id))
-            .Select(s => new StaffCard(s.Id, s.FullName, s.DisplayName, s.CalendarColor, null))
+            .Select(s => new StaffCard(s.Id, s.FullName, s.DisplayName, s.CalendarColor, s.PhotoUrl))
             .ToDictionaryAsync(s => s.StaffId, ct);
     }
 

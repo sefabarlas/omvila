@@ -607,6 +607,11 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("is_bookable_online");
 
+                    b.Property<string>("PhotoUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("photo_url");
+
                     b.Property<decimal>("SaleCommissionPercent")
                         .HasPrecision(5, 2)
                         .HasColumnType("numeric(5,2)")

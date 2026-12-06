@@ -60,6 +60,33 @@ internal sealed class Brand
         TaxNumber = profile.TaxNumber;
     }
 
+    /// <summary>Brand.LogoUrl sütun uzunluğu (alan-modeli.md § Brand).</summary>
+    public const int LogoUrlMaxLength = 500;
+
+    /// <summary>
+    /// Yeni logonun herkese açık adresi (T-158 (3): her yüklemede yeni adres). Önceki adresi döner; eski dosya hemen silinmez.
+    /// </summary>
+    public string? SetLogo(Uri logoUrl)
+    {
+        ArgumentNullException.ThrowIfNull(logoUrl);
+        if (!logoUrl.IsAbsoluteUri || logoUrl.AbsoluteUri.Length > LogoUrlMaxLength)
+        {
+            throw new ArgumentException("Logo adresi mutlak ve en fazla 500 karakter olmalı.", nameof(logoUrl));
+        }
+
+        var previous = LogoUrl;
+        LogoUrl = logoUrl.AbsoluteUri;
+        return previous;
+    }
+
+    /// <summary>Logo kaldırılır (T-158 (4)); önceki adresi döner, logo yoksa null.</summary>
+    public string? RemoveLogo()
+    {
+        var previous = LogoUrl;
+        LogoUrl = null;
+        return previous;
+    }
+
     /// <summary>Bağlantı adı değişir; eski ad yönlendirme için geçmişe yazılır (aynı adsa null).</summary>
     public BrandSlugHistory? ChangeSlug(Slug slug, Guid historyId, Instant now)
     {

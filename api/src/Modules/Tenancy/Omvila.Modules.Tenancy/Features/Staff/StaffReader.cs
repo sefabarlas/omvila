@@ -74,5 +74,5 @@ internal sealed class StaffReader(TenancyDbContext db, IStaffMemberships members
     }
 
     private static StaffSummaryResponse Summary(Domain.Staff s, IReadOnlyList<Guid> branchIds, MembershipInfo? info) => new(
-        s.Id, s.FullName, s.DisplayName, s.Title, null, s.CalendarColor, s.IsBookableOnline, s.IsActive, branchIds, info?.Role, info?.Status);
+        s.Id, s.FullName, s.DisplayName, s.Title, s.PhotoUrl, s.CalendarColor, s.IsBookableOnline, s.IsActive, branchIds, info?.Role, info?.Status);
 }
