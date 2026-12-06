@@ -163,6 +163,7 @@ Kiracı (tenant). Platform panelinde "Marka", salon tarafında "İşletme" diye 
 | ShortDescription | string(160)? | Rezervasyon sayfasında görünür |
 | About | string(2000)? | |
 | LogoUrl | string? | En az 400×400 |
+| Gallery | `GalleryPhoto[]` (jsonb) | Salon galerisi, gösterim sırasıyla; her biri `Id` + `Url`. En fazla `GalleryMaxPhotos` (T-165) |
 | Phone, Email, Instagram, Website | string? | İletişim |
 | LegalName, TaxOffice, TaxNumber | string? | OMVILA'nın keseceği abonelik faturası için |
 | DefaultCurrencyCode | char(3) | `TRY` |
