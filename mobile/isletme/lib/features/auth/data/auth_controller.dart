@@ -44,6 +44,16 @@ class AuthController extends AsyncNotifier<ManageSession?> {
     }
   }
 
+  /// Oturumu yeniden okur (Profilim'de ad, Ayarlar'da logo değişince).
+  /// Okunamazsa eldeki oturum kalır.
+  Future<void> reloadSession() async {
+    try {
+      state = AsyncData(await _loadSession());
+    } on ApiProblem {
+      // Eski ad veya logo bir sonraki açılışta düzelir.
+    }
+  }
+
   /// "Kod gönder".
   Future<OtpChallengeResponse> requestOtp(String phoneE164) async {
     try {

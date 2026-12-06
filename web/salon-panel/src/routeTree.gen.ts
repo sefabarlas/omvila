@@ -22,6 +22,7 @@ import { Route as PanelKasaRouteImport } from './routes/_panel/kasa'
 import { Route as PanelPaketlerRouteImport } from './routes/_panel/paketler'
 import { Route as PanelPersonelRouteImport } from './routes/_panel/personel'
 import { Route as PanelPrimimRouteImport } from './routes/_panel/primim'
+import { Route as PanelProfilRouteImport } from './routes/_panel/profil'
 import { Route as PanelRaporlarRouteImport } from './routes/_panel/raporlar'
 import { Route as PanelTakvimRouteImport } from './routes/_panel/takvim'
 import { Route as PanelAyarlarIndexRouteImport } from './routes/_panel/ayarlar/index'
@@ -101,6 +102,11 @@ const PanelPersonelRoute = PanelPersonelRouteImport.update({
 const PanelPrimimRoute = PanelPrimimRouteImport.update({
   id: '/primim',
   path: '/primim',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelProfilRoute = PanelProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
   getParentRoute: () => PanelRoute,
 } as any)
 const PanelRaporlarRoute = PanelRaporlarRouteImport.update({
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/paketler': typeof PanelPaketlerRoute
   '/personel': typeof PanelPersonelRoute
   '/primim': typeof PanelPrimimRoute
+  '/profil': typeof PanelProfilRoute
   '/raporlar': typeof PanelRaporlarRoute
   '/takvim': typeof PanelTakvimRoute
   '/ayarlar/abonelik': typeof PanelAyarlarAbonelikRoute
@@ -227,6 +234,7 @@ export interface FileRoutesByTo {
   '/paketler': typeof PanelPaketlerRoute
   '/personel': typeof PanelPersonelRoute
   '/primim': typeof PanelPrimimRoute
+  '/profil': typeof PanelProfilRoute
   '/raporlar': typeof PanelRaporlarRoute
   '/takvim': typeof PanelTakvimRoute
   '/': typeof PanelIndexRoute
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/_panel/paketler': typeof PanelPaketlerRoute
   '/_panel/personel': typeof PanelPersonelRoute
   '/_panel/primim': typeof PanelPrimimRoute
+  '/_panel/profil': typeof PanelProfilRoute
   '/_panel/raporlar': typeof PanelRaporlarRoute
   '/_panel/takvim': typeof PanelTakvimRoute
   '/_panel/': typeof PanelIndexRoute
@@ -292,6 +301,7 @@ export interface FileRouteTypes {
     | '/paketler'
     | '/personel'
     | '/primim'
+    | '/profil'
     | '/raporlar'
     | '/takvim'
     | '/ayarlar/abonelik'
@@ -320,6 +330,7 @@ export interface FileRouteTypes {
     | '/paketler'
     | '/personel'
     | '/primim'
+    | '/profil'
     | '/raporlar'
     | '/takvim'
     | '/'
@@ -351,6 +362,7 @@ export interface FileRouteTypes {
     | '/_panel/paketler'
     | '/_panel/personel'
     | '/_panel/primim'
+    | '/_panel/profil'
     | '/_panel/raporlar'
     | '/_panel/takvim'
     | '/_panel/'
@@ -467,6 +479,13 @@ declare module '@tanstack/react-router' {
       path: '/primim'
       fullPath: '/primim'
       preLoaderRoute: typeof PanelPrimimRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/profil': {
+      id: '/_panel/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof PanelProfilRouteImport
       parentRoute: typeof PanelRoute
     }
     '/_panel/raporlar': {
@@ -624,6 +643,7 @@ interface PanelRouteChildren {
   PanelPaketlerRoute: typeof PanelPaketlerRoute
   PanelPersonelRoute: typeof PanelPersonelRoute
   PanelPrimimRoute: typeof PanelPrimimRoute
+  PanelProfilRoute: typeof PanelProfilRoute
   PanelRaporlarRoute: typeof PanelRaporlarRoute
   PanelTakvimRoute: typeof PanelTakvimRoute
   PanelIndexRoute: typeof PanelIndexRoute
@@ -643,6 +663,7 @@ const PanelRouteChildren: PanelRouteChildren = {
   PanelPaketlerRoute: PanelPaketlerRoute,
   PanelPersonelRoute: PanelPersonelRoute,
   PanelPrimimRoute: PanelPrimimRoute,
+  PanelProfilRoute: PanelProfilRoute,
   PanelRaporlarRoute: PanelRaporlarRoute,
   PanelTakvimRoute: PanelTakvimRoute,
   PanelIndexRoute: PanelIndexRoute,

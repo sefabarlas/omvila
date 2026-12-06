@@ -66,6 +66,30 @@ void main() {
     }
   });
 
+  testWidgets('fotoğraf adresi: yüklenirken ve yüklenemezse baş harfler', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      omvilaApp(
+        const OmvilaAvatar(
+          ad: 'Defne Kaya',
+          fotoUrl: 'https://img.test/staff-photos/x.jpg',
+        ),
+      ),
+    );
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text('DK'), findsOneWidget);
+    // Test ortamında ağ yok: istek hata verir, baş harfler kalır.
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(find.text('DK'), findsOneWidget);
+  });
+
+  testWidgets('fotoğraf yoksa resim çizilmez', (tester) async {
+    await tester.pumpWidget(omvilaApp(const OmvilaAvatar(ad: 'Defne Kaya')));
+    expect(find.byType(Image), findsNothing);
+  });
+
   omvilaGoldenTest(
     'OmvilaAvatar',
     fileName: 'avatar',
