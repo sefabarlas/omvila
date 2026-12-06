@@ -1130,6 +1130,66 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
 
+  /api/v1/manage/staff/{staffId}/photo:
+    parameters:
+      - $ref: '#/components/parameters/StaffIdPath'
+    put:
+      tags: [manage-staff]
+      operationId: manageUploadStaffPhoto
+      summary: Personel fotoğrafı yükle ("Fotoğraf yükle")
+      description: |
+        Personel ekranındaki "Fotoğraf yükle" (design/ekranlar/salon-paneli/Personel.png). Dosya hemen kaydedilir. Kurallar marka logosuyla
+        aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden
+        kodlar ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; photoUrl publicGetStaffPhoto'yu gösterir.
+        Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-159). Hatalar 400 validation_failed: errors.photo =
+        [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel;
+        kapsam dışı 404).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StaffPhotoUpload'
+      responses:
+        '200':
+          description: Fotoğraf kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+    delete:
+      tags: [manage-staff]
+      operationId: manageDeleteStaffPhoto
+      summary: Personel fotoğrafını kaldır ("Kaldır")
+      description: |
+        Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin: staff.manage.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      responses:
+        '200':
+          description: Fotoğraf kaldırıldı
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffDetail'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
   /api/v1/manage/staff/{staffId}/services:
     parameters:
       - $ref: '#/components/parameters/StaffIdPath'
@@ -4446,6 +4506,29 @@ paths:
       responses:
         '200':
           description: Logo
+          content:
+            image/png:
+              schema: { type: string, format: binary }
+            image/jpeg:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/public/staff-photos/{fileName}:
+    get:
+      tags: [public-booking]
+      operationId: publicGetStaffPhoto
+      summary: Personel fotoğrafı
+      description: |
+        photoUrl alanlarının gösterdiği görsel (rezervasyon sayfası personel seçimi, uygulamalar, panel). Oturum gerekmez; sunum ve önbellek
+        publicGetBrandLogo ile aynıdır (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış dosya 404.
+      parameters:
+        - name: fileName
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[0-9a-f]{32}\.(png|jpg)$', example: 0193a1b27c4d7e8f9a0b1c2d3e4f5b70.jpg }
+      responses:
+        '200':
+          description: Fotoğraf
           content:
             image/png:
               schema: { type: string, format: binary }
@@ -8178,7 +8261,7 @@ components:
         fullName: { type: string, example: Defne Kaya }
         displayName: { type: [string, 'null'] }
         title: { type: [string, 'null'], example: 'Kurucu · kuaför' }
-        photoUrl: { type: [string, 'null'] }
+        photoUrl: { type: [string, 'null'], description: 'Fotoğrafın herkese açık adresi (publicGetStaffPhoto); yoksa null' }
         calendarColor: { type: string, pattern: '^#[0-9A-Fa-f]{6}$', example: '#0F6E5C' }
         isBookableOnline: { type: boolean }
         isActive: { type: boolean }
@@ -8187,6 +8270,12 @@ components:
           items: { type: string, format: uuid }
         role: { type: [string, 'null'], enum: [Owner, BranchManager, Staff, null] }
         membershipStatus: { type: [string, 'null'], enum: [Invited, Active, Disabled, null] }
+    StaffPhotoUpload:
+      type: object
+      description: '"Fotoğraf yükle" (multipart)'
+      required: [photo]
+      properties:
+        photo: { type: string, format: binary, description: 'PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel' }
     StaffServiceAssignment:
       type: object
       required: [serviceId]

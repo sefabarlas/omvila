@@ -583,6 +583,37 @@ export interface paths {
         patch: operations["manageUpdateStaff"];
         trace?: never;
     };
+    "/api/v1/manage/staff/{staffId}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                staffId: components["parameters"]["StaffIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Personel fotoğrafı yükle ("Fotoğraf yükle")
+         * @description Personel ekranındaki "Fotoğraf yükle" (design/ekranlar/salon-paneli/Personel.png). Dosya hemen kaydedilir. Kurallar marka logosuyla
+         *     aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden
+         *     kodlar ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; photoUrl publicGetStaffPhoto'yu gösterir.
+         *     Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-159). Hatalar 400 validation_failed: errors.photo =
+         *     [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel;
+         *     kapsam dışı 404).
+         */
+        put: operations["manageUploadStaffPhoto"];
+        post?: never;
+        /**
+         * Personel fotoğrafını kaldır ("Kaldır")
+         * @description Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin: staff.manage.
+         */
+        delete: operations["manageDeleteStaffPhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/staff/{staffId}/services": {
         parameters: {
             query?: never;
@@ -2489,6 +2520,27 @@ export interface paths {
          *     Canlıda ayrı alan adından sunulur (guvenlik-kvkk.md § Dosya yükleme).
          */
         get: operations["publicGetBrandLogo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/staff-photos/{fileName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Personel fotoğrafı
+         * @description photoUrl alanlarının gösterdiği görsel (rezervasyon sayfası personel seçimi, uygulamalar, panel). Oturum gerekmez; sunum ve önbellek
+         *     publicGetBrandLogo ile aynıdır (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış dosya 404.
+         */
+        get: operations["publicGetStaffPhoto"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4863,6 +4915,7 @@ export interface components {
             displayName?: string | null;
             /** @example Kurucu · kuaför */
             title?: string | null;
+            /** @description Fotoğrafın herkese açık adresi (publicGetStaffPhoto); yoksa null */
             photoUrl?: string | null;
             /** @example #0F6E5C */
             calendarColor: string;
@@ -4873,6 +4926,14 @@ export interface components {
             role?: "Owner" | "BranchManager" | "Staff" | null;
             /** @enum {string|null} */
             membershipStatus?: "Invited" | "Active" | "Disabled" | null;
+        };
+        /** @description "Fotoğraf yükle" (multipart) */
+        StaffPhotoUpload: {
+            /**
+             * Format: binary
+             * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+             */
+            photo: string;
         };
         StaffServiceAssignment: {
             /** Format: uuid */
@@ -11258,6 +11319,71 @@ export interface operations {
             412: components["responses"]["PreconditionFailed"];
         };
     };
+    manageUploadStaffPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                staffId: components["parameters"]["StaffIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StaffPhotoUpload"];
+            };
+        };
+        responses: {
+            /** @description Fotoğraf kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageDeleteStaffPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                staffId: components["parameters"]["StaffIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf kaldırıldı */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
     manageSetStaffServices: {
         parameters: {
             query?: never;
@@ -15333,6 +15459,30 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Logo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                    "image/jpeg": string;
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    publicGetStaffPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf */
             200: {
                 headers: {
                     [name: string]: unknown;
