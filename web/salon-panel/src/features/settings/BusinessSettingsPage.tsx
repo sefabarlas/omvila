@@ -9,6 +9,7 @@ import { useApi } from '@/app/api-context';
 import { industries } from '@/shared/industries';
 import type { IndustryCode } from '@/shared/industries';
 import { brandQuery, useUpdateBrand } from './api';
+import { BrandLogoField } from './BrandLogoField';
 import type { Brand, BrandUpdate } from './api';
 import { ConflictBanner } from '@/shared/ConflictBanner';
 import { describeSaveError } from './save-error';
@@ -71,7 +72,7 @@ function toBody(values: FormValues): BrandUpdate {
   };
 }
 
-/** Ayarlar → İşletme bilgileri (salon-paneli/AyarlarIsletme). Logo yükleme sonra (acik-sorular.md T-41). */
+/** Ayarlar → İşletme bilgileri (salon-paneli/AyarlarIsletme). Logo dosya seçilince hemen yüklenir (T-158). */
 export function BusinessSettingsPage() {
   const api = useApi();
   const toast = useToast();
@@ -121,6 +122,12 @@ export function BusinessSettingsPage() {
       {conflict ? <ConflictBanner onReload={() => void reload()} /> : null}
       <form id={formId} className={styles.sections} noValidate onSubmit={(e) => void onSubmit(e)}>
         <SettingsCard title="Marka">
+          <BrandLogoField
+            brand={brand}
+            onConflict={() => {
+              setConflict(true);
+            }}
+          />
           <div className={styles.grid}>
             <TextField
               label="İşletme adı"
