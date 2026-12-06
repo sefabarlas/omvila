@@ -422,7 +422,7 @@ _responseData = rawData == null ? null : deserialize<AppointmentDetail, Appointm
   }
 
   /// Randevu oluştur (\&quot;Yeni randevu\&quot;)
-  /// Panel/telefon kanalında randevu Confirmed oluşur, kapora istenmez. Çalışma saati dışı veya izinli personel için önce 409 outside_working_hours / staff_on_time_off döner; kullanıcı onaylarsa allowOutsideWorkingHours &#x3D; true ile tekrar gönderilir. Çakışma asla geçilemez: 409 slot_taken. recurrence verilirse ilk 3 aylık tekrarlar oluşur; çakışan tekrarlar skippedOccurrences içinde döner. 
+  /// Panel/telefon kanalında randevu Confirmed oluşur. deposit verilirse (\&quot;Kapora iste\&quot;, B4) randevu online kapora akışıyla aynı davranır: PendingApproval başlar (Kapora bekleniyor), tutma şimdi + havale süresi (TransferWindowMinutes), müşteriye IBAN ve açıklama kodu içeren kapora SMS&#39;i gider (notifyCustomer&#39;dan bağımsız), süre dolarsa otomatik iptal olur ve müşteriye bildirilir. Aktif IBAN yoksa 409 deposit_unavailable_no_iban; müşterinin telefonu yoksa 409 deposit_unavailable_no_phone; kapıda sıra (WalkIn) veya tekrarlayan randevuda deposit verilirse 400 (errors.deposit &#x3D; [invalid_format]). Çalışma saati dışı veya izinli personel için önce 409 outside_working_hours / staff_on_time_off döner; kullanıcı onaylarsa allowOutsideWorkingHours &#x3D; true ile tekrar gönderilir. Çakışma asla geçilemez: 409 slot_taken. recurrence verilirse ilk 3 aylık tekrarlar oluşur; çakışan tekrarlar skippedOccurrences içinde döner. 
   ///
   /// Parameters:
   /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)

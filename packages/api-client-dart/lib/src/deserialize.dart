@@ -140,6 +140,7 @@ import 'package:omvila_api/src/model/google_calendar_connection.dart';
 import 'package:omvila_api/src/model/in_app_notification.dart';
 import 'package:omvila_api/src/model/in_app_notification_page.dart';
 import 'package:omvila_api/src/model/manage_appointment_create.dart';
+import 'package:omvila_api/src/model/manage_appointment_create_deposit.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_items_inner.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_new_customer.dart';
 import 'package:omvila_api/src/model/manage_approve_request.dart';
@@ -713,6 +714,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'ManageAppointmentCreate':
           return ManageAppointmentCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ManageAppointmentCreateDeposit':
+          return ManageAppointmentCreateDeposit.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreateItemsInner':
           return ManageAppointmentCreateItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreateNewCustomer':

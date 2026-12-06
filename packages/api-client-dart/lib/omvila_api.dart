@@ -209,6 +209,7 @@ export 'package:omvila_api/src/model/in_app_notification.dart';
 export 'package:omvila_api/src/model/in_app_notification_page.dart';
 export 'package:omvila_api/src/model/industry_code.dart';
 export 'package:omvila_api/src/model/manage_appointment_create.dart';
+export 'package:omvila_api/src/model/manage_appointment_create_deposit.dart';
 export 'package:omvila_api/src/model/manage_appointment_create_items_inner.dart';
 export 'package:omvila_api/src/model/manage_appointment_create_new_customer.dart';
 export 'package:omvila_api/src/model/manage_approve_request.dart';
