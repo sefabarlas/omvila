@@ -1,3 +1,5 @@
+using Omvila.Modules.Tenancy.Features.Brand;
+
 namespace Omvila.Modules.Tenancy.Features.PublicBrand;
 
 /// <summary>Sözleşme PublicBrand. <see cref="Rating"/> yalnız eşik geçilmiş ve salon gösteriyorsa (showReviews) yazılır.</summary>
@@ -7,6 +9,7 @@ internal sealed record PublicBrandResponse(
     string Slug,
     string? ShortDescription,
     string? LogoUrl,
+    IReadOnlyList<GalleryPhotoResponse> Gallery,
     string? IndustryLabel,
     string CoverColor,
     bool ShowPrices,

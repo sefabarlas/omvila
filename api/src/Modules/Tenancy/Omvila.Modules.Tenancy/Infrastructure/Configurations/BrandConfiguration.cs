@@ -32,6 +32,9 @@ internal sealed class BrandConfiguration : IEntityTypeConfiguration<Brand>
         builder.Property(x => x.TaxNumber).HasMaxLength(20);
         builder.Property(x => x.DefaultCurrencyCode).HasMaxLength(3).IsFixedLength();
         builder.Property(x => x.Version).IsRowVersion();
+        // Galeri marka satırında sıralı jsonb dizi (T-165 (5)): değişiklik marka sürümünü (xmin) değiştirir.
+        builder.Ignore(x => x.Gallery);
+        builder.ComplexCollection<List<GalleryPhoto>, GalleryPhoto>("_gallery", photos => photos.ToJson("gallery"));
         // Güncel bağlantı adı bütün markalar arasında tektir (yönlendirmesi süren eski adlar SlugAvailability'de).
         builder.HasIndex(x => x.Slug).IsUnique();
     }

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Omvila.Infrastructure.Files;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Tenancy.Contracts;
@@ -58,7 +59,8 @@ public static class TenancyModule
         // Demo verisi (--role=seed; T-74): şube, saat, personel, kurulum; --reset'te markanın satırları (marka en son).
         services.AddScoped(sp => new DemoData.TenancyDemoData(
             sp.GetRequiredService<TenancyDbContext>(), sp.GetRequiredService<Identity.Contracts.IStaffMemberships>(),
-            sp.GetRequiredService<OnboardingService>(), sp.GetRequiredService<IbanProtector>(), sp.GetRequiredService<IIdGenerator>(), sp.GetRequiredService<NodaTime.IClock>()));
+            sp.GetRequiredService<OnboardingService>(), sp.GetRequiredService<IbanProtector>(), sp.GetRequiredService<IIdGenerator>(), sp.GetRequiredService<NodaTime.IClock>(),
+            sp.GetRequiredService<IFileStorage>(), sp.GetRequiredService<IOptions<FileStorageOptions>>().Value));
         services.AddBrandDataEraser<TenancyDbContext>(typeof(Domain.Brand));
         return services;
     }
@@ -69,6 +71,7 @@ public static class TenancyModule
         OnboardingEndpoints.Map(app);
         BrandEndpoints.Map(app);
         Features.BrandLogo.BrandLogoEndpoints.Map(app);
+        Features.BrandGallery.BrandGalleryEndpoints.Map(app);
         BankAccountEndpoints.Map(app);
         NotificationSettingsEndpoints.Map(app);
         Features.Privacy.PrivacyEndpoints.Map(app);
