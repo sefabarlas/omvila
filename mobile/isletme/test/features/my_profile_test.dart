@@ -86,6 +86,18 @@ void main() {
       expect(find.text('Yalnız size ait bilgiler.'), findsOneWidget);
     });
 
+    testWidgets('alt satır: kendi unvanı · şube; unvan boşsa rol adı', (
+      tester,
+    ) async {
+      await openProfile(tester, profile: myProfileJson(title: 'Kuaför'));
+      expect(find.text('Kuaför · Kadıköy'), findsOneWidget);
+    });
+
+    testWidgets('unvan yoksa rol adı', (tester) async {
+      await openProfile(tester, profile: myProfileJson(title: null));
+      expect(find.text('İşletme sahibi · Kadıköy'), findsOneWidget);
+    });
+
     testWidgets("personel kaydı yoksa (404) Profilim'e götürmez", (
       tester,
     ) async {
@@ -292,6 +304,84 @@ void main() {
     });
   });
 
+  group('Ayarlar › İşletme (logo var)', () {
+    final logoSession = {
+      ...ownerSessionJson,
+      'brand': {
+        ...ownerSessionJson['brand']! as Map<String, Object?>,
+        'logoUrl': 'https://img.test/brand-logos/l.png',
+      },
+    };
+
+    Future<Harness> openSettings(WidgetTester tester) async {
+      final h = await openProfile(tester, session: logoSession);
+      await tester.tap(find.byTooltip('Ayarlar'));
+      await tester.pumpAndSettle();
+      return h;
+    }
+
+    testWidgets('Logoyu değiştir ve Kaldır; Logo yükle yok', (tester) async {
+      await openSettings(tester);
+      expect(find.text('Logoyu değiştir'), findsOneWidget);
+      expect(find.text('Kaldır'), findsOneWidget);
+      expect(find.text('Logo yükle'), findsNothing);
+      expect(
+        find.text(
+          'PNG veya JPG · en az 400 × 400 piksel · en fazla 2 MB. Logo yokken '
+          'baş harfler ve yalnız Logo yükle görünür.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('Kaldır: marka sürümü If-Match, baş harfler ve Logo yükle', (
+      tester,
+    ) async {
+      final h = await openSettings(tester);
+      h.api
+        ..reply('GET', brandPath, brandJson(logoUrl: 'https://img.test/l.png'))
+        ..reply('DELETE', logoPath, brandJson(version: '4'));
+      await tapCentered(tester, find.text('Kaldır'));
+      await tester.pumpAndSettle();
+      final delete = h.api.to('DELETE', logoPath).single;
+      expect(delete.header('If-Match'), '3');
+      expect(find.text('Logo kaldırıldı'), findsOneWidget);
+      expect(find.text('Logo yükle'), findsOneWidget);
+      expect(find.text('Kaldır'), findsNothing);
+      expect(find.text('KD'), findsOneWidget);
+      expect(find.byType(Image), findsNothing);
+    });
+
+    testWidgets('Kaldır 412: mesaj, logo kalır', (tester) async {
+      final h = await openSettings(tester);
+      h.api
+        ..reply('GET', brandPath, brandJson())
+        ..reply('DELETE', logoPath, {
+          'code': 'precondition_failed',
+        }, status: 412);
+      await tapCentered(tester, find.text('Kaldır'));
+      await tester.pumpAndSettle();
+      expect(find.text(staleRecordMessage), findsOneWidget);
+      expect(find.text('Kaldır'), findsOneWidget);
+    });
+
+    testWidgets('Logoyu değiştir: yükler', (tester) async {
+      final h = await openSettings(tester);
+      h
+        ..imagePicker = (() async => png())
+        ..api.reply('GET', brandPath, brandJson())
+        ..api.reply(
+          'PUT',
+          logoPath,
+          brandJson(version: '4', logoUrl: 'https://img.test/l2.png'),
+        );
+      await tapCentered(tester, find.text('Logoyu değiştir'));
+      await tester.pumpAndSettle();
+      expect(h.api.to('PUT', logoPath).single.header('If-Match'), '3');
+      expect(find.text('Logo kaydedildi'), findsOneWidget);
+    });
+  });
+
   group('Ayarlar › İşletme', () {
     Future<Harness> openSettings(
       WidgetTester tester, {
@@ -303,20 +393,25 @@ void main() {
       return h;
     }
 
-    testWidgets('settings.manage ile görünür: baş harfler, metinler', (
-      tester,
-    ) async {
-      await openSettings(tester);
-      expect(find.text('Uygulama ve işletme ayarları.'), findsOneWidget);
-      expect(find.text('İşletme'), findsOneWidget);
-      expect(find.text('İşletme logosu'), findsOneWidget);
-      expect(find.text('KD'), findsOneWidget);
-      expect(find.text('Logo yükle'), findsOneWidget);
-      expect(
-        find.text('PNG veya JPG · en az 400 × 400 piksel · en fazla 2 MB.'),
-        findsOneWidget,
-      );
-    });
+    testWidgets(
+      'settings.manage ile görünür: logo yokken baş harfler, metinler',
+      (
+        tester,
+      ) async {
+        await openSettings(tester);
+        expect(find.text('Uygulama ve işletme ayarları.'), findsOneWidget);
+        expect(find.text('İşletme'), findsOneWidget);
+        expect(find.text('İşletme logosu'), findsOneWidget);
+        expect(find.text('KD'), findsOneWidget);
+        expect(find.text('Logo yükle'), findsOneWidget);
+        expect(find.text('Kaldır'), findsNothing);
+        expect(find.text('Logoyu değiştir'), findsNothing);
+        expect(
+          find.text('PNG veya JPG · en az 400 × 400 piksel · en fazla 2 MB.'),
+          findsOneWidget,
+        );
+      },
+    );
 
     testWidgets('settings.manage yoksa gizli', (tester) async {
       await openSettings(tester, session: staffSessionJson);

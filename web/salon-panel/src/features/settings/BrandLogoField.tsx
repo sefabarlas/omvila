@@ -1,9 +1,9 @@
 import { initials } from '@omvila/ui-web/format';
 import { Button, useToast } from '@omvila/ui-web/panel';
-import { Upload } from 'lucide-react';
+import { Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useSession } from '@/app/session';
-import { useUploadBrandLogo } from './api';
+import { useDeleteBrandLogo, useUploadBrandLogo } from './api';
 import type { Brand } from './api';
 import { describeSaveError } from './save-error';
 import styles from './Settings.module.css';
@@ -30,11 +30,15 @@ interface BrandLogoFieldProps {
   onConflict: () => void;
 }
 
-/** Marka kartındaki logo satırı (salon-paneli/AyarlarIsletme; T-159): önizleme, açıklama, "Logo yükle". */
+/**
+ * Marka kartındaki logo satırı (salon-paneli/AyarlarIsletme; T-159): önizleme, açıklama ve eylemler.
+ * Logo yokken "Logo yükle"; logo varken "Logoyu değiştir" ve "Kaldır".
+ */
 export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
   const { can } = useSession();
   const toast = useToast();
   const upload = useUploadBrandLogo();
+  const remove = useDeleteBrandLogo();
   const input = useRef<HTMLInputElement>(null);
   const [problem, setProblem] = useState<string | null>(null);
   // Açılmayan adres (silinmiş dosya, ağ) kırık resim yerine baş harfleri gösterir.
@@ -49,14 +53,30 @@ export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
       await upload.mutateAsync({ version: brand.version, file });
       toast.show({ tone: 'basari', title: 'Logo kaydedildi' });
     } catch (error) {
-      const view = describeSaveError(error);
-      if (view.conflict) {
-        onConflict();
-        return;
-      }
+      handleFailure(error);
+    }
+  };
 
-      const code = view.fields.logo?.[0];
-      setProblem(code ? (logoErrors[code] ?? view.message) : view.message);
+  const hasLogo = brand.logoUrl != null;
+
+  const handleFailure = (error: unknown) => {
+    const view = describeSaveError(error);
+    if (view.conflict) {
+      onConflict();
+      return;
+    }
+
+    const code = view.fields.logo?.[0];
+    setProblem(code ? (logoErrors[code] ?? view.message) : view.message);
+  };
+
+  const clear = async () => {
+    setProblem(null);
+    try {
+      await remove.mutateAsync({ version: brand.version });
+      toast.show({ tone: 'basari', title: 'Logo kaldırıldı' });
+    } catch (error) {
+      handleFailure(error);
     }
   };
 
@@ -79,7 +99,7 @@ export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
         <strong>Logo</strong>
         <span className={styles.logoHint}>
           PNG veya JPG · en az 400 × 400 piksel · en fazla 2 MB. Rezervasyon sayfasında ve müşteri
-          uygulamasında görünür; logo yoksa baş harfler görünür.
+          uygulamasında görünür. Logo yokken baş harfler ve yalnız Logo yükle görünür.
         </span>
         {problem ? (
           <span className={styles.fieldError} role="alert">
@@ -102,15 +122,30 @@ export function BrandLogoField({ brand, onConflict }: BrandLogoFieldProps) {
               if (file) void send(file);
             }}
           />
-          <Button
-            variant="secondary"
-            icon={<Upload size={16} aria-hidden="true" />}
-            loading={upload.isPending}
-            loadingLabel="Yükleniyor…"
-            onClick={() => input.current?.click()}
-          >
-            Logo yükle
-          </Button>
+          <div className={styles.logoActions}>
+            <Button
+              variant="secondary"
+              icon={<Upload size={16} aria-hidden="true" />}
+              loading={upload.isPending}
+              loadingLabel="Yükleniyor…"
+              disabled={remove.isPending}
+              onClick={() => input.current?.click()}
+            >
+              {hasLogo ? 'Logoyu değiştir' : 'Logo yükle'}
+            </Button>
+            {hasLogo ? (
+              <Button
+                variant="ghost"
+                icon={<Trash2 size={16} aria-hidden="true" />}
+                loading={remove.isPending}
+                loadingLabel="Kaldırılıyor…"
+                disabled={upload.isPending}
+                onClick={() => void clear()}
+              >
+                Kaldır
+              </Button>
+            ) : null}
+          </div>
         </>
       ) : null}
     </div>

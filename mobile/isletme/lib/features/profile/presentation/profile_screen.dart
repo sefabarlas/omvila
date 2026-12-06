@@ -17,6 +17,15 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// "Son primler"de "Tümü"nden önce gösterilen kayıt sayısı (yerleşim).
 const _visibleEntries = 2;
 
+/// Profil başlığı alt satırının ilk parçası: kişinin unvanı, boşsa rol adı.
+String profileSubtitleLead({
+  required String? title,
+  required ManageSessionMembershipRoleEnum role,
+}) {
+  final t = title?.trim() ?? '';
+  return t.isEmpty ? roleLabel(role) : t;
+}
+
 /// Rol adı (salon paneliyle aynı).
 String roleLabel(ManageSessionMembershipRoleEnum role) => switch (role) {
   ManageSessionMembershipRoleEnum.owner => 'İşletme sahibi',
@@ -44,6 +53,7 @@ class ProfileScreen extends ConsumerWidget {
         ? ref.watch(myCommissionProvider)
         : const AsyncData<MyCommissionSummary?>(null);
     final summary = commission.value;
+    final myProfile = ref.watch(myProfileProvider).value;
     final branch = session.branches.isEmpty
         ? null
         : session.branches.first.name;
@@ -89,12 +99,17 @@ class ProfileScreen extends ConsumerWidget {
                 Expanded(
                   child: _Header(
                     name: session.user.fullName,
+                    // Profil: "Kuaför · Kadıköy" (kendi unvanı); unvan
+                    // yoksa rol adı.
                     subtitle: [
-                      roleLabel(session.membership.role),
+                      profileSubtitleLead(
+                        title: myProfile?.title,
+                        role: session.membership.role,
+                      ),
                       ?branch,
                     ].join(' · '),
                     // Personel kaydı yoksa (404) Profilim yok (T-160).
-                    profile: ref.watch(myProfileProvider).value,
+                    profile: myProfile,
                   ),
                 ),
                 const SizedBox(width: OmvilaBosluk.bosluk2),

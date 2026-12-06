@@ -124,6 +124,32 @@ describe('İşletme bilgileri', () => {
     expect(screen.getByRole('img', { name: 'Logo' }).getAttribute('src')).toContain('brand-logos/');
   });
 
+  it('logo yokken yalnız Logo yükle görünür', async () => {
+    renderApp('/ayarlar/isletme');
+    expect(await screen.findByRole('button', { name: 'Logo yükle' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Kaldır' })).toBeNull();
+  });
+
+  it('logo varken Logoyu değiştir ve Kaldır; Kaldır sürümle siler, baş harfler döner', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { brandLogo: true, calls });
+    expect((await screen.findByRole('img', { name: 'Logo' })).getAttribute('src')).toContain(
+      'brand-logos/',
+    );
+    expect(screen.getByRole('button', { name: 'Logoyu değiştir' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Kaldır' }));
+    expect(await screen.findByText('Logo kaldırıldı')).toBeTruthy();
+    expect(calls['DELETE /api/v1/manage/brand/logo If-Match']).toEqual(['7']);
+    expect(screen.queryByRole('img', { name: 'Logo' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Logo yükle' })).toBeTruthy();
+  });
+
+  it('logo kaldırırken 412 gelirse Kayıt çakışması şeridi çıkar', async () => {
+    renderApp('/ayarlar/isletme', { brandLogo: true, saveError: 'concurrency_conflict' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Kaldır' }));
+    expect(await screen.findByText('Kayıt çakışması')).toBeTruthy();
+  });
+
   it('logo: PNG/JPG olmayan veya 2 MB üstü dosya gönderilmez', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/isletme', { calls });
