@@ -95,3 +95,11 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
   - Ön koşul: Meta işletme doğrulaması (şirket tescili), WhatsApp Business Platform hesabı (Cloud API doğrudan veya aracı firma), her mesaj türü için şablon onayı.
   - Ücret: Meta, teslim edilen şablon mesajı başına ücret alır (Temmuz 2025'ten beri). Türkiye'de onay ve hatırlatma gibi hizmet mesajı (utility) SMS kontörünün satış fiyatından belirgin şekilde ucuz görünüyor (Aralık 2026 aracı kaynaklarda 0,0009–0,003 $; Meta'nın tarife tablosundan doğrulanmalı). Pazarlama mesajı daha pahalı ve İYS izni ister. Kontör modeline nasıl gireceği (S-14) yeniden kararlaştırılır.
   - Ürün: WhatsApp'ı olmayan veya mesajı teslim edilmeyen müşteriye SMS'e geri düşme; müşteriden kanal izni (KVKK, İYS, aydınlatma metni); bildirim ayarları ve metinler için önce tasarım.
+- **Kampanya SMS'i ve İYS entegrasyonu** (T-09). v1'de kampanya gönderimi yok; aydınlatma metninde ileride kullanılacak bölüm hazır. Gönderen salon olduğu için İYS kaydı salonun yükümlülüğüdür.
+- **Abonelikte kartla otomatik çekim** (T-06). Sağlayıcı seçilene kadar abonelik yalnız havaleyle ödenir; canlıya çıkışa yetişmezse v2'ye kalır.
+- **Birden çok markaya üyelik** (S-16). v1'de bir kullanıcı yalnız bir markaya üyedir (alan-modeli.md).
+- **Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi** (S-07). v1'de kapalı; v2'de marka ayarıyla açılabilir (roller-yetkiler.md).
+- **Panelden eklenen randevuya kapora** (S-08). v1'de yok.
+- **Paralel kalem** (farklı personelle aynı anda iki kalem). v1'de kalemler kesintisiz zincirdir (musaitlik.md).
+- **Gece yarısını aşan çalışma aralığı.** v1'de yok (alan-modeli.md).
+- **Paket:** "Gelmedi" randevuda yanan seansı salonun elle geri vermesi (S-09); paket devri (`IsTransferable`, v1'de yok); kısmi kullanılmış paketin iade hesabı (S-10, karar yok; v1'de tutarı salon elle girer).
