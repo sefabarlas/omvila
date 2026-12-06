@@ -1,12 +1,18 @@
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { sessionFixture, staffPermissions } from '../../test/fake-api';
+import { saveCrop } from '../../test/fake-crop';
 import { renderApp } from '../../test/render-app';
 
 // Kural: T-160 (Profilim): kişi kendi fotoğrafını ve adını değiştirir; unvan yalnız staff.manage; telefon değişmez.
 // salon-paneli/Profilim, ProfilMenu.
 afterEach(cleanup);
+
+// jsdom'da resim çözme ve canvas yok: kırpma G/Ç'si sahte (hesap shared/crop/cropMath.test.ts'te).
+vi.mock('@/shared/crop/crop-image', () =>
+  import('../../test/fake-crop').then((module) => module.fakeCropImage),
+);
 
 const defne = '0193a8f0-0000-7000-8000-0000000000c1';
 const staffSession = sessionFixture({
@@ -99,6 +105,7 @@ describe('Profilim', () => {
       screen.getByLabelText('Fotoğraf dosyası'),
       new File(['jpg'], 'ben.jpg', { type: 'image/jpeg' }),
     );
+    await saveCrop('Fotoğrafı kırpın');
     expect(await screen.findByText('Fotoğraf kaydedildi')).toBeTruthy();
     expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toEqual(['7']);
     expect(within(card).getByRole('img', { name: 'Fotoğrafınız' }).getAttribute('src')).toContain(
@@ -116,6 +123,7 @@ describe('Profilim', () => {
     expect(await screen.findByText('Fotoğraf PNG veya JPG olmalı.')).toBeTruthy();
     expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toBeUndefined();
     await userEvent.upload(input, new File(['png'], 'a.png', { type: 'image/png' }));
+    await saveCrop('Fotoğrafı kırpın');
     expect(await screen.findByText('Fotoğraf en az 400 × 400 piksel olmalı.')).toBeTruthy();
   });
 

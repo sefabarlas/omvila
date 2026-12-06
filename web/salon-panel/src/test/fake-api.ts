@@ -115,6 +115,8 @@ export interface FakeApiOptions {
   existingServiceNames?: string[];
   /** Markanın yüklü logosu var mı (AyarlarIsletme: Logoyu değiştir ve Kaldır). */
   brandLogo?: boolean;
+  /** Defne Kaya'nın fotoğrafı var mı (Personel kartında Kaldır; T-160 (1)). Yükleme ve kaldırma durumu değiştirir. */
+  staffPhoto?: boolean;
   /** Aktif IBAN var mı (kapora ayarları; bank-account GET configured). */
   depositAvailable?: boolean;
   /** Şube eklerken plan sınırı (403 + meta.planLimit). */
@@ -175,6 +177,8 @@ const categoryColor = '0193a8f0-0000-7000-8000-0000000000e2';
 const staffDefne = '0193a8f0-0000-7000-8000-0000000000c1';
 const staffMert = '0193a8f0-0000-7000-8000-0000000000c2';
 const staffCan = '0193a8f0-0000-7000-8000-0000000000c3';
+const staffPhotoUrl =
+  'https://api.test/api/v1/public/staff-photos/0193a1b27c4d7e8f9a0b1c2d3e4f5a61.jpg';
 
 export const categoriesFixture = [
   { id: categoryHair, name: 'Saç', sortOrder: 1, isActive: true, serviceCount: 2 },
@@ -186,7 +190,7 @@ const staffMember = (id: string, fullName: string, role: string) => ({
   fullName,
   displayName: null,
   title: null,
-  photoUrl: null,
+  photoUrl: null as string | null,
   calendarColor: '#0F6E5C',
   isBookableOnline: true,
   isActive: true,
@@ -428,6 +432,7 @@ export function fakeFetch({
   saveError,
   existingServiceNames = [],
   brandLogo = false,
+  staffPhoto = false,
   depositAvailable = false,
   branchLimitReached = false,
   withServices = false,
@@ -445,6 +450,11 @@ export function fakeFetch({
   access = {},
   subscription = {},
 }: FakeApiOptions = {}) {
+  // Defne'nin fotoğrafı yükleme ve kaldırmayla değişir; liste ve ayrıntı aynı durumu okur.
+  let defnePhoto = staffPhoto;
+  const withStaffPhoto = (person: (typeof staffFixture)[number]) =>
+    person.id === staffDefne && defnePhoto ? { ...person, photoUrl: staffPhotoUrl } : person;
+
   const accessFake = createAccessFake(access);
   const queuesFake = createQueuesFake(queues);
   const salesFake = createSalesFake(session, sales);
@@ -707,7 +717,7 @@ export function fakeFetch({
       return saveFailure() ?? json(200, { ...profile, ...(await body()), version: '8' });
     }
 
-    const team = onlyOwner ? staffFixture.slice(0, 1) : staffFixture;
+    const team = (onlyOwner ? staffFixture.slice(0, 1) : staffFixture).map(withStaffPhoto);
     if (path === '/api/v1/manage/staff') {
       if (request.method === 'GET') {
         return json(200, { items: team });
@@ -725,7 +735,8 @@ export function fakeFetch({
 
     const staffMatch = /^\/api\/v1\/manage\/staff\/([^/]+)(\/.*)?$/.exec(path);
     if (staffMatch) {
-      const person = staffFixture.find((item) => item.id === staffMatch[1]);
+      const found = staffFixture.find((item) => item.id === staffMatch[1]);
+      const person = found ? withStaffPhoto(found) : undefined;
       if (!person) {
         return json(404, { code: 'not_found' });
       }
@@ -741,15 +752,15 @@ export function fakeFetch({
           return json(400, { code: 'validation_failed', errors: { photo: ['too_small'] } });
         }
 
-        return (
-          saveFailure() ??
-          json(200, {
-            ...staffDetail(person),
-            photoUrl:
-              'https://api.test/api/v1/public/staff-photos/0193a1b27c4d7e8f9a0b1c2d3e4f5a61.jpg',
-            version: '8',
-          })
-        );
+        const failure = saveFailure();
+        if (failure) return failure;
+        const removing = request.method === 'DELETE';
+        if (person.id === staffDefne) defnePhoto = !removing;
+        return json(200, {
+          ...staffDetail(person),
+          photoUrl: removing ? null : staffPhotoUrl,
+          version: '8',
+        });
       }
 
       if (rest === '/services' || rest.endsWith('/working-hours')) {
