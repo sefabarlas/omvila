@@ -165,7 +165,12 @@ E = {
  ('Musteriler','Müşteriler','5','manageListCustomers'),('MusterilerAramaYok','Arama sonucu yok','5','—'),('MusterilerBos','Müşteri yok','5','—'),
  ('MusteriKarti','Müşteri kartı','5','manageGetCustomer'),('MusteriKartiYeni','Yeni müşteri kartı','5','manageGetCustomer'),
  ('Bildirimler','Bildirimler','5','manageListInAppNotifications'),('BildirimlerBos','Bildirim yok','5','—'),
- ('Profil','Profil + primim','5','manageGetSession, manageGetCommissionReport'),('Ayarlar','Ayarlar: bildirim ayarlarına geçiş, tema (yalnız cihazda)','—','—'),('BildirimAyar','Bildirim ayarları','5','manageGetMyNotificationPreferences'),
+ ('Profil',"Profil + primim; başlık Profilim'i açar",'5','manageGetSession, manageGetCommissionReport'),
+ ('Profilim','Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160)','B2','manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto'),
+ ('FotografKirp','Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince)','B2','manageUploadStaffPhoto'),
+ ('Ayarlar','Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda)','—','manageGetBrand, manageUploadBrandLogo'),
+ ('LogoKirp','Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince)','B2','manageUploadBrandLogo'),
+ ('BildirimAyar','Bildirim ayarları','5','manageGetMyNotificationPreferences'),
 ]),
 'bildirim-dagitim': ("Bildirim ve dağıtım", "api (Notifications) + mağaza", [
  ('Main','SMS şablonları (15 olay)','3','—'),('SmsTelefon','SMS telefonda görünüm','3','—'),
