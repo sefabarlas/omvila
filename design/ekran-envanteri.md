@@ -224,7 +224,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [RandevuIslem](ekranlar/isletme-uygulamasi/RandevuIslem.png) | Randevu işlemleri alt sayfası | 5 | manageRescheduleAppointment, manageCancelAppointment | ✓ |
 | [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? | 5 (4) | manageMarkDepositReceived, manageRemindDeposit | ✓ |
 | [OdemeAl](ekranlar/isletme-uygulamasi/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
-| [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu | 5 | manageSearchSlots, manageCreateAppointment | ✓ |
+| [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu (B4: "Kapora iste") | 5 | manageSearchSlots, manageCreateAppointment, manageGetBrandSettings | ✓ |
 | [Sira](ekranlar/isletme-uygulamasi/Sira.png) | Kapıda sıra | 5 | manageListWalkIns | ✓ |
 | [SiraEkle](ekranlar/isletme-uygulamasi/SiraEkle.png) | Sıraya ekle | 5 | manageCreateWalkIn | ✓ |
 | [SiraBos](ekranlar/isletme-uygulamasi/SiraBos.png) | Sıra boş | 5 | — | ✓ |
