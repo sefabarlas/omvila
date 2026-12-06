@@ -42,6 +42,31 @@ export function useUpdateBrand() {
   });
 }
 
+/** Logoyu yükler (manageUploadBrandLogo; multipart). Dosya hemen kaydedilir; yanıt güncel işletme ve sürümdür (T-158). */
+export function useUploadBrandLogo() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ version, file }: { version: string; file: File }) =>
+      unwrap(
+        api.PUT('/api/v1/manage/brand/logo', {
+          params: { header: ifMatch(version) },
+          // Üretilmiş tip ikili alanı string sayar; gerçek gövde FormData'dır.
+          body: { logo: file as unknown as string },
+          bodySerializer: (body) => {
+            const form = new FormData();
+            form.append('logo', body.logo as unknown as Blob);
+            return form;
+          },
+        }),
+      ),
+    onSuccess: async (brand) => {
+      queryClient.setQueryData(queryKeys.brand(), brand);
+      await queryClient.invalidateQueries({ queryKey: queryKeys.session() });
+    },
+  });
+}
+
 /** Randevu kurallarını kaydeder ("Değişiklikleri kaydet"). */
 export function useUpdateBrandSettings() {
   const api = useApi();
