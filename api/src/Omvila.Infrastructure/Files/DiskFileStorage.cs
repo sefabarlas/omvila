@@ -33,6 +33,16 @@ internal sealed class DiskFileStorage(IOptions<FileStorageOptions> options) : IF
         return Task.FromResult(stream);
     }
 
+    public Task DeleteAsync(string key, CancellationToken ct)
+    {
+        if (Resolve(key) is { } path)
+        {
+            File.Delete(path);
+        }
+
+        return Task.CompletedTask;
+    }
+
     private static bool IsSafeSegment(string value) => value.Length > 0 && value.All(c => char.IsAsciiLetterOrDigit(c) || c == '-');
 
     private string? Resolve(string key)

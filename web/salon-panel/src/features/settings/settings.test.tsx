@@ -112,6 +112,43 @@ describe('İşletme bilgileri', () => {
     expect(screen.queryByText('Kayıt çakışması')).toBeNull();
   });
 
+  it('logo: dosya seçilince sürümle yüklenir, önizleme logoyu gösterir (T-158)', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { calls });
+    await screen.findByRole('textbox', { name: 'İşletme adı' });
+    expect(screen.queryByRole('img', { name: 'Logo' })).toBeNull();
+    const file = new File(['png'], 'logo.png', { type: 'image/png' });
+    await userEvent.upload(screen.getByLabelText('Logo dosyası'), file);
+    expect(await screen.findByText('Logo kaydedildi')).toBeTruthy();
+    expect(calls['PUT /api/v1/manage/brand/logo If-Match']).toEqual(['7']);
+    expect(screen.getByRole('img', { name: 'Logo' }).getAttribute('src')).toContain('brand-logos/');
+  });
+
+  it('logo: PNG/JPG olmayan veya 2 MB üstü dosya gönderilmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { calls });
+    await screen.findByRole('textbox', { name: 'İşletme adı' });
+    const input = screen.getByLabelText('Logo dosyası');
+    await userEvent.upload(input, new File(['gif'], 'logo.gif', { type: 'image/gif' }), {
+      applyAccept: false,
+    });
+    expect(await screen.findByText('Logo PNG veya JPG olmalı.')).toBeTruthy();
+    const big = new File([new Uint8Array(2 * 1024 * 1024 + 1)], 'logo.png', { type: 'image/png' });
+    await userEvent.upload(input, big);
+    expect(await screen.findByText('Logo en fazla 2 MB olabilir.')).toBeTruthy();
+    expect(calls['/api/v1/manage/brand/logo']).toBeUndefined();
+  });
+
+  it('logo: sunucu küçük resmi reddederse altında yazar', async () => {
+    renderApp('/ayarlar/isletme', { saveError: 'validation_failed:logo' });
+    await screen.findByRole('textbox', { name: 'İşletme adı' });
+    await userEvent.upload(
+      screen.getByLabelText('Logo dosyası'),
+      new File(['png'], 'logo.png', { type: 'image/png' }),
+    );
+    expect(await screen.findByText('Logo en az 400 × 400 piksel olmalı.')).toBeTruthy();
+  });
+
   it('ayar izni olmayan personel 403 görür', async () => {
     renderApp('/ayarlar/isletme', {
       session: sessionFixture({

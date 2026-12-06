@@ -108,7 +108,8 @@ export interface FakeApiOptions {
     | 'slug_unavailable'
     | 'validation_failed:phone'
     | 'validation_failed:iban'
-    | 'validation_failed:photo';
+    | 'validation_failed:photo'
+    | 'validation_failed:logo';
   /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
   existingServiceNames?: string[];
   /** Aktif IBAN var mı (kapora ayarları; bank-account GET configured). */
@@ -789,6 +790,23 @@ export function fakeFetch({
 
     if (path.startsWith(`${branchBase}/overrides/`) && request.method === 'DELETE') {
       return Promise.resolve(new Response(null, { status: 204 }));
+    }
+
+    if (path === '/api/v1/manage/brand/logo') {
+      // Sunucu gibi: küçük resim 400 validation_failed, errors.logo = [too_small] (T-158).
+      if (saveError === 'validation_failed:logo') {
+        return json(400, { code: 'validation_failed', errors: { logo: ['too_small'] } });
+      }
+
+      return (
+        saveFailure() ??
+        json(200, {
+          ...brandFixture,
+          logoUrl:
+            'https://api.test/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png',
+          version: '8',
+        })
+      );
     }
 
     if (path === '/api/v1/manage/brand') {

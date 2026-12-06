@@ -107,7 +107,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<IEmailSender>(sp => CreateEmailSender(sp));
         services.AddOptions<FileStorageOptions>()
             .Bind(configuration.GetSection(FileStorageOptions.Section))
-            .Validate(o => o.IsValid(), "Dosya deposu ayarı eksik (appsettings \"FileStorage:RootPath\").");
+            .Validate(o => o.IsValid(), "Dosya deposu ayarı eksik veya geçersiz (appsettings \"FileStorage\": RootPath zorunlu, PublicBaseUrl varsa mutlak adres).");
         services.AddSingleton<IFileStorage, DiskFileStorage>();
 
         // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
