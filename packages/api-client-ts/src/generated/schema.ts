@@ -599,14 +599,17 @@ export interface paths {
          *     aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden
          *     kodlar ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; photoUrl publicGetStaffPhoto'yu gösterir.
          *     Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-159). Hatalar 400 validation_failed: errors.photo =
-         *     [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel;
-         *     kapsam dışı 404).
+         *     [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel)
+         *     veya staffId oturumdaki kullanıcının kendi personel kaydı (Profilim, T-159; her rol kendi fotoğrafını değiştirir). Başka personelde
+         *     staff.manage yoksa veya kayıt kapsam dışıysa 404 (kiracı içinde de varlık sızdırılmaz). If-Match kendi kaydında manageGetMyProfile
+         *     version'ıdır (personel kaydının sürümü).
          */
         put: operations["manageUploadStaffPhoto"];
         post?: never;
         /**
          * Personel fotoğrafını kaldır ("Kaldır")
-         * @description Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin: staff.manage.
+         * @description Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin manageUploadStaffPhoto ile
+         *     aynı: staff.manage veya kendi personel kaydı.
          */
         delete: operations["manageDeleteStaffPhoto"];
         options?: never;
@@ -1992,6 +1995,36 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Profilim (kişinin kendi bilgileri)
+         * @description Panel Profilim (design/ekranlar/salon-paneli/Profilim.png) ve İşletme uygulaması Profilim (isletme-uygulamasi/Profilim.png).
+         *     Oturumdaki kullanıcının bu markadaki personel kaydı: ad, unvan, fotoğraf ve giriş telefonu. Her rol kendi kaydını görür; izin gerekmez.
+         *     Kullanıcının bu markada personel kaydı yoksa 404 not_found (panel Profilim'i göstermez). version personel kaydının sürümüdür;
+         *     manageUpdateMyProfile ve kendi fotoğrafında (manageUploadStaffPhoto, manageDeleteStaffPhoto) If-Match olarak gider.
+         */
+        get: operations["manageGetMyProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Profilimi güncelle ("Değişiklikleri kaydet", "Kaydet")
+         * @description Kişi kendi adını düzeltir; ad personel kaydına ve kullanıcı adına (session.user.fullName, kenar menü) birlikte yazılır. Ad kuralları
+         *     kayıttaki ownerFullName ile aynıdır (T-130; errors.fullName). Unvanı (title) yalnız staff.manage izni olan değiştirebilir
+         *     (canEditTitle); izni yokken title gönderilirse 403 forbidden. Gönderilmeyen alan değişmez. Telefon giriş numarasıdır, bu uçla değişmez.
+         *     Personel kaydı yoksa 404 not_found.
+         */
+        patch: operations["manageUpdateMyProfile"];
         trace?: never;
     };
     "/api/v1/manage/me/commission-summary": {
@@ -7620,6 +7653,27 @@ export interface components {
              * @example 6
              */
             appointmentCount: number;
+        };
+        MyProfile: {
+            /** Format: uuid */
+            staffId: string;
+            /** @example Defne Kaya */
+            fullName: string;
+            title?: string | null;
+            /**
+             * Format: uri
+             * @description publicGetStaffPhoto adresi; yoksa baş harfler gösterilir.
+             */
+            photoUrl?: string | null;
+            phone: components["schemas"]["PhoneE164"];
+            /** @description Kullanıcıda staff.manage var mı; yoksa Unvan salt okunur. */
+            canEditTitle: boolean;
+            version: components["schemas"]["Version"];
+        };
+        MyProfileUpdate: {
+            /** @description Kurallar ownerFullName ile aynı (T-130); sunucu kırpar ve boşlukları teke indirir. Hata errors.fullName. */
+            fullName?: string;
+            title?: string | null;
         };
         /** @description Kişisel prim özeti (işletme uygulaması Profil, "Primim") */
         MyCommissionSummary: {
@@ -14349,6 +14403,73 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
+        };
+    };
+    manageGetMyProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Profil */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
+                     *       "fullName": "Defne Kaya",
+                     *       "title": "Kurucu · kuaför",
+                     *       "photoUrl": null,
+                     *       "phone": "+905321234567",
+                     *       "canEditTitle": true,
+                     *       "version": "7"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["MyProfile"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageUpdateMyProfile: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MyProfileUpdate"];
+            };
+        };
+        responses: {
+            /** @description Güncellendi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProfile"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            412: components["responses"]["PreconditionFailed"];
         };
     };
     manageGetMyCommissionSummary: {

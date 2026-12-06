@@ -6,6 +6,7 @@ import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
+import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/presentation/today_format.dart';
@@ -69,6 +70,7 @@ class ProfileScreen extends ConsumerWidget {
       bottom: false,
       child: RefreshIndicator(
         onRefresh: () async {
+          ref.invalidate(myProfileProvider);
           if (canSeeCommission) {
             ref.invalidate(myCommissionProvider);
             await ref.read(myCommissionProvider.future);
@@ -84,33 +86,18 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             Row(
               children: [
-                InitialsAvatar(name: session.user.fullName, size: 56),
-                const SizedBox(width: OmvilaBosluk.bosluk3),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          session.user.fullName,
-                          style: OmvilaYazi.altSayfaBasligi.copyWith(
-                            color: r.metin,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        [
-                          roleLabel(session.membership.role),
-                          ?branch,
-                        ].join(' · '),
-                        style: OmvilaYazi.ikincil.copyWith(
-                          color: r.metinIkincil,
-                        ),
-                      ),
-                    ],
+                  child: _Header(
+                    name: session.user.fullName,
+                    subtitle: [
+                      roleLabel(session.membership.role),
+                      ?branch,
+                    ].join(' · '),
+                    // Personel kaydı yoksa (404) Profilim yok (T-159).
+                    profile: ref.watch(myProfileProvider).value,
                   ),
                 ),
+                const SizedBox(width: OmvilaBosluk.bosluk2),
                 IconButton(
                   tooltip: 'Ayarlar',
                   onPressed: () => context.push(Routes.settings),
@@ -136,6 +123,71 @@ class ProfileScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Başlık: avatar, ad, rol ve şube. Personel kaydı varsa satır Profilim'i
+/// açar; avatarın köşesinde kamera rozeti, sağda chevron (Profil).
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.name,
+    required this.subtitle,
+    required this.profile,
+  });
+
+  final String name;
+  final String subtitle;
+  final MyProfile? profile;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    final p = profile;
+    final row = Row(
+      children: [
+        Stack(
+          clipBehavior: Clip.none,
+          children: [
+            OmvilaAvatar(ad: name, boyut: 56, fotoUrl: p?.photoUrl),
+            if (p != null)
+              const Positioned(right: -4, bottom: -2, child: CameraBadge()),
+          ],
+        ),
+        const SizedBox(width: OmvilaBosluk.bosluk3),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  name,
+                  style: OmvilaYazi.altSayfaBasligi.copyWith(color: r.metin),
+                ),
+              ),
+              Text(
+                subtitle,
+                style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+              ),
+            ],
+          ),
+        ),
+        if (p != null) Icon(LucideIcons.chevronRight, size: 18, color: r.metin),
+      ],
+    );
+    if (p == null) {
+      return row;
+    }
+
+    return Semantics(
+      button: true,
+      label: 'Profilim',
+      child: InkWell(
+        onTap: () => context.push(Routes.myProfile),
+        borderRadius: BorderRadius.circular(OmvilaKose.koseMd),
+        child: row,
       ),
     );
   }

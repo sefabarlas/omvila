@@ -1,5 +1,5 @@
 import emblemUrl from '@omvila/design-tokens/assets/logos/omvila-amblem-ters.svg';
-import { ChevronDown, ChevronsUpDown, LogOut, Monitor, Moon, Store, Sun } from 'lucide-react';
+import { ChevronDown, ChevronsUpDown, LogOut, Monitor, Moon, Store, Sun, User } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { Avatar } from './Avatar';
@@ -47,6 +47,8 @@ export interface SidebarProps {
   user?: { name: string; role: string };
   /** Verilirse kullanıcı satırında "Çıkış yap" butonu çıkar. */
   onSignOut?: () => void;
+  /** Verilirse profil menüsünde "Profilim" çıkar (T-159). */
+  onProfile?: () => void;
   /** Verilirse profil menüsünde tema seçici çıkar (Açık / Koyu / Sistem). */
   theme?: { preference: ThemePreference; onChange: (preference: ThemePreference) => void };
   /** Menü bölgesinin adı. */
@@ -63,6 +65,7 @@ export function Sidebar({
   onBranchChange,
   user,
   onSignOut,
+  onProfile,
   theme,
   label = 'Ana menü',
 }: SidebarProps) {
@@ -146,7 +149,12 @@ export function Sidebar({
         ))}
       </div>
       {user ? (
-        <UserMenu user={user} {...(onSignOut ? { onSignOut } : {})} {...(theme ? { theme } : {})} />
+        <UserMenu
+          user={user}
+          {...(onSignOut ? { onSignOut } : {})}
+          {...(onProfile ? { onProfile } : {})}
+          {...(theme ? { theme } : {})}
+        />
       ) : null}
     </nav>
   );
@@ -155,21 +163,22 @@ export function Sidebar({
 interface UserMenuProps {
   user: { name: string; role: string };
   onSignOut?: () => void;
+  onProfile?: () => void;
   theme?: SidebarProps['theme'];
 }
 
 /**
- * Kullanıcı satırı ve profil menüsü (tasarım sistemi ProfileMenu): kimlik, tema, "Oturumu kapat".
+ * Kullanıcı satırı ve profil menüsü (tasarım sistemi ProfileMenu): kimlik, "Profilim", tema, "Oturumu kapat".
  * Esc ve dışarı tıklama kapatır, odak açan düğmeye döner; ok tuşları öğeler arasında gezer.
  */
-function UserMenu({ user, onSignOut, theme }: UserMenuProps) {
+function UserMenu({ user, onSignOut, onProfile, theme }: UserMenuProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const themeLabelId = useId();
-  const hasMenu = onSignOut !== undefined || theme !== undefined;
+  const hasMenu = onSignOut !== undefined || onProfile !== undefined || theme !== undefined;
 
   useEffect(() => {
     if (!open) {
@@ -254,6 +263,23 @@ function UserMenu({ user, onSignOut, theme }: UserMenuProps) {
               {user.role ? <small>{user.role}</small> : null}
             </span>
           </div>
+          {onProfile ? (
+            <>
+              <div className={styles.menuSep} role="separator" />
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.menuItem}
+                onClick={() => {
+                  setOpen(false);
+                  onProfile();
+                }}
+              >
+                <User size={18} aria-hidden="true" />
+                <span>Profilim</span>
+              </button>
+            </>
+          ) : null}
           {theme ? (
             <>
               <div className={styles.menuSep} role="separator" />
