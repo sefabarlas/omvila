@@ -61,6 +61,28 @@ public sealed class DepositResolverTests
     public void Percent_RoundsToWholeLira(long priceMinor, long expectedMinor) =>
         DepositResolver.Resolve(new DepositRule(DepositMode.Always, null, 30m), Money.Try(priceMinor), Context())!.Value.AmountMinor.ShouldBe(expectedMinor);
 
+    // Kural: acik-sorular.md T-161 — panelde salonun istediği kaporada politika ve riskli müşteri kuralı aranmaz.
+    [Fact]
+    public void Requested_InheritWithPercent_TakesDeposit_RegardlessOfPolicyAndNoShows() =>
+        DepositResolver.ResolveRequested(Percent30, Price, hasActiveBankAccount: true).ShouldBe(Money.Try(84_000));
+
+    [Fact]
+    public void Requested_FixedAmount_IsUsedAsIs() =>
+        DepositResolver.ResolveRequested(new DepositRule(DepositMode.Inherit, Money.Try(15_000), null), Price, hasActiveBankAccount: true)
+            .ShouldBe(Money.Try(15_000));
+
+    [Fact]
+    public void Requested_ModeNever_NoSuggestion() =>
+        DepositResolver.ResolveRequested(Percent30 with { Mode = DepositMode.Never }, Price, hasActiveBankAccount: true).ShouldBeNull();
+
+    [Fact]
+    public void Requested_NoServiceValue_NoSuggestion() =>
+        DepositResolver.ResolveRequested(DepositRule.Inherit, Price, hasActiveBankAccount: true).ShouldBeNull();
+
+    [Fact]
+    public void Requested_NoActiveBankAccount_NoSuggestion() =>
+        DepositResolver.ResolveRequested(Percent30, Price, hasActiveBankAccount: false).ShouldBeNull();
+
     private static DepositContext Context(
         bool bank = true, bool online = true, bool package = false,
         BrandDepositPolicy policy = BrandDepositPolicy.RiskyCustomersOnly, int noShows = 0) =>
