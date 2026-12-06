@@ -117,11 +117,14 @@ void main() {
       draft: taslak(services: ['kesim']),
     );
     final avatars = tester.widgetList<OmvilaAvatar>(find.byType(OmvilaAvatar));
-    expect({for (final a in avatars) a.ad: a.fotoUrl}, {
-      'Defne Kaya': _foto,
-      'Zeynep Aksoy': null,
-      'Mert Demir': null,
-    });
+    expect(
+      {for (final a in avatars) a.ad: a.fotoUrl},
+      {
+        'Defne Kaya': _foto,
+        'Zeynep Aksoy': null,
+        'Mert Demir': null,
+      },
+    );
     expect(_imageUrls(tester), [_foto]);
     expect(find.text('ZA'), findsOneWidget);
     await _failImages(tester);
