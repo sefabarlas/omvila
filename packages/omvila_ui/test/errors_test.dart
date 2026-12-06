@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_ui/api/api_problem.dart';
 import 'package:omvila_ui/errors/tr.dart';
 
 // Kural: packages/omvila_ui/AGENTS.md — sözleşmedeki her ErrorCode için girdi;
@@ -59,6 +60,21 @@ void main() {
         ),
       );
     }
+  });
+
+  test('bağlantı hatası sunucu hatasından ayrı mesaj', () {
+    expect(errorMessage('network_error'), networkErrorMessage);
+    expect(
+      const ApiProblem(status: 0, code: ApiProblem.networkErrorCode).message,
+      networkErrorMessage,
+    );
+    expect(networkErrorMessage, isNot(unknownErrorMessage));
+    expect(networkErrorMessage, startsWith('Bağlantı yok.'));
+    expect(errorMessage('try_again'), unknownErrorMessage);
+    expect(
+      networkErrorMessage,
+      isNot(matches(RegExp('!|lütfen', caseSensitive: false))),
+    );
   });
 
   test('bilinmeyen kod genel mesaj', () {
