@@ -341,6 +341,12 @@
   display: contents;
 }
 
+/* Gece yarısını aşan aralığın bitişinin yanında (AyarlarSube, Personel; T-163). */
+.nextDay {
+  color: var(--metin-ikincil);
+  font-weight: 600;
+}
+
 /* Tasarımda saat alanı 110 px (Personel, AyarlarSube). */
 .timeField {
   width: 110px;

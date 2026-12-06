@@ -202,6 +202,52 @@ describe('ızgara', () => {
   });
 });
 
+describe('gece yarısını aşan aralık (T-163)', () => {
+  it('cuma 18:00–02:00 cuma kolonunda 24:00e kadar, cumartesi 00:00–02:00 ayrı aralık olarak çizilir', () => {
+    const view: CalendarView = {
+      ...empty,
+      staff: [
+        {
+          staffId: 's1',
+          fullName: 'Defne Kaya',
+          calendarColor: '#000',
+          appointmentCount: 0,
+          hasGapAvailability: false,
+        },
+      ],
+      days: [
+        {
+          date: '2026-11-27',
+          isClosed: false,
+          branchIntervals: [{ start: '18:00', end: '02:00' }],
+          staffHours: [{ staffId: 's1', intervals: [{ start: '18:00', end: '02:00' }] }],
+        },
+        {
+          date: '2026-11-28',
+          isClosed: false,
+          branchIntervals: [
+            { start: '00:00', end: '02:00' },
+            { start: '10:00', end: '19:00' },
+          ],
+          staffHours: [{ staffId: 's1', intervals: [{ start: '00:00', end: '02:00' }] }],
+        },
+      ],
+    };
+    expect(gridHours(view, ['2026-11-27'])).toEqual({ openTime: '18:00', closeTime: '24:00' });
+    expect(gridHours(view, ['2026-11-28'])).toEqual({ openTime: '00:00', closeTime: '19:00' });
+    expect(
+      unavailableRanges(view, ['2026-11-27'], { openTime: '17:00', closeTime: '24:00' }),
+    ).toEqual([
+      { staffId: 's1', startUtc: '2026-11-27T14:00:00.000Z', endUtc: '2026-11-27T15:00:00.000Z' },
+    ]);
+    expect(
+      unavailableRanges(view, ['2026-11-28'], { openTime: '00:00', closeTime: '19:00' }),
+    ).toEqual([
+      { staffId: 's1', startUtc: '2026-11-27T23:00:00.000Z', endUtc: '2026-11-28T16:00:00.000Z' },
+    ]);
+  });
+});
+
 describe('hafta', () => {
   it('pazartesiden pazara; kapalı gün gizlenir; etiket', () => {
     const dates = weekDates('2026-11-25');

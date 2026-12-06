@@ -63,6 +63,16 @@ export function toStaffColumns(view: CalendarView): CalendarStaff[] {
   }));
 }
 
+/**
+ * Aralığın o günkü dakikaları. Gece yarısını aşan aralık (end ≤ start; T-163) bu günün kolonunda 24:00'te biter; ertesi güne
+ * taşan kısmı sunucu ertesi günün 00:00'da başlayan aralığı olarak verir.
+ */
+export function intervalMinutes(interval: { start: string; end: string }): { start: number; end: number } {
+  const start = parseClock(interval.start);
+  const end = parseClock(interval.end);
+  return { start, end: end <= start ? 24 * 60 : end };
+}
+
 export function findDay(view: CalendarView | undefined, date: string): CalendarDay | undefined {
   return view?.days.find((day) => day.date === date);
 }
@@ -82,7 +92,8 @@ export function gridHours(
       ...(day?.branchIntervals ?? []),
       ...(day?.staffHours.flatMap((s) => s.intervals) ?? []),
     ]) {
-      minutes.push(parseClock(interval.start), parseClock(interval.end));
+      const span = intervalMinutes(interval);
+      minutes.push(span.start, span.end);
     }
   }
 
@@ -138,12 +149,12 @@ export function unavailableRanges(
       let cursor = open;
       const gaps: { start: number; end: number; label?: string }[] = [];
       for (const interval of intervals) {
-        const start = parseClock(interval.start);
-        if (start > cursor) {
-          gaps.push({ start: cursor, end: start, ...(cursor > open ? { label: 'Mola' } : {}) });
+        const span = intervalMinutes(interval);
+        if (span.start > cursor) {
+          gaps.push({ start: cursor, end: span.start, ...(cursor > open ? { label: 'Mola' } : {}) });
         }
 
-        cursor = Math.max(cursor, parseClock(interval.end));
+        cursor = Math.max(cursor, span.end);
       }
 
       if (cursor < close) {

@@ -173,7 +173,7 @@ describe('Özel günler', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('özel saatte kapanış açılıştan sonra olmalı', async () => {
+  it('özel saatte kapanış açılışla aynı olamaz (önceyse ertesi güne taşar, T-163)', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/sube', { calls });
     await userEvent.click(await screen.findByRole('button', { name: 'Özel gün ekle' }));
@@ -184,9 +184,9 @@ describe('Özel günler', () => {
     );
     await userEvent.type(within(dialog).getByLabelText('Tarih'), '2026-12-31');
     await userEvent.type(within(dialog).getByLabelText('Açılış'), '16:00');
-    await userEvent.type(within(dialog).getByLabelText('Kapanış'), '10:00');
+    await userEvent.type(within(dialog).getByLabelText('Kapanış'), '16:00');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Özel günü ekle' }));
-    expect(await within(dialog).findByText('Bitiş saati başlangıçtan sonra olmalı.')).toBeTruthy();
+    expect(await within(dialog).findByText('Bitiş saati başlangıçla aynı olamaz.')).toBeTruthy();
     expect(calls[`${base}/overrides`]).toBeUndefined();
   });
 });

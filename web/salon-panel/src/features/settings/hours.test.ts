@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   dayError,
+  endsNextDay,
+  hasWeekError,
   groupOverrides,
   overrideKindLabel,
   removeInterval,
@@ -11,7 +13,7 @@ import {
 } from './hours';
 import type { DayDraft, WorkingHoursOverride } from './hours';
 
-// Kural: dilim-01 kabul kriteri 5 (Salı 10:00–13:00 ve 13:45–19:00; örtüşen ve gece yarısını aşan aralık hatalı),
+// Kural: dilim-01 kabul kriteri 5 (Salı 10:00–13:00 ve 13:45–19:00; örtüşen aralık hatalı; gece yarısını aşan aralık T-163 ile geçerli),
 // kabul kriteri 6 (1 Ocak tek gün, bayram 3 gün), WeeklyHours (listede olmayan gün kapalı).
 const day = (intervals: [string, string][], open = true): DayDraft => ({
   dayOfWeek: 2,
@@ -58,9 +60,51 @@ describe('haftalık saatler', () => {
         ]),
       ),
     ).toBe('Aralıklar örtüşmemeli.');
-    expect(dayError(day([['22:00', '02:00']]))).toContain('gece yarısını aşamaz');
+    expect(dayError(day([['10:00', '10:00']]))).toBe('Bitiş saati başlangıçla aynı olamaz.');
     expect(dayError(day([['10:00', '']]))).toBe('Başlangıç ve bitiş saatini girin.');
     expect(dayError(day([], false))).toBeUndefined();
+  });
+
+  it('bitiş başlangıçtan önceyse aralık ertesi güne taşar; sınır sunucunun latestNextDayEnd değeri (T-163)', () => {
+    expect(endsNextDay({ start: '18:00', end: '02:00' })).toBe(true);
+    expect(endsNextDay({ start: '10:00', end: '19:00' })).toBe(false);
+    expect(dayError(day([['18:00', '02:00']]), { latestNextDayEnd: '06:00' })).toBeUndefined();
+    expect(dayError(day([['22:00', '07:00']]), { latestNextDayEnd: '06:00' })).toBe(
+      'Ertesi güne taşan aralığın bitişi en geç 06:00 olabilir.',
+    );
+    expect(dayError(day([['22:00', '07:00']]))).toBeUndefined();
+    expect(
+      dayError(
+        day([
+          ['10:00', '13:00'],
+          ['12:00', '01:00'],
+        ]),
+      ),
+    ).toBe('Aralıklar örtüşmemeli.');
+  });
+
+  it('önceki günden taşan saat ertesi günün aralığıyla örtüşemez; pazar gecesi pazartesiye taşar', () => {
+    const week = toDrafts({
+      days: [
+        { dayOfWeek: 5, intervals: [{ start: '18:00', end: '02:00' }] },
+        { dayOfWeek: 6, intervals: [{ start: '01:00', end: '10:00' }] },
+      ],
+    });
+    expect(hasWeekError(week, '06:00')).toBe(true);
+    const fine = toDrafts({
+      days: [
+        { dayOfWeek: 5, intervals: [{ start: '18:00', end: '02:00' }] },
+        { dayOfWeek: 6, intervals: [{ start: '02:00', end: '10:00' }] },
+      ],
+    });
+    expect(hasWeekError(fine, '06:00')).toBe(false);
+    const sunday = toDrafts({
+      days: [
+        { dayOfWeek: 1, intervals: [{ start: '00:00', end: '09:00' }] },
+        { dayOfWeek: 7, intervals: [{ start: '20:00', end: '01:00' }] },
+      ],
+    });
+    expect(hasWeekError(sunday, '06:00')).toBe(true);
   });
 
   it('açılan güne önceki açık günün saatleri önerilir; hiç yoksa boş aralık', () => {

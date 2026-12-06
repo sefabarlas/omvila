@@ -14,7 +14,7 @@ import { brandSettingsQuery } from './api';
 import { branchQuery, useSaveBranchSettings, workingHoursQuery } from './branch-api';
 import type { Branch, SlotInterval } from './branch-api';
 import { ConflictBanner } from '@/shared/ConflictBanner';
-import { dayError, toDrafts, toWeeklyHours } from './hours';
+import { hasWeekError, toDrafts, toWeeklyHours } from './hours';
 import type { DayDraft } from './hours';
 import { describeSaveError } from './save-error';
 import styles from './Settings.module.css';
@@ -77,7 +77,7 @@ function BranchSettings({ branchId }: { branchId: string }) {
   const onSubmit = async (event: SyntheticEvent) => {
     event.preventDefault();
     setShowErrors(true);
-    if (days.some((day) => dayError(day) !== undefined)) {
+    if (hasWeekError(days, hoursResult.data.latestNextDayEnd)) {
       return;
     }
 
@@ -145,6 +145,7 @@ function BranchSettings({ branchId }: { branchId: string }) {
           days={days}
           onChange={setDays}
           showErrors={showErrors}
+          latestNextDayEnd={hoursResult.data.latestNextDayEnd}
         />
       </form>
       <SpecialDaysCard branchId={branchId} branchName={branch.name} today={today} />

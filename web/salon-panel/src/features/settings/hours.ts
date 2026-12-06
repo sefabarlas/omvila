@@ -112,11 +112,40 @@ export function removeInterval(
   });
 }
 
+const minutesPerDay = 24 * 60;
+
+const toMinutes = (time: string) => {
+  const [hour = '0', minute = '0'] = time.split(':');
+  return Number(hour) * 60 + Number(minute);
+};
+
 /**
- * Bir günün hatası (kabul kriteri 5): eksik saat, gece yarısını aşan veya ters aralık, örtüşen aralıklar.
- * Sunucu da aynı kuralları doğrular (validation_failed).
+ * Aralık gece yarısını aşıyor mu (T-163): bitiş başlangıçtan önceyse veya 00:00 ise aralık ertesi gün biter
+ * ("18:00–02:00"). Eşit saatler geçersizdir, ertesi güne taşmaz.
  */
-export function dayError(day: DayDraft): string | undefined {
+export function endsNextDay(interval: IntervalDraft): boolean {
+  return isFilled(interval) && interval.end < interval.start;
+}
+
+/** Aralığın günün başından itibaren dakikaları; ertesi güne taşan bitiş 24 saat eklenerek. */
+const span = (interval: IntervalDraft) => {
+  const start = toMinutes(interval.start);
+  const end = toMinutes(interval.end);
+  return { start, end: endsNextDay(interval) ? end + minutesPerDay : end };
+};
+
+export interface DayErrorOptions {
+  /** Ertesi gün en geç bitiş (sözleşme WeeklyHours.latestNextDayEnd); yoksa yalnız sunucu denetler. */
+  latestNextDayEnd?: string | undefined;
+  /** Önceki gün (pazartesi için pazar): ertesi güne taşan aralığı bu günün aralıklarıyla örtüşmemeli. */
+  previous?: DayDraft | undefined;
+}
+
+/**
+ * Bir günün hatası (kabul kriteri 5, T-163): eksik saat, aynı başlangıç ve bitiş, ertesi gün sınırını aşan bitiş,
+ * örtüşen aralıklar ve önceki günden taşan saatlerle örtüşme. Sunucu da aynı kuralları doğrular (validation_failed).
+ */
+export function dayError(day: DayDraft, options: DayErrorOptions = {}): string | undefined {
   if (!day.open) {
     return undefined;
   }
@@ -125,11 +154,16 @@ export function dayError(day: DayDraft): string | undefined {
     return 'Başlangıç ve bitiş saatini girin.';
   }
 
-  if (day.intervals.some((i) => i.end <= i.start)) {
-    return 'Bitiş saati başlangıçtan sonra olmalı; aralık gece yarısını aşamaz.';
+  if (day.intervals.some((i) => i.end === i.start)) {
+    return 'Bitiş saati başlangıçla aynı olamaz.';
   }
 
-  const sorted = [...day.intervals].sort((a, b) => a.start.localeCompare(b.start));
+  const latest = options.latestNextDayEnd;
+  if (latest !== undefined && day.intervals.some((i) => endsNextDay(i) && i.end > latest)) {
+    return `Ertesi güne taşan aralığın bitişi en geç ${latest} olabilir.`;
+  }
+
+  const sorted = day.intervals.map(span).sort((a, b) => a.start - b.start);
   for (let index = 1; index < sorted.length; index++) {
     const previous = sorted[index - 1];
     const current = sorted[index];
@@ -138,7 +172,34 @@ export function dayError(day: DayDraft): string | undefined {
     }
   }
 
+  const spill = options.previous?.open
+    ? Math.max(0, ...options.previous.intervals.filter(endsNextDay).map((i) => toMinutes(i.end)))
+    : 0;
+  if (spill > 0 && sorted.some((i) => i.start < spill)) {
+    return 'Önceki günden taşan saatlerle örtüşüyor.';
+  }
+
   return undefined;
+}
+
+/** Haftanın günleri için hata; önceki gün pazartesiden pazara döner. */
+export function weekDayError(
+  days: readonly DayDraft[],
+  index: number,
+  latestNextDayEnd?: string,
+): string | undefined {
+  const day = days[index];
+  if (!day) {
+    return undefined;
+  }
+
+  const previous = days[(index + days.length - 1) % days.length];
+  return dayError(day, { latestNextDayEnd, previous });
+}
+
+/** Kaydetmeden önce: haftanın herhangi bir gününde hata var mı. */
+export function hasWeekError(days: readonly DayDraft[], latestNextDayEnd?: string): boolean {
+  return days.some((_, index) => weekDayError(days, index, latestNextDayEnd) !== undefined);
 }
 
 /** "10:00–13:00, 14:00–20:00" */
