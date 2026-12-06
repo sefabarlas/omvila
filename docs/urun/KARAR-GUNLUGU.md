@@ -91,6 +91,8 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 
 ## v2'ye ertelenenler
 
+Sıra, faz ve durum [yol-haritasi.md](yol-haritasi.md) dosyasındadır; burada kararlar ve gerekçeleri durur.
+
 - **WhatsApp bildirimleri** (6 Aralık 2026 kararı). Canlıya çıkıştan sonra ele alınır; v1 kuralı (kanallar SMS, push, e-posta) o zamana kadar geçerli. Ele alınırken bakılacaklar:
   - Ön koşul: Meta işletme doğrulaması (şirket tescili), WhatsApp Business Platform hesabı (Cloud API doğrudan veya aracı firma), her mesaj türü için şablon onayı.
   - Ücret: Meta, teslim edilen şablon mesajı başına ücret alır (Temmuz 2025'ten beri). Türkiye'de onay ve hatırlatma gibi hizmet mesajı (utility) SMS kontörünün satış fiyatından belirgin şekilde ucuz görünüyor (Aralık 2026 aracı kaynaklarda 0,0009–0,003 $; Meta'nın tarife tablosundan doğrulanmalı). Pazarlama mesajı daha pahalı ve İYS izni ister. Kontör modeline nasıl gireceği (S-14) yeniden kararlaştırılır.
