@@ -12,10 +12,12 @@ import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/main.dart';
 import 'package:omvila_isletme/shared/external_launcher.dart';
+import 'package:omvila_isletme/shared/image_crop.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 import 'package:omvila_isletme/shared/key_value_store.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
+import 'fake_cropper.dart';
 import 'fixtures.dart';
 
 /// Sahte yanıt.
@@ -150,6 +152,9 @@ class Harness {
   /// Galeriden görsel seçici (varsayılan vazgeçer).
   ImagePickerService imagePicker = () async => null;
 
+  /// Kırpıcı (çözülen boyut ve çizimler).
+  final cropper = FakeImageCropper();
+
   /// Sözleşme örneğindeki an (Bugün `generatedUtc`).
   Clock clock = FixedClock.parse('2026-11-25T09:10:00Z');
 
@@ -161,6 +166,7 @@ class Harness {
     clockProvider.overrideWithValue(clock),
     externalLauncherProvider.overrideWithValue(launcher),
     imagePickerProvider.overrideWithValue(() => imagePicker()),
+    imageCropperProvider.overrideWithValue(cropper),
   ];
 
   /// Yenileme jetonu kayıtlı, oturum ve izin ekranı geçilmiş.

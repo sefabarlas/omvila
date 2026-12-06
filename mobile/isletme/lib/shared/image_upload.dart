@@ -27,22 +27,27 @@ abstract final class ImageUploadLimits {
   /// "en az 400 × 400 piksel".
   static const minSide = 400;
 
-  /// Sunucunun küçülttüğü uzun kenar; istemci de bundan büyük göndermez.
+  /// Sunucunun küçülttüğü uzun kenar; kırpılan çıktı da bundan büyük olmaz.
   static const maxSide = 1024;
+
+  /// Seçicinin küçülttüğü uzun kenar: kırpma için kaynak çözünürlüğü
+  /// (yakınlaştırılan bölge 400'ün altına daha geç iner), bellekte en fazla
+  /// 2048 × 2048 çözülür.
+  static const pickMaxSide = 2048;
 }
 
 /// Galeriden görsel seçer; vazgeçilirse `null`. image_picker ile sistem
-/// seçicisi (iOS PHPicker, Android fotoğraf seçici). Uzun kenar 1024'e
-/// küçültülür (sunucu da aynı sınıra küçültür; 400'ün altına inmez), meta veri
-/// istenmez (iOS'ta izin gerekmez).
+/// seçicisi (iOS PHPicker, Android fotoğraf seçici). Uzun kenar
+/// [ImageUploadLimits.pickMaxSide]'a küçültülür; kare kırpma sayfası çıktıyı
+/// 1024'e indirir. Meta veri istenmez (iOS'ta izin gerekmez).
 typedef ImagePickerService = Future<PickedImage?> Function();
 
 Future<PickedImage?> _pickFromGallery() async {
   final file = await ImagePicker().pickImage(
     source: ImageSource.gallery,
-    maxWidth: ImageUploadLimits.maxSide.toDouble(),
-    maxHeight: ImageUploadLimits.maxSide.toDouble(),
-    imageQuality: 90,
+    maxWidth: ImageUploadLimits.pickMaxSide.toDouble(),
+    maxHeight: ImageUploadLimits.pickMaxSide.toDouble(),
+    imageQuality: 95,
     requestFullMetadata: false,
   );
   if (file == null) {
@@ -70,8 +75,9 @@ enum ImageKind {
 ImageKind? imageKindOf(Uint8List bytes) {
   const png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
   if (bytes.length >= png.length &&
-      [for (var i = 0; i < png.length; i++) bytes[i] == png[i]]
-          .every((b) => b)) {
+      [
+        for (var i = 0; i < png.length; i++) bytes[i] == png[i],
+      ].every((b) => b)) {
     return ImageKind.png;
   }
 

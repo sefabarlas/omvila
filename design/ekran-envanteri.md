@@ -237,7 +237,9 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [BildirimlerBos](ekranlar/isletme-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
 | [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Profil + primim; başlık Profilim'i açar | 5 | manageGetSession, manageGetCommissionReport | ✓ |
 | [Profilim](ekranlar/isletme-uygulamasi/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
+| [FotografKirp](ekranlar/isletme-uygulamasi/FotografKirp.png) | Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince) | B2 | manageUploadStaffPhoto | ✓ |
 | [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
+| [LogoKirp](ekranlar/isletme-uygulamasi/LogoKirp.png) | Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince) | B2 | manageUploadBrandLogo | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
 
 ## Bildirim ve dağıtım

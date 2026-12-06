@@ -19,18 +19,23 @@ import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_sheets.dart';
+import 'package:omvila_isletme/shared/image_crop.dart';
+import 'package:omvila_isletme/shared/image_crop_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import 'helpers/appointment_fixtures.dart';
 import 'helpers/fake_api.dart' show MemoryKeyValueStore;
+import 'helpers/fake_cropper.dart';
 import 'helpers/fixtures.dart';
 import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
 
 // Kural: dilim-05 KK11 — Sira, SiraBos, SiraEkle, Musteriler,
 // MusterilerAramaYok, MusterilerBos, MusteriKarti, MusteriKartiYeni,
-// Bildirimler, BildirimlerBos, Profil, Profilim, Ayarlar (logolu ve logosuz), BildirimAyar açık/koyu ve 1.3× yazı
+// Bildirimler, BildirimlerBos, Profil, Profilim, FotografKirp, Ayarlar
+// (logolu ve logosuz), LogoKirp,
+// BildirimAyar açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -248,6 +253,30 @@ void main() {
       ),
     ],
     builder: (_) => const MyProfileScreen(),
+  );
+
+  // Kırpma sayfaları (FotografKirp, LogoKirp): fotoğraf çerçeveyi doldurur
+  // ve yuvarlak önizlenir; geniş logo sığdırılır, boş alan dama deseni.
+  screenGoldenTest(
+    'Fotoğrafı kırpın',
+    fileName: 'fotograf_kirp',
+    overrides: base(),
+    builder: (_) => ImageCropScreen(
+      image: sampleImage(1200, 900),
+      target: CropTarget.photo,
+      fileName: 'IMG_0001.jpg',
+    ),
+  );
+
+  screenGoldenTest(
+    'Logoyu kırpın',
+    fileName: 'logo_kirp',
+    overrides: base(),
+    builder: (_) => ImageCropScreen(
+      image: sampleImage(1600, 400),
+      target: CropTarget.logo,
+      fileName: 'logo.png',
+    ),
   );
 
   screenGoldenTest(
