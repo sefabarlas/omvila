@@ -387,3 +387,50 @@ Map<String, Object?> preferencesJson({String version = 'W/"412"'}) => {
   'quietHoursEndLocal': '08:00',
   'version': version,
 };
+
+/// Profilim (sözleşme örneği; gerçek kişi yok).
+Map<String, Object?> myProfileJson({
+  bool canEditTitle = true,
+  String? photoUrl,
+  String version = '7',
+  String fullName = 'Defne Kaya',
+  String? title = 'Kurucu · kuaför',
+}) => {
+  'staffId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41',
+  'fullName': fullName,
+  'title': title,
+  'photoUrl': photoUrl,
+  'phone': '+905321234567',
+  'canEditTitle': canEditTitle,
+  'version': version,
+};
+
+/// Marka (manageGetBrand; yalnız gerekli alanlar dolu).
+Map<String, Object?> brandJson({String version = '3', String? logoUrl}) => {
+  'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0002',
+  'name': 'Kuaför Defne',
+  'slug': 'kuafor-defne',
+  'industryCode': 'hair_salon',
+  'status': 'Active',
+  'logoUrl': logoUrl,
+  'version': version,
+};
+
+/// Personel ayrıntısı (fotoğraf yükleme yanıtı).
+Map<String, Object?> staffDetailJson({
+  String version = '8',
+  String? photoUrl,
+}) => {
+  'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41',
+  'fullName': 'Defne Kaya',
+  'photoUrl': photoUrl,
+  'calendarColor': '#0F6E5C',
+  'isBookableOnline': true,
+  'isActive': true,
+  'branchIds': ['0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01'],
+  'serviceCommissionPercent': 0,
+  'saleCommissionPercent': 0,
+  'services': <Object?>[],
+  'workingHours': <Object?>[],
+  'version': version,
+};

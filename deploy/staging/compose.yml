@@ -53,6 +53,9 @@ x-api-env: &api-env
   ForwardedHeaders__KnownNetworks__0: ${STAGING_SUBNET:-172.30.0.0/24}
   # Dekontlar (T-118): imajda kök olmayan kullanıcıya açık klasör; api birimle kalıcı tutar.
   FileStorage__RootPath: /data/files
+  # Marka logosu adresinin kökü (T-159): logoUrl = {kök}api/v1/public/brand-logos/{kimlik}.{png|jpg}.
+  # Personel fotoğrafı da aynı kökü kullanır (T-160): photoUrl = {kök}api/v1/public/staff-photos/{kimlik}.{png|jpg}.
+  FileStorage__PublicBaseUrl: https://${API_HOST:-api.test.omvila.com.tr}/
   # E-posta (T-05): test sunucusu Zoho'dan gerçekten gönderir (587 + STARTTLS); kimlik yalnız staging.env'de. Gönderen,
   # Zoho'da oturum açan posta kutusu veya takma adı olmalı. Mailpit yalnız yerelde (kök docker-compose.yml, compose.local.yml).
   Email__FromAddress: ${EMAIL_FROM_ADDRESS:-bildirim@omvila.com.tr}

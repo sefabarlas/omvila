@@ -11,6 +11,7 @@ import 'package:omvila_isletme/features/new_appointment/data/booking_repository.
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
+import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
@@ -29,7 +30,7 @@ import 'helpers/screen_golden.dart';
 
 // Kural: dilim-05 KK11 — Sira, SiraBos, SiraEkle, Musteriler,
 // MusterilerAramaYok, MusterilerBos, MusteriKarti, MusteriKartiYeni,
-// Bildirimler, BildirimlerBos, Profil, Ayarlar, BildirimAyar açık/koyu ve 1.3× yazı
+// Bildirimler, BildirimlerBos, Profil, Profilim, Ayarlar (logolu ve logosuz), BildirimAyar açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -228,8 +229,25 @@ void main() {
       myCommissionProvider.overrideWith(
         (ref) => MyCommissionSummary.fromJson(commissionJson()),
       ),
+      myProfileProvider.overrideWith(
+        (ref) => MyProfile.fromJson(myProfileJson(title: 'Kuaför')),
+      ),
     ],
     builder: (_) => const AppShell(location: '/profil', child: ProfileScreen()),
+  );
+
+  screenGoldenTest(
+    'Profilim',
+    fileName: 'profilim',
+    overrides: [
+      ...base(),
+      myProfileProvider.overrideWith(
+        (ref) => MyProfile.fromJson(
+          myProfileJson(canEditTitle: false, title: 'Kuaför'),
+        ),
+      ),
+    ],
+    builder: (_) => const MyProfileScreen(),
   );
 
   screenGoldenTest(
@@ -237,6 +255,26 @@ void main() {
     fileName: 'ayarlar',
     overrides: [
       ...base(),
+      keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+    ],
+    builder: (_) => const SettingsScreen(),
+  );
+
+  // Logo varken "Logoyu değiştir" ve "Kaldır" (T-159 (4)). Test ortamında
+  // ağ yok: karo baş harflere düşer.
+  screenGoldenTest(
+    'Ayarlar (logo var)',
+    fileName: 'ayarlar_logo',
+    overrides: [
+      ...base(
+        sessionJson: {
+          ...ownerSessionJson,
+          'brand': {
+            ...ownerSessionJson['brand']! as Map<String, Object?>,
+            'logoUrl': 'https://img.test/brand-logos/l.png',
+          },
+        },
+      ),
       keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
     ],
     builder: (_) => const SettingsScreen(),

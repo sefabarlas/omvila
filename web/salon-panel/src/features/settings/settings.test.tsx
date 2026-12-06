@@ -112,6 +112,69 @@ describe('İşletme bilgileri', () => {
     expect(screen.queryByText('Kayıt çakışması')).toBeNull();
   });
 
+  it('logo: dosya seçilince sürümle yüklenir, önizleme logoyu gösterir (T-159)', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { calls });
+    await screen.findByRole('textbox', { name: 'İşletme adı' });
+    expect(screen.queryByRole('img', { name: 'Logo' })).toBeNull();
+    const file = new File(['png'], 'logo.png', { type: 'image/png' });
+    await userEvent.upload(screen.getByLabelText('Logo dosyası'), file);
+    expect(await screen.findByText('Logo kaydedildi')).toBeTruthy();
+    expect(calls['PUT /api/v1/manage/brand/logo If-Match']).toEqual(['7']);
+    expect(screen.getByRole('img', { name: 'Logo' }).getAttribute('src')).toContain('brand-logos/');
+  });
+
+  it('logo yokken yalnız Logo yükle görünür', async () => {
+    renderApp('/ayarlar/isletme');
+    expect(await screen.findByRole('button', { name: 'Logo yükle' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Kaldır' })).toBeNull();
+  });
+
+  it('logo varken Logoyu değiştir ve Kaldır; Kaldır sürümle siler, baş harfler döner', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { brandLogo: true, calls });
+    expect((await screen.findByRole('img', { name: 'Logo' })).getAttribute('src')).toContain(
+      'brand-logos/',
+    );
+    expect(screen.getByRole('button', { name: 'Logoyu değiştir' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Kaldır' }));
+    expect(await screen.findByText('Logo kaldırıldı')).toBeTruthy();
+    expect(calls['DELETE /api/v1/manage/brand/logo If-Match']).toEqual(['7']);
+    expect(screen.queryByRole('img', { name: 'Logo' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Logo yükle' })).toBeTruthy();
+  });
+
+  it('logo kaldırırken 412 gelirse Kayıt çakışması şeridi çıkar', async () => {
+    renderApp('/ayarlar/isletme', { brandLogo: true, saveError: 'concurrency_conflict' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Kaldır' }));
+    expect(await screen.findByText('Kayıt çakışması')).toBeTruthy();
+  });
+
+  it('logo: PNG/JPG olmayan veya 2 MB üstü dosya gönderilmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/isletme', { calls });
+    await screen.findByRole('textbox', { name: 'İşletme adı' });
+    const input = screen.getByLabelText('Logo dosyası');
+    await userEvent.upload(input, new File(['gif'], 'logo.gif', { type: 'image/gif' }), {
+      applyAccept: false,
+    });
+    expect(await screen.findByText('Logo PNG veya JPG olmalı.')).toBeTruthy();
+    const big = new File([new Uint8Array(2 * 1024 * 1024 + 1)], 'logo.png', { type: 'image/png' });
+    await userEvent.upload(input, big);
+    expect(await screen.findByText('Logo en fazla 2 MB olabilir.')).toBeTruthy();
+    expect(calls['/api/v1/manage/brand/logo']).toBeUndefined();
+  });
+
+  it('logo: sunucu küçük resmi reddederse altında yazar', async () => {
+    renderApp('/ayarlar/isletme', { saveError: 'validation_failed:logo' });
+    await screen.findByRole('textbox', { name: 'İşletme adı' });
+    await userEvent.upload(
+      screen.getByLabelText('Logo dosyası'),
+      new File(['png'], 'logo.png', { type: 'image/png' }),
+    );
+    expect(await screen.findByText('Logo en az 400 × 400 piksel olmalı.')).toBeTruthy();
+  });
+
   it('ayar izni olmayan personel 403 görür', async () => {
     renderApp('/ayarlar/isletme', {
       session: sessionFixture({

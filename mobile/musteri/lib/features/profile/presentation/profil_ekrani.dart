@@ -217,13 +217,21 @@ class _SalonKutusu extends ConsumerWidget {
                   width: 56,
                   height: 56,
                   alignment: Alignment.center,
+                  clipBehavior: AgGorseli.varMi(brand.logoUrl)
+                      ? Clip.antiAlias
+                      : Clip.none,
                   decoration: BoxDecoration(
                     color: zemin,
                     borderRadius: BorderRadius.circular(OmvilaKose.koseMd),
                   ),
-                  child: Text(
-                    initials(brand.name),
-                    style: OmvilaYazi.govdeGuclu.copyWith(color: metin),
+                  // Salon logosu (T-159); yoksa veya yüklenemezse baş harfler.
+                  child: AgGorseli(
+                    url: brand.logoUrl,
+                    boyut: 56,
+                    yedek: Text(
+                      initials(brand.name),
+                      style: OmvilaYazi.govdeGuclu.copyWith(color: metin),
+                    ),
                   ),
                 ),
                 const SizedBox(height: OmvilaBosluk.bosluk2),

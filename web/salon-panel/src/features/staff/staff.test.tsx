@@ -50,7 +50,7 @@ describe('ekip', () => {
   it('kartlar; seçili kişinin saatleri, verdiği hizmetler (özel süre, ek ücret) ve primi', async () => {
     renderApp('/personel', { withServices: true });
     const cards = await screen.findByRole('list', { name: 'Personel' });
-    expect(within(cards).getAllByRole('button')).toHaveLength(3);
+    expect(within(cards).getAllByRole('button', { pressed: false })).toHaveLength(2);
     expect(
       within(cards)
         .getByRole('button', { name: /Defne Kaya/ })
@@ -368,5 +368,54 @@ describe('izin', () => {
     await userEvent.type(within(dialog).getByLabelText('Başlangıç'), calendarDate);
     expect(await within(dialog).findByText(/randevusu var\.$/)).toBeTruthy();
     expect(within(dialog).queryByText(/şubede/)).toBeNull();
+  });
+});
+
+describe('personel fotoğrafı (T-160)', () => {
+  it('seçili kartta kamera düğmesi; dosya seçilince sürümle yüklenir, avatar fotoğrafı gösterir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', { calls });
+    const cards = await screen.findByRole('list', { name: 'Personel' });
+    const button = await within(cards).findByRole('button', { name: 'Fotoğraf yükle' });
+    expect(within(cards).getAllByRole('button', { name: 'Fotoğraf yükle' })).toHaveLength(1);
+    await waitFor(() => {
+      expect(button.hasAttribute('disabled')).toBe(false);
+    });
+    await userEvent.upload(
+      screen.getByLabelText('Defne Kaya için fotoğraf dosyası'),
+      new File(['jpg'], 'defne.jpg', { type: 'image/jpeg' }),
+    );
+    expect(await screen.findByText('Fotoğraf kaydedildi')).toBeTruthy();
+    expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toEqual(['7']);
+  });
+
+  it('PNG/JPG olmayan veya 2 MB üstü dosya gönderilmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', { calls });
+    await screen.findByRole('button', { name: 'Fotoğraf yükle' });
+    const input = screen.getByLabelText('Defne Kaya için fotoğraf dosyası');
+    await userEvent.upload(input, new File(['gif'], 'a.gif', { type: 'image/gif' }), {
+      applyAccept: false,
+    });
+    expect(await screen.findByText('Fotoğraf PNG veya JPG olmalı.')).toBeTruthy();
+    await userEvent.upload(
+      input,
+      new File([new Uint8Array(2 * 1024 * 1024 + 1)], 'a.png', { type: 'image/png' }),
+    );
+    expect(await screen.findByText('Fotoğraf en fazla 2 MB olabilir.')).toBeTruthy();
+    expect(calls[`PUT /api/v1/manage/staff/${defne}/photo If-Match`]).toBeUndefined();
+  });
+
+  it('sunucu küçük resmi reddederse nedenini yazar', async () => {
+    renderApp('/personel', { saveError: 'validation_failed:photo' });
+    const button = await screen.findByRole('button', { name: 'Fotoğraf yükle' });
+    await waitFor(() => {
+      expect(button.hasAttribute('disabled')).toBe(false);
+    });
+    await userEvent.upload(
+      screen.getByLabelText('Defne Kaya için fotoğraf dosyası'),
+      new File(['png'], 'a.png', { type: 'image/png' }),
+    );
+    expect(await screen.findByText('Fotoğraf en az 400 × 400 piksel olmalı.')).toBeTruthy();
   });
 });

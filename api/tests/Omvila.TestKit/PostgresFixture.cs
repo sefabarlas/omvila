@@ -190,6 +190,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Email:FromName"] = "OMVILA",
         ["Email:PanelBaseUrl"] = "https://salon.omvila.com/",
         ["FileStorage:RootPath"] = Path.Combine(Path.GetTempPath(), "omvila-test-files"),
+        ["FileStorage:PublicBaseUrl"] = "https://api.omvila.com/",
         ["Auth:Otp:HmacKey"] = TestSigningKey.OtpHmacKey,
         ["Auth:SigningKeys:0:Kid"] = TestSigningKey.Kid,
         ["Auth:SigningKeys:0:PrivateKeyPem"] = TestSigningKey.PrivateKeyPem,

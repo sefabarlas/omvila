@@ -93,6 +93,7 @@ class StaffSummary {
 
 
 
+      /// Fotoğrafın herkese açık adresi (publicGetStaffPhoto); yoksa null
   @JsonKey(
     
     name: r'photoUrl',

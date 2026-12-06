@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
+import 'package:omvila_ui/widgets/ag_gorseli.dart';
 
 /// Avatar tonu (`avatar-1…3`); anlam taşımaz, addan türetilir.
 enum OmvilaAvatarTonu {
@@ -32,8 +33,9 @@ enum OmvilaAvatarTonu {
 }
 
 /// Kişinin baş harfleri (components/Avatar): Türkçe büyük harf, en çok iki;
-/// ton addan türetilir veya [ton] ile verilir. Ad yanında yazıldığı için
-/// ekran okuyucudan gizlenir.
+/// ton addan türetilir veya [ton] ile verilir. [fotoUrl] verilirse fotoğraf
+/// daireye kırpılır; yüklenirken ve yüklenemezse baş harfler görünür. Ad
+/// yanında yazıldığı için ekran okuyucudan gizlenir.
 class OmvilaAvatar extends StatelessWidget {
   /// Avatar.
   const OmvilaAvatar({
@@ -42,6 +44,7 @@ class OmvilaAvatar extends StatelessWidget {
     this.ton,
     this.ikon,
     this.yazi,
+    this.fotoUrl,
     super.key,
   });
 
@@ -59,6 +62,9 @@ class OmvilaAvatar extends StatelessWidget {
 
   /// Baş harf yazı stili; verilmezse çapa göre [varsayilanYazi].
   final TextStyle? yazi;
+
+  /// Fotoğraf adresi (`photoUrl`); yoksa baş harfler.
+  final String? fotoUrl;
 
   /// Tasarımda baş harfler küçük ve kalın (isletme-uygulamasi Musteriler,
   /// MusteriKarti, Profil): 32–36'lık avatarda 12, 40–44'lükte 14,
@@ -78,21 +84,21 @@ class OmvilaAvatar extends StatelessWidget {
       context.omvilaRenkler,
     );
     final icon = ikon;
+    final Widget harfler = icon != null
+        ? Icon(icon, size: boyut / 2, color: metin)
+        : Text(
+            initials(ad),
+            maxLines: 1,
+            style: (yazi ?? varsayilanYazi(boyut)).copyWith(color: metin),
+          );
     return ExcludeSemantics(
       child: Container(
         width: boyut,
         height: boyut,
         alignment: Alignment.center,
+        clipBehavior: AgGorseli.varMi(fotoUrl) ? Clip.antiAlias : Clip.none,
         decoration: BoxDecoration(color: zemin, shape: BoxShape.circle),
-        child: icon != null
-            ? Icon(icon, size: boyut / 2, color: metin)
-            : Text(
-                initials(ad),
-                maxLines: 1,
-                style: (yazi ?? varsayilanYazi(boyut)).copyWith(
-                  color: metin,
-                ),
-              ),
+        child: AgGorseli(url: fotoUrl, boyut: boyut, yedek: harfler),
       ),
     );
   }

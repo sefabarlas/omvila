@@ -63,16 +63,19 @@ public static class TenancyModule
         return services;
     }
 
-    /// <summary>Tenancy uçlarını eşler (kurulum, marka, şube, personel, rezervasyon sayfası salon kartı).</summary>
+    /// <summary>Tenancy uçlarını eşler (kurulum, marka, logo, şube, personel, personel fotoğrafı, Profilim, rezervasyon sayfası salon kartı).</summary>
     public static IEndpointRouteBuilder MapTenancyEndpoints(this IEndpointRouteBuilder app)
     {
         OnboardingEndpoints.Map(app);
         BrandEndpoints.Map(app);
+        Features.BrandLogo.BrandLogoEndpoints.Map(app);
         BankAccountEndpoints.Map(app);
         NotificationSettingsEndpoints.Map(app);
         Features.Privacy.PrivacyEndpoints.Map(app);
         BranchEndpoints.Map(app);
         StaffEndpoints.Map(app);
+        Features.StaffPhoto.StaffPhotoEndpoints.Map(app);
+        Features.MyProfile.MyProfileEndpoints.Map(app);
         PublicBrandEndpoints.Map(app);
         return app;
     }

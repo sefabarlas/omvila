@@ -35,6 +35,32 @@ void main() {
     );
   });
 
+  testWidgets('logo adresi varsa logo, yoksa baş harfler (T-159)', (
+    tester,
+  ) async {
+    const url = 'https://img.test/brand-logos/x.png';
+    await tester.pumpWidget(
+      omvilaApp(
+        RandevuKarti(
+          salonAdi: 'Nail Studio Moda',
+          logoUrl: url,
+          hizmetVePersonel: 'Manikür · Gizem',
+          tarih: formatDate('2026-12-03', DateStyle.compact),
+          saat: '11:00',
+          sure: formatDuration(40),
+        ),
+      ),
+    );
+    final image = tester.widget<Image>(find.byType(Image));
+    expect((image.image as NetworkImage).url, url);
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+    await tester.pump();
+    expect(find.text('NS'), findsOneWidget);
+
+    await tester.pumpWidget(omvilaApp(kart()));
+    expect(find.byType(Image), findsNothing);
+  });
+
   // Test yazı tipi her harfi 1 em genişlikte çizer (gerçekten geniş); yatayda
   // taşma olmamalı, satırlar kırılır. Dikeyde ekran kaydırılır.
   testWidgets('1.3× yazıda yatay taşma yok', (tester) async {

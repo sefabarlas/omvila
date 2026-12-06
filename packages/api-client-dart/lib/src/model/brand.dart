@@ -128,6 +128,7 @@ class Brand {
 
 
 
+      /// Logonun herkese açık adresi (publicGetBrandLogo); logo yoksa null
   @JsonKey(
     
     name: r'logoUrl',

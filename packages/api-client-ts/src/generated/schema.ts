@@ -179,6 +179,36 @@ export interface paths {
         patch: operations["manageUpdateBrand"];
         trace?: never;
     };
+    "/api/v1/manage/brand/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Logo yükle ("Logo yükle")
+         * @description Ayarlar › İşletme bilgileri › Marka kartındaki "Logo yükle" (design/ekranlar/salon-paneli/AyarlarIsletme.png). Dosya hemen kaydedilir;
+         *     "Değişiklikleri kaydet" beklenmez. PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel (guvenlik-kvkk.md § Dosya yükleme,
+         *     alan-modeli.md Brand.LogoUrl). Biçim dosyanın içeriğinden anlaşılır; dosya adına ve başlığa güvenilmez. Sunucu resmi yeniden kodlar
+         *     (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; logoUrl publicGetBrandLogo'yu gösterir.
+         *     Hatalar 400 validation_failed: errors.logo = [required] / [too_large] / [invalid_format] / [too_small].
+         *     Yanıt güncel Brand ve yeni ETag'dir. İzin: settings.manage.
+         */
+        put: operations["manageUploadBrandLogo"];
+        post?: never;
+        /**
+         * Logoyu kaldır
+         * @description Logo kaldırılır, logoUrl null olur; rezervasyon sayfası ve uygulamalar baş harfleri gösterir. Logo yoksa da 200 döner.
+         *     İzin: settings.manage.
+         */
+        delete: operations["manageDeleteBrandLogo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand/settings": {
         parameters: {
             query?: never;
@@ -551,6 +581,40 @@ export interface paths {
         head?: never;
         /** Personeli güncelle */
         patch: operations["manageUpdateStaff"];
+        trace?: never;
+    };
+    "/api/v1/manage/staff/{staffId}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                staffId: components["parameters"]["StaffIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Personel fotoğrafı yükle ("Fotoğraf yükle")
+         * @description Personel ekranındaki "Fotoğraf yükle" (design/ekranlar/salon-paneli/Personel.png). Dosya hemen kaydedilir. Kurallar marka logosuyla
+         *     aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden
+         *     kodlar ve uzun kenarı en fazla 1024 piksele küçültür. Her yükleme yeni bir adres üretir; photoUrl publicGetStaffPhoto'yu gösterir.
+         *     Fotoğraf personelin kişisel verisidir: salon personelin onayıyla yükler (T-160). Hatalar 400 validation_failed: errors.photo =
+         *     [required] / [too_large] / [invalid_format] / [too_small]. İzin: staff.manage (şube yöneticisi yalnız kendi şubelerindeki personel)
+         *     veya staffId oturumdaki kullanıcının kendi personel kaydı (Profilim, T-160; her rol kendi fotoğrafını değiştirir). Başka personelde
+         *     staff.manage yoksa veya kayıt kapsam dışıysa 404 (kiracı içinde de varlık sızdırılmaz). If-Match kendi kaydında manageGetMyProfile
+         *     version'ıdır (personel kaydının sürümü).
+         */
+        put: operations["manageUploadStaffPhoto"];
+        post?: never;
+        /**
+         * Personel fotoğrafını kaldır ("Kaldır")
+         * @description Fotoğraf kaldırılır, photoUrl null olur; her yerde baş harfler görünür. Fotoğraf yoksa da 200 döner. İzin manageUploadStaffPhoto ile
+         *     aynı: staff.manage veya kendi personel kaydı.
+         */
+        delete: operations["manageDeleteStaffPhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/manage/staff/{staffId}/services": {
@@ -1933,6 +1997,36 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Profilim (kişinin kendi bilgileri)
+         * @description Panel Profilim (design/ekranlar/salon-paneli/Profilim.png) ve İşletme uygulaması Profilim (isletme-uygulamasi/Profilim.png).
+         *     Oturumdaki kullanıcının bu markadaki personel kaydı: ad, unvan, fotoğraf ve giriş telefonu. Her rol kendi kaydını görür; izin gerekmez.
+         *     Kullanıcının bu markada personel kaydı yoksa 404 not_found (panel Profilim'i göstermez). version personel kaydının sürümüdür;
+         *     manageUpdateMyProfile ve kendi fotoğrafında (manageUploadStaffPhoto, manageDeleteStaffPhoto) If-Match olarak gider.
+         */
+        get: operations["manageGetMyProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Profilimi güncelle ("Değişiklikleri kaydet", "Kaydet")
+         * @description Kişi kendi adını düzeltir; ad personel kaydına ve kullanıcı adına (session.user.fullName, kenar menü) birlikte yazılır. Ad kuralları
+         *     kayıttaki ownerFullName ile aynıdır (T-130; errors.fullName). Unvanı (title) yalnız staff.manage izni olan değiştirebilir
+         *     (canEditTitle); izni yokken title gönderilirse 403 forbidden. Gönderilmeyen alan değişmez. Telefon giriş numarasıdır, bu uçla değişmez.
+         *     Personel kaydı yoksa 404 not_found.
+         */
+        patch: operations["manageUpdateMyProfile"];
+        trace?: never;
+    };
     "/api/v1/manage/me/commission-summary": {
         parameters: {
             query?: never;
@@ -2437,6 +2531,49 @@ export interface paths {
          *     privacyNoticeVersion ile aynıdır (PublicBrand.privacyNoticeVersion). Eski ad 301, bulunamazsa 404.
          */
         get: operations["publicGetPrivacyNotice"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/brand-logos/{fileName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Marka logosu
+         * @description Brand.logoUrl, PublicBrand.logoUrl ve diğer logoUrl alanlarının gösterdiği görsel. Oturum gerekmez. Adres her yüklemede değişir;
+         *     bu yüzden yanıt değişmez kabul edilir (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış dosya 404.
+         *     Canlıda ayrı alan adından sunulur (guvenlik-kvkk.md § Dosya yükleme).
+         */
+        get: operations["publicGetBrandLogo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/staff-photos/{fileName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Personel fotoğrafı
+         * @description photoUrl alanlarının gösterdiği görsel (rezervasyon sayfası personel seçimi, uygulamalar, panel). Oturum gerekmez; sunum ve önbellek
+         *     publicGetBrandLogo ile aynıdır (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış dosya 404.
+         */
+        get: operations["publicGetStaffPhoto"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4393,6 +4530,10 @@ export interface components {
             status: "Onboarding" | "Active" | "Suspended" | "Archived";
             /** @example Saç, bakım ve makyajda 12 yıllık deneyim. */
             shortDescription?: string | null;
+            /**
+             * @description Logonun herkese açık adresi (publicGetBrandLogo); logo yoksa null
+             * @example https://api.omvila.com.tr/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png
+             */
             logoUrl?: string | null;
             phone?: string | null;
             /** Format: email */
@@ -4416,6 +4557,14 @@ export interface components {
             legalName?: string | null;
             taxOffice?: string | null;
             taxNumber?: string | null;
+        };
+        /** @description "Logo yükle" (multipart) */
+        BrandLogoUpload: {
+            /**
+             * Format: binary
+             * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+             */
+            logo: string;
         };
         /** @description docs/alan/sureler-ve-ayarlar.md */
         BrandSettings: {
@@ -4799,6 +4948,7 @@ export interface components {
             displayName?: string | null;
             /** @example Kurucu · kuaför */
             title?: string | null;
+            /** @description Fotoğrafın herkese açık adresi (publicGetStaffPhoto); yoksa null */
             photoUrl?: string | null;
             /** @example #0F6E5C */
             calendarColor: string;
@@ -4809,6 +4959,14 @@ export interface components {
             role?: "Owner" | "BranchManager" | "Staff" | null;
             /** @enum {string|null} */
             membershipStatus?: "Invited" | "Active" | "Disabled" | null;
+        };
+        /** @description "Fotoğraf yükle" (multipart) */
+        StaffPhotoUpload: {
+            /**
+             * Format: binary
+             * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+             */
+            photo: string;
         };
         StaffServiceAssignment: {
             /** Format: uuid */
@@ -7495,6 +7653,27 @@ export interface components {
              * @example 6
              */
             appointmentCount: number;
+        };
+        MyProfile: {
+            /** Format: uuid */
+            staffId: string;
+            /** @example Defne Kaya */
+            fullName: string;
+            title?: string | null;
+            /**
+             * Format: uri
+             * @description publicGetStaffPhoto adresi; yoksa baş harfler gösterilir.
+             */
+            photoUrl?: string | null;
+            phone: components["schemas"]["PhoneE164"];
+            /** @description Kullanıcıda staff.manage var mı; yoksa Unvan salt okunur. */
+            canEditTitle: boolean;
+            version: components["schemas"]["Version"];
+        };
+        MyProfileUpdate: {
+            /** @description Kurallar ownerFullName ile aynı (T-130); sunucu kırpar ve boşlukları teke indirir. Hata errors.fullName. */
+            fullName?: string;
+            title?: string | null;
         };
         /** @description Kişisel prim özeti (işletme uygulaması Profil, "Primim") */
         MyCommissionSummary: {
@@ -10280,6 +10459,65 @@ export interface operations {
             412: components["responses"]["PreconditionFailed"];
         };
     };
+    manageUploadBrandLogo: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["BrandLogoUpload"];
+            };
+        };
+        responses: {
+            /** @description Logo kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageDeleteBrandLogo: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logo kaldırıldı */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
     manageGetBrandSettings: {
         parameters: {
             query?: never;
@@ -11130,6 +11368,71 @@ export interface operations {
                 };
             };
             400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageUploadStaffPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                staffId: components["parameters"]["StaffIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StaffPhotoUpload"];
+            };
+        };
+        responses: {
+            /** @description Fotoğraf kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageDeleteStaffPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                staffId: components["parameters"]["StaffIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf kaldırıldı */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
             412: components["responses"]["PreconditionFailed"];
@@ -14102,6 +14405,73 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    manageGetMyProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Profil */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
+                     *       "fullName": "Defne Kaya",
+                     *       "title": "Kurucu · kuaför",
+                     *       "photoUrl": null,
+                     *       "phone": "+905321234567",
+                     *       "canEditTitle": true,
+                     *       "version": "7"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["MyProfile"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageUpdateMyProfile: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MyProfileUpdate"];
+            };
+        };
+        responses: {
+            /** @description Güncellendi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyProfile"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
     manageGetMyCommissionSummary: {
         parameters: {
             query?: {
@@ -15194,6 +15564,54 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    publicGetBrandLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Logo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                    "image/jpeg": string;
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    publicGetStaffPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                    "image/jpeg": string;
+                };
             };
             404: components["responses"]["NotFound"];
         };

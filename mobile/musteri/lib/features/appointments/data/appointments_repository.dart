@@ -230,8 +230,10 @@ final class ApiAppointmentsRepository implements AppointmentsRepository {
       return ReviewTarget(
         accessCode: accessCode,
         brandName: invite.brand.name,
+        brandLogoUrl: invite.brand.logoUrl,
         serviceNames: invite.serviceNames,
         staffName: invite.staff?.name,
+        staffPhotoUrl: invite.staff?.photoUrl,
         startUtc: invite.appointmentStartUtc,
         timeZone: invite.timeZone,
         displayName: invite.customerDisplayName,
@@ -250,6 +252,7 @@ final class ApiAppointmentsRepository implements AppointmentsRepository {
     return ReviewTarget(
       appointmentId: a.id,
       brandName: a.brand.name,
+      brandLogoUrl: a.brand.logoUrl,
       serviceNames: [for (final i in a.items) i.serviceName],
       staffName: a.items
           .map((i) => i.staffName)

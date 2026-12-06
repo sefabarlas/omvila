@@ -107,9 +107,14 @@ export interface FakeApiOptions {
     | 'concurrency_conflict'
     | 'slug_unavailable'
     | 'validation_failed:phone'
-    | 'validation_failed:iban';
+    | 'validation_failed:iban'
+    | 'validation_failed:photo'
+    | 'validation_failed:fullName'
+    | 'validation_failed:logo';
   /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
   existingServiceNames?: string[];
+  /** Markanın yüklü logosu var mı (AyarlarIsletme: Logoyu değiştir ve Kaldır). */
+  brandLogo?: boolean;
   /** Aktif IBAN var mı (kapora ayarları; bank-account GET configured). */
   depositAvailable?: boolean;
   /** Şube eklerken plan sınırı (403 + meta.planLimit). */
@@ -334,6 +339,9 @@ export const overridesFixture = [
   closedDay('0193a8f0-0000-7000-8000-0000000000d5', '2027-03-22', 'Ramazan Bayramı'),
 ];
 
+const logoFixtureUrl =
+  'https://api.test/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png';
+
 export const brandFixture = {
   id: '0193a8f0-0000-7000-8000-00000000000a',
   name: 'Kuaför Defne',
@@ -419,6 +427,7 @@ export function fakeFetch({
   doneSteps = ['BusinessCreated'],
   saveError,
   existingServiceNames = [],
+  brandLogo = false,
   depositAvailable = false,
   branchLimitReached = false,
   withServices = false,
@@ -671,6 +680,33 @@ export function fakeFetch({
       return json(200, { items: templatesFixture });
     }
 
+    if (path === '/api/v1/manage/me/profile') {
+      // Profilim (T-160): oturumdaki kullanıcının personel kaydı; staffId yoksa 404, unvan yalnız staff.manage.
+      const staffId = session.membership.staffId;
+      if (!staffId) {
+        return json(404, { code: 'not_found' });
+      }
+
+      const profile = {
+        staffId,
+        fullName: session.user.fullName,
+        title: 'Kurucu · kuaför',
+        photoUrl: null,
+        phone: '+905321234505',
+        canEditTitle: session.permissions.includes('staff.manage'),
+        version: '7',
+      };
+      if (request.method === 'GET') {
+        return json(200, profile);
+      }
+
+      if (saveError === 'validation_failed:fullName') {
+        return json(400, { code: 'validation_failed', errors: { fullName: ['invalid_format'] } });
+      }
+
+      return saveFailure() ?? json(200, { ...profile, ...(await body()), version: '8' });
+    }
+
     const team = onlyOwner ? staffFixture.slice(0, 1) : staffFixture;
     if (path === '/api/v1/manage/staff') {
       if (request.method === 'GET') {
@@ -697,6 +733,23 @@ export function fakeFetch({
       const rest = staffMatch[2] ?? '';
       if (rest === '' && request.method === 'GET') {
         return json(200, staffDetail(person));
+      }
+
+      if (rest === '/photo') {
+        // Sunucu gibi: küçük resim 400 validation_failed, errors.photo = [too_small] (T-160).
+        if (saveError === 'validation_failed:photo') {
+          return json(400, { code: 'validation_failed', errors: { photo: ['too_small'] } });
+        }
+
+        return (
+          saveFailure() ??
+          json(200, {
+            ...staffDetail(person),
+            photoUrl:
+              'https://api.test/api/v1/public/staff-photos/0193a1b27c4d7e8f9a0b1c2d3e4f5a61.jpg',
+            version: '8',
+          })
+        );
       }
 
       if (rest === '/services' || rest.endsWith('/working-hours')) {
@@ -773,9 +826,29 @@ export function fakeFetch({
       return Promise.resolve(new Response(null, { status: 204 }));
     }
 
+    if (path === '/api/v1/manage/brand/logo' && request.method === 'DELETE') {
+      return saveFailure() ?? json(200, { ...brandFixture, logoUrl: null, version: '8' });
+    }
+
+    if (path === '/api/v1/manage/brand/logo') {
+      // Sunucu gibi: küçük resim 400 validation_failed, errors.logo = [too_small] (T-159).
+      if (saveError === 'validation_failed:logo') {
+        return json(400, { code: 'validation_failed', errors: { logo: ['too_small'] } });
+      }
+
+      return (
+        saveFailure() ??
+        json(200, {
+          ...brandFixture,
+          logoUrl: logoFixtureUrl,
+          version: '8',
+        })
+      );
+    }
+
     if (path === '/api/v1/manage/brand') {
       if (request.method === 'GET') {
-        return json(200, brandFixture);
+        return json(200, brandLogo ? { ...brandFixture, logoUrl: logoFixtureUrl } : brandFixture);
       }
 
       return saveFailure() ?? json(200, { ...brandFixture, ...(await body()), version: '8' });

@@ -463,3 +463,59 @@
     justify-content: flex-start;
   }
 }
+
+/* Marka kartındaki logo satırı (AyarlarIsletme; T-159). */
+.logoRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-4);
+  align-items: center;
+}
+
+.logoPreview {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-vurgu-yumusak);
+  color: var(--metin-marka);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.logoPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--zemin-yukseltilmis);
+}
+
+.logoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+}
+
+.logoText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+  min-width: 200px;
+  font-size: var(--yazi-govde-boyut);
+}
+
+.logoHint {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.fieldError {
+  color: var(--hata);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 600;
+}
