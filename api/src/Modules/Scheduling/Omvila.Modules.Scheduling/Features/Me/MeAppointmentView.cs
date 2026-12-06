@@ -42,12 +42,13 @@ internal sealed record MeAppointmentView(
     /// <summary>MeAppointment.branch ("Ara", "Yol tarifi").</summary>
     internal sealed record BranchDetail(Guid Id, string Name, string AddressLine, string District, string? Phone, decimal? Latitude, decimal? Longitude);
 
-    /// <summary>Sözleşme MeAppointmentItem.</summary>
+    /// <summary>Sözleşme MeAppointmentItem; StaffPhotoUrl Değerlendir başlığındaki fotoğraf (T-160), yoksa baş harfler.</summary>
     internal sealed record Item(
         Guid ServiceId,
         string ServiceName,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Guid? StaffId,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? StaffName,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? StaffPhotoUrl,
         Instant StartUtc,
         Instant EndUtc,
         Money Price,
