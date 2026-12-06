@@ -249,14 +249,15 @@ final class ApiAppointmentsRepository implements AppointmentsRepository {
       api.getMeProfileApi().meGetProfile(),
     ).wait;
     final a = appointment.data!;
+    // Başlıkta personelli ilk kalemin adı ve fotoğrafı (T-160).
+    final staffItem = a.items.where((i) => i.staffName != null).firstOrNull;
     return ReviewTarget(
       appointmentId: a.id,
       brandName: a.brand.name,
       brandLogoUrl: a.brand.logoUrl,
       serviceNames: [for (final i in a.items) i.serviceName],
-      staffName: a.items
-          .map((i) => i.staffName)
-          .firstWhere((n) => n != null, orElse: () => null),
+      staffName: staffItem?.staffName,
+      staffPhotoUrl: staffItem?.staffPhotoUrl,
       startUtc: a.startUtc,
       timeZone: a.timeZone,
       displayName: profile.data!.reviewerDisplayName,

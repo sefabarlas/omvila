@@ -15,6 +15,8 @@ abstract class _$MeAppointmentItemCWProxy {
 
   MeAppointmentItem staffName(String? staffName);
 
+  MeAppointmentItem staffPhotoUrl(String? staffPhotoUrl);
+
   MeAppointmentItem startUtc(DateTime startUtc);
 
   MeAppointmentItem endUtc(DateTime endUtc);
@@ -34,6 +36,7 @@ abstract class _$MeAppointmentItemCWProxy {
     String serviceName,
     String? staffId,
     String? staffName,
+    String? staffPhotoUrl,
     DateTime startUtc,
     DateTime endUtc,
     Money price,
@@ -61,6 +64,10 @@ class _$MeAppointmentItemCWProxyImpl implements _$MeAppointmentItemCWProxy {
   MeAppointmentItem staffName(String? staffName) => this(staffName: staffName);
 
   @override
+  MeAppointmentItem staffPhotoUrl(String? staffPhotoUrl) =>
+      this(staffPhotoUrl: staffPhotoUrl);
+
+  @override
   MeAppointmentItem startUtc(DateTime startUtc) => this(startUtc: startUtc);
 
   @override
@@ -85,6 +92,7 @@ class _$MeAppointmentItemCWProxyImpl implements _$MeAppointmentItemCWProxy {
     Object? serviceName = const $CopyWithPlaceholder(),
     Object? staffId = const $CopyWithPlaceholder(),
     Object? staffName = const $CopyWithPlaceholder(),
+    Object? staffPhotoUrl = const $CopyWithPlaceholder(),
     Object? startUtc = const $CopyWithPlaceholder(),
     Object? endUtc = const $CopyWithPlaceholder(),
     Object? price = const $CopyWithPlaceholder(),
@@ -107,6 +115,10 @@ class _$MeAppointmentItemCWProxyImpl implements _$MeAppointmentItemCWProxy {
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
+      staffPhotoUrl: staffPhotoUrl == const $CopyWithPlaceholder()
+          ? _value.staffPhotoUrl
+          // ignore: cast_nullable_to_non_nullable
+          : staffPhotoUrl as String?,
       startUtc: startUtc == const $CopyWithPlaceholder()
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
@@ -156,6 +168,7 @@ MeAppointmentItem _$MeAppointmentItemFromJson(Map<String, dynamic> json) =>
         serviceName: $checkedConvert('serviceName', (v) => v as String),
         staffId: $checkedConvert('staffId', (v) => v as String?),
         staffName: $checkedConvert('staffName', (v) => v as String?),
+        staffPhotoUrl: $checkedConvert('staffPhotoUrl', (v) => v as String?),
         startUtc: $checkedConvert(
           'startUtc',
           (v) => DateTime.parse(v as String),
@@ -176,6 +189,7 @@ Map<String, dynamic> _$MeAppointmentItemToJson(MeAppointmentItem instance) =>
       'serviceName': instance.serviceName,
       'staffId': ?instance.staffId,
       'staffName': ?instance.staffName,
+      'staffPhotoUrl': ?instance.staffPhotoUrl,
       'startUtc': instance.startUtc.toIso8601String(),
       'endUtc': instance.endUtc.toIso8601String(),
       'price': instance.price.toJson(),

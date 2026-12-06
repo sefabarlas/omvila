@@ -39,7 +39,7 @@ class ReviewTarget {
   /// "Defne Kaya"; personelsiz randevuda null.
   final String? staffName;
 
-  /// Personel fotoğrafı (T-160); yalnız değerlendirme bağlantısında gelir.
+  /// Personel fotoğrafı (T-160); yoksa baş harfler.
   final String? staffPhotoUrl;
 
   /// Randevu başlangıcı.

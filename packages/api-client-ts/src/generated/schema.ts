@@ -7844,6 +7844,11 @@ export interface components {
             staffId?: string | null;
             /** @example Defne Kaya */
             staffName?: string | null;
+            /**
+             * Format: uri
+             * @description Personel fotoğrafının herkese açık adresi (publicGetStaffPhoto); yoksa veya personel yoksa null, baş harfler gösterilir.
+             */
+            staffPhotoUrl?: string | null;
             /** Format: date-time */
             startUtc: string;
             /** Format: date-time */
@@ -16805,6 +16810,7 @@ export interface operations {
                      *               "serviceName": "Boya ve fön",
                      *               "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
                      *               "staffName": "Defne Kaya",
+                     *               "staffPhotoUrl": null,
                      *               "startUtc": "2026-11-12T11:00:00Z",
                      *               "endUtc": "2026-11-12T13:15:00Z",
                      *               "price": {
@@ -16850,6 +16856,7 @@ export interface operations {
                      *               "serviceName": "Manikür",
                      *               "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c62",
                      *               "staffName": "Gizem Er",
+                     *               "staffPhotoUrl": null,
                      *               "startUtc": "2026-11-04T08:00:00Z",
                      *               "endUtc": "2026-11-04T08:40:00Z",
                      *               "price": {
@@ -16933,6 +16940,7 @@ export interface operations {
                      *           "serviceName": "Saç kesimi",
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
                      *           "staffName": "Defne Kaya",
+                     *           "staffPhotoUrl": null,
                      *           "startUtc": "2026-11-26T11:30:00Z",
                      *           "endUtc": "2026-11-26T12:15:00Z",
                      *           "price": {
@@ -16946,6 +16954,7 @@ export interface operations {
                      *           "serviceName": "Fön",
                      *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41",
                      *           "staffName": "Defne Kaya",
+                     *           "staffPhotoUrl": null,
                      *           "startUtc": "2026-11-26T12:15:00Z",
                      *           "endUtc": "2026-11-26T12:45:00Z",
                      *           "price": {

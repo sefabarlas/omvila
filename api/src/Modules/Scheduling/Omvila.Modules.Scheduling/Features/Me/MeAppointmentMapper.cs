@@ -90,6 +90,7 @@ internal static class MeAppointmentMapper
                 i.ServiceNameSnapshot,
                 i.StaffId,
                 i.StaffId is { } staffId ? context.Staff.GetValueOrDefault(staffId)?.FullName : null,
+                i.StaffId is { } photoStaffId ? context.Staff.GetValueOrDefault(photoStaffId)?.PhotoUrl : null,
                 i.StartUtc,
                 i.EndUtc,
                 new Money(i.PriceMinor, currency),

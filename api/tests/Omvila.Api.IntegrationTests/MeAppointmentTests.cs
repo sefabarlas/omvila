@@ -1,7 +1,9 @@
+using System.Net.Http.Headers;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using NodaTime;
 using Omvila.TestKit;
+using SkiaSharp;
 
 namespace Omvila.Api.IntegrationTests;
 
@@ -9,7 +11,7 @@ namespace Omvila.Api.IntegrationTests;
 // yalnız Completed ve bir kez), KK9 (hesap silme: bütün markalarda anonim, randevu/ödeme kayıtları kalır); dilim-04 KK9 (Ödemelerim:
 // AwaitingConfirmation randevudan); durum-makinesi.md A6 (müşteri iptali, CancellationCutoffHours), A14 (saat değişikliği); sözleşme
 // me-appointments, me-wallet, me-profile (rızalar, hesap silme), publicCreateAppointment / publicListMyPackages / publicJoinWaitlist meBearer;
-// T-101, T-104. Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul).
+// T-101, T-104, T-160 (kalemde personel fotoğrafı). Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
@@ -140,6 +142,31 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/me/appointments?scope=Later", merve)).Status.ShouldBe(400);
         (await _api.GetAsync("/api/v1/me/appointments", merve)).Status.ShouldBe(400);
         (await _api.GetAsync("/api/v1/me/appointments?scope=Upcoming&notReviewed=true", merve)).Status.ShouldBe(400, "notReviewed yalnız Past");
+    }
+
+    [Fact]
+    public async Task Items_CarryStaffPhotoUrl_NullWithoutPhoto_ThenThePublicAddressAfterUpload()
+    {
+        var merve = await SignInAsync(MervePhone);
+        var id = (await BookAsync(merve, _fon, FridayAt1430)).Body.GetProperty("id").GetString()!;
+
+        StaffPhotoOf((await _api.GetAsync($"/api/v1/me/appointments/{id}", merve)).Body).ValueKind.ShouldBe(JsonValueKind.Null);
+        StaffPhotoOf((await ListAsync(merve, "Upcoming")).Body.GetProperty("items")[0]).ValueKind.ShouldBe(JsonValueKind.Null);
+
+        var form = new MultipartFormDataContent();
+        using var bitmap = new SKBitmap(400, 400);
+        bitmap.Erase(new SKColor(180, 60, 40));
+        using var png = bitmap.Encode(SKEncodedImageFormat.Png, 90);
+        var content = new ByteArrayContent(png.ToArray());
+        content.Headers.ContentType = new MediaTypeHeaderValue("image/png");
+        form.Add(content, "photo", "foto.png");
+        var etag = (await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _owner)).ETag;
+        var uploaded = await _api.SendRawAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/photo", form, _owner, IfMatch(etag));
+        uploaded.Status.ShouldBe(200);
+        var photoUrl = uploaded.Json.GetProperty("photoUrl").GetString()!;
+
+        StaffPhotoOf((await _api.GetAsync($"/api/v1/me/appointments/{id}", merve)).Body).GetString().ShouldBe(photoUrl);
+        StaffPhotoOf((await ListAsync(merve, "Upcoming")).Body.GetProperty("items")[0]).GetString().ShouldBe(photoUrl);
     }
 
     // ───────── İptal (A6) ─────────
@@ -615,6 +642,9 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
     }
 
     private Task<ManageApi.Response> PostAsync(string path, object body) => _api.SendAsync(HttpMethod.Post, path, body, _owner, Key());
+
+    private static JsonElement StaffPhotoOf(JsonElement appointment) =>
+        appointment.GetProperty("items").EnumerateArray().ShouldHaveSingleItem().GetProperty("staffPhotoUrl");
 
     private static Dictionary<string, string>? IfMatch(string? etag) =>
         etag is null ? null : new Dictionary<string, string>(StringComparer.Ordinal) { ["If-Match"] = etag };
