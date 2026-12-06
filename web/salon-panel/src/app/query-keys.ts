@@ -14,6 +14,8 @@ export const queryKeys = {
   services: (branchId: string | undefined) => ['services', branchId ?? 'brand'] as const,
   serviceCategories: () => ['service-categories'] as const,
   serviceTemplates: (industryCode: string) => ['service-templates', industryCode] as const,
+  /** Profilim (manageGetMyProfile). */
+  myProfile: () => ['my-profile'] as const,
   staff: () => ['staff'] as const,
   staffDetail: (staffId: string) => ['staff', staffId] as const,
   /** Takvim (gün: from = to; hafta: tek personel). Önek ['calendar'] bütün takvim sorgularını geçersizler. */

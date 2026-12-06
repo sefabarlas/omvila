@@ -68,6 +68,9 @@ export function AppLayout() {
               name: session.user.fullName || session.brand.name,
               role: roleLabels[session.membership.role] ?? '',
             }}
+            {...(session.membership.staffId
+              ? { onProfile: () => void navigate({ to: '/profil' }) }
+              : {})}
             onSignOut={() => void signOut()}
             theme={{ preference: theme.preference, onChange: theme.setPreference }}
           />

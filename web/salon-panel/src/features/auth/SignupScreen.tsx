@@ -1,11 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  normalizePersonName,
-  parseMobilePhone,
-  personNameError,
-  personNameMaxLength,
-} from '@omvila/ui-web/format';
-import type { PersonNameError } from '@omvila/ui-web/format';
+import { normalizePersonName, parseMobilePhone, personNameError } from '@omvila/ui-web/format';
 import {
   authStyles as styles,
   CodeStep,
@@ -27,17 +21,9 @@ import type { IndustryCode } from '@/shared/industries';
 import { SalonAuthLayout as AuthLayout } from './SalonAuthLayout';
 import { signupHandoff } from './handoff';
 import { privacyNoticeUrl, termsOfUseUrl } from '@/app/config';
+import { personNameMessages as ownerNameMessages } from '@/shared/person-name';
 
 const industryCodes = industries.map((i) => i.value) as [IndustryCode, ...IndustryCode[]];
-
-// Sunucuyla aynı kurallar (T-130); boş ve tek harfte ürün sahibinin metni.
-const ownerNameMessages: Record<PersonNameError, string> = {
-  required: 'Adınızı ve soyadınızı yazın.',
-  too_short: 'Adınızı ve soyadınızı yazın.',
-  too_long: `Adınız soyadınız en fazla ${String(personNameMaxLength)} karakter olabilir.`,
-  invalid_format:
-    'Adınızı ve soyadınızı yalnız harfle yazın; kesme işareti ve tire kullanabilirsiniz.',
-};
 
 function schema(phoneVerified: boolean) {
   return z.object({
