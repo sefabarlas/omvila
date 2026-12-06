@@ -1,0 +1,64 @@
+# OMVILA yol haritası (v1 sonrası)
+
+Dilim 1–6 uygulandı. v1'in canlıya çıkışı şirket tescilini bekliyor (SMS sağlayıcısı, mağaza hesapları, OMVILA banka hesabı). Bu belge o süreyi ve sonrasını fazlara ayırır. Kararlar ve gerekçeleri [KARAR-GUNLUGU.md](KARAR-GUNLUGU.md) dosyasındadır; bu belge sırayı ve durumu tutar.
+
+**Nasıl kullanılır:** Bir madde ürün sahibi onayıyla "Onaylandı" olur. Görünümü değiştiren madde önce tasarıma girer ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)). Onaylanan maddeler `docs/dilimler/` altında kabul kriterli bir dilim belgesine dönüşür (Dilim 7, 8…). Bu belgede olmayan bir özellik koda geçmez.
+
+**Durum:** Öneri · Karar bekliyor · Onaylandı · Tasarımda · Yapılıyor · Bitti
+**Büyüklük:** K (birkaç PR) · O (bir dilim parçası) · B (tek başına bir dilim)
+
+## Faz A: Canlıya hazırlık (şirketten bağımsız)
+
+Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
+
+| # | İş | Neden | Bağımlılık | Büyüklük | Durum |
+|---|---|---|---|---|---|
+| A1 | Canlı ortam: compose, gizli değer yönetimi, dağıtım akışı, yedekleme ve geri yükleme provası | Test sunucusu var; canlı ayrı anahtarlarla ve yedekli olmalı | Barındırma kararı (T-07; yurt içi veri merkezi karşılaştırması bu işin ilk adımı) | O | Öneri |
+| A2 | İzleme ve hata takibi (T-10) | Canlıda sorunu kullanıcıdan önce görmek | A1 | K | Öneri |
+| A3 | Güvenlik gözden geçirmesi (OWASP listesi) ve yük testi (müsaitlik, rezervasyon) | Açılışta salonların verisi ve takvimi güvende olmalı | — | O | Öneri |
+| A4 | KVKK veri envanteri ve VERBİS hazırlığı | Yasal yükümlülük | Hukuk metinleri (H-01…H-05) | K | Öneri |
+| A5 | SMS sağlayıcısı ön hazırlığı: iki adayın karşılaştırması, adaptörün ayar arkasında yazılması | Hesap açılınca yalnız anahtar girilsin (T-03) | Sağlayıcı seçimi; deneme hesap açılınca | O | Öneri |
+| A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Öneri |
+| A7 | Salon sahipleriyle prototip testi (3–4 salon, birkaç müşteri) | Ürünün en büyük bilinmeyeni; Faz B ve C'nin sırasını belirler | Test sunucusu ve demo verisi (hazır) | — | Öneri |
+
+## Faz B: v1 sonrası ilk iyileştirmeler
+
+Önce görseller gelir: salon ve rezervasyon sayfası görsel olmadan eksik görünüyor ve dosya altyapısı (B1) diğer görsellerin ön koşulu.
+
+| # | İş | Neden | Bağımlılık | Büyüklük | Durum |
+|---|---|---|---|---|---|
+| B1 | **Marka logosu yükleme** ve ortak dosya altyapısı (`IFileStorage`, S3 uyumlu; T-08) | Tasarımda "Logo yükle" var, uç yok (T-12); `Brand.LogoUrl` modelde. Kurallar: ≤ 2 MB, resim yeniden kodlanır, ayrı alan adından sunulur (guvenlik-kvkk.md) | Canlı depolama yeri T-07'ye bağlı; geliştirme yerelde S3 uyumlu depoyla | K | Öneri |
+| B2 | **Personel fotoğrafı** | Rezervasyon sayfasında personel seçimi ve takvimde baş harf avatarı yerine fotoğraf; müşteri kimi seçtiğini görür | B1, tasarım | K | Öneri |
+| B3 | **Salon galerisi** | Rezervasyon sayfasındaki salon kartında salonun ve işlerinin fotoğrafları. Salonun kendi bağlantısında gösterilir; keşif değildir (kural 2) | B1, tasarım | O | Öneri |
+| B4 | Panelden eklenen randevuya kapora (S-08) | Telefonla randevu alan salon da kapora istiyor; kapora altyapısı hazır | Tasarım | O | Öneri |
+| B5 | Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi, marka ayarıyla (S-07) | v1'de kapalı | — | K | Öneri |
+| B6 | Paket: "Gelmedi"de yanan seansı elle geri verme (S-09), paket devri (`IsTransferable`), kısmi iade hesabı (S-10) | v1'de iade tutarını salon elle giriyor | İade için karar (S-10) | O | Karar bekliyor (S-10) |
+| B7 | Gece yarısını aşan çalışma aralığı | v1'de aralık gece yarısını geçemez | — | K | Öneri |
+
+## Faz C: Fikir havuzu
+
+Her madde önce ürün sahibinin onayını, sonra tasarımı bekler. Prototip testinin (A7) sonucu sırayı değiştirebilir.
+
+| # | İş | Neden | Bağımlılık | Büyüklük | Durum |
+|---|---|---|---|---|---|
+| C1 | Tekrar randevu listesi | Olağan aralığını geçen müşteriler panelde listelenir ("5 haftadır gelmedi"); mesaj gitmez, salon kendisi arar (İYS gerekmez) | Tasarım | O | Öneri |
+| C2 | Paralel kalem (farklı personelle aynı anda iki kalem) | Güzellik salonunda saç ve manikür birlikte | Müsaitlik motorunun çekirdeği; A7 geri bildirimi | B | Öneri |
+| C3 | Ürün satışı ve stok | Salonlar ürün satıyor; kasaya kalem, stok düşümü. Rakiplerde var | Tasarım | B | Öneri |
+| C4 | Hediye çeki | Salonda satılır, kasaya kaydedilir, randevuda kullanılır. Online ödeme yok (kural 1) | Tasarım | O | Öneri |
+| C5 | Rezervasyon düğmesi ve paylaşım görselleri | Salonun kendi web sitesine eklenen düğme, Instagram profil bağlantısı için görseller | Tasarım | K | Öneri |
+| C6 | Sadakat kartı | Örneğin her 10 randevuda bir hizmet hediye; ödeme işlemi yok | Tasarım | O | Öneri |
+| C7 | Birden çok markaya üyelik (S-16) | Zincir ve birden çok işletmesi olan sahipler | — | O–B | Öneri |
+| C8 | Müşteri fotoğrafı | Müşteri kartında fotoğraf. Bugün guvenlik-kvkk.md'de "tutulmayan veri"; önce/sonra fotoğrafı sağlık verisine kayabilir (kural 4) | Ürün kararı ve hukuk görüşü (S-28, H-02) | — | Karar bekliyor (S-28) |
+
+## Faz D: Şirket tesciline bağlı
+
+| # | İş | Bağımlılık | Durum |
+|---|---|---|---|
+| D1 | Gerçek SMS gönderimi ve başlık onayı (T-03) | Şirket, sağlayıcı sözleşmesi; A5 | Bekliyor |
+| D2 | Mağaza yayını: D-U-N-S, Play kurumsal hesap, imza, iOS Firebase (T-134, K4) | Şirket; A6 | Bekliyor |
+| D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Bekliyor |
+| D4 | Abonelikte kartla otomatik çekim (T-06) | Şirket, sağlayıcı seçimi | Bekliyor |
+| D5 | Kampanya SMS'i ve İYS entegrasyonu (T-09) | D1 | Bekliyor |
+| D6 | WhatsApp bildirimleri (KARAR-GUNLUGU § v2'ye ertelenenler) | Meta işletme doğrulaması, D1 sonrası | Bekliyor |
+
+Şirket tescilinden bağımsız ama v1'in kapanışı için gereken: dilim demoları ve açık soru onayları ([dilimler/README.md](../dilimler/README.md)), hukukçu incelemesi (H-01…H-05).
