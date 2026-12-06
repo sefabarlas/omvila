@@ -6,6 +6,7 @@ import 'package:omvila_isletme/features/appointments/presentation/appointment_de
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_code_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_screen.dart';
+import 'package:omvila_isletme/features/auth/presentation/splash_intro.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_screen.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart';
@@ -30,6 +31,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref
     ..listen(authControllerProvider, (_, _) => refresh.value++)
     ..listen(pushPromptProvider, (_, _) => refresh.value++)
+    ..listen(splashIntroProvider, (_, _) => refresh.value++)
     ..onDispose(refresh.dispose);
 
   final router = GoRouter(
@@ -38,6 +40,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       location: state.matchedLocation,
       auth: ref.read(authControllerProvider),
       prompt: ref.read(pushPromptProvider),
+      splashIntroDone: ref.read(splashIntroProvider),
     ),
     routes: [
       GoRoute(
@@ -137,7 +140,12 @@ String? redirectFor({
   required String location,
   required AsyncValue<ManageSession?> auth,
   required AsyncValue<PushPromptState> prompt,
+  bool splashIntroDone = true,
 }) {
+  // Açılışın giriş hareketi bitmeden açılıştan çıkılmaz.
+  if (location == Routes.splash && !splashIntroDone) {
+    return null;
+  }
   final promptState = prompt.value;
   if (!auth.hasValue || promptState == null) {
     // Açılış: oturum okunuyor veya bağlantı hatası (Açılış "Tekrar dene").

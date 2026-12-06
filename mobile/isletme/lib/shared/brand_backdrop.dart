@@ -107,7 +107,8 @@ class BrandBackdrop extends StatelessWidget {
   }
 }
 
-/// Eğik yuvarlak kare; [angle] çeyrek tur cinsinden.
+/// Eğik yuvarlak kare; [angle] çeyrek tur cinsinden. Açılışta belirir
+/// (`AcilisGirisi` dışında olduğu gibi çizilir).
 class _Shape extends StatelessWidget {
   const _Shape({required this.color, required this.size, required this.angle});
 
@@ -117,15 +118,17 @@ class _Shape extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Transform.rotate(
-        angle: angle * math.pi / 2,
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(size * 0.28),
+    return AcilisBelirme(
+      child: ExcludeSemantics(
+        child: Transform.rotate(
+          angle: angle * math.pi / 2,
+          child: Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(size * 0.28),
+            ),
           ),
         ),
       ),
