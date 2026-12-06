@@ -118,6 +118,20 @@ const screens: ScreenCase[] = [
     viewport: { width: 1199, height: 900 },
   },
   { path: '/profil', name: 'Profilim', heading: 'Profilim', setup: ownerScreen },
+  {
+    path: '/personel',
+    name: 'FotografKirp',
+    heading: 'Personel',
+    setup: ownerStaff,
+    act: (page) => pickTestImage(page, 'photo'),
+  },
+  {
+    path: '/ayarlar/isletme',
+    name: 'LogoKirp',
+    heading: 'Ayarlar',
+    setup: ownerScreen,
+    act: (page) => pickTestImage(page, 'logo'),
+  },
   { path: '/ayarlar/isletme', name: 'AyarlarIsletme', heading: 'Ayarlar', setup: ownerScreen },
   { path: '/ayarlar/sube', name: 'AyarlarSube', heading: 'Ayarlar', setup: ownerScreen },
   {
@@ -1051,6 +1065,61 @@ const screens: ScreenCase[] = [
     viewport: { width: 1440, height: 1040 },
   },
 ];
+
+/**
+ * Kırpma ekranları (FotografKirp, LogoKirp; T-159 (7), T-160 (9)) için tarayıcıda çizilen deneme resmi: gerçek
+ * fotoğraf yok; renkler sayfanın tokenlarından.
+ */
+async function pickTestImage(page: Page, kind: 'photo' | 'logo') {
+  const base64 = await page.evaluate((mode) => {
+    const token = (name: string) =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = mode === 'photo' ? 900 : 300;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('canvas');
+    if (mode === 'photo') {
+      context.fillStyle = token('--blok-kum');
+      context.fillRect(0, 0, 1200, 900);
+      context.fillStyle = token('--zemin-marka');
+      context.beginPath();
+      context.arc(600, 340, 160, 0, Math.PI * 2);
+      context.fill();
+      context.beginPath();
+      context.ellipse(600, 900, 330, 330, 0, Math.PI, 0);
+      context.fill();
+    } else {
+      context.fillStyle = token('--zemin-marka');
+      context.beginPath();
+      context.roundRect(0, 0, 300, 300, 60);
+      context.fill();
+      context.fillStyle = token('--metin-ters');
+      context.font = '800 110px sans-serif';
+      context.textAlign = 'center';
+      context.fillText('KA', 150, 190);
+      context.fillStyle = token('--metin');
+      context.textAlign = 'left';
+      context.font = '800 130px sans-serif';
+      context.fillText('Kuaför Alya', 340, 200);
+    }
+
+    return canvas.toDataURL(mode === 'photo' ? 'image/jpeg' : 'image/png').split(',')[1] ?? '';
+  }, kind);
+  await page
+    .locator('input[type="file"]')
+    .first()
+    .setInputFiles({
+      name: kind === 'photo' ? 'fotograf.jpg' : 'logo.png',
+      mimeType: kind === 'photo' ? 'image/jpeg' : 'image/png',
+      buffer: Buffer.from(base64, 'base64'),
+    });
+  const dialog = page.getByRole('dialog', {
+    name: kind === 'photo' ? 'Fotoğrafı kırpın' : 'Logoyu kırpın',
+  });
+  await expect(dialog.getByRole('button', { name: 'Kaydet' })).toBeEnabled();
+  await settle(page);
+}
 
 /** Pencerenin açılış hareketi bitsin. */
 async function settle(page: Page) {

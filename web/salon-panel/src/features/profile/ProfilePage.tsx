@@ -12,7 +12,13 @@ import { useApi } from '@/app/api-context';
 import { ConflictBanner } from '@/shared/ConflictBanner';
 import { Page } from '@/shared/Page';
 import { personNameMessages } from '@/shared/person-name';
-import { localPhotoProblem, photoAccept, photoProblemMessage } from '@/shared/photo-upload';
+import { ImageCropModal } from '@/shared/crop/ImageCropModal';
+import {
+  localPhotoProblem,
+  photoAccept,
+  photoErrors,
+  photoProblemMessage,
+} from '@/shared/photo-upload';
 import { myProfileQuery, useUpdateMyProfile, useUploadMyPhoto } from './api';
 import type { MyProfile, MyProfileUpdate } from './api';
 import styles from './Profile.module.css';
@@ -144,12 +150,13 @@ export function ProfilePage() {
   );
 }
 
-/** Fotoğraf kartı: önizleme, köşede kamera ve "Fotoğraf yükle"; seçilen dosya hemen yüklenir. */
+/** Fotoğraf kartı: önizleme, köşede kamera ve "Fotoğraf yükle"; seçilen dosya kare kırpılır, "Kaydet" ile yüklenir. */
 function PhotoCard({ profile, onConflict }: { profile: MyProfile; onConflict: () => void }) {
   const toast = useToast();
   const upload = useUploadMyPhoto();
   const input = useRef<HTMLInputElement>(null);
   const [problem, setProblem] = useState<string>();
+  const [picked, setPicked] = useState<File | null>(null);
   // Açılmayan adres (silinmiş dosya, ağ) kırık resim yerine baş harfleri gösterir.
   const [brokenUrl, setBrokenUrl] = useState<string | null>(null);
   const showPhoto = profile.photoUrl != null && profile.photoUrl !== brokenUrl;
@@ -221,7 +228,10 @@ function PhotoCard({ profile, onConflict }: { profile: MyProfile; onConflict: ()
             onChange={(event) => {
               const file = event.target.files?.[0];
               event.target.value = '';
-              if (file) void send(file);
+              if (!file) return;
+              const local = localPhotoProblem(file);
+              setProblem(local);
+              if (!local) setPicked(file);
             }}
           />
           <div>
@@ -237,6 +247,20 @@ function PhotoCard({ profile, onConflict }: { profile: MyProfile; onConflict: ()
           </div>
         </div>
       </div>
+      <ImageCropModal
+        file={picked}
+        mode="photo"
+        title="Fotoğrafı kırpın"
+        tooSmallMessage={photoErrors.too_small}
+        invalidMessage={photoErrors.invalid_format}
+        onCancel={() => {
+          setPicked(null);
+        }}
+        onCrop={(file) => {
+          setPicked(null);
+          void send(file);
+        }}
+      />
     </section>
   );
 }

@@ -58,6 +58,24 @@ export function useUploadStaffPhoto() {
   });
 }
 
+/** Personel fotoğrafını kaldır (T-160 (1); sözleşme manageDeleteStaffPhoto); kart baş harflere döner. */
+export function useDeleteStaffPhoto() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ staffId, version }: { staffId: string; version: string }) =>
+      unwrap(
+        api.DELETE('/api/v1/manage/staff/{staffId}/photo', {
+          params: { path: { staffId }, header: ifMatch(version) },
+        }),
+      ),
+    onSuccess: async (detail) => {
+      queryClient.setQueryData(queryKeys.staffDetail(detail.id), detail);
+      await queryClient.invalidateQueries({ queryKey: queryKeys.staff(), exact: true });
+    },
+  });
+}
+
 /** Personel ekle (PersonelEkle); telefon verilirse üyelik Invited olur, davet SMS'i isteğe bağlı. */
 export function useCreateStaff() {
   const api = useApi();
