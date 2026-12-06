@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
+import 'package:omvila_ui/widgets/ag_gorseli.dart';
 
 /// Avatar tonu (`avatar-1…3`); anlam taşımaz, addan türetilir.
 enum OmvilaAvatarTonu {
@@ -83,7 +84,6 @@ class OmvilaAvatar extends StatelessWidget {
       context.omvilaRenkler,
     );
     final icon = ikon;
-    final foto = fotoUrl;
     final Widget harfler = icon != null
         ? Icon(icon, size: boyut / 2, color: metin)
         : Text(
@@ -96,19 +96,9 @@ class OmvilaAvatar extends StatelessWidget {
         width: boyut,
         height: boyut,
         alignment: Alignment.center,
-        clipBehavior: foto == null ? Clip.none : Clip.antiAlias,
+        clipBehavior: AgGorseli.varMi(fotoUrl) ? Clip.antiAlias : Clip.none,
         decoration: BoxDecoration(color: zemin, shape: BoxShape.circle),
-        child: foto == null || foto.isEmpty
-            ? harfler
-            : Image.network(
-                foto,
-                width: boyut,
-                height: boyut,
-                fit: BoxFit.cover,
-                frameBuilder: (context, child, frame, sync) =>
-                    frame == null && !sync ? Center(child: harfler) : child,
-                errorBuilder: (context, error, stack) => Center(child: harfler),
-              ),
+        child: AgGorseli(url: fotoUrl, boyut: boyut, yedek: harfler),
       ),
     );
   }

@@ -35,7 +35,10 @@ PublicCatalogServicesInner service(
 );
 
 /// Kuaför Defne Kadıköy kataloğu (YRHizmet, YRPersonel).
-PublicCatalog kuaforDefneKatalog({int depositLira = 0}) => PublicCatalog(
+PublicCatalog kuaforDefneKatalog({
+  int depositLira = 0,
+  String? defnePhotoUrl,
+}) => PublicCatalog(
   branchId: 'br-kuafor-defne',
   timeZone: istanbul,
   allowStaffSelection: true,
@@ -71,6 +74,7 @@ PublicCatalog kuaforDefneKatalog({int depositLira = 0}) => PublicCatalog(
       id: 'defne',
       displayName: 'Defne Kaya',
       title: 'Kurucu',
+      photoUrl: defnePhotoUrl,
     ),
     PublicCatalogStaffInner(
       id: 'zeynep',
@@ -218,12 +222,18 @@ MeAppointment detay({
   String start = '2026-11-25T11:30:00Z',
   int dueLira = 500,
   String? phone = '+902163450012',
+  String? logoUrl,
 }) {
   final startUtc = DateTime.parse(start);
   return MeAppointment(
     id: 'a1',
     reference: 'A-20512',
-    brand: MeBrandRef(id: 'b', name: 'Kuaför Defne', slug: 'kuafor-defne'),
+    brand: MeBrandRef(
+      id: 'b',
+      name: 'Kuaför Defne',
+      slug: 'kuafor-defne',
+      logoUrl: logoUrl,
+    ),
     branch: MeAppointmentBranch(
       id: 'br-kuafor-defne',
       name: 'Kadıköy',
@@ -398,12 +408,19 @@ List<MeAppointmentSummary> gecmisListesi() => [
 ];
 
 /// Değerlendirme hedefi (Degerlendir.png).
-ReviewTarget degerlendirme({int? existing, String? code}) => ReviewTarget(
+ReviewTarget degerlendirme({
+  int? existing,
+  String? code,
+  String? brandLogoUrl,
+  String? staffPhotoUrl,
+}) => ReviewTarget(
   appointmentId: code == null ? 'g1' : null,
   accessCode: code,
   brandName: 'Kuaför Defne',
+  brandLogoUrl: brandLogoUrl,
   serviceNames: const ['Boya ve fön'],
   staffName: 'Defne Kaya',
+  staffPhotoUrl: staffPhotoUrl,
   startUtc: DateTime.utc(2026, 11, 12, 11),
   timeZone: istanbul,
   displayName: 'Merve Y.',

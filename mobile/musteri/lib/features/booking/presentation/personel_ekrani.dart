@@ -98,6 +98,7 @@ class PersonelEkrani extends ConsumerWidget {
       for (final st in staffFor(ids))
         _KisiSatiri(
           ad: st.displayName,
+          fotoUrl: st.photoUrl,
           aciklama: kisiAciklamasi(st.title, last: st.id == lastStaffId),
           fark: ids.fold<int>(
             0,
@@ -205,10 +206,12 @@ class _KisiSatiri extends StatelessWidget {
     required this.onTap,
     this.aciklama,
     this.ikon,
+    this.fotoUrl,
     this.fark = 0,
   });
 
   final String ad;
+  final String? fotoUrl;
   final String? aciklama;
   final IconData? ikon;
   final int fark;
@@ -231,8 +234,9 @@ class _KisiSatiri extends StatelessWidget {
       child: Row(
         children: [
           if (ikon == null)
-            // Ton addan türetilir (kişiden kişiye değişir; web ile aynı).
-            OmvilaAvatar(ad: ad)
+            // Ton addan türetilir (kişiden kişiye değişir; web ile aynı);
+            // personel fotoğrafı varsa o (T-160).
+            OmvilaAvatar(ad: ad, fotoUrl: fotoUrl)
           else
             Container(
               width: 44,

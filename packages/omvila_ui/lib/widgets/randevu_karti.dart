@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
+import 'package:omvila_ui/widgets/ag_gorseli.dart';
 import 'package:omvila_ui/widgets/durum_rozeti.dart';
 
 /// Müşteri uygulamasında randevu kartı (components/AppointmentTicket): salon,
@@ -14,6 +15,7 @@ class RandevuKarti extends StatelessWidget {
     required this.tarih,
     required this.saat,
     required this.sure,
+    this.logoUrl,
     this.durum,
     this.tutar,
     this.not,
@@ -24,6 +26,9 @@ class RandevuKarti extends StatelessWidget {
 
   /// Salon adı; avatar baş harfleri buradan.
   final String salonAdi;
+
+  /// Salonun logosu (`logoUrl`); yoksa veya yüklenemezse baş harfler.
+  final String? logoUrl;
 
   /// "Manikür · Gizem".
   final String hizmetVePersonel;
@@ -97,16 +102,23 @@ class RandevuKarti extends StatelessWidget {
                         width: OmvilaBoyut.dokunmaMin,
                         height: OmvilaBoyut.dokunmaMin,
                         alignment: Alignment.center,
+                        clipBehavior: AgGorseli.varMi(logoUrl)
+                            ? Clip.antiAlias
+                            : Clip.none,
                         decoration: BoxDecoration(
                           color: r.blokMarka,
                           borderRadius: BorderRadius.circular(
                             OmvilaKose.koseSm,
                           ),
                         ),
-                        child: Text(
-                          initials(salonAdi),
-                          style: OmvilaYazi.etiketKucuk.copyWith(
-                            color: r.metinTers,
+                        child: AgGorseli(
+                          url: logoUrl,
+                          boyut: OmvilaBoyut.dokunmaMin,
+                          yedek: Text(
+                            initials(salonAdi),
+                            style: OmvilaYazi.etiketKucuk.copyWith(
+                              color: r.metinTers,
+                            ),
                           ),
                         ),
                       ),
