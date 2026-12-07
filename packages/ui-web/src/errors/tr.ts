@@ -23,7 +23,8 @@ export const errorMessages: Record<ErrorCode, string> = {
   phone_already_exists: 'Bu numara zaten kayıtlı.',
   slug_unavailable: 'Bu bağlantı adı kullanılamıyor.',
   deposit_unavailable_no_iban: 'Kapora alınamaz. Önce IBAN ekleyin.',
-  deposit_unavailable_no_phone: 'Müşterinin telefonu kayıtlı değil. Kapora istemek için numara ekleyin.',
+  deposit_unavailable_no_phone:
+    'Müşterinin telefonu kayıtlı değil. Kapora istemek için numara ekleyin.',
   deposit_required: 'Kapora henüz gelmedi. Kapora geldiyse işaretleyin ya da kaporasız onaylayın.',
   deposit_reminder_already_sent: 'Bu randevu için hatırlatma zaten gönderildi.',
   payment_total_mismatch:
