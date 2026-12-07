@@ -139,17 +139,27 @@ internal sealed class CalendarReader(
         var days = new List<CalendarDay>();
         for (var date = from; date <= to; date = date.PlusDays(1))
         {
-            var branchRanges = snapshot.BranchHours.RangesOn(date);
+            var branchRanges = WithSpill(snapshot.BranchHours.RangesOn, date);
             days.Add(new CalendarDay(
                 date,
                 branchRanges.Count == 0,
                 ClosureNote: null,
                 [.. branchRanges.Select(TimeIntervalView.From)],
-                [.. staff.Select(s => new CalendarStaffHours(s.StaffId, [.. AvailabilityEngine.StaffHoursOn(snapshot, s, date).Select(TimeIntervalView.From)]))]));
+                [.. staff.Select(s => new CalendarStaffHours(s.StaffId, [.. WithSpill(d => AvailabilityEngine.StaffHoursOn(snapshot, s, d), date).Select(TimeIntervalView.From)]))]));
         }
 
         return days;
     }
+
+    /// <summary>
+    /// Sözleşme CalendarView.days[].branchIntervals: önceki günün gece yarısını aşan aralığının bu güne taşan kısmı 00:00'dan başlayan
+    /// aralık olarak, ardından günün kendi aralıkları (gece yarısını aşan aralık end ≤ start ile; T-163).
+    /// </summary>
+    private static List<LocalTimeRange> WithSpill(Func<LocalDate, IReadOnlyList<LocalTimeRange>> rangesOn, LocalDate date) =>
+    [
+        .. rangesOn(date.PlusDays(-1)).Where(r => r.EndsNextDay && r.End > LocalTime.Midnight).Select(r => new LocalTimeRange(LocalTime.Midnight, r.End)),
+        .. rangesOn(date),
+    ];
 
     private static Result<(LocalDate From, LocalDate To, List<Guid>? StaffIds)> ParseQuery(Guid? branchId, string? from, string? to, string? staffIds)
     {

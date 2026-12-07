@@ -35,7 +35,8 @@ internal sealed class AvailabilitySnapshotLoader(
         }
 
         var now = clock.GetCurrentInstant();
-        var schedule = await schedules.GetAsync(brandId, branchId, from, to, staffIds, ct);
+        // Komşu günler: önceki günün gece yarısını aşan aralığı ve ertesi günün özel günü motoru etkiler (T-163).
+        var schedule = await schedules.GetAsync(brandId, branchId, from.PlusDays(-1), to.PlusDays(1), staffIds, ct);
         if (schedule is null)
         {
             return null;
