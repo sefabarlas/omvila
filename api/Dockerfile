@@ -15,7 +15,7 @@ RUN mkdir src \
 COPY src/ ./src/
 RUN dotnet publish src/Omvila.Host/Omvila.Host.csproj -c Release --no-restore -o /app /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 # Uygulama 8080'de dinler; TLS ve dış port ters vekilde (Caddy).
 ENV ASPNETCORE_HTTP_PORTS=8080 \
