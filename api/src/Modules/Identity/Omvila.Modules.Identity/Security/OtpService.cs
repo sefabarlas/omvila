@@ -56,7 +56,9 @@ internal sealed class OtpService(
             .ToListAsync(ct);
 
         // Kural: deneme sınırı aşıldıysa kilit süresince yeni kod yok ("5 dakika sonra yeni kod isteyebilirsiniz").
-        var lockedUntil = recent.Max(c => c.LockedUntilUtc);
+        // SMS'i gitmeyen kodun kilidi telefonu kilitlemez, yalnız aynı amacı (platform girişi yanıtı bilinen numaradaki
+        // gibi kalır; kurbanın diğer akışları etkilenmez).
+        var lockedUntil = recent.Where(c => c.Delivered || c.Purpose == purpose).Max(c => c.LockedUntilUtc);
         if (lockedUntil > now)
         {
             return TooMany(ErrorCodes.OtpAttemptsExceeded, lockedUntil.Value - now);
@@ -116,9 +118,10 @@ internal sealed class OtpService(
         }
 
         // Kural: kilit telefon başınadır (RequestAsync gibi): aynı telefonun başka bir kodu kilitliyse bu kod da kilit
-        // süresince doğrulanmaz; amaç başına ayrı kod açıp tahmin bütçesini katlamak engellenir.
+        // süresince doğrulanmaz; amaç başına ayrı kod açıp tahmin bütçesini katlamak engellenir. SMS'i gitmeyen kodun kilidi
+        // yalnız aynı amaca uygulanır (anonim biri kurbanı her akıştan kilitleyemez).
         var phoneLockedUntil = await db.OtpChallenges.AsNoTracking()
-            .Where(c => c.PhoneE164 == challenge.PhoneE164 && c.LockedUntilUtc > now)
+            .Where(c => c.PhoneE164 == challenge.PhoneE164 && c.LockedUntilUtc > now && (c.Delivered || c.Purpose == challenge.Purpose))
             .MaxAsync(c => c.LockedUntilUtc, ct);
         if (phoneLockedUntil is { } until)
         {

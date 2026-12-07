@@ -194,6 +194,31 @@ public sealed class OtpTests(PostgresFixture db) : IAsyncLifetime
         (await VerifyAsync(signup.OtpId, signupCode, OtpPurpose.ManageSignup)).Error!.Code.ShouldBe(ErrorCodes.OtpExpired, "kilit bitti; kod süresi de doldu");
     }
 
+    // Kural: SMS'i gitmeyen kodun kilidi telefonu kilitlemez (yoksa anonim biri platform girişinde 5 yanlış kodla kurbanı
+    // haber vermeden her akıştan kilitler). Kilit o koda ve aynı amaca uygulanır: platform girişi yanıtları bilinen ve
+    // bilinmeyen numara için aynı kalır.
+    [Fact]
+    public async Task LockOnUndeliveredChallenge_DoesNotLockThePhone_ButStillBlocksSamePurpose()
+    {
+        var admin = (await RequestUndeliveredAsync(OtpPurpose.AdminLogin)).Value;
+        for (var i = 0; i < 4; i++)
+        {
+            (await VerifyAsync(admin.OtpId, "000000", OtpPurpose.AdminLogin)).Error!.Code.ShouldBe(ErrorCodes.OtpInvalid);
+        }
+
+        (await VerifyAsync(admin.OtpId, "000000", OtpPurpose.AdminLogin)).Error!.Code.ShouldBe(ErrorCodes.OtpAttemptsExceeded);
+        (await VerifyAsync(admin.OtpId, "000000", OtpPurpose.AdminLogin)).Error!.Code.ShouldBe(ErrorCodes.OtpAttemptsExceeded, "kodun kendi kilidi sürer");
+
+        var booking = (await RequestAsync(OtpPurpose.PublicBooking)).Value;
+        (await VerifyAsync(booking.OtpId, await LatestCodeAsync(), OtpPurpose.PublicBooking)).IsSuccess.ShouldBeTrue("kurbanın rezervasyon kodu geçer");
+        var login = (await RequestAsync(OtpPurpose.ManageLogin)).Value;
+        (await VerifyAsync(login.OtpId, await LatestCodeAsync(), OtpPurpose.ManageLogin)).IsSuccess.ShouldBeTrue("kurbanın panel girişi geçer");
+
+        Clock.Advance(Duration.FromSeconds(61));
+        (await RequestUndeliveredAsync(OtpPurpose.AdminLogin)).Error!.Code.ShouldBe(
+            ErrorCodes.OtpAttemptsExceeded, "platform girişi, platform kullanıcısının numarasındaki gibi kilitli yanıt verir");
+    }
+
     [Fact]
     public async Task CodeIsBoundToPurpose()
     {

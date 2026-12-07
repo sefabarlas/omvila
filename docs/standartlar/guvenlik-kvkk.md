@@ -38,7 +38,7 @@
 
 ## Uygulama güvenliği
 - **Kimlik:** ADR-0007. OTP hız sınırları, deneme kilidi, jeton döndürme.
-- **OTP:** telefon başına saatlik sınıra yalnız SMS'i giden kodlar sayılır; SMS'siz kod (platform girişinde platform kullanıcısı olmayan numara) yalnız amaç başına beklemeye tabidir, böylece başkası kurbanın numarasını sessizce kilitleyemez. Yanıtlar bilinen ve bilinmeyen numara için aynıdır. Deneme kilidi telefon başınadır: kilit süresince o telefonun hiçbir kodu doğrulanmaz ve yeni kod verilmez. Kod kuyruktan gönderildikten sonra düz metin tutulmaz (sahte sağlayıcının geliştirme günlüğü `infra.dev_sms_log` hariç; yalnız Development/Testing/Staging).
+- **OTP:** telefon başına saatlik sınıra yalnız SMS'i giden kodlar sayılır; SMS'siz kod (platform girişinde platform kullanıcısı olmayan numara) yalnız amaç başına beklemeye tabidir, böylece başkası kurbanın numarasını sessizce kilitleyemez. Yanıtlar bilinen ve bilinmeyen numara için aynıdır. Deneme kilidi telefon başınadır: kilit süresince o telefonun hiçbir kodu doğrulanmaz ve yeni kod verilmez. SMS'i gitmeyen kodun kilidi telefonu kilitlemez, yalnız o kodu ve aynı amacı (platform girişi) etkiler. Kod kuyruktan gönderildikten sonra düz metin tutulmaz (sahte sağlayıcının geliştirme günlüğü `infra.dev_sms_log` hariç; yalnız Development/Testing/Staging).
 - **Hız sınırı:** IP başına sınırlarda IPv6 adresi /64 önekiyle, IPv4 (ve IPv4'e eşlenmiş IPv6) tam adresle sayılır (`ClientIpPartition`).
 - **Yetki:** her uç nokta izin işaretli (mimari test); kiracı izolasyonu çift katman (ADR-0006); kapsam dışı → 404.
 - **Girdi:** tüm girdiler sözleşme şemasıyla ve FluentValidation ile doğrulanır. Serbest metinler uzunluk sınırlı. HTML kabul edilmez, çıktıda kaçırılır.
