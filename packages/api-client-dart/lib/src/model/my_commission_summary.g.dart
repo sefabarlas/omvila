@@ -39,12 +39,14 @@ abstract class _$MyCommissionSummaryCWProxy {
 
   MyCommissionSummary nextAccrual(MyCommissionSummaryNextAccrual? nextAccrual);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyCommissionSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyCommissionSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyCommissionSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MyCommissionSummary call({
     String staffId,
     String staffName,
@@ -65,78 +67,81 @@ abstract class _$MyCommissionSummaryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMyCommissionSummary.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMyCommissionSummary.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMyCommissionSummary.copyWith(...)` or call `instanceOfMyCommissionSummary.copyWith.fieldName(value)` for a single field.
 class _$MyCommissionSummaryCWProxyImpl implements _$MyCommissionSummaryCWProxy {
   const _$MyCommissionSummaryCWProxyImpl(this._value);
 
   final MyCommissionSummary _value;
 
   @override
-  MyCommissionSummary staffId(String staffId) => this(staffId: staffId);
+  MyCommissionSummary staffId(String staffId) => call(staffId: staffId);
 
   @override
-  MyCommissionSummary staffName(String staffName) => this(staffName: staffName);
+  MyCommissionSummary staffName(String staffName) => call(staffName: staffName);
 
   @override
-  MyCommissionSummary timeZone(String timeZone) => this(timeZone: timeZone);
+  MyCommissionSummary timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
-  MyCommissionSummary month(String month) => this(month: month);
+  MyCommissionSummary month(String month) => call(month: month);
 
   @override
-  MyCommissionSummary from(DateTime from) => this(from: from);
+  MyCommissionSummary from(DateTime from) => call(from: from);
 
   @override
-  MyCommissionSummary to(DateTime to) => this(to: to);
+  MyCommissionSummary to(DateTime to) => call(to: to);
 
   @override
   MyCommissionSummary totalMinor(int totalMinor) =>
-      this(totalMinor: totalMinor);
+      call(totalMinor: totalMinor);
 
   @override
   MyCommissionSummary serviceRevenueMinor(int serviceRevenueMinor) =>
-      this(serviceRevenueMinor: serviceRevenueMinor);
+      call(serviceRevenueMinor: serviceRevenueMinor);
 
   @override
   MyCommissionSummary currency(MyCommissionSummaryCurrencyEnum currency) =>
-      this(currency: currency);
+      call(currency: currency);
 
   @override
   MyCommissionSummary appointmentCount(int appointmentCount) =>
-      this(appointmentCount: appointmentCount);
+      call(appointmentCount: appointmentCount);
 
   @override
   MyCommissionSummary noShowPercent(num? noShowPercent) =>
-      this(noShowPercent: noShowPercent);
+      call(noShowPercent: noShowPercent);
 
   @override
   MyCommissionSummary averageRating(num? averageRating) =>
-      this(averageRating: averageRating);
+      call(averageRating: averageRating);
 
   @override
   MyCommissionSummary daily(List<CommissionDayAmount> daily) =>
-      this(daily: daily);
+      call(daily: daily);
 
   @override
   MyCommissionSummary thisWeek(List<CommissionWeekDay> thisWeek) =>
-      this(thisWeek: thisWeek);
+      call(thisWeek: thisWeek);
 
   @override
   MyCommissionSummary entries(List<MyCommissionEntry> entries) =>
-      this(entries: entries);
+      call(entries: entries);
 
   @override
   MyCommissionSummary nextAccrual(
     MyCommissionSummaryNextAccrual? nextAccrual,
-  ) => this(nextAccrual: nextAccrual);
+  ) => call(nextAccrual: nextAccrual);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyCommissionSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyCommissionSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyCommissionSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MyCommissionSummary call({
     Object? staffId = const $CopyWithPlaceholder(),
     Object? staffName = const $CopyWithPlaceholder(),
@@ -156,43 +161,48 @@ class _$MyCommissionSummaryCWProxyImpl implements _$MyCommissionSummaryCWProxy {
     Object? nextAccrual = const $CopyWithPlaceholder(),
   }) {
     return MyCommissionSummary(
-      staffId: staffId == const $CopyWithPlaceholder()
+      staffId: staffId == const $CopyWithPlaceholder() || staffId == null
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String,
-      staffName: staffName == const $CopyWithPlaceholder()
+      staffName: staffName == const $CopyWithPlaceholder() || staffName == null
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      month: month == const $CopyWithPlaceholder()
+      month: month == const $CopyWithPlaceholder() || month == null
           ? _value.month
           // ignore: cast_nullable_to_non_nullable
           : month as String,
-      from: from == const $CopyWithPlaceholder()
+      from: from == const $CopyWithPlaceholder() || from == null
           ? _value.from
           // ignore: cast_nullable_to_non_nullable
           : from as DateTime,
-      to: to == const $CopyWithPlaceholder()
+      to: to == const $CopyWithPlaceholder() || to == null
           ? _value.to
           // ignore: cast_nullable_to_non_nullable
           : to as DateTime,
-      totalMinor: totalMinor == const $CopyWithPlaceholder()
+      totalMinor:
+          totalMinor == const $CopyWithPlaceholder() || totalMinor == null
           ? _value.totalMinor
           // ignore: cast_nullable_to_non_nullable
           : totalMinor as int,
-      serviceRevenueMinor: serviceRevenueMinor == const $CopyWithPlaceholder()
+      serviceRevenueMinor:
+          serviceRevenueMinor == const $CopyWithPlaceholder() ||
+              serviceRevenueMinor == null
           ? _value.serviceRevenueMinor
           // ignore: cast_nullable_to_non_nullable
           : serviceRevenueMinor as int,
-      currency: currency == const $CopyWithPlaceholder()
+      currency: currency == const $CopyWithPlaceholder() || currency == null
           ? _value.currency
           // ignore: cast_nullable_to_non_nullable
           : currency as MyCommissionSummaryCurrencyEnum,
-      appointmentCount: appointmentCount == const $CopyWithPlaceholder()
+      appointmentCount:
+          appointmentCount == const $CopyWithPlaceholder() ||
+              appointmentCount == null
           ? _value.appointmentCount
           // ignore: cast_nullable_to_non_nullable
           : appointmentCount as int,
@@ -204,15 +214,15 @@ class _$MyCommissionSummaryCWProxyImpl implements _$MyCommissionSummaryCWProxy {
           ? _value.averageRating
           // ignore: cast_nullable_to_non_nullable
           : averageRating as num?,
-      daily: daily == const $CopyWithPlaceholder()
+      daily: daily == const $CopyWithPlaceholder() || daily == null
           ? _value.daily
           // ignore: cast_nullable_to_non_nullable
           : daily as List<CommissionDayAmount>,
-      thisWeek: thisWeek == const $CopyWithPlaceholder()
+      thisWeek: thisWeek == const $CopyWithPlaceholder() || thisWeek == null
           ? _value.thisWeek
           // ignore: cast_nullable_to_non_nullable
           : thisWeek as List<CommissionWeekDay>,
-      entries: entries == const $CopyWithPlaceholder()
+      entries: entries == const $CopyWithPlaceholder() || entries == null
           ? _value.entries
           // ignore: cast_nullable_to_non_nullable
           : entries as List<MyCommissionEntry>,
@@ -225,7 +235,8 @@ class _$MyCommissionSummaryCWProxyImpl implements _$MyCommissionSummaryCWProxy {
 }
 
 extension $MyCommissionSummaryCopyWith on MyCommissionSummary {
-  /// Returns a callable class that can be used as follows: `instanceOfMyCommissionSummary.copyWith(...)` or like so:`instanceOfMyCommissionSummary.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMyCommissionSummary.copyWith(...)` or `instanceOfMyCommissionSummary.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MyCommissionSummaryCWProxy get copyWith =>
       _$MyCommissionSummaryCWProxyImpl(this);

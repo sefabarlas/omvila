@@ -11,41 +11,46 @@ abstract class _$CustomerPackagePageCWProxy {
 
   CustomerPackagePage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerPackagePage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerPackagePage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerPackagePage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerPackagePage call({List<CustomerPackage> items, String? nextCursor});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerPackagePage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerPackagePage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerPackagePage.copyWith(...)` or call `instanceOfCustomerPackagePage.copyWith.fieldName(value)` for a single field.
 class _$CustomerPackagePageCWProxyImpl implements _$CustomerPackagePageCWProxy {
   const _$CustomerPackagePageCWProxyImpl(this._value);
 
   final CustomerPackagePage _value;
 
   @override
-  CustomerPackagePage items(List<CustomerPackage> items) => this(items: items);
+  CustomerPackagePage items(List<CustomerPackage> items) => call(items: items);
 
   @override
   CustomerPackagePage nextCursor(String? nextCursor) =>
-      this(nextCursor: nextCursor);
+      call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerPackagePage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerPackagePage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerPackagePage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerPackagePage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return CustomerPackagePage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<CustomerPackage>,
@@ -58,7 +63,8 @@ class _$CustomerPackagePageCWProxyImpl implements _$CustomerPackagePageCWProxy {
 }
 
 extension $CustomerPackagePageCopyWith on CustomerPackagePage {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerPackagePage.copyWith(...)` or like so:`instanceOfCustomerPackagePage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerPackagePage.copyWith(...)` or `instanceOfCustomerPackagePage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerPackagePageCWProxy get copyWith =>
       _$CustomerPackagePageCWProxyImpl(this);

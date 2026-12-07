@@ -15,12 +15,14 @@ abstract class _$WaitlistOverviewCWProxy {
 
   WaitlistOverview offerHoldMinutes(int offerHoldMinutes);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WaitlistOverview call({
     int waitingCount,
     DateTime? oldestJoinedUtc,
@@ -29,7 +31,8 @@ abstract class _$WaitlistOverviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWaitlistOverview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWaitlistOverview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWaitlistOverview.copyWith(...)` or call `instanceOfWaitlistOverview.copyWith.fieldName(value)` for a single field.
 class _$WaitlistOverviewCWProxyImpl implements _$WaitlistOverviewCWProxy {
   const _$WaitlistOverviewCWProxyImpl(this._value);
 
@@ -37,27 +40,29 @@ class _$WaitlistOverviewCWProxyImpl implements _$WaitlistOverviewCWProxy {
 
   @override
   WaitlistOverview waitingCount(int waitingCount) =>
-      this(waitingCount: waitingCount);
+      call(waitingCount: waitingCount);
 
   @override
   WaitlistOverview oldestJoinedUtc(DateTime? oldestJoinedUtc) =>
-      this(oldestJoinedUtc: oldestJoinedUtc);
+      call(oldestJoinedUtc: oldestJoinedUtc);
 
   @override
   WaitlistOverview convertedThisMonth(int convertedThisMonth) =>
-      this(convertedThisMonth: convertedThisMonth);
+      call(convertedThisMonth: convertedThisMonth);
 
   @override
   WaitlistOverview offerHoldMinutes(int offerHoldMinutes) =>
-      this(offerHoldMinutes: offerHoldMinutes);
+      call(offerHoldMinutes: offerHoldMinutes);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WaitlistOverview call({
     Object? waitingCount = const $CopyWithPlaceholder(),
     Object? oldestJoinedUtc = const $CopyWithPlaceholder(),
@@ -65,7 +70,8 @@ class _$WaitlistOverviewCWProxyImpl implements _$WaitlistOverviewCWProxy {
     Object? offerHoldMinutes = const $CopyWithPlaceholder(),
   }) {
     return WaitlistOverview(
-      waitingCount: waitingCount == const $CopyWithPlaceholder()
+      waitingCount:
+          waitingCount == const $CopyWithPlaceholder() || waitingCount == null
           ? _value.waitingCount
           // ignore: cast_nullable_to_non_nullable
           : waitingCount as int,
@@ -73,11 +79,15 @@ class _$WaitlistOverviewCWProxyImpl implements _$WaitlistOverviewCWProxy {
           ? _value.oldestJoinedUtc
           // ignore: cast_nullable_to_non_nullable
           : oldestJoinedUtc as DateTime?,
-      convertedThisMonth: convertedThisMonth == const $CopyWithPlaceholder()
+      convertedThisMonth:
+          convertedThisMonth == const $CopyWithPlaceholder() ||
+              convertedThisMonth == null
           ? _value.convertedThisMonth
           // ignore: cast_nullable_to_non_nullable
           : convertedThisMonth as int,
-      offerHoldMinutes: offerHoldMinutes == const $CopyWithPlaceholder()
+      offerHoldMinutes:
+          offerHoldMinutes == const $CopyWithPlaceholder() ||
+              offerHoldMinutes == null
           ? _value.offerHoldMinutes
           // ignore: cast_nullable_to_non_nullable
           : offerHoldMinutes as int,
@@ -86,7 +96,8 @@ class _$WaitlistOverviewCWProxyImpl implements _$WaitlistOverviewCWProxy {
 }
 
 extension $WaitlistOverviewCopyWith on WaitlistOverview {
-  /// Returns a callable class that can be used as follows: `instanceOfWaitlistOverview.copyWith(...)` or like so:`instanceOfWaitlistOverview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWaitlistOverview.copyWith(...)` or `instanceOfWaitlistOverview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WaitlistOverviewCWProxy get copyWith => _$WaitlistOverviewCWProxyImpl(this);
 }

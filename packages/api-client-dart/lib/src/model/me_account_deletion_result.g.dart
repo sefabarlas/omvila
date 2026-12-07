@@ -13,19 +13,22 @@ abstract class _$MeAccountDeletionResultCWProxy {
     int cancelledAppointmentCount,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAccountDeletionResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAccountDeletionResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAccountDeletionResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeAccountDeletionResult call({
     DateTime deletedUtc,
     int cancelledAppointmentCount,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeAccountDeletionResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeAccountDeletionResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeAccountDeletionResult.copyWith(...)` or call `instanceOfMeAccountDeletionResult.copyWith.fieldName(value)` for a single field.
 class _$MeAccountDeletionResultCWProxyImpl
     implements _$MeAccountDeletionResultCWProxy {
   const _$MeAccountDeletionResultCWProxyImpl(this._value);
@@ -34,31 +37,35 @@ class _$MeAccountDeletionResultCWProxyImpl
 
   @override
   MeAccountDeletionResult deletedUtc(DateTime deletedUtc) =>
-      this(deletedUtc: deletedUtc);
+      call(deletedUtc: deletedUtc);
 
   @override
   MeAccountDeletionResult cancelledAppointmentCount(
     int cancelledAppointmentCount,
-  ) => this(cancelledAppointmentCount: cancelledAppointmentCount);
+  ) => call(cancelledAppointmentCount: cancelledAppointmentCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAccountDeletionResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAccountDeletionResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAccountDeletionResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeAccountDeletionResult call({
     Object? deletedUtc = const $CopyWithPlaceholder(),
     Object? cancelledAppointmentCount = const $CopyWithPlaceholder(),
   }) {
     return MeAccountDeletionResult(
-      deletedUtc: deletedUtc == const $CopyWithPlaceholder()
+      deletedUtc:
+          deletedUtc == const $CopyWithPlaceholder() || deletedUtc == null
           ? _value.deletedUtc
           // ignore: cast_nullable_to_non_nullable
           : deletedUtc as DateTime,
       cancelledAppointmentCount:
-          cancelledAppointmentCount == const $CopyWithPlaceholder()
+          cancelledAppointmentCount == const $CopyWithPlaceholder() ||
+              cancelledAppointmentCount == null
           ? _value.cancelledAppointmentCount
           // ignore: cast_nullable_to_non_nullable
           : cancelledAppointmentCount as int,
@@ -67,7 +74,8 @@ class _$MeAccountDeletionResultCWProxyImpl
 }
 
 extension $MeAccountDeletionResultCopyWith on MeAccountDeletionResult {
-  /// Returns a callable class that can be used as follows: `instanceOfMeAccountDeletionResult.copyWith(...)` or like so:`instanceOfMeAccountDeletionResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeAccountDeletionResult.copyWith(...)` or `instanceOfMeAccountDeletionResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeAccountDeletionResultCWProxy get copyWith =>
       _$MeAccountDeletionResultCWProxyImpl(this);

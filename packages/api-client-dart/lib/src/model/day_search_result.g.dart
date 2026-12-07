@@ -15,12 +15,14 @@ abstract class _$DaySearchResultCWProxy {
 
   DaySearchResult nextAvailableUtc(DateTime? nextAvailableUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DaySearchResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DaySearchResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DaySearchResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DaySearchResult call({
     String timeZone,
     DateTime? maxDate,
@@ -29,32 +31,35 @@ abstract class _$DaySearchResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDaySearchResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDaySearchResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDaySearchResult.copyWith(...)` or call `instanceOfDaySearchResult.copyWith.fieldName(value)` for a single field.
 class _$DaySearchResultCWProxyImpl implements _$DaySearchResultCWProxy {
   const _$DaySearchResultCWProxyImpl(this._value);
 
   final DaySearchResult _value;
 
   @override
-  DaySearchResult timeZone(String timeZone) => this(timeZone: timeZone);
+  DaySearchResult timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
-  DaySearchResult maxDate(DateTime? maxDate) => this(maxDate: maxDate);
+  DaySearchResult maxDate(DateTime? maxDate) => call(maxDate: maxDate);
 
   @override
-  DaySearchResult days(List<DaySearchResultDaysInner> days) => this(days: days);
+  DaySearchResult days(List<DaySearchResultDaysInner> days) => call(days: days);
 
   @override
   DaySearchResult nextAvailableUtc(DateTime? nextAvailableUtc) =>
-      this(nextAvailableUtc: nextAvailableUtc);
+      call(nextAvailableUtc: nextAvailableUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DaySearchResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DaySearchResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DaySearchResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DaySearchResult call({
     Object? timeZone = const $CopyWithPlaceholder(),
     Object? maxDate = const $CopyWithPlaceholder(),
@@ -62,7 +67,7 @@ class _$DaySearchResultCWProxyImpl implements _$DaySearchResultCWProxy {
     Object? nextAvailableUtc = const $CopyWithPlaceholder(),
   }) {
     return DaySearchResult(
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
@@ -70,7 +75,7 @@ class _$DaySearchResultCWProxyImpl implements _$DaySearchResultCWProxy {
           ? _value.maxDate
           // ignore: cast_nullable_to_non_nullable
           : maxDate as DateTime?,
-      days: days == const $CopyWithPlaceholder()
+      days: days == const $CopyWithPlaceholder() || days == null
           ? _value.days
           // ignore: cast_nullable_to_non_nullable
           : days as List<DaySearchResultDaysInner>,
@@ -83,7 +88,8 @@ class _$DaySearchResultCWProxyImpl implements _$DaySearchResultCWProxy {
 }
 
 extension $DaySearchResultCopyWith on DaySearchResult {
-  /// Returns a callable class that can be used as follows: `instanceOfDaySearchResult.copyWith(...)` or like so:`instanceOfDaySearchResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDaySearchResult.copyWith(...)` or `instanceOfDaySearchResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DaySearchResultCWProxy get copyWith => _$DaySearchResultCWProxyImpl(this);
 }

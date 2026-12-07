@@ -9,34 +9,39 @@ part of 'role_matrix.dart';
 abstract class _$RoleMatrixCWProxy {
   RoleMatrix rows(List<RoleMatrixRowsInner> rows);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RoleMatrix(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RoleMatrix(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RoleMatrix(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   RoleMatrix call({List<RoleMatrixRowsInner> rows});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfRoleMatrix.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfRoleMatrix.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfRoleMatrix.copyWith(...)` or call `instanceOfRoleMatrix.copyWith.fieldName(value)` for a single field.
 class _$RoleMatrixCWProxyImpl implements _$RoleMatrixCWProxy {
   const _$RoleMatrixCWProxyImpl(this._value);
 
   final RoleMatrix _value;
 
   @override
-  RoleMatrix rows(List<RoleMatrixRowsInner> rows) => this(rows: rows);
+  RoleMatrix rows(List<RoleMatrixRowsInner> rows) => call(rows: rows);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RoleMatrix(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RoleMatrix(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RoleMatrix(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   RoleMatrix call({Object? rows = const $CopyWithPlaceholder()}) {
     return RoleMatrix(
-      rows: rows == const $CopyWithPlaceholder()
+      rows: rows == const $CopyWithPlaceholder() || rows == null
           ? _value.rows
           // ignore: cast_nullable_to_non_nullable
           : rows as List<RoleMatrixRowsInner>,
@@ -45,7 +50,8 @@ class _$RoleMatrixCWProxyImpl implements _$RoleMatrixCWProxy {
 }
 
 extension $RoleMatrixCopyWith on RoleMatrix {
-  /// Returns a callable class that can be used as follows: `instanceOfRoleMatrix.copyWith(...)` or like so:`instanceOfRoleMatrix.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfRoleMatrix.copyWith(...)` or `instanceOfRoleMatrix.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$RoleMatrixCWProxy get copyWith => _$RoleMatrixCWProxyImpl(this);
 }

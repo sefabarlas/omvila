@@ -9,34 +9,39 @@ part of 'revealed_phone.dart';
 abstract class _$RevealedPhoneCWProxy {
   RevealedPhone phone(String phone);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RevealedPhone(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RevealedPhone(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RevealedPhone(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   RevealedPhone call({String phone});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfRevealedPhone.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfRevealedPhone.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfRevealedPhone.copyWith(...)` or call `instanceOfRevealedPhone.copyWith.fieldName(value)` for a single field.
 class _$RevealedPhoneCWProxyImpl implements _$RevealedPhoneCWProxy {
   const _$RevealedPhoneCWProxyImpl(this._value);
 
   final RevealedPhone _value;
 
   @override
-  RevealedPhone phone(String phone) => this(phone: phone);
+  RevealedPhone phone(String phone) => call(phone: phone);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RevealedPhone(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RevealedPhone(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RevealedPhone(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   RevealedPhone call({Object? phone = const $CopyWithPlaceholder()}) {
     return RevealedPhone(
-      phone: phone == const $CopyWithPlaceholder()
+      phone: phone == const $CopyWithPlaceholder() || phone == null
           ? _value.phone
           // ignore: cast_nullable_to_non_nullable
           : phone as String,
@@ -45,7 +50,8 @@ class _$RevealedPhoneCWProxyImpl implements _$RevealedPhoneCWProxy {
 }
 
 extension $RevealedPhoneCopyWith on RevealedPhone {
-  /// Returns a callable class that can be used as follows: `instanceOfRevealedPhone.copyWith(...)` or like so:`instanceOfRevealedPhone.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfRevealedPhone.copyWith(...)` or `instanceOfRevealedPhone.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$RevealedPhoneCWProxy get copyWith => _$RevealedPhoneCWProxyImpl(this);
 }

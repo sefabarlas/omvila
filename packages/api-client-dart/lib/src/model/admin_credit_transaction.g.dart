@@ -19,12 +19,14 @@ abstract class _$AdminCreditTransactionCWProxy {
 
   AdminCreditTransaction note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditTransaction(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditTransaction(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditTransaction(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminCreditTransaction call({
     String id,
     DateTime occurredUtc,
@@ -35,7 +37,8 @@ abstract class _$AdminCreditTransactionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminCreditTransaction.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminCreditTransaction.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminCreditTransaction.copyWith(...)` or call `instanceOfAdminCreditTransaction.copyWith.fieldName(value)` for a single field.
 class _$AdminCreditTransactionCWProxyImpl
     implements _$AdminCreditTransactionCWProxy {
   const _$AdminCreditTransactionCWProxyImpl(this._value);
@@ -43,32 +46,34 @@ class _$AdminCreditTransactionCWProxyImpl
   final AdminCreditTransaction _value;
 
   @override
-  AdminCreditTransaction id(String id) => this(id: id);
+  AdminCreditTransaction id(String id) => call(id: id);
 
   @override
   AdminCreditTransaction occurredUtc(DateTime occurredUtc) =>
-      this(occurredUtc: occurredUtc);
+      call(occurredUtc: occurredUtc);
 
   @override
-  AdminCreditTransaction type(CreditTransactionType type) => this(type: type);
+  AdminCreditTransaction type(CreditTransactionType type) => call(type: type);
 
   @override
-  AdminCreditTransaction credits(int credits) => this(credits: credits);
+  AdminCreditTransaction credits(int credits) => call(credits: credits);
 
   @override
   AdminCreditTransaction balanceAfter(int balanceAfter) =>
-      this(balanceAfter: balanceAfter);
+      call(balanceAfter: balanceAfter);
 
   @override
-  AdminCreditTransaction note(String? note) => this(note: note);
+  AdminCreditTransaction note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditTransaction(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditTransaction(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditTransaction(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminCreditTransaction call({
     Object? id = const $CopyWithPlaceholder(),
     Object? occurredUtc = const $CopyWithPlaceholder(),
@@ -78,23 +83,25 @@ class _$AdminCreditTransactionCWProxyImpl
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return AdminCreditTransaction(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      occurredUtc: occurredUtc == const $CopyWithPlaceholder()
+      occurredUtc:
+          occurredUtc == const $CopyWithPlaceholder() || occurredUtc == null
           ? _value.occurredUtc
           // ignore: cast_nullable_to_non_nullable
           : occurredUtc as DateTime,
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as CreditTransactionType,
-      credits: credits == const $CopyWithPlaceholder()
+      credits: credits == const $CopyWithPlaceholder() || credits == null
           ? _value.credits
           // ignore: cast_nullable_to_non_nullable
           : credits as int,
-      balanceAfter: balanceAfter == const $CopyWithPlaceholder()
+      balanceAfter:
+          balanceAfter == const $CopyWithPlaceholder() || balanceAfter == null
           ? _value.balanceAfter
           // ignore: cast_nullable_to_non_nullable
           : balanceAfter as int,
@@ -107,7 +114,8 @@ class _$AdminCreditTransactionCWProxyImpl
 }
 
 extension $AdminCreditTransactionCopyWith on AdminCreditTransaction {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminCreditTransaction.copyWith(...)` or like so:`instanceOfAdminCreditTransaction.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminCreditTransaction.copyWith(...)` or `instanceOfAdminCreditTransaction.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminCreditTransactionCWProxy get copyWith =>
       _$AdminCreditTransactionCWProxyImpl(this);

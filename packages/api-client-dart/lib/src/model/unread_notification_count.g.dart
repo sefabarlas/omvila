@@ -9,16 +9,19 @@ part of 'unread_notification_count.dart';
 abstract class _$UnreadNotificationCountCWProxy {
   UnreadNotificationCount unreadCount(int unreadCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `UnreadNotificationCount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UnreadNotificationCount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// UnreadNotificationCount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   UnreadNotificationCount call({int unreadCount});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfUnreadNotificationCount.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfUnreadNotificationCount.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfUnreadNotificationCount.copyWith(...)` or call `instanceOfUnreadNotificationCount.copyWith.fieldName(value)` for a single field.
 class _$UnreadNotificationCountCWProxyImpl
     implements _$UnreadNotificationCountCWProxy {
   const _$UnreadNotificationCountCWProxyImpl(this._value);
@@ -27,20 +30,23 @@ class _$UnreadNotificationCountCWProxyImpl
 
   @override
   UnreadNotificationCount unreadCount(int unreadCount) =>
-      this(unreadCount: unreadCount);
+      call(unreadCount: unreadCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `UnreadNotificationCount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UnreadNotificationCount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// UnreadNotificationCount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   UnreadNotificationCount call({
     Object? unreadCount = const $CopyWithPlaceholder(),
   }) {
     return UnreadNotificationCount(
-      unreadCount: unreadCount == const $CopyWithPlaceholder()
+      unreadCount:
+          unreadCount == const $CopyWithPlaceholder() || unreadCount == null
           ? _value.unreadCount
           // ignore: cast_nullable_to_non_nullable
           : unreadCount as int,
@@ -49,7 +55,8 @@ class _$UnreadNotificationCountCWProxyImpl
 }
 
 extension $UnreadNotificationCountCopyWith on UnreadNotificationCount {
-  /// Returns a callable class that can be used as follows: `instanceOfUnreadNotificationCount.copyWith(...)` or like so:`instanceOfUnreadNotificationCount.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfUnreadNotificationCount.copyWith(...)` or `instanceOfUnreadNotificationCount.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$UnreadNotificationCountCWProxy get copyWith =>
       _$UnreadNotificationCountCWProxyImpl(this);

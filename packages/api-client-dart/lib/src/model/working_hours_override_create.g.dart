@@ -19,12 +19,14 @@ abstract class _$WorkingHoursOverrideCreateCWProxy {
 
   WorkingHoursOverrideCreate note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WorkingHoursOverrideCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WorkingHoursOverrideCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WorkingHoursOverrideCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WorkingHoursOverrideCreate call({
     DateTime fromDate,
     DateTime? toDate,
@@ -35,7 +37,8 @@ abstract class _$WorkingHoursOverrideCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWorkingHoursOverrideCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWorkingHoursOverrideCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWorkingHoursOverrideCreate.copyWith(...)` or call `instanceOfWorkingHoursOverrideCreate.copyWith.fieldName(value)` for a single field.
 class _$WorkingHoursOverrideCreateCWProxyImpl
     implements _$WorkingHoursOverrideCreateCWProxy {
   const _$WorkingHoursOverrideCreateCWProxyImpl(this._value);
@@ -44,33 +47,35 @@ class _$WorkingHoursOverrideCreateCWProxyImpl
 
   @override
   WorkingHoursOverrideCreate fromDate(DateTime fromDate) =>
-      this(fromDate: fromDate);
+      call(fromDate: fromDate);
 
   @override
-  WorkingHoursOverrideCreate toDate(DateTime? toDate) => this(toDate: toDate);
+  WorkingHoursOverrideCreate toDate(DateTime? toDate) => call(toDate: toDate);
 
   @override
   WorkingHoursOverrideCreate kind(WorkingHoursOverrideCreateKindEnum kind) =>
-      this(kind: kind);
+      call(kind: kind);
 
   @override
   WorkingHoursOverrideCreate isClosed(bool isClosed) =>
-      this(isClosed: isClosed);
+      call(isClosed: isClosed);
 
   @override
   WorkingHoursOverrideCreate intervals(List<TimeInterval>? intervals) =>
-      this(intervals: intervals);
+      call(intervals: intervals);
 
   @override
-  WorkingHoursOverrideCreate note(String? note) => this(note: note);
+  WorkingHoursOverrideCreate note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WorkingHoursOverrideCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WorkingHoursOverrideCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WorkingHoursOverrideCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WorkingHoursOverrideCreate call({
     Object? fromDate = const $CopyWithPlaceholder(),
     Object? toDate = const $CopyWithPlaceholder(),
@@ -80,7 +85,7 @@ class _$WorkingHoursOverrideCreateCWProxyImpl
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return WorkingHoursOverrideCreate(
-      fromDate: fromDate == const $CopyWithPlaceholder()
+      fromDate: fromDate == const $CopyWithPlaceholder() || fromDate == null
           ? _value.fromDate
           // ignore: cast_nullable_to_non_nullable
           : fromDate as DateTime,
@@ -88,11 +93,11 @@ class _$WorkingHoursOverrideCreateCWProxyImpl
           ? _value.toDate
           // ignore: cast_nullable_to_non_nullable
           : toDate as DateTime?,
-      kind: kind == const $CopyWithPlaceholder()
+      kind: kind == const $CopyWithPlaceholder() || kind == null
           ? _value.kind
           // ignore: cast_nullable_to_non_nullable
           : kind as WorkingHoursOverrideCreateKindEnum,
-      isClosed: isClosed == const $CopyWithPlaceholder()
+      isClosed: isClosed == const $CopyWithPlaceholder() || isClosed == null
           ? _value.isClosed
           // ignore: cast_nullable_to_non_nullable
           : isClosed as bool,
@@ -109,7 +114,8 @@ class _$WorkingHoursOverrideCreateCWProxyImpl
 }
 
 extension $WorkingHoursOverrideCreateCopyWith on WorkingHoursOverrideCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfWorkingHoursOverrideCreate.copyWith(...)` or like so:`instanceOfWorkingHoursOverrideCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWorkingHoursOverrideCreate.copyWith(...)` or `instanceOfWorkingHoursOverrideCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WorkingHoursOverrideCreateCWProxy get copyWith =>
       _$WorkingHoursOverrideCreateCWProxyImpl(this);

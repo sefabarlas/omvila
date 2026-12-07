@@ -13,12 +13,14 @@ abstract class _$OmvilaBankAccountCWProxy {
 
   OmvilaBankAccount bankName(String? bankName);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OmvilaBankAccount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OmvilaBankAccount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OmvilaBankAccount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   OmvilaBankAccount call({
     String accountHolderName,
     String iban,
@@ -26,7 +28,8 @@ abstract class _$OmvilaBankAccountCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfOmvilaBankAccount.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfOmvilaBankAccount.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfOmvilaBankAccount.copyWith(...)` or call `instanceOfOmvilaBankAccount.copyWith.fieldName(value)` for a single field.
 class _$OmvilaBankAccountCWProxyImpl implements _$OmvilaBankAccountCWProxy {
   const _$OmvilaBankAccountCWProxyImpl(this._value);
 
@@ -34,32 +37,36 @@ class _$OmvilaBankAccountCWProxyImpl implements _$OmvilaBankAccountCWProxy {
 
   @override
   OmvilaBankAccount accountHolderName(String accountHolderName) =>
-      this(accountHolderName: accountHolderName);
+      call(accountHolderName: accountHolderName);
 
   @override
-  OmvilaBankAccount iban(String iban) => this(iban: iban);
+  OmvilaBankAccount iban(String iban) => call(iban: iban);
 
   @override
-  OmvilaBankAccount bankName(String? bankName) => this(bankName: bankName);
+  OmvilaBankAccount bankName(String? bankName) => call(bankName: bankName);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OmvilaBankAccount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OmvilaBankAccount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OmvilaBankAccount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   OmvilaBankAccount call({
     Object? accountHolderName = const $CopyWithPlaceholder(),
     Object? iban = const $CopyWithPlaceholder(),
     Object? bankName = const $CopyWithPlaceholder(),
   }) {
     return OmvilaBankAccount(
-      accountHolderName: accountHolderName == const $CopyWithPlaceholder()
+      accountHolderName:
+          accountHolderName == const $CopyWithPlaceholder() ||
+              accountHolderName == null
           ? _value.accountHolderName
           // ignore: cast_nullable_to_non_nullable
           : accountHolderName as String,
-      iban: iban == const $CopyWithPlaceholder()
+      iban: iban == const $CopyWithPlaceholder() || iban == null
           ? _value.iban
           // ignore: cast_nullable_to_non_nullable
           : iban as String,
@@ -72,7 +79,8 @@ class _$OmvilaBankAccountCWProxyImpl implements _$OmvilaBankAccountCWProxy {
 }
 
 extension $OmvilaBankAccountCopyWith on OmvilaBankAccount {
-  /// Returns a callable class that can be used as follows: `instanceOfOmvilaBankAccount.copyWith(...)` or like so:`instanceOfOmvilaBankAccount.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfOmvilaBankAccount.copyWith(...)` or `instanceOfOmvilaBankAccount.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$OmvilaBankAccountCWProxy get copyWith =>
       _$OmvilaBankAccountCWProxyImpl(this);

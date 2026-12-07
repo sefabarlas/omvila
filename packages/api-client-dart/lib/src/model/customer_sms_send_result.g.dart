@@ -13,12 +13,14 @@ abstract class _$CustomerSmsSendResultCWProxy {
 
   CustomerSmsSendResult deferredUntilUtc(DateTime? deferredUntilUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsSendResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsSendResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsSendResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerSmsSendResult call({
     CustomerSmsTemplate template,
     String appointmentId,
@@ -26,7 +28,8 @@ abstract class _$CustomerSmsSendResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerSmsSendResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerSmsSendResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerSmsSendResult.copyWith(...)` or call `instanceOfCustomerSmsSendResult.copyWith.fieldName(value)` for a single field.
 class _$CustomerSmsSendResultCWProxyImpl
     implements _$CustomerSmsSendResultCWProxy {
   const _$CustomerSmsSendResultCWProxyImpl(this._value);
@@ -35,34 +38,37 @@ class _$CustomerSmsSendResultCWProxyImpl
 
   @override
   CustomerSmsSendResult template(CustomerSmsTemplate template) =>
-      this(template: template);
+      call(template: template);
 
   @override
   CustomerSmsSendResult appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   CustomerSmsSendResult deferredUntilUtc(DateTime? deferredUntilUtc) =>
-      this(deferredUntilUtc: deferredUntilUtc);
+      call(deferredUntilUtc: deferredUntilUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsSendResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsSendResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsSendResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerSmsSendResult call({
     Object? template = const $CopyWithPlaceholder(),
     Object? appointmentId = const $CopyWithPlaceholder(),
     Object? deferredUntilUtc = const $CopyWithPlaceholder(),
   }) {
     return CustomerSmsSendResult(
-      template: template == const $CopyWithPlaceholder()
+      template: template == const $CopyWithPlaceholder() || template == null
           ? _value.template
           // ignore: cast_nullable_to_non_nullable
           : template as CustomerSmsTemplate,
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
@@ -75,7 +81,8 @@ class _$CustomerSmsSendResultCWProxyImpl
 }
 
 extension $CustomerSmsSendResultCopyWith on CustomerSmsSendResult {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerSmsSendResult.copyWith(...)` or like so:`instanceOfCustomerSmsSendResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerSmsSendResult.copyWith(...)` or `instanceOfCustomerSmsSendResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerSmsSendResultCWProxy get copyWith =>
       _$CustomerSmsSendResultCWProxyImpl(this);

@@ -13,12 +13,14 @@ abstract class _$PrivacySettingsStandardNoticeCWProxy {
 
   PrivacySettingsStandardNotice text(String text);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PrivacySettingsStandardNotice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PrivacySettingsStandardNotice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PrivacySettingsStandardNotice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PrivacySettingsStandardNotice call({
     String version,
     DateTime updatedOn,
@@ -26,7 +28,8 @@ abstract class _$PrivacySettingsStandardNoticeCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPrivacySettingsStandardNotice.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPrivacySettingsStandardNotice.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPrivacySettingsStandardNotice.copyWith(...)` or call `instanceOfPrivacySettingsStandardNotice.copyWith.fieldName(value)` for a single field.
 class _$PrivacySettingsStandardNoticeCWProxyImpl
     implements _$PrivacySettingsStandardNoticeCWProxy {
   const _$PrivacySettingsStandardNoticeCWProxyImpl(this._value);
@@ -35,37 +38,39 @@ class _$PrivacySettingsStandardNoticeCWProxyImpl
 
   @override
   PrivacySettingsStandardNotice version(String version) =>
-      this(version: version);
+      call(version: version);
 
   @override
   PrivacySettingsStandardNotice updatedOn(DateTime updatedOn) =>
-      this(updatedOn: updatedOn);
+      call(updatedOn: updatedOn);
 
   @override
-  PrivacySettingsStandardNotice text(String text) => this(text: text);
+  PrivacySettingsStandardNotice text(String text) => call(text: text);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PrivacySettingsStandardNotice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PrivacySettingsStandardNotice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PrivacySettingsStandardNotice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PrivacySettingsStandardNotice call({
     Object? version = const $CopyWithPlaceholder(),
     Object? updatedOn = const $CopyWithPlaceholder(),
     Object? text = const $CopyWithPlaceholder(),
   }) {
     return PrivacySettingsStandardNotice(
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
-      updatedOn: updatedOn == const $CopyWithPlaceholder()
+      updatedOn: updatedOn == const $CopyWithPlaceholder() || updatedOn == null
           ? _value.updatedOn
           // ignore: cast_nullable_to_non_nullable
           : updatedOn as DateTime,
-      text: text == const $CopyWithPlaceholder()
+      text: text == const $CopyWithPlaceholder() || text == null
           ? _value.text
           // ignore: cast_nullable_to_non_nullable
           : text as String,
@@ -75,7 +80,8 @@ class _$PrivacySettingsStandardNoticeCWProxyImpl
 
 extension $PrivacySettingsStandardNoticeCopyWith
     on PrivacySettingsStandardNotice {
-  /// Returns a callable class that can be used as follows: `instanceOfPrivacySettingsStandardNotice.copyWith(...)` or like so:`instanceOfPrivacySettingsStandardNotice.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPrivacySettingsStandardNotice.copyWith(...)` or `instanceOfPrivacySettingsStandardNotice.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PrivacySettingsStandardNoticeCWProxy get copyWith =>
       _$PrivacySettingsStandardNoticeCWProxyImpl(this);

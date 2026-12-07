@@ -27,12 +27,14 @@ abstract class _$WalkInQueueCWProxy {
 
   WalkInQueue nextQueueNumber(int nextQueueNumber);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInQueue(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInQueue(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInQueue(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WalkInQueue call({
     String branchId,
     DateTime date,
@@ -47,54 +49,57 @@ abstract class _$WalkInQueueCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWalkInQueue.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWalkInQueue.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWalkInQueue.copyWith(...)` or call `instanceOfWalkInQueue.copyWith.fieldName(value)` for a single field.
 class _$WalkInQueueCWProxyImpl implements _$WalkInQueueCWProxy {
   const _$WalkInQueueCWProxyImpl(this._value);
 
   final WalkInQueue _value;
 
   @override
-  WalkInQueue branchId(String branchId) => this(branchId: branchId);
+  WalkInQueue branchId(String branchId) => call(branchId: branchId);
 
   @override
-  WalkInQueue date(DateTime date) => this(date: date);
+  WalkInQueue date(DateTime date) => call(date: date);
 
   @override
-  WalkInQueue timeZone(String timeZone) => this(timeZone: timeZone);
+  WalkInQueue timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
   WalkInQueue generatedUtc(DateTime generatedUtc) =>
-      this(generatedUtc: generatedUtc);
+      call(generatedUtc: generatedUtc);
 
   @override
-  WalkInQueue items(List<WalkInTicketView> items) => this(items: items);
+  WalkInQueue items(List<WalkInTicketView> items) => call(items: items);
 
   @override
   WalkInQueue waitingCount(int waitingCount) =>
-      this(waitingCount: waitingCount);
+      call(waitingCount: waitingCount);
 
   @override
   WalkInQueue oldestJoinedUtc(DateTime? oldestJoinedUtc) =>
-      this(oldestJoinedUtc: oldestJoinedUtc);
+      call(oldestJoinedUtc: oldestJoinedUtc);
 
   @override
   WalkInQueue estimatedWaitMinutesForNew(int? estimatedWaitMinutesForNew) =>
-      this(estimatedWaitMinutesForNew: estimatedWaitMinutesForNew);
+      call(estimatedWaitMinutesForNew: estimatedWaitMinutesForNew);
 
   @override
-  WalkInQueue servedCount(int servedCount) => this(servedCount: servedCount);
+  WalkInQueue servedCount(int servedCount) => call(servedCount: servedCount);
 
   @override
   WalkInQueue nextQueueNumber(int nextQueueNumber) =>
-      this(nextQueueNumber: nextQueueNumber);
+      call(nextQueueNumber: nextQueueNumber);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInQueue(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInQueue(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInQueue(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WalkInQueue call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? date = const $CopyWithPlaceholder(),
@@ -108,27 +113,29 @@ class _$WalkInQueueCWProxyImpl implements _$WalkInQueueCWProxy {
     Object? nextQueueNumber = const $CopyWithPlaceholder(),
   }) {
     return WalkInQueue(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      generatedUtc: generatedUtc == const $CopyWithPlaceholder()
+      generatedUtc:
+          generatedUtc == const $CopyWithPlaceholder() || generatedUtc == null
           ? _value.generatedUtc
           // ignore: cast_nullable_to_non_nullable
           : generatedUtc as DateTime,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<WalkInTicketView>,
-      waitingCount: waitingCount == const $CopyWithPlaceholder()
+      waitingCount:
+          waitingCount == const $CopyWithPlaceholder() || waitingCount == null
           ? _value.waitingCount
           // ignore: cast_nullable_to_non_nullable
           : waitingCount as int,
@@ -141,11 +148,14 @@ class _$WalkInQueueCWProxyImpl implements _$WalkInQueueCWProxy {
           ? _value.estimatedWaitMinutesForNew
           // ignore: cast_nullable_to_non_nullable
           : estimatedWaitMinutesForNew as int?,
-      servedCount: servedCount == const $CopyWithPlaceholder()
+      servedCount:
+          servedCount == const $CopyWithPlaceholder() || servedCount == null
           ? _value.servedCount
           // ignore: cast_nullable_to_non_nullable
           : servedCount as int,
-      nextQueueNumber: nextQueueNumber == const $CopyWithPlaceholder()
+      nextQueueNumber:
+          nextQueueNumber == const $CopyWithPlaceholder() ||
+              nextQueueNumber == null
           ? _value.nextQueueNumber
           // ignore: cast_nullable_to_non_nullable
           : nextQueueNumber as int,
@@ -154,7 +164,8 @@ class _$WalkInQueueCWProxyImpl implements _$WalkInQueueCWProxy {
 }
 
 extension $WalkInQueueCopyWith on WalkInQueue {
-  /// Returns a callable class that can be used as follows: `instanceOfWalkInQueue.copyWith(...)` or like so:`instanceOfWalkInQueue.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWalkInQueue.copyWith(...)` or `instanceOfWalkInQueue.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WalkInQueueCWProxy get copyWith => _$WalkInQueueCWProxyImpl(this);
 }

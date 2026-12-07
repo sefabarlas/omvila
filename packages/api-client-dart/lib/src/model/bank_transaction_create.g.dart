@@ -17,12 +17,14 @@ abstract class _$BankTransactionCreateCWProxy {
 
   BankTransactionCreate bankReference(String bankReference);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankTransactionCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankTransactionCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankTransactionCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BankTransactionCreate call({
     DateTime valueDate,
     Money amount,
@@ -32,7 +34,8 @@ abstract class _$BankTransactionCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBankTransactionCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBankTransactionCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBankTransactionCreate.copyWith(...)` or call `instanceOfBankTransactionCreate.copyWith.fieldName(value)` for a single field.
 class _$BankTransactionCreateCWProxyImpl
     implements _$BankTransactionCreateCWProxy {
   const _$BankTransactionCreateCWProxyImpl(this._value);
@@ -41,30 +44,32 @@ class _$BankTransactionCreateCWProxyImpl
 
   @override
   BankTransactionCreate valueDate(DateTime valueDate) =>
-      this(valueDate: valueDate);
+      call(valueDate: valueDate);
 
   @override
-  BankTransactionCreate amount(Money amount) => this(amount: amount);
+  BankTransactionCreate amount(Money amount) => call(amount: amount);
 
   @override
   BankTransactionCreate senderName(String senderName) =>
-      this(senderName: senderName);
+      call(senderName: senderName);
 
   @override
   BankTransactionCreate description(String? description) =>
-      this(description: description);
+      call(description: description);
 
   @override
   BankTransactionCreate bankReference(String bankReference) =>
-      this(bankReference: bankReference);
+      call(bankReference: bankReference);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankTransactionCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankTransactionCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankTransactionCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BankTransactionCreate call({
     Object? valueDate = const $CopyWithPlaceholder(),
     Object? amount = const $CopyWithPlaceholder(),
@@ -73,15 +78,16 @@ class _$BankTransactionCreateCWProxyImpl
     Object? bankReference = const $CopyWithPlaceholder(),
   }) {
     return BankTransactionCreate(
-      valueDate: valueDate == const $CopyWithPlaceholder()
+      valueDate: valueDate == const $CopyWithPlaceholder() || valueDate == null
           ? _value.valueDate
           // ignore: cast_nullable_to_non_nullable
           : valueDate as DateTime,
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
-      senderName: senderName == const $CopyWithPlaceholder()
+      senderName:
+          senderName == const $CopyWithPlaceholder() || senderName == null
           ? _value.senderName
           // ignore: cast_nullable_to_non_nullable
           : senderName as String,
@@ -89,7 +95,8 @@ class _$BankTransactionCreateCWProxyImpl
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String?,
-      bankReference: bankReference == const $CopyWithPlaceholder()
+      bankReference:
+          bankReference == const $CopyWithPlaceholder() || bankReference == null
           ? _value.bankReference
           // ignore: cast_nullable_to_non_nullable
           : bankReference as String,
@@ -98,7 +105,8 @@ class _$BankTransactionCreateCWProxyImpl
 }
 
 extension $BankTransactionCreateCopyWith on BankTransactionCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfBankTransactionCreate.copyWith(...)` or like so:`instanceOfBankTransactionCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBankTransactionCreate.copyWith(...)` or `instanceOfBankTransactionCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BankTransactionCreateCWProxy get copyWith =>
       _$BankTransactionCreateCWProxyImpl(this);

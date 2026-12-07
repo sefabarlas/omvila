@@ -15,12 +15,14 @@ abstract class _$PublicWaitlistJoinCWProxy {
 
   PublicWaitlistJoin privacyNoticeVersion(String privacyNoticeVersion);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistJoin(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistJoin(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistJoin(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicWaitlistJoin call({
     WaitlistPreferences preferences,
     String fullName,
@@ -29,7 +31,8 @@ abstract class _$PublicWaitlistJoinCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicWaitlistJoin.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicWaitlistJoin.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicWaitlistJoin.copyWith(...)` or call `instanceOfPublicWaitlistJoin.copyWith.fieldName(value)` for a single field.
 class _$PublicWaitlistJoinCWProxyImpl implements _$PublicWaitlistJoinCWProxy {
   const _$PublicWaitlistJoinCWProxyImpl(this._value);
 
@@ -37,27 +40,29 @@ class _$PublicWaitlistJoinCWProxyImpl implements _$PublicWaitlistJoinCWProxy {
 
   @override
   PublicWaitlistJoin preferences(WaitlistPreferences preferences) =>
-      this(preferences: preferences);
+      call(preferences: preferences);
 
   @override
-  PublicWaitlistJoin fullName(String fullName) => this(fullName: fullName);
+  PublicWaitlistJoin fullName(String fullName) => call(fullName: fullName);
 
   @override
   PublicWaitlistJoin privacyNoticeAcknowledged(
     bool privacyNoticeAcknowledged,
-  ) => this(privacyNoticeAcknowledged: privacyNoticeAcknowledged);
+  ) => call(privacyNoticeAcknowledged: privacyNoticeAcknowledged);
 
   @override
   PublicWaitlistJoin privacyNoticeVersion(String privacyNoticeVersion) =>
-      this(privacyNoticeVersion: privacyNoticeVersion);
+      call(privacyNoticeVersion: privacyNoticeVersion);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistJoin(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistJoin(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistJoin(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicWaitlistJoin call({
     Object? preferences = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -65,20 +70,24 @@ class _$PublicWaitlistJoinCWProxyImpl implements _$PublicWaitlistJoinCWProxy {
     Object? privacyNoticeVersion = const $CopyWithPlaceholder(),
   }) {
     return PublicWaitlistJoin(
-      preferences: preferences == const $CopyWithPlaceholder()
+      preferences:
+          preferences == const $CopyWithPlaceholder() || preferences == null
           ? _value.preferences
           // ignore: cast_nullable_to_non_nullable
           : preferences as WaitlistPreferences,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
       privacyNoticeAcknowledged:
-          privacyNoticeAcknowledged == const $CopyWithPlaceholder()
+          privacyNoticeAcknowledged == const $CopyWithPlaceholder() ||
+              privacyNoticeAcknowledged == null
           ? _value.privacyNoticeAcknowledged
           // ignore: cast_nullable_to_non_nullable
           : privacyNoticeAcknowledged as bool,
-      privacyNoticeVersion: privacyNoticeVersion == const $CopyWithPlaceholder()
+      privacyNoticeVersion:
+          privacyNoticeVersion == const $CopyWithPlaceholder() ||
+              privacyNoticeVersion == null
           ? _value.privacyNoticeVersion
           // ignore: cast_nullable_to_non_nullable
           : privacyNoticeVersion as String,
@@ -87,7 +96,8 @@ class _$PublicWaitlistJoinCWProxyImpl implements _$PublicWaitlistJoinCWProxy {
 }
 
 extension $PublicWaitlistJoinCopyWith on PublicWaitlistJoin {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicWaitlistJoin.copyWith(...)` or like so:`instanceOfPublicWaitlistJoin.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicWaitlistJoin.copyWith(...)` or `instanceOfPublicWaitlistJoin.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicWaitlistJoinCWProxy get copyWith =>
       _$PublicWaitlistJoinCWProxyImpl(this);

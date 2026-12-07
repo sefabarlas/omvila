@@ -39,12 +39,14 @@ abstract class _$WaitlistEntryViewCWProxy {
 
   WaitlistEntryView version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistEntryView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistEntryView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistEntryView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WaitlistEntryView call({
     String id,
     String branchId,
@@ -65,75 +67,78 @@ abstract class _$WaitlistEntryViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWaitlistEntryView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWaitlistEntryView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWaitlistEntryView.copyWith(...)` or call `instanceOfWaitlistEntryView.copyWith.fieldName(value)` for a single field.
 class _$WaitlistEntryViewCWProxyImpl implements _$WaitlistEntryViewCWProxy {
   const _$WaitlistEntryViewCWProxyImpl(this._value);
 
   final WaitlistEntryView _value;
 
   @override
-  WaitlistEntryView id(String id) => this(id: id);
+  WaitlistEntryView id(String id) => call(id: id);
 
   @override
-  WaitlistEntryView branchId(String branchId) => this(branchId: branchId);
+  WaitlistEntryView branchId(String branchId) => call(branchId: branchId);
 
   @override
-  WaitlistEntryView status(WaitlistEntryStatus status) => this(status: status);
+  WaitlistEntryView status(WaitlistEntryStatus status) => call(status: status);
 
   @override
-  WaitlistEntryView customer(CustomerRef customer) => this(customer: customer);
+  WaitlistEntryView customer(CustomerRef customer) => call(customer: customer);
 
   @override
   WaitlistEntryView serviceIds(List<String> serviceIds) =>
-      this(serviceIds: serviceIds);
+      call(serviceIds: serviceIds);
 
   @override
   WaitlistEntryView serviceNames(List<String> serviceNames) =>
-      this(serviceNames: serviceNames);
+      call(serviceNames: serviceNames);
 
   @override
   WaitlistEntryView preferredStaffId(String? preferredStaffId) =>
-      this(preferredStaffId: preferredStaffId);
+      call(preferredStaffId: preferredStaffId);
 
   @override
   WaitlistEntryView preferredStaffName(String? preferredStaffName) =>
-      this(preferredStaffName: preferredStaffName);
+      call(preferredStaffName: preferredStaffName);
 
   @override
   WaitlistEntryView acceptOtherStaff(bool acceptOtherStaff) =>
-      this(acceptOtherStaff: acceptOtherStaff);
+      call(acceptOtherStaff: acceptOtherStaff);
 
   @override
-  WaitlistEntryView dates(List<DateTime> dates) => this(dates: dates);
+  WaitlistEntryView dates(List<DateTime> dates) => call(dates: dates);
 
   @override
   WaitlistEntryView timeWindows(List<WaitlistTimeWindow> timeWindows) =>
-      this(timeWindows: timeWindows);
+      call(timeWindows: timeWindows);
 
   @override
-  WaitlistEntryView note(String? note) => this(note: note);
+  WaitlistEntryView note(String? note) => call(note: note);
 
   @override
-  WaitlistEntryView joinedUtc(DateTime joinedUtc) => this(joinedUtc: joinedUtc);
+  WaitlistEntryView joinedUtc(DateTime joinedUtc) => call(joinedUtc: joinedUtc);
 
   @override
   WaitlistEntryView source_(WaitlistEntryViewSource_Enum source_) =>
-      this(source_: source_);
+      call(source_: source_);
 
   @override
   WaitlistEntryView pendingOffer(WaitlistOfferView? pendingOffer) =>
-      this(pendingOffer: pendingOffer);
+      call(pendingOffer: pendingOffer);
 
   @override
-  WaitlistEntryView version(String version) => this(version: version);
+  WaitlistEntryView version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistEntryView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistEntryView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistEntryView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WaitlistEntryView call({
     Object? id = const $CopyWithPlaceholder(),
     Object? branchId = const $CopyWithPlaceholder(),
@@ -153,27 +158,29 @@ class _$WaitlistEntryViewCWProxyImpl implements _$WaitlistEntryViewCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return WaitlistEntryView(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as WaitlistEntryStatus,
-      customer: customer == const $CopyWithPlaceholder()
+      customer: customer == const $CopyWithPlaceholder() || customer == null
           ? _value.customer
           // ignore: cast_nullable_to_non_nullable
           : customer as CustomerRef,
-      serviceIds: serviceIds == const $CopyWithPlaceholder()
+      serviceIds:
+          serviceIds == const $CopyWithPlaceholder() || serviceIds == null
           ? _value.serviceIds
           // ignore: cast_nullable_to_non_nullable
           : serviceIds as List<String>,
-      serviceNames: serviceNames == const $CopyWithPlaceholder()
+      serviceNames:
+          serviceNames == const $CopyWithPlaceholder() || serviceNames == null
           ? _value.serviceNames
           // ignore: cast_nullable_to_non_nullable
           : serviceNames as List<String>,
@@ -185,15 +192,18 @@ class _$WaitlistEntryViewCWProxyImpl implements _$WaitlistEntryViewCWProxy {
           ? _value.preferredStaffName
           // ignore: cast_nullable_to_non_nullable
           : preferredStaffName as String?,
-      acceptOtherStaff: acceptOtherStaff == const $CopyWithPlaceholder()
+      acceptOtherStaff:
+          acceptOtherStaff == const $CopyWithPlaceholder() ||
+              acceptOtherStaff == null
           ? _value.acceptOtherStaff
           // ignore: cast_nullable_to_non_nullable
           : acceptOtherStaff as bool,
-      dates: dates == const $CopyWithPlaceholder()
+      dates: dates == const $CopyWithPlaceholder() || dates == null
           ? _value.dates
           // ignore: cast_nullable_to_non_nullable
           : dates as List<DateTime>,
-      timeWindows: timeWindows == const $CopyWithPlaceholder()
+      timeWindows:
+          timeWindows == const $CopyWithPlaceholder() || timeWindows == null
           ? _value.timeWindows
           // ignore: cast_nullable_to_non_nullable
           : timeWindows as List<WaitlistTimeWindow>,
@@ -201,11 +211,11 @@ class _$WaitlistEntryViewCWProxyImpl implements _$WaitlistEntryViewCWProxy {
           ? _value.note
           // ignore: cast_nullable_to_non_nullable
           : note as String?,
-      joinedUtc: joinedUtc == const $CopyWithPlaceholder()
+      joinedUtc: joinedUtc == const $CopyWithPlaceholder() || joinedUtc == null
           ? _value.joinedUtc
           // ignore: cast_nullable_to_non_nullable
           : joinedUtc as DateTime,
-      source_: source_ == const $CopyWithPlaceholder()
+      source_: source_ == const $CopyWithPlaceholder() || source_ == null
           ? _value.source_
           // ignore: cast_nullable_to_non_nullable
           : source_ as WaitlistEntryViewSource_Enum,
@@ -213,7 +223,7 @@ class _$WaitlistEntryViewCWProxyImpl implements _$WaitlistEntryViewCWProxy {
           ? _value.pendingOffer
           // ignore: cast_nullable_to_non_nullable
           : pendingOffer as WaitlistOfferView?,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -222,7 +232,8 @@ class _$WaitlistEntryViewCWProxyImpl implements _$WaitlistEntryViewCWProxy {
 }
 
 extension $WaitlistEntryViewCopyWith on WaitlistEntryView {
-  /// Returns a callable class that can be used as follows: `instanceOfWaitlistEntryView.copyWith(...)` or like so:`instanceOfWaitlistEntryView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWaitlistEntryView.copyWith(...)` or `instanceOfWaitlistEntryView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WaitlistEntryViewCWProxy get copyWith =>
       _$WaitlistEntryViewCWProxyImpl(this);

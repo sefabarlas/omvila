@@ -17,12 +17,14 @@ abstract class _$RoleMatrixRowsInnerCWProxy {
 
   RoleMatrixRowsInner staff(RoleAccessLevel staff);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RoleMatrixRowsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RoleMatrixRowsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RoleMatrixRowsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   RoleMatrixRowsInner call({
     RoleMatrixRowsInnerGroupEnum group,
     List<String> permissions,
@@ -32,7 +34,8 @@ abstract class _$RoleMatrixRowsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfRoleMatrixRowsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfRoleMatrixRowsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfRoleMatrixRowsInner.copyWith(...)` or call `instanceOfRoleMatrixRowsInner.copyWith.fieldName(value)` for a single field.
 class _$RoleMatrixRowsInnerCWProxyImpl implements _$RoleMatrixRowsInnerCWProxy {
   const _$RoleMatrixRowsInnerCWProxyImpl(this._value);
 
@@ -40,29 +43,31 @@ class _$RoleMatrixRowsInnerCWProxyImpl implements _$RoleMatrixRowsInnerCWProxy {
 
   @override
   RoleMatrixRowsInner group(RoleMatrixRowsInnerGroupEnum group) =>
-      this(group: group);
+      call(group: group);
 
   @override
   RoleMatrixRowsInner permissions(List<String> permissions) =>
-      this(permissions: permissions);
+      call(permissions: permissions);
 
   @override
-  RoleMatrixRowsInner owner(RoleAccessLevel owner) => this(owner: owner);
+  RoleMatrixRowsInner owner(RoleAccessLevel owner) => call(owner: owner);
 
   @override
   RoleMatrixRowsInner branchManager(RoleAccessLevel branchManager) =>
-      this(branchManager: branchManager);
+      call(branchManager: branchManager);
 
   @override
-  RoleMatrixRowsInner staff(RoleAccessLevel staff) => this(staff: staff);
+  RoleMatrixRowsInner staff(RoleAccessLevel staff) => call(staff: staff);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RoleMatrixRowsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RoleMatrixRowsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RoleMatrixRowsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   RoleMatrixRowsInner call({
     Object? group = const $CopyWithPlaceholder(),
     Object? permissions = const $CopyWithPlaceholder(),
@@ -71,23 +76,25 @@ class _$RoleMatrixRowsInnerCWProxyImpl implements _$RoleMatrixRowsInnerCWProxy {
     Object? staff = const $CopyWithPlaceholder(),
   }) {
     return RoleMatrixRowsInner(
-      group: group == const $CopyWithPlaceholder()
+      group: group == const $CopyWithPlaceholder() || group == null
           ? _value.group
           // ignore: cast_nullable_to_non_nullable
           : group as RoleMatrixRowsInnerGroupEnum,
-      permissions: permissions == const $CopyWithPlaceholder()
+      permissions:
+          permissions == const $CopyWithPlaceholder() || permissions == null
           ? _value.permissions
           // ignore: cast_nullable_to_non_nullable
           : permissions as List<String>,
-      owner: owner == const $CopyWithPlaceholder()
+      owner: owner == const $CopyWithPlaceholder() || owner == null
           ? _value.owner
           // ignore: cast_nullable_to_non_nullable
           : owner as RoleAccessLevel,
-      branchManager: branchManager == const $CopyWithPlaceholder()
+      branchManager:
+          branchManager == const $CopyWithPlaceholder() || branchManager == null
           ? _value.branchManager
           // ignore: cast_nullable_to_non_nullable
           : branchManager as RoleAccessLevel,
-      staff: staff == const $CopyWithPlaceholder()
+      staff: staff == const $CopyWithPlaceholder() || staff == null
           ? _value.staff
           // ignore: cast_nullable_to_non_nullable
           : staff as RoleAccessLevel,
@@ -96,7 +103,8 @@ class _$RoleMatrixRowsInnerCWProxyImpl implements _$RoleMatrixRowsInnerCWProxy {
 }
 
 extension $RoleMatrixRowsInnerCopyWith on RoleMatrixRowsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfRoleMatrixRowsInner.copyWith(...)` or like so:`instanceOfRoleMatrixRowsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfRoleMatrixRowsInner.copyWith(...)` or `instanceOfRoleMatrixRowsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$RoleMatrixRowsInnerCWProxy get copyWith =>
       _$RoleMatrixRowsInnerCWProxyImpl(this);

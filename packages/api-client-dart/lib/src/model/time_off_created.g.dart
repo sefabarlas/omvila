@@ -13,49 +13,56 @@ abstract class _$TimeOffCreatedCWProxy {
     List<CalendarAppointment> affectedAppointments,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeOffCreated(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeOffCreated(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeOffCreated(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TimeOffCreated call({
     TimeOff timeOff,
     List<CalendarAppointment> affectedAppointments,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTimeOffCreated.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTimeOffCreated.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTimeOffCreated.copyWith(...)` or call `instanceOfTimeOffCreated.copyWith.fieldName(value)` for a single field.
 class _$TimeOffCreatedCWProxyImpl implements _$TimeOffCreatedCWProxy {
   const _$TimeOffCreatedCWProxyImpl(this._value);
 
   final TimeOffCreated _value;
 
   @override
-  TimeOffCreated timeOff(TimeOff timeOff) => this(timeOff: timeOff);
+  TimeOffCreated timeOff(TimeOff timeOff) => call(timeOff: timeOff);
 
   @override
   TimeOffCreated affectedAppointments(
     List<CalendarAppointment> affectedAppointments,
-  ) => this(affectedAppointments: affectedAppointments);
+  ) => call(affectedAppointments: affectedAppointments);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeOffCreated(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeOffCreated(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeOffCreated(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TimeOffCreated call({
     Object? timeOff = const $CopyWithPlaceholder(),
     Object? affectedAppointments = const $CopyWithPlaceholder(),
   }) {
     return TimeOffCreated(
-      timeOff: timeOff == const $CopyWithPlaceholder()
+      timeOff: timeOff == const $CopyWithPlaceholder() || timeOff == null
           ? _value.timeOff
           // ignore: cast_nullable_to_non_nullable
           : timeOff as TimeOff,
-      affectedAppointments: affectedAppointments == const $CopyWithPlaceholder()
+      affectedAppointments:
+          affectedAppointments == const $CopyWithPlaceholder() ||
+              affectedAppointments == null
           ? _value.affectedAppointments
           // ignore: cast_nullable_to_non_nullable
           : affectedAppointments as List<CalendarAppointment>,
@@ -64,7 +71,8 @@ class _$TimeOffCreatedCWProxyImpl implements _$TimeOffCreatedCWProxy {
 }
 
 extension $TimeOffCreatedCopyWith on TimeOffCreated {
-  /// Returns a callable class that can be used as follows: `instanceOfTimeOffCreated.copyWith(...)` or like so:`instanceOfTimeOffCreated.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTimeOffCreated.copyWith(...)` or `instanceOfTimeOffCreated.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TimeOffCreatedCWProxy get copyWith => _$TimeOffCreatedCWProxyImpl(this);
 }

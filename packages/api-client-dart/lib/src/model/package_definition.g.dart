@@ -33,12 +33,14 @@ abstract class _$PackageDefinitionCWProxy {
 
   PackageDefinition version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageDefinition(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageDefinition(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageDefinition(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageDefinition call({
     String id,
     String name,
@@ -56,65 +58,68 @@ abstract class _$PackageDefinitionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageDefinition.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageDefinition.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageDefinition.copyWith(...)` or call `instanceOfPackageDefinition.copyWith.fieldName(value)` for a single field.
 class _$PackageDefinitionCWProxyImpl implements _$PackageDefinitionCWProxy {
   const _$PackageDefinitionCWProxyImpl(this._value);
 
   final PackageDefinition _value;
 
   @override
-  PackageDefinition id(String id) => this(id: id);
+  PackageDefinition id(String id) => call(id: id);
 
   @override
-  PackageDefinition name(String name) => this(name: name);
+  PackageDefinition name(String name) => call(name: name);
 
   @override
-  PackageDefinition price(Money price) => this(price: price);
+  PackageDefinition price(Money price) => call(price: price);
 
   @override
   PackageDefinition items(List<PackageDefinitionItemsInner> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   PackageDefinition totalSessions(int totalSessions) =>
-      this(totalSessions: totalSessions);
+      call(totalSessions: totalSessions);
 
   @override
   PackageDefinition validityDays(int validityDays) =>
-      this(validityDays: validityDays);
+      call(validityDays: validityDays);
 
   @override
   PackageDefinition saleCommissionPercent(num? saleCommissionPercent) =>
-      this(saleCommissionPercent: saleCommissionPercent);
+      call(saleCommissionPercent: saleCommissionPercent);
 
   @override
   PackageDefinition isAvailableAllBranches(bool isAvailableAllBranches) =>
-      this(isAvailableAllBranches: isAvailableAllBranches);
+      call(isAvailableAllBranches: isAvailableAllBranches);
 
   @override
-  PackageDefinition isActive(bool isActive) => this(isActive: isActive);
+  PackageDefinition isActive(bool isActive) => call(isActive: isActive);
 
   @override
   PackageDefinition isTransferable(bool isTransferable) =>
-      this(isTransferable: isTransferable);
+      call(isTransferable: isTransferable);
 
   @override
-  PackageDefinition soldCount(int soldCount) => this(soldCount: soldCount);
+  PackageDefinition soldCount(int soldCount) => call(soldCount: soldCount);
 
   @override
   PackageDefinition activeCount(int activeCount) =>
-      this(activeCount: activeCount);
+      call(activeCount: activeCount);
 
   @override
-  PackageDefinition version(String version) => this(version: version);
+  PackageDefinition version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageDefinition(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageDefinition(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageDefinition(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageDefinition call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -131,27 +136,29 @@ class _$PackageDefinitionCWProxyImpl implements _$PackageDefinitionCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return PackageDefinition(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<PackageDefinitionItemsInner>,
-      totalSessions: totalSessions == const $CopyWithPlaceholder()
+      totalSessions:
+          totalSessions == const $CopyWithPlaceholder() || totalSessions == null
           ? _value.totalSessions
           // ignore: cast_nullable_to_non_nullable
           : totalSessions as int,
-      validityDays: validityDays == const $CopyWithPlaceholder()
+      validityDays:
+          validityDays == const $CopyWithPlaceholder() || validityDays == null
           ? _value.validityDays
           // ignore: cast_nullable_to_non_nullable
           : validityDays as int,
@@ -161,27 +168,31 @@ class _$PackageDefinitionCWProxyImpl implements _$PackageDefinitionCWProxy {
           // ignore: cast_nullable_to_non_nullable
           : saleCommissionPercent as num?,
       isAvailableAllBranches:
-          isAvailableAllBranches == const $CopyWithPlaceholder()
+          isAvailableAllBranches == const $CopyWithPlaceholder() ||
+              isAvailableAllBranches == null
           ? _value.isAvailableAllBranches
           // ignore: cast_nullable_to_non_nullable
           : isAvailableAllBranches as bool,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
-      isTransferable: isTransferable == const $CopyWithPlaceholder()
+      isTransferable:
+          isTransferable == const $CopyWithPlaceholder() ||
+              isTransferable == null
           ? _value.isTransferable
           // ignore: cast_nullable_to_non_nullable
           : isTransferable as bool,
-      soldCount: soldCount == const $CopyWithPlaceholder()
+      soldCount: soldCount == const $CopyWithPlaceholder() || soldCount == null
           ? _value.soldCount
           // ignore: cast_nullable_to_non_nullable
           : soldCount as int,
-      activeCount: activeCount == const $CopyWithPlaceholder()
+      activeCount:
+          activeCount == const $CopyWithPlaceholder() || activeCount == null
           ? _value.activeCount
           // ignore: cast_nullable_to_non_nullable
           : activeCount as int,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -190,7 +201,8 @@ class _$PackageDefinitionCWProxyImpl implements _$PackageDefinitionCWProxy {
 }
 
 extension $PackageDefinitionCopyWith on PackageDefinition {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageDefinition.copyWith(...)` or like so:`instanceOfPackageDefinition.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageDefinition.copyWith(...)` or `instanceOfPackageDefinition.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageDefinitionCWProxy get copyWith =>
       _$PackageDefinitionCWProxyImpl(this);

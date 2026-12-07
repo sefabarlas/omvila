@@ -29,12 +29,14 @@ abstract class _$PublicCatalogServicesInnerCWProxy {
 
   PublicCatalogServicesInner staffIds(List<String> staffIds);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalogServicesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalogServicesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalogServicesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicCatalogServicesInner call({
     String id,
     String categoryId,
@@ -49,7 +51,8 @@ abstract class _$PublicCatalogServicesInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicCatalogServicesInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicCatalogServicesInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicCatalogServicesInner.copyWith(...)` or call `instanceOfPublicCatalogServicesInner.copyWith.fieldName(value)` for a single field.
 class _$PublicCatalogServicesInnerCWProxyImpl
     implements _$PublicCatalogServicesInnerCWProxy {
   const _$PublicCatalogServicesInnerCWProxyImpl(this._value);
@@ -57,50 +60,52 @@ class _$PublicCatalogServicesInnerCWProxyImpl
   final PublicCatalogServicesInner _value;
 
   @override
-  PublicCatalogServicesInner id(String id) => this(id: id);
+  PublicCatalogServicesInner id(String id) => call(id: id);
 
   @override
   PublicCatalogServicesInner categoryId(String categoryId) =>
-      this(categoryId: categoryId);
+      call(categoryId: categoryId);
 
   @override
-  PublicCatalogServicesInner name(String name) => this(name: name);
+  PublicCatalogServicesInner name(String name) => call(name: name);
 
   @override
   PublicCatalogServicesInner description(String? description) =>
-      this(description: description);
+      call(description: description);
 
   @override
   PublicCatalogServicesInner durationMinutes(int durationMinutes) =>
-      this(durationMinutes: durationMinutes);
+      call(durationMinutes: durationMinutes);
 
   @override
-  PublicCatalogServicesInner price(Money? price) => this(price: price);
+  PublicCatalogServicesInner price(Money? price) => call(price: price);
 
   @override
   PublicCatalogServicesInner priceDisplay(
     PublicCatalogServicesInnerPriceDisplayEnum priceDisplay,
-  ) => this(priceDisplay: priceDisplay);
+  ) => call(priceDisplay: priceDisplay);
 
   @override
   PublicCatalogServicesInner hasDeposit(bool hasDeposit) =>
-      this(hasDeposit: hasDeposit);
+      call(hasDeposit: hasDeposit);
 
   @override
   PublicCatalogServicesInner depositHint(Money? depositHint) =>
-      this(depositHint: depositHint);
+      call(depositHint: depositHint);
 
   @override
   PublicCatalogServicesInner staffIds(List<String> staffIds) =>
-      this(staffIds: staffIds);
+      call(staffIds: staffIds);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalogServicesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalogServicesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalogServicesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicCatalogServicesInner call({
     Object? id = const $CopyWithPlaceholder(),
     Object? categoryId = const $CopyWithPlaceholder(),
@@ -114,15 +119,16 @@ class _$PublicCatalogServicesInnerCWProxyImpl
     Object? staffIds = const $CopyWithPlaceholder(),
   }) {
     return PublicCatalogServicesInner(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      categoryId: categoryId == const $CopyWithPlaceholder()
+      categoryId:
+          categoryId == const $CopyWithPlaceholder() || categoryId == null
           ? _value.categoryId
           // ignore: cast_nullable_to_non_nullable
           : categoryId as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -130,7 +136,9 @@ class _$PublicCatalogServicesInnerCWProxyImpl
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String?,
-      durationMinutes: durationMinutes == const $CopyWithPlaceholder()
+      durationMinutes:
+          durationMinutes == const $CopyWithPlaceholder() ||
+              durationMinutes == null
           ? _value.durationMinutes
           // ignore: cast_nullable_to_non_nullable
           : durationMinutes as int,
@@ -138,11 +146,13 @@ class _$PublicCatalogServicesInnerCWProxyImpl
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money?,
-      priceDisplay: priceDisplay == const $CopyWithPlaceholder()
+      priceDisplay:
+          priceDisplay == const $CopyWithPlaceholder() || priceDisplay == null
           ? _value.priceDisplay
           // ignore: cast_nullable_to_non_nullable
           : priceDisplay as PublicCatalogServicesInnerPriceDisplayEnum,
-      hasDeposit: hasDeposit == const $CopyWithPlaceholder()
+      hasDeposit:
+          hasDeposit == const $CopyWithPlaceholder() || hasDeposit == null
           ? _value.hasDeposit
           // ignore: cast_nullable_to_non_nullable
           : hasDeposit as bool,
@@ -150,7 +160,7 @@ class _$PublicCatalogServicesInnerCWProxyImpl
           ? _value.depositHint
           // ignore: cast_nullable_to_non_nullable
           : depositHint as Money?,
-      staffIds: staffIds == const $CopyWithPlaceholder()
+      staffIds: staffIds == const $CopyWithPlaceholder() || staffIds == null
           ? _value.staffIds
           // ignore: cast_nullable_to_non_nullable
           : staffIds as List<String>,
@@ -159,7 +169,8 @@ class _$PublicCatalogServicesInnerCWProxyImpl
 }
 
 extension $PublicCatalogServicesInnerCopyWith on PublicCatalogServicesInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicCatalogServicesInner.copyWith(...)` or like so:`instanceOfPublicCatalogServicesInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicCatalogServicesInner.copyWith(...)` or `instanceOfPublicCatalogServicesInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicCatalogServicesInnerCWProxy get copyWith =>
       _$PublicCatalogServicesInnerCWProxyImpl(this);

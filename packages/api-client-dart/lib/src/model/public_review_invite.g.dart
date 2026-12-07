@@ -25,12 +25,14 @@ abstract class _$PublicReviewInviteCWProxy {
 
   PublicReviewInvite review(PublicReviewInviteReview? review);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewInvite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewInvite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewInvite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicReviewInvite call({
     PublicReviewInviteBrand brand,
     String branchName,
@@ -44,53 +46,56 @@ abstract class _$PublicReviewInviteCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicReviewInvite.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicReviewInvite.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicReviewInvite.copyWith(...)` or call `instanceOfPublicReviewInvite.copyWith.fieldName(value)` for a single field.
 class _$PublicReviewInviteCWProxyImpl implements _$PublicReviewInviteCWProxy {
   const _$PublicReviewInviteCWProxyImpl(this._value);
 
   final PublicReviewInvite _value;
 
   @override
-  PublicReviewInvite brand(PublicReviewInviteBrand brand) => this(brand: brand);
+  PublicReviewInvite brand(PublicReviewInviteBrand brand) => call(brand: brand);
 
   @override
   PublicReviewInvite branchName(String branchName) =>
-      this(branchName: branchName);
+      call(branchName: branchName);
 
   @override
   PublicReviewInvite appointmentStartUtc(DateTime appointmentStartUtc) =>
-      this(appointmentStartUtc: appointmentStartUtc);
+      call(appointmentStartUtc: appointmentStartUtc);
 
   @override
-  PublicReviewInvite timeZone(String timeZone) => this(timeZone: timeZone);
+  PublicReviewInvite timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
   PublicReviewInvite serviceNames(List<String> serviceNames) =>
-      this(serviceNames: serviceNames);
+      call(serviceNames: serviceNames);
 
   @override
   PublicReviewInvite staff(PublicReviewInviteStaff? staff) =>
-      this(staff: staff);
+      call(staff: staff);
 
   @override
   PublicReviewInvite customerDisplayName(String customerDisplayName) =>
-      this(customerDisplayName: customerDisplayName);
+      call(customerDisplayName: customerDisplayName);
 
   @override
   PublicReviewInvite alreadyReviewed(bool alreadyReviewed) =>
-      this(alreadyReviewed: alreadyReviewed);
+      call(alreadyReviewed: alreadyReviewed);
 
   @override
   PublicReviewInvite review(PublicReviewInviteReview? review) =>
-      this(review: review);
+      call(review: review);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewInvite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewInvite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewInvite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicReviewInvite call({
     Object? brand = const $CopyWithPlaceholder(),
     Object? branchName = const $CopyWithPlaceholder(),
@@ -103,23 +108,27 @@ class _$PublicReviewInviteCWProxyImpl implements _$PublicReviewInviteCWProxy {
     Object? review = const $CopyWithPlaceholder(),
   }) {
     return PublicReviewInvite(
-      brand: brand == const $CopyWithPlaceholder()
+      brand: brand == const $CopyWithPlaceholder() || brand == null
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as PublicReviewInviteBrand,
-      branchName: branchName == const $CopyWithPlaceholder()
+      branchName:
+          branchName == const $CopyWithPlaceholder() || branchName == null
           ? _value.branchName
           // ignore: cast_nullable_to_non_nullable
           : branchName as String,
-      appointmentStartUtc: appointmentStartUtc == const $CopyWithPlaceholder()
+      appointmentStartUtc:
+          appointmentStartUtc == const $CopyWithPlaceholder() ||
+              appointmentStartUtc == null
           ? _value.appointmentStartUtc
           // ignore: cast_nullable_to_non_nullable
           : appointmentStartUtc as DateTime,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      serviceNames: serviceNames == const $CopyWithPlaceholder()
+      serviceNames:
+          serviceNames == const $CopyWithPlaceholder() || serviceNames == null
           ? _value.serviceNames
           // ignore: cast_nullable_to_non_nullable
           : serviceNames as List<String>,
@@ -127,11 +136,15 @@ class _$PublicReviewInviteCWProxyImpl implements _$PublicReviewInviteCWProxy {
           ? _value.staff
           // ignore: cast_nullable_to_non_nullable
           : staff as PublicReviewInviteStaff?,
-      customerDisplayName: customerDisplayName == const $CopyWithPlaceholder()
+      customerDisplayName:
+          customerDisplayName == const $CopyWithPlaceholder() ||
+              customerDisplayName == null
           ? _value.customerDisplayName
           // ignore: cast_nullable_to_non_nullable
           : customerDisplayName as String,
-      alreadyReviewed: alreadyReviewed == const $CopyWithPlaceholder()
+      alreadyReviewed:
+          alreadyReviewed == const $CopyWithPlaceholder() ||
+              alreadyReviewed == null
           ? _value.alreadyReviewed
           // ignore: cast_nullable_to_non_nullable
           : alreadyReviewed as bool,
@@ -144,7 +157,8 @@ class _$PublicReviewInviteCWProxyImpl implements _$PublicReviewInviteCWProxy {
 }
 
 extension $PublicReviewInviteCopyWith on PublicReviewInvite {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicReviewInvite.copyWith(...)` or like so:`instanceOfPublicReviewInvite.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicReviewInvite.copyWith(...)` or `instanceOfPublicReviewInvite.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicReviewInviteCWProxy get copyWith =>
       _$PublicReviewInviteCWProxyImpl(this);

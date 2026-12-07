@@ -13,16 +13,19 @@ abstract class _$SubscriptionDetailBranchesCWProxy {
 
   SubscriptionDetailBranches extra(int extra);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionDetailBranches(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionDetailBranches(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionDetailBranches(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SubscriptionDetailBranches call({int count, int? included, int extra});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSubscriptionDetailBranches.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSubscriptionDetailBranches.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSubscriptionDetailBranches.copyWith(...)` or call `instanceOfSubscriptionDetailBranches.copyWith.fieldName(value)` for a single field.
 class _$SubscriptionDetailBranchesCWProxyImpl
     implements _$SubscriptionDetailBranchesCWProxy {
   const _$SubscriptionDetailBranchesCWProxyImpl(this._value);
@@ -30,29 +33,31 @@ class _$SubscriptionDetailBranchesCWProxyImpl
   final SubscriptionDetailBranches _value;
 
   @override
-  SubscriptionDetailBranches count(int count) => this(count: count);
+  SubscriptionDetailBranches count(int count) => call(count: count);
 
   @override
   SubscriptionDetailBranches included(int? included) =>
-      this(included: included);
+      call(included: included);
 
   @override
-  SubscriptionDetailBranches extra(int extra) => this(extra: extra);
+  SubscriptionDetailBranches extra(int extra) => call(extra: extra);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionDetailBranches(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionDetailBranches(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionDetailBranches(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SubscriptionDetailBranches call({
     Object? count = const $CopyWithPlaceholder(),
     Object? included = const $CopyWithPlaceholder(),
     Object? extra = const $CopyWithPlaceholder(),
   }) {
     return SubscriptionDetailBranches(
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
@@ -60,7 +65,7 @@ class _$SubscriptionDetailBranchesCWProxyImpl
           ? _value.included
           // ignore: cast_nullable_to_non_nullable
           : included as int?,
-      extra: extra == const $CopyWithPlaceholder()
+      extra: extra == const $CopyWithPlaceholder() || extra == null
           ? _value.extra
           // ignore: cast_nullable_to_non_nullable
           : extra as int,
@@ -69,7 +74,8 @@ class _$SubscriptionDetailBranchesCWProxyImpl
 }
 
 extension $SubscriptionDetailBranchesCopyWith on SubscriptionDetailBranches {
-  /// Returns a callable class that can be used as follows: `instanceOfSubscriptionDetailBranches.copyWith(...)` or like so:`instanceOfSubscriptionDetailBranches.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSubscriptionDetailBranches.copyWith(...)` or `instanceOfSubscriptionDetailBranches.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SubscriptionDetailBranchesCWProxy get copyWith =>
       _$SubscriptionDetailBranchesCWProxyImpl(this);

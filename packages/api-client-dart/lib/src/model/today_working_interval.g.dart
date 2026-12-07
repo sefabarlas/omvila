@@ -11,16 +11,19 @@ abstract class _$TodayWorkingIntervalCWProxy {
 
   TodayWorkingInterval endUtc(DateTime endUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayWorkingInterval(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayWorkingInterval(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayWorkingInterval(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TodayWorkingInterval call({DateTime startUtc, DateTime endUtc});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTodayWorkingInterval.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTodayWorkingInterval.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTodayWorkingInterval.copyWith(...)` or call `instanceOfTodayWorkingInterval.copyWith.fieldName(value)` for a single field.
 class _$TodayWorkingIntervalCWProxyImpl
     implements _$TodayWorkingIntervalCWProxy {
   const _$TodayWorkingIntervalCWProxyImpl(this._value);
@@ -28,28 +31,30 @@ class _$TodayWorkingIntervalCWProxyImpl
   final TodayWorkingInterval _value;
 
   @override
-  TodayWorkingInterval startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  TodayWorkingInterval startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  TodayWorkingInterval endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  TodayWorkingInterval endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayWorkingInterval(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayWorkingInterval(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayWorkingInterval(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TodayWorkingInterval call({
     Object? startUtc = const $CopyWithPlaceholder(),
     Object? endUtc = const $CopyWithPlaceholder(),
   }) {
     return TodayWorkingInterval(
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
@@ -58,7 +63,8 @@ class _$TodayWorkingIntervalCWProxyImpl
 }
 
 extension $TodayWorkingIntervalCopyWith on TodayWorkingInterval {
-  /// Returns a callable class that can be used as follows: `instanceOfTodayWorkingInterval.copyWith(...)` or like so:`instanceOfTodayWorkingInterval.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTodayWorkingInterval.copyWith(...)` or `instanceOfTodayWorkingInterval.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TodayWorkingIntervalCWProxy get copyWith =>
       _$TodayWorkingIntervalCWProxyImpl(this);

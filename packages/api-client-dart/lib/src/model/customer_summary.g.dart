@@ -37,12 +37,14 @@ abstract class _$CustomerSummaryCWProxy {
 
   CustomerSummary notes(String? notes);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerSummary call({
     String id,
     String fullName,
@@ -62,70 +64,73 @@ abstract class _$CustomerSummaryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerSummary.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerSummary.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerSummary.copyWith(...)` or call `instanceOfCustomerSummary.copyWith.fieldName(value)` for a single field.
 class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
   const _$CustomerSummaryCWProxyImpl(this._value);
 
   final CustomerSummary _value;
 
   @override
-  CustomerSummary id(String id) => this(id: id);
+  CustomerSummary id(String id) => call(id: id);
 
   @override
-  CustomerSummary fullName(String fullName) => this(fullName: fullName);
+  CustomerSummary fullName(String fullName) => call(fullName: fullName);
 
   @override
-  CustomerSummary phone(String? phone) => this(phone: phone);
+  CustomerSummary phone(String? phone) => call(phone: phone);
 
   @override
   CustomerSummary phoneMasked(String? phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
   @override
-  CustomerSummary birthYear(int? birthYear) => this(birthYear: birthYear);
+  CustomerSummary birthYear(int? birthYear) => call(birthYear: birthYear);
 
   @override
-  CustomerSummary visitCount(int visitCount) => this(visitCount: visitCount);
+  CustomerSummary visitCount(int visitCount) => call(visitCount: visitCount);
 
   @override
   CustomerSummary noShowCount(int noShowCount) =>
-      this(noShowCount: noShowCount);
+      call(noShowCount: noShowCount);
 
   @override
   CustomerSummary lastVisitOn(DateTime? lastVisitOn) =>
-      this(lastVisitOn: lastVisitOn);
+      call(lastVisitOn: lastVisitOn);
 
   @override
   CustomerSummary lastVisitNoShowOn(DateTime? lastVisitNoShowOn) =>
-      this(lastVisitNoShowOn: lastVisitNoShowOn);
+      call(lastVisitNoShowOn: lastVisitNoShowOn);
 
   @override
   CustomerSummary nextAppointmentUtc(DateTime? nextAppointmentUtc) =>
-      this(nextAppointmentUtc: nextAppointmentUtc);
+      call(nextAppointmentUtc: nextAppointmentUtc);
 
   @override
-  CustomerSummary totalSpent(Money? totalSpent) => this(totalSpent: totalSpent);
+  CustomerSummary totalSpent(Money? totalSpent) => call(totalSpent: totalSpent);
 
   @override
-  CustomerSummary isNew(bool? isNew) => this(isNew: isNew);
+  CustomerSummary isNew(bool? isNew) => call(isNew: isNew);
 
   @override
   CustomerSummary isNoShowRisk(bool? isNoShowRisk) =>
-      this(isNoShowRisk: isNoShowRisk);
+      call(isNoShowRisk: isNoShowRisk);
 
   @override
-  CustomerSummary tags(List<String> tags) => this(tags: tags);
+  CustomerSummary tags(List<String> tags) => call(tags: tags);
 
   @override
-  CustomerSummary notes(String? notes) => this(notes: notes);
+  CustomerSummary notes(String? notes) => call(notes: notes);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerSummary call({
     Object? id = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -144,11 +149,11 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
     Object? notes = const $CopyWithPlaceholder(),
   }) {
     return CustomerSummary(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
@@ -164,11 +169,13 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
           ? _value.birthYear
           // ignore: cast_nullable_to_non_nullable
           : birthYear as int?,
-      visitCount: visitCount == const $CopyWithPlaceholder()
+      visitCount:
+          visitCount == const $CopyWithPlaceholder() || visitCount == null
           ? _value.visitCount
           // ignore: cast_nullable_to_non_nullable
           : visitCount as int,
-      noShowCount: noShowCount == const $CopyWithPlaceholder()
+      noShowCount:
+          noShowCount == const $CopyWithPlaceholder() || noShowCount == null
           ? _value.noShowCount
           // ignore: cast_nullable_to_non_nullable
           : noShowCount as int,
@@ -196,7 +203,7 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
           ? _value.isNoShowRisk
           // ignore: cast_nullable_to_non_nullable
           : isNoShowRisk as bool?,
-      tags: tags == const $CopyWithPlaceholder()
+      tags: tags == const $CopyWithPlaceholder() || tags == null
           ? _value.tags
           // ignore: cast_nullable_to_non_nullable
           : tags as List<String>,
@@ -209,7 +216,8 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
 }
 
 extension $CustomerSummaryCopyWith on CustomerSummary {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerSummary.copyWith(...)` or like so:`instanceOfCustomerSummary.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerSummary.copyWith(...)` or `instanceOfCustomerSummary.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerSummaryCWProxy get copyWith => _$CustomerSummaryCWProxyImpl(this);
 }

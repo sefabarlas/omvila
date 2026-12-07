@@ -11,44 +11,49 @@ abstract class _$BranchRefCWProxy {
 
   BranchRef name(String name);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BranchRef call({String id, String name});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBranchRef.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBranchRef.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBranchRef.copyWith(...)` or call `instanceOfBranchRef.copyWith.fieldName(value)` for a single field.
 class _$BranchRefCWProxyImpl implements _$BranchRefCWProxy {
   const _$BranchRefCWProxyImpl(this._value);
 
   final BranchRef _value;
 
   @override
-  BranchRef id(String id) => this(id: id);
+  BranchRef id(String id) => call(id: id);
 
   @override
-  BranchRef name(String name) => this(name: name);
+  BranchRef name(String name) => call(name: name);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BranchRef call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
   }) {
     return BranchRef(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -57,7 +62,8 @@ class _$BranchRefCWProxyImpl implements _$BranchRefCWProxy {
 }
 
 extension $BranchRefCopyWith on BranchRef {
-  /// Returns a callable class that can be used as follows: `instanceOfBranchRef.copyWith(...)` or like so:`instanceOfBranchRef.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBranchRef.copyWith(...)` or `instanceOfBranchRef.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BranchRefCWProxy get copyWith => _$BranchRefCWProxyImpl(this);
 }

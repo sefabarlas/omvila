@@ -29,12 +29,14 @@ abstract class _$StaffUpdateCWProxy {
 
   StaffUpdate isActive(bool? isActive);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   StaffUpdate call({
     String? fullName,
     String? displayName,
@@ -50,57 +52,60 @@ abstract class _$StaffUpdateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfStaffUpdate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfStaffUpdate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfStaffUpdate.copyWith(...)` or call `instanceOfStaffUpdate.copyWith.fieldName(value)` for a single field.
 class _$StaffUpdateCWProxyImpl implements _$StaffUpdateCWProxy {
   const _$StaffUpdateCWProxyImpl(this._value);
 
   final StaffUpdate _value;
 
   @override
-  StaffUpdate fullName(String? fullName) => this(fullName: fullName);
+  StaffUpdate fullName(String? fullName) => call(fullName: fullName);
 
   @override
   StaffUpdate displayName(String? displayName) =>
-      this(displayName: displayName);
+      call(displayName: displayName);
 
   @override
-  StaffUpdate title(String? title) => this(title: title);
+  StaffUpdate title(String? title) => call(title: title);
 
   @override
-  StaffUpdate bio(String? bio) => this(bio: bio);
+  StaffUpdate bio(String? bio) => call(bio: bio);
 
   @override
-  StaffUpdate role(StaffUpdateRoleEnum? role) => this(role: role);
+  StaffUpdate role(StaffUpdateRoleEnum? role) => call(role: role);
 
   @override
   StaffUpdate calendarColor(String? calendarColor) =>
-      this(calendarColor: calendarColor);
+      call(calendarColor: calendarColor);
 
   @override
-  StaffUpdate branchIds(List<String>? branchIds) => this(branchIds: branchIds);
+  StaffUpdate branchIds(List<String>? branchIds) => call(branchIds: branchIds);
 
   @override
   StaffUpdate serviceCommissionPercent(num? serviceCommissionPercent) =>
-      this(serviceCommissionPercent: serviceCommissionPercent);
+      call(serviceCommissionPercent: serviceCommissionPercent);
 
   @override
   StaffUpdate saleCommissionPercent(num? saleCommissionPercent) =>
-      this(saleCommissionPercent: saleCommissionPercent);
+      call(saleCommissionPercent: saleCommissionPercent);
 
   @override
   StaffUpdate isBookableOnline(bool? isBookableOnline) =>
-      this(isBookableOnline: isBookableOnline);
+      call(isBookableOnline: isBookableOnline);
 
   @override
-  StaffUpdate isActive(bool? isActive) => this(isActive: isActive);
+  StaffUpdate isActive(bool? isActive) => call(isActive: isActive);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   StaffUpdate call({
     Object? fullName = const $CopyWithPlaceholder(),
     Object? displayName = const $CopyWithPlaceholder(),
@@ -166,7 +171,8 @@ class _$StaffUpdateCWProxyImpl implements _$StaffUpdateCWProxy {
 }
 
 extension $StaffUpdateCopyWith on StaffUpdate {
-  /// Returns a callable class that can be used as follows: `instanceOfStaffUpdate.copyWith(...)` or like so:`instanceOfStaffUpdate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfStaffUpdate.copyWith(...)` or `instanceOfStaffUpdate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$StaffUpdateCWProxy get copyWith => _$StaffUpdateCWProxyImpl(this);
 }

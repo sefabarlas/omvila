@@ -17,12 +17,14 @@ abstract class _$StaffServiceAssignmentCWProxy {
     num? commissionPercentOverride,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffServiceAssignment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffServiceAssignment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffServiceAssignment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   StaffServiceAssignment call({
     String serviceId,
     int? durationOverrideMinutes,
@@ -31,7 +33,8 @@ abstract class _$StaffServiceAssignmentCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfStaffServiceAssignment.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfStaffServiceAssignment.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfStaffServiceAssignment.copyWith(...)` or call `instanceOfStaffServiceAssignment.copyWith.fieldName(value)` for a single field.
 class _$StaffServiceAssignmentCWProxyImpl
     implements _$StaffServiceAssignmentCWProxy {
   const _$StaffServiceAssignmentCWProxyImpl(this._value);
@@ -40,29 +43,31 @@ class _$StaffServiceAssignmentCWProxyImpl
 
   @override
   StaffServiceAssignment serviceId(String serviceId) =>
-      this(serviceId: serviceId);
+      call(serviceId: serviceId);
 
   @override
   StaffServiceAssignment durationOverrideMinutes(
     int? durationOverrideMinutes,
-  ) => this(durationOverrideMinutes: durationOverrideMinutes);
+  ) => call(durationOverrideMinutes: durationOverrideMinutes);
 
   @override
   StaffServiceAssignment surcharge(Money? surcharge) =>
-      this(surcharge: surcharge);
+      call(surcharge: surcharge);
 
   @override
   StaffServiceAssignment commissionPercentOverride(
     num? commissionPercentOverride,
-  ) => this(commissionPercentOverride: commissionPercentOverride);
+  ) => call(commissionPercentOverride: commissionPercentOverride);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffServiceAssignment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffServiceAssignment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffServiceAssignment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   StaffServiceAssignment call({
     Object? serviceId = const $CopyWithPlaceholder(),
     Object? durationOverrideMinutes = const $CopyWithPlaceholder(),
@@ -70,7 +75,7 @@ class _$StaffServiceAssignmentCWProxyImpl
     Object? commissionPercentOverride = const $CopyWithPlaceholder(),
   }) {
     return StaffServiceAssignment(
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
@@ -93,7 +98,8 @@ class _$StaffServiceAssignmentCWProxyImpl
 }
 
 extension $StaffServiceAssignmentCopyWith on StaffServiceAssignment {
-  /// Returns a callable class that can be used as follows: `instanceOfStaffServiceAssignment.copyWith(...)` or like so:`instanceOfStaffServiceAssignment.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfStaffServiceAssignment.copyWith(...)` or `instanceOfStaffServiceAssignment.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$StaffServiceAssignmentCWProxy get copyWith =>
       _$StaffServiceAssignmentCWProxyImpl(this);

@@ -11,16 +11,19 @@ abstract class _$MeLogoutRequestCWProxy {
 
   MeLogoutRequest pushToken(String? pushToken);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeLogoutRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeLogoutRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeLogoutRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeLogoutRequest call({String? refreshToken, String? pushToken});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeLogoutRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeLogoutRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeLogoutRequest.copyWith(...)` or call `instanceOfMeLogoutRequest.copyWith.fieldName(value)` for a single field.
 class _$MeLogoutRequestCWProxyImpl implements _$MeLogoutRequestCWProxy {
   const _$MeLogoutRequestCWProxyImpl(this._value);
 
@@ -28,18 +31,20 @@ class _$MeLogoutRequestCWProxyImpl implements _$MeLogoutRequestCWProxy {
 
   @override
   MeLogoutRequest refreshToken(String? refreshToken) =>
-      this(refreshToken: refreshToken);
+      call(refreshToken: refreshToken);
 
   @override
-  MeLogoutRequest pushToken(String? pushToken) => this(pushToken: pushToken);
+  MeLogoutRequest pushToken(String? pushToken) => call(pushToken: pushToken);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeLogoutRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeLogoutRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeLogoutRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeLogoutRequest call({
     Object? refreshToken = const $CopyWithPlaceholder(),
     Object? pushToken = const $CopyWithPlaceholder(),
@@ -58,7 +63,8 @@ class _$MeLogoutRequestCWProxyImpl implements _$MeLogoutRequestCWProxy {
 }
 
 extension $MeLogoutRequestCopyWith on MeLogoutRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfMeLogoutRequest.copyWith(...)` or like so:`instanceOfMeLogoutRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeLogoutRequest.copyWith(...)` or `instanceOfMeLogoutRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeLogoutRequestCWProxy get copyWith => _$MeLogoutRequestCWProxyImpl(this);
 }

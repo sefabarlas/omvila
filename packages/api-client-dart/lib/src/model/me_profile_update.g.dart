@@ -13,37 +13,42 @@ abstract class _$MeProfileUpdateCWProxy {
 
   MeProfileUpdate language(MeLanguage? language);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeProfileUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeProfileUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeProfileUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeProfileUpdate call({String? fullName, String? email, MeLanguage? language});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeProfileUpdate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeProfileUpdate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeProfileUpdate.copyWith(...)` or call `instanceOfMeProfileUpdate.copyWith.fieldName(value)` for a single field.
 class _$MeProfileUpdateCWProxyImpl implements _$MeProfileUpdateCWProxy {
   const _$MeProfileUpdateCWProxyImpl(this._value);
 
   final MeProfileUpdate _value;
 
   @override
-  MeProfileUpdate fullName(String? fullName) => this(fullName: fullName);
+  MeProfileUpdate fullName(String? fullName) => call(fullName: fullName);
 
   @override
-  MeProfileUpdate email(String? email) => this(email: email);
+  MeProfileUpdate email(String? email) => call(email: email);
 
   @override
-  MeProfileUpdate language(MeLanguage? language) => this(language: language);
+  MeProfileUpdate language(MeLanguage? language) => call(language: language);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeProfileUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeProfileUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeProfileUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeProfileUpdate call({
     Object? fullName = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
@@ -67,7 +72,8 @@ class _$MeProfileUpdateCWProxyImpl implements _$MeProfileUpdateCWProxy {
 }
 
 extension $MeProfileUpdateCopyWith on MeProfileUpdate {
-  /// Returns a callable class that can be used as follows: `instanceOfMeProfileUpdate.copyWith(...)` or like so:`instanceOfMeProfileUpdate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeProfileUpdate.copyWith(...)` or `instanceOfMeProfileUpdate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeProfileUpdateCWProxy get copyWith => _$MeProfileUpdateCWProxyImpl(this);
 }

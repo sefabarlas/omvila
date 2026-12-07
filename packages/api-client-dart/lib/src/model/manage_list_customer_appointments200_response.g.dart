@@ -13,19 +13,22 @@ abstract class _$ManageListCustomerAppointments200ResponseCWProxy {
 
   ManageListCustomerAppointments200Response nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageListCustomerAppointments200Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageListCustomerAppointments200Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageListCustomerAppointments200Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageListCustomerAppointments200Response call({
     List<CustomerAppointmentRow> items,
     String? nextCursor,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageListCustomerAppointments200Response.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageListCustomerAppointments200Response.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageListCustomerAppointments200Response.copyWith(...)` or call `instanceOfManageListCustomerAppointments200Response.copyWith.fieldName(value)` for a single field.
 class _$ManageListCustomerAppointments200ResponseCWProxyImpl
     implements _$ManageListCustomerAppointments200ResponseCWProxy {
   const _$ManageListCustomerAppointments200ResponseCWProxyImpl(this._value);
@@ -35,25 +38,27 @@ class _$ManageListCustomerAppointments200ResponseCWProxyImpl
   @override
   ManageListCustomerAppointments200Response items(
     List<CustomerAppointmentRow> items,
-  ) => this(items: items);
+  ) => call(items: items);
 
   @override
   ManageListCustomerAppointments200Response nextCursor(String? nextCursor) =>
-      this(nextCursor: nextCursor);
+      call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageListCustomerAppointments200Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageListCustomerAppointments200Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageListCustomerAppointments200Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageListCustomerAppointments200Response call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return ManageListCustomerAppointments200Response(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<CustomerAppointmentRow>,
@@ -67,7 +72,8 @@ class _$ManageListCustomerAppointments200ResponseCWProxyImpl
 
 extension $ManageListCustomerAppointments200ResponseCopyWith
     on ManageListCustomerAppointments200Response {
-  /// Returns a callable class that can be used as follows: `instanceOfManageListCustomerAppointments200Response.copyWith(...)` or like so:`instanceOfManageListCustomerAppointments200Response.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageListCustomerAppointments200Response.copyWith(...)` or `instanceOfManageListCustomerAppointments200Response.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageListCustomerAppointments200ResponseCWProxy get copyWith =>
       _$ManageListCustomerAppointments200ResponseCWProxyImpl(this);

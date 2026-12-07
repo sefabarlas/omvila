@@ -25,12 +25,14 @@ abstract class _$BranchCreateCWProxy {
     String? copyServicePricesFromBranchId,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BranchCreate call({
     String name,
     String addressLine,
@@ -42,45 +44,48 @@ abstract class _$BranchCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBranchCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBranchCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBranchCreate.copyWith(...)` or call `instanceOfBranchCreate.copyWith.fieldName(value)` for a single field.
 class _$BranchCreateCWProxyImpl implements _$BranchCreateCWProxy {
   const _$BranchCreateCWProxyImpl(this._value);
 
   final BranchCreate _value;
 
   @override
-  BranchCreate name(String name) => this(name: name);
+  BranchCreate name(String name) => call(name: name);
 
   @override
   BranchCreate addressLine(String addressLine) =>
-      this(addressLine: addressLine);
+      call(addressLine: addressLine);
 
   @override
-  BranchCreate district(String district) => this(district: district);
+  BranchCreate district(String district) => call(district: district);
 
   @override
-  BranchCreate city(String city) => this(city: city);
+  BranchCreate city(String city) => call(city: city);
 
   @override
-  BranchCreate phone(String? phone) => this(phone: phone);
+  BranchCreate phone(String? phone) => call(phone: phone);
 
   @override
   BranchCreate copyWorkingHoursFromBranchId(
     String? copyWorkingHoursFromBranchId,
-  ) => this(copyWorkingHoursFromBranchId: copyWorkingHoursFromBranchId);
+  ) => call(copyWorkingHoursFromBranchId: copyWorkingHoursFromBranchId);
 
   @override
   BranchCreate copyServicePricesFromBranchId(
     String? copyServicePricesFromBranchId,
-  ) => this(copyServicePricesFromBranchId: copyServicePricesFromBranchId);
+  ) => call(copyServicePricesFromBranchId: copyServicePricesFromBranchId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BranchCreate call({
     Object? name = const $CopyWithPlaceholder(),
     Object? addressLine = const $CopyWithPlaceholder(),
@@ -91,19 +96,20 @@ class _$BranchCreateCWProxyImpl implements _$BranchCreateCWProxy {
     Object? copyServicePricesFromBranchId = const $CopyWithPlaceholder(),
   }) {
     return BranchCreate(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      addressLine: addressLine == const $CopyWithPlaceholder()
+      addressLine:
+          addressLine == const $CopyWithPlaceholder() || addressLine == null
           ? _value.addressLine
           // ignore: cast_nullable_to_non_nullable
           : addressLine as String,
-      district: district == const $CopyWithPlaceholder()
+      district: district == const $CopyWithPlaceholder() || district == null
           ? _value.district
           // ignore: cast_nullable_to_non_nullable
           : district as String,
-      city: city == const $CopyWithPlaceholder()
+      city: city == const $CopyWithPlaceholder() || city == null
           ? _value.city
           // ignore: cast_nullable_to_non_nullable
           : city as String,
@@ -126,7 +132,8 @@ class _$BranchCreateCWProxyImpl implements _$BranchCreateCWProxy {
 }
 
 extension $BranchCreateCopyWith on BranchCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfBranchCreate.copyWith(...)` or like so:`instanceOfBranchCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBranchCreate.copyWith(...)` or `instanceOfBranchCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BranchCreateCWProxy get copyWith => _$BranchCreateCWProxyImpl(this);
 }

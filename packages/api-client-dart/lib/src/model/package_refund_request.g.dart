@@ -11,16 +11,19 @@ abstract class _$PackageRefundRequestCWProxy {
 
   PackageRefundRequest note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageRefundRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageRefundRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageRefundRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageRefundRequest call({Money amount, String? note});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageRefundRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageRefundRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageRefundRequest.copyWith(...)` or call `instanceOfPackageRefundRequest.copyWith.fieldName(value)` for a single field.
 class _$PackageRefundRequestCWProxyImpl
     implements _$PackageRefundRequestCWProxy {
   const _$PackageRefundRequestCWProxyImpl(this._value);
@@ -28,24 +31,26 @@ class _$PackageRefundRequestCWProxyImpl
   final PackageRefundRequest _value;
 
   @override
-  PackageRefundRequest amount(Money amount) => this(amount: amount);
+  PackageRefundRequest amount(Money amount) => call(amount: amount);
 
   @override
-  PackageRefundRequest note(String? note) => this(note: note);
+  PackageRefundRequest note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageRefundRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageRefundRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageRefundRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageRefundRequest call({
     Object? amount = const $CopyWithPlaceholder(),
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return PackageRefundRequest(
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
@@ -58,7 +63,8 @@ class _$PackageRefundRequestCWProxyImpl
 }
 
 extension $PackageRefundRequestCopyWith on PackageRefundRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageRefundRequest.copyWith(...)` or like so:`instanceOfPackageRefundRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageRefundRequest.copyWith(...)` or `instanceOfPackageRefundRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageRefundRequestCWProxy get copyWith =>
       _$PackageRefundRequestCWProxyImpl(this);

@@ -9,34 +9,39 @@ part of 'me_consent_list.dart';
 abstract class _$MeConsentListCWProxy {
   MeConsentList items(List<MeConsent> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeConsentList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeConsentList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeConsentList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeConsentList call({List<MeConsent> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeConsentList.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeConsentList.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeConsentList.copyWith(...)` or call `instanceOfMeConsentList.copyWith.fieldName(value)` for a single field.
 class _$MeConsentListCWProxyImpl implements _$MeConsentListCWProxy {
   const _$MeConsentListCWProxyImpl(this._value);
 
   final MeConsentList _value;
 
   @override
-  MeConsentList items(List<MeConsent> items) => this(items: items);
+  MeConsentList items(List<MeConsent> items) => call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeConsentList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeConsentList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeConsentList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeConsentList call({Object? items = const $CopyWithPlaceholder()}) {
     return MeConsentList(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<MeConsent>,
@@ -45,7 +50,8 @@ class _$MeConsentListCWProxyImpl implements _$MeConsentListCWProxy {
 }
 
 extension $MeConsentListCopyWith on MeConsentList {
-  /// Returns a callable class that can be used as follows: `instanceOfMeConsentList.copyWith(...)` or like so:`instanceOfMeConsentList.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeConsentList.copyWith(...)` or `instanceOfMeConsentList.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeConsentListCWProxy get copyWith => _$MeConsentListCWProxyImpl(this);
 }

@@ -13,16 +13,19 @@ abstract class _$ReportOverviewNoShowCWProxy {
 
   ReportOverviewNoShow lostRevenue(Money lostRevenue);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReportOverviewNoShow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportOverviewNoShow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReportOverviewNoShow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ReportOverviewNoShow call({int count, num? percent, Money lostRevenue});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfReportOverviewNoShow.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfReportOverviewNoShow.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfReportOverviewNoShow.copyWith(...)` or call `instanceOfReportOverviewNoShow.copyWith.fieldName(value)` for a single field.
 class _$ReportOverviewNoShowCWProxyImpl
     implements _$ReportOverviewNoShowCWProxy {
   const _$ReportOverviewNoShowCWProxyImpl(this._value);
@@ -30,29 +33,31 @@ class _$ReportOverviewNoShowCWProxyImpl
   final ReportOverviewNoShow _value;
 
   @override
-  ReportOverviewNoShow count(int count) => this(count: count);
+  ReportOverviewNoShow count(int count) => call(count: count);
 
   @override
-  ReportOverviewNoShow percent(num? percent) => this(percent: percent);
+  ReportOverviewNoShow percent(num? percent) => call(percent: percent);
 
   @override
   ReportOverviewNoShow lostRevenue(Money lostRevenue) =>
-      this(lostRevenue: lostRevenue);
+      call(lostRevenue: lostRevenue);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReportOverviewNoShow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportOverviewNoShow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReportOverviewNoShow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ReportOverviewNoShow call({
     Object? count = const $CopyWithPlaceholder(),
     Object? percent = const $CopyWithPlaceholder(),
     Object? lostRevenue = const $CopyWithPlaceholder(),
   }) {
     return ReportOverviewNoShow(
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
@@ -60,7 +65,8 @@ class _$ReportOverviewNoShowCWProxyImpl
           ? _value.percent
           // ignore: cast_nullable_to_non_nullable
           : percent as num?,
-      lostRevenue: lostRevenue == const $CopyWithPlaceholder()
+      lostRevenue:
+          lostRevenue == const $CopyWithPlaceholder() || lostRevenue == null
           ? _value.lostRevenue
           // ignore: cast_nullable_to_non_nullable
           : lostRevenue as Money,
@@ -69,7 +75,8 @@ class _$ReportOverviewNoShowCWProxyImpl
 }
 
 extension $ReportOverviewNoShowCopyWith on ReportOverviewNoShow {
-  /// Returns a callable class that can be used as follows: `instanceOfReportOverviewNoShow.copyWith(...)` or like so:`instanceOfReportOverviewNoShow.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfReportOverviewNoShow.copyWith(...)` or `instanceOfReportOverviewNoShow.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ReportOverviewNoShowCWProxy get copyWith =>
       _$ReportOverviewNoShowCWProxyImpl(this);

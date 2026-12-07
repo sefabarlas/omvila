@@ -17,12 +17,14 @@ abstract class _$ManageAuthResultCWProxy {
 
   ManageAuthResult signupToken(String? signupToken);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAuthResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAuthResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAuthResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageAuthResult call({
     ManageAuthResultResultEnum result,
     String? accessToken,
@@ -32,7 +34,8 @@ abstract class _$ManageAuthResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageAuthResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageAuthResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageAuthResult.copyWith(...)` or call `instanceOfManageAuthResult.copyWith.fieldName(value)` for a single field.
 class _$ManageAuthResultCWProxyImpl implements _$ManageAuthResultCWProxy {
   const _$ManageAuthResultCWProxyImpl(this._value);
 
@@ -40,31 +43,33 @@ class _$ManageAuthResultCWProxyImpl implements _$ManageAuthResultCWProxy {
 
   @override
   ManageAuthResult result(ManageAuthResultResultEnum result) =>
-      this(result: result);
+      call(result: result);
 
   @override
   ManageAuthResult accessToken(String? accessToken) =>
-      this(accessToken: accessToken);
+      call(accessToken: accessToken);
 
   @override
   ManageAuthResult expiresInSeconds(int? expiresInSeconds) =>
-      this(expiresInSeconds: expiresInSeconds);
+      call(expiresInSeconds: expiresInSeconds);
 
   @override
   ManageAuthResult refreshToken(String? refreshToken) =>
-      this(refreshToken: refreshToken);
+      call(refreshToken: refreshToken);
 
   @override
   ManageAuthResult signupToken(String? signupToken) =>
-      this(signupToken: signupToken);
+      call(signupToken: signupToken);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAuthResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAuthResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAuthResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageAuthResult call({
     Object? result = const $CopyWithPlaceholder(),
     Object? accessToken = const $CopyWithPlaceholder(),
@@ -73,7 +78,7 @@ class _$ManageAuthResultCWProxyImpl implements _$ManageAuthResultCWProxy {
     Object? signupToken = const $CopyWithPlaceholder(),
   }) {
     return ManageAuthResult(
-      result: result == const $CopyWithPlaceholder()
+      result: result == const $CopyWithPlaceholder() || result == null
           ? _value.result
           // ignore: cast_nullable_to_non_nullable
           : result as ManageAuthResultResultEnum,
@@ -98,7 +103,8 @@ class _$ManageAuthResultCWProxyImpl implements _$ManageAuthResultCWProxy {
 }
 
 extension $ManageAuthResultCopyWith on ManageAuthResult {
-  /// Returns a callable class that can be used as follows: `instanceOfManageAuthResult.copyWith(...)` or like so:`instanceOfManageAuthResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageAuthResult.copyWith(...)` or `instanceOfManageAuthResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageAuthResultCWProxy get copyWith => _$ManageAuthResultCWProxyImpl(this);
 }

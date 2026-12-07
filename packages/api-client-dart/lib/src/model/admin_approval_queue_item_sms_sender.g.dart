@@ -15,12 +15,14 @@ abstract class _$AdminApprovalQueueItemSmsSenderCWProxy {
 
   AdminApprovalQueueItemSmsSender version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueueItemSmsSender(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItemSmsSender(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueueItemSmsSender(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminApprovalQueueItemSmsSender call({
     String requestedName,
     String currentEffectiveName,
@@ -28,7 +30,8 @@ abstract class _$AdminApprovalQueueItemSmsSenderCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminApprovalQueueItemSmsSender.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminApprovalQueueItemSmsSender.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminApprovalQueueItemSmsSender.copyWith(...)` or call `instanceOfAdminApprovalQueueItemSmsSender.copyWith.fieldName(value)` for a single field.
 class _$AdminApprovalQueueItemSmsSenderCWProxyImpl
     implements _$AdminApprovalQueueItemSmsSenderCWProxy {
   const _$AdminApprovalQueueItemSmsSenderCWProxyImpl(this._value);
@@ -37,39 +40,44 @@ class _$AdminApprovalQueueItemSmsSenderCWProxyImpl
 
   @override
   AdminApprovalQueueItemSmsSender requestedName(String requestedName) =>
-      this(requestedName: requestedName);
+      call(requestedName: requestedName);
 
   @override
   AdminApprovalQueueItemSmsSender currentEffectiveName(
     String currentEffectiveName,
-  ) => this(currentEffectiveName: currentEffectiveName);
+  ) => call(currentEffectiveName: currentEffectiveName);
 
   @override
   AdminApprovalQueueItemSmsSender version(String version) =>
-      this(version: version);
+      call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueueItemSmsSender(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItemSmsSender(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueueItemSmsSender(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminApprovalQueueItemSmsSender call({
     Object? requestedName = const $CopyWithPlaceholder(),
     Object? currentEffectiveName = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return AdminApprovalQueueItemSmsSender(
-      requestedName: requestedName == const $CopyWithPlaceholder()
+      requestedName:
+          requestedName == const $CopyWithPlaceholder() || requestedName == null
           ? _value.requestedName
           // ignore: cast_nullable_to_non_nullable
           : requestedName as String,
-      currentEffectiveName: currentEffectiveName == const $CopyWithPlaceholder()
+      currentEffectiveName:
+          currentEffectiveName == const $CopyWithPlaceholder() ||
+              currentEffectiveName == null
           ? _value.currentEffectiveName
           // ignore: cast_nullable_to_non_nullable
           : currentEffectiveName as String,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -79,7 +87,8 @@ class _$AdminApprovalQueueItemSmsSenderCWProxyImpl
 
 extension $AdminApprovalQueueItemSmsSenderCopyWith
     on AdminApprovalQueueItemSmsSender {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminApprovalQueueItemSmsSender.copyWith(...)` or like so:`instanceOfAdminApprovalQueueItemSmsSender.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminApprovalQueueItemSmsSender.copyWith(...)` or `instanceOfAdminApprovalQueueItemSmsSender.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminApprovalQueueItemSmsSenderCWProxy get copyWith =>
       _$AdminApprovalQueueItemSmsSenderCWProxyImpl(this);

@@ -39,12 +39,14 @@ abstract class _$WalkInTicketViewCWProxy {
 
   WalkInTicketView version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInTicketView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInTicketView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInTicketView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WalkInTicketView call({
     String id,
     String branchId,
@@ -65,76 +67,79 @@ abstract class _$WalkInTicketViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWalkInTicketView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWalkInTicketView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWalkInTicketView.copyWith(...)` or call `instanceOfWalkInTicketView.copyWith.fieldName(value)` for a single field.
 class _$WalkInTicketViewCWProxyImpl implements _$WalkInTicketViewCWProxy {
   const _$WalkInTicketViewCWProxyImpl(this._value);
 
   final WalkInTicketView _value;
 
   @override
-  WalkInTicketView id(String id) => this(id: id);
+  WalkInTicketView id(String id) => call(id: id);
 
   @override
-  WalkInTicketView branchId(String branchId) => this(branchId: branchId);
+  WalkInTicketView branchId(String branchId) => call(branchId: branchId);
 
   @override
-  WalkInTicketView queueDate(DateTime queueDate) => this(queueDate: queueDate);
+  WalkInTicketView queueDate(DateTime queueDate) => call(queueDate: queueDate);
 
   @override
   WalkInTicketView queueNumber(int queueNumber) =>
-      this(queueNumber: queueNumber);
+      call(queueNumber: queueNumber);
 
   @override
-  WalkInTicketView status(WalkInTicketStatus status) => this(status: status);
+  WalkInTicketView status(WalkInTicketStatus status) => call(status: status);
 
   @override
   WalkInTicketView customerName(String customerName) =>
-      this(customerName: customerName);
+      call(customerName: customerName);
 
   @override
   WalkInTicketView brandCustomerId(String? brandCustomerId) =>
-      this(brandCustomerId: brandCustomerId);
+      call(brandCustomerId: brandCustomerId);
 
   @override
   WalkInTicketView phoneMasked(String? phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
   @override
-  WalkInTicketView serviceId(String? serviceId) => this(serviceId: serviceId);
+  WalkInTicketView serviceId(String? serviceId) => call(serviceId: serviceId);
 
   @override
   WalkInTicketView serviceName(String? serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
   WalkInTicketView preferredStaffId(String? preferredStaffId) =>
-      this(preferredStaffId: preferredStaffId);
+      call(preferredStaffId: preferredStaffId);
 
   @override
   WalkInTicketView preferredStaffName(String? preferredStaffName) =>
-      this(preferredStaffName: preferredStaffName);
+      call(preferredStaffName: preferredStaffName);
 
   @override
-  WalkInTicketView joinedUtc(DateTime joinedUtc) => this(joinedUtc: joinedUtc);
+  WalkInTicketView joinedUtc(DateTime joinedUtc) => call(joinedUtc: joinedUtc);
 
   @override
   WalkInTicketView estimatedWaitMinutes(int? estimatedWaitMinutes) =>
-      this(estimatedWaitMinutes: estimatedWaitMinutes);
+      call(estimatedWaitMinutes: estimatedWaitMinutes);
 
   @override
   WalkInTicketView appointmentId(String? appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
-  WalkInTicketView version(String version) => this(version: version);
+  WalkInTicketView version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInTicketView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInTicketView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInTicketView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WalkInTicketView call({
     Object? id = const $CopyWithPlaceholder(),
     Object? branchId = const $CopyWithPlaceholder(),
@@ -154,27 +159,29 @@ class _$WalkInTicketViewCWProxyImpl implements _$WalkInTicketViewCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return WalkInTicketView(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      queueDate: queueDate == const $CopyWithPlaceholder()
+      queueDate: queueDate == const $CopyWithPlaceholder() || queueDate == null
           ? _value.queueDate
           // ignore: cast_nullable_to_non_nullable
           : queueDate as DateTime,
-      queueNumber: queueNumber == const $CopyWithPlaceholder()
+      queueNumber:
+          queueNumber == const $CopyWithPlaceholder() || queueNumber == null
           ? _value.queueNumber
           // ignore: cast_nullable_to_non_nullable
           : queueNumber as int,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as WalkInTicketStatus,
-      customerName: customerName == const $CopyWithPlaceholder()
+      customerName:
+          customerName == const $CopyWithPlaceholder() || customerName == null
           ? _value.customerName
           // ignore: cast_nullable_to_non_nullable
           : customerName as String,
@@ -202,7 +209,7 @@ class _$WalkInTicketViewCWProxyImpl implements _$WalkInTicketViewCWProxy {
           ? _value.preferredStaffName
           // ignore: cast_nullable_to_non_nullable
           : preferredStaffName as String?,
-      joinedUtc: joinedUtc == const $CopyWithPlaceholder()
+      joinedUtc: joinedUtc == const $CopyWithPlaceholder() || joinedUtc == null
           ? _value.joinedUtc
           // ignore: cast_nullable_to_non_nullable
           : joinedUtc as DateTime,
@@ -214,7 +221,7 @@ class _$WalkInTicketViewCWProxyImpl implements _$WalkInTicketViewCWProxy {
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String?,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -223,7 +230,8 @@ class _$WalkInTicketViewCWProxyImpl implements _$WalkInTicketViewCWProxy {
 }
 
 extension $WalkInTicketViewCopyWith on WalkInTicketView {
-  /// Returns a callable class that can be used as follows: `instanceOfWalkInTicketView.copyWith(...)` or like so:`instanceOfWalkInTicketView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWalkInTicketView.copyWith(...)` or `instanceOfWalkInTicketView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WalkInTicketViewCWProxy get copyWith => _$WalkInTicketViewCWProxyImpl(this);
 }

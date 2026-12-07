@@ -60,6 +60,16 @@ updates:
     groups:
       pub-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # 0.13+ CI goldenlerini farklı çiziyor, 0.15 material_ui'ye geçti (Flutter ThemeData ile uyumsuz).
+      - dependency-name: alchemist
+        versions: ['>=0.13.0']
+      # 2.6 compileSdk 37 istiyor; Flutter 3.47'nin AGP'si 36'ya kadar (mobile/musteri/pubspec.yaml).
+      - dependency-name: sms_autofill
+        versions: ['>=2.6.0']
+      # 10+ Dart 3.14 istiyor; Flutter SDK yükseltilince kaldırılır.
+      - dependency-name: very_good_analysis
+        update-types: [version-update:semver-major]
 
   # Kapsayıcı imajları: api ve web Dockerfile'ları.
   - package-ecosystem: docker

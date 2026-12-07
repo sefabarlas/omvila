@@ -44,6 +44,9 @@ tz.Location _location(String timeZone) {
     _initialized = true;
   }
 
+  // timezone 0.11'in veritabanında "UTC" adı yok; sabit konumu kullan.
+  if (timeZone == 'UTC') return tz.UTC;
+
   return tz.getLocation(timeZone);
 }
 

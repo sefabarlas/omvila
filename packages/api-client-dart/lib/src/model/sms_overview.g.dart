@@ -19,12 +19,14 @@ abstract class _$SmsOverviewCWProxy {
 
   SmsOverview sender(SmsSender sender);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SmsOverview call({
     int creditBalance,
     int? estimatedDaysLeft,
@@ -35,7 +37,8 @@ abstract class _$SmsOverviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSmsOverview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSmsOverview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSmsOverview.copyWith(...)` or call `instanceOfSmsOverview.copyWith.fieldName(value)` for a single field.
 class _$SmsOverviewCWProxyImpl implements _$SmsOverviewCWProxy {
   const _$SmsOverviewCWProxyImpl(this._value);
 
@@ -43,33 +46,35 @@ class _$SmsOverviewCWProxyImpl implements _$SmsOverviewCWProxy {
 
   @override
   SmsOverview creditBalance(int creditBalance) =>
-      this(creditBalance: creditBalance);
+      call(creditBalance: creditBalance);
 
   @override
   SmsOverview estimatedDaysLeft(int? estimatedDaysLeft) =>
-      this(estimatedDaysLeft: estimatedDaysLeft);
+      call(estimatedDaysLeft: estimatedDaysLeft);
 
   @override
   SmsOverview lowCreditThreshold(int lowCreditThreshold) =>
-      this(lowCreditThreshold: lowCreditThreshold);
+      call(lowCreditThreshold: lowCreditThreshold);
 
   @override
-  SmsOverview isLow(bool isLow) => this(isLow: isLow);
+  SmsOverview isLow(bool isLow) => call(isLow: isLow);
 
   @override
   SmsOverview sentThisMonth(SmsOverviewSentThisMonth sentThisMonth) =>
-      this(sentThisMonth: sentThisMonth);
+      call(sentThisMonth: sentThisMonth);
 
   @override
-  SmsOverview sender(SmsSender sender) => this(sender: sender);
+  SmsOverview sender(SmsSender sender) => call(sender: sender);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SmsOverview call({
     Object? creditBalance = const $CopyWithPlaceholder(),
     Object? estimatedDaysLeft = const $CopyWithPlaceholder(),
@@ -79,7 +84,8 @@ class _$SmsOverviewCWProxyImpl implements _$SmsOverviewCWProxy {
     Object? sender = const $CopyWithPlaceholder(),
   }) {
     return SmsOverview(
-      creditBalance: creditBalance == const $CopyWithPlaceholder()
+      creditBalance:
+          creditBalance == const $CopyWithPlaceholder() || creditBalance == null
           ? _value.creditBalance
           // ignore: cast_nullable_to_non_nullable
           : creditBalance as int,
@@ -87,19 +93,22 @@ class _$SmsOverviewCWProxyImpl implements _$SmsOverviewCWProxy {
           ? _value.estimatedDaysLeft
           // ignore: cast_nullable_to_non_nullable
           : estimatedDaysLeft as int?,
-      lowCreditThreshold: lowCreditThreshold == const $CopyWithPlaceholder()
+      lowCreditThreshold:
+          lowCreditThreshold == const $CopyWithPlaceholder() ||
+              lowCreditThreshold == null
           ? _value.lowCreditThreshold
           // ignore: cast_nullable_to_non_nullable
           : lowCreditThreshold as int,
-      isLow: isLow == const $CopyWithPlaceholder()
+      isLow: isLow == const $CopyWithPlaceholder() || isLow == null
           ? _value.isLow
           // ignore: cast_nullable_to_non_nullable
           : isLow as bool,
-      sentThisMonth: sentThisMonth == const $CopyWithPlaceholder()
+      sentThisMonth:
+          sentThisMonth == const $CopyWithPlaceholder() || sentThisMonth == null
           ? _value.sentThisMonth
           // ignore: cast_nullable_to_non_nullable
           : sentThisMonth as SmsOverviewSentThisMonth,
-      sender: sender == const $CopyWithPlaceholder()
+      sender: sender == const $CopyWithPlaceholder() || sender == null
           ? _value.sender
           // ignore: cast_nullable_to_non_nullable
           : sender as SmsSender,
@@ -108,7 +117,8 @@ class _$SmsOverviewCWProxyImpl implements _$SmsOverviewCWProxy {
 }
 
 extension $SmsOverviewCopyWith on SmsOverview {
-  /// Returns a callable class that can be used as follows: `instanceOfSmsOverview.copyWith(...)` or like so:`instanceOfSmsOverview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSmsOverview.copyWith(...)` or `instanceOfSmsOverview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SmsOverviewCWProxy get copyWith => _$SmsOverviewCWProxyImpl(this);
 }

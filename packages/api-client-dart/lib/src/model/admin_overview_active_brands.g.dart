@@ -11,16 +11,19 @@ abstract class _$AdminOverviewActiveBrandsCWProxy {
 
   AdminOverviewActiveBrands newThisMonth(int newThisMonth);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverviewActiveBrands(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverviewActiveBrands(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverviewActiveBrands(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminOverviewActiveBrands call({int count, int newThisMonth});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminOverviewActiveBrands.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminOverviewActiveBrands.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminOverviewActiveBrands.copyWith(...)` or call `instanceOfAdminOverviewActiveBrands.copyWith.fieldName(value)` for a single field.
 class _$AdminOverviewActiveBrandsCWProxyImpl
     implements _$AdminOverviewActiveBrandsCWProxy {
   const _$AdminOverviewActiveBrandsCWProxyImpl(this._value);
@@ -28,29 +31,32 @@ class _$AdminOverviewActiveBrandsCWProxyImpl
   final AdminOverviewActiveBrands _value;
 
   @override
-  AdminOverviewActiveBrands count(int count) => this(count: count);
+  AdminOverviewActiveBrands count(int count) => call(count: count);
 
   @override
   AdminOverviewActiveBrands newThisMonth(int newThisMonth) =>
-      this(newThisMonth: newThisMonth);
+      call(newThisMonth: newThisMonth);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverviewActiveBrands(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverviewActiveBrands(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverviewActiveBrands(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminOverviewActiveBrands call({
     Object? count = const $CopyWithPlaceholder(),
     Object? newThisMonth = const $CopyWithPlaceholder(),
   }) {
     return AdminOverviewActiveBrands(
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
-      newThisMonth: newThisMonth == const $CopyWithPlaceholder()
+      newThisMonth:
+          newThisMonth == const $CopyWithPlaceholder() || newThisMonth == null
           ? _value.newThisMonth
           // ignore: cast_nullable_to_non_nullable
           : newThisMonth as int,
@@ -59,7 +65,8 @@ class _$AdminOverviewActiveBrandsCWProxyImpl
 }
 
 extension $AdminOverviewActiveBrandsCopyWith on AdminOverviewActiveBrands {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminOverviewActiveBrands.copyWith(...)` or like so:`instanceOfAdminOverviewActiveBrands.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminOverviewActiveBrands.copyWith(...)` or `instanceOfAdminOverviewActiveBrands.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminOverviewActiveBrandsCWProxy get copyWith =>
       _$AdminOverviewActiveBrandsCWProxyImpl(this);

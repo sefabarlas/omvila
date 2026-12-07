@@ -19,12 +19,14 @@ abstract class _$SlotCWProxy {
 
   Slot total(Money total);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Slot(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Slot(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Slot(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   Slot call({
     DateTime startUtc,
     String localTime,
@@ -35,37 +37,40 @@ abstract class _$SlotCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSlot.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSlot.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSlot.copyWith(...)` or call `instanceOfSlot.copyWith.fieldName(value)` for a single field.
 class _$SlotCWProxyImpl implements _$SlotCWProxy {
   const _$SlotCWProxyImpl(this._value);
 
   final Slot _value;
 
   @override
-  Slot startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  Slot startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  Slot localTime(String localTime) => this(localTime: localTime);
+  Slot localTime(String localTime) => call(localTime: localTime);
 
   @override
-  Slot endLocalTime(String? endLocalTime) => this(endLocalTime: endLocalTime);
+  Slot endLocalTime(String? endLocalTime) => call(endLocalTime: endLocalTime);
 
   @override
-  Slot period(SlotPeriodEnum period) => this(period: period);
+  Slot period(SlotPeriodEnum period) => call(period: period);
 
   @override
-  Slot items(List<SlotItemsInner> items) => this(items: items);
+  Slot items(List<SlotItemsInner> items) => call(items: items);
 
   @override
-  Slot total(Money total) => this(total: total);
+  Slot total(Money total) => call(total: total);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Slot(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Slot(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Slot(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   Slot call({
     Object? startUtc = const $CopyWithPlaceholder(),
     Object? localTime = const $CopyWithPlaceholder(),
@@ -75,11 +80,11 @@ class _$SlotCWProxyImpl implements _$SlotCWProxy {
     Object? total = const $CopyWithPlaceholder(),
   }) {
     return Slot(
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      localTime: localTime == const $CopyWithPlaceholder()
+      localTime: localTime == const $CopyWithPlaceholder() || localTime == null
           ? _value.localTime
           // ignore: cast_nullable_to_non_nullable
           : localTime as String,
@@ -87,15 +92,15 @@ class _$SlotCWProxyImpl implements _$SlotCWProxy {
           ? _value.endLocalTime
           // ignore: cast_nullable_to_non_nullable
           : endLocalTime as String?,
-      period: period == const $CopyWithPlaceholder()
+      period: period == const $CopyWithPlaceholder() || period == null
           ? _value.period
           // ignore: cast_nullable_to_non_nullable
           : period as SlotPeriodEnum,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<SlotItemsInner>,
-      total: total == const $CopyWithPlaceholder()
+      total: total == const $CopyWithPlaceholder() || total == null
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
           : total as Money,
@@ -104,7 +109,8 @@ class _$SlotCWProxyImpl implements _$SlotCWProxy {
 }
 
 extension $SlotCopyWith on Slot {
-  /// Returns a callable class that can be used as follows: `instanceOfSlot.copyWith(...)` or like so:`instanceOfSlot.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSlot.copyWith(...)` or `instanceOfSlot.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SlotCWProxy get copyWith => _$SlotCWProxyImpl(this);
 }

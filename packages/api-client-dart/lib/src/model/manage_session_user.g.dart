@@ -13,53 +13,59 @@ abstract class _$ManageSessionUserCWProxy {
 
   ManageSessionUser phoneMasked(String phoneMasked);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSessionUser(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionUser(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSessionUser(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageSessionUser call({String id, String fullName, String phoneMasked});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageSessionUser.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageSessionUser.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageSessionUser.copyWith(...)` or call `instanceOfManageSessionUser.copyWith.fieldName(value)` for a single field.
 class _$ManageSessionUserCWProxyImpl implements _$ManageSessionUserCWProxy {
   const _$ManageSessionUserCWProxyImpl(this._value);
 
   final ManageSessionUser _value;
 
   @override
-  ManageSessionUser id(String id) => this(id: id);
+  ManageSessionUser id(String id) => call(id: id);
 
   @override
-  ManageSessionUser fullName(String fullName) => this(fullName: fullName);
+  ManageSessionUser fullName(String fullName) => call(fullName: fullName);
 
   @override
   ManageSessionUser phoneMasked(String phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSessionUser(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionUser(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSessionUser(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageSessionUser call({
     Object? id = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
     Object? phoneMasked = const $CopyWithPlaceholder(),
   }) {
     return ManageSessionUser(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
-      phoneMasked: phoneMasked == const $CopyWithPlaceholder()
+      phoneMasked:
+          phoneMasked == const $CopyWithPlaceholder() || phoneMasked == null
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String,
@@ -68,7 +74,8 @@ class _$ManageSessionUserCWProxyImpl implements _$ManageSessionUserCWProxy {
 }
 
 extension $ManageSessionUserCopyWith on ManageSessionUser {
-  /// Returns a callable class that can be used as follows: `instanceOfManageSessionUser.copyWith(...)` or like so:`instanceOfManageSessionUser.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageSessionUser.copyWith(...)` or `instanceOfManageSessionUser.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageSessionUserCWProxy get copyWith =>
       _$ManageSessionUserCWProxyImpl(this);

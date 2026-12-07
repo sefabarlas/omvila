@@ -23,12 +23,14 @@ abstract class _$MeNotificationCWProxy {
 
   MeNotification target(MeNotificationTarget target);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeNotification(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeNotification(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeNotification(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeNotification call({
     String id,
     MeNotificationEvent event,
@@ -41,44 +43,47 @@ abstract class _$MeNotificationCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeNotification.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeNotification.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeNotification.copyWith(...)` or call `instanceOfMeNotification.copyWith.fieldName(value)` for a single field.
 class _$MeNotificationCWProxyImpl implements _$MeNotificationCWProxy {
   const _$MeNotificationCWProxyImpl(this._value);
 
   final MeNotification _value;
 
   @override
-  MeNotification id(String id) => this(id: id);
+  MeNotification id(String id) => call(id: id);
 
   @override
-  MeNotification event(MeNotificationEvent event) => this(event: event);
+  MeNotification event(MeNotificationEvent event) => call(event: event);
 
   @override
-  MeNotification title(String title) => this(title: title);
+  MeNotification title(String title) => call(title: title);
 
   @override
-  MeNotification body(String body) => this(body: body);
+  MeNotification body(String body) => call(body: body);
 
   @override
   MeNotification createdUtc(DateTime createdUtc) =>
-      this(createdUtc: createdUtc);
+      call(createdUtc: createdUtc);
 
   @override
-  MeNotification readUtc(DateTime? readUtc) => this(readUtc: readUtc);
+  MeNotification readUtc(DateTime? readUtc) => call(readUtc: readUtc);
 
   @override
-  MeNotification brand(MeBrandRef? brand) => this(brand: brand);
+  MeNotification brand(MeBrandRef? brand) => call(brand: brand);
 
   @override
-  MeNotification target(MeNotificationTarget target) => this(target: target);
+  MeNotification target(MeNotificationTarget target) => call(target: target);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeNotification(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeNotification(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeNotification(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeNotification call({
     Object? id = const $CopyWithPlaceholder(),
     Object? event = const $CopyWithPlaceholder(),
@@ -90,23 +95,24 @@ class _$MeNotificationCWProxyImpl implements _$MeNotificationCWProxy {
     Object? target = const $CopyWithPlaceholder(),
   }) {
     return MeNotification(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      event: event == const $CopyWithPlaceholder()
+      event: event == const $CopyWithPlaceholder() || event == null
           ? _value.event
           // ignore: cast_nullable_to_non_nullable
           : event as MeNotificationEvent,
-      title: title == const $CopyWithPlaceholder()
+      title: title == const $CopyWithPlaceholder() || title == null
           ? _value.title
           // ignore: cast_nullable_to_non_nullable
           : title as String,
-      body: body == const $CopyWithPlaceholder()
+      body: body == const $CopyWithPlaceholder() || body == null
           ? _value.body
           // ignore: cast_nullable_to_non_nullable
           : body as String,
-      createdUtc: createdUtc == const $CopyWithPlaceholder()
+      createdUtc:
+          createdUtc == const $CopyWithPlaceholder() || createdUtc == null
           ? _value.createdUtc
           // ignore: cast_nullable_to_non_nullable
           : createdUtc as DateTime,
@@ -118,7 +124,7 @@ class _$MeNotificationCWProxyImpl implements _$MeNotificationCWProxy {
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as MeBrandRef?,
-      target: target == const $CopyWithPlaceholder()
+      target: target == const $CopyWithPlaceholder() || target == null
           ? _value.target
           // ignore: cast_nullable_to_non_nullable
           : target as MeNotificationTarget,
@@ -127,7 +133,8 @@ class _$MeNotificationCWProxyImpl implements _$MeNotificationCWProxy {
 }
 
 extension $MeNotificationCopyWith on MeNotification {
-  /// Returns a callable class that can be used as follows: `instanceOfMeNotification.copyWith(...)` or like so:`instanceOfMeNotification.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeNotification.copyWith(...)` or `instanceOfMeNotification.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeNotificationCWProxy get copyWith => _$MeNotificationCWProxyImpl(this);
 }

@@ -15,12 +15,14 @@ abstract class _$AppointmentHistoryEntryCWProxy {
 
   AppointmentHistoryEntry detail(String? detail);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentHistoryEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentHistoryEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentHistoryEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AppointmentHistoryEntry call({
     DateTime occurredUtc,
     AppointmentHistoryEntryKindEnum kind,
@@ -29,7 +31,8 @@ abstract class _$AppointmentHistoryEntryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAppointmentHistoryEntry.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAppointmentHistoryEntry.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAppointmentHistoryEntry.copyWith(...)` or call `instanceOfAppointmentHistoryEntry.copyWith.fieldName(value)` for a single field.
 class _$AppointmentHistoryEntryCWProxyImpl
     implements _$AppointmentHistoryEntryCWProxy {
   const _$AppointmentHistoryEntryCWProxyImpl(this._value);
@@ -38,26 +41,28 @@ class _$AppointmentHistoryEntryCWProxyImpl
 
   @override
   AppointmentHistoryEntry occurredUtc(DateTime occurredUtc) =>
-      this(occurredUtc: occurredUtc);
+      call(occurredUtc: occurredUtc);
 
   @override
   AppointmentHistoryEntry kind(AppointmentHistoryEntryKindEnum kind) =>
-      this(kind: kind);
+      call(kind: kind);
 
   @override
   AppointmentHistoryEntry actorName(String? actorName) =>
-      this(actorName: actorName);
+      call(actorName: actorName);
 
   @override
-  AppointmentHistoryEntry detail(String? detail) => this(detail: detail);
+  AppointmentHistoryEntry detail(String? detail) => call(detail: detail);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentHistoryEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentHistoryEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentHistoryEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AppointmentHistoryEntry call({
     Object? occurredUtc = const $CopyWithPlaceholder(),
     Object? kind = const $CopyWithPlaceholder(),
@@ -65,11 +70,12 @@ class _$AppointmentHistoryEntryCWProxyImpl
     Object? detail = const $CopyWithPlaceholder(),
   }) {
     return AppointmentHistoryEntry(
-      occurredUtc: occurredUtc == const $CopyWithPlaceholder()
+      occurredUtc:
+          occurredUtc == const $CopyWithPlaceholder() || occurredUtc == null
           ? _value.occurredUtc
           // ignore: cast_nullable_to_non_nullable
           : occurredUtc as DateTime,
-      kind: kind == const $CopyWithPlaceholder()
+      kind: kind == const $CopyWithPlaceholder() || kind == null
           ? _value.kind
           // ignore: cast_nullable_to_non_nullable
           : kind as AppointmentHistoryEntryKindEnum,
@@ -86,7 +92,8 @@ class _$AppointmentHistoryEntryCWProxyImpl
 }
 
 extension $AppointmentHistoryEntryCopyWith on AppointmentHistoryEntry {
-  /// Returns a callable class that can be used as follows: `instanceOfAppointmentHistoryEntry.copyWith(...)` or like so:`instanceOfAppointmentHistoryEntry.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAppointmentHistoryEntry.copyWith(...)` or `instanceOfAppointmentHistoryEntry.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AppointmentHistoryEntryCWProxy get copyWith =>
       _$AppointmentHistoryEntryCWProxyImpl(this);

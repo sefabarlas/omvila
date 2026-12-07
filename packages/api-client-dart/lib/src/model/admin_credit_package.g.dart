@@ -17,12 +17,14 @@ abstract class _$AdminCreditPackageCWProxy {
 
   AdminCreditPackage isActive(bool isActive);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditPackage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditPackage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditPackage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminCreditPackage call({
     String code,
     String name,
@@ -32,34 +34,37 @@ abstract class _$AdminCreditPackageCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminCreditPackage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminCreditPackage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminCreditPackage.copyWith(...)` or call `instanceOfAdminCreditPackage.copyWith.fieldName(value)` for a single field.
 class _$AdminCreditPackageCWProxyImpl implements _$AdminCreditPackageCWProxy {
   const _$AdminCreditPackageCWProxyImpl(this._value);
 
   final AdminCreditPackage _value;
 
   @override
-  AdminCreditPackage code(String code) => this(code: code);
+  AdminCreditPackage code(String code) => call(code: code);
 
   @override
-  AdminCreditPackage name(String name) => this(name: name);
+  AdminCreditPackage name(String name) => call(name: name);
 
   @override
-  AdminCreditPackage credits(int credits) => this(credits: credits);
+  AdminCreditPackage credits(int credits) => call(credits: credits);
 
   @override
-  AdminCreditPackage price(Money? price) => this(price: price);
+  AdminCreditPackage price(Money? price) => call(price: price);
 
   @override
-  AdminCreditPackage isActive(bool isActive) => this(isActive: isActive);
+  AdminCreditPackage isActive(bool isActive) => call(isActive: isActive);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditPackage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditPackage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditPackage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminCreditPackage call({
     Object? code = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -68,15 +73,15 @@ class _$AdminCreditPackageCWProxyImpl implements _$AdminCreditPackageCWProxy {
     Object? isActive = const $CopyWithPlaceholder(),
   }) {
     return AdminCreditPackage(
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      credits: credits == const $CopyWithPlaceholder()
+      credits: credits == const $CopyWithPlaceholder() || credits == null
           ? _value.credits
           // ignore: cast_nullable_to_non_nullable
           : credits as int,
@@ -84,7 +89,7 @@ class _$AdminCreditPackageCWProxyImpl implements _$AdminCreditPackageCWProxy {
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money?,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
@@ -93,7 +98,8 @@ class _$AdminCreditPackageCWProxyImpl implements _$AdminCreditPackageCWProxy {
 }
 
 extension $AdminCreditPackageCopyWith on AdminCreditPackage {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminCreditPackage.copyWith(...)` or like so:`instanceOfAdminCreditPackage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminCreditPackage.copyWith(...)` or `instanceOfAdminCreditPackage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminCreditPackageCWProxy get copyWith =>
       _$AdminCreditPackageCWProxyImpl(this);

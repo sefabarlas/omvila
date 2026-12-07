@@ -21,12 +21,14 @@ abstract class _$TimeOffCWProxy {
 
   TimeOff note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeOff(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeOff(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeOff(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TimeOff call({
     String id,
     String staffId,
@@ -38,40 +40,43 @@ abstract class _$TimeOffCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTimeOff.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTimeOff.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTimeOff.copyWith(...)` or call `instanceOfTimeOff.copyWith.fieldName(value)` for a single field.
 class _$TimeOffCWProxyImpl implements _$TimeOffCWProxy {
   const _$TimeOffCWProxyImpl(this._value);
 
   final TimeOff _value;
 
   @override
-  TimeOff id(String id) => this(id: id);
+  TimeOff id(String id) => call(id: id);
 
   @override
-  TimeOff staffId(String staffId) => this(staffId: staffId);
+  TimeOff staffId(String staffId) => call(staffId: staffId);
 
   @override
-  TimeOff type(TimeOffTypeEnum type) => this(type: type);
+  TimeOff type(TimeOffTypeEnum type) => call(type: type);
 
   @override
-  TimeOff startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  TimeOff startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  TimeOff endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  TimeOff endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  TimeOff isAllDay(bool isAllDay) => this(isAllDay: isAllDay);
+  TimeOff isAllDay(bool isAllDay) => call(isAllDay: isAllDay);
 
   @override
-  TimeOff note(String? note) => this(note: note);
+  TimeOff note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeOff(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeOff(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeOff(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TimeOff call({
     Object? id = const $CopyWithPlaceholder(),
     Object? staffId = const $CopyWithPlaceholder(),
@@ -82,27 +87,27 @@ class _$TimeOffCWProxyImpl implements _$TimeOffCWProxy {
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return TimeOff(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      staffId: staffId == const $CopyWithPlaceholder()
+      staffId: staffId == const $CopyWithPlaceholder() || staffId == null
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String,
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as TimeOffTypeEnum,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      isAllDay: isAllDay == const $CopyWithPlaceholder()
+      isAllDay: isAllDay == const $CopyWithPlaceholder() || isAllDay == null
           ? _value.isAllDay
           // ignore: cast_nullable_to_non_nullable
           : isAllDay as bool,
@@ -115,7 +120,8 @@ class _$TimeOffCWProxyImpl implements _$TimeOffCWProxy {
 }
 
 extension $TimeOffCopyWith on TimeOff {
-  /// Returns a callable class that can be used as follows: `instanceOfTimeOff.copyWith(...)` or like so:`instanceOfTimeOff.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTimeOff.copyWith(...)` or `instanceOfTimeOff.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TimeOffCWProxy get copyWith => _$TimeOffCWProxyImpl(this);
 }

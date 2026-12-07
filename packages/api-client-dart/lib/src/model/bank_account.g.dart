@@ -29,12 +29,14 @@ abstract class _$BankAccountCWProxy {
 
   BankAccount version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankAccount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankAccount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankAccount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BankAccount call({
     bool configured,
     bool isActive,
@@ -49,53 +51,56 @@ abstract class _$BankAccountCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBankAccount.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBankAccount.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBankAccount.copyWith(...)` or call `instanceOfBankAccount.copyWith.fieldName(value)` for a single field.
 class _$BankAccountCWProxyImpl implements _$BankAccountCWProxy {
   const _$BankAccountCWProxyImpl(this._value);
 
   final BankAccount _value;
 
   @override
-  BankAccount configured(bool configured) => this(configured: configured);
+  BankAccount configured(bool configured) => call(configured: configured);
 
   @override
-  BankAccount isActive(bool isActive) => this(isActive: isActive);
+  BankAccount isActive(bool isActive) => call(isActive: isActive);
 
   @override
   BankAccount accountHolderName(String? accountHolderName) =>
-      this(accountHolderName: accountHolderName);
+      call(accountHolderName: accountHolderName);
 
   @override
-  BankAccount bankName(String? bankName) => this(bankName: bankName);
+  BankAccount bankName(String? bankName) => call(bankName: bankName);
 
   @override
-  BankAccount ibanMasked(String? ibanMasked) => this(ibanMasked: ibanMasked);
+  BankAccount ibanMasked(String? ibanMasked) => call(ibanMasked: ibanMasked);
 
   @override
-  BankAccount ibanLast4(String? ibanLast4) => this(ibanLast4: ibanLast4);
+  BankAccount ibanLast4(String? ibanLast4) => call(ibanLast4: ibanLast4);
 
   @override
   BankAccount transferCodePrefix(String transferCodePrefix) =>
-      this(transferCodePrefix: transferCodePrefix);
+      call(transferCodePrefix: transferCodePrefix);
 
   @override
   BankAccount transferWindowMinutes(
     BankAccountTransferWindowMinutesEnum transferWindowMinutes,
-  ) => this(transferWindowMinutes: transferWindowMinutes);
+  ) => call(transferWindowMinutes: transferWindowMinutes);
 
   @override
-  BankAccount updatedUtc(DateTime? updatedUtc) => this(updatedUtc: updatedUtc);
+  BankAccount updatedUtc(DateTime? updatedUtc) => call(updatedUtc: updatedUtc);
 
   @override
-  BankAccount version(String version) => this(version: version);
+  BankAccount version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankAccount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankAccount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankAccount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BankAccount call({
     Object? configured = const $CopyWithPlaceholder(),
     Object? isActive = const $CopyWithPlaceholder(),
@@ -109,11 +114,12 @@ class _$BankAccountCWProxyImpl implements _$BankAccountCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return BankAccount(
-      configured: configured == const $CopyWithPlaceholder()
+      configured:
+          configured == const $CopyWithPlaceholder() || configured == null
           ? _value.configured
           // ignore: cast_nullable_to_non_nullable
           : configured as bool,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
@@ -133,12 +139,15 @@ class _$BankAccountCWProxyImpl implements _$BankAccountCWProxy {
           ? _value.ibanLast4
           // ignore: cast_nullable_to_non_nullable
           : ibanLast4 as String?,
-      transferCodePrefix: transferCodePrefix == const $CopyWithPlaceholder()
+      transferCodePrefix:
+          transferCodePrefix == const $CopyWithPlaceholder() ||
+              transferCodePrefix == null
           ? _value.transferCodePrefix
           // ignore: cast_nullable_to_non_nullable
           : transferCodePrefix as String,
       transferWindowMinutes:
-          transferWindowMinutes == const $CopyWithPlaceholder()
+          transferWindowMinutes == const $CopyWithPlaceholder() ||
+              transferWindowMinutes == null
           ? _value.transferWindowMinutes
           // ignore: cast_nullable_to_non_nullable
           : transferWindowMinutes as BankAccountTransferWindowMinutesEnum,
@@ -146,7 +155,7 @@ class _$BankAccountCWProxyImpl implements _$BankAccountCWProxy {
           ? _value.updatedUtc
           // ignore: cast_nullable_to_non_nullable
           : updatedUtc as DateTime?,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -155,7 +164,8 @@ class _$BankAccountCWProxyImpl implements _$BankAccountCWProxy {
 }
 
 extension $BankAccountCopyWith on BankAccount {
-  /// Returns a callable class that can be used as follows: `instanceOfBankAccount.copyWith(...)` or like so:`instanceOfBankAccount.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBankAccount.copyWith(...)` or `instanceOfBankAccount.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BankAccountCWProxy get copyWith => _$BankAccountCWProxyImpl(this);
 }

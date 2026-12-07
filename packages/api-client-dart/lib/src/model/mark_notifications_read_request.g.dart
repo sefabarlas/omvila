@@ -11,16 +11,19 @@ abstract class _$MarkNotificationsReadRequestCWProxy {
 
   MarkNotificationsReadRequest all(bool? all);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MarkNotificationsReadRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MarkNotificationsReadRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MarkNotificationsReadRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MarkNotificationsReadRequest call({Set<String>? notificationIds, bool? all});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMarkNotificationsReadRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMarkNotificationsReadRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMarkNotificationsReadRequest.copyWith(...)` or call `instanceOfMarkNotificationsReadRequest.copyWith.fieldName(value)` for a single field.
 class _$MarkNotificationsReadRequestCWProxyImpl
     implements _$MarkNotificationsReadRequestCWProxy {
   const _$MarkNotificationsReadRequestCWProxyImpl(this._value);
@@ -29,18 +32,20 @@ class _$MarkNotificationsReadRequestCWProxyImpl
 
   @override
   MarkNotificationsReadRequest notificationIds(Set<String>? notificationIds) =>
-      this(notificationIds: notificationIds);
+      call(notificationIds: notificationIds);
 
   @override
-  MarkNotificationsReadRequest all(bool? all) => this(all: all);
+  MarkNotificationsReadRequest all(bool? all) => call(all: all);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MarkNotificationsReadRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MarkNotificationsReadRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MarkNotificationsReadRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MarkNotificationsReadRequest call({
     Object? notificationIds = const $CopyWithPlaceholder(),
     Object? all = const $CopyWithPlaceholder(),
@@ -60,7 +65,8 @@ class _$MarkNotificationsReadRequestCWProxyImpl
 
 extension $MarkNotificationsReadRequestCopyWith
     on MarkNotificationsReadRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfMarkNotificationsReadRequest.copyWith(...)` or like so:`instanceOfMarkNotificationsReadRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMarkNotificationsReadRequest.copyWith(...)` or `instanceOfMarkNotificationsReadRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MarkNotificationsReadRequestCWProxy get copyWith =>
       _$MarkNotificationsReadRequestCWProxyImpl(this);

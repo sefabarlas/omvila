@@ -15,12 +15,14 @@ abstract class _$AdminSessionCWProxy {
 
   AdminSession pendingApprovalCount(int pendingApprovalCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSession(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSession(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSession(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminSession call({
     AdminSessionUser user,
     PlatformRole role,
@@ -29,33 +31,36 @@ abstract class _$AdminSessionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminSession.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminSession.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminSession.copyWith(...)` or call `instanceOfAdminSession.copyWith.fieldName(value)` for a single field.
 class _$AdminSessionCWProxyImpl implements _$AdminSessionCWProxy {
   const _$AdminSessionCWProxyImpl(this._value);
 
   final AdminSession _value;
 
   @override
-  AdminSession user(AdminSessionUser user) => this(user: user);
+  AdminSession user(AdminSessionUser user) => call(user: user);
 
   @override
-  AdminSession role(PlatformRole role) => this(role: role);
+  AdminSession role(PlatformRole role) => call(role: role);
 
   @override
   AdminSession permissions(List<AdminPermission> permissions) =>
-      this(permissions: permissions);
+      call(permissions: permissions);
 
   @override
   AdminSession pendingApprovalCount(int pendingApprovalCount) =>
-      this(pendingApprovalCount: pendingApprovalCount);
+      call(pendingApprovalCount: pendingApprovalCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSession(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSession(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSession(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminSession call({
     Object? user = const $CopyWithPlaceholder(),
     Object? role = const $CopyWithPlaceholder(),
@@ -63,19 +68,22 @@ class _$AdminSessionCWProxyImpl implements _$AdminSessionCWProxy {
     Object? pendingApprovalCount = const $CopyWithPlaceholder(),
   }) {
     return AdminSession(
-      user: user == const $CopyWithPlaceholder()
+      user: user == const $CopyWithPlaceholder() || user == null
           ? _value.user
           // ignore: cast_nullable_to_non_nullable
           : user as AdminSessionUser,
-      role: role == const $CopyWithPlaceholder()
+      role: role == const $CopyWithPlaceholder() || role == null
           ? _value.role
           // ignore: cast_nullable_to_non_nullable
           : role as PlatformRole,
-      permissions: permissions == const $CopyWithPlaceholder()
+      permissions:
+          permissions == const $CopyWithPlaceholder() || permissions == null
           ? _value.permissions
           // ignore: cast_nullable_to_non_nullable
           : permissions as List<AdminPermission>,
-      pendingApprovalCount: pendingApprovalCount == const $CopyWithPlaceholder()
+      pendingApprovalCount:
+          pendingApprovalCount == const $CopyWithPlaceholder() ||
+              pendingApprovalCount == null
           ? _value.pendingApprovalCount
           // ignore: cast_nullable_to_non_nullable
           : pendingApprovalCount as int,
@@ -84,7 +92,8 @@ class _$AdminSessionCWProxyImpl implements _$AdminSessionCWProxy {
 }
 
 extension $AdminSessionCopyWith on AdminSession {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminSession.copyWith(...)` or like so:`instanceOfAdminSession.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminSession.copyWith(...)` or `instanceOfAdminSession.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminSessionCWProxy get copyWith => _$AdminSessionCWProxyImpl(this);
 }

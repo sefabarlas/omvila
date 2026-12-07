@@ -9,16 +9,19 @@ part of 'admin_payment_notice_match.dart';
 abstract class _$AdminPaymentNoticeMatchCWProxy {
   AdminPaymentNoticeMatch bankTransactionId(String bankTransactionId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeMatch(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeMatch(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeMatch(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPaymentNoticeMatch call({String bankTransactionId});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPaymentNoticeMatch.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPaymentNoticeMatch.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPaymentNoticeMatch.copyWith(...)` or call `instanceOfAdminPaymentNoticeMatch.copyWith.fieldName(value)` for a single field.
 class _$AdminPaymentNoticeMatchCWProxyImpl
     implements _$AdminPaymentNoticeMatchCWProxy {
   const _$AdminPaymentNoticeMatchCWProxyImpl(this._value);
@@ -27,20 +30,24 @@ class _$AdminPaymentNoticeMatchCWProxyImpl
 
   @override
   AdminPaymentNoticeMatch bankTransactionId(String bankTransactionId) =>
-      this(bankTransactionId: bankTransactionId);
+      call(bankTransactionId: bankTransactionId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeMatch(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeMatch(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeMatch(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPaymentNoticeMatch call({
     Object? bankTransactionId = const $CopyWithPlaceholder(),
   }) {
     return AdminPaymentNoticeMatch(
-      bankTransactionId: bankTransactionId == const $CopyWithPlaceholder()
+      bankTransactionId:
+          bankTransactionId == const $CopyWithPlaceholder() ||
+              bankTransactionId == null
           ? _value.bankTransactionId
           // ignore: cast_nullable_to_non_nullable
           : bankTransactionId as String,
@@ -49,7 +56,8 @@ class _$AdminPaymentNoticeMatchCWProxyImpl
 }
 
 extension $AdminPaymentNoticeMatchCopyWith on AdminPaymentNoticeMatch {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPaymentNoticeMatch.copyWith(...)` or like so:`instanceOfAdminPaymentNoticeMatch.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPaymentNoticeMatch.copyWith(...)` or `instanceOfAdminPaymentNoticeMatch.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPaymentNoticeMatchCWProxy get copyWith =>
       _$AdminPaymentNoticeMatchCWProxyImpl(this);

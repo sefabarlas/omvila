@@ -17,12 +17,14 @@ abstract class _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxy {
     int? durationMinutes,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCreateServicesFromTemplatesRequestItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCreateServicesFromTemplatesRequestItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCreateServicesFromTemplatesRequestItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageCreateServicesFromTemplatesRequestItemsInner call({
     String templateId,
     Money? price,
@@ -30,7 +32,8 @@ abstract class _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith(...)` or call `instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith.fieldName(value)` for a single field.
 class _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxyImpl
     implements _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxy {
   const _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxyImpl(
@@ -42,31 +45,34 @@ class _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxyImpl
   @override
   ManageCreateServicesFromTemplatesRequestItemsInner templateId(
     String templateId,
-  ) => this(templateId: templateId);
+  ) => call(templateId: templateId);
 
   @override
   ManageCreateServicesFromTemplatesRequestItemsInner price(Money? price) =>
-      this(price: price);
+      call(price: price);
 
   @override
   ManageCreateServicesFromTemplatesRequestItemsInner durationMinutes(
     int? durationMinutes,
-  ) => this(durationMinutes: durationMinutes);
+  ) => call(durationMinutes: durationMinutes);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCreateServicesFromTemplatesRequestItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCreateServicesFromTemplatesRequestItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCreateServicesFromTemplatesRequestItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageCreateServicesFromTemplatesRequestItemsInner call({
     Object? templateId = const $CopyWithPlaceholder(),
     Object? price = const $CopyWithPlaceholder(),
     Object? durationMinutes = const $CopyWithPlaceholder(),
   }) {
     return ManageCreateServicesFromTemplatesRequestItemsInner(
-      templateId: templateId == const $CopyWithPlaceholder()
+      templateId:
+          templateId == const $CopyWithPlaceholder() || templateId == null
           ? _value.templateId
           // ignore: cast_nullable_to_non_nullable
           : templateId as String,
@@ -84,7 +90,8 @@ class _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxyImpl
 
 extension $ManageCreateServicesFromTemplatesRequestItemsInnerCopyWith
     on ManageCreateServicesFromTemplatesRequestItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith(...)` or like so:`instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith(...)` or `instanceOfManageCreateServicesFromTemplatesRequestItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxy get copyWith =>
       _$ManageCreateServicesFromTemplatesRequestItemsInnerCWProxyImpl(this);

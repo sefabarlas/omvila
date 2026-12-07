@@ -15,12 +15,14 @@ abstract class _$TodayCommissionCWProxy {
 
   TodayCommission daily(List<CommissionDayAmount> daily);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayCommission(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayCommission(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayCommission(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TodayCommission call({
     String month,
     int totalMinor,
@@ -29,32 +31,35 @@ abstract class _$TodayCommissionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTodayCommission.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTodayCommission.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTodayCommission.copyWith(...)` or call `instanceOfTodayCommission.copyWith.fieldName(value)` for a single field.
 class _$TodayCommissionCWProxyImpl implements _$TodayCommissionCWProxy {
   const _$TodayCommissionCWProxyImpl(this._value);
 
   final TodayCommission _value;
 
   @override
-  TodayCommission month(String month) => this(month: month);
+  TodayCommission month(String month) => call(month: month);
 
   @override
-  TodayCommission totalMinor(int totalMinor) => this(totalMinor: totalMinor);
+  TodayCommission totalMinor(int totalMinor) => call(totalMinor: totalMinor);
 
   @override
   TodayCommission currency(TodayCommissionCurrencyEnum currency) =>
-      this(currency: currency);
+      call(currency: currency);
 
   @override
-  TodayCommission daily(List<CommissionDayAmount> daily) => this(daily: daily);
+  TodayCommission daily(List<CommissionDayAmount> daily) => call(daily: daily);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayCommission(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayCommission(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayCommission(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TodayCommission call({
     Object? month = const $CopyWithPlaceholder(),
     Object? totalMinor = const $CopyWithPlaceholder(),
@@ -62,19 +67,20 @@ class _$TodayCommissionCWProxyImpl implements _$TodayCommissionCWProxy {
     Object? daily = const $CopyWithPlaceholder(),
   }) {
     return TodayCommission(
-      month: month == const $CopyWithPlaceholder()
+      month: month == const $CopyWithPlaceholder() || month == null
           ? _value.month
           // ignore: cast_nullable_to_non_nullable
           : month as String,
-      totalMinor: totalMinor == const $CopyWithPlaceholder()
+      totalMinor:
+          totalMinor == const $CopyWithPlaceholder() || totalMinor == null
           ? _value.totalMinor
           // ignore: cast_nullable_to_non_nullable
           : totalMinor as int,
-      currency: currency == const $CopyWithPlaceholder()
+      currency: currency == const $CopyWithPlaceholder() || currency == null
           ? _value.currency
           // ignore: cast_nullable_to_non_nullable
           : currency as TodayCommissionCurrencyEnum,
-      daily: daily == const $CopyWithPlaceholder()
+      daily: daily == const $CopyWithPlaceholder() || daily == null
           ? _value.daily
           // ignore: cast_nullable_to_non_nullable
           : daily as List<CommissionDayAmount>,
@@ -83,7 +89,8 @@ class _$TodayCommissionCWProxyImpl implements _$TodayCommissionCWProxy {
 }
 
 extension $TodayCommissionCopyWith on TodayCommission {
-  /// Returns a callable class that can be used as follows: `instanceOfTodayCommission.copyWith(...)` or like so:`instanceOfTodayCommission.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTodayCommission.copyWith(...)` or `instanceOfTodayCommission.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TodayCommissionCWProxy get copyWith => _$TodayCommissionCWProxyImpl(this);
 }

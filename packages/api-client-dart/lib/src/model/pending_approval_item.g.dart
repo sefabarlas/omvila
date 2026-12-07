@@ -39,12 +39,14 @@ abstract class _$PendingApprovalItemCWProxy {
 
   PendingApprovalItem depositAmount(Money? depositAmount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PendingApprovalItem(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PendingApprovalItem(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PendingApprovalItem(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PendingApprovalItem call({
     String appointmentId,
     String? reference,
@@ -65,7 +67,8 @@ abstract class _$PendingApprovalItemCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPendingApprovalItem.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPendingApprovalItem.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPendingApprovalItem.copyWith(...)` or call `instanceOfPendingApprovalItem.copyWith.fieldName(value)` for a single field.
 class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
   const _$PendingApprovalItemCWProxyImpl(this._value);
 
@@ -73,71 +76,73 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
 
   @override
   PendingApprovalItem appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   PendingApprovalItem reference(String? reference) =>
-      this(reference: reference);
+      call(reference: reference);
 
   @override
-  PendingApprovalItem branchId(String branchId) => this(branchId: branchId);
+  PendingApprovalItem branchId(String branchId) => call(branchId: branchId);
 
   @override
   PendingApprovalItem branchName(String branchName) =>
-      this(branchName: branchName);
+      call(branchName: branchName);
 
   @override
-  PendingApprovalItem timeZone(String timeZone) => this(timeZone: timeZone);
+  PendingApprovalItem timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
   PendingApprovalItem customerName(String customerName) =>
-      this(customerName: customerName);
+      call(customerName: customerName);
 
   @override
   PendingApprovalItem isNewCustomer(bool isNewCustomer) =>
-      this(isNewCustomer: isNewCustomer);
+      call(isNewCustomer: isNewCustomer);
 
   @override
   PendingApprovalItem serviceSummary(String serviceSummary) =>
-      this(serviceSummary: serviceSummary);
+      call(serviceSummary: serviceSummary);
 
   @override
   PendingApprovalItem staffName(String? staffName) =>
-      this(staffName: staffName);
+      call(staffName: staffName);
 
   @override
-  PendingApprovalItem startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  PendingApprovalItem startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  PendingApprovalItem endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  PendingApprovalItem endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
   PendingApprovalItem holdExpiresUtc(DateTime holdExpiresUtc) =>
-      this(holdExpiresUtc: holdExpiresUtc);
+      call(holdExpiresUtc: holdExpiresUtc);
 
   @override
   PendingApprovalItem createdUtc(DateTime createdUtc) =>
-      this(createdUtc: createdUtc);
+      call(createdUtc: createdUtc);
 
   @override
   PendingApprovalItem channel(AppointmentChannel channel) =>
-      this(channel: channel);
+      call(channel: channel);
 
   @override
   PendingApprovalItem depositStatus(DepositStatus? depositStatus) =>
-      this(depositStatus: depositStatus);
+      call(depositStatus: depositStatus);
 
   @override
   PendingApprovalItem depositAmount(Money? depositAmount) =>
-      this(depositAmount: depositAmount);
+      call(depositAmount: depositAmount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PendingApprovalItem(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PendingApprovalItem(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PendingApprovalItem(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PendingApprovalItem call({
     Object? appointmentId = const $CopyWithPlaceholder(),
     Object? reference = const $CopyWithPlaceholder(),
@@ -157,7 +162,8 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
     Object? depositAmount = const $CopyWithPlaceholder(),
   }) {
     return PendingApprovalItem(
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
@@ -165,27 +171,32 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
           ? _value.reference
           // ignore: cast_nullable_to_non_nullable
           : reference as String?,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      branchName: branchName == const $CopyWithPlaceholder()
+      branchName:
+          branchName == const $CopyWithPlaceholder() || branchName == null
           ? _value.branchName
           // ignore: cast_nullable_to_non_nullable
           : branchName as String,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      customerName: customerName == const $CopyWithPlaceholder()
+      customerName:
+          customerName == const $CopyWithPlaceholder() || customerName == null
           ? _value.customerName
           // ignore: cast_nullable_to_non_nullable
           : customerName as String,
-      isNewCustomer: isNewCustomer == const $CopyWithPlaceholder()
+      isNewCustomer:
+          isNewCustomer == const $CopyWithPlaceholder() || isNewCustomer == null
           ? _value.isNewCustomer
           // ignore: cast_nullable_to_non_nullable
           : isNewCustomer as bool,
-      serviceSummary: serviceSummary == const $CopyWithPlaceholder()
+      serviceSummary:
+          serviceSummary == const $CopyWithPlaceholder() ||
+              serviceSummary == null
           ? _value.serviceSummary
           // ignore: cast_nullable_to_non_nullable
           : serviceSummary as String,
@@ -193,23 +204,26 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      holdExpiresUtc: holdExpiresUtc == const $CopyWithPlaceholder()
+      holdExpiresUtc:
+          holdExpiresUtc == const $CopyWithPlaceholder() ||
+              holdExpiresUtc == null
           ? _value.holdExpiresUtc
           // ignore: cast_nullable_to_non_nullable
           : holdExpiresUtc as DateTime,
-      createdUtc: createdUtc == const $CopyWithPlaceholder()
+      createdUtc:
+          createdUtc == const $CopyWithPlaceholder() || createdUtc == null
           ? _value.createdUtc
           // ignore: cast_nullable_to_non_nullable
           : createdUtc as DateTime,
-      channel: channel == const $CopyWithPlaceholder()
+      channel: channel == const $CopyWithPlaceholder() || channel == null
           ? _value.channel
           // ignore: cast_nullable_to_non_nullable
           : channel as AppointmentChannel,
@@ -226,7 +240,8 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
 }
 
 extension $PendingApprovalItemCopyWith on PendingApprovalItem {
-  /// Returns a callable class that can be used as follows: `instanceOfPendingApprovalItem.copyWith(...)` or like so:`instanceOfPendingApprovalItem.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPendingApprovalItem.copyWith(...)` or `instanceOfPendingApprovalItem.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PendingApprovalItemCWProxy get copyWith =>
       _$PendingApprovalItemCWProxyImpl(this);

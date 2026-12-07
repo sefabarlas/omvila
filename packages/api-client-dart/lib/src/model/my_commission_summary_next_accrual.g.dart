@@ -11,19 +11,22 @@ abstract class _$MyCommissionSummaryNextAccrualCWProxy {
 
   MyCommissionSummaryNextAccrual customerName(String customerName);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyCommissionSummaryNextAccrual(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyCommissionSummaryNextAccrual(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyCommissionSummaryNextAccrual(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MyCommissionSummaryNextAccrual call({
     String appointmentId,
     String customerName,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMyCommissionSummaryNextAccrual.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMyCommissionSummaryNextAccrual.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMyCommissionSummaryNextAccrual.copyWith(...)` or call `instanceOfMyCommissionSummaryNextAccrual.copyWith.fieldName(value)` for a single field.
 class _$MyCommissionSummaryNextAccrualCWProxyImpl
     implements _$MyCommissionSummaryNextAccrualCWProxy {
   const _$MyCommissionSummaryNextAccrualCWProxyImpl(this._value);
@@ -32,29 +35,33 @@ class _$MyCommissionSummaryNextAccrualCWProxyImpl
 
   @override
   MyCommissionSummaryNextAccrual appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   MyCommissionSummaryNextAccrual customerName(String customerName) =>
-      this(customerName: customerName);
+      call(customerName: customerName);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyCommissionSummaryNextAccrual(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyCommissionSummaryNextAccrual(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyCommissionSummaryNextAccrual(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MyCommissionSummaryNextAccrual call({
     Object? appointmentId = const $CopyWithPlaceholder(),
     Object? customerName = const $CopyWithPlaceholder(),
   }) {
     return MyCommissionSummaryNextAccrual(
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
-      customerName: customerName == const $CopyWithPlaceholder()
+      customerName:
+          customerName == const $CopyWithPlaceholder() || customerName == null
           ? _value.customerName
           // ignore: cast_nullable_to_non_nullable
           : customerName as String,
@@ -64,7 +71,8 @@ class _$MyCommissionSummaryNextAccrualCWProxyImpl
 
 extension $MyCommissionSummaryNextAccrualCopyWith
     on MyCommissionSummaryNextAccrual {
-  /// Returns a callable class that can be used as follows: `instanceOfMyCommissionSummaryNextAccrual.copyWith(...)` or like so:`instanceOfMyCommissionSummaryNextAccrual.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMyCommissionSummaryNextAccrual.copyWith(...)` or `instanceOfMyCommissionSummaryNextAccrual.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MyCommissionSummaryNextAccrualCWProxy get copyWith =>
       _$MyCommissionSummaryNextAccrualCWProxyImpl(this);

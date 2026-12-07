@@ -19,12 +19,14 @@ abstract class _$BookingPageSettingsUpdateCWProxy {
 
   BookingPageSettingsUpdate preAppointmentNote(String? preAppointmentNote);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BookingPageSettingsUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookingPageSettingsUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BookingPageSettingsUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BookingPageSettingsUpdate call({
     String slug,
     BookingPageSettingsUpdateCoverColorEnum coverColor,
@@ -34,7 +36,8 @@ abstract class _$BookingPageSettingsUpdateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBookingPageSettingsUpdate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBookingPageSettingsUpdate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBookingPageSettingsUpdate.copyWith(...)` or call `instanceOfBookingPageSettingsUpdate.copyWith.fieldName(value)` for a single field.
 class _$BookingPageSettingsUpdateCWProxyImpl
     implements _$BookingPageSettingsUpdateCWProxy {
   const _$BookingPageSettingsUpdateCWProxyImpl(this._value);
@@ -42,32 +45,34 @@ class _$BookingPageSettingsUpdateCWProxyImpl
   final BookingPageSettingsUpdate _value;
 
   @override
-  BookingPageSettingsUpdate slug(String slug) => this(slug: slug);
+  BookingPageSettingsUpdate slug(String slug) => call(slug: slug);
 
   @override
   BookingPageSettingsUpdate coverColor(
     BookingPageSettingsUpdateCoverColorEnum coverColor,
-  ) => this(coverColor: coverColor);
+  ) => call(coverColor: coverColor);
 
   @override
   BookingPageSettingsUpdate showReviews(bool showReviews) =>
-      this(showReviews: showReviews);
+      call(showReviews: showReviews);
 
   @override
   BookingPageSettingsUpdate showPrices(bool showPrices) =>
-      this(showPrices: showPrices);
+      call(showPrices: showPrices);
 
   @override
   BookingPageSettingsUpdate preAppointmentNote(String? preAppointmentNote) =>
-      this(preAppointmentNote: preAppointmentNote);
+      call(preAppointmentNote: preAppointmentNote);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BookingPageSettingsUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookingPageSettingsUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BookingPageSettingsUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BookingPageSettingsUpdate call({
     Object? slug = const $CopyWithPlaceholder(),
     Object? coverColor = const $CopyWithPlaceholder(),
@@ -76,19 +81,22 @@ class _$BookingPageSettingsUpdateCWProxyImpl
     Object? preAppointmentNote = const $CopyWithPlaceholder(),
   }) {
     return BookingPageSettingsUpdate(
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
-      coverColor: coverColor == const $CopyWithPlaceholder()
+      coverColor:
+          coverColor == const $CopyWithPlaceholder() || coverColor == null
           ? _value.coverColor
           // ignore: cast_nullable_to_non_nullable
           : coverColor as BookingPageSettingsUpdateCoverColorEnum,
-      showReviews: showReviews == const $CopyWithPlaceholder()
+      showReviews:
+          showReviews == const $CopyWithPlaceholder() || showReviews == null
           ? _value.showReviews
           // ignore: cast_nullable_to_non_nullable
           : showReviews as bool,
-      showPrices: showPrices == const $CopyWithPlaceholder()
+      showPrices:
+          showPrices == const $CopyWithPlaceholder() || showPrices == null
           ? _value.showPrices
           // ignore: cast_nullable_to_non_nullable
           : showPrices as bool,
@@ -101,7 +109,8 @@ class _$BookingPageSettingsUpdateCWProxyImpl
 }
 
 extension $BookingPageSettingsUpdateCopyWith on BookingPageSettingsUpdate {
-  /// Returns a callable class that can be used as follows: `instanceOfBookingPageSettingsUpdate.copyWith(...)` or like so:`instanceOfBookingPageSettingsUpdate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBookingPageSettingsUpdate.copyWith(...)` or `instanceOfBookingPageSettingsUpdate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BookingPageSettingsUpdateCWProxy get copyWith =>
       _$BookingPageSettingsUpdateCWProxyImpl(this);

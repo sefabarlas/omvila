@@ -15,12 +15,14 @@ abstract class _$RecurrenceRequestCWProxy {
 
   RecurrenceRequest endsOn(DateTime? endsOn);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RecurrenceRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RecurrenceRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RecurrenceRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   RecurrenceRequest call({
     RecurrenceRequestFrequencyEnum frequency,
     RecurrenceRequestIntervalWeeksEnum intervalWeeks,
@@ -28,7 +30,8 @@ abstract class _$RecurrenceRequestCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfRecurrenceRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfRecurrenceRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfRecurrenceRequest.copyWith(...)` or call `instanceOfRecurrenceRequest.copyWith.fieldName(value)` for a single field.
 class _$RecurrenceRequestCWProxyImpl implements _$RecurrenceRequestCWProxy {
   const _$RecurrenceRequestCWProxyImpl(this._value);
 
@@ -36,34 +39,37 @@ class _$RecurrenceRequestCWProxyImpl implements _$RecurrenceRequestCWProxy {
 
   @override
   RecurrenceRequest frequency(RecurrenceRequestFrequencyEnum frequency) =>
-      this(frequency: frequency);
+      call(frequency: frequency);
 
   @override
   RecurrenceRequest intervalWeeks(
     RecurrenceRequestIntervalWeeksEnum intervalWeeks,
-  ) => this(intervalWeeks: intervalWeeks);
+  ) => call(intervalWeeks: intervalWeeks);
 
   @override
-  RecurrenceRequest endsOn(DateTime? endsOn) => this(endsOn: endsOn);
+  RecurrenceRequest endsOn(DateTime? endsOn) => call(endsOn: endsOn);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `RecurrenceRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `RecurrenceRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// RecurrenceRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   RecurrenceRequest call({
     Object? frequency = const $CopyWithPlaceholder(),
     Object? intervalWeeks = const $CopyWithPlaceholder(),
     Object? endsOn = const $CopyWithPlaceholder(),
   }) {
     return RecurrenceRequest(
-      frequency: frequency == const $CopyWithPlaceholder()
+      frequency: frequency == const $CopyWithPlaceholder() || frequency == null
           ? _value.frequency
           // ignore: cast_nullable_to_non_nullable
           : frequency as RecurrenceRequestFrequencyEnum,
-      intervalWeeks: intervalWeeks == const $CopyWithPlaceholder()
+      intervalWeeks:
+          intervalWeeks == const $CopyWithPlaceholder() || intervalWeeks == null
           ? _value.intervalWeeks
           // ignore: cast_nullable_to_non_nullable
           : intervalWeeks as RecurrenceRequestIntervalWeeksEnum,
@@ -76,7 +82,8 @@ class _$RecurrenceRequestCWProxyImpl implements _$RecurrenceRequestCWProxy {
 }
 
 extension $RecurrenceRequestCopyWith on RecurrenceRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfRecurrenceRequest.copyWith(...)` or like so:`instanceOfRecurrenceRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfRecurrenceRequest.copyWith(...)` or `instanceOfRecurrenceRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$RecurrenceRequestCWProxy get copyWith =>
       _$RecurrenceRequestCWProxyImpl(this);

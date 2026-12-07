@@ -15,12 +15,14 @@ abstract class _$SmsOverviewSentThisMonthCWProxy {
 
   SmsOverviewSentThisMonth notificationCount(int notificationCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsOverviewSentThisMonth(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsOverviewSentThisMonth(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsOverviewSentThisMonth(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SmsOverviewSentThisMonth call({
     DateTime month,
     int smsCount,
@@ -29,7 +31,8 @@ abstract class _$SmsOverviewSentThisMonthCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSmsOverviewSentThisMonth.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSmsOverviewSentThisMonth.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSmsOverviewSentThisMonth.copyWith(...)` or call `instanceOfSmsOverviewSentThisMonth.copyWith.fieldName(value)` for a single field.
 class _$SmsOverviewSentThisMonthCWProxyImpl
     implements _$SmsOverviewSentThisMonthCWProxy {
   const _$SmsOverviewSentThisMonthCWProxyImpl(this._value);
@@ -37,26 +40,28 @@ class _$SmsOverviewSentThisMonthCWProxyImpl
   final SmsOverviewSentThisMonth _value;
 
   @override
-  SmsOverviewSentThisMonth month(DateTime month) => this(month: month);
+  SmsOverviewSentThisMonth month(DateTime month) => call(month: month);
 
   @override
-  SmsOverviewSentThisMonth smsCount(int smsCount) => this(smsCount: smsCount);
+  SmsOverviewSentThisMonth smsCount(int smsCount) => call(smsCount: smsCount);
 
   @override
   SmsOverviewSentThisMonth creditsUsed(int creditsUsed) =>
-      this(creditsUsed: creditsUsed);
+      call(creditsUsed: creditsUsed);
 
   @override
   SmsOverviewSentThisMonth notificationCount(int notificationCount) =>
-      this(notificationCount: notificationCount);
+      call(notificationCount: notificationCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsOverviewSentThisMonth(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsOverviewSentThisMonth(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsOverviewSentThisMonth(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SmsOverviewSentThisMonth call({
     Object? month = const $CopyWithPlaceholder(),
     Object? smsCount = const $CopyWithPlaceholder(),
@@ -64,19 +69,22 @@ class _$SmsOverviewSentThisMonthCWProxyImpl
     Object? notificationCount = const $CopyWithPlaceholder(),
   }) {
     return SmsOverviewSentThisMonth(
-      month: month == const $CopyWithPlaceholder()
+      month: month == const $CopyWithPlaceholder() || month == null
           ? _value.month
           // ignore: cast_nullable_to_non_nullable
           : month as DateTime,
-      smsCount: smsCount == const $CopyWithPlaceholder()
+      smsCount: smsCount == const $CopyWithPlaceholder() || smsCount == null
           ? _value.smsCount
           // ignore: cast_nullable_to_non_nullable
           : smsCount as int,
-      creditsUsed: creditsUsed == const $CopyWithPlaceholder()
+      creditsUsed:
+          creditsUsed == const $CopyWithPlaceholder() || creditsUsed == null
           ? _value.creditsUsed
           // ignore: cast_nullable_to_non_nullable
           : creditsUsed as int,
-      notificationCount: notificationCount == const $CopyWithPlaceholder()
+      notificationCount:
+          notificationCount == const $CopyWithPlaceholder() ||
+              notificationCount == null
           ? _value.notificationCount
           // ignore: cast_nullable_to_non_nullable
           : notificationCount as int,
@@ -85,7 +93,8 @@ class _$SmsOverviewSentThisMonthCWProxyImpl
 }
 
 extension $SmsOverviewSentThisMonthCopyWith on SmsOverviewSentThisMonth {
-  /// Returns a callable class that can be used as follows: `instanceOfSmsOverviewSentThisMonth.copyWith(...)` or like so:`instanceOfSmsOverviewSentThisMonth.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSmsOverviewSentThisMonth.copyWith(...)` or `instanceOfSmsOverviewSentThisMonth.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SmsOverviewSentThisMonthCWProxy get copyWith =>
       _$SmsOverviewSentThisMonthCWProxyImpl(this);

@@ -35,12 +35,14 @@ abstract class _$AdminBrandDetailSubscriptionCWProxy {
     DateTime? pendingNoticeNotifiedUtc,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailSubscription(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailSubscription(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailSubscription(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminBrandDetailSubscription call({
     SubscriptionStatus status,
     String planCode,
@@ -57,7 +59,8 @@ abstract class _$AdminBrandDetailSubscriptionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminBrandDetailSubscription.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminBrandDetailSubscription.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminBrandDetailSubscription.copyWith(...)` or call `instanceOfAdminBrandDetailSubscription.copyWith.fieldName(value)` for a single field.
 class _$AdminBrandDetailSubscriptionCWProxyImpl
     implements _$AdminBrandDetailSubscriptionCWProxy {
   const _$AdminBrandDetailSubscriptionCWProxyImpl(this._value);
@@ -66,61 +69,63 @@ class _$AdminBrandDetailSubscriptionCWProxyImpl
 
   @override
   AdminBrandDetailSubscription status(SubscriptionStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   AdminBrandDetailSubscription planCode(String planCode) =>
-      this(planCode: planCode);
+      call(planCode: planCode);
 
   @override
   AdminBrandDetailSubscription planName(String planName) =>
-      this(planName: planName);
+      call(planName: planName);
 
   @override
   AdminBrandDetailSubscription billingCycle(BillingCycle billingCycle) =>
-      this(billingCycle: billingCycle);
+      call(billingCycle: billingCycle);
 
   @override
   AdminBrandDetailSubscription paymentMethod(
     SubscriptionPaymentMethod? paymentMethod,
-  ) => this(paymentMethod: paymentMethod);
+  ) => call(paymentMethod: paymentMethod);
 
   @override
   AdminBrandDetailSubscription trialEndsOn(DateTime? trialEndsOn) =>
-      this(trialEndsOn: trialEndsOn);
+      call(trialEndsOn: trialEndsOn);
 
   @override
   AdminBrandDetailSubscription trialDaysLeft(int? trialDaysLeft) =>
-      this(trialDaysLeft: trialDaysLeft);
+      call(trialDaysLeft: trialDaysLeft);
 
   @override
   AdminBrandDetailSubscription pastDueSince(DateTime? pastDueSince) =>
-      this(pastDueSince: pastDueSince);
+      call(pastDueSince: pastDueSince);
 
   @override
   AdminBrandDetailSubscription readOnlyOn(DateTime? readOnlyOn) =>
-      this(readOnlyOn: readOnlyOn);
+      call(readOnlyOn: readOnlyOn);
 
   @override
   AdminBrandDetailSubscription transferCode(String transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   AdminBrandDetailSubscription pendingNoticeId(String? pendingNoticeId) =>
-      this(pendingNoticeId: pendingNoticeId);
+      call(pendingNoticeId: pendingNoticeId);
 
   @override
   AdminBrandDetailSubscription pendingNoticeNotifiedUtc(
     DateTime? pendingNoticeNotifiedUtc,
-  ) => this(pendingNoticeNotifiedUtc: pendingNoticeNotifiedUtc);
+  ) => call(pendingNoticeNotifiedUtc: pendingNoticeNotifiedUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailSubscription(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailSubscription(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailSubscription(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminBrandDetailSubscription call({
     Object? status = const $CopyWithPlaceholder(),
     Object? planCode = const $CopyWithPlaceholder(),
@@ -136,19 +141,20 @@ class _$AdminBrandDetailSubscriptionCWProxyImpl
     Object? pendingNoticeNotifiedUtc = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandDetailSubscription(
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as SubscriptionStatus,
-      planCode: planCode == const $CopyWithPlaceholder()
+      planCode: planCode == const $CopyWithPlaceholder() || planCode == null
           ? _value.planCode
           // ignore: cast_nullable_to_non_nullable
           : planCode as String,
-      planName: planName == const $CopyWithPlaceholder()
+      planName: planName == const $CopyWithPlaceholder() || planName == null
           ? _value.planName
           // ignore: cast_nullable_to_non_nullable
           : planName as String,
-      billingCycle: billingCycle == const $CopyWithPlaceholder()
+      billingCycle:
+          billingCycle == const $CopyWithPlaceholder() || billingCycle == null
           ? _value.billingCycle
           // ignore: cast_nullable_to_non_nullable
           : billingCycle as BillingCycle,
@@ -172,7 +178,8 @@ class _$AdminBrandDetailSubscriptionCWProxyImpl
           ? _value.readOnlyOn
           // ignore: cast_nullable_to_non_nullable
           : readOnlyOn as DateTime?,
-      transferCode: transferCode == const $CopyWithPlaceholder()
+      transferCode:
+          transferCode == const $CopyWithPlaceholder() || transferCode == null
           ? _value.transferCode
           // ignore: cast_nullable_to_non_nullable
           : transferCode as String,
@@ -191,7 +198,8 @@ class _$AdminBrandDetailSubscriptionCWProxyImpl
 
 extension $AdminBrandDetailSubscriptionCopyWith
     on AdminBrandDetailSubscription {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminBrandDetailSubscription.copyWith(...)` or like so:`instanceOfAdminBrandDetailSubscription.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminBrandDetailSubscription.copyWith(...)` or `instanceOfAdminBrandDetailSubscription.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminBrandDetailSubscriptionCWProxy get copyWith =>
       _$AdminBrandDetailSubscriptionCWProxyImpl(this);
