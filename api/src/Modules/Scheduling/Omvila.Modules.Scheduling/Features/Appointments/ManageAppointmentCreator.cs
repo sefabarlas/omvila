@@ -5,6 +5,8 @@ using Omvila.Modules.Platform.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Scheduling.Domain;
 using Omvila.Modules.Scheduling.Domain.Availability;
+using Omvila.Modules.Scheduling.Features.Approvals;
+using Omvila.Modules.Scheduling.Features.PublicBooking;
 using Omvila.Modules.Scheduling.Infrastructure;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
@@ -16,6 +18,8 @@ namespace Omvila.Modules.Scheduling.Features.Appointments;
 /// <see cref="AppointmentWriter"/> ile yazılır. Tekrarlayan randevuda her tekrar ayrı yazma turudur (T-49): çakışan, çalışma
 /// saati dışı veya izinli (onaysız) tekrar atlanır ve <c>skippedOccurrences</c>'ta döner; kilit zaman aşımı bütün isteği
 /// 503 ile geri alır. Yan etki: onaylı her randevu için <see cref="AppointmentConfirmed"/> outbox olayı (bildirim PR-9).
+/// "Kapora iste" (B4, T-161) verilirse randevu online kapora akışıyla aynı davranır: Kapora bekleniyor başlar ve
+/// <see cref="AppointmentRequested"/> (salonun isteği; müşteriye <c>deposit.awaiting</c>, personele onay bildirimi yok) yayımlanır.
 /// </summary>
 internal sealed class ManageAppointmentCreator(
     SchedulingDbContext db,
@@ -23,6 +27,7 @@ internal sealed class ManageAppointmentCreator(
     ICustomerDirectory customers,
     ITenantQueries tenants,
     ISubscriptionQueries subscriptions,
+    IBrandBankAccounts bankAccounts,
     IOutbox outbox,
     IIdGenerator ids,
     IClock clock)
@@ -106,10 +111,43 @@ internal sealed class ManageAppointmentCreator(
             return customer.Error;
         }
 
+        var deposit = await DepositTermsAsync(brandId, body.Deposit, customer.Value, ct);
+        if (!deposit.IsSuccess)
+        {
+            return deposit.Error;
+        }
+
         var slot = new SlotRequest(branchId, start, items, SameStaffForAll: false, AvailabilityMode.Panel, body.AllowOutsideWorkingHours ?? false);
         var command = new CreateAppointmentCommand(
-            brandId, slot, customer.Value.CustomerId, customer.Value.BrandCustomerId, channel, ClientApp.Panel, CustomerNote: null, body.StaffNote, SeriesId: null, userId);
+            brandId, slot, customer.Value.CustomerId, customer.Value.BrandCustomerId, channel, ClientApp.Panel, CustomerNote: null, body.StaffNote, SeriesId: null, userId,
+            Deposit: deposit.Value);
         return (command, zone, recurrence);
+    }
+
+    /// <summary>
+    /// "Kapora iste" (B4, T-161): aktif IBAN yoksa 409 <c>deposit_unavailable_no_iban</c>, müşterinin telefonu yoksa (kapora SMS'i
+    /// gidemez) 409 <c>deposit_unavailable_no_phone</c>. Biçim <see cref="ValidateDeposit"/>'te, tutar sınırı yazma yolundadır.
+    /// </summary>
+    private async Task<Result<DepositTerms?>> DepositTermsAsync(Guid brandId, ManageAppointmentDeposit? requested, ResolvedCustomer customer, CancellationToken ct)
+    {
+        if (requested is null)
+        {
+            return (DepositTerms?)null;
+        }
+
+        var terms = await PublicAppointmentCreator.DepositTermsAsync(bankAccounts, brandId, customer.NoShowCount, ct);
+        if (terms is null)
+        {
+            return Error.Conflict(ErrorCodes.DepositUnavailableNoIban);
+        }
+
+        if (!customer.HasPhone)
+        {
+            return Error.Conflict(ErrorCodes.DepositUnavailableNoPhone);
+        }
+
+        var amount = requested.Amount is { AmountMinor: { } minor } ? Money.Try(minor) : (Money?)null;
+        return terms with { RequestedBySalon = true, SalonAmount = amount };
     }
 
     /// <summary>
@@ -166,6 +204,13 @@ internal sealed class ManageAppointmentCreator(
 
     private async Task PublishAsync(Appointment appointment, bool notify, bool isSeriesStart, CancellationToken ct)
     {
+        // Salonun kapora istediği randevu (B4): müşteriye kapora SMS'i "Müşteriye SMS gönder"den bağımsız gider (T-161).
+        if (appointment.Status == AppointmentStatus.PendingApproval)
+        {
+            await outbox.EnqueueAsync(ApprovalEvents.Requested(appointment, isReschedule: false) with { RequestedBySalon = true }, ct);
+            return;
+        }
+
         // Kapıda sıra Geldi olarak başlar; onay mesajı yalnız onaylı randevuda (bildirimler.md appointment.confirmed).
         if (appointment.Status != AppointmentStatus.Confirmed)
         {
@@ -190,13 +235,15 @@ internal sealed class ManageAppointmentCreator(
         return Error.Conflict(ErrorCodes.SlotTaken, AppointmentWriter.AlternativesMeta(alternatives));
     }
 
-    private async Task<Result<(Guid CustomerId, Guid BrandCustomerId)>> ResolveCustomerAsync(
+    private async Task<Result<ResolvedCustomer>> ResolveCustomerAsync(
         Guid brandId, ManageAppointmentCreate body, AppointmentChannel channel, PhoneNumber? newCustomerPhone, CancellationToken ct)
     {
         if (body.BrandCustomerId is { } brandCustomerId)
         {
             var info = await customers.GetDisplayInfoAsync(brandId, [brandCustomerId], ct);
-            return info.TryGetValue(brandCustomerId, out var card) ? (card.CustomerId, card.BrandCustomerId) : Error.NotFound();
+            return info.TryGetValue(brandCustomerId, out var card)
+                ? new ResolvedCustomer(card.CustomerId, card.BrandCustomerId, !string.IsNullOrEmpty(card.PhoneE164), card.NoShowCount)
+                : Error.NotFound();
         }
 
         var source = channel switch
@@ -207,7 +254,7 @@ internal sealed class ManageAppointmentCreator(
         };
         var ensured = await customers.EnsureBrandCustomerAsync(
             new EnsureBrandCustomerRequest(brandId, newCustomerPhone!, body.NewCustomer!.FullName!.Trim(), source, PhoneVerified: false), ct);
-        return (ensured.CustomerId, ensured.BrandCustomerId);
+        return new ResolvedCustomer(ensured.CustomerId, ensured.BrandCustomerId, HasPhone: true, ensured.NoShowCount);
     }
 
     /// <summary>Biçim denetimi (sözleşme ManageAppointmentCreate).</summary>
@@ -237,6 +284,7 @@ internal sealed class ManageAppointmentCreator(
         var items = ValidateItems(body.Items, errors);
         var phone = ValidateCustomer(body, errors);
         var recurrence = ValidateRecurrence(body.Recurrence, channel, body.StartUtc?.InZone(zone).Date, errors);
+        ValidateDeposit(body, channel, errors);
         return errors.Count > 0 ? Error.Validation(errors) : new ValidInput(channel, body.StartUtc!.Value, items, recurrence, phone);
     }
 
@@ -351,6 +399,43 @@ internal sealed class ManageAppointmentCreator(
 
         return new ValidRecurrence(rule.Value, recurrence.EndsOn);
     }
+
+    /// <summary>
+    /// "Kapora iste" biçimi (T-161): kapıda sıra (Geldi başlar) ve tekrarlayan randevuda kapora istenmez; tutar verilirse TRY ve
+    /// 0'dan büyük olmalı (üst sınır randevu toplamı, yazma yolunda).
+    /// </summary>
+    private static void ValidateDeposit(ManageAppointmentCreate body, AppointmentChannel channel, Dictionary<string, string[]> errors)
+    {
+        if (body.Deposit is not { } deposit)
+        {
+            return;
+        }
+
+        if (channel == AppointmentChannel.WalkIn || body.Recurrence is not null)
+        {
+            errors["deposit"] = ["invalid_format"];
+        }
+
+        if (deposit.Amount is not { } amount)
+        {
+            return;
+        }
+
+        if (amount.AmountMinor is null || amount.Currency is null)
+        {
+            errors["deposit.amount"] = ["required"];
+        }
+        else if (!string.Equals(amount.Currency, nameof(Currency.TRY), StringComparison.Ordinal))
+        {
+            errors["deposit.amount.currency"] = ["invalid_format"];
+        }
+        else if (amount.AmountMinor <= 0)
+        {
+            errors["deposit.amount"] = ["out_of_range"];
+        }
+    }
+
+    private sealed record ResolvedCustomer(Guid CustomerId, Guid BrandCustomerId, bool HasPhone, int NoShowCount);
 
     private sealed record ValidRecurrence(WeeklyRecurrence Rule, LocalDate? EndsOn);
 

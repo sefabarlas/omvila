@@ -28,6 +28,18 @@ public static class PlatformDefaults
     /// <summary>T-160 (2): sunucu fotoğrafın uzun kenarını en fazla 1024 piksele küçültür.</summary>
     public const int StaffPhotoMaxSidePixels = 1024;
 
+    /// <summary>sureler-ve-ayarlar.md GalleryMaxPhotos: salon galerisinde en fazla 10 fotoğraf (T-165 (2)).</summary>
+    public const int GalleryMaxPhotos = 10;
+
+    /// <summary>T-165 (3): galeri fotoğrafı logoyla aynı sınırda, en fazla 2 MB (PNG, JPG).</summary>
+    public const long GalleryPhotoMaxBytes = 2L * 1024 * 1024;
+
+    /// <summary>T-165 (3): galeri fotoğrafının iki kenarı da en az 400 piksel.</summary>
+    public const int GalleryPhotoMinSidePixels = 400;
+
+    /// <summary>T-165 (3): sunucu galeri fotoğrafının uzun kenarını en fazla 1024 piksele küçültür.</summary>
+    public const int GalleryPhotoMaxSidePixels = 1024;
+
     /// <summary>sureler-ve-ayarlar.md § Abonelik ve platform: SlugRedirectDays.</summary>
     public const int SlugRedirectDays = 30;
 

@@ -360,6 +360,79 @@ _responseData = rawData == null ? null : rawData as Uint8List;
     );
   }
 
+  /// Salon galerisi fotoğrafı
+  /// Brand.gallery ve PublicBrand.gallery url alanlarının gösterdiği görsel (rezervasyon sayfasında salon kartı; T-165). Oturum gerekmez; sunum ve önbellek publicGetBrandLogo ile aynıdır (Cache-Control: public, max-age&#x3D;31536000, immutable). Kaldırılmış veya hiç olmamış dosya 404. 
+  ///
+  /// Parameters:
+  /// * [fileName] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Uint8List] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Uint8List>> publicGetGalleryPhoto({ 
+    required String fileName,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/public/gallery-photos/{fileName}'.replaceAll('{' r'fileName' '}', fileName.toString());
+    final _options = Options(
+      method: r'GET',
+      responseType: ResponseType.bytes,
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Uint8List? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : rawData as Uint8List;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Uint8List>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Salonun aydınlatma metni
   /// Rezervasyon sayfasının \&quot;Aydınlatma metni\&quot; ekranı (design/ekranlar/rezervasyon-sayfasi/Aydinlatma.png) ve müşteri uygulamasının randevu onayındaki bağlantı. Salon \&quot;Standart metin\&quot; kullanıyorsa OMVILA standart metni salonun adı, iletişim bilgisi ve saklama süresiyle; \&quot;Kendi metnimi kullan\&quot; seçiliyse salonun metni döner (manageUpdatePrivacySettings). version randevu isteğindeki privacyNoticeVersion ile aynıdır (PublicBrand.privacyNoticeVersion). Eski ad 301, bulunamazsa 404. 
   ///

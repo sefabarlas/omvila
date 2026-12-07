@@ -40,7 +40,7 @@ Bu belge, sistemi yöneten her sayının tek kaynağıdır. Kodda süre veya eş
 
 ```
 eğer aktif BrandBankAccount yok          → kapora yok
-eğer randevu kanalı Online değil         → kapora yok (v1)
+eğer randevu kanalı Online değil         → kapora yok (panelde salon "Kapora iste" demedikçe; aşağıda)
 mode = Service.DepositMode
 eğer mode == Never                       → kapora yok
 eğer mode == Always                      → hizmetin tutarı/yüzdesi
@@ -52,6 +52,8 @@ eğer mode == Inherit:
                                          → hizmetin tutarı/yüzdesi (tanımlı değilse kapora yok)
 paketten düşülen kalem                   → kapora yok
 ```
+
+**Panelde "Kapora iste" (B4, `acik-sorular.md` T-161):** tutar salonun girdiğidir. Girilmezse kalem başına hizmetin tanımlı tutarı veya yüzdesi alınır (aktif hesap yoksa veya hizmet `Never` ise yok); marka politikası ve riskli müşteri kuralı aranmaz. Toplam 0 ise salon tutar girmelidir; tutar randevu toplamını aşamaz.
 
 Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam lira, `MidpointRounding.AwayFromZero`). Havale tutarı kuruşlu olmasın diye. Randevu kaporası kalem kaporalarının toplamıdır.
 
@@ -155,6 +157,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `ReviewPublicThreshold` | 5 | Rezervasyon sayfasında puan için en az 5 yayınlanmış değerlendirme | ✔ |
 | `ReviewOverviewWindowDays` | 90 | Değerlendirmeler "Ortalama · son 90 gün" ve "En çok övülen" penceresi (T-89); işletme uygulaması Primim "Puan" da aynı pencere (personelin değerlendirmeleri, T-105) | |
 | `BookingDomain` | `r.omvila.com.tr` | Rezervasyon sayfası ve SMS bağlantıları (`/r`, `/b`, `/d`) alt alan adında: `Tenancy:BookingPageBaseUrl` = `https://r.omvila.com.tr/` (test ortamında `https://r.test.omvila.com.tr/`). Panel `salon.omvila.com.tr`, tanıtım sitesi `www.omvila.com.tr`. Kısa `r.` alt alan adı SMS bağlantısını çıplak alan adına göre yalnız 2 karakter uzatır; bütün şablonlar en uzun değerlerle tek kontöre sığar (`randevu.` sığmıyordu). Ürün sahibi kararı 2026-12-06; 2026-12-02'deki çıplak alan adı kararının yerine (KARAR-GUNLUGU) | ✔ |
+| `GalleryMaxPhotos` | 10 | Salon galerisinde en fazla bu kadar fotoğraf (`PlatformDefaults.GalleryMaxPhotos`; ürün sahibi kararı 2026-12-06, T-165); fazlası 400 `errors.photo = [limit_reached]` | ✔ |
 | `SlugRedirectDays` | 30 | Rezervasyon bağlantı adı değişince eski adres bu kadar gün yeni adrese yönlenir (alan-modeli.md § Brand, `BrandSlugHistory`) | |
 
 ## Yer tutucu kuralı

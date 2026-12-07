@@ -64,6 +64,56 @@ const ownerDeposit = (depositAvailable?: boolean) => async (page: Page) => {
   await page.clock.setFixedTime(demoNow);
   await depositSetup(page, depositAvailable, ownerSessionPatch);
 };
+/**
+ * İşletme bilgileri ve galeri (AyarlarIsletme 6 fotoğraf, GaleriKirp boş; T-165). Fotoğraflar tarayıcıda sayfanın
+ * tokenlarıyla çizilen soyut görsellerdir (gerçek kişi fotoğrafı yok).
+ */
+const ownerGallery = (count: number) => async (page: Page) => {
+  await ownerScreen(page);
+  await page.route('http://localhost:4010/api/v1/manage/brand', async (route) => {
+    if (route.request().method() !== 'GET') {
+      await route.fallback();
+      return;
+    }
+
+    const response = await route.fetch();
+    const brand = (await response.json()) as Record<string, unknown>;
+    const urls = await page.evaluate((total) => {
+      const token = (name: string) =>
+        getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      const palettes = [
+        ['--blok-kum', '--zemin-marka', '--blok-vurgu'],
+        ['--zemin-marka', '--marka', '--blok-kum'],
+        ['--zemin-vurgu-yumusak', '--blok-vurgu', '--zemin-marka'],
+        ['--zemin-marka-yumusak', '--marka', '--vurgu'],
+        ['--blok-vurgu', '--blok-kum', '--zemin-marka'],
+        ['--blok-marka', '--zemin-marka-yumusak', '--vurgu'],
+      ];
+      return Array.from({ length: total }, (_, index) => {
+        const [back = '', first = '', second = ''] = palettes[index % palettes.length] ?? [];
+        const canvas = document.createElement('canvas');
+        canvas.width = 400;
+        canvas.height = 300;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('canvas');
+        context.fillStyle = token(back);
+        context.fillRect(0, 0, 400, 300);
+        context.fillStyle = token(first);
+        context.beginPath();
+        context.arc(130 + index * 20, 150, 90, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = token(second);
+        context.fillRect(230, 70 + index * 10, 110, 150);
+        return canvas.toDataURL('image/jpeg');
+      });
+    }, count);
+    const gallery = urls.map((url, index) => ({
+      id: `0193a8f0-0000-7000-8000-0000000009${String(index).padStart(2, '0')}`,
+      url,
+    }));
+    await route.fulfill({ response, json: { ...brand, gallery } });
+  });
+};
 const ownerStaff = async (page: Page) => {
   await page.clock.setFixedTime(demoNow);
   await staffServicesDemo(page);
@@ -132,7 +182,20 @@ const screens: ScreenCase[] = [
     setup: ownerScreen,
     act: (page) => pickTestImage(page, 'logo'),
   },
-  { path: '/ayarlar/isletme', name: 'AyarlarIsletme', heading: 'Ayarlar', setup: ownerScreen },
+  {
+    path: '/ayarlar/isletme',
+    name: 'AyarlarIsletme',
+    heading: 'Ayarlar',
+    setup: ownerGallery(6),
+    act: (page) => expect(page.getByRole('img', { name: 'Galeri fotoğrafı 6 / 6' })).toBeVisible(),
+  },
+  {
+    path: '/ayarlar/isletme',
+    name: 'GaleriKirp',
+    heading: 'Ayarlar',
+    setup: ownerGallery(0),
+    act: (page) => pickTestImage(page, 'gallery'),
+  },
   { path: '/ayarlar/sube', name: 'AyarlarSube', heading: 'Ayarlar', setup: ownerScreen },
   {
     path: '/ayarlar/randevu-kurallari',
@@ -278,6 +341,11 @@ const screens: ScreenCase[] = [
       await dialog.getByRole('button', { name: 'Saç kesimi · 45 dk' }).click();
       await dialog.getByRole('radio', { name: '14:30' }).check();
       await expect(dialog.getByText('Çar 25 Kas · 14:30–15:15')).toBeVisible();
+      // Anahtarın kutusu görünmez (Switch); etikete tıklanır.
+      await dialog
+        .locator('label', { has: page.getByRole('switch', { name: /Kapora iste/ }) })
+        .click();
+      await expect(dialog.getByLabel('Kapora tutarı (₺)')).toHaveValue('150');
       await page.waitForFunction(() =>
         document.getAnimations().every((animation) => animation.playState !== 'running'),
       );
@@ -1067,55 +1135,60 @@ const screens: ScreenCase[] = [
 ];
 
 /**
- * Kırpma ekranları (FotografKirp, LogoKirp; T-159 (7), T-160 (9)) için tarayıcıda çizilen deneme resmi: gerçek
+ * Kırpma ekranları (FotografKirp, LogoKirp, GaleriKirp; T-159 (7), T-160 (9), T-165 (4)) için tarayıcıda çizilen deneme resmi: gerçek
  * fotoğraf yok; renkler sayfanın tokenlarından.
  */
-async function pickTestImage(page: Page, kind: 'photo' | 'logo') {
-  const base64 = await page.evaluate((mode) => {
-    const token = (name: string) =>
-      getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    const canvas = document.createElement('canvas');
-    canvas.width = 1200;
-    canvas.height = mode === 'photo' ? 900 : 300;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('canvas');
-    if (mode === 'photo') {
-      context.fillStyle = token('--blok-kum');
-      context.fillRect(0, 0, 1200, 900);
-      context.fillStyle = token('--zemin-marka');
-      context.beginPath();
-      context.arc(600, 340, 160, 0, Math.PI * 2);
-      context.fill();
-      context.beginPath();
-      context.ellipse(600, 900, 330, 330, 0, Math.PI, 0);
-      context.fill();
-    } else {
-      context.fillStyle = token('--zemin-marka');
-      context.beginPath();
-      context.roundRect(0, 0, 300, 300, 60);
-      context.fill();
-      context.fillStyle = token('--metin-ters');
-      context.font = '800 110px sans-serif';
-      context.textAlign = 'center';
-      context.fillText('KA', 150, 190);
-      context.fillStyle = token('--metin');
-      context.textAlign = 'left';
-      context.font = '800 130px sans-serif';
-      context.fillText('Kuaför Alya', 340, 200);
-    }
+async function pickTestImage(page: Page, kind: 'photo' | 'logo' | 'gallery') {
+  const photo = kind !== 'logo';
+  const base64 = await page.evaluate(
+    (mode) => {
+      const token = (name: string) =>
+        getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = mode === 'photo' ? 900 : 300;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('canvas');
+      if (mode === 'photo') {
+        context.fillStyle = token('--blok-kum');
+        context.fillRect(0, 0, 1200, 900);
+        context.fillStyle = token('--zemin-marka');
+        context.beginPath();
+        context.arc(600, 340, 160, 0, Math.PI * 2);
+        context.fill();
+        context.beginPath();
+        context.ellipse(600, 900, 330, 330, 0, Math.PI, 0);
+        context.fill();
+      } else {
+        context.fillStyle = token('--zemin-marka');
+        context.beginPath();
+        context.roundRect(0, 0, 300, 300, 60);
+        context.fill();
+        context.fillStyle = token('--metin-ters');
+        context.font = '800 110px sans-serif';
+        context.textAlign = 'center';
+        context.fillText('KA', 150, 190);
+        context.fillStyle = token('--metin');
+        context.textAlign = 'left';
+        context.font = '800 130px sans-serif';
+        context.fillText('Kuaför Alya', 340, 200);
+      }
 
-    return canvas.toDataURL(mode === 'photo' ? 'image/jpeg' : 'image/png').split(',')[1] ?? '';
-  }, kind);
-  await page
-    .locator('input[type="file"]')
-    .first()
-    .setInputFiles({
-      name: kind === 'photo' ? 'fotograf.jpg' : 'logo.png',
-      mimeType: kind === 'photo' ? 'image/jpeg' : 'image/png',
-      buffer: Buffer.from(base64, 'base64'),
-    });
+      return canvas.toDataURL(mode === 'photo' ? 'image/jpeg' : 'image/png').split(',')[1] ?? '';
+    },
+    photo ? 'photo' : 'logo',
+  );
+  const input =
+    kind === 'gallery'
+      ? page.getByLabel('Galeri fotoğrafı dosyası')
+      : page.locator('input[type="file"]').first();
+  await input.setInputFiles({
+    name: photo ? 'fotograf.jpg' : 'logo.png',
+    mimeType: photo ? 'image/jpeg' : 'image/png',
+    buffer: Buffer.from(base64, 'base64'),
+  });
   const dialog = page.getByRole('dialog', {
-    name: kind === 'photo' ? 'Fotoğrafı kırpın' : 'Logoyu kırpın',
+    name: photo ? 'Fotoğrafı kırpın' : 'Logoyu kırpın',
   });
   await expect(dialog.getByRole('button', { name: 'Kaydet' })).toBeEnabled();
   await settle(page);

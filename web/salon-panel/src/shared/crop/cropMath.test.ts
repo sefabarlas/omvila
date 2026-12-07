@@ -90,3 +90,39 @@ describe('logo (sığdırma, saydam dolgu)', () => {
     expect(cropResult(initialView('logo', small, frame), small, frame).tooSmall).toBe(true);
   });
 });
+
+// Kural: T-165 (4): galeri fotoğrafı 4:3 kırpılır; çıktı genişliği ≤ 1024, kısa kenar en az 400.
+describe('4:3 çerçeve (galeri)', () => {
+  const wideFrame = { width: 320, height: 240 };
+  const image = { width: 2000, height: 1000 };
+
+  it('açılışta çerçeveyi doldurur; çıktı 1024 × 768', () => {
+    const view = initialView('photo', image, wideFrame);
+    expect(view.scale).toBeCloseTo(0.24);
+    const result = cropResult(view, image, wideFrame);
+    expect(result.source.height).toBeCloseTo(1000);
+    expect(result.source.width).toBeCloseTo(1333.33, 1);
+    expect(result.outputEdge).toBe(1024);
+    expect(result.outputHeight).toBe(768);
+    expect(result.tooSmall).toBe(false);
+  });
+
+  it('yakınlaşınca çıktı kırpılan kaynak kadar; kısa kenar 400 altına inerse tooSmall', () => {
+    const start = initialView('photo', image, wideFrame);
+    const near = cropResult(zoomView('photo', start, 2, image, wideFrame), image, wideFrame);
+    expect(near.source.height).toBeCloseTo(500);
+    expect(near.outputEdge).toBe(667);
+    expect(near.outputHeight).toBe(500);
+    expect(near.tooSmall).toBe(false);
+    const closer = cropResult(zoomView('photo', start, 4, image, wideFrame), image, wideFrame);
+    expect(closer.source.height).toBeCloseTo(250);
+    expect(closer.tooSmall).toBe(true);
+  });
+
+  it('kısa kenarı 400 pikselin altına düşen resim tooSmall', () => {
+    const small = { width: 500, height: 400 };
+    expect(cropResult(initialView('photo', small, wideFrame), small, wideFrame).tooSmall).toBe(
+      true,
+    );
+  });
+});

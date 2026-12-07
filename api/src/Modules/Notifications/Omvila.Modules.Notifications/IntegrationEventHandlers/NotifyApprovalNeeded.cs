@@ -15,7 +15,8 @@ namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 /// push'u düşer, eski panel kayıtlarının kalan süresi boşalır (A13'te yeni tutma başlar). Push sessiz saatte sabaha ertelenir;
 /// tutma süresi sabaha kadar dolacaksa push yazılmaz, yalnız panel kaydı kalır (T-66 (8)). İşleyici çalışana kadar talep
 /// yanıtlandıysa veya süresi dolduysa hiçbir şey yazılmaz. Panel kaydı yazılınca <see cref="AppointmentStaffNotified"/> yayımlanır
-/// (randevu geçmişinde "İşletmeye bildirim gönderildi").
+/// (randevu geçmişinde "İşletmeye bildirim gönderildi"). Salonun panelden kapora istediği randevuda (B4) yazılmaz: talebi salon
+/// kendisi oluşturdu, yanıtlanacak müşteri talebi yoktur.
 /// </summary>
 internal sealed class NotifyApprovalNeeded(
     AppointmentSms sms,
@@ -28,6 +29,11 @@ internal sealed class NotifyApprovalNeeded(
     public async Task HandleAsync(AppointmentRequested integrationEvent, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(integrationEvent);
+        if (integrationEvent.RequestedBySalon)
+        {
+            return;
+        }
+
         var now = clock.GetCurrentInstant();
         var context = await sms.LoadAsync(integrationEvent.BrandId, integrationEvent.AppointmentId, ct);
         if (context is null || !context.IsPendingApproval || integrationEvent.HoldExpiresUtc <= now)
