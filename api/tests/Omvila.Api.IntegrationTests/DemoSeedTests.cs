@@ -43,6 +43,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
 
         (await CountAsync($"SELECT count(*) FROM tenancy.brands WHERE id = {Brand} AND status = 'Active'")).ShouldBe(1);
         (await CountAsync($"SELECT count(*) FROM tenancy.branches WHERE brand_id = {Brand} AND time_zone_id = 'Europe/Istanbul'")).ShouldBe(2);
+        (await CountAsync($"SELECT jsonb_array_length(gallery) FROM tenancy.brands WHERE id = {Brand}")).ShouldBe(4, "T-165 (9): soyut demo galerisi");
         (await CountAsync($"SELECT count(*) FROM tenancy.staff WHERE brand_id = {Brand}")).ShouldBe(5);
         (await CountAsync($"SELECT count(*) FROM identity.user_memberships WHERE brand_id = {Brand}")).ShouldBe(5);
         (await CountAsync($"SELECT count(*) FROM catalog.service_categories WHERE brand_id = {Brand}")).ShouldBe(4);

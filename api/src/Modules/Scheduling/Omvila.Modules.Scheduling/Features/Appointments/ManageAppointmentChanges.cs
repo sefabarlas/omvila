@@ -132,17 +132,13 @@ internal sealed class ManageAppointmentChanges(
         Guid brandId, Guid appointmentId, ManageCancelRequest body, ManageAccess access, Guid? userId, uint expectedVersion, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(body);
-        var appointment = await LoadAsync(appointmentId, access, ct);
-        if (appointment is null)
+        var loaded = await LoadForCancelAsync(appointmentId, access, expectedVersion, ct);
+        if (!loaded.IsSuccess)
         {
-            return Error.NotFound();
+            return loaded.Error;
         }
 
-        if (!db.MatchesVersion(appointment, appointment.Version, expectedVersion))
-        {
-            return Error.PreconditionFailed();
-        }
-
+        var appointment = loaded.Value;
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
         var reason = ValidateCancel(body, errors);
         var scope = ParseScope(body.Scope, errors);
@@ -270,6 +266,24 @@ internal sealed class ManageAppointmentChanges(
     {
         var appointment = await db.Appointments.Include(a => a.Items).ThenInclude(i => i.Segments).SingleOrDefaultAsync(a => a.Id == appointmentId, ct);
         return appointment is not null && access.Covers(appointment) ? appointment : null;
+    }
+
+    // İptal için yükleme: kapsam dışı 404 → personel ve Onaylandı değil 403 → sürüm 412.
+    // Kural: T-162 — personel yalnız Onaylandı randevuyu iptal eder; onay bekleyen talebi reddetmek appointment.approve ister.
+    private async Task<Result<Appointment>> LoadForCancelAsync(Guid appointmentId, ManageAccess access, uint expectedVersion, CancellationToken ct)
+    {
+        var appointment = await LoadAsync(appointmentId, access, ct);
+        if (appointment is null)
+        {
+            return Error.NotFound();
+        }
+
+        if (access.OwnOnly && appointment.Status != AppointmentStatus.Confirmed)
+        {
+            return Error.Forbidden();
+        }
+
+        return db.MatchesVersion(appointment, appointment.Version, expectedVersion) ? appointment : Error.PreconditionFailed();
     }
 
     private async Task<DateTimeZone> ZoneAsync(Guid brandId, Guid branchId, CancellationToken ct)

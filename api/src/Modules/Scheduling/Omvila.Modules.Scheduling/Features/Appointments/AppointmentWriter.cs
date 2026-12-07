@@ -66,6 +66,11 @@ internal sealed class AppointmentWriter(
         }
 
         var deposit = await DepositAsync(command, plan, packageItems.Value, ct);
+        if (!deposit.IsSuccess)
+        {
+            return deposit.Error;
+        }
+
         var appointment = Appointment.Create(
             new NewAppointment(
                 command.BrandId,
@@ -79,7 +84,7 @@ internal sealed class AppointmentWriter(
                 command.SeriesId,
                 command.CreatedByUserId,
                 command.Approval?.HoldFor(plan),
-                deposit,
+                deposit.Value,
                 packageItems.Value),
             plan,
             ids,
@@ -116,27 +121,47 @@ internal sealed class AppointmentWriter(
     }
 
     /// <summary>
-    /// Kural: durum-makinesi.md § Oluşturma kuralı — randevunun kaporası kalem kaporalarının toplamıdır; yalnız online
-    /// kanalda ve aktif hesap varken (<see cref="CreateAppointmentCommand.Deposit"/> dolu). Paketten düşülen kalemde kapora
-    /// yoktur (sureler-ve-ayarlar.md § Kapora; dilim-05 kabul kriteri 8).
+    /// Kural: durum-makinesi.md § Oluşturma kuralı — randevunun kaporası kalem kaporalarının toplamıdır; online kanalda ve
+    /// aktif hesap varken (<see cref="CreateAppointmentCommand.Deposit"/> dolu). Paketten düşülen kalemde kapora yoktur
+    /// (sureler-ve-ayarlar.md § Kapora; dilim-05 kabul kriteri 8). Panelde salon "Kapora iste" derse (B4, T-161) tutar
+    /// salonun girdiğidir, verilmezse hizmetlerin kapora ayarından önerilir; 0 ise <c>deposit.amount required</c>, randevu
+    /// toplamını aşarsa <c>out_of_range</c>.
     /// </summary>
-    private async Task<DepositHold?> DepositAsync(
+    private async Task<Result<DepositHold?>> DepositAsync(
         CreateAppointmentCommand command, AppointmentPlan plan, IReadOnlyDictionary<int, Guid> packageItems, CancellationToken ct)
     {
-        if (command.Deposit is not { } terms || command.Channel != AppointmentChannel.Online)
+        var bySalon = command.Deposit is { RequestedBySalon: true } && command.Channel is AppointmentChannel.Panel or AppointmentChannel.Phone;
+        if (command.Deposit is not { } terms || (!bySalon && command.Channel != AppointmentChannel.Online))
         {
-            return null;
+            return (DepositHold?)null;
         }
 
+        var amount = terms.SalonAmount is { } given && bySalon ? given.AmountMinor : await ResolveDepositAsync(command, terms, plan, packageItems, bySalon, ct);
+        if (bySalon && amount <= 0)
+        {
+            return Error.Validation("deposit.amount", "required");
+        }
+
+        if (bySalon && amount > plan.Total.AmountMinor)
+        {
+            return Error.Validation("deposit.amount", "out_of_range");
+        }
+
+        return amount > 0 ? new DepositHold(amount, transferCodes.New(terms.TransferCodePrefix), terms.TransferWindow) : null;
+    }
+
+    private async Task<long> ResolveDepositAsync(
+        CreateAppointmentCommand command, DepositTerms terms, AppointmentPlan plan, IReadOnlyDictionary<int, Guid> packageItems, bool bySalon, CancellationToken ct)
+    {
         var resolved = await deposits.ResolveAsync(
             command.BrandId,
             new ServiceDepositRequest(
-                IsOnlineChannel: true,
+                IsOnlineChannel: !bySalon,
                 terms.CustomerNoShowCount,
-                [.. plan.Items.Select(i => new ServiceDepositItem(i.Offer.ServiceId, i.Offer.Price, IsPackageRedemption: packageItems.ContainsKey(i.SeqNo)))]),
+                [.. plan.Items.Select(i => new ServiceDepositItem(i.Offer.ServiceId, i.Offer.Price, IsPackageRedemption: packageItems.ContainsKey(i.SeqNo)))],
+                RequestedBySalon: bySalon),
             ct);
-        var amount = resolved.Sum(d => d?.AmountMinor ?? 0);
-        return amount > 0 ? new DepositHold(amount, transferCodes.New(terms.TransferCodePrefix), terms.TransferWindow) : null;
+        return resolved.Sum(d => d?.AmountMinor ?? 0);
     }
 
     /// <summary>

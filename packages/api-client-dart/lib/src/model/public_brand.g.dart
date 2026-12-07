@@ -17,6 +17,8 @@ abstract class _$PublicBrandCWProxy {
 
   PublicBrand logoUrl(String? logoUrl);
 
+  PublicBrand gallery(List<GalleryPhoto>? gallery);
+
   PublicBrand industryLabel(String? industryLabel);
 
   PublicBrand coverColor(PublicBrandCoverColorEnum coverColor);
@@ -43,6 +45,7 @@ abstract class _$PublicBrandCWProxy {
     String slug,
     String? shortDescription,
     String? logoUrl,
+    List<GalleryPhoto>? gallery,
     String? industryLabel,
     PublicBrandCoverColorEnum coverColor,
     bool showPrices,
@@ -74,6 +77,9 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
 
   @override
   PublicBrand logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+
+  @override
+  PublicBrand gallery(List<GalleryPhoto>? gallery) => this(gallery: gallery);
 
   @override
   PublicBrand industryLabel(String? industryLabel) =>
@@ -114,6 +120,7 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
     Object? slug = const $CopyWithPlaceholder(),
     Object? shortDescription = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
+    Object? gallery = const $CopyWithPlaceholder(),
     Object? industryLabel = const $CopyWithPlaceholder(),
     Object? coverColor = const $CopyWithPlaceholder(),
     Object? showPrices = const $CopyWithPlaceholder(),
@@ -143,6 +150,10 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
           ? _value.logoUrl
           // ignore: cast_nullable_to_non_nullable
           : logoUrl as String?,
+      gallery: gallery == const $CopyWithPlaceholder()
+          ? _value.gallery
+          // ignore: cast_nullable_to_non_nullable
+          : gallery as List<GalleryPhoto>?,
       industryLabel: industryLabel == const $CopyWithPlaceholder()
           ? _value.industryLabel
           // ignore: cast_nullable_to_non_nullable
@@ -206,6 +217,12 @@ PublicBrand _$PublicBrandFromJson(
     slug: $checkedConvert('slug', (v) => v as String),
     shortDescription: $checkedConvert('shortDescription', (v) => v as String?),
     logoUrl: $checkedConvert('logoUrl', (v) => v as String?),
+    gallery: $checkedConvert(
+      'gallery',
+      (v) => (v as List<dynamic>?)
+          ?.map((e) => GalleryPhoto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
     industryLabel: $checkedConvert('industryLabel', (v) => v as String?),
     coverColor: $checkedConvert(
       'coverColor',
@@ -246,6 +263,7 @@ Map<String, dynamic> _$PublicBrandToJson(PublicBrand instance) =>
       'slug': instance.slug,
       'shortDescription': ?instance.shortDescription,
       'logoUrl': ?instance.logoUrl,
+      'gallery': ?instance.gallery?.map((e) => e.toJson()).toList(),
       'industryLabel': ?instance.industryLabel,
       'coverColor': _$PublicBrandCoverColorEnumEnumMap[instance.coverColor]!,
       'showPrices': instance.showPrices,

@@ -58,6 +58,12 @@ internal static class ManageSessionEndpoints
         var permissions = RolePermissions.ByRole.TryGetValue(membership.Role, out var granted)
             ? granted.Keys.Order(StringComparer.Ordinal).ToArray()
             : [];
+        // Kural: roller-yetkiler.md K* (T-162) — personelin iptal ve kapora izni markanın anahtarı açıkken listede.
+        if (permissions.Any(p => RolePermissions.IsBrandToggled(membership.Role, p)))
+        {
+            var toggles = await tenants.GetStaffPermissionsAsync(membership.BrandId, ct);
+            permissions = [.. RolePermissions.WithBrandToggles(membership.Role, permissions, toggles)];
+        }
         // Kural: sözleşme ManageSession.smsCredits — yalnız settings.manage izni olana; eşik LowCreditThreshold.
         SessionSmsCredits? smsCredits = null;
         if (permissions.Contains(Permissions.Settings.Manage, StringComparer.Ordinal))

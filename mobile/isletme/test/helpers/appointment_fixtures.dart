@@ -406,6 +406,28 @@ Map<String, Object?> _service(String id, String name, int minutes, int price) =>
       'version': 'v1',
     };
 
+/// Marka ayarları (manageGetBrandSettings); `depositAvailable` aktif IBAN.
+Map<String, Object?> brandSettingsJson({bool depositAvailable = true}) => {
+  'requiresApproval': true,
+  'approvalTimeoutMinutes': 60,
+  'allowStaffSelection': true,
+  'allowAnyStaffOption': true,
+  'cancellationCutoffHours': 2,
+  'rescheduleCutoffHours': 2,
+  'noShowAfterMinutes': 15,
+  'minNoticeMinutes': 60,
+  'maxAdvanceDays': 60,
+  'slotIntervalMinutes': 15,
+  'defaultBranchTransferMinutes': 30,
+  'depositPolicy': 'RiskyCustomersOnly',
+  'riskyCustomerNoShowThreshold': 2,
+  'maskCustomerPhoneFromStaff': true,
+  'reminderOffsetsMinutes': [1440, 120],
+  'reviewInviteEnabled': true,
+  'depositAvailable': depositAvailable,
+  'version': 'v1',
+};
+
 /// Hizmet listesi.
 Map<String, Object?> servicesJson() => {
   'items': [

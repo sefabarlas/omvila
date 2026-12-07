@@ -41,7 +41,11 @@ const services = demoServices.map(([name, minutes, lira], i) => ({
   priceDisplay: 'Fixed',
   bufferBeforeMinutes: 0,
   bufferAfterMinutes: 0,
-  deposit: { mode: 'Never' },
+  // B4: Saç kesiminin kapora ayarı 150 ₺ (tasarımdaki "Kapora tutarı" önerisi).
+  deposit:
+    i === 0
+      ? { mode: 'Always', amount: { amountMinor: 15000, currency: 'TRY' } }
+      : { mode: 'Never' },
   isOnlineBookable: true,
   isActive: true,
   sortOrder: i + 1,
@@ -92,7 +96,10 @@ function demoSlots(body: {
   };
 }
 
-/** Takvim, müşteriler, hizmetler ve boş saatler (YeniRandevu). Oturum calendar-demo'dakidir (son kayıt geçerli). */
+/**
+ * Takvim, müşteriler, hizmetler ve boş saatler (YeniRandevu). Oturum calendar-demo'dakidir (son kayıt geçerli). IBAN
+ * tanımlıdır (depositAvailable): "Kapora iste" açılabilir (B4).
+ */
 export async function newAppointmentDemo(page: Page) {
   await customersDemo(page);
   await calendarDemo(page);
@@ -101,6 +108,15 @@ export async function newAppointmentDemo(page: Page) {
       ? route.fulfill(corsJson({ items: services }))
       : route.fallback(),
   );
+  await page.route(/\/api\/v1\/manage\/brand\/settings$/, async (route) => {
+    if (route.request().method() !== 'GET') {
+      await route.fallback();
+      return;
+    }
+    const response = await route.fetch();
+    const settings = (await response.json()) as Record<string, unknown>;
+    await route.fulfill(corsJson({ ...settings, depositAvailable: true }));
+  });
   await page.route(/\/api\/v1\/manage\/branches\/[^/]+\/availability\/slots$/, (route) =>
     route.request().method() === 'POST'
       ? route.fulfill(

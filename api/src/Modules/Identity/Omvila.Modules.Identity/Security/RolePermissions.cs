@@ -1,12 +1,15 @@
 using Omvila.Infrastructure.Security;
 using Omvila.Modules.Identity.Contracts;
+using Omvila.Modules.Tenancy.Contracts;
 
 namespace Omvila.Modules.Identity.Security;
 
 /// <summary>
 /// Sistem rollerinin izin matrisi: docs/alan/roller-yetkiler.md § İzin kataloğu ve matris ile birebir
 /// (RolePermissionsDocumentTests doğrular). v1'de roller sabittir; markaya özel rol gelince veritabanına taşınır.
-/// Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi v1'de kapalıdır (S-07).
+/// Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi (belgedeki K*) markanın "Personele ek yetkiler" anahtarına
+/// bağlıdır (S-07, T-162): matriste Own'dur, anahtar kapalıyken uygulayan uç 403 döner, oturum izin listesi
+/// (<see cref="WithBrandToggles"/>) bu izinleri içermez ve bildirim alıcısı sayılmaz (<see cref="IsBrandToggled"/>).
 /// </summary>
 internal static class RolePermissions
 {
@@ -21,10 +24,10 @@ internal static class RolePermissions
         (Permissions.Calendar.ViewAllStaff, All, Branch, null),
         (Permissions.Appointment.Create, All, Branch, Own),
         (Permissions.Appointment.Update, All, Branch, Own),
-        (Permissions.Appointment.Cancel, All, Branch, null),
+        (Permissions.Appointment.Cancel, All, Branch, Own), // K*: StaffCanCancelOwnAppointments
         (Permissions.Appointment.CancelCheckedIn, All, Branch, null),
         (Permissions.Appointment.Approve, All, Branch, null),
-        (Permissions.Appointment.DepositMark, All, Branch, null),
+        (Permissions.Appointment.DepositMark, All, Branch, Own), // K*: StaffCanMarkDeposit
         (Permissions.Appointment.CheckIn, All, Branch, Own),
         (Permissions.Appointment.Complete, All, Branch, null),
         (Permissions.Customer.View, All, All, All),
@@ -57,6 +60,22 @@ internal static class RolePermissions
     public static IReadOnlyDictionary<string, IReadOnlyDictionary<string, PermissionScope>> ByRole { get; } = Build();
 
     public static IEnumerable<string> AllPermissions => Matrix.Select(row => row.Permission);
+
+    /// <summary>Rolün bu izni markanın "Personele ek yetkiler" anahtarına bağlı mı (K*; yalnız Staff).</summary>
+    public static bool IsBrandToggled(string role, string permission) =>
+        string.Equals(role, Roles.Staff, StringComparison.Ordinal)
+        && (string.Equals(permission, Permissions.Appointment.Cancel, StringComparison.Ordinal)
+            || string.Equals(permission, Permissions.Appointment.DepositMark, StringComparison.Ordinal));
+
+    /// <summary>Oturum izin listesi: anahtara bağlı izin yalnız anahtar açıkken kalır.</summary>
+    public static IEnumerable<string> WithBrandToggles(string role, IEnumerable<string> permissions, BrandStaffPermissions toggles)
+    {
+        ArgumentNullException.ThrowIfNull(toggles);
+        return permissions.Where(p => !IsBrandToggled(role, p)
+            || (string.Equals(p, Permissions.Appointment.Cancel, StringComparison.Ordinal)
+                ? toggles.StaffCanCancelOwnAppointments
+                : toggles.StaffCanMarkDeposit));
+    }
 
     private static Dictionary<string, IReadOnlyDictionary<string, PermissionScope>> Build()
     {

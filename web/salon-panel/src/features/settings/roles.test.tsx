@@ -1,6 +1,6 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ownerPermissions, sessionFixture, staffPermissions } from '../../test/fake-api';
 import { userIds } from '../../test/fake-access';
 import { renderApp } from '../../test/render-app';
@@ -146,5 +146,41 @@ describe('Roller ve yetkiler', () => {
       }),
     });
     expect(await screen.findByText('Bu sayfayı görme yetkiniz yok')).toBeTruthy();
+  });
+});
+
+// Kural: yol-haritasi.md B5 (ürün sahibi kararı, 6 Ara 2026), S-07, T-162 — iki marka anahtarı, varsayılan kapalı, anında
+// kaydedilir (If-Match); salon-paneli/AyarlarRoller "Personele ek yetkiler".
+describe('Personele ek yetkiler (B5)', () => {
+  const toggle = (name: RegExp) => screen.findByRole<HTMLInputElement>('switch', { name });
+
+  it('varsayılan kapalı; anahtar değişince iki değer If-Match ile gider', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/roller', { calls });
+    expect(await screen.findByRole('heading', { name: 'Personele ek yetkiler' })).toBeTruthy();
+    const cancel = await toggle(/Personel kendi randevusunu iptal edebilir/);
+    const deposit = await toggle(/Personel kapora işaretleyebilir/);
+    expect(cancel.checked).toBe(false);
+    expect(deposit.checked).toBe(false);
+
+    await userEvent.click(deposit);
+
+    const path = '/api/v1/manage/brand/staff-permissions';
+    await vi.waitFor(() => {
+      expect(calls[path]?.[0]).toEqual({
+        staffCanCancelOwnAppointments: false,
+        staffCanMarkDeposit: true,
+      });
+    });
+    expect(calls[`PUT ${path} If-Match`]).toEqual(['W/"4410"']);
+    expect((await toggle(/Personel kapora işaretleyebilir/)).checked).toBe(true);
+  });
+
+  it('kayıt çakışırsa uyarı verir ve anahtar eski hâline döner', async () => {
+    renderApp('/ayarlar/roller', { access: { staffPermissionsConflict: true } });
+    await userEvent.click(await toggle(/Personel kendi randevusunu iptal edebilir/));
+
+    expect(await screen.findByText('Kayıt çakışması. Sayfayı yenileyin.')).toBeTruthy();
+    expect((await toggle(/Personel kendi randevusunu iptal edebilir/)).checked).toBe(false);
   });
 });

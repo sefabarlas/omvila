@@ -44,6 +44,16 @@ internal static class DepositResolver
         Resolve(rule, itemPrice, new DepositContext(
             hasActiveBankAccount, IsOnlineChannel: true, IsPackageRedemption: false, brandPolicy, CustomerNoShowCount: 0, RiskyCustomerNoShowThreshold: 1));
 
+    /// <summary>
+    /// Panelde salonun istediği kapora önerisi (B4; acik-sorular.md T-161): aktif hesap yoksa veya hizmet "Hiç isteme" ise yok;
+    /// aksi hâlde hizmetin tanımlı tutarı veya yüzdesi (marka politikası ve riskli müşteri kuralı aranmaz, salon istemiştir).
+    /// </summary>
+    public static Money? ResolveRequested(DepositRule rule, Money itemPrice, bool hasActiveBankAccount)
+    {
+        ArgumentNullException.ThrowIfNull(rule);
+        return hasActiveBankAccount && rule.Mode != DepositMode.Never ? Amount(rule, itemPrice) : null;
+    }
+
     private static Money? Amount(DepositRule rule, Money itemPrice)
     {
         if (rule.Amount is { } amount)

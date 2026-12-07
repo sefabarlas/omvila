@@ -38,7 +38,7 @@ const outputs: Record<CropMode, { type: string; quality?: number; extension: str
   logo: { type: 'image/png', extension: 'png' },
 };
 
-/** Kırpılan bölgeyi kare canvas'a çizer ve yüklenecek dosyayı üretir (yeni bağımlılık yok). */
+/** Kırpılan bölgeyi canvas'a (çerçeve oranında) çizer ve yüklenecek dosyayı üretir (yeni bağımlılık yok). */
 export async function renderCrop(
   image: LoadedImage,
   result: CropResult,
@@ -48,7 +48,7 @@ export async function renderCrop(
   const output = outputs[mode];
   const canvas = document.createElement('canvas');
   canvas.width = result.outputEdge;
-  canvas.height = result.outputEdge;
+  canvas.height = result.outputHeight;
   const context = canvas.getContext('2d');
   if (!context) throw new Error('canvas_unavailable');
   context.imageSmoothingQuality = 'high';
