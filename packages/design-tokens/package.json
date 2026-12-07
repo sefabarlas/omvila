@@ -21,7 +21,7 @@
     "app-icons": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/app-icons.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^22.20.7",
     "sharp": "0.35.6",
     "vitest": "^5.1.2"
   }
