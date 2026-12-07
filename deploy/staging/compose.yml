@@ -17,6 +17,8 @@ x-api-env: &api-env
   # Staging'de sahte SMS/push sağlayıcısına izin (T-73); gerçek SMS sağlayıcısı canlıya çıkışta (T-03).
   Staging__AllowFakeProviders: 'true'
   Sms__Provider: Fake
+  # /dev/sms yalnız SMS günlüğünün korumalı adresinden (Caddy özgün Host'u iletir); diğer Host'lar 404 (ek savunma).
+  Sms__DevLog__AllowedHost: ${SMS_HOST:-sms.test.omvila.com.tr}
   # Push: varsayılan sahte; PUSH_PROVIDER=Fcm ile gerçek FCM (hizmet hesabı yalnız staging.env'de, T-134).
   Push__Provider: ${PUSH_PROVIDER:-Fake}
   Push__Fcm__ProjectId: ${PUSH_FCM_PROJECT_ID:-}

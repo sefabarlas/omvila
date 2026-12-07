@@ -256,6 +256,9 @@ public sealed class SubscriptionTests(PostgresFixture db) : IAsyncLifetime
         var tooLarge = await NotifyAsync(Form("Subscription", receipt: ("dekont.pdf", [.. "%PDF-"u8, .. new byte[5 * 1024 * 1024]])));
         tooLarge.Status.ShouldBe(400);
         tooLarge.Json.GetProperty("errors").GetProperty("receipt")[0].GetString().ShouldBe("too_large");
+        var oversized = await NotifyAsync(ManageApi.OversizedForm(6 * 1024 * 1024));
+        oversized.Status.ShouldBe(400);
+        oversized.Json.GetProperty("errors").GetProperty("receipt")[0].GetString().ShouldBe("too_large", "gövde sınırı formdan önce");
 
         var gif = await NotifyAsync(Form("Subscription", receipt: ("dekont.pdf", "GIF89a"u8.ToArray())));
         gif.Json.GetProperty("errors").GetProperty("receipt")[0].GetString().ShouldBe("invalid_format");

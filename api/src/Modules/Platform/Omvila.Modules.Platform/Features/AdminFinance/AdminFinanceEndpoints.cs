@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Idempotency;
@@ -26,8 +28,9 @@ internal static class AdminFinanceEndpoints
         admin.MapGet("/bank-transactions", ListAsync).WithName("adminListBankTransactions").RequireAdminPermission(AdminPermissions.PaymentsMatch);
         admin.MapPost("/bank-transactions", CreateAsync).WithName("adminCreateBankTransaction")
             .RequireAdminPermission(AdminPermissions.BillingManage).RequireIdempotencyKey();
+        var importLimit = app.ServiceProvider.GetRequiredService<IOptions<PlatformOptions>>().Value.BankImportMaxBytes;
         admin.MapPost("/bank-transactions/import", ImportAsync).WithName("adminImportBankTransactions")
-            .RequireAdminPermission(AdminPermissions.BillingManage);
+            .RequireAdminPermission(AdminPermissions.BillingManage).WithMetadata(new UploadLimit("file", importLimit));
         admin.MapGet("/subscriptions", ListSubscriptionsAsync).WithName("adminListSubscriptions").RequireAdminPermission(AdminPermissions.BrandsView);
     }
 
@@ -62,14 +65,19 @@ internal static class AdminFinanceEndpoints
             return Error.Validation("file", "required").ToProblem();
         }
 
-        IFormCollection form;
+        IFormCollection? form;
         try
         {
-            form = await http.Request.ReadFormAsync(ct);
+            form = await UploadLimit.ReadUploadFormAsync(http.Request, ct);
         }
         catch (InvalidDataException)
         {
             return Error.Validation("file", "invalid_format").ToProblem();
+        }
+
+        if (form is null)
+        {
+            return Error.Validation("file", "too_large").ToProblem();
         }
 
         var result = await book.ImportAsync(form, AdminActor.UserId(http), ct);

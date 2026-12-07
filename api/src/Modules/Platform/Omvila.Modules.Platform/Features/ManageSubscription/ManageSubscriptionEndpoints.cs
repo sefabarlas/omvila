@@ -27,7 +27,8 @@ internal static class ManageSubscriptionEndpoints
         subscription.MapGet("/invoices/{invoiceId:guid}/pdf", GetInvoicePdfAsync).WithName("manageGetInvoicePdf")
             .RequirePermission(Permissions.Subscription.Manage);
         subscription.MapPost("/payment-notices", NotifyTransferAsync).WithName("manageNotifyTransfer")
-            .RequirePermission(Permissions.Subscription.Manage).RequireIdempotencyKey();
+            .RequirePermission(Permissions.Subscription.Manage).RequireIdempotencyKey()
+            .WithMetadata(new UploadLimit("receipt", PlatformDefaults.PaymentReceiptMaxBytes));
 
         var credits = app.MapApiGroup("/api/v1/manage", Audiences.Manage);
         credits.MapGet("/credit-packages", ListCreditPackagesAsync).WithName("manageListCreditPackages")
@@ -67,15 +68,20 @@ internal static class ManageSubscriptionEndpoints
             return Error.Validation("purpose", "required").ToProblem();
         }
 
-        IFormCollection form;
+        IFormCollection? form;
         try
         {
-            form = await http.Request.ReadFormAsync(ct);
+            form = await UploadLimit.ReadUploadFormAsync(http.Request, ct);
         }
         catch (InvalidDataException)
         {
             // Boş veya bozuk çok parçalı gövde: zorunlu alan yok.
             return Error.Validation("purpose", "required").ToProblem();
+        }
+
+        if (form is null)
+        {
+            return Error.Validation("receipt", "too_large").ToProblem();
         }
 
         var channel = string.Equals(http.Request.Headers["X-Client-Type"], "web", StringComparison.OrdinalIgnoreCase)

@@ -114,6 +114,29 @@ public sealed class DevSmsLogPageTests(PostgresFixture db) : IAsyncLifetime
         html.ShouldNotContain("birinci");
     }
 
+    [Theory]
+    [InlineData("sms.test.omvila.com.tr", HttpStatusCode.OK)]
+    [InlineData("SMS.test.omvila.com.tr", HttpStatusCode.OK)]
+    [InlineData("api.test.omvila.com.tr", HttpStatusCode.NotFound)]
+    public async Task AllowedHost_WhenSet_OtherHostsGet404(string host, HttpStatusCode expected)
+    {
+        await _factory.DisposeAsync();
+        _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Sms:DevLog:AllowedHost"] = "sms.test.omvila.com.tr" });
+        await SeedAsync(AyşePhone, "OMVILA giriş kodunuz: 482913", Instant.FromUtc(2026, 11, 21, 9, 0, 5));
+
+        using var client = _factory.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri("/dev/sms", UriKind.Relative));
+        request.Headers.Host = host;
+        using var response = await client.SendAsync(request, Ct);
+        var body = await response.Content.ReadAsStringAsync(Ct);
+
+        response.StatusCode.ShouldBe(expected);
+        if (expected == HttpStatusCode.NotFound)
+        {
+            body.ShouldNotContain("482913");
+        }
+    }
+
     [Fact]
     public async Task EmptyLog_ShowsEmptyState()
     {

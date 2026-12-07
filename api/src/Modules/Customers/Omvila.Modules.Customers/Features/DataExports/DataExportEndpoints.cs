@@ -97,8 +97,10 @@ internal static partial class DataExportEndpoints
             (string?)null, DataExportRequestResult.From(export.Id, export.Status, export.RequestedUtc, export.Email, export.ExpiresUtc));
     }
 
+    // Arşiv markanın bütün kişisel verisini taşır: ara bellekte tutulmaz (no-store) ve her indirme denetime yazılır.
+    // Bağlantı oturumsuz açıldığından kullanıcı kimliği yoktur; IP ve istemci adı kaydedilir, changes kişisel veri taşımaz.
     private static async Task<IResult> DownloadAsync(
-        string token, IDbSession session, CustomersDbContext db, DataExportLinks links, IClock clock, CancellationToken ct)
+        string token, HttpContext http, IDbSession session, CustomersDbContext db, DataExportLinks links, IAuditLog audit, IClock clock, CancellationToken ct)
     {
         var now = clock.GetCurrentInstant();
         if (links.Read(token, now) is not var (brandId, exportId))
@@ -109,9 +111,20 @@ internal static partial class DataExportEndpoints
         await session.SetTenantAsync(TenantScope.ForBrand(brandId), ct);
         var export = await db.DataExports.AsNoTracking()
             .SingleOrDefaultAsync(e => e.Id == exportId && e.BrandId == brandId && e.Content != null && e.ExpiresUtc > now, ct);
-        return export is null
-            ? Error.NotFound().ToProblem()
-            : TypedResults.File(export.Content!, "application/zip", export.FileName);
+        if (export is null)
+        {
+            return Error.NotFound().ToProblem();
+        }
+
+        await audit.WriteAsync(
+            AuditActor.From(http).Entry(brandId, AuditAction.View, nameof(DataExport), export.Id, new Dictionary<string, object?>(StringComparer.Ordinal)
+            {
+                ["scope"] = "Brand",
+                ["via"] = "EmailLink",
+            }),
+            ct);
+        http.Response.Headers.CacheControl = "no-store";
+        return TypedResults.File(export.Content!, "application/zip", export.FileName);
     }
 
     /// <summary>"de***@ornek.com": yerel kısmın ilk iki harfi, alan adı açık.</summary>
