@@ -16,7 +16,7 @@ internal sealed class ServiceDeposits(CatalogDbContext db, ITenantQueries tenant
     public async Task<IReadOnlyList<Money?>> ResolveAsync(Guid brandId, ServiceDepositRequest request, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(request);
-        if (!request.IsOnlineChannel || request.Items.Count == 0)
+        if (!(request.IsOnlineChannel || request.RequestedBySalon) || request.Items.Count == 0)
         {
             return [.. request.Items.Select(_ => (Money?)null)];
         }
@@ -28,6 +28,11 @@ internal sealed class ServiceDeposits(CatalogDbContext db, ITenantQueries tenant
             .Where(s => s.BrandId == brandId && serviceIds.Contains(s.Id))
             .ToListAsync(ct);
         var rules = services.ToDictionary(s => s.Id, s => s.Deposit);
+        if (request.RequestedBySalon)
+        {
+            return [.. request.Items.Select(item => DepositResolver.ResolveRequested(
+                rules.GetValueOrDefault(item.ServiceId) ?? DepositRule.Inherit, item.Price, settings.HasActiveBankAccount))];
+        }
 
         return [.. request.Items.Select(item => DepositResolver.Resolve(
             rules.GetValueOrDefault(item.ServiceId) ?? DepositRule.Inherit,

@@ -1235,7 +1235,11 @@ export interface paths {
         put?: never;
         /**
          * Randevu oluştur ("Yeni randevu")
-         * @description Panel/telefon kanalında randevu Confirmed oluşur, kapora istenmez.
+         * @description Panel/telefon kanalında randevu Confirmed oluşur. deposit verilirse ("Kapora iste", B4) randevu online kapora akışıyla aynı davranır:
+         *     PendingApproval başlar (Kapora bekleniyor), tutma şimdi + havale süresi (TransferWindowMinutes), müşteriye IBAN ve açıklama kodu içeren
+         *     kapora SMS'i gider (notifyCustomer'dan bağımsız), süre dolarsa otomatik iptal olur ve müşteriye bildirilir. Aktif IBAN yoksa 409
+         *     deposit_unavailable_no_iban; müşterinin telefonu yoksa 409 deposit_unavailable_no_phone; kapıda sıra (WalkIn) veya tekrarlayan randevuda
+         *     deposit verilirse 400 (errors.deposit = [invalid_format]).
          *     Çalışma saati dışı veya izinli personel için önce 409 outside_working_hours / staff_on_time_off döner; kullanıcı onaylarsa allowOutsideWorkingHours = true ile tekrar gönderilir.
          *     Çakışma asla geçilemez: 409 slot_taken.
          *     recurrence verilirse ilk 3 aylık tekrarlar oluşur; çakışan tekrarlar skippedOccurrences içinde döner.
@@ -4407,7 +4411,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -5628,6 +5632,16 @@ export interface components {
             notifyCustomer?: boolean;
             /** @default false */
             allowOutsideWorkingHours?: boolean;
+            /**
+             * @description "Kapora iste" (B4; yalnız Panel ve Phone kanalında, tekrarsız randevuda). amount verilmezse tutar hizmetlerin kapora ayarından
+             *     hesaplanır (tutar veya yüzde, yüzde liraya yuvarlanır; marka politikası ve riskli müşteri kuralı aranmaz, salon istemiştir; "Hiç isteme"
+             *     hizmet katkı vermez); hesap 0 ise 400 errors["deposit.amount"] = [required]. amount 0'dan büyük ve randevu toplamından küçük veya eşit
+             *     olmalıdır (yoksa errors["deposit.amount"] = [out_of_range]).
+             */
+            deposit?: {
+                /** @description Salonun girdiği kapora tutarı; verilmezse hizmet ayarından */
+                amount?: components["schemas"]["Money"];
+            };
         };
         AppointmentCreated: {
             appointment: components["schemas"]["AppointmentDetail"];
@@ -10207,7 +10221,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
+        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
         Conflict: {
             headers: {
                 [name: string]: unknown;

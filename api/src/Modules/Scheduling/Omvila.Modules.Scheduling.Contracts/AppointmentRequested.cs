@@ -16,6 +16,10 @@ namespace Omvila.Modules.Scheduling.Contracts;
 /// <param name="StartUtc">Başlangıç.</param>
 /// <param name="HoldExpiresUtc">Bu anda yanıtlanmamışsa otomatik iptal (A5); "1 sa 35 dk kaldı".</param>
 /// <param name="IsReschedule">A13: onaylı randevunun müşteri tarafından saati değişti, yeniden onay bekliyor.</param>
+/// <param name="RequestedBySalon">
+/// Salon panelden "Kapora iste" dedi (B4): müşteriye <c>deposit.awaiting</c> gider, salonun kendi eklediği randevu için personele
+/// <c>staff.approval_needed</c> yazılmaz.
+/// </param>
 public sealed record AppointmentRequested(
     Guid BrandId,
     Guid AppointmentId,
@@ -23,4 +27,5 @@ public sealed record AppointmentRequested(
     Guid BrandCustomerId,
     Instant StartUtc,
     Instant HoldExpiresUtc,
-    bool IsReschedule) : IIntegrationEvent;
+    bool IsReschedule,
+    bool RequestedBySalon = false) : IIntegrationEvent;

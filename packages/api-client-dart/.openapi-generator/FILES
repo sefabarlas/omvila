@@ -209,6 +209,7 @@ lib/src/model/in_app_notification.dart
 lib/src/model/in_app_notification_page.dart
 lib/src/model/industry_code.dart
 lib/src/model/manage_appointment_create.dart
+lib/src/model/manage_appointment_create_deposit.dart
 lib/src/model/manage_appointment_create_items_inner.dart
 lib/src/model/manage_appointment_create_new_customer.dart
 lib/src/model/manage_approve_request.dart

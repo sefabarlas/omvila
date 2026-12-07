@@ -57,7 +57,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TakvimKapali](ekranlar/salon-paneli/TakvimKapali.png) | Kapalı gün + "Yalnızca bu gün için aç" | 2 | manageCreateBranchOverride | ✓ |
 | [TakvimSaltOkunur](ekranlar/salon-paneli/TakvimSaltOkunur.png) | Salt okunur abonelik | 6 | manageGetSession | ✓ |
 | [TakvimSurukle](ekranlar/salon-paneli/TakvimSurukle.png) | Sürükle-bırak | 2 | manageRescheduleAppointment | ✓ |
-| [YeniRandevu](ekranlar/salon-paneli/YeniRandevu.png) | Yeni randevu modalı | 2 | manageSearchSlots, manageCreateAppointment, manageListCustomers | ✓ |
+| [YeniRandevu](ekranlar/salon-paneli/YeniRandevu.png) | Yeni randevu modalı (B4: "Kapora iste") | 2 | manageSearchSlots, manageCreateAppointment, manageListCustomers | ✓ |
 | [RandevuPanel](ekranlar/salon-paneli/RandevuPanel.png) | Onay bekleyen randevu yan paneli | 3 | manageGetAppointment, manageApproveAppointment, manageDeclineAppointment | ✓ |
 | [RandevuPanelKapora](ekranlar/salon-paneli/RandevuPanelKapora.png) | Kapora bekleyen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived, manageRemindDeposit | ✓ |
 | [RandevuPanelHavale](ekranlar/salon-paneli/RandevuPanelHavale.png) | Havalesi bildirilen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived | ✓ |

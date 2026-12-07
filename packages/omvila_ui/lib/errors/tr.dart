@@ -26,6 +26,8 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.phoneAlreadyExists: 'Bu numara zaten kayıtlı.',
   ErrorCode.slugUnavailable: 'Bu bağlantı adı kullanılamıyor.',
   ErrorCode.depositUnavailableNoIban: 'Kapora alınamaz. Önce IBAN ekleyin.',
+  ErrorCode.depositUnavailableNoPhone:
+      'Müşterinin telefonu kayıtlı değil. Kapora istemek için numara ekleyin.',
   ErrorCode.depositRequired:
       'Kapora henüz gelmedi. Kapora geldiyse işaretleyin ya da kaporasız '
       'onaylayın.',

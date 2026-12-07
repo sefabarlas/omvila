@@ -25,7 +25,7 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 | `appointment.approved` | A2 | Push → SMS | `{salon} talebinizi onayladı: {tarih} {saat}, {hizmet}. Görüşmek üzere! {bağlantı}` ² | Randevunuz onaylandı / `{salon} · {tarih} {saat}. Görüşmek üzere.` |
 | `appointment.approval_expired` | A5 (kapora yok) | Push → SMS | `{salon}, {tarih} {saat} talebinizi zamanında yanıtlayamadı, talep iptal edildi. Başka bir saat seçin: {rezervasyon bağlantısı}` | Talebiniz iptal edildi / `{salon}, {tarih} {saat} talebinizi zamanında yanıtlayamadı.` (dokununca rezervasyon akışı) |
 | `appointment.declined` | A4 | Push → SMS | `appointment.approval_expired` ile aynı dil ("iptal edildi"); "reddedildi" yazılmaz: `{salon}, {tarih} {saat} talebinizi onaylayamadı, talep iptal edildi. Başka bir saat seçin: {rezervasyon bağlantısı}` | Talebiniz iptal edildi / `{salon}, {tarih} {saat} talebinizi onaylayamadı.` (dokununca rezervasyon akışı) |
-| `deposit.awaiting` | Kaporalı randevu oluşunca | **SMS** | `{salon}: {tarih} {saat} için {tutar} TL kaporayı {süre} içinde gönderin. IBAN {iban}, {alıcı}, açıklama {kod}` (133 kr) | — |
+| `deposit.awaiting` | Kaporalı randevu oluşunca (online veya panelde "Kapora iste"; panelde "Müşteriye SMS gönder"den bağımsız) | **SMS** | `{salon}: {tarih} {saat} için {tutar} TL kaporayı {süre} içinde gönderin. IBAN {iban}, {alıcı}, açıklama {kod}` (133 kr) | — |
 | `deposit.received` | A3 | **SMS** | `{salon}: {tutar} TL kaporanız alındı, {tarih} {saat} randevunuz kesinleşti. {bağlantı}` | Kaporanız alındı / … |
 | `deposit.not_received` | A5 (kapora vardı) | **SMS** | `{salon}: {tutar} TL kapora {süre} içinde gelmediği için {tarih} {saat} randevunuz iptal edildi. Havale yaptıysanız salonu arayın.` | — |
 | `appointment.reminder` | `ReminderOffsetsMinutes` (1440) | Push → SMS | `Hatırlatma: Yarın {saat}'da {salon}'te randevunuz var. Değişiklik için: {bağlantı}` | Hatırlatma / `Yarın {saat} {salon}.` |
@@ -61,7 +61,7 @@ Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (i�
 
 | EventCode | Alıcı | Push başlık | Push metin | Açılan ekran |
 |---|---|---|---|---|
-| `staff.approval_needed` | Owner, BranchManager | `Onay bekliyor · {kalan süre}` | `{Müşteri} · {tarih saat} {hizmet}. Yanıtlanmazsa otomatik iptal olur.` | Randevu detayı |
+| `staff.approval_needed` | Owner, BranchManager (salonun panelden kapora istediği randevuda yazılmaz) | `Onay bekliyor · {kalan süre}` | `{Müşteri} · {tarih saat} {hizmet}. Yanıtlanmazsa otomatik iptal olur.` | Randevu detayı |
 | `staff.appointment_created` | İlgili personel (+ yöneticiler, tercihe göre) | `Yeni randevu` | `{Müşteri} · {saat} {hizmet} · sizinle.` | Randevu detayı |
 | `staff.appointment_changed` | İlgili personel | `İptal` / `Saat değişti` | `{Müşteri} · {saat} iptal etti. Neden: {neden}.` / `{eski} → {yeni}` | Takvim |
 | `staff.customer_checked_in` | İlgili personel | `Müşteri geldi` | `{Müşteri} check-in yaptı.` | Bugün |
