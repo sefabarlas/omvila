@@ -13,12 +13,14 @@ abstract class _$AdminOverviewPendingApprovalsCWProxy {
 
   AdminOverviewPendingApprovals smsSenders(int smsSenders);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverviewPendingApprovals(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverviewPendingApprovals(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverviewPendingApprovals(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminOverviewPendingApprovals call({
     int total,
     int paymentNotices,
@@ -26,7 +28,8 @@ abstract class _$AdminOverviewPendingApprovalsCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminOverviewPendingApprovals.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminOverviewPendingApprovals.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminOverviewPendingApprovals.copyWith(...)` or call `instanceOfAdminOverviewPendingApprovals.copyWith.fieldName(value)` for a single field.
 class _$AdminOverviewPendingApprovalsCWProxyImpl
     implements _$AdminOverviewPendingApprovalsCWProxy {
   const _$AdminOverviewPendingApprovalsCWProxyImpl(this._value);
@@ -34,38 +37,43 @@ class _$AdminOverviewPendingApprovalsCWProxyImpl
   final AdminOverviewPendingApprovals _value;
 
   @override
-  AdminOverviewPendingApprovals total(int total) => this(total: total);
+  AdminOverviewPendingApprovals total(int total) => call(total: total);
 
   @override
   AdminOverviewPendingApprovals paymentNotices(int paymentNotices) =>
-      this(paymentNotices: paymentNotices);
+      call(paymentNotices: paymentNotices);
 
   @override
   AdminOverviewPendingApprovals smsSenders(int smsSenders) =>
-      this(smsSenders: smsSenders);
+      call(smsSenders: smsSenders);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverviewPendingApprovals(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverviewPendingApprovals(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverviewPendingApprovals(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminOverviewPendingApprovals call({
     Object? total = const $CopyWithPlaceholder(),
     Object? paymentNotices = const $CopyWithPlaceholder(),
     Object? smsSenders = const $CopyWithPlaceholder(),
   }) {
     return AdminOverviewPendingApprovals(
-      total: total == const $CopyWithPlaceholder()
+      total: total == const $CopyWithPlaceholder() || total == null
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
           : total as int,
-      paymentNotices: paymentNotices == const $CopyWithPlaceholder()
+      paymentNotices:
+          paymentNotices == const $CopyWithPlaceholder() ||
+              paymentNotices == null
           ? _value.paymentNotices
           // ignore: cast_nullable_to_non_nullable
           : paymentNotices as int,
-      smsSenders: smsSenders == const $CopyWithPlaceholder()
+      smsSenders:
+          smsSenders == const $CopyWithPlaceholder() || smsSenders == null
           ? _value.smsSenders
           // ignore: cast_nullable_to_non_nullable
           : smsSenders as int,
@@ -75,7 +83,8 @@ class _$AdminOverviewPendingApprovalsCWProxyImpl
 
 extension $AdminOverviewPendingApprovalsCopyWith
     on AdminOverviewPendingApprovals {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminOverviewPendingApprovals.copyWith(...)` or like so:`instanceOfAdminOverviewPendingApprovals.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminOverviewPendingApprovals.copyWith(...)` or `instanceOfAdminOverviewPendingApprovals.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminOverviewPendingApprovalsCWProxy get copyWith =>
       _$AdminOverviewPendingApprovalsCWProxyImpl(this);

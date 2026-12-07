@@ -13,12 +13,14 @@ abstract class _$GoogleCalendarConnectUrlCWProxy {
 
   GoogleCalendarConnectUrl expiresUtc(DateTime expiresUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `GoogleCalendarConnectUrl(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GoogleCalendarConnectUrl(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// GoogleCalendarConnectUrl(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   GoogleCalendarConnectUrl call({
     String url,
     String state,
@@ -26,7 +28,8 @@ abstract class _$GoogleCalendarConnectUrlCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfGoogleCalendarConnectUrl.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfGoogleCalendarConnectUrl.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfGoogleCalendarConnectUrl.copyWith(...)` or call `instanceOfGoogleCalendarConnectUrl.copyWith.fieldName(value)` for a single field.
 class _$GoogleCalendarConnectUrlCWProxyImpl
     implements _$GoogleCalendarConnectUrlCWProxy {
   const _$GoogleCalendarConnectUrlCWProxyImpl(this._value);
@@ -34,37 +37,40 @@ class _$GoogleCalendarConnectUrlCWProxyImpl
   final GoogleCalendarConnectUrl _value;
 
   @override
-  GoogleCalendarConnectUrl url(String url) => this(url: url);
+  GoogleCalendarConnectUrl url(String url) => call(url: url);
 
   @override
-  GoogleCalendarConnectUrl state(String state) => this(state: state);
+  GoogleCalendarConnectUrl state(String state) => call(state: state);
 
   @override
   GoogleCalendarConnectUrl expiresUtc(DateTime expiresUtc) =>
-      this(expiresUtc: expiresUtc);
+      call(expiresUtc: expiresUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `GoogleCalendarConnectUrl(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GoogleCalendarConnectUrl(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// GoogleCalendarConnectUrl(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   GoogleCalendarConnectUrl call({
     Object? url = const $CopyWithPlaceholder(),
     Object? state = const $CopyWithPlaceholder(),
     Object? expiresUtc = const $CopyWithPlaceholder(),
   }) {
     return GoogleCalendarConnectUrl(
-      url: url == const $CopyWithPlaceholder()
+      url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
           : url as String,
-      state: state == const $CopyWithPlaceholder()
+      state: state == const $CopyWithPlaceholder() || state == null
           ? _value.state
           // ignore: cast_nullable_to_non_nullable
           : state as String,
-      expiresUtc: expiresUtc == const $CopyWithPlaceholder()
+      expiresUtc:
+          expiresUtc == const $CopyWithPlaceholder() || expiresUtc == null
           ? _value.expiresUtc
           // ignore: cast_nullable_to_non_nullable
           : expiresUtc as DateTime,
@@ -73,7 +79,8 @@ class _$GoogleCalendarConnectUrlCWProxyImpl
 }
 
 extension $GoogleCalendarConnectUrlCopyWith on GoogleCalendarConnectUrl {
-  /// Returns a callable class that can be used as follows: `instanceOfGoogleCalendarConnectUrl.copyWith(...)` or like so:`instanceOfGoogleCalendarConnectUrl.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfGoogleCalendarConnectUrl.copyWith(...)` or `instanceOfGoogleCalendarConnectUrl.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$GoogleCalendarConnectUrlCWProxy get copyWith =>
       _$GoogleCalendarConnectUrlCWProxyImpl(this);

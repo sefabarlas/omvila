@@ -51,12 +51,14 @@ abstract class _$AdminPaymentNoticeDetailCWProxy {
 
   AdminPaymentNoticeDetail version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetail(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetail(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetail(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPaymentNoticeDetail call({
     String id,
     String brandId,
@@ -80,7 +82,8 @@ abstract class _$AdminPaymentNoticeDetailCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPaymentNoticeDetail.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPaymentNoticeDetail.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPaymentNoticeDetail.copyWith(...)` or call `instanceOfAdminPaymentNoticeDetail.copyWith.fieldName(value)` for a single field.
 class _$AdminPaymentNoticeDetailCWProxyImpl
     implements _$AdminPaymentNoticeDetailCWProxy {
   const _$AdminPaymentNoticeDetailCWProxyImpl(this._value);
@@ -88,88 +91,90 @@ class _$AdminPaymentNoticeDetailCWProxyImpl
   final AdminPaymentNoticeDetail _value;
 
   @override
-  AdminPaymentNoticeDetail id(String id) => this(id: id);
+  AdminPaymentNoticeDetail id(String id) => call(id: id);
 
   @override
-  AdminPaymentNoticeDetail brandId(String brandId) => this(brandId: brandId);
+  AdminPaymentNoticeDetail brandId(String brandId) => call(brandId: brandId);
 
   @override
   AdminPaymentNoticeDetail brandName(String brandName) =>
-      this(brandName: brandName);
+      call(brandName: brandName);
 
   @override
   AdminPaymentNoticeDetail purpose(PaymentNoticePurpose purpose) =>
-      this(purpose: purpose);
+      call(purpose: purpose);
 
   @override
   AdminPaymentNoticeDetail planName(String? planName) =>
-      this(planName: planName);
+      call(planName: planName);
 
   @override
   AdminPaymentNoticeDetail periodStart(DateTime? periodStart) =>
-      this(periodStart: periodStart);
+      call(periodStart: periodStart);
 
   @override
   AdminPaymentNoticeDetail periodEnd(DateTime? periodEnd) =>
-      this(periodEnd: periodEnd);
+      call(periodEnd: periodEnd);
 
   @override
-  AdminPaymentNoticeDetail credits(int? credits) => this(credits: credits);
+  AdminPaymentNoticeDetail credits(int? credits) => call(credits: credits);
 
   @override
   AdminPaymentNoticeDetail expectedAmount(Money? expectedAmount) =>
-      this(expectedAmount: expectedAmount);
+      call(expectedAmount: expectedAmount);
 
   @override
   AdminPaymentNoticeDetail transferCode(String transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   AdminPaymentNoticeDetail senderName(String? senderName) =>
-      this(senderName: senderName);
+      call(senderName: senderName);
 
   @override
   AdminPaymentNoticeDetail notifiedUtc(DateTime notifiedUtc) =>
-      this(notifiedUtc: notifiedUtc);
+      call(notifiedUtc: notifiedUtc);
 
   @override
   AdminPaymentNoticeDetail channel(
     AdminPaymentNoticeDetailChannelEnum channel,
-  ) => this(channel: channel);
+  ) => call(channel: channel);
 
   @override
   AdminPaymentNoticeDetail status(PaymentNoticeStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   AdminPaymentNoticeDetail receipt(AdminPaymentNoticeDetailReceipt? receipt) =>
-      this(receipt: receipt);
+      call(receipt: receipt);
 
   @override
   AdminPaymentNoticeDetail resolution(
     AdminPaymentNoticeDetailResolution? resolution,
-  ) => this(resolution: resolution);
+  ) => call(resolution: resolution);
 
   @override
   AdminPaymentNoticeDetail candidateWindow(
     AdminPaymentNoticeDetailCandidateWindow candidateWindow,
-  ) => this(candidateWindow: candidateWindow);
+  ) => call(candidateWindow: candidateWindow);
 
   @override
   AdminPaymentNoticeDetail candidates(
     List<BankTransactionCandidate> candidates,
-  ) => this(candidates: candidates);
+  ) => call(candidates: candidates);
 
   @override
-  AdminPaymentNoticeDetail version(String version) => this(version: version);
+  AdminPaymentNoticeDetail version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetail(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetail(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetail(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPaymentNoticeDetail call({
     Object? id = const $CopyWithPlaceholder(),
     Object? brandId = const $CopyWithPlaceholder(),
@@ -192,19 +197,19 @@ class _$AdminPaymentNoticeDetailCWProxyImpl
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return AdminPaymentNoticeDetail(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      brandId: brandId == const $CopyWithPlaceholder()
+      brandId: brandId == const $CopyWithPlaceholder() || brandId == null
           ? _value.brandId
           // ignore: cast_nullable_to_non_nullable
           : brandId as String,
-      brandName: brandName == const $CopyWithPlaceholder()
+      brandName: brandName == const $CopyWithPlaceholder() || brandName == null
           ? _value.brandName
           // ignore: cast_nullable_to_non_nullable
           : brandName as String,
-      purpose: purpose == const $CopyWithPlaceholder()
+      purpose: purpose == const $CopyWithPlaceholder() || purpose == null
           ? _value.purpose
           // ignore: cast_nullable_to_non_nullable
           : purpose as PaymentNoticePurpose,
@@ -228,7 +233,8 @@ class _$AdminPaymentNoticeDetailCWProxyImpl
           ? _value.expectedAmount
           // ignore: cast_nullable_to_non_nullable
           : expectedAmount as Money?,
-      transferCode: transferCode == const $CopyWithPlaceholder()
+      transferCode:
+          transferCode == const $CopyWithPlaceholder() || transferCode == null
           ? _value.transferCode
           // ignore: cast_nullable_to_non_nullable
           : transferCode as String,
@@ -236,15 +242,16 @@ class _$AdminPaymentNoticeDetailCWProxyImpl
           ? _value.senderName
           // ignore: cast_nullable_to_non_nullable
           : senderName as String?,
-      notifiedUtc: notifiedUtc == const $CopyWithPlaceholder()
+      notifiedUtc:
+          notifiedUtc == const $CopyWithPlaceholder() || notifiedUtc == null
           ? _value.notifiedUtc
           // ignore: cast_nullable_to_non_nullable
           : notifiedUtc as DateTime,
-      channel: channel == const $CopyWithPlaceholder()
+      channel: channel == const $CopyWithPlaceholder() || channel == null
           ? _value.channel
           // ignore: cast_nullable_to_non_nullable
           : channel as AdminPaymentNoticeDetailChannelEnum,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as PaymentNoticeStatus,
@@ -256,15 +263,18 @@ class _$AdminPaymentNoticeDetailCWProxyImpl
           ? _value.resolution
           // ignore: cast_nullable_to_non_nullable
           : resolution as AdminPaymentNoticeDetailResolution?,
-      candidateWindow: candidateWindow == const $CopyWithPlaceholder()
+      candidateWindow:
+          candidateWindow == const $CopyWithPlaceholder() ||
+              candidateWindow == null
           ? _value.candidateWindow
           // ignore: cast_nullable_to_non_nullable
           : candidateWindow as AdminPaymentNoticeDetailCandidateWindow,
-      candidates: candidates == const $CopyWithPlaceholder()
+      candidates:
+          candidates == const $CopyWithPlaceholder() || candidates == null
           ? _value.candidates
           // ignore: cast_nullable_to_non_nullable
           : candidates as List<BankTransactionCandidate>,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -273,7 +283,8 @@ class _$AdminPaymentNoticeDetailCWProxyImpl
 }
 
 extension $AdminPaymentNoticeDetailCopyWith on AdminPaymentNoticeDetail {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPaymentNoticeDetail.copyWith(...)` or like so:`instanceOfAdminPaymentNoticeDetail.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPaymentNoticeDetail.copyWith(...)` or `instanceOfAdminPaymentNoticeDetail.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPaymentNoticeDetailCWProxy get copyWith =>
       _$AdminPaymentNoticeDetailCWProxyImpl(this);

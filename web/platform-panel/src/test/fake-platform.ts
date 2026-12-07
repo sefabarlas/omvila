@@ -398,7 +398,7 @@ export async function platformRoute(
     const [, method, id = '', action] = noticeMatch;
     if (method === 'GET' && !action) return json(200, noticeDetail(id));
     if (method === 'GET' && action === 'receipt') {
-      return new Response(new Blob(['%PDF-1.4'], { type: 'application/pdf' }), {
+      return new Response('%PDF-1.4', {
         status: 200,
         headers: {
           'Content-Type': 'application/pdf',

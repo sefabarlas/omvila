@@ -13,12 +13,14 @@ abstract class _$AdminSubscriptionPageCWProxy {
 
   AdminSubscriptionPage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminSubscriptionPage call({
     AdminSubscriptionPageCounts counts,
     List<AdminSubscriptionListItem> items,
@@ -26,7 +28,8 @@ abstract class _$AdminSubscriptionPageCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminSubscriptionPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminSubscriptionPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminSubscriptionPage.copyWith(...)` or call `instanceOfAdminSubscriptionPage.copyWith.fieldName(value)` for a single field.
 class _$AdminSubscriptionPageCWProxyImpl
     implements _$AdminSubscriptionPageCWProxy {
   const _$AdminSubscriptionPageCWProxyImpl(this._value);
@@ -35,34 +38,36 @@ class _$AdminSubscriptionPageCWProxyImpl
 
   @override
   AdminSubscriptionPage counts(AdminSubscriptionPageCounts counts) =>
-      this(counts: counts);
+      call(counts: counts);
 
   @override
   AdminSubscriptionPage items(List<AdminSubscriptionListItem> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   AdminSubscriptionPage nextCursor(String? nextCursor) =>
-      this(nextCursor: nextCursor);
+      call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminSubscriptionPage call({
     Object? counts = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return AdminSubscriptionPage(
-      counts: counts == const $CopyWithPlaceholder()
+      counts: counts == const $CopyWithPlaceholder() || counts == null
           ? _value.counts
           // ignore: cast_nullable_to_non_nullable
           : counts as AdminSubscriptionPageCounts,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AdminSubscriptionListItem>,
@@ -75,7 +80,8 @@ class _$AdminSubscriptionPageCWProxyImpl
 }
 
 extension $AdminSubscriptionPageCopyWith on AdminSubscriptionPage {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminSubscriptionPage.copyWith(...)` or like so:`instanceOfAdminSubscriptionPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminSubscriptionPage.copyWith(...)` or `instanceOfAdminSubscriptionPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminSubscriptionPageCWProxy get copyWith =>
       _$AdminSubscriptionPageCWProxyImpl(this);

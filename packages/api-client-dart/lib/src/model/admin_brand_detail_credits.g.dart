@@ -11,16 +11,19 @@ abstract class _$AdminBrandDetailCreditsCWProxy {
 
   AdminBrandDetailCredits estimatedDaysLeft(int? estimatedDaysLeft);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailCredits(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailCredits(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailCredits(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminBrandDetailCredits call({int balance, int? estimatedDaysLeft});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminBrandDetailCredits.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminBrandDetailCredits.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminBrandDetailCredits.copyWith(...)` or call `instanceOfAdminBrandDetailCredits.copyWith.fieldName(value)` for a single field.
 class _$AdminBrandDetailCreditsCWProxyImpl
     implements _$AdminBrandDetailCreditsCWProxy {
   const _$AdminBrandDetailCreditsCWProxyImpl(this._value);
@@ -28,25 +31,27 @@ class _$AdminBrandDetailCreditsCWProxyImpl
   final AdminBrandDetailCredits _value;
 
   @override
-  AdminBrandDetailCredits balance(int balance) => this(balance: balance);
+  AdminBrandDetailCredits balance(int balance) => call(balance: balance);
 
   @override
   AdminBrandDetailCredits estimatedDaysLeft(int? estimatedDaysLeft) =>
-      this(estimatedDaysLeft: estimatedDaysLeft);
+      call(estimatedDaysLeft: estimatedDaysLeft);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailCredits(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailCredits(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailCredits(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminBrandDetailCredits call({
     Object? balance = const $CopyWithPlaceholder(),
     Object? estimatedDaysLeft = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandDetailCredits(
-      balance: balance == const $CopyWithPlaceholder()
+      balance: balance == const $CopyWithPlaceholder() || balance == null
           ? _value.balance
           // ignore: cast_nullable_to_non_nullable
           : balance as int,
@@ -59,7 +64,8 @@ class _$AdminBrandDetailCreditsCWProxyImpl
 }
 
 extension $AdminBrandDetailCreditsCopyWith on AdminBrandDetailCredits {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminBrandDetailCredits.copyWith(...)` or like so:`instanceOfAdminBrandDetailCredits.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminBrandDetailCredits.copyWith(...)` or `instanceOfAdminBrandDetailCredits.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminBrandDetailCreditsCWProxy get copyWith =>
       _$AdminBrandDetailCreditsCWProxyImpl(this);

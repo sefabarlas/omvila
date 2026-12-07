@@ -11,16 +11,19 @@ abstract class _$PublicReviewInviteStaffCWProxy {
 
   PublicReviewInviteStaff photoUrl(String? photoUrl);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewInviteStaff(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewInviteStaff(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewInviteStaff(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicReviewInviteStaff call({String name, String? photoUrl});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicReviewInviteStaff.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicReviewInviteStaff.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicReviewInviteStaff.copyWith(...)` or call `instanceOfPublicReviewInviteStaff.copyWith.fieldName(value)` for a single field.
 class _$PublicReviewInviteStaffCWProxyImpl
     implements _$PublicReviewInviteStaffCWProxy {
   const _$PublicReviewInviteStaffCWProxyImpl(this._value);
@@ -28,25 +31,27 @@ class _$PublicReviewInviteStaffCWProxyImpl
   final PublicReviewInviteStaff _value;
 
   @override
-  PublicReviewInviteStaff name(String name) => this(name: name);
+  PublicReviewInviteStaff name(String name) => call(name: name);
 
   @override
   PublicReviewInviteStaff photoUrl(String? photoUrl) =>
-      this(photoUrl: photoUrl);
+      call(photoUrl: photoUrl);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewInviteStaff(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewInviteStaff(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewInviteStaff(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicReviewInviteStaff call({
     Object? name = const $CopyWithPlaceholder(),
     Object? photoUrl = const $CopyWithPlaceholder(),
   }) {
     return PublicReviewInviteStaff(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -59,7 +64,8 @@ class _$PublicReviewInviteStaffCWProxyImpl
 }
 
 extension $PublicReviewInviteStaffCopyWith on PublicReviewInviteStaff {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicReviewInviteStaff.copyWith(...)` or like so:`instanceOfPublicReviewInviteStaff.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicReviewInviteStaff.copyWith(...)` or `instanceOfPublicReviewInviteStaff.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicReviewInviteStaffCWProxy get copyWith =>
       _$PublicReviewInviteStaffCWProxyImpl(this);

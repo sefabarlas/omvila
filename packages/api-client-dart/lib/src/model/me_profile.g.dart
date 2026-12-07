@@ -21,12 +21,14 @@ abstract class _$MeProfileCWProxy {
 
   MeProfile version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeProfile(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeProfile(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeProfile(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeProfile call({
     String id,
     String? fullName,
@@ -38,41 +40,44 @@ abstract class _$MeProfileCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeProfile.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeProfile.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeProfile.copyWith(...)` or call `instanceOfMeProfile.copyWith.fieldName(value)` for a single field.
 class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
   const _$MeProfileCWProxyImpl(this._value);
 
   final MeProfile _value;
 
   @override
-  MeProfile id(String id) => this(id: id);
+  MeProfile id(String id) => call(id: id);
 
   @override
-  MeProfile fullName(String? fullName) => this(fullName: fullName);
+  MeProfile fullName(String? fullName) => call(fullName: fullName);
 
   @override
   MeProfile reviewerDisplayName(String? reviewerDisplayName) =>
-      this(reviewerDisplayName: reviewerDisplayName);
+      call(reviewerDisplayName: reviewerDisplayName);
 
   @override
-  MeProfile phone(String phone) => this(phone: phone);
+  MeProfile phone(String phone) => call(phone: phone);
 
   @override
-  MeProfile email(String? email) => this(email: email);
+  MeProfile email(String? email) => call(email: email);
 
   @override
-  MeProfile language(MeLanguage language) => this(language: language);
+  MeProfile language(MeLanguage language) => call(language: language);
 
   @override
-  MeProfile version(String version) => this(version: version);
+  MeProfile version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeProfile(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeProfile(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeProfile(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeProfile call({
     Object? id = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -83,7 +88,7 @@ class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return MeProfile(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
@@ -95,7 +100,7 @@ class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
           ? _value.reviewerDisplayName
           // ignore: cast_nullable_to_non_nullable
           : reviewerDisplayName as String?,
-      phone: phone == const $CopyWithPlaceholder()
+      phone: phone == const $CopyWithPlaceholder() || phone == null
           ? _value.phone
           // ignore: cast_nullable_to_non_nullable
           : phone as String,
@@ -103,11 +108,11 @@ class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
           : email as String?,
-      language: language == const $CopyWithPlaceholder()
+      language: language == const $CopyWithPlaceholder() || language == null
           ? _value.language
           // ignore: cast_nullable_to_non_nullable
           : language as MeLanguage,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -116,7 +121,8 @@ class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
 }
 
 extension $MeProfileCopyWith on MeProfile {
-  /// Returns a callable class that can be used as follows: `instanceOfMeProfile.copyWith(...)` or like so:`instanceOfMeProfile.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeProfile.copyWith(...)` or `instanceOfMeProfile.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeProfileCWProxy get copyWith => _$MeProfileCWProxyImpl(this);
 }

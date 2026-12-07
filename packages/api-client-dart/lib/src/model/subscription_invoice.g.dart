@@ -29,12 +29,14 @@ abstract class _$SubscriptionInvoiceCWProxy {
 
   SubscriptionInvoice paidVia(SubscriptionPaymentMethod? paidVia);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionInvoice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionInvoice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionInvoice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SubscriptionInvoice call({
     String id,
     String invoiceNumber,
@@ -50,58 +52,61 @@ abstract class _$SubscriptionInvoiceCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSubscriptionInvoice.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSubscriptionInvoice.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSubscriptionInvoice.copyWith(...)` or call `instanceOfSubscriptionInvoice.copyWith.fieldName(value)` for a single field.
 class _$SubscriptionInvoiceCWProxyImpl implements _$SubscriptionInvoiceCWProxy {
   const _$SubscriptionInvoiceCWProxyImpl(this._value);
 
   final SubscriptionInvoice _value;
 
   @override
-  SubscriptionInvoice id(String id) => this(id: id);
+  SubscriptionInvoice id(String id) => call(id: id);
 
   @override
   SubscriptionInvoice invoiceNumber(String invoiceNumber) =>
-      this(invoiceNumber: invoiceNumber);
+      call(invoiceNumber: invoiceNumber);
 
   @override
   SubscriptionInvoice periodStart(DateTime periodStart) =>
-      this(periodStart: periodStart);
+      call(periodStart: periodStart);
 
   @override
   SubscriptionInvoice periodEnd(DateTime periodEnd) =>
-      this(periodEnd: periodEnd);
+      call(periodEnd: periodEnd);
 
   @override
-  SubscriptionInvoice amount(Money amount) => this(amount: amount);
+  SubscriptionInvoice amount(Money amount) => call(amount: amount);
 
   @override
-  SubscriptionInvoice tax(Money tax) => this(tax: tax);
+  SubscriptionInvoice tax(Money tax) => call(tax: tax);
 
   @override
-  SubscriptionInvoice total(Money total) => this(total: total);
+  SubscriptionInvoice total(Money total) => call(total: total);
 
   @override
   SubscriptionInvoice status(SubscriptionInvoiceStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   SubscriptionInvoice issuedUtc(DateTime issuedUtc) =>
-      this(issuedUtc: issuedUtc);
+      call(issuedUtc: issuedUtc);
 
   @override
-  SubscriptionInvoice paidUtc(DateTime? paidUtc) => this(paidUtc: paidUtc);
+  SubscriptionInvoice paidUtc(DateTime? paidUtc) => call(paidUtc: paidUtc);
 
   @override
   SubscriptionInvoice paidVia(SubscriptionPaymentMethod? paidVia) =>
-      this(paidVia: paidVia);
+      call(paidVia: paidVia);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionInvoice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionInvoice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionInvoice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SubscriptionInvoice call({
     Object? id = const $CopyWithPlaceholder(),
     Object? invoiceNumber = const $CopyWithPlaceholder(),
@@ -116,39 +121,41 @@ class _$SubscriptionInvoiceCWProxyImpl implements _$SubscriptionInvoiceCWProxy {
     Object? paidVia = const $CopyWithPlaceholder(),
   }) {
     return SubscriptionInvoice(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      invoiceNumber: invoiceNumber == const $CopyWithPlaceholder()
+      invoiceNumber:
+          invoiceNumber == const $CopyWithPlaceholder() || invoiceNumber == null
           ? _value.invoiceNumber
           // ignore: cast_nullable_to_non_nullable
           : invoiceNumber as String,
-      periodStart: periodStart == const $CopyWithPlaceholder()
+      periodStart:
+          periodStart == const $CopyWithPlaceholder() || periodStart == null
           ? _value.periodStart
           // ignore: cast_nullable_to_non_nullable
           : periodStart as DateTime,
-      periodEnd: periodEnd == const $CopyWithPlaceholder()
+      periodEnd: periodEnd == const $CopyWithPlaceholder() || periodEnd == null
           ? _value.periodEnd
           // ignore: cast_nullable_to_non_nullable
           : periodEnd as DateTime,
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
-      tax: tax == const $CopyWithPlaceholder()
+      tax: tax == const $CopyWithPlaceholder() || tax == null
           ? _value.tax
           // ignore: cast_nullable_to_non_nullable
           : tax as Money,
-      total: total == const $CopyWithPlaceholder()
+      total: total == const $CopyWithPlaceholder() || total == null
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
           : total as Money,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as SubscriptionInvoiceStatus,
-      issuedUtc: issuedUtc == const $CopyWithPlaceholder()
+      issuedUtc: issuedUtc == const $CopyWithPlaceholder() || issuedUtc == null
           ? _value.issuedUtc
           // ignore: cast_nullable_to_non_nullable
           : issuedUtc as DateTime,
@@ -165,7 +172,8 @@ class _$SubscriptionInvoiceCWProxyImpl implements _$SubscriptionInvoiceCWProxy {
 }
 
 extension $SubscriptionInvoiceCopyWith on SubscriptionInvoice {
-  /// Returns a callable class that can be used as follows: `instanceOfSubscriptionInvoice.copyWith(...)` or like so:`instanceOfSubscriptionInvoice.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSubscriptionInvoice.copyWith(...)` or `instanceOfSubscriptionInvoice.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SubscriptionInvoiceCWProxy get copyWith =>
       _$SubscriptionInvoiceCWProxyImpl(this);

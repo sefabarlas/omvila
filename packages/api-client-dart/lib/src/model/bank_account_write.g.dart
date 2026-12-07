@@ -19,12 +19,14 @@ abstract class _$BankAccountWriteCWProxy {
     BankAccountWriteTransferWindowMinutesEnum transferWindowMinutes,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankAccountWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankAccountWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankAccountWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BankAccountWrite call({
     String accountHolderName,
     String bankName,
@@ -34,7 +36,8 @@ abstract class _$BankAccountWriteCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBankAccountWrite.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBankAccountWrite.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBankAccountWrite.copyWith(...)` or call `instanceOfBankAccountWrite.copyWith.fieldName(value)` for a single field.
 class _$BankAccountWriteCWProxyImpl implements _$BankAccountWriteCWProxy {
   const _$BankAccountWriteCWProxyImpl(this._value);
 
@@ -42,30 +45,32 @@ class _$BankAccountWriteCWProxyImpl implements _$BankAccountWriteCWProxy {
 
   @override
   BankAccountWrite accountHolderName(String accountHolderName) =>
-      this(accountHolderName: accountHolderName);
+      call(accountHolderName: accountHolderName);
 
   @override
-  BankAccountWrite bankName(String bankName) => this(bankName: bankName);
+  BankAccountWrite bankName(String bankName) => call(bankName: bankName);
 
   @override
-  BankAccountWrite iban(String? iban) => this(iban: iban);
+  BankAccountWrite iban(String? iban) => call(iban: iban);
 
   @override
   BankAccountWrite transferCodePrefix(String transferCodePrefix) =>
-      this(transferCodePrefix: transferCodePrefix);
+      call(transferCodePrefix: transferCodePrefix);
 
   @override
   BankAccountWrite transferWindowMinutes(
     BankAccountWriteTransferWindowMinutesEnum transferWindowMinutes,
-  ) => this(transferWindowMinutes: transferWindowMinutes);
+  ) => call(transferWindowMinutes: transferWindowMinutes);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankAccountWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankAccountWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankAccountWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BankAccountWrite call({
     Object? accountHolderName = const $CopyWithPlaceholder(),
     Object? bankName = const $CopyWithPlaceholder(),
@@ -74,11 +79,13 @@ class _$BankAccountWriteCWProxyImpl implements _$BankAccountWriteCWProxy {
     Object? transferWindowMinutes = const $CopyWithPlaceholder(),
   }) {
     return BankAccountWrite(
-      accountHolderName: accountHolderName == const $CopyWithPlaceholder()
+      accountHolderName:
+          accountHolderName == const $CopyWithPlaceholder() ||
+              accountHolderName == null
           ? _value.accountHolderName
           // ignore: cast_nullable_to_non_nullable
           : accountHolderName as String,
-      bankName: bankName == const $CopyWithPlaceholder()
+      bankName: bankName == const $CopyWithPlaceholder() || bankName == null
           ? _value.bankName
           // ignore: cast_nullable_to_non_nullable
           : bankName as String,
@@ -86,12 +93,15 @@ class _$BankAccountWriteCWProxyImpl implements _$BankAccountWriteCWProxy {
           ? _value.iban
           // ignore: cast_nullable_to_non_nullable
           : iban as String?,
-      transferCodePrefix: transferCodePrefix == const $CopyWithPlaceholder()
+      transferCodePrefix:
+          transferCodePrefix == const $CopyWithPlaceholder() ||
+              transferCodePrefix == null
           ? _value.transferCodePrefix
           // ignore: cast_nullable_to_non_nullable
           : transferCodePrefix as String,
       transferWindowMinutes:
-          transferWindowMinutes == const $CopyWithPlaceholder()
+          transferWindowMinutes == const $CopyWithPlaceholder() ||
+              transferWindowMinutes == null
           ? _value.transferWindowMinutes
           // ignore: cast_nullable_to_non_nullable
           : transferWindowMinutes as BankAccountWriteTransferWindowMinutesEnum,
@@ -100,7 +110,8 @@ class _$BankAccountWriteCWProxyImpl implements _$BankAccountWriteCWProxy {
 }
 
 extension $BankAccountWriteCopyWith on BankAccountWrite {
-  /// Returns a callable class that can be used as follows: `instanceOfBankAccountWrite.copyWith(...)` or like so:`instanceOfBankAccountWrite.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBankAccountWrite.copyWith(...)` or `instanceOfBankAccountWrite.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BankAccountWriteCWProxy get copyWith => _$BankAccountWriteCWProxyImpl(this);
 }

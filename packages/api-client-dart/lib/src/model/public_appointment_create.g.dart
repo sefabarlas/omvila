@@ -29,12 +29,14 @@ abstract class _$PublicAppointmentCreateCWProxy {
 
   PublicAppointmentCreate marketingConsent(bool? marketingConsent);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicAppointmentCreate call({
     List<AppointmentItemRequest> items,
     bool? sameStaffForAll,
@@ -48,7 +50,8 @@ abstract class _$PublicAppointmentCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicAppointmentCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicAppointmentCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicAppointmentCreate.copyWith(...)` or call `instanceOfPublicAppointmentCreate.copyWith.fieldName(value)` for a single field.
 class _$PublicAppointmentCreateCWProxyImpl
     implements _$PublicAppointmentCreateCWProxy {
   const _$PublicAppointmentCreateCWProxyImpl(this._value);
@@ -57,48 +60,50 @@ class _$PublicAppointmentCreateCWProxyImpl
 
   @override
   PublicAppointmentCreate items(List<AppointmentItemRequest> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   PublicAppointmentCreate sameStaffForAll(bool? sameStaffForAll) =>
-      this(sameStaffForAll: sameStaffForAll);
+      call(sameStaffForAll: sameStaffForAll);
 
   @override
   PublicAppointmentCreate startUtc(DateTime startUtc) =>
-      this(startUtc: startUtc);
+      call(startUtc: startUtc);
 
   @override
-  PublicAppointmentCreate fullName(String fullName) => this(fullName: fullName);
+  PublicAppointmentCreate fullName(String fullName) => call(fullName: fullName);
 
   @override
   PublicAppointmentCreate customerNote(String? customerNote) =>
-      this(customerNote: customerNote);
+      call(customerNote: customerNote);
 
   @override
   PublicAppointmentCreate usePackageItems(
     List<PublicAppointmentCreateUsePackageItemsInner>? usePackageItems,
-  ) => this(usePackageItems: usePackageItems);
+  ) => call(usePackageItems: usePackageItems);
 
   @override
   PublicAppointmentCreate privacyNoticeAcknowledged(
     bool privacyNoticeAcknowledged,
-  ) => this(privacyNoticeAcknowledged: privacyNoticeAcknowledged);
+  ) => call(privacyNoticeAcknowledged: privacyNoticeAcknowledged);
 
   @override
   PublicAppointmentCreate privacyNoticeVersion(String privacyNoticeVersion) =>
-      this(privacyNoticeVersion: privacyNoticeVersion);
+      call(privacyNoticeVersion: privacyNoticeVersion);
 
   @override
   PublicAppointmentCreate marketingConsent(bool? marketingConsent) =>
-      this(marketingConsent: marketingConsent);
+      call(marketingConsent: marketingConsent);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicAppointmentCreate call({
     Object? items = const $CopyWithPlaceholder(),
     Object? sameStaffForAll = const $CopyWithPlaceholder(),
@@ -111,7 +116,7 @@ class _$PublicAppointmentCreateCWProxyImpl
     Object? marketingConsent = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointmentCreate(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AppointmentItemRequest>,
@@ -119,11 +124,11 @@ class _$PublicAppointmentCreateCWProxyImpl
           ? _value.sameStaffForAll
           // ignore: cast_nullable_to_non_nullable
           : sameStaffForAll as bool?,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
@@ -137,11 +142,14 @@ class _$PublicAppointmentCreateCWProxyImpl
           : usePackageItems
                 as List<PublicAppointmentCreateUsePackageItemsInner>?,
       privacyNoticeAcknowledged:
-          privacyNoticeAcknowledged == const $CopyWithPlaceholder()
+          privacyNoticeAcknowledged == const $CopyWithPlaceholder() ||
+              privacyNoticeAcknowledged == null
           ? _value.privacyNoticeAcknowledged
           // ignore: cast_nullable_to_non_nullable
           : privacyNoticeAcknowledged as bool,
-      privacyNoticeVersion: privacyNoticeVersion == const $CopyWithPlaceholder()
+      privacyNoticeVersion:
+          privacyNoticeVersion == const $CopyWithPlaceholder() ||
+              privacyNoticeVersion == null
           ? _value.privacyNoticeVersion
           // ignore: cast_nullable_to_non_nullable
           : privacyNoticeVersion as String,
@@ -154,7 +162,8 @@ class _$PublicAppointmentCreateCWProxyImpl
 }
 
 extension $PublicAppointmentCreateCopyWith on PublicAppointmentCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicAppointmentCreate.copyWith(...)` or like so:`instanceOfPublicAppointmentCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicAppointmentCreate.copyWith(...)` or `instanceOfPublicAppointmentCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicAppointmentCreateCWProxy get copyWith =>
       _$PublicAppointmentCreateCWProxyImpl(this);

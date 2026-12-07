@@ -13,16 +13,19 @@ abstract class _$PublicReviewInviteBrandCWProxy {
 
   PublicReviewInviteBrand logoUrl(String? logoUrl);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewInviteBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewInviteBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewInviteBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicReviewInviteBrand call({String name, String slug, String? logoUrl});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicReviewInviteBrand.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicReviewInviteBrand.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicReviewInviteBrand.copyWith(...)` or call `instanceOfPublicReviewInviteBrand.copyWith.fieldName(value)` for a single field.
 class _$PublicReviewInviteBrandCWProxyImpl
     implements _$PublicReviewInviteBrandCWProxy {
   const _$PublicReviewInviteBrandCWProxyImpl(this._value);
@@ -30,32 +33,34 @@ class _$PublicReviewInviteBrandCWProxyImpl
   final PublicReviewInviteBrand _value;
 
   @override
-  PublicReviewInviteBrand name(String name) => this(name: name);
+  PublicReviewInviteBrand name(String name) => call(name: name);
 
   @override
-  PublicReviewInviteBrand slug(String slug) => this(slug: slug);
+  PublicReviewInviteBrand slug(String slug) => call(slug: slug);
 
   @override
-  PublicReviewInviteBrand logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+  PublicReviewInviteBrand logoUrl(String? logoUrl) => call(logoUrl: logoUrl);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewInviteBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewInviteBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewInviteBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicReviewInviteBrand call({
     Object? name = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
   }) {
     return PublicReviewInviteBrand(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
@@ -68,7 +73,8 @@ class _$PublicReviewInviteBrandCWProxyImpl
 }
 
 extension $PublicReviewInviteBrandCopyWith on PublicReviewInviteBrand {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicReviewInviteBrand.copyWith(...)` or like so:`instanceOfPublicReviewInviteBrand.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicReviewInviteBrand.copyWith(...)` or `instanceOfPublicReviewInviteBrand.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicReviewInviteBrandCWProxy get copyWith =>
       _$PublicReviewInviteBrandCWProxyImpl(this);

@@ -11,45 +11,51 @@ abstract class _$MeAppointmentReviewCWProxy {
 
   MeAppointmentReview createdUtc(DateTime createdUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAppointmentReview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAppointmentReview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAppointmentReview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeAppointmentReview call({int rating, DateTime createdUtc});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeAppointmentReview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeAppointmentReview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeAppointmentReview.copyWith(...)` or call `instanceOfMeAppointmentReview.copyWith.fieldName(value)` for a single field.
 class _$MeAppointmentReviewCWProxyImpl implements _$MeAppointmentReviewCWProxy {
   const _$MeAppointmentReviewCWProxyImpl(this._value);
 
   final MeAppointmentReview _value;
 
   @override
-  MeAppointmentReview rating(int rating) => this(rating: rating);
+  MeAppointmentReview rating(int rating) => call(rating: rating);
 
   @override
   MeAppointmentReview createdUtc(DateTime createdUtc) =>
-      this(createdUtc: createdUtc);
+      call(createdUtc: createdUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAppointmentReview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAppointmentReview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAppointmentReview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeAppointmentReview call({
     Object? rating = const $CopyWithPlaceholder(),
     Object? createdUtc = const $CopyWithPlaceholder(),
   }) {
     return MeAppointmentReview(
-      rating: rating == const $CopyWithPlaceholder()
+      rating: rating == const $CopyWithPlaceholder() || rating == null
           ? _value.rating
           // ignore: cast_nullable_to_non_nullable
           : rating as int,
-      createdUtc: createdUtc == const $CopyWithPlaceholder()
+      createdUtc:
+          createdUtc == const $CopyWithPlaceholder() || createdUtc == null
           ? _value.createdUtc
           // ignore: cast_nullable_to_non_nullable
           : createdUtc as DateTime,
@@ -58,7 +64,8 @@ class _$MeAppointmentReviewCWProxyImpl implements _$MeAppointmentReviewCWProxy {
 }
 
 extension $MeAppointmentReviewCopyWith on MeAppointmentReview {
-  /// Returns a callable class that can be used as follows: `instanceOfMeAppointmentReview.copyWith(...)` or like so:`instanceOfMeAppointmentReview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeAppointmentReview.copyWith(...)` or `instanceOfMeAppointmentReview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeAppointmentReviewCWProxy get copyWith =>
       _$MeAppointmentReviewCWProxyImpl(this);

@@ -13,12 +13,14 @@ abstract class _$TokenPairCWProxy {
 
   TokenPair refreshToken(String? refreshToken);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TokenPair(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TokenPair(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TokenPair(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TokenPair call({
     String accessToken,
     int expiresInSeconds,
@@ -26,41 +28,47 @@ abstract class _$TokenPairCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTokenPair.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTokenPair.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTokenPair.copyWith(...)` or call `instanceOfTokenPair.copyWith.fieldName(value)` for a single field.
 class _$TokenPairCWProxyImpl implements _$TokenPairCWProxy {
   const _$TokenPairCWProxyImpl(this._value);
 
   final TokenPair _value;
 
   @override
-  TokenPair accessToken(String accessToken) => this(accessToken: accessToken);
+  TokenPair accessToken(String accessToken) => call(accessToken: accessToken);
 
   @override
   TokenPair expiresInSeconds(int expiresInSeconds) =>
-      this(expiresInSeconds: expiresInSeconds);
+      call(expiresInSeconds: expiresInSeconds);
 
   @override
   TokenPair refreshToken(String? refreshToken) =>
-      this(refreshToken: refreshToken);
+      call(refreshToken: refreshToken);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TokenPair(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TokenPair(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TokenPair(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TokenPair call({
     Object? accessToken = const $CopyWithPlaceholder(),
     Object? expiresInSeconds = const $CopyWithPlaceholder(),
     Object? refreshToken = const $CopyWithPlaceholder(),
   }) {
     return TokenPair(
-      accessToken: accessToken == const $CopyWithPlaceholder()
+      accessToken:
+          accessToken == const $CopyWithPlaceholder() || accessToken == null
           ? _value.accessToken
           // ignore: cast_nullable_to_non_nullable
           : accessToken as String,
-      expiresInSeconds: expiresInSeconds == const $CopyWithPlaceholder()
+      expiresInSeconds:
+          expiresInSeconds == const $CopyWithPlaceholder() ||
+              expiresInSeconds == null
           ? _value.expiresInSeconds
           // ignore: cast_nullable_to_non_nullable
           : expiresInSeconds as int,
@@ -73,7 +81,8 @@ class _$TokenPairCWProxyImpl implements _$TokenPairCWProxy {
 }
 
 extension $TokenPairCopyWith on TokenPair {
-  /// Returns a callable class that can be used as follows: `instanceOfTokenPair.copyWith(...)` or like so:`instanceOfTokenPair.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTokenPair.copyWith(...)` or `instanceOfTokenPair.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TokenPairCWProxy get copyWith => _$TokenPairCWProxyImpl(this);
 }

@@ -17,12 +17,14 @@ abstract class _$PlanFeaturesCWProxy {
 
   PlanFeatures prioritySupport(bool prioritySupport);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PlanFeatures(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanFeatures(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PlanFeatures(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PlanFeatures call({
     bool walkInQueue,
     bool waitlist,
@@ -32,36 +34,39 @@ abstract class _$PlanFeaturesCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPlanFeatures.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPlanFeatures.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPlanFeatures.copyWith(...)` or call `instanceOfPlanFeatures.copyWith.fieldName(value)` for a single field.
 class _$PlanFeaturesCWProxyImpl implements _$PlanFeaturesCWProxy {
   const _$PlanFeaturesCWProxyImpl(this._value);
 
   final PlanFeatures _value;
 
   @override
-  PlanFeatures walkInQueue(bool walkInQueue) => this(walkInQueue: walkInQueue);
+  PlanFeatures walkInQueue(bool walkInQueue) => call(walkInQueue: walkInQueue);
 
   @override
-  PlanFeatures waitlist(bool waitlist) => this(waitlist: waitlist);
+  PlanFeatures waitlist(bool waitlist) => call(waitlist: waitlist);
 
   @override
-  PlanFeatures packages(bool packages) => this(packages: packages);
+  PlanFeatures packages(bool packages) => call(packages: packages);
 
   @override
   PlanFeatures crossBranchReports(bool crossBranchReports) =>
-      this(crossBranchReports: crossBranchReports);
+      call(crossBranchReports: crossBranchReports);
 
   @override
   PlanFeatures prioritySupport(bool prioritySupport) =>
-      this(prioritySupport: prioritySupport);
+      call(prioritySupport: prioritySupport);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PlanFeatures(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanFeatures(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PlanFeatures(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PlanFeatures call({
     Object? walkInQueue = const $CopyWithPlaceholder(),
     Object? waitlist = const $CopyWithPlaceholder(),
@@ -70,23 +75,28 @@ class _$PlanFeaturesCWProxyImpl implements _$PlanFeaturesCWProxy {
     Object? prioritySupport = const $CopyWithPlaceholder(),
   }) {
     return PlanFeatures(
-      walkInQueue: walkInQueue == const $CopyWithPlaceholder()
+      walkInQueue:
+          walkInQueue == const $CopyWithPlaceholder() || walkInQueue == null
           ? _value.walkInQueue
           // ignore: cast_nullable_to_non_nullable
           : walkInQueue as bool,
-      waitlist: waitlist == const $CopyWithPlaceholder()
+      waitlist: waitlist == const $CopyWithPlaceholder() || waitlist == null
           ? _value.waitlist
           // ignore: cast_nullable_to_non_nullable
           : waitlist as bool,
-      packages: packages == const $CopyWithPlaceholder()
+      packages: packages == const $CopyWithPlaceholder() || packages == null
           ? _value.packages
           // ignore: cast_nullable_to_non_nullable
           : packages as bool,
-      crossBranchReports: crossBranchReports == const $CopyWithPlaceholder()
+      crossBranchReports:
+          crossBranchReports == const $CopyWithPlaceholder() ||
+              crossBranchReports == null
           ? _value.crossBranchReports
           // ignore: cast_nullable_to_non_nullable
           : crossBranchReports as bool,
-      prioritySupport: prioritySupport == const $CopyWithPlaceholder()
+      prioritySupport:
+          prioritySupport == const $CopyWithPlaceholder() ||
+              prioritySupport == null
           ? _value.prioritySupport
           // ignore: cast_nullable_to_non_nullable
           : prioritySupport as bool,
@@ -95,7 +105,8 @@ class _$PlanFeaturesCWProxyImpl implements _$PlanFeaturesCWProxy {
 }
 
 extension $PlanFeaturesCopyWith on PlanFeatures {
-  /// Returns a callable class that can be used as follows: `instanceOfPlanFeatures.copyWith(...)` or like so:`instanceOfPlanFeatures.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPlanFeatures.copyWith(...)` or `instanceOfPlanFeatures.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PlanFeaturesCWProxy get copyWith => _$PlanFeaturesCWProxyImpl(this);
 }

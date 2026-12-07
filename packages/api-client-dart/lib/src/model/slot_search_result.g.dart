@@ -15,12 +15,14 @@ abstract class _$SlotSearchResultCWProxy {
 
   SlotSearchResult unavailableTimes(List<String> unavailableTimes);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SlotSearchResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SlotSearchResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SlotSearchResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SlotSearchResult call({
     String timeZone,
     DateTime date,
@@ -29,32 +31,35 @@ abstract class _$SlotSearchResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSlotSearchResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSlotSearchResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSlotSearchResult.copyWith(...)` or call `instanceOfSlotSearchResult.copyWith.fieldName(value)` for a single field.
 class _$SlotSearchResultCWProxyImpl implements _$SlotSearchResultCWProxy {
   const _$SlotSearchResultCWProxyImpl(this._value);
 
   final SlotSearchResult _value;
 
   @override
-  SlotSearchResult timeZone(String timeZone) => this(timeZone: timeZone);
+  SlotSearchResult timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
-  SlotSearchResult date(DateTime date) => this(date: date);
+  SlotSearchResult date(DateTime date) => call(date: date);
 
   @override
-  SlotSearchResult slots(List<Slot> slots) => this(slots: slots);
+  SlotSearchResult slots(List<Slot> slots) => call(slots: slots);
 
   @override
   SlotSearchResult unavailableTimes(List<String> unavailableTimes) =>
-      this(unavailableTimes: unavailableTimes);
+      call(unavailableTimes: unavailableTimes);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SlotSearchResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SlotSearchResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SlotSearchResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SlotSearchResult call({
     Object? timeZone = const $CopyWithPlaceholder(),
     Object? date = const $CopyWithPlaceholder(),
@@ -62,19 +67,21 @@ class _$SlotSearchResultCWProxyImpl implements _$SlotSearchResultCWProxy {
     Object? unavailableTimes = const $CopyWithPlaceholder(),
   }) {
     return SlotSearchResult(
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      slots: slots == const $CopyWithPlaceholder()
+      slots: slots == const $CopyWithPlaceholder() || slots == null
           ? _value.slots
           // ignore: cast_nullable_to_non_nullable
           : slots as List<Slot>,
-      unavailableTimes: unavailableTimes == const $CopyWithPlaceholder()
+      unavailableTimes:
+          unavailableTimes == const $CopyWithPlaceholder() ||
+              unavailableTimes == null
           ? _value.unavailableTimes
           // ignore: cast_nullable_to_non_nullable
           : unavailableTimes as List<String>,
@@ -83,7 +90,8 @@ class _$SlotSearchResultCWProxyImpl implements _$SlotSearchResultCWProxy {
 }
 
 extension $SlotSearchResultCopyWith on SlotSearchResult {
-  /// Returns a callable class that can be used as follows: `instanceOfSlotSearchResult.copyWith(...)` or like so:`instanceOfSlotSearchResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSlotSearchResult.copyWith(...)` or `instanceOfSlotSearchResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SlotSearchResultCWProxy get copyWith => _$SlotSearchResultCWProxyImpl(this);
 }

@@ -11,44 +11,50 @@ abstract class _$MoneyCWProxy {
 
   Money currency(MoneyCurrencyEnum currency);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Money(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Money(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Money(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   Money call({int amountMinor, MoneyCurrencyEnum currency});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMoney.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMoney.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMoney.copyWith(...)` or call `instanceOfMoney.copyWith.fieldName(value)` for a single field.
 class _$MoneyCWProxyImpl implements _$MoneyCWProxy {
   const _$MoneyCWProxyImpl(this._value);
 
   final Money _value;
 
   @override
-  Money amountMinor(int amountMinor) => this(amountMinor: amountMinor);
+  Money amountMinor(int amountMinor) => call(amountMinor: amountMinor);
 
   @override
-  Money currency(MoneyCurrencyEnum currency) => this(currency: currency);
+  Money currency(MoneyCurrencyEnum currency) => call(currency: currency);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Money(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Money(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Money(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   Money call({
     Object? amountMinor = const $CopyWithPlaceholder(),
     Object? currency = const $CopyWithPlaceholder(),
   }) {
     return Money(
-      amountMinor: amountMinor == const $CopyWithPlaceholder()
+      amountMinor:
+          amountMinor == const $CopyWithPlaceholder() || amountMinor == null
           ? _value.amountMinor
           // ignore: cast_nullable_to_non_nullable
           : amountMinor as int,
-      currency: currency == const $CopyWithPlaceholder()
+      currency: currency == const $CopyWithPlaceholder() || currency == null
           ? _value.currency
           // ignore: cast_nullable_to_non_nullable
           : currency as MoneyCurrencyEnum,
@@ -57,7 +63,8 @@ class _$MoneyCWProxyImpl implements _$MoneyCWProxy {
 }
 
 extension $MoneyCopyWith on Money {
-  /// Returns a callable class that can be used as follows: `instanceOfMoney.copyWith(...)` or like so:`instanceOfMoney.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMoney.copyWith(...)` or `instanceOfMoney.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MoneyCWProxy get copyWith => _$MoneyCWProxyImpl(this);
 }

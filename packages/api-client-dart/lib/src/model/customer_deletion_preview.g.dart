@@ -21,12 +21,14 @@ abstract class _$CustomerDeletionPreviewCWProxy {
     List<CustomerDeletionPreviewActivePackagesInner> activePackages,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerDeletionPreview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerDeletionPreview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerDeletionPreview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerDeletionPreview call({
     String fullName,
     int appointmentCount,
@@ -36,7 +38,8 @@ abstract class _$CustomerDeletionPreviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerDeletionPreview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerDeletionPreview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerDeletionPreview.copyWith(...)` or call `instanceOfCustomerDeletionPreview.copyWith.fieldName(value)` for a single field.
 class _$CustomerDeletionPreviewCWProxyImpl
     implements _$CustomerDeletionPreviewCWProxy {
   const _$CustomerDeletionPreviewCWProxyImpl(this._value);
@@ -44,33 +47,35 @@ class _$CustomerDeletionPreviewCWProxyImpl
   final CustomerDeletionPreview _value;
 
   @override
-  CustomerDeletionPreview fullName(String fullName) => this(fullName: fullName);
+  CustomerDeletionPreview fullName(String fullName) => call(fullName: fullName);
 
   @override
   CustomerDeletionPreview appointmentCount(int appointmentCount) =>
-      this(appointmentCount: appointmentCount);
+      call(appointmentCount: appointmentCount);
 
   @override
   CustomerDeletionPreview paymentCount(int paymentCount) =>
-      this(paymentCount: paymentCount);
+      call(paymentCount: paymentCount);
 
   @override
   CustomerDeletionPreview upcomingAppointmentCount(
     int upcomingAppointmentCount,
-  ) => this(upcomingAppointmentCount: upcomingAppointmentCount);
+  ) => call(upcomingAppointmentCount: upcomingAppointmentCount);
 
   @override
   CustomerDeletionPreview activePackages(
     List<CustomerDeletionPreviewActivePackagesInner> activePackages,
-  ) => this(activePackages: activePackages);
+  ) => call(activePackages: activePackages);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerDeletionPreview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerDeletionPreview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerDeletionPreview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerDeletionPreview call({
     Object? fullName = const $CopyWithPlaceholder(),
     Object? appointmentCount = const $CopyWithPlaceholder(),
@@ -79,24 +84,30 @@ class _$CustomerDeletionPreviewCWProxyImpl
     Object? activePackages = const $CopyWithPlaceholder(),
   }) {
     return CustomerDeletionPreview(
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
-      appointmentCount: appointmentCount == const $CopyWithPlaceholder()
+      appointmentCount:
+          appointmentCount == const $CopyWithPlaceholder() ||
+              appointmentCount == null
           ? _value.appointmentCount
           // ignore: cast_nullable_to_non_nullable
           : appointmentCount as int,
-      paymentCount: paymentCount == const $CopyWithPlaceholder()
+      paymentCount:
+          paymentCount == const $CopyWithPlaceholder() || paymentCount == null
           ? _value.paymentCount
           // ignore: cast_nullable_to_non_nullable
           : paymentCount as int,
       upcomingAppointmentCount:
-          upcomingAppointmentCount == const $CopyWithPlaceholder()
+          upcomingAppointmentCount == const $CopyWithPlaceholder() ||
+              upcomingAppointmentCount == null
           ? _value.upcomingAppointmentCount
           // ignore: cast_nullable_to_non_nullable
           : upcomingAppointmentCount as int,
-      activePackages: activePackages == const $CopyWithPlaceholder()
+      activePackages:
+          activePackages == const $CopyWithPlaceholder() ||
+              activePackages == null
           ? _value.activePackages
           // ignore: cast_nullable_to_non_nullable
           : activePackages as List<CustomerDeletionPreviewActivePackagesInner>,
@@ -105,7 +116,8 @@ class _$CustomerDeletionPreviewCWProxyImpl
 }
 
 extension $CustomerDeletionPreviewCopyWith on CustomerDeletionPreview {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerDeletionPreview.copyWith(...)` or like so:`instanceOfCustomerDeletionPreview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerDeletionPreview.copyWith(...)` or `instanceOfCustomerDeletionPreview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerDeletionPreviewCWProxy get copyWith =>
       _$CustomerDeletionPreviewCWProxyImpl(this);

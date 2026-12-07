@@ -33,12 +33,14 @@ abstract class _$ManageTodayCWProxy {
 
   ManageToday workingHours(List<TodayWorkingInterval>? workingHours);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageToday(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageToday(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageToday(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageToday call({
     String branchId,
     String branchName,
@@ -56,63 +58,66 @@ abstract class _$ManageTodayCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageToday.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageToday.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageToday.copyWith(...)` or call `instanceOfManageToday.copyWith.fieldName(value)` for a single field.
 class _$ManageTodayCWProxyImpl implements _$ManageTodayCWProxy {
   const _$ManageTodayCWProxyImpl(this._value);
 
   final ManageToday _value;
 
   @override
-  ManageToday branchId(String branchId) => this(branchId: branchId);
+  ManageToday branchId(String branchId) => call(branchId: branchId);
 
   @override
-  ManageToday branchName(String branchName) => this(branchName: branchName);
+  ManageToday branchName(String branchName) => call(branchName: branchName);
 
   @override
-  ManageToday timeZone(String timeZone) => this(timeZone: timeZone);
+  ManageToday timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
-  ManageToday date(DateTime date) => this(date: date);
+  ManageToday date(DateTime date) => call(date: date);
 
   @override
   ManageToday generatedUtc(DateTime generatedUtc) =>
-      this(generatedUtc: generatedUtc);
+      call(generatedUtc: generatedUtc);
 
   @override
-  ManageToday next(TodayAppointment? next) => this(next: next);
+  ManageToday next(TodayAppointment? next) => call(next: next);
 
   @override
   ManageToday pendingApprovalCount(int? pendingApprovalCount) =>
-      this(pendingApprovalCount: pendingApprovalCount);
+      call(pendingApprovalCount: pendingApprovalCount);
 
   @override
-  ManageToday walkIns(TodayWalkInSummary? walkIns) => this(walkIns: walkIns);
+  ManageToday walkIns(TodayWalkInSummary? walkIns) => call(walkIns: walkIns);
 
   @override
   ManageToday commission(TodayCommission? commission) =>
-      this(commission: commission);
+      call(commission: commission);
 
   @override
   ManageToday completedCount(int completedCount) =>
-      this(completedCount: completedCount);
+      call(completedCount: completedCount);
 
   @override
-  ManageToday totalCount(int totalCount) => this(totalCount: totalCount);
+  ManageToday totalCount(int totalCount) => call(totalCount: totalCount);
 
   @override
-  ManageToday items(List<TodayAppointment> items) => this(items: items);
+  ManageToday items(List<TodayAppointment> items) => call(items: items);
 
   @override
   ManageToday workingHours(List<TodayWorkingInterval>? workingHours) =>
-      this(workingHours: workingHours);
+      call(workingHours: workingHours);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageToday(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageToday(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageToday(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageToday call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? branchName = const $CopyWithPlaceholder(),
@@ -129,23 +134,25 @@ class _$ManageTodayCWProxyImpl implements _$ManageTodayCWProxy {
     Object? workingHours = const $CopyWithPlaceholder(),
   }) {
     return ManageToday(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      branchName: branchName == const $CopyWithPlaceholder()
+      branchName:
+          branchName == const $CopyWithPlaceholder() || branchName == null
           ? _value.branchName
           // ignore: cast_nullable_to_non_nullable
           : branchName as String,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      generatedUtc: generatedUtc == const $CopyWithPlaceholder()
+      generatedUtc:
+          generatedUtc == const $CopyWithPlaceholder() || generatedUtc == null
           ? _value.generatedUtc
           // ignore: cast_nullable_to_non_nullable
           : generatedUtc as DateTime,
@@ -165,15 +172,18 @@ class _$ManageTodayCWProxyImpl implements _$ManageTodayCWProxy {
           ? _value.commission
           // ignore: cast_nullable_to_non_nullable
           : commission as TodayCommission?,
-      completedCount: completedCount == const $CopyWithPlaceholder()
+      completedCount:
+          completedCount == const $CopyWithPlaceholder() ||
+              completedCount == null
           ? _value.completedCount
           // ignore: cast_nullable_to_non_nullable
           : completedCount as int,
-      totalCount: totalCount == const $CopyWithPlaceholder()
+      totalCount:
+          totalCount == const $CopyWithPlaceholder() || totalCount == null
           ? _value.totalCount
           // ignore: cast_nullable_to_non_nullable
           : totalCount as int,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<TodayAppointment>,
@@ -186,7 +196,8 @@ class _$ManageTodayCWProxyImpl implements _$ManageTodayCWProxy {
 }
 
 extension $ManageTodayCopyWith on ManageToday {
-  /// Returns a callable class that can be used as follows: `instanceOfManageToday.copyWith(...)` or like so:`instanceOfManageToday.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageToday.copyWith(...)` or `instanceOfManageToday.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageTodayCWProxy get copyWith => _$ManageTodayCWProxyImpl(this);
 }

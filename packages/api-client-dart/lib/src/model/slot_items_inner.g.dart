@@ -19,12 +19,14 @@ abstract class _$SlotItemsInnerCWProxy {
 
   SlotItemsInner price(Money? price);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SlotItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SlotItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SlotItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SlotItemsInner call({
     String serviceId,
     String staffId,
@@ -35,37 +37,40 @@ abstract class _$SlotItemsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSlotItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSlotItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSlotItemsInner.copyWith(...)` or call `instanceOfSlotItemsInner.copyWith.fieldName(value)` for a single field.
 class _$SlotItemsInnerCWProxyImpl implements _$SlotItemsInnerCWProxy {
   const _$SlotItemsInnerCWProxyImpl(this._value);
 
   final SlotItemsInner _value;
 
   @override
-  SlotItemsInner serviceId(String serviceId) => this(serviceId: serviceId);
+  SlotItemsInner serviceId(String serviceId) => call(serviceId: serviceId);
 
   @override
-  SlotItemsInner staffId(String staffId) => this(staffId: staffId);
+  SlotItemsInner staffId(String staffId) => call(staffId: staffId);
 
   @override
-  SlotItemsInner staffName(String? staffName) => this(staffName: staffName);
+  SlotItemsInner staffName(String? staffName) => call(staffName: staffName);
 
   @override
-  SlotItemsInner startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  SlotItemsInner startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  SlotItemsInner endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  SlotItemsInner endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  SlotItemsInner price(Money? price) => this(price: price);
+  SlotItemsInner price(Money? price) => call(price: price);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SlotItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SlotItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SlotItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SlotItemsInner call({
     Object? serviceId = const $CopyWithPlaceholder(),
     Object? staffId = const $CopyWithPlaceholder(),
@@ -75,11 +80,11 @@ class _$SlotItemsInnerCWProxyImpl implements _$SlotItemsInnerCWProxy {
     Object? price = const $CopyWithPlaceholder(),
   }) {
     return SlotItemsInner(
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
-      staffId: staffId == const $CopyWithPlaceholder()
+      staffId: staffId == const $CopyWithPlaceholder() || staffId == null
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String,
@@ -87,11 +92,11 @@ class _$SlotItemsInnerCWProxyImpl implements _$SlotItemsInnerCWProxy {
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
@@ -104,7 +109,8 @@ class _$SlotItemsInnerCWProxyImpl implements _$SlotItemsInnerCWProxy {
 }
 
 extension $SlotItemsInnerCopyWith on SlotItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfSlotItemsInner.copyWith(...)` or like so:`instanceOfSlotItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSlotItemsInner.copyWith(...)` or `instanceOfSlotItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SlotItemsInnerCWProxy get copyWith => _$SlotItemsInnerCWProxyImpl(this);
 }

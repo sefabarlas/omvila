@@ -11,16 +11,19 @@ abstract class _$WaitlistOfferRequestCWProxy {
 
   WaitlistOfferRequest staffId(String staffId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistOfferRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistOfferRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistOfferRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WaitlistOfferRequest call({DateTime startUtc, String staffId});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWaitlistOfferRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWaitlistOfferRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWaitlistOfferRequest.copyWith(...)` or call `instanceOfWaitlistOfferRequest.copyWith.fieldName(value)` for a single field.
 class _$WaitlistOfferRequestCWProxyImpl
     implements _$WaitlistOfferRequestCWProxy {
   const _$WaitlistOfferRequestCWProxyImpl(this._value);
@@ -28,28 +31,30 @@ class _$WaitlistOfferRequestCWProxyImpl
   final WaitlistOfferRequest _value;
 
   @override
-  WaitlistOfferRequest startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  WaitlistOfferRequest startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  WaitlistOfferRequest staffId(String staffId) => this(staffId: staffId);
+  WaitlistOfferRequest staffId(String staffId) => call(staffId: staffId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistOfferRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistOfferRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistOfferRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WaitlistOfferRequest call({
     Object? startUtc = const $CopyWithPlaceholder(),
     Object? staffId = const $CopyWithPlaceholder(),
   }) {
     return WaitlistOfferRequest(
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      staffId: staffId == const $CopyWithPlaceholder()
+      staffId: staffId == const $CopyWithPlaceholder() || staffId == null
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String,
@@ -58,7 +63,8 @@ class _$WaitlistOfferRequestCWProxyImpl
 }
 
 extension $WaitlistOfferRequestCopyWith on WaitlistOfferRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfWaitlistOfferRequest.copyWith(...)` or like so:`instanceOfWaitlistOfferRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWaitlistOfferRequest.copyWith(...)` or `instanceOfWaitlistOfferRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WaitlistOfferRequestCWProxy get copyWith =>
       _$WaitlistOfferRequestCWProxyImpl(this);

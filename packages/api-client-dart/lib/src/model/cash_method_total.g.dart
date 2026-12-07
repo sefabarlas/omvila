@@ -11,44 +11,49 @@ abstract class _$CashMethodTotalCWProxy {
 
   CashMethodTotal count(int count);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashMethodTotal(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashMethodTotal(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashMethodTotal(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CashMethodTotal call({Money amount, int count});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCashMethodTotal.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCashMethodTotal.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCashMethodTotal.copyWith(...)` or call `instanceOfCashMethodTotal.copyWith.fieldName(value)` for a single field.
 class _$CashMethodTotalCWProxyImpl implements _$CashMethodTotalCWProxy {
   const _$CashMethodTotalCWProxyImpl(this._value);
 
   final CashMethodTotal _value;
 
   @override
-  CashMethodTotal amount(Money amount) => this(amount: amount);
+  CashMethodTotal amount(Money amount) => call(amount: amount);
 
   @override
-  CashMethodTotal count(int count) => this(count: count);
+  CashMethodTotal count(int count) => call(count: count);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashMethodTotal(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashMethodTotal(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashMethodTotal(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CashMethodTotal call({
     Object? amount = const $CopyWithPlaceholder(),
     Object? count = const $CopyWithPlaceholder(),
   }) {
     return CashMethodTotal(
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
@@ -57,7 +62,8 @@ class _$CashMethodTotalCWProxyImpl implements _$CashMethodTotalCWProxy {
 }
 
 extension $CashMethodTotalCopyWith on CashMethodTotal {
-  /// Returns a callable class that can be used as follows: `instanceOfCashMethodTotal.copyWith(...)` or like so:`instanceOfCashMethodTotal.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCashMethodTotal.copyWith(...)` or `instanceOfCashMethodTotal.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CashMethodTotalCWProxy get copyWith => _$CashMethodTotalCWProxyImpl(this);
 }

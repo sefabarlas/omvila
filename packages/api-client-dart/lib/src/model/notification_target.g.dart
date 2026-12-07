@@ -13,12 +13,14 @@ abstract class _$NotificationTargetCWProxy {
 
   NotificationTarget holdExpiresUtc(DateTime? holdExpiresUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationTarget(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationTarget(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationTarget(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   NotificationTarget call({
     NotificationTargetTypeEnum type,
     String? id,
@@ -26,36 +28,39 @@ abstract class _$NotificationTargetCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfNotificationTarget.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfNotificationTarget.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfNotificationTarget.copyWith(...)` or call `instanceOfNotificationTarget.copyWith.fieldName(value)` for a single field.
 class _$NotificationTargetCWProxyImpl implements _$NotificationTargetCWProxy {
   const _$NotificationTargetCWProxyImpl(this._value);
 
   final NotificationTarget _value;
 
   @override
-  NotificationTarget type(NotificationTargetTypeEnum type) => this(type: type);
+  NotificationTarget type(NotificationTargetTypeEnum type) => call(type: type);
 
   @override
-  NotificationTarget id(String? id) => this(id: id);
+  NotificationTarget id(String? id) => call(id: id);
 
   @override
   NotificationTarget holdExpiresUtc(DateTime? holdExpiresUtc) =>
-      this(holdExpiresUtc: holdExpiresUtc);
+      call(holdExpiresUtc: holdExpiresUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationTarget(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationTarget(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationTarget(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   NotificationTarget call({
     Object? type = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? holdExpiresUtc = const $CopyWithPlaceholder(),
   }) {
     return NotificationTarget(
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as NotificationTargetTypeEnum,
@@ -72,7 +77,8 @@ class _$NotificationTargetCWProxyImpl implements _$NotificationTargetCWProxy {
 }
 
 extension $NotificationTargetCopyWith on NotificationTarget {
-  /// Returns a callable class that can be used as follows: `instanceOfNotificationTarget.copyWith(...)` or like so:`instanceOfNotificationTarget.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfNotificationTarget.copyWith(...)` or `instanceOfNotificationTarget.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$NotificationTargetCWProxy get copyWith =>
       _$NotificationTargetCWProxyImpl(this);

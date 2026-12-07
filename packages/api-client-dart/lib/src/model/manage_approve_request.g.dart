@@ -9,16 +9,19 @@ part of 'manage_approve_request.dart';
 abstract class _$ManageApproveRequestCWProxy {
   ManageApproveRequest waiveDeposit(bool? waiveDeposit);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageApproveRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageApproveRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageApproveRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageApproveRequest call({bool? waiveDeposit});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageApproveRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageApproveRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageApproveRequest.copyWith(...)` or call `instanceOfManageApproveRequest.copyWith.fieldName(value)` for a single field.
 class _$ManageApproveRequestCWProxyImpl
     implements _$ManageApproveRequestCWProxy {
   const _$ManageApproveRequestCWProxyImpl(this._value);
@@ -27,15 +30,17 @@ class _$ManageApproveRequestCWProxyImpl
 
   @override
   ManageApproveRequest waiveDeposit(bool? waiveDeposit) =>
-      this(waiveDeposit: waiveDeposit);
+      call(waiveDeposit: waiveDeposit);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageApproveRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageApproveRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageApproveRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageApproveRequest call({
     Object? waiveDeposit = const $CopyWithPlaceholder(),
   }) {
@@ -49,7 +54,8 @@ class _$ManageApproveRequestCWProxyImpl
 }
 
 extension $ManageApproveRequestCopyWith on ManageApproveRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfManageApproveRequest.copyWith(...)` or like so:`instanceOfManageApproveRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageApproveRequest.copyWith(...)` or `instanceOfManageApproveRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageApproveRequestCWProxy get copyWith =>
       _$ManageApproveRequestCWProxyImpl(this);

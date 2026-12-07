@@ -15,12 +15,14 @@ abstract class _$BookingTokenResultCWProxy {
 
   BookingTokenResult knownCustomerFirstName(String? knownCustomerFirstName);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BookingTokenResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookingTokenResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BookingTokenResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BookingTokenResult call({
     String bookingToken,
     int expiresInSeconds,
@@ -29,7 +31,8 @@ abstract class _$BookingTokenResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBookingTokenResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBookingTokenResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBookingTokenResult.copyWith(...)` or call `instanceOfBookingTokenResult.copyWith.fieldName(value)` for a single field.
 class _$BookingTokenResultCWProxyImpl implements _$BookingTokenResultCWProxy {
   const _$BookingTokenResultCWProxyImpl(this._value);
 
@@ -37,27 +40,29 @@ class _$BookingTokenResultCWProxyImpl implements _$BookingTokenResultCWProxy {
 
   @override
   BookingTokenResult bookingToken(String bookingToken) =>
-      this(bookingToken: bookingToken);
+      call(bookingToken: bookingToken);
 
   @override
   BookingTokenResult expiresInSeconds(int expiresInSeconds) =>
-      this(expiresInSeconds: expiresInSeconds);
+      call(expiresInSeconds: expiresInSeconds);
 
   @override
   BookingTokenResult phoneMasked(String phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
   @override
   BookingTokenResult knownCustomerFirstName(String? knownCustomerFirstName) =>
-      this(knownCustomerFirstName: knownCustomerFirstName);
+      call(knownCustomerFirstName: knownCustomerFirstName);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BookingTokenResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookingTokenResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BookingTokenResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BookingTokenResult call({
     Object? bookingToken = const $CopyWithPlaceholder(),
     Object? expiresInSeconds = const $CopyWithPlaceholder(),
@@ -65,15 +70,19 @@ class _$BookingTokenResultCWProxyImpl implements _$BookingTokenResultCWProxy {
     Object? knownCustomerFirstName = const $CopyWithPlaceholder(),
   }) {
     return BookingTokenResult(
-      bookingToken: bookingToken == const $CopyWithPlaceholder()
+      bookingToken:
+          bookingToken == const $CopyWithPlaceholder() || bookingToken == null
           ? _value.bookingToken
           // ignore: cast_nullable_to_non_nullable
           : bookingToken as String,
-      expiresInSeconds: expiresInSeconds == const $CopyWithPlaceholder()
+      expiresInSeconds:
+          expiresInSeconds == const $CopyWithPlaceholder() ||
+              expiresInSeconds == null
           ? _value.expiresInSeconds
           // ignore: cast_nullable_to_non_nullable
           : expiresInSeconds as int,
-      phoneMasked: phoneMasked == const $CopyWithPlaceholder()
+      phoneMasked:
+          phoneMasked == const $CopyWithPlaceholder() || phoneMasked == null
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String,
@@ -87,7 +96,8 @@ class _$BookingTokenResultCWProxyImpl implements _$BookingTokenResultCWProxy {
 }
 
 extension $BookingTokenResultCopyWith on BookingTokenResult {
-  /// Returns a callable class that can be used as follows: `instanceOfBookingTokenResult.copyWith(...)` or like so:`instanceOfBookingTokenResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBookingTokenResult.copyWith(...)` or `instanceOfBookingTokenResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BookingTokenResultCWProxy get copyWith =>
       _$BookingTokenResultCWProxyImpl(this);

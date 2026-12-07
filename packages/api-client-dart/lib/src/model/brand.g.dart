@@ -39,12 +39,14 @@ abstract class _$BrandCWProxy {
 
   Brand version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Brand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Brand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Brand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   Brand call({
     String id,
     String name,
@@ -65,69 +67,72 @@ abstract class _$BrandCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBrand.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBrand.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBrand.copyWith(...)` or call `instanceOfBrand.copyWith.fieldName(value)` for a single field.
 class _$BrandCWProxyImpl implements _$BrandCWProxy {
   const _$BrandCWProxyImpl(this._value);
 
   final Brand _value;
 
   @override
-  Brand id(String id) => this(id: id);
+  Brand id(String id) => call(id: id);
 
   @override
-  Brand name(String name) => this(name: name);
+  Brand name(String name) => call(name: name);
 
   @override
-  Brand slug(String slug) => this(slug: slug);
+  Brand slug(String slug) => call(slug: slug);
 
   @override
   Brand industryCode(IndustryCode industryCode) =>
-      this(industryCode: industryCode);
+      call(industryCode: industryCode);
 
   @override
-  Brand status(BrandStatusEnum status) => this(status: status);
+  Brand status(BrandStatusEnum status) => call(status: status);
 
   @override
   Brand shortDescription(String? shortDescription) =>
-      this(shortDescription: shortDescription);
+      call(shortDescription: shortDescription);
 
   @override
-  Brand logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+  Brand logoUrl(String? logoUrl) => call(logoUrl: logoUrl);
 
   @override
-  Brand phone(String? phone) => this(phone: phone);
+  Brand phone(String? phone) => call(phone: phone);
 
   @override
-  Brand email(String? email) => this(email: email);
+  Brand email(String? email) => call(email: email);
 
   @override
-  Brand instagram(String? instagram) => this(instagram: instagram);
+  Brand instagram(String? instagram) => call(instagram: instagram);
 
   @override
-  Brand website(String? website) => this(website: website);
+  Brand website(String? website) => call(website: website);
 
   @override
-  Brand legalName(String? legalName) => this(legalName: legalName);
+  Brand legalName(String? legalName) => call(legalName: legalName);
 
   @override
-  Brand taxOffice(String? taxOffice) => this(taxOffice: taxOffice);
+  Brand taxOffice(String? taxOffice) => call(taxOffice: taxOffice);
 
   @override
-  Brand taxNumber(String? taxNumber) => this(taxNumber: taxNumber);
+  Brand taxNumber(String? taxNumber) => call(taxNumber: taxNumber);
 
   @override
-  Brand gallery(List<GalleryPhoto>? gallery) => this(gallery: gallery);
+  Brand gallery(List<GalleryPhoto>? gallery) => call(gallery: gallery);
 
   @override
-  Brand version(String version) => this(version: version);
+  Brand version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Brand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Brand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Brand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   Brand call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -147,23 +152,24 @@ class _$BrandCWProxyImpl implements _$BrandCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return Brand(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
-      industryCode: industryCode == const $CopyWithPlaceholder()
+      industryCode:
+          industryCode == const $CopyWithPlaceholder() || industryCode == null
           ? _value.industryCode
           // ignore: cast_nullable_to_non_nullable
           : industryCode as IndustryCode,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as BrandStatusEnum,
@@ -207,7 +213,7 @@ class _$BrandCWProxyImpl implements _$BrandCWProxy {
           ? _value.gallery
           // ignore: cast_nullable_to_non_nullable
           : gallery as List<GalleryPhoto>?,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -216,7 +222,8 @@ class _$BrandCWProxyImpl implements _$BrandCWProxy {
 }
 
 extension $BrandCopyWith on Brand {
-  /// Returns a callable class that can be used as follows: `instanceOfBrand.copyWith(...)` or like so:`instanceOfBrand.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBrand.copyWith(...)` or `instanceOfBrand.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BrandCWProxy get copyWith => _$BrandCWProxyImpl(this);
 }

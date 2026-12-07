@@ -11,44 +11,49 @@ abstract class _$AdminCreditGrantCWProxy {
 
   AdminCreditGrant reason(String reason);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditGrant(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditGrant(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditGrant(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminCreditGrant call({int credits, String reason});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminCreditGrant.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminCreditGrant.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminCreditGrant.copyWith(...)` or call `instanceOfAdminCreditGrant.copyWith.fieldName(value)` for a single field.
 class _$AdminCreditGrantCWProxyImpl implements _$AdminCreditGrantCWProxy {
   const _$AdminCreditGrantCWProxyImpl(this._value);
 
   final AdminCreditGrant _value;
 
   @override
-  AdminCreditGrant credits(int credits) => this(credits: credits);
+  AdminCreditGrant credits(int credits) => call(credits: credits);
 
   @override
-  AdminCreditGrant reason(String reason) => this(reason: reason);
+  AdminCreditGrant reason(String reason) => call(reason: reason);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditGrant(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditGrant(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditGrant(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminCreditGrant call({
     Object? credits = const $CopyWithPlaceholder(),
     Object? reason = const $CopyWithPlaceholder(),
   }) {
     return AdminCreditGrant(
-      credits: credits == const $CopyWithPlaceholder()
+      credits: credits == const $CopyWithPlaceholder() || credits == null
           ? _value.credits
           // ignore: cast_nullable_to_non_nullable
           : credits as int,
-      reason: reason == const $CopyWithPlaceholder()
+      reason: reason == const $CopyWithPlaceholder() || reason == null
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as String,
@@ -57,7 +62,8 @@ class _$AdminCreditGrantCWProxyImpl implements _$AdminCreditGrantCWProxy {
 }
 
 extension $AdminCreditGrantCopyWith on AdminCreditGrant {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminCreditGrant.copyWith(...)` or like so:`instanceOfAdminCreditGrant.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminCreditGrant.copyWith(...)` or `instanceOfAdminCreditGrant.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminCreditGrantCWProxy get copyWith => _$AdminCreditGrantCWProxyImpl(this);
 }

@@ -33,12 +33,14 @@ abstract class _$ManageAppointmentCreateCWProxy {
 
   ManageAppointmentCreate deposit(ManageAppointmentCreateDeposit? deposit);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageAppointmentCreate call({
     String branchId,
     String? brandCustomerId,
@@ -54,7 +56,8 @@ abstract class _$ManageAppointmentCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageAppointmentCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageAppointmentCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageAppointmentCreate.copyWith(...)` or call `instanceOfManageAppointmentCreate.copyWith.fieldName(value)` for a single field.
 class _$ManageAppointmentCreateCWProxyImpl
     implements _$ManageAppointmentCreateCWProxy {
   const _$ManageAppointmentCreateCWProxyImpl(this._value);
@@ -62,58 +65,60 @@ class _$ManageAppointmentCreateCWProxyImpl
   final ManageAppointmentCreate _value;
 
   @override
-  ManageAppointmentCreate branchId(String branchId) => this(branchId: branchId);
+  ManageAppointmentCreate branchId(String branchId) => call(branchId: branchId);
 
   @override
   ManageAppointmentCreate brandCustomerId(String? brandCustomerId) =>
-      this(brandCustomerId: brandCustomerId);
+      call(brandCustomerId: brandCustomerId);
 
   @override
   ManageAppointmentCreate newCustomer(
     ManageAppointmentCreateNewCustomer? newCustomer,
-  ) => this(newCustomer: newCustomer);
+  ) => call(newCustomer: newCustomer);
 
   @override
   ManageAppointmentCreate channel(ManageAppointmentCreateChannelEnum channel) =>
-      this(channel: channel);
+      call(channel: channel);
 
   @override
   ManageAppointmentCreate startUtc(DateTime startUtc) =>
-      this(startUtc: startUtc);
+      call(startUtc: startUtc);
 
   @override
   ManageAppointmentCreate items(
     List<ManageAppointmentCreateItemsInner> items,
-  ) => this(items: items);
+  ) => call(items: items);
 
   @override
   ManageAppointmentCreate staffNote(String? staffNote) =>
-      this(staffNote: staffNote);
+      call(staffNote: staffNote);
 
   @override
   ManageAppointmentCreate recurrence(RecurrenceRequest? recurrence) =>
-      this(recurrence: recurrence);
+      call(recurrence: recurrence);
 
   @override
   ManageAppointmentCreate notifyCustomer(bool? notifyCustomer) =>
-      this(notifyCustomer: notifyCustomer);
+      call(notifyCustomer: notifyCustomer);
 
   @override
   ManageAppointmentCreate allowOutsideWorkingHours(
     bool? allowOutsideWorkingHours,
-  ) => this(allowOutsideWorkingHours: allowOutsideWorkingHours);
+  ) => call(allowOutsideWorkingHours: allowOutsideWorkingHours);
 
   @override
   ManageAppointmentCreate deposit(ManageAppointmentCreateDeposit? deposit) =>
-      this(deposit: deposit);
+      call(deposit: deposit);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageAppointmentCreate call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? brandCustomerId = const $CopyWithPlaceholder(),
@@ -128,7 +133,7 @@ class _$ManageAppointmentCreateCWProxyImpl
     Object? deposit = const $CopyWithPlaceholder(),
   }) {
     return ManageAppointmentCreate(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
@@ -140,15 +145,15 @@ class _$ManageAppointmentCreateCWProxyImpl
           ? _value.newCustomer
           // ignore: cast_nullable_to_non_nullable
           : newCustomer as ManageAppointmentCreateNewCustomer?,
-      channel: channel == const $CopyWithPlaceholder()
+      channel: channel == const $CopyWithPlaceholder() || channel == null
           ? _value.channel
           // ignore: cast_nullable_to_non_nullable
           : channel as ManageAppointmentCreateChannelEnum,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<ManageAppointmentCreateItemsInner>,
@@ -178,7 +183,8 @@ class _$ManageAppointmentCreateCWProxyImpl
 }
 
 extension $ManageAppointmentCreateCopyWith on ManageAppointmentCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfManageAppointmentCreate.copyWith(...)` or like so:`instanceOfManageAppointmentCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageAppointmentCreate.copyWith(...)` or `instanceOfManageAppointmentCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageAppointmentCreateCWProxy get copyWith =>
       _$ManageAppointmentCreateCWProxyImpl(this);

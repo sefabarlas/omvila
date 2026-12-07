@@ -25,12 +25,14 @@ abstract class _$BankTransactionImportResultCWProxy {
     List<BankTransactionImportResultErrorsInner> errors,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankTransactionImportResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankTransactionImportResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankTransactionImportResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BankTransactionImportResult call({
     bool dryRun,
     String fileName,
@@ -43,7 +45,8 @@ abstract class _$BankTransactionImportResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBankTransactionImportResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBankTransactionImportResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBankTransactionImportResult.copyWith(...)` or call `instanceOfBankTransactionImportResult.copyWith.fieldName(value)` for a single field.
 class _$BankTransactionImportResultCWProxyImpl
     implements _$BankTransactionImportResultCWProxy {
   const _$BankTransactionImportResultCWProxyImpl(this._value);
@@ -51,44 +54,46 @@ class _$BankTransactionImportResultCWProxyImpl
   final BankTransactionImportResult _value;
 
   @override
-  BankTransactionImportResult dryRun(bool dryRun) => this(dryRun: dryRun);
+  BankTransactionImportResult dryRun(bool dryRun) => call(dryRun: dryRun);
 
   @override
   BankTransactionImportResult fileName(String fileName) =>
-      this(fileName: fileName);
+      call(fileName: fileName);
 
   @override
   BankTransactionImportResult totalRows(int totalRows) =>
-      this(totalRows: totalRows);
+      call(totalRows: totalRows);
 
   @override
   BankTransactionImportResult imported(int imported) =>
-      this(imported: imported);
+      call(imported: imported);
 
   @override
   BankTransactionImportResult duplicates(int duplicates) =>
-      this(duplicates: duplicates);
+      call(duplicates: duplicates);
 
   @override
   BankTransactionImportResult skippedOutgoing(int skippedOutgoing) =>
-      this(skippedOutgoing: skippedOutgoing);
+      call(skippedOutgoing: skippedOutgoing);
 
   @override
   BankTransactionImportResult invalidRows(int invalidRows) =>
-      this(invalidRows: invalidRows);
+      call(invalidRows: invalidRows);
 
   @override
   BankTransactionImportResult errors(
     List<BankTransactionImportResultErrorsInner> errors,
-  ) => this(errors: errors);
+  ) => call(errors: errors);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankTransactionImportResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankTransactionImportResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankTransactionImportResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BankTransactionImportResult call({
     Object? dryRun = const $CopyWithPlaceholder(),
     Object? fileName = const $CopyWithPlaceholder(),
@@ -100,35 +105,39 @@ class _$BankTransactionImportResultCWProxyImpl
     Object? errors = const $CopyWithPlaceholder(),
   }) {
     return BankTransactionImportResult(
-      dryRun: dryRun == const $CopyWithPlaceholder()
+      dryRun: dryRun == const $CopyWithPlaceholder() || dryRun == null
           ? _value.dryRun
           // ignore: cast_nullable_to_non_nullable
           : dryRun as bool,
-      fileName: fileName == const $CopyWithPlaceholder()
+      fileName: fileName == const $CopyWithPlaceholder() || fileName == null
           ? _value.fileName
           // ignore: cast_nullable_to_non_nullable
           : fileName as String,
-      totalRows: totalRows == const $CopyWithPlaceholder()
+      totalRows: totalRows == const $CopyWithPlaceholder() || totalRows == null
           ? _value.totalRows
           // ignore: cast_nullable_to_non_nullable
           : totalRows as int,
-      imported: imported == const $CopyWithPlaceholder()
+      imported: imported == const $CopyWithPlaceholder() || imported == null
           ? _value.imported
           // ignore: cast_nullable_to_non_nullable
           : imported as int,
-      duplicates: duplicates == const $CopyWithPlaceholder()
+      duplicates:
+          duplicates == const $CopyWithPlaceholder() || duplicates == null
           ? _value.duplicates
           // ignore: cast_nullable_to_non_nullable
           : duplicates as int,
-      skippedOutgoing: skippedOutgoing == const $CopyWithPlaceholder()
+      skippedOutgoing:
+          skippedOutgoing == const $CopyWithPlaceholder() ||
+              skippedOutgoing == null
           ? _value.skippedOutgoing
           // ignore: cast_nullable_to_non_nullable
           : skippedOutgoing as int,
-      invalidRows: invalidRows == const $CopyWithPlaceholder()
+      invalidRows:
+          invalidRows == const $CopyWithPlaceholder() || invalidRows == null
           ? _value.invalidRows
           // ignore: cast_nullable_to_non_nullable
           : invalidRows as int,
-      errors: errors == const $CopyWithPlaceholder()
+      errors: errors == const $CopyWithPlaceholder() || errors == null
           ? _value.errors
           // ignore: cast_nullable_to_non_nullable
           : errors as List<BankTransactionImportResultErrorsInner>,
@@ -137,7 +146,8 @@ class _$BankTransactionImportResultCWProxyImpl
 }
 
 extension $BankTransactionImportResultCopyWith on BankTransactionImportResult {
-  /// Returns a callable class that can be used as follows: `instanceOfBankTransactionImportResult.copyWith(...)` or like so:`instanceOfBankTransactionImportResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBankTransactionImportResult.copyWith(...)` or `instanceOfBankTransactionImportResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BankTransactionImportResultCWProxy get copyWith =>
       _$BankTransactionImportResultCWProxyImpl(this);

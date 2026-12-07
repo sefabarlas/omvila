@@ -33,12 +33,14 @@ abstract class _$AppointmentItemViewCWProxy {
 
   AppointmentItemView segments(List<SegmentView> segments);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentItemView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentItemView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentItemView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AppointmentItemView call({
     String id,
     String serviceId,
@@ -56,64 +58,67 @@ abstract class _$AppointmentItemViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAppointmentItemView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAppointmentItemView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAppointmentItemView.copyWith(...)` or call `instanceOfAppointmentItemView.copyWith.fieldName(value)` for a single field.
 class _$AppointmentItemViewCWProxyImpl implements _$AppointmentItemViewCWProxy {
   const _$AppointmentItemViewCWProxyImpl(this._value);
 
   final AppointmentItemView _value;
 
   @override
-  AppointmentItemView id(String id) => this(id: id);
+  AppointmentItemView id(String id) => call(id: id);
 
   @override
-  AppointmentItemView serviceId(String serviceId) => this(serviceId: serviceId);
+  AppointmentItemView serviceId(String serviceId) => call(serviceId: serviceId);
 
   @override
   AppointmentItemView serviceName(String serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
-  AppointmentItemView staffId(String? staffId) => this(staffId: staffId);
+  AppointmentItemView staffId(String? staffId) => call(staffId: staffId);
 
   @override
   AppointmentItemView staffName(String? staffName) =>
-      this(staffName: staffName);
+      call(staffName: staffName);
 
   @override
-  AppointmentItemView startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  AppointmentItemView startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  AppointmentItemView endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  AppointmentItemView endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  AppointmentItemView price(Money price) => this(price: price);
+  AppointmentItemView price(Money price) => call(price: price);
 
   @override
   AppointmentItemView staffSurcharge(Money? staffSurcharge) =>
-      this(staffSurcharge: staffSurcharge);
+      call(staffSurcharge: staffSurcharge);
 
   @override
-  AppointmentItemView discount(Money? discount) => this(discount: discount);
+  AppointmentItemView discount(Money? discount) => call(discount: discount);
 
   @override
   AppointmentItemView paidFromPackage(bool? paidFromPackage) =>
-      this(paidFromPackage: paidFromPackage);
+      call(paidFromPackage: paidFromPackage);
 
   @override
   AppointmentItemView status(AppointmentItemViewStatusEnum status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   AppointmentItemView segments(List<SegmentView> segments) =>
-      this(segments: segments);
+      call(segments: segments);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentItemView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentItemView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentItemView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AppointmentItemView call({
     Object? id = const $CopyWithPlaceholder(),
     Object? serviceId = const $CopyWithPlaceholder(),
@@ -130,15 +135,16 @@ class _$AppointmentItemViewCWProxyImpl implements _$AppointmentItemViewCWProxy {
     Object? segments = const $CopyWithPlaceholder(),
   }) {
     return AppointmentItemView(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
-      serviceName: serviceName == const $CopyWithPlaceholder()
+      serviceName:
+          serviceName == const $CopyWithPlaceholder() || serviceName == null
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as String,
@@ -150,15 +156,15 @@ class _$AppointmentItemViewCWProxyImpl implements _$AppointmentItemViewCWProxy {
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
@@ -174,11 +180,11 @@ class _$AppointmentItemViewCWProxyImpl implements _$AppointmentItemViewCWProxy {
           ? _value.paidFromPackage
           // ignore: cast_nullable_to_non_nullable
           : paidFromPackage as bool?,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as AppointmentItemViewStatusEnum,
-      segments: segments == const $CopyWithPlaceholder()
+      segments: segments == const $CopyWithPlaceholder() || segments == null
           ? _value.segments
           // ignore: cast_nullable_to_non_nullable
           : segments as List<SegmentView>,
@@ -187,7 +193,8 @@ class _$AppointmentItemViewCWProxyImpl implements _$AppointmentItemViewCWProxy {
 }
 
 extension $AppointmentItemViewCopyWith on AppointmentItemView {
-  /// Returns a callable class that can be used as follows: `instanceOfAppointmentItemView.copyWith(...)` or like so:`instanceOfAppointmentItemView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAppointmentItemView.copyWith(...)` or `instanceOfAppointmentItemView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AppointmentItemViewCWProxy get copyWith =>
       _$AppointmentItemViewCWProxyImpl(this);

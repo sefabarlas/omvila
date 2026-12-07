@@ -17,12 +17,14 @@ abstract class _$CustomerCreateCWProxy {
 
   CustomerCreate sendAppointmentSms(bool? sendAppointmentSms);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerCreate call({
     String fullName,
     String phone,
@@ -32,35 +34,38 @@ abstract class _$CustomerCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerCreate.copyWith(...)` or call `instanceOfCustomerCreate.copyWith.fieldName(value)` for a single field.
 class _$CustomerCreateCWProxyImpl implements _$CustomerCreateCWProxy {
   const _$CustomerCreateCWProxyImpl(this._value);
 
   final CustomerCreate _value;
 
   @override
-  CustomerCreate fullName(String fullName) => this(fullName: fullName);
+  CustomerCreate fullName(String fullName) => call(fullName: fullName);
 
   @override
-  CustomerCreate phone(String phone) => this(phone: phone);
+  CustomerCreate phone(String phone) => call(phone: phone);
 
   @override
-  CustomerCreate birthYear(int? birthYear) => this(birthYear: birthYear);
+  CustomerCreate birthYear(int? birthYear) => call(birthYear: birthYear);
 
   @override
-  CustomerCreate notes(String? notes) => this(notes: notes);
+  CustomerCreate notes(String? notes) => call(notes: notes);
 
   @override
   CustomerCreate sendAppointmentSms(bool? sendAppointmentSms) =>
-      this(sendAppointmentSms: sendAppointmentSms);
+      call(sendAppointmentSms: sendAppointmentSms);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerCreate call({
     Object? fullName = const $CopyWithPlaceholder(),
     Object? phone = const $CopyWithPlaceholder(),
@@ -69,11 +74,11 @@ class _$CustomerCreateCWProxyImpl implements _$CustomerCreateCWProxy {
     Object? sendAppointmentSms = const $CopyWithPlaceholder(),
   }) {
     return CustomerCreate(
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
-      phone: phone == const $CopyWithPlaceholder()
+      phone: phone == const $CopyWithPlaceholder() || phone == null
           ? _value.phone
           // ignore: cast_nullable_to_non_nullable
           : phone as String,
@@ -94,7 +99,8 @@ class _$CustomerCreateCWProxyImpl implements _$CustomerCreateCWProxy {
 }
 
 extension $CustomerCreateCopyWith on CustomerCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerCreate.copyWith(...)` or like so:`instanceOfCustomerCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerCreate.copyWith(...)` or `instanceOfCustomerCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerCreateCWProxy get copyWith => _$CustomerCreateCWProxyImpl(this);
 }

@@ -21,12 +21,14 @@ abstract class _$BookingPageSettingsCWProxy {
 
   BookingPageSettings version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BookingPageSettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookingPageSettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BookingPageSettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BookingPageSettings call({
     String slug,
     String url,
@@ -38,45 +40,48 @@ abstract class _$BookingPageSettingsCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBookingPageSettings.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBookingPageSettings.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBookingPageSettings.copyWith(...)` or call `instanceOfBookingPageSettings.copyWith.fieldName(value)` for a single field.
 class _$BookingPageSettingsCWProxyImpl implements _$BookingPageSettingsCWProxy {
   const _$BookingPageSettingsCWProxyImpl(this._value);
 
   final BookingPageSettings _value;
 
   @override
-  BookingPageSettings slug(String slug) => this(slug: slug);
+  BookingPageSettings slug(String slug) => call(slug: slug);
 
   @override
-  BookingPageSettings url(String url) => this(url: url);
+  BookingPageSettings url(String url) => call(url: url);
 
   @override
   BookingPageSettings coverColor(
     BookingPageSettingsCoverColorEnum coverColor,
-  ) => this(coverColor: coverColor);
+  ) => call(coverColor: coverColor);
 
   @override
   BookingPageSettings showReviews(bool showReviews) =>
-      this(showReviews: showReviews);
+      call(showReviews: showReviews);
 
   @override
   BookingPageSettings showPrices(bool showPrices) =>
-      this(showPrices: showPrices);
+      call(showPrices: showPrices);
 
   @override
   BookingPageSettings preAppointmentNote(String? preAppointmentNote) =>
-      this(preAppointmentNote: preAppointmentNote);
+      call(preAppointmentNote: preAppointmentNote);
 
   @override
-  BookingPageSettings version(String version) => this(version: version);
+  BookingPageSettings version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BookingPageSettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BookingPageSettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BookingPageSettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BookingPageSettings call({
     Object? slug = const $CopyWithPlaceholder(),
     Object? url = const $CopyWithPlaceholder(),
@@ -87,23 +92,26 @@ class _$BookingPageSettingsCWProxyImpl implements _$BookingPageSettingsCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return BookingPageSettings(
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
-      url: url == const $CopyWithPlaceholder()
+      url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
           : url as String,
-      coverColor: coverColor == const $CopyWithPlaceholder()
+      coverColor:
+          coverColor == const $CopyWithPlaceholder() || coverColor == null
           ? _value.coverColor
           // ignore: cast_nullable_to_non_nullable
           : coverColor as BookingPageSettingsCoverColorEnum,
-      showReviews: showReviews == const $CopyWithPlaceholder()
+      showReviews:
+          showReviews == const $CopyWithPlaceholder() || showReviews == null
           ? _value.showReviews
           // ignore: cast_nullable_to_non_nullable
           : showReviews as bool,
-      showPrices: showPrices == const $CopyWithPlaceholder()
+      showPrices:
+          showPrices == const $CopyWithPlaceholder() || showPrices == null
           ? _value.showPrices
           // ignore: cast_nullable_to_non_nullable
           : showPrices as bool,
@@ -111,7 +119,7 @@ class _$BookingPageSettingsCWProxyImpl implements _$BookingPageSettingsCWProxy {
           ? _value.preAppointmentNote
           // ignore: cast_nullable_to_non_nullable
           : preAppointmentNote as String?,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -120,7 +128,8 @@ class _$BookingPageSettingsCWProxyImpl implements _$BookingPageSettingsCWProxy {
 }
 
 extension $BookingPageSettingsCopyWith on BookingPageSettings {
-  /// Returns a callable class that can be used as follows: `instanceOfBookingPageSettings.copyWith(...)` or like so:`instanceOfBookingPageSettings.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBookingPageSettings.copyWith(...)` or `instanceOfBookingPageSettings.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BookingPageSettingsCWProxy get copyWith =>
       _$BookingPageSettingsCWProxyImpl(this);

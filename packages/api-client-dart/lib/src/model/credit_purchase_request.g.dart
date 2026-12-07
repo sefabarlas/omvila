@@ -9,16 +9,19 @@ part of 'credit_purchase_request.dart';
 abstract class _$CreditPurchaseRequestCWProxy {
   CreditPurchaseRequest creditPackageId(String creditPackageId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CreditPurchaseRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreditPurchaseRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CreditPurchaseRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CreditPurchaseRequest call({String creditPackageId});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCreditPurchaseRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCreditPurchaseRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCreditPurchaseRequest.copyWith(...)` or call `instanceOfCreditPurchaseRequest.copyWith.fieldName(value)` for a single field.
 class _$CreditPurchaseRequestCWProxyImpl
     implements _$CreditPurchaseRequestCWProxy {
   const _$CreditPurchaseRequestCWProxyImpl(this._value);
@@ -27,20 +30,24 @@ class _$CreditPurchaseRequestCWProxyImpl
 
   @override
   CreditPurchaseRequest creditPackageId(String creditPackageId) =>
-      this(creditPackageId: creditPackageId);
+      call(creditPackageId: creditPackageId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CreditPurchaseRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreditPurchaseRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CreditPurchaseRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CreditPurchaseRequest call({
     Object? creditPackageId = const $CopyWithPlaceholder(),
   }) {
     return CreditPurchaseRequest(
-      creditPackageId: creditPackageId == const $CopyWithPlaceholder()
+      creditPackageId:
+          creditPackageId == const $CopyWithPlaceholder() ||
+              creditPackageId == null
           ? _value.creditPackageId
           // ignore: cast_nullable_to_non_nullable
           : creditPackageId as String,
@@ -49,7 +56,8 @@ class _$CreditPurchaseRequestCWProxyImpl
 }
 
 extension $CreditPurchaseRequestCopyWith on CreditPurchaseRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfCreditPurchaseRequest.copyWith(...)` or like so:`instanceOfCreditPurchaseRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCreditPurchaseRequest.copyWith(...)` or `instanceOfCreditPurchaseRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CreditPurchaseRequestCWProxy get copyWith =>
       _$CreditPurchaseRequestCWProxyImpl(this);

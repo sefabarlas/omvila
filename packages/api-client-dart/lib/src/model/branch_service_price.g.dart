@@ -13,12 +13,14 @@ abstract class _$BranchServicePriceCWProxy {
 
   BranchServicePrice isAvailable(bool isAvailable);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchServicePrice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchServicePrice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchServicePrice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BranchServicePrice call({
     Money price,
     int? durationOverrideMinutes,
@@ -26,37 +28,40 @@ abstract class _$BranchServicePriceCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBranchServicePrice.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBranchServicePrice.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBranchServicePrice.copyWith(...)` or call `instanceOfBranchServicePrice.copyWith.fieldName(value)` for a single field.
 class _$BranchServicePriceCWProxyImpl implements _$BranchServicePriceCWProxy {
   const _$BranchServicePriceCWProxyImpl(this._value);
 
   final BranchServicePrice _value;
 
   @override
-  BranchServicePrice price(Money price) => this(price: price);
+  BranchServicePrice price(Money price) => call(price: price);
 
   @override
   BranchServicePrice durationOverrideMinutes(int? durationOverrideMinutes) =>
-      this(durationOverrideMinutes: durationOverrideMinutes);
+      call(durationOverrideMinutes: durationOverrideMinutes);
 
   @override
   BranchServicePrice isAvailable(bool isAvailable) =>
-      this(isAvailable: isAvailable);
+      call(isAvailable: isAvailable);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchServicePrice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchServicePrice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchServicePrice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BranchServicePrice call({
     Object? price = const $CopyWithPlaceholder(),
     Object? durationOverrideMinutes = const $CopyWithPlaceholder(),
     Object? isAvailable = const $CopyWithPlaceholder(),
   }) {
     return BranchServicePrice(
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
@@ -65,7 +70,8 @@ class _$BranchServicePriceCWProxyImpl implements _$BranchServicePriceCWProxy {
           ? _value.durationOverrideMinutes
           // ignore: cast_nullable_to_non_nullable
           : durationOverrideMinutes as int?,
-      isAvailable: isAvailable == const $CopyWithPlaceholder()
+      isAvailable:
+          isAvailable == const $CopyWithPlaceholder() || isAvailable == null
           ? _value.isAvailable
           // ignore: cast_nullable_to_non_nullable
           : isAvailable as bool,
@@ -74,7 +80,8 @@ class _$BranchServicePriceCWProxyImpl implements _$BranchServicePriceCWProxy {
 }
 
 extension $BranchServicePriceCopyWith on BranchServicePrice {
-  /// Returns a callable class that can be used as follows: `instanceOfBranchServicePrice.copyWith(...)` or like so:`instanceOfBranchServicePrice.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBranchServicePrice.copyWith(...)` or `instanceOfBranchServicePrice.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BranchServicePriceCWProxy get copyWith =>
       _$BranchServicePriceCWProxyImpl(this);

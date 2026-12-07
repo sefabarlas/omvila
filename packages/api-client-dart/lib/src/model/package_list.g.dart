@@ -11,44 +11,49 @@ abstract class _$PackageListCWProxy {
 
   PackageList overview(PackageOverview overview);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageList call({List<PackageDefinition> items, PackageOverview overview});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageList.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageList.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageList.copyWith(...)` or call `instanceOfPackageList.copyWith.fieldName(value)` for a single field.
 class _$PackageListCWProxyImpl implements _$PackageListCWProxy {
   const _$PackageListCWProxyImpl(this._value);
 
   final PackageList _value;
 
   @override
-  PackageList items(List<PackageDefinition> items) => this(items: items);
+  PackageList items(List<PackageDefinition> items) => call(items: items);
 
   @override
-  PackageList overview(PackageOverview overview) => this(overview: overview);
+  PackageList overview(PackageOverview overview) => call(overview: overview);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageList call({
     Object? items = const $CopyWithPlaceholder(),
     Object? overview = const $CopyWithPlaceholder(),
   }) {
     return PackageList(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<PackageDefinition>,
-      overview: overview == const $CopyWithPlaceholder()
+      overview: overview == const $CopyWithPlaceholder() || overview == null
           ? _value.overview
           // ignore: cast_nullable_to_non_nullable
           : overview as PackageOverview,
@@ -57,7 +62,8 @@ class _$PackageListCWProxyImpl implements _$PackageListCWProxy {
 }
 
 extension $PackageListCopyWith on PackageList {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageList.copyWith(...)` or like so:`instanceOfPackageList.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageList.copyWith(...)` or `instanceOfPackageList.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageListCWProxy get copyWith => _$PackageListCWProxyImpl(this);
 }

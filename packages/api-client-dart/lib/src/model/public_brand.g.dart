@@ -33,12 +33,14 @@ abstract class _$PublicBrandCWProxy {
 
   PublicBrand branches(List<PublicBrandBranchesInner> branches);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicBrand call({
     String id,
     String name,
@@ -56,64 +58,67 @@ abstract class _$PublicBrandCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicBrand.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicBrand.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicBrand.copyWith(...)` or call `instanceOfPublicBrand.copyWith.fieldName(value)` for a single field.
 class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
   const _$PublicBrandCWProxyImpl(this._value);
 
   final PublicBrand _value;
 
   @override
-  PublicBrand id(String id) => this(id: id);
+  PublicBrand id(String id) => call(id: id);
 
   @override
-  PublicBrand name(String name) => this(name: name);
+  PublicBrand name(String name) => call(name: name);
 
   @override
-  PublicBrand slug(String slug) => this(slug: slug);
+  PublicBrand slug(String slug) => call(slug: slug);
 
   @override
   PublicBrand shortDescription(String? shortDescription) =>
-      this(shortDescription: shortDescription);
+      call(shortDescription: shortDescription);
 
   @override
-  PublicBrand logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+  PublicBrand logoUrl(String? logoUrl) => call(logoUrl: logoUrl);
 
   @override
-  PublicBrand gallery(List<GalleryPhoto>? gallery) => this(gallery: gallery);
+  PublicBrand gallery(List<GalleryPhoto>? gallery) => call(gallery: gallery);
 
   @override
   PublicBrand industryLabel(String? industryLabel) =>
-      this(industryLabel: industryLabel);
+      call(industryLabel: industryLabel);
 
   @override
   PublicBrand coverColor(PublicBrandCoverColorEnum coverColor) =>
-      this(coverColor: coverColor);
+      call(coverColor: coverColor);
 
   @override
-  PublicBrand showPrices(bool showPrices) => this(showPrices: showPrices);
+  PublicBrand showPrices(bool showPrices) => call(showPrices: showPrices);
 
   @override
   PublicBrand bookingEnabled(bool bookingEnabled) =>
-      this(bookingEnabled: bookingEnabled);
+      call(bookingEnabled: bookingEnabled);
 
   @override
   PublicBrand privacyNoticeVersion(String? privacyNoticeVersion) =>
-      this(privacyNoticeVersion: privacyNoticeVersion);
+      call(privacyNoticeVersion: privacyNoticeVersion);
 
   @override
-  PublicBrand rating(PublicBrandRating? rating) => this(rating: rating);
+  PublicBrand rating(PublicBrandRating? rating) => call(rating: rating);
 
   @override
   PublicBrand branches(List<PublicBrandBranchesInner> branches) =>
-      this(branches: branches);
+      call(branches: branches);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicBrand call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -130,15 +135,15 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
     Object? branches = const $CopyWithPlaceholder(),
   }) {
     return PublicBrand(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
@@ -158,15 +163,19 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
           ? _value.industryLabel
           // ignore: cast_nullable_to_non_nullable
           : industryLabel as String?,
-      coverColor: coverColor == const $CopyWithPlaceholder()
+      coverColor:
+          coverColor == const $CopyWithPlaceholder() || coverColor == null
           ? _value.coverColor
           // ignore: cast_nullable_to_non_nullable
           : coverColor as PublicBrandCoverColorEnum,
-      showPrices: showPrices == const $CopyWithPlaceholder()
+      showPrices:
+          showPrices == const $CopyWithPlaceholder() || showPrices == null
           ? _value.showPrices
           // ignore: cast_nullable_to_non_nullable
           : showPrices as bool,
-      bookingEnabled: bookingEnabled == const $CopyWithPlaceholder()
+      bookingEnabled:
+          bookingEnabled == const $CopyWithPlaceholder() ||
+              bookingEnabled == null
           ? _value.bookingEnabled
           // ignore: cast_nullable_to_non_nullable
           : bookingEnabled as bool,
@@ -178,7 +187,7 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
           ? _value.rating
           // ignore: cast_nullable_to_non_nullable
           : rating as PublicBrandRating?,
-      branches: branches == const $CopyWithPlaceholder()
+      branches: branches == const $CopyWithPlaceholder() || branches == null
           ? _value.branches
           // ignore: cast_nullable_to_non_nullable
           : branches as List<PublicBrandBranchesInner>,
@@ -187,7 +196,8 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
 }
 
 extension $PublicBrandCopyWith on PublicBrand {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicBrand.copyWith(...)` or like so:`instanceOfPublicBrand.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicBrand.copyWith(...)` or `instanceOfPublicBrand.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicBrandCWProxy get copyWith => _$PublicBrandCWProxyImpl(this);
 }

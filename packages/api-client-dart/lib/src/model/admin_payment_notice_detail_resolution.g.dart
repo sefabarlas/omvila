@@ -17,12 +17,14 @@ abstract class _$AdminPaymentNoticeDetailResolutionCWProxy {
 
   AdminPaymentNoticeDetailResolution message(String? message);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetailResolution(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetailResolution(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetailResolution(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPaymentNoticeDetailResolution call({
     DateTime resolvedUtc,
     String resolvedByName,
@@ -31,7 +33,8 @@ abstract class _$AdminPaymentNoticeDetailResolutionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPaymentNoticeDetailResolution.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPaymentNoticeDetailResolution.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPaymentNoticeDetailResolution.copyWith(...)` or call `instanceOfAdminPaymentNoticeDetailResolution.copyWith.fieldName(value)` for a single field.
 class _$AdminPaymentNoticeDetailResolutionCWProxyImpl
     implements _$AdminPaymentNoticeDetailResolutionCWProxy {
   const _$AdminPaymentNoticeDetailResolutionCWProxyImpl(this._value);
@@ -40,28 +43,30 @@ class _$AdminPaymentNoticeDetailResolutionCWProxyImpl
 
   @override
   AdminPaymentNoticeDetailResolution resolvedUtc(DateTime resolvedUtc) =>
-      this(resolvedUtc: resolvedUtc);
+      call(resolvedUtc: resolvedUtc);
 
   @override
   AdminPaymentNoticeDetailResolution resolvedByName(String resolvedByName) =>
-      this(resolvedByName: resolvedByName);
+      call(resolvedByName: resolvedByName);
 
   @override
   AdminPaymentNoticeDetailResolution matchedBankTransactionId(
     String? matchedBankTransactionId,
-  ) => this(matchedBankTransactionId: matchedBankTransactionId);
+  ) => call(matchedBankTransactionId: matchedBankTransactionId);
 
   @override
   AdminPaymentNoticeDetailResolution message(String? message) =>
-      this(message: message);
+      call(message: message);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetailResolution(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetailResolution(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetailResolution(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPaymentNoticeDetailResolution call({
     Object? resolvedUtc = const $CopyWithPlaceholder(),
     Object? resolvedByName = const $CopyWithPlaceholder(),
@@ -69,11 +74,14 @@ class _$AdminPaymentNoticeDetailResolutionCWProxyImpl
     Object? message = const $CopyWithPlaceholder(),
   }) {
     return AdminPaymentNoticeDetailResolution(
-      resolvedUtc: resolvedUtc == const $CopyWithPlaceholder()
+      resolvedUtc:
+          resolvedUtc == const $CopyWithPlaceholder() || resolvedUtc == null
           ? _value.resolvedUtc
           // ignore: cast_nullable_to_non_nullable
           : resolvedUtc as DateTime,
-      resolvedByName: resolvedByName == const $CopyWithPlaceholder()
+      resolvedByName:
+          resolvedByName == const $CopyWithPlaceholder() ||
+              resolvedByName == null
           ? _value.resolvedByName
           // ignore: cast_nullable_to_non_nullable
           : resolvedByName as String,
@@ -92,7 +100,8 @@ class _$AdminPaymentNoticeDetailResolutionCWProxyImpl
 
 extension $AdminPaymentNoticeDetailResolutionCopyWith
     on AdminPaymentNoticeDetailResolution {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPaymentNoticeDetailResolution.copyWith(...)` or like so:`instanceOfAdminPaymentNoticeDetailResolution.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPaymentNoticeDetailResolution.copyWith(...)` or `instanceOfAdminPaymentNoticeDetailResolution.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPaymentNoticeDetailResolutionCWProxy get copyWith =>
       _$AdminPaymentNoticeDetailResolutionCWProxyImpl(this);

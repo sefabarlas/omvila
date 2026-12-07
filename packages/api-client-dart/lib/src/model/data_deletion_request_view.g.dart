@@ -25,12 +25,14 @@ abstract class _$DataDeletionRequestViewCWProxy {
 
   DataDeletionRequestView completedUtc(DateTime? completedUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DataDeletionRequestView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DataDeletionRequestView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DataDeletionRequestView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DataDeletionRequestView call({
     String id,
     String? brandCustomerId,
@@ -43,7 +45,8 @@ abstract class _$DataDeletionRequestViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDataDeletionRequestView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDataDeletionRequestView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDataDeletionRequestView.copyWith(...)` or call `instanceOfDataDeletionRequestView.copyWith.fieldName(value)` for a single field.
 class _$DataDeletionRequestViewCWProxyImpl
     implements _$DataDeletionRequestViewCWProxy {
   const _$DataDeletionRequestViewCWProxyImpl(this._value);
@@ -51,43 +54,45 @@ class _$DataDeletionRequestViewCWProxyImpl
   final DataDeletionRequestView _value;
 
   @override
-  DataDeletionRequestView id(String id) => this(id: id);
+  DataDeletionRequestView id(String id) => call(id: id);
 
   @override
   DataDeletionRequestView brandCustomerId(String? brandCustomerId) =>
-      this(brandCustomerId: brandCustomerId);
+      call(brandCustomerId: brandCustomerId);
 
   @override
   DataDeletionRequestView customerDisplayName(String customerDisplayName) =>
-      this(customerDisplayName: customerDisplayName);
+      call(customerDisplayName: customerDisplayName);
 
   @override
   DataDeletionRequestView requestedVia(
     DataDeletionRequestViewRequestedViaEnum requestedVia,
-  ) => this(requestedVia: requestedVia);
+  ) => call(requestedVia: requestedVia);
 
   @override
   DataDeletionRequestView requestedUtc(DateTime requestedUtc) =>
-      this(requestedUtc: requestedUtc);
+      call(requestedUtc: requestedUtc);
 
   @override
-  DataDeletionRequestView dueOn(DateTime dueOn) => this(dueOn: dueOn);
+  DataDeletionRequestView dueOn(DateTime dueOn) => call(dueOn: dueOn);
 
   @override
   DataDeletionRequestView status(DataDeletionRequestViewStatusEnum status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   DataDeletionRequestView completedUtc(DateTime? completedUtc) =>
-      this(completedUtc: completedUtc);
+      call(completedUtc: completedUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DataDeletionRequestView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DataDeletionRequestView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DataDeletionRequestView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DataDeletionRequestView call({
     Object? id = const $CopyWithPlaceholder(),
     Object? brandCustomerId = const $CopyWithPlaceholder(),
@@ -99,7 +104,7 @@ class _$DataDeletionRequestViewCWProxyImpl
     Object? completedUtc = const $CopyWithPlaceholder(),
   }) {
     return DataDeletionRequestView(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
@@ -107,23 +112,27 @@ class _$DataDeletionRequestViewCWProxyImpl
           ? _value.brandCustomerId
           // ignore: cast_nullable_to_non_nullable
           : brandCustomerId as String?,
-      customerDisplayName: customerDisplayName == const $CopyWithPlaceholder()
+      customerDisplayName:
+          customerDisplayName == const $CopyWithPlaceholder() ||
+              customerDisplayName == null
           ? _value.customerDisplayName
           // ignore: cast_nullable_to_non_nullable
           : customerDisplayName as String,
-      requestedVia: requestedVia == const $CopyWithPlaceholder()
+      requestedVia:
+          requestedVia == const $CopyWithPlaceholder() || requestedVia == null
           ? _value.requestedVia
           // ignore: cast_nullable_to_non_nullable
           : requestedVia as DataDeletionRequestViewRequestedViaEnum,
-      requestedUtc: requestedUtc == const $CopyWithPlaceholder()
+      requestedUtc:
+          requestedUtc == const $CopyWithPlaceholder() || requestedUtc == null
           ? _value.requestedUtc
           // ignore: cast_nullable_to_non_nullable
           : requestedUtc as DateTime,
-      dueOn: dueOn == const $CopyWithPlaceholder()
+      dueOn: dueOn == const $CopyWithPlaceholder() || dueOn == null
           ? _value.dueOn
           // ignore: cast_nullable_to_non_nullable
           : dueOn as DateTime,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as DataDeletionRequestViewStatusEnum,
@@ -136,7 +145,8 @@ class _$DataDeletionRequestViewCWProxyImpl
 }
 
 extension $DataDeletionRequestViewCopyWith on DataDeletionRequestView {
-  /// Returns a callable class that can be used as follows: `instanceOfDataDeletionRequestView.copyWith(...)` or like so:`instanceOfDataDeletionRequestView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDataDeletionRequestView.copyWith(...)` or `instanceOfDataDeletionRequestView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DataDeletionRequestViewCWProxy get copyWith =>
       _$DataDeletionRequestViewCWProxyImpl(this);

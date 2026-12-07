@@ -23,12 +23,14 @@ abstract class _$AuditLogEntryCWProxy {
 
   AuditLogEntry changes(Map<String, Object> changes);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuditLogEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuditLogEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AuditLogEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AuditLogEntry call({
     int id,
     DateTime occurredUtc,
@@ -41,44 +43,47 @@ abstract class _$AuditLogEntryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAuditLogEntry.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAuditLogEntry.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAuditLogEntry.copyWith(...)` or call `instanceOfAuditLogEntry.copyWith.fieldName(value)` for a single field.
 class _$AuditLogEntryCWProxyImpl implements _$AuditLogEntryCWProxy {
   const _$AuditLogEntryCWProxyImpl(this._value);
 
   final AuditLogEntry _value;
 
   @override
-  AuditLogEntry id(int id) => this(id: id);
+  AuditLogEntry id(int id) => call(id: id);
 
   @override
   AuditLogEntry occurredUtc(DateTime occurredUtc) =>
-      this(occurredUtc: occurredUtc);
+      call(occurredUtc: occurredUtc);
 
   @override
-  AuditLogEntry actor(AuditLogEntryActor actor) => this(actor: actor);
+  AuditLogEntry actor(AuditLogEntryActor actor) => call(actor: actor);
 
   @override
-  AuditLogEntry action(AuditLogEntryActionEnum action) => this(action: action);
+  AuditLogEntry action(AuditLogEntryActionEnum action) => call(action: action);
 
   @override
-  AuditLogEntry entityType(String entityType) => this(entityType: entityType);
+  AuditLogEntry entityType(String entityType) => call(entityType: entityType);
 
   @override
-  AuditLogEntry entityId(String? entityId) => this(entityId: entityId);
+  AuditLogEntry entityId(String? entityId) => call(entityId: entityId);
 
   @override
-  AuditLogEntry brand(AdminBrandRef? brand) => this(brand: brand);
+  AuditLogEntry brand(AdminBrandRef? brand) => call(brand: brand);
 
   @override
-  AuditLogEntry changes(Map<String, Object> changes) => this(changes: changes);
+  AuditLogEntry changes(Map<String, Object> changes) => call(changes: changes);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuditLogEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuditLogEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AuditLogEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AuditLogEntry call({
     Object? id = const $CopyWithPlaceholder(),
     Object? occurredUtc = const $CopyWithPlaceholder(),
@@ -90,23 +95,25 @@ class _$AuditLogEntryCWProxyImpl implements _$AuditLogEntryCWProxy {
     Object? changes = const $CopyWithPlaceholder(),
   }) {
     return AuditLogEntry(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as int,
-      occurredUtc: occurredUtc == const $CopyWithPlaceholder()
+      occurredUtc:
+          occurredUtc == const $CopyWithPlaceholder() || occurredUtc == null
           ? _value.occurredUtc
           // ignore: cast_nullable_to_non_nullable
           : occurredUtc as DateTime,
-      actor: actor == const $CopyWithPlaceholder()
+      actor: actor == const $CopyWithPlaceholder() || actor == null
           ? _value.actor
           // ignore: cast_nullable_to_non_nullable
           : actor as AuditLogEntryActor,
-      action: action == const $CopyWithPlaceholder()
+      action: action == const $CopyWithPlaceholder() || action == null
           ? _value.action
           // ignore: cast_nullable_to_non_nullable
           : action as AuditLogEntryActionEnum,
-      entityType: entityType == const $CopyWithPlaceholder()
+      entityType:
+          entityType == const $CopyWithPlaceholder() || entityType == null
           ? _value.entityType
           // ignore: cast_nullable_to_non_nullable
           : entityType as String,
@@ -118,7 +125,7 @@ class _$AuditLogEntryCWProxyImpl implements _$AuditLogEntryCWProxy {
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as AdminBrandRef?,
-      changes: changes == const $CopyWithPlaceholder()
+      changes: changes == const $CopyWithPlaceholder() || changes == null
           ? _value.changes
           // ignore: cast_nullable_to_non_nullable
           : changes as Map<String, Object>,
@@ -127,7 +134,8 @@ class _$AuditLogEntryCWProxyImpl implements _$AuditLogEntryCWProxy {
 }
 
 extension $AuditLogEntryCopyWith on AuditLogEntry {
-  /// Returns a callable class that can be used as follows: `instanceOfAuditLogEntry.copyWith(...)` or like so:`instanceOfAuditLogEntry.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAuditLogEntry.copyWith(...)` or `instanceOfAuditLogEntry.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AuditLogEntryCWProxy get copyWith => _$AuditLogEntryCWProxyImpl(this);
 }

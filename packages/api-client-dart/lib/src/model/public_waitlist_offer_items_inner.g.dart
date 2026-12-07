@@ -15,12 +15,14 @@ abstract class _$PublicWaitlistOfferItemsInnerCWProxy {
 
   PublicWaitlistOfferItemsInner price(Money price);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOfferItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOfferItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOfferItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicWaitlistOfferItemsInner call({
     String serviceName,
     String? staffName,
@@ -29,7 +31,8 @@ abstract class _$PublicWaitlistOfferItemsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicWaitlistOfferItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicWaitlistOfferItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicWaitlistOfferItemsInner.copyWith(...)` or call `instanceOfPublicWaitlistOfferItemsInner.copyWith.fieldName(value)` for a single field.
 class _$PublicWaitlistOfferItemsInnerCWProxyImpl
     implements _$PublicWaitlistOfferItemsInnerCWProxy {
   const _$PublicWaitlistOfferItemsInnerCWProxyImpl(this._value);
@@ -38,26 +41,28 @@ class _$PublicWaitlistOfferItemsInnerCWProxyImpl
 
   @override
   PublicWaitlistOfferItemsInner serviceName(String serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
   PublicWaitlistOfferItemsInner staffName(String? staffName) =>
-      this(staffName: staffName);
+      call(staffName: staffName);
 
   @override
   PublicWaitlistOfferItemsInner durationMinutes(int durationMinutes) =>
-      this(durationMinutes: durationMinutes);
+      call(durationMinutes: durationMinutes);
 
   @override
-  PublicWaitlistOfferItemsInner price(Money price) => this(price: price);
+  PublicWaitlistOfferItemsInner price(Money price) => call(price: price);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOfferItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOfferItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOfferItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicWaitlistOfferItemsInner call({
     Object? serviceName = const $CopyWithPlaceholder(),
     Object? staffName = const $CopyWithPlaceholder(),
@@ -65,7 +70,8 @@ class _$PublicWaitlistOfferItemsInnerCWProxyImpl
     Object? price = const $CopyWithPlaceholder(),
   }) {
     return PublicWaitlistOfferItemsInner(
-      serviceName: serviceName == const $CopyWithPlaceholder()
+      serviceName:
+          serviceName == const $CopyWithPlaceholder() || serviceName == null
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as String,
@@ -73,11 +79,13 @@ class _$PublicWaitlistOfferItemsInnerCWProxyImpl
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      durationMinutes: durationMinutes == const $CopyWithPlaceholder()
+      durationMinutes:
+          durationMinutes == const $CopyWithPlaceholder() ||
+              durationMinutes == null
           ? _value.durationMinutes
           // ignore: cast_nullable_to_non_nullable
           : durationMinutes as int,
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
@@ -87,7 +95,8 @@ class _$PublicWaitlistOfferItemsInnerCWProxyImpl
 
 extension $PublicWaitlistOfferItemsInnerCopyWith
     on PublicWaitlistOfferItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicWaitlistOfferItemsInner.copyWith(...)` or like so:`instanceOfPublicWaitlistOfferItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicWaitlistOfferItemsInner.copyWith(...)` or `instanceOfPublicWaitlistOfferItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicWaitlistOfferItemsInnerCWProxy get copyWith =>
       _$PublicWaitlistOfferItemsInnerCWProxyImpl(this);

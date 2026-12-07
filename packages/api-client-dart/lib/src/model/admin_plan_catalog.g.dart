@@ -13,12 +13,14 @@ abstract class _$AdminPlanCatalogCWProxy {
 
   AdminPlanCatalog version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanCatalog(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanCatalog(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanCatalog(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPlanCatalog call({
     List<AdminPlan> plans,
     AdminPlanCatalogRules rules,
@@ -26,43 +28,46 @@ abstract class _$AdminPlanCatalogCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPlanCatalog.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPlanCatalog.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPlanCatalog.copyWith(...)` or call `instanceOfAdminPlanCatalog.copyWith.fieldName(value)` for a single field.
 class _$AdminPlanCatalogCWProxyImpl implements _$AdminPlanCatalogCWProxy {
   const _$AdminPlanCatalogCWProxyImpl(this._value);
 
   final AdminPlanCatalog _value;
 
   @override
-  AdminPlanCatalog plans(List<AdminPlan> plans) => this(plans: plans);
+  AdminPlanCatalog plans(List<AdminPlan> plans) => call(plans: plans);
 
   @override
-  AdminPlanCatalog rules(AdminPlanCatalogRules rules) => this(rules: rules);
+  AdminPlanCatalog rules(AdminPlanCatalogRules rules) => call(rules: rules);
 
   @override
-  AdminPlanCatalog version(String version) => this(version: version);
+  AdminPlanCatalog version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanCatalog(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanCatalog(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanCatalog(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPlanCatalog call({
     Object? plans = const $CopyWithPlaceholder(),
     Object? rules = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return AdminPlanCatalog(
-      plans: plans == const $CopyWithPlaceholder()
+      plans: plans == const $CopyWithPlaceholder() || plans == null
           ? _value.plans
           // ignore: cast_nullable_to_non_nullable
           : plans as List<AdminPlan>,
-      rules: rules == const $CopyWithPlaceholder()
+      rules: rules == const $CopyWithPlaceholder() || rules == null
           ? _value.rules
           // ignore: cast_nullable_to_non_nullable
           : rules as AdminPlanCatalogRules,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -71,7 +76,8 @@ class _$AdminPlanCatalogCWProxyImpl implements _$AdminPlanCatalogCWProxy {
 }
 
 extension $AdminPlanCatalogCopyWith on AdminPlanCatalog {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPlanCatalog.copyWith(...)` or like so:`instanceOfAdminPlanCatalog.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPlanCatalog.copyWith(...)` or `instanceOfAdminPlanCatalog.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPlanCatalogCWProxy get copyWith => _$AdminPlanCatalogCWProxyImpl(this);
 }

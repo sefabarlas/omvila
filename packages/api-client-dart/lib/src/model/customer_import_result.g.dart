@@ -17,12 +17,14 @@ abstract class _$CustomerImportResultCWProxy {
 
   CustomerImportResult skipped(int skipped);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerImportResult call({
     String importId,
     CustomerImportResultStatusEnum status,
@@ -32,7 +34,8 @@ abstract class _$CustomerImportResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerImportResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerImportResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerImportResult.copyWith(...)` or call `instanceOfCustomerImportResult.copyWith.fieldName(value)` for a single field.
 class _$CustomerImportResultCWProxyImpl
     implements _$CustomerImportResultCWProxy {
   const _$CustomerImportResultCWProxyImpl(this._value);
@@ -40,28 +43,30 @@ class _$CustomerImportResultCWProxyImpl
   final CustomerImportResult _value;
 
   @override
-  CustomerImportResult importId(String importId) => this(importId: importId);
+  CustomerImportResult importId(String importId) => call(importId: importId);
 
   @override
   CustomerImportResult status(CustomerImportResultStatusEnum status) =>
-      this(status: status);
+      call(status: status);
 
   @override
-  CustomerImportResult created(int created) => this(created: created);
+  CustomerImportResult created(int created) => call(created: created);
 
   @override
-  CustomerImportResult merged(int merged) => this(merged: merged);
+  CustomerImportResult merged(int merged) => call(merged: merged);
 
   @override
-  CustomerImportResult skipped(int skipped) => this(skipped: skipped);
+  CustomerImportResult skipped(int skipped) => call(skipped: skipped);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerImportResult call({
     Object? importId = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
@@ -70,23 +75,23 @@ class _$CustomerImportResultCWProxyImpl
     Object? skipped = const $CopyWithPlaceholder(),
   }) {
     return CustomerImportResult(
-      importId: importId == const $CopyWithPlaceholder()
+      importId: importId == const $CopyWithPlaceholder() || importId == null
           ? _value.importId
           // ignore: cast_nullable_to_non_nullable
           : importId as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as CustomerImportResultStatusEnum,
-      created: created == const $CopyWithPlaceholder()
+      created: created == const $CopyWithPlaceholder() || created == null
           ? _value.created
           // ignore: cast_nullable_to_non_nullable
           : created as int,
-      merged: merged == const $CopyWithPlaceholder()
+      merged: merged == const $CopyWithPlaceholder() || merged == null
           ? _value.merged
           // ignore: cast_nullable_to_non_nullable
           : merged as int,
-      skipped: skipped == const $CopyWithPlaceholder()
+      skipped: skipped == const $CopyWithPlaceholder() || skipped == null
           ? _value.skipped
           // ignore: cast_nullable_to_non_nullable
           : skipped as int,
@@ -95,7 +100,8 @@ class _$CustomerImportResultCWProxyImpl
 }
 
 extension $CustomerImportResultCopyWith on CustomerImportResult {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerImportResult.copyWith(...)` or like so:`instanceOfCustomerImportResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerImportResult.copyWith(...)` or `instanceOfCustomerImportResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerImportResultCWProxy get copyWith =>
       _$CustomerImportResultCWProxyImpl(this);

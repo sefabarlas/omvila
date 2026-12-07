@@ -13,19 +13,22 @@ abstract class _$ManageOverviewWalkInsCWProxy {
     int? estimatedWaitMinutesForNew,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverviewWalkIns(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverviewWalkIns(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverviewWalkIns(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageOverviewWalkIns call({
     int waitingCount,
     int? estimatedWaitMinutesForNew,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageOverviewWalkIns.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageOverviewWalkIns.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageOverviewWalkIns.copyWith(...)` or call `instanceOfManageOverviewWalkIns.copyWith.fieldName(value)` for a single field.
 class _$ManageOverviewWalkInsCWProxyImpl
     implements _$ManageOverviewWalkInsCWProxy {
   const _$ManageOverviewWalkInsCWProxyImpl(this._value);
@@ -34,26 +37,29 @@ class _$ManageOverviewWalkInsCWProxyImpl
 
   @override
   ManageOverviewWalkIns waitingCount(int waitingCount) =>
-      this(waitingCount: waitingCount);
+      call(waitingCount: waitingCount);
 
   @override
   ManageOverviewWalkIns estimatedWaitMinutesForNew(
     int? estimatedWaitMinutesForNew,
-  ) => this(estimatedWaitMinutesForNew: estimatedWaitMinutesForNew);
+  ) => call(estimatedWaitMinutesForNew: estimatedWaitMinutesForNew);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverviewWalkIns(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverviewWalkIns(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverviewWalkIns(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageOverviewWalkIns call({
     Object? waitingCount = const $CopyWithPlaceholder(),
     Object? estimatedWaitMinutesForNew = const $CopyWithPlaceholder(),
   }) {
     return ManageOverviewWalkIns(
-      waitingCount: waitingCount == const $CopyWithPlaceholder()
+      waitingCount:
+          waitingCount == const $CopyWithPlaceholder() || waitingCount == null
           ? _value.waitingCount
           // ignore: cast_nullable_to_non_nullable
           : waitingCount as int,
@@ -67,7 +73,8 @@ class _$ManageOverviewWalkInsCWProxyImpl
 }
 
 extension $ManageOverviewWalkInsCopyWith on ManageOverviewWalkIns {
-  /// Returns a callable class that can be used as follows: `instanceOfManageOverviewWalkIns.copyWith(...)` or like so:`instanceOfManageOverviewWalkIns.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageOverviewWalkIns.copyWith(...)` or `instanceOfManageOverviewWalkIns.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageOverviewWalkInsCWProxy get copyWith =>
       _$ManageOverviewWalkInsCWProxyImpl(this);

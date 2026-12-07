@@ -15,12 +15,14 @@ abstract class _$NotificationSettingsUpdateTemplatesInnerCWProxy {
 
   NotificationSettingsUpdateTemplatesInner customBody(String? customBody);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationSettingsUpdateTemplatesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationSettingsUpdateTemplatesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationSettingsUpdateTemplatesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   NotificationSettingsUpdateTemplatesInner call({
     CustomerNotificationEvent eventCode,
     String? variant,
@@ -28,7 +30,8 @@ abstract class _$NotificationSettingsUpdateTemplatesInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfNotificationSettingsUpdateTemplatesInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfNotificationSettingsUpdateTemplatesInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfNotificationSettingsUpdateTemplatesInner.copyWith(...)` or call `instanceOfNotificationSettingsUpdateTemplatesInner.copyWith.fieldName(value)` for a single field.
 class _$NotificationSettingsUpdateTemplatesInnerCWProxyImpl
     implements _$NotificationSettingsUpdateTemplatesInnerCWProxy {
   const _$NotificationSettingsUpdateTemplatesInnerCWProxyImpl(this._value);
@@ -38,30 +41,32 @@ class _$NotificationSettingsUpdateTemplatesInnerCWProxyImpl
   @override
   NotificationSettingsUpdateTemplatesInner eventCode(
     CustomerNotificationEvent eventCode,
-  ) => this(eventCode: eventCode);
+  ) => call(eventCode: eventCode);
 
   @override
   NotificationSettingsUpdateTemplatesInner variant(String? variant) =>
-      this(variant: variant);
+      call(variant: variant);
 
   @override
   NotificationSettingsUpdateTemplatesInner customBody(String? customBody) =>
-      this(customBody: customBody);
+      call(customBody: customBody);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationSettingsUpdateTemplatesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationSettingsUpdateTemplatesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationSettingsUpdateTemplatesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   NotificationSettingsUpdateTemplatesInner call({
     Object? eventCode = const $CopyWithPlaceholder(),
     Object? variant = const $CopyWithPlaceholder(),
     Object? customBody = const $CopyWithPlaceholder(),
   }) {
     return NotificationSettingsUpdateTemplatesInner(
-      eventCode: eventCode == const $CopyWithPlaceholder()
+      eventCode: eventCode == const $CopyWithPlaceholder() || eventCode == null
           ? _value.eventCode
           // ignore: cast_nullable_to_non_nullable
           : eventCode as CustomerNotificationEvent,
@@ -79,7 +84,8 @@ class _$NotificationSettingsUpdateTemplatesInnerCWProxyImpl
 
 extension $NotificationSettingsUpdateTemplatesInnerCopyWith
     on NotificationSettingsUpdateTemplatesInner {
-  /// Returns a callable class that can be used as follows: `instanceOfNotificationSettingsUpdateTemplatesInner.copyWith(...)` or like so:`instanceOfNotificationSettingsUpdateTemplatesInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfNotificationSettingsUpdateTemplatesInner.copyWith(...)` or `instanceOfNotificationSettingsUpdateTemplatesInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$NotificationSettingsUpdateTemplatesInnerCWProxy get copyWith =>
       _$NotificationSettingsUpdateTemplatesInnerCWProxyImpl(this);

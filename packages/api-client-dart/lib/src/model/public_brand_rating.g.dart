@@ -11,44 +11,49 @@ abstract class _$PublicBrandRatingCWProxy {
 
   PublicBrandRating count(int count);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicBrandRating(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicBrandRating(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicBrandRating(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicBrandRating call({num average, int count});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicBrandRating.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicBrandRating.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicBrandRating.copyWith(...)` or call `instanceOfPublicBrandRating.copyWith.fieldName(value)` for a single field.
 class _$PublicBrandRatingCWProxyImpl implements _$PublicBrandRatingCWProxy {
   const _$PublicBrandRatingCWProxyImpl(this._value);
 
   final PublicBrandRating _value;
 
   @override
-  PublicBrandRating average(num average) => this(average: average);
+  PublicBrandRating average(num average) => call(average: average);
 
   @override
-  PublicBrandRating count(int count) => this(count: count);
+  PublicBrandRating count(int count) => call(count: count);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicBrandRating(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicBrandRating(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicBrandRating(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicBrandRating call({
     Object? average = const $CopyWithPlaceholder(),
     Object? count = const $CopyWithPlaceholder(),
   }) {
     return PublicBrandRating(
-      average: average == const $CopyWithPlaceholder()
+      average: average == const $CopyWithPlaceholder() || average == null
           ? _value.average
           // ignore: cast_nullable_to_non_nullable
           : average as num,
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
@@ -57,7 +62,8 @@ class _$PublicBrandRatingCWProxyImpl implements _$PublicBrandRatingCWProxy {
 }
 
 extension $PublicBrandRatingCopyWith on PublicBrandRating {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicBrandRating.copyWith(...)` or like so:`instanceOfPublicBrandRating.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicBrandRating.copyWith(...)` or `instanceOfPublicBrandRating.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicBrandRatingCWProxy get copyWith =>
       _$PublicBrandRatingCWProxyImpl(this);

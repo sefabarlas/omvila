@@ -13,16 +13,19 @@ abstract class _$PublicWaitlistOfferBrandCWProxy {
 
   PublicWaitlistOfferBrand logoUrl(String? logoUrl);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOfferBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOfferBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOfferBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicWaitlistOfferBrand call({String name, String slug, String? logoUrl});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicWaitlistOfferBrand.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicWaitlistOfferBrand.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicWaitlistOfferBrand.copyWith(...)` or call `instanceOfPublicWaitlistOfferBrand.copyWith.fieldName(value)` for a single field.
 class _$PublicWaitlistOfferBrandCWProxyImpl
     implements _$PublicWaitlistOfferBrandCWProxy {
   const _$PublicWaitlistOfferBrandCWProxyImpl(this._value);
@@ -30,32 +33,34 @@ class _$PublicWaitlistOfferBrandCWProxyImpl
   final PublicWaitlistOfferBrand _value;
 
   @override
-  PublicWaitlistOfferBrand name(String name) => this(name: name);
+  PublicWaitlistOfferBrand name(String name) => call(name: name);
 
   @override
-  PublicWaitlistOfferBrand slug(String slug) => this(slug: slug);
+  PublicWaitlistOfferBrand slug(String slug) => call(slug: slug);
 
   @override
-  PublicWaitlistOfferBrand logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+  PublicWaitlistOfferBrand logoUrl(String? logoUrl) => call(logoUrl: logoUrl);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOfferBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOfferBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOfferBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicWaitlistOfferBrand call({
     Object? name = const $CopyWithPlaceholder(),
     Object? slug = const $CopyWithPlaceholder(),
     Object? logoUrl = const $CopyWithPlaceholder(),
   }) {
     return PublicWaitlistOfferBrand(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
@@ -68,7 +73,8 @@ class _$PublicWaitlistOfferBrandCWProxyImpl
 }
 
 extension $PublicWaitlistOfferBrandCopyWith on PublicWaitlistOfferBrand {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicWaitlistOfferBrand.copyWith(...)` or like so:`instanceOfPublicWaitlistOfferBrand.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicWaitlistOfferBrand.copyWith(...)` or `instanceOfPublicWaitlistOfferBrand.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicWaitlistOfferBrandCWProxy get copyWith =>
       _$PublicWaitlistOfferBrandCWProxyImpl(this);

@@ -27,12 +27,14 @@ abstract class _$AdminAttentionBrandCWProxy {
 
   AdminAttentionBrand appointmentsThisMonth(int appointmentsThisMonth);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminAttentionBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminAttentionBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminAttentionBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminAttentionBrand call({
     String brandId,
     String brandName,
@@ -47,55 +49,58 @@ abstract class _$AdminAttentionBrandCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminAttentionBrand.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminAttentionBrand.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminAttentionBrand.copyWith(...)` or call `instanceOfAdminAttentionBrand.copyWith.fieldName(value)` for a single field.
 class _$AdminAttentionBrandCWProxyImpl implements _$AdminAttentionBrandCWProxy {
   const _$AdminAttentionBrandCWProxyImpl(this._value);
 
   final AdminAttentionBrand _value;
 
   @override
-  AdminAttentionBrand brandId(String brandId) => this(brandId: brandId);
+  AdminAttentionBrand brandId(String brandId) => call(brandId: brandId);
 
   @override
-  AdminAttentionBrand brandName(String brandName) => this(brandName: brandName);
+  AdminAttentionBrand brandName(String brandName) => call(brandName: brandName);
 
   @override
   AdminAttentionBrand industryCode(IndustryCode industryCode) =>
-      this(industryCode: industryCode);
+      call(industryCode: industryCode);
 
   @override
-  AdminAttentionBrand city(String? city) => this(city: city);
+  AdminAttentionBrand city(String? city) => call(city: city);
 
   @override
-  AdminAttentionBrand planName(String planName) => this(planName: planName);
+  AdminAttentionBrand planName(String planName) => call(planName: planName);
 
   @override
   AdminAttentionBrand reason(AdminAttentionBrandReasonEnum reason) =>
-      this(reason: reason);
+      call(reason: reason);
 
   @override
   AdminAttentionBrand pastDueDays(int? pastDueDays) =>
-      this(pastDueDays: pastDueDays);
+      call(pastDueDays: pastDueDays);
 
   @override
   AdminAttentionBrand trialDaysLeft(int? trialDaysLeft) =>
-      this(trialDaysLeft: trialDaysLeft);
+      call(trialDaysLeft: trialDaysLeft);
 
   @override
   AdminAttentionBrand branchCount(int branchCount) =>
-      this(branchCount: branchCount);
+      call(branchCount: branchCount);
 
   @override
   AdminAttentionBrand appointmentsThisMonth(int appointmentsThisMonth) =>
-      this(appointmentsThisMonth: appointmentsThisMonth);
+      call(appointmentsThisMonth: appointmentsThisMonth);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminAttentionBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminAttentionBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminAttentionBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminAttentionBrand call({
     Object? brandId = const $CopyWithPlaceholder(),
     Object? brandName = const $CopyWithPlaceholder(),
@@ -109,15 +114,16 @@ class _$AdminAttentionBrandCWProxyImpl implements _$AdminAttentionBrandCWProxy {
     Object? appointmentsThisMonth = const $CopyWithPlaceholder(),
   }) {
     return AdminAttentionBrand(
-      brandId: brandId == const $CopyWithPlaceholder()
+      brandId: brandId == const $CopyWithPlaceholder() || brandId == null
           ? _value.brandId
           // ignore: cast_nullable_to_non_nullable
           : brandId as String,
-      brandName: brandName == const $CopyWithPlaceholder()
+      brandName: brandName == const $CopyWithPlaceholder() || brandName == null
           ? _value.brandName
           // ignore: cast_nullable_to_non_nullable
           : brandName as String,
-      industryCode: industryCode == const $CopyWithPlaceholder()
+      industryCode:
+          industryCode == const $CopyWithPlaceholder() || industryCode == null
           ? _value.industryCode
           // ignore: cast_nullable_to_non_nullable
           : industryCode as IndustryCode,
@@ -125,11 +131,11 @@ class _$AdminAttentionBrandCWProxyImpl implements _$AdminAttentionBrandCWProxy {
           ? _value.city
           // ignore: cast_nullable_to_non_nullable
           : city as String?,
-      planName: planName == const $CopyWithPlaceholder()
+      planName: planName == const $CopyWithPlaceholder() || planName == null
           ? _value.planName
           // ignore: cast_nullable_to_non_nullable
           : planName as String,
-      reason: reason == const $CopyWithPlaceholder()
+      reason: reason == const $CopyWithPlaceholder() || reason == null
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as AdminAttentionBrandReasonEnum,
@@ -141,12 +147,14 @@ class _$AdminAttentionBrandCWProxyImpl implements _$AdminAttentionBrandCWProxy {
           ? _value.trialDaysLeft
           // ignore: cast_nullable_to_non_nullable
           : trialDaysLeft as int?,
-      branchCount: branchCount == const $CopyWithPlaceholder()
+      branchCount:
+          branchCount == const $CopyWithPlaceholder() || branchCount == null
           ? _value.branchCount
           // ignore: cast_nullable_to_non_nullable
           : branchCount as int,
       appointmentsThisMonth:
-          appointmentsThisMonth == const $CopyWithPlaceholder()
+          appointmentsThisMonth == const $CopyWithPlaceholder() ||
+              appointmentsThisMonth == null
           ? _value.appointmentsThisMonth
           // ignore: cast_nullable_to_non_nullable
           : appointmentsThisMonth as int,
@@ -155,7 +163,8 @@ class _$AdminAttentionBrandCWProxyImpl implements _$AdminAttentionBrandCWProxy {
 }
 
 extension $AdminAttentionBrandCopyWith on AdminAttentionBrand {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminAttentionBrand.copyWith(...)` or like so:`instanceOfAdminAttentionBrand.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminAttentionBrand.copyWith(...)` or `instanceOfAdminAttentionBrand.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminAttentionBrandCWProxy get copyWith =>
       _$AdminAttentionBrandCWProxyImpl(this);

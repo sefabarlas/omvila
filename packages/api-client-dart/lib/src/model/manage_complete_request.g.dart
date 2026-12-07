@@ -13,19 +13,22 @@ abstract class _$ManageCompleteRequestCWProxy {
     List<PackageRedemptionRequest>? packageRedemptions,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCompleteRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCompleteRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCompleteRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageCompleteRequest call({
     List<CompletionPayment> payments,
     List<PackageRedemptionRequest>? packageRedemptions,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageCompleteRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageCompleteRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageCompleteRequest.copyWith(...)` or call `instanceOfManageCompleteRequest.copyWith.fieldName(value)` for a single field.
 class _$ManageCompleteRequestCWProxyImpl
     implements _$ManageCompleteRequestCWProxy {
   const _$ManageCompleteRequestCWProxyImpl(this._value);
@@ -34,26 +37,28 @@ class _$ManageCompleteRequestCWProxyImpl
 
   @override
   ManageCompleteRequest payments(List<CompletionPayment> payments) =>
-      this(payments: payments);
+      call(payments: payments);
 
   @override
   ManageCompleteRequest packageRedemptions(
     List<PackageRedemptionRequest>? packageRedemptions,
-  ) => this(packageRedemptions: packageRedemptions);
+  ) => call(packageRedemptions: packageRedemptions);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCompleteRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCompleteRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCompleteRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageCompleteRequest call({
     Object? payments = const $CopyWithPlaceholder(),
     Object? packageRedemptions = const $CopyWithPlaceholder(),
   }) {
     return ManageCompleteRequest(
-      payments: payments == const $CopyWithPlaceholder()
+      payments: payments == const $CopyWithPlaceholder() || payments == null
           ? _value.payments
           // ignore: cast_nullable_to_non_nullable
           : payments as List<CompletionPayment>,
@@ -66,7 +71,8 @@ class _$ManageCompleteRequestCWProxyImpl
 }
 
 extension $ManageCompleteRequestCopyWith on ManageCompleteRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfManageCompleteRequest.copyWith(...)` or like so:`instanceOfManageCompleteRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageCompleteRequest.copyWith(...)` or `instanceOfManageCompleteRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageCompleteRequestCWProxy get copyWith =>
       _$ManageCompleteRequestCWProxyImpl(this);

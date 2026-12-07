@@ -11,16 +11,19 @@ abstract class _$SubscriptionDetailStaffCWProxy {
 
   SubscriptionDetailStaff limit(int? limit);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionDetailStaff(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionDetailStaff(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionDetailStaff(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SubscriptionDetailStaff call({int count, int? limit});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSubscriptionDetailStaff.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSubscriptionDetailStaff.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSubscriptionDetailStaff.copyWith(...)` or call `instanceOfSubscriptionDetailStaff.copyWith.fieldName(value)` for a single field.
 class _$SubscriptionDetailStaffCWProxyImpl
     implements _$SubscriptionDetailStaffCWProxy {
   const _$SubscriptionDetailStaffCWProxyImpl(this._value);
@@ -28,24 +31,26 @@ class _$SubscriptionDetailStaffCWProxyImpl
   final SubscriptionDetailStaff _value;
 
   @override
-  SubscriptionDetailStaff count(int count) => this(count: count);
+  SubscriptionDetailStaff count(int count) => call(count: count);
 
   @override
-  SubscriptionDetailStaff limit(int? limit) => this(limit: limit);
+  SubscriptionDetailStaff limit(int? limit) => call(limit: limit);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionDetailStaff(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionDetailStaff(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionDetailStaff(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SubscriptionDetailStaff call({
     Object? count = const $CopyWithPlaceholder(),
     Object? limit = const $CopyWithPlaceholder(),
   }) {
     return SubscriptionDetailStaff(
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
@@ -58,7 +63,8 @@ class _$SubscriptionDetailStaffCWProxyImpl
 }
 
 extension $SubscriptionDetailStaffCopyWith on SubscriptionDetailStaff {
-  /// Returns a callable class that can be used as follows: `instanceOfSubscriptionDetailStaff.copyWith(...)` or like so:`instanceOfSubscriptionDetailStaff.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSubscriptionDetailStaff.copyWith(...)` or `instanceOfSubscriptionDetailStaff.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SubscriptionDetailStaffCWProxy get copyWith =>
       _$SubscriptionDetailStaffCWProxyImpl(this);

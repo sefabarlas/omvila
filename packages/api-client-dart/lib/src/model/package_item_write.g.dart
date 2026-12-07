@@ -11,45 +11,51 @@ abstract class _$PackageItemWriteCWProxy {
 
   PackageItemWrite sessionCount(int sessionCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageItemWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageItemWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageItemWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageItemWrite call({String serviceId, int sessionCount});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageItemWrite.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageItemWrite.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageItemWrite.copyWith(...)` or call `instanceOfPackageItemWrite.copyWith.fieldName(value)` for a single field.
 class _$PackageItemWriteCWProxyImpl implements _$PackageItemWriteCWProxy {
   const _$PackageItemWriteCWProxyImpl(this._value);
 
   final PackageItemWrite _value;
 
   @override
-  PackageItemWrite serviceId(String serviceId) => this(serviceId: serviceId);
+  PackageItemWrite serviceId(String serviceId) => call(serviceId: serviceId);
 
   @override
   PackageItemWrite sessionCount(int sessionCount) =>
-      this(sessionCount: sessionCount);
+      call(sessionCount: sessionCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageItemWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageItemWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageItemWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageItemWrite call({
     Object? serviceId = const $CopyWithPlaceholder(),
     Object? sessionCount = const $CopyWithPlaceholder(),
   }) {
     return PackageItemWrite(
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
-      sessionCount: sessionCount == const $CopyWithPlaceholder()
+      sessionCount:
+          sessionCount == const $CopyWithPlaceholder() || sessionCount == null
           ? _value.sessionCount
           // ignore: cast_nullable_to_non_nullable
           : sessionCount as int,
@@ -58,7 +64,8 @@ class _$PackageItemWriteCWProxyImpl implements _$PackageItemWriteCWProxy {
 }
 
 extension $PackageItemWriteCopyWith on PackageItemWrite {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageItemWrite.copyWith(...)` or like so:`instanceOfPackageItemWrite.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageItemWrite.copyWith(...)` or `instanceOfPackageItemWrite.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageItemWriteCWProxy get copyWith => _$PackageItemWriteCWProxyImpl(this);
 }
