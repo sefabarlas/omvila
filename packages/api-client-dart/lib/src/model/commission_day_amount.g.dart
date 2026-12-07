@@ -11,45 +11,51 @@ abstract class _$CommissionDayAmountCWProxy {
 
   CommissionDayAmount amountMinor(int amountMinor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CommissionDayAmount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommissionDayAmount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CommissionDayAmount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CommissionDayAmount call({DateTime date, int amountMinor});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCommissionDayAmount.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCommissionDayAmount.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCommissionDayAmount.copyWith(...)` or call `instanceOfCommissionDayAmount.copyWith.fieldName(value)` for a single field.
 class _$CommissionDayAmountCWProxyImpl implements _$CommissionDayAmountCWProxy {
   const _$CommissionDayAmountCWProxyImpl(this._value);
 
   final CommissionDayAmount _value;
 
   @override
-  CommissionDayAmount date(DateTime date) => this(date: date);
+  CommissionDayAmount date(DateTime date) => call(date: date);
 
   @override
   CommissionDayAmount amountMinor(int amountMinor) =>
-      this(amountMinor: amountMinor);
+      call(amountMinor: amountMinor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CommissionDayAmount(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommissionDayAmount(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CommissionDayAmount(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CommissionDayAmount call({
     Object? date = const $CopyWithPlaceholder(),
     Object? amountMinor = const $CopyWithPlaceholder(),
   }) {
     return CommissionDayAmount(
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      amountMinor: amountMinor == const $CopyWithPlaceholder()
+      amountMinor:
+          amountMinor == const $CopyWithPlaceholder() || amountMinor == null
           ? _value.amountMinor
           // ignore: cast_nullable_to_non_nullable
           : amountMinor as int,
@@ -58,7 +64,8 @@ class _$CommissionDayAmountCWProxyImpl implements _$CommissionDayAmountCWProxy {
 }
 
 extension $CommissionDayAmountCopyWith on CommissionDayAmount {
-  /// Returns a callable class that can be used as follows: `instanceOfCommissionDayAmount.copyWith(...)` or like so:`instanceOfCommissionDayAmount.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCommissionDayAmount.copyWith(...)` or `instanceOfCommissionDayAmount.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CommissionDayAmountCWProxy get copyWith =>
       _$CommissionDayAmountCWProxyImpl(this);

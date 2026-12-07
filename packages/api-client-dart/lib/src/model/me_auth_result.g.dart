@@ -15,12 +15,14 @@ abstract class _$MeAuthResultCWProxy {
 
   MeAuthResult isNewAccount(bool isNewAccount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAuthResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAuthResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAuthResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeAuthResult call({
     String accessToken,
     int expiresInSeconds,
@@ -29,7 +31,8 @@ abstract class _$MeAuthResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeAuthResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeAuthResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeAuthResult.copyWith(...)` or call `instanceOfMeAuthResult.copyWith.fieldName(value)` for a single field.
 class _$MeAuthResultCWProxyImpl implements _$MeAuthResultCWProxy {
   const _$MeAuthResultCWProxyImpl(this._value);
 
@@ -37,27 +40,29 @@ class _$MeAuthResultCWProxyImpl implements _$MeAuthResultCWProxy {
 
   @override
   MeAuthResult accessToken(String accessToken) =>
-      this(accessToken: accessToken);
+      call(accessToken: accessToken);
 
   @override
   MeAuthResult expiresInSeconds(int expiresInSeconds) =>
-      this(expiresInSeconds: expiresInSeconds);
+      call(expiresInSeconds: expiresInSeconds);
 
   @override
   MeAuthResult refreshToken(String refreshToken) =>
-      this(refreshToken: refreshToken);
+      call(refreshToken: refreshToken);
 
   @override
   MeAuthResult isNewAccount(bool isNewAccount) =>
-      this(isNewAccount: isNewAccount);
+      call(isNewAccount: isNewAccount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAuthResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAuthResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAuthResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeAuthResult call({
     Object? accessToken = const $CopyWithPlaceholder(),
     Object? expiresInSeconds = const $CopyWithPlaceholder(),
@@ -65,19 +70,24 @@ class _$MeAuthResultCWProxyImpl implements _$MeAuthResultCWProxy {
     Object? isNewAccount = const $CopyWithPlaceholder(),
   }) {
     return MeAuthResult(
-      accessToken: accessToken == const $CopyWithPlaceholder()
+      accessToken:
+          accessToken == const $CopyWithPlaceholder() || accessToken == null
           ? _value.accessToken
           // ignore: cast_nullable_to_non_nullable
           : accessToken as String,
-      expiresInSeconds: expiresInSeconds == const $CopyWithPlaceholder()
+      expiresInSeconds:
+          expiresInSeconds == const $CopyWithPlaceholder() ||
+              expiresInSeconds == null
           ? _value.expiresInSeconds
           // ignore: cast_nullable_to_non_nullable
           : expiresInSeconds as int,
-      refreshToken: refreshToken == const $CopyWithPlaceholder()
+      refreshToken:
+          refreshToken == const $CopyWithPlaceholder() || refreshToken == null
           ? _value.refreshToken
           // ignore: cast_nullable_to_non_nullable
           : refreshToken as String,
-      isNewAccount: isNewAccount == const $CopyWithPlaceholder()
+      isNewAccount:
+          isNewAccount == const $CopyWithPlaceholder() || isNewAccount == null
           ? _value.isNewAccount
           // ignore: cast_nullable_to_non_nullable
           : isNewAccount as bool,
@@ -86,7 +96,8 @@ class _$MeAuthResultCWProxyImpl implements _$MeAuthResultCWProxy {
 }
 
 extension $MeAuthResultCopyWith on MeAuthResult {
-  /// Returns a callable class that can be used as follows: `instanceOfMeAuthResult.copyWith(...)` or like so:`instanceOfMeAuthResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeAuthResult.copyWith(...)` or `instanceOfMeAuthResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeAuthResultCWProxy get copyWith => _$MeAuthResultCWProxyImpl(this);
 }

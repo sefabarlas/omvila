@@ -11,45 +11,50 @@ abstract class _$ManageOtpRequestCWProxy {
 
   ManageOtpRequest purpose(ManageOtpRequestPurposeEnum purpose);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOtpRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOtpRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOtpRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageOtpRequest call({String phone, ManageOtpRequestPurposeEnum purpose});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageOtpRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageOtpRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageOtpRequest.copyWith(...)` or call `instanceOfManageOtpRequest.copyWith.fieldName(value)` for a single field.
 class _$ManageOtpRequestCWProxyImpl implements _$ManageOtpRequestCWProxy {
   const _$ManageOtpRequestCWProxyImpl(this._value);
 
   final ManageOtpRequest _value;
 
   @override
-  ManageOtpRequest phone(String phone) => this(phone: phone);
+  ManageOtpRequest phone(String phone) => call(phone: phone);
 
   @override
   ManageOtpRequest purpose(ManageOtpRequestPurposeEnum purpose) =>
-      this(purpose: purpose);
+      call(purpose: purpose);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOtpRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOtpRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOtpRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageOtpRequest call({
     Object? phone = const $CopyWithPlaceholder(),
     Object? purpose = const $CopyWithPlaceholder(),
   }) {
     return ManageOtpRequest(
-      phone: phone == const $CopyWithPlaceholder()
+      phone: phone == const $CopyWithPlaceholder() || phone == null
           ? _value.phone
           // ignore: cast_nullable_to_non_nullable
           : phone as String,
-      purpose: purpose == const $CopyWithPlaceholder()
+      purpose: purpose == const $CopyWithPlaceholder() || purpose == null
           ? _value.purpose
           // ignore: cast_nullable_to_non_nullable
           : purpose as ManageOtpRequestPurposeEnum,
@@ -58,7 +63,8 @@ class _$ManageOtpRequestCWProxyImpl implements _$ManageOtpRequestCWProxy {
 }
 
 extension $ManageOtpRequestCopyWith on ManageOtpRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfManageOtpRequest.copyWith(...)` or like so:`instanceOfManageOtpRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageOtpRequest.copyWith(...)` or `instanceOfManageOtpRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageOtpRequestCWProxy get copyWith => _$ManageOtpRequestCWProxyImpl(this);
 }

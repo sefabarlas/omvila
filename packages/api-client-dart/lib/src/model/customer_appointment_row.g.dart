@@ -29,12 +29,14 @@ abstract class _$CustomerAppointmentRowCWProxy {
 
   CustomerAppointmentRow payable(Money? payable);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerAppointmentRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerAppointmentRow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerAppointmentRow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerAppointmentRow call({
     String appointmentId,
     String branchId,
@@ -50,7 +52,8 @@ abstract class _$CustomerAppointmentRowCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerAppointmentRow.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerAppointmentRow.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerAppointmentRow.copyWith(...)` or call `instanceOfCustomerAppointmentRow.copyWith.fieldName(value)` for a single field.
 class _$CustomerAppointmentRowCWProxyImpl
     implements _$CustomerAppointmentRowCWProxy {
   const _$CustomerAppointmentRowCWProxyImpl(this._value);
@@ -59,52 +62,54 @@ class _$CustomerAppointmentRowCWProxyImpl
 
   @override
   CustomerAppointmentRow appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
-  CustomerAppointmentRow branchId(String branchId) => this(branchId: branchId);
+  CustomerAppointmentRow branchId(String branchId) => call(branchId: branchId);
 
   @override
   CustomerAppointmentRow startUtc(DateTime startUtc) =>
-      this(startUtc: startUtc);
+      call(startUtc: startUtc);
 
   @override
   CustomerAppointmentRow status(AppointmentStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   CustomerAppointmentRow displayStatus(DisplayStatus displayStatus) =>
-      this(displayStatus: displayStatus);
+      call(displayStatus: displayStatus);
 
   @override
   CustomerAppointmentRow serviceNames(List<String> serviceNames) =>
-      this(serviceNames: serviceNames);
+      call(serviceNames: serviceNames);
 
   @override
   CustomerAppointmentRow items(List<CustomerAppointmentRowItem>? items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   CustomerAppointmentRow staffNames(List<String> staffNames) =>
-      this(staffNames: staffNames);
+      call(staffNames: staffNames);
 
   @override
   CustomerAppointmentRow staffIds(List<String>? staffIds) =>
-      this(staffIds: staffIds);
+      call(staffIds: staffIds);
 
   @override
-  CustomerAppointmentRow total(Money total) => this(total: total);
+  CustomerAppointmentRow total(Money total) => call(total: total);
 
   @override
-  CustomerAppointmentRow payable(Money? payable) => this(payable: payable);
+  CustomerAppointmentRow payable(Money? payable) => call(payable: payable);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerAppointmentRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerAppointmentRow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerAppointmentRow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerAppointmentRow call({
     Object? appointmentId = const $CopyWithPlaceholder(),
     Object? branchId = const $CopyWithPlaceholder(),
@@ -119,27 +124,30 @@ class _$CustomerAppointmentRowCWProxyImpl
     Object? payable = const $CopyWithPlaceholder(),
   }) {
     return CustomerAppointmentRow(
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as AppointmentStatus,
-      displayStatus: displayStatus == const $CopyWithPlaceholder()
+      displayStatus:
+          displayStatus == const $CopyWithPlaceholder() || displayStatus == null
           ? _value.displayStatus
           // ignore: cast_nullable_to_non_nullable
           : displayStatus as DisplayStatus,
-      serviceNames: serviceNames == const $CopyWithPlaceholder()
+      serviceNames:
+          serviceNames == const $CopyWithPlaceholder() || serviceNames == null
           ? _value.serviceNames
           // ignore: cast_nullable_to_non_nullable
           : serviceNames as List<String>,
@@ -147,7 +155,8 @@ class _$CustomerAppointmentRowCWProxyImpl
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<CustomerAppointmentRowItem>?,
-      staffNames: staffNames == const $CopyWithPlaceholder()
+      staffNames:
+          staffNames == const $CopyWithPlaceholder() || staffNames == null
           ? _value.staffNames
           // ignore: cast_nullable_to_non_nullable
           : staffNames as List<String>,
@@ -155,7 +164,7 @@ class _$CustomerAppointmentRowCWProxyImpl
           ? _value.staffIds
           // ignore: cast_nullable_to_non_nullable
           : staffIds as List<String>?,
-      total: total == const $CopyWithPlaceholder()
+      total: total == const $CopyWithPlaceholder() || total == null
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
           : total as Money,
@@ -168,7 +177,8 @@ class _$CustomerAppointmentRowCWProxyImpl
 }
 
 extension $CustomerAppointmentRowCopyWith on CustomerAppointmentRow {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerAppointmentRow.copyWith(...)` or like so:`instanceOfCustomerAppointmentRow.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerAppointmentRow.copyWith(...)` or `instanceOfCustomerAppointmentRow.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerAppointmentRowCWProxy get copyWith =>
       _$CustomerAppointmentRowCWProxyImpl(this);

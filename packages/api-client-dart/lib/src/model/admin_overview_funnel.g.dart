@@ -17,12 +17,14 @@ abstract class _$AdminOverviewFunnelCWProxy {
 
   AdminOverviewFunnel firstOnlineAppointment(int firstOnlineAppointment);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverviewFunnel(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverviewFunnel(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverviewFunnel(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminOverviewFunnel call({
     int windowDays,
     int signedUp,
@@ -32,7 +34,8 @@ abstract class _$AdminOverviewFunnelCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminOverviewFunnel.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminOverviewFunnel.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminOverviewFunnel.copyWith(...)` or call `instanceOfAdminOverviewFunnel.copyWith.fieldName(value)` for a single field.
 class _$AdminOverviewFunnelCWProxyImpl implements _$AdminOverviewFunnelCWProxy {
   const _$AdminOverviewFunnelCWProxyImpl(this._value);
 
@@ -40,30 +43,32 @@ class _$AdminOverviewFunnelCWProxyImpl implements _$AdminOverviewFunnelCWProxy {
 
   @override
   AdminOverviewFunnel windowDays(int windowDays) =>
-      this(windowDays: windowDays);
+      call(windowDays: windowDays);
 
   @override
-  AdminOverviewFunnel signedUp(int signedUp) => this(signedUp: signedUp);
+  AdminOverviewFunnel signedUp(int signedUp) => call(signedUp: signedUp);
 
   @override
   AdminOverviewFunnel addedServices(int addedServices) =>
-      this(addedServices: addedServices);
+      call(addedServices: addedServices);
 
   @override
   AdminOverviewFunnel setWorkingHours(int setWorkingHours) =>
-      this(setWorkingHours: setWorkingHours);
+      call(setWorkingHours: setWorkingHours);
 
   @override
   AdminOverviewFunnel firstOnlineAppointment(int firstOnlineAppointment) =>
-      this(firstOnlineAppointment: firstOnlineAppointment);
+      call(firstOnlineAppointment: firstOnlineAppointment);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverviewFunnel(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverviewFunnel(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverviewFunnel(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminOverviewFunnel call({
     Object? windowDays = const $CopyWithPlaceholder(),
     Object? signedUp = const $CopyWithPlaceholder(),
@@ -72,24 +77,29 @@ class _$AdminOverviewFunnelCWProxyImpl implements _$AdminOverviewFunnelCWProxy {
     Object? firstOnlineAppointment = const $CopyWithPlaceholder(),
   }) {
     return AdminOverviewFunnel(
-      windowDays: windowDays == const $CopyWithPlaceholder()
+      windowDays:
+          windowDays == const $CopyWithPlaceholder() || windowDays == null
           ? _value.windowDays
           // ignore: cast_nullable_to_non_nullable
           : windowDays as int,
-      signedUp: signedUp == const $CopyWithPlaceholder()
+      signedUp: signedUp == const $CopyWithPlaceholder() || signedUp == null
           ? _value.signedUp
           // ignore: cast_nullable_to_non_nullable
           : signedUp as int,
-      addedServices: addedServices == const $CopyWithPlaceholder()
+      addedServices:
+          addedServices == const $CopyWithPlaceholder() || addedServices == null
           ? _value.addedServices
           // ignore: cast_nullable_to_non_nullable
           : addedServices as int,
-      setWorkingHours: setWorkingHours == const $CopyWithPlaceholder()
+      setWorkingHours:
+          setWorkingHours == const $CopyWithPlaceholder() ||
+              setWorkingHours == null
           ? _value.setWorkingHours
           // ignore: cast_nullable_to_non_nullable
           : setWorkingHours as int,
       firstOnlineAppointment:
-          firstOnlineAppointment == const $CopyWithPlaceholder()
+          firstOnlineAppointment == const $CopyWithPlaceholder() ||
+              firstOnlineAppointment == null
           ? _value.firstOnlineAppointment
           // ignore: cast_nullable_to_non_nullable
           : firstOnlineAppointment as int,
@@ -98,7 +108,8 @@ class _$AdminOverviewFunnelCWProxyImpl implements _$AdminOverviewFunnelCWProxy {
 }
 
 extension $AdminOverviewFunnelCopyWith on AdminOverviewFunnel {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminOverviewFunnel.copyWith(...)` or like so:`instanceOfAdminOverviewFunnel.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminOverviewFunnel.copyWith(...)` or `instanceOfAdminOverviewFunnel.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminOverviewFunnelCWProxy get copyWith =>
       _$AdminOverviewFunnelCWProxyImpl(this);

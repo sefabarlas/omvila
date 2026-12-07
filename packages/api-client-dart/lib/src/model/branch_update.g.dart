@@ -31,12 +31,14 @@ abstract class _$BranchUpdateCWProxy {
 
   BranchUpdate isActive(bool? isActive);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BranchUpdate call({
     String? name,
     String? addressLine,
@@ -52,55 +54,58 @@ abstract class _$BranchUpdateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBranchUpdate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBranchUpdate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBranchUpdate.copyWith(...)` or call `instanceOfBranchUpdate.copyWith.fieldName(value)` for a single field.
 class _$BranchUpdateCWProxyImpl implements _$BranchUpdateCWProxy {
   const _$BranchUpdateCWProxyImpl(this._value);
 
   final BranchUpdate _value;
 
   @override
-  BranchUpdate name(String? name) => this(name: name);
+  BranchUpdate name(String? name) => call(name: name);
 
   @override
   BranchUpdate addressLine(String? addressLine) =>
-      this(addressLine: addressLine);
+      call(addressLine: addressLine);
 
   @override
-  BranchUpdate district(String? district) => this(district: district);
+  BranchUpdate district(String? district) => call(district: district);
 
   @override
-  BranchUpdate city(String? city) => this(city: city);
+  BranchUpdate city(String? city) => call(city: city);
 
   @override
-  BranchUpdate postalCode(String? postalCode) => this(postalCode: postalCode);
+  BranchUpdate postalCode(String? postalCode) => call(postalCode: postalCode);
 
   @override
-  BranchUpdate latitude(num? latitude) => this(latitude: latitude);
+  BranchUpdate latitude(num? latitude) => call(latitude: latitude);
 
   @override
-  BranchUpdate longitude(num? longitude) => this(longitude: longitude);
+  BranchUpdate longitude(num? longitude) => call(longitude: longitude);
 
   @override
-  BranchUpdate phone(String? phone) => this(phone: phone);
+  BranchUpdate phone(String? phone) => call(phone: phone);
 
   @override
-  BranchUpdate email(String? email) => this(email: email);
+  BranchUpdate email(String? email) => call(email: email);
 
   @override
   BranchUpdate slotIntervalMinutes(
     BranchUpdateSlotIntervalMinutesEnum? slotIntervalMinutes,
-  ) => this(slotIntervalMinutes: slotIntervalMinutes);
+  ) => call(slotIntervalMinutes: slotIntervalMinutes);
 
   @override
-  BranchUpdate isActive(bool? isActive) => this(isActive: isActive);
+  BranchUpdate isActive(bool? isActive) => call(isActive: isActive);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BranchUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BranchUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BranchUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BranchUpdate call({
     Object? name = const $CopyWithPlaceholder(),
     Object? addressLine = const $CopyWithPlaceholder(),
@@ -164,7 +169,8 @@ class _$BranchUpdateCWProxyImpl implements _$BranchUpdateCWProxy {
 }
 
 extension $BranchUpdateCopyWith on BranchUpdate {
-  /// Returns a callable class that can be used as follows: `instanceOfBranchUpdate.copyWith(...)` or like so:`instanceOfBranchUpdate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBranchUpdate.copyWith(...)` or `instanceOfBranchUpdate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BranchUpdateCWProxy get copyWith => _$BranchUpdateCWProxyImpl(this);
 }

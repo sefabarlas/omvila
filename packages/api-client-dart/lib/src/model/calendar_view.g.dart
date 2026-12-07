@@ -23,12 +23,14 @@ abstract class _$CalendarViewCWProxy {
 
   CalendarView timeOffs(List<TimeOff> timeOffs);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CalendarView call({
     String branchId,
     String timeZone,
@@ -41,44 +43,47 @@ abstract class _$CalendarViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCalendarView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCalendarView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCalendarView.copyWith(...)` or call `instanceOfCalendarView.copyWith.fieldName(value)` for a single field.
 class _$CalendarViewCWProxyImpl implements _$CalendarViewCWProxy {
   const _$CalendarViewCWProxyImpl(this._value);
 
   final CalendarView _value;
 
   @override
-  CalendarView branchId(String branchId) => this(branchId: branchId);
+  CalendarView branchId(String branchId) => call(branchId: branchId);
 
   @override
-  CalendarView timeZone(String timeZone) => this(timeZone: timeZone);
+  CalendarView timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
-  CalendarView from(DateTime from) => this(from: from);
+  CalendarView from(DateTime from) => call(from: from);
 
   @override
-  CalendarView to(DateTime to) => this(to: to);
+  CalendarView to(DateTime to) => call(to: to);
 
   @override
-  CalendarView staff(List<CalendarViewStaffInner> staff) => this(staff: staff);
+  CalendarView staff(List<CalendarViewStaffInner> staff) => call(staff: staff);
 
   @override
-  CalendarView days(List<CalendarViewDaysInner> days) => this(days: days);
+  CalendarView days(List<CalendarViewDaysInner> days) => call(days: days);
 
   @override
   CalendarView appointments(List<CalendarAppointment> appointments) =>
-      this(appointments: appointments);
+      call(appointments: appointments);
 
   @override
-  CalendarView timeOffs(List<TimeOff> timeOffs) => this(timeOffs: timeOffs);
+  CalendarView timeOffs(List<TimeOff> timeOffs) => call(timeOffs: timeOffs);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CalendarView call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? timeZone = const $CopyWithPlaceholder(),
@@ -90,35 +95,36 @@ class _$CalendarViewCWProxyImpl implements _$CalendarViewCWProxy {
     Object? timeOffs = const $CopyWithPlaceholder(),
   }) {
     return CalendarView(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      from: from == const $CopyWithPlaceholder()
+      from: from == const $CopyWithPlaceholder() || from == null
           ? _value.from
           // ignore: cast_nullable_to_non_nullable
           : from as DateTime,
-      to: to == const $CopyWithPlaceholder()
+      to: to == const $CopyWithPlaceholder() || to == null
           ? _value.to
           // ignore: cast_nullable_to_non_nullable
           : to as DateTime,
-      staff: staff == const $CopyWithPlaceholder()
+      staff: staff == const $CopyWithPlaceholder() || staff == null
           ? _value.staff
           // ignore: cast_nullable_to_non_nullable
           : staff as List<CalendarViewStaffInner>,
-      days: days == const $CopyWithPlaceholder()
+      days: days == const $CopyWithPlaceholder() || days == null
           ? _value.days
           // ignore: cast_nullable_to_non_nullable
           : days as List<CalendarViewDaysInner>,
-      appointments: appointments == const $CopyWithPlaceholder()
+      appointments:
+          appointments == const $CopyWithPlaceholder() || appointments == null
           ? _value.appointments
           // ignore: cast_nullable_to_non_nullable
           : appointments as List<CalendarAppointment>,
-      timeOffs: timeOffs == const $CopyWithPlaceholder()
+      timeOffs: timeOffs == const $CopyWithPlaceholder() || timeOffs == null
           ? _value.timeOffs
           // ignore: cast_nullable_to_non_nullable
           : timeOffs as List<TimeOff>,
@@ -127,7 +133,8 @@ class _$CalendarViewCWProxyImpl implements _$CalendarViewCWProxy {
 }
 
 extension $CalendarViewCopyWith on CalendarView {
-  /// Returns a callable class that can be used as follows: `instanceOfCalendarView.copyWith(...)` or like so:`instanceOfCalendarView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCalendarView.copyWith(...)` or `instanceOfCalendarView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CalendarViewCWProxy get copyWith => _$CalendarViewCWProxyImpl(this);
 }

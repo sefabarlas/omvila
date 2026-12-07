@@ -27,12 +27,14 @@ abstract class _$AdminSubscriptionListItemCWProxy {
     AdminSubscriptionListItemNextStep nextStep,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionListItem(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionListItem(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionListItem(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminSubscriptionListItem call({
     String brandId,
     String brandName,
@@ -46,7 +48,8 @@ abstract class _$AdminSubscriptionListItemCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminSubscriptionListItem.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminSubscriptionListItem.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminSubscriptionListItem.copyWith(...)` or call `instanceOfAdminSubscriptionListItem.copyWith.fieldName(value)` for a single field.
 class _$AdminSubscriptionListItemCWProxyImpl
     implements _$AdminSubscriptionListItemCWProxy {
   const _$AdminSubscriptionListItemCWProxyImpl(this._value);
@@ -54,48 +57,50 @@ class _$AdminSubscriptionListItemCWProxyImpl
   final AdminSubscriptionListItem _value;
 
   @override
-  AdminSubscriptionListItem brandId(String brandId) => this(brandId: brandId);
+  AdminSubscriptionListItem brandId(String brandId) => call(brandId: brandId);
 
   @override
   AdminSubscriptionListItem brandName(String brandName) =>
-      this(brandName: brandName);
+      call(brandName: brandName);
 
   @override
   AdminSubscriptionListItem planName(String planName) =>
-      this(planName: planName);
+      call(planName: planName);
 
   @override
   AdminSubscriptionListItem status(SubscriptionStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   AdminSubscriptionListItem pastDueDays(int? pastDueDays) =>
-      this(pastDueDays: pastDueDays);
+      call(pastDueDays: pastDueDays);
 
   @override
   AdminSubscriptionListItem trialDaysLeft(int? trialDaysLeft) =>
-      this(trialDaysLeft: trialDaysLeft);
+      call(trialDaysLeft: trialDaysLeft);
 
   @override
   AdminSubscriptionListItem creditBalance(int creditBalance) =>
-      this(creditBalance: creditBalance);
+      call(creditBalance: creditBalance);
 
   @override
   AdminSubscriptionListItem creditsLow(bool creditsLow) =>
-      this(creditsLow: creditsLow);
+      call(creditsLow: creditsLow);
 
   @override
   AdminSubscriptionListItem nextStep(
     AdminSubscriptionListItemNextStep nextStep,
-  ) => this(nextStep: nextStep);
+  ) => call(nextStep: nextStep);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionListItem(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionListItem(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionListItem(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminSubscriptionListItem call({
     Object? brandId = const $CopyWithPlaceholder(),
     Object? brandName = const $CopyWithPlaceholder(),
@@ -108,19 +113,19 @@ class _$AdminSubscriptionListItemCWProxyImpl
     Object? nextStep = const $CopyWithPlaceholder(),
   }) {
     return AdminSubscriptionListItem(
-      brandId: brandId == const $CopyWithPlaceholder()
+      brandId: brandId == const $CopyWithPlaceholder() || brandId == null
           ? _value.brandId
           // ignore: cast_nullable_to_non_nullable
           : brandId as String,
-      brandName: brandName == const $CopyWithPlaceholder()
+      brandName: brandName == const $CopyWithPlaceholder() || brandName == null
           ? _value.brandName
           // ignore: cast_nullable_to_non_nullable
           : brandName as String,
-      planName: planName == const $CopyWithPlaceholder()
+      planName: planName == const $CopyWithPlaceholder() || planName == null
           ? _value.planName
           // ignore: cast_nullable_to_non_nullable
           : planName as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as SubscriptionStatus,
@@ -132,15 +137,17 @@ class _$AdminSubscriptionListItemCWProxyImpl
           ? _value.trialDaysLeft
           // ignore: cast_nullable_to_non_nullable
           : trialDaysLeft as int?,
-      creditBalance: creditBalance == const $CopyWithPlaceholder()
+      creditBalance:
+          creditBalance == const $CopyWithPlaceholder() || creditBalance == null
           ? _value.creditBalance
           // ignore: cast_nullable_to_non_nullable
           : creditBalance as int,
-      creditsLow: creditsLow == const $CopyWithPlaceholder()
+      creditsLow:
+          creditsLow == const $CopyWithPlaceholder() || creditsLow == null
           ? _value.creditsLow
           // ignore: cast_nullable_to_non_nullable
           : creditsLow as bool,
-      nextStep: nextStep == const $CopyWithPlaceholder()
+      nextStep: nextStep == const $CopyWithPlaceholder() || nextStep == null
           ? _value.nextStep
           // ignore: cast_nullable_to_non_nullable
           : nextStep as AdminSubscriptionListItemNextStep,
@@ -149,7 +156,8 @@ class _$AdminSubscriptionListItemCWProxyImpl
 }
 
 extension $AdminSubscriptionListItemCopyWith on AdminSubscriptionListItem {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminSubscriptionListItem.copyWith(...)` or like so:`instanceOfAdminSubscriptionListItem.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminSubscriptionListItem.copyWith(...)` or `instanceOfAdminSubscriptionListItem.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminSubscriptionListItemCWProxy get copyWith =>
       _$AdminSubscriptionListItemCWProxyImpl(this);

@@ -21,12 +21,14 @@ abstract class _$CashDayClosingCWProxy {
 
   CashDayClosing closedUtc(DateTime closedUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDayClosing(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDayClosing(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDayClosing(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CashDayClosing call({
     Money expectedCash,
     Money countedCash,
@@ -38,7 +40,8 @@ abstract class _$CashDayClosingCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCashDayClosing.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCashDayClosing.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCashDayClosing.copyWith(...)` or call `instanceOfCashDayClosing.copyWith.fieldName(value)` for a single field.
 class _$CashDayClosingCWProxyImpl implements _$CashDayClosingCWProxy {
   const _$CashDayClosingCWProxyImpl(this._value);
 
@@ -46,38 +49,40 @@ class _$CashDayClosingCWProxyImpl implements _$CashDayClosingCWProxy {
 
   @override
   CashDayClosing expectedCash(Money expectedCash) =>
-      this(expectedCash: expectedCash);
+      call(expectedCash: expectedCash);
 
   @override
   CashDayClosing countedCash(Money countedCash) =>
-      this(countedCash: countedCash);
+      call(countedCash: countedCash);
 
   @override
   CashDayClosing differenceMinor(int differenceMinor) =>
-      this(differenceMinor: differenceMinor);
+      call(differenceMinor: differenceMinor);
 
   @override
   CashDayClosing difference(CashDayClosingDifferenceEnum difference) =>
-      this(difference: difference);
+      call(difference: difference);
 
   @override
   CashDayClosing differenceNote(String? differenceNote) =>
-      this(differenceNote: differenceNote);
+      call(differenceNote: differenceNote);
 
   @override
   CashDayClosing closedByName(String? closedByName) =>
-      this(closedByName: closedByName);
+      call(closedByName: closedByName);
 
   @override
-  CashDayClosing closedUtc(DateTime closedUtc) => this(closedUtc: closedUtc);
+  CashDayClosing closedUtc(DateTime closedUtc) => call(closedUtc: closedUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDayClosing(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDayClosing(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDayClosing(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CashDayClosing call({
     Object? expectedCash = const $CopyWithPlaceholder(),
     Object? countedCash = const $CopyWithPlaceholder(),
@@ -88,19 +93,24 @@ class _$CashDayClosingCWProxyImpl implements _$CashDayClosingCWProxy {
     Object? closedUtc = const $CopyWithPlaceholder(),
   }) {
     return CashDayClosing(
-      expectedCash: expectedCash == const $CopyWithPlaceholder()
+      expectedCash:
+          expectedCash == const $CopyWithPlaceholder() || expectedCash == null
           ? _value.expectedCash
           // ignore: cast_nullable_to_non_nullable
           : expectedCash as Money,
-      countedCash: countedCash == const $CopyWithPlaceholder()
+      countedCash:
+          countedCash == const $CopyWithPlaceholder() || countedCash == null
           ? _value.countedCash
           // ignore: cast_nullable_to_non_nullable
           : countedCash as Money,
-      differenceMinor: differenceMinor == const $CopyWithPlaceholder()
+      differenceMinor:
+          differenceMinor == const $CopyWithPlaceholder() ||
+              differenceMinor == null
           ? _value.differenceMinor
           // ignore: cast_nullable_to_non_nullable
           : differenceMinor as int,
-      difference: difference == const $CopyWithPlaceholder()
+      difference:
+          difference == const $CopyWithPlaceholder() || difference == null
           ? _value.difference
           // ignore: cast_nullable_to_non_nullable
           : difference as CashDayClosingDifferenceEnum,
@@ -112,7 +122,7 @@ class _$CashDayClosingCWProxyImpl implements _$CashDayClosingCWProxy {
           ? _value.closedByName
           // ignore: cast_nullable_to_non_nullable
           : closedByName as String?,
-      closedUtc: closedUtc == const $CopyWithPlaceholder()
+      closedUtc: closedUtc == const $CopyWithPlaceholder() || closedUtc == null
           ? _value.closedUtc
           // ignore: cast_nullable_to_non_nullable
           : closedUtc as DateTime,
@@ -121,7 +131,8 @@ class _$CashDayClosingCWProxyImpl implements _$CashDayClosingCWProxy {
 }
 
 extension $CashDayClosingCopyWith on CashDayClosing {
-  /// Returns a callable class that can be used as follows: `instanceOfCashDayClosing.copyWith(...)` or like so:`instanceOfCashDayClosing.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCashDayClosing.copyWith(...)` or `instanceOfCashDayClosing.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CashDayClosingCWProxy get copyWith => _$CashDayClosingCWProxyImpl(this);
 }

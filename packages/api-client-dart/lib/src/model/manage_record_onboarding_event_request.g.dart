@@ -11,18 +11,21 @@ abstract class _$ManageRecordOnboardingEventRequestCWProxy {
     ManageRecordOnboardingEventRequestEventEnum event,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageRecordOnboardingEventRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageRecordOnboardingEventRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageRecordOnboardingEventRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageRecordOnboardingEventRequest call({
     ManageRecordOnboardingEventRequestEventEnum event,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageRecordOnboardingEventRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageRecordOnboardingEventRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageRecordOnboardingEventRequest.copyWith(...)` or call `instanceOfManageRecordOnboardingEventRequest.copyWith.fieldName(value)` for a single field.
 class _$ManageRecordOnboardingEventRequestCWProxyImpl
     implements _$ManageRecordOnboardingEventRequestCWProxy {
   const _$ManageRecordOnboardingEventRequestCWProxyImpl(this._value);
@@ -32,20 +35,22 @@ class _$ManageRecordOnboardingEventRequestCWProxyImpl
   @override
   ManageRecordOnboardingEventRequest event(
     ManageRecordOnboardingEventRequestEventEnum event,
-  ) => this(event: event);
+  ) => call(event: event);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageRecordOnboardingEventRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageRecordOnboardingEventRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageRecordOnboardingEventRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageRecordOnboardingEventRequest call({
     Object? event = const $CopyWithPlaceholder(),
   }) {
     return ManageRecordOnboardingEventRequest(
-      event: event == const $CopyWithPlaceholder()
+      event: event == const $CopyWithPlaceholder() || event == null
           ? _value.event
           // ignore: cast_nullable_to_non_nullable
           : event as ManageRecordOnboardingEventRequestEventEnum,
@@ -55,7 +60,8 @@ class _$ManageRecordOnboardingEventRequestCWProxyImpl
 
 extension $ManageRecordOnboardingEventRequestCopyWith
     on ManageRecordOnboardingEventRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfManageRecordOnboardingEventRequest.copyWith(...)` or like so:`instanceOfManageRecordOnboardingEventRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageRecordOnboardingEventRequest.copyWith(...)` or `instanceOfManageRecordOnboardingEventRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageRecordOnboardingEventRequestCWProxy get copyWith =>
       _$ManageRecordOnboardingEventRequestCWProxyImpl(this);

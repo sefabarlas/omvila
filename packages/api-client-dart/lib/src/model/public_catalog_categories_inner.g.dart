@@ -11,16 +11,19 @@ abstract class _$PublicCatalogCategoriesInnerCWProxy {
 
   PublicCatalogCategoriesInner name(String name);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalogCategoriesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalogCategoriesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalogCategoriesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicCatalogCategoriesInner call({String id, String name});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicCatalogCategoriesInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicCatalogCategoriesInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicCatalogCategoriesInner.copyWith(...)` or call `instanceOfPublicCatalogCategoriesInner.copyWith.fieldName(value)` for a single field.
 class _$PublicCatalogCategoriesInnerCWProxyImpl
     implements _$PublicCatalogCategoriesInnerCWProxy {
   const _$PublicCatalogCategoriesInnerCWProxyImpl(this._value);
@@ -28,28 +31,30 @@ class _$PublicCatalogCategoriesInnerCWProxyImpl
   final PublicCatalogCategoriesInner _value;
 
   @override
-  PublicCatalogCategoriesInner id(String id) => this(id: id);
+  PublicCatalogCategoriesInner id(String id) => call(id: id);
 
   @override
-  PublicCatalogCategoriesInner name(String name) => this(name: name);
+  PublicCatalogCategoriesInner name(String name) => call(name: name);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalogCategoriesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalogCategoriesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalogCategoriesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicCatalogCategoriesInner call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
   }) {
     return PublicCatalogCategoriesInner(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -59,7 +64,8 @@ class _$PublicCatalogCategoriesInnerCWProxyImpl
 
 extension $PublicCatalogCategoriesInnerCopyWith
     on PublicCatalogCategoriesInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicCatalogCategoriesInner.copyWith(...)` or like so:`instanceOfPublicCatalogCategoriesInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicCatalogCategoriesInner.copyWith(...)` or `instanceOfPublicCatalogCategoriesInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicCatalogCategoriesInnerCWProxy get copyWith =>
       _$PublicCatalogCategoriesInnerCWProxyImpl(this);

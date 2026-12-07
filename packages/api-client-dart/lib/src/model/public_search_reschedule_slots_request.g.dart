@@ -9,16 +9,19 @@ part of 'public_search_reschedule_slots_request.dart';
 abstract class _$PublicSearchRescheduleSlotsRequestCWProxy {
   PublicSearchRescheduleSlotsRequest date(DateTime date);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicSearchRescheduleSlotsRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicSearchRescheduleSlotsRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicSearchRescheduleSlotsRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicSearchRescheduleSlotsRequest call({DateTime date});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicSearchRescheduleSlotsRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicSearchRescheduleSlotsRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicSearchRescheduleSlotsRequest.copyWith(...)` or call `instanceOfPublicSearchRescheduleSlotsRequest.copyWith.fieldName(value)` for a single field.
 class _$PublicSearchRescheduleSlotsRequestCWProxyImpl
     implements _$PublicSearchRescheduleSlotsRequestCWProxy {
   const _$PublicSearchRescheduleSlotsRequestCWProxyImpl(this._value);
@@ -26,20 +29,22 @@ class _$PublicSearchRescheduleSlotsRequestCWProxyImpl
   final PublicSearchRescheduleSlotsRequest _value;
 
   @override
-  PublicSearchRescheduleSlotsRequest date(DateTime date) => this(date: date);
+  PublicSearchRescheduleSlotsRequest date(DateTime date) => call(date: date);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicSearchRescheduleSlotsRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicSearchRescheduleSlotsRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicSearchRescheduleSlotsRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicSearchRescheduleSlotsRequest call({
     Object? date = const $CopyWithPlaceholder(),
   }) {
     return PublicSearchRescheduleSlotsRequest(
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
@@ -49,7 +54,8 @@ class _$PublicSearchRescheduleSlotsRequestCWProxyImpl
 
 extension $PublicSearchRescheduleSlotsRequestCopyWith
     on PublicSearchRescheduleSlotsRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicSearchRescheduleSlotsRequest.copyWith(...)` or like so:`instanceOfPublicSearchRescheduleSlotsRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicSearchRescheduleSlotsRequest.copyWith(...)` or `instanceOfPublicSearchRescheduleSlotsRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicSearchRescheduleSlotsRequestCWProxy get copyWith =>
       _$PublicSearchRescheduleSlotsRequestCWProxyImpl(this);

@@ -9,16 +9,19 @@ part of 'public_reschedule_appointment_request.dart';
 abstract class _$PublicRescheduleAppointmentRequestCWProxy {
   PublicRescheduleAppointmentRequest startUtc(DateTime startUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicRescheduleAppointmentRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicRescheduleAppointmentRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicRescheduleAppointmentRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicRescheduleAppointmentRequest call({DateTime startUtc});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicRescheduleAppointmentRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicRescheduleAppointmentRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicRescheduleAppointmentRequest.copyWith(...)` or call `instanceOfPublicRescheduleAppointmentRequest.copyWith.fieldName(value)` for a single field.
 class _$PublicRescheduleAppointmentRequestCWProxyImpl
     implements _$PublicRescheduleAppointmentRequestCWProxy {
   const _$PublicRescheduleAppointmentRequestCWProxyImpl(this._value);
@@ -27,20 +30,22 @@ class _$PublicRescheduleAppointmentRequestCWProxyImpl
 
   @override
   PublicRescheduleAppointmentRequest startUtc(DateTime startUtc) =>
-      this(startUtc: startUtc);
+      call(startUtc: startUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicRescheduleAppointmentRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicRescheduleAppointmentRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicRescheduleAppointmentRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicRescheduleAppointmentRequest call({
     Object? startUtc = const $CopyWithPlaceholder(),
   }) {
     return PublicRescheduleAppointmentRequest(
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
@@ -50,7 +55,8 @@ class _$PublicRescheduleAppointmentRequestCWProxyImpl
 
 extension $PublicRescheduleAppointmentRequestCopyWith
     on PublicRescheduleAppointmentRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicRescheduleAppointmentRequest.copyWith(...)` or like so:`instanceOfPublicRescheduleAppointmentRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicRescheduleAppointmentRequest.copyWith(...)` or `instanceOfPublicRescheduleAppointmentRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicRescheduleAppointmentRequestCWProxy get copyWith =>
       _$PublicRescheduleAppointmentRequestCWProxyImpl(this);

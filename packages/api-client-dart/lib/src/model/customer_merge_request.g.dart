@@ -11,16 +11,19 @@ abstract class _$CustomerMergeRequestCWProxy {
 
   CustomerMergeRequest mergeNotes(bool? mergeNotes);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerMergeRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerMergeRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerMergeRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerMergeRequest call({String sourceBrandCustomerId, bool? mergeNotes});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerMergeRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerMergeRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerMergeRequest.copyWith(...)` or call `instanceOfCustomerMergeRequest.copyWith.fieldName(value)` for a single field.
 class _$CustomerMergeRequestCWProxyImpl
     implements _$CustomerMergeRequestCWProxy {
   const _$CustomerMergeRequestCWProxyImpl(this._value);
@@ -29,26 +32,29 @@ class _$CustomerMergeRequestCWProxyImpl
 
   @override
   CustomerMergeRequest sourceBrandCustomerId(String sourceBrandCustomerId) =>
-      this(sourceBrandCustomerId: sourceBrandCustomerId);
+      call(sourceBrandCustomerId: sourceBrandCustomerId);
 
   @override
   CustomerMergeRequest mergeNotes(bool? mergeNotes) =>
-      this(mergeNotes: mergeNotes);
+      call(mergeNotes: mergeNotes);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerMergeRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerMergeRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerMergeRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerMergeRequest call({
     Object? sourceBrandCustomerId = const $CopyWithPlaceholder(),
     Object? mergeNotes = const $CopyWithPlaceholder(),
   }) {
     return CustomerMergeRequest(
       sourceBrandCustomerId:
-          sourceBrandCustomerId == const $CopyWithPlaceholder()
+          sourceBrandCustomerId == const $CopyWithPlaceholder() ||
+              sourceBrandCustomerId == null
           ? _value.sourceBrandCustomerId
           // ignore: cast_nullable_to_non_nullable
           : sourceBrandCustomerId as String,
@@ -61,7 +67,8 @@ class _$CustomerMergeRequestCWProxyImpl
 }
 
 extension $CustomerMergeRequestCopyWith on CustomerMergeRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerMergeRequest.copyWith(...)` or like so:`instanceOfCustomerMergeRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerMergeRequest.copyWith(...)` or `instanceOfCustomerMergeRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerMergeRequestCWProxy get copyWith =>
       _$CustomerMergeRequestCWProxyImpl(this);

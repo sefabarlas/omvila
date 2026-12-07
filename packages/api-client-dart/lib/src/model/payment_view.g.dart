@@ -49,12 +49,14 @@ abstract class _$PaymentViewCWProxy {
 
   PaymentView recordedAfterDayClose(bool? recordedAfterDayClose);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PaymentView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PaymentView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PaymentView call({
     String id,
     String branchId,
@@ -80,92 +82,95 @@ abstract class _$PaymentViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPaymentView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPaymentView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPaymentView.copyWith(...)` or call `instanceOfPaymentView.copyWith.fieldName(value)` for a single field.
 class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
   const _$PaymentViewCWProxyImpl(this._value);
 
   final PaymentView _value;
 
   @override
-  PaymentView id(String id) => this(id: id);
+  PaymentView id(String id) => call(id: id);
 
   @override
-  PaymentView branchId(String branchId) => this(branchId: branchId);
+  PaymentView branchId(String branchId) => call(branchId: branchId);
 
   @override
-  PaymentView method(PaymentMethod method) => this(method: method);
+  PaymentView method(PaymentMethod method) => call(method: method);
 
   @override
-  PaymentView amount(Money amount) => this(amount: amount);
+  PaymentView amount(Money amount) => call(amount: amount);
 
   @override
-  PaymentView isDeposit(bool isDeposit) => this(isDeposit: isDeposit);
+  PaymentView isDeposit(bool isDeposit) => call(isDeposit: isDeposit);
 
   @override
-  PaymentView status(PaymentStatus status) => this(status: status);
+  PaymentView status(PaymentStatus status) => call(status: status);
 
   @override
   PaymentView refundedAmount(Money? refundedAmount) =>
-      this(refundedAmount: refundedAmount);
+      call(refundedAmount: refundedAmount);
 
   @override
-  PaymentView paidUtc(DateTime paidUtc) => this(paidUtc: paidUtc);
+  PaymentView paidUtc(DateTime paidUtc) => call(paidUtc: paidUtc);
 
   @override
   PaymentView collectedByName(String? collectedByName) =>
-      this(collectedByName: collectedByName);
+      call(collectedByName: collectedByName);
 
   @override
-  PaymentView reference(String? reference) => this(reference: reference);
+  PaymentView reference(String? reference) => call(reference: reference);
 
   @override
-  PaymentView purpose(PaymentPurpose purpose) => this(purpose: purpose);
+  PaymentView purpose(PaymentPurpose purpose) => call(purpose: purpose);
 
   @override
-  PaymentView customer(CustomerRef? customer) => this(customer: customer);
+  PaymentView customer(CustomerRef? customer) => call(customer: customer);
 
   @override
   PaymentView appointmentId(String? appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   PaymentView appointmentStartUtc(DateTime? appointmentStartUtc) =>
-      this(appointmentStartUtc: appointmentStartUtc);
+      call(appointmentStartUtc: appointmentStartUtc);
 
   @override
   PaymentView serviceNames(List<String>? serviceNames) =>
-      this(serviceNames: serviceNames);
+      call(serviceNames: serviceNames);
 
   @override
   PaymentView isBalanceAfterDeposit(bool? isBalanceAfterDeposit) =>
-      this(isBalanceAfterDeposit: isBalanceAfterDeposit);
+      call(isBalanceAfterDeposit: isBalanceAfterDeposit);
 
   @override
-  PaymentView staffName(String? staffName) => this(staffName: staffName);
+  PaymentView staffName(String? staffName) => call(staffName: staffName);
 
   @override
   PaymentView customerPackageId(String? customerPackageId) =>
-      this(customerPackageId: customerPackageId);
+      call(customerPackageId: customerPackageId);
 
   @override
   PaymentView packageName(String? packageName) =>
-      this(packageName: packageName);
+      call(packageName: packageName);
 
   @override
   PaymentView packageSessionCount(int? packageSessionCount) =>
-      this(packageSessionCount: packageSessionCount);
+      call(packageSessionCount: packageSessionCount);
 
   @override
   PaymentView recordedAfterDayClose(bool? recordedAfterDayClose) =>
-      this(recordedAfterDayClose: recordedAfterDayClose);
+      call(recordedAfterDayClose: recordedAfterDayClose);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PaymentView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PaymentView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PaymentView call({
     Object? id = const $CopyWithPlaceholder(),
     Object? branchId = const $CopyWithPlaceholder(),
@@ -190,27 +195,27 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
     Object? recordedAfterDayClose = const $CopyWithPlaceholder(),
   }) {
     return PaymentView(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      method: method == const $CopyWithPlaceholder()
+      method: method == const $CopyWithPlaceholder() || method == null
           ? _value.method
           // ignore: cast_nullable_to_non_nullable
           : method as PaymentMethod,
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
-      isDeposit: isDeposit == const $CopyWithPlaceholder()
+      isDeposit: isDeposit == const $CopyWithPlaceholder() || isDeposit == null
           ? _value.isDeposit
           // ignore: cast_nullable_to_non_nullable
           : isDeposit as bool,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as PaymentStatus,
@@ -218,7 +223,7 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
           ? _value.refundedAmount
           // ignore: cast_nullable_to_non_nullable
           : refundedAmount as Money?,
-      paidUtc: paidUtc == const $CopyWithPlaceholder()
+      paidUtc: paidUtc == const $CopyWithPlaceholder() || paidUtc == null
           ? _value.paidUtc
           // ignore: cast_nullable_to_non_nullable
           : paidUtc as DateTime,
@@ -230,7 +235,7 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
           ? _value.reference
           // ignore: cast_nullable_to_non_nullable
           : reference as String?,
-      purpose: purpose == const $CopyWithPlaceholder()
+      purpose: purpose == const $CopyWithPlaceholder() || purpose == null
           ? _value.purpose
           // ignore: cast_nullable_to_non_nullable
           : purpose as PaymentPurpose,
@@ -281,7 +286,8 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
 }
 
 extension $PaymentViewCopyWith on PaymentView {
-  /// Returns a callable class that can be used as follows: `instanceOfPaymentView.copyWith(...)` or like so:`instanceOfPaymentView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPaymentView.copyWith(...)` or `instanceOfPaymentView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PaymentViewCWProxy get copyWith => _$PaymentViewCWProxyImpl(this);
 }

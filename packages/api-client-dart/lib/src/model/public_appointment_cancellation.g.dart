@@ -15,12 +15,14 @@ abstract class _$PublicAppointmentCancellationCWProxy {
 
   PublicAppointmentCancellation reason(CancellationReason reason);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentCancellation(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCancellation(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentCancellation(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicAppointmentCancellation call({
     DateTime cancelledUtc,
     PublicAppointmentCancellationCancelledByEnum cancelledBy,
@@ -28,7 +30,8 @@ abstract class _$PublicAppointmentCancellationCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicAppointmentCancellation.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicAppointmentCancellation.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicAppointmentCancellation.copyWith(...)` or call `instanceOfPublicAppointmentCancellation.copyWith.fieldName(value)` for a single field.
 class _$PublicAppointmentCancellationCWProxyImpl
     implements _$PublicAppointmentCancellationCWProxy {
   const _$PublicAppointmentCancellationCWProxyImpl(this._value);
@@ -37,39 +40,43 @@ class _$PublicAppointmentCancellationCWProxyImpl
 
   @override
   PublicAppointmentCancellation cancelledUtc(DateTime cancelledUtc) =>
-      this(cancelledUtc: cancelledUtc);
+      call(cancelledUtc: cancelledUtc);
 
   @override
   PublicAppointmentCancellation cancelledBy(
     PublicAppointmentCancellationCancelledByEnum cancelledBy,
-  ) => this(cancelledBy: cancelledBy);
+  ) => call(cancelledBy: cancelledBy);
 
   @override
   PublicAppointmentCancellation reason(CancellationReason reason) =>
-      this(reason: reason);
+      call(reason: reason);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentCancellation(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCancellation(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentCancellation(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicAppointmentCancellation call({
     Object? cancelledUtc = const $CopyWithPlaceholder(),
     Object? cancelledBy = const $CopyWithPlaceholder(),
     Object? reason = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointmentCancellation(
-      cancelledUtc: cancelledUtc == const $CopyWithPlaceholder()
+      cancelledUtc:
+          cancelledUtc == const $CopyWithPlaceholder() || cancelledUtc == null
           ? _value.cancelledUtc
           // ignore: cast_nullable_to_non_nullable
           : cancelledUtc as DateTime,
-      cancelledBy: cancelledBy == const $CopyWithPlaceholder()
+      cancelledBy:
+          cancelledBy == const $CopyWithPlaceholder() || cancelledBy == null
           ? _value.cancelledBy
           // ignore: cast_nullable_to_non_nullable
           : cancelledBy as PublicAppointmentCancellationCancelledByEnum,
-      reason: reason == const $CopyWithPlaceholder()
+      reason: reason == const $CopyWithPlaceholder() || reason == null
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as CancellationReason,
@@ -79,7 +86,8 @@ class _$PublicAppointmentCancellationCWProxyImpl
 
 extension $PublicAppointmentCancellationCopyWith
     on PublicAppointmentCancellation {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicAppointmentCancellation.copyWith(...)` or like so:`instanceOfPublicAppointmentCancellation.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicAppointmentCancellation.copyWith(...)` or `instanceOfPublicAppointmentCancellation.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicAppointmentCancellationCWProxy get copyWith =>
       _$PublicAppointmentCancellationCWProxyImpl(this);

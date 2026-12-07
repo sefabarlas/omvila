@@ -9,16 +9,19 @@ part of 'admin_payment_notice_resolution.dart';
 abstract class _$AdminPaymentNoticeResolutionCWProxy {
   AdminPaymentNoticeResolution message(String? message);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeResolution(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeResolution(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeResolution(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPaymentNoticeResolution call({String? message});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPaymentNoticeResolution.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPaymentNoticeResolution.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPaymentNoticeResolution.copyWith(...)` or call `instanceOfAdminPaymentNoticeResolution.copyWith.fieldName(value)` for a single field.
 class _$AdminPaymentNoticeResolutionCWProxyImpl
     implements _$AdminPaymentNoticeResolutionCWProxy {
   const _$AdminPaymentNoticeResolutionCWProxyImpl(this._value);
@@ -27,15 +30,17 @@ class _$AdminPaymentNoticeResolutionCWProxyImpl
 
   @override
   AdminPaymentNoticeResolution message(String? message) =>
-      this(message: message);
+      call(message: message);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeResolution(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeResolution(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeResolution(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPaymentNoticeResolution call({
     Object? message = const $CopyWithPlaceholder(),
   }) {
@@ -50,7 +55,8 @@ class _$AdminPaymentNoticeResolutionCWProxyImpl
 
 extension $AdminPaymentNoticeResolutionCopyWith
     on AdminPaymentNoticeResolution {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPaymentNoticeResolution.copyWith(...)` or like so:`instanceOfAdminPaymentNoticeResolution.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPaymentNoticeResolution.copyWith(...)` or `instanceOfAdminPaymentNoticeResolution.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPaymentNoticeResolutionCWProxy get copyWith =>
       _$AdminPaymentNoticeResolutionCWProxyImpl(this);

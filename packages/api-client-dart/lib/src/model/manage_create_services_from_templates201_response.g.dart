@@ -9,16 +9,19 @@ part of 'manage_create_services_from_templates201_response.dart';
 abstract class _$ManageCreateServicesFromTemplates201ResponseCWProxy {
   ManageCreateServicesFromTemplates201Response items(List<Service> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCreateServicesFromTemplates201Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCreateServicesFromTemplates201Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCreateServicesFromTemplates201Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageCreateServicesFromTemplates201Response call({List<Service> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageCreateServicesFromTemplates201Response.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageCreateServicesFromTemplates201Response.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageCreateServicesFromTemplates201Response.copyWith(...)` or call `instanceOfManageCreateServicesFromTemplates201Response.copyWith.fieldName(value)` for a single field.
 class _$ManageCreateServicesFromTemplates201ResponseCWProxyImpl
     implements _$ManageCreateServicesFromTemplates201ResponseCWProxy {
   const _$ManageCreateServicesFromTemplates201ResponseCWProxyImpl(this._value);
@@ -27,20 +30,22 @@ class _$ManageCreateServicesFromTemplates201ResponseCWProxyImpl
 
   @override
   ManageCreateServicesFromTemplates201Response items(List<Service> items) =>
-      this(items: items);
+      call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCreateServicesFromTemplates201Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCreateServicesFromTemplates201Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCreateServicesFromTemplates201Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageCreateServicesFromTemplates201Response call({
     Object? items = const $CopyWithPlaceholder(),
   }) {
     return ManageCreateServicesFromTemplates201Response(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<Service>,
@@ -50,7 +55,8 @@ class _$ManageCreateServicesFromTemplates201ResponseCWProxyImpl
 
 extension $ManageCreateServicesFromTemplates201ResponseCopyWith
     on ManageCreateServicesFromTemplates201Response {
-  /// Returns a callable class that can be used as follows: `instanceOfManageCreateServicesFromTemplates201Response.copyWith(...)` or like so:`instanceOfManageCreateServicesFromTemplates201Response.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageCreateServicesFromTemplates201Response.copyWith(...)` or `instanceOfManageCreateServicesFromTemplates201Response.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageCreateServicesFromTemplates201ResponseCWProxy get copyWith =>
       _$ManageCreateServicesFromTemplates201ResponseCWProxyImpl(this);

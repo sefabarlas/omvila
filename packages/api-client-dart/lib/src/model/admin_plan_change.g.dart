@@ -13,12 +13,14 @@ abstract class _$AdminPlanChangeCWProxy {
 
   AdminPlanChange reason(String reason);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanChange(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanChange(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanChange(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPlanChange call({
     String planCode,
     BillingCycle? billingCycle,
@@ -26,36 +28,39 @@ abstract class _$AdminPlanChangeCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPlanChange.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPlanChange.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPlanChange.copyWith(...)` or call `instanceOfAdminPlanChange.copyWith.fieldName(value)` for a single field.
 class _$AdminPlanChangeCWProxyImpl implements _$AdminPlanChangeCWProxy {
   const _$AdminPlanChangeCWProxyImpl(this._value);
 
   final AdminPlanChange _value;
 
   @override
-  AdminPlanChange planCode(String planCode) => this(planCode: planCode);
+  AdminPlanChange planCode(String planCode) => call(planCode: planCode);
 
   @override
   AdminPlanChange billingCycle(BillingCycle? billingCycle) =>
-      this(billingCycle: billingCycle);
+      call(billingCycle: billingCycle);
 
   @override
-  AdminPlanChange reason(String reason) => this(reason: reason);
+  AdminPlanChange reason(String reason) => call(reason: reason);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanChange(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanChange(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanChange(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPlanChange call({
     Object? planCode = const $CopyWithPlaceholder(),
     Object? billingCycle = const $CopyWithPlaceholder(),
     Object? reason = const $CopyWithPlaceholder(),
   }) {
     return AdminPlanChange(
-      planCode: planCode == const $CopyWithPlaceholder()
+      planCode: planCode == const $CopyWithPlaceholder() || planCode == null
           ? _value.planCode
           // ignore: cast_nullable_to_non_nullable
           : planCode as String,
@@ -63,7 +68,7 @@ class _$AdminPlanChangeCWProxyImpl implements _$AdminPlanChangeCWProxy {
           ? _value.billingCycle
           // ignore: cast_nullable_to_non_nullable
           : billingCycle as BillingCycle?,
-      reason: reason == const $CopyWithPlaceholder()
+      reason: reason == const $CopyWithPlaceholder() || reason == null
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as String,
@@ -72,7 +77,8 @@ class _$AdminPlanChangeCWProxyImpl implements _$AdminPlanChangeCWProxy {
 }
 
 extension $AdminPlanChangeCopyWith on AdminPlanChange {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPlanChange.copyWith(...)` or like so:`instanceOfAdminPlanChange.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPlanChange.copyWith(...)` or `instanceOfAdminPlanChange.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPlanChangeCWProxy get copyWith => _$AdminPlanChangeCWProxyImpl(this);
 }

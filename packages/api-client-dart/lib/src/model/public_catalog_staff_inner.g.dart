@@ -19,12 +19,14 @@ abstract class _$PublicCatalogStaffInnerCWProxy {
     List<PublicCatalogStaffInnerSurchargesInner>? surcharges,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalogStaffInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalogStaffInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalogStaffInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicCatalogStaffInner call({
     String id,
     String displayName,
@@ -34,7 +36,8 @@ abstract class _$PublicCatalogStaffInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicCatalogStaffInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicCatalogStaffInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicCatalogStaffInner.copyWith(...)` or call `instanceOfPublicCatalogStaffInner.copyWith.fieldName(value)` for a single field.
 class _$PublicCatalogStaffInnerCWProxyImpl
     implements _$PublicCatalogStaffInnerCWProxy {
   const _$PublicCatalogStaffInnerCWProxyImpl(this._value);
@@ -42,31 +45,33 @@ class _$PublicCatalogStaffInnerCWProxyImpl
   final PublicCatalogStaffInner _value;
 
   @override
-  PublicCatalogStaffInner id(String id) => this(id: id);
+  PublicCatalogStaffInner id(String id) => call(id: id);
 
   @override
   PublicCatalogStaffInner displayName(String displayName) =>
-      this(displayName: displayName);
+      call(displayName: displayName);
 
   @override
-  PublicCatalogStaffInner title(String? title) => this(title: title);
+  PublicCatalogStaffInner title(String? title) => call(title: title);
 
   @override
   PublicCatalogStaffInner photoUrl(String? photoUrl) =>
-      this(photoUrl: photoUrl);
+      call(photoUrl: photoUrl);
 
   @override
   PublicCatalogStaffInner surcharges(
     List<PublicCatalogStaffInnerSurchargesInner>? surcharges,
-  ) => this(surcharges: surcharges);
+  ) => call(surcharges: surcharges);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalogStaffInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalogStaffInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalogStaffInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicCatalogStaffInner call({
     Object? id = const $CopyWithPlaceholder(),
     Object? displayName = const $CopyWithPlaceholder(),
@@ -75,11 +80,12 @@ class _$PublicCatalogStaffInnerCWProxyImpl
     Object? surcharges = const $CopyWithPlaceholder(),
   }) {
     return PublicCatalogStaffInner(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      displayName: displayName == const $CopyWithPlaceholder()
+      displayName:
+          displayName == const $CopyWithPlaceholder() || displayName == null
           ? _value.displayName
           // ignore: cast_nullable_to_non_nullable
           : displayName as String,
@@ -100,7 +106,8 @@ class _$PublicCatalogStaffInnerCWProxyImpl
 }
 
 extension $PublicCatalogStaffInnerCopyWith on PublicCatalogStaffInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicCatalogStaffInner.copyWith(...)` or like so:`instanceOfPublicCatalogStaffInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicCatalogStaffInner.copyWith(...)` or `instanceOfPublicCatalogStaffInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicCatalogStaffInnerCWProxy get copyWith =>
       _$PublicCatalogStaffInnerCWProxyImpl(this);

@@ -13,12 +13,14 @@ abstract class _$WeeklyHoursCWProxy {
 
   WeeklyHours version(String? version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WeeklyHours(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WeeklyHours(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WeeklyHours(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WeeklyHours call({
     List<WeeklyHoursDaysInner> days,
     String? latestNextDayEnd,
@@ -26,36 +28,39 @@ abstract class _$WeeklyHoursCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWeeklyHours.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWeeklyHours.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWeeklyHours.copyWith(...)` or call `instanceOfWeeklyHours.copyWith.fieldName(value)` for a single field.
 class _$WeeklyHoursCWProxyImpl implements _$WeeklyHoursCWProxy {
   const _$WeeklyHoursCWProxyImpl(this._value);
 
   final WeeklyHours _value;
 
   @override
-  WeeklyHours days(List<WeeklyHoursDaysInner> days) => this(days: days);
+  WeeklyHours days(List<WeeklyHoursDaysInner> days) => call(days: days);
 
   @override
   WeeklyHours latestNextDayEnd(String? latestNextDayEnd) =>
-      this(latestNextDayEnd: latestNextDayEnd);
+      call(latestNextDayEnd: latestNextDayEnd);
 
   @override
-  WeeklyHours version(String? version) => this(version: version);
+  WeeklyHours version(String? version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WeeklyHours(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WeeklyHours(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WeeklyHours(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WeeklyHours call({
     Object? days = const $CopyWithPlaceholder(),
     Object? latestNextDayEnd = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return WeeklyHours(
-      days: days == const $CopyWithPlaceholder()
+      days: days == const $CopyWithPlaceholder() || days == null
           ? _value.days
           // ignore: cast_nullable_to_non_nullable
           : days as List<WeeklyHoursDaysInner>,
@@ -72,7 +77,8 @@ class _$WeeklyHoursCWProxyImpl implements _$WeeklyHoursCWProxy {
 }
 
 extension $WeeklyHoursCopyWith on WeeklyHours {
-  /// Returns a callable class that can be used as follows: `instanceOfWeeklyHours.copyWith(...)` or like so:`instanceOfWeeklyHours.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWeeklyHours.copyWith(...)` or `instanceOfWeeklyHours.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WeeklyHoursCWProxy get copyWith => _$WeeklyHoursCWProxyImpl(this);
 }

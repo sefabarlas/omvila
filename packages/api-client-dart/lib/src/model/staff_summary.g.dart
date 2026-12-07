@@ -31,12 +31,14 @@ abstract class _$StaffSummaryCWProxy {
     StaffSummaryMembershipStatusEnum? membershipStatus,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   StaffSummary call({
     String id,
     String fullName,
@@ -52,57 +54,60 @@ abstract class _$StaffSummaryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfStaffSummary.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfStaffSummary.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfStaffSummary.copyWith(...)` or call `instanceOfStaffSummary.copyWith.fieldName(value)` for a single field.
 class _$StaffSummaryCWProxyImpl implements _$StaffSummaryCWProxy {
   const _$StaffSummaryCWProxyImpl(this._value);
 
   final StaffSummary _value;
 
   @override
-  StaffSummary id(String id) => this(id: id);
+  StaffSummary id(String id) => call(id: id);
 
   @override
-  StaffSummary fullName(String fullName) => this(fullName: fullName);
+  StaffSummary fullName(String fullName) => call(fullName: fullName);
 
   @override
   StaffSummary displayName(String? displayName) =>
-      this(displayName: displayName);
+      call(displayName: displayName);
 
   @override
-  StaffSummary title(String? title) => this(title: title);
+  StaffSummary title(String? title) => call(title: title);
 
   @override
-  StaffSummary photoUrl(String? photoUrl) => this(photoUrl: photoUrl);
+  StaffSummary photoUrl(String? photoUrl) => call(photoUrl: photoUrl);
 
   @override
   StaffSummary calendarColor(String calendarColor) =>
-      this(calendarColor: calendarColor);
+      call(calendarColor: calendarColor);
 
   @override
   StaffSummary isBookableOnline(bool isBookableOnline) =>
-      this(isBookableOnline: isBookableOnline);
+      call(isBookableOnline: isBookableOnline);
 
   @override
-  StaffSummary isActive(bool isActive) => this(isActive: isActive);
+  StaffSummary isActive(bool isActive) => call(isActive: isActive);
 
   @override
-  StaffSummary branchIds(List<String> branchIds) => this(branchIds: branchIds);
+  StaffSummary branchIds(List<String> branchIds) => call(branchIds: branchIds);
 
   @override
-  StaffSummary role(StaffSummaryRoleEnum? role) => this(role: role);
+  StaffSummary role(StaffSummaryRoleEnum? role) => call(role: role);
 
   @override
   StaffSummary membershipStatus(
     StaffSummaryMembershipStatusEnum? membershipStatus,
-  ) => this(membershipStatus: membershipStatus);
+  ) => call(membershipStatus: membershipStatus);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   StaffSummary call({
     Object? id = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -117,11 +122,11 @@ class _$StaffSummaryCWProxyImpl implements _$StaffSummaryCWProxy {
     Object? membershipStatus = const $CopyWithPlaceholder(),
   }) {
     return StaffSummary(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
@@ -137,19 +142,22 @@ class _$StaffSummaryCWProxyImpl implements _$StaffSummaryCWProxy {
           ? _value.photoUrl
           // ignore: cast_nullable_to_non_nullable
           : photoUrl as String?,
-      calendarColor: calendarColor == const $CopyWithPlaceholder()
+      calendarColor:
+          calendarColor == const $CopyWithPlaceholder() || calendarColor == null
           ? _value.calendarColor
           // ignore: cast_nullable_to_non_nullable
           : calendarColor as String,
-      isBookableOnline: isBookableOnline == const $CopyWithPlaceholder()
+      isBookableOnline:
+          isBookableOnline == const $CopyWithPlaceholder() ||
+              isBookableOnline == null
           ? _value.isBookableOnline
           // ignore: cast_nullable_to_non_nullable
           : isBookableOnline as bool,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
-      branchIds: branchIds == const $CopyWithPlaceholder()
+      branchIds: branchIds == const $CopyWithPlaceholder() || branchIds == null
           ? _value.branchIds
           // ignore: cast_nullable_to_non_nullable
           : branchIds as List<String>,
@@ -166,7 +174,8 @@ class _$StaffSummaryCWProxyImpl implements _$StaffSummaryCWProxy {
 }
 
 extension $StaffSummaryCopyWith on StaffSummary {
-  /// Returns a callable class that can be used as follows: `instanceOfStaffSummary.copyWith(...)` or like so:`instanceOfStaffSummary.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfStaffSummary.copyWith(...)` or `instanceOfStaffSummary.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$StaffSummaryCWProxy get copyWith => _$StaffSummaryCWProxyImpl(this);
 }

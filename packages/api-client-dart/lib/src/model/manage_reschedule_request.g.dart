@@ -19,12 +19,14 @@ abstract class _$ManageRescheduleRequestCWProxy {
     bool? allowOutsideWorkingHours,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageRescheduleRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageRescheduleRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageRescheduleRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageRescheduleRequest call({
     DateTime startUtc,
     List<ManageRescheduleRequestItemsInner>? items,
@@ -34,7 +36,8 @@ abstract class _$ManageRescheduleRequestCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageRescheduleRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageRescheduleRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageRescheduleRequest.copyWith(...)` or call `instanceOfManageRescheduleRequest.copyWith.fieldName(value)` for a single field.
 class _$ManageRescheduleRequestCWProxyImpl
     implements _$ManageRescheduleRequestCWProxy {
   const _$ManageRescheduleRequestCWProxyImpl(this._value);
@@ -43,33 +46,35 @@ class _$ManageRescheduleRequestCWProxyImpl
 
   @override
   ManageRescheduleRequest startUtc(DateTime startUtc) =>
-      this(startUtc: startUtc);
+      call(startUtc: startUtc);
 
   @override
   ManageRescheduleRequest items(
     List<ManageRescheduleRequestItemsInner>? items,
-  ) => this(items: items);
+  ) => call(items: items);
 
   @override
   ManageRescheduleRequest scope(ManageRescheduleRequestScopeEnum? scope) =>
-      this(scope: scope);
+      call(scope: scope);
 
   @override
   ManageRescheduleRequest notifyCustomer(bool? notifyCustomer) =>
-      this(notifyCustomer: notifyCustomer);
+      call(notifyCustomer: notifyCustomer);
 
   @override
   ManageRescheduleRequest allowOutsideWorkingHours(
     bool? allowOutsideWorkingHours,
-  ) => this(allowOutsideWorkingHours: allowOutsideWorkingHours);
+  ) => call(allowOutsideWorkingHours: allowOutsideWorkingHours);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageRescheduleRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageRescheduleRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageRescheduleRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageRescheduleRequest call({
     Object? startUtc = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
@@ -78,7 +83,7 @@ class _$ManageRescheduleRequestCWProxyImpl
     Object? allowOutsideWorkingHours = const $CopyWithPlaceholder(),
   }) {
     return ManageRescheduleRequest(
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
@@ -104,7 +109,8 @@ class _$ManageRescheduleRequestCWProxyImpl
 }
 
 extension $ManageRescheduleRequestCopyWith on ManageRescheduleRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfManageRescheduleRequest.copyWith(...)` or like so:`instanceOfManageRescheduleRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageRescheduleRequest.copyWith(...)` or `instanceOfManageRescheduleRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageRescheduleRequestCWProxy get copyWith =>
       _$ManageRescheduleRequestCWProxyImpl(this);

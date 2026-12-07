@@ -25,12 +25,14 @@ abstract class _$NotificationTemplateSettingCWProxy {
 
   NotificationTemplateSetting maxLength(int maxLength);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationTemplateSetting(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationTemplateSetting(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationTemplateSetting(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   NotificationTemplateSetting call({
     CustomerNotificationEvent eventCode,
     String? variant,
@@ -43,7 +45,8 @@ abstract class _$NotificationTemplateSettingCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfNotificationTemplateSetting.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfNotificationTemplateSetting.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfNotificationTemplateSetting.copyWith(...)` or call `instanceOfNotificationTemplateSetting.copyWith.fieldName(value)` for a single field.
 class _$NotificationTemplateSettingCWProxyImpl
     implements _$NotificationTemplateSettingCWProxy {
   const _$NotificationTemplateSettingCWProxyImpl(this._value);
@@ -52,45 +55,47 @@ class _$NotificationTemplateSettingCWProxyImpl
 
   @override
   NotificationTemplateSetting eventCode(CustomerNotificationEvent eventCode) =>
-      this(eventCode: eventCode);
+      call(eventCode: eventCode);
 
   @override
   NotificationTemplateSetting variant(String? variant) =>
-      this(variant: variant);
+      call(variant: variant);
 
   @override
   NotificationTemplateSetting channel(
     NotificationTemplateSettingChannelEnum channel,
-  ) => this(channel: channel);
+  ) => call(channel: channel);
 
   @override
   NotificationTemplateSetting systemBody(String systemBody) =>
-      this(systemBody: systemBody);
+      call(systemBody: systemBody);
 
   @override
   NotificationTemplateSetting customBody(String? customBody) =>
-      this(customBody: customBody);
+      call(customBody: customBody);
 
   @override
   NotificationTemplateSetting variables(List<String> variables) =>
-      this(variables: variables);
+      call(variables: variables);
 
   @override
   NotificationTemplateSetting requiredVariables(
     List<String> requiredVariables,
-  ) => this(requiredVariables: requiredVariables);
+  ) => call(requiredVariables: requiredVariables);
 
   @override
   NotificationTemplateSetting maxLength(int maxLength) =>
-      this(maxLength: maxLength);
+      call(maxLength: maxLength);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationTemplateSetting(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationTemplateSetting(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationTemplateSetting(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   NotificationTemplateSetting call({
     Object? eventCode = const $CopyWithPlaceholder(),
     Object? variant = const $CopyWithPlaceholder(),
@@ -102,7 +107,7 @@ class _$NotificationTemplateSettingCWProxyImpl
     Object? maxLength = const $CopyWithPlaceholder(),
   }) {
     return NotificationTemplateSetting(
-      eventCode: eventCode == const $CopyWithPlaceholder()
+      eventCode: eventCode == const $CopyWithPlaceholder() || eventCode == null
           ? _value.eventCode
           // ignore: cast_nullable_to_non_nullable
           : eventCode as CustomerNotificationEvent,
@@ -110,11 +115,12 @@ class _$NotificationTemplateSettingCWProxyImpl
           ? _value.variant
           // ignore: cast_nullable_to_non_nullable
           : variant as String?,
-      channel: channel == const $CopyWithPlaceholder()
+      channel: channel == const $CopyWithPlaceholder() || channel == null
           ? _value.channel
           // ignore: cast_nullable_to_non_nullable
           : channel as NotificationTemplateSettingChannelEnum,
-      systemBody: systemBody == const $CopyWithPlaceholder()
+      systemBody:
+          systemBody == const $CopyWithPlaceholder() || systemBody == null
           ? _value.systemBody
           // ignore: cast_nullable_to_non_nullable
           : systemBody as String,
@@ -122,15 +128,17 @@ class _$NotificationTemplateSettingCWProxyImpl
           ? _value.customBody
           // ignore: cast_nullable_to_non_nullable
           : customBody as String?,
-      variables: variables == const $CopyWithPlaceholder()
+      variables: variables == const $CopyWithPlaceholder() || variables == null
           ? _value.variables
           // ignore: cast_nullable_to_non_nullable
           : variables as List<String>,
-      requiredVariables: requiredVariables == const $CopyWithPlaceholder()
+      requiredVariables:
+          requiredVariables == const $CopyWithPlaceholder() ||
+              requiredVariables == null
           ? _value.requiredVariables
           // ignore: cast_nullable_to_non_nullable
           : requiredVariables as List<String>,
-      maxLength: maxLength == const $CopyWithPlaceholder()
+      maxLength: maxLength == const $CopyWithPlaceholder() || maxLength == null
           ? _value.maxLength
           // ignore: cast_nullable_to_non_nullable
           : maxLength as int,
@@ -139,7 +147,8 @@ class _$NotificationTemplateSettingCWProxyImpl
 }
 
 extension $NotificationTemplateSettingCopyWith on NotificationTemplateSetting {
-  /// Returns a callable class that can be used as follows: `instanceOfNotificationTemplateSetting.copyWith(...)` or like so:`instanceOfNotificationTemplateSetting.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfNotificationTemplateSetting.copyWith(...)` or `instanceOfNotificationTemplateSetting.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$NotificationTemplateSettingCWProxy get copyWith =>
       _$NotificationTemplateSettingCWProxyImpl(this);

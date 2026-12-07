@@ -13,19 +13,22 @@ abstract class _$ManageOverviewPendingApprovalCWProxy {
     DateTime? earliestHoldExpiresUtc,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverviewPendingApproval(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverviewPendingApproval(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverviewPendingApproval(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageOverviewPendingApproval call({
     int count,
     DateTime? earliestHoldExpiresUtc,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageOverviewPendingApproval.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageOverviewPendingApproval.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageOverviewPendingApproval.copyWith(...)` or call `instanceOfManageOverviewPendingApproval.copyWith.fieldName(value)` for a single field.
 class _$ManageOverviewPendingApprovalCWProxyImpl
     implements _$ManageOverviewPendingApprovalCWProxy {
   const _$ManageOverviewPendingApprovalCWProxyImpl(this._value);
@@ -33,26 +36,28 @@ class _$ManageOverviewPendingApprovalCWProxyImpl
   final ManageOverviewPendingApproval _value;
 
   @override
-  ManageOverviewPendingApproval count(int count) => this(count: count);
+  ManageOverviewPendingApproval count(int count) => call(count: count);
 
   @override
   ManageOverviewPendingApproval earliestHoldExpiresUtc(
     DateTime? earliestHoldExpiresUtc,
-  ) => this(earliestHoldExpiresUtc: earliestHoldExpiresUtc);
+  ) => call(earliestHoldExpiresUtc: earliestHoldExpiresUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverviewPendingApproval(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverviewPendingApproval(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverviewPendingApproval(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageOverviewPendingApproval call({
     Object? count = const $CopyWithPlaceholder(),
     Object? earliestHoldExpiresUtc = const $CopyWithPlaceholder(),
   }) {
     return ManageOverviewPendingApproval(
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
@@ -67,7 +72,8 @@ class _$ManageOverviewPendingApprovalCWProxyImpl
 
 extension $ManageOverviewPendingApprovalCopyWith
     on ManageOverviewPendingApproval {
-  /// Returns a callable class that can be used as follows: `instanceOfManageOverviewPendingApproval.copyWith(...)` or like so:`instanceOfManageOverviewPendingApproval.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageOverviewPendingApproval.copyWith(...)` or `instanceOfManageOverviewPendingApproval.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageOverviewPendingApprovalCWProxy get copyWith =>
       _$ManageOverviewPendingApprovalCWProxyImpl(this);

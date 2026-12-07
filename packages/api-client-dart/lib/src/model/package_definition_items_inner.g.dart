@@ -13,12 +13,14 @@ abstract class _$PackageDefinitionItemsInnerCWProxy {
 
   PackageDefinitionItemsInner sessionCount(int sessionCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageDefinitionItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageDefinitionItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageDefinitionItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageDefinitionItemsInner call({
     String serviceId,
     String serviceName,
@@ -26,7 +28,8 @@ abstract class _$PackageDefinitionItemsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageDefinitionItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageDefinitionItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageDefinitionItemsInner.copyWith(...)` or call `instanceOfPackageDefinitionItemsInner.copyWith.fieldName(value)` for a single field.
 class _$PackageDefinitionItemsInnerCWProxyImpl
     implements _$PackageDefinitionItemsInnerCWProxy {
   const _$PackageDefinitionItemsInnerCWProxyImpl(this._value);
@@ -35,38 +38,42 @@ class _$PackageDefinitionItemsInnerCWProxyImpl
 
   @override
   PackageDefinitionItemsInner serviceId(String serviceId) =>
-      this(serviceId: serviceId);
+      call(serviceId: serviceId);
 
   @override
   PackageDefinitionItemsInner serviceName(String serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
   PackageDefinitionItemsInner sessionCount(int sessionCount) =>
-      this(sessionCount: sessionCount);
+      call(sessionCount: sessionCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageDefinitionItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageDefinitionItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageDefinitionItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageDefinitionItemsInner call({
     Object? serviceId = const $CopyWithPlaceholder(),
     Object? serviceName = const $CopyWithPlaceholder(),
     Object? sessionCount = const $CopyWithPlaceholder(),
   }) {
     return PackageDefinitionItemsInner(
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
-      serviceName: serviceName == const $CopyWithPlaceholder()
+      serviceName:
+          serviceName == const $CopyWithPlaceholder() || serviceName == null
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as String,
-      sessionCount: sessionCount == const $CopyWithPlaceholder()
+      sessionCount:
+          sessionCount == const $CopyWithPlaceholder() || sessionCount == null
           ? _value.sessionCount
           // ignore: cast_nullable_to_non_nullable
           : sessionCount as int,
@@ -75,7 +82,8 @@ class _$PackageDefinitionItemsInnerCWProxyImpl
 }
 
 extension $PackageDefinitionItemsInnerCopyWith on PackageDefinitionItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageDefinitionItemsInner.copyWith(...)` or like so:`instanceOfPackageDefinitionItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageDefinitionItemsInner.copyWith(...)` or `instanceOfPackageDefinitionItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageDefinitionItemsInnerCWProxy get copyWith =>
       _$PackageDefinitionItemsInnerCWProxyImpl(this);

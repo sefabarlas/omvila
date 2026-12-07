@@ -19,12 +19,14 @@ abstract class _$PublicAppointmentItemsInnerCWProxy {
 
   PublicAppointmentItemsInner paidFromPackage(bool paidFromPackage);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicAppointmentItemsInner call({
     String serviceName,
     String? staffName,
@@ -35,7 +37,8 @@ abstract class _$PublicAppointmentItemsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicAppointmentItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicAppointmentItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicAppointmentItemsInner.copyWith(...)` or call `instanceOfPublicAppointmentItemsInner.copyWith.fieldName(value)` for a single field.
 class _$PublicAppointmentItemsInnerCWProxyImpl
     implements _$PublicAppointmentItemsInnerCWProxy {
   const _$PublicAppointmentItemsInnerCWProxyImpl(this._value);
@@ -44,33 +47,35 @@ class _$PublicAppointmentItemsInnerCWProxyImpl
 
   @override
   PublicAppointmentItemsInner serviceName(String serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
   PublicAppointmentItemsInner staffName(String? staffName) =>
-      this(staffName: staffName);
+      call(staffName: staffName);
 
   @override
   PublicAppointmentItemsInner startUtc(DateTime startUtc) =>
-      this(startUtc: startUtc);
+      call(startUtc: startUtc);
 
   @override
-  PublicAppointmentItemsInner endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  PublicAppointmentItemsInner endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  PublicAppointmentItemsInner price(Money price) => this(price: price);
+  PublicAppointmentItemsInner price(Money price) => call(price: price);
 
   @override
   PublicAppointmentItemsInner paidFromPackage(bool paidFromPackage) =>
-      this(paidFromPackage: paidFromPackage);
+      call(paidFromPackage: paidFromPackage);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicAppointmentItemsInner call({
     Object? serviceName = const $CopyWithPlaceholder(),
     Object? staffName = const $CopyWithPlaceholder(),
@@ -80,7 +85,8 @@ class _$PublicAppointmentItemsInnerCWProxyImpl
     Object? paidFromPackage = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointmentItemsInner(
-      serviceName: serviceName == const $CopyWithPlaceholder()
+      serviceName:
+          serviceName == const $CopyWithPlaceholder() || serviceName == null
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as String,
@@ -88,19 +94,21 @@ class _$PublicAppointmentItemsInnerCWProxyImpl
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
-      paidFromPackage: paidFromPackage == const $CopyWithPlaceholder()
+      paidFromPackage:
+          paidFromPackage == const $CopyWithPlaceholder() ||
+              paidFromPackage == null
           ? _value.paidFromPackage
           // ignore: cast_nullable_to_non_nullable
           : paidFromPackage as bool,
@@ -109,7 +117,8 @@ class _$PublicAppointmentItemsInnerCWProxyImpl
 }
 
 extension $PublicAppointmentItemsInnerCopyWith on PublicAppointmentItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicAppointmentItemsInner.copyWith(...)` or like so:`instanceOfPublicAppointmentItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicAppointmentItemsInner.copyWith(...)` or `instanceOfPublicAppointmentItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicAppointmentItemsInnerCWProxy get copyWith =>
       _$PublicAppointmentItemsInnerCWProxyImpl(this);

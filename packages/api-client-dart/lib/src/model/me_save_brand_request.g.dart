@@ -11,48 +11,53 @@ abstract class _$MeSaveBrandRequestCWProxy {
 
   MeSaveBrandRequest source_(MeSaveBrandRequestSource_Enum source_);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeSaveBrandRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeSaveBrandRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeSaveBrandRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeSaveBrandRequest call({
     String brandSlug,
     MeSaveBrandRequestSource_Enum source_,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeSaveBrandRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeSaveBrandRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeSaveBrandRequest.copyWith(...)` or call `instanceOfMeSaveBrandRequest.copyWith.fieldName(value)` for a single field.
 class _$MeSaveBrandRequestCWProxyImpl implements _$MeSaveBrandRequestCWProxy {
   const _$MeSaveBrandRequestCWProxyImpl(this._value);
 
   final MeSaveBrandRequest _value;
 
   @override
-  MeSaveBrandRequest brandSlug(String brandSlug) => this(brandSlug: brandSlug);
+  MeSaveBrandRequest brandSlug(String brandSlug) => call(brandSlug: brandSlug);
 
   @override
   MeSaveBrandRequest source_(MeSaveBrandRequestSource_Enum source_) =>
-      this(source_: source_);
+      call(source_: source_);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeSaveBrandRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeSaveBrandRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeSaveBrandRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeSaveBrandRequest call({
     Object? brandSlug = const $CopyWithPlaceholder(),
     Object? source_ = const $CopyWithPlaceholder(),
   }) {
     return MeSaveBrandRequest(
-      brandSlug: brandSlug == const $CopyWithPlaceholder()
+      brandSlug: brandSlug == const $CopyWithPlaceholder() || brandSlug == null
           ? _value.brandSlug
           // ignore: cast_nullable_to_non_nullable
           : brandSlug as String,
-      source_: source_ == const $CopyWithPlaceholder()
+      source_: source_ == const $CopyWithPlaceholder() || source_ == null
           ? _value.source_
           // ignore: cast_nullable_to_non_nullable
           : source_ as MeSaveBrandRequestSource_Enum,
@@ -61,7 +66,8 @@ class _$MeSaveBrandRequestCWProxyImpl implements _$MeSaveBrandRequestCWProxy {
 }
 
 extension $MeSaveBrandRequestCopyWith on MeSaveBrandRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfMeSaveBrandRequest.copyWith(...)` or like so:`instanceOfMeSaveBrandRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeSaveBrandRequest.copyWith(...)` or `instanceOfMeSaveBrandRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeSaveBrandRequestCWProxy get copyWith =>
       _$MeSaveBrandRequestCWProxyImpl(this);

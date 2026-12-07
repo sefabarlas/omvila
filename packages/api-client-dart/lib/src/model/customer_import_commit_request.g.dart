@@ -9,16 +9,19 @@ part of 'customer_import_commit_request.dart';
 abstract class _$CustomerImportCommitRequestCWProxy {
   CustomerImportCommitRequest sendInfoSms(bool? sendInfoSms);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportCommitRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportCommitRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportCommitRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerImportCommitRequest call({bool? sendInfoSms});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerImportCommitRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerImportCommitRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerImportCommitRequest.copyWith(...)` or call `instanceOfCustomerImportCommitRequest.copyWith.fieldName(value)` for a single field.
 class _$CustomerImportCommitRequestCWProxyImpl
     implements _$CustomerImportCommitRequestCWProxy {
   const _$CustomerImportCommitRequestCWProxyImpl(this._value);
@@ -27,15 +30,17 @@ class _$CustomerImportCommitRequestCWProxyImpl
 
   @override
   CustomerImportCommitRequest sendInfoSms(bool? sendInfoSms) =>
-      this(sendInfoSms: sendInfoSms);
+      call(sendInfoSms: sendInfoSms);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportCommitRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportCommitRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportCommitRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerImportCommitRequest call({
     Object? sendInfoSms = const $CopyWithPlaceholder(),
   }) {
@@ -49,7 +54,8 @@ class _$CustomerImportCommitRequestCWProxyImpl
 }
 
 extension $CustomerImportCommitRequestCopyWith on CustomerImportCommitRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerImportCommitRequest.copyWith(...)` or like so:`instanceOfCustomerImportCommitRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerImportCommitRequest.copyWith(...)` or `instanceOfCustomerImportCommitRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerImportCommitRequestCWProxy get copyWith =>
       _$CustomerImportCommitRequestCWProxyImpl(this);

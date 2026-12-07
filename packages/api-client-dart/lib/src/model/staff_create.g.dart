@@ -31,12 +31,14 @@ abstract class _$StaffCreateCWProxy {
 
   StaffCreate sendInvite(bool? sendInvite);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   StaffCreate call({
     String fullName,
     String? phone,
@@ -53,61 +55,64 @@ abstract class _$StaffCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfStaffCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfStaffCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfStaffCreate.copyWith(...)` or call `instanceOfStaffCreate.copyWith.fieldName(value)` for a single field.
 class _$StaffCreateCWProxyImpl implements _$StaffCreateCWProxy {
   const _$StaffCreateCWProxyImpl(this._value);
 
   final StaffCreate _value;
 
   @override
-  StaffCreate fullName(String fullName) => this(fullName: fullName);
+  StaffCreate fullName(String fullName) => call(fullName: fullName);
 
   @override
-  StaffCreate phone(String? phone) => this(phone: phone);
+  StaffCreate phone(String? phone) => call(phone: phone);
 
   @override
-  StaffCreate title(String? title) => this(title: title);
+  StaffCreate title(String? title) => call(title: title);
 
   @override
-  StaffCreate role(StaffCreateRoleEnum role) => this(role: role);
+  StaffCreate role(StaffCreateRoleEnum role) => call(role: role);
 
   @override
   StaffCreate calendarColor(String calendarColor) =>
-      this(calendarColor: calendarColor);
+      call(calendarColor: calendarColor);
 
   @override
-  StaffCreate branchIds(List<String> branchIds) => this(branchIds: branchIds);
+  StaffCreate branchIds(List<String> branchIds) => call(branchIds: branchIds);
 
   @override
   StaffCreate services(List<StaffServiceAssignment>? services) =>
-      this(services: services);
+      call(services: services);
 
   @override
   StaffCreate copyBranchWorkingHours(bool? copyBranchWorkingHours) =>
-      this(copyBranchWorkingHours: copyBranchWorkingHours);
+      call(copyBranchWorkingHours: copyBranchWorkingHours);
 
   @override
   StaffCreate serviceCommissionPercent(num? serviceCommissionPercent) =>
-      this(serviceCommissionPercent: serviceCommissionPercent);
+      call(serviceCommissionPercent: serviceCommissionPercent);
 
   @override
   StaffCreate saleCommissionPercent(num? saleCommissionPercent) =>
-      this(saleCommissionPercent: saleCommissionPercent);
+      call(saleCommissionPercent: saleCommissionPercent);
 
   @override
   StaffCreate isBookableOnline(bool? isBookableOnline) =>
-      this(isBookableOnline: isBookableOnline);
+      call(isBookableOnline: isBookableOnline);
 
   @override
-  StaffCreate sendInvite(bool? sendInvite) => this(sendInvite: sendInvite);
+  StaffCreate sendInvite(bool? sendInvite) => call(sendInvite: sendInvite);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   StaffCreate call({
     Object? fullName = const $CopyWithPlaceholder(),
     Object? phone = const $CopyWithPlaceholder(),
@@ -123,7 +128,7 @@ class _$StaffCreateCWProxyImpl implements _$StaffCreateCWProxy {
     Object? sendInvite = const $CopyWithPlaceholder(),
   }) {
     return StaffCreate(
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
@@ -135,15 +140,16 @@ class _$StaffCreateCWProxyImpl implements _$StaffCreateCWProxy {
           ? _value.title
           // ignore: cast_nullable_to_non_nullable
           : title as String?,
-      role: role == const $CopyWithPlaceholder()
+      role: role == const $CopyWithPlaceholder() || role == null
           ? _value.role
           // ignore: cast_nullable_to_non_nullable
           : role as StaffCreateRoleEnum,
-      calendarColor: calendarColor == const $CopyWithPlaceholder()
+      calendarColor:
+          calendarColor == const $CopyWithPlaceholder() || calendarColor == null
           ? _value.calendarColor
           // ignore: cast_nullable_to_non_nullable
           : calendarColor as String,
-      branchIds: branchIds == const $CopyWithPlaceholder()
+      branchIds: branchIds == const $CopyWithPlaceholder() || branchIds == null
           ? _value.branchIds
           // ignore: cast_nullable_to_non_nullable
           : branchIds as List<String>,
@@ -179,7 +185,8 @@ class _$StaffCreateCWProxyImpl implements _$StaffCreateCWProxy {
 }
 
 extension $StaffCreateCopyWith on StaffCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfStaffCreate.copyWith(...)` or like so:`instanceOfStaffCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfStaffCreate.copyWith(...)` or `instanceOfStaffCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$StaffCreateCWProxy get copyWith => _$StaffCreateCWProxyImpl(this);
 }

@@ -13,16 +13,19 @@ abstract class _$TodayWalkInSummaryCWProxy {
     int? estimatedWaitMinutesForNew,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayWalkInSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayWalkInSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayWalkInSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TodayWalkInSummary call({int waitingCount, int? estimatedWaitMinutesForNew});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTodayWalkInSummary.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTodayWalkInSummary.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTodayWalkInSummary.copyWith(...)` or call `instanceOfTodayWalkInSummary.copyWith.fieldName(value)` for a single field.
 class _$TodayWalkInSummaryCWProxyImpl implements _$TodayWalkInSummaryCWProxy {
   const _$TodayWalkInSummaryCWProxyImpl(this._value);
 
@@ -30,26 +33,29 @@ class _$TodayWalkInSummaryCWProxyImpl implements _$TodayWalkInSummaryCWProxy {
 
   @override
   TodayWalkInSummary waitingCount(int waitingCount) =>
-      this(waitingCount: waitingCount);
+      call(waitingCount: waitingCount);
 
   @override
   TodayWalkInSummary estimatedWaitMinutesForNew(
     int? estimatedWaitMinutesForNew,
-  ) => this(estimatedWaitMinutesForNew: estimatedWaitMinutesForNew);
+  ) => call(estimatedWaitMinutesForNew: estimatedWaitMinutesForNew);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayWalkInSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayWalkInSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayWalkInSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TodayWalkInSummary call({
     Object? waitingCount = const $CopyWithPlaceholder(),
     Object? estimatedWaitMinutesForNew = const $CopyWithPlaceholder(),
   }) {
     return TodayWalkInSummary(
-      waitingCount: waitingCount == const $CopyWithPlaceholder()
+      waitingCount:
+          waitingCount == const $CopyWithPlaceholder() || waitingCount == null
           ? _value.waitingCount
           // ignore: cast_nullable_to_non_nullable
           : waitingCount as int,
@@ -63,7 +69,8 @@ class _$TodayWalkInSummaryCWProxyImpl implements _$TodayWalkInSummaryCWProxy {
 }
 
 extension $TodayWalkInSummaryCopyWith on TodayWalkInSummary {
-  /// Returns a callable class that can be used as follows: `instanceOfTodayWalkInSummary.copyWith(...)` or like so:`instanceOfTodayWalkInSummary.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTodayWalkInSummary.copyWith(...)` or `instanceOfTodayWalkInSummary.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TodayWalkInSummaryCWProxy get copyWith =>
       _$TodayWalkInSummaryCWProxyImpl(this);

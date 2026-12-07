@@ -19,12 +19,14 @@ abstract class _$AdminSmsSenderDecisionCWProxy {
 
   AdminSmsSenderDecision rejectionReason(String? rejectionReason);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSmsSenderDecision(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSmsSenderDecision(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSmsSenderDecision(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminSmsSenderDecision call({
     String senderId,
     String brandId,
@@ -35,7 +37,8 @@ abstract class _$AdminSmsSenderDecisionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminSmsSenderDecision.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminSmsSenderDecision.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminSmsSenderDecision.copyWith(...)` or call `instanceOfAdminSmsSenderDecision.copyWith.fieldName(value)` for a single field.
 class _$AdminSmsSenderDecisionCWProxyImpl
     implements _$AdminSmsSenderDecisionCWProxy {
   const _$AdminSmsSenderDecisionCWProxyImpl(this._value);
@@ -43,32 +46,34 @@ class _$AdminSmsSenderDecisionCWProxyImpl
   final AdminSmsSenderDecision _value;
 
   @override
-  AdminSmsSenderDecision senderId(String senderId) => this(senderId: senderId);
+  AdminSmsSenderDecision senderId(String senderId) => call(senderId: senderId);
 
   @override
-  AdminSmsSenderDecision brandId(String brandId) => this(brandId: brandId);
+  AdminSmsSenderDecision brandId(String brandId) => call(brandId: brandId);
 
   @override
-  AdminSmsSenderDecision name(String name) => this(name: name);
+  AdminSmsSenderDecision name(String name) => call(name: name);
 
   @override
-  AdminSmsSenderDecision status(SmsSenderStatus status) => this(status: status);
+  AdminSmsSenderDecision status(SmsSenderStatus status) => call(status: status);
 
   @override
   AdminSmsSenderDecision decidedUtc(DateTime decidedUtc) =>
-      this(decidedUtc: decidedUtc);
+      call(decidedUtc: decidedUtc);
 
   @override
   AdminSmsSenderDecision rejectionReason(String? rejectionReason) =>
-      this(rejectionReason: rejectionReason);
+      call(rejectionReason: rejectionReason);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSmsSenderDecision(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSmsSenderDecision(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSmsSenderDecision(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminSmsSenderDecision call({
     Object? senderId = const $CopyWithPlaceholder(),
     Object? brandId = const $CopyWithPlaceholder(),
@@ -78,23 +83,24 @@ class _$AdminSmsSenderDecisionCWProxyImpl
     Object? rejectionReason = const $CopyWithPlaceholder(),
   }) {
     return AdminSmsSenderDecision(
-      senderId: senderId == const $CopyWithPlaceholder()
+      senderId: senderId == const $CopyWithPlaceholder() || senderId == null
           ? _value.senderId
           // ignore: cast_nullable_to_non_nullable
           : senderId as String,
-      brandId: brandId == const $CopyWithPlaceholder()
+      brandId: brandId == const $CopyWithPlaceholder() || brandId == null
           ? _value.brandId
           // ignore: cast_nullable_to_non_nullable
           : brandId as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as SmsSenderStatus,
-      decidedUtc: decidedUtc == const $CopyWithPlaceholder()
+      decidedUtc:
+          decidedUtc == const $CopyWithPlaceholder() || decidedUtc == null
           ? _value.decidedUtc
           // ignore: cast_nullable_to_non_nullable
           : decidedUtc as DateTime,
@@ -107,7 +113,8 @@ class _$AdminSmsSenderDecisionCWProxyImpl
 }
 
 extension $AdminSmsSenderDecisionCopyWith on AdminSmsSenderDecision {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminSmsSenderDecision.copyWith(...)` or like so:`instanceOfAdminSmsSenderDecision.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminSmsSenderDecision.copyWith(...)` or `instanceOfAdminSmsSenderDecision.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminSmsSenderDecisionCWProxy get copyWith =>
       _$AdminSmsSenderDecisionCWProxyImpl(this);

@@ -11,16 +11,19 @@ abstract class _$ManageAppointmentCreateNewCustomerCWProxy {
 
   ManageAppointmentCreateNewCustomer phone(String phone);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreateNewCustomer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreateNewCustomer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreateNewCustomer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageAppointmentCreateNewCustomer call({String fullName, String phone});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageAppointmentCreateNewCustomer.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageAppointmentCreateNewCustomer.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageAppointmentCreateNewCustomer.copyWith(...)` or call `instanceOfManageAppointmentCreateNewCustomer.copyWith.fieldName(value)` for a single field.
 class _$ManageAppointmentCreateNewCustomerCWProxyImpl
     implements _$ManageAppointmentCreateNewCustomerCWProxy {
   const _$ManageAppointmentCreateNewCustomerCWProxyImpl(this._value);
@@ -29,28 +32,30 @@ class _$ManageAppointmentCreateNewCustomerCWProxyImpl
 
   @override
   ManageAppointmentCreateNewCustomer fullName(String fullName) =>
-      this(fullName: fullName);
+      call(fullName: fullName);
 
   @override
-  ManageAppointmentCreateNewCustomer phone(String phone) => this(phone: phone);
+  ManageAppointmentCreateNewCustomer phone(String phone) => call(phone: phone);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreateNewCustomer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreateNewCustomer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreateNewCustomer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageAppointmentCreateNewCustomer call({
     Object? fullName = const $CopyWithPlaceholder(),
     Object? phone = const $CopyWithPlaceholder(),
   }) {
     return ManageAppointmentCreateNewCustomer(
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
-      phone: phone == const $CopyWithPlaceholder()
+      phone: phone == const $CopyWithPlaceholder() || phone == null
           ? _value.phone
           // ignore: cast_nullable_to_non_nullable
           : phone as String,
@@ -60,7 +65,8 @@ class _$ManageAppointmentCreateNewCustomerCWProxyImpl
 
 extension $ManageAppointmentCreateNewCustomerCopyWith
     on ManageAppointmentCreateNewCustomer {
-  /// Returns a callable class that can be used as follows: `instanceOfManageAppointmentCreateNewCustomer.copyWith(...)` or like so:`instanceOfManageAppointmentCreateNewCustomer.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageAppointmentCreateNewCustomer.copyWith(...)` or `instanceOfManageAppointmentCreateNewCustomer.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageAppointmentCreateNewCustomerCWProxy get copyWith =>
       _$ManageAppointmentCreateNewCustomerCWProxyImpl(this);

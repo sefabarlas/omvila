@@ -13,12 +13,14 @@ abstract class _$ReviewPageCWProxy {
 
   ReviewPage overview(ReviewOverview overview);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ReviewPage call({
     List<ReviewView> items,
     String? nextCursor,
@@ -26,35 +28,38 @@ abstract class _$ReviewPageCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfReviewPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfReviewPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfReviewPage.copyWith(...)` or call `instanceOfReviewPage.copyWith.fieldName(value)` for a single field.
 class _$ReviewPageCWProxyImpl implements _$ReviewPageCWProxy {
   const _$ReviewPageCWProxyImpl(this._value);
 
   final ReviewPage _value;
 
   @override
-  ReviewPage items(List<ReviewView> items) => this(items: items);
+  ReviewPage items(List<ReviewView> items) => call(items: items);
 
   @override
-  ReviewPage nextCursor(String? nextCursor) => this(nextCursor: nextCursor);
+  ReviewPage nextCursor(String? nextCursor) => call(nextCursor: nextCursor);
 
   @override
-  ReviewPage overview(ReviewOverview overview) => this(overview: overview);
+  ReviewPage overview(ReviewOverview overview) => call(overview: overview);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ReviewPage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
     Object? overview = const $CopyWithPlaceholder(),
   }) {
     return ReviewPage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<ReviewView>,
@@ -62,7 +67,7 @@ class _$ReviewPageCWProxyImpl implements _$ReviewPageCWProxy {
           ? _value.nextCursor
           // ignore: cast_nullable_to_non_nullable
           : nextCursor as String?,
-      overview: overview == const $CopyWithPlaceholder()
+      overview: overview == const $CopyWithPlaceholder() || overview == null
           ? _value.overview
           // ignore: cast_nullable_to_non_nullable
           : overview as ReviewOverview,
@@ -71,7 +76,8 @@ class _$ReviewPageCWProxyImpl implements _$ReviewPageCWProxy {
 }
 
 extension $ReviewPageCopyWith on ReviewPage {
-  /// Returns a callable class that can be used as follows: `instanceOfReviewPage.copyWith(...)` or like so:`instanceOfReviewPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfReviewPage.copyWith(...)` or `instanceOfReviewPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ReviewPageCWProxy get copyWith => _$ReviewPageCWProxyImpl(this);
 }

@@ -39,12 +39,14 @@ abstract class _$SubscriptionDetailCWProxy {
 
   SubscriptionDetail pendingNotice(PaymentNoticeSummary? pendingNotice);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionDetail(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionDetail(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionDetail(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SubscriptionDetail call({
     SubscriptionStatus status,
     PlanRef plan,
@@ -65,79 +67,82 @@ abstract class _$SubscriptionDetailCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSubscriptionDetail.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSubscriptionDetail.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSubscriptionDetail.copyWith(...)` or call `instanceOfSubscriptionDetail.copyWith.fieldName(value)` for a single field.
 class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
   const _$SubscriptionDetailCWProxyImpl(this._value);
 
   final SubscriptionDetail _value;
 
   @override
-  SubscriptionDetail status(SubscriptionStatus status) => this(status: status);
+  SubscriptionDetail status(SubscriptionStatus status) => call(status: status);
 
   @override
-  SubscriptionDetail plan(PlanRef plan) => this(plan: plan);
+  SubscriptionDetail plan(PlanRef plan) => call(plan: plan);
 
   @override
   SubscriptionDetail billingCycle(BillingCycle billingCycle) =>
-      this(billingCycle: billingCycle);
+      call(billingCycle: billingCycle);
 
   @override
   SubscriptionDetail paymentMethod(SubscriptionPaymentMethod? paymentMethod) =>
-      this(paymentMethod: paymentMethod);
+      call(paymentMethod: paymentMethod);
 
   @override
   SubscriptionDetail trialEndsOn(DateTime? trialEndsOn) =>
-      this(trialEndsOn: trialEndsOn);
+      call(trialEndsOn: trialEndsOn);
 
   @override
   SubscriptionDetail currentPeriodStart(DateTime currentPeriodStart) =>
-      this(currentPeriodStart: currentPeriodStart);
+      call(currentPeriodStart: currentPeriodStart);
 
   @override
   SubscriptionDetail currentPeriodEnd(DateTime currentPeriodEnd) =>
-      this(currentPeriodEnd: currentPeriodEnd);
+      call(currentPeriodEnd: currentPeriodEnd);
 
   @override
   SubscriptionDetail pastDueSince(DateTime? pastDueSince) =>
-      this(pastDueSince: pastDueSince);
+      call(pastDueSince: pastDueSince);
 
   @override
   SubscriptionDetail readOnlyOn(DateTime? readOnlyOn) =>
-      this(readOnlyOn: readOnlyOn);
+      call(readOnlyOn: readOnlyOn);
 
   @override
   SubscriptionDetail readOnlySince(DateTime? readOnlySince) =>
-      this(readOnlySince: readOnlySince);
+      call(readOnlySince: readOnlySince);
 
   @override
   SubscriptionDetail branches(SubscriptionDetailBranches branches) =>
-      this(branches: branches);
+      call(branches: branches);
 
   @override
-  SubscriptionDetail staff(SubscriptionDetailStaff staff) => this(staff: staff);
+  SubscriptionDetail staff(SubscriptionDetailStaff staff) => call(staff: staff);
 
   @override
-  SubscriptionDetail amountDue(Money? amountDue) => this(amountDue: amountDue);
+  SubscriptionDetail amountDue(Money? amountDue) => call(amountDue: amountDue);
 
   @override
   SubscriptionDetail transferCode(String transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   SubscriptionDetail omvilaBankAccount(OmvilaBankAccount? omvilaBankAccount) =>
-      this(omvilaBankAccount: omvilaBankAccount);
+      call(omvilaBankAccount: omvilaBankAccount);
 
   @override
   SubscriptionDetail pendingNotice(PaymentNoticeSummary? pendingNotice) =>
-      this(pendingNotice: pendingNotice);
+      call(pendingNotice: pendingNotice);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionDetail(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionDetail(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionDetail(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SubscriptionDetail call({
     Object? status = const $CopyWithPlaceholder(),
     Object? plan = const $CopyWithPlaceholder(),
@@ -157,15 +162,16 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
     Object? pendingNotice = const $CopyWithPlaceholder(),
   }) {
     return SubscriptionDetail(
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as SubscriptionStatus,
-      plan: plan == const $CopyWithPlaceholder()
+      plan: plan == const $CopyWithPlaceholder() || plan == null
           ? _value.plan
           // ignore: cast_nullable_to_non_nullable
           : plan as PlanRef,
-      billingCycle: billingCycle == const $CopyWithPlaceholder()
+      billingCycle:
+          billingCycle == const $CopyWithPlaceholder() || billingCycle == null
           ? _value.billingCycle
           // ignore: cast_nullable_to_non_nullable
           : billingCycle as BillingCycle,
@@ -177,11 +183,15 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
           ? _value.trialEndsOn
           // ignore: cast_nullable_to_non_nullable
           : trialEndsOn as DateTime?,
-      currentPeriodStart: currentPeriodStart == const $CopyWithPlaceholder()
+      currentPeriodStart:
+          currentPeriodStart == const $CopyWithPlaceholder() ||
+              currentPeriodStart == null
           ? _value.currentPeriodStart
           // ignore: cast_nullable_to_non_nullable
           : currentPeriodStart as DateTime,
-      currentPeriodEnd: currentPeriodEnd == const $CopyWithPlaceholder()
+      currentPeriodEnd:
+          currentPeriodEnd == const $CopyWithPlaceholder() ||
+              currentPeriodEnd == null
           ? _value.currentPeriodEnd
           // ignore: cast_nullable_to_non_nullable
           : currentPeriodEnd as DateTime,
@@ -197,11 +207,11 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
           ? _value.readOnlySince
           // ignore: cast_nullable_to_non_nullable
           : readOnlySince as DateTime?,
-      branches: branches == const $CopyWithPlaceholder()
+      branches: branches == const $CopyWithPlaceholder() || branches == null
           ? _value.branches
           // ignore: cast_nullable_to_non_nullable
           : branches as SubscriptionDetailBranches,
-      staff: staff == const $CopyWithPlaceholder()
+      staff: staff == const $CopyWithPlaceholder() || staff == null
           ? _value.staff
           // ignore: cast_nullable_to_non_nullable
           : staff as SubscriptionDetailStaff,
@@ -209,7 +219,8 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
           ? _value.amountDue
           // ignore: cast_nullable_to_non_nullable
           : amountDue as Money?,
-      transferCode: transferCode == const $CopyWithPlaceholder()
+      transferCode:
+          transferCode == const $CopyWithPlaceholder() || transferCode == null
           ? _value.transferCode
           // ignore: cast_nullable_to_non_nullable
           : transferCode as String,
@@ -226,7 +237,8 @@ class _$SubscriptionDetailCWProxyImpl implements _$SubscriptionDetailCWProxy {
 }
 
 extension $SubscriptionDetailCopyWith on SubscriptionDetail {
-  /// Returns a callable class that can be used as follows: `instanceOfSubscriptionDetail.copyWith(...)` or like so:`instanceOfSubscriptionDetail.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSubscriptionDetail.copyWith(...)` or `instanceOfSubscriptionDetail.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SubscriptionDetailCWProxy get copyWith =>
       _$SubscriptionDetailCWProxyImpl(this);

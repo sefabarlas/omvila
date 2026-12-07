@@ -9,34 +9,39 @@ part of 'review_reply_request.dart';
 abstract class _$ReviewReplyRequestCWProxy {
   ReviewReplyRequest text(String text);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewReplyRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewReplyRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewReplyRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ReviewReplyRequest call({String text});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfReviewReplyRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfReviewReplyRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfReviewReplyRequest.copyWith(...)` or call `instanceOfReviewReplyRequest.copyWith.fieldName(value)` for a single field.
 class _$ReviewReplyRequestCWProxyImpl implements _$ReviewReplyRequestCWProxy {
   const _$ReviewReplyRequestCWProxyImpl(this._value);
 
   final ReviewReplyRequest _value;
 
   @override
-  ReviewReplyRequest text(String text) => this(text: text);
+  ReviewReplyRequest text(String text) => call(text: text);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewReplyRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewReplyRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewReplyRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ReviewReplyRequest call({Object? text = const $CopyWithPlaceholder()}) {
     return ReviewReplyRequest(
-      text: text == const $CopyWithPlaceholder()
+      text: text == const $CopyWithPlaceholder() || text == null
           ? _value.text
           // ignore: cast_nullable_to_non_nullable
           : text as String,
@@ -45,7 +50,8 @@ class _$ReviewReplyRequestCWProxyImpl implements _$ReviewReplyRequestCWProxy {
 }
 
 extension $ReviewReplyRequestCopyWith on ReviewReplyRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfReviewReplyRequest.copyWith(...)` or like so:`instanceOfReviewReplyRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfReviewReplyRequest.copyWith(...)` or `instanceOfReviewReplyRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ReviewReplyRequestCWProxy get copyWith =>
       _$ReviewReplyRequestCWProxyImpl(this);

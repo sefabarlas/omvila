@@ -17,12 +17,14 @@ abstract class _$AdminSubscriptionPageCountsCWProxy {
 
   AdminSubscriptionPageCounts readOnly(int readOnly);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionPageCounts(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionPageCounts(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionPageCounts(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminSubscriptionPageCounts call({
     int active,
     int trialing,
@@ -32,7 +34,8 @@ abstract class _$AdminSubscriptionPageCountsCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminSubscriptionPageCounts.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminSubscriptionPageCounts.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminSubscriptionPageCounts.copyWith(...)` or call `instanceOfAdminSubscriptionPageCounts.copyWith.fieldName(value)` for a single field.
 class _$AdminSubscriptionPageCountsCWProxyImpl
     implements _$AdminSubscriptionPageCountsCWProxy {
   const _$AdminSubscriptionPageCountsCWProxyImpl(this._value);
@@ -40,30 +43,32 @@ class _$AdminSubscriptionPageCountsCWProxyImpl
   final AdminSubscriptionPageCounts _value;
 
   @override
-  AdminSubscriptionPageCounts active(int active) => this(active: active);
+  AdminSubscriptionPageCounts active(int active) => call(active: active);
 
   @override
   AdminSubscriptionPageCounts trialing(int trialing) =>
-      this(trialing: trialing);
+      call(trialing: trialing);
 
   @override
   AdminSubscriptionPageCounts trialEndingThisWeek(int trialEndingThisWeek) =>
-      this(trialEndingThisWeek: trialEndingThisWeek);
+      call(trialEndingThisWeek: trialEndingThisWeek);
 
   @override
-  AdminSubscriptionPageCounts pastDue(int pastDue) => this(pastDue: pastDue);
+  AdminSubscriptionPageCounts pastDue(int pastDue) => call(pastDue: pastDue);
 
   @override
   AdminSubscriptionPageCounts readOnly(int readOnly) =>
-      this(readOnly: readOnly);
+      call(readOnly: readOnly);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionPageCounts(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionPageCounts(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionPageCounts(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminSubscriptionPageCounts call({
     Object? active = const $CopyWithPlaceholder(),
     Object? trialing = const $CopyWithPlaceholder(),
@@ -72,23 +77,25 @@ class _$AdminSubscriptionPageCountsCWProxyImpl
     Object? readOnly = const $CopyWithPlaceholder(),
   }) {
     return AdminSubscriptionPageCounts(
-      active: active == const $CopyWithPlaceholder()
+      active: active == const $CopyWithPlaceholder() || active == null
           ? _value.active
           // ignore: cast_nullable_to_non_nullable
           : active as int,
-      trialing: trialing == const $CopyWithPlaceholder()
+      trialing: trialing == const $CopyWithPlaceholder() || trialing == null
           ? _value.trialing
           // ignore: cast_nullable_to_non_nullable
           : trialing as int,
-      trialEndingThisWeek: trialEndingThisWeek == const $CopyWithPlaceholder()
+      trialEndingThisWeek:
+          trialEndingThisWeek == const $CopyWithPlaceholder() ||
+              trialEndingThisWeek == null
           ? _value.trialEndingThisWeek
           // ignore: cast_nullable_to_non_nullable
           : trialEndingThisWeek as int,
-      pastDue: pastDue == const $CopyWithPlaceholder()
+      pastDue: pastDue == const $CopyWithPlaceholder() || pastDue == null
           ? _value.pastDue
           // ignore: cast_nullable_to_non_nullable
           : pastDue as int,
-      readOnly: readOnly == const $CopyWithPlaceholder()
+      readOnly: readOnly == const $CopyWithPlaceholder() || readOnly == null
           ? _value.readOnly
           // ignore: cast_nullable_to_non_nullable
           : readOnly as int,
@@ -97,7 +104,8 @@ class _$AdminSubscriptionPageCountsCWProxyImpl
 }
 
 extension $AdminSubscriptionPageCountsCopyWith on AdminSubscriptionPageCounts {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminSubscriptionPageCounts.copyWith(...)` or like so:`instanceOfAdminSubscriptionPageCounts.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminSubscriptionPageCounts.copyWith(...)` or `instanceOfAdminSubscriptionPageCounts.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminSubscriptionPageCountsCWProxy get copyWith =>
       _$AdminSubscriptionPageCountsCWProxyImpl(this);

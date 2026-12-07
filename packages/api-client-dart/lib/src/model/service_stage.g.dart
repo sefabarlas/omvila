@@ -13,53 +13,60 @@ abstract class _$ServiceStageCWProxy {
 
   ServiceStage staffBusy(bool staffBusy);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ServiceStage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServiceStage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ServiceStage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ServiceStage call({String name, int durationMinutes, bool staffBusy});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfServiceStage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfServiceStage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfServiceStage.copyWith(...)` or call `instanceOfServiceStage.copyWith.fieldName(value)` for a single field.
 class _$ServiceStageCWProxyImpl implements _$ServiceStageCWProxy {
   const _$ServiceStageCWProxyImpl(this._value);
 
   final ServiceStage _value;
 
   @override
-  ServiceStage name(String name) => this(name: name);
+  ServiceStage name(String name) => call(name: name);
 
   @override
   ServiceStage durationMinutes(int durationMinutes) =>
-      this(durationMinutes: durationMinutes);
+      call(durationMinutes: durationMinutes);
 
   @override
-  ServiceStage staffBusy(bool staffBusy) => this(staffBusy: staffBusy);
+  ServiceStage staffBusy(bool staffBusy) => call(staffBusy: staffBusy);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ServiceStage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServiceStage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ServiceStage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ServiceStage call({
     Object? name = const $CopyWithPlaceholder(),
     Object? durationMinutes = const $CopyWithPlaceholder(),
     Object? staffBusy = const $CopyWithPlaceholder(),
   }) {
     return ServiceStage(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      durationMinutes: durationMinutes == const $CopyWithPlaceholder()
+      durationMinutes:
+          durationMinutes == const $CopyWithPlaceholder() ||
+              durationMinutes == null
           ? _value.durationMinutes
           // ignore: cast_nullable_to_non_nullable
           : durationMinutes as int,
-      staffBusy: staffBusy == const $CopyWithPlaceholder()
+      staffBusy: staffBusy == const $CopyWithPlaceholder() || staffBusy == null
           ? _value.staffBusy
           // ignore: cast_nullable_to_non_nullable
           : staffBusy as bool,
@@ -68,7 +75,8 @@ class _$ServiceStageCWProxyImpl implements _$ServiceStageCWProxy {
 }
 
 extension $ServiceStageCopyWith on ServiceStage {
-  /// Returns a callable class that can be used as follows: `instanceOfServiceStage.copyWith(...)` or like so:`instanceOfServiceStage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfServiceStage.copyWith(...)` or `instanceOfServiceStage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ServiceStageCWProxy get copyWith => _$ServiceStageCWProxyImpl(this);
 }

@@ -11,19 +11,22 @@ abstract class _$CustomerSmsOptionsCWProxy {
 
   CustomerSmsOptions templates(List<CustomerSmsTemplateOption> templates);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsOptions(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsOptions(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsOptions(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerSmsOptions call({
     int creditBalance,
     List<CustomerSmsTemplateOption> templates,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerSmsOptions.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerSmsOptions.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerSmsOptions.copyWith(...)` or call `instanceOfCustomerSmsOptions.copyWith.fieldName(value)` for a single field.
 class _$CustomerSmsOptionsCWProxyImpl implements _$CustomerSmsOptionsCWProxy {
   const _$CustomerSmsOptionsCWProxyImpl(this._value);
 
@@ -31,29 +34,32 @@ class _$CustomerSmsOptionsCWProxyImpl implements _$CustomerSmsOptionsCWProxy {
 
   @override
   CustomerSmsOptions creditBalance(int creditBalance) =>
-      this(creditBalance: creditBalance);
+      call(creditBalance: creditBalance);
 
   @override
   CustomerSmsOptions templates(List<CustomerSmsTemplateOption> templates) =>
-      this(templates: templates);
+      call(templates: templates);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsOptions(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsOptions(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsOptions(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerSmsOptions call({
     Object? creditBalance = const $CopyWithPlaceholder(),
     Object? templates = const $CopyWithPlaceholder(),
   }) {
     return CustomerSmsOptions(
-      creditBalance: creditBalance == const $CopyWithPlaceholder()
+      creditBalance:
+          creditBalance == const $CopyWithPlaceholder() || creditBalance == null
           ? _value.creditBalance
           // ignore: cast_nullable_to_non_nullable
           : creditBalance as int,
-      templates: templates == const $CopyWithPlaceholder()
+      templates: templates == const $CopyWithPlaceholder() || templates == null
           ? _value.templates
           // ignore: cast_nullable_to_non_nullable
           : templates as List<CustomerSmsTemplateOption>,
@@ -62,7 +68,8 @@ class _$CustomerSmsOptionsCWProxyImpl implements _$CustomerSmsOptionsCWProxy {
 }
 
 extension $CustomerSmsOptionsCopyWith on CustomerSmsOptions {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerSmsOptions.copyWith(...)` or like so:`instanceOfCustomerSmsOptions.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerSmsOptions.copyWith(...)` or `instanceOfCustomerSmsOptions.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerSmsOptionsCWProxy get copyWith =>
       _$CustomerSmsOptionsCWProxyImpl(this);

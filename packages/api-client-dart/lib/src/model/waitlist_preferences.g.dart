@@ -17,12 +17,14 @@ abstract class _$WaitlistPreferencesCWProxy {
 
   WaitlistPreferences timeWindows(List<WaitlistTimeWindow> timeWindows);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistPreferences(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistPreferences(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistPreferences(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WaitlistPreferences call({
     List<String> serviceIds,
     String? preferredStaffId,
@@ -32,7 +34,8 @@ abstract class _$WaitlistPreferencesCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWaitlistPreferences.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWaitlistPreferences.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWaitlistPreferences.copyWith(...)` or call `instanceOfWaitlistPreferences.copyWith.fieldName(value)` for a single field.
 class _$WaitlistPreferencesCWProxyImpl implements _$WaitlistPreferencesCWProxy {
   const _$WaitlistPreferencesCWProxyImpl(this._value);
 
@@ -40,30 +43,32 @@ class _$WaitlistPreferencesCWProxyImpl implements _$WaitlistPreferencesCWProxy {
 
   @override
   WaitlistPreferences serviceIds(List<String> serviceIds) =>
-      this(serviceIds: serviceIds);
+      call(serviceIds: serviceIds);
 
   @override
   WaitlistPreferences preferredStaffId(String? preferredStaffId) =>
-      this(preferredStaffId: preferredStaffId);
+      call(preferredStaffId: preferredStaffId);
 
   @override
   WaitlistPreferences acceptOtherStaff(bool acceptOtherStaff) =>
-      this(acceptOtherStaff: acceptOtherStaff);
+      call(acceptOtherStaff: acceptOtherStaff);
 
   @override
-  WaitlistPreferences dates(List<DateTime> dates) => this(dates: dates);
+  WaitlistPreferences dates(List<DateTime> dates) => call(dates: dates);
 
   @override
   WaitlistPreferences timeWindows(List<WaitlistTimeWindow> timeWindows) =>
-      this(timeWindows: timeWindows);
+      call(timeWindows: timeWindows);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistPreferences(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistPreferences(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistPreferences(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WaitlistPreferences call({
     Object? serviceIds = const $CopyWithPlaceholder(),
     Object? preferredStaffId = const $CopyWithPlaceholder(),
@@ -72,7 +77,8 @@ class _$WaitlistPreferencesCWProxyImpl implements _$WaitlistPreferencesCWProxy {
     Object? timeWindows = const $CopyWithPlaceholder(),
   }) {
     return WaitlistPreferences(
-      serviceIds: serviceIds == const $CopyWithPlaceholder()
+      serviceIds:
+          serviceIds == const $CopyWithPlaceholder() || serviceIds == null
           ? _value.serviceIds
           // ignore: cast_nullable_to_non_nullable
           : serviceIds as List<String>,
@@ -80,15 +86,18 @@ class _$WaitlistPreferencesCWProxyImpl implements _$WaitlistPreferencesCWProxy {
           ? _value.preferredStaffId
           // ignore: cast_nullable_to_non_nullable
           : preferredStaffId as String?,
-      acceptOtherStaff: acceptOtherStaff == const $CopyWithPlaceholder()
+      acceptOtherStaff:
+          acceptOtherStaff == const $CopyWithPlaceholder() ||
+              acceptOtherStaff == null
           ? _value.acceptOtherStaff
           // ignore: cast_nullable_to_non_nullable
           : acceptOtherStaff as bool,
-      dates: dates == const $CopyWithPlaceholder()
+      dates: dates == const $CopyWithPlaceholder() || dates == null
           ? _value.dates
           // ignore: cast_nullable_to_non_nullable
           : dates as List<DateTime>,
-      timeWindows: timeWindows == const $CopyWithPlaceholder()
+      timeWindows:
+          timeWindows == const $CopyWithPlaceholder() || timeWindows == null
           ? _value.timeWindows
           // ignore: cast_nullable_to_non_nullable
           : timeWindows as List<WaitlistTimeWindow>,
@@ -97,7 +106,8 @@ class _$WaitlistPreferencesCWProxyImpl implements _$WaitlistPreferencesCWProxy {
 }
 
 extension $WaitlistPreferencesCopyWith on WaitlistPreferences {
-  /// Returns a callable class that can be used as follows: `instanceOfWaitlistPreferences.copyWith(...)` or like so:`instanceOfWaitlistPreferences.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWaitlistPreferences.copyWith(...)` or `instanceOfWaitlistPreferences.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WaitlistPreferencesCWProxy get copyWith =>
       _$WaitlistPreferencesCWProxyImpl(this);

@@ -15,12 +15,14 @@ abstract class _$PendingApprovalListCWProxy {
 
   PendingApprovalList items(List<PendingApprovalItem> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PendingApprovalList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PendingApprovalList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PendingApprovalList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PendingApprovalList call({
     DateTime generatedUtc,
     int totalCount,
@@ -29,7 +31,8 @@ abstract class _$PendingApprovalListCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPendingApprovalList.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPendingApprovalList.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPendingApprovalList.copyWith(...)` or call `instanceOfPendingApprovalList.copyWith.fieldName(value)` for a single field.
 class _$PendingApprovalListCWProxyImpl implements _$PendingApprovalListCWProxy {
   const _$PendingApprovalListCWProxyImpl(this._value);
 
@@ -37,28 +40,30 @@ class _$PendingApprovalListCWProxyImpl implements _$PendingApprovalListCWProxy {
 
   @override
   PendingApprovalList generatedUtc(DateTime generatedUtc) =>
-      this(generatedUtc: generatedUtc);
+      call(generatedUtc: generatedUtc);
 
   @override
   PendingApprovalList totalCount(int totalCount) =>
-      this(totalCount: totalCount);
+      call(totalCount: totalCount);
 
   @override
   PendingApprovalList earliestHoldExpiresUtc(
     DateTime? earliestHoldExpiresUtc,
-  ) => this(earliestHoldExpiresUtc: earliestHoldExpiresUtc);
+  ) => call(earliestHoldExpiresUtc: earliestHoldExpiresUtc);
 
   @override
   PendingApprovalList items(List<PendingApprovalItem> items) =>
-      this(items: items);
+      call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PendingApprovalList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PendingApprovalList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PendingApprovalList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PendingApprovalList call({
     Object? generatedUtc = const $CopyWithPlaceholder(),
     Object? totalCount = const $CopyWithPlaceholder(),
@@ -66,11 +71,13 @@ class _$PendingApprovalListCWProxyImpl implements _$PendingApprovalListCWProxy {
     Object? items = const $CopyWithPlaceholder(),
   }) {
     return PendingApprovalList(
-      generatedUtc: generatedUtc == const $CopyWithPlaceholder()
+      generatedUtc:
+          generatedUtc == const $CopyWithPlaceholder() || generatedUtc == null
           ? _value.generatedUtc
           // ignore: cast_nullable_to_non_nullable
           : generatedUtc as DateTime,
-      totalCount: totalCount == const $CopyWithPlaceholder()
+      totalCount:
+          totalCount == const $CopyWithPlaceholder() || totalCount == null
           ? _value.totalCount
           // ignore: cast_nullable_to_non_nullable
           : totalCount as int,
@@ -79,7 +86,7 @@ class _$PendingApprovalListCWProxyImpl implements _$PendingApprovalListCWProxy {
           ? _value.earliestHoldExpiresUtc
           // ignore: cast_nullable_to_non_nullable
           : earliestHoldExpiresUtc as DateTime?,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<PendingApprovalItem>,
@@ -88,7 +95,8 @@ class _$PendingApprovalListCWProxyImpl implements _$PendingApprovalListCWProxy {
 }
 
 extension $PendingApprovalListCopyWith on PendingApprovalList {
-  /// Returns a callable class that can be used as follows: `instanceOfPendingApprovalList.copyWith(...)` or like so:`instanceOfPendingApprovalList.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPendingApprovalList.copyWith(...)` or `instanceOfPendingApprovalList.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PendingApprovalListCWProxy get copyWith =>
       _$PendingApprovalListCWProxyImpl(this);

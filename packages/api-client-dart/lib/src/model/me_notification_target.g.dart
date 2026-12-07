@@ -15,12 +15,14 @@ abstract class _$MeNotificationTargetCWProxy {
 
   MeNotificationTarget brandSlug(String? brandSlug);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeNotificationTarget(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeNotificationTarget(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeNotificationTarget(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeNotificationTarget call({
     MeNotificationTargetTypeEnum type,
     String? appointmentId,
@@ -29,7 +31,8 @@ abstract class _$MeNotificationTargetCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeNotificationTarget.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeNotificationTarget.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeNotificationTarget.copyWith(...)` or call `instanceOfMeNotificationTarget.copyWith.fieldName(value)` for a single field.
 class _$MeNotificationTargetCWProxyImpl
     implements _$MeNotificationTargetCWProxy {
   const _$MeNotificationTargetCWProxyImpl(this._value);
@@ -38,27 +41,29 @@ class _$MeNotificationTargetCWProxyImpl
 
   @override
   MeNotificationTarget type(MeNotificationTargetTypeEnum type) =>
-      this(type: type);
+      call(type: type);
 
   @override
   MeNotificationTarget appointmentId(String? appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   MeNotificationTarget accessCode(String? accessCode) =>
-      this(accessCode: accessCode);
+      call(accessCode: accessCode);
 
   @override
   MeNotificationTarget brandSlug(String? brandSlug) =>
-      this(brandSlug: brandSlug);
+      call(brandSlug: brandSlug);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeNotificationTarget(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeNotificationTarget(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeNotificationTarget(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeNotificationTarget call({
     Object? type = const $CopyWithPlaceholder(),
     Object? appointmentId = const $CopyWithPlaceholder(),
@@ -66,7 +71,7 @@ class _$MeNotificationTargetCWProxyImpl
     Object? brandSlug = const $CopyWithPlaceholder(),
   }) {
     return MeNotificationTarget(
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as MeNotificationTargetTypeEnum,
@@ -87,7 +92,8 @@ class _$MeNotificationTargetCWProxyImpl
 }
 
 extension $MeNotificationTargetCopyWith on MeNotificationTarget {
-  /// Returns a callable class that can be used as follows: `instanceOfMeNotificationTarget.copyWith(...)` or like so:`instanceOfMeNotificationTarget.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeNotificationTarget.copyWith(...)` or `instanceOfMeNotificationTarget.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeNotificationTargetCWProxy get copyWith =>
       _$MeNotificationTargetCWProxyImpl(this);

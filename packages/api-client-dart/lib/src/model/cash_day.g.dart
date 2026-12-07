@@ -31,12 +31,14 @@ abstract class _$CashDayCWProxy {
 
   CashDay closing(CashDayClosing? closing);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDay(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDay(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDay(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CashDay call({
     String branchId,
     DateTime date,
@@ -53,55 +55,58 @@ abstract class _$CashDayCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCashDay.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCashDay.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCashDay.copyWith(...)` or call `instanceOfCashDay.copyWith.fieldName(value)` for a single field.
 class _$CashDayCWProxyImpl implements _$CashDayCWProxy {
   const _$CashDayCWProxyImpl(this._value);
 
   final CashDay _value;
 
   @override
-  CashDay branchId(String branchId) => this(branchId: branchId);
+  CashDay branchId(String branchId) => call(branchId: branchId);
 
   @override
-  CashDay date(DateTime date) => this(date: date);
+  CashDay date(DateTime date) => call(date: date);
 
   @override
-  CashDay timeZone(String timeZone) => this(timeZone: timeZone);
+  CashDay timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
-  CashDay status(CashDayStatusEnum status) => this(status: status);
+  CashDay status(CashDayStatusEnum status) => call(status: status);
 
   @override
-  CashDay total(CashMethodTotal total) => this(total: total);
+  CashDay total(CashMethodTotal total) => call(total: total);
 
   @override
-  CashDay cash(CashMethodTotal cash) => this(cash: cash);
+  CashDay cash(CashMethodTotal cash) => call(cash: cash);
 
   @override
-  CashDay card(CashMethodTotal card) => this(card: card);
+  CashDay card(CashMethodTotal card) => call(card: card);
 
   @override
-  CashDay transfer(CashDayTransfer transfer) => this(transfer: transfer);
+  CashDay transfer(CashDayTransfer transfer) => call(transfer: transfer);
 
   @override
-  CashDay cashRefunded(Money? cashRefunded) => this(cashRefunded: cashRefunded);
+  CashDay cashRefunded(Money? cashRefunded) => call(cashRefunded: cashRefunded);
 
   @override
-  CashDay expectedCash(Money expectedCash) => this(expectedCash: expectedCash);
+  CashDay expectedCash(Money expectedCash) => call(expectedCash: expectedCash);
 
   @override
-  CashDay payments(List<PaymentView> payments) => this(payments: payments);
+  CashDay payments(List<PaymentView> payments) => call(payments: payments);
 
   @override
-  CashDay closing(CashDayClosing? closing) => this(closing: closing);
+  CashDay closing(CashDayClosing? closing) => call(closing: closing);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDay(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDay(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDay(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CashDay call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? date = const $CopyWithPlaceholder(),
@@ -117,35 +122,35 @@ class _$CashDayCWProxyImpl implements _$CashDayCWProxy {
     Object? closing = const $CopyWithPlaceholder(),
   }) {
     return CashDay(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as CashDayStatusEnum,
-      total: total == const $CopyWithPlaceholder()
+      total: total == const $CopyWithPlaceholder() || total == null
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
           : total as CashMethodTotal,
-      cash: cash == const $CopyWithPlaceholder()
+      cash: cash == const $CopyWithPlaceholder() || cash == null
           ? _value.cash
           // ignore: cast_nullable_to_non_nullable
           : cash as CashMethodTotal,
-      card: card == const $CopyWithPlaceholder()
+      card: card == const $CopyWithPlaceholder() || card == null
           ? _value.card
           // ignore: cast_nullable_to_non_nullable
           : card as CashMethodTotal,
-      transfer: transfer == const $CopyWithPlaceholder()
+      transfer: transfer == const $CopyWithPlaceholder() || transfer == null
           ? _value.transfer
           // ignore: cast_nullable_to_non_nullable
           : transfer as CashDayTransfer,
@@ -153,11 +158,12 @@ class _$CashDayCWProxyImpl implements _$CashDayCWProxy {
           ? _value.cashRefunded
           // ignore: cast_nullable_to_non_nullable
           : cashRefunded as Money?,
-      expectedCash: expectedCash == const $CopyWithPlaceholder()
+      expectedCash:
+          expectedCash == const $CopyWithPlaceholder() || expectedCash == null
           ? _value.expectedCash
           // ignore: cast_nullable_to_non_nullable
           : expectedCash as Money,
-      payments: payments == const $CopyWithPlaceholder()
+      payments: payments == const $CopyWithPlaceholder() || payments == null
           ? _value.payments
           // ignore: cast_nullable_to_non_nullable
           : payments as List<PaymentView>,
@@ -170,7 +176,8 @@ class _$CashDayCWProxyImpl implements _$CashDayCWProxy {
 }
 
 extension $CashDayCopyWith on CashDay {
-  /// Returns a callable class that can be used as follows: `instanceOfCashDay.copyWith(...)` or like so:`instanceOfCashDay.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCashDay.copyWith(...)` or `instanceOfCashDay.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CashDayCWProxy get copyWith => _$CashDayCWProxyImpl(this);
 }

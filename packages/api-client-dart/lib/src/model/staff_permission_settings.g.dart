@@ -15,12 +15,14 @@ abstract class _$StaffPermissionSettingsCWProxy {
 
   StaffPermissionSettings version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffPermissionSettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffPermissionSettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffPermissionSettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   StaffPermissionSettings call({
     bool staffCanCancelOwnAppointments,
     bool staffCanMarkDeposit,
@@ -28,7 +30,8 @@ abstract class _$StaffPermissionSettingsCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfStaffPermissionSettings.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfStaffPermissionSettings.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfStaffPermissionSettings.copyWith(...)` or call `instanceOfStaffPermissionSettings.copyWith.fieldName(value)` for a single field.
 class _$StaffPermissionSettingsCWProxyImpl
     implements _$StaffPermissionSettingsCWProxy {
   const _$StaffPermissionSettingsCWProxyImpl(this._value);
@@ -38,22 +41,24 @@ class _$StaffPermissionSettingsCWProxyImpl
   @override
   StaffPermissionSettings staffCanCancelOwnAppointments(
     bool staffCanCancelOwnAppointments,
-  ) => this(staffCanCancelOwnAppointments: staffCanCancelOwnAppointments);
+  ) => call(staffCanCancelOwnAppointments: staffCanCancelOwnAppointments);
 
   @override
   StaffPermissionSettings staffCanMarkDeposit(bool staffCanMarkDeposit) =>
-      this(staffCanMarkDeposit: staffCanMarkDeposit);
+      call(staffCanMarkDeposit: staffCanMarkDeposit);
 
   @override
-  StaffPermissionSettings version(String version) => this(version: version);
+  StaffPermissionSettings version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffPermissionSettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffPermissionSettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffPermissionSettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   StaffPermissionSettings call({
     Object? staffCanCancelOwnAppointments = const $CopyWithPlaceholder(),
     Object? staffCanMarkDeposit = const $CopyWithPlaceholder(),
@@ -61,15 +66,18 @@ class _$StaffPermissionSettingsCWProxyImpl
   }) {
     return StaffPermissionSettings(
       staffCanCancelOwnAppointments:
-          staffCanCancelOwnAppointments == const $CopyWithPlaceholder()
+          staffCanCancelOwnAppointments == const $CopyWithPlaceholder() ||
+              staffCanCancelOwnAppointments == null
           ? _value.staffCanCancelOwnAppointments
           // ignore: cast_nullable_to_non_nullable
           : staffCanCancelOwnAppointments as bool,
-      staffCanMarkDeposit: staffCanMarkDeposit == const $CopyWithPlaceholder()
+      staffCanMarkDeposit:
+          staffCanMarkDeposit == const $CopyWithPlaceholder() ||
+              staffCanMarkDeposit == null
           ? _value.staffCanMarkDeposit
           // ignore: cast_nullable_to_non_nullable
           : staffCanMarkDeposit as bool,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -78,7 +86,8 @@ class _$StaffPermissionSettingsCWProxyImpl
 }
 
 extension $StaffPermissionSettingsCopyWith on StaffPermissionSettings {
-  /// Returns a callable class that can be used as follows: `instanceOfStaffPermissionSettings.copyWith(...)` or like so:`instanceOfStaffPermissionSettings.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfStaffPermissionSettings.copyWith(...)` or `instanceOfStaffPermissionSettings.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$StaffPermissionSettingsCWProxy get copyWith =>
       _$StaffPermissionSettingsCWProxyImpl(this);

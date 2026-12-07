@@ -9,34 +9,39 @@ part of 'sms_sender_request.dart';
 abstract class _$SmsSenderRequestCWProxy {
   SmsSenderRequest name(String name);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsSenderRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsSenderRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsSenderRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SmsSenderRequest call({String name});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSmsSenderRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSmsSenderRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSmsSenderRequest.copyWith(...)` or call `instanceOfSmsSenderRequest.copyWith.fieldName(value)` for a single field.
 class _$SmsSenderRequestCWProxyImpl implements _$SmsSenderRequestCWProxy {
   const _$SmsSenderRequestCWProxyImpl(this._value);
 
   final SmsSenderRequest _value;
 
   @override
-  SmsSenderRequest name(String name) => this(name: name);
+  SmsSenderRequest name(String name) => call(name: name);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsSenderRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsSenderRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsSenderRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SmsSenderRequest call({Object? name = const $CopyWithPlaceholder()}) {
     return SmsSenderRequest(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -45,7 +50,8 @@ class _$SmsSenderRequestCWProxyImpl implements _$SmsSenderRequestCWProxy {
 }
 
 extension $SmsSenderRequestCopyWith on SmsSenderRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfSmsSenderRequest.copyWith(...)` or like so:`instanceOfSmsSenderRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSmsSenderRequest.copyWith(...)` or `instanceOfSmsSenderRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SmsSenderRequestCWProxy get copyWith => _$SmsSenderRequestCWProxyImpl(this);
 }

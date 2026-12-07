@@ -11,40 +11,45 @@ abstract class _$MePaymentPageCWProxy {
 
   MePaymentPage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MePaymentPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MePaymentPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MePaymentPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MePaymentPage call({List<MePaymentRow> items, String? nextCursor});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMePaymentPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMePaymentPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMePaymentPage.copyWith(...)` or call `instanceOfMePaymentPage.copyWith.fieldName(value)` for a single field.
 class _$MePaymentPageCWProxyImpl implements _$MePaymentPageCWProxy {
   const _$MePaymentPageCWProxyImpl(this._value);
 
   final MePaymentPage _value;
 
   @override
-  MePaymentPage items(List<MePaymentRow> items) => this(items: items);
+  MePaymentPage items(List<MePaymentRow> items) => call(items: items);
 
   @override
-  MePaymentPage nextCursor(String? nextCursor) => this(nextCursor: nextCursor);
+  MePaymentPage nextCursor(String? nextCursor) => call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MePaymentPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MePaymentPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MePaymentPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MePaymentPage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return MePaymentPage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<MePaymentRow>,
@@ -57,7 +62,8 @@ class _$MePaymentPageCWProxyImpl implements _$MePaymentPageCWProxy {
 }
 
 extension $MePaymentPageCopyWith on MePaymentPage {
-  /// Returns a callable class that can be used as follows: `instanceOfMePaymentPage.copyWith(...)` or like so:`instanceOfMePaymentPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMePaymentPage.copyWith(...)` or `instanceOfMePaymentPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MePaymentPageCWProxy get copyWith => _$MePaymentPageCWProxyImpl(this);
 }

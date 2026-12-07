@@ -11,16 +11,19 @@ abstract class _$AdminPaymentNoticeDetailCandidateWindowCWProxy {
 
   AdminPaymentNoticeDetailCandidateWindow to(DateTime to);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetailCandidateWindow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetailCandidateWindow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetailCandidateWindow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPaymentNoticeDetailCandidateWindow call({DateTime from, DateTime to});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith(...)` or call `instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith.fieldName(value)` for a single field.
 class _$AdminPaymentNoticeDetailCandidateWindowCWProxyImpl
     implements _$AdminPaymentNoticeDetailCandidateWindowCWProxy {
   const _$AdminPaymentNoticeDetailCandidateWindowCWProxyImpl(this._value);
@@ -29,28 +32,30 @@ class _$AdminPaymentNoticeDetailCandidateWindowCWProxyImpl
 
   @override
   AdminPaymentNoticeDetailCandidateWindow from(DateTime from) =>
-      this(from: from);
+      call(from: from);
 
   @override
-  AdminPaymentNoticeDetailCandidateWindow to(DateTime to) => this(to: to);
+  AdminPaymentNoticeDetailCandidateWindow to(DateTime to) => call(to: to);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetailCandidateWindow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetailCandidateWindow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetailCandidateWindow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPaymentNoticeDetailCandidateWindow call({
     Object? from = const $CopyWithPlaceholder(),
     Object? to = const $CopyWithPlaceholder(),
   }) {
     return AdminPaymentNoticeDetailCandidateWindow(
-      from: from == const $CopyWithPlaceholder()
+      from: from == const $CopyWithPlaceholder() || from == null
           ? _value.from
           // ignore: cast_nullable_to_non_nullable
           : from as DateTime,
-      to: to == const $CopyWithPlaceholder()
+      to: to == const $CopyWithPlaceholder() || to == null
           ? _value.to
           // ignore: cast_nullable_to_non_nullable
           : to as DateTime,
@@ -60,7 +65,8 @@ class _$AdminPaymentNoticeDetailCandidateWindowCWProxyImpl
 
 extension $AdminPaymentNoticeDetailCandidateWindowCopyWith
     on AdminPaymentNoticeDetailCandidateWindow {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith(...)` or like so:`instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith(...)` or `instanceOfAdminPaymentNoticeDetailCandidateWindow.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPaymentNoticeDetailCandidateWindowCWProxy get copyWith =>
       _$AdminPaymentNoticeDetailCandidateWindowCWProxyImpl(this);

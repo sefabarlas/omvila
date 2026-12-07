@@ -13,44 +13,49 @@ abstract class _$DepositRuleCWProxy {
 
   DepositRule percent(num? percent);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositRule(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositRule(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositRule(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DepositRule call({DepositRuleModeEnum mode, Money? amount, num? percent});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDepositRule.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDepositRule.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDepositRule.copyWith(...)` or call `instanceOfDepositRule.copyWith.fieldName(value)` for a single field.
 class _$DepositRuleCWProxyImpl implements _$DepositRuleCWProxy {
   const _$DepositRuleCWProxyImpl(this._value);
 
   final DepositRule _value;
 
   @override
-  DepositRule mode(DepositRuleModeEnum mode) => this(mode: mode);
+  DepositRule mode(DepositRuleModeEnum mode) => call(mode: mode);
 
   @override
-  DepositRule amount(Money? amount) => this(amount: amount);
+  DepositRule amount(Money? amount) => call(amount: amount);
 
   @override
-  DepositRule percent(num? percent) => this(percent: percent);
+  DepositRule percent(num? percent) => call(percent: percent);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositRule(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositRule(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositRule(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DepositRule call({
     Object? mode = const $CopyWithPlaceholder(),
     Object? amount = const $CopyWithPlaceholder(),
     Object? percent = const $CopyWithPlaceholder(),
   }) {
     return DepositRule(
-      mode: mode == const $CopyWithPlaceholder()
+      mode: mode == const $CopyWithPlaceholder() || mode == null
           ? _value.mode
           // ignore: cast_nullable_to_non_nullable
           : mode as DepositRuleModeEnum,
@@ -67,7 +72,8 @@ class _$DepositRuleCWProxyImpl implements _$DepositRuleCWProxy {
 }
 
 extension $DepositRuleCopyWith on DepositRule {
-  /// Returns a callable class that can be used as follows: `instanceOfDepositRule.copyWith(...)` or like so:`instanceOfDepositRule.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDepositRule.copyWith(...)` or `instanceOfDepositRule.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DepositRuleCWProxy get copyWith => _$DepositRuleCWProxyImpl(this);
 }

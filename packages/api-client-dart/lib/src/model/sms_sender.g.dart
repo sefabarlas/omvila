@@ -19,12 +19,14 @@ abstract class _$SmsSenderCWProxy {
 
   SmsSender rejectionReason(String? rejectionReason);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsSender(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsSender(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsSender(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SmsSender call({
     String? name,
     SmsSenderStatus status,
@@ -35,40 +37,43 @@ abstract class _$SmsSenderCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSmsSender.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSmsSender.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSmsSender.copyWith(...)` or call `instanceOfSmsSender.copyWith.fieldName(value)` for a single field.
 class _$SmsSenderCWProxyImpl implements _$SmsSenderCWProxy {
   const _$SmsSenderCWProxyImpl(this._value);
 
   final SmsSender _value;
 
   @override
-  SmsSender name(String? name) => this(name: name);
+  SmsSender name(String? name) => call(name: name);
 
   @override
-  SmsSender status(SmsSenderStatus status) => this(status: status);
+  SmsSender status(SmsSenderStatus status) => call(status: status);
 
   @override
   SmsSender effectiveName(String effectiveName) =>
-      this(effectiveName: effectiveName);
+      call(effectiveName: effectiveName);
 
   @override
   SmsSender submittedUtc(DateTime? submittedUtc) =>
-      this(submittedUtc: submittedUtc);
+      call(submittedUtc: submittedUtc);
 
   @override
-  SmsSender decidedUtc(DateTime? decidedUtc) => this(decidedUtc: decidedUtc);
+  SmsSender decidedUtc(DateTime? decidedUtc) => call(decidedUtc: decidedUtc);
 
   @override
   SmsSender rejectionReason(String? rejectionReason) =>
-      this(rejectionReason: rejectionReason);
+      call(rejectionReason: rejectionReason);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SmsSender(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SmsSender(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SmsSender(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SmsSender call({
     Object? name = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
@@ -82,11 +87,12 @@ class _$SmsSenderCWProxyImpl implements _$SmsSenderCWProxy {
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String?,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as SmsSenderStatus,
-      effectiveName: effectiveName == const $CopyWithPlaceholder()
+      effectiveName:
+          effectiveName == const $CopyWithPlaceholder() || effectiveName == null
           ? _value.effectiveName
           // ignore: cast_nullable_to_non_nullable
           : effectiveName as String,
@@ -107,7 +113,8 @@ class _$SmsSenderCWProxyImpl implements _$SmsSenderCWProxy {
 }
 
 extension $SmsSenderCopyWith on SmsSender {
-  /// Returns a callable class that can be used as follows: `instanceOfSmsSender.copyWith(...)` or like so:`instanceOfSmsSender.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSmsSender.copyWith(...)` or `instanceOfSmsSender.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SmsSenderCWProxy get copyWith => _$SmsSenderCWProxyImpl(this);
 }

@@ -13,12 +13,14 @@ abstract class _$MeConsentCWProxy {
 
   MeConsent updatedUtc(DateTime? updatedUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeConsent(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeConsent(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeConsent(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeConsent call({
     MeBrandRef brand,
     bool marketingGranted,
@@ -26,40 +28,45 @@ abstract class _$MeConsentCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeConsent.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeConsent.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeConsent.copyWith(...)` or call `instanceOfMeConsent.copyWith.fieldName(value)` for a single field.
 class _$MeConsentCWProxyImpl implements _$MeConsentCWProxy {
   const _$MeConsentCWProxyImpl(this._value);
 
   final MeConsent _value;
 
   @override
-  MeConsent brand(MeBrandRef brand) => this(brand: brand);
+  MeConsent brand(MeBrandRef brand) => call(brand: brand);
 
   @override
   MeConsent marketingGranted(bool marketingGranted) =>
-      this(marketingGranted: marketingGranted);
+      call(marketingGranted: marketingGranted);
 
   @override
-  MeConsent updatedUtc(DateTime? updatedUtc) => this(updatedUtc: updatedUtc);
+  MeConsent updatedUtc(DateTime? updatedUtc) => call(updatedUtc: updatedUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeConsent(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeConsent(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeConsent(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeConsent call({
     Object? brand = const $CopyWithPlaceholder(),
     Object? marketingGranted = const $CopyWithPlaceholder(),
     Object? updatedUtc = const $CopyWithPlaceholder(),
   }) {
     return MeConsent(
-      brand: brand == const $CopyWithPlaceholder()
+      brand: brand == const $CopyWithPlaceholder() || brand == null
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as MeBrandRef,
-      marketingGranted: marketingGranted == const $CopyWithPlaceholder()
+      marketingGranted:
+          marketingGranted == const $CopyWithPlaceholder() ||
+              marketingGranted == null
           ? _value.marketingGranted
           // ignore: cast_nullable_to_non_nullable
           : marketingGranted as bool,
@@ -72,7 +79,8 @@ class _$MeConsentCWProxyImpl implements _$MeConsentCWProxy {
 }
 
 extension $MeConsentCopyWith on MeConsent {
-  /// Returns a callable class that can be used as follows: `instanceOfMeConsent.copyWith(...)` or like so:`instanceOfMeConsent.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeConsent.copyWith(...)` or `instanceOfMeConsent.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeConsentCWProxy get copyWith => _$MeConsentCWProxyImpl(this);
 }

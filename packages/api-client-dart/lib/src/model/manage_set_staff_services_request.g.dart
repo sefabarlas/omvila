@@ -9,16 +9,19 @@ part of 'manage_set_staff_services_request.dart';
 abstract class _$ManageSetStaffServicesRequestCWProxy {
   ManageSetStaffServicesRequest items(List<StaffServiceAssignment> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSetStaffServicesRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSetStaffServicesRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSetStaffServicesRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageSetStaffServicesRequest call({List<StaffServiceAssignment> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageSetStaffServicesRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageSetStaffServicesRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageSetStaffServicesRequest.copyWith(...)` or call `instanceOfManageSetStaffServicesRequest.copyWith.fieldName(value)` for a single field.
 class _$ManageSetStaffServicesRequestCWProxyImpl
     implements _$ManageSetStaffServicesRequestCWProxy {
   const _$ManageSetStaffServicesRequestCWProxyImpl(this._value);
@@ -27,20 +30,22 @@ class _$ManageSetStaffServicesRequestCWProxyImpl
 
   @override
   ManageSetStaffServicesRequest items(List<StaffServiceAssignment> items) =>
-      this(items: items);
+      call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSetStaffServicesRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSetStaffServicesRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSetStaffServicesRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageSetStaffServicesRequest call({
     Object? items = const $CopyWithPlaceholder(),
   }) {
     return ManageSetStaffServicesRequest(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<StaffServiceAssignment>,
@@ -50,7 +55,8 @@ class _$ManageSetStaffServicesRequestCWProxyImpl
 
 extension $ManageSetStaffServicesRequestCopyWith
     on ManageSetStaffServicesRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfManageSetStaffServicesRequest.copyWith(...)` or like so:`instanceOfManageSetStaffServicesRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageSetStaffServicesRequest.copyWith(...)` or `instanceOfManageSetStaffServicesRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageSetStaffServicesRequestCWProxy get copyWith =>
       _$ManageSetStaffServicesRequestCWProxyImpl(this);

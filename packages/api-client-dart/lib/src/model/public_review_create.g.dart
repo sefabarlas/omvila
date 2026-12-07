@@ -11,40 +11,45 @@ abstract class _$PublicReviewCreateCWProxy {
 
   PublicReviewCreate comment(String? comment);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicReviewCreate call({int rating, String? comment});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicReviewCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicReviewCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicReviewCreate.copyWith(...)` or call `instanceOfPublicReviewCreate.copyWith.fieldName(value)` for a single field.
 class _$PublicReviewCreateCWProxyImpl implements _$PublicReviewCreateCWProxy {
   const _$PublicReviewCreateCWProxyImpl(this._value);
 
   final PublicReviewCreate _value;
 
   @override
-  PublicReviewCreate rating(int rating) => this(rating: rating);
+  PublicReviewCreate rating(int rating) => call(rating: rating);
 
   @override
-  PublicReviewCreate comment(String? comment) => this(comment: comment);
+  PublicReviewCreate comment(String? comment) => call(comment: comment);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicReviewCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicReviewCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicReviewCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicReviewCreate call({
     Object? rating = const $CopyWithPlaceholder(),
     Object? comment = const $CopyWithPlaceholder(),
   }) {
     return PublicReviewCreate(
-      rating: rating == const $CopyWithPlaceholder()
+      rating: rating == const $CopyWithPlaceholder() || rating == null
           ? _value.rating
           // ignore: cast_nullable_to_non_nullable
           : rating as int,
@@ -57,7 +62,8 @@ class _$PublicReviewCreateCWProxyImpl implements _$PublicReviewCreateCWProxy {
 }
 
 extension $PublicReviewCreateCopyWith on PublicReviewCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicReviewCreate.copyWith(...)` or like so:`instanceOfPublicReviewCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicReviewCreate.copyWith(...)` or `instanceOfPublicReviewCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicReviewCreateCWProxy get copyWith =>
       _$PublicReviewCreateCWProxyImpl(this);

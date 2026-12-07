@@ -27,12 +27,14 @@ abstract class _$CustomerSmsTemplateOptionCWProxy {
 
   CustomerSmsTemplateOption deferredUntilUtc(DateTime? deferredUntilUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsTemplateOption(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsTemplateOption(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsTemplateOption(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerSmsTemplateOption call({
     CustomerSmsTemplate template,
     bool available,
@@ -46,7 +48,8 @@ abstract class _$CustomerSmsTemplateOptionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerSmsTemplateOption.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerSmsTemplateOption.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerSmsTemplateOption.copyWith(...)` or call `instanceOfCustomerSmsTemplateOption.copyWith.fieldName(value)` for a single field.
 class _$CustomerSmsTemplateOptionCWProxyImpl
     implements _$CustomerSmsTemplateOptionCWProxy {
   const _$CustomerSmsTemplateOptionCWProxyImpl(this._value);
@@ -55,48 +58,50 @@ class _$CustomerSmsTemplateOptionCWProxyImpl
 
   @override
   CustomerSmsTemplateOption template(CustomerSmsTemplate template) =>
-      this(template: template);
+      call(template: template);
 
   @override
   CustomerSmsTemplateOption available(bool available) =>
-      this(available: available);
+      call(available: available);
 
   @override
   CustomerSmsTemplateOption unavailableReason(
     CustomerSmsUnavailableReason? unavailableReason,
-  ) => this(unavailableReason: unavailableReason);
+  ) => call(unavailableReason: unavailableReason);
 
   @override
   CustomerSmsTemplateOption appointmentId(String? appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   CustomerSmsTemplateOption appointmentStartUtc(
     DateTime? appointmentStartUtc,
-  ) => this(appointmentStartUtc: appointmentStartUtc);
+  ) => call(appointmentStartUtc: appointmentStartUtc);
 
   @override
   CustomerSmsTemplateOption timeZone(String? timeZone) =>
-      this(timeZone: timeZone);
+      call(timeZone: timeZone);
 
   @override
   CustomerSmsTemplateOption previewText(String? previewText) =>
-      this(previewText: previewText);
+      call(previewText: previewText);
 
   @override
-  CustomerSmsTemplateOption credits(int? credits) => this(credits: credits);
+  CustomerSmsTemplateOption credits(int? credits) => call(credits: credits);
 
   @override
   CustomerSmsTemplateOption deferredUntilUtc(DateTime? deferredUntilUtc) =>
-      this(deferredUntilUtc: deferredUntilUtc);
+      call(deferredUntilUtc: deferredUntilUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsTemplateOption(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsTemplateOption(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsTemplateOption(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerSmsTemplateOption call({
     Object? template = const $CopyWithPlaceholder(),
     Object? available = const $CopyWithPlaceholder(),
@@ -109,11 +114,11 @@ class _$CustomerSmsTemplateOptionCWProxyImpl
     Object? deferredUntilUtc = const $CopyWithPlaceholder(),
   }) {
     return CustomerSmsTemplateOption(
-      template: template == const $CopyWithPlaceholder()
+      template: template == const $CopyWithPlaceholder() || template == null
           ? _value.template
           // ignore: cast_nullable_to_non_nullable
           : template as CustomerSmsTemplate,
-      available: available == const $CopyWithPlaceholder()
+      available: available == const $CopyWithPlaceholder() || available == null
           ? _value.available
           // ignore: cast_nullable_to_non_nullable
           : available as bool,
@@ -150,7 +155,8 @@ class _$CustomerSmsTemplateOptionCWProxyImpl
 }
 
 extension $CustomerSmsTemplateOptionCopyWith on CustomerSmsTemplateOption {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerSmsTemplateOption.copyWith(...)` or like so:`instanceOfCustomerSmsTemplateOption.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerSmsTemplateOption.copyWith(...)` or `instanceOfCustomerSmsTemplateOption.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerSmsTemplateOptionCWProxy get copyWith =>
       _$CustomerSmsTemplateOptionCWProxyImpl(this);

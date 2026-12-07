@@ -13,12 +13,14 @@ abstract class _$ManageSessionMembershipCWProxy {
 
   ManageSessionMembership staffId(String? staffId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSessionMembership(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionMembership(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSessionMembership(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageSessionMembership call({
     ManageSessionMembershipRoleEnum role,
     List<String> branchIds,
@@ -26,7 +28,8 @@ abstract class _$ManageSessionMembershipCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageSessionMembership.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageSessionMembership.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageSessionMembership.copyWith(...)` or call `instanceOfManageSessionMembership.copyWith.fieldName(value)` for a single field.
 class _$ManageSessionMembershipCWProxyImpl
     implements _$ManageSessionMembershipCWProxy {
   const _$ManageSessionMembershipCWProxyImpl(this._value);
@@ -35,33 +38,35 @@ class _$ManageSessionMembershipCWProxyImpl
 
   @override
   ManageSessionMembership role(ManageSessionMembershipRoleEnum role) =>
-      this(role: role);
+      call(role: role);
 
   @override
   ManageSessionMembership branchIds(List<String> branchIds) =>
-      this(branchIds: branchIds);
+      call(branchIds: branchIds);
 
   @override
-  ManageSessionMembership staffId(String? staffId) => this(staffId: staffId);
+  ManageSessionMembership staffId(String? staffId) => call(staffId: staffId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSessionMembership(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionMembership(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSessionMembership(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageSessionMembership call({
     Object? role = const $CopyWithPlaceholder(),
     Object? branchIds = const $CopyWithPlaceholder(),
     Object? staffId = const $CopyWithPlaceholder(),
   }) {
     return ManageSessionMembership(
-      role: role == const $CopyWithPlaceholder()
+      role: role == const $CopyWithPlaceholder() || role == null
           ? _value.role
           // ignore: cast_nullable_to_non_nullable
           : role as ManageSessionMembershipRoleEnum,
-      branchIds: branchIds == const $CopyWithPlaceholder()
+      branchIds: branchIds == const $CopyWithPlaceholder() || branchIds == null
           ? _value.branchIds
           // ignore: cast_nullable_to_non_nullable
           : branchIds as List<String>,
@@ -74,7 +79,8 @@ class _$ManageSessionMembershipCWProxyImpl
 }
 
 extension $ManageSessionMembershipCopyWith on ManageSessionMembership {
-  /// Returns a callable class that can be used as follows: `instanceOfManageSessionMembership.copyWith(...)` or like so:`instanceOfManageSessionMembership.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageSessionMembership.copyWith(...)` or `instanceOfManageSessionMembership.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageSessionMembershipCWProxy get copyWith =>
       _$ManageSessionMembershipCWProxyImpl(this);

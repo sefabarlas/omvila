@@ -19,12 +19,14 @@ abstract class _$CreditPurchaseInstructionsCWProxy {
     OmvilaBankAccount? omvilaBankAccount,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CreditPurchaseInstructions(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreditPurchaseInstructions(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CreditPurchaseInstructions(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CreditPurchaseInstructions call({
     String creditPackageId,
     int credits,
@@ -34,7 +36,8 @@ abstract class _$CreditPurchaseInstructionsCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCreditPurchaseInstructions.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCreditPurchaseInstructions.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCreditPurchaseInstructions.copyWith(...)` or call `instanceOfCreditPurchaseInstructions.copyWith.fieldName(value)` for a single field.
 class _$CreditPurchaseInstructionsCWProxyImpl
     implements _$CreditPurchaseInstructionsCWProxy {
   const _$CreditPurchaseInstructionsCWProxyImpl(this._value);
@@ -43,30 +46,32 @@ class _$CreditPurchaseInstructionsCWProxyImpl
 
   @override
   CreditPurchaseInstructions creditPackageId(String creditPackageId) =>
-      this(creditPackageId: creditPackageId);
+      call(creditPackageId: creditPackageId);
 
   @override
-  CreditPurchaseInstructions credits(int credits) => this(credits: credits);
+  CreditPurchaseInstructions credits(int credits) => call(credits: credits);
 
   @override
-  CreditPurchaseInstructions amount(Money? amount) => this(amount: amount);
+  CreditPurchaseInstructions amount(Money? amount) => call(amount: amount);
 
   @override
   CreditPurchaseInstructions transferCode(String transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   CreditPurchaseInstructions omvilaBankAccount(
     OmvilaBankAccount? omvilaBankAccount,
-  ) => this(omvilaBankAccount: omvilaBankAccount);
+  ) => call(omvilaBankAccount: omvilaBankAccount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CreditPurchaseInstructions(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreditPurchaseInstructions(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CreditPurchaseInstructions(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CreditPurchaseInstructions call({
     Object? creditPackageId = const $CopyWithPlaceholder(),
     Object? credits = const $CopyWithPlaceholder(),
@@ -75,11 +80,13 @@ class _$CreditPurchaseInstructionsCWProxyImpl
     Object? omvilaBankAccount = const $CopyWithPlaceholder(),
   }) {
     return CreditPurchaseInstructions(
-      creditPackageId: creditPackageId == const $CopyWithPlaceholder()
+      creditPackageId:
+          creditPackageId == const $CopyWithPlaceholder() ||
+              creditPackageId == null
           ? _value.creditPackageId
           // ignore: cast_nullable_to_non_nullable
           : creditPackageId as String,
-      credits: credits == const $CopyWithPlaceholder()
+      credits: credits == const $CopyWithPlaceholder() || credits == null
           ? _value.credits
           // ignore: cast_nullable_to_non_nullable
           : credits as int,
@@ -87,7 +94,8 @@ class _$CreditPurchaseInstructionsCWProxyImpl
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money?,
-      transferCode: transferCode == const $CopyWithPlaceholder()
+      transferCode:
+          transferCode == const $CopyWithPlaceholder() || transferCode == null
           ? _value.transferCode
           // ignore: cast_nullable_to_non_nullable
           : transferCode as String,
@@ -100,7 +108,8 @@ class _$CreditPurchaseInstructionsCWProxyImpl
 }
 
 extension $CreditPurchaseInstructionsCopyWith on CreditPurchaseInstructions {
-  /// Returns a callable class that can be used as follows: `instanceOfCreditPurchaseInstructions.copyWith(...)` or like so:`instanceOfCreditPurchaseInstructions.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCreditPurchaseInstructions.copyWith(...)` or `instanceOfCreditPurchaseInstructions.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CreditPurchaseInstructionsCWProxy get copyWith =>
       _$CreditPurchaseInstructionsCWProxyImpl(this);

@@ -31,12 +31,14 @@ abstract class _$PublicBrandBranchesInnerCWProxy {
 
   PublicBrandBranchesInner nextOpeningUtc(DateTime? nextOpeningUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicBrandBranchesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicBrandBranchesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicBrandBranchesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicBrandBranchesInner call({
     String id,
     String name,
@@ -53,7 +55,8 @@ abstract class _$PublicBrandBranchesInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicBrandBranchesInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicBrandBranchesInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicBrandBranchesInner.copyWith(...)` or call `instanceOfPublicBrandBranchesInner.copyWith.fieldName(value)` for a single field.
 class _$PublicBrandBranchesInnerCWProxyImpl
     implements _$PublicBrandBranchesInnerCWProxy {
   const _$PublicBrandBranchesInnerCWProxyImpl(this._value);
@@ -61,54 +64,56 @@ class _$PublicBrandBranchesInnerCWProxyImpl
   final PublicBrandBranchesInner _value;
 
   @override
-  PublicBrandBranchesInner id(String id) => this(id: id);
+  PublicBrandBranchesInner id(String id) => call(id: id);
 
   @override
-  PublicBrandBranchesInner name(String name) => this(name: name);
+  PublicBrandBranchesInner name(String name) => call(name: name);
 
   @override
   PublicBrandBranchesInner addressLine(String addressLine) =>
-      this(addressLine: addressLine);
+      call(addressLine: addressLine);
 
   @override
   PublicBrandBranchesInner district(String district) =>
-      this(district: district);
+      call(district: district);
 
   @override
-  PublicBrandBranchesInner city(String city) => this(city: city);
+  PublicBrandBranchesInner city(String city) => call(city: city);
 
   @override
-  PublicBrandBranchesInner phone(String? phone) => this(phone: phone);
+  PublicBrandBranchesInner phone(String? phone) => call(phone: phone);
 
   @override
-  PublicBrandBranchesInner latitude(num? latitude) => this(latitude: latitude);
+  PublicBrandBranchesInner latitude(num? latitude) => call(latitude: latitude);
 
   @override
   PublicBrandBranchesInner longitude(num? longitude) =>
-      this(longitude: longitude);
+      call(longitude: longitude);
 
   @override
   PublicBrandBranchesInner timeZone(String timeZone) =>
-      this(timeZone: timeZone);
+      call(timeZone: timeZone);
 
   @override
-  PublicBrandBranchesInner openNow(bool openNow) => this(openNow: openNow);
+  PublicBrandBranchesInner openNow(bool openNow) => call(openNow: openNow);
 
   @override
   PublicBrandBranchesInner todayClosesAt(String? todayClosesAt) =>
-      this(todayClosesAt: todayClosesAt);
+      call(todayClosesAt: todayClosesAt);
 
   @override
   PublicBrandBranchesInner nextOpeningUtc(DateTime? nextOpeningUtc) =>
-      this(nextOpeningUtc: nextOpeningUtc);
+      call(nextOpeningUtc: nextOpeningUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicBrandBranchesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicBrandBranchesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicBrandBranchesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicBrandBranchesInner call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -124,23 +129,24 @@ class _$PublicBrandBranchesInnerCWProxyImpl
     Object? nextOpeningUtc = const $CopyWithPlaceholder(),
   }) {
     return PublicBrandBranchesInner(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      addressLine: addressLine == const $CopyWithPlaceholder()
+      addressLine:
+          addressLine == const $CopyWithPlaceholder() || addressLine == null
           ? _value.addressLine
           // ignore: cast_nullable_to_non_nullable
           : addressLine as String,
-      district: district == const $CopyWithPlaceholder()
+      district: district == const $CopyWithPlaceholder() || district == null
           ? _value.district
           // ignore: cast_nullable_to_non_nullable
           : district as String,
-      city: city == const $CopyWithPlaceholder()
+      city: city == const $CopyWithPlaceholder() || city == null
           ? _value.city
           // ignore: cast_nullable_to_non_nullable
           : city as String,
@@ -156,11 +162,11 @@ class _$PublicBrandBranchesInnerCWProxyImpl
           ? _value.longitude
           // ignore: cast_nullable_to_non_nullable
           : longitude as num?,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      openNow: openNow == const $CopyWithPlaceholder()
+      openNow: openNow == const $CopyWithPlaceholder() || openNow == null
           ? _value.openNow
           // ignore: cast_nullable_to_non_nullable
           : openNow as bool,
@@ -177,7 +183,8 @@ class _$PublicBrandBranchesInnerCWProxyImpl
 }
 
 extension $PublicBrandBranchesInnerCopyWith on PublicBrandBranchesInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicBrandBranchesInner.copyWith(...)` or like so:`instanceOfPublicBrandBranchesInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicBrandBranchesInner.copyWith(...)` or `instanceOfPublicBrandBranchesInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicBrandBranchesInnerCWProxy get copyWith =>
       _$PublicBrandBranchesInnerCWProxyImpl(this);

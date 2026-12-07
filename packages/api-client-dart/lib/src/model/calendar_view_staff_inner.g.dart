@@ -19,12 +19,14 @@ abstract class _$CalendarViewStaffInnerCWProxy {
 
   CalendarViewStaffInner hasGapAvailability(bool hasGapAvailability);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarViewStaffInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarViewStaffInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarViewStaffInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CalendarViewStaffInner call({
     String staffId,
     String fullName,
@@ -35,7 +37,8 @@ abstract class _$CalendarViewStaffInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCalendarViewStaffInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCalendarViewStaffInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCalendarViewStaffInner.copyWith(...)` or call `instanceOfCalendarViewStaffInner.copyWith.fieldName(value)` for a single field.
 class _$CalendarViewStaffInnerCWProxyImpl
     implements _$CalendarViewStaffInnerCWProxy {
   const _$CalendarViewStaffInnerCWProxyImpl(this._value);
@@ -43,33 +46,35 @@ class _$CalendarViewStaffInnerCWProxyImpl
   final CalendarViewStaffInner _value;
 
   @override
-  CalendarViewStaffInner staffId(String staffId) => this(staffId: staffId);
+  CalendarViewStaffInner staffId(String staffId) => call(staffId: staffId);
 
   @override
-  CalendarViewStaffInner fullName(String fullName) => this(fullName: fullName);
+  CalendarViewStaffInner fullName(String fullName) => call(fullName: fullName);
 
   @override
   CalendarViewStaffInner calendarColor(String calendarColor) =>
-      this(calendarColor: calendarColor);
+      call(calendarColor: calendarColor);
 
   @override
-  CalendarViewStaffInner photoUrl(String? photoUrl) => this(photoUrl: photoUrl);
+  CalendarViewStaffInner photoUrl(String? photoUrl) => call(photoUrl: photoUrl);
 
   @override
   CalendarViewStaffInner appointmentCount(int appointmentCount) =>
-      this(appointmentCount: appointmentCount);
+      call(appointmentCount: appointmentCount);
 
   @override
   CalendarViewStaffInner hasGapAvailability(bool hasGapAvailability) =>
-      this(hasGapAvailability: hasGapAvailability);
+      call(hasGapAvailability: hasGapAvailability);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarViewStaffInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarViewStaffInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarViewStaffInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CalendarViewStaffInner call({
     Object? staffId = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -79,15 +84,16 @@ class _$CalendarViewStaffInnerCWProxyImpl
     Object? hasGapAvailability = const $CopyWithPlaceholder(),
   }) {
     return CalendarViewStaffInner(
-      staffId: staffId == const $CopyWithPlaceholder()
+      staffId: staffId == const $CopyWithPlaceholder() || staffId == null
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
-      calendarColor: calendarColor == const $CopyWithPlaceholder()
+      calendarColor:
+          calendarColor == const $CopyWithPlaceholder() || calendarColor == null
           ? _value.calendarColor
           // ignore: cast_nullable_to_non_nullable
           : calendarColor as String,
@@ -95,11 +101,15 @@ class _$CalendarViewStaffInnerCWProxyImpl
           ? _value.photoUrl
           // ignore: cast_nullable_to_non_nullable
           : photoUrl as String?,
-      appointmentCount: appointmentCount == const $CopyWithPlaceholder()
+      appointmentCount:
+          appointmentCount == const $CopyWithPlaceholder() ||
+              appointmentCount == null
           ? _value.appointmentCount
           // ignore: cast_nullable_to_non_nullable
           : appointmentCount as int,
-      hasGapAvailability: hasGapAvailability == const $CopyWithPlaceholder()
+      hasGapAvailability:
+          hasGapAvailability == const $CopyWithPlaceholder() ||
+              hasGapAvailability == null
           ? _value.hasGapAvailability
           // ignore: cast_nullable_to_non_nullable
           : hasGapAvailability as bool,
@@ -108,7 +118,8 @@ class _$CalendarViewStaffInnerCWProxyImpl
 }
 
 extension $CalendarViewStaffInnerCopyWith on CalendarViewStaffInner {
-  /// Returns a callable class that can be used as follows: `instanceOfCalendarViewStaffInner.copyWith(...)` or like so:`instanceOfCalendarViewStaffInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCalendarViewStaffInner.copyWith(...)` or `instanceOfCalendarViewStaffInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CalendarViewStaffInnerCWProxy get copyWith =>
       _$CalendarViewStaffInnerCWProxyImpl(this);
