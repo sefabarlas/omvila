@@ -10,6 +10,7 @@ using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Reviews.Contracts;
 using Omvila.Modules.Tenancy.Domain;
+using Omvila.Modules.Tenancy.Features.Brand;
 using Omvila.Modules.Tenancy.Features.Privacy;
 using Omvila.Modules.Tenancy.Infrastructure;
 using Omvila.SharedKernel;
@@ -82,6 +83,7 @@ internal static class PublicBrandEndpoints
             brand.Slug,
             brand.ShortDescription,
             brand.LogoUrl,
+            GalleryPhotoResponse.From(brand.Gallery),
             IndustryLabels.GetValueOrDefault(brand.IndustryCode),
             page.CoverColorToken,
             page.ShowPrices,

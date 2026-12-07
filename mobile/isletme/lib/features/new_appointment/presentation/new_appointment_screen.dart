@@ -11,6 +11,7 @@ import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/calendar/presentation/day_strip.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
+import 'package:omvila_isletme/features/new_appointment/data/deposit_request.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/pickers.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
@@ -21,9 +22,10 @@ import 'package:omvila_ui/omvila_ui.dart';
 const _visibleServices = 3;
 
 /// Yeni randevu (YeniRandevu): nasıl geldi, müşteri (ara veya yeni), hizmet,
-/// personel, gün, saat (manageSearchSlots), tekrar, "Müşteriye SMS gönder".
-/// Panel/telefon kanalında randevu onaylı oluşur, kapora istenmez. Personel
-/// rolünde yalnız kendine randevu ekler. Salt okunur abonelikte pasif.
+/// personel, gün, saat (manageSearchSlots), tekrar, "Kapora iste" (B4,
+/// T-161), "Müşteriye SMS gönder". Telefon kanalında randevu onaylı oluşur;
+/// kapora istenirse Kapora bekleniyor başlar ve kapora SMS'i her zaman gider.
+/// Personel rolünde yalnız kendine randevu ekler. Salt okunur abonelikte pasif.
 class NewAppointmentScreen extends ConsumerStatefulWidget {
   /// Yeni randevu.
   const NewAppointmentScreen({
@@ -62,6 +64,10 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
   Slot? _slot;
   RecurrenceRequestIntervalWeeksEnum? _interval;
   bool _notify = true;
+  bool _depositOn = false;
+  // null: salon dokunmadı, hizmet ayarından önerilen tutar gösterilir.
+  final _deposit = TextEditingController();
+  bool _depositEdited = false;
   bool _busy = false;
   String? _error;
   String _key = newIdempotencyKey();
@@ -81,6 +87,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
     _search.dispose();
     _name.dispose();
     _phone.dispose();
+    _deposit.dispose();
     super.dispose();
   }
 
@@ -99,6 +106,41 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
       _customer != null ||
       (_newCustomer && _name.text.trim().length >= 2 && _newPhone != null);
 
+  /// Kapora istenemiyorsa nedeni; ayarlar yüklenmediyse boş metin (pasif).
+  String? _depositBlocked() {
+    final available = ref.watch(depositAvailableProvider).value;
+    if (available == null) {
+      return '';
+    }
+
+    final customer = _customer;
+    return depositUnavailableReason(
+      depositAvailable: available,
+      walkIn: _channel == ManageAppointmentCreateChannelEnum.walkIn,
+      repeating: _interval != null,
+      hasPhone: customer == null
+          ? _newCustomer
+          : (customer.phone ?? customer.phoneMasked) != null,
+    );
+  }
+
+  /// "Kapora iste" açık ve kullanılabilirse girilen tutarın sonucu.
+  ({int? minor, String? error})? _depositAmount(Service? service, Slot? slot) {
+    if (!_depositOn || _depositBlocked() != null || service == null) {
+      return null;
+    }
+
+    return parseDepositAmount(
+      _deposit.text,
+      slot?.total.amountMinor ?? service.price.amountMinor,
+    );
+  }
+
+  String _suggestedText(Service service) {
+    final minor = suggestedDepositMinor([service]);
+    return minor > 0 ? moneyInputValue(minor) : '';
+  }
+
   Future<void> _create({
     required ManageSession session,
     bool allowOutsideWorkingHours = false,
@@ -106,6 +148,12 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
     final slot = _slot!;
     final customer = _customer;
     final interval = _interval;
+    final service = ref
+        .read(servicesProvider(session.branches.first.id))
+        .value
+        ?.where((s) => s.id == _serviceId)
+        .firstOrNull;
+    final deposit = _depositAmount(service, slot)?.minor;
     setState(() {
       _busy = true;
       _error = null;
@@ -138,7 +186,15 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
                   frequency: RecurrenceRequestFrequencyEnum.weekly,
                   intervalWeeks: interval,
                 ),
-          notifyCustomer: _notify,
+          notifyCustomer: deposit != null || _notify,
+          deposit: deposit == null
+              ? null
+              : ManageAppointmentCreateDeposit(
+                  amount: Money(
+                    amountMinor: deposit,
+                    currency: slot.total.currency,
+                  ),
+                ),
           allowOutsideWorkingHours: allowOutsideWorkingHours ? true : null,
         ),
         key: _key,
@@ -241,8 +297,13 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
 
     final service = serviceList?.where((s) => s.id == _serviceId).firstOrNull;
     final slot = _slot;
+    final deposit = _depositAmount(service, slot);
     final ready =
-        !readOnly && _customerReady && service != null && slot != null;
+        !readOnly &&
+        _customerReady &&
+        service != null &&
+        slot != null &&
+        deposit?.error == null;
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -336,6 +397,8 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
                                   slot.total.amountMinor,
                                   currency: slot.total.currency.value,
                                 ),
+                                if (deposit?.minor case final minor?)
+                                  'Kapora ${formatMoney(minor)}',
                               ].join(' · '),
                               style: OmvilaYazi.aciklama.copyWith(
                                 color: r.metinIkincil,
@@ -385,6 +448,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
         service,
     ];
     final error = _error;
+    final withDeposit = _depositOn && _depositBlocked() == null;
     const gap = SizedBox(height: OmvilaBosluk.bosluk5);
     const labelGap = SizedBox(height: OmvilaBosluk.bosluk2);
     return Column(
@@ -532,21 +596,25 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
           ],
         ),
         gap,
+        _depositCard(context, service),
+        const SizedBox(height: OmvilaBosluk.bosluk3),
         SurfaceCard(
           padding: const EdgeInsets.symmetric(
             horizontal: OmvilaBosluk.bosluk4,
           ),
           child: SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            value: _notify,
+            value: withDeposit || _notify,
             thumbIcon: switchThumbIcon,
-            onChanged: (v) => setState(() => _notify = v),
+            onChanged: withDeposit ? null : (v) => setState(() => _notify = v),
             title: Text(
               'Müşteriye SMS gönder',
               style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
             ),
             subtitle: Text(
-              'Randevu bilgisi ve iptal bağlantısı',
+              withDeposit
+                  ? 'Kapora isterken SMS kapatılamaz'
+                  : 'Randevu bilgisi ve iptal bağlantısı',
               style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
             ),
           ),
@@ -565,10 +633,79 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
     );
   }
 
+  Widget _depositCard(BuildContext context, Service? service) {
+    final r = context.omvilaRenkler;
+    final blocked = _depositBlocked();
+    final on = _depositOn && blocked == null;
+    final amount = _depositAmount(service, _slot);
+    final suggested = service == null ? '' : _suggestedText(service);
+    return SurfaceCard(
+      padding: const EdgeInsets.symmetric(horizontal: OmvilaBosluk.bosluk4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: on,
+            thumbIcon: switchThumbIcon,
+            onChanged: blocked == null
+                ? (v) => setState(() {
+                    _depositOn = v;
+                    if (v && !_depositEdited) {
+                      _deposit.text = suggested;
+                    }
+                  })
+                : null,
+            title: Text(
+              'Kapora iste',
+              style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
+            ),
+            subtitle: Text(
+              blocked == null || blocked.isEmpty
+                  ? 'Havale bilgisi SMS ile gider'
+                  : blocked,
+              style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+            ),
+          ),
+          if (on) ...[
+            Divider(height: 1, color: r.cizgi),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: OmvilaBosluk.bosluk4,
+              ),
+              child: TextField(
+                controller: _deposit,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: 'Kapora tutarı',
+                  prefixText: '₺ ',
+                  helperText: _depositEdited
+                      ? null
+                      : suggested.isEmpty
+                      ? 'Hizmetin kapora ayarı yok; tutarı girin'
+                      : 'Hizmetin kapora ayarından önerildi',
+                  errorText: _depositEdited || suggested.isNotEmpty
+                      ? amount?.error
+                      : null,
+                ),
+                onChanged: (_) => setState(() => _depositEdited = true),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   void _chooseService(Service s) {
     setState(() {
       _serviceId = s.id;
       _slot = null;
+      if (_depositOn && !_depositEdited) {
+        _deposit.text = _suggestedText(s);
+      }
       if (_staffId != null &&
           s.staffIds.isNotEmpty &&
           !s.staffIds.contains(_staffId) &&

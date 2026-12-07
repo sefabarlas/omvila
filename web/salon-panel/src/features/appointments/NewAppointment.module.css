@@ -267,3 +267,15 @@
 .reasonMuted {
   color: var(--metin-ikincil);
 }
+
+/* "Kapora iste" açıkken tutar kutusu (YeniRandevu, B4). */
+.depositBox {
+  align-items: start;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-md);
+  background: var(--zemin-ikincil);
+}
+
+.depositBox > p {
+  margin-top: var(--bosluk-6);
+}

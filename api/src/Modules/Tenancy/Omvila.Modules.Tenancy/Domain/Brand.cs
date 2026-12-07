@@ -87,6 +87,62 @@ internal sealed class Brand
         return previous;
     }
 
+    private readonly List<GalleryPhoto> _gallery = [];
+
+    /// <summary>Salon galerisi, gösterim sırasıyla (T-165).</summary>
+    public IReadOnlyList<GalleryPhoto> Gallery => _gallery;
+
+    /// <summary>Galeride yeni fotoğrafa yer var mı (sınır GalleryMaxPhotos; dosya kaydedilmeden önce sorulur).</summary>
+    public bool GalleryHasRoom(int maxPhotos) => _gallery.Count < maxPhotos;
+
+    /// <summary>Fotoğraf galerinin sonuna eklenir; sınır doluysa photo/limit_reached (T-165 (2)).</summary>
+    public Result AddGalleryPhoto(Guid id, Uri url, int maxPhotos)
+    {
+        ArgumentNullException.ThrowIfNull(url);
+        if (!url.IsAbsoluteUri || url.AbsoluteUri.Length > LogoUrlMaxLength)
+        {
+            throw new ArgumentException("Galeri adresi mutlak ve en fazla 500 karakter olmalı.", nameof(url));
+        }
+
+        if (!GalleryHasRoom(maxPhotos))
+        {
+            return Error.Validation("photo", "limit_reached");
+        }
+
+        _gallery.Add(new GalleryPhoto(id, url.AbsoluteUri));
+        return Result.Success();
+    }
+
+    /// <summary>Fotoğraf galeriden çıkar; adresini döner (dosyası silinsin diye), galeride yoksa null.</summary>
+    public string? RemoveGalleryPhoto(Guid id)
+    {
+        var index = _gallery.FindIndex(p => p.Id == id);
+        if (index < 0)
+        {
+            return null;
+        }
+
+        var url = _gallery[index].Url;
+        _gallery.RemoveAt(index);
+        return url;
+    }
+
+    /// <summary>Yeni sıra galerinin tamamı olmalı, her fotoğraf bir kez; değilse photoIds/invalid ve sıra değişmez.</summary>
+    public Result ReorderGallery(IReadOnlyList<Guid> photoIds)
+    {
+        ArgumentNullException.ThrowIfNull(photoIds);
+        var byId = _gallery.ToDictionary(p => p.Id);
+        if (photoIds.Count != _gallery.Count || photoIds.Distinct().Count() != photoIds.Count || !photoIds.All(byId.ContainsKey))
+        {
+            return Error.Validation("photoIds", "invalid");
+        }
+
+        var ordered = photoIds.Select(id => byId[id]).ToList();
+        _gallery.Clear();
+        _gallery.AddRange(ordered);
+        return Result.Success();
+    }
+
     /// <summary>Bağlantı adı değişir; eski ad yönlendirme için geçmişe yazılır (aynı adsa null).</summary>
     public BrandSlugHistory? ChangeSlug(Slug slug, Guid historyId, Instant now)
     {

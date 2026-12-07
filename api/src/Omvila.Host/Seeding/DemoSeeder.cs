@@ -122,6 +122,7 @@ internal sealed partial class DemoSeeder(
         await tenancy.SetBookingRulesAsync(
             tenant.BrandId, DemoDataSet.ApprovalTimeoutMinutes, DemoDataSet.DepositPolicy, DemoDataSet.RiskyCustomerNoShowThreshold, ct);
         await tenancy.AddBankAccountAsync(tenant.BrandId, DemoDataSet.BankAccount, ct);
+        await tenancy.AddGalleryAsync(tenant.BrandId, ct);
         await tenancy.SetStaffHoursAsync(tenant.OwnerStaffId, tenant.BranchId, DemoDataSet.OwnerTitle, DemoDataSet.OwnerHours, ct);
 
         var staff = new List<SeededStaff> { new(DemoDataSet.OwnerName, tenant.OwnerStaffId, tenant.BranchId, IsBookableOnline: true, DemoDataSet.OwnerHours) };

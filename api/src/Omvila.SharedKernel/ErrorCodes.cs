@@ -40,6 +40,9 @@ public static class ErrorCodes
 
     public const string DepositUnavailableNoIban = "deposit_unavailable_no_iban";
 
+    /// <summary>Panelde "Kapora iste": müşterinin telefonu yok, kapora SMS'i gönderilemez (B4).</summary>
+    public const string DepositUnavailableNoPhone = "deposit_unavailable_no_phone";
+
     public const string DepositRequired = "deposit_required";
 
     public const string DepositReminderAlreadySent = "deposit_reminder_already_sent";
@@ -110,6 +113,7 @@ public static class ErrorCodes
         PhoneAlreadyExists,
         SlugUnavailable,
         DepositUnavailableNoIban,
+        DepositUnavailableNoPhone,
         DepositRequired,
         DepositReminderAlreadySent,
         PaymentTotalMismatch,

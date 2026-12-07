@@ -110,11 +110,14 @@ export interface FakeApiOptions {
     | 'validation_failed:iban'
     | 'validation_failed:photo'
     | 'validation_failed:fullName'
-    | 'validation_failed:logo';
+    | 'validation_failed:logo'
+    | 'validation_failed:gallery';
   /** Hazır listede bu adlar markada zaten hizmet: sunucu items[i].templateId = already_exists döner. */
   existingServiceNames?: string[];
   /** Markanın yüklü logosu var mı (AyarlarIsletme: Logoyu değiştir ve Kaldır). */
   brandLogo?: boolean;
+  /** Galerideki fotoğraf sayısı (AyarlarIsletme Galeri kartı; T-165). Ekleme, sıra ve kaldırma durumu değiştirir. */
+  galleryPhotos?: number;
   /** Defne Kaya'nın fotoğrafı var mı (Personel kartında Kaldır; T-160 (1)). Yükleme ve kaldırma durumu değiştirir. */
   staffPhoto?: boolean;
   /** Aktif IBAN var mı (kapora ayarları; bank-account GET configured). */
@@ -343,6 +346,15 @@ export const overridesFixture = [
   closedDay('0193a8f0-0000-7000-8000-0000000000d5', '2027-03-22', 'Ramazan Bayramı'),
 ];
 
+/** Galeri fotoğrafı (sözleşme GalleryPhoto); kimlik ve adres sıra numarasından. */
+export function galleryPhotoFixture(index: number) {
+  const suffix = String(index).padStart(2, '0');
+  return {
+    id: `0193a8f0-0000-7000-8000-0000000009${suffix}`,
+    url: `https://api.test/api/v1/public/gallery-photos/0193a1b27c4d7e8f9a0b1c2d3e4f59${suffix}.jpg`,
+  };
+}
+
 const logoFixtureUrl =
   'https://api.test/api/v1/public/brand-logos/0193a1b27c4d7e8f9a0b1c2d3e4f5a60.png';
 
@@ -432,6 +444,7 @@ export function fakeFetch({
   saveError,
   existingServiceNames = [],
   brandLogo = false,
+  galleryPhotos = 0,
   staffPhoto = false,
   depositAvailable = false,
   branchLimitReached = false,
@@ -454,6 +467,14 @@ export function fakeFetch({
   let defnePhoto = staffPhoto;
   const withStaffPhoto = (person: (typeof staffFixture)[number]) =>
     person.id === staffDefne && defnePhoto ? { ...person, photoUrl: staffPhotoUrl } : person;
+  // Galeri ekleme, sıra ve kaldırmayla değişir; her yanıt yeni sürümle güncel galeriyi döner.
+  let gallery = Array.from({ length: galleryPhotos }, (_, index) => galleryPhotoFixture(index));
+  const brandWithGallery = () => ({
+    ...brandFixture,
+    ...(brandLogo ? { logoUrl: logoFixtureUrl } : {}),
+    gallery,
+    version: '8',
+  });
 
   const accessFake = createAccessFake(access);
   const queuesFake = createQueuesFake(queues);
@@ -837,6 +858,34 @@ export function fakeFetch({
       return Promise.resolve(new Response(null, { status: 204 }));
     }
 
+    if (path === '/api/v1/manage/brand/gallery') {
+      // Sunucu gibi: galeri doluyken 400 validation_failed, errors.photo = [limit_reached] (T-165).
+      if (saveError === 'validation_failed:gallery') {
+        return json(400, { code: 'validation_failed', errors: { photo: ['limit_reached'] } });
+      }
+
+      const failure = saveFailure();
+      if (failure) return failure;
+      gallery = [...gallery, galleryPhotoFixture(gallery.length)];
+      return json(200, brandWithGallery());
+    }
+
+    if (path === '/api/v1/manage/brand/gallery/order') {
+      const failure = saveFailure();
+      if (failure) return failure;
+      const { photoIds } = (await body()) as { photoIds: string[] };
+      gallery = photoIds.map((id) => gallery.find((photo) => photo.id === id) ?? { id, url: '' });
+      return json(200, brandWithGallery());
+    }
+
+    if (path.startsWith('/api/v1/manage/brand/gallery/') && request.method === 'DELETE') {
+      const failure = saveFailure();
+      if (failure) return failure;
+      const photoId = path.slice('/api/v1/manage/brand/gallery/'.length);
+      gallery = gallery.filter((photo) => photo.id !== photoId);
+      return json(200, brandWithGallery());
+    }
+
     if (path === '/api/v1/manage/brand/logo' && request.method === 'DELETE') {
       return saveFailure() ?? json(200, { ...brandFixture, logoUrl: null, version: '8' });
     }
@@ -859,7 +908,8 @@ export function fakeFetch({
 
     if (path === '/api/v1/manage/brand') {
       if (request.method === 'GET') {
-        return json(200, brandLogo ? { ...brandFixture, logoUrl: logoFixtureUrl } : brandFixture);
+        const stored = brandLogo ? { ...brandFixture, logoUrl: logoFixtureUrl } : brandFixture;
+        return json(200, gallery.length > 0 ? { ...stored, gallery } : stored);
       }
 
       return saveFailure() ?? json(200, { ...brandFixture, ...(await body()), version: '8' });

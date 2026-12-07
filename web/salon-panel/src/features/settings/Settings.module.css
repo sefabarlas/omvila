@@ -519,3 +519,75 @@
   font-size: var(--yazi-kucuk-boyut);
   font-weight: 600;
 }
+
+.galleryAside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3);
+  align-items: center;
+}
+
+.galleryEmpty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-0-5);
+  padding: var(--bosluk-8) var(--bosluk-6);
+  border: 1px dashed var(--cizgi-guclu);
+  border-radius: var(--kose-lg);
+  text-align: center;
+}
+
+.galleryEmpty strong {
+  font-size: var(--yazi-govde-guclu-boyut);
+  font-weight: var(--yazi-govde-guclu-agirlik);
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--bosluk-4) var(--bosluk-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galleryItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1-5);
+  min-width: 0;
+}
+
+.galleryImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--kose-md);
+  background: var(--zemin-vurgu-yumusak);
+  object-fit: cover;
+}
+
+.galleryItemBar {
+  display: flex;
+  gap: var(--bosluk-1);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.galleryIndex {
+  padding-left: var(--bosluk-1);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.galleryItemActions {
+  display: flex;
+  gap: var(--bosluk-0-5);
+}
+
+@media (width <= 899px) {
+  .galleryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

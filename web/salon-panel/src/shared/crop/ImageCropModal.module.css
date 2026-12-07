@@ -1,11 +1,11 @@
-/* Kare kırpma penceresi (salon-paneli/FotografKirp, LogoKirp). Ölçüler bileşenden gelir: --sahne, --pay. */
+/* Kırpma penceresi (salon-paneli/FotografKirp, LogoKirp, GaleriKirp). Ölçüler bileşenden gelir: --sahne, --sahne-y, --pay. */
 .stage {
   position: relative;
   flex: none;
   align-self: center;
   overflow: hidden;
   width: var(--sahne);
-  height: var(--sahne);
+  height: var(--sahne-y, var(--sahne));
   border-radius: var(--kose-lg);
   background: var(--zemin-ikincil);
   cursor: grab;
