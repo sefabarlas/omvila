@@ -111,7 +111,7 @@ export function createSubscriptionFake(session: ManageSession, options: Subscrip
     if (pdf) {
       const found = invoicesFixture.find((item) => item.id === pdf[1]);
       return found
-        ? new Response(new Blob(['%PDF-1.4'], { type: 'application/pdf' }), {
+        ? new Response('%PDF-1.4', {
             status: 200,
             headers: {
               'Content-Type': 'application/pdf',
