@@ -104,7 +104,7 @@ jobs:
           actual=$(keytool -printcert -jarfile "$aab" | sed -n 's/^[[:space:]]*SHA256: //p' | head -1)
           echo "İmza: $actual"
           [ "$actual" = "$EXPECTED" ] || { echo "Beklenen: $EXPECTED"; exit 1; }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.guard.outputs.go == 'true'
         with:
           name: ${{ matrix.app }}-aab
