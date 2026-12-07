@@ -42,7 +42,7 @@ jobs:
           pip install pyyaml "jsonschema>=4.18"
           python3 contracts/scripts/check_conventions.py contracts/openapi.yaml
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.changes.outputs.run == 'true'
         with:
           node-version: 22
