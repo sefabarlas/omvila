@@ -4,7 +4,8 @@ using Omvila.Modules.Sales.Domain;
 namespace Omvila.Modules.Sales.Features.Packages;
 
 /// <summary>
-/// Paket listelerinin şube kapsamı (roller-yetkiler.md package.sell: şube yöneticisi kendi şubeleri). Şube verilirse o şubede
+/// Paket listelerinin şube kapsamı (roller-yetkiler.md package.sell: şube yöneticisi kendi şubeleri; müşteri kartı Paketler sekmesi
+/// customer.view ile, T-168). Şube verilirse o şubede
 /// satılanlar ve bütün şubelerde geçerli olanlar; verilmezse kapsamdaki şubelerde satılanlar ve bütün şubelerde geçerli olanlar.
 /// </summary>
 internal sealed record PackageScope(BranchScope Branches, Guid? BranchId)
