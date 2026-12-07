@@ -409,6 +409,8 @@ export 'package:omvila_api/src/model/staff_create.dart';
 export 'package:omvila_api/src/model/staff_detail.dart';
 export 'package:omvila_api/src/model/staff_detail_all_of_working_hours.dart';
 export 'package:omvila_api/src/model/staff_notification_event.dart';
+export 'package:omvila_api/src/model/staff_permission_settings.dart';
+export 'package:omvila_api/src/model/staff_permission_settings_update.dart';
 export 'package:omvila_api/src/model/staff_service_assignment.dart';
 export 'package:omvila_api/src/model/staff_summary.dart';
 export 'package:omvila_api/src/model/staff_update.dart';

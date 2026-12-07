@@ -324,6 +324,8 @@ import 'package:omvila_api/src/model/sms_sender_request.dart';
 import 'package:omvila_api/src/model/staff_create.dart';
 import 'package:omvila_api/src/model/staff_detail.dart';
 import 'package:omvila_api/src/model/staff_detail_all_of_working_hours.dart';
+import 'package:omvila_api/src/model/staff_permission_settings.dart';
+import 'package:omvila_api/src/model/staff_permission_settings_update.dart';
 import 'package:omvila_api/src/model/staff_service_assignment.dart';
 import 'package:omvila_api/src/model/staff_summary.dart';
 import 'package:omvila_api/src/model/staff_update.dart';
@@ -1132,6 +1134,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'StaffNotificationEvent':
           
           
+        case 'StaffPermissionSettings':
+          return StaffPermissionSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffPermissionSettingsUpdate':
+          return StaffPermissionSettingsUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffServiceAssignment':
           return StaffServiceAssignment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffSummary':

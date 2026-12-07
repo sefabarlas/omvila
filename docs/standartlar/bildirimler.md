@@ -65,7 +65,7 @@ Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (i�
 | `staff.appointment_created` | İlgili personel (+ yöneticiler, tercihe göre) | `Yeni randevu` | `{Müşteri} · {saat} {hizmet} · sizinle.` | Randevu detayı |
 | `staff.appointment_changed` | İlgili personel | `İptal` / `Saat değişti` | `{Müşteri} · {saat} iptal etti. Neden: {neden}.` / `{eski} → {yeni}` | Takvim |
 | `staff.customer_checked_in` | İlgili personel | `Müşteri geldi` | `{Müşteri} check-in yaptı.` | Bugün |
-| `staff.deposit_reported` | Owner, BranchManager | `Havale bildirildi` | `{Müşteri} · {tutar} kaporayı gönderdiğini söyledi. Kontrol edin.` | Kapora geldi mi? |
+| `staff.deposit_reported` | Owner, BranchManager (personel "Personel kapora işaretleyebilir" açık olsa da almaz; T-162) | `Havale bildirildi` | `{Müşteri} · {tutar} kaporayı gönderdiğini söyledi. Kontrol edin.` | Kapora geldi mi? |
 | `staff.review_received` | Owner, BranchManager (+ personel kendi) | `Yeni değerlendirme` | `{puan} yıldız · {Müşteri}` | Değerlendirmeler |
 | `staff.walkin_queue` | Tercihe göre | `Sırada {n} kişi` | `Kapıda sıra · tahmini bekleme {dk} dk.` | Sıra |
 | `owner.credits_low` | Owner | `SMS kontörü azaldı` | `{kalan} SMS kaldı, tahmini {gün} gün yeter.` | Panel · kontör |

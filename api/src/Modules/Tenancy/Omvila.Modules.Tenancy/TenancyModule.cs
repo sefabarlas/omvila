@@ -75,6 +75,7 @@ public static class TenancyModule
         BankAccountEndpoints.Map(app);
         NotificationSettingsEndpoints.Map(app);
         Features.Privacy.PrivacyEndpoints.Map(app);
+        Features.StaffPermissions.StaffPermissionEndpoints.Map(app);
         BranchEndpoints.Map(app);
         StaffEndpoints.Map(app);
         Features.StaffPhoto.StaffPhotoEndpoints.Map(app);

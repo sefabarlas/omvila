@@ -1305,7 +1305,7 @@ export interface paths {
         put?: never;
         /**
          * Randevuyu iptal et
-         * @description Tekrarlayan randevuda scope zorunludur. notifyCustomer false ise müşteriye mesaj gitmez. İzin: appointment.cancel
+         * @description Tekrarlayan randevuda scope zorunludur. notifyCustomer false ise müşteriye mesaj gitmez. İzin: appointment.cancel. Personel yalnız "Personel kendi randevusunu iptal edebilir" açıkken, kendi kalemi olan Onaylandı randevuda (T-162); kapalıyken veya onay bekleyen talepte 403 forbidden.
          */
         post: operations["manageCancelAppointment"];
         delete?: never;
@@ -1432,7 +1432,7 @@ export interface paths {
          *     Gövde yoktur: tutar istenen kaporadır. Payment oluşturduğu için Idempotency-Key ister; aynı anahtarla tekrar gelen istek ilk yanıtı alır.
          *     Randevu PendingApproval değilse veya kapora beklenmiyorsa (kapora yok, Received, Waived, Refunded) 409 invalid_state_transition.
          *     Tutma süresi dolmuş ama otomatik iptal işi henüz çalışmamışsa 409 hold_expired.
-         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde). Personel rolü v1'de 403 forbidden alır; kapsam dışı randevu 404.
+         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde). Personel yalnız "Personel kapora işaretleyebilir" açıkken ve kendi kalemi olan randevuda (manageGetStaffPermissionSettings; T-162); kapalıyken 403 forbidden. Kapsam dışı randevu 404.
          */
         post: operations["manageMarkDepositReceived"];
         delete?: never;
@@ -1459,7 +1459,7 @@ export interface paths {
          *     Randevu başına en fazla bir kez: ikinci istek 409 deposit_reminder_already_sent (istemci butonu remindedUtc doluysa pasif gösterir).
          *     Kapora beklenmiyorsa (randevu PendingApproval değil veya deposit.status Awaiting/CustomerReported değil) 409 invalid_state_transition;
          *     tutma süresi dolmuşsa 409 hold_expired; kontör yoksa 409 insufficient_credits (hatırlatma hakkı harcanmaz).
-         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel 403, kapsam dışı randevu 404.
+         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel yalnız "Personel kapora işaretleyebilir" açıkken ve kendi randevusunda (T-162), kapalıyken 403. Kapsam dışı randevu 404.
          */
         post: operations["manageRemindDeposit"];
         delete?: never;
@@ -1487,7 +1487,7 @@ export interface paths {
          *     (RefundedAmountMinor); geçmişe DepositRefunded yazılır (not varsa detail'de, yalnız panelde görünür). Müşteriye bildirim gitmez;
          *     müşteri uygulamasında Ödemelerim "Salon iade etti" gösterir (Dilim 5). Randevu durumu değişmez (iptal, tamamlanmış veya onaylı olabilir).
          *     Kapora alınmamışsa (deposit.status Received değil) veya zaten iade işaretlendiyse 409 invalid_state_transition.
-         *     Para kaydettiği için Idempotency-Key ister. İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel 403, kapsam dışı randevu 404.
+         *     Para kaydettiği için Idempotency-Key ister. İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel her zaman 403 (iade yöneticilerde kalır, T-162), kapsam dışı randevu 404.
          */
         post: operations["manageMarkDepositRefunded"];
         delete?: never;
@@ -2446,6 +2446,36 @@ export interface paths {
          *     Kaydedilen metin rezervasyon sayfasında ve müşteri uygulamasında gösterilir; değişiklik denetime yazılır. İzin: settings.manage (Owner).
          */
         put: operations["manageUpdatePrivacySettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/brand/staff-permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Personele ek yetkiler (Ayarlar → Roller)
+         * @description AyarlarRoller "Personele ek yetkiler": "Personel kendi randevusunu iptal edebilir" ve "Personel kapora işaretleyebilir". İkisi de marka
+         *     düzeyindedir, bütün personele uygulanır ve varsayılan kapalıdır (S-07, T-162). Açıkken personel yalnız kendi kalemi olan randevularda
+         *     kullanır (roller-yetkiler.md K*): iptal yalnız Onaylandı durumundaki randevuda; kapora yetkisi "Kapora geldi" ve "Hatırlat"tır, "Salon
+         *     iade etti" ve "Kaporasız onayla" yöneticilerde kalır. Kapalıyken personelin isteği 403 forbidden; ManageSession.permissions personel
+         *     rolünde bu iki izni yalnız ayar açıkken içerir. İzin: settings.roles (Owner).
+         */
+        get: operations["manageGetStaffPermissionSettings"];
+        /**
+         * Personele ek yetkileri kaydet (anahtar değişince)
+         * @description İki anahtar birlikte gönderilir (eksikse 400 validation_failed, errors.<alan> = [required]). Değişiklik bir sonraki istekten itibaren
+         *     geçerlidir; personelin açık oturumu izinleri ManageSession ile yeniden okuyunca menü ve butonlar güncellenir. Değişiklik denetime
+         *     yazılır. İzin: settings.roles (Owner).
+         */
+        put: operations["manageUpdateStaffPermissionSettings"];
         post?: never;
         delete?: never;
         options?: never;
@@ -4562,6 +4592,8 @@ export interface components {
                 staffId?: string | null;
             };
             /**
+             * @description Rolün izinleri. Personel rolünde appointment.cancel ve appointment.deposit.mark yalnız markanın "Personele ek yetkiler"
+             *     anahtarı açıkken yer alır (manageGetStaffPermissionSettings; T-162).
              * @example [
              *       "settings.manage",
              *       "service.manage",
@@ -9017,6 +9049,19 @@ export interface components {
          * @enum {string}
          */
         PrivacyNoticeMode: "Standard" | "Custom";
+        /** @description Ayarlar → Roller "Personele ek yetkiler" (marka düzeyi; varsayılan kapalı) */
+        StaffPermissionSettings: {
+            /** @description Personel kendi kalemi olan Onaylandı randevuyu iptal edebilir (appointment.cancel, K*) */
+            staffCanCancelOwnAppointments: boolean;
+            /** @description Personel kendi randevusunda "Kapora geldi" ve "Hatırlat" kullanabilir (appointment.deposit.mark, K*) */
+            staffCanMarkDeposit: boolean;
+            /** @description ETag ile aynı sürüm */
+            version: string;
+        };
+        StaffPermissionSettingsUpdate: {
+            staffCanCancelOwnAppointments: boolean;
+            staffCanMarkDeposit: boolean;
+        };
         /** @description Ayarlar → KVKK ve veri */
         PrivacySettings: {
             noticeMode: components["schemas"]["PrivacyNoticeMode"];
@@ -15536,6 +15581,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PrivacySettings"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageGetStaffPermissionSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Personele ek yetkiler */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "staffCanCancelOwnAppointments": false,
+                     *       "staffCanMarkDeposit": true,
+                     *       "version": "W/\"4410\""
+                     *     }
+                     */
+                    "application/json": components["schemas"]["StaffPermissionSettings"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    manageUpdateStaffPermissionSettings: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "staffCanCancelOwnAppointments": true,
+                 *       "staffCanMarkDeposit": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["StaffPermissionSettingsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffPermissionSettings"];
                 };
             };
             400: components["responses"]["BadRequest"];
