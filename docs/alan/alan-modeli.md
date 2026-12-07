@@ -124,6 +124,7 @@ SMS doğrulama kodu. (Eski adı `OtpCode`.)
 | ExpiresUtc | Instant | |
 | AttemptCount | int | Sınır aşılınca kilitlenir (bkz. süreler) |
 | ConsumedUtc | Instant? | Tek kullanımlık |
+| Delivered | bool | SMS gönderildi mi; platform girişinde platform kullanıcısı olmayan numarada false. Telefonun saatlik sınırına yalnız true olanlar sayılır |
 
 ### RefreshToken / CustomerSession
 Yenileme jetonu; yalnız hash'i saklanır. Her kullanımda döndürülür (rotation). Eski jeton yeniden kullanılırsa o zincirdeki tüm jetonlar iptal edilir. `RefreshToken.UserId` salon/platform içindir, `CustomerSession.CustomerId` müşteri içindir (uygulamada ikisi aynı `identity.refresh_tokens` tablosunda, `Audience` = `manage`/`me` ile ayrılır; me satırında `UserId` müşteri kimliğidir, T-103). Ortak alanlar: `TokenHash` (UNIQUE), `FamilyId`, `ExpiresUtc`, `RevokedUtc?`, `DeviceLabel?`, `RememberDevice: bool` (panelde "Bu bilgisayarda 30 gün hatırla").

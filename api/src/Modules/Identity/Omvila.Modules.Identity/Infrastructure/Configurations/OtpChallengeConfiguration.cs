@@ -16,6 +16,8 @@ internal sealed class OtpChallengeConfiguration : IEntityTypeConfiguration<OtpCh
         builder.Property(x => x.PhoneE164).HasMaxLength(16);
         builder.Property(x => x.Purpose).HasConversion<string>().HasMaxLength(20);
         builder.Property(x => x.CodeHash).HasMaxLength(64);
+        // Var olan satırlar gönderilmiş sayılır (sınır önceki gibi işler).
+        builder.Property(x => x.Delivered).HasDefaultValue(true).ValueGeneratedNever();
         // Hız sınırı, bekleme ve kilit sorguları telefona ve zamana göredir.
         builder.HasIndex(x => new { x.PhoneE164, x.CreatedUtc });
     }

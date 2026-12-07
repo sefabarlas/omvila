@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Omvila.Infrastructure.Http;
 using Omvila.Modules.Identity.Features.PublicBookingAuth;
 using Omvila.Modules.Identity.Security;
 using Omvila.SharedKernel;
@@ -13,7 +14,7 @@ namespace Omvila.Modules.Identity.Features.ManageAuth;
 
 /// <summary>
 /// OTP isteği için IP başına sınır (ADR-0007; telefon başına sınır OtpService'te). Aşımda 429 rate_limited +
-/// Retry-After. Ters vekil arkasında istemci IP'sini yalnız güvenilen vekilden ForwardedHeaders verir (T-76).
+/// Retry-After. IPv6 adresleri /64 önekiyle sayılır (<see cref="ClientIpPartition"/>). Ters vekil arkasında istemci IP'sini yalnız güvenilen vekilden ForwardedHeaders verir (T-76).
 /// </summary>
 internal static class OtpRateLimiting
 {
@@ -48,7 +49,7 @@ internal static class OtpRateLimiting
     {
         var settings = http.RequestServices.GetRequiredService<IOptions<OtpOptions>>().Value;
         return RateLimitPartition.GetFixedWindowLimiter(
-            http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            ClientIpPartition.Key(http.Connection.RemoteIpAddress),
             _ => new FixedWindowRateLimiterOptions { PermitLimit = settings.MaxPerIpPerHour, Window = TimeSpan.FromHours(1), QueueLimit = 0 });
     }
 }
