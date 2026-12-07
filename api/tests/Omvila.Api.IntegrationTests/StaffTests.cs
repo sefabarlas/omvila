@@ -153,6 +153,43 @@ public sealed class StaffTests(PostgresFixture db) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task BranchManager_EditingBranches_KeepsLinksOutsideOwnScope()
+    {
+        var kadikoy = await BranchAsync("Kadıköy");
+        var nisantasi = await BranchAsync("Nişantaşı");
+        var manager = await _api.AddMemberAndSignInAsync(_token, "+905383333333", "BranchManager", kadikoy);
+        var shared = await CreateAsync(new { fullName = "Can Yılmaz", phone = Deniz, role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { kadikoy, nisantasi }, sendInvite = false });
+        var id = shared.Body.GetProperty("id").GetString()!;
+
+        var edited = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}", new { branchIds = new[] { kadikoy } }, manager, shared.ETag);
+
+        edited.Status.ShouldBe(200, edited.Body.ToString());
+        edited.Body.GetProperty("branchIds").EnumerateArray().Select(b => b.GetString()).ShouldBe([kadikoy, nisantasi], ignoreOrder: true);
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM tenancy.staff_branches WHERE staff_id = '{id}' AND branch_id = '{nisantasi}' AND is_active"))
+            .ShouldBe(1L, "kapsam dışı şube bağı korunur");
+        (await _api.ScalarAsync<bool>($"SELECT '{nisantasi}'::uuid = ANY(branch_ids) FROM identity.user_memberships WHERE staff_id = '{id}'"))
+            .ShouldBeTrue("üyeliğin şubeleri de korunur");
+    }
+
+    [Fact]
+    public async Task BranchManager_CannotDeactivateStaffWorkingInOtherBranch_ButCanInOwnOnly()
+    {
+        var kadikoy = await BranchAsync("Kadıköy");
+        var nisantasi = await BranchAsync("Nişantaşı");
+        var manager = await _api.AddMemberAndSignInAsync(_token, "+905383333333", "BranchManager", kadikoy);
+        var shared = await CreateAsync(new { fullName = "Can Yılmaz", role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { kadikoy, nisantasi }, sendInvite = false });
+        var own = await CreateAsync(new { fullName = "Selin Öztürk", role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { kadikoy }, sendInvite = false });
+
+        var denied = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{shared.Body.GetProperty("id").GetString()}", new { isActive = false }, manager, shared.ETag);
+        var allowed = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{own.Body.GetProperty("id").GetString()}", new { isActive = false }, manager, own.ETag);
+
+        denied.Status.ShouldBe(403);
+        denied.Body.GetProperty("code").GetString().ShouldBe("forbidden");
+        allowed.Status.ShouldBe(200, allowed.Body.ToString());
+        allowed.Body.GetProperty("isActive").GetBoolean().ShouldBeFalse();
+    }
+
+    [Fact]
     public async Task OtherBrand_CannotSeeStaff()
     {
         var other = await _api.SignupAsync("+905330000001", "Berber Kaan");

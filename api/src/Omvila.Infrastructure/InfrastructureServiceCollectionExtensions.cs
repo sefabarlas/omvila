@@ -57,6 +57,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<DbSession>());
         services.AddScoped<TransactionEndpointFilter>();
         services.AddExceptionHandler<DatabaseExceptionHandler>();
+        services.AddExceptionHandler<BadRequestExceptionHandler>();
         services.AddAuthorization();
         services.AddSingleton<IAuthorizationHandler, PermissionAuthorizationHandler>();
         services.AddSingleton<IAuthorizationHandler, AdminPermissionAuthorizationHandler>();

@@ -38,10 +38,17 @@ internal sealed class OtpChallenge
     /// </summary>
     public Guid? BranchId { get; private set; }
 
+    /// <summary>
+    /// Kod SMS ile gönderildi mi. Platform girişinde numara platform kullanıcısı değilse kayıt açılır ama SMS gitmez (false):
+    /// böyle kayıtlar telefonun saatlik sınırına sayılmaz (yoksa başkası kurbanın numarasını sessizce kilitler).
+    /// </summary>
+    public bool Delivered { get; private set; } = true;
+
     public static OtpChallenge Create(
-        Guid id, string phoneE164, OtpPurpose purpose, string codeHash, Instant now, Duration ttl, Guid? branchId = null) => new()
+        Guid id, string phoneE164, OtpPurpose purpose, string codeHash, Instant now, Duration ttl, Guid? branchId = null, bool delivered = true) => new()
         {
             BranchId = branchId,
+            Delivered = delivered,
             Id = id,
             PhoneE164 = phoneE164,
             Purpose = purpose,

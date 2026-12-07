@@ -12,6 +12,7 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 
 **Kapsam kuralları**
 - `BranchManager` başka şubenin verisini görmez ve değiştiremez. İstenirse **404** döner, 403 değil (varlık sızdırılmaz).
+- Birden fazla şubede çalışan personeli `BranchManager` kendi şubesi üzerinden görür ve düzenler; ancak kapsamı dışındaki şube bağlarına dokunamaz: düzenlemede gönderdiği `branchIds` yalnız kendi şubelerini değiştirir, diğer şubelerdeki bağlar (ve üyeliğin şubeleri) korunur. Başka şubede de etkin bağı olan personeli pasifleştiremez (`isActive: false` → **403**); bunu Owner yapar.
 - `Staff` için "kendi" = randevu kaleminin `StaffId`'si veya prim kaydının `StaffId`'si kendi `Staff` kaydıdır.
 - Müşteri kartı marka geneldir: aynı markanın şubeleri aynı müşteriyi görür.
 

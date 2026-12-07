@@ -145,6 +145,12 @@ internal sealed class ManageApi(OmvilaApiFactory factory, PostgresFixture db)
         public JsonElement Json => JsonDocument.Parse(Body).RootElement.Clone();
     }
 
+    /// <summary>
+    /// Yükleme ucunun gövde sınırını aşan çok parçalı form: beklenen dosya alanı yok, yalnız büyük bir "padding" parçası var.
+    /// Sınır form okunmadan uygulanmazsa uç "required" döner; uygulanırsa beklenen alanda "too_large".
+    /// </summary>
+    public static MultipartFormDataContent OversizedForm(long bytes) => new() { { new ByteArrayContent(new byte[bytes]), "padding", "padding.bin" } };
+
     /// <summary>JSON dışı istek veya yanıt (çok parçalı form, CSV).</summary>
     public async Task<RawResponse> SendRawAsync(
         HttpMethod method, string path, HttpContent? content, string? token, IReadOnlyDictionary<string, string>? headers = null)

@@ -20,7 +20,7 @@
 | `https://r.test.omvila.com.tr` | Rezervasyon sayfası (demo: `/kuafor-defne`); eski `randevu.test.omvila.com.tr` bağlantıları buraya yönlenir (301) | Açık |
 | `https://www.test.omvila.com.tr` | Tanıtım sitesi (statik; robots.txt ve meta robots ile de kapalı) | Açık |
 | `https://omvila.com.tr` | Açılışa kadar "Yakında yayında" sayfası (tanıtım sitesinin `/yakinda/` yolu; `www.omvila.com.tr` buraya yönlenir; T-153). "Haber al" formu test API'sine gerçek adres yazar | Açık |
-| `https://api.test.omvila.com.tr` | API | Açık (tarayıcı çapraz köken isteğinde basic auth göndermez); SMS günlüğü yolu bu adreste 404 |
+| `https://api.test.omvila.com.tr` | API | Açık (tarayıcı çapraz köken isteğinde basic auth göndermez); SMS günlüğü yolu bu adreste 404 (Caddy kuralı ve API'de `Sms:DevLog:AllowedHost`) |
 | `https://sms.test.omvila.com.tr` | Sahte SMS günlüğü (giriş kodları burada) | Basic auth |
 
 Bütün yanıtlarda `X-Robots-Tag: noindex, nofollow` vardır. Basic auth yalnız geliştirici aracındadır (sms: giriş kodları); ürün yüzeyleri ürün sahibinin kararıyla açıktır (2026-11-23). Basic auth kullanıcısı tektir; parolayı ürün sahibi ve geliştiriciler bilir, depoya girmez.
@@ -48,6 +48,16 @@ flowchart LR
 - api, worker, migrate ve seed aynı imajdır; yalnız `--role` değişir. `migrate` her açılışta önce çalışır ve çıkar; api ve worker onu bekler.
 - İmajlar: `ghcr.io/sefabarlas/omvila-<api|salon-panel|platform-panel|rezervasyon|tanitim>:<TAG>`. API ve site adresleri web imajlarına derlemede gömülür; adres değişirse web imajları yeniden derlenir.
 - Yüklenen dosyalar (dekont, marka logosu, personel fotoğrafı) api'nin `/data/files` biriminde (`FileStorage__RootPath`). Logo adresinin kökü `FileStorage__PublicBaseUrl` (compose'da `https://${API_HOST}/`; yeni gizli değer gerekmez): `logoUrl` = `https://api.test.omvila.com.tr/api/v1/public/brand-logos/<kimlik>.png` (T-159). Personel fotoğrafı aynı kökle: `photoUrl` = `…/api/v1/public/staff-photos/<kimlik>.jpg` (T-160).
+
+### Güvenlik başlıkları
+
+Tarayıcı güvenlik başlıklarını kenardaki Caddy verir ([`deploy/staging/Caddyfile`](../../deploy/staging/Caddyfile), `(security)` ve `(csp)` parçaları); uygulama kapsayıcılarındaki Caddyfile'lar başlık koymaz, tek yer kenardır.
+
+- Her adres (yönlendirmeler dahil): `Strict-Transport-Security: max-age=31536000` (`includeSubDomains` ve `preload` yok: alan adının her alt adının HTTPS olduğu güvence altında değil), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` (arka uç kendi değerini verdiyse o kalır), `Server` başlığı silinir.
+- Ön yüzler (salon, admin, r, www, çıplak alan adı) CSP: `default-src 'self'`, `img-src` ve `connect-src`'de ek olarak API kökeni (`API_URL`, web imajlarına gömülen adresle aynı; Caddy'ye compose'dan geçer), `img-src`'de `data:` ve `blob:` (kırpma önizlemesi), `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`. `style-src 'self' 'unsafe-inline'` (Next sunucuda `style=""` yazar). `script-src`: Vite panellerinde yalnız `'self'`; Next uygulamalarında (rezervasyon, tanıtım) `'self' 'unsafe-inline'`, çünkü Next RSC yükünü ve tema betiğini satır içi `<script>` ile verir.
+- API: `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` (JSON, görsel, dosya). SMS günlüğü sayfası kendi CSP'sini verir; kenar onu ezmez.
+- Salon panelinde Zod 4 açılışta `Function("")` ile JIT denemesi yapar; CSP bunu engeller, Zod `try/catch` ile JIT'siz doğrulamaya düşer. Konsolda bir CSP ihlali görünmesi beklenir, işlev bozulmaz (`z.config({ jitless: true })` ile susturulabilir).
+- Daha sıkı politika için: Next uygulamalarında `'unsafe-inline'` yerine istek başına nonce (rezervasyonda `proxy.ts` ile nonce üretip `x-nonce` üzerinden Next'e vermek; sayfalar dinamik render olur) veya statik tanıtım sitesinde derlemeden sonra satır içi betiklerin özetini (`sha256-…`) Caddyfile'a yazmak; panellerde `style-src`'den `'unsafe-inline'`ı kaldırmak için satır içi `<style>` ve `style=""` olmadığının tarayıcıda doğrulanması; `report-to` ile ihlal raporu toplamak.
 
 ## Sunucu
 

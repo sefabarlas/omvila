@@ -40,7 +40,7 @@ internal static class LaunchNotificationEndpoints
         {
             var limit = http.RequestServices.GetRequiredService<IOptions<PlatformOptions>>().Value.LaunchNotificationMaxPerIpPerHour;
             return RateLimitPartition.GetFixedWindowLimiter(
-                http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                ClientIpPartition.Key(http.Connection.RemoteIpAddress),
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = limit, Window = TimeSpan.FromHours(1), QueueLimit = 0 });
         }));
 

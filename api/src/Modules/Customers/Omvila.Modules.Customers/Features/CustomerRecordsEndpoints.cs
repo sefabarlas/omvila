@@ -2,6 +2,8 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using NodaTime;
 using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
@@ -31,8 +33,9 @@ internal static class CustomerRecordsEndpoints
     {
         var customers = app.MapApiGroup("/api/v1/manage/customers", Audiences.Manage);
         customers.MapPost("/{brandCustomerId:guid}/merge", MergeAsync).WithName("manageMergeCustomers").RequirePermission(Permissions.Customer.Merge);
+        var importLimit = app.ServiceProvider.GetRequiredService<IOptions<CustomerImportOptions>>().Value.MaxFileBytes;
         customers.MapPost("/imports", PreviewImportAsync).WithName("managePreviewImport")
-            .RequirePermission(Permissions.Customer.Import).RequireIdempotencyKey();
+            .RequirePermission(Permissions.Customer.Import).RequireIdempotencyKey().WithMetadata(new UploadLimit("file", importLimit));
         customers.MapPost("/imports/{importId:guid}/commit", CommitImportAsync).WithName("manageCommitImport").RequirePermission(Permissions.Customer.Import);
         customers.MapGet("/export", ExportAsync).WithName("manageExportCustomers").RequirePermission(Permissions.Customer.Export);
         customers.MapGet("/{brandCustomerId:guid}/deletion", DeletionPreviewAsync).WithName("manageGetCustomerDeletionPreview")
@@ -80,7 +83,11 @@ internal static class CustomerRecordsEndpoints
             return Error.Validation("file", "required").ToProblem();
         }
 
-        var form = await http.Request.ReadFormAsync(ct);
+        if (await UploadLimit.ReadUploadFormAsync(http.Request, ct) is not { } form)
+        {
+            return Error.Validation("file", "too_large").ToProblem();
+        }
+
         var view = await CustomerViewContext.LoadAsync(brandId, http.User, tenants, permissions, clock, ct);
         var preview = await importer.PreviewAsync(brandId, form.Files.GetFile("file"), view.Today.Year, AuditActor.From(http), ct);
         return preview.ToHttp(p => TypedResults.Created($"/api/v1/manage/customers/imports/{p.ImportId}", p));

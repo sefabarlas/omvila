@@ -12,6 +12,12 @@ public static class PlatformDefaults
     /// <summary>guvenlik-kvkk.md § Dosya yükleme: dekont en fazla 5 MB (PDF, JPG, PNG).</summary>
     public const long PaymentReceiptMaxBytes = 5L * 1024 * 1024;
 
+    /// <summary>
+    /// guvenlik-kvkk.md § Dosya yükleme: çok parçalı yükleme ucunun gövde sınırı = dosya sınırı + bu pay (64 KB). Pay sınır
+    /// çizgileri, parça başlıkları ve küçük metin alanları (dryRun, purpose, senderName…) içindir; gövde form okunmadan kesilir.
+    /// </summary>
+    public const long MultipartOverheadBytes = 64L * 1024;
+
     /// <summary>guvenlik-kvkk.md § Dosya yükleme: logo en fazla 2 MB (PNG, JPG; T-159).</summary>
     public const long BrandLogoMaxBytes = 2L * 1024 * 1024;
 

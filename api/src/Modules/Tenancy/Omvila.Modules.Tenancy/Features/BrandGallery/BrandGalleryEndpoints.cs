@@ -30,7 +30,7 @@ internal static class BrandGalleryEndpoints
     {
         var manage = app.MapApiGroup("/api/v1/manage/brand/gallery", Audiences.Manage);
         manage.MapPost("", AddAsync).WithName("manageAddBrandGalleryPhoto")
-            .RequirePermission(Permissions.Settings.Manage).RequireIfMatch();
+            .RequirePermission(Permissions.Settings.Manage).RequireIfMatch().WithMetadata(Photos.BodyLimit);
         manage.MapPut("/order", ReorderAsync).WithName("manageReorderBrandGallery")
             .RequirePermission(Permissions.Settings.Manage).RequireIfMatch();
         manage.MapDelete("/{photoId:guid}", DeleteAsync).WithName("manageDeleteBrandGalleryPhoto")

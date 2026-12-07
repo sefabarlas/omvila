@@ -117,15 +117,29 @@ internal sealed class StaffWriter(
             return denied;
         }
 
+        // Şube yöneticisi kapsamı dışındaki şube bağlarına dokunamaz: o bağlar korunur; başka şubede de çalışan personeli
+        // markanın tamamında pasifleştiremez (roller-yetkiler.md § Şube kapsamı).
+        var scope = BranchScope.From(http.User);
+        var inScope = scope.BranchIds.ToList();
+        var outsideScope = scope.All
+            ? []
+            : await db.StaffBranches.Where(b => b.StaffId == staffId && b.IsActive && !inScope.Contains(b.BranchId))
+                .Select(b => b.BranchId).ToListAsync(ct);
+        if (outsideScope.Count > 0 && staff.IsActive && !patch.Profile.IsActive)
+        {
+            return Error.Forbidden().ToProblem();
+        }
+
+        IReadOnlyList<Guid>? branchIds = patch.BranchIds is { } wanted ? [.. wanted, .. outsideScope.Except(wanted)] : null;
         staff.Update(patch.Profile);
         db.Entry(staff).State = EntityState.Modified;
-        if (patch.BranchIds is { } branchIds)
+        if (branchIds is not null)
         {
             await SyncBranchesAsync(staff, branchIds, ct);
         }
 
         await db.SaveChangesAsync(ct);
-        await memberships.UpdateAsync(brandId, staffId, new MembershipChange(patch.Role?.ToString(), patch.BranchIds, patch.Profile.IsActive ? null : false), ct);
+        await memberships.UpdateAsync(brandId, staffId, new MembershipChange(patch.Role?.ToString(), branchIds, patch.Profile.IsActive ? null : false), ct);
         return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, ct));
     }
 

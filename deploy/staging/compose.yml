@@ -17,6 +17,8 @@ x-api-env: &api-env
   # Staging'de sahte SMS/push sağlayıcısına izin (T-73); gerçek SMS sağlayıcısı canlıya çıkışta (T-03).
   Staging__AllowFakeProviders: 'true'
   Sms__Provider: Fake
+  # /dev/sms yalnız SMS günlüğünün korumalı adresinden (Caddy özgün Host'u iletir); diğer Host'lar 404 (ek savunma).
+  Sms__DevLog__AllowedHost: ${SMS_HOST:-sms.test.omvila.com.tr}
   # Push: varsayılan sahte; PUSH_PROVIDER=Fcm ile gerçek FCM (hizmet hesabı yalnız staging.env'de, T-134).
   Push__Provider: ${PUSH_PROVIDER:-Fake}
   Push__Fcm__ProjectId: ${PUSH_FCM_PROJECT_ID:-}
@@ -199,6 +201,8 @@ services:
       WWW_HOST: ${WWW_HOST:-www.test.omvila.com.tr}
       YAKINDA_HOST: ${YAKINDA_HOST:-omvila.com.tr}
       SMS_LOG_PATH: ${SMS_LOG_PATH:-/dev/sms}
+      # Ön yüzlerin CSP'sinde connect-src ve img-src kökeni (web imajlarına gömülen API adresiyle aynı).
+      API_URL: ${API_URL:-https://api.test.omvila.com.tr}
       BASIC_AUTH_USER: ${BASIC_AUTH_USER:?BASIC_AUTH_USER}
       BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?BASIC_AUTH_HASH}
     volumes:
