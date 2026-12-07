@@ -25,6 +25,8 @@ abstract class _$PackageDefinitionCWProxy {
 
   PackageDefinition isActive(bool isActive);
 
+  PackageDefinition isTransferable(bool isTransferable);
+
   PackageDefinition soldCount(int soldCount);
 
   PackageDefinition activeCount(int activeCount);
@@ -47,6 +49,7 @@ abstract class _$PackageDefinitionCWProxy {
     num? saleCommissionPercent,
     bool isAvailableAllBranches,
     bool isActive,
+    bool isTransferable,
     int soldCount,
     int activeCount,
     String version,
@@ -92,6 +95,10 @@ class _$PackageDefinitionCWProxyImpl implements _$PackageDefinitionCWProxy {
   PackageDefinition isActive(bool isActive) => this(isActive: isActive);
 
   @override
+  PackageDefinition isTransferable(bool isTransferable) =>
+      this(isTransferable: isTransferable);
+
+  @override
   PackageDefinition soldCount(int soldCount) => this(soldCount: soldCount);
 
   @override
@@ -118,6 +125,7 @@ class _$PackageDefinitionCWProxyImpl implements _$PackageDefinitionCWProxy {
     Object? saleCommissionPercent = const $CopyWithPlaceholder(),
     Object? isAvailableAllBranches = const $CopyWithPlaceholder(),
     Object? isActive = const $CopyWithPlaceholder(),
+    Object? isTransferable = const $CopyWithPlaceholder(),
     Object? soldCount = const $CopyWithPlaceholder(),
     Object? activeCount = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
@@ -161,6 +169,10 @@ class _$PackageDefinitionCWProxyImpl implements _$PackageDefinitionCWProxy {
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
+      isTransferable: isTransferable == const $CopyWithPlaceholder()
+          ? _value.isTransferable
+          // ignore: cast_nullable_to_non_nullable
+          : isTransferable as bool,
       soldCount: soldCount == const $CopyWithPlaceholder()
           ? _value.soldCount
           // ignore: cast_nullable_to_non_nullable
@@ -202,6 +214,7 @@ PackageDefinition _$PackageDefinitionFromJson(
       'validityDays',
       'isAvailableAllBranches',
       'isActive',
+      'isTransferable',
       'soldCount',
       'activeCount',
       'version',
@@ -234,6 +247,7 @@ PackageDefinition _$PackageDefinitionFromJson(
       (v) => v as bool,
     ),
     isActive: $checkedConvert('isActive', (v) => v as bool),
+    isTransferable: $checkedConvert('isTransferable', (v) => v as bool),
     soldCount: $checkedConvert('soldCount', (v) => (v as num).toInt()),
     activeCount: $checkedConvert('activeCount', (v) => (v as num).toInt()),
     version: $checkedConvert('version', (v) => v as String),
@@ -252,6 +266,7 @@ Map<String, dynamic> _$PackageDefinitionToJson(PackageDefinition instance) =>
       'saleCommissionPercent': ?instance.saleCommissionPercent,
       'isAvailableAllBranches': instance.isAvailableAllBranches,
       'isActive': instance.isActive,
+      'isTransferable': instance.isTransferable,
       'soldCount': instance.soldCount,
       'activeCount': instance.activeCount,
       'version': instance.version,

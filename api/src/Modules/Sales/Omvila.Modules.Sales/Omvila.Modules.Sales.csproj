@@ -14,6 +14,7 @@
     <ProjectReference Include="..\..\Scheduling\Omvila.Modules.Scheduling.Contracts\Omvila.Modules.Scheduling.Contracts.csproj" />
     <ProjectReference Include="..\..\Tenancy\Omvila.Modules.Tenancy.Contracts\Omvila.Modules.Tenancy.Contracts.csproj" />
     <ProjectReference Include="..\..\Customers\Omvila.Modules.Customers.Contracts\Omvila.Modules.Customers.Contracts.csproj" />
+    <ProjectReference Include="..\..\Platform\Omvila.Modules.Platform.Contracts\Omvila.Modules.Platform.Contracts.csproj" />
     <ProjectReference Include="..\..\..\Omvila.Infrastructure\Omvila.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>

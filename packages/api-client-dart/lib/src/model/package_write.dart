@@ -37,6 +37,8 @@ class PackageWrite {
     required  this.isAvailableAllBranches,
 
     required  this.isActive,
+
+     this.isTransferable = false,
   });
 
   @JsonKey(
@@ -132,6 +134,19 @@ class PackageWrite {
 
 
 
+      /// \"Başka müşteriye devredilebilir\"; satışta pakete kopyalanır (manageTransferCustomerPackage). Gönderilmezse false
+  @JsonKey(
+    defaultValue: false,
+    name: r'isTransferable',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? isTransferable;
+
+
+
 
 
     @override
@@ -142,7 +157,8 @@ class PackageWrite {
       other.validityDays == validityDays &&
       other.saleCommissionPercent == saleCommissionPercent &&
       other.isAvailableAllBranches == isAvailableAllBranches &&
-      other.isActive == isActive;
+      other.isActive == isActive &&
+      other.isTransferable == isTransferable;
 
     @override
     int get hashCode =>
@@ -152,7 +168,8 @@ class PackageWrite {
         validityDays.hashCode +
         (saleCommissionPercent == null ? 0 : saleCommissionPercent.hashCode) +
         isAvailableAllBranches.hashCode +
-        isActive.hashCode;
+        isActive.hashCode +
+        isTransferable.hashCode;
 
   factory PackageWrite.fromJson(Map<String, dynamic> json) => _$PackageWriteFromJson(json);
 

@@ -41,7 +41,7 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 | `waitlist.manage` | Bekleme listesi | ✔ | Ş | — |
 | `payment.collect` | Ödeme alma, kasa | ✔ | Ş | — |
 | `cash.close` | Günü kapatma | ✔ | Ş | — |
-| `package.sell` | Müşteriye paket satma | ✔ | Ş | — |
+| `package.sell` | Müşteriye paket satma; Gelmedi'de yanan seansı geri verme, paketi devretme (T-164) | ✔ | Ş | — |
 | `report.view` | Raporlar | ✔ | Ş | — |
 | `commission.view` | Prim | ✔ | Ş | K ("Primim") |
 | `review.view` / `review.reply` | Değerlendirmeler, yanıt | ✔ | Ş | — |

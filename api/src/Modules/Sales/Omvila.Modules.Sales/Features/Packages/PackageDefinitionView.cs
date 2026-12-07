@@ -13,6 +13,7 @@ internal sealed record PackageDefinitionView(
     decimal? SaleCommissionPercent,
     bool IsAvailableAllBranches,
     bool IsActive,
+    bool IsTransferable,
     int SoldCount,
     int ActiveCount,
     string Version);

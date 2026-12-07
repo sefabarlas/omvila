@@ -50,6 +50,16 @@ public interface IAppointmentQueries
     /// <param name="ct">İptal belirteci.</param>
     Task<IReadOnlyDictionary<Guid, Instant>> GetStartTimesAsync(Guid brandId, IReadOnlyCollection<Guid> appointmentIds, CancellationToken ct);
 
+    /// <summary>
+    /// Paket seans kullanımlarının randevu bilgisi, kalem kimliğine göre (toplu; markada olmayan kalem sonuçta yer almaz). Gelmedi
+    /// bilgisi "Seans geri ver" için (T-164).
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="appointmentItemIds">Randevu kalemleri.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, PackageUsageContext>> GetPackageUsageContextsAsync(
+        Guid brandId, IReadOnlyCollection<Guid> appointmentItemIds, CancellationToken ct);
+
     /// <summary>Bildirim metni için randevu bilgisi; randevu markada yoksa null.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="appointmentId">Randevu.</param>

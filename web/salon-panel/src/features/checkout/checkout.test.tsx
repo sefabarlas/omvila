@@ -90,6 +90,7 @@ function fonPackage(overrides: Partial<CustomerPackage> = {}): CustomerPackage {
     packageName: 'Fön paketi',
     branchId: 'b1',
     isAvailableAllBranches: false,
+    isTransferable: false,
     price: money(85000),
     purchasedUtc: '2026-10-01T09:00:00Z',
     expiresOn: '2026-12-31',

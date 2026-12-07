@@ -22,6 +22,11 @@ export interface SalesFakeOptions {
   closeError?: 'cash_day_already_closed';
   /** Müşterinin kullanılabilir paketi var ("Paketten" görünür): müşteri kimliği. */
   packageCustomerId?: string;
+  /**
+   * Paket devredilebilir ve bir seansı gelmedi randevuda yandı (T-164): satır menüsünde "Seans geri ver" ve "Paketi
+   * devret"; geri verme ve devir uçları güncel paketi döner.
+   */
+  packageActions?: boolean;
 }
 
 // [saat, müşteri, kalem türü, yöntem, personel, tutar (kuruş)]
@@ -120,14 +125,29 @@ export function cashDayFixture(branchId: string, date: string, empty: boolean): 
   };
 }
 
-function packageFixture(brandCustomerId: string, branchId: string): CustomerPackage {
-  return {
+const noShowUsage = {
+  usageId: '0193a8f0-0000-7000-8000-0000000f7a05',
+  appointmentId: '0193a8f0-0000-7000-8000-0000000f7a06',
+  serviceName: 'Saç kesimi',
+  staffName: 'Defne Kaya',
+  appointmentStartUtc: '2026-11-18T11:00:00Z',
+  usedUtc: '2026-11-10T09:00:00Z',
+  isNoShow: true,
+};
+
+function packageFixture(
+  brandCustomerId: string,
+  branchId: string,
+  actions = false,
+): CustomerPackage {
+  const base: CustomerPackage = {
     id: '0193a8f0-0000-7000-8000-0000000f7a03',
     customer: { brandCustomerId, fullName: 'Selin Öztürk' },
     packageId: '0193a8f0-0000-7000-8000-0000000f7a01',
     packageName: 'Kesim paketi',
     branchId,
     isAvailableAllBranches: true,
+    isTransferable: false,
     price: money(170000),
     purchasedUtc: '2026-10-01T09:00:00Z',
     expiresOn: '2026-12-31',
@@ -145,6 +165,7 @@ function packageFixture(brandCustomerId: string, branchId: string): CustomerPack
     remainingSessions: 3,
     version: '2',
   };
+  return actions ? { ...base, isTransferable: true, usages: [noShowUsage] } : base;
 }
 
 const json = (status: number, body: unknown) =>
@@ -162,9 +183,34 @@ export function createSalesFake(session: ManageSession, options: SalesFakeOption
       const id = packages[1] ?? '';
       const branchId = session.branches[0]?.id ?? '';
       return json(200, {
-        items: id === options.packageCustomerId ? [packageFixture(id, branchId)] : [],
+        items:
+          id === options.packageCustomerId
+            ? [packageFixture(id, branchId, options.packageActions)]
+            : [],
         nextCursor: null,
       });
+    }
+
+    const action =
+      /^\/api\/v1\/manage\/customer-packages\/[^/]+\/(session-usages\/[^/]+\/restore|transfer)$/.exec(
+        path,
+      );
+    if (action && request.method === 'POST') {
+      if (!can('package.sell')) {
+        return json(403, { code: 'forbidden' });
+      }
+
+      const current = packageFixture(
+        options.packageCustomerId ?? '',
+        session.branches[0]?.id ?? '',
+        true,
+      );
+      return json(
+        200,
+        action[1] === 'transfer'
+          ? { ...current, status: 'Transferred', remainingSessions: 0, version: '3' }
+          : { ...current, remainingSessions: 4, usages: [], version: '3' },
+      );
     }
 
     if (path === '/api/v1/manage/cash' && request.method === 'GET') {

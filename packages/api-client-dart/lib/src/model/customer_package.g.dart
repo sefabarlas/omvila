@@ -19,6 +19,8 @@ abstract class _$CustomerPackageCWProxy {
 
   CustomerPackage isAvailableAllBranches(bool isAvailableAllBranches);
 
+  CustomerPackage isTransferable(bool isTransferable);
+
   CustomerPackage price(Money price);
 
   CustomerPackage purchasedUtc(DateTime purchasedUtc);
@@ -41,6 +43,14 @@ abstract class _$CustomerPackageCWProxy {
 
   CustomerPackage refundedUtc(DateTime? refundedUtc);
 
+  CustomerPackage transferredTo(CustomerRef? transferredTo);
+
+  CustomerPackage transferredFrom(CustomerRef? transferredFrom);
+
+  CustomerPackage transferredSessions(int? transferredSessions);
+
+  CustomerPackage transferredUtc(DateTime? transferredUtc);
+
   CustomerPackage usages(List<PackageSessionUsageView>? usages);
 
   CustomerPackage version(String version);
@@ -58,6 +68,7 @@ abstract class _$CustomerPackageCWProxy {
     String packageName,
     String branchId,
     bool isAvailableAllBranches,
+    bool isTransferable,
     Money price,
     DateTime purchasedUtc,
     DateTime expiresOn,
@@ -69,6 +80,10 @@ abstract class _$CustomerPackageCWProxy {
     int remainingSessions,
     Money? refundedAmount,
     DateTime? refundedUtc,
+    CustomerRef? transferredTo,
+    CustomerRef? transferredFrom,
+    int? transferredSessions,
+    DateTime? transferredUtc,
     List<PackageSessionUsageView>? usages,
     String version,
   });
@@ -99,6 +114,10 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
   @override
   CustomerPackage isAvailableAllBranches(bool isAvailableAllBranches) =>
       this(isAvailableAllBranches: isAvailableAllBranches);
+
+  @override
+  CustomerPackage isTransferable(bool isTransferable) =>
+      this(isTransferable: isTransferable);
 
   @override
   CustomerPackage price(Money price) => this(price: price);
@@ -142,6 +161,22 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
       this(refundedUtc: refundedUtc);
 
   @override
+  CustomerPackage transferredTo(CustomerRef? transferredTo) =>
+      this(transferredTo: transferredTo);
+
+  @override
+  CustomerPackage transferredFrom(CustomerRef? transferredFrom) =>
+      this(transferredFrom: transferredFrom);
+
+  @override
+  CustomerPackage transferredSessions(int? transferredSessions) =>
+      this(transferredSessions: transferredSessions);
+
+  @override
+  CustomerPackage transferredUtc(DateTime? transferredUtc) =>
+      this(transferredUtc: transferredUtc);
+
+  @override
   CustomerPackage usages(List<PackageSessionUsageView>? usages) =>
       this(usages: usages);
 
@@ -162,6 +197,7 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
     Object? packageName = const $CopyWithPlaceholder(),
     Object? branchId = const $CopyWithPlaceholder(),
     Object? isAvailableAllBranches = const $CopyWithPlaceholder(),
+    Object? isTransferable = const $CopyWithPlaceholder(),
     Object? price = const $CopyWithPlaceholder(),
     Object? purchasedUtc = const $CopyWithPlaceholder(),
     Object? expiresOn = const $CopyWithPlaceholder(),
@@ -173,6 +209,10 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
     Object? remainingSessions = const $CopyWithPlaceholder(),
     Object? refundedAmount = const $CopyWithPlaceholder(),
     Object? refundedUtc = const $CopyWithPlaceholder(),
+    Object? transferredTo = const $CopyWithPlaceholder(),
+    Object? transferredFrom = const $CopyWithPlaceholder(),
+    Object? transferredSessions = const $CopyWithPlaceholder(),
+    Object? transferredUtc = const $CopyWithPlaceholder(),
     Object? usages = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
@@ -202,6 +242,10 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
           ? _value.isAvailableAllBranches
           // ignore: cast_nullable_to_non_nullable
           : isAvailableAllBranches as bool,
+      isTransferable: isTransferable == const $CopyWithPlaceholder()
+          ? _value.isTransferable
+          // ignore: cast_nullable_to_non_nullable
+          : isTransferable as bool,
       price: price == const $CopyWithPlaceholder()
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
@@ -246,6 +290,22 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
           ? _value.refundedUtc
           // ignore: cast_nullable_to_non_nullable
           : refundedUtc as DateTime?,
+      transferredTo: transferredTo == const $CopyWithPlaceholder()
+          ? _value.transferredTo
+          // ignore: cast_nullable_to_non_nullable
+          : transferredTo as CustomerRef?,
+      transferredFrom: transferredFrom == const $CopyWithPlaceholder()
+          ? _value.transferredFrom
+          // ignore: cast_nullable_to_non_nullable
+          : transferredFrom as CustomerRef?,
+      transferredSessions: transferredSessions == const $CopyWithPlaceholder()
+          ? _value.transferredSessions
+          // ignore: cast_nullable_to_non_nullable
+          : transferredSessions as int?,
+      transferredUtc: transferredUtc == const $CopyWithPlaceholder()
+          ? _value.transferredUtc
+          // ignore: cast_nullable_to_non_nullable
+          : transferredUtc as DateTime?,
       usages: usages == const $CopyWithPlaceholder()
           ? _value.usages
           // ignore: cast_nullable_to_non_nullable
@@ -280,6 +340,7 @@ CustomerPackage _$CustomerPackageFromJson(
       'packageName',
       'branchId',
       'isAvailableAllBranches',
+      'isTransferable',
       'price',
       'purchasedUtc',
       'expiresOn',
@@ -303,6 +364,7 @@ CustomerPackage _$CustomerPackageFromJson(
       'isAvailableAllBranches',
       (v) => v as bool,
     ),
+    isTransferable: $checkedConvert('isTransferable', (v) => v as bool),
     price: $checkedConvert(
       'price',
       (v) => Money.fromJson(v as Map<String, dynamic>),
@@ -346,6 +408,22 @@ CustomerPackage _$CustomerPackageFromJson(
       'refundedUtc',
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
+    transferredTo: $checkedConvert(
+      'transferredTo',
+      (v) => v == null ? null : CustomerRef.fromJson(v as Map<String, dynamic>),
+    ),
+    transferredFrom: $checkedConvert(
+      'transferredFrom',
+      (v) => v == null ? null : CustomerRef.fromJson(v as Map<String, dynamic>),
+    ),
+    transferredSessions: $checkedConvert(
+      'transferredSessions',
+      (v) => (v as num?)?.toInt(),
+    ),
+    transferredUtc: $checkedConvert(
+      'transferredUtc',
+      (v) => v == null ? null : DateTime.parse(v as String),
+    ),
     usages: $checkedConvert(
       'usages',
       (v) => (v as List<dynamic>?)
@@ -367,6 +445,7 @@ Map<String, dynamic> _$CustomerPackageToJson(CustomerPackage instance) =>
       'packageName': instance.packageName,
       'branchId': instance.branchId,
       'isAvailableAllBranches': instance.isAvailableAllBranches,
+      'isTransferable': instance.isTransferable,
       'price': instance.price.toJson(),
       'purchasedUtc': instance.purchasedUtc.toIso8601String(),
       'expiresOn': const DateOnlyConverter().toJson(instance.expiresOn),
@@ -378,6 +457,10 @@ Map<String, dynamic> _$CustomerPackageToJson(CustomerPackage instance) =>
       'remainingSessions': instance.remainingSessions,
       'refundedAmount': ?instance.refundedAmount?.toJson(),
       'refundedUtc': ?instance.refundedUtc?.toIso8601String(),
+      'transferredTo': ?instance.transferredTo?.toJson(),
+      'transferredFrom': ?instance.transferredFrom?.toJson(),
+      'transferredSessions': ?instance.transferredSessions,
+      'transferredUtc': ?instance.transferredUtc?.toIso8601String(),
       'usages': ?instance.usages?.map((e) => e.toJson()).toList(),
       'version': instance.version,
     };

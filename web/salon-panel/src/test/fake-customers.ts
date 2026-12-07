@@ -159,6 +159,7 @@ const packageBase = {
   packageId: '0193a8f0-0000-7000-8000-00000000f101',
   branchId: branchMerkez,
   isAvailableAllBranches: true,
+  isTransferable: false,
   soldByStaffId: '0193a8f0-0000-7000-8000-0000000000c1',
   soldByStaffName: 'Defne Kaya',
 };

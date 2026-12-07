@@ -112,6 +112,7 @@ export function toPackageWrite(pkg: PackageDefinition): PackageWrite {
     saleCommissionPercent: pkg.saleCommissionPercent ?? null,
     isAvailableAllBranches: pkg.isAvailableAllBranches,
     isActive: pkg.isActive,
+    isTransferable: pkg.isTransferable,
   };
 }
 
@@ -180,5 +181,77 @@ export function useRefundCustomerPackage() {
         }),
         queryClient.invalidateQueries({ queryKey: ['cash'] }),
       ]),
+  });
+}
+
+/** Müşteri kartı ve Paketler sayılarını yeniler (seans geri verme ve devir; T-164). */
+function useCustomerPackageInvalidation() {
+  const queryClient = useQueryClient();
+  const invalidate = usePackagesInvalidation();
+  return (brandCustomerIds: readonly string[]) =>
+    Promise.all([
+      invalidate(),
+      ...brandCustomerIds.map((id) =>
+        queryClient.invalidateQueries({ queryKey: queryKeys.customer(id) }),
+      ),
+    ]);
+}
+
+/** "Seans geri ver" (manageRestorePackageSession; S-09): Gelmedi'de yanan seans pakete döner. If-Match. */
+export function useRestorePackageSession() {
+  const api = useApi();
+  const invalidate = useCustomerPackageInvalidation();
+  return useMutation({
+    mutationFn: ({
+      customerPackage,
+      usageId,
+    }: {
+      customerPackage: CustomerPackage;
+      usageId: string;
+    }) =>
+      unwrap(
+        api.POST(
+          '/api/v1/manage/customer-packages/{customerPackageId}/session-usages/{usageId}/restore',
+          {
+            params: {
+              path: { customerPackageId: customerPackage.id, usageId },
+              header: ifMatch(customerPackage.version),
+            },
+          },
+        ),
+      ),
+    onSuccess: (_saved, { customerPackage }) =>
+      invalidate([customerPackage.customer.brandCustomerId]),
+  });
+}
+
+/**
+ * "Paketi devret" (manageTransferCustomerPackage): kalan seanslar aynı markadaki başka müşteriye geçer. If-Match +
+ * Idempotency-Key; iki müşterinin kartı da yenilenir.
+ */
+export function useTransferCustomerPackage() {
+  const api = useApi();
+  const invalidate = useCustomerPackageInvalidation();
+  return useMutation({
+    mutationFn: ({
+      customerPackage,
+      key,
+      toBrandCustomerId,
+    }: {
+      customerPackage: CustomerPackage;
+      key: string;
+      toBrandCustomerId: string;
+    }) =>
+      unwrap(
+        api.POST('/api/v1/manage/customer-packages/{customerPackageId}/transfer', {
+          params: {
+            path: { customerPackageId: customerPackage.id },
+            header: { ...ifMatch(customerPackage.version), 'Idempotency-Key': key },
+          },
+          body: { toBrandCustomerId },
+        }),
+      ),
+    onSuccess: (_saved, { customerPackage, toBrandCustomerId }) =>
+      invalidate([customerPackage.customer.brandCustomerId, toBrandCustomerId]),
   });
 }

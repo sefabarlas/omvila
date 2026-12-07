@@ -39,6 +39,8 @@ class CustomerPackage {
 
     required  this.isAvailableAllBranches,
 
+    required  this.isTransferable,
+
     required  this.price,
 
     required  this.purchasedUtc,
@@ -60,6 +62,14 @@ class CustomerPackage {
      this.refundedAmount,
 
      this.refundedUtc,
+
+     this.transferredTo,
+
+     this.transferredFrom,
+
+     this.transferredSessions,
+
+     this.transferredUtc,
 
      this.usages,
 
@@ -139,7 +149,20 @@ class CustomerPackage {
 
 
 
-      /// Ödenen tutar
+      /// Satışta tanımdan kopyalanır; \"Paketi devret\" yalnız true ve Active iken
+  @JsonKey(
+    
+    name: r'isTransferable',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final bool isTransferable;
+
+
+
+      /// Ödenen tutar (devirle açılan pakette devredilen seansların payı; satış değildir)
   @JsonKey(
     
     name: r'price',
@@ -276,6 +299,57 @@ class CustomerPackage {
 
 
 
+      /// Yalnız devredildiyse (Transferred), devralan müşteri (\"Derya Şahin'e devredildi\")
+  @JsonKey(
+    
+    name: r'transferredTo',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final CustomerRef? transferredTo;
+
+
+
+      /// Yalnız devirle açıldıysa, devreden müşteri
+  @JsonKey(
+    
+    name: r'transferredFrom',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final CustomerRef? transferredFrom;
+
+
+
+      /// Devredilen seans sayısı (\"2 seans\"); devreden ve devralan pakette
+  @JsonKey(
+    
+    name: r'transferredSessions',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? transferredSessions;
+
+
+
+  @JsonKey(
+    
+    name: r'transferredUtc',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final DateTime? transferredUtc;
+
+
+
       /// Yalnız müşteri kartı Paketler sekmesinde döner (yeniden eskiye)
   @JsonKey(
     
@@ -312,6 +386,7 @@ class CustomerPackage {
       other.packageName == packageName &&
       other.branchId == branchId &&
       other.isAvailableAllBranches == isAvailableAllBranches &&
+      other.isTransferable == isTransferable &&
       other.price == price &&
       other.purchasedUtc == purchasedUtc &&
       other.expiresOn == expiresOn &&
@@ -323,6 +398,10 @@ class CustomerPackage {
       other.remainingSessions == remainingSessions &&
       other.refundedAmount == refundedAmount &&
       other.refundedUtc == refundedUtc &&
+      other.transferredTo == transferredTo &&
+      other.transferredFrom == transferredFrom &&
+      other.transferredSessions == transferredSessions &&
+      other.transferredUtc == transferredUtc &&
       other.usages == usages &&
       other.version == version;
 
@@ -334,6 +413,7 @@ class CustomerPackage {
         packageName.hashCode +
         branchId.hashCode +
         isAvailableAllBranches.hashCode +
+        isTransferable.hashCode +
         price.hashCode +
         purchasedUtc.hashCode +
         expiresOn.hashCode +
@@ -345,6 +425,10 @@ class CustomerPackage {
         remainingSessions.hashCode +
         refundedAmount.hashCode +
         (refundedUtc == null ? 0 : refundedUtc.hashCode) +
+        (transferredTo == null ? 0 : transferredTo.hashCode) +
+        (transferredFrom == null ? 0 : transferredFrom.hashCode) +
+        (transferredSessions == null ? 0 : transferredSessions.hashCode) +
+        (transferredUtc == null ? 0 : transferredUtc.hashCode) +
         usages.hashCode +
         version.hashCode;
 

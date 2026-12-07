@@ -5,7 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:json_annotation/json_annotation.dart';
 
-/// Active; Expired (son kullanım tarihi geçti, günlük iş); Refunded (\"İade et\"); Transferred (başka müşteriye devredildi; v1'de devir ucu yok)
+/// Active; Expired (son kullanım tarihi geçti, günlük iş); Refunded (\"İade et\"); Transferred (kalan seanslar başka müşteriye devredildi, manageTransferCustomerPackage)
 enum CustomerPackageStatus {
   @JsonValue(r'Active')
   active(r'Active'),

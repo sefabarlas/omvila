@@ -1580,6 +1580,7 @@ paths:
                 packageName: Manikür · 6 seans
                 branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
                 isAvailableAllBranches: true
+                isTransferable: false
                 price: { amountMinor: 170000, currency: TRY }
                 purchasedUtc: '2026-11-22T09:15:00Z'
                 expiresOn: '2027-02-20'
@@ -2055,6 +2056,80 @@ paths:
               schema:
                 $ref: '#/components/schemas/CustomerPackage'
         '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/manage/customer-packages/{customerPackageId}/session-usages/{usageId}/restore:
+    parameters:
+      - { name: customerPackageId, in: path, required: true, schema: { type: string, format: uuid } }
+      - { name: usageId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [manage-packages]
+      operationId: manageRestorePackageSession
+      summary: Gelmedi randevuda yanan seansı geri ver
+      description: |
+        Müşteri kartı Paketler › "Seans geri ver" (PaketSeansGeriVer). Gelmedi olan randevuda yanan seans kendiliğinden dönmez (S-09); salon
+        elle geri verir. Kullanım silinmez: revertedUtc dolar, revertReason = RestoredBySalon olur; kimin ve ne zaman yaptığı denetim kaydına
+        yazılır. Yalnız randevusu Gelmedi olan ve geri dönmemiş kullanım (değilse 409 invalid_state_transition); paket Active olmalı (değilse
+        409 invalid_state_transition). Yanıt müşteri kartındaki gibi kullanımlarla döner.
+        İzin: package.sell (Owner, BranchManager paketin satıldığı şube kendi şubesiyse).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      responses:
+        '200':
+          description: Seans geri verildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerPackage'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /api/v1/manage/customer-packages/{customerPackageId}/transfer:
+    parameters:
+      - { name: customerPackageId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [manage-packages]
+      operationId: manageTransferCustomerPackage
+      summary: Paketi başka müşteriye devret
+      description: |
+        Müşteri kartı Paketler › "Paketi devret" (PaketDevret). Devredilebilir (isTransferable) ve Active paketin kalan seansları aynı işletmedeki
+        başka bir müşteriye yeni bir Active paket olarak geçer: kalem başına kalan seans, son gün, ad ve şube kuralı aynı kalır. Devreden paket
+        Transferred olur (kalan 0; ayrılmış seanslı yaklaşan randevular değişmez, iptal edilirse seans devredilen pakete dönmez). Yeni paketin
+        ödenen tutarı satış değildir: kasaya, satış primine ve "Bu ay satılan"a girmez; paket seans payı devreden paketinkidir (prim tabanı).
+        Paket devredilebilir değilse, Active değilse veya kalan seans yoksa 409 invalid_state_transition. Hedef müşteri yoksa veya aynı müşteriyse
+        400 validation_failed (errors.toBrandCustomerId = [out_of_range]). Yanıt devreden pakettir (transferredTo dolu). Kayıt oluşturduğu için
+        If-Match ve Idempotency-Key ister. İzin: package.sell (Owner, BranchManager paketin satıldığı şube kendi şubesiyse).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PackageTransferRequest'
+      responses:
+        '200':
+          description: Paket devredildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerPackage'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
@@ -9981,10 +10056,14 @@ components:
           example: 10
         isAvailableAllBranches: { type: boolean, description: '"Bütün şubelerde kullanılabilir"; kapalıysa yalnız satıldığı şubede' }
         isActive: { type: boolean, description: '"Satışta" / "Satışta değil"' }
+        isTransferable:
+          type: boolean
+          default: false
+          description: '"Başka müşteriye devredilebilir"; satışta pakete kopyalanır (manageTransferCustomerPackage). Gönderilmezse false'
     PackageDefinition:
       type: object
       description: Paket tanımı satırı (Paketler · Paket tanımları)
-      required: [id, name, price, items, totalSessions, validityDays, isAvailableAllBranches, isActive, soldCount, activeCount, version]
+      required: [id, name, price, items, totalSessions, validityDays, isAvailableAllBranches, isActive, isTransferable, soldCount, activeCount, version]
       properties:
         id: { type: string, format: uuid }
         name: { type: string, example: Fön paketi }
@@ -10003,7 +10082,8 @@ components:
         saleCommissionPercent: { type: [number, 'null'], example: 10 }
         isAvailableAllBranches: { type: boolean }
         isActive: { type: boolean }
-        soldCount: { type: integer, description: '"Satılan"', example: 64 }
+        isTransferable: { type: boolean, description: '"Başka müşteriye devredilebilir"' }
+        soldCount: { type: integer, description: '"Satılan" (devirle açılan paketler sayılmaz)', example: 64 }
         activeCount: { type: integer, description: '"Aktif" (Active müşteri paketi sayısı)', example: 18 }
         version: { $ref: '#/components/schemas/Version' }
     PackageOverview:
@@ -10027,7 +10107,7 @@ components:
         overview: { $ref: '#/components/schemas/PackageOverview' }
     CustomerPackageStatus:
       type: string
-      description: Active; Expired (son kullanım tarihi geçti, günlük iş); Refunded ("İade et"); Transferred (başka müşteriye devredildi; v1'de devir ucu yok)
+      description: Active; Expired (son kullanım tarihi geçti, günlük iş); Refunded ("İade et"); Transferred (kalan seanslar başka müşteriye devredildi, manageTransferCustomerPackage)
       enum: [Active, Expired, Refunded, Transferred]
     CustomerPackageItemView:
       type: object
@@ -10040,18 +10120,27 @@ components:
         remainingSessions: { type: integer, description: Defterden hesaplanır (geri dönen kullanım sayılmaz), example: 2 }
     PackageSessionUsageView:
       type: object
-      description: Seans kullanımı; randevu iptal edildiyse revertedUtc dolu ("seans geri döndü")
-      required: [appointmentId, serviceName, appointmentStartUtc, usedUtc]
+      description: Seans kullanımı; randevu iptal edildiyse veya salon geri verdiyse revertedUtc dolu ("seans geri döndü")
+      required: [usageId, appointmentId, serviceName, appointmentStartUtc, usedUtc, isNoShow]
       properties:
+        usageId: { type: string, format: uuid, description: manageRestorePackageSession yolundaki kimlik }
         appointmentId: { type: string, format: uuid }
         serviceName: { type: string, example: Fön }
+        staffName: { type: [string, 'null'], description: Randevunun personeli ("Fön · Defne Kaya"), example: Defne Kaya }
         appointmentStartUtc: { type: string, format: date-time }
         usedUtc: { type: string, format: date-time }
+        isNoShow: { type: boolean, description: Randevu Gelmedi; geri dönmemişse seans yanmıştır ("Seans geri ver" adayı) }
         revertedUtc: { type: [string, 'null'], format: date-time }
+        revertReason:
+          oneOf:
+            - type: 'null'
+            - type: string
+              enum: [AppointmentCancelled, RestoredBySalon]
+          description: Geri dönüş nedeni; AppointmentCancelled = randevu iptal edildi, RestoredBySalon = Gelmedi'de salon geri verdi
     CustomerPackage:
       type: object
       description: Müşterinin satın aldığı paket ("Fön paketi · 2/5 seans kaldı · 31 Ara")
-      required: [id, customer, packageId, packageName, branchId, isAvailableAllBranches, price, purchasedUtc, expiresOn, status, items, totalSessions, remainingSessions, version]
+      required: [id, customer, packageId, packageName, branchId, isAvailableAllBranches, isTransferable, price, purchasedUtc, expiresOn, status, items, totalSessions, remainingSessions, version]
       properties:
         id: { type: string, format: uuid }
         customer: { $ref: '#/components/schemas/CustomerRef' }
@@ -10059,7 +10148,8 @@ components:
         packageName: { type: string, example: Fön paketi }
         branchId: { type: string, format: uuid, description: Satıldığı şube }
         isAvailableAllBranches: { type: boolean }
-        price: { $ref: '#/components/schemas/Money', description: Ödenen tutar }
+        isTransferable: { type: boolean, description: Satışta tanımdan kopyalanır; "Paketi devret" yalnız true ve Active iken }
+        price: { $ref: '#/components/schemas/Money', description: Ödenen tutar (devirle açılan pakette devredilen seansların payı; satış değildir) }
         purchasedUtc: { type: string, format: date-time }
         expiresOn: { type: string, format: date, description: Son kullanım günü (şubenin yerel takvimi) }
         soldByStaffId: { type: [string, 'null'], format: uuid }
@@ -10072,6 +10162,18 @@ components:
         remainingSessions: { type: integer, example: 2 }
         refundedAmount: { $ref: '#/components/schemas/Money', description: Yalnız iade edildiyse }
         refundedUtc: { type: [string, 'null'], format: date-time }
+        transferredTo:
+          description: Yalnız devredildiyse (Transferred), devralan müşteri ("Derya Şahin'e devredildi")
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/CustomerRef'
+        transferredFrom:
+          description: Yalnız devirle açıldıysa, devreden müşteri
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/CustomerRef'
+        transferredSessions: { type: [integer, 'null'], description: Devredilen seans sayısı ("2 seans"); devreden ve devralan pakette, example: 2 }
+        transferredUtc: { type: [string, 'null'], format: date-time }
         usages:
           type: array
           description: Yalnız müşteri kartı Paketler sekmesinde döner (yeniden eskiye)
@@ -10094,6 +10196,12 @@ components:
         branchId: { type: string, format: uuid, description: Satışın yapıldığı şube (kasaya bu şubede yazılır) }
         soldByStaffId: { type: string, format: uuid, description: '"Satan personel"; satış primi ona yazılır' }
         paymentMethod: { $ref: '#/components/schemas/CollectedPaymentMethod' }
+    PackageTransferRequest:
+      type: object
+      description: '"Paketi devret" gövdesi'
+      required: [toBrandCustomerId]
+      properties:
+        toBrandCustomerId: { type: string, format: uuid, description: '"Devralacak müşteri"; aynı işletmenin başka bir müşterisi' }
     PackageRefundRequest:
       type: object
       description: Paket iadesi gövdesi; salon iadeyi kendisi yapar, OMVILA yalnız kaydeder. Tutarı salon elle girer (S-10)

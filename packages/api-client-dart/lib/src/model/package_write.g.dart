@@ -21,6 +21,8 @@ abstract class _$PackageWriteCWProxy {
 
   PackageWrite isActive(bool isActive);
 
+  PackageWrite isTransferable(bool? isTransferable);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -35,6 +37,7 @@ abstract class _$PackageWriteCWProxy {
     num? saleCommissionPercent,
     bool isAvailableAllBranches,
     bool isActive,
+    bool? isTransferable,
   });
 }
 
@@ -69,6 +72,10 @@ class _$PackageWriteCWProxyImpl implements _$PackageWriteCWProxy {
   PackageWrite isActive(bool isActive) => this(isActive: isActive);
 
   @override
+  PackageWrite isTransferable(bool? isTransferable) =>
+      this(isTransferable: isTransferable);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -83,6 +90,7 @@ class _$PackageWriteCWProxyImpl implements _$PackageWriteCWProxy {
     Object? saleCommissionPercent = const $CopyWithPlaceholder(),
     Object? isAvailableAllBranches = const $CopyWithPlaceholder(),
     Object? isActive = const $CopyWithPlaceholder(),
+    Object? isTransferable = const $CopyWithPlaceholder(),
   }) {
     return PackageWrite(
       name: name == const $CopyWithPlaceholder()
@@ -115,6 +123,10 @@ class _$PackageWriteCWProxyImpl implements _$PackageWriteCWProxy {
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
+      isTransferable: isTransferable == const $CopyWithPlaceholder()
+          ? _value.isTransferable
+          // ignore: cast_nullable_to_non_nullable
+          : isTransferable as bool?,
     );
   }
 }
@@ -167,6 +179,10 @@ PackageWrite _$PackageWriteFromJson(Map<String, dynamic> json) =>
           (v) => v as bool,
         ),
         isActive: $checkedConvert('isActive', (v) => v as bool),
+        isTransferable: $checkedConvert(
+          'isTransferable',
+          (v) => v as bool? ?? false,
+        ),
       );
       return val;
     });
@@ -180,4 +196,5 @@ Map<String, dynamic> _$PackageWriteToJson(PackageWrite instance) =>
       'saleCommissionPercent': instance.saleCommissionPercent,
       'isAvailableAllBranches': instance.isAvailableAllBranches,
       'isActive': instance.isActive,
+      'isTransferable': ?instance.isTransferable,
     };

@@ -20,7 +20,8 @@ namespace Omvila.Modules.Sales.Features.Packages;
 
 /// <summary>
 /// Müşteri paketi uçları: müşteri kartı Paketler sekmesi ve "Müşteriye paket sat" (manageListCustomerPackages, manageSellPackage),
-/// Paketler · Müşteri paketleri (manageListAllCustomerPackages) ve "İade et" (manageRefundCustomerPackage).
+/// Paketler · Müşteri paketleri (manageListAllCustomerPackages), "İade et" (manageRefundCustomerPackage), "Seans geri ver" ve "Paketi
+/// devret" (manageRestorePackageSession, manageTransferCustomerPackage; T-164).
 /// </summary>
 internal static class CustomerPackageEndpoints
 {
@@ -43,6 +44,10 @@ internal static class CustomerPackageEndpoints
         var packages = app.MapApiGroup("/api/v1/manage/customer-packages", Audiences.Manage);
         packages.MapGet(string.Empty, ListAllAsync).WithName("manageListAllCustomerPackages").RequirePermission(Permissions.Package.Sell);
         packages.MapPost("/{customerPackageId:guid}/refund", RefundAsync).WithName("manageRefundCustomerPackage")
+            .RequirePermission(Permissions.Package.Sell).RequireIfMatch().RequireIdempotencyKey();
+        packages.MapPost("/{customerPackageId:guid}/session-usages/{usageId:guid}/restore", RestoreSessionAsync).WithName("manageRestorePackageSession")
+            .RequirePermission(Permissions.Package.Sell).RequireIfMatch();
+        packages.MapPost("/{customerPackageId:guid}/transfer", TransferAsync).WithName("manageTransferCustomerPackage")
             .RequirePermission(Permissions.Package.Sell).RequireIfMatch().RequireIdempotencyKey();
     }
 
@@ -136,6 +141,38 @@ internal static class CustomerPackageEndpoints
 
         var package = refunded.Value;
         return VersionedResults.Versioned(http, package.Version, (await reader.MapAsync(brandId, [package], withUsages: false, ct))[0]);
+    }
+
+    private static async Task<IResult> RestoreSessionAsync(
+        Guid customerPackageId, Guid usageId, HttpContext http, ITenantContext tenant, PackageTransfers transfers, PackageReader reader,
+        CancellationToken ct)
+    {
+        var brandId = tenant.RequireBrandId();
+        var restored = await transfers.RestoreAsync(
+            brandId, customerPackageId, usageId, new PackageScope(BranchScope.From(http.User), null), http.GetIfMatchVersion(), AuditActor.From(http), ct);
+        if (!restored.IsSuccess)
+        {
+            return restored.Error.ToProblem();
+        }
+
+        var package = restored.Value;
+        return VersionedResults.Versioned(http, package.Version, (await reader.MapAsync(brandId, [package], withUsages: true, ct))[0]);
+    }
+
+    private static async Task<IResult> TransferAsync(
+        Guid customerPackageId, PackageTransferRequest body, HttpContext http, ITenantContext tenant, PackageTransfers transfers, PackageReader reader,
+        CancellationToken ct)
+    {
+        var brandId = tenant.RequireBrandId();
+        var transferred = await transfers.TransferAsync(
+            brandId, customerPackageId, body, new PackageScope(BranchScope.From(http.User), null), http.GetIfMatchVersion(), AuditActor.From(http), ct);
+        if (!transferred.IsSuccess)
+        {
+            return transferred.Error.ToProblem();
+        }
+
+        var package = transferred.Value;
+        return VersionedResults.Versioned(http, package.Version, (await reader.MapAsync(brandId, [package], withUsages: true, ct))[0]);
     }
 
     private static async Task<IResult> PageAsync(

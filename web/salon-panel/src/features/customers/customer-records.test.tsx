@@ -44,6 +44,10 @@ function open(path: string, options: FakeApiOptions = {}) {
 const selinCard = `/musteriler/${customerIds.selin}`;
 /** Selin'in etkin paketi fake-sales'ten (Kesim paketi, 3/5, son gün 31 Aralık). */
 const withPackage: FakeApiOptions = { sales: { packageCustomerId: customerIds.selin } };
+/** Devredilebilir ve bir seansı gelmedi randevuda yanmış paket (T-164). */
+const withActions: FakeApiOptions = {
+  sales: { packageCustomerId: customerIds.selin, packageActions: true },
+};
 const managerPermissions = ownerPermissions.filter(
   (p) => !['customer.import', 'customer.export', 'customer.kvkk'].includes(p),
 );
@@ -79,6 +83,64 @@ describe('müşteri kartı sekmeleri', () => {
     expect(within(table).getByText('31 Ara')).toBeTruthy();
     expect(within(table).getByText('Etkin')).toBeTruthy();
     expect(within(table).getByText('1.700 ₺')).toBeTruthy();
+  });
+
+  // Kural: S-09, T-164 (Seans geri ver, Paketi devret; package.sell); salon-paneli/MusteriKartiPaketler,
+  // PaketSeansGeriVer, PaketDevret.
+  it('Paketler: devredilemeyen ve gelmedi seansı olmayan pakette satır menüsü yok', async () => {
+    open(selinCard, withPackage);
+    await userEvent.click(await screen.findByRole('tab', { name: 'Paketler' }));
+    const table = await screen.findByRole('table', { name: 'Paketler' });
+    expect(within(table).queryByRole('button', { name: 'Kesim paketi işlemleri' })).toBeNull();
+  });
+
+  it('Seans geri ver: gelmedi randevu seçili, kalan bir artar, If-Match ile gider', async () => {
+    const { calls } = open(selinCard, withActions);
+    await userEvent.click(await screen.findByRole('tab', { name: 'Paketler' }));
+    const table = await screen.findByRole('table', { name: 'Paketler' });
+    expect(
+      within(table).getByText('Saç kesimi 3/5 · 1 seans gelmedi randevuda yandı'),
+    ).toBeTruthy();
+    await userEvent.click(within(table).getByRole('button', { name: 'Kesim paketi işlemleri' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Seans geri ver' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Seans geri ver' });
+    const choice = within(dialog).getByRole('radio', { name: /Saç kesimi · Defne Kaya/ });
+    expect((choice as HTMLInputElement).checked).toBe(true);
+    expect(within(dialog).getByText('Gelmedi')).toBeTruthy();
+    expect(within(dialog).getByText('4/5 seans')).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Seansı geri ver' }));
+    const path =
+      '/api/v1/manage/customer-packages/0193a8f0-0000-7000-8000-0000000f7a03/session-usages/0193a8f0-0000-7000-8000-0000000f7a05/restore';
+    expect(calls[`POST ${path} If-Match`]).toEqual(['2']);
+    expect(await screen.findByText('Seans geri verildi')).toBeTruthy();
+  });
+
+  it('Paketi devret: müşteri aranır, aynı kart seçilemez, Idempotency-Key ile gider', async () => {
+    const { calls } = open(selinCard, withActions);
+    await userEvent.click(await screen.findByRole('tab', { name: 'Paketler' }));
+    const table = await screen.findByRole('table', { name: 'Paketler' });
+    await userEvent.click(within(table).getByRole('button', { name: 'Kesim paketi işlemleri' }));
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Paketi devret' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Paketi devret' });
+    expect(within(dialog).getByText('Saç kesimi · 3 seans')).toBeTruthy();
+    expect(within(dialog).getByText('31 Aralık')).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Paketi devret' }));
+    expect(within(dialog).getByText('Devralacak müşteriyi seçin.')).toBeTruthy();
+    await userEvent.type(within(dialog).getByRole('searchbox', { name: 'Müşteri ara' }), 'Derya');
+    await userEvent.click(await within(dialog).findByRole('button', { name: /Derya Şahin/ }));
+    expect(within(dialog).getByText(/Kalan seanslar Derya Şahin'in kartına geçer/)).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Paketi devret' }));
+    const path = '/api/v1/manage/customer-packages/0193a8f0-0000-7000-8000-0000000f7a03/transfer';
+    expect(calls[path]).toEqual([{ toBrandCustomerId: customerIds.derya }]);
+    expect(calls[`${path} Idempotency-Key`]).toHaveLength(1);
+    expect(await screen.findByText("Paket Derya Şahin'e devredildi")).toBeTruthy();
+  });
+
+  it('personel satır menüsünü görmez', async () => {
+    open(selinCard, { ...withActions, session: staff });
+    await userEvent.click(await screen.findByRole('tab', { name: 'Paketler' }));
+    const table = await screen.findByRole('table', { name: 'Paketler' });
+    expect(within(table).queryByRole('button', { name: 'Kesim paketi işlemleri' })).toBeNull();
   });
 
   it('paketi olmayan müşteride paket kartı yok, sekmede boş hâl', async () => {

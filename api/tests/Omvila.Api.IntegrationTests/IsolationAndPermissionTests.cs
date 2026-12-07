@@ -228,6 +228,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             ["entryId"] = await WaitlistEntryAsync(token, branchId, brandCustomerId, serviceId),
             ["packageId"] = packageId,
             ["customerPackageId"] = customerPackageId,
+            ["usageId"] = await SeedSessionUsageAsync(brandId, customerPackageId, appointmentId),
             ["branchId"] = branchId,
             ["brandCustomerId"] = brandCustomerId,
             ["appointmentId"] = appointmentId,
@@ -245,6 +246,15 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         _api.ScalarAsync<string>($"""
             INSERT INTO reviews.reviews (id, brand_id, branch_id, appointment_id, brand_customer_id, rating, service_names, is_published, created_utc)
             VALUES (gen_random_uuid(), '{brandId}', '{branchId}', '{appointmentId}', '{brandCustomerId}', 4, ARRAY['Saç kesimi'], true, now())
+            RETURNING id::text
+            """);
+
+    // Seans kullanımı: "Seans geri ver" ucunun usageId'si (T-164); izolasyon testi için satır doğrudan yazılır.
+    private Task<string> SeedSessionUsageAsync(string brandId, string customerPackageId, string appointmentId) =>
+        _api.ScalarAsync<string>($"""
+            INSERT INTO sales.package_session_usages (id, brand_id, customer_package_item_id, appointment_id, appointment_item_id, used_utc)
+            SELECT gen_random_uuid(), '{brandId}', id, '{appointmentId}', gen_random_uuid(), now()
+            FROM sales.customer_package_items WHERE customer_package_id = '{customerPackageId}' LIMIT 1
             RETURNING id::text
             """);
 

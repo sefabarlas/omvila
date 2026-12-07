@@ -42,6 +42,8 @@ class PackageDefinition {
 
     required  this.isActive,
 
+    required  this.isTransferable,
+
     required  this.soldCount,
 
     required  this.activeCount,
@@ -158,7 +160,20 @@ class PackageDefinition {
 
 
 
-      /// \"Satılan\"
+      /// \"Başka müşteriye devredilebilir\"
+  @JsonKey(
+    
+    name: r'isTransferable',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final bool isTransferable;
+
+
+
+      /// \"Satılan\" (devirle açılan paketler sayılmaz)
   @JsonKey(
     
     name: r'soldCount',
@@ -210,6 +225,7 @@ class PackageDefinition {
       other.saleCommissionPercent == saleCommissionPercent &&
       other.isAvailableAllBranches == isAvailableAllBranches &&
       other.isActive == isActive &&
+      other.isTransferable == isTransferable &&
       other.soldCount == soldCount &&
       other.activeCount == activeCount &&
       other.version == version;
@@ -225,6 +241,7 @@ class PackageDefinition {
         (saleCommissionPercent == null ? 0 : saleCommissionPercent.hashCode) +
         isAvailableAllBranches.hashCode +
         isActive.hashCode +
+        isTransferable.hashCode +
         soldCount.hashCode +
         activeCount.hashCode +
         version.hashCode;

@@ -9,6 +9,10 @@ import { useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { defaultTimeZone } from '@/app/config';
 import { useSession } from '@/app/session';
+import { customerPackageNote } from '@/features/packages/labels';
+import { restorableUsages, RestoreSessionModal } from '@/features/packages/RestoreSessionModal';
+import { RowMenu } from '@/features/packages/RowMenu';
+import { canTransfer, TransferPackageModal } from '@/features/packages/TransferPackageModal';
 import { customerReviewsQuery } from '@/features/reviews/api';
 import { ReviewCard } from '@/features/reviews/ReviewCard';
 import reviewStyles from '@/features/reviews/Reviews.module.css';
@@ -63,7 +67,10 @@ function MoreFooter({ query, shown, noun }: { query: Pager; shown: number; noun:
   );
 }
 
-/** Paketler: ad ve içerik, satış günü, son gün, kalan seans, durum. Satış ve iade ekranları paket PR'ında. */
+/**
+ * Paketler: ad ve içerik, satış günü, son gün, kalan seans, durum. Satır menüsü (package.sell): "Seans geri ver"
+ * (Gelmedi'de yanan seans) ve "Paketi devret" (devredilebilir paket; T-164).
+ */
 export function PackagesTab({
   brandCustomerId,
   today,
@@ -72,7 +79,12 @@ export function PackagesTab({
   today: string;
 }) {
   const api = useApi();
+  const { can } = useSession();
   const query = useInfiniteQuery(customerPackagesQuery(api, brandCustomerId));
+  const [action, setAction] = useState<{
+    kind: 'restore' | 'transfer';
+    row: CustomerPackage;
+  } | null>(null);
   if (query.isPending) {
     return <Skeleton variant="block" height="200px" />;
   }
@@ -88,71 +100,118 @@ export function PackagesTab({
   }
 
   const rows = query.data.pages.flatMap((page) => page.items);
-  return (
-    <DataTable<CustomerPackage>
-      caption="Paketler"
-      rows={rows}
-      rowKey={(row) => row.id}
-      empty={
-        <EmptyState
-          icon={<Package size={24} />}
-          headingLevel={3}
-          title="Paketi yok"
-          description="Satılan paketler ve kalan seanslar burada görünür."
-        />
-      }
-      columns={[
-        {
-          key: 'name',
-          label: 'Paket',
-          render: (row) => (
-            <span className={styles.cellStack}>
-              <strong>{row.packageName}</strong>
-              {row.items.length > 0 ? (
-                <span className={styles.muted}>
-                  {row.items
-                    .map(
-                      (item) =>
-                        `${item.serviceName} ${String(item.remainingSessions)}/${String(item.totalSessions)}`,
-                    )
-                    .join(', ')}
-                </span>
-              ) : null}
-            </span>
-          ),
-        },
-        {
-          key: 'purchased',
-          label: 'Satış',
-          render: (row) =>
-            dayLabel(toBranchDate(new Date(row.purchasedUtc), defaultTimeZone), today),
-        },
-        { key: 'expires', label: 'Son gün', render: (row) => shortDate(row.expiresOn) },
-        {
-          key: 'remaining',
-          label: 'Kalan',
-          numeric: true,
-          render: (row) => `${String(row.remainingSessions)}/${String(row.totalSessions)} seans`,
-        },
-        {
-          key: 'status',
-          label: 'Durum',
-          render: (row) => {
-            const badge = packageStatusBadge(row.status);
-            return <Badge tone={badge.tone}>{badge.label}</Badge>;
+  const menuItems = (row: CustomerPackage) => [
+    ...(restorableUsages(row).length > 0
+      ? [
+          {
+            label: 'Seans geri ver',
+            onSelect: () => {
+              setAction({ kind: 'restore', row });
+            },
           },
-        },
-        {
-          key: 'price',
-          label: 'Tutar',
-          numeric: true,
-          render: (row) => <strong>{formatMoney(row.price)}</strong>,
-        },
-      ]}
-      {...(query.hasNextPage
-        ? { footer: <MoreFooter query={query} shown={rows.length} noun="paket" /> }
-        : {})}
-    />
+        ]
+      : []),
+    ...(canTransfer(row)
+      ? [
+          {
+            label: 'Paketi devret',
+            onSelect: () => {
+              setAction({ kind: 'transfer', row });
+            },
+          },
+        ]
+      : []),
+  ];
+  return (
+    <>
+      <DataTable<CustomerPackage>
+        caption="Paketler"
+        rows={rows}
+        rowKey={(row) => row.id}
+        empty={
+          <EmptyState
+            icon={<Package size={24} />}
+            headingLevel={3}
+            title="Paketi yok"
+            description="Satılan paketler ve kalan seanslar burada görünür."
+          />
+        }
+        columns={[
+          {
+            key: 'name',
+            label: 'Paket',
+            render: (row) => (
+              <span className={styles.cellStack}>
+                <strong>{row.packageName}</strong>
+                {customerPackageNote(row) ? (
+                  <span className={styles.muted}>{customerPackageNote(row)}</span>
+                ) : null}
+              </span>
+            ),
+          },
+          {
+            key: 'purchased',
+            label: 'Satış',
+            render: (row) =>
+              dayLabel(toBranchDate(new Date(row.purchasedUtc), defaultTimeZone), today),
+          },
+          { key: 'expires', label: 'Son gün', render: (row) => shortDate(row.expiresOn) },
+          {
+            key: 'remaining',
+            label: 'Kalan',
+            numeric: true,
+            render: (row) => `${String(row.remainingSessions)}/${String(row.totalSessions)} seans`,
+          },
+          {
+            key: 'status',
+            label: 'Durum',
+            render: (row) => {
+              const badge = packageStatusBadge(row.status);
+              return <Badge tone={badge.tone}>{badge.label}</Badge>;
+            },
+          },
+          {
+            key: 'price',
+            label: 'Tutar',
+            numeric: true,
+            render: (row) => <strong>{formatMoney(row.price)}</strong>,
+          },
+          ...(can('package.sell')
+            ? [
+                {
+                  key: 'menu',
+                  label: 'İşlemler',
+                  hideLabel: true,
+                  render: (row: CustomerPackage) => (
+                    <RowMenu label={`${row.packageName} işlemleri`} items={menuItems(row)} />
+                  ),
+                },
+              ]
+            : []),
+        ]}
+        {...(query.hasNextPage
+          ? { footer: <MoreFooter query={query} shown={rows.length} noun="paket" /> }
+          : {})}
+      />
+      {action?.kind === 'restore' ? (
+        <RestoreSessionModal
+          customerPackage={action.row}
+          today={today}
+          onClose={() => {
+            setAction(null);
+          }}
+        />
+      ) : null}
+      {action?.kind === 'transfer' ? (
+        <TransferPackageModal
+          customerPackage={action.row}
+          today={today}
+          onClose={() => {
+            setAction(null);
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 
