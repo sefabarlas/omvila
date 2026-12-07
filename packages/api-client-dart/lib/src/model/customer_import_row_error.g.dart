@@ -13,12 +13,14 @@ abstract class _$CustomerImportRowErrorCWProxy {
 
   CustomerImportRowError code(CustomerImportRowErrorCodeEnum code);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportRowError(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportRowError(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportRowError(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerImportRowError call({
     int rowNumber,
     String? column,
@@ -26,7 +28,8 @@ abstract class _$CustomerImportRowErrorCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerImportRowError.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerImportRowError.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerImportRowError.copyWith(...)` or call `instanceOfCustomerImportRowError.copyWith.fieldName(value)` for a single field.
 class _$CustomerImportRowErrorCWProxyImpl
     implements _$CustomerImportRowErrorCWProxy {
   const _$CustomerImportRowErrorCWProxyImpl(this._value);
@@ -34,29 +37,31 @@ class _$CustomerImportRowErrorCWProxyImpl
   final CustomerImportRowError _value;
 
   @override
-  CustomerImportRowError rowNumber(int rowNumber) => this(rowNumber: rowNumber);
+  CustomerImportRowError rowNumber(int rowNumber) => call(rowNumber: rowNumber);
 
   @override
-  CustomerImportRowError column(String? column) => this(column: column);
+  CustomerImportRowError column(String? column) => call(column: column);
 
   @override
   CustomerImportRowError code(CustomerImportRowErrorCodeEnum code) =>
-      this(code: code);
+      call(code: code);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportRowError(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportRowError(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportRowError(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerImportRowError call({
     Object? rowNumber = const $CopyWithPlaceholder(),
     Object? column = const $CopyWithPlaceholder(),
     Object? code = const $CopyWithPlaceholder(),
   }) {
     return CustomerImportRowError(
-      rowNumber: rowNumber == const $CopyWithPlaceholder()
+      rowNumber: rowNumber == const $CopyWithPlaceholder() || rowNumber == null
           ? _value.rowNumber
           // ignore: cast_nullable_to_non_nullable
           : rowNumber as int,
@@ -64,7 +69,7 @@ class _$CustomerImportRowErrorCWProxyImpl
           ? _value.column
           // ignore: cast_nullable_to_non_nullable
           : column as String?,
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as CustomerImportRowErrorCodeEnum,
@@ -73,7 +78,8 @@ class _$CustomerImportRowErrorCWProxyImpl
 }
 
 extension $CustomerImportRowErrorCopyWith on CustomerImportRowError {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerImportRowError.copyWith(...)` or like so:`instanceOfCustomerImportRowError.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerImportRowError.copyWith(...)` or `instanceOfCustomerImportRowError.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerImportRowErrorCWProxy get copyWith =>
       _$CustomerImportRowErrorCWProxyImpl(this);

@@ -13,49 +13,54 @@ abstract class _$OtpVerifyRequestCWProxy {
 
   OtpVerifyRequest rememberDevice(bool? rememberDevice);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OtpVerifyRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OtpVerifyRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OtpVerifyRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   OtpVerifyRequest call({String otpId, String code, bool? rememberDevice});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfOtpVerifyRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfOtpVerifyRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfOtpVerifyRequest.copyWith(...)` or call `instanceOfOtpVerifyRequest.copyWith.fieldName(value)` for a single field.
 class _$OtpVerifyRequestCWProxyImpl implements _$OtpVerifyRequestCWProxy {
   const _$OtpVerifyRequestCWProxyImpl(this._value);
 
   final OtpVerifyRequest _value;
 
   @override
-  OtpVerifyRequest otpId(String otpId) => this(otpId: otpId);
+  OtpVerifyRequest otpId(String otpId) => call(otpId: otpId);
 
   @override
-  OtpVerifyRequest code(String code) => this(code: code);
+  OtpVerifyRequest code(String code) => call(code: code);
 
   @override
   OtpVerifyRequest rememberDevice(bool? rememberDevice) =>
-      this(rememberDevice: rememberDevice);
+      call(rememberDevice: rememberDevice);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OtpVerifyRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OtpVerifyRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OtpVerifyRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   OtpVerifyRequest call({
     Object? otpId = const $CopyWithPlaceholder(),
     Object? code = const $CopyWithPlaceholder(),
     Object? rememberDevice = const $CopyWithPlaceholder(),
   }) {
     return OtpVerifyRequest(
-      otpId: otpId == const $CopyWithPlaceholder()
+      otpId: otpId == const $CopyWithPlaceholder() || otpId == null
           ? _value.otpId
           // ignore: cast_nullable_to_non_nullable
           : otpId as String,
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String,
@@ -68,7 +73,8 @@ class _$OtpVerifyRequestCWProxyImpl implements _$OtpVerifyRequestCWProxy {
 }
 
 extension $OtpVerifyRequestCopyWith on OtpVerifyRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfOtpVerifyRequest.copyWith(...)` or like so:`instanceOfOtpVerifyRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfOtpVerifyRequest.copyWith(...)` or `instanceOfOtpVerifyRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$OtpVerifyRequestCWProxy get copyWith => _$OtpVerifyRequestCWProxyImpl(this);
 }

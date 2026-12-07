@@ -15,12 +15,14 @@ abstract class _$CashDayCloseRequestCWProxy {
 
   CashDayCloseRequest differenceNote(String? differenceNote);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDayCloseRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDayCloseRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDayCloseRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CashDayCloseRequest call({
     String branchId,
     DateTime date,
@@ -29,33 +31,36 @@ abstract class _$CashDayCloseRequestCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCashDayCloseRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCashDayCloseRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCashDayCloseRequest.copyWith(...)` or call `instanceOfCashDayCloseRequest.copyWith.fieldName(value)` for a single field.
 class _$CashDayCloseRequestCWProxyImpl implements _$CashDayCloseRequestCWProxy {
   const _$CashDayCloseRequestCWProxyImpl(this._value);
 
   final CashDayCloseRequest _value;
 
   @override
-  CashDayCloseRequest branchId(String branchId) => this(branchId: branchId);
+  CashDayCloseRequest branchId(String branchId) => call(branchId: branchId);
 
   @override
-  CashDayCloseRequest date(DateTime date) => this(date: date);
+  CashDayCloseRequest date(DateTime date) => call(date: date);
 
   @override
   CashDayCloseRequest countedCash(Money countedCash) =>
-      this(countedCash: countedCash);
+      call(countedCash: countedCash);
 
   @override
   CashDayCloseRequest differenceNote(String? differenceNote) =>
-      this(differenceNote: differenceNote);
+      call(differenceNote: differenceNote);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDayCloseRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDayCloseRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDayCloseRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CashDayCloseRequest call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? date = const $CopyWithPlaceholder(),
@@ -63,15 +68,16 @@ class _$CashDayCloseRequestCWProxyImpl implements _$CashDayCloseRequestCWProxy {
     Object? differenceNote = const $CopyWithPlaceholder(),
   }) {
     return CashDayCloseRequest(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      countedCash: countedCash == const $CopyWithPlaceholder()
+      countedCash:
+          countedCash == const $CopyWithPlaceholder() || countedCash == null
           ? _value.countedCash
           // ignore: cast_nullable_to_non_nullable
           : countedCash as Money,
@@ -84,7 +90,8 @@ class _$CashDayCloseRequestCWProxyImpl implements _$CashDayCloseRequestCWProxy {
 }
 
 extension $CashDayCloseRequestCopyWith on CashDayCloseRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfCashDayCloseRequest.copyWith(...)` or like so:`instanceOfCashDayCloseRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCashDayCloseRequest.copyWith(...)` or `instanceOfCashDayCloseRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CashDayCloseRequestCWProxy get copyWith =>
       _$CashDayCloseRequestCWProxyImpl(this);

@@ -15,12 +15,14 @@ abstract class _$OverviewNoShowCWProxy {
 
   OverviewNoShow version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OverviewNoShow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OverviewNoShow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OverviewNoShow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   OverviewNoShow call({
     String appointmentId,
     DateTime startUtc,
@@ -29,7 +31,8 @@ abstract class _$OverviewNoShowCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfOverviewNoShow.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfOverviewNoShow.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfOverviewNoShow.copyWith(...)` or call `instanceOfOverviewNoShow.copyWith.fieldName(value)` for a single field.
 class _$OverviewNoShowCWProxyImpl implements _$OverviewNoShowCWProxy {
   const _$OverviewNoShowCWProxyImpl(this._value);
 
@@ -37,25 +40,27 @@ class _$OverviewNoShowCWProxyImpl implements _$OverviewNoShowCWProxy {
 
   @override
   OverviewNoShow appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
-  OverviewNoShow startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  OverviewNoShow startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
   OverviewNoShow customerName(String customerName) =>
-      this(customerName: customerName);
+      call(customerName: customerName);
 
   @override
-  OverviewNoShow version(String version) => this(version: version);
+  OverviewNoShow version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OverviewNoShow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OverviewNoShow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OverviewNoShow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   OverviewNoShow call({
     Object? appointmentId = const $CopyWithPlaceholder(),
     Object? startUtc = const $CopyWithPlaceholder(),
@@ -63,19 +68,21 @@ class _$OverviewNoShowCWProxyImpl implements _$OverviewNoShowCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return OverviewNoShow(
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      customerName: customerName == const $CopyWithPlaceholder()
+      customerName:
+          customerName == const $CopyWithPlaceholder() || customerName == null
           ? _value.customerName
           // ignore: cast_nullable_to_non_nullable
           : customerName as String,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -84,7 +91,8 @@ class _$OverviewNoShowCWProxyImpl implements _$OverviewNoShowCWProxy {
 }
 
 extension $OverviewNoShowCopyWith on OverviewNoShow {
-  /// Returns a callable class that can be used as follows: `instanceOfOverviewNoShow.copyWith(...)` or like so:`instanceOfOverviewNoShow.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfOverviewNoShow.copyWith(...)` or `instanceOfOverviewNoShow.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$OverviewNoShowCWProxy get copyWith => _$OverviewNoShowCWProxyImpl(this);
 }

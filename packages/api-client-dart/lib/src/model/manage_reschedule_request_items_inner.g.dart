@@ -11,16 +11,19 @@ abstract class _$ManageRescheduleRequestItemsInnerCWProxy {
 
   ManageRescheduleRequestItemsInner staffId(String staffId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageRescheduleRequestItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageRescheduleRequestItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageRescheduleRequestItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageRescheduleRequestItemsInner call({String itemId, String staffId});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageRescheduleRequestItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageRescheduleRequestItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageRescheduleRequestItemsInner.copyWith(...)` or call `instanceOfManageRescheduleRequestItemsInner.copyWith.fieldName(value)` for a single field.
 class _$ManageRescheduleRequestItemsInnerCWProxyImpl
     implements _$ManageRescheduleRequestItemsInnerCWProxy {
   const _$ManageRescheduleRequestItemsInnerCWProxyImpl(this._value);
@@ -29,29 +32,31 @@ class _$ManageRescheduleRequestItemsInnerCWProxyImpl
 
   @override
   ManageRescheduleRequestItemsInner itemId(String itemId) =>
-      this(itemId: itemId);
+      call(itemId: itemId);
 
   @override
   ManageRescheduleRequestItemsInner staffId(String staffId) =>
-      this(staffId: staffId);
+      call(staffId: staffId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageRescheduleRequestItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageRescheduleRequestItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageRescheduleRequestItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageRescheduleRequestItemsInner call({
     Object? itemId = const $CopyWithPlaceholder(),
     Object? staffId = const $CopyWithPlaceholder(),
   }) {
     return ManageRescheduleRequestItemsInner(
-      itemId: itemId == const $CopyWithPlaceholder()
+      itemId: itemId == const $CopyWithPlaceholder() || itemId == null
           ? _value.itemId
           // ignore: cast_nullable_to_non_nullable
           : itemId as String,
-      staffId: staffId == const $CopyWithPlaceholder()
+      staffId: staffId == const $CopyWithPlaceholder() || staffId == null
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String,
@@ -61,7 +66,8 @@ class _$ManageRescheduleRequestItemsInnerCWProxyImpl
 
 extension $ManageRescheduleRequestItemsInnerCopyWith
     on ManageRescheduleRequestItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfManageRescheduleRequestItemsInner.copyWith(...)` or like so:`instanceOfManageRescheduleRequestItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageRescheduleRequestItemsInner.copyWith(...)` or `instanceOfManageRescheduleRequestItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageRescheduleRequestItemsInnerCWProxy get copyWith =>
       _$ManageRescheduleRequestItemsInnerCWProxyImpl(this);

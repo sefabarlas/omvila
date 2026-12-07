@@ -11,45 +11,50 @@ abstract class _$ManageUserUpdateCWProxy {
 
   ManageUserUpdate branchIds(List<String> branchIds);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageUserUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageUserUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageUserUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageUserUpdate call({MembershipRole role, List<String> branchIds});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageUserUpdate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageUserUpdate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageUserUpdate.copyWith(...)` or call `instanceOfManageUserUpdate.copyWith.fieldName(value)` for a single field.
 class _$ManageUserUpdateCWProxyImpl implements _$ManageUserUpdateCWProxy {
   const _$ManageUserUpdateCWProxyImpl(this._value);
 
   final ManageUserUpdate _value;
 
   @override
-  ManageUserUpdate role(MembershipRole role) => this(role: role);
+  ManageUserUpdate role(MembershipRole role) => call(role: role);
 
   @override
   ManageUserUpdate branchIds(List<String> branchIds) =>
-      this(branchIds: branchIds);
+      call(branchIds: branchIds);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageUserUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageUserUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageUserUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageUserUpdate call({
     Object? role = const $CopyWithPlaceholder(),
     Object? branchIds = const $CopyWithPlaceholder(),
   }) {
     return ManageUserUpdate(
-      role: role == const $CopyWithPlaceholder()
+      role: role == const $CopyWithPlaceholder() || role == null
           ? _value.role
           // ignore: cast_nullable_to_non_nullable
           : role as MembershipRole,
-      branchIds: branchIds == const $CopyWithPlaceholder()
+      branchIds: branchIds == const $CopyWithPlaceholder() || branchIds == null
           ? _value.branchIds
           // ignore: cast_nullable_to_non_nullable
           : branchIds as List<String>,
@@ -58,7 +63,8 @@ class _$ManageUserUpdateCWProxyImpl implements _$ManageUserUpdateCWProxy {
 }
 
 extension $ManageUserUpdateCopyWith on ManageUserUpdate {
-  /// Returns a callable class that can be used as follows: `instanceOfManageUserUpdate.copyWith(...)` or like so:`instanceOfManageUserUpdate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageUserUpdate.copyWith(...)` or `instanceOfManageUserUpdate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageUserUpdateCWProxy get copyWith => _$ManageUserUpdateCWProxyImpl(this);
 }

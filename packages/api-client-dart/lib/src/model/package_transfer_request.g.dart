@@ -9,16 +9,19 @@ part of 'package_transfer_request.dart';
 abstract class _$PackageTransferRequestCWProxy {
   PackageTransferRequest toBrandCustomerId(String toBrandCustomerId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageTransferRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageTransferRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageTransferRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageTransferRequest call({String toBrandCustomerId});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageTransferRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageTransferRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageTransferRequest.copyWith(...)` or call `instanceOfPackageTransferRequest.copyWith.fieldName(value)` for a single field.
 class _$PackageTransferRequestCWProxyImpl
     implements _$PackageTransferRequestCWProxy {
   const _$PackageTransferRequestCWProxyImpl(this._value);
@@ -27,20 +30,24 @@ class _$PackageTransferRequestCWProxyImpl
 
   @override
   PackageTransferRequest toBrandCustomerId(String toBrandCustomerId) =>
-      this(toBrandCustomerId: toBrandCustomerId);
+      call(toBrandCustomerId: toBrandCustomerId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageTransferRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageTransferRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageTransferRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageTransferRequest call({
     Object? toBrandCustomerId = const $CopyWithPlaceholder(),
   }) {
     return PackageTransferRequest(
-      toBrandCustomerId: toBrandCustomerId == const $CopyWithPlaceholder()
+      toBrandCustomerId:
+          toBrandCustomerId == const $CopyWithPlaceholder() ||
+              toBrandCustomerId == null
           ? _value.toBrandCustomerId
           // ignore: cast_nullable_to_non_nullable
           : toBrandCustomerId as String,
@@ -49,7 +56,8 @@ class _$PackageTransferRequestCWProxyImpl
 }
 
 extension $PackageTransferRequestCopyWith on PackageTransferRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageTransferRequest.copyWith(...)` or like so:`instanceOfPackageTransferRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageTransferRequest.copyWith(...)` or `instanceOfPackageTransferRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageTransferRequestCWProxy get copyWith =>
       _$PackageTransferRequestCWProxyImpl(this);

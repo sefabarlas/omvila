@@ -15,12 +15,14 @@ abstract class _$AuditLogEntryActorCWProxy {
 
   AuditLogEntryActor platformRole(PlatformRole? platformRole);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuditLogEntryActor(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuditLogEntryActor(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AuditLogEntryActor(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AuditLogEntryActor call({
     AuditLogEntryActorTypeEnum type,
     String? id,
@@ -29,32 +31,35 @@ abstract class _$AuditLogEntryActorCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAuditLogEntryActor.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAuditLogEntryActor.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAuditLogEntryActor.copyWith(...)` or call `instanceOfAuditLogEntryActor.copyWith.fieldName(value)` for a single field.
 class _$AuditLogEntryActorCWProxyImpl implements _$AuditLogEntryActorCWProxy {
   const _$AuditLogEntryActorCWProxyImpl(this._value);
 
   final AuditLogEntryActor _value;
 
   @override
-  AuditLogEntryActor type(AuditLogEntryActorTypeEnum type) => this(type: type);
+  AuditLogEntryActor type(AuditLogEntryActorTypeEnum type) => call(type: type);
 
   @override
-  AuditLogEntryActor id(String? id) => this(id: id);
+  AuditLogEntryActor id(String? id) => call(id: id);
 
   @override
-  AuditLogEntryActor name(String? name) => this(name: name);
+  AuditLogEntryActor name(String? name) => call(name: name);
 
   @override
   AuditLogEntryActor platformRole(PlatformRole? platformRole) =>
-      this(platformRole: platformRole);
+      call(platformRole: platformRole);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuditLogEntryActor(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuditLogEntryActor(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AuditLogEntryActor(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AuditLogEntryActor call({
     Object? type = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
@@ -62,7 +67,7 @@ class _$AuditLogEntryActorCWProxyImpl implements _$AuditLogEntryActorCWProxy {
     Object? platformRole = const $CopyWithPlaceholder(),
   }) {
     return AuditLogEntryActor(
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as AuditLogEntryActorTypeEnum,
@@ -83,7 +88,8 @@ class _$AuditLogEntryActorCWProxyImpl implements _$AuditLogEntryActorCWProxy {
 }
 
 extension $AuditLogEntryActorCopyWith on AuditLogEntryActor {
-  /// Returns a callable class that can be used as follows: `instanceOfAuditLogEntryActor.copyWith(...)` or like so:`instanceOfAuditLogEntryActor.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAuditLogEntryActor.copyWith(...)` or `instanceOfAuditLogEntryActor.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AuditLogEntryActorCWProxy get copyWith =>
       _$AuditLogEntryActorCWProxyImpl(this);

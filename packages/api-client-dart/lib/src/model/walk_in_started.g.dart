@@ -11,45 +11,51 @@ abstract class _$WalkInStartedCWProxy {
 
   WalkInStarted appointment(AppointmentDetail appointment);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInStarted(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInStarted(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInStarted(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WalkInStarted call({WalkInTicketView ticket, AppointmentDetail appointment});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWalkInStarted.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWalkInStarted.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWalkInStarted.copyWith(...)` or call `instanceOfWalkInStarted.copyWith.fieldName(value)` for a single field.
 class _$WalkInStartedCWProxyImpl implements _$WalkInStartedCWProxy {
   const _$WalkInStartedCWProxyImpl(this._value);
 
   final WalkInStarted _value;
 
   @override
-  WalkInStarted ticket(WalkInTicketView ticket) => this(ticket: ticket);
+  WalkInStarted ticket(WalkInTicketView ticket) => call(ticket: ticket);
 
   @override
   WalkInStarted appointment(AppointmentDetail appointment) =>
-      this(appointment: appointment);
+      call(appointment: appointment);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInStarted(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInStarted(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInStarted(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WalkInStarted call({
     Object? ticket = const $CopyWithPlaceholder(),
     Object? appointment = const $CopyWithPlaceholder(),
   }) {
     return WalkInStarted(
-      ticket: ticket == const $CopyWithPlaceholder()
+      ticket: ticket == const $CopyWithPlaceholder() || ticket == null
           ? _value.ticket
           // ignore: cast_nullable_to_non_nullable
           : ticket as WalkInTicketView,
-      appointment: appointment == const $CopyWithPlaceholder()
+      appointment:
+          appointment == const $CopyWithPlaceholder() || appointment == null
           ? _value.appointment
           // ignore: cast_nullable_to_non_nullable
           : appointment as AppointmentDetail,
@@ -58,7 +64,8 @@ class _$WalkInStartedCWProxyImpl implements _$WalkInStartedCWProxy {
 }
 
 extension $WalkInStartedCopyWith on WalkInStarted {
-  /// Returns a callable class that can be used as follows: `instanceOfWalkInStarted.copyWith(...)` or like so:`instanceOfWalkInStarted.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWalkInStarted.copyWith(...)` or `instanceOfWalkInStarted.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WalkInStartedCWProxy get copyWith => _$WalkInStartedCWProxyImpl(this);
 }

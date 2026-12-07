@@ -23,12 +23,14 @@ abstract class _$AppointmentDetailCustomerCWProxy {
 
   AppointmentDetailCustomer isNew(bool? isNew);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentDetailCustomer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentDetailCustomer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentDetailCustomer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AppointmentDetailCustomer call({
     String brandCustomerId,
     String fullName,
@@ -41,7 +43,8 @@ abstract class _$AppointmentDetailCustomerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAppointmentDetailCustomer.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAppointmentDetailCustomer.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAppointmentDetailCustomer.copyWith(...)` or call `instanceOfAppointmentDetailCustomer.copyWith.fieldName(value)` for a single field.
 class _$AppointmentDetailCustomerCWProxyImpl
     implements _$AppointmentDetailCustomerCWProxy {
   const _$AppointmentDetailCustomerCWProxyImpl(this._value);
@@ -50,41 +53,43 @@ class _$AppointmentDetailCustomerCWProxyImpl
 
   @override
   AppointmentDetailCustomer brandCustomerId(String brandCustomerId) =>
-      this(brandCustomerId: brandCustomerId);
+      call(brandCustomerId: brandCustomerId);
 
   @override
   AppointmentDetailCustomer fullName(String fullName) =>
-      this(fullName: fullName);
+      call(fullName: fullName);
 
   @override
-  AppointmentDetailCustomer phone(String? phone) => this(phone: phone);
+  AppointmentDetailCustomer phone(String? phone) => call(phone: phone);
 
   @override
   AppointmentDetailCustomer phoneMasked(String? phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
   @override
   AppointmentDetailCustomer visitCount(int visitCount) =>
-      this(visitCount: visitCount);
+      call(visitCount: visitCount);
 
   @override
   AppointmentDetailCustomer lastVisitLabel(String? lastVisitLabel) =>
-      this(lastVisitLabel: lastVisitLabel);
+      call(lastVisitLabel: lastVisitLabel);
 
   @override
   AppointmentDetailCustomer lastVisitOn(DateTime? lastVisitOn) =>
-      this(lastVisitOn: lastVisitOn);
+      call(lastVisitOn: lastVisitOn);
 
   @override
-  AppointmentDetailCustomer isNew(bool? isNew) => this(isNew: isNew);
+  AppointmentDetailCustomer isNew(bool? isNew) => call(isNew: isNew);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentDetailCustomer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentDetailCustomer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentDetailCustomer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AppointmentDetailCustomer call({
     Object? brandCustomerId = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -96,11 +101,13 @@ class _$AppointmentDetailCustomerCWProxyImpl
     Object? isNew = const $CopyWithPlaceholder(),
   }) {
     return AppointmentDetailCustomer(
-      brandCustomerId: brandCustomerId == const $CopyWithPlaceholder()
+      brandCustomerId:
+          brandCustomerId == const $CopyWithPlaceholder() ||
+              brandCustomerId == null
           ? _value.brandCustomerId
           // ignore: cast_nullable_to_non_nullable
           : brandCustomerId as String,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
@@ -112,7 +119,8 @@ class _$AppointmentDetailCustomerCWProxyImpl
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String?,
-      visitCount: visitCount == const $CopyWithPlaceholder()
+      visitCount:
+          visitCount == const $CopyWithPlaceholder() || visitCount == null
           ? _value.visitCount
           // ignore: cast_nullable_to_non_nullable
           : visitCount as int,
@@ -133,7 +141,8 @@ class _$AppointmentDetailCustomerCWProxyImpl
 }
 
 extension $AppointmentDetailCustomerCopyWith on AppointmentDetailCustomer {
-  /// Returns a callable class that can be used as follows: `instanceOfAppointmentDetailCustomer.copyWith(...)` or like so:`instanceOfAppointmentDetailCustomer.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAppointmentDetailCustomer.copyWith(...)` or `instanceOfAppointmentDetailCustomer.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AppointmentDetailCustomerCWProxy get copyWith =>
       _$AppointmentDetailCustomerCWProxyImpl(this);

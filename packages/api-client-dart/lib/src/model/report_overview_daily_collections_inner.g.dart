@@ -13,12 +13,14 @@ abstract class _$ReportOverviewDailyCollectionsInnerCWProxy {
 
   ReportOverviewDailyCollectionsInner isClosed(bool isClosed);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReportOverviewDailyCollectionsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportOverviewDailyCollectionsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReportOverviewDailyCollectionsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ReportOverviewDailyCollectionsInner call({
     DateTime date,
     int amountMinor,
@@ -26,7 +28,8 @@ abstract class _$ReportOverviewDailyCollectionsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfReportOverviewDailyCollectionsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfReportOverviewDailyCollectionsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfReportOverviewDailyCollectionsInner.copyWith(...)` or call `instanceOfReportOverviewDailyCollectionsInner.copyWith.fieldName(value)` for a single field.
 class _$ReportOverviewDailyCollectionsInnerCWProxyImpl
     implements _$ReportOverviewDailyCollectionsInnerCWProxy {
   const _$ReportOverviewDailyCollectionsInnerCWProxyImpl(this._value);
@@ -34,38 +37,41 @@ class _$ReportOverviewDailyCollectionsInnerCWProxyImpl
   final ReportOverviewDailyCollectionsInner _value;
 
   @override
-  ReportOverviewDailyCollectionsInner date(DateTime date) => this(date: date);
+  ReportOverviewDailyCollectionsInner date(DateTime date) => call(date: date);
 
   @override
   ReportOverviewDailyCollectionsInner amountMinor(int amountMinor) =>
-      this(amountMinor: amountMinor);
+      call(amountMinor: amountMinor);
 
   @override
   ReportOverviewDailyCollectionsInner isClosed(bool isClosed) =>
-      this(isClosed: isClosed);
+      call(isClosed: isClosed);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReportOverviewDailyCollectionsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportOverviewDailyCollectionsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReportOverviewDailyCollectionsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ReportOverviewDailyCollectionsInner call({
     Object? date = const $CopyWithPlaceholder(),
     Object? amountMinor = const $CopyWithPlaceholder(),
     Object? isClosed = const $CopyWithPlaceholder(),
   }) {
     return ReportOverviewDailyCollectionsInner(
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      amountMinor: amountMinor == const $CopyWithPlaceholder()
+      amountMinor:
+          amountMinor == const $CopyWithPlaceholder() || amountMinor == null
           ? _value.amountMinor
           // ignore: cast_nullable_to_non_nullable
           : amountMinor as int,
-      isClosed: isClosed == const $CopyWithPlaceholder()
+      isClosed: isClosed == const $CopyWithPlaceholder() || isClosed == null
           ? _value.isClosed
           // ignore: cast_nullable_to_non_nullable
           : isClosed as bool,
@@ -75,7 +81,8 @@ class _$ReportOverviewDailyCollectionsInnerCWProxyImpl
 
 extension $ReportOverviewDailyCollectionsInnerCopyWith
     on ReportOverviewDailyCollectionsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfReportOverviewDailyCollectionsInner.copyWith(...)` or like so:`instanceOfReportOverviewDailyCollectionsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfReportOverviewDailyCollectionsInner.copyWith(...)` or `instanceOfReportOverviewDailyCollectionsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ReportOverviewDailyCollectionsInnerCWProxy get copyWith =>
       _$ReportOverviewDailyCollectionsInnerCWProxyImpl(this);

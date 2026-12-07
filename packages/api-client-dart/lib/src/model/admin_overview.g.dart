@@ -23,12 +23,14 @@ abstract class _$AdminOverviewCWProxy {
 
   AdminOverview attentionBrands(List<AdminAttentionBrand> attentionBrands);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminOverview call({
     DateTime generatedUtc,
     AdminOverviewActiveBrands activeBrands,
@@ -40,7 +42,8 @@ abstract class _$AdminOverviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminOverview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminOverview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminOverview.copyWith(...)` or call `instanceOfAdminOverview.copyWith.fieldName(value)` for a single field.
 class _$AdminOverviewCWProxyImpl implements _$AdminOverviewCWProxy {
   const _$AdminOverviewCWProxyImpl(this._value);
 
@@ -48,38 +51,40 @@ class _$AdminOverviewCWProxyImpl implements _$AdminOverviewCWProxy {
 
   @override
   AdminOverview generatedUtc(DateTime generatedUtc) =>
-      this(generatedUtc: generatedUtc);
+      call(generatedUtc: generatedUtc);
 
   @override
   AdminOverview activeBrands(AdminOverviewActiveBrands activeBrands) =>
-      this(activeBrands: activeBrands);
+      call(activeBrands: activeBrands);
 
   @override
   AdminOverview pendingApprovals(
     AdminOverviewPendingApprovals pendingApprovals,
-  ) => this(pendingApprovals: pendingApprovals);
+  ) => call(pendingApprovals: pendingApprovals);
 
   @override
   AdminOverview trialing(AdminOverviewTrialing trialing) =>
-      this(trialing: trialing);
+      call(trialing: trialing);
 
   @override
-  AdminOverview pastDue(AdminOverviewPastDue pastDue) => this(pastDue: pastDue);
+  AdminOverview pastDue(AdminOverviewPastDue pastDue) => call(pastDue: pastDue);
 
   @override
-  AdminOverview funnel(AdminOverviewFunnel funnel) => this(funnel: funnel);
+  AdminOverview funnel(AdminOverviewFunnel funnel) => call(funnel: funnel);
 
   @override
   AdminOverview attentionBrands(List<AdminAttentionBrand> attentionBrands) =>
-      this(attentionBrands: attentionBrands);
+      call(attentionBrands: attentionBrands);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminOverview call({
     Object? generatedUtc = const $CopyWithPlaceholder(),
     Object? activeBrands = const $CopyWithPlaceholder(),
@@ -90,31 +95,37 @@ class _$AdminOverviewCWProxyImpl implements _$AdminOverviewCWProxy {
     Object? attentionBrands = const $CopyWithPlaceholder(),
   }) {
     return AdminOverview(
-      generatedUtc: generatedUtc == const $CopyWithPlaceholder()
+      generatedUtc:
+          generatedUtc == const $CopyWithPlaceholder() || generatedUtc == null
           ? _value.generatedUtc
           // ignore: cast_nullable_to_non_nullable
           : generatedUtc as DateTime,
-      activeBrands: activeBrands == const $CopyWithPlaceholder()
+      activeBrands:
+          activeBrands == const $CopyWithPlaceholder() || activeBrands == null
           ? _value.activeBrands
           // ignore: cast_nullable_to_non_nullable
           : activeBrands as AdminOverviewActiveBrands,
-      pendingApprovals: pendingApprovals == const $CopyWithPlaceholder()
+      pendingApprovals:
+          pendingApprovals == const $CopyWithPlaceholder() ||
+              pendingApprovals == null
           ? _value.pendingApprovals
           // ignore: cast_nullable_to_non_nullable
           : pendingApprovals as AdminOverviewPendingApprovals,
-      trialing: trialing == const $CopyWithPlaceholder()
+      trialing: trialing == const $CopyWithPlaceholder() || trialing == null
           ? _value.trialing
           // ignore: cast_nullable_to_non_nullable
           : trialing as AdminOverviewTrialing,
-      pastDue: pastDue == const $CopyWithPlaceholder()
+      pastDue: pastDue == const $CopyWithPlaceholder() || pastDue == null
           ? _value.pastDue
           // ignore: cast_nullable_to_non_nullable
           : pastDue as AdminOverviewPastDue,
-      funnel: funnel == const $CopyWithPlaceholder()
+      funnel: funnel == const $CopyWithPlaceholder() || funnel == null
           ? _value.funnel
           // ignore: cast_nullable_to_non_nullable
           : funnel as AdminOverviewFunnel,
-      attentionBrands: attentionBrands == const $CopyWithPlaceholder()
+      attentionBrands:
+          attentionBrands == const $CopyWithPlaceholder() ||
+              attentionBrands == null
           ? _value.attentionBrands
           // ignore: cast_nullable_to_non_nullable
           : attentionBrands as List<AdminAttentionBrand>,
@@ -123,7 +134,8 @@ class _$AdminOverviewCWProxyImpl implements _$AdminOverviewCWProxy {
 }
 
 extension $AdminOverviewCopyWith on AdminOverview {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminOverview.copyWith(...)` or like so:`instanceOfAdminOverview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminOverview.copyWith(...)` or `instanceOfAdminOverview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminOverviewCWProxy get copyWith => _$AdminOverviewCWProxyImpl(this);
 }

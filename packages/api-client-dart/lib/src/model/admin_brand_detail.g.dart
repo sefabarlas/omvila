@@ -51,12 +51,14 @@ abstract class _$AdminBrandDetailCWProxy {
 
   AdminBrandDetail version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetail(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetail(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetail(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminBrandDetail call({
     String id,
     String name,
@@ -80,93 +82,96 @@ abstract class _$AdminBrandDetailCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminBrandDetail.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminBrandDetail.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminBrandDetail.copyWith(...)` or call `instanceOfAdminBrandDetail.copyWith.fieldName(value)` for a single field.
 class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
   const _$AdminBrandDetailCWProxyImpl(this._value);
 
   final AdminBrandDetail _value;
 
   @override
-  AdminBrandDetail id(String id) => this(id: id);
+  AdminBrandDetail id(String id) => call(id: id);
 
   @override
-  AdminBrandDetail name(String name) => this(name: name);
+  AdminBrandDetail name(String name) => call(name: name);
 
   @override
-  AdminBrandDetail slug(String slug) => this(slug: slug);
+  AdminBrandDetail slug(String slug) => call(slug: slug);
 
   @override
   AdminBrandDetail industryCode(IndustryCode industryCode) =>
-      this(industryCode: industryCode);
+      call(industryCode: industryCode);
 
   @override
-  AdminBrandDetail city(String? city) => this(city: city);
+  AdminBrandDetail city(String? city) => call(city: city);
 
   @override
   AdminBrandDetail brandStatus(AdminBrandDetailBrandStatusEnum brandStatus) =>
-      this(brandStatus: brandStatus);
+      call(brandStatus: brandStatus);
 
   @override
   AdminBrandDetail createdUtc(DateTime createdUtc) =>
-      this(createdUtc: createdUtc);
+      call(createdUtc: createdUtc);
 
   @override
   AdminBrandDetail bookingUrl(String bookingUrl) =>
-      this(bookingUrl: bookingUrl);
+      call(bookingUrl: bookingUrl);
 
   @override
-  AdminBrandDetail owner(AdminBrandDetailOwner owner) => this(owner: owner);
+  AdminBrandDetail owner(AdminBrandDetailOwner owner) => call(owner: owner);
 
   @override
   AdminBrandDetail branches(List<BranchRef> branches) =>
-      this(branches: branches);
+      call(branches: branches);
 
   @override
   AdminBrandDetail activeStaffCount(int activeStaffCount) =>
-      this(activeStaffCount: activeStaffCount);
+      call(activeStaffCount: activeStaffCount);
 
   @override
   AdminBrandDetail customerCount(int customerCount) =>
-      this(customerCount: customerCount);
+      call(customerCount: customerCount);
 
   @override
   AdminBrandDetail googleCalendarConnectedStaffCount(
     int googleCalendarConnectedStaffCount,
-  ) => this(
+  ) => call(
     googleCalendarConnectedStaffCount: googleCalendarConnectedStaffCount,
   );
 
   @override
-  AdminBrandDetail smsSender(SmsSender smsSender) => this(smsSender: smsSender);
+  AdminBrandDetail smsSender(SmsSender smsSender) => call(smsSender: smsSender);
 
   @override
   AdminBrandDetail subscription(AdminBrandDetailSubscription subscription) =>
-      this(subscription: subscription);
+      call(subscription: subscription);
 
   @override
   AdminBrandDetail credits(AdminBrandDetailCredits credits) =>
-      this(credits: credits);
+      call(credits: credits);
 
   @override
   AdminBrandDetail appointmentsThisMonth(
     AdminBrandDetailAppointmentsThisMonth appointmentsThisMonth,
-  ) => this(appointmentsThisMonth: appointmentsThisMonth);
+  ) => call(appointmentsThisMonth: appointmentsThisMonth);
 
   @override
   AdminBrandDetail recentCreditTransactions(
     List<AdminCreditTransaction> recentCreditTransactions,
-  ) => this(recentCreditTransactions: recentCreditTransactions);
+  ) => call(recentCreditTransactions: recentCreditTransactions);
 
   @override
-  AdminBrandDetail version(String version) => this(version: version);
+  AdminBrandDetail version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetail(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetail(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetail(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminBrandDetail call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -189,19 +194,20 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandDetail(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
-      industryCode: industryCode == const $CopyWithPlaceholder()
+      industryCode:
+          industryCode == const $CopyWithPlaceholder() || industryCode == null
           ? _value.industryCode
           // ignore: cast_nullable_to_non_nullable
           : industryCode as IndustryCode,
@@ -209,62 +215,72 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
           ? _value.city
           // ignore: cast_nullable_to_non_nullable
           : city as String?,
-      brandStatus: brandStatus == const $CopyWithPlaceholder()
+      brandStatus:
+          brandStatus == const $CopyWithPlaceholder() || brandStatus == null
           ? _value.brandStatus
           // ignore: cast_nullable_to_non_nullable
           : brandStatus as AdminBrandDetailBrandStatusEnum,
-      createdUtc: createdUtc == const $CopyWithPlaceholder()
+      createdUtc:
+          createdUtc == const $CopyWithPlaceholder() || createdUtc == null
           ? _value.createdUtc
           // ignore: cast_nullable_to_non_nullable
           : createdUtc as DateTime,
-      bookingUrl: bookingUrl == const $CopyWithPlaceholder()
+      bookingUrl:
+          bookingUrl == const $CopyWithPlaceholder() || bookingUrl == null
           ? _value.bookingUrl
           // ignore: cast_nullable_to_non_nullable
           : bookingUrl as String,
-      owner: owner == const $CopyWithPlaceholder()
+      owner: owner == const $CopyWithPlaceholder() || owner == null
           ? _value.owner
           // ignore: cast_nullable_to_non_nullable
           : owner as AdminBrandDetailOwner,
-      branches: branches == const $CopyWithPlaceholder()
+      branches: branches == const $CopyWithPlaceholder() || branches == null
           ? _value.branches
           // ignore: cast_nullable_to_non_nullable
           : branches as List<BranchRef>,
-      activeStaffCount: activeStaffCount == const $CopyWithPlaceholder()
+      activeStaffCount:
+          activeStaffCount == const $CopyWithPlaceholder() ||
+              activeStaffCount == null
           ? _value.activeStaffCount
           // ignore: cast_nullable_to_non_nullable
           : activeStaffCount as int,
-      customerCount: customerCount == const $CopyWithPlaceholder()
+      customerCount:
+          customerCount == const $CopyWithPlaceholder() || customerCount == null
           ? _value.customerCount
           // ignore: cast_nullable_to_non_nullable
           : customerCount as int,
       googleCalendarConnectedStaffCount:
-          googleCalendarConnectedStaffCount == const $CopyWithPlaceholder()
+          googleCalendarConnectedStaffCount == const $CopyWithPlaceholder() ||
+              googleCalendarConnectedStaffCount == null
           ? _value.googleCalendarConnectedStaffCount
           // ignore: cast_nullable_to_non_nullable
           : googleCalendarConnectedStaffCount as int,
-      smsSender: smsSender == const $CopyWithPlaceholder()
+      smsSender: smsSender == const $CopyWithPlaceholder() || smsSender == null
           ? _value.smsSender
           // ignore: cast_nullable_to_non_nullable
           : smsSender as SmsSender,
-      subscription: subscription == const $CopyWithPlaceholder()
+      subscription:
+          subscription == const $CopyWithPlaceholder() || subscription == null
           ? _value.subscription
           // ignore: cast_nullable_to_non_nullable
           : subscription as AdminBrandDetailSubscription,
-      credits: credits == const $CopyWithPlaceholder()
+      credits: credits == const $CopyWithPlaceholder() || credits == null
           ? _value.credits
           // ignore: cast_nullable_to_non_nullable
           : credits as AdminBrandDetailCredits,
       appointmentsThisMonth:
-          appointmentsThisMonth == const $CopyWithPlaceholder()
+          appointmentsThisMonth == const $CopyWithPlaceholder() ||
+              appointmentsThisMonth == null
           ? _value.appointmentsThisMonth
           // ignore: cast_nullable_to_non_nullable
           : appointmentsThisMonth as AdminBrandDetailAppointmentsThisMonth,
       recentCreditTransactions:
-          recentCreditTransactions == const $CopyWithPlaceholder()
+          recentCreditTransactions == const $CopyWithPlaceholder() ||
+              recentCreditTransactions == null
           ? _value.recentCreditTransactions
           // ignore: cast_nullable_to_non_nullable
           : recentCreditTransactions as List<AdminCreditTransaction>,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -273,7 +289,8 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
 }
 
 extension $AdminBrandDetailCopyWith on AdminBrandDetail {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminBrandDetail.copyWith(...)` or like so:`instanceOfAdminBrandDetail.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminBrandDetail.copyWith(...)` or `instanceOfAdminBrandDetail.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminBrandDetailCWProxy get copyWith => _$AdminBrandDetailCWProxyImpl(this);
 }

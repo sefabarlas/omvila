@@ -27,12 +27,14 @@ abstract class _$PublicWaitlistEntryCWProxy {
 
   PublicWaitlistEntry timeWindows(List<WaitlistTimeWindow> timeWindows);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicWaitlistEntry call({
     String id,
     String accessCode,
@@ -47,55 +49,58 @@ abstract class _$PublicWaitlistEntryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicWaitlistEntry.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicWaitlistEntry.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicWaitlistEntry.copyWith(...)` or call `instanceOfPublicWaitlistEntry.copyWith.fieldName(value)` for a single field.
 class _$PublicWaitlistEntryCWProxyImpl implements _$PublicWaitlistEntryCWProxy {
   const _$PublicWaitlistEntryCWProxyImpl(this._value);
 
   final PublicWaitlistEntry _value;
 
   @override
-  PublicWaitlistEntry id(String id) => this(id: id);
+  PublicWaitlistEntry id(String id) => call(id: id);
 
   @override
   PublicWaitlistEntry accessCode(String accessCode) =>
-      this(accessCode: accessCode);
+      call(accessCode: accessCode);
 
   @override
   PublicWaitlistEntry status(WaitlistEntryStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
-  PublicWaitlistEntry branchId(String branchId) => this(branchId: branchId);
+  PublicWaitlistEntry branchId(String branchId) => call(branchId: branchId);
 
   @override
-  PublicWaitlistEntry timeZone(String timeZone) => this(timeZone: timeZone);
+  PublicWaitlistEntry timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
   PublicWaitlistEntry serviceNames(List<String> serviceNames) =>
-      this(serviceNames: serviceNames);
+      call(serviceNames: serviceNames);
 
   @override
   PublicWaitlistEntry preferredStaffName(String? preferredStaffName) =>
-      this(preferredStaffName: preferredStaffName);
+      call(preferredStaffName: preferredStaffName);
 
   @override
   PublicWaitlistEntry acceptOtherStaff(bool acceptOtherStaff) =>
-      this(acceptOtherStaff: acceptOtherStaff);
+      call(acceptOtherStaff: acceptOtherStaff);
 
   @override
-  PublicWaitlistEntry dates(List<DateTime> dates) => this(dates: dates);
+  PublicWaitlistEntry dates(List<DateTime> dates) => call(dates: dates);
 
   @override
   PublicWaitlistEntry timeWindows(List<WaitlistTimeWindow> timeWindows) =>
-      this(timeWindows: timeWindows);
+      call(timeWindows: timeWindows);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicWaitlistEntry call({
     Object? id = const $CopyWithPlaceholder(),
     Object? accessCode = const $CopyWithPlaceholder(),
@@ -109,27 +114,29 @@ class _$PublicWaitlistEntryCWProxyImpl implements _$PublicWaitlistEntryCWProxy {
     Object? timeWindows = const $CopyWithPlaceholder(),
   }) {
     return PublicWaitlistEntry(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      accessCode: accessCode == const $CopyWithPlaceholder()
+      accessCode:
+          accessCode == const $CopyWithPlaceholder() || accessCode == null
           ? _value.accessCode
           // ignore: cast_nullable_to_non_nullable
           : accessCode as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as WaitlistEntryStatus,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      serviceNames: serviceNames == const $CopyWithPlaceholder()
+      serviceNames:
+          serviceNames == const $CopyWithPlaceholder() || serviceNames == null
           ? _value.serviceNames
           // ignore: cast_nullable_to_non_nullable
           : serviceNames as List<String>,
@@ -137,15 +144,18 @@ class _$PublicWaitlistEntryCWProxyImpl implements _$PublicWaitlistEntryCWProxy {
           ? _value.preferredStaffName
           // ignore: cast_nullable_to_non_nullable
           : preferredStaffName as String?,
-      acceptOtherStaff: acceptOtherStaff == const $CopyWithPlaceholder()
+      acceptOtherStaff:
+          acceptOtherStaff == const $CopyWithPlaceholder() ||
+              acceptOtherStaff == null
           ? _value.acceptOtherStaff
           // ignore: cast_nullable_to_non_nullable
           : acceptOtherStaff as bool,
-      dates: dates == const $CopyWithPlaceholder()
+      dates: dates == const $CopyWithPlaceholder() || dates == null
           ? _value.dates
           // ignore: cast_nullable_to_non_nullable
           : dates as List<DateTime>,
-      timeWindows: timeWindows == const $CopyWithPlaceholder()
+      timeWindows:
+          timeWindows == const $CopyWithPlaceholder() || timeWindows == null
           ? _value.timeWindows
           // ignore: cast_nullable_to_non_nullable
           : timeWindows as List<WaitlistTimeWindow>,
@@ -154,7 +164,8 @@ class _$PublicWaitlistEntryCWProxyImpl implements _$PublicWaitlistEntryCWProxy {
 }
 
 extension $PublicWaitlistEntryCopyWith on PublicWaitlistEntry {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicWaitlistEntry.copyWith(...)` or like so:`instanceOfPublicWaitlistEntry.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicWaitlistEntry.copyWith(...)` or `instanceOfPublicWaitlistEntry.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicWaitlistEntryCWProxy get copyWith =>
       _$PublicWaitlistEntryCWProxyImpl(this);

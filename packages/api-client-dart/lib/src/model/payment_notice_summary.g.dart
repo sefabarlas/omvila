@@ -27,12 +27,14 @@ abstract class _$PaymentNoticeSummaryCWProxy {
 
   PaymentNoticeSummary resolvedUtc(DateTime? resolvedUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PaymentNoticeSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentNoticeSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PaymentNoticeSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PaymentNoticeSummary call({
     String id,
     PaymentNoticePurpose purpose,
@@ -47,7 +49,8 @@ abstract class _$PaymentNoticeSummaryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPaymentNoticeSummary.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPaymentNoticeSummary.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPaymentNoticeSummary.copyWith(...)` or call `instanceOfPaymentNoticeSummary.copyWith.fieldName(value)` for a single field.
 class _$PaymentNoticeSummaryCWProxyImpl
     implements _$PaymentNoticeSummaryCWProxy {
   const _$PaymentNoticeSummaryCWProxyImpl(this._value);
@@ -55,50 +58,52 @@ class _$PaymentNoticeSummaryCWProxyImpl
   final PaymentNoticeSummary _value;
 
   @override
-  PaymentNoticeSummary id(String id) => this(id: id);
+  PaymentNoticeSummary id(String id) => call(id: id);
 
   @override
   PaymentNoticeSummary purpose(PaymentNoticePurpose purpose) =>
-      this(purpose: purpose);
+      call(purpose: purpose);
 
   @override
   PaymentNoticeSummary transferCode(String transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   PaymentNoticeSummary expectedAmount(Money? expectedAmount) =>
-      this(expectedAmount: expectedAmount);
+      call(expectedAmount: expectedAmount);
 
   @override
-  PaymentNoticeSummary credits(int? credits) => this(credits: credits);
+  PaymentNoticeSummary credits(int? credits) => call(credits: credits);
 
   @override
   PaymentNoticeSummary senderName(String? senderName) =>
-      this(senderName: senderName);
+      call(senderName: senderName);
 
   @override
   PaymentNoticeSummary hasReceipt(bool hasReceipt) =>
-      this(hasReceipt: hasReceipt);
+      call(hasReceipt: hasReceipt);
 
   @override
   PaymentNoticeSummary status(PaymentNoticeStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   PaymentNoticeSummary notifiedUtc(DateTime notifiedUtc) =>
-      this(notifiedUtc: notifiedUtc);
+      call(notifiedUtc: notifiedUtc);
 
   @override
   PaymentNoticeSummary resolvedUtc(DateTime? resolvedUtc) =>
-      this(resolvedUtc: resolvedUtc);
+      call(resolvedUtc: resolvedUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PaymentNoticeSummary(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentNoticeSummary(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PaymentNoticeSummary(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PaymentNoticeSummary call({
     Object? id = const $CopyWithPlaceholder(),
     Object? purpose = const $CopyWithPlaceholder(),
@@ -112,15 +117,16 @@ class _$PaymentNoticeSummaryCWProxyImpl
     Object? resolvedUtc = const $CopyWithPlaceholder(),
   }) {
     return PaymentNoticeSummary(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      purpose: purpose == const $CopyWithPlaceholder()
+      purpose: purpose == const $CopyWithPlaceholder() || purpose == null
           ? _value.purpose
           // ignore: cast_nullable_to_non_nullable
           : purpose as PaymentNoticePurpose,
-      transferCode: transferCode == const $CopyWithPlaceholder()
+      transferCode:
+          transferCode == const $CopyWithPlaceholder() || transferCode == null
           ? _value.transferCode
           // ignore: cast_nullable_to_non_nullable
           : transferCode as String,
@@ -136,15 +142,17 @@ class _$PaymentNoticeSummaryCWProxyImpl
           ? _value.senderName
           // ignore: cast_nullable_to_non_nullable
           : senderName as String?,
-      hasReceipt: hasReceipt == const $CopyWithPlaceholder()
+      hasReceipt:
+          hasReceipt == const $CopyWithPlaceholder() || hasReceipt == null
           ? _value.hasReceipt
           // ignore: cast_nullable_to_non_nullable
           : hasReceipt as bool,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as PaymentNoticeStatus,
-      notifiedUtc: notifiedUtc == const $CopyWithPlaceholder()
+      notifiedUtc:
+          notifiedUtc == const $CopyWithPlaceholder() || notifiedUtc == null
           ? _value.notifiedUtc
           // ignore: cast_nullable_to_non_nullable
           : notifiedUtc as DateTime,
@@ -157,7 +165,8 @@ class _$PaymentNoticeSummaryCWProxyImpl
 }
 
 extension $PaymentNoticeSummaryCopyWith on PaymentNoticeSummary {
-  /// Returns a callable class that can be used as follows: `instanceOfPaymentNoticeSummary.copyWith(...)` or like so:`instanceOfPaymentNoticeSummary.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPaymentNoticeSummary.copyWith(...)` or `instanceOfPaymentNoticeSummary.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PaymentNoticeSummaryCWProxy get copyWith =>
       _$PaymentNoticeSummaryCWProxyImpl(this);

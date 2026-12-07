@@ -19,12 +19,14 @@ abstract class _$CalendarViewDaysInnerCWProxy {
     List<CalendarViewDaysInnerStaffHoursInner> staffHours,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarViewDaysInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarViewDaysInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarViewDaysInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CalendarViewDaysInner call({
     DateTime date,
     bool isClosed,
@@ -34,7 +36,8 @@ abstract class _$CalendarViewDaysInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCalendarViewDaysInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCalendarViewDaysInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCalendarViewDaysInner.copyWith(...)` or call `instanceOfCalendarViewDaysInner.copyWith.fieldName(value)` for a single field.
 class _$CalendarViewDaysInnerCWProxyImpl
     implements _$CalendarViewDaysInnerCWProxy {
   const _$CalendarViewDaysInnerCWProxyImpl(this._value);
@@ -42,31 +45,33 @@ class _$CalendarViewDaysInnerCWProxyImpl
   final CalendarViewDaysInner _value;
 
   @override
-  CalendarViewDaysInner date(DateTime date) => this(date: date);
+  CalendarViewDaysInner date(DateTime date) => call(date: date);
 
   @override
-  CalendarViewDaysInner isClosed(bool isClosed) => this(isClosed: isClosed);
+  CalendarViewDaysInner isClosed(bool isClosed) => call(isClosed: isClosed);
 
   @override
   CalendarViewDaysInner closureNote(String? closureNote) =>
-      this(closureNote: closureNote);
+      call(closureNote: closureNote);
 
   @override
   CalendarViewDaysInner branchIntervals(List<TimeInterval>? branchIntervals) =>
-      this(branchIntervals: branchIntervals);
+      call(branchIntervals: branchIntervals);
 
   @override
   CalendarViewDaysInner staffHours(
     List<CalendarViewDaysInnerStaffHoursInner> staffHours,
-  ) => this(staffHours: staffHours);
+  ) => call(staffHours: staffHours);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarViewDaysInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarViewDaysInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarViewDaysInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CalendarViewDaysInner call({
     Object? date = const $CopyWithPlaceholder(),
     Object? isClosed = const $CopyWithPlaceholder(),
@@ -75,11 +80,11 @@ class _$CalendarViewDaysInnerCWProxyImpl
     Object? staffHours = const $CopyWithPlaceholder(),
   }) {
     return CalendarViewDaysInner(
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      isClosed: isClosed == const $CopyWithPlaceholder()
+      isClosed: isClosed == const $CopyWithPlaceholder() || isClosed == null
           ? _value.isClosed
           // ignore: cast_nullable_to_non_nullable
           : isClosed as bool,
@@ -91,7 +96,8 @@ class _$CalendarViewDaysInnerCWProxyImpl
           ? _value.branchIntervals
           // ignore: cast_nullable_to_non_nullable
           : branchIntervals as List<TimeInterval>?,
-      staffHours: staffHours == const $CopyWithPlaceholder()
+      staffHours:
+          staffHours == const $CopyWithPlaceholder() || staffHours == null
           ? _value.staffHours
           // ignore: cast_nullable_to_non_nullable
           : staffHours as List<CalendarViewDaysInnerStaffHoursInner>,
@@ -100,7 +106,8 @@ class _$CalendarViewDaysInnerCWProxyImpl
 }
 
 extension $CalendarViewDaysInnerCopyWith on CalendarViewDaysInner {
-  /// Returns a callable class that can be used as follows: `instanceOfCalendarViewDaysInner.copyWith(...)` or like so:`instanceOfCalendarViewDaysInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCalendarViewDaysInner.copyWith(...)` or `instanceOfCalendarViewDaysInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CalendarViewDaysInnerCWProxy get copyWith =>
       _$CalendarViewDaysInnerCWProxyImpl(this);

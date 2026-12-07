@@ -15,40 +15,45 @@ abstract class _$MeBrandRefCWProxy {
 
   MeBrandRef logoUrl(String? logoUrl);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrandRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrandRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrandRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeBrandRef call({String id, String name, String slug, String? logoUrl});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeBrandRef.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeBrandRef.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeBrandRef.copyWith(...)` or call `instanceOfMeBrandRef.copyWith.fieldName(value)` for a single field.
 class _$MeBrandRefCWProxyImpl implements _$MeBrandRefCWProxy {
   const _$MeBrandRefCWProxyImpl(this._value);
 
   final MeBrandRef _value;
 
   @override
-  MeBrandRef id(String id) => this(id: id);
+  MeBrandRef id(String id) => call(id: id);
 
   @override
-  MeBrandRef name(String name) => this(name: name);
+  MeBrandRef name(String name) => call(name: name);
 
   @override
-  MeBrandRef slug(String slug) => this(slug: slug);
+  MeBrandRef slug(String slug) => call(slug: slug);
 
   @override
-  MeBrandRef logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+  MeBrandRef logoUrl(String? logoUrl) => call(logoUrl: logoUrl);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrandRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrandRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrandRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeBrandRef call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -56,15 +61,15 @@ class _$MeBrandRefCWProxyImpl implements _$MeBrandRefCWProxy {
     Object? logoUrl = const $CopyWithPlaceholder(),
   }) {
     return MeBrandRef(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
@@ -77,7 +82,8 @@ class _$MeBrandRefCWProxyImpl implements _$MeBrandRefCWProxy {
 }
 
 extension $MeBrandRefCopyWith on MeBrandRef {
-  /// Returns a callable class that can be used as follows: `instanceOfMeBrandRef.copyWith(...)` or like so:`instanceOfMeBrandRef.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeBrandRef.copyWith(...)` or `instanceOfMeBrandRef.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeBrandRefCWProxy get copyWith => _$MeBrandRefCWProxyImpl(this);
 }

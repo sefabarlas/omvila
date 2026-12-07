@@ -19,12 +19,14 @@ abstract class _$WalkInCreateCWProxy {
 
   WalkInCreate preferredStaffId(String? preferredStaffId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WalkInCreate call({
     String branchId,
     String? brandCustomerId,
@@ -35,39 +37,42 @@ abstract class _$WalkInCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWalkInCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWalkInCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWalkInCreate.copyWith(...)` or call `instanceOfWalkInCreate.copyWith.fieldName(value)` for a single field.
 class _$WalkInCreateCWProxyImpl implements _$WalkInCreateCWProxy {
   const _$WalkInCreateCWProxyImpl(this._value);
 
   final WalkInCreate _value;
 
   @override
-  WalkInCreate branchId(String branchId) => this(branchId: branchId);
+  WalkInCreate branchId(String branchId) => call(branchId: branchId);
 
   @override
   WalkInCreate brandCustomerId(String? brandCustomerId) =>
-      this(brandCustomerId: brandCustomerId);
+      call(brandCustomerId: brandCustomerId);
 
   @override
-  WalkInCreate fullName(String fullName) => this(fullName: fullName);
+  WalkInCreate fullName(String fullName) => call(fullName: fullName);
 
   @override
-  WalkInCreate phone(String? phone) => this(phone: phone);
+  WalkInCreate phone(String? phone) => call(phone: phone);
 
   @override
-  WalkInCreate serviceId(String? serviceId) => this(serviceId: serviceId);
+  WalkInCreate serviceId(String? serviceId) => call(serviceId: serviceId);
 
   @override
   WalkInCreate preferredStaffId(String? preferredStaffId) =>
-      this(preferredStaffId: preferredStaffId);
+      call(preferredStaffId: preferredStaffId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WalkInCreate call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? brandCustomerId = const $CopyWithPlaceholder(),
@@ -77,7 +82,7 @@ class _$WalkInCreateCWProxyImpl implements _$WalkInCreateCWProxy {
     Object? preferredStaffId = const $CopyWithPlaceholder(),
   }) {
     return WalkInCreate(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
@@ -85,7 +90,7 @@ class _$WalkInCreateCWProxyImpl implements _$WalkInCreateCWProxy {
           ? _value.brandCustomerId
           // ignore: cast_nullable_to_non_nullable
           : brandCustomerId as String?,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
@@ -106,7 +111,8 @@ class _$WalkInCreateCWProxyImpl implements _$WalkInCreateCWProxy {
 }
 
 extension $WalkInCreateCopyWith on WalkInCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfWalkInCreate.copyWith(...)` or like so:`instanceOfWalkInCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWalkInCreate.copyWith(...)` or `instanceOfWalkInCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WalkInCreateCWProxy get copyWith => _$WalkInCreateCWProxyImpl(this);
 }

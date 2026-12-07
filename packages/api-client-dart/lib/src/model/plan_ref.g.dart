@@ -11,44 +11,49 @@ abstract class _$PlanRefCWProxy {
 
   PlanRef name(String name);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PlanRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PlanRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PlanRef call({String code, String name});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPlanRef.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPlanRef.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPlanRef.copyWith(...)` or call `instanceOfPlanRef.copyWith.fieldName(value)` for a single field.
 class _$PlanRefCWProxyImpl implements _$PlanRefCWProxy {
   const _$PlanRefCWProxyImpl(this._value);
 
   final PlanRef _value;
 
   @override
-  PlanRef code(String code) => this(code: code);
+  PlanRef code(String code) => call(code: code);
 
   @override
-  PlanRef name(String name) => this(name: name);
+  PlanRef name(String name) => call(name: name);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PlanRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PlanRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PlanRef call({
     Object? code = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
   }) {
     return PlanRef(
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -57,7 +62,8 @@ class _$PlanRefCWProxyImpl implements _$PlanRefCWProxy {
 }
 
 extension $PlanRefCopyWith on PlanRef {
-  /// Returns a callable class that can be used as follows: `instanceOfPlanRef.copyWith(...)` or like so:`instanceOfPlanRef.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPlanRef.copyWith(...)` or `instanceOfPlanRef.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PlanRefCWProxy get copyWith => _$PlanRefCWProxyImpl(this);
 }

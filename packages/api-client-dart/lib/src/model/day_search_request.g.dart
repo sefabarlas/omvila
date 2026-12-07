@@ -15,12 +15,14 @@ abstract class _$DaySearchRequestCWProxy {
 
   DaySearchRequest to(DateTime to);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DaySearchRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DaySearchRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DaySearchRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DaySearchRequest call({
     List<AppointmentItemRequest> items,
     bool? sameStaffForAll,
@@ -29,7 +31,8 @@ abstract class _$DaySearchRequestCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDaySearchRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDaySearchRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDaySearchRequest.copyWith(...)` or call `instanceOfDaySearchRequest.copyWith.fieldName(value)` for a single field.
 class _$DaySearchRequestCWProxyImpl implements _$DaySearchRequestCWProxy {
   const _$DaySearchRequestCWProxyImpl(this._value);
 
@@ -37,25 +40,27 @@ class _$DaySearchRequestCWProxyImpl implements _$DaySearchRequestCWProxy {
 
   @override
   DaySearchRequest items(List<AppointmentItemRequest> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   DaySearchRequest sameStaffForAll(bool? sameStaffForAll) =>
-      this(sameStaffForAll: sameStaffForAll);
+      call(sameStaffForAll: sameStaffForAll);
 
   @override
-  DaySearchRequest from(DateTime from) => this(from: from);
+  DaySearchRequest from(DateTime from) => call(from: from);
 
   @override
-  DaySearchRequest to(DateTime to) => this(to: to);
+  DaySearchRequest to(DateTime to) => call(to: to);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DaySearchRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DaySearchRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DaySearchRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DaySearchRequest call({
     Object? items = const $CopyWithPlaceholder(),
     Object? sameStaffForAll = const $CopyWithPlaceholder(),
@@ -63,7 +68,7 @@ class _$DaySearchRequestCWProxyImpl implements _$DaySearchRequestCWProxy {
     Object? to = const $CopyWithPlaceholder(),
   }) {
     return DaySearchRequest(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AppointmentItemRequest>,
@@ -71,11 +76,11 @@ class _$DaySearchRequestCWProxyImpl implements _$DaySearchRequestCWProxy {
           ? _value.sameStaffForAll
           // ignore: cast_nullable_to_non_nullable
           : sameStaffForAll as bool?,
-      from: from == const $CopyWithPlaceholder()
+      from: from == const $CopyWithPlaceholder() || from == null
           ? _value.from
           // ignore: cast_nullable_to_non_nullable
           : from as DateTime,
-      to: to == const $CopyWithPlaceholder()
+      to: to == const $CopyWithPlaceholder() || to == null
           ? _value.to
           // ignore: cast_nullable_to_non_nullable
           : to as DateTime,
@@ -84,7 +89,8 @@ class _$DaySearchRequestCWProxyImpl implements _$DaySearchRequestCWProxy {
 }
 
 extension $DaySearchRequestCopyWith on DaySearchRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfDaySearchRequest.copyWith(...)` or like so:`instanceOfDaySearchRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDaySearchRequest.copyWith(...)` or `instanceOfDaySearchRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DaySearchRequestCWProxy get copyWith => _$DaySearchRequestCWProxyImpl(this);
 }

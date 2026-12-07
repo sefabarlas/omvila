@@ -13,12 +13,14 @@ abstract class _$SlotSearchRequestCWProxy {
 
   SlotSearchRequest date(DateTime date);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SlotSearchRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SlotSearchRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SlotSearchRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SlotSearchRequest call({
     List<AppointmentItemRequest> items,
     bool? sameStaffForAll,
@@ -26,7 +28,8 @@ abstract class _$SlotSearchRequestCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSlotSearchRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSlotSearchRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSlotSearchRequest.copyWith(...)` or call `instanceOfSlotSearchRequest.copyWith.fieldName(value)` for a single field.
 class _$SlotSearchRequestCWProxyImpl implements _$SlotSearchRequestCWProxy {
   const _$SlotSearchRequestCWProxyImpl(this._value);
 
@@ -34,29 +37,31 @@ class _$SlotSearchRequestCWProxyImpl implements _$SlotSearchRequestCWProxy {
 
   @override
   SlotSearchRequest items(List<AppointmentItemRequest> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   SlotSearchRequest sameStaffForAll(bool? sameStaffForAll) =>
-      this(sameStaffForAll: sameStaffForAll);
+      call(sameStaffForAll: sameStaffForAll);
 
   @override
-  SlotSearchRequest date(DateTime date) => this(date: date);
+  SlotSearchRequest date(DateTime date) => call(date: date);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SlotSearchRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SlotSearchRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SlotSearchRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SlotSearchRequest call({
     Object? items = const $CopyWithPlaceholder(),
     Object? sameStaffForAll = const $CopyWithPlaceholder(),
     Object? date = const $CopyWithPlaceholder(),
   }) {
     return SlotSearchRequest(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AppointmentItemRequest>,
@@ -64,7 +69,7 @@ class _$SlotSearchRequestCWProxyImpl implements _$SlotSearchRequestCWProxy {
           ? _value.sameStaffForAll
           // ignore: cast_nullable_to_non_nullable
           : sameStaffForAll as bool?,
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
@@ -73,7 +78,8 @@ class _$SlotSearchRequestCWProxyImpl implements _$SlotSearchRequestCWProxy {
 }
 
 extension $SlotSearchRequestCopyWith on SlotSearchRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfSlotSearchRequest.copyWith(...)` or like so:`instanceOfSlotSearchRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSlotSearchRequest.copyWith(...)` or `instanceOfSlotSearchRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SlotSearchRequestCWProxy get copyWith =>
       _$SlotSearchRequestCWProxyImpl(this);

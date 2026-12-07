@@ -31,12 +31,14 @@ abstract class _$ReviewViewCWProxy {
 
   ReviewView reply(ReviewViewReply? reply);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ReviewView call({
     String id,
     String appointmentId,
@@ -53,57 +55,60 @@ abstract class _$ReviewViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfReviewView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfReviewView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfReviewView.copyWith(...)` or call `instanceOfReviewView.copyWith.fieldName(value)` for a single field.
 class _$ReviewViewCWProxyImpl implements _$ReviewViewCWProxy {
   const _$ReviewViewCWProxyImpl(this._value);
 
   final ReviewView _value;
 
   @override
-  ReviewView id(String id) => this(id: id);
+  ReviewView id(String id) => call(id: id);
 
   @override
   ReviewView appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
-  ReviewView branchId(String branchId) => this(branchId: branchId);
+  ReviewView branchId(String branchId) => call(branchId: branchId);
 
   @override
-  ReviewView rating(int rating) => this(rating: rating);
+  ReviewView rating(int rating) => call(rating: rating);
 
   @override
-  ReviewView comment(String? comment) => this(comment: comment);
+  ReviewView comment(String? comment) => call(comment: comment);
 
   @override
-  ReviewView customer(CustomerRef customer) => this(customer: customer);
+  ReviewView customer(CustomerRef customer) => call(customer: customer);
 
   @override
   ReviewView serviceNames(List<String> serviceNames) =>
-      this(serviceNames: serviceNames);
+      call(serviceNames: serviceNames);
 
   @override
-  ReviewView staffId(String? staffId) => this(staffId: staffId);
+  ReviewView staffId(String? staffId) => call(staffId: staffId);
 
   @override
-  ReviewView staffName(String? staffName) => this(staffName: staffName);
+  ReviewView staffName(String? staffName) => call(staffName: staffName);
 
   @override
-  ReviewView createdUtc(DateTime createdUtc) => this(createdUtc: createdUtc);
+  ReviewView createdUtc(DateTime createdUtc) => call(createdUtc: createdUtc);
 
   @override
-  ReviewView isPublished(bool isPublished) => this(isPublished: isPublished);
+  ReviewView isPublished(bool isPublished) => call(isPublished: isPublished);
 
   @override
-  ReviewView reply(ReviewViewReply? reply) => this(reply: reply);
+  ReviewView reply(ReviewViewReply? reply) => call(reply: reply);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ReviewView call({
     Object? id = const $CopyWithPlaceholder(),
     Object? appointmentId = const $CopyWithPlaceholder(),
@@ -119,19 +124,20 @@ class _$ReviewViewCWProxyImpl implements _$ReviewViewCWProxy {
     Object? reply = const $CopyWithPlaceholder(),
   }) {
     return ReviewView(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      rating: rating == const $CopyWithPlaceholder()
+      rating: rating == const $CopyWithPlaceholder() || rating == null
           ? _value.rating
           // ignore: cast_nullable_to_non_nullable
           : rating as int,
@@ -139,11 +145,12 @@ class _$ReviewViewCWProxyImpl implements _$ReviewViewCWProxy {
           ? _value.comment
           // ignore: cast_nullable_to_non_nullable
           : comment as String?,
-      customer: customer == const $CopyWithPlaceholder()
+      customer: customer == const $CopyWithPlaceholder() || customer == null
           ? _value.customer
           // ignore: cast_nullable_to_non_nullable
           : customer as CustomerRef,
-      serviceNames: serviceNames == const $CopyWithPlaceholder()
+      serviceNames:
+          serviceNames == const $CopyWithPlaceholder() || serviceNames == null
           ? _value.serviceNames
           // ignore: cast_nullable_to_non_nullable
           : serviceNames as List<String>,
@@ -155,11 +162,13 @@ class _$ReviewViewCWProxyImpl implements _$ReviewViewCWProxy {
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      createdUtc: createdUtc == const $CopyWithPlaceholder()
+      createdUtc:
+          createdUtc == const $CopyWithPlaceholder() || createdUtc == null
           ? _value.createdUtc
           // ignore: cast_nullable_to_non_nullable
           : createdUtc as DateTime,
-      isPublished: isPublished == const $CopyWithPlaceholder()
+      isPublished:
+          isPublished == const $CopyWithPlaceholder() || isPublished == null
           ? _value.isPublished
           // ignore: cast_nullable_to_non_nullable
           : isPublished as bool,
@@ -172,7 +181,8 @@ class _$ReviewViewCWProxyImpl implements _$ReviewViewCWProxy {
 }
 
 extension $ReviewViewCopyWith on ReviewView {
-  /// Returns a callable class that can be used as follows: `instanceOfReviewView.copyWith(...)` or like so:`instanceOfReviewView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfReviewView.copyWith(...)` or `instanceOfReviewView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ReviewViewCWProxy get copyWith => _$ReviewViewCWProxyImpl(this);
 }

@@ -11,19 +11,22 @@ abstract class _$PackageRedemptionRequestCWProxy {
 
   PackageRedemptionRequest customerPackageItemId(String customerPackageItemId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageRedemptionRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageRedemptionRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageRedemptionRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageRedemptionRequest call({
     String appointmentItemId,
     String customerPackageItemId,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageRedemptionRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageRedemptionRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageRedemptionRequest.copyWith(...)` or call `instanceOfPackageRedemptionRequest.copyWith.fieldName(value)` for a single field.
 class _$PackageRedemptionRequestCWProxyImpl
     implements _$PackageRedemptionRequestCWProxy {
   const _$PackageRedemptionRequestCWProxyImpl(this._value);
@@ -32,31 +35,36 @@ class _$PackageRedemptionRequestCWProxyImpl
 
   @override
   PackageRedemptionRequest appointmentItemId(String appointmentItemId) =>
-      this(appointmentItemId: appointmentItemId);
+      call(appointmentItemId: appointmentItemId);
 
   @override
   PackageRedemptionRequest customerPackageItemId(
     String customerPackageItemId,
-  ) => this(customerPackageItemId: customerPackageItemId);
+  ) => call(customerPackageItemId: customerPackageItemId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageRedemptionRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageRedemptionRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageRedemptionRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageRedemptionRequest call({
     Object? appointmentItemId = const $CopyWithPlaceholder(),
     Object? customerPackageItemId = const $CopyWithPlaceholder(),
   }) {
     return PackageRedemptionRequest(
-      appointmentItemId: appointmentItemId == const $CopyWithPlaceholder()
+      appointmentItemId:
+          appointmentItemId == const $CopyWithPlaceholder() ||
+              appointmentItemId == null
           ? _value.appointmentItemId
           // ignore: cast_nullable_to_non_nullable
           : appointmentItemId as String,
       customerPackageItemId:
-          customerPackageItemId == const $CopyWithPlaceholder()
+          customerPackageItemId == const $CopyWithPlaceholder() ||
+              customerPackageItemId == null
           ? _value.customerPackageItemId
           // ignore: cast_nullable_to_non_nullable
           : customerPackageItemId as String,
@@ -65,7 +73,8 @@ class _$PackageRedemptionRequestCWProxyImpl
 }
 
 extension $PackageRedemptionRequestCopyWith on PackageRedemptionRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageRedemptionRequest.copyWith(...)` or like so:`instanceOfPackageRedemptionRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageRedemptionRequest.copyWith(...)` or `instanceOfPackageRedemptionRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageRedemptionRequestCWProxy get copyWith =>
       _$PackageRedemptionRequestCWProxyImpl(this);

@@ -13,12 +13,14 @@ abstract class _$OnboardingChecklistCWProxy {
 
   OnboardingChecklist steps(List<OnboardingChecklistStepsInner> steps);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OnboardingChecklist(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OnboardingChecklist(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OnboardingChecklist(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   OnboardingChecklist call({
     int completedCount,
     int totalCount,
@@ -26,7 +28,8 @@ abstract class _$OnboardingChecklistCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfOnboardingChecklist.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfOnboardingChecklist.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfOnboardingChecklist.copyWith(...)` or call `instanceOfOnboardingChecklist.copyWith.fieldName(value)` for a single field.
 class _$OnboardingChecklistCWProxyImpl implements _$OnboardingChecklistCWProxy {
   const _$OnboardingChecklistCWProxyImpl(this._value);
 
@@ -34,38 +37,43 @@ class _$OnboardingChecklistCWProxyImpl implements _$OnboardingChecklistCWProxy {
 
   @override
   OnboardingChecklist completedCount(int completedCount) =>
-      this(completedCount: completedCount);
+      call(completedCount: completedCount);
 
   @override
   OnboardingChecklist totalCount(int totalCount) =>
-      this(totalCount: totalCount);
+      call(totalCount: totalCount);
 
   @override
   OnboardingChecklist steps(List<OnboardingChecklistStepsInner> steps) =>
-      this(steps: steps);
+      call(steps: steps);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OnboardingChecklist(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OnboardingChecklist(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OnboardingChecklist(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   OnboardingChecklist call({
     Object? completedCount = const $CopyWithPlaceholder(),
     Object? totalCount = const $CopyWithPlaceholder(),
     Object? steps = const $CopyWithPlaceholder(),
   }) {
     return OnboardingChecklist(
-      completedCount: completedCount == const $CopyWithPlaceholder()
+      completedCount:
+          completedCount == const $CopyWithPlaceholder() ||
+              completedCount == null
           ? _value.completedCount
           // ignore: cast_nullable_to_non_nullable
           : completedCount as int,
-      totalCount: totalCount == const $CopyWithPlaceholder()
+      totalCount:
+          totalCount == const $CopyWithPlaceholder() || totalCount == null
           ? _value.totalCount
           // ignore: cast_nullable_to_non_nullable
           : totalCount as int,
-      steps: steps == const $CopyWithPlaceholder()
+      steps: steps == const $CopyWithPlaceholder() || steps == null
           ? _value.steps
           // ignore: cast_nullable_to_non_nullable
           : steps as List<OnboardingChecklistStepsInner>,
@@ -74,7 +82,8 @@ class _$OnboardingChecklistCWProxyImpl implements _$OnboardingChecklistCWProxy {
 }
 
 extension $OnboardingChecklistCopyWith on OnboardingChecklist {
-  /// Returns a callable class that can be used as follows: `instanceOfOnboardingChecklist.copyWith(...)` or like so:`instanceOfOnboardingChecklist.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfOnboardingChecklist.copyWith(...)` or `instanceOfOnboardingChecklist.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$OnboardingChecklistCWProxy get copyWith =>
       _$OnboardingChecklistCWProxyImpl(this);

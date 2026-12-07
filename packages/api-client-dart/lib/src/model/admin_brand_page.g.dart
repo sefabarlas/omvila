@@ -13,12 +13,14 @@ abstract class _$AdminBrandPageCWProxy {
 
   AdminBrandPage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminBrandPage call({
     AdminBrandPageCounts counts,
     List<AdminBrandListItem> items,
@@ -26,39 +28,42 @@ abstract class _$AdminBrandPageCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminBrandPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminBrandPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminBrandPage.copyWith(...)` or call `instanceOfAdminBrandPage.copyWith.fieldName(value)` for a single field.
 class _$AdminBrandPageCWProxyImpl implements _$AdminBrandPageCWProxy {
   const _$AdminBrandPageCWProxyImpl(this._value);
 
   final AdminBrandPage _value;
 
   @override
-  AdminBrandPage counts(AdminBrandPageCounts counts) => this(counts: counts);
+  AdminBrandPage counts(AdminBrandPageCounts counts) => call(counts: counts);
 
   @override
-  AdminBrandPage items(List<AdminBrandListItem> items) => this(items: items);
+  AdminBrandPage items(List<AdminBrandListItem> items) => call(items: items);
 
   @override
-  AdminBrandPage nextCursor(String? nextCursor) => this(nextCursor: nextCursor);
+  AdminBrandPage nextCursor(String? nextCursor) => call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminBrandPage call({
     Object? counts = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandPage(
-      counts: counts == const $CopyWithPlaceholder()
+      counts: counts == const $CopyWithPlaceholder() || counts == null
           ? _value.counts
           // ignore: cast_nullable_to_non_nullable
           : counts as AdminBrandPageCounts,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AdminBrandListItem>,
@@ -71,7 +76,8 @@ class _$AdminBrandPageCWProxyImpl implements _$AdminBrandPageCWProxy {
 }
 
 extension $AdminBrandPageCopyWith on AdminBrandPage {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminBrandPage.copyWith(...)` or like so:`instanceOfAdminBrandPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminBrandPage.copyWith(...)` or `instanceOfAdminBrandPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminBrandPageCWProxy get copyWith => _$AdminBrandPageCWProxyImpl(this);
 }

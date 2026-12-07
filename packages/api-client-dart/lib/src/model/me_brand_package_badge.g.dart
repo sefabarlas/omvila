@@ -13,12 +13,14 @@ abstract class _$MeBrandPackageBadgeCWProxy {
 
   MeBrandPackageBadge remainingSessions(int remainingSessions);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrandPackageBadge(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrandPackageBadge(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrandPackageBadge(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeBrandPackageBadge call({
     String customerPackageId,
     String packageName,
@@ -26,7 +28,8 @@ abstract class _$MeBrandPackageBadgeCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeBrandPackageBadge.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeBrandPackageBadge.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeBrandPackageBadge.copyWith(...)` or call `instanceOfMeBrandPackageBadge.copyWith.fieldName(value)` for a single field.
 class _$MeBrandPackageBadgeCWProxyImpl implements _$MeBrandPackageBadgeCWProxy {
   const _$MeBrandPackageBadgeCWProxyImpl(this._value);
 
@@ -34,38 +37,45 @@ class _$MeBrandPackageBadgeCWProxyImpl implements _$MeBrandPackageBadgeCWProxy {
 
   @override
   MeBrandPackageBadge customerPackageId(String customerPackageId) =>
-      this(customerPackageId: customerPackageId);
+      call(customerPackageId: customerPackageId);
 
   @override
   MeBrandPackageBadge packageName(String packageName) =>
-      this(packageName: packageName);
+      call(packageName: packageName);
 
   @override
   MeBrandPackageBadge remainingSessions(int remainingSessions) =>
-      this(remainingSessions: remainingSessions);
+      call(remainingSessions: remainingSessions);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrandPackageBadge(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrandPackageBadge(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrandPackageBadge(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeBrandPackageBadge call({
     Object? customerPackageId = const $CopyWithPlaceholder(),
     Object? packageName = const $CopyWithPlaceholder(),
     Object? remainingSessions = const $CopyWithPlaceholder(),
   }) {
     return MeBrandPackageBadge(
-      customerPackageId: customerPackageId == const $CopyWithPlaceholder()
+      customerPackageId:
+          customerPackageId == const $CopyWithPlaceholder() ||
+              customerPackageId == null
           ? _value.customerPackageId
           // ignore: cast_nullable_to_non_nullable
           : customerPackageId as String,
-      packageName: packageName == const $CopyWithPlaceholder()
+      packageName:
+          packageName == const $CopyWithPlaceholder() || packageName == null
           ? _value.packageName
           // ignore: cast_nullable_to_non_nullable
           : packageName as String,
-      remainingSessions: remainingSessions == const $CopyWithPlaceholder()
+      remainingSessions:
+          remainingSessions == const $CopyWithPlaceholder() ||
+              remainingSessions == null
           ? _value.remainingSessions
           // ignore: cast_nullable_to_non_nullable
           : remainingSessions as int,
@@ -74,7 +84,8 @@ class _$MeBrandPackageBadgeCWProxyImpl implements _$MeBrandPackageBadgeCWProxy {
 }
 
 extension $MeBrandPackageBadgeCopyWith on MeBrandPackageBadge {
-  /// Returns a callable class that can be used as follows: `instanceOfMeBrandPackageBadge.copyWith(...)` or like so:`instanceOfMeBrandPackageBadge.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeBrandPackageBadge.copyWith(...)` or `instanceOfMeBrandPackageBadge.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeBrandPackageBadgeCWProxy get copyWith =>
       _$MeBrandPackageBadgeCWProxyImpl(this);

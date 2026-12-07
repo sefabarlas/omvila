@@ -29,12 +29,14 @@ abstract class _$TodayAppointmentCWProxy {
 
   TodayAppointment depositStatus(DepositStatus? depositStatus);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayAppointment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayAppointment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayAppointment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TodayAppointment call({
     String appointmentId,
     DateTime startUtc,
@@ -50,7 +52,8 @@ abstract class _$TodayAppointmentCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTodayAppointment.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTodayAppointment.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTodayAppointment.copyWith(...)` or call `instanceOfTodayAppointment.copyWith.fieldName(value)` for a single field.
 class _$TodayAppointmentCWProxyImpl implements _$TodayAppointmentCWProxy {
   const _$TodayAppointmentCWProxyImpl(this._value);
 
@@ -58,52 +61,54 @@ class _$TodayAppointmentCWProxyImpl implements _$TodayAppointmentCWProxy {
 
   @override
   TodayAppointment appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
-  TodayAppointment startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  TodayAppointment startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  TodayAppointment endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  TodayAppointment endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  TodayAppointment status(AppointmentStatus status) => this(status: status);
+  TodayAppointment status(AppointmentStatus status) => call(status: status);
 
   @override
   TodayAppointment displayStatus(DisplayStatus displayStatus) =>
-      this(displayStatus: displayStatus);
+      call(displayStatus: displayStatus);
 
   @override
   TodayAppointment customerName(String customerName) =>
-      this(customerName: customerName);
+      call(customerName: customerName);
 
   @override
   TodayAppointment isNewCustomer(bool isNewCustomer) =>
-      this(isNewCustomer: isNewCustomer);
+      call(isNewCustomer: isNewCustomer);
 
   @override
   TodayAppointment serviceSummary(String serviceSummary) =>
-      this(serviceSummary: serviceSummary);
+      call(serviceSummary: serviceSummary);
 
   @override
   TodayAppointment staffNames(List<String> staffNames) =>
-      this(staffNames: staffNames);
+      call(staffNames: staffNames);
 
   @override
   TodayAppointment holdExpiresUtc(DateTime? holdExpiresUtc) =>
-      this(holdExpiresUtc: holdExpiresUtc);
+      call(holdExpiresUtc: holdExpiresUtc);
 
   @override
   TodayAppointment depositStatus(DepositStatus? depositStatus) =>
-      this(depositStatus: depositStatus);
+      call(depositStatus: depositStatus);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TodayAppointment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TodayAppointment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TodayAppointment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TodayAppointment call({
     Object? appointmentId = const $CopyWithPlaceholder(),
     Object? startUtc = const $CopyWithPlaceholder(),
@@ -118,39 +123,46 @@ class _$TodayAppointmentCWProxyImpl implements _$TodayAppointmentCWProxy {
     Object? depositStatus = const $CopyWithPlaceholder(),
   }) {
     return TodayAppointment(
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as AppointmentStatus,
-      displayStatus: displayStatus == const $CopyWithPlaceholder()
+      displayStatus:
+          displayStatus == const $CopyWithPlaceholder() || displayStatus == null
           ? _value.displayStatus
           // ignore: cast_nullable_to_non_nullable
           : displayStatus as DisplayStatus,
-      customerName: customerName == const $CopyWithPlaceholder()
+      customerName:
+          customerName == const $CopyWithPlaceholder() || customerName == null
           ? _value.customerName
           // ignore: cast_nullable_to_non_nullable
           : customerName as String,
-      isNewCustomer: isNewCustomer == const $CopyWithPlaceholder()
+      isNewCustomer:
+          isNewCustomer == const $CopyWithPlaceholder() || isNewCustomer == null
           ? _value.isNewCustomer
           // ignore: cast_nullable_to_non_nullable
           : isNewCustomer as bool,
-      serviceSummary: serviceSummary == const $CopyWithPlaceholder()
+      serviceSummary:
+          serviceSummary == const $CopyWithPlaceholder() ||
+              serviceSummary == null
           ? _value.serviceSummary
           // ignore: cast_nullable_to_non_nullable
           : serviceSummary as String,
-      staffNames: staffNames == const $CopyWithPlaceholder()
+      staffNames:
+          staffNames == const $CopyWithPlaceholder() || staffNames == null
           ? _value.staffNames
           // ignore: cast_nullable_to_non_nullable
           : staffNames as List<String>,
@@ -167,7 +179,8 @@ class _$TodayAppointmentCWProxyImpl implements _$TodayAppointmentCWProxy {
 }
 
 extension $TodayAppointmentCopyWith on TodayAppointment {
-  /// Returns a callable class that can be used as follows: `instanceOfTodayAppointment.copyWith(...)` or like so:`instanceOfTodayAppointment.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTodayAppointment.copyWith(...)` or `instanceOfTodayAppointment.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TodayAppointmentCWProxy get copyWith => _$TodayAppointmentCWProxyImpl(this);
 }

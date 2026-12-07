@@ -17,12 +17,14 @@ abstract class _$CustomerDeletionPreviewActivePackagesInnerCWProxy {
     int remainingSessions,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerDeletionPreviewActivePackagesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerDeletionPreviewActivePackagesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerDeletionPreviewActivePackagesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerDeletionPreviewActivePackagesInner call({
     String customerPackageId,
     String packageName,
@@ -30,7 +32,8 @@ abstract class _$CustomerDeletionPreviewActivePackagesInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith(...)` or call `instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith.fieldName(value)` for a single field.
 class _$CustomerDeletionPreviewActivePackagesInnerCWProxyImpl
     implements _$CustomerDeletionPreviewActivePackagesInnerCWProxy {
   const _$CustomerDeletionPreviewActivePackagesInnerCWProxyImpl(this._value);
@@ -40,39 +43,46 @@ class _$CustomerDeletionPreviewActivePackagesInnerCWProxyImpl
   @override
   CustomerDeletionPreviewActivePackagesInner customerPackageId(
     String customerPackageId,
-  ) => this(customerPackageId: customerPackageId);
+  ) => call(customerPackageId: customerPackageId);
 
   @override
   CustomerDeletionPreviewActivePackagesInner packageName(String packageName) =>
-      this(packageName: packageName);
+      call(packageName: packageName);
 
   @override
   CustomerDeletionPreviewActivePackagesInner remainingSessions(
     int remainingSessions,
-  ) => this(remainingSessions: remainingSessions);
+  ) => call(remainingSessions: remainingSessions);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerDeletionPreviewActivePackagesInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerDeletionPreviewActivePackagesInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerDeletionPreviewActivePackagesInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerDeletionPreviewActivePackagesInner call({
     Object? customerPackageId = const $CopyWithPlaceholder(),
     Object? packageName = const $CopyWithPlaceholder(),
     Object? remainingSessions = const $CopyWithPlaceholder(),
   }) {
     return CustomerDeletionPreviewActivePackagesInner(
-      customerPackageId: customerPackageId == const $CopyWithPlaceholder()
+      customerPackageId:
+          customerPackageId == const $CopyWithPlaceholder() ||
+              customerPackageId == null
           ? _value.customerPackageId
           // ignore: cast_nullable_to_non_nullable
           : customerPackageId as String,
-      packageName: packageName == const $CopyWithPlaceholder()
+      packageName:
+          packageName == const $CopyWithPlaceholder() || packageName == null
           ? _value.packageName
           // ignore: cast_nullable_to_non_nullable
           : packageName as String,
-      remainingSessions: remainingSessions == const $CopyWithPlaceholder()
+      remainingSessions:
+          remainingSessions == const $CopyWithPlaceholder() ||
+              remainingSessions == null
           ? _value.remainingSessions
           // ignore: cast_nullable_to_non_nullable
           : remainingSessions as int,
@@ -82,7 +92,8 @@ class _$CustomerDeletionPreviewActivePackagesInnerCWProxyImpl
 
 extension $CustomerDeletionPreviewActivePackagesInnerCopyWith
     on CustomerDeletionPreviewActivePackagesInner {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith(...)` or like so:`instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith(...)` or `instanceOfCustomerDeletionPreviewActivePackagesInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerDeletionPreviewActivePackagesInnerCWProxy get copyWith =>
       _$CustomerDeletionPreviewActivePackagesInnerCWProxyImpl(this);

@@ -11,19 +11,22 @@ abstract class _$AppointmentCreatedCWProxy {
 
   AppointmentCreated skippedOccurrences(List<DateTime> skippedOccurrences);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentCreated(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentCreated(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentCreated(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AppointmentCreated call({
     AppointmentDetail appointment,
     List<DateTime> skippedOccurrences,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAppointmentCreated.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAppointmentCreated.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAppointmentCreated.copyWith(...)` or call `instanceOfAppointmentCreated.copyWith.fieldName(value)` for a single field.
 class _$AppointmentCreatedCWProxyImpl implements _$AppointmentCreatedCWProxy {
   const _$AppointmentCreatedCWProxyImpl(this._value);
 
@@ -31,29 +34,34 @@ class _$AppointmentCreatedCWProxyImpl implements _$AppointmentCreatedCWProxy {
 
   @override
   AppointmentCreated appointment(AppointmentDetail appointment) =>
-      this(appointment: appointment);
+      call(appointment: appointment);
 
   @override
   AppointmentCreated skippedOccurrences(List<DateTime> skippedOccurrences) =>
-      this(skippedOccurrences: skippedOccurrences);
+      call(skippedOccurrences: skippedOccurrences);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AppointmentCreated(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AppointmentCreated(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AppointmentCreated(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AppointmentCreated call({
     Object? appointment = const $CopyWithPlaceholder(),
     Object? skippedOccurrences = const $CopyWithPlaceholder(),
   }) {
     return AppointmentCreated(
-      appointment: appointment == const $CopyWithPlaceholder()
+      appointment:
+          appointment == const $CopyWithPlaceholder() || appointment == null
           ? _value.appointment
           // ignore: cast_nullable_to_non_nullable
           : appointment as AppointmentDetail,
-      skippedOccurrences: skippedOccurrences == const $CopyWithPlaceholder()
+      skippedOccurrences:
+          skippedOccurrences == const $CopyWithPlaceholder() ||
+              skippedOccurrences == null
           ? _value.skippedOccurrences
           // ignore: cast_nullable_to_non_nullable
           : skippedOccurrences as List<DateTime>,
@@ -62,7 +70,8 @@ class _$AppointmentCreatedCWProxyImpl implements _$AppointmentCreatedCWProxy {
 }
 
 extension $AppointmentCreatedCopyWith on AppointmentCreated {
-  /// Returns a callable class that can be used as follows: `instanceOfAppointmentCreated.copyWith(...)` or like so:`instanceOfAppointmentCreated.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAppointmentCreated.copyWith(...)` or `instanceOfAppointmentCreated.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AppointmentCreatedCWProxy get copyWith =>
       _$AppointmentCreatedCWProxyImpl(this);

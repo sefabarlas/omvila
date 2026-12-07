@@ -11,44 +11,49 @@ abstract class _$GalleryPhotoCWProxy {
 
   GalleryPhoto url(String url);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `GalleryPhoto(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GalleryPhoto(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// GalleryPhoto(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   GalleryPhoto call({String id, String url});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfGalleryPhoto.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfGalleryPhoto.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfGalleryPhoto.copyWith(...)` or call `instanceOfGalleryPhoto.copyWith.fieldName(value)` for a single field.
 class _$GalleryPhotoCWProxyImpl implements _$GalleryPhotoCWProxy {
   const _$GalleryPhotoCWProxyImpl(this._value);
 
   final GalleryPhoto _value;
 
   @override
-  GalleryPhoto id(String id) => this(id: id);
+  GalleryPhoto id(String id) => call(id: id);
 
   @override
-  GalleryPhoto url(String url) => this(url: url);
+  GalleryPhoto url(String url) => call(url: url);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `GalleryPhoto(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `GalleryPhoto(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// GalleryPhoto(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   GalleryPhoto call({
     Object? id = const $CopyWithPlaceholder(),
     Object? url = const $CopyWithPlaceholder(),
   }) {
     return GalleryPhoto(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      url: url == const $CopyWithPlaceholder()
+      url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
           : url as String,
@@ -57,7 +62,8 @@ class _$GalleryPhotoCWProxyImpl implements _$GalleryPhotoCWProxy {
 }
 
 extension $GalleryPhotoCopyWith on GalleryPhoto {
-  /// Returns a callable class that can be used as follows: `instanceOfGalleryPhoto.copyWith(...)` or like so:`instanceOfGalleryPhoto.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfGalleryPhoto.copyWith(...)` or `instanceOfGalleryPhoto.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$GalleryPhotoCWProxy get copyWith => _$GalleryPhotoCWProxyImpl(this);
 }

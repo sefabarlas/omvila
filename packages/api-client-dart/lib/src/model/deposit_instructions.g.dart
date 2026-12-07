@@ -19,12 +19,14 @@ abstract class _$DepositInstructionsCWProxy {
 
   DepositInstructions dueUtc(DateTime dueUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositInstructions(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositInstructions(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositInstructions(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DepositInstructions call({
     String accountHolderName,
     String? bankName,
@@ -35,7 +37,8 @@ abstract class _$DepositInstructionsCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDepositInstructions.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDepositInstructions.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDepositInstructions.copyWith(...)` or call `instanceOfDepositInstructions.copyWith.fieldName(value)` for a single field.
 class _$DepositInstructionsCWProxyImpl implements _$DepositInstructionsCWProxy {
   const _$DepositInstructionsCWProxyImpl(this._value);
 
@@ -43,31 +46,33 @@ class _$DepositInstructionsCWProxyImpl implements _$DepositInstructionsCWProxy {
 
   @override
   DepositInstructions accountHolderName(String accountHolderName) =>
-      this(accountHolderName: accountHolderName);
+      call(accountHolderName: accountHolderName);
 
   @override
-  DepositInstructions bankName(String? bankName) => this(bankName: bankName);
+  DepositInstructions bankName(String? bankName) => call(bankName: bankName);
 
   @override
-  DepositInstructions iban(String iban) => this(iban: iban);
+  DepositInstructions iban(String iban) => call(iban: iban);
 
   @override
-  DepositInstructions amount(Money amount) => this(amount: amount);
+  DepositInstructions amount(Money amount) => call(amount: amount);
 
   @override
   DepositInstructions transferCode(String transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
-  DepositInstructions dueUtc(DateTime dueUtc) => this(dueUtc: dueUtc);
+  DepositInstructions dueUtc(DateTime dueUtc) => call(dueUtc: dueUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositInstructions(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositInstructions(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositInstructions(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DepositInstructions call({
     Object? accountHolderName = const $CopyWithPlaceholder(),
     Object? bankName = const $CopyWithPlaceholder(),
@@ -77,7 +82,9 @@ class _$DepositInstructionsCWProxyImpl implements _$DepositInstructionsCWProxy {
     Object? dueUtc = const $CopyWithPlaceholder(),
   }) {
     return DepositInstructions(
-      accountHolderName: accountHolderName == const $CopyWithPlaceholder()
+      accountHolderName:
+          accountHolderName == const $CopyWithPlaceholder() ||
+              accountHolderName == null
           ? _value.accountHolderName
           // ignore: cast_nullable_to_non_nullable
           : accountHolderName as String,
@@ -85,19 +92,20 @@ class _$DepositInstructionsCWProxyImpl implements _$DepositInstructionsCWProxy {
           ? _value.bankName
           // ignore: cast_nullable_to_non_nullable
           : bankName as String?,
-      iban: iban == const $CopyWithPlaceholder()
+      iban: iban == const $CopyWithPlaceholder() || iban == null
           ? _value.iban
           // ignore: cast_nullable_to_non_nullable
           : iban as String,
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
-      transferCode: transferCode == const $CopyWithPlaceholder()
+      transferCode:
+          transferCode == const $CopyWithPlaceholder() || transferCode == null
           ? _value.transferCode
           // ignore: cast_nullable_to_non_nullable
           : transferCode as String,
-      dueUtc: dueUtc == const $CopyWithPlaceholder()
+      dueUtc: dueUtc == const $CopyWithPlaceholder() || dueUtc == null
           ? _value.dueUtc
           // ignore: cast_nullable_to_non_nullable
           : dueUtc as DateTime,
@@ -106,7 +114,8 @@ class _$DepositInstructionsCWProxyImpl implements _$DepositInstructionsCWProxy {
 }
 
 extension $DepositInstructionsCopyWith on DepositInstructions {
-  /// Returns a callable class that can be used as follows: `instanceOfDepositInstructions.copyWith(...)` or like so:`instanceOfDepositInstructions.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDepositInstructions.copyWith(...)` or `instanceOfDepositInstructions.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DepositInstructionsCWProxy get copyWith =>
       _$DepositInstructionsCWProxyImpl(this);

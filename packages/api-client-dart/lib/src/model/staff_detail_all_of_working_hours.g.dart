@@ -11,16 +11,19 @@ abstract class _$StaffDetailAllOfWorkingHoursCWProxy {
 
   StaffDetailAllOfWorkingHours hours(WeeklyHours hours);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffDetailAllOfWorkingHours(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffDetailAllOfWorkingHours(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffDetailAllOfWorkingHours(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   StaffDetailAllOfWorkingHours call({String branchId, WeeklyHours hours});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfStaffDetailAllOfWorkingHours.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfStaffDetailAllOfWorkingHours.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfStaffDetailAllOfWorkingHours.copyWith(...)` or call `instanceOfStaffDetailAllOfWorkingHours.copyWith.fieldName(value)` for a single field.
 class _$StaffDetailAllOfWorkingHoursCWProxyImpl
     implements _$StaffDetailAllOfWorkingHoursCWProxy {
   const _$StaffDetailAllOfWorkingHoursCWProxyImpl(this._value);
@@ -29,28 +32,30 @@ class _$StaffDetailAllOfWorkingHoursCWProxyImpl
 
   @override
   StaffDetailAllOfWorkingHours branchId(String branchId) =>
-      this(branchId: branchId);
+      call(branchId: branchId);
 
   @override
-  StaffDetailAllOfWorkingHours hours(WeeklyHours hours) => this(hours: hours);
+  StaffDetailAllOfWorkingHours hours(WeeklyHours hours) => call(hours: hours);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `StaffDetailAllOfWorkingHours(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffDetailAllOfWorkingHours(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// StaffDetailAllOfWorkingHours(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   StaffDetailAllOfWorkingHours call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? hours = const $CopyWithPlaceholder(),
   }) {
     return StaffDetailAllOfWorkingHours(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      hours: hours == const $CopyWithPlaceholder()
+      hours: hours == const $CopyWithPlaceholder() || hours == null
           ? _value.hours
           // ignore: cast_nullable_to_non_nullable
           : hours as WeeklyHours,
@@ -60,7 +65,8 @@ class _$StaffDetailAllOfWorkingHoursCWProxyImpl
 
 extension $StaffDetailAllOfWorkingHoursCopyWith
     on StaffDetailAllOfWorkingHours {
-  /// Returns a callable class that can be used as follows: `instanceOfStaffDetailAllOfWorkingHours.copyWith(...)` or like so:`instanceOfStaffDetailAllOfWorkingHours.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfStaffDetailAllOfWorkingHours.copyWith(...)` or `instanceOfStaffDetailAllOfWorkingHours.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$StaffDetailAllOfWorkingHoursCWProxy get copyWith =>
       _$StaffDetailAllOfWorkingHoursCWProxyImpl(this);

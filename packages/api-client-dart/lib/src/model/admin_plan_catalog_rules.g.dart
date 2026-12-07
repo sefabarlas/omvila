@@ -13,12 +13,14 @@ abstract class _$AdminPlanCatalogRulesCWProxy {
 
   AdminPlanCatalogRules trialCredits(int? trialCredits);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanCatalogRules(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanCatalogRules(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanCatalogRules(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPlanCatalogRules call({
     int trialDays,
     int pastDueGraceDays,
@@ -26,7 +28,8 @@ abstract class _$AdminPlanCatalogRulesCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPlanCatalogRules.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPlanCatalogRules.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPlanCatalogRules.copyWith(...)` or call `instanceOfAdminPlanCatalogRules.copyWith.fieldName(value)` for a single field.
 class _$AdminPlanCatalogRulesCWProxyImpl
     implements _$AdminPlanCatalogRulesCWProxy {
   const _$AdminPlanCatalogRulesCWProxyImpl(this._value);
@@ -34,34 +37,38 @@ class _$AdminPlanCatalogRulesCWProxyImpl
   final AdminPlanCatalogRules _value;
 
   @override
-  AdminPlanCatalogRules trialDays(int trialDays) => this(trialDays: trialDays);
+  AdminPlanCatalogRules trialDays(int trialDays) => call(trialDays: trialDays);
 
   @override
   AdminPlanCatalogRules pastDueGraceDays(int pastDueGraceDays) =>
-      this(pastDueGraceDays: pastDueGraceDays);
+      call(pastDueGraceDays: pastDueGraceDays);
 
   @override
   AdminPlanCatalogRules trialCredits(int? trialCredits) =>
-      this(trialCredits: trialCredits);
+      call(trialCredits: trialCredits);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanCatalogRules(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanCatalogRules(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanCatalogRules(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPlanCatalogRules call({
     Object? trialDays = const $CopyWithPlaceholder(),
     Object? pastDueGraceDays = const $CopyWithPlaceholder(),
     Object? trialCredits = const $CopyWithPlaceholder(),
   }) {
     return AdminPlanCatalogRules(
-      trialDays: trialDays == const $CopyWithPlaceholder()
+      trialDays: trialDays == const $CopyWithPlaceholder() || trialDays == null
           ? _value.trialDays
           // ignore: cast_nullable_to_non_nullable
           : trialDays as int,
-      pastDueGraceDays: pastDueGraceDays == const $CopyWithPlaceholder()
+      pastDueGraceDays:
+          pastDueGraceDays == const $CopyWithPlaceholder() ||
+              pastDueGraceDays == null
           ? _value.pastDueGraceDays
           // ignore: cast_nullable_to_non_nullable
           : pastDueGraceDays as int,
@@ -74,7 +81,8 @@ class _$AdminPlanCatalogRulesCWProxyImpl
 }
 
 extension $AdminPlanCatalogRulesCopyWith on AdminPlanCatalogRules {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPlanCatalogRules.copyWith(...)` or like so:`instanceOfAdminPlanCatalogRules.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPlanCatalogRules.copyWith(...)` or `instanceOfAdminPlanCatalogRules.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPlanCatalogRulesCWProxy get copyWith =>
       _$AdminPlanCatalogRulesCWProxyImpl(this);

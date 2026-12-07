@@ -11,19 +11,22 @@ abstract class _$SubscriptionInvoicePageCWProxy {
 
   SubscriptionInvoicePage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionInvoicePage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionInvoicePage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionInvoicePage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SubscriptionInvoicePage call({
     List<SubscriptionInvoice> items,
     String? nextCursor,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSubscriptionInvoicePage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSubscriptionInvoicePage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSubscriptionInvoicePage.copyWith(...)` or call `instanceOfSubscriptionInvoicePage.copyWith.fieldName(value)` for a single field.
 class _$SubscriptionInvoicePageCWProxyImpl
     implements _$SubscriptionInvoicePageCWProxy {
   const _$SubscriptionInvoicePageCWProxyImpl(this._value);
@@ -32,25 +35,27 @@ class _$SubscriptionInvoicePageCWProxyImpl
 
   @override
   SubscriptionInvoicePage items(List<SubscriptionInvoice> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   SubscriptionInvoicePage nextCursor(String? nextCursor) =>
-      this(nextCursor: nextCursor);
+      call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionInvoicePage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionInvoicePage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionInvoicePage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SubscriptionInvoicePage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return SubscriptionInvoicePage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<SubscriptionInvoice>,
@@ -63,7 +68,8 @@ class _$SubscriptionInvoicePageCWProxyImpl
 }
 
 extension $SubscriptionInvoicePageCopyWith on SubscriptionInvoicePage {
-  /// Returns a callable class that can be used as follows: `instanceOfSubscriptionInvoicePage.copyWith(...)` or like so:`instanceOfSubscriptionInvoicePage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSubscriptionInvoicePage.copyWith(...)` or `instanceOfSubscriptionInvoicePage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SubscriptionInvoicePageCWProxy get copyWith =>
       _$SubscriptionInvoicePageCWProxyImpl(this);

@@ -25,12 +25,14 @@ abstract class _$PublicAppointmentDepositCWProxy {
 
   PublicAppointmentDeposit instructions(DepositInstructions? instructions);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentDeposit(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentDeposit(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentDeposit(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicAppointmentDeposit call({
     Money required_,
     DepositStatus status,
@@ -44,7 +46,8 @@ abstract class _$PublicAppointmentDepositCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicAppointmentDeposit.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicAppointmentDeposit.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicAppointmentDeposit.copyWith(...)` or call `instanceOfPublicAppointmentDeposit.copyWith.fieldName(value)` for a single field.
 class _$PublicAppointmentDepositCWProxyImpl
     implements _$PublicAppointmentDepositCWProxy {
   const _$PublicAppointmentDepositCWProxyImpl(this._value);
@@ -53,46 +56,48 @@ class _$PublicAppointmentDepositCWProxyImpl
 
   @override
   PublicAppointmentDeposit required_(Money required_) =>
-      this(required_: required_);
+      call(required_: required_);
 
   @override
-  PublicAppointmentDeposit status(DepositStatus status) => this(status: status);
+  PublicAppointmentDeposit status(DepositStatus status) => call(status: status);
 
   @override
   PublicAppointmentDeposit transferCode(String? transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   PublicAppointmentDeposit customerReportedUtc(DateTime? customerReportedUtc) =>
-      this(customerReportedUtc: customerReportedUtc);
+      call(customerReportedUtc: customerReportedUtc);
 
   @override
   PublicAppointmentDeposit receivedUtc(DateTime? receivedUtc) =>
-      this(receivedUtc: receivedUtc);
+      call(receivedUtc: receivedUtc);
 
   @override
   PublicAppointmentDeposit remindedUtc(DateTime? remindedUtc) =>
-      this(remindedUtc: remindedUtc);
+      call(remindedUtc: remindedUtc);
 
   @override
   PublicAppointmentDeposit refundedUtc(DateTime? refundedUtc) =>
-      this(refundedUtc: refundedUtc);
+      call(refundedUtc: refundedUtc);
 
   @override
   PublicAppointmentDeposit refundedAmount(Money? refundedAmount) =>
-      this(refundedAmount: refundedAmount);
+      call(refundedAmount: refundedAmount);
 
   @override
   PublicAppointmentDeposit instructions(DepositInstructions? instructions) =>
-      this(instructions: instructions);
+      call(instructions: instructions);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentDeposit(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentDeposit(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentDeposit(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicAppointmentDeposit call({
     Object? required_ = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
@@ -105,11 +110,11 @@ class _$PublicAppointmentDepositCWProxyImpl
     Object? instructions = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointmentDeposit(
-      required_: required_ == const $CopyWithPlaceholder()
+      required_: required_ == const $CopyWithPlaceholder() || required_ == null
           ? _value.required_
           // ignore: cast_nullable_to_non_nullable
           : required_ as Money,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as DepositStatus,
@@ -146,7 +151,8 @@ class _$PublicAppointmentDepositCWProxyImpl
 }
 
 extension $PublicAppointmentDepositCopyWith on PublicAppointmentDeposit {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicAppointmentDeposit.copyWith(...)` or like so:`instanceOfPublicAppointmentDeposit.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicAppointmentDeposit.copyWith(...)` or `instanceOfPublicAppointmentDeposit.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicAppointmentDepositCWProxy get copyWith =>
       _$PublicAppointmentDepositCWProxyImpl(this);

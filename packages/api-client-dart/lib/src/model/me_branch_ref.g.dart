@@ -13,52 +13,57 @@ abstract class _$MeBranchRefCWProxy {
 
   MeBranchRef district(String district);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBranchRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBranchRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBranchRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeBranchRef call({String id, String name, String district});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeBranchRef.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeBranchRef.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeBranchRef.copyWith(...)` or call `instanceOfMeBranchRef.copyWith.fieldName(value)` for a single field.
 class _$MeBranchRefCWProxyImpl implements _$MeBranchRefCWProxy {
   const _$MeBranchRefCWProxyImpl(this._value);
 
   final MeBranchRef _value;
 
   @override
-  MeBranchRef id(String id) => this(id: id);
+  MeBranchRef id(String id) => call(id: id);
 
   @override
-  MeBranchRef name(String name) => this(name: name);
+  MeBranchRef name(String name) => call(name: name);
 
   @override
-  MeBranchRef district(String district) => this(district: district);
+  MeBranchRef district(String district) => call(district: district);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBranchRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBranchRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBranchRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeBranchRef call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
     Object? district = const $CopyWithPlaceholder(),
   }) {
     return MeBranchRef(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      district: district == const $CopyWithPlaceholder()
+      district: district == const $CopyWithPlaceholder() || district == null
           ? _value.district
           // ignore: cast_nullable_to_non_nullable
           : district as String,
@@ -67,7 +72,8 @@ class _$MeBranchRefCWProxyImpl implements _$MeBranchRefCWProxy {
 }
 
 extension $MeBranchRefCopyWith on MeBranchRef {
-  /// Returns a callable class that can be used as follows: `instanceOfMeBranchRef.copyWith(...)` or like so:`instanceOfMeBranchRef.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeBranchRef.copyWith(...)` or `instanceOfMeBranchRef.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeBranchRefCWProxy get copyWith => _$MeBranchRefCWProxyImpl(this);
 }

@@ -21,12 +21,14 @@ abstract class _$PrivacySettingsCWProxy {
 
   PrivacySettings version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PrivacySettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PrivacySettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PrivacySettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PrivacySettings call({
     PrivacyNoticeMode noticeMode,
     PrivacySettingsStandardNotice standardNotice,
@@ -38,7 +40,8 @@ abstract class _$PrivacySettingsCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPrivacySettings.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPrivacySettings.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPrivacySettings.copyWith(...)` or call `instanceOfPrivacySettings.copyWith.fieldName(value)` for a single field.
 class _$PrivacySettingsCWProxyImpl implements _$PrivacySettingsCWProxy {
   const _$PrivacySettingsCWProxyImpl(this._value);
 
@@ -46,39 +49,41 @@ class _$PrivacySettingsCWProxyImpl implements _$PrivacySettingsCWProxy {
 
   @override
   PrivacySettings noticeMode(PrivacyNoticeMode noticeMode) =>
-      this(noticeMode: noticeMode);
+      call(noticeMode: noticeMode);
 
   @override
   PrivacySettings standardNotice(
     PrivacySettingsStandardNotice standardNotice,
-  ) => this(standardNotice: standardNotice);
+  ) => call(standardNotice: standardNotice);
 
   @override
   PrivacySettings customNoticeText(String? customNoticeText) =>
-      this(customNoticeText: customNoticeText);
+      call(customNoticeText: customNoticeText);
 
   @override
   PrivacySettings customNoticeUpdatedUtc(DateTime? customNoticeUpdatedUtc) =>
-      this(customNoticeUpdatedUtc: customNoticeUpdatedUtc);
+      call(customNoticeUpdatedUtc: customNoticeUpdatedUtc);
 
   @override
   PrivacySettings transactionRetentionYears(int transactionRetentionYears) =>
-      this(transactionRetentionYears: transactionRetentionYears);
+      call(transactionRetentionYears: transactionRetentionYears);
 
   @override
   PrivacySettings allowedRetentionYears(List<int> allowedRetentionYears) =>
-      this(allowedRetentionYears: allowedRetentionYears);
+      call(allowedRetentionYears: allowedRetentionYears);
 
   @override
-  PrivacySettings version(String version) => this(version: version);
+  PrivacySettings version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PrivacySettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PrivacySettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PrivacySettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PrivacySettings call({
     Object? noticeMode = const $CopyWithPlaceholder(),
     Object? standardNotice = const $CopyWithPlaceholder(),
@@ -89,11 +94,14 @@ class _$PrivacySettingsCWProxyImpl implements _$PrivacySettingsCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return PrivacySettings(
-      noticeMode: noticeMode == const $CopyWithPlaceholder()
+      noticeMode:
+          noticeMode == const $CopyWithPlaceholder() || noticeMode == null
           ? _value.noticeMode
           // ignore: cast_nullable_to_non_nullable
           : noticeMode as PrivacyNoticeMode,
-      standardNotice: standardNotice == const $CopyWithPlaceholder()
+      standardNotice:
+          standardNotice == const $CopyWithPlaceholder() ||
+              standardNotice == null
           ? _value.standardNotice
           // ignore: cast_nullable_to_non_nullable
           : standardNotice as PrivacySettingsStandardNotice,
@@ -107,16 +115,18 @@ class _$PrivacySettingsCWProxyImpl implements _$PrivacySettingsCWProxy {
           // ignore: cast_nullable_to_non_nullable
           : customNoticeUpdatedUtc as DateTime?,
       transactionRetentionYears:
-          transactionRetentionYears == const $CopyWithPlaceholder()
+          transactionRetentionYears == const $CopyWithPlaceholder() ||
+              transactionRetentionYears == null
           ? _value.transactionRetentionYears
           // ignore: cast_nullable_to_non_nullable
           : transactionRetentionYears as int,
       allowedRetentionYears:
-          allowedRetentionYears == const $CopyWithPlaceholder()
+          allowedRetentionYears == const $CopyWithPlaceholder() ||
+              allowedRetentionYears == null
           ? _value.allowedRetentionYears
           // ignore: cast_nullable_to_non_nullable
           : allowedRetentionYears as List<int>,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -125,7 +135,8 @@ class _$PrivacySettingsCWProxyImpl implements _$PrivacySettingsCWProxy {
 }
 
 extension $PrivacySettingsCopyWith on PrivacySettings {
-  /// Returns a callable class that can be used as follows: `instanceOfPrivacySettings.copyWith(...)` or like so:`instanceOfPrivacySettings.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPrivacySettings.copyWith(...)` or `instanceOfPrivacySettings.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PrivacySettingsCWProxy get copyWith => _$PrivacySettingsCWProxyImpl(this);
 }

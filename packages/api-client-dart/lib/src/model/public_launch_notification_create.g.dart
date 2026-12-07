@@ -13,12 +13,14 @@ abstract class _$PublicLaunchNotificationCreateCWProxy {
 
   PublicLaunchNotificationCreate consentVersion(String? consentVersion);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicLaunchNotificationCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicLaunchNotificationCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicLaunchNotificationCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicLaunchNotificationCreate call({
     String email,
     bool consent,
@@ -26,7 +28,8 @@ abstract class _$PublicLaunchNotificationCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicLaunchNotificationCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicLaunchNotificationCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicLaunchNotificationCreate.copyWith(...)` or call `instanceOfPublicLaunchNotificationCreate.copyWith.fieldName(value)` for a single field.
 class _$PublicLaunchNotificationCreateCWProxyImpl
     implements _$PublicLaunchNotificationCreateCWProxy {
   const _$PublicLaunchNotificationCreateCWProxyImpl(this._value);
@@ -34,34 +37,36 @@ class _$PublicLaunchNotificationCreateCWProxyImpl
   final PublicLaunchNotificationCreate _value;
 
   @override
-  PublicLaunchNotificationCreate email(String email) => this(email: email);
+  PublicLaunchNotificationCreate email(String email) => call(email: email);
 
   @override
   PublicLaunchNotificationCreate consent(bool consent) =>
-      this(consent: consent);
+      call(consent: consent);
 
   @override
   PublicLaunchNotificationCreate consentVersion(String? consentVersion) =>
-      this(consentVersion: consentVersion);
+      call(consentVersion: consentVersion);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicLaunchNotificationCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicLaunchNotificationCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicLaunchNotificationCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicLaunchNotificationCreate call({
     Object? email = const $CopyWithPlaceholder(),
     Object? consent = const $CopyWithPlaceholder(),
     Object? consentVersion = const $CopyWithPlaceholder(),
   }) {
     return PublicLaunchNotificationCreate(
-      email: email == const $CopyWithPlaceholder()
+      email: email == const $CopyWithPlaceholder() || email == null
           ? _value.email
           // ignore: cast_nullable_to_non_nullable
           : email as String,
-      consent: consent == const $CopyWithPlaceholder()
+      consent: consent == const $CopyWithPlaceholder() || consent == null
           ? _value.consent
           // ignore: cast_nullable_to_non_nullable
           : consent as bool,
@@ -75,7 +80,8 @@ class _$PublicLaunchNotificationCreateCWProxyImpl
 
 extension $PublicLaunchNotificationCreateCopyWith
     on PublicLaunchNotificationCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicLaunchNotificationCreate.copyWith(...)` or like so:`instanceOfPublicLaunchNotificationCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicLaunchNotificationCreate.copyWith(...)` or `instanceOfPublicLaunchNotificationCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicLaunchNotificationCreateCWProxy get copyWith =>
       _$PublicLaunchNotificationCreateCWProxyImpl(this);

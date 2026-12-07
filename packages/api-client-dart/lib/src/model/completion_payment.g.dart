@@ -11,16 +11,19 @@ abstract class _$CompletionPaymentCWProxy {
 
   CompletionPayment amount(Money amount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CompletionPayment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CompletionPayment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CompletionPayment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CompletionPayment call({CollectedPaymentMethod method, Money amount});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCompletionPayment.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCompletionPayment.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCompletionPayment.copyWith(...)` or call `instanceOfCompletionPayment.copyWith.fieldName(value)` for a single field.
 class _$CompletionPaymentCWProxyImpl implements _$CompletionPaymentCWProxy {
   const _$CompletionPaymentCWProxyImpl(this._value);
 
@@ -28,28 +31,30 @@ class _$CompletionPaymentCWProxyImpl implements _$CompletionPaymentCWProxy {
 
   @override
   CompletionPayment method(CollectedPaymentMethod method) =>
-      this(method: method);
+      call(method: method);
 
   @override
-  CompletionPayment amount(Money amount) => this(amount: amount);
+  CompletionPayment amount(Money amount) => call(amount: amount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CompletionPayment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CompletionPayment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CompletionPayment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CompletionPayment call({
     Object? method = const $CopyWithPlaceholder(),
     Object? amount = const $CopyWithPlaceholder(),
   }) {
     return CompletionPayment(
-      method: method == const $CopyWithPlaceholder()
+      method: method == const $CopyWithPlaceholder() || method == null
           ? _value.method
           // ignore: cast_nullable_to_non_nullable
           : method as CollectedPaymentMethod,
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
@@ -58,7 +63,8 @@ class _$CompletionPaymentCWProxyImpl implements _$CompletionPaymentCWProxy {
 }
 
 extension $CompletionPaymentCopyWith on CompletionPayment {
-  /// Returns a callable class that can be used as follows: `instanceOfCompletionPayment.copyWith(...)` or like so:`instanceOfCompletionPayment.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCompletionPayment.copyWith(...)` or `instanceOfCompletionPayment.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CompletionPaymentCWProxy get copyWith =>
       _$CompletionPaymentCWProxyImpl(this);

@@ -27,12 +27,14 @@ abstract class _$PackageSessionUsageViewCWProxy {
     PackageSessionUsageViewRevertReasonEnum? revertReason,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageSessionUsageView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageSessionUsageView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageSessionUsageView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageSessionUsageView call({
     String usageId,
     String appointmentId,
@@ -46,7 +48,8 @@ abstract class _$PackageSessionUsageViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageSessionUsageView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageSessionUsageView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageSessionUsageView.copyWith(...)` or call `instanceOfPackageSessionUsageView.copyWith.fieldName(value)` for a single field.
 class _$PackageSessionUsageViewCWProxyImpl
     implements _$PackageSessionUsageViewCWProxy {
   const _$PackageSessionUsageViewCWProxyImpl(this._value);
@@ -54,46 +57,48 @@ class _$PackageSessionUsageViewCWProxyImpl
   final PackageSessionUsageView _value;
 
   @override
-  PackageSessionUsageView usageId(String usageId) => this(usageId: usageId);
+  PackageSessionUsageView usageId(String usageId) => call(usageId: usageId);
 
   @override
   PackageSessionUsageView appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   PackageSessionUsageView serviceName(String serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
   PackageSessionUsageView staffName(String? staffName) =>
-      this(staffName: staffName);
+      call(staffName: staffName);
 
   @override
   PackageSessionUsageView appointmentStartUtc(DateTime appointmentStartUtc) =>
-      this(appointmentStartUtc: appointmentStartUtc);
+      call(appointmentStartUtc: appointmentStartUtc);
 
   @override
-  PackageSessionUsageView usedUtc(DateTime usedUtc) => this(usedUtc: usedUtc);
+  PackageSessionUsageView usedUtc(DateTime usedUtc) => call(usedUtc: usedUtc);
 
   @override
-  PackageSessionUsageView isNoShow(bool isNoShow) => this(isNoShow: isNoShow);
+  PackageSessionUsageView isNoShow(bool isNoShow) => call(isNoShow: isNoShow);
 
   @override
   PackageSessionUsageView revertedUtc(DateTime? revertedUtc) =>
-      this(revertedUtc: revertedUtc);
+      call(revertedUtc: revertedUtc);
 
   @override
   PackageSessionUsageView revertReason(
     PackageSessionUsageViewRevertReasonEnum? revertReason,
-  ) => this(revertReason: revertReason);
+  ) => call(revertReason: revertReason);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageSessionUsageView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageSessionUsageView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageSessionUsageView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageSessionUsageView call({
     Object? usageId = const $CopyWithPlaceholder(),
     Object? appointmentId = const $CopyWithPlaceholder(),
@@ -106,15 +111,17 @@ class _$PackageSessionUsageViewCWProxyImpl
     Object? revertReason = const $CopyWithPlaceholder(),
   }) {
     return PackageSessionUsageView(
-      usageId: usageId == const $CopyWithPlaceholder()
+      usageId: usageId == const $CopyWithPlaceholder() || usageId == null
           ? _value.usageId
           // ignore: cast_nullable_to_non_nullable
           : usageId as String,
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
-      serviceName: serviceName == const $CopyWithPlaceholder()
+      serviceName:
+          serviceName == const $CopyWithPlaceholder() || serviceName == null
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as String,
@@ -122,15 +129,17 @@ class _$PackageSessionUsageViewCWProxyImpl
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      appointmentStartUtc: appointmentStartUtc == const $CopyWithPlaceholder()
+      appointmentStartUtc:
+          appointmentStartUtc == const $CopyWithPlaceholder() ||
+              appointmentStartUtc == null
           ? _value.appointmentStartUtc
           // ignore: cast_nullable_to_non_nullable
           : appointmentStartUtc as DateTime,
-      usedUtc: usedUtc == const $CopyWithPlaceholder()
+      usedUtc: usedUtc == const $CopyWithPlaceholder() || usedUtc == null
           ? _value.usedUtc
           // ignore: cast_nullable_to_non_nullable
           : usedUtc as DateTime,
-      isNoShow: isNoShow == const $CopyWithPlaceholder()
+      isNoShow: isNoShow == const $CopyWithPlaceholder() || isNoShow == null
           ? _value.isNoShow
           // ignore: cast_nullable_to_non_nullable
           : isNoShow as bool,
@@ -147,7 +156,8 @@ class _$PackageSessionUsageViewCWProxyImpl
 }
 
 extension $PackageSessionUsageViewCopyWith on PackageSessionUsageView {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageSessionUsageView.copyWith(...)` or like so:`instanceOfPackageSessionUsageView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageSessionUsageView.copyWith(...)` or `instanceOfPackageSessionUsageView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageSessionUsageViewCWProxy get copyWith =>
       _$PackageSessionUsageViewCWProxyImpl(this);

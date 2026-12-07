@@ -33,12 +33,14 @@ abstract class _$MyNotificationPreferencesCWProxy {
 
   MyNotificationPreferences version(String? version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyNotificationPreferences(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyNotificationPreferences(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyNotificationPreferences(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MyNotificationPreferences call({
     bool newOnlineAppointment,
     bool cancellationAndReschedule,
@@ -54,7 +56,8 @@ abstract class _$MyNotificationPreferencesCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMyNotificationPreferences.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMyNotificationPreferences.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMyNotificationPreferences.copyWith(...)` or call `instanceOfMyNotificationPreferences.copyWith.fieldName(value)` for a single field.
 class _$MyNotificationPreferencesCWProxyImpl
     implements _$MyNotificationPreferencesCWProxy {
   const _$MyNotificationPreferencesCWProxyImpl(this._value);
@@ -63,57 +66,59 @@ class _$MyNotificationPreferencesCWProxyImpl
 
   @override
   MyNotificationPreferences newOnlineAppointment(bool newOnlineAppointment) =>
-      this(newOnlineAppointment: newOnlineAppointment);
+      call(newOnlineAppointment: newOnlineAppointment);
 
   @override
   MyNotificationPreferences cancellationAndReschedule(
     bool cancellationAndReschedule,
-  ) => this(cancellationAndReschedule: cancellationAndReschedule);
+  ) => call(cancellationAndReschedule: cancellationAndReschedule);
 
   @override
   MyNotificationPreferences customerCheckedIn(bool customerCheckedIn) =>
-      this(customerCheckedIn: customerCheckedIn);
+      call(customerCheckedIn: customerCheckedIn);
 
   @override
   MyNotificationPreferences walkInQueue(bool walkInQueue) =>
-      this(walkInQueue: walkInQueue);
+      call(walkInQueue: walkInQueue);
 
   @override
   MyNotificationPreferences newReview(bool newReview) =>
-      this(newReview: newReview);
+      call(newReview: newReview);
 
   @override
   MyNotificationPreferences dailySummary(bool dailySummary) =>
-      this(dailySummary: dailySummary);
+      call(dailySummary: dailySummary);
 
   @override
   MyNotificationPreferences dailySummaryLocalTime(
     String? dailySummaryLocalTime,
-  ) => this(dailySummaryLocalTime: dailySummaryLocalTime);
+  ) => call(dailySummaryLocalTime: dailySummaryLocalTime);
 
   @override
   MyNotificationPreferences quietHoursEnabled(bool quietHoursEnabled) =>
-      this(quietHoursEnabled: quietHoursEnabled);
+      call(quietHoursEnabled: quietHoursEnabled);
 
   @override
   MyNotificationPreferences quietHoursStartLocal(
     String? quietHoursStartLocal,
-  ) => this(quietHoursStartLocal: quietHoursStartLocal);
+  ) => call(quietHoursStartLocal: quietHoursStartLocal);
 
   @override
   MyNotificationPreferences quietHoursEndLocal(String? quietHoursEndLocal) =>
-      this(quietHoursEndLocal: quietHoursEndLocal);
+      call(quietHoursEndLocal: quietHoursEndLocal);
 
   @override
-  MyNotificationPreferences version(String? version) => this(version: version);
+  MyNotificationPreferences version(String? version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyNotificationPreferences(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyNotificationPreferences(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyNotificationPreferences(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MyNotificationPreferences call({
     Object? newOnlineAppointment = const $CopyWithPlaceholder(),
     Object? cancellationAndReschedule = const $CopyWithPlaceholder(),
@@ -128,28 +133,35 @@ class _$MyNotificationPreferencesCWProxyImpl
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return MyNotificationPreferences(
-      newOnlineAppointment: newOnlineAppointment == const $CopyWithPlaceholder()
+      newOnlineAppointment:
+          newOnlineAppointment == const $CopyWithPlaceholder() ||
+              newOnlineAppointment == null
           ? _value.newOnlineAppointment
           // ignore: cast_nullable_to_non_nullable
           : newOnlineAppointment as bool,
       cancellationAndReschedule:
-          cancellationAndReschedule == const $CopyWithPlaceholder()
+          cancellationAndReschedule == const $CopyWithPlaceholder() ||
+              cancellationAndReschedule == null
           ? _value.cancellationAndReschedule
           // ignore: cast_nullable_to_non_nullable
           : cancellationAndReschedule as bool,
-      customerCheckedIn: customerCheckedIn == const $CopyWithPlaceholder()
+      customerCheckedIn:
+          customerCheckedIn == const $CopyWithPlaceholder() ||
+              customerCheckedIn == null
           ? _value.customerCheckedIn
           // ignore: cast_nullable_to_non_nullable
           : customerCheckedIn as bool,
-      walkInQueue: walkInQueue == const $CopyWithPlaceholder()
+      walkInQueue:
+          walkInQueue == const $CopyWithPlaceholder() || walkInQueue == null
           ? _value.walkInQueue
           // ignore: cast_nullable_to_non_nullable
           : walkInQueue as bool,
-      newReview: newReview == const $CopyWithPlaceholder()
+      newReview: newReview == const $CopyWithPlaceholder() || newReview == null
           ? _value.newReview
           // ignore: cast_nullable_to_non_nullable
           : newReview as bool,
-      dailySummary: dailySummary == const $CopyWithPlaceholder()
+      dailySummary:
+          dailySummary == const $CopyWithPlaceholder() || dailySummary == null
           ? _value.dailySummary
           // ignore: cast_nullable_to_non_nullable
           : dailySummary as bool,
@@ -158,7 +170,9 @@ class _$MyNotificationPreferencesCWProxyImpl
           ? _value.dailySummaryLocalTime
           // ignore: cast_nullable_to_non_nullable
           : dailySummaryLocalTime as String?,
-      quietHoursEnabled: quietHoursEnabled == const $CopyWithPlaceholder()
+      quietHoursEnabled:
+          quietHoursEnabled == const $CopyWithPlaceholder() ||
+              quietHoursEnabled == null
           ? _value.quietHoursEnabled
           // ignore: cast_nullable_to_non_nullable
           : quietHoursEnabled as bool,
@@ -179,7 +193,8 @@ class _$MyNotificationPreferencesCWProxyImpl
 }
 
 extension $MyNotificationPreferencesCopyWith on MyNotificationPreferences {
-  /// Returns a callable class that can be used as follows: `instanceOfMyNotificationPreferences.copyWith(...)` or like so:`instanceOfMyNotificationPreferences.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMyNotificationPreferences.copyWith(...)` or `instanceOfMyNotificationPreferences.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MyNotificationPreferencesCWProxy get copyWith =>
       _$MyNotificationPreferencesCWProxyImpl(this);

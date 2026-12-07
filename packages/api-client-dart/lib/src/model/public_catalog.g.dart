@@ -23,12 +23,14 @@ abstract class _$PublicCatalogCWProxy {
 
   PublicCatalog staff(List<PublicCatalogStaffInner> staff);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalog(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalog(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalog(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicCatalog call({
     String branchId,
     String timeZone,
@@ -41,48 +43,51 @@ abstract class _$PublicCatalogCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicCatalog.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicCatalog.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicCatalog.copyWith(...)` or call `instanceOfPublicCatalog.copyWith.fieldName(value)` for a single field.
 class _$PublicCatalogCWProxyImpl implements _$PublicCatalogCWProxy {
   const _$PublicCatalogCWProxyImpl(this._value);
 
   final PublicCatalog _value;
 
   @override
-  PublicCatalog branchId(String branchId) => this(branchId: branchId);
+  PublicCatalog branchId(String branchId) => call(branchId: branchId);
 
   @override
-  PublicCatalog timeZone(String timeZone) => this(timeZone: timeZone);
+  PublicCatalog timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
   PublicCatalog allowStaffSelection(bool allowStaffSelection) =>
-      this(allowStaffSelection: allowStaffSelection);
+      call(allowStaffSelection: allowStaffSelection);
 
   @override
   PublicCatalog allowAnyStaffOption(bool allowAnyStaffOption) =>
-      this(allowAnyStaffOption: allowAnyStaffOption);
+      call(allowAnyStaffOption: allowAnyStaffOption);
 
   @override
-  PublicCatalog priceNote(String? priceNote) => this(priceNote: priceNote);
+  PublicCatalog priceNote(String? priceNote) => call(priceNote: priceNote);
 
   @override
   PublicCatalog categories(List<PublicCatalogCategoriesInner> categories) =>
-      this(categories: categories);
+      call(categories: categories);
 
   @override
   PublicCatalog services(List<PublicCatalogServicesInner> services) =>
-      this(services: services);
+      call(services: services);
 
   @override
   PublicCatalog staff(List<PublicCatalogStaffInner> staff) =>
-      this(staff: staff);
+      call(staff: staff);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicCatalog(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicCatalog(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicCatalog(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicCatalog call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? timeZone = const $CopyWithPlaceholder(),
@@ -94,19 +99,23 @@ class _$PublicCatalogCWProxyImpl implements _$PublicCatalogCWProxy {
     Object? staff = const $CopyWithPlaceholder(),
   }) {
     return PublicCatalog(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      allowStaffSelection: allowStaffSelection == const $CopyWithPlaceholder()
+      allowStaffSelection:
+          allowStaffSelection == const $CopyWithPlaceholder() ||
+              allowStaffSelection == null
           ? _value.allowStaffSelection
           // ignore: cast_nullable_to_non_nullable
           : allowStaffSelection as bool,
-      allowAnyStaffOption: allowAnyStaffOption == const $CopyWithPlaceholder()
+      allowAnyStaffOption:
+          allowAnyStaffOption == const $CopyWithPlaceholder() ||
+              allowAnyStaffOption == null
           ? _value.allowAnyStaffOption
           // ignore: cast_nullable_to_non_nullable
           : allowAnyStaffOption as bool,
@@ -114,15 +123,16 @@ class _$PublicCatalogCWProxyImpl implements _$PublicCatalogCWProxy {
           ? _value.priceNote
           // ignore: cast_nullable_to_non_nullable
           : priceNote as String?,
-      categories: categories == const $CopyWithPlaceholder()
+      categories:
+          categories == const $CopyWithPlaceholder() || categories == null
           ? _value.categories
           // ignore: cast_nullable_to_non_nullable
           : categories as List<PublicCatalogCategoriesInner>,
-      services: services == const $CopyWithPlaceholder()
+      services: services == const $CopyWithPlaceholder() || services == null
           ? _value.services
           // ignore: cast_nullable_to_non_nullable
           : services as List<PublicCatalogServicesInner>,
-      staff: staff == const $CopyWithPlaceholder()
+      staff: staff == const $CopyWithPlaceholder() || staff == null
           ? _value.staff
           // ignore: cast_nullable_to_non_nullable
           : staff as List<PublicCatalogStaffInner>,
@@ -131,7 +141,8 @@ class _$PublicCatalogCWProxyImpl implements _$PublicCatalogCWProxy {
 }
 
 extension $PublicCatalogCopyWith on PublicCatalog {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicCatalog.copyWith(...)` or like so:`instanceOfPublicCatalog.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicCatalog.copyWith(...)` or `instanceOfPublicCatalog.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicCatalogCWProxy get copyWith => _$PublicCatalogCWProxyImpl(this);
 }

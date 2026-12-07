@@ -15,12 +15,14 @@ abstract class _$CashDayTransferCWProxy {
 
   CashDayTransfer otherAmount(Money otherAmount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDayTransfer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDayTransfer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDayTransfer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CashDayTransfer call({
     Money amount,
     int count,
@@ -29,33 +31,36 @@ abstract class _$CashDayTransferCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCashDayTransfer.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCashDayTransfer.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCashDayTransfer.copyWith(...)` or call `instanceOfCashDayTransfer.copyWith.fieldName(value)` for a single field.
 class _$CashDayTransferCWProxyImpl implements _$CashDayTransferCWProxy {
   const _$CashDayTransferCWProxyImpl(this._value);
 
   final CashDayTransfer _value;
 
   @override
-  CashDayTransfer amount(Money amount) => this(amount: amount);
+  CashDayTransfer amount(Money amount) => call(amount: amount);
 
   @override
-  CashDayTransfer count(int count) => this(count: count);
+  CashDayTransfer count(int count) => call(count: count);
 
   @override
   CashDayTransfer depositAmount(Money depositAmount) =>
-      this(depositAmount: depositAmount);
+      call(depositAmount: depositAmount);
 
   @override
   CashDayTransfer otherAmount(Money otherAmount) =>
-      this(otherAmount: otherAmount);
+      call(otherAmount: otherAmount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CashDayTransfer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CashDayTransfer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CashDayTransfer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CashDayTransfer call({
     Object? amount = const $CopyWithPlaceholder(),
     Object? count = const $CopyWithPlaceholder(),
@@ -63,19 +68,21 @@ class _$CashDayTransferCWProxyImpl implements _$CashDayTransferCWProxy {
     Object? otherAmount = const $CopyWithPlaceholder(),
   }) {
     return CashDayTransfer(
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
-      depositAmount: depositAmount == const $CopyWithPlaceholder()
+      depositAmount:
+          depositAmount == const $CopyWithPlaceholder() || depositAmount == null
           ? _value.depositAmount
           // ignore: cast_nullable_to_non_nullable
           : depositAmount as Money,
-      otherAmount: otherAmount == const $CopyWithPlaceholder()
+      otherAmount:
+          otherAmount == const $CopyWithPlaceholder() || otherAmount == null
           ? _value.otherAmount
           // ignore: cast_nullable_to_non_nullable
           : otherAmount as Money,
@@ -84,7 +91,8 @@ class _$CashDayTransferCWProxyImpl implements _$CashDayTransferCWProxy {
 }
 
 extension $CashDayTransferCopyWith on CashDayTransfer {
-  /// Returns a callable class that can be used as follows: `instanceOfCashDayTransfer.copyWith(...)` or like so:`instanceOfCashDayTransfer.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCashDayTransfer.copyWith(...)` or `instanceOfCashDayTransfer.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CashDayTransferCWProxy get copyWith => _$CashDayTransferCWProxyImpl(this);
 }

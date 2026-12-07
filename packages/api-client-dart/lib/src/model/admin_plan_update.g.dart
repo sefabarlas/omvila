@@ -31,12 +31,14 @@ abstract class _$AdminPlanUpdateCWProxy {
 
   AdminPlanUpdate isActive(bool isActive);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPlanUpdate call({
     String code,
     String name,
@@ -53,61 +55,64 @@ abstract class _$AdminPlanUpdateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPlanUpdate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPlanUpdate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPlanUpdate.copyWith(...)` or call `instanceOfAdminPlanUpdate.copyWith.fieldName(value)` for a single field.
 class _$AdminPlanUpdateCWProxyImpl implements _$AdminPlanUpdateCWProxy {
   const _$AdminPlanUpdateCWProxyImpl(this._value);
 
   final AdminPlanUpdate _value;
 
   @override
-  AdminPlanUpdate code(String code) => this(code: code);
+  AdminPlanUpdate code(String code) => call(code: code);
 
   @override
-  AdminPlanUpdate name(String name) => this(name: name);
+  AdminPlanUpdate name(String name) => call(name: name);
 
   @override
   AdminPlanUpdate description(String? description) =>
-      this(description: description);
+      call(description: description);
 
   @override
   AdminPlanUpdate monthlyPrice(Money? monthlyPrice) =>
-      this(monthlyPrice: monthlyPrice);
+      call(monthlyPrice: monthlyPrice);
 
   @override
   AdminPlanUpdate yearlyPrice(Money? yearlyPrice) =>
-      this(yearlyPrice: yearlyPrice);
+      call(yearlyPrice: yearlyPrice);
 
   @override
   AdminPlanUpdate includedBranchCount(int? includedBranchCount) =>
-      this(includedBranchCount: includedBranchCount);
+      call(includedBranchCount: includedBranchCount);
 
   @override
   AdminPlanUpdate extraBranchPrice(Money? extraBranchPrice) =>
-      this(extraBranchPrice: extraBranchPrice);
+      call(extraBranchPrice: extraBranchPrice);
 
   @override
-  AdminPlanUpdate staffLimit(int? staffLimit) => this(staffLimit: staffLimit);
+  AdminPlanUpdate staffLimit(int? staffLimit) => call(staffLimit: staffLimit);
 
   @override
   AdminPlanUpdate includedSmsCredits(int? includedSmsCredits) =>
-      this(includedSmsCredits: includedSmsCredits);
+      call(includedSmsCredits: includedSmsCredits);
 
   @override
-  AdminPlanUpdate features(PlanFeatures features) => this(features: features);
+  AdminPlanUpdate features(PlanFeatures features) => call(features: features);
 
   @override
-  AdminPlanUpdate isPublic(bool isPublic) => this(isPublic: isPublic);
+  AdminPlanUpdate isPublic(bool isPublic) => call(isPublic: isPublic);
 
   @override
-  AdminPlanUpdate isActive(bool isActive) => this(isActive: isActive);
+  AdminPlanUpdate isActive(bool isActive) => call(isActive: isActive);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlanUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlanUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlanUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPlanUpdate call({
     Object? code = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -123,11 +128,11 @@ class _$AdminPlanUpdateCWProxyImpl implements _$AdminPlanUpdateCWProxy {
     Object? isActive = const $CopyWithPlaceholder(),
   }) {
     return AdminPlanUpdate(
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -159,15 +164,15 @@ class _$AdminPlanUpdateCWProxyImpl implements _$AdminPlanUpdateCWProxy {
           ? _value.includedSmsCredits
           // ignore: cast_nullable_to_non_nullable
           : includedSmsCredits as int?,
-      features: features == const $CopyWithPlaceholder()
+      features: features == const $CopyWithPlaceholder() || features == null
           ? _value.features
           // ignore: cast_nullable_to_non_nullable
           : features as PlanFeatures,
-      isPublic: isPublic == const $CopyWithPlaceholder()
+      isPublic: isPublic == const $CopyWithPlaceholder() || isPublic == null
           ? _value.isPublic
           // ignore: cast_nullable_to_non_nullable
           : isPublic as bool,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
@@ -176,7 +181,8 @@ class _$AdminPlanUpdateCWProxyImpl implements _$AdminPlanUpdateCWProxy {
 }
 
 extension $AdminPlanUpdateCopyWith on AdminPlanUpdate {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPlanUpdate.copyWith(...)` or like so:`instanceOfAdminPlanUpdate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPlanUpdate.copyWith(...)` or `instanceOfAdminPlanUpdate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPlanUpdateCWProxy get copyWith => _$AdminPlanUpdateCWProxyImpl(this);
 }

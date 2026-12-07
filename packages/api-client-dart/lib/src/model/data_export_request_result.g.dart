@@ -17,12 +17,14 @@ abstract class _$DataExportRequestResultCWProxy {
 
   DataExportRequestResult linkExpiresUtc(DateTime? linkExpiresUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DataExportRequestResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DataExportRequestResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DataExportRequestResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DataExportRequestResult call({
     String exportId,
     DataExportRequestResultStatusEnum status,
@@ -32,7 +34,8 @@ abstract class _$DataExportRequestResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDataExportRequestResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDataExportRequestResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDataExportRequestResult.copyWith(...)` or call `instanceOfDataExportRequestResult.copyWith.fieldName(value)` for a single field.
 class _$DataExportRequestResultCWProxyImpl
     implements _$DataExportRequestResultCWProxy {
   const _$DataExportRequestResultCWProxyImpl(this._value);
@@ -40,31 +43,33 @@ class _$DataExportRequestResultCWProxyImpl
   final DataExportRequestResult _value;
 
   @override
-  DataExportRequestResult exportId(String exportId) => this(exportId: exportId);
+  DataExportRequestResult exportId(String exportId) => call(exportId: exportId);
 
   @override
   DataExportRequestResult status(DataExportRequestResultStatusEnum status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   DataExportRequestResult requestedUtc(DateTime requestedUtc) =>
-      this(requestedUtc: requestedUtc);
+      call(requestedUtc: requestedUtc);
 
   @override
   DataExportRequestResult emailMasked(String emailMasked) =>
-      this(emailMasked: emailMasked);
+      call(emailMasked: emailMasked);
 
   @override
   DataExportRequestResult linkExpiresUtc(DateTime? linkExpiresUtc) =>
-      this(linkExpiresUtc: linkExpiresUtc);
+      call(linkExpiresUtc: linkExpiresUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DataExportRequestResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DataExportRequestResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DataExportRequestResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DataExportRequestResult call({
     Object? exportId = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
@@ -73,19 +78,21 @@ class _$DataExportRequestResultCWProxyImpl
     Object? linkExpiresUtc = const $CopyWithPlaceholder(),
   }) {
     return DataExportRequestResult(
-      exportId: exportId == const $CopyWithPlaceholder()
+      exportId: exportId == const $CopyWithPlaceholder() || exportId == null
           ? _value.exportId
           // ignore: cast_nullable_to_non_nullable
           : exportId as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as DataExportRequestResultStatusEnum,
-      requestedUtc: requestedUtc == const $CopyWithPlaceholder()
+      requestedUtc:
+          requestedUtc == const $CopyWithPlaceholder() || requestedUtc == null
           ? _value.requestedUtc
           // ignore: cast_nullable_to_non_nullable
           : requestedUtc as DateTime,
-      emailMasked: emailMasked == const $CopyWithPlaceholder()
+      emailMasked:
+          emailMasked == const $CopyWithPlaceholder() || emailMasked == null
           ? _value.emailMasked
           // ignore: cast_nullable_to_non_nullable
           : emailMasked as String,
@@ -98,7 +105,8 @@ class _$DataExportRequestResultCWProxyImpl
 }
 
 extension $DataExportRequestResultCopyWith on DataExportRequestResult {
-  /// Returns a callable class that can be used as follows: `instanceOfDataExportRequestResult.copyWith(...)` or like so:`instanceOfDataExportRequestResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDataExportRequestResult.copyWith(...)` or `instanceOfDataExportRequestResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DataExportRequestResultCWProxy get copyWith =>
       _$DataExportRequestResultCWProxyImpl(this);

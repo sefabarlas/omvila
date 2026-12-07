@@ -19,12 +19,14 @@ abstract class _$PackageOverviewCWProxy {
 
   PackageOverview usageRatePercent(num? usageRatePercent);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageOverview call({
     int activeCustomerPackages,
     int remainingSessions,
@@ -35,7 +37,8 @@ abstract class _$PackageOverviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageOverview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageOverview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageOverview.copyWith(...)` or call `instanceOfPackageOverview.copyWith.fieldName(value)` for a single field.
 class _$PackageOverviewCWProxyImpl implements _$PackageOverviewCWProxy {
   const _$PackageOverviewCWProxyImpl(this._value);
 
@@ -43,35 +46,37 @@ class _$PackageOverviewCWProxyImpl implements _$PackageOverviewCWProxy {
 
   @override
   PackageOverview activeCustomerPackages(int activeCustomerPackages) =>
-      this(activeCustomerPackages: activeCustomerPackages);
+      call(activeCustomerPackages: activeCustomerPackages);
 
   @override
   PackageOverview remainingSessions(int remainingSessions) =>
-      this(remainingSessions: remainingSessions);
+      call(remainingSessions: remainingSessions);
 
   @override
   PackageOverview soldThisMonth(int soldThisMonth) =>
-      this(soldThisMonth: soldThisMonth);
+      call(soldThisMonth: soldThisMonth);
 
   @override
   PackageOverview soldThisMonthAmount(Money soldThisMonthAmount) =>
-      this(soldThisMonthAmount: soldThisMonthAmount);
+      call(soldThisMonthAmount: soldThisMonthAmount);
 
   @override
   PackageOverview expiringSoon(int expiringSoon) =>
-      this(expiringSoon: expiringSoon);
+      call(expiringSoon: expiringSoon);
 
   @override
   PackageOverview usageRatePercent(num? usageRatePercent) =>
-      this(usageRatePercent: usageRatePercent);
+      call(usageRatePercent: usageRatePercent);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageOverview call({
     Object? activeCustomerPackages = const $CopyWithPlaceholder(),
     Object? remainingSessions = const $CopyWithPlaceholder(),
@@ -82,23 +87,30 @@ class _$PackageOverviewCWProxyImpl implements _$PackageOverviewCWProxy {
   }) {
     return PackageOverview(
       activeCustomerPackages:
-          activeCustomerPackages == const $CopyWithPlaceholder()
+          activeCustomerPackages == const $CopyWithPlaceholder() ||
+              activeCustomerPackages == null
           ? _value.activeCustomerPackages
           // ignore: cast_nullable_to_non_nullable
           : activeCustomerPackages as int,
-      remainingSessions: remainingSessions == const $CopyWithPlaceholder()
+      remainingSessions:
+          remainingSessions == const $CopyWithPlaceholder() ||
+              remainingSessions == null
           ? _value.remainingSessions
           // ignore: cast_nullable_to_non_nullable
           : remainingSessions as int,
-      soldThisMonth: soldThisMonth == const $CopyWithPlaceholder()
+      soldThisMonth:
+          soldThisMonth == const $CopyWithPlaceholder() || soldThisMonth == null
           ? _value.soldThisMonth
           // ignore: cast_nullable_to_non_nullable
           : soldThisMonth as int,
-      soldThisMonthAmount: soldThisMonthAmount == const $CopyWithPlaceholder()
+      soldThisMonthAmount:
+          soldThisMonthAmount == const $CopyWithPlaceholder() ||
+              soldThisMonthAmount == null
           ? _value.soldThisMonthAmount
           // ignore: cast_nullable_to_non_nullable
           : soldThisMonthAmount as Money,
-      expiringSoon: expiringSoon == const $CopyWithPlaceholder()
+      expiringSoon:
+          expiringSoon == const $CopyWithPlaceholder() || expiringSoon == null
           ? _value.expiringSoon
           // ignore: cast_nullable_to_non_nullable
           : expiringSoon as int,
@@ -111,7 +123,8 @@ class _$PackageOverviewCWProxyImpl implements _$PackageOverviewCWProxy {
 }
 
 extension $PackageOverviewCopyWith on PackageOverview {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageOverview.copyWith(...)` or like so:`instanceOfPackageOverview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageOverview.copyWith(...)` or `instanceOfPackageOverview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageOverviewCWProxy get copyWith => _$PackageOverviewCWProxyImpl(this);
 }

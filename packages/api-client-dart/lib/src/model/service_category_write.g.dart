@@ -13,16 +13,19 @@ abstract class _$ServiceCategoryWriteCWProxy {
 
   ServiceCategoryWrite isActive(bool? isActive);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ServiceCategoryWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServiceCategoryWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ServiceCategoryWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ServiceCategoryWrite call({String name, int? sortOrder, bool? isActive});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfServiceCategoryWrite.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfServiceCategoryWrite.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfServiceCategoryWrite.copyWith(...)` or call `instanceOfServiceCategoryWrite.copyWith.fieldName(value)` for a single field.
 class _$ServiceCategoryWriteCWProxyImpl
     implements _$ServiceCategoryWriteCWProxy {
   const _$ServiceCategoryWriteCWProxyImpl(this._value);
@@ -30,28 +33,30 @@ class _$ServiceCategoryWriteCWProxyImpl
   final ServiceCategoryWrite _value;
 
   @override
-  ServiceCategoryWrite name(String name) => this(name: name);
+  ServiceCategoryWrite name(String name) => call(name: name);
 
   @override
-  ServiceCategoryWrite sortOrder(int? sortOrder) => this(sortOrder: sortOrder);
+  ServiceCategoryWrite sortOrder(int? sortOrder) => call(sortOrder: sortOrder);
 
   @override
-  ServiceCategoryWrite isActive(bool? isActive) => this(isActive: isActive);
+  ServiceCategoryWrite isActive(bool? isActive) => call(isActive: isActive);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ServiceCategoryWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServiceCategoryWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ServiceCategoryWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ServiceCategoryWrite call({
     Object? name = const $CopyWithPlaceholder(),
     Object? sortOrder = const $CopyWithPlaceholder(),
     Object? isActive = const $CopyWithPlaceholder(),
   }) {
     return ServiceCategoryWrite(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -68,7 +73,8 @@ class _$ServiceCategoryWriteCWProxyImpl
 }
 
 extension $ServiceCategoryWriteCopyWith on ServiceCategoryWrite {
-  /// Returns a callable class that can be used as follows: `instanceOfServiceCategoryWrite.copyWith(...)` or like so:`instanceOfServiceCategoryWrite.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfServiceCategoryWrite.copyWith(...)` or `instanceOfServiceCategoryWrite.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ServiceCategoryWriteCWProxy get copyWith =>
       _$ServiceCategoryWriteCWProxyImpl(this);

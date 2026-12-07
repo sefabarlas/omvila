@@ -13,12 +13,14 @@ abstract class _$BankTransactionImportResultErrorsInnerCWProxy {
 
   BankTransactionImportResultErrorsInner code(String code);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankTransactionImportResultErrorsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankTransactionImportResultErrorsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankTransactionImportResultErrorsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BankTransactionImportResultErrorsInner call({
     int rowNumber,
     String column,
@@ -26,7 +28,8 @@ abstract class _$BankTransactionImportResultErrorsInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBankTransactionImportResultErrorsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBankTransactionImportResultErrorsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBankTransactionImportResultErrorsInner.copyWith(...)` or call `instanceOfBankTransactionImportResultErrorsInner.copyWith.fieldName(value)` for a single field.
 class _$BankTransactionImportResultErrorsInnerCWProxyImpl
     implements _$BankTransactionImportResultErrorsInnerCWProxy {
   const _$BankTransactionImportResultErrorsInnerCWProxyImpl(this._value);
@@ -35,37 +38,39 @@ class _$BankTransactionImportResultErrorsInnerCWProxyImpl
 
   @override
   BankTransactionImportResultErrorsInner rowNumber(int rowNumber) =>
-      this(rowNumber: rowNumber);
+      call(rowNumber: rowNumber);
 
   @override
   BankTransactionImportResultErrorsInner column(String column) =>
-      this(column: column);
+      call(column: column);
 
   @override
-  BankTransactionImportResultErrorsInner code(String code) => this(code: code);
+  BankTransactionImportResultErrorsInner code(String code) => call(code: code);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BankTransactionImportResultErrorsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BankTransactionImportResultErrorsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BankTransactionImportResultErrorsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BankTransactionImportResultErrorsInner call({
     Object? rowNumber = const $CopyWithPlaceholder(),
     Object? column = const $CopyWithPlaceholder(),
     Object? code = const $CopyWithPlaceholder(),
   }) {
     return BankTransactionImportResultErrorsInner(
-      rowNumber: rowNumber == const $CopyWithPlaceholder()
+      rowNumber: rowNumber == const $CopyWithPlaceholder() || rowNumber == null
           ? _value.rowNumber
           // ignore: cast_nullable_to_non_nullable
           : rowNumber as int,
-      column: column == const $CopyWithPlaceholder()
+      column: column == const $CopyWithPlaceholder() || column == null
           ? _value.column
           // ignore: cast_nullable_to_non_nullable
           : column as String,
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String,
@@ -75,7 +80,8 @@ class _$BankTransactionImportResultErrorsInnerCWProxyImpl
 
 extension $BankTransactionImportResultErrorsInnerCopyWith
     on BankTransactionImportResultErrorsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfBankTransactionImportResultErrorsInner.copyWith(...)` or like so:`instanceOfBankTransactionImportResultErrorsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBankTransactionImportResultErrorsInner.copyWith(...)` or `instanceOfBankTransactionImportResultErrorsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BankTransactionImportResultErrorsInnerCWProxy get copyWith =>
       _$BankTransactionImportResultErrorsInnerCWProxyImpl(this);

@@ -11,16 +11,19 @@ abstract class _$MeAccountDeletionConfirmCWProxy {
 
   MeAccountDeletionConfirm code(String code);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAccountDeletionConfirm(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAccountDeletionConfirm(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAccountDeletionConfirm(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeAccountDeletionConfirm call({String otpId, String code});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeAccountDeletionConfirm.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeAccountDeletionConfirm.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeAccountDeletionConfirm.copyWith(...)` or call `instanceOfMeAccountDeletionConfirm.copyWith.fieldName(value)` for a single field.
 class _$MeAccountDeletionConfirmCWProxyImpl
     implements _$MeAccountDeletionConfirmCWProxy {
   const _$MeAccountDeletionConfirmCWProxyImpl(this._value);
@@ -28,28 +31,30 @@ class _$MeAccountDeletionConfirmCWProxyImpl
   final MeAccountDeletionConfirm _value;
 
   @override
-  MeAccountDeletionConfirm otpId(String otpId) => this(otpId: otpId);
+  MeAccountDeletionConfirm otpId(String otpId) => call(otpId: otpId);
 
   @override
-  MeAccountDeletionConfirm code(String code) => this(code: code);
+  MeAccountDeletionConfirm code(String code) => call(code: code);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeAccountDeletionConfirm(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeAccountDeletionConfirm(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeAccountDeletionConfirm(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeAccountDeletionConfirm call({
     Object? otpId = const $CopyWithPlaceholder(),
     Object? code = const $CopyWithPlaceholder(),
   }) {
     return MeAccountDeletionConfirm(
-      otpId: otpId == const $CopyWithPlaceholder()
+      otpId: otpId == const $CopyWithPlaceholder() || otpId == null
           ? _value.otpId
           // ignore: cast_nullable_to_non_nullable
           : otpId as String,
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String,
@@ -58,7 +63,8 @@ class _$MeAccountDeletionConfirmCWProxyImpl
 }
 
 extension $MeAccountDeletionConfirmCopyWith on MeAccountDeletionConfirm {
-  /// Returns a callable class that can be used as follows: `instanceOfMeAccountDeletionConfirm.copyWith(...)` or like so:`instanceOfMeAccountDeletionConfirm.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeAccountDeletionConfirm.copyWith(...)` or `instanceOfMeAccountDeletionConfirm.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeAccountDeletionConfirmCWProxy get copyWith =>
       _$MeAccountDeletionConfirmCWProxyImpl(this);

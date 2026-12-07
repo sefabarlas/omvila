@@ -17,12 +17,14 @@ abstract class _$AdminPaymentNoticeDetailReceiptCWProxy {
 
   AdminPaymentNoticeDetailReceipt uploadedUtc(DateTime uploadedUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetailReceipt(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetailReceipt(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetailReceipt(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPaymentNoticeDetailReceipt call({
     String fileName,
     AdminPaymentNoticeDetailReceiptContentTypeEnum contentType,
@@ -31,7 +33,8 @@ abstract class _$AdminPaymentNoticeDetailReceiptCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPaymentNoticeDetailReceipt.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPaymentNoticeDetailReceipt.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPaymentNoticeDetailReceipt.copyWith(...)` or call `instanceOfAdminPaymentNoticeDetailReceipt.copyWith.fieldName(value)` for a single field.
 class _$AdminPaymentNoticeDetailReceiptCWProxyImpl
     implements _$AdminPaymentNoticeDetailReceiptCWProxy {
   const _$AdminPaymentNoticeDetailReceiptCWProxyImpl(this._value);
@@ -40,28 +43,30 @@ class _$AdminPaymentNoticeDetailReceiptCWProxyImpl
 
   @override
   AdminPaymentNoticeDetailReceipt fileName(String fileName) =>
-      this(fileName: fileName);
+      call(fileName: fileName);
 
   @override
   AdminPaymentNoticeDetailReceipt contentType(
     AdminPaymentNoticeDetailReceiptContentTypeEnum contentType,
-  ) => this(contentType: contentType);
+  ) => call(contentType: contentType);
 
   @override
   AdminPaymentNoticeDetailReceipt sizeBytes(int sizeBytes) =>
-      this(sizeBytes: sizeBytes);
+      call(sizeBytes: sizeBytes);
 
   @override
   AdminPaymentNoticeDetailReceipt uploadedUtc(DateTime uploadedUtc) =>
-      this(uploadedUtc: uploadedUtc);
+      call(uploadedUtc: uploadedUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPaymentNoticeDetailReceipt(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPaymentNoticeDetailReceipt(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPaymentNoticeDetailReceipt(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPaymentNoticeDetailReceipt call({
     Object? fileName = const $CopyWithPlaceholder(),
     Object? contentType = const $CopyWithPlaceholder(),
@@ -69,19 +74,21 @@ class _$AdminPaymentNoticeDetailReceiptCWProxyImpl
     Object? uploadedUtc = const $CopyWithPlaceholder(),
   }) {
     return AdminPaymentNoticeDetailReceipt(
-      fileName: fileName == const $CopyWithPlaceholder()
+      fileName: fileName == const $CopyWithPlaceholder() || fileName == null
           ? _value.fileName
           // ignore: cast_nullable_to_non_nullable
           : fileName as String,
-      contentType: contentType == const $CopyWithPlaceholder()
+      contentType:
+          contentType == const $CopyWithPlaceholder() || contentType == null
           ? _value.contentType
           // ignore: cast_nullable_to_non_nullable
           : contentType as AdminPaymentNoticeDetailReceiptContentTypeEnum,
-      sizeBytes: sizeBytes == const $CopyWithPlaceholder()
+      sizeBytes: sizeBytes == const $CopyWithPlaceholder() || sizeBytes == null
           ? _value.sizeBytes
           // ignore: cast_nullable_to_non_nullable
           : sizeBytes as int,
-      uploadedUtc: uploadedUtc == const $CopyWithPlaceholder()
+      uploadedUtc:
+          uploadedUtc == const $CopyWithPlaceholder() || uploadedUtc == null
           ? _value.uploadedUtc
           // ignore: cast_nullable_to_non_nullable
           : uploadedUtc as DateTime,
@@ -91,7 +98,8 @@ class _$AdminPaymentNoticeDetailReceiptCWProxyImpl
 
 extension $AdminPaymentNoticeDetailReceiptCopyWith
     on AdminPaymentNoticeDetailReceipt {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPaymentNoticeDetailReceipt.copyWith(...)` or like so:`instanceOfAdminPaymentNoticeDetailReceipt.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPaymentNoticeDetailReceipt.copyWith(...)` or `instanceOfAdminPaymentNoticeDetailReceipt.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPaymentNoticeDetailReceiptCWProxy get copyWith =>
       _$AdminPaymentNoticeDetailReceiptCWProxyImpl(this);

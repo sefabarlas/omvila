@@ -11,19 +11,22 @@ abstract class _$DataDeletionRequestPageCWProxy {
 
   DataDeletionRequestPage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DataDeletionRequestPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DataDeletionRequestPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DataDeletionRequestPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DataDeletionRequestPage call({
     List<DataDeletionRequestView> items,
     String? nextCursor,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDataDeletionRequestPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDataDeletionRequestPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDataDeletionRequestPage.copyWith(...)` or call `instanceOfDataDeletionRequestPage.copyWith.fieldName(value)` for a single field.
 class _$DataDeletionRequestPageCWProxyImpl
     implements _$DataDeletionRequestPageCWProxy {
   const _$DataDeletionRequestPageCWProxyImpl(this._value);
@@ -32,25 +35,27 @@ class _$DataDeletionRequestPageCWProxyImpl
 
   @override
   DataDeletionRequestPage items(List<DataDeletionRequestView> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   DataDeletionRequestPage nextCursor(String? nextCursor) =>
-      this(nextCursor: nextCursor);
+      call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DataDeletionRequestPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DataDeletionRequestPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DataDeletionRequestPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DataDeletionRequestPage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return DataDeletionRequestPage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<DataDeletionRequestView>,
@@ -63,7 +68,8 @@ class _$DataDeletionRequestPageCWProxyImpl
 }
 
 extension $DataDeletionRequestPageCopyWith on DataDeletionRequestPage {
-  /// Returns a callable class that can be used as follows: `instanceOfDataDeletionRequestPage.copyWith(...)` or like so:`instanceOfDataDeletionRequestPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDataDeletionRequestPage.copyWith(...)` or `instanceOfDataDeletionRequestPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DataDeletionRequestPageCWProxy get copyWith =>
       _$DataDeletionRequestPageCWProxyImpl(this);

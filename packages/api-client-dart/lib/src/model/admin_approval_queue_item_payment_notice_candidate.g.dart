@@ -19,12 +19,14 @@ abstract class _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxy {
     bool amountMatches,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueueItemPaymentNoticeCandidate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItemPaymentNoticeCandidate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueueItemPaymentNoticeCandidate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminApprovalQueueItemPaymentNoticeCandidate call({
     String bankTransactionId,
     MatchVerdict verdict,
@@ -33,7 +35,8 @@ abstract class _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith(...)` or call `instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith.fieldName(value)` for a single field.
 class _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxyImpl
     implements _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxy {
   const _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxyImpl(this._value);
@@ -43,28 +46,30 @@ class _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxyImpl
   @override
   AdminApprovalQueueItemPaymentNoticeCandidate bankTransactionId(
     String bankTransactionId,
-  ) => this(bankTransactionId: bankTransactionId);
+  ) => call(bankTransactionId: bankTransactionId);
 
   @override
   AdminApprovalQueueItemPaymentNoticeCandidate verdict(MatchVerdict verdict) =>
-      this(verdict: verdict);
+      call(verdict: verdict);
 
   @override
   AdminApprovalQueueItemPaymentNoticeCandidate codeFound(bool codeFound) =>
-      this(codeFound: codeFound);
+      call(codeFound: codeFound);
 
   @override
   AdminApprovalQueueItemPaymentNoticeCandidate amountMatches(
     bool amountMatches,
-  ) => this(amountMatches: amountMatches);
+  ) => call(amountMatches: amountMatches);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueueItemPaymentNoticeCandidate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItemPaymentNoticeCandidate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueueItemPaymentNoticeCandidate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminApprovalQueueItemPaymentNoticeCandidate call({
     Object? bankTransactionId = const $CopyWithPlaceholder(),
     Object? verdict = const $CopyWithPlaceholder(),
@@ -72,19 +77,22 @@ class _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxyImpl
     Object? amountMatches = const $CopyWithPlaceholder(),
   }) {
     return AdminApprovalQueueItemPaymentNoticeCandidate(
-      bankTransactionId: bankTransactionId == const $CopyWithPlaceholder()
+      bankTransactionId:
+          bankTransactionId == const $CopyWithPlaceholder() ||
+              bankTransactionId == null
           ? _value.bankTransactionId
           // ignore: cast_nullable_to_non_nullable
           : bankTransactionId as String,
-      verdict: verdict == const $CopyWithPlaceholder()
+      verdict: verdict == const $CopyWithPlaceholder() || verdict == null
           ? _value.verdict
           // ignore: cast_nullable_to_non_nullable
           : verdict as MatchVerdict,
-      codeFound: codeFound == const $CopyWithPlaceholder()
+      codeFound: codeFound == const $CopyWithPlaceholder() || codeFound == null
           ? _value.codeFound
           // ignore: cast_nullable_to_non_nullable
           : codeFound as bool,
-      amountMatches: amountMatches == const $CopyWithPlaceholder()
+      amountMatches:
+          amountMatches == const $CopyWithPlaceholder() || amountMatches == null
           ? _value.amountMatches
           // ignore: cast_nullable_to_non_nullable
           : amountMatches as bool,
@@ -94,7 +102,8 @@ class _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxyImpl
 
 extension $AdminApprovalQueueItemPaymentNoticeCandidateCopyWith
     on AdminApprovalQueueItemPaymentNoticeCandidate {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith(...)` or like so:`instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith(...)` or `instanceOfAdminApprovalQueueItemPaymentNoticeCandidate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxy get copyWith =>
       _$AdminApprovalQueueItemPaymentNoticeCandidateCWProxyImpl(this);

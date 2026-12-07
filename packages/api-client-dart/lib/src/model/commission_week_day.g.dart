@@ -13,12 +13,14 @@ abstract class _$CommissionWeekDayCWProxy {
 
   CommissionWeekDay appointmentCount(int appointmentCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CommissionWeekDay(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommissionWeekDay(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CommissionWeekDay(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CommissionWeekDay call({
     DateTime date,
     int amountMinor,
@@ -26,45 +28,51 @@ abstract class _$CommissionWeekDayCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCommissionWeekDay.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCommissionWeekDay.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCommissionWeekDay.copyWith(...)` or call `instanceOfCommissionWeekDay.copyWith.fieldName(value)` for a single field.
 class _$CommissionWeekDayCWProxyImpl implements _$CommissionWeekDayCWProxy {
   const _$CommissionWeekDayCWProxyImpl(this._value);
 
   final CommissionWeekDay _value;
 
   @override
-  CommissionWeekDay date(DateTime date) => this(date: date);
+  CommissionWeekDay date(DateTime date) => call(date: date);
 
   @override
   CommissionWeekDay amountMinor(int amountMinor) =>
-      this(amountMinor: amountMinor);
+      call(amountMinor: amountMinor);
 
   @override
   CommissionWeekDay appointmentCount(int appointmentCount) =>
-      this(appointmentCount: appointmentCount);
+      call(appointmentCount: appointmentCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CommissionWeekDay(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommissionWeekDay(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CommissionWeekDay(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CommissionWeekDay call({
     Object? date = const $CopyWithPlaceholder(),
     Object? amountMinor = const $CopyWithPlaceholder(),
     Object? appointmentCount = const $CopyWithPlaceholder(),
   }) {
     return CommissionWeekDay(
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      amountMinor: amountMinor == const $CopyWithPlaceholder()
+      amountMinor:
+          amountMinor == const $CopyWithPlaceholder() || amountMinor == null
           ? _value.amountMinor
           // ignore: cast_nullable_to_non_nullable
           : amountMinor as int,
-      appointmentCount: appointmentCount == const $CopyWithPlaceholder()
+      appointmentCount:
+          appointmentCount == const $CopyWithPlaceholder() ||
+              appointmentCount == null
           ? _value.appointmentCount
           // ignore: cast_nullable_to_non_nullable
           : appointmentCount as int,
@@ -73,7 +81,8 @@ class _$CommissionWeekDayCWProxyImpl implements _$CommissionWeekDayCWProxy {
 }
 
 extension $CommissionWeekDayCopyWith on CommissionWeekDay {
-  /// Returns a callable class that can be used as follows: `instanceOfCommissionWeekDay.copyWith(...)` or like so:`instanceOfCommissionWeekDay.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCommissionWeekDay.copyWith(...)` or `instanceOfCommissionWeekDay.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CommissionWeekDayCWProxy get copyWith =>
       _$CommissionWeekDayCWProxyImpl(this);

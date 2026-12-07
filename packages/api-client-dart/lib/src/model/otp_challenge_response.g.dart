@@ -15,12 +15,14 @@ abstract class _$OtpChallengeResponseCWProxy {
 
   OtpChallengeResponse phoneMasked(String phoneMasked);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OtpChallengeResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OtpChallengeResponse(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OtpChallengeResponse(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   OtpChallengeResponse call({
     String otpId,
     int expiresInSeconds,
@@ -29,7 +31,8 @@ abstract class _$OtpChallengeResponseCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfOtpChallengeResponse.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfOtpChallengeResponse.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfOtpChallengeResponse.copyWith(...)` or call `instanceOfOtpChallengeResponse.copyWith.fieldName(value)` for a single field.
 class _$OtpChallengeResponseCWProxyImpl
     implements _$OtpChallengeResponseCWProxy {
   const _$OtpChallengeResponseCWProxyImpl(this._value);
@@ -37,27 +40,29 @@ class _$OtpChallengeResponseCWProxyImpl
   final OtpChallengeResponse _value;
 
   @override
-  OtpChallengeResponse otpId(String otpId) => this(otpId: otpId);
+  OtpChallengeResponse otpId(String otpId) => call(otpId: otpId);
 
   @override
   OtpChallengeResponse expiresInSeconds(int expiresInSeconds) =>
-      this(expiresInSeconds: expiresInSeconds);
+      call(expiresInSeconds: expiresInSeconds);
 
   @override
   OtpChallengeResponse resendAfterSeconds(int resendAfterSeconds) =>
-      this(resendAfterSeconds: resendAfterSeconds);
+      call(resendAfterSeconds: resendAfterSeconds);
 
   @override
   OtpChallengeResponse phoneMasked(String phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `OtpChallengeResponse(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OtpChallengeResponse(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// OtpChallengeResponse(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   OtpChallengeResponse call({
     Object? otpId = const $CopyWithPlaceholder(),
     Object? expiresInSeconds = const $CopyWithPlaceholder(),
@@ -65,19 +70,24 @@ class _$OtpChallengeResponseCWProxyImpl
     Object? phoneMasked = const $CopyWithPlaceholder(),
   }) {
     return OtpChallengeResponse(
-      otpId: otpId == const $CopyWithPlaceholder()
+      otpId: otpId == const $CopyWithPlaceholder() || otpId == null
           ? _value.otpId
           // ignore: cast_nullable_to_non_nullable
           : otpId as String,
-      expiresInSeconds: expiresInSeconds == const $CopyWithPlaceholder()
+      expiresInSeconds:
+          expiresInSeconds == const $CopyWithPlaceholder() ||
+              expiresInSeconds == null
           ? _value.expiresInSeconds
           // ignore: cast_nullable_to_non_nullable
           : expiresInSeconds as int,
-      resendAfterSeconds: resendAfterSeconds == const $CopyWithPlaceholder()
+      resendAfterSeconds:
+          resendAfterSeconds == const $CopyWithPlaceholder() ||
+              resendAfterSeconds == null
           ? _value.resendAfterSeconds
           // ignore: cast_nullable_to_non_nullable
           : resendAfterSeconds as int,
-      phoneMasked: phoneMasked == const $CopyWithPlaceholder()
+      phoneMasked:
+          phoneMasked == const $CopyWithPlaceholder() || phoneMasked == null
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String,
@@ -86,7 +96,8 @@ class _$OtpChallengeResponseCWProxyImpl
 }
 
 extension $OtpChallengeResponseCopyWith on OtpChallengeResponse {
-  /// Returns a callable class that can be used as follows: `instanceOfOtpChallengeResponse.copyWith(...)` or like so:`instanceOfOtpChallengeResponse.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfOtpChallengeResponse.copyWith(...)` or `instanceOfOtpChallengeResponse.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$OtpChallengeResponseCWProxy get copyWith =>
       _$OtpChallengeResponseCWProxyImpl(this);
