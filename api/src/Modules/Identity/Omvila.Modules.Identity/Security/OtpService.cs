@@ -36,8 +36,9 @@ internal sealed class OtpService(
         RequestCoreAsync(phone, purpose, branchId, deliver: true, ct);
 
     /// <summary>
-    /// <paramref name="deliver"/> false ise kod kaydı ve sınırlar aynen işler ama SMS gitmez (platform girişi: numaranın
+    /// <paramref name="deliver"/> false ise kod kaydı, bekleme ve kilit aynen işler ama SMS gitmez (platform girişi: numaranın
     /// platform kullanıcısı olup olmadığı yanıttan anlaşılmaz; kimse kodu bilmediği için doğrulama otp_invalid döner).
+    /// Böyle kayıt telefonun saatlik sınırına sayılmaz (<see cref="OtpChallenge.Delivered"/>).
     /// </summary>
     public Task<Result<OtpIssued>> RequestAsync(PhoneNumber phone, OtpPurpose purpose, bool deliver, CancellationToken ct) =>
         RequestCoreAsync(phone, purpose, branchId: null, deliver, ct);
@@ -69,15 +70,18 @@ internal sealed class OtpService(
             return TooMany(ErrorCodes.OtpResendTooSoon, latest.CreatedUtc + cooldown - now);
         }
 
-        // Kural: telefon başına saatte en fazla N kod (IP sınırı uçta, hız sınırlayıcıyla).
-        if (recent.Count >= settings.MaxPerPhonePerHour)
+        // Kural: telefon başına saatte en fazla N gönderilmiş kod (IP sınırı uçta, hız sınırlayıcıyla). SMS'i gitmeyen kod
+        // sayılmaz: platform girişinde bilinmeyen numaraya açılan kayıtlar kurbanın gerçek kod isteklerini engellemez. Sınır
+        // dolunca SMS'siz istek de aynı yanıtı alır (numaranın platform kullanıcısı olup olmadığı anlaşılmaz).
+        var delivered = recent.Where(c => c.Delivered).ToList();
+        if (delivered.Count >= settings.MaxPerPhonePerHour)
         {
-            return TooMany(ErrorCodes.RateLimited, recent.Min(c => c.CreatedUtc) + Duration.FromHours(1) - now);
+            return TooMany(ErrorCodes.RateLimited, delivered.Min(c => c.CreatedUtc) + Duration.FromHours(1) - now);
         }
 
         var code = NewCode(settings.Length);
         var challenge = OtpChallenge.Create(
-            ids.New(), phone.E164, purpose, hasher.Hash(purpose, phone.E164, code), now, Duration.FromSeconds(settings.TtlSeconds), branchId);
+            ids.New(), phone.E164, purpose, hasher.Hash(purpose, phone.E164, code), now, Duration.FromSeconds(settings.TtlSeconds), branchId, deliver);
         db.OtpChallenges.Add(challenge);
         await db.SaveChangesAsync(ct);
         if (deliver)
@@ -109,6 +113,16 @@ internal sealed class OtpService(
         if (challenge.LockedUntilUtc > now || challenge.AttemptCount >= settings.MaxAttempts)
         {
             return TooMany(ErrorCodes.OtpAttemptsExceeded, (challenge.LockedUntilUtc ?? now) - now);
+        }
+
+        // Kural: kilit telefon başınadır (RequestAsync gibi): aynı telefonun başka bir kodu kilitliyse bu kod da kilit
+        // süresince doğrulanmaz; amaç başına ayrı kod açıp tahmin bütçesini katlamak engellenir.
+        var phoneLockedUntil = await db.OtpChallenges.AsNoTracking()
+            .Where(c => c.PhoneE164 == challenge.PhoneE164 && c.LockedUntilUtc > now)
+            .MaxAsync(c => c.LockedUntilUtc, ct);
+        if (phoneLockedUntil is { } until)
+        {
+            return TooMany(ErrorCodes.OtpAttemptsExceeded, until - now);
         }
 
         if (now >= challenge.ExpiresUtc)
