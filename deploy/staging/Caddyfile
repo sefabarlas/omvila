@@ -7,10 +7,33 @@
 	https_port {$CADDY_HTTPS_PORT:443}
 }
 
+# Tarayıcı güvenlik başlıkları (docs/mimari/test-ortami.md § Güvenlik başlıkları). Silme (-Server) olduğu için blok
+# ertelenir: yanıt yazılırken uygulanır, arka uçtan gelen aynı adlı başlığı ezer. `?` yalnız arka uç vermediyse koyar
+# (API'nin SMS günlüğü sayfası kendi Referrer-Policy ve CSP'sini verir).
+# HSTS'te includeSubDomains/preload yok: alan adının her alt adının HTTPS olduğu güvence altında değil.
+(security) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}
+
 (common) {
+	import security
 	# Test ortamı arama motorlarına kapalı.
 	header X-Robots-Tag "noindex, nofollow"
 	encode zstd gzip
+}
+
+# Ön yüzlerin CSP'si; tek argüman script-src'ye 'self' dışında eklenenler. Vite SPA'larında satır içi betik yok;
+# Next (rezervasyon, tanıtım) RSC yükünü ve tema betiğini satır içi <script> ile verir, 'unsafe-inline' gerekir.
+# style-src 'unsafe-inline': Next sunucuda style="" yazar. img-src: API (logo, galeri, personel fotoğrafı), blob: (kırpma
+# önizlemesi), data:. connect-src: API. API_URL web imajlarının derleme argümanıyla aynı köken (yerel denemede port dahil).
+(csp) {
+	header ?Content-Security-Policy "default-src 'self'; script-src 'self' {args[0]}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: {$API_URL:https://api.test.omvila.com.tr}; font-src 'self'; connect-src 'self' {$API_URL:https://api.test.omvila.com.tr}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 }
 
 (protected) {
@@ -22,17 +45,21 @@
 
 {$SALON_HOST:salon.test.omvila.com.tr} {
 	import common
+	import csp ""
 	reverse_proxy salon-panel:8080
 }
 
 # Platform paneli (iç ekip; T-123): platform kullanıcısının telefonu + SMS kodu.
 {$ADMIN_HOST:admin.test.omvila.com.tr} {
 	import common
+	import csp ""
 	reverse_proxy platform-panel:8080
 }
 
 {$API_HOST:api.test.omvila.com.tr} {
 	import common
+	# JSON, görsel ve dosya döner; sayfa yok.
+	header ?Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
 	# SMS günlüğü yalnız kendi korumalı adresinden açılır; herkese açık API adresinden erişilmez (OTP kodları içerir).
 	@smslog path {$SMS_LOG_PATH:/dev/sms} {$SMS_LOG_PATH:/dev/sms}/*
 	respond @smslog 404
@@ -41,17 +68,20 @@
 
 {$RANDEVU_HOST:r.test.omvila.com.tr} {
 	import common
+	import csp "'unsafe-inline'"
 	reverse_proxy rezervasyon:3000
 }
 
 # Eski rezervasyon adresi (6 Aralık 2026'ya kadar): demoda paylaşılan bağlantılar ve QR'lar yeni adrese yönlenir.
 randevu.test.omvila.com.tr {
+	import security
 	redir https://{$RANDEVU_HOST:r.test.omvila.com.tr}{uri} 301
 }
 
 # Tanıtım sitesi (statik). Test ortamında noindex.
 {$WWW_HOST:www.test.omvila.com.tr} {
 	import common
+	import csp "'unsafe-inline'"
 	reverse_proxy tanitim:8080
 }
 
@@ -60,6 +90,7 @@ randevu.test.omvila.com.tr {
 # DNS: omvila.com.tr ve www için sunucunun IP'sine A kaydı, proxy kapalı (sertifikayı Caddy alır).
 {$YAKINDA_HOST:omvila.com.tr} {
 	import common
+	import csp "'unsafe-inline'"
 	@root path /
 	rewrite @root /yakinda/
 	@other not path / /yakinda/* /_next/* /ekranlar/* /yasal/* /icon.svg /favicon.ico /robots.txt
@@ -68,6 +99,7 @@ randevu.test.omvila.com.tr {
 }
 
 www.{$YAKINDA_HOST:omvila.com.tr} {
+	import security
 	redir https://{$YAKINDA_HOST:omvila.com.tr}{uri} 302
 }
 
@@ -77,6 +109,8 @@ www.{$YAKINDA_HOST:omvila.com.tr} {
 {$SMS_HOST:sms.test.omvila.com.tr} {
 	import common
 	import protected
+	# SMS günlüğü sayfası kendi CSP'sini verir (betik yok); vermezse yalnız çerçeveleme kapalı.
+	header ?Content-Security-Policy "frame-ancestors 'none'"
 	@root path /
 	rewrite @root {$SMS_LOG_PATH:/dev/sms}
 	reverse_proxy api:8080
