@@ -9,16 +9,19 @@ part of 'manage_appointment_create_deposit.dart';
 abstract class _$ManageAppointmentCreateDepositCWProxy {
   ManageAppointmentCreateDeposit amount(Money? amount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreateDeposit(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreateDeposit(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreateDeposit(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageAppointmentCreateDeposit call({Money? amount});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageAppointmentCreateDeposit.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageAppointmentCreateDeposit.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageAppointmentCreateDeposit.copyWith(...)` or call `instanceOfManageAppointmentCreateDeposit.copyWith.fieldName(value)` for a single field.
 class _$ManageAppointmentCreateDepositCWProxyImpl
     implements _$ManageAppointmentCreateDepositCWProxy {
   const _$ManageAppointmentCreateDepositCWProxyImpl(this._value);
@@ -26,15 +29,17 @@ class _$ManageAppointmentCreateDepositCWProxyImpl
   final ManageAppointmentCreateDeposit _value;
 
   @override
-  ManageAppointmentCreateDeposit amount(Money? amount) => this(amount: amount);
+  ManageAppointmentCreateDeposit amount(Money? amount) => call(amount: amount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreateDeposit(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreateDeposit(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreateDeposit(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageAppointmentCreateDeposit call({
     Object? amount = const $CopyWithPlaceholder(),
   }) {
@@ -49,7 +54,8 @@ class _$ManageAppointmentCreateDepositCWProxyImpl
 
 extension $ManageAppointmentCreateDepositCopyWith
     on ManageAppointmentCreateDeposit {
-  /// Returns a callable class that can be used as follows: `instanceOfManageAppointmentCreateDeposit.copyWith(...)` or like so:`instanceOfManageAppointmentCreateDeposit.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageAppointmentCreateDeposit.copyWith(...)` or `instanceOfManageAppointmentCreateDeposit.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageAppointmentCreateDepositCWProxy get copyWith =>
       _$ManageAppointmentCreateDepositCWProxyImpl(this);

@@ -11,16 +11,19 @@ abstract class _$PublicWaitlistOfferBranchCWProxy {
 
   PublicWaitlistOfferBranch name(String name);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOfferBranch(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOfferBranch(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOfferBranch(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicWaitlistOfferBranch call({String id, String name});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicWaitlistOfferBranch.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicWaitlistOfferBranch.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicWaitlistOfferBranch.copyWith(...)` or call `instanceOfPublicWaitlistOfferBranch.copyWith.fieldName(value)` for a single field.
 class _$PublicWaitlistOfferBranchCWProxyImpl
     implements _$PublicWaitlistOfferBranchCWProxy {
   const _$PublicWaitlistOfferBranchCWProxyImpl(this._value);
@@ -28,28 +31,30 @@ class _$PublicWaitlistOfferBranchCWProxyImpl
   final PublicWaitlistOfferBranch _value;
 
   @override
-  PublicWaitlistOfferBranch id(String id) => this(id: id);
+  PublicWaitlistOfferBranch id(String id) => call(id: id);
 
   @override
-  PublicWaitlistOfferBranch name(String name) => this(name: name);
+  PublicWaitlistOfferBranch name(String name) => call(name: name);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOfferBranch(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOfferBranch(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOfferBranch(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicWaitlistOfferBranch call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
   }) {
     return PublicWaitlistOfferBranch(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -58,7 +63,8 @@ class _$PublicWaitlistOfferBranchCWProxyImpl
 }
 
 extension $PublicWaitlistOfferBranchCopyWith on PublicWaitlistOfferBranch {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicWaitlistOfferBranch.copyWith(...)` or like so:`instanceOfPublicWaitlistOfferBranch.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicWaitlistOfferBranch.copyWith(...)` or `instanceOfPublicWaitlistOfferBranch.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicWaitlistOfferBranchCWProxy get copyWith =>
       _$PublicWaitlistOfferBranchCWProxyImpl(this);

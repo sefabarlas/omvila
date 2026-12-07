@@ -23,12 +23,14 @@ abstract class _$WaitlistOfferViewCWProxy {
 
   WaitlistOfferView holdExpiresUtc(DateTime holdExpiresUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistOfferView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistOfferView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistOfferView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WaitlistOfferView call({
     String id,
     WaitlistOfferStatus status,
@@ -41,45 +43,48 @@ abstract class _$WaitlistOfferViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWaitlistOfferView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWaitlistOfferView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWaitlistOfferView.copyWith(...)` or call `instanceOfWaitlistOfferView.copyWith.fieldName(value)` for a single field.
 class _$WaitlistOfferViewCWProxyImpl implements _$WaitlistOfferViewCWProxy {
   const _$WaitlistOfferViewCWProxyImpl(this._value);
 
   final WaitlistOfferView _value;
 
   @override
-  WaitlistOfferView id(String id) => this(id: id);
+  WaitlistOfferView id(String id) => call(id: id);
 
   @override
-  WaitlistOfferView status(WaitlistOfferStatus status) => this(status: status);
+  WaitlistOfferView status(WaitlistOfferStatus status) => call(status: status);
 
   @override
-  WaitlistOfferView startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  WaitlistOfferView startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  WaitlistOfferView endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  WaitlistOfferView endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  WaitlistOfferView staffId(String? staffId) => this(staffId: staffId);
+  WaitlistOfferView staffId(String? staffId) => call(staffId: staffId);
 
   @override
-  WaitlistOfferView staffName(String? staffName) => this(staffName: staffName);
+  WaitlistOfferView staffName(String? staffName) => call(staffName: staffName);
 
   @override
   WaitlistOfferView offeredUtc(DateTime offeredUtc) =>
-      this(offeredUtc: offeredUtc);
+      call(offeredUtc: offeredUtc);
 
   @override
   WaitlistOfferView holdExpiresUtc(DateTime holdExpiresUtc) =>
-      this(holdExpiresUtc: holdExpiresUtc);
+      call(holdExpiresUtc: holdExpiresUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WaitlistOfferView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WaitlistOfferView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WaitlistOfferView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WaitlistOfferView call({
     Object? id = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
@@ -91,19 +96,19 @@ class _$WaitlistOfferViewCWProxyImpl implements _$WaitlistOfferViewCWProxy {
     Object? holdExpiresUtc = const $CopyWithPlaceholder(),
   }) {
     return WaitlistOfferView(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as WaitlistOfferStatus,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
@@ -115,11 +120,14 @@ class _$WaitlistOfferViewCWProxyImpl implements _$WaitlistOfferViewCWProxy {
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String?,
-      offeredUtc: offeredUtc == const $CopyWithPlaceholder()
+      offeredUtc:
+          offeredUtc == const $CopyWithPlaceholder() || offeredUtc == null
           ? _value.offeredUtc
           // ignore: cast_nullable_to_non_nullable
           : offeredUtc as DateTime,
-      holdExpiresUtc: holdExpiresUtc == const $CopyWithPlaceholder()
+      holdExpiresUtc:
+          holdExpiresUtc == const $CopyWithPlaceholder() ||
+              holdExpiresUtc == null
           ? _value.holdExpiresUtc
           // ignore: cast_nullable_to_non_nullable
           : holdExpiresUtc as DateTime,
@@ -128,7 +136,8 @@ class _$WaitlistOfferViewCWProxyImpl implements _$WaitlistOfferViewCWProxy {
 }
 
 extension $WaitlistOfferViewCopyWith on WaitlistOfferView {
-  /// Returns a callable class that can be used as follows: `instanceOfWaitlistOfferView.copyWith(...)` or like so:`instanceOfWaitlistOfferView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWaitlistOfferView.copyWith(...)` or `instanceOfWaitlistOfferView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WaitlistOfferViewCWProxy get copyWith =>
       _$WaitlistOfferViewCWProxyImpl(this);

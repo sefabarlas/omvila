@@ -23,12 +23,14 @@ abstract class _$PackageWriteCWProxy {
 
   PackageWrite isTransferable(bool? isTransferable);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PackageWrite call({
     String name,
     Money price,
@@ -41,47 +43,50 @@ abstract class _$PackageWriteCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPackageWrite.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPackageWrite.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPackageWrite.copyWith(...)` or call `instanceOfPackageWrite.copyWith.fieldName(value)` for a single field.
 class _$PackageWriteCWProxyImpl implements _$PackageWriteCWProxy {
   const _$PackageWriteCWProxyImpl(this._value);
 
   final PackageWrite _value;
 
   @override
-  PackageWrite name(String name) => this(name: name);
+  PackageWrite name(String name) => call(name: name);
 
   @override
-  PackageWrite price(Money price) => this(price: price);
+  PackageWrite price(Money price) => call(price: price);
 
   @override
-  PackageWrite items(List<PackageItemWrite> items) => this(items: items);
+  PackageWrite items(List<PackageItemWrite> items) => call(items: items);
 
   @override
   PackageWrite validityDays(int validityDays) =>
-      this(validityDays: validityDays);
+      call(validityDays: validityDays);
 
   @override
   PackageWrite saleCommissionPercent(num? saleCommissionPercent) =>
-      this(saleCommissionPercent: saleCommissionPercent);
+      call(saleCommissionPercent: saleCommissionPercent);
 
   @override
   PackageWrite isAvailableAllBranches(bool isAvailableAllBranches) =>
-      this(isAvailableAllBranches: isAvailableAllBranches);
+      call(isAvailableAllBranches: isAvailableAllBranches);
 
   @override
-  PackageWrite isActive(bool isActive) => this(isActive: isActive);
+  PackageWrite isActive(bool isActive) => call(isActive: isActive);
 
   @override
   PackageWrite isTransferable(bool? isTransferable) =>
-      this(isTransferable: isTransferable);
+      call(isTransferable: isTransferable);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PackageWrite(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PackageWrite(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PackageWrite(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PackageWrite call({
     Object? name = const $CopyWithPlaceholder(),
     Object? price = const $CopyWithPlaceholder(),
@@ -93,19 +98,20 @@ class _$PackageWriteCWProxyImpl implements _$PackageWriteCWProxy {
     Object? isTransferable = const $CopyWithPlaceholder(),
   }) {
     return PackageWrite(
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<PackageItemWrite>,
-      validityDays: validityDays == const $CopyWithPlaceholder()
+      validityDays:
+          validityDays == const $CopyWithPlaceholder() || validityDays == null
           ? _value.validityDays
           // ignore: cast_nullable_to_non_nullable
           : validityDays as int,
@@ -115,11 +121,12 @@ class _$PackageWriteCWProxyImpl implements _$PackageWriteCWProxy {
           // ignore: cast_nullable_to_non_nullable
           : saleCommissionPercent as num?,
       isAvailableAllBranches:
-          isAvailableAllBranches == const $CopyWithPlaceholder()
+          isAvailableAllBranches == const $CopyWithPlaceholder() ||
+              isAvailableAllBranches == null
           ? _value.isAvailableAllBranches
           // ignore: cast_nullable_to_non_nullable
           : isAvailableAllBranches as bool,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
@@ -132,7 +139,8 @@ class _$PackageWriteCWProxyImpl implements _$PackageWriteCWProxy {
 }
 
 extension $PackageWriteCopyWith on PackageWrite {
-  /// Returns a callable class that can be used as follows: `instanceOfPackageWrite.copyWith(...)` or like so:`instanceOfPackageWrite.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPackageWrite.copyWith(...)` or `instanceOfPackageWrite.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PackageWriteCWProxy get copyWith => _$PackageWriteCWProxyImpl(this);
 }

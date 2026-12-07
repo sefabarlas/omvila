@@ -11,44 +11,49 @@ abstract class _$TimeIntervalCWProxy {
 
   TimeInterval end(String end);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeInterval(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeInterval(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeInterval(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TimeInterval call({String start, String end});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTimeInterval.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTimeInterval.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTimeInterval.copyWith(...)` or call `instanceOfTimeInterval.copyWith.fieldName(value)` for a single field.
 class _$TimeIntervalCWProxyImpl implements _$TimeIntervalCWProxy {
   const _$TimeIntervalCWProxyImpl(this._value);
 
   final TimeInterval _value;
 
   @override
-  TimeInterval start(String start) => this(start: start);
+  TimeInterval start(String start) => call(start: start);
 
   @override
-  TimeInterval end(String end) => this(end: end);
+  TimeInterval end(String end) => call(end: end);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeInterval(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeInterval(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeInterval(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TimeInterval call({
     Object? start = const $CopyWithPlaceholder(),
     Object? end = const $CopyWithPlaceholder(),
   }) {
     return TimeInterval(
-      start: start == const $CopyWithPlaceholder()
+      start: start == const $CopyWithPlaceholder() || start == null
           ? _value.start
           // ignore: cast_nullable_to_non_nullable
           : start as String,
-      end: end == const $CopyWithPlaceholder()
+      end: end == const $CopyWithPlaceholder() || end == null
           ? _value.end
           // ignore: cast_nullable_to_non_nullable
           : end as String,
@@ -57,7 +62,8 @@ class _$TimeIntervalCWProxyImpl implements _$TimeIntervalCWProxy {
 }
 
 extension $TimeIntervalCopyWith on TimeInterval {
-  /// Returns a callable class that can be used as follows: `instanceOfTimeInterval.copyWith(...)` or like so:`instanceOfTimeInterval.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTimeInterval.copyWith(...)` or `instanceOfTimeInterval.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TimeIntervalCWProxy get copyWith => _$TimeIntervalCWProxyImpl(this);
 }

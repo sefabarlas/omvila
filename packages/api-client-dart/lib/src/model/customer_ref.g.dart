@@ -15,12 +15,14 @@ abstract class _$CustomerRefCWProxy {
 
   CustomerRef phoneMasked(String? phoneMasked);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerRef call({
     String brandCustomerId,
     String fullName,
@@ -29,7 +31,8 @@ abstract class _$CustomerRefCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerRef.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerRef.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerRef.copyWith(...)` or call `instanceOfCustomerRef.copyWith.fieldName(value)` for a single field.
 class _$CustomerRefCWProxyImpl implements _$CustomerRefCWProxy {
   const _$CustomerRefCWProxyImpl(this._value);
 
@@ -37,25 +40,27 @@ class _$CustomerRefCWProxyImpl implements _$CustomerRefCWProxy {
 
   @override
   CustomerRef brandCustomerId(String brandCustomerId) =>
-      this(brandCustomerId: brandCustomerId);
+      call(brandCustomerId: brandCustomerId);
 
   @override
-  CustomerRef fullName(String fullName) => this(fullName: fullName);
+  CustomerRef fullName(String fullName) => call(fullName: fullName);
 
   @override
-  CustomerRef phone(String? phone) => this(phone: phone);
+  CustomerRef phone(String? phone) => call(phone: phone);
 
   @override
   CustomerRef phoneMasked(String? phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerRef(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerRef(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerRef(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerRef call({
     Object? brandCustomerId = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -63,11 +68,13 @@ class _$CustomerRefCWProxyImpl implements _$CustomerRefCWProxy {
     Object? phoneMasked = const $CopyWithPlaceholder(),
   }) {
     return CustomerRef(
-      brandCustomerId: brandCustomerId == const $CopyWithPlaceholder()
+      brandCustomerId:
+          brandCustomerId == const $CopyWithPlaceholder() ||
+              brandCustomerId == null
           ? _value.brandCustomerId
           // ignore: cast_nullable_to_non_nullable
           : brandCustomerId as String,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
@@ -84,7 +91,8 @@ class _$CustomerRefCWProxyImpl implements _$CustomerRefCWProxy {
 }
 
 extension $CustomerRefCopyWith on CustomerRef {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerRef.copyWith(...)` or like so:`instanceOfCustomerRef.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerRef.copyWith(...)` or `instanceOfCustomerRef.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerRefCWProxy get copyWith => _$CustomerRefCWProxyImpl(this);
 }

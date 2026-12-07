@@ -13,19 +13,22 @@ abstract class _$PublicAppointmentCreateUsePackageItemsInnerCWProxy {
     String customerPackageItemId,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentCreateUsePackageItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCreateUsePackageItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentCreateUsePackageItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicAppointmentCreateUsePackageItemsInner call({
     String serviceId,
     String customerPackageItemId,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith(...)` or call `instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith.fieldName(value)` for a single field.
 class _$PublicAppointmentCreateUsePackageItemsInnerCWProxyImpl
     implements _$PublicAppointmentCreateUsePackageItemsInnerCWProxy {
   const _$PublicAppointmentCreateUsePackageItemsInnerCWProxyImpl(this._value);
@@ -34,31 +37,34 @@ class _$PublicAppointmentCreateUsePackageItemsInnerCWProxyImpl
 
   @override
   PublicAppointmentCreateUsePackageItemsInner serviceId(String serviceId) =>
-      this(serviceId: serviceId);
+      call(serviceId: serviceId);
 
   @override
   PublicAppointmentCreateUsePackageItemsInner customerPackageItemId(
     String customerPackageItemId,
-  ) => this(customerPackageItemId: customerPackageItemId);
+  ) => call(customerPackageItemId: customerPackageItemId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentCreateUsePackageItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCreateUsePackageItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentCreateUsePackageItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicAppointmentCreateUsePackageItemsInner call({
     Object? serviceId = const $CopyWithPlaceholder(),
     Object? customerPackageItemId = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointmentCreateUsePackageItemsInner(
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
       customerPackageItemId:
-          customerPackageItemId == const $CopyWithPlaceholder()
+          customerPackageItemId == const $CopyWithPlaceholder() ||
+              customerPackageItemId == null
           ? _value.customerPackageItemId
           // ignore: cast_nullable_to_non_nullable
           : customerPackageItemId as String,
@@ -68,7 +74,8 @@ class _$PublicAppointmentCreateUsePackageItemsInnerCWProxyImpl
 
 extension $PublicAppointmentCreateUsePackageItemsInnerCopyWith
     on PublicAppointmentCreateUsePackageItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith(...)` or like so:`instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith(...)` or `instanceOfPublicAppointmentCreateUsePackageItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicAppointmentCreateUsePackageItemsInnerCWProxy get copyWith =>
       _$PublicAppointmentCreateUsePackageItemsInnerCWProxyImpl(this);

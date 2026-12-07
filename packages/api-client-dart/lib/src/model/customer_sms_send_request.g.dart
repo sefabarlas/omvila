@@ -11,19 +11,22 @@ abstract class _$CustomerSmsSendRequestCWProxy {
 
   CustomerSmsSendRequest appointmentId(String? appointmentId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsSendRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsSendRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsSendRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerSmsSendRequest call({
     CustomerSmsTemplate template,
     String? appointmentId,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerSmsSendRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerSmsSendRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerSmsSendRequest.copyWith(...)` or call `instanceOfCustomerSmsSendRequest.copyWith.fieldName(value)` for a single field.
 class _$CustomerSmsSendRequestCWProxyImpl
     implements _$CustomerSmsSendRequestCWProxy {
   const _$CustomerSmsSendRequestCWProxyImpl(this._value);
@@ -32,25 +35,27 @@ class _$CustomerSmsSendRequestCWProxyImpl
 
   @override
   CustomerSmsSendRequest template(CustomerSmsTemplate template) =>
-      this(template: template);
+      call(template: template);
 
   @override
   CustomerSmsSendRequest appointmentId(String? appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerSmsSendRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSmsSendRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerSmsSendRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerSmsSendRequest call({
     Object? template = const $CopyWithPlaceholder(),
     Object? appointmentId = const $CopyWithPlaceholder(),
   }) {
     return CustomerSmsSendRequest(
-      template: template == const $CopyWithPlaceholder()
+      template: template == const $CopyWithPlaceholder() || template == null
           ? _value.template
           // ignore: cast_nullable_to_non_nullable
           : template as CustomerSmsTemplate,
@@ -63,7 +68,8 @@ class _$CustomerSmsSendRequestCWProxyImpl
 }
 
 extension $CustomerSmsSendRequestCopyWith on CustomerSmsSendRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerSmsSendRequest.copyWith(...)` or like so:`instanceOfCustomerSmsSendRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerSmsSendRequest.copyWith(...)` or `instanceOfCustomerSmsSendRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerSmsSendRequestCWProxy get copyWith =>
       _$CustomerSmsSendRequestCWProxyImpl(this);

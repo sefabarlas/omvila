@@ -11,34 +11,39 @@ abstract class _$WalkInStartRequestCWProxy {
 
   WalkInStartRequest serviceId(String? serviceId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInStartRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInStartRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInStartRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   WalkInStartRequest call({String? staffId, String? serviceId});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfWalkInStartRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfWalkInStartRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfWalkInStartRequest.copyWith(...)` or call `instanceOfWalkInStartRequest.copyWith.fieldName(value)` for a single field.
 class _$WalkInStartRequestCWProxyImpl implements _$WalkInStartRequestCWProxy {
   const _$WalkInStartRequestCWProxyImpl(this._value);
 
   final WalkInStartRequest _value;
 
   @override
-  WalkInStartRequest staffId(String? staffId) => this(staffId: staffId);
+  WalkInStartRequest staffId(String? staffId) => call(staffId: staffId);
 
   @override
-  WalkInStartRequest serviceId(String? serviceId) => this(serviceId: serviceId);
+  WalkInStartRequest serviceId(String? serviceId) => call(serviceId: serviceId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `WalkInStartRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `WalkInStartRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// WalkInStartRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   WalkInStartRequest call({
     Object? staffId = const $CopyWithPlaceholder(),
     Object? serviceId = const $CopyWithPlaceholder(),
@@ -57,7 +62,8 @@ class _$WalkInStartRequestCWProxyImpl implements _$WalkInStartRequestCWProxy {
 }
 
 extension $WalkInStartRequestCopyWith on WalkInStartRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfWalkInStartRequest.copyWith(...)` or like so:`instanceOfWalkInStartRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfWalkInStartRequest.copyWith(...)` or `instanceOfWalkInStartRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$WalkInStartRequestCWProxy get copyWith =>
       _$WalkInStartRequestCWProxyImpl(this);

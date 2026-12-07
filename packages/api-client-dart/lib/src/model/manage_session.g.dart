@@ -21,12 +21,14 @@ abstract class _$ManageSessionCWProxy {
 
   ManageSession smsCredits(ManageSessionSmsCredits? smsCredits);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSession(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSession(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSession(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageSession call({
     ManageSessionUser user,
     ManageSessionBrand brand,
@@ -38,44 +40,47 @@ abstract class _$ManageSessionCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageSession.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageSession.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageSession.copyWith(...)` or call `instanceOfManageSession.copyWith.fieldName(value)` for a single field.
 class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
   const _$ManageSessionCWProxyImpl(this._value);
 
   final ManageSession _value;
 
   @override
-  ManageSession user(ManageSessionUser user) => this(user: user);
+  ManageSession user(ManageSessionUser user) => call(user: user);
 
   @override
-  ManageSession brand(ManageSessionBrand brand) => this(brand: brand);
+  ManageSession brand(ManageSessionBrand brand) => call(brand: brand);
 
   @override
   ManageSession membership(ManageSessionMembership membership) =>
-      this(membership: membership);
+      call(membership: membership);
 
   @override
   ManageSession permissions(List<String> permissions) =>
-      this(permissions: permissions);
+      call(permissions: permissions);
 
   @override
-  ManageSession branches(List<BranchRef> branches) => this(branches: branches);
+  ManageSession branches(List<BranchRef> branches) => call(branches: branches);
 
   @override
   ManageSession subscription(SubscriptionBanner subscription) =>
-      this(subscription: subscription);
+      call(subscription: subscription);
 
   @override
   ManageSession smsCredits(ManageSessionSmsCredits? smsCredits) =>
-      this(smsCredits: smsCredits);
+      call(smsCredits: smsCredits);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSession(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSession(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSession(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageSession call({
     Object? user = const $CopyWithPlaceholder(),
     Object? brand = const $CopyWithPlaceholder(),
@@ -86,27 +91,30 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
     Object? smsCredits = const $CopyWithPlaceholder(),
   }) {
     return ManageSession(
-      user: user == const $CopyWithPlaceholder()
+      user: user == const $CopyWithPlaceholder() || user == null
           ? _value.user
           // ignore: cast_nullable_to_non_nullable
           : user as ManageSessionUser,
-      brand: brand == const $CopyWithPlaceholder()
+      brand: brand == const $CopyWithPlaceholder() || brand == null
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as ManageSessionBrand,
-      membership: membership == const $CopyWithPlaceholder()
+      membership:
+          membership == const $CopyWithPlaceholder() || membership == null
           ? _value.membership
           // ignore: cast_nullable_to_non_nullable
           : membership as ManageSessionMembership,
-      permissions: permissions == const $CopyWithPlaceholder()
+      permissions:
+          permissions == const $CopyWithPlaceholder() || permissions == null
           ? _value.permissions
           // ignore: cast_nullable_to_non_nullable
           : permissions as List<String>,
-      branches: branches == const $CopyWithPlaceholder()
+      branches: branches == const $CopyWithPlaceholder() || branches == null
           ? _value.branches
           // ignore: cast_nullable_to_non_nullable
           : branches as List<BranchRef>,
-      subscription: subscription == const $CopyWithPlaceholder()
+      subscription:
+          subscription == const $CopyWithPlaceholder() || subscription == null
           ? _value.subscription
           // ignore: cast_nullable_to_non_nullable
           : subscription as SubscriptionBanner,
@@ -119,7 +127,8 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
 }
 
 extension $ManageSessionCopyWith on ManageSession {
-  /// Returns a callable class that can be used as follows: `instanceOfManageSession.copyWith(...)` or like so:`instanceOfManageSession.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageSession.copyWith(...)` or `instanceOfManageSession.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageSessionCWProxy get copyWith => _$ManageSessionCWProxyImpl(this);
 }

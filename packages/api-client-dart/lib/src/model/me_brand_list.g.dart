@@ -9,34 +9,39 @@ part of 'me_brand_list.dart';
 abstract class _$MeBrandListCWProxy {
   MeBrandList items(List<MeBrand> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrandList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrandList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrandList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeBrandList call({List<MeBrand> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeBrandList.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeBrandList.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeBrandList.copyWith(...)` or call `instanceOfMeBrandList.copyWith.fieldName(value)` for a single field.
 class _$MeBrandListCWProxyImpl implements _$MeBrandListCWProxy {
   const _$MeBrandListCWProxyImpl(this._value);
 
   final MeBrandList _value;
 
   @override
-  MeBrandList items(List<MeBrand> items) => this(items: items);
+  MeBrandList items(List<MeBrand> items) => call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrandList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrandList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrandList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeBrandList call({Object? items = const $CopyWithPlaceholder()}) {
     return MeBrandList(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<MeBrand>,
@@ -45,7 +50,8 @@ class _$MeBrandListCWProxyImpl implements _$MeBrandListCWProxy {
 }
 
 extension $MeBrandListCopyWith on MeBrandList {
-  /// Returns a callable class that can be used as follows: `instanceOfMeBrandList.copyWith(...)` or like so:`instanceOfMeBrandList.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeBrandList.copyWith(...)` or `instanceOfMeBrandList.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeBrandListCWProxy get copyWith => _$MeBrandListCWProxyImpl(this);
 }

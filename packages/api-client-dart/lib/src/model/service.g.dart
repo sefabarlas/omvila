@@ -49,12 +49,14 @@ abstract class _$ServiceCWProxy {
 
   Service version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Service(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Service(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Service(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   Service call({
     String id,
     String categoryId,
@@ -80,92 +82,95 @@ abstract class _$ServiceCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfService.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfService.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfService.copyWith(...)` or call `instanceOfService.copyWith.fieldName(value)` for a single field.
 class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
   const _$ServiceCWProxyImpl(this._value);
 
   final Service _value;
 
   @override
-  Service id(String id) => this(id: id);
+  Service id(String id) => call(id: id);
 
   @override
-  Service categoryId(String categoryId) => this(categoryId: categoryId);
+  Service categoryId(String categoryId) => call(categoryId: categoryId);
 
   @override
-  Service name(String name) => this(name: name);
+  Service name(String name) => call(name: name);
 
   @override
-  Service description(String? description) => this(description: description);
+  Service description(String? description) => call(description: description);
 
   @override
   Service durationMinutes(int durationMinutes) =>
-      this(durationMinutes: durationMinutes);
+      call(durationMinutes: durationMinutes);
 
   @override
-  Service price(Money price) => this(price: price);
+  Service price(Money price) => call(price: price);
 
   @override
   Service priceDisplay(ServicePriceDisplayEnum priceDisplay) =>
-      this(priceDisplay: priceDisplay);
+      call(priceDisplay: priceDisplay);
 
   @override
   Service isBranchPrice(bool? isBranchPrice) =>
-      this(isBranchPrice: isBranchPrice);
+      call(isBranchPrice: isBranchPrice);
 
   @override
   Service bufferBeforeMinutes(int bufferBeforeMinutes) =>
-      this(bufferBeforeMinutes: bufferBeforeMinutes);
+      call(bufferBeforeMinutes: bufferBeforeMinutes);
 
   @override
   Service bufferAfterMinutes(int bufferAfterMinutes) =>
-      this(bufferAfterMinutes: bufferAfterMinutes);
+      call(bufferAfterMinutes: bufferAfterMinutes);
 
   @override
-  Service deposit(DepositRule deposit) => this(deposit: deposit);
+  Service deposit(DepositRule deposit) => call(deposit: deposit);
 
   @override
   Service requiresApproval(bool? requiresApproval) =>
-      this(requiresApproval: requiresApproval);
+      call(requiresApproval: requiresApproval);
 
   @override
   Service minNoticeMinutes(int? minNoticeMinutes) =>
-      this(minNoticeMinutes: minNoticeMinutes);
+      call(minNoticeMinutes: minNoticeMinutes);
 
   @override
   Service maxAdvanceDays(int? maxAdvanceDays) =>
-      this(maxAdvanceDays: maxAdvanceDays);
+      call(maxAdvanceDays: maxAdvanceDays);
 
   @override
   Service resourceTypeId(String? resourceTypeId) =>
-      this(resourceTypeId: resourceTypeId);
+      call(resourceTypeId: resourceTypeId);
 
   @override
   Service isOnlineBookable(bool isOnlineBookable) =>
-      this(isOnlineBookable: isOnlineBookable);
+      call(isOnlineBookable: isOnlineBookable);
 
   @override
-  Service isActive(bool isActive) => this(isActive: isActive);
+  Service isActive(bool isActive) => call(isActive: isActive);
 
   @override
-  Service sortOrder(int? sortOrder) => this(sortOrder: sortOrder);
+  Service sortOrder(int? sortOrder) => call(sortOrder: sortOrder);
 
   @override
-  Service stages(List<ServiceStage> stages) => this(stages: stages);
+  Service stages(List<ServiceStage> stages) => call(stages: stages);
 
   @override
-  Service staffIds(List<String> staffIds) => this(staffIds: staffIds);
+  Service staffIds(List<String> staffIds) => call(staffIds: staffIds);
 
   @override
-  Service version(String version) => this(version: version);
+  Service version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `Service(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Service(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// Service(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   Service call({
     Object? id = const $CopyWithPlaceholder(),
     Object? categoryId = const $CopyWithPlaceholder(),
@@ -190,15 +195,16 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return Service(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      categoryId: categoryId == const $CopyWithPlaceholder()
+      categoryId:
+          categoryId == const $CopyWithPlaceholder() || categoryId == null
           ? _value.categoryId
           // ignore: cast_nullable_to_non_nullable
           : categoryId as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -206,15 +212,18 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String?,
-      durationMinutes: durationMinutes == const $CopyWithPlaceholder()
+      durationMinutes:
+          durationMinutes == const $CopyWithPlaceholder() ||
+              durationMinutes == null
           ? _value.durationMinutes
           // ignore: cast_nullable_to_non_nullable
           : durationMinutes as int,
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
-      priceDisplay: priceDisplay == const $CopyWithPlaceholder()
+      priceDisplay:
+          priceDisplay == const $CopyWithPlaceholder() || priceDisplay == null
           ? _value.priceDisplay
           // ignore: cast_nullable_to_non_nullable
           : priceDisplay as ServicePriceDisplayEnum,
@@ -222,15 +231,19 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
           ? _value.isBranchPrice
           // ignore: cast_nullable_to_non_nullable
           : isBranchPrice as bool?,
-      bufferBeforeMinutes: bufferBeforeMinutes == const $CopyWithPlaceholder()
+      bufferBeforeMinutes:
+          bufferBeforeMinutes == const $CopyWithPlaceholder() ||
+              bufferBeforeMinutes == null
           ? _value.bufferBeforeMinutes
           // ignore: cast_nullable_to_non_nullable
           : bufferBeforeMinutes as int,
-      bufferAfterMinutes: bufferAfterMinutes == const $CopyWithPlaceholder()
+      bufferAfterMinutes:
+          bufferAfterMinutes == const $CopyWithPlaceholder() ||
+              bufferAfterMinutes == null
           ? _value.bufferAfterMinutes
           // ignore: cast_nullable_to_non_nullable
           : bufferAfterMinutes as int,
-      deposit: deposit == const $CopyWithPlaceholder()
+      deposit: deposit == const $CopyWithPlaceholder() || deposit == null
           ? _value.deposit
           // ignore: cast_nullable_to_non_nullable
           : deposit as DepositRule,
@@ -250,11 +263,13 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
           ? _value.resourceTypeId
           // ignore: cast_nullable_to_non_nullable
           : resourceTypeId as String?,
-      isOnlineBookable: isOnlineBookable == const $CopyWithPlaceholder()
+      isOnlineBookable:
+          isOnlineBookable == const $CopyWithPlaceholder() ||
+              isOnlineBookable == null
           ? _value.isOnlineBookable
           // ignore: cast_nullable_to_non_nullable
           : isOnlineBookable as bool,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
@@ -262,15 +277,15 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
           ? _value.sortOrder
           // ignore: cast_nullable_to_non_nullable
           : sortOrder as int?,
-      stages: stages == const $CopyWithPlaceholder()
+      stages: stages == const $CopyWithPlaceholder() || stages == null
           ? _value.stages
           // ignore: cast_nullable_to_non_nullable
           : stages as List<ServiceStage>,
-      staffIds: staffIds == const $CopyWithPlaceholder()
+      staffIds: staffIds == const $CopyWithPlaceholder() || staffIds == null
           ? _value.staffIds
           // ignore: cast_nullable_to_non_nullable
           : staffIds as List<String>,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -279,7 +294,8 @@ class _$ServiceCWProxyImpl implements _$ServiceCWProxy {
 }
 
 extension $ServiceCopyWith on Service {
-  /// Returns a callable class that can be used as follows: `instanceOfService.copyWith(...)` or like so:`instanceOfService.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfService.copyWith(...)` or `instanceOfService.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ServiceCWProxy get copyWith => _$ServiceCWProxyImpl(this);
 }

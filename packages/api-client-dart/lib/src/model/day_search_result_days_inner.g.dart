@@ -15,12 +15,14 @@ abstract class _$DaySearchResultDaysInnerCWProxy {
 
   DaySearchResultDaysInner firstSlotUtc(DateTime? firstSlotUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DaySearchResultDaysInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DaySearchResultDaysInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DaySearchResultDaysInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DaySearchResultDaysInner call({
     DateTime date,
     bool hasAvailability,
@@ -29,7 +31,8 @@ abstract class _$DaySearchResultDaysInnerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDaySearchResultDaysInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDaySearchResultDaysInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDaySearchResultDaysInner.copyWith(...)` or call `instanceOfDaySearchResultDaysInner.copyWith.fieldName(value)` for a single field.
 class _$DaySearchResultDaysInnerCWProxyImpl
     implements _$DaySearchResultDaysInnerCWProxy {
   const _$DaySearchResultDaysInnerCWProxyImpl(this._value);
@@ -37,26 +40,28 @@ class _$DaySearchResultDaysInnerCWProxyImpl
   final DaySearchResultDaysInner _value;
 
   @override
-  DaySearchResultDaysInner date(DateTime date) => this(date: date);
+  DaySearchResultDaysInner date(DateTime date) => call(date: date);
 
   @override
   DaySearchResultDaysInner hasAvailability(bool hasAvailability) =>
-      this(hasAvailability: hasAvailability);
+      call(hasAvailability: hasAvailability);
 
   @override
-  DaySearchResultDaysInner isClosed(bool? isClosed) => this(isClosed: isClosed);
+  DaySearchResultDaysInner isClosed(bool? isClosed) => call(isClosed: isClosed);
 
   @override
   DaySearchResultDaysInner firstSlotUtc(DateTime? firstSlotUtc) =>
-      this(firstSlotUtc: firstSlotUtc);
+      call(firstSlotUtc: firstSlotUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DaySearchResultDaysInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DaySearchResultDaysInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DaySearchResultDaysInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DaySearchResultDaysInner call({
     Object? date = const $CopyWithPlaceholder(),
     Object? hasAvailability = const $CopyWithPlaceholder(),
@@ -64,11 +69,13 @@ class _$DaySearchResultDaysInnerCWProxyImpl
     Object? firstSlotUtc = const $CopyWithPlaceholder(),
   }) {
     return DaySearchResultDaysInner(
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      hasAvailability: hasAvailability == const $CopyWithPlaceholder()
+      hasAvailability:
+          hasAvailability == const $CopyWithPlaceholder() ||
+              hasAvailability == null
           ? _value.hasAvailability
           // ignore: cast_nullable_to_non_nullable
           : hasAvailability as bool,
@@ -85,7 +92,8 @@ class _$DaySearchResultDaysInnerCWProxyImpl
 }
 
 extension $DaySearchResultDaysInnerCopyWith on DaySearchResultDaysInner {
-  /// Returns a callable class that can be used as follows: `instanceOfDaySearchResultDaysInner.copyWith(...)` or like so:`instanceOfDaySearchResultDaysInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDaySearchResultDaysInner.copyWith(...)` or `instanceOfDaySearchResultDaysInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DaySearchResultDaysInnerCWProxy get copyWith =>
       _$DaySearchResultDaysInnerCWProxyImpl(this);

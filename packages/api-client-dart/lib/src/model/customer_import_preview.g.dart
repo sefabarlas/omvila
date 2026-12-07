@@ -29,12 +29,14 @@ abstract class _$CustomerImportPreviewCWProxy {
 
   CustomerImportPreview expiresUtc(DateTime? expiresUtc);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportPreview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportPreview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportPreview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerImportPreview call({
     String importId,
     String fileName,
@@ -49,7 +51,8 @@ abstract class _$CustomerImportPreviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerImportPreview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerImportPreview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerImportPreview.copyWith(...)` or call `instanceOfCustomerImportPreview.copyWith.fieldName(value)` for a single field.
 class _$CustomerImportPreviewCWProxyImpl
     implements _$CustomerImportPreviewCWProxy {
   const _$CustomerImportPreviewCWProxyImpl(this._value);
@@ -57,48 +60,50 @@ class _$CustomerImportPreviewCWProxyImpl
   final CustomerImportPreview _value;
 
   @override
-  CustomerImportPreview importId(String importId) => this(importId: importId);
+  CustomerImportPreview importId(String importId) => call(importId: importId);
 
   @override
-  CustomerImportPreview fileName(String fileName) => this(fileName: fileName);
+  CustomerImportPreview fileName(String fileName) => call(fileName: fileName);
 
   @override
-  CustomerImportPreview totalRows(int totalRows) => this(totalRows: totalRows);
+  CustomerImportPreview totalRows(int totalRows) => call(totalRows: totalRows);
 
   @override
-  CustomerImportPreview toCreate(int toCreate) => this(toCreate: toCreate);
+  CustomerImportPreview toCreate(int toCreate) => call(toCreate: toCreate);
 
   @override
-  CustomerImportPreview toMerge(int toMerge) => this(toMerge: toMerge);
+  CustomerImportPreview toMerge(int toMerge) => call(toMerge: toMerge);
 
   @override
   CustomerImportPreview invalidRows(int invalidRows) =>
-      this(invalidRows: invalidRows);
+      call(invalidRows: invalidRows);
 
   @override
   CustomerImportPreview mappedColumns(
     List<CustomerImportPreviewMappedColumnsEnum> mappedColumns,
-  ) => this(mappedColumns: mappedColumns);
+  ) => call(mappedColumns: mappedColumns);
 
   @override
   CustomerImportPreview errors(List<CustomerImportRowError> errors) =>
-      this(errors: errors);
+      call(errors: errors);
 
   @override
   CustomerImportPreview status(CustomerImportPreviewStatusEnum status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   CustomerImportPreview expiresUtc(DateTime? expiresUtc) =>
-      this(expiresUtc: expiresUtc);
+      call(expiresUtc: expiresUtc);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerImportPreview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerImportPreview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerImportPreview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerImportPreview call({
     Object? importId = const $CopyWithPlaceholder(),
     Object? fileName = const $CopyWithPlaceholder(),
@@ -112,39 +117,41 @@ class _$CustomerImportPreviewCWProxyImpl
     Object? expiresUtc = const $CopyWithPlaceholder(),
   }) {
     return CustomerImportPreview(
-      importId: importId == const $CopyWithPlaceholder()
+      importId: importId == const $CopyWithPlaceholder() || importId == null
           ? _value.importId
           // ignore: cast_nullable_to_non_nullable
           : importId as String,
-      fileName: fileName == const $CopyWithPlaceholder()
+      fileName: fileName == const $CopyWithPlaceholder() || fileName == null
           ? _value.fileName
           // ignore: cast_nullable_to_non_nullable
           : fileName as String,
-      totalRows: totalRows == const $CopyWithPlaceholder()
+      totalRows: totalRows == const $CopyWithPlaceholder() || totalRows == null
           ? _value.totalRows
           // ignore: cast_nullable_to_non_nullable
           : totalRows as int,
-      toCreate: toCreate == const $CopyWithPlaceholder()
+      toCreate: toCreate == const $CopyWithPlaceholder() || toCreate == null
           ? _value.toCreate
           // ignore: cast_nullable_to_non_nullable
           : toCreate as int,
-      toMerge: toMerge == const $CopyWithPlaceholder()
+      toMerge: toMerge == const $CopyWithPlaceholder() || toMerge == null
           ? _value.toMerge
           // ignore: cast_nullable_to_non_nullable
           : toMerge as int,
-      invalidRows: invalidRows == const $CopyWithPlaceholder()
+      invalidRows:
+          invalidRows == const $CopyWithPlaceholder() || invalidRows == null
           ? _value.invalidRows
           // ignore: cast_nullable_to_non_nullable
           : invalidRows as int,
-      mappedColumns: mappedColumns == const $CopyWithPlaceholder()
+      mappedColumns:
+          mappedColumns == const $CopyWithPlaceholder() || mappedColumns == null
           ? _value.mappedColumns
           // ignore: cast_nullable_to_non_nullable
           : mappedColumns as List<CustomerImportPreviewMappedColumnsEnum>,
-      errors: errors == const $CopyWithPlaceholder()
+      errors: errors == const $CopyWithPlaceholder() || errors == null
           ? _value.errors
           // ignore: cast_nullable_to_non_nullable
           : errors as List<CustomerImportRowError>,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as CustomerImportPreviewStatusEnum,
@@ -157,7 +164,8 @@ class _$CustomerImportPreviewCWProxyImpl
 }
 
 extension $CustomerImportPreviewCopyWith on CustomerImportPreview {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerImportPreview.copyWith(...)` or like so:`instanceOfCustomerImportPreview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerImportPreview.copyWith(...)` or `instanceOfCustomerImportPreview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerImportPreviewCWProxy get copyWith =>
       _$CustomerImportPreviewCWProxyImpl(this);

@@ -33,12 +33,14 @@ abstract class _$ManageOverviewCWProxy {
 
   ManageOverview noShows(List<OverviewNoShow>? noShows);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageOverview call({
     String branchId,
     String branchName,
@@ -55,65 +57,68 @@ abstract class _$ManageOverviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageOverview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageOverview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageOverview.copyWith(...)` or call `instanceOfManageOverview.copyWith.fieldName(value)` for a single field.
 class _$ManageOverviewCWProxyImpl implements _$ManageOverviewCWProxy {
   const _$ManageOverviewCWProxyImpl(this._value);
 
   final ManageOverview _value;
 
   @override
-  ManageOverview branchId(String branchId) => this(branchId: branchId);
+  ManageOverview branchId(String branchId) => call(branchId: branchId);
 
   @override
-  ManageOverview branchName(String branchName) => this(branchName: branchName);
+  ManageOverview branchName(String branchName) => call(branchName: branchName);
 
   @override
-  ManageOverview timeZone(String timeZone) => this(timeZone: timeZone);
+  ManageOverview timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
-  ManageOverview date(DateTime date) => this(date: date);
+  ManageOverview date(DateTime date) => call(date: date);
 
   @override
   ManageOverview generatedUtc(DateTime generatedUtc) =>
-      this(generatedUtc: generatedUtc);
+      call(generatedUtc: generatedUtc);
 
   @override
   ManageOverview todayRevenue(Money todayRevenue) =>
-      this(todayRevenue: todayRevenue);
+      call(todayRevenue: todayRevenue);
 
   @override
   ManageOverview todayAppointmentCount(int todayAppointmentCount) =>
-      this(todayAppointmentCount: todayAppointmentCount);
+      call(todayAppointmentCount: todayAppointmentCount);
 
   @override
   ManageOverview pendingApproval(
     ManageOverviewPendingApproval? pendingApproval,
-  ) => this(pendingApproval: pendingApproval);
+  ) => call(pendingApproval: pendingApproval);
 
   @override
   ManageOverview walkIns(ManageOverviewWalkIns? walkIns) =>
-      this(walkIns: walkIns);
+      call(walkIns: walkIns);
 
   @override
   ManageOverview weeklyOccupancy(
     ManageOverviewWeeklyOccupancy weeklyOccupancy,
-  ) => this(weeklyOccupancy: weeklyOccupancy);
+  ) => call(weeklyOccupancy: weeklyOccupancy);
 
   @override
   ManageOverview noShowAfterMinutes(int? noShowAfterMinutes) =>
-      this(noShowAfterMinutes: noShowAfterMinutes);
+      call(noShowAfterMinutes: noShowAfterMinutes);
 
   @override
   ManageOverview noShows(List<OverviewNoShow>? noShows) =>
-      this(noShows: noShows);
+      call(noShows: noShows);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageOverview call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? branchName = const $CopyWithPlaceholder(),
@@ -129,32 +134,36 @@ class _$ManageOverviewCWProxyImpl implements _$ManageOverviewCWProxy {
     Object? noShows = const $CopyWithPlaceholder(),
   }) {
     return ManageOverview(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
-      branchName: branchName == const $CopyWithPlaceholder()
+      branchName:
+          branchName == const $CopyWithPlaceholder() || branchName == null
           ? _value.branchName
           // ignore: cast_nullable_to_non_nullable
           : branchName as String,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      date: date == const $CopyWithPlaceholder()
+      date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
           : date as DateTime,
-      generatedUtc: generatedUtc == const $CopyWithPlaceholder()
+      generatedUtc:
+          generatedUtc == const $CopyWithPlaceholder() || generatedUtc == null
           ? _value.generatedUtc
           // ignore: cast_nullable_to_non_nullable
           : generatedUtc as DateTime,
-      todayRevenue: todayRevenue == const $CopyWithPlaceholder()
+      todayRevenue:
+          todayRevenue == const $CopyWithPlaceholder() || todayRevenue == null
           ? _value.todayRevenue
           // ignore: cast_nullable_to_non_nullable
           : todayRevenue as Money,
       todayAppointmentCount:
-          todayAppointmentCount == const $CopyWithPlaceholder()
+          todayAppointmentCount == const $CopyWithPlaceholder() ||
+              todayAppointmentCount == null
           ? _value.todayAppointmentCount
           // ignore: cast_nullable_to_non_nullable
           : todayAppointmentCount as int,
@@ -166,7 +175,9 @@ class _$ManageOverviewCWProxyImpl implements _$ManageOverviewCWProxy {
           ? _value.walkIns
           // ignore: cast_nullable_to_non_nullable
           : walkIns as ManageOverviewWalkIns?,
-      weeklyOccupancy: weeklyOccupancy == const $CopyWithPlaceholder()
+      weeklyOccupancy:
+          weeklyOccupancy == const $CopyWithPlaceholder() ||
+              weeklyOccupancy == null
           ? _value.weeklyOccupancy
           // ignore: cast_nullable_to_non_nullable
           : weeklyOccupancy as ManageOverviewWeeklyOccupancy,
@@ -183,7 +194,8 @@ class _$ManageOverviewCWProxyImpl implements _$ManageOverviewCWProxy {
 }
 
 extension $ManageOverviewCopyWith on ManageOverview {
-  /// Returns a callable class that can be used as follows: `instanceOfManageOverview.copyWith(...)` or like so:`instanceOfManageOverview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageOverview.copyWith(...)` or `instanceOfManageOverview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageOverviewCWProxy get copyWith => _$ManageOverviewCWProxyImpl(this);
 }

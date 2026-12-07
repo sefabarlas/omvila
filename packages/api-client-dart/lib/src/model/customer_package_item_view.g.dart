@@ -17,12 +17,14 @@ abstract class _$CustomerPackageItemViewCWProxy {
 
   CustomerPackageItemView remainingSessions(int remainingSessions);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerPackageItemView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerPackageItemView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerPackageItemView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerPackageItemView call({
     String customerPackageItemId,
     String serviceId,
@@ -32,7 +34,8 @@ abstract class _$CustomerPackageItemViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerPackageItemView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerPackageItemView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerPackageItemView.copyWith(...)` or call `instanceOfCustomerPackageItemView.copyWith.fieldName(value)` for a single field.
 class _$CustomerPackageItemViewCWProxyImpl
     implements _$CustomerPackageItemViewCWProxy {
   const _$CustomerPackageItemViewCWProxyImpl(this._value);
@@ -41,31 +44,33 @@ class _$CustomerPackageItemViewCWProxyImpl
 
   @override
   CustomerPackageItemView customerPackageItemId(String customerPackageItemId) =>
-      this(customerPackageItemId: customerPackageItemId);
+      call(customerPackageItemId: customerPackageItemId);
 
   @override
   CustomerPackageItemView serviceId(String serviceId) =>
-      this(serviceId: serviceId);
+      call(serviceId: serviceId);
 
   @override
   CustomerPackageItemView serviceName(String serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
   CustomerPackageItemView totalSessions(int totalSessions) =>
-      this(totalSessions: totalSessions);
+      call(totalSessions: totalSessions);
 
   @override
   CustomerPackageItemView remainingSessions(int remainingSessions) =>
-      this(remainingSessions: remainingSessions);
+      call(remainingSessions: remainingSessions);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerPackageItemView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerPackageItemView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerPackageItemView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerPackageItemView call({
     Object? customerPackageItemId = const $CopyWithPlaceholder(),
     Object? serviceId = const $CopyWithPlaceholder(),
@@ -75,23 +80,28 @@ class _$CustomerPackageItemViewCWProxyImpl
   }) {
     return CustomerPackageItemView(
       customerPackageItemId:
-          customerPackageItemId == const $CopyWithPlaceholder()
+          customerPackageItemId == const $CopyWithPlaceholder() ||
+              customerPackageItemId == null
           ? _value.customerPackageItemId
           // ignore: cast_nullable_to_non_nullable
           : customerPackageItemId as String,
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
-      serviceName: serviceName == const $CopyWithPlaceholder()
+      serviceName:
+          serviceName == const $CopyWithPlaceholder() || serviceName == null
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as String,
-      totalSessions: totalSessions == const $CopyWithPlaceholder()
+      totalSessions:
+          totalSessions == const $CopyWithPlaceholder() || totalSessions == null
           ? _value.totalSessions
           // ignore: cast_nullable_to_non_nullable
           : totalSessions as int,
-      remainingSessions: remainingSessions == const $CopyWithPlaceholder()
+      remainingSessions:
+          remainingSessions == const $CopyWithPlaceholder() ||
+              remainingSessions == null
           ? _value.remainingSessions
           // ignore: cast_nullable_to_non_nullable
           : remainingSessions as int,
@@ -100,7 +110,8 @@ class _$CustomerPackageItemViewCWProxyImpl
 }
 
 extension $CustomerPackageItemViewCopyWith on CustomerPackageItemView {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerPackageItemView.copyWith(...)` or like so:`instanceOfCustomerPackageItemView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerPackageItemView.copyWith(...)` or `instanceOfCustomerPackageItemView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerPackageItemViewCWProxy get copyWith =>
       _$CustomerPackageItemViewCWProxyImpl(this);

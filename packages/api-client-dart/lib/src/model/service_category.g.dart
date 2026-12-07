@@ -17,12 +17,14 @@ abstract class _$ServiceCategoryCWProxy {
 
   ServiceCategory serviceCount(int serviceCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ServiceCategory(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServiceCategory(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ServiceCategory(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ServiceCategory call({
     String id,
     String name,
@@ -32,35 +34,38 @@ abstract class _$ServiceCategoryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfServiceCategory.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfServiceCategory.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfServiceCategory.copyWith(...)` or call `instanceOfServiceCategory.copyWith.fieldName(value)` for a single field.
 class _$ServiceCategoryCWProxyImpl implements _$ServiceCategoryCWProxy {
   const _$ServiceCategoryCWProxyImpl(this._value);
 
   final ServiceCategory _value;
 
   @override
-  ServiceCategory id(String id) => this(id: id);
+  ServiceCategory id(String id) => call(id: id);
 
   @override
-  ServiceCategory name(String name) => this(name: name);
+  ServiceCategory name(String name) => call(name: name);
 
   @override
-  ServiceCategory sortOrder(int sortOrder) => this(sortOrder: sortOrder);
+  ServiceCategory sortOrder(int sortOrder) => call(sortOrder: sortOrder);
 
   @override
-  ServiceCategory isActive(bool isActive) => this(isActive: isActive);
+  ServiceCategory isActive(bool isActive) => call(isActive: isActive);
 
   @override
   ServiceCategory serviceCount(int serviceCount) =>
-      this(serviceCount: serviceCount);
+      call(serviceCount: serviceCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ServiceCategory(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ServiceCategory(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ServiceCategory(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ServiceCategory call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -69,23 +74,24 @@ class _$ServiceCategoryCWProxyImpl implements _$ServiceCategoryCWProxy {
     Object? serviceCount = const $CopyWithPlaceholder(),
   }) {
     return ServiceCategory(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      sortOrder: sortOrder == const $CopyWithPlaceholder()
+      sortOrder: sortOrder == const $CopyWithPlaceholder() || sortOrder == null
           ? _value.sortOrder
           // ignore: cast_nullable_to_non_nullable
           : sortOrder as int,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
-      serviceCount: serviceCount == const $CopyWithPlaceholder()
+      serviceCount:
+          serviceCount == const $CopyWithPlaceholder() || serviceCount == null
           ? _value.serviceCount
           // ignore: cast_nullable_to_non_nullable
           : serviceCount as int,
@@ -94,7 +100,8 @@ class _$ServiceCategoryCWProxyImpl implements _$ServiceCategoryCWProxy {
 }
 
 extension $ServiceCategoryCopyWith on ServiceCategory {
-  /// Returns a callable class that can be used as follows: `instanceOfServiceCategory.copyWith(...)` or like so:`instanceOfServiceCategory.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfServiceCategory.copyWith(...)` or `instanceOfServiceCategory.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ServiceCategoryCWProxy get copyWith => _$ServiceCategoryCWProxyImpl(this);
 }

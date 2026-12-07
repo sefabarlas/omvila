@@ -17,12 +17,14 @@ abstract class _$ManageOverviewWeeklyOccupancyCWProxy {
     List<ManageOverviewWeeklyOccupancyStaffInner> staff,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverviewWeeklyOccupancy(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverviewWeeklyOccupancy(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverviewWeeklyOccupancy(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageOverviewWeeklyOccupancy call({
     DateTime weekStart,
     int? percent,
@@ -31,7 +33,8 @@ abstract class _$ManageOverviewWeeklyOccupancyCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageOverviewWeeklyOccupancy.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageOverviewWeeklyOccupancy.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageOverviewWeeklyOccupancy.copyWith(...)` or call `instanceOfManageOverviewWeeklyOccupancy.copyWith.fieldName(value)` for a single field.
 class _$ManageOverviewWeeklyOccupancyCWProxyImpl
     implements _$ManageOverviewWeeklyOccupancyCWProxy {
   const _$ManageOverviewWeeklyOccupancyCWProxyImpl(this._value);
@@ -40,27 +43,29 @@ class _$ManageOverviewWeeklyOccupancyCWProxyImpl
 
   @override
   ManageOverviewWeeklyOccupancy weekStart(DateTime weekStart) =>
-      this(weekStart: weekStart);
+      call(weekStart: weekStart);
 
   @override
-  ManageOverviewWeeklyOccupancy percent(int? percent) => this(percent: percent);
+  ManageOverviewWeeklyOccupancy percent(int? percent) => call(percent: percent);
 
   @override
   ManageOverviewWeeklyOccupancy previousWeekPercent(int? previousWeekPercent) =>
-      this(previousWeekPercent: previousWeekPercent);
+      call(previousWeekPercent: previousWeekPercent);
 
   @override
   ManageOverviewWeeklyOccupancy staff(
     List<ManageOverviewWeeklyOccupancyStaffInner> staff,
-  ) => this(staff: staff);
+  ) => call(staff: staff);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageOverviewWeeklyOccupancy(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageOverviewWeeklyOccupancy(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageOverviewWeeklyOccupancy(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageOverviewWeeklyOccupancy call({
     Object? weekStart = const $CopyWithPlaceholder(),
     Object? percent = const $CopyWithPlaceholder(),
@@ -68,7 +73,7 @@ class _$ManageOverviewWeeklyOccupancyCWProxyImpl
     Object? staff = const $CopyWithPlaceholder(),
   }) {
     return ManageOverviewWeeklyOccupancy(
-      weekStart: weekStart == const $CopyWithPlaceholder()
+      weekStart: weekStart == const $CopyWithPlaceholder() || weekStart == null
           ? _value.weekStart
           // ignore: cast_nullable_to_non_nullable
           : weekStart as DateTime,
@@ -80,7 +85,7 @@ class _$ManageOverviewWeeklyOccupancyCWProxyImpl
           ? _value.previousWeekPercent
           // ignore: cast_nullable_to_non_nullable
           : previousWeekPercent as int?,
-      staff: staff == const $CopyWithPlaceholder()
+      staff: staff == const $CopyWithPlaceholder() || staff == null
           ? _value.staff
           // ignore: cast_nullable_to_non_nullable
           : staff as List<ManageOverviewWeeklyOccupancyStaffInner>,
@@ -90,7 +95,8 @@ class _$ManageOverviewWeeklyOccupancyCWProxyImpl
 
 extension $ManageOverviewWeeklyOccupancyCopyWith
     on ManageOverviewWeeklyOccupancy {
-  /// Returns a callable class that can be used as follows: `instanceOfManageOverviewWeeklyOccupancy.copyWith(...)` or like so:`instanceOfManageOverviewWeeklyOccupancy.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageOverviewWeeklyOccupancy.copyWith(...)` or `instanceOfManageOverviewWeeklyOccupancy.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageOverviewWeeklyOccupancyCWProxy get copyWith =>
       _$ManageOverviewWeeklyOccupancyCWProxyImpl(this);

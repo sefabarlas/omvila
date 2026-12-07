@@ -13,12 +13,14 @@ abstract class _$DeviceRegistrationCWProxy {
 
   DeviceRegistration appVersion(String appVersion);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DeviceRegistration(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeviceRegistration(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DeviceRegistration(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DeviceRegistration call({
     DevicePlatform platform,
     String pushToken,
@@ -26,7 +28,8 @@ abstract class _$DeviceRegistrationCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDeviceRegistration.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDeviceRegistration.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDeviceRegistration.copyWith(...)` or call `instanceOfDeviceRegistration.copyWith.fieldName(value)` for a single field.
 class _$DeviceRegistrationCWProxyImpl implements _$DeviceRegistrationCWProxy {
   const _$DeviceRegistrationCWProxyImpl(this._value);
 
@@ -34,37 +37,40 @@ class _$DeviceRegistrationCWProxyImpl implements _$DeviceRegistrationCWProxy {
 
   @override
   DeviceRegistration platform(DevicePlatform platform) =>
-      this(platform: platform);
+      call(platform: platform);
 
   @override
-  DeviceRegistration pushToken(String pushToken) => this(pushToken: pushToken);
+  DeviceRegistration pushToken(String pushToken) => call(pushToken: pushToken);
 
   @override
   DeviceRegistration appVersion(String appVersion) =>
-      this(appVersion: appVersion);
+      call(appVersion: appVersion);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DeviceRegistration(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeviceRegistration(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DeviceRegistration(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DeviceRegistration call({
     Object? platform = const $CopyWithPlaceholder(),
     Object? pushToken = const $CopyWithPlaceholder(),
     Object? appVersion = const $CopyWithPlaceholder(),
   }) {
     return DeviceRegistration(
-      platform: platform == const $CopyWithPlaceholder()
+      platform: platform == const $CopyWithPlaceholder() || platform == null
           ? _value.platform
           // ignore: cast_nullable_to_non_nullable
           : platform as DevicePlatform,
-      pushToken: pushToken == const $CopyWithPlaceholder()
+      pushToken: pushToken == const $CopyWithPlaceholder() || pushToken == null
           ? _value.pushToken
           // ignore: cast_nullable_to_non_nullable
           : pushToken as String,
-      appVersion: appVersion == const $CopyWithPlaceholder()
+      appVersion:
+          appVersion == const $CopyWithPlaceholder() || appVersion == null
           ? _value.appVersion
           // ignore: cast_nullable_to_non_nullable
           : appVersion as String,
@@ -73,7 +79,8 @@ class _$DeviceRegistrationCWProxyImpl implements _$DeviceRegistrationCWProxy {
 }
 
 extension $DeviceRegistrationCopyWith on DeviceRegistration {
-  /// Returns a callable class that can be used as follows: `instanceOfDeviceRegistration.copyWith(...)` or like so:`instanceOfDeviceRegistration.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDeviceRegistration.copyWith(...)` or `instanceOfDeviceRegistration.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DeviceRegistrationCWProxy get copyWith =>
       _$DeviceRegistrationCWProxyImpl(this);

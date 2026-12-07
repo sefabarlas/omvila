@@ -11,19 +11,22 @@ abstract class _$AdminCreditTransactionPageCWProxy {
 
   AdminCreditTransactionPage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditTransactionPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditTransactionPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditTransactionPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminCreditTransactionPage call({
     List<AdminCreditTransaction> items,
     String? nextCursor,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminCreditTransactionPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminCreditTransactionPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminCreditTransactionPage.copyWith(...)` or call `instanceOfAdminCreditTransactionPage.copyWith.fieldName(value)` for a single field.
 class _$AdminCreditTransactionPageCWProxyImpl
     implements _$AdminCreditTransactionPageCWProxy {
   const _$AdminCreditTransactionPageCWProxyImpl(this._value);
@@ -32,25 +35,27 @@ class _$AdminCreditTransactionPageCWProxyImpl
 
   @override
   AdminCreditTransactionPage items(List<AdminCreditTransaction> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   AdminCreditTransactionPage nextCursor(String? nextCursor) =>
-      this(nextCursor: nextCursor);
+      call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminCreditTransactionPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminCreditTransactionPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminCreditTransactionPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminCreditTransactionPage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return AdminCreditTransactionPage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AdminCreditTransaction>,
@@ -63,7 +68,8 @@ class _$AdminCreditTransactionPageCWProxyImpl
 }
 
 extension $AdminCreditTransactionPageCopyWith on AdminCreditTransactionPage {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminCreditTransactionPage.copyWith(...)` or like so:`instanceOfAdminCreditTransactionPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminCreditTransactionPage.copyWith(...)` or `instanceOfAdminCreditTransactionPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminCreditTransactionPageCWProxy get copyWith =>
       _$AdminCreditTransactionPageCWProxyImpl(this);

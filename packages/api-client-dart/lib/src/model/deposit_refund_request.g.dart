@@ -11,16 +11,19 @@ abstract class _$DepositRefundRequestCWProxy {
 
   DepositRefundRequest note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositRefundRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositRefundRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositRefundRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DepositRefundRequest call({Money amount, String? note});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDepositRefundRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDepositRefundRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDepositRefundRequest.copyWith(...)` or call `instanceOfDepositRefundRequest.copyWith.fieldName(value)` for a single field.
 class _$DepositRefundRequestCWProxyImpl
     implements _$DepositRefundRequestCWProxy {
   const _$DepositRefundRequestCWProxyImpl(this._value);
@@ -28,24 +31,26 @@ class _$DepositRefundRequestCWProxyImpl
   final DepositRefundRequest _value;
 
   @override
-  DepositRefundRequest amount(Money amount) => this(amount: amount);
+  DepositRefundRequest amount(Money amount) => call(amount: amount);
 
   @override
-  DepositRefundRequest note(String? note) => this(note: note);
+  DepositRefundRequest note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositRefundRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositRefundRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositRefundRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DepositRefundRequest call({
     Object? amount = const $CopyWithPlaceholder(),
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return DepositRefundRequest(
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
@@ -58,7 +63,8 @@ class _$DepositRefundRequestCWProxyImpl
 }
 
 extension $DepositRefundRequestCopyWith on DepositRefundRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfDepositRefundRequest.copyWith(...)` or like so:`instanceOfDepositRefundRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDepositRefundRequest.copyWith(...)` or `instanceOfDepositRefundRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DepositRefundRequestCWProxy get copyWith =>
       _$DepositRefundRequestCWProxyImpl(this);

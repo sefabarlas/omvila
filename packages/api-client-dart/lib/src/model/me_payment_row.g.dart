@@ -35,12 +35,14 @@ abstract class _$MePaymentRowCWProxy {
 
   MePaymentRow packageSessionCount(int? packageSessionCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MePaymentRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MePaymentRow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MePaymentRow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MePaymentRow call({
     String id,
     MePaymentKind kind,
@@ -59,68 +61,71 @@ abstract class _$MePaymentRowCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMePaymentRow.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMePaymentRow.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMePaymentRow.copyWith(...)` or call `instanceOfMePaymentRow.copyWith.fieldName(value)` for a single field.
 class _$MePaymentRowCWProxyImpl implements _$MePaymentRowCWProxy {
   const _$MePaymentRowCWProxyImpl(this._value);
 
   final MePaymentRow _value;
 
   @override
-  MePaymentRow id(String id) => this(id: id);
+  MePaymentRow id(String id) => call(id: id);
 
   @override
-  MePaymentRow kind(MePaymentKind kind) => this(kind: kind);
+  MePaymentRow kind(MePaymentKind kind) => call(kind: kind);
 
   @override
-  MePaymentRow status(MePaymentStatus status) => this(status: status);
+  MePaymentRow status(MePaymentStatus status) => call(status: status);
 
   @override
-  MePaymentRow brand(MeBrandRef brand) => this(brand: brand);
+  MePaymentRow brand(MeBrandRef brand) => call(brand: brand);
 
   @override
-  MePaymentRow amount(Money amount) => this(amount: amount);
+  MePaymentRow amount(Money amount) => call(amount: amount);
 
   @override
-  MePaymentRow method(PaymentMethod method) => this(method: method);
+  MePaymentRow method(PaymentMethod method) => call(method: method);
 
   @override
   MePaymentRow occurredUtc(DateTime occurredUtc) =>
-      this(occurredUtc: occurredUtc);
+      call(occurredUtc: occurredUtc);
 
   @override
-  MePaymentRow timeZone(String timeZone) => this(timeZone: timeZone);
+  MePaymentRow timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
   MePaymentRow refundedAmount(Money? refundedAmount) =>
-      this(refundedAmount: refundedAmount);
+      call(refundedAmount: refundedAmount);
 
   @override
   MePaymentRow appointmentId(String? appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   MePaymentRow appointmentStartUtc(DateTime? appointmentStartUtc) =>
-      this(appointmentStartUtc: appointmentStartUtc);
+      call(appointmentStartUtc: appointmentStartUtc);
 
   @override
   MePaymentRow serviceNames(List<String>? serviceNames) =>
-      this(serviceNames: serviceNames);
+      call(serviceNames: serviceNames);
 
   @override
   MePaymentRow packageName(String? packageName) =>
-      this(packageName: packageName);
+      call(packageName: packageName);
 
   @override
   MePaymentRow packageSessionCount(int? packageSessionCount) =>
-      this(packageSessionCount: packageSessionCount);
+      call(packageSessionCount: packageSessionCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MePaymentRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MePaymentRow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MePaymentRow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MePaymentRow call({
     Object? id = const $CopyWithPlaceholder(),
     Object? kind = const $CopyWithPlaceholder(),
@@ -138,35 +143,36 @@ class _$MePaymentRowCWProxyImpl implements _$MePaymentRowCWProxy {
     Object? packageSessionCount = const $CopyWithPlaceholder(),
   }) {
     return MePaymentRow(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      kind: kind == const $CopyWithPlaceholder()
+      kind: kind == const $CopyWithPlaceholder() || kind == null
           ? _value.kind
           // ignore: cast_nullable_to_non_nullable
           : kind as MePaymentKind,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as MePaymentStatus,
-      brand: brand == const $CopyWithPlaceholder()
+      brand: brand == const $CopyWithPlaceholder() || brand == null
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as MeBrandRef,
-      amount: amount == const $CopyWithPlaceholder()
+      amount: amount == const $CopyWithPlaceholder() || amount == null
           ? _value.amount
           // ignore: cast_nullable_to_non_nullable
           : amount as Money,
-      method: method == const $CopyWithPlaceholder()
+      method: method == const $CopyWithPlaceholder() || method == null
           ? _value.method
           // ignore: cast_nullable_to_non_nullable
           : method as PaymentMethod,
-      occurredUtc: occurredUtc == const $CopyWithPlaceholder()
+      occurredUtc:
+          occurredUtc == const $CopyWithPlaceholder() || occurredUtc == null
           ? _value.occurredUtc
           // ignore: cast_nullable_to_non_nullable
           : occurredUtc as DateTime,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
@@ -199,7 +205,8 @@ class _$MePaymentRowCWProxyImpl implements _$MePaymentRowCWProxy {
 }
 
 extension $MePaymentRowCopyWith on MePaymentRow {
-  /// Returns a callable class that can be used as follows: `instanceOfMePaymentRow.copyWith(...)` or like so:`instanceOfMePaymentRow.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMePaymentRow.copyWith(...)` or `instanceOfMePaymentRow.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MePaymentRowCWProxy get copyWith => _$MePaymentRowCWProxyImpl(this);
 }

@@ -13,19 +13,22 @@ abstract class _$AdminSubscriptionListItemNextStepCWProxy {
 
   AdminSubscriptionListItemNextStep date(DateTime? date);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionListItemNextStep(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionListItemNextStep(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionListItemNextStep(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminSubscriptionListItemNextStep call({
     AdminSubscriptionListItemNextStepTypeEnum type,
     DateTime? date,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminSubscriptionListItemNextStep.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminSubscriptionListItemNextStep.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminSubscriptionListItemNextStep.copyWith(...)` or call `instanceOfAdminSubscriptionListItemNextStep.copyWith.fieldName(value)` for a single field.
 class _$AdminSubscriptionListItemNextStepCWProxyImpl
     implements _$AdminSubscriptionListItemNextStepCWProxy {
   const _$AdminSubscriptionListItemNextStepCWProxyImpl(this._value);
@@ -35,24 +38,26 @@ class _$AdminSubscriptionListItemNextStepCWProxyImpl
   @override
   AdminSubscriptionListItemNextStep type(
     AdminSubscriptionListItemNextStepTypeEnum type,
-  ) => this(type: type);
+  ) => call(type: type);
 
   @override
-  AdminSubscriptionListItemNextStep date(DateTime? date) => this(date: date);
+  AdminSubscriptionListItemNextStep date(DateTime? date) => call(date: date);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminSubscriptionListItemNextStep(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminSubscriptionListItemNextStep(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminSubscriptionListItemNextStep(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminSubscriptionListItemNextStep call({
     Object? type = const $CopyWithPlaceholder(),
     Object? date = const $CopyWithPlaceholder(),
   }) {
     return AdminSubscriptionListItemNextStep(
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as AdminSubscriptionListItemNextStepTypeEnum,
@@ -66,7 +71,8 @@ class _$AdminSubscriptionListItemNextStepCWProxyImpl
 
 extension $AdminSubscriptionListItemNextStepCopyWith
     on AdminSubscriptionListItemNextStep {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminSubscriptionListItemNextStep.copyWith(...)` or like so:`instanceOfAdminSubscriptionListItemNextStep.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminSubscriptionListItemNextStep.copyWith(...)` or `instanceOfAdminSubscriptionListItemNextStep.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminSubscriptionListItemNextStepCWProxy get copyWith =>
       _$AdminSubscriptionListItemNextStepCWProxyImpl(this);

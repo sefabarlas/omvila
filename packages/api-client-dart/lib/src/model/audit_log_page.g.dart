@@ -11,40 +11,45 @@ abstract class _$AuditLogPageCWProxy {
 
   AuditLogPage nextCursor(String? nextCursor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuditLogPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuditLogPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AuditLogPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AuditLogPage call({List<AuditLogEntry> items, String? nextCursor});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAuditLogPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAuditLogPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAuditLogPage.copyWith(...)` or call `instanceOfAuditLogPage.copyWith.fieldName(value)` for a single field.
 class _$AuditLogPageCWProxyImpl implements _$AuditLogPageCWProxy {
   const _$AuditLogPageCWProxyImpl(this._value);
 
   final AuditLogPage _value;
 
   @override
-  AuditLogPage items(List<AuditLogEntry> items) => this(items: items);
+  AuditLogPage items(List<AuditLogEntry> items) => call(items: items);
 
   @override
-  AuditLogPage nextCursor(String? nextCursor) => this(nextCursor: nextCursor);
+  AuditLogPage nextCursor(String? nextCursor) => call(nextCursor: nextCursor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AuditLogPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AuditLogPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AuditLogPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AuditLogPage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
   }) {
     return AuditLogPage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AuditLogEntry>,
@@ -57,7 +62,8 @@ class _$AuditLogPageCWProxyImpl implements _$AuditLogPageCWProxy {
 }
 
 extension $AuditLogPageCopyWith on AuditLogPage {
-  /// Returns a callable class that can be used as follows: `instanceOfAuditLogPage.copyWith(...)` or like so:`instanceOfAuditLogPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAuditLogPage.copyWith(...)` or `instanceOfAuditLogPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AuditLogPageCWProxy get copyWith => _$AuditLogPageCWProxyImpl(this);
 }

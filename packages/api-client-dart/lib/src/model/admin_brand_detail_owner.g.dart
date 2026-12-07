@@ -11,16 +11,19 @@ abstract class _$AdminBrandDetailOwnerCWProxy {
 
   AdminBrandDetailOwner phoneMasked(String phoneMasked);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailOwner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailOwner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailOwner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminBrandDetailOwner call({String fullName, String phoneMasked});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminBrandDetailOwner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminBrandDetailOwner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminBrandDetailOwner.copyWith(...)` or call `instanceOfAdminBrandDetailOwner.copyWith.fieldName(value)` for a single field.
 class _$AdminBrandDetailOwnerCWProxyImpl
     implements _$AdminBrandDetailOwnerCWProxy {
   const _$AdminBrandDetailOwnerCWProxyImpl(this._value);
@@ -28,29 +31,32 @@ class _$AdminBrandDetailOwnerCWProxyImpl
   final AdminBrandDetailOwner _value;
 
   @override
-  AdminBrandDetailOwner fullName(String fullName) => this(fullName: fullName);
+  AdminBrandDetailOwner fullName(String fullName) => call(fullName: fullName);
 
   @override
   AdminBrandDetailOwner phoneMasked(String phoneMasked) =>
-      this(phoneMasked: phoneMasked);
+      call(phoneMasked: phoneMasked);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailOwner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailOwner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailOwner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminBrandDetailOwner call({
     Object? fullName = const $CopyWithPlaceholder(),
     Object? phoneMasked = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandDetailOwner(
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
-      phoneMasked: phoneMasked == const $CopyWithPlaceholder()
+      phoneMasked:
+          phoneMasked == const $CopyWithPlaceholder() || phoneMasked == null
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String,
@@ -59,7 +65,8 @@ class _$AdminBrandDetailOwnerCWProxyImpl
 }
 
 extension $AdminBrandDetailOwnerCopyWith on AdminBrandDetailOwner {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminBrandDetailOwner.copyWith(...)` or like so:`instanceOfAdminBrandDetailOwner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminBrandDetailOwner.copyWith(...)` or `instanceOfAdminBrandDetailOwner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminBrandDetailOwnerCWProxy get copyWith =>
       _$AdminBrandDetailOwnerCWProxyImpl(this);

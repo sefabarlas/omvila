@@ -11,16 +11,19 @@ abstract class _$AdminBrandPageCountsCWProxy {
 
   AdminBrandPageCounts trialing(int trialing);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandPageCounts(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandPageCounts(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandPageCounts(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminBrandPageCounts call({int active, int trialing});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminBrandPageCounts.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminBrandPageCounts.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminBrandPageCounts.copyWith(...)` or call `instanceOfAdminBrandPageCounts.copyWith.fieldName(value)` for a single field.
 class _$AdminBrandPageCountsCWProxyImpl
     implements _$AdminBrandPageCountsCWProxy {
   const _$AdminBrandPageCountsCWProxyImpl(this._value);
@@ -28,28 +31,30 @@ class _$AdminBrandPageCountsCWProxyImpl
   final AdminBrandPageCounts _value;
 
   @override
-  AdminBrandPageCounts active(int active) => this(active: active);
+  AdminBrandPageCounts active(int active) => call(active: active);
 
   @override
-  AdminBrandPageCounts trialing(int trialing) => this(trialing: trialing);
+  AdminBrandPageCounts trialing(int trialing) => call(trialing: trialing);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandPageCounts(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandPageCounts(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandPageCounts(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminBrandPageCounts call({
     Object? active = const $CopyWithPlaceholder(),
     Object? trialing = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandPageCounts(
-      active: active == const $CopyWithPlaceholder()
+      active: active == const $CopyWithPlaceholder() || active == null
           ? _value.active
           // ignore: cast_nullable_to_non_nullable
           : active as int,
-      trialing: trialing == const $CopyWithPlaceholder()
+      trialing: trialing == const $CopyWithPlaceholder() || trialing == null
           ? _value.trialing
           // ignore: cast_nullable_to_non_nullable
           : trialing as int,
@@ -58,7 +63,8 @@ class _$AdminBrandPageCountsCWProxyImpl
 }
 
 extension $AdminBrandPageCountsCopyWith on AdminBrandPageCounts {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminBrandPageCounts.copyWith(...)` or like so:`instanceOfAdminBrandPageCounts.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminBrandPageCounts.copyWith(...)` or `instanceOfAdminBrandPageCounts.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminBrandPageCountsCWProxy get copyWith =>
       _$AdminBrandPageCountsCWProxyImpl(this);

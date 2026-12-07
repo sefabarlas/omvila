@@ -23,12 +23,14 @@ abstract class _$DepositViewCWProxy {
 
   DepositView refundedAmount(Money? refundedAmount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   DepositView call({
     Money required_,
     DepositStatus status,
@@ -41,49 +43,52 @@ abstract class _$DepositViewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfDepositView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfDepositView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfDepositView.copyWith(...)` or call `instanceOfDepositView.copyWith.fieldName(value)` for a single field.
 class _$DepositViewCWProxyImpl implements _$DepositViewCWProxy {
   const _$DepositViewCWProxyImpl(this._value);
 
   final DepositView _value;
 
   @override
-  DepositView required_(Money required_) => this(required_: required_);
+  DepositView required_(Money required_) => call(required_: required_);
 
   @override
-  DepositView status(DepositStatus status) => this(status: status);
+  DepositView status(DepositStatus status) => call(status: status);
 
   @override
   DepositView transferCode(String? transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   DepositView customerReportedUtc(DateTime? customerReportedUtc) =>
-      this(customerReportedUtc: customerReportedUtc);
+      call(customerReportedUtc: customerReportedUtc);
 
   @override
   DepositView receivedUtc(DateTime? receivedUtc) =>
-      this(receivedUtc: receivedUtc);
+      call(receivedUtc: receivedUtc);
 
   @override
   DepositView remindedUtc(DateTime? remindedUtc) =>
-      this(remindedUtc: remindedUtc);
+      call(remindedUtc: remindedUtc);
 
   @override
   DepositView refundedUtc(DateTime? refundedUtc) =>
-      this(refundedUtc: refundedUtc);
+      call(refundedUtc: refundedUtc);
 
   @override
   DepositView refundedAmount(Money? refundedAmount) =>
-      this(refundedAmount: refundedAmount);
+      call(refundedAmount: refundedAmount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `DepositView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DepositView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// DepositView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   DepositView call({
     Object? required_ = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
@@ -95,11 +100,11 @@ class _$DepositViewCWProxyImpl implements _$DepositViewCWProxy {
     Object? refundedAmount = const $CopyWithPlaceholder(),
   }) {
     return DepositView(
-      required_: required_ == const $CopyWithPlaceholder()
+      required_: required_ == const $CopyWithPlaceholder() || required_ == null
           ? _value.required_
           // ignore: cast_nullable_to_non_nullable
           : required_ as Money,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as DepositStatus,
@@ -132,7 +137,8 @@ class _$DepositViewCWProxyImpl implements _$DepositViewCWProxy {
 }
 
 extension $DepositViewCopyWith on DepositView {
-  /// Returns a callable class that can be used as follows: `instanceOfDepositView.copyWith(...)` or like so:`instanceOfDepositView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfDepositView.copyWith(...)` or `instanceOfDepositView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$DepositViewCWProxy get copyWith => _$DepositViewCWProxyImpl(this);
 }

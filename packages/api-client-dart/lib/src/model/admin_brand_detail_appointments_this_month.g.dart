@@ -11,16 +11,19 @@ abstract class _$AdminBrandDetailAppointmentsThisMonthCWProxy {
 
   AdminBrandDetailAppointmentsThisMonth onlinePercent(num? onlinePercent);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailAppointmentsThisMonth(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailAppointmentsThisMonth(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailAppointmentsThisMonth(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminBrandDetailAppointmentsThisMonth call({int count, num? onlinePercent});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith(...)` or call `instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith.fieldName(value)` for a single field.
 class _$AdminBrandDetailAppointmentsThisMonthCWProxyImpl
     implements _$AdminBrandDetailAppointmentsThisMonthCWProxy {
   const _$AdminBrandDetailAppointmentsThisMonthCWProxyImpl(this._value);
@@ -28,25 +31,27 @@ class _$AdminBrandDetailAppointmentsThisMonthCWProxyImpl
   final AdminBrandDetailAppointmentsThisMonth _value;
 
   @override
-  AdminBrandDetailAppointmentsThisMonth count(int count) => this(count: count);
+  AdminBrandDetailAppointmentsThisMonth count(int count) => call(count: count);
 
   @override
   AdminBrandDetailAppointmentsThisMonth onlinePercent(num? onlinePercent) =>
-      this(onlinePercent: onlinePercent);
+      call(onlinePercent: onlinePercent);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminBrandDetailAppointmentsThisMonth(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandDetailAppointmentsThisMonth(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminBrandDetailAppointmentsThisMonth(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminBrandDetailAppointmentsThisMonth call({
     Object? count = const $CopyWithPlaceholder(),
     Object? onlinePercent = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandDetailAppointmentsThisMonth(
-      count: count == const $CopyWithPlaceholder()
+      count: count == const $CopyWithPlaceholder() || count == null
           ? _value.count
           // ignore: cast_nullable_to_non_nullable
           : count as int,
@@ -60,7 +65,8 @@ class _$AdminBrandDetailAppointmentsThisMonthCWProxyImpl
 
 extension $AdminBrandDetailAppointmentsThisMonthCopyWith
     on AdminBrandDetailAppointmentsThisMonth {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith(...)` or like so:`instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith(...)` or `instanceOfAdminBrandDetailAppointmentsThisMonth.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminBrandDetailAppointmentsThisMonthCWProxy get copyWith =>
       _$AdminBrandDetailAppointmentsThisMonthCWProxyImpl(this);

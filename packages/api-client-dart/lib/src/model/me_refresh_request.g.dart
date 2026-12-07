@@ -9,16 +9,19 @@ part of 'me_refresh_request.dart';
 abstract class _$MeRefreshRequestCWProxy {
   MeRefreshRequest refreshToken(String refreshToken);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeRefreshRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeRefreshRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeRefreshRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeRefreshRequest call({String refreshToken});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeRefreshRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeRefreshRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeRefreshRequest.copyWith(...)` or call `instanceOfMeRefreshRequest.copyWith.fieldName(value)` for a single field.
 class _$MeRefreshRequestCWProxyImpl implements _$MeRefreshRequestCWProxy {
   const _$MeRefreshRequestCWProxyImpl(this._value);
 
@@ -26,18 +29,21 @@ class _$MeRefreshRequestCWProxyImpl implements _$MeRefreshRequestCWProxy {
 
   @override
   MeRefreshRequest refreshToken(String refreshToken) =>
-      this(refreshToken: refreshToken);
+      call(refreshToken: refreshToken);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeRefreshRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeRefreshRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeRefreshRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeRefreshRequest call({Object? refreshToken = const $CopyWithPlaceholder()}) {
     return MeRefreshRequest(
-      refreshToken: refreshToken == const $CopyWithPlaceholder()
+      refreshToken:
+          refreshToken == const $CopyWithPlaceholder() || refreshToken == null
           ? _value.refreshToken
           // ignore: cast_nullable_to_non_nullable
           : refreshToken as String,
@@ -46,7 +52,8 @@ class _$MeRefreshRequestCWProxyImpl implements _$MeRefreshRequestCWProxy {
 }
 
 extension $MeRefreshRequestCopyWith on MeRefreshRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfMeRefreshRequest.copyWith(...)` or like so:`instanceOfMeRefreshRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeRefreshRequest.copyWith(...)` or `instanceOfMeRefreshRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeRefreshRequestCWProxy get copyWith => _$MeRefreshRequestCWProxyImpl(this);
 }

@@ -15,12 +15,14 @@ abstract class _$PublicPrivacyNoticeCWProxy {
 
   PublicPrivacyNotice text(String text);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicPrivacyNotice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicPrivacyNotice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicPrivacyNotice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicPrivacyNotice call({
     String brandName,
     String version,
@@ -29,32 +31,35 @@ abstract class _$PublicPrivacyNoticeCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicPrivacyNotice.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicPrivacyNotice.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicPrivacyNotice.copyWith(...)` or call `instanceOfPublicPrivacyNotice.copyWith.fieldName(value)` for a single field.
 class _$PublicPrivacyNoticeCWProxyImpl implements _$PublicPrivacyNoticeCWProxy {
   const _$PublicPrivacyNoticeCWProxyImpl(this._value);
 
   final PublicPrivacyNotice _value;
 
   @override
-  PublicPrivacyNotice brandName(String brandName) => this(brandName: brandName);
+  PublicPrivacyNotice brandName(String brandName) => call(brandName: brandName);
 
   @override
-  PublicPrivacyNotice version(String version) => this(version: version);
+  PublicPrivacyNotice version(String version) => call(version: version);
 
   @override
   PublicPrivacyNotice updatedOn(DateTime updatedOn) =>
-      this(updatedOn: updatedOn);
+      call(updatedOn: updatedOn);
 
   @override
-  PublicPrivacyNotice text(String text) => this(text: text);
+  PublicPrivacyNotice text(String text) => call(text: text);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicPrivacyNotice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicPrivacyNotice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicPrivacyNotice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicPrivacyNotice call({
     Object? brandName = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
@@ -62,19 +67,19 @@ class _$PublicPrivacyNoticeCWProxyImpl implements _$PublicPrivacyNoticeCWProxy {
     Object? text = const $CopyWithPlaceholder(),
   }) {
     return PublicPrivacyNotice(
-      brandName: brandName == const $CopyWithPlaceholder()
+      brandName: brandName == const $CopyWithPlaceholder() || brandName == null
           ? _value.brandName
           // ignore: cast_nullable_to_non_nullable
           : brandName as String,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
-      updatedOn: updatedOn == const $CopyWithPlaceholder()
+      updatedOn: updatedOn == const $CopyWithPlaceholder() || updatedOn == null
           ? _value.updatedOn
           // ignore: cast_nullable_to_non_nullable
           : updatedOn as DateTime,
-      text: text == const $CopyWithPlaceholder()
+      text: text == const $CopyWithPlaceholder() || text == null
           ? _value.text
           // ignore: cast_nullable_to_non_nullable
           : text as String,
@@ -83,7 +88,8 @@ class _$PublicPrivacyNoticeCWProxyImpl implements _$PublicPrivacyNoticeCWProxy {
 }
 
 extension $PublicPrivacyNoticeCopyWith on PublicPrivacyNotice {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicPrivacyNotice.copyWith(...)` or like so:`instanceOfPublicPrivacyNotice.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicPrivacyNotice.copyWith(...)` or `instanceOfPublicPrivacyNotice.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicPrivacyNoticeCWProxy get copyWith =>
       _$PublicPrivacyNoticeCWProxyImpl(this);

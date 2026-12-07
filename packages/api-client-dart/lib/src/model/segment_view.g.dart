@@ -13,52 +13,57 @@ abstract class _$SegmentViewCWProxy {
 
   SegmentView staffBusy(bool staffBusy);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SegmentView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SegmentView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SegmentView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SegmentView call({DateTime startUtc, DateTime endUtc, bool staffBusy});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSegmentView.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSegmentView.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSegmentView.copyWith(...)` or call `instanceOfSegmentView.copyWith.fieldName(value)` for a single field.
 class _$SegmentViewCWProxyImpl implements _$SegmentViewCWProxy {
   const _$SegmentViewCWProxyImpl(this._value);
 
   final SegmentView _value;
 
   @override
-  SegmentView startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  SegmentView startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  SegmentView endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  SegmentView endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  SegmentView staffBusy(bool staffBusy) => this(staffBusy: staffBusy);
+  SegmentView staffBusy(bool staffBusy) => call(staffBusy: staffBusy);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SegmentView(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SegmentView(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SegmentView(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SegmentView call({
     Object? startUtc = const $CopyWithPlaceholder(),
     Object? endUtc = const $CopyWithPlaceholder(),
     Object? staffBusy = const $CopyWithPlaceholder(),
   }) {
     return SegmentView(
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      staffBusy: staffBusy == const $CopyWithPlaceholder()
+      staffBusy: staffBusy == const $CopyWithPlaceholder() || staffBusy == null
           ? _value.staffBusy
           // ignore: cast_nullable_to_non_nullable
           : staffBusy as bool,
@@ -67,7 +72,8 @@ class _$SegmentViewCWProxyImpl implements _$SegmentViewCWProxy {
 }
 
 extension $SegmentViewCopyWith on SegmentView {
-  /// Returns a callable class that can be used as follows: `instanceOfSegmentView.copyWith(...)` or like so:`instanceOfSegmentView.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSegmentView.copyWith(...)` or `instanceOfSegmentView.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SegmentViewCWProxy get copyWith => _$SegmentViewCWProxyImpl(this);
 }

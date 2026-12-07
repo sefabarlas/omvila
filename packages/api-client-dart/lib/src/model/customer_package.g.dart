@@ -55,12 +55,14 @@ abstract class _$CustomerPackageCWProxy {
 
   CustomerPackage version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerPackage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerPackage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerPackage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerPackage call({
     String id,
     CustomerRef customer,
@@ -89,107 +91,110 @@ abstract class _$CustomerPackageCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerPackage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerPackage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerPackage.copyWith(...)` or call `instanceOfCustomerPackage.copyWith.fieldName(value)` for a single field.
 class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
   const _$CustomerPackageCWProxyImpl(this._value);
 
   final CustomerPackage _value;
 
   @override
-  CustomerPackage id(String id) => this(id: id);
+  CustomerPackage id(String id) => call(id: id);
 
   @override
-  CustomerPackage customer(CustomerRef customer) => this(customer: customer);
+  CustomerPackage customer(CustomerRef customer) => call(customer: customer);
 
   @override
-  CustomerPackage packageId(String packageId) => this(packageId: packageId);
+  CustomerPackage packageId(String packageId) => call(packageId: packageId);
 
   @override
   CustomerPackage packageName(String packageName) =>
-      this(packageName: packageName);
+      call(packageName: packageName);
 
   @override
-  CustomerPackage branchId(String branchId) => this(branchId: branchId);
+  CustomerPackage branchId(String branchId) => call(branchId: branchId);
 
   @override
   CustomerPackage isAvailableAllBranches(bool isAvailableAllBranches) =>
-      this(isAvailableAllBranches: isAvailableAllBranches);
+      call(isAvailableAllBranches: isAvailableAllBranches);
 
   @override
   CustomerPackage isTransferable(bool isTransferable) =>
-      this(isTransferable: isTransferable);
+      call(isTransferable: isTransferable);
 
   @override
-  CustomerPackage price(Money price) => this(price: price);
+  CustomerPackage price(Money price) => call(price: price);
 
   @override
   CustomerPackage purchasedUtc(DateTime purchasedUtc) =>
-      this(purchasedUtc: purchasedUtc);
+      call(purchasedUtc: purchasedUtc);
 
   @override
-  CustomerPackage expiresOn(DateTime expiresOn) => this(expiresOn: expiresOn);
+  CustomerPackage expiresOn(DateTime expiresOn) => call(expiresOn: expiresOn);
 
   @override
   CustomerPackage soldByStaffId(String? soldByStaffId) =>
-      this(soldByStaffId: soldByStaffId);
+      call(soldByStaffId: soldByStaffId);
 
   @override
   CustomerPackage soldByStaffName(String? soldByStaffName) =>
-      this(soldByStaffName: soldByStaffName);
+      call(soldByStaffName: soldByStaffName);
 
   @override
-  CustomerPackage status(CustomerPackageStatus status) => this(status: status);
+  CustomerPackage status(CustomerPackageStatus status) => call(status: status);
 
   @override
   CustomerPackage items(List<CustomerPackageItemView> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   CustomerPackage totalSessions(int totalSessions) =>
-      this(totalSessions: totalSessions);
+      call(totalSessions: totalSessions);
 
   @override
   CustomerPackage remainingSessions(int remainingSessions) =>
-      this(remainingSessions: remainingSessions);
+      call(remainingSessions: remainingSessions);
 
   @override
   CustomerPackage refundedAmount(Money? refundedAmount) =>
-      this(refundedAmount: refundedAmount);
+      call(refundedAmount: refundedAmount);
 
   @override
   CustomerPackage refundedUtc(DateTime? refundedUtc) =>
-      this(refundedUtc: refundedUtc);
+      call(refundedUtc: refundedUtc);
 
   @override
   CustomerPackage transferredTo(CustomerRef? transferredTo) =>
-      this(transferredTo: transferredTo);
+      call(transferredTo: transferredTo);
 
   @override
   CustomerPackage transferredFrom(CustomerRef? transferredFrom) =>
-      this(transferredFrom: transferredFrom);
+      call(transferredFrom: transferredFrom);
 
   @override
   CustomerPackage transferredSessions(int? transferredSessions) =>
-      this(transferredSessions: transferredSessions);
+      call(transferredSessions: transferredSessions);
 
   @override
   CustomerPackage transferredUtc(DateTime? transferredUtc) =>
-      this(transferredUtc: transferredUtc);
+      call(transferredUtc: transferredUtc);
 
   @override
   CustomerPackage usages(List<PackageSessionUsageView>? usages) =>
-      this(usages: usages);
+      call(usages: usages);
 
   @override
-  CustomerPackage version(String version) => this(version: version);
+  CustomerPackage version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerPackage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerPackage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerPackage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerPackage call({
     Object? id = const $CopyWithPlaceholder(),
     Object? customer = const $CopyWithPlaceholder(),
@@ -217,44 +222,49 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return CustomerPackage(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      customer: customer == const $CopyWithPlaceholder()
+      customer: customer == const $CopyWithPlaceholder() || customer == null
           ? _value.customer
           // ignore: cast_nullable_to_non_nullable
           : customer as CustomerRef,
-      packageId: packageId == const $CopyWithPlaceholder()
+      packageId: packageId == const $CopyWithPlaceholder() || packageId == null
           ? _value.packageId
           // ignore: cast_nullable_to_non_nullable
           : packageId as String,
-      packageName: packageName == const $CopyWithPlaceholder()
+      packageName:
+          packageName == const $CopyWithPlaceholder() || packageName == null
           ? _value.packageName
           // ignore: cast_nullable_to_non_nullable
           : packageName as String,
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
       isAvailableAllBranches:
-          isAvailableAllBranches == const $CopyWithPlaceholder()
+          isAvailableAllBranches == const $CopyWithPlaceholder() ||
+              isAvailableAllBranches == null
           ? _value.isAvailableAllBranches
           // ignore: cast_nullable_to_non_nullable
           : isAvailableAllBranches as bool,
-      isTransferable: isTransferable == const $CopyWithPlaceholder()
+      isTransferable:
+          isTransferable == const $CopyWithPlaceholder() ||
+              isTransferable == null
           ? _value.isTransferable
           // ignore: cast_nullable_to_non_nullable
           : isTransferable as bool,
-      price: price == const $CopyWithPlaceholder()
+      price: price == const $CopyWithPlaceholder() || price == null
           ? _value.price
           // ignore: cast_nullable_to_non_nullable
           : price as Money,
-      purchasedUtc: purchasedUtc == const $CopyWithPlaceholder()
+      purchasedUtc:
+          purchasedUtc == const $CopyWithPlaceholder() || purchasedUtc == null
           ? _value.purchasedUtc
           // ignore: cast_nullable_to_non_nullable
           : purchasedUtc as DateTime,
-      expiresOn: expiresOn == const $CopyWithPlaceholder()
+      expiresOn: expiresOn == const $CopyWithPlaceholder() || expiresOn == null
           ? _value.expiresOn
           // ignore: cast_nullable_to_non_nullable
           : expiresOn as DateTime,
@@ -266,19 +276,22 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
           ? _value.soldByStaffName
           // ignore: cast_nullable_to_non_nullable
           : soldByStaffName as String?,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as CustomerPackageStatus,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<CustomerPackageItemView>,
-      totalSessions: totalSessions == const $CopyWithPlaceholder()
+      totalSessions:
+          totalSessions == const $CopyWithPlaceholder() || totalSessions == null
           ? _value.totalSessions
           // ignore: cast_nullable_to_non_nullable
           : totalSessions as int,
-      remainingSessions: remainingSessions == const $CopyWithPlaceholder()
+      remainingSessions:
+          remainingSessions == const $CopyWithPlaceholder() ||
+              remainingSessions == null
           ? _value.remainingSessions
           // ignore: cast_nullable_to_non_nullable
           : remainingSessions as int,
@@ -310,7 +323,7 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
           ? _value.usages
           // ignore: cast_nullable_to_non_nullable
           : usages as List<PackageSessionUsageView>?,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -319,7 +332,8 @@ class _$CustomerPackageCWProxyImpl implements _$CustomerPackageCWProxy {
 }
 
 extension $CustomerPackageCopyWith on CustomerPackage {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerPackage.copyWith(...)` or like so:`instanceOfCustomerPackage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerPackage.copyWith(...)` or `instanceOfCustomerPackage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerPackageCWProxy get copyWith => _$CustomerPackageCWProxyImpl(this);
 }

@@ -13,12 +13,14 @@ abstract class _$InAppNotificationPageCWProxy {
 
   InAppNotificationPage unreadCount(int unreadCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `InAppNotificationPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InAppNotificationPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// InAppNotificationPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   InAppNotificationPage call({
     List<InAppNotification> items,
     String? nextCursor,
@@ -26,7 +28,8 @@ abstract class _$InAppNotificationPageCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfInAppNotificationPage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfInAppNotificationPage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfInAppNotificationPage.copyWith(...)` or call `instanceOfInAppNotificationPage.copyWith.fieldName(value)` for a single field.
 class _$InAppNotificationPageCWProxyImpl
     implements _$InAppNotificationPageCWProxy {
   const _$InAppNotificationPageCWProxyImpl(this._value);
@@ -35,30 +38,32 @@ class _$InAppNotificationPageCWProxyImpl
 
   @override
   InAppNotificationPage items(List<InAppNotification> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
   InAppNotificationPage nextCursor(String? nextCursor) =>
-      this(nextCursor: nextCursor);
+      call(nextCursor: nextCursor);
 
   @override
   InAppNotificationPage unreadCount(int unreadCount) =>
-      this(unreadCount: unreadCount);
+      call(unreadCount: unreadCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `InAppNotificationPage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InAppNotificationPage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// InAppNotificationPage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   InAppNotificationPage call({
     Object? items = const $CopyWithPlaceholder(),
     Object? nextCursor = const $CopyWithPlaceholder(),
     Object? unreadCount = const $CopyWithPlaceholder(),
   }) {
     return InAppNotificationPage(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<InAppNotification>,
@@ -66,7 +71,8 @@ class _$InAppNotificationPageCWProxyImpl
           ? _value.nextCursor
           // ignore: cast_nullable_to_non_nullable
           : nextCursor as String?,
-      unreadCount: unreadCount == const $CopyWithPlaceholder()
+      unreadCount:
+          unreadCount == const $CopyWithPlaceholder() || unreadCount == null
           ? _value.unreadCount
           // ignore: cast_nullable_to_non_nullable
           : unreadCount as int,
@@ -75,7 +81,8 @@ class _$InAppNotificationPageCWProxyImpl
 }
 
 extension $InAppNotificationPageCopyWith on InAppNotificationPage {
-  /// Returns a callable class that can be used as follows: `instanceOfInAppNotificationPage.copyWith(...)` or like so:`instanceOfInAppNotificationPage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfInAppNotificationPage.copyWith(...)` or `instanceOfInAppNotificationPage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$InAppNotificationPageCWProxy get copyWith =>
       _$InAppNotificationPageCWProxyImpl(this);

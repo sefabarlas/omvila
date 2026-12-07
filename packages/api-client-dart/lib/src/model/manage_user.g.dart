@@ -25,12 +25,14 @@ abstract class _$ManageUserCWProxy {
 
   ManageUser version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageUser(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageUser(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageUser(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageUser call({
     String userId,
     String fullName,
@@ -44,47 +46,50 @@ abstract class _$ManageUserCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageUser.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageUser.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageUser.copyWith(...)` or call `instanceOfManageUser.copyWith.fieldName(value)` for a single field.
 class _$ManageUserCWProxyImpl implements _$ManageUserCWProxy {
   const _$ManageUserCWProxyImpl(this._value);
 
   final ManageUser _value;
 
   @override
-  ManageUser userId(String userId) => this(userId: userId);
+  ManageUser userId(String userId) => call(userId: userId);
 
   @override
-  ManageUser fullName(String fullName) => this(fullName: fullName);
+  ManageUser fullName(String fullName) => call(fullName: fullName);
 
   @override
-  ManageUser phoneMasked(String phoneMasked) => this(phoneMasked: phoneMasked);
+  ManageUser phoneMasked(String phoneMasked) => call(phoneMasked: phoneMasked);
 
   @override
-  ManageUser role(MembershipRole role) => this(role: role);
+  ManageUser role(MembershipRole role) => call(role: role);
 
   @override
-  ManageUser branchIds(List<String> branchIds) => this(branchIds: branchIds);
+  ManageUser branchIds(List<String> branchIds) => call(branchIds: branchIds);
 
   @override
-  ManageUser status(ManageUserStatusEnum status) => this(status: status);
+  ManageUser status(ManageUserStatusEnum status) => call(status: status);
 
   @override
-  ManageUser staffId(String? staffId) => this(staffId: staffId);
+  ManageUser staffId(String? staffId) => call(staffId: staffId);
 
   @override
   ManageUser isCurrentUser(bool isCurrentUser) =>
-      this(isCurrentUser: isCurrentUser);
+      call(isCurrentUser: isCurrentUser);
 
   @override
-  ManageUser version(String version) => this(version: version);
+  ManageUser version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageUser(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageUser(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageUser(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageUser call({
     Object? userId = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
@@ -97,27 +102,28 @@ class _$ManageUserCWProxyImpl implements _$ManageUserCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return ManageUser(
-      userId: userId == const $CopyWithPlaceholder()
+      userId: userId == const $CopyWithPlaceholder() || userId == null
           ? _value.userId
           // ignore: cast_nullable_to_non_nullable
           : userId as String,
-      fullName: fullName == const $CopyWithPlaceholder()
+      fullName: fullName == const $CopyWithPlaceholder() || fullName == null
           ? _value.fullName
           // ignore: cast_nullable_to_non_nullable
           : fullName as String,
-      phoneMasked: phoneMasked == const $CopyWithPlaceholder()
+      phoneMasked:
+          phoneMasked == const $CopyWithPlaceholder() || phoneMasked == null
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String,
-      role: role == const $CopyWithPlaceholder()
+      role: role == const $CopyWithPlaceholder() || role == null
           ? _value.role
           // ignore: cast_nullable_to_non_nullable
           : role as MembershipRole,
-      branchIds: branchIds == const $CopyWithPlaceholder()
+      branchIds: branchIds == const $CopyWithPlaceholder() || branchIds == null
           ? _value.branchIds
           // ignore: cast_nullable_to_non_nullable
           : branchIds as List<String>,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as ManageUserStatusEnum,
@@ -125,11 +131,12 @@ class _$ManageUserCWProxyImpl implements _$ManageUserCWProxy {
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String?,
-      isCurrentUser: isCurrentUser == const $CopyWithPlaceholder()
+      isCurrentUser:
+          isCurrentUser == const $CopyWithPlaceholder() || isCurrentUser == null
           ? _value.isCurrentUser
           // ignore: cast_nullable_to_non_nullable
           : isCurrentUser as bool,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -138,7 +145,8 @@ class _$ManageUserCWProxyImpl implements _$ManageUserCWProxy {
 }
 
 extension $ManageUserCopyWith on ManageUser {
-  /// Returns a callable class that can be used as follows: `instanceOfManageUser.copyWith(...)` or like so:`instanceOfManageUser.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageUser.copyWith(...)` or `instanceOfManageUser.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageUserCWProxy get copyWith => _$ManageUserCWProxyImpl(this);
 }

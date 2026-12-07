@@ -11,16 +11,19 @@ abstract class _$ManageAppointmentCreateItemsInnerCWProxy {
 
   ManageAppointmentCreateItemsInner staffId(String? staffId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreateItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreateItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreateItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageAppointmentCreateItemsInner call({String serviceId, String? staffId});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageAppointmentCreateItemsInner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageAppointmentCreateItemsInner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageAppointmentCreateItemsInner.copyWith(...)` or call `instanceOfManageAppointmentCreateItemsInner.copyWith.fieldName(value)` for a single field.
 class _$ManageAppointmentCreateItemsInnerCWProxyImpl
     implements _$ManageAppointmentCreateItemsInnerCWProxy {
   const _$ManageAppointmentCreateItemsInnerCWProxyImpl(this._value);
@@ -29,25 +32,27 @@ class _$ManageAppointmentCreateItemsInnerCWProxyImpl
 
   @override
   ManageAppointmentCreateItemsInner serviceId(String serviceId) =>
-      this(serviceId: serviceId);
+      call(serviceId: serviceId);
 
   @override
   ManageAppointmentCreateItemsInner staffId(String? staffId) =>
-      this(staffId: staffId);
+      call(staffId: staffId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreateItemsInner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageAppointmentCreateItemsInner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageAppointmentCreateItemsInner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageAppointmentCreateItemsInner call({
     Object? serviceId = const $CopyWithPlaceholder(),
     Object? staffId = const $CopyWithPlaceholder(),
   }) {
     return ManageAppointmentCreateItemsInner(
-      serviceId: serviceId == const $CopyWithPlaceholder()
+      serviceId: serviceId == const $CopyWithPlaceholder() || serviceId == null
           ? _value.serviceId
           // ignore: cast_nullable_to_non_nullable
           : serviceId as String,
@@ -61,7 +66,8 @@ class _$ManageAppointmentCreateItemsInnerCWProxyImpl
 
 extension $ManageAppointmentCreateItemsInnerCopyWith
     on ManageAppointmentCreateItemsInner {
-  /// Returns a callable class that can be used as follows: `instanceOfManageAppointmentCreateItemsInner.copyWith(...)` or like so:`instanceOfManageAppointmentCreateItemsInner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageAppointmentCreateItemsInner.copyWith(...)` or `instanceOfManageAppointmentCreateItemsInner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageAppointmentCreateItemsInnerCWProxy get copyWith =>
       _$ManageAppointmentCreateItemsInnerCWProxyImpl(this);

@@ -33,12 +33,14 @@ abstract class _$AdminPlanCWProxy {
 
   AdminPlan brandCount(int brandCount);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlan(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlan(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlan(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminPlan call({
     String code,
     String name,
@@ -56,62 +58,65 @@ abstract class _$AdminPlanCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminPlan.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminPlan.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminPlan.copyWith(...)` or call `instanceOfAdminPlan.copyWith.fieldName(value)` for a single field.
 class _$AdminPlanCWProxyImpl implements _$AdminPlanCWProxy {
   const _$AdminPlanCWProxyImpl(this._value);
 
   final AdminPlan _value;
 
   @override
-  AdminPlan code(String code) => this(code: code);
+  AdminPlan code(String code) => call(code: code);
 
   @override
-  AdminPlan name(String name) => this(name: name);
+  AdminPlan name(String name) => call(name: name);
 
   @override
-  AdminPlan description(String? description) => this(description: description);
+  AdminPlan description(String? description) => call(description: description);
 
   @override
   AdminPlan monthlyPrice(Money? monthlyPrice) =>
-      this(monthlyPrice: monthlyPrice);
+      call(monthlyPrice: monthlyPrice);
 
   @override
-  AdminPlan yearlyPrice(Money? yearlyPrice) => this(yearlyPrice: yearlyPrice);
+  AdminPlan yearlyPrice(Money? yearlyPrice) => call(yearlyPrice: yearlyPrice);
 
   @override
   AdminPlan includedBranchCount(int? includedBranchCount) =>
-      this(includedBranchCount: includedBranchCount);
+      call(includedBranchCount: includedBranchCount);
 
   @override
   AdminPlan extraBranchPrice(Money? extraBranchPrice) =>
-      this(extraBranchPrice: extraBranchPrice);
+      call(extraBranchPrice: extraBranchPrice);
 
   @override
-  AdminPlan staffLimit(int? staffLimit) => this(staffLimit: staffLimit);
+  AdminPlan staffLimit(int? staffLimit) => call(staffLimit: staffLimit);
 
   @override
   AdminPlan includedSmsCredits(int? includedSmsCredits) =>
-      this(includedSmsCredits: includedSmsCredits);
+      call(includedSmsCredits: includedSmsCredits);
 
   @override
-  AdminPlan features(PlanFeatures features) => this(features: features);
+  AdminPlan features(PlanFeatures features) => call(features: features);
 
   @override
-  AdminPlan isPublic(bool isPublic) => this(isPublic: isPublic);
+  AdminPlan isPublic(bool isPublic) => call(isPublic: isPublic);
 
   @override
-  AdminPlan isActive(bool isActive) => this(isActive: isActive);
+  AdminPlan isActive(bool isActive) => call(isActive: isActive);
 
   @override
-  AdminPlan brandCount(int brandCount) => this(brandCount: brandCount);
+  AdminPlan brandCount(int brandCount) => call(brandCount: brandCount);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminPlan(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminPlan(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminPlan(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminPlan call({
     Object? code = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -128,11 +133,11 @@ class _$AdminPlanCWProxyImpl implements _$AdminPlanCWProxy {
     Object? brandCount = const $CopyWithPlaceholder(),
   }) {
     return AdminPlan(
-      code: code == const $CopyWithPlaceholder()
+      code: code == const $CopyWithPlaceholder() || code == null
           ? _value.code
           // ignore: cast_nullable_to_non_nullable
           : code as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
@@ -164,19 +169,20 @@ class _$AdminPlanCWProxyImpl implements _$AdminPlanCWProxy {
           ? _value.includedSmsCredits
           // ignore: cast_nullable_to_non_nullable
           : includedSmsCredits as int?,
-      features: features == const $CopyWithPlaceholder()
+      features: features == const $CopyWithPlaceholder() || features == null
           ? _value.features
           // ignore: cast_nullable_to_non_nullable
           : features as PlanFeatures,
-      isPublic: isPublic == const $CopyWithPlaceholder()
+      isPublic: isPublic == const $CopyWithPlaceholder() || isPublic == null
           ? _value.isPublic
           // ignore: cast_nullable_to_non_nullable
           : isPublic as bool,
-      isActive: isActive == const $CopyWithPlaceholder()
+      isActive: isActive == const $CopyWithPlaceholder() || isActive == null
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool,
-      brandCount: brandCount == const $CopyWithPlaceholder()
+      brandCount:
+          brandCount == const $CopyWithPlaceholder() || brandCount == null
           ? _value.brandCount
           // ignore: cast_nullable_to_non_nullable
           : brandCount as int,
@@ -185,7 +191,8 @@ class _$AdminPlanCWProxyImpl implements _$AdminPlanCWProxy {
 }
 
 extension $AdminPlanCopyWith on AdminPlan {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminPlan.copyWith(...)` or like so:`instanceOfAdminPlan.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminPlan.copyWith(...)` or `instanceOfAdminPlan.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminPlanCWProxy get copyWith => _$AdminPlanCWProxyImpl(this);
 }

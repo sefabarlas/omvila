@@ -33,12 +33,14 @@ abstract class _$MePackageCWProxy {
 
   MePackage finishedOn(DateTime? finishedOn);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MePackage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MePackage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MePackage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MePackage call({
     String id,
     MeBrandRef brand,
@@ -56,61 +58,64 @@ abstract class _$MePackageCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMePackage.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMePackage.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMePackage.copyWith(...)` or call `instanceOfMePackage.copyWith.fieldName(value)` for a single field.
 class _$MePackageCWProxyImpl implements _$MePackageCWProxy {
   const _$MePackageCWProxyImpl(this._value);
 
   final MePackage _value;
 
   @override
-  MePackage id(String id) => this(id: id);
+  MePackage id(String id) => call(id: id);
 
   @override
-  MePackage brand(MeBrandRef brand) => this(brand: brand);
+  MePackage brand(MeBrandRef brand) => call(brand: brand);
 
   @override
-  MePackage branchName(String? branchName) => this(branchName: branchName);
+  MePackage branchName(String? branchName) => call(branchName: branchName);
 
   @override
   MePackage isAvailableAllBranches(bool isAvailableAllBranches) =>
-      this(isAvailableAllBranches: isAvailableAllBranches);
+      call(isAvailableAllBranches: isAvailableAllBranches);
 
   @override
-  MePackage packageName(String packageName) => this(packageName: packageName);
+  MePackage packageName(String packageName) => call(packageName: packageName);
 
   @override
-  MePackage status(CustomerPackageStatus status) => this(status: status);
+  MePackage status(CustomerPackageStatus status) => call(status: status);
 
   @override
-  MePackage items(List<CustomerPackageItemView> items) => this(items: items);
+  MePackage items(List<CustomerPackageItemView> items) => call(items: items);
 
   @override
   MePackage totalSessions(int totalSessions) =>
-      this(totalSessions: totalSessions);
+      call(totalSessions: totalSessions);
 
   @override
   MePackage remainingSessions(int remainingSessions) =>
-      this(remainingSessions: remainingSessions);
+      call(remainingSessions: remainingSessions);
 
   @override
-  MePackage expiresOn(DateTime expiresOn) => this(expiresOn: expiresOn);
+  MePackage expiresOn(DateTime expiresOn) => call(expiresOn: expiresOn);
 
   @override
-  MePackage isUsable(bool isUsable) => this(isUsable: isUsable);
+  MePackage isUsable(bool isUsable) => call(isUsable: isUsable);
 
   @override
-  MePackage isRunningLow(bool isRunningLow) => this(isRunningLow: isRunningLow);
+  MePackage isRunningLow(bool isRunningLow) => call(isRunningLow: isRunningLow);
 
   @override
-  MePackage finishedOn(DateTime? finishedOn) => this(finishedOn: finishedOn);
+  MePackage finishedOn(DateTime? finishedOn) => call(finishedOn: finishedOn);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MePackage(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MePackage(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MePackage(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MePackage call({
     Object? id = const $CopyWithPlaceholder(),
     Object? brand = const $CopyWithPlaceholder(),
@@ -127,11 +132,11 @@ class _$MePackageCWProxyImpl implements _$MePackageCWProxy {
     Object? finishedOn = const $CopyWithPlaceholder(),
   }) {
     return MePackage(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      brand: brand == const $CopyWithPlaceholder()
+      brand: brand == const $CopyWithPlaceholder() || brand == null
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as MeBrandRef,
@@ -140,39 +145,45 @@ class _$MePackageCWProxyImpl implements _$MePackageCWProxy {
           // ignore: cast_nullable_to_non_nullable
           : branchName as String?,
       isAvailableAllBranches:
-          isAvailableAllBranches == const $CopyWithPlaceholder()
+          isAvailableAllBranches == const $CopyWithPlaceholder() ||
+              isAvailableAllBranches == null
           ? _value.isAvailableAllBranches
           // ignore: cast_nullable_to_non_nullable
           : isAvailableAllBranches as bool,
-      packageName: packageName == const $CopyWithPlaceholder()
+      packageName:
+          packageName == const $CopyWithPlaceholder() || packageName == null
           ? _value.packageName
           // ignore: cast_nullable_to_non_nullable
           : packageName as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as CustomerPackageStatus,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<CustomerPackageItemView>,
-      totalSessions: totalSessions == const $CopyWithPlaceholder()
+      totalSessions:
+          totalSessions == const $CopyWithPlaceholder() || totalSessions == null
           ? _value.totalSessions
           // ignore: cast_nullable_to_non_nullable
           : totalSessions as int,
-      remainingSessions: remainingSessions == const $CopyWithPlaceholder()
+      remainingSessions:
+          remainingSessions == const $CopyWithPlaceholder() ||
+              remainingSessions == null
           ? _value.remainingSessions
           // ignore: cast_nullable_to_non_nullable
           : remainingSessions as int,
-      expiresOn: expiresOn == const $CopyWithPlaceholder()
+      expiresOn: expiresOn == const $CopyWithPlaceholder() || expiresOn == null
           ? _value.expiresOn
           // ignore: cast_nullable_to_non_nullable
           : expiresOn as DateTime,
-      isUsable: isUsable == const $CopyWithPlaceholder()
+      isUsable: isUsable == const $CopyWithPlaceholder() || isUsable == null
           ? _value.isUsable
           // ignore: cast_nullable_to_non_nullable
           : isUsable as bool,
-      isRunningLow: isRunningLow == const $CopyWithPlaceholder()
+      isRunningLow:
+          isRunningLow == const $CopyWithPlaceholder() || isRunningLow == null
           ? _value.isRunningLow
           // ignore: cast_nullable_to_non_nullable
           : isRunningLow as bool,
@@ -185,7 +196,8 @@ class _$MePackageCWProxyImpl implements _$MePackageCWProxy {
 }
 
 extension $MePackageCopyWith on MePackage {
-  /// Returns a callable class that can be used as follows: `instanceOfMePackage.copyWith(...)` or like so:`instanceOfMePackage.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMePackage.copyWith(...)` or `instanceOfMePackage.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MePackageCWProxy get copyWith => _$MePackageCWProxyImpl(this);
 }

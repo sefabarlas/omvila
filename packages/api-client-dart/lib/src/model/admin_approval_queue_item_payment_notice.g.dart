@@ -27,12 +27,14 @@ abstract class _$AdminApprovalQueueItemPaymentNoticeCWProxy {
     AdminApprovalQueueItemPaymentNoticeCandidate? candidate,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueueItemPaymentNotice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItemPaymentNotice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueueItemPaymentNotice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminApprovalQueueItemPaymentNotice call({
     PaymentNoticePurpose purpose,
     DateTime? periodStart,
@@ -46,7 +48,8 @@ abstract class _$AdminApprovalQueueItemPaymentNoticeCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminApprovalQueueItemPaymentNotice.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminApprovalQueueItemPaymentNotice.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminApprovalQueueItemPaymentNotice.copyWith(...)` or call `instanceOfAdminApprovalQueueItemPaymentNotice.copyWith.fieldName(value)` for a single field.
 class _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl
     implements _$AdminApprovalQueueItemPaymentNoticeCWProxy {
   const _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl(this._value);
@@ -55,48 +58,50 @@ class _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl
 
   @override
   AdminApprovalQueueItemPaymentNotice purpose(PaymentNoticePurpose purpose) =>
-      this(purpose: purpose);
+      call(purpose: purpose);
 
   @override
   AdminApprovalQueueItemPaymentNotice periodStart(DateTime? periodStart) =>
-      this(periodStart: periodStart);
+      call(periodStart: periodStart);
 
   @override
   AdminApprovalQueueItemPaymentNotice credits(int? credits) =>
-      this(credits: credits);
+      call(credits: credits);
 
   @override
   AdminApprovalQueueItemPaymentNotice expectedAmount(Money? expectedAmount) =>
-      this(expectedAmount: expectedAmount);
+      call(expectedAmount: expectedAmount);
 
   @override
   AdminApprovalQueueItemPaymentNotice transferCode(String transferCode) =>
-      this(transferCode: transferCode);
+      call(transferCode: transferCode);
 
   @override
   AdminApprovalQueueItemPaymentNotice senderName(String? senderName) =>
-      this(senderName: senderName);
+      call(senderName: senderName);
 
   @override
   AdminApprovalQueueItemPaymentNotice hasReceipt(bool hasReceipt) =>
-      this(hasReceipt: hasReceipt);
+      call(hasReceipt: hasReceipt);
 
   @override
   AdminApprovalQueueItemPaymentNotice version(String version) =>
-      this(version: version);
+      call(version: version);
 
   @override
   AdminApprovalQueueItemPaymentNotice candidate(
     AdminApprovalQueueItemPaymentNoticeCandidate? candidate,
-  ) => this(candidate: candidate);
+  ) => call(candidate: candidate);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueueItemPaymentNotice(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItemPaymentNotice(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueueItemPaymentNotice(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminApprovalQueueItemPaymentNotice call({
     Object? purpose = const $CopyWithPlaceholder(),
     Object? periodStart = const $CopyWithPlaceholder(),
@@ -109,7 +114,7 @@ class _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl
     Object? candidate = const $CopyWithPlaceholder(),
   }) {
     return AdminApprovalQueueItemPaymentNotice(
-      purpose: purpose == const $CopyWithPlaceholder()
+      purpose: purpose == const $CopyWithPlaceholder() || purpose == null
           ? _value.purpose
           // ignore: cast_nullable_to_non_nullable
           : purpose as PaymentNoticePurpose,
@@ -125,7 +130,8 @@ class _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl
           ? _value.expectedAmount
           // ignore: cast_nullable_to_non_nullable
           : expectedAmount as Money?,
-      transferCode: transferCode == const $CopyWithPlaceholder()
+      transferCode:
+          transferCode == const $CopyWithPlaceholder() || transferCode == null
           ? _value.transferCode
           // ignore: cast_nullable_to_non_nullable
           : transferCode as String,
@@ -133,11 +139,12 @@ class _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl
           ? _value.senderName
           // ignore: cast_nullable_to_non_nullable
           : senderName as String?,
-      hasReceipt: hasReceipt == const $CopyWithPlaceholder()
+      hasReceipt:
+          hasReceipt == const $CopyWithPlaceholder() || hasReceipt == null
           ? _value.hasReceipt
           // ignore: cast_nullable_to_non_nullable
           : hasReceipt as bool,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -151,7 +158,8 @@ class _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl
 
 extension $AdminApprovalQueueItemPaymentNoticeCopyWith
     on AdminApprovalQueueItemPaymentNotice {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminApprovalQueueItemPaymentNotice.copyWith(...)` or like so:`instanceOfAdminApprovalQueueItemPaymentNotice.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminApprovalQueueItemPaymentNotice.copyWith(...)` or `instanceOfAdminApprovalQueueItemPaymentNotice.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminApprovalQueueItemPaymentNoticeCWProxy get copyWith =>
       _$AdminApprovalQueueItemPaymentNoticeCWProxyImpl(this);

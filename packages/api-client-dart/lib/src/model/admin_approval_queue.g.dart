@@ -15,12 +15,14 @@ abstract class _$AdminApprovalQueueCWProxy {
 
   AdminApprovalQueue items(List<AdminApprovalQueueItem> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueue(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueue(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueue(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   AdminApprovalQueue call({
     int paymentNoticeCount,
     int smsSenderCount,
@@ -29,7 +31,8 @@ abstract class _$AdminApprovalQueueCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfAdminApprovalQueue.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfAdminApprovalQueue.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfAdminApprovalQueue.copyWith(...)` or call `instanceOfAdminApprovalQueue.copyWith.fieldName(value)` for a single field.
 class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
   const _$AdminApprovalQueueCWProxyImpl(this._value);
 
@@ -37,27 +40,29 @@ class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
 
   @override
   AdminApprovalQueue paymentNoticeCount(int paymentNoticeCount) =>
-      this(paymentNoticeCount: paymentNoticeCount);
+      call(paymentNoticeCount: paymentNoticeCount);
 
   @override
   AdminApprovalQueue smsSenderCount(int smsSenderCount) =>
-      this(smsSenderCount: smsSenderCount);
+      call(smsSenderCount: smsSenderCount);
 
   @override
   AdminApprovalQueue oldestSubmittedUtc(DateTime? oldestSubmittedUtc) =>
-      this(oldestSubmittedUtc: oldestSubmittedUtc);
+      call(oldestSubmittedUtc: oldestSubmittedUtc);
 
   @override
   AdminApprovalQueue items(List<AdminApprovalQueueItem> items) =>
-      this(items: items);
+      call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `AdminApprovalQueue(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueue(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// AdminApprovalQueue(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   AdminApprovalQueue call({
     Object? paymentNoticeCount = const $CopyWithPlaceholder(),
     Object? smsSenderCount = const $CopyWithPlaceholder(),
@@ -65,11 +70,15 @@ class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
     Object? items = const $CopyWithPlaceholder(),
   }) {
     return AdminApprovalQueue(
-      paymentNoticeCount: paymentNoticeCount == const $CopyWithPlaceholder()
+      paymentNoticeCount:
+          paymentNoticeCount == const $CopyWithPlaceholder() ||
+              paymentNoticeCount == null
           ? _value.paymentNoticeCount
           // ignore: cast_nullable_to_non_nullable
           : paymentNoticeCount as int,
-      smsSenderCount: smsSenderCount == const $CopyWithPlaceholder()
+      smsSenderCount:
+          smsSenderCount == const $CopyWithPlaceholder() ||
+              smsSenderCount == null
           ? _value.smsSenderCount
           // ignore: cast_nullable_to_non_nullable
           : smsSenderCount as int,
@@ -77,7 +86,7 @@ class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
           ? _value.oldestSubmittedUtc
           // ignore: cast_nullable_to_non_nullable
           : oldestSubmittedUtc as DateTime?,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<AdminApprovalQueueItem>,
@@ -86,7 +95,8 @@ class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
 }
 
 extension $AdminApprovalQueueCopyWith on AdminApprovalQueue {
-  /// Returns a callable class that can be used as follows: `instanceOfAdminApprovalQueue.copyWith(...)` or like so:`instanceOfAdminApprovalQueue.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfAdminApprovalQueue.copyWith(...)` or `instanceOfAdminApprovalQueue.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$AdminApprovalQueueCWProxy get copyWith =>
       _$AdminApprovalQueueCWProxyImpl(this);

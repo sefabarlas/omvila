@@ -11,16 +11,19 @@ abstract class _$ReportOverviewOnlineCWProxy {
 
   ReportOverviewOnline percent(num? percent);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReportOverviewOnline(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportOverviewOnline(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReportOverviewOnline(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ReportOverviewOnline call({int appointmentCount, num? percent});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfReportOverviewOnline.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfReportOverviewOnline.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfReportOverviewOnline.copyWith(...)` or call `instanceOfReportOverviewOnline.copyWith.fieldName(value)` for a single field.
 class _$ReportOverviewOnlineCWProxyImpl
     implements _$ReportOverviewOnlineCWProxy {
   const _$ReportOverviewOnlineCWProxyImpl(this._value);
@@ -29,24 +32,28 @@ class _$ReportOverviewOnlineCWProxyImpl
 
   @override
   ReportOverviewOnline appointmentCount(int appointmentCount) =>
-      this(appointmentCount: appointmentCount);
+      call(appointmentCount: appointmentCount);
 
   @override
-  ReportOverviewOnline percent(num? percent) => this(percent: percent);
+  ReportOverviewOnline percent(num? percent) => call(percent: percent);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReportOverviewOnline(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReportOverviewOnline(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReportOverviewOnline(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ReportOverviewOnline call({
     Object? appointmentCount = const $CopyWithPlaceholder(),
     Object? percent = const $CopyWithPlaceholder(),
   }) {
     return ReportOverviewOnline(
-      appointmentCount: appointmentCount == const $CopyWithPlaceholder()
+      appointmentCount:
+          appointmentCount == const $CopyWithPlaceholder() ||
+              appointmentCount == null
           ? _value.appointmentCount
           // ignore: cast_nullable_to_non_nullable
           : appointmentCount as int,
@@ -59,7 +66,8 @@ class _$ReportOverviewOnlineCWProxyImpl
 }
 
 extension $ReportOverviewOnlineCopyWith on ReportOverviewOnline {
-  /// Returns a callable class that can be used as follows: `instanceOfReportOverviewOnline.copyWith(...)` or like so:`instanceOfReportOverviewOnline.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfReportOverviewOnline.copyWith(...)` or `instanceOfReportOverviewOnline.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ReportOverviewOnlineCWProxy get copyWith =>
       _$ReportOverviewOnlineCWProxyImpl(this);

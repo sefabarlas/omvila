@@ -41,7 +41,7 @@ dependencies:
   url_launcher: ^6.3.0
 
 dev_dependencies:
-  alchemist: ^0.15.0
+  alchemist: ^0.12.0
   flutter_test:
     sdk: flutter
   # Uçtan uca akışlar Prism mock'a karşı (docs/standartlar/test-stratejisi.md; integration_test/).

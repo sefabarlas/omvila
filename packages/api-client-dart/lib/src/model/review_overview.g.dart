@@ -23,12 +23,14 @@ abstract class _$ReviewOverviewCWProxy {
 
   ReviewOverview topStaff(ReviewOverviewTopStaff? topStaff);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ReviewOverview call({
     num? averageRating,
     int ratingCount,
@@ -40,7 +42,8 @@ abstract class _$ReviewOverviewCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfReviewOverview.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfReviewOverview.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfReviewOverview.copyWith(...)` or call `instanceOfReviewOverview.copyWith.fieldName(value)` for a single field.
 class _$ReviewOverviewCWProxyImpl implements _$ReviewOverviewCWProxy {
   const _$ReviewOverviewCWProxyImpl(this._value);
 
@@ -48,38 +51,40 @@ class _$ReviewOverviewCWProxyImpl implements _$ReviewOverviewCWProxy {
 
   @override
   ReviewOverview averageRating(num? averageRating) =>
-      this(averageRating: averageRating);
+      call(averageRating: averageRating);
 
   @override
-  ReviewOverview ratingCount(int ratingCount) => this(ratingCount: ratingCount);
+  ReviewOverview ratingCount(int ratingCount) => call(ratingCount: ratingCount);
 
   @override
-  ReviewOverview totalCount(int totalCount) => this(totalCount: totalCount);
+  ReviewOverview totalCount(int totalCount) => call(totalCount: totalCount);
 
   @override
   ReviewOverview awaitingReplyCount(int awaitingReplyCount) =>
-      this(awaitingReplyCount: awaitingReplyCount);
+      call(awaitingReplyCount: awaitingReplyCount);
 
   @override
   ReviewOverview thisMonthCount(int thisMonthCount) =>
-      this(thisMonthCount: thisMonthCount);
+      call(thisMonthCount: thisMonthCount);
 
   @override
   ReviewOverview thisMonthInviteResponsePercent(
     num? thisMonthInviteResponsePercent,
-  ) => this(thisMonthInviteResponsePercent: thisMonthInviteResponsePercent);
+  ) => call(thisMonthInviteResponsePercent: thisMonthInviteResponsePercent);
 
   @override
   ReviewOverview topStaff(ReviewOverviewTopStaff? topStaff) =>
-      this(topStaff: topStaff);
+      call(topStaff: topStaff);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ReviewOverview(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ReviewOverview(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ReviewOverview(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ReviewOverview call({
     Object? averageRating = const $CopyWithPlaceholder(),
     Object? ratingCount = const $CopyWithPlaceholder(),
@@ -94,19 +99,25 @@ class _$ReviewOverviewCWProxyImpl implements _$ReviewOverviewCWProxy {
           ? _value.averageRating
           // ignore: cast_nullable_to_non_nullable
           : averageRating as num?,
-      ratingCount: ratingCount == const $CopyWithPlaceholder()
+      ratingCount:
+          ratingCount == const $CopyWithPlaceholder() || ratingCount == null
           ? _value.ratingCount
           // ignore: cast_nullable_to_non_nullable
           : ratingCount as int,
-      totalCount: totalCount == const $CopyWithPlaceholder()
+      totalCount:
+          totalCount == const $CopyWithPlaceholder() || totalCount == null
           ? _value.totalCount
           // ignore: cast_nullable_to_non_nullable
           : totalCount as int,
-      awaitingReplyCount: awaitingReplyCount == const $CopyWithPlaceholder()
+      awaitingReplyCount:
+          awaitingReplyCount == const $CopyWithPlaceholder() ||
+              awaitingReplyCount == null
           ? _value.awaitingReplyCount
           // ignore: cast_nullable_to_non_nullable
           : awaitingReplyCount as int,
-      thisMonthCount: thisMonthCount == const $CopyWithPlaceholder()
+      thisMonthCount:
+          thisMonthCount == const $CopyWithPlaceholder() ||
+              thisMonthCount == null
           ? _value.thisMonthCount
           // ignore: cast_nullable_to_non_nullable
           : thisMonthCount as int,
@@ -124,7 +135,8 @@ class _$ReviewOverviewCWProxyImpl implements _$ReviewOverviewCWProxy {
 }
 
 extension $ReviewOverviewCopyWith on ReviewOverview {
-  /// Returns a callable class that can be used as follows: `instanceOfReviewOverview.copyWith(...)` or like so:`instanceOfReviewOverview.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfReviewOverview.copyWith(...)` or `instanceOfReviewOverview.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ReviewOverviewCWProxy get copyWith => _$ReviewOverviewCWProxyImpl(this);
 }

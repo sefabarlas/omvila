@@ -23,12 +23,14 @@ abstract class _$InAppNotificationCWProxy {
 
   InAppNotification target(NotificationTarget target);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `InAppNotification(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InAppNotification(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// InAppNotification(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   InAppNotification call({
     String id,
     StaffNotificationEvent event,
@@ -41,44 +43,47 @@ abstract class _$InAppNotificationCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfInAppNotification.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfInAppNotification.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfInAppNotification.copyWith(...)` or call `instanceOfInAppNotification.copyWith.fieldName(value)` for a single field.
 class _$InAppNotificationCWProxyImpl implements _$InAppNotificationCWProxy {
   const _$InAppNotificationCWProxyImpl(this._value);
 
   final InAppNotification _value;
 
   @override
-  InAppNotification id(String id) => this(id: id);
+  InAppNotification id(String id) => call(id: id);
 
   @override
-  InAppNotification event(StaffNotificationEvent event) => this(event: event);
+  InAppNotification event(StaffNotificationEvent event) => call(event: event);
 
   @override
-  InAppNotification title(String title) => this(title: title);
+  InAppNotification title(String title) => call(title: title);
 
   @override
-  InAppNotification body(String body) => this(body: body);
+  InAppNotification body(String body) => call(body: body);
 
   @override
   InAppNotification createdUtc(DateTime createdUtc) =>
-      this(createdUtc: createdUtc);
+      call(createdUtc: createdUtc);
 
   @override
-  InAppNotification readUtc(DateTime? readUtc) => this(readUtc: readUtc);
+  InAppNotification readUtc(DateTime? readUtc) => call(readUtc: readUtc);
 
   @override
-  InAppNotification branchId(String? branchId) => this(branchId: branchId);
+  InAppNotification branchId(String? branchId) => call(branchId: branchId);
 
   @override
-  InAppNotification target(NotificationTarget target) => this(target: target);
+  InAppNotification target(NotificationTarget target) => call(target: target);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `InAppNotification(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `InAppNotification(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// InAppNotification(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   InAppNotification call({
     Object? id = const $CopyWithPlaceholder(),
     Object? event = const $CopyWithPlaceholder(),
@@ -90,23 +95,24 @@ class _$InAppNotificationCWProxyImpl implements _$InAppNotificationCWProxy {
     Object? target = const $CopyWithPlaceholder(),
   }) {
     return InAppNotification(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      event: event == const $CopyWithPlaceholder()
+      event: event == const $CopyWithPlaceholder() || event == null
           ? _value.event
           // ignore: cast_nullable_to_non_nullable
           : event as StaffNotificationEvent,
-      title: title == const $CopyWithPlaceholder()
+      title: title == const $CopyWithPlaceholder() || title == null
           ? _value.title
           // ignore: cast_nullable_to_non_nullable
           : title as String,
-      body: body == const $CopyWithPlaceholder()
+      body: body == const $CopyWithPlaceholder() || body == null
           ? _value.body
           // ignore: cast_nullable_to_non_nullable
           : body as String,
-      createdUtc: createdUtc == const $CopyWithPlaceholder()
+      createdUtc:
+          createdUtc == const $CopyWithPlaceholder() || createdUtc == null
           ? _value.createdUtc
           // ignore: cast_nullable_to_non_nullable
           : createdUtc as DateTime,
@@ -118,7 +124,7 @@ class _$InAppNotificationCWProxyImpl implements _$InAppNotificationCWProxy {
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String?,
-      target: target == const $CopyWithPlaceholder()
+      target: target == const $CopyWithPlaceholder() || target == null
           ? _value.target
           // ignore: cast_nullable_to_non_nullable
           : target as NotificationTarget,
@@ -127,7 +133,8 @@ class _$InAppNotificationCWProxyImpl implements _$InAppNotificationCWProxy {
 }
 
 extension $InAppNotificationCopyWith on InAppNotification {
-  /// Returns a callable class that can be used as follows: `instanceOfInAppNotification.copyWith(...)` or like so:`instanceOfInAppNotification.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfInAppNotification.copyWith(...)` or `instanceOfInAppNotification.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$InAppNotificationCWProxy get copyWith =>
       _$InAppNotificationCWProxyImpl(this);

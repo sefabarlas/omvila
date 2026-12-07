@@ -43,12 +43,14 @@ abstract class _$PublicWaitlistOfferCWProxy {
 
   PublicWaitlistOffer version(String version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOffer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOffer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOffer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicWaitlistOffer call({
     String id,
     WaitlistOfferStatus status,
@@ -71,84 +73,87 @@ abstract class _$PublicWaitlistOfferCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicWaitlistOffer.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicWaitlistOffer.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicWaitlistOffer.copyWith(...)` or call `instanceOfPublicWaitlistOffer.copyWith.fieldName(value)` for a single field.
 class _$PublicWaitlistOfferCWProxyImpl implements _$PublicWaitlistOfferCWProxy {
   const _$PublicWaitlistOfferCWProxyImpl(this._value);
 
   final PublicWaitlistOffer _value;
 
   @override
-  PublicWaitlistOffer id(String id) => this(id: id);
+  PublicWaitlistOffer id(String id) => call(id: id);
 
   @override
   PublicWaitlistOffer status(WaitlistOfferStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   PublicWaitlistOffer brand(PublicWaitlistOfferBrand brand) =>
-      this(brand: brand);
+      call(brand: brand);
 
   @override
   PublicWaitlistOffer branch(PublicWaitlistOfferBranch branch) =>
-      this(branch: branch);
+      call(branch: branch);
 
   @override
   PublicWaitlistOffer customerFirstName(String? customerFirstName) =>
-      this(customerFirstName: customerFirstName);
+      call(customerFirstName: customerFirstName);
 
   @override
-  PublicWaitlistOffer startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  PublicWaitlistOffer startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  PublicWaitlistOffer endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  PublicWaitlistOffer endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  PublicWaitlistOffer timeZone(String timeZone) => this(timeZone: timeZone);
+  PublicWaitlistOffer timeZone(String timeZone) => call(timeZone: timeZone);
 
   @override
   PublicWaitlistOffer holdExpiresUtc(DateTime holdExpiresUtc) =>
-      this(holdExpiresUtc: holdExpiresUtc);
+      call(holdExpiresUtc: holdExpiresUtc);
 
   @override
   PublicWaitlistOffer generatedUtc(DateTime generatedUtc) =>
-      this(generatedUtc: generatedUtc);
+      call(generatedUtc: generatedUtc);
 
   @override
   PublicWaitlistOffer items(List<PublicWaitlistOfferItemsInner> items) =>
-      this(items: items);
+      call(items: items);
 
   @override
-  PublicWaitlistOffer total(Money total) => this(total: total);
+  PublicWaitlistOffer total(Money total) => call(total: total);
 
   @override
-  PublicWaitlistOffer amountDue(Money amountDue) => this(amountDue: amountDue);
+  PublicWaitlistOffer amountDue(Money amountDue) => call(amountDue: amountDue);
 
   @override
   PublicWaitlistOffer requiresApproval(bool? requiresApproval) =>
-      this(requiresApproval: requiresApproval);
+      call(requiresApproval: requiresApproval);
 
   @override
   PublicWaitlistOffer depositAmount(Money? depositAmount) =>
-      this(depositAmount: depositAmount);
+      call(depositAmount: depositAmount);
 
   @override
   PublicWaitlistOffer appointmentAccessCode(String? appointmentAccessCode) =>
-      this(appointmentAccessCode: appointmentAccessCode);
+      call(appointmentAccessCode: appointmentAccessCode);
 
   @override
   PublicWaitlistOffer waitlistAccessCode(String waitlistAccessCode) =>
-      this(waitlistAccessCode: waitlistAccessCode);
+      call(waitlistAccessCode: waitlistAccessCode);
 
   @override
-  PublicWaitlistOffer version(String version) => this(version: version);
+  PublicWaitlistOffer version(String version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicWaitlistOffer(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicWaitlistOffer(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicWaitlistOffer(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicWaitlistOffer call({
     Object? id = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
@@ -170,19 +175,19 @@ class _$PublicWaitlistOfferCWProxyImpl implements _$PublicWaitlistOfferCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return PublicWaitlistOffer(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as WaitlistOfferStatus,
-      brand: brand == const $CopyWithPlaceholder()
+      brand: brand == const $CopyWithPlaceholder() || brand == null
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as PublicWaitlistOfferBrand,
-      branch: branch == const $CopyWithPlaceholder()
+      branch: branch == const $CopyWithPlaceholder() || branch == null
           ? _value.branch
           // ignore: cast_nullable_to_non_nullable
           : branch as PublicWaitlistOfferBranch,
@@ -190,35 +195,38 @@ class _$PublicWaitlistOfferCWProxyImpl implements _$PublicWaitlistOfferCWProxy {
           ? _value.customerFirstName
           // ignore: cast_nullable_to_non_nullable
           : customerFirstName as String?,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      timeZone: timeZone == const $CopyWithPlaceholder()
+      timeZone: timeZone == const $CopyWithPlaceholder() || timeZone == null
           ? _value.timeZone
           // ignore: cast_nullable_to_non_nullable
           : timeZone as String,
-      holdExpiresUtc: holdExpiresUtc == const $CopyWithPlaceholder()
+      holdExpiresUtc:
+          holdExpiresUtc == const $CopyWithPlaceholder() ||
+              holdExpiresUtc == null
           ? _value.holdExpiresUtc
           // ignore: cast_nullable_to_non_nullable
           : holdExpiresUtc as DateTime,
-      generatedUtc: generatedUtc == const $CopyWithPlaceholder()
+      generatedUtc:
+          generatedUtc == const $CopyWithPlaceholder() || generatedUtc == null
           ? _value.generatedUtc
           // ignore: cast_nullable_to_non_nullable
           : generatedUtc as DateTime,
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<PublicWaitlistOfferItemsInner>,
-      total: total == const $CopyWithPlaceholder()
+      total: total == const $CopyWithPlaceholder() || total == null
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
           : total as Money,
-      amountDue: amountDue == const $CopyWithPlaceholder()
+      amountDue: amountDue == const $CopyWithPlaceholder() || amountDue == null
           ? _value.amountDue
           // ignore: cast_nullable_to_non_nullable
           : amountDue as Money,
@@ -235,11 +243,13 @@ class _$PublicWaitlistOfferCWProxyImpl implements _$PublicWaitlistOfferCWProxy {
           ? _value.appointmentAccessCode
           // ignore: cast_nullable_to_non_nullable
           : appointmentAccessCode as String?,
-      waitlistAccessCode: waitlistAccessCode == const $CopyWithPlaceholder()
+      waitlistAccessCode:
+          waitlistAccessCode == const $CopyWithPlaceholder() ||
+              waitlistAccessCode == null
           ? _value.waitlistAccessCode
           // ignore: cast_nullable_to_non_nullable
           : waitlistAccessCode as String,
-      version: version == const $CopyWithPlaceholder()
+      version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as String,
@@ -248,7 +258,8 @@ class _$PublicWaitlistOfferCWProxyImpl implements _$PublicWaitlistOfferCWProxy {
 }
 
 extension $PublicWaitlistOfferCopyWith on PublicWaitlistOffer {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicWaitlistOffer.copyWith(...)` or like so:`instanceOfPublicWaitlistOffer.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicWaitlistOffer.copyWith(...)` or `instanceOfPublicWaitlistOffer.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicWaitlistOfferCWProxy get copyWith =>
       _$PublicWaitlistOfferCWProxyImpl(this);

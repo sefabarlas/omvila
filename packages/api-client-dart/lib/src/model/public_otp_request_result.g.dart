@@ -13,12 +13,14 @@ abstract class _$PublicOtpRequestResultCWProxy {
 
   PublicOtpRequestResult booking(BookingTokenResult? booking);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicOtpRequestResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicOtpRequestResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicOtpRequestResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicOtpRequestResult call({
     PublicOtpRequestResultStatusEnum status,
     OtpChallengeResponse? challenge,
@@ -26,7 +28,8 @@ abstract class _$PublicOtpRequestResultCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicOtpRequestResult.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicOtpRequestResult.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicOtpRequestResult.copyWith(...)` or call `instanceOfPublicOtpRequestResult.copyWith.fieldName(value)` for a single field.
 class _$PublicOtpRequestResultCWProxyImpl
     implements _$PublicOtpRequestResultCWProxy {
   const _$PublicOtpRequestResultCWProxyImpl(this._value);
@@ -35,30 +38,32 @@ class _$PublicOtpRequestResultCWProxyImpl
 
   @override
   PublicOtpRequestResult status(PublicOtpRequestResultStatusEnum status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   PublicOtpRequestResult challenge(OtpChallengeResponse? challenge) =>
-      this(challenge: challenge);
+      call(challenge: challenge);
 
   @override
   PublicOtpRequestResult booking(BookingTokenResult? booking) =>
-      this(booking: booking);
+      call(booking: booking);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicOtpRequestResult(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicOtpRequestResult(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicOtpRequestResult(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicOtpRequestResult call({
     Object? status = const $CopyWithPlaceholder(),
     Object? challenge = const $CopyWithPlaceholder(),
     Object? booking = const $CopyWithPlaceholder(),
   }) {
     return PublicOtpRequestResult(
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as PublicOtpRequestResultStatusEnum,
@@ -75,7 +80,8 @@ class _$PublicOtpRequestResultCWProxyImpl
 }
 
 extension $PublicOtpRequestResultCopyWith on PublicOtpRequestResult {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicOtpRequestResult.copyWith(...)` or like so:`instanceOfPublicOtpRequestResult.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicOtpRequestResult.copyWith(...)` or `instanceOfPublicOtpRequestResult.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicOtpRequestResultCWProxy get copyWith =>
       _$PublicOtpRequestResultCWProxyImpl(this);

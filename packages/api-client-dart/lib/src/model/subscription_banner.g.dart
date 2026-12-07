@@ -15,12 +15,14 @@ abstract class _$SubscriptionBannerCWProxy {
 
   SubscriptionBanner readOnlyOn(DateTime? readOnlyOn);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionBanner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionBanner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionBanner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SubscriptionBanner call({
     SubscriptionBannerStatusEnum status,
     DateTime? trialEndsOn,
@@ -29,7 +31,8 @@ abstract class _$SubscriptionBannerCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSubscriptionBanner.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSubscriptionBanner.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSubscriptionBanner.copyWith(...)` or call `instanceOfSubscriptionBanner.copyWith.fieldName(value)` for a single field.
 class _$SubscriptionBannerCWProxyImpl implements _$SubscriptionBannerCWProxy {
   const _$SubscriptionBannerCWProxyImpl(this._value);
 
@@ -37,27 +40,29 @@ class _$SubscriptionBannerCWProxyImpl implements _$SubscriptionBannerCWProxy {
 
   @override
   SubscriptionBanner status(SubscriptionBannerStatusEnum status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   SubscriptionBanner trialEndsOn(DateTime? trialEndsOn) =>
-      this(trialEndsOn: trialEndsOn);
+      call(trialEndsOn: trialEndsOn);
 
   @override
   SubscriptionBanner pastDueSince(DateTime? pastDueSince) =>
-      this(pastDueSince: pastDueSince);
+      call(pastDueSince: pastDueSince);
 
   @override
   SubscriptionBanner readOnlyOn(DateTime? readOnlyOn) =>
-      this(readOnlyOn: readOnlyOn);
+      call(readOnlyOn: readOnlyOn);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SubscriptionBanner(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionBanner(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SubscriptionBanner(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SubscriptionBanner call({
     Object? status = const $CopyWithPlaceholder(),
     Object? trialEndsOn = const $CopyWithPlaceholder(),
@@ -65,7 +70,7 @@ class _$SubscriptionBannerCWProxyImpl implements _$SubscriptionBannerCWProxy {
     Object? readOnlyOn = const $CopyWithPlaceholder(),
   }) {
     return SubscriptionBanner(
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as SubscriptionBannerStatusEnum,
@@ -86,7 +91,8 @@ class _$SubscriptionBannerCWProxyImpl implements _$SubscriptionBannerCWProxy {
 }
 
 extension $SubscriptionBannerCopyWith on SubscriptionBanner {
-  /// Returns a callable class that can be used as follows: `instanceOfSubscriptionBanner.copyWith(...)` or like so:`instanceOfSubscriptionBanner.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSubscriptionBanner.copyWith(...)` or `instanceOfSubscriptionBanner.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SubscriptionBannerCWProxy get copyWith =>
       _$SubscriptionBannerCWProxyImpl(this);

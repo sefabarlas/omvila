@@ -9,16 +9,19 @@ part of 'public_list_my_packages200_response.dart';
 abstract class _$PublicListMyPackages200ResponseCWProxy {
   PublicListMyPackages200Response items(List<UsablePackageItem> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicListMyPackages200Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicListMyPackages200Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicListMyPackages200Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicListMyPackages200Response call({List<UsablePackageItem> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicListMyPackages200Response.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicListMyPackages200Response.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicListMyPackages200Response.copyWith(...)` or call `instanceOfPublicListMyPackages200Response.copyWith.fieldName(value)` for a single field.
 class _$PublicListMyPackages200ResponseCWProxyImpl
     implements _$PublicListMyPackages200ResponseCWProxy {
   const _$PublicListMyPackages200ResponseCWProxyImpl(this._value);
@@ -27,20 +30,22 @@ class _$PublicListMyPackages200ResponseCWProxyImpl
 
   @override
   PublicListMyPackages200Response items(List<UsablePackageItem> items) =>
-      this(items: items);
+      call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicListMyPackages200Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicListMyPackages200Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicListMyPackages200Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicListMyPackages200Response call({
     Object? items = const $CopyWithPlaceholder(),
   }) {
     return PublicListMyPackages200Response(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<UsablePackageItem>,
@@ -50,7 +55,8 @@ class _$PublicListMyPackages200ResponseCWProxyImpl
 
 extension $PublicListMyPackages200ResponseCopyWith
     on PublicListMyPackages200Response {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicListMyPackages200Response.copyWith(...)` or like so:`instanceOfPublicListMyPackages200Response.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicListMyPackages200Response.copyWith(...)` or `instanceOfPublicListMyPackages200Response.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicListMyPackages200ResponseCWProxy get copyWith =>
       _$PublicListMyPackages200ResponseCWProxyImpl(this);

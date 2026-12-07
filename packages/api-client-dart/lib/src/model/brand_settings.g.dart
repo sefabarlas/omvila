@@ -39,20 +39,28 @@ abstract class _$BrandSettingsCWProxy {
 
   BrandSettings maskCustomerPhoneFromStaff(bool maskCustomerPhoneFromStaff);
 
-  BrandSettings reminderOffsetsMinutes(List<int> reminderOffsetsMinutes);
+  BrandSettings reminderOffsetsMinutes(
+    @Deprecated('reminderOffsetsMinutes has been deprecated')
+    List<int> reminderOffsetsMinutes,
+  );
 
-  BrandSettings reviewInviteEnabled(bool reviewInviteEnabled);
+  BrandSettings reviewInviteEnabled(
+    @Deprecated('reviewInviteEnabled has been deprecated')
+    bool reviewInviteEnabled,
+  );
 
   BrandSettings depositAvailable(bool? depositAvailable);
 
   BrandSettings version(String? version);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BrandSettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BrandSettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BrandSettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   BrandSettings call({
     bool requiresApproval,
     BrandSettingsApprovalTimeoutMinutesEnum approvalTimeoutMinutes,
@@ -68,14 +76,17 @@ abstract class _$BrandSettingsCWProxy {
     BrandSettingsDepositPolicyEnum depositPolicy,
     int riskyCustomerNoShowThreshold,
     bool maskCustomerPhoneFromStaff,
+    @Deprecated('reminderOffsetsMinutes has been deprecated')
     List<int> reminderOffsetsMinutes,
+    @Deprecated('reviewInviteEnabled has been deprecated')
     bool reviewInviteEnabled,
     bool? depositAvailable,
     String? version,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfBrandSettings.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfBrandSettings.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfBrandSettings.copyWith(...)` or call `instanceOfBrandSettings.copyWith.fieldName(value)` for a single field.
 class _$BrandSettingsCWProxyImpl implements _$BrandSettingsCWProxy {
   const _$BrandSettingsCWProxyImpl(this._value);
 
@@ -83,86 +94,92 @@ class _$BrandSettingsCWProxyImpl implements _$BrandSettingsCWProxy {
 
   @override
   BrandSettings requiresApproval(bool requiresApproval) =>
-      this(requiresApproval: requiresApproval);
+      call(requiresApproval: requiresApproval);
 
   @override
   BrandSettings approvalTimeoutMinutes(
     BrandSettingsApprovalTimeoutMinutesEnum approvalTimeoutMinutes,
-  ) => this(approvalTimeoutMinutes: approvalTimeoutMinutes);
+  ) => call(approvalTimeoutMinutes: approvalTimeoutMinutes);
 
   @override
   BrandSettings allowStaffSelection(bool allowStaffSelection) =>
-      this(allowStaffSelection: allowStaffSelection);
+      call(allowStaffSelection: allowStaffSelection);
 
   @override
   BrandSettings allowAnyStaffOption(bool allowAnyStaffOption) =>
-      this(allowAnyStaffOption: allowAnyStaffOption);
+      call(allowAnyStaffOption: allowAnyStaffOption);
 
   @override
   BrandSettings cancellationCutoffHours(int cancellationCutoffHours) =>
-      this(cancellationCutoffHours: cancellationCutoffHours);
+      call(cancellationCutoffHours: cancellationCutoffHours);
 
   @override
   BrandSettings rescheduleCutoffHours(int rescheduleCutoffHours) =>
-      this(rescheduleCutoffHours: rescheduleCutoffHours);
+      call(rescheduleCutoffHours: rescheduleCutoffHours);
 
   @override
   BrandSettings noShowAfterMinutes(int noShowAfterMinutes) =>
-      this(noShowAfterMinutes: noShowAfterMinutes);
+      call(noShowAfterMinutes: noShowAfterMinutes);
 
   @override
   BrandSettings minNoticeMinutes(int minNoticeMinutes) =>
-      this(minNoticeMinutes: minNoticeMinutes);
+      call(minNoticeMinutes: minNoticeMinutes);
 
   @override
   BrandSettings maxAdvanceDays(int maxAdvanceDays) =>
-      this(maxAdvanceDays: maxAdvanceDays);
+      call(maxAdvanceDays: maxAdvanceDays);
 
   @override
   BrandSettings slotIntervalMinutes(
     BrandSettingsSlotIntervalMinutesEnum slotIntervalMinutes,
-  ) => this(slotIntervalMinutes: slotIntervalMinutes);
+  ) => call(slotIntervalMinutes: slotIntervalMinutes);
 
   @override
   BrandSettings defaultBranchTransferMinutes(
     int defaultBranchTransferMinutes,
-  ) => this(defaultBranchTransferMinutes: defaultBranchTransferMinutes);
+  ) => call(defaultBranchTransferMinutes: defaultBranchTransferMinutes);
 
   @override
   BrandSettings depositPolicy(BrandSettingsDepositPolicyEnum depositPolicy) =>
-      this(depositPolicy: depositPolicy);
+      call(depositPolicy: depositPolicy);
 
   @override
   BrandSettings riskyCustomerNoShowThreshold(
     int riskyCustomerNoShowThreshold,
-  ) => this(riskyCustomerNoShowThreshold: riskyCustomerNoShowThreshold);
+  ) => call(riskyCustomerNoShowThreshold: riskyCustomerNoShowThreshold);
 
   @override
   BrandSettings maskCustomerPhoneFromStaff(bool maskCustomerPhoneFromStaff) =>
-      this(maskCustomerPhoneFromStaff: maskCustomerPhoneFromStaff);
+      call(maskCustomerPhoneFromStaff: maskCustomerPhoneFromStaff);
 
   @override
-  BrandSettings reminderOffsetsMinutes(List<int> reminderOffsetsMinutes) =>
-      this(reminderOffsetsMinutes: reminderOffsetsMinutes);
+  BrandSettings reminderOffsetsMinutes(
+    @Deprecated('reminderOffsetsMinutes has been deprecated')
+    List<int> reminderOffsetsMinutes,
+  ) => call(reminderOffsetsMinutes: reminderOffsetsMinutes);
 
   @override
-  BrandSettings reviewInviteEnabled(bool reviewInviteEnabled) =>
-      this(reviewInviteEnabled: reviewInviteEnabled);
+  BrandSettings reviewInviteEnabled(
+    @Deprecated('reviewInviteEnabled has been deprecated')
+    bool reviewInviteEnabled,
+  ) => call(reviewInviteEnabled: reviewInviteEnabled);
 
   @override
   BrandSettings depositAvailable(bool? depositAvailable) =>
-      this(depositAvailable: depositAvailable);
+      call(depositAvailable: depositAvailable);
 
   @override
-  BrandSettings version(String? version) => this(version: version);
+  BrandSettings version(String? version) => call(version: version);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `BrandSettings(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `BrandSettings(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// BrandSettings(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   BrandSettings call({
     Object? requiresApproval = const $CopyWithPlaceholder(),
     Object? approvalTimeoutMinutes = const $CopyWithPlaceholder(),
@@ -178,80 +195,106 @@ class _$BrandSettingsCWProxyImpl implements _$BrandSettingsCWProxy {
     Object? depositPolicy = const $CopyWithPlaceholder(),
     Object? riskyCustomerNoShowThreshold = const $CopyWithPlaceholder(),
     Object? maskCustomerPhoneFromStaff = const $CopyWithPlaceholder(),
+    @Deprecated('reminderOffsetsMinutes has been deprecated')
     Object? reminderOffsetsMinutes = const $CopyWithPlaceholder(),
+    @Deprecated('reviewInviteEnabled has been deprecated')
     Object? reviewInviteEnabled = const $CopyWithPlaceholder(),
     Object? depositAvailable = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return BrandSettings(
-      requiresApproval: requiresApproval == const $CopyWithPlaceholder()
+      requiresApproval:
+          requiresApproval == const $CopyWithPlaceholder() ||
+              requiresApproval == null
           ? _value.requiresApproval
           // ignore: cast_nullable_to_non_nullable
           : requiresApproval as bool,
       approvalTimeoutMinutes:
-          approvalTimeoutMinutes == const $CopyWithPlaceholder()
+          approvalTimeoutMinutes == const $CopyWithPlaceholder() ||
+              approvalTimeoutMinutes == null
           ? _value.approvalTimeoutMinutes
           // ignore: cast_nullable_to_non_nullable
           : approvalTimeoutMinutes as BrandSettingsApprovalTimeoutMinutesEnum,
-      allowStaffSelection: allowStaffSelection == const $CopyWithPlaceholder()
+      allowStaffSelection:
+          allowStaffSelection == const $CopyWithPlaceholder() ||
+              allowStaffSelection == null
           ? _value.allowStaffSelection
           // ignore: cast_nullable_to_non_nullable
           : allowStaffSelection as bool,
-      allowAnyStaffOption: allowAnyStaffOption == const $CopyWithPlaceholder()
+      allowAnyStaffOption:
+          allowAnyStaffOption == const $CopyWithPlaceholder() ||
+              allowAnyStaffOption == null
           ? _value.allowAnyStaffOption
           // ignore: cast_nullable_to_non_nullable
           : allowAnyStaffOption as bool,
       cancellationCutoffHours:
-          cancellationCutoffHours == const $CopyWithPlaceholder()
+          cancellationCutoffHours == const $CopyWithPlaceholder() ||
+              cancellationCutoffHours == null
           ? _value.cancellationCutoffHours
           // ignore: cast_nullable_to_non_nullable
           : cancellationCutoffHours as int,
       rescheduleCutoffHours:
-          rescheduleCutoffHours == const $CopyWithPlaceholder()
+          rescheduleCutoffHours == const $CopyWithPlaceholder() ||
+              rescheduleCutoffHours == null
           ? _value.rescheduleCutoffHours
           // ignore: cast_nullable_to_non_nullable
           : rescheduleCutoffHours as int,
-      noShowAfterMinutes: noShowAfterMinutes == const $CopyWithPlaceholder()
+      noShowAfterMinutes:
+          noShowAfterMinutes == const $CopyWithPlaceholder() ||
+              noShowAfterMinutes == null
           ? _value.noShowAfterMinutes
           // ignore: cast_nullable_to_non_nullable
           : noShowAfterMinutes as int,
-      minNoticeMinutes: minNoticeMinutes == const $CopyWithPlaceholder()
+      minNoticeMinutes:
+          minNoticeMinutes == const $CopyWithPlaceholder() ||
+              minNoticeMinutes == null
           ? _value.minNoticeMinutes
           // ignore: cast_nullable_to_non_nullable
           : minNoticeMinutes as int,
-      maxAdvanceDays: maxAdvanceDays == const $CopyWithPlaceholder()
+      maxAdvanceDays:
+          maxAdvanceDays == const $CopyWithPlaceholder() ||
+              maxAdvanceDays == null
           ? _value.maxAdvanceDays
           // ignore: cast_nullable_to_non_nullable
           : maxAdvanceDays as int,
-      slotIntervalMinutes: slotIntervalMinutes == const $CopyWithPlaceholder()
+      slotIntervalMinutes:
+          slotIntervalMinutes == const $CopyWithPlaceholder() ||
+              slotIntervalMinutes == null
           ? _value.slotIntervalMinutes
           // ignore: cast_nullable_to_non_nullable
           : slotIntervalMinutes as BrandSettingsSlotIntervalMinutesEnum,
       defaultBranchTransferMinutes:
-          defaultBranchTransferMinutes == const $CopyWithPlaceholder()
+          defaultBranchTransferMinutes == const $CopyWithPlaceholder() ||
+              defaultBranchTransferMinutes == null
           ? _value.defaultBranchTransferMinutes
           // ignore: cast_nullable_to_non_nullable
           : defaultBranchTransferMinutes as int,
-      depositPolicy: depositPolicy == const $CopyWithPlaceholder()
+      depositPolicy:
+          depositPolicy == const $CopyWithPlaceholder() || depositPolicy == null
           ? _value.depositPolicy
           // ignore: cast_nullable_to_non_nullable
           : depositPolicy as BrandSettingsDepositPolicyEnum,
       riskyCustomerNoShowThreshold:
-          riskyCustomerNoShowThreshold == const $CopyWithPlaceholder()
+          riskyCustomerNoShowThreshold == const $CopyWithPlaceholder() ||
+              riskyCustomerNoShowThreshold == null
           ? _value.riskyCustomerNoShowThreshold
           // ignore: cast_nullable_to_non_nullable
           : riskyCustomerNoShowThreshold as int,
       maskCustomerPhoneFromStaff:
-          maskCustomerPhoneFromStaff == const $CopyWithPlaceholder()
+          maskCustomerPhoneFromStaff == const $CopyWithPlaceholder() ||
+              maskCustomerPhoneFromStaff == null
           ? _value.maskCustomerPhoneFromStaff
           // ignore: cast_nullable_to_non_nullable
           : maskCustomerPhoneFromStaff as bool,
       reminderOffsetsMinutes:
-          reminderOffsetsMinutes == const $CopyWithPlaceholder()
+          reminderOffsetsMinutes == const $CopyWithPlaceholder() ||
+              reminderOffsetsMinutes == null
           ? _value.reminderOffsetsMinutes
           // ignore: cast_nullable_to_non_nullable
           : reminderOffsetsMinutes as List<int>,
-      reviewInviteEnabled: reviewInviteEnabled == const $CopyWithPlaceholder()
+      reviewInviteEnabled:
+          reviewInviteEnabled == const $CopyWithPlaceholder() ||
+              reviewInviteEnabled == null
           ? _value.reviewInviteEnabled
           // ignore: cast_nullable_to_non_nullable
           : reviewInviteEnabled as bool,
@@ -268,7 +311,8 @@ class _$BrandSettingsCWProxyImpl implements _$BrandSettingsCWProxy {
 }
 
 extension $BrandSettingsCopyWith on BrandSettings {
-  /// Returns a callable class that can be used as follows: `instanceOfBrandSettings.copyWith(...)` or like so:`instanceOfBrandSettings.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfBrandSettings.copyWith(...)` or `instanceOfBrandSettings.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$BrandSettingsCWProxy get copyWith => _$BrandSettingsCWProxyImpl(this);
 }

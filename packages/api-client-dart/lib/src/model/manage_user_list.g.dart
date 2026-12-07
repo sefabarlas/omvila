@@ -9,34 +9,39 @@ part of 'manage_user_list.dart';
 abstract class _$ManageUserListCWProxy {
   ManageUserList items(List<ManageUser> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageUserList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageUserList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageUserList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageUserList call({List<ManageUser> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageUserList.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageUserList.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageUserList.copyWith(...)` or call `instanceOfManageUserList.copyWith.fieldName(value)` for a single field.
 class _$ManageUserListCWProxyImpl implements _$ManageUserListCWProxy {
   const _$ManageUserListCWProxyImpl(this._value);
 
   final ManageUserList _value;
 
   @override
-  ManageUserList items(List<ManageUser> items) => this(items: items);
+  ManageUserList items(List<ManageUser> items) => call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageUserList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageUserList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageUserList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageUserList call({Object? items = const $CopyWithPlaceholder()}) {
     return ManageUserList(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<ManageUser>,
@@ -45,7 +50,8 @@ class _$ManageUserListCWProxyImpl implements _$ManageUserListCWProxy {
 }
 
 extension $ManageUserListCopyWith on ManageUserList {
-  /// Returns a callable class that can be used as follows: `instanceOfManageUserList.copyWith(...)` or like so:`instanceOfManageUserList.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageUserList.copyWith(...)` or `instanceOfManageUserList.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageUserListCWProxy get copyWith => _$ManageUserListCWProxyImpl(this);
 }

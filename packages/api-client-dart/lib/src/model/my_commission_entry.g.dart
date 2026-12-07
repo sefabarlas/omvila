@@ -25,12 +25,14 @@ abstract class _$MyCommissionEntryCWProxy {
 
   MyCommissionEntry customerPackageId(String? customerPackageId);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyCommissionEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyCommissionEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyCommissionEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MyCommissionEntry call({
     String id,
     CommissionEntryType type,
@@ -44,53 +46,56 @@ abstract class _$MyCommissionEntryCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMyCommissionEntry.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMyCommissionEntry.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMyCommissionEntry.copyWith(...)` or call `instanceOfMyCommissionEntry.copyWith.fieldName(value)` for a single field.
 class _$MyCommissionEntryCWProxyImpl implements _$MyCommissionEntryCWProxy {
   const _$MyCommissionEntryCWProxyImpl(this._value);
 
   final MyCommissionEntry _value;
 
   @override
-  MyCommissionEntry id(String id) => this(id: id);
+  MyCommissionEntry id(String id) => call(id: id);
 
   @override
-  MyCommissionEntry type(CommissionEntryType type) => this(type: type);
+  MyCommissionEntry type(CommissionEntryType type) => call(type: type);
 
   @override
   MyCommissionEntry amountMinor(int amountMinor) =>
-      this(amountMinor: amountMinor);
+      call(amountMinor: amountMinor);
 
   @override
   MyCommissionEntry status(CommissionEntryStatus status) =>
-      this(status: status);
+      call(status: status);
 
   @override
   MyCommissionEntry occurredUtc(DateTime occurredUtc) =>
-      this(occurredUtc: occurredUtc);
+      call(occurredUtc: occurredUtc);
 
   @override
   MyCommissionEntry customerName(String customerName) =>
-      this(customerName: customerName);
+      call(customerName: customerName);
 
   @override
   MyCommissionEntry description(String description) =>
-      this(description: description);
+      call(description: description);
 
   @override
   MyCommissionEntry appointmentId(String? appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
   MyCommissionEntry customerPackageId(String? customerPackageId) =>
-      this(customerPackageId: customerPackageId);
+      call(customerPackageId: customerPackageId);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MyCommissionEntry(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MyCommissionEntry(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MyCommissionEntry(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MyCommissionEntry call({
     Object? id = const $CopyWithPlaceholder(),
     Object? type = const $CopyWithPlaceholder(),
@@ -103,31 +108,35 @@ class _$MyCommissionEntryCWProxyImpl implements _$MyCommissionEntryCWProxy {
     Object? customerPackageId = const $CopyWithPlaceholder(),
   }) {
     return MyCommissionEntry(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as CommissionEntryType,
-      amountMinor: amountMinor == const $CopyWithPlaceholder()
+      amountMinor:
+          amountMinor == const $CopyWithPlaceholder() || amountMinor == null
           ? _value.amountMinor
           // ignore: cast_nullable_to_non_nullable
           : amountMinor as int,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as CommissionEntryStatus,
-      occurredUtc: occurredUtc == const $CopyWithPlaceholder()
+      occurredUtc:
+          occurredUtc == const $CopyWithPlaceholder() || occurredUtc == null
           ? _value.occurredUtc
           // ignore: cast_nullable_to_non_nullable
           : occurredUtc as DateTime,
-      customerName: customerName == const $CopyWithPlaceholder()
+      customerName:
+          customerName == const $CopyWithPlaceholder() || customerName == null
           ? _value.customerName
           // ignore: cast_nullable_to_non_nullable
           : customerName as String,
-      description: description == const $CopyWithPlaceholder()
+      description:
+          description == const $CopyWithPlaceholder() || description == null
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
           : description as String,
@@ -144,7 +153,8 @@ class _$MyCommissionEntryCWProxyImpl implements _$MyCommissionEntryCWProxy {
 }
 
 extension $MyCommissionEntryCopyWith on MyCommissionEntry {
-  /// Returns a callable class that can be used as follows: `instanceOfMyCommissionEntry.copyWith(...)` or like so:`instanceOfMyCommissionEntry.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMyCommissionEntry.copyWith(...)` or `instanceOfMyCommissionEntry.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MyCommissionEntryCWProxy get copyWith =>
       _$MyCommissionEntryCWProxyImpl(this);

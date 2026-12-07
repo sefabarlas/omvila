@@ -21,12 +21,14 @@ abstract class _$PublicAppointmentBranchCWProxy {
 
   PublicAppointmentBranch longitude(num? longitude);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentBranch(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentBranch(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentBranch(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   PublicAppointmentBranch call({
     String id,
     String name,
@@ -38,7 +40,8 @@ abstract class _$PublicAppointmentBranchCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfPublicAppointmentBranch.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfPublicAppointmentBranch.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPublicAppointmentBranch.copyWith(...)` or call `instanceOfPublicAppointmentBranch.copyWith.fieldName(value)` for a single field.
 class _$PublicAppointmentBranchCWProxyImpl
     implements _$PublicAppointmentBranchCWProxy {
   const _$PublicAppointmentBranchCWProxyImpl(this._value);
@@ -46,35 +49,37 @@ class _$PublicAppointmentBranchCWProxyImpl
   final PublicAppointmentBranch _value;
 
   @override
-  PublicAppointmentBranch id(String id) => this(id: id);
+  PublicAppointmentBranch id(String id) => call(id: id);
 
   @override
-  PublicAppointmentBranch name(String name) => this(name: name);
+  PublicAppointmentBranch name(String name) => call(name: name);
 
   @override
   PublicAppointmentBranch addressLine(String addressLine) =>
-      this(addressLine: addressLine);
+      call(addressLine: addressLine);
 
   @override
-  PublicAppointmentBranch district(String district) => this(district: district);
+  PublicAppointmentBranch district(String district) => call(district: district);
 
   @override
-  PublicAppointmentBranch phone(String? phone) => this(phone: phone);
+  PublicAppointmentBranch phone(String? phone) => call(phone: phone);
 
   @override
-  PublicAppointmentBranch latitude(num? latitude) => this(latitude: latitude);
+  PublicAppointmentBranch latitude(num? latitude) => call(latitude: latitude);
 
   @override
   PublicAppointmentBranch longitude(num? longitude) =>
-      this(longitude: longitude);
+      call(longitude: longitude);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `PublicAppointmentBranch(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentBranch(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// PublicAppointmentBranch(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   PublicAppointmentBranch call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -85,19 +90,20 @@ class _$PublicAppointmentBranchCWProxyImpl
     Object? longitude = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointmentBranch(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      addressLine: addressLine == const $CopyWithPlaceholder()
+      addressLine:
+          addressLine == const $CopyWithPlaceholder() || addressLine == null
           ? _value.addressLine
           // ignore: cast_nullable_to_non_nullable
           : addressLine as String,
-      district: district == const $CopyWithPlaceholder()
+      district: district == const $CopyWithPlaceholder() || district == null
           ? _value.district
           // ignore: cast_nullable_to_non_nullable
           : district as String,
@@ -118,7 +124,8 @@ class _$PublicAppointmentBranchCWProxyImpl
 }
 
 extension $PublicAppointmentBranchCopyWith on PublicAppointmentBranch {
-  /// Returns a callable class that can be used as follows: `instanceOfPublicAppointmentBranch.copyWith(...)` or like so:`instanceOfPublicAppointmentBranch.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPublicAppointmentBranch.copyWith(...)` or `instanceOfPublicAppointmentBranch.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$PublicAppointmentBranchCWProxy get copyWith =>
       _$PublicAppointmentBranchCWProxyImpl(this);

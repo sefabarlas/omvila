@@ -19,12 +19,14 @@ abstract class _$ManageWaitlistCreateCWProxy {
 
   ManageWaitlistCreate note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageWaitlistCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageWaitlistCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageWaitlistCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageWaitlistCreate call({
     String branchId,
     String? brandCustomerId,
@@ -34,7 +36,8 @@ abstract class _$ManageWaitlistCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageWaitlistCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageWaitlistCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageWaitlistCreate.copyWith(...)` or call `instanceOfManageWaitlistCreate.copyWith.fieldName(value)` for a single field.
 class _$ManageWaitlistCreateCWProxyImpl
     implements _$ManageWaitlistCreateCWProxy {
   const _$ManageWaitlistCreateCWProxyImpl(this._value);
@@ -42,31 +45,33 @@ class _$ManageWaitlistCreateCWProxyImpl
   final ManageWaitlistCreate _value;
 
   @override
-  ManageWaitlistCreate branchId(String branchId) => this(branchId: branchId);
+  ManageWaitlistCreate branchId(String branchId) => call(branchId: branchId);
 
   @override
   ManageWaitlistCreate brandCustomerId(String? brandCustomerId) =>
-      this(brandCustomerId: brandCustomerId);
+      call(brandCustomerId: brandCustomerId);
 
   @override
   ManageWaitlistCreate newCustomer(
     ManageAppointmentCreateNewCustomer? newCustomer,
-  ) => this(newCustomer: newCustomer);
+  ) => call(newCustomer: newCustomer);
 
   @override
   ManageWaitlistCreate preferences(WaitlistPreferences preferences) =>
-      this(preferences: preferences);
+      call(preferences: preferences);
 
   @override
-  ManageWaitlistCreate note(String? note) => this(note: note);
+  ManageWaitlistCreate note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageWaitlistCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageWaitlistCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageWaitlistCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageWaitlistCreate call({
     Object? branchId = const $CopyWithPlaceholder(),
     Object? brandCustomerId = const $CopyWithPlaceholder(),
@@ -75,7 +80,7 @@ class _$ManageWaitlistCreateCWProxyImpl
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return ManageWaitlistCreate(
-      branchId: branchId == const $CopyWithPlaceholder()
+      branchId: branchId == const $CopyWithPlaceholder() || branchId == null
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
@@ -87,7 +92,8 @@ class _$ManageWaitlistCreateCWProxyImpl
           ? _value.newCustomer
           // ignore: cast_nullable_to_non_nullable
           : newCustomer as ManageAppointmentCreateNewCustomer?,
-      preferences: preferences == const $CopyWithPlaceholder()
+      preferences:
+          preferences == const $CopyWithPlaceholder() || preferences == null
           ? _value.preferences
           // ignore: cast_nullable_to_non_nullable
           : preferences as WaitlistPreferences,
@@ -100,7 +106,8 @@ class _$ManageWaitlistCreateCWProxyImpl
 }
 
 extension $ManageWaitlistCreateCopyWith on ManageWaitlistCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfManageWaitlistCreate.copyWith(...)` or like so:`instanceOfManageWaitlistCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageWaitlistCreate.copyWith(...)` or `instanceOfManageWaitlistCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageWaitlistCreateCWProxy get copyWith =>
       _$ManageWaitlistCreateCWProxyImpl(this);

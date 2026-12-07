@@ -17,12 +17,14 @@ abstract class _$ManageCancelRequestCWProxy {
 
   ManageCancelRequest offerToWaitlist(bool? offerToWaitlist);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCancelRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCancelRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCancelRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageCancelRequest call({
     ManageCancelRequestReasonEnum reason,
     String? note,
@@ -32,7 +34,8 @@ abstract class _$ManageCancelRequestCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageCancelRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageCancelRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageCancelRequest.copyWith(...)` or call `instanceOfManageCancelRequest.copyWith.fieldName(value)` for a single field.
 class _$ManageCancelRequestCWProxyImpl implements _$ManageCancelRequestCWProxy {
   const _$ManageCancelRequestCWProxyImpl(this._value);
 
@@ -40,30 +43,32 @@ class _$ManageCancelRequestCWProxyImpl implements _$ManageCancelRequestCWProxy {
 
   @override
   ManageCancelRequest reason(ManageCancelRequestReasonEnum reason) =>
-      this(reason: reason);
+      call(reason: reason);
 
   @override
-  ManageCancelRequest note(String? note) => this(note: note);
+  ManageCancelRequest note(String? note) => call(note: note);
 
   @override
   ManageCancelRequest scope(ManageCancelRequestScopeEnum? scope) =>
-      this(scope: scope);
+      call(scope: scope);
 
   @override
   ManageCancelRequest notifyCustomer(bool? notifyCustomer) =>
-      this(notifyCustomer: notifyCustomer);
+      call(notifyCustomer: notifyCustomer);
 
   @override
   ManageCancelRequest offerToWaitlist(bool? offerToWaitlist) =>
-      this(offerToWaitlist: offerToWaitlist);
+      call(offerToWaitlist: offerToWaitlist);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageCancelRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCancelRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageCancelRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageCancelRequest call({
     Object? reason = const $CopyWithPlaceholder(),
     Object? note = const $CopyWithPlaceholder(),
@@ -72,7 +77,7 @@ class _$ManageCancelRequestCWProxyImpl implements _$ManageCancelRequestCWProxy {
     Object? offerToWaitlist = const $CopyWithPlaceholder(),
   }) {
     return ManageCancelRequest(
-      reason: reason == const $CopyWithPlaceholder()
+      reason: reason == const $CopyWithPlaceholder() || reason == null
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as ManageCancelRequestReasonEnum,
@@ -97,7 +102,8 @@ class _$ManageCancelRequestCWProxyImpl implements _$ManageCancelRequestCWProxy {
 }
 
 extension $ManageCancelRequestCopyWith on ManageCancelRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfManageCancelRequest.copyWith(...)` or like so:`instanceOfManageCancelRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageCancelRequest.copyWith(...)` or `instanceOfManageCancelRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageCancelRequestCWProxy get copyWith =>
       _$ManageCancelRequestCWProxyImpl(this);

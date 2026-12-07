@@ -23,12 +23,14 @@ abstract class _$CommissionReportRowCWProxy {
 
   CommissionReportRow totalCommissionMinor(int totalCommissionMinor);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CommissionReportRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommissionReportRow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CommissionReportRow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CommissionReportRow call({
     String staffId,
     String staffName,
@@ -41,49 +43,52 @@ abstract class _$CommissionReportRowCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCommissionReportRow.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCommissionReportRow.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCommissionReportRow.copyWith(...)` or call `instanceOfCommissionReportRow.copyWith.fieldName(value)` for a single field.
 class _$CommissionReportRowCWProxyImpl implements _$CommissionReportRowCWProxy {
   const _$CommissionReportRowCWProxyImpl(this._value);
 
   final CommissionReportRow _value;
 
   @override
-  CommissionReportRow staffId(String staffId) => this(staffId: staffId);
+  CommissionReportRow staffId(String staffId) => call(staffId: staffId);
 
   @override
-  CommissionReportRow staffName(String staffName) => this(staffName: staffName);
+  CommissionReportRow staffName(String staffName) => call(staffName: staffName);
 
   @override
   CommissionReportRow appointmentCount(int appointmentCount) =>
-      this(appointmentCount: appointmentCount);
+      call(appointmentCount: appointmentCount);
 
   @override
   CommissionReportRow serviceRevenueMinor(int serviceRevenueMinor) =>
-      this(serviceRevenueMinor: serviceRevenueMinor);
+      call(serviceRevenueMinor: serviceRevenueMinor);
 
   @override
   CommissionReportRow serviceCommissionPercent(num? serviceCommissionPercent) =>
-      this(serviceCommissionPercent: serviceCommissionPercent);
+      call(serviceCommissionPercent: serviceCommissionPercent);
 
   @override
   CommissionReportRow serviceCommissionMinor(int serviceCommissionMinor) =>
-      this(serviceCommissionMinor: serviceCommissionMinor);
+      call(serviceCommissionMinor: serviceCommissionMinor);
 
   @override
   CommissionReportRow saleCommissionMinor(int saleCommissionMinor) =>
-      this(saleCommissionMinor: saleCommissionMinor);
+      call(saleCommissionMinor: saleCommissionMinor);
 
   @override
   CommissionReportRow totalCommissionMinor(int totalCommissionMinor) =>
-      this(totalCommissionMinor: totalCommissionMinor);
+      call(totalCommissionMinor: totalCommissionMinor);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CommissionReportRow(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommissionReportRow(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CommissionReportRow(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CommissionReportRow call({
     Object? staffId = const $CopyWithPlaceholder(),
     Object? staffName = const $CopyWithPlaceholder(),
@@ -95,19 +100,23 @@ class _$CommissionReportRowCWProxyImpl implements _$CommissionReportRowCWProxy {
     Object? totalCommissionMinor = const $CopyWithPlaceholder(),
   }) {
     return CommissionReportRow(
-      staffId: staffId == const $CopyWithPlaceholder()
+      staffId: staffId == const $CopyWithPlaceholder() || staffId == null
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String,
-      staffName: staffName == const $CopyWithPlaceholder()
+      staffName: staffName == const $CopyWithPlaceholder() || staffName == null
           ? _value.staffName
           // ignore: cast_nullable_to_non_nullable
           : staffName as String,
-      appointmentCount: appointmentCount == const $CopyWithPlaceholder()
+      appointmentCount:
+          appointmentCount == const $CopyWithPlaceholder() ||
+              appointmentCount == null
           ? _value.appointmentCount
           // ignore: cast_nullable_to_non_nullable
           : appointmentCount as int,
-      serviceRevenueMinor: serviceRevenueMinor == const $CopyWithPlaceholder()
+      serviceRevenueMinor:
+          serviceRevenueMinor == const $CopyWithPlaceholder() ||
+              serviceRevenueMinor == null
           ? _value.serviceRevenueMinor
           // ignore: cast_nullable_to_non_nullable
           : serviceRevenueMinor as int,
@@ -117,15 +126,20 @@ class _$CommissionReportRowCWProxyImpl implements _$CommissionReportRowCWProxy {
           // ignore: cast_nullable_to_non_nullable
           : serviceCommissionPercent as num?,
       serviceCommissionMinor:
-          serviceCommissionMinor == const $CopyWithPlaceholder()
+          serviceCommissionMinor == const $CopyWithPlaceholder() ||
+              serviceCommissionMinor == null
           ? _value.serviceCommissionMinor
           // ignore: cast_nullable_to_non_nullable
           : serviceCommissionMinor as int,
-      saleCommissionMinor: saleCommissionMinor == const $CopyWithPlaceholder()
+      saleCommissionMinor:
+          saleCommissionMinor == const $CopyWithPlaceholder() ||
+              saleCommissionMinor == null
           ? _value.saleCommissionMinor
           // ignore: cast_nullable_to_non_nullable
           : saleCommissionMinor as int,
-      totalCommissionMinor: totalCommissionMinor == const $CopyWithPlaceholder()
+      totalCommissionMinor:
+          totalCommissionMinor == const $CopyWithPlaceholder() ||
+              totalCommissionMinor == null
           ? _value.totalCommissionMinor
           // ignore: cast_nullable_to_non_nullable
           : totalCommissionMinor as int,
@@ -134,7 +148,8 @@ class _$CommissionReportRowCWProxyImpl implements _$CommissionReportRowCWProxy {
 }
 
 extension $CommissionReportRowCopyWith on CommissionReportRow {
-  /// Returns a callable class that can be used as follows: `instanceOfCommissionReportRow.copyWith(...)` or like so:`instanceOfCommissionReportRow.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCommissionReportRow.copyWith(...)` or `instanceOfCommissionReportRow.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CommissionReportRowCWProxy get copyWith =>
       _$CommissionReportRowCWProxyImpl(this);

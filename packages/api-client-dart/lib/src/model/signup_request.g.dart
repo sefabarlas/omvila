@@ -19,12 +19,14 @@ abstract class _$SignupRequestCWProxy {
 
   SignupRequest privacyNoticeVersion(String privacyNoticeVersion);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SignupRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SignupRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SignupRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   SignupRequest call({
     String signupToken,
     String businessName,
@@ -35,7 +37,8 @@ abstract class _$SignupRequestCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfSignupRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfSignupRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSignupRequest.copyWith(...)` or call `instanceOfSignupRequest.copyWith.fieldName(value)` for a single field.
 class _$SignupRequestCWProxyImpl implements _$SignupRequestCWProxy {
   const _$SignupRequestCWProxyImpl(this._value);
 
@@ -43,35 +46,37 @@ class _$SignupRequestCWProxyImpl implements _$SignupRequestCWProxy {
 
   @override
   SignupRequest signupToken(String signupToken) =>
-      this(signupToken: signupToken);
+      call(signupToken: signupToken);
 
   @override
   SignupRequest businessName(String businessName) =>
-      this(businessName: businessName);
+      call(businessName: businessName);
 
   @override
   SignupRequest industryCode(IndustryCode industryCode) =>
-      this(industryCode: industryCode);
+      call(industryCode: industryCode);
 
   @override
   SignupRequest ownerFullName(String? ownerFullName) =>
-      this(ownerFullName: ownerFullName);
+      call(ownerFullName: ownerFullName);
 
   @override
   SignupRequest acceptedTerms(bool acceptedTerms) =>
-      this(acceptedTerms: acceptedTerms);
+      call(acceptedTerms: acceptedTerms);
 
   @override
   SignupRequest privacyNoticeVersion(String privacyNoticeVersion) =>
-      this(privacyNoticeVersion: privacyNoticeVersion);
+      call(privacyNoticeVersion: privacyNoticeVersion);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `SignupRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SignupRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// SignupRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   SignupRequest call({
     Object? signupToken = const $CopyWithPlaceholder(),
     Object? businessName = const $CopyWithPlaceholder(),
@@ -81,15 +86,18 @@ class _$SignupRequestCWProxyImpl implements _$SignupRequestCWProxy {
     Object? privacyNoticeVersion = const $CopyWithPlaceholder(),
   }) {
     return SignupRequest(
-      signupToken: signupToken == const $CopyWithPlaceholder()
+      signupToken:
+          signupToken == const $CopyWithPlaceholder() || signupToken == null
           ? _value.signupToken
           // ignore: cast_nullable_to_non_nullable
           : signupToken as String,
-      businessName: businessName == const $CopyWithPlaceholder()
+      businessName:
+          businessName == const $CopyWithPlaceholder() || businessName == null
           ? _value.businessName
           // ignore: cast_nullable_to_non_nullable
           : businessName as String,
-      industryCode: industryCode == const $CopyWithPlaceholder()
+      industryCode:
+          industryCode == const $CopyWithPlaceholder() || industryCode == null
           ? _value.industryCode
           // ignore: cast_nullable_to_non_nullable
           : industryCode as IndustryCode,
@@ -97,11 +105,14 @@ class _$SignupRequestCWProxyImpl implements _$SignupRequestCWProxy {
           ? _value.ownerFullName
           // ignore: cast_nullable_to_non_nullable
           : ownerFullName as String?,
-      acceptedTerms: acceptedTerms == const $CopyWithPlaceholder()
+      acceptedTerms:
+          acceptedTerms == const $CopyWithPlaceholder() || acceptedTerms == null
           ? _value.acceptedTerms
           // ignore: cast_nullable_to_non_nullable
           : acceptedTerms as bool,
-      privacyNoticeVersion: privacyNoticeVersion == const $CopyWithPlaceholder()
+      privacyNoticeVersion:
+          privacyNoticeVersion == const $CopyWithPlaceholder() ||
+              privacyNoticeVersion == null
           ? _value.privacyNoticeVersion
           // ignore: cast_nullable_to_non_nullable
           : privacyNoticeVersion as String,
@@ -110,7 +121,8 @@ class _$SignupRequestCWProxyImpl implements _$SignupRequestCWProxy {
 }
 
 extension $SignupRequestCopyWith on SignupRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfSignupRequest.copyWith(...)` or like so:`instanceOfSignupRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSignupRequest.copyWith(...)` or `instanceOfSignupRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$SignupRequestCWProxy get copyWith => _$SignupRequestCWProxyImpl(this);
 }

@@ -11,16 +11,19 @@ abstract class _$ManageSessionSmsCreditsCWProxy {
 
   ManageSessionSmsCredits isLow(bool isLow);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSessionSmsCredits(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionSmsCredits(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSessionSmsCredits(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageSessionSmsCredits call({int balance, bool isLow});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageSessionSmsCredits.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageSessionSmsCredits.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageSessionSmsCredits.copyWith(...)` or call `instanceOfManageSessionSmsCredits.copyWith.fieldName(value)` for a single field.
 class _$ManageSessionSmsCreditsCWProxyImpl
     implements _$ManageSessionSmsCreditsCWProxy {
   const _$ManageSessionSmsCreditsCWProxyImpl(this._value);
@@ -28,28 +31,30 @@ class _$ManageSessionSmsCreditsCWProxyImpl
   final ManageSessionSmsCredits _value;
 
   @override
-  ManageSessionSmsCredits balance(int balance) => this(balance: balance);
+  ManageSessionSmsCredits balance(int balance) => call(balance: balance);
 
   @override
-  ManageSessionSmsCredits isLow(bool isLow) => this(isLow: isLow);
+  ManageSessionSmsCredits isLow(bool isLow) => call(isLow: isLow);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageSessionSmsCredits(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionSmsCredits(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageSessionSmsCredits(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageSessionSmsCredits call({
     Object? balance = const $CopyWithPlaceholder(),
     Object? isLow = const $CopyWithPlaceholder(),
   }) {
     return ManageSessionSmsCredits(
-      balance: balance == const $CopyWithPlaceholder()
+      balance: balance == const $CopyWithPlaceholder() || balance == null
           ? _value.balance
           // ignore: cast_nullable_to_non_nullable
           : balance as int,
-      isLow: isLow == const $CopyWithPlaceholder()
+      isLow: isLow == const $CopyWithPlaceholder() || isLow == null
           ? _value.isLow
           // ignore: cast_nullable_to_non_nullable
           : isLow as bool,
@@ -58,7 +63,8 @@ class _$ManageSessionSmsCreditsCWProxyImpl
 }
 
 extension $ManageSessionSmsCreditsCopyWith on ManageSessionSmsCredits {
-  /// Returns a callable class that can be used as follows: `instanceOfManageSessionSmsCredits.copyWith(...)` or like so:`instanceOfManageSessionSmsCredits.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageSessionSmsCredits.copyWith(...)` or `instanceOfManageSessionSmsCredits.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageSessionSmsCreditsCWProxy get copyWith =>
       _$ManageSessionSmsCreditsCWProxyImpl(this);

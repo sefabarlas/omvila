@@ -9,34 +9,39 @@ part of 'me_otp_request.dart';
 abstract class _$MeOtpRequestCWProxy {
   MeOtpRequest phone(String phone);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeOtpRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeOtpRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeOtpRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeOtpRequest call({String phone});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeOtpRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeOtpRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeOtpRequest.copyWith(...)` or call `instanceOfMeOtpRequest.copyWith.fieldName(value)` for a single field.
 class _$MeOtpRequestCWProxyImpl implements _$MeOtpRequestCWProxy {
   const _$MeOtpRequestCWProxyImpl(this._value);
 
   final MeOtpRequest _value;
 
   @override
-  MeOtpRequest phone(String phone) => this(phone: phone);
+  MeOtpRequest phone(String phone) => call(phone: phone);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeOtpRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeOtpRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeOtpRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeOtpRequest call({Object? phone = const $CopyWithPlaceholder()}) {
     return MeOtpRequest(
-      phone: phone == const $CopyWithPlaceholder()
+      phone: phone == const $CopyWithPlaceholder() || phone == null
           ? _value.phone
           // ignore: cast_nullable_to_non_nullable
           : phone as String,
@@ -45,7 +50,8 @@ class _$MeOtpRequestCWProxyImpl implements _$MeOtpRequestCWProxy {
 }
 
 extension $MeOtpRequestCopyWith on MeOtpRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfMeOtpRequest.copyWith(...)` or like so:`instanceOfMeOtpRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeOtpRequest.copyWith(...)` or `instanceOfMeOtpRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeOtpRequestCWProxy get copyWith => _$MeOtpRequestCWProxyImpl(this);
 }

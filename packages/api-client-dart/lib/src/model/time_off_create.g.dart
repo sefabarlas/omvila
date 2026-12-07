@@ -21,12 +21,14 @@ abstract class _$TimeOffCreateCWProxy {
 
   TimeOffCreate note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeOffCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeOffCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeOffCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   TimeOffCreate call({
     TimeOffCreateTypeEnum type,
     bool isAllDay,
@@ -38,40 +40,43 @@ abstract class _$TimeOffCreateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfTimeOffCreate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfTimeOffCreate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfTimeOffCreate.copyWith(...)` or call `instanceOfTimeOffCreate.copyWith.fieldName(value)` for a single field.
 class _$TimeOffCreateCWProxyImpl implements _$TimeOffCreateCWProxy {
   const _$TimeOffCreateCWProxyImpl(this._value);
 
   final TimeOffCreate _value;
 
   @override
-  TimeOffCreate type(TimeOffCreateTypeEnum type) => this(type: type);
+  TimeOffCreate type(TimeOffCreateTypeEnum type) => call(type: type);
 
   @override
-  TimeOffCreate isAllDay(bool isAllDay) => this(isAllDay: isAllDay);
+  TimeOffCreate isAllDay(bool isAllDay) => call(isAllDay: isAllDay);
 
   @override
-  TimeOffCreate fromDate(DateTime? fromDate) => this(fromDate: fromDate);
+  TimeOffCreate fromDate(DateTime? fromDate) => call(fromDate: fromDate);
 
   @override
-  TimeOffCreate toDate(DateTime? toDate) => this(toDate: toDate);
+  TimeOffCreate toDate(DateTime? toDate) => call(toDate: toDate);
 
   @override
-  TimeOffCreate startUtc(DateTime? startUtc) => this(startUtc: startUtc);
+  TimeOffCreate startUtc(DateTime? startUtc) => call(startUtc: startUtc);
 
   @override
-  TimeOffCreate endUtc(DateTime? endUtc) => this(endUtc: endUtc);
+  TimeOffCreate endUtc(DateTime? endUtc) => call(endUtc: endUtc);
 
   @override
-  TimeOffCreate note(String? note) => this(note: note);
+  TimeOffCreate note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `TimeOffCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TimeOffCreate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// TimeOffCreate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   TimeOffCreate call({
     Object? type = const $CopyWithPlaceholder(),
     Object? isAllDay = const $CopyWithPlaceholder(),
@@ -82,11 +87,11 @@ class _$TimeOffCreateCWProxyImpl implements _$TimeOffCreateCWProxy {
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return TimeOffCreate(
-      type: type == const $CopyWithPlaceholder()
+      type: type == const $CopyWithPlaceholder() || type == null
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as TimeOffCreateTypeEnum,
-      isAllDay: isAllDay == const $CopyWithPlaceholder()
+      isAllDay: isAllDay == const $CopyWithPlaceholder() || isAllDay == null
           ? _value.isAllDay
           // ignore: cast_nullable_to_non_nullable
           : isAllDay as bool,
@@ -115,7 +120,8 @@ class _$TimeOffCreateCWProxyImpl implements _$TimeOffCreateCWProxy {
 }
 
 extension $TimeOffCreateCopyWith on TimeOffCreate {
-  /// Returns a callable class that can be used as follows: `instanceOfTimeOffCreate.copyWith(...)` or like so:`instanceOfTimeOffCreate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfTimeOffCreate.copyWith(...)` or `instanceOfTimeOffCreate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$TimeOffCreateCWProxy get copyWith => _$TimeOffCreateCWProxyImpl(this);
 }

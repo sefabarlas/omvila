@@ -37,8 +37,8 @@ melos:
       description: Testler (test klasörü olan paketler)
       # Paketler sırayla: üç paketin testleri aynı anda koşunca CI makinesinin
       # belleği yetmiyor, makine kapanıyor ("runner has received a shutdown signal").
-      run: flutter test --no-pub
       exec:
+        command: flutter test --no-pub
         concurrency: 1
       packageFilters:
         dirExists: test
@@ -47,8 +47,8 @@ melos:
     # (`--show-test-device` bu gizli aygıtı görünür yapar). Prism yalnız IPv4 dinler; adres 127.0.0.1 (başka adres: PRISM_URL).
     integration:
       description: Uçtan uca akışlar (Prism mock, flutter_tester)
-      run: flutter --show-test-device test integration_test --no-pub -d flutter-tester --dart-define=API_URL=${PRISM_URL:-http://127.0.0.1:4010}
       exec:
+        command: flutter --show-test-device test integration_test --no-pub -d flutter-tester --dart-define=API_URL=${PRISM_URL:-http://127.0.0.1:4010}
         concurrency: 1
       packageFilters:
         dirExists: integration_test

@@ -21,12 +21,14 @@ abstract class _$NotificationSettingsUpdateCWProxy {
     List<NotificationSettingsUpdateTemplatesInner>? templates,
   );
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationSettingsUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationSettingsUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationSettingsUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   NotificationSettingsUpdate call({
     Set<int> reminderOffsetsMinutes,
     bool reviewInviteEnabled,
@@ -35,7 +37,8 @@ abstract class _$NotificationSettingsUpdateCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfNotificationSettingsUpdate.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfNotificationSettingsUpdate.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfNotificationSettingsUpdate.copyWith(...)` or call `instanceOfNotificationSettingsUpdate.copyWith.fieldName(value)` for a single field.
 class _$NotificationSettingsUpdateCWProxyImpl
     implements _$NotificationSettingsUpdateCWProxy {
   const _$NotificationSettingsUpdateCWProxyImpl(this._value);
@@ -45,29 +48,31 @@ class _$NotificationSettingsUpdateCWProxyImpl
   @override
   NotificationSettingsUpdate reminderOffsetsMinutes(
     Set<int> reminderOffsetsMinutes,
-  ) => this(reminderOffsetsMinutes: reminderOffsetsMinutes);
+  ) => call(reminderOffsetsMinutes: reminderOffsetsMinutes);
 
   @override
   NotificationSettingsUpdate reviewInviteEnabled(bool reviewInviteEnabled) =>
-      this(reviewInviteEnabled: reviewInviteEnabled);
+      call(reviewInviteEnabled: reviewInviteEnabled);
 
   @override
   NotificationSettingsUpdate weeklySummaryEmailEnabled(
     bool? weeklySummaryEmailEnabled,
-  ) => this(weeklySummaryEmailEnabled: weeklySummaryEmailEnabled);
+  ) => call(weeklySummaryEmailEnabled: weeklySummaryEmailEnabled);
 
   @override
   NotificationSettingsUpdate templates(
     List<NotificationSettingsUpdateTemplatesInner>? templates,
-  ) => this(templates: templates);
+  ) => call(templates: templates);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `NotificationSettingsUpdate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationSettingsUpdate(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// NotificationSettingsUpdate(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   NotificationSettingsUpdate call({
     Object? reminderOffsetsMinutes = const $CopyWithPlaceholder(),
     Object? reviewInviteEnabled = const $CopyWithPlaceholder(),
@@ -76,11 +81,14 @@ class _$NotificationSettingsUpdateCWProxyImpl
   }) {
     return NotificationSettingsUpdate(
       reminderOffsetsMinutes:
-          reminderOffsetsMinutes == const $CopyWithPlaceholder()
+          reminderOffsetsMinutes == const $CopyWithPlaceholder() ||
+              reminderOffsetsMinutes == null
           ? _value.reminderOffsetsMinutes
           // ignore: cast_nullable_to_non_nullable
           : reminderOffsetsMinutes as Set<int>,
-      reviewInviteEnabled: reviewInviteEnabled == const $CopyWithPlaceholder()
+      reviewInviteEnabled:
+          reviewInviteEnabled == const $CopyWithPlaceholder() ||
+              reviewInviteEnabled == null
           ? _value.reviewInviteEnabled
           // ignore: cast_nullable_to_non_nullable
           : reviewInviteEnabled as bool,
@@ -98,7 +106,8 @@ class _$NotificationSettingsUpdateCWProxyImpl
 }
 
 extension $NotificationSettingsUpdateCopyWith on NotificationSettingsUpdate {
-  /// Returns a callable class that can be used as follows: `instanceOfNotificationSettingsUpdate.copyWith(...)` or like so:`instanceOfNotificationSettingsUpdate.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfNotificationSettingsUpdate.copyWith(...)` or `instanceOfNotificationSettingsUpdate.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$NotificationSettingsUpdateCWProxy get copyWith =>
       _$NotificationSettingsUpdateCWProxyImpl(this);

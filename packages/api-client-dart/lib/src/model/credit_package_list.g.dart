@@ -9,34 +9,39 @@ part of 'credit_package_list.dart';
 abstract class _$CreditPackageListCWProxy {
   CreditPackageList items(List<CreditPackage> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CreditPackageList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreditPackageList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CreditPackageList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CreditPackageList call({List<CreditPackage> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCreditPackageList.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCreditPackageList.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCreditPackageList.copyWith(...)` or call `instanceOfCreditPackageList.copyWith.fieldName(value)` for a single field.
 class _$CreditPackageListCWProxyImpl implements _$CreditPackageListCWProxy {
   const _$CreditPackageListCWProxyImpl(this._value);
 
   final CreditPackageList _value;
 
   @override
-  CreditPackageList items(List<CreditPackage> items) => this(items: items);
+  CreditPackageList items(List<CreditPackage> items) => call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CreditPackageList(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreditPackageList(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CreditPackageList(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CreditPackageList call({Object? items = const $CopyWithPlaceholder()}) {
     return CreditPackageList(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<CreditPackage>,
@@ -45,7 +50,8 @@ class _$CreditPackageListCWProxyImpl implements _$CreditPackageListCWProxy {
 }
 
 extension $CreditPackageListCopyWith on CreditPackageList {
-  /// Returns a callable class that can be used as follows: `instanceOfCreditPackageList.copyWith(...)` or like so:`instanceOfCreditPackageList.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCreditPackageList.copyWith(...)` or `instanceOfCreditPackageList.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CreditPackageListCWProxy get copyWith =>
       _$CreditPackageListCWProxyImpl(this);

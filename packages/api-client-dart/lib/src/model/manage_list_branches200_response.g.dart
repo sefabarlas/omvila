@@ -9,16 +9,19 @@ part of 'manage_list_branches200_response.dart';
 abstract class _$ManageListBranches200ResponseCWProxy {
   ManageListBranches200Response items(List<Branch> items);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageListBranches200Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageListBranches200Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageListBranches200Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   ManageListBranches200Response call({List<Branch> items});
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfManageListBranches200Response.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfManageListBranches200Response.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfManageListBranches200Response.copyWith(...)` or call `instanceOfManageListBranches200Response.copyWith.fieldName(value)` for a single field.
 class _$ManageListBranches200ResponseCWProxyImpl
     implements _$ManageListBranches200ResponseCWProxy {
   const _$ManageListBranches200ResponseCWProxyImpl(this._value);
@@ -26,20 +29,22 @@ class _$ManageListBranches200ResponseCWProxyImpl
   final ManageListBranches200Response _value;
 
   @override
-  ManageListBranches200Response items(List<Branch> items) => this(items: items);
+  ManageListBranches200Response items(List<Branch> items) => call(items: items);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageListBranches200Response(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageListBranches200Response(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// ManageListBranches200Response(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   ManageListBranches200Response call({
     Object? items = const $CopyWithPlaceholder(),
   }) {
     return ManageListBranches200Response(
-      items: items == const $CopyWithPlaceholder()
+      items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<Branch>,
@@ -49,7 +54,8 @@ class _$ManageListBranches200ResponseCWProxyImpl
 
 extension $ManageListBranches200ResponseCopyWith
     on ManageListBranches200Response {
-  /// Returns a callable class that can be used as follows: `instanceOfManageListBranches200Response.copyWith(...)` or like so:`instanceOfManageListBranches200Response.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfManageListBranches200Response.copyWith(...)` or `instanceOfManageListBranches200Response.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$ManageListBranches200ResponseCWProxy get copyWith =>
       _$ManageListBranches200ResponseCWProxyImpl(this);

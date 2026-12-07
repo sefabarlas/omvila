@@ -31,12 +31,14 @@ abstract class _$MeBrandCWProxy {
 
   MeBrand activePackages(List<MeBrandPackageBadge> activePackages);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   MeBrand call({
     String id,
     String name,
@@ -53,58 +55,61 @@ abstract class _$MeBrandCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfMeBrand.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfMeBrand.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMeBrand.copyWith(...)` or call `instanceOfMeBrand.copyWith.fieldName(value)` for a single field.
 class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
   const _$MeBrandCWProxyImpl(this._value);
 
   final MeBrand _value;
 
   @override
-  MeBrand id(String id) => this(id: id);
+  MeBrand id(String id) => call(id: id);
 
   @override
-  MeBrand name(String name) => this(name: name);
+  MeBrand name(String name) => call(name: name);
 
   @override
-  MeBrand slug(String slug) => this(slug: slug);
+  MeBrand slug(String slug) => call(slug: slug);
 
   @override
-  MeBrand logoUrl(String? logoUrl) => this(logoUrl: logoUrl);
+  MeBrand logoUrl(String? logoUrl) => call(logoUrl: logoUrl);
 
   @override
   MeBrand coverColor(MeBrandCoverColorEnum coverColor) =>
-      this(coverColor: coverColor);
+      call(coverColor: coverColor);
 
   @override
   MeBrand bookingEnabled(bool bookingEnabled) =>
-      this(bookingEnabled: bookingEnabled);
+      call(bookingEnabled: bookingEnabled);
 
   @override
-  MeBrand hasBooked(bool hasBooked) => this(hasBooked: hasBooked);
+  MeBrand hasBooked(bool hasBooked) => call(hasBooked: hasBooked);
 
   @override
-  MeBrand savedUtc(DateTime? savedUtc) => this(savedUtc: savedUtc);
+  MeBrand savedUtc(DateTime? savedUtc) => call(savedUtc: savedUtc);
 
   @override
-  MeBrand lastVisitOn(DateTime? lastVisitOn) => this(lastVisitOn: lastVisitOn);
+  MeBrand lastVisitOn(DateTime? lastVisitOn) => call(lastVisitOn: lastVisitOn);
 
   @override
-  MeBrand lastStaffId(String? lastStaffId) => this(lastStaffId: lastStaffId);
+  MeBrand lastStaffId(String? lastStaffId) => call(lastStaffId: lastStaffId);
 
   @override
-  MeBrand branches(List<MeBranchRef> branches) => this(branches: branches);
+  MeBrand branches(List<MeBranchRef> branches) => call(branches: branches);
 
   @override
   MeBrand activePackages(List<MeBrandPackageBadge> activePackages) =>
-      this(activePackages: activePackages);
+      call(activePackages: activePackages);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `MeBrand(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MeBrand(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// MeBrand(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   MeBrand call({
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
@@ -120,15 +125,15 @@ class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
     Object? activePackages = const $CopyWithPlaceholder(),
   }) {
     return MeBrand(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
-      name: name == const $CopyWithPlaceholder()
+      name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
           : name as String,
-      slug: slug == const $CopyWithPlaceholder()
+      slug: slug == const $CopyWithPlaceholder() || slug == null
           ? _value.slug
           // ignore: cast_nullable_to_non_nullable
           : slug as String,
@@ -136,15 +141,18 @@ class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
           ? _value.logoUrl
           // ignore: cast_nullable_to_non_nullable
           : logoUrl as String?,
-      coverColor: coverColor == const $CopyWithPlaceholder()
+      coverColor:
+          coverColor == const $CopyWithPlaceholder() || coverColor == null
           ? _value.coverColor
           // ignore: cast_nullable_to_non_nullable
           : coverColor as MeBrandCoverColorEnum,
-      bookingEnabled: bookingEnabled == const $CopyWithPlaceholder()
+      bookingEnabled:
+          bookingEnabled == const $CopyWithPlaceholder() ||
+              bookingEnabled == null
           ? _value.bookingEnabled
           // ignore: cast_nullable_to_non_nullable
           : bookingEnabled as bool,
-      hasBooked: hasBooked == const $CopyWithPlaceholder()
+      hasBooked: hasBooked == const $CopyWithPlaceholder() || hasBooked == null
           ? _value.hasBooked
           // ignore: cast_nullable_to_non_nullable
           : hasBooked as bool,
@@ -160,11 +168,13 @@ class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
           ? _value.lastStaffId
           // ignore: cast_nullable_to_non_nullable
           : lastStaffId as String?,
-      branches: branches == const $CopyWithPlaceholder()
+      branches: branches == const $CopyWithPlaceholder() || branches == null
           ? _value.branches
           // ignore: cast_nullable_to_non_nullable
           : branches as List<MeBranchRef>,
-      activePackages: activePackages == const $CopyWithPlaceholder()
+      activePackages:
+          activePackages == const $CopyWithPlaceholder() ||
+              activePackages == null
           ? _value.activePackages
           // ignore: cast_nullable_to_non_nullable
           : activePackages as List<MeBrandPackageBadge>,
@@ -173,7 +183,8 @@ class _$MeBrandCWProxyImpl implements _$MeBrandCWProxy {
 }
 
 extension $MeBrandCopyWith on MeBrand {
-  /// Returns a callable class that can be used as follows: `instanceOfMeBrand.copyWith(...)` or like so:`instanceOfMeBrand.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMeBrand.copyWith(...)` or `instanceOfMeBrand.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$MeBrandCWProxy get copyWith => _$MeBrandCWProxyImpl(this);
 }

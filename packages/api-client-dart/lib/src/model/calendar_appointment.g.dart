@@ -37,12 +37,14 @@ abstract class _$CalendarAppointmentCWProxy {
 
   CalendarAppointment segments(List<SegmentView> segments);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarAppointment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarAppointment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarAppointment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CalendarAppointment call({
     String appointmentId,
     String itemId,
@@ -62,7 +64,8 @@ abstract class _$CalendarAppointmentCWProxy {
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCalendarAppointment.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCalendarAppointment.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCalendarAppointment.copyWith(...)` or call `instanceOfCalendarAppointment.copyWith.fieldName(value)` for a single field.
 class _$CalendarAppointmentCWProxyImpl implements _$CalendarAppointmentCWProxy {
   const _$CalendarAppointmentCWProxyImpl(this._value);
 
@@ -70,66 +73,68 @@ class _$CalendarAppointmentCWProxyImpl implements _$CalendarAppointmentCWProxy {
 
   @override
   CalendarAppointment appointmentId(String appointmentId) =>
-      this(appointmentId: appointmentId);
+      call(appointmentId: appointmentId);
 
   @override
-  CalendarAppointment itemId(String itemId) => this(itemId: itemId);
+  CalendarAppointment itemId(String itemId) => call(itemId: itemId);
 
   @override
-  CalendarAppointment staffId(String? staffId) => this(staffId: staffId);
+  CalendarAppointment staffId(String? staffId) => call(staffId: staffId);
 
   @override
-  CalendarAppointment startUtc(DateTime startUtc) => this(startUtc: startUtc);
+  CalendarAppointment startUtc(DateTime startUtc) => call(startUtc: startUtc);
 
   @override
-  CalendarAppointment endUtc(DateTime endUtc) => this(endUtc: endUtc);
+  CalendarAppointment endUtc(DateTime endUtc) => call(endUtc: endUtc);
 
   @override
-  CalendarAppointment status(AppointmentStatus status) => this(status: status);
+  CalendarAppointment status(AppointmentStatus status) => call(status: status);
 
   @override
   CalendarAppointment displayStatus(DisplayStatus displayStatus) =>
-      this(displayStatus: displayStatus);
+      call(displayStatus: displayStatus);
 
   @override
   CalendarAppointment customerName(String customerName) =>
-      this(customerName: customerName);
+      call(customerName: customerName);
 
   @override
   CalendarAppointment serviceName(String serviceName) =>
-      this(serviceName: serviceName);
+      call(serviceName: serviceName);
 
   @override
   CalendarAppointment isNewCustomer(bool? isNewCustomer) =>
-      this(isNewCustomer: isNewCustomer);
+      call(isNewCustomer: isNewCustomer);
 
   @override
   CalendarAppointment isRecurring(bool isRecurring) =>
-      this(isRecurring: isRecurring);
+      call(isRecurring: isRecurring);
 
   @override
   CalendarAppointment holdExpiresUtc(DateTime? holdExpiresUtc) =>
-      this(holdExpiresUtc: holdExpiresUtc);
+      call(holdExpiresUtc: holdExpiresUtc);
 
   @override
   CalendarAppointment depositStatus(DepositStatus? depositStatus) =>
-      this(depositStatus: depositStatus);
+      call(depositStatus: depositStatus);
 
   @override
   CalendarAppointment depositAmount(Money? depositAmount) =>
-      this(depositAmount: depositAmount);
+      call(depositAmount: depositAmount);
 
   @override
   CalendarAppointment segments(List<SegmentView> segments) =>
-      this(segments: segments);
+      call(segments: segments);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CalendarAppointment(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CalendarAppointment(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CalendarAppointment(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CalendarAppointment call({
     Object? appointmentId = const $CopyWithPlaceholder(),
     Object? itemId = const $CopyWithPlaceholder(),
@@ -148,11 +153,12 @@ class _$CalendarAppointmentCWProxyImpl implements _$CalendarAppointmentCWProxy {
     Object? segments = const $CopyWithPlaceholder(),
   }) {
     return CalendarAppointment(
-      appointmentId: appointmentId == const $CopyWithPlaceholder()
+      appointmentId:
+          appointmentId == const $CopyWithPlaceholder() || appointmentId == null
           ? _value.appointmentId
           // ignore: cast_nullable_to_non_nullable
           : appointmentId as String,
-      itemId: itemId == const $CopyWithPlaceholder()
+      itemId: itemId == const $CopyWithPlaceholder() || itemId == null
           ? _value.itemId
           // ignore: cast_nullable_to_non_nullable
           : itemId as String,
@@ -160,27 +166,30 @@ class _$CalendarAppointmentCWProxyImpl implements _$CalendarAppointmentCWProxy {
           ? _value.staffId
           // ignore: cast_nullable_to_non_nullable
           : staffId as String?,
-      startUtc: startUtc == const $CopyWithPlaceholder()
+      startUtc: startUtc == const $CopyWithPlaceholder() || startUtc == null
           ? _value.startUtc
           // ignore: cast_nullable_to_non_nullable
           : startUtc as DateTime,
-      endUtc: endUtc == const $CopyWithPlaceholder()
+      endUtc: endUtc == const $CopyWithPlaceholder() || endUtc == null
           ? _value.endUtc
           // ignore: cast_nullable_to_non_nullable
           : endUtc as DateTime,
-      status: status == const $CopyWithPlaceholder()
+      status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
           : status as AppointmentStatus,
-      displayStatus: displayStatus == const $CopyWithPlaceholder()
+      displayStatus:
+          displayStatus == const $CopyWithPlaceholder() || displayStatus == null
           ? _value.displayStatus
           // ignore: cast_nullable_to_non_nullable
           : displayStatus as DisplayStatus,
-      customerName: customerName == const $CopyWithPlaceholder()
+      customerName:
+          customerName == const $CopyWithPlaceholder() || customerName == null
           ? _value.customerName
           // ignore: cast_nullable_to_non_nullable
           : customerName as String,
-      serviceName: serviceName == const $CopyWithPlaceholder()
+      serviceName:
+          serviceName == const $CopyWithPlaceholder() || serviceName == null
           ? _value.serviceName
           // ignore: cast_nullable_to_non_nullable
           : serviceName as String,
@@ -188,7 +197,8 @@ class _$CalendarAppointmentCWProxyImpl implements _$CalendarAppointmentCWProxy {
           ? _value.isNewCustomer
           // ignore: cast_nullable_to_non_nullable
           : isNewCustomer as bool?,
-      isRecurring: isRecurring == const $CopyWithPlaceholder()
+      isRecurring:
+          isRecurring == const $CopyWithPlaceholder() || isRecurring == null
           ? _value.isRecurring
           // ignore: cast_nullable_to_non_nullable
           : isRecurring as bool,
@@ -204,7 +214,7 @@ class _$CalendarAppointmentCWProxyImpl implements _$CalendarAppointmentCWProxy {
           ? _value.depositAmount
           // ignore: cast_nullable_to_non_nullable
           : depositAmount as Money?,
-      segments: segments == const $CopyWithPlaceholder()
+      segments: segments == const $CopyWithPlaceholder() || segments == null
           ? _value.segments
           // ignore: cast_nullable_to_non_nullable
           : segments as List<SegmentView>,
@@ -213,7 +223,8 @@ class _$CalendarAppointmentCWProxyImpl implements _$CalendarAppointmentCWProxy {
 }
 
 extension $CalendarAppointmentCopyWith on CalendarAppointment {
-  /// Returns a callable class that can be used as follows: `instanceOfCalendarAppointment.copyWith(...)` or like so:`instanceOfCalendarAppointment.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCalendarAppointment.copyWith(...)` or `instanceOfCalendarAppointment.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CalendarAppointmentCWProxy get copyWith =>
       _$CalendarAppointmentCWProxyImpl(this);

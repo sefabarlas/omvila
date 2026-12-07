@@ -11,19 +11,22 @@ abstract class _$CustomerCancelRequestCWProxy {
 
   CustomerCancelRequest note(String? note);
 
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerCancelRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerCancelRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerCancelRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
   CustomerCancelRequest call({
     CustomerCancelRequestReasonEnum reason,
     String? note,
   });
 }
 
-/// Proxy class for `copyWith` functionality. This is a callable class and can be used as follows: `instanceOfCustomerCancelRequest.copyWith(...)`. Additionally contains functions for specific fields e.g. `instanceOfCustomerCancelRequest.copyWith.fieldName(...)`
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCustomerCancelRequest.copyWith(...)` or call `instanceOfCustomerCancelRequest.copyWith.fieldName(value)` for a single field.
 class _$CustomerCancelRequestCWProxyImpl
     implements _$CustomerCancelRequestCWProxy {
   const _$CustomerCancelRequestCWProxyImpl(this._value);
@@ -32,24 +35,26 @@ class _$CustomerCancelRequestCWProxyImpl
 
   @override
   CustomerCancelRequest reason(CustomerCancelRequestReasonEnum reason) =>
-      this(reason: reason);
+      call(reason: reason);
 
   @override
-  CustomerCancelRequest note(String? note) => this(note: note);
+  CustomerCancelRequest note(String? note) => call(note: note);
 
-  @override
-  /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `CustomerCancelRequest(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerCancelRequest(...).copyWith.fieldName(value)`.
   ///
-  /// Usage
+  /// Example:
   /// ```dart
   /// CustomerCancelRequest(...).copyWith(id: 12, name: "My name")
-  /// ````
+  /// ```
+  @override
   CustomerCancelRequest call({
     Object? reason = const $CopyWithPlaceholder(),
     Object? note = const $CopyWithPlaceholder(),
   }) {
     return CustomerCancelRequest(
-      reason: reason == const $CopyWithPlaceholder()
+      reason: reason == const $CopyWithPlaceholder() || reason == null
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as CustomerCancelRequestReasonEnum,
@@ -62,7 +67,8 @@ class _$CustomerCancelRequestCWProxyImpl
 }
 
 extension $CustomerCancelRequestCopyWith on CustomerCancelRequest {
-  /// Returns a callable class that can be used as follows: `instanceOfCustomerCancelRequest.copyWith(...)` or like so:`instanceOfCustomerCancelRequest.copyWith.fieldName(...)`.
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCustomerCancelRequest.copyWith(...)` or `instanceOfCustomerCancelRequest.copyWith.fieldName(...)`.
   // ignore: library_private_types_in_public_api
   _$CustomerCancelRequestCWProxy get copyWith =>
       _$CustomerCancelRequestCWProxyImpl(this);
