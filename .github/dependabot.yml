@@ -17,6 +17,16 @@ updates:
     groups:
       nuget-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # .NET 10 LTS'te kalınır; .NET'e bağlı paketlerin büyük sürümü platform yükseltmesiyle birlikte elle alınır.
+      - dependency-name: Microsoft.*
+        update-types: [version-update:semver-major]
+      - dependency-name: System.*
+        update-types: [version-update:semver-major]
+      - dependency-name: Serilog.AspNetCore
+        update-types: [version-update:semver-major]
+      - dependency-name: Npgsql.EntityFrameworkCore.PostgreSQL
+        update-types: [version-update:semver-major]
 
   # Web ve paketler: kökteki pnpm çalışma alanı (tek pnpm-lock.yaml).
   - package-ecosystem: npm
@@ -31,6 +41,10 @@ updates:
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # Tip tanımları çalışan Node sürümüyle (22, Dockerfile'lar) aynı büyük sürümde kalır.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
 
   # Flutter: Dart pub workspace kökü (pubspec.yaml; mobile/isletme, mobile/musteri, packages/omvila_ui,
   # packages/api-client-dart üyeleri tek pubspec.lock ile çözülür).
@@ -65,6 +79,12 @@ updates:
     groups:
       docker-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # .NET 10 LTS ve Node 22 LTS'te kalınır; büyük sürüm elle yükseltilir.
+      - dependency-name: dotnet/*
+        update-types: [version-update:semver-major]
+      - dependency-name: node
+        update-types: [version-update:semver-major]
 
   # Compose imajları: yerel altyapı (docker-compose.yml) ve test ortamı (deploy/staging).
   - package-ecosystem: docker-compose
