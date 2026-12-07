@@ -120,6 +120,10 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
         var download = await DownloadAsync(token);
         download.Status.ShouldBe(200);
         download.ContentType.ShouldBe("application/zip");
+        download.CacheControl.ShouldBe("no-store", "arşiv kişisel veri taşır; ara bellekte tutulmaz");
+        (await _api.ScalarAsync<long>(
+            $"SELECT count(*) FROM platform.audit_logs WHERE action = 'View' AND entity_type = 'DataExport' AND entity_id = '{exportId}' AND changes->>'via' = 'EmailLink'"))
+            .ShouldBe(1L, "her indirme denetime yazılır");
         var files = Unzip(download.Body);
         files.Keys.Order(StringComparer.Ordinal).ShouldBe(["musteriler.csv", "odemeler.csv", "randevular.csv"]);
         files["musteriler.csv"].ShouldContain("Selin Öztürk");
@@ -189,11 +193,12 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
             StringComparer.Ordinal);
     }
 
-    private async Task<(int Status, string? ContentType, byte[] Body)> DownloadAsync(string token)
+    private async Task<(int Status, string? ContentType, string? CacheControl, byte[] Body)> DownloadAsync(string token)
     {
         using var client = _factory.CreateClient();
         using var response = await client.GetAsync(new Uri($"/api/v1/public/data-exports/{token}", UriKind.Relative), TestContext.Current.CancellationToken);
-        return ((int)response.StatusCode, response.Content.Headers.ContentType?.MediaType, await response.Content.ReadAsByteArrayAsync(TestContext.Current.CancellationToken));
+        return ((int)response.StatusCode, response.Content.Headers.ContentType?.MediaType, response.Headers.CacheControl?.ToString(),
+            await response.Content.ReadAsByteArrayAsync(TestContext.Current.CancellationToken));
     }
 
     private async Task<string> CreateCustomerAsync(string token, string fullName, string phone, string? notes)

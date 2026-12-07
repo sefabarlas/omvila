@@ -80,6 +80,7 @@ public sealed class BrandLogoTests(PostgresFixture db) : IAsyncLifetime
 
         Error(await _api.SendRawAsync(HttpMethod.Put, LogoPath, new MultipartFormDataContent(), _token, IfMatch(etag))).ShouldBe("required");
         Error(await UploadAsync([0x89, .. "PNG\r\n\u001a\n"u8, .. new byte[(2 * 1024 * 1024) + 1]], "logo.png", etag)).ShouldBe("too_large");
+        Error(await _api.SendRawAsync(HttpMethod.Put, LogoPath, ManageApi.OversizedForm(6 * 1024 * 1024), _token, IfMatch(etag))).ShouldBe("too_large", "gövde sınırı formdan önce");
         Error(await UploadAsync([.. "GIF89a"u8, .. new byte[64]], "logo.png", etag)).ShouldBe("invalid_format");
         Error(await UploadAsync(Image(400, 399, SKEncodedImageFormat.Png), "logo.png", etag)).ShouldBe("too_small");
         var brand = (await _api.GetAsync("/api/v1/manage/brand", _token)).Body;

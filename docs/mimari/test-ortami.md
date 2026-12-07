@@ -20,7 +20,7 @@
 | `https://r.test.omvila.com.tr` | Rezervasyon sayfası (demo: `/kuafor-defne`); eski `randevu.test.omvila.com.tr` bağlantıları buraya yönlenir (301) | Açık |
 | `https://www.test.omvila.com.tr` | Tanıtım sitesi (statik; robots.txt ve meta robots ile de kapalı) | Açık |
 | `https://omvila.com.tr` | Açılışa kadar "Yakında yayında" sayfası (tanıtım sitesinin `/yakinda/` yolu; `www.omvila.com.tr` buraya yönlenir; T-153). "Haber al" formu test API'sine gerçek adres yazar | Açık |
-| `https://api.test.omvila.com.tr` | API | Açık (tarayıcı çapraz köken isteğinde basic auth göndermez); SMS günlüğü yolu bu adreste 404 |
+| `https://api.test.omvila.com.tr` | API | Açık (tarayıcı çapraz köken isteğinde basic auth göndermez); SMS günlüğü yolu bu adreste 404 (Caddy kuralı ve API'de `Sms:DevLog:AllowedHost`) |
 | `https://sms.test.omvila.com.tr` | Sahte SMS günlüğü (giriş kodları burada) | Basic auth |
 
 Bütün yanıtlarda `X-Robots-Tag: noindex, nofollow` vardır. Basic auth yalnız geliştirici aracındadır (sms: giriş kodları); ürün yüzeyleri ürün sahibinin kararıyla açıktır (2026-11-23). Basic auth kullanıcısı tektir; parolayı ürün sahibi ve geliştiriciler bilir, depoya girmez.

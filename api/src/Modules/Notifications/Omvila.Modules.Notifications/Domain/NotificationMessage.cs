@@ -1,4 +1,6 @@
+using System.Text.Json;
 using NodaTime;
+using Omvila.Modules.Notifications.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Notifications.Domain;
@@ -152,6 +154,7 @@ internal sealed class NotificationMessage
         ProviderMessageId = providerMessageId;
         FailureReason = null;
         Status = NotificationStatus.Sent;
+        RedactOneTimeCode();
     }
 
     /// <summary>Sağlayıcı mesajı kabul etti; <paramref name="credits"/> bu gönderim için düşülen kontör (platform mesajında 0).</summary>
@@ -165,6 +168,7 @@ internal sealed class NotificationMessage
         CreditsConsumed = credits;
         FailureReason = null;
         Status = NotificationStatus.Sent;
+        RedactOneTimeCode();
     }
 
     /// <summary>Gönderilmedi ve gönderilmeyecek (ör. <c>insufficient_credits</c>; alan-modeli.md § CreditTransaction).</summary>
@@ -173,6 +177,7 @@ internal sealed class NotificationMessage
         EnsurePending();
         FailureReason = reason;
         Status = NotificationStatus.Skipped;
+        RedactOneTimeCode();
     }
 
     /// <summary>
@@ -202,6 +207,7 @@ internal sealed class NotificationMessage
     /// <summary>
     /// Teslim raporu "teslim edilemedi": yalnız teslim edilmemiş Sent satırda geçerlidir. Deneme sayısı gönderimde
     /// artmıştı; sınırdaysa Failed, değilse geri çekilmeyle Pending. Düşülen kontör iade edilmek üzere döner (yoksa 0).
+    /// Giriş kodu yeniden gönderilmez (kod gönderimde silinmiştir; kişi yeni kod ister): doğrudan Failed.
     /// </summary>
     public int? MarkDeliveryFailed(string reason, Instant now, Func<int, Duration> backoff, int maxAttempts)
     {
@@ -214,7 +220,7 @@ internal sealed class NotificationMessage
         var refund = CreditsConsumed;
         CreditsConsumed = 0;
         Status = NotificationStatus.Pending;
-        ScheduleRetryOrFail(reason, now, backoff, maxAttempts, permanent: false);
+        ScheduleRetryOrFail(reason, now, backoff, maxAttempts, permanent: IsOneTimeCode);
         return refund;
     }
 
@@ -224,12 +230,54 @@ internal sealed class NotificationMessage
         if (permanent || AttemptCount >= maxAttempts)
         {
             Status = NotificationStatus.Failed;
+            RedactOneTimeCode();
             return;
         }
 
         // Tekrar zamanı ScheduledUtc'dir: dağıtıcının taradığı kısmi indeks (status = 'Pending') aynen kullanılır.
         ScheduledUtc = now + backoff(AttemptCount);
     }
+
+    private bool IsOneTimeCode => string.Equals(EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal);
+
+    /// <summary>
+    /// Giriş kodu (otp.code) gönderim sonuçlanınca (Sent, Skipped, Failed) satırda düz metin kalmaz (guvenlik-kvkk.md § OTP):
+    /// değerdeki kod boşaltılır, gönderilen metinde maskelenir. Satır kalır (teslim raporu, kayıt). Bekleyen satırda
+    /// tekrar deneme için durur.
+    /// </summary>
+    private void RedactOneTimeCode()
+    {
+        if (!IsOneTimeCode)
+        {
+            return;
+        }
+
+        Dictionary<string, string> values;
+        try
+        {
+            values = JsonSerializer.Deserialize<Dictionary<string, string>>(Payload) ?? [];
+        }
+        catch (JsonException)
+        {
+            // Okunamayan satır (render_failed): kodu ayıklamak yerine değerler bütünüyle silinir.
+            Payload = "{}";
+            RenderedBody = null;
+            return;
+        }
+
+        if (!values.TryGetValue(OneTimeCodeKey, out var code) || code.Length == 0)
+        {
+            return;
+        }
+
+        values[OneTimeCodeKey] = string.Empty;
+        Payload = JsonSerializer.Serialize(values);
+        RenderedBody = RenderedBody?.Replace(code, RedactedCode, StringComparison.Ordinal);
+    }
+
+    private const string OneTimeCodeKey = "kod";
+
+    private const string RedactedCode = "******";
 
     private void EnsurePending()
     {

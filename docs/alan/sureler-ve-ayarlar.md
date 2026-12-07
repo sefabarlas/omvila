@@ -103,8 +103,8 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `OtpTtlSeconds` | 180 | Platform | | |
 | `OtpResendCooldownSeconds` | 60 | Platform | "Kod gelmedi mi? 0:42 sonra tekrar gönderebilirsiniz" | |
 | `OtpMaxAttempts` | 5 | Platform | Beşinci yanlışta kod geçersiz | |
-| `OtpLockoutMinutes` | 5 | Platform | "5 dakika sonra yeni kod isteyebilirsiniz" | |
-| `OtpMaxPerPhonePerHour` | 5 | Platform | Hız sınırı; ayrıca IP başına sınır | |
+| `OtpLockoutMinutes` | 5 | Platform | "5 dakika sonra yeni kod isteyebilirsiniz"; kilit telefon başına (o telefonun hiçbir kodu doğrulanmaz); SMS'i gitmeyen kodun kilidi yalnız aynı amaca | |
+| `OtpMaxPerPhonePerHour` | 5 | Platform | Hız sınırı; yalnız SMS'i giden kodlar sayılır (amaçtan bağımsız). Ayrıca IP başına sınır (IPv6 /64 önekiyle) | |
 | `AccessTokenLifetimeMinutes` | 15 | Platform | Tüm audience'lar | |
 | `RefreshTokenLifetimeDays` | 30 (hatırla) / 1 (hatırlama) | Platform | Panel "Bu bilgisayarda 30 gün hatırla". Mobil uygulamalar her zaman 30 gün, kullanıldıkça uzar | |
 | `PublicBookingTokenMinutes` | 30 | Platform | Rezervasyon sayfasında OTP sonrası jeton | |

@@ -70,6 +70,16 @@ public sealed class PublicBookingTests(PostgresFixture db) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task MalformedBody_Returns400ValidationFailed_NotServerError()
+    {
+        var days = await _api.SendAsync(HttpMethod.Post, $"/api/v1/public/branches/{_merkez}/availability/days",
+            new { items = new[] { new { serviceId = "x" } }, from = "2026-11-26", to = "2026-11-28" });
+
+        days.Status.ShouldBe(400, days.Body.ToString());
+        days.Body.GetProperty("code").GetString().ShouldBe("validation_failed");
+    }
+
+    [Fact]
     public async Task Criterion1_HappyPath_SlotsOtpCreate_Confirmed_ManageUrl_ConsentAndOutbox()
     {
         var items = new[] { new { serviceId = _kesim, staffId = (string?)_defne }, new { serviceId = _fon, staffId = (string?)null } };

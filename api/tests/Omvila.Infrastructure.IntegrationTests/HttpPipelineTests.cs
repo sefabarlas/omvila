@@ -138,6 +138,39 @@ public sealed class HttpPipelineTests(PostgresFixture db) : IAsyncLifetime
         body.TryGetProperty("detail", out _).ShouldBeFalse("iç hata ayrıntısı istemciye gitmez");
     }
 
+    [Fact]
+    public async Task MalformedJsonBody_Returns400ValidationFailed_NotServerError()
+    {
+        using var content = new StringContent("{\"items\":[{\"serviceId\":\"x\"}]}", System.Text.Encoding.UTF8, "application/json");
+        using var response = await _client.PostAsync("/api/test/json-body", content, Ct);
+        var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync(Ct)).RootElement;
+
+        ((int)response.StatusCode).ShouldBe(400);
+        response.Content.Headers.ContentType?.MediaType.ShouldBe("application/problem+json");
+        body.GetProperty("code").GetString().ShouldBe("validation_failed");
+        body.TryGetProperty("detail", out _).ShouldBeFalse("iç hata ayrıntısı istemciye gitmez");
+    }
+
+    [Fact]
+    public async Task BadHttpRequest_MapsTo400ValidationFailed()
+    {
+        var (status, body) = await SendAsync(HttpMethod.Post, "/api/test/bad-request/400");
+
+        status.ShouldBe(400);
+        body.GetProperty("code").GetString().ShouldBe("validation_failed");
+        body.TryGetProperty("errors", out _).ShouldBeFalse();
+    }
+
+    [Fact]
+    public async Task BodyTooLarge_MapsTo400WithBodyTooLarge_SinceContractHasNo413()
+    {
+        var (status, body) = await SendAsync(HttpMethod.Post, "/api/test/bad-request/413");
+
+        status.ShouldBe(400);
+        body.GetProperty("code").GetString().ShouldBe("validation_failed");
+        body.GetProperty("errors").GetProperty("body")[0].GetString().ShouldBe("too_large");
+    }
+
     private async Task<(int Status, JsonElement Body)> SendAsync(HttpMethod method, string path, string? ifMatch = null)
     {
         using var request = new HttpRequestMessage(method, path);
@@ -165,6 +198,10 @@ public sealed class HttpPipelineTests(PostgresFixture db) : IAsyncLifetime
             "unavailable" => Error.Unavailable(),
             _ => Error.TooManyRequests(ErrorCodes.OtpResendTooSoon, Meta("retryAfterSeconds", 42)),
         }).ToProblem());
+
+        api.MapPost("/json-body", (ProbeBody body) => TypedResults.Ok(body));
+
+        api.MapPost("/bad-request/{status:int}", IResult (int status) => throw new BadHttpRequestException("deneme", status));
 
         api.MapPut("/items", (HttpContext context) => TypedResults.Ok(new { version = context.GetIfMatchVersion() }))
             .RequireIfMatch();
@@ -205,4 +242,8 @@ public sealed class HttpPipelineTests(PostgresFixture db) : IAsyncLifetime
         await using var command = new NpgsqlCommand(sql, session.Connection, session.Transaction);
         await command.ExecuteNonQueryAsync(ct);
     }
+
+    private sealed record ProbeItem(Guid ServiceId);
+
+    private sealed record ProbeBody(IReadOnlyList<ProbeItem> Items);
 }

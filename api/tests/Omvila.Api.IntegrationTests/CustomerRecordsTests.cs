@@ -236,6 +236,9 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
         rows.Json.GetProperty("errors").GetProperty("file")[0].GetString().ShouldBe("too_large");
         var big = await PreviewAsync("Ad;Telefon\n" + new string('x', 5000), "c.csv");
         big.Json.GetProperty("errors").GetProperty("file")[0].GetString().ShouldBe("too_large");
+        var oversized = await _api.SendRawAsync(HttpMethod.Post, "/api/v1/manage/customers/imports", ManageApi.OversizedForm(1024 * 1024), _token, Key());
+        oversized.Status.ShouldBe(400);
+        oversized.Json.GetProperty("errors").GetProperty("file")[0].GetString().ShouldBe("too_large", "gövde sınırı formdan önce");
         var noPhone = await PreviewAsync("Ad;Not\nDerya;x\n", "d.csv");
         noPhone.Json.GetProperty("errors").GetProperty("file")[0].GetString().ShouldBe("invalid_format");
         var binary = await PreviewAsync(Encoding.Latin1.GetString([0x41, 0x64, 0x3B, 0x54, 0x65, 0x6C, 0xFF, 0xFE, 0x0A]), "e.csv", Encoding.Latin1);
