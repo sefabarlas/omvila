@@ -24,7 +24,9 @@ namespace Omvila.Infrastructure.Sms;
 /// <para>
 /// Yalnız sahte SMS sağlayıcısı etkinken eşlenir (Development, Testing, Staging + Staging:AllowFakeProviders); Production'da
 /// yol hiç yoktur (404). <b>Kimlik doğrulaması yoktur:</b> test sunucusunda koruma ters vekildedir (Caddy basic auth,
-/// https://sms.test.omvila.com.tr). Mesajlar giriş kodu içerir; bu yol vekilsiz dışarı açılmamalıdır.
+/// https://sms.test.omvila.com.tr). Ek savunma: <c>Sms:DevLog:AllowedHost</c> doluysa başka Host başlığıyla gelen istek 404
+/// alır (API adresinden erişim, vekil kuralı unutulsa da kapalı kalır). Mesajlar giriş kodu içerir; bu yol vekilsiz dışarı
+/// açılmamalıdır.
 /// </para>
 /// </summary>
 public static class DevSmsLogPage
@@ -84,6 +86,11 @@ public static class DevSmsLogPage
         HttpContext http, InfraDbContext db, IClock clock, IOptions<DevSmsLogOptions> options, string? telefon, CancellationToken ct)
     {
         var settings = options.Value;
+        if (!string.IsNullOrEmpty(settings.AllowedHost) && !string.Equals(http.Request.Host.Host, settings.AllowedHost, StringComparison.OrdinalIgnoreCase))
+        {
+            return Results.NotFound();
+        }
+
         var filter = string.IsNullOrWhiteSpace(telefon) ? null : telefon.Trim();
         PhoneNumber? phone = null;
         var invalidFilter = filter is not null && !PhoneNumber.TryParse(filter, out phone);
