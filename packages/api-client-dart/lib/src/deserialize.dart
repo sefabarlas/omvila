@@ -78,6 +78,7 @@ import 'package:omvila_api/src/model/branch_ref.dart';
 import 'package:omvila_api/src/model/branch_service_price.dart';
 import 'package:omvila_api/src/model/branch_update.dart';
 import 'package:omvila_api/src/model/brand.dart';
+import 'package:omvila_api/src/model/brand_gallery_order.dart';
 import 'package:omvila_api/src/model/brand_settings.dart';
 import 'package:omvila_api/src/model/brand_update.dart';
 import 'package:omvila_api/src/model/calendar_appointment.dart';
@@ -134,12 +135,14 @@ import 'package:omvila_api/src/model/deposit_refund_request.dart';
 import 'package:omvila_api/src/model/deposit_rule.dart';
 import 'package:omvila_api/src/model/deposit_view.dart';
 import 'package:omvila_api/src/model/device_registration.dart';
+import 'package:omvila_api/src/model/gallery_photo.dart';
 import 'package:omvila_api/src/model/google_calendar_callback_request.dart';
 import 'package:omvila_api/src/model/google_calendar_connect_url.dart';
 import 'package:omvila_api/src/model/google_calendar_connection.dart';
 import 'package:omvila_api/src/model/in_app_notification.dart';
 import 'package:omvila_api/src/model/in_app_notification_page.dart';
 import 'package:omvila_api/src/model/manage_appointment_create.dart';
+import 'package:omvila_api/src/model/manage_appointment_create_deposit.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_items_inner.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_new_customer.dart';
 import 'package:omvila_api/src/model/manage_approve_request.dart';
@@ -322,6 +325,8 @@ import 'package:omvila_api/src/model/sms_sender_request.dart';
 import 'package:omvila_api/src/model/staff_create.dart';
 import 'package:omvila_api/src/model/staff_detail.dart';
 import 'package:omvila_api/src/model/staff_detail_all_of_working_hours.dart';
+import 'package:omvila_api/src/model/staff_permission_settings.dart';
+import 'package:omvila_api/src/model/staff_permission_settings_update.dart';
 import 'package:omvila_api/src/model/staff_service_assignment.dart';
 import 'package:omvila_api/src/model/staff_summary.dart';
 import 'package:omvila_api/src/model/staff_update.dart';
@@ -548,6 +553,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BranchUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Brand':
           return Brand.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BrandGalleryOrder':
+          return BrandGalleryOrder.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandSettings':
           return BrandSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandUpdate':
@@ -699,6 +706,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'ErrorCode':
           
           
+        case 'GalleryPhoto':
+          return GalleryPhoto.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GoogleCalendarCallbackRequest':
           return GoogleCalendarCallbackRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GoogleCalendarConnectUrl':
@@ -714,6 +723,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'ManageAppointmentCreate':
           return ManageAppointmentCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ManageAppointmentCreateDeposit':
+          return ManageAppointmentCreateDeposit.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreateItemsInner':
           return ManageAppointmentCreateItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreateNewCustomer':
@@ -1126,6 +1137,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'StaffNotificationEvent':
           
           
+        case 'StaffPermissionSettings':
+          return StaffPermissionSettings.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StaffPermissionSettingsUpdate':
+          return StaffPermissionSettingsUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffServiceAssignment':
           return StaffServiceAssignment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffSummary':

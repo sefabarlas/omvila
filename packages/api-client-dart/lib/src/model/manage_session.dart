@@ -79,6 +79,7 @@ class ManageSession {
 
 
 
+      /// Rolün izinleri. Personel rolünde appointment.cancel ve appointment.deposit.mark yalnız markanın \"Personele ek yetkiler\" anahtarı açıkken yer alır (manageGetStaffPermissionSettings; T-162). 
   @JsonKey(
     
     name: r'permissions',

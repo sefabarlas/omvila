@@ -34,11 +34,13 @@ stateDiagram-v2
 | Online | Hayır | Hayır | `Confirmed` | — |
 | Online | Evet | Hayır | `PendingApproval` | şimdi + `ApprovalTimeoutMinutes` |
 | Online | Hayır / Evet | Evet | `PendingApproval` | şimdi + `TransferWindowMinutes` |
-| Panel, Telefon | — | Hayır (v1'de panel kapora istemez) | `Confirmed` | — |
+| Panel, Telefon | — | Hayır | `Confirmed` | — |
+| Panel, Telefon | — | Salon "Kapora iste" dedi (B4) | `PendingApproval` | şimdi + `TransferWindowMinutes` |
 | Kapıda (WalkIn) | — | — | `CheckedIn` | — |
 
 - "Onay gerekli" = `Service.RequiresApproval ?? BrandSettings.RequiresApproval`. Randevudaki kalemlerden **biri** onay istiyorsa tüm randevu onay ister.
 - "Kapora gerekli" çözümü [sureler-ve-ayarlar.md § Kapora](sureler-ve-ayarlar.md#kapora-ayarlar--kapora-ve-iban) içindedir. Randevunun kaporası, kalem kaporalarının toplamıdır.
+- Panelde kapora yalnız salon isterse vardır (B4, `acik-sorular.md` T-161): tutar salonun girdiği veya hizmetlerin kapora ayarı; marka politikası aranmaz. Sonrası (A2, A3, A5) online kaporayla aynıdır.
 - Kapora ve onay birlikte gerekiyorsa tek tutma süresi vardır: `TransferWindowMinutes`. Salonun "Kapora geldi" demesi onay sayılır.
 
 ### Geçiş tablosu

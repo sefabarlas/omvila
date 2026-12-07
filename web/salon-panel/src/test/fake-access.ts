@@ -20,6 +20,8 @@ export interface AccessFakeOptions {
   latestExport?: DataExportResult;
   /** Son dışa aktarma isteği ucu 500 döner. */
   latestExportFails?: boolean;
+  /** "Personele ek yetkiler" kaydı 412 döner. */
+  staffPermissionsConflict?: boolean;
   /** Kayıtlı aydınlatma metni modu. */
   noticeMode?: 'Standard' | 'Custom';
   /** Oturumdaki personelin Google Takvim durumu; 'missing' = personel kaydı yok (404). */
@@ -170,6 +172,11 @@ export function createAccessFake(options: AccessFakeOptions) {
   let privacy = privacyFixture(options.noticeMode ?? 'Standard');
   let google = options.google ?? 'NotConnected';
   let latestExport = options.latestExport;
+  let staffPermissions = {
+    staffCanCancelOwnAppointments: false,
+    staffCanMarkDeposit: false,
+    version: 'W/"4410"',
+  };
   return async (request: Request): Promise<Response | undefined> => {
     const url = new URL(request.url);
     const path = url.pathname;
@@ -181,6 +188,22 @@ export function createAccessFake(options: AccessFakeOptions) {
 
     if (path === '/api/v1/manage/roles' && method === 'GET') {
       return options.fails ? problem(500, 'try_again') : json(200, roleMatrixFixture);
+    }
+
+    if (path === '/api/v1/manage/brand/staff-permissions') {
+      if (method === 'GET') {
+        return json(200, staffPermissions);
+      }
+
+      if (method === 'PUT') {
+        if (options.staffPermissionsConflict) {
+          return problem(412, 'concurrency_conflict');
+        }
+
+        const body = (await request.json()) as Omit<typeof staffPermissions, 'version'>;
+        staffPermissions = { ...body, version: 'W/"4411"' };
+        return json(200, staffPermissions);
+      }
     }
 
     const userMatch = /^\/api\/v1\/manage\/users\/([^/]+)$/.exec(path);

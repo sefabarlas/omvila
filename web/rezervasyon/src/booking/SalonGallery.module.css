@@ -1,0 +1,36 @@
+/* rezervasyon-sayfasi/Sube, Main: salon kartının altında, aynı zeminde yatay şerit (T-165 (6)). */
+.gallery {
+  padding: 0 0 var(--bosluk-4);
+  background: var(--zemin-yukseltilmis);
+}
+
+.strip {
+  display: flex;
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding: 0 var(--bosluk-4);
+  overflow-x: auto;
+  list-style: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--bosluk-4);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.image {
+  display: block;
+  width: 168px;
+  height: 126px;
+  border-radius: var(--kose-md);
+  background: var(--zemin-vurgu-yumusak);
+  object-fit: cover;
+}

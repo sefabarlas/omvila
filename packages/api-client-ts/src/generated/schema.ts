@@ -209,6 +209,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/brand/gallery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Galeriye fotoğraf ekle ("Fotoğraf ekle")
+         * @description Ayarlar › İşletme bilgileri › Galeri kartındaki "Fotoğraf ekle" (design/ekranlar/salon-paneli/AyarlarIsletme.png, GaleriKirp.png; T-165).
+         *     Fotoğraf galerinin sonuna eklenir ve hemen kaydedilir; "Değişiklikleri kaydet" beklenmez. Dosya kuralları marka logosuyla aynıdır
+         *     (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden kodlar
+         *     (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Panel 4:3 kırpar; sunucu oranı zorlamaz, rezervasyon sayfası 4:3
+         *     kaplayarak gösterir. Galeri en fazla GalleryMaxPhotos (10; sureler-ve-ayarlar.md) fotoğraf alır. Hatalar 400 validation_failed:
+         *     errors.photo = [required] / [too_large] / [invalid_format] / [too_small] / [limit_reached]. If-Match Brand.version'dır; yanıt güncel
+         *     Brand ve yeni ETag'dir. İzin: settings.manage.
+         */
+        post: operations["manageAddBrandGalleryPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/brand/gallery/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Galeri sırasını değiştir ("Sola taşı", "Sağa taşı")
+         * @description Galeri kartındaki sıra düğmeleri (T-165). photoIds galerideki fotoğrafların tamamıdır, her biri bir kez, yeni sırasıyla; eksik, fazla
+         *     veya tekrarlanan kimlik 400 validation_failed: errors.photoIds = [invalid]. If-Match Brand.version'dır. İzin: settings.manage.
+         */
+        put: operations["manageReorderBrandGallery"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/brand/gallery/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                photoId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Galeri fotoğrafını kaldır ("Fotoğrafı kaldır")
+         * @description Fotoğraf galeriden çıkar ve dosyası silinir; onay sorulmaz (T-165). Galeride olmayan kimlik 404. If-Match Brand.version'dır.
+         *     İzin: settings.manage.
+         */
+        delete: operations["manageDeleteBrandGalleryPhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand/settings": {
         parameters: {
             query?: never;
@@ -1220,7 +1290,11 @@ export interface paths {
         put?: never;
         /**
          * Randevu oluştur ("Yeni randevu")
-         * @description Panel/telefon kanalında randevu Confirmed oluşur, kapora istenmez.
+         * @description Panel/telefon kanalında randevu Confirmed oluşur. deposit verilirse ("Kapora iste", B4) randevu online kapora akışıyla aynı davranır:
+         *     PendingApproval başlar (Kapora bekleniyor), tutma şimdi + havale süresi (TransferWindowMinutes), müşteriye IBAN ve açıklama kodu içeren
+         *     kapora SMS'i gider (notifyCustomer'dan bağımsız), süre dolarsa otomatik iptal olur ve müşteriye bildirilir. Aktif IBAN yoksa 409
+         *     deposit_unavailable_no_iban; müşterinin telefonu yoksa 409 deposit_unavailable_no_phone; kapıda sıra (WalkIn) veya tekrarlayan randevuda
+         *     deposit verilirse 400 (errors.deposit = [invalid_format]).
          *     Çalışma saati dışı veya izinli personel için önce 409 outside_working_hours / staff_on_time_off döner; kullanıcı onaylarsa allowOutsideWorkingHours = true ile tekrar gönderilir.
          *     Çakışma asla geçilemez: 409 slot_taken.
          *     recurrence verilirse ilk 3 aylık tekrarlar oluşur; çakışan tekrarlar skippedOccurrences içinde döner.
@@ -1286,7 +1360,7 @@ export interface paths {
         put?: never;
         /**
          * Randevuyu iptal et
-         * @description Tekrarlayan randevuda scope zorunludur. notifyCustomer false ise müşteriye mesaj gitmez. İzin: appointment.cancel
+         * @description Tekrarlayan randevuda scope zorunludur. notifyCustomer false ise müşteriye mesaj gitmez. İzin: appointment.cancel. Personel yalnız "Personel kendi randevusunu iptal edebilir" açıkken, kendi kalemi olan Onaylandı randevuda (T-162); kapalıyken veya onay bekleyen talepte 403 forbidden.
          */
         post: operations["manageCancelAppointment"];
         delete?: never;
@@ -1413,7 +1487,7 @@ export interface paths {
          *     Gövde yoktur: tutar istenen kaporadır. Payment oluşturduğu için Idempotency-Key ister; aynı anahtarla tekrar gelen istek ilk yanıtı alır.
          *     Randevu PendingApproval değilse veya kapora beklenmiyorsa (kapora yok, Received, Waived, Refunded) 409 invalid_state_transition.
          *     Tutma süresi dolmuş ama otomatik iptal işi henüz çalışmamışsa 409 hold_expired.
-         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde). Personel rolü v1'de 403 forbidden alır; kapsam dışı randevu 404.
+         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde). Personel yalnız "Personel kapora işaretleyebilir" açıkken ve kendi kalemi olan randevuda (manageGetStaffPermissionSettings; T-162); kapalıyken 403 forbidden. Kapsam dışı randevu 404.
          */
         post: operations["manageMarkDepositReceived"];
         delete?: never;
@@ -1440,7 +1514,7 @@ export interface paths {
          *     Randevu başına en fazla bir kez: ikinci istek 409 deposit_reminder_already_sent (istemci butonu remindedUtc doluysa pasif gösterir).
          *     Kapora beklenmiyorsa (randevu PendingApproval değil veya deposit.status Awaiting/CustomerReported değil) 409 invalid_state_transition;
          *     tutma süresi dolmuşsa 409 hold_expired; kontör yoksa 409 insufficient_credits (hatırlatma hakkı harcanmaz).
-         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel 403, kapsam dışı randevu 404.
+         *     İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel yalnız "Personel kapora işaretleyebilir" açıkken ve kendi randevusunda (T-162), kapalıyken 403. Kapsam dışı randevu 404.
          */
         post: operations["manageRemindDeposit"];
         delete?: never;
@@ -1468,7 +1542,7 @@ export interface paths {
          *     (RefundedAmountMinor); geçmişe DepositRefunded yazılır (not varsa detail'de, yalnız panelde görünür). Müşteriye bildirim gitmez;
          *     müşteri uygulamasında Ödemelerim "Salon iade etti" gösterir (Dilim 5). Randevu durumu değişmez (iptal, tamamlanmış veya onaylı olabilir).
          *     Kapora alınmamışsa (deposit.status Received değil) veya zaten iade işaretlendiyse 409 invalid_state_transition.
-         *     Para kaydettiği için Idempotency-Key ister. İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel 403, kapsam dışı randevu 404.
+         *     Para kaydettiği için Idempotency-Key ister. İzin: appointment.deposit.mark (Owner, BranchManager kendi şubesinde); personel her zaman 403 (iade yöneticilerde kalır, T-162), kapsam dışı randevu 404.
          */
         post: operations["manageMarkDepositRefunded"];
         delete?: never;
@@ -2434,6 +2508,36 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/brand/staff-permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Personele ek yetkiler (Ayarlar → Roller)
+         * @description AyarlarRoller "Personele ek yetkiler": "Personel kendi randevusunu iptal edebilir" ve "Personel kapora işaretleyebilir". İkisi de marka
+         *     düzeyindedir, bütün personele uygulanır ve varsayılan kapalıdır (S-07, T-162). Açıkken personel yalnız kendi kalemi olan randevularda
+         *     kullanır (roller-yetkiler.md K*): iptal yalnız Onaylandı durumundaki randevuda; kapora yetkisi "Kapora geldi" ve "Hatırlat"tır, "Salon
+         *     iade etti" ve "Kaporasız onayla" yöneticilerde kalır. Kapalıyken personelin isteği 403 forbidden; ManageSession.permissions personel
+         *     rolünde bu iki izni yalnız ayar açıkken içerir. İzin: settings.roles (Owner).
+         */
+        get: operations["manageGetStaffPermissionSettings"];
+        /**
+         * Personele ek yetkileri kaydet (anahtar değişince)
+         * @description İki anahtar birlikte gönderilir (eksikse 400 validation_failed, errors.<alan> = [required]). Değişiklik bir sonraki istekten itibaren
+         *     geçerlidir; personelin açık oturumu izinleri ManageSession ile yeniden okuyunca menü ve butonlar güncellenir. Değişiklik denetime
+         *     yazılır. İzin: settings.roles (Owner).
+         */
+        put: operations["manageUpdateStaffPermissionSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand/data-exports": {
         parameters: {
             query?: never;
@@ -2608,6 +2712,28 @@ export interface paths {
          *     Canlıda ayrı alan adından sunulur (guvenlik-kvkk.md § Dosya yükleme).
          */
         get: operations["publicGetBrandLogo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/gallery-photos/{fileName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Salon galerisi fotoğrafı
+         * @description Brand.gallery ve PublicBrand.gallery url alanlarının gösterdiği görsel (rezervasyon sayfasında salon kartı; T-165). Oturum gerekmez;
+         *     sunum ve önbellek publicGetBrandLogo ile aynıdır (Cache-Control: public, max-age=31536000, immutable). Kaldırılmış veya hiç olmamış
+         *     dosya 404.
+         */
+        get: operations["publicGetGalleryPhoto"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4370,7 +4496,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -4521,6 +4647,8 @@ export interface components {
                 staffId?: string | null;
             };
             /**
+             * @description Rolün izinleri. Personel rolünde appointment.cancel ve appointment.deposit.mark yalnız markanın "Personele ek yetkiler"
+             *     anahtarı açıkken yer alır (manageGetStaffPermissionSettings; T-162).
              * @example [
              *       "settings.manage",
              *       "service.manage",
@@ -4598,6 +4726,8 @@ export interface components {
             legalName?: string | null;
             taxOffice?: string | null;
             taxNumber?: string | null;
+            /** @description Salon galerisi, gösterim sırasıyla (T-165); boşsa boş dizi. Ekleme, sıra ve kaldırma ayrı uçlarla (manageAddBrandGalleryPhoto…) */
+            gallery?: components["schemas"]["GalleryPhoto"][];
             version: components["schemas"]["Version"];
         };
         BrandUpdate: {
@@ -4620,6 +4750,28 @@ export interface components {
              * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
              */
             logo: string;
+        };
+        /** @description Salon galerisinde bir fotoğraf (T-165) */
+        GalleryPhoto: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Herkese açık adres (publicGetGalleryPhoto)
+             * @example https://api.omvila.com.tr/api/v1/public/gallery-photos/0193a1b27c4d7e8f9a0b1c2d3e4f5c80.jpg
+             */
+            url: string;
+        };
+        /** @description "Fotoğraf ekle" (multipart) */
+        GalleryPhotoUpload: {
+            /**
+             * Format: binary
+             * @description PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+             */
+            photo: string;
+        };
+        BrandGalleryOrder: {
+            /** @description Galerideki fotoğrafların tamamı, yeni sırasıyla */
+            photoIds: string[];
         };
         /** @description docs/alan/sureler-ve-ayarlar.md */
         BrandSettings: {
@@ -5567,6 +5719,16 @@ export interface components {
             notifyCustomer?: boolean;
             /** @default false */
             allowOutsideWorkingHours?: boolean;
+            /**
+             * @description "Kapora iste" (B4; yalnız Panel ve Phone kanalında, tekrarsız randevuda). amount verilmezse tutar hizmetlerin kapora ayarından
+             *     hesaplanır (tutar veya yüzde, yüzde liraya yuvarlanır; marka politikası ve riskli müşteri kuralı aranmaz, salon istemiştir; "Hiç isteme"
+             *     hizmet katkı vermez); hesap 0 ise 400 errors["deposit.amount"] = [required]. amount 0'dan büyük ve randevu toplamından küçük veya eşit
+             *     olmalıdır (yoksa errors["deposit.amount"] = [out_of_range]).
+             */
+            deposit?: {
+                /** @description Salonun girdiği kapora tutarı; verilmezse hizmet ayarından */
+                amount?: components["schemas"]["Money"];
+            };
         };
         AppointmentCreated: {
             appointment: components["schemas"]["AppointmentDetail"];
@@ -6130,6 +6292,8 @@ export interface components {
             slug: string;
             shortDescription?: string | null;
             logoUrl?: string | null;
+            /** @description Salon galerisi, gösterim sırasıyla (T-165); salon kartında kaydırılabilir şerit. Boşsa boş dizi veya alan yok */
+            gallery?: components["schemas"]["GalleryPhoto"][];
             /** @example Saç, bakım, makyaj */
             industryLabel?: string;
             /** @enum {string} */
@@ -8982,6 +9146,19 @@ export interface components {
          * @enum {string}
          */
         PrivacyNoticeMode: "Standard" | "Custom";
+        /** @description Ayarlar → Roller "Personele ek yetkiler" (marka düzeyi; varsayılan kapalı) */
+        StaffPermissionSettings: {
+            /** @description Personel kendi kalemi olan Onaylandı randevuyu iptal edebilir (appointment.cancel, K*) */
+            staffCanCancelOwnAppointments: boolean;
+            /** @description Personel kendi randevusunda "Kapora geldi" ve "Hatırlat" kullanabilir (appointment.deposit.mark, K*) */
+            staffCanMarkDeposit: boolean;
+            /** @description ETag ile aynı sürüm */
+            version: string;
+        };
+        StaffPermissionSettingsUpdate: {
+            staffCanCancelOwnAppointments: boolean;
+            staffCanMarkDeposit: boolean;
+        };
         /** @description Ayarlar → KVKK ve veri */
         PrivacySettings: {
             noticeMode: components["schemas"]["PrivacyNoticeMode"];
@@ -10186,7 +10363,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
+        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
         Conflict: {
             headers: {
                 [name: string]: unknown;
@@ -10617,6 +10794,100 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageAddBrandGalleryPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["GalleryPhotoUpload"];
+            };
+        };
+        responses: {
+            /** @description Fotoğraf eklendi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageReorderBrandGallery: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrandGalleryOrder"];
+            };
+        };
+        responses: {
+            /** @description Sıra kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageDeleteBrandGalleryPhoto: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                photoId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf kaldırıldı */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Brand"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
             412: components["responses"]["PreconditionFailed"];
         };
     };
@@ -15486,6 +15757,73 @@ export interface operations {
             412: components["responses"]["PreconditionFailed"];
         };
     };
+    manageGetStaffPermissionSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Personele ek yetkiler */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "staffCanCancelOwnAppointments": false,
+                     *       "staffCanMarkDeposit": true,
+                     *       "version": "W/\"4410\""
+                     *     }
+                     */
+                    "application/json": components["schemas"]["StaffPermissionSettings"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    manageUpdateStaffPermissionSettings: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "staffCanCancelOwnAppointments": true,
+                 *       "staffCanMarkDeposit": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["StaffPermissionSettingsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffPermissionSettings"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
     manageRequestDataExport: {
         parameters: {
             query?: never;
@@ -15754,6 +16092,30 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Logo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                    "image/jpeg": string;
+                };
+            };
+            404: components["responses"]["NotFound"];
+        };
+    };
+    publicGetGalleryPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                fileName: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Fotoğraf */
             200: {
                 headers: {
                     [name: string]: unknown;

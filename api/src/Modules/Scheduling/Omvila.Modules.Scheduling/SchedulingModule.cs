@@ -93,6 +93,7 @@ public static class SchedulingModule
         services.AddScoped<AppointmentApprovals>();
         services.AddScoped<ApprovalQueueReader>();
         services.AddScoped<DepositReceipts>();
+        services.AddScoped<Features.StaffPermissionGate>();
         services.AddScoped<DepositFollowUps>();
         services.AddScoped<Features.CustomerSms.CustomerSmsSender>();
     }

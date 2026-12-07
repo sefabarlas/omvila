@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/manage_appointment_create_new_customer.dart';
+import 'package:omvila_api/src/model/manage_appointment_create_deposit.dart';
 import 'package:omvila_api/src/model/recurrence_request.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_items_inner.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -44,6 +45,8 @@ class ManageAppointmentCreate {
      this.notifyCustomer = true,
 
      this.allowOutsideWorkingHours = false,
+
+     this.deposit,
   });
 
   @JsonKey(
@@ -171,6 +174,18 @@ class ManageAppointmentCreate {
 
 
 
+  @JsonKey(
+    
+    name: r'deposit',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final ManageAppointmentCreateDeposit? deposit;
+
+
+
 
 
     @override
@@ -184,7 +199,8 @@ class ManageAppointmentCreate {
       other.staffNote == staffNote &&
       other.recurrence == recurrence &&
       other.notifyCustomer == notifyCustomer &&
-      other.allowOutsideWorkingHours == allowOutsideWorkingHours;
+      other.allowOutsideWorkingHours == allowOutsideWorkingHours &&
+      other.deposit == deposit;
 
     @override
     int get hashCode =>
@@ -197,7 +213,8 @@ class ManageAppointmentCreate {
         (staffNote == null ? 0 : staffNote.hashCode) +
         recurrence.hashCode +
         notifyCustomer.hashCode +
-        allowOutsideWorkingHours.hashCode;
+        allowOutsideWorkingHours.hashCode +
+        deposit.hashCode;
 
   factory ManageAppointmentCreate.fromJson(Map<String, dynamic> json) => _$ManageAppointmentCreateFromJson(json);
 

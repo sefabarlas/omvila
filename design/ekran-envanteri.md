@@ -12,8 +12,8 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 
 | Ekran | Ne | Dilim | API işlemleri | Koyu |
 |---|---|---|---|---|
-| [Sube](ekranlar/rezervasyon-sayfasi/Sube.png) | Şube seçimi (çok şubeli salon) | 2 | publicGetBrand | ✓ |
-| [Main](ekranlar/rezervasyon-sayfasi/Main.png) | Salon kartı + hizmet seçimi (adım 1) | 2 | publicGetBrand, publicGetBranchCatalog | ✓ |
+| [Sube](ekranlar/rezervasyon-sayfasi/Sube.png) | Şube seçimi (çok şubeli salon); salon kartında galeri şeridi (T-165) | 2 / B3 | publicGetBrand | ✓ |
+| [Main](ekranlar/rezervasyon-sayfasi/Main.png) | Salon kartı (galeri şeridi, T-165) + hizmet seçimi (adım 1) | 2 / B3 | publicGetBrand, publicGetBranchCatalog | ✓ |
 | [Personel](ekranlar/rezervasyon-sayfasi/Personel.png) | Personel seçimi, "Fark etmez", "İki hizmet de aynı kişiden" | 2 | publicGetBranchCatalog | ✓ |
 | [Saat](ekranlar/rezervasyon-sayfasi/Saat.png) | Gün şeridi + saat ızgarası | 2 | publicSearchDays, publicSearchSlots | ✓ |
 | [DoluGun](ekranlar/rezervasyon-sayfasi/DoluGun.png) | Dolu gün + bekleme listesi formu | 2 (liste: 5) | publicSearchDays, publicJoinWaitlist | ✓ |
@@ -57,7 +57,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TakvimKapali](ekranlar/salon-paneli/TakvimKapali.png) | Kapalı gün + "Yalnızca bu gün için aç" | 2 | manageCreateBranchOverride | ✓ |
 | [TakvimSaltOkunur](ekranlar/salon-paneli/TakvimSaltOkunur.png) | Salt okunur abonelik | 6 | manageGetSession | ✓ |
 | [TakvimSurukle](ekranlar/salon-paneli/TakvimSurukle.png) | Sürükle-bırak | 2 | manageRescheduleAppointment | ✓ |
-| [YeniRandevu](ekranlar/salon-paneli/YeniRandevu.png) | Yeni randevu modalı | 2 | manageSearchSlots, manageCreateAppointment, manageListCustomers | ✓ |
+| [YeniRandevu](ekranlar/salon-paneli/YeniRandevu.png) | Yeni randevu modalı (B4: "Kapora iste") | 2 | manageSearchSlots, manageCreateAppointment, manageListCustomers | ✓ |
 | [RandevuPanel](ekranlar/salon-paneli/RandevuPanel.png) | Onay bekleyen randevu yan paneli | 3 | manageGetAppointment, manageApproveAppointment, manageDeclineAppointment | ✓ |
 | [RandevuPanelKapora](ekranlar/salon-paneli/RandevuPanelKapora.png) | Kapora bekleyen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived, manageRemindDeposit | ✓ |
 | [RandevuPanelHavale](ekranlar/salon-paneli/RandevuPanelHavale.png) | Havalesi bildirilen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived | ✓ |
@@ -109,14 +109,14 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [RaporlarBos](ekranlar/salon-paneli/RaporlarBos.png) | Rapor yok | 6 | — | ✓ |
 | [BildirimPaneli](ekranlar/salon-paneli/BildirimPaneli.png) | Bildirim paneli | 3 | manageListInAppNotifications | ✓ |
 | [Ayarlar](ekranlar/salon-paneli/Ayarlar.png) | Randevu kuralları, kapora, iptal ve gelmeme, gizlilik | 1 (kapora 4) | manageGetBrandSettings, manageUpdateBrandSettings | ✓ |
-| [AyarlarIsletme](ekranlar/salon-paneli/AyarlarIsletme.png) | İşletme bilgileri | 1 | manageGetBrand, manageUpdateBrand | ✓ |
+| [AyarlarIsletme](ekranlar/salon-paneli/AyarlarIsletme.png) | İşletme bilgileri; logo, galeri (T-159, T-165) | 1 / B1 / B3 | manageGetBrand, manageUpdateBrand, manageUploadBrandLogo, manageAddBrandGalleryPhoto, manageDeleteBrandGalleryPhoto, manageReorderBrandGallery | ✓ |
 | [AyarlarSube](ekranlar/salon-paneli/AyarlarSube.png) | Şube saatleri, özel günler, takvim düzeni | 1 | manageSetBranchWorkingHours, manageCreateBranchOverride, manageUpdateBranch | ✓ |
 | [SubeEkle](ekranlar/salon-paneli/SubeEkle.png) | Şube ekle | 1 | manageCreateBranch | ✓ |
 | [AyarlarRezervasyon](ekranlar/salon-paneli/AyarlarRezervasyon.png) | Rezervasyon sayfası | 1 | manageGetBookingPageSettings, manageUpdateBookingPageSettings | ✓ |
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
 | [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
 | [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
-| [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler | 6 | — | ✓ |
+| [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler (B5: "Personele ek yetkiler") | 6 | — | ✓ |
 | [AyarlarKvkk](ekranlar/salon-paneli/AyarlarKvkk.png) | KVKK ve veri | 5 / 6 | — | ✓ |
 | [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
 | [AyarlarAbonelikTanimsiz](ekranlar/salon-paneli/AyarlarAbonelikTanimsiz.png) | Abonelik: ödeme yöntemi tanımsız | 6 | manageGetSubscription | ✓ |
@@ -127,6 +127,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [Profilim](ekranlar/salon-paneli/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [FotografKirp](ekranlar/salon-paneli/FotografKirp.png) | Fotoğrafı kırp: kare çerçeve, yuvarlak önizleme (personel kartı, Profilim; T-159) | B2 | manageUploadStaffPhoto | ✓ |
 | [LogoKirp](ekranlar/salon-paneli/LogoKirp.png) | Logoyu kırp: kare çerçeve, sığdırma ve saydam dolgu (T-159) | B1 | manageUploadBrandLogo | ✓ |
+| [GaleriKirp](ekranlar/salon-paneli/GaleriKirp.png) | Galeri fotoğrafını kırp: 4:3 çerçeve; arkada boş galeri (T-165) | B3 | manageAddBrandGalleryPhoto | ✓ |
 | [TabletGenel](ekranlar/salon-paneli/TabletGenel.png) | Tablet: genel bakış | 1 | — | ✓ |
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |
@@ -226,7 +227,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [RandevuIslem](ekranlar/isletme-uygulamasi/RandevuIslem.png) | Randevu işlemleri alt sayfası | 5 | manageRescheduleAppointment, manageCancelAppointment | ✓ |
 | [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? | 5 (4) | manageMarkDepositReceived, manageRemindDeposit | ✓ |
 | [OdemeAl](ekranlar/isletme-uygulamasi/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
-| [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu | 5 | manageSearchSlots, manageCreateAppointment | ✓ |
+| [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu (B4: "Kapora iste") | 5 | manageSearchSlots, manageCreateAppointment, manageGetBrandSettings | ✓ |
 | [Sira](ekranlar/isletme-uygulamasi/Sira.png) | Kapıda sıra | 5 | manageListWalkIns | ✓ |
 | [SiraEkle](ekranlar/isletme-uygulamasi/SiraEkle.png) | Sıraya ekle | 5 | manageCreateWalkIn | ✓ |
 | [SiraBos](ekranlar/isletme-uygulamasi/SiraBos.png) | Sıra boş | 5 | — | ✓ |

@@ -41,6 +41,8 @@ enum ErrorCode {
   slugUnavailable(r'slug_unavailable'),
   @JsonValue(r'deposit_unavailable_no_iban')
   depositUnavailableNoIban(r'deposit_unavailable_no_iban'),
+  @JsonValue(r'deposit_unavailable_no_phone')
+  depositUnavailableNoPhone(r'deposit_unavailable_no_phone'),
   @JsonValue(r'deposit_required')
   depositRequired(r'deposit_required'),
   @JsonValue(r'deposit_reminder_already_sent')

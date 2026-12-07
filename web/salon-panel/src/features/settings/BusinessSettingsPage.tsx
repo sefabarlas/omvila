@@ -9,6 +9,7 @@ import { useApi } from '@/app/api-context';
 import { industries } from '@/shared/industries';
 import type { IndustryCode } from '@/shared/industries';
 import { brandQuery, useUpdateBrand } from './api';
+import { BrandGalleryField } from './BrandGalleryField';
 import { BrandLogoField } from './BrandLogoField';
 import type { Brand, BrandUpdate } from './api';
 import { ConflictBanner } from '@/shared/ConflictBanner';
@@ -147,6 +148,12 @@ export function BusinessSettingsPage() {
             />
           </div>
         </SettingsCard>
+        <BrandGalleryField
+          brand={brand}
+          onConflict={() => {
+            setConflict(true);
+          }}
+        />
         <SettingsCard title="İletişim" description="Şube adres ve telefonları Şubeler sayfasında.">
           <div className={styles.grid}>
             <TextField

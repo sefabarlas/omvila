@@ -13,4 +13,5 @@ internal sealed record ManageAppointmentCreate(
     string? StaffNote,
     RecurrenceRequest? Recurrence,
     bool? NotifyCustomer,
-    bool? AllowOutsideWorkingHours);
+    bool? AllowOutsideWorkingHours,
+    ManageAppointmentDeposit? Deposit = null);

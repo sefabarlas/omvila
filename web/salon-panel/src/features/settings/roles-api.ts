@@ -10,6 +10,8 @@ export type ManageUserUpdate = components['schemas']['ManageUserUpdate'];
 export type MembershipRole = ManageUser['role'];
 export type RoleMatrixRow = components['schemas']['RoleMatrix']['rows'][number];
 export type RoleAccessLevel = components['schemas']['RoleAccessLevel'];
+export type StaffPermissionSettings = components['schemas']['StaffPermissionSettings'];
+export type StaffPermissionSettingsUpdate = components['schemas']['StaffPermissionSettingsUpdate'];
 
 /** Kullanıcılar (manageListUsers; settings.roles). */
 export function usersQuery(api: Api) {
@@ -25,6 +27,32 @@ export function roleMatrixQuery(api: Api) {
     queryKey: queryKeys.roleMatrix(),
     queryFn: () => unwrap(api.GET('/api/v1/manage/roles')),
     staleTime: Infinity,
+  });
+}
+
+/** "Personele ek yetkiler" (manageGetStaffPermissionSettings; settings.roles; T-162). */
+export function staffPermissionsQuery(api: Api) {
+  return queryOptions({
+    queryKey: queryKeys.staffPermissions(),
+    queryFn: () => unwrap(api.GET('/api/v1/manage/brand/staff-permissions')),
+  });
+}
+
+/** Anahtar değişince kaydedilir (manageUpdateStaffPermissionSettings; If-Match). */
+export function useUpdateStaffPermissions() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ version, body }: { version: string; body: StaffPermissionSettingsUpdate }) =>
+      unwrap(
+        api.PUT('/api/v1/manage/brand/staff-permissions', {
+          params: { header: ifMatch(version) },
+          body,
+        }),
+      ),
+    onSuccess: (settings) => {
+      queryClient.setQueryData(queryKeys.staffPermissions(), settings);
+    },
   });
 }
 

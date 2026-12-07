@@ -31,6 +31,8 @@ abstract class _$ManageAppointmentCreateCWProxy {
     bool? allowOutsideWorkingHours,
   );
 
+  ManageAppointmentCreate deposit(ManageAppointmentCreateDeposit? deposit);
+
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -48,6 +50,7 @@ abstract class _$ManageAppointmentCreateCWProxy {
     RecurrenceRequest? recurrence,
     bool? notifyCustomer,
     bool? allowOutsideWorkingHours,
+    ManageAppointmentCreateDeposit? deposit,
   });
 }
 
@@ -101,6 +104,10 @@ class _$ManageAppointmentCreateCWProxyImpl
   ) => this(allowOutsideWorkingHours: allowOutsideWorkingHours);
 
   @override
+  ManageAppointmentCreate deposit(ManageAppointmentCreateDeposit? deposit) =>
+      this(deposit: deposit);
+
+  @override
   /// This function **does support** nullification of nullable fields. All `null` values passed to `non-nullable` fields will be ignored. You can also use `ManageAppointmentCreate(...).copyWith.fieldName(...)` to override fields one at a time with nullification support.
   ///
   /// Usage
@@ -118,6 +125,7 @@ class _$ManageAppointmentCreateCWProxyImpl
     Object? recurrence = const $CopyWithPlaceholder(),
     Object? notifyCustomer = const $CopyWithPlaceholder(),
     Object? allowOutsideWorkingHours = const $CopyWithPlaceholder(),
+    Object? deposit = const $CopyWithPlaceholder(),
   }) {
     return ManageAppointmentCreate(
       branchId: branchId == const $CopyWithPlaceholder()
@@ -161,6 +169,10 @@ class _$ManageAppointmentCreateCWProxyImpl
           ? _value.allowOutsideWorkingHours
           // ignore: cast_nullable_to_non_nullable
           : allowOutsideWorkingHours as bool?,
+      deposit: deposit == const $CopyWithPlaceholder()
+          ? _value.deposit
+          // ignore: cast_nullable_to_non_nullable
+          : deposit as ManageAppointmentCreateDeposit?,
     );
   }
 }
@@ -228,6 +240,12 @@ ManageAppointmentCreate _$ManageAppointmentCreateFromJson(
       'allowOutsideWorkingHours',
       (v) => v as bool? ?? false,
     ),
+    deposit: $checkedConvert(
+      'deposit',
+      (v) => v == null
+          ? null
+          : ManageAppointmentCreateDeposit.fromJson(v as Map<String, dynamic>),
+    ),
   );
   return val;
 });
@@ -245,6 +263,7 @@ Map<String, dynamic> _$ManageAppointmentCreateToJson(
   'recurrence': ?instance.recurrence?.toJson(),
   'notifyCustomer': ?instance.notifyCustomer,
   'allowOutsideWorkingHours': ?instance.allowOutsideWorkingHours,
+  'deposit': ?instance.deposit?.toJson(),
 };
 
 const _$ManageAppointmentCreateChannelEnumEnumMap = {

@@ -58,11 +58,12 @@ public sealed partial class RolePermissionsDocumentTests
     }
 
     // ✔ tam, Ş kendi şubeleri, K yalnız kendi kayıtları, — yok. Dipnotlar belgedeki açıklamaya göre:
-    // "K*" v1'de kapalı (S-07); "—**" yok; "✔***" (yöneticinin hizmet düzenlemesi) yalnız kendi şubesi.
+    // "K*" kendi kayıtları, markanın "Personele ek yetkiler" anahtarına bağlı (S-07, T-162; RolePermissions.IsBrandToggled);
+    // "—**" yok; "✔***" (yöneticinin hizmet düzenlemesi) yalnız kendi şubesi.
     private static PermissionScope? Cell(string raw, string code)
     {
         var cell = raw.Trim();
-        if (cell.StartsWith("K*", StringComparison.Ordinal) || cell.StartsWith('—'))
+        if (cell.StartsWith('—'))
         {
             return null;
         }
