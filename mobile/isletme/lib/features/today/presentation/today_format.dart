@@ -8,7 +8,8 @@ String todayHeader(ManageToday today) =>
 
 /// "ÇALIŞMA 10–20" (MainBos): ilk başlangıç – son bitiş, şubenin saat
 /// diliminde. Tam saatlerde dakika yazılmaz; biri buçuklu ise ikisi de
-/// "10:30–19:00". Bugün çalışma saati yoksa null.
+/// "10:30–19:00". Gece yarısını aşan aralıkta bitiş ertesi günün saatidir
+/// ("18–2"). Bugün çalışma saati yoksa null.
 String? workingHoursLabel(
   List<TodayWorkingInterval> intervals,
   String timeZone,
@@ -17,14 +18,22 @@ String? workingHoursLabel(
     return null;
   }
 
-  final start = toBranchTime(intervals.first.startUtc, timeZone);
-  final end = toBranchTime(intervals.last.endUtc, timeZone);
+  // Dünden taşan gece aralığı (T-163) bugünün kendi aralıkları varken etikete
+  // girmez: cumartesi "10–19", yalnız taşan aralık varsa "18–2".
+  final lastDay = toBranchDate(intervals.last.startUtc, timeZone);
+  final own = intervals
+      .where((i) => toBranchDate(i.startUtc, timeZone) == lastDay)
+      .toList();
+  final first = own.first;
+  final last = own.last;
+  final start = toBranchTime(first.startUtc, timeZone);
+  final end = toBranchTime(last.endUtc, timeZone);
   if (start.minute == 0 && end.minute == 0) {
     return '${start.hour}–${end.hour}';
   }
 
-  return '${formatTime(intervals.first.startUtc, timeZone)}–'
-      '${formatTime(intervals.last.endUtc, timeZone)}';
+  return '${formatTime(first.startUtc, timeZone)}–'
+      '${formatTime(last.endUtc, timeZone)}';
 }
 
 /// "50 dk sonra", "1 sa 20 dk sonra"; başlamışsa "Şimdi".

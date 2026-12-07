@@ -31,8 +31,9 @@ export function OpenDayModal({ branchId, date, defaults, onClose }: OpenDayModal
       return;
     }
 
-    if (end <= start) {
-      setError('Kapanış saati açılıştan sonra olmalı.');
+    // Kapanış açılıştan önceyse aralık ertesi güne taşar (T-163); ertesi gün sınırını sunucu denetler.
+    if (end === start) {
+      setError('Kapanış saati açılışla aynı olamaz.');
       return;
     }
 

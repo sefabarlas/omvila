@@ -36,11 +36,12 @@ const schema = z
           path: ['end'],
           message: 'Başlangıç ve bitiş saatini girin.',
         });
-      } else if (values.end <= values.start) {
+      } else if (values.end === values.start) {
+        // Bitiş başlangıçtan önceyse aralık ertesi güne taşar (T-163); ertesi gün sınırını sunucu denetler.
         ctx.addIssue({
           code: 'custom',
           path: ['end'],
-          message: 'Bitiş saati başlangıçtan sonra olmalı.',
+          message: 'Bitiş saati başlangıçla aynı olamaz.',
         });
       }
     }
