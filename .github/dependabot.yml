@@ -1,0 +1,100 @@
+# Bağımlılık güncellemeleri (docs/mimari/test-ortami.md § Bağımlılık güncellemeleri).
+# Haftalık; küçük ve yama sürümleri ekosistem başına tek PR'da toplanır, büyük sürümler ayrı PR olur.
+# Açık PR sınırı düşük tutulur. Commit biçimi commitlint'e uyar: chore(repo): ...
+version: 2
+
+updates:
+  # Backend: merkezi paket sürümleri (api/Directory.Packages.props).
+  - package-ecosystem: nuget
+    directory: /api
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore(repo)
+    groups:
+      nuget-minor-patch:
+        update-types: [minor, patch]
+
+  # Web ve paketler: kökteki pnpm çalışma alanı (tek pnpm-lock.yaml).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore(repo)
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  # Flutter: Dart pub workspace kökü (pubspec.yaml; mobile/isletme, mobile/musteri, packages/omvila_ui,
+  # packages/api-client-dart üyeleri tek pubspec.lock ile çözülür).
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore(repo)
+    groups:
+      pub-minor-patch:
+        update-types: [minor, patch]
+
+  # Kapsayıcı imajları: api ve web Dockerfile'ları.
+  - package-ecosystem: docker
+    directories:
+      - /api
+      - /web/salon-panel
+      - /web/platform-panel
+      - /web/rezervasyon
+      - /web/tanitim
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(repo)
+    groups:
+      docker-minor-patch:
+        update-types: [minor, patch]
+
+  # Compose imajları: yerel altyapı (docker-compose.yml) ve test ortamı (deploy/staging).
+  - package-ecosystem: docker-compose
+    directories:
+      - /
+      - /deploy/staging
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(repo)
+    groups:
+      compose-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # PostgreSQL büyük sürümü veri birimini yükseltme gerektirir (pg_upgrade); elle yapılır.
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(repo)
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

@@ -49,6 +49,16 @@ flowchart LR
 - İmajlar: `ghcr.io/sefabarlas/omvila-<api|salon-panel|platform-panel|rezervasyon|tanitim>:<TAG>`. API ve site adresleri web imajlarına derlemede gömülür; adres değişirse web imajları yeniden derlenir.
 - Yüklenen dosyalar (dekont, marka logosu, personel fotoğrafı) api'nin `/data/files` biriminde (`FileStorage__RootPath`). Logo adresinin kökü `FileStorage__PublicBaseUrl` (compose'da `https://${API_HOST}/`; yeni gizli değer gerekmez): `logoUrl` = `https://api.test.omvila.com.tr/api/v1/public/brand-logos/<kimlik>.png` (T-159). Personel fotoğrafı aynı kökle: `photoUrl` = `…/api/v1/public/staff-photos/<kimlik>.jpg` (T-160).
 
+### Güvenlik başlıkları
+
+Tarayıcı güvenlik başlıklarını kenardaki Caddy verir ([`deploy/staging/Caddyfile`](../../deploy/staging/Caddyfile), `(security)` ve `(csp)` parçaları); uygulama kapsayıcılarındaki Caddyfile'lar başlık koymaz, tek yer kenardır.
+
+- Her adres (yönlendirmeler dahil): `Strict-Transport-Security: max-age=31536000` (`includeSubDomains` ve `preload` yok: alan adının her alt adının HTTPS olduğu güvence altında değil), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin` (arka uç kendi değerini verdiyse o kalır), `Server` başlığı silinir.
+- Ön yüzler (salon, admin, r, www, çıplak alan adı) CSP: `default-src 'self'`, `img-src` ve `connect-src`'de ek olarak API kökeni (`API_URL`, web imajlarına gömülen adresle aynı; Caddy'ye compose'dan geçer), `img-src`'de `data:` ve `blob:` (kırpma önizlemesi), `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'`. `style-src 'self' 'unsafe-inline'` (Next sunucuda `style=""` yazar). `script-src`: Vite panellerinde yalnız `'self'`; Next uygulamalarında (rezervasyon, tanıtım) `'self' 'unsafe-inline'`, çünkü Next RSC yükünü ve tema betiğini satır içi `<script>` ile verir.
+- API: `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'` (JSON, görsel, dosya). SMS günlüğü sayfası kendi CSP'sini verir; kenar onu ezmez.
+- Salon panelinde Zod 4 açılışta `Function("")` ile JIT denemesi yapar; CSP bunu engeller, Zod `try/catch` ile JIT'siz doğrulamaya düşer. Konsolda bir CSP ihlali görünmesi beklenir, işlev bozulmaz (`z.config({ jitless: true })` ile susturulabilir).
+- Daha sıkı politika için: Next uygulamalarında `'unsafe-inline'` yerine istek başına nonce (rezervasyonda `proxy.ts` ile nonce üretip `x-nonce` üzerinden Next'e vermek; sayfalar dinamik render olur) veya statik tanıtım sitesinde derlemeden sonra satır içi betiklerin özetini (`sha256-…`) Caddyfile'a yazmak; panellerde `style-src`'den `'unsafe-inline'`ı kaldırmak için satır içi `<style>` ve `style=""` olmadığının tarayıcıda doğrulanması; `report-to` ile ihlal raporu toplamak.
+
 ## Sunucu
 
 - Hostinger KVM 2 VPS (Almanya), 21 Kasım 2026'da 12 aylık alındı. Ubuntu 26.04 LTS, 2 vCPU, 8 GB bellek, 96 GB disk, 2 GB takas. Adres ve erişim ekipte bilinir; depo herkese açık olduğundan burada yazmaz. Komutlarda `<sunucu>` olarak geçer.
