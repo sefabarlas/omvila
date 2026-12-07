@@ -43,6 +43,7 @@ public static class IdentityModule
             .Validate(o => o.IsValid(), "Auth:Otp ayarları eksik veya geçersiz.")
             .ValidateOnStart();
         services.AddSingleton<OtpHasher>();
+        services.AddScoped<OtpBudget>();
         services.AddScoped<OtpService>();
         services.AddScoped<TrustedDeviceService>();
         services.AddSingleton<SignupTokenService>();

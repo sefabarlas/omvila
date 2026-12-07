@@ -105,6 +105,9 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `OtpMaxAttempts` | 5 | Platform | Beşinci yanlışta kod geçersiz | |
 | `OtpLockoutMinutes` | 5 | Platform | "5 dakika sonra yeni kod isteyebilirsiniz"; kilit telefon başına (o telefonun hiçbir kodu doğrulanmaz); SMS'i gitmeyen kodun kilidi yalnız aynı amaca | |
 | `OtpMaxPerPhonePerHour` | 5 | Platform | Hız sınırı; yalnız SMS'i giden kodlar sayılır (amaçtan bağımsız). Ayrıca IP başına sınır (IPv6 /64 önekiyle) | |
+| `OtpGlobalMaxPerHour` | 300 | Platform | Platform genelinde son 60 dakikada SMS'i giden en fazla kod (OMVILA'nın ödediği OTP SMS bütçesi; `Auth:Otp:GlobalMaxPerHour`). Dolunca yeni kod isteği telefon sınırıyla aynı 429 `rate_limited` + `retryAfterSeconds` alır; SMS'i gitmeyen kod sayılmaz ama o da aynı yanıtı alır. Ürün sahibi kararı 2026-12-07 (T-167) | ✔ |
+| `OtpGlobalMaxPerDay` | 3000 | Platform | Aynı bütçe, son 24 saat (`Auth:Otp:GlobalMaxPerDay`; saatlikten küçük olamaz). T-167 | ✔ |
+| `OtpGlobalAlertPercent` | 50 | Platform | Saatlik veya günlük bütçenin bu yüzdesine ulaşınca ve bütçe dolunca alarm: Critical günlük ve `OpsAlertEmail`'e e-posta; pencere ve düzey başına pencere süresinde bir kez (`Auth:Otp:GlobalAlertPercent`, 1–99). T-167 | ✔ |
 | `AccessTokenLifetimeMinutes` | 15 | Platform | Tüm audience'lar | |
 | `RefreshTokenLifetimeDays` | 30 (hatırla) / 1 (hatırlama) | Platform | Panel "Bu bilgisayarda 30 gün hatırla". Mobil uygulamalar her zaman 30 gün, kullanıldıkça uzar | |
 | `PublicBookingTokenMinutes` | 30 | Platform | Rezervasyon sayfasında OTP sonrası jeton | |
@@ -151,6 +154,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `ArchiveNoticeDays` | 7 | owner.subscription_archive_soon e-postası iptal edilen hesabın arşivinden bu kadar gün önce, bir kez (T-143) | |
 | `VatRate` | 20 | Fatura KDV oranı, yüzde (`Platform:VatRatePercent`; ürün sahibi kararı 2026-12-02, S-14); tanımlı değilse fatura vergisi 0 yazılır (T-118) | ✔ |
 | `TrialCredits` | 200 | Deneme hediyesi SMS (`Platform:TrialCredits`; ürün sahibi kararı 2026-12-02, S-14) | ✔ |
+| `OpsAlertEmail` | boş | OMVILA ekibinin işletim alarmı adresi (`Platform:OpsAlertEmail`; ortamdan, depoda adres yok). Boşsa alarm yalnız günlükte. Bugün yalnız OTP SMS bütçesi alarmı (T-167) | |
 | `Plan.*Price*`, `CreditPackage.PriceMinor` | KDV hariç, kuruş: Tekil (`solo`) 54900 / yıllık 549000; Salon (`salon`) 129000 / 1290000; Salon Plus (`salon_plus`) 249000 / 2490000. Kontör: 1.000 = 34900, 5.000 = 149000, 20.000 = 499000 | Veride (platform paneli "Planı düzenle"); kodda yok. Ürün sahibi kararı 2026-12-02, S-14; gerekçe [rakip araştırması](../fiyatlandirma/rakip-arastirmasi.md) | ✔ |
 | `Plan.StaffLimit`, `IncludedBranchCount`, `ExtraBranchPriceMinor` | Tekil 1 personel / 1 şube; Salon 10 / 1; Salon Plus sınırsız / 2, ek şube 99000 (aylık, KDV hariç). Ek şube yalnız Salon Plus'ta | Veride; `IncludedSmsCredits` boş (aylık yükleme işi yok) | ✔ |
 | `VatNote` | "KDV hariç" | Fiyat altında "aylık · KDV hariç" (`web/tanitim/content/pricing.json` `vatNote`); faturada %20 eklenir | ✔ |

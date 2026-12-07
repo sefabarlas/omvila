@@ -173,4 +173,10 @@ public static class NotificationEvents
 
     /// <summary>İşletme e-postası (isteyen kullanıcı): "Verileriniz hazır" (Tüm verileri dışa aktar indirme bağlantısı; T-121).</summary>
     public const string OwnerDataExportReady = "owner.data_export_ready";
+
+    /// <summary>
+    /// OMVILA ekibine e-posta (<c>Platform:OpsAlertEmail</c>): platform geneli OTP SMS bütçesinin uyarı eşiğine veya sınırına
+    /// ulaşıldı (T-167). Adres boşsa yalnız günlük.
+    /// </summary>
+    public const string OpsOtpBudget = "ops.otp_budget";
 }

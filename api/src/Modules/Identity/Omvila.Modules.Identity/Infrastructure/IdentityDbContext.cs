@@ -11,6 +11,8 @@ internal sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> opti
 
     public DbSet<OtpChallenge> OtpChallenges => Set<OtpChallenge>();
 
+    public DbSet<OtpBudgetAlert> OtpBudgetAlerts => Set<OtpBudgetAlert>();
+
     public DbSet<User> Users => Set<User>();
 
     public DbSet<UserMembership> Memberships => Set<UserMembership>();

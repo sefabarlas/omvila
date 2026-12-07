@@ -21,11 +21,11 @@ Yol haritası A3 ([yol-haritasi.md](../urun/yol-haritasi.md)). Kod OWASP Top 10 
 | 10 | Hiçbir yüzeyde tarayıcı güvenlik başlığı yoktu (HSTS, CSP, çerçeveleme, nosniff) | Orta | #314: kenar Caddy'de HSTS, CSP (`frame-ancestors 'none'`), X-Frame-Options, nosniff, Referrer-Policy, `Server` kaldırıldı |
 | 11 | Bağımlılık güncelleme/taraması yoktu | Düşük | #314: Dependabot (nuget, npm, pub, docker, actions; haftalık, gruplu) |
 | 12 | Yerel docker-compose portları bütün ağ arayüzlerinde açıktı | Bilgi | #314: 127.0.0.1'e bağlandı |
+| 13 | Genel OTP ve SMS bütçesi yoktu: IP sınırı aşılabilirse (botnet) OMVILA'nın OTP SMS maliyeti büyüyordu | Orta | bu PR: platform genelinde SMS'i giden kod saatte 300, günde 3.000 (ürün sahibi kararı 2026-12-07, T-167); dolunca 429 `rate_limited`, %50'de ve dolunca Critical günlük ve `Platform:OpsAlertEmail`'e e-posta (pencere ve düzey başına bir kez). Anormal trafikte doğrulama sorusu açık değil; izleme (A2) ile değerlendirilir |
 
 ## Açık kalanlar
 | # | Konu | Önem | Öneri / bağımlılık |
 |---|---|---|---|
-| 13 | Genel OTP ve SMS bütçesi yok: IP sınırı aşılabilirse (botnet) OMVILA'nın OTP SMS maliyeti büyür; yalnız +90 cep numarası kabul edildiğinden uluslararası ücret dolandırıcılığı yok | Orta | Saatlik/günlük üst sınır ve alarm; eşik ürün kararı. İzleme (A2) ile birlikte; gerekirse anormal trafikte doğrulama sorusu |
 | 14 | Müsaitlik uçları anonim ve hız sınırsız; tek istemci saniyede yüzlerce hesap isteyebilir | Düşük-orta | Ters vekilde veya API'de IP başına cömert sınır; canlı ortam (A1) ile |
 | 15 | Müşteri kartı Paketler sekmesi şube kapsamı uygulamıyor (Ödemeler ve Değerlendirmeler uyguluyor): şube yöneticisi ve personel başka şubede satılan paketi görür | Düşük | Ürün kararı: paket bütün şubelerde geçerli olabildiği için kasıtlı da olabilir; karar sonrası roller-yetkiler.md'ye yazılır |
 | 16 | Platform paneli yenileme jetonu `sessionStorage`'da (salon paneli HttpOnly çerez kullanıyor) | Düşük | Admin yüzeyine HttpOnly çerez; CSP (#314) riski azaltır |

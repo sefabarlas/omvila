@@ -26,6 +26,7 @@ internal sealed class OtpService(
     IClock clock,
     IIdGenerator ids,
     IOptions<OtpOptions> options,
+    OtpBudget budget,
     IServiceScopeFactory scopes)
 {
     public Task<Result<OtpIssued>> RequestAsync(PhoneNumber phone, OtpPurpose purpose, CancellationToken ct) =>
@@ -81,6 +82,13 @@ internal sealed class OtpService(
             return TooMany(ErrorCodes.RateLimited, delivered.Min(c => c.CreatedUtc) + Duration.FromHours(1) - now);
         }
 
+        // Kural: platform geneli OTP SMS bütçesi (T-167; saatlik ve günlük). Dolunca SMS'siz istek de aynı yanıtı alır.
+        var usage = await budget.LoadAsync(now, ct);
+        if (budget.RetryAfter(usage, now) is { } budgetRetry)
+        {
+            return TooMany(ErrorCodes.RateLimited, budgetRetry);
+        }
+
         var code = NewCode(settings.Length);
         var challenge = OtpChallenge.Create(
             ids.New(), phone.E164, purpose, hasher.Hash(purpose, phone.E164, code), now, Duration.FromSeconds(settings.TtlSeconds), branchId, deliver);
@@ -91,6 +99,7 @@ internal sealed class OtpService(
             await notifications.EnqueueSmsAsync(
                 new SmsNotification(NotificationEvents.OtpCode, phone.E164, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = code }),
                 ct);
+            await budget.RecordDeliveredAsync(usage, now, ct);
         }
 
         return new OtpIssued(challenge.Id, settings.TtlSeconds, settings.ResendCooldownSeconds, phone.Masked);

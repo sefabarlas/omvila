@@ -66,6 +66,8 @@ x-api-env: &api-env
   Email__Smtp__EnableSsl: ${EMAIL_SMTP_SSL:-true}
   Email__Smtp__UserName: ${EMAIL_SMTP_USER:-}
   Email__Smtp__Password: ${EMAIL_SMTP_PASSWORD:-}
+  # OTP SMS bütçesi alarmının alıcısı (T-167); boşsa alarm yalnız günlükte.
+  Platform__OpsAlertEmail: ${OPS_ALERT_EMAIL:-}
 
 services:
   postgres:

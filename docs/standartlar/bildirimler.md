@@ -84,7 +84,7 @@ Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (i�
 | `staff.daily_summary` | Tercihe göre (kapalı varsayılan) | `Gün sonu özeti` | `{n} randevu tamamlandı, {tutar} tahsilat.` | Bugün |
 
 ## E-posta (işletmeye, gönderen OMVILA)
-Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-posta satırları; brif `docs/eposta-tasarim-brifi.md`), kodda `EmailBuilder` (Infrastructure/Email; renkler tasarım tokenlarından üretilen `EmailColors`, T-142). İşletme e-postaları kapatılamaz: altbilgi `OMVILA · İşletme hesabınızla ilgili bilgilendirme.`, tercih cümlesi yazılmaz. OMVILA ekibine e-posta gönderilmez (T-116; günlük onay kuyruğu özeti eklenmedi, ürün sahibi kararı 2026-12-01).
+Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-posta satırları; brif `docs/eposta-tasarim-brifi.md`), kodda `EmailBuilder` (Infrastructure/Email; renkler tasarım tokenlarından üretilen `EmailColors`, T-142). İşletme e-postaları kapatılamaz: altbilgi `OMVILA · İşletme hesabınızla ilgili bilgilendirme.`, tercih cümlesi yazılmaz. OMVILA ekibine e-posta gönderilmez (T-116; günlük onay kuyruğu özeti eklenmedi, ürün sahibi kararı 2026-12-01); tek istisna aşağıdaki işletim alarmıdır (T-167).
 
 | EventCode | Ne zaman |
 |---|---|
@@ -106,7 +106,14 @@ Görünüm: tasarım tuvali "OMVILA Bildirim ve Dağıtım Varlıkları" (E-post
 | `owner.payment_notice_not_found` / `owner.payment_notice_rejected` | Havale bulunamadı / bildirim reddedildi (push ile birlikte). Konu `Havaleniz bulunamadı` / `Havale bildiriminiz reddedildi`; "OMVILA ekibinin notu: {not}"; buton `Yeniden bildir` / `Aboneliği aç` (T-124) |
 | `owner.sms_sender_approved` / `owner.sms_sender_rejected` | SMS gönderen adı onaylandı / onaylanmadı (bildirim paneli kaydıyla birlikte, push yok; T-124, T-132). Konu `SMS gönderen adınız onaylandı` / `SMS gönderen adınız onaylanmadı`; retde "Neden: {neden}"; buton `Ayarları aç` |
 
-Platform ekibine ayrı bildirim olayı yoktur: yeni havale bildirimi ve SMS adı başvurusu platform panelindeki "Onay kuyrukları" rozetinde (`AdminSession.pendingApprovalCount`) görünür (T-116).
+### OMVILA ekibine işletim alarmı (T-167)
+Alıcı `Platform:OpsAlertEmail` (boşsa e-posta yok, alarm yalnız Critical günlükte). Altbilgi `OMVILA · Platform işletim uyarısı. Adres Platform:OpsAlertEmail ayarındadır.`; panel bağlantısı ve kişisel veri (telefon) yoktur.
+
+| EventCode | Ne zaman |
+|---|---|
+| `ops.otp_budget` | Platform geneli OTP SMS bütçesinin (`OtpGlobalMaxPerHour` 300 / `OtpGlobalMaxPerDay` 3000) `OtpGlobalAlertPercent` (50) yüzdesine ulaşıldığında ve bütçe dolduğunda; pencere ve düzey başına pencere süresinde bir kez. Konu `Doğrulama kodu SMS bütçesi uyarı eşiğinde: son 1 saat 150 / 300` veya `Doğrulama kodu SMS bütçesi doldu: son 24 saat 3.000 / 3.000`; gönderilen kod / sınır, pencere, zaman (Europe/Istanbul) ve kontrol notu. Dolunca yeni kod istekleri 429 alır |
+
+Platform ekibine başka bildirim olayı yoktur: yeni havale bildirimi ve SMS adı başvurusu platform panelindeki "Onay kuyrukları" rozetinde (`AdminSession.pendingApprovalCount`) görünür (T-116).
 
 ## Şablon testi (zorunlu)
 `Notifications.Tests/TemplateLengthTests`: her SMS şablonu, en uzun gerçekçi değerlerle (salon adı 30 karakter, en uzun Türkçe ay ve gün kısaltması, 4 haneli tutar, 26 karakter IBAN, 10 karakter kod) render edilir. GSM-7 Türkçe ile 155 karakteri geçmemeli. Geçerse test başarısız olur; şablon kısaltılır veya değişken kırpılır (salon adı kısaltması).

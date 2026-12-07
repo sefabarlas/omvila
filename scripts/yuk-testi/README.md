@@ -28,7 +28,7 @@ HIZ=50 SURE=2m k6 run scripts/yuk-testi/rezervasyon.js
 ```
 Değişkenler: `API_URL` (varsayılan `http://localhost:5090`), `BRAND_SLUG` (`kuafor-defne`), `HIZ` (saniyede yeni müşteri, 50), `SURE` (2m), `SENARYO=gezinme` (yalnız okuma; jeton gerekmez, randevu yazılmaz).
 
-- `jetonlar.sh` kodu sahte SMS günlüğünden (`infra.dev_sms_log`) okur; yalnız bu ortamda çalışır. Tek IP'den çok kod istediği için `env.sh` IP başına OTP sınırını yalnız bu ortamda yükseltir.
+- `jetonlar.sh` kodu sahte SMS günlüğünden (`infra.dev_sms_log`) okur; yalnız bu ortamda çalışır. Tek IP'den çok kod istediği için `env.sh` IP başına ve platform geneli OTP sınırlarını yalnız bu ortamda yükseltir.
 - Test sunucusuna karşı yalnız `SENARYO=gezinme` ve düşük hızla çalıştırın: `ayni_saat` demo markasına randevu yazar. Canlıya karşı çalıştırmayın.
 - Temizlik: `docker rm -f omvila-yuk-pg`.
 
