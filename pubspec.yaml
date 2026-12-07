@@ -13,7 +13,7 @@ workspace:
   - mobile/musteri
 
 dev_dependencies:
-  melos: ^7.0.0
+  melos: ^8.10.2
   very_good_analysis: ^9.0.0
 
 melos:
