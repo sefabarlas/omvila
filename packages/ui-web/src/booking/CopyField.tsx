@@ -64,8 +64,7 @@ export function CopyField({
           setCopiedValue(null);
         }}
       >
-        {copied ? copiedLabel : copyLabel}{' '}
-        <span className={shared.visuallyHidden}>{label}</span>
+        {copied ? copiedLabel : copyLabel} <span className={shared.visuallyHidden}>{label}</span>
       </BookingButton>
       <span className={shared.visuallyHidden} role="status">
         {copied ? `${label} ${copiedLabel.toLocaleLowerCase('tr-TR')}` : ''}
