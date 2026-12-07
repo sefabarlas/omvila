@@ -210,7 +210,7 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("ck_branch_working_hours_day", "day_of_week BETWEEN 1 AND 7");
 
-                            t.HasCheckConstraint("ck_branch_working_hours_range", "start_time < end_time");
+                            t.HasCheckConstraint("ck_branch_working_hours_range", "start_time <> end_time");
                         });
                 });
 
@@ -761,7 +761,7 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("ck_staff_working_hours_day", "day_of_week BETWEEN 1 AND 7");
 
-                            t.HasCheckConstraint("ck_staff_working_hours_range", "start_time < end_time");
+                            t.HasCheckConstraint("ck_staff_working_hours_range", "start_time <> end_time");
                         });
                 });
 

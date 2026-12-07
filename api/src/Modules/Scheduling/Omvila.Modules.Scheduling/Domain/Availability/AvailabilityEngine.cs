@@ -41,7 +41,7 @@ internal static class AvailabilityEngine
             unavailable.AddRange(run.Grid(date).Where(p => open.Contains(p.Instant)).Select(p => p.Local));
         }
 
-        return new DaySlots(date, open.IsEmpty, slots, unavailable);
+        return new DaySlots(date, run.IsClosed(date), slots, unavailable);
     }
 
     /// <summary>Gün şeridi: her gün için ilk aday aranır, bulununca o günün hesabı durur (musaitlik.md § Gün listesi).</summary>
@@ -57,8 +57,9 @@ internal static class AvailabilityEngine
         for (var date = from; date <= to; date = date.PlusDays(1))
         {
             var open = run.BranchOpen(date);
+            var closed = run.IsClosed(date);
             SlotCandidate? first = null;
-            if (!open.IsEmpty && run.HasEligibleStaff && run.DateInWindow(date))
+            if (!closed && run.HasEligibleStaff && run.DateInWindow(date))
             {
                 foreach (var point in run.Grid(date))
                 {
@@ -70,7 +71,7 @@ internal static class AvailabilityEngine
                 }
             }
 
-            days.Add(new DayAvailability(date, open.IsEmpty, first));
+            days.Add(new DayAvailability(date, closed, first));
         }
 
         return days;
@@ -176,16 +177,23 @@ internal static class AvailabilityEngine
 
         public bool HasEligibleStaff => _eligible.All(list => list.Count > 0);
 
+        /// <summary>
+        /// Şubenin o günü etkileyen açık aralıkları: önceki günden taşan gece aralığı ve ertesi günün aralıkları dahil (T-163). Izgara
+        /// yine yalnız o günün yerel saatleridir; kalem gece yarısını aşabilir.
+        /// </summary>
         public IntervalSet BranchOpen(LocalDate date)
         {
             if (!_branchOpen.TryGetValue(date, out var open))
             {
-                open = ZoneTime.ToSet(date, _s.BranchHours.RangesOn(date), _s.Zone);
+                open = ZoneTime.Around(date, _s.BranchHours.RangesOn, _s.Zone);
                 _branchOpen[date] = open;
             }
 
             return open;
         }
+
+        /// <summary>Gün kapalı: o yerel günün içinde hiç açık an yok (önceki günden taşan gece aralığı günü açık sayar).</summary>
+        public bool IsClosed(LocalDate date) => !BranchOpen(date).Overlaps(ZoneTime.Day(date, _s.Zone));
 
         public IReadOnlyList<GridPoint> Grid(LocalDate date)
         {
@@ -520,7 +528,10 @@ internal static class AvailabilityEngine
             return preferredA != preferredB ? (preferredA ? -1 : 1) : a.CompareTo(b);
         }
 
-        /// <summary>Kural: musaitlik.md § 2. Personel saati ∩ şube açık aralığı; izin ve meşguliyet çıkarılır (§ 3–5).</summary>
+        /// <summary>
+        /// Kural: musaitlik.md § 2. Personel saati ∩ şube açık aralığı; izin ve meşguliyet çıkarılır (§ 3–5). Kümeler komşu günlerin gece
+        /// aralıklarını içerir; doluluk oranı yalnız o yerel günün payıyla hesaplanır (T-163).
+        /// </summary>
         private StaffDay StaffDay(Guid staffId, LocalDate date)
         {
             if (_staffDays.TryGetValue((staffId, date), out var day))
@@ -530,10 +541,12 @@ internal static class AvailabilityEngine
 
             var staff = _s.Staff[staffId];
             var sets = StaffSets(staffId);
-            var working = ZoneTime.ToSet(date, StaffRanges(staff, date), _s.Zone).Intersect(BranchOpen(date));
+            var working = ZoneTime.Around(date, d => StaffRanges(staff, d), _s.Zone).Intersect(BranchOpen(date));
             var free = working.Subtract(sets.TimeOff).Subtract(sets.Busy);
-            var busyToday = sets.RawBusy.Intersect(ZoneTime.Day(date, _s.Zone)).TotalDuration;
-            day = new StaffDay(working, free, (long)busyToday.TotalSeconds, (long)working.TotalDuration.TotalSeconds);
+            var today = ZoneTime.Day(date, _s.Zone);
+            var busyToday = sets.RawBusy.Intersect(today).TotalDuration;
+            var workingToday = working.Intersect(today).TotalDuration;
+            day = new StaffDay(working, free, (long)busyToday.TotalSeconds, (long)workingToday.TotalSeconds);
             _staffDays[(staffId, date)] = day;
             return day;
         }

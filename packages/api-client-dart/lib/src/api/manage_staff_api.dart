@@ -796,7 +796,7 @@ _responseData = rawData == null ? null : deserialize<StaffDetail, StaffDetail>(r
   }
 
   /// Personelin bir şubedeki haftalık saatleri
-  /// Başka şubedeki saatleriyle örtüşürse 400 validation_failed (errors.days[n].intervals &#x3D; overlaps_other_branch).
+  /// Başka şubedeki saatleriyle örtüşürse 400 validation_failed (errors.days[n].intervals &#x3D; overlaps_other_branch); gece yarısını aşan aralığın ertesi güne taşan kısmı da karşılaştırılır. Aralık kuralları manageSetBranchWorkingHours ile aynıdır. 
   ///
   /// Parameters:
   /// * [ifMatch] - GET yanıtındaki ETag değeri

@@ -10,7 +10,7 @@ internal sealed class BranchWorkingHoursConfiguration : IEntityTypeConfiguration
     {
         builder.ToTable("branch_working_hours", table =>
         {
-            table.HasCheckConstraint("ck_branch_working_hours_range", "start_time < end_time");
+            table.HasCheckConstraint("ck_branch_working_hours_range", "start_time <> end_time");
             table.HasCheckConstraint("ck_branch_working_hours_day", "day_of_week BETWEEN 1 AND 7");
         });
         builder.HasKey(x => x.Id);

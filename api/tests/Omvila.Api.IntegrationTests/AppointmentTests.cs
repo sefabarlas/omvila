@@ -281,6 +281,42 @@ public sealed class AppointmentTests(PostgresFixture db) : IAsyncLifetime
         defne.GetProperty("intervals")[0].GetProperty("start").GetString().ShouldBe("10:00");
     }
 
+    // Kural: T-163, gece yarısını aşan çalışma aralığı. Cuma (27 Kasım) şube ve Defne 18:00–02:00; cumartesi kendi 09:00–19:00'ı da var.
+    [Fact]
+    public async Task OvernightHours_CalendarShowsSpill_AppointmentAcrossMidnightIsInsideHours()
+    {
+        object Night() => new
+        {
+            days = new object[]
+            {
+                new { dayOfWeek = 5, intervals = new[] { new { start = "18:00", end = "02:00" } } },
+                new { dayOfWeek = 6, intervals = new[] { new { start = "09:00", end = "19:00" } } },
+            },
+        };
+        var hours = await _api.GetAsync($"/api/v1/manage/branches/{_merkez}/working-hours", _token);
+        var saved = await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{_merkez}/working-hours", Night(), _token, hours.ETag);
+        saved.Status.ShouldBe(200, saved.Body.ToString());
+        saved.Body.GetProperty("latestNextDayEnd").GetString().ShouldBe("06:00");
+        var defne = await _api.GetAsync($"/api/v1/manage/staff/{_defne}", _token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/staff/{_defne}/branches/{_merkez}/working-hours", Night(), _token, defne.ETag)).Status.ShouldBe(200);
+
+        var calendar = await _api.GetAsync($"/api/v1/manage/calendar?branchId={_merkez}&from=2026-11-27&to=2026-11-29", _token);
+        static string[] Ranges(System.Text.Json.JsonElement intervals) =>
+            [.. intervals.EnumerateArray().Select(i => $"{i.GetProperty("start").GetString()}-{i.GetProperty("end").GetString()}")];
+        var days = calendar.Body.GetProperty("days");
+        Ranges(days[0].GetProperty("branchIntervals")).ShouldBe(["18:00-02:00"]);
+        Ranges(days[1].GetProperty("branchIntervals")).ShouldBe(["00:00-02:00", "09:00-19:00"]);
+        days[2].GetProperty("isClosed").GetBoolean().ShouldBeTrue();
+        var saturdayDefne = days[1].GetProperty("staffHours").EnumerateArray().Single(h => string.Equals(h.GetProperty("staffId").GetString(), _defne, StringComparison.Ordinal));
+        Ranges(saturdayDefne.GetProperty("intervals")).ShouldBe(["00:00-02:00", "09:00-19:00"]);
+
+        // Cuma 23:30 + 45 dk = cumartesi 00:15: saat içinde. Cumartesi 01:30 + 45 dk 02:00'yi aşar.
+        (await CreateAsync(_defne, _kesim, "2026-11-27T20:30:00Z")).Status.ShouldBe(201);
+        var late = await CreateAsync(_defne, _kesim, "2026-11-27T22:30:00Z");
+        late.Status.ShouldBe(409);
+        late.Body.GetProperty("code").GetString().ShouldBe("outside_working_hours");
+    }
+
     [Fact]
     public async Task Calendar_Validation_RangeOver31Days_And_OtherBranchIs404()
     {

@@ -35,6 +35,17 @@ Süre ve fiyat çözümü alan modelindeki kurallarla yapılır (personel ezmesi
 
 Izgara şube saatinin başlangıcından değil, yerel gece yarısından itibaren hizalanır: 15 dk ızgarada 10:00, 10:15… Şube 10:10'da açılsa da ilk aday 10:15'tir.
 
+### Gece yarısını aşan aralık (T-163)
+
+Şube ve personel saati, özel gün dahil, ertesi gün bitebilir: bitiş başlangıçtan önceyse veya 00:00 ise aralık ertesi günün yerel bitiş saatinde biter (cuma 18:00–02:00 = cuma 18:00 → cumartesi 02:00). Ertesi gün bitişi en geç `OvernightLatestEnd` (06:00, [sureler-ve-ayarlar.md](sureler-ve-ayarlar.md)); başlangıç = bitiş geçersizdir.
+
+- **Takvim günü modeli:** aralık başladığı günündür. Bir gün için motor önceki günün, kendisinin ve ertesi günün aralıklarını anlık kümeye çevirip birleştirir (adım 1–2 her kaynak gün için ayrı uygulanır: personel ezmesi ve "Yalnızca bu gün için aç" kendi tarihinde). Izgara yine o günün yerel saatleridir; cumadan taşan 00:00–02:00 cumartesinin saat listesinde 00:00, 00:15… olarak görünür ve cumartesiyi açık sayar.
+- **Kalem gece yarısını aşabilir:** cuma 23:30 + 45 dk saç kesimi cumartesi 00:15'te biter ve birleşik kümeye sığar; cumartesi 00:00–00:45 meşguliyeti onu engeller.
+- **Kilit günü** başlangıcın yerel günüdür (T-49, değişmedi); ertesi güne taşan kısım doğrudan örtüşme kısıtıyla korunur.
+- **Doluluk** her güne kendi payıyla sayılır (cuma 18:00–24:00, cumartesi 00:00–02:00). "Bugün" kartı ve takvim gösterimi için sözleşme: `ManageToday.workingHours` aralığı bütün döner; `CalendarView.days[].branchIntervals` günün kendi aralığını (end ≤ start) ve önceki günden taşan kısmı 00:00'da başlayan aralık olarak verir.
+- **Doğrulama:** aynı gündeki aralıklar ve önceki günden taşan kısım ertesi günün aralıklarıyla örtüşemez (pazar → pazartesi dahil); personelin başka şubedeki saatleriyle karşılaştırma da taşan kısmı içerir. Özel günler arasında günler arası örtüşme denetlenmez (motor birleşik kümeyle çalışır, çifte sayım olmaz).
+- Saat dilimi kuralları burada da geçerlidir: yaz saati olan dilimde 22:00–04:00 geri alma gecesinde 7 saattir.
+
 ## Çok kalemli randevu
 
 - Kalemler **ardışık** planlanır: kalem *n+1*'in en erken başlangıcı, kalem *n*'in son personel-meşgul segmentinin bitişidir. Kalemler farklı personelde olabilir ("İki hizmet de aynı kişiden" kapalıysa).
@@ -126,6 +137,7 @@ Alan testleri (`Scheduling.Domain.Tests/Availability`):
 | M18 | Aktif bekleme teklifi | Saat teklif sahibine açık, başkasına kapalı |
 | M19 | Gün ortasında öğle arası (iki çalışma aralığı) | Aradaki saat aday değil |
 | M20 | Saat dilimi: `Europe/Istanbul` dışındaki şube (test için `Europe/Berlin`, yaz saati geçişi) | Yerel 10:00 doğru `Instant`'a döner |
+| M21 | Cuma 18:00–02:00 (gece yarısını aşan aralık, T-163) | Cuma 23:45 başlangıç ve cumartesi 00:00–01:15 aday; cumartesi açık sayılır; 01:30 saat dışı; cumartesi 00:00 meşguliyeti cuma 23:30'u engeller |
 
 Bütünleşik testler (`Scheduling.IntegrationTests`, Testcontainers + gerçek PostgreSQL):
 

@@ -101,9 +101,10 @@ internal static class PublicBrandEndpoints
         var weekly = (await db.BranchHours.AsNoTracking().Where(h => h.BrandId == brandId && branchIds.Contains(h.BranchId)).ToListAsync(ct))
             .ToLookup(h => h.BranchId);
 
-        // Özel günler: en geniş saat dilimi farkını kapsayacak şekilde dün…iki hafta sonrası (BranchOpening ileri bakışı).
+        // Özel günler: en geniş saat dilimi farkını ve dünden taşan gece aralığını kapsayacak şekilde iki gün önce…iki hafta
+        // sonrası (BranchOpening ileri bakışı; T-163).
         var utcToday = now.InUtc().Date;
-        var fromDate = utcToday.PlusDays(-1);
+        var fromDate = utcToday.PlusDays(-2);
         var toDate = utcToday.PlusDays(16);
         var overrides = (await db.Overrides.AsNoTracking()
                 .Where(o => o.BrandId == brandId && branchIds.Contains(o.BranchId) && o.Date >= fromDate && o.Date <= toDate)

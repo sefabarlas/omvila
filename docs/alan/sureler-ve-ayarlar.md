@@ -24,6 +24,7 @@ Bu belge, sistemi yöneten her sayının tek kaynağıdır. Kodda süre veya eş
 | `CheckInEarliestMinutes` | 60 | sabit | Platform | "Geldi" butonu en erken başlangıçtan 60 dk önce | |
 | `UndoNoShowWindow` | aynı yerel gün | sabit | Platform | "Geldiyse geri al" | |
 | `RecurringHorizonMonths` | 3 | sabit | Platform | Tekrarlayan randevuda somut üretilen ufuk | |
+| `OvernightLatestEnd` | 06:00 | sabit | Platform | Gece yarısını aşan çalışma aralığının ertesi gün en geç bitişi (18:00–02:00 geçerli, 22:00–07:00 değil); `WeeklyHours.latestNextDayEnd` ile istemcilere gider (T-163) | |
 
 ## Kapora ("Ayarlar → Kapora ve IBAN")
 
