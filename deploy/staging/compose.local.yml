@@ -10,7 +10,7 @@
 services:
   # Yalnız yerel: SMTP 1025 iç ağda, arayüz 127.0.0.1:8026 (kök docker-compose.yml'deki 8025 ile çakışmaz).
   mailpit:
-    image: axllent/mailpit:v1.27.4
+    image: axllent/mailpit:v1.34.1
     restart: unless-stopped
     ports:
       - '127.0.0.1:8026:8025'
