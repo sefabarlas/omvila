@@ -59,3 +59,5 @@ web/*/.lighthouseci/
 google-services.json
 GoogleService-Info.plist
 *.p8
+# Yük testi jetonları (her çalıştırmada üretilir)
+scripts/yuk-testi/jetonlar.json
