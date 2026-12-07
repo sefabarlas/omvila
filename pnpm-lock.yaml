@@ -88,14 +88,14 @@ importers:
   packages/design-tokens:
     devDependencies:
       '@types/node':
-        specifier: ^22.10.0
-        version: 22.20.5
+        specifier: ^22.20.7
+        version: 22.20.7
       sharp:
         specifier: 0.35.6
-        version: 0.35.6(@types/node@22.20.5)
+        version: 0.35.6(@types/node@22.20.7)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
 
   packages/ui-web:
     dependencies:
@@ -114,7 +114,7 @@ importers:
     devDependencies:
       '@ladle/react':
         specifier: ^5.1.1
-        version: 5.1.1(@swc/helpers@0.5.24)(@types/node@22.20.5)(@types/react@19.3.3)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
+        version: 5.1.1(@swc/helpers@0.5.24)(@types/node@22.20.7)(@types/react@19.3.3)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)
       '@testing-library/react':
         specifier: ^16.3.0
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -122,8 +122,8 @@ importers:
         specifier: ^14.6.14
         version: 14.6.14(@testing-library/dom@10.4.2)
       '@types/node':
-        specifier: ^22.10.0
-        version: 22.20.5
+        specifier: ^22.20.7
+        version: 22.20.7
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -141,7 +141,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))
 
   web/platform-panel:
     dependencies:
@@ -184,7 +184,7 @@ importers:
         version: 1.65.2
       '@tanstack/router-plugin':
         specifier: ^1.170.0
-        version: 1.170.0(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 1.170.0(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       '@testing-library/react':
         specifier: ^16.3.0
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -192,8 +192,8 @@ importers:
         specifier: ^14.6.14
         version: 14.6.14(@testing-library/dom@10.4.2)
       '@types/node':
-        specifier: ^22.10.0
-        version: 22.20.5
+        specifier: ^22.20.7
+        version: 22.20.7
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -202,16 +202,16 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 6.3.1(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       jsdom:
         specifier: ^31.0.1
         version: 31.0.1
       vite:
         specifier: ^8.4.1
-        version: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+        version: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
 
   web/rezervasyon:
     dependencies:
@@ -229,7 +229,7 @@ importers:
         version: 1.87.0(@types/react@19.3.3)(react@19.3.1)
       next:
         specifier: 16.5.0
-        version: 16.5.0(@babel/core@7.29.17)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.0(@babel/core@7.29.17)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -239,7 +239,7 @@ importers:
     devDependencies:
       '@lhci/cli':
         specifier: 0.16.1
-        version: 0.16.1(@types/node@22.20.5)(ajv@8.20.0)(rollup@4.68.7)
+        version: 0.16.1(@types/node@22.20.7)(ajv@8.20.0)(rollup@4.68.7)
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
@@ -250,8 +250,8 @@ importers:
         specifier: ^14.6.14
         version: 14.6.14(@testing-library/dom@10.4.2)
       '@types/node':
-        specifier: ^22.10.0
-        version: 22.20.5
+        specifier: ^22.20.7
+        version: 22.20.7
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -260,16 +260,16 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 6.3.1(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       jsdom:
         specifier: ^31.0.1
         version: 31.0.1
       vite:
         specifier: ^8.4.1
-        version: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+        version: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
 
   web/salon-panel:
     dependencies:
@@ -315,7 +315,7 @@ importers:
         version: 1.65.2
       '@tanstack/router-plugin':
         specifier: ^1.170.0
-        version: 1.170.0(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 1.170.0(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       '@testing-library/react':
         specifier: ^16.3.0
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -323,8 +323,8 @@ importers:
         specifier: ^14.6.14
         version: 14.6.14(@testing-library/dom@10.4.2)
       '@types/node':
-        specifier: ^22.10.0
-        version: 22.20.5
+        specifier: ^22.20.7
+        version: 22.20.7
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -333,16 +333,16 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 6.3.1(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       jsdom:
         specifier: ^31.0.1
         version: 31.0.1
       vite:
         specifier: ^8.4.1
-        version: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+        version: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
 
   web/tanitim:
     dependencies:
@@ -360,7 +360,7 @@ importers:
         version: 1.87.0(@types/react@19.3.3)(react@19.3.1)
       next:
         specifier: 16.5.0
-        version: 16.5.0(@babel/core@7.29.17)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.0(@babel/core@7.29.17)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -370,7 +370,7 @@ importers:
     devDependencies:
       '@lhci/cli':
         specifier: 0.16.1
-        version: 0.16.1(@types/node@22.20.5)(ajv@8.20.0)(rollup@4.68.7)
+        version: 0.16.1(@types/node@22.20.7)(ajv@8.20.0)(rollup@4.68.7)
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
@@ -378,8 +378,8 @@ importers:
         specifier: ^16.3.0
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: ^22.10.0
-        version: 22.20.5
+        specifier: ^22.20.7
+        version: 22.20.7
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -388,16 +388,16 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 6.3.1(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       jsdom:
         specifier: ^31.0.1
         version: 31.0.1
       vite:
         specifier: ^8.4.1
-        version: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+        version: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+        version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
 
 packages:
 
@@ -2422,8 +2422,8 @@ packages:
   '@types/node@20.19.43':
     resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
 
-  '@types/node@22.20.5':
-    resolution: {integrity: sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==}
+  '@types/node@22.20.7':
+    resolution: {integrity: sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==}
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
@@ -7210,12 +7210,12 @@ snapshots:
 
   '@inquirer/ansi@2.1.2': {}
 
-  '@inquirer/confirm@6.4.0(@types/node@22.20.5)':
+  '@inquirer/confirm@6.4.0(@types/node@22.20.7)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@22.20.5)
-      '@inquirer/type': 4.3.0(@types/node@22.20.5)
+      '@inquirer/core': 12.1.2(@types/node@22.20.7)
+      '@inquirer/type': 4.3.0(@types/node@22.20.7)
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@inquirer/confirm@6.4.0(@types/node@26.6.11)':
     dependencies:
@@ -7225,18 +7225,18 @@ snapshots:
       '@types/node': 26.6.11
     optional: true
 
-  '@inquirer/core@12.1.2(@types/node@22.20.5)':
+  '@inquirer/core@12.1.2(@types/node@22.20.7)':
     dependencies:
       '@inquirer/ansi': 2.1.2
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@22.20.5)
+      '@inquirer/type': 4.3.2(@types/node@22.20.7)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@inquirer/core@12.1.2(@types/node@26.6.11)':
     dependencies:
@@ -7269,12 +7269,12 @@ snapshots:
       strip-ansi: 6.0.1
       wrap-ansi: 6.2.0
 
-  '@inquirer/external-editor@1.0.3(@types/node@22.20.5)':
+  '@inquirer/external-editor@1.0.3(@types/node@22.20.7)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@inquirer/figures@2.1.1': {}
 
@@ -7290,18 +7290,18 @@ snapshots:
     dependencies:
       mute-stream: 1.0.0
 
-  '@inquirer/type@4.3.0(@types/node@22.20.5)':
+  '@inquirer/type@4.3.0(@types/node@22.20.7)':
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@inquirer/type@4.3.0(@types/node@26.6.11)':
     optionalDependencies:
       '@types/node': 26.6.11
     optional: true
 
-  '@inquirer/type@4.3.2(@types/node@22.20.5)':
+  '@inquirer/type@4.3.2(@types/node@22.20.7)':
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@inquirer/type@4.3.2(@types/node@26.6.11)':
     optionalDependencies:
@@ -7356,7 +7356,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@ladle/react@5.1.1(@swc/helpers@0.5.24)(@types/node@22.20.5)(@types/react@19.3.3)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)':
+  '@ladle/react@5.1.1(@swc/helpers@0.5.24)(@types/node@22.20.7)(@types/react@19.3.3)(jiti@2.7.0)(lightningcss@1.33.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.9.3)':
     dependencies:
       '@babel/code-frame': 7.29.7
       '@babel/core': 7.29.13
@@ -7368,8 +7368,8 @@ snapshots:
       '@ladle/react-context': 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mdx-js/mdx': 3.1.1
       '@mdx-js/react': 3.1.1(@types/react@19.3.3)(react@19.3.1)
-      '@vitejs/plugin-react': 4.7.0(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))
-      '@vitejs/plugin-react-swc': 3.11.0(@swc/helpers@0.5.24)(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))
+      '@vitejs/plugin-react': 4.7.0(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))
+      '@vitejs/plugin-react-swc': 3.11.0(@swc/helpers@0.5.24)(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))
       axe-core: 4.14.1
       boxen: 8.0.1
       chokidar: 4.0.3
@@ -7382,7 +7382,7 @@ snapshots:
       history: 5.3.0
       koa: 2.16.4
       lodash.merge: 4.6.2
-      msw: 2.15.0(@types/node@22.20.5)(typescript@5.9.3)
+      msw: 2.15.0(@types/node@22.20.7)(typescript@5.9.3)
       open: 10.1.0
       prism-react-renderer: 2.4.1(react@19.3.1)
       prop-types: 15.8.1
@@ -7396,8 +7396,8 @@ snapshots:
       remark-gfm: 4.0.1
       source-map: 0.7.6
       vfile: 6.0.3
-      vite: 6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)
-      vite-tsconfig-paths: 5.1.4(typescript@5.9.3)(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))
+      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)
+      vite-tsconfig-paths: 5.1.4(typescript@5.9.3)(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))
     transitivePeerDependencies:
       - '@swc/helpers'
       - '@types/node'
@@ -7415,14 +7415,14 @@ snapshots:
       - typescript
       - yaml
 
-  '@lhci/cli@0.16.1(@types/node@22.20.5)(ajv@8.20.0)(rollup@4.68.7)':
+  '@lhci/cli@0.16.1(@types/node@22.20.7)(ajv@8.20.0)(rollup@4.68.7)':
     dependencies:
       '@lhci/utils': 0.16.1(ajv@8.20.0)(proxy-agent@8.0.3)(rollup@4.68.7)
       chrome-launcher: 0.13.4
       compression: 1.8.2
       debug: 4.4.3(supports-color@10.2.2)
       express: 4.22.3
-      inquirer: 8.2.7(@types/node@22.20.5)
+      inquirer: 8.2.7(@types/node@22.20.7)
       isomorphic-fetch: 3.0.0
       lighthouse: 13.6.0(ajv@8.20.0)(proxy-agent@8.0.3)(rollup@4.68.7)
       lighthouse-logger: 1.2.0
@@ -8290,7 +8290,7 @@ snapshots:
       '@stoplight/spectral-rulesets': 1.23.1
       '@stoplight/spectral-runtime': 1.1.6
       '@stoplight/types': 13.20.0
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       pony-cause: 1.1.1
       rollup: 2.80.0
       tslib: 2.9.1
@@ -8307,7 +8307,7 @@ snapshots:
       '@stoplight/spectral-runtime': 1.1.6
       '@stoplight/types': 13.20.0
       '@stoplight/yaml': 4.2.3
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       ajv: 8.20.0
       ast-types: 0.14.2
       astring: 1.9.0
@@ -8497,7 +8497,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@tanstack/router-plugin@1.170.0(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))':
+  '@tanstack/router-plugin@1.170.0(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))':
     dependencies:
       '@babel/core': 7.29.17
       '@babel/template': 7.29.17
@@ -8506,11 +8506,11 @@ snapshots:
       '@tanstack/router-generator': 1.169.0
       '@tanstack/router-utils': 1.163.0
       chokidar: 5.0.0
-      unplugin: 3.7.0(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+      unplugin: 3.7.0(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       zod: 4.6.7
     optionalDependencies:
       '@tanstack/react-router': 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      vite: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+      vite: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rspack/core'
@@ -8626,7 +8626,7 @@ snapshots:
 
   '@types/es-aggregate-error@1.0.6':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@types/esrecurse@4.3.1': {}
 
@@ -8660,13 +8660,13 @@ snapshots:
 
   '@types/mute-stream@0.0.4':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@types/node@20.19.43':
     dependencies:
       undici-types: 6.21.0
 
-  '@types/node@22.20.5':
+  '@types/node@22.20.7':
     dependencies:
       undici-types: 6.21.0
 
@@ -8689,7 +8689,7 @@ snapshots:
 
   '@types/set-cookie-parser@2.4.10':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@types/statuses@2.0.6': {}
 
@@ -8697,7 +8697,7 @@ snapshots:
 
   '@types/type-is@1.6.7':
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   '@types/unist@2.0.11': {}
 
@@ -8804,15 +8804,15 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitejs/plugin-react-swc@3.11.0(@swc/helpers@0.5.24)(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))':
+  '@vitejs/plugin-react-swc@3.11.0(@swc/helpers@0.5.24)(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))':
     dependencies:
       '@rolldown/pluginutils': 1.0.0-beta.27
       '@swc/core': 1.16.22(@swc/helpers@0.5.24)
-      vite: 6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)
+      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))':
+  '@vitejs/plugin-react@4.7.0(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))':
     dependencies:
       '@babel/core': 7.29.13
       '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@7.29.13)
@@ -8820,34 +8820,34 @@ snapshots:
       '@rolldown/pluginutils': 1.0.0-beta.27
       '@types/babel__core': 7.20.5
       react-refresh: 0.17.0
-      vite: 6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)
+      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)
     transitivePeerDependencies:
       - supports-color
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+      vite: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
 
-  '@vitest/mocker@5.1.2(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))':
+  '@vitest/mocker@5.1.2(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      msw: 2.15.0(@types/node@22.20.5)(typescript@5.9.3)
-      vite: 6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)
+      msw: 2.15.0(@types/node@22.20.7)(typescript@5.9.3)
+      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)
 
-  '@vitest/mocker@5.1.2(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))':
+  '@vitest/mocker@5.1.2(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      msw: 2.15.0(@types/node@22.20.5)(typescript@5.9.3)
-      vite: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+      msw: 2.15.0(@types/node@22.20.7)(typescript@5.9.3)
+      vite: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
 
   '@vitest/mocker@5.1.2(msw@2.15.0(@types/node@26.6.11)(typescript@5.9.3))(vite@8.4.1(@types/node@26.6.11)(jiti@2.7.0))':
     dependencies:
@@ -9259,7 +9259,7 @@ snapshots:
 
   chrome-launcher@0.13.4:
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       escape-string-regexp: 1.0.5
       is-wsl: 2.2.0
       lighthouse-logger: 1.2.0
@@ -9270,7 +9270,7 @@ snapshots:
 
   chrome-launcher@1.2.3:
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       escape-string-regexp: 4.0.0
       is-wsl: 2.2.0
       lighthouse-logger: 2.0.2
@@ -10585,9 +10585,9 @@ snapshots:
 
   inline-style-parser@0.2.9: {}
 
-  inquirer@8.2.7(@types/node@22.20.5):
+  inquirer@8.2.7(@types/node@22.20.7):
     dependencies:
-      '@inquirer/external-editor': 1.0.3(@types/node@22.20.5)
+      '@inquirer/external-editor': 1.0.3(@types/node@22.20.7)
       ansi-escapes: 4.3.2
       chalk: 4.1.2
       cli-cursor: 3.1.0
@@ -11670,9 +11670,9 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3):
+  msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3):
     dependencies:
-      '@inquirer/confirm': 6.4.0(@types/node@22.20.5)
+      '@inquirer/confirm': 6.4.0(@types/node@22.20.7)
       '@mswjs/interceptors': 0.41.9
       '@open-draft/deferred-promise': 3.0.0
       '@types/statuses': 2.0.6
@@ -11740,7 +11740,7 @@ snapshots:
 
   netmask@2.1.2: {}
 
-  next@16.5.0(@babel/core@7.29.17)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.0(@babel/core@7.29.17)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.0
       '@next/safe-image-optimization': 0.0.5
@@ -11762,7 +11762,7 @@ snapshots:
       '@next/swc-win32-x64-msvc': 16.5.0
       '@opentelemetry/api': 1.10.0
       '@playwright/test': 1.65.2
-      sharp: 0.35.6(@types/node@22.20.5)
+      sharp: 0.35.6(@types/node@22.20.7)
     transitivePeerDependencies:
       - '@babel/core'
       - '@next/safe-image-optimization-wasm32'
@@ -12620,7 +12620,7 @@ snapshots:
 
   setprototypeof@1.2.0: {}
 
-  sharp@0.35.6(@types/node@22.20.5):
+  sharp@0.35.6(@types/node@22.20.7):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -12651,7 +12651,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
 
   shebang-command@2.0.0:
     dependencies:
@@ -12735,7 +12735,7 @@ snapshots:
 
   speedline-core@1.4.3:
     dependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       image-ssim: 0.2.0
       jpeg-js: 0.4.4
 
@@ -13115,7 +13115,7 @@ snapshots:
 
   unpipe@1.0.0: {}
 
-  unplugin@3.7.0(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0)):
+  unplugin@3.7.0(rolldown@1.3.4)(rollup@4.68.7)(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0)):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@rolldown/pluginutils': 1.1.1
@@ -13124,7 +13124,7 @@ snapshots:
     optionalDependencies:
       rolldown: 1.3.4
       rollup: 4.68.7
-      vite: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+      vite: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
 
   until-async@3.0.2: {}
 
@@ -13203,18 +13203,18 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite-tsconfig-paths@5.1.4(typescript@5.9.3)(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)):
+  vite-tsconfig-paths@5.1.4(typescript@5.9.3)(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)):
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       globrex: 0.1.2
       tsconfck: 3.1.6(typescript@5.9.3)
     optionalDependencies:
-      vite: 6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)
+      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)
     transitivePeerDependencies:
       - supports-color
       - typescript
 
-  vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0):
+  vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0):
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.7)
@@ -13223,12 +13223,12 @@ snapshots:
       rollup: 4.68.7
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       fsevents: 2.3.3
       jiti: 2.7.0
       lightningcss: 1.33.0
 
-  vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0):
+  vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -13236,7 +13236,7 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
@@ -13254,10 +13254,10 @@ snapshots:
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
 
-  vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)):
+  vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0))
+      '@vitest/mocker': 5.1.2(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -13268,19 +13268,19 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 6.4.6(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.33.0)
+      vite: 6.4.6(@types/node@22.20.7)(jiti@2.7.0)(lightningcss@1.33.0)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       jsdom: 31.0.1
     transitivePeerDependencies:
       - msw
 
-  vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.5)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0)):
+  vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(msw@2.15.0(@types/node@22.20.5)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.5)(jiti@2.7.0))
+      '@vitest/mocker': 5.1.2(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.4.1(@types/node@22.20.7)(jiti@2.7.0))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -13291,11 +13291,11 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.1
       tinyglobby: 0.2.17
-      vite: 8.4.1(@types/node@22.20.5)(jiti@2.7.0)
+      vite: 8.4.1(@types/node@22.20.7)(jiti@2.7.0)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
-      '@types/node': 22.20.5
+      '@types/node': 22.20.7
       jsdom: 31.0.1
     transitivePeerDependencies:
       - msw
