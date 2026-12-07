@@ -67,7 +67,10 @@ export function toStaffColumns(view: CalendarView): CalendarStaff[] {
  * Aralığın o günkü dakikaları. Gece yarısını aşan aralık (end ≤ start; T-163) bu günün kolonunda 24:00'te biter; ertesi güne
  * taşan kısmı sunucu ertesi günün 00:00'da başlayan aralığı olarak verir.
  */
-export function intervalMinutes(interval: { start: string; end: string }): { start: number; end: number } {
+export function intervalMinutes(interval: { start: string; end: string }): {
+  start: number;
+  end: number;
+} {
   const start = parseClock(interval.start);
   const end = parseClock(interval.end);
   return { start, end: end <= start ? 24 * 60 : end };
@@ -151,7 +154,11 @@ export function unavailableRanges(
       for (const interval of intervals) {
         const span = intervalMinutes(interval);
         if (span.start > cursor) {
-          gaps.push({ start: cursor, end: span.start, ...(cursor > open ? { label: 'Mola' } : {}) });
+          gaps.push({
+            start: cursor,
+            end: span.start,
+            ...(cursor > open ? { label: 'Mola' } : {}),
+          });
         }
 
         cursor = Math.max(cursor, span.end);

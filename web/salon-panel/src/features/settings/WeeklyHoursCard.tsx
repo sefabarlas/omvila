@@ -1,7 +1,14 @@
 import { Button, IconButton, Switch, TextField } from '@omvila/ui-web/panel';
 import { Plus, X } from 'lucide-react';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
-import { dayNames, endsNextDay, maxIntervalsPerDay, removeInterval, setDayOpen, weekDayError } from './hours';
+import {
+  dayNames,
+  endsNextDay,
+  maxIntervalsPerDay,
+  removeInterval,
+  setDayOpen,
+  weekDayError,
+} from './hours';
 import type { DayDraft, IntervalDraft } from './hours';
 import styles from './Settings.module.css';
 import { SettingsCard } from './SettingsLayout';
