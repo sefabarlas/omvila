@@ -56,7 +56,9 @@ public sealed class BranchTests(PostgresFixture db) : IAsyncLifetime
 
     [Theory]
     [InlineData("10:00", "13:00", "12:00", "15:00", "overlapping")]
-    [InlineData("22:00", "02:00", null, null, "invalid_range")]
+    [InlineData("22:00", "07:00", null, null, "invalid_range")]
+    [InlineData("10:00", "10:00", null, null, "invalid_range")]
+    [InlineData("10:00", "13:00", "12:00", "01:00", "overlapping")]
     [InlineData("24:00", "25:00", null, null, "invalid_format")]
     public async Task WorkingHours_InvalidIntervals_Return400(string s1, string e1, string? s2, string? e2, string code)
     {

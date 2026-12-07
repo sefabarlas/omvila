@@ -45,6 +45,15 @@ class CalendarGrid extends StatelessWidget {
 
   int _minutes(DateTime t) => localMinutesOfDay(t, view.timeZone);
 
+  /// Aralığın bu gündeki bitişi: gece yarısını aşan aralık (bitiş ≤ başlangıç;
+  /// T-163) bu günün kolonunda 24:00'te biter, ertesi güne taşan kısmı sunucu
+  /// ertesi günün 00:00'da başlayan aralığı olarak verir.
+  static int _end(TimeInterval i) {
+    final start = parseClock(i.start);
+    final end = parseClock(i.end);
+    return end <= start ? 24 * 60 : end;
+  }
+
   /// Izgara aralığı: çalışma saatleri ve bloklar, saat başına yuvarlanır.
   (int, int) _range() {
     final starts = <int>[
@@ -55,11 +64,15 @@ class CalendarGrid extends StatelessWidget {
       for (final b in blocks) _minutes(b.startUtc),
     ];
     final ends = <int>[
-      for (final i in day.branchIntervals ?? const <TimeInterval>[])
-        parseClock(i.end),
+      for (final i in day.branchIntervals ?? const <TimeInterval>[]) _end(i),
       for (final s in day.staffHours)
-        for (final i in s.intervals) parseClock(i.end),
-      for (final b in blocks) _minutes(b.endUtc),
+        for (final i in s.intervals) _end(i),
+      // Gece yarısını aşan blok bu günün kolonunda 24:00'te biter.
+      for (final b in blocks)
+        if (_minutes(b.endUtc) <= _minutes(b.startUtc))
+          24 * 60
+        else
+          _minutes(b.endUtc),
     ];
     final start = starts.isEmpty ? 9 * 60 : starts.reduce(math.min);
     final end = ends.isEmpty ? 18 * 60 : ends.reduce(math.max);

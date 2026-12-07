@@ -40,6 +40,7 @@ class CalendarViewDaysInnerStaffHoursInner {
 
 
 
+      /// branchIntervals ile aynı kuralla (gece yarısını aşan aralık ve önceki günden taşan kısım)
   @JsonKey(
     
     name: r'intervals',

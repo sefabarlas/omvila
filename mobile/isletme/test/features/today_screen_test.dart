@@ -295,6 +295,21 @@ void main() {
       '09:30–19:00',
       reason: 'ilk başlangıç – son bitiş; buçukta dakikalı',
     );
+    // T-163: gece yarısını aşan aralık; dünden taşan aralık bugünün kendi
+    // saatleri varken etikete girmez.
+    expect(
+      workingHoursLabel([
+        at('2026-11-27T15:00:00Z', '2026-11-27T23:00:00Z'),
+      ], tz),
+      '18–2',
+    );
+    expect(
+      workingHoursLabel([
+        at('2026-11-27T15:00:00Z', '2026-11-27T23:00:00Z'),
+        at('2026-11-28T07:00:00Z', '2026-11-28T16:00:00Z'),
+      ], tz),
+      '10–19',
+    );
   });
 
   testWidgets('bildirim kapalı şeridi: aç ve kapat', (tester) async {

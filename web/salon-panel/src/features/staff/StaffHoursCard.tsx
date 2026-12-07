@@ -4,7 +4,7 @@ import { Button, useToast } from '@omvila/ui-web/panel';
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { WeeklyHoursCard } from '@/features/settings/WeeklyHoursCard';
-import { dayError, toDrafts, toWeeklyHours } from '@/features/settings/hours';
+import { hasWeekError, toDrafts, toWeeklyHours } from '@/features/settings/hours';
 import type { DayDraft } from '@/features/settings/hours';
 import { useSetStaffHours } from './api';
 import styles from './Staff.module.css';
@@ -36,7 +36,7 @@ export function StaffHoursCard({
   const onSave = async () => {
     setShowErrors(true);
     setServerError(undefined);
-    if (days.some((day) => dayError(day) !== undefined)) {
+    if (hasWeekError(days, current?.latestNextDayEnd)) {
       return;
     }
 
@@ -71,6 +71,7 @@ export function StaffHoursCard({
       days={days}
       onChange={setDays}
       showErrors={showErrors}
+      latestNextDayEnd={current?.latestNextDayEnd}
       compactTitle
       aside={
         <span className={styles.colorTag}>

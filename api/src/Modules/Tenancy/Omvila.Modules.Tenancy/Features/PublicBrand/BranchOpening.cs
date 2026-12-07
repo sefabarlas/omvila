@@ -5,7 +5,7 @@ namespace Omvila.Modules.Tenancy.Features.PublicBrand;
 /// <summary>
 /// Şube kartındaki "Şu an açık · 19:00'a kadar" / "Bugün kapalı · Yarın 10:00'da açılır" (sözleşme PublicBrand.branches:
 /// openNow, todayClosesAt, nextOpeningUtc). Gün saatleri: o güne özel gün varsa onun saatleri, yoksa haftalık saatler.
-/// Hesap şubenin saat dilimindedir.
+/// Hesap şubenin saat dilimindedir. Açıkken "kadar" saati içinde bulunulan aralığın bitişidir (gece aralığında ertesi günün saati).
 /// </summary>
 internal static class BranchOpening
 {
@@ -18,30 +18,40 @@ internal static class BranchOpening
         IReadOnlyList<(IsoDayOfWeek Day, LocalTime Start, LocalTime End)> weekly,
         IReadOnlyDictionary<LocalDate, IReadOnlyList<(LocalTime Start, LocalTime End)>> overrides)
     {
+        ArgumentNullException.ThrowIfNull(zone);
         var local = now.InZone(zone);
-        var today = RangesOn(local.Date, weekly, overrides);
-        var openNow = today.Any(r => r.Start <= local.TimeOfDay && local.TimeOfDay < r.End);
-        LocalTime? closesAt = today.Count == 0 ? null : today.Max(r => r.End);
-        if (openNow)
+
+        // Gece yarısını aşan aralık (End ≤ Start) ertesi gün End'de biter; dünden taşan aralık bugünü açık sayar (T-163).
+        var current = Intervals(local.Date.PlusDays(-1), weekly, overrides, zone)
+            .Concat(Intervals(local.Date, weekly, overrides, zone))
+            .FirstOrDefault(i => i.Start <= now && now < i.End);
+        if (current != default)
         {
-            return (true, closesAt, null);
+            return (true, current.End.InZone(zone).TimeOfDay, null);
         }
 
+        var today = Intervals(local.Date, weekly, overrides, zone);
+        LocalTime? closesAt = today.Count == 0 ? null : today.Max(i => i.End).InZone(zone).TimeOfDay;
         for (var offset = 0; offset <= LookAheadDays; offset++)
         {
-            var date = local.Date.PlusDays(offset);
-            foreach (var range in RangesOn(date, weekly, overrides).OrderBy(r => r.Start))
+            var next = Intervals(local.Date.PlusDays(offset), weekly, overrides, zone).Where(i => i.Start > now).OrderBy(i => i.Start).FirstOrDefault();
+            if (next != default)
             {
-                var start = zone.AtLeniently(date.At(range.Start)).ToInstant();
-                if (start > now)
-                {
-                    return (false, closesAt, start);
-                }
+                return (false, closesAt, next.Start);
             }
         }
 
         return (false, closesAt, null);
     }
+
+    private static List<(Instant Start, Instant End)> Intervals(
+        LocalDate date,
+        IReadOnlyList<(IsoDayOfWeek Day, LocalTime Start, LocalTime End)> weekly,
+        IReadOnlyDictionary<LocalDate, IReadOnlyList<(LocalTime Start, LocalTime End)>> overrides,
+        DateTimeZone zone) =>
+        [.. RangesOn(date, weekly, overrides).Select(r => (
+            zone.AtLeniently(date.At(r.Start)).ToInstant(),
+            zone.AtLeniently((r.End <= r.Start ? date.PlusDays(1) : date).At(r.End)).ToInstant()))];
 
     private static List<(LocalTime Start, LocalTime End)> RangesOn(
         LocalDate date,

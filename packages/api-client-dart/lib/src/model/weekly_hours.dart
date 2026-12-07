@@ -25,6 +25,8 @@ class WeeklyHours {
 
     required  this.days,
 
+     this.latestNextDayEnd,
+
      this.version,
   });
 
@@ -37,6 +39,19 @@ class WeeklyHours {
 
 
   final List<WeeklyHoursDaysInner> days;
+
+
+
+      /// Gece yarısını aşan aralığın ertesi gün en geç bitebileceği saat (platform ayarı OvernightLatestEnd); istekte gönderilmez
+  @JsonKey(
+    
+    name: r'latestNextDayEnd',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? latestNextDayEnd;
 
 
 
@@ -58,11 +73,13 @@ class WeeklyHours {
     @override
     bool operator ==(Object other) => identical(this, other) || other is WeeklyHours &&
       other.days == days &&
+      other.latestNextDayEnd == latestNextDayEnd &&
       other.version == version;
 
     @override
     int get hashCode =>
         days.hashCode +
+        latestNextDayEnd.hashCode +
         version.hashCode;
 
   factory WeeklyHours.fromJson(Map<String, dynamic> json) => _$WeeklyHoursFromJson(json);

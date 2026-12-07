@@ -72,6 +72,7 @@ class CalendarViewDaysInner {
 
 
 
+      /// O günün açık aralıkları. Gece yarısını aşan aralık o günün aralığı olarak (end ≤ start) döner; önceki günden bu güne taşan kısım ayrıca 00:00'da başlayan aralık olarak eklenir (ör. dünkü 18:00–02:00 için bugün 00:00–02:00). 
   @JsonKey(
     
     name: r'branchIntervals',

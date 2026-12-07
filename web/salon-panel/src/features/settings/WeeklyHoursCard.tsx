@@ -1,7 +1,14 @@
 import { Button, IconButton, Switch, TextField } from '@omvila/ui-web/panel';
 import { Plus, X } from 'lucide-react';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
-import { dayError, dayNames, maxIntervalsPerDay, removeInterval, setDayOpen } from './hours';
+import {
+  dayNames,
+  endsNextDay,
+  maxIntervalsPerDay,
+  removeInterval,
+  setDayOpen,
+  weekDayError,
+} from './hours';
 import type { DayDraft, IntervalDraft } from './hours';
 import styles from './Settings.module.css';
 import { SettingsCard } from './SettingsLayout';
@@ -19,11 +26,14 @@ export interface WeeklyHoursCardProps {
   aside?: ReactNode;
   /** Personel ölçüsü (salon-paneli/Personel): başlık kart başlığı ölçüsünde, gün adı sütunu dar. */
   compactTitle?: boolean;
+  /** Ertesi gün en geç bitiş (sözleşme WeeklyHours.latestNextDayEnd; T-163). */
+  latestNextDayEnd?: string | undefined;
 }
 
 /**
  * "Kadıköy · çalışma saatleri": her gün açık/kapalı ve en fazla dört aralık (mola iki aralık arasıdır). Her aralıkta ×
- * vardır; tek aralığı kaldırmak günü kapatır (removeInterval).
+ * vardır; tek aralığı kaldırmak günü kapatır (removeInterval). Bitiş başlangıçtan önceyse aralık ertesi güne taşar ve
+ * bitişin yanında "ertesi gün" yazar (T-163).
  */
 export function WeeklyHoursCard({
   branchName,
@@ -33,6 +43,7 @@ export function WeeklyHoursCard({
   footer,
   aside,
   compactTitle,
+  latestNextDayEnd,
 }: WeeklyHoursCardProps) {
   const update = (dayOfWeek: number, change: (day: DayDraft) => DayDraft) => {
     onChange((current) => current.map((day) => (day.dayOfWeek === dayOfWeek ? change(day) : day)));
@@ -50,14 +61,14 @@ export function WeeklyHoursCard({
       title={`${branchName} · çalışma saatleri`}
       aside={aside}
       compactTitle={compactTitle}
-      description="Gün içinde birden fazla aralık tanımlayabilirsiniz (ör. 10:00–13:00 ve 14:00–20:00)."
+      description="Gün içinde birden fazla aralık tanımlayabilirsiniz (ör. 10:00–13:00 ve 14:00–20:00). Bitiş başlangıçtan önceyse aralık ertesi güne taşar (ör. 18:00–02:00)."
     >
       <ul
         className={compactTitle ? `${styles.rows ?? ''} ${styles.narrowRows ?? ''}` : styles.rows}
       >
-        {days.map((day) => {
+        {days.map((day, dayIndex) => {
           const name = dayNames[day.dayOfWeek - 1] ?? '';
-          const error = showErrors ? dayError(day) : undefined;
+          const error = showErrors ? weekDayError(days, dayIndex, latestNextDayEnd) : undefined;
           const errorId = `gun-${String(day.dayOfWeek)}-hata`;
           return (
             <li key={day.dayOfWeek} className={styles.dayRow}>
@@ -75,6 +86,7 @@ export function WeeklyHoursCard({
                 <div className={styles.dayIntervals}>
                   {day.intervals.map((interval, index) => {
                     const label = `${name} ${String(index + 1)}. aralık`;
+                    const nextDay = endsNextDay(interval);
                     return (
                       <div key={index} className={styles.interval}>
                         <TextField
@@ -93,7 +105,7 @@ export function WeeklyHoursCard({
                         <TextField
                           className={styles.timeField}
                           type="time"
-                          label={`${label} bitiş`}
+                          label={nextDay ? `${label} bitiş (ertesi gün)` : `${label} bitiş`}
                           hideLabel
                           value={interval.end}
                           aria-invalid={error ? true : undefined}
@@ -102,6 +114,7 @@ export function WeeklyHoursCard({
                             setInterval(day, index, { end: event.target.value });
                           }}
                         />
+                        {nextDay ? <span className={styles.nextDay}>ertesi gün</span> : null}
                         <IconButton
                           size="sm"
                           label={`${label} kaldır`}
