@@ -27,13 +27,13 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 
 | # | İş | Neden | Bağımlılık | Büyüklük | Durum |
 |---|---|---|---|---|---|
-| B1 | **Marka logosu yükleme** ve ortak dosya altyapısı (`IFileStorage`, S3 uyumlu; T-08) | Tasarımda "Logo yükle" var, uç yok (T-12); `Brand.LogoUrl` modelde. Kurallar: ≤ 2 MB, resim yeniden kodlanır, ayrı alan adından sunulur (guvenlik-kvkk.md) | Canlı depolama yeri T-07'ye bağlı; geliştirme yerelde S3 uyumlu depoyla | K | Öneri |
-| B2 | **Personel fotoğrafı** | Rezervasyon sayfasında personel seçimi ve takvimde baş harf avatarı yerine fotoğraf; müşteri kimi seçtiğini görür | B1, tasarım | K | Öneri |
-| B3 | **Salon galerisi** | Rezervasyon sayfasındaki salon kartında salonun ve işlerinin fotoğrafları. Salonun kendi bağlantısında gösterilir; keşif değildir (kural 2) | B1, tasarım | O | Öneri |
-| B4 | Panelden eklenen randevuya kapora (S-08) | Telefonla randevu alan salon da kapora istiyor; kapora altyapısı hazır | Tasarım | O | Öneri |
-| B5 | Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi, marka ayarıyla (S-07) | v1'de kapalı | — | K | Öneri |
-| B6 | Paket: "Gelmedi"de yanan seansı elle geri verme (S-09), paket devri (`IsTransferable`), kısmi iade hesabı (S-10) | v1'de iade tutarını salon elle giriyor | İade için karar (S-10) | O | Karar bekliyor (S-10) |
-| B7 | Gece yarısını aşan çalışma aralığı | v1'de aralık gece yarısını geçemez | — | K | Öneri |
+| B1 | **Marka logosu yükleme** ve ortak dosya altyapısı (`IFileStorage`, S3 uyumlu; T-08) | Tasarımda "Logo yükle" var, uç yok (T-12); `Brand.LogoUrl` modelde. Kurallar: ≤ 2 MB, resim yeniden kodlanır, ayrı alan adından sunulur (guvenlik-kvkk.md) | Canlı depolama yeri T-07'ye bağlı; geliştirme yerelde S3 uyumlu depoyla | K | Uygulandı (T-159) |
+| B2 | **Personel fotoğrafı** | Rezervasyon sayfasında personel seçimi ve takvimde baş harf avatarı yerine fotoğraf; müşteri kimi seçtiğini görür | B1, tasarım | K | Uygulandı (T-160) |
+| B3 | **Salon galerisi** | Rezervasyon sayfasındaki salon kartında salonun ve işlerinin fotoğrafları. Salonun kendi bağlantısında gösterilir; keşif değildir (kural 2) | B1, tasarım | O | Uygulandı (T-165) |
+| B4 | Panelden eklenen randevuya kapora (S-08) | Telefonla randevu alan salon da kapora istiyor; kapora altyapısı hazır | Tasarım | O | Uygulandı (T-161) |
+| B5 | Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi, marka ayarıyla (S-07) | v1'de kapalı | — | K | Uygulandı (T-162) |
+| B6 | Paket: "Gelmedi"de yanan seansı elle geri verme (S-09), paket devri (`IsTransferable`), kısmi iade hesabı (S-10) | v1'de iade tutarını salon elle giriyor | İade için karar (S-10) | O | Seans geri verme ve devir uygulandı (T-164); kısmi iade karar bekliyor (S-10) |
+| B7 | Gece yarısını aşan çalışma aralığı | v1'de aralık gece yarısını geçemez | — | K | Uygulandı (T-163) |
 
 ## Faz C: Fikir havuzu
 
