@@ -126,6 +126,16 @@ customerSearchProvider = FutureProvider.autoDispose
       return page.items;
     });
 
+/// Markanın aktif IBAN'ı var mı ("Kapora iste" ancak o zaman açılır; B4).
+final FutureProvider<bool> depositAvailableProvider =
+    FutureProvider.autoDispose<bool>((ref) async {
+      final settings = await _get(
+        () =>
+            ref.watch(apiProvider).getManageBrandApi().manageGetBrandSettings(),
+      );
+      return settings.depositAvailable ?? false;
+    });
+
 /// "Oluştur".
 final createAppointmentProvider =
     Provider<
