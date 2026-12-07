@@ -16,6 +16,7 @@ import 'package:omvila_api/src/model/bank_account_write.dart';
 import 'package:omvila_api/src/model/booking_page_settings.dart';
 import 'package:omvila_api/src/model/booking_page_settings_update.dart';
 import 'package:omvila_api/src/model/brand.dart';
+import 'package:omvila_api/src/model/brand_gallery_order.dart';
 import 'package:omvila_api/src/model/brand_settings.dart';
 import 'package:omvila_api/src/model/brand_update.dart';
 import 'package:omvila_api/src/model/data_export_request.dart';
@@ -23,12 +24,197 @@ import 'package:omvila_api/src/model/data_export_request_result.dart';
 import 'package:omvila_api/src/model/privacy_settings.dart';
 import 'package:omvila_api/src/model/privacy_settings_update.dart';
 import 'package:omvila_api/src/model/problem.dart';
+import 'package:omvila_api/src/model/staff_permission_settings.dart';
+import 'package:omvila_api/src/model/staff_permission_settings_update.dart';
 
 class ManageBrandApi {
 
   final Dio _dio;
 
   const ManageBrandApi(this._dio);
+
+  /// Galeriye fotoğraf ekle (\&quot;Fotoğraf ekle\&quot;)
+  /// Ayarlar › İşletme bilgileri › Galeri kartındaki \&quot;Fotoğraf ekle\&quot; (design/ekranlar/salon-paneli/AyarlarIsletme.png, GaleriKirp.png; T-165). Fotoğraf galerinin sonuna eklenir ve hemen kaydedilir; \&quot;Değişiklikleri kaydet\&quot; beklenmez. Dosya kuralları marka logosuyla aynıdır (manageUploadBrandLogo): PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel; biçim içerikten anlaşılır; sunucu yeniden kodlar (meta veri atılır) ve uzun kenarı en fazla 1024 piksele küçültür. Panel 4:3 kırpar; sunucu oranı zorlamaz, rezervasyon sayfası 4:3 kaplayarak gösterir. Galeri en fazla GalleryMaxPhotos (10; sureler-ve-ayarlar.md) fotoğraf alır. Hatalar 400 validation_failed: errors.photo &#x3D; [required] / [too_large] / [invalid_format] / [too_small] / [limit_reached]. If-Match Brand.version&#39;dır; yanıt güncel Brand ve yeni ETag&#39;dir. İzin: settings.manage. 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [photo] - PNG veya JPG, en fazla 2 MB, iki kenarı da en az 400 piksel
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Brand] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Brand>> manageAddBrandGalleryPhoto({ 
+    required String ifMatch,
+    required MultipartFile photo,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/gallery';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'multipart/form-data',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = FormData.fromMap(<String, dynamic>{
+        r'photo': photo,
+      });
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Brand? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<Brand, Brand>(rawData, 'Brand', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Brand>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Galeri fotoğrafını kaldır (\&quot;Fotoğrafı kaldır\&quot;)
+  /// Fotoğraf galeriden çıkar ve dosyası silinir; onay sorulmaz (T-165). Galeride olmayan kimlik 404. If-Match Brand.version&#39;dır. İzin: settings.manage. 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [photoId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Brand] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Brand>> manageDeleteBrandGalleryPhoto({ 
+    required String ifMatch,
+    required String photoId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/gallery/{photoId}'.replaceAll('{' r'photoId' '}', photoId.toString());
+    final _options = Options(
+      method: r'DELETE',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Brand? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<Brand, Brand>(rawData, 'Brand', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Brand>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// Logoyu kaldır
   /// Logo kaldırılır, logoUrl null olur; rezervasyon sayfası ve uygulamalar baş harfleri gösterir. Logo yoksa da 200 döner. İzin: settings.manage. 
@@ -554,6 +740,182 @@ _responseData = rawData == null ? null : deserialize<PrivacySettings, PrivacySet
     }
 
     return Response<PrivacySettings>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Personele ek yetkiler (Ayarlar → Roller)
+  /// AyarlarRoller \&quot;Personele ek yetkiler\&quot;: \&quot;Personel kendi randevusunu iptal edebilir\&quot; ve \&quot;Personel kapora işaretleyebilir\&quot;. İkisi de marka düzeyindedir, bütün personele uygulanır ve varsayılan kapalıdır (S-07, T-162). Açıkken personel yalnız kendi kalemi olan randevularda kullanır (roller-yetkiler.md K*): iptal yalnız Onaylandı durumundaki randevuda; kapora yetkisi \&quot;Kapora geldi\&quot; ve \&quot;Hatırlat\&quot;tır, \&quot;Salon iade etti\&quot; ve \&quot;Kaporasız onayla\&quot; yöneticilerde kalır. Kapalıyken personelin isteği 403 forbidden; ManageSession.permissions personel rolünde bu iki izni yalnız ayar açıkken içerir. İzin: settings.roles (Owner). 
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [StaffPermissionSettings] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<StaffPermissionSettings>> manageGetStaffPermissionSettings({ 
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/staff-permissions';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    StaffPermissionSettings? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<StaffPermissionSettings, StaffPermissionSettings>(rawData, 'StaffPermissionSettings', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StaffPermissionSettings>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Galeri sırasını değiştir (\&quot;Sola taşı\&quot;, \&quot;Sağa taşı\&quot;)
+  /// Galeri kartındaki sıra düğmeleri (T-165). photoIds galerideki fotoğrafların tamamıdır, her biri bir kez, yeni sırasıyla; eksik, fazla veya tekrarlanan kimlik 400 validation_failed: errors.photoIds &#x3D; [invalid]. If-Match Brand.version&#39;dır. İzin: settings.manage. 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [brandGalleryOrder] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [Brand] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<Brand>> manageReorderBrandGallery({ 
+    required String ifMatch,
+    required BrandGalleryOrder brandGalleryOrder,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/gallery/order';
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(brandGalleryOrder);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    Brand? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<Brand, Brand>(rawData, 'Brand', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Brand>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1154,6 +1516,106 @@ _responseData = rawData == null ? null : deserialize<PrivacySettings, PrivacySet
     }
 
     return Response<PrivacySettings>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Personele ek yetkileri kaydet (anahtar değişince)
+  /// İki anahtar birlikte gönderilir (eksikse 400 validation_failed, errors.&lt;alan&gt; &#x3D; [required]). Değişiklik bir sonraki istekten itibaren geçerlidir; personelin açık oturumu izinleri ManageSession ile yeniden okuyunca menü ve butonlar güncellenir. Değişiklik denetime yazılır. İzin: settings.roles (Owner). 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [staffPermissionSettingsUpdate] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [StaffPermissionSettings] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<StaffPermissionSettings>> manageUpdateStaffPermissionSettings({ 
+    required String ifMatch,
+    required StaffPermissionSettingsUpdate staffPermissionSettingsUpdate,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/staff-permissions';
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(staffPermissionSettingsUpdate);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    StaffPermissionSettings? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<StaffPermissionSettings, StaffPermissionSettings>(rawData, 'StaffPermissionSettings', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StaffPermissionSettings>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

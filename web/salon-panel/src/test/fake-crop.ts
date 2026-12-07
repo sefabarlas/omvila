@@ -21,12 +21,15 @@ export const fakeCropImage = {
       release: () => undefined,
     }),
   ),
-  renderCrop: vi.fn((_image: LoadedImage, result: CropResult, mode: CropMode): Promise<File> =>
-    Promise.resolve(
-      new File([String(result.outputEdge)], mode === 'photo' ? 'fotograf.jpg' : 'logo.png', {
-        type: mode === 'photo' ? 'image/jpeg' : 'image/png',
-      }),
-    ),
+  renderCrop: vi.fn(
+    (_image: LoadedImage, result: CropResult, mode: CropMode, fileName?: string): Promise<File> =>
+      Promise.resolve(
+        new File(
+          [String(result.outputEdge)],
+          `${fileName ?? (mode === 'photo' ? 'fotograf' : 'logo')}.${mode === 'photo' ? 'jpg' : 'png'}`,
+          { type: mode === 'photo' ? 'image/jpeg' : 'image/png' },
+        ),
+      ),
   ),
 };
 

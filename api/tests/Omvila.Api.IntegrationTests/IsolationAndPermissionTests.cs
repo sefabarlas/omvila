@@ -223,6 +223,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         return new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["invoiceId"] = await SeedInvoiceAsync(brandId),
+            ["photoId"] = await SeedGalleryPhotoAsync(token),
             ["importId"] = await PreviewImportAsync(token),
             ["entryId"] = await WaitlistEntryAsync(token, branchId, brandCustomerId, serviceId),
             ["packageId"] = packageId,
@@ -298,6 +299,23 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             new Dictionary<string, string>(StringComparer.Ordinal) { ["Idempotency-Key"] = $"0193a8f0-0000-7000-8000-{++_requests:D12}" });
         result.Status.ShouldBe(201, $"{path}: {result.Body}");
         return result.Body.GetProperty("id").GetString()!;
+    }
+
+    // Galeri fotoğrafı (T-165): çok parçalı ekleme ucu markanın sürümünü (If-Match) ister.
+    private async Task<string> SeedGalleryPhotoAsync(string token)
+    {
+        var etag = (await _api.GetAsync("/api/v1/manage/brand", token)).ETag!;
+        using var bitmap = new SkiaSharp.SKBitmap(800, 600);
+        bitmap.Erase(new SkiaSharp.SKColor(20, 133, 122));
+        using var data = bitmap.Encode(SkiaSharp.SKEncodedImageFormat.Jpeg, 90);
+        using var form = new MultipartFormDataContent();
+        var content = new ByteArrayContent(data.ToArray());
+        content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("image/jpeg");
+        form.Add(content, "photo", "galeri.jpg");
+        var result = await _api.SendRawAsync(HttpMethod.Post, "/api/v1/manage/brand/gallery", form, token,
+            new Dictionary<string, string>(StringComparer.Ordinal) { ["If-Match"] = etag });
+        result.Status.ShouldBe(200);
+        return result.Json.GetProperty("gallery")[0].GetProperty("id").GetString()!;
     }
 
     [GeneratedRegex(@"\{(?<name>\w+)(?::[^}]*)?\}", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 100)]

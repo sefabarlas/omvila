@@ -52,6 +52,7 @@ import {
   withServices,
 } from './selection';
 import type { Selection, Step } from './selection';
+import { SalonGallery } from './SalonGallery';
 import { AsideSummary, SummaryCard } from './SummaryCard';
 import { BranchStep } from './steps/BranchStep';
 import { emptyDetails } from './steps/DetailsStep';
@@ -727,6 +728,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
                 : `${String(brand.branches.length)} şube`
             }
           />
+          <SalonGallery photos={brand.gallery ?? []} />
         </div>
         {catalog &&
         summary &&

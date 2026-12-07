@@ -8,6 +8,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 |---|---|---|
 | İşletme / Marka | `Brand` | Salon tarafında "İşletme", platform panelinde "Marka" |
 | Şube | `Branch` | |
+| Galeri (salonun fotoğrafları) / galeri fotoğrafı | `Brand.Gallery` / `GalleryPhoto` | Rezervasyon sayfasında salon kartında şerit (T-165) |
 | Personel | `Staff` | Uygulamaya giren kullanıcı `User`, ayrı kavram |
 | Kullanıcı | `User` | |
 | İşletme sahibi / Şube yöneticisi / Personel (rol) | `Owner` / `BranchManager` / `Staff` | |

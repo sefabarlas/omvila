@@ -74,7 +74,7 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
   const api = useApi();
   const queryClient = useQueryClient();
   const toast = useToast();
-  const { can } = useSession();
+  const { can, session } = useSession();
   const navigate = useNavigate();
   const query = useQuery(appointmentQuery(api, appointmentId));
   const checkIn = useCheckIn();
@@ -157,8 +157,13 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
   const showComplete = detail.status === 'CheckedIn' && can('appointment.complete');
   const pending = detail.status === 'PendingApproval';
   const canApprove = can('appointment.approve');
-  // Kapora işaretleme (V5, V7): Owner ve BranchManager; personel görmez.
+  // Kapora işaretleme (V5, V7): Owner ve BranchManager; personel yalnız "Personel kapora işaretleyebilir" açıkken (izin
+  // oturumda), iade ise yöneticilerde kalır (T-162).
   const canMark = can('appointment.deposit.mark');
+  const staffRole = session.membership.role === 'Staff';
+  // Personel iptali yalnız Onaylandı randevuda (T-162); onay bekleyen talebi reddetmek appointment.approve ister.
+  const canCancel =
+    can('appointment.cancel') && (staffRole ? detail.status === 'Confirmed' : active);
   const minutesLeft = detail.holdExpiresUtc ? remainingMinutes(detail.holdExpiresUtc, now) : null;
   // Kapora bekleyen randevuda düz "Onayla" yok: "Kapora geldi" (alt buton) veya "Kaporasız onayla" (kapora bölümü).
   const depositAwaited = pending && isDepositAwaited(detail.deposit?.status);
@@ -442,7 +447,7 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
             <ul className={styles.actions}>
               <DepositSummary
                 detail={detail}
-                canMark={canMark}
+                canMark={canMark && !staffRole}
                 onRefund={() => {
                   setRefunding(true);
                 }}
@@ -458,7 +463,7 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
                   </span>
                 </li>
               ) : null}
-              {active && can('appointment.cancel') ? (
+              {canCancel ? (
                 <li>
                   <button
                     type="button"

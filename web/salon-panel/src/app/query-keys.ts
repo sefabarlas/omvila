@@ -77,6 +77,8 @@ export const queryKeys = {
   /** Ayarlar → Roller ve yetkiler: kullanıcılar (manageListUsers) ve rol matrisi (manageGetRoleMatrix). */
   users: () => ['users'] as const,
   roleMatrix: () => ['role-matrix'] as const,
+  /** Ayarlar → Roller "Personele ek yetkiler" (manageGetStaffPermissionSettings; T-162). */
+  staffPermissions: () => ['staff-permissions'] as const,
   /** Ayarlar → KVKK ve veri: aydınlatma metni ve saklama süresi (manageGetPrivacySettings). */
   privacySettings: () => ['privacy-settings'] as const,
   /** Markanın son "Tüm verileri dışa aktar" isteği (manageGetLatestDataExport); istek yoksa null. */
