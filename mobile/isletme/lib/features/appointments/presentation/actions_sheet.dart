@@ -30,8 +30,14 @@ List<AppointmentAction> availableActions(
   final open =
       a.status == AppointmentStatus.pendingApproval ||
       a.status == AppointmentStatus.confirmed;
+  // Personel iptali yalnız Onaylandı randevuda ve markanın "Personel kendi
+  // randevusunu iptal edebilir" anahtarı açıkken (izin oturumda; T-162);
+  // onay bekleyen talebi reddetmek appointment.approve ister.
+  final cancelOpen = session.isStaff
+      ? a.status == AppointmentStatus.confirmed
+      : open;
   final cancellable =
-      (open && session.can('appointment.cancel')) ||
+      (cancelOpen && session.can('appointment.cancel')) ||
       (a.status == AppointmentStatus.checkedIn &&
           session.can('appointment.cancel.checkedin'));
   return [

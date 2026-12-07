@@ -114,7 +114,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
 | [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
 | [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
-| [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler | 6 | — | ✓ |
+| [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler (B5: "Personele ek yetkiler") | 6 | — | ✓ |
 | [AyarlarKvkk](ekranlar/salon-paneli/AyarlarKvkk.png) | KVKK ve veri | 5 / 6 | — | ✓ |
 | [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
 | [AyarlarAbonelikTanimsiz](ekranlar/salon-paneli/AyarlarAbonelikTanimsiz.png) | Abonelik: ödeme yöntemi tanımsız | 6 | manageGetSubscription | ✓ |

@@ -462,6 +462,29 @@ void main() {
       );
     });
 
+    // T-162: personel (anahtar açık, izin oturumda) yalnız Onaylandı randevuyu
+    // iptal eder; onay bekleyen talep appointment.approve ister.
+    test('personel onay bekleyen talebi iptal etmez', () {
+      final staff = session(staffSessionJson);
+      final pending = AppointmentDetail.fromJson({
+        ...confirmedJson(),
+        'status': 'PendingApproval',
+        'displayStatus': 'PendingApproval',
+      });
+      expect(
+        availableActions(staff, pending),
+        isNot(contains(AppointmentAction.cancel)),
+      );
+      expect(
+        availableActions(staff, AppointmentDetail.fromJson(confirmedJson())),
+        contains(AppointmentAction.cancel),
+      );
+      expect(
+        availableActions(session(ownerSessionJson), pending),
+        contains(AppointmentAction.cancel),
+      );
+    });
+
     testWidgets('gelmiş randevuyu personel iptal edemez', (tester) async {
       await openDetail(
         tester,
