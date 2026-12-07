@@ -492,6 +492,38 @@ public sealed class PackageTests(PostgresFixture db) : IAsyncLifetime
         sold.Status.ShouldBe(201, sold.Body.ToString());
     }
 
+    // roller-yetkiler.md § Müşteri kartı Paketler sekmesi: kapsamı "bütün şubeler" olmayan çağıran yalnız kendi şubelerinde
+    // kullanılabilen paketleri görür (T-168, a3-guvenlik-ve-yuk.md bulgu 15).
+    [Fact]
+    public async Task CustomerPackagesTab_LimitedScope_SeesOwnBranchAndAllBranchPackages_OwnerSeesAll()
+    {
+        var kadikoy = (await PostAsync("/api/v1/manage/branches", new { name = "Kadıköy", addressLine = "Moda Cad. 1", district = "Kadıköy", city = "İstanbul" }))
+            .Body.GetProperty("id").GetString()!;
+        var merkezOnly = (await SellAsync(await CreatePackageAsync("Merkez paketi", 100000, 5, null), "Cash")).Body.GetProperty("id").GetString()!;
+        var allBranches = (await SellAsync(await CreatePackageAsync("Her şube paketi", 120000, 5, null), "Cash")).Body.GetProperty("id").GetString()!;
+        var kadikoyOnly = (await SellAsync(await CreatePackageAsync("Kadıköy paketi", 90000, 5, null), "Cash")).Body.GetProperty("id").GetString()!;
+        await _api.ScalarAsync<int>(
+            $"UPDATE sales.customer_packages SET is_available_all_branches = false WHERE id IN ('{merkezOnly}', '{kadikoyOnly}') RETURNING 1");
+        await _api.ScalarAsync<int>($"UPDATE sales.customer_packages SET branch_id = '{kadikoy}' WHERE id = '{kadikoyOnly}' RETURNING 1");
+        var path = $"/api/v1/manage/customers/{_customer}/packages";
+
+        async Task<string[]> VisibleAsync(string token)
+        {
+            var listed = await _api.GetAsync(path, token);
+            listed.Status.ShouldBe(200, listed.Body.ToString());
+            return [.. listed.Body.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("id").GetString()!).Order(StringComparer.Ordinal)];
+        }
+
+        var expectedLimited = new[] { merkezOnly, allBranches }.Order(StringComparer.Ordinal).ToArray();
+        (await VisibleAsync(_token)).ShouldBe(new[] { merkezOnly, allBranches, kadikoyOnly }.Order(StringComparer.Ordinal).ToArray(), "Owner hepsini görür");
+        var manager = await _api.AddMemberAndSignInAsync(_token, "+905382741906", "BranchManager", _merkez);
+        (await VisibleAsync(manager)).ShouldBe(expectedLimited, "başka şubeye kısıtlı paket görünmez");
+        var staff = await _api.AddMemberAndSignInAsync(_token, "+905382741905", "Staff", _merkez);
+        (await VisibleAsync(staff)).ShouldBe(expectedLimited);
+        var kadikoyManager = await _api.AddMemberAndSignInAsync(_token, "+905382741907", "BranchManager", kadikoy);
+        (await VisibleAsync(kadikoyManager)).ShouldBe(new[] { allBranches, kadikoyOnly }.Order(StringComparer.Ordinal).ToArray());
+    }
+
     [Fact]
     public async Task SoldByStaffNotInBranch_Is400_AndOtherBrand_Is404()
     {

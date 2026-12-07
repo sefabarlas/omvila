@@ -15,6 +15,7 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 - Birden fazla şubede çalışan personeli `BranchManager` kendi şubesi üzerinden görür ve düzenler; ancak kapsamı dışındaki şube bağlarına dokunamaz: düzenlemede gönderdiği `branchIds` yalnız kendi şubelerini değiştirir, diğer şubelerdeki bağlar (ve üyeliğin şubeleri) korunur. Başka şubede de etkin bağı olan personeli pasifleştiremez (`isActive: false` → **403**); bunu Owner yapar.
 - `Staff` için "kendi" = randevu kaleminin `StaffId`'si veya prim kaydının `StaffId`'si kendi `Staff` kaydıdır.
 - Müşteri kartı marka geneldir: aynı markanın şubeleri aynı müşteriyi görür.
+- Müşteri kartının sekmeleri şube kapsamlıdır. Paketler sekmesinde kapsamı bütün şubeler olmayan çağıran (`BranchManager` kendi şubeleri, `Staff` şubeleri) yalnız kendi şubelerinde kullanılabilen paketleri görür: kapsamdaki bir şubede satılanlar ve bütün şubelerde geçerli olanlar (`IsAvailableAllBranches`). Yalnız başka şubede geçerli paket listede yoktur; Owner hepsini görür (ürün sahibi kararı 7 Ara 2026, T-168). "Seans geri ver" ve "Paketi devret" `package.sell` ve satış şubesi kapsamıyla kalır.
 
 ## İzin kataloğu ve matris
 

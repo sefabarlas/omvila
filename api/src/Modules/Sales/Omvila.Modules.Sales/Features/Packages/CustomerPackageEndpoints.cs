@@ -51,9 +51,10 @@ internal static class CustomerPackageEndpoints
             .RequirePermission(Permissions.Package.Sell).RequireIfMatch().RequireIdempotencyKey();
     }
 
-    // Kural: sözleşme manageListCustomerPackages (Active önce, sonra yeniden eskiye; kullanımlar dahil)
+    // Kural: sözleşme manageListCustomerPackages (Active önce, sonra yeniden eskiye; kullanımlar dahil). Şube kapsamı
+    // roller-yetkiler.md § Müşteri kartı Paketler sekmesi (T-168): kapsamdaki şubelerde satılanlar ve bütün şubelerde geçerli olanlar.
     private static async Task<IResult> ListForCustomerAsync(
-        Guid brandCustomerId, int? limit, string? cursor, ITenantContext tenant, SalesDbContext db, ICustomerDirectory customers,
+        Guid brandCustomerId, int? limit, string? cursor, HttpContext http, ITenantContext tenant, SalesDbContext db, ICustomerDirectory customers,
         PackageReader reader, CancellationToken ct)
     {
         var brandId = tenant.RequireBrandId();
@@ -62,7 +63,9 @@ internal static class CustomerPackageEndpoints
             return Error.NotFound().ToProblem();
         }
 
-        var query = db.CustomerPackages.AsNoTracking().Where(p => p.BrandId == brandId && p.BrandCustomerId == brandCustomerId)
+        var scoped = new PackageScope(BranchScope.From(http.User), null)
+            .Apply(db.CustomerPackages.AsNoTracking().Where(p => p.BrandId == brandId && p.BrandCustomerId == brandCustomerId));
+        var query = scoped
             .OrderBy(p => p.Status != CustomerPackageStatus.Active).ThenByDescending(p => p.PurchasedUtc).ThenByDescending(p => p.Id);
         return await PageAsync(brandId, query, limit, cursor, withUsages: true, reader, ct);
     }
