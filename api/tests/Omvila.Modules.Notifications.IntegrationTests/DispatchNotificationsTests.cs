@@ -107,6 +107,34 @@ public sealed class DispatchNotificationsTests(PostgresFixture db) : IAsyncLifet
         (await ScalarAsync<long>("SELECT count(*) FROM notifications.credit_transactions")).ShouldBe(0);
     }
 
+    // Kural: guvenlik-kvkk.md § OTP — gönderilen giriş kodu outbox'ta düz metin kalmaz (satır kalır); sahte sağlayıcının
+    // geliştirme günlüğü (infra.dev_sms_log) kodu göstermeye devam eder.
+    [Fact]
+    public async Task OtpCode_IsBlankedInTheOutboxAfterSending_ButStaysInDevSmsLog()
+    {
+        await using var services = Services();
+        await EnqueueAsync(services, new SmsNotification(
+            NotificationEvents.OtpCode, Phone, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = "482193" }));
+
+        await DispatchAsync(services);
+
+        (await ScalarAsync<string>("SELECT status || '|' || (payload->>'kod') || '|' || rendered_body FROM notifications.notification_outbox"))
+            .ShouldBe("Sent||OMVILA giriş kodunuz: ******. Bu kodu kimseyle paylaşmayın.");
+        (await ScalarAsync<string>("SELECT body FROM infra.dev_sms_log")).ShouldContain("482193");
+    }
+
+    [Fact]
+    public async Task OtpCode_IsBlankedAfterPermanentFailure()
+    {
+        await using var services = Services(sender: new ControllableSmsSender(failures: int.MaxValue, permanent: true));
+        await EnqueueAsync(services, new SmsNotification(
+            NotificationEvents.OtpCode, Phone, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = "482193" }));
+
+        await DispatchAsync(services);
+
+        (await ScalarAsync<string>("SELECT status || '|' || (payload->>'kod') FROM notifications.notification_outbox")).ShouldBe("Failed|");
+    }
+
     [Fact]
     public async Task ParallelRuns_DoNotSpendTheSameCreditTwice()
     {
@@ -286,8 +314,8 @@ public sealed class DispatchNotificationsTests(PostgresFixture db) : IAsyncLifet
         return (T)(await command.ExecuteScalarAsync(Ct))!;
     }
 
-    /// <summary>İlk <paramref name="failures"/> çağrıda geçici hata döner, sonra kabul eder ("ctl-{çağrı no}").</summary>
-    private sealed class ControllableSmsSender(int failures) : ISmsSender
+    /// <summary>İlk <paramref name="failures"/> çağrıda geçici (veya <paramref name="permanent"/>) hata döner, sonra kabul eder ("ctl-{çağrı no}").</summary>
+    private sealed class ControllableSmsSender(int failures, bool permanent = false) : ISmsSender
     {
         private int _calls;
 
@@ -300,7 +328,7 @@ public sealed class DispatchNotificationsTests(PostgresFixture db) : IAsyncLifet
             var call = Interlocked.Increment(ref _calls);
             if (call <= failures)
             {
-                return Task.FromResult(new SmsSendResult(Succeeded: false, ProviderMessageId: null, FailureReason: "provider_down"));
+                return Task.FromResult(new SmsSendResult(Succeeded: false, ProviderMessageId: null, FailureReason: "provider_down", IsPermanent: permanent));
             }
 
             Sent.Enqueue(message);

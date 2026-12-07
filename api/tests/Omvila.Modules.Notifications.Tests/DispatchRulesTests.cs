@@ -140,7 +140,68 @@ public sealed class DispatchRulesTests
         consume.BalanceAfter.ShouldBe(0);
     }
 
+    // Kural: guvenlik-kvkk.md § OTP — giriş kodu gönderim sonuçlanınca (Sent, Skipped, Failed) outbox satırında tutulmaz;
+    // bekleyen (tekrar denenecek) satırda gönderim için durur.
+    [Fact]
+    public void OtpCode_IsBlankedOnceSent()
+    {
+        var message = Otp();
+
+        message.MarkSent("OMVILA giriş kodunuz: 482193. Bu kodu kimseyle paylaşmayın.", "fake-1");
+
+        message.Payload.ShouldBe("""{"kod":""}""");
+        message.RenderedBody.ShouldBe("OMVILA giriş kodunuz: ******. Bu kodu kimseyle paylaşmayın.");
+    }
+
+    [Fact]
+    public void OtpCode_StaysWhileRetrying_AndIsBlankedOnFinalFailure()
+    {
+        var message = Otp();
+
+        message.MarkAttemptFailed("provider_down", Now, Backoff, maxAttempts: 2);
+        message.Payload.ShouldContain("482193");
+
+        message.MarkAttemptFailed("provider_down", Now, Backoff, maxAttempts: 2);
+        message.Status.ShouldBe(NotificationStatus.Failed);
+        message.Payload.ShouldNotContain("482193");
+    }
+
+    [Fact]
+    public void OtpCode_IsBlankedWhenSkipped()
+    {
+        var message = Otp();
+
+        message.MarkSkipped("render_failed");
+
+        message.Payload.ShouldNotContain("482193");
+    }
+
+    [Fact]
+    public void OtpDeliveryFailed_FailsInsteadOfResendingABlankCode()
+    {
+        var message = Otp();
+        message.MarkSent("OMVILA giriş kodunuz: 482193. Bu kodu kimseyle paylaşmayın.", "fake-1");
+
+        message.MarkDeliveryFailed("undelivered", Now, Backoff, maxAttempts: 5).ShouldBe(0);
+
+        message.Status.ShouldBe(NotificationStatus.Failed);
+        message.Payload.ShouldNotContain("482193");
+    }
+
+    [Fact]
+    public void OtherMessages_KeepTheirPayloadAfterSending()
+    {
+        var message = NotificationMessage.ForPhone(Guid.Empty, Guid.Empty, "deposit.awaiting", "+905550000001", """{"kod":"OMV-7K2X"}""", Now);
+
+        message.MarkSent("metin", "fake-1");
+
+        message.Payload.ShouldContain("OMV-7K2X");
+    }
+
     private static Duration Backoff(int failedAttempts) => RetryBackoff.Delay(failedAttempts, Base, Max);
+
+    private static NotificationMessage Otp() =>
+        NotificationMessage.ForPhone(Guid.Empty, null, "otp.code", "+905550000001", """{"kod":"482193"}""", Now);
 
     private static NotificationMessage Message() =>
         NotificationMessage.ForPhone(Guid.Empty, Guid.Empty, "appointment.reminder", "+905550000001", "{}", Now);
