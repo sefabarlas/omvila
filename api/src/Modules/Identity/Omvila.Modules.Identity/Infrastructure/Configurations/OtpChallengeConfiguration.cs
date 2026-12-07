@@ -20,5 +20,7 @@ internal sealed class OtpChallengeConfiguration : IEntityTypeConfiguration<OtpCh
         builder.Property(x => x.Delivered).HasDefaultValue(true).ValueGeneratedNever();
         // Hız sınırı, bekleme ve kilit sorguları telefona ve zamana göredir.
         builder.HasIndex(x => new { x.PhoneE164, x.CreatedUtc });
+        // Platform geneli bütçe (T-167) yalnız SMS'i giden kodları zamana göre sayar.
+        builder.HasIndex(x => x.CreatedUtc).HasFilter("delivered").HasDatabaseName("ix_otp_challenges_created_utc_delivered");
     }
 }

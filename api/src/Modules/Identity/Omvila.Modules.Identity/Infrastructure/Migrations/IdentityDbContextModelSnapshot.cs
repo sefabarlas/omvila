@@ -24,6 +24,33 @@ namespace Omvila.Modules.Identity.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Omvila.Modules.Identity.Domain.OtpBudgetAlert", b =>
+                {
+                    b.Property<string>("WindowKind")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("window_kind");
+
+                    b.Property<string>("Level")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("level");
+
+                    b.Property<Instant>("LastAlertUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("last_alert_utc");
+
+                    b.HasKey("WindowKind", "Level")
+                        .HasName("pk_otp_budget_alerts");
+
+                    b.ToTable("otp_budget_alerts", "identity", t =>
+                        {
+                            t.HasCheckConstraint("ck_otp_budget_alerts_level", "level IN ('Alert', 'Limit')");
+
+                            t.HasCheckConstraint("ck_otp_budget_alerts_window_kind", "window_kind IN ('Hour', 'Day')");
+                        });
+                });
+
             modelBuilder.Entity("Omvila.Modules.Identity.Domain.OtpChallenge", b =>
                 {
                     b.Property<Guid>("Id")
@@ -79,6 +106,10 @@ namespace Omvila.Modules.Identity.Infrastructure.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_otp_challenges");
+
+                    b.HasIndex("CreatedUtc")
+                        .HasDatabaseName("ix_otp_challenges_created_utc_delivered")
+                        .HasFilter("delivered");
 
                     b.HasIndex("PhoneE164", "CreatedUtc")
                         .HasDatabaseName("ix_otp_challenges_phone_e164_created_utc");

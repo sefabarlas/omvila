@@ -31,6 +31,10 @@ public static class NotificationsModule
         services.AddOptions<NotificationsOptions>()
             .Bind(configuration.GetSection(NotificationsOptions.Section))
             .Validate(o => o.IsValid(), "Notifications ayarları eksik veya geçersiz (appsettings \"Notifications\").");
+        services.AddOptions<OpsAlertOptions>()
+            .Bind(configuration.GetSection(OpsAlertOptions.Section))
+            .Validate(o => o.IsValid(), "Platform:OpsAlertEmail geçerli bir e-posta adresi değil.")
+            .ValidateOnStart();
         services.AddModuleDbContext<NotificationsDbContext>(NotificationsDbContext.Schema);
         services.AddScoped<INotificationOutbox, NotificationOutbox>();
         services.AddScoped<ICreditLedger, CreditLedger>();
@@ -108,6 +112,8 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeRejected, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeSubmitted, NotifyOwnerAboutPaymentNotice>();
         services.AddIntegrationEventHandler<SmsSenderDecided, NotifyOwnerAboutSmsSender>();
+        // OMVILA ekibine yalnız işletim alarmı (T-167): platform geneli OTP SMS bütçesi.
+        services.AddIntegrationEventHandler<Identity.Contracts.OtpBudgetAlertRaised, EmailOpsAboutOtpBudget>();
     }
 
     // Müşteriye salon adına randevu e-postaları (T-149); SMS ve push işleyicilerinden bağımsız.
