@@ -3,7 +3,7 @@
 #   --role=api | --role=worker | --role=migrate | --role=seed   (kullanım: deploy/staging/compose.yml)
 # Derleme bağlamı api/ klasörüdür: docker build -f api/Dockerfile api
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 # Önce yalnız proje ve paket dosyaları: kaynak değişince restore katmanı önbellekten gelir.
 COPY global.json Directory.Build.props Directory.Packages.props BannedSymbols.txt .editorconfig ./
