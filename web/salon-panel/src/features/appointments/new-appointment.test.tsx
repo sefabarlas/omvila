@@ -28,6 +28,7 @@ interface CreateBody {
   notifyCustomer?: boolean;
   allowOutsideWorkingHours?: boolean;
   staffNote?: string;
+  deposit?: { amount?: { amountMinor: number; currency: string } };
 }
 
 function start(path = '/takvim', options: FakeApiOptions = {}) {
@@ -299,5 +300,86 @@ describe('ön doldurma', () => {
     ).toBeTruthy();
     expect(within(dialog).getByText(/0532 760 21 18 · 6 ziyaret · son 21 Ekim/)).toBeTruthy();
     expect(within(dialog).queryByRole('searchbox', { name: 'Müşteri ara' })).toBeNull();
+  });
+});
+
+// Kural: yol-haritasi.md B4 (ürün sahibi kararı, 6 Ara 2026), acik-sorular.md T-161 — "Kapora iste": IBAN yoksa pasif,
+// tutar hizmet ayarından önerilir veya salon girer, kapora açıkken SMS her zaman gider; kapıda sıra ve tekrarda pasif.
+describe('yeni randevu: kapora iste (B4)', () => {
+  const depositSwitch = (dialog: HTMLElement) =>
+    within(dialog).getByRole<HTMLInputElement>('switch', { name: /Kapora iste/ });
+
+  it('IBAN yokken anahtar pasif ve nedeni yazar', async () => {
+    const { dialog } = await openModal();
+    await pickDerya(dialog);
+
+    expect(depositSwitch(dialog).disabled).toBe(true);
+    expect(within(dialog).getByText('Kapora istenemiyor · IBAN tanımlı değil')).toBeTruthy();
+  });
+
+  it('Keratin: tutar hizmet ayarından (300 ₺), SMS anahtarı işaretli ve pasif, gövdede deposit', async () => {
+    const { calls, dialog } = await openModal({ depositAvailable: true });
+    await pickDerya(dialog);
+    await userEvent.click(
+      await within(dialog).findByRole('button', { name: 'Keratin · 1 sa 30 dk' }),
+    );
+    const slots = await within(dialog).findByRole('radiogroup');
+    await userEvent.click(within(slots).getByRole('radio', { name: '14:30' }));
+    await waitFor(() => {
+      expect(depositSwitch(dialog).disabled).toBe(false);
+    });
+    await userEvent.click(depositSwitch(dialog));
+
+    expect(within(dialog).getByLabelText<HTMLInputElement>('Kapora tutarı (₺)').value).toBe('300');
+    expect(
+      within(dialog).getByText('Hizmetin kapora ayarından; değiştirebilirsiniz.'),
+    ).toBeTruthy();
+    const sms = within(dialog).getByRole<HTMLInputElement>('switch', {
+      name: /Müşteriye SMS gönder/,
+    });
+    expect(sms.checked).toBe(true);
+    expect(sms.disabled).toBe(true);
+    expect(within(dialog).getByText(/Kapora 300/)).toBeTruthy();
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Randevu oluştur' }));
+    expect(await screen.findByText('Randevu oluşturuldu')).toBeTruthy();
+    expect(bodies(calls)[0]).toMatchObject({
+      notifyCustomer: true,
+      deposit: { amount: { amountMinor: 30000, currency: 'TRY' } },
+    });
+  });
+
+  it('Saç kesimi (kapora ayarı yok): salon tutarı girer; boşsa hata', async () => {
+    const { calls, dialog } = await openModal({ depositAvailable: true });
+    await pickDerya(dialog);
+    await pickHaircut(dialog);
+    const slots = await within(dialog).findByRole('radiogroup');
+    await userEvent.click(within(slots).getByRole('radio', { name: '14:30' }));
+    await waitFor(() => {
+      expect(depositSwitch(dialog).disabled).toBe(false);
+    });
+    await userEvent.click(depositSwitch(dialog));
+    expect(within(dialog).getByText('Hizmetin kapora ayarı yok; tutarı girin.')).toBeTruthy();
+
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Randevu oluştur' }));
+    expect(within(dialog).getByText('Kapora tutarını girin.')).toBeTruthy();
+    expect(bodies(calls)).toHaveLength(0);
+
+    await userEvent.type(within(dialog).getByLabelText('Kapora tutarı (₺)'), '500');
+    expect(within(dialog).getByText('Kapora randevu tutarını geçemez.')).toBeTruthy();
+    await userEvent.clear(within(dialog).getByLabelText('Kapora tutarı (₺)'));
+    await userEvent.type(within(dialog).getByLabelText('Kapora tutarı (₺)'), '100');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Randevu oluştur' }));
+    expect(await screen.findByText('Randevu oluşturuldu')).toBeTruthy();
+    expect(bodies(calls)[0]?.deposit).toEqual({ amount: { amountMinor: 10000, currency: 'TRY' } });
+  });
+
+  it('Kapıdan gelen randevuda pasif', async () => {
+    const { dialog } = await openModal({ depositAvailable: true });
+    await pickDerya(dialog);
+    await userEvent.selectOptions(within(dialog).getByLabelText('Nasıl geldi?'), 'Kapıdan');
+
+    expect(depositSwitch(dialog).disabled).toBe(true);
+    expect(within(dialog).getByText('Kapıdan gelen randevuda kapora istenmez.')).toBeTruthy();
   });
 });

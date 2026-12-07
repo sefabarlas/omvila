@@ -445,3 +445,40 @@ describe('bildirim: Havale bildirildi', () => {
     expect(screen.queryByRole('dialog', { name: /^Randevu/ })).toBeNull();
   });
 });
+
+// Kural: yol-haritasi.md B5, T-162 — "Personel kapora işaretleyebilir" açıkken oturumda appointment.deposit.mark gelir:
+// personel kendi randevusunda "Kapora geldi" ve "Hatırlat" kullanır; kaporasız onay, ret ve iade yöneticide kalır. İptal
+// izni olsa da onay bekleyen talebi iptal etmez.
+describe('personele ek yetkiler (B5)', () => {
+  const staffSession = (extra: string[]) =>
+    sessionFixture({
+      brand: activeBrand,
+      membership: {
+        role: 'Staff',
+        branchIds: [],
+        staffId: '0193a8f0-0000-7000-8000-0000000000c1',
+      },
+      permissions: [...staffPermissions, ...extra],
+    });
+
+  it('kapora anahtarı açık: "Kapora geldi" ve "Hatırlat" var; kaporasız onay, ret ve iptal yok', async () => {
+    const { drawer } = await openFromCalendar(/^Buse Kaya/, {
+      session: staffSession(['appointment.deposit.mark']),
+    });
+    expect(within(drawer).getByRole('button', { name: 'Kapora geldi' })).toBeTruthy();
+    expect(within(drawer).getByRole('button', { name: 'Hatırlat' })).toBeTruthy();
+    for (const name of ['Kaporasız onayla', 'Reddet', 'Onayla']) {
+      expect(within(drawer).queryByRole('button', { name })).toBeNull();
+    }
+    expect(within(drawer).queryByRole('button', { name: /Randevuyu iptal et/ })).toBeNull();
+  });
+
+  it('kapora anahtarı açık olsa da iade eylemi yok; Onaylandı randevuyu iptal edebilir', async () => {
+    const { drawer } = await openFromCalendar(/^Nur Ateş/, {
+      session: staffSession(['appointment.deposit.mark']),
+    });
+    expect(within(drawer).getByText('Kapora 150 ₺ · havale ile alındı')).toBeTruthy();
+    expect(within(drawer).queryByRole('button', { name: /havale ile alındı/ })).toBeNull();
+    expect(within(drawer).getByRole('button', { name: /Randevuyu iptal et/ })).toBeTruthy();
+  });
+});

@@ -1,6 +1,15 @@
 import { ApiProblem } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
-import { Avatar, Badge, Button, DataTable, EmptyState, Skeleton } from '@omvila/ui-web/panel';
+import {
+  Avatar,
+  Badge,
+  Button,
+  DataTable,
+  EmptyState,
+  Skeleton,
+  Switch,
+  useToast,
+} from '@omvila/ui-web/panel';
 import type { BadgeTone } from '@omvila/ui-web/panel';
 import { useQuery, useSuspenseQueries } from '@tanstack/react-query';
 import { Check, Users } from 'lucide-react';
@@ -17,10 +26,18 @@ import {
   membershipRoleLabels,
   roleGroupLabels,
   roleMatrixQuery,
+  staffPermissionsQuery,
+  useUpdateStaffPermissions,
   userStatusLabels,
   usersQuery,
 } from './roles-api';
-import type { ManageUser, RoleAccessLevel, RoleMatrixRow } from './roles-api';
+import type {
+  ManageUser,
+  RoleAccessLevel,
+  RoleMatrixRow,
+  StaffPermissionSettings,
+} from './roles-api';
+import { describeSaveError } from './save-error';
 import roles from './Roles.module.css';
 import styles from './Settings.module.css';
 import { SettingsLayout } from './SettingsLayout';
@@ -197,6 +214,7 @@ export function RolesPage() {
                 },
               ]}
             />
+            <StaffPermissions />
             <p className={roles.footnote}>
               “Kendi”: yalnızca kendi randevuları ve kendi primi. Şube yöneticisi yalnızca kendi
               şubesinde işlem yapar.
@@ -222,6 +240,89 @@ export function RolesPage() {
         </Suspense>
       ) : null}
     </SettingsLayout>
+  );
+}
+
+type StaffToggle = keyof Omit<StaffPermissionSettings, 'version'>;
+
+const staffToggles: { key: StaffToggle; label: string; description: string }[] = [
+  {
+    key: 'staffCanCancelOwnAppointments',
+    label: 'Personel kendi randevusunu iptal edebilir',
+    description:
+      'Kapalıyken iptali şube yöneticisi veya işletme sahibi yapar. Gelmiş randevu yine yalnızca yöneticiler tarafından iptal edilir.',
+  },
+  {
+    key: 'staffCanMarkDeposit',
+    label: 'Personel kapora işaretleyebilir',
+    description:
+      'Kendi randevusunda havaleyi görünce “Kapora geldi” diyebilir. Kaporasız onay ve iade yöneticilerde kalır.',
+  },
+];
+
+/**
+ * "Personele ek yetkiler" (salon-paneli/AyarlarRoller; S-07, T-162): marka düzeyinde iki anahtar, varsayılan kapalı, anında
+ * kaydedilir. Personelin oturumu izinleri yeniden okuyunca menü ve butonlar değişir.
+ */
+function StaffPermissions() {
+  const api = useApi();
+  const toast = useToast();
+  const settings = useQuery(staffPermissionsQuery(api));
+  const update = useUpdateStaffPermissions();
+
+  if (settings.isPending) {
+    return <Skeleton variant="block" height="120px" />;
+  }
+
+  if (settings.isError) {
+    return loadError(
+      settings.error,
+      'Personel yetkileri yüklenemedi',
+      () => void settings.refetch(),
+    );
+  }
+
+  const current = settings.data;
+  const change = (key: StaffToggle, value: boolean) => {
+    update.mutate(
+      {
+        version: current.version,
+        body: {
+          staffCanCancelOwnAppointments: current.staffCanCancelOwnAppointments,
+          staffCanMarkDeposit: current.staffCanMarkDeposit,
+          [key]: value,
+        },
+      },
+      {
+        onError: (error) => {
+          toast.show({ tone: 'hata', title: describeSaveError(error).message });
+          void settings.refetch();
+        },
+      },
+    );
+  };
+
+  return (
+    <section className={roles.extra} aria-labelledby="personel-ek-yetkiler">
+      <h3 id="personel-ek-yetkiler" className={roles.extraTitle}>
+        Personele ek yetkiler
+      </h3>
+      <p className={roles.extraText}>
+        Bütün personel için geçerlidir. Yalnızca kendi randevularında kullanılır.
+      </p>
+      {staffToggles.map((toggle) => (
+        <Switch
+          key={toggle.key}
+          label={toggle.label}
+          description={toggle.description}
+          checked={current[toggle.key]}
+          disabled={update.isPending}
+          onChange={(event) => {
+            change(toggle.key, event.currentTarget.checked);
+          }}
+        />
+      ))}
+    </section>
   );
 }
 

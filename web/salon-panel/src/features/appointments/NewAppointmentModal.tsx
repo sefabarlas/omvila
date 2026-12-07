@@ -1,6 +1,12 @@
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
-import { formatDate, formatDuration, formatMoney, parseMobilePhone } from '@omvila/ui-web/format';
+import {
+  formatDate,
+  formatDuration,
+  formatMoney,
+  moneyInputValue,
+  parseMobilePhone,
+} from '@omvila/ui-web/format';
 import {
   Banner,
   Button,
@@ -29,11 +35,17 @@ import { useSession } from '@/app/session';
 import { calendarQuery } from '@/features/calendar/api';
 import { customerQuery } from '@/features/customers/api';
 import { servicesQuery } from '@/features/services/api';
+import { brandSettingsQuery } from '@/features/settings/api';
 import { OutsideHoursDialog } from '@/shared/OutsideHoursDialog';
 import { slotsQuery, useCreateAppointment } from './api';
 import type { AppointmentCreate } from './api';
 import { CustomerPicker } from './CustomerPicker';
 import type { CustomerChoice, PickedCustomer } from './CustomerPicker';
+import {
+  depositUnavailableReason,
+  parseDepositAmount,
+  suggestedDepositMinor,
+} from './deposit-request';
 import { channelOptions, parseRepeat, repeatOptions, skippedMessage } from './labels';
 import type { PanelChannel, RepeatWeeks } from './labels';
 import styles from './NewAppointment.module.css';
@@ -65,7 +77,8 @@ type Problem =
 
 /**
  * Yeni randevu (salon-paneli/YeniRandevu, kabul kriterleri 11 ve 13): müşteri, hizmetler, personel, "Nasıl geldi?",
- * boş saatler, tekrar, not, "Müşteriye SMS gönder". Panel randevusu Confirmed oluşur. Çalışma saati dışında önce 409
+ * boş saatler, tekrar, not, "Kapora iste" (B4, T-161), "Müşteriye SMS gönder". Panel randevusu Confirmed oluşur; kapora
+ * istenirse Kapora bekleniyor başlar ve kapora SMS'i her zaman gider. Çalışma saati dışında önce 409
  * gelir, onaylanınca allowOutsideWorkingHours ile tekrar gönderilir; 409 slot_taken "Saat az önce doldu" ve
  * alternatifler; salt okunur abonelikte 403 subscription_read_only. Aynı gövde aynı Idempotency-Key ile gider.
  */
@@ -97,6 +110,9 @@ export function NewAppointmentModal({
   const [repeat, setRepeat] = useState<RepeatWeeks>(0);
   const [note, setNote] = useState('');
   const [notify, setNotify] = useState(true);
+  const [depositOn, setDepositOn] = useState(false);
+  // null: salon dokunmadı, hizmet ayarından önerilen tutar gösterilir.
+  const [depositText, setDepositText] = useState<string | null>(null);
   const [showErrors, setShowErrors] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [confirm, setConfirm] = useState<{ code: string; body: AppointmentCreate } | null>(null);
@@ -137,6 +153,21 @@ export function NewAppointmentModal({
     currency: selected[0]?.price.currency ?? 'TRY',
   };
 
+  const brandSettings = useQuery(brandSettingsQuery(api));
+  const depositBlocked = depositUnavailableReason({
+    depositAvailable: brandSettings.data?.depositAvailable === true,
+    hasPhone:
+      choice.kind === 'new' ||
+      (choice.kind === 'existing' && Boolean(choice.customer.phone ?? choice.customer.phoneMasked)),
+    channel,
+    repeating: repeat !== 0,
+  });
+  const withDeposit = depositOn && depositBlocked === null;
+  const suggestedDeposit = suggestedDepositMinor(selected);
+  const depositValue =
+    depositText ?? (suggestedDeposit > 0 ? moneyInputValue(suggestedDeposit) : '');
+  const depositAmount = parseDepositAmount(depositValue, total.amountMinor);
+
   const draftErrors =
     showErrors && choice.kind === 'new'
       ? {
@@ -152,6 +183,7 @@ export function NewAppointmentModal({
     services: selected.length === 0 ? 'En az bir hizmet seçin.' : undefined,
     staff: effectiveStaffId === '' ? 'Seçilen hizmetleri veren personel yok.' : undefined,
     time: time === null || !isClock(time) ? 'Saat seçin.' : undefined,
+    deposit: withDeposit && 'error' in depositAmount ? depositAmount.error : undefined,
   };
   const invalid =
     Object.values(errors).some(Boolean) ||
@@ -164,7 +196,14 @@ export function NewAppointmentModal({
       : formatDate(date, 'compact');
   const summaryText =
     selected.length > 0 && time
-      ? [selected.map((s) => s.name).join(', '), staffName, formatMoney(total)]
+      ? [
+          selected.map((s) => s.name).join(', '),
+          staffName,
+          formatMoney(total),
+          withDeposit && 'minor' in depositAmount
+            ? `Kapora ${formatMoney({ amountMinor: depositAmount.minor, currency: total.currency })}`
+            : '',
+        ]
           .filter(Boolean)
           .join(' · ')
       : 'Hizmet ve saat seçin';
@@ -263,7 +302,10 @@ export function NewAppointmentModal({
       ...(repeat !== 0 && channel !== 'WalkIn'
         ? { recurrence: { frequency: 'Weekly' as const, intervalWeeks: repeat } }
         : {}),
-      notifyCustomer: notify,
+      notifyCustomer: withDeposit || notify,
+      ...(withDeposit && 'minor' in depositAmount
+        ? { deposit: { amount: { amountMinor: depositAmount.minor, currency: 'TRY' as const } } }
+        : {}),
     };
     void send(body);
   };
@@ -504,18 +546,57 @@ export function NewAppointmentModal({
           />
         </div>
 
-        <Switch
-          label="Müşteriye SMS gönder"
-          description={
-            notify
-              ? 'Randevu bilgisi ve iptal bağlantısı'
-              : 'Onay mesajı gitmez; hatırlatmalar yine gider.'
-          }
-          checked={notify}
-          onChange={(event) => {
-            setNotify(event.target.checked);
-          }}
-        />
+        <div className={styles.row}>
+          <Switch
+            label="Kapora iste"
+            description={depositBlocked ?? 'IBAN ve açıklama kodu müşteriye SMS ile gider'}
+            checked={withDeposit}
+            disabled={depositBlocked !== null}
+            onChange={(event) => {
+              setDepositOn(event.target.checked);
+            }}
+          />
+          <Switch
+            label="Müşteriye SMS gönder"
+            description={
+              withDeposit
+                ? 'Kapora istendiğinde SMS her zaman gider'
+                : notify
+                  ? 'Randevu bilgisi ve iptal bağlantısı'
+                  : 'Onay mesajı gitmez; hatırlatmalar yine gider.'
+            }
+            checked={withDeposit || notify}
+            disabled={withDeposit}
+            onChange={(event) => {
+              setNotify(event.target.checked);
+            }}
+          />
+        </div>
+        {withDeposit ? (
+          <div className={[styles.row, styles.depositBox].join(' ')}>
+            <TextField
+              label="Kapora tutarı (₺)"
+              inputMode="decimal"
+              autoComplete="off"
+              value={depositValue}
+              hint={
+                depositText === null && suggestedDeposit > 0
+                  ? 'Hizmetin kapora ayarından; değiştirebilirsiniz.'
+                  : depositText === null
+                    ? 'Hizmetin kapora ayarı yok; tutarı girin.'
+                    : undefined
+              }
+              error={showErrors ? errors.deposit : undefined}
+              onChange={(event) => {
+                setDepositText(event.target.value);
+              }}
+            />
+            <p className={styles.subLabel}>
+              Randevu “Kapora bekleniyor” olarak açılır. Havale süresi içinde gelmezse randevu iptal
+              olur ve müşteriye bildirilir.
+            </p>
+          </div>
+        ) : null}
       </Modal>
       {confirm ? (
         <OutsideHoursDialog

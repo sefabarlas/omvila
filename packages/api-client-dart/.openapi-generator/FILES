@@ -131,6 +131,7 @@ lib/src/model/branch_ref.dart
 lib/src/model/branch_service_price.dart
 lib/src/model/branch_update.dart
 lib/src/model/brand.dart
+lib/src/model/brand_gallery_order.dart
 lib/src/model/brand_settings.dart
 lib/src/model/brand_update.dart
 lib/src/model/calendar_appointment.dart
@@ -200,6 +201,7 @@ lib/src/model/device_platform.dart
 lib/src/model/device_registration.dart
 lib/src/model/display_status.dart
 lib/src/model/error_code.dart
+lib/src/model/gallery_photo.dart
 lib/src/model/google_calendar_callback_request.dart
 lib/src/model/google_calendar_connect_url.dart
 lib/src/model/google_calendar_connection.dart
@@ -207,6 +209,7 @@ lib/src/model/in_app_notification.dart
 lib/src/model/in_app_notification_page.dart
 lib/src/model/industry_code.dart
 lib/src/model/manage_appointment_create.dart
+lib/src/model/manage_appointment_create_deposit.dart
 lib/src/model/manage_appointment_create_items_inner.dart
 lib/src/model/manage_appointment_create_new_customer.dart
 lib/src/model/manage_approve_request.dart
@@ -404,6 +407,8 @@ lib/src/model/staff_create.dart
 lib/src/model/staff_detail.dart
 lib/src/model/staff_detail_all_of_working_hours.dart
 lib/src/model/staff_notification_event.dart
+lib/src/model/staff_permission_settings.dart
+lib/src/model/staff_permission_settings_update.dart
 lib/src/model/staff_service_assignment.dart
 lib/src/model/staff_summary.dart
 lib/src/model/staff_update.dart

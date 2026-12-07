@@ -211,14 +211,15 @@ internal sealed class Appointment
 
         appointment.Summarize();
 
-        // Kapıda sıradan başlatılan randevu doğrudan Geldi'dir; panel ve telefon onay ve kapora istemez; online kapora veya
+        // Kapıda sıra doğrudan Geldi'dir; panel ve telefon onay istemez, kaporayı salon isterse bekler (B4); online kapora veya
         // onay gerekiyorsa bekler. Kapora ve onay birlikte gerekiyorsa tek tutma süresi havale süresidir.
         if (input.Channel == AppointmentChannel.WalkIn)
         {
             appointment.Status = AppointmentStatus.CheckedIn;
             appointment.CheckedInUtc = now;
         }
-        else if (input.Channel == AppointmentChannel.Online && input.Deposit is { AmountMinor: > 0 } deposit)
+        else if (input.Channel is AppointmentChannel.Online or AppointmentChannel.Panel or AppointmentChannel.Phone
+                 && input.Deposit is { AmountMinor: > 0 } deposit)
         {
             appointment.Status = AppointmentStatus.PendingApproval;
             appointment.HoldExpiresUtc = now + deposit.TransferWindow;

@@ -96,12 +96,18 @@ internal static class ManageAppointmentEndpoints
         HttpContext http,
         ITenantContext tenant,
         IPermissionResolver permissions,
+        StaffPermissionGate gate,
         ManageAppointmentChanges changes,
         AppointmentDetailReader reader,
         CancellationToken ct)
     {
         var brandId = tenant.RequireBrandId();
         var access = ManageAccess.For(http.User, permissions, Permissions.Appointment.Cancel);
+        if (!await gate.AllowsAsync(brandId, access, Permissions.Appointment.Cancel, ct))
+        {
+            return Error.Forbidden().ToProblem();
+        }
+
         var result = await changes.CancelAsync(brandId, appointmentId, body, access, UserId(http.User), http.GetIfMatchVersion(), ct);
         return await RespondAsync(result, brandId, access, http, reader, ct);
     }

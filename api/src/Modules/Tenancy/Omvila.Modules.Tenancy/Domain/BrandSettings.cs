@@ -58,6 +58,15 @@ internal sealed class BrandSettings
     /// <summary>İşlem kayıtlarını saklama süresi (yıl; 3, 5, 10). Süre dolunca müşteri bağı anonimleşir (ApplyRetention).</summary>
     public int TransactionRetentionYears { get; private set; } = 3;
 
+    /// <summary>
+    /// "Personel kendi randevusunu iptal edebilir" (Ayarlar → Roller; varsayılan kapalı; S-07, T-162). Açıkken personel yalnız kendi
+    /// kalemi olan Onaylandı randevuyu iptal eder (roller-yetkiler.md K*).
+    /// </summary>
+    public bool StaffCanCancelOwnAppointments { get; private set; }
+
+    /// <summary>"Personel kapora işaretleyebilir": kendi randevusunda "Kapora geldi" ve "Hatırlat" (varsayılan kapalı; T-162).</summary>
+    public bool StaffCanMarkDeposit { get; private set; }
+
     /// <summary>Doğrulanmış değerleri uygular (BrandSettingsRules). Hatırlatmalar büyükten küçüğe, tekrarsız saklanır.</summary>
     public void Apply(BrandSettingsValues v)
     {
@@ -105,6 +114,13 @@ internal sealed class BrandSettings
             CustomPrivacyNoticeText = customText;
             CustomPrivacyNoticeUpdatedUtc = now;
         }
+    }
+
+    /// <summary>Personele ek yetkiler (sözleşme manageUpdateStaffPermissionSettings; T-162).</summary>
+    public void ApplyStaffPermissions(bool staffCanCancelOwnAppointments, bool staffCanMarkDeposit)
+    {
+        StaffCanCancelOwnAppointments = staffCanCancelOwnAppointments;
+        StaffCanMarkDeposit = staffCanMarkDeposit;
     }
 
     /// <summary>Kayıtta oluşan ayarlar: sureler-ve-ayarlar.md varsayılanları birebir.</summary>

@@ -365,6 +365,43 @@ public sealed class DepositTransitionTests
         appointment.RetainedDepositMinor.ShouldBe(Deposit - 5_000);
     }
 
+    // ───────── A1, panelden kapora (B4; acik-sorular.md T-161) ─────────
+
+    [Theory]
+    [InlineData("Panel")]
+    [InlineData("Phone")]
+    public void A1_PanelOrPhone_WithSalonDeposit_StartsDepositPending_HoldIsTransferWindow(string channel)
+    {
+        var appointment = Create(approvalTimeout: null, new DepositHold(Deposit, "OMV-7K2X", Window), Enum.Parse<AppointmentChannel>(channel));
+
+        appointment.Status.ShouldBe(AppointmentStatus.PendingApproval);
+        appointment.DisplayStatus.ShouldBe(DisplayStatus.DepositPending);
+        appointment.HoldReason.ShouldBe(HoldReason.Deposit);
+        appointment.HoldExpiresUtc.ShouldBe(Created + Window);
+        appointment.DepositRequiredMinor.ShouldBe(Deposit);
+        appointment.DepositStatus.ShouldBe(DepositStatus.Awaiting);
+    }
+
+    [Fact]
+    public void A1_WalkIn_IgnoresDeposit_StartsCheckedIn()
+    {
+        var appointment = Create(approvalTimeout: null, new DepositHold(Deposit, "OMV-7K2X", Window), AppointmentChannel.WalkIn);
+
+        appointment.Status.ShouldBe(AppointmentStatus.CheckedIn);
+        appointment.DepositRequiredMinor.ShouldBeNull();
+    }
+
+    [Fact]
+    public void A5_PanelDeposit_HoldExpires_CancelledDepositNotReceived()
+    {
+        var appointment = Create(approvalTimeout: null, new DepositHold(Deposit, "OMV-7K2X", Window), AppointmentChannel.Panel);
+
+        appointment.ExpireHold(Created + Window).IsSuccess.ShouldBeTrue();
+
+        appointment.Status.ShouldBe(AppointmentStatus.Cancelled);
+        appointment.CancellationReason.ShouldBe(CancellationReason.DepositNotReceived);
+    }
+
     private static AppointmentPlan Plan(Instant start) => AppointmentPlanner.Plan(start, [Offers.Haircut(), Offers.BlowDry()]).Value;
 
     private static string[] Kinds(Appointment appointment) => [.. AppointmentDetailReader.History(appointment).Select(e => e.Kind)];
@@ -372,15 +409,15 @@ public sealed class DepositTransitionTests
     private Appointment DepositPending(Duration? approvalTimeout = null) =>
         Create(approvalTimeout, new DepositHold(Deposit, "OMV-7K2X", Window));
 
-    private Appointment Create(Duration? approvalTimeout, DepositHold? deposit) =>
+    private Appointment Create(Duration? approvalTimeout, DepositHold? deposit, AppointmentChannel channel = AppointmentChannel.Online) =>
         Appointment.Create(
             new NewAppointment(
                 Guid.Parse("0193a8f0-0000-7000-8000-0000000000b1"),
                 Guid.Parse("0193a8f0-0000-7000-8000-0000000000b2"),
                 Guid.Parse("0193a8f0-0000-7000-8000-0000000000c1"),
                 Guid.Parse("0193a8f0-0000-7000-8000-0000000000c2"),
-                AppointmentChannel.Online,
-                ClientApp.BookingPage,
+                channel,
+                channel == AppointmentChannel.Online ? ClientApp.BookingPage : ClientApp.Panel,
                 CustomerNote: null,
                 StaffNote: null,
                 SeriesId: null,

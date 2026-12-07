@@ -54,7 +54,7 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 | `settings.roles` | Kullanıcı ve rol yönetimi | ✔ | — | — |
 | `subscription.manage` | Abonelik, kart, havale bildirimi, kontör satın alma | ✔ | — | — |
 
-\* Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi v1'de **kapalıdır**. Marka ayarıyla açılabilir hâle getirmek v2'ye bırakıldı (`docs/acik-sorular.md` S-07).
+\* Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi markanın **"Personele ek yetkiler"** anahtarlarına bağlıdır (Ayarlar → Roller: "Personel kendi randevusunu iptal edebilir", "Personel kapora işaretleyebilir"; ikisi de varsayılan **kapalı**, bütün personele uygulanır; ürün sahibi kararı 6 Ara 2026, S-07, T-162). Açıkken yalnız kendi kalemi olan randevuda: iptal yalnız Onaylandı randevuda (onay bekleyen talebi reddetmek `appointment.approve` ister); kapora yetkisi "Kapora geldi" ve "Hatırlat"tır, "Salon iade etti" ve "Kaporasız onayla" yöneticilerde kalır. Kapalıyken uç 403 döner ve izin `GET /manage/session` listesinde yer almaz (menü ve butonlar izinle gizlenir). Anahtar açık olsa da personel kapora bildirimlerini (`staff.deposit_reported`) almaz.
 \** `MaskCustomerPhoneFromStaff = true` iken personel `0532 *** ** 21` görür, "Ara" ve "SMS" butonları numarayı göstermeden çalışır (mobilde arama, uygulama içinden `tel:` ile açılır; maskesiz numara istemciye yalnız arama anında `manageRevealCustomerPhone` ucuyla verilir ve denetime yazılır). Ayar kapalıysa personel de tam görür.
 \*** Tasarımdaki "Hizmet ve fiyat düzenleme" satırında şube yöneticisi işaretli. Yönetici marka geneli hizmeti değil, **kendi şubesinin** fiyat ve uygunluğunu (`BranchServicePrice`) düzenler. Yeni hizmet ve kategori yalnız Owner'dadır.
 

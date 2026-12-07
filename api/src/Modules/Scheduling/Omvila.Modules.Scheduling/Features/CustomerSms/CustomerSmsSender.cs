@@ -31,6 +31,7 @@ internal sealed class CustomerSmsSender(
     ITenantQueries tenants,
     IPermissionResolver permissions,
     DepositFollowUps deposits,
+    StaffPermissionGate gate,
     IClock clock)
 {
     private static readonly CustomerSmsKind[] Order =
@@ -60,7 +61,7 @@ internal sealed class CustomerSmsSender(
                 continue;
             }
 
-            if (Access(user, kind) is not { } access)
+            if (await AccessAsync(brandId, user, kind, ct) is not { } access)
             {
                 options.Add(new CustomerSmsTemplateOption(name, false, CustomerSmsUnavailableReasons.NotPermitted));
                 continue;
@@ -120,7 +121,7 @@ internal sealed class CustomerSmsSender(
             return Error.Forbidden(ErrorCodes.SubscriptionReadOnly);
         }
 
-        if (Access(user, kind) is not { } access)
+        if (await AccessAsync(brandId, user, kind, ct) is not { } access)
         {
             return Error.Forbidden();
         }
@@ -219,12 +220,19 @@ internal sealed class CustomerSmsSender(
         return (null, null);
     }
 
-    // Hatırlatma ve bağlantı calendar.view kapsamında, kapora appointment.deposit.mark kapsamında; izin yoksa null.
-    private ManageAccess? Access(ClaimsPrincipal user, CustomerSmsKind kind)
+    // Hatırlatma ve bağlantı calendar.view kapsamında, kapora appointment.deposit.mark kapsamında (personelde markanın anahtarı
+    // açıkken; T-162); izin yoksa null.
+    private async Task<ManageAccess?> AccessAsync(Guid brandId, ClaimsPrincipal user, CustomerSmsKind kind, CancellationToken ct)
     {
         var permission = kind == CustomerSmsKind.DepositReminder ? Permissions.Appointment.DepositMark : Permissions.Calendar.View;
         var role = user.FindFirst(OmvilaClaims.Role)?.Value;
-        return role is not null && permissions.Resolve(role, permission) is not null ? ManageAccess.For(user, permissions, permission) : null;
+        if (role is null || permissions.Resolve(role, permission) is null)
+        {
+            return null;
+        }
+
+        var access = ManageAccess.For(user, permissions, permission);
+        return await gate.AllowsAsync(brandId, access, permission, ct) ? access : null;
     }
 
     private async Task<CustomerDisplayInfo?> CustomerAsync(Guid brandId, Guid brandCustomerId, CancellationToken ct) =>

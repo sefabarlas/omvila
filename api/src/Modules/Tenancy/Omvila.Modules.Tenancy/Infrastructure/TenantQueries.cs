@@ -67,6 +67,12 @@ internal sealed class TenantQueries(TenancyDbContext db) : ITenantQueries
                 s.RequiresApproval, s.ApprovalTimeoutMinutes))
             .SingleOrDefaultAsync(ct);
 
+    public async Task<BrandStaffPermissions> GetStaffPermissionsAsync(Guid brandId, CancellationToken ct) =>
+        await db.BrandSettings.AsNoTracking()
+            .Where(s => s.BrandId == brandId)
+            .Select(s => new BrandStaffPermissions(s.StaffCanCancelOwnAppointments, s.StaffCanMarkDeposit))
+            .SingleOrDefaultAsync(ct) ?? BrandStaffPermissions.None;
+
     public async Task<int?> GetTransactionRetentionYearsAsync(Guid brandId, CancellationToken ct) =>
         await db.BrandSettings.AsNoTracking().Where(s => s.BrandId == brandId).Select(s => (int?)s.TransactionRetentionYears).SingleOrDefaultAsync(ct);
 

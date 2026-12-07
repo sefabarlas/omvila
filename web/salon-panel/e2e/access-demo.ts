@@ -129,6 +129,12 @@ export async function rolesDemo(page: Page) {
   await ownerSession(page);
   await fulfill(page, /\/api\/v1\/manage\/users$/, () => ({ items: demoUsers }));
   await fulfill(page, /\/api\/v1\/manage\/roles$/, () => matrix);
+  // "Personele ek yetkiler" (B5, AyarlarRoller): iptal kapalı, kapora açık (tasarımdaki gibi).
+  await fulfill(page, /\/api\/v1\/manage\/brand\/staff-permissions$/, () => ({
+    staffCanCancelOwnAppointments: false,
+    staffCanMarkDeposit: true,
+    version: 'W/"4410"',
+  }));
 }
 
 const interval = (start: string, end: string) => ({ start, end });

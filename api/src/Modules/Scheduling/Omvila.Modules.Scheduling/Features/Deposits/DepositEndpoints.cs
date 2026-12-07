@@ -9,12 +9,14 @@ using Omvila.Infrastructure.Persistence;
 using Omvila.Infrastructure.Security;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Scheduling.Features.Appointments;
+using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Scheduling.Features.Deposits;
 
 /// <summary>
 /// Kapora uçları (sözleşme manage-calendar: manageMarkDepositReceived, manageRemindDeposit, manageMarkDepositRefunded). Hepsi
-/// appointment.deposit.mark ister (Owner, BranchManager kendi şubesinde); personel v1'de 403 (V5). "Kapora geldi" ve
+/// appointment.deposit.mark ister (Owner, BranchManager kendi şubesinde). Personel "Kapora geldi" ve "Hatırlat"ı yalnız markanın
+/// "Personel kapora işaretleyebilir" anahtarı açıkken kendi randevusunda kullanır, "Salon iade etti" her zaman 403 (V5, T-162). "Kapora geldi" ve
 /// "Salon iade etti" tahsilat kaydı yazdığı için If-Match ve Idempotency-Key ister, yanıt güncel AppointmentDetail + ETag;
 /// "Hatırlat" gövdesiz, 204.
 /// </summary>
@@ -32,9 +34,20 @@ internal static class DepositEndpoints
     }
 
     private static async Task<IResult> RemindAsync(
-        Guid appointmentId, HttpContext http, IPermissionResolver permissions, DepositFollowUps deposits, CancellationToken ct)
+        Guid appointmentId,
+        HttpContext http,
+        ITenantContext tenant,
+        IPermissionResolver permissions,
+        StaffPermissionGate gate,
+        DepositFollowUps deposits,
+        CancellationToken ct)
     {
         var access = ManageAccess.For(http.User, permissions, Permissions.Appointment.DepositMark);
+        if (!await gate.AllowsAsync(tenant.RequireBrandId(), access, Permissions.Appointment.DepositMark, ct))
+        {
+            return Error.Forbidden().ToProblem();
+        }
+
         var result = await deposits.RemindAsync(appointmentId, access, UserId(http.User), ct);
         return result.IsSuccess ? TypedResults.NoContent() : result.Error.ToProblem();
     }
@@ -51,6 +64,12 @@ internal static class DepositEndpoints
     {
         var brandId = tenant.RequireBrandId();
         var access = ManageAccess.For(http.User, permissions, Permissions.Appointment.DepositMark);
+        // Kural: T-162 — iade yöneticilerde kalır; personelin kapora anahtarı yalnız "Kapora geldi" ve "Hatırlat"ı açar.
+        if (access.OwnOnly)
+        {
+            return Error.Forbidden().ToProblem();
+        }
+
         var result = await deposits.MarkRefundedAsync(appointmentId, body, access, UserId(http.User), http.GetIfMatchVersion(), ct);
         if (!result.IsSuccess)
         {
@@ -66,12 +85,18 @@ internal static class DepositEndpoints
         HttpContext http,
         ITenantContext tenant,
         IPermissionResolver permissions,
+        StaffPermissionGate gate,
         DepositReceipts receipts,
         AppointmentDetailReader reader,
         CancellationToken ct)
     {
         var brandId = tenant.RequireBrandId();
         var access = ManageAccess.For(http.User, permissions, Permissions.Appointment.DepositMark);
+        if (!await gate.AllowsAsync(brandId, access, Permissions.Appointment.DepositMark, ct))
+        {
+            return Error.Forbidden().ToProblem();
+        }
+
         var result = await receipts.MarkReceivedAsync(appointmentId, access, UserId(http.User), http.GetIfMatchVersion(), ct);
         if (!result.IsSuccess)
         {

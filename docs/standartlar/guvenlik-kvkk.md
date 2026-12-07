@@ -40,7 +40,8 @@
 - **Yetki:** her uç nokta izin işaretli (mimari test); kiracı izolasyonu çift katman (ADR-0006); kapsam dışı → 404.
 - **Girdi:** tüm girdiler sözleşme şemasıyla ve FluentValidation ile doğrulanır. Serbest metinler uzunluk sınırlı. HTML kabul edilmez, çıktıda kaçırılır.
 - **SQL:** yalnız EF veya parametreli SQL.
-- **Dosya yükleme:** logo ve dekont. MIME ve boyut kontrolü (logo ≤ 2 MB, dekont ≤ 5 MB, PDF/JPG/PNG), yeniden kodlama (resim), ayrı alan adından sunum.
+- **Salon galerisi (T-165):** fotoğraflarda kişi yüzü olabilir; yüklemek salonun sorumluluğundadır (veri sorumlusu salon, H-02). Panel "Kişilerin yüzü görünen fotoğraflar için onaylarını alın." der; OMVILA onay kaydı tutmaz. Galeri sağlık verisi için değildir (ürün kuralı 4). Fotoğraflar yeniden kodlanır, meta veri (EXIF, konum) atılır; adres tahmin edilemez ve yalnız salonun kendi bağlantısında gösterilir (keşif yok, ürün kuralı 2).
+- **Dosya yükleme:** logo, personel fotoğrafı, galeri fotoğrafı ve dekont. MIME ve boyut kontrolü (logo ≤ 2 MB, dekont ≤ 5 MB, PDF/JPG/PNG), yeniden kodlama (resim), ayrı alan adından sunum.
 - **CORS:** yüzey bazında izinli kökenler (`panel.`, `admin.`, rezervasyon alanı). Joker yok.
 - **Başlıklar:** HSTS, `Content-Security-Policy` (web uygulamaları), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`.
 - **Erişim kodları:** 8–10 karakter kriptografik rastgele base62. Deneme hız sınırı IP başına; geçersiz kodlar 404.
