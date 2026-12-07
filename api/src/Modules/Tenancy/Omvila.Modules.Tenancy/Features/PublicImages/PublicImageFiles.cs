@@ -18,10 +18,18 @@ internal sealed partial class PublicImageFiles(string area, string field, ImageL
 {
     private string PublicPath => $"api/v1/public/{area}/";
 
+    /// <summary>Yükleme ucunun gövde sınırı (<see cref="UploadLimit"/>): form okunmadan kesilir, aşan istek alanda too_large.</summary>
+    public UploadLimit BodyLimit => new(@field, limits.MaxBytes);
+
     /// <summary>Formdaki dosyayı doğrular ve yeniden kodlar; olmazsa alan doğrulama hatası (required, too_large, invalid_format, too_small).</summary>
     public async Task<Result<ReencodedImage>> ReadAsync(HttpContext http, CancellationToken ct)
     {
-        var file = await ReadFileAsync(http, ct);
+        var (file, tooLarge) = await ReadFileAsync(http, ct);
+        if (tooLarge)
+        {
+            return Error.Validation(field, "too_large");
+        }
+
         if (file is null || file.Length == 0)
         {
             return Error.Validation(field, "required");
@@ -86,21 +94,21 @@ internal sealed partial class PublicImageFiles(string area, string field, ImageL
     }
 
     // Çok parçalı form elle okunur: dosya bağlama (IFormFile parametresi) antiforgery ister; panel uçları jetonla korunur.
-    private async Task<IFormFile?> ReadFileAsync(HttpContext http, CancellationToken ct)
+    private async Task<(IFormFile? File, bool TooLarge)> ReadFileAsync(HttpContext http, CancellationToken ct)
     {
         if (!http.Request.HasFormContentType)
         {
-            return null;
+            return (null, false);
         }
 
         try
         {
-            return (await http.Request.ReadFormAsync(ct)).Files.GetFile(field);
+            return await UploadLimit.ReadUploadFormAsync(http.Request, ct) is { } form ? (form.Files.GetFile(field), false) : (null, true);
         }
         catch (InvalidDataException)
         {
             // Boş veya bozuk çok parçalı gövde: dosya yok.
-            return null;
+            return (null, false);
         }
     }
 

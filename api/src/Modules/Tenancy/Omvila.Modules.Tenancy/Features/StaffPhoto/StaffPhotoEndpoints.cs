@@ -36,7 +36,7 @@ internal static class StaffPhotoEndpoints
         // İzin uç düzeyinde değil, kayıtta denetlenir (staff.manage veya kendi kaydı; FindEditableAsync). Oturum yine zorunlu.
         var manage = app.MapApiGroup("/api/v1/manage/staff", Audiences.Manage);
         manage.MapPut("/{staffId:guid}/photo", UploadAsync).WithName("manageUploadStaffPhoto")
-            .RequireAuthenticated(Audiences.Manage).RequireIfMatch();
+            .RequireAuthenticated(Audiences.Manage).RequireIfMatch().WithMetadata(Photos.BodyLimit);
         manage.MapDelete("/{staffId:guid}/photo", DeleteAsync).WithName("manageDeleteStaffPhoto")
             .RequireAuthenticated(Audiences.Manage).RequireIfMatch();
 

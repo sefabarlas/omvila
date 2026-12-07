@@ -78,6 +78,7 @@ public sealed class BrandGalleryTests(PostgresFixture db) : IAsyncLifetime
 
         Error(await _api.SendRawAsync(HttpMethod.Post, GalleryPath, new MultipartFormDataContent(), _token, IfMatch(etag))).ShouldBe("required");
         Error(await AddAsync([0x89, .. "PNG\r\n\u001a\n"u8, .. new byte[(2 * 1024 * 1024) + 1]], etag)).ShouldBe("too_large");
+        Error(await _api.SendRawAsync(HttpMethod.Post, GalleryPath, ManageApi.OversizedForm(6 * 1024 * 1024), _token, IfMatch(etag))).ShouldBe("too_large", "gövde sınırı formdan önce");
         Error(await AddAsync([.. "GIF89a"u8, .. new byte[64]], etag)).ShouldBe("invalid_format");
         Error(await AddAsync(Image(533, 399, SKEncodedImageFormat.Jpeg), etag)).ShouldBe("too_small");
         (await _api.GetAsync("/api/v1/manage/brand", _token)).Body.GetProperty("gallery").GetArrayLength().ShouldBe(0);

@@ -249,6 +249,9 @@ public sealed class AdminApprovalTests(PostgresFixture db) : IAsyncLifetime
         }
 
         (await ImportAsync(finance, tooMany.ToString(), dryRun: true)).Json.GetProperty("errors").GetProperty("file")[0].GetString().ShouldBe("too_large");
+        var oversized = await _api.SendRawAsync(HttpMethod.Post, "/api/v1/admin/bank-transactions/import", ManageApi.OversizedForm(6 * 1024 * 1024), finance);
+        oversized.Status.ShouldBe(400);
+        oversized.Json.GetProperty("errors").GetProperty("file")[0].GetString().ShouldBe("too_large", "gövde sınırı formdan önce");
 
         // Elle ekleme: aynı referans 409 bank_transaction_duplicate; liste arama ve eşleşmemiş süzgeci.
         var duplicate = await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/bank-transactions", new

@@ -34,7 +34,7 @@ internal static class BrandLogoEndpoints
     {
         var manage = app.MapApiGroup("/api/v1/manage/brand", Audiences.Manage);
         manage.MapPut("/logo", UploadAsync).WithName("manageUploadBrandLogo")
-            .RequirePermission(Permissions.Settings.Manage).RequireIfMatch();
+            .RequirePermission(Permissions.Settings.Manage).RequireIfMatch().WithMetadata(Logos.BodyLimit);
         manage.MapDelete("/logo", DeleteAsync).WithName("manageDeleteBrandLogo")
             .RequirePermission(Permissions.Settings.Manage).RequireIfMatch();
 

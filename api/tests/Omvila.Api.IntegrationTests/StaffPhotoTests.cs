@@ -126,6 +126,7 @@ public sealed class StaffPhotoTests(PostgresFixture db) : IAsyncLifetime
 
         Error(await _api.SendRawAsync(HttpMethod.Put, path, new MultipartFormDataContent(), _token, IfMatch(etag))).ShouldBe("required");
         Error(await UploadAsync(_mert, [0x89, .. "PNG\r\n\u001a\n"u8, .. new byte[(2 * 1024 * 1024) + 1]], "foto.png", etag)).ShouldBe("too_large");
+        Error(await _api.SendRawAsync(HttpMethod.Put, path, ManageApi.OversizedForm(6 * 1024 * 1024), _token, IfMatch(etag))).ShouldBe("too_large", "gövde sınırı formdan önce");
         Error(await UploadAsync(_mert, [.. "GIF89a"u8, .. new byte[64]], "foto.png", etag)).ShouldBe("invalid_format");
         Error(await UploadAsync(_mert, Image(399, 400, SKEncodedImageFormat.Jpeg), "foto.jpg", etag)).ShouldBe("too_small");
         var staff = (await _api.GetAsync($"/api/v1/manage/staff/{_mert}", _token)).Body;
