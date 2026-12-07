@@ -46,8 +46,11 @@ public sealed class PanelDepositTests(PostgresFixture db) : IAsyncLifetime
 
         var account = new
         {
-            accountHolderName = "Defne Kaya", bankName = "Ziraat Bankası", iban = "TR29 0006 4000 0011 2345 6789 01",
-            transferCodePrefix = "OMV", transferWindowMinutes = 120,
+            accountHolderName = "Defne Kaya",
+            bankName = "Ziraat Bankası",
+            iban = "TR29 0006 4000 0011 2345 6789 01",
+            transferCodePrefix = "OMV",
+            transferWindowMinutes = 120,
         };
         (await _api.WriteAsync(HttpMethod.Put, BankPath, account, _token, "W/\"0\"")).Status.ShouldBe(200);
         var category = (await PostAsync("/api/v1/manage/service-categories", new { name = "Saç" })).Body.GetProperty("id").GetString()!;

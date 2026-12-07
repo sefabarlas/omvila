@@ -12,8 +12,8 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 
 | Ekran | Ne | Dilim | API işlemleri | Koyu |
 |---|---|---|---|---|
-| [Sube](ekranlar/rezervasyon-sayfasi/Sube.png) | Şube seçimi (çok şubeli salon) | 2 | publicGetBrand | ✓ |
-| [Main](ekranlar/rezervasyon-sayfasi/Main.png) | Salon kartı + hizmet seçimi (adım 1) | 2 | publicGetBrand, publicGetBranchCatalog | ✓ |
+| [Sube](ekranlar/rezervasyon-sayfasi/Sube.png) | Şube seçimi (çok şubeli salon); salon kartında galeri şeridi (T-165) | 2 / B3 | publicGetBrand | ✓ |
+| [Main](ekranlar/rezervasyon-sayfasi/Main.png) | Salon kartı (galeri şeridi, T-165) + hizmet seçimi (adım 1) | 2 / B3 | publicGetBrand, publicGetBranchCatalog | ✓ |
 | [Personel](ekranlar/rezervasyon-sayfasi/Personel.png) | Personel seçimi, "Fark etmez", "İki hizmet de aynı kişiden" | 2 | publicGetBranchCatalog | ✓ |
 | [Saat](ekranlar/rezervasyon-sayfasi/Saat.png) | Gün şeridi + saat ızgarası | 2 | publicSearchDays, publicSearchSlots | ✓ |
 | [DoluGun](ekranlar/rezervasyon-sayfasi/DoluGun.png) | Dolu gün + bekleme listesi formu | 2 (liste: 5) | publicSearchDays, publicJoinWaitlist | ✓ |
@@ -107,7 +107,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [RaporlarBos](ekranlar/salon-paneli/RaporlarBos.png) | Rapor yok | 6 | — | ✓ |
 | [BildirimPaneli](ekranlar/salon-paneli/BildirimPaneli.png) | Bildirim paneli | 3 | manageListInAppNotifications | ✓ |
 | [Ayarlar](ekranlar/salon-paneli/Ayarlar.png) | Randevu kuralları, kapora, iptal ve gelmeme, gizlilik | 1 (kapora 4) | manageGetBrandSettings, manageUpdateBrandSettings | ✓ |
-| [AyarlarIsletme](ekranlar/salon-paneli/AyarlarIsletme.png) | İşletme bilgileri | 1 | manageGetBrand, manageUpdateBrand | ✓ |
+| [AyarlarIsletme](ekranlar/salon-paneli/AyarlarIsletme.png) | İşletme bilgileri; logo, galeri (T-159, T-165) | 1 / B1 / B3 | manageGetBrand, manageUpdateBrand, manageUploadBrandLogo, manageAddBrandGalleryPhoto, manageDeleteBrandGalleryPhoto, manageReorderBrandGallery | ✓ |
 | [AyarlarSube](ekranlar/salon-paneli/AyarlarSube.png) | Şube saatleri, özel günler, takvim düzeni | 1 | manageSetBranchWorkingHours, manageCreateBranchOverride, manageUpdateBranch | ✓ |
 | [SubeEkle](ekranlar/salon-paneli/SubeEkle.png) | Şube ekle | 1 | manageCreateBranch | ✓ |
 | [AyarlarRezervasyon](ekranlar/salon-paneli/AyarlarRezervasyon.png) | Rezervasyon sayfası | 1 | manageGetBookingPageSettings, manageUpdateBookingPageSettings | ✓ |
@@ -125,6 +125,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [Profilim](ekranlar/salon-paneli/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [FotografKirp](ekranlar/salon-paneli/FotografKirp.png) | Fotoğrafı kırp: kare çerçeve, yuvarlak önizleme (personel kartı, Profilim; T-159) | B2 | manageUploadStaffPhoto | ✓ |
 | [LogoKirp](ekranlar/salon-paneli/LogoKirp.png) | Logoyu kırp: kare çerçeve, sığdırma ve saydam dolgu (T-159) | B1 | manageUploadBrandLogo | ✓ |
+| [GaleriKirp](ekranlar/salon-paneli/GaleriKirp.png) | Galeri fotoğrafını kırp: 4:3 çerçeve; arkada boş galeri (T-165) | B3 | manageAddBrandGalleryPhoto | ✓ |
 | [TabletGenel](ekranlar/salon-paneli/TabletGenel.png) | Tablet: genel bakış | 1 | — | ✓ |
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |

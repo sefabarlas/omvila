@@ -18,9 +18,10 @@ internal sealed record BrandResponse(
     string? LegalName,
     string? TaxOffice,
     string? TaxNumber,
+    IReadOnlyList<GalleryPhotoResponse> Gallery,
     string Version)
 {
     public static BrandResponse From(Domain.Brand b) => new(
         b.Id, b.Name, b.Slug, b.IndustryCode, b.Status.ToString(), b.ShortDescription, b.LogoUrl, b.Phone, b.Email, b.Instagram,
-        b.Website, b.LegalName, b.TaxOffice, b.TaxNumber, b.Version.ToString(CultureInfo.InvariantCulture));
+        b.Website, b.LegalName, b.TaxOffice, b.TaxNumber, GalleryPhotoResponse.From(b.Gallery), b.Version.ToString(CultureInfo.InvariantCulture));
 }

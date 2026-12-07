@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using Omvila.Infrastructure.Files;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Tenancy.Domain;
+using Omvila.Modules.Tenancy.Features.BrandGallery;
 using Omvila.Modules.Tenancy.Features.Onboarding;
 using Omvila.Modules.Tenancy.Infrastructure;
 using Omvila.Modules.Tenancy.Infrastructure.BankAccounts;
@@ -24,16 +26,52 @@ public sealed class TenancyDemoData
     private readonly IbanProtector _protector;
     private readonly IIdGenerator _ids;
     private readonly IClock _clock;
+    private readonly IFileStorage _files;
+    private readonly FileStorageOptions _fileOptions;
 
     internal TenancyDemoData(
-        TenancyDbContext db, IStaffMemberships memberships, OnboardingService onboarding, IbanProtector protector, IIdGenerator ids, IClock clock)
+        TenancyDbContext db,
+        IStaffMemberships memberships,
+        OnboardingService onboarding,
+        IbanProtector protector,
+        IIdGenerator ids,
+        IClock clock,
+        IFileStorage files,
+        FileStorageOptions fileOptions)
     {
+        _files = files;
+        _fileOptions = fileOptions;
         _db = db;
         _memberships = memberships;
         _onboarding = onboarding;
         _protector = protector;
         _ids = ids;
         _clock = clock;
+    }
+
+    /// <summary>
+    /// Salon galerisine soyut demo görselleri (T-165 (9); gerçek kişi yok). Uçtaki gibi yeniden kodlanır ve herkese açık
+    /// adresle kaydedilir.
+    /// </summary>
+    public async Task<int> AddGalleryAsync(Guid brandId, CancellationToken ct)
+    {
+        var brand = await _db.Brands.SingleAsync(b => b.Id == brandId, ct);
+        for (var i = 0; i < DemoGalleryImages.Count; i++)
+        {
+            var image = ImageReencoder.TryReencode(
+                DemoGalleryImages.Render(i), PlatformDefaults.GalleryPhotoMinSidePixels, PlatformDefaults.GalleryPhotoMaxSidePixels, out _)
+                ?? throw new InvalidOperationException("Demo galeri görseli kodlanamadı.");
+            var id = _ids.New();
+            var url = await GalleryPhotoFiles.Files.SaveAsync(image, _files, id, _fileOptions, ct);
+            var added = brand.AddGalleryPhoto(id, url, PlatformDefaults.GalleryMaxPhotos);
+            if (!added.IsSuccess)
+            {
+                throw new DomainException("Demo galerisi sınırı aştı.");
+            }
+        }
+
+        await _db.SaveChangesAsync(ct);
+        return brand.Gallery.Count;
     }
 
     /// <summary>Kayıtta oluşan ilk şubeye ("Merkez") ad, adres ve saat verir.</summary>

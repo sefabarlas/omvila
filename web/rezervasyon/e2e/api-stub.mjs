@@ -2,10 +2,34 @@
 // Bu küçük sunucu salon kartlarını test verisiyle verir, diğer her isteği olduğu gibi Prism mock'a iletir.
 // Kurgusal salonlar: kuafor-defne (tek şube), kuafor-defne-subeler (iki şube, Sube.png), kuafor-defne-kapali
 // (online randevu kapalı, Durumlar.png). Bağımlılık yok (node:http).
+import { readFileSync } from 'node:fs';
 import http from 'node:http';
 
 const port = Number(process.env.STUB_PORT ?? 4011);
 const prism = new URL(process.env.PRISM_URL ?? 'http://localhost:4010');
+
+// Galeri (T-165; Sube.png, Main.png): gerçek fotoğraf yok; soyut görseller açık temanın tokenlarıyla çizilir.
+const tokenCss = readFileSync(
+  new URL('../../../packages/design-tokens/dist/mobil.css', import.meta.url),
+  'utf8',
+);
+const token = (name) => new RegExp(`--${name}:\\s*([^;]+);`).exec(tokenCss)?.[1]?.trim() ?? 'gray';
+const galleryArt = [
+  ['blok-kum', 'zemin-marka', 'blok-vurgu'],
+  ['zemin-marka', 'marka', 'blok-kum'],
+  ['zemin-vurgu-yumusak', 'blok-vurgu', 'zemin-marka'],
+  ['zemin-marka-yumusak', 'marka', 'vurgu'],
+].map(
+  ([back, first, second], index) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="${token(back)}"/>` +
+    `<circle cx="${String(130 + index * 20)}" cy="150" r="90" fill="${token(first)}"/>` +
+    `<rect x="230" y="${String(70 + index * 10)}" width="110" height="150" fill="${token(second)}"/></svg>`,
+);
+const galleryPath = /^\/test-gallery\/(\d)\.svg$/;
+const gallery = galleryArt.map((_, index) => ({
+  id: `0190a000-0000-7000-8000-00000000090${String(index)}`,
+  url: `http://localhost:${String(port)}/test-gallery/${String(index)}.svg`,
+}));
 
 const branch = (overrides) => ({
   id: '0190a000-0000-7000-8000-000000000002',
@@ -36,6 +60,7 @@ const brand = (overrides) => ({
   privacyNoticeVersion: '2026-12-03',
   rating: null,
   branches: [branch({})],
+  gallery,
   ...overrides,
 });
 
@@ -83,6 +108,13 @@ const noticePath = /^\/api\/v1\/public\/brands\/([a-z0-9-]+)\/privacy-notice$/;
 http
   .createServer((request, response) => {
     const url = new URL(request.url ?? '/', prism);
+    const art = galleryArt[Number(galleryPath.exec(url.pathname)?.[1] ?? -1)];
+    if (art) {
+      response.writeHead(200, { 'Content-Type': 'image/svg+xml' });
+      response.end(art);
+      return;
+    }
+
     const slug = request.method === 'GET' ? brandPath.exec(url.pathname)?.[1] : undefined;
     const noticeSlug = request.method === 'GET' ? noticePath.exec(url.pathname)?.[1] : undefined;
     if (noticeSlug && brands[noticeSlug]) {
