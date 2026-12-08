@@ -33,7 +33,7 @@ public static class TenancyModule
         services.AddSingleton<IbanProtector>();
         services.AddOptions<Features.Privacy.PrivacyNoticeOptions>()
             .Bind(configuration.GetSection(Features.Privacy.PrivacyNoticeOptions.Section))
-            .Validate(o => o.IsValid(), "Legal:PrivacyNoticeVersion eksik veya yyyy-MM-dd değil.");
+            .Validate(o => o.IsValid(), "Legal:StandardPrivacyNoticeVersion eksik veya yyyy-MM-dd değil.");
         services.AddScoped<IBrandBankAccounts, BrandBankAccounts>();
         // Abonelik: faturalama bilgisi ve iptal sonrası arşiv (Platform, ADR-0006 K4).
         services.AddScoped<IBrandBilling, BrandBilling>();

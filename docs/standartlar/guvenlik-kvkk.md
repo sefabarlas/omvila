@@ -35,9 +35,13 @@ Aşağıdaki tablo koruma özetidir. Tablo ve alan düzeyinde tam envanter (ama�
 | Silme (salona talep) | Panelde "KVKK silme talebi" (yalnız o marka). Ad yazılarak onaylanır; geri alınamaz |
 | İtiraz (kampanya) | Salon bazında kampanya izni kapatılır; İYS'ye iletilir |
 
-**Anonimleştirme:** `FullName` → "Silinmiş müşteri", telefon → `+000…{id hash}` (benzersizlik korunur), e-posta ve notlar `null`, `AnonymizedUtc` dolar. Randevu, ödeme ve prim satırları kalır (işlem kaydı yasal yükümlülüğü), müşteri bağı anonim kayıttır. İşlem `AuditLog(Anonymize)` olarak yazılır.
+**Anonimleştirme:** `FullName` → "Silinmiş müşteri", telefon → `+000…{id hash}` (benzersizlik korunur), e-posta ve notlar `null`, `AnonymizedUtc` dolar. Randevu, ödeme ve prim satırları kalır (işlem kaydı yasal yükümlülüğü), müşteri bağı anonim kayıttır. Müşteriye ait serbest metinler boşalır: randevunun müşteri, personel, iptal ve kapora iadesi notu, bekleme notu, ödeme açıklaması, paket iade notu; karta bağlı kapıda sıra biletinde ad "Silinmiş müşteri", telefon boş (T-169). Tutarlar, yöntemler ve durumlar kalır. İşlem `AuditLog(Anonymize)` olarak yazılır.
 
-**Saklama:** `docs/alan/sureler-ve-ayarlar.md` § KVKK. Süresi dolan veriyi `ApplyRetention` günlük işi anonimleştirir veya siler.
+**Saklama:** `docs/alan/sureler-ve-ayarlar.md` § KVKK. İki günlük iş:
+- `ApplyRetention` (Customers): işlem kaydı süresi dolan kartı yukarıdaki anonimleştirme yolundan anonimleştirir; denetim kaydının IP ve istemci bilgisini boşaltır.
+- `PurgeExpiredRecords` (Infrastructure; her modül kendi tablosunu `IExpiredRecordPurger` ile siler, T-169): sonuçlanmış bildirimin alıcı telefonu, değerleri ve metni (`OutboxRetentionDays`, satır ve sayaçlar kalır), panel ve uygulama bildirimleri (`NotificationInboxRetentionDays`), süresi dolan OTP, yenileme jetonu ve güvenilen cihaz (`ExpiredCredentialRetentionDays`), pasif push cihazı (`InactiveDeviceRetentionDays`), açılış duyurusu onay kaydı (`LaunchNotificationRetentionYears`), işlenmiş entegrasyon olayları (`ProcessedEventRetentionDays`), sahte SMS günlüğü (`DevSmsLogRetentionDays`), karta bağlı olmayan kapıda sıra bileti (`WalkInTicketRetentionDays`), süresi dolan içe aktarma önizlemesinin satırları.
+
+Rıza kayıtlarının (`consent_records`) silme süresi hukukçu görüşüne bağlıdır (H-03); kayıt silinmez.
 
 ## Uygulama güvenliği
 - **Kimlik:** ADR-0007. OTP hız sınırları, deneme kilidi, jeton döndürme.

@@ -163,6 +163,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Auth:PanelSignInUrl"] = "https://omvila.com/giris",
         ["Legal:TermsOfUseVersion"] = "2026-11-01",
         ["Legal:PrivacyNoticeVersion"] = "2026-11-01",
+        ["Legal:StandardPrivacyNoticeVersion"] = "2026-11-01",
         ["Tenancy:BookingPageBaseUrl"] = "https://omvila.com/",
         ["Platform:TrialDays"] = "14",
         ["Platform:PastDueGraceDays"] = "7",

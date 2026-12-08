@@ -5,7 +5,8 @@ namespace Omvila.Modules.Tenancy.Features.Privacy;
 /// <summary>
 /// OMVILA standart aydınlatma metni (guvenlik-kvkk.md § Roller: salon veri sorumlusu, OMVILA veri işleyen; taslak ve gerekçe
 /// docs/hukuk/aydinlatma-taslak.md § 2). Metin salon adına gösterilir; veri sorumlusunun adı, iletişim bilgisi ve saklama süresi
-/// salonun ayarlarından eklenir. Metin değişince "Legal:PrivacyNoticeVersion" yükselir. Paragraflar boş satırla ayrılır.
+/// salonun ayarlarından eklenir. Metin değişince "Legal:StandardPrivacyNoticeVersion" yükselir (OMVILA'nın kendi metninin sürümü
+/// "Legal:PrivacyNoticeVersion" ayrıdır, T-156 (5)). Paragraflar boş satırla ayrılır.
 /// </summary>
 internal static class StandardPrivacyNotice
 {
@@ -27,9 +28,11 @@ internal static class StandardPrivacyNotice
                 + "(md. 5/2-ç) sebebiyle işliyoruz. Değerlendirme yazarsanız hizmeti iyileştirmek için meşru menfaatimize (md. 5/2-f) "
                 + "dayanarak işleriz; yayımlanırsa adınız kısaltılarak gösterilir.",
             "Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir. Onay vermemeniz randevu almanızı etkilemez.",
-            "Aktarım: Verileriniz randevu sistemini sağlayan OMVILA'ya ve onun altyapı sağlayıcılarına (sunucu, SMS, bildirim) yalnız hizmet "
-                + "için gerektiği kadar, kanunen zorunlu hallerde yetkili kurumlara aktarılır. Hizmet Türkiye'deki sunucularda çalışır; mobil "
-                + "bildirim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği). Bu aktarım KVKK md. 9 uyarınca "
+            "Aktarım: Verileriniz randevu sistemini sağlayan OMVILA'ya ve onun altyapı sağlayıcılarına (sunucu, SMS, bildirim, takvim) yalnız "
+                + "hizmet için gerektiği kadar, kanunen zorunlu hallerde yetkili kurumlara aktarılır. Personelimiz randevularını Google Takvim'de "
+                + "izliyorsa randevunun tarihi, hizmeti ve kısaltılmış adınız (ad ve soyadın baş harfi) Google Takvim'e aktarılır; telefonunuz ve "
+                + "notunuz aktarılmaz. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları "
+                + "yurt dışındadır (ABD, Avrupa Birliği). Bu aktarım KVKK md. 9 uyarınca "
                 + "Kişisel Verileri Koruma Kurulu'nun standart sözleşmesiyle yapılır.",
             $"Saklama: Verileriniz son randevunuzdan sonra {retentionYears} yıl, fatura ve muhasebe kayıtları kanuni süre boyunca saklanır; "
                 + "süre dolunca silinir veya anonim hale getirilir.",

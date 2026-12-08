@@ -62,7 +62,7 @@ Başvurunuzu {EPOSTA} adresine, kimliğinizi doğrulayabileceğimiz bilgilerle (
 
 Salon "Standart metin" seçtiğinde rezervasyon sayfasında ve müşteri uygulamasında bu metin gösterilir. Köşeli değişkenler salonun kendi ayarlarından doldurulur: `{MARKA}`, `{YASAL_UNVAN}`, `{SALON_EPOSTA}`, `{SALON_TELEFON}`, `{SAKLAMA_YIL}`.
 
-**Sürüm:** 2026-12-03
+**Sürüm:** 2026-12-08 (`Legal:StandardPrivacyNoticeVersion`; Google Takvim eklendi, T-169)
 
 ### Veri sorumlusu
 Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {SALON_EPOSTA}, {SALON_TELEFON}. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi yalnız salon adına ve salonun talimatıyla işler.
@@ -80,7 +80,7 @@ Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {
 Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir; onay vermemeniz randevu almanızı etkilemez.
 
 ### Kimlere aktarılır
-Randevu sistemini sağlayan OMVILA ve onun altyapı sağlayıcıları (sunucu, SMS, bildirim), yalnız hizmet için gerektiği kadar. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, AB); aktarım KVKK md. 9'daki standart sözleşmeyle yapılır. Kanunen zorunlu hallerde yetkili kurumlar.
+Randevu sistemini sağlayan OMVILA ve onun altyapı sağlayıcıları (sunucu, SMS, bildirim, takvim), yalnız hizmet için gerektiği kadar. Personel randevularını Google Takvim'de izliyorsa randevunun tarihi, hizmeti ve kısaltılmış ad (ad ve soyadın baş harfi) Google Takvim'e gider; telefon ve not gitmez. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, AB); aktarım KVKK md. 9'daki standart sözleşmeyle yapılır. Kanunen zorunlu hallerde yetkili kurumlar.
 
 ### Ne kadar saklanır
 Son randevunuzdan sonra {SAKLAMA_YIL} yıl; fatura ve muhasebe kayıtları kanuni süre kadar. Sonra silinir veya anonim hale getirilir.

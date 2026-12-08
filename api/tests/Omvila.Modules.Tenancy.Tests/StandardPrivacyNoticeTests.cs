@@ -42,6 +42,19 @@ public sealed class StandardPrivacyNoticeTests
         text.ShouldNotContain("onaylıyorum");
     }
 
+    // Kural: kisisel-veri-envanteri.md § 7 E8 (ürün sahibi kararı 2026-12-08, T-169): takvim başlığındaki kısaltılmış ad
+    // Google Takvim'e (ABD) gider; telefon ve not gitmez.
+    [Fact]
+    public void ListsGoogleCalendarAsSubprocessorAbroad()
+    {
+        var text = Render();
+
+        text.ShouldContain("Google Takvim");
+        text.ShouldContain("kısaltılmış adınız (ad ve soyadın baş harfi)");
+        text.ShouldContain("telefonunuz ve notunuz aktarılmaz");
+        text.ShouldContain("mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği)");
+    }
+
     [Theory]
     [InlineData(3)]
     [InlineData(10)]
