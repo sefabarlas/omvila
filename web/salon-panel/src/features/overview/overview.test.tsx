@@ -15,6 +15,15 @@ vi.mock('@/shared/qr-card', () => ({
   renderQrCard: qr.render,
   qrCardFileName: () => 'kuafor-defne-qr-kart.png',
 }));
+const story = vi.hoisted(() => ({
+  render: vi.fn<(url: string, brandName: string, branchName?: string) => Promise<Blob>>(() =>
+    Promise.resolve(new Blob(['png'])),
+  ),
+}));
+vi.mock('@/shared/story-image', () => ({
+  renderStoryImage: story.render,
+  storyFileName: () => 'kuafor-defne-hikaye.png',
+}));
 vi.mock('@/shared/download', () => ({ downloadFile: qr.download }));
 
 // Kural: dilim-01 kabul kriteri 1 (kurulumda 1/5), § Alan kuralları (adımlar), salon-paneli/KayitKurulum ve GenelBakisBos
@@ -24,6 +33,7 @@ afterEach(() => {
   localStorage.clear();
   qr.render.mockClear();
   qr.download.mockClear();
+  story.render.mockClear();
 });
 
 describe('kurulum', () => {
@@ -130,6 +140,53 @@ describe('ilk hafta', () => {
     );
     await waitFor(() => {
       expect(calls['/api/v1/manage/onboarding/events']?.[0]).toEqual({ event: 'QrDownloaded' });
+    });
+  });
+
+  // Kural: T-40 (2), bildirim-dagitim/Hikaye ve GenelBakisBos (ikinci buton); olay StoryImageDownloaded. Bağlantı
+  // marka düzeyinde: şube adı yalnız tek şubeli markada görselde yazar.
+  it('"Hikâye görseli indir" görseli PNG olarak indirir ve olayı bildirir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/', {
+      session: sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } }),
+      calendar: { empty: true },
+      calls,
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Hikâye görseli indir' }));
+    await waitFor(() => {
+      expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-hikaye.png');
+    });
+    expect(story.render).toHaveBeenCalledWith(
+      'https://omvila.com/kuafor-defne',
+      sessionFixture().brand.name,
+      'Merkez',
+    );
+    await waitFor(() => {
+      expect(calls['/api/v1/manage/onboarding/events']?.[0]).toEqual({
+        event: 'StoryImageDownloaded',
+      });
+    });
+  });
+
+  it('çok şubeli markada hikâye görselinde şube adı yazmaz', async () => {
+    const base = sessionFixture();
+    renderApp('/', {
+      session: sessionFixture({
+        brand: { ...base.brand, status: 'Active' },
+        branches: [
+          { id: '0193a8f0-0000-7000-8000-0000000000b1', name: 'Merkez' },
+          { id: '0193a8f0-0000-7000-8000-0000000000b2', name: 'Moda' },
+        ],
+      }),
+      calendar: { empty: true },
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Hikâye görseli indir' }));
+    await waitFor(() => {
+      expect(story.render).toHaveBeenCalledWith(
+        'https://omvila.com/kuafor-defne',
+        base.brand.name,
+        undefined,
+      );
     });
   });
 
