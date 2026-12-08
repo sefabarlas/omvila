@@ -108,8 +108,12 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<IEmailSender>(sp => CreateEmailSender(sp));
         services.AddOptions<FileStorageOptions>()
             .Bind(configuration.GetSection(FileStorageOptions.Section))
-            .Validate(o => o.IsValid(), "Dosya deposu ayarı eksik veya geçersiz (appsettings \"FileStorage\": RootPath zorunlu, PublicBaseUrl varsa mutlak adres).");
-        services.AddSingleton<IFileStorage, DiskFileStorage>();
+            .Validate(
+                o => o.IsValid(),
+                "Dosya deposu ayarı eksik veya geçersiz (appsettings \"FileStorage\": Provider Disk veya S3; Disk için RootPath, "
+                + "S3 için S3:ServiceUrl, Region, Bucket, AccessKey, SecretKey zorunlu; PublicBaseUrl varsa mutlak adres).")
+            .ValidateOnStart();
+        services.AddSingleton(FileStorageFactory.Create);
 
         // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
         // Sahte sağlayıcının raporu yalnız sahte sağlayıcı seçiliyken (Development, Testing, izinli Staging) açılır.

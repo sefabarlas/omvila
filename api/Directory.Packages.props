@@ -22,6 +22,8 @@
     <!-- Logo yeniden kodlama (guvenlik-kvkk.md § Dosya yükleme; T-159). MIT; ImageSharp gelir tabanlı lisans nedeniyle seçilmedi. -->
     <PackageVersion Include="SkiaSharp" Version="4.159.0" />
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+    <!-- S3 uyumlu dosya deposu (canli-ortam.md § Kod değişiklikleri; T-170). Apache-2.0; SigV4, özel bölge ve path-style destekli resmi istemci. -->
+    <PackageVersion Include="AWSSDK.S3" Version="4.1.4" />
   </ItemGroup>
   <ItemGroup Label="Test">
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
