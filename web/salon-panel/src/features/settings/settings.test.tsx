@@ -16,6 +16,15 @@ vi.mock('@/shared/qr-card', () => ({
   renderQrCard: qr.render,
   qrCardFileName: () => 'kuafor-defne-qr-kart.png',
 }));
+const story = vi.hoisted(() => ({
+  render: vi.fn<(url: string, brandName: string, branchName?: string) => Promise<Blob>>(() =>
+    Promise.resolve(new Blob(['png'])),
+  ),
+}));
+vi.mock('@/shared/story-image', () => ({
+  renderStoryImage: story.render,
+  storyFileName: () => 'kuafor-defne-hikaye.png',
+}));
 vi.mock('@/shared/download', () => ({ downloadFile: qr.download }));
 // jsdom'da resim çözme ve canvas yok: kırpma G/Ç'si sahte (hesap shared/crop/cropMath.test.ts'te).
 vi.mock('@/shared/crop/crop-image', () =>
@@ -299,6 +308,20 @@ describe('Rezervasyon sayfası', () => {
       expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-qr-kart.png');
     });
     expect(qr.render).toHaveBeenCalledWith('https://omvila.com/kuafor-defne', expect.any(String));
+  });
+
+  // Kural: T-40, bildirim-dagitim/BaglantiKiti ("Hikâye görseli" Ayarlar → Rezervasyon sayfasında), Hikaye.
+  it('"Hikâye görseli indir" bağlantının hikâye görselini indirir', async () => {
+    renderApp('/ayarlar/rezervasyon');
+    await userEvent.click(await screen.findByRole('button', { name: 'Hikâye görseli indir' }));
+    await waitFor(() => {
+      expect(qr.download).toHaveBeenCalledWith(expect.any(Blob), 'kuafor-defne-hikaye.png');
+    });
+    expect(story.render).toHaveBeenCalledWith(
+      'https://omvila.com/kuafor-defne',
+      expect.any(String),
+      'Merkez',
+    );
   });
 
   it('geçersiz bağlantı adı gönderilmez; alınmış ad alanın altında yazar', async () => {

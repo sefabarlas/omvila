@@ -39,6 +39,9 @@ Next.js (App Router), React 19, TypeScript strict, CSS Modules + `@omvila/design
 - Salon sayfası JS < 120 KB gzip, LCP < 2,5 sn (yavaş 4G), CLS < 0,1. Lighthouse CI eşikleri PR'da kontrol edilir.
 - Mobil metin en az 16 px; dokunma alanı 44 px; ekran okuyucu durumları okur.
 
+## Güvenlik
+- **CSP nonce (A3 bulgu 19):** `src/proxy.ts` her sayfa isteğine yeni nonce üretir (`src/lib/csp.ts`); Next kendi betiklerine yazar. Satır içi `<script>` gerekiyorsa `headers().get(nonceHeader)` ile nonce verin (kök düzendeki tema betiği gibi); `dangerouslySetInnerHTML` ile betik veya `onClick="…"` gibi satır içi işleyici çalışmaz. Sayfalar dinamik çizilir; statik ön çizime (`generateStaticParams`, `force-static`) geçmeyin.
+
 ## Yasaklar
 Kart formu, ödeme SDK'sı, salon arama/keşif, giriş/kayıt zorunluluğu, üçüncü taraf izleme betiği (KVKK; analitik kararı ayrıca alınır).
 
