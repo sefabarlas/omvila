@@ -331,7 +331,7 @@ export interface paths {
         /**
          * Sadakat kartı kuralı (Ayarlar › Sadakat kartı)
          * @description AyarlarSadakat ekranı (yol haritası C6, docs/dilimler/dilim-08-sadakat-karti.md). Marka başına bir kural, bütün şubelerde geçerli.
-         *     Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag W/"0"
+         *     Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag ve version W/"0"
          *     olur ve ilk PUT bu değerle gönderilir. stampTargetMin ve stampTargetMax formun sınırıdır (platform varsayılanı). İzin: settings.manage.
          */
         get: operations["manageGetLoyaltyProgram"];
@@ -4933,6 +4933,7 @@ export interface components {
              * @enum {integer|null}
              */
             rewardValidityDays: 90 | 180 | 365 | null;
+            version: components["schemas"]["Version"];
         };
         LoyaltyProgramUpdate: {
             isEnabled: boolean;
@@ -11270,7 +11271,8 @@ export interface operations {
                      *       },
                      *       "eligibleScope": "AllServices",
                      *       "eligibleServiceIds": [],
-                     *       "rewardValidityDays": null
+                     *       "rewardValidityDays": null,
+                     *       "version": "W/\"1234\""
                      *     }
                      */
                     "application/json": components["schemas"]["LoyaltyProgram"];
