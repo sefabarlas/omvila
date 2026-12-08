@@ -13,6 +13,8 @@ export interface LoyaltyFakeOptions {
   unconfigured?: boolean;
   /** Kartta kullanılabilir hak yok. */
   noRewards?: boolean;
+  /** Hakkın hizmeti (varsayılan Keratin); takvimdeki randevularla eşleşmesi için Saç kesimi verilir. */
+  rewardService?: { id: string; name: string };
 }
 
 export const loyaltyRewardId = '0193a8f0-0000-7000-8000-00000000c601';
@@ -52,6 +54,7 @@ export function createLoyaltyFake(session: ManageSession, options: LoyaltyFakeOp
   let program = options.unconfigured ? unconfigured() : configured();
   let stamps = 7;
   let rewards = options.noRewards ? 0 : 1;
+  const rewardService = options.rewardService ?? { id: keratin, name: 'Keratin' };
   const can = (permission: string) => session.permissions.includes(permission);
   const json = (status: number, body: unknown) =>
     new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -69,8 +72,8 @@ export function createLoyaltyFake(session: ManageSession, options: LoyaltyFakeOp
               i === 0
                 ? loyaltyRewardId
                 : `0193a8f0-0000-7000-8000-00000000c6${String(i + 1).padStart(2, '0')}`,
-            serviceId: keratin,
-            serviceName: 'Keratin',
+            serviceId: rewardService.id,
+            serviceName: rewardService.name,
             earnedUtc: '2026-11-21T11:30:00Z',
             expiresOn: null,
           })),

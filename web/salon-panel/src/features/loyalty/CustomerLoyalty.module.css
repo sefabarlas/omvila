@@ -1,0 +1,136 @@
+/* Müşteri kartı sadakat bloğu (salon-paneli/MusteriKarti) ve Damgayı düzelt (SadakatDuzelt). */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-5);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-yukseltilmis);
+  box-shadow: var(--golge-sm);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--yazi-govde-guclu-boyut);
+  line-height: var(--yazi-govde-guclu-satir);
+  font-weight: 700;
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--bosluk-2);
+  margin: 0;
+}
+
+.count {
+  font-size: var(--yazi-metrik-boyut);
+  line-height: var(--yazi-metrik-satir);
+  font-weight: var(--yazi-metrik-agirlik);
+  letter-spacing: var(--yazi-metrik-harf);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-md);
+  background: var(--basari-zemin);
+}
+
+.rewardIcon {
+  flex: none;
+  color: var(--basari);
+}
+
+.rewardText {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+  color: var(--metin-ikincil);
+}
+
+.rewardText strong {
+  color: var(--basari);
+  font-weight: var(--yazi-govde-guclu-agirlik);
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--yazi-govde-boyut);
+  line-height: var(--yazi-govde-satir);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--bosluk-2);
+}
+
+.label {
+  font-size: var(--yazi-govde-guclu-boyut);
+  line-height: var(--yazi-govde-guclu-satir);
+  font-weight: var(--yazi-govde-guclu-agirlik);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+}
+
+.stepperValue {
+  min-width: 48px;
+  text-align: center;
+  font-size: var(--yazi-kart-basligi-boyut);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.after {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-md);
+  background: var(--zemin-ikincil);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.after strong {
+  color: var(--metin);
+  font-size: var(--yazi-govde-guclu-boyut);
+  font-variant-numeric: tabular-nums;
+}

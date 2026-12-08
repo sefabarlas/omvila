@@ -10,6 +10,7 @@ import {
 } from './access-demo';
 import { calendarDemo, demoNow, demoSunday, overviewDemo } from './calendar-demo';
 import { cashDemo, checkoutDemo } from './cash-demo';
+import { loyaltyDemo } from './loyalty-demo';
 import { customersDemo, demoCustomerId } from './customers-demo';
 import { newAppointmentDemo } from './new-appointment-demo';
 import { packagesDemo } from './packages-demo';
@@ -547,8 +548,33 @@ const screens: ScreenCase[] = [
     path: `/musteriler/${demoCustomerId}`,
     name: 'MusteriKarti',
     heading: 'Selin Öztürk',
-    setup: customersDemo,
-    act: (page) => expect(page.getByRole('table', { name: 'Randevular' })).toBeVisible(),
+    setup: async (page) => {
+      await customersDemo(page);
+      await loyaltyDemo(page);
+    },
+    act: async (page) => {
+      await expect(page.getByRole('table', { name: 'Randevular' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Sadakat kartı' })).toBeVisible();
+    },
+  },
+  {
+    path: `/musteriler/${demoCustomerId}`,
+    name: 'SadakatDuzelt',
+    heading: 'Selin Öztürk',
+    setup: async (page) => {
+      await customersDemo(page);
+      await loyaltyDemo(page);
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Damgayı düzelt' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Damgayı düzelt' });
+      await dialog.getByRole('button', { name: 'Bir artır' }).click();
+      await dialog.getByRole('textbox', { name: 'Neden' }).fill('Kâğıt karttaki damgalar');
+      await expect(dialog.getByText('9/10 damga')).toBeVisible();
+      await page.waitForFunction(() =>
+        document.getAnimations().every((animation) => animation.playState !== 'running'),
+      );
+    },
   },
   // T-140: "SMS gönder" penceresi tasarımda yok (Modal + Radio deseni); tasarıma eklenince karşılaştırılır.
   {
