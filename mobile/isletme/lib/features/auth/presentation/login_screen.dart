@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_code_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -14,7 +14,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// uygulamada açılmaz; işletme sahibi personel olarak ekler.
 class LoginScreen extends ConsumerStatefulWidget {
   /// Giriş.
-  const LoginScreen({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
@@ -147,13 +147,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         child: TextField(
                           controller: _phone,
                           keyboardType: TextInputType.phone,
-                          autofillHints: const [
-                            AutofillHints.telephoneNumber,
-                          ],
+                          autofillHints: const [AutofillHints.telephoneNumber],
                           inputFormatters: [
-                            FilteringTextInputFormatter.allow(
-                              RegExp(r'[\d ]'),
-                            ),
+                            FilteringTextInputFormatter.allow(RegExp(r'[\d ]')),
                             LengthLimitingTextInputFormatter(14),
                           ],
                           onSubmitted: (_) => _send(),

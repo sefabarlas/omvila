@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -18,7 +18,7 @@ Future<String?> showNewCustomerSheet(BuildContext context, {String? initial}) =>
 /// yazılır.
 class NewCustomerForm extends ConsumerStatefulWidget {
   /// Form.
-  const NewCustomerForm({this.initial, super.key});
+  const new({this.initial, super.key});
 
   /// Aramadaki metin.
   final String? initial;

@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -29,7 +29,7 @@ String? kalanSure(DateTime dueUtc, Clock clock) {
 /// "Salon onayı bekleniyor" (S-03); "onaylandı" yalnız salon onaylayınca.
 class HavaleEkrani extends ConsumerStatefulWidget {
   /// Ekran; [yeni] randevu az önce oluşturuldu.
-  const HavaleEkrani({required this.id, this.yeni = false, super.key});
+  const new({required this.id, this.yeni = false, super.key});
 
   /// Randevu.
   final String id;
@@ -274,7 +274,7 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
 /// Kopyalanabilir alan (Alıcı, IBAN, Açıklama kodu, Tutar).
 class KopyalanabilirAlan extends StatelessWidget {
   /// Alan; [kopya] panoya yazılan değer (IBAN boşluksuz).
-  const KopyalanabilirAlan({
+  const new({
     required this.etiket,
     required this.deger,
     required this.kopya,

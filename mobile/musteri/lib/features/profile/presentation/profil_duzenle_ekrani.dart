@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/presentation/home_provider.dart';
@@ -17,7 +17,7 @@ final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 /// yalnız Türkçe, T-101). Kayıt If-Match ile.
 class ProfilDuzenleEkrani extends ConsumerWidget {
   /// Ekran.
-  const ProfilDuzenleEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -50,7 +50,7 @@ class ProfilDuzenleEkrani extends ConsumerWidget {
 }
 
 class _Form extends ConsumerStatefulWidget {
-  const _Form({required this.profil, super.key});
+  const new({required this.profil, super.key});
 
   final MeProfile profil;
 
@@ -208,7 +208,7 @@ class _FormState extends ConsumerState<_Form> {
 }
 
 class _Etiket extends StatelessWidget {
-  const _Etiket(this.metin, {required this.renkler});
+  const new(this.metin, {required this.renkler});
 
   final String metin;
   final OmvilaRenkler renkler;
@@ -216,9 +216,6 @@ class _Etiket extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: OmvilaBosluk.bosluk2),
-    child: Text(
-      metin,
-      style: OmvilaYazi.etiket.copyWith(color: renkler.metin),
-    ),
+    child: Text(metin, style: OmvilaYazi.etiket.copyWith(color: renkler.metin)),
   );
 }

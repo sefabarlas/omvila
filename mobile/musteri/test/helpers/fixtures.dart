@@ -132,9 +132,7 @@ MeBrand brand(
   savedUtc: null,
   lastVisitOn: lastVisit == null ? null : DateTime.parse(lastVisit),
   lastStaffId: lastStaffId,
-  branches: [
-    MeBranchRef(id: 'br-$slug', name: 'Kadıköy', district: 'Kadıköy'),
-  ],
+  branches: [MeBranchRef(id: 'br-$slug', name: 'Kadıköy', district: 'Kadıköy')],
   activePackages: packages,
 );
 

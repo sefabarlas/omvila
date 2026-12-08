@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Randevu alma adımları (components/BookingSteps).
@@ -17,7 +17,7 @@ enum AkisAdimi {
   /// Onay.
   onay('Onay');
 
-  const AkisAdimi(this.etiket);
+  new(this.etiket);
 
   /// Görünen ad.
   final String etiket;
@@ -27,7 +27,7 @@ enum AkisAdimi {
 /// içerik ve alt sabit çubuk (components/StickyFooter).
 class AkisSayfasi extends StatelessWidget {
   /// Sayfa.
-  const AkisSayfasi({
+  const new({
     required this.baslik,
     required this.body,
     this.adim,
@@ -93,7 +93,7 @@ class AkisSayfasi extends StatelessWidget {
 }
 
 class _Adimlar extends StatelessWidget {
-  const _Adimlar({required this.adim});
+  const new({required this.adim});
 
   final AkisAdimi adim;
 
@@ -123,9 +123,7 @@ class _Adimlar extends StatelessWidget {
                       height: 4,
                       decoration: BoxDecoration(
                         color: a.index <= adim.index ? r.marka : r.cizgi,
-                        borderRadius: BorderRadius.circular(
-                          OmvilaKose.koseTam,
-                        ),
+                        borderRadius: BorderRadius.circular(OmvilaKose.koseTam),
                       ),
                     ),
                     const SizedBox(height: OmvilaBosluk.bosluk2),
@@ -151,7 +149,7 @@ class _Adimlar extends StatelessWidget {
 /// Alt sabit çubuk: özet (iki satır) ve ana eylem.
 class AltOzetCubugu extends StatelessWidget {
   /// Çubuk; [baslik] null ise buton tam genişlik.
-  const AltOzetCubugu({
+  const new({
     required this.eylem,
     required this.onPressed,
     this.baslik,
@@ -265,7 +263,7 @@ class AltOzetCubugu extends StatelessWidget {
 /// dairesi (YRHizmet, YRPersonel).
 class SecimKarti extends StatelessWidget {
   /// Kart.
-  const SecimKarti({
+  const new({
     required this.secili,
     required this.onTap,
     required this.child,
@@ -330,11 +328,7 @@ class SecimKarti extends StatelessWidget {
                           : Border.all(color: r.cizgiGuclu, width: 1.5),
                     ),
                     child: secili
-                        ? Icon(
-                            LucideIcons.check,
-                            size: 16,
-                            color: r.markaUstu,
-                          )
+                        ? Icon(LucideIcons.check, size: 16, color: r.markaUstu)
                         : null,
                   ),
                 ),
@@ -350,7 +344,7 @@ class SecimKarti extends StatelessWidget {
 /// Bölüm başlığı ("Saç", "Öğleden sonra").
 class BolumBasligi extends StatelessWidget {
   /// Başlık.
-  const BolumBasligi(this.metin, {super.key});
+  const new(this.metin, {super.key});
 
   /// Metin.
   final String metin;
@@ -377,12 +371,7 @@ class BolumBasligi extends StatelessWidget {
 /// Ekran başlığı ("Hizmet seçin") ve isteğe bağlı açıklama.
 class EkranBasligi extends StatelessWidget {
   /// Başlık.
-  const EkranBasligi(
-    this.baslik, {
-    this.aciklama,
-    this.ikincil = false,
-    super.key,
-  });
+  const new(this.baslik, {this.aciklama, this.ikincil = false, super.key});
 
   /// "Hizmet seçin".
   final String baslik;
@@ -421,7 +410,7 @@ class EkranBasligi extends StatelessWidget {
 /// Bilgi kutusu (ikon + metin).
 class BilgiKutusu extends StatelessWidget {
   /// Kutu.
-  const BilgiKutusu({
+  const new({
     required this.metin,
     this.ikon = LucideIcons.info,
     this.zemin,
@@ -467,10 +456,7 @@ class BilgiKutusu extends StatelessWidget {
                 TextSpan(text: metin.substring(0, at)),
                 TextSpan(
                   text: bold,
-                  style: TextStyle(
-                    color: r.metin,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: TextStyle(color: r.metin, fontWeight: FontWeight.w700),
                 ),
                 TextSpan(text: metin.substring(at + bold!.length)),
               ],

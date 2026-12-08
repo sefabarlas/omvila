@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/features/notifications/presentation/notification_prefs_controller.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -8,7 +8,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// sonrası; kapatılabilir.
 class BildirimKapaliSeridi extends ConsumerWidget {
   /// Şerit.
-  const BildirimKapaliSeridi({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

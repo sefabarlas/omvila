@@ -19,7 +19,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 
 /// Bellekte depo.
 final class MemoryKeyValueStore implements KeyValueStore {
-  MemoryKeyValueStore([Map<String, String>? initial]) : values = {...?initial};
+  new([Map<String, String>? initial]) : values = {...?initial};
 
   final Map<String, String> values;
 
@@ -52,11 +52,11 @@ Future<T> _answer<T>(T? value, Object? error, {bool pending = false}) {
     return Future.error(error);
   }
 
-  return Future.value(value as T);
+  return Future.syncValue(value as T);
 }
 
 final class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({this.store});
+  new({this.store});
 
   /// Doğrulamada jetonların yazılacağı depo.
   final MemoryKeyValueStore? store;
@@ -104,12 +104,7 @@ final class FakeAuthRepository implements AuthRepository {
 }
 
 final class FakeAppointmentsRepository implements AppointmentsRepository {
-  FakeAppointmentsRepository({
-    this.home,
-    this.error,
-    this.pending = false,
-    this.detail,
-  });
+  new({this.home, this.error, this.pending = false, this.detail});
 
   HomeData? home;
   Object? error;
@@ -226,7 +221,7 @@ final class FakeAppointmentsRepository implements AppointmentsRepository {
 }
 
 final class FakeBookingRepository implements BookingRepository {
-  FakeBookingRepository({
+  new({
     this.catalogValue,
     this.catalogError,
     this.usable = const [],
@@ -269,7 +264,7 @@ final class FakeBookingRepository implements BookingRepository {
   @override
   Future<PublicBrand> brand(String brandSlug) => brandValue == null
       ? Future.error(const ApiProblem(status: 404, code: 'not_found'))
-      : Future.value(brandValue);
+      : Future.syncValue(brandValue!);
 
   @override
   Future<PublicCatalog> catalog(String branchId) =>
@@ -300,10 +295,10 @@ final class FakeBookingRepository implements BookingRepository {
 
   @override
   Future<List<UsablePackageItem>> packages(String branchId) =>
-      Future.value(usable);
+      Future.syncValue(usable);
 
   @override
-  Future<String?> profileName() => Future.value(name);
+  Future<String?> profileName() => Future.syncValue(name);
 
   @override
   Future<PublicAppointment> create(
@@ -314,17 +309,13 @@ final class FakeBookingRepository implements BookingRepository {
     created.add((body, idempotencyKey));
     final answer = createAnswers.removeAt(0);
     return answer is PublicAppointment
-        ? Future.value(answer)
+        ? Future.syncValue(answer)
         : Future.error(answer);
   }
 }
 
 final class FakeBrandsRepository implements BrandsRepository {
-  FakeBrandsRepository({
-    this.brands = const [],
-    this.error,
-    this.pending = false,
-  });
+  new({this.brands = const [], this.error, this.pending = false});
 
   List<MeBrand> brands;
   Object? error;
@@ -354,7 +345,7 @@ final class FakeDeviceRepository implements DeviceRepository {
 }
 
 final class FakePush implements PushService {
-  FakePush({this.grant = true, this.pushToken});
+  new({this.grant = true, this.pushToken});
 
   final bool grant;
   String? pushToken;
@@ -416,7 +407,7 @@ final class FakeExternalActions implements ExternalActions {
 
 /// İlerletilebilen saat.
 final class MutableClock implements Clock {
-  MutableClock(this._now);
+  new(this._now);
 
   DateTime _now;
 
@@ -427,7 +418,7 @@ final class MutableClock implements Clock {
 }
 
 final class FakeWalletRepository implements WalletRepository {
-  FakeWalletRepository({this.packageList, this.paymentPages = const {}});
+  new({this.packageList, this.paymentPages = const {}});
 
   MePackageList? packageList;
   Object? packagesError;
@@ -458,11 +449,8 @@ final class FakeWalletRepository implements WalletRepository {
 }
 
 final class FakeProfileRepository implements ProfileRepository {
-  FakeProfileRepository({
-    MeProfile? profile,
-    this.consentList = const [],
-    this.preview,
-  }) : profileValue = profile;
+  new({MeProfile? profile, this.consentList = const [], this.preview})
+    : profileValue = profile;
 
   MeProfile? profileValue;
   Object? profileError;
@@ -521,7 +509,7 @@ final class FakeProfileRepository implements ProfileRepository {
         else
           c,
     ];
-    return Future.value(consentList);
+    return Future.syncValue(consentList);
   }
 
   @override
@@ -550,7 +538,7 @@ final class FakeProfileRepository implements ProfileRepository {
 }
 
 final class FakeNotificationsRepository implements NotificationsRepository {
-  FakeNotificationsRepository({this.page});
+  new({this.page});
 
   MeNotificationPage? page;
   Object? error;
@@ -573,7 +561,7 @@ final class FakeNotificationsRepository implements NotificationsRepository {
 }
 
 final class FakeWaitlistRepository implements WaitlistRepository {
-  FakeWaitlistRepository({this.offerValue, this.entry});
+  new({this.offerValue, this.entry});
 
   PublicWaitlistOffer? offerValue;
   Object? offerError;

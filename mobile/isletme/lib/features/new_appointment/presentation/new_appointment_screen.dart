@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
@@ -28,11 +28,7 @@ const _visibleServices = 3;
 /// Personel rolünde yalnız kendine randevu ekler. Salt okunur abonelikte pasif.
 class NewAppointmentScreen extends ConsumerStatefulWidget {
   /// Yeni randevu.
-  const NewAppointmentScreen({
-    this.initialDate,
-    this.initialCustomer,
-    super.key,
-  });
+  const new({this.initialDate, this.initialCustomer, super.key});
 
   /// Takvimden gelindiyse seçili gün.
   final String? initialDate;
@@ -599,9 +595,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
         _depositCard(context, service),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         SurfaceCard(
-          padding: const EdgeInsets.symmetric(
-            horizontal: OmvilaBosluk.bosluk4,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: OmvilaBosluk.bosluk4),
           child: SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: withDeposit || _notify,
@@ -782,9 +776,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
                       else
                         'Yeni müşteri',
                     ].join(' · '),
-                    style: OmvilaYazi.aciklama.copyWith(
-                      color: r.metinIkincil,
-                    ),
+                    style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
                   ),
                 ],
               ),

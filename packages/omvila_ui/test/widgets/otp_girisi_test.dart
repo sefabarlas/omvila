@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
@@ -11,10 +11,7 @@ void main() {
     final completed = <String>[];
     await tester.pumpWidget(
       omvilaApp(
-        SizedBox(
-          width: 358,
-          child: OtpGirisi(onTamamlandi: completed.add),
-        ),
+        SizedBox(width: 358, child: OtpGirisi(onTamamlandi: completed.add)),
       ),
     );
     await tester.enterText(find.byType(TextField), '48a21');

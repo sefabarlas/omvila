@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 import 'package:omvila_ui/widgets/ag_gorseli.dart';
@@ -38,7 +38,7 @@ enum OmvilaAvatarTonu {
 /// yanında yazıldığı için ekran okuyucudan gizlenir.
 class OmvilaAvatar extends StatelessWidget {
   /// Avatar.
-  const OmvilaAvatar({
+  const new({
     required this.ad,
     this.boyut = 44,
     this.ton,

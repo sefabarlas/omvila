@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
@@ -10,11 +10,7 @@ void main() {
   testWidgets('üst etiket Türkçe büyük harfle, ton rengi', (tester) async {
     await tester.pumpWidget(
       omvilaApp(
-        const BentoBlok(
-          ton: BentoTonu.kum,
-          ustEtiket: 'Sıradaki',
-          deger: '3',
-        ),
+        const BentoBlok(ton: BentoTonu.kum, ustEtiket: 'Sıradaki', deger: '3'),
       ),
     );
     expect(find.text('SIRADAKİ'), findsOneWidget);

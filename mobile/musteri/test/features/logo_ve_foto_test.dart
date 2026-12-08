@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/features/appointments/presentation/degerlendir_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevu_detay_ekrani.dart';
 import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
@@ -103,9 +103,7 @@ void main() {
     expect(find.text('NS'), findsOneWidget);
   });
 
-  testWidgets('Kimden olsun? (YRPersonel): personel fotoğrafı', (
-    tester,
-  ) async {
+  testWidgets('Kimden olsun? (YRPersonel): personel fotoğrafı', (tester) async {
     await _pump(
       tester,
       const PersonelEkrani(),
@@ -119,11 +117,7 @@ void main() {
     final avatars = tester.widgetList<OmvilaAvatar>(find.byType(OmvilaAvatar));
     expect(
       {for (final a in avatars) a.ad: a.fotoUrl},
-      {
-        'Defne Kaya': _foto,
-        'Zeynep Aksoy': null,
-        'Mert Demir': null,
-      },
+      {'Defne Kaya': _foto, 'Zeynep Aksoy': null, 'Mert Demir': null},
     );
     expect(_imageUrls(tester), [_foto]);
     expect(find.text('ZA'), findsOneWidget);

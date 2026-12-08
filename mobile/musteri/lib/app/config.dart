@@ -1,7 +1,7 @@
 /// Derleme zamanı ayarları (`--dart-define`). Sabit adres kodda yazılmaz.
 final class AppConfig {
   /// Ayarlar.
-  const AppConfig({
+  const new({
     required this.apiUrl,
     this.privacyNoticeUrl,
     this.linkHosts = defaultLinkHosts,
@@ -11,7 +11,7 @@ final class AppConfig {
   });
 
   /// `--dart-define` değerlerinden.
-  factory AppConfig.fromEnvironment() {
+  factory fromEnvironment() {
     const privacy = String.fromEnvironment('PRIVACY_NOTICE_URL');
     const booking = String.fromEnvironment('BOOKING_URL');
     return const AppConfig(

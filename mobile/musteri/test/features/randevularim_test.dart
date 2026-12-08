@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevularim_ekrani.dart';
 import 'package:omvila_musteri/features/booking/presentation/booking_controller.dart';
@@ -207,10 +207,7 @@ void main() {
       await tester.pump();
       await tester.pump();
       expect(deps.brands.saved, isEmpty);
-      expect(
-        find.textContaining('bir salon bağlantısı değil'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('bir salon bağlantısı değil'), findsOneWidget);
     });
 
     testWidgets('bilinmeyen salon bağlantısı', (tester) async {

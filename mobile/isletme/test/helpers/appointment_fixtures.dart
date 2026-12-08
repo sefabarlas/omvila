@@ -59,10 +59,7 @@ Map<String, Object?> _item({
 };
 
 /// Gelmiş randevu: Boya + Fön, kapora 200 ₺ havale ile alındı, kalan 1.240.
-Map<String, Object?> checkedInJson({
-  String? phone,
-  String version = 'v3',
-}) => {
+Map<String, Object?> checkedInJson({String? phone, String version = 'v3'}) => {
   'id': checkedInId,
   'branchId': branchId,
   'status': 'CheckedIn',

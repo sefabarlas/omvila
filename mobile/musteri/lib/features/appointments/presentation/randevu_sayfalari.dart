@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/presentation/appointment_providers.dart';
@@ -15,7 +15,7 @@ Future<void> salonuAra(WidgetRef ref, String phone) =>
 /// Alt sayfa iskeleti: ikon kutusu, başlık, açıklama, içerik.
 class AltSayfa extends StatelessWidget {
   /// Sayfa.
-  const AltSayfa({
+  const new({
     required this.ikon,
     required this.ikonZemin,
     required this.ikonRenk,
@@ -119,11 +119,7 @@ String _kabulMetni(String salon, int saat, {required bool iptal}) {
 /// ErteleKapali.
 class GecKaldinizSayfasi extends ConsumerWidget {
   /// Sayfa; [iptal] true ise iptal son süresi.
-  const GecKaldinizSayfasi({
-    required this.randevu,
-    required this.iptal,
-    super.key,
-  });
+  const new({required this.randevu, required this.iptal, super.key});
 
   /// Randevu.
   final MeAppointment randevu;
@@ -221,7 +217,7 @@ class GecKaldinizSayfasi extends ConsumerWidget {
 /// Randevu iptal edilsin mi? (Iptal): neden zorunlu.
 class IptalSayfasi extends ConsumerStatefulWidget {
   /// Sayfa.
-  const IptalSayfasi({required this.randevu, super.key});
+  const new({required this.randevu, super.key});
 
   /// Randevu.
   final MeAppointment randevu;

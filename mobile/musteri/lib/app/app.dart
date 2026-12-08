@@ -1,8 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/notifications/data/device_registration.dart';
@@ -17,7 +16,7 @@ const trLocale = Locale('tr', 'TR');
 /// dil Türkçe.
 class OmvilaMusteriApp extends ConsumerStatefulWidget {
   /// Uygulama.
-  const OmvilaMusteriApp({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<OmvilaMusteriApp> createState() => _OmvilaMusteriAppState();

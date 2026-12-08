@@ -27,12 +27,12 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
 
   final platformGoldens =
       Platform.environment['OMVILA_PLATFORM_GOLDENS'] == '1';
-  return AlchemistConfig.runWithConfig(
+  return await AlchemistConfig.runWithConfig(
     config: AlchemistConfig(
       theme: OmvilaTema.acik(),
       platformGoldensConfig: PlatformGoldensConfig(enabled: platformGoldens),
     ),
-    run: () async => testMain(),
+    run: () async => await testMain(),
   );
 }
 
@@ -59,7 +59,7 @@ Future<void> _loadPackageFonts() async {
 /// sayıda pikseli etkilediği için yine yakalanır. Aksi halde Flutter'ın
 /// karşılaştırıcısı çalışır ve `failures/` görüntülerini yazar.
 class _AntiAliasTolerantComparator extends LocalFileComparator {
-  _AntiAliasTolerantComparator(super.testFile);
+  new(super.testFile);
 
   static const _maxChannelDelta = 24;
   static const _maxDiffRatio = 0.01;
@@ -75,7 +75,7 @@ class _AntiAliasTolerantComparator extends LocalFileComparator {
       return true;
     }
 
-    return super.compare(imageBytes, golden);
+    return await super.compare(imageBytes, golden);
   }
 
   static bool _withinTolerance(Uint8List a, Uint8List b) {
