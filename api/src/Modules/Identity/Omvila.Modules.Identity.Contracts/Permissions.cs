@@ -107,6 +107,13 @@ public static class Permissions
         public const string Manage = "package.manage";
     }
 
+    /// <summary>Sadakat kartı (C6).</summary>
+    public static class Loyalty
+    {
+        /// <summary>"Damgayı düzelt" (ekle / geri al, neden zorunlu).</summary>
+        public const string Adjust = "loyalty.adjust";
+    }
+
     /// <summary>Rapor.</summary>
     public static class Report
     {

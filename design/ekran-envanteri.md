@@ -116,7 +116,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [AyarlarIsletme](ekranlar/salon-paneli/AyarlarIsletme.png) | İşletme bilgileri; logo, galeri (T-159, T-165) | 1 / B1 / B3 | manageGetBrand, manageUpdateBrand, manageUploadBrandLogo, manageAddBrandGalleryPhoto, manageDeleteBrandGalleryPhoto, manageReorderBrandGallery | ✓ |
 | [AyarlarSube](ekranlar/salon-paneli/AyarlarSube.png) | Şube saatleri, özel günler, takvim düzeni | 1 | manageSetBranchWorkingHours, manageCreateBranchOverride, manageUpdateBranch | ✓ |
 | [SubeEkle](ekranlar/salon-paneli/SubeEkle.png) | Şube ekle | 1 | manageCreateBranch | ✓ |
-| [AyarlarRezervasyon](ekranlar/salon-paneli/AyarlarRezervasyon.png) | Rezervasyon sayfası | 1 | manageGetBookingPageSettings, manageUpdateBookingPageSettings | ✓ |
+| [AyarlarRezervasyon](ekranlar/salon-paneli/AyarlarRezervasyon.png) | Rezervasyon sayfası; QR kartı ve hikâye görseli indirme, sitenize randevu butonu (C5) | 1 / C5 | manageGetBookingPageSettings, manageUpdateBookingPageSettings | ✓ |
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
 | [AyarlarSadakat](ekranlar/salon-paneli/AyarlarSadakat.png) | Sadakat kartı: kural, hedef, hediye hizmet, geçerlilik (C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
