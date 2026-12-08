@@ -76,7 +76,7 @@ Salon bu verinin veri sorumlusudur; kendi VERBİS kaydına ve envanterine bunlar
 
 | Alıcı | Hizmet | Konum | Hangi veri | Durum | Yurt dışı aktarım aracı (KVKK md. 9) |
 |---|---|---|---|---|---|
-| Barındırma | Sunucu, veritabanı, yedek, dosya deposu | Canlı: Türkiye (ürün sahibi kararı; sağlayıcı seçilmedi, T-07). Test ve açılış duyurusu: Hostinger, Almanya | Tümü | T-07 açık | Test sunucusunda gerçek kişi verisi yalnız açılış duyurusu kaydı: standart sözleşme gerekir |
+| Barındırma | Sunucu ve veritabanı (Burtinet VPS, İstanbul); dosyalar ve şifreli yedek (sunucu.com.tr Nesne Depolama, İstanbul; PITR 14 gün) | Canlı: Türkiye (T-07, [ADR-0011](../mimari/adr/0011-barindirma.md)). Test ve açılış duyurusu: Hostinger, Almanya | Tümü | T-07 seçildi (2026-12-08) | Canlıda yok. Test sunucusunda gerçek kişi verisi yalnız açılış duyurusu kaydı: açılışa kadar standart sözleşme gerekir |
 | SMS sağlayıcısı | OTP, randevu SMS'i | Türkiye (beklenen) | Telefon, mesaj metni (ad, salon, saat) | T-03 açık (A5) | Yurt içiyse gerekmez |
 | Google Firebase (FCM, APNs FCM üzerinden) | Push | ABD | Push jetonu, bildirim başlığı ve metni | T-04 seçildi | Standart sözleşme + 5 iş günü içinde Kurul'a bildirim |
 | Zoho Mail SMTP | E-posta | AB (hesap zoho.eu veri merkezinde; ürün sahibi teyidi 8 Aralık 2026) | Alıcı e-postası, e-posta içeriği (fatura, dışa aktarma bağlantısı, özet) | T-05 seçildi | Standart sözleşme + bildirim |
@@ -125,6 +125,7 @@ VERBİS'te işaretlenecek tedbirler (kodda ve belgelerde karşılığı olanlar)
 | Dışa aktarma dosyası | 7 gün | Hazırlanma | Silme | ✅ |
 | Arşivlenmiş marka verisi | Karar | Arşiv | Silme / iade | ❌ E5 |
 | Uygulama günlükleri | Öneri 6 ay | Kayıt | Döndürme | ❌ E6 |
+| Veritabanı yedeği | 14 gün (WAL-G), yerel `pg_dump` 7 gün ([canli-ortam.md](../mimari/canli-ortam.md)) | Yedek anı | Süresi dolan yedek silinir; anonimleştirilen veri yedekte en fazla bu süre kalır | ✅ plan (A1) |
 
 Periyodik imha: imha yönetmeliğine göre en fazla 6 ayda bir; OMVILA'da işler günlük çalışır.
 
