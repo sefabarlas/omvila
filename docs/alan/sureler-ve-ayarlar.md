@@ -67,6 +67,15 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `PackageLowSessionThreshold` | 2 | Platform | Müşteri uygulaması Paketlerim "Az kaldı": kalan seans bu sayıyı geçmiyorsa (veya son kullanım `PackageExpiringSoonDays` içindeyse) (T-101) | |
 | `ExpireCustomerPackages` | günlük | Platform | Son kullanım günü yerel takvimde geçen Active paket Expired olur (iş saatlik turda çalışır, idempotent; T-95) | |
 
+## Tekrar randevu ("Müşteriler › Tekrar zamanı", C1)
+
+| Anahtar | Varsayılan | Kapsam | Not | Onay |
+|---|---|---|---|---|
+| `RebookMinVisits` | 3 | Platform | Olağan aralık en az bu kadar tamamlanan ziyareti olan müşteride hesaplanır | |
+| `RebookIntervalSampleSize` | 5 | Platform | Olağan aralık = son bu kadar ziyaret arasındaki gün farklarının ortancası (yukarı yuvarlanır) | |
+| `RebookOverdueFactor` | 1,5 | Platform | Son ziyaretten geçen gün olağan aralığın bu katını aşınca ve yaklaşan randevu yoksa müşteri listeye girer | |
+| `RebookCalledSnoozeDays` | 14 | Platform | "Arandı" işaretli müşteri bu kadar gün listede görünmez | |
+
 ## Bekleme listesi ve kapıda sıra
 
 | Anahtar | Varsayılan | Kapsam | Not | Onay |
