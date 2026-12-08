@@ -7,6 +7,7 @@ using Omvila.Infrastructure.Jobs;
 using Omvila.Modules.Customers.Features.DataExports;
 using Omvila.Modules.Customers.Jobs;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Customers.Features;
 using Omvila.Modules.Customers.Features.Customers;
@@ -28,6 +29,7 @@ public static class CustomersModule
     public static IServiceCollection AddCustomersModule(this IServiceCollection services)
     {
         services.AddModuleDbContext<CustomersDbContext>(CustomersDbContext.Schema);
+        services.AddExpiredRecordPurger<CustomersRecordPurger>();
         services.AddScoped<CustomerRegistry>();
         // Platform paneli marka detayı müşteri sayısı (yalnız platform bağlamında).
         services.AddScoped<IPlatformCustomerStats, Infrastructure.PlatformCustomerStats>();

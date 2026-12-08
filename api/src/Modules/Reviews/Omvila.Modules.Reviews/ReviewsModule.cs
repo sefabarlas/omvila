@@ -31,7 +31,9 @@ public static class ReviewsModule
         services.AddScoped<ReviewInviteViews>();
         services.AddScoped<ReviewReader>();
         // Müşteri birleştirmede değerlendirmeler kalan karta taşınır (T-92).
-        services.AddScoped<Customers.Contracts.ICustomerMergeParticipant, CustomerReviewsParticipant>();
+        services.AddScoped<CustomerReviewsParticipant>();
+        services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerReviewsParticipant>());
+        services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerReviewsParticipant>());
         // Aynı bağlantıdan eşzamanlı iki gönderim: ikincisi randevu benzersizliğine takılır.
         services.AddUniqueConstraintError(ReviewConfiguration.AppointmentIndex, ErrorCodes.AlreadyReviewed);
         // Demo verisi (--role=seed; T-114): değerlendirmeler ve yanıt.

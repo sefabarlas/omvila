@@ -5,6 +5,7 @@ using NodaTime;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Features.Devices;
 using Omvila.Modules.Notifications.Features.InAppNotifications;
@@ -82,6 +83,8 @@ public static class NotificationsModule
     {
         services.AddScoped<AppointmentSms>();
         services.AddScoped<DepositSms>();
+        // Saklama (T-169): bildirim gövdesi, telefon, panel ve uygulama bildirimleri, pasif cihazlar.
+        services.AddExpiredRecordPurger<NotificationsRecordPurger>();
         services.AddScoped<ICustomerSmsDrafts, CustomerSmsDrafts>();
     }
 

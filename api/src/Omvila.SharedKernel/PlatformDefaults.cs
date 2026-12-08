@@ -144,6 +144,30 @@ public static class PlatformDefaults
     /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: AuditLogRetentionYears 2 (denetim kaydının kişisel ayrıntıları; T-121).</summary>
     public const int AuditLogRetentionYears = 2;
 
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: OutboxRetentionDays 180 (gönderilmiş bildirimin alıcı telefonu, değerleri ve metni silinir, sayaçlar kalır; T-169).</summary>
+    public const int OutboxRetentionDays = 180;
+
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: NotificationInboxRetentionDays 180 (panel ve müşteri uygulaması bildirim listeleri; T-169).</summary>
+    public const int NotificationInboxRetentionDays = 180;
+
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: ExpiredCredentialRetentionDays 30 (OTP, yenileme jetonu, güvenilen cihaz süre dolumundan sonra; T-169).</summary>
+    public const int ExpiredCredentialRetentionDays = 30;
+
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: InactiveDeviceRetentionDays 30 (pasif push cihazı son görülmeden sonra; T-169).</summary>
+    public const int InactiveDeviceRetentionDays = 30;
+
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: LaunchNotificationRetentionYears 3 (açılış duyurusu onay kaydı; T-154 (3), T-169).</summary>
+    public const int LaunchNotificationRetentionYears = 3;
+
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: ProcessedEventRetentionDays 30 (işlenmiş entegrasyon olayı yükleri; T-169).</summary>
+    public const int ProcessedEventRetentionDays = 30;
+
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: DevSmsLogRetentionDays 30 (sahte SMS günlüğü, yalnız test ortamları; T-169).</summary>
+    public const int DevSmsLogRetentionDays = 30;
+
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: WalkInTicketRetentionDays 30 (karta bağlı olmayan kapıda sıra bileti sıra gününden sonra silinir; T-169).</summary>
+    public const int WalkInTicketRetentionDays = 30;
+
     /// <summary>sureler-ve-ayarlar.md § Paketler: PackageExpiringSoonDays 30 ("Süresi yaklaşan": 30 gün içinde biten Active paketler).</summary>
     public const int PackageExpiringSoonDays = 30;
 
