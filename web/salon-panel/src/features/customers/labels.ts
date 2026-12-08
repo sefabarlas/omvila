@@ -208,3 +208,42 @@ export function appointmentServicesLabel(
     row.items.map((item) => (item.fromPackage ? `${item.serviceName} (paket)` : item.serviceName)),
   );
 }
+
+/** "Tekrar zamanı" çipi (dilim 7): sunucu filtresi değil, ayrı liste (manageListRebookDueCustomers); adreste ?filtre=tekrar-zamani. */
+export const rebookSlug = 'tekrar-zamani';
+export const rebookChip = { value: 'Rebook', slug: rebookSlug, label: 'Tekrar zamanı' } as const;
+export type CustomerChip = CustomerFilter | typeof rebookChip.value;
+
+/** Çipler; "Tekrar zamanı" yalnız customer.phone.view ile, "Gelmeme riski"nden sonra (MusterilerTekrar). */
+export function chipOptions(canRebook: boolean): readonly { value: CustomerChip; label: string }[] {
+  if (!canRebook) {
+    return filterOptions;
+  }
+
+  const index = filterOptions.findIndex((option) => option.value === 'NoShowRisk') + 1;
+  return [...filterOptions.slice(0, index), rebookChip, ...filterOptions.slice(index)];
+}
+
+const daysPerWeek = 7;
+/** İki haftadan kısa aralık gün, uzun aralık hafta ile yazılır. */
+const weeksFromDays = 2 * daysPerWeek;
+
+/** Olağan aralık: "6 haftada bir", kısa aralıkta "10 günde bir". */
+export function usualIntervalLabel(days: number): string {
+  return days < weeksFromDays
+    ? `${String(days)} günde bir`
+    : `${String(Math.round(days / daysPerWeek))} haftada bir`;
+}
+
+/** Gecikme: "6 hafta gecikti", bir haftadan azsa "4 gün gecikti". */
+export function overdueLabel(days: number): string {
+  return days < daysPerWeek
+    ? `${String(days)} gün gecikti`
+    : `${String(Math.round(days / daysPerWeek))} hafta gecikti`;
+}
+
+/** Son ziyaretin hizmetleri ve personelin adı: "Dip boya · Can" (tasarımdaki gibi personel ilk adıyla). */
+export function lastVisitDetail(services: readonly string[], staff: readonly string[]): string {
+  const firstNames = staff.map((name) => name.split(' ')[0] ?? name);
+  return [services.join(', '), firstNames.join(', ')].filter((part) => part !== '').join(' · ');
+}
