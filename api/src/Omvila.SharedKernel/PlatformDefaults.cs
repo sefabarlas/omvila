@@ -60,6 +60,12 @@ public static class PlatformDefaults
     /// <summary>sureler-ve-ayarlar.md § Tekrar randevu: aralık son 5 ziyaretin gün farklarından hesaplanır.</summary>
     public const int RebookIntervalSampleSize = 5;
 
+    /// <summary>sureler-ve-ayarlar.md § Tekrar randevu: son ziyaretten geçen gün olağan aralığın 1,5 katını aşınca tekrar zamanı gelir.</summary>
+    public const decimal RebookOverdueFactor = 1.5m;
+
+    /// <summary>sureler-ve-ayarlar.md § Tekrar randevu: "Arandı" işaretli müşteri 14 gün listede görünmez.</summary>
+    public const int RebookCalledSnoozeDays = 14;
+
     /// <summary>Kayıtta oluşan ilk şubenin adı (dilim-01 § Alan kuralları: ad "Merkez").</summary>
     public const string FirstBranchName = "Merkez";
 

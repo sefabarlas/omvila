@@ -86,6 +86,7 @@ internal sealed partial class DemoSeeder(
         }
 
         var (run, extras) = await AddActivityAsync(brandId, staff, services, cards, ct);
+        await AddRebookHistoryAsync(brandId, staff, services, DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId], ct);
 
         // Demo tamamlamaları olay yazmaz (SMS üretmez); olağan ziyaret aralığı burada geri doldurulur (dilim 7).
         await visitIntervals.RecomputeBrandAsync(brandId, ct);
