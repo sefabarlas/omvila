@@ -81,6 +81,21 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 - Yayınlarken yalnız değişen dosyalar gönderilir; önce sürüm kontrol edilir ki kullanıcının tuvalde yaptığı düzenlemeler ezilmesin.
 - Bir karar değişince (ör. online ödemenin kaldırılması) tüm yüzeyler birlikte güncellenir: uygulamalar, paneller, bildirim şablonları, site, tasarım sistemi README'leri ve teslim notları.
 
+## Faz C kararları (8 Aralık 2026)
+
+Ürün sahibi yol haritasındaki sekiz fikri değerlendirdi. Sıra ve kapsam notları [yol-haritasi.md](yol-haritasi.md) § Faz C'dedir; A7 (prototip testi) sırayı değiştirebilir.
+
+| Fikir | Karar | Gerekçe / not |
+|---|---|---|
+| C1 Tekrar randevu listesi | Onaylandı, sıra 1 | En ucuz kazanç; veri (`LastVisitOn`) hazır. Mesaj gitmez, salon arar; bu yüzden İYS gerekmez |
+| C5 Rezervasyon düğmesi ve paylaşım görselleri | Onaylandı, sıra 2 | Bağlantı/QR kuralını güçlendirir. Hikâye görseli tasarımı hazır |
+| C6 Sadakat kartı | Onaylandı, sıra 3 | Ödeme yok. İlerleme yalnız ekranda; SMS/push ile hatırlatılmaz (kampanya iletisi) |
+| C4 Hediye çeki | Onaylandı, sıra 4 | Yalnız salonda satış ve kullanım (kural 1). Rakipteki online hediye kartı satışı yapılmaz. Kısa hukuk teyidi |
+| C3 Ürün satışı ve stok | Onaylandı, sıra 5 | Salonlar ürün satıyor; büyük iş olduğu için hızlı kazançlardan sonra |
+| C2 Paralel kalem | Onaylandı, sıra 6 | Güzellik salonu ve spa ihtiyacı; müsaitlik motorunun çekirdeğini değiştirdiği için en son |
+| C7 Birden çok markaya üyelik (S-16) | Ertelendi | Çok şubeli zincir tek markada destekleniyor; ayrı markalar için gerçek talep görülmedi. Kiracı izolasyonuna dokunur |
+| C8 Müşteri fotoğrafı (S-28) | Önce/sonra fotoğrafı reddedildi; profil resmi ertelendi | Önce/sonra (cilt, epilasyon, dövme…) sağlık verisine kayar, kural 4. Profil resmi hukukçu görüşünden (H-02) sonra yeniden değerlendirilir; o zamana kadar müşteri fotoğrafı "tutulmayan veri"dir (guvenlik-kvkk.md) |
+
 ## Bekleyen işler
 
 - Yer tutucuların gerçek değerleri.
@@ -99,9 +114,9 @@ Sıra, faz ve durum [yol-haritasi.md](yol-haritasi.md) dosyasındadır; burada k
   - Ürün: WhatsApp'ı olmayan veya mesajı teslim edilmeyen müşteriye SMS'e geri düşme; müşteriden kanal izni (KVKK, İYS, aydınlatma metni); bildirim ayarları ve metinler için önce tasarım.
 - **Kampanya SMS'i ve İYS entegrasyonu** (T-09). v1'de kampanya gönderimi yok; aydınlatma metninde ileride kullanılacak bölüm hazır. Gönderen salon olduğu için İYS kaydı salonun yükümlülüğüdür.
 - **Abonelikte kartla otomatik çekim** (T-06). Sağlayıcı seçilene kadar abonelik yalnız havaleyle ödenir; canlıya çıkışa yetişmezse v2'ye kalır.
-- **Birden çok markaya üyelik** (S-16). v1'de bir kullanıcı yalnız bir markaya üyedir (alan-modeli.md).
+- **Birden çok markaya üyelik** (S-16). v1'de bir kullanıcı yalnız bir markaya üyedir (alan-modeli.md). Faz C'de ertelendi (8 Aralık 2026).
 - **Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi** (S-07). v1'de kapalı; v2'de marka ayarıyla açılabilir (roller-yetkiler.md).
 - **Panelden eklenen randevuya kapora** (S-08). v1'de yok.
-- **Paralel kalem** (farklı personelle aynı anda iki kalem). v1'de kalemler kesintisiz zincirdir (musaitlik.md).
+- **Paralel kalem** (farklı personelle aynı anda iki kalem). v1'de kalemler kesintisiz zincirdir (musaitlik.md). Faz C'de onaylandı, sıra 6 (8 Aralık 2026).
 - **Gece yarısını aşan çalışma aralığı.** v1'de yok (alan-modeli.md).
 - **Paket:** "Gelmedi" randevuda yanan seansı salonun elle geri vermesi (S-09); paket devri (`IsTransferable`, v1'de yok); kısmi kullanılmış paketin iade hesabı (S-10, karar yok; v1'de tutarı salon elle girer).

@@ -380,7 +380,7 @@ public sealed class ApprovalTests(PostgresFixture db) : IAsyncLifetime
         (await PayloadsAsync("appointment.requested", "salon", "tarih", "saat", "bağlantı"))
             .ShouldBe($"{AyşePhone}|Kuaför Defne|Cum 27 Kas|14:30|omvila.com/r/{code}");
         (await SentBodiesAsync()).ShouldContain(
-            $"Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onayladığında size haber vereceğiz. omvila.com/r/{code}");
+            $"Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onaylayınca haber vereceğiz. omvila.com/r/{code}");
         (await RemindersAsync("Pending")).ShouldBeNull();
     }
 

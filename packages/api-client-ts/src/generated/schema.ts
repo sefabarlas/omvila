@@ -1682,7 +1682,7 @@ export interface paths {
          * Bildirim ayarlarını kaydet ("Değişiklikleri kaydet")
          * @description reminderOffsetsMinutes ve reviewInviteEnabled her istekte tam gönderilir. templates isteğe bağlıdır: gönderilmeyen şablon değişmez;
          *     customBody metin ise salon metni olur, null ise sistem şablonuna dönülür.
-         *     Şablon doğrulaması (400 validation_failed, alan yolu templates[i].customBody): en uzun gerçekçi değerlerle 155 GSM-7 Türkçe
+         *     Şablon doğrulaması (400 validation_failed, alan yolu templates[i].customBody): en uzun gerçekçi değerlerle 150 GSM-7 Türkçe
          *     karakteri geçerse too_long, listede olmayan değişken invalid_format, zorunlu değişken (ör. {bağlantı}) eksikse required.
          *     Ezilemeyen olay kodu (ör. otp.code, deposit.*) templates[i].eventCode için invalid_format.
          *     Hatırlatma zamanları tekrarsız olmalıdır (tekrar varsa invalid_format). İzin: settings.manage.
@@ -6020,8 +6020,8 @@ export interface components {
              */
             requiredVariables: string[];
             /**
-             * @description En uzun gerçekçi değerlerle izin verilen GSM-7 Türkçe karakter (1 kontör)
-             * @example 155
+             * @description En uzun gerçekçi değerlerle izin verilen GSM-7 Türkçe karakter (1 kontör; sağlayıcının BTK eki için 5 birim ayrılır)
+             * @example 150
              */
             maxLength: number;
         };
@@ -13642,7 +13642,7 @@ export interface operations {
                      *           "eventCode": "appointment.confirmed",
                      *           "variant": null,
                      *           "channel": "Sms",
-                     *           "systemBody": "{salon}: Randevunuz onaylandı. {tarih} {saat}, {hizmet} ({personel}). Değişiklik ve iptal: {bağlantı}",
+                     *           "systemBody": "{salon}: {tarih} {saat} {hizmet} ({personel}) randevunuz onaylandı. Değişiklik/iptal: {bağlantı}",
                      *           "customBody": "Merhaba {ad}, {tarih} {saat} randevunuz onaylandı. Değişiklik ve iptal: {bağlantı}",
                      *           "variables": [
                      *             "salon",
@@ -13656,7 +13656,7 @@ export interface operations {
                      *           "requiredVariables": [
                      *             "bağlantı"
                      *           ],
-                     *           "maxLength": 155
+                     *           "maxLength": 150
                      *         },
                      *         {
                      *           "eventCode": "appointment.reminder",
@@ -13676,7 +13676,7 @@ export interface operations {
                      *           "requiredVariables": [
                      *             "bağlantı"
                      *           ],
-                     *           "maxLength": 155
+                     *           "maxLength": 150
                      *         },
                      *         {
                      *           "eventCode": "waitlist.offer",
@@ -13694,7 +13694,7 @@ export interface operations {
                      *           "requiredVariables": [
                      *             "bağlantı"
                      *           ],
-                     *           "maxLength": 155
+                     *           "maxLength": 150
                      *         }
                      *       ],
                      *       "version": "W/\"9120\""

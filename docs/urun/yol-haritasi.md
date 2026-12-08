@@ -18,7 +18,7 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 | A3 | Güvenlik gözden geçirmesi (OWASP listesi) ve yük testi (müsaitlik, rezervasyon) | Açılışta salonların verisi ve takvimi güvende olmalı | — | O | Bitti ([a3-guvenlik-ve-yuk.md](../mimari/a3-guvenlik-ve-yuk.md)) |
 | A4 | KVKK veri envanteri ve VERBİS hazırlığı | Yasal yükümlülük | Hukuk metinleri (H-01…H-05) | K | Bitti ([hukuk/kisisel-veri-envanteri.md](../hukuk/kisisel-veri-envanteri.md); VERBİS kaydı bugün zorunlu değil, T-169; hukukçu incelemesi H-02, H-03 ile; eksik tedbirler ayrı iş) |
 | A5 | SMS sağlayıcısı ön hazırlığı: iki adayın karşılaştırması, adaptörün ayar arkasında yazılması | Hesap açılınca yalnız anahtar girilsin (T-03) | Sağlayıcı seçimi; deneme hesap açılınca | O | Öneri |
-| A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Öneri |
+| A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Sürüyor (T-134 (5)) |
 | A7 | Salon sahipleriyle prototip testi (3–4 salon, birkaç müşteri) | Ürünün en büyük bilinmeyeni; Faz B ve C'nin sırasını belirler | Test sunucusu ve demo verisi (hazır) | — | Öneri |
 
 ## Faz B: v1 sonrası ilk iyileştirmeler
@@ -37,18 +37,29 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 
 ## Faz C: Fikir havuzu
 
-Her madde önce ürün sahibinin onayını, sonra tasarımı bekler. Prototip testinin (A7) sonucu sırayı değiştirebilir.
+Her madde önce ürün sahibinin onayını, sonra tasarımı bekler. Sekiz fikir 8 Aralık 2026'da ürün sahibiyle değerlendirildi ([KARAR-GUNLUGU.md](KARAR-GUNLUGU.md) § Faz C kararları). **Sıra:** C1 → C5 → C6 → C4 → C3 → C2; C7 ve C8 (profil resmi) ertelendi. Prototip testinin (A7) sonucu sırayı değiştirebilir, en çok C2 ve C3'ün yerini.
 
 | # | İş | Neden | Bağımlılık | Büyüklük | Durum |
 |---|---|---|---|---|---|
-| C1 | Tekrar randevu listesi | Olağan aralığını geçen müşteriler panelde listelenir ("5 haftadır gelmedi"); mesaj gitmez, salon kendisi arar (İYS gerekmez) | Tasarım | O | Öneri |
-| C2 | Paralel kalem (farklı personelle aynı anda iki kalem) | Güzellik salonunda saç ve manikür birlikte | Müsaitlik motorunun çekirdeği; A7 geri bildirimi | B | Öneri |
-| C3 | Ürün satışı ve stok | Salonlar ürün satıyor; kasaya kalem, stok düşümü. Rakiplerde var | Tasarım | B | Öneri |
-| C4 | Hediye çeki | Salonda satılır, kasaya kaydedilir, randevuda kullanılır. Online ödeme yok (kural 1) | Tasarım | O | Öneri |
-| C5 | Rezervasyon düğmesi ve paylaşım görselleri | Salonun kendi web sitesine eklenen düğme, Instagram profil bağlantısı için görseller | Tasarım | K | Öneri |
-| C6 | Sadakat kartı | Örneğin her 10 randevuda bir hizmet hediye; ödeme işlemi yok | Tasarım | O | Öneri |
-| C7 | Birden çok markaya üyelik (S-16) | Zincir ve birden çok işletmesi olan sahipler | — | O–B | Öneri |
-| C8 | Müşteri fotoğrafı | Müşteri kartında fotoğraf. Bugün guvenlik-kvkk.md'de "tutulmayan veri"; önce/sonra fotoğrafı sağlık verisine kayabilir (kural 4) | Ürün kararı ve hukuk görüşü (S-28, H-02) | — | Karar bekliyor (S-28) |
+| C1 | Tekrar randevu listesi | Olağan aralığını geçen müşteriler panelde listelenir ("5 haftadır gelmedi"); mesaj gitmez, salon kendisi arar (İYS gerekmez) | Tasarım | K–O | Tasarımda (tasarım onaylandı 8 Ara 2026: `salon-paneli/MusterilerTekrar`, `MusterilerTekrarBos`, `GenelBakis`). Sıra 1. En ucuz ve kurallara tam uyumlu; `LastVisitOn` ve "60+ gündür gelmeyen" filtresi var |
+| C2 | Paralel kalem (farklı personelle aynı anda iki kalem) | Güzellik salonunda saç ve manikür birlikte | Müsaitlik motorunun çekirdeği; A7 geri bildirimi | B | Onaylandı, sıra 6. Motorun çekirdeğini değiştirdiği için en son; A7'de talep görülmezse yeniden değerlendirilir |
+| C3 | Ürün satışı ve stok | Salonlar ürün satıyor; kasaya kalem, stok düşümü. Rakiplerde var | Tasarım | B | Onaylandı, sıra 5. Tek başına bir dilim; A7 öne alabilir |
+| C4 | Hediye çeki | Salonda satılır, kasaya kaydedilir, randevuda kullanılır. Online ödeme yok (kural 1) | Tasarım; ön ödemeli araç için kısa hukuk teyidi | O | Onaylandı, sıra 4. Yalnız salonda satılır ve kullanılır |
+| C5 | Rezervasyon düğmesi ve paylaşım görselleri | Salonun kendi web sitesine eklenen düğme, Instagram profil bağlantısı için görseller | Hikâye görseli: yok (tasarım hazır, `bildirim-dagitim/Hikaye.png`, T-40); site düğmesi: tasarım | K | Onaylandı, sıra 2 |
+| C6 | Sadakat kartı | Örneğin her 10 randevuda bir hizmet hediye; ödeme işlemi yok | Tasarım | O | Onaylandı, sıra 3. İlerleme SMS'le bildirilmez (İYS) |
+| C7 | Birden çok markaya üyelik (S-16) | Ayrı markaları olan sahipler (çok şubeli zincir tek markada bugün destekleniyor) | Gerçek talep | O–B | Ertelendi. Kiracı izolasyonuna dokunur; talep görülünce yeniden |
+| C8 | Müşteri fotoğrafı | Müşteri kartında fotoğraf. Bugün guvenlik-kvkk.md'de "tutulmayan veri"; önce/sonra fotoğrafı sağlık verisine kayabilir (kural 4) | Hukuk görüşü (S-28, H-02) | K | Önce/sonra fotoğrafı reddedildi (kural 4); profil resmi ertelendi, H-02 görüşünden sonra yeniden |
+
+### Onaylanan maddelerin kapsam notları
+
+Kapsam notları dilim belgesine dönüşürken kabul kriteri olur. Her biri önce tasarıma girer.
+
+- **C1 Tekrar randevu listesi.** Müşterinin olağan aralığı tamamlanan randevularından hesaplanır; aralığı belirgin biçimde geçen ve yaklaşan randevusu olmayan müşteri panelde listelenir ("5 haftadır gelmedi"). Listeden müşteri kartı açılır, salon arar. OMVILA mesaj göndermez; otomatik "geri dönün" SMS'i kampanya iletisidir ve D5'e (İYS) bağlıdır. Olağan aralık ve eşik `sureler-ve-ayarlar.md`'de ayar olur. **Tasarım kararları (ürün sahibi, 8 Ara 2026):** liste Müşteriler'de "Tekrar zamanı" çipidir, Genel bakış › Dikkat isteyenler'de bir satır listeye götürür (liste boşken satır yok); yeni menü yok. Olağan aralık, en az 3 tamamlanan randevusu olan müşterinin son 5 ziyaret aralığının ortancasıdır; geçen süre aralığın 1,5 katını aşınca ve yaklaşan randevu yoksa müşteri listeye girer, sıra geçen süre / aralık oranıdır. Salon "Arandı" ile işaretler; müşteri 14 gün listeden düşer, işaret müşteri kartında görünür. Sayılar varsayılan ayardır. Personel rolünde liste ve satır yoktur (telefon maskeli).
+- **C5 Rezervasyon düğmesi ve paylaşım görselleri.** Önce tasarımı hazır olan Hikâye görseli (`bildirim-dagitim/Hikaye.png`, T-40) panelden indirilir. Ardından salonun kendi sitesine yapıştırdığı "Randevu al" düğmesi (kopyalanan HTML parçası, salonun bağlantısına gider; çerçeve içinde rezervasyon akışı yok). Salonun kendi bağlantısıdır, keşif değildir (kural 2).
+- **C6 Sadakat kartı.** Salon kuralı tanımlar (örneğin her N tamamlanan randevuda bir hizmet hediye). Damga `Completed` randevuyla düşer, iptalde geri alınır. İlerleme rezervasyon sayfasında, müşteri uygulamasında ve müşteri kartında görünür; SMS veya push ile "1 randevu kaldı" gönderilmez (kampanya iletisi sayılır, İYS). Hediye hakkı kasada kullanılır; ödeme işlemi yoktur.
+- **C4 Hediye çeki.** Yalnız salonda satılır, tahsilat kasaya kaydedilir (nakit, salonun POS'u, havale); kod, tutar ve son kullanma tarihi taşır, randevu ödemesinde yöntem olarak kullanılır. Online satış ve online kullanım yoktur (kural 1). Tek salona bağlı ön ödemeli araç olduğu için hukukçuya kısa teyit sorulur; tasarım bunu beklemez.
+- **C3 Ürün satışı ve stok.** Ürün kataloğu, kasaya ürün kalemi, stok düşümü ve sayımı, raporlarda ürün satışı. Ürün primi ve tedarikçi siparişi dilim belgesinde ayrıca karara bağlanır. Tek başına bir dilimdir.
+- **C2 Paralel kalem.** Farklı personelle aynı anda iki kalem; müsaitlik motorunun "kesintisiz zincir" varsayımı (musaitlik.md) değişir. Önce motor için ayrı bir tasarım belgesi ve test listesi yazılır.
 
 ## Faz D: Şirket tesciline bağlı
 

@@ -11,12 +11,7 @@ internal sealed class DiskFileStorage(IOptions<FileStorageOptions> options) : IF
     public async Task<string> SaveAsync(string area, Guid id, string extension, Stream content, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(content);
-        if (!IsSafeSegment(area) || !extension.StartsWith('.') || !IsSafeSegment(extension[1..]))
-        {
-            throw new ArgumentException("Geçersiz dosya alanı veya uzantısı.", nameof(area));
-        }
-
-        var key = $"{area}/{id:N}{extension}";
+        var key = FileKeys.Create(area, id, extension);
         var path = Resolve(key) ?? throw new InvalidOperationException("Dosya yolu çözülemedi.");
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         await using var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, useAsync: true);
@@ -42,8 +37,6 @@ internal sealed class DiskFileStorage(IOptions<FileStorageOptions> options) : IF
 
         return Task.CompletedTask;
     }
-
-    private static bool IsSafeSegment(string value) => value.Length > 0 && value.All(c => char.IsAsciiLetterOrDigit(c) || c == '-');
 
     private string? Resolve(string key)
     {

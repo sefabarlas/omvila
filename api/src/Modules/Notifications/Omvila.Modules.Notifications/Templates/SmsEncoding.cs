@@ -2,8 +2,10 @@ namespace Omvila.Modules.Notifications.Templates;
 
 /// <summary>
 /// SMS parça hesabı (3GPP TS 23.038/23.040). Kontör = parça sayısı. GSM-7 Türkçe: Türkçe ulusal dil başlığı (3 oktet)
-/// her mesajda varsayılır, tek mesaj <see cref="GsmLength.SingleSmsLimit"/> (155) birim; birleştirilmiş mesajda başlığa
-/// birleştirme bilgisi (6 oktet) eklenir, parça başına 149 birim ve kaydırma karakteri (2 birim) iki parçaya bölünmez.
+/// her mesajda varsayılır, tek mesaj 155 birim; birleştirilmiş mesajda başlığa birleştirme bilgisi (6 oktet) eklenir, parça
+/// başına 149 birim ve kaydırma karakteri (2 birim) iki parçaya bölünmez. Sağlayıcı BTK gereği metnin sonuna "Bxxx" kodunu
+/// ekler (<see cref="GsmLength.ProviderSuffixUnits"/> birim, temel tablo karakterleri): metin tek parçada
+/// <see cref="GsmLength.SingleSmsLimit"/> (150) birime kadar kalır, birleştirilmiş mesajda ek son parçaya sayılır.
 /// UCS-2: tek mesaj 70, parça başına 67 kod birimi; vekil çift bölünmez.
 /// </summary>
 internal static class SmsEncoding
@@ -44,6 +46,12 @@ internal static class SmsEncoding
             }
 
             used += charUnits;
+        }
+
+        // Sağlayıcı eki temel tablo karakterlerinden oluşur; parça sınırında bölünebilir.
+        if (used + GsmLength.ProviderSuffixUnits > Gsm7MultipartLimit)
+        {
+            segments++;
         }
 
         return new SmsMeasure(SmsEncodingKind.Gsm7Turkish, units, segments);
