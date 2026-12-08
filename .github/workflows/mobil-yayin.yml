@@ -58,11 +58,12 @@ jobs:
           flutter-version: ${{ steps.guard.outputs.version }}
           channel: stable
           cache: true
+      # AGP 9.3'ün yayın lint'i (lintVitalAnalyzeRelease) JDK 17'de çöküyor; Android Studio gibi JDK 21.
       - uses: actions/setup-java@v6
         if: steps.guard.outputs.go == 'true'
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - name: Bağımlılıklar
         if: steps.guard.outputs.go == 'true'
         run: dart pub get
