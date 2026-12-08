@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels · Logo</title>
+<!-- 1080×1920, 9 sn; sesi efekt.py üretir. Amblem kendi hikâyesiyle çizilir (marka README § Logo): gövde, mercan başlık,
+     kadran, dolu çeyrek, onay çizen ibreler; sonra kelime markası ve slogan. Şekiller omvila-logo-yatay.svg'den
+     (kelime markası harflere ayrıldı, yeniden yazılmadı); renkler marka tokenları. -->
+<meta name="kapak" content="8.5">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin); color: var(--metin); position: relative; }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  svg * { transform-box: fill-box; transform-origin: center; }
+
+  @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @keyframes baslik { from { height: 0; } to { height: 54px; } }
+  @keyframes kadran { 0% { r: 0; } 75% { r: 57px; } 100% { r: 54px; } }
+  @keyframes ceyrek { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 25 100; } }
+  @keyframes ibre { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes nokta { 0% { r: 0; } 70% { r: 7px; } 100% { r: 5px; } }
+  @keyframes otur { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.05); } }
+  @keyframes yerles { from { transform: translate(297px, -40px) scale(2.3); } to { transform: none; } }
+  @keyframes harf { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  @keyframes yuksel { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* Son yerleşim yatay logonun oranlarıyla: 622×200 birim → 860 px (k = 1,3826). */
+  .logo { position: absolute; left: 110px; top: 720px; width: 860px; height: calc(860px * 200 / 622); }
+  .logo > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .amblem { position: absolute; left: calc(8px * 860 / 622); top: calc(8px * 860 / 622); width: calc(176px * 860 / 622); height: calc(176px * 860 / 622); transform-origin: center; }
+  .amblem svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .slogan { position: absolute; left: 0; right: 0; top: 1080px; text-align: center; font-size: 60px; line-height: 72px; font-weight: 600; letter-spacing: -0.015em; color: var(--metin); }
+  .serit { position: absolute; left: 0; right: 0; top: 1250px; display: flex; justify-content: center; gap: 14px; }
+  .serit span { width: 80px; height: 18px; border-radius: 999px; background: var(--cizgi); transform-origin: left; }
+  .serit .on { background: var(--marka); }
+  .serit .vu { background: var(--vurgu); }
+  .yakinda { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; font-size: 40px; font-weight: 600; color: var(--metin-ikincil); }
+  .yakinda strong { color: var(--metin-marka); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="logo">
+  <svg viewBox="0 0 622 200" aria-label="OMVILA">
+      <path class="harf anim" d="M261.71275167785234 137.0308724832215Q254.75436241610737 137.0308724832215 248.76241610738253 134.56107382550334Q242.77046979865773 132.09127516778523 238.28187919463087 127.62416107382549Q233.79328859060402 123.15704697986577 231.25906040268455 117.12214765100671Q228.7248322147651 111.08724832214764 228.7248322147651 103.95704697986577Q228.7248322147651 96.82684563758389 231.23758389261744 90.79194630872483Q233.7503355704698 84.75704697986578 238.23892617449664 80.31140939597316Q242.7275167785235 75.86577181208054 248.71946308724833 73.41744966442954Q254.71140939597316 70.96912751677853 261.71275167785234 70.96912751677853Q268.71409395973154 70.96912751677853 274.7060402684564 73.43892617449666Q280.6979865771812 75.90872483221477 285.186577181208 80.35436241610739Q289.67516778523486 84.80000000000001 292.1879194630872 90.81342281879195Q294.70067114093956 96.82684563758389 294.70067114093956 103.95704697986577Q294.70067114093956 111.08724832214764 292.1664429530201 117.12214765100671Q289.6322147651007 123.15704697986577 285.14362416107383 127.62416107382549Q280.655033557047 132.09127516778523 274.66308724832214 134.56107382550334Q268.6711409395973 137.0308724832215 261.71275167785234 137.0308724832215ZM261.71275167785234 127.79597315436241Q266.6953020134228 127.79597315436241 270.861744966443 125.99194630872483Q275.0281879194631 124.18791946308725 278.12080536912754 120.94496644295302Q281.21342281879197 117.7020134228188 282.910067114094 113.36375838926175Q284.606711409396 109.0255033557047 284.606711409396 103.95704697986577Q284.606711409396 98.93154362416107 282.910067114094 94.61476510067114Q281.21342281879197 90.2979865771812 278.12080536912754 87.03355704697987Q275.0281879194631 83.76912751677852 270.861744966443 81.98657718120805Q266.6953020134228 80.20402684563759 261.71275167785234 80.20402684563759Q256.7302013422819 80.20402684563759 252.56375838926175 81.98657718120805Q248.3973154362416 83.76912751677852 245.3046979865772 87.03355704697987Q242.21208053691277 90.2979865771812 240.51543624161076 94.61476510067114Q238.81879194630872 98.93154362416107 238.81879194630872 103.95704697986577Q238.81879194630872 109.0255033557047 240.51543624161076 113.36375838926175Q242.21208053691277 117.7020134228188 245.3046979865772 120.94496644295302Q248.3973154362416 124.18791946308725 252.58523489932884 125.99194630872483Q256.7731543624161 127.79597315436241 261.71275167785234 127.79597315436241Z" style="animation-name:harf; animation-duration:.55s; animation-delay:4.15s"/>
+      <path class="harf anim" d="M316.34899328859063 136.0V72.0H325.7986577181208L349.8093959731544 105.33154362416107H345.1275167785235L368.751677852349 72.0H378.2013422818792V136.0H368.1073825503356V83.98389261744967L371.8872483221477 85.01476510067114L347.79060402684564 117.95973154362416H346.7597315436242L323.13557046979867 85.01476510067114L326.44295302013427 83.98389261744967V136.0Z" style="animation-name:harf; animation-duration:.55s; animation-delay:4.22s"/>
+      <path class="harf anim" d="M418.7489932885906 136.0 396.06979865771814 72.0H406.9369127516778L425.4926174496644 126.63624161073825H423.344966442953L441.8577181208054 72.0H452.7677852348993L430.0885906040268 136.0Z" style="animation-name:harf; animation-duration:.55s; animation-delay:4.29s"/>
+      <path class="harf anim" d="M470.63624161073824 136.0V72.0H480.7302013422819V136.0Z" style="animation-name:harf; animation-duration:.55s; animation-delay:4.36s"/>
+      <path class="harf anim" d="M504.31140939597316 136.0V72.0H514.4053691275168V126.97986577181209H542.1100671140939V136.0Z" style="animation-name:harf; animation-duration:.55s; animation-delay:4.43s"/>
+      <path class="harf anim" d="M555.2536912751679 136.0 577.7610738255034 72.0H590.303355704698L612.8107382550336 136.0H601.9436241610739L597.0469798657718 121.65369127516779H571.0174496644296L566.0778523489934 136.0ZM573.9812080536913 112.63355704697986H593.9973154362417L582.6147651006712 79.13020134228188H585.4496644295302Z" style="animation-name:harf; animation-duration:.55s; animation-delay:4.50s"/>
+  </svg>
+  <div class="amblem anim" style="animation-name:yerles; animation-duration:.9s; animation-delay:3.65s; animation-timing-function:cubic-bezier(.65,0,.25,1)">
+    <svg class="anim" viewBox="0 0 200 200" style="animation-name:otur; animation-duration:.45s; animation-delay:3.05s">
+      <defs><clipPath id="baslik-kirp"><rect class="anim" x="0" y="0" width="200" height="54" style="animation-name:baslik; animation-duration:.45s; animation-delay:.75s"/></clipPath></defs>
+      <g class="anim" style="animation-name:pop; animation-duration:.6s; animation-delay:.2s">
+        <path fill="var(--zemin-marka)" fill-rule="evenodd" d="M64.00 14.00H136.00A54.00 54.00 0 0 1 190.00 68.00V136.00A54.00 54.00 0 0 1 136.00 190.00H64.00A54.00 54.00 0 0 1 10.00 136.00V68.00A54.00 54.00 0 0 1 64.00 14.00zM70.00 35.00a8 8 0 1 0 -16 0a8 8 0 1 0 16 0zM146.00 35.00a8 8 0 1 0 -16 0a8 8 0 1 0 16 0z"/>
+        <path clip-path="url(#baslik-kirp)" fill="var(--vurgu)" fill-rule="evenodd" d="M64.00 14.00H136.00A54.00 54.00 0 0 1 190.00 68.00V136.00A54.00 54.00 0 0 1 136.00 190.00H64.00A54.00 54.00 0 0 1 10.00 136.00V68.00A54.00 54.00 0 0 1 64.00 14.00zM70.00 35.00a8 8 0 1 0 -16 0a8 8 0 1 0 16 0zM146.00 35.00a8 8 0 1 0 -16 0a8 8 0 1 0 16 0z"/>
+      </g>
+      <circle class="anim" fill="var(--zemin-yukseltilmis)" cx="100" cy="120" r="54" style="animation-name:kadran; animation-duration:.5s; animation-delay:1.25s"/>
+      <circle class="anim" fill="none" stroke="var(--petrol-200)" stroke-width="45" cx="100" cy="120" r="22.5" pathLength="100" style="animation-name:ceyrek; animation-duration:.6s; animation-delay:1.75s; animation-timing-function:cubic-bezier(.4,0,.2,1)"/>
+      <path class="anim" fill="none" stroke="var(--zemin-marka)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" d="M79.86 115.86L94.00 130.00L119.71 99.36" style="animation-name:ibre; animation-duration:.55s; animation-delay:2.35s; animation-timing-function:cubic-bezier(.5,0,.2,1)"/>
+      <circle class="anim" fill="var(--vurgu)" cx="94" cy="130" r="5" style="animation-name:nokta; animation-duration:.4s; animation-delay:2.85s"/>
+    </svg>
+  </div>
+</div>
+
+<p class="slogan anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:4.8s">Her randevu tek yerde.</p>
+<div class="serit">
+  <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:5.4s"></span>
+  <span class="anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:5.48s"></span>
+  <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:5.56s"></span>
+  <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:5.64s"></span>
+  <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:5.72s"></span>
+</div>
+<p class="yakinda anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:6.0s"><strong>Yakında</strong> · omvila.com.tr</p>
+
+</body>
+</html>

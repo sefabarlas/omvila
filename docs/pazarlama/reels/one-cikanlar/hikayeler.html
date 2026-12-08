@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Öne çıkan hikâye kartları</title>
+<!-- Her kart 1080×1920. Hikâye güvenli alanı: üstte ~250 px (ilerleme çubuğu, ad), altta ~300 px (yanıt çubuğu).
+     "Yakında" kartlarında alttaki boşluğa Instagram'ın bağlantı çıkartması (omvila.com.tr) konur.
+     Üretim: node docs/pazarlama/reels/one-cikanlar/uret.mjs → <id>.png -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin-ikincil); color: var(--metin); }
+  .kart { position: relative; width: 1080px; height: 1920px; background: var(--zemin); overflow: hidden; }
+  .ust { position: absolute; left: 90px; right: 90px; top: 300px; display: flex; justify-content: space-between; align-items: center; }
+  .ust span { font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust img { height: 46px; display: block; }
+  .govde { position: absolute; left: 90px; right: 90px; top: 400px; }
+  h1 { font-size: 96px; line-height: 104px; font-weight: 700; letter-spacing: -0.025em; }
+  h1 em { font-style: normal; color: var(--marka); }
+  .metin { font-size: 46px; line-height: 64px; color: var(--metin-ikincil); margin-top: 44px; }
+  .metin b { color: var(--metin); font-weight: 600; }
+  .yanit { font-size: 120px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--marka); margin-top: 70px; }
+  .liste { list-style: none; margin-top: 64px; display: flex; flex-direction: column; gap: 22px; }
+  .liste li { display: flex; align-items: center; gap: 28px; padding: 30px 36px; background: var(--zemin-yukseltilmis); border: 2px solid var(--cizgi); border-radius: 28px; font-size: 42px; font-weight: 600; }
+  .liste li small { display: block; font-size: 32px; font-weight: 500; color: var(--metin-ikincil); margin-top: 4px; }
+  .liste .no { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--zemin-marka); color: var(--metin-ters); display: grid; place-items: center; font-size: 32px; font-weight: 700; }
+  .ciplar { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 64px; }
+  .ciplar span { padding: 22px 36px; border-radius: 999px; background: var(--zemin-marka-yumusak); color: var(--marka); font-size: 42px; font-weight: 600; }
+  .ciplar .vu { background: var(--zemin-vurgu-yumusak); color: var(--blok-vurgu); }
+  .amblem { position: absolute; right: 90px; bottom: 380px; width: 260px; height: 260px; }
+  .serit { display: flex; gap: 14px; margin-top: 70px; }
+  .serit i { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+  .koyu { background: var(--zemin-marka); color: var(--metin-ters); }
+  .koyu .govde { top: 560px; }
+  .koyu h1 { font-size: 112px; line-height: 120px; }
+  .koyu .metin { color: var(--petrol-100); }
+  .koyu .adres { font-size: 52px; font-weight: 700; margin-top: 60px; }
+</style>
+</head>
+<body>
+
+<!-- OMVILA nedir -->
+<section class="kart" id="omvila-nedir-1">
+  <header class="ust"><span>OMVILA nedir?</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Randevuyla çalışan işletmeler için <em>randevu ve salon yönetimi.</em></h1>
+    <p class="metin">Online randevu, hatırlatma, kapora, bekleme listesi ve takvim. Hepsi tek yerde.</p>
+  </div>
+  <img class="amblem" src="../../../../packages/design-tokens/assets/logos/omvila-amblem.svg" alt="">
+</section>
+
+<section class="kart" id="omvila-nedir-2">
+  <header class="ust"><span>Müşteriniz için</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Randevu, <em>dört adımda.</em></h1>
+    <p class="metin">Bağlantınızdan ya da QR kartınızdan. Üyelik ve şifre yok.</p>
+    <ul class="liste">
+      <li><span class="no">1</span><span>Hizmeti seçer</span></li>
+      <li><span class="no">2</span><span>Personeli seçer<small>ya da “Fark etmez”</small></span></li>
+      <li><span class="no">3</span><span>Saati seçer<small>yalnız boş saatler görünür</small></span></li>
+      <li><span class="no">4</span><span>Telefonla onaylar<small>gelen kodla, şifresiz</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="kart" id="omvila-nedir-3">
+  <header class="ust"><span>İşletmeniz için</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Salonda panel, <em>cepte uygulama.</em></h1>
+    <p class="metin">Takvim, müşteriler ve kasa bilgisayarda; günün akışı OMVILA İşletme uygulamasında.</p>
+    <div class="ciplar">
+      <span>Takvim</span><span>Müşteri kartı</span><span class="vu">Kapora</span><span>Hatırlatma</span>
+      <span>Bekleme listesi</span><span>Kapıda sıra</span><span class="vu">Kasa</span><span>Paketler</span><span>Prim</span><span>Raporlar</span>
+    </div>
+  </div>
+</section>
+
+<section class="kart koyu" id="yakinda">
+  <header class="ust"><span style="color:var(--mercan-300)">Yakında</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Her randevu<br>tek yerde.</h1>
+    <p class="metin">Açılışta ilk siz haber alın.</p>
+    <div class="serit"><i class="on"></i><i></i><i class="on"></i><i class="vu"></i><i class="on"></i></div>
+    <p class="adres">omvila.com.tr</p>
+  </div>
+</section>
+
+<!-- Soru-cevap -->
+<section class="kart" id="soru-cevap-1">
+  <header class="ust"><span>Soru-cevap</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>OMVILA ödeme alır&nbsp;mı?</h1>
+    <p class="yanit">Hayır.</p>
+    <p class="metin">Kapora, müşterinin havalesiyle <b>doğrudan sizin hesabınıza</b> geçer. Havale gelince “Kapora geldi” dersiniz, randevu onaylanır. OMVILA ödemeye aracılık etmez, komisyon almaz.</p>
+  </div>
+</section>
+
+<section class="kart" id="soru-cevap-2">
+  <header class="ust"><span>Soru-cevap</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Müşterinin üye olması gerekir&nbsp;mi?</h1>
+    <p class="yanit">Hayır.</p>
+    <p class="metin">Bağlantınızı ya da QR kartınızı açar, adını ve telefonunu yazar. Telefonuna gelen kodla doğrulanır; <b>şifre ve uygulama gerekmez.</b></p>
+  </div>
+</section>
+
+<section class="kart" id="soru-cevap-3">
+  <header class="ust"><span>Soru-cevap</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Müşteri randevusunu unutursa?</h1>
+    <p class="yanit">Hatırlatılır.</p>
+    <p class="metin">Randevudan <b>1 gün ve 2 saat önce</b> SMS kendiliğinden gider; uygulaması olan müşteriye bildirim olarak. Zamanları siz değiştirebilirsiniz.</p>
+  </div>
+</section>
+
+<section class="kart" id="soru-cevap-4">
+  <header class="ust"><span>Soru-cevap</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Müşteri listesi kimin?</h1>
+    <p class="yanit">Sizin.</p>
+    <p class="metin">Müşteri bilgileri yalnız sizin işletmenizde görünür; başka bir işletme göremez. Listenizi istediğiniz zaman <b>CSV olarak dışa aktarırsınız.</b></p>
+  </div>
+</section>
+
+<!-- Kimin için -->
+<section class="kart" id="kimin-icin-1">
+  <header class="ust"><span>Kimin için?</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Randevuyla çalışan <em>her işletme.</em></h1>
+    <div class="ciplar">
+      <span>Berber</span><span>Kuaför</span><span>Güzellik salonu</span><span>Spa</span><span>Diyetisyen</span>
+    </div>
+    <p class="metin">Hizmetlerinizi, sürelerini ve fiyatlarını siz tanımlarsınız; takvim işinize göre şekillenir.</p>
+  </div>
+</section>
+
+<section class="kart" id="kimin-icin-2">
+  <header class="ust"><span>Kimin için?</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></header>
+  <div class="govde">
+    <h1>Tek başınıza da, <em>ekiple de.</em></h1>
+    <ul class="liste">
+      <li><span>Her personelin kendi takvimi<small>müşteri istediği kişiyi seçer</small></span></li>
+      <li><span>Roller ve yetkiler<small>personel yalnız kendi işini görür</small></span></li>
+      <li><span>Birden çok şube<small>müşteri gideceği şubeyi seçer</small></span></li>
+      <li><span>Prim<small>ay sonunda kendiliğinden hesaplanır</small></span></li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

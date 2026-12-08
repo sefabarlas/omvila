@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels · Kimin için</title>
+<!-- 1080×1920, 10,5 sn; sesi efekt.py üretir. Başlığın ilk satırı işletme türleri arasında döner, her türle günün
+     takvimine bir randevu düşer; sonra "Randevuyla çalışan her işletme için." ve kapanış perdesi.
+     Simge yok (marka iletişiminde sektör simgesi kullanılmaz); yalnız metin. Güvenli alan: üst ~220, alt ~380 px. -->
+<meta name="kapak" content="6.4">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin); color: var(--metin); position: relative; }
+  .sahne { position: absolute; inset: 0; }
+  .ust { position: absolute; left: 90px; right: 90px; top: 340px; display: flex; justify-content: space-between; align-items: center; }
+  .ust-etiket { font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust img { height: 46px; display: block; }
+  .baslik { position: absolute; left: 90px; right: 90px; top: 408px; font-size: 92px; line-height: 100px; font-weight: 700; letter-spacing: -0.025em; }
+  .baslik > span { display: block; }
+  .tur { position: relative; height: 100px; }
+  .tur span { position: absolute; left: 0; top: 0; white-space: nowrap; color: var(--marka); }
+  .marka { color: var(--marka); }
+
+  @keyframes yuksel { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+  @keyframes cik { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-80px); } }
+  @keyframes don { 0% { opacity: 0; transform: translateY(70px); } 22% { opacity: 1; transform: none; } 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-70px); } }
+  @keyframes kartGir { from { opacity: 0; transform: translateY(70px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes perde { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+  .don { animation: don 1s cubic-bezier(.3,.7,.3,1) both; }
+
+  /* Günün takvimi: beş randevu, her biri başka bir işletme türünden. */
+  .gun { position: absolute; left: 90px; right: 90px; top: 690px; display: flex; flex-direction: column; gap: 18px; }
+  .kart { display: grid; grid-template-columns: 150px 1fr auto; align-items: center; gap: 28px; height: 150px; padding: 0 36px; background: var(--zemin-yukseltilmis); border: 2px solid var(--cizgi); border-radius: 28px; }
+  .kart .saat { font-size: 48px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .kart .hizmet { font-size: 38px; font-weight: 600; line-height: 46px; }
+  .kart .sure { display: block; font-size: 30px; font-weight: 500; color: var(--metin-ikincil); }
+  .kart .tur-adi { font-size: 28px; font-weight: 600; padding: 10px 22px; border-radius: 999px; background: var(--zemin-marka-yumusak); color: var(--marka); white-space: nowrap; }
+
+  .s1 { animation: cik .45s cubic-bezier(.5,0,.8,.3) 5.15s both; }
+
+  /* Kapanış */
+  .s3 { background: var(--zemin-marka); color: var(--metin-ters); animation: perde .6s cubic-bezier(.7,0,.2,1) 7.6s both; display: flex; flex-direction: column; justify-content: center; padding: 0 100px 200px; }
+  .s3 .buyuk { font-size: 104px; line-height: 112px; font-weight: 700; letter-spacing: -0.025em; }
+  .s3 .adres { font-size: 48px; font-weight: 600; margin-top: 90px; color: var(--petrol-100); }
+  .s3 .adres strong { color: var(--metin-ters); font-weight: 700; }
+  .serit { display: flex; gap: 14px; margin-top: 60px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); transform-origin: left; }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <span class="ust-etiket">Kimin için</span>
+  <img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA">
+</header>
+
+<!-- 1 · 0–5,6 sn: türler döner -->
+<section class="sahne s1">
+  <h1 class="baslik">
+    <span class="tur">
+      <span class="don" style="animation-delay:.3s">Berberler</span>
+      <span class="don" style="animation-delay:1.3s">Kuaförler</span>
+      <span class="don" style="animation-delay:2.3s">Güzellik salonları</span>
+      <span class="don" style="animation-delay:3.3s">Spalar</span>
+      <span class="don" style="animation-delay:4.3s; animation-name:yuksel; animation-duration:.6s">Diyetisyenler</span>
+    </span>
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:.45s">için.</span>
+  </h1>
+</section>
+
+<!-- 2 · 5,4 sn: hepsi -->
+<h1 class="baslik">
+  <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:5.45s">Randevuyla çalışan</span>
+  <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:5.95s">her işletme için.</span>
+</h1>
+
+<div class="gun">
+  <div class="kart anim" style="animation-name:kartGir; animation-duration:.55s; animation-delay:.5s">
+    <span class="saat">09:30</span><span class="hizmet">Sakal ve kesim<span class="sure">30 dk</span></span><span class="tur-adi">Berber</span>
+  </div>
+  <div class="kart anim" style="animation-name:kartGir; animation-duration:.55s; animation-delay:1.5s">
+    <span class="saat">10:30</span><span class="hizmet">Fön ve boya<span class="sure">90 dk</span></span><span class="tur-adi">Kuaför</span>
+  </div>
+  <div class="kart anim" style="animation-name:kartGir; animation-duration:.55s; animation-delay:2.5s">
+    <span class="saat">12:30</span><span class="hizmet">Kaş ve kirpik<span class="sure">30 dk</span></span><span class="tur-adi">Güzellik salonu</span>
+  </div>
+  <div class="kart anim" style="animation-name:kartGir; animation-duration:.55s; animation-delay:3.5s">
+    <span class="saat">14:00</span><span class="hizmet">Masaj<span class="sure">60 dk</span></span><span class="tur-adi">Spa</span>
+  </div>
+  <div class="kart anim" style="animation-name:kartGir; animation-duration:.55s; animation-delay:4.5s">
+    <span class="saat">16:00</span><span class="hizmet">Beslenme danışmanlığı<span class="sure">45 dk</span></span><span class="tur-adi">Diyetisyen</span>
+  </div>
+</div>
+
+<!-- 3 · 7,6 sn: kapanış -->
+<section class="sahne s3">
+  <img class="anim" src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA" style="height:96px; align-self:flex-start; margin-bottom:110px; animation-name:belir; animation-duration:.5s; animation-delay:7.9s">
+  <p class="buyuk anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:8.1s">Her randevu<br>tek yerde.</p>
+  <div class="serit">
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.6s"></span>
+    <span class="anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.68s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.76s"></span>
+    <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.84s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.92s"></span>
+  </div>
+  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:9.0s"><strong>Yakında</strong> · omvila.com.tr</p>
+</section>
+
+</body>
+</html>
