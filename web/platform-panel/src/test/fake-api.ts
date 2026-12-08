@@ -204,7 +204,7 @@ export const brandDetailFixture: Schemas['AdminBrandDetail'] = {
 };
 
 export interface FakeApiOptions {
-  /** Sekmede yenileme jetonu var mı (sayfa yenilendiğinde oturum sürer mi). */
+  /** Tarayıcıda yenileme çerezi var mı (sayfa yenilendiğinde oturum sürer mi). Giriş koyar, çıkış siler. */
   signedIn?: boolean;
   session?: AdminSession;
   verify?: 'ok' | 'otp_invalid';
@@ -232,6 +232,7 @@ const problem = (status: number, code: string, meta: Record<string, unknown> = {
   json(status, { type: 'about:blank', title: code, status, code, meta });
 
 export function fakeFetch({
+  signedIn = true,
   session = sessionFixture(),
   verify = 'ok',
   calls = {},
@@ -246,6 +247,9 @@ export function fakeFetch({
     const url = new URL(request.url);
     const path = url.pathname;
     const key = `${request.method} ${path}`;
+    if (path.startsWith('/api/v1/admin/auth/') && request.credentials === 'include') {
+      (calls[`${key} credentials`] ??= []).push(request.headers.get('X-Requested-With'));
+    }
     if (request.method !== 'GET') {
       const ifMatch = request.headers.get('If-Match');
       if (ifMatch !== null) {
@@ -276,25 +280,21 @@ export function fakeFetch({
           phoneMasked: '0532 *** ** 20',
         });
       case 'POST /api/v1/admin/auth/otp/verify':
-        return verify === 'ok'
-          ? json(200, {
-              accessToken: 'erisim-1',
-              expiresInSeconds: 900,
-              refreshToken: 'yenileme-1',
-            })
-          : problem(422, 'otp_invalid', { attemptsLeft: 4 });
+        if (verify !== 'ok') {
+          return problem(422, 'otp_invalid', { attemptsLeft: 4 });
+        }
+
+        // Sunucu yenileme çerezini koyar; gövdede yenileme jetonu yok.
+        signedIn = true;
+        return json(200, { accessToken: 'erisim-1', expiresInSeconds: 900 });
       case 'POST /api/v1/admin/auth/logout':
+        // Sunucu yenileme çerezini siler: sonraki yenileme 401.
+        signedIn = false;
         return new Response(null, { status: 204 });
-      case 'POST /api/v1/admin/auth/refresh': {
-        const body = (await request.clone().json()) as { refreshToken?: string };
-        return body.refreshToken
-          ? json(200, {
-              accessToken: 'erisim-2',
-              expiresInSeconds: 900,
-              refreshToken: 'yenileme-2',
-            })
+      case 'POST /api/v1/admin/auth/refresh':
+        return signedIn
+          ? json(200, { accessToken: 'erisim-2', expiresInSeconds: 900 })
           : problem(401, 'unauthorized');
-      }
       case 'GET /api/v1/admin/session':
         return json(200, session);
       case 'GET /api/v1/admin/overview':

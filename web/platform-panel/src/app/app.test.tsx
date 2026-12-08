@@ -7,7 +7,7 @@ import { menuEntries, visibleMenu } from './menu';
 import { toSessionApi } from './session';
 import { sessionFixture } from '@/test/fake-api';
 
-// Kural: K2 (telefon + SMS kodu, kayıt yok), T-116 (1) (yenileme jetonu gövdede, sekme ömrü: sessionStorage), roller
+// Kural: K2 (telefon + SMS kodu, kayıt yok), A3 bulgu 16 (yenileme jetonu HttpOnly çerezde, betik görmez), roller
 // (roller-yetkiler.md § Platform rolleri), kenar menü (platform-paneli/Main), 403/404.
 afterEach(() => {
   cleanup();
@@ -25,14 +25,17 @@ async function signIn() {
 }
 
 describe('giriş ve oturum', () => {
-  it('oturum yoksa girişe yönlenir; kodla girince jetonlar saklanır ve panel açılır', async () => {
+  it('oturum yoksa girişe yönlenir; kodla girince erişim jetonu bellekte, yenileme jetonu hiçbir depoda değil', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/markalar', { signedIn: false, calls });
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Platform paneline giriş' }),
     ).toBeTruthy();
-    // Yenileme jetonu yoksa yenileme ucu çağrılmaz.
-    expect(calls['/api/v1/admin/auth/refresh']).toBeUndefined();
+    // Çerez yoksa yenileme 401 döner; giriş ekranı kalır. Her yenileme çerezli ve CSRF başlıklı.
+    expect(calls['POST /api/v1/admin/auth/refresh credentials']?.length).toBeGreaterThan(0);
+    expect(new Set(calls['POST /api/v1/admin/auth/refresh credentials'])).toEqual(
+      new Set(['XMLHttpRequest']),
+    );
     await signIn();
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Markalar' })).toBeTruthy();
@@ -41,23 +44,29 @@ describe('giriş ve oturum', () => {
       otpId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa001',
       code: '482193',
     });
+    expect(calls['POST /api/v1/admin/auth/otp/verify credentials']).toHaveLength(1);
     expect(auth.getToken()).toBe('erisim-1');
-    expect(sessionStorage.getItem('omvila.platform.yenileme')).toBe('yenileme-1');
+    expect(sessionStorage.length).toBe(0);
     expect(localStorage.getItem('omvila.platform.yenileme')).toBeNull();
   });
 
-  it('"Oturumu kapat" yenileme jetonunu sunucuda iptal eder, sekmeden siler ve girişe döner', async () => {
+  it('"Oturumu kapat" çerezle sunucuda iptal eder ve girişe döner; yenileme artık oturum açmaz', async () => {
     const calls: Record<string, unknown[]> = {};
-    renderApp('/', { calls });
+    const { router } = renderApp('/', { calls });
     const nav = await screen.findByRole('navigation', { name: 'Ana menü' });
     await userEvent.click(within(nav).getByRole('button', { name: 'Profil menüsü' }));
     await userEvent.click(screen.getByRole('menuitem', { name: 'Oturumu kapat' }));
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Platform paneline giriş' }),
     ).toBeTruthy();
-    expect(calls['/api/v1/admin/auth/logout']?.[0]).toEqual({ refreshToken: 'yenileme-2' });
+    expect(calls['POST /api/v1/admin/auth/logout credentials']).toEqual(['XMLHttpRequest']);
+    expect(calls['/api/v1/admin/auth/logout']?.[0]).toBeNull();
     expect(auth.getToken()).toBeNull();
-    expect(sessionStorage.getItem('omvila.platform.yenileme')).toBeNull();
+
+    await router.navigate({ to: '/markalar' });
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Platform paneline giriş' }),
+    ).toBeTruthy();
   });
 
   it('hatalı kod kalan denemeyi yazar', async () => {
@@ -66,12 +75,13 @@ describe('giriş ve oturum', () => {
     expect(await screen.findByText('Kod hatalı. 4 deneme hakkınız kaldı.')).toBeTruthy();
   });
 
-  it('sayfa yenilenince sekmedeki yenileme jetonuyla oturum sürer (rotation)', async () => {
+  it('sayfa yenilenince yenileme çereziyle oturum sürer', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/', { calls });
     expect(await screen.findByRole('heading', { level: 1, name: 'Platform' })).toBeTruthy();
-    expect(calls['/api/v1/admin/auth/refresh']?.[0]).toEqual({ refreshToken: 'yenileme-0' });
-    expect(sessionStorage.getItem('omvila.platform.yenileme')).toBe('yenileme-2');
+    expect(calls['POST /api/v1/admin/auth/refresh credentials']).toEqual(['XMLHttpRequest']);
+    expect(calls['/api/v1/admin/auth/refresh']?.[0]).toBeNull();
+    expect(auth.getToken()).toBe('erisim-2');
   });
 });
 

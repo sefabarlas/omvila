@@ -64,7 +64,7 @@ export function LoginScreen({ redirectTo }: { redirectTo: string | undefined }) 
     const result = await unwrap(
       api.POST('/api/v1/admin/auth/otp/verify', { body: { otpId: active.otpId, code } }),
     );
-    auth.setTokens(result.accessToken, result.refreshToken);
+    auth.setToken(result.accessToken);
     await queryClient.invalidateQueries({ queryKey: queryKeys.session() });
     await navigate({ to: safeRedirect(redirectTo) });
   };
