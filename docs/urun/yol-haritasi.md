@@ -13,10 +13,10 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 
 | # | İş | Neden | Bağımlılık | Büyüklük | Durum |
 |---|---|---|---|---|---|
-| A1 | Canlı ortam: compose, gizli değer yönetimi, dağıtım akışı, yedekleme ve geri yükleme provası | Test sunucusu var; canlı ayrı anahtarlarla ve yedekli olmalı | Barındırma kararı (T-07; yurt içi veri merkezi karşılaştırması bu işin ilk adımı) | O | Öneri |
-| A2 | İzleme ve hata takibi (T-10) | Canlıda sorunu kullanıcıdan önce görmek | A1 | K | Öneri |
+| A1 | Canlı ortam: compose, gizli değer yönetimi, dağıtım akışı, yedekleme ve geri yükleme provası | Test sunucusu var; canlı ayrı anahtarlarla ve yedekli olmalı | Barındırma kararı (T-07) | O | Barındırma kararı verildi ([ADR-0011](../mimari/adr/0011-barindirma.md), 2026-12-08); uygulama planı [canli-ortam.md](../mimari/canli-ortam.md), sağlayıcılar seçildi (Burtinet + sunucu.com.tr S3), satın alma bekliyor |
+| A2 | İzleme ve hata takibi (T-10) | Canlıda sorunu kullanıcıdan önce görmek | A1 | K | Öneri; hedef kendi sunucumuzda (ADR-0011) |
 | A3 | Güvenlik gözden geçirmesi (OWASP listesi) ve yük testi (müsaitlik, rezervasyon) | Açılışta salonların verisi ve takvimi güvende olmalı | — | O | Bitti ([a3-guvenlik-ve-yuk.md](../mimari/a3-guvenlik-ve-yuk.md)) |
-| A4 | KVKK veri envanteri ve VERBİS hazırlığı | Yasal yükümlülük | Hukuk metinleri (H-01…H-05) | K | Öneri |
+| A4 | KVKK veri envanteri ve VERBİS hazırlığı | Yasal yükümlülük | Hukuk metinleri (H-01…H-05) | K | Bitti ([hukuk/kisisel-veri-envanteri.md](../hukuk/kisisel-veri-envanteri.md); VERBİS kaydı bugün zorunlu değil, T-169; hukukçu incelemesi H-02, H-03 ile; eksik tedbirler ayrı iş) |
 | A5 | SMS sağlayıcısı ön hazırlığı: iki adayın karşılaştırması, adaptörün ayar arkasında yazılması | Hesap açılınca yalnız anahtar girilsin (T-03) | Sağlayıcı seçimi; deneme hesap açılınca | O | Öneri |
 | A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Öneri |
 | A7 | Salon sahipleriyle prototip testi (3–4 salon, birkaç müşteri) | Ürünün en büyük bilinmeyeni; Faz B ve C'nin sırasını belirler | Test sunucusu ve demo verisi (hazır) | — | Öneri |
@@ -27,7 +27,7 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 
 | # | İş | Neden | Bağımlılık | Büyüklük | Durum |
 |---|---|---|---|---|---|
-| B1 | **Marka logosu yükleme** ve ortak dosya altyapısı (`IFileStorage`, S3 uyumlu; T-08) | Tasarımda "Logo yükle" var, uç yok (T-12); `Brand.LogoUrl` modelde. Kurallar: ≤ 2 MB, resim yeniden kodlanır, ayrı alan adından sunulur (guvenlik-kvkk.md) | Canlı depolama yeri T-07'ye bağlı; geliştirme yerelde S3 uyumlu depoyla | K | Uygulandı (T-159) |
+| B1 | **Marka logosu yükleme** ve ortak dosya altyapısı (`IFileStorage`, S3 uyumlu; T-08) | Tasarımda "Logo yükle" var, uç yok (T-12); `Brand.LogoUrl` modelde. Kurallar: ≤ 2 MB, resim yeniden kodlanır, ayrı alan adından sunulur (guvenlik-kvkk.md) | Canlı depolama yeri: yurt içi S3 uyumlu depo (ADR-0011); S3 uygulaması A1'de | K | Uygulandı (T-159) |
 | B2 | **Personel fotoğrafı** | Rezervasyon sayfasında personel seçimi ve takvimde baş harf avatarı yerine fotoğraf; müşteri kimi seçtiğini görür | B1, tasarım | K | Uygulandı (T-160) |
 | B3 | **Salon galerisi** | Rezervasyon sayfasındaki salon kartında salonun ve işlerinin fotoğrafları. Salonun kendi bağlantısında gösterilir; keşif değildir (kural 2) | B1, tasarım | O | Uygulandı (T-165) |
 | B4 | Panelden eklenen randevuya kapora (S-08) | Telefonla randevu alan salon da kapora istiyor; kapora altyapısı hazır | Tasarım | O | Uygulandı (T-161) |

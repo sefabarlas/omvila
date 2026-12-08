@@ -9,7 +9,7 @@
 | Development | Geliştiricinin bilgisayarı (`docker compose up -d`, `--role=all`) | Demo verisi (`--role=seed`) | Sahte; metin konsolda |
 | Testing | Otomatik testler (WebApplicationFactory, Testcontainers) | Test başına | Sahte |
 | Staging | Bu belge: tek sunucu, Docker Compose | Demo verisi; gerçek kişi yok | Sahte (`Staging__AllowFakeProviders=true`); metin yalnız SMS günlüğü sayfasında |
-| Production | Henüz yok (barındırma T-07) | Gerçek | Gerçek sağlayıcı; sahte sağlayıcı hiçbir ayarla açılmaz |
+| Production | Henüz yok; yurt içi VDS kararı ve plan: [canli-ortam.md](canli-ortam.md) (T-07) | Gerçek | Gerçek sağlayıcı; sahte sağlayıcı hiçbir ayarla açılmaz |
 
 ## Adresler
 
@@ -66,7 +66,7 @@ Tarayıcı güvenlik başlıklarını kenardaki Caddy verir ([`deploy/staging/Ca
 - Güvenlik duvarı (ufw): yalnız 22, 80, 443 (tcp ve udp).
 - Docker Engine 29 ve Compose v5, resmi Docker deposundan.
 - Hostinger'ın ücretsiz haftalık yedeği açık; ücretli günlük yedek alınmadı (veritabanı yedeği aşağıda).
-- Canlı barındırma ayrı karardır (T-07); test ortamı gerçek kişi verisi taşımadığından ona bağlı değildir.
+- Canlı barındırma ayrı sunucudadır (yurt içi; T-07, [canli-ortam.md](canli-ortam.md)); test ortamı gerçek kişi verisi taşımadığından ona bağlı değildir.
 
 Sunucudaki düzen:
 
