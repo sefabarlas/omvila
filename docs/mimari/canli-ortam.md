@@ -16,8 +16,20 @@ Barındırma kararı: [ADR-0011](adr/0011-barindirma.md) (T-07). Bu belge yol ha
 Her adım ayrı PR'dır. Sağlayıcı ve satın alma adımları ürün sahibinindir; ödeme ve hesap açma ajanlarca yapılmaz.
 
 ### 1. Sağlayıcı seçimi ve satın alma (ürün sahibi)
-- **Sunucu:** yurt içi veri merkezi (tercihen İstanbul), KVM, 4 vCPU, 8 GB bellek, en az 100 GB NVMe, sabit IPv4, anlık görüntü imkânı, şahıs adına TL e-arşiv fatura. Aday 2–3 sağlayıcının güncel sipariş sayfası karşılaştırılır; seçilen firma ve paket buraya yazılır.
-- **Nesne deposu:** sunucudan farklı bir yurt içi firmanın S3 uyumlu deposu (ör. Narbulut NOSS). Ölçüt: S3 API (imzalı istek, çok parçalı yükleme), mümkünse kova sürümleme ve nesne kilidi, TL fatura. İki kova: `omvila-prod-files` (dosyalar) ve `omvila-prod-backup` (yedekler); her biri için ayrı, yalnız o kovaya yetkili erişim anahtarı.
+Seçim 2026-12-08'de yapıldı (fiyatlar o günkü sipariş sayfalarından, KDV hariç; satın almadan önce yeniden bakılır):
+
+| Ne | Firma ve paket | Yer | Fiyat | Neden |
+|---|---|---|---|---|
+| Sunucu | **Burtinet VPS-3**: 4 vCPU, 8 GB, 80 GB NVMe, KVM | İstanbul, Mars veri merkezi (Tier III) | Aylık $26,40; yıllıkta $20,70/ay | KVM, %99,9 SLA, e-Arşiv fatura; Verinox (₺395) daha ucuzdu ama firma bilgisi doğrulanamadı |
+| Nesne deposu | **sunucu.com.tr Nesne Depolama**, 100 GB paket, `tr-ist-1` | İstanbul, Star of Bosphorus (Tier III); bölgede 3 kopya | ₺357/ay; yıllıkta 10 ay öder, 12 ay kullanırsınız | S3 (SigV4), sürümleme, nesne kilidi (Governance), TL fiyat; sunucudan farklı firma ve veri merkezi |
+
+Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödemede).
+
+- **Disk:** 80 GB başlangıç için yeterli: dosyalar nesne deposunda, sunucuda yalnız veritabanı, imajlar ve 7 günlük yerel `pg_dump`. Disk %70'i geçerse (A2 uyarısı) paket büyütülür.
+- **Depo boyutu:** 100 GB; veritabanı yedeği, 14 günlük WAL ve dosyalar bunu aşarsa üst pakete geçilir. Ek indirme trafiği GB başına 0,01 USD.
+- **Satın alma sırası:** ilk ay aylık ödenir; WAL-G yedeği, S3 bağlantısı ve A3 yük testi bu sunucuda denendikten sonra yıllığa geçilir. Performans yetmezse aynı yapı sunucu.com.tr Bulut Sunucu #2'ye (4 vCPU, 8 GB, 120 GB; ₺1.531/ay) taşınır; o durumda nesne deposu başka bir firmaya (ör. CloudRUX) alınır.
+- **Satın almadan önce sorulacaklar:** şahıs adına e-Arşiv fatura; KVKK veri işleyen sözleşmesinin imzalanması (iki firma için de; imzalamayan firma seçilmez, A4 ile birlikte); Burtinet'te vCPU'nun ayrılmış mı paylaşımlı mı olduğu ve SLA belgesi.
+- **Depo düzeni:** iki kova, `omvila-prod-files` (dosyalar, sürümleme açık) ve `omvila-prod-backup` (yedekler, sürümleme ve nesne kilidi açık). Anahtarlar kova başınadır: dosyalar için uygulama anahtarı, yedek kovası için yalnız WAL-G'nin kullandığı anahtar, geri yükleme provası için ayrı okuma anahtarı (sağlayıcı sınırı: kova başına 2, hesapta 4 anahtar). Nesne kilidi Governance kipinde olduğundan kilidi kaldırma yetkisi olan anahtar sunucuya konmaz.
 - **DNS:** Cloudflare'de canlı alt adları (`salon`, `admin`, `r`, `api`, çıplak alan adı ve `www`); test ortamındaki gibi proxy kapalı, sertifikayı Caddy alır. Açılışta `omvila.com.tr` test sunucusundan canlıya geçer (T-153).
 
 ### 2. Canlı compose (`deploy/production/`)
