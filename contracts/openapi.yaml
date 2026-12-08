@@ -6558,9 +6558,9 @@ paths:
       operationId: adminVerifyOtp
       summary: SMS kodunu doğrula, platform oturumu aç
       description: |
-        Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud=admin, platform_role iddiası). Jetonlar gövdede döner:
-        admin yüzeyinin CORS politikası çerez kabul etmez (AllowCredentials: false), bu yüzden yenileme jetonu çerezle değil gövdeyle taşınır.
-        Platform paneli yenileme jetonunu yalnız sekme ömrü boyunca saklar (bellek / sessionStorage); rememberDevice yok sayılır.
+        Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud=admin, platform_role iddiası). Erişim jetonu gövdede döner;
+        yenileme jetonu HttpOnly oturum çerezi omvila_admin_rt olarak döner (Secure; SameSite=Strict; Path=/api/v1/admin/auth), gövdede yer almaz
+        (refreshToken alanı artık doldurulmaz). Çerez tarayıcı kapanınca düşer; rememberDevice yok sayılır.
         Kod hatalıysa 422 otp_invalid (meta.attemptsLeft), süresi dolmuşsa 422 otp_expired. Giriş denetime yazılır.
       requestBody:
         required: true
@@ -6571,6 +6571,10 @@ paths:
       responses:
         '200':
           description: Oturum açıldı
+          headers:
+            Set-Cookie:
+              description: omvila_admin_rt yenileme çerezi (HttpOnly oturum çerezi)
+              schema: { type: string }
           content:
             application/json:
               schema:
@@ -6578,7 +6582,6 @@ paths:
               example:
                 accessToken: ornek-erisim-jetonu
                 expiresInSeconds: 900
-                refreshToken: ornek-yenileme-jetonu
         '400': { $ref: '#/components/responses/BadRequest' }
         '422': { $ref: '#/components/responses/Unprocessable' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
@@ -6589,17 +6592,22 @@ paths:
       operationId: adminRefreshToken
       summary: Erişim jetonunu yenile (platform)
       description: |
-        Yenileme jetonu gövdede gönderilir ve her kullanımda döndürülür (rotation). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir
-        ve 401 unauthorized döner. Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401.
+        Yenileme çerezi omvila_admin_rt otomatik gönderilir; X-Requested-With başlığı zorunludur (CSRF). Gövde yok sayılır.
+        Jeton her kullanımda döndürülür (rotation, yeni çerez). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir
+        ve 401 unauthorized döner (çerez silinir). Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401.
       requestBody:
-        required: true
+        required: false
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/AdminRefreshRequest'
       responses:
         '200':
-          description: Yeni jetonlar (refreshToken her zaman dolu)
+          description: Yeni erişim jetonu (yenileme jetonu çerezde)
+          headers:
+            Set-Cookie:
+              description: Döndürülen omvila_admin_rt yenileme çerezi
+              schema: { type: string }
           content:
             application/json:
               schema:
@@ -6607,7 +6615,6 @@ paths:
               example:
                 accessToken: ornek-erisim-jetonu
                 expiresInSeconds: 900
-                refreshToken: ornek-yeni-yenileme-jetonu
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
@@ -6616,7 +6623,7 @@ paths:
       tags: [admin-auth]
       operationId: adminLogout
       summary: Platform oturumunu kapat
-      description: Gönderilen yenileme jetonunun zinciri iptal edilir.
+      description: Yenileme çerezinin zinciri iptal edilir ve çerez silinir; çerez yoksa kullanıcının bütün platform oturumları kapanır. Gövde yok sayılır.
       security: [ { adminBearer: [] } ]
       requestBody:
         required: false
@@ -11952,18 +11959,17 @@ components:
         phone: { $ref: '#/components/schemas/PhoneInput' }
     AdminAuthResult:
       type: object
-      description: Platform oturumu (aud=admin). Jetonlar gövdede (admin yüzeyi çerez kullanmaz)
-      required: [accessToken, expiresInSeconds, refreshToken]
+      description: Platform oturumu (aud=admin). Erişim jetonu gövdede; yenileme jetonu HttpOnly çerezde (omvila_admin_rt)
+      required: [accessToken, expiresInSeconds]
       properties:
         accessToken: { type: string, description: Erişim jetonu }
         expiresInSeconds: { type: integer, description: Erişim jetonunun ömrü (sn), example: 900 }
-        refreshToken: { type: string, description: Yenileme jetonu (her kullanımda döndürülür) }
+        refreshToken: { type: string, deprecated: true, description: Kullanılmıyor; yenileme jetonu çerezle taşınır }
     AdminRefreshRequest:
       type: object
-      description: Platform jetonu yenileme veya çıkış
-      required: [refreshToken]
+      description: Platform jetonu yenileme veya çıkış (kullanılmıyor; jeton çerezle gelir)
       properties:
-        refreshToken: { type: string, description: Saklanan yenileme jetonu }
+        refreshToken: { type: string, deprecated: true, description: Kullanılmıyor; yok sayılır }
     AdminSession:
       type: object
       description: Platform oturumu

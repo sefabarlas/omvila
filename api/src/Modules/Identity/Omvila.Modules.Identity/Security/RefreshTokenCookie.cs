@@ -4,23 +4,37 @@ using NodaTime;
 namespace Omvila.Modules.Identity.Security;
 
 /// <summary>
-/// Web panelin yenileme çerezi (ADR-0007): HttpOnly; Secure; SameSite=Strict; Path=/api/v1/manage/auth.
-/// "Bu bilgisayarda 30 gün hatırla" işaretliyse kalıcı, değilse oturum çerezi (tarayıcı kapanınca düşer).
+/// Web panellerin yenileme çerezi (ADR-0007): HttpOnly; Secure; SameSite=Strict; yolu yalnız yüzeyin kimlik uçları.
+/// Salon paneli <see cref="Manage"/> (omvila_rt): "Bu bilgisayarda 30 gün hatırla" işaretliyse kalıcı, değilse oturum çerezi.
+/// Platform paneli <see cref="Admin"/> (omvila_admin_rt; A3 bulgu 16): her zaman oturum çerezi (tarayıcı kapanınca düşer).
 /// </summary>
-internal static class RefreshTokenCookie
+internal sealed class RefreshTokenCookie
 {
-    public const string Name = "omvila_rt";
-    public const string Path = "/api/v1/manage/auth";
+    public static readonly RefreshTokenCookie Manage = new("omvila_rt", "/api/v1/manage/auth");
+    public static readonly RefreshTokenCookie Admin = new("omvila_admin_rt", "/api/v1/admin/auth");
 
-    public static void Append(HttpResponse response, IssuedRefreshToken token) =>
+    private RefreshTokenCookie(string name, string path)
+    {
+        Name = name;
+        Path = path;
+    }
+
+    /// <summary>Bilinen bütün yenileme çerezleri (CSRF süzgeci).</summary>
+    public static IReadOnlyList<RefreshTokenCookie> All { get; } = [Manage, Admin];
+
+    public string Name { get; }
+
+    public string Path { get; }
+
+    public void Append(HttpResponse response, IssuedRefreshToken token) =>
         response.Cookies.Append(Name, token.Token, Options(token.RememberDevice ? token.ExpiresUtc.ToDateTimeOffset() : null));
 
-    public static string? Read(HttpRequest request) =>
+    public string? Read(HttpRequest request) =>
         request.Cookies.TryGetValue(Name, out var value) && !string.IsNullOrWhiteSpace(value) ? value : null;
 
-    public static void Delete(HttpResponse response) => response.Cookies.Delete(Name, Options(expires: null));
+    public void Delete(HttpResponse response) => response.Cookies.Delete(Name, Options(expires: null));
 
-    private static CookieOptions Options(DateTimeOffset? expires) => new()
+    private CookieOptions Options(DateTimeOffset? expires) => new()
     {
         HttpOnly = true,
         Secure = true,

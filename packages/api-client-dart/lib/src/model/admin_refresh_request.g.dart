@@ -7,7 +7,9 @@ part of 'admin_refresh_request.dart';
 // **************************************************************************
 
 abstract class _$AdminRefreshRequestCWProxy {
-  AdminRefreshRequest refreshToken(String refreshToken);
+  AdminRefreshRequest refreshToken(
+    @Deprecated('refreshToken has been deprecated') String? refreshToken,
+  );
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -17,7 +19,9 @@ abstract class _$AdminRefreshRequestCWProxy {
   /// ```dart
   /// AdminRefreshRequest(...).copyWith(id: 12, name: "My name")
   /// ```
-  AdminRefreshRequest call({String refreshToken});
+  AdminRefreshRequest call({
+    @Deprecated('refreshToken has been deprecated') String? refreshToken,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -28,8 +32,9 @@ class _$AdminRefreshRequestCWProxyImpl implements _$AdminRefreshRequestCWProxy {
   final AdminRefreshRequest _value;
 
   @override
-  AdminRefreshRequest refreshToken(String refreshToken) =>
-      call(refreshToken: refreshToken);
+  AdminRefreshRequest refreshToken(
+    @Deprecated('refreshToken has been deprecated') String? refreshToken,
+  ) => call(refreshToken: refreshToken);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -41,14 +46,14 @@ class _$AdminRefreshRequestCWProxyImpl implements _$AdminRefreshRequestCWProxy {
   /// ```
   @override
   AdminRefreshRequest call({
+    @Deprecated('refreshToken has been deprecated')
     Object? refreshToken = const $CopyWithPlaceholder(),
   }) {
     return AdminRefreshRequest(
-      refreshToken:
-          refreshToken == const $CopyWithPlaceholder() || refreshToken == null
+      refreshToken: refreshToken == const $CopyWithPlaceholder()
           ? _value.refreshToken
           // ignore: cast_nullable_to_non_nullable
-          : refreshToken as String,
+          : refreshToken as String?,
     );
   }
 }
@@ -67,13 +72,12 @@ extension $AdminRefreshRequestCopyWith on AdminRefreshRequest {
 
 AdminRefreshRequest _$AdminRefreshRequestFromJson(Map<String, dynamic> json) =>
     $checkedCreate('AdminRefreshRequest', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['refreshToken']);
       final val = AdminRefreshRequest(
-        refreshToken: $checkedConvert('refreshToken', (v) => v as String),
+        refreshToken: $checkedConvert('refreshToken', (v) => v as String?),
       );
       return val;
     });
 
 Map<String, dynamic> _$AdminRefreshRequestToJson(
   AdminRefreshRequest instance,
-) => <String, dynamic>{'refreshToken': instance.refreshToken};
+) => <String, dynamic>{'refreshToken': ?instance.refreshToken};

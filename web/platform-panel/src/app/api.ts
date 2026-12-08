@@ -9,32 +9,22 @@ export type AdminPermission = components['schemas']['AdminPermission'];
 export const apiBaseUrl: string =
   (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:4010';
 
-// Admin yüzeyi çerez kullanmaz (AllowCredentials: false); credentials verilmez.
 const webHeaders = { 'X-Client-Type': 'web', 'X-Requested-With': 'XMLHttpRequest' };
 
-/** Saklanan yenileme jetonuyla yeni jeton çifti (rotation); jeton yoksa veya reddedilirse oturum yoktur. */
+/** Yenileme çereziyle yeni erişim jetonu (sunucu çerezi döndürür); başarısızsa oturum yoktur. */
 export async function refreshAccessToken(
   fetcher?: (request: Request) => Promise<Response>,
 ): Promise<boolean> {
-  const refreshToken = auth.getRefreshToken();
-  if (!refreshToken) {
-    return false;
-  }
-
   const client = createAdminClient({
     baseUrl: apiBaseUrl,
     headers: webHeaders,
+    credentials: 'include',
     ...(fetcher ? { fetch: fetcher } : {}),
   });
   try {
-    const { data } = await client.POST('/api/v1/admin/auth/refresh', { body: { refreshToken } });
-    if (!data?.refreshToken) {
-      auth.clear();
-      return false;
-    }
-
-    auth.setTokens(data.accessToken, data.refreshToken);
-    return true;
+    const { data } = await client.POST('/api/v1/admin/auth/refresh', {});
+    auth.setToken(data?.accessToken ?? null);
+    return data !== undefined;
   } catch {
     // Ağ hatası: oturum açılamadı sayılır (giriş ekranı gösterilir).
     auth.clear();
@@ -46,6 +36,7 @@ export function createApi(fetcher?: (request: Request) => Promise<Response>) {
   return createAdminClient({
     baseUrl: apiBaseUrl,
     headers: webHeaders,
+    credentials: 'include',
     getAccessToken: auth.getToken,
     refreshAccessToken: () => refreshAccessToken(fetcher),
     ...(fetcher ? { fetch: fetcher } : {}),

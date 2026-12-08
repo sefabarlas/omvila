@@ -26,7 +26,7 @@ class AdminAuthResult {
 
     required  this.expiresInSeconds,
 
-    required  this.refreshToken,
+     this.refreshToken,
   });
 
       /// Erişim jetonu
@@ -55,16 +55,17 @@ class AdminAuthResult {
 
 
 
-      /// Yenileme jetonu (her kullanımda döndürülür)
+      /// Kullanılmıyor; yenileme jetonu çerezle taşınır
+  @Deprecated('refreshToken has been deprecated')
   @JsonKey(
     
     name: r'refreshToken',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String refreshToken;
+  final String? refreshToken;
 
 
 

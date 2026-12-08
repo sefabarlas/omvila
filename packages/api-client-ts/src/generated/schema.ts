@@ -3819,9 +3819,9 @@ export interface paths {
         put?: never;
         /**
          * SMS kodunu doğrula, platform oturumu aç
-         * @description Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud=admin, platform_role iddiası). Jetonlar gövdede döner:
-         *     admin yüzeyinin CORS politikası çerez kabul etmez (AllowCredentials: false), bu yüzden yenileme jetonu çerezle değil gövdeyle taşınır.
-         *     Platform paneli yenileme jetonunu yalnız sekme ömrü boyunca saklar (bellek / sessionStorage); rememberDevice yok sayılır.
+         * @description Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud=admin, platform_role iddiası). Erişim jetonu gövdede döner;
+         *     yenileme jetonu HttpOnly oturum çerezi omvila_admin_rt olarak döner (Secure; SameSite=Strict; Path=/api/v1/admin/auth), gövdede yer almaz
+         *     (refreshToken alanı artık doldurulmaz). Çerez tarayıcı kapanınca düşer; rememberDevice yok sayılır.
          *     Kod hatalıysa 422 otp_invalid (meta.attemptsLeft), süresi dolmuşsa 422 otp_expired. Giriş denetime yazılır.
          */
         post: operations["adminVerifyOtp"];
@@ -3842,8 +3842,9 @@ export interface paths {
         put?: never;
         /**
          * Erişim jetonunu yenile (platform)
-         * @description Yenileme jetonu gövdede gönderilir ve her kullanımda döndürülür (rotation). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir
-         *     ve 401 unauthorized döner. Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401.
+         * @description Yenileme çerezi omvila_admin_rt otomatik gönderilir; X-Requested-With başlığı zorunludur (CSRF). Gövde yok sayılır.
+         *     Jeton her kullanımda döndürülür (rotation, yeni çerez). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir
+         *     ve 401 unauthorized döner (çerez silinir). Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401.
          */
         post: operations["adminRefreshToken"];
         delete?: never;
@@ -3863,7 +3864,7 @@ export interface paths {
         put?: never;
         /**
          * Platform oturumunu kapat
-         * @description Gönderilen yenileme jetonunun zinciri iptal edilir.
+         * @description Yenileme çerezinin zinciri iptal edilir ve çerez silinir; çerez yoksa kullanıcının bütün platform oturumları kapanır. Gövde yok sayılır.
          */
         post: operations["adminLogout"];
         delete?: never;
@@ -9418,7 +9419,7 @@ export interface components {
         AdminOtpRequest: {
             phone: components["schemas"]["PhoneInput"];
         };
-        /** @description Platform oturumu (aud=admin). Jetonlar gövdede (admin yüzeyi çerez kullanmaz) */
+        /** @description Platform oturumu (aud=admin). Erişim jetonu gövdede; yenileme jetonu HttpOnly çerezde (omvila_admin_rt) */
         AdminAuthResult: {
             /** @description Erişim jetonu */
             accessToken: string;
@@ -9427,13 +9428,19 @@ export interface components {
              * @example 900
              */
             expiresInSeconds: number;
-            /** @description Yenileme jetonu (her kullanımda döndürülür) */
-            refreshToken: string;
+            /**
+             * @deprecated
+             * @description Kullanılmıyor; yenileme jetonu çerezle taşınır
+             */
+            refreshToken?: string;
         };
-        /** @description Platform jetonu yenileme veya çıkış */
+        /** @description Platform jetonu yenileme veya çıkış (kullanılmıyor; jeton çerezle gelir) */
         AdminRefreshRequest: {
-            /** @description Saklanan yenileme jetonu */
-            refreshToken: string;
+            /**
+             * @deprecated
+             * @description Kullanılmıyor; yok sayılır
+             */
+            refreshToken?: string;
         };
         /** @description Platform oturumu */
         AdminSession: {
@@ -18425,14 +18432,15 @@ export interface operations {
             /** @description Oturum açıldı */
             200: {
                 headers: {
+                    /** @description omvila_admin_rt yenileme çerezi (HttpOnly oturum çerezi) */
+                    "Set-Cookie"?: string;
                     [name: string]: unknown;
                 };
                 content: {
                     /**
                      * @example {
                      *       "accessToken": "ornek-erisim-jetonu",
-                     *       "expiresInSeconds": 900,
-                     *       "refreshToken": "ornek-yenileme-jetonu"
+                     *       "expiresInSeconds": 900
                      *     }
                      */
                     "application/json": components["schemas"]["AdminAuthResult"];
@@ -18450,23 +18458,24 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
                 "application/json": components["schemas"]["AdminRefreshRequest"];
             };
         };
         responses: {
-            /** @description Yeni jetonlar (refreshToken her zaman dolu) */
+            /** @description Yeni erişim jetonu (yenileme jetonu çerezde) */
             200: {
                 headers: {
+                    /** @description Döndürülen omvila_admin_rt yenileme çerezi */
+                    "Set-Cookie"?: string;
                     [name: string]: unknown;
                 };
                 content: {
                     /**
                      * @example {
                      *       "accessToken": "ornek-erisim-jetonu",
-                     *       "expiresInSeconds": 900,
-                     *       "refreshToken": "ornek-yeni-yenileme-jetonu"
+                     *       "expiresInSeconds": 900
                      *     }
                      */
                     "application/json": components["schemas"]["TokenPair"];
