@@ -21,7 +21,7 @@ namespace Omvila.Modules.Sales;
 /// CustomerPackageItem, PackageSessionUsage, CommissionEntry). Kapora havalesinin tahsilat kaydı (<see cref="IDepositPayments"/>),
 /// "Tamamla ve ödeme al"ın tahsilatları ile hizmet primi (<see cref="IAppointmentPayments"/>) ve paket seansı defteri
 /// (<see cref="IPackageSessions"/>); üçünü de Scheduling istek transaction'ında çağırır. Kendi uçları: paket tanımları, müşteri
-/// paketleri, satış ve iade. ExpireCustomerPackages işi. Kasa günü ve gün kapatma
+/// paketleri, satış ve iade. ExpireCustomerPackages ve ExpireLoyaltyRewards işleri. Kasa günü ve gün kapatma
 /// (CashDayClose), müşteri kartı Ödemeler sekmesi.
 /// </summary>
 public static class SalesModule
@@ -36,11 +36,13 @@ public static class SalesModule
         services.AddScoped<IAppointmentPayments, AppointmentPayments>();
         services.AddScoped<IPackageSessions, PackageSessions>();
         services.AddScoped<ILoyaltyCards, LoyaltyCards>();
+        services.AddScoped<Features.Loyalty.LoyaltyCardReader>();
         services.AddScoped<ICustomerPackageBadges, CustomerPackageBadges>();
         services.AddScoped<PackageReader>();
         services.AddScoped<PackageSales>();
         services.AddScoped<PackageTransfers>();
         services.AddPeriodicJob<ExpireCustomerPackages, SalesOptions>(o => Duration.FromMinutes(o.ExpireCustomerPackagesIntervalMinutes));
+        services.AddPeriodicJob<ExpireLoyaltyRewards, SalesOptions>(o => Duration.FromMinutes(o.ExpireLoyaltyRewardsIntervalMinutes));
         services.AddScoped<PaymentRows>();
         services.AddScoped<CashDays>();
         services.AddScoped<CustomerPaymentReader>();
@@ -80,6 +82,7 @@ public static class SalesModule
         CommissionEndpoints.Map(app);
         Features.Reports.ReportEndpoints.Map(app);
         Features.Loyalty.LoyaltyProgramEndpoints.Map(app);
+        Features.Loyalty.CustomerLoyaltyCardEndpoints.Map(app);
         return app;
     }
 }
