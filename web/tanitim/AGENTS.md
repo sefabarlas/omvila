@@ -31,6 +31,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 - **Kullanım koşulları** (`/yasal/kullanim-kosullari/`, KullanimKosullari.png) KVKK sayfasıyla aynı düzende (`LegalDocument`); metinde `{AD_SOYAD}`, `{ADRES}`, `{EPOSTA}`, süreler (`{DENEME_GUNU}`, `{GECIKME_GUNU}`, `{SALT_OKUNUR_GUNU}`; pricing.json ve site.json) ve site içi bağlantı `[metin](/yol/)`. Ürün kuralları bağlayıcı: ödeme alınmaz, kapora işletmenin IBAN'ına havale, keşif yok, randevu verisinde veri sorumlusu işletme (T-155).
 - **İletişim** (`/yasal/iletisim/`, Iletisim.png): 6563 md. 3 hizmet sağlayıcı bilgileri ortamdan; telefon ve vergi bilgisi tanımlı değilse satır çıkmaz.
 - **Yakında yayında (T-153):** açılışa kadar `omvila.com.tr` bu sayfayı gösterir (üretimde ters vekil). Site haritasında yoktur. API'yi yalnız `@omvila/api-client-ts` ile çağırır (`src/lib/api.ts`); elle `fetch` yazılmaz. Form istemcide ve sunucuda aynı kurallarla denetlenir (`launch-form.ts`); adres günlüğe yazılmaz.
+- **CSP özetleri (A3 bulgu 19):** `pnpm build` `next build`'den sonra `scripts/csp-hashes.mjs`'i çalıştırır; her HTML'e o sayfanın satır içi betiklerinin sha256 özetlerini taşıyan CSP meta etiketi yazılır. `out/`'u başka yolla üretmeyin; satır içi olay işleyicisi (`onclick="…"`) çalışmaz.
 - SEO: her sayfada başlık, açıklama, Open Graph, canonical; `lang="tr"`. `NEXT_PUBLIC_NOINDEX=true` (test ortamı) robots.txt'yi ve meta robots'u kapatır.
 
 ## Ortam (derlemede gömülür)

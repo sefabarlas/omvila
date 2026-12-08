@@ -24,6 +24,7 @@ Yol haritası A3 ([yol-haritasi.md](../urun/yol-haritasi.md)). Kod OWASP Top 10 
 | 13 | Genel OTP ve SMS bütçesi yoktu: IP sınırı aşılabilirse (botnet) OMVILA'nın OTP SMS maliyeti büyüyordu | Orta | #331: platform genelinde SMS'i giden kod saatte 300, günde 3.000 (ürün sahibi kararı 2026-12-07, T-167); dolunca 429 `rate_limited`, %50'de ve dolunca Critical günlük ve `Platform:OpsAlertEmail`'e e-posta (pencere ve düzey başına bir kez). Anormal trafikte doğrulama sorusu açık değil; izleme (A2) ile değerlendirilir |
 | 15 | Müşteri kartı Paketler sekmesi şube kapsamı uygulamıyordu (Ödemeler ve Değerlendirmeler uyguluyor): şube yöneticisi ve personel başka şubede satılan paketi görüyordu | Düşük | #328 (ürün sahibi kararı 7 Ara 2026, T-168): kapsamı bütün şubeler olmayan çağıran yalnız kendi şubelerinde satılan ve bütün şubelerde geçerli paketleri görür; roller-yetkiler.md § Kapsam kuralları |
 | 17 | 25 MP sınırındaki geçerli bir resim çözülürken ~100 MB bellek; yükleme uçlarında eşzamanlılık sınırı yoktu | Düşük | #359: JPEG 1/8 adımlarla ölçekli çözülür; çözülen bitmap `ImageProcessing:MaxDecodedPixels` (8 MP), aynı anda çözme `MaxConcurrentDecodes` (2) ile sınırlı; büyük PNG `too_large` |
+| 19 | Next uygulamalarında CSP `script-src 'unsafe-inline'` gerektiriyordu | Düşük | #354: rezervasyonda istek başına nonce (`proxy.ts`), tanıtımda derleme anı sha256 özetleri (sayfa başına meta); kenar ortak politikayı ikinci başlık olarak ekler, tarayıcı kesiştirir (test-ortami.md § Güvenlik başlıkları) |
 
 ## Açık kalanlar
 | # | Konu | Önem | Öneri / bağımlılık |
@@ -31,7 +32,6 @@ Yol haritası A3 ([yol-haritasi.md](../urun/yol-haritasi.md)). Kod OWASP Top 10 
 | 14 | Müsaitlik uçları anonim ve hız sınırsız; tek istemci saniyede yüzlerce hesap isteyebilir | Düşük-orta | Ters vekilde veya API'de IP başına cömert sınır; canlı ortam (A1) ile |
 | 16 | Platform paneli yenileme jetonu `sessionStorage`'da (salon paneli HttpOnly çerez kullanıyor) | Düşük | Admin yüzeyine HttpOnly çerez; CSP (#314) riski azaltır |
 | 18 | SMS teslim raporu web kancasında tekrar oynatma koruması yok (zaman damgası) | Düşük | Gerçek sağlayıcı adaptörüyle (T-03) |
-| 19 | Next uygulamalarında CSP `script-src 'unsafe-inline'` gerektiriyor | Düşük | rezervasyon için istek başına nonce, tanıtım için derleme anı özetleri (test-ortami.md § Güvenlik başlıkları) |
 | 20 | Erişim jetonu (15 dk) çıkışta veya yetki değişince iptal edilmiyor; yenileme her seferinde denetleniyor | Bilgi | Kabul |
 | 21 | FCM jetonunu bilen biri cihazı kendi hesabına bağlayabilir | Bilgi | Kabul (jeton elde etmek zor) |
 | 22 | İmajlar sürüm özetiyle sabitlenmemiş (`postgres:17`, `caddy:2`, `latest`) | Düşük | Canlı ortamda (A1) özetle sabitleme; Dependabot güncel tutar |

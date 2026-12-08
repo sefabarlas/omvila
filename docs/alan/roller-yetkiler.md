@@ -46,12 +46,13 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 | `package.sell` | Müşteriye paket satma; Gelmedi'de yanan seansı geri verme, paketi devretme (T-164) | ✔ | Ş | — |
 | `report.view` | Raporlar | ✔ | Ş | — |
 | `commission.view` | Prim | ✔ | Ş | K ("Primim") |
+| `loyalty.adjust` | Sadakat kartında "Damgayı düzelt" (ekle / geri al, neden zorunlu; C6) | ✔ | ✔ | — |
 | `review.view` / `review.reply` | Değerlendirmeler, yanıt | ✔ | Ş | — |
 | `service.manage` | Hizmet, kategori, fiyat düzenleme | ✔ | ✔*** | — |
 | `package.manage` | Paket tanımları | ✔ | — | — |
 | `staff.manage` | Personel, çalışma saati, izin | ✔ | Ş | — |
 | `timeoff.request` | Kendi iznini girme | ✔ | ✔ | K |
-| `settings.manage` | Ayarlar (işletme, şube, kurallar, rezervasyon sayfası, bildirim) | ✔ | — | — |
+| `settings.manage` | Ayarlar (işletme, şube, kurallar, rezervasyon sayfası, bildirim, sadakat kartı) | ✔ | — | — |
 | `settings.payment` | Kapora ve IBAN | ✔ | — | — |
 | `settings.roles` | Kullanıcı ve rol yönetimi | ✔ | — | — |
 | `subscription.manage` | Abonelik, kart, havale bildirimi, kontör satın alma | ✔ | — | — |
