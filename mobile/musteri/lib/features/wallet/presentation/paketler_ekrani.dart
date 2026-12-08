@@ -5,6 +5,7 @@ import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.dart';
 import 'package:omvila_musteri/features/shell/sekme_kabugu.dart';
+import 'package:omvila_musteri/features/wallet/presentation/sadakat_karti.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_musteri/shared/widgets/ic_sayfa.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -15,9 +16,10 @@ final FutureProvider<MePackageList> packagesProvider =
       (ref) => ref.watch(walletRepositoryProvider).packages(),
     );
 
-/// Paketlerim sekmesi (Paketler, PaketlerBos): kullanılabilir paketler kum
-/// kartlarda (seans çubuğu, "Az kaldı" sunucunun eşiğiyle, "Son kullanım"),
-/// altta "Biten paketler". Paketler uygulamadan satılmaz.
+/// Paketlerim sekmesi (Paketler, PaketlerBos): üstte sadakat kartları (C6),
+/// kullanılabilir paketler kum kartlarda (seans çubuğu, "Az kaldı" sunucunun
+/// eşiğiyle, "Son kullanım"), altta "Biten paketler". Paket ve sadakat kartı
+/// yoksa boş durum. Paketler uygulamadan satılmaz.
 class PaketlerEkrani extends ConsumerWidget {
   /// Ekran.
   const PaketlerEkrani({super.key});
@@ -27,25 +29,13 @@ class PaketlerEkrani extends ConsumerWidget {
     final packages = ref.watch(packagesProvider);
     final value = packages.value;
     return SekmeSayfasi(
-      ustBaslik: value == null || value.activeCount == 0
-          ? null
-          : '${value.activeCount} aktif paket',
+      ustBaslik: value == null ? null : _ustBaslik(value),
       baslik: 'Paketlerim',
       onRefresh: () => ref.refresh(packagesProvider.future),
       children: switch (packages) {
-        AsyncData(:final value) when value.items.isEmpty => const [
-          OmvilaBosDurum(
-            ikon: LucideIcons.package,
-            baslik: 'Henüz paketiniz yok',
-            aciklama:
-                'Salonunuzdan bir seans paketi aldığınızda kalan seanslarınızı '
-                've paketin bitiş gününü burada takip edersiniz.',
-          ),
-          _BilgiKarti(
-            'Paketler uygulamadan satılmaz; salonda satın alınır ve hesabınıza '
-            'salon tarafından eklenir.',
-          ),
-        ],
+        AsyncData(:final value)
+            when value.items.isEmpty && _kartlar(value).isEmpty =>
+          _bosDurum,
         AsyncData(:final value) => _content(ref, value),
         AsyncError(:final error) => [
           HataDurumu(
@@ -68,6 +58,10 @@ class PaketlerEkrani extends ConsumerWidget {
     final finished = list.items.where((p) => !p.isUsable).toList();
     final today = branchToday(ref.watch(clockProvider), _istanbul);
     return [
+      for (final k in _kartlar(list)) ...[
+        SadakatKarti(kart: k, bugun: today),
+        const SizedBox(height: OmvilaBosluk.bosluk3),
+      ],
       for (final p in usable) ...[
         PaketKarti(paket: p, bugun: today),
         const SizedBox(height: OmvilaBosluk.bosluk3),
@@ -98,6 +92,35 @@ class PaketlerEkrani extends ConsumerWidget {
       ],
     ];
   }
+}
+
+// PaketlerBos: ne paket ne sadakat kartı var.
+const _bosDurum = <Widget>[
+  OmvilaBosDurum(
+    ikon: LucideIcons.package,
+    baslik: 'Henüz paketiniz yok',
+    aciklama:
+        'Salonunuzdan bir seans paketi aldığınızda kalan seanslarınızı '
+        've paketin bitiş gününü burada takip edersiniz.',
+  ),
+  _BilgiKarti(
+    'Paketler uygulamadan satılmaz; salonda satın alınır ve hesabınıza '
+    'salon tarafından eklenir.',
+  ),
+];
+
+// Alan yoksa (eski sunucu) sadakat kartı yok sayılır.
+List<MeLoyaltyCard> _kartlar(MePackageList list) =>
+    list.loyaltyCards ?? const [];
+
+/// "2 aktif paket · 1 sadakat kartı"; ikisi de yoksa başlık yok.
+String? _ustBaslik(MePackageList list) {
+  final cards = _kartlar(list).length;
+  final text = ozetSatiri([
+    if (list.activeCount > 0) '${list.activeCount} aktif paket',
+    if (cards > 0) '$cards sadakat kartı',
+  ]);
+  return text.isEmpty ? null : text;
 }
 
 // Paket günleri yerel gündür (format: date); "bu yıl mı" karşılaştırması
