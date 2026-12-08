@@ -124,7 +124,10 @@ const demoRebook: DemoRebook[] = [
   ['İpek Şen', '+905421186407', '2026-10-14', 'Kaş ve kirpik', 'Zeynep Aksoy', 28, 14, 6],
 ];
 const rebookItems = demoRebook.map(
-  ([fullName, phone, lastVisitOn, service, staff, usualIntervalDays, overdueDays, visitCount], index) => ({
+  (
+    [fullName, phone, lastVisitOn, service, staff, usualIntervalDays, overdueDays, visitCount],
+    index,
+  ) => ({
     id: `0193a8f0-0000-7000-8000-00000000d${String(index + 1).padStart(3, '0')}`,
     fullName,
     phone,

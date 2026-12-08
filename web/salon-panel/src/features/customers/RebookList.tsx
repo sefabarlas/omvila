@@ -61,7 +61,9 @@ export function RebookList({ today, onShowAll }: { today: string; onShowAll: () 
         <EmptyState
           headingLevel={2}
           title="Liste yüklenemedi"
-          description={errorMessage(query.error instanceof ApiProblem ? query.error.code : undefined)}
+          description={errorMessage(
+            query.error instanceof ApiProblem ? query.error.code : undefined,
+          )}
           actions={<Button onClick={() => void query.refetch()}>Tekrar dene</Button>}
         />
       </section>
@@ -87,10 +89,12 @@ export function RebookList({ today, onShowAll }: { today: string; onShowAll: () 
       <div className={styles.rebookNote}>
         <Phone size={18} className={styles.rebookNoteIcon} aria-hidden="true" />
         <div>
-          <p className={styles.rebookNoteTitle}>Olağan aralığını geçen, yaklaşan randevusu olmayan müşteriler</p>
+          <p className={styles.rebookNoteTitle}>
+            Olağan aralığını geçen, yaklaşan randevusu olmayan müşteriler
+          </p>
           <p className={styles.rebookNoteText}>
-            Arayıp randevu verin; OMVILA bu müşterilere mesaj göndermez. Aradığınızı işaretleyin, müşteri 14 gün listede
-            görünmez.
+            Arayıp randevu verin; OMVILA bu müşterilere mesaj göndermez. Aradığınızı işaretleyin,
+            müşteri 14 gün listede görünmez.
           </p>
         </div>
       </div>
@@ -170,7 +174,9 @@ export function RebookList({ today, onShowAll }: { today: string; onShowAll: () 
             key: 'open',
             label: '',
             align: 'right',
-            render: () => <ChevronRight size={16} className={styles.rowChevron} aria-hidden="true" />,
+            render: () => (
+              <ChevronRight size={16} className={styles.rowChevron} aria-hidden="true" />
+            ),
           },
         ]}
         footer={

@@ -149,7 +149,12 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
 
   const rows = query.data?.pages.flatMap((page) => page.items) ?? [];
   const noCustomersAtAll =
-    !rebook && query.isSuccess && rows.length === 0 && q === '' && text.trim() === '' && filter === 'All';
+    !rebook &&
+    query.isSuccess &&
+    rows.length === 0 &&
+    q === '' &&
+    text.trim() === '' &&
+    filter === 'All';
   const clear = () => {
     setText('');
     setSearch({});

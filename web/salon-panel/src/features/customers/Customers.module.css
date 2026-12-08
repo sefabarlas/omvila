@@ -488,7 +488,7 @@
 
 .rebookNoteIcon {
   flex: none;
-  margin-top: 2px;
+  margin-top: var(--bosluk-0-5);
   color: var(--metin-marka);
 }
 
@@ -507,7 +507,7 @@
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--bosluk-0-5);
 }
 
 .stackDetail {
