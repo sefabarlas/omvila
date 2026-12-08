@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Öne çıkan hikâye kapakları</title>
+<!-- Üç kapak, her biri 1080×1920. Instagram kapağın ortasını daire olarak kırpar; işaret merkezdeki ~600 px dairede kalır.
+     Üretim: node docs/pazarlama/reels/one-cikanlar/uret.mjs → <id>.png -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin-ikincil); }
+  .kapak { width: 1080px; height: 1920px; background: var(--zemin); display: grid; place-items: center; }
+  .amblem { width: 460px; height: 460px; display: block; }
+  .soru { font-size: 560px; line-height: 1; font-weight: 700; color: var(--marka); letter-spacing: -0.04em; transform: translateY(-20px); }
+  .liste { display: flex; flex-direction: column; gap: 44px; }
+  .liste i { display: block; height: 84px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <section class="kapak" id="omvila-nedir">
+    <img class="amblem" src="../../../../packages/design-tokens/assets/logos/omvila-amblem.svg" alt="OMVILA">
+  </section>
+  <section class="kapak" id="soru-cevap">
+    <p class="soru">?</p>
+  </section>
+  <section class="kapak" id="kimin-icin">
+    <div class="liste">
+      <i style="width:440px; background:var(--marka)"></i>
+      <i style="width:320px; background:var(--vurgu)"></i>
+      <i style="width:400px; background:var(--petrol-300)"></i>
+    </div>
+  </section>
+</body>
+</html>
