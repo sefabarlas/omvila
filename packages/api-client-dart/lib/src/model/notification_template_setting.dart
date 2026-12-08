@@ -132,7 +132,7 @@ class NotificationTemplateSetting {
 
 
 
-      /// En uzun gerçekçi değerlerle izin verilen GSM-7 Türkçe karakter (1 kontör)
+      /// En uzun gerçekçi değerlerle izin verilen GSM-7 Türkçe karakter (1 kontör; sağlayıcının BTK eki için 5 birim ayrılır)
   @JsonKey(
     
     name: r'maxLength',

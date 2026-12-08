@@ -2,12 +2,21 @@ namespace Omvila.Modules.Notifications.Templates;
 
 /// <summary>
 /// SMS uzunluğu, GSM 03.38 + Türkçe tekli kaydırma tablosu (3GPP TS 23.038): temel tablodaki karakter 1,
-/// kaydırma tablosundaki (ğ ı ş ç İ Ğ Ş € ^ { } [ ] ~ \ |) 2 birim. Ulusal dil başlığıyla tek mesaj 155 birim
-/// (bildirimler.md: ≤ 155 = 1 kontör). Tabloda olmayan karakter (emoji vb.) UCS-2'ye düşürür; şablonlarda yasak.
+/// kaydırma tablosundaki (ğ ı ş ç İ Ğ Ş € ^ { } [ ] ~ \ |) 2 birim. Ulusal dil başlığıyla tek mesaj 155 birimdir; BTK
+/// kuralı gereği sağlayıcı her mesajın sonuna kendi "Bxxx" kodunu (ör. B038, B186) ekler ve bu yaklaşık 5 birim tutar. Şablonun
+/// kullanabileceği tek parça sınırı bu yüzden 150 (bildirimler.md: ≤ 150 = 1 kontör; ürün sahibi kararı 8.12.2026, T-03).
+/// Tabloda olmayan karakter (emoji vb.) UCS-2'ye düşürür; şablonlarda yasak.
 /// </summary>
 internal static class GsmLength
 {
-    public const int SingleSmsLimit = 155;
+    /// <summary>Ulusal dil başlığıyla tek GSM-7 mesajının birim kapasitesi.</summary>
+    public const int SingleSmsCapacity = 155;
+
+    /// <summary>Sağlayıcının her mesaja eklediği BTK "Bxxx" kodu için ayrılan birim.</summary>
+    public const int ProviderSuffixUnits = 5;
+
+    /// <summary>Şablon metninin 1 kontörde kalabileceği en çok birim.</summary>
+    public const int SingleSmsLimit = SingleSmsCapacity - ProviderSuffixUnits;
 
     private const string Basic =
         "@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
