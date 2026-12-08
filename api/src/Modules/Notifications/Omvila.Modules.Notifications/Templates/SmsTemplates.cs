@@ -7,7 +7,7 @@ namespace Omvila.Modules.Notifications.Templates;
 /// Sistem SMS şablonları (docs/standartlar/bildirimler.md § Olay kataloğu, metinler birebir). Değişken <c>{ad}</c>;
 /// <c>{ad|bulunma}</c> değere Türkçe bulunma ekini ekler ("14:30'da", "Kuaför Defne'de"; bildirimler.md § ek uyumu).
 /// Kullanıcı verisinden gelen değişkenler (salon, hizmet, personel) şablonda "kırpılabilir" olarak işaretlenir: metin
-/// 155 birimi aşarsa sırayla sondan kısaltılır ("şablon kısaltılır veya değişken kırpılır"). Salonun şablon ezmesi ve
+/// 150 birimi (sağlayıcının BTK eki için 5 birim ayrılır) aşarsa sırayla sondan kısaltılır ("şablon kısaltılır veya değişken kırpılır"). Salonun şablon ezmesi ve
 /// NotificationTemplate tablosu D3'te.
 /// </summary>
 internal static partial class SmsTemplates
@@ -38,13 +38,13 @@ internal static partial class SmsTemplates
 
     private static readonly Trim[] SalonUpTo30 = [new("salon", SalonNameLength)];
 
-    // Talep iptali metinleri uzun: 30 karakterlik salon adı ve ondan türeyen rezervasyon bağlantısıyla 155'i aşarlar. Aşımda
+    // Talep iptali metinleri uzun: 30 karakterlik salon adı ve ondan türeyen rezervasyon bağlantısıyla 150'yi aşarlar. Aşımda
     // salon adını kırpmak yerine bu kısa metin kullanılır, o da aşarsa salon adı kırpılır (T-65). "Reddedildi" geçmez.
     private static readonly Template RequestCancelledShort = new(
         "{salon}, {tarih} {saat} talebiniz iptal edildi. Başka bir saat seçin: {rezervasyon bağlantısı}", SalonOnly);
 
     // Salon iptalinde kapora cümlesi bağlantıdan önemlidir: salon adı en kısaya kırpıldığı hâlde uzun rezervasyon bağlantısıyla
-    // (slug 60 karaktere kadar) 155'i aşarsa bağlantısız metin gider (T-83).
+    // (slug 60 karaktere kadar) 150'yi aşarsa bağlantısız metin gider (T-83).
     private static readonly Template CancelledWithDepositShort = new(
         "{salon}, {tarih} {saat} randevunuzu iptal etti. Kapora iadesi için salon sizinle iletişime geçecek.", SalonOnly);
 
@@ -57,13 +57,13 @@ internal static partial class SmsTemplates
         [Key(NotificationEvents.OtpCode, null)] = new("OMVILA giriş kodunuz: {kod}. Bu kodu kimseyle paylaşmayın.", []),
         [Key(NotificationEvents.StaffInvite, null)] = new("{salon}: Ekibimize eklendiniz. Bu numarayla OMVILA'ya giriş yapın: {bağlantı}", SalonOnly),
         [Key(NotificationEvents.AppointmentConfirmed, null)] = new(
-            "{salon}: Randevunuz onaylandı. {tarih} {saat}, {hizmet} ({personel}). Değişiklik ve iptal: {bağlantı}",
+            "{salon}: {tarih} {saat} {hizmet} ({personel}) randevunuz onaylandı. Değişiklik/iptal: {bağlantı}",
             [new("salon", SalonNameLength), new("personel", MinTrimmedLength), new("hizmet", MinTrimmedLength), new("salon", MinTrimmedLength)]),
         [Key(NotificationEvents.AppointmentConfirmed, WithoutStaffVariant)] = new(
-            "{salon}: Randevunuz onaylandı. {tarih} {saat}, {hizmet}. Değişiklik ve iptal: {bağlantı}",
+            "{salon}: {tarih} {saat} {hizmet} randevunuz onaylandı. Değişiklik/iptal: {bağlantı}",
             [new("salon", SalonNameLength), new("hizmet", MinTrimmedLength), new("salon", MinTrimmedLength)]),
         [Key(NotificationEvents.AppointmentRequested, null)] = new(
-            "{salon}: Talebiniz alındı. {tarih} {saat} için salon onayladığında size haber vereceğiz. {bağlantı}", SalonOnly),
+            "{salon}: Talebiniz alındı. {tarih} {saat} için salon onaylayınca haber vereceğiz. {bağlantı}", SalonOnly),
 
         // Katalogdaki "Görüşmek üzere!" ses tonu kuralıyla (ünlem yok) "Görüşmek üzere." yazılır (T-65).
         [Key(NotificationEvents.AppointmentApproved, null)] = new(

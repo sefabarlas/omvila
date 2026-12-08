@@ -87,7 +87,7 @@ A1 bittiğinde A2 başlar; A1 yalnız zemini hazırlar:
 - Aydınlatma metnindeki "açılışa kadar Almanya'daki sunucu" cümlesi açılışta kaldırılır (`docs/hukuk/aydinlatma-taslak.md`).
 
 ## Kod değişiklikleri (A1 içinde)
-- **S3 uyumlu `IFileStorage`:** bugün yalnız `DiskFileStorage` var. S3 uygulaması ayarla seçilir (`FileStorage:Provider = Disk | S3`); geliştirmede kök `docker-compose.yml`'a eklenecek yerel S3 uyumlu bir depoyla denenir (bugün yok). Yeni bağımlılık (S3 istemcisi) PR'da gerekçelendirilir.
+- **S3 uyumlu `IFileStorage`:** ✅ yapıldı (T-170). `S3FileStorage` (AWSSDK.S3) ayarla seçilir: `FileStorage__Provider=S3`, `FileStorage__S3__ServiceUrl`, `__Region` (`tr-ist-1`), `__Bucket` (`omvila-prod-files`), `__AccessKey`, `__SecretKey` (yalnız `production.env`), `__ForcePathStyle` (varsayılan `true`). Varsayılan `Disk`; test sunucusu diskte kalır. Ayar eksikse API açılmaz. Dosyalar yine API'den sunulur, kova herkese açık değildir. Silme güncel nesneyi siler; sürümlemeli kovada silme işareti kalır, eski sürümü § 1'deki yaşam döngüsü kuralı (7 gün) temizler: bu kural kova açılırken panelde kurulmalıdır, kod kurmaz. Yerelde `docker compose --profile s3 up -d s3` ([api/AGENTS.md](../../api/AGENTS.md) § S3 deposu). Canlıya geçişte test sunucusundaki dosyalar taşınmaz (canlı boş başlar).
 - **Web imajlarında ortamdan bağımsız adres:** API ve site adresleri bugün derlemede gömülüyor; aynı imajın test ve canlıda çalışması için adres çalışma zamanında verilir (ör. Caddy'nin sunduğu `config.js` veya ortam değişkeni). Olmazsa web imajları ortam başına derlenir ve "aynı özet" kuralı yalnız api imajı için geçerli olur.
 - **Veritabanı yedeği için WAL-G:** postgres imajına eklenen ikili veya yan kapsayıcı; özetle sabitlenir.
 

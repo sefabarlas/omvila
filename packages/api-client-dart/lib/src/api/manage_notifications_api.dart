@@ -742,7 +742,7 @@ _responseData = rawData == null ? null : deserialize<MyNotificationPreferences, 
   }
 
   /// Bildirim ayarlarını kaydet (\&quot;Değişiklikleri kaydet\&quot;)
-  /// reminderOffsetsMinutes ve reviewInviteEnabled her istekte tam gönderilir. templates isteğe bağlıdır: gönderilmeyen şablon değişmez; customBody metin ise salon metni olur, null ise sistem şablonuna dönülür. Şablon doğrulaması (400 validation_failed, alan yolu templates[i].customBody): en uzun gerçekçi değerlerle 155 GSM-7 Türkçe karakteri geçerse too_long, listede olmayan değişken invalid_format, zorunlu değişken (ör. {bağlantı}) eksikse required. Ezilemeyen olay kodu (ör. otp.code, deposit.*) templates[i].eventCode için invalid_format. Hatırlatma zamanları tekrarsız olmalıdır (tekrar varsa invalid_format). İzin: settings.manage. 
+  /// reminderOffsetsMinutes ve reviewInviteEnabled her istekte tam gönderilir. templates isteğe bağlıdır: gönderilmeyen şablon değişmez; customBody metin ise salon metni olur, null ise sistem şablonuna dönülür. Şablon doğrulaması (400 validation_failed, alan yolu templates[i].customBody): en uzun gerçekçi değerlerle 150 GSM-7 Türkçe karakteri geçerse too_long, listede olmayan değişken invalid_format, zorunlu değişken (ör. {bağlantı}) eksikse required. Ezilemeyen olay kodu (ör. otp.code, deposit.*) templates[i].eventCode için invalid_format. Hatırlatma zamanları tekrarsız olmalıdır (tekrar varsa invalid_format). İzin: settings.manage. 
   ///
   /// Parameters:
   /// * [ifMatch] - GET yanıtındaki ETag değeri

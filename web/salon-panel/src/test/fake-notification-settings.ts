@@ -21,12 +21,12 @@ export function notificationSettingsFixture() {
         variant: null,
         channel: 'Sms',
         systemBody:
-          '{salon}: Randevunuz onaylandı. {tarih} {saat}, {hizmet} ({personel}). Değişiklik ve iptal: {bağlantı}',
+          '{salon}: {tarih} {saat} {hizmet} ({personel}) randevunuz onaylandı. Değişiklik/iptal: {bağlantı}',
         customBody:
           'Merhaba {ad}, {tarih} {saat} randevunuz onaylandı. Değişiklik ve iptal: {bağlantı}',
         variables: ['salon', 'ad', 'tarih', 'saat', 'hizmet', 'personel', 'bağlantı'],
         requiredVariables: ['bağlantı'],
-        maxLength: 155,
+        maxLength: 150,
       },
       {
         eventCode: 'appointment.reminder',
@@ -37,7 +37,7 @@ export function notificationSettingsFixture() {
         customBody: null,
         variables: ['salon', 'ad', 'tarih', 'saat', 'hizmet', 'personel', 'bağlantı'],
         requiredVariables: ['bağlantı'],
-        maxLength: 155,
+        maxLength: 150,
       },
     ],
     version: 'W/"9120"',

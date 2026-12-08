@@ -347,11 +347,13 @@ Salon panelindeki "Müşteri". Not, etiket ve sayaçlar buradadır; başka marka
 | FirstVisitOn, LastVisitOn | LocalDate? | Türetilmiş, saklanır |
 | VisitCount, CancelCount, NoShowCount | int | Türetilmiş sayaçlar; olaylarla güncellenir |
 | TotalSpentMinor | long | Tamamlanan randevulardan |
+| UsualVisitIntervalDays | int? | Türetilmiş, saklanır: "olağan aralık" (C1; sureler-ve-ayarlar.md § Tekrar randevu). Olaylarla yeniden hesaplanır |
+| RebookCalledUtc, RebookCalledByUserId | Instant?, uuid? | Salonun "Arandı" işareti (C1) |
 | IsBlocked | bool | Engellenen müşteri online randevu alamaz |
 | BlockReason | string? | |
 
 "Riskli müşteri" bir alan değil, türetilmiş bir durumdur: `NoShowCount >= BrandSettings.RiskyCustomerNoShowThreshold`.
-Panel filtreleri ("Düzenli", "Yeni", "Paketi olan", "Gelmeme riski", "60+ gündür gelmeyen") sorgu kurallarıdır; tanımları [sozluk.md](sozluk.md) içindedir.
+Panel filtreleri ("Düzenli", "Yeni", "Paketi olan", "Gelmeme riski", "Tekrar zamanı", "60+ gündür gelmeyen") sorgu kurallarıdır; tanımları [sozluk.md](sozluk.md) içindedir.
 
 ### Tag, BrandCustomerTag
 Markaya özel etiketler ("Düzenli", "Ürün tercihi var"). Sistem etiketleri (Düzenli, Yeni, Paketli, 2 kez gelmedi) saklanmaz, hesaplanır; sıra bu sıradır. "Paketli": Active ve kalan seansı olan en az bir paket (Sales'ten, T-137). `Tag` yalnız salonun elle eklediği etiketlerdir.
