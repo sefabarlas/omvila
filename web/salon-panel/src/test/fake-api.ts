@@ -11,6 +11,8 @@ import { createNotificationSettingsFake } from './fake-notification-settings';
 import type { NotificationSettingsFakeOptions } from './fake-notification-settings';
 import { createQueuesFake } from './fake-queues';
 import type { QueuesFakeOptions } from './fake-queues';
+import { createLoyaltyFake } from './fake-loyalty';
+import type { LoyaltyFakeOptions } from './fake-loyalty';
 import { createPackagesFake } from './fake-packages';
 import type { PackagesFakeOptions } from './fake-packages';
 import { createSalesFake } from './fake-sales';
@@ -55,6 +57,7 @@ export const ownerPermissions = [
   'customer.kvkk',
   'package.sell',
   'package.manage',
+  'loyalty.adjust',
   'settings.roles',
   'subscription.manage',
 ];
@@ -146,6 +149,8 @@ export interface FakeApiOptions {
   reviews?: ReviewsFakeOptions;
   /** Paket tanımları, müşteri paketleri, satış ve iade. */
   packages?: PackagesFakeOptions;
+  /** Sadakat kartı kuralı ve müşteri kartı. */
+  loyalty?: LoyaltyFakeOptions;
   /** Genel bakış, raporlar ve Primim uçları. */
   reports?: ReportsFakeOptions;
   /** Kullanıcılar ve roller, KVKK ayarları, veri dışa aktarma, Google Takvim. */
@@ -459,6 +464,7 @@ export function fakeFetch({
   sales = {},
   reviews = {},
   packages = {},
+  loyalty = {},
   reports = {},
   access = {},
   subscription = {},
@@ -480,6 +486,7 @@ export function fakeFetch({
   const queuesFake = createQueuesFake(queues);
   const salesFake = createSalesFake(session, sales);
   const packagesFake = createPackagesFake(session, packages);
+  const loyaltyFake = createLoyaltyFake(session, loyalty);
   const calendarFake = createCalendarFake(session, calendar);
   const customersFake = createCustomersFake(session, customers);
   const notificationsFake = createNotificationsFake(notifications);
@@ -528,6 +535,11 @@ export function fakeFetch({
     const calendarResponse = await calendarFake(request);
     if (calendarResponse) {
       return calendarResponse;
+    }
+
+    const loyaltyResponse = await loyaltyFake(request);
+    if (loyaltyResponse) {
+      return loyaltyResponse;
     }
 
     const packagesResponse = await packagesFake(request);

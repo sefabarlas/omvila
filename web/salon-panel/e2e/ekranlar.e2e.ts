@@ -237,6 +237,21 @@ const screens: ScreenCase[] = [
     viewport: { width: 899, height: 1200 },
   },
   {
+    path: '/ayarlar/sadakat',
+    name: 'AyarlarSadakat',
+    heading: 'Ayarlar',
+    setup: ownerScreen,
+    act: (page) => expect(page.getByRole('region', { name: 'Müşteri nasıl görür' })).toBeVisible(),
+  },
+  {
+    path: '/ayarlar/sadakat',
+    name: 'AyarlarSadakat899',
+    heading: 'Ayarlar',
+    setup: ownerScreen,
+    act: (page) => expect(page.getByRole('region', { name: 'Müşteri nasıl görür' })).toBeVisible(),
+    viewport: { width: 899, height: 1200 },
+  },
+  {
     path: '/ayarlar/rezervasyon',
     name: 'AyarlarRezervasyon',
     heading: 'Ayarlar',
