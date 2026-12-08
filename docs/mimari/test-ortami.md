@@ -164,7 +164,7 @@ Platform paneli (iç ekip) hesapları web'den açılmaz; sunucuda komutla oluşt
 dc --profile seed run --rm seed --role=platform-user --platform-phone=05550009901 --platform-name="Deniz Yılmaz" --platform-role=PlatformAdmin
 ```
 
-Giriş: platform panelinde (`admin.test.omvila.com.tr`, T-123) telefonu yazın, kodu SMS günlüğünden okuyun. Oturum sekme ömrü kadardır (yenileme jetonu `sessionStorage`'da; sekme kapanınca yeniden giriş). Yerelde panel `pnpm --filter @omvila/platform-panel dev` ile `http://localhost:5174`'te açılır; kullanıcı yerelde `dotnet run --project src/Omvila.Host -- --role=platform-user --platform-phone=… --platform-name=… --platform-role=…` ile oluşturulur.
+Giriş: platform panelinde (`admin.test.omvila.com.tr`, T-123) telefonu yazın, kodu SMS günlüğünden okuyun. Oturum tarayıcı oturumu kadardır (yenileme jetonu HttpOnly oturum çerezinde, `omvila_admin_rt`; tarayıcı kapanınca yeniden giriş). Yerelde panel `pnpm --filter @omvila/platform-panel dev` ile `http://localhost:5174`'te açılır; kullanıcı yerelde `dotnet run --project src/Omvila.Host -- --role=platform-user --platform-phone=… --platform-name=… --platform-role=…` ile oluşturulur.
 
 ## Günlük işler
 

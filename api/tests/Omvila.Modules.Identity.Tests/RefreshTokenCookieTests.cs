@@ -51,7 +51,7 @@ public sealed class RefreshTokenCookieTests
     private static string Append(bool remember)
     {
         var context = new DefaultHttpContext();
-        RefreshTokenCookie.Append(context.Response, new IssuedRefreshToken("abc", Expires, Guid.Empty, null, remember));
+        RefreshTokenCookie.Manage.Append(context.Response, new IssuedRefreshToken("abc", Expires, Guid.Empty, null, remember));
         return context.Response.Headers.SetCookie.ToString();
     }
 

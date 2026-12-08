@@ -22,8 +22,8 @@ namespace Omvila.Modules.Identity.Features.AdminAuth;
 /// <summary>
 /// Platform paneli girişi ve oturumu (sözleşme admin-auth, adminGetSession; K2, ADR-0007 admin yüzeyi). Telefon + SMS kodu
 /// (amaç AdminLogin; salon veya müşteri kodu burada geçmez). Numara etkin bir platform kullanıcısına ait değilse istek yine 202
-/// döner ama SMS gitmez; doğrulama otp_invalid. Erişim jetonu aud=admin (sub + platform_role), yenileme jetonu gövdede
-/// (yüzeyi admin, sekme ömrü; Auth:RefreshTokenDaysSession). Aynı numara marka üyesi de olabilir; jetonlar ayrı audience'tır (T-128).
+/// döner ama SMS gitmez; doğrulama otp_invalid. Erişim jetonu aud=admin (sub + platform_role), yenileme jetonu HttpOnly
+/// oturum çerezinde (<see cref="RefreshTokenCookie.Admin"/>; yüzeyi admin, Auth:RefreshTokenDaysSession; A3 bulgu 16). Aynı numara marka üyesi de olabilir; jetonlar ayrı audience'tır (T-128).
 /// </summary>
 internal static partial class AdminAuthEndpoints
 {
@@ -40,10 +40,10 @@ internal static partial class AdminAuthEndpoints
         // Giriş öncesi: anonim (kod doğrulaması oturumu açar).
         auth.MapPost("/otp/verify", VerifyOtpAsync).WithName("adminVerifyOtp").AllowAnonymous();
 
-        // Yenileme jetonuyla çalışır (erişim jetonunun süresi dolmuştur); jeton gövdede, çerez yok (CSRF yüzeyi yok).
-        auth.MapPost("/refresh", RefreshAsync).WithName("adminRefreshToken").AllowAnonymous();
+        // Yenileme çereziyle çalışır (erişim jetonunun süresi dolmuştur); çerezde CSRF için X-Requested-With.
+        auth.MapPost("/refresh", RefreshAsync).WithName("adminRefreshToken").AllowAnonymous().AddEndpointFilter<XRequestedWithFilter>();
 
-        auth.MapPost("/logout", LogoutAsync).WithName("adminLogout").RequireAuthenticated(Audiences.Admin);
+        auth.MapPost("/logout", LogoutAsync).WithName("adminLogout").RequireAuthenticated(Audiences.Admin).AddEndpointFilter<XRequestedWithFilter>();
 
         // Oturum özeti bütün platform rollerine açıktır (izin listesini döner); rol veritabanından okunur.
         app.MapApiGroup("/api/v1/admin/session", Audiences.Admin)
@@ -116,20 +116,22 @@ internal static partial class AdminAuthEndpoints
                 new Dictionary<string, object?>(StringComparer.Ordinal) { ["platformRole"] = role.ToString() },
                 http.Connection.RemoteIpAddress?.ToString(), http.Request.Headers.UserAgent.ToString()),
             ct);
-        return TypedResults.Ok(new AdminAuthResult(token, expiresIn, refresh.Token));
+        RefreshTokenCookie.Admin.Append(http.Response, refresh);
+        return TypedResults.Ok(new AdminAuthResult(token, expiresIn));
     }
 
     private static async Task<IResult> RefreshAsync(
-        AdminRefreshRequest? body, PlatformUsers users, IDbSession session, RefreshTokenService refreshTokens, AccessTokenIssuer accessTokens, CancellationToken ct)
+        HttpContext http, PlatformUsers users, IDbSession session, RefreshTokenService refreshTokens, AccessTokenIssuer accessTokens, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(body?.RefreshToken))
+        if (RefreshTokenCookie.Admin.Read(http.Request) is not { } refreshToken)
         {
             return Error.Unauthorized().ToProblem();
         }
 
-        var rotated = await refreshTokens.RotateAsync(body.RefreshToken, ct, RefreshToken.AdminAudience);
+        var rotated = await refreshTokens.RotateAsync(refreshToken, ct, RefreshToken.AdminAudience);
         if (!rotated.IsSuccess)
         {
+            RefreshTokenCookie.Admin.Delete(http.Response);
             return rotated.Error.ToProblem();
         }
 
@@ -138,21 +140,25 @@ internal static partial class AdminAuthEndpoints
         var user = await users.FindActiveAsync(rotated.Value.UserId, ct);
         if (user?.PlatformRole is not { } role)
         {
+            RefreshTokenCookie.Admin.Delete(http.Response);
             return Error.Unauthorized().ToProblem();
         }
 
+        RefreshTokenCookie.Admin.Append(http.Response, rotated.Value);
         var (token, expiresIn) = accessTokens.IssueAdmin(user.Id, role.ToString());
-        return TypedResults.Ok(new TokenPair(token, expiresIn, rotated.Value.Token));
+        return TypedResults.Ok(new TokenPair(token, expiresIn, null));
     }
 
-    private static async Task<IResult> LogoutAsync(AdminRefreshRequest? body, ClaimsPrincipal principal, RefreshTokenService refreshTokens, CancellationToken ct)
+    // Çerezin zinciri iptal edilir; çerez yoksa kullanıcının bütün platform oturumları kapanır (sözleşme adminLogout).
+    private static async Task<IResult> LogoutAsync(HttpContext http, ClaimsPrincipal principal, RefreshTokenService refreshTokens, CancellationToken ct)
     {
         if (!Guid.TryParse(principal.FindFirst(OmvilaClaims.Subject)?.Value, out var userId))
         {
             return Error.Unauthorized().ToProblem();
         }
 
-        await refreshTokens.RevokeAdminAsync(body?.RefreshToken, userId, ct);
+        await refreshTokens.RevokeAdminAsync(RefreshTokenCookie.Admin.Read(http.Request), userId, ct);
+        RefreshTokenCookie.Admin.Delete(http.Response);
         return TypedResults.NoContent();
     }
 
