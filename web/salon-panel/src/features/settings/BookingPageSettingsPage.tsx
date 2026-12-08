@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Switch, TextField, useToast } from '@omvila/ui-web/panel';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ExternalLink, Link2, QrCode } from 'lucide-react';
+import { ExternalLink, Link2, QrCode, Share2 } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -11,6 +11,7 @@ import {
   displayUrl,
   useCopyBookingLink,
   useDownloadQrCard,
+  useDownloadStoryImage,
 } from '@/shared/booking-link';
 import { useUpdateBookingPage } from './api';
 import type { BookingPageSettings, CoverColor } from './api';
@@ -55,14 +56,15 @@ function toForm(settings: BookingPageSettings): FormValues {
 
 /**
  * Ayarlar → Rezervasyon sayfası (salon-paneli/AyarlarRezervasyon). Bağlantı adı değişirse eski bağlantı 30 gün
- * yönlendirilir. "QR kartı indir" bağlantının QR masa kartını PNG indirir (bildirim-dagitim/BaglantiKiti, QrKart;
- * acik-sorular.md T-41).
+ * yönlendirilir. "QR kartı indir" bağlantının QR masa kartını, "Hikâye görseli indir" Instagram hikâyesi görselini PNG
+ * indirir (bildirim-dagitim/BaglantiKiti, QrKart, Hikaye; acik-sorular.md T-40, T-41).
  */
 export function BookingPageSettingsPage() {
   const api = useApi();
   const toast = useToast();
   const copy = useCopyBookingLink();
   const qr = useDownloadQrCard();
+  const story = useDownloadStoryImage();
   const query = useSuspenseQuery(bookingPageQuery(api));
   const settings = query.data;
   const update = useUpdateBookingPage();
@@ -136,6 +138,14 @@ export function BookingPageSettingsPage() {
             onClick={() => void qr.download(settings.url)}
           >
             QR kartı indir
+          </Button>
+          <Button
+            icon={<Share2 size={16} aria-hidden="true" />}
+            loading={story.pending}
+            loadingLabel="Hazırlanıyor…"
+            onClick={() => void story.download(settings.url)}
+          >
+            Hikâye görseli indir
           </Button>
           {/* Ekranda tek birincil eylem üst bardaki "Değişiklikleri kaydet" (salon-panel/AGENTS.md). */}
           <Button

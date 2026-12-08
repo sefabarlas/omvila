@@ -1,6 +1,18 @@
 import { initials } from '@omvila/ui-web/format';
 import { encode } from 'uqr';
 import { displayUrl } from './booking-link';
+import {
+  bookingSlug,
+  fitText,
+  fontFamily,
+  loadFonts,
+  readLightTokens,
+  renderPng,
+  roundedRect,
+  wrapText,
+} from './share-image';
+
+export { fitText, wrapText };
 
 /**
  * QR masa kartı (design/ekranlar/bildirim-dagitim/QrKart.png): salonun rezervasyon bağlantısını taşıyan, yazdırılmaya
@@ -37,89 +49,12 @@ export function qrModules(url: string): boolean[][] {
 
 /** "https://randevu.omvila.com.tr/kuafor-defne" → "kuafor-defne-qr-kart.png" */
 export function qrCardFileName(url: string): string {
-  const slug = displayUrl(url).split('/').filter(Boolean).pop() ?? 'rezervasyon';
-  return `${slug}-qr-kart.png`;
+  return `${bookingSlug(displayUrl(url))}-qr-kart.png`;
 }
 
-/**
- * Token değerlerini açık temada okur. Tema `data-theme` ile değişir (design-tokens); öznitelik aynı görevde geri
- * konduğu için ekran yeniden boyanmaz.
- */
+/** Kartın renklerini açık temada okur (kart temadan bağımsızdır). */
 export function readQrCardColors(root: HTMLElement = document.documentElement): QrCardColors {
-  const previous = root.dataset.theme;
-  root.dataset.theme = 'light';
-  try {
-    const style = getComputedStyle(root);
-    const entries = Object.entries(colorTokens).map(([key, token]) => [
-      key,
-      style.getPropertyValue(`--${token}`).trim(),
-    ]);
-    return Object.fromEntries(entries) as QrCardColors;
-  } finally {
-    if (previous === undefined) {
-      delete root.dataset.theme;
-    } else {
-      root.dataset.theme = previous;
-    }
-  }
-}
-
-function fontFamily(): string {
-  const family = getComputedStyle(document.documentElement)
-    .getPropertyValue('--yazi-aile-sans')
-    .trim();
-  return family === '' ? 'sans-serif' : family;
-}
-
-/** Metni verilen genişliğe sığacak satırlara böler (kelime bazında). */
-export function wrapText(
-  measure: (text: string) => number,
-  text: string,
-  maxWidth: number,
-): string[] {
-  const lines: string[] = [];
-  let line = '';
-  for (const word of text.split(/\s+/).filter(Boolean)) {
-    const candidate = line === '' ? word : `${line} ${word}`;
-    if (line !== '' && measure(candidate) > maxWidth) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = candidate;
-    }
-  }
-
-  if (line !== '') {
-    lines.push(line);
-  }
-
-  return lines;
-}
-
-/** Sığmayan metni sonuna "…" koyarak kısaltır. */
-export function fitText(measure: (text: string) => number, text: string, maxWidth: number): string {
-  if (measure(text) <= maxWidth) {
-    return text;
-  }
-
-  let end = text.length;
-  while (end > 1 && measure(`${text.slice(0, end).trimEnd()}…`) > maxWidth) {
-    end -= 1;
-  }
-
-  return `${text.slice(0, end).trimEnd()}…`;
-}
-
-function roundedRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  radii: number | number[],
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, radii);
+  return readLightTokens(colorTokens, root);
 }
 
 export interface QrCardInput {
@@ -211,33 +146,16 @@ export function drawQrCard(ctx: CanvasRenderingContext2D, input: QrCardInput) {
   ctx.fillText(qrCardHint, width / 2, 557);
 }
 
-/** Kartı PNG olarak üretir. Yazı tipleri yüklenmeden çizilirse yedek yazı tipi görünür; önce yüklenir. */
+/** Kartı PNG olarak üretir. */
 export async function renderQrCard(
   url: string,
   brandName: string,
   scale = defaultScale,
 ): Promise<Blob> {
   const family = fontFamily();
-  await Promise.all(
-    [500, 700, 800].map((weight) => document.fonts.load(`${String(weight)} 16px ${family}`)),
-  );
-  const canvas = document.createElement('canvas');
-  canvas.width = width * scale;
-  canvas.height = height * scale;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    throw new Error('Canvas desteklenmiyor.');
-  }
-
-  ctx.scale(scale, scale);
-  drawQrCard(ctx, { url, brandName, colors: readQrCardColors(), family });
-  return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (blob) {
-        resolve(blob);
-      } else {
-        reject(new Error('PNG üretilemedi.'));
-      }
-    }, 'image/png');
+  await loadFonts(family, [500, 700, 800]);
+  const colors = readQrCardColors();
+  return renderPng(width, height, scale, (ctx) => {
+    drawQrCard(ctx, { url, brandName, colors, family });
   });
 }
