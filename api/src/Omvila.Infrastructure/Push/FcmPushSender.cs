@@ -11,7 +11,8 @@ namespace Omvila.Infrastructure.Push;
 
 /// <summary>
 /// FCM HTTP v1 adaptörü. Hizmet hesabı anahtarıyla RS256 imzalı JWT → OAuth erişim jetonu (süresinden önce yenilenir) →
-/// <c>projects/{id}/messages:send</c>. 404 / UNREGISTERED ve jetona ait INVALID_ARGUMENT → <see cref="PushSendStatus.InvalidToken"/>;
+/// <c>projects/{id}/messages:send</c>. 404 / UNREGISTERED, jetona ait INVALID_ARGUMENT ve başka Firebase projesinin jetonu
+/// (403 + SENDER_ID_MISMATCH) → <see cref="PushSendStatus.InvalidToken"/>; diğer 403'ler (izin/rol) başarısız sayılır;
 /// 429, 5xx ve ağ hatası geçici. Jeton, gövde ve anahtar günlüğe yazılmaz.
 /// </summary>
 internal sealed partial class FcmPushSender(
@@ -53,7 +54,8 @@ internal sealed partial class FcmPushSender(
 
             var invalid = response.StatusCode == HttpStatusCode.NotFound
                 || text.Contains("UNREGISTERED", StringComparison.Ordinal)
-                || (response.StatusCode == HttpStatusCode.BadRequest && text.Contains("registration token", StringComparison.OrdinalIgnoreCase));
+                || (response.StatusCode == HttpStatusCode.BadRequest && text.Contains("registration token", StringComparison.OrdinalIgnoreCase))
+                || (response.StatusCode == HttpStatusCode.Forbidden && HasFcmErrorCode(text, "SENDER_ID_MISMATCH"));
             LogRejected(logger, (int)response.StatusCode);
             return new PushSendResult(invalid ? PushSendStatus.InvalidToken : PushSendStatus.Failed, FailureReason: $"fcm_{(int)response.StatusCode}");
         }
@@ -61,6 +63,38 @@ internal sealed partial class FcmPushSender(
         {
             LogRejected(logger, 0);
             return new PushSendResult(PushSendStatus.Failed, FailureReason: "fcm_unreachable");
+        }
+    }
+
+    /// <summary>FCM v1 hata gövdesinde <c>error.details[].errorCode</c> arar; gövde çözülemezse yok sayar.</summary>
+    private static bool HasFcmErrorCode(string body, string errorCode)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(body);
+            if (!document.RootElement.TryGetProperty("error", out var error)
+                || !error.TryGetProperty("details", out var details)
+                || details.ValueKind != JsonValueKind.Array)
+            {
+                return false;
+            }
+
+            foreach (var detail in details.EnumerateArray())
+            {
+                if (detail.ValueKind == JsonValueKind.Object
+                    && detail.TryGetProperty("errorCode", out var code)
+                    && code.ValueKind == JsonValueKind.String
+                    && string.Equals(code.GetString(), errorCode, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+        catch (JsonException)
+        {
+            return false;
         }
     }
 
