@@ -36,7 +36,7 @@ internal static class LoyaltyProgramEndpoints
         var brandId = tenant.RequireBrandId();
         var program = await db.LoyaltyPrograms.AsNoTracking().SingleOrDefaultAsync(p => p.BrandId == brandId, ct);
         return program is null
-            ? VersionedResults.Versioned(http, MissingVersion, LoyaltyProgramView.Missing())
+            ? VersionedResults.Versioned(http, MissingVersion, LoyaltyProgramView.Missing(MissingVersion))
             : VersionedResults.Versioned(http, program.Version, await ViewAsync(program, brandId, services, ct));
     }
 

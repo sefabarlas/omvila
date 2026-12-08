@@ -28,12 +28,19 @@
 	encode zstd gzip
 }
 
-# Ön yüzlerin CSP'si; tek argüman script-src'ye 'self' dışında eklenenler. Vite SPA'larında satır içi betik yok;
-# Next (rezervasyon, tanıtım) RSC yükünü ve tema betiğini satır içi <script> ile verir, 'unsafe-inline' gerekir.
-# style-src 'unsafe-inline': Next sunucuda style="" yazar. img-src: API (logo, galeri, personel fotoğrafı), blob: (kırpma
-# önizlemesi), data:. connect-src: API. API_URL web imajlarının derleme argümanıyla aynı köken (yerel denemede port dahil).
+# Ön yüzlerin ortak CSP'si; tek argüman script-src'ye 'self' dışında eklenenler. Vite SPA'larında satır içi betik yok.
+# Next (rezervasyon, tanıtım) RSC yükünü ve tema betiğini satır içi <script> ile verir: kenar 'unsafe-inline' verir ama
+# uygulama betikleri ikinci bir politikayla daraltır (rezervasyon: istek başına nonce başlığı, proxy.ts; tanıtım: derleme
+# anı sha256 özetleri, sayfa başına meta etiketi). Tarayıcı iki politikayı kesiştirir: yalnız nonce'lu veya özeti alınmış
+# betik çalışır. Bu yüzden başlık eklenir (+), arka ucun politikasını ezmez ve onun yerine geçmez; defer: arka uç
+# başlıkları yazıldıktan sonra. style-src 'unsafe-inline': Next sunucuda style="" yazar. img-src: API (logo, galeri,
+# personel fotoğrafı), blob: (kırpma önizlemesi), data:. connect-src: API. API_URL web imajlarının derleme argümanıyla
+# aynı köken (yerel denemede port dahil).
 (csp) {
-	header ?Content-Security-Policy "default-src 'self'; script-src 'self' {args[0]}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: {$API_URL:https://api.test.omvila.com.tr}; font-src 'self'; connect-src 'self' {$API_URL:https://api.test.omvila.com.tr}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+	header {
+		+Content-Security-Policy "default-src 'self'; script-src 'self' {args[0]}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: {$API_URL:https://api.test.omvila.com.tr}; font-src 'self'; connect-src 'self' {$API_URL:https://api.test.omvila.com.tr}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		defer
+	}
 }
 
 (protected) {

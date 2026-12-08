@@ -52,6 +52,7 @@ public sealed class LoyaltyProgramTests(PostgresFixture db) : IAsyncLifetime
         body.GetProperty("eligibleScope").GetString().ShouldBe("AllServices");
         body.GetProperty("eligibleServiceIds").GetArrayLength().ShouldBe(0);
         body.GetProperty("rewardValidityDays").ValueKind.ShouldBe(JsonValueKind.Null);
+        body.GetProperty("version").GetString().ShouldBe("W/\"0\"");
     }
 
     [Fact]
@@ -66,6 +67,8 @@ public sealed class LoyaltyProgramTests(PostgresFixture db) : IAsyncLifetime
         saved.Body.GetProperty("rewardService").GetProperty("name").GetString().ShouldBe("Fön");
         var read = await _api.GetAsync(Path, _token);
         read.ETag.ShouldBe(saved.ETag);
+        saved.Body.GetProperty("version").GetString().ShouldBe(saved.ETag);
+        read.Body.GetProperty("version").GetString().ShouldBe(read.ETag);
         read.Body.GetProperty("stampTarget").GetInt32().ShouldBe(10);
         read.Body.GetProperty("eligibleScope").GetString().ShouldBe("AllServices");
 

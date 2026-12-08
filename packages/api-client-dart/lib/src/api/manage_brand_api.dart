@@ -678,7 +678,7 @@ _responseData = rawData == null ? null : deserialize<DataExportRequestResult, Da
   }
 
   /// Sadakat kartı kuralı (Ayarlar › Sadakat kartı)
-  /// AyarlarSadakat ekranı (yol haritası C6, docs/dilimler/dilim-08-sadakat-karti.md). Marka başına bir kural, bütün şubelerde geçerli. Kural hiç kaydedilmediyse de 200 döner: configured &#x3D; false, isEnabled &#x3D; false, stampTarget varsayılan (10), rewardService null; ETag W/\&quot;0\&quot; olur ve ilk PUT bu değerle gönderilir. stampTargetMin ve stampTargetMax formun sınırıdır (platform varsayılanı). İzin: settings.manage. 
+  /// AyarlarSadakat ekranı (yol haritası C6, docs/dilimler/dilim-08-sadakat-karti.md). Marka başına bir kural, bütün şubelerde geçerli. Kural hiç kaydedilmediyse de 200 döner: configured &#x3D; false, isEnabled &#x3D; false, stampTarget varsayılan (10), rewardService null; ETag ve version W/\&quot;0\&quot; olur ve ilk PUT bu değerle gönderilir. stampTargetMin ve stampTargetMax formun sınırıdır (platform varsayılanı). İzin: settings.manage. 
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
