@@ -347,7 +347,7 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
                  p AS (UPDATE sales.payments SET reference = 'Ayşe Yılmaz havalesi' WHERE brand_customer_id = '{card}' RETURNING 1),
                  t AS (UPDATE scheduling.walk_in_tickets SET brand_customer_id = '{card}' WHERE id = '{ticket.Body.GetProperty("id").GetString()}' RETURNING 1),
                  r AS (INSERT INTO reviews.reviews (id, brand_id, branch_id, appointment_id, brand_customer_id, rating, comment, service_names, is_published, created_utc, reply_text, replied_utc, replied_by_name)
-                       SELECT '0193a8f0-0000-7000-8000-0000000000aa', brand_id, branch_id, id, brand_customer_id, 4, 'Ayşe: çok memnun kaldım', '{{Fön}}', true, '2026-11-20T10:00:00Z', 'Teşekkürler Ayşe Hanım', '2026-11-21T10:00:00Z', 'Defne Kaya'
+                       SELECT '0193a8f0-0000-7000-8000-0000000000aa', brand_id, branch_id, id, brand_customer_id, 4, 'Ayşe: çok memnun kaldım', ARRAY['Fön'], true, '2026-11-20T10:00:00Z', 'Teşekkürler Ayşe Hanım', '2026-11-21T10:00:00Z', 'Defne Kaya'
                        FROM scheduling.appointments WHERE id = '{appointmentId}' RETURNING 1)
             SELECT (SELECT count(*) FROM a)::int + (SELECT count(*) FROM w)::int + (SELECT count(*) FROM p)::int + (SELECT count(*) FROM t)::int + (SELECT count(*) FROM r)::int
             """)).ShouldBe(5);
