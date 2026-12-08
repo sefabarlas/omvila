@@ -1,4 +1,4 @@
-"""Reels ses efektleri için ortak sentez araçları (telifsiz, yalnız standart kütüphane).
+"""Reels ses efektleri için ortak sentez araçları (lisans gerektirmez, yalnız standart kütüphane).
 
 Bir videonun efekt.py'si bunları içe aktarır, kendi zaman çizelgesini kurar ve efekt.wav yazar:
 
