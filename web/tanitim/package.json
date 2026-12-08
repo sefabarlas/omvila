@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 3001",
-    "build": "next build",
+    "build": "next build && node scripts/csp-hashes.mjs",
     "start": "node scripts/serve.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p e2e",
     "lint": "eslint --max-warnings=0 src e2e scripts *.config.ts lighthouserc.cjs",
