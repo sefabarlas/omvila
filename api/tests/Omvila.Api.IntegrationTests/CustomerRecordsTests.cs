@@ -1,9 +1,7 @@
-using System.Collections.Concurrent;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using Microsoft.Extensions.Logging;
 using NodaTime;
 using Omvila.TestKit;
 
@@ -22,7 +20,7 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
     private const string AysePhone = "+905321234567";
     private const string AyseOtherPhone = "+905339876543";
     private const string FridayAt1430 = "2026-11-27T11:30:00Z";
-    private readonly CapturingLoggerProvider _logs = new();
+    private readonly SerilogCapture _logs = new();
     private OmvilaApiFactory _factory = null!;
     private ManageApi _api = null!;
     private string _token = null!;
@@ -83,7 +81,6 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         await _factory.DisposeAsync();
-        _logs.Dispose();
     }
 
     // ───────── Birleştirme ─────────
@@ -498,14 +495,7 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
 
     private Task<ManageApi.Response> PostAsync(string path, object body) => _api.SendAsync(HttpMethod.Post, path, body, _token, Key());
 
-    private void AssertNoPersonalDataInLogs(params string[] values)
-    {
-        var text = string.Join('\n', _logs.Messages);
-        foreach (var value in values)
-        {
-            text.ShouldNotContain(value, Case.Sensitive, "günlükte kişisel veri olmamalı");
-        }
-    }
+    private void AssertNoPersonalDataInLogs(params string[] values) => _logs.ShouldNotContainAny(values);
 
     private static string Iso(Instant at) => NodaTime.Text.InstantPattern.General.Format(at);
 
@@ -514,28 +504,4 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
 
     private Dictionary<string, string> Key() =>
         new(StringComparer.Ordinal) { ["Idempotency-Key"] = $"0193a8f0-0000-7000-8000-{Interlocked.Increment(ref _requests):D12}" };
-
-    private sealed class CapturingLoggerProvider : ILoggerProvider
-    {
-        private readonly ConcurrentQueue<string> _messages = new();
-
-        public IReadOnlyCollection<string> Messages => _messages.ToArray();
-
-        public ILogger CreateLogger(string categoryName) => new CapturingLogger(_messages);
-
-        public void Dispose()
-        {
-        }
-
-        private sealed class CapturingLogger(ConcurrentQueue<string> messages) : ILogger
-        {
-            public IDisposable? BeginScope<TState>(TState state)
-                where TState : notnull => null;
-
-            public bool IsEnabled(LogLevel logLevel) => true;
-
-            public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
-                messages.Enqueue(formatter(state, exception) + (exception is null ? string.Empty : "\n" + exception));
-        }
-    }
 }
