@@ -21,15 +21,19 @@ Seçim 2026-12-08'de yapıldı (fiyatlar o günkü sipariş sayfalarından, KDV 
 | Ne | Firma ve paket | Yer | Fiyat | Neden |
 |---|---|---|---|---|
 | Sunucu | **Burtinet VPS-3**: 4 vCPU, 8 GB, 80 GB NVMe, KVM | İstanbul, Mars veri merkezi (Tier III) | Aylık $26,40; yıllıkta $20,70/ay | KVM, %99,9 SLA, e-Arşiv fatura; Verinox (₺395) daha ucuzdu ama firma bilgisi doğrulanamadı |
-| Nesne deposu | **sunucu.com.tr Nesne Depolama**, 100 GB paket, `tr-ist-1` | İstanbul, Star of Bosphorus (Tier III); bölgede 3 kopya | ₺357/ay; yıllıkta 10 ay öder, 12 ay kullanırsınız | S3 (SigV4), sürümleme, nesne kilidi (Governance), TL fiyat; sunucudan farklı firma ve veri merkezi |
+| Nesne deposu | **sunucu.com.tr Nesne Depolama**, 100 GB paket, `tr-ist-1` | İstanbul Tuzla, Star of Bosphorus (Tier III); 3 kopya İstanbul'da, diskte şifreli | $6,99/ay + KDV (≈ ₺357; TL fatura güncel kurla), ayda 200 GB dışa trafik dahil; yıllıkta 10 ay öder, 12 ay kullanırsınız | S3 (SigV4), sürümleme, nesne kilidi, yaşam döngüsü kuralları; sunucudan farklı firma ve veri merkezi |
 
 Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödemede).
 
 - **Disk:** 80 GB başlangıç için yeterli: dosyalar nesne deposunda, sunucuda yalnız veritabanı, imajlar ve 7 günlük yerel `pg_dump`. Disk %70'i geçerse (A2 uyarısı) paket büyütülür.
-- **Depo boyutu:** 100 GB; veritabanı yedeği, 14 günlük WAL ve dosyalar bunu aşarsa üst pakete geçilir. Ek indirme trafiği GB başına 0,01 USD.
+- **Depo boyutu:** 100 GB; veritabanı yedeği, 14 günlük WAL ve dosyalar bunu aşarsa üst pakete geçilir. Kota sert sınırdır; %80 ve %95'te sağlayıcı uyarı gönderir, yükseltme panelden kesintisiz yapılır. Ek indirme trafiği GB başına 0,01 USD.
 - **Satın alma sırası:** ilk ay aylık ödenir; WAL-G yedeği, S3 bağlantısı ve A3 yük testi bu sunucuda denendikten sonra yıllığa geçilir. Performans yetmezse aynı yapı sunucu.com.tr Bulut Sunucu #2'ye (4 vCPU, 8 GB, 120 GB; ₺1.531/ay) taşınır; o durumda nesne deposu başka bir firmaya (ör. CloudRUX) alınır.
-- **Satın almadan önce sorulacaklar:** şahıs adına e-Arşiv fatura; KVKK veri işleyen sözleşmesinin imzalanması (iki firma için de; imzalamayan firma seçilmez, A4 ile birlikte); Burtinet'te vCPU'nun ayrılmış mı paylaşımlı mı olduğu ve SLA belgesi.
-- **Depo düzeni:** iki kova, `omvila-prod-files` (dosyalar, sürümleme açık) ve `omvila-prod-backup` (yedekler, sürümleme ve nesne kilidi açık). Anahtarlar kova başınadır: dosyalar için uygulama anahtarı, yedek kovası için yalnız WAL-G'nin kullandığı anahtar, geri yükleme provası için ayrı okuma anahtarı (sağlayıcı sınırı: kova başına 2, hesapta 4 anahtar). Nesne kilidi Governance kipinde olduğundan kilidi kaldırma yetkisi olan anahtar sunucuya konmaz.
+- **Satın almadan önce sorulacaklar:** şahıs adına e-Arşiv fatura; KVKK veri işleyen sözleşmesinin imzalanması (iki firma için de; imzalamayan firma seçilmez, A4 ile birlikte); Burtinet'te vCPU'nun ayrılmış mı paylaşımlı mı olduğu ve SLA belgesi. Burtinet'in yanıtı bekleniyor.
+- **sunucu.com.tr yanıtı (2026-12-08, uygun):** şahıs adına e-Arşiv fatura kesilir; şirket kurulunca paneldeki fatura bilgisi güncellenir, hizmet ve veri taşınmaz. Object Storage için ayrı bir veri işleme sözleşmesi var (`sunucu.com.tr/veri-isleme-sozlesmesi/object-storage`); hizmet açılınca panelde çevrim içi imzalanır. Veri yalnız İstanbul'da, yurt dışına aktarım yok. Yüzdeli SLA belgesi yok (durum sayfası `sunucu.com.tr/durum`, planlı bakım 72 saat önce duyurulur); yedek deposu için kabul edilebilir, çünkü depo kesintisi canlıyı durdurmaz, yalnız yedeği ve dosya yüklemeyi geciktirir. Anahtar yetkileri sabittir (okuma, yükleme, listeleme, silme birlikte); salt okuma, silmesiz yazma ve bucket policy yok. Governance kipindeki nesne kilidini hiçbir anahtar aşamaz, panelde de kaldırılamaz. Aylık ödemede ilk ay 30 gün içinde iade edilir. Anahtar sınırı talep üzerine artırılır.
+- **Depo düzeni:** sağlayıcıda silme yetkisi olmayan anahtar tanımlanamadığı için yedeği silmeye karşı nesne kilidi korur:
+  - `omvila-prod-backup`: kova oluşturulurken nesne kilidi açılır, varsayılan saklama **14 gün**; sürümleme açık. Yaşam döngüsü kuralı: güncel olmayan sürümler kilit süresi dolduktan 1 gün sonra silinir. Sunucu ele geçirilse bile son 14 günün yedeği silinemez; WAL-G'nin sildikleri silme işareti olarak kalır ve kilit dolunca temizlenir. Böylece yedekteki veri en çok yaklaşık 16 gün kalır.
+  - `omvila-prod-files`: sürümleme açık, nesne kilidi **kapalı** (KVKK silmesi ve galeriden kaldırma dosyayı gerçekten silebilmeli). Yaşam döngüsü kuralı: güncel olmayan sürümler 7 gün sonra silinir; yanlışlıkla silinen dosya bu sürede geri alınır.
+  - Anahtarlar kova başınadır ve her biri yalnız canlı sunucunun IP'sine açılır (anahtar başına 20 IP/CIDR): `files` anahtarı uygulamada, `backup` anahtarı yalnız WAL-G'de. Geri yükleme provası için üçüncü anahtar yalnız `omvila-prod-backup`'a, prova sunucusunun IP'siyle ve provadan sonra silinir (hesap sınırı 4 anahtar).
 - **DNS:** Cloudflare'de canlı alt adları (`salon`, `admin`, `r`, `api`, çıplak alan adı ve `www`); test ortamındaki gibi proxy kapalı, sertifikayı Caddy alır. Açılışta `omvila.com.tr` test sunucusundan canlıya geçer (T-153).
 
 ### 2. Canlı compose (`deploy/production/`)
@@ -56,9 +60,9 @@ Test ortamının (`deploy/staging/`) kopyası değil, ondan türetilmiş sade bi
 - **Sürüm kaydı:** canlıda çalışan sürüm `REVISION` ve imaj özetleriyle sunucuda, dağıtım geçmişi GitHub Environment'ta.
 
 ### 5. Yedekleme ve geri yükleme provası
-- **Sürekli:** WAL-G ile WAL arşivi `omvila-prod-backup` kovasına, istemci tarafında şifreli (libsodium). Günlük tam yedek (`wal-g backup-push`, 03:30 Europe/Istanbul), 14 gün saklama (`wal-g delete retain`).
+- **Sürekli:** WAL-G ile WAL arşivi `omvila-prod-backup` kovasına, istemci tarafında şifreli (libsodium). Günlük tam yedek (`wal-g backup-push`, 03:30 Europe/Istanbul), 14 gün saklama (`wal-g delete retain`); kova nesne kilidiyle korunur (§ 1).
 - **Ek yerel kopya:** günlük `pg_dump` sunucu diskinde 7 gün (test ortamındaki `pg-backup.sh` deseni); nesne deposuna erişilemediğinde hızlı geri dönüş için.
-- **Dosyalar:** `omvila-prod-files` kovasında sürümleme açık (sağlayıcı destekliyorsa); desteklemiyorsa günlük kopya yedek kovasına.
+- **Dosyalar:** `omvila-prod-files` kovasında sürümleme açık, güncel olmayan sürümler 7 gün (§ 1 Depo düzeni). Kova aynı sağlayıcıda tek kopyadır (İstanbul'da 3 düğüm); ayrı bir sunucu dışı kopyası yoktur. Dosyalar (logo, fotoğraf, galeri, dekont) yeniden yüklenebilir türdendir; ihtiyaç doğarsa haftalık kopya canlı sunucunun diskine alınır.
 - **Sunucu:** sağlayıcının anlık görüntüsü yalnız işletim sistemi kurulumu için kolaylıktır; veritabanı yedeği yerine geçmez.
 - **İzleme:** son başarılı WAL arşivi ve son tam yedek yaşı metrik olarak toplanır; eşiği aşarsa uyarı (A2).
 - **Prova (ilk kez canlı açılmadan önce, sonra ayda bir):**
