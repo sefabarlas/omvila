@@ -121,6 +121,11 @@ public static class InfrastructureServiceCollectionExtensions
                 + "S3 için S3:ServiceUrl, Region, Bucket, AccessKey, SecretKey zorunlu; PublicBaseUrl varsa mutlak adres).")
             .ValidateOnStart();
         services.AddSingleton(FileStorageFactory.Create);
+        services.AddOptions<ImageProcessingOptions>()
+            .Bind(configuration.GetSection(ImageProcessingOptions.Section))
+            .Validate(o => o.IsValid(), "Resim çözme ayarı eksik veya geçersiz (appsettings \"ImageProcessing\": MaxSourcePixels, MaxDecodedPixels ≤ MaxSourcePixels, MaxConcurrentDecodes; hepsi > 0).")
+            .ValidateOnStart();
+        services.AddSingleton<ImageReencoder>();
 
         // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
         // Sahte sağlayıcının raporu yalnız sahte sağlayıcı seçiliyken (Development, Testing, izinli Staging) açılır.

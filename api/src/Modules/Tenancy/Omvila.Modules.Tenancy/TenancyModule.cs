@@ -60,7 +60,8 @@ public static class TenancyModule
         services.AddScoped(sp => new DemoData.TenancyDemoData(
             sp.GetRequiredService<TenancyDbContext>(), sp.GetRequiredService<Identity.Contracts.IStaffMemberships>(),
             sp.GetRequiredService<OnboardingService>(), sp.GetRequiredService<IbanProtector>(), sp.GetRequiredService<IIdGenerator>(), sp.GetRequiredService<NodaTime.IClock>(),
-            sp.GetRequiredService<IFileStorage>(), sp.GetRequiredService<IOptions<FileStorageOptions>>().Value));
+            sp.GetRequiredService<IFileStorage>(), sp.GetRequiredService<IOptions<FileStorageOptions>>().Value,
+            sp.GetRequiredService<ImageReencoder>()));
         services.AddBrandDataEraser<TenancyDbContext>(typeof(Domain.Brand));
         return services;
     }
