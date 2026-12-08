@@ -243,6 +243,73 @@ Notlar:
 - **Etiketler:** #kuaför #berber #güzelliksalonu #spa #diyetisyen #randevu #onlinerandevu #salonyönetimi (her videoda en fazla 8).
 - **Müzik:** Instagram'ın kitaplığından, seslendirmenin altında kısık.
 
+### Açıklamalar (lansman öncesi)
+
+Lansman öncesi videolar deneme yerine Yakında sayfasındaki "Haber al" listesine yönlendirir. Kapak olarak klasördeki `kapak.png` yüklenir.
+
+**1 · logo** (profilde sabitlenir)
+```
+Randevular telefonda, defterde, mesajlarda dağılmasın diye OMVILA'yı yapıyoruz. Online randevu, hatırlatma, kapora ve takvim tek yerde.
+
+Açılışta ilk siz haber alın: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#omvila #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #yakında
+```
+
+**2 · kimin-icin**
+```
+Berber, kuaför, güzellik salonu, spa ya da diyetisyen: randevuyla çalışıyorsanız OMVILA sizin için. Hangi işi yaparsanız yapın, günün bütün randevuları tek takvimde.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #spa #diyetisyen #randevu #onlinerandevu #salonyönetimi
+```
+
+**3 · daginik-gun**
+```
+Defterde bir saat, mesajda bir soru, cevapsız aramalarda bir randevu; sonunda aynı saate iki kişi. OMVILA'da hepsi tek takvimde ve dolu saate ikinci randevu verilmez.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#randevu #randevutakvimi #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**4 · kapora**
+```
+Gelmeyen müşteri boş kalan bir saat demek. Daha önce gelmeyenden kapora isteyin: müşteri havaleyi doğrudan sizin hesabınıza yapar, siz "Kapora geldi" deyince randevu onaylanır.
+
+OMVILA ödemeye aracılık etmez, komisyon almaz. Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#kapora #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**5 · bekleme**
+```
+İptal gelen saat boş kalmak zorunda değil. Saat bekleme listesindeki müşteriye teklif edilir, 15 dakika onun için tutulur; kabul ederse randevu takviminizde.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#beklemelistesi #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**6 · gece-randevu**
+```
+Saat gece 23:30, salon kapalı, telefonunuz sessizde. Müşteriniz bağlantınızdan üye olmadan randevu alır; sabah takviminizi açtığınızda randevu orada.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#onlinerandevu #randevu #randevual #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**7 · hatirlatma**
+```
+Unutulan randevu boş kalan bir saat demek. OMVILA randevudan 1 gün ve 2 saat önce müşteriye SMS ile hatırlatır; uygulaması olan müşteriye bildirim olarak gider.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#randevuhatırlatma #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
 ## 6. Altyapıda sıradaki iş
 
 Seri büyüdükçe kopyala-yapıştır yerine:
