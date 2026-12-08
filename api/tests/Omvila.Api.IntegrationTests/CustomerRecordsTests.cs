@@ -308,6 +308,8 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
         (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{card}/deletion", new { confirmFullName = "Ayşe Yılmaz" }, manager)).Status
             .ShouldBe(403, "customer.kvkk yalnız Owner");
 
+        await AddFreeTextsAsync(card, appointmentId);
+
         var deleted = await DeleteAsync(card, "  AYŞE YILMAZ ");
 
         deleted.Status.ShouldBe(200, deleted.Body.ToString());
@@ -319,6 +321,7 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
         (deleted.Body.TryGetProperty("brandCustomerId", out var bc) && bc.ValueKind != JsonValueKind.Null).ShouldBeFalse();
         await AssertAnonymizedAsync(card, kaan, kaanCard!);
         await AssertErasureSideEffectsAsync(card, appointmentId);
+        await AssertFreeTextsClearedAsync(card, appointmentId);
 
         // Talepler listesi; ikinci deneme 409; aynı numara yeniden eklenince yeni kart açılır.
         await AssertDeletionRequestsAsync(kaan);
@@ -332,6 +335,29 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
     }
 
     // ───────── yardımcılar ─────────
+
+    // Müşteriye ait serbest metinler ve kapıda sıra biletindeki ad/telefon kopyası (T-169 E2, E3).
+    private async Task AddFreeTextsAsync(string card, string appointmentId)
+    {
+        var ticket = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/walk-in-tickets", new { branchId = _merkez, fullName = "Ayşe Yılmaz", phone = AysePhone }, _token, Key());
+        ticket.Status.ShouldBe(201, ticket.Body.ToString());
+        (await _api.ScalarAsync<int>($"""
+            WITH a AS (UPDATE scheduling.appointments SET customer_note = 'Ayşe: alerjim var', staff_note = 'Ayşe 0555', cancellation_note = 'Ayşe aradı', deposit_refund_note = 'Ayşe IBAN' WHERE id = '{appointmentId}' RETURNING 1),
+                 w AS (UPDATE scheduling.waitlist_entries SET note = 'Ayşe öğleden sonra' WHERE brand_customer_id = '{card}' RETURNING 1),
+                 p AS (UPDATE sales.payments SET reference = 'Ayşe Yılmaz havalesi' WHERE brand_customer_id = '{card}' RETURNING 1),
+                 t AS (UPDATE scheduling.walk_in_tickets SET brand_customer_id = '{card}' WHERE id = '{ticket.Body.GetProperty("id").GetString()}' RETURNING 1)
+            SELECT (SELECT count(*) FROM a)::int + (SELECT count(*) FROM w)::int + (SELECT count(*) FROM p)::int + (SELECT count(*) FROM t)::int
+            """)).ShouldBe(4);
+    }
+
+    private async Task AssertFreeTextsClearedAsync(string card, string appointmentId)
+    {
+        (await _api.ScalarAsync<bool>($"SELECT customer_note IS NULL AND staff_note IS NULL AND cancellation_note IS NULL AND deposit_refund_note IS NULL FROM scheduling.appointments WHERE id = '{appointmentId}'"))
+            .ShouldBeTrue("randevudaki serbest metinler boşalır");
+        (await _api.ScalarAsync<bool>($"SELECT bool_and(note IS NULL) FROM scheduling.waitlist_entries WHERE brand_customer_id = '{card}'")).ShouldBeTrue();
+        (await _api.ScalarAsync<string>($"SELECT coalesce(reference, '-') || '/' || amount_minor FROM sales.payments WHERE brand_customer_id = '{card}'")).ShouldStartWith("-/", Case.Sensitive, "tutar kalır, açıklama gider");
+        (await _api.ScalarAsync<string>($"SELECT customer_name || '/' || coalesce(phone_e164, '-') FROM scheduling.walk_in_tickets WHERE brand_customer_id = '{card}'")).ShouldBe("Silinmiş müşteri/-");
+    }
 
     private async Task AssertAnonymizedAsync(string card, string kaan, string kaanCard)
     {
