@@ -15,6 +15,10 @@ export function createNonce(): string {
 
 /** Betik politikası. Geliştirmede React hata ayıklaması eval kullanır ('unsafe-eval' yalnız orada). */
 export function scriptPolicy(nonce: string, development: boolean): string {
-  const scripts = [`'nonce-${nonce}'`, "'strict-dynamic'", ...(development ? ["'unsafe-eval'"] : [])];
+  const scripts = [
+    `'nonce-${nonce}'`,
+    "'strict-dynamic'",
+    ...(development ? ["'unsafe-eval'"] : []),
+  ];
   return `script-src ${scripts.join(' ')}; object-src 'none'; base-uri 'self'`;
 }

@@ -25,7 +25,9 @@ describe('csp-hashes', () => {
     const meta = html.indexOf('http-equiv="Content-Security-Policy"');
     expect(meta).toBeGreaterThan(html.indexOf('<meta charSet="utf-8"/>'));
     expect(meta).toBeLessThan(html.indexOf('<script'));
-    expect(html).toContain(`content="script-src 'self' ${inlineScriptHashes(page).join(' ')}; object-src 'none'; base-uri 'self'"`);
+    expect(html).toContain(
+      `content="script-src 'self' ${inlineScriptHashes(page).join(' ')}; object-src 'none'; base-uri 'self'"`,
+    );
     expect(html).not.toContain('unsafe-inline');
   });
 

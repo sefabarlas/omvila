@@ -13,7 +13,9 @@ describe('csp', () => {
   });
 
   it('betik politikası nonce ve strict-dynamic taşır, unsafe-inline taşımaz', () => {
-    expect(scriptPolicy('abc', false)).toBe("script-src 'nonce-abc' 'strict-dynamic'; object-src 'none'; base-uri 'self'");
+    expect(scriptPolicy('abc', false)).toBe(
+      "script-src 'nonce-abc' 'strict-dynamic'; object-src 'none'; base-uri 'self'",
+    );
     expect(scriptPolicy('abc', true)).toContain("'unsafe-eval'");
     expect(scriptPolicy('abc', false)).not.toContain('unsafe');
   });
@@ -26,6 +28,10 @@ describe('csp', () => {
     expect(forwarded).toBeTruthy();
     expect(policy).toContain(`'nonce-${forwarded ?? ''}'`);
     expect(response.headers.get('x-middleware-request-content-security-policy')).toBe(policy);
-    expect(proxy(new NextRequest('https://r.test.omvila.com.tr/kuafor-defne')).headers.get('content-security-policy')).not.toBe(policy);
+    expect(
+      proxy(new NextRequest('https://r.test.omvila.com.tr/kuafor-defne')).headers.get(
+        'content-security-policy',
+      ),
+    ).not.toBe(policy);
   });
 });

@@ -46,7 +46,9 @@ export function withCspMeta(html) {
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true, recursive: true });
-  return entries.filter((e) => e.isFile() && e.name.endsWith('.html')).map((e) => join(e.parentPath, e.name));
+  return entries
+    .filter((e) => e.isFile() && e.name.endsWith('.html'))
+    .map((e) => join(e.parentPath, e.name));
 }
 
 async function main() {
