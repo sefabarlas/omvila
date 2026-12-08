@@ -117,4 +117,4 @@ v1'de kampanya gönderimi yok (T-09); metin ileride gönderim açılınca kullan
 3. **Onay kaydı.** Karar: zaman, metin sürümü ve IP saklanır (T-153 güncellenir).
 4. **Veri işleme eki.** Salon aboneliği sözleşmesine, OMVILA'nın veri işleyen olduğu, alt işleyenleri ve ülkelerini sayan bir ek.
 5. **İhlal planı** (72 saat içinde Kurul'a bildirim) ve **saklama-imha politikası**.
-6. VERBİS: bugünkü eşiklerle (50 çalışan, 100 milyon TL bilanço altı) kayıt zorunlu değil.
+6. VERBİS: bugünkü eşiklerle (50 çalışan, 100 milyon TL bilanço altı) kayıt zorunlu değil. Ayrıntı ve kaynaklar: [kisisel-veri-envanteri.md](kisisel-veri-envanteri.md) § 9 (T-169).

@@ -2,12 +2,15 @@
 
 ## Kişisel veri envanteri
 
+Aşağıdaki tablo koruma özetidir. Tablo ve alan düzeyinde tam envanter (amaç, hukuki sebep, ilgili kişi grubu, alıcılar, saklama, VERBİS değerlendirmesi): [hukuk/kisisel-veri-envanteri.md](../hukuk/kisisel-veri-envanteri.md) (A4).
+
+
 | Veri | Nerede | Sınıf | Koruma |
 |---|---|---|---|
 | Telefon (müşteri, kullanıcı) | `customers.customers`, `identity.users` | Kişisel | Maskeli gösterim (Personel), günlükte yok |
 | Ad soyad | aynı (işletme sahibinde kayıt ekranındaki "Adınız soyadınız", T-130; ayrıca `tenancy.staff`) | Kişisel | Günlükte ve hata izinde yok; doğrulama hatası yalnız kod döner (değer dönmez); işletme kullanıcıları aydınlatma metninin kapsamında |
 | E-posta | aynı | Kişisel | Günlükte yok |
-| Doğum yılı, cinsiyet | `customers.customers` | Kişisel | İsteğe bağlı |
+| Doğum yılı | `customers.customers`, `brand_customers` | Kişisel | İsteğe bağlı |
 | Salon notları | `brand_customers.notes` | Kişisel (serbest metin) | Sağlık verisi yazılmaz uyarısı; yalnız marka görür; günlükte yok |
 | IBAN (salon) | `tenancy.brand_bank_accounts` | Finansal | Uygulama düzeyinde şifreli, listelerde son 4 hane |
 | OAuth jetonları (Google) | `integrations.calendar_links` | Gizli | Şifreli |
@@ -17,7 +20,7 @@
 | IP adresi | `consent_records`, `audit_log` | Kişisel | Saklama süresi |
 | Dekont dosyası | dosya deposu | Finansal | Özel bucket, imzalı kısa ömürlü URL |
 
-**Tutulmayan veri:** sağlık verisi (alerji, hassasiyet, rahatsızlık), tam doğum tarihi, kart bilgisi, kimlik numarası, müşteri fotoğrafı.
+**Tutulmayan veri:** sağlık verisi (alerji, hassasiyet, rahatsızlık), tam doğum tarihi, cinsiyet, kart bilgisi, kimlik numarası, müşteri fotoğrafı.
 
 ## Roller (KVKK)
 - Salon (Brand): müşteri verisinin **veri sorumlusu**. OMVILA: **veri işleyen** (varsayım H-02, hukuk onayı bekliyor).
