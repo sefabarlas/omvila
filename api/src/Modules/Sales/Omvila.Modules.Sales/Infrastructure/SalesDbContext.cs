@@ -25,6 +25,12 @@ internal sealed class SalesDbContext(DbContextOptions<SalesDbContext> options) :
 
     public DbSet<CashDayClose> CashDayCloses => Set<CashDayClose>();
 
+    public DbSet<LoyaltyProgram> LoyaltyPrograms => Set<LoyaltyProgram>();
+
+    public DbSet<LoyaltyStampEntry> LoyaltyStampEntries => Set<LoyaltyStampEntry>();
+
+    public DbSet<LoyaltyReward> LoyaltyRewards => Set<LoyaltyReward>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);
