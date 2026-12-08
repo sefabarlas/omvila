@@ -257,6 +257,109 @@
   background: var(--kapak-kum);
 }
 
+/* salon-paneli/AyarlarRezervasyon: "Sitenize randevu butonu" (C5). Örnek ve önizleme renkleri satır içi gelir: kodla aynı
+   açık tema değerleri, panel koyu temada olsa da. */
+.siteSwatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--kontrol-sm);
+  height: var(--kontrol-sm);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--kose-tam);
+  cursor: pointer;
+}
+
+.siteSwatch:has(.swatchInput:checked) {
+  box-shadow:
+    0 0 0 2px var(--zemin-yukseltilmis),
+    0 0 0 4px var(--metin);
+}
+
+.siteSwatch:has(.swatchInput:focus-visible) {
+  outline: 2px solid var(--odak);
+  outline-offset: 4px;
+}
+
+.siteSwatchFill {
+  width: calc(var(--kontrol-sm) - 4px);
+  height: calc(var(--kontrol-sm) - 4px);
+  border-radius: var(--kose-tam);
+  pointer-events: none;
+}
+
+.siteGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: var(--bosluk-4);
+  padding-top: var(--bosluk-4);
+  border-top: 1px solid var(--cizgi);
+}
+
+.siteLabel {
+  margin: 0 0 var(--bosluk-2);
+  font-size: var(--yazi-govde-boyut);
+  font-weight: 800;
+}
+
+.sitePreview {
+  display: grid;
+  place-items: center;
+  height: 132px;
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-lg);
+}
+
+.siteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font:
+    700 16px/1.25 system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+
+.siteCode {
+  min-width: 0;
+}
+
+.siteCodeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+}
+
+.siteCodeHead .siteLabel {
+  margin: 0;
+}
+
+.siteCodeBox {
+  height: 132px;
+  margin: var(--bosluk-2) 0 0;
+  padding: var(--bosluk-3) 14px;
+  overflow: auto;
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+  color: var(--metin);
+  font:
+    500 12px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.siteNote {
+  margin: var(--bosluk-3) 0 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
 .visuallyHidden {
   position: absolute;
   width: 1px;
@@ -297,6 +400,14 @@
 
   .linkCard {
     flex-wrap: wrap;
+  }
+
+  .linkActions {
+    flex-wrap: wrap;
+  }
+
+  .siteGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
