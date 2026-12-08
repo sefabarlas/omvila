@@ -5,20 +5,21 @@ export const api = `http://localhost:${process.env.E2E_API_PORT ?? '4010'}/api/v
 export const json = (body: unknown, status = 200) => ({
   status,
   contentType: 'application/json',
-  // Tarayıcıdan Prism'e çapraz köken istekleri; yanıtı test verdiğinde CORS başlığı da gerekir (admin yüzeyi çerezsiz).
-  headers: { 'Access-Control-Allow-Origin': '*' },
+  // Tarayıcıdan Prism'e çapraz köken istekleri (çerezli; A3 bulgu 16); yanıtı test verdiğinde CORS başlıkları da gerekir.
+  headers: {
+    'Access-Control-Allow-Origin': 'http://localhost:5181',
+    'Access-Control-Allow-Credentials': 'true',
+  },
   body: JSON.stringify(body),
 });
 
-/** Sekmede yenileme jetonu var (sayfa yenilenmiş gibi): Prism yenileme örneğiyle oturum açılır. */
-export async function signedIn(page: Page) {
-  await page.addInitScript(() => {
-    try {
-      sessionStorage.setItem('omvila.platform.yenileme', 'ornek-yenileme-jetonu');
-    } catch {
-      // Depolama kapalıysa giriş ekranı açılır.
-    }
-  });
+/** Yenileme çerezi yok: giriş ekranı açılır (varsayılan: Prism yenileme örneğiyle oturum açık). */
+export async function signedOut(page: Page) {
+  await page.route(`${api}/auth/refresh`, (route) =>
+    route.request().method() === 'OPTIONS'
+      ? route.fallback()
+      : route.fulfill(json({ code: 'unauthorized' }, 401)),
+  );
 }
 
 /** Belirli GET yanıtını verir (geri kalan istekler Prism'e). */
