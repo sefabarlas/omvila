@@ -23,7 +23,7 @@ Durum: 🟡 varsayımla ilerlendi · 🔴 karar bekliyor (iş başlamadan) · �
 | S-13 | Hatırlatma, sessiz saatler, değerlendirme zamanı, havale süresi, iptal/erteleme süreleri | ✅ Teslim notlarındaki örnek değerler ("Onay" bekleyenler). Kullanıcı onayı 2026-12-06 | 3 |
 | S-14 | Yer tutucular: fiyat, plan sınırı, deneme kontörü, KDV, OMVILA banka, alan adı | 🔴 Büyük ölçüde karar verildi (2026-12-02): alan adı `omvila.com.tr` (rezervasyon ve SMS bağlantıları `r.omvila.com.tr` alt alan adında, 2026-12-06 kararı; panel `salon.`), KDV %20, fiyat, plan sınırları, kontör paketleri ve 200 deneme kontörü (KARAR-GUNLUGU § Yer tutucu kararları; değerler `sureler-ve-ayarlar.md`). Bekleyen: OMVILA banka hesabı (şirket kuruluşundan sonra). Fiyat ve sınırlar veridir: canlıda platform panelinden girilir, kodda yazılmaz | 1, 6 |
 | S-15 | Değerlendirmeler otomatik mi yayınlanır? | ✅ Evet; salon gizleyemez, yalnız yanıtlar (v1). Kullanıcı onayı 2026-12-06 | 5 |
-| S-16 | Kullanıcı birden çok markaya üye olabilir mi? | ✅ v1'de hayır. Kullanıcı onayı 2026-12-06 | 1 |
+| S-16 | Kullanıcı birden çok markaya üye olabilir mi? | ✅ v1'de hayır. Kullanıcı onayı 2026-12-06. **Ürün sahibi kararı, 8 Ara 2026:** yol haritası C7 ertelendi, gerçek talep görülünce yeniden | 1 |
 | S-17 | "Kapıda sıra" SMS'inde "Lütfen" geçiyor; ses-tonu kuralı yasaklıyor | ✅ "Salona yakın olun." kullanılır; tasarım düzeltilmeli. Kullanıcı onayı 2026-12-06 | 5 |
 | S-18 | Panelde onay bekleyen talepte "Reddet" butonu var; müşteri tarafında hiçbir zaman "reddedildi" denmez | ✅ `Cancelled` + `DeclinedBySalon`; müşteriye "iptal" metni | 3 |
 | S-19 | SMS bağlantı kodu tasarımda 4 karakter (`7Kx2`) | ✅ Güvenlik için 8 karakter; SMS uzunluk testleri buna göre. Kullanıcı onayı 2026-12-06 | 3 |
@@ -35,7 +35,7 @@ Durum: 🟡 varsayımla ilerlendi · 🔴 karar bekliyor (iş başlamadan) · �
 | S-25 | "Resmi tatiller otomatik eklenir" (AyarlarSube) | ✅ Tatiller `PublicHoliday` seed'inden öneri olarak gelir; şube kabul edince `WorkingHoursOverride` oluşur, tatil kendiliğinden kapatmaz. Kullanıcı onayı 2026-12-06 | 1 |
 | S-26 | Şube ekle bilgi kutusu ("Aboneliğinize 1 ek şube eklenir") plan verisi ister | ✅ Geçersiz, kapatıldı (Dilim 1 geçici hâli; plan verisi Dilim 6'da geldi). Kullanıcı onayı 2026-12-06 | 1 |
 | S-27 | Personel takvim rengi: sözleşme hex saklıyor, arayüzde sabit hex yasak | ✅ Seçenekler token paletinden üretilir; hex yalnız veri olarak saklanır, bileşen kodunda hex geçmez. Kullanıcı onayı 2026-12-06 | 1 |
-| S-28 | Müşteri fotoğrafı tutulabilir mi? (ürün sahibi isteği, 6 Aralık 2026; yol-haritasi.md C8) | 🔴 Karar bekliyor. Bugün guvenlik-kvkk.md'de "tutulmayan veri". Profil resmi düşük risk; önce/sonra çalışma fotoğrafı sağlık verisine kayabilir (kural 4). Ürün kararı ve hukuk görüşü (H-02) gerekir | v2 |
+| S-28 | Müşteri fotoğrafı tutulabilir mi? (ürün sahibi isteği, 6 Aralık 2026; yol-haritasi.md C8) | **Ürün sahibi kararı, 8 Ara 2026:** önce/sonra çalışma fotoğrafı reddedildi (sağlık verisine kayar, kural 4). 🔴 Profil resmi ertelendi; hukuk görüşü (H-02) gelince yeniden değerlendirilir. O zamana kadar guvenlik-kvkk.md'de "tutulmayan veri" | v2 |
 
 ## Teknik
 
