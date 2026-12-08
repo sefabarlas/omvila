@@ -125,7 +125,7 @@ VERBİS'te işaretlenecek tedbirler (kodda ve belgelerde karşılığı olanlar)
 | Dışa aktarma dosyası | 7 gün | Hazırlanma | Silme | ✅ |
 | Arşivlenmiş marka verisi | Karar | Arşiv | Silme / iade | ❌ E5 |
 | Uygulama günlükleri | Öneri 6 ay | Kayıt | Döndürme | ❌ E6 |
-| Veritabanı yedeği | 14 gün (WAL-G), yerel `pg_dump` 7 gün ([canli-ortam.md](../mimari/canli-ortam.md)) | Yedek anı | Süresi dolan yedek silinir; anonimleştirilen veri yedekte en fazla bu süre kalır | ✅ plan (A1) |
+| Veritabanı yedeği | 14 gün (WAL-G; nesne kilidi ve temizlik nedeniyle en çok yaklaşık 16 gün), yerel `pg_dump` 7 gün ([canli-ortam.md](../mimari/canli-ortam.md)) | Yedek anı | Süresi dolan yedek silinir; anonimleştirilen veri yedekte en fazla bu süre kalır. Silinen dosyanın eski sürümü dosya deposunda 7 gün kalır | ✅ plan (A1) |
 
 Periyodik imha: imha yönetmeliğine göre en fazla 6 ayda bir; OMVILA'da işler günlük çalışır.
 
