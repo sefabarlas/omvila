@@ -19,6 +19,7 @@ using Omvila.Infrastructure.Idempotency;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Infrastructure.Security;
 using Omvila.Infrastructure.Push;
 using Omvila.Infrastructure.Sms;
@@ -76,6 +77,12 @@ public static class InfrastructureServiceCollectionExtensions
             .Bind(configuration.GetSection(IdempotencyOptions.Section))
             .Validate(o => o.IsValid(), "Idempotency ayarları eksik veya geçersiz (appsettings \"Idempotency\").");
         services.AddPeriodicJob<PurgeIdempotencyKeys, IdempotencyOptions>(o => Duration.FromMinutes(o.PurgeIntervalMinutes));
+
+        services.AddOptions<RetentionOptions>()
+            .Bind(configuration.GetSection(RetentionOptions.Section))
+            .Validate(o => o.IsValid(), "Retention ayarları eksik veya geçersiz (appsettings \"Retention\").");
+        services.AddPeriodicJob<PurgeExpiredRecords, RetentionOptions>(o => Duration.FromMinutes(o.PurgeIntervalMinutes));
+        services.AddExpiredRecordPurger<InfraRecordPurger>();
 
         services.AddSurfaceCors(configuration);
         services.AddTrustedForwardedHeaders(configuration);

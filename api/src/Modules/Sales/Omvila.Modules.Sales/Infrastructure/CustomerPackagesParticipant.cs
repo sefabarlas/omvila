@@ -46,6 +46,13 @@ internal sealed class CustomerPackagesParticipant(SalesDbContext db) : ICustomer
             p.Id, p.PackageNameSnapshot, p.Items.Sum(i => i.Remaining(used.GetValueOrDefault(i.Id)))))]);
     }
 
-    // Paket ve seans kayıtları karta bağlıdır; kart anonimleşince müşteri bağı da anonim olur (işlem kaydı silinmez).
-    public Task EraseAsync(CustomerErasure erasure, CancellationToken ct) => Task.CompletedTask;
+    // Paket ve seans kayıtları karta bağlıdır; kart anonimleşince müşteri bağı da anonim olur (işlem kaydı silinmez). İade notu
+    // boşalır (T-169 E3).
+    public async Task EraseAsync(CustomerErasure erasure, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(erasure);
+        await db.CustomerPackages
+            .Where(p => p.BrandId == erasure.BrandId && p.BrandCustomerId == erasure.BrandCustomerId && p.RefundNote != null)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.RefundNote, (string?)null), ct);
+    }
 }

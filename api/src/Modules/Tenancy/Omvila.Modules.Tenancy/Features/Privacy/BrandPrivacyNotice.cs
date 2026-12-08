@@ -6,14 +6,14 @@ namespace Omvila.Modules.Tenancy.Features.Privacy;
 
 /// <summary>
 /// Müşterinin gördüğü aydınlatma metni: salon "Standart metin" kullanıyorsa OMVILA standart metni (sürüm
-/// "Legal:PrivacyNoticeVersion"), "Kendi metnimi kullan" seçiliyse salonun metni. Salonun metninin sürümü son güncelleme
+/// "Legal:StandardPrivacyNoticeVersion"), "Kendi metnimi kullan" seçiliyse salonun metni. Salonun metninin sürümü son güncelleme
 /// anından türer ("salon-" + UTC yyyyMMddHHmm), böylece metin her değiştiğinde randevu kaydındaki sürüm de değişir.
 /// Sürüm randevu ve bekleme isteklerinde privacyNoticeVersion olarak saklanır (ispat).
 /// </summary>
 internal static class BrandPrivacyNotice
 {
     public static string Version(BrandSettings settings, PrivacyNoticeOptions options) =>
-        Custom(settings) is { } c ? CustomVersion(c.UpdatedUtc) : options.PrivacyNoticeVersion;
+        Custom(settings) is { } c ? CustomVersion(c.UpdatedUtc) : options.StandardPrivacyNoticeVersion;
 
     public static ResolvedPrivacyNotice Resolve(Domain.Brand brand, BrandSettings settings, PrivacyNoticeOptions options, DateTimeZone zone)
     {
@@ -23,7 +23,7 @@ internal static class BrandPrivacyNotice
         }
 
         return new(
-            options.PrivacyNoticeVersion,
+            options.StandardPrivacyNoticeVersion,
             options.UpdatedOn!.Value,
             StandardPrivacyNotice.Render(brand.Name, brand.LegalName, brand.Email, brand.Phone, settings.TransactionRetentionYears));
     }

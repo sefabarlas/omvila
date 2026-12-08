@@ -5,6 +5,7 @@ using NodaTime;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Scheduling.Domain;
@@ -44,6 +45,7 @@ public static class SchedulingModule
             .Bind(configuration.GetSection(SchedulingOptions.Section))
             .Validate(o => o.IsValid(), "Scheduling ayarları eksik veya geçersiz (appsettings \"Scheduling\").");
         services.AddModuleDbContext<SchedulingDbContext>(SchedulingDbContext.Schema);
+        services.AddExpiredRecordPurger<SchedulingRecordPurger>();
         services.AddScoped<AvailabilitySnapshotLoader>();
         services.AddScoped<AppointmentLocks>();
         services.AddScoped<AppointmentWriter>();
