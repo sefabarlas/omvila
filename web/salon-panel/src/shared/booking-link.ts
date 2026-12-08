@@ -109,10 +109,7 @@ export function useDownloadStoryImage() {
     try {
       const { renderStoryImage, storyFileName } = await import('./story-image');
       const branchName = session.branches.length === 1 ? session.branches[0]?.name : undefined;
-      downloadFile(
-        await renderStoryImage(url, session.brand.name, branchName),
-        storyFileName(url),
-      );
+      downloadFile(await renderStoryImage(url, session.brand.name, branchName), storyFileName(url));
       if (can('settings.manage')) {
         record.mutate('StoryImageDownloaded');
       }

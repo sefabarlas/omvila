@@ -20,7 +20,10 @@ async function downloadStory(page: Page, theme: 'light' | 'dark'): Promise<Buffe
   return readFile(await download.path());
 }
 
-test('Hikâye görseli PNG olarak iner; koyu temada da aynı açık görsel', async ({ page, browser }) => {
+test('Hikâye görseli PNG olarak iner; koyu temada da aynı açık görsel', async ({
+  page,
+  browser,
+}) => {
   const light = await downloadStory(page, 'light');
   expect(light.subarray(1, 4).toString('ascii')).toBe('PNG');
   expect(light.readUInt32BE(16)).toBe(1080);
