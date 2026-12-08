@@ -470,3 +470,47 @@
   color: var(--metin-ikincil);
   font-size: var(--yazi-kucuk-boyut);
 }
+
+/* Tekrar zamanı (MusterilerTekrar) */
+.rebookBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+}
+
+.rebookNote {
+  display: flex;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-4) var(--bosluk-5);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+}
+
+.rebookNoteIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--metin-marka);
+}
+
+.rebookNoteTitle {
+  margin: 0 0 var(--bosluk-1);
+  font-size: var(--yazi-govde-guclu-boyut);
+  font-weight: 700;
+}
+
+.rebookNoteText {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stackDetail {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}

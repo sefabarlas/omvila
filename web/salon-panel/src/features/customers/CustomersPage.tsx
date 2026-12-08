@@ -40,16 +40,20 @@ import type { CustomerSummary } from './api';
 import styles from './Customers.module.css';
 import { ImportCustomersModal } from './ImportCustomersModal';
 import {
+  chipOptions,
   customerPhone,
   filterFromSlug,
   filterLabel,
-  filterOptions,
   filterSlug,
   instantLabel,
   lastVisitLabel,
   looksLikePhone,
+  rebookChip,
+  rebookSlug,
   tagTone,
 } from './labels';
+import type { CustomerChip } from './labels';
+import { RebookList } from './RebookList';
 import { downloadFile } from '@/shared/download';
 import { exportCustomers } from './records-api';
 
@@ -64,7 +68,8 @@ const searchDelayMs = 300;
 /**
  * Müşteriler (salon-paneli/Musteriler, MusterilerBos, MusterilerAramaYok): filtre çipleri, ad veya telefonla arama
  * ("4418" son 4 hane), imleçli liste. İçe aktar (MusteriIceAktar) ve Dışa aktar (seçili filtreyle CSV) yalnız
- * customer.import / customer.export ile (sahip; T-99). Özet blokları ve sıralama sözleşmede yok (T-57).
+ * customer.import / customer.export ile (sahip; T-99). Özet blokları ve sıralama sözleşmede yok (T-57). "Tekrar zamanı" çipi
+ * (dilim 7) yalnız customer.phone.view ile görünür ve ayrı listeyi açar (MusterilerTekrar); arama yazılınca normal aramaya döner.
  */
 export function CustomersPage({ search }: { search: CustomersSearch }) {
   const api = useApi();
@@ -76,13 +81,17 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
     session.branches.find((b) => b.id === branchId)?.name ?? session.branches[0]?.name ?? '';
   const q = search.q?.trim() ?? '';
   const filter = filterFromSlug(search.filtre);
+  const canRebook = can('customer.phone.view');
+  const rebook = canRebook && search.filtre === rebookSlug && q === '';
+  const chip: CustomerChip = rebook ? rebookChip.value : filter;
   const [text, setText] = useState(q);
   const searchRef = useRef<HTMLDivElement>(null);
   const [adding, setAdding] = useState<CustomerPrefill | null>(null);
-  // Yazarken önceki sonuç ekranda kalır (iskelet yanıp sönmez).
+  // Yazarken önceki sonuç ekranda kalır (iskelet yanıp sönmez). Tekrar zamanı listesinde müşteri listesi istenmez.
   const query = useInfiniteQuery({
     ...customersQuery(api, q, filter),
     placeholderData: keepPreviousData,
+    enabled: !rebook,
   });
   const today = branchToday(clock, defaultTimeZone);
   const canAdd = can('customer.edit');
@@ -140,7 +149,7 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
 
   const rows = query.data?.pages.flatMap((page) => page.items) ?? [];
   const noCustomersAtAll =
-    query.isSuccess && rows.length === 0 && q === '' && text.trim() === '' && filter === 'All';
+    !rebook && query.isSuccess && rows.length === 0 && q === '' && text.trim() === '' && filter === 'All';
   const clear = () => {
     setText('');
     setSearch({});
@@ -213,13 +222,18 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
       ) : (
         <>
           <div className={styles.toolbar}>
-            <FilterChips
+            <FilterChips<CustomerChip>
               legend="Müşteri filtresi"
               name="musteri-filtresi"
-              options={filterOptions}
-              value={filter}
+              options={chipOptions(canRebook)}
+              value={chip}
               onChange={(value) => {
-                setSearch({ q, filtre: filterSlug(value) });
+                if (value === rebookChip.value) {
+                  setText('');
+                  setSearch({ filtre: rebookSlug });
+                } else {
+                  setSearch({ q, filtre: filterSlug(value) });
+                }
               }}
             />
             <div
@@ -255,7 +269,9 @@ export function CustomersPage({ search }: { search: CustomersSearch }) {
               ) : null}
             </div>
           </div>
-          {query.isPending ? (
+          {rebook ? (
+            <RebookList today={today} onShowAll={clear} />
+          ) : query.isPending ? (
             <Skeleton variant="block" height="320px" />
           ) : query.isError ? (
             <section className={styles.emptyCard} aria-label="Hata">

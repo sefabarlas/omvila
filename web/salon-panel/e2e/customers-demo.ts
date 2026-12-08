@@ -113,8 +113,35 @@ function matches(customer: (typeof customers)[number], q: string) {
   return customer.fullName.toLocaleLowerCase('tr-TR').includes(q.toLocaleLowerCase('tr-TR'));
 }
 
-/** Müşteri listesi, kartı ve randevuları; tam yetkili sahip oturumu. `empty`: hiç müşteri yok (MusterilerBos). */
-export async function customersDemo(page: Page, { empty = false } = {}) {
+// Tekrar zamanı (MusterilerTekrar; dilim 7): [ad, telefon, son ziyaret, hizmet, personel, aralık gün, gecikme gün, ziyaret].
+type DemoRebook = [string, string, string, string, string, number, number, number];
+const demoRebook: DemoRebook[] = [
+  ['Burcu Aydın', '+905416073312', '2026-09-02', 'Dip boya', 'Can Yücel', 42, 42, 7],
+  ['Seda Yıldız', '+905322841963', '2026-10-06', 'Saç kesimi', 'Mert Demir', 28, 22, 9],
+  ['Oya Tekin', '+905353307241', '2026-08-19', 'Boya ve fön', 'Defne Kaya', 56, 42, 5],
+  ['Merve Doğan', '+905334700586', '2026-10-09', 'Fön', 'Defne Kaya', 28, 19, 11],
+  ['Gamze Çelik', '+905359124820', '2026-10-21', 'Manikür', 'Zeynep Aksoy', 21, 14, 12],
+  ['İpek Şen', '+905421186407', '2026-10-14', 'Kaş ve kirpik', 'Zeynep Aksoy', 28, 14, 6],
+];
+const rebookItems = demoRebook.map(
+  ([fullName, phone, lastVisitOn, service, staff, usualIntervalDays, overdueDays, visitCount], index) => ({
+    id: `0193a8f0-0000-7000-8000-00000000d${String(index + 1).padStart(3, '0')}`,
+    fullName,
+    phone,
+    visitCount,
+    lastVisitOn,
+    usualIntervalDays,
+    overdueDays,
+    lastServiceNames: [service],
+    lastStaffNames: [staff],
+  }),
+);
+
+/**
+ * Müşteri listesi, kartı ve randevuları; tam yetkili sahip oturumu. `empty`: hiç müşteri yok (MusterilerBos). `rebookEmpty`:
+ * tekrar zamanı gelen müşteri yok (MusterilerTekrarBos).
+ */
+export async function customersDemo(page: Page, { empty = false, rebookEmpty = false } = {}) {
   await page.clock.setFixedTime(demoNow);
   await sessionAs(page, {
     permissions: ownerPermissions,
@@ -178,6 +205,13 @@ export async function customersDemo(page: Page, { empty = false } = {}) {
     );
   });
   await customerRecordsDemo(page);
+  // Sonra kaydedilen yol önce eşleşir: rebook-due müşteri kartı yoluna düşmez.
+  const rebook = rebookEmpty ? [] : rebookItems.map((item) => ({ ...item }));
+  await page.route(/\/api\/v1\/manage\/customers\/rebook-due(\?.*)?$/, (route) =>
+    route.request().method() === 'OPTIONS'
+      ? route.fallback()
+      : route.fulfill(corsJson({ items: rebook, nextCursor: null, total: rebook.length })),
+  );
 }
 
 const selinRef = { brandCustomerId: demoCustomerId, fullName: 'Selin Öztürk' };
