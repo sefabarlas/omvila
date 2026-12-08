@@ -5,6 +5,7 @@ using NodaTime;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Platform.Contracts;
 using Omvila.Modules.Platform.Features.AdminApprovals;
 using Omvila.Modules.Platform.Features.AdminAudit;
@@ -34,6 +35,7 @@ public static class PlatformModule
             .Bind(configuration.GetSection(PlatformOptions.Section))
             .Validate(o => o.IsValid(), "Platform ayarları eksik veya geçersiz (appsettings \"Platform\").");
         services.AddModuleDbContext<PlatformDbContext>(PlatformDbContext.Schema);
+        services.AddExpiredRecordPurger<PlatformRecordPurger>();
         services.AddScoped<ISubscriptionProvisioning, SubscriptionProvisioning>();
         services.AddScoped<ISubscriptionQueries, SubscriptionQueries>();
         services.AddScoped<IAuditLog, AuditLog>();

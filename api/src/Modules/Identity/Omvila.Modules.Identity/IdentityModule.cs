@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens;
 using NodaTime;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.SharedKernel;
 using Omvila.Infrastructure.Security;
@@ -37,6 +38,7 @@ public static class IdentityModule
         services.AddSingleton<IPermissionResolver, RolePermissionResolver>();
         services.AddSingleton<IAdminPermissionResolver, PlatformRolePermissionResolver>();
         services.AddModuleDbContext<IdentityDbContext>(IdentityDbContext.Schema);
+        services.AddExpiredRecordPurger<IdentityRecordPurger>();
         services.AddScoped<RefreshTokenService>();
         services.AddOptions<OtpOptions>()
             .Bind(configuration.GetSection(OtpOptions.Section))

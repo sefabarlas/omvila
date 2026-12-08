@@ -11,7 +11,7 @@ namespace Omvila.Modules.Scheduling.Infrastructure;
 /// <summary>
 /// Müşteri birleştirme ve KVKK silmesinde Scheduling'in payı (T-92): randevular, tekrarlayan seriler, bekleme listesi
 /// kayıtları ve kapıda sıra biletleri. Silmede bekleyen bekleme kaydı "Listeden çık" ile kapanır (teklif varsa reddedilir;
-/// saat otomatik sıradakine verilmez), biletteki ad ve telefon kopyası anonimleşir.
+/// saat otomatik sıradakine verilmez), biletteki ad ve telefon kopyası anonimleşir, serbest metin notları boşalır (T-169).
 /// </summary>
 internal sealed class CustomerDataParticipant(SchedulingDbContext db, IOutbox outbox, IPackageSessions packageSessions) : ICustomerMergeParticipant, ICustomerErasureParticipant
 {
@@ -118,18 +118,25 @@ internal sealed class CustomerDataParticipant(SchedulingDbContext db, IOutbox ou
         }
     }
 
-    // Global kişi bağı anonim kişiye döner; kapıda sıra biletindeki ad ve telefon kopyası silinir.
+    // Global kişi bağı anonim kişiye döner; kapıda sıra biletindeki ad ve telefon kopyası ve müşteriye ait serbest metinler
+    // (müşteri notu, personel notu, iptal ve kapora iadesi notu, bekleme notu) silinir (T-169 E3).
     private async Task UnlinkAsync(CustomerErasure erasure, CancellationToken ct)
     {
         await db.Appointments
             .Where(a => a.BrandId == erasure.BrandId && a.BrandCustomerId == erasure.BrandCustomerId)
-            .ExecuteUpdateAsync(s => s.SetProperty(a => a.CustomerId, erasure.AnonymousCustomerId), ct);
+            .ExecuteUpdateAsync(
+                s => s.SetProperty(a => a.CustomerId, erasure.AnonymousCustomerId)
+                    .SetProperty(a => a.CustomerNote, (string?)null)
+                    .SetProperty(a => a.StaffNote, (string?)null)
+                    .SetProperty(a => a.CancellationNote, (string?)null)
+                    .SetProperty(a => a.DepositRefundNote, (string?)null),
+                ct);
         await db.AppointmentSeries
             .Where(a => a.BrandId == erasure.BrandId && a.BrandCustomerId == erasure.BrandCustomerId)
             .ExecuteUpdateAsync(s => s.SetProperty(a => a.CustomerId, erasure.AnonymousCustomerId), ct);
         await db.WaitlistEntries
             .Where(w => w.BrandId == erasure.BrandId && w.BrandCustomerId == erasure.BrandCustomerId)
-            .ExecuteUpdateAsync(s => s.SetProperty(w => w.CustomerId, erasure.AnonymousCustomerId), ct);
+            .ExecuteUpdateAsync(s => s.SetProperty(w => w.CustomerId, erasure.AnonymousCustomerId).SetProperty(w => w.Note, (string?)null), ct);
         await db.WalkInTickets
             .Where(t => t.BrandId == erasure.BrandId && t.BrandCustomerId == erasure.BrandCustomerId)
             .ExecuteUpdateAsync(s => s.SetProperty(t => t.CustomerName, AnonymizedName).SetProperty(t => t.PhoneE164, (string?)null), ct);

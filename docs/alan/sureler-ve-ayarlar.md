@@ -125,8 +125,17 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `TransactionRetentionYears` | 3 | Brand (izinli: 3, 5, 10) | "İşlem kayıtlarını saklama süresi". Süre dolunca müşteri bağı anonimleşir | ✔ hukuk |
 | `DeletionRequestDueDays` | 30 | Platform | Silme talepleri 30 gün içinde tamamlanır | ✔ hukuk |
 | `AuditLogRetentionYears` | 2 | Platform | "Kayıtlar 2 yıl saklanır" | ✔ hukuk |
-| `OutboxRetentionDays` | 180 | Platform | Gönderilmiş bildirim gövdeleri sonra silinir, sayaçlar kalır | ✔ hukuk |
-| `PrivacyNoticeVersion` | `2026-12-03` | Platform / Brand | "OMVILA standart aydınlatma metni" veya salonun kendi metni | |
+| `OutboxRetentionDays` | 180 | Platform | Sonuçlanmış bildirimin alıcı telefonu, değerleri ve metni oluşturulmadan 180 gün sonra silinir; satır, durum ve kontör sayacı kalır (`PurgeExpiredRecords`, T-169) | ✔ hukuk |
+| `NotificationInboxRetentionDays` | 180 | Platform | Panel bildirimleri (`in_app_notifications`) ve müşteri uygulaması bildirimleri (`customer_notifications`) silinir (T-169) | |
+| `ExpiredCredentialRetentionDays` | 30 | Platform | OTP kodu, yenileme jetonu ve güvenilen cihaz süresi dolduktan 30 gün sonra silinir (T-169) | |
+| `InactiveDeviceRetentionDays` | 30 | Platform | Pasifleşen push cihazı son görülmeden 30 gün sonra silinir (T-169) | |
+| `LaunchNotificationRetentionYears` | 3 | Platform | Açılış duyurusu onay kaydı (adres, zaman, sürüm, IP) onaydan 3 yıl sonra silinir (T-154 (3), T-169) | ✔ aydınlatma metni |
+| `ProcessedEventRetentionDays` | 30 | Platform | İşlenmiş entegrasyon olayları (`infra.outbox_events`, `processed_events`) 30 gün sonra silinir (T-169) | |
+| `DevSmsLogRetentionDays` | 30 | Platform | Sahte SMS günlüğü (`infra.dev_sms_log`, yalnız test ortamları) 30 gün sonra silinir (T-169) | |
+| `WalkInTicketRetentionDays` | 30 | Platform | Müşteri kartına bağlanmamış kapıda sıra bileti (ad, telefon) sıra gününden 30 gün sonra silinir; karta bağlı bilet kartla anonimleşir (T-169) | |
+| `Retention:PurgeIntervalMinutes` | 1440 | appsettings | `PurgeExpiredRecords` çalışma aralığı (günlük) | |
+| `PrivacyNoticeVersion` | `2026-12-03` | Platform | OMVILA'nın kendi aydınlatma metni (salon sahibi kaydı; tanıtım sitesi `kvkk.json` ve panel `config.ts` ile aynı, `scripts/check_legal_versions.py`) | |
+| `StandardPrivacyNoticeVersion` | `2026-12-08` | Platform / Brand | Salon adına "OMVILA standart aydınlatma metni" (`StandardPrivacyNotice`); salonun kendi metninde sürüm `salon-` + son güncelleme. 2026-12-08: Google Takvim (ABD) eklendi (T-169) | |
 | `TermsOfUseVersion` | `2026-12-03` | Platform | Kayıtta kabul edilen kullanım koşulları sürümü; zaman ve IP ile `terms_acceptances`'a yazılır. Tanıtım sitesindeki metnin (`web/tanitim/content/kullanim-kosullari.json`) sürümüyle aynı olmalı (`scripts/check_legal_versions.py`, T-156) | |
 | `PrivacyNoticeMode` | `Standard` | Brand (`Standard`, `Custom`) | "Kendi metnimi kullan"; `Custom` iken salonun metni (`CustomPrivacyNoticeText`, en fazla 20.000 karakter) gösterilir (`manageUpdatePrivacySettings`) | |
 | `DataExportLinkValidityDays` | 7 | Platform | "Tüm verileri dışa aktar" e-postasındaki indirme bağlantısının geçerliliği (T-116) | |
