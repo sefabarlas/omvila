@@ -22,19 +22,20 @@ class AdminRefreshRequest {
   /// Returns a new [AdminRefreshRequest] instance.
   AdminRefreshRequest({
 
-    required  this.refreshToken,
+     this.refreshToken,
   });
 
-      /// Saklanan yenileme jetonu
+      /// Kullanılmıyor; yok sayılır
+  @Deprecated('refreshToken has been deprecated')
   @JsonKey(
     
     name: r'refreshToken',
-    required: true,
+    required: false,
     includeIfNull: false,
   )
 
 
-  final String refreshToken;
+  final String? refreshToken;
 
 
 
