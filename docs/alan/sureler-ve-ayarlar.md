@@ -76,6 +76,18 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `RebookOverdueFactor` | 1,5 | Platform | Son ziyaretten geçen gün olağan aralığın bu katını aşınca ve yaklaşan randevu yoksa müşteri listeye girer | |
 | `RebookCalledSnoozeDays` | 14 | Platform | "Arandı" işaretli müşteri bu kadar gün listede görünmez | |
 
+## Sadakat kartı ("Ayarlar → Sadakat kartı", C6)
+
+| Anahtar | Varsayılan | Kapsam | Not | Onay |
+|---|---|---|---|---|
+| `LoyaltyProgram.IsEnabled` | kapalı | Brand | Kapalıyken damga düşmez, hediye önerilmez, gösterim yok; damga ve haklar korunur | |
+| `LoyaltyProgram.StampTarget` | 10 | Brand | Hedef: kaç tamamlanan randevuda bir hediye hakkı | |
+| `LoyaltyProgram.RewardServiceId` | — | Brand | Hediye hizmet; hak doğduğu andaki hizmete bağlıdır | |
+| `LoyaltyProgram.EligibleScope` | `AllServices` | Brand | `SelectedServices` ise randevuda hediye dışı seçili hizmetlerden biri olmalı | |
+| `LoyaltyProgram.RewardValidityDays` | — (süresiz) | Brand | 90, 180 veya 365; son kullanma = doğduğu gün + gün (markanın saat dilimi) | |
+| `LoyaltyStampTargetMin` / `Max` | 2 / 50 | Platform | Hedefin kabul edilen aralığı | |
+| `ExpireLoyaltyRewards` | günlük | Platform | Son kullanma günü geçen `Available` hak `Expired` olur (idempotent) | |
+
 ## Bekleme listesi ve kapıda sıra
 
 | Anahtar | Varsayılan | Kapsam | Not | Onay |
@@ -121,6 +133,9 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `RefreshTokenLifetimeDays` | 30 (hatırla) / 1 (hatırlama) | Platform | Panel "Bu bilgisayarda 30 gün hatırla". Mobil uygulamalar her zaman 30 gün, kullanıldıkça uzar | |
 | `PublicBookingTokenMinutes` | 30 | Platform | Rezervasyon sayfasında OTP sonrası jeton | |
 | `TrustedDeviceDays` | 30 | Platform | Aynı tarayıcıdan tekrar randevuda kod sorulmaz | |
+| `ImageMaxSourcePixels` | 25.000.000 | Platform | Yüklenen resmin (logo, personel ve galeri fotoğrafı) başlıktaki piksel alanı en fazla; aşan resim çözülmez, 400 `invalid_format` (`ImageProcessing:MaxSourcePixels`) | |
+| `ImageMaxDecodedPixels` | 8.000.000 | Platform | Bellekte çözülen bitmap en fazla (≈32 MB). JPEG 1/8 adımlarla ölçekli çözülür (uzun kenar hedefin altına inmez); PNG ölçeklenmez, aşarsa 400 `too_large` (`ImageProcessing:MaxDecodedPixels`; A3 bulgu 17) | |
+| `ImageMaxConcurrentDecodes` | 2 | Platform | API sürecinde aynı anda çözülen resim en fazla; fazlası sırada bekler (`ImageProcessing:MaxConcurrentDecodes`) | |
 | `LaunchNotificationMaxPerIpPerHour` | 10 | Platform | Yakında yayında formu ("Haber al"), IP başına hız sınırı (T-153) | |
 | `AccessCodeValidityAfterEndDays` | 7 | Platform | SMS bağlantısı randevu bitişinden 7 gün sonra geçersiz | |
 | `MaskCustomerPhoneFromStaff` | `true` | Brand | "Telefon numarasını personelden gizle". Personel arama/SMS butonuyla yine ulaşır | |

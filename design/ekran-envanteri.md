@@ -25,7 +25,7 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 | [Havale](ekranlar/rezervasyon-sayfasi/Havale.png) | Kapora havale bilgileri, geri sayım, "Havaleyi yaptım" | 4 | publicReportDepositTransfer | ✓ |
 | [HavaleBildirildi](ekranlar/rezervasyon-sayfasi/HavaleBildirildi.png) | Havale bildirildi, salon onayı bekleniyor | 4 | publicGetAppointmentByCode | ✓ |
 | [Basari](ekranlar/rezervasyon-sayfasi/Basari.png) | "Randevunuz onaylandı" | 2 | — | ✓ |
-| [Randevum](ekranlar/rezervasyon-sayfasi/Randevum.png) | SMS bağlantısından randevu | 2 | publicGetAppointmentByCode | ✓ |
+| [Randevum](ekranlar/rezervasyon-sayfasi/Randevum.png) | SMS bağlantısından randevu (sadakat ilerlemesi C6) | 2 | publicGetAppointmentByCode | ✓ |
 | [RandevumOnayBekliyor](ekranlar/rezervasyon-sayfasi/RandevumOnayBekliyor.png) | Randevum: onay bekliyor | 3 | publicGetAppointmentByCode | ✓ |
 | [RandevumTalepIptal](ekranlar/rezervasyon-sayfasi/RandevumTalepIptal.png) | Randevum: talep iptal edildi | 3 | publicGetAppointmentByCode | ✓ |
 | [RandevumHavale](ekranlar/rezervasyon-sayfasi/RandevumHavale.png) | Randevum: kapora bekleniyor (havale) | 4 | publicGetAppointmentByCode, publicReportDepositTransfer | ✓ |
@@ -66,6 +66,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [RandevuOnayli](ekranlar/salon-paneli/RandevuOnayli.png) | Onaylı randevu yan paneli, Geldi | 2 | manageGetAppointment, manageCheckInAppointment, manageCancelAppointment | ✓ |
 | [TekrarIptal](ekranlar/salon-paneli/TekrarIptal.png) | Tekrarlayan randevu iptali | 2 | manageCancelAppointment | ✓ |
 | [OdemeAl](ekranlar/salon-paneli/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
+| [OdemeAlHediye](ekranlar/salon-paneli/OdemeAlHediye.png) | Tamamla ve ödeme al: sadakat hediyesi kullan, hediye satırı 0 ₺ (yol haritası C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [KapidaSira](ekranlar/salon-paneli/KapidaSira.png) | Kapıda sıra | 5 | manageListWalkIns, manageStartWalkIn | ✓ |
 | [KapidaSiraBos](ekranlar/salon-paneli/KapidaSiraBos.png) | Kapıda sıra boş | 5 | — | ✓ |
 | [Musteriler](ekranlar/salon-paneli/Musteriler.png) | Müşteri listesi | 2 | manageListCustomers | ✓ |
@@ -74,7 +75,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusterilerTekrar](ekranlar/salon-paneli/MusterilerTekrar.png) | Tekrar zamanı gelen müşteriler, "Arandı" (yol haritası C1) | C1 | — (sözleşme C1 dilim belgesiyle) | ✓ |
 | [MusterilerTekrarBos](ekranlar/salon-paneli/MusterilerTekrarBos.png) | Tekrar zamanı gelen müşteri yok | C1 | — | ✓ |
 | [MusteriEkle](ekranlar/salon-paneli/MusteriEkle.png) | Müşteri ekle, aynı numara uyarısı | 2 | manageCreateCustomer | ✓ |
-| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı | 2 (sekmeler 5) | manageGetCustomer | ✓ |
+| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı (sadakat kartı bloğu C6) | 2 (sekmeler 5) | manageGetCustomer | ✓ |
+| [SadakatDuzelt](ekranlar/salon-paneli/SadakatDuzelt.png) | Müşteri kartı: sadakat damgasını düzelt (ekle / geri al, neden zorunlu; C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [MusteriKartiPaketler](ekranlar/salon-paneli/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 5 | manageListCustomerPackages | ✓ |
 | [MusteriKartiOdemeler](ekranlar/salon-paneli/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 5 | manageListCustomerPayments | ✓ |
 | [MusteriKartiDegerlendirmeler](ekranlar/salon-paneli/MusteriKartiDegerlendirmeler.png) | Müşteri kartı: Değerlendirmeler sekmesi | 5 | manageListCustomerReviews | ✓ |
@@ -116,6 +118,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [SubeEkle](ekranlar/salon-paneli/SubeEkle.png) | Şube ekle | 1 | manageCreateBranch | ✓ |
 | [AyarlarRezervasyon](ekranlar/salon-paneli/AyarlarRezervasyon.png) | Rezervasyon sayfası | 1 | manageGetBookingPageSettings, manageUpdateBookingPageSettings | ✓ |
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
+| [AyarlarSadakat](ekranlar/salon-paneli/AyarlarSadakat.png) | Sadakat kartı: kural, hedef, hediye hizmet, geçerlilik (C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
 | [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
 | [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler (B5: "Personele ek yetkiler") | 6 | — | ✓ |
@@ -174,7 +177,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [MainYaklasanYok](ekranlar/musteri-uygulamasi/MainYaklasanYok.png) | "Aynısını tekrar al" | 5 | meListAppointments | ✓ |
 | [MainBildirimKapali](ekranlar/musteri-uygulamasi/MainBildirimKapali.png) | Bildirim kapalı şeridi | 5 | — | ✓ |
 | [MainYukleniyor](ekranlar/musteri-uygulamasi/MainYukleniyor.png) | Randevularım yükleniyor | 5 | meListAppointments | ✓ |
-| [Paketler](ekranlar/musteri-uygulamasi/Paketler.png) | Paketlerim | 5 | meListPackages | ✓ |
+| [Paketler](ekranlar/musteri-uygulamasi/Paketler.png) | Paketlerim (sadakat kartı C6) | 5 | meListPackages | ✓ |
 | [PaketlerBos](ekranlar/musteri-uygulamasi/PaketlerBos.png) | Paket yok | 5 | — | ✓ |
 | [Profil](ekranlar/musteri-uygulamasi/Profil.png) | Profil | 5 | meGetProfile | ✓ |
 | [ProfilDuzenle](ekranlar/musteri-uygulamasi/ProfilDuzenle.png) | Profil düzenle | 5 | meUpdateProfile | ✓ |
