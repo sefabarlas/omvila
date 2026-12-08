@@ -278,6 +278,51 @@ describe('gelmedi satırı', () => {
   });
 });
 
+// Kural: dilim-07 kabul kriteri 10 (Dikkat isteyenler'de "N müşterinin tekrar zamanı geldi" ve ilk iki ad; "Listeyi aç"
+// çipi seçili Müşteriler'i açar; liste boşken veya customer.phone.view yoksa satır yok).
+describe('tekrar zamanı satırı', () => {
+  const active = sessionFixture({ brand: { ...sessionFixture().brand, status: 'Active' } });
+
+  it('sayı ve adlar; Listeyi aç Müşteriler › Tekrar zamanı', async () => {
+    const { router } = renderApp('/', { session: active, reports: { noShows: true } });
+    const attention = await screen.findByRole('region', { name: 'Dikkat isteyenler' });
+    expect(await within(attention).findByText('2 müşterinin tekrar zamanı geldi')).toBeTruthy();
+    expect(
+      within(attention).getByText('Tülin Aksoy, Derya Şahin · olağan aralıklarını geçtiler'),
+    ).toBeTruthy();
+    await userEvent.click(within(attention).getByRole('button', { name: 'Listeyi aç' }));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/musteriler');
+    });
+    expect(router.state.location.search).toEqual({ filtre: 'tekrar-zamani' });
+    expect(
+      await screen.findByRole('table', { name: 'Tekrar zamanı gelen müşteriler' }),
+    ).toBeTruthy();
+  });
+
+  it('liste boşken satır yok', async () => {
+    renderApp('/', {
+      session: active,
+      reports: { noShows: true },
+      customers: { rebookEmpty: true },
+    });
+    const attention = await screen.findByRole('region', { name: 'Dikkat isteyenler' });
+    expect(await within(attention).findByText('Ece Koç gelmedi olarak işaretlendi')).toBeTruthy();
+    expect(within(attention).queryByText(/tekrar zamanı geldi/)).toBeNull();
+  });
+
+  it('customer.phone.view yoksa satır yok', async () => {
+    const session = sessionFixture({
+      ...active,
+      permissions: active.permissions.filter((p) => p !== 'customer.phone.view'),
+    });
+    renderApp('/', { session, reports: { noShows: true } });
+    const attention = await screen.findByRole('region', { name: 'Dikkat isteyenler' });
+    expect(await within(attention).findByText('Ece Koç gelmedi olarak işaretlendi')).toBeTruthy();
+    expect(within(attention).queryByText(/tekrar zamanı geldi/)).toBeNull();
+  });
+});
+
 // Kural: salon-panel/AGENTS.md § Düzen (üst barda tek primary eylem), salon-paneli/GenelBakis ve GenelBakisBos
 // ("Randevu ekle"), dilim-02 kabul kriteri 17 (salt okunurda pasif ve nedeni yazar).
 describe('üst bar "Randevu ekle"', () => {
