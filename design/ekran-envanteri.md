@@ -48,7 +48,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [GirisKod](ekranlar/salon-paneli/GirisKod.png) | Kod + 30 gün hatırla | 1 | manageVerifyOtp | ✓ |
 | [Kayit](ekranlar/salon-paneli/Kayit.png) | İşletmenizi oluşturun; "Kullanım koşullarını okudum, kabul ediyorum" (bağlantı yeni sekmede) ve altında aydınlatma bilgisi (T-156) | 1 | manageRequestOtp, manageSignup | ✓ |
 | [KayitKurulum](ekranlar/salon-paneli/KayitKurulum.png) | İlk randevuya 4 adım | 1 | manageGetOnboarding | ✓ |
-| [GenelBakis](ekranlar/salon-paneli/GenelBakis.png) | Genel bakış (bento, gün akışı, dikkat isteyenler, doluluk) | 3 / 6 | manageGetOverview, manageListPendingApprovals | ✓ |
+| [GenelBakis](ekranlar/salon-paneli/GenelBakis.png) | Genel bakış (bento, gün akışı, dikkat isteyenler ve tekrar zamanı satırı, doluluk) | 3 / 6 / C1 | manageGetOverview, manageListPendingApprovals | ✓ |
 | [GenelBakisBos](ekranlar/salon-paneli/GenelBakisBos.png) | İlk hafta: bağlantıyı paylaş | 1 | manageGetBookingPageSettings, manageRecordOnboardingEvent | ✓ |
 | [GenelBakisGecikti](ekranlar/salon-paneli/GenelBakisGecikti.png) | Ödeme gecikti şeridi | 6 | manageGetSession | ✓ |
 | [Main](ekranlar/salon-paneli/Main.png) | Takvim, gün görünümü | 2 | manageGetCalendar | ✓ |
@@ -71,6 +71,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [Musteriler](ekranlar/salon-paneli/Musteriler.png) | Müşteri listesi | 2 | manageListCustomers | ✓ |
 | [MusterilerBos](ekranlar/salon-paneli/MusterilerBos.png) | Müşteri yok | 2 | — | ✓ |
 | [MusterilerAramaYok](ekranlar/salon-paneli/MusterilerAramaYok.png) | Arama sonucu yok | 2 | manageListCustomers | ✓ |
+| [MusterilerTekrar](ekranlar/salon-paneli/MusterilerTekrar.png) | Tekrar zamanı gelen müşteriler, "Arandı" (yol haritası C1) | C1 | — (sözleşme C1 dilim belgesiyle) | ✓ |
+| [MusterilerTekrarBos](ekranlar/salon-paneli/MusterilerTekrarBos.png) | Tekrar zamanı gelen müşteri yok | C1 | — | ✓ |
 | [MusteriEkle](ekranlar/salon-paneli/MusteriEkle.png) | Müşteri ekle, aynı numara uyarısı | 2 | manageCreateCustomer | ✓ |
 | [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı | 2 (sekmeler 5) | manageGetCustomer | ✓ |
 | [MusteriKartiPaketler](ekranlar/salon-paneli/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 5 | manageListCustomerPackages | ✓ |
