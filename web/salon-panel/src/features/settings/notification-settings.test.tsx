@@ -156,7 +156,7 @@ describe('Bildirimler ve SMS', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Metni kullan' }));
     await save();
     expect(
-      await screen.findByText("Metin en uzun değerlerle 1 SMS'i (155 karakter) aşıyor. Kısaltın."),
+      await screen.findByText("Metin en uzun değerlerle 1 SMS'i (150 karakter) aşıyor. Kısaltın."),
     ).toBeTruthy();
   });
 
