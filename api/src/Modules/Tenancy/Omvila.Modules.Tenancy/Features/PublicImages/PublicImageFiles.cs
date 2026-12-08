@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Omvila.Infrastructure.Files;
 using Omvila.Infrastructure.Http;
 using Omvila.SharedKernel;
@@ -49,8 +50,10 @@ internal sealed partial class PublicImageFiles(string area, string field, ImageL
         }
 
         // Biçim içerikten, iki kenar ≥ en az, yeniden kodlama (meta veri atılır), uzun kenar ≤ en fazla.
-        var image = ImageReencoder.TryReencode(bytes, limits.MinSidePixels, limits.MaxSidePixels, out var error);
-        return image is null ? Error.Validation(field, error!) : image;
+        // Çözme belleği ve eşzamanlılığı ImageReencoder'da sınırlıdır (ImageProcessing ayarı; A3 bulgu 17).
+        var reencoder = http.RequestServices.GetRequiredService<ImageReencoder>();
+        var result = await reencoder.ReencodeAsync(bytes, limits.MinSidePixels, limits.MaxSidePixels, ct);
+        return result.Image is { } image ? image : Error.Validation(field, result.ErrorCode!);
     }
 
     /// <summary>Resmi yeni kimlikle kaydeder ve herkese açık adresini döner (<c>{PublicBaseUrl}api/v1/public/{alan}/{kimlik}.{uzantı}</c>).</summary>
