@@ -4,7 +4,8 @@ using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: dilim-08 kabul kriterleri 8 (Damgayı düzelt), 9 (kural değişikliği), 10 (geçerlilik işi), 14 (mesaj yok); sözleşme
+// Kural: dilim-08 kabul kriterleri 8 (Damgayı düzelt), 9 (kural değişikliği), 10 (geçerlilik işi), 11 (birleştirme ve KVKK),
+// 14 (mesaj yok); sözleşme
 // manageGetCustomerLoyaltyCard, manageAdjustCustomerLoyaltyCard; sureler-ve-ayarlar.md § Sadakat kartı (ExpireLoyaltyRewards).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
@@ -161,6 +162,27 @@ public sealed class LoyaltyCardTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<string>("SELECT status FROM sales.loyalty_rewards")).ShouldBe("Expired");
         await _api.RunJobAsync(ExpireJob);
         (await _api.GetAsync(CardPath, _token)).Body.GetProperty("rewards").GetArrayLength().ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task Criterion11_MergeCombinesStamps_ErasureDeletesLedgerAndRewards()
+    {
+        await SaveProgramAsync(target: 10);
+        await AdjustAsync("Add", 5, "Kâğıt kart");
+        var target = (await PostAsync("/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "0533 765 43 21" })).Body.GetProperty("id").GetString()!;
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{target}/loyalty-card/adjustments", new { direction = "Add", count = 7, reason = "Kâğıt kart" }, _token, Key()))
+            .Status.ShouldBe(200);
+
+        var merged = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{target}/merge", new { sourceBrandCustomerId = _customer }, _token);
+        merged.Status.ShouldBe(200, merged.Body.ToString());
+
+        var card = (await _api.GetAsync($"/api/v1/manage/customers/{target}/loyalty-card", _token)).Body;
+        card.GetProperty("stampCount").GetInt32().ShouldBe(2);
+        card.GetProperty("rewards").GetArrayLength().ShouldBe(1);
+
+        var erased = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{target}/deletion", new { confirmFullName = "Selin Öztürk" }, _token);
+        erased.Status.ShouldBe(200, erased.Body.ToString());
+        (await _api.ScalarAsync<long>("SELECT (SELECT count(*) FROM sales.loyalty_stamp_entries) + (SELECT count(*) FROM sales.loyalty_rewards)")).ShouldBe(0);
     }
 
     private async Task SaveProgramAsync(int target, bool enabled = true, int? validity = null)

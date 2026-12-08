@@ -62,6 +62,9 @@ public static class SalesModule
         services.AddScoped<CustomerPackagesParticipant>();
         services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerPackagesParticipant>());
         services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerPackagesParticipant>());
+        services.AddScoped<CustomerLoyaltyParticipant>();
+        services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerLoyaltyParticipant>());
+        services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerLoyaltyParticipant>());
         services.AddScoped<Customers.Contracts.IBrandDataExportParticipant, PaymentsExportParticipant>();
         // Demo verisi (--role=seed; T-114): paketler, tahsilatlar, prim ve kapatılmış kasa günü.
         services.AddScoped(sp => new DemoData.SalesDemoData(

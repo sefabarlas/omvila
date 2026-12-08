@@ -182,6 +182,34 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Seed_AddsLoyaltyProgramAndCards()
+    {
+        (await SeedAsync(reset: false)).Code.ShouldBe(0);
+        var token = (await _api.SignInAsync("+905550000001")).Body.GetProperty("accessToken").GetString()!;
+
+        // dilim-08 § Demo verisi: hedef 10, hediye Fön; Pınar Yalçın 7/10, Buse Kaya 3/10 ve bir Fön hakkı.
+        var program = (await _api.GetAsync("/api/v1/manage/brand/loyalty-program", token)).Body;
+        program.GetProperty("isEnabled").GetBoolean().ShouldBeTrue();
+        program.GetProperty("stampTarget").GetInt32().ShouldBe(10);
+        program.GetProperty("rewardService").GetProperty("name").GetString().ShouldBe("Fön");
+        var pinar = await CardAsync(token, "Pınar Yalçın");
+        pinar.GetProperty("stampCount").GetInt32().ShouldBe(7);
+        pinar.GetProperty("rewards").GetArrayLength().ShouldBe(0);
+        var buse = await CardAsync(token, "Buse Kaya");
+        buse.GetProperty("stampCount").GetInt32().ShouldBe(3);
+        buse.GetProperty("rewards")[0].GetProperty("serviceName").GetString().ShouldBe("Fön");
+        (await CountAsync($"SELECT count(*) FROM sales.loyalty_stamp_entries WHERE brand_id = {Brand} AND kind = 'Adjusted' AND reason = 'Kâğıt karttan geçiş'"))
+            .ShouldBeGreaterThanOrEqualTo(1);
+    }
+
+    private async Task<System.Text.Json.JsonElement> CardAsync(string token, string fullName)
+    {
+        var card = (Guid)(await ScalarAsync(
+            $"SELECT b.id FROM customers.brand_customers b JOIN customers.customers c ON c.id = b.customer_id WHERE b.brand_id = {Brand} AND coalesce(b.display_name, c.full_name) = '{fullName}'"))!;
+        return (await _api.GetAsync($"/api/v1/manage/customers/{card}/loyalty-card", token)).Body;
+    }
+
+    [Fact]
     public async Task Seed_PanelReadsDilim5Data()
     {
         (await SeedAsync(reset: false)).Code.ShouldBe(0);

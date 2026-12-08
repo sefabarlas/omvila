@@ -120,6 +120,19 @@ internal static class DemoDataSet
         ["Zeynep Aksoy"] = (22m, 5m),
     };
 
+    /// <summary>Sadakat kartı kuralı (C6; dilim-08 § Demo verisi): her 10 tamamlanan randevuda Fön hediye, Tüm hizmetler, süresiz.</summary>
+    public const int LoyaltyStampTarget = 10;
+
+    public const string LoyaltyRewardService = "Fön";
+
+    public const string LoyaltyPaperCardReason = "Kâğıt karttan geçiş";
+
+    /// <summary>
+    /// Sadakat kartları (müşteri sırası, dönüşümden önceki damga): Pınar Yalçın 7/10; Buse Kaya 3/10 ve bir Fön hakkı. Eksik damgalar
+    /// "Kâğıt karttan geçiş" düzeltmesidir.
+    /// </summary>
+    public static readonly IReadOnlyList<(int Customer, int Stamps)> LoyaltyCards = [(4, 7), (5, 13)];
+
     /// <summary>Paket tanımları (Paketler.png): 10 seanslık Fön paketi satış primi %10 (KK6); bakım paketi personelin oranıyla.</summary>
     public static readonly IReadOnlyList<PackageSeed> Packages =
     [

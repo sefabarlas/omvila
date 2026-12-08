@@ -100,7 +100,7 @@ internal sealed partial class DemoSeeder(
             dilim6);
     }
 
-    /// <summary>Paketler, randevular (tamamlananların tahsilatı ve primi), kasa günü, değerlendirmeler, bekleme listesi, kapıda sıra.</summary>
+    /// <summary>Paketler, randevular (tamamlananların tahsilatı ve primi), kasa günü, değerlendirmeler, bekleme listesi, kapıda sıra, sadakat kartı.</summary>
     private async Task<(AppointmentRun Run, DemoSeedReport.Extras Extras)> AddActivityAsync(
         Guid brandId, List<SeededStaff> staff, List<SeededService> services, List<EnsuredBrandCustomer> cards, CancellationToken ct)
     {
@@ -111,6 +111,7 @@ internal sealed partial class DemoSeeder(
         var reviewCount = await AddReviewsAsync(run, ct);
         await AddWaitlistAsync(run, zone, ct);
         await AddWalkInsAsync(run, ct);
+        await AddLoyaltyAsync(run, zone, ct);
         return (run, new DemoSeedReport.Extras(
             DemoDataSet.Packages.Count, run.Packages.Count, run.Completed.Count, cashDay, reviewCount, DemoDataSet.Waitlist.Count, DemoDataSet.WalkIns.Count));
     }
@@ -393,6 +394,20 @@ internal sealed partial class DemoSeeder(
         }
 
         return plans;
+    }
+
+    /// <summary>Sadakat kuralı ve <see cref="DemoDataSet.LoyaltyCards"/>; damgalar müşterinin tamamlanan randevularından.</summary>
+    private async Task AddLoyaltyAsync(AppointmentRun run, DateTimeZone zone, CancellationToken ct)
+    {
+        var now = clock.GetCurrentInstant();
+        var reward = run.Services.Single(x => string.Equals(x.Name, DemoDataSet.LoyaltyRewardService, StringComparison.Ordinal)).Id;
+        var cards = DemoDataSet.LoyaltyCards.Select(c => new DemoLoyaltyCard(
+                run.Cards[c.Customer].BrandCustomerId,
+                [.. run.Completed.Where(v => v.Customer == c.Customer).OrderBy(v => v.Result.EndUtc).Select(v => v.Result.Id)],
+                c.Stamps))
+            .ToList();
+        await sales.AddLoyaltyAsync(
+            run.BrandId, DemoDataSet.LoyaltyStampTarget, reward, DemoDataSet.LoyaltyPaperCardReason, cards, now.InZone(zone).Date, now, ct);
     }
 
     /// <summary>Kadıköy'de bugünden önceki son nakit tahsilatlı gün kapatılır; sayılan beklenenden 50 ₺ az (KK7 örneği).</summary>

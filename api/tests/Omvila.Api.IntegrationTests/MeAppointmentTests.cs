@@ -11,7 +11,7 @@ namespace Omvila.Api.IntegrationTests;
 // yalnız Completed ve bir kez), KK9 (hesap silme: bütün markalarda anonim, randevu/ödeme kayıtları kalır); dilim-04 KK9 (Ödemelerim:
 // AwaitingConfirmation randevudan); durum-makinesi.md A6 (müşteri iptali, CancellationCutoffHours), A14 (saat değişikliği); sözleşme
 // me-appointments, me-wallet, me-profile (rızalar, hesap silme), publicCreateAppointment / publicListMyPackages / publicJoinWaitlist meBearer;
-// T-101, T-104, T-160 (kalemde personel fotoğrafı). Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul).
+// T-101, T-104, T-160 (kalemde personel fotoğrafı); dilim-08 kabul kriteri 12 (Paketlerim ve Randevum sadakat kartı). Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
@@ -330,6 +330,50 @@ public sealed class MeAppointmentTests(PostgresFixture db) : IAsyncLifetime
         recorded.GetProperty("serviceNames").EnumerateArray().Select(s => s.GetString()).ShouldBe(["Balyaj"]);
         (await _api.SendAsync(HttpMethod.Post, $"/api/v1/me/appointments/{id}/deposit/report", null, merve)).Body.GetProperty("code").GetString()
             .ShouldBe("invalid_state_transition", "kapora artık beklenmiyor");
+    }
+
+    [Fact]
+    public async Task LoyaltyCard_ShownInPackagesAndAppointmentLink_OnlyWhileProgramEnabled()
+    {
+        var card = (await PostAsync("/api/v1/manage/customers", new { fullName = "Merve Yıldız", phone = MervePhone })).Body.GetProperty("id").GetString()!;
+        await SaveLoyaltyProgramAsync(enabled: true);
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{card}/loyalty-card/adjustments",
+            new { direction = "Add", count = 7, reason = "Kâğıt kart" }, _owner, Key())).Status.ShouldBe(200);
+        var merve = await SignInAsync(MervePhone);
+        var nur = await SignInAsync(NurPhone);
+
+        var loyalty = (await _api.GetAsync("/api/v1/me/packages", merve)).Body.GetProperty("loyaltyCards").EnumerateArray().ShouldHaveSingleItem();
+
+        loyalty.GetProperty("stampCount").GetInt32().ShouldBe(7);
+        loyalty.GetProperty("stampTarget").GetInt32().ShouldBe(10);
+        loyalty.GetProperty("remainingToReward").GetInt32().ShouldBe(3);
+        loyalty.GetProperty("rewardServiceName").GetString().ShouldBe("Fön");
+        loyalty.GetProperty("rewards").GetArrayLength().ShouldBe(0);
+        loyalty.GetProperty("brand").GetProperty("name").GetString().ShouldBe("Kuaför Defne");
+        (await _api.GetAsync("/api/v1/me/packages", nur)).Body.GetProperty("loyaltyCards").GetArrayLength().ShouldBe(0, "başka müşterinin kartı görünmez");
+        var code = (await BookAsync(merve, _fon, FridayAt1430)).Body.GetProperty("accessCode").GetString()!;
+        var link = (await _api.SendAsync(HttpMethod.Get, $"/api/v1/public/appointments/{code}", null)).Body;
+        link.GetProperty("loyaltyCard").GetProperty("stampCount").GetInt32().ShouldBe(7);
+        link.GetProperty("loyaltyCard").GetProperty("remainingToReward").GetInt32().ShouldBe(3);
+
+        await SaveLoyaltyProgramAsync(enabled: false);
+        (await _api.GetAsync("/api/v1/me/packages", merve)).Body.GetProperty("loyaltyCards").GetArrayLength().ShouldBe(0, "kural kapalıyken kart yok");
+        (await _api.SendAsync(HttpMethod.Get, $"/api/v1/public/appointments/{code}", null)).Body.TryGetProperty("loyaltyCard", out _).ShouldBeFalse();
+    }
+
+    private async Task SaveLoyaltyProgramAsync(bool enabled)
+    {
+        var current = await _api.GetAsync("/api/v1/manage/brand/loyalty-program", _owner);
+        var saved = await _api.WriteAsync(HttpMethod.Put, "/api/v1/manage/brand/loyalty-program", new
+        {
+            isEnabled = enabled,
+            stampTarget = 10,
+            rewardServiceId = _fon,
+            eligibleScope = "AllServices",
+            eligibleServiceIds = Array.Empty<string>(),
+            rewardValidityDays = (int?)null,
+        }, _owner, current.ETag);
+        saved.Status.ShouldBe(200, saved.Body.ToString());
     }
 
     [Fact]
