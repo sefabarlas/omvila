@@ -504,6 +504,22 @@ const screens: ScreenCase[] = [
       expect(page.getByRole('heading', { name: 'Henüz müşteriniz yok' })).toBeVisible(),
   },
   {
+    path: '/musteriler?filtre=tekrar-zamani',
+    name: 'MusterilerTekrar',
+    heading: 'Müşteriler',
+    setup: customersDemo,
+    act: (page) =>
+      expect(page.getByRole('table', { name: 'Tekrar zamanı gelen müşteriler' })).toBeVisible(),
+  },
+  {
+    path: '/musteriler?filtre=tekrar-zamani',
+    name: 'MusterilerTekrarBos',
+    heading: 'Müşteriler',
+    setup: (page) => customersDemo(page, { rebookEmpty: true }),
+    act: (page) =>
+      expect(page.getByRole('heading', { name: 'Tekrar zamanı gelen müşteri yok' })).toBeVisible(),
+  },
+  {
     path: '/musteriler?q=Kaan%20Y%C4%B1l&filtre=duzenli',
     name: 'MusterilerAramaYok',
     heading: 'Müşteriler',
