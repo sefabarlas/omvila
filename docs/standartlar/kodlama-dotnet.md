@@ -85,6 +85,7 @@ Hata kodları `SharedKernel/ErrorCodes.cs` içinde sabittir ve `ErrorCode` enum'
 ## Günlük ve gizlilik
 - Yapılandırılmış günlük: `logger.LogInformation("Appointment {AppointmentId} created for brand {BrandId}", …)`. Metin birleştirme yok.
 - Telefon, ad, e-posta, IBAN, not içeriği **günlüğe yazılmaz**. Gerekirse `PhoneNumber.Masked` kullanılır. `[LogMasked]` öznitelikli alanlar Serilog'da maskelenir.
+- Testte "günlüğe yazılmaz" denetimi Host'un gerçek Serilog çıktısına yapılır: `Api.IntegrationTests` içinde `SerilogCapture` (`OmvilaApiFactory(..., logs:)` ile DI'a `ILogEventSink`, Program'daki `ReadFrom.Services` alır). `ILoggerProvider` eklemek işe yaramaz (Serilog sağlayıcılara yazmaz); boş yakalama denetimi düşürür.
 - OTP kodu hiçbir koşulda günlüğe yazılmaz (geliştirmedeki sahte SMS sağlayıcısı hariç; o da yalnız `Development` ortamında).
 
 ## Yorum ve belge
