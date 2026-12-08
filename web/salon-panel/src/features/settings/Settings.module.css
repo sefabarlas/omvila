@@ -313,8 +313,8 @@
 .siteButton {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-3) var(--bosluk-5);
   border-radius: 12px;
   font:
     700 16px/1.25 system-ui,
@@ -340,7 +340,7 @@
 .siteCodeBox {
   height: 132px;
   margin: var(--bosluk-2) 0 0;
-  padding: var(--bosluk-3) 14px;
+  padding: var(--bosluk-3);
   overflow: auto;
   border-radius: var(--kose-lg);
   background: var(--zemin-ikincil);
