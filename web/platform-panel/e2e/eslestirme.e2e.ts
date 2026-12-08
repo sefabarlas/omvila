@@ -1,12 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { captureMatch, defneNoticeId, noticeDetailDemo, queueDemo } from './approvals-demo';
-import { signedIn } from './support';
 
 // Kritik akış (KK2): Destek onay kuyruğundan havale bildirimini açar, "Kod tutuyor" hareketi seçili gelir, uyuşmayan
 // hareket "Kontrol edin" uyarısı verir; "Kod tutuyor" hareketle If-Match ile eşleştirilir ve kuyruğa dönülür.
 test('havale bildirimi "Kod tutuyor" hareketle eşleştirilir', async ({ page }) => {
   const captured: { body?: unknown; ifMatch?: string | undefined } = {};
-  await signedIn(page);
   await queueDemo(page);
   await noticeDetailDemo(page);
   await captureMatch(page, captured);

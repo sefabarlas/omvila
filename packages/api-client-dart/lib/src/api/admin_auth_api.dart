@@ -26,7 +26,7 @@ class AdminAuthApi {
   const AdminAuthApi(this._dio);
 
   /// Platform oturumunu kapat
-  /// Gönderilen yenileme jetonunun zinciri iptal edilir.
+  /// Yenileme çerezinin zinciri iptal edilir ve çerez silinir; çerez yoksa kullanıcının bütün platform oturumları kapanır. Gövde yok sayılır.
   ///
   /// Parameters:
   /// * [adminRefreshRequest] 
@@ -98,7 +98,7 @@ class AdminAuthApi {
   }
 
   /// Erişim jetonunu yenile (platform)
-  /// Yenileme jetonu gövdede gönderilir ve her kullanımda döndürülür (rotation). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir ve 401 unauthorized döner. Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401. 
+  /// Yenileme çerezi omvila_admin_rt otomatik gönderilir; X-Requested-With başlığı zorunludur (CSRF). Gövde yok sayılır. Jeton her kullanımda döndürülür (rotation, yeni çerez). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir ve 401 unauthorized döner (çerez silinir). Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401. 
   ///
   /// Parameters:
   /// * [adminRefreshRequest] 
@@ -112,7 +112,7 @@ class AdminAuthApi {
   /// Returns a [Future] containing a [Response] with a [TokenPair] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<TokenPair>> adminRefreshToken({ 
-    required AdminRefreshRequest adminRefreshRequest,
+    AdminRefreshRequest? adminRefreshRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -280,7 +280,7 @@ _responseData = rawData == null ? null : deserialize<OtpChallengeResponse, OtpCh
   }
 
   /// SMS kodunu doğrula, platform oturumu aç
-  /// Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud&#x3D;admin, platform_role iddiası). Jetonlar gövdede döner: admin yüzeyinin CORS politikası çerez kabul etmez (AllowCredentials: false), bu yüzden yenileme jetonu çerezle değil gövdeyle taşınır. Platform paneli yenileme jetonunu yalnız sekme ömrü boyunca saklar (bellek / sessionStorage); rememberDevice yok sayılır. Kod hatalıysa 422 otp_invalid (meta.attemptsLeft), süresi dolmuşsa 422 otp_expired. Giriş denetime yazılır. 
+  /// Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud&#x3D;admin, platform_role iddiası). Erişim jetonu gövdede döner; yenileme jetonu HttpOnly oturum çerezi omvila_admin_rt olarak döner (Secure; SameSite&#x3D;Strict; Path&#x3D;/api/v1/admin/auth), gövdede yer almaz (refreshToken alanı artık doldurulmaz). Çerez tarayıcı kapanınca düşer; rememberDevice yok sayılır. Kod hatalıysa 422 otp_invalid (meta.attemptsLeft), süresi dolmuşsa 422 otp_expired. Giriş denetime yazılır. 
   ///
   /// Parameters:
   /// * [otpVerifyRequest] 
