@@ -137,7 +137,7 @@ Bkz. ADR-0005. Özet: Hangfire yok. Zamana bağlı işler veriden türer (`HoldE
 | Hata | `Result<T>` + `Error(code, …)`; HTTP'de RFC 9457 `application/problem+json` (bkz. `docs/sozlesme/api-kurallari.md`) |
 | Günlük | Serilog, yapılandırılmış JSON; PII (telefon, ad) maskelenir; her satırda `traceId`, `brandId` |
 | İzleme | OpenTelemetry (trace + metric); kritik metrikler: randevu oluşturma süresi, `slot_taken` oranı, outbox gecikmesi, SMS hata oranı |
-| Yapılandırma | `appsettings.json` + ortam değişkenleri; gizli değerler kasada (barındırmaya göre). Kodda gizli değer yok |
+| Yapılandırma | `appsettings.json` + ortam değişkenleri; gizli değerler sunucuda izinleri kısıtlı ortam dosyasında, asıl kopya parola yöneticisinde (ADR-0011). Kodda gizli değer yok |
 | Şifreleme | IBAN ve OAuth jetonları uygulama düzeyinde şifreli (ASP.NET Data Protection, anahtar kasada) |
 | Hız sınırı | ASP.NET `RateLimiter`; OTP uçlarına telefon + IP bazlı ayrı politikalar |
 | Dosya | `IFileStorage` (S3 uyumlu); yüklemede boyut ve MIME kontrolü |
@@ -166,5 +166,6 @@ Ayrıntılar her projenin `AGENTS.md` dosyasında.
 | [0008](adr/0008-web-catisi.md) | Web çatısı |
 | [0009](adr/0009-sozlesme-once.md) | Sözleşme önce: OpenAPI ve istemci üretimi |
 | [0010](adr/0010-monorepo-ve-araclar.md) | Monorepo ve araçlar |
+| [0011](adr/0011-barindirma.md) | Canlı ortamın barındırılması (yurt içi VDS, yurt içi S3, kendi izlememiz) |
 
 Yeni bir mimari karar ADR olmadan uygulanmaz. Şablon: [adr/0000-sablon.md](adr/0000-sablon.md).

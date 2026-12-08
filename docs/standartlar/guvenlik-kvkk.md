@@ -58,5 +58,5 @@
 - Randevu bildirimleri işlem mesajı varsayımıyla İYS dışındadır (H-01).
 
 ## Barındırma
-- Veri yerleşimi kararı açık (T-07). Yurt dışı barındırma seçilirse KVKK yurt dışı aktarım şartları hukukla değerlendirilir.
-- Yedekleme: günlük tam + PITR (en az 7 gün); geri yükleme ayda bir denenir.
+- Veri Türkiye'de: canlı sunucu ve nesne deposu yurt içi veri merkezlerinde (T-07, [ADR-0011](../mimari/adr/0011-barindirma.md)). İzleme ve hata kayıtları da kendi sunucumuzda; yurt dışına aktarım yalnız aydınlatmada sayılan sağlayıcılarla (Firebase, e-posta) olur.
+- Yedekleme: günlük tam + PITR (en az 7 gün; canlıda 14 gün), şifreli, sunucu sağlayıcısından farklı bir firmada; geri yükleme ayda bir denenir ([canli-ortam.md](../mimari/canli-ortam.md) § 5).
