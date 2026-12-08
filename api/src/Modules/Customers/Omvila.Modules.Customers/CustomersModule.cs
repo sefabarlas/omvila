@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using NodaTime;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Jobs;
+using Omvila.Infrastructure.Messaging;
 using Omvila.Modules.Customers.Features.DataExports;
 using Omvila.Modules.Customers.Jobs;
 using Omvila.Infrastructure.Persistence;
@@ -19,6 +20,7 @@ using Omvila.Modules.Customers.Features.Merge;
 using Omvila.Modules.Customers.Features.PhoneReveal;
 using Omvila.Modules.Customers.Infrastructure;
 using Omvila.Modules.Customers.Infrastructure.Configurations;
+using Omvila.Modules.Scheduling.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Customers;
@@ -37,6 +39,9 @@ public static class CustomersModule
         services.AddScoped<CustomerSummaryDetails>();
         services.AddScoped<CustomerWriter>();
         services.AddScoped<ICustomerDirectory, CustomerDirectory>();
+        // Dilim 7 (C1): olağan ziyaret aralığı; tamamlamada ve birleştirmede yeniden hesaplanır.
+        services.AddScoped<ICustomerVisitIntervals, CustomerVisitIntervals>();
+        services.AddIntegrationEventHandler<AppointmentCompleted, IntegrationEventHandlers.RecomputeUsualVisitInterval>();
         // D5 müşteri uygulaması (T-103): hesap, profil, Salonlarım.
         services.AddScoped<ICustomerAccounts, CustomerAccounts>();
         services.AddScoped<MeBrandReader>();
