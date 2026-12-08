@@ -1,16 +1,17 @@
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { formatMoney, formatTime, moneyInputValue } from '@omvila/ui-web/format';
-import { Avatar, Button, Modal, TextField, useToast } from '@omvila/ui-web/panel';
+import { Avatar, Badge, Button, Modal, Switch, TextField, useToast } from '@omvila/ui-web/panel';
 import { displayStatus, statusLabels } from '@omvila/ui-web/status';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus, X } from 'lucide-react';
+import { Gift, Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useApi } from '@/app/api-context';
 import { queryKeys } from '@/app/query-keys';
 import { useSession } from '@/app/session';
 import type { AppointmentDetail } from '@/features/calendar/api';
+import { customerLoyaltyCardQuery, loyaltyProgramQuery } from '@/features/loyalty/api';
 import { notificationSettingsQuery } from '@/features/settings/notification-api';
 import { Segmented } from '@/shared/Segmented';
 import { genitive } from '@/shared/turkish';
@@ -28,6 +29,7 @@ import {
   remainderFor,
 } from './checkout';
 import type { CollectedMethod, PaymentRow } from './checkout';
+import { earnsStamp, loyaltyGift } from './loyalty-gift';
 
 interface CheckoutModalProps {
   detail: AppointmentDetail;
@@ -53,6 +55,8 @@ const ordinal = ['İkinci', 'Üçüncü'];
  * ve tutar; "İkinci ödeme ekle" ile en çok üç satır. "Kart" salonun kendi POS'udur: yalnız yöntem kaydı, kart formu yok
  * (OMVILA ödeme almaz). "Paketten" müşterinin kullanılabilir paket kalemi varsa görünür ve eşleşen kalemleri paketten
  * düşer; kalan tutar için ödeme satırı kalır. Pencere başına bir Idempotency-Key; sunucu reddederse yenilenir.
+ * "Sadakat hediyesini kullan" (OdemeAlHediye, C6) müşterinin hakkıyla aynı hizmetteki kalemi 0 ₺ "Hediye" yapar; o
+ * kalem paketten düşülmez ve primi yazılmaz.
  */
 export function CheckoutModal({
   detail,
@@ -77,10 +81,26 @@ export function CheckoutModal({
     ...notificationSettingsQuery(api),
     enabled: can('settings.manage'),
   }).data?.reviewInviteEnabled;
-  const matches = redemptionMatches(detail, packages.data?.items ?? [], today);
+  const loyaltyCard = useQuery({
+    ...customerLoyaltyCardQuery(api, customerId),
+    enabled: can('customer.view'),
+  }).data;
+  // Kural (damga veren hizmetler) yalnız ayarları yöneten kullanıcıya okunur; bilinmiyorsa damga metinde anılmaz.
+  const loyaltyProgram = useQuery({
+    ...loyaltyProgramQuery(api),
+    enabled: can('settings.manage'),
+  }).data;
+  const gift = loyaltyGift(detail, loyaltyCard);
+  const [useGift, setUseGift] = useState(false);
+  const appliedGift = useGift ? gift : null;
+  const packageDetail = appliedGift
+    ? { ...detail, items: detail.items.filter((item) => item.id !== appliedGift.appointmentItemId) }
+    : detail;
+  const matches = redemptionMatches(packageDetail, packages.data?.items ?? [], today);
   const [usePackage, setUsePackage] = useState(false);
   const redemptions = usePackage ? matches : [];
-  const due = amountToCollect(detail, redemptions);
+  const due = Math.max(0, amountToCollect(detail, redemptions) - (appliedGift?.amountMinor ?? 0));
+  const stamp = earnsStamp(detail, loyaltyProgram, appliedGift?.appointmentItemId ?? null);
   const [rows, setRows] = useState<PaymentRow[]>(() => [
     { method: 'Cash', amount: moneyInputValue(detail.amountDue.amountMinor) },
   ]);
@@ -90,9 +110,6 @@ export function CheckoutModal({
   const deposit = depositLine(detail);
   const tz = detail.timeZone;
   const status = displayStatus(detail.displayStatus);
-  const staffNames = [
-    ...new Set(detail.items.map((item) => item.staffName).filter((n): n is string => !!n)),
-  ];
   const showRows = due > 0;
 
   const resetErrors = () => {
@@ -103,6 +120,15 @@ export function CheckoutModal({
   const updateRow = (index: number, patch: Partial<PaymentRow>) => {
     resetErrors();
     setRows((current) => current.map((row, i) => (i === index ? { ...row, ...patch } : row)));
+  };
+
+  const toggleGift = (on: boolean) => {
+    resetErrors();
+    setUseGift(on);
+    const giftMinor = on ? (gift?.amountMinor ?? 0) : 0;
+    const rest = Math.max(0, amountToCollect(detail, []) - giftMinor);
+    setUsePackage(false);
+    setRows([{ method: rows[0]?.method ?? 'Cash', amount: rest > 0 ? moneyInputValue(rest) : '' }]);
   };
 
   const chooseFirst = (choice: MethodChoice) => {
@@ -142,6 +168,15 @@ export function CheckoutModal({
           : errorMessage(problem.code),
       );
       void queryClient.invalidateQueries({ queryKey: queryKeys.appointment(detail.id) });
+      return;
+    }
+
+    if (problem instanceof ApiProblem && problem.code === 'loyalty_reward_unavailable') {
+      setTotalError(errorMessage(problem.code));
+      setUseGift(false);
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.customerLoyaltyCard(customerId),
+      });
       return;
     }
 
@@ -190,10 +225,21 @@ export function CheckoutModal({
                 ),
               }
             : {}),
+          ...(appliedGift
+            ? {
+                loyaltyRewardRedemption: {
+                  appointmentItemId: appliedGift.appointmentItemId,
+                  loyaltyRewardId: appliedGift.loyaltyRewardId,
+                },
+              }
+            : {}),
         },
       },
       {
         onSuccess: () => {
+          void queryClient.invalidateQueries({
+            queryKey: queryKeys.customerLoyaltyCard(customerId),
+          });
           toast.show({
             tone: 'basari',
             title: 'Randevu tamamlandı',
@@ -210,11 +256,26 @@ export function CheckoutModal({
     matches.length > 0
       ? [...collectedOptions, { value: 'Package' as MethodChoice, label: 'Paketten' }]
       : collectedOptions;
+  // Hediye kaleminin personeli prim almaz; yalnız hediye kalemi varsa prim cümlesi yoktur.
+  const paidStaff = [
+    ...new Set(
+      detail.items
+        .filter((item) => item.status !== 'Cancelled' && item.id !== appliedGift?.appointmentItemId)
+        .map((item) => item.staffName)
+        .filter((n): n is string => !!n),
+    ),
+  ];
   const commission =
-    staffNames.length > 0
-      ? `Tamamlandığında ${staffNames.map((n) => genitive(n)).join(' ve ')} primi hak edilir`
-      : 'Tamamlandığında randevu kapanır';
-  const info = `${commission}${invite ? ' ve müşteriye değerlendirme daveti gider' : ''}.`;
+    appliedGift && paidStaff.length === 0
+      ? 'Tamamlandığında randevu kapanır (hediye kaleminde prim yok)'
+      : paidStaff.length > 0
+        ? `Tamamlandığında ${paidStaff.map((n) => genitive(n)).join(' ve ')} primi hak edilir${appliedGift ? ' (hediye kaleminde prim yok)' : ''}`
+        : 'Tamamlandığında randevu kapanır';
+  const effects = [
+    ...(invite ? ['müşteriye değerlendirme daveti gider'] : []),
+    ...(stamp ? ['sadakat kartına 1 damga eklenir'] : []),
+  ];
+  const info = `${commission}${effects.length > 0 ? `${effects.length > 1 ? ', ' : ' ve '}${effects.join(' ve ')}` : ''}.`;
 
   return (
     <Modal
@@ -247,16 +308,47 @@ export function CheckoutModal({
             ].join(' · ')}
           </span>
         </div>
+        {gift ? (
+          <div className={useGift ? styles.giftOn : styles.gift}>
+            <Gift size={20} aria-hidden="true" className={styles.giftIcon} />
+            <Switch
+              className={styles.giftSwitch}
+              label="Sadakat hediyesini kullan"
+              description={`${String(gift.rewardCount)} hediye hakkı · ${gift.serviceName} kalemine uygulanır`}
+              checked={useGift}
+              onChange={(event) => {
+                toggleGift(event.target.checked);
+              }}
+            />
+          </div>
+        ) : null}
         <dl className={styles.lines} aria-label="Kalemler">
           {detail.items
             .filter((item) => item.status !== 'Cancelled')
             .map((item) => (
               <div key={item.id} className={styles.line}>
-                <dt>{[item.serviceName, firstName(item.staffName)].filter(Boolean).join(' · ')}</dt>
+                <dt>
+                  {[item.serviceName, firstName(item.staffName)].filter(Boolean).join(' · ')}
+                  {appliedGift?.appointmentItemId === item.id ? (
+                    <Badge tone="basari">Hediye</Badge>
+                  ) : null}
+                </dt>
                 <dd>
-                  {item.paidFromPackage
-                    ? 'Paketten'
-                    : formatMoney({ amountMinor: itemAmount(item), currency: item.price.currency })}
+                  {item.paidFromPackage ? (
+                    'Paketten'
+                  ) : appliedGift?.appointmentItemId === item.id ? (
+                    <>
+                      <s className={styles.struck}>
+                        {formatMoney({
+                          amountMinor: itemAmount(item),
+                          currency: item.price.currency,
+                        })}
+                      </s>{' '}
+                      {formatMoney({ amountMinor: 0, currency: item.price.currency })}
+                    </>
+                  ) : (
+                    formatMoney({ amountMinor: itemAmount(item), currency: item.price.currency })
+                  )}
                 </dd>
               </div>
             ))}

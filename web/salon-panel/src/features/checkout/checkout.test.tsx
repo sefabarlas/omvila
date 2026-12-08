@@ -14,6 +14,7 @@ import {
   redemptionMatches,
   remainderFor,
 } from './checkout';
+import { earnsStamp, loyaltyGift } from './loyalty-gift';
 
 // Kural: dilim-05 KK5 ("Tamamla ve ödeme al": Boya 1.250 + Fön 190 − kapora 200 = 1.240 ₺ Kart → Completed), A11
 // (yalnız CheckedIn), sözleşme manageCompleteAppointment (If-Match + Idempotency-Key; payments Cash/Card/Transfer en
@@ -202,7 +203,8 @@ describe('tamamla: hesaplar', () => {
 
 describe('tamamla ve ödeme al (OdemeAl)', () => {
   it('Geldi randevuda buton; Kart ile 450\u00a0₺ → Tamamlandı, If-Match + Idempotency-Key, yan panelde ödemeler', async () => {
-    const { calls, modal } = await openCheckout();
+    // Sadakat kartı kapalı: hediye kutusu ve damga cümlesi yok (C6 hediyesi aşağıda).
+    const { calls, modal } = await openCheckout({ loyalty: { unconfigured: true } });
     expect(within(modal).getByText('Selin Öztürk')).toBeTruthy();
     expect(within(modal).getByText(/bugün 10:30–12:30 · Geldi/)).toBeTruthy();
     const total = within(modal).getByText('Alınacak').nextElementSibling;
@@ -330,5 +332,109 @@ describe('tamamla ve ödeme al (OdemeAl)', () => {
     const drawer = await screen.findByRole('dialog');
     await within(drawer).findByRole('region', { name: 'Randevu durumu' });
     expect(within(drawer).queryByRole('button', { name: 'Tamamla ve ödeme al' })).toBeNull();
+  });
+});
+
+// Kural: dilim-08 kabul kriteri 5 (Boya 1.250 + Fön 190 − kapora 200, Fön hakkı → alınacak 1.050 ₺), 6 (hak yalnız aynı
+// hizmetteki, paketten düşülmeyen kaleme), 7 (yalnız hediye: alınacak 0, payments boş, damga yok) ve 13 (OdemeAl'da hediye
+// kutusu kalemi "Hediye · 0 ₺" yapar); salon-paneli/OdemeAlHediye; sözleşme loyaltyRewardRedemption.
+describe('sadakat hediyesi (OdemeAlHediye)', () => {
+  const sacKesimi = { id: '0193a8f0-0000-7000-8000-0000000000f1', name: 'Saç kesimi' };
+  const card = (serviceId: string) => ({
+    program: { stampTarget: 10, rewardServiceName: 'Fön' },
+    stampCount: 3,
+    remainingToReward: 7,
+    rewards: [
+      {
+        id: 'r1',
+        serviceId,
+        serviceName: 'Fön',
+        earnedUtc: '2026-11-01T10:00:00Z',
+        expiresOn: null,
+      },
+    ],
+  });
+
+  it('hak aynı hizmetteki kaleme uygulanır; paketten ödenen veya farklı hizmet eşleşmez', () => {
+    const detail = kk5Detail();
+    const gift = loyaltyGift(detail, card('fon'));
+    expect(gift).toEqual({
+      appointmentItemId: 'i2',
+      loyaltyRewardId: 'r1',
+      serviceName: 'Fön',
+      amountMinor: 19000,
+      rewardCount: 1,
+    });
+    expect(amountToCollect(detail, []) - (gift?.amountMinor ?? 0)).toBe(105000);
+    expect(loyaltyGift(detail, card('keratin'))).toBeNull();
+    expect(loyaltyGift(detail, { ...card('fon'), program: null })).toBeNull();
+    const paid = kk5Detail({
+      items: detail.items.map((item) =>
+        item.id === 'i2' ? { ...item, paidFromPackage: true } : item,
+      ),
+    });
+    expect(loyaltyGift(paid, card('fon'))).toBeNull();
+  });
+
+  it('damga: hediye dışında damga veren kalem varsa; kural bilinmiyorsa null', () => {
+    const detail = kk5Detail();
+    const program = {
+      configured: true,
+      isEnabled: true,
+      stampTarget: 10,
+      stampTargetMin: 2,
+      stampTargetMax: 50,
+      rewardService: { id: 'fon', name: 'Fön' },
+      eligibleScope: 'AllServices' as const,
+      eligibleServiceIds: [],
+      rewardValidityDays: null,
+      version: 'W/"1"',
+    };
+    expect(earnsStamp(detail, program, 'i2')).toBe(true);
+    expect(earnsStamp(detail, undefined, 'i2')).toBeNull();
+    expect(earnsStamp(detail, { ...program, isEnabled: false }, null)).toBe(false);
+    const onlyBoya = {
+      ...program,
+      eligibleScope: 'SelectedServices' as const,
+      eligibleServiceIds: ['boya'],
+    };
+    expect(earnsStamp(detail, onlyBoya, 'i2')).toBe(true);
+    const onlyFon = { ...onlyBoya, eligibleServiceIds: ['fon'] };
+    expect(earnsStamp(detail, onlyFon, 'i2')).toBe(false);
+  });
+
+  it('kutu açılınca kalem Hediye · 0 ₺, alınacak 0; payments boş ve loyaltyRewardRedemption gider', async () => {
+    const { calls, modal } = await openCheckout({ loyalty: { rewardService: sacKesimi } });
+    const toggle = await within(modal).findByRole('switch', { name: /Sadakat hediyesini kullan/ });
+    expect(within(modal).getByText(/^1 hediye hakkı · .+ kalemine uygulanır$/)).toBeTruthy();
+    expect(within(modal).getByText('Alınacak').nextElementSibling?.textContent).toBe('450\u00a0₺');
+
+    await userEvent.click(toggle);
+    expect(within(modal).getByText('Hediye')).toBeTruthy();
+    expect(modal.querySelector('s')?.textContent).toBe('450\u00a0₺');
+    expect(within(modal).getByText('Alınacak').nextElementSibling?.textContent).toBe('0\u00a0₺');
+    expect(within(modal).queryByLabelText('Tutar')).toBeNull();
+    expect(
+      within(modal).getByText(
+        'Tamamlandığında randevu kapanır (hediye kaleminde prim yok) ve müşteriye değerlendirme daveti gider.',
+      ),
+    ).toBeTruthy();
+
+    await userEvent.click(within(modal).getByRole('button', { name: 'Tamamla ve kaydet' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Tamamla ve ödeme al' })).toBeNull();
+    });
+    const body = calls[`${selinPath}/complete`]?.[0] as Record<string, unknown>;
+    expect(body.payments).toEqual([]);
+    expect(body.loyaltyRewardRedemption).toEqual({
+      appointmentItemId: expect.any(String) as string,
+      loyaltyRewardId: '0193a8f0-0000-7000-8000-00000000c601',
+    });
+  });
+
+  it('hakkın hizmeti randevuda yoksa kutu görünmez', async () => {
+    const { modal } = await openCheckout();
+    expect(within(modal).getByText('Alınacak')).toBeTruthy();
+    expect(within(modal).queryByRole('switch', { name: /Sadakat hediyesini kullan/ })).toBeNull();
   });
 });
