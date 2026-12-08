@@ -138,6 +138,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Yeni | İlk ziyaret son 30 günde **veya** hiç tamamlanan randevusu yok |
 | Paketi olan | En az bir `Active` ve kalan seansı olan paket ("Paketli" etiketiyle aynı, T-137) |
 | Gelmeme riski | `NoShowCount >= RiskyCustomerNoShowThreshold` |
+| Tekrar zamanı | Olağan aralık (son 5 ziyaret aralığının ortancası, en az 3 ziyaret) × 1,5 geçti, yaklaşan randevu yok, son 14 günde "Arandı" yok (C1, [dilim-07](../dilimler/dilim-07-tekrar-randevu.md)) |
 | 60+ gündür gelmeyen | `LastVisitOn < bugün − 60` ve yaklaşan randevu yok |
 | "Ortalama aralık 34 gün" | Son 10 tamamlanan ziyaret arasındaki gün farklarının ortalaması |
 
