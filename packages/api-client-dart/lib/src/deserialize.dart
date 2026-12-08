@@ -156,6 +156,7 @@ import 'package:omvila_api/src/model/manage_list_branch_overrides200_response.da
 import 'package:omvila_api/src/model/manage_list_branches200_response.dart';
 import 'package:omvila_api/src/model/manage_list_customer_appointments200_response.dart';
 import 'package:omvila_api/src/model/manage_list_customers200_response.dart';
+import 'package:omvila_api/src/model/manage_list_rebook_due_customers200_response.dart';
 import 'package:omvila_api/src/model/manage_list_service_categories200_response.dart';
 import 'package:omvila_api/src/model/manage_list_service_templates200_response.dart';
 import 'package:omvila_api/src/model/manage_list_staff200_response.dart';
@@ -290,6 +291,7 @@ import 'package:omvila_api/src/model/public_waitlist_offer.dart';
 import 'package:omvila_api/src/model/public_waitlist_offer_branch.dart';
 import 'package:omvila_api/src/model/public_waitlist_offer_brand.dart';
 import 'package:omvila_api/src/model/public_waitlist_offer_items_inner.dart';
+import 'package:omvila_api/src/model/rebook_due_customer.dart';
 import 'package:omvila_api/src/model/recurrence_request.dart';
 import 'package:omvila_api/src/model/refresh_request.dart';
 import 'package:omvila_api/src/model/registered_device.dart';
@@ -751,6 +753,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ManageListCustomerAppointments200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageListCustomers200Response':
           return ManageListCustomers200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ManageListRebookDueCustomers200Response':
+          return ManageListRebookDueCustomers200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageListServiceCategories200Response':
           return ManageListServiceCategories200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageListServiceTemplates200Response':
@@ -1058,6 +1062,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PublicWaitlistOfferBrand.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicWaitlistOfferItemsInner':
           return PublicWaitlistOfferItemsInner.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'RebookDueCustomer':
+          return RebookDueCustomer.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'RecurrenceRequest':
           return RecurrenceRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'RefreshRequest':
