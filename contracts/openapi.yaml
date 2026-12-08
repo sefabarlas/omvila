@@ -569,6 +569,77 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
 
+  /api/v1/manage/brand/loyalty-program:
+    get:
+      tags: [manage-brand]
+      operationId: manageGetLoyaltyProgram
+      summary: Sadakat kartı kuralı (Ayarlar › Sadakat kartı)
+      description: |
+        AyarlarSadakat ekranı (yol haritası C6, docs/dilimler/dilim-08-sadakat-karti.md). Marka başına bir kural, bütün şubelerde geçerli.
+        Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag W/"0"
+        olur ve ilk PUT bu değerle gönderilir. stampTargetMin ve stampTargetMax formun sınırıdır (platform varsayılanı). İzin: settings.manage.
+      security: [ { manageBearer: [] } ]
+      responses:
+        '200':
+          description: Kural
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoyaltyProgram'
+              example:
+                configured: true
+                isEnabled: true
+                stampTarget: 10
+                stampTargetMin: 2
+                stampTargetMax: 50
+                rewardService: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11, name: Fön }
+                eligibleScope: AllServices
+                eligibleServiceIds: []
+                rewardValidityDays: null
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      tags: [manage-brand]
+      operationId: manageUpdateLoyaltyProgram
+      summary: Sadakat kartı kuralını kaydet
+      description: |
+        AyarlarSadakat "Değişiklikleri kaydet". Toplanan damgalar ve doğmuş hediye hakları korunur; kapalıyken damga düşmez, kasada hediye
+        önerilmez ve müşteriye gösterilmez. Hedef düşürülürse sayacı yeni hedefe ulaşan kartlarda haklar aynı işlemde doğar (yeni hedefe göre).
+        Doğmuş hak, doğduğu andaki hediye hizmete bağlı kalır. Doğrulama 400 validation_failed: stampTarget aralık dışı (errors.stampTarget),
+        isEnabled = true iken rewardServiceId yok veya markanın aktif hizmeti değil (errors.rewardServiceId), eligibleScope = SelectedServices
+        iken liste boş veya markanın olmayan hizmet (errors.eligibleServiceIds). İzin: settings.manage (yalnız Owner).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoyaltyProgramUpdate'
+            example:
+              isEnabled: true
+              stampTarget: 10
+              rewardServiceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11
+              eligibleScope: AllServices
+              eligibleServiceIds: []
+              rewardValidityDays: null
+      responses:
+        '200':
+          description: Kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoyaltyProgram'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
   /api/v1/manage/brand/bank-account:
     get:
       tags: [manage-brand]
@@ -1598,6 +1669,77 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /api/v1/manage/customers/{brandCustomerId}/loyalty-card:
+    parameters:
+      - { name: brandCustomerId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [manage-customers]
+      operationId: manageGetCustomerLoyaltyCard
+      summary: Müşteri kartı · Sadakat kartı
+      description: |
+        MusteriKarti "Sadakat kartı 7/10" bloğu ve Tamamla ve ödeme al (OdemeAlHediye) "Sadakat hediyesini kullan" kutusu. Kural tanımlı değilse
+        veya kapalıysa program null döner ve blok gösterilmez (damga ve haklar silinmez). rewards yalnız kullanılabilir (Available, süresi
+        geçmemiş) haklardır, eskiden yeniye. İzin: customer.view.
+      security: [ { manageBearer: [] } ]
+      responses:
+        '200':
+          description: Sadakat kartı
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerLoyaltyCard'
+              example:
+                program: { stampTarget: 10, rewardServiceName: Fön }
+                stampCount: 7
+                remainingToReward: 3
+                rewards:
+                  - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7a01
+                    serviceId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11
+                    serviceName: Fön
+                    earnedUtc: '2026-11-21T11:30:00Z'
+                    expiresOn: null
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/manage/customers/{brandCustomerId}/loyalty-card/adjustments:
+    parameters:
+      - { name: brandCustomerId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [manage-customers]
+      operationId: manageAdjustCustomerLoyaltyCard
+      summary: Damgayı düzelt
+      description: |
+        SadakatDuzelt penceresi: kâğıt karttan geçen damgaları ekleme veya yanlış düşen damgayı geri alma. Düzeltme kullanıcının adı, saati ve
+        nedeniyle saklanır; müşteriye bildirim gitmez. Add ile sayaç hedefe ulaşırsa hak aynı işlemde doğar. Remove sayacı azaltır, doğmuş hakkı
+        geri almaz. Doğrulama 400 validation_failed: count 1..stampTarget dışı veya Remove sayaçtan büyük (errors.count), reason boş
+        (errors.reason). Kural tanımlı değilse veya kapalıysa 409 invalid_state_transition. Yanıt güncel karttır.
+        Kayıt oluşturduğu için Idempotency-Key ister. İzin: loyalty.adjust (Owner, BranchManager).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoyaltyAdjustmentRequest'
+            example:
+              direction: Add
+              count: 2
+              reason: Kâğıt karttan geçiş
+      responses:
+        '200':
+          description: Düzeltildi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerLoyaltyCard'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
   /api/v1/manage/customers/{brandCustomerId}/payments:
     parameters:
       - { name: brandCustomerId, in: path, required: true, schema: { type: string, format: uuid } }
@@ -2593,6 +2735,11 @@ paths:
         alınacak tutar 0 ise payments boş gönderilir. En fazla iki satır önerilir ("İkinci ödeme ekle"), üç satıra kadar kabul edilir.
         packageRedemptions: kalemin hizmeti paket kalemindeki hizmetle aynı olmalı, paket bu müşterinin, Active, süresi geçmemiş, kalan seansı olan
         ve şubede kullanılabilir olmalı; değilse 409 package_session_unavailable (meta.customerPackageItemId).
+        loyaltyRewardRedemption (OdemeAlHediye, C6): hak bu müşterinin, Available ve süresi geçmemiş olmalı, hakkın hizmeti kalemin hizmetiyle
+        aynı olmalı, kalem paketten düşülmemiş olmalı ve kural açık olmalı; değilse 409 loyalty_reward_unavailable (meta.loyaltyRewardId). Hediye
+        kaleminin fiyatı alınacak tutardan düşer, 0 TL'lik Payment(LoyaltyReward) + randevu tahsisi yazılır, kaleme prim yazılmaz, hak Redeemed olur.
+        Sadakat damgası: kural açıksa ve randevuda hediye dışı en az bir damga veren kalem varsa karta 1 damga (randevu başına bir); sayaç hedefe
+        ulaşırsa hak doğar. Damga ve hak hiçbir bildirim üretmez.
         Yan etkiler: kalemler Completed; her ödeme satırı için Payment + randevu tahsisi; paketten düşülen her kalem için seans kullanımı ve
         0 TL'lik PackageRedemption kaydı (docs/acik-sorular.md T-86); kalem başına CommissionEntry(Service, Accrued) (taban: kapora ve paket payı
         dağıtılmış tahsilat); BrandCustomer sayaçları (VisitCount, LastVisitOn, TotalSpentMinor); geçmişe Completed; ReviewInviteEnabled açıksa
@@ -7906,7 +8053,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     Conflict:
-      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
+      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -7992,6 +8139,7 @@ components:
         - deposit_reminder_already_sent
         - payment_total_mismatch
         - package_session_unavailable
+        - loyalty_reward_unavailable
         - cash_day_already_closed
         - outside_working_hours
         - staff_on_time_off
@@ -8324,6 +8472,89 @@ components:
           readOnly: true
           description: Aktif IBAN var mı (yoksa kapora ayarları kapalı gösterilir)
         version: { $ref: '#/components/schemas/Version' }
+    LoyaltyEligibleScope:
+      type: string
+      description: AllServices = her tamamlanan randevu damga verir; SelectedServices = yalnız seçili hizmetlerden birini içeren randevu
+      enum: [AllServices, SelectedServices]
+    LoyaltyProgram:
+      type: object
+      description: Sadakat kartı kuralı (AyarlarSadakat, C6)
+      required: [configured, isEnabled, stampTarget, stampTargetMin, stampTargetMax, rewardService, eligibleScope, eligibleServiceIds, rewardValidityDays]
+      properties:
+        configured: { type: boolean, description: Kural en az bir kez kaydedildi mi }
+        isEnabled: { type: boolean }
+        stampTarget: { type: integer, description: '"Hedef": kaç tamamlanan randevuda bir hediye', example: 10 }
+        stampTargetMin: { type: integer, example: 2 }
+        stampTargetMax: { type: integer, example: 50 }
+        rewardService:
+          description: Hediye hizmet; tanımlı değilse null
+          oneOf:
+            - type: object
+              required: [id, name]
+              properties:
+                id: { type: string, format: uuid }
+                name: { type: string, example: Fön }
+            - type: 'null'
+        eligibleScope: { $ref: '#/components/schemas/LoyaltyEligibleScope' }
+        eligibleServiceIds:
+          type: array
+          description: SelectedServices iken damga veren hizmetler; AllServices iken boş
+          items: { type: string, format: uuid }
+        rewardValidityDays:
+          type: [integer, 'null']
+          enum: [90, 180, 365, null]
+          description: '"Hediyenin geçerliliği"; null = Süresiz'
+    LoyaltyProgramUpdate:
+      type: object
+      required: [isEnabled, stampTarget, rewardServiceId, eligibleScope, eligibleServiceIds, rewardValidityDays]
+      properties:
+        isEnabled: { type: boolean }
+        stampTarget: { type: integer, example: 10 }
+        rewardServiceId: { type: [string, 'null'], format: uuid, description: isEnabled = true iken zorunlu }
+        eligibleScope: { $ref: '#/components/schemas/LoyaltyEligibleScope' }
+        eligibleServiceIds:
+          type: array
+          maxItems: 200
+          items: { type: string, format: uuid }
+        rewardValidityDays:
+          type: [integer, 'null']
+          enum: [90, 180, 365, null]
+    CustomerLoyaltyReward:
+      type: object
+      required: [id, serviceId, serviceName, earnedUtc, expiresOn]
+      properties:
+        id: { type: string, format: uuid }
+        serviceId: { type: string, format: uuid }
+        serviceName: { type: string, example: Fön }
+        earnedUtc: { type: string, format: date-time }
+        expiresOn: { type: [string, 'null'], format: date, description: Son kullanım günü (bu gün dahil); süresizse null }
+    CustomerLoyaltyCard:
+      type: object
+      description: Müşteri kartı sadakat bloğu (MusteriKarti, OdemeAlHediye)
+      required: [program, stampCount, remainingToReward, rewards]
+      properties:
+        program:
+          description: Kural kapalıysa veya tanımlı değilse null (blok gösterilmez)
+          oneOf:
+            - type: object
+              required: [stampTarget, rewardServiceName]
+              properties:
+                stampTarget: { type: integer, example: 10 }
+                rewardServiceName: { type: string, example: Fön }
+            - type: 'null'
+        stampCount: { type: integer, minimum: 0, example: 7 }
+        remainingToReward: { type: [integer, 'null'], minimum: 1, description: program null ise null, example: 3 }
+        rewards:
+          type: array
+          description: Kullanılabilir haklar, eskiden yeniye
+          items: { $ref: '#/components/schemas/CustomerLoyaltyReward' }
+    LoyaltyAdjustmentRequest:
+      type: object
+      required: [direction, count, reason]
+      properties:
+        direction: { type: string, enum: [Add, Remove], description: '"Damga ekle" / "Damga geri al"' }
+        count: { type: integer, minimum: 1, maximum: 50, example: 2 }
+        reason: { type: string, minLength: 1, maxLength: 200, example: Kâğıt karttan geçiş }
     BookingPageSettings:
       type: object
       required: [slug, url, coverColor, showReviews, showPrices, version]
@@ -9805,6 +10036,11 @@ components:
       type: object
       required: [id, accessCode, manageUrl, status, displayStatus, brand, branch, startUtc, endUtc, timeZone, items, total, amountDue, canCancel, canReschedule, version]
       properties:
+        loyaltyCard:
+          description: Randevum "Sadakat kartınız 7/10" (C6). Markanın kuralı kapalıysa veya tanımlı değilse null
+          oneOf:
+            - $ref: '#/components/schemas/LoyaltyCardProgress'
+            - type: 'null'
         id: { type: string, format: uuid }
         accessCode: { type: string, example: 7Kx2Pq9a }
         manageUrl: { type: string, format: uri, example: 'https://omvila.com/r/7Kx2Pq9a' }
@@ -9881,8 +10117,9 @@ components:
       type: string
       description: |
         Tahsilat yöntemi. OMVILA para almaz; bu yalnız salonun kendi tahsilatının kaydıdır. Cash = nakit, Card = salonun kendi POS'u,
-        Transfer = havale/EFT, PackageRedemption = paketten düşülen kalem (0 TL'lik kayıt, docs/acik-sorular.md T-86). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
-      enum: [Cash, Card, Transfer, PackageRedemption]
+        Transfer = havale/EFT, PackageRedemption = paketten düşülen kalem (0 TL'lik kayıt, docs/acik-sorular.md T-86), LoyaltyReward = sadakat
+        hediyesi kalemi (0 TL'lik kayıt, C6). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
+      enum: [Cash, Card, Transfer, PackageRedemption, LoyaltyReward]
     CollectedPaymentMethod:
       type: string
       description: Salonda elle seçilen tahsilat yöntemi ("Nakit", "Kart", "Havale"); paketten düşüm ayrı alanla istenir
@@ -9966,6 +10203,18 @@ components:
           type: array
           maxItems: 5
           items: { $ref: '#/components/schemas/PackageRedemptionRequest' }
+        loyaltyRewardRedemption:
+          description: '"Sadakat hediyesini kullan": bir randevuda en çok bir hak'
+          oneOf:
+            - $ref: '#/components/schemas/LoyaltyRewardRedemptionRequest'
+            - type: 'null'
+    LoyaltyRewardRedemptionRequest:
+      type: object
+      description: Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur)
+      required: [appointmentItemId, loyaltyRewardId]
+      properties:
+        appointmentItemId: { type: string, format: uuid }
+        loyaltyRewardId: { type: string, format: uuid }
     CashMethodTotal:
       type: object
       required: [amount, count]
@@ -11208,6 +11457,38 @@ components:
           type: array
           description: Önce kullanılabilirler, sonra bitenler
           items: { $ref: '#/components/schemas/MePackage' }
+        loyaltyCards:
+          type: array
+          description: |
+            Paketlerim "Sadakat kartı" kartları (C6): kuralı açık olan, müşterinin kayıtlı olduğu markalar; başlıktaki "1 sadakat kartı" bu dizinin
+            uzunluğudur. Paket yoksa da dolu olabilir. Alan yoksa boş kabul edilir.
+          items: { $ref: '#/components/schemas/MeLoyaltyCard' }
+    LoyaltyRewardSummary:
+      type: object
+      description: Kullanılabilir sadakat hediye hakkı ("1 hediye hakkınız var · Fön")
+      required: [serviceName, expiresOn]
+      properties:
+        serviceName: { type: string, example: Fön }
+        expiresOn: { type: [string, 'null'], format: date, description: Son kullanım günü (bu gün dahil); süresizse null }
+    LoyaltyCardProgress:
+      type: object
+      description: Müşteriye gösterilen sadakat kartı ilerlemesi (rezervasyon sayfası Randevum, müşteri uygulaması Paketlerim)
+      required: [stampCount, stampTarget, remainingToReward, rewardServiceName, rewards]
+      properties:
+        stampCount: { type: integer, minimum: 0, example: 7 }
+        stampTarget: { type: integer, minimum: 2, example: 10 }
+        remainingToReward: { type: integer, minimum: 1, description: '"3 randevu sonra Fön hediye"', example: 3 }
+        rewardServiceName: { type: string, description: Kuralın şu anki hediye hizmeti, example: Fön }
+        rewards:
+          type: array
+          items: { $ref: '#/components/schemas/LoyaltyRewardSummary' }
+    MeLoyaltyCard:
+      allOf:
+        - $ref: '#/components/schemas/LoyaltyCardProgress'
+        - type: object
+          required: [brand]
+          properties:
+            brand: { $ref: '#/components/schemas/MeBrandRef' }
     MePaymentKind:
       type: string
       description: Deposit = kapora havalesi, AppointmentPayment = salonda alınan randevu ödemesi, PackagePurchase = paket satın alma. İstemciler bilinmeyen değeri genel satır olarak gösterir

@@ -17,6 +17,7 @@ import 'package:omvila_api/src/model/customer_deletion_request.dart';
 import 'package:omvila_api/src/model/customer_import_commit_request.dart';
 import 'package:omvila_api/src/model/customer_import_preview.dart';
 import 'package:omvila_api/src/model/customer_import_result.dart';
+import 'package:omvila_api/src/model/customer_loyalty_card.dart';
 import 'package:omvila_api/src/model/customer_merge_request.dart';
 import 'package:omvila_api/src/model/customer_package.dart';
 import 'package:omvila_api/src/model/customer_package_page.dart';
@@ -28,6 +29,7 @@ import 'package:omvila_api/src/model/customer_sms_send_result.dart';
 import 'package:omvila_api/src/model/customer_summary.dart';
 import 'package:omvila_api/src/model/data_deletion_request_page.dart';
 import 'package:omvila_api/src/model/data_deletion_request_view.dart';
+import 'package:omvila_api/src/model/loyalty_adjustment_request.dart';
 import 'package:omvila_api/src/model/manage_list_customer_appointments200_response.dart';
 import 'package:omvila_api/src/model/manage_list_customers200_response.dart';
 import 'package:omvila_api/src/model/package_sale_request.dart';
@@ -40,6 +42,108 @@ class ManageCustomersApi {
   final Dio _dio;
 
   const ManageCustomersApi(this._dio);
+
+  /// Damgayı düzelt
+  /// SadakatDuzelt penceresi: kâğıt karttan geçen damgaları ekleme veya yanlış düşen damgayı geri alma. Düzeltme kullanıcının adı, saati ve nedeniyle saklanır; müşteriye bildirim gitmez. Add ile sayaç hedefe ulaşırsa hak aynı işlemde doğar. Remove sayacı azaltır, doğmuş hakkı geri almaz. Doğrulama 400 validation_failed: count 1..stampTarget dışı veya Remove sayaçtan büyük (errors.count), reason boş (errors.reason). Kural tanımlı değilse veya kapalıysa 409 invalid_state_transition. Yanıt güncel karttır. Kayıt oluşturduğu için Idempotency-Key ister. İzin: loyalty.adjust (Owner, BranchManager). 
+  ///
+  /// Parameters:
+  /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)
+  /// * [brandCustomerId] 
+  /// * [loyaltyAdjustmentRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CustomerLoyaltyCard] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CustomerLoyaltyCard>> manageAdjustCustomerLoyaltyCard({ 
+    required String idempotencyKey,
+    required String brandCustomerId,
+    required LoyaltyAdjustmentRequest loyaltyAdjustmentRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/customers/{brandCustomerId}/loyalty-card/adjustments'.replaceAll('{' r'brandCustomerId' '}', brandCustomerId.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(loyaltyAdjustmentRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CustomerLoyaltyCard? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<CustomerLoyaltyCard, CustomerLoyaltyCard>(rawData, 'CustomerLoyaltyCard', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CustomerLoyaltyCard>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// İçe aktarmayı uygula (\&quot;1.242 kaydı içe aktar\&quot;)
   /// Önizlemedeki geçerli satırları uygular: yeni müşteriler Source &#x3D; Import ile eklenir, kayıtlı numaralar birleşir, hatalı satırlar atlanır. sendInfoSms açıksa içe aktarılanların sonraki randevu bilgilendirme SMS&#39;leri açık olur (kampanya izni verilmez). Kendiliğinden idempotenttir: uygulanmış önizleme tekrar gönderilirse aynı sonuç 200 ile döner. Önizlemenin süresi dolmuşsa 409 hold_expired. İzin: customer.import (Owner). 
@@ -468,6 +572,84 @@ _responseData = rawData == null ? null : deserialize<CustomerDeletionPreview, Cu
     }
 
     return Response<CustomerDeletionPreview>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Müşteri kartı · Sadakat kartı
+  /// MusteriKarti \&quot;Sadakat kartı 7/10\&quot; bloğu ve Tamamla ve ödeme al (OdemeAlHediye) \&quot;Sadakat hediyesini kullan\&quot; kutusu. Kural tanımlı değilse veya kapalıysa program null döner ve blok gösterilmez (damga ve haklar silinmez). rewards yalnız kullanılabilir (Available, süresi geçmemiş) haklardır, eskiden yeniye. İzin: customer.view. 
+  ///
+  /// Parameters:
+  /// * [brandCustomerId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CustomerLoyaltyCard] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CustomerLoyaltyCard>> manageGetCustomerLoyaltyCard({ 
+    required String brandCustomerId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/customers/{brandCustomerId}/loyalty-card'.replaceAll('{' r'brandCustomerId' '}', brandCustomerId.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CustomerLoyaltyCard? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<CustomerLoyaltyCard, CustomerLoyaltyCard>(rawData, 'CustomerLoyaltyCard', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CustomerLoyaltyCard>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
