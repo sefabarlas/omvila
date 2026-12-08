@@ -30,6 +30,7 @@ import 'package:omvila_api/src/model/data_deletion_request_page.dart';
 import 'package:omvila_api/src/model/data_deletion_request_view.dart';
 import 'package:omvila_api/src/model/manage_list_customer_appointments200_response.dart';
 import 'package:omvila_api/src/model/manage_list_customers200_response.dart';
+import 'package:omvila_api/src/model/manage_list_rebook_due_customers200_response.dart';
 import 'package:omvila_api/src/model/package_sale_request.dart';
 import 'package:omvila_api/src/model/phone_reveal_request.dart';
 import 'package:omvila_api/src/model/problem.dart';
@@ -1088,6 +1089,145 @@ _responseData = rawData == null ? null : deserialize<DataDeletionRequestPage, Da
       statusMessage: _response.statusMessage,
       extra: _response.extra,
     );
+  }
+
+  /// Tekrar zamanı gelen müşteriler (C1)
+  /// MusterilerTekrar ve MusterilerTekrarBos ekranları; Genel bakış › Dikkat isteyenler satırı (limit&#x3D;2, sayı total&#39;dan). Liste kuralı (dilim-07, sureler-ve-ayarlar.md § Tekrar randevu): usualIntervalDays dolu (en az RebookMinVisits ziyaret), son ziyaretten geçen gün &gt; usualIntervalDays × RebookOverdueFactor, yaklaşan randevu yok (Draft ve Cancelled dışı, başlangıcı şimdiden sonra), son RebookCalledSnoozeDays gün içinde \&quot;Arandı\&quot; işareti yok, müşteri engellenmemiş ve anonimleştirilmemiş. Sıra: geçen gün / usualIntervalDays azalan, eşitlikte lastVisitOn artan, sonra kimlik. \&quot;Bugün\&quot; markanın saat dilimindedir. Mesaj gönderilmez. İzin: customer.phone.view (Owner; BranchManager yalnız kendi şubelerinin müşterileri); Personel 403. 
+  ///
+  /// Parameters:
+  /// * [limit] 
+  /// * [cursor] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ManageListRebookDueCustomers200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ManageListRebookDueCustomers200Response>> manageListRebookDueCustomers({ 
+    int? limit = 50,
+    String? cursor,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/customers/rebook-due';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (limit != null) r'limit': limit,
+      if (cursor != null) r'cursor': cursor,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ManageListRebookDueCustomers200Response? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ManageListRebookDueCustomers200Response, ManageListRebookDueCustomers200Response>(rawData, 'ManageListRebookDueCustomers200Response', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ManageListRebookDueCustomers200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Müşteriyi \&quot;Arandı\&quot; olarak işaretle (C1)
+  /// MusterilerTekrar \&quot;Arandı\&quot;. BrandCustomer.rebookCalledUtc ve rebookCalledByUserId yazılır; müşteri RebookCalledSnoozeDays gün tekrar listesinde görünmez. Tekrar çağrı süreyi yeniler; müşteri listede olmasa da 204 döner. Bildirim üretmez. İzin: customer.phone.view; Personel 403. Kapsam dışı veya başka markanın müşterisi 404. 
+  ///
+  /// Parameters:
+  /// * [brandCustomerId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> manageMarkCustomerCalled({ 
+    required String brandCustomerId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/customers/{brandCustomerId}/rebook-call'.replaceAll('{' r'brandCustomerId' '}', brandCustomerId.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
   }
 
   /// Kayıtları birleştir

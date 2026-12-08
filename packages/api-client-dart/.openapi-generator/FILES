@@ -223,6 +223,7 @@ lib/src/model/manage_list_branch_overrides200_response.dart
 lib/src/model/manage_list_branches200_response.dart
 lib/src/model/manage_list_customer_appointments200_response.dart
 lib/src/model/manage_list_customers200_response.dart
+lib/src/model/manage_list_rebook_due_customers200_response.dart
 lib/src/model/manage_list_service_categories200_response.dart
 lib/src/model/manage_list_service_templates200_response.dart
 lib/src/model/manage_list_staff200_response.dart
@@ -370,6 +371,7 @@ lib/src/model/public_waitlist_offer.dart
 lib/src/model/public_waitlist_offer_branch.dart
 lib/src/model/public_waitlist_offer_brand.dart
 lib/src/model/public_waitlist_offer_items_inner.dart
+lib/src/model/rebook_due_customer.dart
 lib/src/model/recurrence_request.dart
 lib/src/model/refresh_request.dart
 lib/src/model/registered_device.dart

@@ -21,7 +21,7 @@ pnpm --filter @omvila/platform-panel e2e    # Playwright, Prism mock'a karşı (
 ```
 
 ## Yapı notları (T-123)
-- Oturum: erişim jetonu bellekte, yenileme jetonu gövdede gelir ve yalnız `sessionStorage`'da durur (sekme ömrü; `src/app/auth.ts`). Çerez yok.
+- Oturum: erişim jetonu bellekte (`src/app/auth.ts`); yenileme jetonu HttpOnly oturum çerezinde (`omvila_admin_rt`), betik görmez. İstekler `credentials: 'include'` ve `X-Requested-With` ile (salon paneliyle aynı desen; A3 bulgu 16).
 - İzin kancası: `useSession().can('platform.credits.grant')` (`AdminPermission`). İzinsiz eylem butonu kilitli ve pasif; ipucu "Yönetici yetkisi ister".
 - Menü: `src/app/menu.ts`; öğe izinle süzülür, rota aynı izni `shared/RequirePermission` ile denetler (adres elle yazılsa da yetki sayfası).
 - Kilitli eylem butonu: `shared/PermissionButton` (ipucu sağa hizalı; Yönetici + Finans izinlerinde `adminOrFinanceHint`).

@@ -11,7 +11,7 @@ import {
   subscriptionsDemo,
 } from './approvals-demo';
 import { brandDetailDemo, brandsDemo, demoBrandId, overviewDemo } from './platform-demo';
-import { asAdmin, signedIn } from './support';
+import { asAdmin } from './support';
 
 // Görsel karşılaştırma (test-stratejisi.md): ekranların açık ve koyu görüntüleri e2e-results/ekranlar altına yazılır;
 // tasarım görüntüleriyle (design/ekranlar/platform-paneli) yan yana insan gözüyle karşılaştırılır. Otomatik piksel
@@ -216,7 +216,6 @@ for (const theme of ['light', 'dark'] as const) {
           // Depolama kapalıysa sistem teması kullanılır.
         }
       }, theme);
-      await signedIn(page);
       await screen.setup?.(page);
       await page.goto(screen.path);
       await expect(
