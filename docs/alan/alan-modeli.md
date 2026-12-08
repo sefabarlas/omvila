@@ -46,7 +46,7 @@ Backend modüler monolittir. Her modül kendi PostgreSQL şemasına (schema) sah
 | Catalog | `catalog` | Industry, ServiceTemplate, ServiceCategory, Service, ServiceStage, ServiceStaff, BranchServicePrice, ResourceType, Resource, ResourceDowntime, ServiceResourceRule |
 | Customers | `customers` | Customer, BrandCustomer, Tag, BrandCustomerTag, ConsentRecord, CustomerSavedBrand, DataDeletionRequest, CustomerImport |
 | Scheduling | `scheduling` | Appointment, AppointmentItem, AppointmentItemSegment, AppointmentItemResource, AppointmentSeries, AppointmentAccessCode, WaitlistEntry, WaitlistOffer, WalkInTicket, BranchQueueCounter |
-| Sales | `sales` | Payment, PaymentAllocation, Package, PackageItem, CustomerPackage, CustomerPackageItem, PackageSessionUsage, CommissionEntry, CashDayClose |
+| Sales | `sales` | Payment, PaymentAllocation, Package, PackageItem, CustomerPackage, CustomerPackageItem, PackageSessionUsage, CommissionEntry, CashDayClose, LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward |
 | Reviews | `reviews` | Review, ReviewInvitation |
 | Notifications | `notifications` | NotificationOutbox, InAppNotification, NotificationTemplate, BrandSmsSender, CreditTransaction, NotificationPreference, Device |
 | Integrations | `integrations` | CalendarLink, AppointmentCalendarSync |
@@ -514,7 +514,7 @@ OMVILA para almaz. Bu tablo salonun kendi tahsilatlarının **kaydıdır**.
 | BranchId | uuid | |
 | BrandCustomerId | uuid? | |
 | CurrencyCode | char(3) | |
-| Method | enum | `Cash`, `Card` (salonun kendi POS'u), `Transfer` (havale/EFT), `PackageRedemption` |
+| Method | enum | `Cash`, `Card` (salonun kendi POS'u), `Transfer` (havale/EFT), `PackageRedemption`, `LoyaltyReward` (sadakat hediyesi, 0 ₺) |
 | AmountMinor | long | |
 | IsDeposit | bool | Kapora havalesi |
 | Status | enum | `Recorded`, `Refunded`, `PartiallyRefunded`, `Voided` |
@@ -542,6 +542,19 @@ Kurallar:
 ### CommissionEntry (Prim)
 `StaffId`, `BranchId`, `Type` (`Service`, `Sale`), `AppointmentItemId?`, `CustomerPackageId?`, `BasisMinor`, `Percent` (kopya), `AmountMinor`, `PeriodYearMonth` (ör. 202611, şubenin yerel takvimine göre), `Status` (`Accrued`, `Approved`, `Paid`, `Reversed`), `ReversesEntryId?`.
 Kurallar: hizmet primi randevu `Completed` olunca kalem başına doğar. Taban, kalemin tahsil edilen tutarıdır (paketten düşülen kalemde taban, paket fiyatının seans başına payıdır). Satış primi paket satılınca doğar. İptal veya iadede kayıt silinmez; eksi tutarlı `Reversed` ters kayıt açılır.
+
+### LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward (Sadakat kartı, C6)
+- `LoyaltyProgram` (marka başına bir): `IsEnabled`, `StampTarget`, `RewardServiceId`, `EligibleScope` (`AllServices`, `SelectedServices`), `EligibleServiceIds`, `RewardValidityDays?`, `UpdatedByUserId`.
+- `LoyaltyStampEntry` (defter): `BrandCustomerId`, `Kind` (`Earned`, `Adjusted`, `Converted`), `Delta`, `AppointmentId?`, `Reason?`, `ByUserId?`, `OccurredUtc`.
+- `LoyaltyReward`: `BrandCustomerId`, `ServiceId`, `EarnedUtc`, `ExpiresOn?`, `Status` (`Available`, `Redeemed`, `Expired`), `RedeemedAppointmentItemId?`, `RedeemedUtc?`, `RedeemedByUserId?`.
+
+Kurallar:
+- Sayaç bir alan değil, defterden hesaplanır: `Σ Delta`. Sayaç hedefe ulaşınca aynı işlemde `Converted (−hedef)` yazılır ve bir `LoyaltyReward` doğar; haklar birikir.
+- Damga randevu `Completed` olunca düşer (randevu başına en çok bir `Earned`, benzersiz). Gelmedi, iptal ve yalnız hediye kalemiyle tamamlanan randevu damga vermez.
+- Hediye kasada aynı hizmetteki kaleme uygulanır: kalem 0 ₺, 0 ₺'lik `Payment(LoyaltyReward)` + randevu tahsisi, prim yok. Bir randevuda en çok bir hak; paketten düşülen kaleme uygulanmaz.
+- "Damgayı düzelt" `Adjusted` (±n, neden zorunlu, `ByUserId`); sayaç 0'ın altına inmez, doğmuş hak geri alınmaz. Müşteriye bildirim gitmez.
+- Kural değişikliği veya kapanış damgaları ve hakları silmez. Birleştirmede defter ve haklar hayatta kalan karta taşınır; KVKK silmesinde silinir.
+- Ayrıntı ve kabul kriterleri: [dilim-08](../dilimler/dilim-08-sadakat-karti.md).
 
 ### CashDayClose (Gün kapatma)
 `BranchId`, `BusinessDate`, `ExpectedCashMinor`, `CountedCashMinor`, `DifferenceMinor`, `DifferenceNote?`, `ClosedByUserId`, `ClosedUtc`. Kapanmış güne yeni tahsilat yazılabilir ama raporda "kapanıştan sonra" diye işaretlenir.

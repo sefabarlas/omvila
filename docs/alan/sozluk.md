@@ -22,6 +22,9 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Paket (tanım) | `Package` | |
 | Müşteri paketi | `CustomerPackage` | "Fön paketi · 2/5 seans kaldı" |
 | Seans | `PackageSessionUsage` | |
+| Sadakat kartı (kural) | `LoyaltyProgram` | "Her 10 tamamlanan randevuda Fön hediye" (C6, [dilim-08](../dilimler/dilim-08-sadakat-karti.md)) |
+| Damga | `LoyaltyStampEntry` | Tamamlanan randevu başına en çok bir; "7/10 damga" |
+| Hediye hakkı | `LoyaltyReward` | "1 hediye hakkı · Fön"; kasada kalem 0 ₺ "Hediye" |
 | Randevu | `Appointment` | |
 | Randevu kalemi (hizmet satırı) | `AppointmentItem` | |
 | Talep (onay bekleyen online randevu) | `Appointment` + `Status = PendingApproval` | "Talebiniz alındı" |
@@ -102,6 +105,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Listeye ekle (panel) | `POST /manage/waitlist` |
 | Listeden çık | `POST /public/waitlist/{code}/leave` |
 | Günü kapat | `POST /manage/cash/close` |
+| Damgayı düzelt (sadakat) | `POST /manage/customers/{id}/loyalty-card/adjustments` |
 | Paket oluştur / Müşteriye paket sat | `POST /manage/packages` / `POST /manage/customers/{id}/packages` |
 | Yanıtla (değerlendirme) | `POST /manage/reviews/{id}/reply` |
 | Kayıtları birleştir | `POST /manage/customers/{id}/merge` |
