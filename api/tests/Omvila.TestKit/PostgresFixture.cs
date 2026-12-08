@@ -115,6 +115,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Outbox:RetryMaxDelaySeconds"] = "3600",
         ["Idempotency:RetentionHours"] = "24",
         ["Idempotency:PurgeIntervalMinutes"] = "60",
+        ["Retention:PurgeIntervalMinutes"] = "1440",
         ["Cors:PreflightMaxAgeSeconds"] = "600",
         ["Notifications:DispatchIntervalSeconds"] = "1",
         ["Notifications:BatchSize"] = "50",
