@@ -209,6 +209,7 @@ const _$ErrorCodeEnumMap = {
   ErrorCode.depositReminderAlreadySent: 'deposit_reminder_already_sent',
   ErrorCode.paymentTotalMismatch: 'payment_total_mismatch',
   ErrorCode.packageSessionUnavailable: 'package_session_unavailable',
+  ErrorCode.loyaltyRewardUnavailable: 'loyalty_reward_unavailable',
   ErrorCode.cashDayAlreadyClosed: 'cash_day_already_closed',
   ErrorCode.outsideWorkingHours: 'outside_working_hours',
   ErrorCode.staffOnTimeOff: 'staff_on_time_off',

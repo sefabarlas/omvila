@@ -51,6 +51,8 @@ enum ErrorCode {
   paymentTotalMismatch(r'payment_total_mismatch'),
   @JsonValue(r'package_session_unavailable')
   packageSessionUnavailable(r'package_session_unavailable'),
+  @JsonValue(r'loyalty_reward_unavailable')
+  loyaltyRewardUnavailable(r'loyalty_reward_unavailable'),
   @JsonValue(r'cash_day_already_closed')
   cashDayAlreadyClosed(r'cash_day_already_closed'),
   @JsonValue(r'outside_working_hours')
