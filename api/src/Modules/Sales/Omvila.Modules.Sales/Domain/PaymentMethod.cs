@@ -7,4 +7,7 @@ internal enum PaymentMethod
     Card,
     Transfer,
     PackageRedemption,
+
+    /// <summary>Sadakat hediyesi kalemi (0 TL'lik kayıt; C6).</summary>
+    LoyaltyReward,
 }

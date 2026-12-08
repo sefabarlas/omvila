@@ -16,7 +16,8 @@ namespace Omvila.Modules.Sales.Infrastructure;
 internal sealed class AppointmentPayments(
     SalesDbContext db, ITenantQueries tenants, IStaffServiceAssignments assignments, IIdGenerator ids, IClock clock) : IAppointmentPayments
 {
-    // Kural: durum-makinesi.md A11 (tahsilatlar kaydedilir; prim doğar); alan-modeli.md § CommissionEntry
+    // Kural: durum-makinesi.md A11 (tahsilatlar kaydedilir; prim doğar); alan-modeli.md § CommissionEntry; dilim-08 kabul kriteri 5
+    // (hediye kaleminde prim yok)
     public async Task RecordCompletionAsync(AppointmentCompletionRequest request, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -37,7 +38,15 @@ internal sealed class AppointmentPayments(
                 ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, request.Currency, request.CollectedByUserId, now));
         }
 
-        var paid = request.Items.Where(i => i.CustomerPackageItemId is null).ToList();
+        // Sadakat hediyesi kalemi (C6): 0 TL'lik kayıt, prim yok.
+        var rewarded = request.Items.Where(i => i.LoyaltyRewardId is not null).ToList();
+        foreach (var _ in rewarded)
+        {
+            db.Payments.Add(Payment.RecordLoyaltyReward(
+                ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, request.Currency, request.CollectedByUserId, now));
+        }
+
+        var paid = request.Items.Where(i => i.CustomerPackageItemId is null && i.LoyaltyRewardId is null).ToList();
         var collected = request.Payments.Sum(p => p.Amount.AmountMinor) + request.RetainedDepositMinor;
         var paidBases = CommissionBasis.Distribute([.. paid.Select(i => i.AmountMinor)], collected);
         var basisByItem = paid.Zip(paidBases).ToDictionary(x => x.First.AppointmentItemId, x => x.Second);
@@ -50,7 +59,7 @@ internal sealed class AppointmentPayments(
         var staffPercents = await tenants.GetServiceCommissionPercentsAsync(request.BrandId, staffIds, ct);
         var overrides = (await assignments.GetCommissionOverridesAsync(request.BrandId, staffIds, ct))
             .ToDictionary(o => (o.StaffId, o.ServiceId), o => o.Percent);
-        foreach (var item in request.Items)
+        foreach (var item in request.Items.Where(i => i.LoyaltyRewardId is null))
         {
             var basis = basisByItem[item.AppointmentItemId];
             if (item.StaffId is not { } staffId)

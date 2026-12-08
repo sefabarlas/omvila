@@ -11,7 +11,7 @@ internal sealed class PaymentAllocationConfiguration : IEntityTypeConfiguration<
         builder.ToTable("payment_allocations", table =>
         {
             table.HasCheckConstraint("ck_payment_allocations_target_type", EnumCheck.In<AllocationTargetType>("target_type"));
-            // 0 yalnız PackageRedemption kaydının tahsisinde (W1).
+            // 0 yalnız PackageRedemption (W1) ve LoyaltyReward (C6) kaydının tahsisinde.
             table.HasCheckConstraint("ck_payment_allocations_amount", "amount_minor >= 0");
         });
         builder.HasKey(x => x.Id);
