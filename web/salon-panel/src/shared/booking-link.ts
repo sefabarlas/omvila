@@ -93,3 +93,35 @@ export function useDownloadQrCard() {
   };
   return { download, pending };
 }
+
+/**
+ * Hikâye görselini PNG olarak indirir (genel bakış ve Ayarlar → Rezervasyon sayfası; bildirim-dagitim/Hikaye). Şube
+ * adı yalnız tek şubeli markada yazar: bağlantı marka düzeyindedir. İndirmek `StoryImageDownloaded` olayını bildirir;
+ * olayı yalnız ayar yetkisi olan bildirir.
+ */
+export function useDownloadStoryImage() {
+  const toast = useToast();
+  const { session, can } = useSession();
+  const record = useRecordOnboardingEvent();
+  const [pending, setPending] = useState(false);
+  const download = async (url: string) => {
+    setPending(true);
+    try {
+      const { renderStoryImage, storyFileName } = await import('./story-image');
+      const branchName = session.branches.length === 1 ? session.branches[0]?.name : undefined;
+      downloadFile(await renderStoryImage(url, session.brand.name, branchName), storyFileName(url));
+      if (can('settings.manage')) {
+        record.mutate('StoryImageDownloaded');
+      }
+    } catch {
+      toast.show({
+        tone: 'hata',
+        title: 'Hikâye görseli hazırlanamadı',
+        message: 'Sayfayı yenileyip tekrar deneyin.',
+      });
+    } finally {
+      setPending(false);
+    }
+  };
+  return { download, pending };
+}
