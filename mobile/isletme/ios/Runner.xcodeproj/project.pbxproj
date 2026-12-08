@@ -156,6 +156,7 @@
 				97C146EA1CF9000F007C117D /* Sources */,
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
+				A6F1EB0C2F00000000000001 /* Firebase yapılandırması */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 			);
@@ -265,6 +266,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
+		};
+		A6F1EB0C2F00000000000001 /* Firebase yapılandırması */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Firebase yapılandırması";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# GoogleService-Info.plist depoya girmez (T-134 (6)); varsa pakete kopyalanır, yoksa uygulama push'suz açılır.\nsrc=\"${PROJECT_DIR}/Runner/GoogleService-Info.plist\"\ndst=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ ! -f \"$src\" ]; then\n  rm -f \"$dst\"\n  echo \"GoogleService-Info.plist yok; Firebase kapalı derleniyor.\"\n  exit 0\nfi\nid=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' \"$src\")\nif [ \"$id\" != \"${PRODUCT_BUNDLE_IDENTIFIER}\" ]; then\n  echo \"error: GoogleService-Info.plist ${PRODUCT_BUNDLE_IDENTIFIER} için değil ($id).\"\n  exit 1\nfi\ncp \"$src\" \"$dst\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -383,6 +399,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				DEVELOPMENT_TEAM = N42G98X64W;
 				PRODUCT_BUNDLE_IDENTIFIER = com.omvila.isletme;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -564,6 +582,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				DEVELOPMENT_TEAM = N42G98X64W;
 				PRODUCT_BUNDLE_IDENTIFIER = com.omvila.isletme;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -586,6 +606,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
+				DEVELOPMENT_TEAM = N42G98X64W;
 				PRODUCT_BUNDLE_IDENTIFIER = com.omvila.isletme;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
