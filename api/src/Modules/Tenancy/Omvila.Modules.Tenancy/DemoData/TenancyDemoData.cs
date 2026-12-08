@@ -28,6 +28,7 @@ public sealed class TenancyDemoData
     private readonly IClock _clock;
     private readonly IFileStorage _files;
     private readonly FileStorageOptions _fileOptions;
+    private readonly ImageReencoder _images;
 
     internal TenancyDemoData(
         TenancyDbContext db,
@@ -37,8 +38,10 @@ public sealed class TenancyDemoData
         IIdGenerator ids,
         IClock clock,
         IFileStorage files,
-        FileStorageOptions fileOptions)
+        FileStorageOptions fileOptions,
+        ImageReencoder images)
     {
+        _images = images;
         _files = files;
         _fileOptions = fileOptions;
         _db = db;
@@ -58,8 +61,8 @@ public sealed class TenancyDemoData
         var brand = await _db.Brands.SingleAsync(b => b.Id == brandId, ct);
         for (var i = 0; i < DemoGalleryImages.Count; i++)
         {
-            var image = ImageReencoder.TryReencode(
-                DemoGalleryImages.Render(i), PlatformDefaults.GalleryPhotoMinSidePixels, PlatformDefaults.GalleryPhotoMaxSidePixels, out _)
+            var image = (await _images.ReencodeAsync(
+                DemoGalleryImages.Render(i), PlatformDefaults.GalleryPhotoMinSidePixels, PlatformDefaults.GalleryPhotoMaxSidePixels, ct)).Image
                 ?? throw new InvalidOperationException("Demo galeri görseli kodlanamadı.");
             var id = _ids.New();
             var url = await GalleryPhotoFiles.Files.SaveAsync(image, _files, id, _fileOptions, ct);
