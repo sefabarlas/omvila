@@ -27,6 +27,8 @@ abstract class _$LoyaltyProgramCWProxy {
     LoyaltyProgramRewardValidityDaysEnum? rewardValidityDays,
   );
 
+  LoyaltyProgram version(String version);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `LoyaltyProgram(...).copyWith.fieldName(value)`.
@@ -45,6 +47,7 @@ abstract class _$LoyaltyProgramCWProxy {
     LoyaltyEligibleScope eligibleScope,
     List<String> eligibleServiceIds,
     LoyaltyProgramRewardValidityDaysEnum? rewardValidityDays,
+    String version,
   });
 }
 
@@ -89,6 +92,9 @@ class _$LoyaltyProgramCWProxyImpl implements _$LoyaltyProgramCWProxy {
     LoyaltyProgramRewardValidityDaysEnum? rewardValidityDays,
   ) => call(rewardValidityDays: rewardValidityDays);
 
+  @override
+  LoyaltyProgram version(String version) => call(version: version);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `LoyaltyProgram(...).copyWith.fieldName(value)`.
@@ -108,6 +114,7 @@ class _$LoyaltyProgramCWProxyImpl implements _$LoyaltyProgramCWProxy {
     Object? eligibleScope = const $CopyWithPlaceholder(),
     Object? eligibleServiceIds = const $CopyWithPlaceholder(),
     Object? rewardValidityDays = const $CopyWithPlaceholder(),
+    Object? version = const $CopyWithPlaceholder(),
   }) {
     return LoyaltyProgram(
       configured:
@@ -155,6 +162,10 @@ class _$LoyaltyProgramCWProxyImpl implements _$LoyaltyProgramCWProxy {
           ? _value.rewardValidityDays
           // ignore: cast_nullable_to_non_nullable
           : rewardValidityDays as LoyaltyProgramRewardValidityDaysEnum?,
+      version: version == const $CopyWithPlaceholder() || version == null
+          ? _value.version
+          // ignore: cast_nullable_to_non_nullable
+          : version as String,
     );
   }
 }
@@ -184,6 +195,7 @@ LoyaltyProgram _$LoyaltyProgramFromJson(Map<String, dynamic> json) =>
           'eligibleScope',
           'eligibleServiceIds',
           'rewardValidityDays',
+          'version',
         ],
       );
       final val = LoyaltyProgram(
@@ -225,6 +237,7 @@ LoyaltyProgram _$LoyaltyProgramFromJson(Map<String, dynamic> json) =>
                 LoyaltyProgramRewardValidityDaysEnum.unknownDefaultOpenApi,
           ),
         ),
+        version: $checkedConvert('version', (v) => v as String),
       );
       return val;
     });
@@ -242,6 +255,7 @@ Map<String, dynamic> _$LoyaltyProgramToJson(LoyaltyProgram instance) =>
       'rewardValidityDays':
           _$LoyaltyProgramRewardValidityDaysEnumEnumMap[instance
               .rewardValidityDays],
+      'version': instance.version,
     };
 
 const _$LoyaltyEligibleScopeEnumMap = {

@@ -576,7 +576,7 @@ paths:
       summary: Sadakat kartı kuralı (Ayarlar › Sadakat kartı)
       description: |
         AyarlarSadakat ekranı (yol haritası C6, docs/dilimler/dilim-08-sadakat-karti.md). Marka başına bir kural, bütün şubelerde geçerli.
-        Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag W/"0"
+        Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag ve version W/"0"
         olur ve ilk PUT bu değerle gönderilir. stampTargetMin ve stampTargetMax formun sınırıdır (platform varsayılanı). İzin: settings.manage.
       security: [ { manageBearer: [] } ]
       responses:
@@ -598,6 +598,7 @@ paths:
                 eligibleScope: AllServices
                 eligibleServiceIds: []
                 rewardValidityDays: null
+                version: 'W/"1234"'
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
     put:
@@ -8479,7 +8480,7 @@ components:
     LoyaltyProgram:
       type: object
       description: Sadakat kartı kuralı (AyarlarSadakat, C6)
-      required: [configured, isEnabled, stampTarget, stampTargetMin, stampTargetMax, rewardService, eligibleScope, eligibleServiceIds, rewardValidityDays]
+      required: [configured, isEnabled, stampTarget, stampTargetMin, stampTargetMax, rewardService, eligibleScope, eligibleServiceIds, rewardValidityDays, version]
       properties:
         configured: { type: boolean, description: Kural en az bir kez kaydedildi mi }
         isEnabled: { type: boolean }
@@ -8504,6 +8505,7 @@ components:
           type: [integer, 'null']
           enum: [90, 180, 365, null]
           description: '"Hediyenin geçerliliği"; null = Süresiz'
+        version: { $ref: '#/components/schemas/Version' }
     LoyaltyProgramUpdate:
       type: object
       required: [isEnabled, stampTarget, rewardServiceId, eligibleScope, eligibleServiceIds, rewardValidityDays]

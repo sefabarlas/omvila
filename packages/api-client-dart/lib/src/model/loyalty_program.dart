@@ -41,6 +41,8 @@ class LoyaltyProgram {
     required  this.eligibleServiceIds,
 
     required  this.rewardValidityDays,
+
+    required  this.version,
   });
 
       /// Kural en az bir kez kaydedildi mi
@@ -157,6 +159,19 @@ class LoyaltyProgram {
 
 
 
+      /// Kaynak sürümü (ETag ile aynı değer)
+  @JsonKey(
+    
+    name: r'version',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final String version;
+
+
+
 
 
     @override
@@ -169,7 +184,8 @@ class LoyaltyProgram {
       other.rewardService == rewardService &&
       other.eligibleScope == eligibleScope &&
       other.eligibleServiceIds == eligibleServiceIds &&
-      other.rewardValidityDays == rewardValidityDays;
+      other.rewardValidityDays == rewardValidityDays &&
+      other.version == version;
 
     @override
     int get hashCode =>
@@ -181,7 +197,8 @@ class LoyaltyProgram {
         (rewardService == null ? 0 : rewardService.hashCode) +
         eligibleScope.hashCode +
         eligibleServiceIds.hashCode +
-        (rewardValidityDays == null ? 0 : rewardValidityDays.hashCode);
+        (rewardValidityDays == null ? 0 : rewardValidityDays.hashCode) +
+        version.hashCode;
 
   factory LoyaltyProgram.fromJson(Map<String, dynamic> json) => _$LoyaltyProgramFromJson(json);
 

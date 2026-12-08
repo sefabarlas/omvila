@@ -1,12 +1,17 @@
 import { Button } from '@omvila/ui-web/panel';
-import { Link2, QrCode } from 'lucide-react';
-import { displayUrl, useCopyBookingLink, useDownloadQrCard } from '@/shared/booking-link';
+import { Link2, QrCode, Share2 } from 'lucide-react';
+import {
+  displayUrl,
+  useCopyBookingLink,
+  useDownloadQrCard,
+  useDownloadStoryImage,
+} from '@/shared/booking-link';
 import styles from './Overview.module.css';
 
 /**
  * salon-paneli/GenelBakisBos: ilk hafta bağlantı paylaşma kutusu. Kopyalamak kurulumun "bağlantıyı paylaşın" adımını
  * tamamlar (yalnız ayar yetkisi olan bildirir). "QR kartı indir" bağlantının QR masa kartını PNG indirir
- * (bildirim-dagitim/QrKart). Hikâye görseli ayrı bir PR'da (T-40).
+ * (bildirim-dagitim/QrKart), "Hikâye görseli indir" Instagram hikâyesi görselini (bildirim-dagitim/Hikaye).
  */
 export function ShareLinkCard({
   bookingUrl,
@@ -17,6 +22,7 @@ export function ShareLinkCard({
 }) {
   const copy = useCopyBookingLink();
   const qr = useDownloadQrCard();
+  const story = useDownloadStoryImage();
 
   return (
     <section className={styles.share} aria-labelledby="paylas-baslik">
@@ -48,6 +54,14 @@ export function ShareLinkCard({
             onClick={() => void qr.download(bookingUrl)}
           >
             QR kartı indir
+          </Button>
+          <Button
+            icon={<Share2 size={16} aria-hidden="true" />}
+            loading={story.pending}
+            loadingLabel="Hazırlanıyor…"
+            onClick={() => void story.download(bookingUrl)}
+          >
+            Hikâye görseli indir
           </Button>
         </div>
       </div>
