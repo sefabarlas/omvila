@@ -416,3 +416,87 @@
   line-height: var(--yazi-alt-sayfa-basligi-satir);
   letter-spacing: var(--yazi-alt-sayfa-basligi-harf);
 }
+
+/* Sadakat kartı (Randevum.png, C6): başlık + "7/10", damga dizisi (son yuva hediye), hak kutusu (Paketler.png). */
+.loyaltyHeader {
+  display: flex;
+  gap: var(--bosluk-3);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.loyaltyCount {
+  font-size: var(--yazi-baslik-3-boyut);
+  font-weight: 800;
+  line-height: var(--yazi-baslik-3-satir);
+  font-variant-numeric: tabular-nums;
+}
+
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stampFilled,
+.stampEmpty,
+.stampGift {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  /* Randevum.png: 28 px yuva, on yuva kart genişliğine sığar. */
+  width: calc(var(--bosluk-6) + var(--bosluk-1));
+  height: calc(var(--bosluk-6) + var(--bosluk-1));
+  border-radius: var(--kose-tam);
+}
+
+.stampFilled {
+  background: var(--marka);
+  color: var(--marka-ustu);
+}
+
+.stampEmpty {
+  border: 1px dashed var(--cizgi-guclu);
+}
+
+.stampGift {
+  border: 1px solid var(--cizgi-guclu);
+  color: var(--metin-ikincil);
+}
+
+.reward {
+  display: flex;
+  gap: var(--bosluk-3);
+  align-items: flex-start;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-md);
+  background: var(--basari-zemin);
+  color: var(--basari);
+}
+
+.rewardIcon {
+  flex: none;
+  margin-top: calc(var(--bosluk-1) / 2);
+}
+
+.rewardBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rewardTitle {
+  font-size: var(--yazi-ikincil-boyut);
+  font-weight: 700;
+  line-height: var(--yazi-ikincil-satir);
+}
+
+.rewardNote {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-aciklama-boyut);
+  line-height: var(--yazi-aciklama-satir);
+}
