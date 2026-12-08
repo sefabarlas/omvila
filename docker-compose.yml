@@ -28,5 +28,22 @@ services:
     image: axllent/mailpit:latest
     ports: ['127.0.0.1:8025:8025', '127.0.0.1:1025:1025']
 
+  # İsteğe bağlı S3 uyumlu depo (canlıdaki nesne deposunun yerel karşılığı; api/AGENTS.md § S3 deposu). Varsayılan Disk'tir;
+  # açmak için: docker compose --profile s3 up -d s3. Kova (omvila-dev-files) açılışta oluşur.
+  # Bölge canlıdaki gibi AWS dışı bir ad: tr-ist-1. Anahtarlar yalnız yerel geliştirme içindir.
+  s3:
+    image: versity/versitygw:v1.12.0
+    profiles: ['s3']
+    entrypoint: ['/bin/sh', '-c']
+    command: ['mkdir -p /data/omvila-dev-files && exec versitygw posix /data']
+    environment:
+      ROOT_ACCESS_KEY: omvila-dev
+      ROOT_SECRET_KEY: dev_only_s3_secret
+      VGW_REGION: tr-ist-1
+    ports: ['127.0.0.1:7070:7070']
+    volumes:
+      - s3data:/data
+
 volumes:
   pgdata:
+  s3data:

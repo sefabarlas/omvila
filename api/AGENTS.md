@@ -56,6 +56,15 @@ dotnet ef migrations add <KisaAciklama> -p src/Modules/Scheduling/Omvila.Modules
 scripts/export-openapi.sh && oasdiff diff ../contracts/openapi.yaml artifacts/openapi.json --fail-on-diff
 ```
 
+### S3 deposu (isteğe bağlı)
+Dosya deposu `FileStorage:Provider` ile seçilir: `Disk` (varsayılan; geliştirme, testler, test sunucusu `/data/files`) veya `S3` (canlı, ADR-0011). Anahtar biçimi ikisinde aynı (`{alan}/{kimlik}{uzantı}`); herkese açık görseller her iki depoda da API'den (`/api/v1/public/...`) sunulur, kova herkese açık yapılmaz. Yerelde S3 ile denemek için kökten `docker compose --profile s3 up -d s3` (VersityGW, `http://localhost:7070`, kova `omvila-dev-files`, bölge `tr-ist-1`) ve API'yi şu ortam değişkenleriyle çalıştırın:
+```bash
+FileStorage__Provider=S3 FileStorage__S3__ServiceUrl=http://localhost:7070 FileStorage__S3__Region=tr-ist-1 \
+FileStorage__S3__Bucket=omvila-dev-files FileStorage__S3__AccessKey=omvila-dev FileStorage__S3__SecretKey=dev_only_s3_secret \
+dotnet run --project src/Omvila.Host -- --role=all
+```
+`FileStorage__S3__ForcePathStyle` varsayılan `true` (kova yolda); sağlayıcı alt alan adı istiyorsa `false`. Canlıdaki anahtarlar depoya yazılmaz (`production.env`). S3 entegrasyon testi (`S3FileStorageTests`) aynı imajı Testcontainers ile açar.
+
 ## Veritabanı erişimi
 - Uygulama `omvila_app` rolüyle bağlanır (RLS'e tabi, tablo sahibi değil); migration `omvila_migrator` ile çalışır (ADR-0001). Roller `api/db/init/01-roles.sql`'de; docker-compose ve Testcontainers aynı betiği kullanır.
 - Her API ucu `MapApiGroup(...)` grubunda tek transaction'da çalışır. Oturumu `UseOmvilaDbSession()` ara katmanı kimlik doğrulamadan sonra ve parametre bağlamadan önce açar (uç parametreleri filtrelerden önce çözülür); `TransactionEndpointFilter` başarılı sonucu yanıt yazılmadan commit eder, 4xx/5xx ve istisnada rollback. İş (worker) oturumunu `JobRunner` açar.
