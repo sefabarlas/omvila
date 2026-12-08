@@ -3,7 +3,7 @@ using Omvila.Modules.Notifications.Templates;
 
 namespace Omvila.Modules.Notifications.Tests;
 
-// Kural: bildirimler.md — metinler birebir; Türkçe tekli kaydırma tablosuyla ≤ 155 = 1 kontör; her şablon en uzun değerle
+// Kural: bildirimler.md — metinler birebir; Türkçe tekli kaydırma tablosuyla ≤ 150 = 1 kontör (sağlayıcının BTK eki için 5 birim ayrılır); her şablon en uzun değerle
 // denetlenir (salon adı 30 karakter, en uzun Türkçe gün/ay kısaltması); kullanıcı verisi aşarsa değişken kırpılır.
 public sealed class SmsTemplatesTests
 {
@@ -36,14 +36,14 @@ public sealed class SmsTemplatesTests
             ("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("rezervasyon bağlantısı", BookingLink)),
         [(NotificationEvents.AppointmentApprovalExpired, null)] = Values(
             ("salon", Salon30), ("tarih", LongDate), ("saat", LongTime), ("rezervasyon bağlantısı", BookingLink)),
-        // Kapora metni sabit uzun alanlar taşır (IBAN 26, kod 10); 30 karakterlik salon adıyla belge metni 155'i aşar ve V2 gereği
+        // Kapora metni sabit uzun alanlar taşır (IBAN 26, kod 10); 30 karakterlik salon adıyla belge metni 150'yi aşar ve V2 gereği
         // kırpılır (aşağıdaki DepositAwaiting_* testleri). Burada kırpmasız sığan gerçekçi değerler.
         [(NotificationEvents.DepositAwaiting, null)] = Values(
             ("salon", "Kuaför Defne"), ("tarih", LongDate), ("saat", LongTime), ("tutar", "1.250"), ("süre", "4 saat"),
             ("iban", Iban), ("alıcı", "Defne Kaya"), ("kod", "OMVKD-7K2X")),
         [(NotificationEvents.DepositReceived, null)] = Values(
             ("salon", Salon30), ("tutar", "12.500"), ("tarih", LongDate), ("saat", LongTime), ("bağlantı", ManageLink)),
-        // Katalog metinleri uzun: 30 karakterlik salon adıyla 155'i aşar ve salon adı kırpılır (aşağıdaki *_WithLongSalonName_*
+        // Katalog metinleri uzun: 30 karakterlik salon adıyla 150'yi aşar ve salon adı kırpılır (aşağıdaki *_WithLongSalonName_*
         // testleri). Burada kırpmasız sığan gerçekçi değerler.
         [(NotificationEvents.DepositNotReceived, null)] = Values(
             ("salon", "Kuaför Defne Moda"), ("tutar", "1.250"), ("süre", "1 sa 30 dk"), ("tarih", LongDate), ("saat", LongTime)),
@@ -138,7 +138,7 @@ public sealed class SmsTemplatesTests
             ("salon", "Kuaför Defne Güzellik ve Bakım Salonu Kadıköy Moda Şubesi"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"),
             ("hizmet", "Saç kesimi +1"), ("personel", "Defne Kaya"), ("bağlantı", ManageLink)));
 
-        body.ShouldBe("Kuaför Defne Güzellik ve Bakım: Randevunuz onaylandı. Sal 25 Kas 14:30, Saç kesimi +1 (Defne Kaya). Değişiklik ve iptal: r.omvila.com.tr/r/AbCdEfGh12");
+        body.ShouldBe("Kuaför Defne Güzellik ve Bakım: Sal 25 Kas 14:30 Saç kesimi +1 (Defne Kaya) randevunuz onaylandı. Değişiklik/iptal: r.omvila.com.tr/r/AbCdEfGh12");
         GsmLength.Units(body)!.Value.ShouldBeLessThanOrEqualTo(GsmLength.SingleSmsLimit);
     }
 
@@ -146,7 +146,7 @@ public sealed class SmsTemplatesTests
     public void Confirmed_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.AppointmentConfirmed, Values(
             ("salon", "Kuaför Defne"), ("tarih", "Sal 25 Kas"), ("saat", "14:30"), ("hizmet", "Saç kesimi +1"), ("personel", "Defne"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne: Randevunuz onaylandı. Sal 25 Kas 14:30, Saç kesimi +1 (Defne). Değişiklik ve iptal: r.omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Sal 25 Kas 14:30 Saç kesimi +1 (Defne) randevunuz onaylandı. Değişiklik/iptal: r.omvila.com.tr/r/AbCdEfGh12");
 
     [Fact]
     public void Rescheduled_RendersDocumentText() =>
@@ -180,7 +180,7 @@ public sealed class SmsTemplatesTests
             ("iban", Iban), ("alıcı", "Defne Kaya"), ("kod", "OMV-7K2X")))
             .ShouldBe("Kuaför Defne: Cum 27 Kas 14:30 için 840 TL kaporayı 2 saat içinde gönderin. IBAN TR290006400000112345678901, Defne Kaya, açıklama OMV-7K2X");
 
-    // V2: en uzun değerlerle (salon 30, alıcı 120 karakter, 5 harfli önek, en uzun tarih/tutar/süre) 155 birimi aşarsa alıcı adı
+    // V2: en uzun değerlerle (salon 30, alıcı 120 karakter, 5 harfli önek, en uzun tarih/tutar/süre) 150 birimi aşarsa alıcı adı
     // kırpılır; IBAN, tutar, süre ve açıklama kodu (kabul kriteri 3) hiçbir zaman kırpılmaz.
     [Theory]
     [InlineData("Defne Kaya Güzellik Hizmetleri Ticaret Limited Şirketi Kadıköy Moda Caddesi Şubesi ve Ortakları Kozmetik Sanayi Anonim A")]
@@ -219,7 +219,7 @@ public sealed class SmsTemplatesTests
     public void Requested_RendersDocumentText() =>
         SmsTemplates.Render(NotificationEvents.AppointmentRequested, Values(
             ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("bağlantı", ManageLink)))
-            .ShouldBe("Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onayladığında size haber vereceğiz. r.omvila.com.tr/r/AbCdEfGh12");
+            .ShouldBe("Kuaför Defne: Talebiniz alındı. Cum 27 Kas 14:30 için salon onaylayınca haber vereceğiz. r.omvila.com.tr/r/AbCdEfGh12");
 
     [Fact]
     public void Approved_RendersDocumentText_WithoutExclamation() =>
@@ -251,7 +251,7 @@ public sealed class SmsTemplatesTests
         Salon30.ShouldStartWith(body[..body.IndexOf(':', StringComparison.Ordinal)]);
     }
 
-    // T-83: en kısa salon adıyla da 155'i aşan rezervasyon bağlantısında (slug 60) kapora cümlesi korunur, bağlantı düşer.
+    // T-83: en kısa salon adıyla da 150'yi aşan rezervasyon bağlantısında (slug 60) kapora cümlesi korunur, bağlantı düşer.
     [Fact]
     public void CancelledBySalon_DepositReceived_WithOverlongLink_DropsLinkKeepsSentence()
     {
@@ -287,7 +287,7 @@ public sealed class SmsTemplatesTests
             ("salon", "Kuaför Defne"), ("tarih", "Cum 27 Kas"), ("saat", "14:30"), ("rezervasyon bağlantısı", "r.omvila.com.tr/kuafor-defne")))
             .ShouldBe("Kuaför Defne, Cum 27 Kas 14:30 talebinizi zamanında yanıtlayamadı, talep iptal edildi. Başka bir saat seçin: r.omvila.com.tr/kuafor-defne");
 
-    // T-65: 30 karakterlik salon adı + ondan türeyen bağlantıyla katalog metni 155'i aşar; salon adı kırpılmaz, kısa metin gider.
+    // T-65: 30 karakterlik salon adı + ondan türeyen bağlantıyla katalog metni 150'yi aşar; salon adı kırpılmaz, kısa metin gider.
     [Theory]
     [InlineData(NotificationEvents.AppointmentDeclined)]
     [InlineData(NotificationEvents.AppointmentApprovalExpired)]

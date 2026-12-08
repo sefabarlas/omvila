@@ -18,7 +18,7 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 | A3 | Güvenlik gözden geçirmesi (OWASP listesi) ve yük testi (müsaitlik, rezervasyon) | Açılışta salonların verisi ve takvimi güvende olmalı | — | O | Bitti ([a3-guvenlik-ve-yuk.md](../mimari/a3-guvenlik-ve-yuk.md)) |
 | A4 | KVKK veri envanteri ve VERBİS hazırlığı | Yasal yükümlülük | Hukuk metinleri (H-01…H-05) | K | Bitti ([hukuk/kisisel-veri-envanteri.md](../hukuk/kisisel-veri-envanteri.md); VERBİS kaydı bugün zorunlu değil, T-169; hukukçu incelemesi H-02, H-03 ile; eksik tedbirler ayrı iş) |
 | A5 | SMS sağlayıcısı ön hazırlığı: iki adayın karşılaştırması, adaptörün ayar arkasında yazılması | Hesap açılınca yalnız anahtar girilsin (T-03) | Sağlayıcı seçimi; deneme hesap açılınca | O | Öneri |
-| A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Öneri |
+| A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Sürüyor (T-134 (5)) |
 | A7 | Salon sahipleriyle prototip testi (3–4 salon, birkaç müşteri) | Ürünün en büyük bilinmeyeni; Faz B ve C'nin sırasını belirler | Test sunucusu ve demo verisi (hazır) | — | Öneri |
 
 ## Faz B: v1 sonrası ilk iyileştirmeler

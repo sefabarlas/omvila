@@ -58,7 +58,7 @@ export function templateVariables(body: string): string[] {
   return [...body.matchAll(/\{([^{}]+)\}/g)].map((match) => match[1] ?? '');
 }
 
-/** Salon metninin istemci denetimi; 155 birim sınırı en uzun değerlerle sunucuda ölçülür (too_long). */
+/** Salon metninin istemci denetimi; 150 birim sınırı en uzun değerlerle sunucuda ölçülür (too_long). */
 export function templateProblem(
   body: string,
   template: Pick<NotificationTemplateSetting, 'variables' | 'requiredVariables'>,

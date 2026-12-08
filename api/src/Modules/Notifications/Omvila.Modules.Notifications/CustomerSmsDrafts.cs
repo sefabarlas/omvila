@@ -34,7 +34,7 @@ internal sealed class CustomerSmsDrafts(AppointmentSms sms, DepositSms depositSm
         return prepared.Draft;
     }
 
-    // Kural: bildirimler.md § Sessiz saatler (müşteri hatırlatması 08:00'e kayar; kapora kaydırılmaz) ve § SMS (≤ 155 = 1 kontör)
+    // Kural: bildirimler.md § Sessiz saatler (müşteri hatırlatması 08:00'e kayar; kapora kaydırılmaz) ve § SMS (≤ 150 = 1 kontör)
     private async Task<Prepared?> PrepareAsync(Guid brandId, Guid appointmentId, CustomerSmsKind kind, CancellationToken ct)
     {
         var context = await sms.LoadAsync(brandId, appointmentId, ct);

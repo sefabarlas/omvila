@@ -2,7 +2,8 @@ using Omvila.Modules.Notifications.Templates;
 
 namespace Omvila.Modules.Notifications.Tests;
 
-// Kural: bildirimler.md § SMS — GSM 03.38 Türkçe tekli kaydırma tablosuyla ≤ 155 birim = 1 kontör; kontör = parça sayısı.
+// Kural: bildirimler.md § SMS — GSM 03.38 Türkçe tekli kaydırma tablosuyla ≤ 150 birim = 1 kontör (sağlayıcının BTK "Bxxx" eki
+// 5 birim); birleştirilmiş mesajda parça başına 149 birim, ek son parçaya sayılır; kontör = parça sayısı.
 public sealed class SmsEncodingTests
 {
     [Fact]
@@ -23,25 +24,25 @@ public sealed class SmsEncodingTests
     }
 
     [Theory]
-    [InlineData(155, 1)]
-    [InlineData(156, 2)]
-    [InlineData(298, 2)]
-    [InlineData(299, 3)]
-    public void Gsm_SingleUpTo155_ThenSegmentsOf149(int length, int segments) =>
+    [InlineData(150, 1)]
+    [InlineData(151, 2)]
+    [InlineData(293, 2)]
+    [InlineData(294, 3)]
+    public void Gsm_SingleUpTo150_ThenSegmentsOf149WithProviderSuffix(int length, int segments) =>
         SmsEncoding.Measure(new string('a', length)).Segments.ShouldBe(segments);
 
     [Fact]
     public void Gsm_ShiftCharacterIsNotSplitAcrossSegments()
     {
-        // 148 + ş (2) = 150 > 149: ş ikinci parçaya geçer; toplam 150 + 148 = 298 birim ama 3 parça değil 2.
-        var text = new string('a', 148) + "ş" + new string('a', 147);
+        // 148 + ş (2) = 150 > 149: ş ikinci parçaya geçer; ikinci parça 2 + 142 + ek 5 = 149 → 2 parça (bölünseydi 148 + 1 ile sığardı).
+        var text = new string('a', 148) + "ş" + new string('a', 142);
         var measure = SmsEncoding.Measure(text);
 
-        measure.Units.ShouldBe(297);
+        measure.Units.ShouldBe(292);
         measure.Segments.ShouldBe(2);
 
-        // 148 + ş, sonra 148 harf: ikinci parça 2 + 148 = 150 > 149 → 3 parça.
-        SmsEncoding.Measure(new string('a', 148) + "ş" + new string('a', 148)).Segments.ShouldBe(3);
+        // 148 + ş, sonra 143 harf: ikinci parça 2 + 143 + ek 5 = 150 > 149 → 3 parça.
+        SmsEncoding.Measure(new string('a', 148) + "ş" + new string('a', 143)).Segments.ShouldBe(3);
     }
 
     [Theory]

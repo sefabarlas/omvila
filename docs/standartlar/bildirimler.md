@@ -7,7 +7,7 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 - **Kanal planı:** müşteri için uygulaması (aktif `Device`) varsa `[Push, Sms]`, yoksa `[Sms]`. Push başarısız olursa veya 2 dk içinde teslim raporu gelmezse SMS'e düşer. **Doğrulama kodu ve kapora mesajları her zaman SMS'tir** (push denenmez).
 - **İşlem / kampanya:** randevu mesajları `Transactional`'dır; rıza istemez, kapatılamaz. `Marketing` göndermeden önce rıza + İYS kontrolü zorunlu (v1'de kampanya gönderimi yok; altyapı hazır).
 - **Sessiz saatler (22:00–08:00, şube yerel):** işletme push'ları ertelenir. Müşteri hatırlatması sessiz saate denk gelirse 08:00'e kaydırılır. Kod, kapora ve bekleme teklifi kaydırılmaz.
-- **SMS:** salon adıyla ve iki noktayla başlar. Tek bağlantı. Türkçe karakter setiyle (GSM 03.38 Türkçe tekli kaydırma tablosu) **≤ 155 karakter = 1 kontör**. Tutar "150 TL" yazılır (₺ işareti SMS'te değil). Tarih "Sal 25 Kas 14:30". Her şablonun en uzun değişken değerleriyle 155'i geçmediği testle doğrulanır.
+- **SMS:** salon adıyla ve iki noktayla başlar. Tek bağlantı. Türkçe karakter setiyle (GSM 03.38 Türkçe tekli kaydırma tablosu) **≤ 150 karakter = 1 kontör**. Neden 155 değil: BTK kuralı gereği sağlayıcı her mesajın sonuna kendi "Bxxx" kodunu (ör. B038, B186) ekler; bu yaklaşık 5 birim tutar ve Türkçe başlıklı tek mesajın 155 birimlik kapasitesinden düşer (ürün sahibi kararı 8.12.2026, T-03). Birleştirilmiş mesajda parça başına 149 birim, ek son parçaya sayılır. Tutar "150 TL" yazılır (₺ işareti SMS'te değil). Tarih "Sal 25 Kas 14:30". Her şablonun en uzun değişken değerleriyle 150'yi geçmediği testle doğrulanır.
 - **Push:** başlık ≤ 40, metin ≤ 90 karakter. Kilit ekranında müşteri adı "Ad S." biçiminde (soyadın baş harfi). Sağlık veya not içeriği yazılmaz.
 - **Gönderen:** SMS'te salonun onaylı başlığı (`BrandSmsSender`), yoksa `OMVILA`. Giriş kodu her zaman `OMVILA`. E-postada müşteriye "Kuaför Defne <bildirim@omvila.com.tr>" (ekranda "OMVILA, Kuaför Defne adına"), işletmeye "OMVILA".
 - **Kontör:** SMS gönderimi öncesi bakiye düşülür (`CreditTransaction.Consume`). Yetersizse SMS `Skipped`, push denenir, salona "Kontör az" uyarısı. Doğrulama kodları (OTP) salon kontöründen değil, OMVILA'dan karşılanır.
@@ -20,8 +20,8 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 | EventCode | Tetikleyici | Kanal | SMS metni (şablon) | Push başlık / metin |
 |---|---|---|---|---|
 | `otp.code` | OTP isteği | SMS (OMVILA) | `OMVILA giriş kodunuz: {kod}. Bu kodu kimseyle paylaşmayın.` | — |
-| `appointment.confirmed` | Online oluşturma (onaysız) veya panel oluşturma (bildir açık) | Push → SMS | `{salon}: Randevunuz onaylandı. {tarih} {saat}, {hizmet} ({personel}). Değişiklik ve iptal: {bağlantı}` | Randevunuz onaylandı / `{salon} · {tarih} {saat}. Görüşmek üzere.` |
-| `appointment.requested` | Online oluşturma, onay gerekli | Push → SMS | `{salon}: Talebiniz alındı. {tarih} {saat} için salon onayladığında size haber vereceğiz. {bağlantı}` | Talebiniz alındı / `Salon onaylayınca haber vereceğiz.` |
+| `appointment.confirmed` | Online oluşturma (onaysız) veya panel oluşturma (bildir açık) | Push → SMS | `{salon}: {tarih} {saat} {hizmet} ({personel}) randevunuz onaylandı. Değişiklik/iptal: {bağlantı}` | Randevunuz onaylandı / `{salon} · {tarih} {saat}. Görüşmek üzere.` |
+| `appointment.requested` | Online oluşturma, onay gerekli | Push → SMS | `{salon}: Talebiniz alındı. {tarih} {saat} için salon onaylayınca haber vereceğiz. {bağlantı}` | Talebiniz alındı / `Salon onaylayınca haber vereceğiz.` |
 | `appointment.approved` | A2 | Push → SMS | `{salon} talebinizi onayladı: {tarih} {saat}, {hizmet}. Görüşmek üzere! {bağlantı}` ² | Randevunuz onaylandı / `{salon} · {tarih} {saat}. Görüşmek üzere.` |
 | `appointment.approval_expired` | A5 (kapora yok) | Push → SMS | `{salon}, {tarih} {saat} talebinizi zamanında yanıtlayamadı, talep iptal edildi. Başka bir saat seçin: {rezervasyon bağlantısı}` | Talebiniz iptal edildi / `{salon}, {tarih} {saat} talebinizi zamanında yanıtlayamadı.` (dokununca rezervasyon akışı) |
 | `appointment.declined` | A4 | Push → SMS | `appointment.approval_expired` ile aynı dil ("iptal edildi"); "reddedildi" yazılmaz: `{salon}, {tarih} {saat} talebinizi onaylayamadı, talep iptal edildi. Başka bir saat seçin: {rezervasyon bağlantısı}` | Talebiniz iptal edildi / `{salon}, {tarih} {saat} talebinizi onaylayamadı.` (dokununca rezervasyon akışı) |
@@ -44,7 +44,7 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 
 ¹ Tasarımdaki metinde "Lütfen salona yakın olun." yazıyor. Ses-tonu kuralı "lütfen" kullanılmasını yasakladığı için "Salona yakın olun." kullanılır. Tasarım düzeltilmeli (`docs/acik-sorular.md`).
 
-² `appointment.approved` kodda ünlemsiz yazılır ("Görüşmek üzere."). `appointment.declined` ve `appointment.approval_expired` 155 birimi aşınca kısa metin gider: `{salon}, {tarih} {saat} talebiniz iptal edildi. Başka bir saat seçin: {rezervasyon bağlantısı}` (`docs/acik-sorular.md` T-65).
+² `appointment.approved` kodda ünlemsiz yazılır ("Görüşmek üzere."). `appointment.declined` ve `appointment.approval_expired` 150 birimi aşınca kısa metin gider: `{salon}, {tarih} {saat} talebiniz iptal edildi. Başka bir saat seçin: {rezervasyon bağlantısı}` (`docs/acik-sorular.md` T-65).
 
 Türkçe ek uyumu (`'da/'de`, `'te/'ta`) şablon motorunda `{salon|bulunma}` gibi yardımcılarla yapılır. Salon adının son hecesine göre ek seçilir; sabit "'te" yazılmaz.
 
@@ -116,4 +116,4 @@ Alıcı `Platform:OpsAlertEmail` (boşsa e-posta yok, alarm yalnız Critical gü
 Platform ekibine başka bildirim olayı yoktur: yeni havale bildirimi ve SMS adı başvurusu platform panelindeki "Onay kuyrukları" rozetinde (`AdminSession.pendingApprovalCount`) görünür (T-116).
 
 ## Şablon testi (zorunlu)
-`Notifications.Tests/TemplateLengthTests`: her SMS şablonu, en uzun gerçekçi değerlerle (salon adı 30 karakter, en uzun Türkçe ay ve gün kısaltması, 4 haneli tutar, 26 karakter IBAN, 10 karakter kod) render edilir. GSM-7 Türkçe ile 155 karakteri geçmemeli. Geçerse test başarısız olur; şablon kısaltılır veya değişken kırpılır (salon adı kısaltması).
+`Notifications.Tests/TemplateLengthTests`: her SMS şablonu, en uzun gerçekçi değerlerle (salon adı 30 karakter, en uzun Türkçe ay ve gün kısaltması, 4 haneli tutar, 26 karakter IBAN, 10 karakter kod) render edilir. GSM-7 Türkçe ile 150 karakteri geçmemeli (sağlayıcının BTK eki için 5 birim ayrılır). Geçerse test başarısız olur; şablon kısaltılır veya değişken kırpılır (salon adı kısaltması).
