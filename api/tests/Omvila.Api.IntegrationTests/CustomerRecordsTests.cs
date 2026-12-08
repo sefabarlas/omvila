@@ -345,9 +345,12 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
             WITH a AS (UPDATE scheduling.appointments SET customer_note = 'Ayşe: alerjim var', staff_note = 'Ayşe 0555', cancellation_note = 'Ayşe aradı', deposit_refund_note = 'Ayşe IBAN' WHERE id = '{appointmentId}' RETURNING 1),
                  w AS (UPDATE scheduling.waitlist_entries SET note = 'Ayşe öğleden sonra' WHERE brand_customer_id = '{card}' RETURNING 1),
                  p AS (UPDATE sales.payments SET reference = 'Ayşe Yılmaz havalesi' WHERE brand_customer_id = '{card}' RETURNING 1),
-                 t AS (UPDATE scheduling.walk_in_tickets SET brand_customer_id = '{card}' WHERE id = '{ticket.Body.GetProperty("id").GetString()}' RETURNING 1)
-            SELECT (SELECT count(*) FROM a)::int + (SELECT count(*) FROM w)::int + (SELECT count(*) FROM p)::int + (SELECT count(*) FROM t)::int
-            """)).ShouldBe(4);
+                 t AS (UPDATE scheduling.walk_in_tickets SET brand_customer_id = '{card}' WHERE id = '{ticket.Body.GetProperty("id").GetString()}' RETURNING 1),
+                 r AS (INSERT INTO reviews.reviews (id, brand_id, branch_id, appointment_id, brand_customer_id, rating, comment, service_names, is_published, created_utc, reply_text, replied_utc, replied_by_name)
+                       SELECT '0193a8f0-0000-7000-8000-0000000000aa', brand_id, branch_id, id, brand_customer_id, 4, 'Ayşe: çok memnun kaldım', '{{Fön}}', true, '2026-11-20T10:00:00Z', 'Teşekkürler Ayşe Hanım', '2026-11-21T10:00:00Z', 'Defne Kaya'
+                       FROM scheduling.appointments WHERE id = '{appointmentId}' RETURNING 1)
+            SELECT (SELECT count(*) FROM a)::int + (SELECT count(*) FROM w)::int + (SELECT count(*) FROM p)::int + (SELECT count(*) FROM t)::int + (SELECT count(*) FROM r)::int
+            """)).ShouldBe(5);
     }
 
     private async Task AssertFreeTextsClearedAsync(string card, string appointmentId)
@@ -357,6 +360,8 @@ public sealed class CustomerRecordsTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<bool>($"SELECT bool_and(note IS NULL) FROM scheduling.waitlist_entries WHERE brand_customer_id = '{card}'")).ShouldBeTrue();
         (await _api.ScalarAsync<string>($"SELECT coalesce(reference, '-') || '/' || amount_minor FROM sales.payments WHERE brand_customer_id = '{card}'")).ShouldStartWith("-/", Case.Sensitive, "tutar kalır, açıklama gider");
         (await _api.ScalarAsync<string>($"SELECT customer_name || '/' || coalesce(phone_e164, '-') FROM scheduling.walk_in_tickets WHERE brand_customer_id = '{card}'")).ShouldBe("Silinmiş müşteri/-");
+        (await _api.ScalarAsync<string>($"SELECT rating || '/' || coalesce(comment, '-') || '/' || coalesce(reply_text, '-') || '/' || coalesce(replied_by_name, '-') FROM reviews.reviews WHERE brand_customer_id = '{card}'"))
+            .ShouldBe("4/-/-/-", "değerlendirme yorumu ve salonun yanıtı boşalır, puan kalır (ürün sahibi kararı 2026-12-08)");
     }
 
     private async Task AssertAnonymizedAsync(string card, string kaan, string kaanCard)

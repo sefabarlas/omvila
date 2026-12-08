@@ -35,7 +35,7 @@ Aşağıdaki tablo koruma özetidir. Tablo ve alan düzeyinde tam envanter (ama�
 | Silme (salona talep) | Panelde "KVKK silme talebi" (yalnız o marka). Ad yazılarak onaylanır; geri alınamaz |
 | İtiraz (kampanya) | Salon bazında kampanya izni kapatılır; İYS'ye iletilir |
 
-**Anonimleştirme:** `FullName` → "Silinmiş müşteri", telefon → `+000…{id hash}` (benzersizlik korunur), e-posta ve notlar `null`, `AnonymizedUtc` dolar. Randevu, ödeme ve prim satırları kalır (işlem kaydı yasal yükümlülüğü), müşteri bağı anonim kayıttır. Müşteriye ait serbest metinler boşalır: randevunun müşteri, personel, iptal ve kapora iadesi notu, bekleme notu, ödeme açıklaması, paket iade notu; karta bağlı kapıda sıra biletinde ad "Silinmiş müşteri", telefon boş (T-169). Tutarlar, yöntemler ve durumlar kalır. İşlem `AuditLog(Anonymize)` olarak yazılır.
+**Anonimleştirme:** `FullName` → "Silinmiş müşteri", telefon → `+000…{id hash}` (benzersizlik korunur), e-posta ve notlar `null`, `AnonymizedUtc` dolar. Randevu, ödeme ve prim satırları kalır (işlem kaydı yasal yükümlülüğü), müşteri bağı anonim kayıttır. Müşteriye ait serbest metinler boşalır: randevunun müşteri, personel, iptal ve kapora iadesi notu, bekleme notu, ödeme açıklaması, paket iade notu, değerlendirme yorumu ve salonun yanıtı (puan kalır; ürün sahibi kararı 2026-12-08); karta bağlı kapıda sıra biletinde ad "Silinmiş müşteri", telefon boş (T-169). Tutarlar, yöntemler ve durumlar kalır. İşlem `AuditLog(Anonymize)` olarak yazılır.
 
 **Saklama:** `docs/alan/sureler-ve-ayarlar.md` § KVKK. İki günlük iş:
 - `ApplyRetention` (Customers): işlem kaydı süresi dolan kartı yukarıdaki anonimleştirme yolundan anonimleştirir; denetim kaydının IP ve istemci bilgisini boşaltır.
