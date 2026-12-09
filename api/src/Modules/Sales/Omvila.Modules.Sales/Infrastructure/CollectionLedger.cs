@@ -21,7 +21,7 @@ internal sealed class CollectionLedger(SalesDbContext db) : ICollectionQueries
     {
         ArgumentNullException.ThrowIfNull(db);
         var payments = db.Payments.AsNoTracking()
-            .Where(p => p.BrandId == brandId && p.Status != PaymentStatus.Voided && p.Method != PaymentMethod.PackageRedemption);
+            .Where(p => p.BrandId == brandId && p.Status != PaymentStatus.Voided && p.Method != PaymentMethod.PackageRedemption && p.Method != PaymentMethod.LoyaltyReward);
         if (branchIds is not null)
         {
             var ids = branchIds.ToList();

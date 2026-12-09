@@ -10,7 +10,9 @@ using Omvila.Infrastructure.Security;
 using Omvila.Modules.Catalog.Contracts;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Sales.Domain;
+using Omvila.Modules.Sales.Features.Packages;
 using Omvila.Modules.Sales.Infrastructure;
+using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Sales.Features.Loyalty;
@@ -43,7 +45,7 @@ internal static class LoyaltyProgramEndpoints
     // Kural: sözleşme manageUpdateLoyaltyProgram; dilim-08 kabul kriteri 1
     private static async Task<IResult> UpdateAsync(
         LoyaltyProgramWriteRequest body, HttpContext http, ITenantContext tenant, SalesDbContext db, IServiceDirectory services,
-        IIdGenerator ids, IClock clock, CancellationToken ct)
+        ITenantQueries tenants, IIdGenerator ids, IClock clock, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(body);
         var brandId = tenant.RequireBrandId();
@@ -76,6 +78,12 @@ internal static class LoyaltyProgramEndpoints
         }
 
         await db.SaveChangesAsync(ct);
+        var today = now.InZone(await BranchCalendar.ZoneAsync(tenants, brandId, null, ct)).Date;
+        if (await LoyaltyLedger.SettleAllAsync(db, ids, program, today, now, ct) > 0)
+        {
+            await db.SaveChangesAsync(ct);
+        }
+
         return VersionedResults.Versioned(http, program.Version, await ViewAsync(program, brandId, services, ct));
     }
 

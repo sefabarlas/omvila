@@ -123,6 +123,7 @@ Bkz. ADR-0005. Özet: Hangfire yok. Zamana bağlı işler veriden türer (`HoldE
 | `DispatchNotifications` | Notifications | sürekli (1 sn bekleme) |
 | `DispatchIntegrationEvents` | Infrastructure | sürekli |
 | `ExpireCustomerPackages` | Sales | günlük |
+| `ExpireLoyaltyRewards` | Sales | günlük |
 | `AdvanceSubscriptionStatuses` | Platform | saatlik |
 | `RefreshCalendarTokens`, `SyncCalendarEvents` | Integrations | 5 dk |
 | `ProcessDeletionRequests`, `ApplyRetention` | Customers | günlük |
