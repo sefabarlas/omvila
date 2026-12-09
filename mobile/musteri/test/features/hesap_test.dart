@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/config.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -301,11 +301,7 @@ void main() {
   group('Profil bilgilerim (ProfilDuzenle)', () {
     testWidgets('kaydeder (If-Match), telefon salt okunur', (tester) async {
       final repo = FakeProfileRepository(profile: profil());
-      await _pump(
-        tester,
-        const ProfilDuzenleEkrani(),
-        TestDeps(profile: repo),
-      );
+      await _pump(tester, const ProfilDuzenleEkrani(), TestDeps(profile: repo));
       expect(find.text('Değiştirmek için destek'), findsOneWidget);
       expect(find.text('Türkçe'), findsNothing);
       expect(find.byType(TextField), findsNWidgets(2));

@@ -28,7 +28,7 @@ enum CustomerFilter {
   /// "Paketli".
   withPackage('WithPackage', 'Paketli');
 
-  const CustomerFilter(this.value, this.label);
+  new(this.value, this.label);
 
   /// Sorgu değeri.
   final String value;
@@ -44,7 +44,7 @@ typedef CustomerQuery = ({String q, CustomerFilter filter});
 @immutable
 class CustomerPage {
   /// Sayfalar.
-  const CustomerPage(this.items, this.nextCursor, {this.loadingMore = false});
+  const new(this.items, this.nextCursor, {this.loadingMore = false});
 
   /// Şimdiye kadar okunanlar.
   final List<CustomerSummary> items;
@@ -60,7 +60,7 @@ class CustomerPage {
 /// telefon veya son 4 hane; personel rolünde telefon maskeli döner.
 class CustomerListController extends AsyncNotifier<CustomerPage> {
   /// Denetleyici.
-  CustomerListController(this.query);
+  new(this.query);
 
   /// Sorgu.
   final CustomerQuery query;

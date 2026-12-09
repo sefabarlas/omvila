@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
@@ -27,7 +27,7 @@ enum NotificationTab {
   /// "Okunmamış" (unreadOnly).
   unread('Okunmamış');
 
-  const NotificationTab(this.label);
+  new(this.label);
 
   /// Sekme metni.
   final String label;
@@ -38,7 +38,7 @@ enum NotificationTab {
 /// (appointment.approve), satıra dokununca hedef ekran.
 class NotificationsScreen extends ConsumerStatefulWidget {
   /// Bildirimler.
-  const NotificationsScreen({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<NotificationsScreen> createState() =>
@@ -243,7 +243,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 /// Bildirim satırı.
 class NotificationRow extends ConsumerStatefulWidget {
   /// Satır.
-  const NotificationRow({
+  const new({
     required this.notification,
     required this.canApprove,
     required this.onChanged,
@@ -421,9 +421,7 @@ class _NotificationRowState extends ConsumerState<NotificationRow> {
                     const SizedBox(height: OmvilaBosluk.bosluk1),
                     Text(
                       '${n.body}$remaining',
-                      style: OmvilaYazi.ikincil.copyWith(
-                        color: r.metinIkincil,
-                      ),
+                      style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                     ),
                     if (pending && widget.canApprove) ...[
                       const SizedBox(height: OmvilaBosluk.bosluk3),

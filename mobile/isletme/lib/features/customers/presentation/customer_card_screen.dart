@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
@@ -22,10 +22,7 @@ const _visibleHistory = 2;
 /// (MusteriKartiYeni), başkasınınki ilk adla. Birlikte başka personel de
 /// varsa "sizinle" önce, diğerleri adıyla ("sizinle, Can"). `staffIds`
 /// gelmezse (eski sunucu) veya oturumda personel kaydı yoksa yalnız adlar.
-String appointmentStaffLabel(
-  CustomerAppointmentRow row,
-  String? ownStaffId,
-) {
+String appointmentStaffLabel(CustomerAppointmentRow row, String? ownStaffId) {
   final names = row.staffNames;
   final ids = row.staffIds;
   if (ownStaffId == null || ids == null || ids.length != names.length) {
@@ -45,7 +42,7 @@ String appointmentStaffLabel(
 /// okunur, izinler gösterilmez.
 class CustomerCardScreen extends ConsumerWidget {
   /// Kart.
-  const CustomerCardScreen({required this.customerId, super.key});
+  const new({required this.customerId, super.key});
 
   /// BrandCustomer kimliği.
   final String customerId;
@@ -101,7 +98,7 @@ class CustomerCardScreen extends ConsumerWidget {
 }
 
 class _CardContent extends ConsumerStatefulWidget {
-  const _CardContent({required this.customer});
+  const new({required this.customer});
 
   final CustomerSummary customer;
 
@@ -358,7 +355,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
 }
 
 class _FirstVisit extends StatelessWidget {
-  const _FirstVisit({required this.when, required this.detail});
+  const new({required this.when, required this.detail});
 
   final String when;
   final String? detail;
@@ -388,16 +385,12 @@ class _FirstVisit extends StatelessWidget {
               children: [
                 Text(
                   'İlk ziyareti $when',
-                  style: OmvilaYazi.govdeGuclu.copyWith(
-                    color: r.blokKumMetin,
-                  ),
+                  style: OmvilaYazi.govdeGuclu.copyWith(color: r.blokKumMetin),
                 ),
                 if (line != null)
                   Text(
                     line,
-                    style: OmvilaYazi.aciklama.copyWith(
-                      color: r.blokKumMetin,
-                    ),
+                    style: OmvilaYazi.aciklama.copyWith(color: r.blokKumMetin),
                   ),
               ],
             ),
@@ -409,7 +402,7 @@ class _FirstVisit extends StatelessWidget {
 }
 
 class _SquareButton extends StatelessWidget {
-  const _SquareButton({
+  const new({
     required this.icon,
     required this.tooltip,
     required this.onPressed,
@@ -439,7 +432,7 @@ class _SquareButton extends StatelessWidget {
 }
 
 class _PackageCard extends ConsumerWidget {
-  const _PackageCard({required this.package});
+  const new({required this.package});
 
   final CustomerPackage package;
 
@@ -494,9 +487,7 @@ class _PackageCard extends ConsumerWidget {
                         color: i < used
                             ? r.blokKumMetin.withValues(alpha: 0.14)
                             : r.blokMarka,
-                        borderRadius: BorderRadius.circular(
-                          OmvilaKose.koseTam,
-                        ),
+                        borderRadius: BorderRadius.circular(OmvilaKose.koseTam),
                       ),
                     ),
                   ),
@@ -522,11 +513,7 @@ class _PackageCard extends ConsumerWidget {
 }
 
 class _HistoryRow extends StatelessWidget {
-  const _HistoryRow({
-    required this.row,
-    required this.today,
-    required this.ownStaffId,
-  });
+  const new({required this.row, required this.today, required this.ownStaffId});
 
   final CustomerAppointmentRow row;
   final String today;

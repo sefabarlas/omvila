@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Başlıksız tam ekranların kapat (X) düğmesi (BeklemeTeklif, BeklemeDoldu,
 /// Değerlendir): köşeleri yuvarlatılmış kare, `zemin-ikincil` dolgu.
 class KapatDugmesi extends StatelessWidget {
   /// Düğme.
-  const KapatDugmesi({required this.onPressed, super.key});
+  const new({required this.onPressed, super.key});
 
   /// Kapatır.
   final VoidCallback onPressed;

@@ -7,7 +7,7 @@ import 'package:omvila_ui/errors/tr.dart';
 /// `code`'a göre metin gösterilir ([message]). Bilinmeyen kod da gelebilir.
 final class ApiProblem implements Exception {
   /// Ham alanlardan.
-  const ApiProblem({
+  const new({
     required this.status,
     required this.code,
     this.errors = const {},
@@ -16,7 +16,7 @@ final class ApiProblem implements Exception {
   });
 
   /// Dio hatasından. Bağlantı hatasında `status` 0 ve kod `network_error`.
-  factory ApiProblem.fromDioException(DioException error) {
+  factory fromDioException(DioException error) {
     final response = error.response;
     if (response == null) {
       return const ApiProblem(status: 0, code: networkErrorCode);

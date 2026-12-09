@@ -44,10 +44,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       splashIntroDone: ref.read(splashIntroProvider),
     ),
     routes: [
-      GoRoute(
-        path: Routes.splash,
-        builder: (_, _) => const SplashScreen(),
-      ),
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(
         path: Routes.login,
         builder: (_, _) => const LoginScreen(),
@@ -69,10 +66,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state, child) =>
             AppShell(location: state.matchedLocation, child: child),
         routes: [
-          GoRoute(
-            path: Routes.today,
-            builder: (_, _) => const TodayScreen(),
-          ),
+          GoRoute(path: Routes.today, builder: (_, _) => const TodayScreen()),
           GoRoute(
             path: Routes.calendar,
             builder: (_, _) => const CalendarScreen(),
@@ -109,10 +103,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             CustomerCardScreen(customerId: state.pathParameters['id']!),
       ),
-      GoRoute(
-        path: Routes.settings,
-        builder: (_, _) => const SettingsScreen(),
-      ),
+      GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
       GoRoute(
         path: Routes.myProfile,
         builder: (_, _) => const MyProfileScreen(),

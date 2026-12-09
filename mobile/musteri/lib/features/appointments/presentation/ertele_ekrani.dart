@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -18,7 +18,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// Saat değişikliği sorgusu.
 @immutable
 class _Query {
-  const _Query(this.appointment, this.day);
+  const new(this.appointment, this.day);
 
   final MeAppointment appointment;
   final String day;
@@ -56,7 +56,7 @@ final FutureProviderFamily<SlotSearchResult, _Query> _slotsProvider =
 /// yeni saate aktarılır. Değiştirilince `true` ile kapanır.
 class ErteleEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const ErteleEkrani({required this.id, super.key});
+  const new({required this.id, super.key});
 
   /// Randevu.
   final String id;
@@ -84,9 +84,8 @@ class _ErteleEkraniState extends ConsumerState<ErteleEkrani> {
         return;
       }
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Yeni saat kaydedildi.')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Yeni saat kaydedildi.')));
       if (context.canPop()) {
         context.pop(true);
       } else {
@@ -233,7 +232,7 @@ class _ErteleEkraniState extends ConsumerState<ErteleEkrani> {
 }
 
 class _SuAnki extends StatelessWidget {
-  const _SuAnki({required this.randevu});
+  const new({required this.randevu});
 
   final MeAppointment randevu;
 
@@ -241,6 +240,10 @@ class _SuAnki extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final a = randevu;
+    final gun = formatDate(
+      toBranchDate(a.startUtc, a.timeZone),
+      DateStyle.compact,
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         color: r.zeminIkincil,
@@ -271,10 +274,7 @@ class _SuAnki extends StatelessWidget {
                     style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
                   ),
                   Text(
-                    '${formatDate(
-                      toBranchDate(a.startUtc, a.timeZone),
-                      DateStyle.compact,
-                    )} · ${formatTime(a.startUtc, a.timeZone)}',
+                    '$gun · ${formatTime(a.startUtc, a.timeZone)}',
                     style: OmvilaYazi.govdeGuclu.copyWith(
                       color: r.metin,
                       decoration: TextDecoration.lineThrough,

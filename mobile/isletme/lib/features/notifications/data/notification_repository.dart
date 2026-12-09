@@ -66,7 +66,7 @@ final declineAppointmentProvider = Provider<Future<void> Function(String)>((
     final detail = await calendar.manageGetAppointment(
       appointmentId: appointmentId,
     );
-    return calendar.manageDeclineAppointment(
+    return await calendar.manageDeclineAppointment(
       appointmentId: appointmentId,
       ifMatch: ifMatch(detail.data!.version),
     );

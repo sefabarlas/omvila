@@ -1,8 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/app/router.dart';
 import 'package:omvila_isletme/features/push/data/device_registration.dart';
@@ -15,7 +14,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// sistem), dil Türkçe.
 class IsletmeApp extends ConsumerStatefulWidget {
   /// Uygulama.
-  const IsletmeApp({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<IsletmeApp> createState() => _IsletmeAppState();

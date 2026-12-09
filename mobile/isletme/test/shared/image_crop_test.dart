@@ -179,7 +179,7 @@ void main() {
           scale: scale,
           offset: centeredCropOffset(const Size(600, 450), scale, side),
         );
-        return const ImageCropper().render(image, plan, CropTarget.photo);
+        return await const ImageCropper().render(image, plan, CropTarget.photo);
       });
       expect(imageKindOf(bytes!), ImageKind.jpeg);
       final decoded = img.decodeJpg(bytes)!;
@@ -197,7 +197,7 @@ void main() {
           scale: scale,
           offset: centeredCropOffset(const Size(800, 400), scale, side),
         );
-        return const ImageCropper().render(image, plan, CropTarget.logo);
+        return await const ImageCropper().render(image, plan, CropTarget.logo);
       });
       expect(imageKindOf(bytes!), ImageKind.png);
       final decoded = img.decodePng(bytes)!;
@@ -211,7 +211,7 @@ void main() {
       final image = await tester.runAsync(() async {
         final source = sampleImage(500, 420);
         final png = await source.toByteData(format: ui.ImageByteFormat.png);
-        return const ImageCropper().decode(png!.buffer.asUint8List());
+        return await const ImageCropper().decode(png!.buffer.asUint8List());
       });
       expect(image!.width, 500);
       expect(image.height, 420);
