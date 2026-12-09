@@ -31,7 +31,7 @@ jobs:
             echo "Sözleşme dosyaları değişmedi; denetim atlandı."
           fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.changes.outputs.run == 'true'
         with:
           python-version: '3.12'
