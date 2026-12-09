@@ -10,6 +10,7 @@ import {
   etag,
   linkDepositFixture,
   linkAppointmentFixture,
+  loyaltyCardFixture,
   pendingFixture,
   requestCancelledFixture,
   rescheduledFixture,
@@ -165,6 +166,104 @@ describe('Randevum (/r/[code])', () => {
     ).toBeTruthy();
     const call = planCard().getByRole('link', { name: 'Salonu ara' });
     expect(call.getAttribute('href')).toBe('tel:+905321234567');
+  });
+});
+
+describe('sadakat kartı (C6)', () => {
+  const loyaltyCard = () => {
+    const card = screen.getByRole('heading', { name: 'Sadakat kartınız' }).closest('section');
+    if (!card) throw new Error('kart yok');
+    return within(card);
+  };
+
+  it('kural açıksa "Sadakat kartınız 7/10", damga dizisi ve kalan randevu (kriter 12)', async () => {
+    mockLink({ appointment: () => linkAppointmentFixture({ loyaltyCard: loyaltyCardFixture() }) });
+    renderPage();
+
+    expect(await screen.findByRole('heading', { name: 'Sadakat kartınız' })).toBeTruthy();
+    expect(loyaltyCard().getByText('7/10')).toBeTruthy();
+    expect(loyaltyCard().getByLabelText('10 damgadan 7')).toBeTruthy();
+    const stamps = loyaltyCard().getAllByTestId('loyalty-stamp');
+    // Son yuva hediye: dokuz damga yuvası, yedisi dolu.
+    expect(stamps).toHaveLength(9);
+    expect(stamps.filter((stamp) => stamp.dataset.filled === 'true')).toHaveLength(7);
+    expect(
+      loyaltyCard().getByText(
+        '3 randevu sonra Fön hediye. Damga, randevunuz tamamlanınca eklenir.',
+      ),
+    ).toBeTruthy();
+    expect(loyaltyCard().queryByText(/hediye hakkınız var/)).toBeNull();
+  });
+
+  it('kural kapalıysa (loyaltyCard null veya yok) blok görünmez', async () => {
+    mockLink({ appointment: () => linkAppointmentFixture({ loyaltyCard: null }) });
+    renderPage();
+    expect(await screen.findByRole('heading', { name: 'Plan değişti mi?' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Sadakat kartınız' })).toBeNull();
+    expect(screen.queryByText(/hediye/)).toBeNull();
+  });
+
+  it('müşterinin hiç damgası yoksa "0/10"', async () => {
+    mockLink({
+      appointment: () =>
+        linkAppointmentFixture({
+          loyaltyCard: loyaltyCardFixture({ stampCount: 0, remainingToReward: 10 }),
+        }),
+    });
+    renderPage();
+    expect(await screen.findByText('0/10')).toBeTruthy();
+    const stamps = loyaltyCard().getAllByTestId('loyalty-stamp');
+    expect(stamps.filter((stamp) => stamp.dataset.filled === 'true')).toHaveLength(0);
+    expect(loyaltyCard().getByText(/^10 randevu sonra Fön hediye\./)).toBeTruthy();
+  });
+
+  it('kullanılabilir hak: "1 hediye hakkınız var · Fön" ve son kullanım günü', async () => {
+    mockLink({
+      appointment: () =>
+        linkAppointmentFixture({
+          loyaltyCard: loyaltyCardFixture({
+            stampCount: 2,
+            remainingToReward: 8,
+            rewards: [{ serviceName: 'Fön', expiresOn: '2026-12-31' }],
+          }),
+        }),
+    });
+    renderPage();
+    expect(await screen.findByText('1 hediye hakkınız var · Fön')).toBeTruthy();
+    expect(
+      loyaltyCard().getByText('Randevunuzda salonda kullanılır · Son kullanım 31 Aralık'),
+    ).toBeTruthy();
+  });
+
+  it('aynı hizmetin hakları birleşir; süresiz hakta son kullanım yazılmaz, başka yılda yıl eklenir', async () => {
+    mockLink({
+      appointment: () =>
+        linkAppointmentFixture({
+          loyaltyCard: loyaltyCardFixture({
+            rewards: [
+              { serviceName: 'Fön', expiresOn: null },
+              { serviceName: 'Fön', expiresOn: null },
+              { serviceName: 'Manikür', expiresOn: '2027-03-15' },
+            ],
+          }),
+        }),
+    });
+    renderPage();
+    expect(await screen.findByText('2 hediye hakkınız var · Fön')).toBeTruthy();
+    expect(loyaltyCard().getByText('Randevunuzda salonda kullanılır')).toBeTruthy();
+    expect(loyaltyCard().getByText('1 hediye hakkınız var · Manikür')).toBeTruthy();
+    expect(
+      loyaltyCard().getByText('Randevunuzda salonda kullanılır · Son kullanım 15 Mart 2027'),
+    ).toBeTruthy();
+  });
+
+  it('iptal edilen randevuda "Damga, randevunuz tamamlanınca eklenir." yazılmaz', async () => {
+    mockLink({
+      appointment: () => ({ ...cancelledFixture(), loyaltyCard: loyaltyCardFixture() }),
+    });
+    renderPage();
+    expect(await screen.findByText('3 randevu sonra Fön hediye.')).toBeTruthy();
+    expect(screen.queryByText(/Damga, randevunuz/)).toBeNull();
   });
 });
 

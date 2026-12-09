@@ -156,3 +156,17 @@ export function rescheduleSlotsFixture(date: string): SlotSearchResult {
     ],
   };
 }
+
+/** Sadakat kartı ilerlemesi (C6, Randevum.png): 7/10, 3 randevu sonra Fön hediye, kullanılabilir hak yok. */
+export function loyaltyCardFixture(
+  overrides: Partial<NonNullable<PublicAppointment['loyaltyCard']>> = {},
+): NonNullable<PublicAppointment['loyaltyCard']> {
+  return {
+    stampCount: 7,
+    stampTarget: 10,
+    remainingToReward: 3,
+    rewardServiceName: 'Fön',
+    rewards: [],
+    ...overrides,
+  };
+}
