@@ -3,6 +3,7 @@ using NodaTime;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Catalog.Contracts;
 using Omvila.Modules.Customers.Contracts;
+using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Sales.Domain;
 using Omvila.Modules.Sales.Features.Packages;
 using Omvila.Modules.Sales.Infrastructure;
@@ -25,6 +26,7 @@ internal sealed class MeWalletReader(
     IServiceDirectory services,
     ITenantQueries tenants,
     IAppointmentQueries appointments,
+    ILoyaltyCards loyalty,
     IClock clock)
 {
     // Kural: sözleşme meListPackages (önce kullanılabilirler son kullanıma göre artan, sonra bitenler bitişe göre azalan)
@@ -41,7 +43,7 @@ internal sealed class MeWalletReader(
                 .Select(u => new { u.CustomerPackageItemId, u.UsedUtc })
                 .ToListAsync(ct);
             var used = usages.GroupBy(u => u.CustomerPackageItemId).ToDictionary(g => g.Key, g => (Count: g.Count(), Last: g.Max(u => u.UsedUtc)));
-            var brandCards = await brands.GetCardsAsync([.. packages.Select(p => p.BrandId).Distinct()], ct);
+            var brandCards = await brands.GetCardsAsync([.. packages.Select(p => p.BrandId).Concat(cards.Select(c => c.BrandId)).Distinct()], ct);
             var rows = new List<MePackage>();
             foreach (var brand in packages.Where(p => brandCards.ContainsKey(p.BrandId)).GroupBy(p => p.BrandId))
             {
@@ -55,8 +57,25 @@ internal sealed class MeWalletReader(
 
             var usable = rows.Where(r => r.IsUsable).OrderBy(r => r.ExpiresOn).ThenBy(r => r.Id).ToList();
             var finished = rows.Where(r => !r.IsUsable).OrderByDescending(r => r.FinishedOn).ThenByDescending(r => r.Id);
-            return new MePackageList(usable.Count, [.. usable, .. finished]);
+            return new MePackageList(usable.Count, [.. usable, .. finished], await LoyaltyCardsAsync(cards, brandCards, ct));
         }, ct);
+    }
+
+    // Kural: sözleşme MePackageList.loyaltyCards; dilim-08 kabul kriteri 12 (kuralı açık, kayıtlı olunan markalar; marka adına göre)
+    private async Task<List<MeLoyaltyCard>> LoyaltyCardsAsync(
+        IReadOnlyList<CustomerBrandCardRef> cards, IReadOnlyDictionary<Guid, CustomerBrandCard> brandCards, CancellationToken ct)
+    {
+        var result = new List<MeLoyaltyCard>();
+        foreach (var card in cards.Where(c => brandCards.ContainsKey(c.BrandId)))
+        {
+            if (await loyalty.GetProgressAsync(card.BrandId, card.BrandCustomerId, ct) is { } progress)
+            {
+                var brand = brandCards[card.BrandId];
+                result.Add(MeLoyaltyCard.From(progress, new MeBrandRef(brand.Id, brand.Name, brand.Slug, brand.LogoUrl)));
+            }
+        }
+
+        return [.. result.OrderBy(c => c.Brand.Name, StringComparer.CurrentCulture).ThenBy(c => c.Brand.Id)];
     }
 
     // Kural: sözleşme meListPayments (yeniden eskiye; Voided ve 0 TL paket kaydı yok; AwaitingConfirmation randevudan, id = randevu)

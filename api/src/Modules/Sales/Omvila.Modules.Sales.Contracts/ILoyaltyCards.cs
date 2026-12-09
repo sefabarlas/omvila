@@ -4,7 +4,7 @@ namespace Omvila.Modules.Sales.Contracts;
 
 /// <summary>
 /// Sadakat kartı (alan-modeli.md § LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward; dilim-08; C6). "Tamamla ve ödeme al" bunları
-/// Scheduling istek transaction'ında çağırır; kiracı bağlamı kurulmuş olmalıdır. Damga ve hak hiçbir bildirim üretmez.
+/// Scheduling istek transaction'ında çağırır; kiracı bağlamı kurulmuş olmalıdır. Randevum ilerlemeyi buradan okur. Damga ve hak hiçbir bildirim üretmez.
 /// </summary>
 public interface ILoyaltyCards
 {
@@ -22,4 +22,10 @@ public interface ILoyaltyCards
     /// Damga vermeyen randevuda bir şey yapmaz. Kart satırı başına kilitlenir.
     /// </summary>
     Task AwardForCompletionAsync(LoyaltyCompletion completion, CancellationToken ct);
+
+    /// <summary>
+    /// Müşteriye gösterilen ilerleme (Randevum, Paketlerim; dilim-08 kabul kriteri 12). Kural kapalıysa veya tanımlı değilse null.
+    /// Markanın kiracı bağlamında veya platform bağlamında çağrılır.
+    /// </summary>
+    Task<LoyaltyCardProgress?> GetProgressAsync(Guid brandId, Guid brandCustomerId, CancellationToken ct);
 }

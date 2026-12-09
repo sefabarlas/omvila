@@ -46,4 +46,36 @@ internal static class LoyaltyLedger
 
         return earned;
     }
+
+    /// <summary>
+    /// Kural değişince sayacı hedefe ulaşan bütün kartları hakka dönüştürür (ör. hedef 10 → 6). Kart başına kilit alınır; yazılan hak
+    /// sayısını döner. Çağıran kaydeder.
+    /// </summary>
+    // Kural: dilim-08 kabul kriteri 9
+    public static async Task<int> SettleAllAsync(
+        SalesDbContext db, IIdGenerator ids, LoyaltyProgram program, LocalDate today, Instant now, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(program);
+        if (!program.IsEnabled || program.RewardServiceId is null)
+        {
+            return 0;
+        }
+
+        var target = program.StampTarget;
+        var due = await db.LoyaltyStampEntries.AsNoTracking()
+            .Where(e => e.BrandId == program.BrandId)
+            .GroupBy(e => e.BrandCustomerId)
+            .Where(g => g.Sum(e => e.Delta) >= target)
+            .Select(g => g.Key)
+            .ToListAsync(ct);
+        var earned = 0;
+        foreach (var brandCustomerId in due)
+        {
+            await LockCardAsync(db, brandCustomerId, ct);
+            var balance = await BalanceAsync(db, program.BrandId, brandCustomerId, ct);
+            earned += Settle(db, ids, program, brandCustomerId, balance, today, now);
+        }
+
+        return earned;
+    }
 }
