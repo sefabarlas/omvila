@@ -194,7 +194,7 @@ internal static partial class ManageAuthEndpoints
             return client.Error.ToProblem();
         }
 
-        var token = client.Value == RefreshClientType.Web ? RefreshTokenCookie.Read(http.Request) : body?.RefreshToken;
+        var token = client.Value == RefreshClientType.Web ? RefreshTokenCookie.Manage.Read(http.Request) : body?.RefreshToken;
         if (string.IsNullOrWhiteSpace(token))
         {
             return Error.Unauthorized().ToProblem();
@@ -205,7 +205,7 @@ internal static partial class ManageAuthEndpoints
         {
             if (client.Value == RefreshClientType.Web)
             {
-                RefreshTokenCookie.Delete(http.Response);
+                RefreshTokenCookie.Manage.Delete(http.Response);
             }
 
             return session.Error.ToProblem();
@@ -217,7 +217,7 @@ internal static partial class ManageAuthEndpoints
 
     private static async Task<IResult> LogoutAsync(HttpContext http, RefreshTokenService refreshTokens, CancellationToken ct)
     {
-        if (RefreshTokenCookie.Read(http.Request) is { } token)
+        if (RefreshTokenCookie.Manage.Read(http.Request) is { } token)
         {
             await refreshTokens.RevokeFamilyAsync(token, ct);
         }
@@ -227,7 +227,7 @@ internal static partial class ManageAuthEndpoints
             await refreshTokens.RevokeMembershipAsync(membershipId, RefreshClientType.Mobile, ct);
         }
 
-        RefreshTokenCookie.Delete(http.Response);
+        RefreshTokenCookie.Manage.Delete(http.Response);
         return TypedResults.NoContent();
     }
 
@@ -239,7 +239,7 @@ internal static partial class ManageAuthEndpoints
             return token.Token;
         }
 
-        RefreshTokenCookie.Append(response, token);
+        RefreshTokenCookie.Manage.Append(response, token);
         return null;
     }
 

@@ -97,7 +97,7 @@ E = {
  ('AyarlarIsletme','İşletme bilgileri; logo, galeri (T-159, T-165)','1 / B1 / B3','manageGetBrand, manageUpdateBrand, manageUploadBrandLogo, manageAddBrandGalleryPhoto, manageDeleteBrandGalleryPhoto, manageReorderBrandGallery'),
  ('AyarlarSube','Şube saatleri, özel günler, takvim düzeni','1','manageSetBranchWorkingHours, manageCreateBranchOverride, manageUpdateBranch'),
  ('SubeEkle','Şube ekle','1','manageCreateBranch'),
- ('AyarlarRezervasyon','Rezervasyon sayfası','1','manageGetBookingPageSettings, manageUpdateBookingPageSettings'),
+ ('AyarlarRezervasyon','Rezervasyon sayfası; QR kartı ve hikâye görseli indirme, sitenize randevu butonu (C5)','1 / C5','manageGetBookingPageSettings, manageUpdateBookingPageSettings'),
  ('AyarlarOdeme','Kapora ve IBAN','4','manageGetBankAccount, manageUpdateBankAccount'),
  ('AyarlarSadakat','Sadakat kartı: kural, hedef, hediye hizmet, geçerlilik (C6)','C6','— (sözleşme dilim 8 belgesiyle)'),
  ('AyarlarKaporaYok','Randevu kuralları: IBAN yok, kapora alınamaz','4','manageGetBrandSettings'),
