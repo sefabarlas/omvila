@@ -19,6 +19,7 @@ export const methodLabels: Record<components['schemas']['PaymentMethod'], string
   Card: 'Kart',
   Transfer: 'Havale',
   PackageRedemption: 'Paketten',
+  LoyaltyReward: 'Hediye',
 };
 
 /** Kalemin tahsil edilen tutarı: fiyat + personel farkı − indirim. */

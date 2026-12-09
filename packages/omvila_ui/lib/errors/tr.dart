@@ -39,6 +39,9 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.packageSessionUnavailable:
       'Bu paketten seans düşülemiyor. Paketin süresini ve kalan seansını '
       'kontrol edin.',
+  ErrorCode.loyaltyRewardUnavailable:
+      'Bu hediye hakkı kullanılamıyor. Hakkın hizmetini ve geçerliliğini '
+      'kontrol edin.',
   ErrorCode.cashDayAlreadyClosed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',
   ErrorCode.outsideWorkingHours: 'Seçilen saat çalışma saatleri dışında.',
   ErrorCode.staffOnTimeOff: 'Personel bu saatte izinli.',
