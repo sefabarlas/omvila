@@ -46,6 +46,12 @@ internal sealed class AppointmentItem
     /// <summary>Kalem paketten düşülüyor mu.</summary>
     public bool IsFromPackage => CustomerPackageItemId is not null;
 
+    /// <summary>Sadakat hediyesiyle 0 TL olduysa kullanılan hak (Sales'te; C6). Tahsil edilecek tutarı 0'dır ("Hediye").</summary>
+    public Guid? LoyaltyRewardId { get; private set; }
+
+    /// <summary>Kalem sadakat hediyesi mi.</summary>
+    public bool IsLoyaltyReward => LoyaltyRewardId is not null;
+
     public AppointmentItemStatus Status { get; private set; }
 
     public string ServiceNameSnapshot { get; private set; } = string.Empty;
@@ -102,6 +108,18 @@ internal sealed class AppointmentItem
         }
 
         CustomerPackageItemId = customerPackageItemId;
+    }
+
+    /// <summary>Kalemi sadakat hediyesi yapar (hak Sales'te kullanılır). Fiyat kopyası korunur, tahsil edilecek tutar 0 olur.</summary>
+    // Kural: dilim-08 kabul kriteri 5 (hediye kalemi 0 TL)
+    internal void UseLoyaltyReward(Guid loyaltyRewardId)
+    {
+        if (loyaltyRewardId == Guid.Empty || LoyaltyRewardId is not null || CustomerPackageItemId is not null)
+        {
+            throw new DomainException("Kalem zaten hediye veya paketten düşülüyor.");
+        }
+
+        LoyaltyRewardId = loyaltyRewardId;
     }
 
     internal void Cancel()

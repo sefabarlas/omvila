@@ -92,7 +92,7 @@ internal sealed class MeWalletReader(
         var cardIds = cards.Select(c => c.BrandCustomerId).ToList();
         var payments = await db.Payments.AsNoTracking().Include(p => p.Allocations)
             .Where(p => p.BrandCustomerId != null && cardIds.Contains(p.BrandCustomerId.Value)
-                && p.Status != PaymentStatus.Voided && p.Method != PaymentMethod.PackageRedemption)
+                && p.Status != PaymentStatus.Voided && p.Method != PaymentMethod.PackageRedemption && p.Method != PaymentMethod.LoyaltyReward)
             .ToListAsync(ct);
         var entries = payments.Select(p => (Occurred: p.PaidUtc, p.Id, Payment: (Payment?)p, Reported: (ReportedDepositInfo?)null))
             .Concat(reported.Select(r => (Occurred: r.ReportedUtc, Id: r.AppointmentId, Payment: (Payment?)null, Reported: (ReportedDepositInfo?)r)))

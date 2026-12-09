@@ -6,7 +6,11 @@ namespace Omvila.Modules.Scheduling.Features.Completion;
 /// <summary>Sözleşme ManageCompleteRequest ("Tamamla ve ödeme al" gövdesi).</summary>
 /// <param name="Payments">Ödeme satırları (en fazla 3; alınacak 0 ise boş).</param>
 /// <param name="PackageRedemptions">"Paketten" düşülecek kalemler (en fazla 5).</param>
-internal sealed record ManageCompleteRequest(IReadOnlyList<CompletionPayment>? Payments, IReadOnlyList<PackageRedemptionRequest>? PackageRedemptions)
+/// <param name="LoyaltyRewardRedemption">"Sadakat hediyesini kullan" (en çok bir hak; C6).</param>
+internal sealed record ManageCompleteRequest(
+    IReadOnlyList<CompletionPayment>? Payments,
+    IReadOnlyList<PackageRedemptionRequest>? PackageRedemptions,
+    LoyaltyRewardRedemptionRequest? LoyaltyRewardRedemption = null)
 {
     public const int MaxPayments = 3;
     public const int MaxPackageRedemptions = 5;
@@ -54,6 +58,11 @@ internal sealed record ManageCompleteRequest(IReadOnlyList<CompletionPayment>? P
                     errors[$"packageRedemptions[{i}]"] = ["required"];
                 }
             }
+        }
+
+        if (LoyaltyRewardRedemption is not null and not { AppointmentItemId: not null, LoyaltyRewardId: not null })
+        {
+            errors["loyaltyRewardRedemption"] = ["required"];
         }
 
         return errors;

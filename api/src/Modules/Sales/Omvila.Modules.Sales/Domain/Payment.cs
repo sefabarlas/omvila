@@ -35,6 +35,9 @@ internal sealed class Payment
     /// <summary>Kapora havalesi.</summary>
     public bool IsDeposit { get; private set; }
 
+    /// <summary>0 TL'lik kayıt (paketten düşüm veya sadakat hediyesi): tahsilat toplamlarına tutar katmaz.</summary>
+    public bool IsZeroRecord => Method is PaymentMethod.PackageRedemption or PaymentMethod.LoyaltyReward;
+
     public PaymentStatus Status { get; private set; }
 
     /// <summary>Salonun iade ettiğini işaretlediği tutar (≤ <see cref="AmountMinor"/>).</summary>
@@ -152,7 +155,17 @@ internal sealed class Payment
     /// </summary>
     // Kural: docs/acik-sorular.md W1, T-86 (1)
     public static Payment RecordPackageRedemption(
-        IIdGenerator ids, Guid brandId, Guid branchId, Guid brandCustomerId, Guid appointmentId, Currency currency, Guid? userId, Instant now)
+        IIdGenerator ids, Guid brandId, Guid branchId, Guid brandCustomerId, Guid appointmentId, Currency currency, Guid? userId, Instant now) =>
+        RecordZero(ids, PaymentMethod.PackageRedemption, brandId, branchId, brandCustomerId, appointmentId, currency, userId, now);
+
+    /// <summary>Sadakat hediyesi kalemi: 0 TL'lik kayıt ve randevu tahsisi (Kasa'da "Hediye · 0 ₺"; dilim-08, C6).</summary>
+    // Kural: alan-modeli.md § LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward (hediye kasada 0 TL kayıt)
+    public static Payment RecordLoyaltyReward(
+        IIdGenerator ids, Guid brandId, Guid branchId, Guid brandCustomerId, Guid appointmentId, Currency currency, Guid? userId, Instant now) =>
+        RecordZero(ids, PaymentMethod.LoyaltyReward, brandId, branchId, brandCustomerId, appointmentId, currency, userId, now);
+
+    private static Payment RecordZero(
+        IIdGenerator ids, PaymentMethod method, Guid brandId, Guid branchId, Guid brandCustomerId, Guid appointmentId, Currency currency, Guid? userId, Instant now)
     {
         ArgumentNullException.ThrowIfNull(ids);
         var payment = new Payment
@@ -161,7 +174,7 @@ internal sealed class Payment
             BrandId = brandId,
             BranchId = branchId,
             BrandCustomerId = brandCustomerId,
-            Method = PaymentMethod.PackageRedemption,
+            Method = method,
             AmountMinor = 0,
             CurrencyCode = currency.ToString(),
             IsDeposit = false,

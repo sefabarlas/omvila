@@ -32,7 +32,7 @@ internal sealed record CashDayTotals(
         {
             switch (entry.Method)
             {
-                case PaymentMethod.PackageRedemption:
+                case PaymentMethod.PackageRedemption or PaymentMethod.LoyaltyReward:
                     total = Add(total, 0);
                     continue;
                 case PaymentMethod.Cash:
