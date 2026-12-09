@@ -41,7 +41,7 @@ Her madde önce ürün sahibinin onayını, sonra tasarımı bekler. Sekiz fikir
 
 | # | İş | Neden | Bağımlılık | Büyüklük | Durum |
 |---|---|---|---|---|---|
-| C1 | Tekrar randevu listesi | Olağan aralığını geçen müşteriler panelde listelenir ("5 haftadır gelmedi"); mesaj gitmez, salon kendisi arar (İYS gerekmez) | Tasarım | K–O | Tasarımda (tasarım onaylandı 8 Ara 2026: `salon-paneli/MusterilerTekrar`, `MusterilerTekrarBos`, `GenelBakis`). Sıra 1. En ucuz ve kurallara tam uyumlu; `LastVisitOn` ve "60+ gündür gelmeyen" filtresi var |
+| C1 | Tekrar randevu listesi | Olağan aralığını geçen müşteriler panelde listelenir ("5 haftadır gelmedi"); mesaj gitmez, salon kendisi arar (İYS gerekmez) | Tasarım | K–O | Bitti ([Dilim 7](../dilimler/dilim-07-tekrar-randevu.md), 9 Ara 2026; tasarım `salon-paneli/MusterilerTekrar`, `MusterilerTekrarBos`, `GenelBakis`) |
 | C2 | Paralel kalem (farklı personelle aynı anda iki kalem) | Güzellik salonunda saç ve manikür birlikte | Müsaitlik motorunun çekirdeği; A7 geri bildirimi | B | Onaylandı, sıra 6. Motorun çekirdeğini değiştirdiği için en son; A7'de talep görülmezse yeniden değerlendirilir |
 | C3 | Ürün satışı ve stok | Salonlar ürün satıyor; kasaya kalem, stok düşümü. Rakiplerde var | Tasarım | B | Onaylandı, sıra 5. Tek başına bir dilim; A7 öne alabilir |
 | C4 | Hediye çeki | Salonda satılır, kasaya kaydedilir, randevuda kullanılır. Online ödeme yok (kural 1) | Tasarım; ön ödemeli araç için kısa hukuk teyidi | O | Onaylandı, sıra 4. Yalnız salonda satılır ve kullanılır |

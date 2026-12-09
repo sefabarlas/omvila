@@ -36,6 +36,8 @@ Salon, olağan aralığını geçmiş ve yaklaşan randevusu olmayan düzenli m�
 - Tasarım karşılaştırması: `dilim-07-tasarim-karsilastirma.md` (açık + koyu).
 
 ## Varsayımlar
+Ürün sahibi dilimi 9 Aralık 2026'da kapattı; aşağıdaki varsayımlar bu kapanışla onaylandı.
+
 1. Eşik ve süreler marka ayarı değil, platform varsayılanıdır (`sureler-ve-ayarlar.md` § Tekrar randevu); ayar ekranı tasarımda yok.
 2. Ortanca çift sayıda aralıkta iki ortanın ortalamasıdır, yukarı yuvarlanır.
 3. Müşteri kartında "Arandı" bilgisi tasarımda yok; bu dilimde yalnız alanlar saklanır. Gösterim istenirse önce MusteriKarti tasarımı güncellenir.
