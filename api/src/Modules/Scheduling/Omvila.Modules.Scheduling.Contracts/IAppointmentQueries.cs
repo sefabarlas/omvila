@@ -44,6 +44,18 @@ public interface IAppointmentQueries
     Task<IReadOnlyDictionary<Guid, Instant>> GetLastNoShowsAsync(
         Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, CancellationToken ct);
 
+    /// <summary>
+    /// Kartların son <paramref name="count"/> ziyaret günü, yeniden eskiye (tekrar randevu, olağan aralık; dilim 7). Ziyaret =
+    /// Completed randevunun şube yerel günü; aynı gündeki birden çok randevu tek gündür. Tek sorgu; ziyareti olmayan kart sonuçta
+    /// yer almaz.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="brandCustomerIds">Kartlar.</param>
+    /// <param name="count">Kart başına en çok gün (1 veya daha büyük).</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, IReadOnlyList<LocalDate>>> GetRecentVisitDaysAsync(
+        Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, int count, CancellationToken ct);
+
     /// <summary>Randevuların başlangıcı (paket seans kullanımlarının görünümü); markada olmayanlar yer almaz.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="appointmentIds">Randevular.</param>
