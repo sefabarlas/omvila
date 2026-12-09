@@ -26,6 +26,7 @@ import { useSession } from '@/app/session';
 import { blocksNewWork } from '@/app/SubscriptionBanner';
 import { NewAppointmentButton } from '@/features/appointments/NewAppointmentButton';
 import { NewAppointmentModal } from '@/features/appointments/NewAppointmentModal';
+import { CustomerLoyaltyPanel } from '@/features/loyalty/CustomerLoyaltyPanel';
 import { SellPackageModal } from '@/features/packages/SellPackageModal';
 import { NotFoundPage } from '@/shared/NotFoundPage';
 import { Page } from '@/shared/Page';
@@ -53,7 +54,7 @@ const breadcrumb = 'Müşteriler / Müşteri kartı';
 /**
  * Müşteri kartı (salon-paneli/MusteriKarti): kimlik, etiketler, metrik blokları (etkin paket kartı dahil), sekmeler
  * (Randevular, Paketler, Ödemeler: payment.collect, Değerlendirmeler: review.view), notlar ve "Kayıt işlemleri"
- * (birleştir: customer.merge, KVKK silme: customer.kvkk). "Randevu ver" yeni randevu ekranını müşteri seçili açar
+ * (birleştir: customer.merge, KVKK silme: customer.kvkk). Sadakat kartı bloğu kural açıkken kimlik kartının altında (C6). "Randevu ver" yeni randevu ekranını müşteri seçili açar
  * (appointment.create, T-58). "Müşteri since", ilk kanal, tercih ettiği personel ve KVKK izinleri sözleşmede yok;
  * gizli (acik-sorular.md T-57, T-99). "Paket sat" (package.sell) satış penceresini müşteri seçili açar (T-102); "SMS gönder"
  * (customer.view) şablondan SMS penceresini açar (T-140; ürün sahibi kararı: üst barda ikisi birden).
@@ -258,6 +259,7 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
               </dl>
             ) : null}
           </section>
+          <CustomerLoyaltyPanel brandCustomerId={customer.id} />
           {canMerge || canDelete ? (
             <section className={styles.panel} aria-labelledby="musteri-kayit-islemleri">
               <h2 id="musteri-kayit-islemleri" className={styles.recordTitle}>

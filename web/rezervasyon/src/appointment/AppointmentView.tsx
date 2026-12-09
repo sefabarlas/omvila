@@ -28,6 +28,7 @@ import { DepositNotReceived } from '@/deposit/DepositNotReceived';
 import { DepositTransfer } from '@/deposit/DepositTransfer';
 import type { Loaded, PublicAppointment } from './appointment-api';
 import { durationMinutes, isActive, planText, staffNames, whenLabel } from './details';
+import { LoyaltyCard } from './LoyaltyCard';
 import styles from './appointment.module.css';
 
 /** Randevum üstündeki işlem sonucu. */
@@ -110,7 +111,7 @@ function NoticeBanner({ notice, appointment }: { notice: Notice; appointment: Pu
  * talep "İptal" olarak gösterilir ("reddedildi" yazılmaz, kriter 3). Kapora bekleniyorsa Havale ekranı (Dilim 4,
  * bildirimden sonra "Salon onayı bekleniyor"); kapora alındıysa satırı ve "Salonda ödenecek" (toplam − kapora);
  * süresinde gelmediyse Durumlar.png "Kapora gelmedi". Takvime ekle (dosya indirme) ve uygulama tanıtımı (Dilim 5)
- * yok. Süre geçmişse butonların yerine "Salonu ara" (durum-makinesi.md § Müşteri sınırları, kriter 10).
+ * yok. Markanın sadakat kuralı açıksa "Sadakat kartınız 7/10" (C6). Süre geçmişse butonların yerine "Salonu ara" (durum-makinesi.md § Müşteri sınırları, kriter 10).
  */
 export function AppointmentView({
   appointment,
@@ -297,6 +298,15 @@ export function AppointmentView({
             )}
           </ul>
         </section>
+
+        {appointment.loyaltyCard ? (
+          <LoyaltyCard
+            card={appointment.loyaltyCard}
+            active={active}
+            timeZone={appointment.timeZone}
+            clock={clock}
+          />
+        ) : null}
 
         {planCard}
 
