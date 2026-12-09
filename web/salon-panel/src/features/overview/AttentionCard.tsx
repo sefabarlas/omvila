@@ -2,7 +2,7 @@ import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { formatDuration, formatTime } from '@omvila/ui-web/format';
 import { Button, EmptyState, Skeleton, useToast } from '@omvila/ui-web/panel';
-import { Banknote, CircleCheck, Clock, UserX } from 'lucide-react';
+import { Banknote, CircleCheck, Clock, Phone, UserX } from 'lucide-react';
 import { useState } from 'react';
 import { splitQueue } from '@/features/approvals/api';
 import type { PendingApprovalItem, PendingApprovalList } from '@/features/approvals/api';
@@ -21,6 +21,12 @@ export interface NoShowRows {
   timeZone: string;
 }
 
+/** Tekrar zamanı özeti (manageListRebookDueCustomers total + ilk adlar); customer.phone.view yoksa undefined. */
+export interface RebookSummary {
+  total: number;
+  names: readonly string[];
+}
+
 interface AttentionCardProps {
   /** Onay kuyruğu; izin yoksa çağrılmaz (undefined, yüklenmiyor). */
   queue: PendingApprovalList | undefined;
@@ -31,6 +37,8 @@ interface AttentionCardProps {
   noShows: NoShowRows;
   /** "Geldiyse geri al" (appointment.checkin); yoksa gelmedi satırı "İncele" gösterir. */
   canUndoNoShow: boolean;
+  rebook: RebookSummary | undefined;
+  onOpenRebook: () => void;
   onRetry: () => void;
   onOpen: (appointmentId: string) => void;
 }
@@ -41,6 +49,16 @@ export function noShowLine(item: OverviewNoShow, rows: NoShowRows): string {
   return rows.afterMinutes === undefined
     ? time
     : `${time} · ${String(rows.afterMinutes)} dk içinde check-in yapılmadı`;
+}
+
+/** "Burcu Aydın, Seda Yıldız ve 4 kişi daha · olağan aralıklarını geçtiler"; tek kişide "aralığını geçti". */
+export function rebookLine(summary: RebookSummary): string {
+  const rest = summary.total - summary.names.length;
+  const names =
+    rest > 0
+      ? `${summary.names.join(', ')} ve ${String(rest)} kişi daha`
+      : summary.names.join(', ');
+  return `${names} · ${summary.total === 1 ? 'olağan aralığını geçti' : 'olağan aralıklarını geçtiler'}`;
 }
 
 /** "2 online talep onay bekliyor"; kanallar karışıksa yalnız "talep". */
@@ -65,6 +83,7 @@ export function depositLine(item: PendingApprovalItem, now: string): string {
  * yok; gönderilen hatırlatma bu oturumda "Hatırlatıldı" olur, ikinci deneme sunucudan 409
  * deposit_reminder_already_sent alır (acik-sorular.md T-84). Bugün gelmedi olarak işaretlenen her randevu ayrı satır:
  * "Geldiyse geri al" (manageUndoNoShow, satırdaki version ile); geri alınan satır Genel bakış tazelenince çıkar.
+ * Tekrar zamanı gelen müşteri varsa son satır (dilim 7): sayı, ilk iki ad ve "Listeyi aç" (Müşteriler › Tekrar zamanı).
  */
 export function AttentionCard({
   queue,
@@ -73,6 +92,8 @@ export function AttentionCard({
   canMarkDeposit,
   noShows,
   canUndoNoShow,
+  rebook,
+  onOpenRebook,
   onRetry,
   onOpen,
 }: AttentionCardProps) {
@@ -144,7 +165,8 @@ export function AttentionCard({
   };
 
   const hasQueueRows = queue !== undefined && (first !== undefined || deposits.length > 0);
-  const hasRows = hasQueueRows || noShows.items.length > 0;
+  const hasRebook = rebook !== undefined && rebook.total > 0;
+  const hasRows = hasQueueRows || noShows.items.length > 0 || hasRebook;
 
   return (
     <section className={styles.card} aria-labelledby="dikkat-isteyenler">
@@ -290,6 +312,23 @@ export function AttentionCard({
               </span>
             </li>
           ))}
+          {hasRebook ? (
+            <li className={styles.attentionRow}>
+              <span
+                className={[styles.attentionIcon, styles.tekrar].filter(Boolean).join(' ')}
+                aria-hidden="true"
+              >
+                <Phone size={18} />
+              </span>
+              <span className={styles.attentionText}>
+                <strong>{`${String(rebook.total)} müşterinin tekrar zamanı geldi`}</strong>
+                <small>{rebookLine(rebook)}</small>
+              </span>
+              <Button size="sm" onClick={onOpenRebook}>
+                Listeyi aç
+              </Button>
+            </li>
+          ) : null}
         </ul>
       ) : (
         <EmptyState

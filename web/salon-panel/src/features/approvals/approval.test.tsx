@@ -128,7 +128,12 @@ describe('onay yan paneli (RandevuPanel)', () => {
 describe('genel bakış (GenelBakis)', () => {
   it('gün akışı, onay bekliyor bentosu, dikkat isteyenler; İncele → Onayla kuyruğu boşaltır', async () => {
     const calls: Record<string, unknown[]> = {};
-    renderApp('/', { session: sessionFixture({ brand: activeBrand }), calls });
+    // Tekrar zamanı listesi boş: kuyruk boşalınca kart boş hâline döner (dilim 7 satırı overview.test.tsx'te).
+    renderApp('/', {
+      session: sessionFixture({ brand: activeBrand }),
+      calls,
+      customers: { rebookEmpty: true },
+    });
     const flow = await screen.findByRole('region', { name: 'Gün akışı' });
     const rows = await within(flow).findAllByRole('button');
     expect(rows.map((row) => row.textContent)).toEqual([
