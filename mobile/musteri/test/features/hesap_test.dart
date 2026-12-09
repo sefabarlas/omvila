@@ -190,10 +190,7 @@ void main() {
         const PaketlerEkrani(),
         TestDeps(
           wallet: FakeWalletRepository(
-            packageList: MePackageList(
-              activeCount: 2,
-              items: paketler().items,
-            ),
+            packageList: MePackageList(activeCount: 2, items: paketler().items),
           ),
         ),
       );
