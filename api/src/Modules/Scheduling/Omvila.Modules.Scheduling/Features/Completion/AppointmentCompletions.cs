@@ -15,15 +15,16 @@ namespace Omvila.Modules.Scheduling.Features.Completion;
 /// <summary>
 /// "Tamamla ve ödeme al" (A11; dilim-05 KK5; sözleşme manageCompleteAppointment). Sıra: yükle → kapsam (404) → If-Match (412)
 /// → biçim (400) → durum (409 invalid_state_transition) → "Paketten" (kalem 400; seans Sales'te ayrılır, uygun değilse 409
-/// package_session_unavailable) → toplam (409 payment_total_mismatch) → geçiş → Sales'te tahsilatlar, 0 TL'lik paket kayıtları ve
+/// package_session_unavailable) → "Sadakat hediyesini kullan" (hak Sales'te; uygun değilse 409 loyalty_reward_unavailable) → toplam (409 payment_total_mismatch) → geçiş → Sales'te tahsilatlar, 0 TL'lik paket kayıtları ve
 /// hizmet primi (<see cref="IAppointmentPayments"/>) →
-/// müşteri sayaçları → kaydet → <see cref="AppointmentCompleted"/>. Hepsi aynı bağlantı ve transaction'dadır: randevunun yazımı
+/// müşteri sayaçları → kaydet → sadakat damgası (<see cref="ILoyaltyCards"/>) → <see cref="AppointmentCompleted"/>. Hepsi aynı bağlantı ve transaction'dadır: randevunun yazımı
 /// düşerse (412) tahsilat ve prim de geri alınır.
 /// </summary>
 internal sealed class AppointmentCompletions(
     SchedulingDbContext db,
     IAppointmentPayments payments,
     IPackageSessions packageSessions,
+    ILoyaltyCards loyaltyCards,
     ICustomerDirectory customers,
     ITenantQueries tenants,
     IOutbox outbox,
@@ -56,6 +57,11 @@ internal sealed class AppointmentCompletions(
 
         var zone = await ZoneAsync(brandId, appointment.BranchId, ct);
         var redeemed = await RedeemAsync(brandId, appointment, body, zone, ct);
+        if (redeemed.IsSuccess)
+        {
+            redeemed = await RedeemRewardAsync(brandId, appointment, body.LoyaltyRewardRedemption, zone, userId, ct);
+        }
+
         if (!redeemed.IsSuccess)
         {
             return redeemed.Error;
@@ -77,7 +83,13 @@ internal sealed class AppointmentCompletions(
         }
 
         await db.SaveChangesAsync(ct);
-        await outbox.EnqueueAsync(
+        await AwardStampAsync(brandId, appointment, zone, now, ct);
+        await EnqueueCompletedAsync(brandId, appointment, now, userId, ct);
+        return appointment;
+    }
+
+    private Task EnqueueCompletedAsync(Guid brandId, Appointment appointment, Instant now, Guid? userId, CancellationToken ct) =>
+        outbox.EnqueueAsync(
             new AppointmentCompleted(
                 brandId,
                 appointment.Id,
@@ -88,8 +100,6 @@ internal sealed class AppointmentCompletions(
                     .OrderBy(i => i.SeqNo).Select(i => i.StaffId!.Value).Distinct()],
                 userId),
             ct);
-        return appointment;
-    }
 
     /// <summary>Biçim (400) ve durum (409) denetimi; paket ve toplam sonra denetlenir.</summary>
     private static Result Precheck(ManageCompleteRequest body, Appointment appointment, Currency currency)
@@ -133,6 +143,45 @@ internal sealed class AppointmentCompletions(
                 ct);
     }
 
+    /// <summary>
+    /// "Sadakat hediyesini kullan" (C6): kalem 0 TL "Hediye" olur (alınacak tutardan düşer), hak Sales'te kullanılır (aynı transaction).
+    /// Kalem yoksa veya etkin değilse 400; kalem paketten düşülüyorsa veya hak uygun değilse 409 loyalty_reward_unavailable.
+    /// </summary>
+    // Kural: dilim-08 kabul kriteri 5, 6
+    private async Task<Result> RedeemRewardAsync(
+        Guid brandId, Appointment appointment, LoyaltyRewardRedemptionRequest? request, DateTimeZone zone, Guid? userId, CancellationToken ct)
+    {
+        if (request is null)
+        {
+            return Result.Success();
+        }
+
+        var (itemId, rewardId) = (request.AppointmentItemId!.Value, request.LoyaltyRewardId!.Value);
+        var marked = appointment.RedeemLoyaltyReward(itemId, rewardId, "loyaltyRewardRedemption.appointmentItemId");
+        if (!marked.IsSuccess)
+        {
+            return marked;
+        }
+
+        var item = appointment.Items.Single(i => i.Id == itemId);
+        return await loyaltyCards.RedeemAsync(
+            new LoyaltyRewardRedemption(
+                brandId, appointment.BrandCustomerId, rewardId, itemId, item.ServiceId, clock.GetCurrentInstant().InZone(zone).Date, userId),
+            ct);
+    }
+
+    /// <summary>Sadakat damgası: hediye dışı tamamlanan kalemlerin hizmetleriyle (yalnız hediye kalemi damga vermez; C6).</summary>
+    // Kural: dilim-08 kabul kriteri 2, 3, 7
+    private Task AwardStampAsync(Guid brandId, Appointment appointment, DateTimeZone zone, Instant now, CancellationToken ct) =>
+        loyaltyCards.AwardForCompletionAsync(
+            new LoyaltyCompletion(
+                brandId,
+                appointment.BrandCustomerId,
+                appointment.Id,
+                [.. appointment.Items.Where(i => i.Status == AppointmentItemStatus.Completed && !i.IsLoyaltyReward).Select(i => i.ServiceId).Distinct()],
+                now.InZone(zone).Date),
+            ct);
+
     private async Task<DateTimeZone> ZoneAsync(Guid brandId, Guid branchId, CancellationToken ct)
     {
         var zoneId = await tenants.GetBranchTimeZoneAsync(brandId, branchId, ct) ?? PlatformDefaults.DefaultTimeZoneId;
@@ -160,7 +209,7 @@ internal sealed class AppointmentCompletions(
                 appointment.Id,
                 currency,
                 lines,
-                [.. items.Select(i => new CompletedItem(i.Id, i.ServiceId, i.StaffId, i.NetAmountMinor, i.CustomerPackageItemId))],
+                [.. items.Select(i => new CompletedItem(i.Id, i.ServiceId, i.StaffId, i.NetAmountMinor, i.CustomerPackageItemId, i.LoyaltyRewardId))],
                 retainedDeposit,
                 now.InZone(zone).Date,
                 userId),
