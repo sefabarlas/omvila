@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
@@ -13,7 +13,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// platform varsayılanı ve salt okunur (sözleşme); yalnız açılıp kapanır.
 class NotificationSettingsScreen extends ConsumerStatefulWidget {
   /// Ayarlar.
-  const NotificationSettingsScreen({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<NotificationSettingsScreen> createState() =>
@@ -205,7 +205,7 @@ class _NotificationSettingsScreenState
 }
 
 class _Group extends StatelessWidget {
-  const _Group({required this.children});
+  const new({required this.children});
 
   final List<Widget> children;
 

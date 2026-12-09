@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -44,7 +44,7 @@ String paketDusulsun(String packageName) {
 /// "Randevuyu oluştur". Uygulamadan ödeme alınmaz.
 class OnayEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const OnayEkrani({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<OnayEkrani> createState() => _OnayEkraniState();
@@ -204,10 +204,7 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
       for (final v in (error?.meta['alternatives'] as List<dynamic>?) ?? [])
         if (v is String) DateTime.tryParse(v),
     ].nonNulls.toList();
-    final staffNames = {
-      for (final i in slot.items)
-        if (i.staffName case final n?) n,
-    };
+    final staffNames = {for (final i in slot.items) ?i.staffName};
     final staff = staffNames.isEmpty
         ? kisiMetni(catalog, draft)
         : staffNames.join(', ');
@@ -240,10 +237,7 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
           ],
         if (summary.depositMinor > 0) ...[
           const SizedBox(height: OmvilaBosluk.bosluk3),
-          _KaporaKutusu(
-            tutar: summary.depositMinor,
-            salon: draft.brandName,
-          ),
+          _KaporaKutusu(tutar: summary.depositMinor, salon: draft.brandName),
         ],
         if (error != null) ...[
           const SizedBox(height: OmvilaBosluk.bosluk3),
@@ -329,7 +323,7 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
 }
 
 class _Kahraman extends StatelessWidget {
-  const _Kahraman({required this.gun, required this.saat, required this.alt});
+  const new({required this.gun, required this.saat, required this.alt});
 
   final String gun;
   final String saat;
@@ -373,7 +367,7 @@ class _Kahraman extends StatelessWidget {
 /// Satır listesi kartı (Onay özeti, randevu detayı kalemleri).
 class SatirKarti extends StatelessWidget {
   /// Kart; [satirlar] (etiket, değer, vurgulu).
-  const SatirKarti({required this.satirlar, super.key});
+  const new({required this.satirlar, super.key});
 
   /// Satırlar.
   final List<(String, String, bool)> satirlar;
@@ -426,7 +420,7 @@ class SatirKarti extends StatelessWidget {
 }
 
 class _Ozet extends StatelessWidget {
-  const _Ozet({
+  const new({
     required this.catalog,
     required this.draft,
     required this.summary,
@@ -457,11 +451,7 @@ class _Ozet extends StatelessWidget {
           false,
         ),
       if (summary.depositMinor > 0)
-        (
-          'Kapora (havale ile)',
-          formatMoney(-summary.depositMinor),
-          false,
-        ),
+        ('Kapora (havale ile)', formatMoney(-summary.depositMinor), false),
       if (!summary.pricesHidden)
         (
           'Salonda ödenecek',
@@ -479,11 +469,7 @@ class _Ozet extends StatelessWidget {
 }
 
 class _PaketAnahtari extends StatelessWidget {
-  const _PaketAnahtari({
-    required this.paket,
-    required this.acik,
-    required this.onChanged,
-  });
+  const new({required this.paket, required this.acik, required this.onChanged});
 
   final UsablePackageItem paket;
   final bool acik;
@@ -527,7 +513,7 @@ class _PaketAnahtari extends StatelessWidget {
 }
 
 class _KaporaKutusu extends StatelessWidget {
-  const _KaporaKutusu({required this.tutar, required this.salon});
+  const new({required this.tutar, required this.salon});
 
   final int tutar;
   final String salon;

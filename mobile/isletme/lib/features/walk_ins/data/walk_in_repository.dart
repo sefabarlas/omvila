@@ -28,7 +28,7 @@ final FutureProviderFamily<WalkInQueue, String> walkInQueueProvider =
 /// çıkar" (biletin `version`'ı ile If-Match).
 class WalkInActions {
   /// Eylemler.
-  const WalkInActions(this._api);
+  const new(this._api);
 
   final ManageWalkInsApi _api;
 

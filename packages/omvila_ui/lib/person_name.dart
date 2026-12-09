@@ -23,7 +23,7 @@ enum PersonNameError {
   /// Rakam veya izin verilmeyen işaret.
   invalidFormat('invalid_format');
 
-  const PersonNameError(this.code);
+  new(this.code);
 
   /// Sunucudaki kod.
   final String code;

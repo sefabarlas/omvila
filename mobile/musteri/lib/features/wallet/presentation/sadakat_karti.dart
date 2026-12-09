@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/features/wallet/presentation/paketler_ekrani.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -11,7 +11,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// varsa "1 hediye hakkınız var · Fön" kutusu. Salt okunur.
 class SadakatKarti extends StatelessWidget {
   /// Kart; [bugun] son kullanım gününün yıl karşılaştırması için.
-  const SadakatKarti({required this.kart, required this.bugun, super.key});
+  const new({required this.kart, required this.bugun, super.key});
 
   /// Kart.
   final MeLoyaltyCard kart;
@@ -104,7 +104,7 @@ List<_Hak> _haklar(List<LoyaltyRewardSummary> rewards) {
 }
 
 class _HakKutusu extends StatelessWidget {
-  const _HakKutusu({required this.hak, required this.bugun});
+  const new({required this.hak, required this.bugun});
 
   final _Hak hak;
   final String bugun;
@@ -157,7 +157,7 @@ class _HakKutusu extends StatelessWidget {
 /// halka hediye. Dar ekranda halkalar küçülür, gerekirse alt satıra geçer.
 class DamgaDizisi extends StatelessWidget {
   /// Dizi.
-  const DamgaDizisi({required this.damga, required this.hedef, super.key});
+  const new({required this.damga, required this.hedef, super.key});
 
   /// Toplanan damga.
   final int damga;
@@ -192,10 +192,7 @@ class DamgaDizisi extends StatelessWidget {
                       ? DecoratedBox(
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            border: Border.all(
-                              color: r.cizgiGuclu,
-                              width: 1.5,
-                            ),
+                            border: Border.all(color: r.cizgiGuclu, width: 1.5),
                           ),
                           child: Icon(
                             LucideIcons.gift,
@@ -215,9 +212,7 @@ class DamgaDizisi extends StatelessWidget {
                             color: r.markaUstu,
                           ),
                         )
-                      : CustomPaint(
-                          painter: _KesikHalka(color: r.cizgiGuclu),
-                        ),
+                      : CustomPaint(painter: _KesikHalka(color: r.cizgiGuclu)),
                 ),
             ],
           );
@@ -228,7 +223,7 @@ class DamgaDizisi extends StatelessWidget {
 }
 
 class _KesikHalka extends CustomPainter {
-  const _KesikHalka({required this.color});
+  const new({required this.color});
 
   final Color color;
 

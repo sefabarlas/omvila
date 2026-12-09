@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -9,7 +9,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// Personel seçimi: yuvarlak baş harfler; "Fark etmez" isteğe bağlı.
 class StaffPicker extends StatelessWidget {
   /// Seçici.
-  const StaffPicker({
+  const new({
     required this.staff,
     required this.selected,
     required this.onSelect,
@@ -62,7 +62,7 @@ class StaffPicker extends StatelessWidget {
 }
 
 class _Person extends StatelessWidget {
-  const _Person({
+  const new({
     required this.label,
     required this.selected,
     required this.onTap,
@@ -136,7 +136,7 @@ class _Person extends StatelessWidget {
 /// Saat ızgarası: boş saatler seçilebilir, dolu saatler üstü çizili.
 class SlotGrid extends ConsumerWidget {
   /// Izgara.
-  const SlotGrid({
+  const new({
     required this.query,
     required this.selected,
     required this.onSelect,
@@ -207,11 +207,7 @@ class SlotGrid extends ConsumerWidget {
 }
 
 class _SlotCell extends StatelessWidget {
-  const _SlotCell({
-    required this.time,
-    required this.selected,
-    required this.onTap,
-  });
+  const new({required this.time, required this.selected, required this.onTap});
 
   final String time;
   final bool selected;

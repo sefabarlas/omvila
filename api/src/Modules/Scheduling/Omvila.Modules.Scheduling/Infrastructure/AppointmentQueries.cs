@@ -129,6 +129,35 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
             .ToDictionary(r => r.BrandCustomerId, r => r.LastNoShow!.Value);
     }
 
+    // Kural: dilim-07-tekrar-randevu.md § Olağan aralık (ziyaret = Completed randevunun şube yerel günü; aynı gün tek ziyaret)
+    public async Task<IReadOnlyDictionary<Guid, IReadOnlyList<LocalDate>>> GetRecentVisitDaysAsync(
+        Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, int count, CancellationToken ct)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(count, 1);
+        if (brandCustomerIds.Count == 0)
+        {
+            return new Dictionary<Guid, IReadOnlyList<LocalDate>>();
+        }
+
+        var visits = await db.Appointments.AsNoTracking()
+            .Where(a => a.BrandId == brandId && brandCustomerIds.Contains(a.BrandCustomerId) && a.Status == AppointmentStatus.Completed)
+            .Select(a => new { a.BrandCustomerId, a.BranchId, a.StartUtc })
+            .ToListAsync(ct);
+
+        var zones = new Dictionary<Guid, DateTimeZone>();
+        foreach (var branchId in visits.Select(v => v.BranchId).Distinct())
+        {
+            var zoneId = await tenants.GetBranchTimeZoneAsync(brandId, branchId, ct) ?? PlatformDefaults.DefaultTimeZoneId;
+            zones[branchId] = DateTimeZoneProviders.Tzdb.GetZoneOrNull(zoneId) ?? DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId];
+        }
+
+        return visits
+            .GroupBy(v => v.BrandCustomerId)
+            .ToDictionary(
+                g => g.Key,
+                g => (IReadOnlyList<LocalDate>)[.. g.Select(v => v.StartUtc.InZone(zones[v.BranchId]).Date).Distinct().OrderDescending().Take(count)]);
+    }
+
     public async Task<IReadOnlyDictionary<Guid, Instant>> GetStartTimesAsync(Guid brandId, IReadOnlyCollection<Guid> appointmentIds, CancellationToken ct)
     {
         if (appointmentIds.Count == 0)

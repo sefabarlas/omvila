@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/features/notifications/presentation/notification_prefs_controller.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -9,7 +9,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// router ana ekrana geçer.
 class BildirimIzniEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const BildirimIzniEkrani({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<BildirimIzniEkrani> createState() => _BildirimIzniEkraniState();
@@ -89,7 +89,7 @@ class _BildirimIzniEkraniState extends ConsumerState<BildirimIzniEkrani> {
 /// Üst görsel: örnek bildirim kartları (tasarımdaki tanıtım görseli; gerçek
 /// veri değildir).
 class _Gorsel extends StatelessWidget {
-  const _Gorsel({required this.renkler});
+  const new({required this.renkler});
 
   final OmvilaRenkler renkler;
 
@@ -164,7 +164,7 @@ class _Gorsel extends StatelessWidget {
 }
 
 class _OrnekBildirim extends StatelessWidget {
-  const _OrnekBildirim({
+  const new({
     required this.renkler,
     required this.ikon,
     required this.ikonZemin,

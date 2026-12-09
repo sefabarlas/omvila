@@ -54,6 +54,12 @@ public static class PlatformDefaults
     /// <summary>Şube saat dilimi varsayılanı (AGENTS.md § 5, ADR-0003, dilim-01 § Alan kuralları).</summary>
     public const string DefaultTimeZoneId = "Europe/Istanbul";
 
+    /// <summary>sureler-ve-ayarlar.md § Tekrar randevu: olağan aralık için en az 3 tamamlanan ziyaret (farklı gün).</summary>
+    public const int RebookMinVisits = 3;
+
+    /// <summary>sureler-ve-ayarlar.md § Tekrar randevu: aralık son 5 ziyaretin gün farklarından hesaplanır.</summary>
+    public const int RebookIntervalSampleSize = 5;
+
     /// <summary>Kayıtta oluşan ilk şubenin adı (dilim-01 § Alan kuralları: ad "Merkez").</summary>
     public const string FirstBranchName = "Merkez";
 
@@ -173,4 +179,16 @@ public static class PlatformDefaults
 
     /// <summary>sureler-ve-ayarlar.md § Paketler: PackageLowSessionThreshold 2 (Paketlerim "Az kaldı": kalan seans bu sayıyı geçmiyorsa; T-101).</summary>
     public const int PackageLowSessionThreshold = 2;
+
+    /// <summary>sureler-ve-ayarlar.md § Sadakat kartı: LoyaltyStampTargetMin 2 (hedefin alt sınırı; C6).</summary>
+    public const int LoyaltyStampTargetMin = 2;
+
+    /// <summary>sureler-ve-ayarlar.md § Sadakat kartı: LoyaltyStampTargetMax 50 (hedefin üst sınırı; C6).</summary>
+    public const int LoyaltyStampTargetMax = 50;
+
+    /// <summary>sureler-ve-ayarlar.md § Sadakat kartı: StampTarget varsayılanı 10 (kural kaydedilmeden formun açılış değeri; C6).</summary>
+    public const int LoyaltyDefaultStampTarget = 10;
+
+    /// <summary>sureler-ve-ayarlar.md § Sadakat kartı: hediyenin geçerliliği seçenekleri (gün); null = süresiz (C6).</summary>
+    public static readonly IReadOnlyList<int> LoyaltyRewardValidityDayOptions = [90, 180, 365];
 }

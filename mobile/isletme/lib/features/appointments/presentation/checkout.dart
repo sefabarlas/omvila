@@ -54,7 +54,7 @@ int depositHeld(AppointmentDetail a) {
 /// Şimdi paketten düşülebilecek kalem.
 class RedemptionMatch {
   /// Eşleşme.
-  const RedemptionMatch({
+  const new({
     required this.request,
     required this.serviceName,
     required this.packageName,

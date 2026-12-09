@@ -23,7 +23,7 @@ import 'fixtures.dart';
 /// Sahte yanıt.
 class FakeResponse {
   /// Yanıt.
-  const FakeResponse(this.status, [this.body]);
+  const new(this.status, [this.body]);
 
   /// HTTP durumu.
   final int status;
@@ -35,7 +35,7 @@ class FakeResponse {
 /// Kayıtlı istek.
 class RecordedRequest {
   /// İstek.
-  RecordedRequest(this.options, this.body);
+  new(this.options, this.body);
 
   /// Dio seçenekleri.
   final RequestOptions options;

@@ -153,7 +153,7 @@ public sealed class CorsTests(WebApplicationFactory<Program> factory) : IClassFi
     }
 
     [Fact]
-    public async Task AdminAndMePolicies_DoNotAllowCredentials()
+    public async Task AdminPolicyAllowsCredentials_MePolicyDoesNot()
     {
         using var configured = factory.WithWebHostBuilder(b =>
         {
@@ -169,7 +169,7 @@ public sealed class CorsTests(WebApplicationFactory<Program> factory) : IClassFi
         var manage = await provider.GetPolicyAsync(context, "cors:manage");
 
         admin!.Origins.ShouldBe(["http://localhost:5174"]);
-        admin.SupportsCredentials.ShouldBeFalse();
+        admin.SupportsCredentials.ShouldBeTrue("platform paneli yenileme çerezi omvila_admin_rt (A3 bulgu 16)");
         me!.SupportsCredentials.ShouldBeFalse();
         manage!.SupportsCredentials.ShouldBeTrue();
         manage.Origins.ShouldBe([PanelOrigin]);

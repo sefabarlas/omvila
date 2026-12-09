@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
@@ -20,7 +20,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// müşteri sayısı sözleşmede olmadığı için üst satırda yalnız şube adı.
 class CustomersScreen extends ConsumerStatefulWidget {
   /// Müşteriler.
-  const CustomersScreen({
+  const new({
     this.initialQuery = '',
     this.initialFilter = CustomerFilter.all,
     super.key,
@@ -268,7 +268,7 @@ String? customerPhone(CustomerSummary c) {
 }
 
 class _CustomerRow extends ConsumerWidget {
-  const _CustomerRow({required this.customer});
+  const new({required this.customer});
 
   final CustomerSummary customer;
 

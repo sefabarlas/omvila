@@ -23,7 +23,7 @@ abstract interface class BrandsRepository {
 /// Üretilmiş istemciyle.
 final class ApiBrandsRepository implements BrandsRepository {
   /// [api] müşteri jetonuyla.
-  const ApiBrandsRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;

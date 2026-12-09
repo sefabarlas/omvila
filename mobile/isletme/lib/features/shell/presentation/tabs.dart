@@ -7,7 +7,7 @@ import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 @immutable
 class AppTab {
   /// Sekme.
-  const AppTab(this.path, this.label, this.icon);
+  const new(this.path, this.label, this.icon);
 
   /// Rota.
   final String path;

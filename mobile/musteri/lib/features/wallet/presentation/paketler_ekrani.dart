@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.dart';
@@ -22,7 +22,7 @@ final FutureProvider<MePackageList> packagesProvider =
 /// yoksa boş durum. Paketler uygulamadan satılmaz.
 class PaketlerEkrani extends ConsumerWidget {
   /// Ekran.
-  const PaketlerEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -138,7 +138,7 @@ String gunAyMetni(String localDate, String today) {
 /// Kullanılabilir paket kartı (kum zemin).
 class PaketKarti extends StatelessWidget {
   /// Kart; [bugun] yıl karşılaştırması için.
-  const PaketKarti({required this.paket, required this.bugun, super.key});
+  const new({required this.paket, required this.bugun, super.key});
 
   /// Paket.
   final MePackage paket;
@@ -233,7 +233,7 @@ class PaketKarti extends StatelessWidget {
 /// pakette dilimler okunmaz hale geleceği için tek sürekli çubuk.
 class SeansCubugu extends StatelessWidget {
   /// Çubuk.
-  const SeansCubugu({required this.toplam, required this.kalan, super.key});
+  const new({required this.toplam, required this.kalan, super.key});
 
   /// Toplam seans.
   final int toplam;
@@ -287,7 +287,7 @@ class SeansCubugu extends StatelessWidget {
 }
 
 class _BitenSatir extends StatelessWidget {
-  const _BitenSatir({required this.paket, required this.bugun});
+  const new({required this.paket, required this.bugun});
 
   final MePackage paket;
   final String bugun;
@@ -341,7 +341,7 @@ class _BitenSatir extends StatelessWidget {
 }
 
 class _BilgiKarti extends StatelessWidget {
-  const _BilgiKarti(this.metin);
+  const new(this.metin);
 
   final String metin;
 

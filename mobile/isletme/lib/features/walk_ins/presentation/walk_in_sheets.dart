@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
@@ -21,7 +21,7 @@ Future<WalkInTicketView?> showWalkInAddSheet(
 /// önizlenmez; sunucunun atomik verdiği numara eklendikten sonra yazılır.
 class WalkInAddForm extends ConsumerStatefulWidget {
   /// Form.
-  const WalkInAddForm({required this.branchId, this.queue, super.key});
+  const new({required this.branchId, this.queue, super.key});
 
   /// Şube.
   final String branchId;
@@ -173,7 +173,7 @@ class _WalkInAddFormState extends ConsumerState<WalkInAddForm> {
 /// Hizmet ve personel çipleri (SiraEkle, "Başlat" eksik bilgi).
 class ServiceStaffChoice extends ConsumerWidget {
   /// Seçim.
-  const ServiceStaffChoice({
+  const new({
     required this.branchId,
     required this.serviceId,
     required this.staffId,
@@ -281,7 +281,7 @@ Future<WalkInStartChoice?> showWalkInStartSheet(
 );
 
 class _StartForm extends StatefulWidget {
-  const _StartForm({
+  const new({
     required this.branchId,
     required this.ticket,
     required this.askService,
@@ -334,9 +334,9 @@ class _StartFormState extends State<_StartForm> {
           tamGenislik: true,
           onPressed: serviceId == null || staffId == null
               ? null
-              : () => Navigator.of(
-                  context,
-                ).pop((serviceId: serviceId, staffId: staffId)),
+              : () =>
+                    Navigator.of(context)
+                        .pop((serviceId: serviceId, staffId: staffId)),
         ),
       ],
     );

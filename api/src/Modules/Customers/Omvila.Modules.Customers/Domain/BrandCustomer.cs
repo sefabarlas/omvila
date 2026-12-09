@@ -58,6 +58,17 @@ internal sealed class BrandCustomer
     /// </summary>
     public bool AppointmentSmsEnabled { get; private set; }
 
+    /// <summary>
+    /// Olağan ziyaret aralığı, gün (dilim 7, tekrar randevu): son ziyaretlerin gün farklarının ortancası; ziyaret azsa null.
+    /// Türetilmiştir: tamamlama ve birleştirmede randevu geçmişinden (Scheduling) yeniden hesaplanır.
+    /// </summary>
+    public int? UsualVisitIntervalDays { get; private set; }
+
+    /// <summary>Tekrar zamanı listesinde "Arandı" işaretinin anı; RebookCalledSnoozeDays boyunca listede görünmez.</summary>
+    public Instant? RebookCalledUtc { get; private set; }
+
+    public Guid? RebookCalledByUserId { get; private set; }
+
     public Instant CreatedUtc { get; private set; }
 
     /// <summary>"Kayıtları birleştir" ile arşivlendiyse kalan kart (alan-modeli.md § Birleştirme). Arşiv kartı listede görünmez.</summary>
@@ -161,6 +172,9 @@ internal sealed class BrandCustomer
         IsBlocked = false;
         BlockReason = null;
         AppointmentSmsEnabled = false;
+        UsualVisitIntervalDays = null;
+        RebookCalledUtc = null;
+        RebookCalledByUserId = null;
         AnonymizedUtc = now;
         return Result.Success();
     }
@@ -188,6 +202,18 @@ internal sealed class BrandCustomer
             FirstVisitOn = FirstVisitOn is { } first && first <= day ? first : day;
             LastVisitOn = LastVisitOn is { } last && last >= day ? last : day;
         }
+    }
+
+    /// <summary>Olağan ziyaret aralığını ziyaret günlerinden yeniden hesaplar (<see cref="UsualVisitInterval"/>).</summary>
+    /// <param name="recentVisitDays">Tamamlanan ziyaretlerin şube yerel günleri (en az son RebookIntervalSampleSize gün).</param>
+    public void RecomputeUsualVisitInterval(IEnumerable<LocalDate> recentVisitDays) =>
+        UsualVisitIntervalDays = UsualVisitInterval.Compute(recentVisitDays);
+
+    /// <summary>Tekrar zamanı listesinde "Arandı" (mesaj gönderilmez); süre her işaretlemede baştan başlar.</summary>
+    public void MarkRebookCalled(Guid? userId, Instant now)
+    {
+        RebookCalledUtc = now;
+        RebookCalledByUserId = userId;
     }
 
     private static LocalDate? Min(LocalDate? a, LocalDate? b) => a is null ? b : b is null ? a : LocalDate.Min(a.Value, b.Value);

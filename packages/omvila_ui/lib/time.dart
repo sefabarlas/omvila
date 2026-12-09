@@ -7,7 +7,6 @@ import 'package:timezone/timezone.dart' as tz;
 
 /// Enjekte edilen saat (backend IClock karşılığı; testte FixedClock).
 // Arayüz bilerek: uygulamalar Riverpod ile kendi saatini verebilir.
-// ignore: one_member_abstracts
 abstract interface class Clock {
   /// Şimdiki an (UTC).
   DateTime now();
@@ -16,7 +15,7 @@ abstract interface class Clock {
 /// Gerçek saat; uygulama kökünde bir kez verilir.
 final class SystemClock implements Clock {
   /// Gerçek saat.
-  const SystemClock();
+  const new();
 
   @override
   DateTime now() => DateTime.now().toUtc();
@@ -25,10 +24,10 @@ final class SystemClock implements Clock {
 /// Sabit saat (test ve önizleme).
 final class FixedClock implements Clock {
   /// [instant] UTC'ye çevrilerek saklanır.
-  FixedClock(DateTime instant) : _instant = instant.toUtc();
+  new(DateTime instant) : _instant = instant.toUtc();
 
   /// ISO 8601 metinden: `FixedClock.parse('2026-11-25T09:00:00Z')`.
-  FixedClock.parse(String instantUtc) : this(DateTime.parse(instantUtc));
+  new parse(String instantUtc) : this(DateTime.parse(instantUtc));
 
   final DateTime _instant;
 

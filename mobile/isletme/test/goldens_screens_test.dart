@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
@@ -45,9 +45,7 @@ void main() {
     int unread = 3,
   }) => [
     clockProvider.overrideWithValue(clock),
-    authControllerProvider.overrideWith(
-      () => FixedAuth(session(sessionJson)),
-    ),
+    authControllerProvider.overrideWith(() => FixedAuth(session(sessionJson))),
     // Sekme çubuğundaki okunmamış rozeti (sunucunun unreadCount'u).
     unreadNotificationCountProvider.overrideWith((ref) => unread),
   ];
@@ -167,9 +165,8 @@ void main() {
       (ref, id) => CustomerSummary.fromJson(customer),
     ),
     customerAppointmentsProvider.overrideWith(
-      (ref, id) => ManageListCustomerAppointments200Response.fromJson(
-        history,
-      ).items,
+      (ref, id) =>
+          ManageListCustomerAppointments200Response.fromJson(history).items,
     ),
     customerPackagesProvider.overrideWith(
       (ref, id) => withPackage
@@ -210,20 +207,16 @@ void main() {
     'Bildirimler',
     fileName: 'bildirimler',
     overrides: notifications(),
-    builder: (_) => const AppShell(
-      location: '/bildirimler',
-      child: NotificationsScreen(),
-    ),
+    builder: (_) =>
+        const AppShell(location: '/bildirimler', child: NotificationsScreen()),
   );
 
   screenGoldenTest(
     'Bildirimler boş',
     fileName: 'bildirimler_bos',
     overrides: notifications(empty: true),
-    builder: (_) => const AppShell(
-      location: '/bildirimler',
-      child: NotificationsScreen(),
-    ),
+    builder: (_) =>
+        const AppShell(location: '/bildirimler', child: NotificationsScreen()),
   );
 
   screenGoldenTest(
