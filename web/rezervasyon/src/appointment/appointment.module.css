@@ -448,6 +448,7 @@
   flex: none;
   place-items: center;
   box-sizing: border-box;
+
   /* Randevum.png: 28 px yuva, on yuva kart genişliğine sığar. */
   width: calc(var(--bosluk-6) + var(--bosluk-1));
   height: calc(var(--bosluk-6) + var(--bosluk-1));
