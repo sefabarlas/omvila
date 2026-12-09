@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Profil ve bildirim alt ekranlarının iskeleti (Odemelerim, Izinler,
@@ -8,7 +8,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// [alt] sabit alt alan ("Kaydet").
 class IcSayfa extends StatelessWidget {
   /// Sayfa.
-  const IcSayfa({
+  const new({
     required this.baslik,
     required this.children,
     this.aciklama,
@@ -109,7 +109,7 @@ enum GrupAyirici {
 /// Beyaz, yuvarlak köşeli grup kartı; satırlar arasında [ayirici].
 class GrupKarti extends StatelessWidget {
   /// Kart.
-  const GrupKarti({
+  const new({
     required this.children,
     this.ayirici = GrupAyirici.tam,
     super.key,
@@ -152,12 +152,7 @@ class GrupKarti extends StatelessWidget {
 /// Küçük durum çipi ("Az kaldı", "Bitti", "Salon onayı bekleniyor").
 class EtiketCipi extends StatelessWidget {
   /// Çip.
-  const EtiketCipi(
-    this.metin, {
-    required this.zemin,
-    required this.renk,
-    super.key,
-  });
+  const new(this.metin, {required this.zemin, required this.renk, super.key});
 
   /// Metin.
   final String metin;
@@ -193,13 +188,7 @@ class EtiketCipi extends StatelessWidget {
 /// Kare ikon kutusu (menü ve liste satırları).
 class IkonKutusu extends StatelessWidget {
   /// Kutu.
-  const IkonKutusu(
-    this.ikon, {
-    this.zemin,
-    this.renk,
-    this.boyut = 40,
-    super.key,
-  });
+  const new(this.ikon, {this.zemin, this.renk, this.boyut = 40, super.key});
 
   /// İkon.
   final IconData ikon;

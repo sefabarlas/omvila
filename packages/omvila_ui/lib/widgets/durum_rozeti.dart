@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
@@ -26,7 +26,7 @@ enum RandevuDurumu {
   /// Cancelled
   iptal('İptal');
 
-  const RandevuDurumu(this.etiket);
+  new(this.etiket);
 
   /// Sabit durum adı (AGENTS.md § 5).
   final String etiket;
@@ -50,7 +50,7 @@ enum RandevuDurumu {
 /// Durum yalnız renkle anlatılmaz, ad her zaman yazılır.
 class OmvilaDurumRozeti extends StatelessWidget {
   /// [durum] için rozet.
-  const OmvilaDurumRozeti({required this.durum, super.key});
+  const new({required this.durum, super.key});
 
   /// Gösterilen durum.
   final RandevuDurumu durum;

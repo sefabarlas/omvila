@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/booking/presentation/salon_secimi_ekrani.dart';
@@ -100,9 +100,7 @@ void main() {
     });
 
     testWidgets('boş', (tester) async {
-      await tester.pumpWidget(
-        screenApp(const SalonSecimiEkrani(), TestDeps()),
-      );
+      await tester.pumpWidget(screenApp(const SalonSecimiEkrani(), TestDeps()));
       await tester.pump();
       expect(find.text('Henüz bir salonunuz yok'), findsOneWidget);
       expect(find.text('Bağlantıyı yapıştır'), findsOneWidget);
@@ -138,9 +136,8 @@ void main() {
                   onPressed: () async {
                     final slug = await context.push<String>(Routes.qr);
                     if (context.mounted) {
-                      ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text('sonuc:$slug')));
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text('sonuc:$slug')));
                     }
                   },
                   child: const Text('aç'),

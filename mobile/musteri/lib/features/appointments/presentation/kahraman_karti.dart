@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.dart';
@@ -12,7 +12,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// saat, salon, hizmet/personel/şube; "Yol tarifi" ve "Takvime ekle".
 class KahramanKarti extends ConsumerWidget {
   /// Kart.
-  const KahramanKarti({
+  const new({
     required this.randevu,
     required this.clock,
     this.onTap,
@@ -40,10 +40,8 @@ class KahramanKarti extends ConsumerWidget {
           .read(externalActionsProvider)
           .openUrl(
             directionsUrl(
-              address: ozetSatiri([
-                branch.addressLine,
-                branch.district,
-              ]).replaceAll(' · ', ', '),
+              address: ozetSatiri([branch.addressLine, branch.district])
+                  .replaceAll(' · ', ', '),
               latitude: branch.latitude,
               longitude: branch.longitude,
               platform: platform,
@@ -176,7 +174,7 @@ class KahramanKarti extends ConsumerWidget {
 }
 
 class _KartButonu extends StatelessWidget {
-  const _KartButonu({
+  const new({
     required this.etiket,
     required this.ikon,
     required this.zemin,

@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 /// içindeki `Spacer` ana eylemi alta iter.
 class FullHeightScroll extends StatelessWidget {
   /// Gövde.
-  const FullHeightScroll({required this.child, super.key});
+  const new({required this.child, super.key});
 
   /// İçerik (genellikle `Column`).
   final Widget child;

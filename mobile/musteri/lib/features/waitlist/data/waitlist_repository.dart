@@ -29,7 +29,7 @@ abstract interface class WaitlistRepository {
 /// Üretilmiş istemciyle.
 final class ApiWaitlistRepository implements WaitlistRepository {
   /// [api] müşteri jetonuyla.
-  const ApiWaitlistRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;

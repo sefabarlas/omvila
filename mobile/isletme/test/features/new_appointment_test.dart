@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -56,9 +56,8 @@ void main() {
     if (viaRoute) {
       // Salt okunurda Bugün'deki "+ Randevu" pasif; form adresle açılır.
       unawaited(
-        GoRouter.of(
-          tester.element(find.byType(TodayScreen)),
-        ).push(Routes.newAppointment),
+        GoRouter.of(tester.element(find.byType(TodayScreen)))
+            .push(Routes.newAppointment),
       );
     } else {
       await tester.tap(find.text('Randevu'));

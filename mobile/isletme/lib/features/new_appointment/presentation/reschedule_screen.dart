@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
@@ -20,7 +20,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// Değişirse true ile kapanır.
 class RescheduleScreen extends ConsumerStatefulWidget {
   /// Değiştir.
-  const RescheduleScreen({required this.appointmentId, super.key});
+  const new({required this.appointmentId, super.key});
 
   /// Randevu.
   final String appointmentId;
@@ -187,10 +187,7 @@ class _RescheduleScreenState extends ConsumerState<RescheduleScreen> {
             title: const Text('Müşteriye bildir'),
           ),
           if (_error != null)
-            Text(
-              _error!,
-              style: OmvilaYazi.ikincil.copyWith(color: r.hata),
-            ),
+            Text(_error!, style: OmvilaYazi.ikincil.copyWith(color: r.hata)),
           const SizedBox(height: OmvilaBosluk.bosluk3),
           OmvilaButon(
             etiket: 'Saati değiştir',

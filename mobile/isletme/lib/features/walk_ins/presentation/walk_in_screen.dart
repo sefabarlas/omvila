@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
@@ -16,7 +16,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// İzin walkin.manage (personel dahil). Numara her gün 1'den.
 class WalkInScreen extends ConsumerWidget {
   /// Sıra.
-  const WalkInScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -142,7 +142,7 @@ String ticketDetail(WalkInTicketView t) {
 }
 
 class _QueueContent extends ConsumerWidget {
-  const _QueueContent({required this.queue, required this.branchId});
+  const new({required this.queue, required this.branchId});
 
   final WalkInQueue queue;
   final String branchId;
@@ -204,7 +204,7 @@ class _QueueContent extends ConsumerWidget {
 }
 
 class _TicketCard extends ConsumerStatefulWidget {
-  const _TicketCard({
+  const new({
     required this.ticket,
     required this.detail,
     required this.highlighted,
@@ -367,7 +367,7 @@ class _TicketCardState extends ConsumerState<_TicketCard> {
 /// "YENİ GELEN İÇİN ~35 dk tahmini bekleme" (Sira tasarımı): yükseltilmiş
 /// yüzeyde büyük değer, küçük birim ve alt satır. Süre sunucunun tahmini.
 class _WaitTile extends StatelessWidget {
-  const _WaitTile({required this.minutes});
+  const new({required this.minutes});
 
   final int? minutes;
 

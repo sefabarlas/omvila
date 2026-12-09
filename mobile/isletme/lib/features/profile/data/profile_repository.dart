@@ -117,7 +117,7 @@ final uploadBrandLogoProvider = Provider<Future<Brand> Function(PickedImage)>(
   (ref) => (image) async {
     final api = ref.read(apiProvider).getManageBrandApi();
     final brand = await _call(api.manageGetBrand);
-    return _call(
+    return await _call(
       () => api.manageUploadBrandLogo(
         ifMatch: ifMatch(brand.version),
         logo: multipartImage(image),
@@ -132,7 +132,7 @@ final deleteBrandLogoProvider = Provider<Future<Brand> Function()>(
   (ref) => () async {
     final api = ref.read(apiProvider).getManageBrandApi();
     final brand = await _call(api.manageGetBrand);
-    return _call(
+    return await _call(
       () => api.manageDeleteBrandLogo(ifMatch: ifMatch(brand.version)),
     );
   },

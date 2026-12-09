@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
@@ -40,9 +40,7 @@ void main() {
     Map<String, Object?> sessionJson = ownerSessionJson,
   }) => [
     clockProvider.overrideWithValue(clock),
-    authControllerProvider.overrideWith(
-      () => FixedAuth(session(sessionJson)),
-    ),
+    authControllerProvider.overrideWith(() => FixedAuth(session(sessionJson))),
     // Sekme çubuğundaki okunmamış rozeti (tasarımda 3).
     unreadNotificationCountProvider.overrideWith((ref) => 3),
     pushPromptProvider.overrideWith(
@@ -51,9 +49,7 @@ void main() {
     todayProvider.overrideWith(
       (ref) => TodaySnapshot(today: today(json), fetchedAt: clock.now()),
     ),
-    bookingUrlProvider.overrideWith(
-      (ref) => bookingPageJson['url']! as String,
-    ),
+    bookingUrlProvider.overrideWith((ref) => bookingPageJson['url']! as String),
   ];
 
   screenGoldenTest(
@@ -103,10 +99,7 @@ void main() {
   screenGoldenTest(
     'Bugün bildirim kapalı',
     fileName: 'bugun_bildirim_kapali',
-    overrides: todayOverrides(
-      todayJson(),
-      permission: PushPermission.denied,
-    ),
+    overrides: todayOverrides(todayJson(), permission: PushPermission.denied),
     builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
   );
 
@@ -123,20 +116,17 @@ void main() {
     builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
   );
 
-  List<Override> base({Map<String, Object?> sessionJson = ownerSessionJson}) =>
-      [
-        clockProvider.overrideWithValue(clock),
-        authControllerProvider.overrideWith(
-          () => FixedAuth(session(sessionJson)),
-        ),
-        unreadNotificationCountProvider.overrideWith((ref) => 3),
-      ];
+  List<Override> base({
+    Map<String, Object?> sessionJson = ownerSessionJson,
+  }) => [
+    clockProvider.overrideWithValue(clock),
+    authControllerProvider.overrideWith(() => FixedAuth(session(sessionJson))),
+    unreadNotificationCountProvider.overrideWith((ref) => 3),
+  ];
 
   List<Override> calendarOverrides(Map<String, Object?> json) => [
     ...base(),
-    calendarProvider.overrideWith(
-      (ref, range) => CalendarView.fromJson(json),
-    ),
+    calendarProvider.overrideWith((ref, range) => CalendarView.fromJson(json)),
   ];
 
   screenGoldenTest(
@@ -223,10 +213,7 @@ void main() {
         appointment: AppointmentDetail.fromJson(checkedInJson()),
         // Tasarımdaki seçenekler (RandevuIslem); "Gelmedi işaretini geri
         // al" yalnız NoShow randevuda görünür (T-109 (5)).
-        actions: const [
-          AppointmentAction.reschedule,
-          AppointmentAction.cancel,
-        ],
+        actions: const [AppointmentAction.reschedule, AppointmentAction.cancel],
       ),
     ),
   );

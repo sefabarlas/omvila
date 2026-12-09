@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/notifications/presentation/bildirimler_ekrani.dart';
@@ -227,10 +227,10 @@ void main() {
       expect(body.preferences.serviceIds, ['kesim']);
       expect(body.preferences.preferredStaffId, 'defne');
       expect(body.preferences.acceptOtherStaff, isTrue);
-      expect(
-        body.preferences.dates.map(localDateOf),
-        ['2026-11-26', '2026-11-27'],
-      );
+      expect(body.preferences.dates.map(localDateOf), [
+        '2026-11-26',
+        '2026-11-27',
+      ]);
       expect(body.preferences.timeWindows, [WaitlistTimeWindow.afternoon]);
       expect(find.text('Bekleme listesine katılın'), findsNothing);
     });
@@ -244,9 +244,7 @@ void main() {
       expect(find.text('Bekleme listesine katılın'), findsOneWidget);
     });
 
-    testWidgets('online randevu kapalıysa "Salonu ara" kutusu', (
-      tester,
-    ) async {
+    testWidgets('online randevu kapalıysa "Salonu ara" kutusu', (tester) async {
       await open(
         tester,
         deps(

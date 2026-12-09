@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
 import '../helpers/fake_api.dart';
@@ -31,11 +31,7 @@ void main() {
     'Bildirimler',
     settle: settle,
     setup: (api) => api
-      ..on(
-        'GET',
-        path,
-        list ?? (_) => FakeResponse(200, notificationsJson()),
-      )
+      ..on('GET', path, list ?? (_) => FakeResponse(200, notificationsJson()))
       ..reply('POST', readPath, {'unreadCount': 0})
       ..reply('GET', pendingPath, pendingDetailJson),
   );
@@ -113,10 +109,8 @@ void main() {
     var unread = 3;
     final h = await open(
       tester,
-      list: (r) => FakeResponse(200, {
-        ...notificationsJson(),
-        'unreadCount': unread,
-      }),
+      list: (r) =>
+          FakeResponse(200, {...notificationsJson(), 'unreadCount': unread}),
     );
     expect(find.bySemanticsLabel('Bildirimler, 3 okunmamış'), findsOneWidget);
     expect(
@@ -195,11 +189,7 @@ void main() {
     tester,
   ) async {
     final h = await open(tester);
-    h.api.reply(
-      'GET',
-      '/api/v1/manage/appointments/$depositId',
-      depositJson(),
-    );
+    h.api.reply('GET', '/api/v1/manage/appointments/$depositId', depositJson());
     await tester.tap(find.text('Kapora bekleniyor'));
     await tester.pumpAndSettle();
     expect(h.api.to('POST', readPath).single.body, {

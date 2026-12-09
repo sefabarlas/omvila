@@ -367,10 +367,7 @@ Map<String, Object?> commissionJson() => {
       'appointmentId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6d05',
     },
   ],
-  'nextAccrual': {
-    'appointmentId': checkedInId,
-    'customerName': 'Selin Öztürk',
-  },
+  'nextAccrual': {'appointmentId': checkedInId, 'customerName': 'Selin Öztürk'},
 };
 
 /// Kişisel bildirim tercihleri (sözleşme örneği).

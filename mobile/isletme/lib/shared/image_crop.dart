@@ -60,7 +60,7 @@ Offset centeredCropOffset(Size source, double scale, double side) => Offset(
 /// Kırpmanın çıktısı: kare kenarı ve resmin çıktıdaki yeri.
 class CropPlan {
   /// Plan.
-  const CropPlan({
+  const new({
     required this.outputSide,
     required this.imageRect,
     required this.contentSide,
@@ -116,7 +116,7 @@ CropPlan planCrop({
 /// Görseli çözer ve kırpılmış hâlini kodlar (testte sahte).
 class ImageCropper {
   /// Çözücü.
-  const ImageCropper();
+  const new();
 
   /// Dosyayı çözer (EXIF yönü dart:ui'da uygulanır).
   Future<ui.Image> decode(Uint8List bytes) async {

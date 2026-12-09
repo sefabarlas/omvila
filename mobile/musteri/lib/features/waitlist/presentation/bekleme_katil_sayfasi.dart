@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevu_sayfalari.dart';
@@ -33,7 +33,7 @@ Future<bool?> beklemeKatilGoster(BuildContext context) =>
 /// jetonuyla). Tutma süresi sözleşmede olmadığı için sayı yazılmaz.
 class BeklemeKatilSayfasi extends ConsumerStatefulWidget {
   /// Sayfa.
-  const BeklemeKatilSayfasi({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<BeklemeKatilSayfasi> createState() =>
