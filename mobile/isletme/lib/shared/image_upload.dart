@@ -9,7 +9,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// T-160). İçerik günlüğe yazılmaz.
 class PickedImage {
   /// Görsel.
-  const PickedImage({required this.bytes, required this.name});
+  const new({required this.bytes, required this.name});
 
   /// Dosya içeriği.
   final Uint8List bytes;
@@ -75,9 +75,8 @@ enum ImageKind {
 ImageKind? imageKindOf(Uint8List bytes) {
   const png = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
   if (bytes.length >= png.length &&
-      [
-        for (var i = 0; i < png.length; i++) bytes[i] == png[i],
-      ].every((b) => b)) {
+      [for (var i = 0; i < png.length; i++) bytes[i] == png[i]]
+          .every((b) => b)) {
     return ImageKind.png;
   }
 

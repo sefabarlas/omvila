@@ -8,6 +8,7 @@ import 'package:omvila_api/src/model/public_appointment_brand.dart';
 import 'package:omvila_api/src/model/money.dart';
 import 'package:omvila_api/src/model/appointment_status.dart';
 import 'package:omvila_api/src/model/public_appointment_items_inner.dart';
+import 'package:omvila_api/src/model/loyalty_card_progress.dart';
 import 'package:omvila_api/src/model/public_appointment_cancellation.dart';
 import 'package:omvila_api/src/model/public_appointment_deposit.dart';
 import 'package:omvila_api/src/model/display_status.dart';
@@ -29,6 +30,8 @@ part 'public_appointment.g.dart';
 class PublicAppointment {
   /// Returns a new [PublicAppointment] instance.
   PublicAppointment({
+
+     this.loyaltyCard,
 
     required  this.id,
 
@@ -74,6 +77,19 @@ class PublicAppointment {
 
     required  this.version,
   });
+
+      /// Randevum \"Sadakat kartınız 7/10\" (C6). Markanın kuralı kapalıysa veya tanımlı değilse null
+  @JsonKey(
+    
+    name: r'loyaltyCard',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final LoyaltyCardProgress? loyaltyCard;
+
+
 
   @JsonKey(
     
@@ -347,6 +363,7 @@ class PublicAppointment {
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is PublicAppointment &&
+      other.loyaltyCard == loyaltyCard &&
       other.id == id &&
       other.accessCode == accessCode &&
       other.manageUrl == manageUrl &&
@@ -372,6 +389,7 @@ class PublicAppointment {
 
     @override
     int get hashCode =>
+        (loyaltyCard == null ? 0 : loyaltyCard.hashCode) +
         id.hashCode +
         accessCode.hashCode +
         manageUrl.hashCode +

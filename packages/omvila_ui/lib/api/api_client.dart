@@ -83,11 +83,7 @@ OmvilaApi createOmvilaApi(Dio dio) =>
 /// Jeton, Idempotency-Key ve tekrar deneme interceptor'ı.
 class OmvilaInterceptor extends Interceptor {
   /// [dio] tekrar denemede kullanılır (aynı interceptor'lardan geçer).
-  OmvilaInterceptor({
-    required this.dio,
-    required this.idempotencyKey,
-    this.session,
-  });
+  new({required this.dio, required this.idempotencyKey, this.session});
 
   /// Tekrar denemede kullanılan Dio.
   final Dio dio;

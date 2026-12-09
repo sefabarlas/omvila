@@ -76,15 +76,11 @@ void main() {
         ..signIn();
       h.api
         ..reply('GET', '/api/v1/manage/today', todayJson())
-        ..reply(
-          'POST',
-          devicesPath,
-          {
-            'deviceId': '01936f0e-0000-7000-8000-0000000000d1',
-            'platform': 'Android',
-            'lastSeenUtc': '2026-11-25T09:10:00Z',
-          },
-        );
+        ..reply('POST', devicesPath, {
+          'deviceId': '01936f0e-0000-7000-8000-0000000000d1',
+          'platform': 'Android',
+          'lastSeenUtc': '2026-11-25T09:10:00Z',
+        });
       return h;
     }
 

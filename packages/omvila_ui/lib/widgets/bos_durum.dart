@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 import 'package:omvila_ui/widgets/buton.dart';
 
@@ -20,7 +20,7 @@ enum BosDurumIkonTonu {
 /// dolacağını anlatan cümle, varsa tek eylem. Sahte sayı veya rozet yok.
 class OmvilaBosDurum extends StatelessWidget {
   /// Boş durum.
-  const OmvilaBosDurum({
+  const new({
     required this.ikon,
     required this.baslik,
     required this.aciklama,

@@ -13,7 +13,7 @@ typedef TokenRefresher = Future<TokenPair> Function(String refreshToken);
 /// ve [onSignedOut] çağrılır (uygulama girişe döner).
 final class CustomerSession implements AuthSession {
   /// Oturum.
-  CustomerSession({required this.store, required this.refresher});
+  new({required this.store, required this.refresher});
 
   static const _accessKey = 'me.accessToken';
   static const _refreshKey = 'me.refreshToken';

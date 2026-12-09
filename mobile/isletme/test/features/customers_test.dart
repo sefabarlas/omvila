@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart'
     show appointmentStaffLabel;
@@ -111,9 +111,7 @@ void main() {
     expect(find.textContaining('müşteri ·'), findsNothing);
   });
 
-  testWidgets('arama ve süzgeç; sonuç yoksa Filtreyi temizle', (
-    tester,
-  ) async {
+  testWidgets('arama ve süzgeç; sonuç yoksa Filtreyi temizle', (tester) async {
     final h = await openList(
       tester,
       list: (r) => FakeResponse(
@@ -215,9 +213,7 @@ void main() {
     expect(find.text('ZİYARET'), findsOneWidget);
   });
 
-  testWidgets('Müşteri ekle: kayıtlı numarada Mevcut kartı aç', (
-    tester,
-  ) async {
+  testWidgets('Müşteri ekle: kayıtlı numarada Mevcut kartı aç', (tester) async {
     final h = await openList(tester);
     h.api.reply('POST', listPath, {
       'code': 'phone_already_exists',
@@ -448,10 +444,7 @@ void main() {
     final h = await openList(tester, session: staffSessionJson);
     h.api.reply('POST', '$selinPath/reveal-phone', {'phone': '+905321234521'});
     await search(tester, '4521');
-    expect(
-      h.api.to('GET', listPath).last.options.queryParameters['q'],
-      '4521',
-    );
+    expect(h.api.to('GET', listPath).last.options.queryParameters['q'], '4521');
     await tester.tap(find.text('Selin Öztürk'));
     await tester.pumpAndSettle();
 

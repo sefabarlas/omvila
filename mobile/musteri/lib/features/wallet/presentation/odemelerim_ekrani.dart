@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.dart';
@@ -12,7 +12,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 @immutable
 class PaymentList {
   /// Liste.
-  const PaymentList(this.items, this.nextCursor, {this.loadingMore = false});
+  const new(this.items, this.nextCursor, {this.loadingMore = false});
 
   /// Satırlar (yeniden eskiye).
   final List<MePaymentRow> items;
@@ -76,6 +76,7 @@ String yontemMetni(PaymentMethod method) => switch (method) {
   PaymentMethod.card => 'Kartla, salonda',
   PaymentMethod.transfer => 'Havale',
   PaymentMethod.packageRedemption => 'Paketten',
+  PaymentMethod.loyaltyReward => 'Hediye',
   PaymentMethod.unknownDefaultOpenApi => '',
 };
 
@@ -88,7 +89,7 @@ String kisaGun(String localDate) =>
 /// başlıkları kaydın saat diliminde.
 class OdemelerimEkrani extends ConsumerWidget {
   /// Ekran.
-  const OdemelerimEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -139,9 +140,10 @@ class OdemelerimEkrani extends ConsumerWidget {
       final m = formatDate(day, DateStyle.monthYear);
       if (m != month) {
         month = m;
-        final thisYear = branchToday(clock, p.timeZone).startsWith(
-          day.substring(0, 4),
-        );
+        final thisYear = branchToday(
+          clock,
+          p.timeZone,
+        ).startsWith(day.substring(0, 4));
         widgets.add(
           Padding(
             padding: const EdgeInsets.only(
@@ -194,7 +196,7 @@ class OdemelerimEkrani extends ConsumerWidget {
 /// Ödeme satırı: salon, tutar, ne · gün · yöntem, kapora ve iade çipi.
 class OdemeSatiri extends StatelessWidget {
   /// Satır.
-  const OdemeSatiri({required this.odeme, super.key});
+  const new({required this.odeme, super.key});
 
   /// Kayıt.
   final MePaymentRow odeme;

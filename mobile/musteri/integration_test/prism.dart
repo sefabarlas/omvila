@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/config.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/auth/data/auth_repository.dart';
@@ -93,18 +93,14 @@ Map<String, Object?> _days() => {
   'timeZone': 'Europe/Istanbul',
   'days': [
     for (var day = 24; day <= 30; day++)
-      {
-        'date': '2026-11-$day',
-        'hasAvailability': day >= 25 && day <= 27,
-      },
+      {'date': '2026-11-$day', 'hasAvailability': day >= 25 && day <= 27},
   ],
 };
 
 Map<String, Object?> _slots(String date) {
   Map<String, Object?> slot(int hour) {
-    final start = DateTime.parse('${date}T00:00:00Z').add(
-      Duration(hours: hour - 3, minutes: 30),
-    );
+    final start = DateTime.parse('${date}T00:00:00Z')
+        .add(Duration(hours: hour - 3, minutes: 30));
     return {
       'startUtc': start.toIso8601String(),
       'localTime': '$hour:30'.padLeft(5, '0'),

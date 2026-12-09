@@ -16,7 +16,7 @@ abstract interface class KeyValueStore {
 /// `flutter_secure_storage` (iOS Keychain, Android şifreli depo).
 final class SecureKeyValueStore implements KeyValueStore {
   /// Güvenli depo.
-  const SecureKeyValueStore([this._storage = const FlutterSecureStorage()]);
+  const new([this._storage = const FlutterSecureStorage()]);
 
   final FlutterSecureStorage _storage;
 

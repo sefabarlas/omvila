@@ -51,6 +51,8 @@ public static class ErrorCodes
 
     public const string PackageSessionUnavailable = "package_session_unavailable";
 
+    public const string LoyaltyRewardUnavailable = "loyalty_reward_unavailable";
+
     public const string CashDayAlreadyClosed = "cash_day_already_closed";
 
     public const string OutsideWorkingHours = "outside_working_hours";
@@ -118,6 +120,7 @@ public static class ErrorCodes
         DepositReminderAlreadySent,
         PaymentTotalMismatch,
         PackageSessionUnavailable,
+        LoyaltyRewardUnavailable,
         CashDayAlreadyClosed,
         OutsideWorkingHours,
         StaffOnTimeOff,

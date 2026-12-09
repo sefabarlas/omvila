@@ -8,7 +8,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 @immutable
 class HomeData {
   /// Veri.
-  const HomeData({
+  const new({
     required this.firstName,
     required this.upcoming,
     required this.last,
@@ -84,7 +84,7 @@ abstract interface class AppointmentsRepository {
 /// Üretilmiş istemciyle.
 final class ApiAppointmentsRepository implements AppointmentsRepository {
   /// [api] müşteri jetonuyla.
-  const ApiAppointmentsRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;
@@ -266,31 +266,28 @@ final class ApiAppointmentsRepository implements AppointmentsRepository {
   });
 
   @override
-  Future<void> submitReview(
-    ReviewTarget target,
-    int rating,
-    String? comment,
-  ) => apiCall(() async {
-    final code = target.accessCode;
-    if (code != null) {
-      await api.getPublicReviewApi().publicCreateReview(
-        idempotencyKey: newIdempotencyKey(),
-        accessCode: code,
-        publicReviewCreate: PublicReviewCreate(
-          rating: rating,
-          comment: comment,
-        ),
-      );
-      return;
-    }
+  Future<void> submitReview(ReviewTarget target, int rating, String? comment) =>
+      apiCall(() async {
+        final code = target.accessCode;
+        if (code != null) {
+          await api.getPublicReviewApi().publicCreateReview(
+            idempotencyKey: newIdempotencyKey(),
+            accessCode: code,
+            publicReviewCreate: PublicReviewCreate(
+              rating: rating,
+              comment: comment,
+            ),
+          );
+          return;
+        }
 
-    await api.getMeAppointmentsApi().meCreateReview(
-      idempotencyKey: newIdempotencyKey(),
-      meReviewCreate: MeReviewCreate(
-        appointmentId: target.appointmentId!,
-        rating: rating,
-        comment: comment,
-      ),
-    );
-  });
+        await api.getMeAppointmentsApi().meCreateReview(
+          idempotencyKey: newIdempotencyKey(),
+          meReviewCreate: MeReviewCreate(
+            appointmentId: target.appointmentId!,
+            rating: rating,
+            comment: comment,
+          ),
+        );
+      });
 }

@@ -78,9 +78,7 @@ void main() {
     return (deps, container);
   }
 
-  testWidgets('açılışta jeton kaydedilir, yenilenince yeniden', (
-    tester,
-  ) async {
+  testWidgets('açılışta jeton kaydedilir, yenilenince yeniden', (tester) async {
     final (deps, _) = await start(tester);
     expect(deps.device.tokens, [token]);
 
@@ -90,10 +88,7 @@ void main() {
   });
 
   testWidgets('izin yoksa kayıt yapılmaz', (tester) async {
-    final (denied, _) = await start(
-      tester,
-      permission: PushPermission.denied,
-    );
+    final (denied, _) = await start(tester, permission: PushPermission.denied);
     expect(denied.device.tokens, isEmpty);
   });
 

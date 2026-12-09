@@ -13,7 +13,7 @@ abstract interface class NotificationsRepository {
 /// Üretilmiş istemciyle.
 final class ApiNotificationsRepository implements NotificationsRepository {
   /// [api] müşteri jetonuyla.
-  const ApiNotificationsRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;

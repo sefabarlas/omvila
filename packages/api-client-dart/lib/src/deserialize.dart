@@ -111,6 +111,9 @@ import 'package:omvila_api/src/model/customer_import_commit_request.dart';
 import 'package:omvila_api/src/model/customer_import_preview.dart';
 import 'package:omvila_api/src/model/customer_import_result.dart';
 import 'package:omvila_api/src/model/customer_import_row_error.dart';
+import 'package:omvila_api/src/model/customer_loyalty_card.dart';
+import 'package:omvila_api/src/model/customer_loyalty_card_program.dart';
+import 'package:omvila_api/src/model/customer_loyalty_reward.dart';
 import 'package:omvila_api/src/model/customer_merge_request.dart';
 import 'package:omvila_api/src/model/customer_package.dart';
 import 'package:omvila_api/src/model/customer_package_item_view.dart';
@@ -141,6 +144,13 @@ import 'package:omvila_api/src/model/google_calendar_connect_url.dart';
 import 'package:omvila_api/src/model/google_calendar_connection.dart';
 import 'package:omvila_api/src/model/in_app_notification.dart';
 import 'package:omvila_api/src/model/in_app_notification_page.dart';
+import 'package:omvila_api/src/model/loyalty_adjustment_request.dart';
+import 'package:omvila_api/src/model/loyalty_card_progress.dart';
+import 'package:omvila_api/src/model/loyalty_program.dart';
+import 'package:omvila_api/src/model/loyalty_program_reward_service.dart';
+import 'package:omvila_api/src/model/loyalty_program_update.dart';
+import 'package:omvila_api/src/model/loyalty_reward_redemption_request.dart';
+import 'package:omvila_api/src/model/loyalty_reward_summary.dart';
 import 'package:omvila_api/src/model/manage_appointment_create.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_deposit.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_items_inner.dart';
@@ -200,6 +210,7 @@ import 'package:omvila_api/src/model/me_brand_ref.dart';
 import 'package:omvila_api/src/model/me_consent.dart';
 import 'package:omvila_api/src/model/me_consent_list.dart';
 import 'package:omvila_api/src/model/me_logout_request.dart';
+import 'package:omvila_api/src/model/me_loyalty_card.dart';
 import 'package:omvila_api/src/model/me_marketing_consent_update.dart';
 import 'package:omvila_api/src/model/me_notification.dart';
 import 'package:omvila_api/src/model/me_notification_page.dart';
@@ -636,6 +647,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CustomerImportResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerImportRowError':
           return CustomerImportRowError.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerLoyaltyCard':
+          return CustomerLoyaltyCard.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerLoyaltyCardProgram':
+          return CustomerLoyaltyCardProgram.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerLoyaltyReward':
+          return CustomerLoyaltyReward.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerMergeRequest':
           return CustomerMergeRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerNotificationEvent':
@@ -723,6 +740,23 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'IndustryCode':
           
           
+        case 'LoyaltyAdjustmentRequest':
+          return LoyaltyAdjustmentRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LoyaltyCardProgress':
+          return LoyaltyCardProgress.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LoyaltyEligibleScope':
+          
+          
+        case 'LoyaltyProgram':
+          return LoyaltyProgram.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LoyaltyProgramRewardService':
+          return LoyaltyProgramRewardService.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LoyaltyProgramUpdate':
+          return LoyaltyProgramUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LoyaltyRewardRedemptionRequest':
+          return LoyaltyRewardRedemptionRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'LoyaltyRewardSummary':
+          return LoyaltyRewardSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreate':
           return ManageAppointmentCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreateDeposit':
@@ -847,6 +881,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'MeLogoutRequest':
           return MeLogoutRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MeLoyaltyCard':
+          return MeLoyaltyCard.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MeMarketingConsentUpdate':
           return MeMarketingConsentUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MeNotification':

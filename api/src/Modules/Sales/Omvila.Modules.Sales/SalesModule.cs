@@ -78,6 +78,7 @@ public static class SalesModule
         Features.Me.MeWalletEndpoints.Map(app);
         CommissionEndpoints.Map(app);
         Features.Reports.ReportEndpoints.Map(app);
+        Features.Loyalty.LoyaltyProgramEndpoints.Map(app);
         return app;
     }
 }

@@ -11,6 +11,8 @@ abstract class _$MePackageListCWProxy {
 
   MePackageList items(List<MePackage> items);
 
+  MePackageList loyaltyCards(List<MeLoyaltyCard>? loyaltyCards);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `MePackageList(...).copyWith.fieldName(value)`.
@@ -19,7 +21,11 @@ abstract class _$MePackageListCWProxy {
   /// ```dart
   /// MePackageList(...).copyWith(id: 12, name: "My name")
   /// ```
-  MePackageList call({int activeCount, List<MePackage> items});
+  MePackageList call({
+    int activeCount,
+    List<MePackage> items,
+    List<MeLoyaltyCard>? loyaltyCards,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -35,6 +41,10 @@ class _$MePackageListCWProxyImpl implements _$MePackageListCWProxy {
   @override
   MePackageList items(List<MePackage> items) => call(items: items);
 
+  @override
+  MePackageList loyaltyCards(List<MeLoyaltyCard>? loyaltyCards) =>
+      call(loyaltyCards: loyaltyCards);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `MePackageList(...).copyWith.fieldName(value)`.
@@ -47,6 +57,7 @@ class _$MePackageListCWProxyImpl implements _$MePackageListCWProxy {
   MePackageList call({
     Object? activeCount = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
+    Object? loyaltyCards = const $CopyWithPlaceholder(),
   }) {
     return MePackageList(
       activeCount:
@@ -58,6 +69,10 @@ class _$MePackageListCWProxyImpl implements _$MePackageListCWProxy {
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
           : items as List<MePackage>,
+      loyaltyCards: loyaltyCards == const $CopyWithPlaceholder()
+          ? _value.loyaltyCards
+          // ignore: cast_nullable_to_non_nullable
+          : loyaltyCards as List<MeLoyaltyCard>?,
     );
   }
 }
@@ -84,6 +99,12 @@ MePackageList _$MePackageListFromJson(Map<String, dynamic> json) =>
               .map((e) => MePackage.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
+        loyaltyCards: $checkedConvert(
+          'loyaltyCards',
+          (v) => (v as List<dynamic>?)
+              ?.map((e) => MeLoyaltyCard.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        ),
       );
       return val;
     });
@@ -92,4 +113,5 @@ Map<String, dynamic> _$MePackageListToJson(MePackageList instance) =>
     <String, dynamic>{
       'activeCount': instance.activeCount,
       'items': instance.items.map((e) => e.toJson()).toList(),
+      'loyaltyCards': ?instance.loyaltyCards?.map((e) => e.toJson()).toList(),
     };

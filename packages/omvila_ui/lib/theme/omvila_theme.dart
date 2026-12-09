@@ -1,14 +1,14 @@
 // Üretildi: pnpm --filter @omvila/design-tokens build. Elle düzenlemeyin; kaynak
 // packages/design-tokens/src/tokens.mobil.json. Renkler yalnız semantik adlarla açılır.
-// ignore_for_file: lines_longer_than_80_chars, sort_constructors_first
+// ignore_for_file: lines_longer_than_80_chars
 // dart format off
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Semantik renkler. Kullanım: `context.omvilaRenkler.marka`.
 @immutable
 class OmvilaRenkler extends ThemeExtension<OmvilaRenkler> {
   /// Temalar için `acik` ve `koyu` sabitlerini kullanın.
-  const OmvilaRenkler({
+  const new({
     required this.zemin,
     required this.zeminYukseltilmis,
     required this.zeminIkincil,
@@ -657,7 +657,7 @@ class OmvilaRenkler extends ThemeExtension<OmvilaRenkler> {
 @immutable
 class OmvilaGolgeler extends ThemeExtension<OmvilaGolgeler> {
   /// Temalar için `acik` ve `koyu` sabitlerini kullanın.
-  const OmvilaGolgeler({
+  const new({
     required this.golgeSm,
     required this.golgeMd,
     required this.golgeLg,

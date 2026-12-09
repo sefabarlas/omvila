@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
@@ -52,11 +52,7 @@ List<AppointmentAction> availableActions(
 /// "…" alt sayfası (RandevuIslem). Seçilen eylemi döner.
 class ActionsSheet extends StatelessWidget {
   /// Alt sayfa.
-  const ActionsSheet({
-    required this.appointment,
-    required this.actions,
-    super.key,
-  });
+  const new({required this.appointment, required this.actions, super.key});
 
   /// Randevu.
   final AppointmentDetail appointment;
@@ -118,7 +114,7 @@ class ActionsSheet extends StatelessWidget {
 }
 
 class _ActionTile extends StatelessWidget {
-  const _ActionTile({
+  const new({
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -166,9 +162,7 @@ class _ActionTile extends StatelessWidget {
                     ),
                     Text(
                       subtitle,
-                      style: OmvilaYazi.ikincil.copyWith(
-                        color: r.metinIkincil,
-                      ),
+                      style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                     ),
                   ],
                 ),
@@ -185,7 +179,7 @@ class _ActionTile extends StatelessWidget {
 /// listesine aç, tekrarlayan randevuda kapsam. İptal edilirse true döner.
 class CancelSheet extends ConsumerStatefulWidget {
   /// Alt sayfa.
-  const CancelSheet({required this.appointment, super.key});
+  const new({required this.appointment, super.key});
 
   /// Randevu.
   final AppointmentDetail appointment;

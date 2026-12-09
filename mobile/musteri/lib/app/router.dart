@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/features/appointments/presentation/basari_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/degerlendir_ekrani.dart';
@@ -381,7 +381,7 @@ String? _redirect(Ref ref, GoRouterState state) {
 @immutable
 class GirisKodArgs {
   /// Bilgi.
-  const GirisKodArgs({required this.phone, required this.challenge});
+  const new({required this.phone, required this.challenge});
 
   /// E.164 telefon (yeniden gönderim için).
   final String phone;

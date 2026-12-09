@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/fake_api.dart';
@@ -75,10 +75,7 @@ void main() {
     expect(find.text('KASIM PRİMİM'), findsOneWidget);
     expect(find.text('1–25 Kasım'), findsOneWidget);
     expect(find.text(formatMoney(684000)), findsOneWidget);
-    expect(
-      find.text('Hizmet geliri ${formatMoney(2850000)}'),
-      findsOneWidget,
-    );
+    expect(find.text('Hizmet geliri ${formatMoney(2850000)}'), findsOneWidget);
     expect(find.text('94'), findsOneWidget);
     expect(find.text('4,9'), findsOneWidget);
     expect(find.text('%4'), findsOneWidget);
@@ -226,11 +223,10 @@ void main() {
 
     testWidgets('anahtar: hepsini If-Match ile kaydeder', (tester) async {
       final h = await openSettings(tester);
-      h.api.reply(
-        'PUT',
-        prefsPath,
-        {...preferencesJson(version: 'W/"413"'), 'customerCheckedIn': true},
-      );
+      h.api.reply('PUT', prefsPath, {
+        ...preferencesJson(version: 'W/"413"'),
+        'customerCheckedIn': true,
+      });
       await tester.tap(find.text('Müşteri geldi'));
       await tester.pumpAndSettle();
       final put = h.api.to('PUT', prefsPath).single;

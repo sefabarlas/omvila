@@ -89,6 +89,7 @@ RFC 9457 `application/problem+json`:
 | 409 | `deposit_reminder_already_sent` | Bu randevu için kapora hatırlatması zaten gönderildi (randevu başına bir kez) | "Hatırlatma zaten gönderildi" |
 | 409 | `payment_total_mismatch` | "Tamamla ve ödeme al"da ödeme satırlarının toplamı alınacak tutara eşit değil | "Ödemelerin toplamı alınacak tutarla aynı olmalı" + `meta.expectedAmountMinor` |
 | 409 | `package_session_unavailable` | Paketten düşülmek istenen seans kullanılamıyor (paket başka müşterinin, aktif değil, süresi geçmiş, seansı bitmiş, hizmet uyuşmuyor veya şubede geçersiz) | "Bu paketten seans düşülemiyor" + `meta.customerPackageItemId` |
+| 409 | `loyalty_reward_unavailable` | Sadakat hediye hakkı kullanılamıyor (başka müşterinin, kullanılmış veya süresi geçmiş, hizmet uyuşmuyor, kalem paketten düşülüyor veya kural kapalı; C6) | "Bu hediye hakkı kullanılamıyor" + `meta.loyaltyRewardId` |
 | 409 | `cash_day_already_closed` | Kapatılmış kasa günü yeniden kapatılmak istendi | "Bu gün zaten kapatıldı" · yenile |
 | 409 | `outside_working_hours` | Panelde çalışma saati dışı (onaysız) | Uyarı + "Yine de ekle" |
 | 409 | `staff_on_time_off` | Personel izinli (onaysız) | Uyarı |
