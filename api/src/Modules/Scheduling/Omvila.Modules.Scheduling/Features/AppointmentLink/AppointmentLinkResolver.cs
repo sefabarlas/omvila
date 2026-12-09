@@ -3,6 +3,7 @@ using NodaTime;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Scheduling.Domain;
 using Omvila.Modules.Scheduling.Features.PublicBooking;
+using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Scheduling.Infrastructure;
 using Omvila.Modules.Tenancy.Contracts;
 
@@ -21,6 +22,7 @@ internal sealed class AppointmentLinkResolver(
     IPublicBookingQueries booking,
     ITenantQueries tenants,
     IBrandBankAccounts bankAccounts,
+    ILoyaltyCards loyalty,
     IClock clock)
 {
     /// <summary>Randevuyu (kalemler ve dilimlerle, izlenen) yükler; oturum randevunun markasına geçer.</summary>
@@ -71,6 +73,8 @@ internal sealed class AppointmentLinkResolver(
         var staff = await PublicAvailabilityEndpoints.PublicNamesAsync(tenants, appointment.BrandId, staffIds, ct);
         // V10: havale talimatı güncel aktif hesaptan; yalnız kapora bekleniyorsa okunur.
         var account = appointment.DisplayStatus == DisplayStatus.DepositPending ? await bankAccounts.GetActiveAsync(appointment.BrandId, ct) : null;
-        return PublicAppointmentMapper.Map(appointment, code, booking.AppointmentPageUrl(code), card, settings, staff, account, clock.GetCurrentInstant());
+        var view = PublicAppointmentMapper.Map(appointment, code, booking.AppointmentPageUrl(code), card, settings, staff, account, clock.GetCurrentInstant());
+        // Kural: dilim-08 kabul kriteri 12 (Randevum "Sadakat kartınız 7/10"; kural kapalıysa alan yok)
+        return view with { LoyaltyCard = await loyalty.GetProgressAsync(appointment.BrandId, appointment.BrandCustomerId, ct) };
     }
 }

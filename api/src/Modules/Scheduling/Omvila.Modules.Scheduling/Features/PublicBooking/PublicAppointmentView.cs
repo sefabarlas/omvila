@@ -1,11 +1,12 @@
 using NodaTime;
+using Omvila.Modules.Sales.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Scheduling.Features.PublicBooking;
 
 /// <summary>
 /// Sözleşme PublicAppointment (rezervasyon başarı ekranı, Havale ekranı ve SMS bağlantısı "Randevum"). <see cref="Deposit"/>
-/// kapora istenmemişse yazılmaz.
+/// kapora istenmemişse, <see cref="LoyaltyCard"/> markanın sadakat kuralı kapalıysa veya yanıt SMS bağlantısı uçlarından değilse yazılmaz.
 /// </summary>
 internal sealed record PublicAppointmentView(
     Guid Id,
@@ -29,7 +30,8 @@ internal sealed record PublicAppointmentView(
     Instant? RescheduleDeadlineUtc,
     string? PreAppointmentNote,
     PublicAppointmentView.CancellationView? Cancellation,
-    string Version)
+    string Version,
+    LoyaltyCardProgress? LoyaltyCard = null)
 {
     /// <summary>PublicAppointment.brand.</summary>
     internal sealed record BrandView(string Name, string Slug, string? LogoUrl);

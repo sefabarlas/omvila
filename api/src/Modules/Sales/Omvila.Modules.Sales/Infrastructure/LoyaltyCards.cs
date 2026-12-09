@@ -2,12 +2,13 @@ using Microsoft.EntityFrameworkCore;
 using NodaTime;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Sales.Domain;
+using Omvila.Modules.Sales.Features.Loyalty;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Sales.Infrastructure;
 
-/// <summary><see cref="ILoyaltyCards"/>: tamamlamada hediye kullanımı ve damga (istek transaction'ında).</summary>
-internal sealed class LoyaltyCards(SalesDbContext db, IIdGenerator ids, IClock clock) : ILoyaltyCards
+/// <summary><see cref="ILoyaltyCards"/>: tamamlamada hediye kullanımı ve damga (istek transaction'ında), müşteriye gösterilen ilerleme.</summary>
+internal sealed class LoyaltyCards(SalesDbContext db, IIdGenerator ids, IClock clock, LoyaltyCardReader reader) : ILoyaltyCards
 {
     // Kural: dilim-08 kabul kriteri 5, 6
     public async Task<Result> RedeemAsync(LoyaltyRewardRedemption redemption, CancellationToken ct)
@@ -59,5 +60,16 @@ internal sealed class LoyaltyCards(SalesDbContext db, IIdGenerator ids, IClock c
         {
             await db.SaveChangesAsync(ct);
         }
+    }
+
+    // Kural: dilim-08 kabul kriteri 12
+    public async Task<LoyaltyCardProgress?> GetProgressAsync(Guid brandId, Guid brandCustomerId, CancellationToken ct)
+    {
+        var card = await reader.ReadAsync(brandId, brandCustomerId, ct);
+        return card.Program is { } program
+            ? new LoyaltyCardProgress(
+                card.StampCount, program.StampTarget, card.RemainingToReward ?? program.StampTarget, program.RewardServiceName,
+                [.. card.Rewards.Select(r => new LoyaltyRewardSummary(r.ServiceName, r.ExpiresOn))])
+            : null;
     }
 }
