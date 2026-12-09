@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { signedIn } from './support';
+import { signedOut } from './support';
 
 // Kritik akış: platform girişi (K2: telefon + SMS kodu) → Genel bakış → Markalar → marka detayı (denetim notu, maskeli
-// telefon). Prism örnekleriyle; yenileme jetonu sekmede (sessionStorage) tutulur.
+// telefon). Prism örnekleriyle; yenileme jetonu HttpOnly çerezde, betikten görünmez (A3 bulgu 16).
 test('telefon ve kodla giriş, marka detayına gidiş', async ({ page }) => {
+  await signedOut(page);
   await page.goto('/markalar');
   await expect(
     page.getByRole('heading', { level: 1, name: 'Platform paneline giriş' }),
@@ -16,9 +17,7 @@ test('telefon ve kodla giriş, marka detayına gidiş', async ({ page }) => {
   await page.getByRole('button', { name: 'Giriş yap' }).click();
 
   await expect(page.getByRole('heading', { level: 1, name: 'Markalar' })).toBeVisible();
-  expect(await page.evaluate(() => sessionStorage.getItem('omvila.platform.yenileme'))).toBe(
-    'ornek-yenileme-jetonu',
-  );
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
   await page.getByRole('table', { name: 'Markalar' }).getByText('Kuaför Defne').click();
   await expect(page.getByRole('heading', { level: 1, name: 'Kuaför Defne' })).toBeVisible();
   await expect(page.getByText('Bu görüntüleme denetim kaydına yazıldı.')).toBeVisible();
@@ -26,7 +25,6 @@ test('telefon ve kodla giriş, marka detayına gidiş', async ({ page }) => {
 });
 
 test('üst bar araması (⌘K) Markalar listesini açar', async ({ page }) => {
-  await signedIn(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Platform' })).toBeVisible();
   await page.keyboard.press('ControlOrMeta+k');

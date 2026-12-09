@@ -59,11 +59,7 @@ void main() {
       isNull,
     );
     expect(
-      redirectFor(
-        location: Routes.splash,
-        auth: owner,
-        prompt: asked,
-      ),
+      redirectFor(location: Routes.splash, auth: owner, prompt: asked),
       Routes.today,
     );
   });

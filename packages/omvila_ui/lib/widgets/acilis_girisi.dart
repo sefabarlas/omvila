@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // Açılış girişi: sistem açılış ekranından Flutter açılış ekranına kesintisiz
 // geçiş (design/ekranlar/*-uygulamasi/Acilis.png). Sistem açılış ekranı
 // (packages/design-tokens/scripts/app-icons.ts) marka zemininde yalnız
@@ -18,7 +20,7 @@ import 'package:omvila_ui/theme/omvila_theme.dart';
 /// [AcilisBelirme] çocuklarını olduğu gibi çizer.
 class AcilisGirisi extends StatefulWidget {
   /// Giriş.
-  const AcilisGirisi({required this.child, this.onBitti, super.key});
+  const new({required this.child, this.onBitti, super.key});
 
   /// Açılış ekranının içeriği.
   final Widget child;
@@ -40,9 +42,7 @@ class AcilisGirisi extends StatefulWidget {
 
 class _AcilisGirisiState extends State<AcilisGirisi>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-  );
+  late final AnimationController _controller = AnimationController(vsync: this);
   late final CurvedAnimation _kayma = CurvedAnimation(
     parent: _controller,
     curve: OmvilaHareket.egriStandart,
@@ -63,16 +63,18 @@ class _AcilisGirisiState extends State<AcilisGirisi>
     _basladi = true;
     _kaymaVar = !reduceMotion(context);
     _controller.duration = motionDuration(context, OmvilaHareket.sureYavas);
-    AcilisGirisi.ilkKareyiBekle().then((_) {
-      if (!mounted) {
-        return;
-      }
-      _controller.forward().then((_) {
-        if (mounted) {
-          widget.onBitti?.call();
-        }
-      });
-    });
+    unawaited(_baslat());
+  }
+
+  Future<void> _baslat() async {
+    await AcilisGirisi.ilkKareyiBekle();
+    if (!mounted) {
+      return;
+    }
+    await _controller.forward();
+    if (mounted) {
+      widget.onBitti?.call();
+    }
   }
 
   @override
@@ -92,11 +94,7 @@ class _AcilisGirisiState extends State<AcilisGirisi>
 }
 
 class _AcilisKapsami extends InheritedWidget {
-  const _AcilisKapsami({
-    required this.kayma,
-    required this.belirme,
-    required super.child,
-  });
+  const new({required this.kayma, required this.belirme, required super.child});
 
   final Animation<double> kayma;
   final Animation<double> belirme;
@@ -114,7 +112,7 @@ class _AcilisKapsami extends InheritedWidget {
 /// Yerleşimi değiştirmez; yalnız çizim kayar.
 class AcilisAmblemi extends StatelessWidget {
   /// Amblem.
-  const AcilisAmblemi({required this.child, super.key});
+  const new({required this.child, super.key});
 
   /// Amblem widget'ı (sistem açılış ekranındaki boyda).
   final Widget child;
@@ -136,7 +134,7 @@ class AcilisAmblemi extends StatelessWidget {
 /// [AcilisGirisi] sırasında belirir (yazılar, dekor şekiller).
 class AcilisBelirme extends StatelessWidget {
   /// Belirme.
-  const AcilisBelirme({required this.child, super.key});
+  const new({required this.child, super.key});
 
   /// Belirecek içerik.
   final Widget child;
@@ -152,7 +150,7 @@ class AcilisBelirme extends StatelessWidget {
 }
 
 class _OrtadanKayma extends SingleChildRenderObjectWidget {
-  const _OrtadanKayma({
+  const new({
     required this.ilerleme,
     required this.ekranOrtasi,
     required super.child,
@@ -180,7 +178,7 @@ class _OrtadanKayma extends SingleChildRenderObjectWidget {
 /// kayma `1 - ilerleme` oranında azalır. Kayma çizim anında, yerleşimden
 /// sonra ölçülür; ilk kare de doğru yerde çizilir.
 class _RenderOrtadanKayma extends RenderProxyBox {
-  _RenderOrtadanKayma(this._ilerleme, this._ekranOrtasi);
+  new(this._ilerleme, this._ekranOrtasi);
 
   Animation<double> _ilerleme;
   Animation<double> get ilerleme => _ilerleme;
@@ -245,7 +243,7 @@ class _RenderOrtadanKayma extends RenderProxyBox {
 /// ekranından boşluksuz geçsin diye ilk karede bununla çizilir.
 class OnYukluCizim extends StatelessWidget {
   /// Çizim; [cizimBoyutu] resmin kendi boyutu, [boyut] ekrandaki kenar.
-  const OnYukluCizim({
+  const new({
     required this.resim,
     required this.cizimBoyutu,
     required this.boyut,
@@ -277,7 +275,7 @@ class OnYukluCizim extends StatelessWidget {
 }
 
 class _CizimRessami extends CustomPainter {
-  _CizimRessami(this.resim, this.cizimBoyutu);
+  new(this.resim, this.cizimBoyutu);
 
   final ui.Picture resim;
   final Size cizimBoyutu;

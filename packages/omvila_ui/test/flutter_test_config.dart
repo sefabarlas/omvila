@@ -27,12 +27,12 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
 
   final platformGoldens =
       Platform.environment['OMVILA_PLATFORM_GOLDENS'] == '1';
-  return AlchemistConfig.runWithConfig(
+  return await AlchemistConfig.runWithConfig(
     config: AlchemistConfig(
       theme: OmvilaTema.acik(),
       platformGoldensConfig: PlatformGoldensConfig(enabled: platformGoldens),
     ),
-    run: () async => testMain(),
+    run: () async => await testMain(),
   );
 }
 
@@ -59,10 +59,17 @@ Future<void> _loadPackageFonts() async {
 /// sayıda pikseli etkilediği için yine yakalanır. Aksi halde Flutter'ın
 /// karşılaştırıcısı çalışır ve `failures/` görüntülerini yazar.
 class _AntiAliasTolerantComparator extends LocalFileComparator {
-  _AntiAliasTolerantComparator(super.testFile);
+  new(super.testFile);
 
   static const _maxChannelDelta = 24;
   static const _maxDiffRatio = 0.01;
+
+  /// alchemist 0.13'ten beri blok metnin kenarı yumuşatılmaz; macOS ve Linux
+  /// metni piksel altı farkla ölçtüğü için blok kenarı 1 px kayabilir (CI'da
+  /// `yuzen_sekme_cubugu` 1.3× sütununda %0,02). Tam kontrastlı farklı piksel
+  /// bu orana kadar kabul edilir (uygulamaların karşılaştırıcısıyla aynı); bir
+  /// rengin veya yerleşimin değişmesi çok daha fazla pikseli etkiler.
+  static const _maxStrongDiffRatio = 0.002;
 
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
@@ -75,7 +82,7 @@ class _AntiAliasTolerantComparator extends LocalFileComparator {
       return true;
     }
 
-    return super.compare(imageBytes, golden);
+    return await super.compare(imageBytes, golden);
   }
 
   static bool _withinTolerance(Uint8List a, Uint8List b) {
@@ -84,6 +91,7 @@ class _AntiAliasTolerantComparator extends LocalFileComparator {
     }
 
     var differing = 0;
+    var strong = 0;
     for (var i = 0; i < a.length; i += 4) {
       var delta = 0;
       for (var c = 0; c < 4; c++) {
@@ -94,7 +102,7 @@ class _AntiAliasTolerantComparator extends LocalFileComparator {
       }
 
       if (delta > _maxChannelDelta) {
-        return false;
+        strong++;
       }
 
       if (delta > 0) {
@@ -102,7 +110,9 @@ class _AntiAliasTolerantComparator extends LocalFileComparator {
       }
     }
 
-    return differing <= (a.length ~/ 4) * _maxDiffRatio;
+    final pixels = a.length ~/ 4;
+    return strong <= pixels * _maxStrongDiffRatio &&
+        differing <= pixels * _maxDiffRatio;
   }
 
   static Future<({int width, int height, Uint8List bytes})> _rgba(

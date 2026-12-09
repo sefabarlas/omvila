@@ -284,7 +284,11 @@ describe('Rezervasyon sayfası', () => {
     renderApp('/ayarlar/rezervasyon', { calls });
     const slug = await screen.findByRole('textbox', { name: 'Bağlantı adı' });
     expect(screen.getAllByText('omvila.com/kuafor-defne').length).toBeGreaterThan(0);
-    expect(screen.getByRole<HTMLInputElement>('radio', { name: 'Petrol' }).checked).toBe(true);
+    expect(
+      within(screen.getByRole('region', { name: 'Görünüm' })).getByRole<HTMLInputElement>('radio', {
+        name: 'Petrol',
+      }).checked,
+    ).toBe(true);
     await userEvent.clear(slug);
     await userEvent.type(slug, 'defne-kadikoy');
     await userEvent.click(screen.getByRole('radio', { name: 'Mercan' }));
@@ -323,6 +327,38 @@ describe('Rezervasyon sayfası', () => {
       expect.any(String),
       'Merkez',
     );
+  });
+
+  // Kural: salon-paneli/AyarlarRezervasyon "Sitenize randevu butonu" (yol haritası C5). Kod salonun kendi
+  // bağlantısına giden düz bir bağlantıdır; renk ve yazı kaydedilmez (istek gitmez).
+  it('site butonu kodu bağlantıyı, seçilen rengi ve yazıyı taşır; kopyalanır, kaydedilmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    document.documentElement.style.setProperty('--metin', '#151816');
+    renderApp('/ayarlar/rezervasyon', { calls });
+    const card = await screen.findByRole('region', { name: 'Sitenize randevu butonu' });
+    const code = () => within(card).getByLabelText('Kod').textContent;
+    expect(code()).toContain(
+      '<a href="https://omvila.com/kuafor-defne" target="_blank" rel="noopener"',
+    );
+    expect(code()).toContain('Online randevu al</a>');
+
+    await userEvent.click(within(card).getByRole('radio', { name: 'Siyah' }));
+    expect(code()).toContain('background:#151816;');
+    const label = within(card).getByRole('textbox', { name: 'Buton yazısı' });
+    await userEvent.clear(label);
+    await userEvent.type(label, 'Randevu al');
+    expect(code()).toContain('Randevu al</a>');
+    expect(within(card).getByRole('link', { name: 'Randevu al' }).getAttribute('href')).toBe(
+      'https://omvila.com/kuafor-defne',
+    );
+
+    await userEvent.click(within(card).getByRole('button', { name: 'Kodu kopyala' }));
+    expect(writeText).toHaveBeenCalledWith(code());
+    expect(await screen.findByText('Kod kopyalandı')).toBeTruthy();
+    expect(calls['/api/v1/manage/brand/booking-page']).toBeUndefined();
+    document.documentElement.removeAttribute('style');
   });
 
   it('geçersiz bağlantı adı gönderilmez; alınmış ad alanın altında yazar', async () => {

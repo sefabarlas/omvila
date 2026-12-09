@@ -1,10 +1,11 @@
+import 'dart:async';
+
 import 'package:alchemist/alchemist.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/app.dart';
 import 'package:omvila_musteri/app/config.dart';
 import 'package:omvila_musteri/app/providers.dart';
@@ -18,7 +19,7 @@ import 'hesap_fixtures.dart';
 
 /// Ekranın sahte bağımlılıkları.
 class TestDeps {
-  TestDeps({
+  new({
     Map<String, String>? store,
     FakeAuthRepository? auth,
     FakeAppointmentsRepository? appointments,
@@ -85,9 +86,8 @@ class TestDeps {
 
 Widget _textScale(BuildContext context, Widget? child, double scale) =>
     MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(scale)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(scale)),
       child: child!,
     );
 
@@ -150,7 +150,7 @@ Widget routedApp(ProviderContainer container) => UncontrolledProviderScope(
 );
 
 /// Ekran boyutunda golden: açık, koyu, açık 1.3× (KK11).
-Future<void> screenGoldenTest(
+void screenGoldenTest(
   String description, {
   required String fileName,
   required Widget Function() screen,
@@ -170,20 +170,28 @@ Future<void> screenGoldenTest(
     ),
   );
 
-  return goldenTest(
-    description,
-    fileName: fileName,
-    pumpBeforeTest: pumpBeforeTest,
-    builder: () => GoldenTestGroup(
-      columns: 3,
-      children: [
-        GoldenTestScenario(name: 'acik', child: scenario(OmvilaTema.acik(), 1)),
-        GoldenTestScenario(name: 'koyu', child: scenario(OmvilaTema.koyu(), 1)),
-        GoldenTestScenario(
-          name: 'acik 1.3x',
-          child: scenario(OmvilaTema.acik(), 1.3),
-        ),
-      ],
+  unawaited(
+    goldenTest(
+      description,
+      fileName: fileName,
+      pumpBeforeTest: pumpBeforeTest,
+      builder: () => GoldenTestGroup(
+        columns: 3,
+        children: [
+          GoldenTestScenario(
+            name: 'acik',
+            child: scenario(OmvilaTema.acik(), 1),
+          ),
+          GoldenTestScenario(
+            name: 'koyu',
+            child: scenario(OmvilaTema.koyu(), 1),
+          ),
+          GoldenTestScenario(
+            name: 'acik 1.3x',
+            child: scenario(OmvilaTema.acik(), 1.3),
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -203,7 +211,7 @@ void usePhone(WidgetTester tester) {
 }
 
 class _SeededBooking extends BookingController {
-  _SeededBooking(this.draft);
+  new(this.draft);
 
   final BookingDraft draft;
 

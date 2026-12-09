@@ -254,9 +254,9 @@ String normalizeIban(String input) =>
     toUpperTr(input.replaceAll(RegExp(r'\s+'), ''));
 
 /// "TR120006400000112345678901" → "TR12 0006 4000 0011 2345 6789 01".
-String formatIban(String iban) => normalizeIban(
-  iban,
-).replaceAllMapped(RegExp('(.{4})(?=.)'), (m) => '${m.group(1)} ');
+String formatIban(String iban) =>
+    normalizeIban(iban)
+        .replaceAllMapped(RegExp('(.{4})(?=.)'), (m) => '${m.group(1)} ');
 
 /// Türkiye IBAN'ı mı: TR + 24 hane ve ISO 13616 mod-97 denetimi 1.
 bool isValidIban(String input) {

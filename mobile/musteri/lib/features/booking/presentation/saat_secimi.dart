@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/features/booking/presentation/akis_sayfasi.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -7,7 +7,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// Gün şeridi ve saat ızgarası (YRSaat, RandevuErtele ortak gövdesi).
 class SaatSecimi extends StatelessWidget {
   /// Gövde. [days] ve [slots] null ise yükleniyor.
-  const SaatSecimi({
+  const new({
     required this.days,
     required this.date,
     required this.slots,
@@ -74,9 +74,7 @@ class SaatSecimi extends StatelessWidget {
         else if (result == null)
           Padding(
             padding: const EdgeInsets.all(OmvilaBosluk.bosluk8),
-            child: Center(
-              child: CircularProgressIndicator(color: r.marka),
-            ),
+            child: Center(child: CircularProgressIndicator(color: r.marka)),
           )
         else if (result.slots.isEmpty)
           Padding(
@@ -91,10 +89,7 @@ class SaatSecimi extends StatelessWidget {
 
   List<Widget> _groups(SlotSearchResult result) {
     final byTime = {for (final s in result.slots) s.localTime: s};
-    final all = {
-      ...byTime.keys,
-      ...result.unavailableTimes,
-    }.toList()..sort();
+    final all = {...byTime.keys, ...result.unavailableTimes}.toList()..sort();
     const groups = [
       ('Sabah', 0, 12 * 60),
       ('Öğleden sonra', 12 * 60, 17 * 60),
@@ -119,11 +114,7 @@ class SaatSecimi extends StatelessWidget {
 }
 
 class _DoluGun extends StatelessWidget {
-  const _DoluGun({
-    required this.days,
-    required this.date,
-    required this.onDate,
-  });
+  const new({required this.days, required this.date, required this.onDate});
 
   final DaySearchResult days;
   final String? date;

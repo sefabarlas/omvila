@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_intro.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
@@ -11,7 +11,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// (omvila_ui `AcilisGirisi`).
 class SplashScreen extends ConsumerWidget {
   /// Açılış.
-  const SplashScreen({super.key});
+  const new({super.key});
 
   /// Amblem kenarı; sistem açılış ekranındaki amblemle aynı
   /// (design-tokens app-icons.ts `splashMark`).
@@ -70,9 +70,7 @@ class SplashScreen extends ConsumerWidget {
                     const Spacer(),
                     if (error != null) ...[
                       Text(
-                        errorMessage(
-                          error is ApiProblem ? error.code : null,
-                        ),
+                        errorMessage(error is ApiProblem ? error.code : null),
                         textAlign: TextAlign.center,
                         style: OmvilaYazi.ikincil.copyWith(color: onBrand),
                       ),

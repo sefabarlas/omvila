@@ -568,7 +568,7 @@ public sealed class AdminApprovalTests(PostgresFixture db) : IAsyncLifetime
             """);
         var verified = await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/otp/verify", new { otpId = otp.Body.GetProperty("otpId").GetGuid(), code });
         verified.Status.ShouldBe(200, verified.Body.ToString());
-        return (verified.Body.GetProperty("accessToken").GetString()!, verified.Body.GetProperty("refreshToken").GetString()!);
+        return (verified.Body.GetProperty("accessToken").GetString()!, verified.Header("Set-Cookie")!.Split(';')[0]);
     }
 
     private Dictionary<string, string> Key() =>

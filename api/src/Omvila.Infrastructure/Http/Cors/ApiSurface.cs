@@ -2,13 +2,13 @@ namespace Omvila.Infrastructure.Http.Cors;
 
 /// <summary>
 /// CORS açısından API yüzeyi (docs/mimari/mimari.md § API yüzeyleri). Her yüzeyin kendi köken listesi ve politikası vardır.
-/// Çerezle kimlik bilgisi (credentials) yalnız çerez kullanan yüzeylerde açıktır: manage (yenileme çerezi omvila_rt)
-/// ve public (güvenilir cihaz çerezi omvila_td).
+/// Çerezle kimlik bilgisi (credentials) yalnız çerez kullanan yüzeylerde açıktır: manage (yenileme çerezi omvila_rt),
+/// admin (yenileme çerezi omvila_admin_rt; A3 bulgu 16) ve public (güvenilir cihaz çerezi omvila_td).
 /// </summary>
 public sealed record ApiSurface(string Name, string PathPrefix, bool AllowCredentials)
 {
     public static readonly ApiSurface Manage = new("Manage", "/api/v1/manage", AllowCredentials: true);
-    public static readonly ApiSurface Admin = new("Admin", "/api/v1/admin", AllowCredentials: false);
+    public static readonly ApiSurface Admin = new("Admin", "/api/v1/admin", AllowCredentials: true);
     public static readonly ApiSurface Me = new("Me", "/api/v1/me", AllowCredentials: false);
     public static readonly ApiSurface Public = new("Public", "/api/v1/public", AllowCredentials: true);
 

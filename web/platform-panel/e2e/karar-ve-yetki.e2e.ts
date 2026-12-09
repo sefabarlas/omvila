@@ -7,7 +7,7 @@ import {
   screenInstant,
 } from './approvals-demo';
 import { brandDetailDemo, demoBrandId } from './platform-demo';
-import { api, asAdmin, json, signedIn } from './support';
+import { api, asAdmin, json } from './support';
 
 // Dilim 6 KK3 ve KK4. KK3: tutarı veya kodu uyuşmayan hareket seçilince "Kontrol edin" uyarısı nedeni yazar;
 // "Bulunamadı, markaya yaz" bildirimi NotFound yapar (If-Match, not isteğe bağlı). KK4: Destek rolünde "Kontör ekle"
@@ -27,7 +27,6 @@ test('uyuşmayan harekette "Kontrol edin" nedeni; "Bulunamadı, markaya yaz" →
   page,
 }) => {
   const captured: { body?: unknown; ifMatch?: string | undefined } = {};
-  await signedIn(page);
   await queueDemo(page);
   await noticeDetailDemo(page);
   await page.route(`${api}/payment-notices/${defneNoticeId}/not-found`, async (route) => {
@@ -84,7 +83,6 @@ test('uyuşmayan harekette "Kontrol edin" nedeni; "Bulunamadı, markaya yaz" →
 test('Destek: "Kontör ekle" ve "Planı değiştir" kilitli, nedeni ipucunda (KK4)', async ({
   page,
 }) => {
-  await signedIn(page);
   await brandDetailDemo(page);
   let writes = 0;
   page.on('request', (request) => {
@@ -111,7 +109,6 @@ test('Destek: "Kontör ekle" ve "Planı değiştir" kilitli, nedeni ipucunda (KK
 });
 
 test('Yönetici kontör ekler: adet ve neden gider (KK4)', async ({ page }) => {
-  await signedIn(page);
   await asAdmin(page);
   await brandDetailDemo(page);
   let body: unknown;

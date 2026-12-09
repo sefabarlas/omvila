@@ -148,6 +148,7 @@ const screens: ScreenCase[] = [
     act: async (page) => {
       await expect(page.getByText('2 online talep onay bekliyor')).toBeVisible();
       await expect(page.getByText('Gizem Arslan kapora bekliyor')).toBeVisible();
+      await expect(page.getByText('6 müşterinin tekrar zamanı geldi')).toBeVisible();
       await expect(
         page.getByRole('region', { name: 'Bu hafta doluluk' }).getByText('Zeynep Aksoy'),
       ).toBeVisible();
@@ -518,6 +519,31 @@ const screens: ScreenCase[] = [
     setup: (page) => customersDemo(page, { empty: true }),
     act: (page) =>
       expect(page.getByRole('heading', { name: 'Henüz müşteriniz yok' })).toBeVisible(),
+  },
+  {
+    path: '/musteriler?filtre=tekrar-zamani',
+    name: 'MusterilerTekrar',
+    heading: 'Müşteriler',
+    setup: customersDemo,
+    act: (page) =>
+      expect(page.getByRole('table', { name: 'Tekrar zamanı gelen müşteriler' })).toBeVisible(),
+  },
+  {
+    path: '/musteriler?filtre=tekrar-zamani',
+    name: 'TabletDikeyMusterilerTekrar899',
+    heading: 'Müşteriler',
+    setup: customersDemo,
+    act: (page) =>
+      expect(page.getByRole('table', { name: 'Tekrar zamanı gelen müşteriler' })).toBeVisible(),
+    viewport: { width: 899, height: 1100 },
+  },
+  {
+    path: '/musteriler?filtre=tekrar-zamani',
+    name: 'MusterilerTekrarBos',
+    heading: 'Müşteriler',
+    setup: (page) => customersDemo(page, { rebookEmpty: true }),
+    act: (page) =>
+      expect(page.getByRole('heading', { name: 'Tekrar zamanı gelen müşteri yok' })).toBeVisible(),
   },
   {
     path: '/musteriler?q=Kaan%20Y%C4%B1l&filtre=duzenli',

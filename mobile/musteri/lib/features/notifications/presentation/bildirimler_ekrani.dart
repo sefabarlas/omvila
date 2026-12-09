@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -72,7 +72,7 @@ String bildirimZamani(DateTime createdUtc, Clock clock) {
 /// (noktalar bu açılışta kalır); satır hedef ekranı açar.
 class BildirimlerEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const BildirimlerEkrani({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<BildirimlerEkrani> createState() => _BildirimlerEkraniState();
@@ -151,7 +151,7 @@ class _BildirimlerEkraniState extends ConsumerState<BildirimlerEkrani> {
 /// Bildirim satırı: olay ikonu, başlık, metin, zaman, okunmadıysa nokta.
 class BildirimSatiri extends ConsumerWidget {
   /// Satır.
-  const BildirimSatiri({required this.bildirim, this.onTap, super.key});
+  const new({required this.bildirim, this.onTap, super.key});
 
   /// Bildirim.
   final MeNotification bildirim;
@@ -258,9 +258,7 @@ class BildirimSatiri extends ConsumerWidget {
                     ),
                     Text(
                       n.body,
-                      style: OmvilaYazi.ikincil.copyWith(
-                        color: r.metinIkincil,
-                      ),
+                      style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                     ),
                   ],
                 ),
@@ -276,7 +274,7 @@ class BildirimSatiri extends ConsumerWidget {
 /// Ana sayfa zili; okunmamış varsa nokta.
 class BildirimZili extends ConsumerWidget {
   /// Zil.
-  const BildirimZili({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

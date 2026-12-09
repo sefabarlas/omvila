@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -20,7 +20,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 @immutable
 class AvailabilityQuery {
   /// [draft]'ın şube ve kalemleriyle.
-  AvailabilityQuery(BookingDraft draft, this.day, {this.to})
+  new(BookingDraft draft, this.day, {this.to})
     : branchId = draft.branchId,
       items = draft.items,
       sameStaffForAll = draft.sameStaffForAll;
@@ -106,7 +106,7 @@ String bitisMetni(String? kisi, Slot slot, String timeZone) {
 /// Ne zaman? (YRSaat): gün şeridi, ızgara, "Uygun saat yok mu?" bekleme kartı.
 class SaatEkrani extends ConsumerWidget {
   /// Ekran.
-  const SaatEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -139,7 +139,7 @@ class SaatEkrani extends ConsumerWidget {
 }
 
 class _Govde extends ConsumerWidget {
-  const _Govde({required this.catalog, required this.draft});
+  const new({required this.catalog, required this.draft});
 
   final PublicCatalog catalog;
   final BookingDraft draft;
@@ -217,7 +217,7 @@ class _Govde extends ConsumerWidget {
 
 /// "Uygun saat yok mu?" (YRSaat): bekleme listesine katılma.
 class _BeklemeKarti extends StatelessWidget {
-  const _BeklemeKarti({required this.onTap});
+  const new({required this.onTap});
 
   final VoidCallback onTap;
 
@@ -261,9 +261,7 @@ class _BeklemeKarti extends StatelessWidget {
                     ),
                     Text(
                       'Bekleme listesine katılın, boşalınca haber verelim.',
-                      style: OmvilaYazi.ikincil.copyWith(
-                        color: r.blokKumMetin,
-                      ),
+                      style: OmvilaYazi.ikincil.copyWith(color: r.blokKumMetin),
                     ),
                   ],
                 ),

@@ -26,7 +26,7 @@ const customerAppClient = 'customer-app';
 /// Üretilmiş istemciyle.
 final class ApiAuthRepository implements AuthRepository {
   /// [api] oturumsuz istekler için; [session] jetonları saklar.
-  ApiAuthRepository({required this.api, required this.session});
+  new({required this.api, required this.session});
 
   /// API.
   final OmvilaApi api;

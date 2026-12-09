@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
@@ -16,7 +16,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// Fotoğraf seçilince hemen yüklenir; ad ve unvan "Kaydet" ile If-Match.
 class MyProfileScreen extends ConsumerStatefulWidget {
   /// Profilim.
-  const MyProfileScreen({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<MyProfileScreen> createState() => _MyProfileScreenState();
@@ -171,9 +171,7 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen> {
         ref.invalidate(myProfileProvider);
       }
 
-      setState(
-        () => _photoError = imageProblemMessage('Fotoğraf', 'photo', e),
-      );
+      setState(() => _photoError = imageProblemMessage('Fotoğraf', 'photo', e));
     } finally {
       if (mounted) {
         setState(() => _uploading = false);
@@ -388,7 +386,7 @@ Widget? _noCounter(
 /// zeminde marka renginde baş harfler.
 class PhotoAvatar extends StatelessWidget {
   /// Avatar.
-  const PhotoAvatar({
+  const new({
     required this.name,
     required this.photoUrl,
     required this.size,
@@ -443,7 +441,7 @@ class PhotoAvatar extends StatelessWidget {
 /// Avatarın sağ altındaki kamera rozeti (Profil, Profilim).
 class CameraBadge extends StatelessWidget {
   /// Rozet.
-  const CameraBadge({this.size = 22, super.key});
+  const new({this.size = 22, super.key});
 
   /// Çap.
   final double size;

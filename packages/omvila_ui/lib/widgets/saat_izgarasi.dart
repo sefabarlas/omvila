@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
 /// Izgaradaki bir saat.
 @immutable
 class SaatSecenegi {
   /// [etiket] yerel saat ("14:30"); [dolu] ise üstü çizili ve devre dışı.
-  const SaatSecenegi({required this.etiket, this.dolu = false});
+  const new({required this.etiket, this.dolu = false});
 
   /// "14:30".
   final String etiket;
@@ -19,7 +19,7 @@ class SaatSecenegi {
 /// (büyük yazıda büyür).
 class SaatIzgarasi extends StatelessWidget {
   /// Izgara.
-  const SaatIzgarasi({
+  const new({
     required this.saatler,
     required this.secili,
     required this.onSecildi,
@@ -65,7 +65,7 @@ class SaatIzgarasi extends StatelessWidget {
 }
 
 class _Saat extends StatelessWidget {
-  const _Saat({required this.saat, required this.secili, required this.onTap});
+  const new({required this.saat, required this.secili, required this.onTap});
 
   final SaatSecenegi saat;
   final bool secili;

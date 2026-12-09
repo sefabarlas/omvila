@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/features/appointments/presentation/basari_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevu_detay_ekrani.dart';
@@ -137,10 +137,8 @@ void main() {
   testWidgets('Profil #3 ve BeklemeTeklif #3: grup kartı ayırıcıları', (
     tester,
   ) async {
-    Widget kart(GrupAyirici ayirici) => GrupKarti(
-      ayirici: ayirici,
-      children: const [Text('a'), Text('b')],
-    );
+    Widget kart(GrupAyirici ayirici) =>
+        GrupKarti(ayirici: ayirici, children: const [Text('a'), Text('b')]);
     await tester.pumpWidget(
       screenApp(Scaffold(body: kart(GrupAyirici.yok)), TestDeps()),
     );
@@ -228,9 +226,7 @@ void main() {
   // 1.05×: tek satırın payı var; yazı tipi ölçüsü işletim sistemine göre
   // birkaç piksel değişse de (CI Linux) eylemler tutarın yanına sığar.
   for (final scale in [1.0, 1.05, 1.3]) {
-    testWidgets('YRBasari #2: tutar ve eylemler, $scale× yazı', (
-      tester,
-    ) async {
+    testWidgets('YRBasari #2: tutar ve eylemler, $scale× yazı', (tester) async {
       usePhone(tester);
       await tester.pumpWidget(
         screenApp(

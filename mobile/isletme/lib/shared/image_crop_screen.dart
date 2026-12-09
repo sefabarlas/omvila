@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/shared/image_crop.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -74,7 +74,7 @@ Future<CroppedPick> pickAndCropImage(
 /// saydam (dama deseni).
 class ImageCropScreen extends ConsumerStatefulWidget {
   /// Kırpma sayfası.
-  const ImageCropScreen({
+  const new({
     required this.image,
     required this.target,
     required this.fileName,
@@ -360,7 +360,7 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
 }
 
 class _CropStagePainter extends CustomPainter {
-  _CropStagePainter({
+  new({
     required this.image,
     required this.frame,
     required this.imageRect,
