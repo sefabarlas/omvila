@@ -8,6 +8,7 @@ import 'package:omvila_musteri/features/profile/presentation/profil_duzenle_ekra
 import 'package:omvila_musteri/features/profile/presentation/profil_ekrani.dart';
 import 'package:omvila_musteri/features/wallet/presentation/odemelerim_ekrani.dart';
 import 'package:omvila_musteri/features/wallet/presentation/paketler_ekrani.dart';
+import 'package:omvila_musteri/features/wallet/presentation/sadakat_karti.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -64,7 +65,7 @@ void main() {
         const PaketlerEkrani(),
         TestDeps(wallet: FakeWalletRepository(packageList: paketler())),
       );
-      expect(find.text('2 aktif paket'), findsOneWidget);
+      expect(find.text('2 aktif paket · 1 sadakat kartı'), findsOneWidget);
       expect(find.text('Fön paketi'), findsOneWidget);
       expect(find.text('Kuaför Defne · Kadıköy'), findsOneWidget);
       expect(find.text('Spa Moda'), findsOneWidget);
@@ -86,6 +87,115 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('2 aktif paket'), findsNothing);
+      expect(find.text('Sadakat kartı'), findsNothing);
+    });
+
+    testWidgets('sadakat kartı: damga, hak kutusu, salon adı', (tester) async {
+      await _pump(
+        tester,
+        const PaketlerEkrani(),
+        TestDeps(wallet: FakeWalletRepository(packageList: paketler())),
+      );
+      expect(find.text('Sadakat kartı'), findsOneWidget);
+      expect(find.text('3/10'), findsOneWidget);
+      expect(find.byType(DamgaDizisi), findsOneWidget);
+      expect(find.text('1 hediye hakkınız var · Fön'), findsOneWidget);
+      expect(find.text('Randevunuzda salonda kullanılır'), findsOneWidget);
+      // Hak varken ilerleme satırı yok (tasarım).
+      expect(find.text('7 randevu sonra Fön hediye'), findsNothing);
+      // Kart paketlerin üstünde.
+      expect(
+        tester.getTopLeft(find.text('Sadakat kartı')).dy,
+        lessThan(tester.getTopLeft(find.text('Fön paketi')).dy),
+      );
+    });
+
+    testWidgets('sadakat kartı hak yok: "N randevu sonra … hediye"', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const PaketlerEkrani(),
+        TestDeps(
+          wallet: FakeWalletRepository(
+            packageList: paketler(
+              cards: [sadakatKarti(stamps: 7, service: 'Boya', rewards: [])],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('7/10'), findsOneWidget);
+      expect(find.text('3 randevu sonra Boya hediye'), findsOneWidget);
+      expect(find.textContaining('hediye hakkınız var'), findsNothing);
+    });
+
+    testWidgets('sadakat hakları: adet ve son kullanım günü', (tester) async {
+      await _pump(
+        tester,
+        const PaketlerEkrani(),
+        TestDeps(
+          wallet: FakeWalletRepository(
+            packageList: paketler(
+              cards: [
+                sadakatKarti(
+                  stamps: 0,
+                  rewards: [
+                    LoyaltyRewardSummary(
+                      serviceName: 'Fön',
+                      expiresOn: DateTime.utc(2027, 2, 20),
+                    ),
+                    LoyaltyRewardSummary(
+                      serviceName: 'Fön',
+                      expiresOn: DateTime.utc(2026, 12, 31),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('0/10'), findsOneWidget);
+      expect(find.text('2 hediye hakkınız var · Fön'), findsOneWidget);
+      expect(
+        find.text('Randevunuzda salonda kullanılır · Son kullanım 31 Aralık'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('yalnız sadakat kartı: boş durum yerine kart', (tester) async {
+      await _pump(
+        tester,
+        const PaketlerEkrani(),
+        TestDeps(
+          wallet: FakeWalletRepository(
+            packageList: MePackageList(
+              activeCount: 0,
+              items: const [],
+              loyaltyCards: [sadakatKarti(brand: ref('Spa Moda', 'spa-moda'))],
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Henüz paketiniz yok'), findsNothing);
+      expect(find.text('1 sadakat kartı'), findsOneWidget);
+      expect(find.text('Sadakat kartı'), findsOneWidget);
+      expect(find.text('Spa Moda'), findsOneWidget);
+      expect(find.text('Biten paketler'), findsNothing);
+    });
+
+    testWidgets('sadakat kartı alanı yoksa paketler aynen', (tester) async {
+      await _pump(
+        tester,
+        const PaketlerEkrani(),
+        TestDeps(
+          wallet: FakeWalletRepository(
+            packageList: MePackageList(activeCount: 2, items: paketler().items),
+          ),
+        ),
+      );
+      expect(find.text('2 aktif paket'), findsOneWidget);
+      expect(find.text('Sadakat kartı'), findsNothing);
     });
 
     testWidgets('yükleniyor ve hata', (tester) async {
