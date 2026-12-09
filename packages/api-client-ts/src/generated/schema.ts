@@ -321,6 +321,36 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/brand/loyalty-program": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sadakat kartı kuralı (Ayarlar › Sadakat kartı)
+         * @description AyarlarSadakat ekranı (yol haritası C6, docs/dilimler/dilim-08-sadakat-karti.md). Marka başına bir kural, bütün şubelerde geçerli.
+         *     Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag ve version W/"0"
+         *     olur ve ilk PUT bu değerle gönderilir. stampTargetMin ve stampTargetMax formun sınırıdır (platform varsayılanı). İzin: settings.manage.
+         */
+        get: operations["manageGetLoyaltyProgram"];
+        /**
+         * Sadakat kartı kuralını kaydet
+         * @description AyarlarSadakat "Değişiklikleri kaydet". Toplanan damgalar ve doğmuş hediye hakları korunur; kapalıyken damga düşmez, kasada hediye
+         *     önerilmez ve müşteriye gösterilmez. Hedef düşürülürse sayacı yeni hedefe ulaşan kartlarda haklar aynı işlemde doğar (yeni hedefe göre).
+         *     Doğmuş hak, doğduğu andaki hediye hizmete bağlı kalır. Doğrulama 400 validation_failed: stampTarget aralık dışı (errors.stampTarget),
+         *     isEnabled = true iken rewardServiceId yok veya markanın aktif hizmeti değil (errors.rewardServiceId), eligibleScope = SelectedServices
+         *     iken liste boş veya markanın olmayan hizmet (errors.eligibleServiceIds). İzin: settings.manage (yalnız Owner).
+         */
+        put: operations["manageUpdateLoyaltyProgram"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand/bank-account": {
         parameters: {
             query?: never;
@@ -917,6 +947,56 @@ export interface paths {
          *     Para kaydettiği için Idempotency-Key ister. İzin: package.sell (Owner, BranchManager kendi şubesinde).
          */
         post: operations["manageSellPackage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/customers/{brandCustomerId}/loyalty-card": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Müşteri kartı · Sadakat kartı
+         * @description MusteriKarti "Sadakat kartı 7/10" bloğu ve Tamamla ve ödeme al (OdemeAlHediye) "Sadakat hediyesini kullan" kutusu. Kural tanımlı değilse
+         *     veya kapalıysa program null döner ve blok gösterilmez (damga ve haklar silinmez). rewards yalnız kullanılabilir (Available, süresi
+         *     geçmemiş) haklardır, eskiden yeniye. İzin: customer.view.
+         */
+        get: operations["manageGetCustomerLoyaltyCard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/customers/{brandCustomerId}/loyalty-card/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Damgayı düzelt
+         * @description SadakatDuzelt penceresi: kâğıt karttan geçen damgaları ekleme veya yanlış düşen damgayı geri alma. Düzeltme kullanıcının adı, saati ve
+         *     nedeniyle saklanır; müşteriye bildirim gitmez. Add ile sayaç hedefe ulaşırsa hak aynı işlemde doğar. Remove sayacı azaltır, doğmuş hakkı
+         *     geri almaz. Doğrulama 400 validation_failed: count 1..stampTarget dışı veya Remove sayaçtan büyük (errors.count), reason boş
+         *     (errors.reason). Kural tanımlı değilse veya kapalıysa 409 invalid_state_transition. Yanıt güncel karttır.
+         *     Kayıt oluşturduğu için Idempotency-Key ister. İzin: loyalty.adjust (Owner, BranchManager).
+         */
+        post: operations["manageAdjustCustomerLoyaltyCard"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1624,6 +1704,11 @@ export interface paths {
          *     alınacak tutar 0 ise payments boş gönderilir. En fazla iki satır önerilir ("İkinci ödeme ekle"), üç satıra kadar kabul edilir.
          *     packageRedemptions: kalemin hizmeti paket kalemindeki hizmetle aynı olmalı, paket bu müşterinin, Active, süresi geçmemiş, kalan seansı olan
          *     ve şubede kullanılabilir olmalı; değilse 409 package_session_unavailable (meta.customerPackageItemId).
+         *     loyaltyRewardRedemption (OdemeAlHediye, C6): hak bu müşterinin, Available ve süresi geçmemiş olmalı, hakkın hizmeti kalemin hizmetiyle
+         *     aynı olmalı, kalem paketten düşülmemiş olmalı ve kural açık olmalı; değilse 409 loyalty_reward_unavailable (meta.loyaltyRewardId). Hediye
+         *     kaleminin fiyatı alınacak tutardan düşer, 0 TL'lik Payment(LoyaltyReward) + randevu tahsisi yazılır, kaleme prim yazılmaz, hak Redeemed olur.
+         *     Sadakat damgası: kural açıksa ve randevuda hediye dışı en az bir damga veren kalem varsa karta 1 damga (randevu başına bir); sayaç hedefe
+         *     ulaşırsa hak doğar. Damga ve hak hiçbir bildirim üretmez.
          *     Yan etkiler: kalemler Completed; her ödeme satırı için Payment + randevu tahsisi; paketten düşülen her kalem için seans kullanımı ve
          *     0 TL'lik PackageRedemption kaydı (docs/acik-sorular.md T-86); kalem başına CommissionEntry(Service, Accrued) (taban: kapora ve paket payı
          *     dağıtılmış tahsilat); BrandCustomer sayaçları (VisitCount, LastVisitOn, TotalSpentMinor); geçmişe Completed; ReviewInviteEnabled açıksa
@@ -4550,7 +4635,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -4864,6 +4949,101 @@ export interface components {
             /** @description Aktif IBAN var mı (yoksa kapora ayarları kapalı gösterilir) */
             readonly depositAvailable?: boolean;
             version?: components["schemas"]["Version"];
+        };
+        /**
+         * @description AllServices = her tamamlanan randevu damga verir; SelectedServices = yalnız seçili hizmetlerden birini içeren randevu
+         * @enum {string}
+         */
+        LoyaltyEligibleScope: "AllServices" | "SelectedServices";
+        /** @description Sadakat kartı kuralı (AyarlarSadakat, C6) */
+        LoyaltyProgram: {
+            /** @description Kural en az bir kez kaydedildi mi */
+            configured: boolean;
+            isEnabled: boolean;
+            /**
+             * @description "Hedef": kaç tamamlanan randevuda bir hediye
+             * @example 10
+             */
+            stampTarget: number;
+            /** @example 2 */
+            stampTargetMin: number;
+            /** @example 50 */
+            stampTargetMax: number;
+            /** @description Hediye hizmet; tanımlı değilse null */
+            rewardService: {
+                /** Format: uuid */
+                id: string;
+                /** @example Fön */
+                name: string;
+            } | null;
+            eligibleScope: components["schemas"]["LoyaltyEligibleScope"];
+            /** @description SelectedServices iken damga veren hizmetler; AllServices iken boş */
+            eligibleServiceIds: string[];
+            /**
+             * @description "Hediyenin geçerliliği"; null = Süresiz
+             * @enum {integer|null}
+             */
+            rewardValidityDays: 90 | 180 | 365 | null;
+            version: components["schemas"]["Version"];
+        };
+        LoyaltyProgramUpdate: {
+            isEnabled: boolean;
+            /** @example 10 */
+            stampTarget: number;
+            /**
+             * Format: uuid
+             * @description isEnabled = true iken zorunlu
+             */
+            rewardServiceId: string | null;
+            eligibleScope: components["schemas"]["LoyaltyEligibleScope"];
+            eligibleServiceIds: string[];
+            /** @enum {integer|null} */
+            rewardValidityDays: 90 | 180 | 365 | null;
+        };
+        CustomerLoyaltyReward: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            serviceId: string;
+            /** @example Fön */
+            serviceName: string;
+            /** Format: date-time */
+            earnedUtc: string;
+            /**
+             * Format: date
+             * @description Son kullanım günü (bu gün dahil); süresizse null
+             */
+            expiresOn: string | null;
+        };
+        /** @description Müşteri kartı sadakat bloğu (MusteriKarti, OdemeAlHediye) */
+        CustomerLoyaltyCard: {
+            /** @description Kural kapalıysa veya tanımlı değilse null (blok gösterilmez) */
+            program: {
+                /** @example 10 */
+                stampTarget: number;
+                /** @example Fön */
+                rewardServiceName: string;
+            } | null;
+            /** @example 7 */
+            stampCount: number;
+            /**
+             * @description program null ise null
+             * @example 3
+             */
+            remainingToReward: number | null;
+            /** @description Kullanılabilir haklar, eskiden yeniye */
+            rewards: components["schemas"]["CustomerLoyaltyReward"][];
+        };
+        LoyaltyAdjustmentRequest: {
+            /**
+             * @description "Damga ekle" / "Damga geri al"
+             * @enum {string}
+             */
+            direction: "Add" | "Remove";
+            /** @example 2 */
+            count: number;
+            /** @example Kâğıt karttan geçiş */
+            reason: string;
         };
         BookingPageSettings: {
             /** @example kuafor-defne */
@@ -6594,6 +6774,8 @@ export interface components {
             dueUtc: string;
         };
         PublicAppointment: {
+            /** @description Randevum "Sadakat kartınız 7/10" (C6). Markanın kuralı kapalıysa veya tanımlı değilse null */
+            loyaltyCard?: components["schemas"]["LoyaltyCardProgress"] | null;
             /** Format: uuid */
             id: string;
             /** @example 7Kx2Pq9a */
@@ -6666,10 +6848,11 @@ export interface components {
         };
         /**
          * @description Tahsilat yöntemi. OMVILA para almaz; bu yalnız salonun kendi tahsilatının kaydıdır. Cash = nakit, Card = salonun kendi POS'u,
-         *     Transfer = havale/EFT, PackageRedemption = paketten düşülen kalem (0 TL'lik kayıt, docs/acik-sorular.md T-86). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
+         *     Transfer = havale/EFT, PackageRedemption = paketten düşülen kalem (0 TL'lik kayıt, docs/acik-sorular.md T-86), LoyaltyReward = sadakat
+         *     hediyesi kalemi (0 TL'lik kayıt, C6). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
          * @enum {string}
          */
-        PaymentMethod: "Cash" | "Card" | "Transfer" | "PackageRedemption";
+        PaymentMethod: "Cash" | "Card" | "Transfer" | "PackageRedemption" | "LoyaltyReward";
         /**
          * @description Salonda elle seçilen tahsilat yöntemi ("Nakit", "Kart", "Havale"); paketten düşüm ayrı alanla istenir
          * @enum {string}
@@ -6777,6 +6960,15 @@ export interface components {
         ManageCompleteRequest: {
             payments: components["schemas"]["CompletionPayment"][];
             packageRedemptions?: components["schemas"]["PackageRedemptionRequest"][];
+            /** @description "Sadakat hediyesini kullan": bir randevuda en çok bir hak */
+            loyaltyRewardRedemption?: components["schemas"]["LoyaltyRewardRedemptionRequest"] | null;
+        };
+        /** @description Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur) */
+        LoyaltyRewardRedemptionRequest: {
+            /** Format: uuid */
+            appointmentItemId: string;
+            /** Format: uuid */
+            loyaltyRewardId: string;
         };
         CashMethodTotal: {
             amount: components["schemas"]["Money"];
@@ -8468,6 +8660,42 @@ export interface components {
             activeCount: number;
             /** @description Önce kullanılabilirler, sonra bitenler */
             items: components["schemas"]["MePackage"][];
+            /**
+             * @description Paketlerim "Sadakat kartı" kartları (C6): kuralı açık olan, müşterinin kayıtlı olduğu markalar; başlıktaki "1 sadakat kartı" bu dizinin
+             *     uzunluğudur. Paket yoksa da dolu olabilir. Alan yoksa boş kabul edilir.
+             */
+            loyaltyCards?: components["schemas"]["MeLoyaltyCard"][];
+        };
+        /** @description Kullanılabilir sadakat hediye hakkı ("1 hediye hakkınız var · Fön") */
+        LoyaltyRewardSummary: {
+            /** @example Fön */
+            serviceName: string;
+            /**
+             * Format: date
+             * @description Son kullanım günü (bu gün dahil); süresizse null
+             */
+            expiresOn: string | null;
+        };
+        /** @description Müşteriye gösterilen sadakat kartı ilerlemesi (rezervasyon sayfası Randevum, müşteri uygulaması Paketlerim) */
+        LoyaltyCardProgress: {
+            /** @example 7 */
+            stampCount: number;
+            /** @example 10 */
+            stampTarget: number;
+            /**
+             * @description "3 randevu sonra Fön hediye"
+             * @example 3
+             */
+            remainingToReward: number;
+            /**
+             * @description Kuralın şu anki hediye hizmeti
+             * @example Fön
+             */
+            rewardServiceName: string;
+            rewards: components["schemas"]["LoyaltyRewardSummary"][];
+        };
+        MeLoyaltyCard: components["schemas"]["LoyaltyCardProgress"] & {
+            brand: components["schemas"]["MeBrandRef"];
         };
         /**
          * @description Deposit = kapora havalesi, AppointmentPayment = salonda alınan randevu ödemesi, PackagePurchase = paket satın alma. İstemciler bilinmeyen değeri genel satır olarak gösterir
@@ -10478,7 +10706,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
+        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
         Conflict: {
             headers: {
                 [name: string]: unknown;
@@ -11111,6 +11339,88 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             409: components["responses"]["Conflict"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageGetLoyaltyProgram: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kural */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "configured": true,
+                     *       "isEnabled": true,
+                     *       "stampTarget": 10,
+                     *       "stampTargetMin": 2,
+                     *       "stampTargetMax": 50,
+                     *       "rewardService": {
+                     *         "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11",
+                     *         "name": "Fön"
+                     *       },
+                     *       "eligibleScope": "AllServices",
+                     *       "eligibleServiceIds": [],
+                     *       "rewardValidityDays": null,
+                     *       "version": "W/\"1234\""
+                     *     }
+                     */
+                    "application/json": components["schemas"]["LoyaltyProgram"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    manageUpdateLoyaltyProgram: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "isEnabled": true,
+                 *       "stampTarget": 10,
+                 *       "rewardServiceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11",
+                 *       "eligibleScope": "AllServices",
+                 *       "eligibleServiceIds": [],
+                 *       "rewardValidityDays": null
+                 *     }
+                 */
+                "application/json": components["schemas"]["LoyaltyProgramUpdate"];
+            };
+        };
+        responses: {
+            /** @description Kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoyaltyProgram"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
             412: components["responses"]["PreconditionFailed"];
         };
     };
@@ -12337,6 +12647,90 @@ export interface operations {
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageGetCustomerLoyaltyCard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sadakat kartı */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "program": {
+                     *         "stampTarget": 10,
+                     *         "rewardServiceName": "Fön"
+                     *       },
+                     *       "stampCount": 7,
+                     *       "remainingToReward": 3,
+                     *       "rewards": [
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7a01",
+                     *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11",
+                     *           "serviceName": "Fön",
+                     *           "earnedUtc": "2026-11-21T11:30:00Z",
+                     *           "expiresOn": null
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["CustomerLoyaltyCard"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageAdjustCustomerLoyaltyCard: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "direction": "Add",
+                 *       "count": 2,
+                 *       "reason": "Kâğıt karttan geçiş"
+                 *     }
+                 */
+                "application/json": components["schemas"]["LoyaltyAdjustmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Düzeltildi */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CustomerLoyaltyCard"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
         };
     };
     manageListCustomerPayments: {

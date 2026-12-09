@@ -151,6 +151,7 @@ const paymentMethods: Record<string, string> = {
   Card: 'Kart',
   Transfer: 'Havale',
   PackageRedemption: 'Paketten',
+  LoyaltyReward: 'Hediye',
 };
 
 /** Yöntem: Nakit, Kart (salonun kendi POS'u), Havale, Paketten; bilinmeyen değer "Diğer" (sözleşme PaymentMethod). */

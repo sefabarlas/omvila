@@ -7,6 +7,8 @@ part of 'public_appointment.dart';
 // **************************************************************************
 
 abstract class _$PublicAppointmentCWProxy {
+  PublicAppointment loyaltyCard(LoyaltyCardProgress? loyaltyCard);
+
   PublicAppointment id(String id);
 
   PublicAppointment accessCode(String accessCode);
@@ -60,6 +62,7 @@ abstract class _$PublicAppointmentCWProxy {
   /// PublicAppointment(...).copyWith(id: 12, name: "My name")
   /// ```
   PublicAppointment call({
+    LoyaltyCardProgress? loyaltyCard,
     String id,
     String accessCode,
     String manageUrl,
@@ -91,6 +94,10 @@ class _$PublicAppointmentCWProxyImpl implements _$PublicAppointmentCWProxy {
   const _$PublicAppointmentCWProxyImpl(this._value);
 
   final PublicAppointment _value;
+
+  @override
+  PublicAppointment loyaltyCard(LoyaltyCardProgress? loyaltyCard) =>
+      call(loyaltyCard: loyaltyCard);
 
   @override
   PublicAppointment id(String id) => call(id: id);
@@ -179,6 +186,7 @@ class _$PublicAppointmentCWProxyImpl implements _$PublicAppointmentCWProxy {
   /// ```
   @override
   PublicAppointment call({
+    Object? loyaltyCard = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? accessCode = const $CopyWithPlaceholder(),
     Object? manageUrl = const $CopyWithPlaceholder(),
@@ -203,6 +211,10 @@ class _$PublicAppointmentCWProxyImpl implements _$PublicAppointmentCWProxy {
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointment(
+      loyaltyCard: loyaltyCard == const $CopyWithPlaceholder()
+          ? _value.loyaltyCard
+          // ignore: cast_nullable_to_non_nullable
+          : loyaltyCard as LoyaltyCardProgress?,
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
@@ -336,6 +348,12 @@ PublicAppointment _$PublicAppointmentFromJson(
     ],
   );
   final val = PublicAppointment(
+    loyaltyCard: $checkedConvert(
+      'loyaltyCard',
+      (v) => v == null
+          ? null
+          : LoyaltyCardProgress.fromJson(v as Map<String, dynamic>),
+    ),
     id: $checkedConvert('id', (v) => v as String),
     accessCode: $checkedConvert('accessCode', (v) => v as String),
     manageUrl: $checkedConvert('manageUrl', (v) => v as String),
@@ -421,6 +439,7 @@ PublicAppointment _$PublicAppointmentFromJson(
 Map<String, dynamic> _$PublicAppointmentToJson(
   PublicAppointment instance,
 ) => <String, dynamic>{
+  'loyaltyCard': ?instance.loyaltyCard?.toJson(),
   'id': instance.id,
   'accessCode': instance.accessCode,
   'manageUrl': instance.manageUrl,

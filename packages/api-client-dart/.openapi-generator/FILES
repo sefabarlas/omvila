@@ -169,6 +169,9 @@ lib/src/model/customer_import_commit_request.dart
 lib/src/model/customer_import_preview.dart
 lib/src/model/customer_import_result.dart
 lib/src/model/customer_import_row_error.dart
+lib/src/model/customer_loyalty_card.dart
+lib/src/model/customer_loyalty_card_program.dart
+lib/src/model/customer_loyalty_reward.dart
 lib/src/model/customer_merge_request.dart
 lib/src/model/customer_notification_event.dart
 lib/src/model/customer_package.dart
@@ -208,6 +211,14 @@ lib/src/model/google_calendar_connection.dart
 lib/src/model/in_app_notification.dart
 lib/src/model/in_app_notification_page.dart
 lib/src/model/industry_code.dart
+lib/src/model/loyalty_adjustment_request.dart
+lib/src/model/loyalty_card_progress.dart
+lib/src/model/loyalty_eligible_scope.dart
+lib/src/model/loyalty_program.dart
+lib/src/model/loyalty_program_reward_service.dart
+lib/src/model/loyalty_program_update.dart
+lib/src/model/loyalty_reward_redemption_request.dart
+lib/src/model/loyalty_reward_summary.dart
 lib/src/model/manage_appointment_create.dart
 lib/src/model/manage_appointment_create_deposit.dart
 lib/src/model/manage_appointment_create_items_inner.dart
@@ -269,6 +280,7 @@ lib/src/model/me_consent.dart
 lib/src/model/me_consent_list.dart
 lib/src/model/me_language.dart
 lib/src/model/me_logout_request.dart
+lib/src/model/me_loyalty_card.dart
 lib/src/model/me_marketing_consent_update.dart
 lib/src/model/me_notification.dart
 lib/src/model/me_notification_event.dart
