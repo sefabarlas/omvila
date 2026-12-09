@@ -43,9 +43,27 @@ MePackage paket(
   finishedOn: finished == null ? null : DateTime.parse(finished),
 );
 
+/// Sadakat kartı (C6); varsayılan Paketler.png: 3/10, bir Fön hakkı.
+MeLoyaltyCard sadakatKarti({
+  MeBrandRef? brand,
+  int stamps = 3,
+  int target = 10,
+  String service = 'Fön',
+  List<LoyaltyRewardSummary>? rewards,
+}) => MeLoyaltyCard(
+  brand: brand ?? ref('Kuaför Defne'),
+  stampCount: stamps,
+  stampTarget: target,
+  remainingToReward: target - stamps,
+  rewardServiceName: service,
+  rewards:
+      rewards ?? [LoyaltyRewardSummary(serviceName: service, expiresOn: null)],
+);
+
 /// Paketler.png.
-MePackageList paketler() => MePackageList(
+MePackageList paketler({List<MeLoyaltyCard>? cards}) => MePackageList(
   activeCount: 2,
+  loyaltyCards: cards ?? [sadakatKarti()],
   items: [
     paket(
       'Fön paketi',
