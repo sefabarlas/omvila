@@ -70,10 +70,28 @@ public sealed class VisitDaysTests(PostgresFixture db) : IAsyncLifetime
         result.ShouldBeEmpty();
     }
 
+    [Fact]
+    public async Task LastVisit_IsNewestCompleted_WithServicesAndStaff()
+    {
+        var card = Guid.Parse("0193a8f0-0000-7000-8000-00000000cd21");
+        await AddAsync(card, At(new LocalDate(2026, 9, 1), 11, 0), AppointmentStatus.Completed);
+        var last = await AddAsync(card, At(new LocalDate(2026, 10, 6), 11, 0), AppointmentStatus.Completed);
+        await AddAsync(card, At(new LocalDate(2026, 11, 10), 11, 0), AppointmentStatus.NoShow);
+
+        var visits = await _data.InBrandAsync(
+            sp => sp.GetRequiredService<IAppointmentQueries>().GetLastVisitsAsync(_data.BrandId, [card, Guid.Parse("0193a8f0-0000-7000-8000-00000000cd22")], Ct), Ct);
+
+        var visit = visits.ShouldHaveSingleItem().Value;
+        visit.AppointmentId.ShouldBe(last);
+        visit.BranchId.ShouldBe(_data.Merkez);
+        visit.ServiceNames.ShouldBe(["Saç kesimi"]);
+        visit.StaffIds.ShouldBe([_data.Defne]);
+    }
+
     private Task<IReadOnlyDictionary<Guid, IReadOnlyList<LocalDate>>> QueryAsync(IReadOnlyCollection<Guid> cards, int count) =>
         _data.InBrandAsync(sp => sp.GetRequiredService<IAppointmentQueries>().GetRecentVisitDaysAsync(_data.BrandId, cards, count, Ct), Ct);
 
-    private async Task AddAsync(Guid brandCustomerId, Instant start, AppointmentStatus status)
+    private async Task<Guid> AddAsync(Guid brandCustomerId, Instant start, AppointmentStatus status)
     {
         var id = await _data.InBrandAsync(
             async sp =>
@@ -103,5 +121,7 @@ public sealed class VisitDaysTests(PostgresFixture db) : IAsyncLifetime
                     : $"UPDATE scheduling.appointments SET status = '{status}' WHERE id = '{id}'", connection);
             await command.ExecuteNonQueryAsync(Ct);
         }
+
+        return id;
     }
 }
