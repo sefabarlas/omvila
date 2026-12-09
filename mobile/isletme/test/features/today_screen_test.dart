@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/today/presentation/today_format.dart';
@@ -126,12 +126,9 @@ void main() {
         '/api/v1/manage/appointments/$pendingId',
         pendingDetailJson,
       )
-      ..reply(
-        'POST',
-        '/api/v1/manage/appointments/$pendingId/approve',
-        {'code': 'deposit_required'},
-        status: 409,
-      );
+      ..reply('POST', '/api/v1/manage/appointments/$pendingId/approve', {
+        'code': 'deposit_required',
+      }, status: 409);
     await h.pumpApp(tester);
 
     await tapCentered(tester, find.text('Onayla'));
@@ -157,9 +154,7 @@ void main() {
   });
 
   // MainSaltOkunur: kırmızı şerit; "+ Randevu" görünür ama pasif.
-  testWidgets('salt okunur abonelik: şerit ve pasif + Randevu', (
-    tester,
-  ) async {
+  testWidgets('salt okunur abonelik: şerit ve pasif + Randevu', (tester) async {
     final h = Harness()
       ..signIn(
         session: {
@@ -179,11 +174,7 @@ void main() {
     final pill = find.byType(PassiveNewAppointmentButton);
     expect(
       tester.getSemantics(pill),
-      matchesSemantics(
-        label: 'Randevu',
-        isButton: true,
-        hasEnabledState: true,
-      ),
+      matchesSemantics(label: 'Randevu', isButton: true, hasEnabledState: true),
     );
     final box = tester.widget<DecoratedBox>(
       find.descendant(of: pill, matching: find.byType(DecoratedBox)),
@@ -191,10 +182,7 @@ void main() {
     final element = tester.element(pill);
     final r = element.omvilaRenkler;
     expect((box.decoration as BoxDecoration).color, r.cizgiGuclu);
-    expect(
-      tester.widget<Text>(find.text('Randevu')).style?.color,
-      r.zemin,
-    );
+    expect(tester.widget<Text>(find.text('Randevu')).style?.color, r.zemin);
     expect(find.text('Derya Şahin'), findsOneWidget);
   });
 

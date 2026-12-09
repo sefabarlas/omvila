@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 import 'package:omvila_ui/widgets/ag_gorseli.dart';
@@ -9,7 +9,7 @@ import 'package:omvila_ui/widgets/durum_rozeti.dart';
 /// gelir (`format.dart`, `time.dart`); kart hesap yapmaz.
 class RandevuKarti extends StatelessWidget {
   /// Randevu kartı.
-  const RandevuKarti({
+  const new({
     required this.salonAdi,
     required this.hizmetVePersonel,
     required this.tarih,
@@ -185,9 +185,7 @@ class RandevuKarti extends StatelessWidget {
                       if (amount != null)
                         Text(
                           amount,
-                          style: OmvilaYazi.govdeGuclu.copyWith(
-                            color: r.metin,
-                          ),
+                          style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
                         ),
                       if (amount != null && note != null)
                         const SizedBox(width: OmvilaBosluk.bosluk3),
@@ -220,7 +218,7 @@ class RandevuKarti extends StatelessWidget {
 }
 
 class _Bilgi extends StatelessWidget {
-  const _Bilgi(this.etiket, this.deger);
+  const new(this.etiket, this.deger);
 
   final String etiket;
   final String deger;

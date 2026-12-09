@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
 /// Buton varyantı (design/tasarim-sistemleri/mobil/components/Button).
@@ -32,7 +32,7 @@ enum OmvilaButonBoyutu {
   /// 36: liste içi (dokunma alanı yine 44).
   sm(OmvilaBoyut.kontrolSm);
 
-  const OmvilaButonBoyutu(this.yukseklik);
+  new(this.yukseklik);
 
   /// Görsel yükseklik.
   final double yukseklik;
@@ -42,7 +42,7 @@ enum OmvilaButonBoyutu {
 /// "Onaylanıyor…" gibi [yukleniyorEtiketi].
 class OmvilaButon extends StatelessWidget {
   /// Buton.
-  const OmvilaButon({
+  const new({
     required this.etiket,
     required this.onPressed,
     this.tur = OmvilaButonTuru.birincil,

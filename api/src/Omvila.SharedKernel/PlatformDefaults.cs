@@ -54,6 +54,12 @@ public static class PlatformDefaults
     /// <summary>Şube saat dilimi varsayılanı (AGENTS.md § 5, ADR-0003, dilim-01 § Alan kuralları).</summary>
     public const string DefaultTimeZoneId = "Europe/Istanbul";
 
+    /// <summary>sureler-ve-ayarlar.md § Tekrar randevu: olağan aralık için en az 3 tamamlanan ziyaret (farklı gün).</summary>
+    public const int RebookMinVisits = 3;
+
+    /// <summary>sureler-ve-ayarlar.md § Tekrar randevu: aralık son 5 ziyaretin gün farklarından hesaplanır.</summary>
+    public const int RebookIntervalSampleSize = 5;
+
     /// <summary>Kayıtta oluşan ilk şubenin adı (dilim-01 § Alan kuralları: ad "Merkez").</summary>
     public const string FirstBranchName = "Merkez";
 

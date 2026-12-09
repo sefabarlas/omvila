@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -31,9 +31,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      omvilaApp(
-        const OmvilaDurumRozeti(durum: RandevuDurumu.kaporaBekleniyor),
-      ),
+      omvilaApp(const OmvilaDurumRozeti(durum: RandevuDurumu.kaporaBekleniyor)),
     );
     final text = tester.widget<Text>(find.text('Kapora bekleniyor'));
     expect(text.style?.color, OmvilaRenkler.acik.durumKaporaMetin);

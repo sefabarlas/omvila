@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Yükleme göstergesi (ekran ortası).
 class YukleniyorDurumu extends StatelessWidget {
   /// Yükleniyor.
-  const YukleniyorDurumu({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) => Center(
@@ -21,7 +21,7 @@ class YukleniyorDurumu extends StatelessWidget {
 /// dene" (Durumlar.png § Bağlantı yok).
 class HataDurumu extends StatelessWidget {
   /// [error] genelde [ApiProblem].
-  const HataDurumu({required this.error, required this.onRetry, super.key});
+  const new({required this.error, required this.onRetry, super.key});
 
   /// Hata.
   final Object error;
@@ -64,11 +64,7 @@ enum BaglantiTuru {
 /// randevu bağlantısı için randevuya özel metin.
 class BaglantiGecersizKarti extends StatelessWidget {
   /// Kart.
-  const BaglantiGecersizKarti({
-    required this.onHome,
-    this.tur = BaglantiTuru.salon,
-    super.key,
-  });
+  const new({required this.onHome, this.tur = BaglantiTuru.salon, super.key});
 
   /// "Randevularıma git".
   final VoidCallback onHome;
@@ -113,7 +109,7 @@ enum DurumTonu {
 /// (Durumlar.png § SMS kodu deneme sınırı, Online randevu kapalı).
 class DurumKutusu extends StatelessWidget {
   /// Kutu.
-  const DurumKutusu({
+  const new({
     required this.ikon,
     required this.baslik,
     required this.aciklama,
@@ -194,7 +190,7 @@ bool isOtpLimit(Object? error) =>
 /// `meta.retryAfterSeconds`'tan; yoksa süre yazılmaz.
 class OtpSiniriKutusu extends StatelessWidget {
   /// Kutu.
-  const OtpSiniriKutusu({required this.problem, super.key});
+  const new({required this.problem, super.key});
 
   /// `otp_attempts_exceeded` yanıtı.
   final ApiProblem problem;
@@ -221,11 +217,7 @@ bool isBookingDisabled(Object? error) =>
 /// biliniyorsa "Salonu ara".
 class OnlineRandevuKapaliKutusu extends StatelessWidget {
   /// Kutu.
-  const OnlineRandevuKapaliKutusu({
-    required this.salonAdi,
-    this.onAra,
-    super.key,
-  });
+  const new({required this.salonAdi, this.onAra, super.key});
 
   /// "Kuaför Defne".
   final String salonAdi;

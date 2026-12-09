@@ -13,7 +13,7 @@ const _foto = 'https://img.test/staff-photos/defne.jpg';
 
 /// meGetAppointment ve meGetProfile yanıtlarını veren sahte HTTP.
 class _FakeAdapter implements HttpClientAdapter {
-  _FakeAdapter(this.items);
+  new(this.items);
 
   final List<Map<String, Object?>> items;
 
@@ -125,9 +125,8 @@ void main() {
   });
 
   test('fotoğrafı olmayan personelde staffPhotoUrl null', () async {
-    final target = await _repo([
-      _item(service: 'Fön', staffName: 'Defne Kaya'),
-    ]).reviewTarget(appointmentId: 'g1');
+    final target = await _repo([_item(service: 'Fön', staffName: 'Defne Kaya')])
+        .reviewTarget(appointmentId: 'g1');
 
     expect(target.staffName, 'Defne Kaya');
     expect(target.staffPhotoUrl, isNull);

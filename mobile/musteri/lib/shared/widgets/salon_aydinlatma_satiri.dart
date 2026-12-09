@@ -1,6 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -10,7 +12,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// (rezervasyon-sayfasi/Aydinlatma.png). `BOOKING_URL` yoksa bağlantısız.
 class SalonAydinlatmaSatiri extends ConsumerStatefulWidget {
   /// Satır.
-  const SalonAydinlatmaSatiri({
+  const new({
     required this.brandSlug,
     required this.brandName,
     this.textAlign = TextAlign.start,
@@ -45,7 +47,7 @@ class _SalonAydinlatmaSatiriState extends ConsumerState<SalonAydinlatmaSatiri> {
         .read(configProvider)
         .salonPrivacyNoticeUri(widget.brandSlug);
     if (uri != null) {
-      ref.read(externalActionsProvider).openUrl(uri);
+      unawaited(ref.read(externalActionsProvider).openUrl(uri));
     }
   }
 

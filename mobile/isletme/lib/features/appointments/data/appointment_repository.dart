@@ -31,9 +31,7 @@ customerPackagesProvider = FutureProvider.autoDispose
         final response = await ref
             .watch(apiProvider)
             .getManageCustomersApi()
-            .manageListCustomerPackages(
-              brandCustomerId: brandCustomerId,
-            );
+            .manageListCustomerPackages(brandCustomerId: brandCustomerId);
         return response.data!.items;
       } on DioException catch (e) {
         throw ApiProblem.fromDioException(e);
@@ -44,7 +42,7 @@ customerPackagesProvider = FutureProvider.autoDispose
 /// gönderir; para kaydedenler (kapora, tamamla) ayrıca Idempotency-Key.
 class AppointmentActions {
   /// Eylemler.
-  const AppointmentActions(this._api);
+  const new(this._api);
 
   final OmvilaApi _api;
 

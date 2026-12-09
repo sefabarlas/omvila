@@ -21,7 +21,7 @@ enum RefreshOutcome {
 /// (kodlama-flutter.md § API). Yenileme jetonu her kullanımda döner.
 class AuthTokens implements AuthSession {
   /// [refresher] yenileme ucunu kimliksiz çağırır.
-  AuthTokens({required this.store, required this.refresher});
+  new({required this.store, required this.refresher});
 
   /// Güvenli depo.
   final KeyValueStore store;

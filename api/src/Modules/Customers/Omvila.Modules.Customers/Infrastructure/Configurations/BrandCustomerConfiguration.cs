@@ -17,6 +17,7 @@ internal sealed class BrandCustomerConfiguration : IEntityTypeConfiguration<Bran
                 "ck_brand_customers_counters",
                 "visit_count >= 0 AND cancel_count >= 0 AND no_show_count >= 0 AND total_spent_minor >= 0");
             table.HasCheckConstraint("ck_brand_customers_birth_year", "birth_year IS NULL OR birth_year >= 1900");
+            table.HasCheckConstraint("ck_brand_customers_usual_visit_interval", "usual_visit_interval_days IS NULL OR usual_visit_interval_days >= 1");
         });
         builder.HasKey(x => x.Id);
         builder.Property(x => x.Id).ValueGeneratedNever();

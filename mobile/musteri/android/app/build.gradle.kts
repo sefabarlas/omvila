@@ -20,7 +20,9 @@ val hasUploadKey = !uploadStoreFile.isNullOrBlank() && !uploadStorePassword.isNu
 
 android {
     namespace = "com.omvila.app"
-    compileSdk = flutter.compileSdkVersion
+    // sms_autofill 2.6 compileSdk 37 istiyor; Flutter 3.50 varsayılanı 36. Yalnız derleme API'si;
+    // targetSdk (çalışma davranışı) Flutter'ın varsayılanında kalır.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

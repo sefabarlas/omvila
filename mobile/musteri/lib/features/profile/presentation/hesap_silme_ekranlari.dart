@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -19,7 +19,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// sil" → meRequestAccountDeletionOtp → kod ekranı.
 class HesapSilEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const HesapSilEkrani({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<HesapSilEkrani> createState() => _HesapSilEkraniState();
@@ -190,7 +190,7 @@ class _HesapSilEkraniState extends ConsumerState<HesapSilEkrani> {
 }
 
 class _IptalUyarisi extends StatelessWidget {
-  const _IptalUyarisi({required this.onizleme});
+  const new({required this.onizleme});
 
   final DeletionPreview onizleme;
 
@@ -239,7 +239,7 @@ class _IptalUyarisi extends StatelessWidget {
 }
 
 class _Bolum extends StatelessWidget {
-  const _Bolum(this.metin);
+  const new(this.metin);
 
   final String metin;
 
@@ -260,7 +260,7 @@ class _Bolum extends StatelessWidget {
 }
 
 class _Madde extends StatelessWidget {
-  const _Madde({
+  const new({
     required this.ikon,
     required this.renk,
     required this.baslik,
@@ -310,7 +310,7 @@ class _Madde extends StatelessWidget {
 /// HesapSilindi açılır.
 class HesapSilKodEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const HesapSilKodEkrani({required this.challenge, super.key});
+  const new({required this.challenge, super.key});
 
   /// meRequestAccountDeletionOtp yanıtı.
   final OtpChallengeResponse challenge;
@@ -524,7 +524,7 @@ class _HesapSilKodEkraniState extends ConsumerState<HesapSilKodEkrani> {
 /// Hesabınız silindi (HesapSilindi): "Kapat" oturumu kapatır, Giriş açılır.
 class HesapSilindiEkrani extends ConsumerWidget {
   /// Ekran.
-  const HesapSilindiEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
