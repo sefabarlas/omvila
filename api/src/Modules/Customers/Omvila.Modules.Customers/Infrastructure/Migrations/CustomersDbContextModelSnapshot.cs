@@ -101,6 +101,14 @@ namespace Omvila.Modules.Customers.Infrastructure.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("preferred_staff_id");
 
+                    b.Property<Guid?>("RebookCalledByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("rebook_called_by_user_id");
+
+                    b.Property<Instant?>("RebookCalledUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("rebook_called_utc");
+
                     b.Property<string>("Source")
                         .IsRequired()
                         .HasMaxLength(10)
@@ -110,6 +118,10 @@ namespace Omvila.Modules.Customers.Infrastructure.Migrations
                     b.Property<long>("TotalSpentMinor")
                         .HasColumnType("bigint")
                         .HasColumnName("total_spent_minor");
+
+                    b.Property<int?>("UsualVisitIntervalDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("usual_visit_interval_days");
 
                     b.Property<uint>("Version")
                         .IsConcurrencyToken()
@@ -141,6 +153,8 @@ namespace Omvila.Modules.Customers.Infrastructure.Migrations
                             t.HasCheckConstraint("ck_brand_customers_counters", "visit_count >= 0 AND cancel_count >= 0 AND no_show_count >= 0 AND total_spent_minor >= 0");
 
                             t.HasCheckConstraint("ck_brand_customers_source", "source IN ('Online', 'Panel', 'Phone', 'WalkIn', 'Import')");
+
+                            t.HasCheckConstraint("ck_brand_customers_usual_visit_interval", "usual_visit_interval_days IS NULL OR usual_visit_interval_days >= 1");
                         });
                 });
 
