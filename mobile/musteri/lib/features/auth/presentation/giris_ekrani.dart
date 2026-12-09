@@ -1,8 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/shared/widgets/omvila_logo.dart';
@@ -11,7 +13,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// Giriş: telefon ve "Kod gönder" (Giris.png). Şifre ve üyelik formu yok.
 class GirisEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const GirisEkrani({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<GirisEkrani> createState() => _GirisEkraniState();
@@ -76,7 +78,7 @@ class _GirisEkraniState extends ConsumerState<GirisEkrani> {
   void _openPrivacy() {
     final url = ref.read(configProvider).privacyNoticeUrl;
     if (url != null) {
-      ref.read(externalActionsProvider).openUrl(Uri.parse(url));
+      unawaited(ref.read(externalActionsProvider).openUrl(Uri.parse(url)));
     }
   }
 
@@ -124,9 +126,7 @@ class _GirisEkraniState extends ConsumerState<GirisEkrani> {
                         ),
                         child: Text(
                           '+90',
-                          style: OmvilaYazi.govdeGuclu.copyWith(
-                            color: r.metin,
-                          ),
+                          style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
                         ),
                       ),
                       prefixIconConstraints: const BoxConstraints(),
@@ -180,7 +180,7 @@ class _GirisEkraniState extends ConsumerState<GirisEkrani> {
 }
 
 class _Kahraman extends StatelessWidget {
-  const _Kahraman({required this.renkler});
+  const new({required this.renkler});
 
   final OmvilaRenkler renkler;
 

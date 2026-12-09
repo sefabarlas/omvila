@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 @immutable
 class ReviewTarget {
   /// Hedef; [appointmentId] veya [accessCode] dolu.
-  const ReviewTarget({
+  const new({
     required this.brandName,
     required this.serviceNames,
     required this.startUtc,

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
@@ -14,7 +14,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// `appointment.deposit.mark` izniyle açılır. Değişiklik olursa true döner.
 class DepositSheet extends ConsumerStatefulWidget {
   /// Alt sayfa.
-  const DepositSheet({required this.appointment, super.key});
+  const new({required this.appointment, super.key});
 
   /// Kapora bekleyen randevu.
   final AppointmentDetail appointment;

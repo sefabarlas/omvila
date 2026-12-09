@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
@@ -58,31 +58,27 @@ Future<TestDeps> _pump(
 }
 
 BookingDraft _read(WidgetTester tester, Type screen) =>
-    ProviderScope.containerOf(
-      tester.element(find.byType(screen)),
-    ).read(bookingProvider)!;
+    ProviderScope.containerOf(tester.element(find.byType(screen)))
+        .read(bookingProvider)!;
 
 void main() {
   test('sayıya iyelik eki', () {
-    expect(
-      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 40, 60, 100].map(sayiIyelik),
-      [
-        "1'i",
-        "2'si",
-        "3'ü",
-        "4'ü",
-        "5'i",
-        "6'sı",
-        "7'si",
-        "8'i",
-        "9'u",
-        "10'u",
-        "20'si",
-        "40'ı",
-        "60'ı",
-        "100'ü",
-      ],
-    );
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 40, 60, 100].map(sayiIyelik), [
+      "1'i",
+      "2'si",
+      "3'ü",
+      "4'ü",
+      "5'i",
+      "6'sı",
+      "7'si",
+      "8'i",
+      "9'u",
+      "10'u",
+      "20'si",
+      "40'ı",
+      "60'ı",
+      "100'ü",
+    ]);
   });
 
   test('tutar: paketten düşülen hariç, kişi farkı dahil', () {

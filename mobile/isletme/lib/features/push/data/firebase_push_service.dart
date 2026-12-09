@@ -26,7 +26,7 @@ Future<void> _initializeFirebase() => Firebase.initializeApp();
 /// (soğuk açılış getInitialMessage, arka plan onMessageOpenedApp).
 class FirebasePushService implements PushService {
   /// Firebase açıldıktan sonra `FirebaseMessaging.instance` ile.
-  FirebasePushService(this._messaging);
+  new(this._messaging);
 
   final FirebaseMessaging _messaging;
 

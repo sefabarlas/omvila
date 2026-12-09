@@ -1,0 +1,2 @@
+# Onaylı kırıcı değişiklikler için tek seferlik istisna (oasdiff --err-ignore). Her satır yalnız bir değişikliği yok sayar.
+# Satır, değişiklik main'e girdiği PR'dan sonra ayrı bir PR'la silinir; boş dosya istisna yok demektir.

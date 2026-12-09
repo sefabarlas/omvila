@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
@@ -6,11 +6,7 @@ import 'package:omvila_ui/theme/omvila_theme.dart';
 @immutable
 class GunSecenegi {
   /// [tarih] şubenin yerel günü ("2026-11-26").
-  const GunSecenegi({
-    required this.tarih,
-    this.uygun = false,
-    this.kapali = false,
-  });
+  const new({required this.tarih, this.uygun = false, this.kapali = false});
 
   /// Yerel gün.
   final String tarih;
@@ -26,7 +22,7 @@ class GunSecenegi {
 /// saati olan günde nokta; kapalı gün devre dışı. Seçili gün marka dolgu.
 class GunSeridi extends StatelessWidget {
   /// Şerit.
-  const GunSeridi({
+  const new({
     required this.gunler,
     required this.secili,
     required this.onSecildi,
@@ -62,7 +58,7 @@ class GunSeridi extends StatelessWidget {
 }
 
 class _Gun extends StatelessWidget {
-  const _Gun({required this.gun, required this.secili, required this.onTap});
+  const new({required this.gun, required this.secili, required this.onTap});
 
   final GunSecenegi gun;
   final bool secili;

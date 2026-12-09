@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
@@ -18,7 +18,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// (Salonlarım `lastStaffId`; okunamazsa ipucu gösterilmez).
 class PersonelEkrani extends ConsumerWidget {
   /// Ekran.
-  const PersonelEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -200,7 +200,7 @@ extension on List<Widget> {
 }
 
 class _KisiSatiri extends StatelessWidget {
-  const _KisiSatiri({
+  const new({
     required this.ad,
     required this.secili,
     required this.onTap,

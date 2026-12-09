@@ -7,7 +7,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 @immutable
 class DeletionPreview {
   /// Önizleme.
-  const DeletionPreview({required this.upcoming, required this.usablePackages});
+  const new({required this.upcoming, required this.usablePackages});
 
   /// İptal edilecek yaklaşan randevular.
   final List<MeAppointmentSummary> upcoming;
@@ -53,7 +53,7 @@ abstract interface class ProfileRepository {
 /// Üretilmiş istemciyle.
 final class ApiProfileRepository implements ProfileRepository {
   /// [api] müşteri jetonuyla.
-  const ApiProfileRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;

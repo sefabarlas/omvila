@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:alchemist/alchemist.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
@@ -11,7 +13,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 
 /// Ekranı tasarım boyutunda (390×844) açık, koyu ve açık 1.3× yazıda tek
 /// golden dosyasında çizer (dilim-05 KK11, test-stratejisi.md).
-Future<void> screenGoldenTest(
+void screenGoldenTest(
   String description, {
   required String fileName,
   required WidgetBuilder builder,
@@ -41,25 +43,27 @@ Future<void> screenGoldenTest(
     ),
   );
 
-  return goldenTest(
-    description,
-    fileName: fileName,
-    builder: () => GoldenTestGroup(
-      columns: 3,
-      children: [
-        GoldenTestScenario(
-          name: 'acik',
-          child: scenario(OmvilaTema.acik(), 1),
-        ),
-        GoldenTestScenario(
-          name: 'koyu',
-          child: scenario(OmvilaTema.koyu(), 1),
-        ),
-        GoldenTestScenario(
-          name: 'acik 1.3x',
-          child: scenario(OmvilaTema.acik(), 1.3),
-        ),
-      ],
+  unawaited(
+    goldenTest(
+      description,
+      fileName: fileName,
+      builder: () => GoldenTestGroup(
+        columns: 3,
+        children: [
+          GoldenTestScenario(
+            name: 'acik',
+            child: scenario(OmvilaTema.acik(), 1),
+          ),
+          GoldenTestScenario(
+            name: 'koyu',
+            child: scenario(OmvilaTema.koyu(), 1),
+          ),
+          GoldenTestScenario(
+            name: 'acik 1.3x',
+            child: scenario(OmvilaTema.acik(), 1.3),
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -67,7 +71,7 @@ Future<void> screenGoldenTest(
 /// Sabit oturum.
 class FixedAuth extends AuthController {
   /// [session] null ise giriş yapılmamış.
-  FixedAuth(this.session);
+  new(this.session);
 
   /// Oturum.
   final ManageSession? session;
@@ -79,7 +83,7 @@ class FixedAuth extends AuthController {
 /// Sabit bildirim izni tercihi.
 class FixedPushPrompt extends PushPromptController {
   /// Tercih.
-  FixedPushPrompt({this.permission = PushPermission.granted});
+  new({this.permission = PushPermission.granted});
 
   /// İzin.
   final PushPermission permission;

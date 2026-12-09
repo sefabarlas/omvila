@@ -122,26 +122,51 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/admin/session", _defneToken)).Status.ShouldBe(401);
         (await _api.GetAsync("/api/v1/admin/overview", _defneToken)).Status.ShouldBe(401);
 
-        // Yenileme jetonu döner; kullanılmış jeton yeniden gelirse zincir iptal; salon yenileme ucu admin jetonunu kabul etmez.
-        var rotated = await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", new { refreshToken = refresh });
+        // Yenileme jetonu HttpOnly oturum çerezinde, gövdede yok (A3 bulgu 16); X-Requested-With'siz çerez isteği 401.
+        // Kullanılmış jeton yeniden gelirse zincir iptal; salon yenileme ucu admin jetonunu kabul etmez.
+        (await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", null, headers: new Dictionary<string, string>(StringComparer.Ordinal) { ["Cookie"] = refresh }))
+            .Status.ShouldBe(401, "X-Requested-With yok");
+        var rotated = await AdminRefreshAsync(refresh);
         rotated.Status.ShouldBe(200, rotated.Body.ToString());
-        var next = rotated.Body.GetProperty("refreshToken").GetString()!;
+        rotated.Body.TryGetProperty("refreshToken", out _).ShouldBeFalse();
+        var next = AdminCookie(rotated);
         string.Equals(next, refresh, StringComparison.Ordinal).ShouldBeFalse();
         (await _api.GetAsync("/api/v1/admin/session", rotated.Body.GetProperty("accessToken").GetString()!)).Status.ShouldBe(200);
-        (await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", new { refreshToken = refresh })).Status.ShouldBe(401);
-        (await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", new { refreshToken = next })).Status.ShouldBe(401, "zincir iptal edildi");
+        var reused = await AdminRefreshAsync(refresh);
+        reused.Status.ShouldBe(401);
+        reused.Header("Set-Cookie")!.ShouldStartWith("omvila_admin_rt=;");
+        (await AdminRefreshAsync(next)).Status.ShouldBe(401, "zincir iptal edildi");
+        (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/auth/refresh", null, headers: AdminCookieHeaders(next.Replace("omvila_admin_rt=", "omvila_rt=", StringComparison.Ordinal))))
+            .Status.ShouldBe(401);
+    }
+
+    [Fact]
+    public async Task SignIn_SetsSessionOnlyStrictCookieOnAdminPath()
+    {
+        var verified = await AdminVerifyAsync(SupportPhone);
+
+        verified.Body.TryGetProperty("refreshToken", out _).ShouldBeFalse();
+        var cookie = verified.Header("Set-Cookie").ShouldNotBeNull();
+        cookie.ShouldStartWith("omvila_admin_rt=");
+        cookie.ShouldContain("path=/api/v1/admin/auth", Case.Insensitive);
+        cookie.ShouldContain("httponly", Case.Insensitive);
+        cookie.ShouldContain("secure", Case.Insensitive);
+        cookie.ShouldContain("samesite=strict", Case.Insensitive);
+        cookie.ShouldNotContain("expires=", Case.Insensitive);
     }
 
     [Fact]
     public async Task Logout_RevokesChain_AndRemovedRoleCannotRefresh()
     {
         var (access, refresh) = await AdminSignInAsync(AdminPhone);
-        (await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/logout", new { refreshToken = refresh }, access)).Status.ShouldBe(204);
-        (await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", new { refreshToken = refresh })).Status.ShouldBe(401);
+        var logout = await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/logout", null, access, AdminCookieHeaders(refresh));
+        logout.Status.ShouldBe(204);
+        logout.Header("Set-Cookie")!.ShouldStartWith("omvila_admin_rt=;");
+        (await AdminRefreshAsync(refresh)).Status.ShouldBe(401);
 
         var (_, second) = await AdminSignInAsync(FinancePhone);
         await _api.ScalarAsync<long>($"WITH u AS (UPDATE identity.users SET platform_role = NULL WHERE phone_e164 = '{FinancePhone}' RETURNING 1) SELECT count(*) FROM u");
-        (await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", new { refreshToken = second })).Status.ShouldBe(401);
+        (await AdminRefreshAsync(second)).Status.ShouldBe(401);
     }
 
     [Fact]
@@ -437,6 +462,12 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
 
     private async Task<(string Access, string Refresh)> AdminSignInAsync(string phone)
     {
+        var verified = await AdminVerifyAsync(phone);
+        return (verified.Body.GetProperty("accessToken").GetString()!, AdminCookie(verified));
+    }
+
+    private async Task<ManageApi.Response> AdminVerifyAsync(string phone)
+    {
         _factory.Clock.Advance(Duration.FromMinutes(2));
         var otp = await _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/otp/request", new { phone });
         otp.Status.ShouldBe(202, otp.Body.ToString());
@@ -444,8 +475,17 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
             HttpMethod.Post, "/api/v1/admin/auth/otp/verify", new { otpId = otp.Body.GetProperty("otpId").GetGuid(), code = await LatestCodeAsync(phone) });
         verified.Status.ShouldBe(200, verified.Body.ToString());
         verified.Body.GetProperty("expiresInSeconds").GetInt32().ShouldBe(36000);
-        return (verified.Body.GetProperty("accessToken").GetString()!, verified.Body.GetProperty("refreshToken").GetString()!);
+        return verified;
     }
+
+    private Task<ManageApi.Response> AdminRefreshAsync(string cookie) =>
+        _api.SendAsync(HttpMethod.Post, "/api/v1/admin/auth/refresh", null, headers: AdminCookieHeaders(cookie));
+
+    // Set-Cookie'nin ad=değer kısmı (tarayıcının geri gönderdiği Cookie başlığı).
+    private static string AdminCookie(ManageApi.Response response) => response.Header("Set-Cookie").ShouldNotBeNull().Split(';')[0];
+
+    private static Dictionary<string, string> AdminCookieHeaders(string cookie) =>
+        new(StringComparer.Ordinal) { ["Cookie"] = cookie, ["X-Requested-With"] = "XMLHttpRequest" };
 
     // Google Takvim bağlantısı (Integrations, IPlatformCalendarLinks): bir etkin, bir kesilmiş bağlantı.
     private Task<int> SeedCalendarLinksAsync() => _api.ScalarAsync<int>($"""

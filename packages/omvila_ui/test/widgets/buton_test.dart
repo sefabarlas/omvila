@@ -1,6 +1,6 @@
 import 'package:alchemist/alchemist.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
@@ -38,9 +38,7 @@ void main() {
     );
   });
 
-  testWidgets('yüklenirken dokunuş yok sayılır, metin değişir', (
-    tester,
-  ) async {
+  testWidgets('yüklenirken dokunuş yok sayılır, metin değişir', (tester) async {
     var taps = 0;
     await tester.pumpWidget(
       omvilaApp(
@@ -105,10 +103,7 @@ void main() {
     );
     Material materialOf(String key) => tester.widget<Material>(
       find
-          .descendant(
-            of: find.byKey(Key(key)),
-            matching: find.byType(Material),
-          )
+          .descendant(of: find.byKey(Key(key)), matching: find.byType(Material))
           .first,
     );
     final ikincil = materialOf('ikincil');

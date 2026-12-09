@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -13,7 +13,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 @immutable
 class OtpStep {
   /// Adım.
-  const OtpStep({required this.phoneE164, required this.challenge});
+  const new({required this.phoneE164, required this.challenge});
 
   /// E.164 numara.
   final String phoneE164;
@@ -26,7 +26,7 @@ class OtpStep {
 /// `resendAfterSeconds` değerinden geri sayılır (sabit süre yok).
 class LoginCodeScreen extends ConsumerStatefulWidget {
   /// Kod ekranı.
-  const LoginCodeScreen({required this.step, super.key});
+  const new({required this.step, super.key});
 
   /// Giriş adımı.
   final OtpStep step;
@@ -133,9 +133,7 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: OmvilaBosluk.bosluk6,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: OmvilaBosluk.bosluk6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -157,9 +155,7 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
                     Text(
                       '${_challenge.phoneMasked} numarasına 6 haneli kod '
                       'gönderdik.',
-                      style: OmvilaYazi.govde.copyWith(
-                        color: r.metinIkincil,
-                      ),
+                      style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
                     ),
                     const SizedBox(height: OmvilaBosluk.bosluk6),
                     OtpGirisi(

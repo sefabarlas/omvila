@@ -11,6 +11,7 @@ type CustomerAppointmentRow = components['schemas']['CustomerAppointmentRow'];
 type CustomerPackage = components['schemas']['CustomerPackage'];
 type PaymentView = components['schemas']['PaymentView'];
 type DataDeletionRequestView = components['schemas']['DataDeletionRequestView'];
+type RebookDueCustomer = components['schemas']['RebookDueCustomer'];
 
 export interface CustomersFakeOptions {
   /** Markada hiç müşteri yok (MusterilerBos). */
@@ -21,6 +22,8 @@ export interface CustomersFakeOptions {
   noDeletionRequests?: boolean;
   /** "SMS gönder" penceresindeki kalan kontör (varsayılan 842). */
   smsCreditBalance?: number;
+  /** Tekrar zamanı gelen müşteri yok (MusterilerTekrarBos). */
+  rebookEmpty?: boolean;
 }
 
 /** Selin'in yaklaşan randevusu ("SMS gönder" penceresi). */
@@ -294,6 +297,32 @@ export const deletionRequestsFixture: DataDeletionRequestView[] = [
 
 export const importId = '0193a8f0-0000-7000-8000-00000000c501';
 
+/** Tekrar zamanı listesi (MusterilerTekrar; dilim 7), sunucunun sırasıyla (geçen gün ÷ aralık: 72/30, 35/21). */
+export const rebookDueFixture: RebookDueCustomer[] = [
+  {
+    id: customerIds.tulin,
+    fullName: 'Tülin Aksoy',
+    phone: '+905329014418',
+    visitCount: 3,
+    lastVisitOn: '2026-09-14',
+    usualIntervalDays: 30,
+    overdueDays: 42,
+    lastServiceNames: ['Saç kesimi', 'Fön'],
+    lastStaffNames: ['Mert Demir'],
+  },
+  {
+    id: customerIds.derya,
+    fullName: 'Derya Şahin',
+    phone: '+905327602118',
+    visitCount: 6,
+    lastVisitOn: '2026-10-21',
+    usualIntervalDays: 21,
+    overdueDays: 14,
+    lastServiceNames: ['Dip boya'],
+    lastStaffNames: ['Can Yücel'],
+  },
+];
+
 /** Sahte sayfa boyu (istemcinin limit'inden bağımsız, "Daha fazla göster" denensin diye). */
 export const fakeCustomerPageSize = 4;
 
@@ -352,6 +381,7 @@ export function createCustomersFake(session: ManageSession, options: CustomersFa
   const deletionRequests = options.noDeletionRequests
     ? []
     : deletionRequestsFixture.map((r) => ({ ...r }));
+  const rebookDue = options.rebookEmpty ? [] : rebookDueFixture.map((r) => ({ ...r }));
   const normalize = (name: string) => name.trim().toLocaleLowerCase('tr-TR');
 
   return async (request: Request): Promise<Response | null> => {
@@ -359,6 +389,26 @@ export function createCustomersFake(session: ManageSession, options: CustomersFa
     const path = url.pathname;
     if (path === '/api/v1/manage/customer-deletion-requests') {
       return json(200, { items: deletionRequests, nextCursor: null });
+    }
+
+    if (path === '/api/v1/manage/customers/rebook-due') {
+      const limit = Number(url.searchParams.get('limit') ?? '50');
+      return json(200, {
+        items: rebookDue.slice(0, limit),
+        nextCursor: null,
+        total: rebookDue.length,
+      });
+    }
+
+    const rebookCall = /^\/api\/v1\/manage\/customers\/([^/]+)\/rebook-call$/.exec(path);
+    if (rebookCall && request.method === 'POST') {
+      const index = rebookDue.findIndex((r) => r.id === rebookCall[1]);
+      if (index < 0) {
+        return json(404, { code: 'not_found' });
+      }
+
+      rebookDue.splice(index, 1);
+      return new Response(null, { status: 204 });
     }
 
     if (path === '/api/v1/manage/customers/export') {

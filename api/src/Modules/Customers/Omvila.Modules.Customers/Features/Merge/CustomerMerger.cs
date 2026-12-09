@@ -14,7 +14,11 @@ namespace Omvila.Modules.Customers.Features.Merge;
 /// Global kişiler birleştirilmez. Rızalar taşınmaz: rıza kişiye (telefona) aittir (T-92).
 /// </summary>
 internal sealed class CustomerMerger(
-    CustomersDbContext db, IEnumerable<ICustomerMergeParticipant> participants, IAuditLog audit, IClock clock)
+    CustomersDbContext db,
+    IEnumerable<ICustomerMergeParticipant> participants,
+    ICustomerVisitIntervals visitIntervals,
+    IAuditLog audit,
+    IClock clock)
 {
     public async Task<Result> MergeAsync(Guid brandId, Guid targetId, CustomerMergeRequest body, AuditActor actor, CancellationToken ct)
     {
@@ -44,6 +48,9 @@ internal sealed class CustomerMerger(
         {
             await participant.MergeAsync(merge, ct);
         }
+
+        // Randevular kalan karta taşındı; olağan aralık birleşik geçmişten yeniden hesaplanır (dilim 7, kriter 8).
+        await visitIntervals.RecomputeAsync(brandId, target.Id, ct);
 
         await audit.WriteAsync(
             actor.Entry(brandId, AuditAction.Update, nameof(Domain.BrandCustomer), target.Id, new Dictionary<string, object?>(StringComparer.Ordinal)

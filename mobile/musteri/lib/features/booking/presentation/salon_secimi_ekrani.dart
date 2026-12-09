@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -23,7 +23,7 @@ final FutureProvider<List<MeBrand>> brandsProvider =
 /// Salon seçilince (birden çok şubede önce şube) hizmet adımı açılır.
 class SalonSecimiEkrani extends ConsumerWidget {
   /// Ekran.
-  const SalonSecimiEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -188,7 +188,7 @@ Future<void> salonSecildi(
 }
 
 class _SalonSatiri extends ConsumerWidget {
-  const _SalonSatiri({required this.brand});
+  const new({required this.brand});
 
   final MeBrand brand;
 

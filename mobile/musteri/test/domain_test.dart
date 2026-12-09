@@ -48,9 +48,8 @@ void main() {
     });
 
     test('rezervasyon sayfası kökünün alan adı da tanınır', () {
-      final config = const AppConfig(
-        apiUrl: 'https://api.test.omvila.com.tr',
-      ).copyWithLinks(bookingUrl: 'https://randevu.test.omvila.com.tr');
+      final config = const AppConfig(apiUrl: 'https://api.test.omvila.com.tr')
+          .copyWithLinks(bookingUrl: 'https://randevu.test.omvila.com.tr');
 
       expect(config.linkHosts, containsAll(AppConfig.defaultLinkHosts));
       expect(

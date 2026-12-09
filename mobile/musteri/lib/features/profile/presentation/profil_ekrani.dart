@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -19,7 +19,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// ve iletişim) ve "Çıkış yap".
 class ProfilEkrani extends ConsumerWidget {
   /// Ekran.
-  const ProfilEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,7 +60,7 @@ class ProfilEkrani extends ConsumerWidget {
 }
 
 class _Baslik extends StatelessWidget {
-  const _Baslik({required this.profil});
+  const new({required this.profil});
 
   final MeProfile profil;
 
@@ -106,7 +106,7 @@ class _Baslik extends StatelessWidget {
 }
 
 class _Salonlarim extends ConsumerWidget {
-  const _Salonlarim();
+  const new();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -131,9 +131,7 @@ class _Salonlarim extends ConsumerWidget {
           color: r.zeminYukseltilmis,
           borderRadius: BorderRadius.circular(OmvilaKose.koseLg),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: OmvilaBosluk.bosluk3,
-            ),
+            padding: const EdgeInsets.symmetric(vertical: OmvilaBosluk.bosluk3),
             child: switch (brands) {
               AsyncData() when items.isEmpty => Padding(
                 padding: const EdgeInsets.symmetric(
@@ -152,9 +150,7 @@ class _Salonlarim extends ConsumerWidget {
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final b in items) _SalonKutusu(brand: b),
-                  ],
+                  children: [for (final b in items) _SalonKutusu(brand: b)],
                 ),
               ),
               AsyncError() => Padding(
@@ -183,7 +179,7 @@ class _Salonlarim extends ConsumerWidget {
 }
 
 class _SalonKutusu extends ConsumerWidget {
-  const _SalonKutusu({required this.brand});
+  const new({required this.brand});
 
   final MeBrand brand;
 
@@ -255,7 +251,7 @@ class _SalonKutusu extends ConsumerWidget {
 }
 
 class _Menu extends ConsumerWidget {
-  const _Menu();
+  const new();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -304,7 +300,7 @@ class _Menu extends ConsumerWidget {
 /// Menü satırı: ikon kutusu, başlık, alt metin, ok.
 class MenuSatiri extends StatelessWidget {
   /// Satır.
-  const MenuSatiri({
+  const new({
     required this.ikon,
     required this.baslik,
     required this.onTap,
@@ -347,9 +343,7 @@ class MenuSatiri extends StatelessWidget {
                   if (sub != null)
                     Text(
                       sub,
-                      style: OmvilaYazi.ikincil.copyWith(
-                        color: r.metinIkincil,
-                      ),
+                      style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                     ),
                 ],
               ),
@@ -363,7 +357,7 @@ class MenuSatiri extends StatelessWidget {
 }
 
 class _CikisYap extends ConsumerStatefulWidget {
-  const _CikisYap();
+  const new();
 
   @override
   ConsumerState<_CikisYap> createState() => _CikisYapState();
@@ -418,7 +412,7 @@ Future<void> temaGoster(BuildContext context) => showModalBottomSheet<void>(
 /// Tema alt sayfası.
 class TemaSayfasi extends ConsumerWidget {
   /// Sayfa.
-  const TemaSayfasi({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -475,7 +469,7 @@ Future<void> yardimGoster(BuildContext context) => showModalBottomSheet<void>(
 /// Yardım alt sayfası.
 class YardimSayfasi extends ConsumerWidget {
   /// Sayfa.
-  const YardimSayfasi({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

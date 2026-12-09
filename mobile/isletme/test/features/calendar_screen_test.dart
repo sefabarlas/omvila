@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -146,12 +146,9 @@ void main() {
     await tester.pumpAndSettle();
 
     final request = h.api.to('GET', calendarPath).last.options;
-    expect(
-      request.uri.queryParametersAll['staffIds'],
-      [
-        ([defneId, zeynepId]..sort()).join(','),
-      ],
-    );
+    expect(request.uri.queryParametersAll['staffIds'], [
+      ([defneId, zeynepId]..sort()).join(','),
+    ]);
     expect(find.text('Can'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('Gizem Arslan')), findsNothing);
     expect(find.text('Defne'), findsOneWidget);

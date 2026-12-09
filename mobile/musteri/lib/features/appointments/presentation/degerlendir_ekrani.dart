@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.dart';
@@ -32,7 +32,7 @@ const puanAdlari = ['Kötü', 'İdare eder', 'İyi', 'Çok iyi', 'Mükemmel'];
 /// puan gösterilir.
 class DegerlendirEkrani extends ConsumerStatefulWidget {
   /// Ekran; [appointmentId] (uygulama içi) veya [accessCode] (`/d/{code}`).
-  const DegerlendirEkrani({this.appointmentId, this.accessCode, super.key});
+  const new({this.appointmentId, this.accessCode, super.key});
 
   /// Randevu kimliği.
   final String? appointmentId;
@@ -317,7 +317,7 @@ class _DegerlendirEkraniState extends ConsumerState<DegerlendirEkrani> {
 /// 1–5 yıldız puan (components/RatingInput): her yıldız 44×44 dokunma alanı.
 class PuanSecici extends StatelessWidget {
   /// Seçici; [puan] 0 ise seçilmedi.
-  const PuanSecici({required this.puan, required this.onSecildi, super.key});
+  const new({required this.puan, required this.onSecildi, super.key});
 
   /// Seçili puan.
   final int puan;

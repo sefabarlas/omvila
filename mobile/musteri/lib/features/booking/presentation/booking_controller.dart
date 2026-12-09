@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -16,9 +18,8 @@ final NotifierProvider<BookingController, BookingDraft?> bookingProvider =
 /// açılır; geri tuşu hizmet adımına döner.
 void aynisiniTekrarAl(BuildContext context, WidgetRef ref, BookingDraft draft) {
   ref.read(bookingProvider.notifier).start(draft);
-  context
-    ..push<void>(Routes.yrHizmet)
-    ..push<void>(Routes.yrSaat);
+  unawaited(context.push<void>(Routes.yrHizmet));
+  unawaited(context.push<void>(Routes.yrSaat));
 }
 
 /// Şubenin kataloğu.

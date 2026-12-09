@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 @immutable
 class CalendarEntry {
   /// Takvim kaydı; zamanlar UTC an.
-  const CalendarEntry({
+  const new({
     required this.title,
     required this.startUtc,
     required this.endUtc,
@@ -46,7 +46,7 @@ abstract interface class ExternalActions {
 /// `url_launcher` ve `add_2_calendar`.
 final class PlatformExternalActions implements ExternalActions {
   /// Platform eylemleri.
-  const PlatformExternalActions();
+  const new();
 
   @override
   Future<bool> openUrl(Uri url) =>

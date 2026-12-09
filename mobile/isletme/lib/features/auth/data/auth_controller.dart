@@ -9,7 +9,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// oluşturulmaz, işletme sahibi personel olarak ekler.
 class NoAccountException implements Exception {
   /// Hesap yok.
-  const NoAccountException();
+  const new();
 }
 
 /// Oturum: null = giriş yapılmamış. Uygulama açılışında yenileme jetonu
@@ -31,7 +31,7 @@ class AuthController extends AsyncNotifier<ManageSession?> {
         status: 0,
         code: ApiProblem.networkErrorCode,
       ),
-      RefreshOutcome.refreshed => _loadSession(),
+      RefreshOutcome.refreshed => await _loadSession(),
     };
   }
 

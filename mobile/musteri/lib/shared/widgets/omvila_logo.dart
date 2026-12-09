@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// OMVILA amblemi ve kelime markası (components/Logo). [renk] kelime
 /// markasının rengi; amblem kendi renkleriyle çizilir.
 class OmvilaLogo extends StatelessWidget {
   /// Logo; [dikey] ise amblem üstte (Açılış), değilse yan yana (Giriş).
-  const OmvilaLogo({
+  const new({
     required this.renk,
     this.amblem = 32,
     this.dikey = false,
@@ -91,7 +91,7 @@ class OmvilaLogo extends StatelessWidget {
 /// Giriş ve açılıştaki yuvarlak köşeli dekor karesi; açılışta belirir.
 class DekorKare extends StatelessWidget {
   /// Kare; [aci] radyan.
-  const DekorKare({
+  const new({
     required this.renk,
     required this.boyut,
     this.aci = 0.2,
