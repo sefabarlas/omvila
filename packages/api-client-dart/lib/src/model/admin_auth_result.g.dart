@@ -11,7 +11,9 @@ abstract class _$AdminAuthResultCWProxy {
 
   AdminAuthResult expiresInSeconds(int expiresInSeconds);
 
-  AdminAuthResult refreshToken(String refreshToken);
+  AdminAuthResult refreshToken(
+    @Deprecated('refreshToken has been deprecated') String? refreshToken,
+  );
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -24,7 +26,7 @@ abstract class _$AdminAuthResultCWProxy {
   AdminAuthResult call({
     String accessToken,
     int expiresInSeconds,
-    String refreshToken,
+    @Deprecated('refreshToken has been deprecated') String? refreshToken,
   });
 }
 
@@ -44,8 +46,9 @@ class _$AdminAuthResultCWProxyImpl implements _$AdminAuthResultCWProxy {
       call(expiresInSeconds: expiresInSeconds);
 
   @override
-  AdminAuthResult refreshToken(String refreshToken) =>
-      call(refreshToken: refreshToken);
+  AdminAuthResult refreshToken(
+    @Deprecated('refreshToken has been deprecated') String? refreshToken,
+  ) => call(refreshToken: refreshToken);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -59,6 +62,7 @@ class _$AdminAuthResultCWProxyImpl implements _$AdminAuthResultCWProxy {
   AdminAuthResult call({
     Object? accessToken = const $CopyWithPlaceholder(),
     Object? expiresInSeconds = const $CopyWithPlaceholder(),
+    @Deprecated('refreshToken has been deprecated')
     Object? refreshToken = const $CopyWithPlaceholder(),
   }) {
     return AdminAuthResult(
@@ -73,11 +77,10 @@ class _$AdminAuthResultCWProxyImpl implements _$AdminAuthResultCWProxy {
           ? _value.expiresInSeconds
           // ignore: cast_nullable_to_non_nullable
           : expiresInSeconds as int,
-      refreshToken:
-          refreshToken == const $CopyWithPlaceholder() || refreshToken == null
+      refreshToken: refreshToken == const $CopyWithPlaceholder()
           ? _value.refreshToken
           // ignore: cast_nullable_to_non_nullable
-          : refreshToken as String,
+          : refreshToken as String?,
     );
   }
 }
@@ -95,17 +98,14 @@ extension $AdminAuthResultCopyWith on AdminAuthResult {
 
 AdminAuthResult _$AdminAuthResultFromJson(Map<String, dynamic> json) =>
     $checkedCreate('AdminAuthResult', json, ($checkedConvert) {
-      $checkKeys(
-        json,
-        requiredKeys: const ['accessToken', 'expiresInSeconds', 'refreshToken'],
-      );
+      $checkKeys(json, requiredKeys: const ['accessToken', 'expiresInSeconds']);
       final val = AdminAuthResult(
         accessToken: $checkedConvert('accessToken', (v) => v as String),
         expiresInSeconds: $checkedConvert(
           'expiresInSeconds',
           (v) => (v as num).toInt(),
         ),
-        refreshToken: $checkedConvert('refreshToken', (v) => v as String),
+        refreshToken: $checkedConvert('refreshToken', (v) => v as String?),
       );
       return val;
     });
@@ -114,5 +114,5 @@ Map<String, dynamic> _$AdminAuthResultToJson(AdminAuthResult instance) =>
     <String, dynamic>{
       'accessToken': instance.accessToken,
       'expiresInSeconds': instance.expiresInSeconds,
-      'refreshToken': instance.refreshToken,
+      'refreshToken': ?instance.refreshToken,
     };

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -66,7 +66,7 @@ Future<void> takvimeEkle(WidgetRef ref, MeAppointment a) => ref
 /// Randevu detayı (RandevuDetay).
 class RandevuDetayEkrani extends ConsumerWidget {
   /// Ekran.
-  const RandevuDetayEkrani({required this.id, super.key});
+  const new({required this.id, super.key});
 
   /// Randevu kimliği.
   final String id;
@@ -107,7 +107,7 @@ class RandevuDetayEkrani extends ConsumerWidget {
 /// bulunamadı" (Durumlar.png § randevu bağlantısı).
 class KodluRandevuEkrani extends ConsumerWidget {
   /// Ekran.
-  const KodluRandevuEkrani({required this.code, super.key});
+  const new({required this.code, super.key});
 
   /// Bağlantı kodu.
   final String code;
@@ -131,7 +131,7 @@ class KodluRandevuEkrani extends ConsumerWidget {
 }
 
 class _Detay extends ConsumerWidget {
-  const _Detay({required this.randevu});
+  const new({required this.randevu});
 
   final MeAppointment randevu;
 
@@ -289,7 +289,7 @@ class _Detay extends ConsumerWidget {
 }
 
 class _Kahraman extends StatelessWidget {
-  const _Kahraman({required this.randevu, required this.clock});
+  const new({required this.randevu, required this.clock});
 
   final MeAppointment randevu;
   final Clock clock;
@@ -355,7 +355,7 @@ class _Kahraman extends StatelessWidget {
 /// Koyu kart üstündeki "Onaylandı" (RandevuDetay.png): nane dolgulu,
 /// noktasız hap (`blok-marka-hap`). Diğer durumlar standart rozetle.
 class _KartHapi extends StatelessWidget {
-  const _KartHapi(this.etiket);
+  const new(this.etiket);
 
   final String etiket;
 
@@ -385,7 +385,7 @@ class _KartHapi extends StatelessWidget {
 }
 
 class _SalonKarti extends ConsumerWidget {
-  const _SalonKarti({required this.randevu});
+  const new({required this.randevu});
 
   final MeAppointment randevu;
 
@@ -463,12 +463,7 @@ class _SalonKarti extends ConsumerWidget {
 /// yüklenemezse baş harfler.
 class SalonRozeti extends StatelessWidget {
   /// Rozet.
-  const SalonRozeti({
-    required this.ad,
-    this.boyut = 48,
-    this.logoUrl,
-    super.key,
-  });
+  const new({required this.ad, this.boyut = 48, this.logoUrl, super.key});
 
   /// Salon adı.
   final String ad;
@@ -482,9 +477,8 @@ class SalonRozeti extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Ton addan türetilir (OmvilaAvatar ile aynı; hep nane değil).
-    final (zemin, metin) = OmvilaAvatarTonu.adiIcin(
-      ad,
-    ).renkler(context.omvilaRenkler);
+    final (zemin, metin) = OmvilaAvatarTonu.adiIcin(ad)
+        .renkler(context.omvilaRenkler);
     return Container(
       width: boyut,
       height: boyut,

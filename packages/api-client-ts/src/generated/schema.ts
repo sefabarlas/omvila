@@ -331,7 +331,7 @@ export interface paths {
         /**
          * Sadakat kartı kuralı (Ayarlar › Sadakat kartı)
          * @description AyarlarSadakat ekranı (yol haritası C6, docs/dilimler/dilim-08-sadakat-karti.md). Marka başına bir kural, bütün şubelerde geçerli.
-         *     Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag W/"0"
+         *     Kural hiç kaydedilmediyse de 200 döner: configured = false, isEnabled = false, stampTarget varsayılan (10), rewardService null; ETag ve version W/"0"
          *     olur ve ilk PUT bu değerle gönderilir. stampTargetMin ve stampTargetMax formun sınırıdır (platform varsayılanı). İzin: settings.manage.
          */
         get: operations["manageGetLoyaltyProgram"];
@@ -823,6 +823,56 @@ export interface paths {
          * @description Numara markada kayıtlıysa 409 phone_already_exists + meta.brandCustomerId ("Mevcut kartı aç").
          */
         post: operations["manageCreateCustomer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/customers/rebook-due": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tekrar zamanı gelen müşteriler (C1)
+         * @description MusterilerTekrar ve MusterilerTekrarBos ekranları; Genel bakış › Dikkat isteyenler satırı (limit=2, sayı total'dan).
+         *     Liste kuralı (dilim-07, sureler-ve-ayarlar.md § Tekrar randevu): usualIntervalDays dolu (en az RebookMinVisits ziyaret),
+         *     son ziyaretten geçen gün > usualIntervalDays × RebookOverdueFactor, yaklaşan randevu yok (Draft ve Cancelled dışı,
+         *     başlangıcı şimdiden sonra), son RebookCalledSnoozeDays gün içinde "Arandı" işareti yok, müşteri engellenmemiş ve
+         *     anonimleştirilmemiş. Sıra: geçen gün / usualIntervalDays azalan, eşitlikte lastVisitOn artan, sonra kimlik.
+         *     "Bugün" markanın saat dilimindedir. Mesaj gönderilmez.
+         *     İzin: customer.phone.view (Owner; BranchManager yalnız kendi şubelerinin müşterileri); Personel 403.
+         */
+        get: operations["manageListRebookDueCustomers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/customers/{brandCustomerId}/rebook-call": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Müşteriyi "Arandı" olarak işaretle (C1)
+         * @description MusterilerTekrar "Arandı". BrandCustomer.rebookCalledUtc ve rebookCalledByUserId yazılır; müşteri RebookCalledSnoozeDays
+         *     gün tekrar listesinde görünmez. Tekrar çağrı süreyi yeniler; müşteri listede olmasa da 204 döner. Bildirim üretmez.
+         *     İzin: customer.phone.view; Personel 403. Kapsam dışı veya başka markanın müşterisi 404.
+         */
+        post: operations["manageMarkCustomerCalled"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3854,9 +3904,9 @@ export interface paths {
         put?: never;
         /**
          * SMS kodunu doğrula, platform oturumu aç
-         * @description Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud=admin, platform_role iddiası). Jetonlar gövdede döner:
-         *     admin yüzeyinin CORS politikası çerez kabul etmez (AllowCredentials: false), bu yüzden yenileme jetonu çerezle değil gövdeyle taşınır.
-         *     Platform paneli yenileme jetonunu yalnız sekme ömrü boyunca saklar (bellek / sessionStorage); rememberDevice yok sayılır.
+         * @description Kod doğru ve numara etkin bir platform kullanıcısına aitse oturum açılır (JWT aud=admin, platform_role iddiası). Erişim jetonu gövdede döner;
+         *     yenileme jetonu HttpOnly oturum çerezi omvila_admin_rt olarak döner (Secure; SameSite=Strict; Path=/api/v1/admin/auth), gövdede yer almaz
+         *     (refreshToken alanı artık doldurulmaz). Çerez tarayıcı kapanınca düşer; rememberDevice yok sayılır.
          *     Kod hatalıysa 422 otp_invalid (meta.attemptsLeft), süresi dolmuşsa 422 otp_expired. Giriş denetime yazılır.
          */
         post: operations["adminVerifyOtp"];
@@ -3877,8 +3927,9 @@ export interface paths {
         put?: never;
         /**
          * Erişim jetonunu yenile (platform)
-         * @description Yenileme jetonu gövdede gönderilir ve her kullanımda döndürülür (rotation). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir
-         *     ve 401 unauthorized döner. Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401.
+         * @description Yenileme çerezi omvila_admin_rt otomatik gönderilir; X-Requested-With başlığı zorunludur (CSRF). Gövde yok sayılır.
+         *     Jeton her kullanımda döndürülür (rotation, yeni çerez). Kullanılmış bir jeton yeniden gelirse zincirdeki bütün jetonlar iptal edilir
+         *     ve 401 unauthorized döner (çerez silinir). Platform kullanıcısı pasifleştirildiyse veya rolü kaldırıldıysa 401.
          */
         post: operations["adminRefreshToken"];
         delete?: never;
@@ -3898,7 +3949,7 @@ export interface paths {
         put?: never;
         /**
          * Platform oturumunu kapat
-         * @description Gönderilen yenileme jetonunun zinciri iptal edilir.
+         * @description Yenileme çerezinin zinciri iptal edilir ve çerez silinir; çerez yoksa kullanıcının bütün platform oturumları kapanır. Gövde yok sayılır.
          */
         post: operations["adminLogout"];
         delete?: never;
@@ -4933,6 +4984,7 @@ export interface components {
              * @enum {integer|null}
              */
             rewardValidityDays: 90 | 180 | 365 | null;
+            version: components["schemas"]["Version"];
         };
         LoyaltyProgramUpdate: {
             isEnabled: boolean;
@@ -5515,6 +5567,49 @@ export interface components {
              */
             tags: string[];
             notes?: string | null;
+        };
+        /** @description Tekrar zamanı satırı ("Burcu Aydın · 2 Eylül · Dip boya · Can · 6 haftada bir · 6 hafta gecikti · 7") */
+        RebookDueCustomer: {
+            /**
+             * Format: uuid
+             * @description BrandCustomer kimliği
+             */
+            id: string;
+            /** @example Burcu Aydın */
+            fullName: string;
+            phone: components["schemas"]["PhoneE164"];
+            /** @example 7 */
+            visitCount: number;
+            /**
+             * Format: date
+             * @description Son tamamlanan ziyaretin günü (markanın saat diliminde)
+             * @example 2026-09-02
+             */
+            lastVisitOn: string;
+            /**
+             * @description Olağan aralık (gün); istemci haftaya yuvarlayıp "6 haftada bir" gösterir
+             * @example 42
+             */
+            usualIntervalDays: number;
+            /**
+             * @description Geçen gün − olağan aralık ("6 hafta gecikti")
+             * @example 42
+             */
+            overdueDays: number;
+            /**
+             * @description Son ziyaretteki hizmetler, kalem sırasıyla
+             * @example [
+             *       "Dip boya"
+             *     ]
+             */
+            lastServiceNames: string[];
+            /**
+             * @description Son ziyaretteki personel, kalem sırasıyla, tekrarsız
+             * @example [
+             *       "Can Yücel"
+             *     ]
+             */
+            lastStaffNames: string[];
         };
         /** @description Müşteri kartındaki randevu satırı ("21 Eki 14:00 · Fön · Defne · Tamamlandı · 450 ₺") */
         CustomerAppointmentRow: {
@@ -9552,7 +9647,7 @@ export interface components {
         AdminOtpRequest: {
             phone: components["schemas"]["PhoneInput"];
         };
-        /** @description Platform oturumu (aud=admin). Jetonlar gövdede (admin yüzeyi çerez kullanmaz) */
+        /** @description Platform oturumu (aud=admin). Erişim jetonu gövdede; yenileme jetonu HttpOnly çerezde (omvila_admin_rt) */
         AdminAuthResult: {
             /** @description Erişim jetonu */
             accessToken: string;
@@ -9561,13 +9656,19 @@ export interface components {
              * @example 900
              */
             expiresInSeconds: number;
-            /** @description Yenileme jetonu (her kullanımda döndürülür) */
-            refreshToken: string;
+            /**
+             * @deprecated
+             * @description Kullanılmıyor; yenileme jetonu çerezle taşınır
+             */
+            refreshToken?: string;
         };
-        /** @description Platform jetonu yenileme veya çıkış */
+        /** @description Platform jetonu yenileme veya çıkış (kullanılmıyor; jeton çerezle gelir) */
         AdminRefreshRequest: {
-            /** @description Saklanan yenileme jetonu */
-            refreshToken: string;
+            /**
+             * @deprecated
+             * @description Kullanılmıyor; yok sayılır
+             */
+            refreshToken?: string;
         };
         /** @description Platform oturumu */
         AdminSession: {
@@ -11270,7 +11371,8 @@ export interface operations {
                      *       },
                      *       "eligibleScope": "AllServices",
                      *       "eligibleServiceIds": [],
-                     *       "rewardValidityDays": null
+                     *       "rewardValidityDays": null,
+                     *       "version": "W/\"1234\""
                      *     }
                      */
                     "application/json": components["schemas"]["LoyaltyProgram"];
@@ -12338,6 +12440,62 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             409: components["responses"]["Conflict"];
+        };
+    };
+    manageListRebookDueCustomers: {
+        parameters: {
+            query?: {
+                limit?: components["parameters"]["Limit"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tekrar zamanı gelen müşteriler */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["RebookDueCustomer"][];
+                        nextCursor: string | null;
+                        /**
+                         * @description Listedeki müşteri sayısı ("6 müşterinin tekrar zamanı geldi")
+                         * @example 6
+                         */
+                        total: number;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    manageMarkCustomerCalled: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                brandCustomerId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description İşaretlendi */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
         };
     };
     manageGetCustomer: {
@@ -18668,14 +18826,15 @@ export interface operations {
             /** @description Oturum açıldı */
             200: {
                 headers: {
+                    /** @description omvila_admin_rt yenileme çerezi (HttpOnly oturum çerezi) */
+                    "Set-Cookie"?: string;
                     [name: string]: unknown;
                 };
                 content: {
                     /**
                      * @example {
                      *       "accessToken": "ornek-erisim-jetonu",
-                     *       "expiresInSeconds": 900,
-                     *       "refreshToken": "ornek-yenileme-jetonu"
+                     *       "expiresInSeconds": 900
                      *     }
                      */
                     "application/json": components["schemas"]["AdminAuthResult"];
@@ -18693,23 +18852,24 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
                 "application/json": components["schemas"]["AdminRefreshRequest"];
             };
         };
         responses: {
-            /** @description Yeni jetonlar (refreshToken her zaman dolu) */
+            /** @description Yeni erişim jetonu (yenileme jetonu çerezde) */
             200: {
                 headers: {
+                    /** @description Döndürülen omvila_admin_rt yenileme çerezi */
+                    "Set-Cookie"?: string;
                     [name: string]: unknown;
                 };
                 content: {
                     /**
                      * @example {
                      *       "accessToken": "ornek-erisim-jetonu",
-                     *       "expiresInSeconds": 900,
-                     *       "refreshToken": "ornek-yeni-yenileme-jetonu"
+                     *       "expiresInSeconds": 900
                      *     }
                      */
                     "application/json": components["schemas"]["TokenPair"];

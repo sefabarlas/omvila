@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/brand_backdrop.dart';
@@ -13,7 +13,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// ayardan gelir; metinde sabit süre yazılmaz (T-107).
 class NotificationPermissionScreen extends ConsumerWidget {
   /// İzin ekranı.
-  const NotificationPermissionScreen({super.key});
+  const new({super.key});
 
   Future<void> _answer(
     BuildContext context,
@@ -137,7 +137,7 @@ class NotificationPermissionScreen extends ConsumerWidget {
 }
 
 class _SampleNotification extends StatelessWidget {
-  const _SampleNotification({
+  const new({
     required this.icon,
     required this.body,
     required this.background,

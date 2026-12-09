@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
@@ -10,11 +10,7 @@ const _isletme = [
   SekmeOgesi(ikon: Icons.home_outlined, etiket: 'Bugün'),
   SekmeOgesi(ikon: Icons.calendar_today_outlined, etiket: 'Takvim'),
   SekmeOgesi(ikon: Icons.people_outline, etiket: 'Müşteriler'),
-  SekmeOgesi(
-    ikon: Icons.notifications_none,
-    etiket: 'Bildirimler',
-    rozet: 3,
-  ),
+  SekmeOgesi(ikon: Icons.notifications_none, etiket: 'Bildirimler', rozet: 3),
   SekmeOgesi(ikon: Icons.person_outline, etiket: 'Profil'),
 ];
 

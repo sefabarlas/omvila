@@ -14,13 +14,13 @@ enum PushPermission {
 
 /// Bildirime dokununca açılacak ekran.
 sealed class PushTarget {
-  const PushTarget();
+  const new();
 }
 
 /// Randevu ayrıntısı (yeni randevu, onay bekliyor, kapora).
 final class AppointmentTarget extends PushTarget {
   /// Randevu hedefi.
-  const AppointmentTarget(this.appointmentId);
+  const new(this.appointmentId);
 
   /// Randevu kimliği.
   final String appointmentId;
@@ -72,10 +72,8 @@ abstract interface class PushService {
 /// eder.
 class FakePushService implements PushService {
   /// Sahte push.
-  FakePushService({
-    PushPermission initial = PushPermission.notDetermined,
-    this.pushToken,
-  }) : _permission = initial;
+  new({PushPermission initial = PushPermission.notDetermined, this.pushToken})
+    : _permission = initial;
 
   /// Verilecek jeton.
   String? pushToken;

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_musteri/app/providers.dart';
 
@@ -23,10 +25,12 @@ class AuthController extends Notifier<AuthStatus> {
   @override
   AuthStatus build() {
     final session = ref.watch(customerSessionProvider)..onSignedOut = signedOut;
-    Future.microtask(() async {
-      final signedIn = await session.load();
-      state = signedIn ? AuthStatus.signedIn : AuthStatus.signedOut;
-    });
+    unawaited(
+      Future.microtask(() async {
+        final signedIn = await session.load();
+        state = signedIn ? AuthStatus.signedIn : AuthStatus.signedOut;
+      }),
+    );
     return AuthStatus.loading;
   }
 

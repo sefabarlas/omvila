@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/features/auth/presentation/acilis_girisi.dart';
 import 'package:omvila_musteri/shared/widgets/omvila_logo.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -9,7 +9,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// gerisi belirir (omvila_ui `AcilisGirisi`).
 class AcilisEkrani extends ConsumerWidget {
   /// Ekran.
-  const AcilisEkrani({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

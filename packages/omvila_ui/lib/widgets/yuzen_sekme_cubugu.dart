@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/motion.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
@@ -7,7 +7,7 @@ import 'package:omvila_ui/theme/omvila_theme.dart';
 @immutable
 class SekmeOgesi {
   /// Sekme.
-  const SekmeOgesi({
+  const new({
     required this.ikon,
     required this.etiket,
     this.seciliIkon,
@@ -33,7 +33,7 @@ class SekmeOgesi {
 /// hareket yoktur; yalnız seçili hapın genişliği değişir.
 class YuzenSekmeCubugu extends StatelessWidget {
   /// Sekme çubuğu.
-  const YuzenSekmeCubugu({
+  const new({
     required this.ogeler,
     required this.seciliIndex,
     required this.onSecildi,
@@ -85,11 +85,7 @@ class YuzenSekmeCubugu extends StatelessWidget {
 }
 
 class _Sekme extends StatelessWidget {
-  const _Sekme({
-    required this.oge,
-    required this.secili,
-    required this.onTap,
-  });
+  const new({required this.oge, required this.secili, required this.onTap});
 
   final SekmeOgesi oge;
   final bool secili;

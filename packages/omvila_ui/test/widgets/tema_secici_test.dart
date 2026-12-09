@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
@@ -67,9 +67,7 @@ void main() {
   omvilaGoldenTest(
     'OmvilaTemaSecici',
     fileName: 'tema_secici',
-    builder: (_) => OmvilaTemaSecici(
-      secili: OmvilaTemaTercihi.sistem,
-      onSecildi: (_) {},
-    ),
+    builder: (_) =>
+        OmvilaTemaSecici(secili: OmvilaTemaTercihi.sistem, onSecildi: (_) {}),
   );
 }

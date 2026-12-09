@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
@@ -15,7 +15,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// fazla seçim; paketi olan hizmette "Paketten".
 class HizmetEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const HizmetEkrani({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<HizmetEkrani> createState() => _HizmetEkraniState();
@@ -135,7 +135,7 @@ class _HizmetEkraniState extends ConsumerState<HizmetEkrani> {
 }
 
 class _HizmetSatiri extends ConsumerWidget {
-  const _HizmetSatiri({
+  const new({
     required this.service,
     required this.draft,
     required this.package,
@@ -169,10 +169,7 @@ class _HizmetSatiri extends ConsumerWidget {
           .toggleService(s.id, packageItemId: p?.customerPackageItemId),
       sag: price == null
           ? null
-          : Text(
-              price,
-              style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
-            ),
+          : Text(price, style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -188,7 +185,7 @@ class _HizmetSatiri extends ConsumerWidget {
 }
 
 class _Cip extends StatelessWidget {
-  const _Cip({required this.etiket, required this.secili, required this.onTap});
+  const new({required this.etiket, required this.secili, required this.onTap});
 
   final String etiket;
   final bool secili;
@@ -240,7 +237,7 @@ class _Cip extends StatelessWidget {
 /// Seçim çipi (iptal nedeni, Geçmiş sekmesi); [_Cip] ile aynı görünüm.
 class SecimCipi extends StatelessWidget {
   /// Çip.
-  const SecimCipi({
+  const new({
     required this.etiket,
     required this.secili,
     required this.onTap,

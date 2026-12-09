@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 import 'package:omvila_ui/widgets/durum_rozeti.dart';
 
@@ -9,7 +9,7 @@ import 'package:omvila_ui/widgets/durum_rozeti.dart';
 /// Kartlar arasında çizgi yok, 8 boşluk bırakılır (listenin işi).
 class RandevuSatiri extends StatelessWidget {
   /// Randevu satırı.
-  const RandevuSatiri({
+  const new({
     required this.baslangic,
     required this.bitis,
     required this.musteri,

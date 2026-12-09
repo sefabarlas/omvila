@@ -85,7 +85,7 @@ function themeExtension(
     '@immutable',
     `class ${className} extends ThemeExtension<${className}> {`,
   ];
-  lines.push('  /// Temalar için `acik` ve `koyu` sabitlerini kullanın.', `  const ${className}({`);
+  lines.push('  /// Temalar için `acik` ve `koyu` sabitlerini kullanın.', `  const new({`);
   lines.push(...fields.map((f) => `    required this.${f.name},`));
   lines.push('  });', '');
   for (const theme of ['light', 'dark'] as const) {
@@ -416,9 +416,9 @@ export function generateDart(source: TokenSource): string {
   const lines = [
     '// Üretildi: pnpm --filter @omvila/design-tokens build. Elle düzenlemeyin; kaynak',
     '// packages/design-tokens/src/tokens.mobil.json. Renkler yalnız semantik adlarla açılır.',
-    '// ignore_for_file: lines_longer_than_80_chars, sort_constructors_first',
+    '// ignore_for_file: lines_longer_than_80_chars',
     '// dart format off',
-    "import 'package:flutter/material.dart';",
+    "import 'package:material_ui/material_ui.dart';",
     '',
     ...themeExtension(
       'OmvilaRenkler',

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/brands/domain/brand_link.dart';
@@ -12,7 +12,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// (T-106).
 class QrTaramaEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const QrTaramaEkrani({this.scanner, super.key});
+  const new({this.scanner, super.key});
 
   /// Kamera görünümü (testte yerine konur).
   final Widget Function(void Function(String value) onValue)? scanner;

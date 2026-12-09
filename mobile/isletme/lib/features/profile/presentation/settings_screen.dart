@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -18,7 +18,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// telefondaki tema tercihi (Açık / Koyu / Sistem).
 class SettingsScreen extends ConsumerWidget {
   /// Ayarlar.
-  const SettingsScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -124,7 +124,7 @@ class SettingsScreen extends ConsumerWidget {
 /// Logo yokken yalnız "Logo yükle"; varken "Logoyu değiştir" ve "Kaldır"
 /// (T-159 (4); tasarımda onay diyaloğu yok). Seçilen dosya hemen yüklenir.
 class _BrandLogoCard extends ConsumerStatefulWidget {
-  const _BrandLogoCard({required this.brandName, required this.logoUrl});
+  const new({required this.brandName, required this.logoUrl});
 
   final String brandName;
   final String? logoUrl;

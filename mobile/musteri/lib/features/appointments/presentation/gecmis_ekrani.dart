@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -15,7 +15,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 @immutable
 class PastList {
   /// Liste.
-  const PastList(this.items, this.nextCursor, {this.loadingMore = false});
+  const new(this.items, this.nextCursor, {this.loadingMore = false});
 
   /// Randevular (azalan).
   final List<MeAppointmentSummary> items;
@@ -36,8 +36,7 @@ final AsyncNotifierProviderFamily<PastController, PastList, bool> pastProvider =
 /// Geçmiş listesi ve sonraki sayfalar.
 class PastController extends AsyncNotifier<PastList> {
   /// [notReviewed] "Değerlendirilmedi" (family argümanı konumsal gelir).
-  // ignore: avoid_positional_boolean_parameters
-  PastController(this.notReviewed);
+  new(this.notReviewed);
 
   /// Süzgeç.
   final bool notReviewed;
@@ -58,9 +57,7 @@ class PastController extends AsyncNotifier<PastList> {
       return;
     }
 
-    state = AsyncData(
-      PastList(current.items, cursor, loadingMore: true),
-    );
+    state = AsyncData(PastList(current.items, cursor, loadingMore: true));
     try {
       final page = await ref
           .read(appointmentsRepositoryProvider)
@@ -78,7 +75,7 @@ class PastController extends AsyncNotifier<PastList> {
 /// (şubenin saat dilimi), "Değerlendir", puan yıldızları, İptal rozeti.
 class GecmisEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const GecmisEkrani({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<GecmisEkrani> createState() => _GecmisEkraniState();
@@ -224,7 +221,7 @@ class _GecmisEkraniState extends ConsumerState<GecmisEkrani> {
 }
 
 class _SonrakiSayfa extends StatefulWidget {
-  const _SonrakiSayfa({required this.onVisible});
+  const new({required this.onVisible});
 
   final VoidCallback onVisible;
 
@@ -249,7 +246,7 @@ class _SonrakiSayfaState extends State<_SonrakiSayfa> {
 /// Geçmiş satırı.
 class GecmisSatiri extends StatelessWidget {
   /// Satır.
-  const GecmisSatiri({required this.randevu, super.key});
+  const new({required this.randevu, super.key});
 
   /// Randevu.
   final MeAppointmentSummary randevu;
@@ -338,7 +335,7 @@ class GecmisSatiri extends StatelessWidget {
 /// Beş yıldızlık puan gösterimi.
 class Yildizlar extends StatelessWidget {
   /// Gösterim.
-  const Yildizlar({required this.puan, this.boyut = 16, super.key});
+  const new({required this.puan, this.boyut = 16, super.key});
 
   /// 1–5.
   final int puan;

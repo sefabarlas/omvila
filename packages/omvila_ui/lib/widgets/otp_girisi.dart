@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
 /// SMS doğrulama kodu girişi (components/OtpInput): tek gizli metin alanı ve
@@ -8,7 +8,7 @@ import 'package:omvila_ui/theme/omvila_theme.dart';
 /// ekranındır; [hatali] yalnız kutuları hata rengine boyar.
 class OtpGirisi extends StatefulWidget {
   /// Kod girişi.
-  const OtpGirisi({
+  const new({
     this.uzunluk = 6,
     this.onTamamlandi,
     this.onDegisti,
@@ -160,7 +160,7 @@ class _OtpGirisiState extends State<OtpGirisi> {
 }
 
 class _Hane extends StatelessWidget {
-  const _Hane({
+  const new({
     required this.rakam,
     required this.aktif,
     required this.hatali,

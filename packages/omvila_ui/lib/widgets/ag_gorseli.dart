@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Herkese açık görsel adresi (salon logosu `logoUrl`, personel fotoğrafı
 /// `photoUrl`) için resim; [url] yoksa, yüklenirken ve yüklenemezse [yedek]
@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 /// boyutu ve şekli (kırpma) çevreleyen kutu verir.
 class AgGorseli extends StatelessWidget {
   /// Ağ görseli.
-  const AgGorseli({
+  const new({
     required this.url,
     required this.boyut,
     required this.yedek,

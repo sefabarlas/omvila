@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
@@ -25,7 +25,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// kalır; "Ara" ve "SMS" numarayı arama anında açar (KK10).
 class AppointmentDetailScreen extends ConsumerWidget {
   /// Ayrıntı.
-  const AppointmentDetailScreen({required this.appointmentId, super.key});
+  const new({required this.appointmentId, super.key});
 
   /// Randevu kimliği.
   final String appointmentId;
@@ -78,7 +78,7 @@ void refreshAfterChange(WidgetRef ref, String appointmentId) {
 }
 
 class _DetailBody extends StatelessWidget {
-  const _DetailBody({required this.appointment});
+  const new({required this.appointment});
 
   final AppointmentDetail appointment;
 
@@ -197,7 +197,7 @@ class _DetailBody extends StatelessWidget {
 }
 
 class _HeaderCard extends StatelessWidget {
-  const _HeaderCard({required this.appointment});
+  const new({required this.appointment});
 
   final AppointmentDetail appointment;
 
@@ -251,7 +251,7 @@ class _HeaderCard extends StatelessWidget {
 
 /// "Geldi · 10:34".
 class _ArrivedPill extends StatelessWidget {
-  const _ArrivedPill({required this.time});
+  const new({required this.time});
 
   final String time;
 
@@ -294,7 +294,7 @@ class _ArrivedPill extends StatelessWidget {
 }
 
 class _CustomerCard extends ConsumerStatefulWidget {
-  const _CustomerCard({required this.appointment});
+  const new({required this.appointment});
 
   final AppointmentDetail appointment;
 
@@ -384,7 +384,7 @@ class _CustomerCardState extends ConsumerState<_CustomerCard> {
 }
 
 class _RoundIconButton extends StatelessWidget {
-  const _RoundIconButton({
+  const new({
     required this.icon,
     required this.tooltip,
     required this.onPressed,
@@ -431,7 +431,7 @@ _Primary? _primaryFor(ManageSession session, AppointmentDetail a) {
 }
 
 class _BottomBar extends ConsumerStatefulWidget {
-  const _BottomBar({required this.appointment});
+  const new({required this.appointment});
 
   final AppointmentDetail appointment;
 
@@ -464,10 +464,7 @@ class _BottomBarState extends ConsumerState<_BottomBar> {
   }
 
   Future<void> _sheet(Widget child) async {
-    final changed = await showOmvilaSheet<bool>(
-      context,
-      builder: (_) => child,
-    );
+    final changed = await showOmvilaSheet<bool>(context, builder: (_) => child);
     if (changed ?? false) {
       refreshAfterChange(ref, _a.id);
     }

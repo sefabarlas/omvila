@@ -35,6 +35,7 @@ internal sealed partial class DemoSeeder(
     SalesDemoData sales,
     ReviewsDemoData reviews,
     ICustomerDirectory customers,
+    ICustomerVisitIntervals visitIntervals,
     ICreditLedger credits,
     IPublicBookingQueries booking,
     IEnumerable<IBrandDataEraser> erasers,
@@ -85,6 +86,9 @@ internal sealed partial class DemoSeeder(
         }
 
         var (run, extras) = await AddActivityAsync(brandId, staff, services, cards, ct);
+
+        // Demo tamamlamaları olay yazmaz (SMS üretmez); olağan ziyaret aralığı burada geri doldurulur (dilim 7).
+        await visitIntervals.RecomputeBrandAsync(brandId, ct);
         var dilim6 = await AddDilim6Async(tenant, staff[^1].BranchId, ct);
         return new DemoSeedReport(
             Created: true,

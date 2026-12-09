@@ -7,19 +7,22 @@ publish_to: none
 resolution: workspace
 
 environment:
-  sdk: ^3.13.0
-  flutter: ">=3.47.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   dio: ^5.7.0
   flutter:
     sdk: flutter
+  # Material bileşenleri: Flutter 3.50'de package:flutter/material.dart kullanımdan kalktı, yerine ayrı
+  # material_ui paketi (go_router 18.2 ve alchemist 0.15 de buna geçti).
+  material_ui: ^1.11.1
   omvila_api:
     path: ../api-client-dart
   timezone: ^0.11.2
 
 dev_dependencies:
-  alchemist: ^0.12.0
+  alchemist: ^0.15.0
   flutter_test:
     sdk: flutter
 
