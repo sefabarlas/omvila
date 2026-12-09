@@ -1,3 +1,2 @@
 # Onaylı kırıcı değişiklikler için tek seferlik istisna (oasdiff --err-ignore). Her satır yalnız bir değişikliği yok sayar.
-# Ürün sahibi onayı 2026-12-08, PR #357 (A3 bulgu 16): yenileme jetonu omvila_admin_rt çerezine taşındı. Base güncellenince silinecek.
-POST /api/v1/admin/auth/otp/verify the response property `refreshToken` became optional for the status `200`
+# Satır, değişiklik main'e girdiği PR'dan sonra ayrı bir PR'la silinir; boş dosya istisna yok demektir.
