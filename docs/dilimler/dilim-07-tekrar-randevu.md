@@ -40,3 +40,4 @@ Salon, olağan aralığını geçmiş ve yaklaşan randevusu olmayan düzenli m�
 2. Ortanca çift sayıda aralıkta iki ortanın ortalamasıdır, yukarı yuvarlanır.
 3. Müşteri kartında "Arandı" bilgisi tasarımda yok; bu dilimde yalnız alanlar saklanır. Gösterim istenirse önce MusteriKarti tasarımı güncellenir.
 4. Sözlükteki "Ortalama aralık 34 gün" (son 10 ziyaretin ortalaması) ayrı bir göstergedir ve uygulanmadı; C1 "olağan aralık" (ortanca) kullanır.
+5. Üründe tamamlamayı geri alma akışı yoktur (yalnız gelmemeyi geri alma vardır); kriter 8'deki "tamamlama geri alınınca" böyle bir akış eklenirse geçerlidir. Bugün aralık tamamlamada (`AppointmentCompleted` olayı, `RecomputeUsualVisitInterval`) ve birleştirmede yeniden hesaplanır, demo verisinde geri doldurulur (`ICustomerVisitIntervals.RecomputeBrandAsync`). Canlıda geri doldurma gerekmez (henüz canlı veri yok); test sunucusunda `--role=seed --reset` yeterlidir.
