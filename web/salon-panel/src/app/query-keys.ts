@@ -33,6 +33,7 @@ export const queryKeys = {
   customerSearch: (q: string) => ['customers', 'picker', q] as const,
   /** Tekrar zamanı listesi (dilim 7); önek ['customers'] ile birlikte geçersizlenir. */
   rebookDue: (limit: number) => ['customers', 'rebook-due', limit] as const,
+  rebookDueSummary: ['customers', 'rebook-due', 'summary'] as const,
   customer: (brandCustomerId: string) => ['customers', brandCustomerId] as const,
   customerAppointments: (brandCustomerId: string) =>
     ['customers', brandCustomerId, 'appointments'] as const,

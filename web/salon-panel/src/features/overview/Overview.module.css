@@ -467,6 +467,12 @@ a.step:focus-visible {
   color: var(--durum-gelmedi-metin);
 }
 
+/* Tekrar zamanı satırı (GenelBakis "6 müşterinin tekrar zamanı geldi"; dilim 7): ikon marka renginde. */
+.attentionIcon.tekrar {
+  background: var(--zemin-marka-yumusak);
+  color: var(--metin-marka);
+}
+
 .attentionActions {
   display: flex;
   flex: none;
