@@ -87,7 +87,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 
 | Fikir | Karar | Gerekçe / not |
 |---|---|---|
-| C1 Tekrar randevu listesi | Onaylandı, sıra 1 | En ucuz kazanç; veri (`LastVisitOn`) hazır. Mesaj gitmez, salon arar; bu yüzden İYS gerekmez |
+| C1 Tekrar randevu listesi | Onaylandı, sıra 1; Dilim 7 olarak uygulandı ve ürün sahibince kapatıldı (9 Aralık 2026) | En ucuz kazanç; veri (`LastVisitOn`) hazır. Mesaj gitmez, salon arar; bu yüzden İYS gerekmez. Dilim belgesindeki varsayımlar kapanışla onaylandı |
 | C5 Rezervasyon düğmesi ve paylaşım görselleri | Onaylandı, sıra 2 | Bağlantı/QR kuralını güçlendirir. Hikâye görseli tasarımı hazır |
 | C6 Sadakat kartı | Onaylandı, sıra 3 | Ödeme yok. İlerleme yalnız ekranda; SMS/push ile hatırlatılmaz (kampanya iletisi) |
 | C4 Hediye çeki | Onaylandı, sıra 4 | Yalnız salonda satış ve kullanım (kural 1). Rakipteki online hediye kartı satışı yapılmaz. Kısa hukuk teyidi |
