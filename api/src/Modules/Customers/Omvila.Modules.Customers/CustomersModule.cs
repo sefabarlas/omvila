@@ -41,6 +41,7 @@ public static class CustomersModule
         services.AddScoped<ICustomerDirectory, CustomerDirectory>();
         // Dilim 7 (C1): olağan ziyaret aralığı; tamamlamada ve birleştirmede yeniden hesaplanır.
         services.AddScoped<ICustomerVisitIntervals, CustomerVisitIntervals>();
+        services.AddScoped<Features.Rebook.RebookDueReader>();
         services.AddIntegrationEventHandler<AppointmentCompleted, IntegrationEventHandlers.RecomputeUsualVisitInterval>();
         // D5 müşteri uygulaması (T-103): hesap, profil, Salonlarım.
         services.AddScoped<ICustomerAccounts, CustomerAccounts>();
@@ -78,6 +79,7 @@ public static class CustomersModule
     {
         CustomerEndpoints.Map(app);
         CustomerRecordsEndpoints.Map(app);
+        Features.Rebook.RebookEndpoints.Map(app);
         PhoneRevealEndpoints.Map(app);
         Features.Me.MeProfileEndpoints.Map(app);
         Features.Me.MeBrandEndpoints.Map(app);
