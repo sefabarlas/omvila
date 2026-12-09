@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Sekme ve alt ekran başlığı: geri oku (yığında önceki sayfa varsa), üst
 /// satır ("Randevusuz gelenler", "Kadıköy"), büyük başlık ve sağda eylem.
 class ScreenTitle extends StatelessWidget {
   /// Başlık.
-  const ScreenTitle({
+  const new({
     required this.title,
     this.eyebrow,
     this.trailing,
@@ -115,7 +115,7 @@ TagTone tagToneOf(String tag) {
 /// Küçük hap rozet ("Düzenli", "Yeni").
 class TagPill extends StatelessWidget {
   /// Rozet.
-  const TagPill(this.label, {this.tone, super.key});
+  const new(this.label, {this.tone, super.key});
 
   /// Metin.
   final String label;
@@ -152,12 +152,7 @@ class TagPill extends StatelessWidget {
 /// Sayaç kutusu ("ZİYARET 12", "RANDEVU 94").
 class StatTile extends StatelessWidget {
   /// Sayaç.
-  const StatTile({
-    required this.label,
-    required this.value,
-    this.tone,
-    super.key,
-  });
+  const new({required this.label, required this.value, this.tone, super.key});
 
   /// Üst etiket (büyük harfle yazılır).
   final String label;
@@ -223,7 +218,7 @@ class StatTile extends StatelessWidget {
 /// Bölüm başlığı ve sağda metin bağlantısı ("Geçmiş · Tümü").
 class SectionHeader extends StatelessWidget {
   /// Başlık.
-  const SectionHeader(this.title, {this.action, this.onAction, super.key});
+  const new(this.title, {this.action, this.onAction, super.key});
 
   /// Başlık.
   final String title;

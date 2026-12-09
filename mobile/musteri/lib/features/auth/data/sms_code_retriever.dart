@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:sms_autofill/sms_autofill.dart';
 
@@ -21,14 +23,13 @@ SmsCodeRetriever platformSmsCodeRetriever() =>
 /// Android SMS Retriever (izin istemez; SMS uygulama imzasını taşır).
 final class AndroidSmsCodeRetriever implements SmsCodeRetriever {
   /// Android.
-  AndroidSmsCodeRetriever([SmsAutoFill? autoFill])
-    : _autoFill = autoFill ?? SmsAutoFill();
+  new([SmsAutoFill? autoFill]) : _autoFill = autoFill ?? SmsAutoFill();
 
   final SmsAutoFill _autoFill;
 
   @override
   Stream<String> codes() {
-    _autoFill.listenForCode(smsCodeRegexPattern: r'\d{6}');
+    unawaited(_autoFill.listenForCode(smsCodeRegexPattern: r'\d{6}'));
     return _autoFill.code;
   }
 
@@ -39,7 +40,7 @@ final class AndroidSmsCodeRetriever implements SmsCodeRetriever {
 /// Otomatik okuma yok.
 final class NoSmsCodeRetriever implements SmsCodeRetriever {
   /// Boş.
-  const NoSmsCodeRetriever();
+  const new();
 
   @override
   Stream<String> codes() => const Stream.empty();

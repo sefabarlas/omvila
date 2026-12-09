@@ -5,7 +5,7 @@ import 'package:omvila_api/omvila_api.dart';
 @immutable
 class BookingDraft {
   /// Taslak.
-  const BookingDraft({
+  const new({
     required this.brandSlug,
     required this.brandName,
     required this.branchId,
@@ -19,7 +19,7 @@ class BookingDraft {
   });
 
   /// "Aynısını tekrar al" (KK2): aynı şube, hizmetler ve kişiler.
-  factory BookingDraft.rebook({
+  factory rebook({
     required MeBrandRef brand,
     required String branchId,
     required String branchName,
@@ -104,7 +104,7 @@ class BookingDraft {
 /// Seçimin tutarı ve süresi (alt çubuk, Onay özeti).
 @immutable
 class BookingSummary {
-  const BookingSummary._({
+  const new _({
     required this.services,
     required this.durationMinutes,
     required this.totalMinor,
@@ -114,12 +114,9 @@ class BookingSummary {
   });
 
   /// [catalog] ve [draft]'tan; paketten düşülen hizmet tutara girmez.
-  factory BookingSummary.of(PublicCatalog catalog, BookingDraft draft) {
+  factory of(PublicCatalog catalog, BookingDraft draft) {
     final byId = {for (final s in catalog.services) s.id: s};
-    final services = [
-      for (final id in draft.serviceIds)
-        if (byId[id] case final s?) s,
-    ];
+    final services = [for (final id in draft.serviceIds) ?byId[id]];
     var total = 0;
     var deposit = 0;
     var startingFrom = false;

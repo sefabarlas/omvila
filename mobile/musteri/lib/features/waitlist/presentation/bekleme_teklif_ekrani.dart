@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
@@ -45,7 +45,7 @@ String teklifKisaZamani(PublicWaitlistOffer o) =>
 /// (If-Match) → kapora isteniyorsa YRHavale, değilse başarı ekranı.
 class BeklemeTeklifEkrani extends ConsumerStatefulWidget {
   /// Ekran.
-  const BeklemeTeklifEkrani({required this.code, super.key});
+  const new({required this.code, super.key});
 
   /// Bağlantı kodu.
   final String code;
@@ -97,9 +97,8 @@ class _BeklemeTeklifEkraniState extends ConsumerState<BeklemeTeklifEkrani> {
         _serverExpired = false;
       });
       if (notice != null) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(notice)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(notice)));
       }
     } on ApiProblem catch (e) {
       if (mounted) {
@@ -222,9 +221,7 @@ class _BeklemeTeklifEkraniState extends ConsumerState<BeklemeTeklifEkrani> {
         baslik: 'Bekleme listesinden çıktınız',
         aciklama: 'Bu salon için size bekleme listesi mesajı gelmeyecek.',
       );
-      bottom = _Eylemler(
-        birincil: ('Başka saat seç', () => _otherTime(offer)),
-      );
+      bottom = _Eylemler(birincil: ('Başka saat seç', () => _otherTime(offer)));
     } else if (offer.status == WaitlistOfferStatus.accepted) {
       final code = offer.appointmentAccessCode;
       body = _Kapali(
@@ -266,9 +263,7 @@ class _BeklemeTeklifEkraniState extends ConsumerState<BeklemeTeklifEkrani> {
         backgroundColor: r.zemin,
         surfaceTintColor: r.zemin,
         leadingWidth: KapatDugmesi.genislik,
-        leading: KapatDugmesi(
-          onPressed: () => context.go(Routes.randevularim),
-        ),
+        leading: KapatDugmesi(onPressed: () => context.go(Routes.randevularim)),
       ),
       body: body,
       bottomNavigationBar: bottom,
@@ -277,7 +272,7 @@ class _BeklemeTeklifEkraniState extends ConsumerState<BeklemeTeklifEkrani> {
 }
 
 class _Teklif extends StatelessWidget {
-  const _Teklif({required this.teklif, required this.kalan});
+  const new({required this.teklif, required this.kalan});
 
   final PublicWaitlistOffer teklif;
   final Duration kalan;
@@ -434,7 +429,7 @@ const _listeNotu =
     'kalmaya devam edersiniz.';
 
 class _Doldu extends StatelessWidget {
-  const _Doldu({required this.teklif, required this.neden});
+  const new({required this.teklif, required this.neden});
 
   final PublicWaitlistOffer teklif;
   final TeklifKapandi neden;
@@ -502,7 +497,7 @@ class _Doldu extends StatelessWidget {
 }
 
 class _Kapali extends StatelessWidget {
-  const _Kapali({
+  const new({
     required this.ikon,
     required this.baslik,
     required this.aciklama,
@@ -545,7 +540,7 @@ class _Kapali extends StatelessWidget {
 }
 
 class _Eylemler extends StatelessWidget {
-  const _Eylemler({
+  const new({
     required this.birincil,
     this.ikincil,
     this.birincilYukleniyor = false,

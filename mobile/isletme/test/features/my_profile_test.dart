@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/shared/image_crop.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 
@@ -537,9 +537,7 @@ void main() {
 
     testWidgets(
       'settings.manage ile görünür: logo yokken baş harfler, metinler',
-      (
-        tester,
-      ) async {
+      (tester) async {
         await openSettings(tester);
         expect(find.text('Uygulama ve işletme ayarları.'), findsOneWidget);
         expect(find.text('İşletme'), findsOneWidget);
@@ -617,9 +615,7 @@ void main() {
       expect(h.api.to('PUT', logoPath), hasLength(1));
     });
 
-    testWidgets('küçük logo: dolgu sayılmaz, en az 400 hatası', (
-      tester,
-    ) async {
+    testWidgets('küçük logo: dolgu sayılmaz, en az 400 hatası', (tester) async {
       final h = await openSettings(tester);
       h
         ..imagePicker = (() async => png())

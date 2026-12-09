@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/calendar/presentation/day_strip.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -11,7 +11,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// Mola ve izinler taralı gösterilir; bugünse "şimdi" çizgisi.
 class CalendarGrid extends StatelessWidget {
   /// Izgara.
-  const CalendarGrid({
+  const new({
     required this.view,
     required this.day,
     required this.staff,
@@ -98,9 +98,7 @@ class CalendarGrid extends StatelessWidget {
 
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(
-            horizontal: OmvilaBosluk.bosluk4,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: OmvilaBosluk.bosluk4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -235,7 +233,7 @@ String timeOffLabel(TimeOffTypeEnum type) => switch (type) {
 };
 
 class _StaffHeader extends StatelessWidget {
-  const _StaffHeader({required this.staff});
+  const new({required this.staff});
 
   final CalendarViewStaffInner staff;
 
@@ -275,7 +273,7 @@ class _StaffHeader extends StatelessWidget {
 }
 
 class _Block extends StatelessWidget {
-  const _Block({
+  const new({
     required this.block,
     required this.color,
     required this.timeZone,
@@ -408,7 +406,7 @@ class _Block extends StatelessWidget {
 }
 
 class _BlockText extends StatelessWidget {
-  const _BlockText({
+  const new({
     required this.time,
     required this.customer,
     required this.service,

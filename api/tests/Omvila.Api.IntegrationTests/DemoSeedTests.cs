@@ -48,7 +48,7 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await CountAsync($"SELECT count(*) FROM identity.user_memberships WHERE brand_id = {Brand}")).ShouldBe(5);
         (await CountAsync($"SELECT count(*) FROM catalog.service_categories WHERE brand_id = {Brand}")).ShouldBe(4);
         (await CountAsync($"SELECT count(*) FROM catalog.services WHERE brand_id = {Brand} AND base_price_minor > 0")).ShouldBe(10);
-        (await CountAsync($"SELECT count(*) FROM customers.brand_customers WHERE brand_id = {Brand}")).ShouldBe(15);
+        (await CountAsync($"SELECT count(*) FROM customers.brand_customers WHERE brand_id = {Brand}")).ShouldBe(21, "15 müşteri + 6 tekrar zamanı müşterisi (dilim 7)");
         (await CountAsync($"SELECT coalesce(sum(amount), 0) FROM notifications.credit_transactions WHERE brand_id = {Brand}")).ShouldBe(1000);
         (await CountAsync($"SELECT count(*) FROM platform.subscriptions WHERE brand_id = {Brand} AND status = 'Trialing'")).ShouldBe(1);
 
@@ -62,7 +62,8 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
             .ShouldBe(4);
         (await CountAsync($"SELECT count(*) FROM scheduling.appointments WHERE brand_id = {Brand} AND status = 'Confirmed' AND start_utc < '2026-11-25T09:00:00Z'"))
             .ShouldBe(0, "geçmişte onaylı randevu kalırsa MarkNoShows işi onları Gelmedi yapar");
-        (await CountAsync($"SELECT count(*) FROM scheduling.appointments WHERE brand_id = {Brand} AND start_utc < '2026-11-10T21:00:00Z'")).ShouldBe(0);
+        (await CountAsync($"SELECT count(*) FROM scheduling.appointments WHERE brand_id = {Brand} AND start_utc < '2026-11-10T21:00:00Z' AND status <> 'Completed'")).ShouldBe(0);
+        (await CountAsync($"SELECT count(*) FROM scheduling.appointments WHERE brand_id = {Brand} AND start_utc < '2026-11-10T21:00:00Z'")).ShouldBe(50, "tekrar zamanı müşterilerinin geçmiş ziyaretleri (7 + 9 + 5 + 11 + 12 + 6)");
         (await CountAsync($"SELECT count(*) FROM scheduling.appointments WHERE brand_id = {Brand} AND start_utc >= '2026-12-09T21:00:00Z'")).ShouldBe(0);
         (await CountAsync($"SELECT count(*) FROM customers.brand_customers WHERE brand_id = {Brand} AND no_show_count = 2")).ShouldBe(2);
 
@@ -179,6 +180,22 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
 
         // Personel bildirim tercihleri varsayılan (kayıt yok).
         (await CountAsync($"SELECT count(*) FROM notifications.notification_preferences WHERE brand_id = {Brand}")).ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task Seed_FillsRebookDueList()
+    {
+        (await SeedAsync(reset: false)).Code.ShouldBe(0);
+        var token = (await _api.SignInAsync("+905550000001")).Body.GetProperty("accessToken").GetString()!;
+
+        var list = await _api.GetAsync("/api/v1/manage/customers/rebook-due", token);
+
+        list.Status.ShouldBe(200, list.Body.ToString());
+        list.Body.GetProperty("total").GetInt32().ShouldBe(6);
+        list.Body.GetProperty("items").EnumerateArray().Select(i => i.GetProperty("fullName").GetString()).ShouldBe(
+            ["Burcu Aydın", "Seda Yıldız", "Oya Tekin", "Merve Doğan", "Gamze Çelik", "İpek Şen"], ignoreOrder: true);
+        list.Body.GetProperty("items").EnumerateArray().ShouldAllBe(i => i.GetProperty("lastStaffNames").GetArrayLength() == 1);
+        (await CountAsync($"SELECT count(*) FROM customers.brand_customers WHERE brand_id = {Brand} AND usual_visit_interval_days IS NOT NULL")).ShouldBeGreaterThanOrEqualTo(6);
     }
 
     [Fact]

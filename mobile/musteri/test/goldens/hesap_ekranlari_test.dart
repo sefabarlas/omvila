@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/features/notifications/presentation/bildirimler_ekrani.dart';
 import 'package:omvila_musteri/features/profile/presentation/hesap_silme_ekranlari.dart';
@@ -121,9 +121,8 @@ void main() {
     'Hesabı sil',
     fileName: 'hesap_sil',
     screen: () => const HesapSilEkrani(),
-    deps: () => TestDeps(
-      profile: FakeProfileRepository(preview: silmeOnizleme()),
-    ),
+    deps: () =>
+        TestDeps(profile: FakeProfileRepository(preview: silmeOnizleme())),
   );
 
   screenGoldenTest(

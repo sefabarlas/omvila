@@ -64,10 +64,7 @@ String _bulunmaEki(String name) {
   const vowels = 'aıoueiöü';
   final lastVowel = lower
       .split('')
-      .lastWhere(
-        vowels.contains,
-        orElse: () => 'e',
-      );
+      .lastWhere(vowels.contains, orElse: () => 'e');
   final last = lower.isEmpty ? '' : lower[lower.length - 1];
   final consonant = 'fstkçşhp'.contains(last) ? 't' : 'd';
   return '$consonant${'aıou'.contains(lastVowel) ? 'a' : 'e'}';

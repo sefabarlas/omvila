@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/presentation/today_format.dart';
@@ -9,7 +9,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// "Salı 25 Kasım · Kadıköy" / "Bugün" ve "+ Randevu".
 class TodayHeader extends StatelessWidget {
   /// Başlık.
-  const TodayHeader({
+  const new({
     this.subtitle,
     this.onNewAppointment,
     this.newAppointmentEnabled = true,
@@ -77,7 +77,7 @@ class TodayHeader extends StatelessWidget {
 /// üstünde kalır.
 class PassiveNewAppointmentButton extends StatelessWidget {
   /// Pasif buton.
-  const PassiveNewAppointmentButton({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +126,7 @@ class PassiveNewAppointmentButton extends StatelessWidget {
 /// Salt okunur abonelik şeridi (MainSaltOkunur); kapatılamaz.
 class ReadOnlyBanner extends StatelessWidget {
   /// Şerit.
-  const ReadOnlyBanner({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +178,7 @@ class ReadOnlyBanner extends StatelessWidget {
 /// "Bildirimler kapalı" şeridi (MainBildirimKapali); kapatılabilir.
 class NotificationsOffBanner extends StatelessWidget {
   /// Şerit.
-  const NotificationsOffBanner({
+  const new({
     required this.canApprove,
     required this.onEnable,
     required this.onDismiss,
@@ -267,7 +267,7 @@ class NotificationsOffBanner extends StatelessWidget {
 /// (blok-kum). Null kartlar gösterilmez.
 class TodayBento extends StatelessWidget {
   /// Bento.
-  const TodayBento({required this.today, required this.now, super.key});
+  const new({required this.today, required this.now, super.key});
 
   /// Bugün verisi.
   final ManageToday today;
@@ -364,7 +364,7 @@ class TodayBento extends StatelessWidget {
 /// "KASIM PRİMİ 6.840 ₺" kartı ve ay içi kümülatif çizgi.
 class CommissionCard extends StatelessWidget {
   /// Prim kartı.
-  const CommissionCard({required this.commission, this.onTap, super.key});
+  const new({required this.commission, this.onTap, super.key});
 
   /// Kişisel prim.
   final TodayCommission commission;
@@ -438,7 +438,7 @@ class CommissionCard extends StatelessWidget {
 }
 
 class _SparklinePainter extends CustomPainter {
-  const _SparklinePainter({required this.values, required this.color});
+  const new({required this.values, required this.color});
 
   final List<int> values;
   final Color color;

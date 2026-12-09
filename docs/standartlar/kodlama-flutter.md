@@ -1,7 +1,7 @@
 # Kodlama standartları: Flutter (mobile/, packages/omvila_ui, packages/api-client-dart)
 
 ## Genel
-- Flutter 3.27+ (FVM ile sabit; `.fvmrc`). Dart `strict-casts`, `strict-inference`, `strict-raw-types` açık. Lint: `very_good_analysis`; uyarı = hata.
+- Flutter 3.50+ (FVM ile sabit; `.fvmrc`). Material bileşenleri `package:material_ui/material_ui.dart`'tan gelir; `package:flutter/material.dart` Flutter 3.50'de kullanımdan kalktı ve `very_good_analysis` 11 (`migrate_design_widgets`) onu yakalar. Dart `strict-casts`, `strict-inference`, `strict-raw-types` açık. Lint: `very_good_analysis`; uyarı = hata.
 - Biçim `dart format`. CI'da `dart format --set-exit-if-changed` ve `flutter analyze --fatal-infos`.
 - Klasör yapısı özellik bazlı:
   ```

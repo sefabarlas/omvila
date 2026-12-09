@@ -14,21 +14,21 @@
     "e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.10",
+    "@hookform/resolvers": "^7.0.12",
     "@omvila/api-client-ts": "workspace:*",
     "@omvila/design-tokens": "workspace:*",
     "@omvila/ui-web": "workspace:*",
-    "@tanstack/react-query": "^5.108.4",
-    "@tanstack/react-router": "^1.170.46",
-    "lucide-react": "^1.87.0",
+    "@tanstack/react-query": "^5.108.5",
+    "@tanstack/react-router": "^1.171.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-hook-form": "^7.92.0",
+    "react-hook-form": "^7.93.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@tanstack/router-plugin": "^1.170.0",
+    "@tanstack/router-plugin": "^1.170.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.14",
     "@types/node": "^22.20.7",

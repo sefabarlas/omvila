@@ -2,6 +2,7 @@ import { formatDate, formatMoney } from '@omvila/ui-web/format';
 import { Bento, BentoBlock, Button } from '@omvila/ui-web/panel';
 import { branchHour, branchToday, daysBetween } from '@omvila/ui-web/time';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
@@ -14,6 +15,8 @@ import { NewAppointmentModal } from '@/features/appointments/NewAppointmentModal
 import { approvalQueueQuery, splitQueue } from '@/features/approvals/api';
 import { firstExpiresLabel, remainingMinutes } from '@/features/approvals/remaining';
 import { calendarQuery } from '@/features/calendar/api';
+import { rebookDueSummaryQuery } from '@/features/customers/rebook-api';
+import { rebookSlug } from '@/features/customers/labels';
 import { AppointmentDrawer } from '@/features/calendar/AppointmentDrawer';
 import { WalkInBlock } from '@/features/calendar/CalendarSummaryBlocks';
 import { bookingPageQuery } from '@/shared/booking-link';
@@ -67,6 +70,13 @@ export function OverviewPage() {
     ...approvalQueueQuery(api, branchId ?? undefined),
     enabled: !onboardingView && canApprove,
   });
+  // Tekrar zamanı satırı (dilim 7): telefonu görebilen kullanıcıya; hata satırı gizler, kartı bozmaz.
+  const canRebook = can('customer.phone.view');
+  const rebookQuery = useQuery({
+    ...rebookDueSummaryQuery(api),
+    enabled: !onboardingView && canRebook,
+  });
+  const navigate = useNavigate();
 
   if (onboardingView) {
     const trialDays =
@@ -219,6 +229,17 @@ export function OverviewPage() {
                 timeZone: summary?.timeZone ?? defaultTimeZone,
               }}
               canUndoNoShow={can('appointment.checkin')}
+              rebook={
+                canRebook && rebookQuery.data
+                  ? {
+                      total: rebookQuery.data.total,
+                      names: rebookQuery.data.items.map((item) => item.fullName),
+                    }
+                  : undefined
+              }
+              onOpenRebook={() => {
+                void navigate({ to: '/musteriler', search: { filtre: rebookSlug } });
+              }}
               onRetry={() => void queueQuery.refetch()}
               onOpen={setOpenAppointment}
             />

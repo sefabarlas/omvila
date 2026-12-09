@@ -78,12 +78,7 @@ void main() {
 
   testWidgets('slot_taken: mesaj', (tester) async {
     final h = await open(tester);
-    h.api.reply(
-      'POST',
-      reschedulePath,
-      {'code': 'slot_taken'},
-      status: 409,
-    );
+    h.api.reply('POST', reschedulePath, {'code': 'slot_taken'}, status: 409);
     await tapCentered(tester, find.bySemanticsLabel('13:15'));
     await tester.pumpAndSettle();
     await tapCentered(tester, find.text('Saati değiştir'));

@@ -255,6 +255,21 @@ internal static class DemoDataSet
     public static readonly Duration CreditNoticeAge = Duration.FromHours(3);
     public static readonly Duration SmsSenderAge = Duration.FromDays(2);
 
+    /// <summary>
+    /// Tekrar zamanı listesi (dilim 7, MusterilerTekrar): düzenli gelip son ziyareti olağan aralığının 1,5 katını aşmış müşteriler.
+    /// Ziyaretler son ziyaretten geriye aralık adımlarıyla yazılır (pazar bir gün öne alınır); bu müşterilerin yaklaşan randevusu
+    /// yoktur ve olağan randevu döngüsüne girmezler. Telefonları <see cref="Customers"/>'tan sonra gelir.
+    /// </summary>
+    public static readonly IReadOnlyList<RebookSeed> RebookCustomers =
+    [
+        new("Burcu Aydın", "Boya", "Can Yücel", IntervalDays: 42, Visits: 7, LastVisitDaysAgo: 84),
+        new("Seda Yıldız", "Saç kesimi", "Mert Demir", IntervalDays: 28, Visits: 9, LastVisitDaysAgo: 49),
+        new("Oya Tekin", "Boya", "Defne Kaya", IntervalDays: 56, Visits: 5, LastVisitDaysAgo: 98),
+        new("Merve Doğan", "Fön", "Defne Kaya", IntervalDays: 28, Visits: 11, LastVisitDaysAgo: 50),
+        new("Gamze Çelik", "Manikür", "Zeynep Aksoy", IntervalDays: 21, Visits: 12, LastVisitDaysAgo: 36),
+        new("İpek Şen", "Kaş ve kirpik", "Zeynep Aksoy", IntervalDays: 28, Visits: 6, LastVisitDaysAgo: 44),
+    ];
+
     /// <summary>Demo müşterisinin telefonu: +90 555 001 00xx (sıra 1'den).</summary>
     public static PhoneNumber CustomerPhone(int index) => PhoneNumber.Parse($"+9055500100{index + 1:00}");
 
@@ -289,6 +304,8 @@ internal static class DemoDataSet
 
     internal sealed record WaitlistSeed(
         int Customer, string Service, string? Staff, bool AcceptOtherStaff, int DatesAhead, IReadOnlyList<string> TimeWindows, bool Online, Duration JoinedAgo);
+
+    internal sealed record RebookSeed(string Name, string Service, string Staff, int IntervalDays, int Visits, int LastVisitDaysAgo);
 
     internal sealed record WalkInSeed(string? Name, int? Customer, string Service, string? Staff, Duration CreatedAgo);
 

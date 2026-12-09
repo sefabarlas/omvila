@@ -8,7 +8,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// `generatedUtc + (şimdi − okunma)` ile sayılır; cihaz saat dilimi yok.
 class TodaySnapshot {
   /// Anlık görüntü.
-  const TodaySnapshot({required this.today, required this.fetchedAt});
+  const new({required this.today, required this.fetchedAt});
 
   /// `manageGetToday` yanıtı.
   final ManageToday today;

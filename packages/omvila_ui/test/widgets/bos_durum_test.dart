@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
@@ -75,10 +75,10 @@ void main() {
     const r = OmvilaRenkler.acik;
     expect(await tonesOf(null), (r.zeminSecili, r.metinMarka));
     expect(await tonesOf(BosDurumIkonTonu.notr), (r.zeminIkincil, r.metin));
-    expect(
-      await tonesOf(BosDurumIkonTonu.yuzey),
-      (r.zeminYukseltilmis, r.metin),
-    );
+    expect(await tonesOf(BosDurumIkonTonu.yuzey), (
+      r.zeminYukseltilmis,
+      r.metin,
+    ));
   });
 
   omvilaGoldenTest(
