@@ -387,6 +387,28 @@ const screens: ScreenCase[] = [
     },
   },
   {
+    path: '/takvim',
+    name: 'OdemeAlHediye',
+    heading: 'Takvim',
+    setup: async (page) => {
+      await checkoutDemo(page);
+      await loyaltyDemo(page);
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: /^Selin Öztürk/ }).click();
+      await page.getByRole('button', { name: 'Tamamla ve ödeme al' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Tamamla ve ödeme al' });
+      await dialog
+        .locator('label', { has: page.getByRole('switch', { name: /Sadakat hediyesini kullan/ }) })
+        .click();
+      await dialog.getByText('Kart', { exact: true }).click();
+      await expect(dialog.getByText('Hediye', { exact: true })).toBeVisible();
+      await page.waitForFunction(() =>
+        document.getAnimations().every((animation) => animation.playState !== 'running'),
+      );
+    },
+  },
+  {
     path: '/kasa',
     name: 'Kasa',
     heading: 'Kasa',

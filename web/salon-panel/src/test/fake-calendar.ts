@@ -839,7 +839,8 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
         const body = (await request.clone().json()) as CompleteRequest;
         const detail = toDetail(stored);
         const expected =
-          detail.amountDue.amountMinor - (body.packageRedemptions?.length ?? 0) * 45000;
+          detail.amountDue.amountMinor -
+          ((body.packageRedemptions?.length ?? 0) + (body.loyaltyRewardRedemption ? 1 : 0)) * 45000;
         const paid = body.payments.reduce((sum, p) => sum + p.amount.amountMinor, 0);
         if (options.completeError === 'payment_total_mismatch' || paid !== expected) {
           return json(409, {

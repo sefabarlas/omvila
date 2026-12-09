@@ -23,6 +23,47 @@
   font-weight: var(--yazi-govde-guclu-agirlik);
 }
 
+/* "Sadakat hediyesini kullan" kutusu (salon-paneli/OdemeAlHediye); açıkken marka çerçevesi. */
+.gift,
+.giftOn {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border: 2px solid var(--cizgi);
+  border-radius: var(--kose-lg);
+}
+
+.giftOn {
+  border-color: var(--marka);
+  background: var(--zemin-marka-yumusak);
+}
+
+.giftIcon {
+  flex: none;
+  color: var(--marka);
+}
+
+.giftSwitch {
+  flex: 1;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+/* Anahtarın başlığı tasarımdaki gibi kalın, açıklaması normal. */
+.giftSwitch > span:last-child {
+  font-weight: var(--yazi-govde-guclu-agirlik);
+}
+
+.giftSwitch > span:last-child > span {
+  font-weight: 400;
+}
+
+.struck {
+  color: var(--metin-ikincil);
+  font-weight: 400;
+}
+
 .lines {
   display: flex;
   flex-direction: column;
@@ -39,6 +80,9 @@
 }
 
 .line dt {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
   color: var(--metin-ikincil);
 }
 
