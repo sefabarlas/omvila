@@ -30,11 +30,10 @@ export function AppLayout() {
   const theme = useTheme();
   const { pathname } = useLocation();
   const entries = visibleMenu(can);
-  // Çıkış: yenileme jetonunun zinciri sunucuda iptal edilir; istek başarısız olsa da yerel oturum kapanır.
+  // Çıkış: yenileme çerezinin zinciri sunucuda iptal edilir ve çerez silinir; istek başarısız olsa da yerel oturum kapanır.
   const signOut = async () => {
-    const refreshToken = auth.getRefreshToken();
     try {
-      await api.POST('/api/v1/admin/auth/logout', refreshToken ? { body: { refreshToken } } : {});
+      await api.POST('/api/v1/admin/auth/logout', {});
     } catch {
       // Ağ hatasında da yerel oturum kapanır.
     }

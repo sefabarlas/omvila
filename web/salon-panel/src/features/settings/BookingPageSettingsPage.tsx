@@ -19,6 +19,7 @@ import { ConflictBanner } from '@/shared/ConflictBanner';
 import { describeSaveError } from './save-error';
 import styles from './Settings.module.css';
 import { SettingRow, SettingRows, SettingsCard, SettingsLayout } from './SettingsLayout';
+import { SiteButtonCard } from './SiteButtonCard';
 
 const formId = 'rezervasyon-sayfasi';
 
@@ -239,6 +240,7 @@ export function BookingPageSettingsPage() {
           />
         </SettingsCard>
       </form>
+      <SiteButtonCard url={settings.url} />
     </SettingsLayout>
   );
 }
