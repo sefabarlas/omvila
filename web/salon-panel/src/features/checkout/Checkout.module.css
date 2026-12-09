@@ -64,12 +64,6 @@
   font-weight: 400;
 }
 
-.line dt {
-  display: flex;
-  align-items: center;
-  gap: var(--bosluk-2);
-}
-
 .lines {
   display: flex;
   flex-direction: column;
@@ -86,6 +80,9 @@
 }
 
 .line dt {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
   color: var(--metin-ikincil);
 }
 
