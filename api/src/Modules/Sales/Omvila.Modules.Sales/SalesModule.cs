@@ -35,6 +35,7 @@ public static class SalesModule
         services.AddScoped<IDepositPayments, DepositPayments>();
         services.AddScoped<IAppointmentPayments, AppointmentPayments>();
         services.AddScoped<IPackageSessions, PackageSessions>();
+        services.AddScoped<ILoyaltyCards, LoyaltyCards>();
         services.AddScoped<ICustomerPackageBadges, CustomerPackageBadges>();
         services.AddScoped<PackageReader>();
         services.AddScoped<PackageSales>();

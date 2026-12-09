@@ -268,11 +268,38 @@ export const demoDepositQueueItem = {
   depositAmount: { amountMinor: 15000, currency: 'TRY' },
 };
 
+/** Genel bakıştaki tekrar zamanı satırının ilk iki müşterisi (MusterilerTekrar ile aynı kişiler). */
+const demoRebookFirstTwo = [
+  {
+    id: '0193a8f0-0000-7000-8000-00000000d001',
+    fullName: 'Burcu Aydın',
+    phone: '+905416073312',
+    visitCount: 7,
+    lastVisitOn: '2026-09-02',
+    usualIntervalDays: 42,
+    overdueDays: 42,
+    lastServiceNames: ['Dip boya'],
+    lastStaffNames: ['Can Yücel'],
+  },
+  {
+    id: '0193a8f0-0000-7000-8000-00000000d002',
+    fullName: 'Seda Yıldız',
+    phone: '+905322841963',
+    visitCount: 9,
+    lastVisitOn: '2026-10-06',
+    usualIntervalDays: 28,
+    overdueDays: 22,
+    lastServiceNames: ['Saç kesimi'],
+    lastStaffNames: ['Mert Demir'],
+  },
+];
+
 /**
  * Genel bakış (GenelBakis): takvim demosu + kurulumu bitmiş salon. Prism'in oturum örneği Onboarding döner; genel
  * bakış o hâlde kurulum adımlarını (KayitKurulum) gösterir. Onay kuyruğu Prism örneğinden (Pınar Yalçın, Deniz Acar)
  * ve tasarımdaki kapora bekleyen talep (Gizem Arslan) eklenir. Bugün gelmeyenler Prism örneğinden (Ece Koç; T-139);
- * kuyruğun boşalmasını sınayan akışlar `noShows: false` ile listeyi boşaltır.
+ * kuyruğun boşalmasını sınayan akışlar `noShows: false` ile listeyi boşaltır; o akışlarda tekrar zamanı listesi de boştur
+ * ("Dikkat isteyen bir şey yok" görünsün).
  */
 export async function overviewDemo(page: Page, options: { noShows?: boolean } = {}) {
   await calendarDemo(page);
@@ -298,6 +325,18 @@ export async function overviewDemo(page: Page, options: { noShows?: boolean } = 
       }),
     );
   });
+  // Tekrar zamanı satırı (GenelBakis; dilim 7): 6 müşteri, ilk ikisinin adı.
+  await page.route(/\/api\/v1\/manage\/customers\/rebook-due(\?.*)?$/, (route) =>
+    route.request().method() === 'OPTIONS'
+      ? route.fallback()
+      : route.fulfill(
+          corsJson(
+            options.noShows === false
+              ? { items: [], nextCursor: null, total: 0 }
+              : { items: demoRebookFirstTwo, nextCursor: 'bzoy', total: 6 },
+          ),
+        ),
+  );
   if (options.noShows === false) {
     await page.route(/\/api\/v1\/manage\/overview(\?.*)?$/, async (route) => {
       if (route.request().method() !== 'GET') {

@@ -1,6 +1,11 @@
 import { unwrap } from '@omvila/api-client-ts';
 import type { components } from '@omvila/api-client-ts';
-import { infiniteQueryOptions, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+  infiniteQueryOptions,
+  queryOptions,
+  useMutation,
+  useQueryClient,
+} from '@tanstack/react-query';
 import type { Api } from '@/app/api';
 import { useApi } from '@/app/api-context';
 import { queryKeys } from '@/app/query-keys';
@@ -22,6 +27,22 @@ export function rebookDueQuery(api: Api, limit: number) {
       ),
     initialPageParam: null as string | null,
     getNextPageParam: (last) => last.nextCursor,
+  });
+}
+
+/** İlk iki adın gösterildiği özet. */
+const summaryNames = 2;
+
+/** Genel bakış satırı (dilim 7 kriter 10): sayı (total) ve ilk iki ad; ilk sayfa yeter. */
+export function rebookDueSummaryQuery(api: Api) {
+  return queryOptions({
+    queryKey: queryKeys.rebookDueSummary,
+    queryFn: () =>
+      unwrap(
+        api.GET('/api/v1/manage/customers/rebook-due', {
+          params: { query: { limit: summaryNames } },
+        }),
+      ),
   });
 }
 
