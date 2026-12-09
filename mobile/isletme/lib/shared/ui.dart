@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Alt sayfa (RandevuIslem, KaporaOnay, OdemeAl): tutamak, üst köşeler
@@ -24,9 +24,7 @@ Future<T?> showOmvilaSheet<T>(
       ),
     ),
     builder: (context) => Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SheetBody(child: builder(context)),
     ),
   );
@@ -36,7 +34,7 @@ Future<T?> showOmvilaSheet<T>(
 /// doğrudan çizilir).
 class SheetBody extends StatelessWidget {
   /// İçerik.
-  const SheetBody({required this.child, super.key});
+  const new({required this.child, super.key});
 
   /// İçerik.
   final Widget child;
@@ -76,7 +74,7 @@ class SheetBody extends StatelessWidget {
 /// Bölüm başlığı ("Nasıl geldi?", "Ödeme yöntemi").
 class SectionLabel extends StatelessWidget {
   /// Başlık.
-  const SectionLabel(this.text, {this.trailing, super.key});
+  const new(this.text, {this.trailing, super.key});
 
   /// Metin.
   final String text;
@@ -110,7 +108,7 @@ class SectionLabel extends StatelessWidget {
 /// Seçim çipi: seçiliyse koyu zemin ve tik.
 class SelectChip extends StatelessWidget {
   /// Çip.
-  const SelectChip({
+  const new({
     required this.label,
     required this.selected,
     required this.onTap,
@@ -151,9 +149,7 @@ class SelectChip extends StatelessWidget {
           onTap: onTap,
           borderRadius: radius,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              minHeight: OmvilaBoyut.kontrolSm,
-            ),
+            constraints: const BoxConstraints(minHeight: OmvilaBoyut.kontrolSm),
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: OmvilaBosluk.bosluk3,
@@ -171,9 +167,7 @@ class SelectChip extends StatelessWidget {
                   Flexible(
                     child: Text(
                       label,
-                      style: OmvilaYazi.etiketKucuk.copyWith(
-                        color: foreground,
-                      ),
+                      style: OmvilaYazi.etiketKucuk.copyWith(color: foreground),
                     ),
                   ),
                 ],
@@ -189,7 +183,7 @@ class SelectChip extends StatelessWidget {
 /// Beyaz kart (RandevuDetay bölümleri).
 class SurfaceCard extends StatelessWidget {
   /// Kart.
-  const SurfaceCard({
+  const new({
     required this.child,
     this.padding = const EdgeInsets.all(OmvilaBosluk.bosluk4),
     this.color,
@@ -227,7 +221,7 @@ class SurfaceCard extends StatelessWidget {
 /// Etiket ve değer satırı ("Toplam 1.440 ₺"); satırlar arası çizgi.
 class LabelValueRows extends StatelessWidget {
   /// Satırlar.
-  const LabelValueRows({required this.rows, this.dense = false, super.key});
+  const new({required this.rows, this.dense = false, super.key});
 
   /// (etiket, değer, değer stili) üçlüleri.
   final List<LabelValue> rows;
@@ -248,9 +242,7 @@ class LabelValueRows extends StatelessWidget {
         for (var i = 0; i < rows.length; i++) ...[
           if (i > 0) Divider(height: 1, color: r.cizgi),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: OmvilaBosluk.bosluk3,
-            ),
+            padding: const EdgeInsets.symmetric(vertical: OmvilaBosluk.bosluk3),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -288,12 +280,7 @@ class LabelValueRows extends StatelessWidget {
 @immutable
 class LabelValue {
   /// Satır.
-  const LabelValue(
-    this.label,
-    this.value, {
-    this.valueColor,
-    this.strong = false,
-  });
+  const new(this.label, this.value, {this.valueColor, this.strong = false});
 
   /// Sol metin.
   final String label;
@@ -321,7 +308,7 @@ String initialsOf(String fullName) {
 /// Baş harf avatarı; ton addan türetilir (`OmvilaAvatar`, web ile aynı).
 class InitialsAvatar extends StatelessWidget {
   /// Avatar.
-  const InitialsAvatar({required this.name, this.size = 40, super.key});
+  const new({required this.name, this.size = 40, super.key});
 
   /// Ad.
   final String name;
@@ -345,7 +332,7 @@ Color staffColor(BuildContext context, String hex) {
 /// Hata gösterimi: boş durum ve "Tekrar dene".
 class LoadError extends StatelessWidget {
   /// Hata.
-  const LoadError({
+  const new({
     required this.title,
     required this.error,
     required this.onRetry,
@@ -381,7 +368,7 @@ class LoadError extends StatelessWidget {
 /// Yükleniyor göstergesi.
 class Loading extends StatelessWidget {
   /// Gösterge.
-  const Loading({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) => const Padding(
@@ -405,7 +392,7 @@ void showProblem(BuildContext context, Object error) {
 /// yükseklikli içerik (gün şeridi kendi kenar boşluğunu verir).
 class FullBleed extends StatelessWidget {
   /// Taşan içerik.
-  const FullBleed({required this.child, required this.height, super.key});
+  const new({required this.child, required this.height, super.key});
 
   /// İçerik.
   final Widget child;
@@ -427,7 +414,7 @@ class FullBleed extends StatelessWidget {
 /// içinde yüzmez, her zaman görünür.
 class LabeledField extends StatelessWidget {
   /// Etiketli alan.
-  const LabeledField({required this.label, required this.child, super.key});
+  const new({required this.label, required this.child, super.key});
 
   /// "Cep telefonu".
   final String label;
@@ -501,7 +488,7 @@ const switchThumbIcon = WidgetStatePropertyAll<Icon?>(Icon(null));
 /// Kesik çizgili çerçeve (Takvim "Bekleme · müsait" kutusu).
 class DashedBorderBox extends StatelessWidget {
   /// Kutu.
-  const DashedBorderBox({
+  const new({
     required this.child,
     required this.color,
     required this.background,
@@ -533,7 +520,7 @@ class DashedBorderBox extends StatelessWidget {
 }
 
 class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter({
+  const new({
     required this.color,
     required this.background,
     required this.radius,
@@ -561,10 +548,7 @@ class _DashedBorderPainter extends CustomPainter {
     for (final metric in path.computeMetrics()) {
       var distance = 0.0;
       while (distance < metric.length) {
-        canvas.drawPath(
-          metric.extractPath(distance, distance + _dash),
-          stroke,
-        );
+        canvas.drawPath(metric.extractPath(distance, distance + _dash), stroke);
         distance += _dash + _gap;
       }
     }

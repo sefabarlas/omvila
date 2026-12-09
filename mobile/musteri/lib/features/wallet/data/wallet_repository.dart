@@ -13,7 +13,7 @@ abstract interface class WalletRepository {
 /// Üretilmiş istemciyle.
 final class ApiWalletRepository implements WalletRepository {
   /// [api] müşteri jetonuyla.
-  const ApiWalletRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;

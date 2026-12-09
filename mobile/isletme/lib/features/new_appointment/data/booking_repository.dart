@@ -54,7 +54,7 @@ final FutureProviderFamily<List<StaffSummary>, String> staffProvider =
 @immutable
 class SlotQuery {
   /// Arama.
-  const SlotQuery({
+  const new({
     required this.branchId,
     required this.date,
     required this.serviceIds,
@@ -92,7 +92,7 @@ final FutureProviderFamily<SlotSearchResult, SlotQuery> slotsProvider =
       ref,
       query,
     ) async {
-      return _get(
+      return await _get(
         () => ref
             .watch(apiProvider)
             .getManageCalendarApi()

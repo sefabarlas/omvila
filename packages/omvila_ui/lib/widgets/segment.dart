@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
 /// Segment kontrolündeki bir seçenek.
 @immutable
 class OmvilaSegmentOgesi<T> {
   /// Seçenek.
-  const OmvilaSegmentOgesi(this.deger, this.etiket);
+  const new(this.deger, this.etiket);
 
   /// Değer.
   final T deger;
@@ -19,7 +19,7 @@ class OmvilaSegmentOgesi<T> {
 /// Etiketlerin iki yanında boşluk vardır, büyük yazıda birbirine değmez.
 class OmvilaSegment<T> extends StatelessWidget {
   /// Segment kontrolü.
-  const OmvilaSegment({
+  const new({
     required this.ogeler,
     required this.secili,
     required this.onSecildi,

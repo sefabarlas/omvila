@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
@@ -38,7 +38,7 @@ String roleLabel(ManageSessionMembershipRoleEnum role) => switch (role) {
 /// (KK10, K2).
 class ProfileScreen extends ConsumerWidget {
   /// Profil.
-  const ProfileScreen({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -146,7 +146,7 @@ class ProfileScreen extends ConsumerWidget {
 /// Başlık: avatar, ad, rol ve şube. Personel kaydı varsa satır Profilim'i
 /// açar; avatarın köşesinde kamera rozeti, sağda chevron (Profil).
 class _Header extends StatelessWidget {
-  const _Header({
+  const new({
     required this.name,
     required this.subtitle,
     required this.profile,
@@ -217,7 +217,7 @@ String periodLabel(String from, String to) {
 }
 
 class _Commission extends ConsumerStatefulWidget {
-  const _Commission({required this.summary});
+  const new({required this.summary});
 
   final MyCommissionSummary summary;
 
@@ -347,11 +347,7 @@ class _CommissionState extends ConsumerState<_Commission> {
 /// bugüne kadarki günleri verir, gelecek günler boş çubukla çizilir. En çok
 /// randevulu gün vurgulu.
 class _WeekChart extends StatelessWidget {
-  const _WeekChart({
-    required this.days,
-    required this.today,
-    required this.currency,
-  });
+  const new({required this.days, required this.today, required this.currency});
 
   final List<CommissionWeekDay> days;
 
@@ -441,10 +437,7 @@ class _WeekChart extends StatelessWidget {
           ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk1),
-        Text(
-          label,
-          style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
-        ),
+        Text(label, style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil)),
       ],
     );
     // Gelecek gün okunmaz (sahte değer yok).
@@ -461,11 +454,7 @@ class _WeekChart extends StatelessWidget {
 }
 
 class _EntryRow extends StatelessWidget {
-  const _EntryRow({
-    required this.entry,
-    required this.today,
-    required this.timeZone,
-  });
+  const new({required this.entry, required this.today, required this.timeZone});
 
   final MyCommissionEntry entry;
   final String today;

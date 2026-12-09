@@ -20,9 +20,9 @@ void main() {
 
   test('web mesajlarıyla aynı kodlar ve metinler', () {
     final source = File('../ui-web/src/errors/tr.ts').readAsStringSync();
-    final block = RegExp(
-      r'errorMessages[^{]*\{([\s\S]*?)\n\};',
-    ).firstMatch(source)!.group(1)!;
+    final block = RegExp(r'errorMessages[^{]*\{([\s\S]*?)\n\};')
+        .firstMatch(source)!
+        .group(1)!;
     final web = {
       for (final m in RegExp(
         r"^\s*(\w+):\s*'((?:[^'\\]|\\.)*)'",

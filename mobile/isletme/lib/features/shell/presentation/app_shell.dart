@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -10,7 +10,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// altta [tabBarClearance] boşluk bırakır).
 class AppShell extends ConsumerWidget {
   /// Kabuk.
-  const AppShell({required this.location, required this.child, super.key});
+  const new({required this.location, required this.child, super.key});
 
   /// Geçerli rota.
   final String location;

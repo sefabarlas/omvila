@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 import 'package:omvila_ui/theme/tema_tercihi.dart';
 import 'package:omvila_ui/widgets/segment.dart';
@@ -8,7 +8,7 @@ import 'package:omvila_ui/widgets/segment.dart';
 /// sayfasında üstte ([aciklamaUstte]). Seçim anında uygulanır.
 class OmvilaTemaSecici extends StatelessWidget {
   /// Seçici.
-  const OmvilaTemaSecici({
+  const new({
     required this.secili,
     required this.onSecildi,
     this.aciklamaUstte = false,

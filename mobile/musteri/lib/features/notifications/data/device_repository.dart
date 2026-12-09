@@ -4,7 +4,6 @@ import 'package:omvila_musteri/shared/api_call.dart';
 
 /// Push jetonunu kaydeder (meRegisterDevice).
 // Tek işlevli arayüz bilerek: testte sahtesi verilir.
-// ignore: one_member_abstracts
 abstract interface class DeviceRepository {
   /// Jetonu müşteri hesabına bağlar; aynı jeton güncellenir.
   Future<void> register(String pushToken);
@@ -13,7 +12,7 @@ abstract interface class DeviceRepository {
 /// Üretilmiş istemciyle.
 final class ApiDeviceRepository implements DeviceRepository {
   /// [api] müşteri jetonuyla.
-  const ApiDeviceRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;

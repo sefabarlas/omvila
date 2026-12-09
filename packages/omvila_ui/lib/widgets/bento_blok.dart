@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/format.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
@@ -23,7 +23,7 @@ enum BentoTonu {
 /// gösterilir.
 class BentoBlok extends StatelessWidget {
   /// Bento blok.
-  const BentoBlok({
+  const new({
     required this.ton,
     required this.ustEtiket,
     required this.deger,

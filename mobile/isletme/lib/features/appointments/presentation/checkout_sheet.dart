@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
@@ -11,7 +11,7 @@ import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 class _Row {
-  _Row(this.method, int amountMinor)
+  new(this.method, int amountMinor)
     : amount = TextEditingController(
         text: amountMinor > 0 ? _input(amountMinor) : '',
       );
@@ -34,7 +34,7 @@ String _input(int amountMinor) {
 /// true döner.
 class CheckoutSheet extends ConsumerStatefulWidget {
   /// Alt sayfa.
-  const CheckoutSheet({required this.appointment, super.key});
+  const new({required this.appointment, super.key});
 
   /// CheckedIn randevu.
   final AppointmentDetail appointment;
@@ -348,7 +348,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 }
 
 class _PaymentRowField extends StatelessWidget {
-  const _PaymentRowField({
+  const new({
     required this.index,
     required this.row,
     required this.showMethods,
