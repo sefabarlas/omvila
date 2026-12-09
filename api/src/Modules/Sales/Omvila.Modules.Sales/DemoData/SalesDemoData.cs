@@ -11,7 +11,7 @@ namespace Omvila.Modules.Sales.DemoData;
 
 /// <summary>
 /// Demo verisi (<c>--role=seed</c>; acik-sorular.md T-74, T-114) için Sales yazma yolu: paket tanımı, paket satışı (tahsilat ve
-/// satış primi), tamamlamanın seans kullanımı, tahsilatları ve hizmet primi, gün kapatma. Kayıtlar domain metodlarıyla ve
+/// satış primi), tamamlamanın seans kullanımı, tahsilatları ve hizmet primi, gün kapatma, sadakat kartı. Kayıtlar domain metodlarıyla ve
 /// üretimdeki sınıflarla (<see cref="AppointmentPayments"/>, <see cref="PackageSessions"/>) yazılır; yalnız "şimdi" verilen ana
 /// sabitlenir: geçmiş randevunun tahsilatı kendi gününe, kasaya ve prim dönemine düşer. Çağıranın transaction'ında ve markanın
 /// kiracı bağlamında çalışır.
@@ -104,6 +104,41 @@ public sealed class SalesDemoData
         }
 
         await new AppointmentPayments(_db, _tenants, _assignments, _ids, clock).RecordCompletionAsync(request, ct);
+    }
+
+    /// <summary>
+    /// Sadakat kuralı (açık, Tüm hizmetler, süresiz) ve kartlar (dilim-08 § Demo verisi). Damgalar tamamlanan randevulardan, eksik kalanı
+    /// tek düzeltmeyle; hedefe ulaşan kart hakka döner. Bildirim yazılmaz.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="stampTarget">Hedef.</param>
+    /// <param name="rewardServiceId">Hediye hizmet.</param>
+    /// <param name="paperCardReason">Düzeltme nedeni.</param>
+    /// <param name="cards">Kartlar.</param>
+    /// <param name="today">Markanın yerel günü.</param>
+    /// <param name="now">Yazılma anı.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    public async Task AddLoyaltyAsync(
+        Guid brandId, int stampTarget, Guid rewardServiceId, string paperCardReason, IReadOnlyList<DemoLoyaltyCard> cards, LocalDate today, Instant now,
+        CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(cards);
+        var program = LoyaltyProgram.Create(
+            _ids, brandId, new LoyaltyProgramDraft(true, stampTarget, rewardServiceId, LoyaltyEligibleScope.AllServices, [], null), null, now);
+        _db.LoyaltyPrograms.Add(program);
+        foreach (var card in cards)
+        {
+            var visits = card.CompletedAppointmentIds.Take(card.Stamps).ToList();
+            _db.LoyaltyStampEntries.AddRange(visits.Select(id => LoyaltyStampEntry.Earn(_ids, brandId, card.BrandCustomerId, id, now)));
+            if (card.Stamps > visits.Count)
+            {
+                _db.LoyaltyStampEntries.Add(LoyaltyStampEntry.Adjust(_ids, brandId, card.BrandCustomerId, card.Stamps - visits.Count, paperCardReason, null, now));
+            }
+
+            LoyaltyLedger.Settle(_db, _ids, program, card.BrandCustomerId, card.Stamps, today, now);
+        }
+
+        await _db.SaveChangesAsync(ct);
     }
 
     /// <summary>

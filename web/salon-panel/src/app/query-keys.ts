@@ -6,6 +6,8 @@ export const queryKeys = {
   brand: () => ['brand'] as const,
   brandSettings: () => ['brand-settings'] as const,
   bankAccount: () => ['bank-account'] as const,
+  /** Sadakat kartı kuralı (manageGetLoyaltyProgram). */
+  loyaltyProgram: () => ['loyalty-program'] as const,
   notificationSettings: () => ['notification-settings'] as const,
   smsOverview: () => ['sms-overview'] as const,
   branch: (branchId: string) => ['branch', branchId] as const,
@@ -40,6 +42,9 @@ export const queryKeys = {
   /** Müşterinin paketleri ("Paketten" seçeneği); önek ['customers'] ile birlikte geçersizlenir. */
   customerPackages: (brandCustomerId: string) =>
     ['customers', brandCustomerId, 'packages'] as const,
+  /** Müşterinin sadakat kartı (manageGetCustomerLoyaltyCard); önek ['customers'] ile birlikte geçersizlenir. */
+  customerLoyaltyCard: (brandCustomerId: string) =>
+    ['customers', brandCustomerId, 'loyalty-card'] as const,
   /** Kasa (şube + yerel gün); önek ['cash'] bütün kasa sorgularını geçersizler. */
   cashDay: (branchId: string, date: string) => ['cash', branchId, date] as const,
   /** Müşteri kartı Paketler sekmesi (imleçli); "Paketten" sorgusundan ayrı anahtar, aynı önek. */

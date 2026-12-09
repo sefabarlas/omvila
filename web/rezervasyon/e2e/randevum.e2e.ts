@@ -6,6 +6,7 @@ import {
   depositExpiredFixture,
   etag,
   linkDepositFixture,
+  loyaltyCardFixture,
   requestCancelledFixture,
 } from '../src/test/appointment-fixtures';
 import { appointmentApi } from './support';
@@ -25,10 +26,28 @@ interface ScreenCase {
 
 const screens: ScreenCase[] = [
   {
+    // C6: Randevum.png sadakat kartıyla ("Sadakat kartınız 7/10").
     name: 'Randevum',
     path: `/r/${accessCode}`,
+    appointment: { loyaltyCard: loyaltyCardFixture() },
     ready: async (page) => {
       await expect(page.getByRole('heading', { name: 'Plan değişti mi?' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Sadakat kartınız' })).toBeVisible();
+    },
+  },
+  {
+    // C6: kullanılabilir hediye hakkı (tasarımda Randevum için ayrı görüntü yok; Paketler.png hak kutusu).
+    name: 'RandevumSadakatHediye',
+    path: `/r/${accessCode}`,
+    appointment: {
+      loyaltyCard: loyaltyCardFixture({
+        stampCount: 2,
+        remainingToReward: 8,
+        rewards: [{ serviceName: 'Fön', expiresOn: '2026-12-31' }],
+      }),
+    },
+    ready: async (page) => {
+      await expect(page.getByText('1 hediye hakkınız var · Fön')).toBeVisible();
     },
   },
   {

@@ -11,5 +11,8 @@ public sealed class SalesOptions
     /// </summary>
     public int ExpireCustomerPackagesIntervalMinutes { get; set; }
 
-    internal bool IsValid() => ExpireCustomerPackagesIntervalMinutes > 0;
+    /// <summary>ExpireLoyaltyRewards turu (sureler-ve-ayarlar.md § Sadakat kartı; günlük kural, idempotent saatlik tur).</summary>
+    public int ExpireLoyaltyRewardsIntervalMinutes { get; set; }
+
+    internal bool IsValid() => ExpireCustomerPackagesIntervalMinutes > 0 && ExpireLoyaltyRewardsIntervalMinutes > 0;
 }

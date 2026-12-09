@@ -836,9 +836,9 @@ namespace Omvila.Modules.Sales.Infrastructure.Migrations
 
                     b.ToTable("payments", "sales", t =>
                         {
-                            t.HasCheckConstraint("ck_payments_amounts", "(amount_minor > 0 OR (method = 'PackageRedemption' AND amount_minor = 0)) AND refunded_amount_minor >= 0 AND refunded_amount_minor <= amount_minor");
+                            t.HasCheckConstraint("ck_payments_amounts", "(amount_minor > 0 OR (method IN ('PackageRedemption', 'LoyaltyReward') AND amount_minor = 0)) AND refunded_amount_minor >= 0 AND refunded_amount_minor <= amount_minor");
 
-                            t.HasCheckConstraint("ck_payments_method", "method IN ('Cash', 'Card', 'Transfer', 'PackageRedemption')");
+                            t.HasCheckConstraint("ck_payments_method", "method IN ('Cash', 'Card', 'Transfer', 'PackageRedemption', 'LoyaltyReward')");
 
                             t.HasCheckConstraint("ck_payments_status", "status IN ('Recorded', 'Refunded', 'PartiallyRefunded', 'Voided')");
                         });

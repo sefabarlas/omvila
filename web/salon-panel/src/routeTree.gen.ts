@@ -34,6 +34,7 @@ import { Route as PanelAyarlarKvkkRouteImport } from './routes/_panel/ayarlar/kv
 import { Route as PanelAyarlarRandevuKurallariRouteImport } from './routes/_panel/ayarlar/randevu-kurallari'
 import { Route as PanelAyarlarRezervasyonRouteImport } from './routes/_panel/ayarlar/rezervasyon'
 import { Route as PanelAyarlarRollerRouteImport } from './routes/_panel/ayarlar/roller'
+import { Route as PanelAyarlarSadakatRouteImport } from './routes/_panel/ayarlar/sadakat'
 import { Route as PanelAyarlarSubeRouteImport } from './routes/_panel/ayarlar/sube'
 import { Route as PanelAyarlarGoogleTakvimRouteImport } from './routes/_panel/ayarlar_.google-takvim'
 import { Route as PanelMusterilerIndexRouteImport } from './routes/_panel/musteriler/index'
@@ -165,6 +166,11 @@ const PanelAyarlarRollerRoute = PanelAyarlarRollerRouteImport.update({
   path: '/roller',
   getParentRoute: () => PanelAyarlarRoute,
 } as any)
+const PanelAyarlarSadakatRoute = PanelAyarlarSadakatRouteImport.update({
+  id: '/sadakat',
+  path: '/sadakat',
+  getParentRoute: () => PanelAyarlarRoute,
+} as any)
 const PanelAyarlarSubeRoute = PanelAyarlarSubeRouteImport.update({
   id: '/sube',
   path: '/sube',
@@ -216,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/ayarlar/randevu-kurallari': typeof PanelAyarlarRandevuKurallariRoute
   '/ayarlar/rezervasyon': typeof PanelAyarlarRezervasyonRoute
   '/ayarlar/roller': typeof PanelAyarlarRollerRoute
+  '/ayarlar/sadakat': typeof PanelAyarlarSadakatRoute
   '/ayarlar/sube': typeof PanelAyarlarSubeRoute
   '/ayarlar/google-takvim': typeof PanelAyarlarGoogleTakvimRoute
   '/musteriler/$id': typeof PanelMusterilerIdRoute
@@ -246,6 +253,7 @@ export interface FileRoutesByTo {
   '/ayarlar/randevu-kurallari': typeof PanelAyarlarRandevuKurallariRoute
   '/ayarlar/rezervasyon': typeof PanelAyarlarRezervasyonRoute
   '/ayarlar/roller': typeof PanelAyarlarRollerRoute
+  '/ayarlar/sadakat': typeof PanelAyarlarSadakatRoute
   '/ayarlar/sube': typeof PanelAyarlarSubeRoute
   '/ayarlar/google-takvim': typeof PanelAyarlarGoogleTakvimRoute
   '/musteriler/$id': typeof PanelMusterilerIdRoute
@@ -279,6 +287,7 @@ export interface FileRoutesById {
   '/_panel/ayarlar/randevu-kurallari': typeof PanelAyarlarRandevuKurallariRoute
   '/_panel/ayarlar/rezervasyon': typeof PanelAyarlarRezervasyonRoute
   '/_panel/ayarlar/roller': typeof PanelAyarlarRollerRoute
+  '/_panel/ayarlar/sadakat': typeof PanelAyarlarSadakatRoute
   '/_panel/ayarlar/sube': typeof PanelAyarlarSubeRoute
   '/_panel/ayarlar_/google-takvim': typeof PanelAyarlarGoogleTakvimRoute
   '/_panel/musteriler/$id': typeof PanelMusterilerIdRoute
@@ -312,6 +321,7 @@ export interface FileRouteTypes {
     | '/ayarlar/randevu-kurallari'
     | '/ayarlar/rezervasyon'
     | '/ayarlar/roller'
+    | '/ayarlar/sadakat'
     | '/ayarlar/sube'
     | '/ayarlar/google-takvim'
     | '/musteriler/$id'
@@ -342,6 +352,7 @@ export interface FileRouteTypes {
     | '/ayarlar/randevu-kurallari'
     | '/ayarlar/rezervasyon'
     | '/ayarlar/roller'
+    | '/ayarlar/sadakat'
     | '/ayarlar/sube'
     | '/ayarlar/google-takvim'
     | '/musteriler/$id'
@@ -374,6 +385,7 @@ export interface FileRouteTypes {
     | '/_panel/ayarlar/randevu-kurallari'
     | '/_panel/ayarlar/rezervasyon'
     | '/_panel/ayarlar/roller'
+    | '/_panel/ayarlar/sadakat'
     | '/_panel/ayarlar/sube'
     | '/_panel/ayarlar_/google-takvim'
     | '/_panel/musteriler/$id'
@@ -565,6 +577,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelAyarlarRollerRouteImport
       parentRoute: typeof PanelAyarlarRoute
     }
+    '/_panel/ayarlar/sadakat': {
+      id: '/_panel/ayarlar/sadakat'
+      path: '/sadakat'
+      fullPath: '/ayarlar/sadakat'
+      preLoaderRoute: typeof PanelAyarlarSadakatRouteImport
+      parentRoute: typeof PanelAyarlarRoute
+    }
     '/_panel/ayarlar/sube': {
       id: '/_panel/ayarlar/sube'
       path: '/sube'
@@ -612,6 +631,7 @@ interface PanelAyarlarRouteChildren {
   PanelAyarlarRandevuKurallariRoute: typeof PanelAyarlarRandevuKurallariRoute
   PanelAyarlarRezervasyonRoute: typeof PanelAyarlarRezervasyonRoute
   PanelAyarlarRollerRoute: typeof PanelAyarlarRollerRoute
+  PanelAyarlarSadakatRoute: typeof PanelAyarlarSadakatRoute
   PanelAyarlarSubeRoute: typeof PanelAyarlarSubeRoute
   PanelAyarlarIndexRoute: typeof PanelAyarlarIndexRoute
 }
@@ -625,6 +645,7 @@ const PanelAyarlarRouteChildren: PanelAyarlarRouteChildren = {
   PanelAyarlarRandevuKurallariRoute: PanelAyarlarRandevuKurallariRoute,
   PanelAyarlarRezervasyonRoute: PanelAyarlarRezervasyonRoute,
   PanelAyarlarRollerRoute: PanelAyarlarRollerRoute,
+  PanelAyarlarSadakatRoute: PanelAyarlarSadakatRoute,
   PanelAyarlarSubeRoute: PanelAyarlarSubeRoute,
   PanelAyarlarIndexRoute: PanelAyarlarIndexRoute,
 }

@@ -17,6 +17,7 @@ const sections: readonly { to: string; label: string; permission?: string }[] = 
   { to: '/ayarlar/rezervasyon', label: 'Rezervasyon sayfası' },
   { to: '/ayarlar/bildirimler', label: 'Bildirimler ve SMS' },
   { to: '/ayarlar/kapora', label: 'Kapora ve IBAN', permission: 'settings.payment' },
+  { to: '/ayarlar/sadakat', label: 'Sadakat kartı' },
   { to: '/ayarlar/roller', label: 'Roller ve yetkiler', permission: 'settings.roles' },
   { to: '/ayarlar/abonelik', label: 'Abonelik ve fatura', permission: 'subscription.manage' },
   { to: '/ayarlar/kvkk', label: 'KVKK ve veri', permission: 'customer.kvkk' },

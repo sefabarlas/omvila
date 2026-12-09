@@ -1,0 +1,87 @@
+/* Ayarlar → Sadakat kartı (salon-paneli/AyarlarSadakat). */
+.form {
+  display: contents;
+}
+
+.serviceList {
+  padding: 0 0 var(--bosluk-4);
+}
+
+.fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--bosluk-2) var(--bosluk-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.error {
+  margin: var(--bosluk-2) 0 0;
+  color: var(--hata);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  padding: var(--bosluk-3) 0;
+  border-top: 1px solid var(--cizgi);
+  font-size: var(--yazi-govde-boyut);
+  line-height: var(--yazi-govde-satir);
+}
+
+.rules strong {
+  font-weight: var(--yazi-govde-guclu-agirlik);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-3);
+  max-width: 420px;
+  padding: var(--bosluk-5);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+}
+
+.previewHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+}
+
+.previewTitle,
+.previewCount {
+  font-size: var(--yazi-govde-guclu-boyut);
+  line-height: var(--yazi-govde-guclu-satir);
+  font-weight: var(--yazi-govde-guclu-agirlik);
+}
+
+.previewCount {
+  font-variant-numeric: tabular-nums;
+}
+
+.previewText {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
