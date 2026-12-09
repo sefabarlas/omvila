@@ -56,6 +56,16 @@ public interface IAppointmentQueries
     Task<IReadOnlyDictionary<Guid, IReadOnlyList<LocalDate>>> GetRecentVisitDaysAsync(
         Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, int count, CancellationToken ct);
 
+    /// <summary>
+    /// Kartların son tamamlanan randevusu (başlangıca göre en yenisi, eşitlikte kimlik), hizmet adları ve personeli (tekrar zamanı
+    /// listesi; dilim 7). Tek sorgu; tamamlanan randevusu olmayan kart sonuçta yer almaz.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="brandCustomerIds">Kartlar.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, CustomerLastVisit>> GetLastVisitsAsync(
+        Guid brandId, IReadOnlyCollection<Guid> brandCustomerIds, CancellationToken ct);
+
     /// <summary>Randevuların başlangıcı (paket seans kullanımlarının görünümü); markada olmayanlar yer almaz.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="appointmentIds">Randevular.</param>

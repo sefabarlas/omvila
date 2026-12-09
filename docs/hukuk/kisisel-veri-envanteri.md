@@ -76,7 +76,7 @@ Salon bu verinin veri sorumlusudur; kendi VERBİS kaydına ve envanterine bunlar
 
 | Alıcı | Hizmet | Konum | Hangi veri | Durum | Yurt dışı aktarım aracı (KVKK md. 9) |
 |---|---|---|---|---|---|
-| Barındırma | Sunucu ve veritabanı (Burtinet VPS, İstanbul); dosyalar ve şifreli yedek (sunucu.com.tr Nesne Depolama, İstanbul; PITR 14 gün) | Canlı: Türkiye (T-07, [ADR-0011](../mimari/adr/0011-barindirma.md)). Test ve açılış duyurusu: Hostinger, Almanya | Tümü | T-07 seçildi (2026-12-08) | Canlıda yok. Test sunucusunda gerçek kişi verisi yalnız açılış duyurusu kaydı: açılışa kadar standart sözleşme gerekir |
+| Barındırma | Sunucu ve veritabanı (Burtinet VPS, İstanbul; veri işleme sözleşmesi `burtinet.com/sozlesmeler/dpa`, DDoS anında trafik Voxility/StormWall'da temizlenir, veri taşınmaz); dosyalar ve şifreli yedek (sunucu.com.tr Nesne Depolama, İstanbul; PITR 14 gün) | Canlı: Türkiye (T-07, [ADR-0011](../mimari/adr/0011-barindirma.md)). Test ve açılış duyurusu: Hostinger, Almanya | Tümü | T-07 seçildi (2026-12-08) | Canlıda yok. Test sunucusunda gerçek kişi verisi yalnız açılış duyurusu kaydı: açılışa kadar standart sözleşme gerekir |
 | SMS sağlayıcısı | OTP, randevu SMS'i | Türkiye (beklenen) | Telefon, mesaj metni (ad, salon, saat) | T-03 açık (A5) | Yurt içiyse gerekmez |
 | Google Firebase (FCM, APNs FCM üzerinden) | Push | ABD | Push jetonu, bildirim başlığı ve metni | T-04 seçildi | Standart sözleşme + 5 iş günü içinde Kurul'a bildirim |
 | Zoho Mail SMTP | E-posta | AB (hesap zoho.eu veri merkezinde; ürün sahibi teyidi 8 Aralık 2026) | Alıcı e-postası, e-posta içeriği (fatura, dışa aktarma bağlantısı, özet) | T-05 seçildi | Standart sözleşme + bildirim |

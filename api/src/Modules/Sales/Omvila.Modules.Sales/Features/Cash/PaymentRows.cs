@@ -90,8 +90,8 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
             appointmentId,
             context?.StartUtc,
             context?.ServiceNames ?? [],
-            // "kalan": kaporadan sonra salonda alınan tutar; 0 TL'lik paketten düşüm kalan sayılmaz.
-            appointmentId is { } a && !p.IsDeposit && p.Method != PaymentMethod.PackageRedemption && withDeposit.Contains(a),
+            // "kalan": kaporadan sonra salonda alınan tutar; 0 TL'lik paketten düşüm ve hediye kalan sayılmaz.
+            appointmentId is { } a && !p.IsDeposit && !p.IsZeroRecord && withDeposit.Contains(a),
             isPackage ? package?.SellerName : context?.StaffName,
             isPackage ? target!.TargetId : null,
             package?.Name,

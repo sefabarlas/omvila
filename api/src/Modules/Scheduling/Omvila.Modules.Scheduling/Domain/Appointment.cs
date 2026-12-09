@@ -16,6 +16,9 @@ internal sealed class Appointment
     /// <summary>payment_total_mismatch hatasının meta anahtarı (sözleşme manageCompleteAppointment).</summary>
     public const string ExpectedAmountMeta = "expectedAmountMinor";
 
+    /// <summary>409 loyalty_reward_unavailable meta anahtarı (sözleşme manageCompleteAppointment).</summary>
+    public const string LoyaltyRewardMeta = "loyaltyRewardId";
+
     private static readonly Domain.CancellationReason[] CustomerReasons =
         [Domain.CancellationReason.PlanChanged, Domain.CancellationReason.Sick, Domain.CancellationReason.WantsDifferentTime, Domain.CancellationReason.Other];
 
@@ -167,8 +170,11 @@ internal sealed class Appointment
     /// <summary>Paketten düşülen kalemlerin tutarı ("Paketten"; tahsil edilmez).</summary>
     public long PackageCoveredMinor => _items.Where(i => i.IsFromPackage && i.Status != AppointmentItemStatus.Cancelled).Sum(i => i.NetAmountMinor);
 
-    /// <summary>Tahsil edilecek kalemlerin tutarı: toplam − paketten düşülenler.</summary>
-    public long PayableAmountMinor => TotalAmountMinor - PackageCoveredMinor;
+    /// <summary>Sadakat hediyesi kalemlerin tutarı ("Hediye"; tahsil edilmez; C6).</summary>
+    public long RewardCoveredMinor => _items.Where(i => i.IsLoyaltyReward && i.Status != AppointmentItemStatus.Cancelled).Sum(i => i.NetAmountMinor);
+
+    /// <summary>Tahsil edilecek kalemlerin tutarı: toplam − paketten düşülenler − sadakat hediyesi.</summary>
+    public long PayableAmountMinor => TotalAmountMinor - PackageCoveredMinor - RewardCoveredMinor;
 
     /// <summary>Kalemlerden biri paketten düşülüyor mu (iptalde seans geri döner).</summary>
     public bool UsesPackage => _items.Any(i => i.IsFromPackage);
@@ -598,6 +604,37 @@ internal sealed class Appointment
         }
 
         item.UsePackage(customerPackageItemId);
+        return Result.Success();
+    }
+
+    /// <summary>
+    /// "Sadakat hediyesini kullan" (tamamlamada; sözleşme LoyaltyRewardRedemptionRequest): etkin, paketten düşülmeyen bir kalemi
+    /// 0 TL "Hediye" yapar. Bir randevuda en çok bir hediye. Kalem yoksa, etkin değilse, paketten düşülüyorsa veya randevuda hediye
+    /// zaten varsa 400 (<paramref name="field"/> = out_of_range); kalem paketten düşülüyorsa 409 loyalty_reward_unavailable. Hakkın
+    /// uygunluğu Sales'te denetlenir.
+    /// </summary>
+    // Kural: dilim-08 kabul kriteri 5, 6; sözleşme manageCompleteAppointment (loyaltyRewardRedemption)
+    public Result RedeemLoyaltyReward(Guid appointmentItemId, Guid loyaltyRewardId, string field)
+    {
+        var allowed = CanComplete();
+        if (!allowed.IsSuccess)
+        {
+            return allowed;
+        }
+
+        var item = _items.SingleOrDefault(i => i.Id == appointmentItemId);
+        if (item is null || item.Status != AppointmentItemStatus.Active || _items.Any(i => i.IsLoyaltyReward))
+        {
+            return Error.Validation(field, "out_of_range");
+        }
+
+        if (item.IsFromPackage)
+        {
+            return Error.Conflict(
+                ErrorCodes.LoyaltyRewardUnavailable, new Dictionary<string, object?>(StringComparer.Ordinal) { [LoyaltyRewardMeta] = loyaltyRewardId });
+        }
+
+        item.UseLoyaltyReward(loyaltyRewardId);
         return Result.Success();
     }
 

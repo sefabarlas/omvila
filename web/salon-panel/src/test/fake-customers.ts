@@ -392,7 +392,12 @@ export function createCustomersFake(session: ManageSession, options: CustomersFa
     }
 
     if (path === '/api/v1/manage/customers/rebook-due') {
-      return json(200, { items: rebookDue, nextCursor: null, total: rebookDue.length });
+      const limit = Number(url.searchParams.get('limit') ?? '50');
+      return json(200, {
+        items: rebookDue.slice(0, limit),
+        nextCursor: null,
+        total: rebookDue.length,
+      });
     }
 
     const rebookCall = /^\/api\/v1\/manage\/customers\/([^/]+)\/rebook-call$/.exec(path);
