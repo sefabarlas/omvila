@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -9,7 +9,7 @@ const double dayStripHeight = 76;
 /// "Kapalı". Seçili gün görünür alana kaydırılır.
 class DayStrip extends StatefulWidget {
   /// Şerit.
-  const DayStrip({
+  const new({
     required this.start,
     required this.count,
     required this.selected,
@@ -113,7 +113,7 @@ class _DayStripState extends State<DayStrip> {
 }
 
 class _DayChip extends StatelessWidget {
-  const _DayChip({
+  const new({
     required this.date,
     required this.selected,
     required this.closed,
@@ -150,9 +150,7 @@ class _DayChip extends StatelessWidget {
         color: background,
         shape: RoundedRectangleBorder(
           borderRadius: radius,
-          side: BorderSide(
-            color: selected || closed ? background : r.cizgi,
-          ),
+          side: BorderSide(color: selected || closed ? background : r.cizgi),
         ),
         child: InkWell(
           onTap: onTap,
@@ -205,7 +203,7 @@ class _DayChip extends StatelessWidget {
 /// Taralı zemin (kapalı gün, mola, bekleme dilimi).
 class HatchedBox extends StatelessWidget {
   /// Taralı kutu.
-  const HatchedBox({required this.child, this.radius, super.key});
+  const new({required this.child, this.radius, super.key});
 
   /// İçerik.
   final Widget child;
@@ -228,7 +226,7 @@ class HatchedBox extends StatelessWidget {
 }
 
 class _HatchPainter extends CustomPainter {
-  const _HatchPainter({required this.background, required this.line});
+  const new({required this.background, required this.line});
 
   final Color background;
   final Color line;

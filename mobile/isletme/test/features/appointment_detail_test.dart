@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
@@ -32,11 +32,10 @@ void main() {
     final h = Harness()..signIn(session: session);
     h.api
       ..reply('GET', '/api/v1/manage/today', todayJson())
-      ..reply(
-        'GET',
-        '/api/v1/manage/customers/$customerId/packages',
-        {'items': <Object>[], 'nextCursor': null},
-      )
+      ..reply('GET', '/api/v1/manage/customers/$customerId/packages', {
+        'items': <Object>[],
+        'nextCursor': null,
+      })
       ..on(
         'GET',
         path(id),
@@ -229,9 +228,7 @@ void main() {
       expect(find.byType(TextField), findsNothing);
     });
 
-    testWidgets('Kart ile tamamla: If-Match + Idempotency-Key', (
-      tester,
-    ) async {
+    testWidgets('Kart ile tamamla: If-Match + Idempotency-Key', (tester) async {
       final h = await openCheckout(tester);
       h.api.reply('POST', path(checkedInId, '/complete'), checkedInJson());
       await tester.tap(find.text('Kart'));
@@ -257,15 +254,10 @@ void main() {
 
     testWidgets('İkinci ödeme ve payment_total_mismatch', (tester) async {
       final h = await openCheckout(tester);
-      h.api.reply(
-        'POST',
-        path(checkedInId, '/complete'),
-        {
-          'code': 'payment_total_mismatch',
-          'meta': {'expectedAmountMinor': 100000},
-        },
-        status: 409,
-      );
+      h.api.reply('POST', path(checkedInId, '/complete'), {
+        'code': 'payment_total_mismatch',
+        'meta': {'expectedAmountMinor': 100000},
+      }, status: 409);
       await tester.tap(find.text('İkinci ödeme ekle'));
       await tester.pumpAndSettle();
       final fields = find.byType(TextField);
@@ -354,9 +346,7 @@ void main() {
       final reported = find.text('“Havaleyi yaptım” · 11:52');
       expect(
         tester.getSize(reported).height,
-        lessThan(
-          tester.widget<Text>(reported).style!.fontSize! * 2,
-        ),
+        lessThan(tester.widget<Text>(reported).style!.fontSize! * 2),
       );
       // Tutma 10:30Z, şimdi 09:10Z.
       expect(find.text('1 sa 20 dk'), findsOneWidget);
@@ -373,12 +363,9 @@ void main() {
 
     testWidgets('hatırlatma zaten gönderildiyse buton pasif', (tester) async {
       final h = await openDetail(tester, depositId, json: depositJson());
-      h.api.reply(
-        'POST',
-        path(depositId, '/deposit/remind'),
-        {'code': 'deposit_reminder_already_sent'},
-        status: 409,
-      );
+      h.api.reply('POST', path(depositId, '/deposit/remind'), {
+        'code': 'deposit_reminder_already_sent',
+      }, status: 409);
       await tester.tap(find.text('Kaporayı kontrol et'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Henüz gelmedi, hatırlat'));

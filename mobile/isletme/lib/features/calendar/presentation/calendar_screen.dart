@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
@@ -25,7 +27,7 @@ const stripDays = 14;
 /// sunucu yalnız kendi kolonunu döner; filtre gösterilmez.
 class CalendarScreen extends ConsumerStatefulWidget {
   /// Takvim.
-  const CalendarScreen({super.key});
+  const new({super.key});
 
   @override
   ConsumerState<CalendarScreen> createState() => _CalendarScreenState();
@@ -225,12 +227,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   }
 
   void _newAppointment(BuildContext context) {
-    context.push(Routes.newAppointmentOn(_selected));
+    unawaited(context.push(Routes.newAppointmentOn(_selected)));
   }
 }
 
 class _HeaderButton extends StatelessWidget {
-  const _HeaderButton({
+  const new({
     required this.icon,
     required this.tooltip,
     required this.onPressed,
@@ -267,7 +269,7 @@ class _HeaderButton extends StatelessWidget {
 }
 
 class _DayBody extends StatelessWidget {
-  const _DayBody({
+  const new({
     required this.view,
     required this.day,
     required this.canCreate,
@@ -359,7 +361,7 @@ class _DayBody extends StatelessWidget {
 }
 
 class _StaffFilterSheet extends StatefulWidget {
-  const _StaffFilterSheet({required this.staff, required this.selected});
+  const new({required this.staff, required this.selected});
 
   final List<CalendarViewStaffInner> staff;
   final Set<String> selected;
@@ -377,10 +379,7 @@ class _StaffFilterSheetState extends State<_StaffFilterSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'Personel',
-          style: OmvilaYazi.baslik2.copyWith(color: r.metin),
-        ),
+        Text('Personel', style: OmvilaYazi.baslik2.copyWith(color: r.metin)),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         Wrap(
           spacing: OmvilaBosluk.bosluk2,
@@ -411,9 +410,9 @@ class _StaffFilterSheetState extends State<_StaffFilterSheet> {
           etiket: 'Tümünü göster',
           tur: OmvilaButonTuru.hayalet,
           tamGenislik: true,
-          onPressed: () => Navigator.of(
-            context,
-          ).pop({for (final s in widget.staff) s.staffId}),
+          onPressed: () =>
+              Navigator.of(context)
+                  .pop({for (final s in widget.staff) s.staffId}),
         ),
       ],
     );

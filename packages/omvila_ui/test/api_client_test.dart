@@ -9,7 +9,7 @@ import 'package:omvila_ui/api/api_problem.dart';
 // Kural: docs/sozlesme/api-kurallari.md § Idempotency, § Hatalar ve
 // packages/api-client-ts/src/client.ts ile aynı davranış.
 class _FakeAdapter implements HttpClientAdapter {
-  _FakeAdapter(this.respond);
+  new(this.respond);
 
   final ResponseBody Function(RequestOptions options) respond;
 

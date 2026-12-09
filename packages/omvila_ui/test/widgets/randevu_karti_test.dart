@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
@@ -29,10 +29,7 @@ void main() {
     expect(find.text('Per 3 Ara'), findsOneWidget);
     expect(find.text('40 dk'), findsOneWidget);
     expect(find.text('350\u00a0₺ salonda'), findsOneWidget);
-    expect(
-      find.text('Salon onaylayınca SMS ile bildireceğiz'),
-      findsOneWidget,
-    );
+    expect(find.text('Salon onaylayınca SMS ile bildireceğiz'), findsOneWidget);
   });
 
   testWidgets('logo adresi varsa logo, yoksa baş harfler (T-159)', (

@@ -5,7 +5,7 @@ import 'package:omvila_isletme/features/push/data/push_service.dart';
 /// Bildirim izni ekranı ve Bugün'deki "Bildirimler kapalı" şeridi.
 class PushPromptState {
   /// Durum.
-  const PushPromptState({
+  const new({
     required this.asked,
     required this.bannerDismissed,
     required this.permission,

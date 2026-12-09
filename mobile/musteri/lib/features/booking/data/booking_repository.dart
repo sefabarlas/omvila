@@ -45,7 +45,7 @@ abstract interface class BookingRepository {
 /// Üretilmiş istemciyle.
 final class ApiBookingRepository implements BookingRepository {
   /// [api] müşteri jetonuyla.
-  const ApiBookingRepository(this.api);
+  const new(this.api);
 
   /// API.
   final OmvilaApi api;
@@ -103,13 +103,12 @@ final class ApiBookingRepository implements BookingRepository {
   });
 
   @override
-  Future<List<UsablePackageItem>> packages(String branchId) =>
-      apiCall(() async {
-        final response = await _booking.publicListMyPackages(
-          branchId: branchId,
-        );
-        return response.data!.items;
-      });
+  Future<List<UsablePackageItem>> packages(String branchId) => apiCall(
+    () async {
+      final response = await _booking.publicListMyPackages(branchId: branchId);
+      return response.data!.items;
+    },
+  );
 
   @override
   Future<String?> profileName() => apiCall(() async {

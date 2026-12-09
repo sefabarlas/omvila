@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Kullanıcının tema seçimi (müşteri Profil › Tema, işletme Ayarlar › Tema).
 /// Tercih yalnız cihazda saklanır; kayıt yoksa [sistem].
@@ -12,7 +12,7 @@ enum OmvilaTemaTercihi {
   /// Telefonun açık/koyu ayarını izler.
   sistem('sistem', 'Sistem', ThemeMode.system);
 
-  const OmvilaTemaTercihi(this.kod, this.etiket, this.themeMode);
+  new(this.kod, this.etiket, this.themeMode);
 
   /// Cihaz deposundaki değer.
   final String kod;

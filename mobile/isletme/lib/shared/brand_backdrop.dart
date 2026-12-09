@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Dekor şekillerinin yerleşimi: her ekranın tasarımındaki konum.
@@ -21,7 +21,7 @@ enum BrandBackdropLayout {
 /// koyu temada aynıdır (tasarım). Süsleme; ekran okuyucu okumaz.
 class BrandBackdrop extends StatelessWidget {
   /// Zemin.
-  const BrandBackdrop({
+  const new({
     required this.child,
     this.layout = BrandBackdropLayout.splash,
     this.borderRadius = BorderRadius.zero,
@@ -98,10 +98,7 @@ class BrandBackdrop extends StatelessWidget {
       borderRadius: borderRadius,
       child: ColoredBox(
         color: r.zeminMarka,
-        child: Stack(
-          fit: StackFit.passthrough,
-          children: [...shapes, child],
-        ),
+        child: Stack(fit: StackFit.passthrough, children: [...shapes, child]),
       ),
     );
   }
@@ -110,7 +107,7 @@ class BrandBackdrop extends StatelessWidget {
 /// Eğik yuvarlak kare; [angle] çeyrek tur cinsinden. Açılışta belirir
 /// (`AcilisGirisi` dışında olduğu gibi çizilir).
 class _Shape extends StatelessWidget {
-  const _Shape({required this.color, required this.size, required this.angle});
+  const new({required this.color, required this.size, required this.angle});
 
   final Color color;
   final double size;
@@ -139,7 +136,7 @@ class _Shape extends StatelessWidget {
 /// Giris yerleşimi: sağda mercan, üstüne binen nane şekil. Konumlar
 /// [_Shape] ile aynı ölçüdedir (sağdan ve üstten uzaklık, kenar, çeyrek tur).
 class _LoginShapesPainter extends CustomPainter {
-  _LoginShapesPainter({
+  new({
     required this.coral,
     required this.mintOnBackground,
     required this.mintOnCoral,
@@ -194,7 +191,7 @@ class _LoginShapesPainter extends CustomPainter {
 /// boyutu doldurur, koyu temada arkasında kare görünmez.
 class AppIcon extends StatelessWidget {
   /// İkon.
-  const AppIcon({this.size = 56, super.key});
+  const new({this.size = 56, super.key});
 
   /// Kenar.
   final double size;

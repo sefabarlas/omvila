@@ -7,7 +7,7 @@ import 'package:omvila_musteri/features/notifications/data/push_service.dart';
 @immutable
 class NotificationPrefs {
   /// Durum.
-  const NotificationPrefs({required this.asked, required this.showBanner});
+  const new({required this.asked, required this.showBanner});
 
   /// BildirimIzni ekranı gösterildi ve yanıtlandı.
   final bool asked;

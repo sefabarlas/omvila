@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 // Kural: sistem açılış ekranı amblemi ekranın ortasında çizer; Flutter açılışı
@@ -14,9 +14,7 @@ void main() {
     theme: OmvilaTema.acik(),
     home: Builder(
       builder: (context) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(disableAnimations: azaltilmis),
+        data: MediaQuery.of(context).copyWith(disableAnimations: azaltilmis),
         child: AcilisGirisi(
           onBitti: onBitti,
           child: const Scaffold(
@@ -105,10 +103,7 @@ void main() {
     tester,
   ) async {
     final recorder = ui.PictureRecorder();
-    Canvas(recorder).drawRect(
-      const Rect.fromLTWH(0, 0, 200, 200),
-      Paint(),
-    );
+    Canvas(recorder).drawRect(const Rect.fromLTWH(0, 0, 200, 200), Paint());
     final resim = recorder.endRecording();
     addTearDown(resim.dispose);
     await tester.pumpWidget(

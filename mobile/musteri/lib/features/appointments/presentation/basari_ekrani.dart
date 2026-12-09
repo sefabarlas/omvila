@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.dart';
@@ -34,10 +34,7 @@ import 'package:omvila_ui/omvila_ui.dart';
       'Randevunuz kapora gelince kesinleşir. Havale bilgileri randevu '
           'detayında.',
     ),
-    _ => (
-      'Talebiniz alındı',
-      'Salon onaylayınca SMS ile bildireceğiz.',
-    ),
+    _ => ('Talebiniz alındı', 'Salon onaylayınca SMS ile bildireceğiz.'),
   };
 }
 
@@ -45,7 +42,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// "Paylaş", "Randevularıma dön".
 class BasariEkrani extends ConsumerWidget {
   /// Ekran.
-  const BasariEkrani({required this.id, super.key});
+  const new({required this.id, super.key});
 
   /// Randevu.
   final String id;
@@ -83,7 +80,7 @@ class BasariEkrani extends ConsumerWidget {
 }
 
 class _Govde extends ConsumerWidget {
-  const _Govde({required this.randevu});
+  const new({required this.randevu});
 
   final MeAppointment randevu;
 

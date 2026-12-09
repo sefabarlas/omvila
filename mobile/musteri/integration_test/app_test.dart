@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/app.dart';
 
 import 'prism.dart';
@@ -51,11 +51,7 @@ void main() {
     await tapText(tester, 'Devam et', expect: 'Son kontrol');
     expect(find.text('ÇARŞAMBA 25 KASIM'), findsOneWidget);
     expect(find.text('14:30–15:15'), findsOneWidget);
-    await tapText(
-      tester,
-      'Randevuyu oluştur',
-      expect: 'Randevularıma dön',
-    );
+    await tapText(tester, 'Randevuyu oluştur', expect: 'Randevularıma dön');
     expect(find.text('Randevunuz onaylandı'), findsOneWidget);
     expect(stub.answered, hasLength(3));
 

@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Alt sekmeler: Randevularım, Paketlerim, Profil (keşif sekmesi yok).
 /// Kaydırılan içerik yüzen çubuğun altından geçer.
 class SekmeKabugu extends StatelessWidget {
   /// Kabuk.
-  const SekmeKabugu({
+  const new({
     required this.seciliIndex,
     required this.onSecildi,
     required this.child,
@@ -15,7 +15,7 @@ class SekmeKabugu extends StatelessWidget {
   });
 
   /// go_router sekme dallarıyla.
-  factory SekmeKabugu.shell(StatefulNavigationShell shell) => SekmeKabugu(
+  factory shell(StatefulNavigationShell shell) => SekmeKabugu(
     seciliIndex: shell.currentIndex,
     onSecildi: (index) =>
         shell.goBranch(index, initialLocation: index == shell.currentIndex),
@@ -52,7 +52,7 @@ class SekmeKabugu extends StatelessWidget {
 /// Sekme kök ekranı: büyük başlık ve içerik; altta çubuk payı (104).
 class SekmeSayfasi extends StatelessWidget {
   /// Sayfa.
-  const SekmeSayfasi({
+  const new({
     required this.baslik,
     required this.children,
     this.ustBaslik,
@@ -123,11 +123,7 @@ class SekmeSayfasi extends StatelessWidget {
       color: r.zemin,
       child: refresh == null
           ? list
-          : RefreshIndicator(
-              onRefresh: refresh,
-              color: r.marka,
-              child: list,
-            ),
+          : RefreshIndicator(onRefresh: refresh, color: r.marka, child: list),
     );
   }
 }
