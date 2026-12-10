@@ -43,6 +43,15 @@ public static class OmvilaMetrics
             "omvila.job.interval", () => Measure(JobIntervals), "s", "İşin zamanlama aralığı.");
     }
 
+    /// <summary>
+    /// Ölçeri kaydeder (gözlemlenen göstergeler sınıf ilk kullanıldığında oluşur). Host dışa aktarımı kurarken çağırır:
+    /// yoksa iş veya SMS çalıştırmayan api rolünde <c>omvila.process.up</c> hiç görünmez.
+    /// </summary>
+    public static void EnsureRegistered()
+    {
+        // Gövde boş: çağrı açık statik kurucuyu çalıştırır.
+    }
+
     /// <summary>İş zamanlandı (worker açılışı): aralığı ve taban "son başarı" anını yazar.</summary>
     public static void JobScheduled(string job, TimeSpan interval, Instant now)
     {

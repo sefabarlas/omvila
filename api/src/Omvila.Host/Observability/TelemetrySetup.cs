@@ -51,6 +51,7 @@ internal static class TelemetrySetup
             return;
         }
 
+        OmvilaMetrics.EnsureRegistered();
         builder.Services.AddOpenTelemetry()
             .ConfigureResource(r => r.AddAttributes(resource.Select(p => new KeyValuePair<string, object>(p.Key, p.Value))))
             .WithMetrics(metrics => metrics
