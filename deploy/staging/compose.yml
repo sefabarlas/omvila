@@ -53,6 +53,8 @@ x-api-env: &api-env
   # İstemci IP'si ve şeması Caddy'nin X-Forwarded-For/-Proto başlıklarından (OTP IP sınırı, T-07). Yalnız iç ağdan
   # gelen başlığa güvenilir; ağ aşağıda sabit alt ağla tanımlıdır (T-76).
   ForwardedHeaders__KnownNetworks__0: ${STAGING_SUBNET:-172.30.0.0/24}
+  # Rezervasyon sayfasının sunucu tarafı API'yi kapsayıcı ağından çağırır; public hız sınırına girmez (A3 bulgu 14).
+  RateLimit__ExemptNetworks__0: ${STAGING_SUBNET:-172.30.0.0/24}
   # Dekontlar (T-118): imajda kök olmayan kullanıcıya açık klasör; api birimle kalıcı tutar.
   FileStorage__RootPath: /data/files
   # Marka logosu adresinin kökü (T-159): logoUrl = {kök}api/v1/public/brand-logos/{kimlik}.{png|jpg}.

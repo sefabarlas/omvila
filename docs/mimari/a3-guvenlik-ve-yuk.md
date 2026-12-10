@@ -30,7 +30,7 @@ Yol haritası A3 ([yol-haritasi.md](../urun/yol-haritasi.md)). Kod OWASP Top 10 
 ## Açık kalanlar
 | # | Konu | Önem | Öneri / bağımlılık |
 |---|---|---|---|
-| 14 | Müsaitlik uçları anonim ve hız sınırsız; tek istemci saniyede yüzlerce hesap isteyebilir | Düşük-orta | Ters vekilde veya API'de IP başına cömert sınır; canlı ortam (A1) ile |
+| 14 | Müsaitlik uçları anonim ve hız sınırsız; tek istemci saniyede yüzlerce hesap isteyebilir | Düşük-orta | ✅ API'de IP başına sınır: public yüzeye genel 600/dk, müsaitlik uçlarına 120/dk (`PublicRateLimiting`, sureler-ve-ayarlar.md; 2026-12-10) |
 | 18 | SMS teslim raporu web kancasında tekrar oynatma koruması yok (zaman damgası) | Düşük | Gerçek sağlayıcı adaptörüyle (T-03) |
 | 20 | Erişim jetonu (15 dk) çıkışta veya yetki değişince iptal edilmiyor; yenileme her seferinde denetleniyor | Bilgi | Kabul |
 | 21 | FCM jetonunu bilen biri cihazı kendi hesabına bağlayabilir | Bilgi | Kabul (jeton elde etmek zor) |
