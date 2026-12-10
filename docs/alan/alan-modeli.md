@@ -46,7 +46,7 @@ Backend modüler monolittir. Her modül kendi PostgreSQL şemasına (schema) sah
 | Catalog | `catalog` | Industry, ServiceTemplate, ServiceCategory, Service, ServiceStage, ServiceStaff, BranchServicePrice, ResourceType, Resource, ResourceDowntime, ServiceResourceRule |
 | Customers | `customers` | Customer, BrandCustomer, Tag, BrandCustomerTag, ConsentRecord, CustomerSavedBrand, DataDeletionRequest, CustomerImport |
 | Scheduling | `scheduling` | Appointment, AppointmentItem, AppointmentItemSegment, AppointmentItemResource, AppointmentSeries, AppointmentAccessCode, WaitlistEntry, WaitlistOffer, WalkInTicket, BranchQueueCounter |
-| Sales | `sales` | Payment, PaymentAllocation, Package, PackageItem, CustomerPackage, CustomerPackageItem, PackageSessionUsage, CommissionEntry, CashDayClose, LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward |
+| Sales | `sales` | Payment, PaymentAllocation, Package, PackageItem, CustomerPackage, CustomerPackageItem, PackageSessionUsage, CommissionEntry, CashDayClose, LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward, GiftVoucher, GiftVoucherRedemption |
 | Reviews | `reviews` | Review, ReviewInvitation |
 | Notifications | `notifications` | NotificationOutbox, InAppNotification, NotificationTemplate, BrandSmsSender, CreditTransaction, NotificationPreference, Device |
 | Integrations | `integrations` | CalendarLink, AppointmentCalendarSync |
@@ -514,7 +514,7 @@ OMVILA para almaz. Bu tablo salonun kendi tahsilatlarının **kaydıdır**.
 | BranchId | uuid | |
 | BrandCustomerId | uuid? | |
 | CurrencyCode | char(3) | |
-| Method | enum | `Cash`, `Card` (salonun kendi POS'u), `Transfer` (havale/EFT), `PackageRedemption`, `LoyaltyReward` (sadakat hediyesi, 0 ₺) |
+| Method | enum | `Cash`, `Card` (salonun kendi POS'u), `Transfer` (havale/EFT), `PackageRedemption`, `LoyaltyReward` (sadakat hediyesi, 0 ₺), `GiftVoucher` (hediye çekiyle ödeme; tutar > 0, tahsilat toplamlarına girmez) |
 | AmountMinor | long | |
 | IsDeposit | bool | Kapora havalesi |
 | Status | enum | `Recorded`, `Refunded`, `PartiallyRefunded`, `Voided` |
@@ -524,7 +524,7 @@ OMVILA para almaz. Bu tablo salonun kendi tahsilatlarının **kaydıdır**.
 | Reference | string(100)? | Havale açıklama kodu vb. |
 
 ### PaymentAllocation
-Bir tahsilatın hedeflere bölünmesi: `PaymentId`, `TargetType` (`Appointment`, `CustomerPackage`), `TargetId`, `AmountMinor`. Bir randevu birden çok tahsilatla kapanabilir (kapora havalesi + salonda nakit + "İkinci ödeme ekle").
+Bir tahsilatın hedeflere bölünmesi: `PaymentId`, `TargetType` (`Appointment`, `CustomerPackage`, `GiftVoucher`: hediye çeki satışı), `TargetId`, `AmountMinor`. Bir randevu birden çok tahsilatla kapanabilir (kapora havalesi + salonda nakit + "İkinci ödeme ekle").
 
 ### CustomerPackage, CustomerPackageItem, PackageSessionUsage
 - `CustomerPackage`: `BrandCustomerId`, `PackageId`, `PackageNameSnapshot`, `PricePaidMinor`, `PurchasedUtc`, `ExpiresOn`, `SoldByStaffId?`, `Status` (`Active`, `Expired`, `Refunded`, `Transferred`), `IsTransferable`, `TransferredToBrandCustomerId?` (devreden pakette), `TransferredFromCustomerPackageId?` (devralan pakette), `TransferredSessionCount?`, `TransferredUtc?`, `TransferredByUserId?`.
@@ -555,6 +555,19 @@ Kurallar:
 - "Damgayı düzelt" `Adjusted` (±n, neden zorunlu, `ByUserId`); sayaç 0'ın altına inmez, doğmuş hak geri alınmaz. Müşteriye bildirim gitmez.
 - Kural değişikliği veya kapanış damgaları ve hakları silmez. Birleştirmede defter ve haklar hayatta kalan karta taşınır; KVKK silmesinde silinir.
 - Ayrıntı ve kabul kriterleri: [dilim-08](../dilimler/dilim-08-sadakat-karti.md).
+
+### GiftVoucher, GiftVoucherRedemption (Hediye çeki, C4)
+- `GiftVoucher`: `BranchId` (satış şubesi), `Code` (8 karakter, marka içinde benzersiz), `AmountMinor`, `CurrencyCode`, `SoldUtc`, `ExpiresOn` (satış şubesinin yerel günü), `PurchaserBrandCustomerId?`, `SoldByUserId?`, `Status` (`Active`, `Redeemed`, `Expired`, `Cancelled`), `CancelledUtc?`, `CancelledByUserId?`, `CancelReason?`.
+- `GiftVoucherRedemption` (defter): `GiftVoucherId`, `AppointmentId`, `PaymentId`, `BranchId`, `AmountMinor`, `RedeemedUtc`, `ByUserId?`.
+
+Kurallar:
+- OMVILA para almaz; çek yalnız salonda satılır ve kullanılır (kural 1). Satış tutarı `Payment(Cash|Card|Transfer)` + `GiftVoucher` tahsisidir; satış primi yoktur.
+- Bakiye bir alan değil, defterden hesaplanır: `AmountMinor − Σ kullanım`. Bakiye 0 olunca `Redeemed`. Kısmi kullanım serbest, çek markanın bütün şubelerinde geçerli.
+- Kullanım tamamlamayla aynı işlemde yazılır (çek satırı kilitli): `Payment(GiftVoucher)` + randevu tahsisi + defter satırı. Bu kayıt tahsilat toplamlarına (kasa, net tahsilat) girmez; hizmet primi tabanında tahsil edilmiş sayılır.
+- Son kullanma günü geçen `Active` çek `Expired` olur (`ExpireGiftVouchers`); kalan bakiye kullanılamaz.
+- İptal yalnız hiç kullanılmamış `Active` çekte: `Cancelled` + satış tahsilatı tutarın tamamıyla iade işaretlenir.
+- Birleştirmede satın alan kart taşınır; KVKK silmesinde satın alan bağlantısı boşalır, çek ve kullanımları kalır.
+- Ayrıntı ve kabul kriterleri: [dilim-09](../dilimler/dilim-09-hediye-ceki.md).
 
 ### CashDayClose (Gün kapatma)
 `BranchId`, `BusinessDate`, `ExpectedCashMinor`, `CountedCashMinor`, `DifferenceMinor`, `DifferenceNote?`, `ClosedByUserId`, `ClosedUtc`. Kapanmış güne yeni tahsilat yazılabilir ama raporda "kapanıştan sonra" diye işaretlenir.
