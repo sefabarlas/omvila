@@ -136,8 +136,8 @@ Bkz. ADR-0005. Özet: Hangfire yok. Zamana bağlı işler veriden türer (`HoldE
 | Kimlik üretimi | `Guid.CreateVersion7()`; alan katmanına `IIdGenerator` ile |
 | Doğrulama | FluentValidation (biçim); iş kuralları alan katmanında |
 | Hata | `Result<T>` + `Error(code, …)`; HTTP'de RFC 9457 `application/problem+json` (bkz. `docs/sozlesme/api-kurallari.md`) |
-| Günlük | Serilog, yapılandırılmış JSON; PII (telefon, ad) maskelenir; her satırda `traceId`, `brandId` |
-| İzleme | OpenTelemetry (trace + metric); kritik metrikler: randevu oluşturma süresi, `slot_taken` oranı, outbox gecikmesi, SMS hata oranı |
+| Günlük | Serilog, yapılandırılmış JSON; kişisel veri süzgeci bütün hedeflerin önünde (telefon, ad, IBAN, OTP, jeton, e-posta, not; ADR-0012); her satırda `traceId`. Konsola ve `Telemetry:Otlp:Endpoint` doluysa OTLP ile Loki'ye |
+| İzleme | OpenTelemetry metrikleri (OTLP → Collector → Prometheus), uyarılar Alertmanager'dan e-postayla, pano Grafana; hepsi kendi sunucumuzda (ADR-0012). Kritik metrikler: 5xx oranı, outbox gecikmesi, periyodik iş gecikmesi, SMS hata ve teslim oranı, disk. İz (trace) v1'de dışa aktarılmaz |
 | Yapılandırma | `appsettings.json` + ortam değişkenleri; gizli değerler sunucuda izinleri kısıtlı ortam dosyasında, asıl kopya parola yöneticisinde (ADR-0011). Kodda gizli değer yok |
 | Şifreleme | IBAN ve OAuth jetonları uygulama düzeyinde şifreli (ASP.NET Data Protection, anahtar kasada) |
 | Hız sınırı | ASP.NET `RateLimiter`; OTP uçlarına telefon + IP bazlı ayrı politikalar; public yüzeye IP başına genel sınır, müsaitlik uçlarına ek sınır (`PublicRateLimiting`) |
@@ -168,5 +168,6 @@ Ayrıntılar her projenin `AGENTS.md` dosyasında.
 | [0009](adr/0009-sozlesme-once.md) | Sözleşme önce: OpenAPI ve istemci üretimi |
 | [0010](adr/0010-monorepo-ve-araclar.md) | Monorepo ve araçlar |
 | [0011](adr/0011-barindirma.md) | Canlı ortamın barındırılması (yurt içi VDS, yurt içi S3, kendi izlememiz) |
+| [0012](adr/0012-izleme-ve-hata-takibi.md) | İzleme ve hata takibi (OpenTelemetry Collector, Prometheus, Loki, Alertmanager, Grafana; kişisel veri süzgeci) |
 
 Yeni bir mimari karar ADR olmadan uygulanmaz. Şablon: [adr/0000-sablon.md](adr/0000-sablon.md).
