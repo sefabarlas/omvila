@@ -92,7 +92,13 @@ tests:
       - eval_time: 30m
         alertname: IsGecikti
         exp_alerts:
-          - exp_labels: { severity: kritik, job: omvila-worker, instance: w, omvila_job: DispatchNotifications }
+          - exp_labels:
+              {
+                severity: kritik,
+                job: omvila-worker,
+                instance: w,
+                omvila_job: DispatchNotifications,
+              }
             exp_annotations:
               summary: Periyodik iş DispatchNotifications beklenen sürede başarıyla çalışmadı
               description: Son başarılı çalışma 30m 0s önce. infra.job_runs ve Loki'de "Job DispatchNotifications failed".
@@ -174,7 +180,7 @@ tests:
       - eval_time: 25m
         alertname: KarsiSunucuErisilemiyor
         exp_alerts:
-          - exp_labels: { severity: kritik, http_url: "https://api.omvila.com.tr/health/live" }
+          - exp_labels: { severity: kritik, http_url: 'https://api.omvila.com.tr/health/live' }
             exp_annotations:
               summary: https://api.omvila.com.tr/health/live 5 dakikadır yanıt vermiyor
               description: Diğer sunucu (test ↔ canlı) veya onun Caddy/API'si düşmüş olabilir. Sağlayıcı paneli ve ssh ile denetleyin.

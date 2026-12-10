@@ -54,7 +54,7 @@ groups:
         labels:
           severity: kritik
         annotations:
-          summary: "Periyodik iş {{ $labels.omvila_job }} beklenen sürede başarıyla çalışmadı"
+          summary: 'Periyodik iş {{ $labels.omvila_job }} beklenen sürede başarıyla çalışmadı'
           description: Son başarılı çalışma {{ $value | humanizeDuration }} önce. infra.job_runs ve Loki'de "Job {{ $labels.omvila_job }} failed".
 
       - alert: IsArtArdaHata
@@ -62,7 +62,7 @@ groups:
         labels:
           severity: uyari
         annotations:
-          summary: "Periyodik iş {{ $labels.omvila_job }} son 30 dakikada en az 3 kez hata verdi"
+          summary: 'Periyodik iş {{ $labels.omvila_job }} son 30 dakikada en az 3 kez hata verdi'
           description: Hata türü infra.job_runs.error'da, ayrıntı Loki'de.
 
   - name: omvila-sms
@@ -120,7 +120,7 @@ groups:
         labels:
           severity: kritik
         annotations:
-          summary: "{{ $labels.http_url }} 5 dakikadır yanıt vermiyor"
+          summary: '{{ $labels.http_url }} 5 dakikadır yanıt vermiyor'
           description: Diğer sunucu (test ↔ canlı) veya onun Caddy/API'si düşmüş olabilir. Sağlayıcı paneli ve ssh ile denetleyin.
 
       - alert: YedekEski

@@ -1,9 +1,7 @@
 {
   "uid": "omvila-genel",
   "title": "Genel bakış",
-  "tags": [
-    "omvila"
-  ],
+  "tags": ["omvila"],
   "timezone": "Europe/Istanbul",
   "schemaVersion": 41,
   "version": 1,
