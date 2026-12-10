@@ -69,7 +69,7 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 | Müşteriler | `customer.view` |
 | Bekleme listesi | `waitlist.manage` |
 | Kapıda sıra | `walkin.manage` |
-| Kasa | `payment.collect` |
+| Kasa (Hediye çekleri alt sayfası dahil, C4) | `payment.collect` |
 | Değerlendirmeler | `review.view` |
 | Hizmetler | `service.manage` |
 | Personel | `staff.manage` |
