@@ -41,13 +41,21 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
   - Anahtarlar kova başınadır ve her biri yalnız canlı sunucunun IP'sine açılır (anahtar başına 20 IP/CIDR): `files` anahtarı uygulamada, `backup` anahtarı yalnız WAL-G'de. Geri yükleme provası için üçüncü anahtar yalnız `omvila-prod-backup`'a, prova sunucusunun IP'siyle ve provadan sonra silinir (hesap sınırı 4 anahtar).
 - **DNS:** Cloudflare'de canlı alt adları (`salon`, `admin`, `r`, `api`, çıplak alan adı ve `www`); test ortamındaki gibi proxy kapalı, sertifikayı Caddy alır. Açılışta `omvila.com.tr` test sunucusundan canlıya geçer (T-153).
 
+- **Satın alma (2026-12-10):** iki hizmet de alındı (ilk ay aylık). Kovalar § Depo düzenindeki gibi açıldı (yedek kovasında nesne kilidi 14 gün; dosya kovasında kilit yok); kova başına IP sınırlı anahtarlar açıldı ve parola yöneticisinde. Yaşam döngüsü kuralları panelde yok, S3 API ile WAL-G adımında konur.
+- **Sunucu kurulumu (2026-12-10):** Ubuntu 24.04 LTS. Giriş yalnız `deploy` kullanıcısıyla, SSH anahtarıyla (root ve parola girişi kapalı, `AllowUsers deploy`); ufw yalnız 22, 80, 443 (tcp ve udp); otomatik güvenlik güncellemeleri açık; Docker ve Compose resmî depodan, kapsayıcı günlükleri 20 MB × 5 ile sınırlı. Uygulama klasörü `/srv/omvila` (test sunucusuyla aynı düzen).
+
 ### 2. Canlı compose (`deploy/production/`)
-Test ortamının (`deploy/staging/`) kopyası değil, ondan türetilmiş sade bir tanım:
+✅ Dosyalar yazıldı: `compose.yml`, `Caddyfile`, `postgresql.conf`, `env.example`, `deploy.sh`. Test ortamının (`deploy/staging/`) kopyası değil, ondan türetilmiş sade bir tanım:
 - Sahte sağlayıcı yok: `Staging__AllowFakeProviders` yok, SMS günlüğü yolu ve `sms.` alt adı yok, basic auth yok. Gerçek SMS sağlayıcısı gelene kadar (T-03, Faz D1) canlı açılmaz veya yalnız davetli salonlarla açılır; bu ayrı ürün kararıdır.
-- İmajlar sürüm etiketi **ve** özetiyle sabit (`image@sha256:…`); `postgres` ve `caddy` de özetle sabitlenir (A3 bulgu 22). Dependabot özetleri güncel tutar.
-- Caddy'de müsaitlik ve diğer anonim uçlara IP başına cömert hız sınırı (A3 bulgu 14).
+- `postgres` ve `caddy` sürüm **ve** özetle sabit (`postgres:17.12@sha256:…`; A3 bulgu 22); Dependabot (`docker-compose`, `/deploy/production`) ikisini birlikte günceller. Uygulama imajları şimdilik sunucuda commit etiketiyle derlenir; özetle sabitleme § 4'teki CI akışıyla gelir.
+- Anonim uçlara IP başına cömert hız sınırı (A3 bulgu 14): standart Caddy imajında hız sınırı modülü yok; eklenti için özel Caddy derlemek yerine API'deki mevcut hız sınırlayıcıya (`AddRateLimiter`, OTP uçlarında kullanılıyor) müsaitlik uçları eklenir. Ayrı PR.
+- Sahte SMS sağlayıcısı Production'da hiçbir ayarla açılmaz; `SMS_PROVIDER` gerçek sağlayıcı gelene kadar boştur. Yığın açılır ve prova edilir, ama SMS kodu gönderilemediği için giriş çalışmaz. Google Takvim de boş sağlayıcıyla kapalıdır (Fake Production'da açılışı durdurur).
+- Tanıtım sitesi çıplak alan adında (`omvila.com.tr`), `www` ona 301 ile yönlenir; arama motorlarına açık. Paneller ve API `noindex`; rezervasyon sayfası robots kararını kendisi verir.
+- Kapsayıcılara bellek sınırı (postgres 3 GB, api 1,5 GB, worker 1 GB, web 128–512 MB); toplam 8 GB'nin altında, işletim sistemi ve önbellek için pay kalır.
+- PostgreSQL günlüğüne sorgu metni ve hata ayrıntısı (`DETAIL`, ör. benzersizlik ihlalindeki değer) yazılmaz (`log_min_error_statement = panic`, `log_error_verbosity = terse`).
+- Geçici dağıtım: `PRODUCTION_SSH=deploy@<sunucu> deploy/production/deploy.sh <revizyon>`. Yalnız `origin/main`'deki bir commit kabul edilir, onay sorar, imajları sunucuda derler, `production.env` izni 600 değilse durur.
 - `FileStorage` S3 uygulamasına geçer (`IFileStorage`; § Kod değişiklikleri). Yerel disk birimi yalnız geçici dosyalar içindir.
-- PostgreSQL yapılandırması: `wal_level = replica`, `archive_mode = on`, `archive_command` WAL-G ile; bellek ayarları 8 GB'ye göre.
+- PostgreSQL yapılandırması (`postgresql.conf`): `wal_level = replica`, bellek ayarları 8 GB'ye göre; `archive_mode` ve `archive_command` WAL-G adımında eklenir.
 - Veritabanı birimi ve Caddy sertifika birimi adlandırılmış birimlerdir; `down -v` canlı kılavuzunda yasak komut olarak geçer.
 
 ### 3. Gizli değerler
