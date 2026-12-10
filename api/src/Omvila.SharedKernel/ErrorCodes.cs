@@ -123,6 +123,7 @@ public static class ErrorCodes
         PaymentTotalMismatch,
         PackageSessionUnavailable,
         LoyaltyRewardUnavailable,
+        GiftVoucherUnavailable,
         CashDayAlreadyClosed,
         OutsideWorkingHours,
         StaffOnTimeOff,
