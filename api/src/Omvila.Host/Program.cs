@@ -2,6 +2,7 @@ using System.Reflection;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using NodaTime;
 using Omvila.Host;
+using Omvila.Host.Observability;
 using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Http.Cors;
@@ -20,17 +21,12 @@ using Omvila.Modules.Sales;
 using Omvila.Modules.Scheduling;
 using Omvila.Modules.Tenancy;
 using Omvila.SharedKernel;
-using Serilog;
-using Serilog.Formatting.Compact;
 
 var builder = WebApplication.CreateBuilder(args);
 var role = HostRoleParser.Parse(builder.Configuration["role"]);
 
-builder.Services.AddSerilog((services, logger) => logger
-    .ReadFrom.Configuration(builder.Configuration)
-    .ReadFrom.Services(services)
-    .Enrich.FromLogContext()
-    .WriteTo.Console(new RenderedCompactJsonFormatter()));
+// Günlük (konsol + isteğe bağlı OTLP, kişisel veri süzgeciyle) ve metrikler; Telemetry:OtlpEndpoint boşsa yalnız konsol (ADR-0012).
+builder.AddOmvilaTelemetry(role);
 
 builder.Services.AddSingleton<IClock>(SystemClock.Instance);
 builder.Services.AddSingleton<IIdGenerator, UuidV7IdGenerator>();
