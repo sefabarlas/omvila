@@ -1,0 +1,21 @@
+# Prometheus (ADR-0012). Metrikler Collector'dan OTLP ile gelir (--web.enable-otlp-receiver); kazıma yok.
+# Saklama komut satırında (30 gün, en çok 2 GB). Uyarılar rules.yml'de (promtool ile sınanır: rules.test.yml).
+global:
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/rules.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: [alertmanager:9093]
+
+otlp:
+  # OTLP kaynağının service.name'i job, service.instance.id'si instance olur.
+  translation_strategy: UnderscoreEscapingWithSuffixes
+
+storage:
+  tsdb:
+    # OTLP gönderimleri gecikmeli gelebilir (Collector'ın toplu gönderimi, yeniden deneme).
+    out_of_order_time_window: 30m

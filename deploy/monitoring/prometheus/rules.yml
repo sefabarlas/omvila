@@ -1,0 +1,132 @@
+# Uyarı kuralları (ADR-0012; işletim ve her uyarıda ne yapılacağı: docs/mimari/izleme.md § Uyarılar).
+# Adlar OTLP'den Prometheus'a çevrilmiş metrik adlarıdır (omvila.outbox.lag → omvila_outbox_lag_seconds); job = service.name.
+# Sınama: docs/mimari/izleme.md § Kuralları sınamak (promtool test rules rules.test.yml).
+# Eşikler bilinçli olarak kaba: açılış sonrası gerçek trafiğe göre ayarlanır.
+groups:
+  - name: omvila-api
+    rules:
+      - alert: ApiHataOrani
+        expr: |
+          (
+            sum(rate(http_server_request_duration_seconds_count{job="omvila-api", http_response_status_code=~"5.."}[10m]))
+              / sum(rate(http_server_request_duration_seconds_count{job="omvila-api"}[10m]))
+          ) > 0.05
+          and sum(increase(http_server_request_duration_seconds_count{job="omvila-api", http_response_status_code=~"5.."}[10m])) >= 5
+        for: 5m
+        labels:
+          severity: kritik
+        annotations:
+          summary: API isteklerinin %5'inden fazlası 5xx dönüyor
+          description: Son 10 dakikada 5xx oranı {{ $value | humanizePercentage }}. Grafana › OMVILA › Genel bakış ve Loki'de seviye Error.
+
+      - alert: ApiMetrikGondermiyor
+        expr: absent_over_time(omvila_process_up{job="omvila-api"}[5m])
+        for: 2m
+        labels:
+          severity: kritik
+        annotations:
+          summary: api süreci 5 dakikadır metrik göndermiyor
+          description: api kapsayıcısı düşmüş, yeniden başlıyor veya Collector'a ulaşamıyor olabilir (docker compose ps, logs api).
+
+  - name: omvila-worker
+    rules:
+      - alert: WorkerMetrikGondermiyor
+        expr: absent_over_time(omvila_process_up{job="omvila-worker"}[5m])
+        for: 2m
+        labels:
+          severity: kritik
+        annotations:
+          summary: worker süreci 5 dakikadır metrik göndermiyor
+          description: Bildirimler, SMS ve periyodik işler durmuş olabilir (docker compose ps, logs worker).
+
+      - alert: OutboxGecikmesi
+        expr: max by (job) (omvila_outbox_lag_seconds) > 300
+        for: 5m
+        labels:
+          severity: kritik
+        annotations:
+          summary: Entegrasyon olayları 5 dakikadan uzun süredir dağıtılmayı bekliyor
+          description: En eski bekleyen olay {{ $value | humanizeDuration }} önce yazıldı. İşleyici hatası için Loki'de "Integration event handler".
+
+      - alert: IsGecikti
+        expr: (time() - omvila_job_last_success_seconds) > (2 * omvila_job_interval_seconds + 900)
+        for: 5m
+        labels:
+          severity: kritik
+        annotations:
+          summary: 'Periyodik iş {{ $labels.omvila_job }} beklenen sürede başarıyla çalışmadı'
+          description: Son başarılı çalışma {{ $value | humanizeDuration }} önce. infra.job_runs ve Loki'de "Job {{ $labels.omvila_job }} failed".
+
+      - alert: IsArtArdaHata
+        expr: sum by (job, omvila_job) (increase(omvila_job_runs_total{outcome="failed"}[30m])) >= 3
+        labels:
+          severity: uyari
+        annotations:
+          summary: 'Periyodik iş {{ $labels.omvila_job }} son 30 dakikada en az 3 kez hata verdi'
+          description: Hata türü infra.job_runs.error'da, ayrıntı Loki'de.
+
+  - name: omvila-sms
+    rules:
+      - alert: SmsSaglayiciReddi
+        expr: |
+          (
+            sum(increase(omvila_sms_sends_total{result=~"rejected|error"}[15m]))
+              / sum(increase(omvila_sms_sends_total[15m]))
+          ) > 0.2
+          and sum(increase(omvila_sms_sends_total{result=~"rejected|error"}[15m])) >= 5
+        for: 5m
+        labels:
+          severity: kritik
+        annotations:
+          summary: SMS sağlayıcısı gönderimlerin %20'sinden fazlasını reddediyor veya yanıt vermiyor
+          description: Oran {{ $value | humanizePercentage }}. Giriş kodları gitmiyor olabilir; Loki'de "[Verimor]", sağlayıcı paneli ve kontör.
+
+      - alert: SmsTeslimHatasi
+        expr: |
+          (
+            sum(increase(omvila_sms_delivery_reports_total{result="undelivered"}[1h]))
+              / sum(increase(omvila_sms_delivery_reports_total[1h]))
+          ) > 0.2
+          and sum(increase(omvila_sms_delivery_reports_total{result="undelivered"}[1h])) >= 5
+        labels:
+          severity: uyari
+        annotations:
+          summary: Son 1 saatte SMS'lerin %20'sinden fazlası teslim edilemedi
+          description: Oran {{ $value | humanizePercentage }}. Sağlayıcı panelinde operatör ve başlık (BTK) durumu.
+
+  - name: omvila-sunucu
+    rules:
+      - alert: DiskDoluyor
+        expr: max by (instance, mountpoint) (system_filesystem_utilization_ratio{job="omvila-host"}) > 0.70
+        for: 15m
+        labels:
+          severity: uyari
+        annotations:
+          summary: "Disk {{ $labels.mountpoint }} %70'in üstünde"
+          description: Doluluk {{ $value | humanizePercentage }}. docker system df, yerel pg_dump klasörü; gerekirse disk büyütülür (canli-ortam.md § 1).
+
+      - alert: DiskDolu
+        expr: max by (instance, mountpoint) (system_filesystem_utilization_ratio{job="omvila-host"}) > 0.85
+        for: 5m
+        labels:
+          severity: kritik
+        annotations:
+          summary: "Disk {{ $labels.mountpoint }} %85'in üstünde"
+          description: Doluluk {{ $value | humanizePercentage }}. Disk dolarsa PostgreSQL yazamaz; hemen yer açın.
+
+      - alert: KarsiSunucuErisilemiyor
+        expr: max by (http_url) (max_over_time(httpcheck_status{job="omvila-uptime", http_status_class="2xx"}[5m])) < 1
+        for: 5m
+        labels:
+          severity: kritik
+        annotations:
+          summary: '{{ $labels.http_url }} 5 dakikadır yanıt vermiyor'
+          description: Diğer sunucu (test ↔ canlı) veya onun Caddy/API'si düşmüş olabilir. Sağlayıcı paneli ve ssh ile denetleyin.
+
+      - alert: YedekEski
+        expr: (time() - max_over_time(omvila_backup_last_success_seconds[3d])) > 26 * 3600
+        labels:
+          severity: kritik
+        annotations:
+          summary: Son başarılı veritabanı yedeği 26 saatten eski
+          description: journalctl -u omvila-backup -n 100 (deploy/production/backup/README.md).
