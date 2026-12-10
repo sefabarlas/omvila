@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NodaTime;
 using Npgsql;
+using Omvila.Infrastructure.Observability;
 using Omvila.Infrastructure.Persistence;
 using Omvila.SharedKernel;
 
@@ -32,6 +33,7 @@ public sealed partial class JobRunner(
         {
             await session.RollbackAsync(ct);
             LogSkipped(logger, job.Key);
+            OmvilaMetrics.JobRan(jobType.Name, MetricOutcome(JobOutcome.Skipped), clock.GetCurrentInstant());
             return JobOutcome.Skipped;
         }
 
@@ -53,11 +55,19 @@ public sealed partial class JobRunner(
         finally
         {
             await RecordAsync(job.Key, started, outcome, error, CancellationToken.None);
+            OmvilaMetrics.JobRan(jobType.Name, MetricOutcome(outcome), clock.GetCurrentInstant());
             await AdvisoryLockAsync(lockConnection, "pg_advisory_unlock", job.Key, CancellationToken.None);
         }
 
         return outcome;
     }
+
+    private static string MetricOutcome(JobOutcome outcome) => outcome switch
+    {
+        JobOutcome.Succeeded => "succeeded",
+        JobOutcome.Failed => "failed",
+        _ => "skipped",
+    };
 
     private static async Task<bool> AdvisoryLockAsync(NpgsqlConnection connection, string function, string key, CancellationToken ct)
     {
