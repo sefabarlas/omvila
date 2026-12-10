@@ -63,8 +63,11 @@ x-api-env: &api-env
   Platform__OpsAlertEmail: ${OPS_ALERT_EMAIL:?OPS_ALERT_EMAIL}
 
 services:
+  # Resmî imaj + WAL-G (postgres/Dockerfile; taban imaj ve WAL-G ikilisi sabit). Sunucuda derlenir.
   postgres:
-    image: postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    image: omvila-postgres:17.12-walg-v3.0.10
+    build:
+      context: ./postgres
     restart: unless-stopped
     command: ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf']
     shm_size: 512m
@@ -73,6 +76,21 @@ services:
       POSTGRES_USER: omvila_migrator
       POSTGRES_PASSWORD: ${OMVILA_MIGRATOR_DB_PASSWORD:?OMVILA_MIGRATOR_DB_PASSWORD}
       OMVILA_APP_DB_PASSWORD: ${OMVILA_APP_DB_PASSWORD:?OMVILA_APP_DB_PASSWORD}
+      # WAL-G (archive_command ve backup.sh): yedek kovası, ayrı anahtar (yalnız bu kovaya, sunucunun IP'sine açık).
+      # Yedek istemci tarafında libsodium ile şifrelenir; anahtar kaybolursa yedek okunamaz (çevrim dışı kopya zorunlu).
+      WALG_S3_PREFIX: s3://${S3_BACKUP_BUCKET:-omvila-prod-backup}/pg
+      AWS_ENDPOINT: ${S3_ENDPOINT:?S3_ENDPOINT}
+      AWS_REGION: ${S3_REGION:-tr-ist-1}
+      AWS_S3_FORCE_PATH_STYLE: 'true'
+      AWS_ACCESS_KEY_ID: ${S3_BACKUP_ACCESS_KEY:?S3_BACKUP_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_BACKUP_SECRET_KEY:?S3_BACKUP_SECRET_KEY}
+      WALG_LIBSODIUM_KEY: ${WALG_LIBSODIUM_KEY:?WALG_LIBSODIUM_KEY}
+      WALG_LIBSODIUM_KEY_TRANSFORM: hex
+      WALG_COMPRESSION_METHOD: zstd
+      # backup-push yerel soketten süper kullanıcıyla bağlanır.
+      PGHOST: /var/run/postgresql
+      PGUSER: omvila_migrator
+      PGDATABASE: omvila
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./postgresql.conf:/etc/postgresql/postgresql.conf:ro

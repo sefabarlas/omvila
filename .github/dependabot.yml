@@ -69,6 +69,7 @@ updates:
       - /web/platform-panel
       - /web/rezervasyon
       - /web/tanitim
+      - /deploy/production/postgres
     schedule:
       interval: weekly
       day: monday
@@ -84,6 +85,9 @@ updates:
       - dependency-name: dotnet/*
         update-types: [version-update:semver-major]
       - dependency-name: node
+        update-types: [version-update:semver-major]
+      # PostgreSQL büyük sürümü veri birimini yükseltme gerektirir (pg_upgrade); elle yapılır.
+      - dependency-name: postgres
         update-types: [version-update:semver-major]
 
   # Compose imajları: yerel altyapı (docker-compose.yml), test ortamı (deploy/staging) ve canlı (deploy/production;
