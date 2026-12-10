@@ -1,0 +1,10 @@
+# Canlı veritabanı günlük yedeği (backup.sh). Kurulum: deploy/production/backup/README.md
+[Unit]
+Description=OMVILA canli ortam gunluk veritabani yedegi
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=deploy
+ExecStart=/srv/omvila/app/deploy/production/backup/backup.sh

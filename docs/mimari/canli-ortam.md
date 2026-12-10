@@ -73,6 +73,7 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 - **Sürüm kaydı:** canlıda çalışan sürüm `REVISION` ve imaj özetleriyle sunucuda, dağıtım geçmişi GitHub Environment'ta.
 
 ### 5. Yedekleme ve geri yükleme provası
+✅ Dosyalar yazıldı: `deploy/production/postgres/Dockerfile` (resmî imaj + WAL-G v3.0.10, ikili sha256 ile doğrulanır), `postgresql.conf` arşiv ayarları, `deploy/production/backup/` (`backup.sh`, systemd zamanlayıcısı, kurulum ve geri yükleme kılavuzu). Yerelde S3 benzetimine karşı denendi: WAL arşivi, tam yedek ve belirli bir ana geri yükleme (PITR) doğru satır sayısıyla döndü, depodaki nesneler şifreli. Dosya kovasına eski sürümleri 7 günde silen kural kondu (2026-12-10). Yedek kovasının kuralı ve ilk gerçek yedek, yedek anahtarı `production.env`'e girilince.
 - **Sürekli:** WAL-G ile WAL arşivi `omvila-prod-backup` kovasına, istemci tarafında şifreli (libsodium). Günlük tam yedek (`wal-g backup-push`, 03:30 Europe/Istanbul), 14 gün saklama (`wal-g delete retain`); kova nesne kilidiyle korunur (§ 1).
 - **Ek yerel kopya:** günlük `pg_dump` sunucu diskinde 7 gün (test ortamındaki `pg-backup.sh` deseni); nesne deposuna erişilemediğinde hızlı geri dönüş için.
 - **Dosyalar:** `omvila-prod-files` kovasında sürümleme açık, güncel olmayan sürümler 7 gün (§ 1 Depo düzeni). Kova aynı sağlayıcıda tek kopyadır (İstanbul'da 3 düğüm); ayrı bir sunucu dışı kopyası yoktur. Dosyalar (logo, fotoğraf, galeri, dekont) yeniden yüklenebilir türdendir; ihtiyaç doğarsa haftalık kopya canlı sunucunun diskine alınır.
@@ -102,7 +103,7 @@ A1 bittiğinde A2 başlar; A1 yalnız zemini hazırlar:
 ## Kod değişiklikleri (A1 içinde)
 - **S3 uyumlu `IFileStorage`:** ✅ yapıldı (T-170). `S3FileStorage` (AWSSDK.S3) ayarla seçilir: `FileStorage__Provider=S3`, `FileStorage__S3__ServiceUrl`, `__Region` (`tr-ist-1`), `__Bucket` (`omvila-prod-files`), `__AccessKey`, `__SecretKey` (yalnız `production.env`), `__ForcePathStyle` (varsayılan `true`). Varsayılan `Disk`; test sunucusu diskte kalır. Ayar eksikse API açılmaz. Dosyalar yine API'den sunulur, kova herkese açık değildir. Silme güncel nesneyi siler; sürümlemeli kovada silme işareti kalır, eski sürümü § 1'deki yaşam döngüsü kuralı (7 gün) temizler: bu kural kova açılırken panelde kurulmalıdır, kod kurmaz. Yerelde `docker compose --profile s3 up -d s3` ([api/AGENTS.md](../../api/AGENTS.md) § S3 deposu). Canlıya geçişte test sunucusundaki dosyalar taşınmaz (canlı boş başlar).
 - **Web imajlarında ortamdan bağımsız adres:** API ve site adresleri bugün derlemede gömülüyor; aynı imajın test ve canlıda çalışması için adres çalışma zamanında verilir (ör. Caddy'nin sunduğu `config.js` veya ortam değişkeni). Olmazsa web imajları ortam başına derlenir ve "aynı özet" kuralı yalnız api imajı için geçerli olur.
-- **Veritabanı yedeği için WAL-G:** postgres imajına eklenen ikili veya yan kapsayıcı; özetle sabitlenir.
+- **Veritabanı yedeği için WAL-G:** ✅ postgres imajına eklendi (`deploy/production/postgres/Dockerfile`); taban imaj özetle, WAL-G ikilisi sha256 ile sabit, Dependabot taban imajı izler.
 
 ## Açık konular
 - Gerçek SMS sağlayıcısı (T-03) olmadan salon girişi yalnız telefon + SMS koduyla yapıldığından canlı herkese açılamaz. Canlı ortam önce kurulup prova edilir; açılış tarihi D1'e bağlıdır.

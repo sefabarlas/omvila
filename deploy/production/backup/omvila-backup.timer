@@ -1,0 +1,11 @@
+[Unit]
+Description=OMVILA canli ortam gunluk veritabani yedegi zamanlayicisi
+
+[Timer]
+# 00:30 UTC = 03:30 Europe/Istanbul
+OnCalendar=*-*-* 00:30:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target
