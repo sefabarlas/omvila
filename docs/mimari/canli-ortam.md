@@ -46,7 +46,7 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 
 ### 2. Canlı compose (`deploy/production/`)
 ✅ Dosyalar yazıldı: `compose.yml`, `Caddyfile`, `postgresql.conf`, `env.example`, `deploy.sh`. Test ortamının (`deploy/staging/`) kopyası değil, ondan türetilmiş sade bir tanım:
-- Sahte sağlayıcı yok: `Staging__AllowFakeProviders` yok, SMS günlüğü yolu ve `sms.` alt adı yok, basic auth yok. Gerçek SMS sağlayıcısı gelene kadar (T-03, Faz D1) canlı açılmaz veya yalnız davetli salonlarla açılır; bu ayrı ürün kararıdır.
+- Sahte sağlayıcı yok: `Staging__AllowFakeProviders` yok, SMS günlüğü yolu ve `sms.` alt adı yok, basic auth yok. SMS sağlayıcısı (T-03: Verimor; adaptör hazır, `SMS_PROVIDER=Verimor` ve üç `SMS_VERIMOR_*` değeri, `deploy/production/env.example`) hesabı açılıp başlık onaylanana kadar (Faz D1) canlı açılmaz veya yalnız davetli salonlarla açılır; bu ayrı ürün kararıdır.
 - `postgres` ve `caddy` sürüm **ve** özetle sabit (`postgres:17.12@sha256:…`; A3 bulgu 22); Dependabot (`docker-compose`, `/deploy/production`) ikisini birlikte günceller. Uygulama imajları şimdilik sunucuda commit etiketiyle derlenir; özetle sabitleme § 4'teki CI akışıyla gelir.
 - Anonim uçlara IP başına cömert hız sınırı (A3 bulgu 14): standart Caddy imajında hız sınırı modülü yok; eklenti için özel Caddy derlemek yerine API'deki mevcut hız sınırlayıcıya (`AddRateLimiter`, OTP uçlarında kullanılıyor) müsaitlik uçları eklenir. Ayrı PR.
 - Sahte SMS sağlayıcısı Production'da hiçbir ayarla açılmaz; `SMS_PROVIDER` gerçek sağlayıcı gelene kadar boştur. Yığın açılır ve prova edilir, ama SMS kodu gönderilemediği için giriş çalışmaz. Google Takvim de boş sağlayıcıyla kapalıdır (Fake Production'da açılışı durdurur).

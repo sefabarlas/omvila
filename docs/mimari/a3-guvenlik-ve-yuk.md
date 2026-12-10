@@ -31,7 +31,7 @@ Yol haritası A3 ([yol-haritasi.md](../urun/yol-haritasi.md)). Kod OWASP Top 10 
 | # | Konu | Önem | Öneri / bağımlılık |
 |---|---|---|---|
 | 14 | Müsaitlik uçları anonim ve hız sınırsız; tek istemci saniyede yüzlerce hesap isteyebilir | Düşük-orta | Ters vekilde veya API'de IP başına cömert sınır; canlı ortam (A1) ile |
-| 18 | SMS teslim raporu web kancasında tekrar oynatma koruması yok (zaman damgası) | Düşük | Gerçek sağlayıcı adaptörüyle (T-03) |
+| 18 | SMS teslim raporu web kancasında tekrar oynatma koruması yok (zaman damgası) | Düşük | A5 (Verimor adaptörü): rapor HMAC-SHA256 imzalı (`X-Verimor-Signature`, ham gövde, sabit zamanlı); Verimor zaman damgası imzalamadığı için pencere yerine her gönderim denemesi yeni mesaj kimliği alır ve rapor yalnız teslim edilmemiş Sent satıra uygulanır: yeniden gönderilen eski rapor hiçbir satırı değiştirmez, kontörü ikinci kez iade etmez (entegrasyon testi `VerimorSmsDeliveryReportTests`) |
 | 20 | Erişim jetonu (15 dk) çıkışta veya yetki değişince iptal edilmiyor; yenileme her seferinde denetleniyor | Bilgi | Kabul |
 | 21 | FCM jetonunu bilen biri cihazı kendi hesabına bağlayabilir | Bilgi | Kabul (jeton elde etmek zor) |
 | 22 | İmajlar sürüm özetiyle sabitlenmemiş (`postgres:17`, `caddy:2`, `latest`) | Düşük | Canlı ortamda (A1) özetle sabitleme; Dependabot güncel tutar |
