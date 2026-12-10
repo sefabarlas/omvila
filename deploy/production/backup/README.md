@@ -35,7 +35,9 @@ $c exec -T -u postgres postgres psql -Atc "select * from pg_stat_archiver"      
 
 ## Geri yükleme
 
-Prova adımları canli-ortam.md § 5'tedir. Belirli bir ana geri yükleme özeti:
+Aylık prova: `/srv/omvila/app/deploy/production/backup/prova.sh`. Betik canlı sunucuda yalıtılmış kapsayıcılara geri yükler, satır sayılarını karşılaştırır, `migrate` ve api sağlığını dener, sonra her şeyi siler. Sonuç canli-ortam.md § 5'teki tabloya yazılır.
+
+Gerçek bir geri yükleme (canlı veri kaybı) elle yapılır. Belirli bir ana geri yükleme özeti:
 
 1. Boş bir veri biriminde `wal-g backup-fetch /var/lib/postgresql/data LATEST` çalıştırın (postgres kullanıcısıyla).
 2. Veri klasörüne `recovery.signal` dosyası koyun.
