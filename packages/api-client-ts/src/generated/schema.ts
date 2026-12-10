@@ -4584,7 +4584,7 @@ export interface paths {
             query?: never;
             header?: never;
             path: {
-                /** @description SMS sağlayıcı adaptörünün kodu (ör. netgsm). Sağlayıcı henüz seçilmedi (acik-sorular T-03); bilinmeyen kod 404. */
+                /** @description SMS sağlayıcı adaptörünün kodu (verimor; acik-sorular T-03). Yalnız seçili sağlayıcının kodu açıktır, diğerleri 404. */
                 provider: string;
             };
             cookie?: never;
@@ -4594,11 +4594,14 @@ export interface paths {
         /**
          * SMS teslim raporu (sağlayıcıdan gelen geri çağrı)
          * @description SMS sağlayıcısı mesaj teslim edildiğinde veya başarısız olduğunda çağırır. OMVILA JWT'si taşımaz (security: []); kimlik doğrulama
-         *     sağlayıcıya göre adaptörde yapılır: sağlayıcının kendi imza başlığı (HMAC, ör. X-Signature) gövdenin ham baytları üzerinden ve
-         *     ortam gizlisiyle sabit zamanlı karşılaştırılır; imza sunmayan bir sağlayıcı seçilirse yol gizli jetonu ve IP izin listesi kullanılır.
+         *     sağlayıcıya göre adaptörde yapılır: sağlayıcının kendi imza başlığı (HMAC, ör. X-Signature; Verimor'da
+         *     X-Verimor-Signature: sha256=<hex>) gövdenin ham baytları üzerinden ve ortam gizlisiyle sabit zamanlı karşılaştırılır.
          *     İmzasız veya imzası tutmayan istek 401 unauthorized alır ve hiçbir kayda dokunmaz (kabul kriteri 10).
-         *     Gövde sağlayıcıya özgüdür; sözleşme serbest biçimli JSON nesnesi olarak tanımlar, adaptör ProviderMessageId ile
-         *     NotificationOutbox satırını bulur. Teslim edildi → Sent; başarısız → üstel geri çekilmeyle yeniden denenir, 5. denemede Failed.
+         *     Tekrar oynatma: her gönderim denemesi yeni bir mesaj kimliği alır ve rapor yalnız teslim edilmemiş Sent satıra uygulanır;
+         *     eski bir raporun yeniden gönderilmesi hiçbir satırı değiştirmez.
+         *     Gövde sağlayıcıya özgüdür; sözleşme serbest biçimli JSON nesnesi veya nesne dizisi olarak tanımlar (Verimor en çok 100
+         *     raporluk dizi gönderir), adaptör ProviderMessageId ile NotificationOutbox satırını bulur. Ara durumlar (ör. WAITING) ve
+         *     gelen SMS bildirimleri yok sayılır. Teslim edildi → Sent; başarısız → üstel geri çekilmeyle yeniden denenir, 5. denemede Failed.
          *     Bilinmeyen mesaj kimliği ve tekrar gelen rapor 204 ile sessizce kabul edilir (sağlayıcı tekrar denemesin; işlem idempotent).
          *     Form kodlu gövde gönderen bir sağlayıcı seçilirse ilgili içerik türü buraya eklenir (geriye uyumlu).
          */
@@ -6432,10 +6435,12 @@ export interface components {
             };
             sender: components["schemas"]["SmsSender"];
         };
-        /** @description Sağlayıcıya özgü teslim raporu gövdesi; alanları adaptör yorumlar (T-03) */
+        /** @description Sağlayıcıya özgü teslim raporu gövdesi (tek nesne veya nesne dizisi); alanları adaptör yorumlar (T-03) */
         SmsDeliveryReportPayload: {
             [key: string]: unknown;
-        };
+        } | {
+            [key: string]: unknown;
+        }[];
         /**
          * @description Cihaz platformu (alan modeli Device.Platform)
          * @enum {string}
@@ -20319,7 +20324,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                /** @description SMS sağlayıcı adaptörünün kodu (ör. netgsm). Sağlayıcı henüz seçilmedi (acik-sorular T-03); bilinmeyen kod 404. */
+                /** @description SMS sağlayıcı adaptörünün kodu (verimor; acik-sorular T-03). Yalnız seçili sağlayıcının kodu açıktır, diğerleri 404. */
                 provider: string;
             };
             cookie?: never;
