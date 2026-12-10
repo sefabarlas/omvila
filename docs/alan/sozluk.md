@@ -25,6 +25,8 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Sadakat kartı (kural) | `LoyaltyProgram` | "Her 10 tamamlanan randevuda Fön hediye" (C6, [dilim-08](../dilimler/dilim-08-sadakat-karti.md)) |
 | Damga | `LoyaltyStampEntry` | Tamamlanan randevu başına en çok bir; "7/10 damga" |
 | Hediye hakkı | `LoyaltyReward` | "1 hediye hakkı · Fön"; kasada kalem 0 ₺ "Hediye" |
+| Hediye çeki | `GiftVoucher` | Salonda satılan, kodlu, tutarlı ve son kullanma günlü ön ödeme; "7K4M-Q2PX · kalan 460 ₺" (C4, [dilim-09](../dilimler/dilim-09-hediye-ceki.md)). "Hediye hakkı" (sadakat) ile karıştırılmaz |
+| Çek kullanımı | `GiftVoucherRedemption` | Tamamlamada çekten düşülen tutar; kasada "Hediye çeki" yöntemi |
 | Randevu | `Appointment` | |
 | Randevu kalemi (hizmet satırı) | `AppointmentItem` | |
 | Talep (onay bekleyen online randevu) | `Appointment` + `Status = PendingApproval` | "Talebiniz alındı" |
@@ -105,6 +107,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Listeye ekle (panel) | `POST /manage/waitlist` |
 | Listeden çık | `POST /public/waitlist/{code}/leave` |
 | Günü kapat | `POST /manage/cash/close` |
+| Hediye çeki sat / Çeki iptal et | `POST /manage/gift-vouchers` / `POST /manage/gift-vouchers/{id}/cancel` |
 | Damgayı düzelt (sadakat) | `POST /manage/customers/{id}/loyalty-card/adjustments` |
 | Paket oluştur / Müşteriye paket sat | `POST /manage/packages` / `POST /manage/customers/{id}/packages` |
 | Yanıtla (değerlendirme) | `POST /manage/reviews/{id}/reply` |

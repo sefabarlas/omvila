@@ -96,6 +96,12 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 | C7 Birden çok markaya üyelik (S-16) | Ertelendi | Çok şubeli zincir tek markada destekleniyor; ayrı markalar için gerçek talep görülmedi. Kiracı izolasyonuna dokunur |
 | C8 Müşteri fotoğrafı (S-28) | Önce/sonra fotoğrafı reddedildi; profil resmi ertelendi | Önce/sonra (cilt, epilasyon, dövme…) sağlık verisine kayar, kural 4. Profil resmi hukukçu görüşünden (H-02) sonra yeniden değerlendirilir; o zamana kadar müşteri fotoğrafı "tutulmayan veri"dir (guvenlik-kvkk.md) |
 
+## Canlıya hazırlık kararları (Aralık 2026)
+
+| Karar | Gerekçe / not |
+|---|---|
+| **A2 izleme ve hata takibi onaylandı** (11 Aralık 2026). Kendi sunucumuzda OpenTelemetry Collector, Prometheus, Loki, Alertmanager, Grafana; uyarılar e-postayla; iki sunucu birbirinin erişilebilirliğini denetler. İz (trace) ve tarayıcı/mobil hata bildirimi v1'de yok. | Veri yurt dışına çıkmaz, harici SaaS yok (ADR-0011, T-10 hedefi 8 Aralık 2026). Araç seçimi ve kaynak ölçüsü [ADR-0012](../mimari/adr/0012-izleme-ve-hata-takibi.md). |
+
 ## Bekleyen işler
 
 - Yer tutucuların gerçek değerleri.
