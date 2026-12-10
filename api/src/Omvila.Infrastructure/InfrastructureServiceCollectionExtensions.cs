@@ -86,6 +86,7 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddSurfaceCors(configuration);
         services.AddTrustedForwardedHeaders(configuration);
+        services.AddPublicRateLimiting(configuration);
 
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database", tags: ["ready"]);
         return services;
@@ -130,22 +131,34 @@ public static class InfrastructureServiceCollectionExtensions
         // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
         // Sahte sağlayıcının raporu yalnız sahte sağlayıcı seçiliyken (Development, Testing, izinli Staging) açılır.
         services.AddOptions<FakeSmsProviderOptions>().Bind(configuration.GetSection(FakeSmsProviderOptions.Section));
-        if (string.Equals(configuration[$"{SmsOptions.Section}:{nameof(SmsOptions.Provider)}"], SmsOptions.FakeProvider, StringComparison.Ordinal))
+        var smsProvider = configuration[$"{SmsOptions.Section}:{nameof(SmsOptions.Provider)}"];
+        if (string.Equals(smsProvider, SmsOptions.FakeProvider, StringComparison.Ordinal))
         {
             services.AddKeyedSingleton<ISmsDeliveryReportVerifier, FakeSmsDeliveryReportVerifier>(FakeSmsDeliveryReportVerifier.ProviderCode);
         }
+
+        // Verimor seçiliyse kimlik ve web kancası gizlisi ortamdan gelmeli; eksikse açılış durur (sessizce SMS'siz kalınmaz).
+        var verimor = services.AddOptions<VerimorSmsProviderOptions>().Bind(configuration.GetSection(VerimorSmsProviderOptions.Section));
+        services.AddHttpClient(VerimorSmsSender.HttpClientName);
+        if (string.Equals(smsProvider, SmsOptions.VerimorProvider, StringComparison.Ordinal))
+        {
+            verimor
+                .Validate(o => o.IsValid(), "Verimor ayarları eksik (Sms__Providers__verimor__Username, __Password, __WebhookSecret ortam değişkenleri).")
+                .ValidateOnStart();
+            services.AddKeyedSingleton<ISmsDeliveryReportVerifier, VerimorSmsDeliveryReportVerifier>(VerimorSmsDeliveryReportVerifier.ProviderCode);
+        }
     }
 
-    // Sağlayıcı seçimi (T-03): şimdilik yalnız sahte sağlayıcı. Ortam izni FakeProviderOptionsValidator'da (options çözülürken).
-    private static FakeSmsSender CreateSmsSender(IServiceProvider services)
+    // Sağlayıcı seçimi (T-03): Fake (ortam izni FakeProviderOptionsValidator'da) veya Verimor.
+    private static ISmsSender CreateSmsSender(IServiceProvider services)
     {
         var options = services.GetRequiredService<IOptions<SmsOptions>>().Value;
-        if (!string.Equals(options.Provider, SmsOptions.FakeProvider, StringComparison.Ordinal))
+        return options.Provider switch
         {
-            throw new InvalidOperationException($"Desteklenmeyen SMS sağlayıcısı: '{options.Provider}' (T-03 karar bekliyor).");
-        }
-
-        return ActivatorUtilities.CreateInstance<FakeSmsSender>(services);
+            SmsOptions.FakeProvider => ActivatorUtilities.CreateInstance<FakeSmsSender>(services),
+            SmsOptions.VerimorProvider => ActivatorUtilities.CreateInstance<VerimorSmsSender>(services),
+            _ => throw new InvalidOperationException($"Desteklenmeyen SMS sağlayıcısı: '{options.Provider}' (Fake veya Verimor)."),
+        };
     }
 
     // Push sağlayıcısı: boş → kapalı; Fake ortam izniyle (FakeProviderOptionsValidator); Fcm kimlik bilgisi yoksa kapalı.

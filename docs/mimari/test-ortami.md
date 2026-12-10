@@ -1,6 +1,6 @@
 # Test ortamı (staging)
 
-Ürün sahibinin demo yaptığı ve uçtan uca denemelerin yapıldığı tek sunucu. Canlı ortam değildir: gerçek kişi verisi girilmez, SMS ve push sahte sağlayıcıyla çalışır (gerçek SMS sağlayıcısı canlıya çıkışta seçilir, T-03). Kararlar ve varsayımlar: [acik-sorular.md](../acik-sorular.md) T-73 (API'nin Staging ortamı), T-74 (demo verisi), T-75 (imajlar ve compose), T-76 (SMS günlüğü, ters vekil).
+Ürün sahibinin demo yaptığı ve uçtan uca denemelerin yapıldığı tek sunucu. Canlı ortam değildir: gerçek kişi verisi girilmez, SMS ve push sahte sağlayıcıyla çalışır (canlıda Verimor kullanılır, T-03). Kararlar ve varsayımlar: [acik-sorular.md](../acik-sorular.md) T-73 (API'nin Staging ortamı), T-74 (demo verisi), T-75 (imajlar ve compose), T-76 (SMS günlüğü, ters vekil).
 
 ## Ortamlar
 
@@ -225,7 +225,7 @@ dc exec -T postgres pg_restore -U omvila_migrator -d omvila --clean --if-exists 
 
 ## Bilinen sınırlar
 
-- **Sahte SMS ve push:** hiçbir telefona SMS gitmez; kodlar ve mesajlar yalnız SMS günlüğü sayfasındadır. Gerçek sağlayıcı canlıya çıkışta (T-03).
+- **Sahte SMS ve push:** hiçbir telefona SMS gitmez; kodlar ve mesajlar yalnız SMS günlüğü sayfasındadır. Gerçek sağlayıcı (Verimor, T-03) yalnız canlıda.
 - **Push:** varsayılan sahte. `staging.env`'de `PUSH_FCM_PROJECT_ID` ve `PUSH_FCM_CREDENTIALS_JSON` (yalnız FCM gönderim rolü olan hizmet hesabı) var; `PUSH_PROVIDER=Fcm` ile gerçek FCM'e geçilir (T-134).
 - **E-posta gerçektir:** test sunucusu Zoho Mail'den gönderir (T-05; ürün sahibi kararı 2026-12-01). İşletme e-postası girilmiş her markaya ve dışa aktarma isteyen adrese e-posta gerçekten gider; denemede kendi adresinizi kullanın. Mailpit yalnız yerelde (kök `docker-compose.yml`) ve yerel staging denemesindedir; otomatik testler sahte sağlayıcı (`Fake`) kullanır.
 - **DataProtection anahtarları** kapsayıcı içinde: api yeniden başlayınca açılışta uyarı yazar. Şu an bu anahtarlarla korunan kalıcı veri yok (T-75 (12)).

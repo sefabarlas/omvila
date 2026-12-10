@@ -15,10 +15,13 @@ x-api-image: &api-image
 # api, worker ve migrate aynı imaj ve yapılandırmayla çalışır; yalnız rol değişir.
 x-api-env: &api-env
   ASPNETCORE_ENVIRONMENT: Production
-  # Production'da sahte sağlayıcı hiçbir ayarla açılmaz (HostEnvironmentExtensions.AllowsFakeProviders). Gerçek SMS
-  # sağlayıcısının adaptörü gelene kadar (T-03, Faz D1) değer boştur: yığın açılır ve prova edilir, ama SMS kodu
-  # gönderilemediği için giriş çalışmaz; canlı bu yüzden herkese açılmaz. O gün SMS_PROVIDER ve sağlayıcı ayarları eklenir.
+  # Production'da sahte sağlayıcı hiçbir ayarla açılmaz (HostEnvironmentExtensions.AllowsFakeProviders). Sağlayıcı Verimor
+  # (T-03); hesap ve OMVILA başlığı onaylanana kadar SMS_PROVIDER boştur: yığın açılır ve prova edilir, ama SMS kodu
+  # gönderilemediği için giriş çalışmaz. SMS_PROVIDER=Verimor iken üç Verimor değeri zorunludur (eksikse açılış durur).
   Sms__Provider: ${SMS_PROVIDER:-}
+  Sms__Providers__verimor__Username: ${SMS_VERIMOR_USERNAME:-}
+  Sms__Providers__verimor__Password: ${SMS_VERIMOR_PASSWORD:-}
+  Sms__Providers__verimor__WebhookSecret: ${SMS_VERIMOR_WEBHOOK_SECRET:-}
   Push__Provider: Fcm
   Push__Fcm__ProjectId: ${PUSH_FCM_PROJECT_ID:?PUSH_FCM_PROJECT_ID}
   Push__Fcm__CredentialsJson: ${PUSH_FCM_CREDENTIALS_JSON:?PUSH_FCM_CREDENTIALS_JSON}
@@ -45,6 +48,8 @@ x-api-env: &api-env
   Cors__Surfaces__Admin__Origins__0: ${ADMIN_URL:-https://admin.omvila.com.tr}
   # İstemci IP'si Caddy'nin X-Forwarded-For başlığından; yalnız aşağıdaki sabit iç ağdan gelen başlığa güvenilir.
   ForwardedHeaders__KnownNetworks__0: ${PRODUCTION_SUBNET:-172.31.0.0/24}
+  # Rezervasyon sayfasının sunucu tarafı API'yi kapsayıcı ağından çağırır; public hız sınırına girmez (A3 bulgu 14).
+  RateLimit__ExemptNetworks__0: ${PRODUCTION_SUBNET:-172.31.0.0/24}
   # Dosyalar (logo, fotoğraf, galeri, dekont) S3 kovasında (T-170); kova herkese açık değil, API sunar.
   FileStorage__Provider: S3
   FileStorage__PublicBaseUrl: https://${API_HOST:-api.omvila.com.tr}/
@@ -226,6 +231,7 @@ services:
       API_HOST: ${API_HOST:-api.omvila.com.tr}
       RANDEVU_HOST: ${RANDEVU_HOST:-r.omvila.com.tr}
       SITE_HOST: ${SITE_HOST:-omvila.com.tr}
+      SITE_TLS: ${SITE_TLS:-}
       API_URL: ${API_URL:-https://api.omvila.com.tr}
       ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL (Let's Encrypt bildirimleri)}
     volumes:

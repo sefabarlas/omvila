@@ -137,6 +137,8 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `ImageMaxDecodedPixels` | 8.000.000 | Platform | Bellekte çözülen bitmap en fazla (≈32 MB). JPEG 1/8 adımlarla ölçekli çözülür (uzun kenar hedefin altına inmez); PNG ölçeklenmez, aşarsa 400 `too_large` (`ImageProcessing:MaxDecodedPixels`; A3 bulgu 17) | |
 | `ImageMaxConcurrentDecodes` | 2 | Platform | API sürecinde aynı anda çözülen resim en fazla; fazlası sırada bekler (`ImageProcessing:MaxConcurrentDecodes`) | |
 | `LaunchNotificationMaxPerIpPerHour` | 10 | Platform | Yakında yayında formu ("Haber al"), IP başına hız sınırı (T-153) | |
+| `PublicMaxPerIpPerMinute` | 600 | Platform | Public yüzeyin (rezervasyon sayfası, müşteri bağlantıları, görseller) bütün uçlarına IP başına dakikalık genel sınır (`RateLimit:PublicMaxPerIpPerMinute`; IPv6 /64). Mobil operatörlerin ortak IP'si yüzünden cömert; aşımda 429 `rate_limited` + `Retry-After`. Kapsayıcı ağı (`RateLimit:ExemptNetworks`) sınıra girmez: rezervasyon sayfasının sunucu tarafı salon kartını oradan okur. A3 bulgu 14 | |
+| `PublicAvailabilityMaxPerIpPerMinute` | 120 | Platform | Müsaitlik uçlarına (gün şeridi, saat ızgarası) IP başına dakikalık ek sınır (`RateLimit:PublicAvailabilityMaxPerIpPerMinute`); hesap pahalı olduğundan genelden dar. A3 bulgu 14 | |
 | `AccessCodeValidityAfterEndDays` | 7 | Platform | SMS bağlantısı randevu bitişinden 7 gün sonra geçersiz | |
 | `MaskCustomerPhoneFromStaff` | `true` | Brand | "Telefon numarasını personelden gizle". Personel arama/SMS butonuyla yine ulaşır | |
 | `StaffCanCancelOwnAppointments` | `false` | Brand | Ayarlar → Roller "Personel kendi randevusunu iptal edebilir": yalnız kendi kalemi olan Onaylandı randevu (roller-yetkiler.md K*; T-162) | |

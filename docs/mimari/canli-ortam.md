@@ -46,9 +46,9 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 
 ### 2. Canlı compose (`deploy/production/`)
 ✅ Dosyalar yazıldı: `compose.yml`, `Caddyfile`, `postgresql.conf`, `env.example`, `deploy.sh`. Test ortamının (`deploy/staging/`) kopyası değil, ondan türetilmiş sade bir tanım:
-- Sahte sağlayıcı yok: `Staging__AllowFakeProviders` yok, SMS günlüğü yolu ve `sms.` alt adı yok, basic auth yok. Gerçek SMS sağlayıcısı gelene kadar (T-03, Faz D1) canlı açılmaz veya yalnız davetli salonlarla açılır; bu ayrı ürün kararıdır.
+- Sahte sağlayıcı yok: `Staging__AllowFakeProviders` yok, SMS günlüğü yolu ve `sms.` alt adı yok, basic auth yok. SMS sağlayıcısı (T-03: Verimor; adaptör hazır, `SMS_PROVIDER=Verimor` ve üç `SMS_VERIMOR_*` değeri, `deploy/production/env.example`) hesabı açılıp başlık onaylanana kadar (Faz D1) canlı açılmaz veya yalnız davetli salonlarla açılır; bu ayrı ürün kararıdır.
 - `postgres` ve `caddy` sürüm **ve** özetle sabit (`postgres:17.12@sha256:…`; A3 bulgu 22); Dependabot (`docker-compose`, `/deploy/production`) ikisini birlikte günceller. Uygulama imajları şimdilik sunucuda commit etiketiyle derlenir; özetle sabitleme § 4'teki CI akışıyla gelir.
-- Anonim uçlara IP başına cömert hız sınırı (A3 bulgu 14): standart Caddy imajında hız sınırı modülü yok; eklenti için özel Caddy derlemek yerine API'deki mevcut hız sınırlayıcıya (`AddRateLimiter`, OTP uçlarında kullanılıyor) müsaitlik uçları eklenir. Ayrı PR.
+- ✅ Anonim uçlara IP başına cömert hız sınırı (A3 bulgu 14), API'de (`PublicRateLimiting`): public yüzeye genel `PublicMaxPerIpPerMinute`, müsaitlik uçlarına `PublicAvailabilityMaxPerIpPerMinute`. Kapsayıcı ağı muaf (`RateLimit__ExemptNetworks__0`, compose). **Canlıda denendi (2026-12-10):** rezervasyon sayfasına 650 yükleme (her biri sunucu tarafında salon kartını API'den okur) hiç 429 almadı, yani iç ağ muafiyeti çalışıyor; dışarıdan gelen 130 müsaitlik isteğinin 120'si geçti, kalan 10'u 429 aldı.
 - Sahte SMS sağlayıcısı Production'da hiçbir ayarla açılmaz; `SMS_PROVIDER` gerçek sağlayıcı gelene kadar boştur. Yığın açılır ve prova edilir, ama SMS kodu gönderilemediği için giriş çalışmaz. Google Takvim de boş sağlayıcıyla kapalıdır (Fake Production'da açılışı durdurur).
 - Tanıtım sitesi çıplak alan adında (`omvila.com.tr`), `www` ona 301 ile yönlenir; arama motorlarına açık. Paneller ve API `noindex`; rezervasyon sayfası robots kararını kendisi verir.
 - Kapsayıcılara bellek sınırı (postgres 3 GB, api 1,5 GB, worker 1 GB, web 128–512 MB); toplam 8 GB'nin altında, işletim sistemi ve önbellek için pay kalır.
@@ -58,6 +58,9 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 - PostgreSQL yapılandırması (`postgresql.conf`): `wal_level = replica`, bellek ayarları 8 GB'ye göre; `archive_mode` ve `archive_command` WAL-G adımında eklenir.
 - Veritabanı birimi ve Caddy sertifika birimi adlandırılmış birimlerdir; `down -v` canlı kılavuzunda yasak komut olarak geçer.
 
+- **İlk dağıtım (2026-12-10):** yığın `deploy.sh` ile kaldırıldı; tüm kapsayıcılar sağlıklı, migration'lar uygulandı. Canlı veri yok, `SMS_PROVIDER` boş. DNS henüz canlıyı göstermiyor: `omvila.com.tr` test sunucusunda (Yakında sayfası), canlı alt adların kaydı yok. Caddy bu yüzden sertifika alamıyor ve geri çekilerek yeniden deniyor. DNS geçişinde kayıtlar eklenip `docker compose … restart caddy` yapılır. Açılıştan önce de **SMS sağlayıcısı (T-03) ve hukuk metinleri** gerekir.
+- **Ders:** resmî `postgres` imajında kök sertifikalar yoktu. WAL-G HTTPS'i doğrulayamadı ve hata vermeden yeniden denedi, ilk açılış takıldı (#392 ile `ca-certificates` eklendi). Yerel deneme HTTP benzetimine karşı yapıldığı için görünmemişti; bundan sonra yedek denemeleri gerçek uç noktayla da yapılır.
+
 ### 3. Gizli değerler
 - `/srv/omvila/production.env`, izin 600, sahibi `deploy`. Asıl kopya parola yöneticisinde; sunucudaki dosya ondan üretilir.
 - Test ortamındaki her anahtarın canlı karşılığı ayrı üretilir (üretim komutları `deploy/production/env.example`'da). Ek değerler: S3 uç noktası, iki kova için erişim anahtarları, WAL-G şifreleme anahtarı.
@@ -65,29 +68,33 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 - Anahtar değiştirme adımları test ortamındakiyle aynıdır ([test-ortami.md](test-ortami.md) § Parola veya anahtar değiştirme); canlıda her değişiklik tarihle bu belgeye not edilir (değer yazılmaz).
 
 ### 4. Dağıtım akışı
-- **Derleme:** GitHub Actions, main'e birleşen commit'ten imajları bir kez derler ve GHCR'a `<commit>` etiketiyle koyar (test ortamında bugün imajlar sunucuda derleniyor; bu adımla o da değişir).
-- **Test:** imajlar test sunucusuna otomatik veya elle dağıtılır, duman testi (`/health/ready`, giriş ekranı) geçer.
-- **Canlı:** `workflow_dispatch` ile elle tetiklenen bir iş, GitHub Environment `production` onayıyla (onaylayan: ürün sahibi) aynı imaj özetlerini canlı sunucuya SSH ile çeker ve `up -d --wait` yapar. Dağıtım anahtarı yalnız `deploy` kullanıcısının sınırlı komutuna yetkilidir.
+**Kuruldu (2026-12-10):** onaylı tetik, sunucuda derleme.
+- **Canlı (olağan yol):** GitHub › Actions › `canli-dagitim` › "Run workflow" (boş bırakılırsa main'in son commit'i). İş GitHub Environment `production`'da çalışır: onaylayan ürün sahibi, yalnız main dalı. Onaydan sonra sunucuya SSH ile yalnız commit gider.
+- **Dağıtım anahtarı:** `authorized_keys`'te `restrict,command="/srv/omvila/bin/deploy"` ile kısıtlıdır: kabuk, dosya okuma ve tünel açılamaz, yalnız dağıtım komutu çalışır. Gizli değerler ortam düzeyindedir (`PRODUCTION_SSH_KEY`, `PRODUCTION_HOST`, `PRODUCTION_KNOWN_HOSTS`); anahtarın özel kısmı yalnız GitHub'dadır. Anahtar sızarsa yapılabilecek tek şey main'deki bir commit'i yeniden dağıtmaktır.
+- **Sunucu komutu** (`deploy/production/server/deploy.sh`, `/srv/omvila/bin/deploy`): 40 haneli commit ister, GitHub API'den commit'in main'de olduğunu ayrıca doğrular, aynı anda tek dağıtıma izin verir (`flock`). Kaynağı GitHub'dan indirir, imajları sunucuda derler, `up -d --wait` yapar, sonunda kendini yeni sürümden günceller.
+- **Elle (yedek yol):** `PRODUCTION_SSH=deploy@<sunucu> deploy/production/deploy.sh <commit>` aynı sunucu komutunu çağırır.
+- **Sonraki adım (aynı imaj kuralı):** web imajları API adresini derlemede gömüyor, bu yüzden aynı imaj test ve canlıda çalışamıyor. Web yüzeyleri adresi çalışma zamanında okuyunca imajlar Actions'ta bir kez derlenip GHCR'a konur, test ve canlıya aynı özet dağıtılır.
 - **Migration:** `migrate` rolü dağıtımda önce çalışır. Canlıda migration'lar geriye uyumlu yazılır (genişlet → daralt): sütun silen veya yeniden adlandıran değişiklik iki sürüme bölünür. Veri silen migration'dan önce elle tam yedek alınır (kök `AGENTS.md` § 7).
-- **Geri dönüş:** bir önceki imaj etiketiyle yeniden dağıtım. Şemayı değiştiren sürümden geri dönüş, migration geriye uyumlu olduğu için eski imajla çalışır; değilse PITR ile geri yükleme gerekir.
-- **Sürüm kaydı:** canlıda çalışan sürüm `REVISION` ve imaj özetleriyle sunucuda, dağıtım geçmişi GitHub Environment'ta.
+- **Geri dönüş:** önceki commit'le yeniden dağıtım (`canli-dagitim`'e o commit verilir). Şemayı değiştiren sürümden geri dönüş, migration geriye uyumlu olduğu için eski kodla çalışır; değilse PITR ile geri yükleme gerekir.
+- **Sürüm kaydı:** canlıda çalışan sürüm sunucuda `/srv/omvila/app/REVISION`'da, dağıtım geçmişi GitHub Environment `production` sayfasında.
 
 ### 5. Yedekleme ve geri yükleme provası
-✅ Dosyalar yazıldı: `deploy/production/postgres/Dockerfile` (resmî imaj + WAL-G v3.0.10, ikili sha256 ile doğrulanır), `postgresql.conf` arşiv ayarları, `deploy/production/backup/` (`backup.sh`, systemd zamanlayıcısı, kurulum ve geri yükleme kılavuzu). Yerelde S3 benzetimine karşı denendi: WAL arşivi, tam yedek ve belirli bir ana geri yükleme (PITR) doğru satır sayısıyla döndü, depodaki nesneler şifreli. Dosya kovasına eski sürümleri 7 günde silen kural kondu (2026-12-10). Yedek kovasının kuralı ve ilk gerçek yedek, yedek anahtarı `production.env`'e girilince.
+✅ Dosyalar yazıldı: `deploy/production/postgres/Dockerfile` (resmî imaj + WAL-G v3.0.10, ikili sha256 ile doğrulanır), `postgresql.conf` arşiv ayarları, `deploy/production/backup/` (`backup.sh`, systemd zamanlayıcısı, kurulum ve geri yükleme kılavuzu). Yerelde S3 benzetimine karşı denendi: WAL arşivi, tam yedek ve belirli bir ana geri yükleme (PITR) doğru satır sayısıyla döndü, depodaki nesneler şifreli. Dosya kovasına eski sürümleri 7 günde silen kural kondu (2026-12-10). Yedek kovasında nesne kilidi gerçek anahtarla denendi: kilitli sürümü silme ve kilidi aşma (`--bypass-governance-retention`) reddedildi. Kovaya eski sürümleri 15 günde silen kural kondu. İlk gerçek tam yedek 2026-12-10'da alındı, WAL arşivi akıyor, gece zamanlayıcısı (`omvila-backup.timer`) kurulu. İlk geri yükleme provası 2026-12-10'da yapıldı (aşağıdaki tablo).
 - **Sürekli:** WAL-G ile WAL arşivi `omvila-prod-backup` kovasına, istemci tarafında şifreli (libsodium). Günlük tam yedek (`wal-g backup-push`, 03:30 Europe/Istanbul), 14 gün saklama (`wal-g delete retain`); kova nesne kilidiyle korunur (§ 1).
 - **Ek yerel kopya:** günlük `pg_dump` sunucu diskinde 7 gün (test ortamındaki `pg-backup.sh` deseni); nesne deposuna erişilemediğinde hızlı geri dönüş için.
 - **Dosyalar:** `omvila-prod-files` kovasında sürümleme açık, güncel olmayan sürümler 7 gün (§ 1 Depo düzeni). Kova aynı sağlayıcıda tek kopyadır (İstanbul'da 3 düğüm); ayrı bir sunucu dışı kopyası yoktur. Dosyalar (logo, fotoğraf, galeri, dekont) yeniden yüklenebilir türdendir; ihtiyaç doğarsa haftalık kopya canlı sunucunun diskine alınır.
 - **Sunucu:** sağlayıcının anlık görüntüsü yalnız işletim sistemi kurulumu için kolaylıktır; veritabanı yedeği yerine geçmez.
 - **İzleme:** son başarılı WAL arşivi ve son tam yedek yaşı metrik olarak toplanır; eşiği aşarsa uyarı (A2).
-- **Prova (ilk kez canlı açılmadan önce, sonra ayda bir):**
-  1. Boş, geçici bir sunucuda (veya test sunucusunda ayrı bir compose projesinde) PostgreSQL'i yalnız yedek kovasına okuma yetkili anahtarla kurun.
+- **Prova (ilk kez canlı açılmadan önce, sonra ayda bir):** `ssh deploy@<sunucu> /srv/omvila/app/deploy/production/backup/prova.sh` aşağıdaki 1–4'ü canlı sunucuda, canlıdan yalıtılmış geçici kapsayıcılarda (ayrı ağ, port yok, arşiv kapalı) yapar ve kendini temizler. Veri sunucudan çıkmaz. **Test sunucusu prova için kullanılmaz:** Almanya'dadır, canlı veriyi oraya geri yüklemek yurt dışı aktarım olur. Yılda bir, sunucunun tamamen kaybını denemek için geçici bir yurt içi VDS'e kurulumla birlikte prova yapılır (RTO'nun asıl ölçümü); bunun için üçüncü, yalnız yedek kovasına açık ve prova sonrası silinen anahtar kullanılır.
+  1. Boş bir birime son tam yedek çekilir (prova betiği canlı sunucuda, yıllık prova geçici VDS'te).
   2. Belirli bir ana PITR geri yükleme (`wal-g backup-fetch` + `recovery_target_time`).
   3. Doğrulama: tablo satır sayıları kaynakla karşılaştırılır, `migrate` rolü "yapılacak migration yok" der, API bu veritabanıyla `/health/ready` 200 döner, şifreli bir IBAN anahtarla çözülür.
   4. Süre ölçülür (RTO) ve tarih, süre, sonuç bu belgedeki prova tablosuna yazılır. Geçici sunucu ve veri silinir.
 
 | Tarih | Yedek anı | Süre | Sonuç | Not |
 |---|---|---|---|---|
-| — | — | — | — | İlk prova canlı açılmadan önce |
+| 2026-12-10 | 17:24:33 UTC (PITR) | 9 sn geri yükleme | ✅ | İlk prova, canlı sunucuda yalıtılmış kapsayıcıda; canlı veri yok (93 tablo, 527 satır: plan, migration geçmişi, iş kayıtları). 92 tablo aynı; `infra.job_runs`'ta hedef andan 0,16 sn sonra yazılan 1 kayıt beklendiği gibi yok. `migrate` yeni migration bulmadı, api `/health/ready` 200. Şifreli IBAN denemesi yapılamadı (IBAN kaydı yok); ilk salon kaydından sonraki provada yapılır |
+| 2026-12-10 | 17:26:54 UTC (PITR) | 22 sn toplam | ✅ | `prova.sh`'ın ilk çalıştırması; aynı sonuç |
 
 ### 6. İzleme bağlantısı (A2, T-10)
 A1 bittiğinde A2 başlar; A1 yalnız zemini hazırlar:
@@ -97,6 +104,7 @@ A1 bittiğinde A2 başlar; A1 yalnız zemini hazırlar:
 - Uyarılar e-postayla (Zoho, T-05). Günlüklerde telefon, ad, IBAN, not içeriği yoktur (kök `AGENTS.md` § 5); A2'de buna bir denetim eklenir.
 
 ### 7. Açılış öncesi taşıma
+- **DNS (2026-12-10):** uygulama alt adları (`salon`, `admin`, `api`, `r`) canlı sunucuya yönlendi, sertifikaları Caddy alır. `omvila.com.tr` ve `www` açılışa kadar test sunucusundaki Yakında sayfasında kalır; canlı Caddy bu iki ad için `SITE_TLS=tls internal` (production.env) ile Let's Encrypt'e gitmez. **Açılış günü:** Cloudflare'de iki A kaydı canlı sunucuya çevrilir (proxy kapalı), `SITE_TLS` satırı silinir, `docker compose … up -d caddy` yapılır.
 - "Haber al" adresleri test veritabanından canlıya taşınır ve testten silinir (KARAR-GUNLUGU, Yakında yayında).
 - Aydınlatma metnindeki "açılışa kadar Almanya'daki sunucu" cümlesi açılışta kaldırılır (`docs/hukuk/aydinlatma-taslak.md`).
 
