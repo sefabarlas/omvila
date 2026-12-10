@@ -97,7 +97,7 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 | 2026-12-10 | 17:26:54 UTC (PITR) | 22 sn toplam | ✅ | `prova.sh`'ın ilk çalıştırması; aynı sonuç |
 
 ### 6. İzleme bağlantısı (A2, T-10)
-A1 bittiğinde A2 başlar; A1 yalnız zemini hazırlar:
+Araç kararı [ADR-0012](adr/0012-izleme-ve-hata-takibi.md) (2026-12-11): Collector, Prometheus, Loki, Alertmanager, Grafana aynı sunucuda; dış erişilebilirlik denetimini iki sunucu karşılıklı yapar; Tempo ve istemci hata bildirimi v1'de yok. A1'deki ilk notlar:
 - Uygulama zaten OpenTelemetry + Serilog kullanıyor; canlı compose'a bir OpenTelemetry Collector eklenir, hedefleri A2'de kurulur.
 - Hedef yığın kendi sunucumuzda: Prometheus (metrik), Loki (günlük), Grafana (pano ve uyarı); iz (trace) için Tempo isteğe bağlı. 8 GB sunucuda bellek sınırlarıyla çalışır; yetmezse ayrı küçük bir yurt içi VDS'e taşınır.
 - Sunucunun kendisi düştüğünde uyarı verebilmek için dışarıdan basit bir erişilebilirlik denetimi gerekir (ayrı VDS veya yurt içi bir denetim hizmeti); A2'de seçilir.
