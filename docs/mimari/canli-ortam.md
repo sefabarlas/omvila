@@ -76,21 +76,22 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 - **Sürüm kaydı:** canlıda çalışan sürüm `REVISION` ve imaj özetleriyle sunucuda, dağıtım geçmişi GitHub Environment'ta.
 
 ### 5. Yedekleme ve geri yükleme provası
-✅ Dosyalar yazıldı: `deploy/production/postgres/Dockerfile` (resmî imaj + WAL-G v3.0.10, ikili sha256 ile doğrulanır), `postgresql.conf` arşiv ayarları, `deploy/production/backup/` (`backup.sh`, systemd zamanlayıcısı, kurulum ve geri yükleme kılavuzu). Yerelde S3 benzetimine karşı denendi: WAL arşivi, tam yedek ve belirli bir ana geri yükleme (PITR) doğru satır sayısıyla döndü, depodaki nesneler şifreli. Dosya kovasına eski sürümleri 7 günde silen kural kondu (2026-12-10). Yedek kovasında nesne kilidi gerçek anahtarla denendi: kilitli sürümü silme ve kilidi aşma (`--bypass-governance-retention`) reddedildi. Kovaya eski sürümleri 15 günde silen kural kondu. İlk gerçek tam yedek 2026-12-10'da alındı, WAL arşivi akıyor, gece zamanlayıcısı (`omvila-backup.timer`) kurulu. Geri yükleme provası (aşağıdaki tablo) henüz yapılmadı.
+✅ Dosyalar yazıldı: `deploy/production/postgres/Dockerfile` (resmî imaj + WAL-G v3.0.10, ikili sha256 ile doğrulanır), `postgresql.conf` arşiv ayarları, `deploy/production/backup/` (`backup.sh`, systemd zamanlayıcısı, kurulum ve geri yükleme kılavuzu). Yerelde S3 benzetimine karşı denendi: WAL arşivi, tam yedek ve belirli bir ana geri yükleme (PITR) doğru satır sayısıyla döndü, depodaki nesneler şifreli. Dosya kovasına eski sürümleri 7 günde silen kural kondu (2026-12-10). Yedek kovasında nesne kilidi gerçek anahtarla denendi: kilitli sürümü silme ve kilidi aşma (`--bypass-governance-retention`) reddedildi. Kovaya eski sürümleri 15 günde silen kural kondu. İlk gerçek tam yedek 2026-12-10'da alındı, WAL arşivi akıyor, gece zamanlayıcısı (`omvila-backup.timer`) kurulu. İlk geri yükleme provası 2026-12-10'da yapıldı (aşağıdaki tablo).
 - **Sürekli:** WAL-G ile WAL arşivi `omvila-prod-backup` kovasına, istemci tarafında şifreli (libsodium). Günlük tam yedek (`wal-g backup-push`, 03:30 Europe/Istanbul), 14 gün saklama (`wal-g delete retain`); kova nesne kilidiyle korunur (§ 1).
 - **Ek yerel kopya:** günlük `pg_dump` sunucu diskinde 7 gün (test ortamındaki `pg-backup.sh` deseni); nesne deposuna erişilemediğinde hızlı geri dönüş için.
 - **Dosyalar:** `omvila-prod-files` kovasında sürümleme açık, güncel olmayan sürümler 7 gün (§ 1 Depo düzeni). Kova aynı sağlayıcıda tek kopyadır (İstanbul'da 3 düğüm); ayrı bir sunucu dışı kopyası yoktur. Dosyalar (logo, fotoğraf, galeri, dekont) yeniden yüklenebilir türdendir; ihtiyaç doğarsa haftalık kopya canlı sunucunun diskine alınır.
 - **Sunucu:** sağlayıcının anlık görüntüsü yalnız işletim sistemi kurulumu için kolaylıktır; veritabanı yedeği yerine geçmez.
 - **İzleme:** son başarılı WAL arşivi ve son tam yedek yaşı metrik olarak toplanır; eşiği aşarsa uyarı (A2).
-- **Prova (ilk kez canlı açılmadan önce, sonra ayda bir):**
-  1. Boş, geçici bir sunucuda (veya test sunucusunda ayrı bir compose projesinde) PostgreSQL'i yalnız yedek kovasına okuma yetkili anahtarla kurun.
+- **Prova (ilk kez canlı açılmadan önce, sonra ayda bir):** `ssh deploy@<sunucu> /srv/omvila/app/deploy/production/backup/prova.sh` aşağıdaki 1–4'ü canlı sunucuda, canlıdan yalıtılmış geçici kapsayıcılarda (ayrı ağ, port yok, arşiv kapalı) yapar ve kendini temizler. Veri sunucudan çıkmaz. **Test sunucusu prova için kullanılmaz:** Almanya'dadır, canlı veriyi oraya geri yüklemek yurt dışı aktarım olur. Yılda bir, sunucunun tamamen kaybını denemek için geçici bir yurt içi VDS'e kurulumla birlikte prova yapılır (RTO'nun asıl ölçümü); bunun için üçüncü, yalnız yedek kovasına açık ve prova sonrası silinen anahtar kullanılır.
+  1. Boş bir birime son tam yedek çekilir (prova betiği canlı sunucuda, yıllık prova geçici VDS'te).
   2. Belirli bir ana PITR geri yükleme (`wal-g backup-fetch` + `recovery_target_time`).
   3. Doğrulama: tablo satır sayıları kaynakla karşılaştırılır, `migrate` rolü "yapılacak migration yok" der, API bu veritabanıyla `/health/ready` 200 döner, şifreli bir IBAN anahtarla çözülür.
   4. Süre ölçülür (RTO) ve tarih, süre, sonuç bu belgedeki prova tablosuna yazılır. Geçici sunucu ve veri silinir.
 
 | Tarih | Yedek anı | Süre | Sonuç | Not |
 |---|---|---|---|---|
-| — | — | — | — | İlk prova canlı açılmadan önce |
+| 2026-12-10 | 17:24:33 UTC (PITR) | 9 sn geri yükleme | ✅ | İlk prova, canlı sunucuda yalıtılmış kapsayıcıda; canlı veri yok (93 tablo, 527 satır: plan, migration geçmişi, iş kayıtları). 92 tablo aynı; `infra.job_runs`'ta hedef andan 0,16 sn sonra yazılan 1 kayıt beklendiği gibi yok. `migrate` yeni migration bulmadı, api `/health/ready` 200. Şifreli IBAN denemesi yapılamadı (IBAN kaydı yok); ilk salon kaydından sonraki provada yapılır |
+| 2026-12-10 | 17:26:54 UTC (PITR) | 22 sn toplam | ✅ | `prova.sh`'ın ilk çalıştırması; aynı sonuç |
 
 ### 6. İzleme bağlantısı (A2, T-10)
 A1 bittiğinde A2 başlar; A1 yalnız zemini hazırlar:
