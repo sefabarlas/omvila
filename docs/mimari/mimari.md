@@ -140,7 +140,7 @@ Bkz. ADR-0005. Özet: Hangfire yok. Zamana bağlı işler veriden türer (`HoldE
 | İzleme | OpenTelemetry (trace + metric); kritik metrikler: randevu oluşturma süresi, `slot_taken` oranı, outbox gecikmesi, SMS hata oranı |
 | Yapılandırma | `appsettings.json` + ortam değişkenleri; gizli değerler sunucuda izinleri kısıtlı ortam dosyasında, asıl kopya parola yöneticisinde (ADR-0011). Kodda gizli değer yok |
 | Şifreleme | IBAN ve OAuth jetonları uygulama düzeyinde şifreli (ASP.NET Data Protection, anahtar kasada) |
-| Hız sınırı | ASP.NET `RateLimiter`; OTP uçlarına telefon + IP bazlı ayrı politikalar |
+| Hız sınırı | ASP.NET `RateLimiter`; OTP uçlarına telefon + IP bazlı ayrı politikalar; public yüzeye IP başına genel sınır, müsaitlik uçlarına ek sınır (`PublicRateLimiting`) |
 | Dosya | `IFileStorage` (S3 uyumlu); yüklemede boyut ve MIME kontrolü |
 | Dış servisler | `ISmsSender`, `IPushSender`, `IEmailSender`, `ICalendarProvider`; her birinin geliştirme ve test için sahte uygulaması |
 | Sağlık | `/health/live`, `/health/ready` (DB, outbox gecikmesi) |

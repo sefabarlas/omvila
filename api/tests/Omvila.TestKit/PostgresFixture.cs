@@ -184,6 +184,9 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Platform:AdvanceSubscriptionStatusesIntervalMinutes"] = "60",
         ["Platform:BankImportMaxBytes"] = "65536",
         ["Platform:LaunchNotificationMaxPerIpPerHour"] = "10",
+        // Testler tek IP'den hızlı istek atar; sınırın kendisi PublicRateLimitTests'te dar değerle denenir.
+        ["RateLimit:PublicMaxPerIpPerMinute"] = "100000",
+        ["RateLimit:PublicAvailabilityMaxPerIpPerMinute"] = "100000",
         ["Platform:BankImportMaxRows"] = "50",
         ["Platform:SeedCreditPackages:0:Code"] = "starter",
         ["Platform:SeedCreditPackages:0:Name"] = "Başlangıç",
