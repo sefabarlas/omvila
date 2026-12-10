@@ -104,6 +104,7 @@ A1 bittiğinde A2 başlar; A1 yalnız zemini hazırlar:
 - Uyarılar e-postayla (Zoho, T-05). Günlüklerde telefon, ad, IBAN, not içeriği yoktur (kök `AGENTS.md` § 5); A2'de buna bir denetim eklenir.
 
 ### 7. Açılış öncesi taşıma
+- **DNS (2026-12-10):** uygulama alt adları (`salon`, `admin`, `api`, `r`) canlı sunucuya yönlendi, sertifikaları Caddy alır. `omvila.com.tr` ve `www` açılışa kadar test sunucusundaki Yakında sayfasında kalır; canlı Caddy bu iki ad için `SITE_TLS=tls internal` (production.env) ile Let's Encrypt'e gitmez. **Açılış günü:** Cloudflare'de iki A kaydı canlı sunucuya çevrilir (proxy kapalı), `SITE_TLS` satırı silinir, `docker compose … up -d caddy` yapılır.
 - "Haber al" adresleri test veritabanından canlıya taşınır ve testten silinir (KARAR-GUNLUGU, Yakında yayında).
 - Aydınlatma metnindeki "açılışa kadar Almanya'daki sunucu" cümlesi açılışta kaldırılır (`docs/hukuk/aydinlatma-taslak.md`).
 
