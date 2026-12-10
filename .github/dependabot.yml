@@ -111,6 +111,9 @@ updates:
       # PostgreSQL büyük sürümü veri birimini yükseltme gerektirir (pg_upgrade); elle yapılır.
       - dependency-name: postgres
         update-types: [version-update:semver-major]
+      # Canlıda sunucuda derlenen yerel imaj (deploy/production/postgres); kayıt defterinde yok. Taban imajı
+      # docker ekosistemi /deploy/production/postgres ile izlenir.
+      - dependency-name: omvila-postgres
 
   - package-ecosystem: github-actions
     directory: /
