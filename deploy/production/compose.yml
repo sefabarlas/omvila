@@ -1,0 +1,239 @@
+# Canlı ortam (tek sunucu; ADR-0011, docs/mimari/canli-ortam.md). Ortam değişkenleri: deploy/production/env.example
+#   Sunucuda: cd /srv/omvila/app && docker compose -f deploy/production/compose.yml --env-file ../production.env up -d --wait
+# Yalnız Caddy dışarı açılır (80/443). Docker'ın yayınladığı portlar ufw'yi atlar: başka hizmete `ports` eklemeyin.
+# YASAK: `down -v` ve `volume rm` (pgdata canlı veritabanıdır, caddy_data sertifikalardır).
+# Test ortamından farkları: sahte SMS/push yok, SMS günlüğü ve basic auth yok, demo verisi (seed) yok, dosyalar S3'te,
+# altyapı imajları özetle sabit (A3 bulgu 22), PostgreSQL 8 GB sunucuya göre ayarlı.
+name: omvila-production
+
+x-api-image: &api-image
+  image: ghcr.io/sefabarlas/omvila-api:${TAG:?TAG (commit) zorunlu}
+  build:
+    context: ../../api
+    dockerfile: Dockerfile
+
+# api, worker ve migrate aynı imaj ve yapılandırmayla çalışır; yalnız rol değişir.
+x-api-env: &api-env
+  ASPNETCORE_ENVIRONMENT: Production
+  # Production'da sahte sağlayıcı hiçbir ayarla açılmaz (HostEnvironmentExtensions.AllowsFakeProviders). Gerçek SMS
+  # sağlayıcısının adaptörü gelene kadar (T-03, Faz D1) değer boştur: yığın açılır ve prova edilir, ama SMS kodu
+  # gönderilemediği için giriş çalışmaz; canlı bu yüzden herkese açılmaz. O gün SMS_PROVIDER ve sağlayıcı ayarları eklenir.
+  Sms__Provider: ${SMS_PROVIDER:-}
+  Push__Provider: Fcm
+  Push__Fcm__ProjectId: ${PUSH_FCM_PROJECT_ID:?PUSH_FCM_PROJECT_ID}
+  Push__Fcm__CredentialsJson: ${PUSH_FCM_CREDENTIALS_JSON:?PUSH_FCM_CREDENTIALS_JSON}
+  ConnectionStrings__Default: Host=postgres;Database=omvila;Username=omvila_app;Password=${OMVILA_APP_DB_PASSWORD:?OMVILA_APP_DB_PASSWORD};Gss Encryption Mode=Disable
+  ConnectionStrings__Migrator: Host=postgres;Database=omvila;Username=omvila_migrator;Password=${OMVILA_MIGRATOR_DB_PASSWORD:?OMVILA_MIGRATOR_DB_PASSWORD};Gss Encryption Mode=Disable
+  Auth__SigningKeys__0__Kid: ${AUTH_SIGNING_KEY_ID:?AUTH_SIGNING_KEY_ID}
+  Auth__SigningKeys__0__PrivateKeyPem: ${AUTH_SIGNING_KEY_PEM:?AUTH_SIGNING_KEY_PEM}
+  Auth__Otp__HmacKey: ${AUTH_OTP_HMAC_KEY:?AUTH_OTP_HMAC_KEY}
+  Tenancy__IbanEncryptionKey: ${TENANCY_IBAN_KEY:?TENANCY_IBAN_KEY}
+  Customers__DataExport__LinkSigningKey: ${DATA_EXPORT_LINK_KEY:?DATA_EXPORT_LINK_KEY}
+  Customers__DataExport__DownloadBaseUrl: https://${API_HOST:-api.omvila.com.tr}/
+  Integrations__Calendar__TokenEncryptionKey: ${CALENDAR_TOKEN_KEY:?CALENDAR_TOKEN_KEY}
+  # Google Takvim (K7): gerçek OAuth istemcisi gelene kadar boş (özellik kapalı); Fake Production'da açılışı durdurur.
+  Integrations__Calendar__Provider: ${CALENDAR_PROVIDER:-}
+  Integrations__Calendar__Google__ClientId: ${CALENDAR_GOOGLE_CLIENT_ID:-}
+  Integrations__Calendar__Google__ClientSecret: ${CALENDAR_GOOGLE_CLIENT_SECRET:-}
+  Integrations__Calendar__RedirectUris__Web: ${SALON_URL:-https://salon.omvila.com.tr}/ayarlar/google-takvim
+  Auth__PanelSignInUrl: ${SALON_URL:-https://salon.omvila.com.tr}/giris
+  Tenancy__BookingPageBaseUrl: ${RANDEVU_URL:-https://r.omvila.com.tr}/
+  Email__PanelBaseUrl: ${SALON_URL:-https://salon.omvila.com.tr}/
+  Cors__Surfaces__Manage__Origins__0: ${SALON_URL:-https://salon.omvila.com.tr}
+  Cors__Surfaces__Public__Origins__0: ${RANDEVU_URL:-https://r.omvila.com.tr}
+  Cors__Surfaces__Public__Origins__1: ${WWW_URL:-https://omvila.com.tr}
+  Cors__Surfaces__Admin__Origins__0: ${ADMIN_URL:-https://admin.omvila.com.tr}
+  # İstemci IP'si Caddy'nin X-Forwarded-For başlığından; yalnız aşağıdaki sabit iç ağdan gelen başlığa güvenilir.
+  ForwardedHeaders__KnownNetworks__0: ${PRODUCTION_SUBNET:-172.31.0.0/24}
+  # Dosyalar (logo, fotoğraf, galeri, dekont) S3 kovasında (T-170); kova herkese açık değil, API sunar.
+  FileStorage__Provider: S3
+  FileStorage__PublicBaseUrl: https://${API_HOST:-api.omvila.com.tr}/
+  FileStorage__S3__ServiceUrl: ${S3_ENDPOINT:?S3_ENDPOINT}
+  FileStorage__S3__Region: ${S3_REGION:-tr-ist-1}
+  FileStorage__S3__Bucket: ${S3_FILES_BUCKET:-omvila-prod-files}
+  FileStorage__S3__AccessKey: ${S3_FILES_ACCESS_KEY:?S3_FILES_ACCESS_KEY}
+  FileStorage__S3__SecretKey: ${S3_FILES_SECRET_KEY:?S3_FILES_SECRET_KEY}
+  Email__Provider: Smtp
+  Email__FromAddress: ${EMAIL_FROM_ADDRESS:-bildirim@omvila.com.tr}
+  Email__Smtp__Host: ${EMAIL_SMTP_HOST:?EMAIL_SMTP_HOST}
+  Email__Smtp__Port: ${EMAIL_SMTP_PORT:-587}
+  Email__Smtp__EnableSsl: 'true'
+  Email__Smtp__UserName: ${EMAIL_SMTP_USER:?EMAIL_SMTP_USER}
+  Email__Smtp__Password: ${EMAIL_SMTP_PASSWORD:?EMAIL_SMTP_PASSWORD}
+  Platform__OpsAlertEmail: ${OPS_ALERT_EMAIL:?OPS_ALERT_EMAIL}
+
+services:
+  postgres:
+    image: postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    restart: unless-stopped
+    command: ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf']
+    shm_size: 512m
+    environment:
+      POSTGRES_DB: omvila
+      POSTGRES_USER: omvila_migrator
+      POSTGRES_PASSWORD: ${OMVILA_MIGRATOR_DB_PASSWORD:?OMVILA_MIGRATOR_DB_PASSWORD}
+      OMVILA_APP_DB_PASSWORD: ${OMVILA_APP_DB_PASSWORD:?OMVILA_APP_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      # Roller ve btree_gist (yerel geliştirmeyle aynı betik), ardından omvila_app parolası ortamdan (test ortamıyla aynı).
+      - ../../api/db/init/01-roles.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+      - ../staging/db/02-app-password.sh:/docker-entrypoint-initdb.d/02-app-password.sh:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U omvila_migrator -d omvila']
+      interval: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 3g
+
+  # Tek seferlik: migration'ları omvila_migrator ile uygular ve çıkar. api ve worker bunu bekler.
+  migrate:
+    <<: *api-image
+    command: ['--role=migrate']
+    environment: *api-env
+    restart: 'no'
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *api-image
+    command: ['--role=api']
+    environment: *api-env
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          memory: 1536m
+
+  worker:
+    <<: *api-image
+    command: ['--role=worker']
+    environment: *api-env
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  # Web imajları adresleri derlemede gömer; canlı için ayrı derlenir (canli-ortam.md § Kod değişiklikleri).
+  salon-panel:
+    image: ghcr.io/sefabarlas/omvila-salon-panel:${TAG:?TAG}
+    build:
+      context: ../..
+      dockerfile: web/salon-panel/Dockerfile
+      args:
+        VITE_API_URL: ${API_URL:-https://api.omvila.com.tr}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+  platform-panel:
+    image: ghcr.io/sefabarlas/omvila-platform-panel:${TAG:?TAG}
+    build:
+      context: ../..
+      dockerfile: web/platform-panel/Dockerfile
+      args:
+        VITE_API_URL: ${API_URL:-https://api.omvila.com.tr}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+  rezervasyon:
+    image: ghcr.io/sefabarlas/omvila-rezervasyon:${TAG:?TAG}
+    build:
+      context: ../..
+      dockerfile: web/rezervasyon/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${API_URL:-https://api.omvila.com.tr}
+        NEXT_PUBLIC_SITE_URL: ${RANDEVU_URL:-https://r.omvila.com.tr}
+        NEXT_PUBLIC_PRIVACY_NOTICE_VERSION: ${PRIVACY_NOTICE_VERSION:-}
+    # Derin bağlantı doğrulama dosyaları (/.well-known/…; T-100).
+    environment:
+      APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+  # Tanıtım sitesi çıplak alan adında (www ona yönlenir); arama motorlarına açık.
+  tanitim:
+    image: ghcr.io/sefabarlas/omvila-tanitim:${TAG:?TAG}
+    build:
+      context: ../..
+      dockerfile: web/tanitim/Dockerfile
+      args:
+        NEXT_PUBLIC_SITE_URL: ${WWW_URL:-https://omvila.com.tr}
+        NEXT_PUBLIC_PANEL_URL: ${SALON_URL:-https://salon.omvila.com.tr}
+        NEXT_PUBLIC_API_URL: ${API_URL:-https://api.omvila.com.tr}
+        NEXT_PUBLIC_NOINDEX: 'false'
+        NEXT_PUBLIC_VERI_SORUMLUSU_AD: ${VERI_SORUMLUSU_AD:?VERI_SORUMLUSU_AD}
+        NEXT_PUBLIC_VERI_SORUMLUSU_ADRES: ${VERI_SORUMLUSU_ADRES:?VERI_SORUMLUSU_ADRES}
+        NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA: ${VERI_SORUMLUSU_EPOSTA:?VERI_SORUMLUSU_EPOSTA}
+        # İletişim satırları (6563 md. 3, T-155): açılıştan önce dolu olmalı; boşsa satır çıkmaz.
+        NEXT_PUBLIC_ILETISIM_TELEFON: ${ILETISIM_TELEFON:-}
+        NEXT_PUBLIC_ILETISIM_VERGI: ${ILETISIM_VERGI:-}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+  caddy:
+    image: caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      SALON_HOST: ${SALON_HOST:-salon.omvila.com.tr}
+      ADMIN_HOST: ${ADMIN_HOST:-admin.omvila.com.tr}
+      API_HOST: ${API_HOST:-api.omvila.com.tr}
+      RANDEVU_HOST: ${RANDEVU_HOST:-r.omvila.com.tr}
+      SITE_HOST: ${SITE_HOST:-omvila.com.tr}
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL (Let's Encrypt bildirimleri)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        # Rezervasyon sunucusunun (SSR) API çağrısı kamu adresine gider; iç ağda doğrudan Caddy'ye çözülür.
+        aliases:
+          - ${API_HOST:-api.omvila.com.tr}
+    depends_on:
+      - api
+      - salon-panel
+      - platform-panel
+      - rezervasyon
+      - tanitim
+
+# Sabit alt ağ: API yalnız bu ağdan gelen yönlendirme başlıklarına güvenir (test ortamının 172.30.0.0/24'ünden ayrı).
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${PRODUCTION_SUBNET:-172.31.0.0/24}
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

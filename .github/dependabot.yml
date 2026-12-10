@@ -86,11 +86,13 @@ updates:
       - dependency-name: node
         update-types: [version-update:semver-major]
 
-  # Compose imajları: yerel altyapı (docker-compose.yml) ve test ortamı (deploy/staging).
+  # Compose imajları: yerel altyapı (docker-compose.yml), test ortamı (deploy/staging) ve canlı (deploy/production;
+  # postgres ve caddy sürüm + özetle sabit, Dependabot ikisini birlikte günceller).
   - package-ecosystem: docker-compose
     directories:
       - /
       - /deploy/staging
+      - /deploy/production
     schedule:
       interval: weekly
       day: monday
