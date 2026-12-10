@@ -14,6 +14,7 @@ namespace Omvila.Modules.Sales.Contracts;
 /// <param name="RetainedDepositMinor">Salonda kalan kapora (alınan − iade edilen; yoksa 0).</param>
 /// <param name="CompletedOn">Tamamlamanın şube yerel günü (prim dönemi).</param>
 /// <param name="CollectedByUserId">Tamamlayan kullanıcı.</param>
+/// <param name="GiftVoucherMinor">Hediye çekinden düşülen toplam (kayıtları <see cref="IGiftVouchers"/> yazar; prim tabanında tahsil edilmiş sayılır; C4).</param>
 public sealed record AppointmentCompletionRequest(
     Guid BrandId,
     Guid BranchId,
@@ -24,4 +25,5 @@ public sealed record AppointmentCompletionRequest(
     IReadOnlyList<CompletedItem> Items,
     long RetainedDepositMinor,
     LocalDate CompletedOn,
-    Guid? CollectedByUserId);
+    Guid? CollectedByUserId,
+    long GiftVoucherMinor = 0);

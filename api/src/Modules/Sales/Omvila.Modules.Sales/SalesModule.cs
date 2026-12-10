@@ -36,14 +36,12 @@ public static class SalesModule
         services.AddScoped<IAppointmentPayments, AppointmentPayments>();
         services.AddScoped<IPackageSessions, PackageSessions>();
         services.AddScoped<ILoyaltyCards, LoyaltyCards>();
+        AddGiftVouchers(services);
         services.AddScoped<Features.Loyalty.LoyaltyCardReader>();
         services.AddScoped<ICustomerPackageBadges, CustomerPackageBadges>();
         services.AddScoped<PackageReader>();
         services.AddScoped<PackageSales>();
         services.AddScoped<PackageTransfers>();
-        services.AddSingleton<Domain.GiftVoucherCode>();
-        services.AddScoped<Features.GiftVouchers.GiftVoucherSales>();
-        services.AddScoped<Features.GiftVouchers.GiftVoucherReader>();
         services.AddPeriodicJob<ExpireCustomerPackages, SalesOptions>(o => Duration.FromMinutes(o.ExpireCustomerPackagesIntervalMinutes));
         services.AddPeriodicJob<ExpireLoyaltyRewards, SalesOptions>(o => Duration.FromMinutes(o.ExpireLoyaltyRewardsIntervalMinutes));
         services.AddScoped<PaymentRows>();
@@ -76,6 +74,19 @@ public static class SalesModule
         // Demo verisi --reset (T-74): markanın tahsilat, paket ve prim kayıtları.
         services.AddBrandDataEraser<SalesDbContext>();
         return services;
+    }
+
+    /// <summary>Hediye çeki (C4, dilim-09): satış, liste, kullanım, süre dolumu, birleştirme ve KVKK.</summary>
+    private static void AddGiftVouchers(IServiceCollection services)
+    {
+        services.AddScoped<IGiftVouchers, GiftVouchers>();
+        services.AddSingleton<Domain.GiftVoucherCode>();
+        services.AddScoped<Features.GiftVouchers.GiftVoucherSales>();
+        services.AddScoped<Features.GiftVouchers.GiftVoucherReader>();
+        services.AddPeriodicJob<ExpireGiftVouchers, SalesOptions>(o => Duration.FromMinutes(o.ExpireGiftVouchersIntervalMinutes));
+        services.AddScoped<CustomerGiftVouchersParticipant>();
+        services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerGiftVouchersParticipant>());
+        services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerGiftVouchersParticipant>());
     }
 
     public static IEndpointRouteBuilder MapSalesEndpoints(this IEndpointRouteBuilder app)

@@ -125,6 +125,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Notifications:QueueWeeklySummariesIntervalMinutes"] = "60",
         ["Sales:ExpireCustomerPackagesIntervalMinutes"] = "60",
         ["Sales:ExpireLoyaltyRewardsIntervalMinutes"] = "60",
+        ["Sales:ExpireGiftVouchersIntervalMinutes"] = "60",
         ["Customers:DataExport:ProcessIntervalSeconds"] = "60",
         ["Customers:DataExport:ApplyRetentionIntervalMinutes"] = "1440",
         ["Customers:DataExport:DownloadBaseUrl"] = "https://api.omvila.com/",
