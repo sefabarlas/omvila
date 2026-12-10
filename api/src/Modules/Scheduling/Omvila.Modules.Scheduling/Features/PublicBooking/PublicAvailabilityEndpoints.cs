@@ -28,12 +28,13 @@ internal static class PublicAvailabilityEndpoints
         var group = app.MapApiGroup("/api/v1/public/branches");
 
         // Rezervasyon sayfası üyeliksizdir (ürün kuralı 7): boş günler ve saatler herkese açık bağlantıyla görüntülenir.
+        // Hesap pahalı olduğundan public genel sınırına ek olarak IP başına dar sınır (A3 bulgu 14).
         group.MapPost("/{branchId:guid}/availability/days", DaysAsync).WithName("publicSearchDays").AllowAnonymous()
-            .AddEndpointFilter<PublicBranchFilter>();
+            .RequireRateLimiting(PublicRateLimiting.AvailabilityPolicy).AddEndpointFilter<PublicBranchFilter>();
 
         // Üyeliksiz: saat ızgarası herkese açıktır.
         group.MapPost("/{branchId:guid}/availability/slots", SlotsAsync).WithName("publicSearchSlots").AllowAnonymous()
-            .AddEndpointFilter<PublicBranchFilter>();
+            .RequireRateLimiting(PublicRateLimiting.AvailabilityPolicy).AddEndpointFilter<PublicBranchFilter>();
     }
 
     // Kural: musaitlik.md § Gün listesi

@@ -86,6 +86,7 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddSurfaceCors(configuration);
         services.AddTrustedForwardedHeaders(configuration);
+        services.AddPublicRateLimiting(configuration);
 
         services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database", tags: ["ready"]);
         return services;

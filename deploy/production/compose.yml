@@ -48,6 +48,8 @@ x-api-env: &api-env
   Cors__Surfaces__Admin__Origins__0: ${ADMIN_URL:-https://admin.omvila.com.tr}
   # İstemci IP'si Caddy'nin X-Forwarded-For başlığından; yalnız aşağıdaki sabit iç ağdan gelen başlığa güvenilir.
   ForwardedHeaders__KnownNetworks__0: ${PRODUCTION_SUBNET:-172.31.0.0/24}
+  # Rezervasyon sayfasının sunucu tarafı API'yi kapsayıcı ağından çağırır; public hız sınırına girmez (A3 bulgu 14).
+  RateLimit__ExemptNetworks__0: ${PRODUCTION_SUBNET:-172.31.0.0/24}
   # Dosyalar (logo, fotoğraf, galeri, dekont) S3 kovasında (T-170); kova herkese açık değil, API sunar.
   FileStorage__Provider: S3
   FileStorage__PublicBaseUrl: https://${API_HOST:-api.omvila.com.tr}/
