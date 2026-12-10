@@ -1,0 +1,64 @@
+name: canli-dagitim
+
+# Canlı ortama dağıtım (docs/mimari/canli-ortam.md § 4). Yalnız elle tetiklenir; iş "production" ortamında çalışır ve
+# ürün sahibinin onayını bekler (Settings › Environments › production: zorunlu onaylayan, yalnız main dalı).
+# Sunucuya giden anahtar yalnız /srv/omvila/bin/deploy komutuna yetkilidir (authorized_keys command=); sunucu commit'in
+# main'de olduğunu ayrıca doğrular, kaynağı GitHub'dan indirip derler. Dağıtım geçmişi bu ortamın sayfasında görünür.
+# Gizli değerler (ortam düzeyinde): PRODUCTION_HOST, PRODUCTION_KNOWN_HOSTS, PRODUCTION_SSH_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "main üzerindeki commit (boş: main'in son commit'i)"
+        required: false
+        default: ''
+
+concurrency:
+  group: canli-dagitim
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://omvila.com.tr
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Revizyonu çöz ve main'de olduğunu doğrula
+        id: rev
+        env:
+          INPUT_REVISION: ${{ inputs.revision }}
+        run: |
+          rev=$(git rev-parse --verify "${INPUT_REVISION:-origin/main}^{commit}")
+          git merge-base --is-ancestor "$rev" origin/main || { echo "::error::$rev main'de değil"; exit 1; }
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          echo "### Canlıya dağıtılan: \`${rev:0:12}\` $(git log -1 --format=%s "$rev")" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: SSH anahtarını kur
+        env:
+          SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.PRODUCTION_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Dağıt
+        env:
+          HOST: ${{ secrets.PRODUCTION_HOST }}
+          REV: ${{ steps.rev.outputs.rev }}
+        run: ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "deploy@$HOST" "$REV"
+
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

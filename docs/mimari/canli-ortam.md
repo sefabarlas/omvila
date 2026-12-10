@@ -65,12 +65,15 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 - Anahtar değiştirme adımları test ortamındakiyle aynıdır ([test-ortami.md](test-ortami.md) § Parola veya anahtar değiştirme); canlıda her değişiklik tarihle bu belgeye not edilir (değer yazılmaz).
 
 ### 4. Dağıtım akışı
-- **Derleme:** GitHub Actions, main'e birleşen commit'ten imajları bir kez derler ve GHCR'a `<commit>` etiketiyle koyar (test ortamında bugün imajlar sunucuda derleniyor; bu adımla o da değişir).
-- **Test:** imajlar test sunucusuna otomatik veya elle dağıtılır, duman testi (`/health/ready`, giriş ekranı) geçer.
-- **Canlı:** `workflow_dispatch` ile elle tetiklenen bir iş, GitHub Environment `production` onayıyla (onaylayan: ürün sahibi) aynı imaj özetlerini canlı sunucuya SSH ile çeker ve `up -d --wait` yapar. Dağıtım anahtarı yalnız `deploy` kullanıcısının sınırlı komutuna yetkilidir.
+**Kuruldu (2026-12-10):** onaylı tetik, sunucuda derleme.
+- **Canlı (olağan yol):** GitHub › Actions › `canli-dagitim` › "Run workflow" (boş bırakılırsa main'in son commit'i). İş GitHub Environment `production`'da çalışır: onaylayan ürün sahibi, yalnız main dalı. Onaydan sonra sunucuya SSH ile yalnız commit gider.
+- **Dağıtım anahtarı:** `authorized_keys`'te `restrict,command="/srv/omvila/bin/deploy"` ile kısıtlıdır: kabuk, dosya okuma ve tünel açılamaz, yalnız dağıtım komutu çalışır. Gizli değerler ortam düzeyindedir (`PRODUCTION_SSH_KEY`, `PRODUCTION_HOST`, `PRODUCTION_KNOWN_HOSTS`); anahtarın özel kısmı yalnız GitHub'dadır. Anahtar sızarsa yapılabilecek tek şey main'deki bir commit'i yeniden dağıtmaktır.
+- **Sunucu komutu** (`deploy/production/server/deploy.sh`, `/srv/omvila/bin/deploy`): 40 haneli commit ister, GitHub API'den commit'in main'de olduğunu ayrıca doğrular, aynı anda tek dağıtıma izin verir (`flock`). Kaynağı GitHub'dan indirir, imajları sunucuda derler, `up -d --wait` yapar, sonunda kendini yeni sürümden günceller.
+- **Elle (yedek yol):** `PRODUCTION_SSH=deploy@<sunucu> deploy/production/deploy.sh <commit>` aynı sunucu komutunu çağırır.
+- **Sonraki adım (aynı imaj kuralı):** web imajları API adresini derlemede gömüyor, bu yüzden aynı imaj test ve canlıda çalışamıyor. Web yüzeyleri adresi çalışma zamanında okuyunca imajlar Actions'ta bir kez derlenip GHCR'a konur, test ve canlıya aynı özet dağıtılır.
 - **Migration:** `migrate` rolü dağıtımda önce çalışır. Canlıda migration'lar geriye uyumlu yazılır (genişlet → daralt): sütun silen veya yeniden adlandıran değişiklik iki sürüme bölünür. Veri silen migration'dan önce elle tam yedek alınır (kök `AGENTS.md` § 7).
-- **Geri dönüş:** bir önceki imaj etiketiyle yeniden dağıtım. Şemayı değiştiren sürümden geri dönüş, migration geriye uyumlu olduğu için eski imajla çalışır; değilse PITR ile geri yükleme gerekir.
-- **Sürüm kaydı:** canlıda çalışan sürüm `REVISION` ve imaj özetleriyle sunucuda, dağıtım geçmişi GitHub Environment'ta.
+- **Geri dönüş:** önceki commit'le yeniden dağıtım (`canli-dagitim`'e o commit verilir). Şemayı değiştiren sürümden geri dönüş, migration geriye uyumlu olduğu için eski kodla çalışır; değilse PITR ile geri yükleme gerekir.
+- **Sürüm kaydı:** canlıda çalışan sürüm sunucuda `/srv/omvila/app/REVISION`'da, dağıtım geçmişi GitHub Environment `production` sayfasında.
 
 ### 5. Yedekleme ve geri yükleme provası
 ✅ Dosyalar yazıldı: `deploy/production/postgres/Dockerfile` (resmî imaj + WAL-G v3.0.10, ikili sha256 ile doğrulanır), `postgresql.conf` arşiv ayarları, `deploy/production/backup/` (`backup.sh`, systemd zamanlayıcısı, kurulum ve geri yükleme kılavuzu). Yerelde S3 benzetimine karşı denendi: WAL arşivi, tam yedek ve belirli bir ana geri yükleme (PITR) doğru satır sayısıyla döndü, depodaki nesneler şifreli. Dosya kovasına eski sürümleri 7 günde silen kural kondu (2026-12-10). Yedek kovasının kuralı ve ilk gerçek yedek, yedek anahtarı `production.env`'e girilince.
