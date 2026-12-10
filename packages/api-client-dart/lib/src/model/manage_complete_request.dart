@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/gift_voucher_redemption_request.dart';
 import 'package:omvila_api/src/model/package_redemption_request.dart';
 import 'package:omvila_api/src/model/completion_payment.dart';
 import 'package:omvila_api/src/model/loyalty_reward_redemption_request.dart';
@@ -30,6 +31,8 @@ class ManageCompleteRequest {
      this.packageRedemptions,
 
      this.loyaltyRewardRedemption,
+
+     this.giftVoucherRedemptions,
   });
 
   @JsonKey(
@@ -69,19 +72,34 @@ class ManageCompleteRequest {
 
 
 
+      /// \"Hediye çeki\" ödeme satırları (C4); toplamları payments toplamıyla birlikte alınacak tutara eşit olmalı
+  @JsonKey(
+    
+    name: r'giftVoucherRedemptions',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<GiftVoucherRedemptionRequest>? giftVoucherRedemptions;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is ManageCompleteRequest &&
       other.payments == payments &&
       other.packageRedemptions == packageRedemptions &&
-      other.loyaltyRewardRedemption == loyaltyRewardRedemption;
+      other.loyaltyRewardRedemption == loyaltyRewardRedemption &&
+      other.giftVoucherRedemptions == giftVoucherRedemptions;
 
     @override
     int get hashCode =>
         payments.hashCode +
         packageRedemptions.hashCode +
-        (loyaltyRewardRedemption == null ? 0 : loyaltyRewardRedemption.hashCode);
+        (loyaltyRewardRedemption == null ? 0 : loyaltyRewardRedemption.hashCode) +
+        giftVoucherRedemptions.hashCode;
 
   factory ManageCompleteRequest.fromJson(Map<String, dynamic> json) => _$ManageCompleteRequestFromJson(json);
 

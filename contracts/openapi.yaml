@@ -2793,6 +2793,11 @@ paths:
         kaleminin fiyatı alınacak tutardan düşer, 0 TL'lik Payment(LoyaltyReward) + randevu tahsisi yazılır, kaleme prim yazılmaz, hak Redeemed olur.
         Sadakat damgası: kural açıksa ve randevuda hediye dışı en az bir damga veren kalem varsa karta 1 damga (randevu başına bir); sayaç hedefe
         ulaşırsa hak doğar. Damga ve hak hiçbir bildirim üretmez.
+        giftVoucherRedemptions (OdemeAlHediyeCeki, C4): payments + çek tutarları toplamı alınacak tutara eşit olmalı. Çek bu markanın, Active,
+        son günü geçmemiş ve bakiyesi yeterli olmalı, aynı çek iki kez yazılmaz; değilse 409 gift_voucher_unavailable (meta.giftVoucherId) ve
+        hiçbir şey yazılmaz. Çek satırı kilitlenir; her satır için Payment(GiftVoucher, tutar, Reference = kod) + randevu tahsisi ve kullanım
+        kaydı yazılır, bakiye 0 olursa çek Redeemed olur. Bu kayıt kasada görünür ama tahsilat toplamlarına girmez; hizmet primi tabanında
+        tahsil edilmiş sayılır.
         Yan etkiler: kalemler Completed; her ödeme satırı için Payment + randevu tahsisi; paketten düşülen her kalem için seans kullanımı ve
         0 TL'lik PackageRedemption kaydı (docs/acik-sorular.md T-86); kalem başına CommissionEntry(Service, Accrued) (taban: kapora ve paket payı
         dağıtılmış tahsilat); BrandCustomer sayaçları (VisitCount, LastVisitOn, TotalSpentMinor); geçmişe Completed; ReviewInviteEnabled açıksa
@@ -3465,6 +3470,179 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
         '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/manage/gift-vouchers:
+    get:
+      tags: [manage-sales]
+      operationId: manageListGiftVouchers
+      summary: Hediye çekleri (Kasa › Hediye çekleri)
+      description: |
+        HediyeCekleri ve HediyeCekleriBos ekranları (C4, docs/dilimler/dilim-09-hediye-ceki.md). Çekler en yeni satış önde; status verilmezse
+        Active. q kodun bir parçasıdır (büyük/küçük harf, boşluk ve tire yok sayılır). summary dört bloğu verir ve status/q süzgecinden
+        bağımsızdır. Şube yöneticisi yalnız kapsamındaki şubelerde satılan çekleri görür (summary de öyle); kasada kodla arama için
+        manageLookupGiftVoucher kullanılır. İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - { name: status, in: query, required: false, schema: { type: string, enum: [Active, Redeemed, Expired, Cancelled, All], default: Active } }
+        - { name: q, in: query, required: false, schema: { type: string, maxLength: 20 }, description: 'Kod parçası' }
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Hediye çekleri
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GiftVoucherPage'
+              example:
+                items:
+                  - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8a01
+                    code: 7K4MQ2PX
+                    displayCode: 7K4M-Q2PX
+                    branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
+                    branchName: Kadıköy
+                    amount: { amountMinor: 150000, currency: TRY }
+                    balance: { amountMinor: 46000, currency: TRY }
+                    soldUtc: '2026-12-11T09:15:00Z'
+                    expiresOn: '2027-12-11'
+                    purchaser: { brandCustomerId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12, fullName: Selin Öztürk, phoneMasked: '0532 *** ** 21' }
+                    status: Active
+                    version: 'W/"9412"'
+                nextCursor: null
+                summary:
+                  activeCount: 4
+                  activeBalance: { amountMinor: 386000, currency: TRY }
+                  soldThisMonthCount: 3
+                  soldThisMonthAmount: { amountMinor: 350000, currency: TRY }
+                  expiringSoonCount: 1
+                  redeemedThisMonth: { amountMinor: 104000, currency: TRY }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [manage-sales]
+      operationId: manageSellGiftVoucher
+      summary: Hediye çeki sat ("1.000 ₺ al ve çeki oluştur")
+      description: |
+        HediyeCekiSat ve HediyeCekiOlustu. OMVILA para almaz; çek yalnız salonda satılır (kural 1). Kod sunucuda üretilir (8 karakter, 0/O/1/I
+        yok, marka içinde benzersiz); expiresOn = satış günü + validityDays (satış şubesinin yerel takvimi).
+        Yan etkiler: GiftVoucher(Active) ve Payment(method = paymentMethod, tutar = amount) + GiftVoucher tahsisi (Kasa'da "Hediye çeki satışı ·
+        7K4M-Q2PX"). Satış primi yoktur. Hiçbir bildirim gönderilmez; kodu salon müşteriye kendisi verir.
+        Doğrulama (400 validation_failed): amount GiftVoucherMinAmountMinor–GiftVoucherMaxAmountMinor arasında ve tam lira (errors.amount),
+        validityDays GiftVoucherValidityOptionsDays içinde (errors.validityDays), paymentMethod Cash/Card/Transfer. Kapsam dışı şube veya başka
+        markanın müşterisi 404. Para kaydettiği için Idempotency-Key ister. İzin: payment.collect (Owner, BranchManager kendi şubesinde).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GiftVoucherSaleRequest'
+            example:
+              branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
+              amount: { amountMinor: 100000, currency: TRY }
+              validityDays: 365
+              paymentMethod: Card
+              purchaserCustomerId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12
+      responses:
+        '201':
+          description: Çek oluşturuldu
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GiftVoucherDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/manage/gift-vouchers/lookup:
+    get:
+      tags: [manage-sales]
+      operationId: manageLookupGiftVoucher
+      summary: Hediye çekini kodla bul (Tamamla ve ödeme al)
+      description: |
+        OdemeAlHediyeCeki: kasada girilen kodun çekini döner. Çek markanın bütün şubelerinde geçerli olduğu için şube kapsamından bağımsızdır;
+        her durumdaki çek döner (istemci Active olmayanı veya bakiyesi 0 olanı kullanılamaz gösterir). Kod büyük/küçük harf, boşluk ve tireden
+        bağımsızdır. Bilinmeyen kod veya başka markanın kodu 404. İzin: payment.collect.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - { name: code, in: query, required: true, schema: { type: string, minLength: 1, maxLength: 20 }, example: 7k4m-q2px }
+      responses:
+        '200':
+          description: Çek
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GiftVoucherSummary'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/manage/gift-vouchers/{giftVoucherId}:
+    parameters:
+      - { name: giftVoucherId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [manage-sales]
+      operationId: manageGetGiftVoucher
+      summary: Hediye çeki ayrıntısı (yan panel)
+      description: |
+        HediyeCekiDetay: çek, satış bilgisi ve kullanımları (eskiden yeniye). Şube yöneticisi kapsamı dışındaki şubede satılmış çekte 404.
+        İzin: payment.collect.
+      security: [ { manageBearer: [] } ]
+      responses:
+        '200':
+          description: Çek
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GiftVoucherDetail'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/manage/gift-vouchers/{giftVoucherId}/cancel:
+    parameters:
+      - { name: giftVoucherId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [manage-sales]
+      operationId: manageCancelGiftVoucher
+      summary: Çeki iptal et
+      description: |
+        HediyeCekiDetay "Çeki iptal et": yalnız hiç kullanılmamış Active çek. Çek Cancelled olur, satış tahsilatı tutarın tamamıyla iade
+        işaretlenir ("Salon iade etti" gibi; parayı salon kendisi iade eder, nakit iade o günün beklenen nakdinden düşer). Kullanılmış veya
+        Active olmayan çek 409 invalid_state_transition. reason boşsa 400 validation_failed. Bildirim gönderilmez.
+        İzin: payment.collect (satış şubesi kapsamında).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GiftVoucherCancelRequest'
+            example:
+              reason: Yanlış tutar girildi
+      responses:
+        '200':
+          description: Çek iptal edildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GiftVoucherDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
 
   # ───────────────────────────── manage-packages ─────────────────────────────
   /api/v1/manage/packages:
@@ -8116,7 +8294,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     Conflict:
-      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
+      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -8203,6 +8381,7 @@ components:
         - payment_total_mismatch
         - package_session_unavailable
         - loyalty_reward_unavailable
+        - gift_voucher_unavailable
         - cash_day_already_closed
         - outside_working_hours
         - staff_on_time_off
@@ -10209,8 +10388,9 @@ components:
       description: |
         Tahsilat yöntemi. OMVILA para almaz; bu yalnız salonun kendi tahsilatının kaydıdır. Cash = nakit, Card = salonun kendi POS'u,
         Transfer = havale/EFT, PackageRedemption = paketten düşülen kalem (0 TL'lik kayıt, docs/acik-sorular.md T-86), LoyaltyReward = sadakat
-        hediyesi kalemi (0 TL'lik kayıt, C6). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
-      enum: [Cash, Card, Transfer, PackageRedemption, LoyaltyReward]
+        hediyesi kalemi (0 TL'lik kayıt, C6), GiftVoucher = hediye çekiyle ödeme (tutarlı ama tahsilat toplamlarına girmez; çek satıldığı gün
+        tahsil edildi, C4). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
+      enum: [Cash, Card, Transfer, PackageRedemption, LoyaltyReward, GiftVoucher]
     CollectedPaymentMethod:
       type: string
       description: Salonda elle seçilen tahsilat yöntemi ("Nakit", "Kart", "Havale"); paketten düşüm ayrı alanla istenir
@@ -10221,8 +10401,8 @@ components:
       enum: [Recorded, PartiallyRefunded, Refunded, Voided]
     PaymentPurpose:
       type: string
-      description: Tahsilatın hedefi (PaymentAllocation.TargetType). v1'de bir tahsilat tek hedefe tahsis edilir
-      enum: [Appointment, CustomerPackage]
+      description: Tahsilatın hedefi (PaymentAllocation.TargetType). v1'de bir tahsilat tek hedefe tahsis edilir. GiftVoucher = hediye çeki satışı (C4)
+      enum: [Appointment, CustomerPackage, GiftVoucher]
     CustomerRef:
       type: object
       description: Listelerdeki müşteri özeti. Personel rolünde ve MaskCustomerPhoneFromStaff açıkken phone dönmez
@@ -10265,6 +10445,8 @@ components:
         packageName: { type: [string, 'null'], example: Fön paketi }
         packageSessionCount: { type: [integer, 'null'], description: Paketteki toplam seans, example: 5 }
         recordedAfterDayClose: { type: boolean, description: Gün kapatıldıktan sonra yazıldı ("kapanıştan sonra") }
+        giftVoucherId: { type: [string, 'null'], format: uuid, description: 'purpose = GiftVoucher (satış) veya method = GiftVoucher (kullanım) satırında çek' }
+        giftVoucherCode: { type: [string, 'null'], description: 'Çekin gösterim kodu ("Hediye çeki satışı · 7K4M-Q2PX")', example: 7K4M-Q2PX }
     CompletionPayment:
       type: object
       description: '"Tamamla ve ödeme al" ödeme satırı; ikinci satır "İkinci ödeme ekle"'
@@ -10299,6 +10481,11 @@ components:
           oneOf:
             - $ref: '#/components/schemas/LoyaltyRewardRedemptionRequest'
             - type: 'null'
+        giftVoucherRedemptions:
+          type: array
+          maxItems: 2
+          description: '"Hediye çeki" ödeme satırları (C4); toplamları payments toplamıyla birlikte alınacak tutara eşit olmalı'
+          items: { $ref: '#/components/schemas/GiftVoucherRedemptionRequest' }
     LoyaltyRewardRedemptionRequest:
       type: object
       description: Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur)
@@ -10366,6 +10553,98 @@ components:
         date: { type: string, format: date, description: Kapatılan yerel gün; bugünden sonra olamaz }
         countedCash: { $ref: '#/components/schemas/Money', description: '"Sayılan nakit"' }
         differenceNote: { type: [string, 'null'], maxLength: 300, description: '"Fark açıklaması"; sayılan ile beklenen farklıysa zorunlu' }
+
+    # ───────── Dilim 9: hediye çeki (C4) ─────────
+    GiftVoucherStatus:
+      type: string
+      description: Active = kullanılabilir; Redeemed = bakiye bitti ("Kullanıldı"); Expired = son günü geçti ("Süresi doldu"); Cancelled = "İptal"
+      enum: [Active, Redeemed, Expired, Cancelled]
+    GiftVoucherSummary:
+      type: object
+      description: Hediye çeki satırı (HediyeCekleri tablosu, kasada kodla arama). Bakiye = tutar − kullanımlar
+      required: [id, code, displayCode, branchId, branchName, amount, balance, soldUtc, expiresOn, status, version]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string, description: 'Kod (8 karakter, tiresiz)', example: 7K4MQ2PX }
+        displayCode: { type: string, description: 'Gösterim biçimi', example: 7K4M-Q2PX }
+        branchId: { type: string, format: uuid, description: 'Satış şubesi' }
+        branchName: { type: string, example: Kadıköy }
+        amount: { $ref: '#/components/schemas/Money' }
+        balance: { $ref: '#/components/schemas/Money', description: '"Kalan"' }
+        soldUtc: { type: string, format: date-time }
+        expiresOn: { type: string, format: date, description: 'Son kullanma günü (bu gün dahil), satış şubesinin yerel takvimi' }
+        purchaser: { $ref: '#/components/schemas/CustomerRef', description: 'Satın alan müşteri (isteğe bağlı; yalnız bilgi)' }
+        status: { $ref: '#/components/schemas/GiftVoucherStatus' }
+        version: { $ref: '#/components/schemas/Version' }
+    GiftVoucherRedemptionView:
+      type: object
+      description: Çek kullanımı (HediyeCekiDetay "Kullanımlar")
+      required: [id, appointmentId, branchId, amount, redeemedUtc, serviceNames]
+      properties:
+        id: { type: string, format: uuid }
+        appointmentId: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        amount: { $ref: '#/components/schemas/Money' }
+        redeemedUtc: { type: string, format: date-time }
+        customer: { $ref: '#/components/schemas/CustomerRef' }
+        serviceNames: { type: array, items: { type: string }, example: [Boya, Fön] }
+    GiftVoucherDetail:
+      description: Hediye çeki ayrıntısı (HediyeCekiDetay, HediyeCekiOlustu)
+      allOf:
+        - $ref: '#/components/schemas/GiftVoucherSummary'
+        - type: object
+          required: [paymentMethod, redemptions]
+          properties:
+            paymentMethod: { $ref: '#/components/schemas/CollectedPaymentMethod', description: 'Satış tahsilatının yöntemi' }
+            soldByName: { type: [string, 'null'], description: 'Satışı kaydeden kullanıcı', example: Defne Kaya }
+            cancelledUtc: { type: [string, 'null'], format: date-time }
+            cancelledByName: { type: [string, 'null'] }
+            cancelReason: { type: [string, 'null'] }
+            redemptions:
+              type: array
+              items: { $ref: '#/components/schemas/GiftVoucherRedemptionView' }
+    GiftVoucherListSummary:
+      type: object
+      description: HediyeCekleri üst blokları (çağıranın şube kapsamında; süzgeçten bağımsız). "Bu ay" satış şubesinin yerel takvimiyle
+      required: [activeCount, activeBalance, soldThisMonthCount, soldThisMonthAmount, expiringSoonCount, redeemedThisMonth]
+      properties:
+        activeCount: { type: integer, example: 4 }
+        activeBalance: { $ref: '#/components/schemas/Money' }
+        soldThisMonthCount: { type: integer, example: 3 }
+        soldThisMonthAmount: { $ref: '#/components/schemas/Money' }
+        expiringSoonCount: { type: integer, description: 'GiftVoucherExpiringSoonDays içinde son günü gelen Active çek', example: 1 }
+        redeemedThisMonth: { $ref: '#/components/schemas/Money', description: 'Bu ay kullanılan tutar' }
+    GiftVoucherPage:
+      type: object
+      required: [items, nextCursor, summary]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/GiftVoucherSummary' }
+        nextCursor: { type: [string, 'null'] }
+        summary: { $ref: '#/components/schemas/GiftVoucherListSummary' }
+    GiftVoucherSaleRequest:
+      type: object
+      description: '"Hediye çeki sat" (HediyeCekiSat) gövdesi'
+      required: [branchId, amount, validityDays, paymentMethod]
+      properties:
+        branchId: { type: string, format: uuid }
+        amount: { $ref: '#/components/schemas/Money', description: 'Tam lira; GiftVoucherMinAmountMinor–GiftVoucherMaxAmountMinor' }
+        validityDays: { type: integer, description: 'Geçerlilik (GiftVoucherValidityOptionsDays: 180, 365, 730)', example: 365 }
+        paymentMethod: { $ref: '#/components/schemas/CollectedPaymentMethod' }
+        purchaserCustomerId: { type: [string, 'null'], format: uuid, description: 'Satın alan müşteri (isteğe bağlı)' }
+    GiftVoucherCancelRequest:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 1, maxLength: 300 }
+    GiftVoucherRedemptionRequest:
+      type: object
+      description: '"Hediye çeki" ödeme satırı: çekten düşülecek tutar'
+      required: [giftVoucherId, amount]
+      properties:
+        giftVoucherId: { type: string, format: uuid }
+        amount: { $ref: '#/components/schemas/Money', description: '0''dan büyük ve bakiyeden küçük veya eşit' }
 
     # ───────── Dilim 5: paketler ─────────
     PackageItemWrite:

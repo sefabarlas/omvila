@@ -49,6 +49,10 @@ abstract class _$PaymentViewCWProxy {
 
   PaymentView recordedAfterDayClose(bool? recordedAfterDayClose);
 
+  PaymentView giftVoucherId(String? giftVoucherId);
+
+  PaymentView giftVoucherCode(String? giftVoucherCode);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentView(...).copyWith.fieldName(value)`.
@@ -79,6 +83,8 @@ abstract class _$PaymentViewCWProxy {
     String? packageName,
     int? packageSessionCount,
     bool? recordedAfterDayClose,
+    String? giftVoucherId,
+    String? giftVoucherCode,
   });
 }
 
@@ -162,6 +168,14 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
   PaymentView recordedAfterDayClose(bool? recordedAfterDayClose) =>
       call(recordedAfterDayClose: recordedAfterDayClose);
 
+  @override
+  PaymentView giftVoucherId(String? giftVoucherId) =>
+      call(giftVoucherId: giftVoucherId);
+
+  @override
+  PaymentView giftVoucherCode(String? giftVoucherCode) =>
+      call(giftVoucherCode: giftVoucherCode);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentView(...).copyWith.fieldName(value)`.
@@ -193,6 +207,8 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
     Object? packageName = const $CopyWithPlaceholder(),
     Object? packageSessionCount = const $CopyWithPlaceholder(),
     Object? recordedAfterDayClose = const $CopyWithPlaceholder(),
+    Object? giftVoucherId = const $CopyWithPlaceholder(),
+    Object? giftVoucherCode = const $CopyWithPlaceholder(),
   }) {
     return PaymentView(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -281,6 +297,14 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
           ? _value.recordedAfterDayClose
           // ignore: cast_nullable_to_non_nullable
           : recordedAfterDayClose as bool?,
+      giftVoucherId: giftVoucherId == const $CopyWithPlaceholder()
+          ? _value.giftVoucherId
+          // ignore: cast_nullable_to_non_nullable
+          : giftVoucherId as String?,
+      giftVoucherCode: giftVoucherCode == const $CopyWithPlaceholder()
+          ? _value.giftVoucherCode
+          // ignore: cast_nullable_to_non_nullable
+          : giftVoucherCode as String?,
     );
   }
 }
@@ -384,6 +408,8 @@ PaymentView _$PaymentViewFromJson(Map<String, dynamic> json) => $checkedCreate(
         'recordedAfterDayClose',
         (v) => v as bool?,
       ),
+      giftVoucherId: $checkedConvert('giftVoucherId', (v) => v as String?),
+      giftVoucherCode: $checkedConvert('giftVoucherCode', (v) => v as String?),
     );
     return val;
   },
@@ -412,6 +438,8 @@ Map<String, dynamic> _$PaymentViewToJson(PaymentView instance) =>
       'packageName': ?instance.packageName,
       'packageSessionCount': ?instance.packageSessionCount,
       'recordedAfterDayClose': ?instance.recordedAfterDayClose,
+      'giftVoucherId': ?instance.giftVoucherId,
+      'giftVoucherCode': ?instance.giftVoucherCode,
     };
 
 const _$PaymentMethodEnumMap = {
@@ -420,6 +448,7 @@ const _$PaymentMethodEnumMap = {
   PaymentMethod.transfer: 'Transfer',
   PaymentMethod.packageRedemption: 'PackageRedemption',
   PaymentMethod.loyaltyReward: 'LoyaltyReward',
+  PaymentMethod.giftVoucher: 'GiftVoucher',
   PaymentMethod.unknownDefaultOpenApi: 'unknown_default_open_api',
 };
 
@@ -434,5 +463,6 @@ const _$PaymentStatusEnumMap = {
 const _$PaymentPurposeEnumMap = {
   PaymentPurpose.appointment: 'Appointment',
   PaymentPurpose.customerPackage: 'CustomerPackage',
+  PaymentPurpose.giftVoucher: 'GiftVoucher',
   PaymentPurpose.unknownDefaultOpenApi: 'unknown_default_open_api',
 };
