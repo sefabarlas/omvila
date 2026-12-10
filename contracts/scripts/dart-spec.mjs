@@ -7,6 +7,9 @@
 //    Alan istemcide düz bool olur; `true` olma kuralını sunucu doğrular.
 // 2. Varsayılanı olan satır içi enum (`scope: ThisOnly`) var olmayan bir const
 //    kurucuya başvurur. Varsayılan kaldırılır; alan gönderilmezse sunucu uygular.
+// 3. Nesne veya dizi `oneOf`'u (SmsDeliveryReportPayload) derlenmeyen bir model olur.
+//    Uygulamalar SMS sağlayıcısının web kancasını çağırmaz; Dart istemcisinde gövde
+//    serbest biçimli nesne (Map) kalır.
 //
 // Ayrıca istek gövdelerinden ulaşılan şemalarda isteğe bağlı ve null alabilen alanlar
 // `x-send-null: true` ile işaretlenir; class.mustache bunlara `includeIfNull: true` yazar
@@ -38,6 +41,10 @@ const walk = (node) => {
 walk(spec);
 
 const schemas = spec.components?.schemas ?? {};
+if (schemas.SmsDeliveryReportPayload?.oneOf) {
+  const { description } = schemas.SmsDeliveryReportPayload;
+  schemas.SmsDeliveryReportPayload = { type: 'object', description, additionalProperties: true };
+}
 const isNullable = (prop) =>
   prop.nullable === true ||
   (Array.isArray(prop.type) && prop.type.includes('null')) ||
