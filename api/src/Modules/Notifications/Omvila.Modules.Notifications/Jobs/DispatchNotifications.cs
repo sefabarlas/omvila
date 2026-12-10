@@ -319,11 +319,12 @@ internal sealed partial class DispatchNotifications(
         var payingBrand = string.Equals(message.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal) ? null : message.BrandId;
         var defaultSender = smsOptions.Value.DefaultSender;
         var sender = payingBrand is { } b ? BrandSmsSender.EffectiveName(senders.GetValueOrDefault(b), defaultSender) : defaultSender;
+        var measure = SmsEncoding.Measure(body);
         var credits = 0;
         var balance = 0;
         if (payingBrand is { } brandId)
         {
-            credits = SmsEncoding.Measure(body).Segments;
+            credits = measure.Segments;
             if (!run.Balances.TryGetValue(brandId, out balance))
             {
                 balance = await CreditLedger.LockBalanceAsync(db, brandId, ct);
@@ -339,7 +340,7 @@ internal sealed partial class DispatchNotifications(
             }
         }
 
-        var result = await SendAsync(new SmsMessage(message.RecipientPhone!, sender, body), ct);
+        var result = await SendAsync(new SmsMessage(message.RecipientPhone!, sender, body, measure.Encoding == SmsEncodingKind.Ucs2), ct);
         if (!result.Succeeded)
         {
             message.MarkAttemptFailed(result.FailureReason ?? ProviderError, now, Backoff, options.Value.MaxAttempts, result.IsPermanent);
