@@ -226,6 +226,7 @@ services:
       API_HOST: ${API_HOST:-api.omvila.com.tr}
       RANDEVU_HOST: ${RANDEVU_HOST:-r.omvila.com.tr}
       SITE_HOST: ${SITE_HOST:-omvila.com.tr}
+      SITE_TLS: ${SITE_TLS:-}
       API_URL: ${API_URL:-https://api.omvila.com.tr}
       ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL (Let's Encrypt bildirimleri)}
     volumes:

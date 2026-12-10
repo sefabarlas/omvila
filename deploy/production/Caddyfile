@@ -64,13 +64,18 @@
 	reverse_proxy rezervasyon:3000
 }
 
+# Açılışa kadar ana alan adı test sunucusundaki "Yakında" sayfasını gösterir (DNS orada). SITE_TLS="tls internal" iken Caddy bu iki
+# ad için Let's Encrypt'e gitmez (başarısız doğrulama ve oran sınırı olmaz). Açılışta: SITE_TLS boşaltılır, DNS buraya çevrilir,
+# caddy yeniden başlatılır (canli-ortam.md § 7).
 {$SITE_HOST} {
+	{$SITE_TLS}
 	import common
 	import csp "'unsafe-inline'"
 	reverse_proxy tanitim:8080
 }
 
 www.{$SITE_HOST} {
+	{$SITE_TLS}
 	import security
 	redir https://{$SITE_HOST}{uri} 301
 }
