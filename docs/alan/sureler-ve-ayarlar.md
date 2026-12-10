@@ -88,6 +88,17 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `LoyaltyStampTargetMin` / `Max` | 2 / 50 | Platform | Hedefin kabul edilen aralığı | |
 | `ExpireLoyaltyRewards` | günlük | Platform | Son kullanma günü geçen `Available` hak `Expired` olur (idempotent) | |
 
+## Hediye çeki ("Hediye çekleri", C4)
+
+| Anahtar | Varsayılan | Kapsam | Not | Onay |
+|---|---|---|---|---|
+| `GiftVoucherMinAmountMinor` / `MaxAmountMinor` | 50 ₺ / 50.000 ₺ | Platform | Satış tutarının aralığı; tam lira | |
+| `GiftVoucherValidityOptionsDays` | 180, 365, 730 | Platform | Satışta seçilen geçerlilik; son gün = satış günü + gün (satış şubesinin saat dilimi). Hukuk teyidi H-06 | |
+| `GiftVoucherDefaultValidityDays` | 365 | Platform | Satış penceresinde önce seçili olan | |
+| `GiftVoucherExpiringSoonDays` | 30 | Platform | "Süresi yaklaşan" bloğu | |
+| `MaxGiftVoucherRedemptions` | 2 | Platform | Bir randevuda kullanılabilecek en çok çek | |
+| `ExpireGiftVouchers` | günlük | Platform | Son günü geçen `Active` çek `Expired` olur (idempotent) | |
+
 ## Bekleme listesi ve kapıda sıra
 
 | Anahtar | Varsayılan | Kapsam | Not | Onay |
