@@ -34,8 +34,12 @@ void main() {
     await settleNetwork(tester, until: find.text('Şimdi değil'));
     expect(find.text('Talepleri anında görün'), findsOneWidget);
 
+    // Prism'in örnek markası kurulumda (Onboarding): Bugün'de kurulum kartı
+    // (manageGetOnboarding); "Sonra yaparım" kartı erteler.
+    await tapText(tester, 'Şimdi değil', expect: 'Hoş geldiniz');
+    await tapText(tester, 'Sonra yaparım', expect: 'Gün akışı');
+
     // Bugün (manageGetToday).
-    await tapText(tester, 'Şimdi değil', expect: 'Gün akışı');
     expect(find.text('Çarşamba 25 Kasım · Kadıköy'), findsOneWidget);
     expect(find.text('SIRADAKİ'), findsOneWidget);
     expect(find.text('Derya Şahin'), findsOneWidget);
