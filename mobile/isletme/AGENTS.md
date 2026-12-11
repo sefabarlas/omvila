@@ -12,7 +12,7 @@ Yapı: `lib/app/` (uygulama, router, sağlayıcılar: `apiProvider`, `clockProvi
 
 ## Özel kurallar
 - API yüzeyi `/api/v1/manage` (salon paneliyle aynı uçlar ve izinler). Menü ve eylemler `session.permissions` ile.
-- Sekmeler: Bugün, Takvim, Müşteriler, Bildirimler, Menü (eski Profil; Dilim 10, S-30; ikon `menu`). Menü bölümleri: İşletme, Kurulum, Hesap; Personel rolünde Kurulum ve Hesap görünmez. Alt sekme çubuğu yüzen koyu hap (64 pt, kenarlardan 16, alttan 24); içerik altında 104 boşluk.
+- Sekmeler: Bugün, Takvim, Müşteriler, Bildirimler, Menü (eski Profil; Dilim 10, S-30; ikon `menu`). Menü bölümleri: İşletme, Kurulum, Hesap; Kurulum ve Hesap yalnız `settings.manage` ile görünür; Personel rolünde yalnız başlıksız Bildirim ayarları ve Ayarlar (tema) satırları kalır. Uygulamada ekranı henüz olmayan satır gösterilmez. Prim kutuları Primim ekranını açar (ayrıntı, hafta, son primler). Alt sekme çubuğu yüzen koyu hap (64 pt, kenarlardan 16, alttan 24); içerik altında 104 boşluk.
 - **Bugün:** bento (sıradaki randevu `blok-marka`, onay bekleyen `blok-vurgu`, sıra `blok-kum`), gün akışı listesi, kaydırma eylemleri (Geldi, Ara) ve her birinin buton karşılığı.
 - **Personel rolü:** yalnız kendi randevuları ve kendi primi; müşteri telefonu maskeli (arama butonu yine çalışır); onay butonları yok.
 - **Bildirim izni:** kendi ekranımızla istenir. "Şimdi değil" → Bugün'de kapatılabilir şerit ("onay bekleyen talepler kaçabilir").

@@ -621,3 +621,95 @@ class _LinkLineState extends State<LinkLine> {
     );
   }
 }
+
+/// Menü satırı (Profil, Ayarlar): ikon kutusu, başlık, açıklama, chevron.
+@immutable
+class MenuItem {
+  /// Satır.
+  const new({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  /// İkon.
+  final IconData icon;
+
+  /// "İşletme bilgileri".
+  final String title;
+
+  /// "Ad, tür, adres".
+  final String subtitle;
+
+  /// Dokununca.
+  final VoidCallback onTap;
+}
+
+/// Beyaz kartta alt alta menü satırları; aralarında ince çizgi.
+class MenuGroup extends StatelessWidget {
+  /// Grup.
+  const new({required this.items, super.key});
+
+  /// Satırlar.
+  final List<MenuItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return SurfaceCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (final (index, item) in items.indexed) ...[
+            if (index > 0) Divider(height: 1, color: r.cizgi),
+            InkWell(
+              onTap: item.onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: OmvilaBosluk.bosluk4,
+                  vertical: OmvilaBosluk.bosluk3,
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 38,
+                      height: 38,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: r.zeminIkincil,
+                        borderRadius: BorderRadius.circular(OmvilaKose.koseSm),
+                      ),
+                      child: Icon(item.icon, size: 18, color: r.metin),
+                    ),
+                    const SizedBox(width: OmvilaBosluk.bosluk3),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.title,
+                            style: OmvilaYazi.govdeGuclu.copyWith(
+                              color: r.metin,
+                            ),
+                          ),
+                          Text(
+                            item.subtitle,
+                            style: OmvilaYazi.aciklama.copyWith(
+                              color: r.metinIkincil,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(LucideIcons.chevronRight, size: 18, color: r.metin),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
