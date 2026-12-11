@@ -445,7 +445,7 @@ export function generateDart(source: TokenSource, staffColors: readonly string[]
       'Boyutlar: dokunma alanı, kontrol yükseklikleri, çubuklar.',
       pxTokens(source.boyut?.tokens ?? []),
     ),
-    '/// Personel takvim rengi seçenekleri (panel personel-renk-*), hex; API\'de `Staff.calendarColor` olarak saklanır.',
+    "/// Personel takvim rengi seçenekleri (panel personel-renk-*), hex; API'de `Staff.calendarColor` olarak saklanır.",
     `const List<String> omvilaPersonelRenkleri = [${staffColors.map((c) => `'${c}'`).join(', ')}];`,
     '',
     ...motion(source),
