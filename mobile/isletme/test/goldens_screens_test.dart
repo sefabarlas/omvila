@@ -11,10 +11,13 @@ import 'package:omvila_isletme/features/new_appointment/data/booking_repository.
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
+import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
+import 'package:omvila_isletme/features/setup/data/business_repository.dart';
+import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
@@ -232,6 +235,33 @@ void main() {
       ),
     ],
     builder: (_) => const AppShell(location: '/profil', child: ProfileScreen()),
+  );
+
+  screenGoldenTest(
+    'Primim',
+    fileName: 'primim',
+    overrides: [
+      ...base(),
+      myCommissionProvider.overrideWith(
+        (ref) => MyCommissionSummary.fromJson(commissionJson()),
+      ),
+    ],
+    builder: (_) => const CommissionScreen(),
+  );
+
+  screenGoldenTest(
+    'İşletme bilgileri',
+    fileName: 'isletme_bilgileri',
+    overrides: [
+      ...base(),
+      businessInfoProvider.overrideWith(
+        (ref) => (
+          brand: Brand.fromJson(brandJson()),
+          branch: Branch.fromJson(branchJson()),
+        ),
+      ),
+    ],
+    builder: (_) => const BusinessInfoScreen(),
   );
 
   screenGoldenTest(

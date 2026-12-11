@@ -51,7 +51,7 @@ abstract final class Routes {
   /// Bildirimler.
   static const notifications = '/bildirimler';
 
-  /// Profil (Primim dahil).
+  /// Menü.
   static const profile = '/profil';
 
   /// Ayarlar (Ayarlar): bildirim ayarları ve tema.
@@ -59,6 +59,15 @@ abstract final class Routes {
 
   /// Profilim (kendi fotoğrafı, adı, unvanı; T-160).
   static const myProfile = '/profil/profilim';
+
+  /// Primim (Menü'deki prim kutuları).
+  static const commission = '/profil/primim';
+
+  /// İşletme bilgileri (IsletmeBilgileri).
+  static const businessInfo = '/profil/isletme-bilgileri';
+
+  /// Çalışma saatleri ve özel günler (CalismaSaatleri).
+  static const workingHours = '/profil/calisma-saatleri';
 
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';

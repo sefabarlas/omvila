@@ -15,12 +15,14 @@ import 'package:omvila_isletme/features/customers/presentation/customers_screen.
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/reschedule_screen.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
+import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
@@ -113,6 +115,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             CustomerCardScreen(customerId: state.pathParameters['id']!),
       ),
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: Routes.businessInfo,
+        builder: (_, _) => const BusinessInfoScreen(),
+      ),
+      GoRoute(
+        path: Routes.commission,
+        builder: (_, _) => const CommissionScreen(),
+      ),
       GoRoute(
         path: Routes.myProfile,
         builder: (_, _) => const MyProfileScreen(),
