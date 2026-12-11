@@ -205,6 +205,15 @@ lib/src/model/device_registration.dart
 lib/src/model/display_status.dart
 lib/src/model/error_code.dart
 lib/src/model/gallery_photo.dart
+lib/src/model/gift_voucher_cancel_request.dart
+lib/src/model/gift_voucher_detail.dart
+lib/src/model/gift_voucher_list_summary.dart
+lib/src/model/gift_voucher_page.dart
+lib/src/model/gift_voucher_redemption_request.dart
+lib/src/model/gift_voucher_redemption_view.dart
+lib/src/model/gift_voucher_sale_request.dart
+lib/src/model/gift_voucher_status.dart
+lib/src/model/gift_voucher_summary.dart
 lib/src/model/google_calendar_callback_request.dart
 lib/src/model/google_calendar_connect_url.dart
 lib/src/model/google_calendar_connection.dart

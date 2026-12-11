@@ -139,6 +139,14 @@ import 'package:omvila_api/src/model/deposit_rule.dart';
 import 'package:omvila_api/src/model/deposit_view.dart';
 import 'package:omvila_api/src/model/device_registration.dart';
 import 'package:omvila_api/src/model/gallery_photo.dart';
+import 'package:omvila_api/src/model/gift_voucher_cancel_request.dart';
+import 'package:omvila_api/src/model/gift_voucher_detail.dart';
+import 'package:omvila_api/src/model/gift_voucher_list_summary.dart';
+import 'package:omvila_api/src/model/gift_voucher_page.dart';
+import 'package:omvila_api/src/model/gift_voucher_redemption_request.dart';
+import 'package:omvila_api/src/model/gift_voucher_redemption_view.dart';
+import 'package:omvila_api/src/model/gift_voucher_sale_request.dart';
+import 'package:omvila_api/src/model/gift_voucher_summary.dart';
 import 'package:omvila_api/src/model/google_calendar_callback_request.dart';
 import 'package:omvila_api/src/model/google_calendar_connect_url.dart';
 import 'package:omvila_api/src/model/google_calendar_connection.dart';
@@ -727,6 +735,25 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'GalleryPhoto':
           return GalleryPhoto.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherCancelRequest':
+          return GiftVoucherCancelRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherDetail':
+          return GiftVoucherDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherListSummary':
+          return GiftVoucherListSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherPage':
+          return GiftVoucherPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherRedemptionRequest':
+          return GiftVoucherRedemptionRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherRedemptionView':
+          return GiftVoucherRedemptionView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherSaleRequest':
+          return GiftVoucherSaleRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'GiftVoucherStatus':
+          
+          
+        case 'GiftVoucherSummary':
+          return GiftVoucherSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GoogleCalendarCallbackRequest':
           return GoogleCalendarCallbackRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GoogleCalendarConnectUrl':

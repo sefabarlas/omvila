@@ -31,6 +31,8 @@ export const errorMessages: Record<ErrorCode, string> = {
     'Ödemelerin toplamı alınacak tutarla aynı olmalı. Tutarları kontrol edin.',
   package_session_unavailable:
     'Bu paketten seans düşülemiyor. Paketin süresini ve kalan seansını kontrol edin.',
+  gift_voucher_unavailable:
+    'Bu hediye çeki kullanılamıyor. Çekin bakiyesini ve son gününü kontrol edin.',
   loyalty_reward_unavailable:
     'Bu hediye hakkı kullanılamıyor. Hakkın hizmetini ve geçerliliğini kontrol edin.',
   cash_day_already_closed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',

@@ -330,5 +330,6 @@ const _$PaymentMethodEnumMap = {
   PaymentMethod.transfer: 'Transfer',
   PaymentMethod.packageRedemption: 'PackageRedemption',
   PaymentMethod.loyaltyReward: 'LoyaltyReward',
+  PaymentMethod.giftVoucher: 'GiftVoucher',
   PaymentMethod.unknownDefaultOpenApi: 'unknown_default_open_api',
 };
