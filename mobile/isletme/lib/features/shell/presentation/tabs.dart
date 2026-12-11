@@ -30,6 +30,9 @@ abstract final class Routes {
   /// SMS kodu.
   static const loginCode = '/giris/kod';
 
+  /// Kayıt (işletmenizi oluşturun).
+  static const signup = '/giris/kayit';
+
   /// Bildirim izni.
   static const notificationPermission = '/bildirim-izni';
 
@@ -48,7 +51,7 @@ abstract final class Routes {
   /// Bildirimler.
   static const notifications = '/bildirimler';
 
-  /// Profil (Primim dahil).
+  /// Menü.
   static const profile = '/profil';
 
   /// Ayarlar (Ayarlar): bildirim ayarları ve tema.
@@ -56,6 +59,12 @@ abstract final class Routes {
 
   /// Profilim (kendi fotoğrafı, adı, unvanı; T-160).
   static const myProfile = '/profil/profilim';
+
+  /// Primim (Menü'deki prim kutuları).
+  static const commission = '/profil/primim';
+
+  /// İşletme bilgileri (IsletmeBilgileri).
+  static const businessInfo = '/profil/isletme-bilgileri';
 
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
@@ -79,8 +88,9 @@ abstract final class Routes {
 
 /// Rol ve izne göre sekmeler (mobile/isletme/AGENTS.md, roller-yetkiler.md §
 /// Menü görünürlüğü, teslim-notlari.md § Rol farkı). Yönetici ve sahip:
-/// Bugün, Takvim, Müşteriler, Bildirimler, Profil. Personel: Bugün, Takvimim,
-/// Müşteriler, Kapıda sıra, Profil (Primim Profil'de; T-107).
+/// Bugün, Takvim, Müşteriler, Bildirimler, Menü. Personel: Bugün, Takvimim,
+/// Müşteriler, Kapıda sıra, Menü (Primim Menü'de; T-107; Menü eski Profil,
+/// Dilim 10 S-30).
 List<AppTab> tabsFor(ManageSession session) => [
   const AppTab(Routes.today, 'Bugün', LucideIcons.house),
   if (session.can('calendar.view'))
@@ -96,5 +106,5 @@ List<AppTab> tabsFor(ManageSession session) => [
       const AppTab(Routes.walkIns, 'Kapıda sıra', LucideIcons.listOrdered),
   ] else
     const AppTab(Routes.notifications, 'Bildirimler', LucideIcons.bell),
-  const AppTab(Routes.profile, 'Profil', LucideIcons.user),
+  const AppTab(Routes.profile, 'Menü', LucideIcons.menu),
 ];

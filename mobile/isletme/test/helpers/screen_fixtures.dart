@@ -431,3 +431,26 @@ Map<String, Object?> staffDetailJson({
   'workingHours': <Object?>[],
   'version': version,
 };
+
+/// Şube (manageGetBranch).
+Map<String, Object?> branchJson({
+  String version = '4',
+  String name = 'Kadıköy',
+  String? phone = '+902164187705',
+}) => {
+  'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'name': name,
+  'slug': 'kadikoy',
+  'addressLine': 'Moda Cad. 42',
+  'district': 'Kadıköy',
+  'city': 'İstanbul',
+  'postalCode': '34710',
+  'latitude': 40.98,
+  'longitude': 29.03,
+  'phone': phone,
+  'email': null,
+  'timeZone': 'Europe/Istanbul',
+  'slotIntervalMinutes': 15,
+  'isActive': true,
+  'version': version,
+};

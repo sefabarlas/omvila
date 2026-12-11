@@ -2,12 +2,13 @@
 """Yasal metin sürümleri eşleşmesi (T-156).
 
 Sunucu kayıtta istemcinin gönderdiği aydınlatma metni sürümünü yürürlüktekiyle karşılaştırır; koşul kabulünü yürürlükteki
-koşul sürümüyle kaydeder. Bu sürümler dört yerde yazılıdır ve biri unutulursa salon kaydı 400 ile düşer veya kayda
+koşul sürümüyle kaydeder. Bu sürümler beş yerde yazılıdır ve biri unutulursa salon kaydı 400 ile düşer veya kayda
 yayımlanmamış bir sürüm geçer:
 
 - api/src/Omvila.Host/appsettings.json "Legal" (TermsOfUseVersion, PrivacyNoticeVersion)
 - web/tanitim/content/kullanim-kosullari.json ve kvkk.json "version" (yayımlanan metin)
 - web/salon-panel/src/app/config.ts privacyNoticeVersion (kayıt isteği)
+- mobile/isletme/lib/app/providers.dart privacyNoticeVersion (uygulamadan kayıt, Dilim 10)
 
 Hepsi aynı değilse farkları yazar ve 1 ile çıkar.
 """
@@ -29,6 +30,9 @@ def main() -> int:
     config = (ROOT / "web/salon-panel/src/app/config.ts").read_text(encoding="utf-8")
     match = re.search(r"privacyNoticeVersion\s*=\s*'([^']+)'", config)
     panel = match.group(1) if match else None
+    providers = (ROOT / "mobile/isletme/lib/app/providers.dart").read_text(encoding="utf-8")
+    match = re.search(r"privacyNoticeVersion\s*=\s*'([^']+)'", providers)
+    mobile = match.group(1) if match else None
 
     groups = {
         "Kullanım koşulları": {
@@ -39,6 +43,7 @@ def main() -> int:
             "appsettings.json Legal:PrivacyNoticeVersion": legal.get("PrivacyNoticeVersion"),
             "web/tanitim/content/kvkk.json version": notice_page,
             "web/salon-panel/src/app/config.ts privacyNoticeVersion": panel,
+            "mobile/isletme/lib/app/providers.dart privacyNoticeVersion": mobile,
         },
     }
 
