@@ -103,12 +103,12 @@ class ManageCompleteRequest {
 
 
 
-      /// \"Satan personel · ürün primi\"; verilmezse randevunun ilk kalemindeki personel
+      /// \"Satan personel · ürün primi\"; gönderilmezse randevunun ilk kalemindeki personel
   @JsonKey(
     
     name: r'productSellerStaffId',
     required: false,
-    includeIfNull: true,
+    includeIfNull: false,
   )
 
 
@@ -134,7 +134,7 @@ class ManageCompleteRequest {
         (loyaltyRewardRedemption == null ? 0 : loyaltyRewardRedemption.hashCode) +
         giftVoucherRedemptions.hashCode +
         productLines.hashCode +
-        (productSellerStaffId == null ? 0 : productSellerStaffId.hashCode);
+        productSellerStaffId.hashCode;
 
   factory ManageCompleteRequest.fromJson(Map<String, dynamic> json) => _$ManageCompleteRequestFromJson(json);
 

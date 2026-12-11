@@ -7303,9 +7303,9 @@ export interface components {
             productLines?: components["schemas"]["ProductLineRequest"][];
             /**
              * Format: uuid
-             * @description "Satan personel · ürün primi"; verilmezse randevunun ilk kalemindeki personel
+             * @description "Satan personel · ürün primi"; gönderilmezse randevunun ilk kalemindeki personel
              */
-            productSellerStaffId?: string | null;
+            productSellerStaffId?: string;
         };
         /** @description Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur) */
         LoyaltyRewardRedemptionRequest: {
