@@ -50,10 +50,10 @@ void main() {
     expect(find.text('Toplam'), findsOneWidget);
     expect(find.text('Pınar Yalçın'), findsOneWidget);
 
-    // Profil → Profilim (manageGetMyProfile, T-160).
+    // Menü → Profilim (manageGetMyProfile, T-160).
     await tester.tap(find.byTooltip('Geri'));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel(RegExp(r'^Profil(,|$)')));
+    await tester.tap(find.bySemanticsLabel(RegExp(r'^Menü(,|$)')));
     await settleNetwork(
       tester,
       until: find.bySemanticsLabel(RegExp('^Profilim')),
