@@ -1,18 +1,18 @@
 # Dilim 10: Salon yönetimi OMVILA İşletme'de (A8)
 
 ## Durum
-Taslak. Ürün sahibi onayı ve varsayımların (S-29…S-32) onayı bekleniyor; onaydan sonra tasarıma geçilir. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
+Onaylandı (ürün sahibi, 11 Aralık 2026; S-29…S-32). Parça 1 tasarımda. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
 
 ## Amaç
 Bilgisayarı olmayan bir salon OMVILA'yı yalnız telefonla kurabilir ve yönetebilir. Bugün OMVILA İşletme günü yürütür (randevu, onay, kapora, ödeme, sıra, müşteri). Salonu kurmak (kayıt, saatler, hizmetler, personel, IBAN) ve yönetmek (kasa, paket, rapor, abonelik) yalnız salon panelindedir. Panelin en dar kırılımı da tablettir (899 px). Bilgisayarı olmayan salon bu yüzden hesap bile açamıyor. Bu dilim, panelde yapılan işlerin sık kullanılanlarını uygulamaya taşır.
 
-## Yaklaşım (varsayım S-29)
+## Yaklaşım (S-29)
 - **Ekranlar Flutter'da yerel olarak yapılır.** Salon paneli telefona uyarlanmaz; uygulamada paneli gösteren WebView yoktur. Gerekçe: uygulama zaten aynı `/api/v1/manage` uçlarını ve `session.permissions` izinlerini kullanıyor. Push, oturum, kamera, galeri, paylaşma ve tema uygulamada hazır. WebView'da ikinci giriş, ayrı görünüm ve geri tuşu sorunları çıkar.
 - **Yeni uç yok.** Bu dilimdeki ekranların uçları sözleşmede var (aşağıda). Uygulamaya özgü bir ihtiyaç çıkarsa önce sözleşmeye eklenir.
 - **Panel yerinde kalır.** Panel ve uygulama aynı veriyi gösterir; biri ötekinin yerini almaz. Kurallar (yetki, doğrulama, süre, plan sınırı) backend'dedir ve iki istemcide aynıdır.
 - **Görünüm uygulamanın tasarım sistemidir** ([mobil](../../design/tasarim-sistemleri/mobil/README.md)). Panel ekranları birebir küçültülmez: tablolar listeye, yan paneller tam ekran sayfaya veya alt sayfaya, çok sütunlu formlar adım adım akışa dönüşür.
 
-## Gezinme (varsayım S-30)
+## Gezinme (S-30)
 Beş sekme (Bugün, Takvim, Müşteriler, Bildirimler, Profil) kalır. **Profil sekmesi "Menü" olur:** üstte kişi başlığı (Profilim'i açar) ve primim kartı yine durur, altında izinle görünen bölümler gelir:
 - **İşletme:** Kasa, Paketler, Hediye çekleri, Bekleme listesi, Değerlendirmeler, Raporlar.
 - **Kurulum:** Hizmetler, Personel, Çalışma saatleri, Rezervasyon sayfası, Kapora ve IBAN, Randevu kuralları, Sadakat kartı.
@@ -52,7 +52,7 @@ Satırların görünürlüğü [roller-yetkiler.md § Menü görünürlüğü](.
 - **SMS ve kontör:** kalan kontör, kontör alma (havale), SMS gönderen adı başvurusu, marka bildirim ayarları (`manageGetSmsOverview`, `manageListCreditPackages`, `managePurchaseCredits`, `manageRequestSmsSender`, `manageGetNotificationSettings`, `manageUpdateNotificationSettings`).
 - **Sadakat kartı ve personele ek yetkiler:** `manageGetLoyaltyProgram`, `manageUpdateLoyaltyProgram`, `manageGetStaffPermissionSettings`, `manageUpdateStaffPermissionSettings`.
 
-### Kapsam dışı (webde kalır; varsayım S-31)
+### Kapsam dışı (webde kalır; S-31)
 CSV içe ve dışa aktarma, müşteri birleştirme, KVKK silme talebi, veri dışa aktarma ve saklama süresi, Google Takvim bağlantısı, rol matrisinin görüntülenmesi, ikinci şube ekleme. Bunlar seyrek yapılır ve büyük ekran ister. Uygulamada ilgili yerde "Bu işlem salon panelinden yapılır" notu ve panel bağlantısı gösterilir. Panel bu sayfalarda telefon tarayıcısında okunur ve kullanılabilir olmalıdır (en az 375 px). Bu, panelin geri kalanını telefona uyarlamak anlamına gelmez.
 
 Ödeme alınmaz (kural 1): kasa, paket ve hediye çeki ekranları yalnız kayıt tutar. Abonelikte kart akışı T-06'ya bağlıdır ve bu dilime girmez.
