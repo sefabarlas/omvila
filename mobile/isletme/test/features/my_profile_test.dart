@@ -458,6 +458,11 @@ void main() {
 
     Future<Harness> openSettings(WidgetTester tester) async {
       final h = await openProfile(tester, session: logoSession);
+      await tester.scrollUntilVisible(
+        find.text('Ayarlar'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       return h;
@@ -531,6 +536,11 @@ void main() {
       Map<String, Object?>? session,
     }) async {
       final h = await openProfile(tester, session: session);
+      await tester.scrollUntilVisible(
+        find.text('Ayarlar'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       return h;
