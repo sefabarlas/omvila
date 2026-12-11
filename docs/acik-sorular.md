@@ -36,6 +36,10 @@ Durum: 🟡 varsayımla ilerlendi · 🔴 karar bekliyor (iş başlamadan) · �
 | S-26 | Şube ekle bilgi kutusu ("Aboneliğinize 1 ek şube eklenir") plan verisi ister | ✅ Geçersiz, kapatıldı (Dilim 1 geçici hâli; plan verisi Dilim 6'da geldi). Kullanıcı onayı 2026-12-06 | 1 |
 | S-27 | Personel takvim rengi: sözleşme hex saklıyor, arayüzde sabit hex yasak | ✅ Seçenekler token paletinden üretilir; hex yalnız veri olarak saklanır, bileşen kodunda hex geçmez. Kullanıcı onayı 2026-12-06 | 1 |
 | S-28 | Müşteri fotoğrafı tutulabilir mi? (ürün sahibi isteği, 6 Aralık 2026; yol-haritasi.md C8) | **Ürün sahibi kararı, 8 Ara 2026:** önce/sonra çalışma fotoğrafı reddedildi (sağlık verisine kayar, kural 4). 🔴 Profil resmi ertelendi; hukuk görüşü (H-02) gelince yeniden değerlendirilir. O zamana kadar guvenlik-kvkk.md'de "tutulmayan veri" | v2 |
+| S-29 | Panelin işleri telefona nasıl taşınır? (ürün sahibi isteği, 11 Aralık 2026: "çoğu salonda bilgisayar yok") | Varsayım: OMVILA İşletme'de yerel Flutter ekranları; salon paneli telefona uyarlanmaz, uygulamada WebView yok. Uçlar ve izinler panelle aynı, yeni uç gerekmez. Onay bekliyor | 10 |
+| S-30 | Yeni işler uygulamada nereye girer? | Varsayım: beş sekme kalır, Profil sekmesi "Menü" olur (üstte kişi başlığı ve primim, altında izinle görünen İşletme, Kurulum ve Hesap bölümleri). Kesin düzen tasarımda. Onay bekliyor | 10 |
+| S-31 | Hangi işler yalnız webde kalır? | Varsayım: CSV içe ve dışa aktarma, müşteri birleştirme, KVKK silme talebi, veri dışa aktarma ve saklama süresi, Google Takvim, rol matrisi görüntüleme, ikinci şube ekleme. Uygulamada "Bu işlem salon panelinden yapılır" notu ve bağlantı; panelin bu sayfaları 375 px'te kullanılabilir olur. Onay bekliyor | 10 |
+| S-32 | Telefonla kayıt ve kurulum canlıya çıkış koşulu mu? | Varsayım: evet. Bilgisayarı olmayan salon bugün hesap açamıyor; Dilim 10 Parça 1 canlıya çıkıştan önce, Parça 2 ve 3 sonra. Onay bekliyor | 10 |
 
 ## Teknik
 
