@@ -29,7 +29,7 @@ void main() {
     bool settle = true,
   }) => openTab(
     tester,
-    'Profil',
+    'Menü',
     session: session,
     settle: settle,
     setup: (api) => api

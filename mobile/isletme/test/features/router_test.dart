@@ -123,14 +123,14 @@ void main() {
       'Takvim',
       'Müşteriler',
       'Bildirimler',
-      'Profil',
+      'Menü',
     ]);
     expect(tabsFor(session(staffSessionJson)).map((t) => t.label), [
       'Bugün',
       'Takvimim',
       'Müşteriler',
       'Kapıda sıra',
-      'Profil',
+      'Menü',
     ]);
   });
 

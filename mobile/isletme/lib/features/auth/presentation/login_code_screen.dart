@@ -6,6 +6,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/auth/presentation/signup_screen.dart';
+import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Kod ekranına geçen bilgi: girilen numara (yeniden gönderim için) ve
@@ -13,17 +15,29 @@ import 'package:omvila_ui/omvila_ui.dart';
 @immutable
 class OtpStep {
   /// Adım.
-  const new({required this.phoneE164, required this.challenge});
+  const new({
+    required this.phoneE164,
+    required this.challenge,
+    this.signup,
+    this.idempotencyKey,
+  });
 
   /// E.164 numara.
   final String phoneE164;
 
   /// `manageRequestOtp` yanıtı.
   final OtpChallengeResponse challenge;
+
+  /// Kayıt (Kayit 2/2): kod doğrulanınca işletme oluşur; null ise giriş.
+  final SignupDraft? signup;
+
+  /// Kaydın tekrar anahtarı (Kayit ekranında bir kez üretilir).
+  final String? idempotencyKey;
 }
 
-/// SMS kodu (GirisKod). Yeniden gönderim süresi sunucunun
-/// `resendAfterSeconds` değerinden geri sayılır (sabit süre yok).
+/// SMS kodu (GirisKod; kayıtta da). Yeniden gönderim süresi sunucunun
+/// `resendAfterSeconds` değerinden geri sayılır (sabit süre yok). Girişte
+/// hesap yoksa kayıt ekranı doğrulanmış numarayla açılır (Dilim 10).
 class LoginCodeScreen extends ConsumerStatefulWidget {
   /// Kod ekranı.
   const new({required this.step, super.key});
@@ -77,16 +91,33 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
       _busy = true;
       _error = null;
     });
+    final auth = ref.read(authControllerProvider.notifier);
+    final signup = widget.step.signup;
     try {
-      await ref
-          .read(authControllerProvider.notifier)
-          .verifyOtp(otpId: _challenge.otpId, code: _code.text);
+      try {
+        // Kayıtta numara zaten kayıtlıysa işletme açılmaz, girilir.
+        await auth.verifyOtp(otpId: _challenge.otpId, code: _code.text);
+      } on NoAccountException catch (e) {
+        if (signup == null) {
+          if (mounted) {
+            context.pushReplacement(
+              Routes.signup,
+              extra: VerifiedPhone(
+                signupToken: e.signupToken,
+                phoneMasked: _challenge.phoneMasked,
+              ),
+            );
+          }
+          return;
+        }
+
+        await auth.signup(
+          signupToken: e.signupToken,
+          draft: signup,
+          idempotencyKey: widget.step.idempotencyKey ?? newIdempotencyKey(),
+        );
+      }
       // Yönlendirme oturum değişince router'dan gelir.
-    } on NoAccountException {
-      _fail(
-        'Bu numarayla kayıtlı bir işletme hesabı yok. İşletme sahibiniz '
-        'sizi personel olarak eklemeli.',
-      );
     } on ApiProblem catch (e) {
       _fail(errorMessage(e.code));
     }
@@ -106,7 +137,12 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     try {
       final challenge = await ref
           .read(authControllerProvider.notifier)
-          .requestOtp(widget.step.phoneE164);
+          .requestOtp(
+            widget.step.phoneE164,
+            purpose: widget.step.signup == null
+                ? ManageOtpRequestPurposeEnum.login
+                : ManageOtpRequestPurposeEnum.signup,
+          );
       setState(() {
         _challenge = challenge;
         _code.clear();
@@ -123,6 +159,7 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
     final error = _error;
     final minutes = _resendIn ~/ 60;
     final seconds = (_resendIn % 60).toString().padLeft(2, '0');
+    final signup = widget.step.signup != null;
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -190,11 +227,13 @@ class _LoginCodeScreenState extends ConsumerState<LoginCodeScreen> {
                 ),
               ),
               OmvilaButon(
-                etiket: 'Giriş yap',
+                etiket: signup ? 'İşletmeyi oluştur' : 'Giriş yap',
                 boyut: OmvilaButonBoyutu.lg,
                 tamGenislik: true,
                 yukleniyor: _busy,
-                yukleniyorEtiketi: 'Giriş yapılıyor…',
+                yukleniyorEtiketi: signup
+                    ? 'Oluşturuluyor…'
+                    : 'Giriş yapılıyor…',
                 onPressed: _code.text.length == 6 && !_busy ? _verify : null,
               ),
               const SizedBox(height: OmvilaBosluk.bosluk3),

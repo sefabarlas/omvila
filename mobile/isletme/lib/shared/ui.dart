@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -559,4 +560,64 @@ class _DashedBorderPainter extends CustomPainter {
       old.color != color ||
       old.background != background ||
       old.radius != radius;
+}
+
+/// Satır içi bağlantı ("Zaten hesabınız var mı? Giriş yapın"); büyük yazıda
+/// cümle gibi kırılır.
+class LinkLine extends StatefulWidget {
+  /// Satır.
+  const new({
+    required this.lead,
+    required this.link,
+    required this.onTap,
+    super.key,
+  });
+
+  /// Bağlantıdan önceki metin.
+  final String lead;
+
+  /// Bağlantı metni.
+  final String link;
+
+  /// Dokununca.
+  final VoidCallback onTap;
+
+  @override
+  State<LinkLine> createState() => _LinkLineState();
+}
+
+class _LinkLineState extends State<LinkLine> {
+  late final _recognizer = TapGestureRecognizer()..onTap = () => widget.onTap();
+
+  @override
+  void dispose() {
+    _recognizer.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: OmvilaBosluk.bosluk2),
+      child: Text.rich(
+        TextSpan(
+          style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+          children: [
+            TextSpan(text: widget.lead),
+            TextSpan(
+              text: widget.link,
+              recognizer: _recognizer,
+              style: TextStyle(
+                color: r.metinMarka,
+                fontWeight: FontWeight.w700,
+                decoration: TextDecoration.underline,
+              ),
+            ),
+          ],
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
 }
