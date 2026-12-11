@@ -67,6 +67,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TekrarIptal](ekranlar/salon-paneli/TekrarIptal.png) | Tekrarlayan randevu iptali | 2 | manageCancelAppointment | ✓ |
 | [OdemeAl](ekranlar/salon-paneli/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
 | [OdemeAlHediye](ekranlar/salon-paneli/OdemeAlHediye.png) | Tamamla ve ödeme al: sadakat hediyesi kullan, hediye satırı 0 ₺ (yol haritası C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
+| [OdemeAlHediyeCeki](ekranlar/salon-paneli/OdemeAlHediyeCeki.png) | Tamamla ve ödeme al: hediye çekiyle öde (kod, kalan bakiye, son gün; C4) | 9 (C4) | manageLookupGiftVoucher, manageCompleteAppointment | ✓ |
 | [KapidaSira](ekranlar/salon-paneli/KapidaSira.png) | Kapıda sıra | 5 | manageListWalkIns, manageStartWalkIn | ✓ |
 | [KapidaSiraBos](ekranlar/salon-paneli/KapidaSiraBos.png) | Kapıda sıra boş | 5 | — | ✓ |
 | [Musteriler](ekranlar/salon-paneli/Musteriler.png) | Müşteri listesi | 2 | manageListCustomers | ✓ |
@@ -87,8 +88,14 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusteriSmsKontorAz](ekranlar/salon-paneli/MusteriSmsKontorAz.png) | SMS gönder: kontör az, gönder pasif | 5 (T-140) | manageGetCustomerSmsOptions | ✓ |
 | [BeklemeListesi](ekranlar/salon-paneli/BeklemeListesi.png) | Bekleme listesi | 5 | manageListWaitlist, manageOfferSlot | ✓ |
 | [BeklemeListesiBos](ekranlar/salon-paneli/BeklemeListesiBos.png) | Bekleme listesi boş | 5 | — | ✓ |
-| [Kasa](ekranlar/salon-paneli/Kasa.png) | Kasa ve sayım | 5 | manageGetCashDay, manageCloseCashDay | ✓ |
+| [Kasa](ekranlar/salon-paneli/Kasa.png) | Kasa ve sayım (Hediye çekleri düğmesi C4) | 5 | manageGetCashDay, manageCloseCashDay | ✓ |
 | [KasaBos](ekranlar/salon-paneli/KasaBos.png) | Kasa boş | 5 | — | ✓ |
+| [KasaHediyeCeki](ekranlar/salon-paneli/KasaHediyeCeki.png) | Kasa: hediye çeki satışı ve çekle ödenen randevu (tahsilata girmez; C4) | 9 (C4) | manageGetCashDay | ✓ |
+| [HediyeCekleri](ekranlar/salon-paneli/HediyeCekleri.png) | Kasa › Hediye çekleri: özet, durum süzgeci, kod arama, liste (C4) | 9 (C4) | manageListGiftVouchers | ✓ |
+| [HediyeCekleriBos](ekranlar/salon-paneli/HediyeCekleriBos.png) | Hediye çeki yok | 9 (C4) | — | ✓ |
+| [HediyeCekiSat](ekranlar/salon-paneli/HediyeCekiSat.png) | Hediye çeki sat: tutar, geçerlilik, müşteri (isteğe bağlı), ödeme yöntemi (C4) | 9 (C4) | manageSellGiftVoucher | ✓ |
+| [HediyeCekiOlustu](ekranlar/salon-paneli/HediyeCekiOlustu.png) | Hediye çeki hazır: kod, tutar, son gün, kodu kopyala (C4) | 9 (C4) | manageSellGiftVoucher | ✓ |
+| [HediyeCekiDetay](ekranlar/salon-paneli/HediyeCekiDetay.png) | Hediye çeki ayrıntısı: bakiye, satış, kullanımlar, çeki iptal et (C4) | 9 (C4) | manageGetGiftVoucher, manageCancelGiftVoucher | ✓ |
 | [Degerlendirmeler](ekranlar/salon-paneli/Degerlendirmeler.png) | Değerlendirmeler, yanıt | 5 | manageListReviews, manageReplyReview | ✓ |
 | [DegerlendirmelerTumu](ekranlar/salon-paneli/DegerlendirmelerTumu.png) | Değerlendirmeler: tümü (yanıtlananlar dahil) | 5 | manageListReviews | ✓ |
 | [DegerlendirmelerBos](ekranlar/salon-paneli/DegerlendirmelerBos.png) | Değerlendirme yok | 5 | — | ✓ |

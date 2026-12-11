@@ -15,6 +15,11 @@ services:
     ports:
       - '127.0.0.1:8026:8025'
 
+  # Grafana yerelde 3300'de (3000 yerel geliştirmede rezervasyon/tanıtım).
+  grafana:
+    ports: !override
+      - '127.0.0.1:3300:3000'
+
   caddy:
     environment:
       CADDY_HTTP_PORT: 8080

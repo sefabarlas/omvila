@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using NodaTime;
+using Omvila.Infrastructure.Observability;
 
 namespace Omvila.Infrastructure.Jobs;
 
@@ -20,6 +21,7 @@ internal sealed partial class JobHostedService(
     IEnumerable<JobRegistration> registrations,
     IServiceProvider services,
     JobRunner runner,
+    IClock clock,
     ILogger<JobHostedService> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -66,6 +68,7 @@ internal sealed partial class JobHostedService(
             }
 
             schedules.Add((registration.JobType, interval.ToTimeSpan()));
+            OmvilaMetrics.JobScheduled(registration.JobType.Name, interval.ToTimeSpan(), clock.GetCurrentInstant());
         }
 
         return schedules;
