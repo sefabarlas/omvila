@@ -62,6 +62,7 @@ class OnboardingView extends ConsumerWidget {
             industry: industry,
             bookingUrl: bookingUrl,
             onWorkingHours: () => context.push(Routes.workingHours),
+            onServices: () => context.push(Routes.services),
             onShare: bookingUrl == null
                 ? null
                 : () async {
@@ -144,6 +145,7 @@ _StepView _stepView(
   required String? bookingUrl,
   required VoidCallback? onShare,
   required VoidCallback onWorkingHours,
+  required VoidCallback onServices,
 }) => switch (key) {
   OnboardingChecklistStepsInnerKeyEnum.businessCreated => (
     title: 'İşletmenizi oluşturun',
@@ -160,7 +162,7 @@ _StepView _stepView(
     detail: industry == null || industryLabels[industry] == null
         ? 'Türünüz için hazır liste önerdik · 5 dk'
         : '${industryLabels[industry]} için hazır liste önerdik · 5 dk',
-    onTap: null,
+    onTap: onServices,
   ),
   OnboardingChecklistStepsInnerKeyEnum.staff => (
     title: 'Ekibinizi ekleyin',

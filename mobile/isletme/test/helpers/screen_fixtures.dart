@@ -511,3 +511,119 @@ Map<String, Object?> overridesJson() => {
     },
   ],
 };
+
+const _sacId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8001';
+const _renkId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8002';
+const _bakimId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8003';
+
+/// Hizmet kategorileri (manageListServiceCategories).
+Map<String, Object?> categoriesJson() => {
+  'items': [
+    for (final (n, (id, name)) in const [
+      (_sacId, 'Saç'),
+      (_renkId, 'Renk'),
+      (_bakimId, 'Bakım'),
+    ].indexed)
+      {
+        'id': id,
+        'name': name,
+        'sortOrder': n,
+        'isActive': true,
+        'serviceCount': 2,
+      },
+  ],
+};
+
+Map<String, Object?> _catalogService(
+  int n,
+  String name,
+  String category,
+  int minutes,
+  int price, {
+  String display = 'Fixed',
+  Map<String, Object?> deposit = const {'mode': 'Inherit'},
+  bool staged = false,
+  bool online = true,
+}) => {
+  'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f81${n.toString().padLeft(2, '0')}',
+  'categoryId': category,
+  'name': name,
+  'durationMinutes': minutes,
+  'price': {'amountMinor': price, 'currency': 'TRY'},
+  'priceDisplay': display,
+  'bufferBeforeMinutes': 0,
+  'bufferAfterMinutes': 0,
+  'deposit': deposit,
+  'isOnlineBookable': online,
+  'isActive': true,
+  'stages': [
+    if (staged) ...[
+      {'name': 'Uygulama', 'durationMinutes': 45, 'staffBusy': true},
+      {'name': 'Bekleme', 'durationMinutes': 40, 'staffBusy': false},
+      {'name': 'Yıkama ve fön', 'durationMinutes': 35, 'staffBusy': true},
+    ],
+  ],
+  'staffIds': <String>[],
+  'version': 'v1',
+};
+
+/// Hizmetler ekranı (manageListServices, şube fiyatlarıyla).
+Map<String, Object?> catalogServicesJson() => {
+  'items': [
+    _catalogService(1, 'Saç kesimi', _sacId, 45, 45000),
+    _catalogService(2, 'Fön', _sacId, 30, 19000),
+    _catalogService(
+      3,
+      'Boya',
+      _renkId,
+      120,
+      125000,
+      display: 'StartingFrom',
+      staged: true,
+    ),
+    _catalogService(
+      4,
+      'Balyaj',
+      _renkId,
+      180,
+      280000,
+      display: 'StartingFrom',
+      deposit: {'mode': 'Always', 'percent': 30},
+    ),
+    _catalogService(
+      5,
+      'Keratin',
+      _bakimId,
+      150,
+      240000,
+      deposit: {
+        'mode': 'Always',
+        'amount': {'amountMinor': 30000, 'currency': 'TRY'},
+      },
+    ),
+    _catalogService(6, 'Gelin başı', _sacId, 180, 0, online: false),
+  ],
+};
+
+/// Kuaför hazır listesi (manageListServiceTemplates).
+Map<String, Object?> templatesJson() => {
+  'items': [
+    for (final (n, (category, name, minutes)) in const [
+      ('Saç', 'Saç kesimi', 45),
+      ('Saç', 'Fön', 30),
+      ('Saç', 'Topuz', 60),
+      ('Renk', 'Boya', 120),
+      ('Renk', 'Balyaj', 180),
+      ('Renk', 'Dip boya', 90),
+      ('Bakım', 'Keratin', 150),
+      ('Bakım', 'Saç bakımı', 45),
+    ].indexed)
+      {
+        'id':
+            '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f82${n.toString().padLeft(2, '0')}',
+        'categoryName': category,
+        'name': name,
+        'defaultDurationMinutes': minutes,
+      },
+  ],
+};

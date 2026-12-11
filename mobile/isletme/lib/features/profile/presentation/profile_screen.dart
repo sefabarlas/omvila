@@ -50,6 +50,7 @@ class ProfileScreen extends ConsumerWidget {
         : null;
     final myProfile = ref.watch(myProfileProvider).value;
     final canManage = session.can('settings.manage');
+    final canManageServices = session.can('service.manage');
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
@@ -103,6 +104,13 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle: 'Haftalık saatler ve özel günler',
                     onTap: () => context.push(Routes.workingHours),
                   ),
+                  if (canManageServices)
+                    MenuItem(
+                      icon: LucideIcons.tag,
+                      title: 'Hizmetler',
+                      subtitle: 'Süre, fiyat ve kategoriler',
+                      onTap: () => context.push(Routes.services),
+                    ),
                 ],
               ),
             ],
