@@ -10,6 +10,7 @@ import 'package:omvila_isletme/features/appointments/presentation/deposit_sheet.
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_code_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_screen.dart';
+import 'package:omvila_isletme/features/auth/presentation/signup_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_screen.dart';
 import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
@@ -29,7 +30,7 @@ import 'helpers/appointment_fixtures.dart';
 import 'helpers/fixtures.dart';
 import 'helpers/screen_golden.dart';
 
-// Kural: dilim-05 KK11 — ana ekranlar açık/koyu ve 1.3× yazı ölçeğinde
+// Kural: dilim-05 KK11, dilim-10 KK1 (Kayit) — ana ekranlar açık/koyu ve 1.3× yazı ölçeğinde
 // golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma için).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -63,6 +64,12 @@ void main() {
     'Giriş',
     fileName: 'giris',
     builder: (_) => const LoginScreen(),
+  );
+
+  screenGoldenTest(
+    'Kayıt',
+    fileName: 'kayit',
+    builder: (_) => const SignupScreen(),
   );
 
   screenGoldenTest(

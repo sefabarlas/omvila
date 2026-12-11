@@ -6,6 +6,7 @@ import 'package:omvila_isletme/features/appointments/presentation/appointment_de
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_code_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_screen.dart';
+import 'package:omvila_isletme/features/auth/presentation/signup_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_intro.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_screen.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
@@ -49,6 +50,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.login,
         builder: (_, _) => const LoginScreen(),
         routes: [
+          GoRoute(
+            path: 'kayit',
+            builder: (_, state) => SignupScreen(
+              verified: state.extra is VerifiedPhone
+                  ? state.extra! as VerifiedPhone
+                  : null,
+            ),
+          ),
           GoRoute(
             path: 'kod',
             builder: (_, state) =>

@@ -41,7 +41,7 @@ void main() {
     int profileStatus = 200,
   }) => openTab(
     tester,
-    'Profil',
+    'Menü',
     session: session,
     setup: (api) => api
       ..reply('GET', '/api/v1/manage/me/commission-summary', commissionJson())
