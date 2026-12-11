@@ -235,6 +235,7 @@ services:
       RANDEVU_HOST: ${RANDEVU_HOST:-r.omvila.com.tr}
       SITE_HOST: ${SITE_HOST:-omvila.com.tr}
       SITE_TLS: ${SITE_TLS:-}
+      GRAFANA_HOST: ${GRAFANA_HOST:-grafana.omvila.com.tr}
       API_URL: ${API_URL:-https://api.omvila.com.tr}
       ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL (Let's Encrypt bildirimleri)}
     volumes:
@@ -294,6 +295,9 @@ services:
       service: grafana
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD (Grafana yönetici parolası)}
+      # Kenardaki Caddy'den https://<GRAFANA_HOST> (Caddyfile); bağlantılar ve yönlendirmeler bu kökle.
+      GF_SERVER_DOMAIN: ${GRAFANA_HOST:-grafana.omvila.com.tr}
+      GF_SERVER_ROOT_URL: https://${GRAFANA_HOST:-grafana.omvila.com.tr}/
 
 # Sabit alt ağ: API yalnız bu ağdan gelen yönlendirme başlıklarına güvenir (test ortamının 172.30.0.0/24'ünden ayrı).
 networks:
