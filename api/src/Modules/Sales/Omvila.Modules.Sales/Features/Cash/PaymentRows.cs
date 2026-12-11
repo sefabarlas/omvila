@@ -11,7 +11,7 @@ namespace Omvila.Modules.Sales.Features.Cash;
 /// <summary>
 /// Tahsilat kayıtlarını sözleşme PaymentView satırına çevirir (Kasa tablosu ve müşteri kartı Ödemeler sekmesi). Müşteri adı
 /// Customers, randevu hizmetleri / başlangıcı / ilk personel Scheduling sözleşmesinden, paket satışında paket adı, toplam seans ve
-/// satan personel (Tenancy personel kartı) toplu okunur; döngüde sorgu yoktur.
+/// satan personel (Tenancy personel kartı), hediye çeki satışı ve kullanımında çek kodu toplu okunur; döngüde sorgu yoktur.
 /// Kasada ve kartta tam telefon dönmez, yalnız maskeli.
 /// </summary>
 internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customers, IAppointmentQueries appointments, ITenantQueries tenants)
@@ -50,7 +50,32 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
             brandId, [.. packages.Where(c => c.SoldByStaffId is not null).Select(c => c.SoldByStaffId!.Value).Distinct()], ct);
         var sold = packages.ToDictionary(
             c => c.Id, c => c with { SellerName = c.SoldByStaffId is { } s && sellers.TryGetValue(s, out var card) ? card.FullName : null });
-        return [.. payments.Select(p => Row(p, recordedAfterDayClose(p), withDeposit, contexts, names, sold))];
+        var vouchers = await VouchersAsync(brandId, payments, ct);
+        return [.. payments.Select(p => Row(p, recordedAfterDayClose(p), withDeposit, contexts, names, sold, vouchers))];
+    }
+
+    /// <summary>
+    /// Hediye çeki satırları (C4): satışta tahsis hedefi çektir, kullanımda (yöntem GiftVoucher) çek kullanım defterinden bulunur.
+    /// Anahtar tahsilat kimliğidir; değer çek kimliği ve kodu.
+    /// </summary>
+    private async Task<Dictionary<Guid, (Guid Id, string Code)>> VouchersAsync(Guid brandId, IReadOnlyList<Payment> payments, CancellationToken ct)
+    {
+        var sales = payments.Select(p => (Payment: p, Target: Target(p))).Where(x => x.Target?.TargetType == AllocationTargetType.GiftVoucher)
+            .ToDictionary(x => x.Payment.Id, x => x.Target!.TargetId);
+        var redemptionPaymentIds = payments.Where(p => p.Method == PaymentMethod.GiftVoucher).Select(p => p.Id).ToList();
+        if (sales.Count == 0 && redemptionPaymentIds.Count == 0)
+        {
+            return [];
+        }
+
+        var redeemed = await db.GiftVoucherRedemptions.AsNoTracking()
+            .Where(r => r.BrandId == brandId && redemptionPaymentIds.Contains(r.PaymentId))
+            .ToDictionaryAsync(r => r.PaymentId, r => r.GiftVoucherId, ct);
+        var voucherIds = sales.Values.Concat(redeemed.Values).Distinct().ToList();
+        var codes = await db.GiftVouchers.AsNoTracking().Where(v => v.BrandId == brandId && voucherIds.Contains(v.Id))
+            .ToDictionaryAsync(v => v.Id, v => v.Code, ct);
+        return sales.Concat(redeemed).Where(x => codes.ContainsKey(x.Value))
+            .ToDictionary(x => x.Key, x => (x.Value, codes[x.Value]));
     }
 
     /// <summary>v1'de bir tahsilat tek hedefe tahsis edilir; tahsissiz kayıt hedefsizdir.</summary>
@@ -62,12 +87,14 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
         List<Guid> withDeposit,
         IReadOnlyDictionary<Guid, AppointmentPaymentContext> contexts,
         IReadOnlyDictionary<Guid, CustomerDisplayInfo> names,
-        Dictionary<Guid, SoldPackage> sold)
+        Dictionary<Guid, SoldPackage> sold,
+        Dictionary<Guid, (Guid Id, string Code)> vouchers)
     {
         var target = Target(p);
         var currency = Enum.TryParse<Currency>(p.CurrencyCode, out var c) ? c : PlatformDefaults.DefaultCurrency;
-        // Paket satışı (T-95) ve ileride eklenen hedefler: randevu dışındaki her tahsis paket satırı olarak gösterilir.
-        var isPackage = target is { TargetType: not AllocationTargetType.Appointment };
+        var isPackage = target is { TargetType: AllocationTargetType.CustomerPackage };
+        var isVoucherSale = target is { TargetType: AllocationTargetType.GiftVoucher };
+        var voucher = vouchers.TryGetValue(p.Id, out var v) ? v : ((Guid Id, string Code)?)null;
         var appointmentId = target is { TargetType: AllocationTargetType.Appointment } ? target.TargetId : (Guid?)null;
         var context = appointmentId is { } id && contexts.TryGetValue(id, out var found) ? found : null;
         var package = isPackage && sold.TryGetValue(target!.TargetId, out var pkg) ? pkg : null;
@@ -85,7 +112,8 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
             p.PaidUtc,
             null,
             p.Reference,
-            isPackage ? nameof(AllocationTargetType.CustomerPackage) : nameof(AllocationTargetType.Appointment),
+            isPackage ? nameof(AllocationTargetType.CustomerPackage)
+                : isVoucherSale ? nameof(AllocationTargetType.GiftVoucher) : nameof(AllocationTargetType.Appointment),
             customer,
             appointmentId,
             context?.StartUtc,
@@ -96,7 +124,9 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
             isPackage ? target!.TargetId : null,
             package?.Name,
             package?.TotalSessions,
-            afterClose);
+            afterClose,
+            voucher?.Id,
+            voucher is { } found2 ? GiftVoucherCode.Display(found2.Code) : null);
     }
 
     /// <summary>Paket satışı satırı: paket adı (satıştaki kopya), toplam seans, satan personel.</summary>
