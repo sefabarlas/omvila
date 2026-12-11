@@ -111,6 +111,7 @@ internal sealed partial class DemoSeeder(
     {
         var zone = DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId];
         var run = new AppointmentRun(brandId, staff, services, cards, await AddPackagesAsync(brandId, staff, services, cards, zone, ct));
+        run.GiftVoucherToRedeem = await AddGiftVouchersAsync(run, zone, ct);
         await AddAppointmentsAsync(run, zone, ct);
         var cashDay = await CloseCashDayAsync(run, zone, ct);
         var reviewCount = await AddReviewsAsync(run, ct);
@@ -350,7 +351,9 @@ internal sealed partial class DemoSeeder(
     {
         var card = run.Cards[customer];
         var method = Enum.Parse<CollectedPaymentMethod>(DemoDataSet.PaymentMethods[run.Completed.Count % DemoDataSet.PaymentMethods.Count]);
-        List<CompletionPaymentLine> lines = result.CollectedMinor > 0 ? [new(method, new Money(result.CollectedMinor, result.Currency))] : [];
+        var voucherMinor = await RedeemDemoGiftVoucherAsync(run, member, card, result, ct);
+        var collected = result.CollectedMinor - voucherMinor;
+        List<CompletionPaymentLine> lines = collected > 0 ? [new(method, new Money(collected, result.Currency))] : [];
         var reservation = result.CustomerPackageItemId is { } packageItem
             ? new PackageSessionReservation(
                 run.BrandId, member.BranchId, card.BrandCustomerId, result.Id, result.LocalDate, [new PackageSessionClaim(result.ItemId, service.Id, packageItem)])
@@ -359,7 +362,7 @@ internal sealed partial class DemoSeeder(
             new AppointmentCompletionRequest(
                 run.BrandId, member.BranchId, card.BrandCustomerId, result.Id, result.Currency, lines,
                 [new CompletedItem(result.ItemId, service.Id, member.Id, result.ItemAmountMinor, result.CustomerPackageItemId)],
-                result.RetainedDepositMinor, result.LocalDate, CollectedByUserId: null),
+                result.RetainedDepositMinor, result.LocalDate, CollectedByUserId: null, voucherMinor),
             reservation,
             result.EndUtc,
             ct);
@@ -517,6 +520,9 @@ internal sealed partial class DemoSeeder(
         public int Ordinal { get; set; }
 
         public int DepositsMade { get; set; }
+
+        /// <summary>Bir randevuda kullanılacak demo hediye çeki (kullanılınca boşalır).</summary>
+        public Guid? GiftVoucherToRedeem { get; set; }
 
         public Guid ServiceId(string name) => Services.Single(x => string.Equals(x.Name, name, StringComparison.Ordinal)).Id;
 

@@ -1,10 +1,12 @@
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { errorMessage } from '@omvila/ui-web/errors';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { AppointmentDetail } from '@/features/calendar/api';
 import { ownerPermissions, sessionFixture } from '../../test/fake-api';
 import type { FakeApiOptions } from '../../test/fake-api';
 import { appointmentIds } from '../../test/fake-calendar';
+import { giftVoucherIds } from '../../test/fake-gift-vouchers';
 import { renderApp } from '../../test/render-app';
 import type { CustomerPackage } from './api';
 import {
@@ -14,6 +16,7 @@ import {
   redemptionMatches,
   remainderFor,
 } from './checkout';
+import { lookupCode, suggestedMinor, voucherProblem, voucherRowErrors } from './gift-voucher';
 import { earnsStamp, loyaltyGift } from './loyalty-gift';
 
 // Kural: dilim-05 KK5 ("Tamamla ve ödeme al": Boya 1.250 + Fön 190 − kapora 200 = 1.240 ₺ Kart → Completed), A11
@@ -436,5 +439,152 @@ describe('sadakat hediyesi (OdemeAlHediye)', () => {
     const { modal } = await openCheckout();
     expect(within(modal).getByText('Alınacak')).toBeTruthy();
     expect(within(modal).queryByRole('switch', { name: /Sadakat hediyesini kullan/ })).toBeNull();
+  });
+});
+
+// Kural: dilim-09 KK4–6 ve KK12 (salon-paneli/OdemeAlHediyeCeki): "Hediye çeki" yöntemi kodla çeki bulur, bakiye ve son
+// günü gösterir, tutar min(bakiye, alınacak) önerilir; kalan "İkinci ödeme ekle" ile kapanır. Uymayan çek gönderilmez;
+// sunucu 409 gift_voucher_unavailable verirse pencere açık kalır. Selin Öztürk'ün randevusu 450 ₺.
+describe('Hediye çekiyle ödeme', () => {
+  it('kural: kod 8 karakter, durum ve son gün, önerilen tutar, satır hataları', () => {
+    const voucher = {
+      id: 'v1',
+      code: '7K4MQ2PX',
+      displayCode: '7K4M-Q2PX',
+      branchId: 'b1',
+      branchName: 'Merkez',
+      amount: money(100000),
+      balance: money(30000),
+      soldUtc: '2026-11-01T09:00:00Z',
+      expiresOn: '2027-11-01',
+      status: 'Active' as const,
+      version: 'W/"1"',
+    };
+    expect(lookupCode('7k4m-q2p')).toBeNull();
+    expect(lookupCode('7k4m-q2px')).toBe('7K4MQ2PX');
+    expect(voucherProblem(voucher, '2026-11-25')).toBeNull();
+    expect(voucherProblem(voucher, '2027-11-02')).toBe('Bu çekin süresi doldu.');
+    expect(voucherProblem({ ...voucher, status: 'Redeemed' }, '2026-11-25')).toBe(
+      'Bu çekin bakiyesi bitti.',
+    );
+    expect(suggestedMinor(voucher, 0, 45000)).toBe(30000);
+    expect(suggestedMinor(voucher, 30000, 45000)).toBe(15000);
+    const row = { method: 'GiftVoucher' as const, amount: '400', code: '7K4M-Q2PX', voucher };
+    expect(voucherRowErrors([row], [40000], '2026-11-25')).toEqual([
+      'Tutar çekin bakiyesini (300 ₺) aşıyor.',
+    ]);
+    expect(
+      voucherRowErrors(
+        [
+          { ...row, amount: '100' },
+          { ...row, amount: '100' },
+        ],
+        [10000, 10000],
+        '2026-11-25',
+      ),
+    ).toEqual([undefined, 'Aynı çek iki kez yazılamaz.']);
+    expect(voucherRowErrors([{ ...row, voucher: null }], [10000], '2026-11-25')).toEqual([
+      'Çek kodunu girin, ör. 7K4M-Q2PX.',
+    ]);
+  });
+
+  it('kod çeki bulur: kalan, son gün; tutar önerilir; yalnız giftVoucherRedemptions gider', async () => {
+    const { calls, modal } = await openCheckout({ loyalty: { unconfigured: true } });
+    const methods = within(modal).getByRole('group', { name: 'Ödeme yöntemi' });
+    await userEvent.click(within(methods).getByRole('radio', { name: 'Hediye çeki' }));
+    await userEvent.type(within(modal).getByLabelText('Çek kodu'), 'pn3f8lkd');
+    expect(await within(modal).findByText('Bu çekin bakiyesi bitti.')).toBeTruthy();
+    await userEvent.clear(within(modal).getByLabelText('Çek kodu'));
+    await userEvent.type(within(modal).getByLabelText('Çek kodu'), 'ZZZZ-ZZZZ');
+    expect(await within(modal).findByText(/Bu kodla çek bulunamadı/)).toBeTruthy();
+    await userEvent.click(within(modal).getByRole('button', { name: 'Tamamla ve kaydet' }));
+    expect(calls[`${selinPath}/complete`]).toBeUndefined();
+
+    await userEvent.clear(within(modal).getByLabelText('Çek kodu'));
+    await userEvent.type(within(modal).getByLabelText('Çek kodu'), '7k4m-q2px');
+    expect(
+      await within(modal).findByText("· 25 Kasım 2027'ye kadar · ödemeden sonra 550 ₺ kalır", {
+        exact: false,
+      }),
+    ).toBeTruthy();
+    expect(within(modal).getByLabelText<HTMLInputElement>('Tutar').value).toBe('450');
+    expect(within(modal).getByText(/Çekle ödenen tutar bugünkü tahsilata girmez/)).toBeTruthy();
+    await userEvent.click(within(modal).getByRole('button', { name: 'Tamamla ve kaydet' }));
+    await waitFor(() => {
+      expect(calls[`${selinPath}/complete`]).toEqual([
+        {
+          payments: [],
+          giftVoucherRedemptions: [
+            {
+              giftVoucherId: giftVoucherIds.unused,
+              amount: { amountMinor: 45000, currency: 'TRY' },
+            },
+          ],
+        },
+      ]);
+    });
+  });
+
+  it('bölünmüş ödeme: çek + nakit; ikinci çek satırında aynı çek reddedilir', async () => {
+    const { calls, modal } = await openCheckout();
+    const methods = within(modal).getByRole('group', { name: 'Ödeme yöntemi' });
+    await userEvent.click(within(methods).getByRole('radio', { name: 'Hediye çeki' }));
+    await userEvent.type(within(modal).getByLabelText('Çek kodu'), '7K4M-Q2PX');
+    await within(modal).findByText(/ödemeden sonra/);
+    const amount = within(modal).getByLabelText('Tutar');
+    await userEvent.clear(amount);
+    await userEvent.type(amount, '300');
+    await userEvent.click(within(modal).getByRole('button', { name: 'İkinci ödeme ekle' }));
+    const second = within(modal).getByRole('region', { name: 'İkinci ödeme' });
+    expect(within(second).getByLabelText<HTMLInputElement>('Tutar').value).toBe('150');
+    await userEvent.click(within(second).getByRole('radio', { name: 'Hediye çeki' }));
+    await userEvent.type(within(second).getByLabelText('Çek kodu'), '7K4M-Q2PX');
+    await within(second).findByText(/ödemeden sonra/);
+    await userEvent.click(within(modal).getByRole('button', { name: 'Tamamla ve kaydet' }));
+    expect(within(second).getByText('Aynı çek iki kez yazılamaz.')).toBeTruthy();
+    expect(calls[`${selinPath}/complete`]).toBeUndefined();
+
+    await userEvent.click(within(second).getByRole('radio', { name: 'Nakit' }));
+    expect(within(second).getByLabelText<HTMLInputElement>('Tutar').value).toBe('150');
+    await userEvent.click(within(modal).getByRole('button', { name: 'Tamamla ve kaydet' }));
+    await waitFor(() => {
+      expect(calls[`${selinPath}/complete`]).toEqual([
+        {
+          payments: [{ method: 'Cash', amount: { amountMinor: 15000, currency: 'TRY' } }],
+          giftVoucherRedemptions: [
+            {
+              giftVoucherId: giftVoucherIds.unused,
+              amount: { amountMinor: 30000, currency: 'TRY' },
+            },
+          ],
+        },
+      ]);
+    });
+  });
+
+  it('sunucu çeki reddederse (409 gift_voucher_unavailable) pencere açık kalır', async () => {
+    const { modal } = await openCheckout({
+      calendar: { completeError: 'gift_voucher_unavailable' },
+    });
+    const methods = within(modal).getByRole('group', { name: 'Ödeme yöntemi' });
+    await userEvent.click(within(methods).getByRole('radio', { name: 'Hediye çeki' }));
+    await userEvent.type(within(modal).getByLabelText('Çek kodu'), '7K4M-Q2PX');
+    await within(modal).findByText(/ödemeden sonra/);
+    await userEvent.click(within(modal).getByRole('button', { name: 'Tamamla ve kaydet' }));
+    expect((await within(modal).findByRole('alert')).textContent).toBe(
+      errorMessage('gift_voucher_unavailable'),
+    );
+    expect(screen.getByRole('dialog', { name: 'Tamamla ve ödeme al' })).toBeTruthy();
+  });
+
+  it('payment.collect yoksa "Hediye çeki" yöntemi yok', async () => {
+    const { modal } = await openCheckout({
+      session: sessionFixture({
+        brand: { ...sessionFixture().brand, status: 'Active' },
+        permissions: ownerPermissions.filter((p) => p !== 'payment.collect'),
+      }),
+    });
+    const methods = within(modal).getByRole('group', { name: 'Ödeme yöntemi' });
+    expect(within(methods).queryByRole('radio', { name: 'Hediye çeki' })).toBeNull();
   });
 });

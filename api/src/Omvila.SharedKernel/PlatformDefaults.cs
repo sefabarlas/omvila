@@ -197,4 +197,22 @@ public static class PlatformDefaults
 
     /// <summary>sureler-ve-ayarlar.md § Sadakat kartı: hediyenin geçerliliği seçenekleri (gün); null = süresiz (C6).</summary>
     public static readonly IReadOnlyList<int> LoyaltyRewardValidityDayOptions = [90, 180, 365];
+
+    /// <summary>sureler-ve-ayarlar.md § Hediye çeki: GiftVoucherMinAmountMinor 50 ₺ (satış tutarının alt sınırı; C4).</summary>
+    public const long GiftVoucherMinAmountMinor = 5_000;
+
+    /// <summary>sureler-ve-ayarlar.md § Hediye çeki: GiftVoucherMaxAmountMinor 50.000 ₺ (satış tutarının üst sınırı; C4).</summary>
+    public const long GiftVoucherMaxAmountMinor = 5_000_000;
+
+    /// <summary>sureler-ve-ayarlar.md § Hediye çeki: GiftVoucherValidityOptionsDays (satışta seçilen geçerlilik, gün; C4, H-06).</summary>
+    public static readonly IReadOnlyList<int> GiftVoucherValidityOptionsDays = [180, 365, 730];
+
+    /// <summary>sureler-ve-ayarlar.md § Hediye çeki: GiftVoucherDefaultValidityDays 365 (satış penceresinde önce seçili; C4).</summary>
+    public const int GiftVoucherDefaultValidityDays = 365;
+
+    /// <summary>sureler-ve-ayarlar.md § Hediye çeki: GiftVoucherExpiringSoonDays 30 ("Süresi yaklaşan" bloğu; C4).</summary>
+    public const int GiftVoucherExpiringSoonDays = 30;
+
+    /// <summary>sureler-ve-ayarlar.md § Hediye çeki: MaxGiftVoucherRedemptions 2 (bir randevuda en çok çek; C4).</summary>
+    public const int MaxGiftVoucherRedemptions = 2;
 }

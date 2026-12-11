@@ -63,6 +63,17 @@ public sealed class CashDayTests
         totals.Transfer.ShouldBe(default);
     }
 
+    // Kural: dilim-09 kabul kriteri 4 (çekle ödeme tahsilat değildir: sayıya girer, tutara girmez)
+    [Fact]
+    public void Totals_GiftVoucherRedemption_CountsButAddsNoAmount()
+    {
+        var totals = CashDayTotals.Calculate([Entry(PaymentMethod.GiftVoucher, 104000), Entry(PaymentMethod.Cash, 20000)], 0);
+
+        totals.Total.ShouldBe(new MethodTotal(20000, 2));
+        totals.Cash.ShouldBe(new MethodTotal(20000, 1));
+        totals.ExpectedCashMinor.ShouldBe(20000);
+    }
+
     [Fact]
     public void Totals_Empty_AreZero()
     {
