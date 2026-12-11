@@ -10852,9 +10852,9 @@ components:
           description: '"Ürünler" bölümü (C3); aynı ürün iki satırda olamaz'
           items: { $ref: '#/components/schemas/ProductLineRequest' }
         productSellerStaffId:
-          type: [string, 'null']
+          type: string
           format: uuid
-          description: '"Satan personel · ürün primi"; verilmezse randevunun ilk kalemindeki personel'
+          description: '"Satan personel · ürün primi"; gönderilmezse randevunun ilk kalemindeki personel'
     LoyaltyRewardRedemptionRequest:
       type: object
       description: Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur)

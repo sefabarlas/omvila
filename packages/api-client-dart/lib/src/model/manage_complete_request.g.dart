@@ -199,5 +199,5 @@ Map<String, dynamic> _$ManageCompleteRequestToJson(
       ?.map((e) => e.toJson())
       .toList(),
   'productLines': ?instance.productLines?.map((e) => e.toJson()).toList(),
-  'productSellerStaffId': instance.productSellerStaffId,
+  'productSellerStaffId': ?instance.productSellerStaffId,
 };
