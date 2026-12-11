@@ -2,7 +2,7 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { branchId, ownerPermissions, sessionFixture } from '../../test/fake-api';
-import { productIds } from '../../test/fake-products';
+import { productIds, saleIds } from '../../test/fake-products';
 import type { FakeApiOptions } from '../../test/fake-api';
 import { renderApp } from '../../test/render-app';
 import { movementTitle, signed, stockBadge, units } from './labels';
@@ -156,5 +156,75 @@ describe('Ürünler', () => {
     await screen.findByText('Onarıcı şampuan 250 ml');
     expect(screen.queryByRole('button', { name: 'Ürün ekle' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Stok sayımı' })).toBeNull();
+  });
+});
+
+describe('Ürün sat ve iade', () => {
+  it('Ürün sat: barkodla ekleme, stok uyarısı, toplam ve tek ödeme (UrunSat)', async () => {
+    const { calls } = open();
+    await userEvent.click(await screen.findByRole('button', { name: 'Ürün sat' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Ürün sat' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Satışı kaydet' }));
+    expect(within(dialog).getByText('En az bir ürün ekleyin.')).toBeTruthy();
+    const search = within(dialog).getByLabelText('Ürün adı veya barkodla ekle');
+    await userEvent.type(search, 'krem');
+    await userEvent.click(await within(dialog).findByRole('button', { name: /El kremi 75 ml/ }));
+    expect(
+      within(dialog).getByText('Stokta görünmüyor; satış kaydedilir, stok eksiye düşer.'),
+    ).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('radio', { name: 'Kart' }));
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: `149,90${nbsp}₺ al ve satışı kaydet` }),
+    );
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Ürün sat' })).toBeNull();
+    });
+    expect(calls['/api/v1/manage/product-sales']).toEqual([
+      {
+        branchId,
+        customerId: null,
+        sellerStaffId: null,
+        lines: [{ productId: productIds.cream, quantity: 1 }],
+        payments: [{ method: 'Card', amount: { amountMinor: 14990, currency: 'TRY' } }],
+      },
+    ]);
+    expect(calls['/api/v1/manage/product-sales Idempotency-Key']).toHaveLength(1);
+  });
+
+  it('Kasa: ürün satırları ve iade (KasaUrun, UrunIade)', async () => {
+    const { calls } = open('/kasa', { sales: { cashProducts: true } });
+    const table = await screen.findByRole('table', { name: 'Günün tahsilatları' });
+    expect(within(table).getByText('Ürün satışı · El kremi 75 ml ×2')).toBeTruthy();
+    expect(within(table).getByText('Boya ve fön · kalan + Onarıcı şampuan ×1')).toBeTruthy();
+    // Ürünsüz satır tıklanmaz.
+    await userEvent.click(within(table).getByText('Okan Er'));
+    expect(screen.queryByRole('dialog', { name: 'Ürün iadesi' })).toBeNull();
+    await userEvent.click(within(table).getByText('Boya ve fön · kalan + Onarıcı şampuan ×1'));
+    const dialog = await screen.findByRole('dialog', { name: 'Ürün iadesi' });
+    expect(within(dialog).getByText(/satan Defne/)).toBeTruthy();
+    expect(within(dialog).getByRole<HTMLInputElement>('checkbox').checked).toBe(true);
+    expect(await within(dialog).findByText('14 → 15 adet')).toBeTruthy();
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: `420${nbsp}₺ iadeyi kaydet` }),
+    );
+    expect(within(dialog).getByText('İade nedenini yazın.')).toBeTruthy();
+    await userEvent.type(within(dialog).getByLabelText('İade nedeni'), 'Saçına uymadı');
+    await userEvent.click(within(dialog).getByRole('switch', { name: /Stoka geri ekle/ }));
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: `420${nbsp}₺ iadeyi kaydet` }),
+    );
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Ürün iadesi' })).toBeNull();
+    });
+    expect(calls[`/api/v1/manage/product-sales/${saleIds.appointment}/returns`]).toEqual([
+      {
+        lines: [{ lineId: '0193a8f0-0000-7000-8000-0000000c3701', quantity: 1 }],
+        restock: false,
+        reason: 'Saçına uymadı',
+      },
+    ]);
+    expect(
+      calls[`POST /api/v1/manage/product-sales/${saleIds.appointment}/returns If-Match`],
+    ).toEqual(['W/"1"']);
   });
 });
