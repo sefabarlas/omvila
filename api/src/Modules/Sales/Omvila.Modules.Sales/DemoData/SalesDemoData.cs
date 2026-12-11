@@ -11,7 +11,7 @@ namespace Omvila.Modules.Sales.DemoData;
 
 /// <summary>
 /// Demo verisi (<c>--role=seed</c>; acik-sorular.md T-74, T-114) için Sales yazma yolu: paket tanımı, paket satışı (tahsilat ve
-/// satış primi), tamamlamanın seans kullanımı, tahsilatları ve hizmet primi, gün kapatma, sadakat kartı. Kayıtlar domain metodlarıyla ve
+/// satış primi), tamamlamanın seans kullanımı, tahsilatları ve hizmet primi, gün kapatma, sadakat kartı, hediye çeki. Kayıtlar domain metodlarıyla ve
 /// üretimdeki sınıflarla (<see cref="AppointmentPayments"/>, <see cref="PackageSessions"/>) yazılır; yalnız "şimdi" verilen ana
 /// sabitlenir: geçmiş randevunun tahsilatı kendi gününe, kasaya ve prim dönemine düşer. Çağıranın transaction'ında ve markanın
 /// kiracı bağlamında çalışır.
@@ -104,6 +104,51 @@ public sealed class SalesDemoData
         }
 
         await new AppointmentPayments(_db, _tenants, _assignments, _ids, clock).RecordCompletionAsync(request, ct);
+    }
+
+    /// <summary>
+    /// Hediye çeki satar (GiftVoucherSales gibi; dilim-09 § Demo verisi): çek, çeke tahsisli satış tahsilatı, prim yok. Son günü
+    /// <paramref name="today"/>'den önceyse çek Expired yazılır (ExpireGiftVouchers işinin sonucu). Dönüş: çek kimliği.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="branchId">Satış şubesi.</param>
+    /// <param name="purchaserBrandCustomerId">Satın alan (isteğe bağlı).</param>
+    /// <param name="amount">Tutar.</param>
+    /// <param name="validityDays">Geçerlilik.</param>
+    /// <param name="method">Satış tahsilatının yöntemi.</param>
+    /// <param name="saleDate">Satış günü (şubenin yerel günü).</param>
+    /// <param name="soldUtc">Satış anı.</param>
+    /// <param name="today">Bugün (şubenin yerel günü).</param>
+    /// <param name="ct">İptal belirteci.</param>
+    public async Task<Guid> SellGiftVoucherAsync(
+        Guid brandId, Guid branchId, Guid? purchaserBrandCustomerId, Money amount, int validityDays, CollectedPaymentMethod method, LocalDate saleDate,
+        Instant soldUtc, LocalDate today, CancellationToken ct)
+    {
+        var sold = GiftVoucher.Sell(_ids, brandId, branchId, new GiftVoucherCode().New(), amount, validityDays, saleDate, purchaserBrandCustomerId, null, soldUtc);
+        if (!sold.IsSuccess)
+        {
+            throw new DomainException("Demo hediye çeki satılamadı.");
+        }
+
+        var voucher = sold.Value;
+        voucher.ExpireIfPast(today);
+        _db.GiftVouchers.Add(voucher);
+        _db.Payments.Add(Payment.RecordGiftVoucherSale(
+            _ids, brandId, branchId, purchaserBrandCustomerId, voucher.Id, AppointmentPayments.ToDomain(method), amount, null, soldUtc));
+        await _db.SaveChangesAsync(ct);
+        return voucher.Id;
+    }
+
+    /// <summary>Tamamlanan randevuda çek kullanımı (<see cref="IGiftVouchers"/> ile aynı kurallar), <paramref name="at"/> anında.</summary>
+    /// <param name="batch">Kullanım.</param>
+    /// <param name="at">Kullanım anı.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    public async Task RedeemGiftVoucherAsync(GiftVoucherRedemptionBatch batch, Instant at, CancellationToken ct)
+    {
+        if (!(await new GiftVouchers(_db, _ids, new AtClock(at)).RedeemAsync(batch, ct)).IsSuccess)
+        {
+            throw new DomainException("Demo hediye çeki kullanılamadı.");
+        }
     }
 
     /// <summary>
