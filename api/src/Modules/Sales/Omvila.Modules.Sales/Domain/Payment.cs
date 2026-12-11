@@ -38,6 +38,12 @@ internal sealed class Payment
     /// <summary>0 TL'lik kayıt (paketten düşüm veya sadakat hediyesi): tahsilat toplamlarına tutar katmaz.</summary>
     public bool IsZeroRecord => Method is PaymentMethod.PackageRedemption or PaymentMethod.LoyaltyReward;
 
+    /// <summary>
+    /// Salonun o an aldığı para mı: 0 TL'lik kayıtlar ve hediye çekiyle ödeme (para çek satılırken alındı; C4) değildir. Kasa toplamları ve
+    /// net tahsilat yalnız bunları sayar.
+    /// </summary>
+    public bool IsCollection => !IsZeroRecord && Method != PaymentMethod.GiftVoucher;
+
     public PaymentStatus Status { get; private set; }
 
     /// <summary>Salonun iade ettiğini işaretlediği tutar (≤ <see cref="AmountMinor"/>).</summary>
@@ -146,6 +152,57 @@ internal sealed class Payment
         payment._allocations.Clear();
         payment._allocations.Add(PaymentAllocation.Create(
             ids.New(), brandId, payment.Id, AllocationTargetType.CustomerPackage, customerPackageId, amount.AmountMinor));
+        return payment;
+    }
+
+    /// <summary>
+    /// Hediye çeki satışı (manageSellGiftVoucher; C4): salonda alınan nakit, salonun kendi POS'u veya havale; tutar çekin tutarıdır ve
+    /// tamamı çeke tahsis edilir (Kasa'da "Hediye çeki satışı · 7K4M-Q2PX"). Satış müşterisiz olabilir.
+    /// </summary>
+    // Kural: dilim-09 § Kapsam (satış); alan-modeli.md § PaymentAllocation (TargetType GiftVoucher)
+    public static Payment RecordGiftVoucherSale(
+        IIdGenerator ids, Guid brandId, Guid branchId, Guid? purchaserBrandCustomerId, Guid giftVoucherId, PaymentMethod method, Money amount, Guid? userId,
+        Instant now)
+    {
+        var payment = RecordCollected(ids, brandId, branchId, Guid.Empty, giftVoucherId, method, amount, userId, now);
+        payment.BrandCustomerId = purchaserBrandCustomerId;
+        payment._allocations.Clear();
+        payment._allocations.Add(PaymentAllocation.Create(
+            ids.New(), brandId, payment.Id, AllocationTargetType.GiftVoucher, giftVoucherId, amount.AmountMinor));
+        return payment;
+    }
+
+    /// <summary>
+    /// Hediye çekiyle ödeme (C4): <c>Method = GiftVoucher</c>, tutar çekten düşülen tutar, randevuya tahsis, <c>Reference</c> = çek kodu.
+    /// Tahsilat toplamlarına girmez (<see cref="IsCollection"/>).
+    /// </summary>
+    // Kural: dilim-09 kabul kriteri 4
+    public static Payment RecordGiftVoucherRedemption(
+        IIdGenerator ids, Guid brandId, Guid branchId, Guid brandCustomerId, Guid appointmentId, Money amount, string voucherCode, Guid? userId, Instant now)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        if (amount.AmountMinor <= 0)
+        {
+            throw new DomainException("Çekten düşülen tutar sıfırdan büyük olmalı.");
+        }
+
+        var payment = new Payment
+        {
+            Id = ids.New(),
+            BrandId = brandId,
+            BranchId = branchId,
+            BrandCustomerId = brandCustomerId,
+            Method = PaymentMethod.GiftVoucher,
+            AmountMinor = amount.AmountMinor,
+            CurrencyCode = amount.Currency.ToString(),
+            IsDeposit = false,
+            Status = PaymentStatus.Recorded,
+            RefundedAmountMinor = 0,
+            PaidUtc = now,
+            CollectedByUserId = userId,
+            Reference = voucherCode,
+        };
+        payment._allocations.Add(PaymentAllocation.Create(ids.New(), brandId, payment.Id, AllocationTargetType.Appointment, appointmentId, amount.AmountMinor));
         return payment;
     }
 

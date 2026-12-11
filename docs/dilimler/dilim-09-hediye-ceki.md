@@ -62,7 +62,7 @@ Salon, müşterisine belli bir tutarlık hediye çeki satar; tahsilat kasaya kay
 
 ## Uçtan uca ve tasarım
 - `web/salon-panel/e2e/hediye-ceki.e2e.ts` (12), `ekranlar.e2e.ts`'e yedi ekran.
-- API: `GiftVoucherTests` (alan; bakiye, durum, süre), `GiftVoucherEndpointTests` ve `GiftVoucherCompletionTests` (entegrasyon; 1–11).
+- API: `GiftVoucherTests` (alan; bakiye, durum, süre), `GiftVoucherTests` ve `GiftVoucherCompletionTests` (entegrasyon; 1–11).
 - Tasarım karşılaştırması: `dilim-09-tasarim-karsilastirma.md`.
 
 ## Varsayımlar (T-174)
