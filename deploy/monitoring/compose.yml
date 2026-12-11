@@ -68,12 +68,22 @@ services:
     image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
     restart: unless-stopped
     ports:
-      # Yalnız döngü arabirimi: dışarıdan erişilmez (ufw'yi atlayan yayın burada zararsız). Erişim: ssh -L 3000:127.0.0.1:3000
+      # Asıl erişim kenardaki Caddy'den (GRAFANA_HOST). Bu yayın yalnız döngü arabiriminde, yedek yol: ssh -L 3000:127.0.0.1:3000
       - '127.0.0.1:3000:3000'
     environment:
+      # Sunucu ortamlarında compose.yml kendi adresiyle ezer (GF_SERVER_DOMAIN, GF_SERVER_ROOT_URL).
       GF_SERVER_ROOT_URL: http://localhost:3000/
+      # Herkese açık adreste tek koruma Grafana girişi (ürün sahibi kararı 2026-12-11): kayıt, anonim erişim ve
+      # parola sıfırlama e-postası kapalı; kaba kuvvet koruması (art arda hatalı girişte kullanıcı kilidi) açık.
       GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_USERS_ALLOW_ORG_CREATE: 'false'
       GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_AUTH_BASIC_ENABLED: 'false'
+      GF_SECURITY_DISABLE_BRUTE_FORCE_LOGIN_PROTECTION: 'false'
+      GF_SECURITY_DISABLE_GRAVATAR: 'true'
+      GF_SECURITY_COOKIE_SECURE: 'true'
+      GF_SECURITY_COOKIE_SAMESITE: strict
+      GF_SNAPSHOTS_EXTERNAL_ENABLED: 'false'
       # Grafana'nın dışarıya giden çağrıları kapalı (kullanım istatistiği, güncelleme denetimi, haber akışı).
       GF_ANALYTICS_REPORTING_ENABLED: 'false'
       GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
