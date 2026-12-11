@@ -69,5 +69,7 @@ Dağıtımdan önce ortam dosyasına (`/srv/omvila/staging.env`, `/srv/omvila/pr
 
 Port açmak, DNS veya güvenlik duvarı değişikliği gerekmez. İlk dağıtımdan sonra denetim: Grafana açılıyor, panoda istek ve disk verisi var, Prometheus › Alerts'te 12 kural yüklü; bir deneme uyarısı için `docker compose … exec alertmanager amtool alert add deneme severity=uyari --alertmanager.url=http://localhost:9093` ve e-postanın geldiği görülür.
 
+**Durum (2026-12-11):** test sunucusunda kurulu (d3f73217): 12 kural yüklü, `http_server` ve `omvila_outbox` metrikleri Prometheus'ta, Grafana sağlıklı, deneme uyarısı e-postası ulaştı. Canlıda açılış adımı olarak kalan: `production.env`'e `GRAFANA_ADMIN_PASSWORD` ve `OPS_ALERT_EMAIL` eklenir (SMTP değerleri canlıda zaten gerekir), ilk dağıtımdan sonra yukarıdaki denetim ve deneme uyarısı tekrarlanır.
+
 ## 7. Bellek ve disk
 Bellek sınırları toplam ~0,9 GB (Collector 128 MB, Prometheus 256 MB, Loki 256 MB, Alertmanager 64 MB, Grafana 192 MB). Sınıra dayanan hizmet yeniden başlar; panoda bellek baskısı görülürse önce saklama süreleri kısaltılır, sonra yığın ayrı küçük bir yurt içi VDS'e taşınır (uygulamada yalnız `Telemetry__OtlpEndpoint` değişir). Disk: Prometheus en çok 2 GB, Loki 14 günlük günlük (bugünkü hacimle birkaç yüz MB).
