@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.dart';
 import 'package:omvila_isletme/shared/image_crop.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 
@@ -46,7 +47,10 @@ void main() {
   /// Rezervasyon sayfasının listesi (altta Menü'nün listesi ve metin
   /// alanlarının kendi kaydırıcıları da var).
   final pageList = find
-      .ancestor(of: find.text('Görünüm'), matching: find.byType(Scrollable))
+      .descendant(
+        of: find.byType(BookingPageScreen),
+        matching: find.byType(Scrollable),
+      )
       .first;
 
   Map<String, Object?> putBody(Harness h) =>
@@ -118,6 +122,13 @@ void main() {
 
   testWidgets('bağlantı adı kuralı ve 409 slug_unavailable', (tester) async {
     final h = await open(tester);
+    await tester.scrollUntilVisible(
+      find.text('Bağlantı adı'),
+      200,
+      scrollable: pageList,
+    );
+    await tester.ensureVisible(find.byType(TextField).first);
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'ab');
     await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
@@ -131,6 +142,48 @@ void main() {
     await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
     expect(find.text('Bu bağlantı adı kullanılamıyor.'), findsOneWidget);
+  });
+
+  group('QR kartı ve hikâye görseli', () {
+    /// PNG başlığından en ve boy.
+    (int, int) pngSize(Uint8List png) {
+      final data = ByteData.sublistView(png);
+      return (data.getUint32(16), data.getUint32(20));
+    }
+
+    Future<void> share(WidgetTester tester, String label) async {
+      await tester.ensureVisible(find.text(label));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(seconds: 1)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('QR kartı: PNG paylaşılır, QrDownloaded yazılır', (
+      tester,
+    ) async {
+      final h = await open(tester);
+      await share(tester, 'QR kartı');
+      final shared = h.sharedImages.single;
+      expect(shared.fileName, 'kuafor-defne-qr-kart.png');
+      expect(pngSize(shared.png), (1680, 2380));
+      expect(h.api.to('POST', events).single.body, {'event': 'QrDownloaded'});
+    });
+
+    testWidgets('Hikâye görseli: 1080 × 1920 PNG, StoryImageDownloaded', (
+      tester,
+    ) async {
+      final h = await open(tester);
+      await share(tester, 'Hikâye görseli');
+      final shared = h.sharedImages.single;
+      expect(shared.fileName, 'kuafor-defne-hikaye.png');
+      expect(pngSize(shared.png), (1080, 1920));
+      expect(h.api.to('POST', events).single.body, {
+        'event': 'StoryImageDownloaded',
+      });
+    });
   });
 
   group('galeri', () {

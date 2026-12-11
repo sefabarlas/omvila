@@ -123,7 +123,7 @@ class ProfileScreen extends ConsumerWidget {
                   MenuItem(
                     icon: LucideIcons.link,
                     title: 'Rezervasyon sayfası',
-                    subtitle: 'Bağlantı ve görünüm',
+                    subtitle: 'Bağlantı, QR, galeri',
                     onTap: () => context.push(Routes.bookingPage),
                   ),
                   if (canPayment)
