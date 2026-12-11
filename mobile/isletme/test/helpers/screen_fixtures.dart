@@ -454,3 +454,60 @@ Map<String, Object?> branchJson({
   'isActive': true,
   'version': version,
 };
+
+/// Haftalık saatler (manageGetBranchWorkingHours; CalismaSaatleri).
+Map<String, Object?> weeklyHoursJson({String version = '7'}) => {
+  'days': [
+    {
+      'dayOfWeek': 2,
+      'intervals': [
+        {'start': '10:00', 'end': '13:00'},
+        {'start': '14:00', 'end': '20:00'},
+      ],
+    },
+    for (final day in [3, 4])
+      {
+        'dayOfWeek': day,
+        'intervals': [
+          {'start': '10:00', 'end': '20:00'},
+        ],
+      },
+    {
+      'dayOfWeek': 5,
+      'intervals': [
+        {'start': '10:00', 'end': '02:00'},
+      ],
+    },
+    {
+      'dayOfWeek': 6,
+      'intervals': [
+        {'start': '09:00', 'end': '19:00'},
+      ],
+    },
+  ],
+  'latestNextDayEnd': '04:00',
+  'version': version,
+};
+
+/// Özel günler (manageListBranchOverrides).
+Map<String, Object?> overridesJson() => {
+  'items': [
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7001',
+      'date': '2026-12-31',
+      'kind': 'ShortDay',
+      'isClosed': false,
+      'intervals': [
+        {'start': '10:00', 'end': '16:00'},
+      ],
+      'note': 'Erken kapanış',
+    },
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7002',
+      'date': '2027-01-01',
+      'kind': 'Holiday',
+      'isClosed': true,
+      'note': 'Yılbaşı',
+    },
+  ],
+};

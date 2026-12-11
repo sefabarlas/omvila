@@ -66,6 +66,9 @@ abstract final class Routes {
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 
+  /// Çalışma saatleri ve özel günler (CalismaSaatleri).
+  static const workingHours = '/profil/calisma-saatleri';
+
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
 

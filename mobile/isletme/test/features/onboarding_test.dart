@@ -111,4 +111,20 @@ void main() {
     expect(find.text('Hoş geldiniz'), findsNothing);
     expect(h.api.to('GET', onboardingPath), isEmpty);
   });
+
+  testWidgets('çalışma saatleri adımı Çalışma saatleri ekranını açar', (
+    tester,
+  ) async {
+    const branch =
+        '/api/v1/manage/branches/0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01';
+    final h = open();
+    h.api
+      ..reply('GET', branch, branchJson())
+      ..reply('GET', '$branch/working-hours', weeklyHoursJson())
+      ..reply('GET', '$branch/overrides', {'items': <Object?>[]});
+    await h.pumpApp(tester);
+    await tester.tap(find.text('Çalışma saatlerinizi girin'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kadıköy · İstanbul (UTC+3)'), findsOneWidget);
+  });
 }

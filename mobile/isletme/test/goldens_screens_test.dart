@@ -17,7 +17,10 @@ import 'package:omvila_isletme/features/profile/presentation/notification_settin
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/setup/data/business_repository.dart';
+import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart';
+import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
@@ -262,6 +265,51 @@ void main() {
       ),
     ],
     builder: (_) => const BusinessInfoScreen(),
+  );
+
+  screenGoldenTest(
+    'Çalışma saatleri',
+    fileName: 'calisma_saatleri',
+    overrides: [
+      ...base(),
+      hoursProvider.overrideWith(
+        (ref) => (
+          branch: Branch.fromJson(branchJson()),
+          hours: WeeklyHours.fromJson(weeklyHoursJson()),
+          overrides: [
+            for (final o in overridesJson()['items']! as List)
+              WorkingHoursOverride.fromJson(o as Map<String, Object?>),
+          ],
+        ),
+      ),
+    ],
+    builder: (_) => const WorkingHoursScreen(),
+  );
+
+  screenGoldenTest(
+    'Özel gün ekle',
+    fileName: 'ozel_gun_ekle',
+    overrides: base(),
+    builder: (context) {
+      final r = context.omvilaRenkler;
+      return ColoredBox(
+        color: r.ustKatman,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Material(
+            color: r.zeminYukseltilmis,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(OmvilaKose.koseXl),
+              ),
+            ),
+            child: const SheetBody(
+              child: SpecialDaySheet(branchId: branchId, today: '2027-01-01'),
+            ),
+          ),
+        ),
+      );
+    },
   );
 
   screenGoldenTest(

@@ -270,7 +270,9 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
 | [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
 | [CalismaSaatleri](ekranlar/isletme-uygulamasi/CalismaSaatleri.png) | Çalışma saatleri: haftalık aralıklar, gece taşması, özel günler | 10 | manageGetBranchWorkingHours, manageSetBranchWorkingHours, manageListBranchOverrides, manageDeleteBranchOverride | ✓ |
-| [OzelGunEkle](ekranlar/isletme-uygulamasi/OzelGunEkle.png) | Özel gün ekle (alt sayfa): kapalı veya özel saat | 10 | manageCreateBranchOverride | ✓ |
+| [CalismaSaatleriAralik](ekranlar/isletme-uygulamasi/CalismaSaatleriAralik.png) | Çalışma saatleri: aralığa dokununca menü (Saati değiştir, Aralığı kaldır) | 10 | — | ✓ |
+| [OzelGunEkle](ekranlar/isletme-uygulamasi/OzelGunEkle.png) | Özel gün ekle (alt sayfa): kapalı gün, tek veya çok günlü | 10 | manageCreateBranchOverride | ✓ |
+| [OzelGunEkleOzelSaat](ekranlar/isletme-uygulamasi/OzelGunEkleOzelSaat.png) | Özel gün ekle: özel saat (tek tarih, açılış ve kapanış) | 10 | manageCreateBranchOverride | ✓ |
 | [RezervasyonSayfasi](ekranlar/isletme-uygulamasi/RezervasyonSayfasi.png) | Rezervasyon sayfası: bağlantı, QR, paylaşım, galeri, görünüm, müşteriye not | 10 | manageGetBookingPageSettings, manageUpdateBookingPageSettings, manageAddBrandGalleryPhoto, manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
 | [KaporaIban](ekranlar/isletme-uygulamasi/KaporaIban.png) | Kapora ve IBAN: hesap bilgisi, kapora kuralları | 10 | manageGetBankAccount, manageUpdateBankAccount, manageGetBrandSettings, manageUpdateBrandSettings | ✓ |
 | [RandevuKurallari](ekranlar/isletme-uygulamasi/RandevuKurallari.png) | Randevu kuralları: onay, iptal, gelmedi, ön bildirim | 10 | manageGetBrandSettings, manageUpdateBrandSettings | ✓ |
