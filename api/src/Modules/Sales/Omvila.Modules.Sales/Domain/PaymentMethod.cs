@@ -10,4 +10,7 @@ internal enum PaymentMethod
 
     /// <summary>Sadakat hediyesi kalemi (0 TL'lik kayıt; C6).</summary>
     LoyaltyReward,
+
+    /// <summary>Hediye çekiyle ödeme (tutar > 0; tahsilat toplamlarına girmez, çek satıldığı gün tahsil edildi; C4).</summary>
+    GiftVoucher,
 }
