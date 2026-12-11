@@ -69,6 +69,12 @@ abstract final class Routes {
   /// Çalışma saatleri ve özel günler (CalismaSaatleri).
   static const workingHours = '/profil/calisma-saatleri';
 
+  /// Hizmetler (Hizmetler, HizmetlerBos).
+  static const services = '/profil/hizmetler';
+
+  /// Hazır liste (HizmetSablon).
+  static const serviceTemplates = '/profil/hizmetler/hazir-liste';
+
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
 

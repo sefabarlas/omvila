@@ -18,10 +18,14 @@ import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/setup/data/business_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
+import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart';
 import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
+import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_sheets.dart';
@@ -306,6 +310,83 @@ void main() {
             child: const SheetBody(
               child: SpecialDaySheet(branchId: branchId, today: '2027-01-01'),
             ),
+          ),
+        ),
+      );
+    },
+  );
+
+  ServicesData services({bool empty = false}) => (
+    branchName: 'Kadıköy',
+    services: empty
+        ? const <Service>[]
+        : [
+            for (final j in catalogServicesJson()['items']! as List)
+              Service.fromJson(j as Map<String, Object?>),
+          ],
+    categories: [
+      for (final j in categoriesJson()['items']! as List)
+        ServiceCategory.fromJson(j as Map<String, Object?>),
+    ],
+  );
+
+  screenGoldenTest(
+    'Hizmetler',
+    fileName: 'hizmetler',
+    overrides: [
+      ...base(),
+      catalogServicesProvider.overrideWith((ref) => services()),
+    ],
+    builder: (_) => const ServicesScreen(),
+  );
+
+  screenGoldenTest(
+    'Hizmetler boş',
+    fileName: 'hizmetler_bos',
+    overrides: [
+      ...base(),
+      catalogServicesProvider.overrideWith((ref) => services(empty: true)),
+      brandIndustryProvider.overrideWith((ref) => IndustryCode.hairSalon),
+    ],
+    builder: (_) => const ServicesScreen(),
+  );
+
+  screenGoldenTest(
+    'Hazır liste',
+    fileName: 'hizmet_sablon',
+    overrides: [
+      ...base(),
+      templatesProvider.overrideWith(
+        (ref) => (
+          industry: IndustryCode.hairSalon,
+          items: [
+            for (final j in templatesJson()['items']! as List)
+              ServiceTemplate.fromJson(j as Map<String, Object?>),
+          ],
+        ),
+      ),
+    ],
+    builder: (_) => const ServiceTemplatesScreen(),
+  );
+
+  screenGoldenTest(
+    'Kategori ekle',
+    fileName: 'kategori_ekle',
+    overrides: base(),
+    builder: (context) {
+      final r = context.omvilaRenkler;
+      return ColoredBox(
+        color: r.ustKatman,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Material(
+            color: r.zeminYukseltilmis,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(OmvilaKose.koseXl),
+              ),
+            ),
+            child: const SheetBody(child: CategorySheet()),
           ),
         ),
       );

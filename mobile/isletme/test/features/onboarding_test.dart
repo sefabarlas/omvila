@@ -127,4 +127,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Kadıköy · İstanbul (UTC+3)'), findsOneWidget);
   });
+
+  testWidgets('hizmetler adımı boş Hizmetler ekranını açar', (tester) async {
+    final h = open(done: 2);
+    h.api
+      ..reply('GET', '/api/v1/manage/services', {'items': <Object?>[]})
+      ..reply('GET', '/api/v1/manage/service-categories', {
+        'items': <Object?>[],
+      });
+    await h.pumpApp(tester);
+    await tester.tap(find.text('Kuaför için hazır liste önerdik · 5 dk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Henüz hizmet yok'), findsOneWidget);
+  });
 }
