@@ -122,9 +122,16 @@ export function shortDate(localDate: string): string {
 
 /**
  * Ödeme satırının kalemi (sözleşme PaymentView): kapora "Kapora · 10:30 randevusu", kalan "Boya ve Fön · kalan", paket
- * satışı "Fön paketi · 5 seans", diğer randevu tahsilatı hizmet adları.
+ * satışı "Fön paketi · 5 seans", hediye çeki satışı "Hediye çeki satışı · 7K4M-Q2PX", diğer randevu tahsilatı hizmet
+ * adları (çekle ödemede de; yöntem "Hediye çeki").
  */
 export function paymentItemLabel(payment: PaymentView, timeZone: string): string {
+  if (payment.purpose === 'GiftVoucher') {
+    return payment.giftVoucherCode
+      ? `Hediye çeki satışı · ${payment.giftVoucherCode}`
+      : 'Hediye çeki satışı';
+  }
+
   if (payment.purpose === 'CustomerPackage') {
     const name = payment.packageName ?? 'Paket';
     return payment.packageSessionCount

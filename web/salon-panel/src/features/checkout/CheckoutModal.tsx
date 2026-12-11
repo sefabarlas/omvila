@@ -1,9 +1,9 @@
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
-import { formatMoney, formatTime, moneyInputValue } from '@omvila/ui-web/format';
+import { formatMoney, formatTime, moneyInputValue, parseMoneyInput } from '@omvila/ui-web/format';
 import { Avatar, Badge, Button, Modal, Switch, TextField, useToast } from '@omvila/ui-web/panel';
 import { displayStatus, statusLabels } from '@omvila/ui-web/status';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Gift, Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
@@ -11,6 +11,7 @@ import { useApi } from '@/app/api-context';
 import { queryKeys } from '@/app/query-keys';
 import { useSession } from '@/app/session';
 import type { AppointmentDetail } from '@/features/calendar/api';
+import { giftVoucherLookupQuery } from '@/features/gift-vouchers/api';
 import { customerLoyaltyCardQuery, loyaltyProgramQuery } from '@/features/loyalty/api';
 import { notificationSettingsQuery } from '@/features/settings/notification-api';
 import { Segmented } from '@/shared/Segmented';
@@ -29,6 +30,14 @@ import {
   remainderFor,
 } from './checkout';
 import type { CollectedMethod, PaymentRow } from './checkout';
+import {
+  lookupCode,
+  maxGiftVoucherRows,
+  suggestedMinor,
+  voucherProblem,
+  voucherRowErrors,
+} from './gift-voucher';
+import { GiftVoucherCodeField, GiftVoucherStatus } from './GiftVoucherFields';
 import { earnsStamp, loyaltyGift } from './loyalty-gift';
 
 interface CheckoutModalProps {
@@ -43,11 +52,12 @@ interface CheckoutModalProps {
   onConflict: () => void;
 }
 
-type MethodChoice = CollectedMethod | 'Package';
+type MethodChoice = CollectedMethod | 'GiftVoucher' | 'Package';
 
 const collectedOptions: { value: MethodChoice; label: string }[] = (
   ['Cash', 'Card', 'Transfer'] as const
 ).map((value) => ({ value, label: methodLabels[value] }));
+const voucherOption = { value: 'GiftVoucher' as MethodChoice, label: methodLabels.GiftVoucher };
 const ordinal = ['İkinci', 'Üçüncü'];
 
 /**
@@ -56,7 +66,8 @@ const ordinal = ['İkinci', 'Üçüncü'];
  * (OMVILA ödeme almaz). "Paketten" müşterinin kullanılabilir paket kalemi varsa görünür ve eşleşen kalemleri paketten
  * düşer; kalan tutar için ödeme satırı kalır. Pencere başına bir Idempotency-Key; sunucu reddederse yenilenir.
  * "Sadakat hediyesini kullan" (OdemeAlHediye, C6) müşterinin hakkıyla aynı hizmetteki kalemi 0 ₺ "Hediye" yapar; o
- * kalem paketten düşülmez ve primi yazılmaz.
+ * kalem paketten düşülmez ve primi yazılmaz. "Hediye çeki" (OdemeAlHediyeCeki, C4) kodla çeki bulur; tutar
+ * min(bakiye, kalan) önerilir, en çok iki çek. Çekle ödenen tutar tahsilat değildir (satış günü tahsil edildi).
  */
 export function CheckoutModal({
   detail,
@@ -105,16 +116,81 @@ export function CheckoutModal({
     { method: 'Cash', amount: moneyInputValue(detail.amountDue.amountMinor) },
   ]);
   const [rowErrors, setRowErrors] = useState<(string | undefined)[]>([]);
+  const [codeErrors, setCodeErrors] = useState<(string | undefined)[]>([]);
   const [totalError, setTotalError] = useState<string | undefined>();
   const [key, setKey] = useState(() => idempotencyKey()['Idempotency-Key']);
   const deposit = depositLine(detail);
   const tz = detail.timeZone;
   const status = displayStatus(detail.displayStatus);
   const showRows = due > 0;
+  const canUseVouchers = can('payment.collect');
+  // Çek satırları: kod tamamlanınca aranır; bulunamayan kod null. Tutar boşsa min(bakiye, kalan) önerilir.
+  const lookups = useQueries({
+    queries: rows.map((row) => {
+      const code = row.method === 'GiftVoucher' ? lookupCode(row.code ?? '') : null;
+      return { ...giftVoucherLookupQuery(api, code ?? ''), enabled: code !== null };
+    }),
+  });
+  const resolved = rows.map((row, i): PaymentRow => {
+    if (row.method !== 'GiftVoucher' || !lookupCode(row.code ?? '')) {
+      return row;
+    }
+
+    const lookup = lookups[i];
+    const notFound = lookup?.error instanceof ApiProblem && lookup.error.status === 404;
+    return { ...row, voucher: lookup?.data ?? (notFound ? null : undefined) };
+  });
+  const effectiveRows = resolved.map((row, i): PaymentRow => {
+    if (
+      row.method !== 'GiftVoucher' ||
+      row.amountEdited === true ||
+      !row.voucher ||
+      voucherProblem(row.voucher, today)
+    ) {
+      return row;
+    }
+
+    const others = resolved.reduce(
+      (sum, other, j) => (j === i ? sum : sum + (parseMoneyInput(other.amount) ?? 0)),
+      0,
+    );
+    const suggested = suggestedMinor(row.voucher, others, due);
+    return { ...row, amount: suggested > 0 ? moneyInputValue(suggested) : '' };
+  });
+  const voucherRows = rows.filter((row) => row.method === 'GiftVoucher').length;
+  const optionsFor = (row: PaymentRow, base: { value: MethodChoice; label: string }[]) =>
+    canUseVouchers && (row.method === 'GiftVoucher' || voucherRows < maxGiftVoucherRows)
+      ? [
+          ...base.slice(0, collectedOptions.length),
+          voucherOption,
+          ...base.slice(collectedOptions.length),
+        ]
+      : base;
 
   const resetErrors = () => {
     setRowErrors([]);
+    setCodeErrors([]);
     setTotalError(undefined);
+  };
+
+  /** Yöntem değişince: çek satırı kod ve tutarla boş açılır; çekten dönen satıra kalan tutar önerilir. */
+  const chooseMethod = (index: number, method: PaymentRow['method']) => {
+    const row = rows[index];
+    if (method === 'GiftVoucher') {
+      updateRow(index, { method, code: '', amount: '', amountEdited: false });
+    } else if (row?.method === 'GiftVoucher') {
+      updateRow(index, {
+        method,
+        code: undefined,
+        amountEdited: undefined,
+        amount: remainderFor(
+          effectiveRows.filter((_, i) => i !== index),
+          due,
+        ),
+      });
+    } else {
+      updateRow(index, { method });
+    }
   };
 
   const updateRow = (index: number, patch: Partial<PaymentRow>) => {
@@ -142,12 +218,48 @@ export function CheckoutModal({
 
     if (usePackage) {
       setUsePackage(false);
-      setRows([{ method: choice, amount: moneyInputValue(detail.amountDue.amountMinor) }]);
+      setRows([
+        choice === 'GiftVoucher'
+          ? { method: choice, code: '', amount: '' }
+          : { method: choice, amount: moneyInputValue(detail.amountDue.amountMinor) },
+      ]);
       return;
     }
 
-    updateRow(0, { method: choice });
+    chooseMethod(0, choice);
   };
+
+  /** "Kaldır" (ikinci ve üçüncü satır) ve son satırda "İkinci/Üçüncü ödeme ekle". */
+  const rowActions = (index: number, last: boolean) => (
+    <>
+      {index > 0 ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={<X size={16} aria-hidden="true" />}
+          onClick={() => {
+            resetErrors();
+            setRows((current) => current.filter((_, i) => i !== index));
+          }}
+        >
+          Kaldır
+        </Button>
+      ) : null}
+      {last && rows.length < maxPaymentRows ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={<Plus size={16} aria-hidden="true" />}
+          onClick={() => {
+            resetErrors();
+            setRows([...rows, { method: 'Cash', amount: remainderFor(effectiveRows, due) }]);
+          }}
+        >
+          {`${ordinal[rows.length - 1] ?? ''} ödeme ekle`}
+        </Button>
+      ) : null}
+    </>
+  );
 
   const onProblem = (problem: unknown) => {
     // Sunucu isteği reddetti: düzeltilmiş gövde yeni anahtarla gider (aynı anahtar farklı gövdeyle reddedilir).
@@ -180,6 +292,12 @@ export function CheckoutModal({
       return;
     }
 
+    if (problem instanceof ApiProblem && problem.code === 'gift_voucher_unavailable') {
+      setTotalError(errorMessage(problem.code));
+      void queryClient.invalidateQueries({ queryKey: ['gift-vouchers'] });
+      return;
+    }
+
     if (problem instanceof ApiProblem && problem.code === 'package_session_unavailable') {
       setTotalError(errorMessage(problem.code));
       setUsePackage(false);
@@ -198,23 +316,42 @@ export function CheckoutModal({
   };
 
   const submit = () => {
-    const check = checkRows(rows, due);
-    if (!check.ok) {
-      setRowErrors(check.rowErrors);
-      setTotalError(check.totalError);
+    const check = checkRows(effectiveRows, due);
+    const vouchers =
+      due > 0
+        ? voucherRowErrors(
+            effectiveRows,
+            effectiveRows.map((row) => parseMoneyInput(row.amount)),
+            today,
+          )
+        : [];
+    if (!check.ok || vouchers.some(Boolean)) {
+      setRowErrors(check.ok ? [] : check.rowErrors);
+      setTotalError(check.ok ? undefined : check.totalError);
+      setCodeErrors(vouchers);
       return;
     }
 
     resetErrors();
+    const currency = detail.total.currency;
+    const lines = check.amounts.map((amountMinor, i) => ({
+      row: effectiveRows[i],
+      amount: { amountMinor, currency },
+    }));
+    const giftVoucherRedemptions = lines.flatMap(({ row, amount }) =>
+      row?.method === 'GiftVoucher' && row.voucher
+        ? [{ giftVoucherId: row.voucher.id, amount }]
+        : [],
+    );
     complete.mutate(
       {
         detail,
         key,
         body: {
-          payments: check.amounts.map((amountMinor, i) => ({
-            method: rows[i]?.method ?? 'Cash',
-            amount: { amountMinor, currency: detail.total.currency },
-          })),
+          payments: lines.flatMap(({ row, amount }) =>
+            row && row.method !== 'GiftVoucher' ? [{ method: row.method, amount }] : [],
+          ),
+          ...(giftVoucherRedemptions.length > 0 ? { giftVoucherRedemptions } : {}),
           ...(redemptions.length > 0
             ? {
                 packageRedemptions: redemptions.map(
@@ -275,7 +412,11 @@ export function CheckoutModal({
     ...(invite ? ['müşteriye değerlendirme daveti gider'] : []),
     ...(stamp ? ['sadakat kartına 1 damga eklenir'] : []),
   ];
-  const info = `${commission}${effects.length > 0 ? `${effects.length > 1 ? ', ' : ' ve '}${effects.join(' ve ')}` : ''}.`;
+  const voucherNote =
+    showRows && voucherRows > 0
+      ? ' Çekle ödenen tutar bugünkü tahsilata girmez; çek satıldığı gün tahsil edildi.'
+      : '';
+  const info = `${commission}${effects.length > 0 ? `${effects.length > 1 ? ', ' : ' ve '}${effects.join(' ve ')}` : ''}.${voucherNote}`;
 
   return (
     <Modal
@@ -394,9 +535,10 @@ export function CheckoutModal({
               </PaymentBlock>
             ) : null}
             {showRows
-              ? rows.map((row, index) => {
+              ? effectiveRows.map((row, index) => {
                   const position = usePackage ? index + 1 : index;
                   const last = index === rows.length - 1;
+                  const isVoucher = row.method === 'GiftVoucher';
                   return (
                     <PaymentBlock
                       key={position}
@@ -408,17 +550,26 @@ export function CheckoutModal({
                             ? 'Kalan tutarın yöntemi'
                             : `${ordinal[index - 1] ?? ''} ödeme`
                       }
-                      options={position === 0 ? firstOptions : collectedOptions}
+                      options={optionsFor(row, position === 0 ? firstOptions : collectedOptions)}
                       value={row.method}
                       onChoose={(choice) => {
                         if (position === 0) {
                           chooseFirst(choice);
                         } else if (choice !== 'Package') {
-                          updateRow(index, { method: choice });
+                          chooseMethod(index, choice);
                         }
                       }}
                     >
-                      <div className={styles.amountRow}>
+                      <div className={isVoucher ? styles.voucherRow : styles.amountRow}>
+                        {isVoucher ? (
+                          <GiftVoucherCodeField
+                            code={row.code ?? ''}
+                            error={codeErrors[index]}
+                            onCode={(code) => {
+                              updateRow(index, { code, amount: '', amountEdited: false });
+                            }}
+                          />
+                        ) : null}
                         <TextField
                           className={styles.amount}
                           label="Tutar"
@@ -427,39 +578,17 @@ export function CheckoutModal({
                           value={row.amount}
                           error={rowErrors[index]}
                           onChange={(event) => {
-                            updateRow(index, { amount: event.target.value });
+                            updateRow(index, { amount: event.target.value, amountEdited: true });
                           }}
                         />
-                        {index > 0 ? (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            icon={<X size={16} aria-hidden="true" />}
-                            onClick={() => {
-                              resetErrors();
-                              setRows((current) => current.filter((_, i) => i !== index));
-                            }}
-                          >
-                            Kaldır
-                          </Button>
-                        ) : null}
-                        {last && rows.length < maxPaymentRows ? (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            icon={<Plus size={16} aria-hidden="true" />}
-                            onClick={() => {
-                              resetErrors();
-                              setRows((current) => [
-                                ...current,
-                                { method: 'Cash', amount: remainderFor(current, due) },
-                              ]);
-                            }}
-                          >
-                            {`${ordinal[rows.length - 1] ?? ''} ödeme ekle`}
-                          </Button>
-                        ) : null}
+                        {isVoucher ? null : rowActions(index, last)}
                       </div>
+                      {isVoucher ? (
+                        <>
+                          <GiftVoucherStatus row={row} today={today} />
+                          <div className={styles.amountRow}>{rowActions(index, last)}</div>
+                        </>
+                      ) : null}
                     </PaymentBlock>
                   );
                 })

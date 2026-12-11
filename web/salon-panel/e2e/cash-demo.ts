@@ -141,50 +141,77 @@ const kasaRows: Row[] = [
   ],
 ];
 
+/**
+ * KasaHediyeCeki (C4): en üstte Nur Ateş'in 1.000 ₺ Kart çek satışı, Okan Er'in randevusu çekle ödenmiş (450 ₺; toplama
+ * girmez). Bloklar tasarımdaki gibi: toplam 10.990 ₺, nakit 3.000 ₺, kart 6.890 ₺.
+ */
+const voucherRows: Row[] = [
+  [
+    '12:20',
+    'Nur Ateş',
+    { purpose: 'GiftVoucher', giftVoucherCode: '7K4M-Q2PX' },
+    'Card',
+    'Defne Kaya',
+    100000,
+  ],
+  ...kasaRows.map((row): Row =>
+    row[1] === 'Okan Er' ? [row[0], row[1], row[2], 'GiftVoucher', row[4], row[5]] : row,
+  ),
+];
+
 /** Kasa (tasarımdaki bloklar: 14 ödemenin toplamı; tabloda ilk yedisi görünür, tasarım gibi). */
 /** branch: istekteki şube (Prism oturumunun şubesi); kapatma gövdesi bu kimlikle gider. */
-export function demoCashDay(empty = false, branch = branchId) {
+export function demoCashDay(empty = false, branch = branchId, giftVouchers = false) {
   const zero = { amount: money(0), count: 0 };
   return {
     branchId: branch,
     date: today,
     timeZone: 'Europe/Istanbul',
     status: 'Open',
-    total: empty ? zero : { amount: money(1044000), count: 14 },
-    cash: empty ? zero : { amount: money(345000), count: 6 },
-    card: empty ? zero : { amount: money(589000), count: 5 },
+    total: empty ? zero : { amount: money(giftVouchers ? 1099000 : 1044000), count: 14 },
+    cash: empty
+      ? zero
+      : { amount: money(giftVouchers ? 300000 : 345000), count: giftVouchers ? 5 : 6 },
+    card: empty
+      ? zero
+      : { amount: money(giftVouchers ? 689000 : 589000), count: giftVouchers ? 6 : 5 },
     transfer: {
       ...(empty ? zero : { amount: money(110000), count: 3 }),
       depositAmount: money(empty ? 0 : 60000),
       otherAmount: money(empty ? 0 : 50000),
     },
     cashRefunded: money(0),
-    expectedCash: money(empty ? 0 : 345000),
+    expectedCash: money(empty ? 0 : giftVouchers ? 300000 : 345000),
     payments: empty
       ? []
-      : kasaRows.map(([time, name, extra, method, staffName, amount], i) => ({
-          id: `0193a8f0-0000-7000-8000-0000000c0${String(i).padStart(3, '0')}`,
-          branchId: branch,
-          method,
-          amount: money(amount),
-          isDeposit: false,
-          status: 'Recorded',
-          paidUtc: utc(today, time),
-          purpose: 'Appointment',
-          customer: {
-            brandCustomerId: `0193a8f0-0000-7000-8000-0000000d0${String(i).padStart(3, '0')}`,
-            fullName: name,
-          },
-          staffName,
-          recordedAfterDayClose: false,
-          ...extra,
-        })),
+      : (giftVouchers ? voucherRows : kasaRows).map(
+          ([time, name, extra, method, staffName, amount], i) => ({
+            id: `0193a8f0-0000-7000-8000-0000000c0${String(i).padStart(3, '0')}`,
+            branchId: branch,
+            method,
+            amount: money(amount),
+            isDeposit: false,
+            status: 'Recorded',
+            paidUtc: utc(today, time),
+            purpose: 'Appointment',
+            customer: {
+              brandCustomerId: `0193a8f0-0000-7000-8000-0000000d0${String(i).padStart(3, '0')}`,
+              fullName: name,
+            },
+            staffName,
+            recordedAfterDayClose: false,
+            ...extra,
+          }),
+        ),
     closing: null,
   };
 }
 
 /** Kasa ve KasaBos: takvim demosunun oturumu (sahip) ve saati; kasa yanıtı tasarım verisi. */
-export async function cashDemo(page: Page, { empty = false }: { empty?: boolean } = {}) {
+export async function cashDemo(
+  page: Page,
+  { empty = false, giftVouchers = false }: { empty?: boolean; giftVouchers?: boolean } = {},
+) {
   await calendarDemo(page);
   await page.route(/\/api\/v1\/manage\/cash\?/, (route) =>
     route.request().method() === 'OPTIONS'
@@ -194,6 +221,7 @@ export async function cashDemo(page: Page, { empty = false }: { empty?: boolean 
             demoCashDay(
               empty,
               new URL(route.request().url()).searchParams.get('branchId') ?? branchId,
+              giftVouchers,
             ),
           ),
         ),
