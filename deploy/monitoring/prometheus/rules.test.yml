@@ -1,0 +1,204 @@
+# promtool test rules rules.test.yml (docs/mimari/izleme.md § Kuralları sınamak).
+rule_files:
+  - rules.yml
+evaluation_interval: 1m
+
+tests:
+  - name: 5xx oranı eşiği aşınca kritik; az trafikte susar
+    interval: 1m
+    input_series:
+      - series: 'http_server_request_duration_seconds_count{job="omvila-api", http_response_status_code="200", http_route="/x"}'
+        values: '0+90x30'
+      - series: 'http_server_request_duration_seconds_count{job="omvila-api", http_response_status_code="500", http_route="/x"}'
+        values: '0+10x30'
+      - series: 'http_server_request_duration_seconds_count{job="omvila-api", http_response_status_code="200", http_route="/y"}'
+        values: '0+0x30'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ApiHataOrani
+        exp_alerts:
+          - exp_labels: { severity: kritik }
+            exp_annotations:
+              summary: API isteklerinin %5'inden fazlası 5xx dönüyor
+              description: Son 10 dakikada 5xx oranı 10%. Grafana › OMVILA › Genel bakış ve Loki'de seviye Error.
+  - name: az sayıda 5xx uyarı üretmez
+    interval: 1m
+    input_series:
+      - series: 'http_server_request_duration_seconds_count{job="omvila-api", http_response_status_code="200"}'
+        values: '0+1x30'
+      - series: 'http_server_request_duration_seconds_count{job="omvila-api", http_response_status_code="503"}'
+        values: '0+0x10 1+0x20'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ApiHataOrani
+        exp_alerts: []
+
+  - name: süreç metrikleri kesilince uyarı
+    interval: 1m
+    input_series:
+      - series: 'omvila_process_up{job="omvila-api", instance="a"}'
+        values: '1x5 _x20'
+      - series: 'omvila_process_up{job="omvila-worker", instance="w"}'
+        values: '1x25'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: ApiMetrikGondermiyor
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: ApiMetrikGondermiyor
+        exp_alerts:
+          - exp_labels: { severity: kritik, job: omvila-api }
+            exp_annotations:
+              summary: api süreci 5 dakikadır metrik göndermiyor
+              description: api kapsayıcısı düşmüş, yeniden başlıyor veya Collector'a ulaşamıyor olabilir (docker compose ps, logs api).
+      - eval_time: 15m
+        alertname: WorkerMetrikGondermiyor
+        exp_alerts: []
+
+  - name: outbox gecikmesi
+    interval: 1m
+    input_series:
+      - series: 'omvila_outbox_lag_seconds{job="omvila-worker", instance="w"}'
+        values: '0x5 400x15'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: OutboxGecikmesi
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: OutboxGecikmesi
+        exp_alerts:
+          - exp_labels: { severity: kritik, job: omvila-worker }
+            exp_annotations:
+              summary: Entegrasyon olayları 5 dakikadan uzun süredir dağıtılmayı bekliyor
+              description: En eski bekleyen olay 6m 40s önce yazıldı. İşleyici hatası için Loki'de "Integration event handler".
+
+  - name: iş gecikmesi aralığa göre
+    interval: 1m
+    input_series:
+      # 60 sn aralıklı iş t=0'da başarılı, sonra hiç; eşik 2×60+900 = 1020 sn (17 dk) + 5 dk bekleme.
+      - series: 'omvila_job_last_success_seconds{job="omvila-worker", instance="w", omvila_job="DispatchNotifications"}'
+        values: '0x40'
+      - series: 'omvila_job_interval_seconds{job="omvila-worker", instance="w", omvila_job="DispatchNotifications"}'
+        values: '60x40'
+      # Günlük iş: aynı sürede uyarı yok.
+      - series: 'omvila_job_last_success_seconds{job="omvila-worker", instance="w", omvila_job="ApplyRetention"}'
+        values: '0x40'
+      - series: 'omvila_job_interval_seconds{job="omvila-worker", instance="w", omvila_job="ApplyRetention"}'
+        values: '86400x40'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: IsGecikti
+        exp_alerts: []
+      - eval_time: 30m
+        alertname: IsGecikti
+        exp_alerts:
+          - exp_labels:
+              {
+                severity: kritik,
+                job: omvila-worker,
+                instance: w,
+                omvila_job: DispatchNotifications,
+              }
+            exp_annotations:
+              summary: Periyodik iş DispatchNotifications beklenen sürede başarıyla çalışmadı
+              description: Son başarılı çalışma 30m 0s önce. infra.job_runs ve Loki'de "Job DispatchNotifications failed".
+
+  - name: art arda iş hatası
+    interval: 1m
+    input_series:
+      - series: 'omvila_job_runs_total{job="omvila-worker", omvila_job="SendDailySummaries", outcome="failed"}'
+        values: '0 1 2 3 4 4 4'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: IsArtArdaHata
+        exp_alerts:
+          - exp_labels: { severity: uyari, job: omvila-worker, omvila_job: SendDailySummaries }
+            exp_annotations:
+              summary: Periyodik iş SendDailySummaries son 30 dakikada en az 3 kez hata verdi
+              description: Hata türü infra.job_runs.error'da, ayrıntı Loki'de.
+
+  - name: SMS sağlayıcı reddi ve teslim hatası
+    interval: 1m
+    input_series:
+      - series: 'omvila_sms_sends_total{job="omvila-worker", result="accepted"}'
+        values: '0+2x30'
+      - series: 'omvila_sms_sends_total{job="omvila-worker", result="rejected"}'
+        values: '0+1x30'
+      - series: 'omvila_sms_delivery_reports_total{job="omvila-api", result="delivered"}'
+        values: '0+1x70'
+      - series: 'omvila_sms_delivery_reports_total{job="omvila-api", result="undelivered"}'
+        values: '0+1x70'
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: SmsSaglayiciReddi
+        exp_alerts:
+          - exp_labels: { severity: kritik }
+            exp_annotations:
+              summary: SMS sağlayıcısı gönderimlerin %20'sinden fazlasını reddediyor veya yanıt vermiyor
+              description: Oran 33.33%. Giriş kodları gitmiyor olabilir; Loki'de "[Verimor]", sağlayıcı paneli ve kontör.
+      - eval_time: 65m
+        alertname: SmsTeslimHatasi
+        exp_alerts:
+          - exp_labels: { severity: uyari }
+            exp_annotations:
+              summary: Son 1 saatte SMS'lerin %20'sinden fazlası teslim edilemedi
+              description: Oran 50%. Sağlayıcı panelinde operatör ve başlık (BTK) durumu.
+
+  - name: disk doluluğu iki eşikte
+    interval: 1m
+    input_series:
+      - series: 'system_filesystem_utilization_ratio{job="omvila-host", instance="h", mountpoint="/", device="/dev/vda1", mode="rw", type="ext4"}'
+        values: '0.5x5 0.75x20 0.9x10'
+    alert_rule_test:
+      - eval_time: 22m
+        alertname: DiskDoluyor
+        exp_alerts:
+          - exp_labels: { severity: uyari, instance: h, mountpoint: / }
+            exp_annotations:
+              summary: Disk / %70'in üstünde
+              description: Doluluk 75%. docker system df, yerel pg_dump klasörü; gerekirse disk büyütülür (canli-ortam.md § 1).
+      - eval_time: 22m
+        alertname: DiskDolu
+        exp_alerts: []
+      - eval_time: 34m
+        alertname: DiskDolu
+        exp_alerts:
+          - exp_labels: { severity: kritik, instance: h, mountpoint: / }
+            exp_annotations:
+              summary: Disk / %85'in üstünde
+              description: Doluluk 90%. Disk dolarsa PostgreSQL yazamaz; hemen yer açın.
+
+  - name: karşı sunucu erişilemiyor
+    interval: 1m
+    input_series:
+      - series: 'httpcheck_status{job="omvila-uptime", http_url="https://api.omvila.com.tr/health/live", http_status_class="2xx", http_method="GET"}'
+        values: '1x10 0x15'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: KarsiSunucuErisilemiyor
+        exp_alerts: []
+      - eval_time: 25m
+        alertname: KarsiSunucuErisilemiyor
+        exp_alerts:
+          - exp_labels: { severity: kritik, http_url: 'https://api.omvila.com.tr/health/live' }
+            exp_annotations:
+              summary: https://api.omvila.com.tr/health/live 5 dakikadır yanıt vermiyor
+              description: Diğer sunucu (test ↔ canlı) veya onun Caddy/API'si düşmüş olabilir. Sağlayıcı paneli ve ssh ile denetleyin.
+
+  - name: yedek yaşı
+    interval: 1h
+    input_series:
+      # Günde bir gönderilen gösterge (değer = Unix zamanı); ikinci gün gelmiyor.
+      - series: 'omvila_backup_last_success_seconds{job="omvila-backup"}'
+        values: '0 _x40'
+    alert_rule_test:
+      - eval_time: 20h
+        alertname: YedekEski
+        exp_alerts: []
+      - eval_time: 30h
+        alertname: YedekEski
+        exp_alerts:
+          - exp_labels: { severity: kritik, job: omvila-backup }
+            exp_annotations:
+              summary: Son başarılı veritabanı yedeği 26 saatten eski
+              description: journalctl -u omvila-backup -n 100 (deploy/production/backup/README.md).

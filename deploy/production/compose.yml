@@ -1,6 +1,7 @@
 # Canlı ortam (tek sunucu; ADR-0011, docs/mimari/canli-ortam.md). Ortam değişkenleri: deploy/production/env.example
 #   Sunucuda: cd /srv/omvila/app && docker compose -f deploy/production/compose.yml --env-file ../production.env up -d --wait
-# Yalnız Caddy dışarı açılır (80/443). Docker'ın yayınladığı portlar ufw'yi atlar: başka hizmete `ports` eklemeyin.
+# Yalnız Caddy dışarı açılır (80/443). Docker'ın yayınladığı portlar ufw'yi atlar: başka hizmete `ports` eklemeyin
+# (istisna: yalnız 127.0.0.1'e yayınlanan Grafana ve Collector; dışarıdan erişilmez).
 # YASAK: `down -v` ve `volume rm` (pgdata canlı veritabanıdır, caddy_data sertifikalardır).
 # Test ortamından farkları: sahte SMS/push yok, SMS günlüğü ve basic auth yok, demo verisi (seed) yok, dosyalar S3'te,
 # altyapı imajları özetle sabit (A3 bulgu 22), PostgreSQL 8 GB sunucuya göre ayarlı.
@@ -66,6 +67,8 @@ x-api-env: &api-env
   Email__Smtp__UserName: ${EMAIL_SMTP_USER:?EMAIL_SMTP_USER}
   Email__Smtp__Password: ${EMAIL_SMTP_PASSWORD:?EMAIL_SMTP_PASSWORD}
   Platform__OpsAlertEmail: ${OPS_ALERT_EMAIL:?OPS_ALERT_EMAIL}
+  # Metrik ve günlükler izleme yığınına (ADR-0012); günlük konsola da yazılır.
+  Telemetry__OtlpEndpoint: http://otel-collector:4318
 
 services:
   # Resmî imaj + WAL-G (postgres/Dockerfile; taban imaj ve WAL-G ikilisi sabit). Sunucuda derlenir.
@@ -232,6 +235,7 @@ services:
       RANDEVU_HOST: ${RANDEVU_HOST:-r.omvila.com.tr}
       SITE_HOST: ${SITE_HOST:-omvila.com.tr}
       SITE_TLS: ${SITE_TLS:-}
+      GRAFANA_HOST: ${GRAFANA_HOST:-grafana.omvila.com.tr}
       API_URL: ${API_URL:-https://api.omvila.com.tr}
       ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL (Let's Encrypt bildirimleri)}
     volumes:
@@ -250,6 +254,51 @@ services:
       - rezervasyon
       - tanitim
 
+  # --- İzleme (ADR-0012, docs/mimari/izleme.md): ortak tanımlar deploy/monitoring/compose.yml'de. ---
+  otel-collector:
+    extends:
+      file: ../monitoring/compose.yml
+      service: otel-collector
+    environment:
+      # Karşı sunucunun canlılık adresi dakikada bir yoklanır; ulaşılamazsa bu sunucu e-posta gönderir.
+      UPTIME_CHECK_URL: ${UPTIME_CHECK_URL:-https://api.test.omvila.com.tr/health/live}
+    ports:
+      # Gece yedeği (backup/backup.sh) son başarı anını buraya gönderir (YedekEski uyarısı); yalnız sunucunun kendisinden.
+      - '127.0.0.1:4318:4318'
+
+  prometheus:
+    extends:
+      file: ../monitoring/compose.yml
+      service: prometheus
+
+  loki:
+    extends:
+      file: ../monitoring/compose.yml
+      service: loki
+
+  alertmanager:
+    extends:
+      file: ../monitoring/compose.yml
+      service: alertmanager
+    environment:
+      # Boşsa uyarılar kimseye gönderilmez, yalnız Grafana'da görünür.
+      OPS_ALERT_EMAIL: ${OPS_ALERT_EMAIL:-}
+      OMVILA_ENV: canlı
+      EMAIL_SMTP_HOST: ${EMAIL_SMTP_HOST:-}
+      EMAIL_SMTP_PORT: ${EMAIL_SMTP_PORT:-587}
+      EMAIL_SMTP_USER: ${EMAIL_SMTP_USER:-}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-bildirim@omvila.com.tr}
+
+  grafana:
+    extends:
+      file: ../monitoring/compose.yml
+      service: grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD (Grafana yönetici parolası)}
+      # Kenardaki Caddy'den https://<GRAFANA_HOST> (Caddyfile); bağlantılar ve yönlendirmeler bu kökle.
+      GF_SERVER_DOMAIN: ${GRAFANA_HOST:-grafana.omvila.com.tr}
+      GF_SERVER_ROOT_URL: https://${GRAFANA_HOST:-grafana.omvila.com.tr}/
+
 # Sabit alt ağ: API yalnız bu ağdan gelen yönlendirme başlıklarına güvenir (test ortamının 172.30.0.0/24'ünden ayrı).
 networks:
   default:
@@ -261,3 +310,12 @@ volumes:
   pgdata:
   caddy_data:
   caddy_config:
+  prometheus_data:
+  loki_data:
+  alertmanager_data:
+  grafana_data:
+
+# Alertmanager'ın SMTP parolası; dosyaya yazılmaz (deploy/monitoring/alertmanager/baslat.sh).
+secrets:
+  smtp_password:
+    environment: EMAIL_SMTP_PASSWORD

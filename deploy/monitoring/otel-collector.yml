@@ -1,0 +1,96 @@
+# OpenTelemetry Collector (ADR-0012; işletim: docs/mimari/izleme.md). Dışarı açık değil; api ve worker iç ağdan
+# OTLP/HTTP (4318) ile metrik ve günlük gönderir. Gelenler:
+#  - metrics/app: uygulama metrikleri → Prometheus (OTLP alıcısı)
+#  - metrics/host: sunucunun disk ve belleği (host_metrics, /hostfs salt okunur) → Prometheus, job="omvila-host"
+#  - metrics/uptime: karşı sunucunun /health/live adresi dakikada bir (http_check) → Prometheus, job="omvila-uptime"
+#  - logs: uygulama günlükleri → kişisel veri süzgeci (ikinci katman) → Loki
+# Ortamdan: UPTIME_CHECK_URL (karşı sunucu). Yapılandırmada `$` yazmak için `$$`.
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+  host_metrics:
+    root_path: /hostfs
+    collection_interval: 60s
+    scrapers:
+      filesystem:
+        include_fs_types:
+          fs_types: [ext4, xfs, btrfs]
+          match_type: strict
+        metrics:
+          system.filesystem.utilization:
+            enabled: true
+      memory:
+        metrics:
+          system.memory.utilization:
+            enabled: true
+  http_check:
+    collection_interval: 60s
+    targets:
+      - endpoint: ${env:UPTIME_CHECK_URL}
+        method: GET
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 100
+    spike_limit_mib: 25
+  batch: {}
+  resource/host:
+    attributes:
+      - { key: service.name, value: omvila-host, action: upsert }
+  resource/uptime:
+    attributes:
+      - { key: service.name, value: omvila-uptime, action: upsert }
+  # İkinci katman (birincisi uygulamada, LogRedaction): telefon, TR IBAN, JWT, Bearer, e-posta. RE2 (geriye bakış yok).
+  transform/redact:
+    error_mode: ignore
+    log_statements:
+      - context: log
+        statements:
+          - 'replace_pattern(log.body, "eyJ[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]*", "[gizli]") where IsString(log.body)'
+          - 'replace_pattern(log.body, "(?i)\\bbearer\\s+[A-Za-z0-9._~+/=-]{8,}", "Bearer [gizli]") where IsString(log.body)'
+          - 'replace_pattern(log.body, "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[gizli]") where IsString(log.body)'
+          - 'replace_pattern(log.body, "(?i)\\bTR\\d{2}(?:\\s?\\d{4}){5}\\s?\\d{2}\\b", "[gizli]") where IsString(log.body)'
+          - 'replace_pattern(log.body, "\\+\\d{1,3}(?:[\\s-]?\\d){8,12}", "[gizli]") where IsString(log.body)'
+          - 'replace_pattern(log.body, "\\b0\\s?5\\d{2}(?:[\\s-]?\\d){7}\\b", "[gizli]") where IsString(log.body)'
+          - 'replace_all_patterns(log.attributes, "value", "eyJ[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]{5,}\\.[A-Za-z0-9_-]*", "[gizli]")'
+          - 'replace_all_patterns(log.attributes, "value", "(?i)\\bbearer\\s+[A-Za-z0-9._~+/=-]{8,}", "Bearer [gizli]")'
+          - 'replace_all_patterns(log.attributes, "value", "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", "[gizli]")'
+          - 'replace_all_patterns(log.attributes, "value", "(?i)\\bTR\\d{2}(?:\\s?\\d{4}){5}\\s?\\d{2}\\b", "[gizli]")'
+          - 'replace_all_patterns(log.attributes, "value", "\\+\\d{1,3}(?:[\\s-]?\\d){8,12}", "[gizli]")'
+          - 'replace_all_patterns(log.attributes, "value", "\\b0\\s?5\\d{2}(?:[\\s-]?\\d){7}\\b", "[gizli]")'
+
+exporters:
+  otlp_http/prometheus:
+    metrics_endpoint: http://prometheus:9090/api/v1/otlp/v1/metrics
+  otlp_http/loki:
+    logs_endpoint: http://loki:3100/otlp/v1/logs
+
+service:
+  extensions: [health_check]
+  telemetry:
+    logs:
+      level: warn
+  pipelines:
+    metrics/app:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp_http/prometheus]
+    metrics/host:
+      receivers: [host_metrics]
+      processors: [memory_limiter, resource/host, batch]
+      exporters: [otlp_http/prometheus]
+    metrics/uptime:
+      receivers: [http_check]
+      processors: [memory_limiter, resource/uptime, batch]
+      exporters: [otlp_http/prometheus]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, transform/redact, batch]
+      exporters: [otlp_http/loki]

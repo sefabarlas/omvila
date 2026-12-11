@@ -58,8 +58,12 @@ if ! compose up -d --remove-orphans --wait --wait-timeout 300; then
   echo "Yığın sağlıklı açılmadı. Günlük: cd $dir/app && TAG=$short docker compose -f deploy/production/compose.yml --env-file ../production.env logs migrate api worker" >&2
   exit 1
 fi
-# Caddyfile ve postgresql.conf bağlama ile takılı; app dizini yer değiştirince çalışan kapsayıcı eski dosyayı görür.
-compose restart caddy >/dev/null
+# Caddyfile, postgresql.conf ve izleme yapılandırmaları bağlama ile takılı; app dizini yer değiştirince çalışan kapsayıcı
+# eski dosyayı görür. postgres yeniden başlatılmaz (kesinti); izleme hizmetleri ve Caddy yeni dosyayı okusun diye başlar.
+# Eski bir commit'e geri dönüşte izleme hizmetleri tanımlı olmayabilir: yalnız tanımlı olanlar.
+monitoring=$(compose config --services | grep -xE 'otel-collector|prometheus|loki|alertmanager|grafana' || true)
+# shellcheck disable=SC2086 # hizmet adları boşlukla ayrık liste
+compose restart caddy $monitoring >/dev/null
 docker image prune -f >/dev/null
 compose ps --format '{{.Service}} {{.Status}}'
 # Komutun kendisi de sürümle gelir; eski bir commit geri dağıtılırsa (dosya yoksa) mevcut komut kalır.

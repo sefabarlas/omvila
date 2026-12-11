@@ -40,11 +40,17 @@ flowchart LR
   W[worker<br/>--role=worker] --> PG
   W -->|SMTP 587, STARTTLS| Z[Zoho Mail]
   M[migrate<br/>tek seferlik] --> PG
+  API -->|OTLP| OC[otel-collector]
+  W -->|OTLP| OC
+  OC --> PR[(prometheus)]
+  OC --> LK[(loki)]
+  PR --> AM[alertmanager] -->|e-posta| Z
 ```
 
 - Tanım: [`deploy/staging/compose.yml`](../../deploy/staging/compose.yml), kenar sunucusu [`deploy/staging/Caddyfile`](../../deploy/staging/Caddyfile), ortam değişkenleri [`deploy/staging/env.example`](../../deploy/staging/env.example).
 - Dışarı yalnız Caddy açılır (80, 443/tcp, 443/udp). Postgres, API ve worker yalnız compose iç ağındadır.
 - İç ağın alt ağı sabittir (`STAGING_SUBNET`, varsayılan `172.30.0.0/24`). API, `X-Forwarded-For` ve `X-Forwarded-Proto` başlıklarına yalnız bu ağdan gelirse güvenir; OTP'nin IP başına sınırı böylece ziyaretçinin gerçek IP'sini görür.
+- İzleme yığını (otel-collector, prometheus, loki, alertmanager, grafana) aynı compose'ta, dışarı kapalı; yalnız Grafana Caddy üzerinden `https://grafana.test.omvila.com.tr`'de, kendi girişiyle (basic auth yok; yedek yol `127.0.0.1:3000`, ssh -L). Test sunucusu canlının `/health/live` adresini yoklar: canlı düşünce uyarıyı bu sunucu gönderir. İşletim: [izleme.md](izleme.md) (ADR-0012).
 - api, worker, migrate ve seed aynı imajdır; yalnız `--role` değişir. `migrate` her açılışta önce çalışır ve çıkar; api ve worker onu bekler.
 - İmajlar: `ghcr.io/sefabarlas/omvila-<api|salon-panel|platform-panel|rezervasyon|tanitim>:<TAG>`. API ve site adresleri web imajlarına derlemede gömülür; adres değişirse web imajları yeniden derlenir.
 - Yüklenen dosyalar (dekont, marka logosu, personel fotoğrafı) api'nin `/data/files` biriminde (`FileStorage__RootPath`). Logo adresinin kökü `FileStorage__PublicBaseUrl` (compose'da `https://${API_HOST}/`; yeni gizli değer gerekmez): `logoUrl` = `https://api.test.omvila.com.tr/api/v1/public/brand-logos/<kimlik>.png` (T-159). Personel fotoğrafı aynı kökle: `photoUrl` = `…/api/v1/public/staff-photos/<kimlik>.jpg` (T-160).
@@ -177,7 +183,7 @@ alias dc='cd /srv/omvila/app && docker compose -f deploy/staging/compose.yml --e
 | İş | Komut |
 |---|---|
 | Durum | `dc ps` |
-| Günlük | `dc logs -f api worker` (SMS metni, telefon, ad günlüğe yazılmaz) |
+| Günlük | `dc logs -f api worker` (SMS metni, telefon, ad günlüğe yazılmaz); arama ve pano Grafana'da ([izleme.md](izleme.md)) |
 | Yeniden başlatma | `dc restart api worker` |
 | Durdurma (veri kalır) | `dc down` |
 | Veritabanına bağlanma | `dc exec postgres psql -U omvila_migrator -d omvila` |

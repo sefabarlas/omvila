@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using NodaTime;
+using Omvila.Infrastructure.Observability;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Infrastructure.Sms;
 using Omvila.Modules.Notifications.Domain;
@@ -41,6 +42,7 @@ internal sealed class SmsDeliveryReportHandler(
         {
             foreach (var message in byProviderId[report.ProviderMessageId])
             {
+                OmvilaMetrics.SmsDeliveryReported(report.Delivered);
                 if (report.Delivered)
                 {
                     message.MarkDelivered(now);

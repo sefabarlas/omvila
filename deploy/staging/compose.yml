@@ -2,7 +2,7 @@
 #   cp deploy/staging/env.example deploy/staging/.env   # değerleri doldurun (depoya girmez)
 #   docker compose -f deploy/staging/compose.yml --env-file deploy/staging/.env up -d            # GHCR imajları
 #   docker compose -f deploy/staging/compose.yml --env-file deploy/staging/.env up -d --build    # yerelde derle
-# Yalnız Caddy dışarı açılır (80/443); postgres, api vb. yalnız iç ağda.
+# Yalnız Caddy dışarı açılır (80/443); postgres, api vb. yalnız iç ağda (Grafana yalnız 127.0.0.1:3000, ssh -L ile).
 name: omvila-staging
 
 x-api-image: &api-image
@@ -70,6 +70,8 @@ x-api-env: &api-env
   Email__Smtp__Password: ${EMAIL_SMTP_PASSWORD:-}
   # OTP SMS bütçesi alarmının alıcısı (T-167); boşsa alarm yalnız günlükte.
   Platform__OpsAlertEmail: ${OPS_ALERT_EMAIL:-}
+  # Metrik ve günlükler izleme yığınına (ADR-0012); günlük konsola da yazılır.
+  Telemetry__OtlpEndpoint: http://otel-collector:4318
 
 services:
   postgres:
@@ -204,6 +206,7 @@ services:
       SMS_HOST: ${SMS_HOST:-sms.test.omvila.com.tr}
       WWW_HOST: ${WWW_HOST:-www.test.omvila.com.tr}
       YAKINDA_HOST: ${YAKINDA_HOST:-omvila.com.tr}
+      GRAFANA_HOST: ${GRAFANA_HOST:-grafana.test.omvila.com.tr}
       SMS_LOG_PATH: ${SMS_LOG_PATH:-/dev/sms}
       # Ön yüzlerin CSP'sinde connect-src ve img-src kökeni (web imajlarına gömülen API adresiyle aynı).
       API_URL: ${API_URL:-https://api.test.omvila.com.tr}
@@ -225,6 +228,48 @@ services:
       - rezervasyon
       - tanitim
 
+  # --- İzleme (ADR-0012, docs/mimari/izleme.md): ortak tanımlar deploy/monitoring/compose.yml'de. ---
+  otel-collector:
+    extends:
+      file: ../monitoring/compose.yml
+      service: otel-collector
+    environment:
+      # Karşı sunucunun canlılık adresi dakikada bir yoklanır; ulaşılamazsa bu sunucu e-posta gönderir.
+      UPTIME_CHECK_URL: ${UPTIME_CHECK_URL:-https://api.omvila.com.tr/health/live}
+
+  prometheus:
+    extends:
+      file: ../monitoring/compose.yml
+      service: prometheus
+
+  loki:
+    extends:
+      file: ../monitoring/compose.yml
+      service: loki
+
+  alertmanager:
+    extends:
+      file: ../monitoring/compose.yml
+      service: alertmanager
+    environment:
+      # Boşsa uyarılar kimseye gönderilmez, yalnız Grafana'da görünür.
+      OPS_ALERT_EMAIL: ${OPS_ALERT_EMAIL:-}
+      OMVILA_ENV: test
+      EMAIL_SMTP_HOST: ${EMAIL_SMTP_HOST:-}
+      EMAIL_SMTP_PORT: ${EMAIL_SMTP_PORT:-587}
+      EMAIL_SMTP_USER: ${EMAIL_SMTP_USER:-}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-bildirim@omvila.com.tr}
+
+  grafana:
+    extends:
+      file: ../monitoring/compose.yml
+      service: grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD (Grafana yönetici parolası)}
+      # Kenardaki Caddy'den https://<GRAFANA_HOST> (Caddyfile); bağlantılar ve yönlendirmeler bu kökle.
+      GF_SERVER_DOMAIN: ${GRAFANA_HOST:-grafana.test.omvila.com.tr}
+      GF_SERVER_ROOT_URL: https://${GRAFANA_HOST:-grafana.test.omvila.com.tr}/
+
 # Sabit alt ağ: API yalnız bu ağdan gelen yönlendirme başlıklarına güvenir. Sunucuda çakışırsa STAGING_SUBNET değişir.
 networks:
   default:
@@ -237,3 +282,12 @@ volumes:
   files:
   caddy_data:
   caddy_config:
+  prometheus_data:
+  loki_data:
+  alertmanager_data:
+  grafana_data:
+
+# Alertmanager'ın SMTP parolası; dosyaya yazılmaz (deploy/monitoring/alertmanager/baslat.sh).
+secrets:
+  smtp_password:
+    environment: EMAIL_SMTP_PASSWORD

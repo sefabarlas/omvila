@@ -1,0 +1,23 @@
+# Alertmanager (ADR-0012). baslat.sh ${...} yer tutucularını ortamdan doldurur; SMTP parolası Compose gizli değerinden
+# (/run/secrets/smtp_password) okunur, dosyaya yazılmaz. OPS_ALERT_EMAIL boşsa bu dosya yerine bos.yml kullanılır.
+global:
+  smtp_smarthost: '${EMAIL_SMTP_HOST}:${EMAIL_SMTP_PORT}'
+  smtp_from: 'OMVILA izleme <${EMAIL_FROM_ADDRESS}>'
+  smtp_auth_username: '${EMAIL_SMTP_USER}'
+  smtp_auth_password_file: /run/secrets/smtp_password
+  smtp_require_tls: true
+
+route:
+  receiver: ekip
+  group_by: [alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: ekip
+    email_configs:
+      - to: '${OPS_ALERT_EMAIL}'
+        send_resolved: true
+        headers:
+          Subject: '[OMVILA ${OMVILA_ENV}] {{ if eq .Status "firing" }}Uyarı{{ else }}Düzeldi{{ end }}: {{ .CommonLabels.alertname }}'
