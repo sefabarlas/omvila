@@ -169,7 +169,7 @@ E = {
 ]),
 'isletme-uygulamasi': ("İşletme uygulaması", "mobile/isletme", [
  ('Acilis','Açılış','5','—'),('Giris','Giriş; yeni işletme için Kayıt bağlantısı (10)','5 / 10','manageRequestOtp'),('GirisKod','SMS kodu (kayıtta da kullanılır)','5 / 10','manageVerifyOtp'),
- ('Kayit','Kayıt: işletmenizi oluşturun (ad, işletme adı, tür, telefon, koşullar)','10','manageSignup'),
+ ('Kayit','Kayıt: işletmenizi oluşturun (ad, işletme adı, tür (7), telefon, koşullar)','10','manageSignup'),
  ('MainKurulum','Bugün: ilk randevuya 4 adım kurulum kartı','10','manageGetOnboarding, manageRecordOnboardingEvent'),
  ('BildirimIzni','Bildirim izni','5','manageRegisterDevice'),
  ('Main','Bugün','5','manageGetToday'),('MainBos','Bugün randevu yok','5','—'),('MainBildirimKapali','Bildirim kapalı şeridi','5','—'),
@@ -188,7 +188,7 @@ E = {
  ('Ayarlar','Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda)','—','manageGetBrand, manageUploadBrandLogo'),
  ('LogoKirp','Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince)','B2','manageUploadBrandLogo'),
  ('BildirimAyar','Bildirim ayarları','5','manageGetMyNotificationPreferences'),
- ('IsletmeBilgileri','İşletme bilgileri: ad, tür, şube adı, adres, telefon','10','manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch'),
+ ('IsletmeBilgileri','İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon','10','manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch'),
  ('CalismaSaatleri','Çalışma saatleri: haftalık aralıklar, gece taşması, özel günler','10','manageGetBranchWorkingHours, manageSetBranchWorkingHours, manageListBranchOverrides, manageDeleteBranchOverride'),
  ('OzelGunEkle','Özel gün ekle (alt sayfa): kapalı veya özel saat','10','manageCreateBranchOverride'),
  ('RezervasyonSayfasi','Rezervasyon sayfası: bağlantı, QR, paylaşım, galeri, görünüm, müşteriye not','10','manageGetBookingPageSettings, manageUpdateBookingPageSettings, manageAddBrandGalleryPhoto, manageReorderBrandGallery, manageDeleteBrandGalleryPhoto'),

@@ -227,7 +227,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Acilis](ekranlar/isletme-uygulamasi/Acilis.png) | Açılış | 5 | — | ✓ |
 | [Giris](ekranlar/isletme-uygulamasi/Giris.png) | Giriş; yeni işletme için Kayıt bağlantısı (10) | 5 / 10 | manageRequestOtp | ✓ |
 | [GirisKod](ekranlar/isletme-uygulamasi/GirisKod.png) | SMS kodu (kayıtta da kullanılır) | 5 / 10 | manageVerifyOtp | ✓ |
-| [Kayit](ekranlar/isletme-uygulamasi/Kayit.png) | Kayıt: işletmenizi oluşturun (ad, işletme adı, tür, telefon, koşullar) | 10 | manageSignup | ✓ |
+| [Kayit](ekranlar/isletme-uygulamasi/Kayit.png) | Kayıt: işletmenizi oluşturun (ad, işletme adı, tür (7), telefon, koşullar) | 10 | manageSignup | ✓ |
 | [MainKurulum](ekranlar/isletme-uygulamasi/MainKurulum.png) | Bugün: ilk randevuya 4 adım kurulum kartı | 10 | manageGetOnboarding, manageRecordOnboardingEvent | ✓ |
 | [BildirimIzni](ekranlar/isletme-uygulamasi/BildirimIzni.png) | Bildirim izni | 5 | manageRegisterDevice | ✓ |
 | [Main](ekranlar/isletme-uygulamasi/Main.png) | Bugün | 5 | manageGetToday | ✓ |
@@ -258,7 +258,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
 | [LogoKirp](ekranlar/isletme-uygulamasi/LogoKirp.png) | Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince) | B2 | manageUploadBrandLogo | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
-| [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür, şube adı, adres, telefon | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
+| [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
 | [CalismaSaatleri](ekranlar/isletme-uygulamasi/CalismaSaatleri.png) | Çalışma saatleri: haftalık aralıklar, gece taşması, özel günler | 10 | manageGetBranchWorkingHours, manageSetBranchWorkingHours, manageListBranchOverrides, manageDeleteBranchOverride | ✓ |
 | [OzelGunEkle](ekranlar/isletme-uygulamasi/OzelGunEkle.png) | Özel gün ekle (alt sayfa): kapalı veya özel saat | 10 | manageCreateBranchOverride | ✓ |
 | [RezervasyonSayfasi](ekranlar/isletme-uygulamasi/RezervasyonSayfasi.png) | Rezervasyon sayfası: bağlantı, QR, paylaşım, galeri, görünüm, müşteriye not | 10 | manageGetBookingPageSettings, manageUpdateBookingPageSettings, manageAddBrandGalleryPhoto, manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
