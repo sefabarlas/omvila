@@ -97,12 +97,6 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle: 'Ad, tür, adres',
                     onTap: () => context.push(Routes.businessInfo),
                   ),
-                  MenuItem(
-                    icon: LucideIcons.clock,
-                    title: 'Çalışma saatleri',
-                    subtitle: 'Haftalık saatler ve özel günler',
-                    onTap: () => context.push(Routes.workingHours),
-                  ),
                 ],
               ),
             ],

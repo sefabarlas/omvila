@@ -62,12 +62,7 @@ void main() {
     expect(find.text('RANDEVU'), findsOneWidget);
     expect(find.text('94'), findsOneWidget);
     expect(find.text('puan 4,9 · gelmedi %4'), findsOneWidget);
-    for (final row in [
-      'İşletme bilgileri',
-      'Çalışma saatleri',
-      'Bildirim ayarları',
-      'Ayarlar',
-    ]) {
+    for (final row in ['İşletme bilgileri', 'Bildirim ayarları', 'Ayarlar']) {
       expect(find.text(row), findsOneWidget);
     }
   });
@@ -128,7 +123,7 @@ void main() {
       commission: () => const FakeResponse(500, {'code': 'try_again'}),
     );
     expect(find.text('KASIM PRİMİM'), findsNothing);
-    expect(find.text('Çalışma saatleri'), findsOneWidget);
+    expect(find.text('İşletme bilgileri'), findsOneWidget);
   });
 
   testWidgets('personel kaydı yoksa (404) prim bölümü gizli', (tester) async {
