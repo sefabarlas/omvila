@@ -20,6 +20,7 @@
 
 .footer {
   display: flex;
+  width: 100%;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -170,8 +171,9 @@
 }
 
 .createdCode {
-  font-size: var(--yazi-baslik-1-boyut);
-  line-height: var(--yazi-baslik-1-satir);
+  font-size: var(--yazi-sayfa-basligi-boyut);
+  line-height: var(--yazi-sayfa-basligi-satir);
+  font-weight: var(--yazi-sayfa-basligi-agirlik);
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
@@ -207,8 +209,10 @@
 }
 
 .balanceValue {
-  font-size: var(--yazi-baslik-1-boyut);
-  line-height: var(--yazi-baslik-1-satir);
+  font-size: var(--yazi-metrik-boyut);
+  line-height: var(--yazi-metrik-satir);
+  font-weight: var(--yazi-metrik-agirlik);
+  letter-spacing: var(--yazi-metrik-harf);
   font-variant-numeric: tabular-nums;
 }
 
@@ -233,7 +237,8 @@
 }
 
 .codeText .code {
-  font-size: var(--yazi-kart-basligi-boyut);
+  font-size: var(--yazi-bolum-basligi-boyut);
+  line-height: var(--yazi-bolum-basligi-satir);
 }
 
 .uses {
