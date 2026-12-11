@@ -73,6 +73,8 @@ export const queryKeys = {
     ['customer-packages', branchId, filter, q] as const,
   /** Hediye çekleri listesi ve üst bloklar (manageListGiftVouchers); önek ['gift-vouchers'] ayrıntıyı da tazeler. */
   giftVouchers: (status: string, q: string) => ['gift-vouchers', 'list', status, q] as const,
+  /** Kasada kodla arama (manageLookupGiftVoucher); kod normalleştirilmiş (tiresiz, büyük harf). */
+  giftVoucherLookup: (code: string) => ['gift-vouchers', 'lookup', code] as const,
   /** Hediye çeki ayrıntısı (manageGetGiftVoucher). */
   giftVoucher: (giftVoucherId: string) => ['gift-vouchers', 'detail', giftVoucherId] as const,
   /** Kapıda sıra (manageListWalkIns); önek ['walk-ins'] takvim ve Genel bakış sayısını da tazeler. */
