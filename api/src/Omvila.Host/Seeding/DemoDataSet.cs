@@ -133,6 +133,21 @@ internal static class DemoDataSet
     /// </summary>
     public static readonly IReadOnlyList<(int Customer, int Stamps)> LoyaltyCards = [(4, 7), (5, 13)];
 
+    /// <summary>
+    /// Hediye çekleri (C4; dilim-09 § Demo verisi), Kadıköy'de: müşteri sırası (null = satın alan yok), tutar, geçerlilik, satıştan bu
+    /// yana gün, yöntem. Birincisi kullanılmamış (Selin Öztürk aldı), ikincisi bir randevuda <see cref="GiftVoucherRedeemedMinor"/>
+    /// kullanılmış, üçüncüsünün süresi geçmiş.
+    /// </summary>
+    public static readonly IReadOnlyList<GiftVoucherSeed> GiftVouchers =
+    [
+        new(2, 100000, 365, DaysAgo: 3, "Card"),
+        new(null, 150000, 365, DaysAgo: 40, "Cash"),
+        new(null, 50000, 180, DaysAgo: 200, "Cash"),
+    ];
+
+    /// <summary>İkinci çekten bir randevuda kullanılan tutar (600 ₺).</summary>
+    public const long GiftVoucherRedeemedMinor = 60000;
+
     /// <summary>Paket tanımları (Paketler.png): 10 seanslık Fön paketi satış primi %10 (KK6); bakım paketi personelin oranıyla.</summary>
     public static readonly IReadOnlyList<PackageSeed> Packages =
     [
@@ -299,6 +314,8 @@ internal static class DemoDataSet
     internal sealed record PackageSeed(string Name, string Service, int SessionCount, long PriceMinor, int ValidityDays, decimal? SaleCommissionPercent);
 
     internal sealed record CustomerPackageSeed(int Customer, string Package, int SoldDaysAgo, string Seller, string Method, int Redeem);
+
+    internal sealed record GiftVoucherSeed(int? Customer, long AmountMinor, int ValidityDays, int DaysAgo, string Method);
 
     internal sealed record ReviewSeed(int Rating, string? Comment, string? Reply);
 

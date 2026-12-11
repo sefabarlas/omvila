@@ -3,7 +3,8 @@ namespace Omvila.Modules.Sales.Domain;
 /// <summary>
 /// Kasa ekranının toplamları (sözleşme CashDay; Kasa.png). Yöntem kartları brüt tahsilattır: o gün yazılan kayıtlar iade
 /// işaretlense de tutarıyla sayılır; nakit iade ayrıca <see cref="CashRefundedMinor"/> olarak beklenen nakitten düşülür.
-/// İptal (Voided) kayıt hiçbir toplama girmez. PackageRedemption ("Paketten · 0 ₺") sayıya girer, tutara girmez. Tanınmayan
+/// İptal (Voided) kayıt hiçbir toplama girmez. PackageRedemption ("Paketten · 0 ₺"), LoyaltyReward ve GiftVoucher (çekle ödeme;
+/// tahsilat değildir, C4) sayıya girer, tutara girmez. Tanınmayan
 /// yöntem (ileride eklenen) "Bugün tahsil edilen"e girer, yöntem kartlarına girmez.
 /// </summary>
 internal sealed record CashDayTotals(
@@ -32,7 +33,7 @@ internal sealed record CashDayTotals(
         {
             switch (entry.Method)
             {
-                case PaymentMethod.PackageRedemption or PaymentMethod.LoyaltyReward:
+                case PaymentMethod.PackageRedemption or PaymentMethod.LoyaltyReward or PaymentMethod.GiftVoucher:
                     total = Add(total, 0);
                     continue;
                 case PaymentMethod.Cash:

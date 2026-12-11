@@ -41,8 +41,10 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 | `customer.kvkk` | KVKK silme talebi işleme | ✔ | — | — |
 | `walkin.manage` | Kapıda sıra | ✔ | Ş | ✔ |
 | `waitlist.manage` | Bekleme listesi | ✔ | Ş | — |
-| `payment.collect` | Ödeme alma, kasa | ✔ | Ş | — |
+| `payment.collect` | Ödeme alma, kasa; ürün satışı ve iadesi (C3) | ✔ | Ş | — |
 | `cash.close` | Günü kapatma | ✔ | Ş | — |
+| `product.manage` | Ürün tanımı: ekleme, düzenleme, arşivleme (C3; Roller ekranında "Hizmet ve fiyat düzenleme" grubunda) | ✔ | — | — |
+| `stock.manage` | Stok girişi, stoktan düşme, stok sayımı (C3; Roller ekranında "Kasa ve ödeme alma" grubunda) | ✔ | Ş | — |
 | `package.sell` | Müşteriye paket satma; Gelmedi'de yanan seansı geri verme, paketi devretme (T-164) | ✔ | Ş | — |
 | `report.view` | Raporlar | ✔ | Ş | — |
 | `commission.view` | Prim | ✔ | Ş | K ("Primim") |
@@ -70,6 +72,7 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 | Bekleme listesi | `waitlist.manage` |
 | Kapıda sıra | `walkin.manage` |
 | Kasa (Hediye çekleri alt sayfası dahil, C4) | `payment.collect` |
+| Kasa › Ürünler (C3) | `payment.collect`, `stock.manage` veya `product.manage` |
 | Değerlendirmeler | `review.view` |
 | Hizmetler | `service.manage` |
 | Personel | `staff.manage` |
