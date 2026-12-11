@@ -1,0 +1,103 @@
+# İzleme yığınının ortak tanımları (ADR-0012; işletim: docs/mimari/izleme.md). Tek başına çalıştırılmaz:
+# deploy/staging/compose.yml ve deploy/production/compose.yml hizmetleri `extends` ile buradan alır; adlandırılmış
+# birimler (prometheus_data, loki_data, alertmanager_data, grafana_data) ve smtp_password gizli değeri orada tanımlıdır.
+# Hiçbiri dışarı açılmaz; Grafana yalnız sunucunun 127.0.0.1:3000'inde (ssh -L ile). Bellek sınırları toplam ~0,9 GB.
+# Bağlı yapılandırma dosyaları değişince hizmetler yeniden başlatılır (dağıtım betikleri restart eder).
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.166.0@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f
+    restart: unless-stopped
+    command: ['--config=/etc/otelcol-contrib/config.yaml']
+    volumes:
+      - ./otel-collector.yml:/etc/otelcol-contrib/config.yaml:ro
+      # Disk ve bellek ölçümü için sunucunun kök dosya sistemi, salt okunur (hostmetrics root_path).
+      - /:/hostfs:ro
+    depends_on:
+      - prometheus
+      - loki
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+
+  prometheus:
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --storage.tsdb.retention.size=2GB
+      - --web.enable-otlp-receiver
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules.yml:/etc/prometheus/rules.yml:ro
+      - prometheus_data:/prometheus
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  loki:
+    image: grafana/loki:3.7.10@sha256:b43c257ccfc925d4a50b8717cac61a3b51df8c48d01847936057e5c4075a24a7
+    restart: unless-stopped
+    command: ['-config.file=/etc/loki/loki.yml']
+    volumes:
+      - ./loki.yml:/etc/loki/loki.yml:ro
+      - loki_data:/loki
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  alertmanager:
+    image: prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '/etc/alertmanager/baslat.sh']
+    volumes:
+      - ./alertmanager:/etc/alertmanager:ro
+      - alertmanager_data:/alertmanager
+    secrets:
+      - smtp_password
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+
+  grafana:
+    image: grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+    restart: unless-stopped
+    ports:
+      # Asıl erişim kenardaki Caddy'den (GRAFANA_HOST). Bu yayın yalnız döngü arabiriminde, yedek yol: ssh -L 3000:127.0.0.1:3000
+      - '127.0.0.1:3000:3000'
+    environment:
+      # Sunucu ortamlarında compose.yml kendi adresiyle ezer (GF_SERVER_DOMAIN, GF_SERVER_ROOT_URL).
+      GF_SERVER_ROOT_URL: http://localhost:3000/
+      # Herkese açık adreste tek koruma Grafana girişi (ürün sahibi kararı 2026-12-11): kayıt, anonim erişim ve
+      # parola sıfırlama e-postası kapalı; kaba kuvvet koruması (art arda hatalı girişte kullanıcı kilidi) açık.
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_USERS_ALLOW_ORG_CREATE: 'false'
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_AUTH_BASIC_ENABLED: 'false'
+      GF_SECURITY_DISABLE_BRUTE_FORCE_LOGIN_PROTECTION: 'false'
+      GF_SECURITY_DISABLE_GRAVATAR: 'true'
+      GF_SECURITY_COOKIE_SECURE: 'true'
+      GF_SECURITY_COOKIE_SAMESITE: strict
+      GF_SNAPSHOTS_EXTERNAL_ENABLED: 'false'
+      # Grafana'nın dışarıya giden çağrıları kapalı (kullanım istatistiği, güncelleme denetimi, haber akışı).
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: 'false'
+      GF_NEWS_NEWS_FEED_ENABLED: 'false'
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+    deploy:
+      resources:
+        limits:
+          memory: 192m

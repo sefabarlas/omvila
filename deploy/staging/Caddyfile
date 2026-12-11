@@ -110,6 +110,15 @@ www.{$YAKINDA_HOST:omvila.com.tr} {
 	redir https://{$YAKINDA_HOST:omvila.com.tr}{uri} 302
 }
 
+# Grafana (izleme; ADR-0012, ürün sahibi kararı 2026-12-11): yalnız Grafana'nın kendi girişi korur (önde basic auth ve
+# IP kısıtı yok; anonim erişim ve kayıt kapalı, kaba kuvvet koruması açık: deploy/monitoring/compose.yml). Grafana kendi
+# CSP'sini vermez; satır içi betik kullandığından ön yüzlerin CSP'si uygulanmaz, yalnız çerçeveleme kapalı.
+{$GRAFANA_HOST:grafana.test.omvila.com.tr} {
+	import common
+	header ?Content-Security-Policy "frame-ancestors 'none'"
+	reverse_proxy grafana:3000
+}
+
 # SMS günlüğü sayfası API kapsayıcısında sunulur (sahte sağlayıcının infra.dev_sms_log kayıtları).
 # SMS_LOG_PATH: API'deki yol (/dev/sms; Sms:DevLog ayarları, T-76). reverse_proxy özgün Host'u değiştirmeden iletir;
 # API Sms:DevLog:AllowedHost (= SMS_HOST) dışındaki Host'a 404 döner. Host başlığını yeniden yazan bir kural eklemeyin.
