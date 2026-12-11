@@ -279,6 +279,14 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim, davet SMS | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
 | [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, prim | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
 | [IzinEkle](ekranlar/isletme-uygulamasi/IzinEkle.png) | İzin ekle (alt sayfa) | 10 | manageCreateTimeOff | ✓ |
+| [IzinEkleSaatli](ekranlar/isletme-uygulamasi/IzinEkleSaatli.png) | İzin ekle: saatli (tek tarih, başlangıç ve bitiş saati) | 10 | manageCreateTimeOff | ✓ |
+| [PersonelHizmetAyar](ekranlar/isletme-uygulamasi/PersonelHizmetAyar.png) | Personel: hizmete özel süre ve ek ücret (alt sayfa) | 10 | manageSetStaffServices | ✓ |
+| [PersonelPrim](ekranlar/isletme-uygulamasi/PersonelPrim.png) | Personel: hizmet ve satış primi (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelSaatleri](ekranlar/isletme-uygulamasi/PersonelSaatleri.png) | Personel: kişinin haftalık saatleri, işletme saatlerini kopyala | 10 | manageSetStaffWorkingHours | ✓ |
+| [PersonelHizmetler](ekranlar/isletme-uygulamasi/PersonelHizmetler.png) | Personel: verdiği hizmetler | 10 | manageSetStaffServices | ✓ |
+| [PersonelRol](ekranlar/isletme-uygulamasi/PersonelRol.png) | Personel: rol seçimi (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelUnvan](ekranlar/isletme-uygulamasi/PersonelUnvan.png) | Personel: unvan (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelPasif](ekranlar/isletme-uygulamasi/PersonelPasif.png) | Personel: pasifleştir onayı | 10 | manageUpdateStaff | ✓ |
 
 ## Bildirim ve dağıtım
 
