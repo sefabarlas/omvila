@@ -27,6 +27,14 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Hediye hakkı | `LoyaltyReward` | "1 hediye hakkı · Fön"; kasada kalem 0 ₺ "Hediye" |
 | Hediye çeki | `GiftVoucher` | Salonda satılan, kodlu, tutarlı ve son kullanma günlü ön ödeme; "7K4M-Q2PX · kalan 460 ₺" (C4, [dilim-09](../dilimler/dilim-09-hediye-ceki.md)). "Hediye hakkı" (sadakat) ile karıştırılmaz |
 | Çek kullanımı | `GiftVoucherRedemption` | Tamamlamada çekten düşülen tutar; kasada "Hediye çeki" yöntemi |
+| Ürün | `Product` | Salonun sattığı raf ürünü; "Onarıcı şampuan 250 ml · 420 ₺" (C3, [dilim-11](../dilimler/dilim-11-urun-satisi-stok.md)). Hizmet (`Service`) ile karıştırılmaz |
+| Ürün markası | `Product.Manufacturer` | Üretici adı; kiracı markası (`Brand`) değildir |
+| Stok | `ProductStockMovement` (Σ) | Şube başına adet; "Kadıköy · 4 adet · Azaldı" |
+| Stok hareketi | `ProductStockMovement` | Giriş, Satış, İade, Salonda kullanıldı, Fire, Sayım düzeltmesi |
+| Stok sayımı | `StockCount` | Rafta sayılan adetle sistemdekinin eşitlenmesi |
+| Azaldı / Tükendi | türetilmiş | Stok ≤ azalma eşiği / stok ≤ 0 |
+| Ürün satışı | `ProductSale` | Kasaya ürün kalemi; randevuyla veya randevusuz |
+| Ürün iadesi | `ProductReturn` | Satılan ürünün geri alınması; stoka geri ekleme isteğe bağlı |
 | Randevu | `Appointment` | |
 | Randevu kalemi (hizmet satırı) | `AppointmentItem` | |
 | Talep (onay bekleyen online randevu) | `Appointment` + `Status = PendingApproval` | "Talebiniz alındı" |
@@ -108,6 +116,10 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Listeden çık | `POST /public/waitlist/{code}/leave` |
 | Günü kapat | `POST /manage/cash/close` |
 | Hediye çeki sat / Çeki iptal et | `POST /manage/gift-vouchers` / `POST /manage/gift-vouchers/{id}/cancel` |
+| Ürün ekle / Arşivle | `POST /manage/products` / `PATCH /manage/products/{id}` (`isActive: false`) |
+| Stok girişi / Stoktan düş | `POST /manage/products/{id}/stock-movements` |
+| Sayımı kaydet | `POST /manage/stock-counts` |
+| Ürün sat / Ürün iadesi | `POST /manage/product-sales` / `POST /manage/product-sales/{id}/returns` |
 | Damgayı düzelt (sadakat) | `POST /manage/customers/{id}/loyalty-card/adjustments` |
 | Paket oluştur / Müşteriye paket sat | `POST /manage/packages` / `POST /manage/customers/{id}/packages` |
 | Yanıtla (değerlendirme) | `POST /manage/reviews/{id}/reply` |

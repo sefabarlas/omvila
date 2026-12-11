@@ -7,17 +7,19 @@ namespace Omvila.Modules.Scheduling.Features.Completion;
 /// <param name="Payments">Ödeme satırları (en fazla 3; alınacak 0 ise boş).</param>
 /// <param name="PackageRedemptions">"Paketten" düşülecek kalemler (en fazla 5).</param>
 /// <param name="LoyaltyRewardRedemption">"Sadakat hediyesini kullan" (en çok bir hak; C6).</param>
+/// <param name="GiftVoucherRedemptions">"Hediye çeki" satırları (en çok <see cref="PlatformDefaults.MaxGiftVoucherRedemptions"/>; C4).</param>
 internal sealed record ManageCompleteRequest(
     IReadOnlyList<CompletionPayment>? Payments,
     IReadOnlyList<PackageRedemptionRequest>? PackageRedemptions,
-    LoyaltyRewardRedemptionRequest? LoyaltyRewardRedemption = null)
+    LoyaltyRewardRedemptionRequest? LoyaltyRewardRedemption = null,
+    IReadOnlyList<GiftVoucherRedemptionRequest>? GiftVoucherRedemptions = null)
 {
     public const int MaxPayments = 3;
     public const int MaxPackageRedemptions = 5;
 
     /// <summary>
     /// Biçim denetimi: payments zorunlu ve ≤ 3; her satırda yöntem Cash/Card/Transfer, tutar &gt; 0 ve randevunun para biriminde;
-    /// packageRedemptions ≤ 5 ve iki kimlik dolu. Toplam ve durum randevu kuralındadır.
+    /// packageRedemptions ≤ 5 ve iki kimlik dolu; giftVoucherRedemptions ≤ 2, çek ve tutar dolu. Toplam ve durum randevu kuralındadır.
     /// </summary>
     public Dictionary<string, string[]> Validate(Currency currency)
     {
@@ -65,8 +67,35 @@ internal sealed record ManageCompleteRequest(
             errors["loyaltyRewardRedemption"] = ["required"];
         }
 
+        ValidateGiftVouchers(currency, errors);
         return errors;
     }
+
+    private void ValidateGiftVouchers(Currency currency, Dictionary<string, string[]> errors)
+    {
+        if (GiftVoucherRedemptions is { Count: > PlatformDefaults.MaxGiftVoucherRedemptions })
+        {
+            errors["giftVoucherRedemptions"] = ["out_of_range"];
+        }
+        else if (GiftVoucherRedemptions is not null)
+        {
+            for (var i = 0; i < GiftVoucherRedemptions.Count; i++)
+            {
+                if (GiftVoucherRedemptions[i] is { } voucher)
+                {
+                    voucher.Validate($"giftVoucherRedemptions[{i}]", currency, errors);
+                }
+                else
+                {
+                    errors[$"giftVoucherRedemptions[{i}]"] = ["required"];
+                }
+            }
+        }
+    }
+
+    /// <summary>Doğrulanmış çek satırları.</summary>
+    public IReadOnlyList<GiftVoucherUse> GiftVoucherUses(Currency currency) =>
+        [.. (GiftVoucherRedemptions ?? []).Select(v => new GiftVoucherUse(v.GiftVoucherId!.Value, new Money(v.Amount!.AmountMinor!.Value, currency)))];
 
     /// <summary>Doğrulanmış satırlar.</summary>
     public IReadOnlyList<CompletionPaymentLine> Lines(Currency currency) =>
