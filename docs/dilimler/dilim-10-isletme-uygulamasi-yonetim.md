@@ -1,7 +1,7 @@
 # Dilim 10: Salon yönetimi OMVILA İşletme'de (A8)
 
 ## Durum
-Onaylandı (ürün sahibi, 11 Aralık 2026; S-29…S-32). Parça 1 tasarımı hazır (11 Aralık 2026); Parça 1 uygulaması sürüyor: kayıt ve Menü sekmesi, kurulum kartı, Menü bölümleri ve İşletme bilgileri yapıldı; sıradaki Çalışma saatleri ve özel günler. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
+Onaylandı (ürün sahibi, 11 Aralık 2026; S-29…S-32). Parça 1 tasarımı hazır (11 Aralık 2026); Parça 1 uygulaması sürüyor: kayıt ve Menü sekmesi, kurulum kartı, Menü bölümleri, İşletme bilgileri, Çalışma saatleri ve özel günler yapıldı; sıradaki Hizmetler. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
 
 ## Amaç
 Bilgisayarı olmayan bir salon OMVILA'yı yalnız telefonla kurabilir ve yönetebilir. Bugün OMVILA İşletme günü yürütür (randevu, onay, kapora, ödeme, sıra, müşteri). Salonu kurmak (kayıt, saatler, hizmetler, personel, IBAN) ve yönetmek (kasa, paket, rapor, abonelik) yalnız salon panelindedir. Panelin en dar kırılımı da tablettir (899 px). Bilgisayarı olmayan salon bu yüzden hesap bile açamıyor. Bu dilim, panelde yapılan işlerin sık kullanılanlarını uygulamaya taşır.
