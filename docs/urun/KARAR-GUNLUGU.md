@@ -101,6 +101,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 | Karar | Gerekçe / not |
 |---|---|
 | **A2 izleme ve hata takibi onaylandı** (11 Aralık 2026). Kendi sunucumuzda OpenTelemetry Collector, Prometheus, Loki, Alertmanager, Grafana; uyarılar e-postayla; iki sunucu birbirinin erişilebilirliğini denetler. İz (trace) ve tarayıcı/mobil hata bildirimi v1'de yok. | Veri yurt dışına çıkmaz, harici SaaS yok (ADR-0011, T-10 hedefi 8 Aralık 2026). Araç seçimi ve kaynak ölçüsü [ADR-0012](../mimari/adr/0012-izleme-ve-hata-takibi.md). |
+| **Grafana alt alan adında açılır** (11 Aralık 2026). Canlıda `grafana.omvila.com.tr`, testte `grafana.test.omvila.com.tr`; tek koruma Grafana'nın kendi girişi (önde basic auth ve IP kısıtı yok; kayıt ve anonim erişim kapalı, kaba kuvvet koruması açık). ADR-0012'deki "yalnız SSH tüneli" kararının yerine geçer; tünel yedek yol olarak kalır. | Ekip panoya tarayıcıdan bakabilsin; canlıdaki dağıtım anahtarı tünel açamaz. Risk (giriş sayfası açık) uzun, rastgele yönetici parolası ve Grafana'nın kilidiyle kabul edildi. Canlıda A kaydı ürün sahibince Cloudflare'de eklenir (proxy kapalı). |
 
 ## Bekleyen işler
 

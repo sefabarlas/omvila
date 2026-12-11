@@ -2,7 +2,7 @@
 
 - Durum: Kabul edildi
 - Tarih: 2026-12-11
-- Karar veren: Ürün sahibi (A2 onayı 2026-12-11; hedef T-10, 2026-12-08)
+- Karar veren: Ürün sahibi (A2 onayı 2026-12-11; hedef T-10, 2026-12-08; Grafana'nın alt alan adında açılması 2026-12-11, madde 8)
 
 ## Bağlam
 Canlıda bir sorunu (5xx, takılan iş, gitmeyen SMS, dolan disk) kullanıcıdan önce görmemiz gerekiyor (yol haritası A2). Kısıtlar:
@@ -23,7 +23,7 @@ Her sunucuda (test ve canlı) aynı küçük yığın, Compose içinde, dışar�
 | Prometheus | `prom/prometheus` | Metrik deposu (OTLP alıcısı), uyarı kuralları; 30 gün / 2 GB | 256 MB |
 | Loki (tek ikili) | `grafana/loki` | Günlük deposu (OTLP alıcısı); 14 gün saklama | 256 MB |
 | Alertmanager | `prom/alertmanager` | Uyarıları gruplar, e-postayla gönderir | 64 MB |
-| Grafana | `grafana/grafana` | Pano ve günlük arama; yalnız `127.0.0.1:3000`, SSH tüneliyle | 192 MB |
+| Grafana | `grafana/grafana` | Pano ve günlük arama; kendi alt alan adında, kendi girişiyle (madde 8) | 192 MB |
 
 Toplam sınır ~0,9 GB. İmajlar sürüm ve özetle sabitlenir (A3 bulgu 22).
 
@@ -36,7 +36,7 @@ Toplam sınır ~0,9 GB. İmajlar sürüm ve özetle sabitlenir (A3 bulgu 22).
 5. **Uyarılar** Prometheus kurallarıyla, `promtool test rules` ile sınanmış dosyada: API 5xx oranı, API süreci metrik göndermiyor, outbox gecikmesi, periyodik iş gecikmesi ve art arda hata, SMS sağlayıcı reddi ve teslim edilemeyen SMS oranı, disk doluluğu (%70 uyarı, %85 kritik), karşı sunucuya erişilemiyor, gece yedeğinin yaşı. Alertmanager e-postayla gönderir; `OPS_ALERT_EMAIL` boşsa uyarılar yalnız Grafana'da görünür.
 6. **Sunucunun kendisi düşerse:** iki sunucu birbirini denetler. Test sunucusunun Collector'ı canlının `/health/live` adresini, canlınınki test sunucusununkini dakikada bir yoklar; ulaşılamazsa yoklayan taraf e-posta gönderir. Giden tek şey bir HTTP isteğidir; kişisel veri taşınmaz. İki sunucu birlikte düşerse uyarı gelmez (kabul edilen risk).
 7. **İstemci (tarayıcı, mobil) hata bildirimi v1'de yok.** Sentry uyumlu kendi barındırılan bir takipçi (GlitchTip vb.) PostgreSQL, Redis ve işçi ister (~1 GB), herkese açık bir hata alma ucu açar (kötüye kullanım, kişisel veri taşıyan form ve adres) ve bugünkü yük için gereksizdir: istemci hatalarının çoğu API'de 4xx/5xx olarak zaten görünür. Rezervasyon sayfasının sunucu tarafı hataları kapsayıcı günlüğünde kalır. Açılıştan sonra gerçek ihtiyaç görülürse yeniden değerlendirilir.
-8. **Erişim:** hiçbir izleme parçası dışarı açılmaz; Grafana yalnız sunucunun kendi döngü arabiriminde (`127.0.0.1:3000`), erişim `ssh -L` tüneliyle. Grafana yönetici parolası sunucudaki ortam dosyasında.
+8. **Erişim:** Collector, Prometheus, Loki ve Alertmanager dışarı açılmaz. Grafana kenardaki Caddy'den kendi alt alan adında açıktır: canlıda `grafana.omvila.com.tr`, testte `grafana.test.omvila.com.tr` (ürün sahibi kararı 2026-12-11; ilk karar yalnız `ssh -L` tüneliydi, ama dağıtım anahtarı tünel açamaz ve ekip tarayıcıdan bakmak istiyor). Tek koruma Grafana'nın kendi girişidir: önde basic auth ve IP kısıtı yok; kayıt, anonim erişim ve HTTP basic auth kapalı; art arda hatalı girişte kullanıcı geçici kilitlenir; oturum çerezi `Secure`, `SameSite=Strict`. Yönetici parolası uzun ve rastgeledir (sunucudaki ortam dosyasında, asıl kopya parola yöneticisinde). `127.0.0.1:3000` yayını yedek yol olarak kalır (`ssh -L`). Kabul edilen risk: giriş sayfası internetten görünür; parola sızarsa pano ve günlükler (kişisel veri süzülmüş) okunabilir.
 9. **Saklama:** metrik 30 gün, günlük 14 gün. Günlükte kişisel veri olmadığından KVKK saklama süresine bağlı değildir; kısa tutulur.
 
 ## Sonuçlar
