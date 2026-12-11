@@ -2,7 +2,7 @@
 #   docker compose -f deploy/staging/compose.yml -f deploy/staging/compose.local.yml \
 #     --env-file deploy/staging/.env.local up --build
 # Adresler: https://salon.localhost:8443, https://admin.localhost:8443, https://api.localhost:8443, https://randevu.localhost:8443,
-#           https://www.localhost:8443, https://sms.localhost:8443; e-postalar Mailpit'te: http://localhost:8026
+#           https://www.localhost:8443, https://sms.localhost:8443, https://grafana.localhost:8443; e-postalar Mailpit'te: http://localhost:8026
 # Test sunucusu Zoho'dan gerçekten gönderir; yerel denemede e-posta Mailpit'e gider (.env.local'de EMAIL_SMTP_HOST=mailpit).
 # Portlar kök docker-compose.yml (5432, 4010, 8025, 1025) ve yerel geliştirme (5173, 3000) ile çakışmaz.
 # Caddy içeride de 8443'te dinler: rezervasyon sunucusu (SSR) aynı adresi iç ağdan çağırabilsin.
@@ -14,6 +14,14 @@ services:
     restart: unless-stopped
     ports:
       - '127.0.0.1:8026:8025'
+
+  # Grafana yerelde https://grafana.localhost:8443 (Caddy) ve doğrudan 127.0.0.1:3300'de (3000 yerel geliştirmede
+  # rezervasyon/tanıtım). Kök adres Caddy'nin yerel portuyla.
+  grafana:
+    ports: !override
+      - '127.0.0.1:3300:3000'
+    environment:
+      GF_SERVER_ROOT_URL: https://${GRAFANA_HOST:-grafana.localhost}:8443/
 
   caddy:
     environment:

@@ -18,7 +18,7 @@
     "@omvila/api-client-ts": "workspace:*",
     "@omvila/design-tokens": "workspace:*",
     "@omvila/ui-web": "workspace:*",
-    "@tanstack/react-query": "^5.108.5",
+    "@tanstack/react-query": "^5.108.6",
     "@tanstack/react-router": "^1.171.0",
     "lucide-react": "^1.88.0",
     "react": "^19.1.0",
