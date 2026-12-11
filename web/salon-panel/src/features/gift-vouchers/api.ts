@@ -52,6 +52,20 @@ export function giftVoucherQuery(api: Api, giftVoucherId: string) {
   });
 }
 
+/**
+ * Kasada kodla arama (manageLookupGiftVoucher): marka geneli, şube kapsamından bağımsız. Bilinmeyen kod 404; tekrar
+ * denenmez.
+ */
+export function giftVoucherLookupQuery(api: Api, code: string) {
+  return queryOptions({
+    queryKey: queryKeys.giftVoucherLookup(code),
+    queryFn: () =>
+      unwrap(api.GET('/api/v1/manage/gift-vouchers/lookup', { params: { query: { code } } })),
+    retry: false,
+    staleTime: 0,
+  });
+}
+
 function useGiftVoucherInvalidation() {
   const queryClient = useQueryClient();
   return () =>

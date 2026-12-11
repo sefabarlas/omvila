@@ -288,8 +288,8 @@ function PaymentsTable({ day }: { day: CashDay }) {
       ]}
       footer={
         <p className={styles.note}>
-          Paket satışı tahsilattır; seans kullanıldıkça gelir sayılır. Ürün satışı ve fiş kesimi bu
-          sürümde yok.
+          Paket ve hediye çeki satışı tahsilattır. Hediye çekiyle ödenen tutar tahsilata girmez; çek
+          satıldığı gün tahsil edildi.
         </p>
       }
     />

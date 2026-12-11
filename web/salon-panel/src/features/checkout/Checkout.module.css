@@ -153,6 +153,47 @@
   line-height: var(--yazi-kucuk-satir);
 }
 
+/* "Hediye çeki" satırı (salon-paneli/OdemeAlHediyeCeki, C4): kod ve tutar yan yana, altında çekin durumu. */
+.voucherRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bosluk-4);
+  width: 100%;
+}
+
+.voucherOk,
+.voucherProblem,
+.voucherInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bosluk-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-lg);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
+
+.voucherOk {
+  background: var(--zemin-marka-yumusak);
+  color: var(--basari);
+}
+
+.voucherOk svg,
+.voucherProblem svg {
+  flex: none;
+}
+
+.voucherProblem {
+  background: var(--zemin-vurgu-yumusak);
+  color: var(--hata);
+}
+
+.voucherInfo {
+  color: var(--metin-ikincil);
+}
+
 /* Yan paneldeki ödemeler (yalnız payment.collect). */
 .paidList {
   display: flex;
