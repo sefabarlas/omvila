@@ -239,6 +239,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             ["overrideId"] = overrideId,
             ["timeOffId"] = timeOff.Body.GetProperty("timeOff").GetProperty("id").GetString()!,
             ["ticketId"] = await PostIdAsync(token, "/api/v1/manage/walk-in-tickets", new { branchId, fullName = "Okan Er" }),
+            ["giftVoucherId"] = await SeedGiftVoucherAsync(token, branchId),
         };
     }
 
@@ -302,6 +303,9 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             new { packageId, branchId, soldByStaffId = staffId, paymentMethod = "Cash" });
         return (packageId, customerPackageId);
     }
+
+    private Task<string> SeedGiftVoucherAsync(string token, string branchId) =>
+        PostIdAsync(token, "/api/v1/manage/gift-vouchers", new { branchId, amount = new { amountMinor = 100000, currency = "TRY" }, validityDays = 365, paymentMethod = "Cash" });
 
     private async Task<string> PostIdAsync(string token, string path, object body)
     {

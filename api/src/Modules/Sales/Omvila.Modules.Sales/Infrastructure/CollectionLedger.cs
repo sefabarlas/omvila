@@ -7,7 +7,7 @@ namespace Omvila.Modules.Sales.Infrastructure;
 
 /// <summary>
 /// Net tahsilat hareketleri (<see cref="ICollectionQueries"/> ve Raporlar): tahsilat kaydedildiği anda artı, iade işaretlendiği
-/// anda eksi (W3, kasa ile aynı kural). İptal edilen (Voided) kayıt ve 0 TL'lik paketten düşüm sayılmaz; paket satışı ve kapora
+/// anda eksi (W3, kasa ile aynı kural). İptal edilen (Voided) kayıt, 0 TL'lik paketten düşüm ve hediye çekiyle ödeme (tahsilat değil; C4) sayılmaz; hediye çeki satışı, paket satışı ve kapora
 /// dahildir (sözleşme ReportOverview.collections).
 /// </summary>
 internal sealed class CollectionLedger(SalesDbContext db) : ICollectionQueries
@@ -21,7 +21,8 @@ internal sealed class CollectionLedger(SalesDbContext db) : ICollectionQueries
     {
         ArgumentNullException.ThrowIfNull(db);
         var payments = db.Payments.AsNoTracking()
-            .Where(p => p.BrandId == brandId && p.Status != PaymentStatus.Voided && p.Method != PaymentMethod.PackageRedemption && p.Method != PaymentMethod.LoyaltyReward);
+            .Where(p => p.BrandId == brandId && p.Status != PaymentStatus.Voided && p.Method != PaymentMethod.PackageRedemption && p.Method != PaymentMethod.LoyaltyReward
+                && p.Method != PaymentMethod.GiftVoucher);
         if (branchIds is not null)
         {
             var ids = branchIds.ToList();
