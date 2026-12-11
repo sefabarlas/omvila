@@ -760,8 +760,10 @@ class CloseTitle extends StatelessWidget {
 }
 
 /// Para alanının "₺" öneki (HizmetSablon, HizmetEkle); alan boşken de görünür.
+/// Yüzde alanında [symbol] "%" (PersonelPrim).
 InputDecoration moneyDecoration(
   BuildContext context, {
+  String symbol = '₺',
   String? hintText,
   String? helperText,
   String? errorText,
@@ -770,6 +772,7 @@ InputDecoration moneyDecoration(
   return InputDecoration(
     hintText: hintText,
     helperText: helperText,
+    helperMaxLines: 2,
     errorText: errorText,
     errorMaxLines: 3,
     prefixIcon: Padding(
@@ -777,7 +780,10 @@ InputDecoration moneyDecoration(
         left: OmvilaBosluk.bosluk3,
         right: OmvilaBosluk.bosluk2,
       ),
-      child: Text('₺', style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin)),
+      child: Text(
+        symbol,
+        style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
+      ),
     ),
     prefixIconConstraints: const BoxConstraints(),
   );

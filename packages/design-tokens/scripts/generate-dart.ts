@@ -392,7 +392,7 @@ extension OmvilaTemaBaglami on BuildContext {
 `;
 
 /** packages/omvila_ui/lib/theme/omvila_theme.dart içeriği. */
-export function generateDart(source: TokenSource): string {
+export function generateDart(source: TokenSource, staffColors: readonly string[] = []): string {
   const semantic = source.color.tokens.filter((t) => !primitivePattern.test(t.name));
   const colorFields = semantic.map((t) => ({
     name: camel(t.name),
@@ -445,6 +445,9 @@ export function generateDart(source: TokenSource): string {
       'Boyutlar: dokunma alanı, kontrol yükseklikleri, çubuklar.',
       pxTokens(source.boyut?.tokens ?? []),
     ),
+    '/// Personel takvim rengi seçenekleri (panel personel-renk-*), hex; API\'de `Staff.calendarColor` olarak saklanır.',
+    `const List<String> omvilaPersonelRenkleri = [${staffColors.map((c) => `'${c}'`).join(', ')}];`,
+    '',
     ...motion(source),
     ...typography(source),
     themeData,

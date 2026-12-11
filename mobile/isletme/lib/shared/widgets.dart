@@ -96,6 +96,9 @@ enum TagTone {
   /// "Kapora %30" (Hizmetler).
   uyari,
 
+  /// "Online açık" (Personel).
+  basari,
+
   /// Diğer.
   notr,
 }
@@ -134,6 +137,7 @@ class TagPill extends StatelessWidget {
       TagTone.vurgu => (r.zeminVurguYumusak, r.metinVurgu),
       TagTone.hata => (r.hataZemin, r.hata),
       TagTone.uyari => (r.uyariZemin, r.uyari),
+      TagTone.basari => (r.basariZemin, r.basari),
       TagTone.notr => (r.zeminIkincil, r.metinIkincil),
     };
     return Container(
