@@ -1,7 +1,7 @@
 # Dilim 10: Salon yönetimi OMVILA İşletme'de (A8)
 
 ## Durum
-Onaylandı (ürün sahibi, 11 Aralık 2026; S-29…S-32). Parça 1 tasarımda. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
+Onaylandı (ürün sahibi, 11 Aralık 2026; S-29…S-32). Parça 1 tasarımı hazır (11 Aralık 2026); sıradaki adım Parça 1 uygulaması. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
 
 ## Amaç
 Bilgisayarı olmayan bir salon OMVILA'yı yalnız telefonla kurabilir ve yönetebilir. Bugün OMVILA İşletme günü yürütür (randevu, onay, kapora, ödeme, sıra, müşteri). Salonu kurmak (kayıt, saatler, hizmetler, personel, IBAN) ve yönetmek (kasa, paket, rapor, abonelik) yalnız salon panelindedir. Panelin en dar kırılımı da tablettir (899 px). Bilgisayarı olmayan salon bu yüzden hesap bile açamıyor. Bu dilim, panelde yapılan işlerin sık kullanılanlarını uygulamaya taşır.
@@ -59,7 +59,7 @@ CSV içe ve dışa aktarma, müşteri birleştirme, KVKK silme talebi, veri dı�
 
 ## Ekranlar
 Tasarlanacak (`design/ekranlar/isletme-uygulamasi/`, açık + koyu). Adlar taslaktır, tuvalde kesinleşir:
-- **Parça 1:** Kayit, KayitKod, Kurulum (Bugün'deki kart), IsletmeBilgileri, CalismaSaatleri, OzelGunEkle, Hizmetler, HizmetlerBos, HizmetEkle, HizmetSablon, KategoriEkle, Personel, PersonelBos, PersonelEkle, PersonelDetay, IzinEkle, RezervasyonSayfasi, Galeri, KaporaIban, RandevuKurallari, Menu (Profil'in yeni hâli).
+- **Parça 1 (tasarlandı):** Giris (Kayıt bağlantısı eklendi), Kayit, GirisKod (kayıtta kod adımı olarak da kullanılır), MainKurulum (Bugün'deki kurulum kartı), IsletmeBilgileri, CalismaSaatleri, OzelGunEkle, Hizmetler, HizmetlerBos, HizmetSablon, HizmetEkle, KategoriEkle, Personel, PersonelBos, PersonelEkle, PersonelDetay, IzinEkle, RezervasyonSayfasi (galeri bu ekranda), KaporaIban, RandevuKurallari, Profil (Menü sekmesi). Sekme çubuğundaki Profil sekmesi Menü oldu (ikon `menu`); Bugün, Takvim, Müşteriler ve Bildirimler görüntüleri buna göre güncellendi.
 - **Parça 2:** KaporaOnay (Kaporasız onayla), RandevuDetay (Salon iade etti), OdemeAl (sadakat, hediye çeki), Kasa, KasaBos, GunKapat, Paketler, PaketlerBos, PaketOlustur, PaketSat, PaketSeansGeriVer, PaketDevret, HediyeCekleri, HediyeCekiSat, MusteriKarti (sekmeler), MusteriSms, MusterilerTekrar, Bekleme, BeklemeBos, Degerlendirmeler, DegerlendirmeYanit.
 - **Parça 3:** MainSahip (Bugün'de sahip özeti), Raporlar, RaporlarBos, Abonelik, HavaleBildir, Kontor, KontorAl, BildirimAyarlariMarka, Sadakat, PersonelYetkileri, PanelGerekli (webde kalan işler notu).
 
@@ -78,7 +78,7 @@ Tasarlanacak (`design/ekranlar/isletme-uygulamasi/`, açık + koyu). Adlar tasla
 
 ## İş planı
 1. Bu belge, yol haritası A8, açık sorular S-29…S-32 → ürün sahibi onayı.
-2. Tasarım, Parça 1: işletme uygulaması tuvali ve `design/ekranlar/isletme-uygulamasi/` (açık + koyu), envanter, `mobile/isletme/AGENTS.md` ekran listesi.
+2. ✅ Tasarım, Parça 1: işletme uygulaması tuvali ve `design/ekranlar/isletme-uygulamasi/` (açık + koyu), envanter, `mobile/isletme/AGENTS.md` ekran listesi.
 3. Uygulama, Parça 1: kayıt ve kurulum kartı (1, 2) → İşletme bilgileri, saatler, özel günler → Hizmetler → Personel → Rezervasyon sayfası, Kapora ve IBAN, Randevu kuralları (3, 4). Her biri ayrı PR (< 400 satır üretim kodu).
 4. Tasarım ve uygulama, Parça 2 (5–8).
 5. Tasarım ve uygulama, Parça 3, panelde webde kalan sayfaların 375 px kontrolü (9).
