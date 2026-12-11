@@ -69,7 +69,7 @@ Salon raftaki ürünleri (şampuan, maske, bakım yağı) OMVILA'da tanımlar, �
 ## İş planı (PR'lar)
 1. Bu belge ve alan belgeleri (alan-modeli, sözlük, roller-yetkiler, sureler-ve-ayarlar, açık sorular T-175, yol haritası C3 "Yapılıyor").
 2. Tasarım: salon paneli tuvali ve `design/ekranlar/salon-paneli/` (açık + koyu), envanter.
-3. **Ürün sahibi onayı** (tasarım ve T-175). Onaydan önce kod yok.
+3. **Ürün sahibi onayı** (tasarım ve T-175): verildi, 12 Aralık 2026.
 4. Sözleşme: yukarıdaki uçlar, alanlar, izinler → lint → generate.
 5. API: ürün, stok defteri, hareket, sayım, liste ve ayrıntı (1, 2, 7, 8, 10, 11).
 6. API: randevusuz satış, tamamlamada ürün, kasa ve net tahsilat, prim, iade, birleştirme ve KVKK katılımcıları, demo verisi (3–6, 9, 12, 13).
@@ -82,7 +82,7 @@ Salon raftaki ürünleri (şampuan, maske, bakım yağı) OMVILA'da tanımlar, �
 - API: `ProductStockTests` (alan; defter, durum, eşik), `ProductEndpointTests`, `ProductSaleTests` ve `ProductCompletionTests` (entegrasyon; 1–13). `IsolationAndPermissionTests`'te `SeedBrandAsync`'e ürün, satış ve sayım kimlikleri.
 - Tasarım karşılaştırması: `dilim-11-tasarim-karsilastirma.md`.
 
-## Varsayımlar (T-175)
+## Varsayımlar (T-175; ürün sahibince onaylandı, 12 Aralık 2026)
 1. **Yer:** Ürünler Kasa'nın alt sayfasıdır (Kasa › Ürünler), kenar çubuğunda yeni menü yok (Hediye çekleri gibi). Ayrı "Ürünler" menüsü istenirse bütün ekranların kenar çubuğu değişir.
 2. **Katalog marka geneli, stok şube başına, fiyat marka geneli.** Şubeye özel fiyat yok.
 3. **Stok eksiye düşebilir;** satış engellenmez, "Tükendi" ve uyarı gösterilir.
