@@ -1709,6 +1709,11 @@ export interface paths {
          *     kaleminin fiyatı alınacak tutardan düşer, 0 TL'lik Payment(LoyaltyReward) + randevu tahsisi yazılır, kaleme prim yazılmaz, hak Redeemed olur.
          *     Sadakat damgası: kural açıksa ve randevuda hediye dışı en az bir damga veren kalem varsa karta 1 damga (randevu başına bir); sayaç hedefe
          *     ulaşırsa hak doğar. Damga ve hak hiçbir bildirim üretmez.
+         *     giftVoucherRedemptions (OdemeAlHediyeCeki, C4): payments + çek tutarları toplamı alınacak tutara eşit olmalı. Çek bu markanın, Active,
+         *     son günü geçmemiş ve bakiyesi yeterli olmalı, aynı çek iki kez yazılmaz; değilse 409 gift_voucher_unavailable (meta.giftVoucherId) ve
+         *     hiçbir şey yazılmaz. Çek satırı kilitlenir; her satır için Payment(GiftVoucher, tutar, Reference = kod) + randevu tahsisi ve kullanım
+         *     kaydı yazılır, bakiye 0 olursa çek Redeemed olur. Bu kayıt kasada görünür ama tahsilat toplamlarına girmez; hizmet primi tabanında
+         *     tahsil edilmiş sayılır.
          *     Yan etkiler: kalemler Completed; her ödeme satırı için Payment + randevu tahsisi; paketten düşülen her kalem için seans kullanımı ve
          *     0 TL'lik PackageRedemption kaydı (docs/acik-sorular.md T-86); kalem başına CommissionEntry(Service, Accrued) (taban: kapora ve paket payı
          *     dağıtılmış tahsilat); BrandCustomer sayaçları (VisitCount, LastVisitOn, TotalSpentMinor); geçmişe Completed; ReviewInviteEnabled açıksa
@@ -1973,6 +1978,109 @@ export interface paths {
          *     Para kaydı oluşturduğu için Idempotency-Key ister. İzin: cash.close (Owner, BranchManager kendi şubesinde).
          */
         post: operations["manageCloseCashDay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/gift-vouchers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hediye çekleri (Kasa › Hediye çekleri)
+         * @description HediyeCekleri ve HediyeCekleriBos ekranları (C4, docs/dilimler/dilim-09-hediye-ceki.md). Çekler en yeni satış önde; status verilmezse
+         *     Active. q kodun bir parçasıdır (büyük/küçük harf, boşluk ve tire yok sayılır). summary dört bloğu verir ve status/q süzgecinden
+         *     bağımsızdır. Şube yöneticisi yalnız kapsamındaki şubelerde satılan çekleri görür (summary de öyle); kasada kodla arama için
+         *     manageLookupGiftVoucher kullanılır. İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403.
+         */
+        get: operations["manageListGiftVouchers"];
+        put?: never;
+        /**
+         * Hediye çeki sat ("1.000 ₺ al ve çeki oluştur")
+         * @description HediyeCekiSat ve HediyeCekiOlustu. OMVILA para almaz; çek yalnız salonda satılır (kural 1). Kod sunucuda üretilir (8 karakter, 0/O/1/I
+         *     yok, marka içinde benzersiz); expiresOn = satış günü + validityDays (satış şubesinin yerel takvimi).
+         *     Yan etkiler: GiftVoucher(Active) ve Payment(method = paymentMethod, tutar = amount) + GiftVoucher tahsisi (Kasa'da "Hediye çeki satışı ·
+         *     7K4M-Q2PX"). Satış primi yoktur. Hiçbir bildirim gönderilmez; kodu salon müşteriye kendisi verir.
+         *     Doğrulama (400 validation_failed): amount GiftVoucherMinAmountMinor–GiftVoucherMaxAmountMinor arasında ve tam lira (errors.amount),
+         *     validityDays GiftVoucherValidityOptionsDays içinde (errors.validityDays), paymentMethod Cash/Card/Transfer. Kapsam dışı şube veya başka
+         *     markanın müşterisi 404. Para kaydettiği için Idempotency-Key ister. İzin: payment.collect (Owner, BranchManager kendi şubesinde).
+         */
+        post: operations["manageSellGiftVoucher"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/gift-vouchers/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hediye çekini kodla bul (Tamamla ve ödeme al)
+         * @description OdemeAlHediyeCeki: kasada girilen kodun çekini döner. Çek markanın bütün şubelerinde geçerli olduğu için şube kapsamından bağımsızdır;
+         *     her durumdaki çek döner (istemci Active olmayanı veya bakiyesi 0 olanı kullanılamaz gösterir). Kod büyük/küçük harf, boşluk ve tireden
+         *     bağımsızdır. Bilinmeyen kod veya başka markanın kodu 404. İzin: payment.collect.
+         */
+        get: operations["manageLookupGiftVoucher"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/gift-vouchers/{giftVoucherId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                giftVoucherId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Hediye çeki ayrıntısı (yan panel)
+         * @description HediyeCekiDetay: çek, satış bilgisi ve kullanımları (eskiden yeniye). Şube yöneticisi kapsamı dışındaki şubede satılmış çekte 404.
+         *     İzin: payment.collect.
+         */
+        get: operations["manageGetGiftVoucher"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/gift-vouchers/{giftVoucherId}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                giftVoucherId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Çeki iptal et
+         * @description HediyeCekiDetay "Çeki iptal et": yalnız hiç kullanılmamış Active çek. Çek Cancelled olur, satış tahsilatı tutarın tamamıyla iade
+         *     işaretlenir ("Salon iade etti" gibi; parayı salon kendisi iade eder, nakit iade o günün beklenen nakdinden düşer). Kullanılmış veya
+         *     Active olmayan çek 409 invalid_state_transition. reason boşsa 400 validation_failed. Bildirim gönderilmez.
+         *     İzin: payment.collect (satış şubesi kapsamında).
+         */
+        post: operations["manageCancelGiftVoucher"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4638,7 +4746,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -6854,10 +6962,11 @@ export interface components {
         /**
          * @description Tahsilat yöntemi. OMVILA para almaz; bu yalnız salonun kendi tahsilatının kaydıdır. Cash = nakit, Card = salonun kendi POS'u,
          *     Transfer = havale/EFT, PackageRedemption = paketten düşülen kalem (0 TL'lik kayıt, docs/acik-sorular.md T-86), LoyaltyReward = sadakat
-         *     hediyesi kalemi (0 TL'lik kayıt, C6). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
+         *     hediyesi kalemi (0 TL'lik kayıt, C6), GiftVoucher = hediye çekiyle ödeme (tutarlı ama tahsilat toplamlarına girmez; çek satıldığı gün
+         *     tahsil edildi, C4). İstemciler bilinmeyen değeri genel yöntem olarak gösterir.
          * @enum {string}
          */
-        PaymentMethod: "Cash" | "Card" | "Transfer" | "PackageRedemption" | "LoyaltyReward";
+        PaymentMethod: "Cash" | "Card" | "Transfer" | "PackageRedemption" | "LoyaltyReward" | "GiftVoucher";
         /**
          * @description Salonda elle seçilen tahsilat yöntemi ("Nakit", "Kart", "Havale"); paketten düşüm ayrı alanla istenir
          * @enum {string}
@@ -6869,10 +6978,10 @@ export interface components {
          */
         PaymentStatus: "Recorded" | "PartiallyRefunded" | "Refunded" | "Voided";
         /**
-         * @description Tahsilatın hedefi (PaymentAllocation.TargetType). v1'de bir tahsilat tek hedefe tahsis edilir
+         * @description Tahsilatın hedefi (PaymentAllocation.TargetType). v1'de bir tahsilat tek hedefe tahsis edilir. GiftVoucher = hediye çeki satışı (C4)
          * @enum {string}
          */
-        PaymentPurpose: "Appointment" | "CustomerPackage";
+        PaymentPurpose: "Appointment" | "CustomerPackage" | "GiftVoucher";
         /** @description Listelerdeki müşteri özeti. Personel rolünde ve MaskCustomerPhoneFromStaff açıkken phone dönmez */
         CustomerRef: {
             /** Format: uuid */
@@ -6944,6 +7053,16 @@ export interface components {
             packageSessionCount?: number | null;
             /** @description Gün kapatıldıktan sonra yazıldı ("kapanıştan sonra") */
             recordedAfterDayClose?: boolean;
+            /**
+             * Format: uuid
+             * @description purpose = GiftVoucher (satış) veya method = GiftVoucher (kullanım) satırında çek
+             */
+            giftVoucherId?: string | null;
+            /**
+             * @description Çekin gösterim kodu ("Hediye çeki satışı · 7K4M-Q2PX")
+             * @example 7K4M-Q2PX
+             */
+            giftVoucherCode?: string | null;
         };
         /** @description "Tamamla ve ödeme al" ödeme satırı; ikinci satır "İkinci ödeme ekle" */
         CompletionPayment: {
@@ -6967,6 +7086,8 @@ export interface components {
             packageRedemptions?: components["schemas"]["PackageRedemptionRequest"][];
             /** @description "Sadakat hediyesini kullan": bir randevuda en çok bir hak */
             loyaltyRewardRedemption?: components["schemas"]["LoyaltyRewardRedemptionRequest"] | null;
+            /** @description "Hediye çeki" ödeme satırları (C4); toplamları payments toplamıyla birlikte alınacak tutara eşit olmalı */
+            giftVoucherRedemptions?: components["schemas"]["GiftVoucherRedemptionRequest"][];
         };
         /** @description Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur) */
         LoyaltyRewardRedemptionRequest: {
@@ -7052,6 +7173,131 @@ export interface components {
             countedCash: components["schemas"]["Money"];
             /** @description "Fark açıklaması"; sayılan ile beklenen farklıysa zorunlu */
             differenceNote?: string | null;
+        };
+        /**
+         * @description Active = kullanılabilir; Redeemed = bakiye bitti ("Kullanıldı"); Expired = son günü geçti ("Süresi doldu"); Cancelled = "İptal"
+         * @enum {string}
+         */
+        GiftVoucherStatus: "Active" | "Redeemed" | "Expired" | "Cancelled";
+        /** @description Hediye çeki satırı (HediyeCekleri tablosu, kasada kodla arama). Bakiye = tutar − kullanımlar */
+        GiftVoucherSummary: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Kod (8 karakter, tiresiz)
+             * @example 7K4MQ2PX
+             */
+            code: string;
+            /**
+             * @description Gösterim biçimi
+             * @example 7K4M-Q2PX
+             */
+            displayCode: string;
+            /**
+             * Format: uuid
+             * @description Satış şubesi
+             */
+            branchId: string;
+            /** @example Kadıköy */
+            branchName: string;
+            amount: components["schemas"]["Money"];
+            /** @description "Kalan" */
+            balance: components["schemas"]["Money"];
+            /** Format: date-time */
+            soldUtc: string;
+            /**
+             * Format: date
+             * @description Son kullanma günü (bu gün dahil), satış şubesinin yerel takvimi
+             */
+            expiresOn: string;
+            /** @description Satın alan müşteri (isteğe bağlı; yalnız bilgi) */
+            purchaser?: components["schemas"]["CustomerRef"];
+            status: components["schemas"]["GiftVoucherStatus"];
+            version: components["schemas"]["Version"];
+        };
+        /** @description Çek kullanımı (HediyeCekiDetay "Kullanımlar") */
+        GiftVoucherRedemptionView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            appointmentId: string;
+            /** Format: uuid */
+            branchId: string;
+            amount: components["schemas"]["Money"];
+            /** Format: date-time */
+            redeemedUtc: string;
+            customer?: components["schemas"]["CustomerRef"];
+            /**
+             * @example [
+             *       "Boya",
+             *       "Fön"
+             *     ]
+             */
+            serviceNames: string[];
+        };
+        /** @description Hediye çeki ayrıntısı (HediyeCekiDetay, HediyeCekiOlustu) */
+        GiftVoucherDetail: components["schemas"]["GiftVoucherSummary"] & {
+            /** @description Satış tahsilatının yöntemi */
+            paymentMethod: components["schemas"]["CollectedPaymentMethod"];
+            /**
+             * @description Satışı kaydeden kullanıcı
+             * @example Defne Kaya
+             */
+            soldByName?: string | null;
+            /** Format: date-time */
+            cancelledUtc?: string | null;
+            cancelledByName?: string | null;
+            cancelReason?: string | null;
+            redemptions: components["schemas"]["GiftVoucherRedemptionView"][];
+        };
+        /** @description HediyeCekleri üst blokları (çağıranın şube kapsamında; süzgeçten bağımsız). "Bu ay" satış şubesinin yerel takvimiyle */
+        GiftVoucherListSummary: {
+            /** @example 4 */
+            activeCount: number;
+            activeBalance: components["schemas"]["Money"];
+            /** @example 3 */
+            soldThisMonthCount: number;
+            soldThisMonthAmount: components["schemas"]["Money"];
+            /**
+             * @description GiftVoucherExpiringSoonDays içinde son günü gelen Active çek
+             * @example 1
+             */
+            expiringSoonCount: number;
+            /** @description Bu ay kullanılan tutar */
+            redeemedThisMonth: components["schemas"]["Money"];
+        };
+        GiftVoucherPage: {
+            items: components["schemas"]["GiftVoucherSummary"][];
+            nextCursor: string | null;
+            summary: components["schemas"]["GiftVoucherListSummary"];
+        };
+        /** @description "Hediye çeki sat" (HediyeCekiSat) gövdesi */
+        GiftVoucherSaleRequest: {
+            /** Format: uuid */
+            branchId: string;
+            /** @description Tam lira; GiftVoucherMinAmountMinor–GiftVoucherMaxAmountMinor */
+            amount: components["schemas"]["Money"];
+            /**
+             * @description Geçerlilik (GiftVoucherValidityOptionsDays: 180, 365, 730)
+             * @example 365
+             */
+            validityDays: number;
+            paymentMethod: components["schemas"]["CollectedPaymentMethod"];
+            /**
+             * Format: uuid
+             * @description Satın alan müşteri (isteğe bağlı)
+             */
+            purchaserCustomerId?: string | null;
+        };
+        GiftVoucherCancelRequest: {
+            reason: string;
+        };
+        /** @description "Hediye çeki" ödeme satırı: çekten düşülecek tutar */
+        GiftVoucherRedemptionRequest: {
+            /** Format: uuid */
+            giftVoucherId: string;
+            /** @description 0'dan büyük ve bakiyeden küçük veya eşit */
+            amount: components["schemas"]["Money"];
         };
         PackageItemWrite: {
             /** Format: uuid */
@@ -10711,7 +10957,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
+        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
         Conflict: {
             headers: {
                 [name: string]: unknown;
@@ -14736,6 +14982,218 @@ export interface operations {
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageListGiftVouchers: {
+        parameters: {
+            query?: {
+                status?: "Active" | "Redeemed" | "Expired" | "Cancelled" | "All";
+                /** @description Kod parçası */
+                q?: string;
+                limit?: components["parameters"]["Limit"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Hediye çekleri */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8a01",
+                     *           "code": "7K4MQ2PX",
+                     *           "displayCode": "7K4M-Q2PX",
+                     *           "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                     *           "branchName": "Kadıköy",
+                     *           "amount": {
+                     *             "amountMinor": 150000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "balance": {
+                     *             "amountMinor": 46000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "soldUtc": "2026-12-11T09:15:00Z",
+                     *           "expiresOn": "2027-12-11",
+                     *           "purchaser": {
+                     *             "brandCustomerId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12",
+                     *             "fullName": "Selin Öztürk",
+                     *             "phoneMasked": "0532 *** ** 21"
+                     *           },
+                     *           "status": "Active",
+                     *           "version": "W/\"9412\""
+                     *         }
+                     *       ],
+                     *       "nextCursor": null,
+                     *       "summary": {
+                     *         "activeCount": 4,
+                     *         "activeBalance": {
+                     *           "amountMinor": 386000,
+                     *           "currency": "TRY"
+                     *         },
+                     *         "soldThisMonthCount": 3,
+                     *         "soldThisMonthAmount": {
+                     *           "amountMinor": 350000,
+                     *           "currency": "TRY"
+                     *         },
+                     *         "expiringSoonCount": 1,
+                     *         "redeemedThisMonth": {
+                     *           "amountMinor": 104000,
+                     *           "currency": "TRY"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["GiftVoucherPage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    manageSellGiftVoucher: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                 *       "amount": {
+                 *         "amountMinor": 100000,
+                 *         "currency": "TRY"
+                 *       },
+                 *       "validityDays": 365,
+                 *       "paymentMethod": "Card",
+                 *       "purchaserCustomerId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12"
+                 *     }
+                 */
+                "application/json": components["schemas"]["GiftVoucherSaleRequest"];
+            };
+        };
+        responses: {
+            /** @description Çek oluşturuldu */
+            201: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GiftVoucherDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageLookupGiftVoucher: {
+        parameters: {
+            query: {
+                /** @example 7k4m-q2px */
+                code: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Çek */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GiftVoucherSummary"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageGetGiftVoucher: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                giftVoucherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Çek */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GiftVoucherDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageCancelGiftVoucher: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                giftVoucherId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "reason": "Yanlış tutar girildi"
+                 *     }
+                 */
+                "application/json": components["schemas"]["GiftVoucherCancelRequest"];
+            };
+        };
+        responses: {
+            /** @description Çek iptal edildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GiftVoucherDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            412: components["responses"]["PreconditionFailed"];
         };
     };
     manageListPackages: {

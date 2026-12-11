@@ -68,6 +68,10 @@ class PaymentView {
      this.packageSessionCount,
 
      this.recordedAfterDayClose,
+
+     this.giftVoucherId,
+
+     this.giftVoucherCode,
   });
 
   @JsonKey(
@@ -334,6 +338,32 @@ class PaymentView {
 
 
 
+      /// purpose = GiftVoucher (satış) veya method = GiftVoucher (kullanım) satırında çek
+  @JsonKey(
+    
+    name: r'giftVoucherId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? giftVoucherId;
+
+
+
+      /// Çekin gösterim kodu (\"Hediye çeki satışı · 7K4M-Q2PX\")
+  @JsonKey(
+    
+    name: r'giftVoucherCode',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? giftVoucherCode;
+
+
+
 
 
     @override
@@ -358,7 +388,9 @@ class PaymentView {
       other.customerPackageId == customerPackageId &&
       other.packageName == packageName &&
       other.packageSessionCount == packageSessionCount &&
-      other.recordedAfterDayClose == recordedAfterDayClose;
+      other.recordedAfterDayClose == recordedAfterDayClose &&
+      other.giftVoucherId == giftVoucherId &&
+      other.giftVoucherCode == giftVoucherCode;
 
     @override
     int get hashCode =>
@@ -382,7 +414,9 @@ class PaymentView {
         (customerPackageId == null ? 0 : customerPackageId.hashCode) +
         (packageName == null ? 0 : packageName.hashCode) +
         (packageSessionCount == null ? 0 : packageSessionCount.hashCode) +
-        recordedAfterDayClose.hashCode;
+        recordedAfterDayClose.hashCode +
+        (giftVoucherId == null ? 0 : giftVoucherId.hashCode) +
+        (giftVoucherCode == null ? 0 : giftVoucherCode.hashCode);
 
   factory PaymentView.fromJson(Map<String, dynamic> json) => _$PaymentViewFromJson(json);
 

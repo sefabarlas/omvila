@@ -17,6 +17,10 @@ abstract class _$ManageCompleteRequestCWProxy {
     LoyaltyRewardRedemptionRequest? loyaltyRewardRedemption,
   );
 
+  ManageCompleteRequest giftVoucherRedemptions(
+    List<GiftVoucherRedemptionRequest>? giftVoucherRedemptions,
+  );
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCompleteRequest(...).copyWith.fieldName(value)`.
@@ -29,6 +33,7 @@ abstract class _$ManageCompleteRequestCWProxy {
     List<CompletionPayment> payments,
     List<PackageRedemptionRequest>? packageRedemptions,
     LoyaltyRewardRedemptionRequest? loyaltyRewardRedemption,
+    List<GiftVoucherRedemptionRequest>? giftVoucherRedemptions,
   });
 }
 
@@ -54,6 +59,11 @@ class _$ManageCompleteRequestCWProxyImpl
     LoyaltyRewardRedemptionRequest? loyaltyRewardRedemption,
   ) => call(loyaltyRewardRedemption: loyaltyRewardRedemption);
 
+  @override
+  ManageCompleteRequest giftVoucherRedemptions(
+    List<GiftVoucherRedemptionRequest>? giftVoucherRedemptions,
+  ) => call(giftVoucherRedemptions: giftVoucherRedemptions);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCompleteRequest(...).copyWith.fieldName(value)`.
@@ -67,6 +77,7 @@ class _$ManageCompleteRequestCWProxyImpl
     Object? payments = const $CopyWithPlaceholder(),
     Object? packageRedemptions = const $CopyWithPlaceholder(),
     Object? loyaltyRewardRedemption = const $CopyWithPlaceholder(),
+    Object? giftVoucherRedemptions = const $CopyWithPlaceholder(),
   }) {
     return ManageCompleteRequest(
       payments: payments == const $CopyWithPlaceholder() || payments == null
@@ -82,6 +93,11 @@ class _$ManageCompleteRequestCWProxyImpl
           ? _value.loyaltyRewardRedemption
           // ignore: cast_nullable_to_non_nullable
           : loyaltyRewardRedemption as LoyaltyRewardRedemptionRequest?,
+      giftVoucherRedemptions:
+          giftVoucherRedemptions == const $CopyWithPlaceholder()
+          ? _value.giftVoucherRedemptions
+          // ignore: cast_nullable_to_non_nullable
+          : giftVoucherRedemptions as List<GiftVoucherRedemptionRequest>?,
     );
   }
 }
@@ -123,6 +139,16 @@ ManageCompleteRequest _$ManageCompleteRequestFromJson(
           ? null
           : LoyaltyRewardRedemptionRequest.fromJson(v as Map<String, dynamic>),
     ),
+    giftVoucherRedemptions: $checkedConvert(
+      'giftVoucherRedemptions',
+      (v) => (v as List<dynamic>?)
+          ?.map(
+            (e) => GiftVoucherRedemptionRequest.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList(),
+    ),
   );
   return val;
 });
@@ -135,4 +161,7 @@ Map<String, dynamic> _$ManageCompleteRequestToJson(
       ?.map((e) => e.toJson())
       .toList(),
   'loyaltyRewardRedemption': ?instance.loyaltyRewardRedemption?.toJson(),
+  'giftVoucherRedemptions': ?instance.giftVoucherRedemptions
+      ?.map((e) => e.toJson())
+      .toList(),
 };

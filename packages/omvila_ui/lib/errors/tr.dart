@@ -42,6 +42,9 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.loyaltyRewardUnavailable:
       'Bu hediye hakkı kullanılamıyor. Hakkın hizmetini ve geçerliliğini '
       'kontrol edin.',
+  ErrorCode.giftVoucherUnavailable:
+      'Bu hediye çeki kullanılamıyor. Çekin bakiyesini ve son gününü '
+      'kontrol edin.',
   ErrorCode.cashDayAlreadyClosed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',
   ErrorCode.outsideWorkingHours: 'Seçilen saat çalışma saatleri dışında.',
   ErrorCode.staffOnTimeOff: 'Personel bu saatte izinli.',

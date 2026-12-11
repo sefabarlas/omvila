@@ -77,6 +77,7 @@ String yontemMetni(PaymentMethod method) => switch (method) {
   PaymentMethod.transfer => 'Havale',
   PaymentMethod.packageRedemption => 'Paketten',
   PaymentMethod.loyaltyReward => 'Hediye',
+  PaymentMethod.giftVoucher => 'Hediye çeki',
   PaymentMethod.unknownDefaultOpenApi => '',
 };
 
