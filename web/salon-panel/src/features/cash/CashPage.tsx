@@ -265,7 +265,13 @@ function PaymentsTable({ day }: { day: CashDay }) {
           label: 'Kalem',
           render: (row) => (
             <span className={styles.item}>
-              {paymentItemLabel(row, tz)}
+              {row.purpose === 'GiftVoucher' && row.giftVoucherCode ? (
+                <span>
+                  Hediye çeki satışı · <strong>{row.giftVoucherCode}</strong>
+                </span>
+              ) : (
+                paymentItemLabel(row, tz)
+              )}
               {row.refundedAmount ? (
                 <small>{`${formatMoney(row.refundedAmount)} iade edildi`}</small>
               ) : null}
@@ -283,7 +289,13 @@ function PaymentsTable({ day }: { day: CashDay }) {
           key: 'amount',
           label: 'Tutar',
           numeric: true,
-          render: (row) => <strong>{formatMoney(row.amount)}</strong>,
+          // Çekle ödenen tutar tahsilata girmez: kalın yazılmaz (KasaHediyeCeki).
+          render: (row) =>
+            row.method === 'GiftVoucher' ? (
+              formatMoney(row.amount)
+            ) : (
+              <strong>{formatMoney(row.amount)}</strong>
+            ),
         },
       ]}
       footer={

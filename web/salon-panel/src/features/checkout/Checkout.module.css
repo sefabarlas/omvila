@@ -168,6 +168,7 @@
   align-items: flex-start;
   gap: var(--bosluk-2);
   width: 100%;
+  box-sizing: border-box;
   margin: 0;
   padding: var(--bosluk-3) var(--bosluk-4);
   border-radius: var(--kose-lg);
