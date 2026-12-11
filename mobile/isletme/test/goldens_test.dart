@@ -21,6 +21,7 @@ import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
+import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -30,7 +31,7 @@ import 'helpers/appointment_fixtures.dart';
 import 'helpers/fixtures.dart';
 import 'helpers/screen_golden.dart';
 
-// Kural: dilim-05 KK11, dilim-10 KK1 (Kayit) — ana ekranlar açık/koyu ve 1.3× yazı ölçeğinde
+// Kural: dilim-05 KK11, dilim-10 KK1-KK2 (Kayit, MainKurulum) — ana ekranlar açık/koyu ve 1.3× yazı ölçeğinde
 // golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma için).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -93,6 +94,38 @@ void main() {
     'Bugün',
     fileName: 'bugun',
     overrides: todayOverrides(todayJson()),
+    builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
+  );
+
+  screenGoldenTest(
+    'Bugün kurulum',
+    fileName: 'bugun_kurulum',
+    overrides: [
+      ...todayOverrides(
+        emptyTodayJson(),
+        sessionJson: {
+          ...ownerSessionJson,
+          'brand': {
+            ...ownerSessionJson['brand']! as Map<String, Object?>,
+            'status': 'Onboarding',
+          },
+          'subscription': {'status': 'Trialing', 'trialEndsOn': '2026-12-09'},
+        },
+      ),
+      onboardingProvider.overrideWith(
+        (ref) => OnboardingChecklist.fromJson({
+          'completedCount': 1,
+          'totalCount': 5,
+          'steps': [
+            {'key': 'BusinessCreated', 'done': true},
+            for (final key in ['WorkingHours', 'Services', 'Staff'])
+              {'key': key, 'done': false},
+            {'key': 'ShareBookingLink', 'done': false},
+          ],
+        }),
+      ),
+      brandIndustryProvider.overrideWith((ref) => IndustryCode.hairSalon),
+    ],
     builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
   );
 
