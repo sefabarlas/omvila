@@ -46,7 +46,7 @@ Backend modüler monolittir. Her modül kendi PostgreSQL şemasına (schema) sah
 | Catalog | `catalog` | Industry, ServiceTemplate, ServiceCategory, Service, ServiceStage, ServiceStaff, BranchServicePrice, ResourceType, Resource, ResourceDowntime, ServiceResourceRule |
 | Customers | `customers` | Customer, BrandCustomer, Tag, BrandCustomerTag, ConsentRecord, CustomerSavedBrand, DataDeletionRequest, CustomerImport |
 | Scheduling | `scheduling` | Appointment, AppointmentItem, AppointmentItemSegment, AppointmentItemResource, AppointmentSeries, AppointmentAccessCode, WaitlistEntry, WaitlistOffer, WalkInTicket, BranchQueueCounter |
-| Sales | `sales` | Payment, PaymentAllocation, Package, PackageItem, CustomerPackage, CustomerPackageItem, PackageSessionUsage, CommissionEntry, CashDayClose, LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward, GiftVoucher, GiftVoucherRedemption |
+| Sales | `sales` | Payment, PaymentAllocation, Package, PackageItem, CustomerPackage, CustomerPackageItem, PackageSessionUsage, CommissionEntry, CashDayClose, LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward, GiftVoucher, GiftVoucherRedemption, Product, ProductStockMovement, StockCount, StockCountLine, ProductSale, ProductSaleLine, ProductReturn, ProductReturnLine |
 | Reviews | `reviews` | Review, ReviewInvitation |
 | Notifications | `notifications` | NotificationOutbox, InAppNotification, NotificationTemplate, BrandSmsSender, CreditTransaction, NotificationPreference, Device |
 | Integrations | `integrations` | CalendarLink, AppointmentCalendarSync |
@@ -514,7 +514,7 @@ OMVILA para almaz. Bu tablo salonun kendi tahsilatlarının **kaydıdır**.
 | BranchId | uuid | |
 | BrandCustomerId | uuid? | |
 | CurrencyCode | char(3) | |
-| Method | enum | `Cash`, `Card` (salonun kendi POS'u), `Transfer` (havale/EFT), `PackageRedemption`, `LoyaltyReward` (sadakat hediyesi, 0 ₺), `GiftVoucher` (hediye çekiyle ödeme; tutar > 0, tahsilat toplamlarına girmez) |
+| Method | enum | `Cash`, `Card` (salonun kendi POS'u), `Transfer` (havale/EFT), `PackageRedemption`, `LoyaltyReward` (sadakat hediyesi, 0 ₺), `GiftVoucher` (hediye çekiyle ödeme; tutar > 0, tahsilat toplamlarına girmez). Ürün satışı ayrı yöntem değildir: Nakit/Kart/Havale tahsilatı `ProductSale`'e tahsis edilir |
 | AmountMinor | long | |
 | IsDeposit | bool | Kapora havalesi |
 | Status | enum | `Recorded`, `Refunded`, `PartiallyRefunded`, `Voided` |
@@ -524,7 +524,7 @@ OMVILA para almaz. Bu tablo salonun kendi tahsilatlarının **kaydıdır**.
 | Reference | string(100)? | Havale açıklama kodu vb. |
 
 ### PaymentAllocation
-Bir tahsilatın hedeflere bölünmesi: `PaymentId`, `TargetType` (`Appointment`, `CustomerPackage`, `GiftVoucher`: hediye çeki satışı), `TargetId`, `AmountMinor`. Bir randevu birden çok tahsilatla kapanabilir (kapora havalesi + salonda nakit + "İkinci ödeme ekle").
+Bir tahsilatın hedeflere bölünmesi: `PaymentId`, `TargetType` (`Appointment`, `CustomerPackage`, `GiftVoucher`: hediye çeki satışı, `ProductSale`: ürün satışı), `TargetId`, `AmountMinor`. Bir randevu birden çok tahsilatla kapanabilir (kapora havalesi + salonda nakit + "İkinci ödeme ekle").
 
 ### CustomerPackage, CustomerPackageItem, PackageSessionUsage
 - `CustomerPackage`: `BrandCustomerId`, `PackageId`, `PackageNameSnapshot`, `PricePaidMinor`, `PurchasedUtc`, `ExpiresOn`, `SoldByStaffId?`, `Status` (`Active`, `Expired`, `Refunded`, `Transferred`), `IsTransferable`, `TransferredToBrandCustomerId?` (devreden pakette), `TransferredFromCustomerPackageId?` (devralan pakette), `TransferredSessionCount?`, `TransferredUtc?`, `TransferredByUserId?`.
@@ -540,8 +540,8 @@ Kurallar:
 - Paket marka geneli geçerlidir; `IsAvailableAllBranches = false` ise yalnız satıldığı şubede.
 
 ### CommissionEntry (Prim)
-`StaffId`, `BranchId`, `Type` (`Service`, `Sale`), `AppointmentItemId?`, `CustomerPackageId?`, `BasisMinor`, `Percent` (kopya), `AmountMinor`, `PeriodYearMonth` (ör. 202611, şubenin yerel takvimine göre), `Status` (`Accrued`, `Approved`, `Paid`, `Reversed`), `ReversesEntryId?`.
-Kurallar: hizmet primi randevu `Completed` olunca kalem başına doğar. Taban, kalemin tahsil edilen tutarıdır (paketten düşülen kalemde taban, paket fiyatının seans başına payıdır). Satış primi paket satılınca doğar. İptal veya iadede kayıt silinmez; eksi tutarlı `Reversed` ters kayıt açılır.
+`StaffId`, `BranchId`, `Type` (`Service`, `Sale`), `AppointmentItemId?`, `CustomerPackageId?`, `ProductSaleLineId?` (ürün satış primi, C3), `BasisMinor`, `Percent` (kopya), `AmountMinor`, `PeriodYearMonth` (ör. 202611, şubenin yerel takvimine göre), `Status` (`Accrued`, `Approved`, `Paid`, `Reversed`), `ReversesEntryId?`.
+Kurallar: hizmet primi randevu `Completed` olunca kalem başına doğar. Taban, kalemin tahsil edilen tutarıdır (paketten düşülen kalemde taban, paket fiyatının seans başına payıdır). Satış primi paket veya ürün satılınca doğar (ürün: satır tutarı × ürüne özel oran ?? personelin `SaleCommissionPercent`'i). İptal veya iadede kayıt silinmez; eksi tutarlı `Reversed` ters kayıt açılır.
 
 ### LoyaltyProgram, LoyaltyStampEntry, LoyaltyReward (Sadakat kartı, C6)
 - `LoyaltyProgram` (marka başına bir): `IsEnabled`, `StampTarget`, `RewardServiceId`, `EligibleScope` (`AllServices`, `SelectedServices`), `EligibleServiceIds`, `RewardValidityDays?`, `UpdatedByUserId`.
@@ -568,6 +568,22 @@ Kurallar:
 - İptal yalnız hiç kullanılmamış `Active` çekte: `Cancelled` + satış tahsilatı tutarın tamamıyla iade işaretlenir.
 - Birleştirmede satın alan kart taşınır; KVKK silmesinde satın alan bağlantısı boşalır, çek ve kullanımları kalır.
 - Ayrıntı ve kabul kriterleri: [dilim-09](../dilimler/dilim-09-hediye-ceki.md).
+
+### Product, ProductStockMovement, StockCount, ProductSale, ProductReturn (Ürün satışı ve stok, C3)
+- `Product` (marka geneli): `Name`, `Manufacturer?` ("Ürün markası"), `Barcode?` (marka içinde benzersiz), `PriceMinor`, `CurrencyCode`, `SaleCommissionPercentOverride?`, `LowStockThreshold`, `IsActive` (arşiv).
+- `ProductStockMovement` (defter): `ProductId`, `BranchId`, `Kind` (`Received`, `Sold`, `Returned`, `Consumed`, `Damaged`, `Counted`), `Delta`, `ProductSaleLineId?`, `StockCountId?`, `Note?`, `ByUserId?`, `OccurredUtc`.
+- `StockCount` (`BranchId`, `CountedUtc`, `ByUserId`, `Note?`) ve `StockCountLine` (`ProductId`, `ExpectedQuantity`, `CountedQuantity`).
+- `ProductSale`: `BranchId`, `BrandCustomerId?`, `AppointmentId?`, `SellerStaffId?`, `SoldUtc`, `SoldByUserId?`, `TotalMinor`, `CurrencyCode`, `Status` (`Recorded`, `PartiallyReturned`, `Returned`); `ProductSaleLine`: `ProductId`, `NameSnapshot`, `UnitPriceMinor`, `Quantity`, `ReturnedQuantity`.
+- `ProductReturn`: `ProductSaleId`, `AmountMinor`, `Restock`, `Reason`, `ByUserId`, `ReturnedUtc`; `ProductReturnLine`: `ProductSaleLineId`, `Quantity`.
+
+Kurallar:
+- OMVILA para almaz; ürün yalnız salonda satılır (kural 1). Satış tutarı `Payment(Cash|Card|Transfer)` + `ProductSale` tahsisidir ve tahsilat toplamlarına girer. Hediye çeki, paket ve sadakat hediyesi ürünü ödemez.
+- Stok bir alan değil, defterden hesaplanır: ürün × şube için `Σ Delta`. Satış `Sold` (−adet), iade isteğe bağlı `Returned` (+adet) yazar; aynı işlemde. Stok eksiye düşebilir; satış engellenmez.
+- Durum türetilir: stok ≤ 0 "Tükendi", stok ≤ `LowStockThreshold` "Azaldı". Bildirim yok.
+- Sayım yalnız farklı satırlar için `Counted` düzeltmesi yazar.
+- Ürün silinmez, arşivlenir; satış satırı adı ve fiyatı kopyalar.
+- Birleştirmede satışlar taşınır; KVKK silmesinde müşteri bağlantısı boşalır, satış ve hareketler kalır.
+- Ayrıntı ve kabul kriterleri: [dilim-11](../dilimler/dilim-11-urun-satisi-stok.md).
 
 ### CashDayClose (Gün kapatma)
 `BranchId`, `BusinessDate`, `ExpectedCashMinor`, `CountedCashMinor`, `DifferenceMinor`, `DifferenceNote?`, `ClosedByUserId`, `ClosedUtc`. Kapanmış güne yeni tahsilat yazılabilir ama raporda "kapanıştan sonra" diye işaretlenir.

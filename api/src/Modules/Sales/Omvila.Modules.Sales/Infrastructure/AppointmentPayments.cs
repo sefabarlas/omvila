@@ -47,7 +47,8 @@ internal sealed class AppointmentPayments(
         }
 
         var paid = request.Items.Where(i => i.CustomerPackageItemId is null && i.LoyaltyRewardId is null).ToList();
-        var collected = request.Payments.Sum(p => p.Amount.AmountMinor) + request.RetainedDepositMinor;
+        // Hediye çekinden düşülen tutar tahsilat değildir ama prim tabanında tahsil edilmiş sayılır (dilim-09 kabul kriteri 4).
+        var collected = request.Payments.Sum(p => p.Amount.AmountMinor) + request.RetainedDepositMinor + request.GiftVoucherMinor;
         var paidBases = CommissionBasis.Distribute([.. paid.Select(i => i.AmountMinor)], collected);
         var basisByItem = paid.Zip(paidBases).ToDictionary(x => x.First.AppointmentItemId, x => x.Second);
         foreach (var item in packaged)

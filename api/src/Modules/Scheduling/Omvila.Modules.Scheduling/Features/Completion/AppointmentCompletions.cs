@@ -15,7 +15,8 @@ namespace Omvila.Modules.Scheduling.Features.Completion;
 /// <summary>
 /// "Tamamla ve ödeme al" (A11; dilim-05 KK5; sözleşme manageCompleteAppointment). Sıra: yükle → kapsam (404) → If-Match (412)
 /// → biçim (400) → durum (409 invalid_state_transition) → "Paketten" (kalem 400; seans Sales'te ayrılır, uygun değilse 409
-/// package_session_unavailable) → "Sadakat hediyesini kullan" (hak Sales'te; uygun değilse 409 loyalty_reward_unavailable) → toplam (409 payment_total_mismatch) → geçiş → Sales'te tahsilatlar, 0 TL'lik paket kayıtları ve
+/// package_session_unavailable) → "Sadakat hediyesini kullan" (hak Sales'te; uygun değilse 409 loyalty_reward_unavailable) → "Hediye çeki"
+/// (çek Sales'te kilitlenir; uygun değilse 409 gift_voucher_unavailable; C4) → toplam (ödeme satırları + çekler) (409 payment_total_mismatch) → geçiş → Sales'te tahsilatlar, 0 TL'lik paket kayıtları ve
 /// hizmet primi (<see cref="IAppointmentPayments"/>) →
 /// müşteri sayaçları → kaydet → sadakat damgası (<see cref="ILoyaltyCards"/>) → <see cref="AppointmentCompleted"/>. Hepsi aynı bağlantı ve transaction'dadır: randevunun yazımı
 /// düşerse (412) tahsilat ve prim de geri alınır.
@@ -25,6 +26,7 @@ internal sealed class AppointmentCompletions(
     IAppointmentPayments payments,
     IPackageSessions packageSessions,
     ILoyaltyCards loyaltyCards,
+    IGiftVouchers giftVouchers,
     ICustomerDirectory customers,
     ITenantQueries tenants,
     IOutbox outbox,
@@ -62,21 +64,28 @@ internal sealed class AppointmentCompletions(
             redeemed = await RedeemRewardAsync(brandId, appointment, body.LoyaltyRewardRedemption, zone, userId, ct);
         }
 
+        var vouchers = body.GiftVoucherUses(currency);
+        if (redeemed.IsSuccess)
+        {
+            redeemed = await RedeemGiftVouchersAsync(brandId, appointment, vouchers, zone, userId, ct);
+        }
+
         if (!redeemed.IsSuccess)
         {
             return redeemed.Error;
         }
 
         var lines = body.Lines(currency);
+        var voucherMinor = vouchers.Sum(v => v.Amount.AmountMinor);
         var retainedDeposit = appointment.RetainedDepositMinor;
         var now = clock.GetCurrentInstant();
-        var completed = appointment.Complete(lines.Sum(l => l.Amount.AmountMinor), now, userId);
+        var completed = appointment.Complete(lines.Sum(l => l.Amount.AmountMinor) + voucherMinor, now, userId);
         if (!completed.IsSuccess)
         {
             return completed.Error;
         }
 
-        var recorded = await RecordAsync(brandId, appointment, currency, lines, retainedDeposit, zone, now, userId, ct);
+        var recorded = await RecordAsync(brandId, appointment, currency, lines, retainedDeposit, voucherMinor, zone, now, userId, ct);
         if (!recorded.IsSuccess)
         {
             return recorded.Error;
@@ -170,6 +179,33 @@ internal sealed class AppointmentCompletions(
             ct);
     }
 
+    /// <summary>
+    /// "Hediye çeki" (C4): çekten düşülen tutarlar Sales'te çek satırları kilitlenerek kullanılır (aynı transaction; toplam tutmazsa birlikte
+    /// geri alınır). Aynı çek iki kez yazılırsa veya çek uygun değilse 409 gift_voucher_unavailable.
+    /// </summary>
+    // Kural: dilim-09 kabul kriteri 4, 5, 6
+    private async Task<Result> RedeemGiftVouchersAsync(
+        Guid brandId, Appointment appointment, IReadOnlyList<GiftVoucherUse> uses, DateTimeZone zone, Guid? userId, CancellationToken ct)
+    {
+        if (uses.Count == 0)
+        {
+            return Result.Success();
+        }
+
+        var duplicate = uses.GroupBy(u => u.GiftVoucherId).FirstOrDefault(g => g.Count() > 1);
+        if (duplicate is not null)
+        {
+            return Error.Conflict(
+                ErrorCodes.GiftVoucherUnavailable,
+                new Dictionary<string, object?>(StringComparer.Ordinal) { [IGiftVouchers.GiftVoucherMeta] = duplicate.Key });
+        }
+
+        return await giftVouchers.RedeemAsync(
+            new GiftVoucherRedemptionBatch(
+                brandId, appointment.BranchId, appointment.BrandCustomerId, appointment.Id, uses, clock.GetCurrentInstant().InZone(zone).Date, userId),
+            ct);
+    }
+
     /// <summary>Sadakat damgası: hediye dışı tamamlanan kalemlerin hizmetleriyle (yalnız hediye kalemi damga vermez; C6).</summary>
     // Kural: dilim-08 kabul kriteri 2, 3, 7
     private Task AwardStampAsync(Guid brandId, Appointment appointment, DateTimeZone zone, Instant now, CancellationToken ct) =>
@@ -195,6 +231,7 @@ internal sealed class AppointmentCompletions(
         Currency currency,
         IReadOnlyList<CompletionPaymentLine> lines,
         long retainedDeposit,
+        long giftVoucherMinor,
         DateTimeZone zone,
         Instant now,
         Guid? userId,
@@ -212,7 +249,8 @@ internal sealed class AppointmentCompletions(
                 [.. items.Select(i => new CompletedItem(i.Id, i.ServiceId, i.StaffId, i.NetAmountMinor, i.CustomerPackageItemId, i.LoyaltyRewardId))],
                 retainedDeposit,
                 now.InZone(zone).Date,
-                userId),
+                userId,
+                giftVoucherMinor),
             ct);
 
         return await customers.ApplyCountersAsync(
