@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { ownerPermissions, sessionFixture, staffPermissions } from '../../test/fake-api';
 import type { FakeApiOptions } from '../../test/fake-api';
 import { renderApp } from '../../test/render-app';
-import { paymentItemLabel, serviceList } from './cash-view';
+import { paymentItemLabel as customerPaymentItemLabel } from '@/features/customers/labels';
+import { methodTone, paymentItemLabel, serviceList } from './cash-view';
 
 // Kural: dilim-05 KK7 (gün kapatma: beklenen 3.450, sayılan 3.400 → fark −50 ve açıklama), sözleşme manageGetCashDay /
 // manageCloseCashDay (Idempotency-Key; fark varsa differenceNote zorunlu; 409 cash_day_already_closed), PaymentView
@@ -63,6 +64,14 @@ describe('kasa satır metinleri', () => {
         tz,
       ),
     ).toBe('Fön paketi · 5 seans');
+    // Dilim 9 (KasaHediyeCeki): çek satışı kodla; çekle ödeme hizmet adlarıyla, rozet vurgu tonunda.
+    const sale = { ...base, purpose: 'GiftVoucher' as const, giftVoucherCode: '7K4M-Q2PX' };
+    expect(paymentItemLabel(sale, tz)).toBe('Hediye çeki satışı · 7K4M-Q2PX');
+    expect(customerPaymentItemLabel(sale, tz)).toBe('Hediye çeki satışı · 7K4M-Q2PX');
+    expect(methodTone(sale)).toBe('notr');
+    const redeemed = { ...base, method: 'GiftVoucher' as const, serviceNames: ['Saç kesimi'] };
+    expect(paymentItemLabel(redeemed, tz)).toBe('Saç kesimi');
+    expect(methodTone(redeemed)).toBe('vurgu');
   });
 });
 
