@@ -55,6 +55,8 @@ public static class ErrorCodes
 
     public const string GiftVoucherUnavailable = "gift_voucher_unavailable";
 
+    public const string ProductUnavailable = "product_unavailable";
+
     public const string CashDayAlreadyClosed = "cash_day_already_closed";
 
     public const string OutsideWorkingHours = "outside_working_hours";
@@ -124,6 +126,7 @@ public static class ErrorCodes
         PackageSessionUnavailable,
         LoyaltyRewardUnavailable,
         GiftVoucherUnavailable,
+        ProductUnavailable,
         CashDayAlreadyClosed,
         OutsideWorkingHours,
         StaffOnTimeOff,

@@ -276,6 +276,22 @@ import 'package:omvila_api/src/model/privacy_settings.dart';
 import 'package:omvila_api/src/model/privacy_settings_standard_notice.dart';
 import 'package:omvila_api/src/model/privacy_settings_update.dart';
 import 'package:omvila_api/src/model/problem.dart';
+import 'package:omvila_api/src/model/product_create_request.dart';
+import 'package:omvila_api/src/model/product_detail.dart';
+import 'package:omvila_api/src/model/product_initial_stock.dart';
+import 'package:omvila_api/src/model/product_line_request.dart';
+import 'package:omvila_api/src/model/product_list_summary.dart';
+import 'package:omvila_api/src/model/product_page.dart';
+import 'package:omvila_api/src/model/product_return_line_request.dart';
+import 'package:omvila_api/src/model/product_return_line_view.dart';
+import 'package:omvila_api/src/model/product_return_request.dart';
+import 'package:omvila_api/src/model/product_return_view.dart';
+import 'package:omvila_api/src/model/product_sale_detail.dart';
+import 'package:omvila_api/src/model/product_sale_line_view.dart';
+import 'package:omvila_api/src/model/product_sale_request.dart';
+import 'package:omvila_api/src/model/product_stock_movement_view.dart';
+import 'package:omvila_api/src/model/product_summary.dart';
+import 'package:omvila_api/src/model/product_update_request.dart';
 import 'package:omvila_api/src/model/public_appointment.dart';
 import 'package:omvila_api/src/model/public_appointment_branch.dart';
 import 'package:omvila_api/src/model/public_appointment_brand.dart';
@@ -351,6 +367,11 @@ import 'package:omvila_api/src/model/staff_permission_settings_update.dart';
 import 'package:omvila_api/src/model/staff_service_assignment.dart';
 import 'package:omvila_api/src/model/staff_summary.dart';
 import 'package:omvila_api/src/model/staff_update.dart';
+import 'package:omvila_api/src/model/stock_count_line_request.dart';
+import 'package:omvila_api/src/model/stock_count_line_view.dart';
+import 'package:omvila_api/src/model/stock_count_request.dart';
+import 'package:omvila_api/src/model/stock_count_result.dart';
+import 'package:omvila_api/src/model/stock_movement_request.dart';
 import 'package:omvila_api/src/model/subscription_banner.dart';
 import 'package:omvila_api/src/model/subscription_detail.dart';
 import 'package:omvila_api/src/model/subscription_detail_branches.dart';
@@ -1057,6 +1078,50 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PrivacySettingsUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Problem':
           return Problem.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductCreateRequest':
+          return ProductCreateRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductDetail':
+          return ProductDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductInitialStock':
+          return ProductInitialStock.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductLineRequest':
+          return ProductLineRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductListFilter':
+          
+          
+        case 'ProductListSummary':
+          return ProductListSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductPage':
+          return ProductPage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductReturnLineRequest':
+          return ProductReturnLineRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductReturnLineView':
+          return ProductReturnLineView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductReturnRequest':
+          return ProductReturnRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductReturnView':
+          return ProductReturnView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductSaleDetail':
+          return ProductSaleDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductSaleLineView':
+          return ProductSaleLineView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductSaleRequest':
+          return ProductSaleRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductSaleStatus':
+          
+          
+        case 'ProductStockMovementKind':
+          
+          
+        case 'ProductStockMovementView':
+          return ProductStockMovementView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductStockStatus':
+          
+          
+        case 'ProductSummary':
+          return ProductSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ProductUpdateRequest':
+          return ProductUpdateRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicAppointment':
           return PublicAppointment.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicAppointmentBranch':
@@ -1216,6 +1281,16 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return StaffSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'StaffUpdate':
           return StaffUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StockCountLineRequest':
+          return StockCountLineRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StockCountLineView':
+          return StockCountLineView.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StockCountRequest':
+          return StockCountRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StockCountResult':
+          return StockCountResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'StockMovementRequest':
+          return StockMovementRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SubscriptionBanner':
           return SubscriptionBanner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'SubscriptionDetail':

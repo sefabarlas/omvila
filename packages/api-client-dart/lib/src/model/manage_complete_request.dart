@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/gift_voucher_redemption_request.dart';
+import 'package:omvila_api/src/model/product_line_request.dart';
 import 'package:omvila_api/src/model/package_redemption_request.dart';
 import 'package:omvila_api/src/model/completion_payment.dart';
 import 'package:omvila_api/src/model/loyalty_reward_redemption_request.dart';
@@ -33,6 +34,10 @@ class ManageCompleteRequest {
      this.loyaltyRewardRedemption,
 
      this.giftVoucherRedemptions,
+
+     this.productLines,
+
+     this.productSellerStaffId,
   });
 
   @JsonKey(
@@ -85,6 +90,32 @@ class ManageCompleteRequest {
 
 
 
+      /// \"Ürünler\" bölümü (C3); aynı ürün iki satırda olamaz
+  @JsonKey(
+    
+    name: r'productLines',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<ProductLineRequest>? productLines;
+
+
+
+      /// \"Satan personel · ürün primi\"; verilmezse randevunun ilk kalemindeki personel
+  @JsonKey(
+    
+    name: r'productSellerStaffId',
+    required: false,
+    includeIfNull: true,
+  )
+
+
+  final String? productSellerStaffId;
+
+
+
 
 
     @override
@@ -92,14 +123,18 @@ class ManageCompleteRequest {
       other.payments == payments &&
       other.packageRedemptions == packageRedemptions &&
       other.loyaltyRewardRedemption == loyaltyRewardRedemption &&
-      other.giftVoucherRedemptions == giftVoucherRedemptions;
+      other.giftVoucherRedemptions == giftVoucherRedemptions &&
+      other.productLines == productLines &&
+      other.productSellerStaffId == productSellerStaffId;
 
     @override
     int get hashCode =>
         payments.hashCode +
         packageRedemptions.hashCode +
         (loyaltyRewardRedemption == null ? 0 : loyaltyRewardRedemption.hashCode) +
-        giftVoucherRedemptions.hashCode;
+        giftVoucherRedemptions.hashCode +
+        productLines.hashCode +
+        (productSellerStaffId == null ? 0 : productSellerStaffId.hashCode);
 
   factory ManageCompleteRequest.fromJson(Map<String, dynamic> json) => _$ManageCompleteRequestFromJson(json);
 

@@ -53,6 +53,12 @@ abstract class _$PaymentViewCWProxy {
 
   PaymentView giftVoucherCode(String? giftVoucherCode);
 
+  PaymentView productSaleId(String? productSaleId);
+
+  PaymentView productSummary(String? productSummary);
+
+  PaymentView productAmount(Money? productAmount);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentView(...).copyWith.fieldName(value)`.
@@ -85,6 +91,9 @@ abstract class _$PaymentViewCWProxy {
     bool? recordedAfterDayClose,
     String? giftVoucherId,
     String? giftVoucherCode,
+    String? productSaleId,
+    String? productSummary,
+    Money? productAmount,
   });
 }
 
@@ -176,6 +185,18 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
   PaymentView giftVoucherCode(String? giftVoucherCode) =>
       call(giftVoucherCode: giftVoucherCode);
 
+  @override
+  PaymentView productSaleId(String? productSaleId) =>
+      call(productSaleId: productSaleId);
+
+  @override
+  PaymentView productSummary(String? productSummary) =>
+      call(productSummary: productSummary);
+
+  @override
+  PaymentView productAmount(Money? productAmount) =>
+      call(productAmount: productAmount);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PaymentView(...).copyWith.fieldName(value)`.
@@ -209,6 +230,9 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
     Object? recordedAfterDayClose = const $CopyWithPlaceholder(),
     Object? giftVoucherId = const $CopyWithPlaceholder(),
     Object? giftVoucherCode = const $CopyWithPlaceholder(),
+    Object? productSaleId = const $CopyWithPlaceholder(),
+    Object? productSummary = const $CopyWithPlaceholder(),
+    Object? productAmount = const $CopyWithPlaceholder(),
   }) {
     return PaymentView(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -305,6 +329,18 @@ class _$PaymentViewCWProxyImpl implements _$PaymentViewCWProxy {
           ? _value.giftVoucherCode
           // ignore: cast_nullable_to_non_nullable
           : giftVoucherCode as String?,
+      productSaleId: productSaleId == const $CopyWithPlaceholder()
+          ? _value.productSaleId
+          // ignore: cast_nullable_to_non_nullable
+          : productSaleId as String?,
+      productSummary: productSummary == const $CopyWithPlaceholder()
+          ? _value.productSummary
+          // ignore: cast_nullable_to_non_nullable
+          : productSummary as String?,
+      productAmount: productAmount == const $CopyWithPlaceholder()
+          ? _value.productAmount
+          // ignore: cast_nullable_to_non_nullable
+          : productAmount as Money?,
     );
   }
 }
@@ -410,6 +446,12 @@ PaymentView _$PaymentViewFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       giftVoucherId: $checkedConvert('giftVoucherId', (v) => v as String?),
       giftVoucherCode: $checkedConvert('giftVoucherCode', (v) => v as String?),
+      productSaleId: $checkedConvert('productSaleId', (v) => v as String?),
+      productSummary: $checkedConvert('productSummary', (v) => v as String?),
+      productAmount: $checkedConvert(
+        'productAmount',
+        (v) => v == null ? null : Money.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -440,6 +482,9 @@ Map<String, dynamic> _$PaymentViewToJson(PaymentView instance) =>
       'recordedAfterDayClose': ?instance.recordedAfterDayClose,
       'giftVoucherId': ?instance.giftVoucherId,
       'giftVoucherCode': ?instance.giftVoucherCode,
+      'productSaleId': ?instance.productSaleId,
+      'productSummary': ?instance.productSummary,
+      'productAmount': ?instance.productAmount?.toJson(),
     };
 
 const _$PaymentMethodEnumMap = {
@@ -464,5 +509,6 @@ const _$PaymentPurposeEnumMap = {
   PaymentPurpose.appointment: 'Appointment',
   PaymentPurpose.customerPackage: 'CustomerPackage',
   PaymentPurpose.giftVoucher: 'GiftVoucher',
+  PaymentPurpose.productSale: 'ProductSale',
   PaymentPurpose.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

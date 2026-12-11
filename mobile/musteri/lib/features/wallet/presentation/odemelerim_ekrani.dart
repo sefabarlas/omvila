@@ -216,6 +216,7 @@ class OdemeSatiri extends StatelessWidget {
         p.packageName ?? 'Paket',
         if (p.packageSessionCount case final n?) '$n seans',
       ]),
+      MePaymentKind.productPurchase => p.productSummary ?? 'Ürün',
       MePaymentKind.unknownDefaultOpenApi => 'Ödeme',
     };
     final chip = _cip(r);

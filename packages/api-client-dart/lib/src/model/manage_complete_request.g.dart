@@ -21,6 +21,10 @@ abstract class _$ManageCompleteRequestCWProxy {
     List<GiftVoucherRedemptionRequest>? giftVoucherRedemptions,
   );
 
+  ManageCompleteRequest productLines(List<ProductLineRequest>? productLines);
+
+  ManageCompleteRequest productSellerStaffId(String? productSellerStaffId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCompleteRequest(...).copyWith.fieldName(value)`.
@@ -34,6 +38,8 @@ abstract class _$ManageCompleteRequestCWProxy {
     List<PackageRedemptionRequest>? packageRedemptions,
     LoyaltyRewardRedemptionRequest? loyaltyRewardRedemption,
     List<GiftVoucherRedemptionRequest>? giftVoucherRedemptions,
+    List<ProductLineRequest>? productLines,
+    String? productSellerStaffId,
   });
 }
 
@@ -64,6 +70,14 @@ class _$ManageCompleteRequestCWProxyImpl
     List<GiftVoucherRedemptionRequest>? giftVoucherRedemptions,
   ) => call(giftVoucherRedemptions: giftVoucherRedemptions);
 
+  @override
+  ManageCompleteRequest productLines(List<ProductLineRequest>? productLines) =>
+      call(productLines: productLines);
+
+  @override
+  ManageCompleteRequest productSellerStaffId(String? productSellerStaffId) =>
+      call(productSellerStaffId: productSellerStaffId);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageCompleteRequest(...).copyWith.fieldName(value)`.
@@ -78,6 +92,8 @@ class _$ManageCompleteRequestCWProxyImpl
     Object? packageRedemptions = const $CopyWithPlaceholder(),
     Object? loyaltyRewardRedemption = const $CopyWithPlaceholder(),
     Object? giftVoucherRedemptions = const $CopyWithPlaceholder(),
+    Object? productLines = const $CopyWithPlaceholder(),
+    Object? productSellerStaffId = const $CopyWithPlaceholder(),
   }) {
     return ManageCompleteRequest(
       payments: payments == const $CopyWithPlaceholder() || payments == null
@@ -98,6 +114,14 @@ class _$ManageCompleteRequestCWProxyImpl
           ? _value.giftVoucherRedemptions
           // ignore: cast_nullable_to_non_nullable
           : giftVoucherRedemptions as List<GiftVoucherRedemptionRequest>?,
+      productLines: productLines == const $CopyWithPlaceholder()
+          ? _value.productLines
+          // ignore: cast_nullable_to_non_nullable
+          : productLines as List<ProductLineRequest>?,
+      productSellerStaffId: productSellerStaffId == const $CopyWithPlaceholder()
+          ? _value.productSellerStaffId
+          // ignore: cast_nullable_to_non_nullable
+          : productSellerStaffId as String?,
     );
   }
 }
@@ -149,6 +173,16 @@ ManageCompleteRequest _$ManageCompleteRequestFromJson(
           )
           .toList(),
     ),
+    productLines: $checkedConvert(
+      'productLines',
+      (v) => (v as List<dynamic>?)
+          ?.map((e) => ProductLineRequest.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
+    productSellerStaffId: $checkedConvert(
+      'productSellerStaffId',
+      (v) => v as String?,
+    ),
   );
   return val;
 });
@@ -164,4 +198,6 @@ Map<String, dynamic> _$ManageCompleteRequestToJson(
   'giftVoucherRedemptions': ?instance.giftVoucherRedemptions
       ?.map((e) => e.toJson())
       .toList(),
+  'productLines': ?instance.productLines?.map((e) => e.toJson()).toList(),
+  'productSellerStaffId': instance.productSellerStaffId,
 };
