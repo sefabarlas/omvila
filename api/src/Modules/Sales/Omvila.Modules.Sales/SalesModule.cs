@@ -42,6 +42,9 @@ public static class SalesModule
         services.AddScoped<PackageReader>();
         services.AddScoped<PackageSales>();
         services.AddScoped<PackageTransfers>();
+        services.AddSingleton<Domain.GiftVoucherCode>();
+        services.AddScoped<Features.GiftVouchers.GiftVoucherSales>();
+        services.AddScoped<Features.GiftVouchers.GiftVoucherReader>();
         services.AddPeriodicJob<ExpireCustomerPackages, SalesOptions>(o => Duration.FromMinutes(o.ExpireCustomerPackagesIntervalMinutes));
         services.AddPeriodicJob<ExpireLoyaltyRewards, SalesOptions>(o => Duration.FromMinutes(o.ExpireLoyaltyRewardsIntervalMinutes));
         services.AddScoped<PaymentRows>();

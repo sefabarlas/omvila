@@ -1,0 +1,5 @@
+# OPS_ALERT_EMAIL boşken: uyarılar yalnız Grafana'da ve Alertmanager arayüzünde görünür, kimseye gönderilmez.
+route:
+  receiver: hic
+receivers:
+  - name: hic

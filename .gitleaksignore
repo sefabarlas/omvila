@@ -1,0 +1,2 @@
+# Uydurma JWT (LogRedactionTests suzgec testi, gercek gizli deger degil); sonraki commit'te parcali yazildi.
+5d8b6167a09465e9697cc58a5c70dd60c482eeac:api/tests/Omvila.Host.Tests/LogRedactionTests.cs:jwt:15
