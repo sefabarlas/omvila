@@ -31,6 +31,10 @@ internal sealed class SalesDbContext(DbContextOptions<SalesDbContext> options) :
 
     public DbSet<LoyaltyReward> LoyaltyRewards => Set<LoyaltyReward>();
 
+    public DbSet<GiftVoucher> GiftVouchers => Set<GiftVoucher>();
+
+    public DbSet<GiftVoucherRedemption> GiftVoucherRedemptions => Set<GiftVoucherRedemption>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);

@@ -5,4 +5,7 @@ internal enum AllocationTargetType
 {
     Appointment,
     CustomerPackage,
+
+    /// <summary>Hediye çeki satışı (C4).</summary>
+    GiftVoucher,
 }

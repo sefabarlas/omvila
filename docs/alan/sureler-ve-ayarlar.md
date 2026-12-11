@@ -99,6 +99,15 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `MaxGiftVoucherRedemptions` | 2 | Platform | Bir randevuda kullanılabilecek en çok çek | |
 | `ExpireGiftVouchers` | günlük | Platform | Son günü geçen `Active` çek `Expired` olur (idempotent) | |
 
+## Ürün satışı ve stok ("Kasa › Ürünler", C3)
+
+| Anahtar | Varsayılan | Kapsam | Not | Onay |
+|---|---|---|---|---|
+| `Product.LowStockThreshold` | `ProductDefaultLowStockThreshold` | Ürün | Stok bu adede inince "Azaldı" | |
+| `ProductDefaultLowStockThreshold` | 3 | Platform | "Ürün ekle" penceresinde önerilen eşik | |
+| `ProductMaxLineQuantity` | 99 | Platform | Bir satış satırında en çok adet | |
+| `ProductMaxMovementQuantity` | 9.999 | Platform | Bir stok girişinde veya çıkışında en çok adet | |
+
 ## Bekleme listesi ve kapıda sıra
 
 | Anahtar | Varsayılan | Kapsam | Not | Onay |

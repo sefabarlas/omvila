@@ -279,7 +279,7 @@ export interface CalendarFakeOptions {
   /** Onay kuyruğu 500 döner (hata hâli). */
   queueFails?: boolean;
   /** "Tamamla ve ödeme al" yanıtı: sunucu toplam uyuşmazlığı (meta.expectedAmountMinor) veya kayıt çakışması. */
-  completeError?: 'payment_total_mismatch' | 'concurrency_conflict';
+  completeError?: 'payment_total_mismatch' | 'concurrency_conflict' | 'gift_voucher_unavailable';
 }
 
 /** Onay kuyruğunun "şimdi"si: test saatiyle aynı (25 Kasım 12:00 İstanbul). */
@@ -841,7 +841,17 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
         const expected =
           detail.amountDue.amountMinor -
           ((body.packageRedemptions?.length ?? 0) + (body.loyaltyRewardRedemption ? 1 : 0)) * 45000;
-        const paid = body.payments.reduce((sum, p) => sum + p.amount.amountMinor, 0);
+        if (options.completeError === 'gift_voucher_unavailable') {
+          return json(409, {
+            code: 'gift_voucher_unavailable',
+            meta: { giftVoucherId: body.giftVoucherRedemptions?.[0]?.giftVoucherId },
+          });
+        }
+
+        const paid = [...body.payments, ...(body.giftVoucherRedemptions ?? [])].reduce(
+          (sum, p) => sum + p.amount.amountMinor,
+          0,
+        );
         if (options.completeError === 'payment_total_mismatch' || paid !== expected) {
           return json(409, {
             code: 'payment_total_mismatch',

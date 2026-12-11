@@ -37,6 +37,7 @@ import { Route as PanelAyarlarRollerRouteImport } from './routes/_panel/ayarlar/
 import { Route as PanelAyarlarSadakatRouteImport } from './routes/_panel/ayarlar/sadakat'
 import { Route as PanelAyarlarSubeRouteImport } from './routes/_panel/ayarlar/sube'
 import { Route as PanelAyarlarGoogleTakvimRouteImport } from './routes/_panel/ayarlar_.google-takvim'
+import { Route as PanelKasaHediyeCekleriRouteImport } from './routes/_panel/kasa_.hediye-cekleri'
 import { Route as PanelMusterilerIndexRouteImport } from './routes/_panel/musteriler/index'
 import { Route as PanelMusterilerIdRouteImport } from './routes/_panel/musteriler/$id'
 import { Route as PanelTakvimKapidaSiraRouteImport } from './routes/_panel/takvim_.kapida-sira'
@@ -182,6 +183,11 @@ const PanelAyarlarGoogleTakvimRoute =
     path: '/ayarlar/google-takvim',
     getParentRoute: () => PanelRoute,
   } as any)
+const PanelKasaHediyeCekleriRoute = PanelKasaHediyeCekleriRouteImport.update({
+  id: '/kasa_/hediye-cekleri',
+  path: '/kasa/hediye-cekleri',
+  getParentRoute: () => PanelRoute,
+} as any)
 const PanelMusterilerIndexRoute = PanelMusterilerIndexRouteImport.update({
   id: '/musteriler/',
   path: '/musteriler/',
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/ayarlar/sadakat': typeof PanelAyarlarSadakatRoute
   '/ayarlar/sube': typeof PanelAyarlarSubeRoute
   '/ayarlar/google-takvim': typeof PanelAyarlarGoogleTakvimRoute
+  '/kasa/hediye-cekleri': typeof PanelKasaHediyeCekleriRoute
   '/musteriler/$id': typeof PanelMusterilerIdRoute
   '/takvim/kapida-sira': typeof PanelTakvimKapidaSiraRoute
   '/ayarlar/': typeof PanelAyarlarIndexRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/ayarlar/sadakat': typeof PanelAyarlarSadakatRoute
   '/ayarlar/sube': typeof PanelAyarlarSubeRoute
   '/ayarlar/google-takvim': typeof PanelAyarlarGoogleTakvimRoute
+  '/kasa/hediye-cekleri': typeof PanelKasaHediyeCekleriRoute
   '/musteriler/$id': typeof PanelMusterilerIdRoute
   '/takvim/kapida-sira': typeof PanelTakvimKapidaSiraRoute
   '/ayarlar': typeof PanelAyarlarIndexRoute
@@ -290,6 +298,7 @@ export interface FileRoutesById {
   '/_panel/ayarlar/sadakat': typeof PanelAyarlarSadakatRoute
   '/_panel/ayarlar/sube': typeof PanelAyarlarSubeRoute
   '/_panel/ayarlar_/google-takvim': typeof PanelAyarlarGoogleTakvimRoute
+  '/_panel/kasa_/hediye-cekleri': typeof PanelKasaHediyeCekleriRoute
   '/_panel/musteriler/$id': typeof PanelMusterilerIdRoute
   '/_panel/takvim_/kapida-sira': typeof PanelTakvimKapidaSiraRoute
   '/_panel/ayarlar/': typeof PanelAyarlarIndexRoute
@@ -324,6 +333,7 @@ export interface FileRouteTypes {
     | '/ayarlar/sadakat'
     | '/ayarlar/sube'
     | '/ayarlar/google-takvim'
+    | '/kasa/hediye-cekleri'
     | '/musteriler/$id'
     | '/takvim/kapida-sira'
     | '/ayarlar/'
@@ -355,6 +365,7 @@ export interface FileRouteTypes {
     | '/ayarlar/sadakat'
     | '/ayarlar/sube'
     | '/ayarlar/google-takvim'
+    | '/kasa/hediye-cekleri'
     | '/musteriler/$id'
     | '/takvim/kapida-sira'
     | '/ayarlar'
@@ -388,6 +399,7 @@ export interface FileRouteTypes {
     | '/_panel/ayarlar/sadakat'
     | '/_panel/ayarlar/sube'
     | '/_panel/ayarlar_/google-takvim'
+    | '/_panel/kasa_/hediye-cekleri'
     | '/_panel/musteriler/$id'
     | '/_panel/takvim_/kapida-sira'
     | '/_panel/ayarlar/'
@@ -598,6 +610,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelAyarlarGoogleTakvimRouteImport
       parentRoute: typeof PanelRoute
     }
+    '/_panel/kasa_/hediye-cekleri': {
+      id: '/_panel/kasa_/hediye-cekleri'
+      path: '/kasa/hediye-cekleri'
+      fullPath: '/kasa/hediye-cekleri'
+      preLoaderRoute: typeof PanelKasaHediyeCekleriRouteImport
+      parentRoute: typeof PanelRoute
+    }
     '/_panel/musteriler/': {
       id: '/_panel/musteriler/'
       path: '/musteriler'
@@ -669,6 +688,7 @@ interface PanelRouteChildren {
   PanelTakvimRoute: typeof PanelTakvimRoute
   PanelIndexRoute: typeof PanelIndexRoute
   PanelAyarlarGoogleTakvimRoute: typeof PanelAyarlarGoogleTakvimRoute
+  PanelKasaHediyeCekleriRoute: typeof PanelKasaHediyeCekleriRoute
   PanelMusterilerIdRoute: typeof PanelMusterilerIdRoute
   PanelTakvimKapidaSiraRoute: typeof PanelTakvimKapidaSiraRoute
   PanelMusterilerIndexRoute: typeof PanelMusterilerIndexRoute
@@ -689,6 +709,7 @@ const PanelRouteChildren: PanelRouteChildren = {
   PanelTakvimRoute: PanelTakvimRoute,
   PanelIndexRoute: PanelIndexRoute,
   PanelAyarlarGoogleTakvimRoute: PanelAyarlarGoogleTakvimRoute,
+  PanelKasaHediyeCekleriRoute: PanelKasaHediyeCekleriRoute,
   PanelMusterilerIdRoute: PanelMusterilerIdRoute,
   PanelTakvimKapidaSiraRoute: PanelTakvimKapidaSiraRoute,
   PanelMusterilerIndexRoute: PanelMusterilerIndexRoute,
