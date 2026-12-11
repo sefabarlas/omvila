@@ -36,7 +36,7 @@ Renkler yalnızca semantik tokenlarla verilir; koyu tema `data-theme="dark"` ile
 
 - OMVILA ödeme almaz ve uygulamada kartla ödeme yoktur. Kaporayı müşteri salonun IBAN'ına havale eder, salon "Kapora geldi" ile işaretler; iadeyi salon yapar.
 - Uygulamada salon keşfi yoktur; müşteri salonu bağlantı veya QR ile ekler.
-- v1'de WhatsApp yoktur; kanallar SMS, push ve e-posta.
+- Kanallar SMS, push, e-posta ve WhatsApp. WhatsApp yalnız randevu ve kapora bildirimleri içindir (Meta onaylı şablon, gönderilemezse SMS); kampanya yoktur, doğrulama kodu SMS'tir (12 Aralık 2026).
 - Sağlık verisi tutulmaz.
 
 ## Yüzey bazında akışlar

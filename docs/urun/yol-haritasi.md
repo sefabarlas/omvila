@@ -20,6 +20,7 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 | A5 | SMS sağlayıcısı ön hazırlığı: iki adayın karşılaştırması, adaptörün ayar arkasında yazılması | Hesap açılınca yalnız anahtar girilsin (T-03) | Sağlayıcı seçimi; deneme hesap açılınca | O | Bitti: sağlayıcı Verimor (ürün sahibi kararı 10 Ara 2026), adaptör `Sms:Provider=Verimor` arkasında (T-03); hesap ve OMVILA başlığı şirket kuruluşundan sonra (D1) |
 | A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Sürüyor (T-134 (5)) |
 | A7 | Salon sahipleriyle prototip testi (3–4 salon, birkaç müşteri) | Ürünün en büyük bilinmeyeni; Faz B ve C'nin sırasını belirler | Test sunucusu ve demo verisi (hazır) | — | Öneri |
+| A8 | **WhatsApp bildirimleri** (D6'dan alındı; [KARAR-GUNLUGU.md](KARAR-GUNLUGU.md) § WhatsApp kararları) | Rakiplerin çoğu hatırlatmayı WhatsApp'tan gönderiyor; hizmet mesajı SMS ile aynı fiyatta | Meta görünen ad incelemesi ve işletme doğrulaması; Verimor API anahtarı; tasarım (opt-in, bildirim ayarları, şablonlar) | B | Onaylandı (12 Ara 2026). Meta portföyü ve WhatsApp hesabı hazır, 11 şablon Meta'ya gönderilecek; Verimor'a teknik sorular (T-175). Kod sahte sağlayıcıyla başlar |
 
 ## Faz B: v1 sonrası ilk iyileştirmeler
 
@@ -70,6 +71,6 @@ Kapsam notları dilim belgesine dönüşürken kabul kriteri olur. Her biri önc
 | D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Bekliyor |
 | D4 | Abonelikte kartla otomatik çekim (T-06) | Şirket, sağlayıcı seçimi | Bekliyor |
 | D5 | Kampanya SMS'i ve İYS entegrasyonu (T-09) | D1 | Bekliyor |
-| D6 | WhatsApp bildirimleri (KARAR-GUNLUGU § v2'ye ertelenenler) | Meta işletme doğrulaması, D1 sonrası | Bekliyor |
+| D6 | WhatsApp bildirimleri | — | Faz A'ya alındı (A8, 12 Ara 2026) |
 
 Şirket tescilinden bağımsız ama v1'in kapanışı için gereken: dilim demoları ve açık soru onayları ([dilimler/README.md](../dilimler/README.md)), hukukçu incelemesi (H-01…H-05).
