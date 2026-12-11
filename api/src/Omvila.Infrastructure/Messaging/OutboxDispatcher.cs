@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NodaTime;
 using Omvila.Infrastructure.Jobs;
+using Omvila.Infrastructure.Observability;
 using Omvila.Infrastructure.Persistence;
 
 namespace Omvila.Infrastructure.Messaging;
@@ -25,7 +26,10 @@ internal sealed partial class OutboxDispatcher(
 
     public async Task RunAsync(CancellationToken ct)
     {
-        foreach (var message in await ClaimBatchAsync(ct))
+        var batch = await ClaimBatchAsync(ct);
+        // Gecikme metriği (ADR-0012): toplu iş eski olaydan yeniye sıralı; boşsa bekleyen (zamanı gelmiş) olay yok.
+        OmvilaMetrics.OutboxLag(batch.Count == 0 ? TimeSpan.Zero : (clock.GetCurrentInstant() - batch[0].OccurredUtc).ToTimeSpan());
+        foreach (var message in batch)
         {
             await DispatchAsync(message, ct);
         }

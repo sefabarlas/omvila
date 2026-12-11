@@ -100,7 +100,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IValidateOptions<SmsOptions>, FakeProviderOptionsValidator>();
         services.AddSingleton<IValidateOptions<PushOptions>, FakeProviderOptionsValidator>();
         services.AddOptions<SmsOptions>().Bind(configuration.GetSection(SmsOptions.Section)).ValidateOnStart();
-        services.AddScoped<ISmsSender>(sp => CreateSmsSender(sp));
+        services.AddScoped<ISmsSender>(sp => new MeteredSmsSender(CreateSmsSender(sp)));
         services.AddOptions<DevSmsLogOptions>()
             .Bind(configuration.GetSection(DevSmsLogOptions.Section))
             .Validate(o => o.IsValid(), "Sahte SMS günlüğü ayarları geçersiz (appsettings \"Sms:DevLog\": Limit 1–1000, RefreshSeconds 0–3600).");

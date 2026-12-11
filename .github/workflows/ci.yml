@@ -367,6 +367,18 @@ jobs:
       - name: Yasal metin sürümleri
         run: python3 scripts/check_legal_versions.py
 
+  # İzleme yapılandırması (ADR-0012, docs/mimari/izleme.md): uyarı kuralı sınamaları ve Collector/Loki doğrulaması.
+  izleme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Uyarı kurallarını sına (promtool)
+        run: docker run --rm -v "$PWD/deploy/monitoring/prometheus:/r:ro" -w /r --entrypoint promtool prom/prometheus:v3.16.0 test rules rules.test.yml
+      - name: Collector yapılandırmasını doğrula
+        run: docker run --rm -e UPTIME_CHECK_URL=https://example.invalid -v /:/hostfs:ro -v "$PWD/deploy/monitoring/otel-collector.yml:/c.yml:ro" otel/opentelemetry-collector-contrib:0.166.0 validate --config=/c.yml
+      - name: Loki yapılandırmasını doğrula
+        run: docker run --rm -v "$PWD/deploy/monitoring/loki.yml:/l.yml:ro" grafana/loki:3.7.10 -config.file=/l.yml -verify-config
+
   gitleaks:
     runs-on: ubuntu-latest
     steps:
