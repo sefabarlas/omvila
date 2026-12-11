@@ -88,6 +88,10 @@ public static class SalesModule
         services.AddScoped<CustomerGiftVouchersParticipant>();
         services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerGiftVouchersParticipant>());
         services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerGiftVouchersParticipant>());
+        services.AddScoped<CustomerProductSalesParticipant>();
+        services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerProductSalesParticipant>());
+        services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerProductSalesParticipant>());
+        services.AddScoped<Customers.Contracts.IBrandDataExportParticipant, ProductSalesExportParticipant>();
     }
 
     /// <summary>Ürün satışı ve stok (C3, dilim-11): katalog, stok defteri, hareket ve sayım.</summary>
@@ -96,6 +100,8 @@ public static class SalesModule
         services.AddScoped<Features.Products.ProductReader>();
         services.AddScoped<Features.Products.ProductCatalog>();
         services.AddScoped<Features.Products.ProductStock>();
+        services.AddScoped<Features.ProductSales.ProductSaleWriter>();
+        services.AddScoped<Features.ProductSales.ProductSaleReader>();
     }
 
     public static IEndpointRouteBuilder MapSalesEndpoints(this IEndpointRouteBuilder app)
@@ -111,6 +117,7 @@ public static class SalesModule
         Features.Loyalty.CustomerLoyaltyCardEndpoints.Map(app);
         Features.GiftVouchers.GiftVoucherEndpoints.Map(app);
         Features.Products.ProductEndpoints.Map(app);
+        Features.ProductSales.ProductSaleEndpoints.Map(app);
         return app;
     }
 }

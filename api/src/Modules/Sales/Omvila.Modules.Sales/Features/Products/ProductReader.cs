@@ -51,7 +51,7 @@ internal sealed class ProductReader(SalesDbContext db, ITenantQueries tenants, I
             active.Count,
             active.Sum(p => Math.Max(0, Stock(p))),
             sold.Values.Sum(),
-            new Money(0, PlatformDefaults.DefaultCurrency),
+            new Money(await SoldAmountSinceAsync(brandId, branchId, monthStart, ct), PlatformDefaults.DefaultCurrency),
             active.Count(p => Product.StatusFor(Stock(p), p.LowStockThreshold) == ProductStockStatus.Low),
             active.Count(p => Product.StatusFor(Stock(p), p.LowStockThreshold) == ProductStockStatus.Out),
             lastCount,
@@ -95,6 +95,13 @@ internal sealed class ProductReader(SalesDbContext db, ITenantQueries tenants, I
         var zone = await BranchCalendar.ZoneAsync(tenants, brandId, branchId, ct);
         return clock.GetCurrentInstant().InZone(zone).Date.With(DateAdjusters.StartOfMonth).AtStartOfDayInZone(zone).ToInstant();
     }
+
+    /// <summary>Şubede ayın başından beri satılan tutar: Sold hareketlerinin adedi × satış satırının birim fiyatı (satıştaki fiyat).</summary>
+    private Task<long> SoldAmountSinceAsync(Guid brandId, Guid branchId, Instant since, CancellationToken ct) =>
+        (from m in db.ProductStockMovements.AsNoTracking()
+         join l in db.ProductSaleLines.AsNoTracking() on m.ProductSaleLineId equals l.Id
+         where m.BrandId == brandId && m.BranchId == branchId && m.Kind == ProductStockMovementKind.Sold && m.OccurredUtc >= since
+         select -m.Delta * l.UnitPriceMinor).SumAsync(ct);
 
     /// <summary>Şubede ayın başından beri satılan adet (Sold hareketleri).</summary>
     private Task<Dictionary<Guid, int>> SoldSinceAsync(Guid brandId, Guid branchId, Instant since, CancellationToken ct) =>

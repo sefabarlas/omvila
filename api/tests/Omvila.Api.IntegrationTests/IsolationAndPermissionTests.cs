@@ -200,8 +200,6 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         var staffId = await PostIdAsync(token, "/api/v1/manage/staff",
             new { fullName = "Mert Demir", role = "Staff", calendarColor = "#B4532A", branchIds = new[] { branchId }, sendInvite = false });
         var overrideId = await PostIdAsync(token, $"/api/v1/manage/branches/{branchId}/overrides", new { fromDate = "2027-01-01", kind = "Holiday", isClosed = true });
-        var timeOff = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{staffId}/time-off",
-            new { type = "Leave", isAllDay = true, fromDate = "2026-12-02" }, token);
         var brandCustomerId = await PostIdAsync(token, "/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "+905550004418" });
         var appointment = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/appointments", new
         {
@@ -236,10 +234,11 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             ["serviceId"] = serviceId,
             ["staffId"] = staffId,
             ["overrideId"] = overrideId,
-            ["timeOffId"] = timeOff.Body.GetProperty("timeOff").GetProperty("id").GetString()!,
+            ["timeOffId"] = await SeedTimeOffAsync(token, staffId),
             ["ticketId"] = await PostIdAsync(token, "/api/v1/manage/walk-in-tickets", new { branchId, fullName = "Okan Er" }),
             ["giftVoucherId"] = await SeedGiftVoucherAsync(token, branchId),
             ["productId"] = await SeedProductAsync(token, branchId),
+            ["productSaleId"] = await SeedProductSaleAsync(token, branchId),
         };
     }
 
@@ -311,6 +310,21 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             price = new { amountMinor = 42000, currency = "TRY" },
             initialStock = new { branchId, quantity = 3 },
         });
+
+    private async Task<string> SeedTimeOffAsync(string token, string staffId) =>
+        (await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/staff/{staffId}/time-off",
+            new { type = "Leave", isAllDay = true, fromDate = "2026-12-02" }, token)).Body.GetProperty("timeOff").GetProperty("id").GetString()!;
+
+    private async Task<string> SeedProductSaleAsync(string token, string branchId)
+    {
+        var productId = await PostIdAsync(token, "/api/v1/manage/products", new { name = "Saç maskesi", price = new { amountMinor = 38000, currency = "TRY" } });
+        return await PostIdAsync(token, "/api/v1/manage/product-sales", new
+        {
+            branchId,
+            lines = new[] { new { productId, quantity = 1 } },
+            payments = new[] { new { method = "Cash", amount = new { amountMinor = 38000, currency = "TRY" } } },
+        });
+    }
 
     private Task<string> SeedGiftVoucherAsync(string token, string branchId) =>
         PostIdAsync(token, "/api/v1/manage/gift-vouchers", new { branchId, amount = new { amountMinor = 100000, currency = "TRY" }, validityDays = 365, paymentMethod = "Cash" });
