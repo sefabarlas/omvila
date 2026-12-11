@@ -403,15 +403,27 @@ Map<String, Object?> myProfileJson({
 };
 
 /// Marka (manageGetBrand; yalnız gerekli alanlar dolu).
-Map<String, Object?> brandJson({String version = '3', String? logoUrl}) => {
+Map<String, Object?> brandJson({
+  String version = '3',
+  String? logoUrl,
+  int gallery = 0,
+}) => {
   'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0002',
   'name': 'Kuaför Defne',
   'slug': 'kuafor-defne',
   'industryCode': 'hair_salon',
   'status': 'Active',
   'logoUrl': logoUrl,
+  'gallery': [
+    for (var i = 1; i <= gallery; i++)
+      {'id': galleryPhotoId(i), 'url': 'https://img.test/gallery/$i.jpg'},
+  ],
   'version': version,
 };
+
+/// Galeri fotoğrafının kimliği (1'den).
+String galleryPhotoId(int n) =>
+    '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6a${n.toString().padLeft(2, '0')}';
 
 /// Personel ayrıntısı (fotoğraf yükleme yanıtı).
 Map<String, Object?> staffDetailJson({
