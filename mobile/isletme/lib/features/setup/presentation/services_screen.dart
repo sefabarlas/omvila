@@ -125,6 +125,13 @@ class _ServicesState extends ConsumerState<ServicesScreen> {
         tamGenislik: true,
         onPressed: () => context.push(Routes.serviceTemplates),
       ),
+      const SizedBox(height: OmvilaBosluk.bosluk2),
+      OmvilaButon(
+        etiket: 'Kendim ekleyeyim',
+        tur: OmvilaButonTuru.ikincil,
+        tamGenislik: true,
+        onPressed: () => context.push(Routes.serviceNew),
+      ),
     ];
   }
 
@@ -136,10 +143,29 @@ class _ServicesState extends ConsumerState<ServicesScreen> {
         if (selected == null || s.categoryId == selected) s,
     ];
     return [
-      _subtitle(
-        context,
-        '${data.services.length} hizmet · ${data.categories.length} kategori'
-        ' · ${data.branchName} fiyatları',
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: OmvilaBosluk.bosluk3,
+        children: [
+          Expanded(
+            child: _subtitle(
+              context,
+              '${data.services.length} hizmet · '
+              '${data.categories.length} kategori'
+              ' · ${data.branchName} fiyatları',
+            ),
+          ),
+          FilledButton.icon(
+            onPressed: () => context.push(Routes.serviceNew),
+            style: FilledButton.styleFrom(
+              backgroundColor: context.omvilaRenkler.metin,
+              foregroundColor: context.omvilaRenkler.zemin,
+              minimumSize: const Size(0, 44),
+            ),
+            icon: const Icon(LucideIcons.plus, size: 20),
+            label: const Text('Hizmet'),
+          ),
+        ],
       ),
       const SizedBox(height: OmvilaBosluk.bosluk4),
       SingleChildScrollView(
@@ -192,31 +218,36 @@ class _ServiceCard extends StatelessWidget {
     final r = context.omvilaRenkler;
     final tags = serviceTags(service);
     return SurfaceCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      onTap: () => context.push(Routes.serviceEdit(service.id)),
+      child: Row(
         children: [
-          Text(
-            service.name,
-            style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
-          ),
-          Text(
-            serviceDetail(service, category),
-            style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
-          ),
-          if (tags.isNotEmpty) ...[
-            const SizedBox(height: OmvilaBosluk.bosluk2),
-            Wrap(
-              spacing: OmvilaBosluk.bosluk2,
-              runSpacing: OmvilaBosluk.bosluk1,
-              children: [
-                for (final (label, tone) in tags) TagPill(label, tone: tone),
-              ],
-            ),
-          ],
+          Expanded(child: _body(r, tags)),
+          Icon(LucideIcons.chevronRight, size: 20, color: r.metinIkincil),
         ],
       ),
     );
   }
+
+  Widget _body(OmvilaRenkler r, List<(String, TagTone)> tags) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(service.name, style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin)),
+      Text(
+        serviceDetail(service, category),
+        style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+      ),
+      if (tags.isNotEmpty) ...[
+        const SizedBox(height: OmvilaBosluk.bosluk2),
+        Wrap(
+          spacing: OmvilaBosluk.bosluk2,
+          runSpacing: OmvilaBosluk.bosluk1,
+          children: [
+            for (final (label, tone) in tags) TagPill(label, tone: tone),
+          ],
+        ),
+      ],
+    ],
+  );
 }
 
 /// Kategori ekle (KategoriEkle).

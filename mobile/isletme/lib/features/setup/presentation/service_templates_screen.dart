@@ -104,26 +104,7 @@ class _TemplatesState extends ConsumerState<ServiceTemplatesScreen> {
             OmvilaBosluk.bosluk6,
           ),
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: IconButton(
-                tooltip: 'Kapat',
-                onPressed: () => context.pop(),
-                style: IconButton.styleFrom(
-                  backgroundColor: r.zeminIkincil,
-                  foregroundColor: r.metin,
-                ),
-                icon: const Icon(LucideIcons.x, size: 20),
-              ),
-            ),
-            const SizedBox(height: OmvilaBosluk.bosluk2),
-            Semantics(
-              header: true,
-              child: Text(
-                'Hazır liste',
-                style: OmvilaYazi.baslik1.copyWith(color: r.metin),
-              ),
-            ),
+            const CloseTitle('Hazır liste'),
             if (data != null && selected != null)
               ..._body(context, data.industry, data.items, selected)
             else if (async.hasError)
@@ -265,21 +246,10 @@ class _TemplatesState extends ConsumerState<ServiceTemplatesScreen> {
               ),
               textAlign: TextAlign.end,
               onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
+              decoration: moneyDecoration(
+                context,
                 hintText: 'Fiyat',
-                prefixIcon: Padding(
-                  padding: const EdgeInsets.only(
-                    left: OmvilaBosluk.bosluk3,
-                    right: OmvilaBosluk.bosluk2,
-                  ),
-                  child: Text(
-                    '₺',
-                    style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
-                  ),
-                ),
-                prefixIconConstraints: const BoxConstraints(),
                 errorText: error,
-                errorMaxLines: 2,
               ),
             ),
           ),

@@ -188,6 +188,7 @@ class SurfaceCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(OmvilaBosluk.bosluk4),
     this.color,
+    this.onTap,
     super.key,
   });
 
@@ -199,6 +200,9 @@ class SurfaceCard extends StatelessWidget {
 
   /// Zemin (varsayılan yükseltilmiş yüzey).
   final Color? color;
+
+  /// Dokunma (Hizmetler satırı).
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +217,11 @@ class SurfaceCard extends StatelessWidget {
       child: Material(
         color: color ?? r.zeminYukseltilmis,
         borderRadius: radius,
-        child: Padding(padding: padding, child: child),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Padding(padding: padding, child: child),
+        ),
       ),
     );
   }
@@ -712,4 +720,65 @@ class MenuGroup extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Kapat butonlu tam ekran başlığı (HizmetSablon, HizmetEkle): sol üstte
+/// "Kapat", altında büyük başlık.
+class CloseTitle extends StatelessWidget {
+  /// Başlık.
+  const new(this.title, {super.key});
+
+  /// Başlık metni.
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        IconButton(
+          tooltip: 'Kapat',
+          onPressed: () => Navigator.of(context).maybePop(),
+          style: IconButton.styleFrom(
+            backgroundColor: r.zeminIkincil,
+            foregroundColor: r.metin,
+          ),
+          icon: const Icon(LucideIcons.x, size: 20),
+        ),
+        const SizedBox(height: OmvilaBosluk.bosluk2),
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Para alanının "₺" öneki (HizmetSablon, HizmetEkle); alan boşken de görünür.
+InputDecoration moneyDecoration(
+  BuildContext context, {
+  String? hintText,
+  String? helperText,
+  String? errorText,
+}) {
+  final r = context.omvilaRenkler;
+  return InputDecoration(
+    hintText: hintText,
+    helperText: helperText,
+    errorText: errorText,
+    errorMaxLines: 3,
+    prefixIcon: Padding(
+      padding: const EdgeInsets.only(
+        left: OmvilaBosluk.bosluk3,
+        right: OmvilaBosluk.bosluk2,
+      ),
+      child: Text('₺', style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin)),
+    ),
+    prefixIconConstraints: const BoxConstraints(),
+  );
 }
