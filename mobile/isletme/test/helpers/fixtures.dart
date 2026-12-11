@@ -28,6 +28,7 @@ const _ownerPermissions = [
   'settings.manage',
   'service.manage',
   'staff.manage',
+  'settings.payment',
   'report.view',
 ];
 
