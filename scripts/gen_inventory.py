@@ -227,6 +227,8 @@ E = {
  ('PersonelRol','Personel: rol seçimi (alt sayfa)','10','manageUpdateStaff'),
  ('PersonelUnvan','Personel: unvan (alt sayfa)','10','manageUpdateStaff'),
  ('PersonelPasif','Personel: pasifleştir onayı','10','manageUpdateStaff'),
+ ('RezervasyonGaleriFoto','Rezervasyon sayfası: galeri fotoğrafı (sola, sağa taşı, kaldır; alt sayfa)','10','manageReorderBrandGallery, manageDeleteBrandGalleryPhoto'),
+ ('GaleriKirp','Rezervasyon sayfası: galeri fotoğrafını 4:3 kırpma (galeriden seçince)','10','manageAddBrandGalleryPhoto'),
 ]),
 'bildirim-dagitim': ("Bildirim ve dağıtım", "api (Notifications) + mağaza", [
  ('Main','SMS şablonları (15 olay)','3','—'),('SmsTelefon','SMS telefonda görünüm','3','—'),
