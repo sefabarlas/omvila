@@ -3,7 +3,7 @@
 Karar ve gerekçe: [ADR-0012](adr/0012-izleme-ve-hata-takibi.md). Yapılandırma: [`deploy/monitoring/`](../../deploy/monitoring/). Bu belge günlük işletim içindir: nereye bakılır, uyarı gelince ne yapılır, nasıl değiştirilir.
 
 ## 1. Ne nerede
-Her sunucuda (test ve canlı) aynı yığın, uygulamayla aynı Compose projesinde çalışır. Hiçbiri dışarı açık değildir.
+Her sunucuda (test ve canlı) aynı yığın, uygulamayla aynı Compose projesinde çalışır. Dışarı yalnız Grafana açıktır (Caddy üzerinden, § 2); diğerleri yalnız iç ağda.
 
 | Hizmet | İş | Veri |
 |---|---|---|
@@ -11,15 +11,20 @@ Her sunucuda (test ve canlı) aynı yığın, uygulamayla aynı Compose projesin
 | `prometheus` | metrik deposu ve uyarı kuralları (`prometheus/rules.yml`) | `prometheus_data`, 30 gün / en çok 2 GB |
 | `loki` | günlük deposu | `loki_data`, 14 gün |
 | `alertmanager` | uyarıları gruplar, `OPS_ALERT_EMAIL`'e e-postayla gönderir (4 saatte bir hatırlatır, düzelince "Düzeldi" gönderir) | `alertmanager_data` (susturmalar) |
-| `grafana` | pano ve günlük arama; yalnız sunucunun `127.0.0.1:3000`'inde | `grafana_data` |
+| `grafana` | pano ve günlük arama; `https://grafana.omvila.com.tr` (canlı), `https://grafana.test.omvila.com.tr` (test); yedek yol sunucunun `127.0.0.1:3000`'i | `grafana_data` |
 
 Uygulama tarafı: `Telemetry:OtlpEndpoint` (compose'da `http://otel-collector:4318`). Boşsa uygulama yalnız konsola yazar, metrik göndermez. Günlükler her durumda konsolda da durur: Loki düşerse `docker compose … logs api` yedek yoldur.
 
 ## 2. Grafana'ya bağlanmak
+Tarayıcıda `https://grafana.omvila.com.tr` (canlı) veya `https://grafana.test.omvila.com.tr` (test); kullanıcı `admin`, parola sunucudaki ortam dosyasındaki `GRAFANA_ADMIN_PASSWORD` (asıl kopya parola yöneticisinde). Adres `GRAFANA_HOST` ile değişir (Caddy ve Grafana'nın kök adresi birlikte).
+
+Tek koruma bu giriştir (ürün sahibi kararı 2026-12-11; ADR-0012 madde 8): önde basic auth ve IP kısıtı yok. Kayıt, anonim erişim ve HTTP basic auth kapalı; art arda 5 hatalı girişte kullanıcı birkaç dakika kilitlenir (doğru parola da reddedilir, bekleyin); çerez `Secure` ve `SameSite=Strict`. Parolayı paylaşmayın; sızdığından şüphelenirseniz ortam dosyasında değiştirip Grafana'da da güncelleyin (`docker compose … exec grafana grafana cli admin reset-admin-password '<yeni>'`; ortam değişkeni yalnız ilk açılışta uygulanır).
+
+Yedek yol (Caddy veya DNS sorunluyken):
 ```bash
 ssh -L 3000:127.0.0.1:3000 deploy@<sunucu>
 ```
-Sonra tarayıcıda `http://localhost:3000`, kullanıcı `admin`, parola sunucudaki ortam dosyasındaki `GRAFANA_ADMIN_PASSWORD` (asıl kopya parola yöneticisinde). İki sunucuya aynı anda bağlanırken birinde yerel portu değiştirin (`-L 3001:127.0.0.1:3000`).
+Sonra `http://localhost:3000`. İki sunucuya aynı anda bağlanırken birinde yerel portu değiştirin (`-L 3001:127.0.0.1:3000`). Canlının dağıtım anahtarı tünel açamaz; yönetici anahtarıyla bağlanın.
 
 - **OMVILA › Genel bakış** panosu: istek hızı, 5xx oranı, en yavaş yollar (p95), outbox gecikmesi, periyodik işlerin son başarısı, SMS gönderim ve teslim, disk, bellek, karşı sunucu, hata günlükleri.
 - **Explore › Loki**: `{service_name="omvila-api"}` veya `{service_name="omvila-worker"}`; hata için `| detected_level="error"`. İstek sırasında yazılan satırlarda `trace_id` bulunur; aynı isteğin diğer satırları onunla aranır. İstisnanın türü, iletisi ve yığın izi `exception_type`, `exception_message`, `exception_stacktrace` alanlarındadır (maskeli).
@@ -59,15 +64,18 @@ Metrik etiketlerinde kişi, marka veya kayıt kimliği yoktur (yalnız yol şabl
   ```
 - **Yeni uygulama metriği:** `OmvilaMetrics` (api, Infrastructure `Observability/`). Prometheus adı: noktalar alt çizgi, birim eki (`s` → `_seconds`), sayaçta `_total`.
 - **Yapılandırma dosyaları** bağlama ile takılıdır; dağıtım betikleri (`deploy/production/server/deploy.sh`, `deploy/staging/deploy.sh`) her dağıtımda izleme hizmetlerini yeniden başlatır. Elle değiştirdiyseniz: `docker compose … restart otel-collector prometheus loki alertmanager grafana`.
-- **Yerel deneme:** `docker compose -f deploy/staging/compose.yml -f deploy/staging/compose.local.yml --env-file deploy/staging/.env.local up` izleme yığınını da açar; Grafana `http://127.0.0.1:3300`.
+- **Yerel deneme:** `docker compose -f deploy/staging/compose.yml -f deploy/staging/compose.local.yml --env-file deploy/staging/.env.local up` izleme yığınını da açar; Grafana `https://grafana.localhost:8443` (`.env.local`'de `GRAFANA_HOST=grafana.localhost`) veya doğrudan `http://127.0.0.1:3300`.
 
 ## 6. Kurulum (sunucu başına bir kez)
 Dağıtımdan önce ortam dosyasına (`/srv/omvila/staging.env`, `/srv/omvila/production.env`) eklenir:
 - `GRAFANA_ADMIN_PASSWORD` (zorunlu; yoksa compose derleme adımında durur, çalışan yığın etkilenmez). Üretim: `openssl rand -base64 24`; asıl kopya parola yöneticisine.
 - `OPS_ALERT_EMAIL` ve SMTP değerleri (`EMAIL_SMTP_HOST`, `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASSWORD`): uyarılar bu hesapla gider. Test sunucusunda da dolu olmalı: canlı düştüğünde uyarıyı test sunucusu gönderir.
 - `UPTIME_CHECK_URL` boş bırakılabilir (varsayılanlar karşı sunucunun API'si).
+- `GRAFANA_HOST` boş bırakılabilir (varsayılanlar `grafana.omvila.com.tr`, `grafana.test.omvila.com.tr`).
 
-Port açmak, DNS veya güvenlik duvarı değişikliği gerekmez. İlk dağıtımdan sonra denetim: Grafana açılıyor, panoda istek ve disk verisi var, Prometheus › Alerts'te 12 kural yüklü; bir deneme uyarısı için `docker compose … exec alertmanager amtool alert add deneme severity=uyari --alertmanager.url=http://localhost:9093` ve e-postanın geldiği görülür.
+**Grafana adresi (DNS):** test sunucusunda `*.test.omvila.com.tr` joker kaydı `grafana.test` adını kapsar, iş yok. Canlıda dağıtımdan **önce** Cloudflare'de `grafana` için canlı sunucunun IP'sine A kaydı eklenir, proxy kapalı (gri bulut; sertifikayı Caddy Let's Encrypt'ten alır). Kayıt yokken dağıtılırsa yalnız bu adın sertifikası alınamaz (Caddy arka planda yeniden dener), diğer adlar etkilenmez. Dağıtım betiği Caddy'yi ve Grafana'yı zaten yeniden başlatır; DNS dağıtımdan sonra eklendiyse sertifikayı hemen almak için: `docker compose … restart caddy`. Denetim: `curl -sI https://grafana.omvila.com.tr/login` 200 ve `strict-transport-security` başlığı; `curl -s -o /dev/null -w '%{http_code}' https://grafana.omvila.com.tr/api/search` 401.
+
+Port açmak veya güvenlik duvarı değişikliği gerekmez (Caddy zaten 80/443'te). İlk dağıtımdan sonra denetim: Grafana açılıyor, panoda istek ve disk verisi var, Prometheus › Alerts'te 12 kural yüklü; bir deneme uyarısı için `docker compose … exec alertmanager amtool alert add deneme severity=uyari --alertmanager.url=http://localhost:9093` ve e-postanın geldiği görülür.
 
 ## 7. Bellek ve disk
 Bellek sınırları toplam ~0,9 GB (Collector 128 MB, Prometheus 256 MB, Loki 256 MB, Alertmanager 64 MB, Grafana 192 MB). Sınıra dayanan hizmet yeniden başlar; panoda bellek baskısı görülürse önce saklama süreleri kısaltılır, sonra yığın ayrı küçük bir yurt içi VDS'e taşınır (uygulamada yalnız `Telemetry__OtlpEndpoint` değişir). Disk: Prometheus en çok 2 GB, Loki 14 günlük günlük (bugünkü hacimle birkaç yüz MB).
