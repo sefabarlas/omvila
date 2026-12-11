@@ -12,8 +12,8 @@ Her dilim, uçtan uca çalışan ve gösterilebilen bir parçadır: sözleşme +
 | 6 | [Abonelik + platform paneli + raporlar](dilim-06-abonelik-platform-rapor.md) | api, platform-panel, salon-panel, tanitim | Uygulandı (kart akışı T-06, fiyat ve OMVILA hesabı S-14 kararını bekliyor; açık kalanlar [karşılaştırma kaydında](dilim-06-tasarim-karsilastirma.md#açık-kalanlar)); ürün sahibi demosu ve açık soru onayları (T-116…T-132) bekliyor |
 | 7 | [Tekrar randevu listesi (C1)](dilim-07-tekrar-randevu.md) | api, salon-panel | Tamamlandı (ürün sahibi kapattı, 9 Aralık 2026; [karşılaştırma kaydı](dilim-07-tasarim-karsilastirma.md)) |
 | 8 | [Sadakat kartı (C6)](dilim-08-sadakat-karti.md) | api, salon-panel, rezervasyon, musteri | Uygulandı ([karşılaştırma kaydı](dilim-08-tasarim-karsilastirma.md)); ürün sahibi demosu bekliyor |
-| 9 | [Hediye çeki (C4)](dilim-09-hediye-ceki.md) | api, salon-panel | Yapılıyor; tasarım ve varsayımlar (T-174) ürün sahibi onayı, hukuk teyidi (H-06) bekliyor |
-| 11 | [Ürün satışı ve stok (C3)](dilim-11-urun-satisi-stok.md) | api, salon-panel | Yapılıyor; tasarım ve varsayımlar (T-175) ürün sahibi onayı bekliyor |
+| 9 | [Hediye çeki (C4)](dilim-09-hediye-ceki.md) | api, salon-panel | Uygulandı ([karşılaştırma kaydı](dilim-09-tasarim-karsilastirma.md)); tasarım onaylandı (11 Aralık 2026); hukuk teyidi (H-06) ve ürün sahibi demosu bekliyor |
+| 11 | [Ürün satışı ve stok (C3)](dilim-11-urun-satisi-stok.md) | api, salon-panel | Yapılıyor; tasarım ve varsayımlar (T-175) onaylandı (12 Aralık 2026) |
 
 ## Bir dilime başlarken (ajan)
 1. Dilim belgesini, ilgili ekranları (`design/ekran-envanteri.md`) ve açık soruları okuyun.

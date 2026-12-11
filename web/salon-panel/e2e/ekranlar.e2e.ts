@@ -10,6 +10,7 @@ import {
 } from './access-demo';
 import { calendarDemo, demoNow, demoSunday, overviewDemo } from './calendar-demo';
 import { cashDemo, checkoutDemo } from './cash-demo';
+import { giftVoucherRoutes, giftVouchersDemo } from './gift-vouchers-demo';
 import { loyaltyDemo } from './loyalty-demo';
 import { customersDemo, demoCustomerId } from './customers-demo';
 import { newAppointmentDemo } from './new-appointment-demo';
@@ -417,6 +418,114 @@ const screens: ScreenCase[] = [
       await expect(page.getByRole('table', { name: 'Günün tahsilatları' })).toBeVisible();
       await page.getByLabel('Sayılan nakit').fill('3.400');
     },
+  },
+  // Dilim 9 (C4 hediye çeki): HediyeCekleri, HediyeCekleriBos, HediyeCekiSat, HediyeCekiOlustu, HediyeCekiDetay,
+  // OdemeAlHediyeCeki, KasaHediyeCeki; tablet kırılımları liste ekranında.
+  {
+    path: '/kasa/hediye-cekleri',
+    name: 'HediyeCekleri',
+    heading: 'Hediye çekleri',
+    setup: giftVouchersDemo,
+    act: (page) =>
+      expect(
+        page.getByRole('table', { name: 'Hediye çekleri' }).getByText('7K4M-Q2PX'),
+      ).toBeVisible(),
+  },
+  {
+    path: '/kasa/hediye-cekleri',
+    name: 'HediyeCekleri1199',
+    heading: 'Hediye çekleri',
+    setup: giftVouchersDemo,
+    act: (page) =>
+      expect(
+        page.getByRole('table', { name: 'Hediye çekleri' }).getByText('7K4M-Q2PX'),
+      ).toBeVisible(),
+    viewport: { width: 1199, height: 900 },
+  },
+  {
+    path: '/kasa/hediye-cekleri',
+    name: 'HediyeCekleri899',
+    heading: 'Hediye çekleri',
+    setup: giftVouchersDemo,
+    act: (page) =>
+      expect(
+        page.getByRole('table', { name: 'Hediye çekleri' }).getByText('7K4M-Q2PX'),
+      ).toBeVisible(),
+    viewport: { width: 899, height: 1200 },
+  },
+  {
+    path: '/kasa/hediye-cekleri',
+    name: 'HediyeCekleriBos',
+    heading: 'Hediye çekleri',
+    setup: (page) => giftVouchersDemo(page, { empty: true }),
+    act: (page) =>
+      expect(page.getByRole('button', { name: 'Hediye çeki sat' }).first()).toBeVisible(),
+  },
+  {
+    path: '/kasa/hediye-cekleri',
+    name: 'HediyeCekiSat',
+    heading: 'Hediye çekleri',
+    setup: giftVouchersDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Hediye çeki sat' }).first().click();
+      const dialog = page.getByRole('dialog', { name: 'Hediye çeki sat' });
+      await expect(dialog.getByLabel('Tutar')).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa/hediye-cekleri',
+    name: 'HediyeCekiOlustu',
+    heading: 'Hediye çekleri',
+    setup: giftVouchersDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Hediye çeki sat' }).first().click();
+      const dialog = page.getByRole('dialog', { name: 'Hediye çeki sat' });
+      await dialog.getByRole('button', { name: /al ve çeki oluştur$/ }).click();
+      await expect(page.getByRole('dialog', { name: 'Hediye çeki hazır' })).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa/hediye-cekleri',
+    name: 'HediyeCekiDetay',
+    heading: 'Hediye çekleri',
+    setup: giftVouchersDemo,
+    act: async (page) => {
+      await page.getByRole('table', { name: 'Hediye çekleri' }).getByText('H4QA-9VJX').click();
+      await expect(page.getByRole('dialog').getByText('Derya Şahin')).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/takvim',
+    name: 'OdemeAlHediyeCeki',
+    heading: 'Takvim',
+    setup: async (page) => {
+      await checkoutDemo(page);
+      await giftVoucherRoutes(page);
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: /^Selin Öztürk/ }).click();
+      await page.getByRole('button', { name: 'Tamamla ve ödeme al' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Tamamla ve ödeme al' });
+      await dialog.getByText('Hediye çeki', { exact: true }).click();
+      await dialog.getByLabel('Çek kodu').fill('R8TD-3HWN');
+      await expect(dialog.getByText(/ödemeden sonra/)).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa',
+    name: 'KasaHediyeCeki',
+    heading: 'Kasa',
+    setup: (page) => cashDemo(page, { giftVouchers: true }),
+    act: (page) =>
+      expect(
+        page
+          .getByRole('table', { name: 'Günün tahsilatları' })
+          .getByText('Hediye çeki satışı · 7K4M-Q2PX'),
+      ).toBeVisible(),
   },
   {
     path: '/kasa',
