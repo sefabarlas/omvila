@@ -219,6 +219,24 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
             .ShouldBeGreaterThanOrEqualTo(1);
     }
 
+    [Fact]
+    public async Task Seed_AddsGiftVouchers()
+    {
+        (await SeedAsync(reset: false)).Code.ShouldBe(0);
+        var token = (await _api.SignInAsync("+905550000001")).Body.GetProperty("accessToken").GetString()!;
+
+        // dilim-09 § Demo verisi: Kadıköy'de 1.000 ₺ kullanılmamış (Selin Öztürk aldı), 1.500 ₺ ve 600 ₺'si kullanılmış, süresi geçmiş 500 ₺.
+        var all = (await _api.GetAsync("/api/v1/manage/gift-vouchers?status=All", token)).Body.GetProperty("items").EnumerateArray()
+            .Select(v => (Amount: v.GetProperty("amount").GetProperty("amountMinor").GetInt64(), Balance: v.GetProperty("balance").GetProperty("amountMinor").GetInt64(),
+                Status: v.GetProperty("status").GetString(), Purchaser: v.TryGetProperty("purchaser", out var p) && p.ValueKind != System.Text.Json.JsonValueKind.Null
+                    ? p.GetProperty("fullName").GetString() : null))
+            .OrderBy(v => v.Amount).ToList();
+        all.ShouldBe([(50000L, 50000L, "Expired", (string?)null), (100000L, 100000L, "Active", "Selin Öztürk"), (150000L, 90000L, "Active", (string?)null)]);
+        (await CountAsync($"SELECT count(*) FROM sales.payments WHERE brand_id = {Brand} AND method = 'GiftVoucher' AND amount_minor = 60000 AND reference IS NOT NULL"))
+            .ShouldBe(1);
+        (await CountAsync($"SELECT count(*) FROM sales.gift_voucher_redemptions WHERE brand_id = {Brand}")).ShouldBe(1);
+    }
+
     private async Task<System.Text.Json.JsonElement> CardAsync(string token, string fullName)
     {
         var card = (Guid)(await ScalarAsync(

@@ -2,6 +2,7 @@ import type { components } from '@omvila/api-client-ts';
 import { formatDate, formatMoney, moneyInputValue, parseMoneyInput } from '@omvila/ui-web/format';
 import { toBranchDate } from '@omvila/ui-web/time';
 import type { AppointmentDetail } from '@/features/calendar/api';
+import type { GiftVoucherSummary } from '@/features/gift-vouchers/api';
 import type { CustomerPackage } from './api';
 
 // "Tamamla ve ödeme al" (salon-paneli/OdemeAl) hesapları. Para kuruş cinsinden tamsayıdır; alınacak tutarın kaynağı
@@ -143,9 +144,14 @@ export function amountToCollect(
 }
 
 export interface PaymentRow {
-  method: CollectedMethod;
+  method: CollectedMethod | 'GiftVoucher';
   /** Kullanıcının yazdığı tutar ("1.240"). */
   amount: string;
+  /** "Hediye çeki" satırı: yazılan kod ve kodla bulunan çek (bulunamadıysa null). */
+  code?: string | undefined;
+  voucher?: GiftVoucherSummary | null | undefined;
+  /** Çek satırında tutar elle yazıldı mı; yazılmadıysa min(bakiye, kalan) önerilir. */
+  amountEdited?: boolean | undefined;
 }
 
 export type RowsCheck =
