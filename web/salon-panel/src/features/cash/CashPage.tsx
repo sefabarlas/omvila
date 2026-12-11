@@ -13,7 +13,7 @@ import {
 import { branchToday } from '@omvila/ui-web/time';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { CalendarDays, History, Lock, Wallet } from 'lucide-react';
+import { CalendarDays, Gift, History, Lock, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
@@ -82,6 +82,14 @@ export function CashPage({ search }: { search: CashSearch }) {
       context={context}
       action={
         <div className={styles.actions}>
+          <Button
+            icon={<Gift size={16} aria-hidden="true" />}
+            onClick={() => {
+              void navigate({ to: '/kasa/hediye-cekleri' });
+            }}
+          >
+            Hediye çekleri
+          </Button>
           {isToday ? (
             <Button
               icon={<History size={16} aria-hidden="true" />}

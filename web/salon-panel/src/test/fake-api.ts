@@ -11,6 +11,8 @@ import { createNotificationSettingsFake } from './fake-notification-settings';
 import type { NotificationSettingsFakeOptions } from './fake-notification-settings';
 import { createQueuesFake } from './fake-queues';
 import type { QueuesFakeOptions } from './fake-queues';
+import { createGiftVouchersFake } from './fake-gift-vouchers';
+import type { GiftVouchersFakeOptions } from './fake-gift-vouchers';
 import { createLoyaltyFake } from './fake-loyalty';
 import type { LoyaltyFakeOptions } from './fake-loyalty';
 import { createPackagesFake } from './fake-packages';
@@ -151,6 +153,8 @@ export interface FakeApiOptions {
   packages?: PackagesFakeOptions;
   /** Sadakat kartı kuralı ve müşteri kartı. */
   loyalty?: LoyaltyFakeOptions;
+  /** Hediye çekleri (liste, satış, ayrıntı, kodla arama, iptal). */
+  giftVouchers?: GiftVouchersFakeOptions;
   /** Genel bakış, raporlar ve Primim uçları. */
   reports?: ReportsFakeOptions;
   /** Kullanıcılar ve roller, KVKK ayarları, veri dışa aktarma, Google Takvim. */
@@ -465,6 +469,7 @@ export function fakeFetch({
   reviews = {},
   packages = {},
   loyalty = {},
+  giftVouchers = {},
   reports = {},
   access = {},
   subscription = {},
@@ -487,6 +492,7 @@ export function fakeFetch({
   const salesFake = createSalesFake(session, sales);
   const packagesFake = createPackagesFake(session, packages);
   const loyaltyFake = createLoyaltyFake(session, loyalty);
+  const giftVouchersFake = createGiftVouchersFake(session, giftVouchers);
   const calendarFake = createCalendarFake(session, calendar);
   const customersFake = createCustomersFake(session, customers);
   const notificationsFake = createNotificationsFake(notifications);
@@ -540,6 +546,11 @@ export function fakeFetch({
     const loyaltyResponse = await loyaltyFake(request);
     if (loyaltyResponse) {
       return loyaltyResponse;
+    }
+
+    const giftVouchersResponse = await giftVouchersFake(request);
+    if (giftVouchersResponse) {
+      return giftVouchersResponse;
     }
 
     const packagesResponse = await packagesFake(request);
