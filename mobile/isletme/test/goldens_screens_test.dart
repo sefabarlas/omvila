@@ -20,15 +20,20 @@ import 'package:omvila_isletme/features/setup/data/business_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
+import 'package:omvila_isletme/features/setup/data/time_off.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_detail_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_hours_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_new_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_services_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_sheets.dart';
 import 'package:omvila_isletme/features/setup/presentation/stage_sheet.dart';
+import 'package:omvila_isletme/features/setup/presentation/time_off_sheet.dart';
 import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
@@ -588,6 +593,123 @@ void main() {
       const CommissionSheet(
         personName: 'Deniz Kara',
         initial: (service: 22, sale: 10),
+      ),
+    ),
+  );
+
+  final mert = StaffDetail.fromJson(mertDetailJson());
+  StaffDetailData mertData() => (
+    branchId: branchId,
+    branchName: 'Kadıköy',
+    today: '2026-11-25',
+    staff: mert,
+    stats: (weekAppointments: 31, occupancyPercent: 72),
+    timeOff: [
+      for (final j in mertTimeOffJson()['items']! as List)
+        TimeOff.fromJson(j as Map<String, Object?>),
+    ],
+    services: services().services,
+  );
+  List<Override> mertOverrides() => [
+    ...base(),
+    staffDetailProvider(teamIds.mert).overrideWith((ref) => mertData()),
+  ];
+
+  screenGoldenTest(
+    'Personel detayı',
+    fileName: 'personel_detay',
+    overrides: mertOverrides(),
+    builder: (_) => StaffDetailScreen(staffId: teamIds.mert),
+  );
+
+  screenGoldenTest(
+    'Personel saatleri',
+    fileName: 'personel_saatleri',
+    overrides: mertOverrides(),
+    builder: (_) => StaffHoursScreen(staffId: teamIds.mert),
+  );
+
+  screenGoldenTest(
+    'Personel hizmetleri',
+    fileName: 'personel_hizmetler',
+    overrides: mertOverrides(),
+    builder: (_) => StaffServicesScreen(staffId: teamIds.mert),
+  );
+
+  screenGoldenTest(
+    'Personel rol',
+    fileName: 'personel_rol',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      const RoleSheet(
+        staffName: 'Mert Demir',
+        initial: StaffUpdateRoleEnum.staff,
+      ),
+    ),
+  );
+
+  screenGoldenTest(
+    'Personel unvan',
+    fileName: 'personel_unvan',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      const TitleSheet(staffName: 'Mert Demir', initial: 'Berber'),
+    ),
+  );
+
+  screenGoldenTest(
+    'Personel pasifleştir',
+    fileName: 'personel_pasif',
+    overrides: base(),
+    builder: (context) => ColoredBox(
+      color: context.omvilaRenkler.ustKatman,
+      child: const DeactivateDialog(staffName: 'Mert Demir'),
+    ),
+  );
+
+  List<Override> timeOffOverrides() => [
+    ...base(),
+    affectedAppointmentsProvider.overrideWith(
+      (ref, q) => [
+        for (final j in mertCalendarJson()['appointments']! as List)
+          CalendarAppointment.fromJson(j as Map<String, Object?>),
+      ],
+    ),
+  ];
+
+  screenGoldenTest(
+    'İzin ekle',
+    fileName: 'izin_ekle',
+    overrides: timeOffOverrides(),
+    builder: (context) => sheet(
+      context,
+      TimeOffSheet(
+        branchId: branchId,
+        staffId: teamIds.mert,
+        staffName: 'Mert Demir',
+        today: '2026-11-25',
+      ),
+    ),
+  );
+
+  screenGoldenTest(
+    'İzin ekle saatli',
+    fileName: 'izin_ekle_saatli',
+    overrides: timeOffOverrides(),
+    builder: (context) => sheet(
+      context,
+      TimeOffSheet(
+        branchId: branchId,
+        staffId: teamIds.mert,
+        staffName: 'Mert Demir',
+        today: '2026-11-25',
+        initial: TimeOffDraft(today: '2026-11-25')
+          ..allDay = false
+          ..start = '13:00'
+          ..end = '16:00'
+          ..type = TimeOffCreateTypeEnum.training,
       ),
     ),
   );
