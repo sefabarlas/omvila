@@ -90,7 +90,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 | C1 Tekrar randevu listesi | Onaylandı, sıra 1; Dilim 7 olarak uygulandı ve ürün sahibince kapatıldı (9 Aralık 2026) | En ucuz kazanç; veri (`LastVisitOn`) hazır. Mesaj gitmez, salon arar; bu yüzden İYS gerekmez. Dilim belgesindeki varsayımlar kapanışla onaylandı |
 | C5 Rezervasyon düğmesi ve paylaşım görselleri | Onaylandı, sıra 2 | Bağlantı/QR kuralını güçlendirir. Hikâye görseli tasarımı hazır |
 | C6 Sadakat kartı | Onaylandı, sıra 3 | Ödeme yok. İlerleme yalnız ekranda; SMS/push ile hatırlatılmaz (kampanya iletisi) |
-| C4 Hediye çeki | Onaylandı, sıra 4 | Yalnız salonda satış ve kullanım (kural 1). Rakipteki online hediye kartı satışı yapılmaz. Kısa hukuk teyidi |
+| C4 Hediye çeki | Onaylandı, sıra 4; Dilim 9 olarak uygulandı. Tasarım ve T-174 kuralları ürün sahibince onaylandı (11 Aralık 2026) | Yalnız salonda satış ve kullanım (kural 1). Rakipteki online hediye kartı satışı yapılmaz. Onaylanan kurallar: geçerlilik 180/365/730 gün, tutar 50–50.000 ₺, kısmi kullanım, bir randevuda en çok 2 çek, hamiline kod, satış günü tahsilat, bildirim yok ([T-174](../acik-sorular.md)). Hukuk teyidi H-06 açık |
 | C3 Ürün satışı ve stok | Onaylandı, sıra 5 | Salonlar ürün satıyor; büyük iş olduğu için hızlı kazançlardan sonra |
 | C2 Paralel kalem | Onaylandı, sıra 6 | Güzellik salonu ve spa ihtiyacı; müsaitlik motorunun çekirdeğini değiştirdiği için en son |
 | C7 Birden çok markaya üyelik (S-16) | Ertelendi | Çok şubeli zincir tek markada destekleniyor; ayrı markalar için gerçek talep görülmedi. Kiracı izolasyonuna dokunur |
