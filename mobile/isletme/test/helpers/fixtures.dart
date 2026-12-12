@@ -20,6 +20,7 @@ const _ownerPermissions = [
   'appointment.checkin',
   'appointment.complete',
   'payment.collect',
+  'cash.close',
   'waitlist.manage',
   'customer.view',
   'customer.phone.view',

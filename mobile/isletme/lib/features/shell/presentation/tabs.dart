@@ -63,6 +63,9 @@ abstract final class Routes {
   /// Primim (Menü'deki prim kutuları).
   static const commission = '/profil/primim';
 
+  /// Kasa (Menü › İşletme).
+  static const cash = '/profil/kasa';
+
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 
