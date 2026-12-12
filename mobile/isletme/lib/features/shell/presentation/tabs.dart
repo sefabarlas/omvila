@@ -114,6 +114,9 @@ abstract final class Routes {
   /// Randevu kuralları (RandevuKurallari).
   static const bookingRules = '/profil/randevu-kurallari';
 
+  /// Sadakat kartı (Sadakat).
+  static const loyalty = '/profil/sadakat-karti';
+
   /// Personel detayı (PersonelDetay).
   static const staffDetailPattern = '/profil/personel/:staffId';
 

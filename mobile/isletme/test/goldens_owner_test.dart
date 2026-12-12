@@ -1,0 +1,79 @@
+import 'package:flutter_riverpod/misc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
+import 'package:omvila_isletme/features/owner/data/loyalty_repository.dart';
+import 'package:omvila_isletme/features/owner/presentation/loyalty_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/panel_sheet.dart';
+import 'package:omvila_isletme/features/setup/data/services_repository.dart';
+import 'package:omvila_isletme/shared/ui.dart';
+import 'package:omvila_ui/omvila_ui.dart';
+
+import 'helpers/fixtures.dart';
+import 'helpers/owner_fixtures.dart';
+import 'helpers/screen_fixtures.dart';
+import 'helpers/screen_golden.dart';
+
+// Kural: dilim-10 Parça 3 — Sadakat, PanelGerekli açık/koyu ve 1.3× yazı
+// ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
+void main() {
+  final clock = FixedClock.parse('2026-11-25T09:10:00Z');
+
+  List<Override> base() => [
+    clockProvider.overrideWithValue(clock),
+    authControllerProvider.overrideWith(
+      () => FixedAuth(session(ownerSessionJson)),
+    ),
+    unreadNotificationCountProvider.overrideWith((ref) => 3),
+  ];
+
+  Widget sheet(BuildContext context, Widget child) {
+    final r = context.omvilaRenkler;
+    return ColoredBox(
+      color: r.ustKatman,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Material(
+          color: r.zeminYukseltilmis,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(OmvilaKose.koseXl),
+            ),
+          ),
+          child: SheetBody(child: child),
+        ),
+      ),
+    );
+  }
+
+  screenGoldenTest(
+    'Sadakat kartı',
+    fileName: 'sadakat',
+    overrides: [
+      ...base(),
+      loyaltyProgramProvider.overrideWith(
+        (ref) => LoyaltyProgram.fromJson(loyaltyProgramJson()),
+      ),
+      catalogServicesProvider.overrideWith(
+        (ref) => (
+          branchName: 'Kadıköy',
+          services: [
+            for (final j in catalogServicesJson()['items']! as List)
+              Service.fromJson(j as Map<String, Object?>),
+          ],
+          categories: const <ServiceCategory>[],
+        ),
+      ),
+    ],
+    builder: (_) => const LoyaltyScreen(),
+  );
+
+  screenGoldenTest(
+    'Salon panelinden yapılır',
+    fileName: 'panel_gerekli',
+    overrides: base(),
+    builder: (context) => sheet(context, const PanelSheet()),
+  );
+}
