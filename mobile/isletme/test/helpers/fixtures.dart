@@ -36,6 +36,8 @@ const _ownerPermissions = [
   'package.sell',
   'review.reply',
   'loyalty.adjust',
+  'settings.roles',
+  'subscription.manage',
   'product.manage',
   'stock.manage',
 ];

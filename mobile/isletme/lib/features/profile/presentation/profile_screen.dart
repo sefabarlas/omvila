@@ -58,6 +58,7 @@ class ProfileScreen extends ConsumerWidget {
     final canCash = session.can('payment.collect');
     final canWaitlist = session.can('waitlist.manage');
     final canReviews = session.can('review.view');
+    final canReports = session.can('report.view');
     final canPackages =
         session.can('package.manage') || session.can('package.sell');
     final canProducts = canViewProducts(session.can);
@@ -103,7 +104,8 @@ class ProfileScreen extends ConsumerWidget {
                 canWaitlist ||
                 canReviews ||
                 canPackages ||
-                canProducts) ...[
+                canProducts ||
+                canReports) ...[
               const _Section('İşletme'),
               MenuGroup(
                 items: [
@@ -148,6 +150,13 @@ class ProfileScreen extends ConsumerWidget {
                       title: 'Değerlendirmeler',
                       subtitle: 'Puanlar ve yanıtlar',
                       onTap: () => context.push(Routes.reviews),
+                    ),
+                  if (canReports)
+                    MenuItem(
+                      icon: LucideIcons.chartColumn,
+                      title: 'Raporlar ve prim',
+                      subtitle: 'Gelir, tahsilat, gelmeyenler, prim',
+                      onTap: () => context.push(Routes.reports),
                     ),
                 ],
               ),
@@ -207,6 +216,13 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle: 'Damga ve hediye',
                     onTap: () => context.push(Routes.loyalty),
                   ),
+                  if (session.can('settings.roles'))
+                    MenuItem(
+                      icon: LucideIcons.shieldCheck,
+                      title: 'Personel yetkileri',
+                      subtitle: 'İptal ve kapora işaretleme',
+                      onTap: () => context.push(Routes.staffPermissions),
+                    ),
                 ],
               ),
             ],
@@ -217,6 +233,27 @@ class ProfileScreen extends ConsumerWidget {
               const SizedBox(height: OmvilaBosluk.bosluk6),
             MenuGroup(
               items: [
+                if (session.can('subscription.manage'))
+                  MenuItem(
+                    icon: LucideIcons.receipt,
+                    title: 'Abonelik ve fatura',
+                    subtitle: 'Plan, faturalar, havale',
+                    onTap: () => context.push(Routes.subscription),
+                  ),
+                if (canManage)
+                  MenuItem(
+                    icon: LucideIcons.messageSquare,
+                    title: 'SMS ve kontör',
+                    subtitle: 'Kontör, gönderen adı',
+                    onTap: () => context.push(Routes.sms),
+                  ),
+                if (canManage)
+                  MenuItem(
+                    icon: LucideIcons.bellRing,
+                    title: 'Müşteri bildirimleri',
+                    subtitle: 'Hatırlatma, değerlendirme, şablonlar',
+                    onTap: () => context.push(Routes.customerNotifications),
+                  ),
                 MenuItem(
                   icon: LucideIcons.bell,
                   title: 'Bildirim ayarları',

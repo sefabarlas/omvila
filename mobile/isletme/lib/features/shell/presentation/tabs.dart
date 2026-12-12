@@ -45,6 +45,9 @@ abstract final class Routes {
   /// Müşteriler.
   static const customers = '/musteriler';
 
+  /// Müşteriler › Tekrar zamanı (MainSahip "Dikkat isteyenler").
+  static const customersRebook = '/musteriler?liste=tekrar';
+
   /// Kapıda sıra.
   static const walkIns = '/sira';
 
@@ -119,6 +122,21 @@ abstract final class Routes {
 
   /// Sadakat kartı (Sadakat).
   static const loyalty = '/profil/sadakat-karti';
+
+  /// Personele ek yetkiler (PersonelYetkileri).
+  static const staffPermissions = '/profil/personel-yetkileri';
+
+  /// Raporlar ve prim (Raporlar).
+  static const reports = '/profil/raporlar';
+
+  /// Abonelik ve fatura (Abonelik).
+  static const subscription = '/profil/abonelik';
+
+  /// SMS ve kontör (Kontor).
+  static const sms = '/profil/sms-kontor';
+
+  /// Müşteri bildirimleri (BildirimAyarlariMarka).
+  static const customerNotifications = '/profil/musteri-bildirimleri';
 
   /// Personel detayı (PersonelDetay).
   static const staffDetailPattern = '/profil/personel/:staffId';
