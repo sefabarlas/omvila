@@ -13,6 +13,13 @@ const apiUrl = String.fromEnvironment(
   defaultValue: 'http://localhost:4010',
 );
 
+/// Salon paneli adresi (PanelGerekli): `--dart-define=PANEL_URL=…`; test
+/// ortamında `https://salon.test.omvila.com.tr`.
+const panelUrl = String.fromEnvironment(
+  'PANEL_URL',
+  defaultValue: 'https://salon.omvila.com.tr',
+);
+
 /// Mobil istemci: yenileme jetonu gövdede döner.
 const clientType = 'mobile';
 

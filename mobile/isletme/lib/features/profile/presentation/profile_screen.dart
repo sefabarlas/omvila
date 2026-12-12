@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/owner/presentation/panel_sheet.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
 import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
@@ -187,6 +188,12 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle: 'Onay, iptal, gelmedi',
                     onTap: () => context.push(Routes.bookingRules),
                   ),
+                  MenuItem(
+                    icon: LucideIcons.coins,
+                    title: 'Sadakat kartı',
+                    subtitle: 'Damga ve hediye',
+                    onTap: () => context.push(Routes.loyalty),
+                  ),
                 ],
               ),
             ],
@@ -209,6 +216,13 @@ class ProfileScreen extends ConsumerWidget {
                   subtitle: canManage ? 'Logo ve tema' : 'Tema',
                   onTap: () => context.push(Routes.settings),
                 ),
+                if (canManage)
+                  MenuItem(
+                    icon: LucideIcons.globe,
+                    title: 'Salon paneli',
+                    subtitle: 'Birleştirme, CSV, KVKK ve veri',
+                    onTap: () => showPanelSheet(context),
+                  ),
               ],
             ),
             const SizedBox(height: OmvilaBosluk.bosluk6),

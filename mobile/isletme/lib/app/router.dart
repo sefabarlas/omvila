@@ -17,6 +17,7 @@ import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/reschedule_screen.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/loyalty_screen.dart';
 import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
@@ -163,6 +164,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.bookingRules,
         builder: (_, _) => const BookingRulesScreen(),
       ),
+      GoRoute(path: Routes.loyalty, builder: (_, _) => const LoyaltyScreen()),
       GoRoute(
         path: Routes.staffDetailPattern,
         builder: (_, state) =>
