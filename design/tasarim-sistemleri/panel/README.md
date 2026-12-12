@@ -92,9 +92,10 @@ Bu bölüm `omvila-teknik-kurallar-ve-kisitlar.md` ile hizalanmıştır.
 - **Kişisel veri:** Sağlık verisi (alerji, hassasiyet, rahatsızlık) için alan, etiket veya örnek metin kullanılmaz. Doğum tarihi yerine doğum yılı.
 - **Sistem durumları** (Salon Paneli tuvalinde "Durum desenleri"): kayıt çakışması (RowVersion), saat az önce doldu, SMS kodu deneme sınırı, kontör az, bulunamadı (404), yetkiniz yok (403), abonelik ödeme gecikti / salt okunur, Google Takvim bağlantısı koptu, kapora alınamaz. Hepsi `Banner` veya `EmptyState` ile kurulur.
 
-## Tablet ve dokunmatik (son kontrol)
-- **1199px ve altı:** kenar menü 72px ikon şeridine iner (etiketler gizlenir, sayı rozeti ikonun köşesine geçer), arama kutusu 220px olur.
+## Tablet, telefon ve dokunmatik (son kontrol)
+- **600–1199px:** kenar menü 72px ikon şeridine iner (etiketler gizlenir, sayı rozeti ikonun köşesine geçer), arama kutusu 220px olur.
 - **899px ve altı (tablet dikey):** bento 2 sütun, arama kutusu gizlenir, iki sütunlu bölümler (`ov-split`) tek sütuna iner, tablolar kutusu içinde yatay kaydırılır (en az 720px).
+- **599px ve altı (telefon):** kenar menü gizlenir; yerine 56px petrol şerit (`sidebar-zemin`): Menü düğmesi (`menu` ikonu, 44px), amblem, şube adı. Menü düğmesi kenar menüyü etiketli (248px) hâliyle içeriğin üstünde çekmece olarak açar; arkası `ust-katman` ile örtülür, dışına dokunma, Esc veya öğe seçimi kapatır. Üst bar iki satır olur (başlık ve zil üstte, eylemler altta, sığmayan sarılır). İçerik kenar boşluğu 16px; tablolar kutusunda, filtre çipleri, sekmeler ve ayar bölümleri tek satırda yana kaydırılır. Yalnız OMVILA İşletme'nin "salon panelinden yapılır" dediği sayfalar için denetlenir (Salon Paneli tuvali, "18 · Telefon görünümü").
 - **Dokunmatik (`pointer: coarse`):** `ov-btn-sm`, `ov-chip`, `ov-tab` 44px dokunma alanı alır.
 - **`metin-vurgu`** yeni token: `zemin-vurgu-yumusak` üzerindeki metin ve ikon (açık `mercan-800`, koyu `mercan-300`).
 - İki sütunlu sayfa bölümlerine `ov-split` sınıfını verin; tek sütuna inme kuralı buna bağlı.
@@ -107,7 +108,7 @@ Bu bölüm `omvila-teknik-kurallar-ve-kisitlar.md` ile hizalanmıştır.
 - **Genel bakış** ilk haftada rezervasyon bağlantısını paylaşmayı öne çıkarır.
 - **Hizmetler** sektör hazır listesiyle başlamayı önerir.
 - **Raporlar** veri oluşana kadar boş kalır; prim yalnızca tamamlanan randevudan doğar.
-- Yeni ikonlar: `share-2`, `list-checks`, `eye-off`, `scissors`, `qr-code`.
+- Yeni ikonlar: `share-2`, `list-checks`, `eye-off`, `scissors`, `qr-code`, `menu` (telefon şeridi).
 
 ## Hareket ve geçiş
 - Süreler: `--sure-anlik` 80ms (basma), `--sure-hizli` 150ms (hover, çip, anahtar, sekme), `--sure-orta` 240ms (alt sayfa, çekmece, sayfa geçişi, menü daralması), `--sure-yavas` 360ms (tam ekran modal).
