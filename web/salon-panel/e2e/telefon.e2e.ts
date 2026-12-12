@@ -12,7 +12,13 @@ async function usable(page: Page, name: string, fullPage = true) {
   // Çekmece açıkken görüntü yalnız ekran (tam sayfa çekimde sabit öğeler kaydırma yerinde kalır).
   await page.screenshot({ path: `e2e-results/ekranlar/telefon-${name}.png`, fullPage });
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
-  expect(width, `${name}: yatay taşma`).toBeLessThanOrEqual(375);
+  const widest = await page.evaluate(() => {
+    const wide = [...document.querySelectorAll('body *')].filter(
+      (e) => e.getBoundingClientRect().right > 375,
+    );
+    return wide.length === 0 ? '' : wide[wide.length - 1]?.outerHTML.slice(0, 120);
+  });
+  expect(width, `${name}: yatay taşma ${widest ?? ''}`).toBeLessThanOrEqual(375);
 }
 
 async function reachable(page: Page, name: string | RegExp) {
@@ -30,6 +36,7 @@ test('giriş', async ({ page }) => {
 });
 
 test('kenar menü çekmecede açılır, seçince kapanır', async ({ page }) => {
+  await customersDemo(page);
   await page.goto('/ayarlar/kvkk');
   const nav = page.getByRole('navigation', { name: 'Ana menü' });
   await expect(nav).toBeHidden();
@@ -62,6 +69,8 @@ test('müşteri kartı: birleştir ve KVKK silme talebi', async ({ page }) => {
 });
 
 test('KVKK ve veri: dışa aktarma', async ({ page }) => {
+  // KVKK ve veri customer.kvkk ister (sahip oturumu; Prism örneği bu izni vermez).
+  await customersDemo(page);
   await page.goto('/ayarlar/kvkk');
   await reachable(page, 'Dışa aktarma iste');
   await usable(page, 'kvkk');

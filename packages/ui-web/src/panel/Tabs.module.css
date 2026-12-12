@@ -59,3 +59,20 @@
     min-height: 44px;
   }
 }
+
+/* Telefon (salon-paneli/TelefonMusteriKarti): sekmeler tek satırda yana kaydırılır. */
+@media (width <= 599px) {
+  .list {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: none;
+  }
+
+  /* Kaydırma kutusu çerçevenin altını kırpar; seçili çizgi kutunun içinde kalır. */
+  .tab[aria-selected='true']::after {
+    bottom: 0;
+  }
+}
