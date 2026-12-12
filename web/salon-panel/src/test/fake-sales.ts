@@ -16,6 +16,8 @@ const money = (amountMinor: number) => ({ amountMinor, currency: 'TRY' as const 
 export interface SalesFakeOptions {
   /** Günde tahsilat yok (KasaBos). */
   cashEmpty?: boolean;
+  /** Günde ürün satırları var (KasaUrun): randevusuz satış ve randevuda ürün; satıra tıklayınca UrunIade. */
+  cashProducts?: boolean;
   /** Gün kapatılmış (sayım özeti görünür). */
   cashClosed?: boolean;
   /** Kapatma yanıtı: gün başka oturumda kapatılmış (409). */
@@ -97,8 +99,51 @@ const total = (list: PaymentView[], method?: PaymentView['method']) => {
   };
 };
 
-export function cashDayFixture(branchId: string, date: string, empty: boolean): CashDay {
-  const payments = empty ? [] : cashPayments(branchId);
+/** KasaUrun satırları: randevusuz ürün satışı (12:40) ve randevuda satılan ürün (12:05 satırına ek). */
+export const productSaleIds = {
+  walkIn: '0193a8f0-0000-7000-8000-0000000c3501',
+  appointment: '0193a8f0-0000-7000-8000-0000000c3502',
+};
+
+function withProducts(payments: PaymentView[], branchId: string): PaymentView[] {
+  const walkIn: PaymentView = {
+    id: '0193a8f0-0000-7000-8000-0000000c0100',
+    branchId,
+    method: 'Cash',
+    amount: money(29980),
+    isDeposit: false,
+    status: 'Recorded',
+    paidUtc: localDateTimeToUtc(cashDate, '12:40', tz),
+    purpose: 'ProductSale',
+    staffName: 'Mert Demir',
+    recordedAfterDayClose: false,
+    productSaleId: productSaleIds.walkIn,
+    productSummary: 'El kremi 75 ml ×2',
+  };
+  return [
+    walkIn,
+    ...payments.map((p, i) =>
+      i === 0
+        ? {
+            ...p,
+            amount: money(p.amount.amountMinor + 42000),
+            productSaleId: productSaleIds.appointment,
+            productSummary: 'Onarıcı şampuan ×1',
+            productAmount: money(42000),
+          }
+        : p,
+    ),
+  ];
+}
+
+export function cashDayFixture(
+  branchId: string,
+  date: string,
+  empty: boolean,
+  products = false,
+): CashDay {
+  const base = empty ? [] : cashPayments(branchId);
+  const payments = products && !empty ? withProducts(base, branchId) : base;
   const transfers = payments.filter((p) => p.method === 'Transfer');
   const deposit = transfers
     .filter((p) => p.isDeposit)
@@ -225,7 +270,12 @@ export function createSalesFake(session: ManageSession, options: SalesFakeOption
         return json(200, day);
       }
 
-      const fresh = cashDayFixture(branchId, date, options.cashEmpty ?? date !== cashDate);
+      const fresh = cashDayFixture(
+        branchId,
+        date,
+        options.cashEmpty ?? date !== cashDate,
+        options.cashProducts,
+      );
       return json(
         200,
         options.cashClosed

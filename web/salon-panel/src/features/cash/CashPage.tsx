@@ -29,6 +29,7 @@ import styles from './Cash.module.css';
 import { cashCountFormId, CashCountCard, ClosedDayCard } from './CashCountCard';
 import { methodTone, paymentItemLabel } from './cash-view';
 import { PreviousDaysModal } from './PreviousDaysModal';
+import { ReturnProductsModal } from '@/features/products/ReturnProductsModal';
 
 export interface CashSearch {
   /** "Önceki günler": şubenin yerel günü (yyyy-aa-gg); yoksa bugün. */
@@ -185,7 +186,10 @@ export function CashPage({ search }: { search: CashSearch }) {
                 />
               </section>
             ) : (
-              <PaymentsTable day={query.data} />
+              <PaymentsTable
+                day={query.data}
+                dayLabel={isToday ? 'bugün' : formatDate(date, 'dayMonth')}
+              />
             )}
             {showCount ? (
               <CashCountCard day={query.data} focusOnOpen={counting} />
@@ -254,64 +258,83 @@ function CashTotals({ day, isToday }: { day: CashDay; isToday: boolean }) {
   );
 }
 
-function PaymentsTable({ day }: { day: CashDay }) {
+function PaymentsTable({ day, dayLabel }: { day: CashDay; dayLabel: string }) {
   const tz = day.timeZone;
+  const [returning, setReturning] = useState<string | null>(null);
   return (
-    <DataTable<PaymentView>
-      caption="Günün tahsilatları"
-      rows={day.payments}
-      rowKey={(row) => row.id}
-      columns={[
-        { key: 'time', label: 'Saat', render: (row) => formatTime(row.paidUtc, tz) },
-        {
-          key: 'customer',
-          label: 'Müşteri',
-          render: (row) => <strong>{row.customer?.fullName ?? '—'}</strong>,
-        },
-        {
-          key: 'item',
-          label: 'Kalem',
-          render: (row) => (
-            <span className={styles.item}>
-              {row.purpose === 'GiftVoucher' && row.giftVoucherCode ? (
-                <span>
-                  Hediye çeki satışı · <strong>{row.giftVoucherCode}</strong>
-                </span>
-              ) : (
-                paymentItemLabel(row, tz)
-              )}
-              {row.refundedAmount ? (
-                <small>{`${formatMoney(row.refundedAmount)} iade edildi`}</small>
-              ) : null}
-              {row.recordedAfterDayClose ? <small>kapanıştan sonra</small> : null}
-            </span>
-          ),
-        },
-        {
-          key: 'method',
-          label: 'Yöntem',
-          render: (row) => <Badge tone={methodTone(row)}>{methodLabels[row.method]}</Badge>,
-        },
-        { key: 'staff', label: 'Personel', render: (row) => firstName(row.staffName) ?? '—' },
-        {
-          key: 'amount',
-          label: 'Tutar',
-          numeric: true,
-          // Çekle ödenen tutar tahsilata girmez: kalın yazılmaz (KasaHediyeCeki).
-          render: (row) =>
-            row.method === 'GiftVoucher' ? (
-              formatMoney(row.amount)
-            ) : (
-              <strong>{formatMoney(row.amount)}</strong>
+    <>
+      {returning ? (
+        <ReturnProductsModal
+          productSaleId={returning}
+          dayLabel={dayLabel}
+          onClose={() => {
+            setReturning(null);
+          }}
+        />
+      ) : null}
+      <DataTable<PaymentView>
+        caption="Günün tahsilatları"
+        rows={day.payments}
+        rowKey={(row) => row.id}
+        isRowClickable={(row) => !!row.productSaleId}
+        onRowClick={(row) => {
+          if (row.productSaleId) {
+            setReturning(row.productSaleId);
+          }
+        }}
+        columns={[
+          { key: 'time', label: 'Saat', render: (row) => formatTime(row.paidUtc, tz) },
+          {
+            key: 'customer',
+            label: 'Müşteri',
+            render: (row) => <strong>{row.customer?.fullName ?? '—'}</strong>,
+          },
+          {
+            key: 'item',
+            label: 'Kalem',
+            render: (row) => (
+              <span className={styles.item}>
+                {row.purpose === 'GiftVoucher' && row.giftVoucherCode ? (
+                  <span>
+                    Hediye çeki satışı · <strong>{row.giftVoucherCode}</strong>
+                  </span>
+                ) : (
+                  paymentItemLabel(row, tz)
+                )}
+                {row.refundedAmount ? (
+                  <small>{`${formatMoney(row.refundedAmount)} iade edildi`}</small>
+                ) : null}
+                {row.recordedAfterDayClose ? <small>kapanıştan sonra</small> : null}
+              </span>
             ),
-        },
-      ]}
-      footer={
-        <p className={styles.note}>
-          Paket ve hediye çeki satışı tahsilattır. Hediye çekiyle ödenen tutar tahsilata girmez; çek
-          satıldığı gün tahsil edildi.
-        </p>
-      }
-    />
+          },
+          {
+            key: 'method',
+            label: 'Yöntem',
+            render: (row) => <Badge tone={methodTone(row)}>{methodLabels[row.method]}</Badge>,
+          },
+          { key: 'staff', label: 'Personel', render: (row) => firstName(row.staffName) ?? '—' },
+          {
+            key: 'amount',
+            label: 'Tutar',
+            numeric: true,
+            // Çekle ödenen tutar tahsilata girmez: kalın yazılmaz (KasaHediyeCeki).
+            render: (row) =>
+              row.method === 'GiftVoucher' ? (
+                formatMoney(row.amount)
+              ) : (
+                <strong>{formatMoney(row.amount)}</strong>
+              ),
+          },
+        ]}
+        footer={
+          <p className={styles.note}>
+            Paket, hediye çeki ve ürün satışı tahsilattır. Hediye çekiyle ödenen tutar tahsilata
+            girmez. Ürün satırına tıklayınca iade alınır; fiş ve faturayı kendi kasanızdan
+            kesersiniz.
+          </p>
+        }
+      />
+    </>
   );
 }

@@ -15,7 +15,7 @@ import {
 import { toBranchDate } from '@omvila/ui-web/time';
 import { useNavigate } from '@tanstack/react-router';
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query';
-import { ListChecks, Package, Plus, Search } from 'lucide-react';
+import { ListChecks, Package, Plus, ReceiptText, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
@@ -27,6 +27,7 @@ import type { ProductListFilter, ProductListSummary, ProductSummary } from './ap
 import { productFilters, stockBadge, units } from './labels';
 import { ProductDrawer } from './ProductDrawer';
 import { ProductFormModal } from './ProductFormModal';
+import { SellProductsModal } from './SellProductsModal';
 import styles from './Products.module.css';
 
 const searchDelayMs = 300;
@@ -47,6 +48,7 @@ export function ProductsPage() {
   const [text, setText] = useState('');
   const [q, setQ] = useState('');
   const [adding, setAdding] = useState(false);
+  const [selling, setSelling] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -67,7 +69,7 @@ export function ProductsPage() {
 
   const addButton = can('product.manage') ? (
     <Button
-      variant="primary"
+      variant={none ? 'primary' : 'secondary'}
       icon={<Plus size={16} aria-hidden="true" />}
       onClick={() => {
         setAdding(true);
@@ -94,6 +96,17 @@ export function ProductsPage() {
             </Button>
           ) : null}
           {addButton}
+          {none ? null : (
+            <Button
+              variant="primary"
+              icon={<ReceiptText size={16} aria-hidden="true" />}
+              onClick={() => {
+                setSelling(true);
+              }}
+            >
+              Ürün sat
+            </Button>
+          )}
         </div>
       }
     >
@@ -103,6 +116,14 @@ export function ProductsPage() {
           branchName={branchName}
           onClose={() => {
             setAdding(false);
+          }}
+        />
+      ) : null}
+      {selling ? (
+        <SellProductsModal
+          branchId={branchId}
+          onClose={() => {
+            setSelling(false);
           }}
         />
       ) : null}

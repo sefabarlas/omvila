@@ -10,6 +10,78 @@ type UpdateRequest = components['schemas']['ProductUpdateRequest'];
 type MovementRequest = components['schemas']['StockMovementRequest'];
 type CountRequest = components['schemas']['StockCountRequest'];
 
+type SaleDetail = components['schemas']['ProductSaleDetail'];
+type SaleRequest = components['schemas']['ProductSaleRequest'];
+type ReturnRequest = components['schemas']['ProductReturnRequest'];
+
+/** Kasa satırlarının satışları (fake-sales productSaleIds ile aynı kimlikler). */
+export const saleIds = {
+  walkIn: '0193a8f0-0000-7000-8000-0000000c3501',
+  appointment: '0193a8f0-0000-7000-8000-0000000c3502',
+};
+
+function sales(): SaleDetail[] {
+  const line = (id: string, productId: string, name: string, price: number, quantity: number) => ({
+    id,
+    productId,
+    name,
+    unitPrice: tl(price),
+    quantity,
+    returnedQuantity: 0,
+    lineTotal: tl(price * quantity),
+  });
+  return [
+    {
+      id: saleIds.appointment,
+      branchId: merkez,
+      customer: {
+        brandCustomerId: '0193a8f0-0000-7000-8000-0000000d0000',
+        fullName: 'Selin Öztürk',
+      },
+      appointmentId: '0193a8f0-0000-7000-8000-0000000c3601',
+      sellerStaffId: null,
+      sellerName: 'Defne Kaya',
+      soldUtc: '2026-11-25T09:05:00Z',
+      soldByName: 'Defne Kaya',
+      total: tl(420),
+      status: 'Recorded',
+      lines: [
+        line(
+          '0193a8f0-0000-7000-8000-0000000c3701',
+          productIds.shampoo,
+          'Onarıcı şampuan 250 ml',
+          420,
+          1,
+        ),
+      ],
+      payments: [],
+      returns: [],
+      version: 'W/"1"',
+    },
+    {
+      id: saleIds.walkIn,
+      branchId: merkez,
+      sellerStaffId: null,
+      sellerName: 'Mert Demir',
+      soldUtc: '2026-11-25T09:40:00Z',
+      soldByName: 'Mert Demir',
+      total: tl(299.8),
+      status: 'Recorded',
+      lines: [
+        line('0193a8f0-0000-7000-8000-0000000c3702', productIds.cream, 'El kremi 75 ml', 149.9, 2),
+      ],
+      payments: [],
+      returns: [],
+      version: 'W/"1"',
+    },
+  ];
+}
+
+/** Ürün fiyatı (kuruş); sahte tamamlama ucu alınacak tutara ekler. */
+export function productPriceMinor(productId: string): number {
+  return fixtures().find((p) => p.id === productId)?.price.amountMinor ?? 0;
+}
+
 export interface ProductsFakeOptions {
   /** Markada hiç ürün yok (UrunlerBos). */
   empty?: boolean;
@@ -94,6 +166,7 @@ const toSummary = (p: Detail): Summary => {
 
 export function createProductsFake(session: ManageSession, options: ProductsFakeOptions = {}) {
   const items = options.empty ? [] : fixtures();
+  const saleList = sales();
   let lastCountedUtc: string | null = '2026-11-01T18:00:00Z';
   const can = (permission: string) => session.permissions.includes(permission);
   const json = (code: number, body: unknown) =>
@@ -170,6 +243,70 @@ export function createProductsFake(session: ManageSession, options: ProductsFake
         countedByName: 'Defne Kaya',
         lines,
       });
+    }
+
+    if (path.startsWith('/api/v1/manage/product-sales')) {
+      if (!can('payment.collect')) {
+        return json(403, { code: 'forbidden' });
+      }
+
+      if (path === '/api/v1/manage/product-sales' && request.method === 'POST') {
+        const body = (await request.clone().json()) as SaleRequest;
+        const total = body.lines.reduce(
+          (sum, l) => sum + productPriceMinor(l.productId) * l.quantity,
+          0,
+        );
+        const paid = body.payments.reduce((sum, p) => sum + p.amount.amountMinor, 0);
+        if (paid !== total) {
+          return json(409, {
+            code: 'payment_total_mismatch',
+            meta: { expectedAmountMinor: total },
+          });
+        }
+
+        for (const l of body.lines) {
+          const p = items.find((x) => x.id === l.productId);
+          if (p) {
+            move(p, -l.quantity, 'Sold');
+            p.soldThisMonthQuantity += l.quantity;
+          }
+        }
+
+        return json(201, {
+          ...saleList[1],
+          id: '0193a8f0-0000-7000-8000-0000000c3503',
+          total: { amountMinor: total, currency: 'TRY' },
+        });
+      }
+
+      const match = /^\/api\/v1\/manage\/product-sales\/([^/]+)(\/returns)?$/.exec(path);
+      const sale = saleList.find((x) => x.id === match?.[1]);
+      if (!sale) {
+        return json(404, { code: 'not_found' });
+      }
+
+      if (!match?.[2]) {
+        return json(200, sale);
+      }
+
+      if (request.headers.get('If-Match') !== sale.version) {
+        return json(412, { code: 'concurrency_conflict' });
+      }
+
+      const body = (await request.clone().json()) as ReturnRequest;
+      for (const r of body.lines) {
+        const line = sale.lines.find((l) => l.id === r.lineId);
+        if (line) {
+          line.returnedQuantity += r.quantity;
+          const p = items.find((x) => x.id === line.productId);
+          if (p && body.restock) {
+            move(p, r.quantity, 'Returned');
+          }
+        }
+      }
+
+      sale.version = 'W/"2"';
+      return json(201, sale);
     }
 
     if (!path.startsWith('/api/v1/manage/products')) {
