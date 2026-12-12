@@ -880,3 +880,35 @@ Map<String, Object?> bankAccountJson({bool configured = true}) => {
   'transferWindowMinutes': 120,
   'version': configured ? 'W/"5521"' : 'W/"0"',
 };
+
+/// Müşteri kartı "SMS gönder" (MusteriSms): iki uygun, bir pasif şablon.
+Map<String, Object?> customerSmsOptionsJson({int balance = 842}) => {
+  'creditBalance': balance,
+  'templates': [
+    {
+      'template': 'AppointmentReminder',
+      'available': true,
+      'appointmentId': '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+      'appointmentStartUtc': '2026-11-26T12:00:00Z',
+      'timeZone': 'Europe/Istanbul',
+      'previewText':
+          "Hatırlatma: 26 Kasım 15:00'te Kuaför Defne'de "
+          'randevunuz var.',
+      'credits': 1,
+    },
+    {
+      'template': 'AppointmentLink',
+      'available': true,
+      'appointmentId': '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+      'appointmentStartUtc': '2026-11-26T12:00:00Z',
+      'timeZone': 'Europe/Istanbul',
+      'previewText': 'Kuaför Defne: randevunuzun ayrıntısı.',
+      'credits': 2,
+    },
+    {
+      'template': 'DepositReminder',
+      'available': false,
+      'unavailableReason': 'NoEligibleAppointment',
+    },
+  ],
+};

@@ -262,10 +262,43 @@ class LabelValueRows extends StatelessWidget {
                       : (dense ? OmvilaYazi.ikincil : OmvilaYazi.govde)
                             .copyWith(color: r.metinIkincil),
                 ),
+                if (rows[i].tag case final tag?) ...[
+                  const SizedBox(width: OmvilaBosluk.bosluk2),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: r.zeminMarkaYumusak,
+                      borderRadius: BorderRadius.circular(OmvilaKose.koseTam),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: OmvilaBosluk.bosluk2,
+                        vertical: 2,
+                      ),
+                      child: Text(
+                        tag,
+                        style: OmvilaYazi.etiketKucuk.copyWith(
+                          color: r.metinMarka,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(width: OmvilaBosluk.bosluk3),
                 Expanded(
-                  child: Text(
-                    rows[i].value,
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        if (rows[i].was case final was?)
+                          TextSpan(
+                            text: '$was ',
+                            style: OmvilaYazi.govde.copyWith(
+                              color: r.metinIkincil,
+                              decoration: TextDecoration.lineThrough,
+                            ),
+                          ),
+                        TextSpan(text: rows[i].value),
+                      ],
+                    ),
                     textAlign: TextAlign.end,
                     style:
                         (rows[i].strong
@@ -289,7 +322,14 @@ class LabelValueRows extends StatelessWidget {
 @immutable
 class LabelValue {
   /// Satır.
-  const new(this.label, this.value, {this.valueColor, this.strong = false});
+  const new(
+    this.label,
+    this.value, {
+    this.valueColor,
+    this.strong = false,
+    this.tag,
+    this.was,
+  });
 
   /// Sol metin.
   final String label;
@@ -302,6 +342,12 @@ class LabelValue {
 
   /// Kalın satır ("Alınacak"): `baslik3` ölçüsünde, 800 ağırlık.
   final bool strong;
+
+  /// Etiketin yanında rozet ("Hediye").
+  final String? tag;
+
+  /// Değerin önünde üstü çizili eski değer ("190 ₺").
+  final String? was;
 }
 
 /// Ad baş harfleri ("Selin Öztürk" → "SÖ").

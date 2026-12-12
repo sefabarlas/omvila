@@ -142,3 +142,41 @@ Map<String, Object?> closedCashDayJson() => {
     'closedUtc': '2026-11-25T17:10:00Z',
   },
 };
+
+/// Müşteri kartı Ödemeler sekmesi (MusteriKartiOdemeler): kalan, kapora,
+/// paket satışı.
+Map<String, Object?> customerPaymentsJson() => {
+  'items': [
+    _payment(
+      '01',
+      'Card',
+      114000,
+      '2026-11-25T08:40:00Z',
+      'Selin Öztürk',
+      services: ['Boya', 'Fön'],
+      balance: true,
+    ),
+    _payment(
+      '02',
+      'Transfer',
+      30000,
+      '2026-11-23T10:00:00Z',
+      'Selin Öztürk',
+      isDeposit: true,
+      appointmentStartUtc: '2026-11-25T07:30:00Z',
+    ),
+    {
+      ..._payment(
+        '03',
+        'Cash',
+        170000,
+        '2026-10-01T08:00:00Z',
+        'Selin Öztürk',
+        purpose: 'CustomerPackage',
+      ),
+      'packageName': 'Fön paketi',
+      'packageSessionCount': 5,
+    },
+  ],
+  'nextCursor': null,
+};

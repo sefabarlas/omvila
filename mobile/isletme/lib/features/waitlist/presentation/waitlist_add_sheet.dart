@@ -12,6 +12,7 @@ import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dar
     show PickerField;
 import 'package:omvila_isletme/features/waitlist/data/waitlist_repository.dart';
 import 'package:omvila_isletme/shared/choice_sheet.dart';
+import 'package:omvila_isletme/shared/customer_search_field.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -33,10 +34,7 @@ class WaitlistAddSheet extends ConsumerStatefulWidget {
 }
 
 class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
-  final _search = TextEditingController();
   final String _key = newIdempotencyKey();
-  Timer? _debounce;
-  String _query = '';
   late CustomerSummary? _customer = widget.customer;
   Service? _service;
   String? _staffId;
@@ -44,22 +42,6 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
   final Set<WaitlistTimeWindow> _windows = {};
   bool _busy = false;
   String? _error;
-
-  @override
-  void dispose() {
-    _debounce?.cancel();
-    _search.dispose();
-    super.dispose();
-  }
-
-  void _onSearch(String text) {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 300), () {
-      if (mounted) {
-        setState(() => _query = text.trim());
-      }
-    });
-  }
 
   void _toggleDay(WaitlistDays d) => setState(() {
     if (d == WaitlistDays.any) {
@@ -288,54 +270,6 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
       );
     }
 
-    final results = _query.length < 2
-        ? null
-        : ref.watch(customerSearchProvider(_query));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TextField(
-          controller: _search,
-          onChanged: _onSearch,
-          decoration: const InputDecoration(
-            hintText: 'Ad veya telefonla arayın',
-            prefixIcon: Icon(LucideIcons.search, size: 20),
-          ),
-        ),
-        if (results != null)
-          switch (results) {
-            AsyncData(:final value) when value.isEmpty => Padding(
-              padding: const EdgeInsets.only(top: OmvilaBosluk.bosluk2),
-              child: Text(
-                'Bu aramayla müşteri bulunamadı.',
-                style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
-              ),
-            ),
-            AsyncData(:final value) => Column(
-              children: [
-                for (final c in value)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: InitialsAvatar(name: c.fullName, size: 32),
-                    title: Text(c.fullName),
-                    onTap: () => setState(() {
-                      _customer = c;
-                      _search.clear();
-                      _query = '';
-                    }),
-                  ),
-              ],
-            ),
-            AsyncError(:final error) => Padding(
-              padding: const EdgeInsets.only(top: OmvilaBosluk.bosluk2),
-              child: Text(
-                errorMessage(error is ApiProblem ? error.code : null),
-                style: OmvilaYazi.ikincil.copyWith(color: r.hata),
-              ),
-            ),
-            _ => const Loading(),
-          },
-      ],
-    );
+    return CustomerSearchField(onPicked: (c) => setState(() => _customer = c));
   }
 }

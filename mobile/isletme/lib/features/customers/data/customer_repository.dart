@@ -156,3 +156,79 @@ final createCustomerProvider =
                 ),
           ),
     );
+
+/// "Damgayı düzelt" (`loyalty.adjust`); yanıt güncel kart. Müşteriye
+/// bildirim gitmez. Idempotency-Key tekrar denemede aynı.
+Future<CustomerLoyaltyCard> adjustLoyaltyCard(
+  OmvilaApi api,
+  String customerId,
+  LoyaltyAdjustmentRequest body, {
+  required String idempotencyKey,
+}) => _call(
+  () => api.getManageCustomersApi().manageAdjustCustomerLoyaltyCard(
+    idempotencyKey: idempotencyKey,
+    brandCustomerId: customerId,
+    loyaltyAdjustmentRequest: body,
+  ),
+);
+
+/// Müşteri kartı Ödemeler sekmesi (`payment.collect`), yeniden eskiye; ilk
+/// sayfa (50).
+final FutureProviderFamily<List<PaymentView>, String> customerPaymentsProvider =
+    FutureProvider.autoDispose.family<List<PaymentView>, String>((
+      ref,
+      id,
+    ) async {
+      final page = await _call(
+        () => ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageListCustomerPayments(brandCustomerId: id),
+      );
+      return page.items;
+    });
+
+/// Müşteri kartı Değerlendirmeler sekmesi (`review.view`), yeniden eskiye;
+/// ilk sayfa (50).
+final FutureProviderFamily<List<ReviewView>, String> customerReviewsProvider =
+    FutureProvider.autoDispose.family<List<ReviewView>, String>((
+      ref,
+      id,
+    ) async {
+      final page = await _call(
+        () => ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageListCustomerReviews(brandCustomerId: id),
+      );
+      return page.items;
+    });
+
+/// "SMS gönder" şablonları, önizleme ve kalan kontör (MusteriSms).
+final FutureProviderFamily<CustomerSmsOptions, String>
+customerSmsOptionsProvider = FutureProvider.autoDispose
+    .family<CustomerSmsOptions, String>(
+      (ref, id) => _call(
+        () => ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageGetCustomerSmsOptions(brandCustomerId: id),
+      ),
+    );
+
+/// "SMS'i gönder": şablondan, kontör harcar (Idempotency-Key).
+Future<CustomerSmsSendResult> sendCustomerSms(
+  OmvilaApi api,
+  String customerId,
+  CustomerSmsTemplateOption option, {
+  required String idempotencyKey,
+}) => _call(
+  () => api.getManageCustomersApi().manageSendCustomerSms(
+    idempotencyKey: idempotencyKey,
+    brandCustomerId: customerId,
+    customerSmsSendRequest: CustomerSmsSendRequest(
+      template: option.template,
+      appointmentId: option.appointmentId,
+    ),
+  ),
+);

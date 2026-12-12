@@ -18,12 +18,26 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
+import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_packages_tab.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_sms_sheet.dart';
+import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
+import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_voucher_sell_screen.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
+import 'package:omvila_isletme/features/packages/data/package_repository.dart';
+import 'package:omvila_isletme/features/packages/presentation/package_edit_screen.dart';
+import 'package:omvila_isletme/features/packages/presentation/package_sell_screen.dart';
+import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
+import 'package:omvila_isletme/features/reviews/data/review_repository.dart';
+import 'package:omvila_isletme/features/reviews/presentation/review_reply_sheet.dart';
+import 'package:omvila_isletme/features/reviews/presentation/reviews_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
@@ -38,6 +52,10 @@ import 'package:omvila_ui/omvila_ui.dart';
 import 'helpers/appointment_fixtures.dart';
 import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
+import 'helpers/gift_voucher_fixtures.dart';
+import 'helpers/package_fixtures.dart';
+import 'helpers/review_fixtures.dart';
+import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
 import 'helpers/waitlist_fixtures.dart';
 
@@ -279,6 +297,109 @@ void main() {
   );
 
   screenGoldenTest(
+    'Ödeme al: hediye çeki',
+    fileName: 'odeme_al_hediye_ceki',
+    overrides: detailOverrides(checkedInJson()),
+    builder: (context) => sheet(
+      context,
+      CheckoutSheet(
+        appointment: AppointmentDetail.fromJson(checkedInJson()),
+        initialVoucher: GiftVoucherSummary.fromJson(
+          voucherJson(
+            id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fd002',
+            code: 'R8TD-3HWN',
+            amountMinor: 150000,
+            expiresOn: '2027-11-18',
+          ),
+        ),
+      ),
+    ),
+  );
+
+  screenGoldenTest(
+    'Ödeme al: sadakat hediyesi',
+    fileName: 'odeme_al_hediye',
+    overrides: [
+      ...base(),
+      appointmentProvider.overrideWith(
+        (ref, id) => AppointmentDetail.fromJson(checkedInJson()),
+      ),
+      customerPackagesProvider.overrideWith((ref, id) => const []),
+      customerLoyaltyCardProvider.overrideWith(
+        (ref, id) => CustomerLoyaltyCard.fromJson(loyaltyCardJson()),
+      ),
+    ],
+    builder: (context) => sheet(
+      context,
+      CheckoutSheet(
+        appointment: AppointmentDetail.fromJson(checkedInJson()),
+        startWithGift: true,
+      ),
+    ),
+  );
+
+  CustomerPackage tabPackage() =>
+      CustomerPackagePage.fromJson(customerPackagesTabJson()).items.first;
+
+  screenGoldenTest(
+    'Seans geri ver',
+    fileName: 'paket_seans_geri_ver',
+    overrides: base(),
+    builder: (context) {
+      final p = tabPackage();
+      return sheet(
+        context,
+        RestoreSessionSheet(package: p, usages: burnedSessions(p)),
+      );
+    },
+  );
+
+  screenGoldenTest(
+    'Paketi devret',
+    fileName: 'paket_devret',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      TransferPackageSheet(
+        package: tabPackage(),
+        initialTo: CustomerSummary.fromJson(denizJson()),
+      ),
+    ),
+  );
+
+  screenGoldenTest(
+    'SMS gönder',
+    fileName: 'musteri_sms',
+    overrides: [
+      ...base(),
+      customerSmsOptionsProvider.overrideWith(
+        (ref, id) => CustomerSmsOptions.fromJson(customerSmsOptionsJson()),
+      ),
+    ],
+    builder: (context) => sheet(
+      context,
+      CustomerSmsSheet(customer: CustomerSummary.fromJson(selinJson())),
+    ),
+  );
+
+  screenGoldenTest(
+    'Damgayı düzelt',
+    fileName: 'sadakat_duzelt',
+    overrides: base(),
+    builder: (context) {
+      final card = CustomerLoyaltyCard.fromJson(loyaltyCardJson(stamps: 7));
+      return sheet(
+        context,
+        LoyaltyAdjustSheet(
+          customerId: customerId,
+          card: card,
+          program: card.program!,
+        ),
+      );
+    },
+  );
+
+  screenGoldenTest(
     'Kapora onayı',
     fileName: 'kapora_onay',
     overrides: base(),
@@ -408,6 +529,120 @@ void main() {
             SlotSearchResult.fromJson(waitlistSlotsJson(d)).slots.single,
         ],
       ),
+    ),
+  );
+
+  screenGoldenTest(
+    'Paketler',
+    fileName: 'paketler',
+    overrides: [
+      ...base(),
+      packagesProvider.overrideWith(
+        (ref, b) => PackageList.fromJson(packageListJson()),
+      ),
+    ],
+    builder: (_) => const PackagesScreen(),
+  );
+
+  screenGoldenTest(
+    'Paketler boş',
+    fileName: 'paketler_bos',
+    overrides: [
+      ...base(),
+      packagesProvider.overrideWith(
+        (ref, b) => PackageList.fromJson(packageListJson(items: const [])),
+      ),
+    ],
+    builder: (_) => const PackagesScreen(),
+  );
+
+  screenGoldenTest(
+    'Paket oluştur',
+    fileName: 'paket_olustur',
+    overrides: base(),
+    builder: (_) => PackageEditScreen(
+      template: PackageDefinition.fromJson({
+        ...packageJson(name: 'Manikür · 6 seans', priceMinor: 170000),
+        'items': [
+          {'serviceId': fonId, 'serviceName': 'Manikür', 'sessionCount': 6},
+          {
+            'serviceId': kesimId,
+            'serviceName': 'Kalıcı oje',
+            'sessionCount': 2,
+          },
+        ],
+        'saleCommissionPercent': 10,
+      }),
+    ),
+  );
+
+  screenGoldenTest(
+    'Müşteriye paket sat',
+    fileName: 'paket_sat',
+    overrides: [
+      ...base(sessionJson: staffSessionJson),
+      staffProvider.overrideWith(
+        (ref, b) => [
+          for (final s in staffJson()['items']! as List)
+            StaffSummary.fromJson(s as Map<String, Object?>),
+        ],
+      ),
+    ],
+    builder: (_) => PackageSellScreen(
+      branchId: branchId,
+      customer: CustomerSummary.fromJson(
+        (customersJson()['items']! as List).first as Map<String, Object?>,
+      ),
+      initialPackage: PackageDefinition.fromJson({
+        ...packageJson(name: 'Manikür · 6 seans', priceMinor: 170000),
+        'items': [
+          {'serviceId': fonId, 'serviceName': 'Manikür', 'sessionCount': 6},
+        ],
+      }),
+    ),
+  );
+
+  screenGoldenTest(
+    'Hediye çekleri',
+    fileName: 'hediye_cekleri',
+    overrides: [
+      ...base(),
+      giftVouchersProvider.overrideWith(
+        (ref, q) => GiftVoucherPage.fromJson(voucherPageJson()),
+      ),
+    ],
+    builder: (_) => const GiftVouchersScreen(),
+  );
+
+  screenGoldenTest(
+    'Hediye çeki sat',
+    fileName: 'hediye_ceki_sat',
+    overrides: base(),
+    builder: (_) => GiftVoucherSellScreen(
+      branch: BranchRef(id: branchId, name: 'Kadıköy'),
+      initialAmount: '1.000',
+    ),
+  );
+
+  screenGoldenTest(
+    'Değerlendirmeler',
+    fileName: 'degerlendirmeler',
+    overrides: [
+      ...base(),
+      reviewsProvider.overrideWith(
+        (ref, q) => ReviewPage.fromJson(reviewPageJson()),
+      ),
+    ],
+    builder: (_) => const ReviewsScreen(),
+  );
+
+  screenGoldenTest(
+    'Değerlendirmeyi yanıtla',
+    fileName: 'degerlendirme_yanit',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      ReviewReplySheet(review: ReviewView.fromJson(reviewJson())),
     ),
   );
 

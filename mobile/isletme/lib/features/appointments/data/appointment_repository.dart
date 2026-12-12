@@ -38,6 +38,22 @@ customerPackagesProvider = FutureProvider.autoDispose
       }
     });
 
+/// Müşterinin sadakat kartı (`customer.view`): kural kapalıysa program
+/// null; rewards yalnız kullanılabilir haklar, eskiden yeniye.
+final FutureProviderFamily<CustomerLoyaltyCard, String>
+customerLoyaltyCardProvider = FutureProvider.autoDispose
+    .family<CustomerLoyaltyCard, String>((ref, brandCustomerId) async {
+      try {
+        final response = await ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageGetCustomerLoyaltyCard(brandCustomerId: brandCustomerId);
+        return response.data!;
+      } on DioException catch (e) {
+        throw ApiProblem.fromDioException(e);
+      }
+    });
+
 /// Randevu eylemleri: her biri okunan kaydın `version`'ı ile If-Match
 /// gönderir; para kaydedenler (kapora, tamamla) ayrıca Idempotency-Key.
 class AppointmentActions {

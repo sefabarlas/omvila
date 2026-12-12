@@ -13,9 +13,11 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customers_screen.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/reschedule_screen.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
+import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
@@ -23,6 +25,7 @@ import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
+import 'package:omvila_isletme/features/reviews/presentation/reviews_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
@@ -138,6 +141,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WorkingHoursScreen(),
       ),
       GoRoute(path: Routes.cash, builder: (_, _) => const CashScreen()),
+      GoRoute(path: Routes.reviews, builder: (_, _) => const ReviewsScreen()),
+      GoRoute(path: Routes.packages, builder: (_, _) => const PackagesScreen()),
+      GoRoute(
+        path: Routes.giftVouchers,
+        builder: (_, _) => const GiftVouchersScreen(),
+      ),
       GoRoute(path: Routes.waitlist, builder: (_, _) => const WaitlistScreen()),
       GoRoute(path: Routes.services, builder: (_, _) => const ServicesScreen()),
       GoRoute(path: Routes.staff, builder: (_, _) => const StaffScreen()),

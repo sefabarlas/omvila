@@ -64,11 +64,18 @@ class ScreenTitle extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                  // Tek sözcüklük uzun başlık ("Değerlendirmeler") büyük
+                  // yazıda harf ortasından kırılmaz, sığacak kadar küçülür.
                   Semantics(
                     header: true,
-                    child: Text(
-                      title,
-                      style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
+                      ),
                     ),
                   ),
                 ],

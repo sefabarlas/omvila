@@ -7,6 +7,7 @@ import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
 import 'package:omvila_isletme/features/customers/data/rebook_repository.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_tabs.dart';
 import 'package:omvila_isletme/features/customers/presentation/customers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
@@ -55,9 +56,11 @@ import 'package:omvila_ui/omvila_ui.dart';
 
 import 'features/rebook_test.dart' show rebookRowJson;
 import 'helpers/appointment_fixtures.dart';
+import 'helpers/cash_fixtures.dart';
 import 'helpers/fake_api.dart' show MemoryKeyValueStore;
 import 'helpers/fake_cropper.dart';
 import 'helpers/fixtures.dart';
+import 'helpers/review_fixtures.dart';
 import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
 
@@ -224,6 +227,7 @@ void main() {
     Map<String, Object?> history, {
     bool withPackage = true,
     Map<String, Object?> sessionJson = ownerSessionJson,
+    Map<String, Object?>? packagesJson,
   }) => [
     ...base(sessionJson: sessionJson),
     customerProvider.overrideWith(
@@ -234,9 +238,18 @@ void main() {
           ManageListCustomerAppointments200Response.fromJson(history).items,
     ),
     customerPackagesProvider.overrideWith(
-      (ref, id) => withPackage
+      (ref, id) => packagesJson != null
+          ? CustomerPackagePage.fromJson(packagesJson).items
+          : withPackage
           ? CustomerPackagePage.fromJson(fonPackagePageJson()).items
           : const <CustomerPackage>[],
+    ),
+    customerLoyaltyCardProvider.overrideWith(
+      (ref, id) => CustomerLoyaltyCard.fromJson(
+        withPackage
+            ? loyaltyCardJson(stamps: 7)
+            : {'program': null, 'stampCount': 0, 'rewards': <Object?>[]},
+      ),
     ),
   ];
 
@@ -245,6 +258,53 @@ void main() {
     fileName: 'musteri_karti',
     overrides: card(selinJson(), customerAppointmentsJson()),
     builder: (_) => const CustomerCardScreen(customerId: selinId),
+  );
+
+  screenGoldenTest(
+    'Müşteri kartı paketler',
+    fileName: 'musteri_karti_paketler',
+    overrides: card(
+      selinJson(),
+      customerAppointmentsJson(),
+      withPackage: false,
+      packagesJson: customerPackagesTabJson(),
+    ),
+    builder: (_) => const CustomerCardScreen(
+      customerId: selinId,
+      initialTab: CustomerTab.packages,
+    ),
+  );
+
+  screenGoldenTest(
+    'Müşteri kartı ödemeler',
+    fileName: 'musteri_karti_odemeler',
+    overrides: [
+      // Sadakat kartı yok: sekme içeriği ilk ekranda.
+      ...card(selinJson(), customerAppointmentsJson(), withPackage: false),
+      customerPaymentsProvider.overrideWith(
+        (ref, id) => CustomerPaymentPage.fromJson(customerPaymentsJson()).items,
+      ),
+    ],
+    builder: (_) => const CustomerCardScreen(
+      customerId: selinId,
+      initialTab: CustomerTab.payments,
+    ),
+  );
+
+  screenGoldenTest(
+    'Müşteri kartı değerlendirmeler',
+    fileName: 'musteri_karti_degerlendirmeler',
+    overrides: [
+      // Sadakat kartı yok: sekme içeriği ilk ekranda.
+      ...card(selinJson(), customerAppointmentsJson(), withPackage: false),
+      customerReviewsProvider.overrideWith(
+        (ref, id) => CustomerReviewPage.fromJson(customerReviewsJson()).items,
+      ),
+    ],
+    builder: (_) => const CustomerCardScreen(
+      customerId: selinId,
+      initialTab: CustomerTab.reviews,
+    ),
   );
 
   screenGoldenTest(

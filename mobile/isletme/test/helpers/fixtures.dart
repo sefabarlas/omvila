@@ -31,6 +31,11 @@ const _ownerPermissions = [
   'staff.manage',
   'settings.payment',
   'report.view',
+  'review.view',
+  'package.manage',
+  'package.sell',
+  'review.reply',
+  'loyalty.adjust',
 ];
 
 /// İşletme sahibi oturumu.
