@@ -11,6 +11,8 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_format.dart';
+import 'package:omvila_isletme/features/products/data/product_repository.dart';
+import 'package:omvila_isletme/features/products/presentation/product_return_sheet.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
@@ -44,6 +46,16 @@ class _CashScreenState extends ConsumerState<CashScreen> {
     if (picked != null && mounted) {
       final day = localDateOf(picked);
       setState(() => _date = day == today ? null : day);
+    }
+  }
+
+  Future<void> _return(String productSaleId, CashDay day) async {
+    final changed = await showOmvilaSheet<bool>(
+      context,
+      builder: (_) => ProductReturnSheet(productSaleId: productSaleId),
+    );
+    if ((changed ?? false) && mounted) {
+      ref.invalidate(cashDayProvider);
     }
   }
 
@@ -100,15 +112,32 @@ class _CashScreenState extends ConsumerState<CashScreen> {
                   ?status,
                 ].join(' · '),
                 showBack: true,
-                trailing: IconButton.filled(
-                  onPressed: () => _pickDay(today),
-                  tooltip: 'Önceki günler',
-                  style: IconButton.styleFrom(
-                    backgroundColor: r.metin,
-                    foregroundColor: r.zemin,
-                    fixedSize: const Size(44, 44),
-                  ),
-                  icon: const Icon(LucideIcons.history, size: 20),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: OmvilaBosluk.bosluk2,
+                  children: [
+                    if (canViewProducts(session.can))
+                      IconButton.filled(
+                        onPressed: () => context.push(Routes.products),
+                        tooltip: 'Ürünler',
+                        style: IconButton.styleFrom(
+                          backgroundColor: r.metin,
+                          foregroundColor: r.zemin,
+                          fixedSize: const Size(44, 44),
+                        ),
+                        icon: const Icon(LucideIcons.packageOpen, size: 20),
+                      ),
+                    IconButton.filled(
+                      onPressed: () => _pickDay(today),
+                      tooltip: 'Önceki günler',
+                      style: IconButton.styleFrom(
+                        backgroundColor: r.metin,
+                        foregroundColor: r.zemin,
+                        fixedSize: const Size(44, 44),
+                      ),
+                      icon: const Icon(LucideIcons.history, size: 20),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: OmvilaBosluk.bosluk4),
@@ -194,15 +223,21 @@ class _CashScreenState extends ConsumerState<CashScreen> {
           children: [
             for (final (i, p) in day.payments.indexed) ...[
               if (i > 0) Divider(height: 1, color: r.cizgi),
-              _PaymentRow(payment: p, timeZone: day.timeZone),
+              _PaymentRow(
+                payment: p,
+                timeZone: day.timeZone,
+                onTap: p.productSaleId == null
+                    ? null
+                    : () => _return(p.productSaleId!, day),
+              ),
             ],
           ],
         ),
       ),
       const SizedBox(height: OmvilaBosluk.bosluk3),
       Text(
-        'Paket ve ürün satışı tahsilattır; seans kullanıldıkça gelir sayılır. '
-        'Fiş ve faturayı kendi kasanızdan kesersiniz.',
+        'Paket, hediye çeki ve ürün satışı tahsilattır. Ürün satırına '
+        'dokununca iade alınır; fiş ve faturayı kendi kasanızdan kesersiniz.',
         style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
       ),
       if (closing != null) ...[
@@ -285,16 +320,20 @@ class _Totals extends StatelessWidget {
 }
 
 class _PaymentRow extends StatelessWidget {
-  const new({required this.payment, required this.timeZone});
+  const new({required this.payment, required this.timeZone, this.onTap});
 
   final PaymentView payment;
   final String timeZone;
+
+  /// Ürün satışı satırı: "Ürün iadesi".
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final p = payment;
-    return Padding(
+    final tap = onTap;
+    final row = Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: OmvilaBosluk.bosluk4,
         vertical: OmvilaBosluk.bosluk3,
@@ -335,9 +374,12 @@ class _PaymentRow extends StatelessWidget {
               TagPill(paymentMethodLabel(p.method), tone: TagTone.notr),
             ],
           ),
+          if (tap != null)
+            Icon(LucideIcons.chevronRight, size: 20, color: r.metinIkincil),
         ],
       ),
     );
+    return tap == null ? row : InkWell(onTap: tap, child: row);
   }
 }
 
