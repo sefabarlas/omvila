@@ -627,3 +627,119 @@ Map<String, Object?> templatesJson() => {
       },
   ],
 };
+
+/// Ekip (Personel): sahip, personel, şube yöneticisi, online kapalı stajyer.
+const ({String owner, String mert, String zeynep, String can}) teamIds = (
+  owner: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41',
+  mert: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42',
+  zeynep: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e43',
+  can: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e44',
+);
+
+Map<String, Object?> _member(
+  String id,
+  String name,
+  String role, {
+  String? title,
+  String color = '#14857A',
+  bool online = true,
+}) => {
+  'id': id,
+  'fullName': name,
+  'title': title,
+  'calendarColor': color,
+  'isBookableOnline': online,
+  'isActive': true,
+  'branchIds': ['0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01'],
+  'role': role,
+  'membershipStatus': 'Active',
+};
+
+/// Personel listesi (manageListStaff); [onlyOwner] PersonelBos.
+Map<String, Object?> teamJson({bool onlyOwner = false}) => {
+  'items': [
+    _member(teamIds.owner, 'Defne Kaya', 'Owner', title: 'Kurucu · kuaför'),
+    if (!onlyOwner) ...[
+      _member(
+        teamIds.mert,
+        'Mert Demir',
+        'Staff',
+        title: 'Berber',
+        color: '#D85E40',
+      ),
+      _member(
+        teamIds.zeynep,
+        'Zeynep Aksoy',
+        'BranchManager',
+        title: 'Renk uzmanı',
+        color: '#9C8566',
+      ),
+      _member(
+        teamIds.can,
+        'Can Yücel',
+        'Staff',
+        title: 'Stajyer',
+        color: '#2F6BB8',
+        online: false,
+      ),
+    ],
+  ],
+};
+
+/// Bu haftanın prim raporu (manageGetCommissionReport); Can'ın satırı yok.
+Map<String, Object?> teamCommissionJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'from': '2026-11-23',
+  'to': '2026-11-25',
+  'currency': 'TRY',
+  'totalCommissionMinor': 0,
+  'items': [
+    for (final (id, name, count) in [
+      (teamIds.owner, 'Defne Kaya', 38),
+      (teamIds.mert, 'Mert Demir', 31),
+      (teamIds.zeynep, 'Zeynep Aksoy', 27),
+    ])
+      {
+        'staffId': id,
+        'staffName': name,
+        'appointmentCount': count,
+        'serviceRevenueMinor': 0,
+        'serviceCommissionPercent': 0,
+        'serviceCommissionMinor': 0,
+        'saleCommissionMinor': 0,
+        'totalCommissionMinor': 0,
+      },
+  ],
+};
+
+/// Genel bakış (manageGetOverview): haftalık doluluk.
+Map<String, Object?> teamOverviewJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'branchName': 'Kadıköy',
+  'timeZone': 'Europe/Istanbul',
+  'date': '2026-11-25',
+  'generatedUtc': '2026-11-25T09:10:00Z',
+  'todayRevenue': _money(0),
+  'todayAppointmentCount': 0,
+  'pendingApproval': null,
+  'walkIns': null,
+  'weeklyOccupancy': {
+    'weekStart': '2026-11-23',
+    'percent': 74,
+    'previousWeekPercent': null,
+    'staff': [
+      for (final (id, name, percent) in [
+        (teamIds.owner, 'Defne Kaya', 86),
+        (teamIds.mert, 'Mert Demir', 72),
+        (teamIds.zeynep, 'Zeynep Aksoy', 68),
+        (teamIds.can, 'Can Yücel', 30),
+      ])
+        {
+          'staffId': id,
+          'staffName': name,
+          'calendarColor': '#14857A',
+          'percent': percent,
+        },
+    ],
+  },
+};

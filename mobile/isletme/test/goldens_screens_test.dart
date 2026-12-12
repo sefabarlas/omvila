@@ -19,11 +19,15 @@ import 'package:omvila_isletme/features/profile/presentation/settings_screen.dar
 import 'package:omvila_isletme/features/setup/data/business_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
+import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_new_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_sheets.dart';
 import 'package:omvila_isletme/features/setup/presentation/stage_sheet.dart';
 import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
@@ -461,6 +465,131 @@ void main() {
         ),
       );
     },
+  );
+
+  Widget sheet(BuildContext context, Widget child) {
+    final r = context.omvilaRenkler;
+    return ColoredBox(
+      color: r.ustKatman,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Material(
+          color: r.zeminYukseltilmis,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(OmvilaKose.koseXl),
+            ),
+          ),
+          child: SheetBody(child: child),
+        ),
+      ),
+    );
+  }
+
+  List<StaffSummary> team({bool onlyOwner = false}) => [
+    for (final j in teamJson(onlyOwner: onlyOwner)['items']! as List)
+      StaffSummary.fromJson(j as Map<String, Object?>),
+  ];
+
+  screenGoldenTest(
+    'Personel',
+    fileName: 'personel',
+    overrides: [
+      ...base(),
+      staffListProvider.overrideWith(
+        (ref) => (
+          branchId: branchId,
+          branchName: 'Kadıköy',
+          staff: team(),
+          stats: {
+            teamIds.owner: (weekAppointments: 38, occupancyPercent: 86),
+            teamIds.mert: (weekAppointments: 31, occupancyPercent: 72),
+            teamIds.zeynep: (weekAppointments: 27, occupancyPercent: 68),
+            teamIds.can: (weekAppointments: 9, occupancyPercent: 30),
+          },
+        ),
+      ),
+    ],
+    builder: (_) => const StaffScreen(),
+  );
+
+  screenGoldenTest(
+    'Personel boş',
+    fileName: 'personel_bos',
+    overrides: [
+      ...base(),
+      staffListProvider.overrideWith(
+        (ref) => (
+          branchId: branchId,
+          branchName: 'Kadıköy',
+          staff: team(onlyOwner: true),
+          stats: const <String, StaffStats>{},
+        ),
+      ),
+      onboardingProvider.overrideWith(
+        (ref) => OnboardingChecklist.fromJson({
+          'completedCount': 3,
+          'totalCount': 5,
+          'steps': [
+            for (final (i, key) in const [
+              'BusinessCreated',
+              'WorkingHours',
+              'Services',
+              'Staff',
+              'ShareBookingLink',
+            ].indexed)
+              {'key': key, 'done': i < 3},
+          ],
+        }),
+      ),
+    ],
+    builder: (_) => const StaffScreen(),
+  );
+
+  screenGoldenTest(
+    'Personel ekle',
+    fileName: 'personel_ekle',
+    overrides: [
+      ...base(),
+      staffFormProvider.overrideWith(
+        (ref) => (
+          branchId: branchId,
+          branchName: 'Kadıköy',
+          services: services().services,
+          colorsInUse: {'#14857A', '#D85E40', '#9C8566', '#2F6BB8'},
+        ),
+      ),
+    ],
+    builder: (_) => const StaffNewScreen(),
+  );
+
+  screenGoldenTest(
+    'Personel hizmet ayarı',
+    fileName: 'personel_hizmet_ayar',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      StaffServiceSheet(
+        service: Service.fromJson(
+          (catalogServicesJson()['items']! as List)[3] as Map<String, Object?>,
+        ),
+        personName: 'Deniz Kara',
+        initial: (durationMinutes: 210, surchargeMinor: 30000),
+      ),
+    ),
+  );
+
+  screenGoldenTest(
+    'Personel prim',
+    fileName: 'personel_prim',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      const CommissionSheet(
+        personName: 'Deniz Kara',
+        initial: (service: 22, sale: 10),
+      ),
+    ),
   );
 
   screenGoldenTest(

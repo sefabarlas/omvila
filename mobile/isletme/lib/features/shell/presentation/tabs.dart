@@ -84,6 +84,12 @@ abstract final class Routes {
   /// Hazır liste (HizmetSablon).
   static const serviceTemplates = '/profil/hizmetler/hazir-liste';
 
+  /// Personel (Personel, PersonelBos).
+  static const staff = '/profil/personel';
+
+  /// Personel ekle (PersonelEkle).
+  static const staffNew = '/profil/personel/yeni';
+
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
 
