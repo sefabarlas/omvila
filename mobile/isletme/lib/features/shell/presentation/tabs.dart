@@ -75,6 +75,9 @@ abstract final class Routes {
   /// Paketler (Menü › İşletme).
   static const packages = '/profil/paketler';
 
+  /// Hediye çekleri (Menü › İşletme).
+  static const giftVouchers = '/profil/hediye-cekleri';
+
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 

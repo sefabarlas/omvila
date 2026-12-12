@@ -13,6 +13,7 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customers_screen.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/reschedule_screen.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
@@ -142,6 +143,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.cash, builder: (_, _) => const CashScreen()),
       GoRoute(path: Routes.reviews, builder: (_, _) => const ReviewsScreen()),
       GoRoute(path: Routes.packages, builder: (_, _) => const PackagesScreen()),
+      GoRoute(
+        path: Routes.giftVouchers,
+        builder: (_, _) => const GiftVouchersScreen(),
+      ),
       GoRoute(path: Routes.waitlist, builder: (_, _) => const WaitlistScreen()),
       GoRoute(path: Routes.services, builder: (_, _) => const ServicesScreen()),
       GoRoute(path: Routes.staff, builder: (_, _) => const StaffScreen()),

@@ -18,6 +18,8 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
+import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
@@ -45,6 +47,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 import 'helpers/appointment_fixtures.dart';
 import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
+import 'helpers/gift_voucher_fixtures.dart';
 import 'helpers/package_fixtures.dart';
 import 'helpers/review_fixtures.dart';
 import 'helpers/screen_golden.dart';
@@ -488,6 +491,18 @@ void main() {
         ],
       }),
     ),
+  );
+
+  screenGoldenTest(
+    'Hediye çekleri',
+    fileName: 'hediye_cekleri',
+    overrides: [
+      ...base(),
+      giftVouchersProvider.overrideWith(
+        (ref, q) => GiftVoucherPage.fromJson(voucherPageJson()),
+      ),
+    ],
+    builder: (_) => const GiftVouchersScreen(),
   );
 
   screenGoldenTest(

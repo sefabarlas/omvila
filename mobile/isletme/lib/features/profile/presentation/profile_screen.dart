@@ -121,6 +121,13 @@ class ProfileScreen extends ConsumerWidget {
                       subtitle: 'Seans paketleri ve satış',
                       onTap: () => context.push(Routes.packages),
                     ),
+                  if (canCash)
+                    MenuItem(
+                      icon: LucideIcons.gift,
+                      title: 'Hediye çekleri',
+                      subtitle: 'Satış, bakiye ve son gün',
+                      onTap: () => context.push(Routes.giftVouchers),
+                    ),
                   if (canReviews)
                     MenuItem(
                       icon: LucideIcons.star,
