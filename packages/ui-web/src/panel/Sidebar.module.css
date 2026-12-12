@@ -1,4 +1,4 @@
-/* design/tasarim-sistemleri/panel/components/Sidebar: petrol zemin; 1199 px altında ikon şeridi (72 px). */
+/* design/tasarim-sistemleri/panel/components/Sidebar: petrol zemin; 600–1199 px ikon şeridi (72 px), 599 px ve altı çekmece. */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -392,7 +392,8 @@
   white-space: nowrap;
 }
 
-@media (width <= 1199px) {
+/* 599 px ve altında kenar menü çekmecede tam genişlikte açılır (salon-paneli/TelefonMenu); ikon şeridi yalnız tablette. */
+@media (600px <= width <= 1199px) {
   .sidebar {
     align-items: center;
     width: 72px;

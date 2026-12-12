@@ -40,6 +40,12 @@
   align-items: center;
 }
 
+.actions {
+  display: flex;
+  gap: var(--bosluk-2);
+  align-items: center;
+}
+
 .search {
   display: flex;
   gap: var(--bosluk-2);
@@ -115,5 +121,35 @@
 @media (width <= 899px) {
   .search {
     display: none;
+  }
+}
+
+/* Telefon (salon-paneli/Telefon*): başlık ve zil üstte, sayfanın eylemleri alt satırda, sığmayan sarılır. */
+@media (width <= 599px) {
+  .topbar {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: var(--bosluk-4);
+    gap: var(--bosluk-3);
+  }
+
+  .heading {
+    flex: 1;
+  }
+
+  .title,
+  .context {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .right {
+    display: contents;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    order: 1;
+    width: 100%;
   }
 }
