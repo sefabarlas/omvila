@@ -112,7 +112,10 @@ export function AppLayout() {
             }}
           />
         ) : null}
-        <div id="ana-menu" className={menuOpen ? [styles.sidebar, styles.open].join(' ') : styles.sidebar}>
+        <div
+          id="ana-menu"
+          className={menuOpen ? [styles.sidebar, styles.open].join(' ') : styles.sidebar}
+        >
           <Sidebar
             groups={groups}
             active={activeMenuKey(pathname, personal)}

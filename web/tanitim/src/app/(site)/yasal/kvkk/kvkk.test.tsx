@@ -28,7 +28,11 @@ describe('KVKK aydınlatma metni', () => {
   // mesajında telefon ve mesaj bilgileri Meta'ya (ABD) gider; veri sorumlusu salondur.
   it('yurt dışına aktarımda WhatsApp ve Meta', () => {
     renderPage();
-    expect(screen.getByText(/mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya \(ABD\) aktarılır/)).toBeTruthy();
+    expect(
+      screen.getByText(
+        /mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya \(ABD\) aktarılır/,
+      ),
+    ).toBeTruthy();
     expect(screen.getByText(/Bu verilerin veri sorumlusu salondur/)).toBeTruthy();
   });
 
