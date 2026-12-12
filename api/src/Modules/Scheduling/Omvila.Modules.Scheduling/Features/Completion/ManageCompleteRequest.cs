@@ -8,12 +8,18 @@ namespace Omvila.Modules.Scheduling.Features.Completion;
 /// <param name="PackageRedemptions">"Paketten" düşülecek kalemler (en fazla 5).</param>
 /// <param name="LoyaltyRewardRedemption">"Sadakat hediyesini kullan" (en çok bir hak; C6).</param>
 /// <param name="GiftVoucherRedemptions">"Hediye çeki" satırları (en çok <see cref="PlatformDefaults.MaxGiftVoucherRedemptions"/>; C4).</param>
+/// <param name="ProductLines">"Ürünler" satırları (C3; adet ve tekrar kuralları Sales'te).</param>
+/// <param name="ProductSellerStaffId">"Satan personel · ürün primi" (C3; verilmezse ilk kalemin personeli).</param>
 internal sealed record ManageCompleteRequest(
     IReadOnlyList<CompletionPayment>? Payments,
     IReadOnlyList<PackageRedemptionRequest>? PackageRedemptions,
     LoyaltyRewardRedemptionRequest? LoyaltyRewardRedemption = null,
-    IReadOnlyList<GiftVoucherRedemptionRequest>? GiftVoucherRedemptions = null)
+    IReadOnlyList<GiftVoucherRedemptionRequest>? GiftVoucherRedemptions = null,
+    IReadOnlyList<ProductLineRequest>? ProductLines = null,
+    Guid? ProductSellerStaffId = null)
 {
+    public const int MaxProductLines = 20;
+
     public const int MaxPayments = 3;
     public const int MaxPackageRedemptions = 5;
 
@@ -68,8 +74,21 @@ internal sealed record ManageCompleteRequest(
         }
 
         ValidateGiftVouchers(currency, errors);
+        if (ProductLines is { Count: > MaxProductLines })
+        {
+            errors["productLines"] = ["out_of_range"];
+        }
+        else if (ProductLines is not null && ProductLines.Any(l => l is not { ProductId: not null, Quantity: not null }))
+        {
+            errors["productLines"] = ["required"];
+        }
+
         return errors;
     }
+
+    /// <summary>Doğrulanmış "Ürünler" satırları.</summary>
+    public IReadOnlyList<ProductLineDraft> Products() =>
+        [.. (ProductLines ?? []).Select(l => new ProductLineDraft(l.ProductId!.Value, l.Quantity!.Value))];
 
     private void ValidateGiftVouchers(Currency currency, Dictionary<string, string[]> errors)
     {
