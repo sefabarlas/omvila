@@ -8,8 +8,9 @@ import { signedOut } from './support';
 // telefona uyarlanmaz. Tasarım: salon-paneli/Telefon* (599 px ve altı).
 test.use({ viewport: { width: 375, height: 812 } });
 
-async function usable(page: Page, name: string) {
-  await page.screenshot({ path: `e2e-results/ekranlar/telefon-${name}.png`, fullPage: true });
+async function usable(page: Page, name: string, fullPage = true) {
+  // Çekmece açıkken görüntü yalnız ekran (tam sayfa çekimde sabit öğeler kaydırma yerinde kalır).
+  await page.screenshot({ path: `e2e-results/ekranlar/telefon-${name}.png`, fullPage });
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width, `${name}: yatay taşma`).toBeLessThanOrEqual(375);
 }
@@ -34,7 +35,7 @@ test('kenar menü çekmecede açılır, seçince kapanır', async ({ page }) => 
   await expect(nav).toBeHidden();
   await page.getByRole('button', { name: 'Menüyü aç' }).click();
   await expect(nav).toBeInViewport();
-  await usable(page, 'menu');
+  await usable(page, 'menu', false);
   await nav.getByRole('link', { name: 'Müşteriler' }).click();
   await expect(page).toHaveURL(/\/musteriler/);
   await expect(nav).toBeHidden();
@@ -94,7 +95,10 @@ test('koyu tema: menü ve müşteri kartı', async ({ page }) => {
   await page.goto(`/musteriler/${demoCustomerId}`);
   await reachable(page, 'Başka kayıtla birleştir');
   await usable(page, 'musteri-karti-koyu');
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
   await page.getByRole('button', { name: 'Menüyü aç' }).click();
   await expect(page.getByRole('navigation', { name: 'Ana menü' })).toBeInViewport();
-  await usable(page, 'menu-koyu');
+  await usable(page, 'menu-koyu', false);
 });
