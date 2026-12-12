@@ -125,6 +125,9 @@ internal sealed class MeWalletReader(
         var contexts = await AppointmentContextsAsync(pagePayments, ct);
         var packageIds = pagePayments.Select(MePaymentMapper.Target).Where(t => t?.TargetType == AllocationTargetType.CustomerPackage).Select(t => t!.TargetId).ToList();
         var packages = await db.CustomerPackages.AsNoTracking().Include(c => c.Items).Where(c => packageIds.Contains(c.Id)).ToDictionaryAsync(c => c.Id, ct);
+        var saleIds = pagePayments.Select(MePaymentMapper.ProductTarget).Where(t => t is not null).Select(t => t!.TargetId).ToList();
+        var products = (await db.ProductSales.AsNoTracking().Include(s => s.Lines).Where(s => saleIds.Contains(s.Id)).ToListAsync(ct))
+            .ToDictionary(s => s.Id, s => string.Join(", ", s.Lines.OrderBy(l => l.Id).Select(l => $"{l.NameSnapshot} ×{l.Quantity}")));
         var rows = new List<MePaymentRow>();
         foreach (var entry in page)
         {
@@ -136,7 +139,7 @@ internal sealed class MeWalletReader(
 
             var zone = await ZoneAsync(brandId, entry.Payment?.BranchId ?? entry.Reported!.BranchId, ct);
             rows.Add(entry.Payment is { } payment
-                ? MePaymentMapper.FromPayment(payment, brand, zone.Id, contexts, packages)
+                ? MePaymentMapper.FromPayment(payment, brand, zone.Id, contexts, packages, products)
                 : MePaymentMapper.FromReported(entry.Reported!, brand, zone.Id));
         }
 
