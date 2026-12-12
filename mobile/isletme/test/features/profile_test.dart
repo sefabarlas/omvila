@@ -170,6 +170,11 @@ void main() {
     tester,
   ) async {
     final h = await open(tester);
+    await tester.scrollUntilVisible(
+      find.text('Çıkış yap'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tapCentered(tester, find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(find.text('Kod gönder'), findsOneWidget);
