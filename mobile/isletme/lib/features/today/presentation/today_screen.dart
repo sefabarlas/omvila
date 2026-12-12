@@ -11,8 +11,10 @@ import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
+import 'package:omvila_isletme/features/today/data/owner_today_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/features/today/presentation/onboarding_card.dart';
+import 'package:omvila_isletme/features/today/presentation/owner_today.dart';
 import 'package:omvila_isletme/features/today/presentation/today_empty.dart';
 import 'package:omvila_isletme/features/today/presentation/today_format.dart';
 import 'package:omvila_isletme/features/today/presentation/today_widgets.dart';
@@ -114,7 +116,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
-        onRefresh: () => ref.refresh(todayProvider.future),
+        onRefresh: () async {
+          ref
+            ..invalidate(ownerTodayProvider)
+            ..invalidate(todayProvider);
+          await ref.read(todayProvider.future);
+        },
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
             OmvilaBosluk.bosluk4,
@@ -162,12 +169,26 @@ class _TodayContent extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final r = context.omvilaRenkler;
     final today = snapshot.today;
-    final now = snapshot.serverNow(ref.watch(clockProvider));
+    final clock = ref.watch(clockProvider);
+    final now = snapshot.serverNow(clock);
     final commission = today.commission;
+    // Sahip özeti (MainSahip; report.view): yüklenene kadar personel
+    // bentosu, yüklenemezse de o kalır.
+    final owner = ref.watch(ownerTodayProvider).value;
+    final ownerNow = owner == null
+        ? now
+        : owner.overview.generatedUtc.add(
+            clock.now().difference(owner.fetchedAt),
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TodayBento(today: today, now: now),
+        if (owner == null)
+          TodayBento(today: today, now: now)
+        else ...[
+          OwnerBento(data: owner, now: ownerNow),
+          AttentionCard(data: owner, now: ownerNow),
+        ],
         if (commission != null) ...[
           const SizedBox(height: OmvilaBosluk.bosluk3),
           CommissionCard(

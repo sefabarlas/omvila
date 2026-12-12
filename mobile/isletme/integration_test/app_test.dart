@@ -39,10 +39,11 @@ void main() {
     await tapText(tester, 'Şimdi değil', expect: 'Hoş geldiniz');
     await tapText(tester, 'Sonra yaparım', expect: 'Gün akışı');
 
-    // Bugün (manageGetToday).
+    // Bugün (manageGetToday); sahipte bento Genel bakıştan (MainSahip,
+    // manageGetOverview, report.view).
     expect(find.text('Çarşamba 25 Kasım · Kadıköy'), findsOneWidget);
-    expect(find.text('SIRADAKİ'), findsOneWidget);
-    expect(find.text('Derya Şahin'), findsOneWidget);
+    expect(find.text('BUGÜNKÜ CİRO'), findsOneWidget);
+    expect(find.text('SIRADAKİ'), findsNothing);
     expect(
       find.text('Bildirimler kapalı. Yeni randevuları kaçırabilirsiniz.'),
       findsOneWidget,

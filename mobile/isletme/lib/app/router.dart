@@ -107,7 +107,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: Routes.customers,
-            builder: (_, _) => const CustomersScreen(),
+            builder: (_, state) {
+              final rebook = state.uri.queryParameters['liste'] == 'tekrar';
+              return CustomersScreen(
+                key: ValueKey(rebook),
+                initialRebook: rebook,
+              );
+            },
           ),
           GoRoute(
             path: Routes.walkIns,
