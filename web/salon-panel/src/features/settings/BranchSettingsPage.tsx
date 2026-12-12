@@ -1,9 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Select, useToast } from '@omvila/ui-web/panel';
 import { branchToday } from '@omvila/ui-web/time';
 import { useSuspenseQueries } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import type { SyntheticEvent } from 'react';
+import { useForm } from 'react-hook-form';
 import { useApi } from '@/app/api-context';
 import { useSelectedBranch } from '@/app/branch';
 import { useClock } from '@/app/clock';
@@ -11,8 +13,16 @@ import { useSession } from '@/app/session';
 import { Segmented } from '@/shared/Segmented';
 import { AddBranchModal } from './AddBranchModal';
 import { brandSettingsQuery } from './api';
+import {
+  BranchInfoCard,
+  branchInfoSchema,
+  branchPhoneMessage,
+  changedBranchInfo,
+  toBranchInfo,
+} from './BranchInfoCard';
+import type { BranchInfoValues } from './BranchInfoCard';
 import { branchQuery, useSaveBranchSettings, workingHoursQuery } from './branch-api';
-import type { Branch, SlotInterval } from './branch-api';
+import type { Branch, BranchUpdate, SlotInterval } from './branch-api';
 import { ConflictBanner } from '@/shared/ConflictBanner';
 import { hasWeekError, toDrafts, toWeeklyHours } from './hours';
 import type { DayDraft } from './hours';
@@ -39,8 +49,8 @@ export function timeZoneLabel(timeZone: string, now: Date): string {
 }
 
 /**
- * Ayarlar → Şubeler ve saatler (salon-paneli/AyarlarSube): kenar menüde seçili şubenin haftalık saatleri, özel
- * günleri ve takvim düzeni. Şube ekleme üst barda (SubeEkle).
+ * Ayarlar → Şubeler ve saatler (salon-paneli/AyarlarSube): kenar menüde seçili şubenin bilgileri (ad, adres,
+ * telefon), haftalık saatleri, özel günleri ve takvim düzeni. Şube ekleme üst barda (SubeEkle).
  */
 export function BranchSettingsPage() {
   const { session } = useSession();
@@ -65,6 +75,10 @@ function BranchSettings({ branchId }: { branchId: string }) {
   const branch: Branch = branchResult.data;
   const settings = settingsResult.data;
   const save = useSaveBranchSettings();
+  const info = useForm<BranchInfoValues>({
+    resolver: zodResolver(branchInfoSchema),
+    defaultValues: toBranchInfo(branch),
+  });
   const [days, setDays] = useState<DayDraft[]>(() => toDrafts(hoursResult.data));
   const [slot, setSlot] = useState<SlotInterval | null>(branch.slotIntervalMinutes ?? null);
   const [transfer, setTransfer] = useState(settings.defaultBranchTransferMinutes);
@@ -77,27 +91,41 @@ function BranchSettings({ branchId }: { branchId: string }) {
   const onSubmit = async (event: SyntheticEvent) => {
     event.preventDefault();
     setShowErrors(true);
-    if (hasWeekError(days, hoursResult.data.latestNextDayEnd)) {
+    const infoValid = await info.trigger();
+    if (!infoValid || hasWeekError(days, hoursResult.data.latestNextDayEnd)) {
       return;
     }
 
+    const patch: BranchUpdate = {
+      ...changedBranchInfo(branch, branchInfoSchema.parse(info.getValues())),
+      ...(slot !== (branch.slotIntervalMinutes ?? null) ? { slotIntervalMinutes: slot } : {}),
+    };
     try {
-      await save.mutateAsync({
+      const saved = await save.mutateAsync({
         branchId,
         hours: { version: hoursResult.data.version ?? '', body: toWeeklyHours(days) },
-        ...(slot !== (branch.slotIntervalMinutes ?? null)
-          ? { slot: { version: branch.version, value: slot } }
+        ...(Object.keys(patch).length > 0
+          ? { branch: { version: branch.version, body: patch } }
           : {}),
         ...(transfer !== settings.defaultBranchTransferMinutes
           ? { transfer: { settings, value: transfer } }
           : {}),
       });
+      if (saved) {
+        info.reset(toBranchInfo(saved));
+      }
+
       setConflict(false);
       setShowErrors(false);
       toast.show({ tone: 'basari', title: 'Değişiklikler kaydedildi' });
     } catch (error) {
       const view = describeSaveError(error);
       setConflict(view.conflict);
+      if (view.fields.phone) {
+        info.setError('phone', { message: branchPhoneMessage });
+        return;
+      }
+
       if (!view.conflict) {
         toast.show({ tone: 'hata', title: view.message });
       }
@@ -112,6 +140,10 @@ function BranchSettings({ branchId }: { branchId: string }) {
     ]);
     if (hours.data) {
       setDays(toDrafts(hours.data));
+    }
+
+    if (fresh.data) {
+      info.reset(toBranchInfo(fresh.data));
     }
 
     setSlot(fresh.data?.slotIntervalMinutes ?? null);
@@ -140,6 +172,7 @@ function BranchSettings({ branchId }: { branchId: string }) {
     >
       {conflict ? <ConflictBanner onReload={() => void reload()} /> : null}
       <form id={formId} className={styles.sections} noValidate onSubmit={(e) => void onSubmit(e)}>
+        <BranchInfoCard branchName={branch.name} form={info} />
         <WeeklyHoursCard
           branchName={branch.name}
           days={days}
