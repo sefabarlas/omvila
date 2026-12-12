@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
+import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
@@ -376,6 +377,100 @@ void main() {
       );
       expect(find.text('Hatırlatma gönderildi'), findsOneWidget);
     });
+
+    // Dilim 10 KK5: "Kaporasız onayla" waiveDeposit = true ile onaylar.
+    testWidgets('Kaporasız onayla', (tester) async {
+      final h = await openDetail(tester, depositId, json: depositJson());
+      h.api.reply('POST', path(depositId, '/approve'), confirmedJson());
+      await tester.tap(find.text('Kaporayı kontrol et'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kaporasız onayla'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(depositId, '/approve')).single;
+      expect(post.header('If-Match'), 'W/"8839"');
+      expect(post.body, {'waiveDeposit': true});
+      expect(find.text('Kapora almadan onaylandı.'), findsOneWidget);
+    });
+
+    testWidgets('onay izni yoksa Kaporasız onayla yok', (tester) async {
+      await openDetail(
+        tester,
+        depositId,
+        session: {
+          ...ownerSessionJson,
+          'permissions': [
+            for (final p in ownerSessionJson['permissions']! as List<Object?>)
+              if (p != 'appointment.approve') p,
+          ],
+        },
+        json: depositJson(),
+      );
+      await tester.tap(find.text('Kaporayı kontrol et'));
+      await tester.pumpAndSettle();
+      expect(find.text('Henüz gelmedi, hatırlat'), findsOneWidget);
+      expect(find.text('Kaporasız onayla'), findsNothing);
+    });
+  });
+
+  // Dilim 10 KK5: kapora alınmış iptal randevuda "Salon iade etti"
+  // (RandevuDetayIade → KaporaIade); kısmi tutar, If-Match + Idempotency-Key.
+  group('Salon iade etti', () {
+    testWidgets('kısmi iade kaydedilir', (tester) async {
+      final h = await openDetail(
+        tester,
+        depositId,
+        json: cancelledDepositJson(),
+      );
+      h.api.reply(
+        'POST',
+        path(depositId, '/deposit/refund'),
+        cancelledDepositJson(),
+      );
+      expect(find.text('150 ₺ · havale ile alındı'), findsOneWidget);
+      await tester.tap(find.text('Salon iade etti'));
+      await tester.pumpAndSettle();
+      expect(find.text('Alınan kapora'), findsOneWidget);
+      await tester.enterText(_field('İade edilen tutar'), '100');
+      await tester.enterText(
+        _field('Not (isteğe bağlı)'),
+        'Müşteri erteleyemedi',
+      );
+      await tester.tap(find.text('İadeyi kaydet'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(depositId, '/deposit/refund')).single;
+      expect(post.header('If-Match'), 'W/"8839"');
+      expect(post.header('Idempotency-Key'), isNotEmpty);
+      expect(post.body, {
+        'amount': {'amountMinor': 10000, 'currency': 'TRY'},
+        'note': 'Müşteri erteleyemedi',
+      });
+      expect(find.text('İade kaydedildi.'), findsOneWidget);
+    });
+
+    testWidgets('alınan kaporadan fazlası gönderilmez', (tester) async {
+      final h = await openDetail(
+        tester,
+        depositId,
+        json: cancelledDepositJson(),
+      );
+      await tester.tap(find.text('Salon iade etti'));
+      await tester.pumpAndSettle();
+      await tester.enterText(_field('İade edilen tutar'), '200');
+      await tester.tap(find.text('İadeyi kaydet'));
+      await tester.pumpAndSettle();
+      expect(h.api.to('POST', path(depositId, '/deposit/refund')), isEmpty);
+      expect(find.text('En çok 150 ₺ iade edilebilir.'), findsOneWidget);
+    });
+
+    testWidgets('personel göremez', (tester) async {
+      await openDetail(
+        tester,
+        depositId,
+        session: staffSessionJson,
+        json: cancelledDepositJson(),
+      );
+      expect(find.text('Salon iade etti'), findsNothing);
+    });
   });
 
   group('RandevuIslem', () {
@@ -483,3 +578,9 @@ void main() {
     });
   });
 }
+
+/// Etiketi alanın üstünde olan metin alanı.
+Finder _field(String label) => find.descendant(
+  of: find.widgetWithText(LabeledField, label),
+  matching: find.byType(TextField),
+);

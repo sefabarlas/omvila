@@ -158,6 +158,20 @@ Map<String, Object?> depositJson({String? remindedUtc}) => {
 };
 
 /// Onaylı randevu (Derya Şahin 13:00).
+/// Kaporası alınmış, müşterinin iptal ettiği randevu (RandevuDetayIade).
+Map<String, Object?> cancelledDepositJson() => {
+  ...depositJson(),
+  'status': 'Cancelled',
+  'displayStatus': 'Cancelled',
+  'holdExpiresUtc': null,
+  'deposit': {
+    'required': _money(15000),
+    'status': 'Received',
+    'transferCode': 'OMV-7K2X',
+    'receivedUtc': '2026-11-25T06:12:00Z',
+  },
+};
+
 Map<String, Object?> confirmedJson() => {
   'id': confirmedId,
   'branchId': branchId,
