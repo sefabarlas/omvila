@@ -40,6 +40,7 @@ import 'package:omvila_isletme/features/reviews/presentation/review_reply_sheet.
 import 'package:omvila_isletme/features/reviews/presentation/reviews_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
+import 'package:omvila_isletme/features/today/data/owner_today_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
 import 'package:omvila_isletme/features/waitlist/data/waitlist_repository.dart';
@@ -53,6 +54,7 @@ import 'helpers/appointment_fixtures.dart';
 import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
 import 'helpers/gift_voucher_fixtures.dart';
+import 'helpers/owner_fixtures.dart';
 import 'helpers/package_fixtures.dart';
 import 'helpers/review_fixtures.dart';
 import 'helpers/screen_fixtures.dart';
@@ -68,6 +70,7 @@ void main() {
     Map<String, Object?> json, {
     PushPermission permission = PushPermission.granted,
     Map<String, Object?> sessionJson = ownerSessionJson,
+    OwnerToday? owner,
   }) => [
     clockProvider.overrideWithValue(clock),
     authControllerProvider.overrideWith(() => FixedAuth(session(sessionJson))),
@@ -80,6 +83,7 @@ void main() {
       (ref) => TodaySnapshot(today: today(json), fetchedAt: clock.now()),
     ),
     bookingUrlProvider.overrideWith((ref) => bookingPageJson['url']! as String),
+    ownerTodayProvider.overrideWith((ref) => owner),
   ];
 
   screenGoldenTest(
@@ -122,6 +126,23 @@ void main() {
     'Bugün',
     fileName: 'bugun',
     overrides: todayOverrides(todayJson()),
+    builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
+  );
+
+  screenGoldenTest(
+    'Bugün (sahip)',
+    fileName: 'bugun_sahip',
+    overrides: todayOverrides(
+      todayJson(),
+      owner: (
+        overview: ManageOverview.fromJson(ownerOverviewJson()),
+        queue: PendingApprovalList.fromJson(approvalQueueJson()),
+        rebook: ManageListRebookDueCustomers200Response.fromJson(
+          rebookDueJson(),
+        ),
+        fetchedAt: clock.now(),
+      ),
+    ),
     builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
   );
 
