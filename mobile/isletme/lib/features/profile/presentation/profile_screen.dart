@@ -211,6 +211,13 @@ class ProfileScreen extends ConsumerWidget {
               const SizedBox(height: OmvilaBosluk.bosluk6),
             MenuGroup(
               items: [
+                if (session.can('subscription.manage'))
+                  MenuItem(
+                    icon: LucideIcons.receipt,
+                    title: 'Abonelik ve fatura',
+                    subtitle: 'Plan, faturalar, havale',
+                    onTap: () => context.push(Routes.subscription),
+                  ),
                 if (canManage)
                   MenuItem(
                     icon: LucideIcons.messageSquare,

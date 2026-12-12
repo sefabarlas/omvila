@@ -143,3 +143,51 @@ Map<String, Object?> paymentNoticeJson({String purpose = 'Credits'}) => {
   'status': 'Pending',
   'notifiedUtc': '2026-11-25T09:10:00Z',
 };
+
+/// Fatura kimliği.
+const invoiceId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9c01';
+
+/// Abonelik (manageGetSubscription): deneme, 9 gün kaldı; OMVILA hesabı
+/// tanımlı, fiyat tanımsız (S-14).
+Map<String, Object?> subscriptionJson({bool pending = false}) => {
+  'status': 'Trialing',
+  'plan': {'code': 'salon', 'name': 'Salon'},
+  'billingCycle': 'Monthly',
+  'paymentMethod': null,
+  'trialEndsOn': '2026-12-04',
+  'currentPeriodStart': '2026-11-20',
+  'currentPeriodEnd': '2026-12-04',
+  'pastDueSince': null,
+  'readOnlyOn': null,
+  'readOnlySince': null,
+  'branches': {'count': 2, 'included': 1, 'extra': 1},
+  'staff': {'count': 5, 'limit': null},
+  'amountDue': null,
+  'transferCode': 'ABN-KD-1125',
+  'omvilaBankAccount': {
+    'accountHolderName': 'OMVILA',
+    'bankName': null,
+    'iban': 'TR330006100519786457841326',
+  },
+  'pendingNotice': pending ? paymentNoticeJson(purpose: 'Subscription') : null,
+};
+
+/// Faturalar (manageListInvoices).
+Map<String, Object?> invoicesJson() => {
+  'items': [
+    {
+      'id': invoiceId,
+      'invoiceNumber': 'OMV-2026-000184',
+      'periodStart': '2026-10-01',
+      'periodEnd': '2026-10-31',
+      'amount': {'amountMinor': 100000, 'currency': 'TRY'},
+      'tax': {'amountMinor': 20000, 'currency': 'TRY'},
+      'total': {'amountMinor': 120000, 'currency': 'TRY'},
+      'status': 'Paid',
+      'issuedUtc': '2026-10-01T06:00:00Z',
+      'paidUtc': '2026-10-03T09:00:00Z',
+      'paidVia': 'BankTransfer',
+    },
+  ],
+  'nextCursor': null,
+};

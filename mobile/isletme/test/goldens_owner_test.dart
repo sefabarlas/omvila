@@ -7,12 +7,14 @@ import 'package:omvila_isletme/features/notifications/data/notification_reposito
 import 'package:omvila_isletme/features/owner/data/billing_repository.dart';
 import 'package:omvila_isletme/features/owner/data/loyalty_repository.dart';
 import 'package:omvila_isletme/features/owner/data/owner_settings_repository.dart';
+import 'package:omvila_isletme/features/owner/data/subscription_repository.dart';
 import 'package:omvila_isletme/features/owner/presentation/credit_sheets.dart';
 import 'package:omvila_isletme/features/owner/presentation/customer_notifications_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/loyalty_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/panel_sheet.dart';
 import 'package:omvila_isletme/features/owner/presentation/sms_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/staff_permissions_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/subscription_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/transfer_widgets.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -25,7 +27,7 @@ import 'helpers/screen_golden.dart';
 
 // Kural: dilim-10 Parça 3 — Sadakat, PanelGerekli, PersonelYetkileri,
 // BildirimAyarlariMarka, Kontor, KontorAl, KontorAlHavale, GonderenAdi,
-// HavaleBildir açık/koyu ve 1.3× yazı
+// HavaleBildir, Abonelik açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -164,5 +166,23 @@ void main() {
       context,
       const TransferNoticeSheet(purpose: PaymentNoticePurpose.subscription),
     ),
+  );
+
+  screenGoldenTest(
+    'Abonelik ve fatura',
+    fileName: 'abonelik',
+    overrides: [
+      ...base(),
+      subscriptionProvider.overrideWith(
+        (ref) => (
+          detail: SubscriptionDetail.fromJson(subscriptionJson()),
+          invoices: [
+            for (final j in invoicesJson()['items']! as List)
+              SubscriptionInvoice.fromJson(j as Map<String, Object?>),
+          ],
+        ),
+      ),
+    ],
+    builder: (_) => const SubscriptionScreen(),
   );
 }

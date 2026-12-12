@@ -120,6 +120,9 @@ abstract final class Routes {
   /// Personele ek yetkiler (PersonelYetkileri).
   static const staffPermissions = '/profil/personel-yetkileri';
 
+  /// Abonelik ve fatura (Abonelik).
+  static const subscription = '/profil/abonelik';
+
   /// SMS ve kontör (Kontor).
   static const sms = '/profil/sms-kontor';
 
