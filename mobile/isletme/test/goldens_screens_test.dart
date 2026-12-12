@@ -20,9 +20,11 @@ import 'package:omvila_isletme/features/setup/data/business_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart';
+import 'package:omvila_isletme/features/setup/presentation/stage_sheet.dart';
 import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
@@ -367,6 +369,74 @@ void main() {
       ),
     ],
     builder: (_) => const ServiceTemplatesScreen(),
+  );
+
+  final balyaj = Service.fromJson({
+    ...(catalogServicesJson()['items']! as List)[3] as Map<String, Object?>,
+    'durationMinutes': 120,
+    'description': 'Uzunluğa göre değişir, prova dahil',
+    'staffIds': [defneId, zeynepId],
+    'stages': [
+      {'name': 'Uygulama', 'durationMinutes': 45, 'staffBusy': true},
+      {'name': 'Bekleme', 'durationMinutes': 40, 'staffBusy': false},
+      {'name': 'Yıkama ve fön', 'durationMinutes': 35, 'staffBusy': true},
+    ],
+  });
+
+  screenGoldenTest(
+    'Hizmeti düzenle',
+    fileName: 'hizmet_ekle',
+    overrides: [
+      ...base(),
+      serviceFormProvider(balyaj.id).overrideWith(
+        (ref) => (
+          branchId: branchId,
+          branchName: 'Kadıköy',
+          categories: services().categories,
+          staff: [
+            for (final j in staffJson()['items']! as List)
+              StaffSummary.fromJson(j as Map<String, Object?>),
+          ],
+          depositAvailable: true,
+          transferWindowMinutes: 120,
+          resolved: balyaj,
+          base: balyaj,
+        ),
+      ),
+    ],
+    builder: (_) => ServiceEditScreen(serviceId: balyaj.id),
+  );
+
+  screenGoldenTest(
+    'Aşama ekle',
+    fileName: 'asama_ekle',
+    overrides: base(),
+    builder: (context) {
+      final r = context.omvilaRenkler;
+      return ColoredBox(
+        color: r.ustKatman,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Material(
+            color: r.zeminYukseltilmis,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(OmvilaKose.koseXl),
+              ),
+            ),
+            child: SheetBody(
+              child: StageSheet(
+                initial: ServiceStage(
+                  name: 'Bekleme',
+                  durationMinutes: 40,
+                  staffBusy: false,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
   );
 
   screenGoldenTest(

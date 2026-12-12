@@ -280,6 +280,9 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [HizmetlerBos](ekranlar/isletme-uygulamasi/HizmetlerBos.png) | Hizmet yok: şablondan veya elle ekle | 10 | — | ✓ |
 | [HizmetSablon](ekranlar/isletme-uygulamasi/HizmetSablon.png) | Hazır listeden hizmet seç (işletme türüne göre) | 10 | manageListServiceTemplates, manageCreateServicesFromTemplates | ✓ |
 | [HizmetEkle](ekranlar/isletme-uygulamasi/HizmetEkle.png) | Hizmet ekle/düzenle: süre, fiyat, aşamalar, kapora, personel | 10 | manageCreateService, manageUpdateService, manageSetBranchServicePrice | ✓ |
+| [HizmetEkleAsama](ekranlar/isletme-uygulamasi/HizmetEkleAsama.png) | Hizmet ekle: aşamaya dokununca menü (Aşamayı düzenle, Aşamayı kaldır) | 10 | — | ✓ |
+| [HizmetEkleKapora](ekranlar/isletme-uygulamasi/HizmetEkleKapora.png) | Hizmet ekle: kapora seçimi (Genel ayara uy, Her zaman iste, İsteme) | 10 | — | ✓ |
+| [AsamaEkle](ekranlar/isletme-uygulamasi/AsamaEkle.png) | Aşama ekle (alt sayfa): ad, süre, personel boşta | 10 | — | ✓ |
 | [KategoriEkle](ekranlar/isletme-uygulamasi/KategoriEkle.png) | Kategori ekle (alt sayfa) | 10 | manageCreateServiceCategory, manageUpdateServiceCategory | ✓ |
 | [Personel](ekranlar/isletme-uygulamasi/Personel.png) | Personel listesi | 10 | manageListStaff | ✓ |
 | [PersonelBos](ekranlar/isletme-uygulamasi/PersonelBos.png) | Personel yok: ilk personeli ekle | 10 | — | ✓ |

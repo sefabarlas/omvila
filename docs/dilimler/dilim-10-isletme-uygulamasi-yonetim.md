@@ -1,7 +1,7 @@
 # Dilim 10: Salon yönetimi OMVILA İşletme'de (A8)
 
 ## Durum
-Onaylandı (ürün sahibi, 11 Aralık 2026; S-29…S-32). Parça 1 tasarımı hazır (11 Aralık 2026); Parça 1 uygulaması sürüyor: kayıt ve Menü sekmesi, kurulum kartı, Menü bölümleri, İşletme bilgileri, Çalışma saatleri ve özel günler, Hizmetler listesi (boş hâl, hazır liste, kategori ekle) yapıldı; sıradaki Hizmet ekle ve düzenle. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
+Onaylandı (ürün sahibi, 11 Aralık 2026; S-29…S-32). Parça 1 tasarımı hazır (11 Aralık 2026); Parça 1 uygulaması sürüyor: kayıt ve Menü sekmesi, kurulum kartı, Menü bölümleri, İşletme bilgileri, Çalışma saatleri ve özel günler, Hizmetler (liste, boş hâl, hazır liste, kategori, hizmet ekle ve düzenle) yapıldı; sıradaki Personel. Kod tasarımdan önce başlamaz ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)).
 
 ## Amaç
 Bilgisayarı olmayan bir salon OMVILA'yı yalnız telefonla kurabilir ve yönetebilir. Bugün OMVILA İşletme günü yürütür (randevu, onay, kapora, ödeme, sıra, müşteri). Salonu kurmak (kayıt, saatler, hizmetler, personel, IBAN) ve yönetmek (kasa, paket, rapor, abonelik) yalnız salon panelindedir. Panelin en dar kırılımı da tablettir (899 px). Bilgisayarı olmayan salon bu yüzden hesap bile açamıyor. Bu dilim, panelde yapılan işlerin sık kullanılanlarını uygulamaya taşır.
@@ -59,7 +59,7 @@ CSV içe ve dışa aktarma, müşteri birleştirme, KVKK silme talebi, veri dı�
 
 ## Ekranlar
 Tasarlanacak (`design/ekranlar/isletme-uygulamasi/`, açık + koyu). Adlar taslaktır, tuvalde kesinleşir:
-- **Parça 1 (tasarlandı):** Giris (Kayıt bağlantısı eklendi), Kayit, GirisKod (kayıtta kod adımı olarak da kullanılır), MainKurulum (Bugün'deki kurulum kartı), IsletmeBilgileri, CalismaSaatleri, CalismaSaatleriAralik (aralık menüsü), OzelGunEkle, OzelGunEkleOzelSaat, Hizmetler, HizmetlerBos, HizmetSablon, HizmetEkle, KategoriEkle, Personel, PersonelBos, PersonelEkle, PersonelDetay, IzinEkle, RezervasyonSayfasi (galeri bu ekranda), KaporaIban, RandevuKurallari, Profil (Menü sekmesi). Sekme çubuğundaki Profil sekmesi Menü oldu (ikon `menu`); Bugün, Takvim, Müşteriler ve Bildirimler görüntüleri buna göre güncellendi.
+- **Parça 1 (tasarlandı):** Giris (Kayıt bağlantısı eklendi), Kayit, GirisKod (kayıtta kod adımı olarak da kullanılır), MainKurulum (Bugün'deki kurulum kartı), IsletmeBilgileri, CalismaSaatleri, CalismaSaatleriAralik (aralık menüsü), OzelGunEkle, OzelGunEkleOzelSaat, Hizmetler, HizmetlerBos, HizmetSablon, HizmetEkle, HizmetEkleAsama, HizmetEkleKapora (menüler), AsamaEkle, KategoriEkle, Personel, PersonelBos, PersonelEkle, PersonelDetay, IzinEkle, RezervasyonSayfasi (galeri bu ekranda), KaporaIban, RandevuKurallari, Profil (Menü sekmesi). Sekme çubuğundaki Profil sekmesi Menü oldu (ikon `menu`); Bugün, Takvim, Müşteriler ve Bildirimler görüntüleri buna göre güncellendi.
 - **Parça 2:** KaporaOnay (Kaporasız onayla), RandevuDetay (Salon iade etti), OdemeAl (sadakat, hediye çeki), Kasa, KasaBos, GunKapat, Paketler, PaketlerBos, PaketOlustur, PaketSat, PaketSeansGeriVer, PaketDevret, HediyeCekleri, HediyeCekiSat, MusteriKarti (sekmeler), MusteriSms, MusterilerTekrar, Bekleme, BeklemeBos, Degerlendirmeler, DegerlendirmeYanit.
 - **Parça 3:** MainSahip (Bugün'de sahip özeti), Raporlar, RaporlarBos, Abonelik, HavaleBildir, Kontor, KontorAl, BildirimAyarlariMarka, Sadakat, PersonelYetkileri, PanelGerekli (webde kalan işler notu).
 

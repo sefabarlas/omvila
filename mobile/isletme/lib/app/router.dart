@@ -23,6 +23,7 @@ import 'package:omvila_isletme/features/profile/presentation/settings_screen.dar
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
@@ -130,6 +131,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.serviceTemplates,
         builder: (_, _) => const ServiceTemplatesScreen(),
+      ),
+      GoRoute(
+        path: Routes.serviceNew,
+        builder: (_, _) => const ServiceEditScreen(),
+      ),
+      GoRoute(
+        path: Routes.serviceEditPattern,
+        builder: (_, state) =>
+            ServiceEditScreen(serviceId: state.pathParameters['serviceId']),
       ),
       GoRoute(
         path: Routes.commission,
