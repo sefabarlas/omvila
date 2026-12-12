@@ -101,7 +101,8 @@ function ReturnForm({
   );
   const methods = [...new Set(sale.payments.map((p) => p.method))];
   const method = methods.length === 1 && methods[0] ? methodLabels[methods[0]] : null;
-  const branchName = session.branches.find((b) => b.id === sale.branchId)?.name ?? '';
+  const branchName = session.branches.find((b) => b.id === sale.branchId)?.name;
+  const stockLabel = branchName ? `${branchName} stoku` : 'Şube stoğu';
   const stocks = useQueries({
     queries: chosen.map((l) => ({
       ...productQuery(api, l.productId, sale.branchId),
@@ -268,11 +269,7 @@ function ReturnForm({
                     const stock = stocks[i]?.data?.stockQuantity;
                     return stock === undefined ? null : (
                       <div key={line.id} className={styles.summaryLine}>
-                        <dt>
-                          {chosen.length > 1
-                            ? `${line.name} · ${branchName} stoku`
-                            : `${branchName} stoku`}
-                        </dt>
+                        <dt>{chosen.length > 1 ? `${line.name} · ${stockLabel}` : stockLabel}</dt>
                         <dd>{`${String(stock)} → ${units(stock + (picked[line.id] ?? 0))}`}</dd>
                       </div>
                     );

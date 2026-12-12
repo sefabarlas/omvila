@@ -15,6 +15,7 @@ import { loyaltyDemo } from './loyalty-demo';
 import { customersDemo, demoCustomerId } from './customers-demo';
 import { newAppointmentDemo } from './new-appointment-demo';
 import { packagesDemo } from './packages-demo';
+import { productRoutes, productsDemo } from './products-demo';
 import { queuesDemo } from './queues-demo';
 import { myCommissionDemo, reportsDemo } from './reports-demo';
 import { reviewsDemo } from './reviews-demo';
@@ -526,6 +527,149 @@ const screens: ScreenCase[] = [
           .getByRole('table', { name: 'Günün tahsilatları' })
           .getByText('Hediye çeki satışı · 7K4M-Q2PX'),
       ).toBeVisible(),
+  },
+  // Dilim 11 (C3 ürün satışı ve stok): Urunler, UrunlerBos, UrunEkle, UrunDetay, StokHareketi, StokSayimi, UrunSat,
+  // OdemeAlUrun, KasaUrun, UrunIade.
+  {
+    path: '/kasa/urunler',
+    name: 'Urunler',
+    heading: 'Ürünler',
+    setup: productsDemo,
+    act: (page) =>
+      expect(
+        page.getByRole('table', { name: 'Ürünler' }).getByText('Nem maskesi 200 ml'),
+      ).toBeVisible(),
+  },
+  {
+    path: '/kasa/urunler',
+    name: 'UrunlerBos',
+    heading: 'Ürünler',
+    setup: (page) => productsDemo(page, { empty: true }),
+    act: (page) => expect(page.getByText('Henüz ürün yok')).toBeVisible(),
+  },
+  {
+    path: '/kasa/urunler',
+    name: 'UrunEkle',
+    heading: 'Ürünler',
+    setup: productsDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Ürün ekle' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Ürün ekle' });
+      await dialog.getByLabel('Ürün adı').fill('Onarıcı saç kremi 250 ml');
+      await dialog.getByLabel('Ürün markası (isteğe bağlı)').fill('Saflora');
+      await dialog.getByLabel('Satış fiyatı').fill('440');
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa/urunler',
+    name: 'UrunDetay',
+    heading: 'Ürünler',
+    setup: productsDemo,
+    act: async (page) => {
+      await page.getByRole('table', { name: 'Ürünler' }).getByText('Nem maskesi 200 ml').click();
+      await expect(
+        page.getByRole('dialog').getByText('Tedarikçi teslimatı', { exact: false }),
+      ).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa/urunler',
+    name: 'StokHareketi',
+    heading: 'Ürünler',
+    setup: productsDemo,
+    act: async (page) => {
+      await page.getByRole('table', { name: 'Ürünler' }).getByText('Nem maskesi 200 ml').click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Stok girişi' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Stok hareketi' });
+      await dialog.getByLabel('Adet').fill('12');
+      await dialog.getByLabel('Not (isteğe bağlı)').fill('Tedarikçi teslimatı');
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa/urunler/sayim',
+    name: 'StokSayimi',
+    heading: 'Stok sayımı',
+    setup: productsDemo,
+    act: async (page) => {
+      await page.getByLabel('Onarıcı şampuan 250 ml sayılan adet').fill('15');
+      await page.getByLabel('Nem maskesi 200 ml sayılan adet').fill('1');
+      await page.getByLabel('Mor şampuan 300 ml sayılan adet').fill('4');
+      await expect(page.getByRole('button', { name: 'Sayımı kaydet' })).toBeEnabled();
+      await page.getByLabel('Mor şampuan 300 ml sayılan adet').blur();
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa/urunler',
+    name: 'UrunSat',
+    heading: 'Ürünler',
+    setup: productsDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Ürün sat' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Ürün sat' });
+      const search = dialog.getByLabel('Ürün adı veya barkodla ekle');
+      await search.fill('Onarıcı');
+      await dialog.getByRole('button', { name: /^Onarıcı şampuan 250 ml/ }).click();
+      await dialog.getByRole('button', { name: 'Onarıcı şampuan 250 ml adedini artır' }).click();
+      await search.fill('Argan');
+      await dialog.getByRole('button', { name: /^Argan bakım yağı 100 ml/ }).click();
+      await expect(dialog.getByText(/Stokta görünmüyor/)).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/takvim',
+    name: 'OdemeAlUrun',
+    heading: 'Takvim',
+    setup: async (page) => {
+      await checkoutDemo(page);
+      await productRoutes(page);
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: /^Selin Öztürk/ }).click();
+      await page.getByRole('button', { name: 'Tamamla ve ödeme al' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Tamamla ve ödeme al' });
+      await dialog.getByRole('button', { name: 'Ürün ekle' }).click();
+      await dialog.getByLabel('Ürün adı veya barkodla ekle').fill('Onarıcı');
+      await dialog.getByRole('button', { name: /^Onarıcı şampuan 250 ml/ }).click();
+      await dialog.getByText('Kart', { exact: true }).click();
+      await expect(dialog.getByLabel('Tutar')).toHaveValue('1.660');
+      await settle(page);
+    },
+  },
+  {
+    path: '/kasa',
+    name: 'KasaUrun',
+    heading: 'Kasa',
+    setup: (page) => cashDemo(page, { products: true }),
+    act: (page) =>
+      expect(
+        page
+          .getByRole('table', { name: 'Günün tahsilatları' })
+          .getByText('Ürün satışı · El kremi 75 ml ×2'),
+      ).toBeVisible(),
+  },
+  {
+    path: '/kasa',
+    name: 'UrunIade',
+    heading: 'Kasa',
+    setup: async (page) => {
+      await cashDemo(page, { products: true });
+      await productRoutes(page);
+    },
+    act: async (page) => {
+      await page
+        .getByRole('table', { name: 'Günün tahsilatları' })
+        .getByText(/Onarıcı şampuan 250 ml ×1/)
+        .click();
+      const dialog = page.getByRole('dialog', { name: 'Ürün iadesi' });
+      await dialog.getByLabel('İade nedeni').fill('Saçına uymadı');
+      await expect(dialog.getByText(/15 → 16 adet/)).toBeVisible();
+      await settle(page);
+    },
   },
   {
     path: '/kasa',

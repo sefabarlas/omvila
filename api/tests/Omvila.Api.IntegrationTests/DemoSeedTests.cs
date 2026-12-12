@@ -237,6 +237,44 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await CountAsync($"SELECT count(*) FROM sales.gift_voucher_redemptions WHERE brand_id = {Brand}")).ShouldBe(1);
     }
 
+    [Fact]
+    public async Task Seed_AddsProductsStockAndSales()
+    {
+        (await SeedAsync(reset: false)).Code.ShouldBe(0);
+        var token = (await _api.SignInAsync("+905550000001")).Body.GetProperty("accessToken").GetString()!;
+        var kadikoy = (Guid)(await ScalarAsync($"SELECT id FROM tenancy.branches WHERE brand_id = {Brand} AND name = 'Kadıköy'"))!;
+
+        // dilim-11 § Demo verisi: 8 ürün (biri azalan, biri tükenen, biri arşivde), iki şubede stok, bir sayım; bu ay üç satış.
+        var page = (await _api.GetAsync($"/api/v1/manage/products?branchId={kadikoy}", token)).Body;
+        var summary = page.GetProperty("summary");
+        summary.GetProperty("activeCount").GetInt32().ShouldBe(7);
+        summary.GetProperty("lowStockCount").GetInt32().ShouldBe(1);
+        summary.GetProperty("outOfStockCount").GetInt32().ShouldBe(1);
+        summary.GetProperty("lastCountedUtc").ValueKind.ShouldBe(System.Text.Json.JsonValueKind.String);
+        var stock = page.GetProperty("items").EnumerateArray()
+            .ToDictionary(p => p.GetProperty("name").GetString()!, p => (Quantity: p.GetProperty("stockQuantity").GetInt32(), Status: p.GetProperty("stockStatus").GetString()), StringComparer.Ordinal);
+        stock["Onarıcı şampuan 250 ml"].ShouldBe((15, "InStock"), "16 giriş − Selin Öztürk'ün randevusunda 1");
+        stock["Argan bakım yağı 100 ml"].ShouldBe((0, "Out"));
+        stock["Mor şampuan 300 ml"].ShouldBe((3, "Low"), "sayımda 1 eksik");
+        stock["El kremi 75 ml"].ShouldBe((18, "InStock"), "randevusuz satış ×2");
+        stock["Nem maskesi 200 ml"].ShouldBe((8, "InStock"), "satış ×2, iade ×1 stoka");
+        (await CountAsync($"SELECT count(*) FROM sales.products WHERE brand_id = {Brand} AND NOT is_active")).ShouldBe(1);
+        (await CountAsync($"SELECT count(DISTINCT branch_id) FROM sales.product_stock_movements WHERE brand_id = {Brand}")).ShouldBe(2);
+        (await CountAsync($"SELECT count(*) FROM sales.stock_counts WHERE brand_id = {Brand}")).ShouldBe(1);
+
+        (await CountAsync($"SELECT count(*) FROM sales.product_sales WHERE brand_id = {Brand}")).ShouldBe(3);
+        (await CountAsync($"SELECT count(*) FROM sales.product_sales WHERE brand_id = {Brand} AND appointment_id IS NOT NULL")).ShouldBe(1);
+        (await CountAsync($"SELECT count(*) FROM sales.product_sales WHERE brand_id = {Brand} AND status = 'PartiallyReturned'")).ShouldBe(1);
+        (await CountAsync($"SELECT count(*) FROM sales.product_returns WHERE brand_id = {Brand}")).ShouldBe(1);
+
+        // Bugünün kasasında randevusuz satış ve satıra tıklayınca açılan satış.
+        var day = (await _api.GetAsync($"/api/v1/manage/cash?branchId={kadikoy}", token)).Body;
+        var walkIn = day.GetProperty("payments").EnumerateArray().Single(p => string.Equals(p.GetProperty("purpose").GetString(), "ProductSale", StringComparison.Ordinal));
+        walkIn.GetProperty("productSummary").GetString().ShouldBe("El kremi 75 ml ×2");
+        var sale = (await _api.GetAsync($"/api/v1/manage/product-sales/{walkIn.GetProperty("productSaleId").GetString()}", token)).Body;
+        sale.GetProperty("sellerName").GetString().ShouldBe("Mert Demir");
+    }
+
     private async Task<System.Text.Json.JsonElement> CardAsync(string token, string fullName)
     {
         var card = (Guid)(await ScalarAsync(
