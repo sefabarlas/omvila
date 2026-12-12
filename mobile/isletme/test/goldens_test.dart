@@ -24,6 +24,9 @@ import 'package:omvila_isletme/features/notifications/data/notification_reposito
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
+import 'package:omvila_isletme/features/reviews/data/review_repository.dart';
+import 'package:omvila_isletme/features/reviews/presentation/review_reply_sheet.dart';
+import 'package:omvila_isletme/features/reviews/presentation/reviews_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
@@ -38,6 +41,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 import 'helpers/appointment_fixtures.dart';
 import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
+import 'helpers/review_fixtures.dart';
 import 'helpers/screen_golden.dart';
 import 'helpers/waitlist_fixtures.dart';
 
@@ -408,6 +412,28 @@ void main() {
             SlotSearchResult.fromJson(waitlistSlotsJson(d)).slots.single,
         ],
       ),
+    ),
+  );
+
+  screenGoldenTest(
+    'Değerlendirmeler',
+    fileName: 'degerlendirmeler',
+    overrides: [
+      ...base(),
+      reviewsProvider.overrideWith(
+        (ref, q) => ReviewPage.fromJson(reviewPageJson()),
+      ),
+    ],
+    builder: (_) => const ReviewsScreen(),
+  );
+
+  screenGoldenTest(
+    'Değerlendirmeyi yanıtla',
+    fileName: 'degerlendirme_yanit',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      ReviewReplySheet(review: ReviewView.fromJson(reviewJson())),
     ),
   );
 

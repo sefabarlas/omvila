@@ -69,6 +69,9 @@ abstract final class Routes {
   /// Bekleme listesi (Menü › İşletme).
   static const waitlist = '/profil/bekleme';
 
+  /// Değerlendirmeler (Menü › İşletme).
+  static const reviews = '/profil/degerlendirmeler';
+
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 
