@@ -49,6 +49,17 @@ class WaitlistActions {
     ),
   );
 
+  /// "Listeye ekle" (BeklemeEkle); müşteriye bildirim gitmez.
+  Future<WaitlistEntryView> add(
+    ManageWaitlistCreate body, {
+    required String key,
+  }) => _call(
+    () => _waitlist.manageAddToWaitlist(
+      idempotencyKey: key,
+      manageWaitlistCreate: body,
+    ),
+  );
+
   /// "Teklifi geri al": kişi listede kalır, bildirim gitmez.
   Future<WaitlistEntryView> withdraw(WaitlistEntryView e) => _call(
     () => _waitlist.manageWithdrawWaitlistOffer(
@@ -117,3 +128,36 @@ String oldestLabel(String joinedDate, String today) {
 /// Personelin ilk adı ("Alya"); tercih yoksa "Fark etmez".
 String staffFirstName(String? fullName) =>
     fullName == null ? 'Fark etmez' : fullName.split(' ').first;
+
+/// "Günler" çipi (BeklemeEkle).
+enum WaitlistDays {
+  /// Gün tercihi yok.
+  any,
+
+  /// Hafta içi günler.
+  weekdays,
+
+  /// Cumartesiler.
+  saturday,
+}
+
+/// Bakılan gün sayısı (sözleşmede `dates` en çok 14).
+const waitlistDaySpan = 14;
+
+/// Seçili gün çiplerinden yerel günler: önümüzdeki iki haftada hafta içi
+/// ve/veya cumartesiler; "Herhangi bir gün" boş liste.
+List<String> waitlistDates(Set<WaitlistDays> days, String today) {
+  if (days.isEmpty || days.contains(WaitlistDays.any)) {
+    return const [];
+  }
+
+  return [
+    for (var i = 0; i < waitlistDaySpan; i++)
+      if (_matches(days, parseLocalDate(addDays(today, i)).weekday))
+        addDays(today, i),
+  ];
+}
+
+bool _matches(Set<WaitlistDays> days, int weekday) =>
+    (days.contains(WaitlistDays.weekdays) && weekday <= DateTime.friday) ||
+    (days.contains(WaitlistDays.saturday) && weekday == DateTime.saturday);

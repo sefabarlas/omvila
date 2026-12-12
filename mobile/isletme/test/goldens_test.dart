@@ -29,6 +29,7 @@ import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
 import 'package:omvila_isletme/features/waitlist/data/waitlist_repository.dart';
+import 'package:omvila_isletme/features/waitlist/presentation/waitlist_add_sheet.dart';
 import 'package:omvila_isletme/features/waitlist/presentation/waitlist_offer_sheet.dart';
 import 'package:omvila_isletme/features/waitlist/presentation/waitlist_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -358,6 +359,35 @@ void main() {
     fileName: 'bekleme_bos',
     overrides: waitlistOverrides(waitlistJson(empty: true)),
     builder: (_) => const WaitlistScreen(),
+  );
+
+  screenGoldenTest(
+    'Listeye ekle',
+    fileName: 'bekleme_ekle',
+    overrides: [
+      ...base(),
+      servicesProvider.overrideWith(
+        (ref, id) => [
+          for (final s in servicesJson()['items']! as List<Object?>)
+            Service.fromJson(s! as Map<String, dynamic>),
+        ],
+      ),
+      staffProvider.overrideWith(
+        (ref, id) => [
+          for (final s in staffJson()['items']! as List<Object?>)
+            StaffSummary.fromJson(s! as Map<String, dynamic>),
+        ],
+      ),
+    ],
+    builder: (context) => sheet(
+      context,
+      WaitlistAddSheet(
+        branchId: branchId,
+        customer: CustomerSummary.fromJson(
+          (customersJson()['items']! as List).single! as Map<String, dynamic>,
+        ),
+      ),
+    ),
   );
 
   screenGoldenTest(
