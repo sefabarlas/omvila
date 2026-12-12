@@ -90,6 +90,24 @@ abstract final class Routes {
   /// Personel ekle (PersonelEkle).
   static const staffNew = '/profil/personel/yeni';
 
+  /// Personel detayı (PersonelDetay).
+  static const staffDetailPattern = '/profil/personel/:staffId';
+
+  /// Personel detayı yolu.
+  static String staffDetail(String id) => '/profil/personel/$id';
+
+  /// Kişinin saatleri (PersonelSaatleri).
+  static const staffHoursPattern = '/profil/personel/:staffId/saatler';
+
+  /// Kişinin saatleri yolu.
+  static String staffHours(String id) => '/profil/personel/$id/saatler';
+
+  /// Verdiği hizmetler (PersonelHizmetler).
+  static const staffServicesPattern = '/profil/personel/:staffId/hizmetler';
+
+  /// Verdiği hizmetler yolu.
+  static String staffServices(String id) => '/profil/personel/$id/hizmetler';
+
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
 

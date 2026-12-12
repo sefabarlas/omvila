@@ -743,3 +743,113 @@ Map<String, Object?> teamOverviewJson() => {
     ],
   },
 };
+
+/// Mert'in kaydı (manageGetStaff): Saç kesimi ve Fön (Fön'de özel süre ve
+/// prim), Salı–Perşembe 10:00–19:00, Cumartesi 09:00–18:00.
+Map<String, Object?> mertDetailJson({
+  String role = 'Staff',
+  bool online = true,
+}) => {
+  ..._member(
+    teamIds.mert,
+    'Mert Demir',
+    role,
+    title: 'Berber',
+    color: '#D85E40',
+    online: online,
+  ),
+  'phoneMasked': '0538 *** ** 05',
+  'serviceCommissionPercent': 22,
+  'saleCommissionPercent': 10,
+  'services': [
+    {'serviceId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8101'},
+    {
+      'serviceId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8102',
+      'durationOverrideMinutes': 40,
+      'surcharge': _money(5000),
+      'commissionPercentOverride': 30,
+    },
+  ],
+  'workingHours': [
+    {
+      'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+      'hours': {
+        'version': 'W/"h4"',
+        'days': [
+          for (final d in [2, 3, 4])
+            {
+              'dayOfWeek': d,
+              'intervals': [
+                {'start': '10:00', 'end': '19:00'},
+              ],
+            },
+          {
+            'dayOfWeek': 6,
+            'intervals': [
+              {'start': '09:00', 'end': '18:00'},
+            ],
+          },
+        ],
+      },
+    },
+  ],
+  'version': 'W/"s9"',
+};
+
+/// Mert'in yaklaşan izni (manageListTimeOff): 24–26 Aralık yıllık izin.
+Map<String, Object?> mertTimeOffJson() => {
+  'items': [
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5f01',
+      'staffId': teamIds.mert,
+      'type': 'Leave',
+      'startUtc': '2026-12-23T21:00:00Z',
+      'endUtc': '2026-12-26T21:00:00Z',
+      'isAllDay': true,
+    },
+  ],
+};
+
+Map<String, Object?> _mertBlock(
+  String appointment,
+  String item,
+  String start,
+  String end, {
+  String status = 'Confirmed',
+}) => {
+  'appointmentId': appointment,
+  'itemId': item,
+  'staffId': teamIds.mert,
+  'startUtc': start,
+  'endUtc': end,
+  'status': status,
+  'displayStatus': status,
+  'customerName': 'Derya Şahin',
+  'serviceName': 'Saç kesimi',
+  'isRecurring': false,
+  'segments': <Object?>[],
+};
+
+/// 25 Kasım takvimi (izin uyarısı): iki kalemli bir randevu 13:00–14:00,
+/// bir randevu 17:00, iptal edilmiş bir randevu.
+Map<String, Object?> mertCalendarJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'timeZone': 'Europe/Istanbul',
+  'from': '2026-11-25',
+  'to': '2026-11-25',
+  'staff': <Object?>[],
+  'days': <Object?>[],
+  'timeOffs': <Object?>[],
+  'appointments': [
+    _mertBlock('a1', 'i1', '2026-11-25T10:00:00Z', '2026-11-25T10:30:00Z'),
+    _mertBlock('a1', 'i2', '2026-11-25T10:30:00Z', '2026-11-25T11:00:00Z'),
+    _mertBlock('a2', 'i3', '2026-11-25T14:00:00Z', '2026-11-25T15:00:00Z'),
+    _mertBlock(
+      'a3',
+      'i4',
+      '2026-11-25T11:00:00Z',
+      '2026-11-25T12:00:00Z',
+      status: 'Cancelled',
+    ),
+  ],
+};

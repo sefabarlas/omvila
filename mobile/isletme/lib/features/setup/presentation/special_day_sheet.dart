@@ -136,7 +136,7 @@ class _SpecialDayState extends ConsumerState<SpecialDaySheet> {
     Widget picker(String label, String? value, VoidCallback onTap) => Expanded(
       child: LabeledField(
         label: label,
-        child: _PickerField(value: value, label: label, onTap: onTap),
+        child: PickerField(value: value, label: label, onTap: onTap),
       ),
     );
 
@@ -222,11 +222,22 @@ class _Error extends StatelessWidget {
 }
 
 /// Dokununca seçici açan alan ("1 Ocak 2027", "10:00").
-class _PickerField extends StatelessWidget {
-  const new({required this.value, required this.label, required this.onTap});
+class PickerField extends StatelessWidget {
+  /// Alan.
+  const new({
+    required this.value,
+    required this.label,
+    required this.onTap,
+    super.key,
+  });
 
+  /// Seçili değer; yoksa "Seçin".
   final String? value;
+
+  /// Ekran okuyucu etiketi.
   final String label;
+
+  /// Seçiciyi açar.
   final VoidCallback onTap;
 
   @override

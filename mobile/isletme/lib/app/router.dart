@@ -26,8 +26,11 @@ import 'package:omvila_isletme/features/setup/presentation/business_info_screen.
 import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_detail_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_hours_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_new_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_services_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -132,6 +135,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.services, builder: (_, _) => const ServicesScreen()),
       GoRoute(path: Routes.staff, builder: (_, _) => const StaffScreen()),
       GoRoute(path: Routes.staffNew, builder: (_, _) => const StaffNewScreen()),
+      GoRoute(
+        path: Routes.staffDetailPattern,
+        builder: (_, state) =>
+            StaffDetailScreen(staffId: state.pathParameters['staffId']!),
+      ),
+      GoRoute(
+        path: Routes.staffHoursPattern,
+        builder: (_, state) =>
+            StaffHoursScreen(staffId: state.pathParameters['staffId']!),
+      ),
+      GoRoute(
+        path: Routes.staffServicesPattern,
+        builder: (_, state) =>
+            StaffServicesScreen(staffId: state.pathParameters['staffId']!),
+      ),
       GoRoute(
         path: Routes.serviceTemplates,
         builder: (_, _) => const ServiceTemplatesScreen(),

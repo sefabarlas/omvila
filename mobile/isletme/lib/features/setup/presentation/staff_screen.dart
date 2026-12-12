@@ -156,11 +156,22 @@ class _StaffCard extends StatelessWidget {
     final r = context.omvilaRenkler;
     final line = staffStatsLine(stats);
     return SurfaceCard(
+      onTap: () => context.push(Routes.staffDetail(staff.id)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: OmvilaBosluk.bosluk2 + 2,
         children: [
-          _PersonRow(name: staff.fullName, subtitle: staffSubtitle(staff)),
+          Row(
+            children: [
+              Expanded(
+                child: _PersonRow(
+                  name: staff.fullName,
+                  subtitle: staffSubtitle(staff),
+                ),
+              ),
+              Icon(LucideIcons.chevronRight, size: 20, color: r.metinIkincil),
+            ],
+          ),
           Row(
             spacing: OmvilaBosluk.bosluk2,
             children: [
