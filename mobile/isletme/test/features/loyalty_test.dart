@@ -30,11 +30,7 @@ void main() {
         }, status: 404)
         ..reply('GET', path, program ?? loyaltyProgramJson())
         ..reply('GET', '/api/v1/manage/services', catalogServicesJson())
-        ..reply(
-          'GET',
-          '/api/v1/manage/service-categories',
-          categoriesJson(),
-        ),
+        ..reply('GET', '/api/v1/manage/service-categories', categoriesJson()),
     );
     await tap(tester, find.text(row));
     return h;
