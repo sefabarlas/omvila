@@ -125,11 +125,12 @@ public sealed class DataExportAndRetentionTests(PostgresFixture db) : IAsyncLife
             $"SELECT count(*) FROM platform.audit_logs WHERE action = 'View' AND entity_type = 'DataExport' AND entity_id = '{exportId}' AND changes->>'via' = 'EmailLink'"))
             .ShouldBe(1L, "her indirme denetime yazılır");
         var files = Unzip(download.Body);
-        files.Keys.Order(StringComparer.Ordinal).ShouldBe(["musteriler.csv", "odemeler.csv", "randevular.csv"]);
+        files.Keys.Order(StringComparer.Ordinal).ShouldBe(["musteriler.csv", "odemeler.csv", "randevular.csv", "urun-satislari.csv"]);
         files["musteriler.csv"].ShouldContain("Selin Öztürk");
         files["musteriler.csv"].ShouldContain("0555 000 44 18");
         files["musteriler.csv"].ShouldNotContain("Okan Yıldız", Case.Sensitive, "başka markanın verisi");
         files["randevular.csv"].ShouldStartWith("Randevu kimliği;");
+        files["urun-satislari.csv"].ShouldStartWith("Satış kimliği;");
         files["odemeler.csv"].ShouldStartWith("Ödeme kimliği;");
 
         // Yeni istek açılabilir (hazır istek açık sayılmaz); bozuk ve süresi dolan bağlantı 404.

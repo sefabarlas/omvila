@@ -162,11 +162,16 @@ internal sealed class CashDays(SalesDbContext db, ITenantQueries tenants, Paymen
                 closing.ClosedUtc));
     }
 
+    /// <summary>O gün işaretlenen nakit iadeler: tahsilatın tek seferlik iadesi (W3) ve ürün iadelerinin nakit payı (C3).</summary>
     private async Task<long> CashRefundedAsync(Guid brandId, Guid branchId, Instant start, Instant end, CancellationToken ct) =>
         await db.Payments.AsNoTracking()
             .Where(p => p.BrandId == brandId && p.BranchId == branchId && p.Method == PaymentMethod.Cash
                 && p.RefundedUtc != null && p.RefundedUtc >= start && p.RefundedUtc < end)
-            .SumAsync(p => p.RefundedAmountMinor, ct);
+            .SumAsync(p => p.RefundedAmountMinor, ct)
+        + await (from f in db.ProductReturnRefunds.AsNoTracking()
+                 join r in db.ProductReturns.AsNoTracking() on f.ProductReturnId equals r.Id
+                 where r.BrandId == brandId && r.BranchId == branchId && f.Method == PaymentMethod.Cash && r.ReturnedUtc >= start && r.ReturnedUtc < end
+                 select f.AmountMinor).SumAsync(ct);
 
     private async Task<DateTimeZone?> ZoneAsync(Guid brandId, Guid branchId, BranchScope scope, CancellationToken ct)
     {

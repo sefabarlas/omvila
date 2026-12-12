@@ -35,6 +35,22 @@ internal sealed class SalesDbContext(DbContextOptions<SalesDbContext> options) :
 
     public DbSet<GiftVoucherRedemption> GiftVoucherRedemptions => Set<GiftVoucherRedemption>();
 
+    public DbSet<Product> Products => Set<Product>();
+
+    public DbSet<ProductStockMovement> ProductStockMovements => Set<ProductStockMovement>();
+
+    public DbSet<StockCount> StockCounts => Set<StockCount>();
+
+    public DbSet<StockCountLine> StockCountLines => Set<StockCountLine>();
+
+    public DbSet<ProductSale> ProductSales => Set<ProductSale>();
+
+    public DbSet<ProductSaleLine> ProductSaleLines => Set<ProductSaleLine>();
+
+    public DbSet<ProductReturn> ProductReturns => Set<ProductReturn>();
+
+    public DbSet<ProductReturnRefund> ProductReturnRefunds => Set<ProductReturnRefund>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);
