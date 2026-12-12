@@ -1,6 +1,7 @@
 import type { components } from '@omvila/api-client-ts';
 import { addDays, localDateTimeToUtc } from '@omvila/ui-web/time';
 import type { ManageSession } from '@/app/api';
+import { productPriceMinor } from './fake-products';
 import { customersFixture } from './fake-customers';
 
 // Sahte takvim ve randevu uçları (manageGetCalendar, manageGetAppointment, durum eylemleri, sürükle-bırak, "Yalnızca
@@ -840,7 +841,12 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
         const detail = toDetail(stored);
         const expected =
           detail.amountDue.amountMinor -
-          ((body.packageRedemptions?.length ?? 0) + (body.loyaltyRewardRedemption ? 1 : 0)) * 45000;
+          ((body.packageRedemptions?.length ?? 0) + (body.loyaltyRewardRedemption ? 1 : 0)) *
+            45000 +
+          (body.productLines ?? []).reduce(
+            (sum, l) => sum + productPriceMinor(l.productId) * l.quantity,
+            0,
+          );
         if (options.completeError === 'gift_voucher_unavailable') {
           return json(409, {
             code: 'gift_voucher_unavailable',
