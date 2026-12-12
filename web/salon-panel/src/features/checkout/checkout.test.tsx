@@ -7,6 +7,7 @@ import { ownerPermissions, sessionFixture } from '../../test/fake-api';
 import type { FakeApiOptions } from '../../test/fake-api';
 import { appointmentIds } from '../../test/fake-calendar';
 import { giftVoucherIds } from '../../test/fake-gift-vouchers';
+import { productIds } from '../../test/fake-products';
 import { renderApp } from '../../test/render-app';
 import type { CustomerPackage } from './api';
 import {
@@ -240,6 +241,33 @@ describe('tamamla ve ödeme al (OdemeAl)', () => {
     expect(within(paid).getByText(/^Kart · /)).toBeTruthy();
     expect(within(paid).getByText('450 ₺')).toBeTruthy();
     expect(within(drawer).queryByRole('button', { name: 'Tamamla ve ödeme al' })).toBeNull();
+  });
+
+  it('Ürünler (OdemeAlUrun): ürün alınacağa eklenir, tutar izler; productLines ve satan personel gider', async () => {
+    const { calls, modal } = await openCheckout({ loyalty: { unconfigured: true } });
+    const section = within(modal).getByRole('region', { name: 'Ürünler' });
+    await userEvent.click(within(section).getByRole('button', { name: 'Ürün ekle' }));
+    await userEvent.type(within(section).getByLabelText('Ürün adı veya barkodla ekle'), 'şampuan');
+    await userEvent.click(
+      await within(section).findByRole('button', { name: /Onarıcı şampuan 250 ml/ }),
+    );
+    await userEvent.click(
+      within(section).getByRole('button', { name: 'Onarıcı şampuan 250 ml adedini artır' }),
+    );
+    const total = within(modal).getByText('Alınacak').nextElementSibling;
+    expect(total?.textContent).toBe('1.290\u00a0₺');
+    expect(within(modal).getByLabelText<HTMLInputElement>('Tutar').value).toBe('1.290');
+    expect(within(modal).getByText(/ürün stoktan düşer/)).toBeTruthy();
+    await userEvent.click(within(modal).getByRole('button', { name: 'Tamamla ve kaydet' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Tamamla ve ödeme al' })).toBeNull();
+    });
+    const body = calls[`${selinPath}/complete`]?.[0] as Record<string, unknown>;
+    expect(body.payments).toEqual([
+      { method: 'Cash', amount: { amountMinor: 129000, currency: 'TRY' } },
+    ]);
+    expect(body.productLines).toEqual([{ productId: productIds.shampoo, quantity: 2 }]);
+    expect(typeof body.productSellerStaffId).toBe('string');
   });
 
   it('ikinci ödeme: kalan önerilir; toplam tutmazsa gönderilmez; en çok üç satır', async () => {

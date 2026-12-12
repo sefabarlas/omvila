@@ -16,9 +16,19 @@ export function serviceList(names: readonly string[]): string {
 
 /**
  * "Kalem" kolonu: kapora → "Kapora · 14:30 randevusu"; randevu → "Boya ve fön" (kaporadan sonra kalan tutarsa
- * "· kalan"); paket satışı → "Fön paketi · 5 seans"; çek satışı → "Hediye çeki satışı · 7K4M-Q2PX".
+ * "· kalan"); paket satışı → "Fön paketi · 5 seans"; çek satışı → "Hediye çeki satışı · 7K4M-Q2PX"; ürün satışı →
+ * "Ürün satışı · El kremi 75 ml ×2"; randevuda ürün de satıldıysa sonuna "+ Onarıcı şampuan ×1" (KasaUrun).
  */
 export function paymentItemLabel(payment: PaymentView, timeZone: string): string {
+  if (payment.purpose === 'ProductSale') {
+    return payment.productSummary ? `Ürün satışı · ${payment.productSummary}` : 'Ürün satışı';
+  }
+
+  const label = baseItemLabel(payment, timeZone);
+  return payment.productSummary ? `${label} + ${payment.productSummary}` : label;
+}
+
+function baseItemLabel(payment: PaymentView, timeZone: string): string {
   if (payment.purpose === 'GiftVoucher') {
     return payment.giftVoucherCode
       ? `Hediye çeki satışı · ${payment.giftVoucherCode}`
