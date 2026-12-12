@@ -15,6 +15,9 @@ import 'package:omvila_isletme/features/auth/presentation/signup_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_screen.dart';
 import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
+import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
+import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
+import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
@@ -29,6 +32,7 @@ import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import 'helpers/appointment_fixtures.dart';
+import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
 import 'helpers/screen_golden.dart';
 
@@ -294,6 +298,41 @@ void main() {
       context,
       DepositRefundSheet(
         appointment: AppointmentDetail.fromJson(cancelledDepositJson()),
+      ),
+    ),
+  );
+
+  List<Override> cashOverrides(Map<String, Object?> json) => [
+    ...base(),
+    cashDayProvider.overrideWith((ref, key) => CashDay.fromJson(json)),
+  ];
+
+  screenGoldenTest(
+    'Kasa',
+    fileName: 'kasa',
+    overrides: cashOverrides(cashDayJson()),
+    builder: (_) => const CashScreen(),
+  );
+
+  screenGoldenTest(
+    'Kasa boş',
+    fileName: 'kasa_bos',
+    overrides: cashOverrides(emptyCashDayJson()),
+    builder: (_) => const CashScreen(),
+  );
+
+  screenGoldenTest(
+    'Günü kapat',
+    fileName: 'gun_kapat',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      CashCloseSheet(
+        day: CashDay.fromJson(cashDayJson()),
+        dayKey: (
+          branchId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+          date: '2026-11-25',
+        ),
       ),
     ),
   );
