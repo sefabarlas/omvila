@@ -42,6 +42,8 @@ internal static class RolePermissions
         (Permissions.Payment.Collect, All, Branch, null),
         (Permissions.Cash.Close, All, Branch, null),
         (Permissions.Package.Sell, All, Branch, null),
+        // Stok şube başınadır; yönetici yalnız kendi şubesinin stoğunu yazar (C3).
+        (Permissions.Stock.Manage, All, Branch, null),
         // Sadakat kartı marka geneli olduğu için yönetici her kartı düzeltir (dilim-08, C6).
         (Permissions.Loyalty.Adjust, All, All, null),
         (Permissions.Report.View, All, Branch, null),
@@ -51,6 +53,8 @@ internal static class RolePermissions
         // Yönetici yalnız kendi şubesinin fiyat ve uygunluğunu düzenler (belgedeki ***).
         (Permissions.Service.Manage, All, Branch, null),
         (Permissions.Package.Manage, All, null, null),
+        // Katalog ve fiyat marka geneli (C3).
+        (Permissions.Product.Manage, All, null, null),
         (Permissions.Staff.Manage, All, Branch, null),
         (Permissions.TimeOff.Request, All, All, Own),
         (Permissions.Settings.Manage, All, null, null),

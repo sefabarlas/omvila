@@ -72,6 +72,12 @@ class PaymentView {
      this.giftVoucherId,
 
      this.giftVoucherCode,
+
+     this.productSaleId,
+
+     this.productSummary,
+
+     this.productAmount,
   });
 
   @JsonKey(
@@ -364,6 +370,45 @@ class PaymentView {
 
 
 
+      /// Tahsilatın (bir kısmı) tahsis edildiği ürün satışı (C3); satıra tıklayınca UrunIade
+  @JsonKey(
+    
+    name: r'productSaleId',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? productSaleId;
+
+
+
+      /// Ürün satırları özeti
+  @JsonKey(
+    
+    name: r'productSummary',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? productSummary;
+
+
+
+      /// Randevu satırında ürün satışına tahsis edilen pay; yalnız productSaleId doluysa bulunur
+  @JsonKey(
+    
+    name: r'productAmount',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final Money? productAmount;
+
+
+
 
 
     @override
@@ -390,7 +435,10 @@ class PaymentView {
       other.packageSessionCount == packageSessionCount &&
       other.recordedAfterDayClose == recordedAfterDayClose &&
       other.giftVoucherId == giftVoucherId &&
-      other.giftVoucherCode == giftVoucherCode;
+      other.giftVoucherCode == giftVoucherCode &&
+      other.productSaleId == productSaleId &&
+      other.productSummary == productSummary &&
+      other.productAmount == productAmount;
 
     @override
     int get hashCode =>
@@ -416,7 +464,10 @@ class PaymentView {
         (packageSessionCount == null ? 0 : packageSessionCount.hashCode) +
         recordedAfterDayClose.hashCode +
         (giftVoucherId == null ? 0 : giftVoucherId.hashCode) +
-        (giftVoucherCode == null ? 0 : giftVoucherCode.hashCode);
+        (giftVoucherCode == null ? 0 : giftVoucherCode.hashCode) +
+        (productSaleId == null ? 0 : productSaleId.hashCode) +
+        (productSummary == null ? 0 : productSummary.hashCode) +
+        productAmount.hashCode;
 
   factory PaymentView.fromJson(Map<String, dynamic> json) => _$PaymentViewFromJson(json);
 

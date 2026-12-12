@@ -45,6 +45,8 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.giftVoucherUnavailable:
       'Bu hediye çeki kullanılamıyor. Çekin bakiyesini ve son gününü '
       'kontrol edin.',
+  ErrorCode.productUnavailable:
+      'Bu ürün satışta değil. Ürünü arşivden çıkarın veya listeden kaldırın.',
   ErrorCode.cashDayAlreadyClosed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',
   ErrorCode.outsideWorkingHours: 'Seçilen saat çalışma saatleri dışında.',
   ErrorCode.staffOnTimeOff: 'Personel bu saatte izinli.',

@@ -107,6 +107,20 @@ public static class Permissions
         public const string Manage = "package.manage";
     }
 
+    /// <summary>Ürün (C3).</summary>
+    public static class Product
+    {
+        /// <summary>Ürün tanımı: ekleme, düzenleme, arşivleme.</summary>
+        public const string Manage = "product.manage";
+    }
+
+    /// <summary>Stok (C3).</summary>
+    public static class Stock
+    {
+        /// <summary>Stok girişi, stoktan düşme, stok sayımı.</summary>
+        public const string Manage = "stock.manage";
+    }
+
     /// <summary>Sadakat kartı (C6).</summary>
     public static class Loyalty
     {
