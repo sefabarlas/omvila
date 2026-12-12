@@ -8,4 +8,7 @@ internal enum AllocationTargetType
 
     /// <summary>Hediye çeki satışı (C4).</summary>
     GiftVoucher,
+
+    /// <summary>Ürün satışı (C3).</summary>
+    ProductSale,
 }
