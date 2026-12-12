@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/industries.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
+import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -59,6 +61,8 @@ class OnboardingView extends ConsumerWidget {
             branch: branch,
             industry: industry,
             bookingUrl: bookingUrl,
+            onWorkingHours: () => context.push(Routes.workingHours),
+            onServices: () => context.push(Routes.services),
             onShare: bookingUrl == null
                 ? null
                 : () async {
@@ -140,6 +144,8 @@ _StepView _stepView(
   required IndustryCode? industry,
   required String? bookingUrl,
   required VoidCallback? onShare,
+  required VoidCallback onWorkingHours,
+  required VoidCallback onServices,
 }) => switch (key) {
   OnboardingChecklistStepsInnerKeyEnum.businessCreated => (
     title: 'İşletmenizi oluşturun',
@@ -149,14 +155,14 @@ _StepView _stepView(
   OnboardingChecklistStepsInnerKeyEnum.workingHours => (
     title: 'Çalışma saatlerinizi girin',
     detail: [?branch, '2 dk'].join(' · '),
-    onTap: null,
+    onTap: onWorkingHours,
   ),
   OnboardingChecklistStepsInnerKeyEnum.services => (
     title: 'Hizmetlerinizi ekleyin',
     detail: industry == null || industryLabels[industry] == null
         ? 'Türünüz için hazır liste önerdik · 5 dk'
         : '${industryLabels[industry]} için hazır liste önerdik · 5 dk',
-    onTap: null,
+    onTap: onServices,
   ),
   OnboardingChecklistStepsInnerKeyEnum.staff => (
     title: 'Ekibinizi ekleyin',

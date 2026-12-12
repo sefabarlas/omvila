@@ -111,4 +111,33 @@ void main() {
     expect(find.text('Hoş geldiniz'), findsNothing);
     expect(h.api.to('GET', onboardingPath), isEmpty);
   });
+
+  testWidgets('çalışma saatleri adımı Çalışma saatleri ekranını açar', (
+    tester,
+  ) async {
+    const branch =
+        '/api/v1/manage/branches/0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01';
+    final h = open();
+    h.api
+      ..reply('GET', branch, branchJson())
+      ..reply('GET', '$branch/working-hours', weeklyHoursJson())
+      ..reply('GET', '$branch/overrides', {'items': <Object?>[]});
+    await h.pumpApp(tester);
+    await tester.tap(find.text('Çalışma saatlerinizi girin'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kadıköy · İstanbul (UTC+3)'), findsOneWidget);
+  });
+
+  testWidgets('hizmetler adımı boş Hizmetler ekranını açar', (tester) async {
+    final h = open(done: 2);
+    h.api
+      ..reply('GET', '/api/v1/manage/services', {'items': <Object?>[]})
+      ..reply('GET', '/api/v1/manage/service-categories', {
+        'items': <Object?>[],
+      });
+    await h.pumpApp(tester);
+    await tester.tap(find.text('Kuaför için hazır liste önerdik · 5 dk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Henüz hizmet yok'), findsOneWidget);
+  });
 }

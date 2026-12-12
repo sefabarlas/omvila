@@ -66,6 +66,24 @@ abstract final class Routes {
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 
+  /// Çalışma saatleri ve özel günler (CalismaSaatleri).
+  static const workingHours = '/profil/calisma-saatleri';
+
+  /// Hizmetler (Hizmetler, HizmetlerBos).
+  static const services = '/profil/hizmetler';
+
+  /// Hizmet ekle (HizmetEkle).
+  static const serviceNew = '/profil/hizmetler/yeni';
+
+  /// Hizmeti düzenle (HizmetEkle).
+  static const serviceEditPattern = '/profil/hizmetler/:serviceId';
+
+  /// Hizmeti düzenle yolu.
+  static String serviceEdit(String id) => '/profil/hizmetler/$id';
+
+  /// Hazır liste (HizmetSablon).
+  static const serviceTemplates = '/profil/hizmetler/hazir-liste';
+
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
 
