@@ -44,56 +44,15 @@ class SettingsScreen extends ConsumerWidget {
               style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk5),
-            SurfaceCard(
-              padding: const EdgeInsets.symmetric(
-                vertical: OmvilaBosluk.bosluk1,
-              ),
-              child: InkWell(
-                onTap: () => context.push(Routes.notificationSettings),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: OmvilaBosluk.bosluk4,
-                    vertical: OmvilaBosluk.bosluk3,
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 38,
-                        height: 38,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: r.zeminIkincil,
-                          borderRadius: BorderRadius.circular(
-                            OmvilaKose.koseSm,
-                          ),
-                        ),
-                        child: Icon(LucideIcons.bell, size: 18, color: r.metin),
-                      ),
-                      const SizedBox(width: OmvilaBosluk.bosluk3),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Bildirim ayarları',
-                              style: OmvilaYazi.govdeGuclu.copyWith(
-                                color: r.metin,
-                              ),
-                            ),
-                            Text(
-                              'Telefonunuza gelen bildirimler',
-                              style: OmvilaYazi.aciklama.copyWith(
-                                color: r.metinIkincil,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(LucideIcons.chevronRight, size: 18, color: r.metin),
-                    ],
-                  ),
+            MenuGroup(
+              items: [
+                MenuItem(
+                  icon: LucideIcons.bell,
+                  title: 'Bildirim ayarları',
+                  subtitle: 'Telefonunuza gelen bildirimler',
+                  onTap: () => context.push(Routes.notificationSettings),
                 ),
-              ),
+              ],
             ),
             if (session != null && session.can('settings.manage')) ...[
               const SizedBox(height: OmvilaBosluk.bosluk5),

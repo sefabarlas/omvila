@@ -58,7 +58,9 @@ public sealed class ProductEndpointTests(PostgresFixture db) : IAsyncLifetime
         (await CreateAsync("Saç maskesi", 0, null, 0)).Body.GetProperty("errors").GetProperty("price")[0].GetString().ShouldBe("out_of_range");
         (await CreateAsync("Saç maskesi", 38000, _kadikoy, 10000)).Body.GetProperty("errors").GetProperty("initialStock.quantity")[0].GetString()
             .ShouldBe("out_of_range");
-        (await _api.ScalarAsync<long>("SELECT count(*) FROM sales.products")).ShouldBe(1);
+        (await _api.ScalarAsync<long>(
+                $"SELECT count(*) FROM sales.products WHERE brand_id = (SELECT brand_id FROM sales.products WHERE id = '{Guid.Parse(id)}')"))
+            .ShouldBe(1, "bu markada tek ürün");
     }
 
     [Fact]
