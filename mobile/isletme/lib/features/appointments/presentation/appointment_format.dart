@@ -107,6 +107,14 @@ bool depositAwaited(AppointmentDetail a) {
           status == DepositStatus.customerReported);
 }
 
+/// Kapora alınmış ve randevu kapanmış (iptal, gelmedi, tamamlandı):
+/// "Salon iade etti" sunulur. Personel iade edemez (izin, T-162).
+bool depositRefundable(AppointmentDetail a) =>
+    a.deposit?.status == DepositStatus.received &&
+    (a.status == AppointmentStatus.cancelled ||
+        a.status == AppointmentStatus.noShow ||
+        a.status == AppointmentStatus.completed);
+
 /// Toplam kartındaki kapora değeri: "200 ₺ · havale ile alındı".
 String? depositValue(AppointmentDetail a) {
   final d = a.deposit;
