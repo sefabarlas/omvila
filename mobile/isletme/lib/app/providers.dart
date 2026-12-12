@@ -16,6 +16,20 @@ const apiUrl = String.fromEnvironment(
 /// Mobil istemci: yenileme jetonu gövdede döner.
 const clientType = 'mobile';
 
+/// Yürürlükteki OMVILA aydınlatma metni sürümü (sureler-ve-ayarlar.md
+/// PrivacyNoticeVersion); kayıtta gönderilir, sunucu yürürlüktekiyle
+/// karşılaştırır. Metin değişince birlikte güncellenir;
+/// `scripts/check_legal_versions.py` eşleşmeyi denetler (T-156).
+const privacyNoticeVersion = '2026-12-03';
+
+/// Kayıt ekranındaki kullanım koşulları (tanıtım sitesinde yayımlanan metin).
+final Uri termsOfUseUri = Uri.parse(
+  'https://omvila.com.tr/yasal/kullanim-kosullari/',
+);
+
+/// Kayıt ekranındaki OMVILA aydınlatma metni.
+final Uri privacyNoticeUri = Uri.parse('https://omvila.com.tr/yasal/kvkk/');
+
 /// "Şimdi" yalnız buradan (AGENTS.md § 5).
 final clockProvider = Provider<Clock>((ref) => const SystemClock());
 

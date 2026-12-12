@@ -20,6 +20,7 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 | A5 | SMS sağlayıcısı ön hazırlığı: iki adayın karşılaştırması, adaptörün ayar arkasında yazılması | Hesap açılınca yalnız anahtar girilsin (T-03) | Sağlayıcı seçimi; deneme hesap açılınca | O | Bitti: sağlayıcı Verimor (ürün sahibi kararı 10 Ara 2026), adaptör `Sms:Provider=Verimor` arkasında (T-03); hesap ve OMVILA başlığı şirket kuruluşundan sonra (D1) |
 | A6 | iOS: TestFlight ve APNs | Apple bireysel hesap şimdi açılabilir (T-134) | Ürün sahibinin Apple hesabı | K | Sürüyor (T-134 (5)) |
 | A7 | Salon sahipleriyle prototip testi (3–4 salon, birkaç müşteri) | Ürünün en büyük bilinmeyeni; Faz B ve C'nin sırasını belirler | Test sunucusu ve demo verisi (hazır) | — | Öneri |
+| A8 | **Salon yönetimi OMVILA İşletme'de** ([Dilim 10 taslağı](../dilimler/dilim-10-isletme-uygulamasi-yonetim.md)): telefonla kayıt ve kurulum, ardından kasa, paket ve müşteri işleri, en son sahip işleri (rapor, abonelik, kontör) | Çoğu salonda bilgisayar yok, işletmeler telefonla çalışıyor. Bugün kayıt, kurulum ve yönetim yalnız panelde ve panel telefona uygun değil (en dar kırılım 899 px), yani bilgisayarı olmayan salon hesap açamıyor | Tasarım; yeni uç yok. Parça 1 (kayıt ve kurulum) canlıya çıkıştan önce önerilir (S-32) | B | Onaylandı (11 Ara 2026, S-29…S-32); Parça 1 tasarımı hazır, uygulama sırada |
 
 ## Faz B: v1 sonrası ilk iyileştirmeler
 
