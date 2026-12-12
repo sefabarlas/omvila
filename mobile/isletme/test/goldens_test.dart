@@ -292,6 +292,26 @@ void main() {
   );
 
   screenGoldenTest(
+    'Ödeme al: hediye çeki',
+    fileName: 'odeme_al_hediye_ceki',
+    overrides: detailOverrides(checkedInJson()),
+    builder: (context) => sheet(
+      context,
+      CheckoutSheet(
+        appointment: AppointmentDetail.fromJson(checkedInJson()),
+        initialVoucher: GiftVoucherSummary.fromJson(
+          voucherJson(
+            id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fd002',
+            code: 'R8TD-3HWN',
+            amountMinor: 150000,
+            expiresOn: '2027-11-18',
+          ),
+        ),
+      ),
+    ),
+  );
+
+  screenGoldenTest(
     'Kapora onayı',
     fileName: 'kapora_onay',
     overrides: base(),

@@ -123,3 +123,24 @@ Future<GiftVoucherDetail> sellGiftVoucher(
     giftVoucherSaleRequest: body,
   ),
 );
+
+/// Kasada kodla çek (her durumdaki çek döner; bilinmeyen kod 404).
+Future<GiftVoucherSummary> lookupGiftVoucher(OmvilaApi api, String code) =>
+    _call(() => api.getManageSalesApi().manageLookupGiftVoucher(code: code));
+
+/// Çek ödemede kullanılamıyorsa nedeni; kullanılabilirse null.
+String? voucherUnusable(GiftVoucherSummary v, String today) {
+  if (v.status != GiftVoucherStatus.active) {
+    return switch (v.status) {
+      GiftVoucherStatus.redeemed => 'Bu çekin bakiyesi kullanıldı.',
+      GiftVoucherStatus.cancelled => 'Bu çek iptal edildi.',
+      _ => 'Bu çekin son günü geçti.',
+    };
+  }
+
+  if (localDateOf(v.expiresOn).compareTo(today) < 0) {
+    return 'Bu çekin son günü geçti.';
+  }
+
+  return v.balance.amountMinor <= 0 ? 'Bu çekin bakiyesi kullanıldı.' : null;
+}

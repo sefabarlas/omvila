@@ -6,7 +6,9 @@ import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
 import 'package:omvila_isletme/features/appointments/presentation/checkout.dart';
+import 'package:omvila_isletme/features/appointments/presentation/voucher_payment.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -34,10 +36,14 @@ String _input(int amountMinor) {
 /// true döner.
 class CheckoutSheet extends ConsumerStatefulWidget {
   /// Alt sayfa.
-  const new({required this.appointment, super.key});
+  const new({required this.appointment, this.initialVoucher, super.key});
 
   /// CheckedIn randevu.
   final AppointmentDetail appointment;
+
+  /// "Hediye çeki" seçili ve kodu bulunmuş başlar (golden).
+  @visibleForTesting
+  final GiftVoucherSummary? initialVoucher;
 
   @override
   ConsumerState<CheckoutSheet> createState() => _CheckoutSheetState();
@@ -48,6 +54,9 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     _Row(CollectedPaymentMethod.cash, widget.appointment.amountDue.amountMinor),
   ];
   bool _usePackage = false;
+
+  /// "Hediye çeki" seçiliyse çek satırı; ek ödemeler [_rows]'ta.
+  VoucherEntry? _voucher;
   bool _busy = false;
   String? _error;
   String _key = newIdempotencyKey();
@@ -55,7 +64,19 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   AppointmentDetail get _a => widget.appointment;
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.initialVoucher case final v?) {
+      _chooseVoucher();
+      _voucher!
+        ..voucher = v
+        ..code.text = v.displayCode;
+    }
+  }
+
+  @override
   void dispose() {
+    _voucher?.dispose();
     for (final row in _rows) {
       row.amount.dispose();
     }
@@ -90,10 +111,34 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       ..add(_Row(method, amountMinor));
   }
 
+  void _chooseVoucher() {
+    setState(() {
+      _error = null;
+      _usePackage = false;
+      _voucher ??= VoucherEntry(_a.amountDue.amountMinor)
+        ..addListener(() => setState(() {}));
+      for (final row in _rows) {
+        row.amount.dispose();
+      }
+
+      _rows.clear();
+    });
+  }
+
   void _choose(CollectedPaymentMethod? method, List<RedemptionMatch> matches) {
     setState(() {
       _error = null;
-      if (method == null) {
+      if (_voucher case final voucher?) {
+        voucher.dispose();
+        _voucher = null;
+        _usePackage = method == null;
+        _resetRows(
+          method ?? CollectedPaymentMethod.cash,
+          method == null
+              ? amountToCollect(_a, matches)
+              : _a.amountDue.amountMinor,
+        );
+      } else if (method == null) {
         _usePackage = true;
         _resetRows(CollectedPaymentMethod.cash, amountToCollect(_a, matches));
       } else if (_usePackage) {
@@ -107,7 +152,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   void _addRow(int due) {
     final entered = _rows.fold(
-      0,
+      _voucher?.amountMinor ?? 0,
       (sum, r) => sum + (parseMoneyInput(r.amount.text) ?? 0),
     );
     setState(() {
@@ -119,14 +164,23 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   Future<void> _submit(int due, List<RedemptionMatch> redemptions) async {
     final currency = _a.total.currency;
     final payments = <CompletionPayment>[];
+    final voucher = _voucher;
     if (due > 0) {
+      if (voucher?.validate() case final problem?) {
+        setState(() => _error = problem);
+        return;
+      }
+
       final amounts = [for (final r in _rows) parseMoneyInput(r.amount.text)];
       if (amounts.any((m) => m == null || m <= 0)) {
         setState(() => _error = 'Her ödeme için tutarı girin, ör. 450.');
         return;
       }
 
-      final total = amounts.fold(0, (sum, m) => sum + m!);
+      final total = amounts.fold(
+        voucher?.amountMinor ?? 0,
+        (sum, m) => sum + m!,
+      );
       if (total != due) {
         setState(
           () => _error =
@@ -163,6 +217,17 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
               packageRedemptions: redemptions.isEmpty
                   ? null
                   : [for (final r in redemptions) r.request],
+              giftVoucherRedemptions: voucher == null || due == 0
+                  ? null
+                  : [
+                      GiftVoucherRedemptionRequest(
+                        giftVoucherId: voucher.voucher!.id,
+                        amount: Money(
+                          amountMinor: voucher.amountMinor!,
+                          currency: currency,
+                        ),
+                      ),
+                    ],
             ),
           );
       messenger.showSnackBar(
@@ -189,6 +254,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                     'kontrol edin.'
               : errorMessage(e.code),
         );
+      } else if (e.code == 'gift_voucher_unavailable') {
+        setState(() => _error = errorMessage(e.code));
       } else if (e.code == 'package_session_unavailable') {
         setState(() {
           _error = errorMessage(e.code);
@@ -219,6 +286,11 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     final deposit = depositHeld(_a);
     final status = RandevuDurumu.fromDisplayStatus(_a.displayStatus);
     final error = _error;
+    final voucher = _voucher;
+    final canVoucher =
+        ref.watch(authControllerProvider).value?.can('payment.collect') ??
+        false;
+    final today = branchToday(ref.watch(clockProvider), _a.timeZone);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -276,7 +348,10 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
               for (final m in collectedMethods)
                 SelectChip(
                   label: methodLabel(m),
-                  selected: !_usePackage && _rows.first.method == m,
+                  selected:
+                      !_usePackage &&
+                      voucher == null &&
+                      _rows.first.method == m,
                   onTap: _busy ? null : () => _choose(m, matches),
                 ),
               if (matches.isNotEmpty)
@@ -286,24 +361,44 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                   selected: _usePackage,
                   onTap: _busy ? null : () => _choose(null, matches),
                 ),
+              if (canVoucher && due > 0)
+                SelectChip(
+                  label: 'Hediye çeki',
+                  selected: voucher != null,
+                  onTap: _busy ? null : _chooseVoucher,
+                ),
             ],
           ),
         ],
-        if (due > 0 && (_rows.length > 1 || _usePackage)) ...[
+        if (due > 0 && voucher != null) ...[
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          VoucherFields(
+            entry: voucher,
+            onCode: (text) => voucher.onCode(
+              text,
+              (code) => lookupGiftVoucher(ref.read(apiProvider), code),
+              today,
+            ),
+            onAmount: (_) => setState(() {}),
+          ),
+        ],
+        if (due > 0 &&
+            (_rows.length > 1 || _usePackage || voucher != null)) ...[
           const SizedBox(height: OmvilaBosluk.bosluk3),
           for (var i = 0; i < _rows.length; i++)
             _PaymentRowField(
               index: i,
               row: _rows[i],
               // Paket seçiliyken kalan tutarın yöntemi bu satırda seçilir.
-              showMethods: i > 0 || _usePackage,
+              showMethods: i > 0 || _usePackage || voucher != null,
               onMethod: (m) => setState(() => _rows[i].method = m),
-              onRemove: i == 0
+              onRemove: i == 0 && voucher == null
                   ? null
                   : () => setState(() => _rows.removeAt(i).amount.dispose()),
             ),
         ],
-        if (due > 0 && _rows.length < maxPaymentRows)
+        if (due > 0 &&
+            _rows.length + (voucher == null ? 0 : 1) < maxPaymentRows)
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
@@ -329,13 +424,20 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
         ],
         const SizedBox(height: OmvilaBosluk.bosluk3),
         Text(
-          'Tamamlanınca personelin primi hak edilir. Uygulama ödeme almaz, '
-          'yalnız salonda alınan ödemeyi kaydeder.',
+          voucher != null
+              ? 'Çekle ödenen tutar bugünkü tahsilata girmez; çek satıldığı '
+                    'gün tahsil edildi.'
+              : 'Tamamlanınca personelin primi hak edilir. Uygulama ödeme '
+                    'almaz, yalnız salonda alınan ödemeyi kaydeder.',
           style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         OmvilaButon(
-          etiket: due > 0 ? '${formatMoney(due)} al ve tamamla' : 'Tamamla',
+          etiket: voucher != null && _rows.isEmpty && due > 0
+              ? 'Çekle öde ve tamamla'
+              : due > 0
+              ? '${formatMoney(due)} al ve tamamla'
+              : 'Tamamla',
           tamGenislik: true,
           boyut: OmvilaButonBoyutu.lg,
           yukleniyor: _busy,
