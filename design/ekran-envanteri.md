@@ -262,7 +262,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MusteriKartiYeni](ekranlar/isletme-uygulamasi/MusteriKartiYeni.png) | Yeni müşteri kartı | 5 | manageGetCustomer | ✓ |
 | [Bildirimler](ekranlar/isletme-uygulamasi/Bildirimler.png) | Bildirimler | 5 | manageListInAppNotifications | ✓ |
 | [BildirimlerBos](ekranlar/isletme-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
-| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Menü sekmesi: profil + primim; İşletme, Kurulum, Hesap bölümleri (S-30) | 5 / 10 | manageGetSession, manageGetCommissionReport | ✓ |
+| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Menü sekmesi: profil + primim; İşletme, Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli dahil) bölümleri (S-30) | 5 / 10 | manageGetSession, manageGetCommissionReport | ✓ |
 | [Profilim](ekranlar/isletme-uygulamasi/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [FotografKirp](ekranlar/isletme-uygulamasi/FotografKirp.png) | Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince) | B2 | manageUploadStaffPhoto | ✓ |
 | [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
@@ -327,6 +327,19 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [BeklemeSaatOner](ekranlar/isletme-uygulamasi/BeklemeSaatOner.png) | Bekleme: saat öner (alt sayfa) | 10 | manageOfferSlot | ✓ |
 | [Degerlendirmeler](ekranlar/isletme-uygulamasi/Degerlendirmeler.png) | Değerlendirmeler: liste ve süzgeç | 10 | manageListReviews | ✓ |
 | [DegerlendirmeYanit](ekranlar/isletme-uygulamasi/DegerlendirmeYanit.png) | Değerlendirmeyi yanıtla (alt sayfa) | 10 | manageReplyReview | ✓ |
+| [MainSahip](ekranlar/isletme-uygulamasi/MainSahip.png) | Bugün, işletme sahibi: ciro, doluluk, Dikkat isteyenler (report.view) | 10 | manageGetToday, manageGetOverview | ✓ |
+| [Raporlar](ekranlar/isletme-uygulamasi/Raporlar.png) | Raporlar ve prim: dönem, hak edilen gelir, tahsilat, gelmedi, online pay, günlük tahsilat, personel primi | 10 | manageGetReportOverview, manageGetCommissionReport | ✓ |
+| [RaporlarBos](ekranlar/isletme-uygulamasi/RaporlarBos.png) | Raporlar: veri yok | 10 | — | ✓ |
+| [Abonelik](ekranlar/isletme-uygulamasi/Abonelik.png) | Abonelik ve fatura: plan, şube, personel, faturalar (PDF paylaş), havale bilgisi | 10 | manageGetSubscription, manageListInvoices, manageGetInvoicePdf | ✓ |
+| [HavaleBildir](ekranlar/isletme-uygulamasi/HavaleBildir.png) | Havaleyi bildir (alt sayfa): gönderen adı, dekont | 10 | manageNotifyTransfer | ✓ |
+| [Kontor](ekranlar/isletme-uygulamasi/Kontor.png) | SMS ve kontör: bakiye, bu ay gönderilen, gönderen adı | 10 | manageGetSmsOverview | ✓ |
+| [KontorAl](ekranlar/isletme-uygulamasi/KontorAl.png) | Kontör al (alt sayfa): paket seçimi | 10 | manageListCreditPackages | ✓ |
+| [KontorAlHavale](ekranlar/isletme-uygulamasi/KontorAlHavale.png) | Kontör al: havale bilgisi (alt sayfa) | 10 | managePurchaseCredits | ✓ |
+| [GonderenAdi](ekranlar/isletme-uygulamasi/GonderenAdi.png) | Gönderen adı başvurusu (alt sayfa) | 10 | manageRequestSmsSender | ✓ |
+| [BildirimAyarlariMarka](ekranlar/isletme-uygulamasi/BildirimAyarlariMarka.png) | Müşteri bildirimleri: hatırlatma zamanları, değerlendirme daveti, haftalık özet, şablon listesi | 10 | manageGetNotificationSettings, manageUpdateNotificationSettings | ✓ |
+| [Sadakat](ekranlar/isletme-uygulamasi/Sadakat.png) | Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme | 10 | manageGetLoyaltyProgram, manageUpdateLoyaltyProgram | ✓ |
+| [PersonelYetkileri](ekranlar/isletme-uygulamasi/PersonelYetkileri.png) | Personele ek yetkiler: kendi randevusunu iptal, kapora işaretleme | 10 | manageGetStaffPermissionSettings, manageUpdateStaffPermissionSettings | ✓ |
+| [PanelGerekli](ekranlar/isletme-uygulamasi/PanelGerekli.png) | Salon panelinden yapılır (alt sayfa): webde kalan işler, panel bağlantısı (S-31) | 10 | — | ✓ |
 
 ## Bildirim ve dağıtım
 
