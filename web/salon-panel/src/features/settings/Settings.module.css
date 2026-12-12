@@ -708,3 +708,15 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Telefon (salon-paneli/TelefonAyarlarSube): ayar bölümleri tek satırda yana kaydırılır. */
+@media (width <= 599px) {
+  .navList {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .navLink {
+    white-space: nowrap;
+  }
+}

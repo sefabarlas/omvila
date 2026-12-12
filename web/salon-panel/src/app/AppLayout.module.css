@@ -35,3 +35,90 @@
 .skip:focus {
   transform: none;
 }
+
+/* Telefon şeridi (salon-paneli/TelefonMenu): yalnız 599 px ve altında. */
+.mobileBar {
+  display: none;
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--kose-md);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--odak-sidebar);
+  outline-offset: 1px;
+}
+
+.emblem {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.branchName {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--sidebar-metin);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scrim {
+  display: none;
+}
+
+@media (width <= 599px) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .mobileBar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    gap: var(--bosluk-2);
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--ustbar-yukseklik);
+    padding: 0 var(--bosluk-3) 0 var(--bosluk-1-5);
+    background: var(--sidebar-zemin);
+    color: var(--sidebar-metin-aktif);
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar.open {
+    position: fixed;
+    top: var(--ustbar-yukseklik);
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: block;
+    height: auto;
+    box-shadow: var(--golge-lg);
+  }
+
+  .scrim {
+    position: fixed;
+    inset: var(--ustbar-yukseklik) 0 0;
+    z-index: 35;
+    display: block;
+    background: var(--ust-katman);
+  }
+}

@@ -55,7 +55,10 @@ export interface SidebarProps {
   label?: string;
 }
 
-/** Panelin ana menüsü. 1199 px altında ikon şeridine daralır; daralmış öğe adı ipucu ve ekran okuyucuda kalır. */
+/**
+ * Panelin ana menüsü. 600–1199 px arasında ikon şeridine daralır; daralmış öğe adı ipucu ve ekran okuyucuda kalır.
+ * 599 px ve altında uygulama menüyü çekmecede tam genişlikte gösterir (salon-paneli/TelefonMenu).
+ */
 export function Sidebar({
   groups,
   active,
