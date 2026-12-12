@@ -249,7 +249,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [TakvimKapali](ekranlar/isletme-uygulamasi/TakvimKapali.png) | Kapalı gün | 5 | — | ✓ |
 | [RandevuDetay](ekranlar/isletme-uygulamasi/RandevuDetay.png) | Randevu detayı | 5 | manageGetAppointment | ✓ |
 | [RandevuIslem](ekranlar/isletme-uygulamasi/RandevuIslem.png) | Randevu işlemleri alt sayfası | 5 | manageRescheduleAppointment, manageCancelAppointment | ✓ |
-| [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? | 5 (4) | manageMarkDepositReceived, manageRemindDeposit | ✓ |
+| [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? (Kaporasız onayla, Dilim 10) | 5 (4) | manageMarkDepositReceived, manageRemindDeposit, manageApproveAppointment | ✓ |
 | [OdemeAl](ekranlar/isletme-uygulamasi/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
 | [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu (B4: "Kapora iste") | 5 | manageSearchSlots, manageCreateAppointment, manageGetBrandSettings | ✓ |
 | [Sira](ekranlar/isletme-uygulamasi/Sira.png) | Kapıda sıra | 5 | manageListWalkIns | ✓ |
@@ -258,7 +258,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Musteriler](ekranlar/isletme-uygulamasi/Musteriler.png) | Müşteriler | 5 | manageListCustomers | ✓ |
 | [MusterilerAramaYok](ekranlar/isletme-uygulamasi/MusterilerAramaYok.png) | Arama sonucu yok | 5 | — | ✓ |
 | [MusterilerBos](ekranlar/isletme-uygulamasi/MusterilerBos.png) | Müşteri yok | 5 | — | ✓ |
-| [MusteriKarti](ekranlar/isletme-uygulamasi/MusteriKarti.png) | Müşteri kartı | 5 | manageGetCustomer | ✓ |
+| [MusteriKarti](ekranlar/isletme-uygulamasi/MusteriKarti.png) | Müşteri kartı (sadakat kartı, sekmeler: Dilim 10) | 5 | manageGetCustomer, manageGetCustomerLoyaltyCard | ✓ |
 | [MusteriKartiYeni](ekranlar/isletme-uygulamasi/MusteriKartiYeni.png) | Yeni müşteri kartı | 5 | manageGetCustomer | ✓ |
 | [Bildirimler](ekranlar/isletme-uygulamasi/Bildirimler.png) | Bildirimler | 5 | manageListInAppNotifications | ✓ |
 | [BildirimlerBos](ekranlar/isletme-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
@@ -299,6 +299,34 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [PersonelPasif](ekranlar/isletme-uygulamasi/PersonelPasif.png) | Personel: pasifleştir onayı | 10 | manageUpdateStaff | ✓ |
 | [RezervasyonGaleriFoto](ekranlar/isletme-uygulamasi/RezervasyonGaleriFoto.png) | Rezervasyon sayfası: galeri fotoğrafı (sola, sağa taşı, kaldır; alt sayfa) | 10 | manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
 | [GaleriKirp](ekranlar/isletme-uygulamasi/GaleriKirp.png) | Rezervasyon sayfası: galeri fotoğrafını 4:3 kırpma (galeriden seçince) | 10 | manageAddBrandGalleryPhoto | ✓ |
+| [RandevuDetayIade](ekranlar/isletme-uygulamasi/RandevuDetayIade.png) | Randevu: kapora alınmış iptal randevu, Salon iade etti | 10 | manageGetAppointment | ✓ |
+| [KaporaIade](ekranlar/isletme-uygulamasi/KaporaIade.png) | Salon iade etti: iade tutarı ve not (alt sayfa) | 10 | manageMarkDepositRefunded | ✓ |
+| [OdemeAlHediye](ekranlar/isletme-uygulamasi/OdemeAlHediye.png) | Tamamla ve ödeme al: sadakat hediyesi | 10 | manageCompleteAppointment, manageGetCustomerLoyaltyCard | ✓ |
+| [OdemeAlHediyeCeki](ekranlar/isletme-uygulamasi/OdemeAlHediyeCeki.png) | Tamamla ve ödeme al: hediye çekiyle ödeme | 10 | manageCompleteAppointment, manageLookupGiftVoucher | ✓ |
+| [Kasa](ekranlar/isletme-uygulamasi/Kasa.png) | Kasa: günün tahsilatları, yöntem kartları | 10 | manageGetCashDay | ✓ |
+| [KasaBos](ekranlar/isletme-uygulamasi/KasaBos.png) | Kasa: tahsilat yok | 10 | manageGetCashDay | ✓ |
+| [GunKapat](ekranlar/isletme-uygulamasi/GunKapat.png) | Günü kapat: kasa sayımı (alt sayfa) | 10 | manageCloseCashDay | ✓ |
+| [Paketler](ekranlar/isletme-uygulamasi/Paketler.png) | Paket tanımları | 10 | manageListPackages | ✓ |
+| [PaketlerBos](ekranlar/isletme-uygulamasi/PaketlerBos.png) | Paketler: tanım yok | 10 | manageListPackages | ✓ |
+| [PaketOlustur](ekranlar/isletme-uygulamasi/PaketOlustur.png) | Paket oluştur ve düzenle | 10 | manageCreatePackage, manageUpdatePackage | ✓ |
+| [PaketSat](ekranlar/isletme-uygulamasi/PaketSat.png) | Müşteriye paket sat | 10 | manageSellPackage | ✓ |
+| [PaketSeansGeriVer](ekranlar/isletme-uygulamasi/PaketSeansGeriVer.png) | Seans geri ver (alt sayfa) | 10 | manageRestorePackageSession | ✓ |
+| [PaketDevret](ekranlar/isletme-uygulamasi/PaketDevret.png) | Paketi devret (alt sayfa) | 10 | manageTransferCustomerPackage | ✓ |
+| [HediyeCekleri](ekranlar/isletme-uygulamasi/HediyeCekleri.png) | Hediye çekleri: liste, süzgeç, kod arama | 10 | manageListGiftVouchers | ✓ |
+| [HediyeCekiSat](ekranlar/isletme-uygulamasi/HediyeCekiSat.png) | Hediye çeki sat | 10 | manageSellGiftVoucher | ✓ |
+| [MusteriKartiPaketler](ekranlar/isletme-uygulamasi/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 10 | manageListCustomerPackages | ✓ |
+| [MusteriKartiOdemeler](ekranlar/isletme-uygulamasi/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 10 | manageListCustomerPayments | ✓ |
+| [MusteriKartiDegerlendirmeler](ekranlar/isletme-uygulamasi/MusteriKartiDegerlendirmeler.png) | Müşteri kartı: Değerlendirmeler sekmesi | 10 | manageListCustomerReviews | ✓ |
+| [SadakatDuzelt](ekranlar/isletme-uygulamasi/SadakatDuzelt.png) | Damgayı düzelt (alt sayfa) | 10 | manageAdjustCustomerLoyaltyCard | ✓ |
+| [MusteriSms](ekranlar/isletme-uygulamasi/MusteriSms.png) | Müşteriye SMS: şablon seçimi (alt sayfa) | 10 | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
+| [MusterilerTekrar](ekranlar/isletme-uygulamasi/MusterilerTekrar.png) | Müşteriler › Tekrar zamanı: Ara, Arandı | 10 | manageListRebookDueCustomers, manageMarkCustomerCalled | ✓ |
+| [MusterilerTekrarBos](ekranlar/isletme-uygulamasi/MusterilerTekrarBos.png) | Müşteriler › Tekrar zamanı: aranacak yok | 10 | manageListRebookDueCustomers | ✓ |
+| [Bekleme](ekranlar/isletme-uygulamasi/Bekleme.png) | Bekleme listesi | 10 | manageListWaitlist, manageWithdrawWaitlistOffer | ✓ |
+| [BeklemeBos](ekranlar/isletme-uygulamasi/BeklemeBos.png) | Bekleme listesi: bekleyen yok | 10 | manageListWaitlist | ✓ |
+| [BeklemeEkle](ekranlar/isletme-uygulamasi/BeklemeEkle.png) | Bekleme listesine ekle (alt sayfa) | 10 | manageAddToWaitlist | ✓ |
+| [BeklemeSaatOner](ekranlar/isletme-uygulamasi/BeklemeSaatOner.png) | Bekleme: saat öner (alt sayfa) | 10 | manageOfferSlot | ✓ |
+| [Degerlendirmeler](ekranlar/isletme-uygulamasi/Degerlendirmeler.png) | Değerlendirmeler: liste ve süzgeç | 10 | manageListReviews | ✓ |
+| [DegerlendirmeYanit](ekranlar/isletme-uygulamasi/DegerlendirmeYanit.png) | Değerlendirmeyi yanıtla (alt sayfa) | 10 | manageReplyReview | ✓ |
 
 ## Bildirim ve dağıtım
 
