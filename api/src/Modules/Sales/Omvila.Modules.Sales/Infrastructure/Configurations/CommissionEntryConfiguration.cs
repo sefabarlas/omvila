@@ -13,10 +13,10 @@ internal sealed class CommissionEntryConfiguration : IEntityTypeConfiguration<Co
             table.HasCheckConstraint("ck_commission_entries_type", EnumCheck.In<CommissionType>("type"));
             table.HasCheckConstraint("ck_commission_entries_status", EnumCheck.In<CommissionStatus>("status"));
             table.HasCheckConstraint("ck_commission_entries_percent", "percent >= 0 AND percent <= 100");
-            // Hizmet primi kaleme, satış primi pakete bağlıdır; eksi tutar yalnız ters kayıtta.
+            // Hizmet primi kaleme, satış primi pakete veya ürün satış satırına bağlıdır; eksi tutar yalnız ters kayıtta.
             table.HasCheckConstraint(
                 "ck_commission_entries_target",
-                "(type = 'Service' AND appointment_item_id IS NOT NULL) OR (type = 'Sale' AND customer_package_id IS NOT NULL)");
+                "(type = 'Service' AND appointment_item_id IS NOT NULL) OR (type = 'Sale' AND (customer_package_id IS NOT NULL) <> (product_sale_line_id IS NOT NULL))");
             table.HasCheckConstraint(
                 "ck_commission_entries_reversal",
                 "(status = 'Reversed') = (reverses_entry_id IS NOT NULL) AND (amount_minor >= 0 OR status = 'Reversed')");
@@ -39,5 +39,9 @@ internal sealed class CommissionEntryConfiguration : IEntityTypeConfiguration<Co
         builder.HasIndex(x => new { x.BrandId, x.CustomerPackageId })
             .IsUnique()
             .HasFilter("type = 'Sale' AND reverses_entry_id IS NULL");
+        // Bir ürün satış satırının tek asıl satış primi olur (C3); iade ters kaydı için asıl kayıt bulunur.
+        builder.HasIndex(x => new { x.BrandId, x.ProductSaleLineId })
+            .IsUnique()
+            .HasFilter("type = 'Sale' AND product_sale_line_id IS NOT NULL AND reverses_entry_id IS NULL");
     }
 }
