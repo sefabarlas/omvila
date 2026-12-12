@@ -28,6 +28,9 @@ internal sealed class CommissionEntry
 
     public Guid? CustomerPackageId { get; private set; }
 
+    /// <summary>Ürün satış primi (C3): satış satırı.</summary>
+    public Guid? ProductSaleLineId { get; private set; }
+
     public long BasisMinor { get; private set; }
 
     /// <summary>Oranın kopyası (0–100).</summary>
@@ -96,6 +99,17 @@ internal sealed class CommissionEntry
         };
     }
 
+    /// <summary>Ürün satış primi (C3): taban satır tutarı, satan personele, dönem satışın şube yerel günü.</summary>
+    // Kural: dilim-11 kabul kriteri 3; T-175 (5)
+    public static CommissionEntry AccrueProductSale(
+        IIdGenerator ids, Guid brandId, Guid branchId, Guid staffId, Guid productSaleLineId, Money basis, decimal percent, LocalDate localDate, Instant now)
+    {
+        var entry = AccrueSale(ids, brandId, branchId, staffId, Guid.Empty, basis, percent, localDate, now);
+        entry.CustomerPackageId = null;
+        entry.ProductSaleLineId = productSaleLineId;
+        return entry;
+    }
+
     /// <summary>
     /// Ters kayıt (iade): asıl kayıt değişmez; <paramref name="reversedBasisMinor"/> kadar tabanın primi eksi tutarla
     /// <c>Reversed</c> açılır. Taban asılın tabanını aşamaz; tam iadede tutar asılın tam tersidir. Dönem iadenin yerel günüdür.
@@ -126,6 +140,7 @@ internal sealed class CommissionEntry
             Type = Type,
             AppointmentItemId = AppointmentItemId,
             CustomerPackageId = CustomerPackageId,
+            ProductSaleLineId = ProductSaleLineId,
             BasisMinor = -reversedBasisMinor,
             Percent = Percent,
             AmountMinor = -amount,
