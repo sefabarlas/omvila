@@ -45,6 +45,9 @@ abstract final class Routes {
   /// Müşteriler.
   static const customers = '/musteriler';
 
+  /// Müşteriler › Tekrar zamanı (MainSahip "Dikkat isteyenler").
+  static const customersRebook = '/musteriler?liste=tekrar';
+
   /// Kapıda sıra.
   static const walkIns = '/sira';
 

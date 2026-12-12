@@ -252,3 +252,107 @@ Map<String, Object?> commissionReportJson() => {
       },
   ],
 };
+
+/// Sahip özeti (manageGetOverview): ciro, onay, sıra, doluluk, bir gelmedi.
+Map<String, Object?> ownerOverviewJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'branchName': 'Kadıköy',
+  'timeZone': 'Europe/Istanbul',
+  'date': '2026-11-25',
+  'generatedUtc': '2026-11-25T09:10:00Z',
+  'todayRevenue': {'amountMinor': 984000, 'currency': 'TRY'},
+  'todayAppointmentCount': 16,
+  'pendingApproval': {
+    'count': 3,
+    'earliestHoldExpiresUtc': '2026-11-25T10:45:00Z',
+  },
+  'walkIns': {'waitingCount': 3, 'estimatedWaitMinutesForNew': 35},
+  'weeklyOccupancy': {
+    'weekStart': '2026-11-23',
+    'percent': 74,
+    'previousWeekPercent': 68,
+    'staff': <Object?>[],
+  },
+  'noShowAfterMinutes': 15,
+  'noShows': [
+    {
+      'appointmentId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6d01',
+      'startUtc': '2026-11-25T09:30:00Z',
+      'customerName': 'Ece Koç',
+      'version': 'W/"4"',
+    },
+  ],
+};
+
+Map<String, Object?> _queueItem(
+  String id,
+  String name,
+  String start,
+  String hold, {
+  String? deposit,
+}) => {
+  'appointmentId': id,
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'branchName': 'Kadıköy',
+  'timeZone': 'Europe/Istanbul',
+  'customerName': name,
+  'isNewCustomer': false,
+  'serviceSummary': 'Saç kesimi',
+  'startUtc': start,
+  'endUtc': start,
+  'holdExpiresUtc': hold,
+  'createdUtc': '2026-11-25T08:00:00Z',
+  'channel': 'Online',
+  'depositStatus': deposit,
+};
+
+/// Onay kuyruğu: iki onay, bir kapora bekleyen.
+Map<String, Object?> approvalQueueJson() => {
+  'generatedUtc': '2026-11-25T09:10:00Z',
+  'totalCount': 3,
+  'earliestHoldExpiresUtc': '2026-11-25T10:45:00Z',
+  'items': [
+    _queueItem(
+      '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6e01',
+      'Selin Öztürk',
+      '2026-11-25T13:00:00Z',
+      '2026-11-25T10:45:00Z',
+    ),
+    _queueItem(
+      '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6e02',
+      'Burak Şen',
+      '2026-11-25T14:00:00Z',
+      '2026-11-25T11:30:00Z',
+    ),
+    _queueItem(
+      '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6e03',
+      'Gizem Arslan',
+      '2026-11-25T11:30:00Z',
+      '2026-11-25T10:30:00Z',
+      deposit: 'Awaiting',
+    ),
+  ],
+};
+
+/// Tekrar zamanı (manageListRebookDueCustomers): 6 kişi, ilk ikisi.
+Map<String, Object?> rebookDueJson() => {
+  'items': [
+    for (final (id, name) in [
+      ('0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6f01', 'Burcu Aydın'),
+      ('0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6f02', 'Seda Yıldız'),
+    ])
+      {
+        'id': id,
+        'fullName': name,
+        'phone': '+905321234567',
+        'visitCount': 6,
+        'lastVisitOn': '2026-10-01',
+        'usualIntervalDays': 35,
+        'overdueDays': 20,
+        'lastServiceNames': ['Saç kesimi'],
+        'lastStaffNames': ['Mert Demir'],
+      },
+  ],
+  'nextCursor': null,
+  'total': 6,
+};
