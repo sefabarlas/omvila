@@ -31,7 +31,7 @@ internal sealed class ManageApi(OmvilaApiFactory factory, PostgresFixture db)
             TRUNCATE catalog.service_categories CASCADE;
             TRUNCATE customers.customers CASCADE;
             TRUNCATE scheduling.waitlist_offers, scheduling.waitlist_entries, scheduling.appointment_access_codes, scheduling.appointment_staff_notifications, scheduling.appointment_item_segments, scheduling.appointment_items, scheduling.appointments, scheduling.appointment_series, scheduling.branch_daily_summaries;
-            TRUNCATE sales.payment_allocations, sales.payments, sales.commission_entries, sales.package_session_usages, sales.customer_package_items, sales.customer_packages, sales.package_items, sales.packages, sales.cash_day_closes, sales.loyalty_programs, sales.loyalty_stamp_entries, sales.loyalty_rewards, sales.gift_voucher_redemptions, sales.gift_vouchers;
+            TRUNCATE sales.payment_allocations, sales.payments, sales.commission_entries, sales.package_session_usages, sales.customer_package_items, sales.customer_packages, sales.package_items, sales.packages, sales.cash_day_closes, sales.loyalty_programs, sales.loyalty_stamp_entries, sales.loyalty_rewards, sales.gift_voucher_redemptions, sales.gift_vouchers, sales.product_stock_movements, sales.stock_count_lines, sales.stock_counts, sales.products;
             TRUNCATE reviews.reviews, reviews.review_invitations;
             TRUNCATE integrations.appointment_calendar_syncs, integrations.calendar_links;
             TRUNCATE infra.outbox_events CASCADE;
