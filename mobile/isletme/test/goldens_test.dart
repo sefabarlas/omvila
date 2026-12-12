@@ -6,6 +6,7 @@ import 'package:omvila_isletme/features/appointments/data/appointment_repository
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_detail_screen.dart';
 import 'package:omvila_isletme/features/appointments/presentation/checkout_sheet.dart';
+import 'package:omvila_isletme/features/appointments/presentation/deposit_refund_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/deposit_sheet.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_code_screen.dart';
@@ -275,6 +276,25 @@ void main() {
     builder: (context) => sheet(
       context,
       DepositSheet(appointment: AppointmentDetail.fromJson(depositJson())),
+    ),
+  );
+
+  screenGoldenTest(
+    'Randevu ayrıntısı: kapora iadesi',
+    fileName: 'randevu_detay_iade',
+    overrides: detailOverrides(cancelledDepositJson()),
+    builder: (_) => const AppointmentDetailScreen(appointmentId: depositId),
+  );
+
+  screenGoldenTest(
+    'Salon iade etti',
+    fileName: 'kapora_iade',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      DepositRefundSheet(
+        appointment: AppointmentDetail.fromJson(cancelledDepositJson()),
+      ),
     ),
   );
 
