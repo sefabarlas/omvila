@@ -52,7 +52,20 @@ public sealed class StandardPrivacyNoticeTests
         text.ShouldContain("Google Takvim");
         text.ShouldContain("kısaltılmış adınız (ad ve soyadın baş harfi)");
         text.ShouldContain("telefonunuz ve notunuz aktarılmaz");
-        text.ShouldContain("mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği)");
+        text.ShouldContain("mobil bildirim, WhatsApp (Meta), takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği)");
+    }
+
+    // Kural: kisisel-veri-envanteri.md § 5 WhatsApp satırı, acik-sorular.md T-176 ve H-07 (ürün sahibi kararı 2026-12-12): WhatsApp
+    // mesajında telefon ve mesaj bilgileri Verimor'a ve Meta'ya (yurt dışı) gider.
+    [Fact]
+    public void ListsWhatsAppAndMetaAsRecipientsAbroad()
+    {
+        var text = Render();
+
+        text.ShouldContain("randevu ve kapora mesajlarını (SMS veya WhatsApp)");
+        text.ShouldContain("(sunucu, SMS, WhatsApp, bildirim, takvim)");
+        text.ShouldContain("cep telefonu numaranız ve mesajdaki bilgiler");
+        text.ShouldContain("mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya aktarılır");
     }
 
     [Theory]

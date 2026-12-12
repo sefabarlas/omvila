@@ -27,7 +27,7 @@ const clientType = 'mobile';
 /// PrivacyNoticeVersion); kayıtta gönderilir, sunucu yürürlüktekiyle
 /// karşılaştırır. Metin değişince birlikte güncellenir;
 /// `scripts/check_legal_versions.py` eşleşmeyi denetler (T-156).
-const privacyNoticeVersion = '2026-12-03';
+const privacyNoticeVersion = '2026-12-12';
 
 /// Kayıt ekranındaki kullanım koşulları (tanıtım sitesinde yayımlanan metin).
 final Uri termsOfUseUri = Uri.parse(

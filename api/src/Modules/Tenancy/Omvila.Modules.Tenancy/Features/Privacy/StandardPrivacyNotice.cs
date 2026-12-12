@@ -23,16 +23,18 @@ internal static class StandardPrivacyNotice
                 + "verilerinizi veri işleyen olarak yalnız bizim adımıza ve talimatımızla işler.",
             "İşlenen veriler ve amaçlar: Ad soyad ve cep telefonu numaranızı randevuyu oluşturmak, onaylamak ve size ulaşmak için; randevu "
                 + "bilgilerini (hizmet, personel, tarih, durum, notunuz) randevuyu yerine getirmek ve geçmiş randevularınızı göstermek için; "
-                + "randevu SMS'lerini ve hatırlatmaları randevunuzu bildirmek için işliyoruz. Bunların hukuki sebebi sözleşmenin kurulması ve "
+                + "randevu ve kapora mesajlarını (SMS veya WhatsApp) ve hatırlatmaları randevunuzu bildirmek için işliyoruz. Bunların hukuki sebebi sözleşmenin kurulması ve "
                 + "ifasıdır (KVKK md. 5/2-c). Kapora ve ödeme kayıtlarını ödemeyi takip etmek için sözleşmenin ifası ve kanuni yükümlülük "
                 + "(md. 5/2-ç) sebebiyle işliyoruz. Değerlendirme yazarsanız hizmeti iyileştirmek için meşru menfaatimize (md. 5/2-f) "
                 + "dayanarak işleriz; yayımlanırsa adınız kısaltılarak gösterilir.",
             "Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir. Onay vermemeniz randevu almanızı etkilemez.",
-            "Aktarım: Verileriniz randevu sistemini sağlayan OMVILA'ya ve onun altyapı sağlayıcılarına (sunucu, SMS, bildirim, takvim) yalnız "
+            "Aktarım: Verileriniz randevu sistemini sağlayan OMVILA'ya ve onun altyapı sağlayıcılarına (sunucu, SMS, WhatsApp, bildirim, takvim) yalnız "
                 + "hizmet için gerektiği kadar, kanunen zorunlu hallerde yetkili kurumlara aktarılır. Personelimiz randevularını Google Takvim'de "
                 + "izliyorsa randevunun tarihi, hizmeti ve kısaltılmış adınız (ad ve soyadın baş harfi) Google Takvim'e aktarılır; telefonunuz ve "
-                + "notunuz aktarılmaz. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları "
-                + "yurt dışındadır (ABD, Avrupa Birliği). Bu aktarım KVKK md. 9 uyarınca "
+                + "notunuz aktarılmaz. Mesajlar WhatsApp ile gönderilirse cep telefonu numaranız ve mesajdaki bilgiler (adınız, salon, hizmet, "
+                + "randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya aktarılır. Hizmet Türkiye'deki "
+                + "sunucularda çalışır; mobil bildirim, WhatsApp (Meta), takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır "
+                + "(ABD, Avrupa Birliği). Bu aktarım KVKK md. 9 uyarınca "
                 + "Kişisel Verileri Koruma Kurulu'nun standart sözleşmesiyle yapılır.",
             $"Saklama: Verileriniz son randevunuzdan sonra {retentionYears} yıl, fatura ve muhasebe kayıtları kanuni süre boyunca saklanır; "
                 + "süre dolunca silinir veya anonim hale getirilir.",

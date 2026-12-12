@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03",
+  "version": "2026-12-12",
   "title": "KVKK aydınlatma metni",
   "lead": "OMVILA'yı kullanırken ve bu siteyi ziyaret ederken hangi kişisel verilerinizi, neden ve nasıl işlediğimizi 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi uyarınca anlatıyoruz.",
   "sections": [
@@ -101,6 +101,9 @@
       "blocks": [
         {
           "p": "Hizmet Türkiye'deki sunucularda çalışır. Mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (Avrupa Birliği) sağlayıcılarının sunucuları yurt dışındadır. Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır."
+        },
+        {
+          "p": "Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları WhatsApp ile gidebilir. Bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu verilerin veri sorumlusu salondur; salonun aydınlatma metni geçerlidir."
         },
         {
           "p": "Bu aktarımlar KVKK'nın 9. maddesi uyarınca Kişisel Verileri Koruma Kurulu'nun yayımladığı standart sözleşmeyle yapılır ve sözleşme Kurul'a bildirilir."
