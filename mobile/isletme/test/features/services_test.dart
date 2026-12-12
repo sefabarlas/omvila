@@ -146,6 +146,34 @@ void main() {
     expect(find.text('6 hizmet eklendi'), findsOneWidget);
   });
 
+  // iOS sayı klavyesinde "Bitti" tuşu yok: alanın dışına dokunmak klavyeyi
+  // kapatır, alttaki buton yeniden görünür.
+  testWidgets('hazır liste: dışarı dokununca klavye kapanır', (tester) async {
+    await open(tester, services: {'items': <Object?>[]});
+    await tester.tap(find.text('Hazır listeden seç'));
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(price('Saç kesimi'));
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.tap(find.text('Hazır liste'));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(
+      FocusManager.instance.primaryFocus?.context?.widget,
+      isNot(isA<EditableText>()),
+    );
+  });
+
+  testWidgets('hazır liste: listeyi kaydırınca klavye kapanır', (tester) async {
+    await open(tester, services: {'items': <Object?>[]});
+    await tester.tap(find.text('Hazır listeden seç'));
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(price('Saç kesimi'));
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -200));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
+
   testWidgets('hazır liste: hatalı fiyat istek göndermez', (tester) async {
     final h = await open(tester, services: {'items': <Object?>[]});
     await tester.tap(find.text('Hazır listeden seç'));
