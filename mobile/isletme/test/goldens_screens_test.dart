@@ -17,14 +17,18 @@ import 'package:omvila_isletme/features/profile/presentation/notification_settin
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/setup/data/business_repository.dart';
+import 'package:omvila_isletme/features/setup/data/gallery_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
 import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
+import 'package:omvila_isletme/features/setup/data/share_images.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
 import 'package:omvila_isletme/features/setup/data/time_off.dart';
+import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/gallery_card.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
@@ -58,7 +62,7 @@ import 'helpers/screen_golden.dart';
 // Kural: dilim-05 KK11 — Sira, SiraBos, SiraEkle, Musteriler,
 // MusterilerAramaYok, MusterilerBos, MusteriKarti, MusteriKartiYeni,
 // Bildirimler, BildirimlerBos, Profil, Profilim, FotografKirp, Ayarlar
-// (logolu ve logosuz), LogoKirp,
+// (logolu ve logosuz), LogoKirp, GaleriKirp,
 // BildirimAyar açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
@@ -621,6 +625,35 @@ void main() {
   final rules = BrandSettings.fromJson(brandSettingsJson());
 
   screenGoldenTest(
+    'Rezervasyon sayfası',
+    fileName: 'rezervasyon_sayfasi',
+    overrides: [
+      ...base(),
+      bookingPageProvider.overrideWith(
+        (ref) => BookingPageSettings.fromJson(bookingPageJson),
+      ),
+      galleryBrandProvider.overrideWith(
+        (ref) => Brand.fromJson(brandJson(gallery: 5)),
+      ),
+    ],
+    builder: (_) => const BookingPageScreen(),
+  );
+
+  screenGoldenTest(
+    'Galeri fotoğrafı',
+    fileName: 'rezervasyon_galeri_foto',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      const PhotoSheet(
+        url: 'https://img.test/gallery/2.jpg',
+        index: 1,
+        count: 5,
+      ),
+    ),
+  );
+
+  screenGoldenTest(
     'Randevu kuralları',
     fileName: 'randevu_kurallari',
     overrides: [...base(), brandSettingsProvider.overrideWith((ref) => rules)],
@@ -777,6 +810,35 @@ void main() {
     ),
   );
 
+  // QR kartı ve hikâye görseli (bildirim-dagitim/QrKart, Hikaye): paylaşılan
+  // PNG'nin çizimi, ekrana sığdırılmış. Hikâyede amblem varlıktan yüklenir;
+  // burada amblemsiz.
+  screenGoldenTest(
+    'QR kartı görseli',
+    fileName: 'qr_karti_gorseli',
+    overrides: base(),
+    builder: (_) => const _Drawing(size: qrCardSize, story: false),
+  );
+
+  screenGoldenTest(
+    'Hikâye görseli',
+    fileName: 'hikaye_gorseli',
+    overrides: base(),
+    builder: (_) => const _Drawing(size: storySize, story: true),
+  );
+
+  // GaleriKirp: galeri fotoğrafı 4:3 çerçeveyi doldurur.
+  screenGoldenTest(
+    'Galeri fotoğrafını kırpın',
+    fileName: 'galeri_kirp',
+    overrides: base(),
+    builder: (_) => ImageCropScreen(
+      image: sampleImage(1600, 1000),
+      target: CropTarget.gallery,
+      fileName: 'IMG_0002.jpg',
+    ),
+  );
+
   screenGoldenTest(
     'Ayarlar',
     fileName: 'ayarlar',
@@ -818,4 +880,48 @@ void main() {
     ],
     builder: (_) => const NotificationSettingsScreen(),
   );
+}
+
+/// Paylaşım görselinin çizimi (golden için ekrana sığdırılır).
+class _Drawing extends StatelessWidget {
+  const new({required this.size, required this.story});
+
+  final Size size;
+  final bool story;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: context.omvilaRenkler.zemin,
+    child: Center(
+      child: FittedBox(
+        child: SizedBox.fromSize(
+          size: size,
+          child: CustomPaint(painter: _DrawingPainter(story: story)),
+        ),
+      ),
+    ),
+  );
+}
+
+class _DrawingPainter extends CustomPainter {
+  const new({required this.story});
+
+  final bool story;
+
+  @override
+  void paint(Canvas canvas, Size size) => story
+      ? drawStoryImage(
+          canvas,
+          url: 'https://omvila.com/kuafor-defne',
+          brand: 'Kuaför Defne',
+          branch: 'Moda',
+        )
+      : drawQrCard(
+          canvas,
+          url: 'https://omvila.com/kuafor-defne',
+          brand: 'Kuaför Defne',
+        );
+
+  @override
+  bool shouldRepaint(_DrawingPainter old) => old.story != story;
 }
