@@ -103,7 +103,8 @@ public sealed class SalesDemoData
             throw new DomainException("Demo randevusunda paket seansı ayrılamadı.");
         }
 
-        await new AppointmentPayments(_db, _tenants, _assignments, _ids, clock).RecordCompletionAsync(request, ct);
+        await new AppointmentPayments(_db, _tenants, _assignments, new Features.ProductSales.AppointmentProductSales(_db, _tenants, _ids), _ids, clock)
+            .RecordCompletionAsync(request, ct);
     }
 
     /// <summary>

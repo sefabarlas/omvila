@@ -1,0 +1,421 @@
+/* Ürünler ve stok (salon-paneli/Urunler, UrunlerBos, UrunEkle, UrunDetay, StokHareketi, StokSayimi). */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-2);
+}
+
+.card {
+  padding: var(--bosluk-6);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-yukseltilmis);
+  box-shadow: var(--golge-sm);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search {
+  width: 280px;
+}
+
+.footer {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.nameCell {
+  display: flex;
+  flex-direction: column;
+}
+
+.muted {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 400;
+}
+
+.stockInStock {
+  color: var(--metin);
+}
+
+.stockLow {
+  color: var(--uyari);
+}
+
+.stockOut {
+  color: var(--hata);
+}
+
+.plus {
+  color: var(--basari);
+}
+
+.minus {
+  color: var(--hata);
+}
+
+.hint {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--bosluk-2);
+  font-size: var(--yazi-govde-boyut);
+  font-weight: 700;
+}
+
+/* Pencereler */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-4);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bosluk-4);
+}
+
+.branchStrip {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.branchStrip svg {
+  color: var(--marka);
+}
+
+.branchStrip strong {
+  color: var(--metin);
+  font-size: var(--yazi-govde-boyut);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-3) 0;
+  border-bottom: 1px solid var(--cizgi);
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryLine:last-child {
+  border-bottom: 0;
+}
+
+.summaryLine dt {
+  color: var(--metin-ikincil);
+}
+
+.summaryLine dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+}
+
+/* Yan panel */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-5);
+}
+
+.drawerTitle {
+  margin: 0;
+  font-size: var(--yazi-bolum-basligi-boyut);
+  line-height: var(--yazi-bolum-basligi-satir);
+}
+
+.stockCardInStock,
+.stockCardLow,
+.stockCardOut {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-1);
+  padding: var(--bosluk-5);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-ikincil);
+}
+
+.stockCardLow {
+  background: var(--zemin-kum);
+}
+
+.stockCardOut {
+  background: var(--hata-zemin);
+}
+
+.stockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stockLabel {
+  font-size: var(--yazi-etiket-boyut);
+  font-weight: var(--yazi-etiket-agirlik);
+  letter-spacing: var(--yazi-etiket-harf);
+  text-transform: uppercase;
+}
+
+.stockValue {
+  font-size: var(--yazi-metrik-boyut);
+  line-height: var(--yazi-metrik-satir);
+  font-weight: var(--yazi-metrik-agirlik);
+  letter-spacing: var(--yazi-metrik-harf);
+  font-variant-numeric: tabular-nums;
+}
+
+.stockSub {
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.moveButtons {
+  display: flex;
+  gap: var(--bosluk-2);
+}
+
+.movements {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cizgi);
+  list-style: none;
+}
+
+.movement {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  padding: var(--bosluk-3) 0;
+  border-bottom: 1px solid var(--cizgi);
+  font-variant-numeric: tabular-nums;
+}
+
+.movement:last-child {
+  border-bottom: 0;
+}
+
+.movementText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.drawerFoot {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bosluk-3);
+}
+
+/* Stok sayımı */
+.countLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: var(--bosluk-4);
+  align-items: start;
+}
+
+.tableCard {
+  overflow: hidden;
+  border-radius: var(--kose-xl);
+  background: var(--zemin-yukseltilmis);
+  box-shadow: var(--golge-sm);
+}
+
+.countTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.countTable th,
+.countTable td {
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border-bottom: 1px solid var(--cizgi);
+  text-align: start;
+}
+
+.countTable th {
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 600;
+}
+
+.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.countTable .num {
+  text-align: end;
+}
+
+.countInput {
+  width: 96px;
+  padding: var(--bosluk-2) var(--bosluk-3);
+  border: 1px solid var(--cizgi-guclu);
+  border-radius: var(--kose-md);
+  background: var(--zemin-yukseltilmis);
+  color: var(--metin);
+  font: inherit;
+  text-align: end;
+}
+
+.countInput:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 1px;
+}
+
+.tableNote {
+  margin: 0;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+@media (width <= 899px) {
+  .row,
+  .countLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .search {
+    width: 100%;
+  }
+}
+
+/* Ürün sat ve ürün iadesi (salon-paneli/UrunSat, UrunIade) */
+.error {
+  margin: var(--bosluk-2) 0 0;
+  color: var(--hata);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 600;
+}
+
+.sellerTotal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bosluk-4);
+  align-items: end;
+}
+
+.totalLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  min-height: 44px;
+  font-size: var(--yazi-bolum-basligi-boyut);
+  font-variant-numeric: tabular-nums;
+}
+
+.totalLine span {
+  font-weight: 700;
+}
+
+.payment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.paymentRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3);
+  align-items: center;
+}
+
+.amountField {
+  width: 160px;
+}
+
+.saleStrip {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+  margin: 0;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.saleStrip strong {
+  color: var(--metin);
+  font-size: var(--yazi-govde-boyut);
+}
+
+.returnLines {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cizgi);
+  list-style: none;
+}
+
+.returnLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 88px;
+  gap: var(--bosluk-3);
+  align-items: center;
+  padding: var(--bosluk-3) 0;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.quantity {
+  min-width: 24px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 899px) {
+  .sellerTotal {
+    grid-template-columns: 1fr;
+  }
+}
