@@ -9,6 +9,10 @@ import 'package:omvila_isletme/features/appointments/presentation/appointment_fo
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_packages_tab.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_sms_sheet.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_tabs.dart';
+import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
@@ -42,10 +46,18 @@ String appointmentStaffLabel(CustomerAppointmentRow row, String? ownStaffId) {
 /// okunur, izinler gösterilmez.
 class CustomerCardScreen extends ConsumerWidget {
   /// Kart.
-  const new({required this.customerId, super.key});
+  const new({
+    required this.customerId,
+    this.initialTab = CustomerTab.appointments,
+    super.key,
+  });
 
   /// BrandCustomer kimliği.
   final String customerId;
+
+  /// Açılıştaki sekme (golden).
+  @visibleForTesting
+  final CustomerTab initialTab;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,7 +65,7 @@ class CustomerCardScreen extends ConsumerWidget {
     final data = customer.value;
     final Widget body;
     if (data != null) {
-      body = _CardContent(customer: data);
+      body = _CardContent(customer: data, initialTab: initialTab);
     } else if (customer.hasError) {
       body = LoadError(
         title: 'Müşteri kartı yüklenemedi',
@@ -98,9 +110,10 @@ class CustomerCardScreen extends ConsumerWidget {
 }
 
 class _CardContent extends ConsumerStatefulWidget {
-  const new({required this.customer});
+  const new({required this.customer, required this.initialTab});
 
   final CustomerSummary customer;
+  final CustomerTab initialTab;
 
   @override
   ConsumerState<_CardContent> createState() => _CardContentState();
@@ -109,6 +122,7 @@ class _CardContent extends ConsumerStatefulWidget {
 class _CardContentState extends ConsumerState<_CardContent> {
   bool _busy = false;
   bool _allHistory = false;
+  late CustomerTab _tab = widget.initialTab;
 
   /// Numara yanıtta varsa (customer.phone.view) doğrudan; yoksa
   /// manageRevealCustomerPhone ile açılır. Numara ekrana yazılmaz.
@@ -151,24 +165,91 @@ class _CardContentState extends ConsumerState<_CardContent> {
     final session = ref.watch(authControllerProvider).value;
     final ownStaffId = session?.membership.staffId;
     final today = branchToday(ref.watch(clockProvider), defaultTimeZone);
-    final history = ref.watch(customerAppointmentsProvider(c.id));
-    final packages = ref.watch(customerPackagesProvider(c.id)).value;
-    final active = packages
-        ?.where((p) => p.status == CustomerPackageStatus.active)
-        .firstOrNull;
+    final historyAsync = ref.watch(customerAppointmentsProvider(c.id));
     final firstVisit = c.visitCount == 0;
+    final loyalty = (session?.can('customer.view') ?? false)
+        ? ref.watch(customerLoyaltyCardProvider(c.id)).value
+        : null;
     final masked = c.phoneMasked;
     // Ara/SMS yalnız numara (tam veya maskeli) varsa.
     final hasPhone = c.phone != null || masked != null;
     final notes = c.notes;
     final total = c.totalSpent;
     final next = c.nextAppointmentUtc;
-    final allRows = history.value ?? const <CustomerAppointmentRow>[];
+    final allRows = historyAsync.value ?? const <CustomerAppointmentRow>[];
     // İlk ziyaretin randevusu üstteki kartta; geçmişte tekrar edilmez.
     final rows = [
       for (final a in allRows)
         if (!firstVisit || a.startUtc != next) a,
     ];
+
+    final tabs = [
+      CustomerTab.appointments,
+      CustomerTab.packages,
+      if (session?.can('payment.collect') ?? false) CustomerTab.payments,
+      if (session?.can('review.view') ?? false) CustomerTab.reviews,
+    ];
+    final tab = tabs.contains(_tab) ? _tab : CustomerTab.appointments;
+    List<Widget> history(Iterable<CustomerAppointmentRow> shown) => [
+      if (historyAsync.hasError && rows.isEmpty)
+        LoadError(
+          title: 'Geçmiş yüklenemedi',
+          error: historyAsync.error,
+          onRetry: () => ref.invalidate(customerAppointmentsProvider(c.id)),
+        )
+      else if (historyAsync.isLoading && rows.isEmpty)
+        const Loading()
+      else if (rows.isEmpty)
+        Text(
+          'Henüz tamamlanan randevusu yok. İlk randevudan sonra hizmetler '
+          've ödemeler burada listelenir.',
+          style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
+        )
+      else
+        for (final a in shown) ...[
+          _HistoryRow(row: a, today: today, ownStaffId: ownStaffId),
+          const SizedBox(height: OmvilaBosluk.bosluk2),
+        ],
+    ];
+
+    // Düzenli kartta sayaçların üstünde (MusteriKarti), ilk ziyarette
+    // randevu kutusunun altında (MusteriKartiYeni).
+    final actions = Row(
+      spacing: OmvilaBosluk.bosluk2,
+      children: [
+        if (session?.can('appointment.create') ?? false)
+          Expanded(
+            child: OmvilaButon(
+              etiket: 'Randevu ver',
+              ikon: LucideIcons.calendarPlus,
+              tamGenislik: true,
+              onPressed: () => context.push(Routes.newAppointment, extra: c),
+            ),
+          )
+        else
+          const Spacer(),
+        if (hasPhone)
+          _SquareButton(
+            icon: LucideIcons.phone,
+            tooltip: 'Ara',
+            onPressed: _busy
+                ? null
+                : () => _contact(PhoneRevealRequestPurposeEnum.call),
+          ),
+        // Şablondan SMS (MusteriSms, T-140); numara veya izin yoksa
+        // şablonlar nedeniyle pasif gelir.
+        _SquareButton(
+          icon: LucideIcons.messageSquare,
+          tooltip: 'SMS gönder',
+          onPressed: _busy
+              ? null
+              : () => showOmvilaSheet<bool>(
+                  context,
+                  builder: (_) => CustomerSmsSheet(customer: c),
+                ),
+        ),
+      ],
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -216,6 +297,10 @@ class _CardContentState extends ConsumerState<_CardContent> {
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
+        if (!firstVisit) ...[
+          actions,
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+        ],
         if (firstVisit && next != null)
           _FirstVisit(
             when:
@@ -258,76 +343,57 @@ class _CardContentState extends ConsumerState<_CardContent> {
               ],
             ),
           ),
-        const SizedBox(height: OmvilaBosluk.bosluk3),
-        Row(
-          spacing: OmvilaBosluk.bosluk2,
-          children: [
-            if (session?.can('appointment.create') ?? false)
-              Expanded(
-                child: OmvilaButon(
-                  etiket: 'Randevu ver',
-                  ikon: LucideIcons.calendarPlus,
-                  tamGenislik: true,
-                  onPressed: () =>
-                      context.push(Routes.newAppointment, extra: c),
-                ),
-              )
-            else
-              const Spacer(),
-            if (hasPhone) ...[
-              _SquareButton(
-                icon: LucideIcons.phone,
-                tooltip: 'Ara',
-                onPressed: _busy
-                    ? null
-                    : () => _contact(PhoneRevealRequestPurposeEnum.call),
-              ),
-              _SquareButton(
-                icon: LucideIcons.messageSquare,
-                tooltip: 'SMS',
-                onPressed: _busy
-                    ? null
-                    : () => _contact(PhoneRevealRequestPurposeEnum.sms),
-              ),
-            ],
-          ],
-        ),
-        if (active != null) ...[
-          const SizedBox(height: OmvilaBosluk.bosluk5),
-          const SectionHeader('Paket'),
-          const SizedBox(height: OmvilaBosluk.bosluk2),
-          _PackageCard(package: active),
+        if (firstVisit) ...[
+          if (next != null) const SizedBox(height: OmvilaBosluk.bosluk3),
+          actions,
         ],
-        // Sıra: düzenli müşteride Not → Geçmiş (MusteriKarti), ilk ziyarette
-        // Geçmiş → Not (MusteriKartiYeni).
-        if (!firstVisit) ..._notesSection(r, notes, title: 'Not'),
-        const SizedBox(height: OmvilaBosluk.bosluk5),
-        SectionHeader(
-          'Geçmiş',
-          action: rows.length > _visibleHistory && !_allHistory ? 'Tümü' : null,
-          onAction: () => setState(() => _allHistory = true),
-        ),
-        const SizedBox(height: OmvilaBosluk.bosluk2),
-        if (history.hasError && rows.isEmpty)
-          LoadError(
-            title: 'Geçmiş yüklenemedi',
-            error: history.error,
-            onRetry: () => ref.invalidate(customerAppointmentsProvider(c.id)),
-          )
-        else if (history.isLoading && rows.isEmpty)
-          const Loading()
-        else if (rows.isEmpty)
-          Text(
-            'Henüz tamamlanan randevusu yok. İlk randevudan sonra hizmetler '
-            've ödemeler burada listelenir.',
-            style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
-          )
-        else
-          for (final a in _allHistory ? rows : rows.take(_visibleHistory)) ...[
-            _HistoryRow(row: a, today: today, ownStaffId: ownStaffId),
-            const SizedBox(height: OmvilaBosluk.bosluk2),
-          ],
-        if (firstVisit) ..._notesSection(r, notes, title: 'Notlar'),
+        if (loyalty?.program case final program?) ...[
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          LoyaltyCardBlock(
+            card: loyalty!,
+            program: program,
+            onAdjust: (session?.can('loyalty.adjust') ?? false)
+                ? () => showOmvilaSheet<bool>(
+                    context,
+                    builder: (_) => LoyaltyAdjustSheet(
+                      customerId: c.id,
+                      card: loyalty,
+                      program: program,
+                    ),
+                  )
+                : null,
+          ),
+        ],
+        if (firstVisit) ...[
+          const SizedBox(height: OmvilaBosluk.bosluk5),
+          SectionHeader(
+            'Geçmiş',
+            action: rows.length > _visibleHistory && !_allHistory
+                ? 'Tümü'
+                : null,
+            onAction: () => setState(() => _allHistory = true),
+          ),
+          const SizedBox(height: OmvilaBosluk.bosluk2),
+          ...history(_allHistory ? rows : rows.take(_visibleHistory)),
+          ..._notesSection(r, notes, title: 'Notlar'),
+        ] else ...[
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          CustomerTabBar(
+            tabs: tabs,
+            selected: tab,
+            onSelected: (t) => setState(() => _tab = t),
+          ),
+          const SizedBox(height: OmvilaBosluk.bosluk4),
+          ...switch (tab) {
+            CustomerTab.appointments => [
+              ...history(rows),
+              ..._notesSection(r, notes, title: 'Not'),
+            ],
+            CustomerTab.packages => [CustomerPackagesTab(customer: c)],
+            CustomerTab.payments => [CustomerPaymentsTab(customerId: c.id)],
+            CustomerTab.reviews => [CustomerReviewsTab(customerId: c.id)],
+          },
+        ],
       ],
     );
   }
@@ -427,87 +493,6 @@ class _SquareButton extends StatelessWidget {
         ),
       ),
       icon: Icon(icon, size: 20),
-    );
-  }
-}
-
-class _PackageCard extends ConsumerWidget {
-  const new({required this.package});
-
-  final CustomerPackage package;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final r = context.omvilaRenkler;
-    final p = package;
-    final branches = ref.watch(authControllerProvider).value?.branches ?? [];
-    final branch = branches.where((b) => b.id == p.branchId).firstOrNull;
-    final used = p.totalSessions - p.remainingSessions;
-    return SurfaceCard(
-      color: r.blokKum,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            p.packageName,
-            style: OmvilaYazi.baslik3.copyWith(color: r.blokKumMetin),
-          ),
-          if (branch != null)
-            Text(
-              branch.name,
-              style: OmvilaYazi.aciklama.copyWith(color: r.blokKumMetin),
-            ),
-          const SizedBox(height: OmvilaBosluk.bosluk2),
-          Text.rich(
-            TextSpan(
-              text: '${p.remainingSessions}',
-              style: OmvilaYazi.metrik.copyWith(color: r.blokKumMetin),
-              children: [
-                TextSpan(
-                  text: ' / ${p.totalSessions} seans kaldı',
-                  style: OmvilaYazi.govde.copyWith(
-                    color: r.blokKumMetin,
-                    letterSpacing: 0,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: OmvilaBosluk.bosluk2),
-          ExcludeSemantics(
-            child: Row(
-              spacing: OmvilaBosluk.bosluk1,
-              children: [
-                for (var i = 0; i < p.totalSessions; i++)
-                  Expanded(
-                    child: Container(
-                      height: 6,
-                      decoration: BoxDecoration(
-                        // Kullanılan seans açık kum tonu (MusteriKarti).
-                        color: i < used
-                            ? r.blokKumMetin.withValues(alpha: 0.14)
-                            : r.blokMarka,
-                        borderRadius: BorderRadius.circular(OmvilaKose.koseTam),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: OmvilaBosluk.bosluk3),
-          Row(
-            children: [
-              Icon(LucideIcons.clock, size: 14, color: r.blokKumMetin),
-              const SizedBox(width: OmvilaBosluk.bosluk1),
-              Text(
-                'Son kullanım '
-                '${formatDate(localDateOf(p.expiresOn), DateStyle.dayMonth)}',
-                style: OmvilaYazi.aciklama.copyWith(color: r.blokKumMetin),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }

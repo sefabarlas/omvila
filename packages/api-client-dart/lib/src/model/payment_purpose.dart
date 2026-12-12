@@ -5,7 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:json_annotation/json_annotation.dart';
 
-/// Tahsilatın hedefi (PaymentAllocation.TargetType). v1'de bir tahsilat tek hedefe tahsis edilir. GiftVoucher = hediye çeki satışı (C4)
+/// Tahsilatın hedefi (PaymentAllocation.TargetType). GiftVoucher = hediye çeki satışı (C4), ProductSale = randevusuz ürün satışı (C3). \"Tamamla ve ödeme al\"da ürün satılırsa ödeme randevuya ve ürün satışına birlikte tahsis edilir; o satırda purpose = Appointment ve productSaleId doludur 
 enum PaymentPurpose {
   @JsonValue(r'Appointment')
   appointment(r'Appointment'),
@@ -13,6 +13,8 @@ enum PaymentPurpose {
   customerPackage(r'CustomerPackage'),
   @JsonValue(r'GiftVoucher')
   giftVoucher(r'GiftVoucher'),
+  @JsonValue(r'ProductSale')
+  productSale(r'ProductSale'),
   @JsonValue(r'unknown_default_open_api')
   unknownDefaultOpenApi(r'unknown_default_open_api');
 

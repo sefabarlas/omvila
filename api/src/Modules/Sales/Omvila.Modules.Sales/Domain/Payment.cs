@@ -173,6 +173,68 @@ internal sealed class Payment
     }
 
     /// <summary>
+    /// Randevusuz ürün satışı (manageSellProducts; C3): salonda alınan nakit, salonun kendi POS'u veya havale; tutarın tamamı ürün satışına
+    /// tahsis edilir (Kasa'da "Ürün satışı · Onarıcı şampuan ×2"). Satış müşterisiz olabilir.
+    /// </summary>
+    // Kural: dilim-11 kabul kriteri 3; alan-modeli.md § PaymentAllocation (TargetType ProductSale)
+    public static Payment RecordProductSale(
+        IIdGenerator ids, Guid brandId, Guid branchId, Guid? brandCustomerId, Guid productSaleId, PaymentMethod method, Money amount, Guid? userId,
+        Instant now)
+    {
+        var payment = RecordCollected(ids, brandId, branchId, Guid.Empty, productSaleId, method, amount, userId, now);
+        payment.BrandCustomerId = brandCustomerId;
+        payment._allocations.Clear();
+        payment._allocations.Add(PaymentAllocation.Create(
+            ids.New(), brandId, payment.Id, AllocationTargetType.ProductSale, productSaleId, amount.AmountMinor));
+        return payment;
+    }
+
+    /// <summary>
+    /// "Tamamla ve ödeme al"da ürün de satıldıysa (C3): tahsilatın <paramref name="amountMinor"/> kadarı randevu tahsisinden ürün satışına
+    /// geçer. Tahsilatın tamamı ürüne giderse randevu tahsisi kalkar (Kasa'da "Ürün satışı" satırı olur).
+    /// </summary>
+    // Kural: sözleşme manageCompleteAppointment (productLines: ödeme önce ürün satışına, kalanı randevuya)
+    public void ShiftToProductSale(IIdGenerator ids, Guid productSaleId, long amountMinor)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        var appointment = _allocations.SingleOrDefault(a => a.TargetType == AllocationTargetType.Appointment);
+        if (appointment is null || amountMinor <= 0 || amountMinor > appointment.AmountMinor)
+        {
+            throw new DomainException("Ürün payı randevu tahsisinden büyük olamaz.");
+        }
+
+        _allocations.Remove(appointment);
+        if (appointment.AmountMinor > amountMinor)
+        {
+            _allocations.Add(PaymentAllocation.Create(
+                ids.New(), BrandId, Id, AllocationTargetType.Appointment, appointment.TargetId, appointment.AmountMinor - amountMinor));
+        }
+
+        _allocations.Add(PaymentAllocation.Create(ids.New(), BrandId, Id, AllocationTargetType.ProductSale, productSaleId, amountMinor));
+    }
+
+    /// <summary>
+    /// Ürün iadesinin bu tahsilattan düşülen payı (C3): iade tutarı birikir, durum PartiallyRefunded veya Refunded olur. Tek seferlik
+    /// <see cref="MarkRefunded"/>'dan ayrıdır; günü <see cref="ProductReturnRefund"/> satırı taşır, <see cref="RefundedUtc"/> yazılmaz.
+    /// </summary>
+    // Kural: dilim-11 kabul kriteri 9; T-175 (7)
+    public void MarkProductReturn(long amountMinor)
+    {
+        if (Status is not (PaymentStatus.Recorded or PaymentStatus.PartiallyRefunded) || RefundedUtc is not null)
+        {
+            throw new DomainException("Ürün iadesi yalnız kayıtlı veya kısmen iade edilmiş tahsilata yazılır.");
+        }
+
+        if (amountMinor <= 0 || RefundedAmountMinor + amountMinor > AmountMinor)
+        {
+            throw new DomainException("İade tutarı tahsilat tutarını aşamaz ve sıfırdan büyük olmalı.");
+        }
+
+        RefundedAmountMinor += amountMinor;
+        Status = RefundedAmountMinor == AmountMinor ? PaymentStatus.Refunded : PaymentStatus.PartiallyRefunded;
+    }
+
+    /// <summary>
     /// Hediye çekiyle ödeme (C4): <c>Method = GiftVoucher</c>, tutar çekten düşülen tutar, randevuya tahsis, <c>Reference</c> = çek kodu.
     /// Tahsilat toplamlarına girmez (<see cref="IsCollection"/>).
     /// </summary>

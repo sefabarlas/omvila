@@ -5,12 +5,14 @@ import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// "Kapora geldi mi?" (KaporaOnay, Dilim 4): tutar, açıklama kodu, müşteri
-/// bildirimi, kalan süre; "Kapora geldi" (If-Match + Idempotency-Key) ve
-/// "Henüz gelmedi, hatırlat" (randevu başına bir kez). Yalnız
+/// bildirimi, kalan süre; "Kapora geldi" (If-Match + Idempotency-Key),
+/// "Henüz gelmedi, hatırlat" (randevu başına bir kez) ve
+/// `appointment.approve` izniyle "Kaporasız onayla" (Dilim 10). Yalnız
 /// `appointment.deposit.mark` izniyle açılır. Değişiklik olursa true döner.
 class DepositSheet extends ConsumerStatefulWidget {
   /// Alt sayfa.
@@ -29,6 +31,7 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
   bool _marking = false;
   bool _reminding = false;
   bool _reminded = false;
+  bool _waiving = false;
 
   AppointmentDetail get _a => widget.appointment;
 
@@ -81,6 +84,28 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
     }
   }
 
+  Future<void> _waive() async {
+    setState(() => _waiving = true);
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(appointmentActionsProvider).approveWithoutDeposit(_a);
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Kapora almadan onaylandı.')),
+      );
+      navigator.pop(true);
+    } on ApiProblem catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(e.code))));
+      if (e.code == 'invalid_state_transition' || e.code == 'hold_expired') {
+        navigator.pop(true);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _waiving = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
@@ -95,6 +120,10 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
         if (i.staffName != null) i.staffName!,
     };
     final reminded = _reminded || deposit.remindedUtc != null;
+    final canWaive =
+        ref.watch(authControllerProvider).value?.can('appointment.approve') ??
+        false;
+    final busy = _marking || _reminding || _waiving;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -167,7 +196,7 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
           tamGenislik: true,
           yukleniyor: _marking,
           yukleniyorEtiketi: 'İşaretleniyor…',
-          onPressed: _marking ? null : _mark,
+          onPressed: busy ? null : _mark,
         ),
         const SizedBox(height: OmvilaBosluk.bosluk2),
         OmvilaButon(
@@ -179,8 +208,20 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
           tamGenislik: true,
           yukleniyor: _reminding,
           yukleniyorEtiketi: 'Gönderiliyor…',
-          onPressed: reminded || _reminding ? null : _remind,
+          onPressed: reminded || busy ? null : _remind,
         ),
+        if (canWaive) ...[
+          const SizedBox(height: OmvilaBosluk.bosluk2),
+          OmvilaButon(
+            etiket: 'Kaporasız onayla',
+            ikon: LucideIcons.circleCheck,
+            tur: OmvilaButonTuru.hayalet,
+            tamGenislik: true,
+            yukleniyor: _waiving,
+            yukleniyorEtiketi: 'Onaylanıyor…',
+            onPressed: busy ? null : _waive,
+          ),
+        ],
       ],
     );
   }

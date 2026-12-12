@@ -102,6 +102,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 |---|---|
 | **A2 izleme ve hata takibi onaylandı** (11 Aralık 2026). Kendi sunucumuzda OpenTelemetry Collector, Prometheus, Loki, Alertmanager, Grafana; uyarılar e-postayla; iki sunucu birbirinin erişilebilirliğini denetler. İz (trace) ve tarayıcı/mobil hata bildirimi v1'de yok. | Veri yurt dışına çıkmaz, harici SaaS yok (ADR-0011, T-10 hedefi 8 Aralık 2026). Araç seçimi ve kaynak ölçüsü [ADR-0012](../mimari/adr/0012-izleme-ve-hata-takibi.md). |
 | **Grafana alt alan adında açılır** (11 Aralık 2026). Canlıda `grafana.omvila.com.tr`, testte `grafana.test.omvila.com.tr`; tek koruma Grafana'nın kendi girişi (önde basic auth ve IP kısıtı yok; kayıt ve anonim erişim kapalı, kaba kuvvet koruması açık). ADR-0012'deki "yalnız SSH tüneli" kararının yerine geçer; tünel yedek yol olarak kalır. | Ekip panoya tarayıcıdan bakabilsin; canlıdaki dağıtım anahtarı tünel açamaz. Risk (giriş sayfası açık) uzun, rastgele yönetici parolası ve Grafana'nın kilidiyle kabul edildi. Canlıda A kaydı ürün sahibince Cloudflare'de eklenir (proxy kapalı). |
+| **Salon yönetimi OMVILA İşletme'de (A8, Dilim 10) onaylandı** (11 Aralık 2026). Ekranlar uygulamada yerel Flutter; salon paneli telefona uyarlanmaz, WebView yok (S-29). Beş sekme kalır, Profil sekmesi Menü olur (S-30). CSV, birleştirme, KVKK işlemleri, Google Takvim, rol matrisi ve ikinci şube webde kalır (S-31). Parça 1 (telefonla kayıt ve kurulum) canlıya çıkış koşuludur (S-32). | Çoğu salonda bilgisayar yok; bugün bilgisayarı olmayan salon hesap açamıyor. Uçlar ve izinler panelle aynı, yeni uç gerekmez |
 
 ## Bekleyen işler
 
@@ -113,7 +114,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 
 ## WhatsApp kararları (11–12 Aralık 2026)
 
-6 Aralık'ta v2'ye ertelenen WhatsApp bildirimleri ürün sahibi kararıyla v1'e alındı. Sıra ve durum [yol-haritasi.md](yol-haritasi.md) A8'de, varsayımlar [acik-sorular.md](../acik-sorular.md) T-176'te.
+6 Aralık'ta v2'ye ertelenen WhatsApp bildirimleri ürün sahibi kararıyla v1'e alındı. Sıra ve durum [yol-haritasi.md](yol-haritasi.md) A10'da, varsayımlar [acik-sorular.md](../acik-sorular.md) T-176'te.
 
 - **Sağlayıcı Verimor.** SMS ile aynı hesap; Verimor mesajı Connexease aracılığıyla Meta Cloud API'ye iletir. Gönderim `wapi.verimor.com.tr` REST API'siyle (`X-API-Key`), yalnız OTP ve hizmet (utility) şablonu; pazarlama şablonu API'den gönderilemez.
 - **Ücret SMS kredisinden düşer.** Verimor fiyat listesi (Aralık 2026), Türkiye: doğrulama 1, hizmet 1, pazarlama 13 kredi/mesaj; WhatsApp'ı olmayan veya mesajı alamayan alıcının kredisi iade edilir. Hizmet mesajı bir SMS ile aynı fiyatta olduğundan kontör modeli (S-14) değişmez: bir WhatsApp mesajı salonun kontöründen bir kontör düşer (varsayım, T-176).

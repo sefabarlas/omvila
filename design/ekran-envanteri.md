@@ -154,6 +154,11 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |
 | [TabletDikeyMusteriler](ekranlar/salon-paneli/TabletDikeyMusteriler.png) | Tablet dikey: müşteriler | 2 | — | ✓ |
+| [TelefonMenu](ekranlar/salon-paneli/TelefonMenu.png) | Telefon: kenar menü çekmecesi (599 px ve altı) | 10 | — | ✓ |
+| [TelefonMusteriler](ekranlar/salon-paneli/TelefonMusteriler.png) | Telefon: müşteriler, CSV içe ve dışa aktarma | 10 | — | ✓ |
+| [TelefonMusteriKarti](ekranlar/salon-paneli/TelefonMusteriKarti.png) | Telefon: müşteri kartı, birleştir ve KVKK silme talebi | 10 | — | ✓ |
+| [TelefonAyarlarSube](ekranlar/salon-paneli/TelefonAyarlarSube.png) | Telefon: ayarlar, şubeler ve saatler, şube ekle | 10 | — | ✓ |
+| [TelefonPersonel](ekranlar/salon-paneli/TelefonPersonel.png) | Telefon: personel, Google Takvim bağlantısı | 10 | — | ✓ |
 | [Durumlar](ekranlar/salon-paneli/Durumlar.png) | Durum desenleri | 1–6 | — | ✓ |
 
 ## Platform paneli
@@ -235,8 +240,10 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | Ekran | Ne | Dilim | API işlemleri | Koyu |
 |---|---|---|---|---|
 | [Acilis](ekranlar/isletme-uygulamasi/Acilis.png) | Açılış | 5 | — | ✓ |
-| [Giris](ekranlar/isletme-uygulamasi/Giris.png) | Giriş | 5 | manageRequestOtp | ✓ |
-| [GirisKod](ekranlar/isletme-uygulamasi/GirisKod.png) | SMS kodu | 5 | manageVerifyOtp | ✓ |
+| [Giris](ekranlar/isletme-uygulamasi/Giris.png) | Giriş; yeni işletme için Kayıt bağlantısı (10) | 5 / 10 | manageRequestOtp | ✓ |
+| [GirisKod](ekranlar/isletme-uygulamasi/GirisKod.png) | SMS kodu (kayıtta da kullanılır) | 5 / 10 | manageVerifyOtp | ✓ |
+| [Kayit](ekranlar/isletme-uygulamasi/Kayit.png) | Kayıt: işletmenizi oluşturun (ad, işletme adı, tür (7), telefon, koşullar) | 10 | manageSignup | ✓ |
+| [MainKurulum](ekranlar/isletme-uygulamasi/MainKurulum.png) | Bugün: ilk randevuya 4 adım kurulum kartı | 10 | manageGetOnboarding, manageRecordOnboardingEvent | ✓ |
 | [BildirimIzni](ekranlar/isletme-uygulamasi/BildirimIzni.png) | Bildirim izni | 5 | manageRegisterDevice | ✓ |
 | [Main](ekranlar/isletme-uygulamasi/Main.png) | Bugün | 5 | manageGetToday | ✓ |
 | [MainBos](ekranlar/isletme-uygulamasi/MainBos.png) | Bugün randevu yok | 5 | — | ✓ |
@@ -247,7 +254,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [TakvimKapali](ekranlar/isletme-uygulamasi/TakvimKapali.png) | Kapalı gün | 5 | — | ✓ |
 | [RandevuDetay](ekranlar/isletme-uygulamasi/RandevuDetay.png) | Randevu detayı | 5 | manageGetAppointment | ✓ |
 | [RandevuIslem](ekranlar/isletme-uygulamasi/RandevuIslem.png) | Randevu işlemleri alt sayfası | 5 | manageRescheduleAppointment, manageCancelAppointment | ✓ |
-| [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? | 5 (4) | manageMarkDepositReceived, manageRemindDeposit | ✓ |
+| [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? (Kaporasız onayla, Dilim 10) | 5 (4) | manageMarkDepositReceived, manageRemindDeposit, manageApproveAppointment | ✓ |
 | [OdemeAl](ekranlar/isletme-uygulamasi/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
 | [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu (B4: "Kapora iste") | 5 | manageSearchSlots, manageCreateAppointment, manageGetBrandSettings | ✓ |
 | [Sira](ekranlar/isletme-uygulamasi/Sira.png) | Kapıda sıra | 5 | manageListWalkIns | ✓ |
@@ -256,16 +263,88 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Musteriler](ekranlar/isletme-uygulamasi/Musteriler.png) | Müşteriler | 5 | manageListCustomers | ✓ |
 | [MusterilerAramaYok](ekranlar/isletme-uygulamasi/MusterilerAramaYok.png) | Arama sonucu yok | 5 | — | ✓ |
 | [MusterilerBos](ekranlar/isletme-uygulamasi/MusterilerBos.png) | Müşteri yok | 5 | — | ✓ |
-| [MusteriKarti](ekranlar/isletme-uygulamasi/MusteriKarti.png) | Müşteri kartı | 5 | manageGetCustomer | ✓ |
+| [MusteriKarti](ekranlar/isletme-uygulamasi/MusteriKarti.png) | Müşteri kartı (sadakat kartı, sekmeler: Dilim 10) | 5 | manageGetCustomer, manageGetCustomerLoyaltyCard | ✓ |
 | [MusteriKartiYeni](ekranlar/isletme-uygulamasi/MusteriKartiYeni.png) | Yeni müşteri kartı | 5 | manageGetCustomer | ✓ |
 | [Bildirimler](ekranlar/isletme-uygulamasi/Bildirimler.png) | Bildirimler | 5 | manageListInAppNotifications | ✓ |
 | [BildirimlerBos](ekranlar/isletme-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
-| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Profil + primim; başlık Profilim'i açar | 5 | manageGetSession, manageGetCommissionReport | ✓ |
+| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Menü sekmesi: profil + primim; İşletme, Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli dahil) bölümleri (S-30) | 5 / 10 | manageGetSession, manageGetCommissionReport | ✓ |
 | [Profilim](ekranlar/isletme-uygulamasi/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [FotografKirp](ekranlar/isletme-uygulamasi/FotografKirp.png) | Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince) | B2 | manageUploadStaffPhoto | ✓ |
 | [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
 | [LogoKirp](ekranlar/isletme-uygulamasi/LogoKirp.png) | Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince) | B2 | manageUploadBrandLogo | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
+| [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
+| [CalismaSaatleri](ekranlar/isletme-uygulamasi/CalismaSaatleri.png) | Çalışma saatleri: haftalık aralıklar, gece taşması, özel günler | 10 | manageGetBranchWorkingHours, manageSetBranchWorkingHours, manageListBranchOverrides, manageDeleteBranchOverride | ✓ |
+| [CalismaSaatleriAralik](ekranlar/isletme-uygulamasi/CalismaSaatleriAralik.png) | Çalışma saatleri: aralığa dokununca menü (Saati değiştir, Aralığı kaldır) | 10 | — | ✓ |
+| [OzelGunEkle](ekranlar/isletme-uygulamasi/OzelGunEkle.png) | Özel gün ekle (alt sayfa): kapalı gün, tek veya çok günlü | 10 | manageCreateBranchOverride | ✓ |
+| [OzelGunEkleOzelSaat](ekranlar/isletme-uygulamasi/OzelGunEkleOzelSaat.png) | Özel gün ekle: özel saat (tek tarih, açılış ve kapanış) | 10 | manageCreateBranchOverride | ✓ |
+| [RezervasyonSayfasi](ekranlar/isletme-uygulamasi/RezervasyonSayfasi.png) | Rezervasyon sayfası: bağlantı, QR, paylaşım, galeri, görünüm, müşteriye not | 10 | manageGetBookingPageSettings, manageUpdateBookingPageSettings, manageAddBrandGalleryPhoto, manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
+| [KaporaIban](ekranlar/isletme-uygulamasi/KaporaIban.png) | Kapora ve IBAN: hesap bilgisi, kapora kuralları | 10 | manageGetBankAccount, manageUpdateBankAccount, manageGetBrandSettings, manageUpdateBrandSettings | ✓ |
+| [RandevuKurallari](ekranlar/isletme-uygulamasi/RandevuKurallari.png) | Randevu kuralları: onay, iptal, gelmedi, ön bildirim | 10 | manageGetBrandSettings, manageUpdateBrandSettings | ✓ |
+| [Hizmetler](ekranlar/isletme-uygulamasi/Hizmetler.png) | Hizmetler: kategoriye göre liste | 10 | manageListServiceCategories, manageListServices | ✓ |
+| [HizmetlerBos](ekranlar/isletme-uygulamasi/HizmetlerBos.png) | Hizmet yok: şablondan veya elle ekle | 10 | — | ✓ |
+| [HizmetSablon](ekranlar/isletme-uygulamasi/HizmetSablon.png) | Hazır listeden hizmet seç (işletme türüne göre) | 10 | manageListServiceTemplates, manageCreateServicesFromTemplates | ✓ |
+| [HizmetEkle](ekranlar/isletme-uygulamasi/HizmetEkle.png) | Hizmet ekle/düzenle: süre, fiyat, aşamalar, kapora, personel | 10 | manageCreateService, manageUpdateService, manageSetBranchServicePrice | ✓ |
+| [HizmetEkleAsama](ekranlar/isletme-uygulamasi/HizmetEkleAsama.png) | Hizmet ekle: aşamaya dokununca menü (Aşamayı düzenle, Aşamayı kaldır) | 10 | — | ✓ |
+| [HizmetEkleKapora](ekranlar/isletme-uygulamasi/HizmetEkleKapora.png) | Hizmet ekle: kapora seçimi (Genel ayara uy, Her zaman iste, İsteme) | 10 | — | ✓ |
+| [AsamaEkle](ekranlar/isletme-uygulamasi/AsamaEkle.png) | Aşama ekle (alt sayfa): ad, süre, personel boşta | 10 | — | ✓ |
+| [KategoriEkle](ekranlar/isletme-uygulamasi/KategoriEkle.png) | Kategori ekle (alt sayfa) | 10 | manageCreateServiceCategory, manageUpdateServiceCategory | ✓ |
+| [Personel](ekranlar/isletme-uygulamasi/Personel.png) | Personel listesi | 10 | manageListStaff | ✓ |
+| [PersonelBos](ekranlar/isletme-uygulamasi/PersonelBos.png) | Personel yok: ilk personeli ekle | 10 | — | ✓ |
+| [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim, davet SMS | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
+| [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, prim | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
+| [IzinEkle](ekranlar/isletme-uygulamasi/IzinEkle.png) | İzin ekle (alt sayfa) | 10 | manageCreateTimeOff | ✓ |
+| [IzinEkleSaatli](ekranlar/isletme-uygulamasi/IzinEkleSaatli.png) | İzin ekle: saatli (tek tarih, başlangıç ve bitiş saati) | 10 | manageCreateTimeOff | ✓ |
+| [PersonelHizmetAyar](ekranlar/isletme-uygulamasi/PersonelHizmetAyar.png) | Personel: hizmete özel süre ve ek ücret (alt sayfa) | 10 | manageSetStaffServices | ✓ |
+| [PersonelPrim](ekranlar/isletme-uygulamasi/PersonelPrim.png) | Personel: hizmet ve satış primi (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelSaatleri](ekranlar/isletme-uygulamasi/PersonelSaatleri.png) | Personel: kişinin haftalık saatleri, işletme saatlerini kopyala | 10 | manageSetStaffWorkingHours | ✓ |
+| [PersonelHizmetler](ekranlar/isletme-uygulamasi/PersonelHizmetler.png) | Personel: verdiği hizmetler | 10 | manageSetStaffServices | ✓ |
+| [PersonelRol](ekranlar/isletme-uygulamasi/PersonelRol.png) | Personel: rol seçimi (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelUnvan](ekranlar/isletme-uygulamasi/PersonelUnvan.png) | Personel: unvan (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelPasif](ekranlar/isletme-uygulamasi/PersonelPasif.png) | Personel: pasifleştir onayı | 10 | manageUpdateStaff | ✓ |
+| [RezervasyonGaleriFoto](ekranlar/isletme-uygulamasi/RezervasyonGaleriFoto.png) | Rezervasyon sayfası: galeri fotoğrafı (sola, sağa taşı, kaldır; alt sayfa) | 10 | manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
+| [GaleriKirp](ekranlar/isletme-uygulamasi/GaleriKirp.png) | Rezervasyon sayfası: galeri fotoğrafını 4:3 kırpma (galeriden seçince) | 10 | manageAddBrandGalleryPhoto | ✓ |
+| [RandevuDetayIade](ekranlar/isletme-uygulamasi/RandevuDetayIade.png) | Randevu: kapora alınmış iptal randevu, Salon iade etti | 10 | manageGetAppointment | ✓ |
+| [KaporaIade](ekranlar/isletme-uygulamasi/KaporaIade.png) | Salon iade etti: iade tutarı ve not (alt sayfa) | 10 | manageMarkDepositRefunded | ✓ |
+| [OdemeAlHediye](ekranlar/isletme-uygulamasi/OdemeAlHediye.png) | Tamamla ve ödeme al: sadakat hediyesi | 10 | manageCompleteAppointment, manageGetCustomerLoyaltyCard | ✓ |
+| [OdemeAlHediyeCeki](ekranlar/isletme-uygulamasi/OdemeAlHediyeCeki.png) | Tamamla ve ödeme al: hediye çekiyle ödeme | 10 | manageCompleteAppointment, manageLookupGiftVoucher | ✓ |
+| [Kasa](ekranlar/isletme-uygulamasi/Kasa.png) | Kasa: günün tahsilatları, yöntem kartları | 10 | manageGetCashDay | ✓ |
+| [KasaBos](ekranlar/isletme-uygulamasi/KasaBos.png) | Kasa: tahsilat yok | 10 | manageGetCashDay | ✓ |
+| [GunKapat](ekranlar/isletme-uygulamasi/GunKapat.png) | Günü kapat: kasa sayımı (alt sayfa) | 10 | manageCloseCashDay | ✓ |
+| [Paketler](ekranlar/isletme-uygulamasi/Paketler.png) | Paket tanımları | 10 | manageListPackages | ✓ |
+| [PaketlerBos](ekranlar/isletme-uygulamasi/PaketlerBos.png) | Paketler: tanım yok | 10 | manageListPackages | ✓ |
+| [PaketOlustur](ekranlar/isletme-uygulamasi/PaketOlustur.png) | Paket oluştur ve düzenle | 10 | manageCreatePackage, manageUpdatePackage | ✓ |
+| [PaketSat](ekranlar/isletme-uygulamasi/PaketSat.png) | Müşteriye paket sat | 10 | manageSellPackage | ✓ |
+| [PaketSeansGeriVer](ekranlar/isletme-uygulamasi/PaketSeansGeriVer.png) | Seans geri ver (alt sayfa) | 10 | manageRestorePackageSession | ✓ |
+| [PaketDevret](ekranlar/isletme-uygulamasi/PaketDevret.png) | Paketi devret (alt sayfa) | 10 | manageTransferCustomerPackage | ✓ |
+| [HediyeCekleri](ekranlar/isletme-uygulamasi/HediyeCekleri.png) | Hediye çekleri: liste, süzgeç, kod arama | 10 | manageListGiftVouchers | ✓ |
+| [HediyeCekiSat](ekranlar/isletme-uygulamasi/HediyeCekiSat.png) | Hediye çeki sat | 10 | manageSellGiftVoucher | ✓ |
+| [MusteriKartiPaketler](ekranlar/isletme-uygulamasi/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 10 | manageListCustomerPackages | ✓ |
+| [MusteriKartiOdemeler](ekranlar/isletme-uygulamasi/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 10 | manageListCustomerPayments | ✓ |
+| [MusteriKartiDegerlendirmeler](ekranlar/isletme-uygulamasi/MusteriKartiDegerlendirmeler.png) | Müşteri kartı: Değerlendirmeler sekmesi | 10 | manageListCustomerReviews | ✓ |
+| [SadakatDuzelt](ekranlar/isletme-uygulamasi/SadakatDuzelt.png) | Damgayı düzelt (alt sayfa) | 10 | manageAdjustCustomerLoyaltyCard | ✓ |
+| [MusteriSms](ekranlar/isletme-uygulamasi/MusteriSms.png) | Müşteriye SMS: şablon seçimi (alt sayfa) | 10 | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
+| [MusterilerTekrar](ekranlar/isletme-uygulamasi/MusterilerTekrar.png) | Müşteriler › Tekrar zamanı: Ara, Arandı | 10 | manageListRebookDueCustomers, manageMarkCustomerCalled | ✓ |
+| [MusterilerTekrarBos](ekranlar/isletme-uygulamasi/MusterilerTekrarBos.png) | Müşteriler › Tekrar zamanı: aranacak yok | 10 | manageListRebookDueCustomers | ✓ |
+| [Bekleme](ekranlar/isletme-uygulamasi/Bekleme.png) | Bekleme listesi | 10 | manageListWaitlist, manageWithdrawWaitlistOffer | ✓ |
+| [BeklemeBos](ekranlar/isletme-uygulamasi/BeklemeBos.png) | Bekleme listesi: bekleyen yok | 10 | manageListWaitlist | ✓ |
+| [BeklemeEkle](ekranlar/isletme-uygulamasi/BeklemeEkle.png) | Bekleme listesine ekle (alt sayfa) | 10 | manageAddToWaitlist | ✓ |
+| [BeklemeSaatOner](ekranlar/isletme-uygulamasi/BeklemeSaatOner.png) | Bekleme: saat öner (alt sayfa) | 10 | manageOfferSlot | ✓ |
+| [Degerlendirmeler](ekranlar/isletme-uygulamasi/Degerlendirmeler.png) | Değerlendirmeler: liste ve süzgeç | 10 | manageListReviews | ✓ |
+| [DegerlendirmeYanit](ekranlar/isletme-uygulamasi/DegerlendirmeYanit.png) | Değerlendirmeyi yanıtla (alt sayfa) | 10 | manageReplyReview | ✓ |
+| [MainSahip](ekranlar/isletme-uygulamasi/MainSahip.png) | Bugün, işletme sahibi: ciro, doluluk, Dikkat isteyenler (report.view) | 10 | manageGetToday, manageGetOverview | ✓ |
+| [Raporlar](ekranlar/isletme-uygulamasi/Raporlar.png) | Raporlar ve prim: dönem, hak edilen gelir, tahsilat, gelmedi, online pay, günlük tahsilat, personel primi | 10 | manageGetReportOverview, manageGetCommissionReport | ✓ |
+| [RaporlarBos](ekranlar/isletme-uygulamasi/RaporlarBos.png) | Raporlar: veri yok | 10 | — | ✓ |
+| [Abonelik](ekranlar/isletme-uygulamasi/Abonelik.png) | Abonelik ve fatura: plan, şube, personel, faturalar (PDF paylaş), havale bilgisi | 10 | manageGetSubscription, manageListInvoices, manageGetInvoicePdf | ✓ |
+| [HavaleBildir](ekranlar/isletme-uygulamasi/HavaleBildir.png) | Havaleyi bildir (alt sayfa): gönderen adı, dekont | 10 | manageNotifyTransfer | ✓ |
+| [Kontor](ekranlar/isletme-uygulamasi/Kontor.png) | SMS ve kontör: bakiye, bu ay gönderilen, gönderen adı | 10 | manageGetSmsOverview | ✓ |
+| [KontorAl](ekranlar/isletme-uygulamasi/KontorAl.png) | Kontör al (alt sayfa): paket seçimi | 10 | manageListCreditPackages | ✓ |
+| [KontorAlHavale](ekranlar/isletme-uygulamasi/KontorAlHavale.png) | Kontör al: havale bilgisi (alt sayfa) | 10 | managePurchaseCredits | ✓ |
+| [GonderenAdi](ekranlar/isletme-uygulamasi/GonderenAdi.png) | Gönderen adı başvurusu (alt sayfa) | 10 | manageRequestSmsSender | ✓ |
+| [BildirimAyarlariMarka](ekranlar/isletme-uygulamasi/BildirimAyarlariMarka.png) | Müşteri bildirimleri: hatırlatma zamanları, değerlendirme daveti, haftalık özet, şablon listesi | 10 | manageGetNotificationSettings, manageUpdateNotificationSettings | ✓ |
+| [Sadakat](ekranlar/isletme-uygulamasi/Sadakat.png) | Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme | 10 | manageGetLoyaltyProgram, manageUpdateLoyaltyProgram | ✓ |
+| [PersonelYetkileri](ekranlar/isletme-uygulamasi/PersonelYetkileri.png) | Personele ek yetkiler: kendi randevusunu iptal, kapora işaretleme | 10 | manageGetStaffPermissionSettings, manageUpdateStaffPermissionSettings | ✓ |
+| [PanelGerekli](ekranlar/isletme-uygulamasi/PanelGerekli.png) | Salon panelinden yapılır (alt sayfa): webde kalan işler, panel bağlantısı (S-31) | 10 | — | ✓ |
 
 ## Bildirim ve dağıtım
 

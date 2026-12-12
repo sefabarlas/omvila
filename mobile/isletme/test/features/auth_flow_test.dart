@@ -5,6 +5,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/fake_api.dart';
 import '../helpers/fixtures.dart';
+import 'today_screen_test.dart' show tapCentered;
 
 // Kural: ürün kuralı 7 (salon girişi yalnız telefon + SMS kodu),
 // kodlama-flutter.md § API (yenileme jetonu güvenli depoda, mobil istemci
@@ -32,8 +33,13 @@ void main() {
     expect(find.text('İşim\ncebimde.'), findsOneWidget);
     expect(
       find.text(
-        'Hesabınız yok mu? İşletme sahibiniz sizi personel olarak eklemeli.',
+        "OMVILA'da yeni misiniz? İşletmenizi oluşturun",
+        findRichText: true,
       ),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Personelseniz işletme sahibiniz sizi eklemeli.'),
       findsOneWidget,
     );
 
@@ -96,25 +102,6 @@ void main() {
     expect(h.api.to('POST', otpRequest), isEmpty);
   });
 
-  testWidgets('kayıtlı hesap yoksa açıklama', (tester) async {
-    final h = signedOut();
-    h.api.reply('POST', otpVerify, {
-      'result': 'SignupRequired',
-      'signupToken': 'st',
-    });
-    await h.pumpApp(tester);
-    await tester.enterText(find.byType(TextField), '5324187705');
-    await tester.tap(find.text('Kod gönder'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(EditableText).last, '482193');
-    await tester.pumpAndSettle();
-    expect(
-      find.textContaining('Bu numarayla kayıtlı bir işletme hesabı yok.'),
-      findsOneWidget,
-    );
-    expect(h.store.values['auth.refreshToken'], isNull);
-  });
-
   testWidgets('yanlış kod sunucu mesajıyla', (tester) async {
     final h = signedOut();
     h.api.reply('POST', otpVerify, {'code': 'otp_invalid'}, status: 422);
@@ -159,15 +146,20 @@ void main() {
     expect(h.store.values['auth.refreshToken'], isNull);
   });
 
-  testWidgets('Profil → Çıkış yap', (tester) async {
+  testWidgets('Menü → Çıkış yap', (tester) async {
     final h = Harness()..signIn();
     h.api
       ..reply('GET', '/api/v1/manage/today', todayJson())
       ..reply('POST', '/api/v1/manage/auth/logout', null, status: 204);
     await h.pumpApp(tester);
-    await tester.tap(find.bySemanticsLabel('Profil'));
+    await tester.tap(find.bySemanticsLabel('Menü'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Çıkış yap'));
+    await tester.scrollUntilVisible(
+      find.text('Çıkış yap'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tapCentered(tester, find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(find.text('Kod gönder'), findsOneWidget);
     expect(h.store.values['auth.refreshToken'], isNull);

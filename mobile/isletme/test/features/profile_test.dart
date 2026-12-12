@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/fake_api.dart';
@@ -18,6 +20,14 @@ import 'today_screen_test.dart' show tapCentered;
 // aralığı salt okunur; kapatılamaz olaylar yalnız sahip/yöneticiye yazılır.
 // Ayarlar: ayarlar ikonu açar; Tema Açık / Koyu / Sistem, kayıt yoksa Sistem,
 // seçim anında uygulanır ve yalnız cihazda saklanır.
+/// Menü uzun: satırı görünür kılar (ListView tembel kurar).
+Future<void> reveal(WidgetTester tester, String text) =>
+    tester.scrollUntilVisible(
+      find.text(text),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+
 void main() {
   const commissionPath = '/api/v1/manage/me/commission-summary';
   const prefsPath = '/api/v1/manage/me/notification-preferences';
@@ -29,7 +39,7 @@ void main() {
     bool settle = true,
   }) => openTab(
     tester,
-    'Profil',
+    'Menü',
     session: session,
     settle: settle,
     setup: (api) => api
@@ -44,34 +54,51 @@ void main() {
       ..reply('POST', '/api/v1/manage/auth/logout', null, status: 204),
   );
 
-  testWidgets('yükleniyor', (tester) async {
-    final pending = Completer<FakeResponse>();
-    await open(tester, commission: () => pending.future, settle: false);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    pending.complete(FakeResponse(200, commissionJson()));
+  Future<void> openCommission(WidgetTester tester) async {
+    await tester.tap(find.text('KASIM PRİMİM'));
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('Menü: başlık, prim kutuları, Kurulum ve Hesap', (tester) async {
+    await open(tester);
+    expect(find.text('Menü'), findsWidgets);
+    expect(find.text('Defne Kaya'), findsOneWidget);
+    expect(find.text('Kuaför Defne · İşletme sahibi'), findsOneWidget);
     expect(find.text('KASIM PRİMİM'), findsOneWidget);
+    expect(find.text(formatMoney(684000)), findsOneWidget);
+    expect(find.text('1–25 Kasım'), findsOneWidget);
+    expect(find.text('RANDEVU'), findsOneWidget);
+    expect(find.text('94'), findsOneWidget);
+    expect(find.text('puan 4,9 · gelmedi %4'), findsOneWidget);
+    for (final row in ['İşletme bilgileri', 'Bildirim ayarları', 'Ayarlar']) {
+      await reveal(tester, row);
+      expect(find.text(row), findsOneWidget);
+    }
   });
 
-  testWidgets('hata: mesaj ve Tekrar dene', (tester) async {
-    var fail = true;
+  testWidgets('Primim hata: mesaj ve Tekrar dene', (tester) async {
+    var fail = false;
     await open(
       tester,
       commission: () => fail
           ? const FakeResponse(500, {'code': 'try_again'})
           : FakeResponse(200, commissionJson()),
     );
+    fail = true;
+    await openCommission(tester);
+    ProviderScope.containerOf(tester.element(find.text('Primim')))
+        .invalidate(myCommissionProvider);
+    await tester.pumpAndSettle();
     expect(find.text('Primim yüklenemedi'), findsOneWidget);
     fail = false;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
-    expect(find.text('KASIM PRİMİM'), findsOneWidget);
+    expect(find.text('Hizmet geliri ${formatMoney(2850000)}'), findsOneWidget);
   });
 
-  testWidgets('dolu: prim, sayaçlar, hafta, son primler', (tester) async {
+  testWidgets('Primim dolu: sayaçlar, hafta, son primler', (tester) async {
     await open(tester);
-    expect(find.text('Defne Kaya'), findsOneWidget);
-    expect(find.text('İşletme sahibi · Kadıköy'), findsOneWidget);
+    await openCommission(tester);
     expect(find.text('KASIM PRİMİM'), findsOneWidget);
     expect(find.text('1–25 Kasım'), findsOneWidget);
     expect(find.text(formatMoney(684000)), findsOneWidget);
@@ -99,6 +126,15 @@ void main() {
     );
   });
 
+  testWidgets('prim yüklenemezse kutular gizli, menü çalışır', (tester) async {
+    await open(
+      tester,
+      commission: () => const FakeResponse(500, {'code': 'try_again'}),
+    );
+    expect(find.text('KASIM PRİMİM'), findsNothing);
+    expect(find.text('İşletme bilgileri'), findsOneWidget);
+  });
+
   testWidgets('personel kaydı yoksa (404) prim bölümü gizli', (tester) async {
     await open(
       tester,
@@ -106,6 +142,7 @@ void main() {
     );
     expect(find.text('KASIM PRİMİM'), findsNothing);
     expect(find.text('Primim yüklenemedi'), findsNothing);
+    await reveal(tester, 'Çıkış yap');
     expect(find.text('Çıkış yap'), findsOneWidget);
   });
 
@@ -121,13 +158,20 @@ void main() {
       },
     );
     expect(h.api.to('GET', commissionPath), isEmpty);
+    await reveal(tester, 'Çıkış yap');
     expect(find.text('Çıkış yap'), findsOneWidget);
   });
 
   testWidgets('personel: yalnız kendi primi, rol adı', (tester) async {
     final h = await open(tester, session: staffSessionJson);
-    expect(find.text('Personel · Kadıköy'), findsOneWidget);
+    expect(find.text('Kuaför Defne · Personel'), findsOneWidget);
     expect(find.text('KASIM PRİMİM'), findsOneWidget);
+    // Personel: Kurulum ve Hesap yok; yalnız bildirim ayarları ve tema.
+    expect(find.text('Kurulum'), findsNothing);
+    expect(find.text('Hesap'), findsNothing);
+    expect(find.text('İşletme bilgileri'), findsNothing);
+    expect(find.text('Bildirim ayarları'), findsOneWidget);
+    expect(find.text('Tema'), findsOneWidget);
     final request = h.api.to('GET', commissionPath).single;
     // Kendi özeti: kimlik veya personel parametresi gönderilmez.
     expect(request.options.queryParameters, isEmpty);
@@ -137,6 +181,11 @@ void main() {
     tester,
   ) async {
     final h = await open(tester);
+    await tester.scrollUntilVisible(
+      find.text('Çıkış yap'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tapCentered(tester, find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(find.text('Kod gönder'), findsOneWidget);
@@ -152,7 +201,8 @@ void main() {
     ) async {
       final h = await open(tester);
       expect(themeMode(tester), ThemeMode.system);
-      await tester.tap(find.byTooltip('Ayarlar'));
+      await reveal(tester, 'Ayarlar');
+      await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       expect(find.text('Bildirim ayarları'), findsOneWidget);
       expect(find.text(OmvilaTemaTercihi.aciklama), findsOneWidget);
@@ -190,7 +240,14 @@ void main() {
         h.api.on('GET', prefsPath, (_) => prefs());
       }
 
-      await tester.tap(find.byTooltip('Ayarlar'));
+      await reveal(tester, 'Ayarlar');
+
+      await tester.scrollUntilVisible(
+        find.text('Ayarlar'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Bildirim ayarları'));
       await tester.pumpAndSettle();

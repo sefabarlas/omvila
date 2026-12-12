@@ -10,6 +10,8 @@ import 'package:omvila_isletme/features/appointments/data/appointment_repository
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
 import 'package:omvila_isletme/features/appointments/presentation/checkout_sheet.dart';
+import 'package:omvila_isletme/features/appointments/presentation/deposit_history.dart';
+import 'package:omvila_isletme/features/appointments/presentation/deposit_refund_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/deposit_sheet.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
@@ -88,6 +90,7 @@ class _DetailBody extends StatelessWidget {
     final a = appointment;
     final tz = a.timeZone;
     final deposit = depositValue(a);
+    final closedWithDeposit = showsDepositCard(a);
     final note = [
       a.customerNote,
       a.staffNote,
@@ -104,80 +107,84 @@ class _DetailBody extends StatelessWidget {
         const SizedBox(height: OmvilaBosluk.bosluk3),
         _CustomerCard(appointment: a),
         const SizedBox(height: OmvilaBosluk.bosluk3),
-        SurfaceCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SectionLabel('Hizmetler'),
-              for (final item in activeItems(a))
-                Padding(
-                  padding: const EdgeInsets.only(top: OmvilaBosluk.bosluk3),
-                  child: IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Container(
-                          width: 4,
-                          decoration: BoxDecoration(
-                            color: r.marka,
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                        const SizedBox(width: OmvilaBosluk.bosluk3),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                item.serviceName,
-                                style: OmvilaYazi.govdeGuclu.copyWith(
-                                  color: r.metin,
-                                ),
-                              ),
-                              Text(
-                                [
-                                  timeRange(item.startUtc, item.endUtc, tz),
-                                  if (item.staffName != null)
-                                    firstNameOf(item.staffName),
-                                ].join(' · '),
-                                style: OmvilaYazi.aciklama.copyWith(
-                                  color: r.metinIkincil,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Center(
-                          child: Text(
-                            (item.paidFromPackage ?? false)
-                                ? 'Paketten'
-                                : formatMoney(itemAmount(item)),
-                            style: OmvilaYazi.govdeGuclu.copyWith(
-                              color: r.metin,
+        if (closedWithDeposit)
+          DepositCard(appointment: a)
+        else ...[
+          SurfaceCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SectionLabel('Hizmetler'),
+                for (final item in activeItems(a))
+                  Padding(
+                    padding: const EdgeInsets.only(top: OmvilaBosluk.bosluk3),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Container(
+                            width: 4,
+                            decoration: BoxDecoration(
+                              color: r.marka,
+                              borderRadius: BorderRadius.circular(2),
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: OmvilaBosluk.bosluk3),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  item.serviceName,
+                                  style: OmvilaYazi.govdeGuclu.copyWith(
+                                    color: r.metin,
+                                  ),
+                                ),
+                                Text(
+                                  [
+                                    timeRange(item.startUtc, item.endUtc, tz),
+                                    if (item.staffName != null)
+                                      firstNameOf(item.staffName),
+                                  ].join(' · '),
+                                  style: OmvilaYazi.aciklama.copyWith(
+                                    color: r.metinIkincil,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Center(
+                            child: Text(
+                              (item.paidFromPackage ?? false)
+                                  ? 'Paketten'
+                                  : formatMoney(itemAmount(item)),
+                              style: OmvilaYazi.govdeGuclu.copyWith(
+                                color: r.metin,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: OmvilaBosluk.bosluk3),
-        SurfaceCard(
-          padding: const EdgeInsets.symmetric(
-            horizontal: OmvilaBosluk.bosluk4,
-            vertical: OmvilaBosluk.bosluk1,
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          SurfaceCard(
+            padding: const EdgeInsets.symmetric(
+              horizontal: OmvilaBosluk.bosluk4,
+              vertical: OmvilaBosluk.bosluk1,
+            ),
+            child: LabelValueRows(
+              rows: [
+                LabelValue('Toplam', money(a.total)),
+                if (deposit != null) LabelValue('Kapora', deposit),
+                LabelValue('Kalan', money(a.amountDue)),
+              ],
+            ),
           ),
-          child: LabelValueRows(
-            rows: [
-              LabelValue('Toplam', money(a.total)),
-              if (deposit != null) LabelValue('Kapora', deposit),
-              LabelValue('Kalan', money(a.amountDue)),
-            ],
-          ),
-        ),
+        ],
         if (note.isNotEmpty) ...[
           const SizedBox(height: OmvilaBosluk.bosluk3),
           SurfaceCard(
@@ -190,6 +197,10 @@ class _DetailBody extends StatelessWidget {
               ],
             ),
           ),
+        ],
+        if (closedWithDeposit && a.history.isNotEmpty) ...[
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          HistoryCard(appointment: a),
         ],
       ],
     );
@@ -412,7 +423,7 @@ class _RoundIconButton extends StatelessWidget {
   }
 }
 
-enum _Primary { deposit, approve, checkIn, complete }
+enum _Primary { deposit, approve, checkIn, complete, refund }
 
 _Primary? _primaryFor(ManageSession session, AppointmentDetail a) {
   if (depositAwaited(a)) {
@@ -426,6 +437,10 @@ _Primary? _primaryFor(ManageSession session, AppointmentDetail a) {
       _Primary.checkIn,
     AppointmentStatus.checkedIn when session.can('appointment.complete') =>
       _Primary.complete,
+    // Kapora alınmış, randevu kapanmış (iptal, gelmedi, tamamlandı): "Salon
+    // iade etti" (RandevuDetayIade, Dilim 10).
+    _ when depositRefundable(a) && session.can('appointment.deposit.mark') =>
+      _Primary.refund,
     _ => null,
   };
 }
@@ -552,6 +567,15 @@ class _BottomBarState extends ConsumerState<_BottomBar> {
         boyut: OmvilaButonBoyutu.lg,
         tamGenislik: true,
         onPressed: _busy ? null : () => _sheet(CheckoutSheet(appointment: _a)),
+      ),
+      _Primary.refund => OmvilaButon(
+        etiket: 'Salon iade etti',
+        ikon: LucideIcons.banknote,
+        boyut: OmvilaButonBoyutu.lg,
+        tamGenislik: true,
+        onPressed: _busy
+            ? null
+            : () => _sheet(DepositRefundSheet(appointment: _a)),
       ),
       null => null,
     };

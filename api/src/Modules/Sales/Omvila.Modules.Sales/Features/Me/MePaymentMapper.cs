@@ -10,23 +10,33 @@ internal static class MePaymentMapper
 {
     public const string AwaitingConfirmation = "AwaitingConfirmation";
 
-    /// <summary>v1'de bir tahsilat tek hedefe tahsis edilir; tahsissiz kayıt hedefsizdir (PaymentRows ile aynı kural).</summary>
-    public static PaymentAllocation? Target(Payment payment) => payment.Allocations.OrderBy(a => a.Id).FirstOrDefault();
+    /// <summary>Asıl hedef: randevu tahsisi varsa o, yoksa ilk tahsis; tahsissiz kayıt hedefsizdir (PaymentRows ile aynı kural).</summary>
+    public static PaymentAllocation? Target(Payment payment) =>
+        payment.Allocations.FirstOrDefault(a => a.TargetType == AllocationTargetType.Appointment) ?? payment.Allocations.OrderBy(a => a.Id).FirstOrDefault();
 
-    // Kural: sözleşme MePaymentRow (Deposit, AppointmentPayment, PackagePurchase; Recorded / Refunded / PartiallyRefunded)
+    /// <summary>Ürün satışına tahsis (C3): randevusuz satışta tek hedef, tamamlamada randevuyla birlikte.</summary>
+    public static PaymentAllocation? ProductTarget(Payment payment) =>
+        payment.Allocations.FirstOrDefault(a => a.TargetType == AllocationTargetType.ProductSale);
+
+    // Kural: sözleşme MePaymentRow (Deposit, AppointmentPayment, PackagePurchase, ProductPurchase; Recorded / Refunded / PartiallyRefunded)
     public static MePaymentRow FromPayment(
         Payment payment,
         CustomerBrandCard brand,
         string timeZone,
         IReadOnlyDictionary<Guid, AppointmentPaymentContext> contexts,
-        IReadOnlyDictionary<Guid, CustomerPackage> packages)
+        IReadOnlyDictionary<Guid, CustomerPackage> packages,
+        IReadOnlyDictionary<Guid, string> productSummaries)
     {
         var currency = Enum.TryParse<Currency>(payment.CurrencyCode, out var c) ? c : PlatformDefaults.DefaultCurrency;
         var target = Target(payment);
         var package = target is { TargetType: AllocationTargetType.CustomerPackage } && packages.TryGetValue(target.TargetId, out var p) ? p : null;
         var appointmentId = target is { TargetType: AllocationTargetType.Appointment } ? target.TargetId : (Guid?)null;
         var context = appointmentId is { } id && contexts.TryGetValue(id, out var found) ? found : null;
-        var kind = payment.IsDeposit ? "Deposit" : package is not null || target is { TargetType: AllocationTargetType.CustomerPackage } ? "PackagePurchase" : "AppointmentPayment";
+        var kind = payment.IsDeposit ? "Deposit"
+            : target is { TargetType: AllocationTargetType.CustomerPackage } ? "PackagePurchase"
+            : target is { TargetType: AllocationTargetType.ProductSale } ? "ProductPurchase"
+            : "AppointmentPayment";
+        var product = ProductTarget(payment) is { } sale && productSummaries.TryGetValue(sale.TargetId, out var summary) ? summary : null;
         return new MePaymentRow(
             payment.Id,
             kind,
@@ -41,7 +51,8 @@ internal static class MePaymentMapper
             context?.StartUtc,
             context?.ServiceNames,
             package?.PackageNameSnapshot,
-            package?.TotalSessions);
+            package?.TotalSessions,
+            product);
     }
 
     /// <summary>"Salon onayı bekleniyor": tahsilat kaydı değildir, kimlik randevunundur (sözleşme MePaymentStatus).</summary>

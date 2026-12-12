@@ -142,3 +142,56 @@ int amountToCollect(AppointmentDetail a, List<RedemptionMatch> redemptions) {
   final due = a.amountDue.amountMinor - redeemed;
   return due < 0 ? 0 : due;
 }
+
+/// "Sadakat hediyesini kullan" (OdemeAlHediye, C6): hakkın hizmetiyle aynı,
+/// etkin ve paketten ödenmemiş kalem. Sunucu aynı kuralı denetler (409
+/// loyalty_reward_unavailable). Bir randevuda en çok bir hak.
+class LoyaltyGift {
+  /// Eşleşme.
+  const new({
+    required this.request,
+    required this.serviceName,
+    required this.amountMinor,
+    required this.rewardCount,
+  });
+
+  /// Sunucuya giden kullanım.
+  final LoyaltyRewardRedemptionRequest request;
+
+  /// "Fön".
+  final String serviceName;
+
+  /// Kalemin fiyatı: alınacak tutardan düşer.
+  final int amountMinor;
+
+  /// Karttaki kullanılabilir hak sayısı ("1 hediye hakkı").
+  final int rewardCount;
+}
+
+/// İlk kazanılan haktan başlayarak eşleşen ilk hak; yoksa null (panelle
+/// aynı).
+LoyaltyGift? loyaltyGift(AppointmentDetail a, CustomerLoyaltyCard? card) {
+  if (card?.program == null) {
+    return null;
+  }
+
+  for (final reward in card!.rewards) {
+    for (final item in a.items) {
+      if (item.status == AppointmentItemViewStatusEnum.active &&
+          !(item.paidFromPackage ?? false) &&
+          item.serviceId == reward.serviceId) {
+        return LoyaltyGift(
+          request: LoyaltyRewardRedemptionRequest(
+            appointmentItemId: item.id,
+            loyaltyRewardId: reward.id,
+          ),
+          serviceName: item.serviceName,
+          amountMinor: itemAmount(item),
+          rewardCount: card.rewards.length,
+        );
+      }
+    }
+  }
+
+  return null;
+}

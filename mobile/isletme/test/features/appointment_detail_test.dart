@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
+import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
 import '../helpers/fake_api.dart';
 import '../helpers/fixtures.dart';
+import '../helpers/gift_voucher_fixtures.dart';
 
 // Kural: dilim-05 KK5 (OdemeAl: kapora havale düşümü, yöntem çipleri, ikinci
 // ödeme, payment_total_mismatch; kart formu yok), KK10 (personel: telefon
@@ -193,8 +195,17 @@ void main() {
     Future<Harness> openCheckout(
       WidgetTester tester, {
       Map<String, Object?>? packages,
+      Map<String, Object?>? loyalty,
     }) async {
       final h = await openDetail(tester, checkedInId, json: checkedInJson());
+      if (loyalty != null) {
+        h.api.reply(
+          'GET',
+          '/api/v1/manage/customers/$customerId/loyalty-card',
+          loyalty,
+        );
+      }
+
       if (packages != null) {
         h.api.reply(
           'GET',
@@ -294,6 +305,157 @@ void main() {
       expect(find.textContaining('aynı olmalı'), findsOneWidget);
     });
 
+    testWidgets('Hediye çeki: kodla bulunur, bakiye kutusu, gövde', (
+      tester,
+    ) async {
+      final h = await openCheckout(tester);
+      h.api
+        ..reply(
+          'GET',
+          '/api/v1/manage/gift-vouchers/lookup',
+          voucherJson(
+            id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fd002',
+            code: 'R8TD-3HWN',
+            amountMinor: 150000,
+            expiresOn: '2027-11-18',
+          ),
+        )
+        ..reply('POST', path(checkedInId, '/complete'), checkedInJson());
+      await tester.tap(find.text('Hediye çeki'));
+      await tester.pumpAndSettle();
+      expect(find.text('Çekle öde ve tamamla'), findsOneWidget);
+      expect(
+        find.textContaining('çek satıldığı gün tahsil edildi'),
+        findsOneWidget,
+      );
+      await tester.enterText(find.byType(TextField).first, 'r8td-3hwn');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(
+        h.api
+            .to('GET', '/api/v1/manage/gift-vouchers/lookup')
+            .single
+            .options
+            .queryParameters['code'],
+        'R8TD3HWN',
+      );
+      expect(
+        find.textContaining("18 Kasım 2027'ye kadar", findRichText: true),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('ödemeden sonra 260', findRichText: true),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Çekle öde ve tamamla'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(checkedInId, '/complete')).single;
+      expect(post.body, {
+        'payments': <Object?>[],
+        'giftVoucherRedemptions': [
+          {
+            'giftVoucherId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fd002',
+            'amount': {'amountMinor': 124000, 'currency': 'TRY'},
+          },
+        ],
+      });
+    });
+
+    testWidgets('Hediye çeki: bakiye yetmezse ikinci ödeme', (tester) async {
+      final h = await openCheckout(tester);
+      h.api
+        ..reply(
+          'GET',
+          '/api/v1/manage/gift-vouchers/lookup',
+          voucherJson(
+            id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fd003',
+            code: 'PN3F-8LKD',
+            balanceMinor: 30000,
+          ),
+        )
+        ..reply('POST', path(checkedInId, '/complete'), checkedInJson());
+      await tester.tap(find.text('Hediye çeki'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'PN3F8LKD');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Çekle öde ve tamamla'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('bakiyesini'), findsOneWidget);
+      expect(h.api.to('POST', path(checkedInId, '/complete')), isEmpty);
+
+      await tester.enterText(find.byType(TextField).at(1), '300');
+      await tester.tap(find.text('İkinci ödeme ekle'));
+      await tester.pumpAndSettle();
+      expect(find.text('İkinci ödeme ekle'), findsNothing);
+      await tester.tap(find.text('1.240\u00a0₺ al ve tamamla'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(checkedInId, '/complete')).single;
+      expect(post.body, {
+        'payments': [
+          {
+            'method': 'Card',
+            'amount': {'amountMinor': 94000, 'currency': 'TRY'},
+          },
+        ],
+        'giftVoucherRedemptions': [
+          {
+            'giftVoucherId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fd003',
+            'amount': {'amountMinor': 30000, 'currency': 'TRY'},
+          },
+        ],
+      });
+    });
+
+    testWidgets('Hediye çeki: bilinmeyen kod', (tester) async {
+      final h = await openCheckout(tester);
+      h.api.reply('GET', '/api/v1/manage/gift-vouchers/lookup', {
+        'code': 'not_found',
+      }, status: 404);
+      await tester.tap(find.text('Hediye çeki'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'AAAA-BBBB');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(find.text('Bu kodla çek bulunamadı.'), findsOneWidget);
+    });
+
+    testWidgets('Sadakat hediyesi: kalem 0 ₺, gövdede hak', (tester) async {
+      final h = await openCheckout(tester, loyalty: loyaltyCardJson());
+      h.api.reply('POST', path(checkedInId, '/complete'), checkedInJson());
+      expect(find.text('Sadakat hediyesini kullan'), findsOneWidget);
+      expect(
+        find.text('1 hediye hakkı · Fön kalemine uygulanır'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Sadakat hediyesini kullan'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hediye'), findsOneWidget);
+      expect(find.text('1.050\u00a0₺ al ve tamamla'), findsOneWidget);
+      await tester.tap(find.text('Kart'));
+      await tester.pump();
+      await tester.tap(find.text('1.050\u00a0₺ al ve tamamla'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(checkedInId, '/complete')).single;
+      expect(post.body, {
+        'payments': [
+          {
+            'method': 'Card',
+            'amount': {'amountMinor': 105000, 'currency': 'TRY'},
+          },
+        ],
+        'loyaltyRewardRedemption': {
+          'appointmentItemId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c23',
+          'loyaltyRewardId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7a01',
+        },
+      });
+    });
+
+    testWidgets('Sadakat hediyesi: hak yoksa kutu yok', (tester) async {
+      await openCheckout(tester, loyalty: loyaltyCardJson(withReward: false));
+      expect(find.text('Sadakat hediyesini kullan'), findsNothing);
+    });
+
     testWidgets('Paketten: eşleşen kalem düşülür', (tester) async {
       final h = await openCheckout(tester, packages: fonPackagePageJson());
       h.api.reply('POST', path(checkedInId, '/complete'), checkedInJson());
@@ -375,6 +537,135 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Hatırlatma gönderildi'), findsOneWidget);
+    });
+
+    // Dilim 10 KK5: "Kaporasız onayla" waiveDeposit = true ile onaylar.
+    testWidgets('Kaporasız onayla', (tester) async {
+      final h = await openDetail(tester, depositId, json: depositJson());
+      h.api.reply('POST', path(depositId, '/approve'), confirmedJson());
+      await tester.tap(find.text('Kaporayı kontrol et'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kaporasız onayla'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(depositId, '/approve')).single;
+      expect(post.header('If-Match'), 'W/"8839"');
+      expect(post.body, {'waiveDeposit': true});
+      expect(find.text('Kapora almadan onaylandı.'), findsOneWidget);
+    });
+
+    testWidgets('onay izni yoksa Kaporasız onayla yok', (tester) async {
+      await openDetail(
+        tester,
+        depositId,
+        session: {
+          ...ownerSessionJson,
+          'permissions': [
+            for (final p in ownerSessionJson['permissions']! as List<Object?>)
+              if (p != 'appointment.approve') p,
+          ],
+        },
+        json: depositJson(),
+      );
+      await tester.tap(find.text('Kaporayı kontrol et'));
+      await tester.pumpAndSettle();
+      expect(find.text('Henüz gelmedi, hatırlat'), findsOneWidget);
+      expect(find.text('Kaporasız onayla'), findsNothing);
+    });
+  });
+
+  // Dilim 10 KK5: kapora alınmış iptal randevuda "Salon iade etti"
+  // (RandevuDetayIade → KaporaIade); kısmi tutar, If-Match + Idempotency-Key.
+  group('Salon iade etti', () {
+    testWidgets('kısmi iade kaydedilir', (tester) async {
+      final h = await openDetail(
+        tester,
+        depositId,
+        json: cancelledDepositJson(),
+      );
+      h.api.reply(
+        'POST',
+        path(depositId, '/deposit/refund'),
+        cancelledDepositJson(),
+      );
+      await tester.tap(find.text('Salon iade etti'));
+      await tester.pumpAndSettle();
+      expect(find.text('Alınan kapora'), findsOneWidget);
+      await tester.enterText(_field('İade edilen tutar'), '100');
+      await tester.enterText(
+        _field('Not (isteğe bağlı)'),
+        'Müşteri erteleyemedi',
+      );
+      await tester.tap(find.text('İadeyi kaydet'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(depositId, '/deposit/refund')).single;
+      expect(post.header('If-Match'), 'W/"8839"');
+      expect(post.header('Idempotency-Key'), isNotEmpty);
+      expect(post.body, {
+        'amount': {'amountMinor': 10000, 'currency': 'TRY'},
+        'note': 'Müşteri erteleyemedi',
+      });
+      expect(find.text('İade kaydedildi.'), findsOneWidget);
+    });
+
+    testWidgets('alınan kaporadan fazlası gönderilmez', (tester) async {
+      final h = await openDetail(
+        tester,
+        depositId,
+        json: cancelledDepositJson(),
+      );
+      await tester.tap(find.text('Salon iade etti'));
+      await tester.pumpAndSettle();
+      await tester.enterText(_field('İade edilen tutar'), '200');
+      await tester.tap(find.text('İadeyi kaydet'));
+      await tester.pumpAndSettle();
+      expect(h.api.to('POST', path(depositId, '/deposit/refund')), isEmpty);
+      expect(find.text('En çok 150 ₺ iade edilebilir.'), findsOneWidget);
+    });
+
+    testWidgets('personel göremez', (tester) async {
+      await openDetail(
+        tester,
+        depositId,
+        session: staffSessionJson,
+        json: cancelledDepositJson(),
+      );
+      expect(find.text('Salon iade etti'), findsNothing);
+    });
+  });
+
+  // RandevuDetayIade: kapora alınmış iptal randevuda Kapora kartı ve Geçmiş.
+  group('Kapora kartı ve Geçmiş', () {
+    testWidgets('iade işaretlenmedi', (tester) async {
+      await openDetail(tester, depositId, json: cancelledDepositJson());
+      expect(find.text('Kapora'), findsOneWidget);
+      expect(find.text('150 ₺ · havale, 25 Kas'), findsOneWidget);
+      expect(find.text('OMV-7K2X'), findsOneWidget);
+      expect(find.text('İşaretlenmedi'), findsOneWidget);
+      expect(find.textContaining('OMVILA para göndermez'), findsOneWidget);
+      expect(find.text('Hizmetler'), findsNothing);
+      expect(find.text('Toplam'), findsNothing);
+      expect(find.text('Geçmiş'), findsOneWidget);
+      expect(
+        find.text('Online talep oluşturuldu, SMS ile doğrulandı'),
+        findsOneWidget,
+      );
+      expect(find.text('24 Kas 11:40'), findsOneWidget);
+      expect(find.text('Kapora geldi'), findsOneWidget);
+      expect(find.text('25 Kas 09:12'), findsOneWidget);
+      expect(find.text('Müşteri randevuyu iptal etti'), findsOneWidget);
+    });
+
+    testWidgets('iade edildi', (tester) async {
+      await openDetail(tester, depositId, json: refundedDepositJson());
+      expect(find.text('100 ₺ · 27 Kas'), findsOneWidget);
+      expect(find.text('İşaretlenmedi'), findsNothing);
+      expect(find.text('Salon iade etti'), findsNothing);
+    });
+
+    testWidgets('kaporasız randevuda yok', (tester) async {
+      await openDetail(tester, confirmedId, json: confirmedJson());
+      expect(find.text('Geçmiş'), findsNothing);
+      expect(find.text('Toplam'), findsOneWidget);
     });
   });
 
@@ -483,3 +774,9 @@ void main() {
     });
   });
 }
+
+/// Etiketi alanın üstünde olan metin alanı.
+Finder _field(String label) => find.descendant(
+  of: find.widgetWithText(LabeledField, label),
+  matching: find.byType(TextField),
+);

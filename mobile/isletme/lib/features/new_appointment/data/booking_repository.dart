@@ -86,31 +86,25 @@ class SlotQuery {
       Object.hash(branchId, date, staffId, Object.hashAll(serviceIds));
 }
 
+/// Boş saat araması (manageSearchSlots).
+Future<SlotSearchResult> searchSlots(OmvilaApi api, SlotQuery query) => _get(
+  () => api.getManageCalendarApi().manageSearchSlots(
+    branchId: query.branchId,
+    slotSearchRequest: SlotSearchRequest(
+      items: [
+        for (final id in query.serviceIds)
+          AppointmentItemRequest(serviceId: id, staffId: query.staffId),
+      ],
+      date: parseLocalDate(query.date),
+    ),
+  ),
+);
+
 /// Panel için boş saatler (manageSearchSlots; "Defne için boş").
 final FutureProviderFamily<SlotSearchResult, SlotQuery> slotsProvider =
-    FutureProvider.autoDispose.family<SlotSearchResult, SlotQuery>((
-      ref,
-      query,
-    ) async {
-      return await _get(
-        () => ref
-            .watch(apiProvider)
-            .getManageCalendarApi()
-            .manageSearchSlots(
-              branchId: query.branchId,
-              slotSearchRequest: SlotSearchRequest(
-                items: [
-                  for (final id in query.serviceIds)
-                    AppointmentItemRequest(
-                      serviceId: id,
-                      staffId: query.staffId,
-                    ),
-                ],
-                date: parseLocalDate(query.date),
-              ),
-            ),
-      );
-    });
+    FutureProvider.autoDispose.family<SlotSearchResult, SlotQuery>(
+      (ref, query) => searchSlots(ref.watch(apiProvider), query),
+    );
 
 /// Müşteri araması (ad, telefon veya son 4 hane). Personel rolünde telefon
 /// maskeli döner.

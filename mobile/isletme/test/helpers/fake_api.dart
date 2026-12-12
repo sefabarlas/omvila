@@ -9,15 +9,19 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omvila_isletme/app/app.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/owner/data/subscription_repository.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
+import 'package:omvila_isletme/features/setup/data/share_images.dart';
 import 'package:omvila_isletme/main.dart';
 import 'package:omvila_isletme/shared/external_launcher.dart';
 import 'package:omvila_isletme/shared/image_crop.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 import 'package:omvila_isletme/shared/key_value_store.dart';
+import 'package:omvila_isletme/shared/pickers.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 import 'fake_cropper.dart';
+import 'fake_pickers.dart';
 import 'fixtures.dart';
 
 /// Sahte yanıt.
@@ -149,8 +153,17 @@ class Harness {
   /// Dış bağlantılar.
   final launcher = FakeLauncher();
 
+  /// Sistem paylaşımıyla gönderilen görseller (QR kartı, hikâye görseli).
+  final sharedImages = <({Uint8List png, String fileName})>[];
+
+  /// Sistem paylaşımıyla gönderilen dosyalar (fatura PDF'i).
+  final sharedFiles = <({String fileName, String mimeType})>[];
+
   /// Galeriden görsel seçici (varsayılan vazgeçer).
   ImagePickerService imagePicker = () async => null;
+
+  /// Saat ve tarih seçici.
+  final pickers = FakePickers();
 
   /// Kırpıcı (çözülen boyut ve çizimler).
   final cropper = FakeImageCropper();
@@ -167,6 +180,14 @@ class Harness {
     externalLauncherProvider.overrideWithValue(launcher),
     imagePickerProvider.overrideWithValue(() => imagePicker()),
     imageCropperProvider.overrideWithValue(cropper),
+    shareImageProvider.overrideWithValue(
+      (png, fileName) async => sharedImages.add((png: png, fileName: fileName)),
+    ),
+    pickersProvider.overrideWithValue(pickers),
+    shareFileProvider.overrideWithValue(
+      (bytes, fileName, mimeType) async =>
+          sharedFiles.add((fileName: fileName, mimeType: mimeType)),
+    ),
   ];
 
   /// Yenileme jetonu kayıtlı, oturum ve izin ekranı geçilmiş.

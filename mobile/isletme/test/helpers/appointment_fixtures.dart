@@ -158,6 +158,51 @@ Map<String, Object?> depositJson({String? remindedUtc}) => {
 };
 
 /// Onaylı randevu (Derya Şahin 13:00).
+/// Kaporası alınmış, müşterinin iptal ettiği randevu (RandevuDetayIade).
+Map<String, Object?> cancelledDepositJson() => {
+  ...depositJson(),
+  'status': 'Cancelled',
+  'displayStatus': 'Cancelled',
+  'holdExpiresUtc': null,
+  'deposit': {
+    'required': _money(15000),
+    'status': 'Received',
+    'transferCode': 'OMV-7K2X',
+    'receivedUtc': '2026-11-25T06:12:00Z',
+  },
+  'cancellation': {
+    'cancelledUtc': '2026-11-26T15:05:00Z',
+    'cancelledBy': 'Customer',
+    'reason': 'CustomerRequested',
+  },
+  'history': [
+    {
+      'occurredUtc': '2026-11-24T08:40:00Z',
+      'kind': 'Created',
+      'detail': 'Online talep oluşturuldu, SMS ile doğrulandı',
+    },
+    {'occurredUtc': '2026-11-25T06:12:00Z', 'kind': 'DepositReceived'},
+    {
+      'occurredUtc': '2026-11-26T15:05:00Z',
+      'kind': 'Cancelled',
+      'detail': 'Müşteri randevuyu iptal etti',
+    },
+  ],
+};
+
+/// İadesi işaretlenmiş iptal randevu (RandevuDetayIade, iade sonrası).
+Map<String, Object?> refundedDepositJson() => {
+  ...cancelledDepositJson(),
+  'deposit': {
+    'required': _money(15000),
+    'status': 'Refunded',
+    'transferCode': 'OMV-7K2X',
+    'receivedUtc': '2026-11-25T06:12:00Z',
+    'refundedUtc': '2026-11-27T07:30:00Z',
+    'refundedAmount': _money(10000),
+  },
+};
+
 Map<String, Object?> confirmedJson() => {
   'id': confirmedId,
   'branchId': branchId,
@@ -496,3 +541,60 @@ Map<String, Object?> customersJson() => {
   ],
   'nextCursor': null,
 };
+
+/// Sadakat kartı: kural açık, bir Fön hakkı.
+Map<String, Object?> loyaltyCardJson({bool withReward = true, int? stamps}) => {
+  'program': {'stampTarget': 10, 'rewardServiceName': 'Fön'},
+  'stampCount': stamps ?? (withReward ? 0 : 7),
+  'remainingToReward': 10 - (stamps ?? (withReward ? 0 : 7)),
+  'rewards': [
+    if (withReward)
+      {
+        'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7a01',
+        'serviceId': fonId,
+        'serviceName': 'Fön',
+        'earnedUtc': '2026-11-21T11:30:00Z',
+        'expiresOn': null,
+      },
+  ],
+};
+
+/// Müşteri kartı Paketler sekmesi (MusteriKartiPaketler): devredilebilir
+/// etkin Fön paketi (Gelmedi'de yanmış bir seans) ve devredilmiş paket.
+Map<String, Object?> customerPackagesTabJson() {
+  final fon =
+      (fonPackagePageJson()['items']! as List).first as Map<String, Object?>;
+  return {
+    'items': [
+      {
+        ...fon,
+        'isTransferable': true,
+        'usages': [
+          {
+            'usageId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8d01',
+            'appointmentId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8e01',
+            'serviceName': 'Fön',
+            'staffName': 'Defne Yıldız',
+            'appointmentStartUtc': '2026-11-18T11:00:00Z',
+            'usedUtc': '2026-11-18T11:00:00Z',
+            'isNoShow': true,
+            'revertedUtc': null,
+            'revertReason': null,
+          },
+        ],
+      },
+      {
+        ...fon,
+        'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8a02',
+        'packageName': 'Cilt bakımı',
+        'status': 'Transferred',
+        'price': _money(216000),
+        'expiresOn': '2026-12-11',
+        'totalSessions': 4,
+        'remainingSessions': 0,
+        'items': <Object?>[],
+      },
+    ],
+    'nextCursor': null,
+  };
+}

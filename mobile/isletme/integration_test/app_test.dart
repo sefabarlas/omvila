@@ -34,11 +34,16 @@ void main() {
     await settleNetwork(tester, until: find.text('Şimdi değil'));
     expect(find.text('Talepleri anında görün'), findsOneWidget);
 
-    // Bugün (manageGetToday).
-    await tapText(tester, 'Şimdi değil', expect: 'Gün akışı');
+    // Prism'in örnek markası kurulumda (Onboarding): Bugün'de kurulum kartı
+    // (manageGetOnboarding); "Sonra yaparım" kartı erteler.
+    await tapText(tester, 'Şimdi değil', expect: 'Hoş geldiniz');
+    await tapText(tester, 'Sonra yaparım', expect: 'Gün akışı');
+
+    // Bugün (manageGetToday); sahipte bento Genel bakıştan (MainSahip,
+    // manageGetOverview, report.view).
     expect(find.text('Çarşamba 25 Kasım · Kadıköy'), findsOneWidget);
-    expect(find.text('SIRADAKİ'), findsOneWidget);
-    expect(find.text('Derya Şahin'), findsOneWidget);
+    expect(find.text('BUGÜNKÜ CİRO'), findsOneWidget);
+    expect(find.text('SIRADAKİ'), findsNothing);
     expect(
       find.text('Bildirimler kapalı. Yeni randevuları kaçırabilirsiniz.'),
       findsOneWidget,
@@ -50,10 +55,10 @@ void main() {
     expect(find.text('Toplam'), findsOneWidget);
     expect(find.text('Pınar Yalçın'), findsOneWidget);
 
-    // Profil → Profilim (manageGetMyProfile, T-160).
+    // Menü → Profilim (manageGetMyProfile, T-160).
     await tester.tap(find.byTooltip('Geri'));
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel(RegExp(r'^Profil(,|$)')));
+    await tester.tap(find.bySemanticsLabel(RegExp(r'^Menü(,|$)')));
     await settleNetwork(
       tester,
       until: find.bySemanticsLabel(RegExp('^Profilim')),

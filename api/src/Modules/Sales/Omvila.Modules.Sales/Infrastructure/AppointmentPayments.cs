@@ -14,7 +14,12 @@ namespace Omvila.Modules.Sales.Infrastructure;
 /// toplu okunur.
 /// </summary>
 internal sealed class AppointmentPayments(
-    SalesDbContext db, ITenantQueries tenants, IStaffServiceAssignments assignments, IIdGenerator ids, IClock clock) : IAppointmentPayments
+    SalesDbContext db,
+    ITenantQueries tenants,
+    IStaffServiceAssignments assignments,
+    Features.ProductSales.AppointmentProductSales productSales,
+    IIdGenerator ids,
+    IClock clock) : IAppointmentPayments
 {
     // Kural: durum-makinesi.md A11 (tahsilatlar kaydedilir; prim doğar); alan-modeli.md § CommissionEntry; dilim-08 kabul kriteri 5
     // (hediye kaleminde prim yok)
@@ -22,33 +27,23 @@ internal sealed class AppointmentPayments(
     {
         ArgumentNullException.ThrowIfNull(request);
         var now = clock.GetCurrentInstant();
-        foreach (var line in request.Payments)
-        {
-            db.Payments.Add(Payment.RecordCollected(
-                ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, ToDomain(line.Method), line.Amount,
-                request.CollectedByUserId, now));
-        }
+        var collectedPayments = request.Payments.Select(line => Payment.RecordCollected(
+            ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, ToDomain(line.Method), line.Amount,
+            request.CollectedByUserId, now)).ToList();
+
+        // "Ürünler" (C3): ödemeler önce ürün satışına tahsis edilir (tahsilatlar bağlama eklenmeden önce); ürün tutarı hizmet primi
+        // tabanına girmez.
+        var productMinor = await productSales.RecordAsync(request, collectedPayments, now, ct);
+        db.Payments.AddRange(collectedPayments);
 
         // Paketten düşülen kalemler (W1): 0 TL'lik kayıt; prim tabanı paket fiyatının seans payı (W2).
         var packaged = request.Items.Where(i => i.CustomerPackageItemId is not null).ToList();
         var shares = await PackageSessionShares.LoadAsync(db, [.. packaged.Select(i => i.CustomerPackageItemId!.Value)], ct);
-        for (var i = 0; i < packaged.Count; i++)
-        {
-            db.Payments.Add(Payment.RecordPackageRedemption(
-                ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, request.Currency, request.CollectedByUserId, now));
-        }
-
-        // Sadakat hediyesi kalemi (C6): 0 TL'lik kayıt, prim yok.
-        var rewarded = request.Items.Where(i => i.LoyaltyRewardId is not null).ToList();
-        foreach (var _ in rewarded)
-        {
-            db.Payments.Add(Payment.RecordLoyaltyReward(
-                ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, request.Currency, request.CollectedByUserId, now));
-        }
+        AddZeroRecords(request, packaged.Count, now);
 
         var paid = request.Items.Where(i => i.CustomerPackageItemId is null && i.LoyaltyRewardId is null).ToList();
         // Hediye çekinden düşülen tutar tahsilat değildir ama prim tabanında tahsil edilmiş sayılır (dilim-09 kabul kriteri 4).
-        var collected = request.Payments.Sum(p => p.Amount.AmountMinor) + request.RetainedDepositMinor + request.GiftVoucherMinor;
+        var collected = request.Payments.Sum(p => p.Amount.AmountMinor) - productMinor + request.RetainedDepositMinor + request.GiftVoucherMinor;
         var paidBases = CommissionBasis.Distribute([.. paid.Select(i => i.AmountMinor)], collected);
         var basisByItem = paid.Zip(paidBases).ToDictionary(x => x.First.AppointmentItemId, x => x.Second);
         foreach (var item in packaged)
@@ -79,6 +74,22 @@ internal sealed class AppointmentPayments(
         }
 
         await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>Paketten düşülen kalemler (W1) ve sadakat hediyesi kalemi (C6) için 0 TL'lik kayıtlar; hediye kaleminde prim yok.</summary>
+    private void AddZeroRecords(AppointmentCompletionRequest request, int packagedCount, Instant now)
+    {
+        for (var i = 0; i < packagedCount; i++)
+        {
+            db.Payments.Add(Payment.RecordPackageRedemption(
+                ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, request.Currency, request.CollectedByUserId, now));
+        }
+
+        foreach (var _ in request.Items.Where(i => i.LoyaltyRewardId is not null))
+        {
+            db.Payments.Add(Payment.RecordLoyaltyReward(
+                ids, request.BrandId, request.BranchId, request.BrandCustomerId, request.AppointmentId, request.Currency, request.CollectedByUserId, now));
+        }
     }
 
     public async Task<IReadOnlyList<AppointmentPaymentRecord>> ListAsync(Guid brandId, Guid appointmentId, CancellationToken ct)

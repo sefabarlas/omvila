@@ -64,11 +64,18 @@ class ScreenTitle extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                  // Tek sözcüklük uzun başlık ("Değerlendirmeler") büyük
+                  // yazıda harf ortasından kırılmaz, sığacak kadar küçülür.
                   Semantics(
                     header: true,
-                    child: Text(
-                      title,
-                      style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
+                      ),
                     ),
                   ),
                 ],
@@ -92,6 +99,15 @@ enum TagTone {
 
   /// "2 kez gelmedi".
   hata,
+
+  /// "Kapora %30" (Hizmetler).
+  uyari,
+
+  /// "Online açık" (Personel).
+  basari,
+
+  /// "Teklif gönderildi" (Bekleme).
+  bilgi,
 
   /// Diğer.
   notr,
@@ -130,6 +146,9 @@ class TagPill extends StatelessWidget {
       TagTone.marka => (r.zeminMarkaYumusak, r.metinMarka),
       TagTone.vurgu => (r.zeminVurguYumusak, r.metinVurgu),
       TagTone.hata => (r.hataZemin, r.hata),
+      TagTone.uyari => (r.uyariZemin, r.uyari),
+      TagTone.basari => (r.basariZemin, r.basari),
+      TagTone.bilgi => (r.bilgiZemin, r.bilgi),
       TagTone.notr => (r.zeminIkincil, r.metinIkincil),
     };
     return Container(

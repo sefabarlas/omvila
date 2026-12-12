@@ -30,6 +30,9 @@ abstract final class Routes {
   /// SMS kodu.
   static const loginCode = '/giris/kod';
 
+  /// Kayıt (işletmenizi oluşturun).
+  static const signup = '/giris/kayit';
+
   /// Bildirim izni.
   static const notificationPermission = '/bildirim-izni';
 
@@ -42,13 +45,16 @@ abstract final class Routes {
   /// Müşteriler.
   static const customers = '/musteriler';
 
+  /// Müşteriler › Tekrar zamanı (MainSahip "Dikkat isteyenler").
+  static const customersRebook = '/musteriler?liste=tekrar';
+
   /// Kapıda sıra.
   static const walkIns = '/sira';
 
   /// Bildirimler.
   static const notifications = '/bildirimler';
 
-  /// Profil (Primim dahil).
+  /// Menü.
   static const profile = '/profil';
 
   /// Ayarlar (Ayarlar): bildirim ayarları ve tema.
@@ -56,6 +62,96 @@ abstract final class Routes {
 
   /// Profilim (kendi fotoğrafı, adı, unvanı; T-160).
   static const myProfile = '/profil/profilim';
+
+  /// Primim (Menü'deki prim kutuları).
+  static const commission = '/profil/primim';
+
+  /// Kasa (Menü › İşletme).
+  static const cash = '/profil/kasa';
+
+  /// Bekleme listesi (Menü › İşletme).
+  static const waitlist = '/profil/bekleme';
+
+  /// Değerlendirmeler (Menü › İşletme).
+  static const reviews = '/profil/degerlendirmeler';
+
+  /// Paketler (Menü › İşletme).
+  static const packages = '/profil/paketler';
+
+  /// Hediye çekleri (Menü › İşletme).
+  static const giftVouchers = '/profil/hediye-cekleri';
+
+  /// İşletme bilgileri (IsletmeBilgileri).
+  static const businessInfo = '/profil/isletme-bilgileri';
+
+  /// Çalışma saatleri ve özel günler (CalismaSaatleri).
+  static const workingHours = '/profil/calisma-saatleri';
+
+  /// Hizmetler (Hizmetler, HizmetlerBos).
+  static const services = '/profil/hizmetler';
+
+  /// Hizmet ekle (HizmetEkle).
+  static const serviceNew = '/profil/hizmetler/yeni';
+
+  /// Hizmeti düzenle (HizmetEkle).
+  static const serviceEditPattern = '/profil/hizmetler/:serviceId';
+
+  /// Hizmeti düzenle yolu.
+  static String serviceEdit(String id) => '/profil/hizmetler/$id';
+
+  /// Hazır liste (HizmetSablon).
+  static const serviceTemplates = '/profil/hizmetler/hazir-liste';
+
+  /// Personel (Personel, PersonelBos).
+  static const staff = '/profil/personel';
+
+  /// Personel ekle (PersonelEkle).
+  static const staffNew = '/profil/personel/yeni';
+
+  /// Rezervasyon sayfası (RezervasyonSayfasi).
+  static const bookingPage = '/profil/rezervasyon-sayfasi';
+
+  /// Kapora ve IBAN (KaporaIban).
+  static const depositAccount = '/profil/kapora';
+
+  /// Randevu kuralları (RandevuKurallari).
+  static const bookingRules = '/profil/randevu-kurallari';
+
+  /// Sadakat kartı (Sadakat).
+  static const loyalty = '/profil/sadakat-karti';
+
+  /// Personele ek yetkiler (PersonelYetkileri).
+  static const staffPermissions = '/profil/personel-yetkileri';
+
+  /// Raporlar ve prim (Raporlar).
+  static const reports = '/profil/raporlar';
+
+  /// Abonelik ve fatura (Abonelik).
+  static const subscription = '/profil/abonelik';
+
+  /// SMS ve kontör (Kontor).
+  static const sms = '/profil/sms-kontor';
+
+  /// Müşteri bildirimleri (BildirimAyarlariMarka).
+  static const customerNotifications = '/profil/musteri-bildirimleri';
+
+  /// Personel detayı (PersonelDetay).
+  static const staffDetailPattern = '/profil/personel/:staffId';
+
+  /// Personel detayı yolu.
+  static String staffDetail(String id) => '/profil/personel/$id';
+
+  /// Kişinin saatleri (PersonelSaatleri).
+  static const staffHoursPattern = '/profil/personel/:staffId/saatler';
+
+  /// Kişinin saatleri yolu.
+  static String staffHours(String id) => '/profil/personel/$id/saatler';
+
+  /// Verdiği hizmetler (PersonelHizmetler).
+  static const staffServicesPattern = '/profil/personel/:staffId/hizmetler';
+
+  /// Verdiği hizmetler yolu.
+  static String staffServices(String id) => '/profil/personel/$id/hizmetler';
 
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
@@ -79,8 +175,9 @@ abstract final class Routes {
 
 /// Rol ve izne göre sekmeler (mobile/isletme/AGENTS.md, roller-yetkiler.md §
 /// Menü görünürlüğü, teslim-notlari.md § Rol farkı). Yönetici ve sahip:
-/// Bugün, Takvim, Müşteriler, Bildirimler, Profil. Personel: Bugün, Takvimim,
-/// Müşteriler, Kapıda sıra, Profil (Primim Profil'de; T-107).
+/// Bugün, Takvim, Müşteriler, Bildirimler, Menü. Personel: Bugün, Takvimim,
+/// Müşteriler, Kapıda sıra, Menü (Primim Menü'de; T-107; Menü eski Profil,
+/// Dilim 10 S-30).
 List<AppTab> tabsFor(ManageSession session) => [
   const AppTab(Routes.today, 'Bugün', LucideIcons.house),
   if (session.can('calendar.view'))
@@ -96,5 +193,5 @@ List<AppTab> tabsFor(ManageSession session) => [
       const AppTab(Routes.walkIns, 'Kapıda sıra', LucideIcons.listOrdered),
   ] else
     const AppTab(Routes.notifications, 'Bildirimler', LucideIcons.bell),
-  const AppTab(Routes.profile, 'Profil', LucideIcons.user),
+  const AppTab(Routes.profile, 'Menü', LucideIcons.menu),
 ];

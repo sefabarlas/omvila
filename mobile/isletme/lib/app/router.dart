@@ -6,23 +6,49 @@ import 'package:omvila_isletme/features/appointments/presentation/appointment_de
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_code_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/login_screen.dart';
+import 'package:omvila_isletme/features/auth/presentation/signup_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_intro.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_screen.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
+import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customers_screen.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/reschedule_screen.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/customer_notifications_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/loyalty_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/reports_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/sms_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/staff_permissions_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/subscription_screen.dart';
+import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
+import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
+import 'package:omvila_isletme/features/reviews/presentation/reviews_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_detail_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_hours_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_new_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_services_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
+import 'package:omvila_isletme/features/waitlist/presentation/waitlist_screen.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
 
 /// Oturum ve izin durumuna göre yönlendirme. Bildirimden randevu
@@ -50,6 +76,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const LoginScreen(),
         routes: [
           GoRoute(
+            path: 'kayit',
+            builder: (_, state) => SignupScreen(
+              verified: state.extra is VerifiedPhone
+                  ? state.extra! as VerifiedPhone
+                  : null,
+            ),
+          ),
+          GoRoute(
             path: 'kod',
             builder: (_, state) =>
                 LoginCodeScreen(step: state.extra! as OtpStep),
@@ -73,7 +107,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: Routes.customers,
-            builder: (_, _) => const CustomersScreen(),
+            builder: (_, state) {
+              final rebook = state.uri.queryParameters['liste'] == 'tekrar';
+              return CustomersScreen(
+                key: ValueKey(rebook),
+                initialRebook: rebook,
+              );
+            },
           ),
           GoRoute(
             path: Routes.walkIns,
@@ -104,6 +144,84 @@ final routerProvider = Provider<GoRouter>((ref) {
             CustomerCardScreen(customerId: state.pathParameters['id']!),
       ),
       GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(
+        path: Routes.businessInfo,
+        builder: (_, _) => const BusinessInfoScreen(),
+      ),
+      GoRoute(
+        path: Routes.workingHours,
+        builder: (_, _) => const WorkingHoursScreen(),
+      ),
+      GoRoute(path: Routes.cash, builder: (_, _) => const CashScreen()),
+      GoRoute(path: Routes.reviews, builder: (_, _) => const ReviewsScreen()),
+      GoRoute(path: Routes.packages, builder: (_, _) => const PackagesScreen()),
+      GoRoute(
+        path: Routes.giftVouchers,
+        builder: (_, _) => const GiftVouchersScreen(),
+      ),
+      GoRoute(path: Routes.waitlist, builder: (_, _) => const WaitlistScreen()),
+      GoRoute(path: Routes.services, builder: (_, _) => const ServicesScreen()),
+      GoRoute(path: Routes.staff, builder: (_, _) => const StaffScreen()),
+      GoRoute(path: Routes.staffNew, builder: (_, _) => const StaffNewScreen()),
+      GoRoute(
+        path: Routes.bookingPage,
+        builder: (_, _) => const BookingPageScreen(),
+      ),
+      GoRoute(
+        path: Routes.depositAccount,
+        builder: (_, _) => const DepositAccountScreen(),
+      ),
+      GoRoute(
+        path: Routes.bookingRules,
+        builder: (_, _) => const BookingRulesScreen(),
+      ),
+      GoRoute(path: Routes.loyalty, builder: (_, _) => const LoyaltyScreen()),
+      GoRoute(path: Routes.sms, builder: (_, _) => const SmsScreen()),
+      GoRoute(path: Routes.reports, builder: (_, _) => const ReportsScreen()),
+      GoRoute(
+        path: Routes.subscription,
+        builder: (_, _) => const SubscriptionScreen(),
+      ),
+      GoRoute(
+        path: Routes.staffPermissions,
+        builder: (_, _) => const StaffPermissionsScreen(),
+      ),
+      GoRoute(
+        path: Routes.customerNotifications,
+        builder: (_, _) => const CustomerNotificationsScreen(),
+      ),
+      GoRoute(
+        path: Routes.staffDetailPattern,
+        builder: (_, state) =>
+            StaffDetailScreen(staffId: state.pathParameters['staffId']!),
+      ),
+      GoRoute(
+        path: Routes.staffHoursPattern,
+        builder: (_, state) =>
+            StaffHoursScreen(staffId: state.pathParameters['staffId']!),
+      ),
+      GoRoute(
+        path: Routes.staffServicesPattern,
+        builder: (_, state) =>
+            StaffServicesScreen(staffId: state.pathParameters['staffId']!),
+      ),
+      GoRoute(
+        path: Routes.serviceTemplates,
+        builder: (_, _) => const ServiceTemplatesScreen(),
+      ),
+      GoRoute(
+        path: Routes.serviceNew,
+        builder: (_, _) => const ServiceEditScreen(),
+      ),
+      GoRoute(
+        path: Routes.serviceEditPattern,
+        builder: (_, state) =>
+            ServiceEditScreen(serviceId: state.pathParameters['serviceId']),
+      ),
+      GoRoute(
+        path: Routes.commission,
+        builder: (_, _) => const CommissionScreen(),
+      ),
       GoRoute(
         path: Routes.myProfile,
         builder: (_, _) => const MyProfileScreen(),

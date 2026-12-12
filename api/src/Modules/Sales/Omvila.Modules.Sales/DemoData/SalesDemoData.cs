@@ -16,19 +16,22 @@ namespace Omvila.Modules.Sales.DemoData;
 /// sabitlenir: geçmiş randevunun tahsilatı kendi gününe, kasaya ve prim dönemine düşer. Çağıranın transaction'ında ve markanın
 /// kiracı bağlamında çalışır.
 /// </summary>
-public sealed class SalesDemoData
+public sealed partial class SalesDemoData
 {
     private readonly SalesDbContext _db;
     private readonly ITenantQueries _tenants;
     private readonly IStaffServiceAssignments _assignments;
     private readonly IIdGenerator _ids;
+    private readonly Customers.Contracts.ICustomerDirectory _customers;
 
-    internal SalesDemoData(SalesDbContext db, ITenantQueries tenants, IStaffServiceAssignments assignments, IIdGenerator ids)
+    internal SalesDemoData(
+        SalesDbContext db, ITenantQueries tenants, IStaffServiceAssignments assignments, IIdGenerator ids, Customers.Contracts.ICustomerDirectory customers)
     {
         _db = db;
         _tenants = tenants;
         _assignments = assignments;
         _ids = ids;
+        _customers = customers;
     }
 
     /// <summary>Paket tanımı ekler; kimliğini döner.</summary>
@@ -103,7 +106,8 @@ public sealed class SalesDemoData
             throw new DomainException("Demo randevusunda paket seansı ayrılamadı.");
         }
 
-        await new AppointmentPayments(_db, _tenants, _assignments, _ids, clock).RecordCompletionAsync(request, ct);
+        await new AppointmentPayments(_db, _tenants, _assignments, new Features.ProductSales.AppointmentProductSales(_db, _tenants, _ids), _ids, clock)
+            .RecordCompletionAsync(request, ct);
     }
 
     /// <summary>

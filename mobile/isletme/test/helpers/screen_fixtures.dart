@@ -403,15 +403,27 @@ Map<String, Object?> myProfileJson({
 };
 
 /// Marka (manageGetBrand; yalnız gerekli alanlar dolu).
-Map<String, Object?> brandJson({String version = '3', String? logoUrl}) => {
+Map<String, Object?> brandJson({
+  String version = '3',
+  String? logoUrl,
+  int gallery = 0,
+}) => {
   'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0002',
   'name': 'Kuaför Defne',
   'slug': 'kuafor-defne',
   'industryCode': 'hair_salon',
   'status': 'Active',
   'logoUrl': logoUrl,
+  'gallery': [
+    for (var i = 1; i <= gallery; i++)
+      {'id': galleryPhotoId(i), 'url': 'https://img.test/gallery/$i.jpg'},
+  ],
   'version': version,
 };
+
+/// Galeri fotoğrafının kimliği (1'den).
+String galleryPhotoId(int n) =>
+    '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6a${n.toString().padLeft(2, '0')}';
 
 /// Personel ayrıntısı (fotoğraf yükleme yanıtı).
 Map<String, Object?> staffDetailJson({
@@ -430,4 +442,473 @@ Map<String, Object?> staffDetailJson({
   'services': <Object?>[],
   'workingHours': <Object?>[],
   'version': version,
+};
+
+/// Şube (manageGetBranch).
+Map<String, Object?> branchJson({
+  String version = '4',
+  String name = 'Kadıköy',
+  String? phone = '+902164187705',
+}) => {
+  'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'name': name,
+  'slug': 'kadikoy',
+  'addressLine': 'Moda Cad. 42',
+  'district': 'Kadıköy',
+  'city': 'İstanbul',
+  'postalCode': '34710',
+  'latitude': 40.98,
+  'longitude': 29.03,
+  'phone': phone,
+  'email': null,
+  'timeZone': 'Europe/Istanbul',
+  'slotIntervalMinutes': 15,
+  'isActive': true,
+  'version': version,
+};
+
+/// Haftalık saatler (manageGetBranchWorkingHours; CalismaSaatleri).
+Map<String, Object?> weeklyHoursJson({String version = '7'}) => {
+  'days': [
+    {
+      'dayOfWeek': 2,
+      'intervals': [
+        {'start': '10:00', 'end': '13:00'},
+        {'start': '14:00', 'end': '20:00'},
+      ],
+    },
+    for (final day in [3, 4])
+      {
+        'dayOfWeek': day,
+        'intervals': [
+          {'start': '10:00', 'end': '20:00'},
+        ],
+      },
+    {
+      'dayOfWeek': 5,
+      'intervals': [
+        {'start': '10:00', 'end': '02:00'},
+      ],
+    },
+    {
+      'dayOfWeek': 6,
+      'intervals': [
+        {'start': '09:00', 'end': '19:00'},
+      ],
+    },
+  ],
+  'latestNextDayEnd': '04:00',
+  'version': version,
+};
+
+/// Özel günler (manageListBranchOverrides).
+Map<String, Object?> overridesJson() => {
+  'items': [
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7001',
+      'date': '2026-12-31',
+      'kind': 'ShortDay',
+      'isClosed': false,
+      'intervals': [
+        {'start': '10:00', 'end': '16:00'},
+      ],
+      'note': 'Erken kapanış',
+    },
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7002',
+      'date': '2027-01-01',
+      'kind': 'Holiday',
+      'isClosed': true,
+      'note': 'Yılbaşı',
+    },
+  ],
+};
+
+const _sacId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8001';
+const _renkId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8002';
+const _bakimId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8003';
+
+/// Hizmet kategorileri (manageListServiceCategories).
+Map<String, Object?> categoriesJson() => {
+  'items': [
+    for (final (n, (id, name)) in const [
+      (_sacId, 'Saç'),
+      (_renkId, 'Renk'),
+      (_bakimId, 'Bakım'),
+    ].indexed)
+      {
+        'id': id,
+        'name': name,
+        'sortOrder': n,
+        'isActive': true,
+        'serviceCount': 2,
+      },
+  ],
+};
+
+Map<String, Object?> _catalogService(
+  int n,
+  String name,
+  String category,
+  int minutes,
+  int price, {
+  String display = 'Fixed',
+  Map<String, Object?> deposit = const {'mode': 'Inherit'},
+  bool staged = false,
+  bool online = true,
+}) => {
+  'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f81${n.toString().padLeft(2, '0')}',
+  'categoryId': category,
+  'name': name,
+  'durationMinutes': minutes,
+  'price': {'amountMinor': price, 'currency': 'TRY'},
+  'priceDisplay': display,
+  'bufferBeforeMinutes': 0,
+  'bufferAfterMinutes': 0,
+  'deposit': deposit,
+  'isOnlineBookable': online,
+  'isActive': true,
+  'stages': [
+    if (staged) ...[
+      {'name': 'Uygulama', 'durationMinutes': 45, 'staffBusy': true},
+      {'name': 'Bekleme', 'durationMinutes': 40, 'staffBusy': false},
+      {'name': 'Yıkama ve fön', 'durationMinutes': 35, 'staffBusy': true},
+    ],
+  ],
+  'staffIds': <String>[],
+  'version': 'v1',
+};
+
+/// Hizmetler ekranı (manageListServices, şube fiyatlarıyla).
+Map<String, Object?> catalogServicesJson() => {
+  'items': [
+    _catalogService(1, 'Saç kesimi', _sacId, 45, 45000),
+    _catalogService(2, 'Fön', _sacId, 30, 19000),
+    _catalogService(
+      3,
+      'Boya',
+      _renkId,
+      120,
+      125000,
+      display: 'StartingFrom',
+      staged: true,
+    ),
+    _catalogService(
+      4,
+      'Balyaj',
+      _renkId,
+      180,
+      280000,
+      display: 'StartingFrom',
+      deposit: {'mode': 'Always', 'percent': 30},
+    ),
+    _catalogService(
+      5,
+      'Keratin',
+      _bakimId,
+      150,
+      240000,
+      deposit: {
+        'mode': 'Always',
+        'amount': {'amountMinor': 30000, 'currency': 'TRY'},
+      },
+    ),
+    _catalogService(6, 'Gelin başı', _sacId, 180, 0, online: false),
+  ],
+};
+
+/// Kuaför hazır listesi (manageListServiceTemplates).
+Map<String, Object?> templatesJson() => {
+  'items': [
+    for (final (n, (category, name, minutes)) in const [
+      ('Saç', 'Saç kesimi', 45),
+      ('Saç', 'Fön', 30),
+      ('Saç', 'Topuz', 60),
+      ('Renk', 'Boya', 120),
+      ('Renk', 'Balyaj', 180),
+      ('Renk', 'Dip boya', 90),
+      ('Bakım', 'Keratin', 150),
+      ('Bakım', 'Saç bakımı', 45),
+    ].indexed)
+      {
+        'id':
+            '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f82${n.toString().padLeft(2, '0')}',
+        'categoryName': category,
+        'name': name,
+        'defaultDurationMinutes': minutes,
+      },
+  ],
+};
+
+/// Ekip (Personel): sahip, personel, şube yöneticisi, online kapalı stajyer.
+const ({String owner, String mert, String zeynep, String can}) teamIds = (
+  owner: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e41',
+  mert: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e42',
+  zeynep: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e43',
+  can: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e44',
+);
+
+Map<String, Object?> _member(
+  String id,
+  String name,
+  String role, {
+  String? title,
+  String color = '#14857A',
+  bool online = true,
+}) => {
+  'id': id,
+  'fullName': name,
+  'title': title,
+  'calendarColor': color,
+  'isBookableOnline': online,
+  'isActive': true,
+  'branchIds': ['0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01'],
+  'role': role,
+  'membershipStatus': 'Active',
+};
+
+/// Personel listesi (manageListStaff); [onlyOwner] PersonelBos.
+Map<String, Object?> teamJson({bool onlyOwner = false}) => {
+  'items': [
+    _member(teamIds.owner, 'Defne Kaya', 'Owner', title: 'Kurucu · kuaför'),
+    if (!onlyOwner) ...[
+      _member(
+        teamIds.mert,
+        'Mert Demir',
+        'Staff',
+        title: 'Berber',
+        color: '#D85E40',
+      ),
+      _member(
+        teamIds.zeynep,
+        'Zeynep Aksoy',
+        'BranchManager',
+        title: 'Renk uzmanı',
+        color: '#9C8566',
+      ),
+      _member(
+        teamIds.can,
+        'Can Yücel',
+        'Staff',
+        title: 'Stajyer',
+        color: '#2F6BB8',
+        online: false,
+      ),
+    ],
+  ],
+};
+
+/// Bu haftanın prim raporu (manageGetCommissionReport); Can'ın satırı yok.
+Map<String, Object?> teamCommissionJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'from': '2026-11-23',
+  'to': '2026-11-25',
+  'currency': 'TRY',
+  'totalCommissionMinor': 0,
+  'items': [
+    for (final (id, name, count) in [
+      (teamIds.owner, 'Defne Kaya', 38),
+      (teamIds.mert, 'Mert Demir', 31),
+      (teamIds.zeynep, 'Zeynep Aksoy', 27),
+    ])
+      {
+        'staffId': id,
+        'staffName': name,
+        'appointmentCount': count,
+        'serviceRevenueMinor': 0,
+        'serviceCommissionPercent': 0,
+        'serviceCommissionMinor': 0,
+        'saleCommissionMinor': 0,
+        'totalCommissionMinor': 0,
+      },
+  ],
+};
+
+/// Genel bakış (manageGetOverview): haftalık doluluk.
+Map<String, Object?> teamOverviewJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'branchName': 'Kadıköy',
+  'timeZone': 'Europe/Istanbul',
+  'date': '2026-11-25',
+  'generatedUtc': '2026-11-25T09:10:00Z',
+  'todayRevenue': _money(0),
+  'todayAppointmentCount': 0,
+  'pendingApproval': null,
+  'walkIns': null,
+  'weeklyOccupancy': {
+    'weekStart': '2026-11-23',
+    'percent': 74,
+    'previousWeekPercent': null,
+    'staff': [
+      for (final (id, name, percent) in [
+        (teamIds.owner, 'Defne Kaya', 86),
+        (teamIds.mert, 'Mert Demir', 72),
+        (teamIds.zeynep, 'Zeynep Aksoy', 68),
+        (teamIds.can, 'Can Yücel', 30),
+      ])
+        {
+          'staffId': id,
+          'staffName': name,
+          'calendarColor': '#14857A',
+          'percent': percent,
+        },
+    ],
+  },
+};
+
+/// Mert'in kaydı (manageGetStaff): Saç kesimi ve Fön (Fön'de özel süre ve
+/// prim), Salı–Perşembe 10:00–19:00, Cumartesi 09:00–18:00.
+Map<String, Object?> mertDetailJson({
+  String role = 'Staff',
+  bool online = true,
+}) => {
+  ..._member(
+    teamIds.mert,
+    'Mert Demir',
+    role,
+    title: 'Berber',
+    color: '#D85E40',
+    online: online,
+  ),
+  'phoneMasked': '0538 *** ** 05',
+  'serviceCommissionPercent': 22,
+  'saleCommissionPercent': 10,
+  'services': [
+    {'serviceId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8101'},
+    {
+      'serviceId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8102',
+      'durationOverrideMinutes': 40,
+      'surcharge': _money(5000),
+      'commissionPercentOverride': 30,
+    },
+  ],
+  'workingHours': [
+    {
+      'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+      'hours': {
+        'version': 'W/"h4"',
+        'days': [
+          for (final d in [2, 3, 4])
+            {
+              'dayOfWeek': d,
+              'intervals': [
+                {'start': '10:00', 'end': '19:00'},
+              ],
+            },
+          {
+            'dayOfWeek': 6,
+            'intervals': [
+              {'start': '09:00', 'end': '18:00'},
+            ],
+          },
+        ],
+      },
+    },
+  ],
+  'version': 'W/"s9"',
+};
+
+/// Mert'in yaklaşan izni (manageListTimeOff): 24–26 Aralık yıllık izin.
+Map<String, Object?> mertTimeOffJson() => {
+  'items': [
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5f01',
+      'staffId': teamIds.mert,
+      'type': 'Leave',
+      'startUtc': '2026-12-23T21:00:00Z',
+      'endUtc': '2026-12-26T21:00:00Z',
+      'isAllDay': true,
+    },
+  ],
+};
+
+Map<String, Object?> _mertBlock(
+  String appointment,
+  String item,
+  String start,
+  String end, {
+  String status = 'Confirmed',
+}) => {
+  'appointmentId': appointment,
+  'itemId': item,
+  'staffId': teamIds.mert,
+  'startUtc': start,
+  'endUtc': end,
+  'status': status,
+  'displayStatus': status,
+  'customerName': 'Derya Şahin',
+  'serviceName': 'Saç kesimi',
+  'isRecurring': false,
+  'segments': <Object?>[],
+};
+
+/// 25 Kasım takvimi (izin uyarısı): iki kalemli bir randevu 13:00–14:00,
+/// bir randevu 17:00, iptal edilmiş bir randevu.
+Map<String, Object?> mertCalendarJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'timeZone': 'Europe/Istanbul',
+  'from': '2026-11-25',
+  'to': '2026-11-25',
+  'staff': <Object?>[],
+  'days': <Object?>[],
+  'timeOffs': <Object?>[],
+  'appointments': [
+    _mertBlock('a1', 'i1', '2026-11-25T10:00:00Z', '2026-11-25T10:30:00Z'),
+    _mertBlock('a1', 'i2', '2026-11-25T10:30:00Z', '2026-11-25T11:00:00Z'),
+    _mertBlock('a2', 'i3', '2026-11-25T14:00:00Z', '2026-11-25T15:00:00Z'),
+    _mertBlock(
+      'a3',
+      'i4',
+      '2026-11-25T11:00:00Z',
+      '2026-11-25T12:00:00Z',
+      status: 'Cancelled',
+    ),
+  ],
+};
+
+/// Kapora hesabı: tanımlı (maskeli IBAN) veya tanımsız (varsayılanlar).
+Map<String, Object?> bankAccountJson({bool configured = true}) => {
+  'configured': configured,
+  'isActive': configured,
+  if (configured) ...{
+    'accountHolderName': 'Defne Kaya',
+    'bankName': 'Ziraat Bankası',
+    'ibanMasked': 'TR29 •••• 6789 01',
+    'ibanLast4': '8901',
+  },
+  'transferCodePrefix': 'OMV',
+  'transferWindowMinutes': 120,
+  'version': configured ? 'W/"5521"' : 'W/"0"',
+};
+
+/// Müşteri kartı "SMS gönder" (MusteriSms): iki uygun, bir pasif şablon.
+Map<String, Object?> customerSmsOptionsJson({int balance = 842}) => {
+  'creditBalance': balance,
+  'templates': [
+    {
+      'template': 'AppointmentReminder',
+      'available': true,
+      'appointmentId': '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+      'appointmentStartUtc': '2026-11-26T12:00:00Z',
+      'timeZone': 'Europe/Istanbul',
+      'previewText':
+          "Hatırlatma: 26 Kasım 15:00'te Kuaför Defne'de "
+          'randevunuz var.',
+      'credits': 1,
+    },
+    {
+      'template': 'AppointmentLink',
+      'available': true,
+      'appointmentId': '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+      'appointmentStartUtc': '2026-11-26T12:00:00Z',
+      'timeZone': 'Europe/Istanbul',
+      'previewText': 'Kuaför Defne: randevunuzun ayrıntısı.',
+      'credits': 2,
+    },
+    {
+      'template': 'DepositReminder',
+      'available': false,
+      'unavailableReason': 'NoEligibleAppointment',
+    },
+  ],
 };

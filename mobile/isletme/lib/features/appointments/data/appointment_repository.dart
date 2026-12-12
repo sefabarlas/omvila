@@ -38,6 +38,22 @@ customerPackagesProvider = FutureProvider.autoDispose
       }
     });
 
+/// Müşterinin sadakat kartı (`customer.view`): kural kapalıysa program
+/// null; rewards yalnız kullanılabilir haklar, eskiden yeniye.
+final FutureProviderFamily<CustomerLoyaltyCard, String>
+customerLoyaltyCardProvider = FutureProvider.autoDispose
+    .family<CustomerLoyaltyCard, String>((ref, brandCustomerId) async {
+      try {
+        final response = await ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageGetCustomerLoyaltyCard(brandCustomerId: brandCustomerId);
+        return response.data!;
+      } on DioException catch (e) {
+        throw ApiProblem.fromDioException(e);
+      }
+    });
+
 /// Randevu eylemleri: her biri okunan kaydın `version`'ı ile If-Match
 /// gönderir; para kaydedenler (kapora, tamamla) ayrıca Idempotency-Key.
 class AppointmentActions {
@@ -87,6 +103,31 @@ class AppointmentActions {
   /// "Henüz gelmedi, hatırlat".
   Future<void> remindDeposit(AppointmentDetail a) =>
       _call(() => _calendar.manageRemindDeposit(appointmentId: a.id));
+
+  /// "Kaporasız onayla" (Dilim 10): kapora beklenirken kapora almadan onayla.
+  Future<AppointmentDetail> approveWithoutDeposit(AppointmentDetail a) => _call(
+    () => _calendar.manageApproveAppointment(
+      appointmentId: a.id,
+      ifMatch: ifMatch(a.version),
+      manageApproveRequest: ManageApproveRequest(waiveDeposit: true),
+    ),
+  );
+
+  /// "Salon iade etti" (Dilim 10): yalnız kayıt; [key] aynı kullanıcı
+  /// eylemi için sabittir.
+  Future<AppointmentDetail> markDepositRefunded(
+    AppointmentDetail a, {
+    required String key,
+    required Money amount,
+    String? note,
+  }) => _call(
+    () => _calendar.manageMarkDepositRefunded(
+      appointmentId: a.id,
+      ifMatch: ifMatch(a.version),
+      idempotencyKey: key,
+      depositRefundRequest: DepositRefundRequest(amount: amount, note: note),
+    ),
+  );
 
   /// "{tutar} al ve tamamla" (A11).
   Future<AppointmentDetail> complete(

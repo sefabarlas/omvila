@@ -148,6 +148,46 @@ internal static class DemoDataSet
     /// <summary>İkinci çekten bir randevuda kullanılan tutar (600 ₺).</summary>
     public const long GiftVoucherRedeemedMinor = 60000;
 
+    /// <summary>
+    /// Ürünler (C3; dilim-11 § Demo verisi, Urunler.png): ad, ürün markası, barkod, fiyat, satış primi, Kadıköy ve Nişantaşı stok girişi,
+    /// arşivde mi. Kadıköy'de Argan bakım yağı tükenir (giriş yok), Mor şampuan sayımdan sonra eşiğe iner; son ürün arşivdedir.
+    /// </summary>
+    public static readonly IReadOnlyList<ProductSeed> Products =
+    [
+        new("Onarıcı şampuan 250 ml", "Saflora", "8690000000110", 42000, 10m, Kadikoy: 16, Nisantasi: 6),
+        new("Nem maskesi 200 ml", "Lumen", null, 54000, null, Kadikoy: 9, Nisantasi: 4),
+        new("Argan bakım yağı 100 ml", "Saflora", null, 69000, null, Kadikoy: 0, Nisantasi: 3),
+        new("Isı koruyucu sprey 150 ml", "Lumen", null, 38000, null, Kadikoy: 8, Nisantasi: 5),
+        new("Mor şampuan 300 ml", "Lumen", null, 46000, null, Kadikoy: 4, Nisantasi: 2),
+        new("Kıvırcık şekillendirici krem", "Saflora", null, 41000, null, Kadikoy: 6, Nisantasi: 0),
+        new("El kremi 75 ml", "Ardıç", null, 14990, null, Kadikoy: 20, Nisantasi: 10),
+        new("Tırnak bakım yağı 15 ml", "Ardıç", null, 22000, null, Kadikoy: 1, Nisantasi: 0, Archived: true),
+    ];
+
+    /// <summary>Ürünlerin azalma eşiği (<c>ProductDefaultLowStockThreshold</c>).</summary>
+    public const int ProductLowStockThreshold = 3;
+
+    /// <summary>Stok girişinden bu yana gün ve notu.</summary>
+    public const int ProductReceivedDaysAgo = 12;
+
+    public const string ProductReceivedNote = "Tedarikçi teslimatı";
+
+    /// <summary>Kadıköy sayımı (gün önce); Mor şampuan rafta 1 eksik sayılır (Sayım düzeltmesi −1).</summary>
+    public const int ProductCountDaysAgo = 6;
+
+    /// <summary>Selin Öztürk'ün tamamlanan randevusunda satılan ürün (Onarıcı şampuan ×1; OdemeAlUrun).</summary>
+    public const int ProductAppointmentCustomer = 2;
+
+    /// <summary>Randevusuz satış: El kremi ×2, nakit, Mert Demir; bugün satış saati.</summary>
+    public static readonly LocalTime ProductWalkInSoldAt = new(10, 40);
+
+    /// <summary>Kısmen iade edilen satış (Nur Ateş): Nem maskesi ×2 + Isı koruyucu ×1, kart, Defne Kaya; ertesi gün Nem maskesi ×1 iade.</summary>
+    public const int ProductReturnedSaleDaysAgo = 3;
+
+    public const int ProductReturnedCustomer = 7;
+
+    public const string ProductReturnReason = "Saçına uymadı";
+
     /// <summary>Paket tanımları (Paketler.png): 10 seanslık Fön paketi satış primi %10 (KK6); bakım paketi personelin oranıyla.</summary>
     public static readonly IReadOnlyList<PackageSeed> Packages =
     [
@@ -314,6 +354,9 @@ internal static class DemoDataSet
     internal sealed record PackageSeed(string Name, string Service, int SessionCount, long PriceMinor, int ValidityDays, decimal? SaleCommissionPercent);
 
     internal sealed record CustomerPackageSeed(int Customer, string Package, int SoldDaysAgo, string Seller, string Method, int Redeem);
+
+    internal sealed record ProductSeed(
+        string Name, string? Manufacturer, string? Barcode, long PriceMinor, decimal? SaleCommissionPercent, int Kadikoy, int Nisantasi, bool Archived = false);
 
     internal sealed record GiftVoucherSeed(int? Customer, long AmountMinor, int ValidityDays, int DaysAgo, string Method);
 
