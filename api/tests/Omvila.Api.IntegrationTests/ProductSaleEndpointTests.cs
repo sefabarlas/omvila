@@ -3,7 +3,7 @@ using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: dilim-11 kabul kriteri 3, 4, 9, 10, 11, 13 (ürün sat, arşivdeki ürün, iade, stok düşümü, kapsam, bildirim yok); T-175 (5, 7);
+// Kural: dilim-11 kabul kriteri 3, 4, 9, 10, 11, 12, 13 (birleştirme ve KVKK, ürün sat, arşivdeki ürün, iade, stok düşümü, kapsam, bildirim yok); T-175 (5, 7);
 // sözleşme manageSellProducts, manageGetProductSale, manageReturnProducts; Kasa satırı (purpose ProductSale, productSummary).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
@@ -149,6 +149,38 @@ public sealed class ProductSaleEndpointTests(PostgresFixture db) : IAsyncLifetim
         (await _api.GetAsync($"{Path}/{id}", other)).Status.ShouldBe(404);
         (await ReturnAsync(id, sold.ETag, line, 1, restock: true, "Neden", other)).Status.ShouldBe(404);
         (await SellAsync([(_shampoo, 1)], [("Cash", 42000)], null, other)).Status.ShouldBe(404, "başka markanın şubesi ve ürünü");
+    }
+
+    [Fact]
+    public async Task Criterion12_Merge_MovesSale_Erasure_ClearsCustomerAndReason_SaleAndStockStay()
+    {
+        var source = Id((await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "0532 765 43 21" }, _token, Key())).Body);
+        var target = Id((await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/customers", new { fullName = "Selin Öztürk", phone = "0533 765 43 21" }, _token, Key())).Body);
+        var sold = await _api.SendAsync(HttpMethod.Post, Path, new
+        {
+            branchId = _merkez,
+            customerId = source,
+            lines = new[] { new { productId = _shampoo, quantity = 2 } },
+            payments = new[] { new { method = "Cash", amount = new { amountMinor = 84000L, currency = "TRY" } } },
+        }, _token, Key());
+        sold.Status.ShouldBe(201, sold.Body.ToString());
+        var sale = Id(sold.Body);
+        var line = sold.Body.GetProperty("lines")[0].GetProperty("id").GetString();
+        var returned = await _api.WriteAsync(HttpMethod.Post, $"{Path}/{sale}/returns",
+            new { lines = new[] { new { lineId = line, quantity = 1 } }, restock = true, reason = "Alerji yaptı" }, _token, sold.ETag);
+        returned.Status.ShouldBe(200, returned.Body.ToString());
+
+        var merged = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{target}/merge", new { sourceBrandCustomerId = source }, _token);
+        merged.Status.ShouldBe(200, merged.Body.ToString());
+        (await _api.ScalarAsync<string>($"SELECT brand_customer_id::text FROM sales.product_sales WHERE id = '{sale}'")).ShouldBe(target);
+
+        var erased = await _api.SendAsync(HttpMethod.Post, $"/api/v1/manage/customers/{target}/deletion", new { confirmFullName = "Selin Öztürk" }, _token);
+        erased.Status.ShouldBe(200, erased.Body.ToString());
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM sales.product_sales WHERE id = '{sale}' AND brand_customer_id IS NULL AND status = 'PartiallyReturned'"))
+            .ShouldBe(1, "satış kalır, müşteri bağı boşalır");
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM sales.product_returns WHERE product_sale_id = '{sale}' AND (reason IS NULL OR reason = '')"))
+            .ShouldBe(1, "iade gerekçesi serbest metindir (T-169)");
+        (await StockAsync(_shampoo)).ShouldBe(11, "stok hareketleri kalır");
     }
 
     private async Task<string> ProductAsync(string name, long priceMinor, int quantity, decimal? saleCommissionPercent)
