@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
 
+import '../helpers/appointment_fixtures.dart';
 import '../helpers/fake_api.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/gift_voucher_fixtures.dart';
@@ -17,15 +18,19 @@ void main() {
   Future<Harness> open(
     WidgetTester tester, {
     Map<String, Object?>? page,
+    void Function(FakeApi api)? setup,
   }) async {
     final h = await openTab(
       tester,
       'Menü',
-      setup: (api) => api
-        ..reply('GET', '/api/v1/manage/me/commission-summary', {
-          'code': 'not_found',
-        }, status: 404)
-        ..reply('GET', listPath, page ?? voucherPageJson()),
+      setup: (api) {
+        api
+          ..reply('GET', '/api/v1/manage/me/commission-summary', {
+            'code': 'not_found',
+          }, status: 404)
+          ..reply('GET', listPath, page ?? voucherPageJson());
+        setup?.call(api);
+      },
     );
     await tester.scrollUntilVisible(
       find.text('Hediye çekleri'),
@@ -84,5 +89,62 @@ void main() {
   testWidgets('hiç çek yoksa boş hâl', (tester) async {
     await open(tester, page: voucherPageJson(items: const []));
     expect(find.text('Henüz hediye çeki yok'), findsOneWidget);
+  });
+
+  test('tutar kuralı', () {
+    expect(giftVoucherAmountError(null), 'Tutarı tam lira yazın: 1.000');
+    expect(giftVoucherAmountError(100050), 'Tutarı tam lira yazın: 1.000');
+    expect(giftVoucherAmountError(4000), isNotNull);
+    expect(giftVoucherAmountError(100000), isNull);
+  });
+
+  testWidgets('çek sat: tutar denetimi, müşteri, yöntem; gövde', (
+    tester,
+  ) async {
+    final h = await open(
+      tester,
+      setup: (api) => api
+        ..reply('GET', '/api/v1/manage/customers', customersJson())
+        ..reply('POST', listPath, {
+          ...voucherJson(
+            id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fd009',
+            code: 'C2XW-T5RB',
+          ),
+          'paymentMethod': 'Cash',
+          'redemptions': <Object?>[],
+        }, status: 201),
+    );
+    await tester.tap(find.text('Hediye çeki sat'));
+    await tester.pumpAndSettle();
+    expect(find.text("25 Kasım 2027'ye kadar"), findsOneWidget);
+    await tester.tap(find.text('Çeki oluştur'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tutarı tam lira yazın: 1.000'), findsOneWidget);
+    expect(h.api.to('POST', listPath), isEmpty);
+
+    await tester.enterText(find.byType(TextField), '1000');
+    await tester.tap(find.text('Müşteri seç'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Der');
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Derya Şahin'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nakit'));
+    await tester.pump();
+    await tester.tap(find.textContaining('al ve çeki oluştur'));
+    await tester.pumpAndSettle();
+
+    final post = h.api.to('POST', listPath).single;
+    expect(post.header('Idempotency-Key'), isNotEmpty);
+    expect(post.body, {
+      'branchId': branchId,
+      'amount': {'amountMinor': 100000, 'currency': 'TRY'},
+      'validityDays': 365,
+      'paymentMethod': 'Cash',
+      'purchaserCustomerId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b13',
+    });
+    expect(find.textContaining('C2XW-T5RB'), findsOneWidget);
+    expect(h.api.to('GET', listPath), hasLength(2));
   });
 }

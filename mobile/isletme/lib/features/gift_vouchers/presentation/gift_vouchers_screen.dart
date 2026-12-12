@@ -9,6 +9,7 @@ import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart'
     show defaultTimeZone;
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_voucher_sell_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -88,6 +89,29 @@ class _GiftVouchersState extends ConsumerState<GiftVouchersScreen> {
               else
                 const Loading(),
             ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            OmvilaBosluk.bosluk4,
+            OmvilaBosluk.bosluk2,
+            OmvilaBosluk.bosluk4,
+            OmvilaBosluk.bosluk4,
+          ),
+          child: OmvilaButon(
+            etiket: 'Hediye çeki sat',
+            ikon: LucideIcons.plus,
+            boyut: OmvilaButonBoyutu.lg,
+            tamGenislik: true,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    GiftVoucherSellScreen(branch: session.branches.first),
+              ),
+            ),
           ),
         ),
       ),

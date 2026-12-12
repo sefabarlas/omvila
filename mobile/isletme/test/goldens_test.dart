@@ -19,6 +19,7 @@ import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
+import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_voucher_sell_screen.dart';
 import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
@@ -503,6 +504,16 @@ void main() {
       ),
     ],
     builder: (_) => const GiftVouchersScreen(),
+  );
+
+  screenGoldenTest(
+    'Hediye çeki sat',
+    fileName: 'hediye_ceki_sat',
+    overrides: base(),
+    builder: (_) => GiftVoucherSellScreen(
+      branch: BranchRef(id: branchId, name: 'Kadıköy'),
+      initialAmount: '1.000',
+    ),
   );
 
   screenGoldenTest(

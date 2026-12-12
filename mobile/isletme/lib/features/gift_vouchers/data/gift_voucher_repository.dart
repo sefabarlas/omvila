@@ -82,3 +82,44 @@ bool isExpiringSoon(GiftVoucherSummary v, String today) {
 String shortDateWithYear(String localDate) =>
     '${formatDate(localDate, DateStyle.dayMonthShort)} '
     '${localDate.substring(0, 4)}';
+
+/// `GiftVoucherMinAmountMinor` / `MaxAmountMinor`: 50 ₺ – 50.000 ₺, tam lira.
+const giftVoucherMinAmountMinor = 5000;
+
+/// Üst sınır.
+const giftVoucherMaxAmountMinor = 5000000;
+
+/// `GiftVoucherValidityOptionsDays` (gün, etiket).
+const giftVoucherValidityOptions = <(int, String)>[
+  (180, '6 ay'),
+  (365, '1 yıl'),
+  (730, '2 yıl'),
+];
+
+/// `GiftVoucherDefaultValidityDays`.
+const giftVoucherDefaultValidityDays = 365;
+
+/// Tutar kuralı (panel ve sunucuyla aynı); geçerliyse null.
+String? giftVoucherAmountError(int? minor) {
+  if (minor == null || minor % 100 != 0) {
+    return 'Tutarı tam lira yazın: 1.000';
+  }
+
+  return minor < giftVoucherMinAmountMinor || minor > giftVoucherMaxAmountMinor
+      ? 'Tutar ${formatMoney(giftVoucherMinAmountMinor)} ile '
+            '${formatMoney(giftVoucherMaxAmountMinor)} arasında olmalı.'
+      : null;
+}
+
+/// "Hediye çeki sat" (`payment.collect`); kod sunucuda üretilir, tahsilat
+/// bugünkü kasaya yazılır. Idempotency-Key tekrar denemede aynı.
+Future<GiftVoucherDetail> sellGiftVoucher(
+  OmvilaApi api,
+  GiftVoucherSaleRequest body, {
+  required String idempotencyKey,
+}) => _call(
+  () => api.getManageSalesApi().manageSellGiftVoucher(
+    idempotencyKey: idempotencyKey,
+    giftVoucherSaleRequest: body,
+  ),
+);
