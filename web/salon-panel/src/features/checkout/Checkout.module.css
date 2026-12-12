@@ -233,3 +233,32 @@
   color: var(--metin);
   font-variant-numeric: tabular-nums;
 }
+
+/* Ürünler (salon-paneli/OdemeAlUrun, C3) */
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.productsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  padding-bottom: var(--bosluk-2);
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.productsHead .blockTitle {
+  margin: 0;
+}
+
+.sellerRow {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 220px);
+  gap: var(--bosluk-3);
+  align-items: center;
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
