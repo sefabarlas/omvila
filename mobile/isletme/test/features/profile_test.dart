@@ -20,6 +20,14 @@ import 'today_screen_test.dart' show tapCentered;
 // aralığı salt okunur; kapatılamaz olaylar yalnız sahip/yöneticiye yazılır.
 // Ayarlar: ayarlar ikonu açar; Tema Açık / Koyu / Sistem, kayıt yoksa Sistem,
 // seçim anında uygulanır ve yalnız cihazda saklanır.
+/// Menü uzun: satırı görünür kılar (ListView tembel kurar).
+Future<void> reveal(WidgetTester tester, String text) =>
+    tester.scrollUntilVisible(
+      find.text(text),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+
 void main() {
   const commissionPath = '/api/v1/manage/me/commission-summary';
   const prefsPath = '/api/v1/manage/me/notification-preferences';
@@ -63,6 +71,7 @@ void main() {
     expect(find.text('94'), findsOneWidget);
     expect(find.text('puan 4,9 · gelmedi %4'), findsOneWidget);
     for (final row in ['İşletme bilgileri', 'Bildirim ayarları', 'Ayarlar']) {
+      await reveal(tester, row);
       expect(find.text(row), findsOneWidget);
     }
   });
@@ -133,6 +142,7 @@ void main() {
     );
     expect(find.text('KASIM PRİMİM'), findsNothing);
     expect(find.text('Primim yüklenemedi'), findsNothing);
+    await reveal(tester, 'Çıkış yap');
     expect(find.text('Çıkış yap'), findsOneWidget);
   });
 
@@ -148,6 +158,7 @@ void main() {
       },
     );
     expect(h.api.to('GET', commissionPath), isEmpty);
+    await reveal(tester, 'Çıkış yap');
     expect(find.text('Çıkış yap'), findsOneWidget);
   });
 
@@ -190,6 +201,7 @@ void main() {
     ) async {
       final h = await open(tester);
       expect(themeMode(tester), ThemeMode.system);
+      await reveal(tester, 'Ayarlar');
       await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       expect(find.text('Bildirim ayarları'), findsOneWidget);
@@ -228,6 +240,13 @@ void main() {
         h.api.on('GET', prefsPath, (_) => prefs());
       }
 
+      await reveal(tester, 'Ayarlar');
+
+      await tester.scrollUntilVisible(
+        find.text('Ayarlar'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Bildirim ayarları'));
