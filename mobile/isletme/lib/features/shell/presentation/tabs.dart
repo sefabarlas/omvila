@@ -90,6 +90,9 @@ abstract final class Routes {
   /// Personel ekle (PersonelEkle).
   static const staffNew = '/profil/personel/yeni';
 
+  /// Rezervasyon sayfası (RezervasyonSayfasi).
+  static const bookingPage = '/profil/rezervasyon-sayfasi';
+
   /// Kapora ve IBAN (KaporaIban).
   static const depositAccount = '/profil/kapora';
 
