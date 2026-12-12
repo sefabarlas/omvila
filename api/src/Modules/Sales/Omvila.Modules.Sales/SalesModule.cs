@@ -68,10 +68,11 @@ public static class SalesModule
         services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerLoyaltyParticipant>());
         services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerLoyaltyParticipant>());
         services.AddScoped<Customers.Contracts.IBrandDataExportParticipant, PaymentsExportParticipant>();
-        // Demo verisi (--role=seed; T-114): paketler, tahsilatlar, prim ve kapatılmış kasa günü.
+        // Demo verisi (--role=seed; T-114): paketler, tahsilatlar, prim, kapatılmış kasa günü, ürünler ve stok (C3).
         services.AddScoped(sp => new DemoData.SalesDemoData(
             sp.GetRequiredService<SalesDbContext>(), sp.GetRequiredService<Tenancy.Contracts.ITenantQueries>(),
-            sp.GetRequiredService<Catalog.Contracts.IStaffServiceAssignments>(), sp.GetRequiredService<IIdGenerator>()));
+            sp.GetRequiredService<Catalog.Contracts.IStaffServiceAssignments>(), sp.GetRequiredService<IIdGenerator>(),
+            sp.GetRequiredService<Customers.Contracts.ICustomerDirectory>()));
         // Demo verisi --reset (T-74): markanın tahsilat, paket ve prim kayıtları.
         services.AddBrandDataEraser<SalesDbContext>();
         return services;
