@@ -14,7 +14,7 @@ Her dilim, uçtan uca çalışan ve gösterilebilen bir parçadır: sözleşme +
 | 8 | [Sadakat kartı (C6)](dilim-08-sadakat-karti.md) | api, salon-panel, rezervasyon, musteri | Uygulandı ([karşılaştırma kaydı](dilim-08-tasarim-karsilastirma.md)); ürün sahibi demosu bekliyor |
 | 9 | [Hediye çeki (C4)](dilim-09-hediye-ceki.md) | api, salon-panel | Uygulandı ([karşılaştırma kaydı](dilim-09-tasarim-karsilastirma.md)); tasarım onaylandı (11 Aralık 2026); hukuk teyidi (H-06) ve ürün sahibi demosu bekliyor |
 | 10 | [Salon yönetimi OMVILA İşletme'de (A8)](dilim-10-isletme-uygulamasi-yonetim.md) | isletme, salon-panel | Onaylandı (11 Aralık 2026, S-29…S-32); Parça 1 tasarımı hazır, uygulama sırada |
-| 11 | [Ürün satışı ve stok (C3)](dilim-11-urun-satisi-stok.md) | api, salon-panel | Yapılıyor; tasarım ve varsayımlar (T-175) onaylandı (12 Aralık 2026) |
+| 11 | [Ürün satışı ve stok (C3)](dilim-11-urun-satisi-stok.md) | api, salon-panel | Uygulandı ([karşılaştırma kaydı](dilim-11-tasarim-karsilastirma.md)); tasarım ve varsayımlar (T-175) onaylandı (12 Aralık 2026); ürün sahibi demosu bekliyor |
 
 ## Bir dilime başlarken (ajan)
 1. Dilim belgesini, ilgili ekranları (`design/ekran-envanteri.md`) ve açık soruları okuyun.
