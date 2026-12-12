@@ -44,10 +44,18 @@ String appointmentStaffLabel(CustomerAppointmentRow row, String? ownStaffId) {
 /// okunur, izinler gösterilmez.
 class CustomerCardScreen extends ConsumerWidget {
   /// Kart.
-  const new({required this.customerId, super.key});
+  const new({
+    required this.customerId,
+    this.initialTab = CustomerTab.appointments,
+    super.key,
+  });
 
   /// BrandCustomer kimliği.
   final String customerId;
+
+  /// Açılıştaki sekme (golden).
+  @visibleForTesting
+  final CustomerTab initialTab;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -55,7 +63,7 @@ class CustomerCardScreen extends ConsumerWidget {
     final data = customer.value;
     final Widget body;
     if (data != null) {
-      body = _CardContent(customer: data);
+      body = _CardContent(customer: data, initialTab: initialTab);
     } else if (customer.hasError) {
       body = LoadError(
         title: 'Müşteri kartı yüklenemedi',
@@ -100,9 +108,10 @@ class CustomerCardScreen extends ConsumerWidget {
 }
 
 class _CardContent extends ConsumerStatefulWidget {
-  const new({required this.customer});
+  const new({required this.customer, required this.initialTab});
 
   final CustomerSummary customer;
+  final CustomerTab initialTab;
 
   @override
   ConsumerState<_CardContent> createState() => _CardContentState();
@@ -111,7 +120,7 @@ class _CardContent extends ConsumerStatefulWidget {
 class _CardContentState extends ConsumerState<_CardContent> {
   bool _busy = false;
   bool _allHistory = false;
-  CustomerTab _tab = CustomerTab.appointments;
+  late CustomerTab _tab = widget.initialTab;
 
   /// Numara yanıtta varsa (customer.phone.view) doğrudan; yoksa
   /// manageRevealCustomerPhone ile açılır. Numara ekrana yazılmaz.

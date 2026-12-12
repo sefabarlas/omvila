@@ -158,7 +158,7 @@ class _PaymentRow extends ConsumerWidget {
                   style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
                 ),
                 Text(
-                  '${relativeDay(day, today)} '
+                  '${_dayLabel(day, today)} '
                   '${formatTime(p.paidUtc, defaultTimeZone)}',
                   style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                 ),
@@ -271,4 +271,12 @@ class CustomerReviewsTab extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// "Bugün", "Dün" veya "23 Kasım" (MusteriKartiOdemeler).
+String _dayLabel(String day, String today) {
+  final label = relativeDay(day, today);
+  return RegExp(r'^\d').hasMatch(label)
+      ? formatDate(day, DateStyle.dayMonth)
+      : label;
 }
