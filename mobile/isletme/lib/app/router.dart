@@ -24,6 +24,7 @@ import 'package:omvila_isletme/features/owner/presentation/sms_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/staff_permissions_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/subscription_screen.dart';
 import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
+import 'package:omvila_isletme/features/products/presentation/products_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
@@ -159,6 +160,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.giftVouchers,
         builder: (_, _) => const GiftVouchersScreen(),
       ),
+      GoRoute(path: Routes.products, builder: (_, _) => const ProductsScreen()),
       GoRoute(path: Routes.waitlist, builder: (_, _) => const WaitlistScreen()),
       GoRoute(path: Routes.services, builder: (_, _) => const ServicesScreen()),
       GoRoute(path: Routes.staff, builder: (_, _) => const StaffScreen()),

@@ -11,6 +11,11 @@ import 'package:omvila_isletme/features/appointments/presentation/checkout.dart'
 import 'package:omvila_isletme/features/appointments/presentation/voucher_payment.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
+import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart'
+    show staffProvider;
+import 'package:omvila_isletme/features/products/data/product_repository.dart';
+import 'package:omvila_isletme/features/products/presentation/product_lines.dart';
+import 'package:omvila_isletme/shared/choice_sheet.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -42,6 +47,7 @@ class CheckoutSheet extends ConsumerStatefulWidget {
     required this.appointment,
     this.initialVoucher,
     this.startWithGift = false,
+    this.initialProducts = const [],
     super.key,
   });
 
@@ -56,13 +62,21 @@ class CheckoutSheet extends ConsumerStatefulWidget {
   @visibleForTesting
   final bool startWithGift;
 
+  /// Ürün satırlarıyla başlar (golden).
+  @visibleForTesting
+  final List<ProductLine> initialProducts;
+
   @override
   ConsumerState<CheckoutSheet> createState() => _CheckoutSheetState();
 }
 
 class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   late final List<_Row> _rows = [
-    _Row(CollectedPaymentMethod.cash, widget.appointment.amountDue.amountMinor),
+    _Row(
+      CollectedPaymentMethod.cash,
+      widget.appointment.amountDue.amountMinor +
+          linesTotalMinor(widget.initialProducts),
+    ),
   ];
   bool _usePackage = false;
 
@@ -72,6 +86,19 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   /// "Sadakat hediyesini kullan" açıksa hak ve kalem.
   LoyaltyGift? _gift;
   bool _giftStarted = false;
+
+  /// "Ürünler" (OdemeAlUrun, Dilim 11): randevuyla aynı işlemde satılır.
+  late List<ProductLine> _products = widget.initialProducts;
+  late bool _addingProducts = _products.isNotEmpty;
+
+  /// Ürün primi; varsayılan randevunun ilk kalemindeki personel.
+  late String? _productSeller = activeItems(widget.appointment)
+      .map((i) => i.staffId)
+      .nonNulls
+      .firstOrNull;
+
+  /// Son çizimdeki hizmet kısmı (paket ve hediye düşülmüş).
+  int _lastServiceDue = 0;
   bool _busy = false;
   String? _error;
   String _key = newIdempotencyKey();
@@ -116,9 +143,39 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     return redemptionMatches(_a, packages, today);
   }
 
-  /// Alınacak: amountDue − paketten düşülenler − hediye kalemi.
-  int _dueOf(List<RedemptionMatch> redemptions) =>
+  /// Hizmet kısmı: amountDue − paketten düşülenler − hediye kalemi.
+  int _serviceDueOf(List<RedemptionMatch> redemptions) =>
       math.max(0, amountToCollect(_a, redemptions) - (_gift?.amountMinor ?? 0));
+
+  /// Alınacak: hizmet kısmı + ürünler.
+  int _dueOf(List<RedemptionMatch> redemptions) =>
+      _serviceDueOf(redemptions) + linesTotalMinor(_products);
+
+  void _changeProducts(List<ProductLine> lines) {
+    setState(() {
+      _error = null;
+      _products = lines;
+      // Tek ödeme satırında tutar alınacağı izler; bölünmüşse kullanıcı böler.
+      if (_voucher == null && _rows.length == 1) {
+        final due = _lastServiceDue + linesTotalMinor(lines);
+        _rows.first.amount.text = due > 0 ? _input(due) : '';
+      }
+    });
+  }
+
+  void _startProducts() => setState(() => _addingProducts = true);
+
+  Future<void> _pickSeller(List<StaffSummary> staff) async {
+    final picked = await pickChoice<String>(
+      context,
+      title: 'Satan personel',
+      choices: [for (final s in staff) (value: s.id, label: s.fullName)],
+      selected: _productSeller ?? '',
+    );
+    if (picked != null) {
+      setState(() => _productSeller = picked);
+    }
+  }
 
   LoyaltyGift? _availableGift() {
     final session = ref.watch(authControllerProvider).value;
@@ -139,7 +196,8 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
       _usePackage = false;
       final due = _dueOf(const []);
       if (_voucher case final voucher?) {
-        voucher.amount.text = due > 0 ? moneyInputValue(due) : '';
+        final service = _serviceDueOf(const []);
+        voucher.amount.text = service > 0 ? moneyInputValue(service) : '';
       } else {
         _resetRows(_rows.first.method, due);
       }
@@ -160,7 +218,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     setState(() {
       _error = null;
       _usePackage = false;
-      _voucher ??= VoucherEntry(_dueOf(const []))
+      _voucher ??= VoucherEntry(_serviceDueOf(const []))
         ..addListener(() => setState(() {}));
       for (final row in _rows) {
         row.amount.dispose();
@@ -211,6 +269,15 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     if (due > 0) {
       if (voucher?.validate() case final problem?) {
         setState(() => _error = problem);
+        return;
+      }
+
+      if ((voucher?.amountMinor ?? 0) > _serviceDueOf(redemptions)) {
+        setState(
+          () => _error =
+              'Hediye çeki ürün tutarını ödemez. Ürün tutarı için başka '
+              'yöntem ekleyin.',
+        );
         return;
       }
 
@@ -272,8 +339,16 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                         ),
                       ),
                     ],
+              productLines: _products.isEmpty
+                  ? null
+                  : [for (final l in _products) l.request],
+              productSellerStaffId: _products.isEmpty ? null : _productSeller,
             ),
           );
+      if (_products.isNotEmpty) {
+        ref.invalidate(productsProvider);
+      }
+
       messenger.showSnackBar(
         SnackBar(
           content: Text(
@@ -303,6 +378,29 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
         setState(() => _error = errorMessage(e.code));
         ref.invalidate(
           customerLoyaltyCardProvider(_a.customer.brandCustomerId),
+        );
+      } else if (e.errors.containsKey('productSellerStaffId')) {
+        setState(
+          () => _error =
+              'Bu personel bu şubede çalışmıyor. Başka personel seçin.',
+        );
+      } else if (e.code == 'product_unavailable') {
+        final id = e.meta['productId'];
+        final name = _products
+            .where((l) => l.product.id == id)
+            .firstOrNull
+            ?.product
+            .name;
+        setState(
+          () => _error = name == null
+              ? errorMessage(e.code)
+              : '$name satışta değil. Ürünü listeden kaldırın.',
+        );
+      } else if (e.errors.containsKey('giftVoucherRedemptions')) {
+        setState(
+          () => _error =
+              'Hediye çeki ürün tutarını ödemez. Ürün tutarı için başka '
+              'yöntem ekleyin.',
         );
       } else if (e.code == 'gift_voucher_unavailable') {
         setState(() => _error = errorMessage(e.code));
@@ -342,8 +440,12 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
         if (m.request.appointmentItemId != giftItem) m,
     ];
     final redemptions = _usePackage ? matches : const <RedemptionMatch>[];
+    _lastServiceDue = _serviceDueOf(redemptions);
     final due = _dueOf(redemptions);
     final deposit = depositHeld(_a);
+    final canProducts =
+        ref.watch(authControllerProvider).value?.can('payment.collect') ??
+        false;
     final status = RandevuDurumu.fromDisplayStatus(_a.displayStatus);
     final error = _error;
     final voucher = _voucher;
@@ -413,8 +515,11 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                 '−${formatMoney(m.amountMinor)}',
                 valueColor: r.basari,
               ),
-            LabelValue('Alınacak', formatMoney(due), strong: true),
           ],
+        ),
+        if (canProducts) ..._productSection(context),
+        LabelValueRows(
+          rows: [LabelValue('Alınacak', formatMoney(due), strong: true)],
         ),
         if (due > 0 || matches.isNotEmpty) ...[
           const SizedBox(height: OmvilaBosluk.bosluk4),
@@ -510,6 +615,9 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
               ? 'Tamamlanınca personelin primi hak edilir (hediye kaleminde '
                     'prim yok). Uygulama ödeme almaz, yalnız salonda alınan '
                     'ödemeyi kaydeder.'
+              : _products.isNotEmpty
+              ? 'Tamamlanınca hizmet ve ürün primi hak edilir, ürün stoktan '
+                    'düşer. Hediye çeki ürün tutarını ödemez.'
               : 'Tamamlanınca personelin primi hak edilir. Uygulama ödeme '
                     'almaz, yalnız salonda alınan ödemeyi kaydeder.',
           style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
@@ -529,6 +637,69 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
         ),
       ],
     );
+  }
+}
+
+extension on _CheckoutSheetState {
+  List<Widget> _productSection(BuildContext context) {
+    final r = context.omvilaRenkler;
+    final staff = _products.isEmpty
+        ? const <StaffSummary>[]
+        : ref.watch(staffProvider(_a.branchId)).value ?? const [];
+    final sellerName = staff
+        .where((s) => s.id == _productSeller)
+        .firstOrNull
+        ?.fullName;
+    return [
+      const SizedBox(height: OmvilaBosluk.bosluk2),
+      Row(
+        children: [
+          const Expanded(child: SectionLabel('Ürünler')),
+          if (!_addingProducts)
+            TextButton.icon(
+              onPressed: _busy ? null : _startProducts,
+              icon: const Icon(LucideIcons.plus, size: 20),
+              label: const Text('Ürün ekle'),
+              style: TextButton.styleFrom(
+                foregroundColor: r.metinMarka,
+                textStyle: OmvilaYazi.govdeGuclu,
+              ),
+            ),
+        ],
+      ),
+      if (_addingProducts)
+        ProductLinesEditor(
+          branchId: _a.branchId,
+          lines: _products,
+          enabled: !_busy,
+          onChanged: _changeProducts,
+        ),
+      if (_products.isNotEmpty)
+        InkWell(
+          onTap: _busy ? null : () => _pickSeller(staff),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: OmvilaBosluk.bosluk3),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: r.cizgi)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Satan personel · ürün primi',
+                    style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
+                  ),
+                ),
+                Text(
+                  sellerName ?? 'Seçilmedi',
+                  style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
+                ),
+                Icon(LucideIcons.chevronRight, size: 20, color: r.metinIkincil),
+              ],
+            ),
+          ),
+        ),
+    ];
   }
 }
 

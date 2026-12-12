@@ -38,6 +38,8 @@ const _ownerPermissions = [
   'loyalty.adjust',
   'settings.roles',
   'subscription.manage',
+  'product.manage',
+  'stock.manage',
 ];
 
 /// İşletme sahibi oturumu.
