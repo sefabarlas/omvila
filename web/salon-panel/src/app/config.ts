@@ -5,7 +5,7 @@ export const defaultTimeZone = 'Europe/Istanbul';
 // Yürürlükteki aydınlatma metni sürümü (sureler-ve-ayarlar.md PrivacyNoticeVersion); kayıtta gönderilir ve sunucu
 // yürürlüktekiyle karşılaştırır. Metin değişince birlikte güncellenir; scripts/check_legal_versions.py CI'da
 // appsettings.json ve tanıtım sitesindeki metinle eşleştiğini denetler (T-156).
-export const privacyNoticeVersion = '2026-12-03';
+export const privacyNoticeVersion = '2026-12-12';
 
 // Kayıt ekranındaki bağlantılar: tanıtım sitesindeki yayımlanan metinler, yeni sekmede açılır (T-156).
 export const termsOfUseUrl = 'https://omvila.com.tr/yasal/kullanim-kosullari/';

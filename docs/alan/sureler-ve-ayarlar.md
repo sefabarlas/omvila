@@ -180,8 +180,8 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `DevSmsLogRetentionDays` | 30 | Platform | Sahte SMS günlüğü (`infra.dev_sms_log`, yalnız test ortamları) 30 gün sonra silinir (T-169) | |
 | `WalkInTicketRetentionDays` | 30 | Platform | Müşteri kartına bağlanmamış kapıda sıra bileti (ad, telefon) sıra gününden 30 gün sonra silinir; karta bağlı bilet kartla anonimleşir (T-169) | |
 | `Retention:PurgeIntervalMinutes` | 1440 | appsettings | `PurgeExpiredRecords` çalışma aralığı (günlük) | |
-| `PrivacyNoticeVersion` | `2026-12-03` | Platform | OMVILA'nın kendi aydınlatma metni (salon sahibi kaydı; tanıtım sitesi `kvkk.json` ve panel `config.ts` ile aynı, `scripts/check_legal_versions.py`) | |
-| `StandardPrivacyNoticeVersion` | `2026-12-08` | Platform / Brand | Salon adına "OMVILA standart aydınlatma metni" (`StandardPrivacyNotice`); salonun kendi metninde sürüm `salon-` + son güncelleme. 2026-12-08: Google Takvim (ABD) eklendi (T-169) | |
+| `PrivacyNoticeVersion` | `2026-12-12` | Platform | OMVILA'nın kendi aydınlatma metni (salon sahibi kaydı; tanıtım sitesi `kvkk.json` ve panel `config.ts` ile aynı, `scripts/check_legal_versions.py`) | |
+| `StandardPrivacyNoticeVersion` | `2026-12-12` | Platform / Brand | Salon adına "OMVILA standart aydınlatma metni" (`StandardPrivacyNotice`); salonun kendi metninde sürüm `salon-` + son güncelleme. 2026-12-08: Google Takvim (ABD) eklendi (T-169) | |
 | `TermsOfUseVersion` | `2026-12-03` | Platform | Kayıtta kabul edilen kullanım koşulları sürümü; zaman ve IP ile `terms_acceptances`'a yazılır. Tanıtım sitesindeki metnin (`web/tanitim/content/kullanim-kosullari.json`) sürümüyle aynı olmalı (`scripts/check_legal_versions.py`, T-156) | |
 | `PrivacyNoticeMode` | `Standard` | Brand (`Standard`, `Custom`) | "Kendi metnimi kullan"; `Custom` iken salonun metni (`CustomPrivacyNoticeText`, en fazla 20.000 karakter) gösterilir (`manageUpdatePrivacySettings`) | |
 | `DataExportLinkValidityDays` | 7 | Platform | "Tüm verileri dışa aktar" e-postasındaki indirme bağlantısının geçerliliği (T-116) | |
