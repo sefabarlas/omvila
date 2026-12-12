@@ -92,10 +92,16 @@ class BentoBlok extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
+                  // Uzun tutar ("10.440 ₺") satır kırmaz, sığmazsa küçülür.
                   Expanded(
-                    child: Text(
-                      deger,
-                      style: OmvilaYazi.metrik.copyWith(color: metin),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        deger,
+                        maxLines: 1,
+                        style: OmvilaYazi.metrik.copyWith(color: metin),
+                      ),
                     ),
                   ),
                   if (onTap != null)

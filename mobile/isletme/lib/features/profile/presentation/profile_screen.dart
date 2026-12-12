@@ -53,6 +53,7 @@ class ProfileScreen extends ConsumerWidget {
     final canManageServices = session.can('service.manage');
     final canManageStaff = session.can('staff.manage');
     final canPayment = session.can('settings.payment');
+    final canCash = session.can('payment.collect');
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
@@ -89,6 +90,20 @@ class ProfileScreen extends ConsumerWidget {
             if (summary != null) ...[
               const SizedBox(height: OmvilaBosluk.bosluk3),
               _CommissionTiles(summary: summary),
+            ],
+            // İşletme: yalnız uygulamada ekranı olan satırlar.
+            if (canCash) ...[
+              const _Section('İşletme'),
+              MenuGroup(
+                items: [
+                  MenuItem(
+                    icon: LucideIcons.wallet,
+                    title: 'Kasa',
+                    subtitle: 'Günün tahsilatı ve gün kapatma',
+                    onTap: () => context.push(Routes.cash),
+                  ),
+                ],
+              ),
             ],
             if (canManage) ...[
               const _Section('Kurulum'),
