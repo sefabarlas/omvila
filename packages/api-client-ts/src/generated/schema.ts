@@ -1714,6 +1714,14 @@ export interface paths {
          *     hiçbir şey yazılmaz. Çek satırı kilitlenir; her satır için Payment(GiftVoucher, tutar, Reference = kod) + randevu tahsisi ve kullanım
          *     kaydı yazılır, bakiye 0 olursa çek Redeemed olur. Bu kayıt kasada görünür ama tahsilat toplamlarına girmez; hizmet primi tabanında
          *     tahsil edilmiş sayılır.
+         *     productLines (OdemeAlUrun, C3): alınacak tutara ürün satırlarının toplamı (ürünün güncel fiyatı × adet) eklenir. Arşivdeki ürün 409
+         *     product_unavailable (meta.productId). Hediye çeki ürünü ödemez: çek tutarları toplamı hizmet kısmını (ürünler hariç alınacak) aşarsa
+         *     400 validation_failed (errors.giftVoucherRedemptions). Randevuya bağlı ProductSale(Recorded) ve satırları, satır başına Sold hareketi
+         *     (stok eksiye düşebilir) yazılır; ödeme satırlarının tutarı önce ürün satışına, kalanı randevuya tahsis edilir (bir ödeme satırı iki
+         *     tahsis taşıyabilir; Kasa'da tek satır "Boya ve fön · kalan + Onarıcı şampuan ×1"). Satış primi productSellerStaffId'ye (verilmezse
+         *     randevunun ilk kalemindeki personele) satır başına CommissionEntry(Sale, Accrued) olarak yazılır; yüzde ürünün saleCommissionPercent'i,
+         *     yoksa personelin SaleCommissionPercent'i. Satan personel randevunun şubesinde çalışmıyorsa 400 validation_failed
+         *     (errors.productSellerStaffId). Satış ve stok hiçbir bildirim üretmez.
          *     Yan etkiler: kalemler Completed; her ödeme satırı için Payment + randevu tahsisi; paketten düşülen her kalem için seans kullanımı ve
          *     0 TL'lik PackageRedemption kaydı (docs/acik-sorular.md T-86); kalem başına CommissionEntry(Service, Accrued) (taban: kapora ve paket payı
          *     dağıtılmış tahsilat); BrandCustomer sayaçları (VisitCount, LastVisitOn, TotalSpentMinor); geçmişe Completed; ReviewInviteEnabled açıksa
@@ -1947,7 +1955,7 @@ export interface paths {
         };
         /**
          * Kasa (günün tahsilatları)
-         * @description Kasa ve KasaBos ekranları. Şubenin bir yerel günündeki bütün tahsilat kayıtları (randevu, kapora, paket satışı), yöntem bazında toplamlar,
+         * @description Kasa ve KasaBos ekranları. Şubenin bir yerel günündeki bütün tahsilat kayıtları (randevu, kapora, paket, hediye çeki ve ürün satışı), yöntem bazında toplamlar,
          *     beklenen nakit ve gün kapatma kaydı. date verilmezse şubenin bugünü. "Önceki günler" aynı uçla date değiştirilerek açılır.
          *     Kayıt yoksa payments boş, toplamlar 0 döner (KasaBos). İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403.
          */
@@ -2081,6 +2089,194 @@ export interface paths {
          *     İzin: payment.collect (satış şubesi kapsamında).
          */
         post: operations["manageCancelGiftVoucher"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Ürünler (Kasa › Ürünler)
+         * @description Urunler ve UrunlerBos ekranları (C3, docs/dilimler/dilim-11-urun-satisi-stok.md). Katalog marka genelidir; stok, durum ve "bu ay satılan"
+         *     branchId şubesi içindir. Stok defterden hesaplanır ve eksi olabilir. filter: All = aktif ürünlerin tümü, Low = stok eşik veya altında
+         *     (0'dan büyük), Out = stok 0 veya altında, Archived = arşivdeki ürünler. q ad veya barkodun bir parçasıdır (büyük/küçük harf yok sayılır).
+         *     Sıra ada göre. summary dört bloğu verir, filter/q süzgecinden bağımsızdır ve arşivdeki ürünü saymaz. "Bu ay" şubenin yerel takvimiyle.
+         *     Bildirim üretmez. İzin: payment.collect, stock.manage veya product.manage (Owner; BranchManager kendi şubesinde); personel 403,
+         *     kapsam dışı şube 404.
+         */
+        get: operations["manageListProducts"];
+        put?: never;
+        /**
+         * Ürün ekle ("Ürünü kaydet")
+         * @description UrunEkle penceresi. Ürün marka genelidir; fiyat marka genelidir, satışta değiştirilemez. initialStock verilirse o şubeye bir Received
+         *     hareketi yazılır, diğer şubelerde stok 0'dır. lowStockThreshold verilmezse ProductDefaultLowStockThreshold.
+         *     Doğrulama (400 validation_failed): ad aktif ürünler arasında benzersiz (errors.name), barkod marka içinde benzersiz (errors.barcode),
+         *     fiyat 0'dan büyük (errors.price), saleCommissionPercent 0–100, initialStock.quantity 0–ProductMaxMovementQuantity. Kapsam dışı şube 404.
+         *     Idempotency-Key ister. İzin: product.manage (yalnız Owner).
+         */
+        post: operations["manageCreateProduct"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/products/{productId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Ürün ayrıntısı (yan panel)
+         * @description UrunDetay: ürün, branchId şubesindeki stok ve son 20 stok hareketi (yeniden eskiye). İzin: payment.collect, stock.manage veya
+         *     product.manage; kapsam dışı şube 404.
+         */
+        get: operations["manageGetProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Ürünü düzenle veya arşivle
+         * @description UrunDetay "Düzenle" ve "Arşivle". Yalnız gönderilen alanlar değişir; manufacturer, barcode ve saleCommissionPercent null ile
+         *     temizlenir. isActive = false arşivler (arşivdeki ürün satılamaz, geçmiş satışlarda adıyla görünür), true arşivden çıkarır (ad yeniden
+         *     benzersizlik denetiminden geçer). Fiyat değişikliği geçmiş satışları değiştirmez. Doğrulama manageCreateProduct ile aynı.
+         *     Yanıttaki stok branchId şubesi içindir. İzin: product.manage (yalnız Owner).
+         */
+        patch: operations["manageUpdateProduct"];
+        trace?: never;
+    };
+    "/api/v1/manage/products/{productId}/stock-movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stok girişi veya stoktan düş
+         * @description StokHareketi penceresi. Received = "Stok girişi" (+quantity), Consumed = "Salonda kullanıldı" (−quantity), Damaged = "Fire" (−quantity).
+         *     Stok eksiye düşebilir. Aynı ürün ve şubeye yazan işlemler sıralı yürür. quantity 1–ProductMaxMovementQuantity (400 validation_failed).
+         *     Arşivdeki ürüne hareket yazılabilir. Bildirim üretmez. İzin: stock.manage (Owner, BranchManager kendi şubesinde); personel 403,
+         *     kapsam dışı şube 404.
+         */
+        post: operations["manageRecordStockMovement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/stock-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Stok sayımını kaydet ("Sayımı kaydet")
+         * @description StokSayimi ekranı. Gönderilen her ürün için beklenen (defter) ve sayılan adet yazılır; farkı olan ürüne fark kadar Counted hareketi
+         *     eklenir, gönderilmeyen ürün değişmez. Aynı ürün iki kez gönderilirse veya countedQuantity eksiyse 400 validation_failed. Arşivdeki
+         *     veya başka markanın ürünü 404. Idempotency-Key ister. Bildirim üretmez. İzin: stock.manage (Owner, BranchManager kendi şubesinde).
+         */
+        post: operations["manageRecordStockCount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/product-sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ürün sat (randevusuz; "1.530 ₺ al ve satışı kaydet")
+         * @description UrunSat penceresi. OMVILA para almaz; ürün yalnız salonda satılır, ödeme salonun nakit, POS veya havalesidir (kural 1). Fiyat ürünün
+         *     güncel fiyatıdır (indirim yok). payments toplamı satır toplamına eşit değilse 409 payment_total_mismatch (meta.expectedAmountMinor) ve
+         *     hiçbir şey yazılmaz. Arşivdeki ürün 409 product_unavailable (meta.productId). Stok eksiye düşebilir.
+         *     Yan etkiler: ProductSale(Recorded) + satırları; her satır için Sold hareketi (−quantity); her ödeme satırı için Payment + ProductSale
+         *     tahsisi (Kasa'da "Ürün satışı · Onarıcı şampuan ×2"); sellerStaffId verilirse satır başına CommissionEntry(Sale, Accrued) (yüzde: ürünün
+         *     saleCommissionPercent'i, yoksa personelin SaleCommissionPercent'i). Bildirim gönderilmez.
+         *     Doğrulama (400 validation_failed): satır 1–20, quantity 1–ProductMaxLineQuantity, aynı ürün iki satırda olamaz, satan personel satış
+         *     şubesinde çalışmalı (errors.sellerStaffId). Kapsam dışı şube veya başka markanın müşterisi 404. Idempotency-Key ister.
+         *     İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403.
+         */
+        post: operations["manageSellProducts"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/product-sales/{productSaleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productSaleId: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Ürün satışı ayrıntısı
+         * @description UrunIade penceresinin kaynağı (Kasa'da ürün satırına tıklanınca): satırlar, tahsilatlar ve iadeler. Şube yöneticisi kapsamı dışındaki
+         *     şubenin satışında 404. İzin: payment.collect.
+         */
+        get: operations["manageGetProductSale"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/product-sales/{productSaleId}/returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productSaleId: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ürün iadesi ("İadeyi kaydet")
+         * @description UrunIade penceresi. Süre sınırı yoktur. Para iadesini salon kendisi yapar; OMVILA satışın tahsilatlarını iade tutarı kadar "Salon iade
+         *     etti" olarak işaretler (nakit iade o günün beklenen nakdinden düşer). İade tutarı = Σ(adet × satırın birim fiyatı).
+         *     restock = true ise satır başına Returned hareketi (+adet) yazılır; false ise stok değişmez. Satan personelin satış primine iade payı
+         *     kadar ters kayıt yazılır. Satış PartiallyReturned veya (bütün adetler iade edildiyse) Returned olur.
+         *     Kalan adetten fazlası 409 invalid_state_transition; reason boş veya satır yoksa 400 validation_failed; If-Match tutmazsa 412.
+         *     Bildirim gönderilmez. İzin: payment.collect (satış şubesi kapsamında).
+         */
+        post: operations["manageReturnProducts"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4746,7 +4942,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -6978,10 +7174,12 @@ export interface components {
          */
         PaymentStatus: "Recorded" | "PartiallyRefunded" | "Refunded" | "Voided";
         /**
-         * @description Tahsilatın hedefi (PaymentAllocation.TargetType). v1'de bir tahsilat tek hedefe tahsis edilir. GiftVoucher = hediye çeki satışı (C4)
+         * @description Tahsilatın hedefi (PaymentAllocation.TargetType). GiftVoucher = hediye çeki satışı (C4), ProductSale = randevusuz ürün satışı (C3).
+         *     "Tamamla ve ödeme al"da ürün satılırsa ödeme randevuya ve ürün satışına birlikte tahsis edilir; o satırda purpose = Appointment ve
+         *     productSaleId doludur
          * @enum {string}
          */
-        PaymentPurpose: "Appointment" | "CustomerPackage" | "GiftVoucher";
+        PaymentPurpose: "Appointment" | "CustomerPackage" | "GiftVoucher" | "ProductSale";
         /** @description Listelerdeki müşteri özeti. Personel rolünde ve MaskCustomerPhoneFromStaff açıkken phone dönmez */
         CustomerRef: {
             /** Format: uuid */
@@ -6995,7 +7193,8 @@ export interface components {
         /**
          * @description Bir tahsilat kaydı (Payment + tahsisi). Randevu ayrıntısında, Kasa tablosunda ve müşteri kartı Ödemeler sekmesinde aynı biçimde döner.
          *     Kasa satırının "Kalem" metni istemcide üretilir: purpose = Appointment ve isDeposit → "Kapora · 14:30 randevusu"; purpose = Appointment ve
-         *     isBalanceAfterDeposit → "Boya ve fön · kalan"; purpose = CustomerPackage → "Fön paketi · 5 seans".
+         *     isBalanceAfterDeposit → "Boya ve fön · kalan"; purpose = CustomerPackage → "Fön paketi · 5 seans"; purpose = ProductSale →
+         *     "Ürün satışı · El kremi 75 ml ×2"; randevu satırında productSummary varsa sonuna "+ Onarıcı şampuan ×1" eklenir (C3).
          */
         PaymentView: {
             /** Format: uuid */
@@ -7063,6 +7262,18 @@ export interface components {
              * @example 7K4M-Q2PX
              */
             giftVoucherCode?: string | null;
+            /**
+             * Format: uuid
+             * @description Tahsilatın (bir kısmı) tahsis edildiği ürün satışı (C3); satıra tıklayınca UrunIade
+             */
+            productSaleId?: string | null;
+            /**
+             * @description Ürün satırları özeti
+             * @example Onarıcı şampuan ×2
+             */
+            productSummary?: string | null;
+            /** @description Randevu satırında ürün satışına tahsis edilen pay; yalnız productSaleId doluysa bulunur */
+            productAmount?: components["schemas"]["Money"];
         };
         /** @description "Tamamla ve ödeme al" ödeme satırı; ikinci satır "İkinci ödeme ekle" */
         CompletionPayment: {
@@ -7088,6 +7299,13 @@ export interface components {
             loyaltyRewardRedemption?: components["schemas"]["LoyaltyRewardRedemptionRequest"] | null;
             /** @description "Hediye çeki" ödeme satırları (C4); toplamları payments toplamıyla birlikte alınacak tutara eşit olmalı */
             giftVoucherRedemptions?: components["schemas"]["GiftVoucherRedemptionRequest"][];
+            /** @description "Ürünler" bölümü (C3); aynı ürün iki satırda olamaz */
+            productLines?: components["schemas"]["ProductLineRequest"][];
+            /**
+             * Format: uuid
+             * @description "Satan personel · ürün primi"; gönderilmezse randevunun ilk kalemindeki personel
+             */
+            productSellerStaffId?: string;
         };
         /** @description Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur) */
         LoyaltyRewardRedemptionRequest: {
@@ -7298,6 +7516,308 @@ export interface components {
             giftVoucherId: string;
             /** @description 0'dan büyük ve bakiyeden küçük veya eşit */
             amount: components["schemas"]["Money"];
+        };
+        /**
+         * @description All = aktif ürünlerin tümü ("Tümü"), Low = "Azalan", Out = "Tükendi", Archived = "Arşiv"
+         * @default All
+         * @enum {string}
+         */
+        ProductListFilter: "All" | "Low" | "Out" | "Archived";
+        /**
+         * @description InStock = "Stokta"; Low = stok eşik veya altında ve 0'dan büyük ("Azaldı"); Out = stok 0 veya altında ("Tükendi")
+         * @enum {string}
+         */
+        ProductStockStatus: "InStock" | "Low" | "Out";
+        /** @description Ürün satırı (Urunler tablosu, ürün arama). Stok ve satış sayısı istekteki şube içindir; stok eksi olabilir */
+        ProductSummary: {
+            /** Format: uuid */
+            id: string;
+            /** @example Onarıcı şampuan 250 ml */
+            name: string;
+            /**
+             * @description "Ürün markası" (üretici)
+             * @example Saflora
+             */
+            manufacturer?: string | null;
+            /** @example 8690000000017 */
+            barcode?: string | null;
+            price: components["schemas"]["Money"];
+            /** @description Ürüne özel satış primi; null ise personelin oranı */
+            saleCommissionPercent?: number | null;
+            /** @example 3 */
+            lowStockThreshold: number;
+            /** @description false = arşivde */
+            isActive: boolean;
+            /**
+             * @description Şube stoğu (defter toplamı; eksi olabilir)
+             * @example 15
+             */
+            stockQuantity: number;
+            stockStatus: components["schemas"]["ProductStockStatus"];
+            /**
+             * @description Bu ay satılan adet (iadeler düşülür)
+             * @example 9
+             */
+            soldThisMonthQuantity: number;
+            version: components["schemas"]["Version"];
+        };
+        /** @description Urunler üst blokları (şube; süzgeçten bağımsız; arşiv hariç) */
+        ProductListSummary: {
+            /** @example 8 */
+            activeCount: number;
+            /**
+             * @description "stokta 69 adet" (eksi stoklar 0 sayılır)
+             * @example 69
+             */
+            stockQuantity: number;
+            /** @example 46 */
+            soldThisMonthQuantity: number;
+            soldThisMonthAmount: components["schemas"]["Money"];
+            /**
+             * @description Low ve Out durumundaki ürün sayısı ("Azalan stok")
+             * @example 3
+             */
+            lowStockCount: number;
+            /**
+             * @description "1 ürün tükendi"
+             * @example 1
+             */
+            outOfStockCount: number;
+            /**
+             * Format: date-time
+             * @description Son sayım ("Son sayım")
+             */
+            lastCountedUtc: string | null;
+            /** @example Alya Kaya */
+            lastCountedByName?: string | null;
+        };
+        ProductPage: {
+            items: components["schemas"]["ProductSummary"][];
+            nextCursor: string | null;
+            summary: components["schemas"]["ProductListSummary"];
+        };
+        /**
+         * @description Received = "Stok girişi", Sold = "Satış", Returned = "İade", Consumed = "Salonda kullanıldı", Damaged = "Fire", Counted = "Sayım düzeltmesi"
+         * @enum {string}
+         */
+        ProductStockMovementKind: "Received" | "Sold" | "Returned" | "Consumed" | "Damaged" | "Counted";
+        /** @description Stok hareketi (UrunDetay "Son hareketler") */
+        ProductStockMovementView: {
+            /** Format: uuid */
+            id: string;
+            kind: components["schemas"]["ProductStockMovementKind"];
+            /**
+             * @description Adet değişimi (+/−)
+             * @example -2
+             */
+            delta: number;
+            /** Format: date-time */
+            occurredUtc: string;
+            /**
+             * @description Kaydeden kullanıcı
+             * @example Mert Demir
+             */
+            byName?: string | null;
+            note?: string | null;
+            /**
+             * Format: uuid
+             * @description Sold ve Returned hareketinde satış
+             */
+            productSaleId?: string | null;
+            /** @description Sold hareketi randevusuz satıştan ("Satış · randevusuz") */
+            isWalkInSale?: boolean;
+        };
+        /** @description Ürün ayrıntısı (UrunDetay); stok istekteki şube için */
+        ProductDetail: components["schemas"]["ProductSummary"] & {
+            /** Format: uuid */
+            branchId: string;
+            /** @description Son 20 hareket, yeniden eskiye */
+            movements: components["schemas"]["ProductStockMovementView"][];
+        };
+        ProductInitialStock: {
+            /** Format: uuid */
+            branchId: string;
+            /**
+             * @description 0–ProductMaxMovementQuantity
+             * @example 12
+             */
+            quantity: number;
+        };
+        /** @description "Ürün ekle" (UrunEkle) gövdesi */
+        ProductCreateRequest: {
+            name: string;
+            manufacturer?: string | null;
+            barcode?: string | null;
+            price: components["schemas"]["Money"];
+            saleCommissionPercent?: number | null;
+            /** @description Verilmezse ProductDefaultLowStockThreshold */
+            lowStockThreshold?: number | null;
+            /** @description "Başlangıç stoku" (şube seçicideki şube) */
+            initialStock?: components["schemas"]["ProductInitialStock"] | null;
+        };
+        /** @description Ürün düzenleme; yalnız gönderilen alanlar değişir */
+        ProductUpdateRequest: {
+            name?: string;
+            manufacturer?: string | null;
+            barcode?: string | null;
+            price?: components["schemas"]["Money"];
+            saleCommissionPercent?: number | null;
+            lowStockThreshold?: number;
+            /** @description false = "Arşivle", true = arşivden çıkar */
+            isActive?: boolean;
+        };
+        /** @description "Stok girişi" / "Stoktan düş" gövdesi */
+        StockMovementRequest: {
+            /** Format: uuid */
+            branchId: string;
+            /** @enum {string} */
+            kind: "Received" | "Consumed" | "Damaged";
+            /**
+             * @description 1–ProductMaxMovementQuantity
+             * @example 6
+             */
+            quantity: number;
+            note?: string | null;
+        };
+        StockCountLineRequest: {
+            /** Format: uuid */
+            productId: string;
+            /** @example 14 */
+            countedQuantity: number;
+        };
+        /** @description "Sayımı kaydet" (StokSayimi) gövdesi; yalnız sayılan ürünler gönderilir */
+        StockCountRequest: {
+            /** Format: uuid */
+            branchId: string;
+            note?: string | null;
+            lines: components["schemas"]["StockCountLineRequest"][];
+        };
+        StockCountLineView: {
+            /** Format: uuid */
+            productId: string;
+            productName: string;
+            /** @description Sayım anındaki defter stoğu */
+            expectedQuantity: number;
+            countedQuantity: number;
+            /** @description Sayılan − beklenen; 0 değilse Counted hareketi yazıldı */
+            delta: number;
+        };
+        /** @description Sayım özeti ("Sayım özeti") */
+        StockCountResult: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            branchId: string;
+            /** Format: date-time */
+            countedUtc: string;
+            countedByName?: string | null;
+            lines: components["schemas"]["StockCountLineView"][];
+        };
+        ProductLineRequest: {
+            /** Format: uuid */
+            productId: string;
+            /**
+             * @description 1–ProductMaxLineQuantity
+             * @example 2
+             */
+            quantity: number;
+        };
+        /** @description "Ürün sat" (UrunSat) gövdesi */
+        ProductSaleRequest: {
+            /** Format: uuid */
+            branchId: string;
+            /**
+             * Format: uuid
+             * @description Müşteri (isteğe bağlı)
+             */
+            customerId?: string | null;
+            /**
+             * Format: uuid
+             * @description "Satan personel" (isteğe bağlı); satış primi ona yazılır
+             */
+            sellerStaffId?: string | null;
+            lines: components["schemas"]["ProductLineRequest"][];
+            payments: components["schemas"]["CompletionPayment"][];
+        };
+        /**
+         * @description Recorded = kayıtlı; PartiallyReturned = bir kısmı iade edildi; Returned = tümü iade edildi
+         * @enum {string}
+         */
+        ProductSaleStatus: "Recorded" | "PartiallyReturned" | "Returned";
+        ProductSaleLineView: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            productId: string;
+            /**
+             * @description Satış anındaki ad
+             * @example Onarıcı şampuan 250 ml
+             */
+            name: string;
+            unitPrice: components["schemas"]["Money"];
+            /** @example 2 */
+            quantity: number;
+            /** @example 0 */
+            returnedQuantity: number;
+            lineTotal: components["schemas"]["Money"];
+        };
+        ProductReturnLineView: {
+            /** Format: uuid */
+            lineId: string;
+            quantity: number;
+        };
+        ProductReturnView: {
+            /** Format: uuid */
+            id: string;
+            amount: components["schemas"]["Money"];
+            restock: boolean;
+            /** @example Alerji yaptı */
+            reason: string;
+            byName?: string | null;
+            /** Format: date-time */
+            returnedUtc: string;
+            lines: components["schemas"]["ProductReturnLineView"][];
+        };
+        /** @description Ürün satışı (UrunSat yanıtı, UrunIade) */
+        ProductSaleDetail: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            branchId: string;
+            customer?: components["schemas"]["CustomerRef"];
+            /**
+             * Format: uuid
+             * @description "Tamamla ve ödeme al"da yazılan satışta randevu
+             */
+            appointmentId?: string | null;
+            /** Format: uuid */
+            sellerStaffId?: string | null;
+            /** @example Alya Kaya */
+            sellerName?: string | null;
+            /** Format: date-time */
+            soldUtc: string;
+            soldByName?: string | null;
+            total: components["schemas"]["Money"];
+            /** @description Yalnız iade varsa bulunur */
+            returnedAmount?: components["schemas"]["Money"];
+            status: components["schemas"]["ProductSaleStatus"];
+            lines: components["schemas"]["ProductSaleLineView"][];
+            /** @description Satışa tahsis edilen tahsilatlar */
+            payments: components["schemas"]["PaymentView"][];
+            returns: components["schemas"]["ProductReturnView"][];
+            version: components["schemas"]["Version"];
+        };
+        ProductReturnLineRequest: {
+            /** Format: uuid */
+            lineId: string;
+            quantity: number;
+        };
+        /** @description "Ürün iadesi" (UrunIade) gövdesi */
+        ProductReturnRequest: {
+            lines: components["schemas"]["ProductReturnLineRequest"][];
+            /** @description "Stoka geri ekle" (varsayılan açık) */
+            restock: boolean;
+            reason: string;
         };
         PackageItemWrite: {
             /** Format: uuid */
@@ -8949,10 +9469,10 @@ export interface components {
             brand: components["schemas"]["MeBrandRef"];
         };
         /**
-         * @description Deposit = kapora havalesi, AppointmentPayment = salonda alınan randevu ödemesi, PackagePurchase = paket satın alma. İstemciler bilinmeyen değeri genel satır olarak gösterir
+         * @description Deposit = kapora havalesi, AppointmentPayment = salonda alınan randevu ödemesi, PackagePurchase = paket satın alma, ProductPurchase = salonda ürün satın alma (randevusuz, C3). İstemciler bilinmeyen değeri genel satır olarak gösterir
          * @enum {string}
          */
-        MePaymentKind: "Deposit" | "AppointmentPayment" | "PackagePurchase";
+        MePaymentKind: "Deposit" | "AppointmentPayment" | "PackagePurchase" | "ProductPurchase";
         /**
          * @description AwaitingConfirmation = "Salon onayı bekleniyor" (havale bildirildi, salon onaylamadı); Recorded = kayıtlı ("Alındı"); PartiallyRefunded / Refunded = "Salon iade etti"
          * @enum {string}
@@ -9000,6 +9520,11 @@ export interface components {
              * @example 5
              */
             packageSessionCount?: number | null;
+            /**
+             * @description Ürün satın almada veya randevu ödemesine eklenen üründe ("Onarıcı şampuan ×1"; C3)
+             * @example Onarıcı şampuan ×1
+             */
+            productSummary?: string | null;
         };
         MePaymentPage: {
             items: components["schemas"]["MePaymentRow"][];
@@ -10957,7 +11482,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
+        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, product_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
         Conflict: {
             headers: {
                 [name: string]: unknown;
@@ -15187,6 +15712,410 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GiftVoucherDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageListProducts: {
+        parameters: {
+            query: {
+                branchId: components["parameters"]["BranchIdQuery"];
+                filter?: components["schemas"]["ProductListFilter"];
+                /** @description Ad veya barkod parçası */
+                q?: string;
+                limit?: components["parameters"]["Limit"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ürünler */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01",
+                     *           "name": "Onarıcı şampuan 250 ml",
+                     *           "manufacturer": "Saflora",
+                     *           "barcode": "8690000000017",
+                     *           "price": {
+                     *             "amountMinor": 42000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "saleCommissionPercent": null,
+                     *           "lowStockThreshold": 3,
+                     *           "isActive": true,
+                     *           "stockQuantity": 15,
+                     *           "stockStatus": "InStock",
+                     *           "soldThisMonthQuantity": 9,
+                     *           "version": "W/\"9611\""
+                     *         }
+                     *       ],
+                     *       "nextCursor": null,
+                     *       "summary": {
+                     *         "activeCount": 8,
+                     *         "stockQuantity": 69,
+                     *         "soldThisMonthQuantity": 46,
+                     *         "soldThisMonthAmount": {
+                     *           "amountMinor": 1762880,
+                     *           "currency": "TRY"
+                     *         },
+                     *         "lowStockCount": 3,
+                     *         "outOfStockCount": 1,
+                     *         "lastCountedUtc": "2026-11-22T16:40:00Z",
+                     *         "lastCountedByName": "Alya Kaya"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ProductPage"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageCreateProduct: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": "Onarıcı şampuan 250 ml",
+                 *       "manufacturer": "Saflora",
+                 *       "barcode": "8690000000017",
+                 *       "price": {
+                 *         "amountMinor": 42000,
+                 *         "currency": "TRY"
+                 *       },
+                 *       "saleCommissionPercent": null,
+                 *       "lowStockThreshold": 3,
+                 *       "initialStock": {
+                 *         "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                 *         "quantity": 12
+                 *       }
+                 *     }
+                 */
+                "application/json": components["schemas"]["ProductCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Ürün eklendi */
+            201: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageGetProduct: {
+        parameters: {
+            query: {
+                branchId: components["parameters"]["BranchIdQuery"];
+            };
+            header?: never;
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ürün */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageUpdateProduct: {
+        parameters: {
+            query: {
+                branchId: components["parameters"]["BranchIdQuery"];
+            };
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "price": {
+                 *         "amountMinor": 45000,
+                 *         "currency": "TRY"
+                 *       }
+                 *     }
+                 */
+                "application/json": components["schemas"]["ProductUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description Ürün güncellendi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    manageRecordStockMovement: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                productId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                 *       "kind": "Received",
+                 *       "quantity": 6,
+                 *       "note": "Saflora siparişi"
+                 *     }
+                 */
+                "application/json": components["schemas"]["StockMovementRequest"];
+            };
+        };
+        responses: {
+            /** @description Hareket yazıldı; ürünün güncel hâli */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageRecordStockCount: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                 *       "lines": [
+                 *         {
+                 *           "productId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01",
+                 *           "countedQuantity": 14
+                 *         },
+                 *         {
+                 *           "productId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a02",
+                 *           "countedQuantity": 2
+                 *         }
+                 *       ]
+                 *     }
+                 */
+                "application/json": components["schemas"]["StockCountRequest"];
+            };
+        };
+        responses: {
+            /** @description Sayım kaydedildi */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockCountResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageSellProducts: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                 *       "customerId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12",
+                 *       "sellerStaffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c01",
+                 *       "lines": [
+                 *         {
+                 *           "productId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01",
+                 *           "quantity": 2
+                 *         }
+                 *       ],
+                 *       "payments": [
+                 *         {
+                 *           "method": "Cash",
+                 *           "amount": {
+                 *             "amountMinor": 84000,
+                 *             "currency": "TRY"
+                 *           }
+                 *         }
+                 *       ]
+                 *     }
+                 */
+                "application/json": components["schemas"]["ProductSaleRequest"];
+            };
+        };
+        responses: {
+            /** @description Satış kaydedildi */
+            201: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductSaleDetail"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageGetProductSale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                productSaleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Satış */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductSaleDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageReturnProducts: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                productSaleId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "lines": [
+                 *         {
+                 *           "lineId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01",
+                 *           "quantity": 1
+                 *         }
+                 *       ],
+                 *       "restock": true,
+                 *       "reason": "Alerji yaptı"
+                 *     }
+                 */
+                "application/json": components["schemas"]["ProductReturnRequest"];
+            };
+        };
+        responses: {
+            /** @description İade kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductSaleDetail"];
                 };
             };
             400: components["responses"]["BadRequest"];
