@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:omvila_api/omvila_api.dart';
@@ -100,34 +100,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         builder: (_, state, child) =>
             AppShell(location: state.matchedLocation, child: child),
+        // Sekmeler arası geçişte hareket yok (mobil/README.md § Hareket); iOS'ta
+        // varsayılan sayfa geçişi yeni sekmeyi eskisinin üstüne kaydırır.
         routes: [
-          GoRoute(path: Routes.today, builder: (_, _) => const TodayScreen()),
-          GoRoute(
-            path: Routes.calendar,
-            builder: (_, _) => const CalendarScreen(),
-          ),
-          GoRoute(
-            path: Routes.customers,
-            builder: (_, state) {
-              final rebook = state.uri.queryParameters['liste'] == 'tekrar';
-              return CustomersScreen(
-                key: ValueKey(rebook),
-                initialRebook: rebook,
-              );
-            },
-          ),
-          GoRoute(
-            path: Routes.walkIns,
-            builder: (_, _) => const WalkInScreen(),
-          ),
-          GoRoute(
-            path: Routes.notifications,
-            builder: (_, _) => const NotificationsScreen(),
-          ),
-          GoRoute(
-            path: Routes.profile,
-            builder: (_, _) => const ProfileScreen(),
-          ),
+          _tab(Routes.today, (_) => const TodayScreen()),
+          _tab(Routes.calendar, (_) => const CalendarScreen()),
+          _tab(Routes.customers, (state) {
+            final rebook = state.uri.queryParameters['liste'] == 'tekrar';
+            return CustomersScreen(
+              key: ValueKey(rebook),
+              initialRebook: rebook,
+            );
+          }),
+          _tab(Routes.walkIns, (_) => const WalkInScreen()),
+          _tab(Routes.notifications, (_) => const NotificationsScreen()),
+          _tab(Routes.profile, (_) => const ProfileScreen()),
         ],
       ),
       GoRoute(
@@ -309,3 +296,11 @@ String? _localDate(String? value) =>
     value != null && RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value)
     ? value
     : null;
+
+/// Alt sekme sayfası: geçişsiz.
+GoRoute _tab(String path, Widget Function(GoRouterState state) screen) =>
+    GoRoute(
+      path: path,
+      pageBuilder: (_, state) =>
+          NoTransitionPage(key: state.pageKey, child: screen(state)),
+    );
