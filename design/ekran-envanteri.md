@@ -154,6 +154,11 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |
 | [TabletDikeyMusteriler](ekranlar/salon-paneli/TabletDikeyMusteriler.png) | Tablet dikey: müşteriler | 2 | — | ✓ |
+| [TelefonMenu](ekranlar/salon-paneli/TelefonMenu.png) | Telefon: kenar menü çekmecesi (599 px ve altı) | 10 | — | ✓ |
+| [TelefonMusteriler](ekranlar/salon-paneli/TelefonMusteriler.png) | Telefon: müşteriler, CSV içe ve dışa aktarma | 10 | — | ✓ |
+| [TelefonMusteriKarti](ekranlar/salon-paneli/TelefonMusteriKarti.png) | Telefon: müşteri kartı, birleştir ve KVKK silme talebi | 10 | — | ✓ |
+| [TelefonAyarlarSube](ekranlar/salon-paneli/TelefonAyarlarSube.png) | Telefon: ayarlar, şubeler ve saatler, şube ekle | 10 | — | ✓ |
+| [TelefonPersonel](ekranlar/salon-paneli/TelefonPersonel.png) | Telefon: personel, Google Takvim bağlantısı | 10 | — | ✓ |
 | [Durumlar](ekranlar/salon-paneli/Durumlar.png) | Durum desenleri | 1–6 | — | ✓ |
 
 ## Platform paneli
