@@ -27,6 +27,7 @@ internal sealed class AppointmentCompletions(
     IPackageSessions packageSessions,
     ILoyaltyCards loyaltyCards,
     IGiftVouchers giftVouchers,
+    IProductSales productSales,
     ICustomerDirectory customers,
     ITenantQueries tenants,
     IOutbox outbox,
@@ -57,19 +58,16 @@ internal sealed class AppointmentCompletions(
             return checkedBody.Error;
         }
 
+        var quoted = await productSales.QuoteAsync(
+            new ProductQuoteRequest(brandId, appointment.BranchId, body.Products(), Seller(body, appointment), body.ProductSellerStaffId is not null), ct);
+        if (!quoted.IsSuccess)
+        {
+            return quoted.Error;
+        }
+
         var zone = await ZoneAsync(brandId, appointment.BranchId, ct);
-        var redeemed = await RedeemAsync(brandId, appointment, body, zone, ct);
-        if (redeemed.IsSuccess)
-        {
-            redeemed = await RedeemRewardAsync(brandId, appointment, body.LoyaltyRewardRedemption, zone, userId, ct);
-        }
-
         var vouchers = body.GiftVoucherUses(currency);
-        if (redeemed.IsSuccess)
-        {
-            redeemed = await RedeemGiftVouchersAsync(brandId, appointment, vouchers, zone, userId, ct);
-        }
-
+        var redeemed = await RedeemAllAsync(brandId, appointment, body, vouchers, zone, userId, ct);
         if (!redeemed.IsSuccess)
         {
             return redeemed.Error;
@@ -79,13 +77,14 @@ internal sealed class AppointmentCompletions(
         var voucherMinor = vouchers.Sum(v => v.Amount.AmountMinor);
         var retainedDeposit = appointment.RetainedDepositMinor;
         var now = clock.GetCurrentInstant();
-        var completed = appointment.Complete(lines.Sum(l => l.Amount.AmountMinor) + voucherMinor, now, userId);
+        var completed = Complete(appointment, lines.Sum(l => l.Amount.AmountMinor) + voucherMinor, voucherMinor, quoted.Value, now, userId);
         if (!completed.IsSuccess)
         {
             return completed.Error;
         }
 
-        var recorded = await RecordAsync(brandId, appointment, currency, lines, retainedDeposit, voucherMinor, zone, now, userId, ct);
+        var recorded = await RecordAsync(
+            brandId, appointment, currency, lines, retainedDeposit, voucherMinor, (body.Products(), Seller(body, appointment)), zone, now, userId, ct);
         if (!recorded.IsSuccess)
         {
             return recorded.Error;
@@ -109,6 +108,49 @@ internal sealed class AppointmentCompletions(
                     .OrderBy(i => i.SeqNo).Select(i => i.StaffId!.Value).Distinct()],
                 userId),
             ct);
+
+    /// <summary>"Paketten", "Sadakat hediyesini kullan" ve "Hediye çeki" sırayla; ilk hata döner.</summary>
+    private async Task<Result> RedeemAllAsync(
+        Guid brandId, Appointment appointment, ManageCompleteRequest body, IReadOnlyList<GiftVoucherUse> vouchers, DateTimeZone zone, Guid? userId,
+        CancellationToken ct)
+    {
+        var redeemed = await RedeemAsync(brandId, appointment, body, zone, ct);
+        if (redeemed.IsSuccess)
+        {
+            redeemed = await RedeemRewardAsync(brandId, appointment, body.LoyaltyRewardRedemption, zone, userId, ct);
+        }
+
+        return redeemed.IsSuccess ? await RedeemGiftVouchersAsync(brandId, appointment, vouchers, zone, userId, ct) : redeemed;
+    }
+
+    /// <summary>
+    /// "Ürünler" (C3): alınacak tutara ürün toplamı eklenir; hediye çeki ürünü ödemez (çekler hizmet kısmını aşarsa 400
+    /// errors.giftVoucherRedemptions). Toplam tutmazsa 409 payment_total_mismatch, meta.expectedAmountMinor ürünler dahil.
+    /// </summary>
+    // Kural: sözleşme manageCompleteAppointment (productLines); dilim-11 kabul kriteri 5
+    private static Result Complete(Appointment appointment, long paidMinor, long voucherMinor, long productMinor, Instant now, Guid? userId)
+    {
+        if (productMinor > 0 && appointment.CanComplete().IsSuccess)
+        {
+            if (voucherMinor > appointment.AmountDueMinor)
+            {
+                return Error.Validation("giftVoucherRedemptions", "out_of_range");
+            }
+
+            if (paidMinor != appointment.AmountDueMinor + productMinor)
+            {
+                return Error.Conflict(
+                    ErrorCodes.PaymentTotalMismatch,
+                    new Dictionary<string, object?>(StringComparer.Ordinal) { [Appointment.ExpectedAmountMeta] = appointment.AmountDueMinor + productMinor });
+            }
+        }
+
+        return appointment.Complete(paidMinor - productMinor, now, userId);
+    }
+
+    /// <summary>Ürün satış primi alan personel: istekte verilen, yoksa randevunun ilk kalemindeki personel (C3).</summary>
+    private static Guid? Seller(ManageCompleteRequest body, Appointment appointment) =>
+        body.ProductSellerStaffId ?? appointment.Items.Where(i => i.Status != AppointmentItemStatus.Cancelled).OrderBy(i => i.SeqNo).FirstOrDefault()?.StaffId;
 
     /// <summary>Biçim (400) ve durum (409) denetimi; paket ve toplam sonra denetlenir.</summary>
     private static Result Precheck(ManageCompleteRequest body, Appointment appointment, Currency currency)
@@ -232,6 +274,7 @@ internal sealed class AppointmentCompletions(
         IReadOnlyList<CompletionPaymentLine> lines,
         long retainedDeposit,
         long giftVoucherMinor,
+        (IReadOnlyList<ProductLineDraft> Lines, Guid? Seller) products,
         DateTimeZone zone,
         Instant now,
         Guid? userId,
@@ -250,7 +293,9 @@ internal sealed class AppointmentCompletions(
                 retainedDeposit,
                 now.InZone(zone).Date,
                 userId,
-                giftVoucherMinor),
+                giftVoucherMinor,
+                products.Lines,
+                products.Lines.Count > 0 ? products.Seller : null),
             ct);
 
         return await customers.ApplyCountersAsync(
