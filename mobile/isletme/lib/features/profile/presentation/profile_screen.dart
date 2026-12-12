@@ -54,6 +54,7 @@ class ProfileScreen extends ConsumerWidget {
     final canManageStaff = session.can('staff.manage');
     final canPayment = session.can('settings.payment');
     final canCash = session.can('payment.collect');
+    final canWaitlist = session.can('waitlist.manage');
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
@@ -92,16 +93,24 @@ class ProfileScreen extends ConsumerWidget {
               _CommissionTiles(summary: summary),
             ],
             // İşletme: yalnız uygulamada ekranı olan satırlar.
-            if (canCash) ...[
+            if (canCash || canWaitlist) ...[
               const _Section('İşletme'),
               MenuGroup(
                 items: [
-                  MenuItem(
-                    icon: LucideIcons.wallet,
-                    title: 'Kasa',
-                    subtitle: 'Günün tahsilatı ve gün kapatma',
-                    onTap: () => context.push(Routes.cash),
-                  ),
+                  if (canCash)
+                    MenuItem(
+                      icon: LucideIcons.wallet,
+                      title: 'Kasa',
+                      subtitle: 'Günün tahsilatı ve gün kapatma',
+                      onTap: () => context.push(Routes.cash),
+                    ),
+                  if (canWaitlist)
+                    MenuItem(
+                      icon: LucideIcons.hourglass,
+                      title: 'Bekleme listesi',
+                      subtitle: 'Boşalan saate teklif',
+                      onTap: () => context.push(Routes.waitlist),
+                    ),
                 ],
               ),
             ],

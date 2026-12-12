@@ -66,6 +66,9 @@ abstract final class Routes {
   /// Kasa (Menü › İşletme).
   static const cash = '/profil/kasa';
 
+  /// Bekleme listesi (Menü › İşletme).
+  static const waitlist = '/profil/bekleme';
+
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 

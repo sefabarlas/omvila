@@ -28,6 +28,9 @@ import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
+import 'package:omvila_isletme/features/waitlist/data/waitlist_repository.dart';
+import 'package:omvila_isletme/features/waitlist/presentation/waitlist_offer_sheet.dart';
+import 'package:omvila_isletme/features/waitlist/presentation/waitlist_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -35,6 +38,7 @@ import 'helpers/appointment_fixtures.dart';
 import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
 import 'helpers/screen_golden.dart';
+import 'helpers/waitlist_fixtures.dart';
 
 // Kural: dilim-05 KK11, dilim-10 KK1-KK2 (Kayit, MainKurulum) — ana ekranlar açık/koyu ve 1.3× yazı ölçeğinde
 // golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma için).
@@ -333,6 +337,46 @@ void main() {
           branchId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
           date: '2026-11-25',
         ),
+      ),
+    ),
+  );
+
+  List<Override> waitlistOverrides(Map<String, Object?> json) => [
+    ...base(),
+    waitlistProvider.overrideWith((ref, id) => WaitlistList.fromJson(json)),
+  ];
+
+  screenGoldenTest(
+    'Bekleme listesi',
+    fileName: 'bekleme',
+    overrides: waitlistOverrides(waitlistJson()),
+    builder: (_) => const WaitlistScreen(),
+  );
+
+  screenGoldenTest(
+    'Bekleme listesi boş',
+    fileName: 'bekleme_bos',
+    overrides: waitlistOverrides(waitlistJson(empty: true)),
+    builder: (_) => const WaitlistScreen(),
+  );
+
+  screenGoldenTest(
+    'Saat öner',
+    fileName: 'bekleme_saat_oner',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      WaitlistOfferSheet(
+        entry: WaitlistEntryView.fromJson(
+          (waitlistJson()['items']! as List).last! as Map<String, dynamic>,
+        ),
+        timeZone: 'Europe/Istanbul',
+        holdMinutes: 15,
+        now: DateTime.utc(2026, 11, 25, 9, 4),
+        slots: [
+          for (final d in ['2026-11-26', '2026-11-27', '2026-11-28'])
+            SlotSearchResult.fromJson(waitlistSlotsJson(d)).slots.single,
+        ],
       ),
     ),
   );
