@@ -23,6 +23,8 @@ export interface DataTableProps<Row> {
   rowKey: (row: Row) => string;
   /** Satıra tıklamak (veya Enter) detayı açar. */
   onRowClick?: (row: Row) => void;
+  /** Yalnız bazı satırlar tıklanabilirse (Kasa: ürün satırı iadeyi açar); verilmezse hepsi. */
+  isRowClickable?: (row: Row) => boolean;
   /** Seçim: verilirse ilk kolonda onay kutuları. */
   selection?: {
     selected: ReadonlySet<string>;
@@ -41,7 +43,8 @@ export function DataTable<Row>({
   columns,
   rows,
   rowKey,
-  onRowClick,
+  onRowClick: rowClick,
+  isRowClickable,
   selection,
   empty,
   footer,
@@ -72,7 +75,7 @@ export function DataTable<Row>({
 
   const onRowKey = (event: KeyboardEvent<HTMLTableRowElement>, row: Row) => {
     if (event.key === 'Enter' && event.target === event.currentTarget) {
-      onRowClick?.(row);
+      rowClick?.(row);
     }
   };
 
@@ -117,6 +120,7 @@ export function DataTable<Row>({
           <tbody>
             {rows.map((row) => {
               const key = rowKey(row);
+              const onRowClick = rowClick && (isRowClickable?.(row) ?? true) ? rowClick : undefined;
               const selected = selection?.selected.has(key) ?? false;
               return (
                 <tr
