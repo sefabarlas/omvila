@@ -82,4 +82,4 @@ Tasarlanacak (`design/ekranlar/isletme-uygulamasi/`, açık + koyu). Adlar tasla
 3. Uygulama, Parça 1: kayıt ve kurulum kartı (1, 2) → İşletme bilgileri, saatler, özel günler → Hizmetler → Personel → Rezervasyon sayfası, Kapora ve IBAN, Randevu kuralları (3, 4). Her biri ayrı PR (< 400 satır üretim kodu).
 4. Tasarım ve uygulama, Parça 2 (5–8).
 5. Tasarım ve uygulama, Parça 3, panelde webde kalan sayfaların 375 px kontrolü (9).
-6. Karşılaştırma kaydı ve uçtan uca test (10, 11).
+6. ✅ Karşılaştırma kaydı ([dilim-10-tasarim-karsilastirma.md](dilim-10-tasarim-karsilastirma.md)) ve uçtan uca test (10, 11). Panelin 375 px kontrolü (9) açık: telefon kırılımı tasarım bekliyor.

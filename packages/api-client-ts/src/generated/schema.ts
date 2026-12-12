@@ -11681,6 +11681,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "result": "SignedIn",
+                     *       "accessToken": "eyJhbGciOiJFUzI1NiJ9.ornek.imza",
+                     *       "expiresInSeconds": 900,
+                     *       "refreshToken": "rt_ornek_7K2X"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ManageAuthResult"];
                 };
             };
@@ -14181,6 +14189,109 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6d02",
+                     *       "reference": "A-20476",
+                     *       "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                     *       "status": "CheckedIn",
+                     *       "displayStatus": "CheckedIn",
+                     *       "channel": "Online",
+                     *       "startUtc": "2026-11-25T07:30:00Z",
+                     *       "endUtc": "2026-11-25T09:00:00Z",
+                     *       "timeZone": "Europe/Istanbul",
+                     *       "customer": {
+                     *         "brandCustomerId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c21",
+                     *         "fullName": "Selin Öztürk",
+                     *         "phone": "+905324187721",
+                     *         "phoneMasked": "0532 *** ** 21",
+                     *         "visitCount": 6,
+                     *         "lastVisitLabel": "3 hafta önce",
+                     *         "lastVisitOn": "2026-11-04",
+                     *         "isNew": false
+                     *       },
+                     *       "items": [
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6e01",
+                     *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b03",
+                     *           "serviceName": "Boya",
+                     *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *           "staffName": "Defne Kaya",
+                     *           "startUtc": "2026-11-25T07:30:00Z",
+                     *           "endUtc": "2026-11-25T08:45:00Z",
+                     *           "segments": [
+                     *             {
+                     *               "startUtc": "2026-11-25T07:30:00Z",
+                     *               "endUtc": "2026-11-25T08:45:00Z",
+                     *               "staffBusy": true
+                     *             }
+                     *           ],
+                     *           "price": {
+                     *             "amountMinor": 125000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "paidFromPackage": false,
+                     *           "status": "Active"
+                     *         },
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6e02",
+                     *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b04",
+                     *           "serviceName": "Fön",
+                     *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *           "staffName": "Defne Kaya",
+                     *           "startUtc": "2026-11-25T08:45:00Z",
+                     *           "endUtc": "2026-11-25T09:00:00Z",
+                     *           "segments": [
+                     *             {
+                     *               "startUtc": "2026-11-25T08:45:00Z",
+                     *               "endUtc": "2026-11-25T09:00:00Z",
+                     *               "staffBusy": true
+                     *             }
+                     *           ],
+                     *           "price": {
+                     *             "amountMinor": 19000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "paidFromPackage": false,
+                     *           "status": "Active"
+                     *         }
+                     *       ],
+                     *       "deposit": {
+                     *         "required": {
+                     *           "amountMinor": 20000,
+                     *           "currency": "TRY"
+                     *         },
+                     *         "status": "Received",
+                     *         "transferCode": "OMV-7K2X",
+                     *         "receivedUtc": "2026-11-23T14:05:00Z"
+                     *       },
+                     *       "total": {
+                     *         "amountMinor": 144000,
+                     *         "currency": "TRY"
+                     *       },
+                     *       "amountDue": {
+                     *         "amountMinor": 124000,
+                     *         "currency": "TRY"
+                     *       },
+                     *       "isRecurring": false,
+                     *       "payments": [],
+                     *       "history": [
+                     *         {
+                     *           "occurredUtc": "2026-11-23T13:40:00Z",
+                     *           "kind": "Created",
+                     *           "actorName": "Selin Öztürk",
+                     *           "detail": "Online talep oluşturuldu, SMS ile doğrulandı"
+                     *         },
+                     *         {
+                     *           "occurredUtc": "2026-11-25T07:28:00Z",
+                     *           "kind": "CheckedIn",
+                     *           "actorName": "Defne Kaya",
+                     *           "detail": "Geldi olarak işaretlendi"
+                     *         }
+                     *       ],
+                     *       "version": "W/\"4\""
+                     *     }
+                     */
                     "application/json": components["schemas"]["AppointmentDetail"];
                 };
             };
