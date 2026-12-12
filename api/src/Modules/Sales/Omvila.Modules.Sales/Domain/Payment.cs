@@ -190,6 +190,30 @@ internal sealed class Payment
     }
 
     /// <summary>
+    /// "Tamamla ve ödeme al"da ürün de satıldıysa (C3): tahsilatın <paramref name="amountMinor"/> kadarı randevu tahsisinden ürün satışına
+    /// geçer. Tahsilatın tamamı ürüne giderse randevu tahsisi kalkar (Kasa'da "Ürün satışı" satırı olur).
+    /// </summary>
+    // Kural: sözleşme manageCompleteAppointment (productLines: ödeme önce ürün satışına, kalanı randevuya)
+    public void ShiftToProductSale(IIdGenerator ids, Guid productSaleId, long amountMinor)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        var appointment = _allocations.SingleOrDefault(a => a.TargetType == AllocationTargetType.Appointment);
+        if (appointment is null || amountMinor <= 0 || amountMinor > appointment.AmountMinor)
+        {
+            throw new DomainException("Ürün payı randevu tahsisinden büyük olamaz.");
+        }
+
+        _allocations.Remove(appointment);
+        if (appointment.AmountMinor > amountMinor)
+        {
+            _allocations.Add(PaymentAllocation.Create(
+                ids.New(), BrandId, Id, AllocationTargetType.Appointment, appointment.TargetId, appointment.AmountMinor - amountMinor));
+        }
+
+        _allocations.Add(PaymentAllocation.Create(ids.New(), BrandId, Id, AllocationTargetType.ProductSale, productSaleId, amountMinor));
+    }
+
+    /// <summary>
     /// Ürün iadesinin bu tahsilattan düşülen payı (C3): iade tutarı birikir, durum PartiallyRefunded veya Refunded olur. Tek seferlik
     /// <see cref="MarkRefunded"/>'dan ayrıdır; günü <see cref="ProductReturnRefund"/> satırı taşır, <see cref="RefundedUtc"/> yazılmaz.
     /// </summary>

@@ -1,7 +1,16 @@
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { formatMoney, formatTime, moneyInputValue, parseMoneyInput } from '@omvila/ui-web/format';
-import { Avatar, Badge, Button, Modal, Switch, TextField, useToast } from '@omvila/ui-web/panel';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Modal,
+  Select,
+  Switch,
+  TextField,
+  useToast,
+} from '@omvila/ui-web/panel';
 import { displayStatus, statusLabels } from '@omvila/ui-web/status';
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Gift, Plus, X } from 'lucide-react';
@@ -13,6 +22,9 @@ import { useSession } from '@/app/session';
 import type { AppointmentDetail } from '@/features/calendar/api';
 import { giftVoucherLookupQuery } from '@/features/gift-vouchers/api';
 import { customerLoyaltyCardQuery, loyaltyProgramQuery } from '@/features/loyalty/api';
+import { linesTotalMinor, ProductLines } from '@/features/products/ProductLines';
+import type { ProductLine } from '@/features/products/ProductLines';
+import { staffQuery } from '@/features/services/api';
 import { notificationSettingsQuery } from '@/features/settings/notification-api';
 import { Segmented } from '@/shared/Segmented';
 import { genitive } from '@/shared/turkish';
@@ -68,6 +80,8 @@ const ordinal = ['İkinci', 'Üçüncü'];
  * "Sadakat hediyesini kullan" (OdemeAlHediye, C6) müşterinin hakkıyla aynı hizmetteki kalemi 0 ₺ "Hediye" yapar; o
  * kalem paketten düşülmez ve primi yazılmaz. "Hediye çeki" (OdemeAlHediyeCeki, C4) kodla çeki bulur; tutar
  * min(bakiye, kalan) önerilir, en çok iki çek. Çekle ödenen tutar tahsilat değildir (satış günü tahsil edildi).
+ * "Ürünler" (OdemeAlUrun, C3; payment.collect) satılan ürünleri alınacak tutara ekler; satan personel varsayılan ilk
+ * kalemin personelidir. Hediye çeki ürün tutarını ödemez: çek önerisi hizmet tutarıyla sınırlıdır.
  */
 export function CheckoutModal({
   detail,
@@ -110,7 +124,23 @@ export function CheckoutModal({
   const matches = redemptionMatches(packageDetail, packages.data?.items ?? [], today);
   const [usePackage, setUsePackage] = useState(false);
   const redemptions = usePackage ? matches : [];
-  const due = Math.max(0, amountToCollect(detail, redemptions) - (appliedGift?.amountMinor ?? 0));
+  const [products, setProducts] = useState<ProductLine[]>([]);
+  const [addingProducts, setAddingProducts] = useState(false);
+  const firstStaffId =
+    detail.items.find((item) => item.status !== 'Cancelled' && item.staffId)?.staffId ?? '';
+  const [productSeller, setProductSeller] = useState(firstStaffId);
+  const [sellerError, setSellerError] = useState<string | undefined>();
+  const canSellProducts = can('payment.collect');
+  const staff = useQuery({ ...staffQuery(api), enabled: products.length > 0 });
+  const sellers = (staff.data?.items ?? []).filter(
+    (s) => s.isActive && (s.branchIds.length === 0 || s.branchIds.includes(detail.branchId)),
+  );
+  const productMinor = linesTotalMinor(products);
+  const serviceDue = Math.max(
+    0,
+    amountToCollect(detail, redemptions) - (appliedGift?.amountMinor ?? 0),
+  );
+  const due = serviceDue + productMinor;
   const stamp = earnsStamp(detail, loyaltyProgram, appliedGift?.appointmentItemId ?? null);
   const [rows, setRows] = useState<PaymentRow[]>(() => [
     { method: 'Cash', amount: moneyInputValue(detail.amountDue.amountMinor) },
@@ -154,7 +184,18 @@ export function CheckoutModal({
       (sum, other, j) => (j === i ? sum : sum + (parseMoneyInput(other.amount) ?? 0)),
       0,
     );
-    const suggested = suggestedMinor(row.voucher, others, due);
+    // Çek ürün tutarını ödemez: öneri, diğer çek satırları düşülmüş hizmet tutarını aşmaz.
+    const otherVouchers = resolved.reduce(
+      (sum, other, j) =>
+        j === i || other.method !== 'GiftVoucher'
+          ? sum
+          : sum + (parseMoneyInput(other.amount) ?? 0),
+      0,
+    );
+    const suggested = Math.min(
+      suggestedMinor(row.voucher, others, due),
+      Math.max(0, serviceDue - otherVouchers),
+    );
     return { ...row, amount: suggested > 0 ? moneyInputValue(suggested) : '' };
   });
   const voucherRows = rows.filter((row) => row.method === 'GiftVoucher').length;
@@ -202,7 +243,7 @@ export function CheckoutModal({
     resetErrors();
     setUseGift(on);
     const giftMinor = on ? (gift?.amountMinor ?? 0) : 0;
-    const rest = Math.max(0, amountToCollect(detail, []) - giftMinor);
+    const rest = Math.max(0, amountToCollect(detail, []) - giftMinor) + productMinor;
     setUsePackage(false);
     setRows([{ method: rows[0]?.method ?? 'Cash', amount: rest > 0 ? moneyInputValue(rest) : '' }]);
   };
@@ -210,7 +251,7 @@ export function CheckoutModal({
   const chooseFirst = (choice: MethodChoice) => {
     resetErrors();
     if (choice === 'Package') {
-      const rest = amountToCollect(detail, matches);
+      const rest = amountToCollect(detail, matches) + productMinor;
       setUsePackage(true);
       setRows([{ method: 'Cash', amount: rest > 0 ? moneyInputValue(rest) : '' }]);
       return;
@@ -221,12 +262,27 @@ export function CheckoutModal({
       setRows([
         choice === 'GiftVoucher'
           ? { method: choice, code: '', amount: '' }
-          : { method: choice, amount: moneyInputValue(detail.amountDue.amountMinor) },
+          : {
+              method: choice,
+              amount: moneyInputValue(detail.amountDue.amountMinor + productMinor),
+            },
       ]);
       return;
     }
 
     chooseMethod(0, choice);
+  };
+
+  /** Ürün satırları değişince: tek (çek dışı) ödeme satırı yeni alınacak tutarı izler. */
+  const changeProducts = (next: ProductLine[]) => {
+    resetErrors();
+    setProducts(next);
+    const nextDue = serviceDue + linesTotalMinor(next);
+    setRows((current) =>
+      current.length === 1 && current[0] && current[0].method !== 'GiftVoucher'
+        ? [{ ...current[0], amount: nextDue > 0 ? moneyInputValue(nextDue) : '' }]
+        : current,
+    );
   };
 
   /** "Kaldır" (ikinci ve üçüncü satır) ve son satırda "İkinci/Üçüncü ödeme ekle". */
@@ -283,6 +339,25 @@ export function CheckoutModal({
       return;
     }
 
+    if (problem instanceof ApiProblem && problem.errors.productSellerStaffId) {
+      setSellerError('Bu personel bu şubede çalışmıyor. Başka personel seçin.');
+      return;
+    }
+
+    if (problem instanceof ApiProblem && problem.code === 'product_unavailable') {
+      const productId = problem.meta.productId;
+      const name = products.find((l) => l.product.id === productId)?.product.name;
+      setTotalError(
+        name ? `${name} satışta değil. Ürünü listeden kaldırın.` : errorMessage(problem.code),
+      );
+      return;
+    }
+
+    if (problem instanceof ApiProblem && problem.errors.giftVoucherRedemptions) {
+      setTotalError('Hediye çeki ürün tutarını ödemez. Ürün tutarı için başka yöntem ekleyin.');
+      return;
+    }
+
     if (problem instanceof ApiProblem && problem.code === 'loyalty_reward_unavailable') {
       setTotalError(errorMessage(problem.code));
       setUseGift(false);
@@ -317,6 +392,15 @@ export function CheckoutModal({
 
   const submit = () => {
     const check = checkRows(effectiveRows, due);
+    const voucherMinor = effectiveRows.reduce(
+      (sum, row) => (row.method === 'GiftVoucher' ? sum + (parseMoneyInput(row.amount) ?? 0) : sum),
+      0,
+    );
+    if (check.ok && voucherMinor > serviceDue) {
+      setTotalError('Hediye çeki ürün tutarını ödemez. Ürün tutarı için başka yöntem ekleyin.');
+      return;
+    }
+
     const vouchers =
       due > 0
         ? voucherRowErrors(
@@ -362,6 +446,15 @@ export function CheckoutModal({
                 ),
               }
             : {}),
+          ...(products.length > 0
+            ? {
+                productLines: products.map((l) => ({
+                  productId: l.product.id,
+                  quantity: l.quantity,
+                })),
+                ...(productSeller ? { productSellerStaffId: productSeller } : {}),
+              }
+            : {}),
           ...(appliedGift
             ? {
                 loyaltyRewardRedemption: {
@@ -377,6 +470,9 @@ export function CheckoutModal({
           void queryClient.invalidateQueries({
             queryKey: queryKeys.customerLoyaltyCard(customerId),
           });
+          if (products.length > 0) {
+            void queryClient.invalidateQueries({ queryKey: ['products'] });
+          }
           toast.show({
             tone: 'basari',
             title: 'Randevu tamamlandı',
@@ -409,13 +505,14 @@ export function CheckoutModal({
         ? `Tamamlandığında ${paidStaff.map((n) => genitive(n)).join(' ve ')} primi hak edilir${appliedGift ? ' (hediye kaleminde prim yok)' : ''}`
         : 'Tamamlandığında randevu kapanır';
   const effects = [
+    ...(products.length > 0 ? ['ürün stoktan düşer'] : []),
     ...(invite ? ['müşteriye değerlendirme daveti gider'] : []),
     ...(stamp ? ['sadakat kartına 1 damga eklenir'] : []),
   ];
   const voucherNote =
-    showRows && voucherRows > 0
+    (showRows && voucherRows > 0
       ? ' Çekle ödenen tutar bugünkü tahsilata girmez; çek satıldığı gün tahsil edildi.'
-      : '';
+      : '') + (products.length > 0 ? ' Hediye çeki ürün tutarını ödemez.' : '');
   const info = `${commission}${effects.length > 0 ? `${effects.length > 1 ? ', ' : ' ve '}${effects.join(' ve ')}` : ''}.${voucherNote}`;
 
   return (
@@ -509,6 +606,51 @@ export function CheckoutModal({
               </dd>
             </div>
           ))}
+        </dl>
+        {canSellProducts ? (
+          <section className={styles.products} aria-labelledby="odeme-urunler">
+            <div className={styles.productsHead}>
+              <h3 id="odeme-urunler" className={styles.blockTitle}>
+                Ürünler
+              </h3>
+              {addingProducts ? null : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  icon={<Plus size={16} aria-hidden="true" />}
+                  onClick={() => {
+                    setAddingProducts(true);
+                  }}
+                >
+                  Ürün ekle
+                </Button>
+              )}
+            </div>
+            {addingProducts ? (
+              <ProductLines branchId={detail.branchId} lines={products} onChange={changeProducts} />
+            ) : null}
+            {products.length > 0 ? (
+              <div className={styles.sellerRow}>
+                <span>Satan personel · ürün primi</span>
+                <Select
+                  label="Satan personel"
+                  hideLabel
+                  value={productSeller}
+                  error={sellerError}
+                  options={sellers.map((s) => ({
+                    value: s.id,
+                    label: s.displayName ?? s.fullName,
+                  }))}
+                  onChange={(event) => {
+                    setSellerError(undefined);
+                    setProductSeller(event.target.value);
+                  }}
+                />
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+        <dl className={styles.lines} aria-label="Alınacak">
           <div className={styles.totalLine}>
             <dt>Alınacak</dt>
             <dd>{formatMoney({ amountMinor: due, currency: detail.total.currency })}</dd>
