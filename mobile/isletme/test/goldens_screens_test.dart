@@ -238,6 +238,13 @@ void main() {
           ? CustomerPackagePage.fromJson(fonPackagePageJson()).items
           : const <CustomerPackage>[],
     ),
+    customerLoyaltyCardProvider.overrideWith(
+      (ref, id) => CustomerLoyaltyCard.fromJson(
+        withPackage
+            ? loyaltyCardJson(stamps: 7)
+            : {'program': null, 'stampCount': 0, 'rewards': <Object?>[]},
+      ),
+    ),
   ];
 
   screenGoldenTest(

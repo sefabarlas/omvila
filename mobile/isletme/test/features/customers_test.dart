@@ -282,6 +282,50 @@ void main() {
     expect(h.launcher.opened.single, Uri(scheme: 'tel', path: '+905321234521'));
   });
 
+  testWidgets('kart: sadakat kartı ve Damgayı düzelt', (tester) async {
+    final h = await openList(tester);
+    h.api.reply('GET', '$selinPath/loyalty-card', loyaltyCardJson());
+    await tester.tap(find.text('Selin Öztürk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sadakat kartı'), findsOneWidget);
+    expect(find.text('1 hediye hakkı · Fön'), findsOneWidget);
+    expect(find.text("Tamamla ve ödeme al'da kullanılır"), findsOneWidget);
+
+    h.api.reply(
+      'POST',
+      '$selinPath/loyalty-card/adjustments',
+      loyaltyCardJson(withReward: false),
+    );
+    await tapCentered(tester, find.text('Damgayı düzelt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Düzeltmeden sonra'), findsOneWidget);
+    expect(find.text('1/10 damga'), findsOneWidget);
+    await tester.tap(find.byTooltip('Artır'));
+    await tester.pump();
+    expect(find.text('2/10 damga'), findsOneWidget);
+    // Neden boşken kaydedilemez.
+    await tester.tap(find.text('Düzeltmeyi kaydet'));
+    await tester.pump();
+    expect(h.api.to('POST', '$selinPath/loyalty-card/adjustments'), isEmpty);
+    await tester.enterText(find.byType(TextField).last, 'Kâğıt kart');
+    await tester.pump();
+    await tester.tap(find.text('Düzeltmeyi kaydet'));
+    await tester.pumpAndSettle();
+    final post = h.api.to('POST', '$selinPath/loyalty-card/adjustments').single;
+    expect(post.body, {'direction': 'Add', 'count': 2, 'reason': 'Kâğıt kart'});
+    expect(post.header('Idempotency-Key'), isNotNull);
+    expect(find.text('Damga düzeltildi.'), findsOneWidget);
+  });
+
+  testWidgets('kart: personelde Damgayı düzelt yok', (tester) async {
+    final h = await openList(tester, session: staffSessionJson);
+    h.api.reply('GET', '$selinPath/loyalty-card', loyaltyCardJson());
+    await tester.tap(find.text('Selin Öztürk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sadakat kartı'), findsOneWidget);
+    expect(find.text('Damgayı düzelt'), findsNothing);
+  });
+
   testWidgets('kart: Randevu ver müşteri seçili açar', (tester) async {
     final h = await openList(tester);
     h.api

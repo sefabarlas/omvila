@@ -18,6 +18,7 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
+import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
 import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_voucher_sell_screen.dart';
 import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_vouchers_screen.dart';
@@ -331,6 +332,23 @@ void main() {
         startWithGift: true,
       ),
     ),
+  );
+
+  screenGoldenTest(
+    'Damgayı düzelt',
+    fileName: 'sadakat_duzelt',
+    overrides: base(),
+    builder: (context) {
+      final card = CustomerLoyaltyCard.fromJson(loyaltyCardJson(stamps: 7));
+      return sheet(
+        context,
+        LoyaltyAdjustSheet(
+          customerId: customerId,
+          card: card,
+          program: card.program!,
+        ),
+      );
+    },
   );
 
   screenGoldenTest(

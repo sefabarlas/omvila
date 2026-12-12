@@ -512,10 +512,10 @@ Map<String, Object?> customersJson() => {
 };
 
 /// Sadakat kartı: kural açık, bir Fön hakkı.
-Map<String, Object?> loyaltyCardJson({bool withReward = true}) => {
+Map<String, Object?> loyaltyCardJson({bool withReward = true, int? stamps}) => {
   'program': {'stampTarget': 10, 'rewardServiceName': 'Fön'},
-  'stampCount': withReward ? 0 : 7,
-  'remainingToReward': withReward ? 10 : 3,
+  'stampCount': stamps ?? (withReward ? 0 : 7),
+  'remainingToReward': 10 - (stamps ?? (withReward ? 0 : 7)),
   'rewards': [
     if (withReward)
       {

@@ -156,3 +156,18 @@ final createCustomerProvider =
                 ),
           ),
     );
+
+/// "Damgayı düzelt" (`loyalty.adjust`); yanıt güncel kart. Müşteriye
+/// bildirim gitmez. Idempotency-Key tekrar denemede aynı.
+Future<CustomerLoyaltyCard> adjustLoyaltyCard(
+  OmvilaApi api,
+  String customerId,
+  LoyaltyAdjustmentRequest body, {
+  required String idempotencyKey,
+}) => _call(
+  () => api.getManageCustomersApi().manageAdjustCustomerLoyaltyCard(
+    idempotencyKey: idempotencyKey,
+    brandCustomerId: customerId,
+    loyaltyAdjustmentRequest: body,
+  ),
+);

@@ -9,6 +9,7 @@ import 'package:omvila_isletme/features/appointments/presentation/appointment_fo
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
+import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
@@ -157,6 +158,9 @@ class _CardContentState extends ConsumerState<_CardContent> {
         ?.where((p) => p.status == CustomerPackageStatus.active)
         .firstOrNull;
     final firstVisit = c.visitCount == 0;
+    final loyalty = (session?.can('customer.view') ?? false)
+        ? ref.watch(customerLoyaltyCardProvider(c.id)).value
+        : null;
     final masked = c.phoneMasked;
     // Ara/SMS yalnız numara (tam veya maskeli) varsa.
     final hasPhone = c.phone != null || masked != null;
@@ -169,6 +173,41 @@ class _CardContentState extends ConsumerState<_CardContent> {
       for (final a in allRows)
         if (!firstVisit || a.startUtc != next) a,
     ];
+
+    // Düzenli kartta sayaçların üstünde (MusteriKarti), ilk ziyarette
+    // randevu kutusunun altında (MusteriKartiYeni).
+    final actions = Row(
+      spacing: OmvilaBosluk.bosluk2,
+      children: [
+        if (session?.can('appointment.create') ?? false)
+          Expanded(
+            child: OmvilaButon(
+              etiket: 'Randevu ver',
+              ikon: LucideIcons.calendarPlus,
+              tamGenislik: true,
+              onPressed: () => context.push(Routes.newAppointment, extra: c),
+            ),
+          )
+        else
+          const Spacer(),
+        if (hasPhone) ...[
+          _SquareButton(
+            icon: LucideIcons.phone,
+            tooltip: 'Ara',
+            onPressed: _busy
+                ? null
+                : () => _contact(PhoneRevealRequestPurposeEnum.call),
+          ),
+          _SquareButton(
+            icon: LucideIcons.messageSquare,
+            tooltip: 'SMS',
+            onPressed: _busy
+                ? null
+                : () => _contact(PhoneRevealRequestPurposeEnum.sms),
+          ),
+        ],
+      ],
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -216,6 +255,10 @@ class _CardContentState extends ConsumerState<_CardContent> {
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
+        if (!firstVisit) ...[
+          actions,
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+        ],
         if (firstVisit && next != null)
           _FirstVisit(
             when:
@@ -258,40 +301,27 @@ class _CardContentState extends ConsumerState<_CardContent> {
               ],
             ),
           ),
-        const SizedBox(height: OmvilaBosluk.bosluk3),
-        Row(
-          spacing: OmvilaBosluk.bosluk2,
-          children: [
-            if (session?.can('appointment.create') ?? false)
-              Expanded(
-                child: OmvilaButon(
-                  etiket: 'Randevu ver',
-                  ikon: LucideIcons.calendarPlus,
-                  tamGenislik: true,
-                  onPressed: () =>
-                      context.push(Routes.newAppointment, extra: c),
-                ),
-              )
-            else
-              const Spacer(),
-            if (hasPhone) ...[
-              _SquareButton(
-                icon: LucideIcons.phone,
-                tooltip: 'Ara',
-                onPressed: _busy
-                    ? null
-                    : () => _contact(PhoneRevealRequestPurposeEnum.call),
-              ),
-              _SquareButton(
-                icon: LucideIcons.messageSquare,
-                tooltip: 'SMS',
-                onPressed: _busy
-                    ? null
-                    : () => _contact(PhoneRevealRequestPurposeEnum.sms),
-              ),
-            ],
-          ],
-        ),
+        if (firstVisit) ...[
+          if (next != null) const SizedBox(height: OmvilaBosluk.bosluk3),
+          actions,
+        ],
+        if (loyalty?.program case final program?) ...[
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          LoyaltyCardBlock(
+            card: loyalty!,
+            program: program,
+            onAdjust: (session?.can('loyalty.adjust') ?? false)
+                ? () => showOmvilaSheet<bool>(
+                    context,
+                    builder: (_) => LoyaltyAdjustSheet(
+                      customerId: c.id,
+                      card: loyalty,
+                      program: program,
+                    ),
+                  )
+                : null,
+          ),
+        ],
         if (active != null) ...[
           const SizedBox(height: OmvilaBosluk.bosluk5),
           const SectionHeader('Paket'),
