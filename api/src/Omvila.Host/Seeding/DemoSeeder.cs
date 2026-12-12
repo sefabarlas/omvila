@@ -105,14 +105,19 @@ internal sealed partial class DemoSeeder(
             dilim6);
     }
 
-    /// <summary>Paketler, randevular (tamamlananların tahsilatı ve primi), kasa günü, değerlendirmeler, bekleme listesi, kapıda sıra, sadakat kartı.</summary>
+    /// <summary>
+    /// Paketler, hediye çekleri, ürünler ve stok, randevular (tamamlananların tahsilatı ve primi), ürün satışları, kasa günü,
+    /// değerlendirmeler, bekleme listesi, kapıda sıra, sadakat kartı.
+    /// </summary>
     private async Task<(AppointmentRun Run, DemoSeedReport.Extras Extras)> AddActivityAsync(
         Guid brandId, List<SeededStaff> staff, List<SeededService> services, List<EnsuredBrandCustomer> cards, CancellationToken ct)
     {
         var zone = DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId];
         var run = new AppointmentRun(brandId, staff, services, cards, await AddPackagesAsync(brandId, staff, services, cards, zone, ct));
         run.GiftVoucherToRedeem = await AddGiftVouchersAsync(run, zone, ct);
+        await AddProductsAsync(run, zone, ct);
         await AddAppointmentsAsync(run, zone, ct);
+        await AddProductSalesAsync(run, zone, ct);
         var cashDay = await CloseCashDayAsync(run, zone, ct);
         var reviewCount = await AddReviewsAsync(run, ct);
         await AddWaitlistAsync(run, zone, ct);
@@ -352,7 +357,8 @@ internal sealed partial class DemoSeeder(
         var card = run.Cards[customer];
         var method = Enum.Parse<CollectedPaymentMethod>(DemoDataSet.PaymentMethods[run.Completed.Count % DemoDataSet.PaymentMethods.Count]);
         var voucherMinor = await RedeemDemoGiftVoucherAsync(run, member, card, result, ct);
-        var collected = result.CollectedMinor - voucherMinor;
+        var (productLines, productMinor) = AppointmentProducts(run, member, customer, result);
+        var collected = result.CollectedMinor - voucherMinor + productMinor;
         List<CompletionPaymentLine> lines = collected > 0 ? [new(method, new Money(collected, result.Currency))] : [];
         var reservation = result.CustomerPackageItemId is { } packageItem
             ? new PackageSessionReservation(
@@ -362,7 +368,8 @@ internal sealed partial class DemoSeeder(
             new AppointmentCompletionRequest(
                 run.BrandId, member.BranchId, card.BrandCustomerId, result.Id, result.Currency, lines,
                 [new CompletedItem(result.ItemId, service.Id, member.Id, result.ItemAmountMinor, result.CustomerPackageItemId)],
-                result.RetainedDepositMinor, result.LocalDate, CollectedByUserId: null, voucherMinor),
+                result.RetainedDepositMinor, result.LocalDate, CollectedByUserId: null, voucherMinor,
+                productLines, productLines is null ? null : member.Id),
             reservation,
             result.EndUtc,
             ct);
@@ -520,6 +527,12 @@ internal sealed partial class DemoSeeder(
         public int Ordinal { get; set; }
 
         public int DepositsMade { get; set; }
+
+        /// <summary>Demo ürünleri: ad → kimlik ve fiyat (C3).</summary>
+        public Dictionary<string, (Guid Id, long PriceMinor)> Products { get; } = new(StringComparer.Ordinal);
+
+        /// <summary>Selin Öztürk'ün randevusunda ürün satıldı mı.</summary>
+        public bool AppointmentProductSold { get; set; }
 
         /// <summary>Bir randevuda kullanılacak demo hediye çeki (kullanılınca boşalır).</summary>
         public Guid? GiftVoucherToRedeem { get; set; }
