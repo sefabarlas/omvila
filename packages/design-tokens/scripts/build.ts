@@ -2,7 +2,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generateCss, generateFontsCss, generateTypeScript, scales } from './generate.ts';
+import {
+  generateCss,
+  generateFontsCss,
+  generateTypeScript,
+  scales,
+  staffColorHexes,
+} from './generate.ts';
 import type { Scale, TokenSource } from './generate.ts';
 import { csharpEmailColorsPath, generateCSharpEmailColors } from './generate-csharp.ts';
 import { generateDart } from './generate-dart.ts';
@@ -27,7 +33,7 @@ export function outputs(): Record<string, string> {
   const files: Record<string, string> = {
     'dist/tokens.ts': generateTypeScript(sources),
     'dist/fonts.css': generateFontsCss(sources.panel),
-    [dartThemePath]: generateDart(sources.mobil),
+    [dartThemePath]: generateDart(sources.mobil, staffColorHexes(sources.panel)),
     [csharpEmailColorsPath]: generateCSharpEmailColors(sources.mobil),
   };
   for (const scale of scales) {

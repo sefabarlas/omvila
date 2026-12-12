@@ -10,8 +10,8 @@ import 'package:omvila_isletme/shared/full_height_scroll.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Giriş (Giris): yalnız telefon + SMS kodu (ürün kuralı 7). Hesap
-/// uygulamada açılmaz; işletme sahibi personel olarak ekler.
+/// Giriş (Giris): yalnız telefon + SMS kodu (ürün kuralı 7). Yeni işletme
+/// Kayit'tan açılır (Dilim 10); personeli işletme sahibi ekler.
 class LoginScreen extends ConsumerStatefulWidget {
   /// Giriş.
   const new({super.key});
@@ -171,9 +171,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         onPressed: _sending ? null : _send,
                       ),
                       const SizedBox(height: OmvilaBosluk.bosluk3),
+                      LinkLine(
+                        lead: "OMVILA'da yeni misiniz? ",
+                        link: 'İşletmenizi oluşturun',
+                        onTap: () => context.push(Routes.signup),
+                      ),
                       Text(
-                        'Hesabınız yok mu? İşletme sahibiniz sizi personel '
-                        'olarak eklemeli.',
+                        'Personelseniz işletme sahibiniz sizi eklemeli.',
                         textAlign: TextAlign.center,
                         style: OmvilaYazi.aciklama.copyWith(
                           color: r.metinIkincil,
