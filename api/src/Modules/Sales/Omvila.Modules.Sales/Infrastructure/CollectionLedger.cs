@@ -35,6 +35,18 @@ internal sealed class CollectionLedger(SalesDbContext db) : ICollectionQueries
         var refunded = await payments.Where(p => p.RefundedUtc != null && p.RefundedUtc >= fromUtc && p.RefundedUtc < toUtc)
             .Select(p => new { At = p.RefundedUtc!.Value, p.RefundedAmountMinor })
             .ToListAsync(ct);
-        return [.. paid.Select(p => (p.At, p.AmountMinor)), .. refunded.Select(r => (r.At, -r.RefundedAmountMinor))];
+        // Ürün iadeleri (C3) tahsilatı iade anında birikimli düşer; günü iade satırı taşır.
+        var returns = from f in db.ProductReturnRefunds.AsNoTracking()
+                      join r in db.ProductReturns.AsNoTracking() on f.ProductReturnId equals r.Id
+                      where r.BrandId == brandId && r.ReturnedUtc >= fromUtc && r.ReturnedUtc < toUtc
+                      select new { r.BranchId, At = r.ReturnedUtc, f.AmountMinor };
+        if (branchIds is not null)
+        {
+            var ids = branchIds.ToList();
+            returns = returns.Where(r => ids.Contains(r.BranchId));
+        }
+
+        var returned = await returns.ToListAsync(ct);
+        return [.. paid.Select(p => (p.At, p.AmountMinor)), .. refunded.Select(r => (r.At, -r.RefundedAmountMinor)), .. returned.Select(r => (r.At, -r.AmountMinor))];
     }
 }

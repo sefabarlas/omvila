@@ -43,6 +43,14 @@ internal sealed class SalesDbContext(DbContextOptions<SalesDbContext> options) :
 
     public DbSet<StockCountLine> StockCountLines => Set<StockCountLine>();
 
+    public DbSet<ProductSale> ProductSales => Set<ProductSale>();
+
+    public DbSet<ProductSaleLine> ProductSaleLines => Set<ProductSaleLine>();
+
+    public DbSet<ProductReturn> ProductReturns => Set<ProductReturn>();
+
+    public DbSet<ProductReturnRefund> ProductReturnRefunds => Set<ProductReturnRefund>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);

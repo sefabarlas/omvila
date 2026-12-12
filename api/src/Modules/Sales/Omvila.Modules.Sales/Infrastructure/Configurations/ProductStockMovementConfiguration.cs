@@ -18,6 +18,7 @@ internal sealed class ProductStockMovementConfiguration : IEntityTypeConfigurati
         builder.Property(x => x.Kind).HasConversion<string>().HasMaxLength(20);
         builder.Property(x => x.Note).HasMaxLength(ProductStockMovement.NoteMaxLength);
         builder.HasOne<Product>().WithMany().HasForeignKey(x => x.ProductId).OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<ProductSale>().WithMany().HasForeignKey(x => x.ProductSaleId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<StockCount>().WithMany().HasForeignKey(x => x.StockCountId).OnDelete(DeleteBehavior.Restrict);
 
         // Şubedeki stok (Σ delta), ürün ayrıntısının son hareketleri, şubenin "bu ay satılan"ı.
