@@ -51,6 +51,7 @@ class ProfileScreen extends ConsumerWidget {
     final myProfile = ref.watch(myProfileProvider).value;
     final canManage = session.can('settings.manage');
     final canManageServices = session.can('service.manage');
+    final canManageStaff = session.can('staff.manage');
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
@@ -110,6 +111,13 @@ class ProfileScreen extends ConsumerWidget {
                       title: 'Hizmetler',
                       subtitle: 'Süre, fiyat ve kategoriler',
                       onTap: () => context.push(Routes.services),
+                    ),
+                  if (canManageStaff)
+                    MenuItem(
+                      icon: LucideIcons.users,
+                      title: 'Personel',
+                      subtitle: 'Ekip, roller ve izinler',
+                      onTap: () => context.push(Routes.staff),
                     ),
                 ],
               ),

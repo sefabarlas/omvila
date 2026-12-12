@@ -27,6 +27,8 @@ const _ownerPermissions = [
   'commission.view',
   'settings.manage',
   'service.manage',
+  'staff.manage',
+  'report.view',
 ];
 
 /// İşletme sahibi oturumu.

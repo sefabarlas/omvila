@@ -140,4 +140,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Henüz hizmet yok'), findsOneWidget);
   });
+
+  testWidgets('ekip adımı Personel ekranını açar; tek başıma çalışıyorum', (
+    tester,
+  ) async {
+    final h = open(done: 3);
+    h.api
+      ..reply('GET', '/api/v1/manage/staff', teamJson(onlyOwner: true))
+      ..reply('POST', '/api/v1/manage/onboarding/events', null, status: 204);
+    await h.pumpApp(tester);
+    await tester.tap(find.text('Her personel kendi telefonuyla girer'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 kişi · Kadıköy'), findsOneWidget);
+    await tester.tap(find.text('Tek başıma çalışıyorum'));
+    await tester.pumpAndSettle();
+    final event = h.api.to('POST', '/api/v1/manage/onboarding/events').single;
+    expect(event.body, {'event': 'SoloConfirmed'});
+    expect(find.text('Kurulumda ekip adımı tamamlandı'), findsOneWidget);
+  });
 }
