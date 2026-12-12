@@ -159,32 +159,83 @@ const voucherRows: Row[] = [
   ),
 ];
 
+/**
+ * KasaUrun (C3): en üstte 12:40 randevusuz ürün satışı (El kremi ×2, Nakit, Mert), hediye çeki satırları ve Selin
+ * Öztürk'ün randevusunda Onarıcı şampuan ×1 (1.240 + 420 = 1.660 ₺). Satış kimlikleri products-demo ile aynı.
+ */
+const productRows: Row[] = [
+  [
+    '12:40',
+    '',
+    {
+      purpose: 'ProductSale',
+      productSaleId: '0193a8f0-0000-7000-8000-0000000c3501',
+      productSummary: 'El kremi 75 ml ×2',
+      productAmount: money(29980),
+      customer: undefined,
+    },
+    'Cash',
+    'Mert Demir',
+    29980,
+  ],
+  ...voucherRows.map((row): Row =>
+    row[1] === 'Selin Öztürk'
+      ? [
+          row[0],
+          row[1],
+          {
+            ...row[2],
+            productSaleId: '0193a8f0-0000-7000-8000-0000000c3502',
+            productSummary: 'Onarıcı şampuan 250 ml ×1',
+            productAmount: money(42000),
+          },
+          row[3],
+          row[4],
+          row[5] + 42000,
+        ]
+      : row,
+  ),
+];
+
 /** Kasa (tasarımdaki bloklar: 14 ödemenin toplamı; tabloda ilk yedisi görünür, tasarım gibi). */
 /** branch: istekteki şube (Prism oturumunun şubesi); kapatma gövdesi bu kimlikle gider. */
-export function demoCashDay(empty = false, branch = branchId, giftVouchers = false) {
+export function demoCashDay(
+  empty = false,
+  branch = branchId,
+  giftVouchers = false,
+  products = false,
+) {
   const zero = { amount: money(0), count: 0 };
   return {
     branchId: branch,
     date: today,
     timeZone: 'Europe/Istanbul',
     status: 'Open',
-    total: empty ? zero : { amount: money(giftVouchers ? 1099000 : 1044000), count: 14 },
+    total: empty
+      ? zero
+      : products
+        ? { amount: money(1170980), count: 15 }
+        : { amount: money(giftVouchers ? 1099000 : 1044000), count: 14 },
     cash: empty
       ? zero
-      : { amount: money(giftVouchers ? 300000 : 345000), count: giftVouchers ? 5 : 6 },
+      : products
+        ? { amount: money(329980), count: 6 }
+        : { amount: money(giftVouchers ? 300000 : 345000), count: giftVouchers ? 5 : 6 },
     card: empty
       ? zero
-      : { amount: money(giftVouchers ? 689000 : 589000), count: giftVouchers ? 6 : 5 },
+      : products
+        ? { amount: money(731000), count: 6 }
+        : { amount: money(giftVouchers ? 689000 : 589000), count: giftVouchers ? 6 : 5 },
     transfer: {
       ...(empty ? zero : { amount: money(110000), count: 3 }),
       depositAmount: money(empty ? 0 : 60000),
       otherAmount: money(empty ? 0 : 50000),
     },
     cashRefunded: money(0),
-    expectedCash: money(empty ? 0 : giftVouchers ? 300000 : 345000),
+    expectedCash: money(empty ? 0 : products ? 329980 : giftVouchers ? 300000 : 345000),
     payments: empty
       ? []
-      : (giftVouchers ? voucherRows : kasaRows).map(
+      : (products ? productRows : giftVouchers ? voucherRows : kasaRows).map(
           ([time, name, extra, method, staffName, amount], i) => ({
             id: `0193a8f0-0000-7000-8000-0000000c0${String(i).padStart(3, '0')}`,
             branchId: branch,
@@ -210,7 +261,11 @@ export function demoCashDay(empty = false, branch = branchId, giftVouchers = fal
 /** Kasa ve KasaBos: takvim demosunun oturumu (sahip) ve saati; kasa yanıtı tasarım verisi. */
 export async function cashDemo(
   page: Page,
-  { empty = false, giftVouchers = false }: { empty?: boolean; giftVouchers?: boolean } = {},
+  {
+    empty = false,
+    giftVouchers = false,
+    products = false,
+  }: { empty?: boolean; giftVouchers?: boolean; products?: boolean } = {},
 ) {
   await calendarDemo(page);
   await page.route(/\/api\/v1\/manage\/cash\?/, (route) =>
@@ -222,6 +277,7 @@ export async function cashDemo(
               empty,
               new URL(route.request().url()).searchParams.get('branchId') ?? branchId,
               giftVouchers,
+              products,
             ),
           ),
         ),
