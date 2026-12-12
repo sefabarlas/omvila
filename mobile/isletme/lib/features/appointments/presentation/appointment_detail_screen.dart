@@ -10,6 +10,7 @@ import 'package:omvila_isletme/features/appointments/data/appointment_repository
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
 import 'package:omvila_isletme/features/appointments/presentation/checkout_sheet.dart';
+import 'package:omvila_isletme/features/appointments/presentation/deposit_refund_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/deposit_sheet.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
@@ -412,7 +413,7 @@ class _RoundIconButton extends StatelessWidget {
   }
 }
 
-enum _Primary { deposit, approve, checkIn, complete }
+enum _Primary { deposit, approve, checkIn, complete, refund }
 
 _Primary? _primaryFor(ManageSession session, AppointmentDetail a) {
   if (depositAwaited(a)) {
@@ -426,6 +427,10 @@ _Primary? _primaryFor(ManageSession session, AppointmentDetail a) {
       _Primary.checkIn,
     AppointmentStatus.checkedIn when session.can('appointment.complete') =>
       _Primary.complete,
+    // Kapora alınmış, randevu kapanmış (iptal, gelmedi, tamamlandı): "Salon
+    // iade etti" (RandevuDetayIade, Dilim 10).
+    _ when depositRefundable(a) && session.can('appointment.deposit.mark') =>
+      _Primary.refund,
     _ => null,
   };
 }
@@ -552,6 +557,15 @@ class _BottomBarState extends ConsumerState<_BottomBar> {
         boyut: OmvilaButonBoyutu.lg,
         tamGenislik: true,
         onPressed: _busy ? null : () => _sheet(CheckoutSheet(appointment: _a)),
+      ),
+      _Primary.refund => OmvilaButon(
+        etiket: 'Salon iade etti',
+        ikon: LucideIcons.banknote,
+        boyut: OmvilaButonBoyutu.lg,
+        tamGenislik: true,
+        onPressed: _busy
+            ? null
+            : () => _sheet(DepositRefundSheet(appointment: _a)),
       ),
       null => null,
     };
