@@ -55,6 +55,8 @@ enum ErrorCode {
   loyaltyRewardUnavailable(r'loyalty_reward_unavailable'),
   @JsonValue(r'gift_voucher_unavailable')
   giftVoucherUnavailable(r'gift_voucher_unavailable'),
+  @JsonValue(r'product_unavailable')
+  productUnavailable(r'product_unavailable'),
   @JsonValue(r'cash_day_already_closed')
   cashDayAlreadyClosed(r'cash_day_already_closed'),
   @JsonValue(r'outside_working_hours')
