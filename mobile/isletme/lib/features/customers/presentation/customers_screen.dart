@@ -9,20 +9,24 @@ import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
+import 'package:omvila_isletme/features/customers/data/rebook_repository.dart';
 import 'package:omvila_isletme/features/customers/presentation/new_customer_sheet.dart';
+import 'package:omvila_isletme/features/customers/presentation/rebook_list.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Müşteriler (Musteriler, MusterilerAramaYok, MusterilerBos). Toplam
+/// Müşteriler (Musteriler, MusterilerAramaYok, MusterilerBos;
+/// Tekrar zamanı: MusterilerTekrar, MusterilerTekrarBos). Toplam
 /// müşteri sayısı sözleşmede olmadığı için üst satırda yalnız şube adı.
 class CustomersScreen extends ConsumerStatefulWidget {
   /// Müşteriler.
   const new({
     this.initialQuery = '',
     this.initialFilter = CustomerFilter.all,
+    this.initialRebook = false,
     super.key,
   });
 
@@ -31,6 +35,9 @@ class CustomersScreen extends ConsumerStatefulWidget {
 
   /// Başlangıç süzgeci.
   final CustomerFilter initialFilter;
+
+  /// "Tekrar zamanı" açık başlar (golden: MusterilerTekrar).
+  final bool initialRebook;
 
   @override
   ConsumerState<CustomersScreen> createState() => _CustomersScreenState();
@@ -41,6 +48,8 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
   Timer? _debounce;
   late String _q = widget.initialQuery;
   late CustomerFilter _filter = widget.initialFilter;
+  // "Tekrar zamanı" çipi: sunucu süzgeci değil, ayrı liste.
+  late bool _rebook = widget.initialRebook;
 
   CustomerQuery get _query => (q: _q, filter: _filter);
 
@@ -55,7 +64,12 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () {
       if (mounted) {
-        setState(() => _q = text.trim());
+        setState(() {
+          _q = text.trim();
+          if (_q.isNotEmpty) {
+            _rebook = false;
+          }
+        });
       }
     });
   }
@@ -88,8 +102,11 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
         ? null
         : session.branches.first.name;
 
+    final canRebook = session?.can('customer.phone.view') ?? false;
     final List<Widget> body;
-    if (page != null && page.items.isNotEmpty) {
+    if (_rebook && canRebook) {
+      body = const [RebookList()];
+    } else if (page != null && page.items.isNotEmpty) {
       body = [
         if (_filter != CustomerFilter.all) ...[
           SectionHeader(_filter.label),
@@ -181,11 +198,13 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
       body = const [Loading()];
     }
 
-    final empty = page != null && page.items.isEmpty && !searching;
+    final empty = page != null && page.items.isEmpty && !searching && !_rebook;
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
-        onRefresh: () => ref.refresh(customerListProvider(_query).future),
+        onRefresh: () => _rebook
+            ? ref.refresh(rebookDueProvider.future)
+            : ref.refresh(customerListProvider(_query).future),
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
             OmvilaBosluk.bosluk4,
@@ -225,13 +244,25 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                 child: Row(
                   spacing: OmvilaBosluk.bosluk2,
                   children: [
+                    if (canRebook)
+                      SelectChip(
+                        label: 'Tekrar zamanı',
+                        selected: _rebook,
+                        onTap: () => setState(() {
+                          _rebook = !_rebook;
+                          _filter = CustomerFilter.all;
+                        }),
+                      ),
                     for (final f in CustomerFilter.values.skip(1))
                       SelectChip(
                         label: f.label,
-                        selected: _filter == f,
-                        onTap: () => setState(
-                          () => _filter = _filter == f ? CustomerFilter.all : f,
-                        ),
+                        selected: !_rebook && _filter == f,
+                        onTap: () => setState(() {
+                          _filter = !_rebook && _filter == f
+                              ? CustomerFilter.all
+                              : f;
+                          _rebook = false;
+                        }),
                       ),
                   ],
                 ),
