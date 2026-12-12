@@ -211,6 +211,7 @@ const _$ErrorCodeEnumMap = {
   ErrorCode.packageSessionUnavailable: 'package_session_unavailable',
   ErrorCode.loyaltyRewardUnavailable: 'loyalty_reward_unavailable',
   ErrorCode.giftVoucherUnavailable: 'gift_voucher_unavailable',
+  ErrorCode.productUnavailable: 'product_unavailable',
   ErrorCode.cashDayAlreadyClosed: 'cash_day_already_closed',
   ErrorCode.outsideWorkingHours: 'outside_working_hours',
   ErrorCode.staffOnTimeOff: 'staff_on_time_off',

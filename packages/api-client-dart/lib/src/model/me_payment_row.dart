@@ -54,6 +54,8 @@ class MePaymentRow {
      this.packageName,
 
      this.packageSessionCount,
+
+     this.productSummary,
   });
 
       /// Tahsilat kaydı; AwaitingConfirmation satırında randevu kimliği
@@ -236,6 +238,19 @@ class MePaymentRow {
 
 
 
+      /// Ürün satın almada veya randevu ödemesine eklenen üründe (\"Onarıcı şampuan ×1\"; C3)
+  @JsonKey(
+    
+    name: r'productSummary',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? productSummary;
+
+
+
 
 
     @override
@@ -253,7 +268,8 @@ class MePaymentRow {
       other.appointmentStartUtc == appointmentStartUtc &&
       other.serviceNames == serviceNames &&
       other.packageName == packageName &&
-      other.packageSessionCount == packageSessionCount;
+      other.packageSessionCount == packageSessionCount &&
+      other.productSummary == productSummary;
 
     @override
     int get hashCode =>
@@ -270,7 +286,8 @@ class MePaymentRow {
         (appointmentStartUtc == null ? 0 : appointmentStartUtc.hashCode) +
         serviceNames.hashCode +
         (packageName == null ? 0 : packageName.hashCode) +
-        (packageSessionCount == null ? 0 : packageSessionCount.hashCode);
+        (packageSessionCount == null ? 0 : packageSessionCount.hashCode) +
+        (productSummary == null ? 0 : productSummary.hashCode);
 
   factory MePaymentRow.fromJson(Map<String, dynamic> json) => _$MePaymentRowFromJson(json);
 

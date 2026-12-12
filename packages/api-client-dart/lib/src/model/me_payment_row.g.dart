@@ -35,6 +35,8 @@ abstract class _$MePaymentRowCWProxy {
 
   MePaymentRow packageSessionCount(int? packageSessionCount);
 
+  MePaymentRow productSummary(String? productSummary);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `MePaymentRow(...).copyWith.fieldName(value)`.
@@ -58,6 +60,7 @@ abstract class _$MePaymentRowCWProxy {
     List<String>? serviceNames,
     String? packageName,
     int? packageSessionCount,
+    String? productSummary,
   });
 }
 
@@ -117,6 +120,10 @@ class _$MePaymentRowCWProxyImpl implements _$MePaymentRowCWProxy {
   MePaymentRow packageSessionCount(int? packageSessionCount) =>
       call(packageSessionCount: packageSessionCount);
 
+  @override
+  MePaymentRow productSummary(String? productSummary) =>
+      call(productSummary: productSummary);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `MePaymentRow(...).copyWith.fieldName(value)`.
@@ -141,6 +148,7 @@ class _$MePaymentRowCWProxyImpl implements _$MePaymentRowCWProxy {
     Object? serviceNames = const $CopyWithPlaceholder(),
     Object? packageName = const $CopyWithPlaceholder(),
     Object? packageSessionCount = const $CopyWithPlaceholder(),
+    Object? productSummary = const $CopyWithPlaceholder(),
   }) {
     return MePaymentRow(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -200,6 +208,10 @@ class _$MePaymentRowCWProxyImpl implements _$MePaymentRowCWProxy {
           ? _value.packageSessionCount
           // ignore: cast_nullable_to_non_nullable
           : packageSessionCount as int?,
+      productSummary: productSummary == const $CopyWithPlaceholder()
+          ? _value.productSummary
+          // ignore: cast_nullable_to_non_nullable
+          : productSummary as String?,
     );
   }
 }
@@ -287,6 +299,7 @@ MePaymentRow _$MePaymentRowFromJson(Map<String, dynamic> json) =>
           'packageSessionCount',
           (v) => (v as num?)?.toInt(),
         ),
+        productSummary: $checkedConvert('productSummary', (v) => v as String?),
       );
       return val;
     });
@@ -307,12 +320,14 @@ Map<String, dynamic> _$MePaymentRowToJson(MePaymentRow instance) =>
       'serviceNames': ?instance.serviceNames,
       'packageName': ?instance.packageName,
       'packageSessionCount': ?instance.packageSessionCount,
+      'productSummary': ?instance.productSummary,
     };
 
 const _$MePaymentKindEnumMap = {
   MePaymentKind.deposit: 'Deposit',
   MePaymentKind.appointmentPayment: 'AppointmentPayment',
   MePaymentKind.packagePurchase: 'PackagePurchase',
+  MePaymentKind.productPurchase: 'ProductPurchase',
   MePaymentKind.unknownDefaultOpenApi: 'unknown_default_open_api',
 };
 

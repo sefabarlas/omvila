@@ -17,9 +17,9 @@ internal static class RoleMatrix
         ("CalendarAndAppointments", [Permissions.Calendar.View, Permissions.Appointment.Create, Permissions.Appointment.Update]),
         ("CustomerPhone", [Permissions.Customer.PhoneView]),
         ("CustomerCardAndNotes", [Permissions.Customer.View, Permissions.Customer.Edit]),
-        ("CashAndPayments", [Permissions.Payment.Collect, Permissions.Cash.Close]),
+        ("CashAndPayments", [Permissions.Payment.Collect, Permissions.Cash.Close, Permissions.Stock.Manage]),
         ("ReportsAndCommission", [Permissions.Report.View, Permissions.Commission.View]),
-        ("ServicesAndPrices", [Permissions.Service.Manage]),
+        ("ServicesAndPrices", [Permissions.Service.Manage, Permissions.Product.Manage]),
         ("Settings", [Permissions.Settings.Manage, Permissions.Settings.Payment, Permissions.Settings.Roles]),
     ];
 
