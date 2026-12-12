@@ -72,6 +72,9 @@ abstract final class Routes {
   /// Değerlendirmeler (Menü › İşletme).
   static const reviews = '/profil/degerlendirmeler';
 
+  /// Paketler (Menü › İşletme).
+  static const packages = '/profil/paketler';
+
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 

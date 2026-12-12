@@ -32,6 +32,8 @@ const _ownerPermissions = [
   'settings.payment',
   'report.view',
   'review.view',
+  'package.manage',
+  'package.sell',
   'review.reply',
 ];
 

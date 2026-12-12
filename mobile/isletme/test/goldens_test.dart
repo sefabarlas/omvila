@@ -21,6 +21,8 @@ import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
+import 'package:omvila_isletme/features/packages/data/package_repository.dart';
+import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
@@ -41,6 +43,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 import 'helpers/appointment_fixtures.dart';
 import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
+import 'helpers/package_fixtures.dart';
 import 'helpers/review_fixtures.dart';
 import 'helpers/screen_golden.dart';
 import 'helpers/waitlist_fixtures.dart';
@@ -413,6 +416,30 @@ void main() {
         ],
       ),
     ),
+  );
+
+  screenGoldenTest(
+    'Paketler',
+    fileName: 'paketler',
+    overrides: [
+      ...base(),
+      packagesProvider.overrideWith(
+        (ref, b) => PackageList.fromJson(packageListJson()),
+      ),
+    ],
+    builder: (_) => const PackagesScreen(),
+  );
+
+  screenGoldenTest(
+    'Paketler boş',
+    fileName: 'paketler_bos',
+    overrides: [
+      ...base(),
+      packagesProvider.overrideWith(
+        (ref, b) => PackageList.fromJson(packageListJson(items: const [])),
+      ),
+    ],
+    builder: (_) => const PackagesScreen(),
   );
 
   screenGoldenTest(
