@@ -21,6 +21,7 @@ import 'package:omvila_isletme/features/setup/data/gallery_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
 import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
+import 'package:omvila_isletme/features/setup/data/share_images.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
 import 'package:omvila_isletme/features/setup/data/time_off.dart';
 import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.dart';
@@ -809,6 +810,23 @@ void main() {
     ),
   );
 
+  // QR kartı ve hikâye görseli (bildirim-dagitim/QrKart, Hikaye): paylaşılan
+  // PNG'nin çizimi, ekrana sığdırılmış. Hikâyede amblem varlıktan yüklenir;
+  // burada amblemsiz.
+  screenGoldenTest(
+    'QR kartı görseli',
+    fileName: 'qr_karti_gorseli',
+    overrides: base(),
+    builder: (_) => const _Drawing(size: qrCardSize, story: false),
+  );
+
+  screenGoldenTest(
+    'Hikâye görseli',
+    fileName: 'hikaye_gorseli',
+    overrides: base(),
+    builder: (_) => const _Drawing(size: storySize, story: true),
+  );
+
   // GaleriKirp: galeri fotoğrafı 4:3 çerçeveyi doldurur.
   screenGoldenTest(
     'Galeri fotoğrafını kırpın',
@@ -862,4 +880,48 @@ void main() {
     ],
     builder: (_) => const NotificationSettingsScreen(),
   );
+}
+
+/// Paylaşım görselinin çizimi (golden için ekrana sığdırılır).
+class _Drawing extends StatelessWidget {
+  const new({required this.size, required this.story});
+
+  final Size size;
+  final bool story;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: context.omvilaRenkler.zemin,
+    child: Center(
+      child: FittedBox(
+        child: SizedBox.fromSize(
+          size: size,
+          child: CustomPaint(painter: _DrawingPainter(story: story)),
+        ),
+      ),
+    ),
+  );
+}
+
+class _DrawingPainter extends CustomPainter {
+  const new({required this.story});
+
+  final bool story;
+
+  @override
+  void paint(Canvas canvas, Size size) => story
+      ? drawStoryImage(
+          canvas,
+          url: 'https://omvila.com/kuafor-defne',
+          brand: 'Kuaför Defne',
+          branch: 'Moda',
+        )
+      : drawQrCard(
+          canvas,
+          url: 'https://omvila.com/kuafor-defne',
+          brand: 'Kuaför Defne',
+        );
+
+  @override
+  bool shouldRepaint(_DrawingPainter old) => old.story != story;
 }

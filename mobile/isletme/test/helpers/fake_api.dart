@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omvila_isletme/app/app.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
+import 'package:omvila_isletme/features/setup/data/share_images.dart';
 import 'package:omvila_isletme/main.dart';
 import 'package:omvila_isletme/shared/external_launcher.dart';
 import 'package:omvila_isletme/shared/image_crop.dart';
@@ -151,6 +152,9 @@ class Harness {
   /// Dış bağlantılar.
   final launcher = FakeLauncher();
 
+  /// Sistem paylaşımıyla gönderilen görseller (QR kartı, hikâye görseli).
+  final sharedImages = <({Uint8List png, String fileName})>[];
+
   /// Galeriden görsel seçici (varsayılan vazgeçer).
   ImagePickerService imagePicker = () async => null;
 
@@ -172,6 +176,9 @@ class Harness {
     externalLauncherProvider.overrideWithValue(launcher),
     imagePickerProvider.overrideWithValue(() => imagePicker()),
     imageCropperProvider.overrideWithValue(cropper),
+    shareImageProvider.overrideWithValue(
+      (png, fileName) async => sharedImages.add((png: png, fileName: fileName)),
+    ),
     pickersProvider.overrideWithValue(pickers),
   ];
 

@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
+import 'package:omvila_isletme/features/setup/data/share_images.dart';
 import 'package:omvila_isletme/features/setup/presentation/gallery_card.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/shared/choice_sheet.dart';
@@ -72,6 +74,7 @@ class _PageFormState extends ConsumerState<_PageForm> {
   late bool _prices = s.showPrices;
   String? _slugError;
   bool _saving = false;
+  bool _imageBusy = false;
 
   @override
   void dispose() {
@@ -83,6 +86,55 @@ class _PageFormState extends ConsumerState<_PageForm> {
   Future<void> _share() async {
     await SharePlus.instance.share(ShareParams(uri: Uri.parse(s.url)));
     await ref.read(onboardingActionsProvider).bookingLinkShared();
+  }
+
+  /// QR kartı veya hikâye görselini çizip sistem paylaşımıyla gönderir
+  /// (panelde indirilir; olay aynı).
+  Future<void> _shareImage({required bool story}) async {
+    final session = ref.read(authControllerProvider).value;
+    if (session == null || _imageBusy) {
+      return;
+    }
+
+    final messenger = ScaffoldMessenger.of(context);
+    final url = s.url;
+    final brand = session.brand.name;
+    setState(() => _imageBusy = true);
+    try {
+      final png = story
+          ? await renderStoryImage(
+              url,
+              brand,
+              branch: session.branches.length == 1
+                  ? session.branches.single.name
+                  : null,
+            )
+          : await renderQrCard(url, brand);
+      await ref.read(shareImageProvider)(
+        png,
+        story ? storyFileName(url) : qrCardFileName(url),
+      );
+      await ref
+          .read(onboardingActionsProvider)
+          .record(
+            story
+                ? ManageRecordOnboardingEventRequestEventEnum
+                      .storyImageDownloaded
+                : ManageRecordOnboardingEventRequestEventEnum.qrDownloaded,
+          );
+    } on Object {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            story ? 'Hikâye görseli hazırlanamadı' : 'QR kartı hazırlanamadı',
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _imageBusy = false);
+      }
+    }
   }
 
   Future<void> _copy() async {
@@ -173,7 +225,13 @@ class _PageFormState extends ConsumerState<_PageForm> {
               style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk4),
-            _LinkCard(url: s.url, onShare: _share, onCopy: _copy),
+            _LinkCard(
+              url: s.url,
+              onShare: _share,
+              onCopy: _copy,
+              onQr: _imageBusy ? null : () => _shareImage(story: false),
+              onStory: _imageBusy ? null : () => _shareImage(story: true),
+            ),
             const SizedBox(height: OmvilaBosluk.bosluk6),
             const SectionHeader('Galeri'),
             const SizedBox(height: OmvilaBosluk.bosluk2),
@@ -276,21 +334,30 @@ class _PageFormState extends ConsumerState<_PageForm> {
 
 /// Bağlantı kartı: adres, ipucu, Paylaş ve Kopyala.
 class _LinkCard extends StatelessWidget {
-  const new({required this.url, required this.onShare, required this.onCopy});
+  const new({
+    required this.url,
+    required this.onShare,
+    required this.onCopy,
+    required this.onQr,
+    required this.onStory,
+  });
 
   final String url;
   final VoidCallback onShare;
   final VoidCallback onCopy;
+  final VoidCallback? onQr;
+  final VoidCallback? onStory;
 
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
-    Widget action(String label, IconData icon, VoidCallback onTap) => Expanded(
+    Widget action(String label, IconData icon, VoidCallback? onTap) => Expanded(
       child: FilledButton.icon(
         style: FilledButton.styleFrom(
           backgroundColor: r.zeminIkincil,
           foregroundColor: r.metin,
           minimumSize: const Size.fromHeight(48),
+          padding: const EdgeInsets.symmetric(horizontal: OmvilaBosluk.bosluk3),
         ),
         onPressed: onTap,
         icon: Icon(icon, size: 18),
@@ -345,6 +412,13 @@ class _LinkCard extends StatelessWidget {
             children: [
               action('Paylaş', LucideIcons.share2, onShare),
               action('Kopyala', LucideIcons.copy, onCopy),
+            ],
+          ),
+          Row(
+            spacing: OmvilaBosluk.bosluk2,
+            children: [
+              action('QR kartı', LucideIcons.qrCode, onQr),
+              action('Hikâye görseli', LucideIcons.smartphone, onStory),
             ],
           ),
         ],
