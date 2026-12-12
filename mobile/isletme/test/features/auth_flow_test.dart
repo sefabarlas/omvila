@@ -5,6 +5,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/fake_api.dart';
 import '../helpers/fixtures.dart';
+import 'today_screen_test.dart' show tapCentered;
 
 // Kural: ürün kuralı 7 (salon girişi yalnız telefon + SMS kodu),
 // kodlama-flutter.md § API (yenileme jetonu güvenli depoda, mobil istemci
@@ -153,7 +154,12 @@ void main() {
     await h.pumpApp(tester);
     await tester.tap(find.bySemanticsLabel('Menü'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Çıkış yap'));
+    await tester.scrollUntilVisible(
+      find.text('Çıkış yap'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tapCentered(tester, find.text('Çıkış yap'));
     await tester.pumpAndSettle();
     expect(find.text('Kod gönder'), findsOneWidget);
     expect(h.store.values['auth.refreshToken'], isNull);

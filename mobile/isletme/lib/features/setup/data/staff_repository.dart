@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
@@ -127,6 +128,87 @@ final FutureProvider<StaffFormData> staffFormProvider =
       );
     });
 
+/// Personel detayı (PersonelDetay): kayıt, haftalık sayılar, yaklaşan
+/// izinler ve şubenin hizmetleri.
+typedef StaffDetailData = ({
+  String branchId,
+  String branchName,
+  String today,
+  StaffDetail staff,
+  StaffStats? stats,
+  List<TimeOff> timeOff,
+  List<Service> services,
+});
+
+/// Kişinin ilk şubedeki haftalık saatleri; yoksa null.
+WeeklyHours? staffHoursIn(StaffDetail staff, String branchId) =>
+    staff.workingHours.where((w) => w.branchId == branchId).firstOrNull?.hours;
+
+/// Personel detayı.
+final FutureProviderFamily<StaffDetailData, String> staffDetailProvider =
+    FutureProvider.autoDispose.family<StaffDetailData, String>((
+      ref,
+      staffId,
+    ) async {
+      final api = ref.watch(apiProvider).getManageStaffApi();
+      final today = branchToday(ref.read(clockProvider), defaultTimeZone);
+      final (list, catalog, staff, timeOff) = await (
+        ref.watch(staffListProvider.future),
+        ref.watch(catalogServicesProvider.future),
+        _call(() => api.manageGetStaff(staffId: staffId)),
+        _call(
+          () => api.manageListTimeOff(
+            staffId: staffId,
+            from: parseLocalDate(today),
+          ),
+        ),
+      ).wait;
+      return (
+        branchId: list.branchId,
+        branchName: list.branchName,
+        today: today,
+        staff: staff,
+        stats: list.stats[staffId],
+        timeOff: [...timeOff.items]
+          ..sort((a, b) => a.startUtc.compareTo(b.startUtc)),
+        services: [
+          for (final s in catalog.services)
+            if (s.isActive) s,
+        ],
+      );
+    });
+
+/// İzin uyarısı sorgusu: şube, kişi, ilk ve son gün.
+typedef AffectedQuery = ({
+  String branchId,
+  String staffId,
+  String from,
+  String to,
+});
+
+/// İzin aralığındaki takvim randevuları (IzinEkle uyarısı); okunamazsa
+/// boş liste (uyarı gösterilmez, kayıttan sonra sunucunun yanıtı esastır).
+final FutureProviderFamily<List<CalendarAppointment>, AffectedQuery>
+affectedAppointmentsProvider = FutureProvider.autoDispose
+    .family<List<CalendarAppointment>, AffectedQuery>((ref, q) async {
+      try {
+        final view = await _call(
+          () => ref
+              .watch(apiProvider)
+              .getManageCalendarApi()
+              .manageGetCalendar(
+                branchId: q.branchId,
+                from: parseLocalDate(q.from),
+                to: parseLocalDate(q.to),
+                staffIds: [q.staffId],
+              ),
+        );
+        return view.appointments;
+      } on ApiProblem {
+        return const [];
+      }
+    });
+
 /// Personel işlemleri.
 final staffActionsProvider = Provider<StaffActions>(StaffActions.new);
 
@@ -143,7 +225,118 @@ class StaffActions {
     _ref
       ..invalidate(staffProvider)
       ..invalidate(staffListProvider)
+      ..invalidate(staffDetailProvider)
       ..invalidate(onboardingProvider);
+  }
+
+  /// Rol, unvan, online veya pasifleştirme (If-Match). Üretilmiş istemci
+  /// boş unvanı, görünen adı ve bio'yu null olarak gönderir (PATCH'te
+  /// siler); bu yüzden üçü her istekte mevcut değeriyle gider. [title]
+  /// verilirse yeni unvan (null: unvanı kaldır).
+  Future<StaffDetail> update(
+    StaffDetail staff, {
+    StaffUpdateRoleEnum? role,
+    String? Function()? title,
+    bool? isBookableOnline,
+    bool? isActive,
+  }) async {
+    final saved = await _call(
+      () => _api.manageUpdateStaff(
+        ifMatch: ifMatch(staff.version),
+        staffId: staff.id,
+        staffUpdate: StaffUpdate(
+          displayName: staff.displayName,
+          bio: staff.bio,
+          title: title == null ? staff.title : title(),
+          role: role,
+          isBookableOnline: isBookableOnline,
+          isActive: isActive,
+        ),
+      ),
+    );
+    _refresh();
+    return saved;
+  }
+
+  /// Verdiği hizmetler; hizmete özel prim korunur.
+  Future<void> setServices(
+    StaffDetail staff,
+    Map<String, ServiceOverride> services,
+  ) async {
+    final commissions = {
+      for (final a in staff.services) a.serviceId: a.commissionPercentOverride,
+    };
+    await _call(
+      () => _api.manageSetStaffServices(
+        ifMatch: ifMatch(staff.version),
+        staffId: staff.id,
+        manageSetStaffServicesRequest: ManageSetStaffServicesRequest(
+          items: [
+            for (final MapEntry(key: id, value: o) in services.entries)
+              StaffServiceAssignment(
+                serviceId: id,
+                durationOverrideMinutes: o.durationMinutes,
+                surcharge: o.surchargeMinor == null
+                    ? null
+                    : Money(
+                        amountMinor: o.surchargeMinor!,
+                        currency: MoneyCurrencyEnum.TRY,
+                      ),
+                commissionPercentOverride: commissions[id],
+              ),
+          ],
+        ),
+      ),
+    );
+    _refresh();
+  }
+
+  /// Kişinin bir şubedeki haftalık saatleri (If-Match: saatlerin sürümü,
+  /// yoksa kaydın).
+  Future<void> setHours(
+    StaffDetail staff,
+    String branchId,
+    WeeklyHours hours,
+  ) async {
+    await _call(
+      () => _api.manageSetStaffWorkingHours(
+        ifMatch: ifMatch(
+          staffHoursIn(staff, branchId)?.version ?? staff.version,
+        ),
+        staffId: staff.id,
+        branchId: branchId,
+        weeklyHours: hours,
+      ),
+    );
+    _refresh();
+  }
+
+  /// Şubenin haftalık saatleri ("İşletme saatlerini kopyala").
+  Future<WeeklyHours> branchHours(String branchId) => _call(
+    () => _ref
+        .read(apiProvider)
+        .getManageBranchesApi()
+        .manageGetBranchWorkingHours(branchId: branchId),
+  );
+
+  /// İzin ekler; etkilenen randevular döner.
+  Future<TimeOffCreated> addTimeOff(
+    String staffId,
+    TimeOffCreate create,
+  ) async {
+    final created = await _call(
+      () => _api.manageCreateTimeOff(staffId: staffId, timeOffCreate: create),
+    );
+    _ref.invalidate(staffDetailProvider(staffId));
+    return created;
+  }
+
+  /// İzni siler.
+  Future<void> removeTimeOff(String staffId, String timeOffId) async {
+    await _call(
+      () => _api.manageDeleteTimeOff(staffId: staffId, timeOffId: timeOffId),
+    );
+    _ref.invalidate(staffDetailProvider(staffId));
   }
 
   /// Personeli ekler; saatler şubeden kopyalanır.
