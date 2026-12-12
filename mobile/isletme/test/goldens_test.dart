@@ -23,6 +23,7 @@ import 'package:omvila_isletme/features/new_appointment/presentation/new_appoint
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/packages/data/package_repository.dart';
 import 'package:omvila_isletme/features/packages/presentation/package_edit_screen.dart';
+import 'package:omvila_isletme/features/packages/presentation/package_sell_screen.dart';
 import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
@@ -459,6 +460,32 @@ void main() {
           },
         ],
         'saleCommissionPercent': 10,
+      }),
+    ),
+  );
+
+  screenGoldenTest(
+    'Müşteriye paket sat',
+    fileName: 'paket_sat',
+    overrides: [
+      ...base(sessionJson: staffSessionJson),
+      staffProvider.overrideWith(
+        (ref, b) => [
+          for (final s in staffJson()['items']! as List)
+            StaffSummary.fromJson(s as Map<String, Object?>),
+        ],
+      ),
+    ],
+    builder: (_) => PackageSellScreen(
+      branchId: branchId,
+      customer: CustomerSummary.fromJson(
+        (customersJson()['items']! as List).first as Map<String, Object?>,
+      ),
+      initialPackage: PackageDefinition.fromJson({
+        ...packageJson(name: 'Manikür · 6 seans', priceMinor: 170000),
+        'items': [
+          {'serviceId': fonId, 'serviceName': 'Manikür', 'sessionCount': 6},
+        ],
       }),
     ),
   );

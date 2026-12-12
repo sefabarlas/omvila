@@ -5,6 +5,7 @@ import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/packages/data/package_repository.dart';
 import 'package:omvila_isletme/features/packages/presentation/package_edit_screen.dart';
+import 'package:omvila_isletme/features/packages/presentation/package_sell_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -31,6 +32,9 @@ class PackagesScreen extends ConsumerWidget {
     final async = ref.watch(packagesProvider(branch.id));
     final data = async.value;
     final canManage = session.can('package.manage');
+    final canSell =
+        session.can('package.sell') &&
+        (data?.items.any((p) => p.isActive) ?? false);
     final hasItems = data?.items.isNotEmpty ?? false;
     void create() => Navigator.of(
       context,
@@ -87,6 +91,30 @@ class PackagesScreen extends ConsumerWidget {
           ),
         ),
       ),
+      bottomNavigationBar: canSell
+          ? SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  OmvilaBosluk.bosluk4,
+                  OmvilaBosluk.bosluk2,
+                  OmvilaBosluk.bosluk4,
+                  OmvilaBosluk.bosluk4,
+                ),
+                child: OmvilaButon(
+                  etiket: 'Müşteriye paket sat',
+                  ikon: LucideIcons.badgeDollarSign,
+                  boyut: OmvilaButonBoyutu.lg,
+                  tamGenislik: true,
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PackageSellScreen(branchId: branch.id),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : null,
     );
   }
 

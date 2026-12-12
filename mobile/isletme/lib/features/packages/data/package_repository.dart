@@ -72,3 +72,76 @@ String validityLabel(int days) {
 String packageDetail(PackageDefinition p) =>
     '${p.totalSessions} seans · ${validityLabel(p.validityDays)} · '
     '${p.activeCount} aktif';
+
+/// "Müşteriye paket sat" (`package.sell`); tahsilat kaydı ve satış primi
+/// sunucuda. Idempotency-Key tekrar denemede aynı.
+Future<CustomerPackage> sellPackage(
+  OmvilaApi api, {
+  required String customerId,
+  required PackageSaleRequest body,
+  required String idempotencyKey,
+}) => _call(
+  () => api.getManageCustomersApi().manageSellPackage(
+    idempotencyKey: idempotencyKey,
+    brandCustomerId: customerId,
+    packageSaleRequest: body,
+  ),
+);
+
+/// "6 × Manikür, 2 × Kalıcı oje" (PaketSat "İçerik").
+String contentsLabel(PackageDefinition p) =>
+    [for (final i in p.items) '${i.sessionCount} × ${i.serviceName}']
+        .join(', ');
+
+const _ones = [
+  '',
+  'bir',
+  'iki',
+  'üç',
+  'dört',
+  'beş',
+  'altı',
+  'yedi',
+  'sekiz',
+  'dokuz',
+];
+const _tens = [
+  '',
+  'on',
+  'yirmi',
+  'otuz',
+  'kırk',
+  'elli',
+  'altmış',
+  'yetmiş',
+  'seksen',
+  'doksan',
+];
+
+/// Yılın okunuşunun son sözcüğü: 2027 → "yedi", 2030 → "otuz".
+String _yearLastWord(int year) {
+  if (year % 10 != 0) {
+    return _ones[year % 10];
+  }
+
+  if (year % 100 != 0) {
+    return _tens[(year % 100) ~/ 10];
+  }
+
+  return year % 1000 != 0 ? 'yüz' : 'bin';
+}
+
+/// Yönelme eki: "yedi" → "ye", "otuz" → "a".
+String _dativeSuffix(String word) {
+  const vowels = 'aıoueiöü';
+  final last = word.split('').lastWhere(vowels.contains);
+  final e = 'eiöü'.contains(last) ? 'e' : 'a';
+  return vowels.contains(word[word.length - 1]) ? 'y$e' : e;
+}
+
+/// "2027-02-20" → "20 Şubat 2027'ye kadar" (PaketSat "Geçerlilik").
+String untilLabel(String localDate) {
+  final year = int.parse(localDate.substring(0, 4));
+  return "${formatDate(localDate, DateStyle.dayMonth)} $year'"
+      '${_dativeSuffix(_yearLastWord(year))} kadar';
+}

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/features/packages/data/package_repository.dart';
+import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
 import '../helpers/fake_api.dart';
@@ -163,5 +164,67 @@ void main() {
     final body = put.body! as Map<String, Object?>;
     expect(body['isActive'], false);
     expect(body['price'], {'amountMinor': 100000, 'currency': 'TRY'});
+  });
+
+  test('geçerlilik sonu', () {
+    expect(untilLabel('2027-02-20'), "20 Şubat 2027'ye kadar");
+    expect(untilLabel('2030-01-05'), "5 Ocak 2030'a kadar");
+    expect(untilLabel('2026-12-01'), "1 Aralık 2026'ya kadar");
+  });
+
+  testWidgets('paket sat: müşteri, paket, personel, yöntem; gövde', (
+    tester,
+  ) async {
+    const customerId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b13';
+    const sellPath = '/api/v1/manage/customers/$customerId/packages';
+    final h = await open(
+      tester,
+      setup: (api) => api
+        ..reply('GET', '/api/v1/manage/staff', staffJson())
+        ..reply('GET', '/api/v1/manage/customers', customersJson())
+        ..reply(
+          'POST',
+          sellPath,
+          (fonPackagePageJson()['items']! as List).single,
+          status: 201,
+        ),
+    );
+    await tester.tap(find.text('Müşteriye paket sat'));
+    await tester.pumpAndSettle();
+    final button = find.widgetWithText(OmvilaButon, 'Paketi tanımla');
+    expect(tester.widget<OmvilaButon>(button).onPressed, isNull);
+
+    await tester.enterText(find.byType(TextField), 'Der');
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Derya Şahin'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Seçin').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Keratin bakım'), findsNothing);
+    await tester.tap(find.text('Fön paketi · 10'));
+    await tester.pumpAndSettle();
+    expect(find.text('10 × Fön'), findsOneWidget);
+    expect(find.text("24 Mayıs 2027'ye kadar"), findsOneWidget);
+    expect(find.text('Değiştir'), findsOneWidget);
+    await tester.tap(find.text('Seçin'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Can Yücel'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nakit'));
+    await tester.pump();
+    expect(find.textContaining('1.800'), findsWidgets);
+    await tester.tap(find.textContaining('al ve paketi tanımla'));
+    await tester.pumpAndSettle();
+
+    final post = h.api.to('POST', sellPath).single;
+    expect(post.header('Idempotency-Key'), isNotEmpty);
+    expect(post.body, {
+      'packageId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fc002',
+      'branchId': branchId,
+      'soldByStaffId': canId,
+      'paymentMethod': 'Cash',
+    });
+    expect(h.api.to('GET', listPath), hasLength(2));
   });
 }
