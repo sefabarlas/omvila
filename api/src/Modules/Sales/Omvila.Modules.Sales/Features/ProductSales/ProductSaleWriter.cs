@@ -94,7 +94,7 @@ internal sealed class ProductSaleWriter(
         }
 
         var today = now.InZone(await BranchCalendar.ZoneAsync(tenants, brandId, branchId, ct)).Date;
-        AccrueCommissions(sale, products, staffPercent, today, now);
+        ProductSaleCommissions.Accrue(db, ids, sale, products, staffPercent, today, now);
         await db.SaveChangesAsync(ct);
         return sale;
     }
@@ -158,24 +158,6 @@ internal sealed class ProductSaleWriter(
                           orderby p.PaidUtc, p.Id
                           select new { Payment = p, a.AmountMinor }).ToListAsync(ct);
         return [.. rows.Select(r => (r.Payment, r.AmountMinor))];
-    }
-
-    private void AccrueCommissions(ProductSale sale, Dictionary<Guid, Product> products, decimal? staffPercent, LocalDate today, Instant now)
-    {
-        if (sale.SellerStaffId is not { } staffId)
-        {
-            return;
-        }
-
-        foreach (var line in sale.Lines)
-        {
-            var percent = CommissionEntry.SalePercent(products[line.ProductId].SaleCommissionPercentOverride, staffPercent);
-            if (percent > 0)
-            {
-                db.CommissionEntries.Add(CommissionEntry.AccrueProductSale(
-                    ids, sale.BrandId, sale.BranchId, staffId, line.Id, new Money(line.LineTotalMinor, sale.Currency), percent, today, now));
-            }
-        }
     }
 
     /// <summary>İade edilen adetlerin satış primine ters kayıt (taban = adet × birim fiyat).</summary>
