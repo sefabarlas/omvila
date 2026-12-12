@@ -171,3 +171,35 @@ Future<CustomerLoyaltyCard> adjustLoyaltyCard(
     loyaltyAdjustmentRequest: body,
   ),
 );
+
+/// Müşteri kartı Ödemeler sekmesi (`payment.collect`), yeniden eskiye; ilk
+/// sayfa (50).
+final FutureProviderFamily<List<PaymentView>, String> customerPaymentsProvider =
+    FutureProvider.autoDispose.family<List<PaymentView>, String>((
+      ref,
+      id,
+    ) async {
+      final page = await _call(
+        () => ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageListCustomerPayments(brandCustomerId: id),
+      );
+      return page.items;
+    });
+
+/// Müşteri kartı Değerlendirmeler sekmesi (`review.view`), yeniden eskiye;
+/// ilk sayfa (50).
+final FutureProviderFamily<List<ReviewView>, String> customerReviewsProvider =
+    FutureProvider.autoDispose.family<List<ReviewView>, String>((
+      ref,
+      id,
+    ) async {
+      final page = await _call(
+        () => ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageListCustomerReviews(brandCustomerId: id),
+      );
+      return page.items;
+    });

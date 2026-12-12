@@ -10,9 +10,11 @@ import 'package:omvila_isletme/shared/widgets.dart' show inlineDay;
 import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
+import '../helpers/cash_fixtures.dart';
 import '../helpers/fake_api.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/open_tab.dart';
+import '../helpers/review_fixtures.dart';
 import '../helpers/screen_fixtures.dart';
 import 'today_screen_test.dart' show tapCentered;
 
@@ -235,7 +237,9 @@ void main() {
     expect(find.text('ZİYARET'), findsOneWidget);
   });
 
-  testWidgets('kart: sayaçlar, paket, not, geçmiş ve Ara', (tester) async {
+  testWidgets('kart: sayaçlar, sekmeler, randevular, not ve Ara', (
+    tester,
+  ) async {
     final h = await openList(tester);
     await tester.tap(find.text('Selin Öztürk'));
     await tester.pumpAndSettle();
@@ -247,39 +251,96 @@ void main() {
     // Kart başlığında sahipte de tam numara yazılmaz, yalnız maskeli.
     expect(find.text('0532 *** ** 21'), findsOneWidget);
     expect(find.text('0532 123 45 21'), findsNothing);
-    expect(find.text('Fön paketi'), findsOneWidget);
-    expect(find.text(' / 5 seans kaldı', findRichText: true), findsNothing);
-    expect(
-      find.textContaining('5 seans kaldı', findRichText: true),
-      findsOneWidget,
+    for (final tab in [
+      'Randevular',
+      'Paketler',
+      'Ödemeler',
+      'Değerlendirmeler',
+    ]) {
+      expect(find.widgetWithText(Tab, tab), findsOneWidget);
+    }
+
+    // Randevular sekmesi: bütün satırlar, altta not (MusteriKarti).
+    await tester.scrollUntilVisible(
+      find.text('Saç kesimi'),
+      200,
+      scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Son kullanım 31 Aralık'), findsOneWidget);
-    expect(find.textContaining('Amonyaksız'), findsOneWidget);
+    // Hizmet adları her yerde "ve" ile (RandevuDetay ile aynı yardımcı).
+    expect(find.text('Boya ve Fön'), findsOneWidget);
+    expect(find.text('Bugün · Defne · ${formatMoney(144000)}'), findsOneWidget);
+    expect(find.text('Tümü'), findsNothing);
+    await tester.scrollUntilVisible(
+      find.textContaining('Amonyaksız'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('Sağlık bilgisi yazmayın'), findsOneWidget);
-    // Düzenli müşteri kartında sıra Not → Geçmiş (tasarım MusteriKarti).
-    expect(
-      tester.getTopLeft(find.text('Not')).dy,
-      lessThan(tester.getTopLeft(find.text('Geçmiş')).dy),
-    );
     // Not düzenleme ve KVKK izinleri için uç yok (T-111).
     expect(find.text('Düzenle'), findsNothing);
     expect(find.text('İzinler (KVKK)'), findsNothing);
 
-    await tester.scrollUntilVisible(find.text('Geçmiş'), 200);
-    // Hizmet adları her yerde "ve" ile (RandevuDetay ile aynı yardımcı).
-    expect(find.text('Boya ve Fön'), findsOneWidget);
-    expect(find.text('Bugün · Defne · ${formatMoney(144000)}'), findsOneWidget);
-    expect(find.text('Saç kesimi'), findsNothing);
-    await tapCentered(tester, find.text('Tümü'));
-    await tester.pumpAndSettle();
-    expect(find.text('Saç kesimi'), findsOneWidget);
-
-    await tester.scrollUntilVisible(find.byTooltip('Ara'), -200);
+    await tester.scrollUntilVisible(
+      find.byTooltip('Ara'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.byTooltip('Ara'));
     await tester.pumpAndSettle();
     // Numara yanıtta var (customer.phone.view): açma ucu çağrılmaz.
     expect(h.api.to('POST', '$selinPath/reveal-phone'), isEmpty);
     expect(h.launcher.opened.single, Uri(scheme: 'tel', path: '+905321234521'));
+
+    // Paketler sekmesi: etkin paket.
+    await tester.tap(find.widgetWithText(Tab, 'Paketler'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fön paketi'), findsOneWidget);
+    expect(
+      find.textContaining('5 seans kaldı', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.text('Son kullanım 31 Aralık'), findsOneWidget);
+  });
+
+  testWidgets('kart: Ödemeler ve Değerlendirmeler sekmeleri', (tester) async {
+    final h = await openList(tester);
+    h.api
+      ..reply('GET', '$selinPath/payments', customerPaymentsJson())
+      ..reply('GET', '$selinPath/reviews', customerReviewsJson());
+    await tester.tap(find.text('Selin Öztürk'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(Tab, 'Ödemeler'));
+    await tester.pumpAndSettle();
+    expect(find.text('Boya ve fön · kalan'), findsOneWidget);
+    expect(find.text('Kapora · 10:30 randevusu'), findsOneWidget);
+    expect(find.text('Fön paketi · 5 seans'), findsOneWidget);
+    expect(find.text('Bugün 11:40'), findsOneWidget);
+    expect(find.text('Havale'), findsOneWidget);
+    expect(find.textContaining('OMVILA ödeme almaz'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.widgetWithText(Tab, 'Değerlendirmeler'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.widgetWithText(Tab, 'Değerlendirmeler'));
+    await tester.pumpAndSettle();
+    expect(find.text('Boya ve Fön · Defne'), findsOneWidget);
+    expect(find.text('21 Ekim'), findsOneWidget);
+    expect(find.text('Rengi tam istediğim gibi oldu.'), findsOneWidget);
+    expect(find.textContaining('Yanıtınız'), findsOneWidget);
+  });
+
+  testWidgets('kart: personelde Ödemeler ve Değerlendirmeler yok', (
+    tester,
+  ) async {
+    await openList(tester, session: staffSessionJson);
+    await tester.tap(find.text('Selin Öztürk'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(Tab, 'Randevular'), findsOneWidget);
+    expect(find.widgetWithText(Tab, 'Ödemeler'), findsNothing);
+    expect(find.widgetWithText(Tab, 'Değerlendirmeler'), findsNothing);
   });
 
   testWidgets('kart: sadakat kartı ve Damgayı düzelt', (tester) async {

@@ -61,3 +61,23 @@ Map<String, Object?> reviewPageJson({
     'topStaff': null,
   },
 };
+
+/// Müşteri kartı Değerlendirmeler sekmesi: yanıtlanmış bir değerlendirme.
+Map<String, Object?> customerReviewsJson() => {
+  'items': [
+    reviewJson(
+      name: 'Selin Öztürk',
+      rating: 5,
+      comment: 'Rengi tam istediğim gibi oldu.',
+      services: ['Boya', 'Fön'],
+      staff: 'Defne Yıldız',
+      createdUtc: '2026-10-21T15:00:00Z',
+      reply: {
+        'text': 'Biz teşekkür ederiz, görüşmek üzere.',
+        'repliedUtc': '2026-10-21T18:00:00Z',
+        'repliedByName': null,
+      },
+    ),
+  ],
+  'nextCursor': null,
+};

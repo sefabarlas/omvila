@@ -9,6 +9,7 @@ import 'package:omvila_isletme/features/appointments/presentation/appointment_fo
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_tabs.dart';
 import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -110,6 +111,7 @@ class _CardContent extends ConsumerStatefulWidget {
 class _CardContentState extends ConsumerState<_CardContent> {
   bool _busy = false;
   bool _allHistory = false;
+  CustomerTab _tab = CustomerTab.appointments;
 
   /// Numara yanıtta varsa (customer.phone.view) doğrudan; yoksa
   /// manageRevealCustomerPhone ile açılır. Numara ekrana yazılmaz.
@@ -152,7 +154,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
     final session = ref.watch(authControllerProvider).value;
     final ownStaffId = session?.membership.staffId;
     final today = branchToday(ref.watch(clockProvider), defaultTimeZone);
-    final history = ref.watch(customerAppointmentsProvider(c.id));
+    final historyAsync = ref.watch(customerAppointmentsProvider(c.id));
     final packages = ref.watch(customerPackagesProvider(c.id)).value;
     final active = packages
         ?.where((p) => p.status == CustomerPackageStatus.active)
@@ -167,11 +169,40 @@ class _CardContentState extends ConsumerState<_CardContent> {
     final notes = c.notes;
     final total = c.totalSpent;
     final next = c.nextAppointmentUtc;
-    final allRows = history.value ?? const <CustomerAppointmentRow>[];
+    final allRows = historyAsync.value ?? const <CustomerAppointmentRow>[];
     // İlk ziyaretin randevusu üstteki kartta; geçmişte tekrar edilmez.
     final rows = [
       for (final a in allRows)
         if (!firstVisit || a.startUtc != next) a,
+    ];
+
+    final tabs = [
+      CustomerTab.appointments,
+      CustomerTab.packages,
+      if (session?.can('payment.collect') ?? false) CustomerTab.payments,
+      if (session?.can('review.view') ?? false) CustomerTab.reviews,
+    ];
+    final tab = tabs.contains(_tab) ? _tab : CustomerTab.appointments;
+    List<Widget> history(Iterable<CustomerAppointmentRow> shown) => [
+      if (historyAsync.hasError && rows.isEmpty)
+        LoadError(
+          title: 'Geçmiş yüklenemedi',
+          error: historyAsync.error,
+          onRetry: () => ref.invalidate(customerAppointmentsProvider(c.id)),
+        )
+      else if (historyAsync.isLoading && rows.isEmpty)
+        const Loading()
+      else if (rows.isEmpty)
+        Text(
+          'Henüz tamamlanan randevusu yok. İlk randevudan sonra hizmetler '
+          've ödemeler burada listelenir.',
+          style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
+        )
+      else
+        for (final a in shown) ...[
+          _HistoryRow(row: a, today: today, ownStaffId: ownStaffId),
+          const SizedBox(height: OmvilaBosluk.bosluk2),
+        ],
     ];
 
     // Düzenli kartta sayaçların üstünde (MusteriKarti), ilk ziyarette
@@ -322,42 +353,44 @@ class _CardContentState extends ConsumerState<_CardContent> {
                 : null,
           ),
         ],
-        if (active != null) ...[
+        if (firstVisit) ...[
           const SizedBox(height: OmvilaBosluk.bosluk5),
-          const SectionHeader('Paket'),
+          SectionHeader(
+            'Geçmiş',
+            action: rows.length > _visibleHistory && !_allHistory
+                ? 'Tümü'
+                : null,
+            onAction: () => setState(() => _allHistory = true),
+          ),
           const SizedBox(height: OmvilaBosluk.bosluk2),
-          _PackageCard(package: active),
+          ...history(_allHistory ? rows : rows.take(_visibleHistory)),
+          ..._notesSection(r, notes, title: 'Notlar'),
+        ] else ...[
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          CustomerTabBar(
+            tabs: tabs,
+            selected: tab,
+            onSelected: (t) => setState(() => _tab = t),
+          ),
+          const SizedBox(height: OmvilaBosluk.bosluk4),
+          ...switch (tab) {
+            CustomerTab.appointments => [
+              ...history(rows),
+              ..._notesSection(r, notes, title: 'Not'),
+            ],
+            CustomerTab.packages => [
+              if (active != null)
+                _PackageCard(package: active)
+              else
+                Text(
+                  'Etkin paketi yok.',
+                  style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
+                ),
+            ],
+            CustomerTab.payments => [CustomerPaymentsTab(customerId: c.id)],
+            CustomerTab.reviews => [CustomerReviewsTab(customerId: c.id)],
+          },
         ],
-        // Sıra: düzenli müşteride Not → Geçmiş (MusteriKarti), ilk ziyarette
-        // Geçmiş → Not (MusteriKartiYeni).
-        if (!firstVisit) ..._notesSection(r, notes, title: 'Not'),
-        const SizedBox(height: OmvilaBosluk.bosluk5),
-        SectionHeader(
-          'Geçmiş',
-          action: rows.length > _visibleHistory && !_allHistory ? 'Tümü' : null,
-          onAction: () => setState(() => _allHistory = true),
-        ),
-        const SizedBox(height: OmvilaBosluk.bosluk2),
-        if (history.hasError && rows.isEmpty)
-          LoadError(
-            title: 'Geçmiş yüklenemedi',
-            error: history.error,
-            onRetry: () => ref.invalidate(customerAppointmentsProvider(c.id)),
-          )
-        else if (history.isLoading && rows.isEmpty)
-          const Loading()
-        else if (rows.isEmpty)
-          Text(
-            'Henüz tamamlanan randevusu yok. İlk randevudan sonra hizmetler '
-            've ödemeler burada listelenir.',
-            style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
-          )
-        else
-          for (final a in _allHistory ? rows : rows.take(_visibleHistory)) ...[
-            _HistoryRow(row: a, today: today, ownStaffId: ownStaffId),
-            const SizedBox(height: OmvilaBosluk.bosluk2),
-          ],
-        if (firstVisit) ..._notesSection(r, notes, title: 'Notlar'),
       ],
     );
   }
