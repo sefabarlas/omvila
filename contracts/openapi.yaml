@@ -172,14 +172,14 @@ paths:
                   summary: Kayıtlı numara; oturum açıldı
                   value:
                     result: SignedIn
-                    accessToken: eyJhbGciOiJFUzI1NiJ9.ornek.imza
+                    accessToken: erisim-jetonu-ornek
                     expiresInSeconds: 900
-                    refreshToken: rt_ornek_7K2X
+                    refreshToken: yenileme-jetonu-ornek
                 kayitGerekli:
                   summary: Kayıtlı olmayan numara; İşletmenizi oluşturun
                   value:
                     result: SignupRequired
-                    signupToken: st_ornek_9QW4
+                    signupToken: kayit-jetonu-ornek
         '400': { $ref: '#/components/responses/BadRequest' }
         '422': { $ref: '#/components/responses/Unprocessable' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
@@ -208,9 +208,9 @@ paths:
                 $ref: '#/components/schemas/ManageAuthResult'
               example:
                 result: SignedIn
-                accessToken: eyJhbGciOiJFUzI1NiJ9.ornek.imza
+                accessToken: erisim-jetonu-ornek
                 expiresInSeconds: 900
-                refreshToken: rt_ornek_7K2X
+                refreshToken: yenileme-jetonu-ornek
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 

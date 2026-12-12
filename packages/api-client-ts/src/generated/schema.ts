@@ -5096,13 +5096,43 @@ export interface components {
              * @description Rolün izinleri. Personel rolünde appointment.cancel ve appointment.deposit.mark yalnız markanın "Personele ek yetkiler"
              *     anahtarı açıkken yer alır (manageGetStaffPermissionSettings; T-162).
              * @example [
-             *       "settings.manage",
-             *       "service.manage",
-             *       "staff.manage",
              *       "calendar.view",
+             *       "calendar.view.all-staff",
+             *       "appointment.create",
+             *       "appointment.update",
+             *       "appointment.cancel",
+             *       "appointment.cancel.checkedin",
+             *       "appointment.approve",
+             *       "appointment.deposit.mark",
+             *       "appointment.checkin",
+             *       "appointment.complete",
              *       "customer.view",
+             *       "customer.phone.view",
+             *       "customer.edit",
+             *       "customer.merge",
+             *       "customer.import",
+             *       "customer.export",
+             *       "customer.kvkk",
+             *       "walkin.manage",
+             *       "waitlist.manage",
+             *       "payment.collect",
+             *       "cash.close",
+             *       "product.manage",
+             *       "stock.manage",
+             *       "package.sell",
              *       "report.view",
-             *       "timeoff.request"
+             *       "commission.view",
+             *       "loyalty.adjust",
+             *       "review.view",
+             *       "review.reply",
+             *       "service.manage",
+             *       "package.manage",
+             *       "staff.manage",
+             *       "timeoff.request",
+             *       "settings.manage",
+             *       "settings.payment",
+             *       "settings.roles",
+             *       "subscription.manage"
              *     ]
              */
             permissions: components["schemas"]["Permission"][];
@@ -5136,6 +5166,34 @@ export interface components {
              */
             readOnlyOn?: string | null;
         };
+        /**
+         * @example {
+         *       "completedCount": 1,
+         *       "totalCount": 5,
+         *       "steps": [
+         *         {
+         *           "key": "BusinessCreated",
+         *           "done": true
+         *         },
+         *         {
+         *           "key": "WorkingHours",
+         *           "done": false
+         *         },
+         *         {
+         *           "key": "Services",
+         *           "done": false
+         *         },
+         *         {
+         *           "key": "Staff",
+         *           "done": false
+         *         },
+         *         {
+         *           "key": "ShareBookingLink",
+         *           "done": false
+         *         }
+         *       ]
+         *     }
+         */
         OnboardingChecklist: {
             /** @example 1 */
             completedCount: number;
@@ -5471,7 +5529,8 @@ export interface components {
          *             }
          *           ]
          *         }
-         *       ]
+         *       ],
+         *       "version": "W/\"8812\""
          *     }
          */
         WeeklyHours: {
@@ -11684,9 +11743,9 @@ export interface operations {
                     /**
                      * @example {
                      *       "result": "SignedIn",
-                     *       "accessToken": "eyJhbGciOiJFUzI1NiJ9.ornek.imza",
+                     *       "accessToken": "erisim-jetonu-ornek",
                      *       "expiresInSeconds": 900,
-                     *       "refreshToken": "rt_ornek_7K2X"
+                     *       "refreshToken": "yenileme-jetonu-ornek"
                      *     }
                      */
                     "application/json": components["schemas"]["ManageAuthResult"];
@@ -14132,6 +14191,64 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "timeZone": "Europe/Istanbul",
+                     *       "date": "2026-11-25",
+                     *       "slots": [
+                     *         {
+                     *           "startUtc": "2026-11-25T11:00:00Z",
+                     *           "localTime": "14:00",
+                     *           "endLocalTime": "14:45",
+                     *           "period": "Afternoon",
+                     *           "items": [
+                     *             {
+                     *               "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01",
+                     *               "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *               "staffName": "Defne Kaya",
+                     *               "startUtc": "2026-11-25T11:00:00Z",
+                     *               "endUtc": "2026-11-25T11:45:00Z",
+                     *               "price": {
+                     *                 "amountMinor": 45000,
+                     *                 "currency": "TRY"
+                     *               }
+                     *             }
+                     *           ],
+                     *           "total": {
+                     *             "amountMinor": 45000,
+                     *             "currency": "TRY"
+                     *           }
+                     *         },
+                     *         {
+                     *           "startUtc": "2026-11-25T12:30:00Z",
+                     *           "localTime": "15:30",
+                     *           "endLocalTime": "16:15",
+                     *           "period": "Afternoon",
+                     *           "items": [
+                     *             {
+                     *               "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01",
+                     *               "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *               "staffName": "Defne Kaya",
+                     *               "startUtc": "2026-11-25T12:30:00Z",
+                     *               "endUtc": "2026-11-25T13:15:00Z",
+                     *               "price": {
+                     *                 "amountMinor": 45000,
+                     *                 "currency": "TRY"
+                     *               }
+                     *             }
+                     *           ],
+                     *           "total": {
+                     *             "amountMinor": 45000,
+                     *             "currency": "TRY"
+                     *           }
+                     *         }
+                     *       ],
+                     *       "unavailableTimes": [
+                     *         "14:30",
+                     *         "15:00"
+                     *       ]
+                     *     }
+                     */
                     "application/json": components["schemas"]["SlotSearchResult"];
                 };
             };
