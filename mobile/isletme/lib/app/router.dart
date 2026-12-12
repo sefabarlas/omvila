@@ -39,6 +39,7 @@ import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
+import 'package:omvila_isletme/features/waitlist/presentation/waitlist_screen.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
 
 /// Oturum ve izin durumuna göre yönlendirme. Bildirimden randevu
@@ -137,6 +138,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WorkingHoursScreen(),
       ),
       GoRoute(path: Routes.cash, builder: (_, _) => const CashScreen()),
+      GoRoute(path: Routes.waitlist, builder: (_, _) => const WaitlistScreen()),
       GoRoute(path: Routes.services, builder: (_, _) => const ServicesScreen()),
       GoRoute(path: Routes.staff, builder: (_, _) => const StaffScreen()),
       GoRoute(path: Routes.staffNew, builder: (_, _) => const StaffNewScreen()),
