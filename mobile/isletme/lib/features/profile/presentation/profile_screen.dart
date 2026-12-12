@@ -52,6 +52,7 @@ class ProfileScreen extends ConsumerWidget {
     final canManage = session.can('settings.manage');
     final canManageServices = session.can('service.manage');
     final canManageStaff = session.can('staff.manage');
+    final canPayment = session.can('settings.payment');
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
@@ -119,6 +120,19 @@ class ProfileScreen extends ConsumerWidget {
                       subtitle: 'Ekip, roller ve izinler',
                       onTap: () => context.push(Routes.staff),
                     ),
+                  if (canPayment)
+                    MenuItem(
+                      icon: LucideIcons.banknote,
+                      title: 'Kapora ve IBAN',
+                      subtitle: 'Havale bilgisi ve kurallar',
+                      onTap: () => context.push(Routes.depositAccount),
+                    ),
+                  MenuItem(
+                    icon: LucideIcons.calendarCheck,
+                    title: 'Randevu kuralları',
+                    subtitle: 'Onay, iptal, gelmedi',
+                    onTap: () => context.push(Routes.bookingRules),
+                  ),
                 ],
               ),
             ],

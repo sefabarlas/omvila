@@ -18,10 +18,13 @@ import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/setup/data/business_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
+import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
 import 'package:omvila_isletme/features/setup/data/time_off.dart';
+import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
@@ -614,6 +617,28 @@ void main() {
     ...base(),
     staffDetailProvider(teamIds.mert).overrideWith((ref) => mertData()),
   ];
+
+  final rules = BrandSettings.fromJson(brandSettingsJson());
+
+  screenGoldenTest(
+    'Randevu kuralları',
+    fileName: 'randevu_kurallari',
+    overrides: [...base(), brandSettingsProvider.overrideWith((ref) => rules)],
+    builder: (_) => const BookingRulesScreen(),
+  );
+
+  screenGoldenTest(
+    'Kapora ve IBAN',
+    fileName: 'kapora_iban',
+    overrides: [
+      ...base(),
+      depositDataProvider.overrideWith(
+        (ref) =>
+            (account: BankAccount.fromJson(bankAccountJson()), settings: rules),
+      ),
+    ],
+    builder: (_) => const DepositAccountScreen(),
+  );
 
   screenGoldenTest(
     'Personel detayı',

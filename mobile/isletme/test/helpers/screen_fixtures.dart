@@ -853,3 +853,18 @@ Map<String, Object?> mertCalendarJson() => {
     ),
   ],
 };
+
+/// Kapora hesabı: tanımlı (maskeli IBAN) veya tanımsız (varsayılanlar).
+Map<String, Object?> bankAccountJson({bool configured = true}) => {
+  'configured': configured,
+  'isActive': configured,
+  if (configured) ...{
+    'accountHolderName': 'Defne Kaya',
+    'bankName': 'Ziraat Bankası',
+    'ibanMasked': 'TR29 •••• 6789 01',
+    'ibanLast4': '8901',
+  },
+  'transferCodePrefix': 'OMV',
+  'transferWindowMinutes': 120,
+  'version': configured ? 'W/"5521"' : 'W/"0"',
+};
