@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -187,6 +188,7 @@ class SurfaceCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(OmvilaBosluk.bosluk4),
     this.color,
+    this.onTap,
     super.key,
   });
 
@@ -198,6 +200,9 @@ class SurfaceCard extends StatelessWidget {
 
   /// Zemin (varsayılan yükseltilmiş yüzey).
   final Color? color;
+
+  /// Dokunma (Hizmetler satırı).
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -212,7 +217,11 @@ class SurfaceCard extends StatelessWidget {
       child: Material(
         color: color ?? r.zeminYukseltilmis,
         borderRadius: radius,
-        child: Padding(padding: padding, child: child),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Padding(padding: padding, child: child),
+        ),
       ),
     );
   }
@@ -559,4 +568,217 @@ class _DashedBorderPainter extends CustomPainter {
       old.color != color ||
       old.background != background ||
       old.radius != radius;
+}
+
+/// Satır içi bağlantı ("Zaten hesabınız var mı? Giriş yapın"); büyük yazıda
+/// cümle gibi kırılır.
+class LinkLine extends StatefulWidget {
+  /// Satır.
+  const new({
+    required this.lead,
+    required this.link,
+    required this.onTap,
+    super.key,
+  });
+
+  /// Bağlantıdan önceki metin.
+  final String lead;
+
+  /// Bağlantı metni.
+  final String link;
+
+  /// Dokununca.
+  final VoidCallback onTap;
+
+  @override
+  State<LinkLine> createState() => _LinkLineState();
+}
+
+class _LinkLineState extends State<LinkLine> {
+  late final _recognizer = TapGestureRecognizer()..onTap = () => widget.onTap();
+
+  @override
+  void dispose() {
+    _recognizer.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: OmvilaBosluk.bosluk2),
+      child: Text.rich(
+        TextSpan(
+          style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+          children: [
+            TextSpan(text: widget.lead),
+            TextSpan(
+              text: widget.link,
+              recognizer: _recognizer,
+              style: TextStyle(
+                color: r.metinMarka,
+                fontWeight: FontWeight.w700,
+                decoration: TextDecoration.underline,
+              ),
+            ),
+          ],
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+/// Menü satırı (Profil, Ayarlar): ikon kutusu, başlık, açıklama, chevron.
+@immutable
+class MenuItem {
+  /// Satır.
+  const new({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  /// İkon.
+  final IconData icon;
+
+  /// "İşletme bilgileri".
+  final String title;
+
+  /// "Ad, tür, adres".
+  final String subtitle;
+
+  /// Dokununca.
+  final VoidCallback onTap;
+}
+
+/// Beyaz kartta alt alta menü satırları; aralarında ince çizgi.
+class MenuGroup extends StatelessWidget {
+  /// Grup.
+  const new({required this.items, super.key});
+
+  /// Satırlar.
+  final List<MenuItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return SurfaceCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (final (index, item) in items.indexed) ...[
+            if (index > 0) Divider(height: 1, color: r.cizgi),
+            InkWell(
+              onTap: item.onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: OmvilaBosluk.bosluk4,
+                  vertical: OmvilaBosluk.bosluk3,
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 38,
+                      height: 38,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: r.zeminIkincil,
+                        borderRadius: BorderRadius.circular(OmvilaKose.koseSm),
+                      ),
+                      child: Icon(item.icon, size: 18, color: r.metin),
+                    ),
+                    const SizedBox(width: OmvilaBosluk.bosluk3),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.title,
+                            style: OmvilaYazi.govdeGuclu.copyWith(
+                              color: r.metin,
+                            ),
+                          ),
+                          Text(
+                            item.subtitle,
+                            style: OmvilaYazi.aciklama.copyWith(
+                              color: r.metinIkincil,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(LucideIcons.chevronRight, size: 18, color: r.metin),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Kapat butonlu tam ekran başlığı (HizmetSablon, HizmetEkle): sol üstte
+/// "Kapat", altında büyük başlık.
+class CloseTitle extends StatelessWidget {
+  /// Başlık.
+  const new(this.title, {super.key});
+
+  /// Başlık metni.
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        IconButton(
+          tooltip: 'Kapat',
+          onPressed: () => Navigator.of(context).maybePop(),
+          style: IconButton.styleFrom(
+            backgroundColor: r.zeminIkincil,
+            foregroundColor: r.metin,
+          ),
+          icon: const Icon(LucideIcons.x, size: 20),
+        ),
+        const SizedBox(height: OmvilaBosluk.bosluk2),
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: OmvilaYazi.baslik1.copyWith(color: r.metin),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Para alanının "₺" öneki (HizmetSablon, HizmetEkle); alan boşken de görünür.
+InputDecoration moneyDecoration(
+  BuildContext context, {
+  String? hintText,
+  String? helperText,
+  String? errorText,
+}) {
+  final r = context.omvilaRenkler;
+  return InputDecoration(
+    hintText: hintText,
+    helperText: helperText,
+    errorText: errorText,
+    errorMaxLines: 3,
+    prefixIcon: Padding(
+      padding: const EdgeInsets.only(
+        left: OmvilaBosluk.bosluk3,
+        right: OmvilaBosluk.bosluk2,
+      ),
+      child: Text('₺', style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin)),
+    ),
+    prefixIconConstraints: const BoxConstraints(),
+  );
 }

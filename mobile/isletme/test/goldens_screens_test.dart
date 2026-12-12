@@ -11,11 +11,23 @@ import 'package:omvila_isletme/features/new_appointment/data/booking_repository.
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/notifications/presentation/notifications_screen.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
+import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
+import 'package:omvila_isletme/features/setup/data/business_repository.dart';
+import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
+import 'package:omvila_isletme/features/setup/data/services_repository.dart';
+import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart';
+import 'package:omvila_isletme/features/setup/presentation/stage_sheet.dart';
+import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
+import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_sheets.dart';
@@ -232,6 +244,223 @@ void main() {
       ),
     ],
     builder: (_) => const AppShell(location: '/profil', child: ProfileScreen()),
+  );
+
+  screenGoldenTest(
+    'Primim',
+    fileName: 'primim',
+    overrides: [
+      ...base(),
+      myCommissionProvider.overrideWith(
+        (ref) => MyCommissionSummary.fromJson(commissionJson()),
+      ),
+    ],
+    builder: (_) => const CommissionScreen(),
+  );
+
+  screenGoldenTest(
+    'İşletme bilgileri',
+    fileName: 'isletme_bilgileri',
+    overrides: [
+      ...base(),
+      businessInfoProvider.overrideWith(
+        (ref) => (
+          brand: Brand.fromJson(brandJson()),
+          branch: Branch.fromJson(branchJson()),
+        ),
+      ),
+    ],
+    builder: (_) => const BusinessInfoScreen(),
+  );
+
+  screenGoldenTest(
+    'Çalışma saatleri',
+    fileName: 'calisma_saatleri',
+    overrides: [
+      ...base(),
+      hoursProvider.overrideWith(
+        (ref) => (
+          branch: Branch.fromJson(branchJson()),
+          hours: WeeklyHours.fromJson(weeklyHoursJson()),
+          overrides: [
+            for (final o in overridesJson()['items']! as List)
+              WorkingHoursOverride.fromJson(o as Map<String, Object?>),
+          ],
+        ),
+      ),
+    ],
+    builder: (_) => const WorkingHoursScreen(),
+  );
+
+  screenGoldenTest(
+    'Özel gün ekle',
+    fileName: 'ozel_gun_ekle',
+    overrides: base(),
+    builder: (context) {
+      final r = context.omvilaRenkler;
+      return ColoredBox(
+        color: r.ustKatman,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Material(
+            color: r.zeminYukseltilmis,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(OmvilaKose.koseXl),
+              ),
+            ),
+            child: const SheetBody(
+              child: SpecialDaySheet(branchId: branchId, today: '2027-01-01'),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+
+  ServicesData services({bool empty = false}) => (
+    branchName: 'Kadıköy',
+    services: empty
+        ? const <Service>[]
+        : [
+            for (final j in catalogServicesJson()['items']! as List)
+              Service.fromJson(j as Map<String, Object?>),
+          ],
+    categories: [
+      for (final j in categoriesJson()['items']! as List)
+        ServiceCategory.fromJson(j as Map<String, Object?>),
+    ],
+  );
+
+  screenGoldenTest(
+    'Hizmetler',
+    fileName: 'hizmetler',
+    overrides: [
+      ...base(),
+      catalogServicesProvider.overrideWith((ref) => services()),
+    ],
+    builder: (_) => const ServicesScreen(),
+  );
+
+  screenGoldenTest(
+    'Hizmetler boş',
+    fileName: 'hizmetler_bos',
+    overrides: [
+      ...base(),
+      catalogServicesProvider.overrideWith((ref) => services(empty: true)),
+      brandIndustryProvider.overrideWith((ref) => IndustryCode.hairSalon),
+    ],
+    builder: (_) => const ServicesScreen(),
+  );
+
+  screenGoldenTest(
+    'Hazır liste',
+    fileName: 'hizmet_sablon',
+    overrides: [
+      ...base(),
+      templatesProvider.overrideWith(
+        (ref) => (
+          industry: IndustryCode.hairSalon,
+          items: [
+            for (final j in templatesJson()['items']! as List)
+              ServiceTemplate.fromJson(j as Map<String, Object?>),
+          ],
+        ),
+      ),
+    ],
+    builder: (_) => const ServiceTemplatesScreen(),
+  );
+
+  final balyaj = Service.fromJson({
+    ...(catalogServicesJson()['items']! as List)[3] as Map<String, Object?>,
+    'durationMinutes': 120,
+    'description': 'Uzunluğa göre değişir, prova dahil',
+    'staffIds': [defneId, zeynepId],
+    'stages': [
+      {'name': 'Uygulama', 'durationMinutes': 45, 'staffBusy': true},
+      {'name': 'Bekleme', 'durationMinutes': 40, 'staffBusy': false},
+      {'name': 'Yıkama ve fön', 'durationMinutes': 35, 'staffBusy': true},
+    ],
+  });
+
+  screenGoldenTest(
+    'Hizmeti düzenle',
+    fileName: 'hizmet_ekle',
+    overrides: [
+      ...base(),
+      serviceFormProvider(balyaj.id).overrideWith(
+        (ref) => (
+          branchId: branchId,
+          branchName: 'Kadıköy',
+          categories: services().categories,
+          staff: [
+            for (final j in staffJson()['items']! as List)
+              StaffSummary.fromJson(j as Map<String, Object?>),
+          ],
+          depositAvailable: true,
+          transferWindowMinutes: 120,
+          resolved: balyaj,
+          base: balyaj,
+        ),
+      ),
+    ],
+    builder: (_) => ServiceEditScreen(serviceId: balyaj.id),
+  );
+
+  screenGoldenTest(
+    'Aşama ekle',
+    fileName: 'asama_ekle',
+    overrides: base(),
+    builder: (context) {
+      final r = context.omvilaRenkler;
+      return ColoredBox(
+        color: r.ustKatman,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Material(
+            color: r.zeminYukseltilmis,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(OmvilaKose.koseXl),
+              ),
+            ),
+            child: SheetBody(
+              child: StageSheet(
+                initial: ServiceStage(
+                  name: 'Bekleme',
+                  durationMinutes: 40,
+                  staffBusy: false,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+
+  screenGoldenTest(
+    'Kategori ekle',
+    fileName: 'kategori_ekle',
+    overrides: base(),
+    builder: (context) {
+      final r = context.omvilaRenkler;
+      return ColoredBox(
+        color: r.ustKatman,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Material(
+            color: r.zeminYukseltilmis,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(OmvilaKose.koseXl),
+              ),
+            ),
+            child: const SheetBody(child: CategorySheet()),
+          ),
+        ),
+      );
+    },
   );
 
   screenGoldenTest(
