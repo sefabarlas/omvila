@@ -12,6 +12,8 @@ import type { NotificationSettingsFakeOptions } from './fake-notification-settin
 import { createQueuesFake } from './fake-queues';
 import type { QueuesFakeOptions } from './fake-queues';
 import { createGiftVouchersFake } from './fake-gift-vouchers';
+import { createProductsFake } from './fake-products';
+import type { ProductsFakeOptions } from './fake-products';
 import type { GiftVouchersFakeOptions } from './fake-gift-vouchers';
 import { createLoyaltyFake } from './fake-loyalty';
 import type { LoyaltyFakeOptions } from './fake-loyalty';
@@ -59,6 +61,8 @@ export const ownerPermissions = [
   'customer.kvkk',
   'package.sell',
   'package.manage',
+  'product.manage',
+  'stock.manage',
   'loyalty.adjust',
   'settings.roles',
   'subscription.manage',
@@ -155,6 +159,7 @@ export interface FakeApiOptions {
   loyalty?: LoyaltyFakeOptions;
   /** Hediye çekleri (liste, satış, ayrıntı, kodla arama, iptal). */
   giftVouchers?: GiftVouchersFakeOptions;
+  products?: ProductsFakeOptions;
   /** Genel bakış, raporlar ve Primim uçları. */
   reports?: ReportsFakeOptions;
   /** Kullanıcılar ve roller, KVKK ayarları, veri dışa aktarma, Google Takvim. */
@@ -470,6 +475,7 @@ export function fakeFetch({
   packages = {},
   loyalty = {},
   giftVouchers = {},
+  products = {},
   reports = {},
   access = {},
   subscription = {},
@@ -493,6 +499,7 @@ export function fakeFetch({
   const packagesFake = createPackagesFake(session, packages);
   const loyaltyFake = createLoyaltyFake(session, loyalty);
   const giftVouchersFake = createGiftVouchersFake(session, giftVouchers);
+  const productsFake = createProductsFake(session, products);
   const calendarFake = createCalendarFake(session, calendar);
   const customersFake = createCustomersFake(session, customers);
   const notificationsFake = createNotificationsFake(notifications);
@@ -546,6 +553,11 @@ export function fakeFetch({
     const loyaltyResponse = await loyaltyFake(request);
     if (loyaltyResponse) {
       return loyaltyResponse;
+    }
+
+    const productsResponse = await productsFake(request);
+    if (productsResponse) {
+      return productsResponse;
     }
 
     const giftVouchersResponse = await giftVouchersFake(request);
