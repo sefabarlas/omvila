@@ -81,5 +81,5 @@ Tasarlanacak (`design/ekranlar/isletme-uygulamasi/`, açık + koyu). Adlar tasla
 2. ✅ Tasarım, Parça 1: işletme uygulaması tuvali ve `design/ekranlar/isletme-uygulamasi/` (açık + koyu), envanter, `mobile/isletme/AGENTS.md` ekran listesi.
 3. Uygulama, Parça 1: kayıt ve kurulum kartı (1, 2) → İşletme bilgileri, saatler, özel günler → Hizmetler → Personel → Rezervasyon sayfası, Kapora ve IBAN, Randevu kuralları (3, 4). Her biri ayrı PR (< 400 satır üretim kodu).
 4. Tasarım ve uygulama, Parça 2 (5–8).
-5. Tasarım ve uygulama, Parça 3, panelde webde kalan sayfaların 375 px kontrolü (9).
+5. Tasarım ve uygulama, Parça 3, panelde webde kalan sayfaların 375 px kontrolü (9). 375 px: ✅ panelin telefon kırılımı (599 px ve altı: kenar menü çekmecede, üst bar eylemleri alt satırda, tablolar kutusunda kayar; `design/ekranlar/salon-paneli/Telefon*`). Denetim `web/salon-panel/e2e/telefon.e2e.ts`: Müşteriler (CSV), müşteri kartı (birleştir, KVKK silme), KVKK ve veri, Roller, Şubeler (şube ekle), Personel (Google Takvim; bağlantı Personel'deki kendi kaydınızdadır, Profil'de değil).
 6. Karşılaştırma kaydı ve uçtan uca test (10, 11).

@@ -21,7 +21,7 @@ src/
 Rota adları Türkçe URL'dir (`/takvim`, `/musteriler`, `/ayarlar/kapora`), bileşen ve kod adları İngilizce.
 
 ## Panel özel kuralları
-- **Düzen:** kenar menü 248 px (1280 px altında 64 px; tasarımın tablet kırılımları 1199 → 72 px ikon şeridi, 899 → tek sütun bölümler). Üst bar 56 px. Her sayfada üst barda tek `primary` eylem.
+- **Düzen:** kenar menü 248 px (1280 px altında 64 px; tasarımın tablet kırılımları 1199 → 72 px ikon şeridi, 899 → tek sütun bölümler; telefon 599 → kenar menü gizlenir, 56 px petrol şeritteki Menü düğmesi onu çekmecede açar, üst bar eylemleri alt satıra sarılır, `salon-paneli/Telefon*`). Telefon kırılımı yalnız İşletme uygulamasının "salon panelinden yapılır" dediği sayfalar için denetlenir (`e2e/telefon.e2e.ts`, Dilim 10 kriter 9). Üst bar 56 px. Her sayfada üst barda tek `primary` eylem.
 - **Menü ve butonlar izinle:** `useSession().can('appointment.approve')`. İzin listesi `GET /manage/session`'dan. Personel rolünde menü: Takvimim, Müşteriler, Kapıda sıra, Primim.
 - **Takvim:** kendi bileşenimiz (`ui-web/calendar`): 1 saat = 64 px, 15 dk = 16 px; blok rengi durumu anlatır (`durum-*` tokenları), personel rengi yalnız kolon başlığı avatar halkasında. Bekleme dilimi blok içinde taralı "Bekleme · müsait" şeridi. Şu anki saat mercan çizgi. Boş alana tıklama → o saatte yeni randevu. Bloğa tıklama → sağ yan panel.
 - **Saat dilimi:** takvim şubenin `timeZone`'u ile çizilir; tarayıcı saat dilimi kullanılmaz.
@@ -41,4 +41,4 @@ pnpm --filter @omvila/salon-panel e2e          # Playwright, Prism mock'a karş�
 ```
 
 ## Ekran tamamlandı sayılmaz, eğer
-Açık ve koyu temada tasarım görüntüsüyle yan yana karşılaştırılmadıysa; boş, yükleniyor ve hata hâlleri yoksa; 1199/899 px kırılımları denenmediyse; rolü olmayan kullanıcıda gizlenmiyorsa.
+Açık ve koyu temada tasarım görüntüsüyle yan yana karşılaştırılmadıysa; boş, yükleniyor ve hata hâlleri yoksa; 1199/899 px kırılımları (telefon kırılımı kapsamındaki sayfalarda 375 px) denenmediyse; rolü olmayan kullanıcıda gizlenmiyorsa.
