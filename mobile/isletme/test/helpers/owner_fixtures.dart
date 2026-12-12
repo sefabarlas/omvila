@@ -191,3 +191,64 @@ Map<String, Object?> invoicesJson() => {
   ],
   'nextCursor': null,
 };
+
+/// Raporlar özeti (manageGetReportOverview): 23–25 Kasım; boşsa hepsi 0.
+Map<String, Object?> reportOverviewJson({bool empty = false}) {
+  Map<String, Object?> try_(int minor) => {
+    'amountMinor': minor,
+    'currency': 'TRY',
+  };
+  return {
+    'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+    'timeZone': 'Europe/Istanbul',
+    'from': '2026-11-23',
+    'to': '2026-11-25',
+    'earnedRevenue': try_(empty ? 0 : 6120000),
+    'completedAppointmentCount': empty ? 0 : 118,
+    'earnedRevenueChangePercent': empty ? null : 9.2,
+    'collections': try_(empty ? 0 : 6795000),
+    'noShow': {
+      'count': empty ? 0 : 5,
+      'percent': empty ? null : 4,
+      'lostRevenue': try_(empty ? 0 : 215000),
+    },
+    'online': {
+      'appointmentCount': empty ? 0 : 54,
+      'percent': empty ? null : 46,
+    },
+    'dailyCollections': [
+      for (final (day, minor, closed) in [
+        ('2026-11-23', 0, true),
+        ('2026-11-24', 1120000, false),
+        ('2026-11-25', 980000, false),
+      ])
+        {'date': day, 'amountMinor': empty ? 0 : minor, 'isClosed': closed},
+    ],
+    'currency': 'TRY',
+  };
+}
+
+/// Personel ve prim (manageGetCommissionReport).
+Map<String, Object?> commissionReportJson() => {
+  'branchId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01',
+  'from': '2026-11-23',
+  'to': '2026-11-25',
+  'currency': 'TRY',
+  'totalCommissionMinor': 934100,
+  'items': [
+    for (final (name, count, revenue, percent, total) in [
+      ('Defne Kaya', 38, 2430000, 24, 583200),
+      ('Mert Demir', 31, 1595000, 22, 350900),
+    ])
+      {
+        'staffId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7$count',
+        'staffName': name,
+        'appointmentCount': count,
+        'serviceRevenueMinor': revenue,
+        'serviceCommissionPercent': percent,
+        'serviceCommissionMinor': total,
+        'saleCommissionMinor': 0,
+        'totalCommissionMinor': total,
+      },
+  ],
+};

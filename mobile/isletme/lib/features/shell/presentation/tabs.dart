@@ -120,6 +120,9 @@ abstract final class Routes {
   /// Personele ek yetkiler (PersonelYetkileri).
   static const staffPermissions = '/profil/personel-yetkileri';
 
+  /// Raporlar ve prim (Raporlar).
+  static const reports = '/profil/raporlar';
+
   /// Abonelik ve fatura (Abonelik).
   static const subscription = '/profil/abonelik';
 

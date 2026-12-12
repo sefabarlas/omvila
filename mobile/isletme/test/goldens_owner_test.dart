@@ -7,11 +7,13 @@ import 'package:omvila_isletme/features/notifications/data/notification_reposito
 import 'package:omvila_isletme/features/owner/data/billing_repository.dart';
 import 'package:omvila_isletme/features/owner/data/loyalty_repository.dart';
 import 'package:omvila_isletme/features/owner/data/owner_settings_repository.dart';
+import 'package:omvila_isletme/features/owner/data/reports_repository.dart';
 import 'package:omvila_isletme/features/owner/data/subscription_repository.dart';
 import 'package:omvila_isletme/features/owner/presentation/credit_sheets.dart';
 import 'package:omvila_isletme/features/owner/presentation/customer_notifications_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/loyalty_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/panel_sheet.dart';
+import 'package:omvila_isletme/features/owner/presentation/reports_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/sms_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/staff_permissions_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/subscription_screen.dart';
@@ -185,4 +187,22 @@ void main() {
     ],
     builder: (_) => const SubscriptionScreen(),
   );
+
+  ReportData report({required bool empty}) => (
+    branchName: 'Kadıköy',
+    overview: ReportOverview.fromJson(reportOverviewJson(empty: empty)),
+    commissions: CommissionReport.fromJson(commissionReportJson()),
+  );
+
+  for (final (name, empty) in [('raporlar', false), ('raporlar_bos', true)]) {
+    screenGoldenTest(
+      'Raporlar ve prim ($name)',
+      fileName: name,
+      overrides: [
+        ...base(),
+        reportProvider.overrideWith((ref, _) => report(empty: empty)),
+      ],
+      builder: (_) => const ReportsScreen(),
+    );
+  }
 }
