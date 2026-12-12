@@ -73,6 +73,15 @@ internal sealed class ProductStockMovement
         return Create(ids, brandId, productId, branchId, kind, delta, userId, now, note: cleaned);
     }
 
+    /// <summary>Satış satırının stoktan düşümü.</summary>
+    public static ProductStockMovement Sold(IIdGenerator ids, Guid brandId, ProductSale sale, ProductSaleLine line, Guid? userId, Instant now) =>
+        Create(ids, brandId, line.ProductId, sale.BranchId, ProductStockMovementKind.Sold, -line.Quantity, userId, now, sale.Id, line.Id);
+
+    /// <summary>İadede "Stoka geri ekle".</summary>
+    public static ProductStockMovement Returned(
+        IIdGenerator ids, Guid brandId, ProductSale sale, ProductSaleLine line, int quantity, Guid? userId, Instant now) =>
+        Create(ids, brandId, line.ProductId, sale.BranchId, ProductStockMovementKind.Returned, quantity, userId, now, sale.Id, line.Id);
+
     /// <summary>Sayım düzeltmesi: sayılan − beklenen.</summary>
     public static ProductStockMovement Counted(
         IIdGenerator ids, Guid brandId, Guid productId, Guid branchId, Guid stockCountId, int delta, Guid? userId, Instant now)
