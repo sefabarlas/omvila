@@ -69,3 +69,77 @@ Map<String, Object?> notificationSettingsJson() => {
   ],
   'version': 'W/"9"',
 };
+
+/// Orta paket.
+const ortaPackageId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a02';
+
+/// SMS ve kontör (manageGetSmsOverview).
+Map<String, Object?> smsOverviewJson({String status = 'Approved'}) => {
+  'creditBalance': 1240,
+  'estimatedDaysLeft': 18,
+  'lowCreditThreshold': 200,
+  'isLow': false,
+  'sentThisMonth': {
+    'month': '2026-11-01',
+    'smsCount': 862,
+    'creditsUsed': 862,
+    'notificationCount': 1904,
+  },
+  'sender': {
+    'name': 'KUAFORALYA',
+    'status': status,
+    'effectiveName': status == 'Approved' ? 'KUAFORALYA' : 'OMVILA',
+    'submittedUtc': '2026-11-02T08:00:00Z',
+    'decidedUtc': null,
+    'rejectionReason': null,
+  },
+};
+
+/// Kontör paketleri; fiyat S-14'e kadar tanımsız.
+Map<String, Object?> creditPackagesJson() => {
+  'items': [
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01',
+      'code': 'small',
+      'name': 'Başlangıç',
+      'credits': 1000,
+      'price': null,
+    },
+    {
+      'id': ortaPackageId,
+      'code': 'medium',
+      'name': 'Orta',
+      'credits': 5000,
+      'price': null,
+    },
+    {
+      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a03',
+      'code': 'large',
+      'name': 'Büyük',
+      'credits': 20000,
+      'price': null,
+    },
+  ],
+};
+
+/// Kontör havale bilgisi; OMVILA hesabı ve fiyat tanımsız (S-14).
+Map<String, Object?> creditInstructionsJson() => {
+  'creditPackageId': ortaPackageId,
+  'credits': 5000,
+  'amount': null,
+  'transferCode': 'KNT-KD-1125',
+  'omvilaBankAccount': null,
+};
+
+/// Havale bildirimi yanıtı (manageNotifyTransfer).
+Map<String, Object?> paymentNoticeJson({String purpose = 'Credits'}) => {
+  'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01',
+  'purpose': purpose,
+  'transferCode': purpose == 'Credits' ? 'KNT-KD-1125' : 'ABN-KD-1125',
+  'expectedAmount': null,
+  'credits': purpose == 'Credits' ? 5000 : null,
+  'senderName': 'Defne Kaya',
+  'hasReceipt': false,
+  'status': 'Pending',
+  'notifiedUtc': '2026-11-25T09:10:00Z',
+};

@@ -213,6 +213,13 @@ class ProfileScreen extends ConsumerWidget {
               items: [
                 if (canManage)
                   MenuItem(
+                    icon: LucideIcons.messageSquare,
+                    title: 'SMS ve kontör',
+                    subtitle: 'Kontör, gönderen adı',
+                    onTap: () => context.push(Routes.sms),
+                  ),
+                if (canManage)
+                  MenuItem(
                     icon: LucideIcons.bellRing,
                     title: 'Müşteri bildirimleri',
                     subtitle: 'Hatırlatma, değerlendirme, şablonlar',
