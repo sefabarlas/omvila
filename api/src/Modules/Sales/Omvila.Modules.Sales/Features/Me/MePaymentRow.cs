@@ -18,4 +18,5 @@ internal sealed record MePaymentRow(
     Instant? AppointmentStartUtc,
     IReadOnlyList<string>? ServiceNames,
     string? PackageName,
-    int? PackageSessionCount);
+    int? PackageSessionCount,
+    string? ProductSummary = null);

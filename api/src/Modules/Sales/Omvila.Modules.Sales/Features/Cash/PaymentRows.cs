@@ -51,7 +51,43 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
         var sold = packages.ToDictionary(
             c => c.Id, c => c with { SellerName = c.SoldByStaffId is { } s && sellers.TryGetValue(s, out var card) ? card.FullName : null });
         var vouchers = await VouchersAsync(brandId, payments, ct);
-        return [.. payments.Select(p => Row(p, recordedAfterDayClose(p), withDeposit, contexts, names, sold, vouchers))];
+        var products = await ProductSalesAsync(brandId, payments, ct);
+        return [.. payments.Select(p =>
+        {
+            var row = Row(p, recordedAfterDayClose(p), withDeposit, contexts, names, sold, vouchers);
+            if (ProductAllocation(p) is not { } share)
+            {
+                return row;
+            }
+
+            var sale = products.TryGetValue(share.TargetId, out var found) ? found : default;
+            return row with
+            {
+                ProductSaleId = share.TargetId,
+                ProductSummary = sale.Summary,
+                ProductAmount = new Money(share.AmountMinor, row.Amount.Currency),
+                StaffName = string.Equals(row.Purpose, nameof(AllocationTargetType.ProductSale), StringComparison.Ordinal) ? sale.SellerName : row.StaffName,
+            };
+        })];
+    }
+
+    /// <summary>Ürün satışları (C3): satır özeti ("Onarıcı şampuan ×2") ve satan personel; anahtar satış kimliği.</summary>
+    private async Task<Dictionary<Guid, (string Summary, string? SellerName)>> ProductSalesAsync(
+        Guid brandId, IReadOnlyList<Payment> payments, CancellationToken ct)
+    {
+        var saleIds = payments.Select(ProductAllocation).Where(a => a is not null).Select(a => a!.TargetId).Distinct().ToList();
+        if (saleIds.Count == 0)
+        {
+            return [];
+        }
+
+        var sales = await db.ProductSales.AsNoTracking().Include(s => s.Lines).Where(s => s.BrandId == brandId && saleIds.Contains(s.Id)).ToListAsync(ct);
+        var sellers = await tenants.GetStaffCardsAsync(
+            brandId, [.. sales.Where(s => s.SellerStaffId is not null).Select(s => s.SellerStaffId!.Value).Distinct()], ct);
+        return sales.ToDictionary(
+            s => s.Id,
+            s => (string.Join(", ", s.Lines.OrderBy(l => l.Id).Select(l => $"{l.NameSnapshot} ×{l.Quantity}")),
+                s.SellerStaffId is { } id && sellers.TryGetValue(id, out var card) ? card.FullName : (string?)null));
     }
 
     /// <summary>
@@ -78,8 +114,15 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
             .ToDictionary(x => x.Key, x => (x.Value, codes[x.Value]));
     }
 
-    /// <summary>v1'de bir tahsilat tek hedefe tahsis edilir; tahsissiz kayıt hedefsizdir.</summary>
-    private static PaymentAllocation? Target(Payment p) => p.Allocations.OrderBy(a => a.Id).FirstOrDefault();
+    /// <summary>
+    /// Tahsilatın asıl hedefi: randevu tahsisi varsa o (tamamlamada ürün de satılırsa ödeme randevuya ve ürün satışına birlikte tahsis edilir;
+    /// C3), yoksa ilk tahsis; tahsissiz kayıt hedefsizdir.
+    /// </summary>
+    private static PaymentAllocation? Target(Payment p) =>
+        p.Allocations.FirstOrDefault(a => a.TargetType == AllocationTargetType.Appointment) ?? p.Allocations.OrderBy(a => a.Id).FirstOrDefault();
+
+    /// <summary>Ürün satışına tahsis edilen pay (C3).</summary>
+    private static PaymentAllocation? ProductAllocation(Payment p) => p.Allocations.FirstOrDefault(a => a.TargetType == AllocationTargetType.ProductSale);
 
     private static CashPaymentView Row(
         Payment p,
@@ -112,8 +155,9 @@ internal sealed class PaymentRows(SalesDbContext db, ICustomerDirectory customer
             p.PaidUtc,
             null,
             p.Reference,
-            isPackage ? nameof(AllocationTargetType.CustomerPackage)
-                : isVoucherSale ? nameof(AllocationTargetType.GiftVoucher) : nameof(AllocationTargetType.Appointment),
+            target is { TargetType: AllocationTargetType.CustomerPackage or AllocationTargetType.GiftVoucher or AllocationTargetType.ProductSale }
+                ? target.TargetType.ToString()
+                : nameof(AllocationTargetType.Appointment),
             customer,
             appointmentId,
             context?.StartUtc,

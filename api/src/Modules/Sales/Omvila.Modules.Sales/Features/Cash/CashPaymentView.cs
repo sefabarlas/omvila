@@ -27,4 +27,7 @@ internal sealed record CashPaymentView(
     int? PackageSessionCount,
     bool RecordedAfterDayClose,
     Guid? GiftVoucherId,
-    string? GiftVoucherCode);
+    string? GiftVoucherCode,
+    Guid? ProductSaleId = null,
+    string? ProductSummary = null,
+    Money? ProductAmount = null);

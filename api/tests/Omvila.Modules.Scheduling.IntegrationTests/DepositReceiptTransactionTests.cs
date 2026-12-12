@@ -49,7 +49,7 @@ public sealed class DepositReceiptTransactionTests(PostgresFixture db) : IAsyncL
         });
         _data = await AvailabilityData.SeedAsync(db, _services, Ct);
         await using var connection = await db.OpenMigratorConnectionAsync(Ct);
-        await using var command = new NpgsqlCommand("TRUNCATE infra.outbox_events CASCADE; TRUNCATE sales.payment_allocations, sales.payments;", connection);
+        await using var command = new NpgsqlCommand("TRUNCATE infra.outbox_events CASCADE; TRUNCATE sales.payment_allocations, sales.product_return_refunds, sales.payments;", connection);
         await command.ExecuteNonQueryAsync(Ct);
     }
 
