@@ -215,4 +215,13 @@ public static class PlatformDefaults
 
     /// <summary>sureler-ve-ayarlar.md § Hediye çeki: MaxGiftVoucherRedemptions 2 (bir randevuda en çok çek; C4).</summary>
     public const int MaxGiftVoucherRedemptions = 2;
+
+    /// <summary>sureler-ve-ayarlar.md § Ürün satışı ve stok: ProductDefaultLowStockThreshold 3 (ürün eklerken azalma eşiği; C3).</summary>
+    public const int ProductDefaultLowStockThreshold = 3;
+
+    /// <summary>sureler-ve-ayarlar.md § Ürün satışı ve stok: ProductMaxLineQuantity 99 (bir satış satırında en çok adet; C3).</summary>
+    public const int ProductMaxLineQuantity = 99;
+
+    /// <summary>sureler-ve-ayarlar.md § Ürün satışı ve stok: ProductMaxMovementQuantity 9.999 (bir stok hareketinde en çok adet; C3).</summary>
+    public const int ProductMaxMovementQuantity = 9_999;
 }

@@ -218,7 +218,6 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
 
         // Değerlendirme: tamamla ucu (T-88) ve /d/ gönderimi bu testin konusu değil; satır doğrudan yazılır.
         var brandId = session.GetProperty("brand").GetProperty("id").GetString()!;
-        var reviewId = await SeedReviewAsync(brandId, branchId, appointmentId, brandCustomerId);
         var (packageId, customerPackageId) = await SeedPackageAsync(token, serviceId, branchId, ownerStaffId, brandCustomerId);
         return new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -232,7 +231,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             ["branchId"] = branchId,
             ["brandCustomerId"] = brandCustomerId,
             ["appointmentId"] = appointmentId,
-            ["reviewId"] = reviewId,
+            ["reviewId"] = await SeedReviewAsync(brandId, branchId, appointmentId, brandCustomerId),
             ["categoryId"] = categoryId,
             ["serviceId"] = serviceId,
             ["staffId"] = staffId,
@@ -240,6 +239,7 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             ["timeOffId"] = timeOff.Body.GetProperty("timeOff").GetProperty("id").GetString()!,
             ["ticketId"] = await PostIdAsync(token, "/api/v1/manage/walk-in-tickets", new { branchId, fullName = "Okan Er" }),
             ["giftVoucherId"] = await SeedGiftVoucherAsync(token, branchId),
+            ["productId"] = await SeedProductAsync(token, branchId),
         };
     }
 
@@ -303,6 +303,14 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
             new { packageId, branchId, soldByStaffId = staffId, paymentMethod = "Cash" });
         return (packageId, customerPackageId);
     }
+
+    private Task<string> SeedProductAsync(string token, string branchId) =>
+        PostIdAsync(token, "/api/v1/manage/products", new
+        {
+            name = "Onarıcı şampuan 250 ml",
+            price = new { amountMinor = 42000, currency = "TRY" },
+            initialStock = new { branchId, quantity = 3 },
+        });
 
     private Task<string> SeedGiftVoucherAsync(string token, string branchId) =>
         PostIdAsync(token, "/api/v1/manage/gift-vouchers", new { branchId, amount = new { amountMinor = 100000, currency = "TRY" }, validityDays = 365, paymentMethod = "Cash" });

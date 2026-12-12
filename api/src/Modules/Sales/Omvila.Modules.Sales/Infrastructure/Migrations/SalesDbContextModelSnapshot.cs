@@ -1049,6 +1049,242 @@ namespace Omvila.Modules.Sales.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Omvila.Modules.Sales.Domain.Product", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Barcode")
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("barcode");
+
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<Instant>("CreatedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_utc");
+
+                    b.Property<string>("CurrencyCode")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character(3)")
+                        .HasColumnName("currency_code")
+                        .IsFixedLength();
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<int>("LowStockThreshold")
+                        .HasColumnType("integer")
+                        .HasColumnName("low_stock_threshold");
+
+                    b.Property<string>("Manufacturer")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("manufacturer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("name");
+
+                    b.Property<long>("PriceMinor")
+                        .HasColumnType("bigint")
+                        .HasColumnName("price_minor");
+
+                    b.Property<decimal?>("SaleCommissionPercentOverride")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("sale_commission_percent_override");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_products");
+
+                    b.HasIndex("BrandId", "Barcode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_products_brand_id_barcode")
+                        .HasFilter("barcode IS NOT NULL");
+
+                    b.HasIndex("BrandId", "IsActive", "Name")
+                        .HasDatabaseName("ix_products_brand_id_is_active_name");
+
+                    b.ToTable("products", "sales", t =>
+                        {
+                            t.HasCheckConstraint("ck_products_commission", "sale_commission_percent_override IS NULL OR sale_commission_percent_override BETWEEN 0 AND 100");
+
+                            t.HasCheckConstraint("ck_products_price", "price_minor > 0");
+
+                            t.HasCheckConstraint("ck_products_threshold", "low_stock_threshold >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Sales.Domain.ProductStockMovement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("branch_id");
+
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<Guid?>("ByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("by_user_id");
+
+                    b.Property<int>("Delta")
+                        .HasColumnType("integer")
+                        .HasColumnName("delta");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("kind");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("note");
+
+                    b.Property<Instant>("OccurredUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("occurred_utc");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.Property<Guid?>("ProductSaleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_sale_id");
+
+                    b.Property<Guid?>("ProductSaleLineId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_sale_line_id");
+
+                    b.Property<Guid?>("StockCountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("stock_count_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_product_stock_movements");
+
+                    b.HasIndex("ProductId")
+                        .HasDatabaseName("ix_product_stock_movements_product_id");
+
+                    b.HasIndex("StockCountId")
+                        .HasDatabaseName("ix_product_stock_movements_stock_count_id")
+                        .HasFilter("stock_count_id IS NOT NULL");
+
+                    b.HasIndex("BrandId", "BranchId", "Kind", "OccurredUtc")
+                        .HasDatabaseName("ix_product_stock_movements_brand_id_branch_id_kind_occurred_utc");
+
+                    b.HasIndex("BrandId", "BranchId", "ProductId", "OccurredUtc")
+                        .HasDatabaseName("ix_product_stock_movements_brand_id_branch_id_product_id_occur");
+
+                    b.ToTable("product_stock_movements", "sales", t =>
+                        {
+                            t.HasCheckConstraint("ck_product_stock_movements_delta", "delta <> 0");
+
+                            t.HasCheckConstraint("ck_product_stock_movements_kind", "kind IN ('Received', 'Sold', 'Returned', 'Consumed', 'Damaged', 'Counted')");
+                        });
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Sales.Domain.StockCount", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BranchId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("branch_id");
+
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<Guid?>("ByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("by_user_id");
+
+                    b.Property<Instant>("CountedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("counted_utc");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("note");
+
+                    b.HasKey("Id")
+                        .HasName("pk_stock_counts");
+
+                    b.HasIndex("BrandId", "BranchId", "CountedUtc")
+                        .HasDatabaseName("ix_stock_counts_brand_id_branch_id_counted_utc");
+
+                    b.ToTable("stock_counts", "sales");
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Sales.Domain.StockCountLine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<int>("CountedQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("counted_quantity");
+
+                    b.Property<int>("ExpectedQuantity")
+                        .HasColumnType("integer")
+                        .HasColumnName("expected_quantity");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.Property<Guid>("StockCountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("stock_count_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_stock_count_lines");
+
+                    b.HasIndex("ProductId")
+                        .HasDatabaseName("ix_stock_count_lines_product_id");
+
+                    b.HasIndex("StockCountId", "ProductId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_stock_count_lines_stock_count_id_product_id");
+
+                    b.ToTable("stock_count_lines", "sales", t =>
+                        {
+                            t.HasCheckConstraint("ck_stock_count_lines_counted", "counted_quantity >= 0");
+                        });
+                });
+
             modelBuilder.Entity("Omvila.Modules.Sales.Domain.CustomerPackageItem", b =>
                 {
                     b.HasOne("Omvila.Modules.Sales.Domain.CustomerPackage", null)
@@ -1099,6 +1335,39 @@ namespace Omvila.Modules.Sales.Infrastructure.Migrations
                         .HasConstraintName("fk_payment_allocations_payments_payment_id");
                 });
 
+            modelBuilder.Entity("Omvila.Modules.Sales.Domain.ProductStockMovement", b =>
+                {
+                    b.HasOne("Omvila.Modules.Sales.Domain.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_stock_movements_products_product_id");
+
+                    b.HasOne("Omvila.Modules.Sales.Domain.StockCount", null)
+                        .WithMany()
+                        .HasForeignKey("StockCountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_product_stock_movements_stock_counts_stock_count_id");
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Sales.Domain.StockCountLine", b =>
+                {
+                    b.HasOne("Omvila.Modules.Sales.Domain.Product", null)
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_stock_count_lines_products_product_id");
+
+                    b.HasOne("Omvila.Modules.Sales.Domain.StockCount", null)
+                        .WithMany("Lines")
+                        .HasForeignKey("StockCountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_stock_count_lines_stock_counts_stock_count_id");
+                });
+
             modelBuilder.Entity("Omvila.Modules.Sales.Domain.CustomerPackage", b =>
                 {
                     b.Navigation("Items");
@@ -1117,6 +1386,11 @@ namespace Omvila.Modules.Sales.Infrastructure.Migrations
             modelBuilder.Entity("Omvila.Modules.Sales.Domain.Payment", b =>
                 {
                     b.Navigation("Allocations");
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Sales.Domain.StockCount", b =>
+                {
+                    b.Navigation("Lines");
                 });
 #pragma warning restore 612, 618
         }

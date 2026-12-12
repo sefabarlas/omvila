@@ -37,14 +37,12 @@ public static class SalesModule
         services.AddScoped<IPackageSessions, PackageSessions>();
         services.AddScoped<ILoyaltyCards, LoyaltyCards>();
         AddGiftVouchers(services);
+        AddProducts(services);
         services.AddScoped<Features.Loyalty.LoyaltyCardReader>();
         services.AddScoped<ICustomerPackageBadges, CustomerPackageBadges>();
         services.AddScoped<PackageReader>();
         services.AddScoped<PackageSales>();
         services.AddScoped<PackageTransfers>();
-        services.AddSingleton<Domain.GiftVoucherCode>();
-        services.AddScoped<Features.GiftVouchers.GiftVoucherSales>();
-        services.AddScoped<Features.GiftVouchers.GiftVoucherReader>();
         services.AddPeriodicJob<ExpireCustomerPackages, SalesOptions>(o => Duration.FromMinutes(o.ExpireCustomerPackagesIntervalMinutes));
         services.AddPeriodicJob<ExpireLoyaltyRewards, SalesOptions>(o => Duration.FromMinutes(o.ExpireLoyaltyRewardsIntervalMinutes));
         services.AddScoped<PaymentRows>();
@@ -92,6 +90,14 @@ public static class SalesModule
         services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerGiftVouchersParticipant>());
     }
 
+    /// <summary>Ürün satışı ve stok (C3, dilim-11): katalog, stok defteri, hareket ve sayım.</summary>
+    private static void AddProducts(IServiceCollection services)
+    {
+        services.AddScoped<Features.Products.ProductReader>();
+        services.AddScoped<Features.Products.ProductCatalog>();
+        services.AddScoped<Features.Products.ProductStock>();
+    }
+
     public static IEndpointRouteBuilder MapSalesEndpoints(this IEndpointRouteBuilder app)
     {
         PackageEndpoints.Map(app);
@@ -104,6 +110,7 @@ public static class SalesModule
         Features.Loyalty.LoyaltyProgramEndpoints.Map(app);
         Features.Loyalty.CustomerLoyaltyCardEndpoints.Map(app);
         Features.GiftVouchers.GiftVoucherEndpoints.Map(app);
+        Features.Products.ProductEndpoints.Map(app);
         return app;
     }
 }
