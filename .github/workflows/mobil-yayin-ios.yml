@@ -1,0 +1,160 @@
+name: mobil-yayin-ios
+
+# İmzalı iOS yayın derlemesi ve TestFlight yüklemesi (A6, T-134). Elle başlatılır (Actions › mobil-yayin-ios ›
+# Run workflow); PR'da yalnız derlenip imzalanır, yüklenmez. İmza otomatik: xcodebuild App Store Connect API
+# anahtarıyla profilleri kendisi alır, dışa aktarımda bulutta yönetilen dağıtım sertifikasını kullanır (anahtar
+# Admin rolünde olmalı). Anahtar, isteğe bağlı geliştirme sertifikası ve Firebase yapılandırması
+# (GoogleService-Info.plist, T-134 (6)) GitHub gizli değerlerinden çalıştırıcının geçici klasörüne yazılır, depoya
+# girmez. Gizli değerlere erişimi olmayan PR çalıştırmaları (çatal) derlemeyi atlar.
+# Ayrı iş akışı: mobil-yayin'in eşzamanlılık grubu main'e push'ta yarıdaki yüklemeyi iptal ederdi.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Yüklenecek uygulama
+        type: choice
+        options: [ikisi, musteri, isletme]
+        default: ikisi
+  pull_request:
+    paths:
+      - .github/workflows/mobil-yayin-ios.yml
+      - mobile/*/ios/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobil-yayin-ios-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: musteri
+            key: MUSTERI
+            bundleId: com.omvila.app
+          - app: isletme
+            key: ISLETME
+            bundleId: com.omvila.isletme
+    name: ios (${{ matrix.app }})
+    env:
+      ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      ASC_KEY_P8_B64: ${{ secrets.APP_STORE_CONNECT_KEY_P8_B64 }}
+      SIGNING_P12_B64: ${{ secrets.APPLE_DEVELOPMENT_CERT_P12_B64 }}
+      SIGNING_P12_PASSWORD: ${{ secrets.APPLE_DEVELOPMENT_CERT_PASSWORD }}
+      GOOGLE_SERVICE_INFO_B64: ${{ secrets[format('GOOGLE_SERVICE_INFO_PLIST_{0}_B64', matrix.key)] }}
+      UPLOAD: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Gizli değerler var mı
+        id: guard
+        env:
+          SELECTED: ${{ inputs.app }}
+        run: |
+          echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+          if [ "$UPLOAD" = "true" ] && [ "$SELECTED" != "ikisi" ] && [ "$SELECTED" != "${{ matrix.app }}" ]; then
+            echo "Seçilen uygulama $SELECTED; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY_P8_B64" ]; then
+            if [ "$UPLOAD" = "true" ]; then echo "APP_STORE_CONNECT_* gizli değerleri yok."; exit 1; fi
+            echo "App Store Connect gizli değerleri yok (çatal PR?); atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      # Apple, App Store yüklemelerinde güncel SDK ister; çalıştırıcıdaki en yeni kararlı Xcode seçilir.
+      - name: Xcode
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          xcode=$(ls -d /Applications/Xcode_[0-9]*.app | grep -vi -e beta -e rc | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+      - uses: subosito/flutter-action@v2
+        if: steps.guard.outputs.go == 'true'
+        with:
+          flutter-version: ${{ steps.guard.outputs.version }}
+          channel: stable
+          cache: true
+      - name: Bağımlılıklar
+        if: steps.guard.outputs.go == 'true'
+        run: dart pub get
+      # Anahtar ve sertifika yalnız çalıştırıcının geçici klasörüne ve geçici anahtar zincirine yazılır; iş bitince
+      # çalıştırıcı silinir. Geliştirme sertifikası (.p12) verilmezse xcodebuild her çalıştırmada yeni bir Apple
+      # Development sertifikası oluşturur; birikmemesi için gizli değer olarak eklenmesi önerilir (mobile/*/AGENTS.md).
+      - name: İmza
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          key="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          echo "$ASC_KEY_P8_B64" | base64 -d > "$key"
+          echo "ASC_KEY_PATH=$key" >> "$GITHUB_ENV"
+          keychain="$RUNNER_TEMP/omvila.keychain-db"
+          pw=$(openssl rand -hex 24); echo "::add-mask::$pw"
+          security create-keychain -p "$pw" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$pw" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          security default-keychain -d user -s "$keychain"
+          if [ -n "$SIGNING_P12_B64" ]; then
+            echo "$SIGNING_P12_B64" | base64 -d > "$RUNNER_TEMP/signing.p12"
+            security import "$RUNNER_TEMP/signing.p12" -k "$keychain" -P "$SIGNING_P12_PASSWORD" -f pkcs12 \
+              -T /usr/bin/codesign -T /usr/bin/security
+            rm -f "$RUNNER_TEMP/signing.p12"
+          fi
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pw" "$keychain" > /dev/null
+      # FCM: Runner hedefindeki "Firebase yapılandırması" derleme adımı dosyayı pakete kopyalar ve BUNDLE_ID'yi
+      # denetler; burada da erken denetlenir. Yayın derlemesi onsuz push alamayacağı için durur.
+      - name: Firebase yapılandırması
+        if: steps.guard.outputs.go == 'true'
+        env:
+          BUNDLE_ID: ${{ matrix.bundleId }}
+        run: |
+          [ -n "$GOOGLE_SERVICE_INFO_B64" ] || { echo "GOOGLE_SERVICE_INFO_PLIST_${{ matrix.key }}_B64 gizli değeri yok."; exit 1; }
+          out=mobile/${{ matrix.app }}/ios/Runner/GoogleService-Info.plist
+          echo "$GOOGLE_SERVICE_INFO_B64" | base64 -d > "$out"
+          id=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' "$out")
+          [ "$id" = "$BUNDLE_ID" ] || { echo "GoogleService-Info.plist $BUNDLE_ID için değil ($id)."; exit 1; }
+      # Yapı numarası 100 + çalıştırma numarası: Mac'ten elle yüklenen yapılardan (müşteri 3, işletme 4) büyük kalır.
+      # dart-define değerleri mobil-yayin'deki Android derlemesiyle aynı (test ortamı; canlı adres T-07).
+      - name: Flutter yapılandırması
+        if: steps.guard.outputs.go == 'true'
+        working-directory: mobile/${{ matrix.app }}
+        run: |
+          build=$((100 + GITHUB_RUN_NUMBER))
+          echo "Yapı numarası: $build"
+          flutter build ios --release --config-only \
+            --build-number=$build \
+            --dart-define=API_URL=https://api.test.omvila.com.tr \
+            --dart-define=BOOKING_URL=https://r.test.omvila.com.tr \
+            --dart-define=PANEL_URL=https://salon.test.omvila.com.tr \
+            --dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/
+      - name: Arşiv
+        if: steps.guard.outputs.go == 'true'
+        working-directory: mobile/${{ matrix.app }}
+        run: >-
+          xcodebuild archive
+          -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release
+          -destination generic/platform=iOS
+          -archivePath "$RUNNER_TEMP/Runner.xcarchive"
+          -allowProvisioningUpdates
+          -authenticationKeyPath "$ASC_KEY_PATH"
+          -authenticationKeyID "$ASC_KEY_ID"
+          -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      # ExportOptions.plist yüklemeye ayarlı (destination=upload); PR'da yalnız dışa aktarılır, yüklenmez.
+      - name: ${{ github.event_name == 'workflow_dispatch' && 'TestFlight yüklemesi' || 'İmzalı IPA' }}
+        if: steps.guard.outputs.go == 'true'
+        working-directory: mobile/${{ matrix.app }}
+        run: |
+          opts="$RUNNER_TEMP/ExportOptions.plist"
+          cp ios/ExportOptions.plist "$opts"
+          [ "$UPLOAD" = "true" ] || plutil -replace destination -string export "$opts"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportOptionsPlist "$opts" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
