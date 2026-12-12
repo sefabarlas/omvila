@@ -5,6 +5,7 @@ import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
+import 'package:omvila_isletme/features/customers/data/rebook_repository.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customers_screen.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
@@ -52,6 +53,7 @@ import 'package:omvila_isletme/shared/image_crop_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
+import 'features/rebook_test.dart' show rebookRowJson;
 import 'helpers/appointment_fixtures.dart';
 import 'helpers/fake_api.dart' show MemoryKeyValueStore;
 import 'helpers/fake_cropper.dart';
@@ -159,6 +161,41 @@ void main() {
     overrides: customers(customerListJson()),
     builder: (_) =>
         const AppShell(location: '/musteriler', child: CustomersScreen()),
+  );
+
+  List<Override> rebook(List<Map<String, Object?>> rows) => [
+    ...customers(customerListJson()),
+    rebookDueProvider.overrideWith(
+      (ref) => [for (final r in rows) RebookDueCustomer.fromJson(r)],
+    ),
+  ];
+
+  screenGoldenTest(
+    'Müşteriler tekrar zamanı',
+    fileName: 'musteriler_tekrar',
+    overrides: rebook([
+      rebookRowJson(),
+      rebookRowJson(
+        id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c02',
+        name: 'Oya Tekin',
+        interval: 56,
+        overdue: 21,
+      ),
+    ]),
+    builder: (_) => const AppShell(
+      location: '/musteriler',
+      child: CustomersScreen(initialRebook: true),
+    ),
+  );
+
+  screenGoldenTest(
+    'Müşteriler tekrar zamanı boş',
+    fileName: 'musteriler_tekrar_bos',
+    overrides: rebook(const []),
+    builder: (_) => const AppShell(
+      location: '/musteriler',
+      child: CustomersScreen(initialRebook: true),
+    ),
   );
 
   screenGoldenTest(
