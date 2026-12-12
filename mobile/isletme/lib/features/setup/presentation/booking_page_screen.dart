@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
+import 'package:omvila_isletme/features/setup/presentation/gallery_card.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
 import 'package:omvila_isletme/shared/choice_sheet.dart';
 import 'package:omvila_isletme/shared/image_upload.dart'
@@ -173,6 +174,10 @@ class _PageFormState extends ConsumerState<_PageForm> {
             ),
             const SizedBox(height: OmvilaBosluk.bosluk4),
             _LinkCard(url: s.url, onShare: _share, onCopy: _copy),
+            const SizedBox(height: OmvilaBosluk.bosluk6),
+            const SectionHeader('Galeri'),
+            const SizedBox(height: OmvilaBosluk.bosluk2),
+            const GalleryCard(),
             const SizedBox(height: OmvilaBosluk.bosluk6),
             const SectionHeader('Görünüm'),
             const SizedBox(height: OmvilaBosluk.bosluk2),

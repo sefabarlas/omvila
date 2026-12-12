@@ -68,10 +68,11 @@ Future<CroppedPick> pickAndCropImage(
   return (image: cropped, problem: localImageProblem(cropped));
 }
 
-/// Fotoğrafı / logoyu kırpın (isletme-uygulamasi/FotografKirp, LogoKirp):
-/// kare çerçeve; sürükleyerek konumlama, iki parmakla yakınlaştırma. Fotoğraf
-/// çerçeveyi doldurur ve yuvarlak önizlenir; logo uzaklaştırılabilir, boş alan
-/// saydam (dama deseni).
+/// Fotoğrafı / logoyu kırpın (isletme-uygulamasi/FotografKirp, LogoKirp,
+/// GaleriKirp): fotoğraf ve logoda kare, galeride 4:3 çerçeve; sürükleyerek
+/// konumlama, iki parmakla yakınlaştırma. Fotoğraf çerçeveyi doldurur ve
+/// yuvarlak önizlenir; logo uzaklaştırılabilir, boş alan saydam (dama deseni);
+/// galeri fotoğrafı çerçeveyi doldurur.
 class ImageCropScreen extends ConsumerStatefulWidget {
   /// Kırpma sayfası.
   const new({
@@ -95,7 +96,7 @@ class ImageCropScreen extends ConsumerStatefulWidget {
 }
 
 class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
-  /// Çerçeve kenarı (mantıksal piksel); düzen değişince konum orantılanır.
+  /// Çerçeve eni (mantıksal piksel); düzen değişince konum orantılanır.
   double? _side;
   double _scale = 1;
   Offset _offset = Offset.zero;
@@ -112,9 +113,11 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
     super.dispose();
   }
 
-  bool get _isPhoto => widget.target == CropTarget.photo;
+  CropTarget get _target => widget.target;
 
-  String get _subject => _isPhoto ? 'Fotoğraf' : 'Logo';
+  bool get _isLogo => _target == CropTarget.logo;
+
+  String get _subject => _isLogo ? 'Logo' : 'Fotoğraf';
 
   Size get _source =>
       Size(widget.image.width.toDouble(), widget.image.height.toDouble());
@@ -126,8 +129,8 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
     }
 
     if (previous == null) {
-      _scale = cropMinScale(_source, side, widget.target);
-      _offset = centeredCropOffset(_source, _scale, side);
+      _scale = cropMinScale(_source, side, _target);
+      _offset = centeredCropOffset(_source, _scale, side, _target);
     } else {
       final ratio = side / previous;
       _scale *= ratio;
@@ -140,19 +143,19 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
   void _apply(double scale, Offset offset) {
     final side = _side!;
     final s = scale.clamp(
-      cropMinScale(_source, side, widget.target),
-      cropMaxScale(_source, side),
+      cropMinScale(_source, side, _target),
+      cropMaxScale(_source, side, _target),
     );
     setState(() {
       _scale = s;
-      _offset = clampCropOffset(offset, _source, s, side);
+      _offset = clampCropOffset(offset, _source, s, side, _target);
       _error = null;
     });
   }
 
   /// Çerçevenin ortasına göre yakınlaştırma (ekran okuyucu eylemleri).
   void _zoomBy(double factor) {
-    final center = Offset(_side! / 2, _side! / 2);
+    final center = Offset(_side! / 2, _side! / _target.aspect / 2);
     final point = (center - _offset) / _scale;
     final s = _scale * factor;
     _apply(s, center - point * s);
@@ -164,6 +167,7 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
       side: _side!,
       scale: _scale,
       offset: _offset,
+      target: _target,
     );
     if (plan.tooSmall) {
       setState(() => _error = imageUploadMessage(_subject, 'too_small'));
@@ -178,7 +182,7 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
     try {
       final bytes = await ref
           .read(imageCropperProvider)
-          .render(widget.image, plan, widget.target);
+          .render(widget.image, plan, _target);
       final name = widget.fileName;
       final base = name.contains('.')
           ? name.substring(0, name.lastIndexOf('.'))
@@ -186,7 +190,7 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
       navigator.pop(
         PickedImage(
           bytes: bytes,
-          name: '${base.isEmpty ? 'image' : base}.${_isPhoto ? 'jpg' : 'png'}',
+          name: '${base.isEmpty ? 'image' : base}.${_isLogo ? 'png' : 'jpg'}',
         ),
       );
     } on Object {
@@ -222,18 +226,19 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
           ),
         ),
         title: Text(
-          _isPhoto ? 'Fotoğrafı kırpın' : 'Logoyu kırpın',
+          _isLogo ? 'Logoyu kırpın' : 'Fotoğrafı kırpın',
           style: OmvilaYazi.ustBarBasligi.copyWith(color: r.metin),
         ),
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
+          final aspect = _target.aspect;
           final side = math
               .max(
                 160,
                 math.min(
                   constraints.maxWidth - 2 * OmvilaBosluk.bosluk4,
-                  constraints.maxHeight - 2 * _stageInset - 120,
+                  (constraints.maxHeight - 2 * _stageInset - 120) * aspect,
                 ),
               )
               .toDouble();
@@ -242,7 +247,7 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
             (constraints.maxWidth - side) / 2,
             _stageInset,
             side,
-            side,
+            side / aspect,
           );
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -272,7 +277,7 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
                     );
                   },
                   child: SizedBox(
-                    height: side + 2 * _stageInset,
+                    height: frame.height + 2 * _stageInset,
                     child: ClipRect(
                       child: CustomPaint(
                         size: Size.infinite,
@@ -285,8 +290,8 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
                             _source.width * _scale,
                             _source.height * _scale,
                           ),
-                          round: _isPhoto,
-                          checker: !_isPhoto,
+                          round: _target == CropTarget.photo,
+                          checker: _isLogo,
                           stage: r.zeminIkincil,
                           checkerLight: r.zeminYukseltilmis,
                           checkerDark: r.zeminIkincil,
@@ -306,12 +311,18 @@ class _ImageCropScreenState extends ConsumerState<ImageCropScreen> {
                   0,
                 ),
                 child: Text(
-                  _isPhoto
-                      ? 'Sürükleyerek konumlayın, iki parmakla yakınlaştırın. '
-                            'Fotoğrafınız yuvarlak görünür.'
-                      : 'Sürükleyerek konumlayın, iki parmakla yakınlaştırın. '
-                            'Geniş logo sığsın diye uzaklaştırabilirsiniz; boş '
-                            'kalan alan saydam olur.',
+                  switch (_target) {
+                    CropTarget.photo =>
+                      'Sürükleyerek konumlayın, iki parmakla yakınlaştırın. '
+                          'Fotoğrafınız yuvarlak görünür.',
+                    CropTarget.logo =>
+                      'Sürükleyerek konumlayın, iki parmakla yakınlaştırın. '
+                          'Geniş logo sığsın diye uzaklaştırabilirsiniz; boş '
+                          'kalan alan saydam olur.',
+                    CropTarget.gallery =>
+                      'Sürükleyerek konumlayın, iki parmakla yakınlaştırın. '
+                          'Rezervasyon sayfasında bu oranla görünür.',
+                  },
                   textAlign: TextAlign.center,
                   style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
                 ),
