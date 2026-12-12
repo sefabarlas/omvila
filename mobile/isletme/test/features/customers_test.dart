@@ -651,12 +651,66 @@ void main() {
 
     expect(find.text('0532 *** ** 21'), findsOneWidget);
     expect(find.text('0532 123 45 21'), findsNothing);
-    await tester.tap(find.byTooltip('SMS'));
+    await tester.tap(find.byTooltip('Ara'));
     await tester.pumpAndSettle();
     final reveal = h.api.to('POST', '$selinPath/reveal-phone').single;
-    expect(reveal.body, {'purpose': 'Sms'});
-    expect(h.launcher.opened.single, Uri(scheme: 'sms', path: '+905321234521'));
+    expect(reveal.body, {'purpose': 'Call'});
+    expect(h.launcher.opened.single, Uri(scheme: 'tel', path: '+905321234521'));
     // Açılan numara ekrana yazılmaz.
     expect(find.text('0532 123 45 21'), findsNothing);
+  });
+
+  group('SMS gönder', () {
+    testWidgets('şablon seçilir, önizleme ve kontör, gönderilir', (
+      tester,
+    ) async {
+      final h = await openList(tester);
+      h.api
+        ..reply('GET', '$selinPath/sms', customerSmsOptionsJson())
+        ..reply('POST', '$selinPath/sms', {
+          'template': 'AppointmentLink',
+          'appointmentId': '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+        });
+      await tester.tap(find.text('Selin Öztürk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('SMS gönder'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Selin Öztürk için bir şablon seçin.'), findsOneWidget);
+      expect(find.text('Yarın 15:00 randevusu'), findsNWidgets(2));
+      expect(find.text('Kapora bekleyen randevu yok'), findsOneWidget);
+      expect(find.textContaining('Hatırlatma: 26 Kasım'), findsOneWidget);
+      expect(find.text('842'), findsOneWidget);
+
+      await tester.tap(find.text('Randevu bağlantısı'));
+      await tester.pump();
+      expect(
+        find.text('Kuaför Defne: randevunuzun ayrıntısı.'),
+        findsOneWidget,
+      );
+      expect(find.text('2'), findsOneWidget);
+      await tester.tap(find.text("SMS'i gönder"));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', '$selinPath/sms').single;
+      expect(post.body, {
+        'template': 'AppointmentLink',
+        'appointmentId': '0193a1b2-7c4d-7e00-9a11-3f5e2a6b8c01',
+      });
+      expect(post.header('Idempotency-Key'), isNotNull);
+      expect(find.text('SMS gönderildi.'), findsOneWidget);
+    });
+
+    testWidgets('kontör yetmiyorsa gönder pasif', (tester) async {
+      final h = await openList(tester);
+      h.api.reply('GET', '$selinPath/sms', customerSmsOptionsJson(balance: 0));
+      await tester.tap(find.text('Selin Öztürk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('SMS gönder'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Kontör yetmiyor'), findsOneWidget);
+      await tester.tap(find.text("SMS'i gönder"));
+      await tester.pumpAndSettle();
+      expect(h.api.to('POST', '$selinPath/sms'), isEmpty);
+    });
   });
 }

@@ -203,3 +203,32 @@ final FutureProviderFamily<List<ReviewView>, String> customerReviewsProvider =
       );
       return page.items;
     });
+
+/// "SMS gönder" şablonları, önizleme ve kalan kontör (MusteriSms).
+final FutureProviderFamily<CustomerSmsOptions, String>
+customerSmsOptionsProvider = FutureProvider.autoDispose
+    .family<CustomerSmsOptions, String>(
+      (ref, id) => _call(
+        () => ref
+            .watch(apiProvider)
+            .getManageCustomersApi()
+            .manageGetCustomerSmsOptions(brandCustomerId: id),
+      ),
+    );
+
+/// "SMS'i gönder": şablondan, kontör harcar (Idempotency-Key).
+Future<CustomerSmsSendResult> sendCustomerSms(
+  OmvilaApi api,
+  String customerId,
+  CustomerSmsTemplateOption option, {
+  required String idempotencyKey,
+}) => _call(
+  () => api.getManageCustomersApi().manageSendCustomerSms(
+    idempotencyKey: idempotencyKey,
+    brandCustomerId: customerId,
+    customerSmsSendRequest: CustomerSmsSendRequest(
+      template: option.template,
+      appointmentId: option.appointmentId,
+    ),
+  ),
+);

@@ -18,7 +18,9 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
+import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_packages_tab.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_sms_sheet.dart';
 import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
 import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_voucher_sell_screen.dart';
@@ -362,6 +364,21 @@ void main() {
         package: tabPackage(),
         initialTo: CustomerSummary.fromJson(denizJson()),
       ),
+    ),
+  );
+
+  screenGoldenTest(
+    'SMS gönder',
+    fileName: 'musteri_sms',
+    overrides: [
+      ...base(),
+      customerSmsOptionsProvider.overrideWith(
+        (ref, id) => CustomerSmsOptions.fromJson(customerSmsOptionsJson()),
+      ),
+    ],
+    builder: (context) => sheet(
+      context,
+      CustomerSmsSheet(customer: CustomerSummary.fromJson(selinJson())),
     ),
   );
 

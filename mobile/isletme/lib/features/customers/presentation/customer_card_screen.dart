@@ -10,6 +10,7 @@ import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_packages_tab.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_sms_sheet.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_tabs.dart';
 import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -227,7 +228,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
           )
         else
           const Spacer(),
-        if (hasPhone) ...[
+        if (hasPhone)
           _SquareButton(
             icon: LucideIcons.phone,
             tooltip: 'Ara',
@@ -235,14 +236,18 @@ class _CardContentState extends ConsumerState<_CardContent> {
                 ? null
                 : () => _contact(PhoneRevealRequestPurposeEnum.call),
           ),
-          _SquareButton(
-            icon: LucideIcons.messageSquare,
-            tooltip: 'SMS',
-            onPressed: _busy
-                ? null
-                : () => _contact(PhoneRevealRequestPurposeEnum.sms),
-          ),
-        ],
+        // Şablondan SMS (MusteriSms, T-140); numara veya izin yoksa
+        // şablonlar nedeniyle pasif gelir.
+        _SquareButton(
+          icon: LucideIcons.messageSquare,
+          tooltip: 'SMS gönder',
+          onPressed: _busy
+              ? null
+              : () => showOmvilaSheet<bool>(
+                  context,
+                  builder: (_) => CustomerSmsSheet(customer: c),
+                ),
+        ),
       ],
     );
 
