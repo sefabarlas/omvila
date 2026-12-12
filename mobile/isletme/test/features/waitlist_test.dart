@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/waitlist/data/waitlist_repository.dart';
+import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/appointment_fixtures.dart';
 import '../helpers/fake_api.dart';
@@ -170,6 +171,66 @@ void main() {
       await tester.tap(find.text('Saat öner'));
       await tester.pumpAndSettle();
       expect(find.textContaining('uyan boş saat yok'), findsOneWidget);
+    });
+  });
+
+  group('Listeye ekle', () {
+    testWidgets('müşteri, hizmet, personel, günler; gövde ve anahtar', (
+      tester,
+    ) async {
+      final h = await open(
+        tester,
+        setup: (api) => api
+          ..reply('GET', '/api/v1/manage/services', servicesJson())
+          ..reply('GET', '/api/v1/manage/staff', staffJson())
+          ..reply('GET', '/api/v1/manage/customers', customersJson())
+          ..reply('POST', listPath, (waitlistJson()['items']! as List).last),
+      );
+      await tester.tap(find.byTooltip('Listeye ekle'));
+      await tester.pumpAndSettle();
+      final button = find.widgetWithText(OmvilaButon, 'Listeye ekle');
+      expect(tester.widget<OmvilaButon>(button).onPressed, isNull);
+
+      await tester.enterText(find.byType(TextField), 'Der');
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Derya Şahin'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Seçin'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Keratin'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cmt'));
+      await tester.tap(find.text('Öğleden sonra'));
+      await tester.pump();
+
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', listPath).single;
+      expect(post.header('Idempotency-Key'), isNotEmpty);
+      expect(post.body, {
+        'branchId': branchId,
+        'brandCustomerId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b13',
+        'preferences': {
+          'serviceIds': [keratinId],
+          'preferredStaffId': null,
+          'acceptOtherStaff': true,
+          'dates': ['2026-11-28', '2026-12-05'],
+          'timeWindows': ['Afternoon'],
+        },
+        'note': null,
+      });
+      expect(find.text('Derya Şahin listeye eklendi.'), findsOneWidget);
+      expect(h.api.to('GET', listPath), hasLength(2));
+    });
+
+    test('hafta içi günler iki haftayla sınırlı', () {
+      final dates = waitlistDates({WaitlistDays.weekdays}, '2026-11-25');
+      expect(dates, hasLength(10));
+      expect(dates.first, '2026-11-25');
+      expect(dates.last, '2026-12-08');
+      expect(waitlistDates({WaitlistDays.any}, '2026-11-25'), isEmpty);
     });
   });
 }

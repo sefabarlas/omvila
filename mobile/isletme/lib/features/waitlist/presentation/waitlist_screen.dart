@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/waitlist/data/waitlist_repository.dart';
+import 'package:omvila_isletme/features/waitlist/presentation/waitlist_add_sheet.dart';
 import 'package:omvila_isletme/features/waitlist/presentation/waitlist_offer_sheet.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
@@ -27,6 +28,18 @@ class WaitlistScreen extends ConsumerWidget {
     final async = ref.watch(waitlistProvider(branch.id));
     final data = async.value;
     final waiting = data?.overview.waitingCount ?? 0;
+
+    Future<void> add() async {
+      final added = await showOmvilaSheet<bool>(
+        context,
+        builder: (_) => WaitlistAddSheet(branchId: branch.id),
+      );
+      if (added ?? false) {
+        ref.invalidate(waitlistProvider(branch.id));
+      }
+    }
+
+    final r = context.omvilaRenkler;
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
@@ -46,10 +59,20 @@ class WaitlistScreen extends ConsumerWidget {
                   if (waiting > 0) '$waiting kişi bekliyor',
                 ].join(' · '),
                 showBack: true,
+                trailing: IconButton.filled(
+                  tooltip: 'Listeye ekle',
+                  onPressed: add,
+                  style: IconButton.styleFrom(
+                    backgroundColor: r.metin,
+                    foregroundColor: r.zemin,
+                    fixedSize: const Size(44, 44),
+                  ),
+                  icon: const Icon(LucideIcons.plus, size: 20),
+                ),
               ),
               const SizedBox(height: OmvilaBosluk.bosluk4),
               if (data != null)
-                ..._content(context, data)
+                ..._content(context, data, add)
               else if (async.hasError)
                 LoadError(
                   title: 'Bekleme listesi yüklenemedi',
@@ -66,17 +89,25 @@ class WaitlistScreen extends ConsumerWidget {
     );
   }
 
-  List<Widget> _content(BuildContext context, WaitlistList data) {
+  List<Widget> _content(
+    BuildContext context,
+    WaitlistList data,
+    VoidCallback add,
+  ) {
     if (data.items.isEmpty) {
       return [
-        const SurfaceCard(
-          padding: EdgeInsets.symmetric(vertical: OmvilaBosluk.bosluk6),
+        SurfaceCard(
+          padding: const EdgeInsets.symmetric(vertical: OmvilaBosluk.bosluk6),
           child: OmvilaBosDurum(
             ikon: LucideIcons.hourglass,
             baslik: 'Bekleyen yok',
             aciklama:
-                'Dolu güne randevu isteyen müşteri listeye katıldığında '
-                'burada görünür; saat boşalınca sırayla teklif gider.',
+                'Dolu güne randevu isteyen müşteriyi listeye ekleyin; saat '
+                'boşalınca sırayla teklif gider.',
+            eylemEtiketi: 'Listeye ekle',
+            eylemIkonu: LucideIcons.plus,
+            eylemTuru: OmvilaButonTuru.birincil,
+            onEylem: add,
           ),
         ),
       ];
