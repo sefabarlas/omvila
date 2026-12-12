@@ -55,6 +55,11 @@ class _BusinessInfoState extends ConsumerState<BusinessInfoScreen> {
   final _phone = TextEditingController();
   IndustryCode? _industry;
   BusinessInfo? _loaded;
+
+  /// Sağlayıcıdan forma son doldurulan kayıt. Form yalnız sağlayıcı yeni
+  /// sürümlü bir kayıt getirince yeniden doldurulur; kaydetten sonra
+  /// önbellekteki eski kayıt formu eski değerlerle ve eski sürümle ezmez.
+  BusinessInfo? _seen;
   bool _submitted = false;
   bool _saving = false;
 
@@ -125,7 +130,10 @@ class _BusinessInfoState extends ConsumerState<BusinessInfoScreen> {
 
       if (e.status == 412) {
         // Başka oturumda değişti: güncel kayıt okunur.
-        setState(() => _loaded = null);
+        setState(() {
+          _loaded = null;
+          _seen = null;
+        });
         ref.invalidate(businessInfoProvider);
         messenger.showSnackBar(
           const SnackBar(content: Text(staleRecordMessage)),
@@ -146,8 +154,13 @@ class _BusinessInfoState extends ConsumerState<BusinessInfoScreen> {
     final r = context.omvilaRenkler;
     final async = ref.watch(businessInfoProvider);
     final value = async.value;
-    if (value != null && _loaded?.branch.version != value.branch.version ||
-        value != null && _loaded?.brand.version != value.brand.version) {
+    // Yeniden okunurken önbellekteki eski kayıt beklenir; yeni sürüm gelince
+    // form güncellenir (412 sonrası ya da oturum yenilenince).
+    if (value != null &&
+        !async.isLoading &&
+        (value.branch.version != _seen?.branch.version ||
+            value.brand.version != _seen?.brand.version)) {
+      _seen = value;
       _fill(value);
     }
 
