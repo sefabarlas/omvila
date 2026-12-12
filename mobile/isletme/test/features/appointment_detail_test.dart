@@ -195,8 +195,17 @@ void main() {
     Future<Harness> openCheckout(
       WidgetTester tester, {
       Map<String, Object?>? packages,
+      Map<String, Object?>? loyalty,
     }) async {
       final h = await openDetail(tester, checkedInId, json: checkedInJson());
+      if (loyalty != null) {
+        h.api.reply(
+          'GET',
+          '/api/v1/manage/customers/$customerId/loyalty-card',
+          loyalty,
+        );
+      }
+
       if (packages != null) {
         h.api.reply(
           'GET',
@@ -409,6 +418,42 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
       expect(find.text('Bu kodla çek bulunamadı.'), findsOneWidget);
+    });
+
+    testWidgets('Sadakat hediyesi: kalem 0 ₺, gövdede hak', (tester) async {
+      final h = await openCheckout(tester, loyalty: loyaltyCardJson());
+      h.api.reply('POST', path(checkedInId, '/complete'), checkedInJson());
+      expect(find.text('Sadakat hediyesini kullan'), findsOneWidget);
+      expect(
+        find.text('1 hediye hakkı · Fön kalemine uygulanır'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Sadakat hediyesini kullan'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hediye'), findsOneWidget);
+      expect(find.text('1.050\u00a0₺ al ve tamamla'), findsOneWidget);
+      await tester.tap(find.text('Kart'));
+      await tester.pump();
+      await tester.tap(find.text('1.050\u00a0₺ al ve tamamla'));
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', path(checkedInId, '/complete')).single;
+      expect(post.body, {
+        'payments': [
+          {
+            'method': 'Card',
+            'amount': {'amountMinor': 105000, 'currency': 'TRY'},
+          },
+        ],
+        'loyaltyRewardRedemption': {
+          'appointmentItemId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c23',
+          'loyaltyRewardId': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7a01',
+        },
+      });
+    });
+
+    testWidgets('Sadakat hediyesi: hak yoksa kutu yok', (tester) async {
+      await openCheckout(tester, loyalty: loyaltyCardJson(withReward: false));
+      expect(find.text('Sadakat hediyesini kullan'), findsNothing);
     });
 
     testWidgets('Paketten: eşleşen kalem düşülür', (tester) async {

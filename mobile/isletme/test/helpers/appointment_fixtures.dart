@@ -510,3 +510,20 @@ Map<String, Object?> customersJson() => {
   ],
   'nextCursor': null,
 };
+
+/// Sadakat kartı: kural açık, bir Fön hakkı.
+Map<String, Object?> loyaltyCardJson({bool withReward = true}) => {
+  'program': {'stampTarget': 10, 'rewardServiceName': 'Fön'},
+  'stampCount': withReward ? 0 : 7,
+  'remainingToReward': withReward ? 10 : 3,
+  'rewards': [
+    if (withReward)
+      {
+        'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f7a01',
+        'serviceId': fonId,
+        'serviceName': 'Fön',
+        'earnedUtc': '2026-11-21T11:30:00Z',
+        'expiresOn': null,
+      },
+  ],
+};

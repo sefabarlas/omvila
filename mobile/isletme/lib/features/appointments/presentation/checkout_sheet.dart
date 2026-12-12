@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,7 +38,12 @@ String _input(int amountMinor) {
 /// true döner.
 class CheckoutSheet extends ConsumerStatefulWidget {
   /// Alt sayfa.
-  const new({required this.appointment, this.initialVoucher, super.key});
+  const new({
+    required this.appointment,
+    this.initialVoucher,
+    this.startWithGift = false,
+    super.key,
+  });
 
   /// CheckedIn randevu.
   final AppointmentDetail appointment;
@@ -44,6 +51,10 @@ class CheckoutSheet extends ConsumerStatefulWidget {
   /// "Hediye çeki" seçili ve kodu bulunmuş başlar (golden).
   @visibleForTesting
   final GiftVoucherSummary? initialVoucher;
+
+  /// "Sadakat hediyesini kullan" açık başlar (golden).
+  @visibleForTesting
+  final bool startWithGift;
 
   @override
   ConsumerState<CheckoutSheet> createState() => _CheckoutSheetState();
@@ -57,6 +68,10 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
 
   /// "Hediye çeki" seçiliyse çek satırı; ek ödemeler [_rows]'ta.
   VoucherEntry? _voucher;
+
+  /// "Sadakat hediyesini kullan" açıksa hak ve kalem.
+  LoyaltyGift? _gift;
+  bool _giftStarted = false;
   bool _busy = false;
   String? _error;
   String _key = newIdempotencyKey();
@@ -101,6 +116,36 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     return redemptionMatches(_a, packages, today);
   }
 
+  /// Alınacak: amountDue − paketten düşülenler − hediye kalemi.
+  int _dueOf(List<RedemptionMatch> redemptions) =>
+      math.max(0, amountToCollect(_a, redemptions) - (_gift?.amountMinor ?? 0));
+
+  LoyaltyGift? _availableGift() {
+    final session = ref.watch(authControllerProvider).value;
+    if (!(session?.can('customer.view') ?? false)) {
+      return null;
+    }
+
+    final card = ref
+        .watch(customerLoyaltyCardProvider(_a.customer.brandCustomerId))
+        .value;
+    return loyaltyGift(_a, card);
+  }
+
+  void _toggleGift(LoyaltyGift? gift) {
+    setState(() {
+      _error = null;
+      _gift = gift;
+      _usePackage = false;
+      final due = _dueOf(const []);
+      if (_voucher case final voucher?) {
+        voucher.amount.text = due > 0 ? moneyInputValue(due) : '';
+      } else {
+        _resetRows(_rows.first.method, due);
+      }
+    });
+  }
+
   void _resetRows(CollectedPaymentMethod method, int amountMinor) {
     for (final row in _rows) {
       row.amount.dispose();
@@ -115,7 +160,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
     setState(() {
       _error = null;
       _usePackage = false;
-      _voucher ??= VoucherEntry(_a.amountDue.amountMinor)
+      _voucher ??= VoucherEntry(_dueOf(const []))
         ..addListener(() => setState(() {}));
       for (final row in _rows) {
         row.amount.dispose();
@@ -134,16 +179,14 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
         _usePackage = method == null;
         _resetRows(
           method ?? CollectedPaymentMethod.cash,
-          method == null
-              ? amountToCollect(_a, matches)
-              : _a.amountDue.amountMinor,
+          method == null ? _dueOf(matches) : _dueOf(const []),
         );
       } else if (method == null) {
         _usePackage = true;
-        _resetRows(CollectedPaymentMethod.cash, amountToCollect(_a, matches));
+        _resetRows(CollectedPaymentMethod.cash, _dueOf(matches));
       } else if (_usePackage) {
         _usePackage = false;
-        _resetRows(method, _a.amountDue.amountMinor);
+        _resetRows(method, _dueOf(const []));
       } else {
         _rows.first.method = method;
       }
@@ -217,6 +260,7 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
               packageRedemptions: redemptions.isEmpty
                   ? null
                   : [for (final r in redemptions) r.request],
+              loyaltyRewardRedemption: _gift?.request,
               giftVoucherRedemptions: voucher == null || due == 0
                   ? null
                   : [
@@ -254,13 +298,19 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
                     'kontrol edin.'
               : errorMessage(e.code),
         );
+      } else if (e.code == 'loyalty_reward_unavailable') {
+        _toggleGift(null);
+        setState(() => _error = errorMessage(e.code));
+        ref.invalidate(
+          customerLoyaltyCardProvider(_a.customer.brandCustomerId),
+        );
       } else if (e.code == 'gift_voucher_unavailable') {
         setState(() => _error = errorMessage(e.code));
       } else if (e.code == 'package_session_unavailable') {
         setState(() {
           _error = errorMessage(e.code);
           _usePackage = false;
-          _resetRows(CollectedPaymentMethod.cash, _a.amountDue.amountMinor);
+          _resetRows(CollectedPaymentMethod.cash, _dueOf(const []));
         });
         ref.invalidate(customerPackagesProvider(_a.customer.brandCustomerId));
       } else {
@@ -280,9 +330,19 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final tz = _a.timeZone;
-    final matches = _matches();
+    final gift = _availableGift();
+    if (widget.startWithGift && !_giftStarted && gift != null) {
+      _giftStarted = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _toggleGift(gift));
+    }
+
+    final giftItem = _gift?.request.appointmentItemId;
+    final matches = [
+      for (final m in _matches())
+        if (m.request.appointmentItemId != giftItem) m,
+    ];
     final redemptions = _usePackage ? matches : const <RedemptionMatch>[];
-    final due = amountToCollect(_a, redemptions);
+    final due = _dueOf(redemptions);
     final deposit = depositHeld(_a);
     final status = RandevuDurumu.fromDisplayStatus(_a.displayStatus);
     final error = _error;
@@ -310,18 +370,37 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
+        if (gift != null) ...[
+          _GiftToggle(
+            gift: gift,
+            on: _gift != null,
+            onChanged: _busy ? null : (on) => _toggleGift(on ? gift : null),
+          ),
+          const SizedBox(height: OmvilaBosluk.bosluk2),
+        ],
         LabelValueRows(
           rows: [
             for (final item in activeItems(_a))
-              LabelValue(
-                [
-                  item.serviceName,
-                  if (item.staffName != null) firstNameOf(item.staffName),
-                ].join(' · '),
-                (item.paidFromPackage ?? false)
-                    ? 'Paketten'
-                    : formatMoney(itemAmount(item)),
-              ),
+              if (item.id == giftItem)
+                LabelValue(
+                  [
+                    item.serviceName,
+                    if (item.staffName != null) firstNameOf(item.staffName),
+                  ].join(' · '),
+                  formatMoney(0),
+                  tag: 'Hediye',
+                  was: formatMoney(itemAmount(item)),
+                )
+              else
+                LabelValue(
+                  [
+                    item.serviceName,
+                    if (item.staffName != null) firstNameOf(item.staffName),
+                  ].join(' · '),
+                  (item.paidFromPackage ?? false)
+                      ? 'Paketten'
+                      : formatMoney(itemAmount(item)),
+                ),
             if (deposit > 0)
               LabelValue(
                 'Kapora (havale)',
@@ -427,6 +506,10 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
           voucher != null
               ? 'Çekle ödenen tutar bugünkü tahsilata girmez; çek satıldığı '
                     'gün tahsil edildi.'
+              : _gift != null
+              ? 'Tamamlanınca personelin primi hak edilir (hediye kaleminde '
+                    'prim yok). Uygulama ödeme almaz, yalnız salonda alınan '
+                    'ödemeyi kaydeder.'
               : 'Tamamlanınca personelin primi hak edilir. Uygulama ödeme '
                     'almaz, yalnız salonda alınan ödemeyi kaydeder.',
           style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
@@ -511,6 +594,47 @@ class _PaymentRowField extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// "Sadakat hediyesini kullan" kutusu (OdemeAlHediye).
+class _GiftToggle extends StatelessWidget {
+  const new({required this.gift, required this.on, required this.onChanged});
+
+  final LoyaltyGift gift;
+  final bool on;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    final radius = BorderRadius.circular(OmvilaKose.koseLg);
+    return Material(
+      color: r.zeminMarkaYumusak,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(
+          color: on ? r.metinMarka : r.zeminMarkaYumusak,
+          width: 2,
+        ),
+      ),
+      child: SwitchListTile(
+        shape: RoundedRectangleBorder(borderRadius: radius),
+        secondary: Icon(LucideIcons.sparkles, color: r.metinMarka),
+        title: Text(
+          'Sadakat hediyesini kullan',
+          style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
+        ),
+        subtitle: Text(
+          '${gift.rewardCount} hediye hakkı · ${gift.serviceName} kalemine '
+          'uygulanır',
+          style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+        ),
+        value: on,
+        thumbIcon: switchThumbIcon,
+        onChanged: onChanged,
       ),
     );
   }

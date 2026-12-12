@@ -312,6 +312,28 @@ void main() {
   );
 
   screenGoldenTest(
+    'Ödeme al: sadakat hediyesi',
+    fileName: 'odeme_al_hediye',
+    overrides: [
+      ...base(),
+      appointmentProvider.overrideWith(
+        (ref, id) => AppointmentDetail.fromJson(checkedInJson()),
+      ),
+      customerPackagesProvider.overrideWith((ref, id) => const []),
+      customerLoyaltyCardProvider.overrideWith(
+        (ref, id) => CustomerLoyaltyCard.fromJson(loyaltyCardJson()),
+      ),
+    ],
+    builder: (context) => sheet(
+      context,
+      CheckoutSheet(
+        appointment: AppointmentDetail.fromJson(checkedInJson()),
+        startWithGift: true,
+      ),
+    ),
+  );
+
+  screenGoldenTest(
     'Kapora onayı',
     fileName: 'kapora_onay',
     overrides: base(),
