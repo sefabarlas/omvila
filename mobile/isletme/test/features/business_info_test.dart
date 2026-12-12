@@ -111,6 +111,42 @@ void main() {
     expect(h.api.to('PATCH', brandPath), isEmpty);
   });
 
+  // Kaydedilen kayıt formda kalır: önbellekteki eski kayıt formu eski
+  // değerlerle ve eski sürümle yeniden doldurmaz (yoksa ikinci kayıt yanlış
+  // 412 alır).
+  testWidgets(
+    'kaydetten sonra form kayıtlı değerlerde, ikinci kayıt yeni sürümle',
+    (tester) async {
+      final h = await open(tester);
+      h.api.reply('PATCH', branchPath, {
+        ...branchJson(version: '5'),
+        'addressLine': 'Bahariye Cad. 7',
+      });
+      await tester.enterText(field('Adres'), 'Bahariye Cad. 7');
+      await save(tester);
+      expect(find.text('Kaydedildi'), findsOneWidget);
+      expect(
+        tester.widget<TextField>(field('Adres')).controller!.text,
+        'Bahariye Cad. 7',
+      );
+
+      h.api.reply('PATCH', branchPath, {
+        ...branchJson(version: '6'),
+        'addressLine': 'Bahariye Cad. 7',
+        'district': 'Moda',
+      });
+      await tester.enterText(field('İlçe'), 'Moda');
+      await save(tester);
+      final requests = h.api.to('PATCH', branchPath);
+      expect(requests.length, 2);
+      expect(requests.last.header('If-Match'), '5');
+      expect(
+        requests.last.body,
+        containsPair('addressLine', 'Bahariye Cad. 7'),
+      );
+    },
+  );
+
   testWidgets('doğrulama: boş alanlar ve eksik telefon istek göndermez', (
     tester,
   ) async {
@@ -131,10 +167,22 @@ void main() {
     h.api.reply('PATCH', branchPath, {
       'code': 'precondition_failed',
     }, status: 412);
+    h.api.reply('GET', branchPath, {
+      ...branchJson(version: '9'),
+      'name': 'Moda şubesi',
+    });
     await tester.enterText(field('Şube adı'), 'Moda');
     await save(tester);
     expect(find.textContaining('başka bir oturumda'), findsOneWidget);
     expect(h.api.to('GET', branchPath).length, 2);
+    expect(
+      tester.widget<TextField>(field('Şube adı')).controller!.text,
+      'Moda şubesi',
+    );
+    h.api.reply('PATCH', branchPath, branchJson(version: '10'));
+    await tester.enterText(field('Şube adı'), 'Moda');
+    await save(tester);
+    expect(h.api.to('PATCH', branchPath).last.header('If-Match'), '9');
   });
 
   testWidgets('settings.manage yoksa Kurulum görünmez', (tester) async {

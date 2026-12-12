@@ -116,7 +116,7 @@ jobs:
           echo "$GOOGLE_SERVICE_INFO_B64" | base64 -d > "$out"
           id=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' "$out")
           [ "$id" = "$BUNDLE_ID" ] || { echo "GoogleService-Info.plist $BUNDLE_ID için değil ($id)."; exit 1; }
-      # Yapı numarası 100 + çalıştırma numarası: Mac'ten elle yüklenen yapılardan (müşteri 3, işletme 4) büyük kalır.
+      # Yapı numarası 100 + çalıştırma numarası: Mac'ten elle yüklenen yapılardan (müşteri 4, işletme 6) büyük kalır.
       # dart-define değerleri mobil-yayin'deki Android derlemesiyle aynı (test ortamı; canlı adres T-07).
       - name: Flutter yapılandırması
         if: steps.guard.outputs.go == 'true'

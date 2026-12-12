@@ -1,3 +1,7 @@
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,11 +44,42 @@ final class NoLauncher implements ExternalLauncher {
   Future<bool> open(Uri url) async => false;
 }
 
-/// Uygulamanın Prism için sağlayıcı değişiklikleri.
-List<Override> prismOverrides() => [
+/// Belirli yollara Prism'in adlı örneğini istetir (`Prefer: example=…`);
+/// öteki istekler olduğu gibi gider. Örnek: kayıtlı olmayan numarada
+/// manageVerifyOtp `kayitGerekli` (SignupRequired) döner.
+final class PreferExampleAdapter implements HttpClientAdapter {
+  new(this.examples);
+
+  /// Yol (`/api/v1/...`) → örnek adı.
+  final Map<String, String> examples;
+  final _inner = IOHttpClientAdapter();
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) {
+    final name = examples[options.uri.path];
+    if (name != null) {
+      options.headers['Prefer'] = 'example=$name';
+    }
+
+    return _inner.fetch(options, requestStream, cancelFuture);
+  }
+
+  @override
+  void close({bool force = false}) => _inner.close(force: force);
+}
+
+/// Uygulamanın Prism için sağlayıcı değişiklikleri; [examples] verilirse
+/// o yollar adlı örnekle yanıtlanır.
+List<Override> prismOverrides({Map<String, String> examples = const {}}) => [
   keyValueStoreProvider.overrideWithValue(MemoryStore()),
   clockProvider.overrideWithValue(prismClock),
   externalLauncherProvider.overrideWithValue(NoLauncher()),
+  if (examples.isNotEmpty)
+    httpAdapterProvider.overrideWithValue(PreferExampleAdapter(examples)),
 ];
 
 /// [until] görünene kadar (gerçek HTTP; pumpAndSettle ağ beklemez) en çok
