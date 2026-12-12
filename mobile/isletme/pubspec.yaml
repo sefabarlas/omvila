@@ -39,6 +39,7 @@ dependencies:
   omvila_ui:
     path: ../../packages/omvila_ui
   # MainBos "Rezervasyon bağlantısını paylaş": sistem paylaşım sayfası (iOS/Android yerel paylaşım).
+  qr: ^3.0.2
   share_plus: ^13.3.1
   # RandevuDetay "Ara" / "SMS": açılan numarayla tel: / sms: bağlantısı (musteri ile aynı paket).
   url_launcher: ^6.3.0

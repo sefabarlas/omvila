@@ -297,6 +297,8 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [PersonelRol](ekranlar/isletme-uygulamasi/PersonelRol.png) | Personel: rol seçimi (alt sayfa) | 10 | manageUpdateStaff | ✓ |
 | [PersonelUnvan](ekranlar/isletme-uygulamasi/PersonelUnvan.png) | Personel: unvan (alt sayfa) | 10 | manageUpdateStaff | ✓ |
 | [PersonelPasif](ekranlar/isletme-uygulamasi/PersonelPasif.png) | Personel: pasifleştir onayı | 10 | manageUpdateStaff | ✓ |
+| [RezervasyonGaleriFoto](ekranlar/isletme-uygulamasi/RezervasyonGaleriFoto.png) | Rezervasyon sayfası: galeri fotoğrafı (sola, sağa taşı, kaldır; alt sayfa) | 10 | manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
+| [GaleriKirp](ekranlar/isletme-uygulamasi/GaleriKirp.png) | Rezervasyon sayfası: galeri fotoğrafını 4:3 kırpma (galeriden seçince) | 10 | manageAddBrandGalleryPhoto | ✓ |
 
 ## Bildirim ve dağıtım
 
