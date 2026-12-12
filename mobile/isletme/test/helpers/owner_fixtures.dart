@@ -20,3 +20,52 @@ Map<String, Object?> loyaltyProgramJson({bool configured = true}) => {
   'rewardValidityDays': null,
   'version': configured ? 'W/"7"' : 'W/"0"',
 };
+
+/// Personele ek yetkiler (manageGetStaffPermissionSettings).
+Map<String, Object?> staffPermissionsJson() => {
+  'staffCanCancelOwnAppointments': false,
+  'staffCanMarkDeposit': true,
+  'version': 'W/"3"',
+};
+
+Map<String, Object?> _template(
+  String event,
+  String body, {
+  String? custom,
+  String? variant,
+}) => {
+  'eventCode': event,
+  'variant': variant,
+  'channel': 'Sms',
+  'systemBody': body,
+  'customBody': custom,
+  'variables': ['ad', 'tarih', 'saat', 'salon'],
+  'requiredVariables': <String>[],
+  'maxLength': 150,
+};
+
+/// Müşteri bildirimleri (manageGetNotificationSettings).
+Map<String, Object?> notificationSettingsJson() => {
+  'reminderOffsetsMinutes': [1440, 120],
+  'reviewInviteEnabled': true,
+  'weeklySummaryEmailEnabled': true,
+  'templates': [
+    _template(
+      'appointment.confirmed',
+      '{salon}: {tarih} {saat} randevunuz onaylandı.',
+      custom:
+          'Merhaba {ad}, {tarih} {saat} randevunuz onaylandı. Görüşmek '
+          'üzere.',
+    ),
+    _template(
+      'appointment.reminder',
+      "Hatırlatma: Yarın {saat}'da {salon}'te randevunuz var.",
+    ),
+    _template(
+      'waitlist.offer',
+      '{salon}: Beklediğiniz {tarih} {saat} boşaldı. Onaylamak için '
+          'bağlantıya dokunun.',
+    ),
+  ],
+  'version': 'W/"9"',
+};

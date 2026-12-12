@@ -194,6 +194,13 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle: 'Damga ve hediye',
                     onTap: () => context.push(Routes.loyalty),
                   ),
+                  if (session.can('settings.roles'))
+                    MenuItem(
+                      icon: LucideIcons.shieldCheck,
+                      title: 'Personel yetkileri',
+                      subtitle: 'İptal ve kapora işaretleme',
+                      onTap: () => context.push(Routes.staffPermissions),
+                    ),
                 ],
               ),
             ],
@@ -204,6 +211,13 @@ class ProfileScreen extends ConsumerWidget {
               const SizedBox(height: OmvilaBosluk.bosluk6),
             MenuGroup(
               items: [
+                if (canManage)
+                  MenuItem(
+                    icon: LucideIcons.bellRing,
+                    title: 'Müşteri bildirimleri',
+                    subtitle: 'Hatırlatma, değerlendirme, şablonlar',
+                    onTap: () => context.push(Routes.customerNotifications),
+                  ),
                 MenuItem(
                   icon: LucideIcons.bell,
                   title: 'Bildirim ayarları',

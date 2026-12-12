@@ -5,8 +5,11 @@ import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/owner/data/loyalty_repository.dart';
+import 'package:omvila_isletme/features/owner/data/owner_settings_repository.dart';
+import 'package:omvila_isletme/features/owner/presentation/customer_notifications_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/loyalty_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/panel_sheet.dart';
+import 'package:omvila_isletme/features/owner/presentation/staff_permissions_screen.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -16,7 +19,8 @@ import 'helpers/owner_fixtures.dart';
 import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
 
-// Kural: dilim-10 Parça 3 — Sadakat, PanelGerekli açık/koyu ve 1.3× yazı
+// Kural: dilim-10 Parça 3 — Sadakat, PanelGerekli, PersonelYetkileri,
+// BildirimAyarlariMarka açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -75,5 +79,29 @@ void main() {
     fileName: 'panel_gerekli',
     overrides: base(),
     builder: (context) => sheet(context, const PanelSheet()),
+  );
+
+  screenGoldenTest(
+    'Personele ek yetkiler',
+    fileName: 'personel_yetkileri',
+    overrides: [
+      ...base(),
+      staffPermissionSettingsProvider.overrideWith(
+        (ref) => StaffPermissionSettings.fromJson(staffPermissionsJson()),
+      ),
+    ],
+    builder: (_) => const StaffPermissionsScreen(),
+  );
+
+  screenGoldenTest(
+    'Müşteri bildirimleri',
+    fileName: 'bildirim_ayarlari_marka',
+    overrides: [
+      ...base(),
+      notificationSettingsProvider.overrideWith(
+        (ref) => NotificationSettings.fromJson(notificationSettingsJson()),
+      ),
+    ],
+    builder: (_) => const CustomerNotificationsScreen(),
   );
 }

@@ -117,6 +117,12 @@ abstract final class Routes {
   /// Sadakat kartı (Sadakat).
   static const loyalty = '/profil/sadakat-karti';
 
+  /// Personele ek yetkiler (PersonelYetkileri).
+  static const staffPermissions = '/profil/personel-yetkileri';
+
+  /// Müşteri bildirimleri (BildirimAyarlariMarka).
+  static const customerNotifications = '/profil/musteri-bildirimleri';
+
   /// Personel detayı (PersonelDetay).
   static const staffDetailPattern = '/profil/personel/:staffId';
 
