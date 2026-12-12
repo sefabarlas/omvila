@@ -220,6 +220,8 @@ export const ownerPermissions = [
   'package.sell',
   'subscription.manage',
   'loyalty.adjust',
+  'product.manage',
+  'stock.manage',
 ];
 
 export const ownerMembership = { role: 'Owner', branchIds: [], staffId: demoStaff[0]?.staffId };
