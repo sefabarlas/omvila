@@ -14,6 +14,9 @@ enum BrandBackdropLayout {
 
   /// BildirimIzni: sağ altta mercan.
   permission,
+
+  /// Kayit: kısa başlıkta sağ üstte mercan, üstüne binen nane şekil.
+  signup,
 }
 
 /// Açılış, giriş ve bildirim izni ekranlarının petrol zemini ve eğik
@@ -67,11 +70,12 @@ class BrandBackdrop extends StatelessWidget {
       // Nane şekil mercanın üstüne biner. Yarı saydam boyama macOS ve
       // Linux'ta tonu farklı yuvarlar; renkler burada opak hesaplanır,
       // kesişim ayrı boyanır.
-      BrandBackdropLayout.login => [
+      BrandBackdropLayout.login || BrandBackdropLayout.signup => [
         Positioned.fill(
           child: ExcludeSemantics(
             child: CustomPaint(
               painter: _LoginShapesPainter(
+                compact: layout == BrandBackdropLayout.signup,
                 coral: coral,
                 mintOnBackground: Color.alphaBlend(
                   mint.withValues(alpha: 0.55),
@@ -137,11 +141,14 @@ class _Shape extends StatelessWidget {
 /// [_Shape] ile aynı ölçüdedir (sağdan ve üstten uzaklık, kenar, çeyrek tur).
 class _LoginShapesPainter extends CustomPainter {
   new({
+    required this.compact,
     required this.coral,
     required this.mintOnBackground,
     required this.mintOnCoral,
   });
 
+  /// Kayit: şekiller kısa başlığa sığacak kadar küçük ve yukarıda.
+  final bool compact;
   final Color coral;
   final Color mintOnBackground;
   final Color mintOnCoral;
@@ -168,8 +175,12 @@ class _LoginShapesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final coralPath = _shape(size, -64, 118, 220, 0.2);
-    final mintPath = _shape(size, 71, 251, 118, -0.09);
+    final coralPath = compact
+        ? _shape(size, -34, 36, 150, 0.2)
+        : _shape(size, -64, 118, 220, 0.2);
+    final mintPath = compact
+        ? _shape(size, 96, 118, 92, -0.09)
+        : _shape(size, 71, 251, 118, -0.09);
     canvas
       ..drawPath(coralPath, Paint()..color = coral)
       ..drawPath(mintPath, Paint()..color = mintOnBackground)
@@ -181,6 +192,7 @@ class _LoginShapesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_LoginShapesPainter old) =>
+      old.compact != compact ||
       old.coral != coral ||
       old.mintOnBackground != mintOnBackground ||
       old.mintOnCoral != mintOnCoral;

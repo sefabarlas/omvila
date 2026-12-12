@@ -1,15 +1,39 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_tokens.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Numara kayıtlı ama kullanıcı yok (`SignupRequired`): işletme uygulamada
-/// oluşturulmaz, işletme sahibi personel olarak ekler.
+/// Numara doğrulandı ama kullanıcı yok (`SignupRequired`): kayıt ekranı bu
+/// numarayla açılır (Dilim 10; personeli işletme sahibi ekler).
 class NoAccountException implements Exception {
   /// Hesap yok.
-  const new();
+  const new({required this.signupToken});
+
+  /// `manageSignup` için doğrulanmış numaranın jetonu (15 dk).
+  final String signupToken;
+}
+
+/// Kayıt ekranındaki bilgiler (Kayit).
+@immutable
+class SignupDraft {
+  /// Kayıt.
+  const new({
+    required this.ownerFullName,
+    required this.businessName,
+    required this.industryCode,
+  });
+
+  /// "Adınız soyadınız" (`normalizePersonName` ile).
+  final String ownerFullName;
+
+  /// "İşletme adı".
+  final String businessName;
+
+  /// İşletme türü.
+  final IndustryCode industryCode;
 }
 
 /// Oturum: null = giriş yapılmamış. Uygulama açılışında yenileme jetonu
@@ -54,15 +78,15 @@ class AuthController extends AsyncNotifier<ManageSession?> {
     }
   }
 
-  /// "Kod gönder".
-  Future<OtpChallengeResponse> requestOtp(String phoneE164) async {
+  /// "Kod gönder" (giriş) ve "SMS kodu gönder" (kayıt).
+  Future<OtpChallengeResponse> requestOtp(
+    String phoneE164, {
+    ManageOtpRequestPurposeEnum purpose = ManageOtpRequestPurposeEnum.login,
+  }) async {
     try {
       final response = await _api.getManageAuthApi().manageRequestOtp(
         xClientType: clientType,
-        manageOtpRequest: ManageOtpRequest(
-          phone: phoneE164,
-          purpose: ManageOtpRequestPurposeEnum.login,
-        ),
+        manageOtpRequest: ManageOtpRequest(phone: phoneE164, purpose: purpose),
         extra: {skipAuthExtra: true},
       );
       return response.data!;
@@ -89,10 +113,49 @@ class AuthController extends AsyncNotifier<ManageSession?> {
       throw ApiProblem.fromDioException(e);
     }
 
+    final signupToken = result.signupToken;
+    if (result.result == ManageAuthResultResultEnum.signupRequired &&
+        signupToken != null) {
+      throw NoAccountException(signupToken: signupToken);
+    }
+
+    await _signedIn(result);
+  }
+
+  /// "İşletmeyi oluştur": marka, ilk şube, sahip üyeliği ve deneme aboneliği
+  /// oluşur, oturum açılır (manageSignup).
+  Future<void> signup({
+    required String signupToken,
+    required SignupDraft draft,
+    required String idempotencyKey,
+  }) async {
+    final ManageAuthResult result;
+    try {
+      final response = await _api.getManageAuthApi().manageSignup(
+        xClientType: clientType,
+        idempotencyKey: idempotencyKey,
+        signupRequest: SignupRequest(
+          signupToken: signupToken,
+          businessName: draft.businessName,
+          industryCode: draft.industryCode,
+          ownerFullName: draft.ownerFullName,
+          acceptedTerms: true,
+          privacyNoticeVersion: privacyNoticeVersion,
+        ),
+        extra: {skipAuthExtra: true},
+      );
+      result = response.data!;
+    } on DioException catch (e) {
+      throw ApiProblem.fromDioException(e);
+    }
+
+    await _signedIn(result);
+  }
+
+  Future<void> _signedIn(ManageAuthResult result) async {
     final accessToken = result.accessToken;
-    if (result.result != ManageAuthResultResultEnum.signedIn ||
-        accessToken == null) {
-      throw const NoAccountException();
+    if (accessToken == null) {
+      throw const ApiProblem(status: 0, code: ApiProblem.networkErrorCode);
     }
 
     await ref
