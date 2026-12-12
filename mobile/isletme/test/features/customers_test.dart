@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart'
     show appointmentStaffLabel;
+import 'package:omvila_isletme/features/customers/presentation/customer_packages_tab.dart';
 import 'package:omvila_isletme/shared/widgets.dart' show inlineDay;
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -295,11 +296,106 @@ void main() {
     await tester.tap(find.widgetWithText(Tab, 'Paketler'));
     await tester.pumpAndSettle();
     expect(find.text('Fön paketi'), findsOneWidget);
-    expect(
-      find.textContaining('5 seans kaldı', findRichText: true),
-      findsOneWidget,
-    );
-    expect(find.text('Son kullanım 31 Aralık'), findsOneWidget);
+    expect(find.text('Etkin'), findsOneWidget);
+    expect(find.text('2/5', findRichText: true), findsNothing);
+    expect(find.textContaining('2/5', findRichText: true), findsOneWidget);
+    expect(find.text('Son gün 31 Aralık · Kadıköy'), findsOneWidget);
+    // Devredilemez, yanmış seans yok: eylem yok.
+    expect(find.text('Devret'), findsNothing);
+    expect(find.text('Seans geri ver'), findsNothing);
+    expect(find.text('Paket sat'), findsOneWidget);
+  });
+
+  group('Paketler sekmesi', () {
+    Future<Harness> openPackages(WidgetTester tester) async {
+      final h = await openList(tester);
+      h.api.reply('GET', '$selinPath/packages', customerPackagesTabJson());
+      await tester.tap(find.text('Selin Öztürk'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(Tab, 'Paketler'));
+      await tester.pumpAndSettle();
+      return h;
+    }
+
+    const pkgPath =
+        '/api/v1/manage/customer-packages/0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8a01';
+
+    testWidgets('devredilmiş paket kısa satırda', (tester) async {
+      await openPackages(tester);
+      expect(find.text('Cilt bakımı'), findsOneWidget);
+      expect(find.text('Devredildi'), findsOneWidget);
+      expect(
+        find.text('0/4 seans · 11 Ara · ${formatMoney(216000)}'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('Seans geri ver: If-Match ile geri verir', (tester) async {
+      final h = await openPackages(tester);
+      h.api.reply(
+        'POST',
+        '$pkgPath/session-usages/0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8d01/restore',
+        (customerPackagesTabJson()['items']! as List).first
+            as Map<String, Object?>,
+      );
+      await tapCentered(tester, find.text('Seans geri ver'));
+      await tester.pumpAndSettle();
+      expect(find.text('18 Kasım 14:00'), findsOneWidget);
+      expect(find.text('Fön · Defne Yıldız'), findsOneWidget);
+      expect(find.text('3/5 seans'), findsOneWidget);
+      await tester.tap(find.text('Seansı geri ver'));
+      await tester.pumpAndSettle();
+      final post = h.api
+          .to(
+            'POST',
+            '$pkgPath/session-usages/0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f8d01/restore',
+          )
+          .single;
+      expect(post.header('If-Match'), 'v1');
+      expect(find.text('Seans pakete geri döndü.'), findsOneWidget);
+    });
+
+    testWidgets('Paketi devret: müşteri seçilir, gövde gider', (tester) async {
+      final h = await openPackages(tester);
+      h.api
+        ..reply('GET', listPath, customerListJson())
+        ..reply(
+          'POST',
+          '$pkgPath/transfer',
+          (customerPackagesTabJson()['items']! as List).first
+              as Map<String, Object?>,
+        );
+      await tapCentered(tester, find.text('Devret'));
+      await tester.pumpAndSettle();
+      expect(find.text('Fön · 2 seans'), findsOneWidget);
+      expect(find.text('31 Aralık'), findsOneWidget);
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(TransferPackageSheet),
+          matching: find.byType(TextField),
+        ),
+        'De',
+      );
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      final other = find.descendant(
+        of: find.byType(TransferPackageSheet),
+        matching: find.byType(ListTile),
+      );
+      final name = (tester.widget<ListTile>(other.last).title! as Text).data!;
+      await tester.tap(other.last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining("Kalan seanslar $name'in"), findsOneWidget);
+      await tester.tap(find.text('Paketi devret').last);
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', '$pkgPath/transfer').single;
+      expect(post.header('If-Match'), 'v1');
+      expect(post.header('Idempotency-Key'), isNotNull);
+      expect(
+        (post.body! as Map)['toBrandCustomerId'],
+        isNot('0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11'),
+      );
+    });
   });
 
   testWidgets('kart: Ödemeler ve Değerlendirmeler sekmeleri', (tester) async {

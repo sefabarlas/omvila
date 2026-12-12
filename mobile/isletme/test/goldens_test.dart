@@ -18,6 +18,7 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_close_sheet.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_packages_tab.dart';
 import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
 import 'package:omvila_isletme/features/gift_vouchers/presentation/gift_voucher_sell_screen.dart';
@@ -52,6 +53,7 @@ import 'helpers/fixtures.dart';
 import 'helpers/gift_voucher_fixtures.dart';
 import 'helpers/package_fixtures.dart';
 import 'helpers/review_fixtures.dart';
+import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
 import 'helpers/waitlist_fixtures.dart';
 
@@ -330,6 +332,35 @@ void main() {
       CheckoutSheet(
         appointment: AppointmentDetail.fromJson(checkedInJson()),
         startWithGift: true,
+      ),
+    ),
+  );
+
+  CustomerPackage tabPackage() =>
+      CustomerPackagePage.fromJson(customerPackagesTabJson()).items.first;
+
+  screenGoldenTest(
+    'Seans geri ver',
+    fileName: 'paket_seans_geri_ver',
+    overrides: base(),
+    builder: (context) {
+      final p = tabPackage();
+      return sheet(
+        context,
+        RestoreSessionSheet(package: p, usages: burnedSessions(p)),
+      );
+    },
+  );
+
+  screenGoldenTest(
+    'Paketi devret',
+    fileName: 'paket_devret',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      TransferPackageSheet(
+        package: tabPackage(),
+        initialTo: CustomerSummary.fromJson(denizJson()),
       ),
     ),
   );

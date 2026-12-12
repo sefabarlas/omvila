@@ -145,3 +145,49 @@ String untilLabel(String localDate) {
   return "${formatDate(localDate, DateStyle.dayMonth)} $year'"
       '${_dativeSuffix(_yearLastWord(year))} kadar';
 }
+
+/// "Seans geri ver" (PaketSeansGeriVer): Gelmedi randevuda yanan seans
+/// pakete döner; kullanım silinmez (`package.sell`).
+Future<CustomerPackage> restorePackageSession(
+  OmvilaApi api,
+  CustomerPackage package,
+  String usageId,
+) => _call(
+  () => api.getManagePackagesApi().manageRestorePackageSession(
+    ifMatch: ifMatch(package.version),
+    customerPackageId: package.id,
+    usageId: usageId,
+  ),
+);
+
+/// "Paketi devret" (PaketDevret): kalan seanslar başka müşteriye geçer;
+/// geri alınmaz (`package.sell`).
+Future<CustomerPackage> transferCustomerPackage(
+  OmvilaApi api,
+  CustomerPackage package,
+  String toCustomerId, {
+  required String idempotencyKey,
+}) => _call(
+  () => api.getManagePackagesApi().manageTransferCustomerPackage(
+    ifMatch: ifMatch(package.version),
+    idempotencyKey: idempotencyKey,
+    customerPackageId: package.id,
+    packageTransferRequest: PackageTransferRequest(
+      toBrandCustomerId: toCustomerId,
+    ),
+  ),
+);
+
+/// Gelmedi randevuda yanmış, geri dönmemiş seanslar ("Seans geri ver"
+/// adayları).
+List<PackageSessionUsageView> burnedSessions(CustomerPackage p) => [
+  for (final u in p.usages ?? const <PackageSessionUsageView>[])
+    if (u.isNoShow && u.revertedUtc == null) u,
+];
+
+/// "Fön · 2 seans": kalan seansı olan kalemler.
+String remainingContents(CustomerPackage p) => [
+  for (final i in p.items)
+    if (i.remainingSessions > 0)
+      '${i.serviceName} · ${i.remainingSessions} seans',
+].join(', ');

@@ -227,6 +227,7 @@ void main() {
     Map<String, Object?> history, {
     bool withPackage = true,
     Map<String, Object?> sessionJson = ownerSessionJson,
+    Map<String, Object?>? packagesJson,
   }) => [
     ...base(sessionJson: sessionJson),
     customerProvider.overrideWith(
@@ -237,7 +238,9 @@ void main() {
           ManageListCustomerAppointments200Response.fromJson(history).items,
     ),
     customerPackagesProvider.overrideWith(
-      (ref, id) => withPackage
+      (ref, id) => packagesJson != null
+          ? CustomerPackagePage.fromJson(packagesJson).items
+          : withPackage
           ? CustomerPackagePage.fromJson(fonPackagePageJson()).items
           : const <CustomerPackage>[],
     ),
@@ -255,6 +258,21 @@ void main() {
     fileName: 'musteri_karti',
     overrides: card(selinJson(), customerAppointmentsJson()),
     builder: (_) => const CustomerCardScreen(customerId: selinId),
+  );
+
+  screenGoldenTest(
+    'Müşteri kartı paketler',
+    fileName: 'musteri_karti_paketler',
+    overrides: card(
+      selinJson(),
+      customerAppointmentsJson(),
+      withPackage: false,
+      packagesJson: customerPackagesTabJson(),
+    ),
+    builder: (_) => const CustomerCardScreen(
+      customerId: selinId,
+      initialTab: CustomerTab.packages,
+    ),
   );
 
   screenGoldenTest(

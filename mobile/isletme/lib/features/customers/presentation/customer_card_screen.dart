@@ -9,6 +9,7 @@ import 'package:omvila_isletme/features/appointments/presentation/appointment_fo
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
+import 'package:omvila_isletme/features/customers/presentation/customer_packages_tab.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_tabs.dart';
 import 'package:omvila_isletme/features/customers/presentation/loyalty_card.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -164,10 +165,6 @@ class _CardContentState extends ConsumerState<_CardContent> {
     final ownStaffId = session?.membership.staffId;
     final today = branchToday(ref.watch(clockProvider), defaultTimeZone);
     final historyAsync = ref.watch(customerAppointmentsProvider(c.id));
-    final packages = ref.watch(customerPackagesProvider(c.id)).value;
-    final active = packages
-        ?.where((p) => p.status == CustomerPackageStatus.active)
-        .firstOrNull;
     final firstVisit = c.visitCount == 0;
     final loyalty = (session?.can('customer.view') ?? false)
         ? ref.watch(customerLoyaltyCardProvider(c.id)).value
@@ -387,15 +384,7 @@ class _CardContentState extends ConsumerState<_CardContent> {
               ...history(rows),
               ..._notesSection(r, notes, title: 'Not'),
             ],
-            CustomerTab.packages => [
-              if (active != null)
-                _PackageCard(package: active)
-              else
-                Text(
-                  'Etkin paketi yok.',
-                  style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
-                ),
-            ],
+            CustomerTab.packages => [CustomerPackagesTab(customer: c)],
             CustomerTab.payments => [CustomerPaymentsTab(customerId: c.id)],
             CustomerTab.reviews => [CustomerReviewsTab(customerId: c.id)],
           },
@@ -499,87 +488,6 @@ class _SquareButton extends StatelessWidget {
         ),
       ),
       icon: Icon(icon, size: 20),
-    );
-  }
-}
-
-class _PackageCard extends ConsumerWidget {
-  const new({required this.package});
-
-  final CustomerPackage package;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final r = context.omvilaRenkler;
-    final p = package;
-    final branches = ref.watch(authControllerProvider).value?.branches ?? [];
-    final branch = branches.where((b) => b.id == p.branchId).firstOrNull;
-    final used = p.totalSessions - p.remainingSessions;
-    return SurfaceCard(
-      color: r.blokKum,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            p.packageName,
-            style: OmvilaYazi.baslik3.copyWith(color: r.blokKumMetin),
-          ),
-          if (branch != null)
-            Text(
-              branch.name,
-              style: OmvilaYazi.aciklama.copyWith(color: r.blokKumMetin),
-            ),
-          const SizedBox(height: OmvilaBosluk.bosluk2),
-          Text.rich(
-            TextSpan(
-              text: '${p.remainingSessions}',
-              style: OmvilaYazi.metrik.copyWith(color: r.blokKumMetin),
-              children: [
-                TextSpan(
-                  text: ' / ${p.totalSessions} seans kaldı',
-                  style: OmvilaYazi.govde.copyWith(
-                    color: r.blokKumMetin,
-                    letterSpacing: 0,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: OmvilaBosluk.bosluk2),
-          ExcludeSemantics(
-            child: Row(
-              spacing: OmvilaBosluk.bosluk1,
-              children: [
-                for (var i = 0; i < p.totalSessions; i++)
-                  Expanded(
-                    child: Container(
-                      height: 6,
-                      decoration: BoxDecoration(
-                        // Kullanılan seans açık kum tonu (MusteriKarti).
-                        color: i < used
-                            ? r.blokKumMetin.withValues(alpha: 0.14)
-                            : r.blokMarka,
-                        borderRadius: BorderRadius.circular(OmvilaKose.koseTam),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: OmvilaBosluk.bosluk3),
-          Row(
-            children: [
-              Icon(LucideIcons.clock, size: 14, color: r.blokKumMetin),
-              const SizedBox(width: OmvilaBosluk.bosluk1),
-              Text(
-                'Son kullanım '
-                '${formatDate(localDateOf(p.expiresOn), DateStyle.dayMonth)}',
-                style: OmvilaYazi.aciklama.copyWith(color: r.blokKumMetin),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }
