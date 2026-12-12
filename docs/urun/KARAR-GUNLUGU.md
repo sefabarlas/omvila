@@ -16,7 +16,7 @@ Eski hesaptaki tasarım sohbetinde alınan kararlar, gerekçeleri ve çalışma 
 | Müşteri iptalde neden seçmek zorunda; iptal ve saat değişikliğinin ayrı son süreleri var. | |
 | Bekleme listesinde açılan saat 15 dk tutulur. | |
 | Salon keşfi yok; müşteri salonu bağlantı veya QR ile ekler. | Ürün pazar yeri değil, salonun kendi aracı. |
-| v1'de WhatsApp yok. Kanallar SMS, push, e-posta. | WhatsApp v2'ye ertelendi (6 Aralık 2026); bkz. § v2'ye ertelenenler. |
+| WhatsApp v1'de, yalnız işlem mesajı için. Kanallar SMS, push, e-posta, WhatsApp. | 6 Aralık 2026'da v2'ye ertelenmişti; ürün sahibi 11 Aralık 2026'da v1'e aldı. Rakiplerin çoğu hatırlatmayı WhatsApp'tan gönderiyor. Ayrıntı § WhatsApp kararları. |
 | Sağlık verisi tutulmaz; doğum tarihi yerine yalnız doğum yılı. Telefon maskesi yalnız Personel rolünde. | KVKK riski. |
 | Prim, randevu Completed olunca doğar. | |
 
@@ -112,14 +112,23 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 - 3–4 salon sahibi ve birkaç müşteriyle prototip testi.
 - Backend açık sorular notu (yazılım oturumunda alan modeliyle birlikte ele alınacak).
 
+## WhatsApp kararları (11–12 Aralık 2026)
+
+6 Aralık'ta v2'ye ertelenen WhatsApp bildirimleri ürün sahibi kararıyla v1'e alındı. Sıra ve durum [yol-haritasi.md](yol-haritasi.md) A10'da, varsayımlar [acik-sorular.md](../acik-sorular.md) T-176'te.
+
+- **Sağlayıcı Verimor.** SMS ile aynı hesap; Verimor mesajı Connexease aracılığıyla Meta Cloud API'ye iletir. Gönderim `wapi.verimor.com.tr` REST API'siyle (`X-API-Key`), yalnız OTP ve hizmet (utility) şablonu; pazarlama şablonu API'den gönderilemez.
+- **Ücret SMS kredisinden düşer.** Verimor fiyat listesi (Aralık 2026), Türkiye: doğrulama 1, hizmet 1, pazarlama 13 kredi/mesaj; WhatsApp'ı olmayan veya mesajı alamayan alıcının kredisi iade edilir. Hizmet mesajı bir SMS ile aynı fiyatta olduğundan kontör modeli (S-14) değişmez: bir WhatsApp mesajı salonun kontöründen bir kontör düşer (varsayım, T-176).
+- **Tek OMVILA hesabı.** Mesajlar OMVILA'nın WhatsApp hesabından, görünen ad "OMVILA" ile gider; salon adı metnin içindedir. Salonlar kendi numarasını bağlamaz. Hesap, Meta'nın atadığı sanal numarayla açıldı; kendi numaraya geçiş ayrı karardır.
+- **Yalnız işlem mesajı.** Randevu ve kapora bildirimleri Meta onaylı hizmet şablonlarıyla gider (metinler [bildirimler.md](../standartlar/bildirimler.md) § WhatsApp şablonları). Kampanya, pazarlama ve serbest sohbet yoktur.
+- **Kapora mesajları da WhatsApp'tan gider** (12 Aralık 2026). Push denenmez: önce WhatsApp, teslim edilmezse SMS. Gerekçe: WhatsApp teslimi raporlanır, teslim edilmeyenin kredisi iade edilir, müşteri tek ücret öder.
+- **SMS'te kalanlar:** doğrulama kodu (ürün kuralı: telefon + SMS kodu), değerlendirme daveti (Meta pazarlama sayabilir; 13 kredi) ve "sıra yaklaştı".
+- **Meta tarafı (12 Aralık 2026):** işletme portföyü "Omvila" açıldı, işletme bilgileri vergi levhasıyla girildi, `omvila.com.tr` DNS kaydıyla doğrulandı, WhatsApp hesabı Verimor'a bağlandı. Görünen ad incelemesi ve işletme doğrulaması bekleniyor. Tanıtım sitesinin iletişim sayfası vergi levhasıyla eşitlendi (Meta siteyle belgeyi karşılaştırır).
+- **Önce tasarım:** müşteriye WhatsApp bildirimi onayı (Meta opt-in politikası), bildirim ayarlarında kanal, şablon metinleri tuvale girer; kod sahte sağlayıcıyla tasarımı beklemeden başlayabilir, görünen kısım beklemez.
+
 ## v2'ye ertelenenler
 
 Sıra, faz ve durum [yol-haritasi.md](yol-haritasi.md) dosyasındadır; burada kararlar ve gerekçeleri durur.
 
-- **WhatsApp bildirimleri** (6 Aralık 2026 kararı). Canlıya çıkıştan sonra ele alınır; v1 kuralı (kanallar SMS, push, e-posta) o zamana kadar geçerli. Ele alınırken bakılacaklar:
-  - Ön koşul: Meta işletme doğrulaması (şirket tescili), WhatsApp Business Platform hesabı (Cloud API doğrudan veya aracı firma), her mesaj türü için şablon onayı.
-  - Ücret: Meta, teslim edilen şablon mesajı başına ücret alır (Temmuz 2025'ten beri). Türkiye'de onay ve hatırlatma gibi hizmet mesajı (utility) SMS kontörünün satış fiyatından belirgin şekilde ucuz görünüyor (Aralık 2026 aracı kaynaklarda 0,0009–0,003 $; Meta'nın tarife tablosundan doğrulanmalı). Pazarlama mesajı daha pahalı ve İYS izni ister. Kontör modeline nasıl gireceği (S-14) yeniden kararlaştırılır.
-  - Ürün: WhatsApp'ı olmayan veya mesajı teslim edilmeyen müşteriye SMS'e geri düşme; müşteriden kanal izni (KVKK, İYS, aydınlatma metni); bildirim ayarları ve metinler için önce tasarım.
 - **Kampanya SMS'i ve İYS entegrasyonu** (T-09). v1'de kampanya gönderimi yok; aydınlatma metninde ileride kullanılacak bölüm hazır. Gönderen salon olduğu için İYS kaydı salonun yükümlülüğüdür.
 - **Abonelikte kartla otomatik çekim** (T-06). Sağlayıcı seçilene kadar abonelik yalnız havaleyle ödenir; canlıya çıkışa yetişmezse v2'ye kalır.
 - **Birden çok markaya üyelik** (S-16). v1'de bir kullanıcı yalnız bir markaya üyedir (alan-modeli.md). Faz C'de ertelendi (8 Aralık 2026).

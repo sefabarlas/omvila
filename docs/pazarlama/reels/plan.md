@@ -44,7 +44,7 @@ Sabitler:
 - **Ekranlar:** gerçek ürün ekranı, demo verisiyle, 3 kat çözünürlükte (bkz. § 4). Tasarım PNG'si ya da sitedeki küçük kopya kullanılmaz.
 - **Kapak ve ızgara:** profil ızgarası videonun ortadaki 1080×1440'ını gösterir (y 240–1680). İlk kare gönderilerle aynı düzendedir: sol üstte mercan büyük harfli etiket (ör. "KAPORA"), sağ üstte küçük yatay logo, y ≈ 340’ta (kırpımın üstünden ~100 px pay); başlık altında. Kapak karesi HTML'deki `<meta name="kapak" content="<sn>">` ile seçilir, `kaydet.mjs` onu `<ad>/kapak.png` olarak da yazar; Instagram'da kapak olarak bu görsel yüklenir.
 - **Metin kuralları:** "siz" hitabı; ünlem, emoji, "lütfen", "başarıyla", "kolayca", "sadece" yok. Uydurma sayı ("yüzde 40 daha az gelmeyen") ve müşteri yorumu yok; ekrandaki demo rakamları seslendirmede söylenmez.
-- **Söz verme sınırları:** kapora doğrudan işletmenin hesabına; WhatsApp, salon keşfi ve kartla abonelik ödemesi anılmaz; "güzellik sektörü" diye daraltılmaz.
+- **Söz verme sınırları:** kapora doğrudan işletmenin hesabına; WhatsApp (kanal canlıda çalışana kadar), salon keşfi ve kartla abonelik ödemesi anılmaz; "güzellik sektörü" diye daraltılmaz.
 
 ## 2. Seri
 

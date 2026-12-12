@@ -5,7 +5,7 @@ OMVILA, randevuyla çalışan işletmeler (kuaför, berber, güzellik salonu, sp
 ## 1. Önce bunları bilin (değişmez ürün kuralları)
 1. **OMVILA ödeme almaz.** Kartla ödeme, ödeme SDK'sı, kart formu yok. Kapora = müşterinin salonun IBAN'ına havalesi; salon "Kapora geldi" ile işaretler. (Tek istisna: salonun OMVILA aboneliği kartla çekilebilir.)
 2. **Salon keşfi yok.** Müşteri salonu bağlantı/QR ile ekler.
-3. **v1'de WhatsApp yok.** Kanallar SMS, push, e-posta.
+3. **WhatsApp yalnız işlem bildirimi için.** Kanallar SMS, push, e-posta, WhatsApp. Randevu ve kapora mesajları Meta onaylı şablonla gider, SMS'e geri düşer; WhatsApp'tan kampanya yok, doğrulama kodu SMS'tir. Kanal canlıda çalışmadan metinlerde vaat edilmez.
 4. **Sağlık verisi yok;** doğum tarihi yerine yalnız doğum yılı.
 5. **Müşteri verisi işletmeye aittir;** bir marka başka markanın verisini asla görmez.
 6. **Randevu durumları yedi tanedir:** `Draft, PendingApproval, Confirmed, CheckedIn, Completed, Cancelled, NoShow`. "Kapora bekleniyor" türetilmiş gösterimdir. Müşteriye "reddedildi" denmez, "iptal" denir.
