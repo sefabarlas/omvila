@@ -36,6 +36,8 @@ const _ownerPermissions = [
   'package.sell',
   'review.reply',
   'loyalty.adjust',
+  'product.manage',
+  'stock.manage',
 ];
 
 /// İşletme sahibi oturumu.

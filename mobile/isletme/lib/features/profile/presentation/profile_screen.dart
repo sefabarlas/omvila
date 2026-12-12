@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/owner/presentation/panel_sheet.dart';
+import 'package:omvila_isletme/features/products/data/product_repository.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
 import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
@@ -59,6 +60,7 @@ class ProfileScreen extends ConsumerWidget {
     final canReviews = session.can('review.view');
     final canPackages =
         session.can('package.manage') || session.can('package.sell');
+    final canProducts = canViewProducts(session.can);
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(
@@ -97,7 +99,11 @@ class ProfileScreen extends ConsumerWidget {
               _CommissionTiles(summary: summary),
             ],
             // İşletme: yalnız uygulamada ekranı olan satırlar.
-            if (canCash || canWaitlist || canReviews || canPackages) ...[
+            if (canCash ||
+                canWaitlist ||
+                canReviews ||
+                canPackages ||
+                canProducts) ...[
               const _Section('İşletme'),
               MenuGroup(
                 items: [
@@ -107,6 +113,13 @@ class ProfileScreen extends ConsumerWidget {
                       title: 'Kasa',
                       subtitle: 'Günün tahsilatı ve gün kapatma',
                       onTap: () => context.push(Routes.cash),
+                    ),
+                  if (canProducts)
+                    MenuItem(
+                      icon: LucideIcons.packageOpen,
+                      title: 'Ürünler',
+                      subtitle: 'Stok, ürün satışı ve sayım',
+                      onTap: () => context.push(Routes.products),
                     ),
                   if (canWaitlist)
                     MenuItem(
