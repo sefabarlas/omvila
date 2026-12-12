@@ -793,6 +793,9 @@ abstract final class OmvilaBoyut {
   static const double ekranGenislik = 390;
 }
 
+/// Personel takvim rengi seçenekleri (panel personel-renk-*), hex; API'de `Staff.calendarColor` olarak saklanır.
+const List<String> omvilaPersonelRenkleri = ['#14857A', '#D85E40', '#9C8566', '#2F6BB8', '#2E7D32', '#6E706A'];
+
 /// Süreler ve eğriler. Azaltılmış hareket açıkken kayma ve büyüme yerine yalnız `sureAzaltilmis` opaklık geçişi kalır.
 abstract final class OmvilaHareket {
   /// Basma geri bildirimi.

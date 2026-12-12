@@ -41,7 +41,7 @@ void main() {
     int profileStatus = 200,
   }) => openTab(
     tester,
-    'Profil',
+    'Menü',
     session: session,
     setup: (api) => api
       ..reply('GET', '/api/v1/manage/me/commission-summary', commissionJson())
@@ -98,16 +98,16 @@ void main() {
       expect(find.text('Yalnız size ait bilgiler.'), findsOneWidget);
     });
 
-    testWidgets('alt satır: kendi unvanı · şube; unvan boşsa rol adı', (
+    testWidgets('alt satır: işletme · kendi unvanı; unvan boşsa rol adı', (
       tester,
     ) async {
       await openProfile(tester, profile: myProfileJson(title: 'Kuaför'));
-      expect(find.text('Kuaför · Kadıköy'), findsOneWidget);
+      expect(find.text('Kuaför Defne · Kuaför'), findsOneWidget);
     });
 
     testWidgets('unvan yoksa rol adı', (tester) async {
       await openProfile(tester, profile: myProfileJson(title: null));
-      expect(find.text('İşletme sahibi · Kadıköy'), findsOneWidget);
+      expect(find.text('Kuaför Defne · İşletme sahibi'), findsOneWidget);
     });
 
     testWidgets("personel kaydı yoksa (404) Profilim'e götürmez", (
@@ -457,7 +457,7 @@ void main() {
 
     Future<Harness> openSettings(WidgetTester tester) async {
       final h = await openProfile(tester, session: logoSession);
-      await tester.tap(find.byTooltip('Ayarlar'));
+      await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       return h;
     }
@@ -530,7 +530,7 @@ void main() {
       Map<String, Object?>? session,
     }) async {
       final h = await openProfile(tester, session: session);
-      await tester.tap(find.byTooltip('Ayarlar'));
+      await tapCentered(tester, find.text('Ayarlar'));
       await tester.pumpAndSettle();
       return h;
     }

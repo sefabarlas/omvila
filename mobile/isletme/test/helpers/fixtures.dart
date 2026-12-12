@@ -26,6 +26,9 @@ const _ownerPermissions = [
   'walkin.manage',
   'commission.view',
   'settings.manage',
+  'service.manage',
+  'staff.manage',
+  'report.view',
 ];
 
 /// İşletme sahibi oturumu.

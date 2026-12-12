@@ -41,6 +41,13 @@ export type Scale = (typeof scales)[number];
 const reference = /^\{([a-z0-9-]+)\}$/;
 
 /** Renk değerini temaya göre çözer; "{gri-0}" gibi başvuruları izler. */
+/** Personel takvim rengi seçenekleri (panel personel-renk-*), hex; API'de Staff.calendarColor olarak saklanır. */
+export function staffColorHexes(panel: TokenSource): string[] {
+  return panel.color.tokens
+    .filter((t) => t.name.startsWith('personel-renk-'))
+    .map((t) => resolveColor(panel, t.name, 'light'));
+}
+
 export function resolveColor(
   source: TokenSource,
   name: string,
@@ -162,10 +169,7 @@ export function generateTypeScript(sources: Record<Scale, TokenSource>): string 
   }
 
   // Personel takvim renkleri API'de hex saklanır (Staff.calendarColor); seçenekler buradan okunur, kodda hex yazılmaz.
-  const panel = sources.panel;
-  const staffColors = panel.color.tokens
-    .filter((t) => t.name.startsWith('personel-renk-'))
-    .map((t) => resolveColor(panel, t.name, 'light'));
+  const staffColors = staffColorHexes(sources.panel);
   lines.push(
     '/** Personel takvim rengi seçenekleri (panel personel-renk-*), hex. */',
     `export const personelRenkleri = [${staffColors.map((c) => `'${c}'`).join(', ')}] as const;`,
