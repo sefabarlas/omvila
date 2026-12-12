@@ -16,6 +16,14 @@ import 'today_screen_test.dart' show tapCentered;
 void main() {
   const listPath = '/api/v1/manage/packages';
 
+  Map<String, Object?> without(String permission) => {
+    ...ownerSessionJson,
+    'permissions': [
+      for (final p in ownerSessionJson['permissions']! as List<Object?>)
+        if (p != permission) p,
+    ],
+  };
+
   Future<Harness> open(
     WidgetTester tester, {
     Map<String, Object?>? list,
@@ -76,5 +84,84 @@ void main() {
   testWidgets('boş: Paket oluştur', (tester) async {
     await open(tester, list: packageListJson(items: const []));
     expect(find.text('Henüz paket tanımı yok'), findsOneWidget);
+    expect(find.text('Paket oluştur'), findsOneWidget);
+  });
+
+  testWidgets('yalnız package.sell: oluşturma yok', (tester) async {
+    await open(tester, session: without('package.manage'));
+    expect(find.byTooltip('Paket oluştur'), findsNothing);
+    await tester.tap(find.text('Fön paketi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paketi düzenle'), findsNothing);
+  });
+
+  testWidgets('Paket oluştur: denetim, gövde, liste tazelenir', (tester) async {
+    final h = await open(
+      tester,
+      setup: (api) => api.reply('POST', listPath, packageJson(), status: 201),
+    );
+    await tester.tap(find.byTooltip('Paket oluştur'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Paketi oluştur'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paket adı 2–80 karakter olmalı.'), findsOneWidget);
+    expect(
+      find.text('En az bir hizmet ekleyin; her birinde 1–100 seans.'),
+      findsOneWidget,
+    );
+    expect(h.api.to('POST', listPath), isEmpty);
+
+    await tester.enterText(find.byType(TextField).at(0), 'Fön · 6 seans');
+    await tester.enterText(find.byType(TextField).at(1), '1.700');
+    await tester.tap(find.text('Hizmet ekle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fön').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(2), '6');
+    await tester.tap(find.text('3 ay'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('6 ay').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Başka müşteriye devredilebilir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Paketi oluştur'));
+    await tester.pumpAndSettle();
+
+    final post = h.api.to('POST', listPath).single;
+    expect(post.options.headers['Idempotency-Key'], isNotEmpty);
+    expect(post.body, {
+      'name': 'Fön · 6 seans',
+      'price': {'amountMinor': 170000, 'currency': 'TRY'},
+      'items': [
+        {'serviceId': fonId, 'sessionCount': 6},
+      ],
+      'validityDays': 180,
+      'saleCommissionPercent': null,
+      'isAvailableAllBranches': true,
+      'isActive': true,
+      'isTransferable': true,
+    });
+    expect(find.text('Paket oluşturuldu'), findsOneWidget);
+    expect(h.api.to('GET', listPath), hasLength(2));
+  });
+
+  testWidgets('düzenle: If-Match, satıştan kaldır', (tester) async {
+    final h = await open(
+      tester,
+      setup: (api) =>
+          api.reply('PUT', '$listPath/$fonPackageId', packageJson()),
+    );
+    await tester.tap(find.text('Fön paketi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Paketi düzenle'), findsOneWidget);
+    await tester.tap(find.text('Satışta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+    final put = h.api.to('PUT', '$listPath/$fonPackageId').single;
+    expect(put.options.headers['If-Match'], 'p1');
+    final body = put.body! as Map<String, Object?>;
+    expect(body['isActive'], false);
+    expect(body['price'], {'amountMinor': 100000, 'currency': 'TRY'});
   });
 }

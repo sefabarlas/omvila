@@ -22,6 +22,7 @@ import 'package:omvila_isletme/features/new_appointment/data/booking_repository.
 import 'package:omvila_isletme/features/new_appointment/presentation/new_appointment_screen.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/packages/data/package_repository.dart';
+import 'package:omvila_isletme/features/packages/presentation/package_edit_screen.dart';
 import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
@@ -440,6 +441,26 @@ void main() {
       ),
     ],
     builder: (_) => const PackagesScreen(),
+  );
+
+  screenGoldenTest(
+    'Paket oluştur',
+    fileName: 'paket_olustur',
+    overrides: base(),
+    builder: (_) => PackageEditScreen(
+      template: PackageDefinition.fromJson({
+        ...packageJson(name: 'Manikür · 6 seans', priceMinor: 170000),
+        'items': [
+          {'serviceId': fonId, 'serviceName': 'Manikür', 'sessionCount': 6},
+          {
+            'serviceId': kesimId,
+            'serviceName': 'Kalıcı oje',
+            'sessionCount': 2,
+          },
+        ],
+        'saleCommissionPercent': 10,
+      }),
+    ),
   );
 
   screenGoldenTest(

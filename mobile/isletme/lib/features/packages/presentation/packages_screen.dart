@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/packages/data/package_repository.dart';
+import 'package:omvila_isletme/features/packages/presentation/package_edit_screen.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -13,13 +14,14 @@ import 'package:omvila_ui/omvila_ui.dart';
 const _expiringSoonDays = 30;
 
 /// Paketler (Paketler, PaketlerBos, Dilim 10): ilk şubenin üst kartları ve
-/// paket tanımları.
+/// paket tanımları. Oluşturma ve düzenleme `package.manage` ile.
 class PackagesScreen extends ConsumerWidget {
   /// Paketler.
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final r = context.omvilaRenkler;
     final session = ref.watch(authControllerProvider).value;
     if (session == null || session.branches.isEmpty) {
       return const SizedBox.shrink();
@@ -28,7 +30,11 @@ class PackagesScreen extends ConsumerWidget {
     final branch = session.branches.first;
     final async = ref.watch(packagesProvider(branch.id));
     final data = async.value;
+    final canManage = session.can('package.manage');
     final hasItems = data?.items.isNotEmpty ?? false;
+    void create() => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const PackageEditScreen()));
     return Scaffold(
       body: SafeArea(
         child: RefreshIndicator(
@@ -47,10 +53,27 @@ class PackagesScreen extends ConsumerWidget {
                     ? '${data!.items.length} paket tanımı · ${branch.name}'
                     : branch.name,
                 showBack: true,
+                trailing: canManage && hasItems
+                    ? IconButton.filled(
+                        tooltip: 'Paket oluştur',
+                        onPressed: create,
+                        style: IconButton.styleFrom(
+                          backgroundColor: r.metin,
+                          foregroundColor: r.zemin,
+                          fixedSize: const Size(44, 44),
+                        ),
+                        icon: const Icon(LucideIcons.plus, size: 20),
+                      )
+                    : null,
               ),
               const SizedBox(height: OmvilaBosluk.bosluk4),
               if (data != null)
-                ..._content(context, data)
+                ..._content(
+                  context,
+                  data,
+                  canManage: canManage,
+                  onCreate: create,
+                )
               else if (async.hasError)
                 LoadError(
                   title: 'Paketler yüklenemedi',
@@ -67,25 +90,36 @@ class PackagesScreen extends ConsumerWidget {
     );
   }
 
-  List<Widget> _content(BuildContext context, PackageList data) {
+  List<Widget> _content(
+    BuildContext context,
+    PackageList data, {
+    required bool canManage,
+    required VoidCallback onCreate,
+  }) {
     final r = context.omvilaRenkler;
     if (data.items.isEmpty) {
       return [
-        const SurfaceCard(
-          padding: EdgeInsets.symmetric(
+        SurfaceCard(
+          padding: const EdgeInsets.symmetric(
             horizontal: OmvilaBosluk.bosluk4,
             vertical: OmvilaBosluk.bosluk8,
           ),
           child: Column(
             spacing: OmvilaBosluk.bosluk6,
             children: [
-              OmvilaBosDurum(
+              const OmvilaBosDurum(
                 ikon: LucideIcons.package,
                 baslik: 'Henüz paket tanımı yok',
                 aciklama:
                     'Seans paketi oluşturun; müşteri peşin alır, her '
                     'gelişinde bir seans düşer.',
               ),
+              if (canManage)
+                OmvilaButon(
+                  etiket: 'Paket oluştur',
+                  ikon: LucideIcons.plus,
+                  onPressed: onCreate,
+                ),
             ],
           ),
         ),
@@ -122,7 +156,7 @@ class PackagesScreen extends ConsumerWidget {
       const SectionHeader('Paket tanımları'),
       const SizedBox(height: OmvilaBosluk.bosluk2),
       for (final p in data.items) ...[
-        _PackageRow(package: p),
+        _PackageRow(package: p, canManage: canManage),
         const SizedBox(height: OmvilaBosluk.bosluk2),
       ],
       const SizedBox(height: OmvilaBosluk.bosluk2),
@@ -136,15 +170,23 @@ class PackagesScreen extends ConsumerWidget {
 }
 
 class _PackageRow extends StatelessWidget {
-  const new({required this.package});
+  const new({required this.package, required this.canManage});
 
   final PackageDefinition package;
+  final bool canManage;
 
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final p = package;
     return SurfaceCard(
+      onTap: canManage
+          ? () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => PackageEditScreen(package: p),
+              ),
+            )
+          : null,
       child: Row(
         spacing: OmvilaBosluk.bosluk3,
         children: [
