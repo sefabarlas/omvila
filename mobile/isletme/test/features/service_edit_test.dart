@@ -114,6 +114,12 @@ void main() {
       find.text('Aşamalar toplamı 1 sa 25 dk. Süre bu toplamla aynı olmalı.'),
       findsOneWidget,
     );
+    // Klavye dışarı basınca kapandığı için sayfa eski alana geri kaymaz.
+    await tester.scrollUntilVisible(
+      field('Süre'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(tester.widget<TextField>(field('Süre')).controller!.text, '85');
 
     await tap(tester, find.text('IBAN tanımlı · havale süresi 2 saat'));

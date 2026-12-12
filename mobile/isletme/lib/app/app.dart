@@ -7,6 +7,7 @@ import 'package:omvila_isletme/app/router.dart';
 import 'package:omvila_isletme/features/push/data/device_registration.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
+import 'package:omvila_isletme/shared/keyboard_dismiss.dart';
 import 'package:omvila_isletme/shared/tema_tercihi_controller.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -57,6 +58,8 @@ class _IsletmeAppState extends ConsumerState<IsletmeApp> {
       supportedLocales: const [Locale('tr', 'TR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) =>
+          KeyboardDismiss(child: child ?? const SizedBox.shrink()),
     );
   }
 }
