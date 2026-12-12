@@ -24,10 +24,22 @@ describe('KVKK aydınlatma metni', () => {
     return render(<KvkkPage />);
   }
 
+  // Kural: acik-sorular.md H-07, kisisel-veri-envanteri.md § 5 (ürün sahibi kararı 2026-12-12): salon adına giden WhatsApp
+  // mesajında telefon ve mesaj bilgileri Meta'ya (ABD) gider; veri sorumlusu salondur.
+  it('yurt dışına aktarımda WhatsApp ve Meta', () => {
+    renderPage();
+    expect(
+      screen.getByText(
+        /mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya \(ABD\) aktarılır/,
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText(/Bu verilerin veri sorumlusu salondur/)).toBeTruthy();
+  });
+
   it('başlık, sürüm ve Tebliğ md. 4 bölümleri', () => {
     renderPage();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('KVKK aydınlatma metni');
-    expect(screen.getByText('Sürüm: 3 Aralık 2026')).toBeTruthy();
+    expect(screen.getByText('Sürüm: 12 Aralık 2026')).toBeTruthy();
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual([
       'Veri sorumlusu',

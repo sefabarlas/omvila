@@ -95,7 +95,7 @@ describe('giriş', () => {
       businessName: 'Kuaför Defne',
       industryCode: 'hair_salon',
       acceptedTerms: true,
-      privacyNoticeVersion: '2026-12-03',
+      privacyNoticeVersion: '2026-12-12',
     });
   });
 
