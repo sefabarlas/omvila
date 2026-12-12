@@ -63,7 +63,7 @@ class FakeImageCropper implements ImageCropper {
     return renderResult ??
         (Uint8List(512)..setAll(
           0,
-          target == CropTarget.photo
+          target != CropTarget.logo
               ? const [0xFF, 0xD8, 0xFF]
               : const [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A],
         ));

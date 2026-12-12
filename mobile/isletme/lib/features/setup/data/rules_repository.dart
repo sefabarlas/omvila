@@ -133,6 +133,21 @@ class RulesActions {
     return saved;
   }
 
+  /// Rezervasyon sayfası ayarlarını kaydeder.
+  Future<BookingPageSettings> saveBookingPage(
+    BookingPageSettings current,
+    BookingPageSettingsUpdate update,
+  ) async {
+    final saved = await _call(
+      () => _api.manageUpdateBookingPageSettings(
+        ifMatch: ifMatch(current.version),
+        bookingPageSettingsUpdate: update,
+      ),
+    );
+    _ref.invalidate(bookingPageProvider);
+    return saved;
+  }
+
   void _refresh() => _ref
     ..invalidate(brandSettingsProvider)
     ..invalidate(bankAccountProvider)
@@ -143,3 +158,18 @@ class RulesActions {
 final Provider<RulesActions> rulesActionsProvider = Provider<RulesActions>(
   RulesActions.new,
 );
+
+/// Rezervasyon sayfası ayarları ve bağlantısı (RezervasyonSayfasi).
+final FutureProvider<BookingPageSettings> bookingPageProvider =
+    FutureProvider.autoDispose<BookingPageSettings>(
+      (ref) => _call(
+        ref.watch(apiProvider).getManageBrandApi().manageGetBookingPageSettings,
+      ),
+    );
+
+/// Bağlantı adı kuralı (sözleşme: küçük harf, rakam, tire; 3–60).
+final RegExp slugPattern = RegExp(r'^[a-z0-9-]{3,60}$');
+
+/// Adresin görünen hâli: "omvila.com.tr/kuafor-alya".
+String displayUrl(String url) =>
+    url.replaceFirst(RegExp('^https?://'), '').replaceFirst(RegExp(r'/$'), '');

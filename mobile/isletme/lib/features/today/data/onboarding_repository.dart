@@ -75,17 +75,18 @@ class OnboardingActions {
   }
 
   /// Rezervasyon bağlantısı paylaşıldı: adım tamamlanır (sunucu kuralı).
-  Future<void> bookingLinkShared() async {
+  Future<void> bookingLinkShared() =>
+      record(ManageRecordOnboardingEventRequestEventEnum.bookingLinkCopied);
+
+  /// Kurulum olayını bildirir (bağlantı, QR kartı, hikâye görseli).
+  Future<void> record(ManageRecordOnboardingEventRequestEventEnum event) async {
     try {
       await _ref
           .read(apiProvider)
           .getManageSessionApi()
           .manageRecordOnboardingEvent(
             manageRecordOnboardingEventRequest:
-                ManageRecordOnboardingEventRequest(
-                  event: ManageRecordOnboardingEventRequestEventEnum
-                      .bookingLinkCopied,
-                ),
+                ManageRecordOnboardingEventRequest(event: event),
           );
     } on DioException {
       // Olay kaybolursa adım açık kalır; bir sonraki paylaşımda tamamlanır.
