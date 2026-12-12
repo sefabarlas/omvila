@@ -17,6 +17,7 @@ import 'package:omvila_isletme/features/profile/presentation/notification_settin
 import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/setup/data/business_repository.dart';
+import 'package:omvila_isletme/features/setup/data/gallery_repository.dart';
 import 'package:omvila_isletme/features/setup/data/hours_repository.dart';
 import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
@@ -26,6 +27,7 @@ import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.d
 import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/gallery_card.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_edit_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/service_templates_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/services_screen.dart';
@@ -59,7 +61,7 @@ import 'helpers/screen_golden.dart';
 // Kural: dilim-05 KK11 — Sira, SiraBos, SiraEkle, Musteriler,
 // MusterilerAramaYok, MusterilerBos, MusteriKarti, MusteriKartiYeni,
 // Bildirimler, BildirimlerBos, Profil, Profilim, FotografKirp, Ayarlar
-// (logolu ve logosuz), LogoKirp,
+// (logolu ve logosuz), LogoKirp, GaleriKirp,
 // BildirimAyar açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
@@ -629,8 +631,25 @@ void main() {
       bookingPageProvider.overrideWith(
         (ref) => BookingPageSettings.fromJson(bookingPageJson),
       ),
+      galleryBrandProvider.overrideWith(
+        (ref) => Brand.fromJson(brandJson(gallery: 5)),
+      ),
     ],
     builder: (_) => const BookingPageScreen(),
+  );
+
+  screenGoldenTest(
+    'Galeri fotoğrafı',
+    fileName: 'rezervasyon_galeri_foto',
+    overrides: base(),
+    builder: (context) => sheet(
+      context,
+      const PhotoSheet(
+        url: 'https://img.test/gallery/2.jpg',
+        index: 1,
+        count: 5,
+      ),
+    ),
   );
 
   screenGoldenTest(
@@ -787,6 +806,18 @@ void main() {
       image: sampleImage(1600, 400),
       target: CropTarget.logo,
       fileName: 'logo.png',
+    ),
+  );
+
+  // GaleriKirp: galeri fotoğrafı 4:3 çerçeveyi doldurur.
+  screenGoldenTest(
+    'Galeri fotoğrafını kırpın',
+    fileName: 'galeri_kirp',
+    overrides: base(),
+    builder: (_) => ImageCropScreen(
+      image: sampleImage(1600, 1000),
+      target: CropTarget.gallery,
+      fileName: 'IMG_0002.jpg',
     ),
   );
 
