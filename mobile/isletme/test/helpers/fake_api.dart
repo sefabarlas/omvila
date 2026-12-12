@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omvila_isletme/app/app.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/owner/data/subscription_repository.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/setup/data/share_images.dart';
 import 'package:omvila_isletme/main.dart';
@@ -155,6 +156,9 @@ class Harness {
   /// Sistem paylaşımıyla gönderilen görseller (QR kartı, hikâye görseli).
   final sharedImages = <({Uint8List png, String fileName})>[];
 
+  /// Sistem paylaşımıyla gönderilen dosyalar (fatura PDF'i).
+  final sharedFiles = <({String fileName, String mimeType})>[];
+
   /// Galeriden görsel seçici (varsayılan vazgeçer).
   ImagePickerService imagePicker = () async => null;
 
@@ -180,6 +184,10 @@ class Harness {
       (png, fileName) async => sharedImages.add((png: png, fileName: fileName)),
     ),
     pickersProvider.overrideWithValue(pickers),
+    shareFileProvider.overrideWithValue(
+      (bytes, fileName, mimeType) async =>
+          sharedFiles.add((fileName: fileName, mimeType: mimeType)),
+    ),
   ];
 
   /// Yenileme jetonu kayıtlı, oturum ve izin ekranı geçilmiş.

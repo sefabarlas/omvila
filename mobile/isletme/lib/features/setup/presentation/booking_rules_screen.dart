@@ -254,7 +254,7 @@ class _RulesFormState extends ConsumerState<_RulesForm> {
             const SizedBox(height: OmvilaBosluk.bosluk4),
             Text(
               'Personele ek yetkiler (kendi randevusunu iptal, kapora '
-              'işaretleme) salon panelinde Roller ve yetkiler’de.',
+              'işaretleme) Menü › Personel yetkileri’nde.',
               style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
             ),
           ],
