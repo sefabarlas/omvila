@@ -102,6 +102,8 @@ public static class SalesModule
         services.AddScoped<Features.Products.ProductStock>();
         services.AddScoped<Features.ProductSales.ProductSaleWriter>();
         services.AddScoped<Features.ProductSales.ProductSaleReader>();
+        services.AddScoped<Features.ProductSales.AppointmentProductSales>();
+        services.AddScoped<IProductSales>(sp => sp.GetRequiredService<Features.ProductSales.AppointmentProductSales>());
     }
 
     public static IEndpointRouteBuilder MapSalesEndpoints(this IEndpointRouteBuilder app)

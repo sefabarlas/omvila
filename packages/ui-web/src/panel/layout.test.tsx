@@ -242,6 +242,28 @@ describe('DataTable', () => {
     expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining({ id: '2' }));
   });
 
+  it('isRowClickable: yalnız uyan satır tıklanır ve odaklanır', async () => {
+    const onRowClick = vi.fn();
+    render(
+      <DataTable<Row>
+        caption="Kasa"
+        rows={[
+          { id: '1', name: 'Saç kesimi', visits: 1 },
+          { id: '2', name: 'Ürün satışı', visits: 2 },
+        ]}
+        rowKey={(row) => row.id}
+        onRowClick={onRowClick}
+        isRowClickable={(row) => row.id === '2'}
+        columns={[{ key: 'name', label: 'Kalem', render: (row) => row.name }]}
+      />,
+    );
+    await userEvent.click(screen.getByText('Saç kesimi'));
+    expect(onRowClick).not.toHaveBeenCalled();
+    expect(screen.getByText('Saç kesimi').closest('tr')?.tabIndex).toBe(-1);
+    await userEvent.click(screen.getByText('Ürün satışı'));
+    expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining({ id: '2' }));
+  });
+
   it('eylem sütunu başlığı görünmez, ekran okuyucuya okunur', () => {
     render(
       <DataTable<Row>
