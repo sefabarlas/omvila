@@ -154,6 +154,11 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TabletTakvim](ekranlar/salon-paneli/TabletTakvim.png) | Tablet: takvim | 2 | — | ✓ |
 | [TabletDikeyTakvim](ekranlar/salon-paneli/TabletDikeyTakvim.png) | Tablet dikey: takvim | 2 | — | ✓ |
 | [TabletDikeyMusteriler](ekranlar/salon-paneli/TabletDikeyMusteriler.png) | Tablet dikey: müşteriler | 2 | — | ✓ |
+| [TelefonMenu](ekranlar/salon-paneli/TelefonMenu.png) | Telefon: kenar menü çekmecesi (599 px ve altı) | 10 | — | ✓ |
+| [TelefonMusteriler](ekranlar/salon-paneli/TelefonMusteriler.png) | Telefon: müşteriler, CSV içe ve dışa aktarma | 10 | — | ✓ |
+| [TelefonMusteriKarti](ekranlar/salon-paneli/TelefonMusteriKarti.png) | Telefon: müşteri kartı, birleştir ve KVKK silme talebi | 10 | — | ✓ |
+| [TelefonAyarlarSube](ekranlar/salon-paneli/TelefonAyarlarSube.png) | Telefon: ayarlar, şubeler ve saatler, şube ekle | 10 | — | ✓ |
+| [TelefonPersonel](ekranlar/salon-paneli/TelefonPersonel.png) | Telefon: personel, Google Takvim bağlantısı | 10 | — | ✓ |
 | [Durumlar](ekranlar/salon-paneli/Durumlar.png) | Durum desenleri | 1–6 | — | ✓ |
 
 ## Platform paneli
@@ -262,7 +267,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MusteriKartiYeni](ekranlar/isletme-uygulamasi/MusteriKartiYeni.png) | Yeni müşteri kartı | 5 | manageGetCustomer | ✓ |
 | [Bildirimler](ekranlar/isletme-uygulamasi/Bildirimler.png) | Bildirimler | 5 | manageListInAppNotifications | ✓ |
 | [BildirimlerBos](ekranlar/isletme-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
-| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Menü sekmesi: profil + primim; İşletme, Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli dahil) bölümleri (S-30) | 5 / 10 | manageGetSession, manageGetCommissionReport | ✓ |
+| [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Menü sekmesi: profil + primim; İşletme (Ürünler dahil), Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli dahil) bölümleri (S-30) | 5 / 10 | manageGetSession, manageGetCommissionReport | ✓ |
 | [Profilim](ekranlar/isletme-uygulamasi/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [FotografKirp](ekranlar/isletme-uygulamasi/FotografKirp.png) | Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince) | B2 | manageUploadStaffPhoto | ✓ |
 | [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
@@ -340,6 +345,17 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Sadakat](ekranlar/isletme-uygulamasi/Sadakat.png) | Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme | 10 | manageGetLoyaltyProgram, manageUpdateLoyaltyProgram | ✓ |
 | [PersonelYetkileri](ekranlar/isletme-uygulamasi/PersonelYetkileri.png) | Personele ek yetkiler: kendi randevusunu iptal, kapora işaretleme | 10 | manageGetStaffPermissionSettings, manageUpdateStaffPermissionSettings | ✓ |
 | [PanelGerekli](ekranlar/isletme-uygulamasi/PanelGerekli.png) | Salon panelinden yapılır (alt sayfa): webde kalan işler, panel bağlantısı (S-31) | 10 | — | ✓ |
+| [Urunler](ekranlar/isletme-uygulamasi/Urunler.png) | Ürünler: bloklar, arama, Azalan/Tükendi/Arşiv süzgeci, şube stoklu liste, Ürün sat (C3) | 11 | manageListProducts | ✓ |
+| [UrunlerBos](ekranlar/isletme-uygulamasi/UrunlerBos.png) | Ürün yok | 11 | — | ✓ |
+| [UrunDetay](ekranlar/isletme-uygulamasi/UrunDetay.png) | Ürün ayrıntısı: stok ve eşik, fiyat, prim, son hareketler, stok girişi/düş, düzenle, arşivle | 11 | manageGetProduct, manageUpdateProduct | ✓ |
+| [UrunEkle](ekranlar/isletme-uygulamasi/UrunEkle.png) | Ürün ekle ve düzenle: ad, marka, barkod, fiyat, prim, azalma eşiği, başlangıç stoku | 11 | manageCreateProduct, manageUpdateProduct | ✓ |
+| [StokHareketi](ekranlar/isletme-uygulamasi/StokHareketi.png) | Stok girişi (alt sayfa) | 11 | manageRecordStockMovement | ✓ |
+| [StokDus](ekranlar/isletme-uygulamasi/StokDus.png) | Stoktan düş: salonda kullanıldı, fire (alt sayfa) | 11 | manageRecordStockMovement | ✓ |
+| [StokSayimi](ekranlar/isletme-uygulamasi/StokSayimi.png) | Stok sayımı: sayılan adet, fark, sayımı kaydet | 11 | manageListProducts, manageRecordStockCount | ✓ |
+| [UrunSat](ekranlar/isletme-uygulamasi/UrunSat.png) | Ürün sat (randevusuz): müşteri isteğe bağlı, kalemler, satan personel, ödeme yöntemi | 11 | manageSellProducts | ✓ |
+| [OdemeAlUrun](ekranlar/isletme-uygulamasi/OdemeAlUrun.png) | Tamamla ve ödeme al: ürün kalemi, satan personel | 11 | manageCompleteAppointment | ✓ |
+| [KasaUrun](ekranlar/isletme-uygulamasi/KasaUrun.png) | Kasa: Ürünler düğmesi, ürün satışı satırları (dokununca iade) | 11 | manageGetCashDay | ✓ |
+| [UrunIade](ekranlar/isletme-uygulamasi/UrunIade.png) | Ürün iadesi: adet, stoka geri ekle, neden (alt sayfa) | 11 | manageGetProductSale, manageReturnProducts | ✓ |
 
 ## Bildirim ve dağıtım
 

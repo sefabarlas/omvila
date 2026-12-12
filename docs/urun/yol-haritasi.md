@@ -22,6 +22,7 @@ Amaç: Şirket tescili gelince v1'i günler içinde açabilmek.
 | A7 | Salon sahipleriyle prototip testi (3–4 salon, birkaç müşteri) | Ürünün en büyük bilinmeyeni; Faz B ve C'nin sırasını belirler | Test sunucusu ve demo verisi (hazır) | — | Öneri |
 | A8 | **Salon yönetimi OMVILA İşletme'de** ([Dilim 10 taslağı](../dilimler/dilim-10-isletme-uygulamasi-yonetim.md)): telefonla kayıt ve kurulum, ardından kasa, paket ve müşteri işleri, en son sahip işleri (rapor, abonelik, kontör) | Çoğu salonda bilgisayar yok, işletmeler telefonla çalışıyor. Bugün kayıt, kurulum ve yönetim yalnız panelde ve panel telefona uygun değil (en dar kırılım 899 px), yani bilgisayarı olmayan salon hesap açamıyor | Tasarım; yeni uç yok. Parça 1 (kayıt ve kurulum) canlıya çıkıştan önce önerilir (S-32) | B | Onaylandı (11 Ara 2026, S-29…S-32); Parça 1 tasarımı hazır, uygulama sırada |
 | A9 | **Aynı imaj kuralı:** her sürüm Actions'ta bir kez derlenip GHCR'a konur; test sunucusunda denenen imaj özeti onaylı dağıtımla canlıya çıkar, canlıda derleme yapılmaz | Bugün test ve canlı ayrı derleniyor; testte denenen derleme canlıdakiyle birebir aynı değil. Web yüzeyleri (salon paneli, platform paneli, rezervasyon, tanıtım) API ve site adresini derlemede gömüyor; api imajı zaten ortamdan bağımsız | A1 | K | Sırada; açılışı engellemez. Web yüzeyleri adresi çalışma zamanında okur (ör. Caddy'nin sunduğu `config.js`), sonra iş akışı imajı bir kez derler. Ayrıntı: [ADR-0011](../mimari/adr/0011-barindirma.md), [canli-ortam.md](../mimari/canli-ortam.md) |
+| A10 | **WhatsApp bildirimleri** (D6'dan alındı; [KARAR-GUNLUGU.md](KARAR-GUNLUGU.md) § WhatsApp kararları) | Rakiplerin çoğu hatırlatmayı WhatsApp'tan gönderiyor; hizmet mesajı SMS ile aynı fiyatta | Meta görünen ad incelemesi ve işletme doğrulaması; Verimor API anahtarı; tasarım (opt-in, bildirim ayarları, şablonlar) | B | Onaylandı (12 Ara 2026). Meta portföyü ve WhatsApp hesabı hazır, 11 şablon Meta'ya gönderilecek; Verimor'a teknik sorular (T-176). Kod sahte sağlayıcıyla başlar |
 
 ## Faz B: v1 sonrası ilk iyileştirmeler
 
@@ -72,6 +73,6 @@ Kapsam notları dilim belgesine dönüşürken kabul kriteri olur. Her biri önc
 | D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Bekliyor |
 | D4 | Abonelikte kartla otomatik çekim (T-06) | Şirket, sağlayıcı seçimi | Bekliyor |
 | D5 | Kampanya SMS'i ve İYS entegrasyonu (T-09) | D1 | Bekliyor |
-| D6 | WhatsApp bildirimleri (KARAR-GUNLUGU § v2'ye ertelenenler) | Meta işletme doğrulaması, D1 sonrası | Bekliyor |
+| D6 | WhatsApp bildirimleri | — | Faz A'ya alındı (A10, 12 Ara 2026) |
 
 Şirket tescilinden bağımsız ama v1'in kapanışı için gereken: dilim demoları ve açık soru onayları ([dilimler/README.md](../dilimler/README.md)), hukukçu incelemesi (H-01…H-05).

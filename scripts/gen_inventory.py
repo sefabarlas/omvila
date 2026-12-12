@@ -135,6 +135,11 @@ E = {
  ('TabletTakvim','Tablet: takvim','2','—'),
  ('TabletDikeyTakvim','Tablet dikey: takvim','2','—'),
  ('TabletDikeyMusteriler','Tablet dikey: müşteriler','2','—'),
+ ('TelefonMenu','Telefon: kenar menü çekmecesi (599 px ve altı)','10','—'),
+ ('TelefonMusteriler','Telefon: müşteriler, CSV içe ve dışa aktarma','10','—'),
+ ('TelefonMusteriKarti','Telefon: müşteri kartı, birleştir ve KVKK silme talebi','10','—'),
+ ('TelefonAyarlarSube','Telefon: ayarlar, şubeler ve saatler, şube ekle','10','—'),
+ ('TelefonPersonel','Telefon: personel, Google Takvim bağlantısı','10','—'),
  ('Durumlar','Durum desenleri','1–6','—'),
 ]),
 'platform-paneli': ("Platform paneli", "web/platform-panel", [

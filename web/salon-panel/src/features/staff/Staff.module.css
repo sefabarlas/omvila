@@ -430,3 +430,15 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Telefon (salon-paneli/TelefonPersonel): Google Takvim kartının düğmesi metnin altına sarılır. */
+@media (width <= 599px) {
+  .google {
+    flex-wrap: wrap;
+    padding: var(--bosluk-4);
+  }
+
+  .googleText {
+    flex-basis: 220px;
+  }
+}

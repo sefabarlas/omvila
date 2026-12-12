@@ -62,7 +62,7 @@ Bu kayıt, Dilim 10 ([dilim-10-isletme-uygulamasi-yonetim.md](dilim-10-isletme-u
 | 6 | Kasa | `cash_test.dart`; uçtan uca (Kasa) |
 | 7 | Paket | `packages_test.dart`, `customers_test.dart` (Paketler sekmesi, geri ver, devret) |
 | 8 | Eşitlik | Uygulama panelle aynı uçları ve If-Match / Idempotency-Key kurallarını kullanır; her özellik testi istek gövdesini ve başlığını denetler. |
-| 9 | Webde kalan işler, panel 375 px | `loyalty_test.dart` (Salon paneli alt sayfası). 375 px denetimi: aşağıda "Açık kalanlar". |
+| 9 | Webde kalan işler, panel 375 px | `loyalty_test.dart` (Salon paneli alt sayfası); panel 375 px `web/salon-panel/e2e/telefon.e2e.ts` (#476) |
 | 10 | Görsel | `goldens_test.dart`, `goldens_screens_test.dart`, `goldens_owner_test.dart` (açık, koyu, 1.3×); bu kayıt |
 | 11 | Uçtan uca | `integration_test/app_test.dart`: kayıt → kurulum (Çalışma saatleri) → ilk randevu → tamamla ve ödeme al → Kasa, Prism'e karşı |
 
@@ -76,10 +76,9 @@ Bu kayıt, Dilim 10 ([dilim-10-isletme-uygulamasi-yonetim.md](dilim-10-isletme-u
   - Haftalık saat örneğine `version` eklendi; uygulama If-Match için onu okuyor.
 - Panelin Playwright testleri (295) yeni örneklerle geçti.
 
-## Açık kalanlar
-- **Panel 375 px (kriter 9):** Salon paneli alt sayfasındaki işlerin panel sayfaları 375 px genişlikte denendi (Playwright, 375×812).
-  - Giriş, KVKK ve veri, Roller ve yetkiler yatay taşmıyor. Geniş tablolar kendi içinde kayıyor.
-  - Müşteriler (487 px), müşteri kartı (450 px) ve Şubeler ve saatler (448 px) yatay taşıyor.
-  - Bütün sayfalarda kenar menü daralmıyor ve üst bar düğmeleri başlığın üstüne biniyor.
-  - Google Takvim bağlantısı Profil'de bulunamadı; yeri doğrulanacak.
-  - Düzeltme görünümü değiştirdiği için önce panelin telefon kırılımı tasarlanacak (tasarim-akisi.md); kriter 9 o işle kapanır.
+## Panel 375 px (kriter 9)
+- İlk denemede Müşteriler (487 px), müşteri kartı (450 px) ve Şubeler ve saatler (448 px) yatay taşıyordu. Kenar menü daralmıyor, üst bar düğmeleri başlığın üstüne biniyordu.
+- Panele telefon kırılımı eklendi: tasarım #472 ve #474, kod #476.
+  - 599 px ve altında kenar menü çekmecede açılır.
+  - Üst bar eylemleri alt satıra sarılır; tablolar kendi kutusunda kayar.
+- `web/salon-panel/e2e/telefon.e2e.ts` bu sayfaları 375×812'de denetler: Müşteriler, müşteri kartı, KVKK ve veri, Roller, Şubeler, Personel. Google Takvim bağlantısı Profil'de değil, Personel'deki kişinin kendi kaydındadır.

@@ -97,7 +97,7 @@ export function Topbar({ title, context, search, notifications, action }: Topbar
             {notifications.panel}
           </span>
         ) : null}
-        {action}
+        {action ? <div className={styles.actions}>{action}</div> : null}
       </div>
     </header>
   );

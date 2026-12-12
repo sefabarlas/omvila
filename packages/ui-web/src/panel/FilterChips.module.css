@@ -56,3 +56,12 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Telefon (salon-paneli/TelefonMusteriler): çipler tek satırda yana kaydırılır. */
+@media (width <= 599px) {
+  .chips {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+  }
+}

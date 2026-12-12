@@ -12,6 +12,7 @@ import '../helpers/appointment_fixtures.dart';
 import '../helpers/fake_api.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/gift_voucher_fixtures.dart';
+import '../helpers/product_fixtures.dart';
 
 // Kural: dilim-05 KK5 (OdemeAl: kapora havale düşümü, yöntem çipleri, ikinci
 // ödeme, payment_total_mismatch; kart formu yok), KK10 (personel: telefon
@@ -361,6 +362,42 @@ void main() {
       });
     });
 
+    testWidgets('Ürün ekle: ürün alınacağa eklenir, productLines gider', (
+      tester,
+    ) async {
+      final h = await openCheckout(tester);
+      h.api
+        ..reply('GET', '/api/v1/manage/products', productPageJson())
+        ..reply('GET', '/api/v1/manage/staff', staffJson())
+        ..reply('POST', path(checkedInId, '/complete'), checkedInJson());
+      await tester.tap(find.text('Ürün ekle'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'şampuan');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Onarıcı şampuan 250 ml').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Satan personel · ürün primi'), findsOneWidget);
+      final button = find.text('1.660\u00a0₺ al ve tamamla');
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final body =
+          h.api.to('POST', path(checkedInId, '/complete')).single.body!
+              as Map<String, Object?>;
+      expect(body['payments'], [
+        {
+          'method': 'Cash',
+          'amount': {'amountMinor': 166000, 'currency': 'TRY'},
+        },
+      ]);
+      expect(body['productLines'], [
+        {'productId': productId(1), 'quantity': 1},
+      ]);
+      expect(body['productSellerStaffId'], isA<String>());
+    });
+
     testWidgets('Hediye çeki: bakiye yetmezse ikinci ödeme', (tester) async {
       final h = await openCheckout(tester);
       h.api
@@ -388,6 +425,8 @@ void main() {
       await tester.tap(find.text('İkinci ödeme ekle'));
       await tester.pumpAndSettle();
       expect(find.text('İkinci ödeme ekle'), findsNothing);
+      await tester.ensureVisible(find.text('1.240\u00a0₺ al ve tamamla'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('1.240\u00a0₺ al ve tamamla'));
       await tester.pumpAndSettle();
       final post = h.api.to('POST', path(checkedInId, '/complete')).single;
