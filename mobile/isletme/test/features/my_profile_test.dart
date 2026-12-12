@@ -118,7 +118,8 @@ void main() {
       await tapCentered(tester, find.text('Defne Kaya'));
       await tester.pumpAndSettle();
       expect(find.text('Yalnız size ait bilgiler.'), findsNothing);
-      expect(find.text('Çıkış yap'), findsOneWidget);
+      // Menü'de kalır.
+      expect(find.text('Kurulum'), findsOneWidget);
     });
   });
 
