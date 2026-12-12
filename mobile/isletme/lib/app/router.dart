@@ -22,6 +22,7 @@ import 'package:omvila_isletme/features/profile/presentation/profile_screen.dart
 import 'package:omvila_isletme/features/profile/presentation/settings_screen.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/presentation/notification_permission_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
@@ -137,6 +138,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.services, builder: (_, _) => const ServicesScreen()),
       GoRoute(path: Routes.staff, builder: (_, _) => const StaffScreen()),
       GoRoute(path: Routes.staffNew, builder: (_, _) => const StaffNewScreen()),
+      GoRoute(
+        path: Routes.bookingPage,
+        builder: (_, _) => const BookingPageScreen(),
+      ),
       GoRoute(
         path: Routes.depositAccount,
         builder: (_, _) => const DepositAccountScreen(),
