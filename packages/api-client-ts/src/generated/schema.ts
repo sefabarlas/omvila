@@ -5096,13 +5096,43 @@ export interface components {
              * @description Rolün izinleri. Personel rolünde appointment.cancel ve appointment.deposit.mark yalnız markanın "Personele ek yetkiler"
              *     anahtarı açıkken yer alır (manageGetStaffPermissionSettings; T-162).
              * @example [
-             *       "settings.manage",
-             *       "service.manage",
-             *       "staff.manage",
              *       "calendar.view",
+             *       "calendar.view.all-staff",
+             *       "appointment.create",
+             *       "appointment.update",
+             *       "appointment.cancel",
+             *       "appointment.cancel.checkedin",
+             *       "appointment.approve",
+             *       "appointment.deposit.mark",
+             *       "appointment.checkin",
+             *       "appointment.complete",
              *       "customer.view",
+             *       "customer.phone.view",
+             *       "customer.edit",
+             *       "customer.merge",
+             *       "customer.import",
+             *       "customer.export",
+             *       "customer.kvkk",
+             *       "walkin.manage",
+             *       "waitlist.manage",
+             *       "payment.collect",
+             *       "cash.close",
+             *       "product.manage",
+             *       "stock.manage",
+             *       "package.sell",
              *       "report.view",
-             *       "timeoff.request"
+             *       "commission.view",
+             *       "loyalty.adjust",
+             *       "review.view",
+             *       "review.reply",
+             *       "service.manage",
+             *       "package.manage",
+             *       "staff.manage",
+             *       "timeoff.request",
+             *       "settings.manage",
+             *       "settings.payment",
+             *       "settings.roles",
+             *       "subscription.manage"
              *     ]
              */
             permissions: components["schemas"]["Permission"][];
@@ -5136,6 +5166,34 @@ export interface components {
              */
             readOnlyOn?: string | null;
         };
+        /**
+         * @example {
+         *       "completedCount": 1,
+         *       "totalCount": 5,
+         *       "steps": [
+         *         {
+         *           "key": "BusinessCreated",
+         *           "done": true
+         *         },
+         *         {
+         *           "key": "WorkingHours",
+         *           "done": false
+         *         },
+         *         {
+         *           "key": "Services",
+         *           "done": false
+         *         },
+         *         {
+         *           "key": "Staff",
+         *           "done": false
+         *         },
+         *         {
+         *           "key": "ShareBookingLink",
+         *           "done": false
+         *         }
+         *       ]
+         *     }
+         */
         OnboardingChecklist: {
             /** @example 1 */
             completedCount: number;
@@ -5471,7 +5529,8 @@ export interface components {
          *             }
          *           ]
          *         }
-         *       ]
+         *       ],
+         *       "version": "W/\"8812\""
          *     }
          */
         WeeklyHours: {
@@ -11681,6 +11740,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "result": "SignedIn",
+                     *       "accessToken": "erisim-jetonu-ornek",
+                     *       "expiresInSeconds": 900,
+                     *       "refreshToken": "yenileme-jetonu-ornek"
+                     *     }
+                     */
                     "application/json": components["schemas"]["ManageAuthResult"];
                 };
             };
@@ -14124,6 +14191,64 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "timeZone": "Europe/Istanbul",
+                     *       "date": "2026-11-25",
+                     *       "slots": [
+                     *         {
+                     *           "startUtc": "2026-11-25T11:00:00Z",
+                     *           "localTime": "14:00",
+                     *           "endLocalTime": "14:45",
+                     *           "period": "Afternoon",
+                     *           "items": [
+                     *             {
+                     *               "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01",
+                     *               "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *               "staffName": "Defne Kaya",
+                     *               "startUtc": "2026-11-25T11:00:00Z",
+                     *               "endUtc": "2026-11-25T11:45:00Z",
+                     *               "price": {
+                     *                 "amountMinor": 45000,
+                     *                 "currency": "TRY"
+                     *               }
+                     *             }
+                     *           ],
+                     *           "total": {
+                     *             "amountMinor": 45000,
+                     *             "currency": "TRY"
+                     *           }
+                     *         },
+                     *         {
+                     *           "startUtc": "2026-11-25T12:30:00Z",
+                     *           "localTime": "15:30",
+                     *           "endLocalTime": "16:15",
+                     *           "period": "Afternoon",
+                     *           "items": [
+                     *             {
+                     *               "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b01",
+                     *               "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *               "staffName": "Defne Kaya",
+                     *               "startUtc": "2026-11-25T12:30:00Z",
+                     *               "endUtc": "2026-11-25T13:15:00Z",
+                     *               "price": {
+                     *                 "amountMinor": 45000,
+                     *                 "currency": "TRY"
+                     *               }
+                     *             }
+                     *           ],
+                     *           "total": {
+                     *             "amountMinor": 45000,
+                     *             "currency": "TRY"
+                     *           }
+                     *         }
+                     *       ],
+                     *       "unavailableTimes": [
+                     *         "14:30",
+                     *         "15:00"
+                     *       ]
+                     *     }
+                     */
                     "application/json": components["schemas"]["SlotSearchResult"];
                 };
             };
@@ -14181,6 +14306,109 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
+                    /**
+                     * @example {
+                     *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6d02",
+                     *       "reference": "A-20476",
+                     *       "branchId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01",
+                     *       "status": "CheckedIn",
+                     *       "displayStatus": "CheckedIn",
+                     *       "channel": "Online",
+                     *       "startUtc": "2026-11-25T07:30:00Z",
+                     *       "endUtc": "2026-11-25T09:00:00Z",
+                     *       "timeZone": "Europe/Istanbul",
+                     *       "customer": {
+                     *         "brandCustomerId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c21",
+                     *         "fullName": "Selin Öztürk",
+                     *         "phone": "+905324187721",
+                     *         "phoneMasked": "0532 *** ** 21",
+                     *         "visitCount": 6,
+                     *         "lastVisitLabel": "3 hafta önce",
+                     *         "lastVisitOn": "2026-11-04",
+                     *         "isNew": false
+                     *       },
+                     *       "items": [
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6e01",
+                     *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b03",
+                     *           "serviceName": "Boya",
+                     *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *           "staffName": "Defne Kaya",
+                     *           "startUtc": "2026-11-25T07:30:00Z",
+                     *           "endUtc": "2026-11-25T08:45:00Z",
+                     *           "segments": [
+                     *             {
+                     *               "startUtc": "2026-11-25T07:30:00Z",
+                     *               "endUtc": "2026-11-25T08:45:00Z",
+                     *               "staffBusy": true
+                     *             }
+                     *           ],
+                     *           "price": {
+                     *             "amountMinor": 125000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "paidFromPackage": false,
+                     *           "status": "Active"
+                     *         },
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6e02",
+                     *           "serviceId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b04",
+                     *           "serviceName": "Fön",
+                     *           "staffId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5e40",
+                     *           "staffName": "Defne Kaya",
+                     *           "startUtc": "2026-11-25T08:45:00Z",
+                     *           "endUtc": "2026-11-25T09:00:00Z",
+                     *           "segments": [
+                     *             {
+                     *               "startUtc": "2026-11-25T08:45:00Z",
+                     *               "endUtc": "2026-11-25T09:00:00Z",
+                     *               "staffBusy": true
+                     *             }
+                     *           ],
+                     *           "price": {
+                     *             "amountMinor": 19000,
+                     *             "currency": "TRY"
+                     *           },
+                     *           "paidFromPackage": false,
+                     *           "status": "Active"
+                     *         }
+                     *       ],
+                     *       "deposit": {
+                     *         "required": {
+                     *           "amountMinor": 20000,
+                     *           "currency": "TRY"
+                     *         },
+                     *         "status": "Received",
+                     *         "transferCode": "OMV-7K2X",
+                     *         "receivedUtc": "2026-11-23T14:05:00Z"
+                     *       },
+                     *       "total": {
+                     *         "amountMinor": 144000,
+                     *         "currency": "TRY"
+                     *       },
+                     *       "amountDue": {
+                     *         "amountMinor": 124000,
+                     *         "currency": "TRY"
+                     *       },
+                     *       "isRecurring": false,
+                     *       "payments": [],
+                     *       "history": [
+                     *         {
+                     *           "occurredUtc": "2026-11-23T13:40:00Z",
+                     *           "kind": "Created",
+                     *           "actorName": "Selin Öztürk",
+                     *           "detail": "Online talep oluşturuldu, SMS ile doğrulandı"
+                     *         },
+                     *         {
+                     *           "occurredUtc": "2026-11-25T07:28:00Z",
+                     *           "kind": "CheckedIn",
+                     *           "actorName": "Defne Kaya",
+                     *           "detail": "Geldi olarak işaretlendi"
+                     *         }
+                     *       ],
+                     *       "version": "W/\"4\""
+                     *     }
+                     */
                     "application/json": components["schemas"]["AppointmentDetail"];
                 };
             };
