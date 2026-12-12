@@ -33,6 +33,7 @@ export const errorMessages: Record<ErrorCode, string> = {
     'Bu paketten seans düşülemiyor. Paketin süresini ve kalan seansını kontrol edin.',
   gift_voucher_unavailable:
     'Bu hediye çeki kullanılamıyor. Çekin bakiyesini ve son gününü kontrol edin.',
+  product_unavailable: 'Bu ürün satışta değil. Ürünü arşivden çıkarın veya listeden kaldırın.',
   loyalty_reward_unavailable:
     'Bu hediye hakkı kullanılamıyor. Hakkın hizmetini ve geçerliliğini kontrol edin.',
   cash_day_already_closed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',

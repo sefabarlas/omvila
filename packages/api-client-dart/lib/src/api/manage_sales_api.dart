@@ -19,6 +19,17 @@ import 'package:omvila_api/src/model/gift_voucher_page.dart';
 import 'package:omvila_api/src/model/gift_voucher_sale_request.dart';
 import 'package:omvila_api/src/model/gift_voucher_summary.dart';
 import 'package:omvila_api/src/model/problem.dart';
+import 'package:omvila_api/src/model/product_create_request.dart';
+import 'package:omvila_api/src/model/product_detail.dart';
+import 'package:omvila_api/src/model/product_list_filter.dart';
+import 'package:omvila_api/src/model/product_page.dart';
+import 'package:omvila_api/src/model/product_return_request.dart';
+import 'package:omvila_api/src/model/product_sale_detail.dart';
+import 'package:omvila_api/src/model/product_sale_request.dart';
+import 'package:omvila_api/src/model/product_update_request.dart';
+import 'package:omvila_api/src/model/stock_count_request.dart';
+import 'package:omvila_api/src/model/stock_count_result.dart';
+import 'package:omvila_api/src/model/stock_movement_request.dart';
 
 class ManageSalesApi {
 
@@ -228,8 +239,108 @@ _responseData = rawData == null ? null : deserialize<CashDay, CashDay>(rawData, 
     );
   }
 
+  /// Ürün ekle (\&quot;Ürünü kaydet\&quot;)
+  /// UrunEkle penceresi. Ürün marka genelidir; fiyat marka genelidir, satışta değiştirilemez. initialStock verilirse o şubeye bir Received hareketi yazılır, diğer şubelerde stok 0&#39;dır. lowStockThreshold verilmezse ProductDefaultLowStockThreshold. Doğrulama (400 validation_failed): ad aktif ürünler arasında benzersiz (errors.name), barkod marka içinde benzersiz (errors.barcode), fiyat 0&#39;dan büyük (errors.price), saleCommissionPercent 0–100, initialStock.quantity 0–ProductMaxMovementQuantity. Kapsam dışı şube 404. Idempotency-Key ister. İzin: product.manage (yalnız Owner). 
+  ///
+  /// Parameters:
+  /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)
+  /// * [productCreateRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductDetail>> manageCreateProduct({ 
+    required String idempotencyKey,
+    required ProductCreateRequest productCreateRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/products';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(productCreateRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductDetail, ProductDetail>(rawData, 'ProductDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Kasa (günün tahsilatları)
-  /// Kasa ve KasaBos ekranları. Şubenin bir yerel günündeki bütün tahsilat kayıtları (randevu, kapora, paket satışı), yöntem bazında toplamlar, beklenen nakit ve gün kapatma kaydı. date verilmezse şubenin bugünü. \&quot;Önceki günler\&quot; aynı uçla date değiştirilerek açılır. Kayıt yoksa payments boş, toplamlar 0 döner (KasaBos). İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403. 
+  /// Kasa ve KasaBos ekranları. Şubenin bir yerel günündeki bütün tahsilat kayıtları (randevu, kapora, paket, hediye çeki ve ürün satışı), yöntem bazında toplamlar, beklenen nakit ve gün kapatma kaydı. date verilmezse şubenin bugünü. \&quot;Önceki günler\&quot; aynı uçla date değiştirilerek açılır. Kayıt yoksa payments boş, toplamlar 0 döner (KasaBos). İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403. 
   ///
   /// Parameters:
   /// * [branchId] 
@@ -392,6 +503,169 @@ _responseData = rawData == null ? null : deserialize<GiftVoucherDetail, GiftVouc
     );
   }
 
+  /// Ürün ayrıntısı (yan panel)
+  /// UrunDetay: ürün, branchId şubesindeki stok ve son 20 stok hareketi (yeniden eskiye). İzin: payment.collect, stock.manage veya product.manage; kapsam dışı şube 404. 
+  ///
+  /// Parameters:
+  /// * [branchId] 
+  /// * [productId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductDetail>> manageGetProduct({ 
+    required String branchId,
+    required String productId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/products/{productId}'.replaceAll('{' r'productId' '}', productId.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      r'branchId': branchId,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductDetail, ProductDetail>(rawData, 'ProductDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Ürün satışı ayrıntısı
+  /// UrunIade penceresinin kaynağı (Kasa&#39;da ürün satırına tıklanınca): satırlar, tahsilatlar ve iadeler. Şube yöneticisi kapsamı dışındaki şubenin satışında 404. İzin: payment.collect. 
+  ///
+  /// Parameters:
+  /// * [productSaleId] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductSaleDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductSaleDetail>> manageGetProductSale({ 
+    required String productSaleId,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/product-sales/{productSaleId}'.replaceAll('{' r'productSaleId' '}', productSaleId.toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductSaleDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductSaleDetail, ProductSaleDetail>(rawData, 'ProductSaleDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductSaleDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Hediye çekleri (Kasa › Hediye çekleri)
   /// HediyeCekleri ve HediyeCekleriBos ekranları (C4, docs/dilimler/dilim-09-hediye-ceki.md). Çekler en yeni satış önde; status verilmezse Active. q kodun bir parçasıdır (büyük/küçük harf, boşluk ve tire yok sayılır). summary dört bloğu verir ve status/q süzgecinden bağımsızdır. Şube yöneticisi yalnız kapsamındaki şubelerde satılan çekleri görür (summary de öyle); kasada kodla arama için manageLookupGiftVoucher kullanılır. İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403. 
   ///
@@ -484,6 +758,101 @@ _responseData = rawData == null ? null : deserialize<GiftVoucherPage, GiftVouche
     );
   }
 
+  /// Ürünler (Kasa › Ürünler)
+  /// Urunler ve UrunlerBos ekranları (C3, docs/dilimler/dilim-11-urun-satisi-stok.md). Katalog marka genelidir; stok, durum ve \&quot;bu ay satılan\&quot; branchId şubesi içindir. Stok defterden hesaplanır ve eksi olabilir. filter: All &#x3D; aktif ürünlerin tümü, Low &#x3D; stok eşik veya altında (0&#39;dan büyük), Out &#x3D; stok 0 veya altında, Archived &#x3D; arşivdeki ürünler. q ad veya barkodun bir parçasıdır (büyük/küçük harf yok sayılır). Sıra ada göre. summary dört bloğu verir, filter/q süzgecinden bağımsızdır ve arşivdeki ürünü saymaz. \&quot;Bu ay\&quot; şubenin yerel takvimiyle. Bildirim üretmez. İzin: payment.collect, stock.manage veya product.manage (Owner; BranchManager kendi şubesinde); personel 403, kapsam dışı şube 404. 
+  ///
+  /// Parameters:
+  /// * [branchId] 
+  /// * [filter] 
+  /// * [q] - Ad veya barkod parçası
+  /// * [limit] 
+  /// * [cursor] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductPage] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductPage>> manageListProducts({ 
+    required String branchId,
+    ProductListFilter? filter,
+    String? q,
+    int? limit = 50,
+    String? cursor,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/products';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      r'branchId': branchId,
+      if (filter != null) r'filter': filter,
+      if (q != null) r'q': q,
+      if (limit != null) r'limit': limit,
+      if (cursor != null) r'cursor': cursor,
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductPage? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductPage, ProductPage>(rawData, 'ProductPage', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Hediye çekini kodla bul (Tamamla ve ödeme al)
   /// OdemeAlHediyeCeki: kasada girilen kodun çekini döner. Çek markanın bütün şubelerinde geçerli olduğu için şube kapsamından bağımsızdır; her durumdaki çek döner (istemci Active olmayanı veya bakiyesi 0 olanı kullanılamaz gösterir). Kod büyük/küçük harf, boşluk ve tireden bağımsızdır. Bilinmeyen kod veya başka markanın kodu 404. İzin: payment.collect. 
   ///
@@ -556,6 +925,310 @@ _responseData = rawData == null ? null : deserialize<GiftVoucherSummary, GiftVou
     }
 
     return Response<GiftVoucherSummary>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Stok sayımını kaydet (\&quot;Sayımı kaydet\&quot;)
+  /// StokSayimi ekranı. Gönderilen her ürün için beklenen (defter) ve sayılan adet yazılır; farkı olan ürüne fark kadar Counted hareketi eklenir, gönderilmeyen ürün değişmez. Aynı ürün iki kez gönderilirse veya countedQuantity eksiyse 400 validation_failed. Arşivdeki veya başka markanın ürünü 404. Idempotency-Key ister. Bildirim üretmez. İzin: stock.manage (Owner, BranchManager kendi şubesinde). 
+  ///
+  /// Parameters:
+  /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)
+  /// * [stockCountRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [StockCountResult] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<StockCountResult>> manageRecordStockCount({ 
+    required String idempotencyKey,
+    required StockCountRequest stockCountRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/stock-counts';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(stockCountRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    StockCountResult? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<StockCountResult, StockCountResult>(rawData, 'StockCountResult', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StockCountResult>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Stok girişi veya stoktan düş
+  /// StokHareketi penceresi. Received &#x3D; \&quot;Stok girişi\&quot; (+quantity), Consumed &#x3D; \&quot;Salonda kullanıldı\&quot; (−quantity), Damaged &#x3D; \&quot;Fire\&quot; (−quantity). Stok eksiye düşebilir. Aynı ürün ve şubeye yazan işlemler sıralı yürür. quantity 1–ProductMaxMovementQuantity (400 validation_failed). Arşivdeki ürüne hareket yazılabilir. Bildirim üretmez. İzin: stock.manage (Owner, BranchManager kendi şubesinde); personel 403, kapsam dışı şube 404. 
+  ///
+  /// Parameters:
+  /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)
+  /// * [productId] 
+  /// * [stockMovementRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductDetail>> manageRecordStockMovement({ 
+    required String idempotencyKey,
+    required String productId,
+    required StockMovementRequest stockMovementRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/products/{productId}/stock-movements'.replaceAll('{' r'productId' '}', productId.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(stockMovementRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductDetail, ProductDetail>(rawData, 'ProductDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Ürün iadesi (\&quot;İadeyi kaydet\&quot;)
+  /// UrunIade penceresi. Süre sınırı yoktur. Para iadesini salon kendisi yapar; OMVILA satışın tahsilatlarını iade tutarı kadar \&quot;Salon iade etti\&quot; olarak işaretler (nakit iade o günün beklenen nakdinden düşer). İade tutarı &#x3D; Σ(adet × satırın birim fiyatı). restock &#x3D; true ise satır başına Returned hareketi (+adet) yazılır; false ise stok değişmez. Satan personelin satış primine iade payı kadar ters kayıt yazılır. Satış PartiallyReturned veya (bütün adetler iade edildiyse) Returned olur. Kalan adetten fazlası 409 invalid_state_transition; reason boş veya satır yoksa 400 validation_failed; If-Match tutmazsa 412. Bildirim gönderilmez. İzin: payment.collect (satış şubesi kapsamında). 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [productSaleId] 
+  /// * [productReturnRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductSaleDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductSaleDetail>> manageReturnProducts({ 
+    required String ifMatch,
+    required String productSaleId,
+    required ProductReturnRequest productReturnRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/product-sales/{productSaleId}/returns'.replaceAll('{' r'productSaleId' '}', productSaleId.toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(productReturnRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductSaleDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductSaleDetail, ProductSaleDetail>(rawData, 'ProductSaleDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductSaleDetail>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -656,6 +1329,216 @@ _responseData = rawData == null ? null : deserialize<GiftVoucherDetail, GiftVouc
     }
 
     return Response<GiftVoucherDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Ürün sat (randevusuz; \&quot;1.530 ₺ al ve satışı kaydet\&quot;)
+  /// UrunSat penceresi. OMVILA para almaz; ürün yalnız salonda satılır, ödeme salonun nakit, POS veya havalesidir (kural 1). Fiyat ürünün güncel fiyatıdır (indirim yok). payments toplamı satır toplamına eşit değilse 409 payment_total_mismatch (meta.expectedAmountMinor) ve hiçbir şey yazılmaz. Arşivdeki ürün 409 product_unavailable (meta.productId). Stok eksiye düşebilir. Yan etkiler: ProductSale(Recorded) + satırları; her satır için Sold hareketi (−quantity); her ödeme satırı için Payment + ProductSale tahsisi (Kasa&#39;da \&quot;Ürün satışı · Onarıcı şampuan ×2\&quot;); sellerStaffId verilirse satır başına CommissionEntry(Sale, Accrued) (yüzde: ürünün saleCommissionPercent&#39;i, yoksa personelin SaleCommissionPercent&#39;i). Bildirim gönderilmez. Doğrulama (400 validation_failed): satır 1–20, quantity 1–ProductMaxLineQuantity, aynı ürün iki satırda olamaz, satan personel satış şubesinde çalışmalı (errors.sellerStaffId). Kapsam dışı şube veya başka markanın müşterisi 404. Idempotency-Key ister. İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403. 
+  ///
+  /// Parameters:
+  /// * [idempotencyKey] - İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat)
+  /// * [productSaleRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductSaleDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductSaleDetail>> manageSellProducts({ 
+    required String idempotencyKey,
+    required ProductSaleRequest productSaleRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/product-sales';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        r'Idempotency-Key': idempotencyKey,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(productSaleRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductSaleDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductSaleDetail, ProductSaleDetail>(rawData, 'ProductSaleDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductSaleDetail>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Ürünü düzenle veya arşivle
+  /// UrunDetay \&quot;Düzenle\&quot; ve \&quot;Arşivle\&quot;. Yalnız gönderilen alanlar değişir; manufacturer, barcode ve saleCommissionPercent null ile temizlenir. isActive &#x3D; false arşivler (arşivdeki ürün satılamaz, geçmiş satışlarda adıyla görünür), true arşivden çıkarır (ad yeniden benzersizlik denetiminden geçer). Fiyat değişikliği geçmiş satışları değiştirmez. Doğrulama manageCreateProduct ile aynı. Yanıttaki stok branchId şubesi içindir. İzin: product.manage (yalnız Owner). 
+  ///
+  /// Parameters:
+  /// * [ifMatch] - GET yanıtındaki ETag değeri
+  /// * [branchId] 
+  /// * [productId] 
+  /// * [productUpdateRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ProductDetail] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ProductDetail>> manageUpdateProduct({ 
+    required String ifMatch,
+    required String branchId,
+    required String productId,
+    required ProductUpdateRequest productUpdateRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/products/{productId}'.replaceAll('{' r'productId' '}', productId.toString());
+    final _options = Options(
+      method: r'PATCH',
+      headers: <String, dynamic>{
+        r'If-Match': ifMatch,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      r'branchId': branchId,
+    };
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(productUpdateRequest);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ProductDetail? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<ProductDetail, ProductDetail>(rawData, 'ProductDetail', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ProductDetail>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

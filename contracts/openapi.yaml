@@ -2798,6 +2798,14 @@ paths:
         hiçbir şey yazılmaz. Çek satırı kilitlenir; her satır için Payment(GiftVoucher, tutar, Reference = kod) + randevu tahsisi ve kullanım
         kaydı yazılır, bakiye 0 olursa çek Redeemed olur. Bu kayıt kasada görünür ama tahsilat toplamlarına girmez; hizmet primi tabanında
         tahsil edilmiş sayılır.
+        productLines (OdemeAlUrun, C3): alınacak tutara ürün satırlarının toplamı (ürünün güncel fiyatı × adet) eklenir. Arşivdeki ürün 409
+        product_unavailable (meta.productId). Hediye çeki ürünü ödemez: çek tutarları toplamı hizmet kısmını (ürünler hariç alınacak) aşarsa
+        400 validation_failed (errors.giftVoucherRedemptions). Randevuya bağlı ProductSale(Recorded) ve satırları, satır başına Sold hareketi
+        (stok eksiye düşebilir) yazılır; ödeme satırlarının tutarı önce ürün satışına, kalanı randevuya tahsis edilir (bir ödeme satırı iki
+        tahsis taşıyabilir; Kasa'da tek satır "Boya ve fön · kalan + Onarıcı şampuan ×1"). Satış primi productSellerStaffId'ye (verilmezse
+        randevunun ilk kalemindeki personele) satır başına CommissionEntry(Sale, Accrued) olarak yazılır; yüzde ürünün saleCommissionPercent'i,
+        yoksa personelin SaleCommissionPercent'i. Satan personel randevunun şubesinde çalışmıyorsa 400 validation_failed
+        (errors.productSellerStaffId). Satış ve stok hiçbir bildirim üretmez.
         Yan etkiler: kalemler Completed; her ödeme satırı için Payment + randevu tahsisi; paketten düşülen her kalem için seans kullanımı ve
         0 TL'lik PackageRedemption kaydı (docs/acik-sorular.md T-86); kalem başına CommissionEntry(Service, Accrued) (taban: kapora ve paket payı
         dağıtılmış tahsilat); BrandCustomer sayaçları (VisitCount, LastVisitOn, TotalSpentMinor); geçmişe Completed; ReviewInviteEnabled açıksa
@@ -3329,7 +3337,7 @@ paths:
       operationId: manageGetCashDay
       summary: Kasa (günün tahsilatları)
       description: |
-        Kasa ve KasaBos ekranları. Şubenin bir yerel günündeki bütün tahsilat kayıtları (randevu, kapora, paket satışı), yöntem bazında toplamlar,
+        Kasa ve KasaBos ekranları. Şubenin bir yerel günündeki bütün tahsilat kayıtları (randevu, kapora, paket, hediye çeki ve ürün satışı), yöntem bazında toplamlar,
         beklenen nakit ve gün kapatma kaydı. date verilmezse şubenin bugünü. "Önceki günler" aynı uçla date değiştirilerek açılır.
         Kayıt yoksa payments boş, toplamlar 0 döner (KasaBos). İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403.
       security: [ { manageBearer: [] } ]
@@ -3638,6 +3646,350 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GiftVoucherDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /api/v1/manage/products:
+    get:
+      tags: [manage-sales]
+      operationId: manageListProducts
+      summary: Ürünler (Kasa › Ürünler)
+      description: |
+        Urunler ve UrunlerBos ekranları (C3, docs/dilimler/dilim-11-urun-satisi-stok.md). Katalog marka genelidir; stok, durum ve "bu ay satılan"
+        branchId şubesi içindir. Stok defterden hesaplanır ve eksi olabilir. filter: All = aktif ürünlerin tümü, Low = stok eşik veya altında
+        (0'dan büyük), Out = stok 0 veya altında, Archived = arşivdeki ürünler. q ad veya barkodun bir parçasıdır (büyük/küçük harf yok sayılır).
+        Sıra ada göre. summary dört bloğu verir, filter/q süzgecinden bağımsızdır ve arşivdeki ürünü saymaz. "Bu ay" şubenin yerel takvimiyle.
+        Bildirim üretmez. İzin: payment.collect, stock.manage veya product.manage (Owner; BranchManager kendi şubesinde); personel 403,
+        kapsam dışı şube 404.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/BranchIdQuery'
+        - { name: filter, in: query, required: false, schema: { $ref: '#/components/schemas/ProductListFilter' } }
+        - { name: q, in: query, required: false, schema: { type: string, maxLength: 60 }, description: 'Ad veya barkod parçası' }
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Ürünler
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductPage'
+              example:
+                items:
+                  - id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01
+                    name: Onarıcı şampuan 250 ml
+                    manufacturer: Saflora
+                    barcode: '8690000000017'
+                    price: { amountMinor: 42000, currency: TRY }
+                    saleCommissionPercent: null
+                    lowStockThreshold: 3
+                    isActive: true
+                    stockQuantity: 15
+                    stockStatus: InStock
+                    soldThisMonthQuantity: 9
+                    version: 'W/"9611"'
+                nextCursor: null
+                summary:
+                  activeCount: 8
+                  stockQuantity: 69
+                  soldThisMonthQuantity: 46
+                  soldThisMonthAmount: { amountMinor: 1762880, currency: TRY }
+                  lowStockCount: 3
+                  outOfStockCount: 1
+                  lastCountedUtc: '2026-11-22T16:40:00Z'
+                  lastCountedByName: Alya Kaya
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [manage-sales]
+      operationId: manageCreateProduct
+      summary: Ürün ekle ("Ürünü kaydet")
+      description: |
+        UrunEkle penceresi. Ürün marka genelidir; fiyat marka genelidir, satışta değiştirilemez. initialStock verilirse o şubeye bir Received
+        hareketi yazılır, diğer şubelerde stok 0'dır. lowStockThreshold verilmezse ProductDefaultLowStockThreshold.
+        Doğrulama (400 validation_failed): ad aktif ürünler arasında benzersiz (errors.name), barkod marka içinde benzersiz (errors.barcode),
+        fiyat 0'dan büyük (errors.price), saleCommissionPercent 0–100, initialStock.quantity 0–ProductMaxMovementQuantity. Kapsam dışı şube 404.
+        Idempotency-Key ister. İzin: product.manage (yalnız Owner).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCreateRequest'
+            example:
+              name: Onarıcı şampuan 250 ml
+              manufacturer: Saflora
+              barcode: '8690000000017'
+              price: { amountMinor: 42000, currency: TRY }
+              saleCommissionPercent: null
+              lowStockThreshold: 3
+              initialStock: { branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01, quantity: 12 }
+      responses:
+        '201':
+          description: Ürün eklendi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/manage/products/{productId}:
+    parameters:
+      - { name: productId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [manage-sales]
+      operationId: manageGetProduct
+      summary: Ürün ayrıntısı (yan panel)
+      description: |
+        UrunDetay: ürün, branchId şubesindeki stok ve son 20 stok hareketi (yeniden eskiye). İzin: payment.collect, stock.manage veya
+        product.manage; kapsam dışı şube 404.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/BranchIdQuery'
+      responses:
+        '200':
+          description: Ürün
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [manage-sales]
+      operationId: manageUpdateProduct
+      summary: Ürünü düzenle veya arşivle
+      description: |
+        UrunDetay "Düzenle" ve "Arşivle". Yalnız gönderilen alanlar değişir; manufacturer, barcode ve saleCommissionPercent null ile
+        temizlenir. isActive = false arşivler (arşivdeki ürün satılamaz, geçmiş satışlarda adıyla görünür), true arşivden çıkarır (ad yeniden
+        benzersizlik denetiminden geçer). Fiyat değişikliği geçmiş satışları değiştirmez. Doğrulama manageCreateProduct ile aynı.
+        Yanıttaki stok branchId şubesi içindir. İzin: product.manage (yalnız Owner).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+        - $ref: '#/components/parameters/BranchIdQuery'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUpdateRequest'
+            example:
+              price: { amountMinor: 45000, currency: TRY }
+      responses:
+        '200':
+          description: Ürün güncellendi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /api/v1/manage/products/{productId}/stock-movements:
+    parameters:
+      - { name: productId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [manage-sales]
+      operationId: manageRecordStockMovement
+      summary: Stok girişi veya stoktan düş
+      description: |
+        StokHareketi penceresi. Received = "Stok girişi" (+quantity), Consumed = "Salonda kullanıldı" (−quantity), Damaged = "Fire" (−quantity).
+        Stok eksiye düşebilir. Aynı ürün ve şubeye yazan işlemler sıralı yürür. quantity 1–ProductMaxMovementQuantity (400 validation_failed).
+        Arşivdeki ürüne hareket yazılabilir. Bildirim üretmez. İzin: stock.manage (Owner, BranchManager kendi şubesinde); personel 403,
+        kapsam dışı şube 404.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockMovementRequest'
+            example:
+              branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
+              kind: Received
+              quantity: 6
+              note: Saflora siparişi
+      responses:
+        '200':
+          description: Hareket yazıldı; ürünün güncel hâli
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/manage/stock-counts:
+    post:
+      tags: [manage-sales]
+      operationId: manageRecordStockCount
+      summary: Stok sayımını kaydet ("Sayımı kaydet")
+      description: |
+        StokSayimi ekranı. Gönderilen her ürün için beklenen (defter) ve sayılan adet yazılır; farkı olan ürüne fark kadar Counted hareketi
+        eklenir, gönderilmeyen ürün değişmez. Aynı ürün iki kez gönderilirse veya countedQuantity eksiyse 400 validation_failed. Arşivdeki
+        veya başka markanın ürünü 404. Idempotency-Key ister. Bildirim üretmez. İzin: stock.manage (Owner, BranchManager kendi şubesinde).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StockCountRequest'
+            example:
+              branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
+              lines:
+                - { productId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01, countedQuantity: 14 }
+                - { productId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a02, countedQuantity: 2 }
+      responses:
+        '201':
+          description: Sayım kaydedildi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockCountResult'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/manage/product-sales:
+    post:
+      tags: [manage-sales]
+      operationId: manageSellProducts
+      summary: Ürün sat (randevusuz; "1.530 ₺ al ve satışı kaydet")
+      description: |
+        UrunSat penceresi. OMVILA para almaz; ürün yalnız salonda satılır, ödeme salonun nakit, POS veya havalesidir (kural 1). Fiyat ürünün
+        güncel fiyatıdır (indirim yok). payments toplamı satır toplamına eşit değilse 409 payment_total_mismatch (meta.expectedAmountMinor) ve
+        hiçbir şey yazılmaz. Arşivdeki ürün 409 product_unavailable (meta.productId). Stok eksiye düşebilir.
+        Yan etkiler: ProductSale(Recorded) + satırları; her satır için Sold hareketi (−quantity); her ödeme satırı için Payment + ProductSale
+        tahsisi (Kasa'da "Ürün satışı · Onarıcı şampuan ×2"); sellerStaffId verilirse satır başına CommissionEntry(Sale, Accrued) (yüzde: ürünün
+        saleCommissionPercent'i, yoksa personelin SaleCommissionPercent'i). Bildirim gönderilmez.
+        Doğrulama (400 validation_failed): satır 1–20, quantity 1–ProductMaxLineQuantity, aynı ürün iki satırda olamaz, satan personel satış
+        şubesinde çalışmalı (errors.sellerStaffId). Kapsam dışı şube veya başka markanın müşterisi 404. Idempotency-Key ister.
+        İzin: payment.collect (Owner, BranchManager kendi şubesinde); personel 403.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductSaleRequest'
+            example:
+              branchId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01
+              customerId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b12
+              sellerStaffId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5c01
+              lines:
+                - { productId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01, quantity: 2 }
+              payments:
+                - method: Cash
+                  amount: { amountMinor: 84000, currency: TRY }
+      responses:
+        '201':
+          description: Satış kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductSaleDetail'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/manage/product-sales/{productSaleId}:
+    parameters:
+      - { name: productSaleId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [manage-sales]
+      operationId: manageGetProductSale
+      summary: Ürün satışı ayrıntısı
+      description: |
+        UrunIade penceresinin kaynağı (Kasa'da ürün satırına tıklanınca): satırlar, tahsilatlar ve iadeler. Şube yöneticisi kapsamı dışındaki
+        şubenin satışında 404. İzin: payment.collect.
+      security: [ { manageBearer: [] } ]
+      responses:
+        '200':
+          description: Satış
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductSaleDetail'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/manage/product-sales/{productSaleId}/returns:
+    parameters:
+      - { name: productSaleId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [manage-sales]
+      operationId: manageReturnProducts
+      summary: Ürün iadesi ("İadeyi kaydet")
+      description: |
+        UrunIade penceresi. Süre sınırı yoktur. Para iadesini salon kendisi yapar; OMVILA satışın tahsilatlarını iade tutarı kadar "Salon iade
+        etti" olarak işaretler (nakit iade o günün beklenen nakdinden düşer). İade tutarı = Σ(adet × satırın birim fiyatı).
+        restock = true ise satır başına Returned hareketi (+adet) yazılır; false ise stok değişmez. Satan personelin satış primine iade payı
+        kadar ters kayıt yazılır. Satış PartiallyReturned veya (bütün adetler iade edildiyse) Returned olur.
+        Kalan adetten fazlası 409 invalid_state_transition; reason boş veya satır yoksa 400 validation_failed; If-Match tutmazsa 412.
+        Bildirim gönderilmez. İzin: payment.collect (satış şubesi kapsamında).
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductReturnRequest'
+            example:
+              lines:
+                - { lineId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b01, quantity: 1 }
+              restock: true
+              reason: Alerji yaptı
+      responses:
+        '200':
+          description: İade kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductSaleDetail'
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -8294,7 +8646,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     Conflict:
-      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
+      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, product_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -8382,6 +8734,7 @@ components:
         - package_session_unavailable
         - loyalty_reward_unavailable
         - gift_voucher_unavailable
+        - product_unavailable
         - cash_day_already_closed
         - outside_working_hours
         - staff_on_time_off
@@ -10401,8 +10754,11 @@ components:
       enum: [Recorded, PartiallyRefunded, Refunded, Voided]
     PaymentPurpose:
       type: string
-      description: Tahsilatın hedefi (PaymentAllocation.TargetType). v1'de bir tahsilat tek hedefe tahsis edilir. GiftVoucher = hediye çeki satışı (C4)
-      enum: [Appointment, CustomerPackage, GiftVoucher]
+      description: |
+        Tahsilatın hedefi (PaymentAllocation.TargetType). GiftVoucher = hediye çeki satışı (C4), ProductSale = randevusuz ürün satışı (C3).
+        "Tamamla ve ödeme al"da ürün satılırsa ödeme randevuya ve ürün satışına birlikte tahsis edilir; o satırda purpose = Appointment ve
+        productSaleId doludur
+      enum: [Appointment, CustomerPackage, GiftVoucher, ProductSale]
     CustomerRef:
       type: object
       description: Listelerdeki müşteri özeti. Personel rolünde ve MaskCustomerPhoneFromStaff açıkken phone dönmez
@@ -10417,7 +10773,8 @@ components:
       description: |
         Bir tahsilat kaydı (Payment + tahsisi). Randevu ayrıntısında, Kasa tablosunda ve müşteri kartı Ödemeler sekmesinde aynı biçimde döner.
         Kasa satırının "Kalem" metni istemcide üretilir: purpose = Appointment ve isDeposit → "Kapora · 14:30 randevusu"; purpose = Appointment ve
-        isBalanceAfterDeposit → "Boya ve fön · kalan"; purpose = CustomerPackage → "Fön paketi · 5 seans".
+        isBalanceAfterDeposit → "Boya ve fön · kalan"; purpose = CustomerPackage → "Fön paketi · 5 seans"; purpose = ProductSale →
+        "Ürün satışı · El kremi 75 ml ×2"; randevu satırında productSummary varsa sonuna "+ Onarıcı şampuan ×1" eklenir (C3).
       required: [id, branchId, method, amount, isDeposit, status, paidUtc, purpose]
       properties:
         id: { type: string, format: uuid }
@@ -10447,6 +10804,9 @@ components:
         recordedAfterDayClose: { type: boolean, description: Gün kapatıldıktan sonra yazıldı ("kapanıştan sonra") }
         giftVoucherId: { type: [string, 'null'], format: uuid, description: 'purpose = GiftVoucher (satış) veya method = GiftVoucher (kullanım) satırında çek' }
         giftVoucherCode: { type: [string, 'null'], description: 'Çekin gösterim kodu ("Hediye çeki satışı · 7K4M-Q2PX")', example: 7K4M-Q2PX }
+        productSaleId: { type: [string, 'null'], format: uuid, description: 'Tahsilatın (bir kısmı) tahsis edildiği ürün satışı (C3); satıra tıklayınca UrunIade' }
+        productSummary: { type: [string, 'null'], description: 'Ürün satırları özeti', example: Onarıcı şampuan ×2 }
+        productAmount: { $ref: '#/components/schemas/Money', description: 'Randevu satırında ürün satışına tahsis edilen pay; yalnız productSaleId doluysa bulunur' }
     CompletionPayment:
       type: object
       description: '"Tamamla ve ödeme al" ödeme satırı; ikinci satır "İkinci ödeme ekle"'
@@ -10486,6 +10846,15 @@ components:
           maxItems: 2
           description: '"Hediye çeki" ödeme satırları (C4); toplamları payments toplamıyla birlikte alınacak tutara eşit olmalı'
           items: { $ref: '#/components/schemas/GiftVoucherRedemptionRequest' }
+        productLines:
+          type: array
+          maxItems: 20
+          description: '"Ürünler" bölümü (C3); aynı ürün iki satırda olamaz'
+          items: { $ref: '#/components/schemas/ProductLineRequest' }
+        productSellerStaffId:
+          type: string
+          format: uuid
+          description: '"Satan personel · ürün primi"; gönderilmezse randevunun ilk kalemindeki personel'
     LoyaltyRewardRedemptionRequest:
       type: object
       description: Sadakat hediye hakkını bir kaleme uygula (kalem 0 TL "Hediye" olur)
@@ -10645,6 +11014,270 @@ components:
       properties:
         giftVoucherId: { type: string, format: uuid }
         amount: { $ref: '#/components/schemas/Money', description: '0''dan büyük ve bakiyeden küçük veya eşit' }
+
+    # ───────── Dilim 11: ürün satışı ve stok (C3) ─────────
+    ProductListFilter:
+      type: string
+      description: All = aktif ürünlerin tümü ("Tümü"), Low = "Azalan", Out = "Tükendi", Archived = "Arşiv"
+      enum: [All, Low, Out, Archived]
+      default: All
+    ProductStockStatus:
+      type: string
+      description: InStock = "Stokta"; Low = stok eşik veya altında ve 0'dan büyük ("Azaldı"); Out = stok 0 veya altında ("Tükendi")
+      enum: [InStock, Low, Out]
+    ProductSummary:
+      type: object
+      description: Ürün satırı (Urunler tablosu, ürün arama). Stok ve satış sayısı istekteki şube içindir; stok eksi olabilir
+      required: [id, name, price, lowStockThreshold, isActive, stockQuantity, stockStatus, soldThisMonthQuantity, version]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, maxLength: 120, example: Onarıcı şampuan 250 ml }
+        manufacturer: { type: [string, 'null'], maxLength: 60, description: '"Ürün markası" (üretici)', example: Saflora }
+        barcode: { type: [string, 'null'], maxLength: 40, example: '8690000000017' }
+        price: { $ref: '#/components/schemas/Money' }
+        saleCommissionPercent: { type: [number, 'null'], minimum: 0, maximum: 100, description: 'Ürüne özel satış primi; null ise personelin oranı' }
+        lowStockThreshold: { type: integer, minimum: 0, example: 3 }
+        isActive: { type: boolean, description: 'false = arşivde' }
+        stockQuantity: { type: integer, description: 'Şube stoğu (defter toplamı; eksi olabilir)', example: 15 }
+        stockStatus: { $ref: '#/components/schemas/ProductStockStatus' }
+        soldThisMonthQuantity: { type: integer, description: 'Bu ay satılan adet (iadeler düşülür)', example: 9 }
+        version: { $ref: '#/components/schemas/Version' }
+    ProductListSummary:
+      type: object
+      description: Urunler üst blokları (şube; süzgeçten bağımsız; arşiv hariç)
+      required: [activeCount, stockQuantity, soldThisMonthQuantity, soldThisMonthAmount, lowStockCount, outOfStockCount, lastCountedUtc]
+      properties:
+        activeCount: { type: integer, example: 8 }
+        stockQuantity: { type: integer, description: '"stokta 69 adet" (eksi stoklar 0 sayılır)', example: 69 }
+        soldThisMonthQuantity: { type: integer, example: 46 }
+        soldThisMonthAmount: { $ref: '#/components/schemas/Money' }
+        lowStockCount: { type: integer, description: 'Low ve Out durumundaki ürün sayısı ("Azalan stok")', example: 3 }
+        outOfStockCount: { type: integer, description: '"1 ürün tükendi"', example: 1 }
+        lastCountedUtc: { type: [string, 'null'], format: date-time, description: 'Son sayım ("Son sayım")' }
+        lastCountedByName: { type: [string, 'null'], example: Alya Kaya }
+    ProductPage:
+      type: object
+      required: [items, nextCursor, summary]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/ProductSummary' }
+        nextCursor: { type: [string, 'null'] }
+        summary: { $ref: '#/components/schemas/ProductListSummary' }
+    ProductStockMovementKind:
+      type: string
+      description: |
+        Received = "Stok girişi", Sold = "Satış", Returned = "İade", Consumed = "Salonda kullanıldı", Damaged = "Fire", Counted = "Sayım düzeltmesi"
+      enum: [Received, Sold, Returned, Consumed, Damaged, Counted]
+    ProductStockMovementView:
+      type: object
+      description: Stok hareketi (UrunDetay "Son hareketler")
+      required: [id, kind, delta, occurredUtc]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/ProductStockMovementKind' }
+        delta: { type: integer, description: 'Adet değişimi (+/−)', example: -2 }
+        occurredUtc: { type: string, format: date-time }
+        byName: { type: [string, 'null'], description: 'Kaydeden kullanıcı', example: Mert Demir }
+        note: { type: [string, 'null'], maxLength: 200 }
+        productSaleId: { type: [string, 'null'], format: uuid, description: 'Sold ve Returned hareketinde satış' }
+        isWalkInSale: { type: boolean, description: 'Sold hareketi randevusuz satıştan ("Satış · randevusuz")' }
+    ProductDetail:
+      description: Ürün ayrıntısı (UrunDetay); stok istekteki şube için
+      allOf:
+        - $ref: '#/components/schemas/ProductSummary'
+        - type: object
+          required: [branchId, movements]
+          properties:
+            branchId: { type: string, format: uuid }
+            movements:
+              type: array
+              description: Son 20 hareket, yeniden eskiye
+              items: { $ref: '#/components/schemas/ProductStockMovementView' }
+    ProductInitialStock:
+      type: object
+      required: [branchId, quantity]
+      properties:
+        branchId: { type: string, format: uuid }
+        quantity: { type: integer, minimum: 0, description: '0–ProductMaxMovementQuantity', example: 12 }
+    ProductCreateRequest:
+      type: object
+      description: '"Ürün ekle" (UrunEkle) gövdesi'
+      required: [name, price]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        manufacturer: { type: [string, 'null'], maxLength: 60 }
+        barcode: { type: [string, 'null'], maxLength: 40 }
+        price: { $ref: '#/components/schemas/Money' }
+        saleCommissionPercent: { type: [number, 'null'], minimum: 0, maximum: 100 }
+        lowStockThreshold: { type: [integer, 'null'], minimum: 0, description: 'Verilmezse ProductDefaultLowStockThreshold' }
+        initialStock:
+          description: '"Başlangıç stoku" (şube seçicideki şube)'
+          oneOf:
+            - $ref: '#/components/schemas/ProductInitialStock'
+            - type: 'null'
+    ProductUpdateRequest:
+      type: object
+      description: Ürün düzenleme; yalnız gönderilen alanlar değişir
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120 }
+        manufacturer: { type: [string, 'null'], maxLength: 60 }
+        barcode: { type: [string, 'null'], maxLength: 40 }
+        price: { $ref: '#/components/schemas/Money' }
+        saleCommissionPercent: { type: [number, 'null'], minimum: 0, maximum: 100 }
+        lowStockThreshold: { type: integer, minimum: 0 }
+        isActive: { type: boolean, description: 'false = "Arşivle", true = arşivden çıkar' }
+    StockMovementRequest:
+      type: object
+      description: '"Stok girişi" / "Stoktan düş" gövdesi'
+      required: [branchId, kind, quantity]
+      properties:
+        branchId: { type: string, format: uuid }
+        kind: { type: string, enum: [Received, Consumed, Damaged] }
+        quantity: { type: integer, minimum: 1, description: '1–ProductMaxMovementQuantity', example: 6 }
+        note: { type: [string, 'null'], maxLength: 200 }
+    StockCountLineRequest:
+      type: object
+      required: [productId, countedQuantity]
+      properties:
+        productId: { type: string, format: uuid }
+        countedQuantity: { type: integer, minimum: 0, example: 14 }
+    StockCountRequest:
+      type: object
+      description: '"Sayımı kaydet" (StokSayimi) gövdesi; yalnız sayılan ürünler gönderilir'
+      required: [branchId, lines]
+      properties:
+        branchId: { type: string, format: uuid }
+        note: { type: [string, 'null'], maxLength: 200 }
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 500
+          items: { $ref: '#/components/schemas/StockCountLineRequest' }
+    StockCountLineView:
+      type: object
+      required: [productId, productName, expectedQuantity, countedQuantity, delta]
+      properties:
+        productId: { type: string, format: uuid }
+        productName: { type: string }
+        expectedQuantity: { type: integer, description: 'Sayım anındaki defter stoğu' }
+        countedQuantity: { type: integer }
+        delta: { type: integer, description: 'Sayılan − beklenen; 0 değilse Counted hareketi yazıldı' }
+    StockCountResult:
+      type: object
+      description: Sayım özeti ("Sayım özeti")
+      required: [id, branchId, countedUtc, lines]
+      properties:
+        id: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        countedUtc: { type: string, format: date-time }
+        countedByName: { type: [string, 'null'] }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/StockCountLineView' }
+    ProductLineRequest:
+      type: object
+      required: [productId, quantity]
+      properties:
+        productId: { type: string, format: uuid }
+        quantity: { type: integer, minimum: 1, description: '1–ProductMaxLineQuantity', example: 2 }
+    ProductSaleRequest:
+      type: object
+      description: '"Ürün sat" (UrunSat) gövdesi'
+      required: [branchId, lines, payments]
+      properties:
+        branchId: { type: string, format: uuid }
+        customerId: { type: [string, 'null'], format: uuid, description: 'Müşteri (isteğe bağlı)' }
+        sellerStaffId: { type: [string, 'null'], format: uuid, description: '"Satan personel" (isteğe bağlı); satış primi ona yazılır' }
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items: { $ref: '#/components/schemas/ProductLineRequest' }
+        payments:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items: { $ref: '#/components/schemas/CompletionPayment' }
+    ProductSaleStatus:
+      type: string
+      description: Recorded = kayıtlı; PartiallyReturned = bir kısmı iade edildi; Returned = tümü iade edildi
+      enum: [Recorded, PartiallyReturned, Returned]
+    ProductSaleLineView:
+      type: object
+      required: [id, productId, name, unitPrice, quantity, returnedQuantity, lineTotal]
+      properties:
+        id: { type: string, format: uuid }
+        productId: { type: string, format: uuid }
+        name: { type: string, description: 'Satış anındaki ad', example: Onarıcı şampuan 250 ml }
+        unitPrice: { $ref: '#/components/schemas/Money' }
+        quantity: { type: integer, example: 2 }
+        returnedQuantity: { type: integer, example: 0 }
+        lineTotal: { $ref: '#/components/schemas/Money' }
+    ProductReturnLineView:
+      type: object
+      required: [lineId, quantity]
+      properties:
+        lineId: { type: string, format: uuid }
+        quantity: { type: integer }
+    ProductReturnView:
+      type: object
+      required: [id, amount, restock, reason, returnedUtc, lines]
+      properties:
+        id: { type: string, format: uuid }
+        amount: { $ref: '#/components/schemas/Money' }
+        restock: { type: boolean }
+        reason: { type: string, example: Alerji yaptı }
+        byName: { type: [string, 'null'] }
+        returnedUtc: { type: string, format: date-time }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/ProductReturnLineView' }
+    ProductSaleDetail:
+      type: object
+      description: Ürün satışı (UrunSat yanıtı, UrunIade)
+      required: [id, branchId, soldUtc, total, status, lines, payments, returns, version]
+      properties:
+        id: { type: string, format: uuid }
+        branchId: { type: string, format: uuid }
+        customer: { $ref: '#/components/schemas/CustomerRef' }
+        appointmentId: { type: [string, 'null'], format: uuid, description: '"Tamamla ve ödeme al"da yazılan satışta randevu' }
+        sellerStaffId: { type: [string, 'null'], format: uuid }
+        sellerName: { type: [string, 'null'], example: Alya Kaya }
+        soldUtc: { type: string, format: date-time }
+        soldByName: { type: [string, 'null'] }
+        total: { $ref: '#/components/schemas/Money' }
+        returnedAmount: { $ref: '#/components/schemas/Money', description: Yalnız iade varsa bulunur }
+        status: { $ref: '#/components/schemas/ProductSaleStatus' }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/ProductSaleLineView' }
+        payments:
+          type: array
+          description: Satışa tahsis edilen tahsilatlar
+          items: { $ref: '#/components/schemas/PaymentView' }
+        returns:
+          type: array
+          items: { $ref: '#/components/schemas/ProductReturnView' }
+        version: { $ref: '#/components/schemas/Version' }
+    ProductReturnLineRequest:
+      type: object
+      required: [lineId, quantity]
+      properties:
+        lineId: { type: string, format: uuid }
+        quantity: { type: integer, minimum: 1 }
+    ProductReturnRequest:
+      type: object
+      description: '"Ürün iadesi" (UrunIade) gövdesi'
+      required: [lines, restock, reason]
+      properties:
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items: { $ref: '#/components/schemas/ProductReturnLineRequest' }
+        restock: { type: boolean, description: '"Stoka geri ekle" (varsayılan açık)' }
+        reason: { type: string, minLength: 1, maxLength: 300 }
 
     # ───────── Dilim 5: paketler ─────────
     PackageItemWrite:
@@ -11861,8 +12494,8 @@ components:
             brand: { $ref: '#/components/schemas/MeBrandRef' }
     MePaymentKind:
       type: string
-      description: Deposit = kapora havalesi, AppointmentPayment = salonda alınan randevu ödemesi, PackagePurchase = paket satın alma. İstemciler bilinmeyen değeri genel satır olarak gösterir
-      enum: [Deposit, AppointmentPayment, PackagePurchase]
+      description: Deposit = kapora havalesi, AppointmentPayment = salonda alınan randevu ödemesi, PackagePurchase = paket satın alma, ProductPurchase = salonda ürün satın alma (randevusuz, C3). İstemciler bilinmeyen değeri genel satır olarak gösterir
+      enum: [Deposit, AppointmentPayment, PackagePurchase, ProductPurchase]
     MePaymentStatus:
       type: string
       description: AwaitingConfirmation = "Salon onayı bekleniyor" (havale bildirildi, salon onaylamadı); Recorded = kayıtlı ("Alındı"); PartiallyRefunded / Refunded = "Salon iade etti"
@@ -11889,6 +12522,7 @@ components:
           items: { type: string }
         packageName: { type: [string, 'null'], description: Paket satın almada, example: Fön paketi }
         packageSessionCount: { type: [integer, 'null'], description: '"5 seans"', example: 5 }
+        productSummary: { type: [string, 'null'], description: 'Ürün satın almada veya randevu ödemesine eklenen üründe ("Onarıcı şampuan ×1"; C3)', example: Onarıcı şampuan ×1 }
     MePaymentPage:
       type: object
       required: [items, nextCursor]
