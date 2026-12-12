@@ -22,6 +22,7 @@ import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
 import 'package:omvila_isletme/features/setup/data/time_off.dart';
+import 'package:omvila_isletme/features/setup/presentation/booking_page_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/booking_rules_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/business_info_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
@@ -619,6 +620,18 @@ void main() {
   ];
 
   final rules = BrandSettings.fromJson(brandSettingsJson());
+
+  screenGoldenTest(
+    'Rezervasyon sayfası',
+    fileName: 'rezervasyon_sayfasi',
+    overrides: [
+      ...base(),
+      bookingPageProvider.overrideWith(
+        (ref) => BookingPageSettings.fromJson(bookingPageJson),
+      ),
+    ],
+    builder: (_) => const BookingPageScreen(),
+  );
 
   screenGoldenTest(
     'Randevu kuralları',

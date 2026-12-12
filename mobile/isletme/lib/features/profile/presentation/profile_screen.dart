@@ -120,6 +120,12 @@ class ProfileScreen extends ConsumerWidget {
                       subtitle: 'Ekip, roller ve izinler',
                       onTap: () => context.push(Routes.staff),
                     ),
+                  MenuItem(
+                    icon: LucideIcons.link,
+                    title: 'Rezervasyon sayfası',
+                    subtitle: 'Bağlantı ve görünüm',
+                    onTap: () => context.push(Routes.bookingPage),
+                  ),
                   if (canPayment)
                     MenuItem(
                       icon: LucideIcons.banknote,
