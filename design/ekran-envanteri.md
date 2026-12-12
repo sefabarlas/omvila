@@ -17,7 +17,7 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 | [Personel](ekranlar/rezervasyon-sayfasi/Personel.png) | Personel seçimi, "Fark etmez", "İki hizmet de aynı kişiden" | 2 | publicGetBranchCatalog | ✓ |
 | [Saat](ekranlar/rezervasyon-sayfasi/Saat.png) | Gün şeridi + saat ızgarası | 2 | publicSearchDays, publicSearchSlots | ✓ |
 | [DoluGun](ekranlar/rezervasyon-sayfasi/DoluGun.png) | Dolu gün + bekleme listesi formu | 2 (liste: 5) | publicSearchDays, publicJoinWaitlist | ✓ |
-| [Telefon](ekranlar/rezervasyon-sayfasi/Telefon.png) | Ad, telefon, not, aydınlatma ve kampanya onayı | 2 | publicRequestOtp | ✓ |
+| [Telefon](ekranlar/rezervasyon-sayfasi/Telefon.png) | Ad, telefon, not, aydınlatma ve kampanya onayı, WhatsApp bildirim satırı (T-176) | 2 | publicRequestOtp | ✓ |
 | [Aydinlatma](ekranlar/rezervasyon-sayfasi/Aydinlatma.png) | Salonun aydınlatma metni (Telefon'daki bağlantı, yeni sekme) | 2 | publicGetPrivacyNotice | ✓ |
 | [Kod](ekranlar/rezervasyon-sayfasi/Kod.png) | SMS kodu | 2 | publicVerifyOtp | ✓ |
 | [Onay](ekranlar/rezervasyon-sayfasi/Onay.png) | Son kontrol: özet, paketten düşme, kapora kutusu | 2 (paket 5, kapora 4) | publicListMyPackages, publicCreateAppointment | ✓ |
@@ -77,7 +77,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusterilerTekrar](ekranlar/salon-paneli/MusterilerTekrar.png) | Tekrar zamanı gelen müşteriler, "Arandı" (yol haritası C1) | C1 | — (sözleşme C1 dilim belgesiyle) | ✓ |
 | [MusterilerTekrarBos](ekranlar/salon-paneli/MusterilerTekrarBos.png) | Tekrar zamanı gelen müşteri yok | C1 | — | ✓ |
 | [MusteriEkle](ekranlar/salon-paneli/MusteriEkle.png) | Müşteri ekle, aynı numara uyarısı | 2 | manageCreateCustomer | ✓ |
-| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı (sadakat kartı bloğu C6) | 2 (sekmeler 5) | manageGetCustomer | ✓ |
+| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı (sadakat kartı bloğu C6; son bildirim kanalı T-176) | 2 (sekmeler 5) | manageGetCustomer | ✓ |
 | [SadakatDuzelt](ekranlar/salon-paneli/SadakatDuzelt.png) | Müşteri kartı: sadakat damgasını düzelt (ekle / geri al, neden zorunlu; C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [MusteriKartiPaketler](ekranlar/salon-paneli/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 5 | manageListCustomerPackages | ✓ |
 | [MusteriKartiOdemeler](ekranlar/salon-paneli/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 5 | manageListCustomerPayments | ✓ |
@@ -137,7 +137,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
 | [AyarlarSadakat](ekranlar/salon-paneli/AyarlarSadakat.png) | Sadakat kartı: kural, hedef, hediye hizmet, geçerlilik (C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
-| [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
+| [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS; WhatsApp kanalı ve kontörü (T-176) | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
 | [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler (B5: "Personele ek yetkiler") | 6 | — | ✓ |
 | [AyarlarKvkk](ekranlar/salon-paneli/AyarlarKvkk.png) | KVKK ve veri | 5 / 6 | — | ✓ |
 | [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
@@ -208,7 +208,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [YRHizmet](ekranlar/musteri-uygulamasi/YRHizmet.png) | Hizmet | 5 | publicGetBranchCatalog | ✓ |
 | [YRPersonel](ekranlar/musteri-uygulamasi/YRPersonel.png) | Personel | 5 | publicGetBranchCatalog | ✓ |
 | [YRSaat](ekranlar/musteri-uygulamasi/YRSaat.png) | Saat | 5 | publicSearchDays, publicSearchSlots | ✓ |
-| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol; salonun aydınlatma metni bağlantısı | 5 | publicCreateAppointment, publicGetPrivacyNotice | ✓ |
+| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol; bildirim kanalı satırı (T-176), salonun aydınlatma metni bağlantısı | 5 | publicCreateAppointment, publicGetPrivacyNotice | ✓ |
 | [YRHavale](ekranlar/musteri-uygulamasi/YRHavale.png) | Kapora havale | 5 (4) | meReportDepositTransfer | ✓ |
 | [YRBasari](ekranlar/musteri-uygulamasi/YRBasari.png) | Başarı | 5 | — | ✓ |
 | [YRBasariOnayBekliyor](ekranlar/musteri-uygulamasi/YRBasariOnayBekliyor.png) | Talep alındı, onay bekliyor | 5 | — | ✓ |
@@ -368,6 +368,7 @@ Proje: `api (Notifications) + mağaza` · Klasör: `design/ekranlar/bildirim-dag
 | [PushMusteri](ekranlar/bildirim-dagitim/PushMusteri.png) | Müşteri push | 3 / 5 | — | — |
 | [PushIsletme](ekranlar/bildirim-dagitim/PushIsletme.png) | İşletme push | 3 / 5 | — | — |
 | [PushKatalog](ekranlar/bildirim-dagitim/PushKatalog.png) | Push şablonları | 3 | — | — |
+| [WhatsAppKatalog](ekranlar/bildirim-dagitim/WhatsAppKatalog.png) | WhatsApp şablonları (11 Meta hizmet şablonu, T-176) | A10 | — | — |
 | [EpostaOnay](ekranlar/bildirim-dagitim/EpostaOnay.png) | Randevu onayı e-postası | 3 | — | — |
 | [EpostaDeneme](ekranlar/bildirim-dagitim/EpostaDeneme.png) | Deneme bitiyor | 6 | — | — |
 | [EpostaKontor](ekranlar/bildirim-dagitim/EpostaKontor.png) | Kontör azaldı | 6 | — | — |

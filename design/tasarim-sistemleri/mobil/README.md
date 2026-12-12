@@ -68,7 +68,7 @@ Plus Jakarta Sans, mobil ölçekte:
 Marka Sistemi'ndeki ses ve ton geçerlidir. Mobilde ayrıca:
 
 - Hitap "siz". Bildirimler kısa ve eyleme dönüktür: "Yarın 14:30'da Kuaför Defne'de randevunuz var."
-- Hatırlatmalar SMS, bildirim ve e-posta ile gider. WhatsApp ilk sürümde yoktur ve metinlerde anılmaz.
+- Randevu mesajları uygulamada bildirimle, ulaşmazsa WhatsApp'tan, o da ulaşmazsa SMS ile gider; kapora mesajları WhatsApp, ulaşmazsa SMS. Doğrulama kodu her zaman SMS'tir. Kanaldan söz eden metin "WhatsApp veya SMS" der, tek kanal vaat etmez.
 - Müşteri uygulamasında salon keşfi (pazaryeri) yol haritasındadır. Sekme, boş durum ya da tanıtım metninde mevcut bir özellik gibi anlatılmaz.
 - Durum adları panelle aynıdır: Onay bekliyor, Kapora bekleniyor, Onaylandı, Geldi, Tamamlandı, Gelmedi, İptal.
 
