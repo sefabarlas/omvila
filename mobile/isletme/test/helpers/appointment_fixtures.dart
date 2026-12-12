@@ -170,6 +170,37 @@ Map<String, Object?> cancelledDepositJson() => {
     'transferCode': 'OMV-7K2X',
     'receivedUtc': '2026-11-25T06:12:00Z',
   },
+  'cancellation': {
+    'cancelledUtc': '2026-11-26T15:05:00Z',
+    'cancelledBy': 'Customer',
+    'reason': 'CustomerRequested',
+  },
+  'history': [
+    {
+      'occurredUtc': '2026-11-24T08:40:00Z',
+      'kind': 'Created',
+      'detail': 'Online talep oluşturuldu, SMS ile doğrulandı',
+    },
+    {'occurredUtc': '2026-11-25T06:12:00Z', 'kind': 'DepositReceived'},
+    {
+      'occurredUtc': '2026-11-26T15:05:00Z',
+      'kind': 'Cancelled',
+      'detail': 'Müşteri randevuyu iptal etti',
+    },
+  ],
+};
+
+/// İadesi işaretlenmiş iptal randevu (RandevuDetayIade, iade sonrası).
+Map<String, Object?> refundedDepositJson() => {
+  ...cancelledDepositJson(),
+  'deposit': {
+    'required': _money(15000),
+    'status': 'Refunded',
+    'transferCode': 'OMV-7K2X',
+    'receivedUtc': '2026-11-25T06:12:00Z',
+    'refundedUtc': '2026-11-27T07:30:00Z',
+    'refundedAmount': _money(10000),
+  },
 };
 
 Map<String, Object?> confirmedJson() => {

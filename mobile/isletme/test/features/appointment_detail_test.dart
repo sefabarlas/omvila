@@ -587,7 +587,6 @@ void main() {
         path(depositId, '/deposit/refund'),
         cancelledDepositJson(),
       );
-      expect(find.text('150 ₺ · havale ile alındı'), findsOneWidget);
       await tester.tap(find.text('Salon iade etti'));
       await tester.pumpAndSettle();
       expect(find.text('Alınan kapora'), findsOneWidget);
@@ -631,6 +630,42 @@ void main() {
         json: cancelledDepositJson(),
       );
       expect(find.text('Salon iade etti'), findsNothing);
+    });
+  });
+
+  // RandevuDetayIade: kapora alınmış iptal randevuda Kapora kartı ve Geçmiş.
+  group('Kapora kartı ve Geçmiş', () {
+    testWidgets('iade işaretlenmedi', (tester) async {
+      await openDetail(tester, depositId, json: cancelledDepositJson());
+      expect(find.text('Kapora'), findsOneWidget);
+      expect(find.text('150 ₺ · havale, 25 Kas'), findsOneWidget);
+      expect(find.text('OMV-7K2X'), findsOneWidget);
+      expect(find.text('İşaretlenmedi'), findsOneWidget);
+      expect(find.textContaining('OMVILA para göndermez'), findsOneWidget);
+      expect(find.text('Hizmetler'), findsNothing);
+      expect(find.text('Toplam'), findsNothing);
+      expect(find.text('Geçmiş'), findsOneWidget);
+      expect(
+        find.text('Online talep oluşturuldu, SMS ile doğrulandı'),
+        findsOneWidget,
+      );
+      expect(find.text('24 Kas 11:40'), findsOneWidget);
+      expect(find.text('Kapora geldi'), findsOneWidget);
+      expect(find.text('25 Kas 09:12'), findsOneWidget);
+      expect(find.text('Müşteri randevuyu iptal etti'), findsOneWidget);
+    });
+
+    testWidgets('iade edildi', (tester) async {
+      await openDetail(tester, depositId, json: refundedDepositJson());
+      expect(find.text('100 ₺ · 27 Kas'), findsOneWidget);
+      expect(find.text('İşaretlenmedi'), findsNothing);
+      expect(find.text('Salon iade etti'), findsNothing);
+    });
+
+    testWidgets('kaporasız randevuda yok', (tester) async {
+      await openDetail(tester, confirmedId, json: confirmedJson());
+      expect(find.text('Geçmiş'), findsNothing);
+      expect(find.text('Toplam'), findsOneWidget);
     });
   });
 
