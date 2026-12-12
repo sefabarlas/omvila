@@ -155,9 +155,7 @@ describe('Şubeler ve saatler', () => {
     await screen.findByRole('region', { name: 'Merkez · şube bilgileri' });
     await userEvent.type(screen.getByLabelText('Şube telefonu'), '123');
     await save();
-    expect(
-      await screen.findByText('Telefon numarasını kontrol edin: 0216 330 40 40'),
-    ).toBeTruthy();
+    expect(await screen.findByText('Telefon numarasını kontrol edin: 0216 330 40 40')).toBeTruthy();
   });
 
   it('iki şubede geçiş süresi marka ayarına kaydedilir', async () => {

@@ -61,11 +61,7 @@ export function BranchInfoCard({
       description="Rezervasyon sayfasında ve müşteri uygulamasında görünür."
     >
       <div className={styles.grid}>
-        <TextField
-          label="Şube adı"
-          error={errors.name?.message}
-          {...form.register('name')}
-        />
+        <TextField label="Şube adı" error={errors.name?.message} {...form.register('name')} />
         <TextField
           label="Şube telefonu"
           type="tel"
@@ -81,16 +77,8 @@ export function BranchInfoCard({
           error={errors.addressLine?.message}
           {...form.register('addressLine')}
         />
-        <TextField
-          label="İlçe"
-          error={errors.district?.message}
-          {...form.register('district')}
-        />
-        <TextField
-          label="İl"
-          error={errors.city?.message}
-          {...form.register('city')}
-        />
+        <TextField label="İlçe" error={errors.district?.message} {...form.register('district')} />
+        <TextField label="İl" error={errors.city?.message} {...form.register('city')} />
       </div>
     </SettingsCard>
   );
