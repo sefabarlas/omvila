@@ -13,6 +13,9 @@ export const defaultLowStockThreshold = 3;
 /** `ProductMaxMovementQuantity`: stok hareketi ve başlangıç stoku üst sınırı. */
 export const maxMovementQuantity = 9_999;
 
+/** `ProductMaxLineQuantity`: bir satış satırında en çok adet. */
+export const maxLineQuantity = 99;
+
 /** Süzgeç çipleri; Azalan ve Tükendi yanında sayı (bloklardan). */
 export function productFilters(
   summary: ProductListSummary | undefined,

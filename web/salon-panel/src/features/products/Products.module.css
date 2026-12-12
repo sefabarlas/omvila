@@ -315,3 +315,107 @@
     width: 100%;
   }
 }
+
+/* Ürün sat ve ürün iadesi (salon-paneli/UrunSat, UrunIade) */
+.error {
+  margin: var(--bosluk-2) 0 0;
+  color: var(--hata);
+  font-size: var(--yazi-kucuk-boyut);
+  font-weight: 600;
+}
+
+.sellerTotal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bosluk-4);
+  align-items: end;
+}
+
+.totalLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-3);
+  min-height: 44px;
+  font-size: var(--yazi-bolum-basligi-boyut);
+  font-variant-numeric: tabular-nums;
+}
+
+.totalLine span {
+  font-weight: 700;
+}
+
+.payment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+}
+
+.paymentRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-3);
+  align-items: center;
+}
+
+.amountField {
+  width: 160px;
+}
+
+.saleStrip {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-3);
+  margin: 0;
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-lg);
+  background: var(--zemin-ikincil);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+}
+
+.saleStrip strong {
+  color: var(--metin);
+  font-size: var(--yazi-govde-boyut);
+}
+
+.returnLines {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--cizgi);
+  list-style: none;
+}
+
+.returnLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 88px;
+  gap: var(--bosluk-3);
+  align-items: center;
+  padding: var(--bosluk-3) 0;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-2);
+}
+
+.quantity {
+  min-width: 24px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 899px) {
+  .sellerTotal {
+    grid-template-columns: 1fr;
+  }
+}
