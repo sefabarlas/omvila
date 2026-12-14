@@ -109,7 +109,7 @@ function CreditPurchaseDialog({ onClose }: { onClose: () => void }) {
       description={
         step.kind === 'packages'
           ? 'Paketi seçin; havale bilgisini gösterelim. Kontör, havale eşleşince bakiyenize eklenir.'
-          : `${formatCount(step.info.credits)} SMS kontörü · havale ile`
+          : `${formatCount(step.info.credits)} kontör · havale ile`
       }
       footer={footer}
     >
@@ -157,7 +157,7 @@ function CreditPurchaseDialog({ onClose }: { onClose: () => void }) {
                   <span className={styles.packageName}>{item.name}</span>
                   <span
                     className={styles.packageCredits}
-                  >{`${formatCount(item.credits)} SMS`}</span>
+                  >{`${formatCount(item.credits)} kontör`}</span>
                   <span className={styles.packagePrice}>
                     {item.price ? formatMoney(item.price) : 'Fiyat henüz tanımlı değil'}
                   </span>

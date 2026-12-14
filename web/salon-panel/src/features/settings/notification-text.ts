@@ -1,3 +1,4 @@
+import type { MessageChannels } from '@omvila/ui-web/channels';
 import type { NotificationTemplateSetting } from './notification-api';
 
 // Ayarlar → Bildirimler ve SMS metin yardımcıları (salon-paneli/AyarlarBildirim, bildirimler.md § Müşteri olayları).
@@ -112,3 +113,18 @@ export function normalizeSenderName(input: string): string {
 
 /** SmsSenderRequest.name deseni: 3–11 karakter, büyük Latin harf ve rakam, en az bir harf. */
 export const senderNamePattern = /^(?=.*[A-Z])[A-Z0-9]{3,11}$/;
+
+/** "SMS şablonları" kartının açıklaması: WhatsApp metni Meta onaylıdır, düzenlenmez. */
+export function templatesNote(smsEnabled: boolean): string {
+  const fixed = 'WhatsApp mesajları Meta onaylı sabit metinle gider, düzenlenmez.';
+  return smsEnabled ? fixed : `SMS açılınca kullanılır. ${fixed}`;
+}
+
+/** "Kontör biterse WhatsApp mesajı gönderilmez." */
+export function creditsEndNote({ whatsAppEnabled, smsEnabled }: MessageChannels): string {
+  if (!whatsAppEnabled) {
+    return 'Kontör biterse SMS gönderilmez.';
+  }
+
+  return `Kontör biterse ${smsEnabled ? 'WhatsApp mesajı ve SMS' : 'WhatsApp mesajı'} gönderilmez.`;
+}

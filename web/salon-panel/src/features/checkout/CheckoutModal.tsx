@@ -94,7 +94,7 @@ export function CheckoutModal({
   const api = useApi();
   const toast = useToast();
   const queryClient = useQueryClient();
-  const { can } = useSession();
+  const { can, channels } = useSession();
   const complete = useCompleteAppointment();
   const customerId = detail.customer.brandCustomerId;
   const packages = useQuery({
@@ -506,7 +506,7 @@ export function CheckoutModal({
         : 'Tamamlandığında randevu kapanır';
   const effects = [
     ...(products.length > 0 ? ['ürün stoktan düşer'] : []),
-    ...(invite ? ['müşteriye değerlendirme daveti gider'] : []),
+    ...(invite && channels.smsEnabled ? ['müşteriye değerlendirme daveti gider'] : []),
     ...(stamp ? ['sadakat kartına 1 damga eklenir'] : []),
   ];
   const voucherNote =

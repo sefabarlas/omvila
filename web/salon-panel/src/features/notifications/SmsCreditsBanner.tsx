@@ -30,7 +30,9 @@ export function SmsCreditsBanner({ smsCredits }: SmsCreditsBannerProps) {
     <Banner
       tone="uyari"
       title={
-        empty ? 'SMS kontörünüz bitti.' : `SMS kontörünüz ${dativeCount(smsCredits.balance)} düştü.`
+        empty
+          ? 'Mesaj kontörünüz bitti.'
+          : `Mesaj kontörünüz ${dativeCount(smsCredits.balance)} düştü.`
       }
       action={
         <>
@@ -57,8 +59,8 @@ export function SmsCreditsBanner({ smsCredits }: SmsCreditsBannerProps) {
       }
     >
       {empty
-        ? "Hatırlatma ve onay SMS'leri gitmiyor; uygulama bildirimleri devam ediyor."
-        : "Bitince hatırlatma ve onay SMS'leri gitmez; uygulama bildirimleri devam eder."}
+        ? 'Hatırlatma ve onay mesajları gitmiyor; uygulama bildirimleri devam ediyor.'
+        : 'Bitince hatırlatma ve onay mesajları gitmez; uygulama bildirimleri devam eder.'}
     </Banner>
   );
 }

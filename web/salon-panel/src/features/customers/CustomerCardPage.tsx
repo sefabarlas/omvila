@@ -42,6 +42,7 @@ import {
   customerPhone,
   inlineDayLabel,
   instantLabel,
+  lastNotificationText,
   shortDate,
   tagTone,
 } from './labels';
@@ -97,7 +98,7 @@ export function CustomerCardPage({ brandCustomerId }: { brandCustomerId: string 
 
 function CustomerCard({ customer }: { customer: CustomerSummary }) {
   const clock = useClock();
-  const { session, can } = useSession();
+  const { session, can, channels } = useSession();
   const { branchId: selectedBranch } = useSelectedBranch();
   const branchId = selectedBranch ?? session.branches[0]?.id ?? '';
   const api = useApi();
@@ -126,16 +127,18 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
         Paket sat
       </Button>
     ) : null;
-  const smsButton = can('customer.view') ? (
-    <Button
-      icon={<Inbox size={16} aria-hidden="true" />}
-      onClick={() => {
-        setDialog('sms');
-      }}
-    >
-      SMS gönder
-    </Button>
-  ) : null;
+  // SMS açılana kadar gizli (ürün sahibi kararı, T-176 (8) (g)).
+  const smsButton =
+    channels.smsEnabled && can('customer.view') ? (
+      <Button
+        icon={<Inbox size={16} aria-hidden="true" />}
+        onClick={() => {
+          setDialog('sms');
+        }}
+      >
+        SMS gönder
+      </Button>
+    ) : null;
   const bookButton =
     can('appointment.create') && branchId ? (
       <NewAppointmentButton
@@ -169,6 +172,9 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
         ]
       : []),
     ...(customer.birthYear ? [{ label: 'Doğum yılı', value: String(customer.birthYear) }] : []),
+    ...(customer.lastNotification
+      ? [{ label: 'Son bildirim', value: lastNotificationText(customer.lastNotification) }]
+      : []),
   ];
 
   return (

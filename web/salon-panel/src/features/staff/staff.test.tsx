@@ -251,7 +251,9 @@ describe('ekip', () => {
       session: sessionFixture({ smsCredits: { balance: 0, isLow: true } }),
     });
     await addWithInvite();
-    expect(screen.getByText("SMS kontörünüz bittiği için davet SMS'i gönderilmedi.")).toBeTruthy();
+    expect(
+      screen.getByText("Mesaj kontörünüz bittiği için davet SMS'i gönderilmedi."),
+    ).toBeTruthy();
     expect(screen.queryByText("Davet SMS'i gönderildi.")).toBeNull();
   });
 
