@@ -136,23 +136,16 @@ class _FormState extends ConsumerState<_Form> {
                 ],
               ),
             ),
-            if (channels.smsEnabled)
-              SwitchRow(
-                title: 'Değerlendirme daveti',
-                subtitle: 'Randevu tamamlandığında müşteriye gönderilir.',
-                value: _review,
-                onChanged: (v) => setState(() => _review = v),
-              )
-            else
-              // Davet yalnız SMS ile gider; kayıtlı seçim değişmez.
-              _InfoRow(
-                title: 'Değerlendirme daveti',
-                subtitle:
-                    'Randevu tamamlandığında müşteriye gönderilir. SMS '
-                    'açılana kadar gönderilmez.',
-                trailing: const TagPill('Gönderilmiyor', tone: TagTone.notr),
-                note: note,
-              ),
+            // SMS kapalıyken davet yalnız push ile gider (T-177 (b)).
+            SwitchRow(
+              title: 'Değerlendirme daveti',
+              subtitle: channels.smsEnabled
+                  ? 'Randevu tamamlandığında müşteriye gönderilir.'
+                  : 'Randevu tamamlandığında OMVILA uygulaması olan müşteriye '
+                        'bildirim olarak gider.',
+              value: _review,
+              onChanged: (v) => setState(() => _review = v),
+            ),
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk6),
@@ -225,45 +218,4 @@ class _FormState extends ConsumerState<_Form> {
       ],
     );
   }
-}
-
-/// Anahtarı olmayan ayar satırı: başlık, açıklama ve sağda durum etiketi.
-class _InfoRow extends StatelessWidget {
-  const new({
-    required this.title,
-    required this.subtitle,
-    required this.trailing,
-    required this.note,
-  });
-
-  final String title;
-  final String subtitle;
-  final Widget trailing;
-  final TextStyle note;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(OmvilaBosluk.bosluk4),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: OmvilaBosluk.bosluk3,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: OmvilaYazi.govdeGuclu.copyWith(
-                  color: context.omvilaRenkler.metin,
-                ),
-              ),
-              Text(subtitle, style: note),
-            ],
-          ),
-        ),
-        trailing,
-      ],
-    ),
-  );
 }
