@@ -90,7 +90,7 @@ function requestDetail(state: State) {
         kind: 'Created',
         occurredUtc: '2026-11-25T08:45:00Z',
         actorName: null,
-        detail: 'Online talep oluşturuldu, SMS ile doğrulandı',
+        detail: 'Online talep oluşturuldu, kodla doğrulandı',
       },
       ...(state === 'Confirmed'
         ? [{ kind: 'Approved', occurredUtc: nowUtc, actorName: 'Defne Kaya', detail: null }]
@@ -429,7 +429,7 @@ function depositDetail(state: DepositState, remindedUtc: string | null = null) {
         kind: 'Created',
         occurredUtc: '2026-11-25T08:40:00Z',
         actorName: null,
-        detail: 'Online talep oluşturuldu, SMS ile doğrulandı',
+        detail: 'Online talep oluşturuldu, kodla doğrulandı',
       },
       ...(reported
         ? [

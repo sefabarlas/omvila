@@ -76,7 +76,7 @@ export function notificationsFixture(): InAppNotification[] {
     {
       id: notificationIds.credits,
       event: 'owner.credits_low',
-      title: 'SMS kontörü azalıyor',
+      title: 'Mesaj kontörü azalıyor',
       body: '1.240 kontör · ~18 gün',
       createdUtc: '2026-11-24T08:00:00Z',
       readUtc: null,

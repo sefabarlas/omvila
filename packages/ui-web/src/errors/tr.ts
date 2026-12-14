@@ -39,7 +39,7 @@ export const errorMessages: Record<ErrorCode, string> = {
   cash_day_already_closed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',
   outside_working_hours: 'Seçilen saat çalışma saatleri dışında.',
   staff_on_time_off: 'Personel bu saatte izinli.',
-  insufficient_credits: 'SMS kontörünüz az.',
+  insufficient_credits: 'Mesaj kontörünüz az.',
   concurrency_conflict: 'Kayıt çakışması. Sayfayı yenileyin.',
   idempotency_key_reused: 'İstek tamamlanamadı. Tekrar deneyin.',
   otp_invalid: 'Kod hatalı.',

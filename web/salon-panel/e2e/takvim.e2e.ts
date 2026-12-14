@@ -164,7 +164,7 @@ test.describe('Kritik akış 7: panel takvimi', () => {
 
     await dragDeryaToZeynep(page, 1, async () => {
       await expect(
-        page.getByText("Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye SMS gider").first(),
+        page.getByText("Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye mesaj gider").first(),
       ).toBeAttached();
       await shot(page, 'TakvimSurukle', false);
     });

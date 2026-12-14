@@ -98,7 +98,7 @@ describe('bekleme listesi', () => {
     await userEvent.click(await within(dialog).findByRole('radio', { name: '10:30' }));
     await userEvent.click(within(dialog).getByRole('button', { name: 'Teklifi gönder' }));
     expect(
-      await within(dialog).findByText(/SMS kontörünüz az\. Teklif müşteriye ulaşamayacağı için/),
+      await within(dialog).findByText(/Mesaj kontörünüz az\. Teklif müşteriye ulaşamayacağı için/),
     ).toBeTruthy();
   });
 

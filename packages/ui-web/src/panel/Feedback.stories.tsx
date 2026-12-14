@@ -17,8 +17,8 @@ export const Seritler = () => (
     >
       Deneme bitince kartla veya havaleyle devam edebilirsiniz.
     </Banner>
-    <Banner tone="uyari" title="SMS kontörünüz azaldı">
-      42 SMS kaldı, tahmini 6 gün yeter.
+    <Banner tone="uyari" title="Mesaj kontörünüz azaldı">
+      42 kontör kaldı, tahmini 6 gün yeter.
     </Banner>
     <Banner tone="hata" title="Abonelik ödemesi alınamadı" />
     <Banner tone="basari" title="Kapora geldi" />

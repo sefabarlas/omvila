@@ -54,6 +54,7 @@ function smsOverview(options: NotificationSettingsFakeOptions) {
     sentThisMonth: {
       month: '2026-11-01',
       smsCount: 862,
+      whatsAppCount: 120,
       creditsUsed: 862,
       notificationCount: 1904,
     },

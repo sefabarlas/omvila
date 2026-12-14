@@ -1,3 +1,4 @@
+import { channelNames } from '@omvila/ui-web/channels';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Badge, Banner, Button, IconButton, Select, Switch, useToast } from '@omvila/ui-web/panel';
 import { formatCount } from '@omvila/ui-web/format';
@@ -21,15 +22,18 @@ import type { NotificationSettings, NotificationSettingsUpdate } from './notific
 import {
   reminderBounds,
   reminderChoices,
+  creditsEndNote,
   reminderLabel,
   templateKey,
   templateName,
   templateServerProblem,
+  templatesNote,
 } from './notification-text';
 import { describeSaveError } from './save-error';
 import { SettingRow, SettingRows, SettingsCard, SettingsLayout } from './SettingsLayout';
 import { SmsSenderModal } from './SmsSenderModal';
 import { SmsSummary } from './SmsSummary';
+import { WhatsAppCard } from './WhatsAppCard';
 import { TemplateEditModal } from './TemplateEditModal';
 import styles from './NotificationSettings.module.css';
 import settingsStyles from './Settings.module.css';
@@ -120,7 +124,7 @@ export function NotificationSettingsPage() {
   const [editing, setEditing] = useState<string | null>(null);
   const [senderOpen, setSenderOpen] = useState(false);
   const [buying, setBuying] = useState(false);
-  const { session, can } = useSession();
+  const { session, can, channels } = useSession();
   const { branchId } = useSelectedBranch();
   // Üst bar bağlamı tasarımdaki gibi şube · rol: "Kadıköy · işletme sahibi".
   const context = [
@@ -212,6 +216,7 @@ export function NotificationSettingsPage() {
       {conflict ? <ConflictBanner onReload={() => void reload()} /> : null}
       <SmsSummary
         overview={sms.data}
+        channels={channels}
         onRequestSender={() => {
           setSenderOpen(true);
         }}
@@ -222,6 +227,7 @@ export function NotificationSettingsPage() {
         noValidate
         onSubmit={(e) => void onSubmit(e)}
       >
+        {channels.whatsAppEnabled ? <WhatsAppCard smsEnabled={channels.smsEnabled} /> : null}
         <SettingsCard title="Hatırlatmalar">
           <SettingRows>
             <li className={styles.reminderRow}>
@@ -230,8 +236,8 @@ export function NotificationSettingsPage() {
                   Randevu hatırlatma zamanları
                 </span>
                 <span id="hatirlatma-aciklama" className={settingsStyles.rowDetail}>
-                  Her hatırlatma ayrı mesajdır. Uygulama yüklüyse önce bildirim gider, ulaşmazsa
-                  SMS.
+                  Her hatırlatma ayrı mesajdır. Uygulama yüklüyse önce bildirim gider, ulaşmazsa{' '}
+                  {channelNames(channels)}.
                 </span>
                 {offsetError?.message ? (
                   <span className={styles.rowError} role="alert">
@@ -301,14 +307,22 @@ export function NotificationSettingsPage() {
               id="degerlendirme-daveti"
               narrow
               title="Değerlendirme daveti"
-              description="Randevu tamamlandığında müşteriye gönderilir."
+              description={
+                channels.smsEnabled
+                  ? 'Randevu tamamlandığında müşteriye gönderilir.'
+                  : 'Randevu tamamlandığında müşteriye gönderilir. SMS açılana kadar gönderilmez.'
+              }
             >
-              <Switch
-                label="Değerlendirme daveti"
-                hideLabel
-                aria-describedby="degerlendirme-daveti-aciklama"
-                {...form.register('reviewInviteEnabled')}
-              />
+              {channels.smsEnabled ? (
+                <Switch
+                  label="Değerlendirme daveti"
+                  hideLabel
+                  aria-describedby="degerlendirme-daveti-aciklama"
+                  {...form.register('reviewInviteEnabled')}
+                />
+              ) : (
+                <Badge>Gönderilmiyor</Badge>
+              )}
             </SettingRow>
           </SettingRows>
         </SettingsCard>
@@ -329,7 +343,10 @@ export function NotificationSettingsPage() {
             </SettingRow>
           </SettingRows>
         </SettingsCard>
-        <SettingsCard title="Mesaj şablonları">
+        <SettingsCard
+          title="SMS şablonları"
+          {...(channels.whatsAppEnabled ? { description: templatesNote(channels.smsEnabled) } : {})}
+        >
           {settings.templates.length === 0 ? (
             <p className={settingsStyles.rowDetail}>Düzenlenebilen şablon yok.</p>
           ) : (
@@ -371,7 +388,7 @@ export function NotificationSettingsPage() {
           )}
         </SettingsCard>
       </form>
-      <Banner tone="uyari" title="Kontör biterse SMS gönderilmez.">
+      <Banner tone="uyari" title={creditsEndNote(channels)}>
         Bakiye {formatCount(sms.data.lowCreditThreshold)} kontörün altına düşünce size haber
         veririz.
       </Banner>

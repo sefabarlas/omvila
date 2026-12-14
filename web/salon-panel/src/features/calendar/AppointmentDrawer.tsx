@@ -7,7 +7,15 @@ import {
   formatPhone,
   formatTime,
 } from '@omvila/ui-web/format';
-import { Avatar, Button, Drawer, Skeleton, StatusBadge, useToast } from '@omvila/ui-web/panel';
+import {
+  Avatar,
+  Banner,
+  Button,
+  Drawer,
+  Skeleton,
+  StatusBadge,
+  useToast,
+} from '@omvila/ui-web/panel';
 import { displayStatus } from '@omvila/ui-web/status';
 import { addDays, toBranchDate } from '@omvila/ui-web/time';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -40,6 +48,7 @@ import {
   useDeclineAppointment,
   useUndoNoShow,
 } from './api';
+import { undeliveredNotice } from './undelivered';
 import styles from './Calendar.module.css';
 import { CancelAppointmentModal } from './CancelAppointmentModal';
 
@@ -164,7 +173,13 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
   // Personel iptali yalnız Onaylandı randevuda (T-162); onay bekleyen talebi reddetmek appointment.approve ister.
   const canCancel =
     can('appointment.cancel') && (staffRole ? detail.status === 'Confirmed' : active);
-  const minutesLeft = detail.holdExpiresUtc ? remainingMinutes(detail.holdExpiresUtc, now) : null;
+  const undelivered = undeliveredNotice(detail);
+  // Kapora isteği ulaşmadıysa randevu otomatik iptal olmaz: süre sayılmaz (durum-makinesi.md A5 istisnası, T-177).
+  const autoCancelDisabled = detail.undeliveredMessage?.autoCancelDisabled === true;
+  const minutesLeft =
+    detail.holdExpiresUtc && !autoCancelDisabled
+      ? remainingMinutes(detail.holdExpiresUtc, now)
+      : null;
   // Kapora bekleyen randevuda düz "Onayla" yok: "Kapora geldi" (alt buton) veya "Kaporasız onayla" (kapora bölümü).
   const depositAwaited = pending && isDepositAwaited(detail.deposit?.status);
   const canDecide = canApprove || (depositAwaited && canMark);
@@ -247,7 +262,7 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
                                 toast.show({
                                   tone: 'basari',
                                   title: 'Kapora geldi olarak işaretlendi',
-                                  message: 'Randevu onaylandı, müşteriye SMS gider.',
+                                  message: 'Randevu onaylandı, müşteriye mesaj gider.',
                                 });
                               },
                               onError: onActionError,
@@ -402,10 +417,16 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
               </Button>
             ) : null}
           </section>
+          {undelivered ? (
+            <Banner tone="uyari" title="Müşteriye ulaşılamadı.">
+              {undelivered}
+            </Banner>
+          ) : null}
           {depositAwaited ? (
             <PendingDepositSection
               detail={detail}
               minutesLeft={minutesLeft}
+              autoCancelDisabled={autoCancelDisabled}
               showActions={showDecision}
               canMark={canMark}
               canApprove={canApprove}
@@ -418,7 +439,7 @@ export function AppointmentDrawer({ appointmentId, today, onClose }: Appointment
                     toast.show({
                       tone: 'basari',
                       title: 'Hatırlatma gönderildi',
-                      message: 'Kapora SMS’i müşteriye yeniden gider.',
+                      message: 'Kapora mesajı müşteriye yeniden gider.',
                     });
                   },
                   onError: onActionError,

@@ -17,4 +17,4 @@ export const transferReportedTitle = 'Havale bildirildi · kontrol edin';
 
 /** KaporaOnay'daki yönlendirme metni. */
 export const depositCheckHint =
-  'Banka uygulamanızda açıklama kodunu arayın. İşaretleyince randevu kesinleşir ve müşteriye SMS gider.';
+  'Banka uygulamanızda açıklama kodunu arayın. İşaretleyince randevu kesinleşir ve müşteriye mesaj gider.';

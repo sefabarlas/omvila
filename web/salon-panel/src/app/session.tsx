@@ -1,4 +1,6 @@
 import { ApiProblem, unwrap } from '@omvila/api-client-ts';
+import { resolveChannels } from '@omvila/ui-web/channels';
+import type { MessageChannels } from '@omvila/ui-web/channels';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import type { Api, ManageSession } from './api';
 import { useApi } from './api-context';
@@ -18,11 +20,17 @@ export interface SessionApi {
   session: ManageSession;
   /** İzin var mı (roller-yetkiler.md; kapsam sunucuda uygulanır). */
   can: (permission: string) => boolean;
+  /** Açık mesaj kanalları (T-177); kanal anan metinler ve SMS'e bağlı düğmeler buna göre. */
+  channels: MessageChannels;
 }
 
 export function toSessionApi(session: ManageSession): SessionApi {
   const permissions = new Set<string>(session.permissions);
-  return { session, can: (permission) => permissions.has(permission) };
+  return {
+    session,
+    can: (permission) => permissions.has(permission),
+    channels: resolveChannels(session.messageChannels),
+  };
 }
 
 /** Oturum (panel düzeni içinde; beforeLoad oturumu yüklemiştir). */

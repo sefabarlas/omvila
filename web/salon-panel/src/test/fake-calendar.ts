@@ -263,6 +263,8 @@ export interface CalendarFakeOptions {
   deposits?: boolean;
   /** "Kapora geldi" ve iade yanıtı: kayıt çakışması (412) veya süresi dolmuş tutma (409 hold_expired). */
   depositError?: 'concurrency_conflict' | 'hold_expired';
+  /** Müşteriye ulaşmayan son mesaj (T-177); kapora isteğinde otomatik iptal kapalıdır. */
+  undeliveredEvent?: string;
   /** "Hatırlat" yanıtı: kontör yok (409 insufficient_credits). */
   remindError?: 'insufficient_credits';
   /** Sürükle-bırak yanıtı: dolu saat, kayıt çakışması veya çalışma saati dışı (onaylanınca geçer). */
@@ -353,7 +355,7 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
       [
         s.row.status === 'PendingApproval' || d ? '11:35' : undefined,
         'Created',
-        'Online talep oluşturuldu, SMS ile doğrulandı',
+        'Online talep oluşturuldu, kodla doğrulandı',
       ],
       // Onay bildirimi işletmeye yazıldı (RandevuPanel "İşletmeye bildirim gönderildi").
       [s.row.status === 'PendingApproval' || d ? '11:35' : undefined, 'NotificationSent', null],
@@ -477,6 +479,12 @@ export function createCalendarFake(session: ManageSession, options: CalendarFake
           ? { cancelledUtc: queueGeneratedUtc, cancelledBy: 'Salon', reason: 'DeclinedBySalon' }
           : null,
       holdExpiresUtc: s.status === 'PendingApproval' ? (item.holdExpiresUtc ?? null) : null,
+      undeliveredMessage: options.undeliveredEvent
+        ? {
+            eventCode: options.undeliveredEvent,
+            autoCancelDisabled: options.undeliveredEvent === 'deposit.awaiting',
+          }
+        : null,
       customerNote: s.row.status === 'PendingApproval' ? 'Parfümsüz ürün tercih ediyorum.' : null,
       history: history(s),
       ...(session.permissions.includes('payment.collect') ? { payments: payments(s) } : {}),
