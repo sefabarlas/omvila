@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Scheduling.Domain;
 using Omvila.Modules.Scheduling.Features.PublicBooking;
 using Omvila.Modules.Sales.Contracts;
@@ -23,6 +24,7 @@ internal sealed class AppointmentLinkResolver(
     ITenantQueries tenants,
     IBrandBankAccounts bankAccounts,
     ILoyaltyCards loyalty,
+    MessageChannels channels,
     IClock clock)
 {
     /// <summary>Randevuyu (kalemler ve dilimlerle, izlenen) yükler; oturum randevunun markasına geçer.</summary>
@@ -75,6 +77,6 @@ internal sealed class AppointmentLinkResolver(
         var account = appointment.DisplayStatus == DisplayStatus.DepositPending ? await bankAccounts.GetActiveAsync(appointment.BrandId, ct) : null;
         var view = PublicAppointmentMapper.Map(appointment, code, booking.AppointmentPageUrl(code), card, settings, staff, account, clock.GetCurrentInstant());
         // Kural: dilim-08 kabul kriteri 12 (Randevum "Sadakat kartınız 7/10"; kural kapalıysa alan yok)
-        return view with { LoyaltyCard = await loyalty.GetProgressAsync(appointment.BrandId, appointment.BrandCustomerId, ct) };
+        return view with { LoyaltyCard = await loyalty.GetProgressAsync(appointment.BrandId, appointment.BrandCustomerId, ct), MessageChannels = channels };
     }
 }

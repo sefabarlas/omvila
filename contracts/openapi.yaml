@@ -3294,7 +3294,8 @@ paths:
                 isLow: false
                 sentThisMonth:
                   month: '2026-11-01'
-                  smsCount: 862
+                  smsCount: 0
+                  whatsAppCount: 862
                   creditsUsed: 862
                   notificationCount: 1904
                 sender:
@@ -10870,6 +10871,7 @@ components:
         manageUrl: { type: string, format: uri, example: 'https://omvila.com/r/7Kx2Pq9a' }
         status: { $ref: '#/components/schemas/AppointmentStatus' }
         displayStatus: { $ref: '#/components/schemas/DisplayStatus' }
+        messageChannels: { $ref: '#/components/schemas/MessageChannels' }
         brand:
           type: object
           required: [name, slug]

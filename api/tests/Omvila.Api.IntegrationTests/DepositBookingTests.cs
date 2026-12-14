@@ -255,6 +255,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
         queue.GetProperty("items")[0].GetProperty("holdExpiresUtc").GetString().ShouldBe(FridayAt1430);
         queue.GetProperty("items")[0].GetProperty("autoCancelDisabled").GetBoolean().ShouldBeTrue();
         var shown = await _api.SendAsync(HttpMethod.Get, $"/api/v1/public/appointments/{accessCode}", null);
+        shown.Body.GetProperty("messageChannels").GetProperty("smsEnabled").GetBoolean().ShouldBeTrue();
         shown.Body.GetProperty("displayStatus").GetString().ShouldBe("DepositPending");
         shown.Body.GetProperty("deposit").GetProperty("instructions").GetProperty("dueUtc").GetString().ShouldBe(FridayAt1430, "son an randevu saatidir");
         (await CreateAsync(OtherPhone, "Derya Şahin")).Status.ShouldBe(409);

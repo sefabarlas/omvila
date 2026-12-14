@@ -1,4 +1,5 @@
 using NodaTime;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.SharedKernel;
 
@@ -31,7 +32,8 @@ internal sealed record PublicAppointmentView(
     string? PreAppointmentNote,
     PublicAppointmentView.CancellationView? Cancellation,
     string Version,
-    LoyaltyCardProgress? LoyaltyCard = null)
+    LoyaltyCardProgress? LoyaltyCard = null,
+    MessageChannels? MessageChannels = null)
 {
     /// <summary>PublicAppointment.brand.</summary>
     internal sealed record BrandView(string Name, string Slug, string? LogoUrl);
