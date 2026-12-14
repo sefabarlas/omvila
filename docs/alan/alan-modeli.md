@@ -612,14 +612,14 @@ Gönderilecek her mesaj bir satırdır. Randevu işlemiyle **aynı transaction'd
 | RecipientType | enum | `Customer`, `User`, `Phone` |
 | RecipientId | uuid? | |
 | RecipientPhone | string(16)? | `RecipientType = Phone` ise alıcı (E.164); ör. OTP, personel daveti |
-| ChannelPlan | enum[] | Örn. `[Push, Sms]`: sırayla denenir |
+| ChannelPlan | enum[] | Örn. `[Push, WhatsApp, Sms]`: sırayla denenir |
 | ChannelUsed | enum? | Gerçekte gönderildiği kanal |
 | Payload | jsonb | Şablon değişkenleri |
 | RenderedBody | text? | Gönderilen metin (denetim) |
 | ScheduledUtc | Instant | Sessiz saat kaydırması burada uygulanır |
 | Status | enum | `Pending`, `Sending`, `Sent`, `Failed`, `Cancelled`, `Skipped` |
 | AttemptCount | int | |
-| CreditsConsumed | int | SMS kontörü |
+| CreditsConsumed | int | Düşülen kontör (SMS parça sayısı; WhatsApp 1) |
 | ProviderMessageId | string? | |
 | ReferenceType, ReferenceId | string, uuid | Örn. `Appointment` |
 | TemplateVariant | string(30)? | Aynı olay kodunun ikinci metni (ör. `same_day` hatırlatma); boşsa temel metin (T-53) |

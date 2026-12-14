@@ -1,6 +1,8 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using NodaTime;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Domain;
 using Omvila.Modules.Notifications.Infrastructure;
@@ -9,7 +11,8 @@ using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Notifications;
 
-internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock, IIdGenerator ids) : INotificationOutbox
+internal sealed class NotificationOutbox(
+    NotificationsDbContext db, IClock clock, IIdGenerator ids, IOptions<WhatsAppOptions> whatsApp) : INotificationOutbox
 {
     public async Task EnqueueSmsAsync(SmsNotification notification, CancellationToken ct)
     {
@@ -33,7 +36,8 @@ internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock
             notification.Reference?.Type,
             notification.Reference?.Id,
             notification.Variant,
-            PushCustomer(notification)));
+            PushCustomer(notification),
+            whatsApp.Value.IsEnabled && WhatsAppTemplates.Has(notification.EventCode, notification.Variant)));
         await db.SaveChangesAsync(ct);
     }
 
@@ -91,8 +95,8 @@ internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock
         await db.SaveChangesAsync(ct);
     }
 
-    // Kural: bildirimler.md § Kanal planı — push metni olan müşteri mesajı [Push, Sms]; giriş kodu ve kapora mesajları
-    // (deposit.*: IBAN ve tutar içerir, V3) her zaman SMS.
+    // Kural: bildirimler.md § Kanal planı — push metni olan müşteri mesajı push ile başlar; giriş kodu ve kapora mesajları
+    // (deposit.*: IBAN ve tutar içerir, V3) push'suz gider.
     private static Guid? PushCustomer(SmsNotification notification) =>
         notification.CustomerId is { } customerId
         && !string.Equals(notification.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal)

@@ -8,6 +8,7 @@ using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Push;
 using Omvila.Infrastructure.Sms;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Domain;
 using Omvila.Modules.Notifications.Infrastructure;
@@ -26,14 +27,16 @@ namespace Omvila.Modules.Notifications.Jobs;
 /// marka başına bir <see cref="SmsCreditsInsufficient"/> olayı. Giriş kodu (ve markasız satır) OMVILA'dan karşılanır,
 /// gönderen her zaman varsayılandır. Gönderen: onaylı ad, yoksa varsayılan (OMVILA).
 /// Kanal planı (bildirimler.md § Kanal planı): planı Push ile başlayan satır alıcının aktif cihazlarına gönderilir; biri
-/// kabul ederse Sent/Push (kontör düşmez). Cihaz yok, push kapalı veya başarısızsa müşteri mesajı aynı çalışmada SMS'e
-/// düşer; yalnız push olan işletme satırı cihaz yoksa Skipped/no_device, geçici hatada geri çekilmeyle tekrar. Geçersiz
+/// kabul ederse Sent/Push (kontör düşmez). Cihaz yok, push kapalı veya başarısızsa müşteri mesajı aynı çalışmada sıradaki
+/// kanala geçer: WhatsApp (onaylı şablon, 1 kontör), o da gönderemezse SMS. SMS kapalıyken (T-177) WhatsApp hatası geri
+/// çekilmeyle yeniden denenir, yalnız SMS'i olan mesaj Skipped/sms_disabled olur; yalnız push olan işletme satırı cihaz yoksa Skipped/no_device, geçici hatada geri çekilmeyle tekrar. Geçersiz
 /// jetonlu cihaz pasifleşir.
 /// Gönderim en az bir kez: commit düşerse mesaj yeniden gönderilebilir.
 /// </summary>
 internal sealed partial class DispatchNotifications(
     NotificationsDbContext db,
     ISmsSender sms,
+    IWhatsAppSender whatsApp,
     IPushSender push,
     IEmailSender email,
     IOutbox outbox,
@@ -44,6 +47,12 @@ internal sealed partial class DispatchNotifications(
     ILogger<DispatchNotifications> logger) : IPeriodicJob
 {
     public const string InsufficientCredits = "insufficient_credits";
+
+    /// <summary>SMS kapalı ve mesajı taşıyacak başka kanal yok (T-177).</summary>
+    public const string SmsDisabled = "sms_disabled";
+
+    // Kural: bildirimler.md § Kontör — WhatsApp mesajı uzunluğundan bağımsız bir kontördür (T-176).
+    private const int WhatsAppCredits = 1;
 
     private const string RenderFailed = "render_failed";
 
@@ -176,6 +185,17 @@ internal sealed partial class DispatchNotifications(
 
                 return;
             }
+        }
+
+        if (message.HasWhatsApp && await TryWhatsAppAsync(message, run, now, ct))
+        {
+            return;
+        }
+
+        if (!smsOptions.Value.IsEnabled)
+        {
+            message.MarkSkipped(SmsDisabled);
+            return;
         }
 
         await SendSmsAsync(message, senders, run, now, ct);
@@ -315,29 +335,13 @@ internal sealed partial class DispatchNotifications(
             return;
         }
 
-        // Kural: bildirimler.md § Gönderen ve § Kontör — giriş kodu her zaman OMVILA adıyla ve OMVILA hesabından.
-        var payingBrand = string.Equals(message.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal) ? null : message.BrandId;
-        var defaultSender = smsOptions.Value.DefaultSender;
-        var sender = payingBrand is { } b ? BrandSmsSender.EffectiveName(senders.GetValueOrDefault(b), defaultSender) : defaultSender;
+        var sender = PayingBrand(message) is { } brandId
+            ? BrandSmsSender.EffectiveName(senders.GetValueOrDefault(brandId), smsOptions.Value.DefaultSender)
+            : smsOptions.Value.DefaultSender;
         var measure = SmsEncoding.Measure(body);
-        var credits = 0;
-        var balance = 0;
-        if (payingBrand is { } brandId)
+        if (await ReserveAsync(message, measure.Segments, run, ct) is not { } reserved)
         {
-            credits = measure.Segments;
-            if (!run.Balances.TryGetValue(brandId, out balance))
-            {
-                balance = await CreditLedger.LockBalanceAsync(db, brandId, ct);
-                run.Balances[brandId] = balance;
-            }
-
-            // Kural: alan-modeli.md § CreditTransaction — bakiye negatif olamaz; yetersizse gönderilmez.
-            if (balance < credits)
-            {
-                message.MarkSkipped(InsufficientCredits);
-                run.Skipped[brandId] = run.Skipped.GetValueOrDefault(brandId) + 1;
-                return;
-            }
+            return;
         }
 
         var result = await SendAsync(new SmsMessage(message.RecipientPhone!, sender, body, measure.Encoding == SmsEncodingKind.Ucs2), ct);
@@ -348,18 +352,116 @@ internal sealed partial class DispatchNotifications(
             return;
         }
 
-        if (payingBrand is { } paying)
+        Charge(message, reserved, run, now);
+        message.MarkSent(body, result.ProviderMessageId, reserved);
+    }
+
+    /// <summary>
+    /// WhatsApp adımı (bildirimler.md § Kanal planı; T-176, T-177): onaylı şablonla gönderir. Sonuçlandıysa (gönderildi, kontör
+    /// yetmedi veya SMS kapalıyken hata) true; şablon veya kanal yoksa ya da gönderilemeyip SMS açıksa false, SMS denenir.
+    /// </summary>
+    private async Task<bool> TryWhatsAppAsync(NotificationMessage message, RunState run, Instant now, CancellationToken ct)
+    {
+        WhatsAppMessage? rendered;
+        try
         {
-            db.CreditTransactions.Add(CreditTransaction.Consume(ids.New(), paying, credits, balance, message.Id, now));
-            var after = balance - credits;
-            run.Balances[paying] = after;
-            if (balance >= PlatformDefaults.LowCreditThreshold && after < PlatformDefaults.LowCreditThreshold)
-            {
-                run.CrossedLow.Add(paying);
-            }
+            var values = JsonSerializer.Deserialize<Dictionary<string, string>>(message.Payload) ?? [];
+            rendered = WhatsAppTemplates.TryRender(message.EventCode, values, message.TemplateVariant, message.RecipientPhone!);
+        }
+        catch (JsonException)
+        {
+            return false;
         }
 
-        message.MarkSent(body, result.ProviderMessageId, credits);
+        if (rendered is null)
+        {
+            return false;
+        }
+
+        if (await ReserveAsync(message, WhatsAppCredits, run, ct) is not { } reserved)
+        {
+            return true;
+        }
+
+        var result = await SendWhatsAppAsync(rendered, ct);
+        if (result.Status == WhatsAppSendStatus.Accepted)
+        {
+            Charge(message, reserved, run, now);
+            message.MarkSentByWhatsApp(rendered.Body, result.ProviderMessageId, reserved);
+            return true;
+        }
+
+        if (result.Status == WhatsAppSendStatus.Disabled || smsOptions.Value.IsEnabled)
+        {
+            return false;
+        }
+
+        message.MarkAttemptFailed(
+            result.FailureReason ?? ProviderError, now, Backoff, options.Value.MaxAttempts, permanent: result.Status == WhatsAppSendStatus.Rejected);
+        LogFailed(logger, message.Id, message.EventCode);
+        return true;
+    }
+
+    // Kural: bildirimler.md § Kontör — doğrulama kodu salonun değil OMVILA'nın hesabından.
+    private static Guid? PayingBrand(NotificationMessage message) =>
+        string.Equals(message.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal) ? null : message.BrandId;
+
+    /// <summary>
+    /// Marka defterini kilitler ve bakiyeyi denetler; düşülecek kontörü döner (platform mesajında 0). Yetmezse mesajı atlar ve
+    /// null döner.
+    /// </summary>
+    private async Task<int?> ReserveAsync(NotificationMessage message, int credits, RunState run, CancellationToken ct)
+    {
+        if (PayingBrand(message) is not { } brandId)
+        {
+            return 0;
+        }
+
+        if (!run.Balances.TryGetValue(brandId, out var balance))
+        {
+            balance = await CreditLedger.LockBalanceAsync(db, brandId, ct);
+            run.Balances[brandId] = balance;
+        }
+
+        // Kural: alan-modeli.md § CreditTransaction — bakiye negatif olamaz; yetersizse gönderilmez.
+        if (balance >= credits)
+        {
+            return credits;
+        }
+
+        message.MarkSkipped(InsufficientCredits);
+        run.Skipped[brandId] = run.Skipped.GetValueOrDefault(brandId) + 1;
+        return null;
+    }
+
+    private void Charge(NotificationMessage message, int credits, RunState run, Instant now)
+    {
+        if (PayingBrand(message) is not { } brandId)
+        {
+            return;
+        }
+
+        var balance = run.Balances[brandId];
+        db.CreditTransactions.Add(CreditTransaction.Consume(ids.New(), brandId, credits, balance, message.Id, now));
+        var after = balance - credits;
+        run.Balances[brandId] = after;
+        if (balance >= PlatformDefaults.LowCreditThreshold && after < PlatformDefaults.LowCreditThreshold)
+        {
+            run.CrossedLow.Add(brandId);
+        }
+    }
+
+    private async Task<WhatsAppSendResult> SendWhatsAppAsync(WhatsAppMessage message, CancellationToken ct)
+    {
+        try
+        {
+            return await whatsApp.SendAsync(message, ct);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            LogProviderException(logger, exception.GetType().Name);
+            return new WhatsAppSendResult(WhatsAppSendStatus.Failed, FailureReason: ProviderError);
+        }
     }
 
     private async Task<SmsSendResult> SendAsync(SmsMessage message, CancellationToken ct)

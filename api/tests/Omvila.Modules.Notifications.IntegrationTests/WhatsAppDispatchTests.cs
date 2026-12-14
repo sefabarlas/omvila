@@ -1,0 +1,232 @@
+using System.Collections.Concurrent;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using NodaTime;
+using NodaTime.Testing;
+using Npgsql;
+using Omvila.Infrastructure.Jobs;
+using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.WhatsApp;
+using Omvila.Modules.Notifications.Contracts;
+using Omvila.Modules.Notifications.Jobs;
+using Omvila.TestKit;
+
+namespace Omvila.Modules.Notifications.IntegrationTests;
+
+// Kural: bildirimler.md § Kanal planı (WhatsApp, sonra SMS), § Kontör (WhatsApp 1 kontör, doğrulama kodu OMVILA'dan); T-177
+// (canlıya SMS kapalı çıkılır: WhatsApp hatası yeniden denenir, yalnız SMS'i olan mesaj gönderilmez).
+[Trait("Category", "Integration")]
+[Collection(PostgresTests.Name)]
+public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
+{
+    private const string Phone = "+905550000001";
+    private static readonly Guid BrandA = Guid.Parse("0193a8f0-0000-7000-8000-00000000000a");
+
+    private static CancellationToken Ct => TestContext.Current.CancellationToken;
+
+    public async ValueTask InitializeAsync()
+    {
+        await using var connection = await db.OpenMigratorConnectionAsync(Ct);
+        await using var command = new NpgsqlCommand("""
+            TRUNCATE notifications.notification_outbox, notifications.credit_transactions, notifications.brand_sms_senders,
+              infra.dev_sms_log, infra.job_runs, infra.outbox_events CASCADE
+            """, connection);
+        await command.ExecuteNonQueryAsync(Ct);
+    }
+
+    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+
+    [Fact]
+    public async Task EventWithTemplate_GoesByWhatsApp_AndCostsOneCredit()
+    {
+        await using var services = Services();
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|1|");
+        (await ScalarAsync<string>("SELECT sender FROM infra.dev_sms_log")).ShouldBe("WhatsApp");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(9);
+    }
+
+    [Fact]
+    public async Task OtpCode_GoesByWhatsApp_WithSmsOff_AndIsRedactedAndFree()
+    {
+        await using var services = Services(smsOn: false);
+        await EnqueueAsync(services, Otp());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|0|");
+        (await ScalarAsync<string>("SELECT (payload->>'kod') || rendered_body FROM notifications.notification_outbox")).ShouldNotContain("482193");
+        (await ScalarAsync<string>("SELECT body FROM infra.dev_sms_log")).ShouldContain("482193");
+        (await ScalarAsync<long>("SELECT count(*) FROM notifications.credit_transactions")).ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task EventWithoutTemplate_GoesBySms_WhenSmsIsOn()
+    {
+        await using var services = Services();
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, WalkIn());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("Sms|Sms|Sent|1|");
+    }
+
+    [Fact]
+    public async Task EventWithoutTemplate_IsSkipped_WhenSmsIsOff()
+    {
+        await using var services = Services(smsOn: false);
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, WalkIn());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("Sms|-|Skipped|0|sms_disabled");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(10);
+    }
+
+    [Theory]
+    [InlineData(WhatsAppSendStatus.Rejected)]
+    [InlineData(WhatsAppSendStatus.Failed)]
+    public async Task WhatsAppError_FallsBackToSmsInTheSameRun_WhenSmsIsOn(WhatsAppSendStatus status)
+    {
+        await using var services = Services(sender: new StubWhatsAppSender(status));
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|Sms|Sent|1|");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(9, "yalnız giden mesaj kontör düşer");
+    }
+
+    [Fact]
+    public async Task TransientWhatsAppError_IsRetriedWithBackoff_WhenSmsIsOff()
+    {
+        var sender = new StubWhatsAppSender(WhatsAppSendStatus.Failed);
+        await using var services = Services(smsOn: false, sender);
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Pending|0|whatsapp_test");
+
+        sender.Status = WhatsAppSendStatus.Accepted;
+        ((FakeClock)services.GetRequiredService<IClock>()).Advance(Duration.FromSeconds(30));
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|1|");
+        sender.Sent.Count.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task RejectedWhatsApp_FailsPermanently_WhenSmsIsOff()
+    {
+        await using var services = Services(smsOn: false, new StubWhatsAppSender(WhatsAppSendStatus.Rejected));
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Failed|0|whatsapp_test");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(10);
+    }
+
+    [Fact]
+    public async Task ZeroCredits_SkipsWhatsApp_AndDoesNotCallTheProvider()
+    {
+        var sender = new StubWhatsAppSender(WhatsAppSendStatus.Accepted);
+        await using var services = Services(sender: sender);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Skipped|0|insufficient_credits");
+        sender.Sent.ShouldBeEmpty();
+    }
+
+    private static SmsNotification Reminder() => new(
+        NotificationEvents.AppointmentReminder,
+        Phone,
+        new Dictionary<string, string>(StringComparer.Ordinal) { ["saat"] = "14:30", ["salon"] = "Kuaför Defne", ["bağlantı"] = "omvila.com/r/AbCdEfGh12" },
+        BrandA,
+        NotificationReference.ForAppointment(Guid.Parse("0193a8f0-0000-7000-8000-0000000000a1")),
+        Variant: "same_day");
+
+    private static SmsNotification WalkIn() => new(
+        NotificationEvents.WalkInAlmostTurn, Phone, new Dictionary<string, string>(StringComparer.Ordinal) { ["salon"] = "Kuaför Defne" }, BrandA);
+
+    private static SmsNotification Otp() => new(
+        NotificationEvents.OtpCode, Phone, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = "482193" });
+
+    private ServiceProvider Services(bool smsOn = true, StubWhatsAppSender? sender = null)
+    {
+        var settings = db.Settings();
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
+        return db.CreateServices(configure: services =>
+        {
+            services.AddNotificationsModule(configuration);
+            services.Configure<WhatsAppOptions>(o => o.Provider = WhatsAppOptions.FakeProvider);
+            if (!smsOn)
+            {
+                services.Configure<Omvila.Infrastructure.Sms.SmsOptions>(o => o.Provider = string.Empty);
+            }
+
+            if (sender is not null)
+            {
+                services.AddScoped<IWhatsAppSender>(_ => sender);
+            }
+        });
+    }
+
+    private static async Task InBrandAsync(IServiceProvider services, Func<IServiceProvider, Task> action)
+    {
+        await using var scope = services.CreateAsyncScope();
+        var session = scope.ServiceProvider.GetRequiredService<IDbSession>();
+        await session.SetTenantAsync(TenantScope.ForBrand(BrandA), Ct);
+        await session.BeginAsync(Ct);
+        await action(scope.ServiceProvider);
+        await session.CommitAsync(Ct);
+    }
+
+    private static Task GrantAsync(IServiceProvider services, int credits) =>
+        InBrandAsync(services, sp => sp.GetRequiredService<ICreditLedger>().GrantAsync(BrandA, credits, "Test", null, Ct));
+
+    private static Task EnqueueAsync(IServiceProvider services, SmsNotification notification) =>
+        InBrandAsync(services, sp => sp.GetRequiredService<INotificationOutbox>().EnqueueSmsAsync(notification, Ct));
+
+    private static async Task DispatchAsync(IServiceProvider services) =>
+        (await services.GetRequiredService<JobRunner>().RunOnceAsync(typeof(DispatchNotifications), Ct)).ShouldBe(JobOutcome.Succeeded);
+
+    /// <summary>plan|kullanılan kanal|durum|kontör|hata.</summary>
+    private Task<string> OutboxAsync() => ScalarAsync<string>("""
+        SELECT array_to_string(channel_plan, ',') || '|' || coalesce(channel_used, '-') || '|' || status || '|' || credits_consumed || '|' || coalesce(failure_reason, '')
+        FROM notifications.notification_outbox
+        """);
+
+    private async Task<T> ScalarAsync<T>(string sql)
+    {
+        await using var connection = await db.OpenMigratorConnectionAsync(Ct);
+        await using var command = new NpgsqlCommand(sql, connection);
+        return (T)(await command.ExecuteScalarAsync(Ct))!;
+    }
+
+    private sealed class StubWhatsAppSender(WhatsAppSendStatus status) : IWhatsAppSender
+    {
+        public WhatsAppSendStatus Status { get; set; } = status;
+
+        public ConcurrentQueue<WhatsAppMessage> Sent { get; } = new();
+
+        public Task<WhatsAppSendResult> SendAsync(WhatsAppMessage message, CancellationToken ct)
+        {
+            Sent.Enqueue(message);
+            return Task.FromResult(Status == WhatsAppSendStatus.Accepted
+                ? new WhatsAppSendResult(Status, "stub-1")
+                : new WhatsAppSendResult(Status, FailureReason: "whatsapp_test"));
+        }
+    }
+}

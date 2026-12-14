@@ -102,7 +102,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IValidateOptions<SmsOptions>, FakeProviderOptionsValidator>();
         services.AddSingleton<IValidateOptions<PushOptions>, FakeProviderOptionsValidator>();
         services.AddOptions<SmsOptions>().Bind(configuration.GetSection(SmsOptions.Section)).ValidateOnStart();
-        services.AddScoped<ISmsSender>(sp => new MeteredSmsSender(CreateSmsSender(sp)));
+        services.AddScoped<ISmsSender>(sp => CreateSmsSender(sp) is var sender && sender is DisabledSmsSender ? sender : new MeteredSmsSender(sender));
         services.AddOptions<DevSmsLogOptions>()
             .Bind(configuration.GetSection(DevSmsLogOptions.Section))
             .Validate(o => o.IsValid(), "Sahte SMS günlüğü ayarları geçersiz (appsettings \"Sms:DevLog\": Limit 1–1000, RefreshSeconds 0–3600).");
@@ -177,12 +177,13 @@ public static class InfrastructureServiceCollectionExtensions
             }));
     }
 
-    // Sağlayıcı seçimi (T-03): Fake (ortam izni FakeProviderOptionsValidator'da) veya Verimor.
+    // Sağlayıcı seçimi (T-03): boş → SMS kapalı (T-177); Fake (ortam izni FakeProviderOptionsValidator'da) veya Verimor.
     private static ISmsSender CreateSmsSender(IServiceProvider services)
     {
         var options = services.GetRequiredService<IOptions<SmsOptions>>().Value;
         return options.Provider switch
         {
+            "" => new DisabledSmsSender(),
             SmsOptions.FakeProvider => ActivatorUtilities.CreateInstance<FakeSmsSender>(services),
             SmsOptions.VerimorProvider => ActivatorUtilities.CreateInstance<VerimorSmsSender>(services),
             _ => throw new InvalidOperationException($"Desteklenmeyen SMS sağlayıcısı: '{options.Provider}' (Fake veya Verimor)."),
