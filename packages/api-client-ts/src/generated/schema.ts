@@ -7229,6 +7229,7 @@ export interface components {
             manageUrl: string;
             status: components["schemas"]["AppointmentStatus"];
             displayStatus: components["schemas"]["DisplayStatus"];
+            messageChannels?: components["schemas"]["MessageChannels"];
             brand: {
                 name: string;
                 slug: string;
