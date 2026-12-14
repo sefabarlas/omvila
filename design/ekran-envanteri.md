@@ -131,7 +131,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [BildirimPaneli](ekranlar/salon-paneli/BildirimPaneli.png) | Bildirim paneli | 3 | manageListInAppNotifications | ✓ |
 | [Ayarlar](ekranlar/salon-paneli/Ayarlar.png) | Randevu kuralları, kapora, iptal ve gelmeme, gizlilik | 1 (kapora 4) | manageGetBrandSettings, manageUpdateBrandSettings | ✓ |
 | [AyarlarIsletme](ekranlar/salon-paneli/AyarlarIsletme.png) | İşletme bilgileri; logo, galeri (T-159, T-165) | 1 / B1 / B3 | manageGetBrand, manageUpdateBrand, manageUploadBrandLogo, manageAddBrandGalleryPhoto, manageDeleteBrandGalleryPhoto, manageReorderBrandGallery | ✓ |
-| [AyarlarSube](ekranlar/salon-paneli/AyarlarSube.png) | Şube saatleri, özel günler, takvim düzeni | 1 | manageSetBranchWorkingHours, manageCreateBranchOverride, manageUpdateBranch | ✓ |
+| [AyarlarSube](ekranlar/salon-paneli/AyarlarSube.png) | Şube bilgileri (ad, adres, ilçe, il, telefon), şube saatleri, özel günler, takvim düzeni | 1 | manageSetBranchWorkingHours, manageCreateBranchOverride, manageUpdateBranch | ✓ |
 | [SubeEkle](ekranlar/salon-paneli/SubeEkle.png) | Şube ekle | 1 | manageCreateBranch | ✓ |
 | [AyarlarRezervasyon](ekranlar/salon-paneli/AyarlarRezervasyon.png) | Rezervasyon sayfası; QR kartı ve hikâye görseli indirme, sitenize randevu butonu (C5) | 1 / C5 | manageGetBookingPageSettings, manageUpdateBookingPageSettings | ✓ |
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
@@ -157,7 +157,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TelefonMenu](ekranlar/salon-paneli/TelefonMenu.png) | Telefon: kenar menü çekmecesi (599 px ve altı) | 10 | — | ✓ |
 | [TelefonMusteriler](ekranlar/salon-paneli/TelefonMusteriler.png) | Telefon: müşteriler, CSV içe ve dışa aktarma | 10 | — | ✓ |
 | [TelefonMusteriKarti](ekranlar/salon-paneli/TelefonMusteriKarti.png) | Telefon: müşteri kartı, birleştir ve KVKK silme talebi | 10 | — | ✓ |
-| [TelefonAyarlarSube](ekranlar/salon-paneli/TelefonAyarlarSube.png) | Telefon: ayarlar, şubeler ve saatler, şube ekle | 10 | — | ✓ |
+| [TelefonAyarlarSube](ekranlar/salon-paneli/TelefonAyarlarSube.png) | Telefon: ayarlar, şube bilgileri, şubeler ve saatler, şube ekle | 10 | — | ✓ |
 | [TelefonPersonel](ekranlar/salon-paneli/TelefonPersonel.png) | Telefon: personel, Google Takvim bağlantısı | 10 | — | ✓ |
 | [Durumlar](ekranlar/salon-paneli/Durumlar.png) | Durum desenleri | 1–6 | — | ✓ |
 

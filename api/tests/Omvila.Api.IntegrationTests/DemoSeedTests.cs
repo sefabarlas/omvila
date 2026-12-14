@@ -237,6 +237,27 @@ public sealed class DemoSeedTests(PostgresFixture db) : IAsyncLifetime
         (await CountAsync($"SELECT count(*) FROM sales.gift_voucher_redemptions WHERE brand_id = {Brand}")).ShouldBe(1);
     }
 
+    // api-kurallari.md § Sayfalama; sözleşmede nextCursor zorunlu ve null olabilir. Anahtar yanıttan düşerse üretilen Dart istemcisi sayfayı
+    // reddeder (OMVILA İşletme: "Hediye çekleri yüklenemedi"). Demo verisi tek sayfaya sığdığı için her listede null döner.
+    [Theory]
+    [InlineData("/api/v1/manage/gift-vouchers?status=All")]
+    [InlineData("/api/v1/manage/products?branchId={kadikoy}")]
+    [InlineData("/api/v1/manage/customer-packages")]
+    [InlineData("/api/v1/manage/customer-deletion-requests")]
+    public async Task Seed_PagesReturnNullNextCursor(string path)
+    {
+        (await SeedAsync(reset: false)).Code.ShouldBe(0);
+        var token = (await _api.SignInAsync("+905550000001")).Body.GetProperty("accessToken").GetString()!;
+
+        var kadikoy = (Guid)(await ScalarAsync($"SELECT id FROM tenancy.branches WHERE brand_id = {Brand} AND name = 'Kadıköy'"))!;
+
+        var page = await _api.GetAsync(path.Replace("{kadikoy}", kadikoy.ToString(), StringComparison.Ordinal), token);
+
+        page.Status.ShouldBe(200);
+        page.Body.TryGetProperty("nextCursor", out var cursor).ShouldBeTrue($"{path}: nextCursor anahtarı yok");
+        cursor.ValueKind.ShouldBe(System.Text.Json.JsonValueKind.Null);
+    }
+
     [Fact]
     public async Task Seed_AddsProductsStockAndSales()
     {

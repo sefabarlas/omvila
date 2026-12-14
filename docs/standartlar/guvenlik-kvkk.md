@@ -31,7 +31,7 @@ Aşağıdaki tablo koruma özetidir. Tablo ve alan düzeyinde tam envanter (ama�
 |---|---|
 | Bilgi alma / erişim | Müşteri uygulaması "İzinlerim"; salon panelinden CSV dışa aktarma |
 | Düzeltme | Müşteri profilini düzenler; salon kendi `DisplayName`'ini düzenler |
-| Silme (müşteri) | Uygulamada "Hesabımı ve verilerimi sil" (SMS koduyla). Tüm markalarda anonimleştirme, yaklaşan randevular iptal |
+| Silme (müşteri) | Uygulamada "Hesabımı ve verilerimi sil" (doğrulama koduyla). Tüm markalarda anonimleştirme, yaklaşan randevular iptal |
 | Silme (salona talep) | Panelde "KVKK silme talebi" (yalnız o marka). Ad yazılarak onaylanır; geri alınamaz |
 | İtiraz (kampanya) | Salon bazında kampanya izni kapatılır; İYS'ye iletilir |
 
