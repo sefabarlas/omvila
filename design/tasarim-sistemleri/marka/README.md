@@ -21,7 +21,7 @@ OMVILA'nın iki kullanıcı grubu vardır. Ürünün müşterisi işletmedir; i�
 OMVILA sakin, güvenilir ve işini bilen bir yardımcı gibi konuşur. Kısa cümleler kurar, ne olduğunu söyler, süslemez.
 
 - **Hitap "siz"dir**, tüm yüzeylerde. Samimi ama saygılı: "Randevunuz onaylandı.", "Ekibinizi ekleyin."
-- **Önce sonuç, sonra ayrıntı.** "Randevu iptal edildi. Müşteriye SMS gönderildi."
+- **Önce sonuç, sonra ayrıntı.** "Randevu iptal edildi. Müşteriye mesaj gönderildi."
 - **Fiille başlayan eylemler.** Butonlar 1–3 kelime, cümle düzeninde, noktasız: "Randevu al", "Saat seç", "Müşteri ekle".
 - **Ünlem kullanılmaz** sistem metinlerinde. "Kaydedildi", "Kaydedildi!" değil.
 - **"Lütfen", "başarıyla", "kolayca", "sadece" kullanılmaz.** "Dosya yüklendi" yeterlidir.
@@ -43,7 +43,7 @@ Markayı yazan herkes (pazarlama, ürün metni, destek) bu sınırlara uyar:
 - OMVILA'yı "güzellik sektörü yazılımı" diye daraltmayın. "Randevuyla çalışan her işletme için" denir; örnekler berber, kuaför, spa, diyetisyen.
 - Müşteri uygulamasını anlatırken bugünün ağırlığı randevu takibi ve paket görüntülemedir. Salon keşfi (pazaryeri) yol haritasındadır; mevcut özellik gibi anlatılmaz.
 - Kapora için "OMVILA ödemeyi tahsil eder" denmez. Doğrusu: ödeme doğrudan işletmenin hesabına gider; OMVILA işletmenin parasını tutmaz.
-- WhatsApp hatırlatma ilk sürümde yoktur. Hatırlatmalar SMS, bildirim ve e-posta ile gider.
+- Canlıya WhatsApp ile çıkılır: randevu, kapora ve doğrulama kodu mesajları WhatsApp'tan gider. SMS kapalı yedektir. Düğme ve başlıklar kanal anmaz, kanal yalnız açıklama satırında yazılır. WhatsApp yalnız işlem bildirimi içindir (Meta onaylı şablonla), WhatsApp'tan kampanya yoktur. Kanal canlıda çalışmadan tanıtım metinlerinde WhatsApp vaat edilmez.
 - Müşteri verisi işletmeye aittir. Bir salon yalnızca kendi müşterilerini görür; bu söz her yerde aynı biçimde verilir.
 
 ## Yazım kuralları
