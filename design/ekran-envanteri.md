@@ -85,8 +85,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusteriBirlestir](ekranlar/salon-paneli/MusteriBirlestir.png) | Kayıtları birleştir | 5 | manageMergeCustomers | ✓ |
 | [MusteriIceAktar](ekranlar/salon-paneli/MusteriIceAktar.png) | CSV içe aktar | 5 | managePreviewImport, manageCommitImport | ✓ |
 | [MusteriSil](ekranlar/salon-paneli/MusteriSil.png) | KVKK silme talebi | 5 | manageRequestCustomerDeletion | ✓ |
-| [MusteriSms](ekranlar/salon-paneli/MusteriSms.png) | Müşteri kartı: SMS gönder (şablondan seçmeli) | 5 (T-140) | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
-| [MusteriSmsKontorAz](ekranlar/salon-paneli/MusteriSmsKontorAz.png) | SMS gönder: kontör az, gönder pasif | 5 (T-140) | manageGetCustomerSmsOptions | ✓ |
+| [MusteriSms](ekranlar/salon-paneli/MusteriSms.png) | Müşteri kartı: SMS gönder (şablondan seçmeli); SMS açılınca (T-176) | 5 (T-140) | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
+| [MusteriSmsKontorAz](ekranlar/salon-paneli/MusteriSmsKontorAz.png) | SMS gönder: kontör az, gönder pasif; SMS açılınca (T-176) | 5 (T-140) | manageGetCustomerSmsOptions | ✓ |
 | [BeklemeListesi](ekranlar/salon-paneli/BeklemeListesi.png) | Bekleme listesi | 5 | manageListWaitlist, manageOfferSlot | ✓ |
 | [BeklemeListesiBos](ekranlar/salon-paneli/BeklemeListesiBos.png) | Bekleme listesi boş | 5 | — | ✓ |
 | [Kasa](ekranlar/salon-paneli/Kasa.png) | Kasa ve sayım (Ürünler düğmesi C3, Hediye çekleri düğmesi C4) | 5 | manageGetCashDay, manageCloseCashDay | ✓ |
@@ -291,7 +291,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [KategoriEkle](ekranlar/isletme-uygulamasi/KategoriEkle.png) | Kategori ekle (alt sayfa) | 10 | manageCreateServiceCategory, manageUpdateServiceCategory | ✓ |
 | [Personel](ekranlar/isletme-uygulamasi/Personel.png) | Personel listesi | 10 | manageListStaff | ✓ |
 | [PersonelBos](ekranlar/isletme-uygulamasi/PersonelBos.png) | Personel yok: ilk personeli ekle | 10 | — | ✓ |
-| [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim, davet SMS | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
+| [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
 | [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, prim | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
 | [IzinEkle](ekranlar/isletme-uygulamasi/IzinEkle.png) | İzin ekle (alt sayfa) | 10 | manageCreateTimeOff | ✓ |
 | [IzinEkleSaatli](ekranlar/isletme-uygulamasi/IzinEkleSaatli.png) | İzin ekle: saatli (tek tarih, başlangıç ve bitiş saati) | 10 | manageCreateTimeOff | ✓ |
@@ -323,7 +323,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MusteriKartiOdemeler](ekranlar/isletme-uygulamasi/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 10 | manageListCustomerPayments | ✓ |
 | [MusteriKartiDegerlendirmeler](ekranlar/isletme-uygulamasi/MusteriKartiDegerlendirmeler.png) | Müşteri kartı: Değerlendirmeler sekmesi | 10 | manageListCustomerReviews | ✓ |
 | [SadakatDuzelt](ekranlar/isletme-uygulamasi/SadakatDuzelt.png) | Damgayı düzelt (alt sayfa) | 10 | manageAdjustCustomerLoyaltyCard | ✓ |
-| [MusteriSms](ekranlar/isletme-uygulamasi/MusteriSms.png) | Müşteriye SMS: şablon seçimi (alt sayfa) | 10 | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
+| [MusteriSms](ekranlar/isletme-uygulamasi/MusteriSms.png) | Müşteriye SMS: şablon seçimi (alt sayfa); SMS açılınca (T-176) | 10 | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
 | [MusterilerTekrar](ekranlar/isletme-uygulamasi/MusterilerTekrar.png) | Müşteriler › Tekrar zamanı: Ara, Arandı | 10 | manageListRebookDueCustomers, manageMarkCustomerCalled | ✓ |
 | [MusterilerTekrarBos](ekranlar/isletme-uygulamasi/MusterilerTekrarBos.png) | Müşteriler › Tekrar zamanı: aranacak yok | 10 | manageListRebookDueCustomers | ✓ |
 | [Bekleme](ekranlar/isletme-uygulamasi/Bekleme.png) | Bekleme listesi | 10 | manageListWaitlist, manageWithdrawWaitlistOffer | ✓ |
