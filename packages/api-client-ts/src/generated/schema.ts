@@ -15391,7 +15391,8 @@ export interface operations {
                      *       "isLow": false,
                      *       "sentThisMonth": {
                      *         "month": "2026-11-01",
-                     *         "smsCount": 862,
+                     *         "smsCount": 0,
+                     *         "whatsAppCount": 862,
                      *         "creditsUsed": 862,
                      *         "notificationCount": 1904
                      *       },
