@@ -9,6 +9,12 @@ final FutureProvider<MeProfile> profileProvider =
       (ref) => ref.watch(profileRepositoryProvider).profile(),
     );
 
+/// Açık mesaj kanalları (T-176 (8)); profil okunana kadar null.
+final Provider<MessageChannels?> kanallarProvider =
+    Provider.autoDispose<MessageChannels?>(
+      (ref) => ref.watch(profileProvider).value?.messageChannels,
+    );
+
 /// Kampanya izinleri (meListConsents).
 final AsyncNotifierProvider<ConsentsController, List<MeConsent>>
 consentsProvider =

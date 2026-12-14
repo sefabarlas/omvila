@@ -11,6 +11,8 @@ import 'package:omvila_musteri/app/router.dart';
 import 'package:omvila_musteri/features/appointments/presentation/appointment_providers.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevu_detay_ekrani.dart';
 import 'package:omvila_musteri/features/booking/presentation/akis_sayfasi.dart';
+import 'package:omvila_musteri/features/profile/domain/kanal_metinleri.dart';
+import 'package:omvila_musteri/features/profile/presentation/profile_providers.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -161,6 +163,7 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
     final clock = ref.watch(clockProvider);
     final left = kalanSure(d.dueUtc, clock);
     final onCard = r.metinTers;
+    final mesaj = mesajAdi(ref.watch(kanallarProvider));
     return ListView(
       padding: const EdgeInsets.all(OmvilaBosluk.bosluk4),
       children: [
@@ -224,8 +227,8 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
               ? 'Havaleniz salona bildirildi'
               : 'Kaporayı havale ile gönderin',
           aciklama: reported
-              ? 'Salon havaleyi görünce onaylar, size SMS gelir. Bu arada '
-                    'bilgileri yeniden kopyalayabilirsiniz.'
+              ? 'Salon havaleyi görünce onaylar, size $mesaj gelir. Bu '
+                    'arada bilgileri yeniden kopyalayabilirsiniz.'
               : 'Kendi bankanızdan aşağıdaki hesaba gönderin. Açıklamaya '
                     'kodu yazmayı unutmayın; salon havalenizi bu kodla '
                     'eşleştirir.',
@@ -261,10 +264,11 @@ class _HavaleEkraniState extends ConsumerState<HavaleEkrani> {
           ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
-        const BilgiKutusu(
+        BilgiKutusu(
           metin:
-              'Salon havaleyi görünce onaylar, size SMS gelir. Süre içinde '
-              'gelmezse randevu otomatik iptal olur ve saat başkasına açılır.',
+              'Salon havaleyi görünce onaylar, size $mesaj gelir. Süre '
+              'içinde gelmezse randevu otomatik iptal olur ve saat '
+              'başkasına açılır.',
         ),
       ],
     );

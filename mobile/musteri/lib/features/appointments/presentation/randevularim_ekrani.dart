@@ -205,7 +205,7 @@ class _RandevuKartiSatiri extends ConsumerWidget {
           ? '${formatMoney(a.amountDue.amountMinor)} salonda'
           : null,
       not: status == RandevuDurumu.onayBekliyor
-          ? 'Salon onaylayınca SMS ile bildireceğiz'
+          ? 'Salon onaylayınca haber vereceğiz'
           : null,
     );
   }

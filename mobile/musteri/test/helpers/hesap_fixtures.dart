@@ -177,6 +177,7 @@ MeProfile profil({String? name = 'Merve Yıldız', String? email}) => MeProfile(
   phone: '+905326112467',
   email: email,
   language: MeLanguage.tr,
+  messageChannels: MessageChannels(whatsAppEnabled: true, smsEnabled: false),
   version: 'v1',
 );
 
