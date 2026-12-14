@@ -1,6 +1,6 @@
 # Bildirimler: olay kataloğu ve kurallar
 
-Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `PushKatalog.png`, e-posta `Eposta*.png`). Metinler oradaki gibidir. Değiştirmek ürün kararıdır.
+Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `PushKatalog.png`, WhatsApp `WhatsAppKatalog.png`, e-posta `Eposta*.png`). Metinler oradaki gibidir. Değiştirmek ürün kararıdır.
 
 ## Genel kurallar
 - **Outbox:** her bildirim iş transaction'ında `notification_outbox` satırı olarak yazılır (ADR-0005). Kodda doğrudan SMS veya push gönderilmez.
@@ -51,7 +51,7 @@ Türkçe ek uyumu (`'da/'de`, `'te/'ta`) şablon motorunda `{salon|bulunma}` gib
 
 ## WhatsApp şablonları
 
-Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir. Hepsi kategori **Utility**, dil **tr**, alt bilgi `Bu mesaj işletme adına OMVILA ile gönderilmiştir.` Meta kuralı gereği gövde değişkenle başlamaz veya bitmez (bağlantıyla biten gövde de değişkenle biter, ardına metin satırı gelir), değişkenler sırayla `{{1}}`, `{{2}}`… yazılır ve her biri bir kez geçer. Bağlantıların adres kısmı sabittir, yalnız kod değişkendir (Verimor API'si düğmeye değişken göndermez). Tarih biçimi SMS ile aynıdır ("Sal 25 Kas 14:30", "Yarın 14:30"); tutar "150 TL". Satırlar `\n` ile ayrılır. Metinler tasarım tuvaline henüz girmedi (T-176); tuvale girince kaynak orası olur.
+Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir. Hepsi kategori **Utility**, dil **tr**, alt bilgi `Bu mesaj işletme adına OMVILA ile gönderilmiştir.` Meta kuralı gereği gövde değişkenle başlamaz veya bitmez (bağlantıyla biten gövde de değişkenle biter, ardına metin satırı gelir), değişkenler sırayla `{{1}}`, `{{2}}`… yazılır ve her biri bir kez geçer. Bağlantıların adres kısmı sabittir, yalnız kod değişkendir (Verimor API'si düğmeye değişken göndermez). Tarih biçimi SMS ile aynıdır ("Sal 25 Kas 14:30", "Yarın 14:30"); tutar "150 TL". Satırlar `\n` ile ayrılır. Metinler tasarım tuvalindedir (`design/ekranlar/bildirim-dagitim/WhatsAppKatalog.png`, T-176); değişiklik önce orada ve Meta'da yapılır, sonra bu tabloya ve koda geçer.
 
 | Şablon | EventCode | Değişkenler | Gövde |
 |---|---|---|---|

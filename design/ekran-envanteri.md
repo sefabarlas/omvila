@@ -17,9 +17,9 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 | [Personel](ekranlar/rezervasyon-sayfasi/Personel.png) | Personel seçimi, "Fark etmez", "İki hizmet de aynı kişiden" | 2 | publicGetBranchCatalog | ✓ |
 | [Saat](ekranlar/rezervasyon-sayfasi/Saat.png) | Gün şeridi + saat ızgarası | 2 | publicSearchDays, publicSearchSlots | ✓ |
 | [DoluGun](ekranlar/rezervasyon-sayfasi/DoluGun.png) | Dolu gün + bekleme listesi formu | 2 (liste: 5) | publicSearchDays, publicJoinWaitlist | ✓ |
-| [Telefon](ekranlar/rezervasyon-sayfasi/Telefon.png) | Ad, telefon, not, aydınlatma ve kampanya onayı | 2 | publicRequestOtp | ✓ |
+| [Telefon](ekranlar/rezervasyon-sayfasi/Telefon.png) | Ad, telefon, not, aydınlatma ve kampanya onayı, WhatsApp bildirim satırı (T-176) | 2 | publicRequestOtp | ✓ |
 | [Aydinlatma](ekranlar/rezervasyon-sayfasi/Aydinlatma.png) | Salonun aydınlatma metni (Telefon'daki bağlantı, yeni sekme) | 2 | publicGetPrivacyNotice | ✓ |
-| [Kod](ekranlar/rezervasyon-sayfasi/Kod.png) | SMS kodu | 2 | publicVerifyOtp | ✓ |
+| [Kod](ekranlar/rezervasyon-sayfasi/Kod.png) | Doğrulama kodu | 2 | publicVerifyOtp | ✓ |
 | [Onay](ekranlar/rezervasyon-sayfasi/Onay.png) | Son kontrol: özet, paketten düşme, kapora kutusu | 2 (paket 5, kapora 4) | publicListMyPackages, publicCreateAppointment | ✓ |
 | [Talep](ekranlar/rezervasyon-sayfasi/Talep.png) | "Talebiniz alındı" (onaylı salon) | 3 | publicCreateAppointment | ✓ |
 | [Havale](ekranlar/rezervasyon-sayfasi/Havale.png) | Kapora havale bilgileri, geri sayım, "Havaleyi yaptım" | 4 | publicReportDepositTransfer | ✓ |
@@ -59,7 +59,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [TakvimSurukle](ekranlar/salon-paneli/TakvimSurukle.png) | Sürükle-bırak | 2 | manageRescheduleAppointment | ✓ |
 | [YeniRandevu](ekranlar/salon-paneli/YeniRandevu.png) | Yeni randevu modalı (B4: "Kapora iste") | 2 | manageSearchSlots, manageCreateAppointment, manageListCustomers | ✓ |
 | [RandevuPanel](ekranlar/salon-paneli/RandevuPanel.png) | Onay bekleyen randevu yan paneli | 3 | manageGetAppointment, manageApproveAppointment, manageDeclineAppointment | ✓ |
-| [RandevuPanelKapora](ekranlar/salon-paneli/RandevuPanelKapora.png) | Kapora bekleyen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived, manageRemindDeposit | ✓ |
+| [RandevuPanelKapora](ekranlar/salon-paneli/RandevuPanelKapora.png) | Kapora bekleyen talep yan paneli; müşteriye ulaşılamadı uyarısı (T-177) | 4 | manageGetAppointment, manageMarkDepositReceived, manageRemindDeposit | ✓ |
 | [RandevuPanelHavale](ekranlar/salon-paneli/RandevuPanelHavale.png) | Havalesi bildirilen talep yan paneli | 4 | manageGetAppointment, manageMarkDepositReceived | ✓ |
 | [RandevuPanelKaporaAlindi](ekranlar/salon-paneli/RandevuPanelKaporaAlindi.png) | Kaporası alınmış randevu yan paneli | 4 | manageGetAppointment, manageMarkDepositRefunded | ✓ |
 | [RandevuPanelKaporaIade](ekranlar/salon-paneli/RandevuPanelKaporaIade.png) | Kapora iade edildi | 4 | manageMarkDepositRefunded | ✓ |
@@ -77,7 +77,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusterilerTekrar](ekranlar/salon-paneli/MusterilerTekrar.png) | Tekrar zamanı gelen müşteriler, "Arandı" (yol haritası C1) | C1 | — (sözleşme C1 dilim belgesiyle) | ✓ |
 | [MusterilerTekrarBos](ekranlar/salon-paneli/MusterilerTekrarBos.png) | Tekrar zamanı gelen müşteri yok | C1 | — | ✓ |
 | [MusteriEkle](ekranlar/salon-paneli/MusteriEkle.png) | Müşteri ekle, aynı numara uyarısı | 2 | manageCreateCustomer | ✓ |
-| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı (sadakat kartı bloğu C6) | 2 (sekmeler 5) | manageGetCustomer | ✓ |
+| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı (sadakat kartı bloğu C6; son bildirim kanalı T-176) | 2 (sekmeler 5) | manageGetCustomer | ✓ |
 | [SadakatDuzelt](ekranlar/salon-paneli/SadakatDuzelt.png) | Müşteri kartı: sadakat damgasını düzelt (ekle / geri al, neden zorunlu; C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [MusteriKartiPaketler](ekranlar/salon-paneli/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 5 | manageListCustomerPackages | ✓ |
 | [MusteriKartiOdemeler](ekranlar/salon-paneli/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 5 | manageListCustomerPayments | ✓ |
@@ -85,8 +85,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusteriBirlestir](ekranlar/salon-paneli/MusteriBirlestir.png) | Kayıtları birleştir | 5 | manageMergeCustomers | ✓ |
 | [MusteriIceAktar](ekranlar/salon-paneli/MusteriIceAktar.png) | CSV içe aktar | 5 | managePreviewImport, manageCommitImport | ✓ |
 | [MusteriSil](ekranlar/salon-paneli/MusteriSil.png) | KVKK silme talebi | 5 | manageRequestCustomerDeletion | ✓ |
-| [MusteriSms](ekranlar/salon-paneli/MusteriSms.png) | Müşteri kartı: SMS gönder (şablondan seçmeli) | 5 (T-140) | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
-| [MusteriSmsKontorAz](ekranlar/salon-paneli/MusteriSmsKontorAz.png) | SMS gönder: kontör az, gönder pasif | 5 (T-140) | manageGetCustomerSmsOptions | ✓ |
+| [MusteriSms](ekranlar/salon-paneli/MusteriSms.png) | Müşteri kartı: SMS gönder (şablondan seçmeli); SMS açılınca (T-176) | 5 (T-140) | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
+| [MusteriSmsKontorAz](ekranlar/salon-paneli/MusteriSmsKontorAz.png) | SMS gönder: kontör az, gönder pasif; SMS açılınca (T-176) | 5 (T-140) | manageGetCustomerSmsOptions | ✓ |
 | [BeklemeListesi](ekranlar/salon-paneli/BeklemeListesi.png) | Bekleme listesi | 5 | manageListWaitlist, manageOfferSlot | ✓ |
 | [BeklemeListesiBos](ekranlar/salon-paneli/BeklemeListesiBos.png) | Bekleme listesi boş | 5 | — | ✓ |
 | [Kasa](ekranlar/salon-paneli/Kasa.png) | Kasa ve sayım (Ürünler düğmesi C3, Hediye çekleri düğmesi C4) | 5 | manageGetCashDay, manageCloseCashDay | ✓ |
@@ -137,7 +137,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
 | [AyarlarSadakat](ekranlar/salon-paneli/AyarlarSadakat.png) | Sadakat kartı: kural, hedef, hediye hizmet, geçerlilik (C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
-| [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
+| [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS; WhatsApp kanalı ve kontörü (T-176) | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
 | [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler (B5: "Personele ek yetkiler") | 6 | — | ✓ |
 | [AyarlarKvkk](ekranlar/salon-paneli/AyarlarKvkk.png) | KVKK ve veri | 5 / 6 | — | ✓ |
 | [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
@@ -192,7 +192,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 |---|---|---|---|---|
 | [Acilis](ekranlar/musteri-uygulamasi/Acilis.png) | Açılış | 5 | — | ✓ |
 | [Giris](ekranlar/musteri-uygulamasi/Giris.png) | Giriş (telefon); OMVILA aydınlatma metni bağlantısı | 5 | meRequestOtp | ✓ |
-| [GirisKod](ekranlar/musteri-uygulamasi/GirisKod.png) | SMS kodu | 5 | meVerifyOtp | ✓ |
+| [GirisKod](ekranlar/musteri-uygulamasi/GirisKod.png) | Doğrulama kodu | 5 | meVerifyOtp | ✓ |
 | [BildirimIzni](ekranlar/musteri-uygulamasi/BildirimIzni.png) | Bildirim izni (önce kendi ekranımız) | 5 | meRegisterDevice | ✓ |
 | [Main](ekranlar/musteri-uygulamasi/Main.png) | Randevularım (yaklaşan kart) | 5 | meListAppointments | ✓ |
 | [MainBos](ekranlar/musteri-uygulamasi/MainBos.png) | İlk giriş: QR / bağlantı | 5 | meSaveBrand | ✓ |
@@ -208,7 +208,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [YRHizmet](ekranlar/musteri-uygulamasi/YRHizmet.png) | Hizmet | 5 | publicGetBranchCatalog | ✓ |
 | [YRPersonel](ekranlar/musteri-uygulamasi/YRPersonel.png) | Personel | 5 | publicGetBranchCatalog | ✓ |
 | [YRSaat](ekranlar/musteri-uygulamasi/YRSaat.png) | Saat | 5 | publicSearchDays, publicSearchSlots | ✓ |
-| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol; salonun aydınlatma metni bağlantısı | 5 | publicCreateAppointment, publicGetPrivacyNotice | ✓ |
+| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol; bildirim kanalı satırı (T-176), salonun aydınlatma metni bağlantısı | 5 | publicCreateAppointment, publicGetPrivacyNotice | ✓ |
 | [YRHavale](ekranlar/musteri-uygulamasi/YRHavale.png) | Kapora havale | 5 (4) | meReportDepositTransfer | ✓ |
 | [YRBasari](ekranlar/musteri-uygulamasi/YRBasari.png) | Başarı | 5 | — | ✓ |
 | [YRBasariOnayBekliyor](ekranlar/musteri-uygulamasi/YRBasariOnayBekliyor.png) | Talep alındı, onay bekliyor | 5 | — | ✓ |
@@ -241,7 +241,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 |---|---|---|---|---|
 | [Acilis](ekranlar/isletme-uygulamasi/Acilis.png) | Açılış | 5 | — | ✓ |
 | [Giris](ekranlar/isletme-uygulamasi/Giris.png) | Giriş; yeni işletme için Kayıt bağlantısı (10) | 5 / 10 | manageRequestOtp | ✓ |
-| [GirisKod](ekranlar/isletme-uygulamasi/GirisKod.png) | SMS kodu (kayıtta da kullanılır) | 5 / 10 | manageVerifyOtp | ✓ |
+| [GirisKod](ekranlar/isletme-uygulamasi/GirisKod.png) | Doğrulama kodu (kayıtta da kullanılır) | 5 / 10 | manageVerifyOtp | ✓ |
 | [Kayit](ekranlar/isletme-uygulamasi/Kayit.png) | Kayıt: işletmenizi oluşturun (ad, işletme adı, tür (7), telefon, koşullar) | 10 | manageSignup | ✓ |
 | [MainKurulum](ekranlar/isletme-uygulamasi/MainKurulum.png) | Bugün: ilk randevuya 4 adım kurulum kartı | 10 | manageGetOnboarding, manageRecordOnboardingEvent | ✓ |
 | [BildirimIzni](ekranlar/isletme-uygulamasi/BildirimIzni.png) | Bildirim izni | 5 | manageRegisterDevice | ✓ |
@@ -254,7 +254,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [TakvimKapali](ekranlar/isletme-uygulamasi/TakvimKapali.png) | Kapalı gün | 5 | — | ✓ |
 | [RandevuDetay](ekranlar/isletme-uygulamasi/RandevuDetay.png) | Randevu detayı | 5 | manageGetAppointment | ✓ |
 | [RandevuIslem](ekranlar/isletme-uygulamasi/RandevuIslem.png) | Randevu işlemleri alt sayfası | 5 | manageRescheduleAppointment, manageCancelAppointment | ✓ |
-| [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? (Kaporasız onayla, Dilim 10) | 5 (4) | manageMarkDepositReceived, manageRemindDeposit, manageApproveAppointment | ✓ |
+| [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? (Kaporasız onayla, Dilim 10); müşteriye ulaşılamadı uyarısı (T-177) | 5 (4) | manageMarkDepositReceived, manageRemindDeposit, manageApproveAppointment | ✓ |
 | [OdemeAl](ekranlar/isletme-uygulamasi/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
 | [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu (B4: "Kapora iste") | 5 | manageSearchSlots, manageCreateAppointment, manageGetBrandSettings | ✓ |
 | [Sira](ekranlar/isletme-uygulamasi/Sira.png) | Kapıda sıra | 5 | manageListWalkIns | ✓ |
@@ -291,7 +291,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [KategoriEkle](ekranlar/isletme-uygulamasi/KategoriEkle.png) | Kategori ekle (alt sayfa) | 10 | manageCreateServiceCategory, manageUpdateServiceCategory | ✓ |
 | [Personel](ekranlar/isletme-uygulamasi/Personel.png) | Personel listesi | 10 | manageListStaff | ✓ |
 | [PersonelBos](ekranlar/isletme-uygulamasi/PersonelBos.png) | Personel yok: ilk personeli ekle | 10 | — | ✓ |
-| [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim, davet SMS | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
+| [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
 | [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, prim | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
 | [IzinEkle](ekranlar/isletme-uygulamasi/IzinEkle.png) | İzin ekle (alt sayfa) | 10 | manageCreateTimeOff | ✓ |
 | [IzinEkleSaatli](ekranlar/isletme-uygulamasi/IzinEkleSaatli.png) | İzin ekle: saatli (tek tarih, başlangıç ve bitiş saati) | 10 | manageCreateTimeOff | ✓ |
@@ -323,7 +323,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MusteriKartiOdemeler](ekranlar/isletme-uygulamasi/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 10 | manageListCustomerPayments | ✓ |
 | [MusteriKartiDegerlendirmeler](ekranlar/isletme-uygulamasi/MusteriKartiDegerlendirmeler.png) | Müşteri kartı: Değerlendirmeler sekmesi | 10 | manageListCustomerReviews | ✓ |
 | [SadakatDuzelt](ekranlar/isletme-uygulamasi/SadakatDuzelt.png) | Damgayı düzelt (alt sayfa) | 10 | manageAdjustCustomerLoyaltyCard | ✓ |
-| [MusteriSms](ekranlar/isletme-uygulamasi/MusteriSms.png) | Müşteriye SMS: şablon seçimi (alt sayfa) | 10 | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
+| [MusteriSms](ekranlar/isletme-uygulamasi/MusteriSms.png) | Müşteriye SMS: şablon seçimi (alt sayfa); SMS açılınca (T-176) | 10 | manageGetCustomerSmsOptions, manageSendCustomerSms | ✓ |
 | [MusterilerTekrar](ekranlar/isletme-uygulamasi/MusterilerTekrar.png) | Müşteriler › Tekrar zamanı: Ara, Arandı | 10 | manageListRebookDueCustomers, manageMarkCustomerCalled | ✓ |
 | [MusterilerTekrarBos](ekranlar/isletme-uygulamasi/MusterilerTekrarBos.png) | Müşteriler › Tekrar zamanı: aranacak yok | 10 | manageListRebookDueCustomers | ✓ |
 | [Bekleme](ekranlar/isletme-uygulamasi/Bekleme.png) | Bekleme listesi | 10 | manageListWaitlist, manageWithdrawWaitlistOffer | ✓ |
@@ -337,7 +337,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [RaporlarBos](ekranlar/isletme-uygulamasi/RaporlarBos.png) | Raporlar: veri yok | 10 | — | ✓ |
 | [Abonelik](ekranlar/isletme-uygulamasi/Abonelik.png) | Abonelik ve fatura: plan, şube, personel, faturalar (PDF paylaş), havale bilgisi | 10 | manageGetSubscription, manageListInvoices, manageGetInvoicePdf | ✓ |
 | [HavaleBildir](ekranlar/isletme-uygulamasi/HavaleBildir.png) | Havaleyi bildir (alt sayfa): gönderen adı, dekont | 10 | manageNotifyTransfer | ✓ |
-| [Kontor](ekranlar/isletme-uygulamasi/Kontor.png) | SMS ve kontör: bakiye, bu ay gönderilen, gönderen adı | 10 | manageGetSmsOverview | ✓ |
+| [Kontor](ekranlar/isletme-uygulamasi/Kontor.png) | SMS ve kontör: mesaj kontörü bakiyesi, bu ay gönderilen, gönderen adı | 10 | manageGetSmsOverview | ✓ |
 | [KontorAl](ekranlar/isletme-uygulamasi/KontorAl.png) | Kontör al (alt sayfa): paket seçimi | 10 | manageListCreditPackages | ✓ |
 | [KontorAlHavale](ekranlar/isletme-uygulamasi/KontorAlHavale.png) | Kontör al: havale bilgisi (alt sayfa) | 10 | managePurchaseCredits | ✓ |
 | [GonderenAdi](ekranlar/isletme-uygulamasi/GonderenAdi.png) | Gönderen adı başvurusu (alt sayfa) | 10 | manageRequestSmsSender | ✓ |
@@ -368,6 +368,7 @@ Proje: `api (Notifications) + mağaza` · Klasör: `design/ekranlar/bildirim-dag
 | [PushMusteri](ekranlar/bildirim-dagitim/PushMusteri.png) | Müşteri push | 3 / 5 | — | — |
 | [PushIsletme](ekranlar/bildirim-dagitim/PushIsletme.png) | İşletme push | 3 / 5 | — | — |
 | [PushKatalog](ekranlar/bildirim-dagitim/PushKatalog.png) | Push şablonları | 3 | — | — |
+| [WhatsAppKatalog](ekranlar/bildirim-dagitim/WhatsAppKatalog.png) | WhatsApp şablonları (11 Meta hizmet şablonu, T-176) | A10 | — | — |
 | [EpostaOnay](ekranlar/bildirim-dagitim/EpostaOnay.png) | Randevu onayı e-postası | 3 | — | — |
 | [EpostaDeneme](ekranlar/bildirim-dagitim/EpostaDeneme.png) | Deneme bitiyor | 6 | — | — |
 | [EpostaKontor](ekranlar/bildirim-dagitim/EpostaKontor.png) | Kontör azaldı | 6 | — | — |
