@@ -54,7 +54,7 @@ const problem = (route: Route, status: number, code: string, meta: Record<string
   fulfill(route, { type: 'about:blank', title: code, status, code, meta }, status);
 
 export interface BookingOptions {
-  /** Kod isteği 429 döner (Durumlar: SMS kodu deneme sınırı). */
+  /** Kod isteği 429 döner (Durumlar: kod deneme sınırı). */
   otpLimited?: boolean;
   /** Oluşturma 409 slot_taken döner (Durumlar: saat az önce doldu). */
   slotTaken?: boolean;
