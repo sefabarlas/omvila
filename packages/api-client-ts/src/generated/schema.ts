@@ -19371,6 +19371,10 @@ export interface operations {
                      *       "phone": "+905326112467",
                      *       "email": "merve.yildiz@example.com",
                      *       "language": "tr",
+                     *       "messageChannels": {
+                     *         "whatsAppEnabled": true,
+                     *         "smsEnabled": false
+                     *       },
                      *       "version": "W/\"5120\""
                      *     }
                      */
