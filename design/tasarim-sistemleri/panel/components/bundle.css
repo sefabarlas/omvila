@@ -344,3 +344,28 @@ body { margin: 0; font-family: var(--font-sans); background: var(--zemin); color
   .ov-btn-sm, .ov-chip, .ov-tab { position: relative; }
   .ov-btn-sm::after, .ov-chip::after, .ov-tab::after { content: ""; position: absolute; inset: -6px 0; }
 }
+
+/* Profil menüsü (kenar menüsündeki kullanıcı satırından açılır) */
+.ov-sidebar-user { font: inherit; position: relative; width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 4px; padding: 10px 8px; border: 0; border-radius: var(--kose-md); background: none; color: inherit; cursor: pointer; text-align: left; }
+.ov-sidebar-user::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 1px; background: var(--sidebar-cizgi); }
+.ov-sidebar-user:hover { background: var(--sidebar-hover); }
+.ov-sidebar-user.is-open { background: var(--sidebar-secili); }
+.ov-sidebar-user .ov-sidebar-user-text { flex: 1; }
+.ov-sidebar-user > .ov-icon:last-child { color: var(--sidebar-metin); flex: none; }
+.ov-pm { width: 272px; box-sizing: border-box; padding: var(--bosluk-2); background: var(--zemin-yukseltilmis); color: var(--metin); border: 1px solid var(--cizgi); border-radius: var(--kose-lg); box-shadow: var(--golge-lg); font-family: var(--font-sans); }
+.ov-pm-head { display: flex; align-items: center; gap: 10px; padding: 8px; }
+.ov-pm-id { display: flex; flex-direction: column; min-width: 0; }
+.ov-pm-id strong { font-size: 14px; line-height: 20px; font-weight: 600; }
+.ov-pm-id small { font-size: 12px; line-height: 16px; color: var(--metin-ikincil); }
+.ov-pm-sep { height: 1px; background: var(--cizgi); margin: 6px 0; }
+.ov-pm-label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--metin-ikincil); padding: 4px 8px 6px; }
+.ov-pm-theme { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 4px; }
+.ov-pm-opt { font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; padding: 6px 4px; border: 1px solid var(--cizgi); border-radius: var(--kose-md); background: none; color: var(--metin); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+.ov-pm-opt:hover { background: var(--zemin-hover); }
+.ov-pm-opt.is-selected { border-color: var(--marka); background: var(--zemin-marka-yumusak); color: var(--metin-marka); font-weight: 600; }
+.ov-pm-hint { margin: 6px 8px 2px; font-size: 12px; line-height: 16px; color: var(--metin-ikincil); }
+.ov-pm-item { font: inherit; width: 100%; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px; border: 0; border-radius: var(--kose-md); background: none; color: var(--metin); font-size: 13.5px; font-weight: 500; cursor: pointer; text-align: left; }
+.ov-pm-item:hover { background: var(--zemin-hover); }
+.ov-pm button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--odak); }
+@media (pointer: coarse) { .ov-pm-item { min-height: 44px; } }
+@media (max-width: 1199px) { .ov-sidebar-user { justify-content: center; padding: 10px 0; } .ov-sidebar-user > .ov-icon:last-child { display: none; } }
