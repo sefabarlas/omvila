@@ -2,9 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/theme/omvila_theme.dart';
 
-/// SMS doğrulama kodu girişi (components/OtpInput): tek gizli metin alanı ve
-/// hane kutuları. iOS'ta `AutofillHints.oneTimeCode` ile otomatik doldurulur;
-/// kod tamamlanınca [onTamamlandi] çağrılır. Hata metni ve yeniden gönderme
+/// Doğrulama kodu girişi (components/OtpInput): tek gizli metin alanı ve hane
+/// kutuları. SMS'le gelen kod iOS'ta `AutofillHints.oneTimeCode` ile otomatik
+/// doldurulur; WhatsApp'tan gelen kod alana uzun basıp yapıştırılır. Kod
+/// tamamlanınca [onTamamlandi] çağrılır. Hata metni ve yeniden gönderme
 /// ekranındır; [hatali] yalnız kutuları hata rengine boyar.
 class OtpGirisi extends StatefulWidget {
   /// Kod girişi.
@@ -61,7 +62,7 @@ class _OtpGirisiState extends State<OtpGirisi> {
   @override
   void initState() {
     super.initState();
-    _controller.addListener(_rebuild);
+    _controller.addListener(_onControllerChanged);
     _focusNode.addListener(_rebuild);
   }
 
@@ -69,8 +70,10 @@ class _OtpGirisiState extends State<OtpGirisi> {
   void didUpdateWidget(OtpGirisi oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      (oldWidget.controller ?? _ownController)?.removeListener(_rebuild);
-      _controller.addListener(_rebuild);
+      (oldWidget.controller ?? _ownController)?.removeListener(
+        _onControllerChanged,
+      );
+      _controller.addListener(_onControllerChanged);
     }
 
     if (oldWidget.focusNode != widget.focusNode) {
@@ -81,7 +84,7 @@ class _OtpGirisiState extends State<OtpGirisi> {
 
   @override
   void dispose() {
-    _controller.removeListener(_rebuild);
+    _controller.removeListener(_onControllerChanged);
     _focusNode.removeListener(_rebuild);
     _ownController?.dispose();
     _ownFocusNode?.dispose();
@@ -90,11 +93,48 @@ class _OtpGirisiState extends State<OtpGirisi> {
 
   void _rebuild() => setState(() {});
 
+  /// Metin görünmediği için imleç hep sondadır: dokunma ve uzun basma, sonraki
+  /// hanenin araya girmesine veya yazılanın silinmesine yol açmaz.
+  void _onControllerChanged() {
+    final end = TextSelection.collapsed(offset: _controller.text.length);
+    final selection = _controller.selection;
+    if (selection.isValid &&
+        (!selection.isCollapsed || selection.baseOffset != end.baseOffset)) {
+      _controller.selection = end;
+    }
+
+    _rebuild();
+  }
+
   void _onChanged(String value) {
     widget.onDegisti?.call(value);
     if (value.length == widget.uzunluk) {
       widget.onTamamlandi?.call(value);
     }
+  }
+
+  /// Sistemin düzenleme menüsü, yalnız yapıştırma ile. iOS 16+ kendi menüsünü
+  /// çizer (pano izni sorulmaz); pano, kullanıcı seçmeden okunmaz.
+  Widget _contextMenu(BuildContext context, EditableTextState field) {
+    final paste = [
+      for (final item in field.contextMenuButtonItems)
+        if (item.type == ContextMenuButtonType.paste) item,
+    ];
+    if (paste.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    if (SystemContextMenu.isSupportedByField(field)) {
+      return SystemContextMenu.editableText(
+        editableTextState: field,
+        items: const [IOSSystemContextMenuItemPaste()],
+      );
+    }
+
+    return AdaptiveTextSelectionToolbar.buttonItems(
+      anchors: field.contextMenuAnchors,
+      buttonItems: paste,
+    );
   }
 
   @override
@@ -135,13 +175,12 @@ class _OtpGirisiState extends State<OtpGirisi> {
               keyboardType: TextInputType.number,
               textInputAction: TextInputAction.done,
               autofillHints: const [AutofillHints.oneTimeCode],
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(widget.uzunluk),
-              ],
+              inputFormatters: [_KodBicimlendirici(widget.uzunluk)],
               onChanged: _onChanged,
               showCursor: false,
-              enableInteractiveSelection: false,
+              selectionControls: _tutamacsiz,
+              contextMenuBuilder: _contextMenu,
+              magnifierConfiguration: TextMagnifierConfiguration.disabled,
               style: const TextStyle(color: Colors.transparent, fontSize: 1),
               decoration: const InputDecoration(
                 border: InputBorder.none,
@@ -155,6 +194,47 @@ class _OtpGirisiState extends State<OtpGirisi> {
           ),
         ),
       ],
+    );
+  }
+}
+
+final _tutamacsiz = _TutamacsizSecim();
+
+/// Seçim tutamacı çizmez: metin gizli, görünen yalnız hane kutularıdır.
+class _TutamacsizSecim extends EmptyTextSelectionControls
+    with TextSelectionHandleControls;
+
+/// Yalnız rakam, en çok [uzunluk] hane. Yazılanın sonuna tam bir kod
+/// yapıştırılırsa (ör. hatalı kodun ardından yenisi) eskisinin yerine geçer.
+class _KodBicimlendirici extends TextInputFormatter {
+  new(this.uzunluk);
+
+  final int uzunluk;
+
+  static final _rakamDisi = RegExp('[^0-9]');
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    var digits = newValue.text.replaceAll(_rakamDisi, '');
+    if (newValue.text.startsWith(oldValue.text)) {
+      final added = newValue.text
+          .substring(oldValue.text.length)
+          .replaceAll(_rakamDisi, '');
+      if (added.length >= uzunluk) {
+        digits = added;
+      }
+    }
+
+    if (digits.length > uzunluk) {
+      digits = digits.substring(0, uzunluk);
+    }
+
+    return TextEditingValue(
+      text: digits,
+      selection: TextSelection.collapsed(offset: digits.length),
     );
   }
 }
