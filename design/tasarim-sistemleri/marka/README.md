@@ -43,7 +43,7 @@ Markayı yazan herkes (pazarlama, ürün metni, destek) bu sınırlara uyar:
 - OMVILA'yı "güzellik sektörü yazılımı" diye daraltmayın. "Randevuyla çalışan her işletme için" denir; örnekler berber, kuaför, spa, diyetisyen.
 - Müşteri uygulamasını anlatırken bugünün ağırlığı randevu takibi ve paket görüntülemedir. Salon keşfi (pazaryeri) yol haritasındadır; mevcut özellik gibi anlatılmaz.
 - Kapora için "OMVILA ödemeyi tahsil eder" denmez. Doğrusu: ödeme doğrudan işletmenin hesabına gider; OMVILA işletmenin parasını tutmaz.
-- WhatsApp hatırlatma ilk sürümde yoktur. Hatırlatmalar SMS, bildirim ve e-posta ile gider.
+- WhatsApp yalnız işlem bildirimi içindir (randevu ve kapora mesajları, Meta onaylı şablonla, ulaşmazsa SMS). WhatsApp'tan kampanya yoktur, doğrulama kodu SMS'tir. Kanal canlıda çalışmadan tanıtım metinlerinde WhatsApp vaat edilmez.
 - Müşteri verisi işletmeye aittir. Bir salon yalnızca kendi müşterilerini görür; bu söz her yerde aynı biçimde verilir.
 
 ## Yazım kuralları
