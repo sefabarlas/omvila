@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Globalization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -53,6 +54,7 @@ internal static class PublicBrandEndpoints
         PublicBookingQueries booking,
         IReviewRatings ratings,
         IOptions<PrivacyNoticeOptions> notice,
+        MessageChannels channels,
         IClock clock,
         CancellationToken ct)
     {
@@ -90,7 +92,8 @@ internal static class PublicBrandEndpoints
             await booking.IsBookingEnabledAsync(brand.Id, brand.Status, ct),
             noticeVersion,
             rating,
-            cards));
+            cards,
+            channels));
     }
 
     /// <summary>Açık şubelerin kartları: adres, bugünkü kapanış ve sonraki açılış (BranchOpening).</summary>

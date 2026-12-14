@@ -501,7 +501,7 @@ namespace Omvila.Modules.Notifications.Infrastructure.Migrations
 
                     b.HasIndex("BrandId", "ReferenceId")
                         .HasDatabaseName("ix_notification_outbox_brand_id_reference_id")
-                        .HasFilter("status = 'Pending' AND reference_id IS NOT NULL");
+                        .HasFilter("reference_id IS NOT NULL");
 
                     b.HasIndex(new[] { "ScheduledUtc" }, "ix_notification_outbox_scheduled_utc")
                         .HasDatabaseName("ix_notification_outbox_scheduled_utc")

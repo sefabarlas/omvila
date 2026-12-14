@@ -66,6 +66,7 @@ internal sealed class AvailabilityData
             s.AddTenancyModule(db.Configuration()).AddCatalogModule().AddSalesModule().AddSchedulingModule(db.Configuration());
             // Notifications yüklenmez: kapora isteği ulaşmış sayılır (A5 istisnası Api testlerinde).
             s.AddScoped<IDepositRequestReach, AlwaysReached>();
+            s.AddScoped<ICustomerMessageStatus, AlwaysReached>();
             if (interceptor is not null)
             {
                 s.AddSingleton(interceptor);

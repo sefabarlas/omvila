@@ -30,8 +30,8 @@ internal sealed class NotificationMessageConfiguration : IEntityTypeConfiguratio
         // RLS performansı: brand_id ilk sütun; dağıtıcının taradığı küme bekleyenler.
         builder.HasIndex(x => new { x.BrandId, x.CreatedUtc });
         builder.HasIndex(x => x.ScheduledUtc, "ix_notification_outbox_scheduled_utc").HasFilter("status = 'Pending'");
-        // Bekleyen hatırlatmaları kayda göre düşürme (randevu iptali / saat değişikliği).
-        builder.HasIndex(x => new { x.BrandId, x.ReferenceId }).HasFilter("status = 'Pending' AND reference_id IS NOT NULL");
+        // Kayda göre: bekleyen hatırlatmaları düşürme ve randevunun ulaşmayan mesajı (T-177).
+        builder.HasIndex(x => new { x.BrandId, x.ReferenceId }).HasFilter("reference_id IS NOT NULL");
         // Teslim durumu sorgulanan WhatsApp mesajları (PollWhatsAppDeliveries; T-176).
         builder.HasIndex(x => x.ScheduledUtc)
             .HasFilter("status = 'Sent' AND channel_used = 'WhatsApp' AND delivered_utc IS NULL")

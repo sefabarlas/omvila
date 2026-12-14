@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -39,7 +40,7 @@ internal static partial class MeAuthEndpoints
         auth.MapPost("/logout", LogoutAsync).WithName("meLogout").RequireAuthenticated(Audiences.Me);
     }
 
-    private static async Task<IResult> RequestOtpAsync(MeOtpRequest body, OtpService otp, CancellationToken ct)
+    private static async Task<IResult> RequestOtpAsync(MeOtpRequest body, OtpService otp, MessageChannels channels, CancellationToken ct)
     {
         // Giriş SMS koduyla yapılır: yalnız cep telefonu.
         if (string.IsNullOrWhiteSpace(body.Phone))
@@ -54,7 +55,7 @@ internal static partial class MeAuthEndpoints
 
         var issued = await otp.RequestAsync(phone, OtpPurpose.CustomerLogin, ct);
         return issued.ToHttp(i => TypedResults.Json(
-            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked), statusCode: StatusCodes.Status202Accepted));
+            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked, channels.CodeChannel, channels.CodeSmsFallback), statusCode: StatusCodes.Status202Accepted));
     }
 
     private static async Task<IResult> VerifyOtpAsync(

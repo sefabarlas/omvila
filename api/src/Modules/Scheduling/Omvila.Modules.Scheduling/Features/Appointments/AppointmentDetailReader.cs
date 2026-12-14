@@ -1,3 +1,4 @@
+using Omvila.Modules.Scheduling.Features.Approvals;
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
@@ -16,7 +17,7 @@ namespace Omvila.Modules.Scheduling.Features.Appointments;
 /// dilimlerden türetilir (T-50); "İşletmeye bildirim gönderildi" <see cref="AppointmentStaffNotification"/> satırından.
 /// </summary>
 internal sealed class AppointmentDetailReader(
-    SchedulingDbContext db, ITenantQueries tenants, ICustomerDirectory customers, IAppointmentPayments payments, IClock clock)
+    SchedulingDbContext db, ITenantQueries tenants, ICustomerDirectory customers, IAppointmentPayments payments, UndeliveredMessages undelivered, IClock clock)
 {
     /// <summary>Randevu (kalemler ve dilimlerle, izlenen). Başka marka RLS ile görünmez.</summary>
     public Task<Appointment?> LoadAsync(Guid appointmentId, CancellationToken ct) =>
@@ -60,7 +61,8 @@ internal sealed class AppointmentDetailReader(
             appointment.CompletedUtc,
             access.HasPaymentView ? await PaymentsAsync(brandId, appointment, staff, ct) : null,
             History(appointment, await StaffNotifiedAsync(appointment.Id, ct)),
-            appointment.Version.ToString(CultureInfo.InvariantCulture));
+            appointment.Version.ToString(CultureInfo.InvariantCulture),
+            (await undelivered.GetAsync(brandId, [appointment], ct)).GetValueOrDefault(appointment.Id));
     }
 
     private async Task<IReadOnlyList<PaymentView>> PaymentsAsync(

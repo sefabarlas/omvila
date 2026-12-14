@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -43,7 +44,7 @@ internal static partial class PublicOtpEndpoints
         AccessTokenIssuer tokens,
         IPublicBookingQueries booking,
         ICustomerDirectory customers,
-        CancellationToken ct)
+        MessageChannels channels, CancellationToken ct)
     {
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
         PhoneNumber? phone = null;
@@ -80,7 +81,7 @@ internal static partial class PublicOtpEndpoints
 
         var issued = await otp.RequestAsync(phone!, OtpPurpose.PublicBooking, scope.BranchId, ct);
         return issued.ToHttp(i => TypedResults.Ok(new PublicOtpRequestResult(
-            "CodeSent", Challenge: new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked))));
+            "CodeSent", Challenge: new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked, channels.CodeChannel, channels.CodeSmsFallback))));
     }
 
     private static async Task<IResult> VerifyAsync(

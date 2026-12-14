@@ -167,6 +167,7 @@ public static class InfrastructureServiceCollectionExtensions
                 .ValidateOnStart();
         }
 
+        services.AddSingleton<MessageChannels>();
         services.AddHttpClient(VerimorWhatsAppSender.HttpClientName);
         services.AddScoped<IWhatsAppSender>(sp => new MeteredWhatsAppSender(
             sp.GetRequiredService<IOptions<WhatsAppOptions>>().Value.Provider switch
