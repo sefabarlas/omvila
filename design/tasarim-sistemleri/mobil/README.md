@@ -61,14 +61,14 @@ Plus Jakarta Sans, mobil ölçekte:
 1. **Hizmet:** bir veya birden fazla hizmet seçilir. Toplam süre ve tutar alt çubukta görünür.
 2. **Personel:** ilk seçenek "Fark etmez" (en erken uygun saat).
 3. **Saat:** gün şeridi ve saat ızgarası.
-4. **Onay:** özet, telefon numarası, SMS doğrulama kodu ve gerekiyorsa kapora. Kapora istenirse randevu oluşunca havale ekranı açılır: alıcı, IBAN, tutar ve açıklama kodu kopyalanabilir; kalan süre gösterilir. Uygulamada ödeme alınmaz.
+4. **Onay:** özet, telefon numarası, doğrulama kodu ve gerekiyorsa kapora. Kapora istenirse randevu oluşunca havale ekranı açılır: alıcı, IBAN, tutar ve açıklama kodu kopyalanabilir; kalan süre gösterilir. Uygulamada ödeme alınmaz.
 
 ## Yazım (mobil)
 
 Marka Sistemi'ndeki ses ve ton geçerlidir. Mobilde ayrıca:
 
 - Hitap "siz". Bildirimler kısa ve eyleme dönüktür: "Yarın 14:30'da Kuaför Defne'de randevunuz var."
-- Hatırlatmalar SMS, bildirim ve e-posta ile gider. WhatsApp ilk sürümde yoktur ve metinlerde anılmaz.
+- Canlıya WhatsApp ile çıkılır: randevu, kapora ve doğrulama kodu mesajları WhatsApp'tan gider. SMS kapalı yedektir. Düğme ve başlıklar kanal anmaz, kanal yalnız açıklama satırında yazılır. Uygulama bildirimi açıksa randevu mesajı önce bildirimle gider, ulaşmazsa WhatsApp'tan; kapora mesajında ve doğrulama kodunda bildirim denenmez.
 - Müşteri uygulamasında salon keşfi (pazaryeri) yol haritasındadır. Sekme, boş durum ya da tanıtım metninde mevcut bir özellik gibi anlatılmaz.
 - Durum adları panelle aynıdır: Onay bekliyor, Kapora bekleniyor, Onaylandı, Geldi, Tamamlandı, Gelmedi, İptal.
 
@@ -85,20 +85,20 @@ Lucide çizgi ikonları (Flutter'da `lucide_icons`). Sekme çubuğunda 24, liste
 
 Bu bölüm `omvila-teknik-kurallar-ve-kisitlar.md` ile hizalanmıştır; panel sistemindeki aynı başlıklı bölümle birlikte okunur.
 
-- **Randevu mesajları kapatılamaz.** Onay, hatırlatma ve değişiklik işlem mesajıdır; müşteriye kanal anahtarı gösterilmez. Uygulama bildirimi açıksa önce bildirim gider, ulaşmazsa SMS. Müşteri yalnızca salon bazında **kampanya** iznini açıp kapatır.
+- **Randevu mesajları kapatılamaz.** Onay, hatırlatma ve değişiklik işlem mesajıdır; müşteriye kanal anahtarı gösterilmez. Uygulama bildirimi açıksa önce bildirim gider, ulaşmazsa WhatsApp. Müşteri yalnızca salon bazında **kampanya** iznini açıp kapatır.
 - **Müşteri iptali sebep ister** (zorunlu alan). İptal ve erteleme süreleri ayrı ayarlardır; sınırın altında buton yerine "salonu arayın" gösterilir.
 - **Değerlendirme:** yalnızca tamamlanan randevu, bir kez; puan, isteğe bağlı yorum ve personel. Ek etiket (ör. "Neler iyiydi?") veri modelinde yok, kullanılmaz.
 - **Bekleme listesi teklifi** 15 dakika tutulur.
 - **Ödemeler** müşteride salt okunurdur. Kapora yalnızca havale ile gönderilir; durumları "Salon onayı bekleniyor", "Alındı", "Salon iade etti". "Havaleyi yaptım" yalnızca salona bildirimdir, onay salonun işaretidir.
 - **Kişisel veri:** sağlık verisi için alan veya örnek metin kullanılmaz.
-- **Sistem durumları** (Müşteri uygulaması ve rezervasyon tuvallerinde "Durum desenleri"): saat az önce doldu, SMS kodu deneme sınırı, online randevu kapalı (abonelik salt okunur), bağlantı geçersiz / randevu bulunamadı, bağlantı yok.
+- **Sistem durumları** (Müşteri uygulaması ve rezervasyon tuvallerinde "Durum desenleri"): saat az önce doldu, kod deneme sınırı, online randevu kapalı (abonelik salt okunur), bağlantı geçersiz / randevu bulunamadı, bağlantı yok.
 - **İşletme uygulaması:** bekleme dilimli hizmetlerde takvim bloğunun içinde taralı "Bekleme · müsait" şeridi; randevu "Tamamla ve ödeme al" alt sayfasıyla kapanır; yeni randevuda tekrar seçeneği.
 
 ## Erişilebilirlik ve yeni desenler (son kontrol)
 - **`metin-vurgu`** yeni token: `zemin-vurgu-yumusak` üzerindeki metin ve ikon için. Açık temada `mercan-800`, koyu temada `mercan-300` (iki temada da 4.5:1 üstü). `mercan-800`'ü doğrudan kullanmayın; koyu temada okunmuyordu.
 - **Dokunma alanı:** `om-btn-sm` ve `om-chip` 36px görünür ama 44px dokunma alanı alır (dikeyde 4px görünmez genişleme). Flutter'da `MaterialTapTargetSize.padded` ile aynı sonuç.
 - **Yeni ikonlar:** `bell-off`, `bell-ring`, `qr-code`, `code`, `globe`, `send`, `sparkles`.
-- **Bildirim izni önce kendi ekranımızla istenir:** sistem istemi yalnızca "Bildirimlere izin ver"e basınca açılır. "Şimdi değil" ana ekranda kapatılabilir bir bilgi şeridi bırakır (müşteride: hatırlatmalar SMS ile gelir; işletmede: onay bekleyen talepler kaçabilir).
+- **Bildirim izni önce kendi ekranımızla istenir:** sistem istemi yalnızca "Bildirimlere izin ver"e basınca açılır. "Şimdi değil" ana ekranda kapatılabilir bir bilgi şeridi bırakır (müşteride: hatırlatmalar WhatsApp'tan gelir; işletmede: onay bekleyen talepler kaçabilir).
 - **Bekleme listesi teklifi:** büyük geri sayım (`blok-vurgu`), "Randevuyu al" birincil, "Bu saat olmaz" ikincil. Süre dolunca ayrı ekran; kişi listede kalır.
 - **Saat değiştirme** iptalden ayrı bir sınırla çalışır (örnekte 12 saat). Sınır geçtiyse alt sayfa "Salonu ara" önerir; kapora yeni saate aktarılır.
 - Devre dışı metin (`metin-devre-disi`) kontrast şartından muaftır; devre dışı kontrolün yanında nedenini yazın.
