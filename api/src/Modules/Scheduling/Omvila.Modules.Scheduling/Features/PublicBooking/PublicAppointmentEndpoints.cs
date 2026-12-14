@@ -6,6 +6,7 @@ using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Idempotency;
 using Omvila.Infrastructure.Security;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Scheduling.Domain;
@@ -74,6 +75,7 @@ internal static class PublicAppointmentEndpoints
         IPublicBookingQueries booking,
         ITenantQueries tenants,
         IBrandBankAccounts bankAccounts,
+        MessageChannels channels,
         IClock clock,
         CancellationToken ct)
     {
@@ -102,7 +104,8 @@ internal static class PublicAppointmentEndpoints
         var staff = await PublicAvailabilityEndpoints.PublicNamesAsync(tenants, scope.BrandId, staffIds, ct);
         var account = appointment.DisplayStatus == DisplayStatus.DepositPending ? await bankAccounts.GetActiveAsync(scope.BrandId, ct) : null;
         var view = PublicAppointmentMapper.Map(
-            appointment, accessCode!.Code, booking.AppointmentPageUrl(accessCode.Code), card!, settings!, staff, account, clock.GetCurrentInstant());
+            appointment, accessCode!.Code, booking.AppointmentPageUrl(accessCode.Code), card!, settings!, staff, account, clock.GetCurrentInstant()) with
+        { MessageChannels = channels };
         http.Response.Headers.ETag = ETagVersion.Format(appointment.Version);
         return TypedResults.Created($"/api/v1/public/appointments/{accessCode.Code}", view);
     }
