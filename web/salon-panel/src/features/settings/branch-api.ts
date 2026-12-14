@@ -10,6 +10,7 @@ import type { WeeklyHours } from './hours';
 
 export type Branch = components['schemas']['Branch'];
 export type BranchCreate = components['schemas']['BranchCreate'];
+export type BranchUpdate = components['schemas']['BranchUpdate'];
 export type WorkingHoursOverrideCreate = components['schemas']['WorkingHoursOverrideCreate'];
 export type SlotInterval = NonNullable<Branch['slotIntervalMinutes']>;
 
@@ -48,21 +49,22 @@ export function overridesQuery(api: Api, branchId: string, from: string) {
 export interface BranchSaveInput {
   branchId: string;
   hours: { version: string; body: WeeklyHours };
-  /** Yalnız değiştiyse: şubenin randevu saat aralığı (null = marka ayarı). */
-  slot?: { version: string; value: SlotInterval | null };
+  /** Yalnız değişen şube alanları (şube bilgileri, randevu saat aralığı); boşsa gönderilmez. */
+  branch?: { version: string; body: BranchUpdate };
   /** Yalnız değiştiyse: şubeler arası geçiş süresi (marka ayarı). */
   transfer?: { settings: BrandSettings; value: number };
 }
 
 /**
- * "Değişiklikleri kaydet" (AyarlarSube): haftalık saatler, gerekiyorsa şubenin saat aralığı ve marka geçiş süresi.
+ * "Değişiklikleri kaydet" (AyarlarSube): haftalık saatler, gerekiyorsa şube bilgileri ile saat aralığı ve marka geçiş
+ * süresi.
  * Her biri kendi sürümüyle (If-Match) sırayla kaydedilir; biri başarısız olursa sonrakiler gönderilmez.
  */
 export function useSaveBranchSettings() {
   const api = useApi();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async ({ branchId, hours, slot, transfer }: BranchSaveInput) => {
+    mutationFn: async ({ branchId, hours, branch: patch, transfer }: BranchSaveInput) => {
       const savedHours = await unwrap(
         api.PUT('/api/v1/manage/branches/{branchId}/working-hours', {
           params: { path: { branchId }, header: ifMatch(hours.version) },
@@ -71,14 +73,19 @@ export function useSaveBranchSettings() {
       );
       queryClient.setQueryData(queryKeys.workingHours(branchId), savedHours);
 
-      if (slot) {
-        const branch = await unwrap(
+      let branch: Branch | undefined;
+      if (patch) {
+        branch = await unwrap(
           api.PATCH('/api/v1/manage/branches/{branchId}', {
-            params: { path: { branchId }, header: ifMatch(slot.version) },
-            body: { slotIntervalMinutes: slot.value },
+            params: { path: { branchId }, header: ifMatch(patch.version) },
+            body: patch.body,
           }),
         );
         queryClient.setQueryData(queryKeys.branch(branchId), branch);
+        // Şube adı kenar menüdeki seçicide ve oturum özetinde de görünür.
+        if (patch.body.name !== undefined) {
+          await queryClient.invalidateQueries({ queryKey: queryKeys.session() });
+        }
       }
 
       if (transfer) {
@@ -92,6 +99,8 @@ export function useSaveBranchSettings() {
         );
         queryClient.setQueryData(queryKeys.brandSettings(), settings);
       }
+
+      return branch;
     },
     // Kurulumun "çalışma saatleri" adımı saatler kaydedilince tamamlanır.
     onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.onboarding() }),
