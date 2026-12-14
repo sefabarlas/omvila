@@ -7,7 +7,7 @@ import { customerIds } from '../../test/fake-customers';
 import { renderApp } from '../../test/render-app';
 
 // Kural: acik-sorular.md T-176 (8) (a), (b), (f), (g); T-177: canlıya WhatsApp açık, SMS kapalı çıkılır. Metinler açık
-// kanala göre yazılır, yalnız SMS'le giden işler (elle SMS, davet SMS'i, değerlendirme daveti, sıra yaklaştı) vaat edilmez.
+// kanala göre yazılır, yalnız SMS'le giden işler (elle SMS, davet SMS'i, sıra yaklaştı) vaat edilmez.
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -30,14 +30,21 @@ async function openDeposit(options: FakeApiOptions) {
 }
 
 describe('Bildirimler ve SMS: kanal durumu', () => {
-  it('SMS kapalı: WhatsApp kartı "Açık", anahtar yok; davet gönderilmiyor; SMS şablonları sonra kullanılır', async () => {
+  it('SMS kapalı: WhatsApp kartı "Açık", anahtar yok; sıra yaklaştı gönderilmiyor; davet bildirimle; SMS şablonları sonra kullanılır', async () => {
     renderApp('/ayarlar/bildirimler', { session: launch });
     expect(await screen.findByRole('heading', { name: 'WhatsApp' })).toBeTruthy();
     expect(screen.getByText('Açık')).toBeTruthy();
     expect(screen.getByText(/SMS açılana kadar kapatılamaz\.$/)).toBeTruthy();
     expect(screen.queryByRole('switch', { name: /WhatsApp/ })).toBeNull();
-    expect(screen.queryByRole('switch', { name: 'Değerlendirme daveti' })).toBeNull();
-    expect(screen.getAllByText('Gönderilmiyor')).toHaveLength(2);
+    expect(screen.getByText('Sıra yaklaştı')).toBeTruthy();
+    expect(screen.getByText('Gönderilmiyor')).toBeTruthy();
+    // Kural: T-177 (b), ürün sahibi kararı 14.12.2026: davet yalnız push ile gider, anahtar durur.
+    expect(screen.getByRole('switch', { name: 'Değerlendirme daveti' })).toBeTruthy();
+    expect(
+      screen.getByText(
+        'Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider.',
+      ),
+    ).toBeTruthy();
     expect(screen.getByText(/önce bildirim gider, ulaşmazsa WhatsApp\.$/)).toBeTruthy();
     expect(
       screen.getByText(
@@ -52,24 +59,22 @@ describe('Bildirimler ve SMS: kanal durumu', () => {
     expect(within(sender).getByText('SMS açılınca kullanılır')).toBeTruthy();
   });
 
-  it('SMS kapalıyken kaydet, görünmeyen davet ayarını değiştirmez', async () => {
+  it('SMS kapalıyken davet kapatılıp kaydedilir', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/bildirimler', { session: launch, calls });
-    await userEvent.click(
-      await screen.findByRole('button', { name: '2 saat önce hatırlatmasını kaldır' }),
-    );
+    await userEvent.click(await screen.findByRole('switch', { name: 'Değerlendirme daveti' }));
     await userEvent.click(screen.getByRole('button', { name: 'Değişiklikleri kaydet' }));
     await waitFor(() => {
       expect(calls['/api/v1/manage/brand/notification-settings']?.[0]).toMatchObject({
-        reviewInviteEnabled: true,
+        reviewInviteEnabled: false,
       });
     });
   });
 
-  it('SMS de açık: ulaşmayan mesaj SMS ile gider, davet anahtarı geri gelir', async () => {
+  it('SMS de açık: ulaşmayan mesaj SMS ile gider, davet her müşteriye gider', async () => {
     renderApp('/ayarlar/bildirimler', { session: both });
     expect(await screen.findByText(/WhatsApp'a ulaşmayan mesaj SMS ile gider\.$/)).toBeTruthy();
-    expect(screen.getByRole('switch', { name: 'Değerlendirme daveti' })).toBeTruthy();
+    expect(screen.getByText('Randevu tamamlandığında müşteriye gönderilir.')).toBeTruthy();
     expect(screen.getByText('SMS · 120 WhatsApp · 1.904 bildirim')).toBeTruthy();
     expect(screen.getByText('Kontör biterse WhatsApp mesajı ve SMS gönderilmez.')).toBeTruthy();
   });
