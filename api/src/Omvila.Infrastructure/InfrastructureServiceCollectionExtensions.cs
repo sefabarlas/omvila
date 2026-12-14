@@ -23,6 +23,7 @@ using Omvila.Infrastructure.Retention;
 using Omvila.Infrastructure.Security;
 using Omvila.Infrastructure.Push;
 using Omvila.Infrastructure.Sms;
+using Omvila.Infrastructure.WhatsApp;
 
 namespace Omvila.Infrastructure;
 
@@ -44,6 +45,7 @@ public static class InfrastructureServiceCollectionExtensions
             options.SerializerOptions.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
         });
         AddMessagingProviders(services, configuration);
+        AddWhatsAppProvider(services, configuration);
 
         // Veri kaynağı ilk kullanımda kurulur: OpenAPI belge üretimi gibi veritabanısız çalıştırmalar etkilenmez.
         // Bağlantılar bu veri kaynağından açılır ve DbContext'lere verilir: NodaTime eşlemesi burada da açık olmalı.
@@ -147,6 +149,32 @@ public static class InfrastructureServiceCollectionExtensions
                 .ValidateOnStart();
             services.AddKeyedSingleton<ISmsDeliveryReportVerifier, VerimorSmsDeliveryReportVerifier>(VerimorSmsDeliveryReportVerifier.ProviderCode);
         }
+    }
+
+    // WhatsApp sağlayıcısı (T-176): boş → kapalı; Fake ortam izniyle; Verimor seçiliyse anahtar ortamdan gelmeli, eksikse açılış durur.
+    private static void AddWhatsAppProvider(IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddSingleton<IValidateOptions<WhatsAppOptions>, FakeProviderOptionsValidator>();
+        services.AddOptions<WhatsAppOptions>()
+            .Bind(configuration.GetSection(WhatsAppOptions.Section))
+            .Validate(o => o.IsValid(), "WhatsApp:Provider geçersiz (boş, Fake veya Verimor).")
+            .ValidateOnStart();
+        var verimor = services.AddOptions<VerimorWhatsAppProviderOptions>().Bind(configuration.GetSection(VerimorWhatsAppProviderOptions.Section));
+        if (string.Equals(configuration[$"{WhatsAppOptions.Section}:{nameof(WhatsAppOptions.Provider)}"], WhatsAppOptions.VerimorProvider, StringComparison.Ordinal))
+        {
+            verimor
+                .Validate(o => o.IsValid(), "Verimor WhatsApp anahtarı eksik (WhatsApp__Providers__verimor__ApiKey ortam değişkeni).")
+                .ValidateOnStart();
+        }
+
+        services.AddHttpClient(VerimorWhatsAppSender.HttpClientName);
+        services.AddScoped<IWhatsAppSender>(sp => new MeteredWhatsAppSender(
+            sp.GetRequiredService<IOptions<WhatsAppOptions>>().Value.Provider switch
+            {
+                WhatsAppOptions.FakeProvider => ActivatorUtilities.CreateInstance<FakeWhatsAppSender>(sp),
+                WhatsAppOptions.VerimorProvider => ActivatorUtilities.CreateInstance<VerimorWhatsAppSender>(sp),
+                _ => new DisabledWhatsAppSender(),
+            }));
     }
 
     // Sağlayıcı seçimi (T-03): Fake (ortam izni FakeProviderOptionsValidator'da) veya Verimor.

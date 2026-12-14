@@ -1,0 +1,147 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Omvila.Infrastructure.WhatsApp;
+
+namespace Omvila.Infrastructure.Tests;
+
+// Kural: T-176, T-177 Verimor WhatsApp adaptörü — hizmet şablonu /utility, doğrulama kodu /otp; anahtar başlıkta; 422 kalıcı,
+// 401, 403, 429, 5xx ve ağ hatası geçici. Telefon, değişken ve anahtar günlüğe yazılmaz. Testler ağa çıkmaz.
+public sealed class VerimorWhatsAppSenderTests
+{
+    private const string ApiKey = "unit-api-key";
+
+    private const string MessageId = "0199a5e0-0000-7000-8000-000000000001";
+
+    private static readonly WhatsAppMessage Utility = new(
+        "+905321234567", "kapora_gelmedi_iptal", ["Kuaför Defne", "Sal 25 Kas 14:30", "150"], "Randevunuz iptal edildi.");
+
+    private static readonly WhatsAppMessage Code = new("+905321234567", "giris_kodu", ["482931"], "Doğrulama kodunuz: 482931", IsOneTimeCode: true);
+
+    [Fact]
+    public async Task Utility_SendsExpectedRequest_AndReturnsProviderId()
+    {
+        var handler = new StubHandler(HttpStatusCode.Accepted, $$"""{"id":"{{MessageId}}","status":"pending"}""");
+
+        var (result, logs) = await SendAsync(handler, Utility);
+
+        result.ShouldBe(new WhatsAppSendResult(WhatsAppSendStatus.Accepted, MessageId));
+        handler.Request!.RequestUri!.ToString().ShouldBe("https://wapi.verimor.com.tr/v1/messages/utility");
+        handler.Request.Method.ShouldBe(HttpMethod.Post);
+        handler.ApiKey.ShouldBe(ApiKey);
+        handler.ContentType.ShouldBe("application/json; charset=utf-8");
+        using var json = JsonDocument.Parse(handler.Body!);
+        var root = json.RootElement;
+        root.GetProperty("to").GetString().ShouldBe("905321234567");
+        root.GetProperty("template_name").GetString().ShouldBe("kapora_gelmedi_iptal");
+        root.GetProperty("language").GetString().ShouldBe("tr");
+        root.GetProperty("parameters").EnumerateArray().Select(p => p.GetString()).ShouldBe(Utility.Parameters);
+        logs.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task OneTimeCode_UsesOtpEndpoint()
+    {
+        var handler = new StubHandler(HttpStatusCode.Accepted, $$"""{"id":"{{MessageId}}","status":"pending"}""");
+
+        await SendAsync(handler, Code);
+
+        handler.Request!.RequestUri!.ToString().ShouldBe("https://wapi.verimor.com.tr/v1/messages/otp");
+        using var json = JsonDocument.Parse(handler.Body!);
+        json.RootElement.GetProperty("parameters").EnumerateArray().ShouldHaveSingleItem().GetString().ShouldBe("482931");
+    }
+
+    [Fact]
+    public async Task AcceptedWithoutReadableId_IsStillAccepted()
+    {
+        var (result, _) = await SendAsync(new StubHandler(HttpStatusCode.Accepted, "ok"), Utility);
+
+        result.ShouldBe(new WhatsAppSendResult(WhatsAppSendStatus.Accepted));
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.UnprocessableEntity, "{\"detail\":\"[132000] Şablon parametre sayısı uyuşmuyor\"}", WhatsAppSendStatus.Rejected, "whatsapp_422_132000")]
+    [InlineData(HttpStatusCode.UnprocessableEntity, "{}", WhatsAppSendStatus.Rejected, "whatsapp_422")]
+    [InlineData(HttpStatusCode.Unauthorized, "{\"detail\":\"Invalid or inactive API key\"}", WhatsAppSendStatus.Failed, "whatsapp_401")]
+    [InlineData(HttpStatusCode.Forbidden, "{\"detail\":\"Pazarlama şablonları harici API'den gönderilemez.\"}", WhatsAppSendStatus.Failed, "whatsapp_403")]
+    [InlineData(HttpStatusCode.TooManyRequests, "{\"error\":\"Rate limit exceeded: 60 per 1 minute\"}", WhatsAppSendStatus.Failed, "whatsapp_429")]
+    [InlineData(HttpStatusCode.BadGateway, "<html></html>", WhatsAppSendStatus.Failed, "whatsapp_502")]
+    public async Task ProviderErrors_AreClassified(HttpStatusCode status, string body, WhatsAppSendStatus expected, string reason)
+    {
+        var (result, logs) = await SendAsync(new StubHandler(status, body), Utility);
+
+        result.ShouldBe(new WhatsAppSendResult(expected, FailureReason: reason));
+        logs.ShouldHaveSingleItem();
+    }
+
+    [Fact]
+    public async Task NetworkError_IsRetryable()
+    {
+        var (result, _) = await SendAsync(new ThrowingHandler(), Utility);
+
+        result.ShouldBe(new WhatsAppSendResult(WhatsAppSendStatus.Failed, FailureReason: "whatsapp_unreachable"));
+    }
+
+    [Fact]
+    public async Task Logs_ContainNoPhoneCodeOrKey()
+    {
+        var (_, logs) = await SendAsync(new StubHandler(HttpStatusCode.UnprocessableEntity, "{\"detail\":\"905321234567 için 482931\"}"), Code);
+
+        logs.ShouldHaveSingleItem();
+        logs.ShouldAllBe(line => !line.Contains("5321234567") && !line.Contains("482931") && !line.Contains(ApiKey));
+    }
+
+    private static async Task<(WhatsAppSendResult Result, List<string> Logs)> SendAsync(HttpMessageHandler handler, WhatsAppMessage message)
+    {
+        var logger = new CapturingLogger();
+        var sender = new VerimorWhatsAppSender(
+            new StubHttpClientFactory(handler), Options.Create(new VerimorWhatsAppProviderOptions { ApiKey = ApiKey }), logger);
+        return (await sender.SendAsync(message, TestContext.Current.CancellationToken), logger.Lines);
+    }
+
+    private sealed class StubHandler(HttpStatusCode status, string body) : HttpMessageHandler
+    {
+        public HttpRequestMessage? Request { get; private set; }
+
+        public string? Body { get; private set; }
+
+        public string? ApiKey { get; private set; }
+
+        public string? ContentType { get; private set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Request = request;
+            ApiKey = request.Headers.TryGetValues(VerimorWhatsAppSender.ApiKeyHeader, out var keys) ? keys.Single() : null;
+            Body = await request.Content!.ReadAsStringAsync(cancellationToken);
+            ContentType = request.Content.Headers.ContentType?.ToString();
+            return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
+        }
+    }
+
+    private sealed class ThrowingHandler : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            throw new HttpRequestException("connection refused");
+    }
+
+    private sealed class StubHttpClientFactory(HttpMessageHandler handler) : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);
+    }
+
+    private sealed class CapturingLogger : ILogger<VerimorWhatsAppSender>
+    {
+        public List<string> Lines { get; } = [];
+
+        public IDisposable? BeginScope<TState>(TState state)
+            where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+            Lines.Add(formatter(state, exception));
+    }
+}
