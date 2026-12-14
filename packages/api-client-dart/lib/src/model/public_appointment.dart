@@ -9,6 +9,7 @@ import 'package:omvila_api/src/model/money.dart';
 import 'package:omvila_api/src/model/appointment_status.dart';
 import 'package:omvila_api/src/model/public_appointment_items_inner.dart';
 import 'package:omvila_api/src/model/loyalty_card_progress.dart';
+import 'package:omvila_api/src/model/message_channels.dart';
 import 'package:omvila_api/src/model/public_appointment_cancellation.dart';
 import 'package:omvila_api/src/model/public_appointment_deposit.dart';
 import 'package:omvila_api/src/model/display_status.dart';
@@ -42,6 +43,8 @@ class PublicAppointment {
     required  this.status,
 
     required  this.displayStatus,
+
+     this.messageChannels,
 
     required  this.brand,
 
@@ -150,6 +153,18 @@ class PublicAppointment {
 
 
   final DisplayStatus displayStatus;
+
+
+
+  @JsonKey(
+    
+    name: r'messageChannels',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MessageChannels? messageChannels;
 
 
 
@@ -369,6 +384,7 @@ class PublicAppointment {
       other.manageUrl == manageUrl &&
       other.status == status &&
       other.displayStatus == displayStatus &&
+      other.messageChannels == messageChannels &&
       other.brand == brand &&
       other.branch == branch &&
       other.startUtc == startUtc &&
@@ -395,6 +411,7 @@ class PublicAppointment {
         manageUrl.hashCode +
         status.hashCode +
         displayStatus.hashCode +
+        messageChannels.hashCode +
         brand.hashCode +
         branch.hashCode +
         startUtc.hashCode +
