@@ -30,13 +30,13 @@ Renkler yalnızca semantik tokenlarla verilir; koyu tema `data-theme="dark"` ile
 - **Abonelik (salonun OMVILA'ya ödemesi):** kartla otomatik çekim ya da havale/EFT. Havale açıklamasında abonelik kodu (ABN-…) yazılır; platform panelinde banka hareketiyle eşleştirilir.
 - **Prim:** randevu Completed olduğunda doğar.
 - **Gizlilik:** telefon maskesi yalnızca Personel rolünde; doğum tarihi yerine yalnızca doğum yılı; not alanlarında sağlık bilgisi yazılmaz.
-- **Giriş:** salon tarafında yalnızca telefon + SMS kodu.
+- **Giriş:** salon tarafında yalnızca telefon + doğrulama kodu (WhatsApp veya SMS).
 
 **Söz verme sınırları**
 
 - OMVILA ödeme almaz ve uygulamada kartla ödeme yoktur. Kaporayı müşteri salonun IBAN'ına havale eder, salon "Kapora geldi" ile işaretler; iadeyi salon yapar.
 - Uygulamada salon keşfi yoktur; müşteri salonu bağlantı veya QR ile ekler.
-- Kanallar SMS, push, e-posta ve WhatsApp. WhatsApp yalnız randevu ve kapora bildirimleri içindir (Meta onaylı şablon, gönderilemezse SMS); kampanya yoktur, doğrulama kodu SMS'tir (12 Aralık 2026).
+- Kanallar SMS, push, e-posta ve WhatsApp. WhatsApp yalnız randevu ve kapora bildirimleri ile doğrulama kodu içindir (Meta onaylı şablon); kampanya yoktur. Canlıya WhatsApp ile çıkılır, SMS kapalı yedektir; açıldığında WhatsApp'ın ulaşamadığı mesaj SMS ile gider (14 Aralık 2026).
 - Sağlık verisi tutulmaz.
 
 ## Yüzey bazında akışlar
@@ -70,13 +70,13 @@ Listesi olan her ekranın boş hali vardır ve dolu ekranın hemen sağında dur
 | Salt okunur | Panel Takvim, işletme Bugün | Kırmızı şerit; yeni randevu, online rezervasyon ve SMS kapalı, veriler durur |
 | Kapora gelmedi | Müşteri ve rezervasyon durum desenleri | Havale süresi dolunca randevu iptal; havale yapıldıysa salonu arama önerisi |
 | Yeni müşteri | İşletme Müşteri kartı | Geçmiş yok, ilk ziyaret öne çıkar |
-| Hesap silme | Müşteri İzinlerim | Yaklaşan randevular iptal edilir; SMS koduyla onay |
+| Hesap silme | Müşteri İzinlerim | Yaklaşan randevular iptal edilir; doğrulama koduyla onay |
 
 Genel hata desenleri (çevrimdışı, 404/403, aynı anda düzenleme çakışması, saat dolu, kod deneme sınırı, abonelik durumları) her tuvalin "Durum desenleri" panosundadır.
 
 ## Bildirim içerikleri
 
-Kanal sırası: uygulaması olana önce push, ulaşmazsa SMS. Doğrulama kodu ve kapora mesajları her zaman SMS ile gider.
+Kanal sırası: uygulaması olana önce push, ulaşmazsa WhatsApp, o da ulaşmazsa SMS (SMS açıksa). Doğrulama kodu ve kapora mesajlarında push yoktur: WhatsApp, sonra SMS (14 Aralık 2026).
 
 | Kanal | Kural | Örnekler |
 | --- | --- | --- |
