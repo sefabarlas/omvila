@@ -15,6 +15,10 @@ abstract class _$OtpChallengeResponseCWProxy {
 
   OtpChallengeResponse phoneMasked(String phoneMasked);
 
+  OtpChallengeResponse channel(MessageChannel? channel);
+
+  OtpChallengeResponse smsFallback(bool? smsFallback);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OtpChallengeResponse(...).copyWith.fieldName(value)`.
@@ -28,6 +32,8 @@ abstract class _$OtpChallengeResponseCWProxy {
     int expiresInSeconds,
     int resendAfterSeconds,
     String phoneMasked,
+    MessageChannel? channel,
+    bool? smsFallback,
   });
 }
 
@@ -54,6 +60,14 @@ class _$OtpChallengeResponseCWProxyImpl
   OtpChallengeResponse phoneMasked(String phoneMasked) =>
       call(phoneMasked: phoneMasked);
 
+  @override
+  OtpChallengeResponse channel(MessageChannel? channel) =>
+      call(channel: channel);
+
+  @override
+  OtpChallengeResponse smsFallback(bool? smsFallback) =>
+      call(smsFallback: smsFallback);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OtpChallengeResponse(...).copyWith.fieldName(value)`.
@@ -68,6 +82,8 @@ class _$OtpChallengeResponseCWProxyImpl
     Object? expiresInSeconds = const $CopyWithPlaceholder(),
     Object? resendAfterSeconds = const $CopyWithPlaceholder(),
     Object? phoneMasked = const $CopyWithPlaceholder(),
+    Object? channel = const $CopyWithPlaceholder(),
+    Object? smsFallback = const $CopyWithPlaceholder(),
   }) {
     return OtpChallengeResponse(
       otpId: otpId == const $CopyWithPlaceholder() || otpId == null
@@ -91,6 +107,14 @@ class _$OtpChallengeResponseCWProxyImpl
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String,
+      channel: channel == const $CopyWithPlaceholder()
+          ? _value.channel
+          // ignore: cast_nullable_to_non_nullable
+          : channel as MessageChannel?,
+      smsFallback: smsFallback == const $CopyWithPlaceholder()
+          ? _value.smsFallback
+          // ignore: cast_nullable_to_non_nullable
+          : smsFallback as bool?,
     );
   }
 }
@@ -130,6 +154,15 @@ OtpChallengeResponse _$OtpChallengeResponseFromJson(
       (v) => (v as num).toInt(),
     ),
     phoneMasked: $checkedConvert('phoneMasked', (v) => v as String),
+    channel: $checkedConvert(
+      'channel',
+      (v) => $enumDecodeNullable(
+        _$MessageChannelEnumMap,
+        v,
+        unknownValue: MessageChannel.unknownDefaultOpenApi,
+      ),
+    ),
+    smsFallback: $checkedConvert('smsFallback', (v) => v as bool?),
   );
   return val;
 });
@@ -141,4 +174,12 @@ Map<String, dynamic> _$OtpChallengeResponseToJson(
   'expiresInSeconds': instance.expiresInSeconds,
   'resendAfterSeconds': instance.resendAfterSeconds,
   'phoneMasked': instance.phoneMasked,
+  'channel': ?_$MessageChannelEnumMap[instance.channel],
+  'smsFallback': ?instance.smsFallback,
+};
+
+const _$MessageChannelEnumMap = {
+  MessageChannel.whatsApp: 'WhatsApp',
+  MessageChannel.sms: 'Sms',
+  MessageChannel.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

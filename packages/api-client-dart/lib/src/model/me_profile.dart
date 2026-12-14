@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/me_language.dart';
+import 'package:omvila_api/src/model/message_channels.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -34,6 +35,8 @@ class MeProfile {
     required  this.email,
 
     required  this.language,
+
+     this.messageChannels,
 
     required  this.version,
   });
@@ -116,6 +119,18 @@ class MeProfile {
 
 
 
+  @JsonKey(
+    
+    name: r'messageChannels',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MessageChannels? messageChannels;
+
+
+
       /// Kaynak sürümü (ETag ile aynı değer)
   @JsonKey(
     
@@ -139,6 +154,7 @@ class MeProfile {
       other.phone == phone &&
       other.email == email &&
       other.language == language &&
+      other.messageChannels == messageChannels &&
       other.version == version;
 
     @override
@@ -149,6 +165,7 @@ class MeProfile {
         phone.hashCode +
         (email == null ? 0 : email.hashCode) +
         language.hashCode +
+        messageChannels.hashCode +
         version.hashCode;
 
   factory MeProfile.fromJson(Map<String, dynamic> json) => _$MeProfileFromJson(json);

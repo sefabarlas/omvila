@@ -59,7 +59,7 @@ class PendingApprovalList {
 
 
 
-      /// En yakın otomatik iptal anı (\"ilki 1 sa 35 dk içinde iptal olur\"); liste boşsa null
+      /// En yakın otomatik iptal anı (\"ilki 1 sa 35 dk içinde iptal olur\"); liste boşsa veya hiçbir talep otomatik iptal olmayacaksa null
   @JsonKey(
     
     name: r'earliestHoldExpiresUtc',

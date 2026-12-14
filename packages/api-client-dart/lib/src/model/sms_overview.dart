@@ -37,7 +37,7 @@ class SmsOverview {
     required  this.sender,
   });
 
-      /// SMS kontörü bakiyesi
+      /// Mesaj kontörü bakiyesi (SMS parçası veya WhatsApp mesajı başına 1)
           // minimum: 0
   @JsonKey(
     

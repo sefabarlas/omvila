@@ -111,6 +111,7 @@ import 'package:omvila_api/src/model/customer_import_commit_request.dart';
 import 'package:omvila_api/src/model/customer_import_preview.dart';
 import 'package:omvila_api/src/model/customer_import_result.dart';
 import 'package:omvila_api/src/model/customer_import_row_error.dart';
+import 'package:omvila_api/src/model/customer_last_notification.dart';
 import 'package:omvila_api/src/model/customer_loyalty_card.dart';
 import 'package:omvila_api/src/model/customer_loyalty_card_program.dart';
 import 'package:omvila_api/src/model/customer_loyalty_reward.dart';
@@ -236,6 +237,7 @@ import 'package:omvila_api/src/model/me_reschedule_slot_search.dart';
 import 'package:omvila_api/src/model/me_review.dart';
 import 'package:omvila_api/src/model/me_review_create.dart';
 import 'package:omvila_api/src/model/me_save_brand_request.dart';
+import 'package:omvila_api/src/model/message_channels.dart';
 import 'package:omvila_api/src/model/money.dart';
 import 'package:omvila_api/src/model/my_commission_entry.dart';
 import 'package:omvila_api/src/model/my_commission_summary.dart';
@@ -387,6 +389,7 @@ import 'package:omvila_api/src/model/today_commission.dart';
 import 'package:omvila_api/src/model/today_walk_in_summary.dart';
 import 'package:omvila_api/src/model/today_working_interval.dart';
 import 'package:omvila_api/src/model/token_pair.dart';
+import 'package:omvila_api/src/model/undelivered_message.dart';
 import 'package:omvila_api/src/model/unread_notification_count.dart';
 import 'package:omvila_api/src/model/usable_package_item.dart';
 import 'package:omvila_api/src/model/waitlist_entry_view.dart';
@@ -676,6 +679,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return CustomerImportResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerImportRowError':
           return CustomerImportRowError.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'CustomerLastNotification':
+          return CustomerLastNotification.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerLoyaltyCard':
           return CustomerLoyaltyCard.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'CustomerLoyaltyCardProgram':
@@ -977,6 +982,11 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'MembershipRole':
           
           
+        case 'MessageChannel':
+          
+          
+        case 'MessageChannels':
+          return MessageChannels.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Money':
           return Money.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MyCommissionEntry':
@@ -1330,6 +1340,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return TodayWorkingInterval.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TokenPair':
           return TokenPair.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'UndeliveredMessage':
+          return UndeliveredMessage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UnreadNotificationCount':
           return UnreadNotificationCount.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UsablePackageItem':
