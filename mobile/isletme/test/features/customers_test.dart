@@ -661,10 +661,18 @@ void main() {
   });
 
   group('SMS gönder', () {
+    // Kural: T-176 (8): SMS kapalıyken SMS eylemi gösterilmez.
+    testWidgets('SMS kapalıyken düğme yok', (tester) async {
+      await openList(tester);
+      await tester.tap(find.text('Selin Öztürk'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('SMS gönder'), findsNothing);
+    });
+
     testWidgets('şablon seçilir, önizleme ve kontör, gönderilir', (
       tester,
     ) async {
-      final h = await openList(tester);
+      final h = await openList(tester, session: smsOn(ownerSessionJson));
       h.api
         ..reply('GET', '$selinPath/sms', customerSmsOptionsJson())
         ..reply('POST', '$selinPath/sms', {
@@ -701,7 +709,7 @@ void main() {
     });
 
     testWidgets('kontör yetmiyorsa gönder pasif', (tester) async {
-      final h = await openList(tester);
+      final h = await openList(tester, session: smsOn(ownerSessionJson));
       h.api.reply('GET', '$selinPath/sms', customerSmsOptionsJson(balance: 0));
       await tester.tap(find.text('Selin Öztürk'));
       await tester.pumpAndSettle();

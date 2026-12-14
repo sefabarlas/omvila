@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/owner/data/owner_settings_repository.dart';
 import 'package:omvila_isletme/features/owner/presentation/owner_scaffold.dart';
 import 'package:omvila_isletme/shared/choice_sheet.dart';
@@ -79,6 +80,7 @@ class _FormState extends ConsumerState<_Form> {
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
+    final channels = ref.watch(channelsProvider);
     final note = OmvilaYazi.aciklama.copyWith(color: r.metinIkincil);
     return OwnerForm(
       title: 'Bildirimler ve SMS',
@@ -102,7 +104,7 @@ class _FormState extends ConsumerState<_Form> {
                   ),
                   Text(
                     'Her hatırlatma ayrı mesajdır. Uygulama yüklüyse önce '
-                    'bildirim gider, ulaşmazsa SMS.',
+                    'bildirim gider, ulaşmazsa ${channels.names}.',
                     style: note,
                   ),
                   Wrap(
@@ -134,12 +136,23 @@ class _FormState extends ConsumerState<_Form> {
                 ],
               ),
             ),
-            SwitchRow(
-              title: 'Değerlendirme daveti',
-              subtitle: 'Randevu tamamlandığında müşteriye gönderilir.',
-              value: _review,
-              onChanged: (v) => setState(() => _review = v),
-            ),
+            if (channels.smsEnabled)
+              SwitchRow(
+                title: 'Değerlendirme daveti',
+                subtitle: 'Randevu tamamlandığında müşteriye gönderilir.',
+                value: _review,
+                onChanged: (v) => setState(() => _review = v),
+              )
+            else
+              // Davet yalnız SMS ile gider; kayıtlı seçim değişmez.
+              _InfoRow(
+                title: 'Değerlendirme daveti',
+                subtitle:
+                    'Randevu tamamlandığında müşteriye gönderilir. SMS '
+                    'açılana kadar gönderilmez.',
+                trailing: const TagPill('Gönderilmiyor', tone: TagTone.notr),
+                note: note,
+              ),
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk6),
@@ -159,7 +172,7 @@ class _FormState extends ConsumerState<_Form> {
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk6),
-        const SectionHeader('Mesaj şablonları'),
+        const SectionHeader('SMS şablonları'),
         const SizedBox(height: OmvilaBosluk.bosluk2),
         if (s.templates.isEmpty)
           Text('Düzenlenebilen şablon yok.', style: note)
@@ -202,8 +215,55 @@ class _FormState extends ConsumerState<_Form> {
             ],
           ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
-        Text('Şablon metinlerini salon panelinden düzenlersiniz.', style: note),
+        Text(
+          channels.smsEnabled
+              ? 'Şablon metinlerini salon panelinden düzenlersiniz.'
+              : 'SMS açılınca kullanılır. Metinleri salon panelinden '
+                    'düzenlersiniz.',
+          style: note,
+        ),
       ],
     );
   }
+}
+
+/// Anahtarı olmayan ayar satırı: başlık, açıklama ve sağda durum etiketi.
+class _InfoRow extends StatelessWidget {
+  const new({
+    required this.title,
+    required this.subtitle,
+    required this.trailing,
+    required this.note,
+  });
+
+  final String title;
+  final String subtitle;
+  final Widget trailing;
+  final TextStyle note;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(OmvilaBosluk.bosluk4),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: OmvilaBosluk.bosluk3,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: OmvilaYazi.govdeGuclu.copyWith(
+                  color: context.omvilaRenkler.metin,
+                ),
+              ),
+              Text(subtitle, style: note),
+            ],
+          ),
+        ),
+        trailing,
+      ],
+    ),
+  );
 }

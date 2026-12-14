@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/setup/data/rules_repository.dart';
 import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart'
     show PickerField;
@@ -471,7 +472,8 @@ class _DepositFormState extends ConsumerState<_DepositForm> {
             const SectionHeader('Müşteri ne görür?'),
             const SizedBox(height: OmvilaBosluk.bosluk1),
             Text(
-              'Aynı bilgiler SMS ile de gider. Müşteri "Havaleyi yaptım" '
+              'Aynı bilgiler ${ref.watch(channelsProvider).alsoVia} gider. '
+              'Müşteri "Havaleyi yaptım" '
               'derse size bildirim düşer.',
               style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
             ),

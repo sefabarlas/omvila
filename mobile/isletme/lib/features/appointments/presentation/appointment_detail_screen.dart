@@ -5,11 +5,11 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
-import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
 import 'package:omvila_isletme/features/appointments/presentation/checkout_sheet.dart';
+import 'package:omvila_isletme/features/appointments/presentation/contact_customer.dart';
 import 'package:omvila_isletme/features/appointments/presentation/deposit_history.dart';
 import 'package:omvila_isletme/features/appointments/presentation/deposit_refund_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/deposit_sheet.dart';
@@ -316,35 +316,11 @@ class _CustomerCard extends ConsumerStatefulWidget {
 class _CustomerCardState extends ConsumerState<_CustomerCard> {
   bool _busy = false;
 
-  /// Numara yanıtta varsa (customer.phone.view) doğrudan; yoksa
-  /// manageRevealCustomerPhone ile arama anında açılır. Numara gösterilmez.
   Future<void> _contact(PhoneRevealRequestPurposeEnum purpose) async {
     setState(() => _busy = true);
-    final messenger = ScaffoldMessenger.of(context);
-    final customer = widget.appointment.customer;
-    try {
-      final phone =
-          customer.phone ??
-          await ref
-              .read(appointmentActionsProvider)
-              .revealPhone(customer.brandCustomerId, purpose);
-      final scheme = purpose == PhoneRevealRequestPurposeEnum.sms
-          ? 'sms'
-          : 'tel';
-      final opened = await ref
-          .read(externalLauncherProvider)
-          .open(Uri(scheme: scheme, path: phone));
-      if (!opened) {
-        messenger.showSnackBar(
-          const SnackBar(content: Text('Bu cihazda arama açılamadı.')),
-        );
-      }
-    } on ApiProblem catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(errorMessage(e.code))));
-    } finally {
-      if (mounted) {
-        setState(() => _busy = false);
-      }
+    await contactCustomer(context, ref, widget.appointment.customer, purpose);
+    if (mounted) {
+      setState(() => _busy = false);
     }
   }
 
@@ -380,14 +356,16 @@ class _CustomerCardState extends ConsumerState<_CustomerCard> {
                 ? null
                 : () => _contact(PhoneRevealRequestPurposeEnum.call),
           ),
-          const SizedBox(width: OmvilaBosluk.bosluk2),
-          _RoundIconButton(
-            icon: LucideIcons.messageSquare,
-            tooltip: 'SMS',
-            onPressed: _busy
-                ? null
-                : () => _contact(PhoneRevealRequestPurposeEnum.sms),
-          ),
+          if (ref.watch(channelsProvider).smsEnabled) ...[
+            const SizedBox(width: OmvilaBosluk.bosluk2),
+            _RoundIconButton(
+              icon: LucideIcons.messageSquare,
+              tooltip: 'SMS',
+              onPressed: _busy
+                  ? null
+                  : () => _contact(PhoneRevealRequestPurposeEnum.sms),
+            ),
+          ],
         ],
       ),
     );

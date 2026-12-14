@@ -50,7 +50,7 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.cashDayAlreadyClosed: 'Bu gün zaten kapatıldı. Sayfayı yenileyin.',
   ErrorCode.outsideWorkingHours: 'Seçilen saat çalışma saatleri dışında.',
   ErrorCode.staffOnTimeOff: 'Personel bu saatte izinli.',
-  ErrorCode.insufficientCredits: 'SMS kontörünüz az.',
+  ErrorCode.insufficientCredits: 'Mesaj kontörünüz az.',
   ErrorCode.concurrencyConflict: 'Kayıt çakışması. Sayfayı yenileyin.',
   ErrorCode.idempotencyKeyReused: 'İstek tamamlanamadı. Tekrar deneyin.',
   ErrorCode.otpInvalid: 'Kod hatalı.',

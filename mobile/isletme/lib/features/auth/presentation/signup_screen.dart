@@ -269,7 +269,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 const SizedBox(height: OmvilaBosluk.bosluk2),
                 OmvilaButon(
                   etiket: verified == null
-                      ? 'SMS kodu gönder'
+                      ? 'Doğrulama kodu gönder'
                       : 'İşletmeyi oluştur',
                   boyut: OmvilaButonBoyutu.lg,
                   tamGenislik: true,

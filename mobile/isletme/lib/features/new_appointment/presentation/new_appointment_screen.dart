@@ -602,12 +602,12 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
             thumbIcon: switchThumbIcon,
             onChanged: withDeposit ? null : (v) => setState(() => _notify = v),
             title: Text(
-              'Müşteriye SMS gönder',
+              'Müşteriye mesaj gönder',
               style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
             ),
             subtitle: Text(
               withDeposit
-                  ? 'Kapora isterken SMS kapatılamaz'
+                  ? 'Kapora isterken mesaj kapatılamaz'
                   : 'Randevu bilgisi ve iptal bağlantısı',
               style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
             ),
@@ -656,7 +656,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
             ),
             subtitle: Text(
               blocked == null || blocked.isEmpty
-                  ? 'Havale bilgisi SMS ile gider'
+                  ? 'Havale bilgisi ${ref.watch(channelsProvider).via} gider'
                   : blocked,
               style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
             ),
