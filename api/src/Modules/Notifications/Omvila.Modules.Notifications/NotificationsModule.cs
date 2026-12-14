@@ -90,6 +90,7 @@ public static class NotificationsModule
     {
         services.AddScoped<AppointmentSms>();
         services.AddScoped<DepositSms>();
+        services.AddScoped<IDepositRequestReach, DepositRequestReach>();
         // Saklama (T-169): bildirim gövdesi, telefon, panel ve uygulama bildirimleri, pasif cihazlar.
         services.AddExpiredRecordPurger<NotificationsRecordPurger>();
         services.AddScoped<ICustomerSmsDrafts, CustomerSmsDrafts>();

@@ -402,6 +402,31 @@ public sealed class DepositTransitionTests
         appointment.CancellationReason.ShouldBe(CancellationReason.DepositNotReceived);
     }
 
+    [Fact]
+    public void A5Exception_UnreachedDeposit_KeepsSlot_AndSalonCanStillClose()
+    {
+        var appointment = DepositPending();
+        var expiry = Created + Window;
+        appointment.KeepHoldOpen(expiry - Duration.FromSeconds(1)).IsSuccess.ShouldBeFalse("süre dolmadan açılmaz");
+
+        appointment.KeepHoldOpen(expiry).IsSuccess.ShouldBeTrue();
+
+        appointment.DisplayStatus.ShouldBe(DisplayStatus.DepositPending);
+        appointment.HoldExpiresUtc.ShouldBeNull();
+        appointment.DepositDueUtc.ShouldBe(appointment.StartUtc);
+        appointment.Items.SelectMany(i => i.Segments).ShouldAllBe(s => s.IsActive);
+        appointment.ExpireHold(expiry + Window).IsSuccess.ShouldBeFalse("bir daha otomatik iptal edilmez");
+        appointment.Approve(expiry + Window, userId: null, waiveDeposit: true).IsSuccess.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void A5Exception_DoesNotApplyWithoutDeposit()
+    {
+        var appointment = Create(approvalTimeout: Window, deposit: null);
+
+        appointment.KeepHoldOpen(Created + Window).IsSuccess.ShouldBeFalse();
+    }
+
     private static AppointmentPlan Plan(Instant start) => AppointmentPlanner.Plan(start, [Offers.Haircut(), Offers.BlowDry()]).Value;
 
     private static string[] Kinds(Appointment appointment) => [.. AppointmentDetailReader.History(appointment).Select(e => e.Kind)];

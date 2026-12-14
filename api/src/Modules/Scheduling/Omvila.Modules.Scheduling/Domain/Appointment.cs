@@ -67,6 +67,9 @@ internal sealed class Appointment
     /// <summary>Yalnız PendingApproval'da dolu (değişmez).</summary>
     public Instant? HoldExpiresUtc { get; private set; }
 
+    /// <summary>Kaporanın son anı: tutmanın bitişi; tutma süresizse (<see cref="KeepHoldOpen"/>) randevunun başlangıcı.</summary>
+    public Instant DepositDueUtc => HoldExpiresUtc ?? StartUtc;
+
     public HoldReason? HoldReason { get; private set; }
 
     public Guid? SeriesId { get; private set; }
@@ -419,6 +422,11 @@ internal sealed class Appointment
             return allowed;
         }
 
+        if (DepositDueUtc <= now)
+        {
+            return Error.Conflict(ErrorCodes.HoldExpired);
+        }
+
         return DepositRemindedUtc is null ? Result.Success() : Error.Conflict(ErrorCodes.DepositReminderAlreadySent);
     }
 
@@ -507,6 +515,24 @@ internal sealed class Appointment
             ? Domain.CancellationReason.DepositNotReceived
             : Domain.CancellationReason.ApprovalExpired;
         Cancel(Domain.CancelledBy.System, reason, note: null, userId: null, now);
+        return Result.Success();
+    }
+
+    /// <summary>
+    /// A5 istisnası: süre doldu ama kapora isteği müşteriye hiçbir kanaldan ulaşmadı. Randevu "Kapora bekleniyor" kalır, tutma
+    /// süresiz olur (<see cref="HoldExpiresUtc"/> boşalır) ve saat dolu kalır; salon "Kapora geldi", "Kaporasız onayla" veya
+    /// iptal ile kapatır.
+    /// </summary>
+    // Kural: docs/alan/durum-makinesi.md#geçiş-tablosu (A5 istisnası; T-177)
+    public Result KeepHoldOpen(Instant now)
+    {
+        if (Status != AppointmentStatus.PendingApproval || !IsDepositAwaited || HoldExpiresUtc is not { } expires || expires > now)
+        {
+            return InvalidTransition();
+        }
+
+        HoldExpiresUtc = null;
+        Touch(now, userId: null);
         return Result.Success();
     }
 

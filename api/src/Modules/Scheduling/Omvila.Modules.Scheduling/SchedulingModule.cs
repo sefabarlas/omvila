@@ -49,6 +49,7 @@ public static class SchedulingModule
         services.AddScoped<AvailabilitySnapshotLoader>();
         services.AddScoped<AppointmentLocks>();
         services.AddScoped<AppointmentWriter>();
+        services.AddScoped<HoldExpiry>();
         services.AddSingleton<TransferCodeGenerator>();
         services.AddScoped<AppointmentDetailReader>();
         services.AddScoped<ManageAppointmentCreator>();

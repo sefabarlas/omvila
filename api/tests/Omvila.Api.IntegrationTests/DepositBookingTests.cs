@@ -216,6 +216,7 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
     public async Task Criterion6_HoldExpires_CancelledDepositNotReceived_SlotFreed()
     {
         var accessCode = (await CreateAsync(RiskyPhone, "Ayşe Yılmaz")).Body.GetProperty("accessCode").GetString()!;
+        await DispatchAsync();
         _factory.Clock.Advance(Duration.FromMinutes(120));
 
         await _api.RunJobAsync(ExpireJob);
@@ -226,6 +227,31 @@ public sealed partial class DepositBookingTests(PostgresFixture db) : IAsyncLife
         shown.Body.GetProperty("displayStatus").GetString().ShouldBe("Cancelled");
         shown.Body.GetProperty("deposit").TryGetProperty("instructions", out _).ShouldBeFalse("iptal edilen randevuda havale talimatı yok");
         (await CreateAsync(OtherPhone, "Derya Şahin")).Status.ShouldBe(201, "saat boşaldı");
+    }
+
+    // Kural: durum-makinesi.md A5 istisnası (T-177): kapora isteği ulaşmadıysa iptal yok, saat dolu kalır.
+    [Theory]
+    [InlineData("status = 'Failed', channel_used = NULL")]
+    [InlineData("channel_used = 'WhatsApp', delivered_utc = NULL")]
+    public async Task HoldExpires_DepositRequestNotReached_StaysDepositPending_SlotKept(string outcome)
+    {
+        var accessCode = (await CreateAsync(RiskyPhone, "Ayşe Yılmaz")).Body.GetProperty("accessCode").GetString()!;
+        await DispatchAsync();
+        await _api.ScalarAsync<int>($"UPDATE notifications.notification_outbox SET {outcome} WHERE event_code = 'deposit.awaiting' RETURNING 1");
+        _factory.Clock.Advance(Duration.FromMinutes(120));
+
+        // Yazma yolu işten önce karşılaşırsa da saat verilmez.
+        (await CreateAsync(OtherPhone, "Derya Şahin")).Status.ShouldBe(409);
+        await _api.RunJobAsync(ExpireJob);
+        _factory.Clock.Advance(Duration.FromHours(1));
+        await _api.RunJobAsync(ExpireJob);
+
+        (await _api.ScalarAsync<string>("SELECT status || '/' || coalesce(hold_expires_utc::text, '-') FROM scheduling.appointments"))
+            .ShouldBe("PendingApproval/-");
+        var shown = await _api.SendAsync(HttpMethod.Get, $"/api/v1/public/appointments/{accessCode}", null);
+        shown.Body.GetProperty("displayStatus").GetString().ShouldBe("DepositPending");
+        shown.Body.GetProperty("deposit").GetProperty("instructions").GetProperty("dueUtc").GetString().ShouldBe(FridayAt1430, "son an randevu saatidir");
+        (await CreateAsync(OtherPhone, "Derya Şahin")).Status.ShouldBe(409);
     }
 
     [GeneratedRegex("^OMV-[2-9A-HJ-NP-Z]{4}$", RegexOptions.None, 1000)]

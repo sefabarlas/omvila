@@ -36,7 +36,8 @@ internal sealed class AppointmentWriter(
     IClock clock,
     IServiceDeposits deposits,
     IPackageSessions packageSessions,
-    TransferCodeGenerator transferCodes)
+    TransferCodeGenerator transferCodes,
+    HoldExpiry holdExpiry)
 {
     // Açıklama kodu çakışmasında (marka içinde benzersiz indeks) yeni kodla en çok bu kadar deneme; 32^4 olasılıkta
     // art arda çakışma pratikte olmaz, sınır sonsuz döngüye karşıdır.
@@ -328,7 +329,8 @@ internal sealed class AppointmentWriter(
     /// Kural: durum-makinesi.md § Sistem işleri ("çakışma kontrolünden önce, aynı personelin süresi dolmuş tutmaları satır
     /// içinde iptal edilir") ve M17. Kısıt pasif olmayan dilimi kapsadığından iptal, yeni dilimler yazılmadan önce
     /// kaydedilir. Her iptal için <c>AppointmentApprovalExpired</c> (işle aynı olay) aynı transaction'da outbox'a yazılır;
-    /// istek geri alınırsa iptal ve olay birlikte geri alınır, iş sonra yeniden dener.
+    /// istek geri alınırsa iptal ve olay birlikte geri alınır, iş sonra yeniden dener. Kapora isteği ulaşmamış talep iptal
+    /// edilmez, saati dolu kalır (<see cref="HoldExpiry"/>).
     /// </summary>
     private async Task ExpireHoldsAsync(HashSet<Guid> staffIds, HashSet<LocalDate> dates, DateTimeZone zone, CancellationToken ct)
     {
@@ -367,7 +369,12 @@ internal sealed class AppointmentWriter(
             .Include(a => a.Items).ThenInclude(i => i.Segments)
             .Where(a => expiredIds.Contains(a.Id))
             .ToListAsync(ct);
-        var cancelled = expired.Where(a => a.ExpireHold(now).IsSuccess).ToList();
+        var cancelled = new List<Appointment>();
+        foreach (var brand in expired.GroupBy(a => a.BrandId))
+        {
+            cancelled.AddRange(await holdExpiry.ExpireAsync(brand.Key, [.. brand], now, ct));
+        }
+
         await db.SaveChangesAsync(ct);
         foreach (var brand in cancelled.GroupBy(a => a.BrandId))
         {
