@@ -1,3 +1,4 @@
+using NodaTime;
 using Omvila.Infrastructure.Observability;
 
 namespace Omvila.Infrastructure.WhatsApp;
@@ -28,4 +29,7 @@ internal sealed class MeteredWhatsAppSender(IWhatsAppSender inner) : IWhatsAppSe
 
         return result;
     }
+
+    public Task<IReadOnlyDictionary<string, WhatsAppDelivery>> GetDeliveriesAsync(
+        IReadOnlyCollection<string> messageIds, Instant since, CancellationToken ct) => inner.GetDeliveriesAsync(messageIds, since, ct);
 }

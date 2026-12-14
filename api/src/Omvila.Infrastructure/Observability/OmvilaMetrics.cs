@@ -32,6 +32,9 @@ public static class OmvilaMetrics
     private static readonly Counter<long> WhatsAppSends = Meter.CreateCounter<long>(
         "omvila.whatsapp.sends", "{message}", "Sağlayıcıya WhatsApp gönderim denemeleri; result: accepted, rejected, error.");
 
+    private static readonly Counter<long> WhatsAppDeliveryReports = Meter.CreateCounter<long>(
+        "omvila.whatsapp.delivery_reports", "{report}", "Sorgulanan WhatsApp teslim sonuçları; result: delivered, undelivered.");
+
     static OmvilaMetrics()
     {
         // Süreç ayakta: dışa aktarım durursa (süreç düştü, Collector'a ulaşılamıyor) seri kesilir ve uyarı çalışır.
@@ -76,6 +79,9 @@ public static class OmvilaMetrics
     public static void SmsSent(string result) => SmsSends.Add(1, new KeyValuePair<string, object?>("result", result));
 
     public static void WhatsAppSent(string result) => WhatsAppSends.Add(1, new KeyValuePair<string, object?>("result", result));
+
+    public static void WhatsAppDeliveryReported(bool delivered) =>
+        WhatsAppDeliveryReports.Add(1, new KeyValuePair<string, object?>("result", delivered ? "delivered" : "undelivered"));
 
     public static void SmsDeliveryReported(bool delivered) =>
         SmsDeliveryReports.Add(1, new KeyValuePair<string, object?>("result", delivered ? "delivered" : "undelivered"));

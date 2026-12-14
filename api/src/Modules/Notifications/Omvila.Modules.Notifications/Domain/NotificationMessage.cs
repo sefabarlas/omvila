@@ -237,6 +237,35 @@ internal sealed class NotificationMessage
         return refund;
     }
 
+    /// <summary>
+    /// WhatsApp mesajı teslim edilemedi (T-176): WhatsApp yeniden denenmez. <paramref name="smsEnabled"/> ise satır hemen SMS için
+    /// kuyruğa döner, değilse Failed. Doğrulama kodu SMS'e düşmez (kod gönderimde silinmiştir; kişi yeni kod ister). Düşülen kontör
+    /// iade edilmek üzere döner; satır artık izlenmiyorsa null.
+    /// </summary>
+    public int? MarkWhatsAppUndelivered(string reason, Instant now, bool smsEnabled)
+    {
+        if (Status != NotificationStatus.Sent || DeliveredUtc is not null || !string.Equals(ChannelUsed, WhatsAppChannel, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var refund = CreditsConsumed;
+        CreditsConsumed = 0;
+        FailureReason = reason;
+        ChannelUsed = null;
+        if (!smsEnabled || !HasSmsFallback || IsOneTimeCode)
+        {
+            Status = NotificationStatus.Failed;
+            return refund;
+        }
+
+        ChannelPlan = [SmsChannel];
+        ProviderMessageId = null;
+        ScheduledUtc = now;
+        Status = NotificationStatus.Pending;
+        return refund;
+    }
+
     private void ScheduleRetryOrFail(string reason, Instant now, Func<int, Duration> backoff, int maxAttempts, bool permanent)
     {
         FailureReason = reason;

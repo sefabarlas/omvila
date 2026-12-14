@@ -149,6 +149,96 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
         sender.Sent.ShouldBeEmpty();
     }
 
+    [Fact]
+    public async Task Delivered_IsRecordedWithTheProviderTime()
+    {
+        await using var services = Services(sender: new StubWhatsAppSender(WhatsAppSendStatus.Accepted)
+        {
+            Delivery = new WhatsAppDelivery(WhatsAppDeliveryStatus.Delivered, Instant.FromUtc(2026, 11, 20, 9, 0, 5)),
+        });
+        await SendReminderAsync(services);
+
+        await PollAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|1|");
+        (await ScalarAsync<string>("SELECT to_char(delivered_utc AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS') FROM notifications.notification_outbox"))
+            .ShouldBe("2026-11-20 09:00:05");
+    }
+
+    [Fact]
+    public async Task Undelivered_FallsBackToSms_AndRefundsTheCredit_WhenSmsIsOn()
+    {
+        await using var services = Services(sender: Undelivered());
+        await SendReminderAsync(services);
+
+        await PollAsync(services);
+        (await OutboxAsync()).ShouldBe("Sms|-|Pending|0|whatsapp_undelivered");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(10);
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("Sms|Sms|Sent|1|");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(9);
+    }
+
+    [Fact]
+    public async Task Undelivered_Fails_AndRefundsOnce_WhenSmsIsOff()
+    {
+        await using var services = Services(smsOn: false, Undelivered());
+        await SendReminderAsync(services);
+
+        await PollAsync(services);
+        await PollAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Failed|0|whatsapp_undelivered");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(10);
+    }
+
+    [Fact]
+    public async Task UndeliveredOtpCode_IsNotResentBySms()
+    {
+        await using var services = Services(sender: Undelivered());
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+
+        await PollAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Failed|0|whatsapp_undelivered");
+    }
+
+    [Fact]
+    public async Task PendingDelivery_IsAskedAgain_OnlyWithinTheWindow()
+    {
+        var sender = new StubWhatsAppSender(WhatsAppSendStatus.Accepted) { Delivery = new WhatsAppDelivery(WhatsAppDeliveryStatus.Pending) };
+        await using var services = Services(sender: sender);
+        await SendReminderAsync(services);
+
+        await PollAsync(services);
+        await PollAsync(services);
+        sender.StatusCalls.ShouldBe(2);
+
+        ((FakeClock)services.GetRequiredService<IClock>()).Advance(Duration.FromHours(25));
+        await PollAsync(services);
+
+        sender.StatusCalls.ShouldBe(2);
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|1|");
+    }
+
+    private static StubWhatsAppSender Undelivered() => new(WhatsAppSendStatus.Accepted)
+    {
+        Delivery = new WhatsAppDelivery(WhatsAppDeliveryStatus.Failed, FailureReason: "whatsapp_undelivered"),
+    };
+
+    private static async Task SendReminderAsync(IServiceProvider services)
+    {
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+        await DispatchAsync(services);
+    }
+
+    private static async Task PollAsync(IServiceProvider services) =>
+        (await services.GetRequiredService<JobRunner>().RunOnceAsync(typeof(PollWhatsAppDeliveries), Ct)).ShouldBe(JobOutcome.Succeeded);
+
     private static SmsNotification Reminder() => new(
         NotificationEvents.AppointmentReminder,
         Phone,
@@ -220,6 +310,19 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
         public WhatsAppSendStatus Status { get; set; } = status;
 
         public ConcurrentQueue<WhatsAppMessage> Sent { get; } = new();
+
+        public WhatsAppDelivery? Delivery { get; init; }
+
+        public int StatusCalls { get; private set; }
+
+        public Task<IReadOnlyDictionary<string, WhatsAppDelivery>> GetDeliveriesAsync(
+            IReadOnlyCollection<string> messageIds, Instant since, CancellationToken ct)
+        {
+            StatusCalls++;
+            return Task.FromResult<IReadOnlyDictionary<string, WhatsAppDelivery>>(Delivery is null
+                ? new Dictionary<string, WhatsAppDelivery>(StringComparer.Ordinal)
+                : messageIds.ToDictionary(id => id, _ => Delivery, StringComparer.Ordinal));
+        }
 
         public Task<WhatsAppSendResult> SendAsync(WhatsAppMessage message, CancellationToken ct)
         {

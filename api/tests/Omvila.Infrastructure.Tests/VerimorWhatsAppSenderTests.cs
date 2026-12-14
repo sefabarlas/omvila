@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using NodaTime;
 using Omvila.Infrastructure.WhatsApp;
 
 namespace Omvila.Infrastructure.Tests;
@@ -91,6 +92,86 @@ public sealed class VerimorWhatsAppSenderTests
 
         logs.ShouldHaveSingleItem();
         logs.ShouldAllBe(line => !line.Contains("5321234567") && !line.Contains("482931") && !line.Contains(ApiKey));
+    }
+
+    [Fact]
+    public async Task Deliveries_AreReadFromOneListRequest()
+    {
+        var handler = new PagedHandler(_ => """
+            {"data":[
+              {"id":"a","status":"read","delivered_at":"2026-12-14T10:00:00Z"},
+              {"id":"b","status":"failed","error_message":"[131026] 905321234567 numarasında WhatsApp yok"},
+              {"id":"c","status":"sent"},
+              {"id":"other","status":"failed"}],"total":4,"limit":100,"offset":0}
+            """);
+
+        var (result, logs) = await DeliveriesAsync(handler, "a", "b", "c", "missing");
+
+        result.Count.ShouldBe(3);
+        result["a"].ShouldBe(new WhatsAppDelivery(WhatsAppDeliveryStatus.Delivered, Instant.FromUtc(2026, 12, 14, 10, 0)));
+        result["b"].ShouldBe(new WhatsAppDelivery(WhatsAppDeliveryStatus.Failed, FailureReason: "whatsapp_undelivered_131026"));
+        result["c"].ShouldBe(new WhatsAppDelivery(WhatsAppDeliveryStatus.Pending));
+        handler.Urls.ShouldBe(["https://wapi.verimor.com.tr/v1/messages?since=2026-12-14T08%3A55%3A00Z&limit=100&offset=0"], "saat farkı payı 5 dk");
+        logs.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Deliveries_ReadFurtherPagesOnlyUntilEverythingIsFound()
+    {
+        var handler = new PagedHandler(page => page == 1 ? FullPage("wanted") : FullPage("x"));
+
+        var (result, _) = await DeliveriesAsync(handler, "wanted");
+
+        result.ShouldContainKey("wanted");
+        handler.Urls.Count.ShouldBe(2);
+    }
+
+    [Fact]
+    public async Task Deliveries_StopAtThePageLimit()
+    {
+        var handler = new PagedHandler(_ => FullPage("x"));
+
+        var (result, _) = await DeliveriesAsync(handler, "wanted");
+
+        result.ShouldBeEmpty();
+        handler.Urls.Count.ShouldBe(VerimorWhatsAppSender.MaxStatusPages, "hız sınırı gönderimle ortak");
+    }
+
+    [Fact]
+    public async Task Deliveries_OnError_ReturnWhatWasFound()
+    {
+        var (result, logs) = await DeliveriesAsync(new PagedHandler(_ => null), "a");
+
+        result.ShouldBeEmpty();
+        logs.ShouldHaveSingleItem();
+    }
+
+    private static string FullPage(string firstId) =>
+        $$"""{"data":[{"id":"{{firstId}}","status":"delivered"}{{string.Concat(Enumerable.Repeat(""",{"id":"y","status":"sent"}""", 99))}}]}""";
+
+    private static async Task<(IReadOnlyDictionary<string, WhatsAppDelivery> Result, List<string> Logs)> DeliveriesAsync(PagedHandler handler, params string[] ids)
+    {
+        var logger = new CapturingLogger();
+        var sender = new VerimorWhatsAppSender(
+            new StubHttpClientFactory(handler), Options.Create(new VerimorWhatsAppProviderOptions { ApiKey = ApiKey }), logger);
+        return (await sender.GetDeliveriesAsync(ids, Instant.FromUtc(2026, 12, 14, 9, 0), TestContext.Current.CancellationToken), logger.Lines);
+    }
+
+    /// <summary>Sayfa numarasına göre yanıt; null ise 429.</summary>
+    private sealed class PagedHandler(Func<int, string?> page) : HttpMessageHandler
+    {
+        public List<string> Urls { get; } = [];
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            request.Headers.GetValues(VerimorWhatsAppSender.ApiKeyHeader).ShouldHaveSingleItem().ShouldBe(ApiKey);
+            Urls.Add(request.RequestUri!.AbsoluteUri);
+            var body = page(Urls.Count - 1);
+            return Task.FromResult(new HttpResponseMessage(body is null ? HttpStatusCode.TooManyRequests : HttpStatusCode.OK)
+            {
+                Content = new StringContent(body ?? "{}", Encoding.UTF8, "application/json"),
+            });
+        }
     }
 
     private static async Task<(WhatsAppSendResult Result, List<string> Logs)> SendAsync(HttpMessageHandler handler, WhatsAppMessage message)

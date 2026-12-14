@@ -29,4 +29,12 @@ internal sealed class FakeWhatsAppSender(InfraDbContext db, IClock clock, IIdGen
         await db.SaveChangesAsync(ct);
         return new WhatsAppSendResult(WhatsAppSendStatus.Accepted, $"fake-wa-{id}");
     }
+
+    /// <summary>Sahte sağlayıcıda her mesaj teslim edilir.</summary>
+    public Task<IReadOnlyDictionary<string, WhatsAppDelivery>> GetDeliveriesAsync(
+        IReadOnlyCollection<string> messageIds, Instant since, CancellationToken ct)
+    {
+        var delivered = new WhatsAppDelivery(WhatsAppDeliveryStatus.Delivered, clock.GetCurrentInstant());
+        return Task.FromResult<IReadOnlyDictionary<string, WhatsAppDelivery>>(messageIds.ToDictionary(id => id, _ => delivered, StringComparer.Ordinal));
+    }
 }

@@ -50,13 +50,7 @@ internal sealed class SmsDeliveryReportHandler(
                 }
 
                 var refund = message.MarkDeliveryFailed(report.FailureReason ?? "undelivered", now, Backoff, options.Value.MaxAttempts);
-                if (refund is > 0 && message.BrandId is { } brandId)
-                {
-                    // Kural: T-64 — teslim edilemeyen SMS'in kontörü iade edilir; yeniden gönderim yeniden düşer.
-                    var balance = await CreditLedger.LockBalanceAsync(db, brandId, ct);
-                    db.CreditTransactions.Add(CreditTransaction.Refund(ids.New(), brandId, refund.Value, balance, message.Id, now));
-                    await db.SaveChangesAsync(ct);
-                }
+                await CreditLedger.RefundAsync(db, ids, message, refund ?? 0, now, ct);
             }
         }
 

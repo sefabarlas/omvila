@@ -29,9 +29,13 @@ internal sealed class NotificationMessageConfiguration : IEntityTypeConfiguratio
         builder.Property(x => x.TemplateVariant).HasMaxLength(30);
         // RLS performansı: brand_id ilk sütun; dağıtıcının taradığı küme bekleyenler.
         builder.HasIndex(x => new { x.BrandId, x.CreatedUtc });
-        builder.HasIndex(x => x.ScheduledUtc).HasFilter("status = 'Pending'");
+        builder.HasIndex(x => x.ScheduledUtc, "ix_notification_outbox_scheduled_utc").HasFilter("status = 'Pending'");
         // Bekleyen hatırlatmaları kayda göre düşürme (randevu iptali / saat değişikliği).
         builder.HasIndex(x => new { x.BrandId, x.ReferenceId }).HasFilter("status = 'Pending' AND reference_id IS NOT NULL");
+        // Teslim durumu sorgulanan WhatsApp mesajları (PollWhatsAppDeliveries; T-176).
+        builder.HasIndex(x => x.ScheduledUtc)
+            .HasFilter("status = 'Sent' AND channel_used = 'WhatsApp' AND delivered_utc IS NULL")
+            .HasDatabaseName("ix_notification_outbox_whatsapp_open");
         // Teslim raporu satırı sağlayıcı kimliğiyle bulur (platform bağlamında, marka bilinmeden).
         builder.HasIndex(x => x.ProviderMessageId).HasFilter("provider_message_id IS NOT NULL");
     }
