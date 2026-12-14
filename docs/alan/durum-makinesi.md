@@ -51,7 +51,7 @@ stateDiagram-v2
 | A2 | PendingApproval | Confirmed | Salon "Onayla" | `appointment.approve` (Owner, BranchManager). Kapora istenmiş ve gelmemişse `waiveDeposit = true` zorunlu | `HoldExpiresUtc = null`, `ConfirmedUtc`; `appointment.confirmed` bildirimi; hatırlatmalar planlanır |
 | A3 | PendingApproval | Confirmed | Salon "Kapora geldi" | `appointment.deposit.mark` (Owner, BranchManager; personel ayar açıksa) | `DepositReceivedUtc`; `Payment(Method=Transfer, IsDeposit)` + tahsis; `deposit.received` bildirimi |
 | A4 | PendingApproval | Cancelled | Salon "Reddet" | `appointment.approve` | Neden `DeclinedBySalon`; segmentler pasif; seans geri; müşteriye "iptal" bildirimi; bekleme listesi tetiklenir |
-| A5 | PendingApproval | Cancelled | Sistem | `HoldExpiresUtc <= şimdi` | Neden kapora istenmişse `DepositNotReceived`, değilse `ApprovalExpired`; A4 ile aynı yan etkiler. **İstisna (ürün sahibi kararı 14.12.2026, kod bekliyor, T-177):** kapora isteği (`deposit.awaiting`) hiçbir kanaldan müşteriye ulaşmadıysa A5 uygulanmaz; randevu "Kapora bekleniyor" kalır, salona uyarı gösterilir |
+| A5 | PendingApproval | Cancelled | Sistem | `HoldExpiresUtc <= şimdi` | Neden kapora istenmişse `DepositNotReceived`, değilse `ApprovalExpired`; A4 ile aynı yan etkiler. **İstisna (ürün sahibi kararı 14.12.2026, T-177):** kapora isteği (`deposit.awaiting`) hiçbir kanaldan müşteriye ulaşmadıysa (gönderilemedi, yazılmadı veya WhatsApp teslimi henüz belli değil) A5 uygulanmaz: `HoldExpiresUtc` boşalır, randevu "Kapora bekleniyor" kalır ve saat dolu tutulur; salon "Kapora geldi", "Kaporasız onayla" veya iptal ile kapatır. Havale ekranında son an randevu saatidir. Salona uyarının tasarımı hazır (RandevuPanelKapora, KaporaOnay; T-176 (8) (f)), sözleşme ve ekran kodu ayrı iştir |
 | A6 | PendingApproval / Confirmed | Cancelled | Müşteri | Başlangıca kalan süre ≥ `CancellationCutoffHours` (PendingApproval'da sınır yok); neden zorunlu | `CancelledBy = Customer`; `BrandCustomer.CancelCount++`; seans geri; salona bildirim; bekleme listesi |
 | A7 | PendingApproval / Confirmed | Cancelled | Salon | `appointment.cancel`; personel yalnız kendi randevusunu, ayar izin veriyorsa. Salon sınıra tabi değildir | Müşteriye bildirim (anahtar kapalıysa gönderilmez: "Müşteriye bildir"); seans geri; prim yok |
 | A8 | Confirmed | NoShow | Sistem | `StartUtc + NoShowAfterMinutes <= şimdi` ve `CheckedInUtc` yok | `NoShowCount++`; segmentler pasif; seans **geri dönmez**; salon bildirimi ("Ece Koç gelmedi olarak işaretlendi") |
@@ -63,7 +63,7 @@ stateDiagram-v2
 | A14 | PendingApproval / Confirmed | (aynı) | Saat değişikliği | Müşteri: `RescheduleCutoffHours`; salon sınırsız | Kalemler ve segmentler yeniden yazılır (eski segmentler pasif, yenileri aktif, tek transaction); kapora yeni saate aktarılır; `appointment.rescheduled` bildirimi; hatırlatmalar yeniden planlanır |
 
 ### Değişmezler
-- `HoldExpiresUtc` yalnız `PendingApproval`'da doludur.
+- `HoldExpiresUtc` yalnız `PendingApproval`'da doludur; kapora isteği ulaşmamış `PendingApproval`'da süre dolunca boşalır (A5 istisnası).
 - `Cancelled`, `NoShow`, `Completed` durumlarında segmentlerin `IsActive = false`'tur. `Completed`'da segment aktif kalır (geçmiş, çakışma açısından önemsiz).
 - `Completed` ve `Cancelled` son durumlardır; geri alınmaz. Yanlış tamamlama v1'de "iade" ve "ters prim" ile düzeltilir.
 - Müşteri `CheckedIn` ve sonrasında randevuyu değiştiremez.

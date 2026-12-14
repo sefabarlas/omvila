@@ -131,7 +131,7 @@ void main() {
       final h = await openDetail(
         tester,
         checkedInId,
-        session: staffSessionJson,
+        session: smsOn(staffSessionJson),
         json: checkedInJson(),
       );
       h.api.on(
@@ -167,6 +167,13 @@ void main() {
       expect(find.textContaining('1234521'), findsNothing);
     },
   );
+
+  // Kural: T-176 (8): SMS kapalıyken SMS eylemi gösterilmez.
+  testWidgets('SMS kapalı: Ara var, SMS yok', (tester) async {
+    await openDetail(tester, checkedInId, json: checkedInJson());
+    expect(find.byTooltip('Ara'), findsOneWidget);
+    expect(find.byTooltip('SMS'), findsNothing);
+  });
 
   testWidgets('personel: kapora bekleyen randevuda kapora eylemi yok', (
     tester,
@@ -562,6 +569,33 @@ void main() {
       expect(find.text('Kapora işaretlendi, randevu onaylandı.'), findsOne);
     });
 
+    // Kural: T-176 (8) (f), T-177: kapora isteği ulaşmadıysa iptal olmaz.
+    testWidgets('kapora isteği ulaşmadı: uyarı, süre yok, Müşteriyi ara', (
+      tester,
+    ) async {
+      final h = await openDetail(
+        tester,
+        depositId,
+        json: unreachedDepositJson(),
+      );
+      h.api.on(
+        'POST',
+        '/api/v1/manage/customers/0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b11'
+            '/reveal-phone',
+        (_) => const FakeResponse(200, {'phone': '+905321234548'}),
+      );
+      await tester.tap(find.text('Kaporayı kontrol et'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Müşteriye ulaşılamadı.'), findsOneWidget);
+      expect(find.text('Otomatik iptal'), findsOneWidget);
+      expect(find.text('Kapalı'), findsOneWidget);
+      expect(find.text('Kalan süre'), findsNothing);
+
+      await tester.tap(find.text('Müşteriyi ara'));
+      await tester.pumpAndSettle();
+      expect(h.launcher.opened, [Uri.parse('tel:+905321234548')]);
+    });
+
     testWidgets('hatırlatma zaten gönderildiyse buton pasif', (tester) async {
       final h = await openDetail(tester, depositId, json: depositJson());
       h.api.reply('POST', path(depositId, '/deposit/remind'), {
@@ -569,13 +603,13 @@ void main() {
       }, status: 409);
       await tester.tap(find.text('Kaporayı kontrol et'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Henüz gelmedi, hatırlat'));
+      await tester.tap(find.text('Hatırlat'));
       await tester.pumpAndSettle();
       expect(
         find.text(errorMessage('deposit_reminder_already_sent')),
         findsOneWidget,
       );
-      expect(find.text('Hatırlatma gönderildi'), findsOneWidget);
+      expect(find.text('Hatırlatıldı'), findsOneWidget);
     });
 
     // Dilim 10 KK5: "Kaporasız onayla" waiveDeposit = true ile onaylar.
@@ -607,7 +641,7 @@ void main() {
       );
       await tester.tap(find.text('Kaporayı kontrol et'));
       await tester.pumpAndSettle();
-      expect(find.text('Henüz gelmedi, hatırlat'), findsOneWidget);
+      expect(find.text('Hatırlat'), findsOneWidget);
       expect(find.text('Kaporasız onayla'), findsNothing);
     });
   });
@@ -685,7 +719,7 @@ void main() {
       expect(find.text('Toplam'), findsNothing);
       expect(find.text('Geçmiş'), findsOneWidget);
       expect(
-        find.text('Online talep oluşturuldu, SMS ile doğrulandı'),
+        find.text('Online talep oluşturuldu, kodla doğrulandı'),
         findsOneWidget,
       );
       expect(find.text('24 Kas 11:40'), findsOneWidget);
@@ -717,7 +751,7 @@ void main() {
       expect(find.text('Saati veya personeli değiştir'), findsOneWidget);
       expect(find.text('Randevuyu iptal et'), findsOneWidget);
       expect(find.text('Hizmet ekle'), findsNothing);
-      expect(find.text('Müşteriye SMS gönder'), findsNothing);
+      expect(find.text('Müşteriye mesaj gönder'), findsNothing);
     });
 
     testWidgets('iptal: bekleme listesi anahtarı (sahip)', (tester) async {

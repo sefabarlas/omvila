@@ -16,7 +16,7 @@ export const Alanlar = () => (
       label="Telefon"
       icon={<Phone size={16} />}
       placeholder="0532 123 45 67"
-      hint="SMS kodu bu numaraya gelir."
+      hint="Doğrulama kodu bu numaraya gelir."
     />
     <TextField label="Telefon" defaultValue="0532 12" error="Telefon numarası 10 haneli olmalı." />
     <TextField label="Fiyat" suffix="₺" placeholder="450" />
@@ -44,6 +44,6 @@ export const Secimler = () => (
     <Checkbox label="Kullanım koşullarını okudum" description="Aydınlatma metni dahil." />
     <Checkbox label="Devre dışı" disabled />
     <Switch label="Online randevu açık" defaultChecked />
-    <Switch label="Müşteriye SMS gönder" description="Randevu oluşturulunca onay mesajı gider." />
+    <Switch label="Müşteriye mesaj gönder" description="Randevu oluşturulunca onay mesajı gider." />
   </div>
 );

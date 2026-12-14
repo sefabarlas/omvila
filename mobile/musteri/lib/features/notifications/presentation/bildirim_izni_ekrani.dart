@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/features/notifications/presentation/notification_prefs_controller.dart';
+import 'package:omvila_musteri/features/profile/domain/kanal_metinleri.dart';
+import 'package:omvila_musteri/features/profile/presentation/profile_providers.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Bildirim izni (BildirimIzni.png): sistem istemi yalnız "Bildirimlere izin
@@ -56,8 +58,8 @@ class _BildirimIzniEkraniState extends ConsumerState<BildirimIzniEkrani> {
                   const SizedBox(height: OmvilaBosluk.bosluk3),
                   Text(
                     'Onay, hatırlatma ve boşalan saatleri bildirimle haber '
-                    'verelim. Bildirimleri kapatırsanız randevu mesajları SMS '
-                    'ile gelir.',
+                    'verelim. Bildirimleri kapatırsanız randevu mesajları '
+                    '${mesajYolu(ref.watch(kanallarProvider))} gelir.',
                     style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
                   ),
                   const Spacer(),

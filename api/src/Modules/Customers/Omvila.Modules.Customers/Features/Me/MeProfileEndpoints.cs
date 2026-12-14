@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Net.Mail;
 using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
@@ -31,13 +32,13 @@ internal static class MeProfileEndpoints
         group.MapPatch(string.Empty, UpdateAsync).WithName("meUpdateProfile").RequireAuthenticated(Audiences.Me).RequireIfMatch();
     }
 
-    private static async Task<IResult> GetAsync(HttpContext http, ITenantContext tenant, CustomersDbContext db, CancellationToken ct)
+    private static async Task<IResult> GetAsync(HttpContext http, ITenantContext tenant, CustomersDbContext db, MessageChannels channels, CancellationToken ct)
     {
         var customer = await db.Customers.AsNoTracking().SingleOrDefaultAsync(c => c.Id == MeScope.CustomerId(tenant) && c.AnonymizedUtc == null, ct);
-        return customer is null ? Error.Unauthorized().ToProblem() : VersionedResults.Versioned(http, customer.Version, MeProfile.From(customer));
+        return customer is null ? Error.Unauthorized().ToProblem() : VersionedResults.Versioned(http, customer.Version, MeProfile.From(customer, channels));
     }
 
-    private static async Task<IResult> UpdateAsync(JsonElement body, HttpContext http, ITenantContext tenant, CustomersDbContext db, CancellationToken ct)
+    private static async Task<IResult> UpdateAsync(JsonElement body, HttpContext http, ITenantContext tenant, CustomersDbContext db, MessageChannels channels, CancellationToken ct)
     {
         var customer = await db.Customers.SingleOrDefaultAsync(c => c.Id == MeScope.CustomerId(tenant) && c.AnonymizedUtc == null, ct);
         if (customer is null)
@@ -73,7 +74,7 @@ internal static class MeProfileEndpoints
         customer.UpdateProfile(fullName, email);
 
         await db.SaveChangesAsync(ct);
-        return VersionedResults.Versioned(http, customer.Version, MeProfile.From(customer));
+        return VersionedResults.Versioned(http, customer.Version, MeProfile.From(customer, channels));
     }
 
     private static string? ReadFullName(JsonElement body, Customer customer, Dictionary<string, string[]> errors)

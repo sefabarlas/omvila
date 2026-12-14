@@ -161,7 +161,7 @@ export function CancelAppointmentModal({
         ) : null}
         <Switch
           label="Müşteriye bildir"
-          description="İptal mesajı müşteriye SMS ile gönderilir."
+          description="Müşteriye iptal mesajı gönderilir."
           checked={notify}
           onChange={(event) => {
             setNotify(event.target.checked);

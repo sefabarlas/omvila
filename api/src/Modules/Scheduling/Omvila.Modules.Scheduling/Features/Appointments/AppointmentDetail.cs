@@ -1,3 +1,4 @@
+using Omvila.Modules.Scheduling.Features.Approvals;
 using NodaTime;
 using Omvila.SharedKernel;
 
@@ -31,4 +32,5 @@ internal sealed record AppointmentDetail(
     Instant? CompletedUtc,
     IReadOnlyList<PaymentView>? Payments,
     IReadOnlyList<AppointmentHistoryEntry> History,
-    string Version);
+    string Version,
+    UndeliveredMessageView? UndeliveredMessage);

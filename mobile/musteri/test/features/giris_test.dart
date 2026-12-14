@@ -102,7 +102,9 @@ void main() {
       );
       await tester.pump();
       expect(
-        find.text('0532 *** ** 67 numarasına 6 haneli kod gönderdik.'),
+        find.text(
+          "0532 *** ** 67 numarasına WhatsApp'tan 6 haneli kod gönderdik.",
+        ),
         findsOneWidget,
       );
       expect(

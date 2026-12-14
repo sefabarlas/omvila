@@ -193,7 +193,7 @@ describe('müşteri ekle', () => {
     await userEvent.type(within(dialog).getByLabelText('Cep telefonu'), '0533 222 11 00');
     await userEvent.type(within(dialog).getByLabelText('Doğum yılı (isteğe bağlı)'), '1990');
     await userEvent.click(
-      within(dialog).getByLabelText(/Randevu bilgilendirme SMS'leri gönderilsin/),
+      within(dialog).getByLabelText(/Randevu bilgilendirme mesajları gönderilsin/),
     );
     await userEvent.click(within(dialog).getByRole('button', { name: 'Müşteriyi ekle' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Kaan Yıldız' })).toBeTruthy();

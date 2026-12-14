@@ -277,7 +277,7 @@ describe('onay bekleyen talep (Dilim 3)', () => {
     if (!card) throw new Error('kart yok');
     expect(
       within(card).getByText(
-        'Kuaför Defne en geç 1 saat 35 dakika içinde yanıtlar. Onaylandığında SMS ile bildireceğiz; yanıt gelmezse talep iptal olur.',
+        "Kuaför Defne en geç 1 saat 35 dakika içinde yanıtlar. Onaylandığında WhatsApp'tan bildireceğiz; yanıt gelmezse talep iptal olur.",
       ),
     ).toBeTruthy();
     expect(screen.queryByText('Randevunuz · Onaylandı')).toBeNull();

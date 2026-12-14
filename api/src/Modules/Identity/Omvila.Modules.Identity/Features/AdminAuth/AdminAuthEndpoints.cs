@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
@@ -52,7 +53,7 @@ internal static partial class AdminAuthEndpoints
             .RequireAuthenticated(Audiences.Admin);
     }
 
-    private static async Task<IResult> RequestOtpAsync(AdminOtpRequest body, OtpService otp, IdentityDbContext db, CancellationToken ct)
+    private static async Task<IResult> RequestOtpAsync(AdminOtpRequest body, OtpService otp, IdentityDbContext db, MessageChannels channels, CancellationToken ct)
     {
         // Giriş SMS koduyla yapılır: yalnız cep telefonu.
         if (string.IsNullOrWhiteSpace(body.Phone))
@@ -70,7 +71,7 @@ internal static partial class AdminAuthEndpoints
             .AnyAsync(u => u.PhoneE164 == phone.E164 && u.IsActive && u.PlatformRole != null, ct);
         var issued = await otp.RequestAsync(phone, OtpPurpose.AdminLogin, deliver: isPlatformUser, ct);
         return issued.ToHttp(i => TypedResults.Json(
-            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked), statusCode: StatusCodes.Status202Accepted));
+            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked, channels.CodeChannel, channels.CodeSmsFallback), statusCode: StatusCodes.Status202Accepted));
     }
 
     private static async Task<IResult> VerifyOtpAsync(

@@ -293,11 +293,13 @@ class _PageFormState extends ConsumerState<_PageForm> {
                   maxLength: 200,
                   maxLines: null,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     counterText: '',
                     hintText:
                         'Randevunuzdan 10 dakika önce gelmenizi rica ederiz.',
-                    helperText: "Onay ekranında ve onay SMS'inde gösterilir",
+                    helperText: ref.watch(channelsProvider).smsEnabled
+                        ? "Onay ekranında ve onay SMS'inde gösterilir"
+                        : 'Onay ekranında gösterilir',
                     helperMaxLines: 2,
                   ),
                 ),

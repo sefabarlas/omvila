@@ -16,7 +16,10 @@ const iptalEdilecekNot = 'Salonlara iptal bildirimi gider.';
 /// "Silinenler" ve "Salonlarda kalanlar" maddeleri: (başlık, açıklama).
 const silinenler = [
   ('Profiliniz', 'Ad, telefon, doğum yılı ve izinleriniz.'),
-  ('Bildirim ve hatırlatmalar', 'Size SMS, push ya da e-posta gönderilmez.'),
+  (
+    'Bildirim ve hatırlatmalar',
+    'Size SMS, WhatsApp, push ya da e-posta gönderilmez.',
+  ),
 ];
 
 /// Salonlarda adınız gizlenmiş olarak kalan kayıtlar.
@@ -34,7 +37,7 @@ const kalanPaketler = (
 );
 
 /// HesapSil ana eylemi.
-const hesapSilEylem = 'SMS koduyla onayla ve sil';
+const hesapSilEylem = 'Kodla onayla ve sil';
 
 /// Kod ekranı açıklaması.
 String hesapSilKodAciklama(String phoneMasked) =>

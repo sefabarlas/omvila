@@ -215,13 +215,13 @@ export function AddCustomerModal({
         />
         <div className={styles.full}>
           <Checkbox
-            label="Randevu bilgilendirme SMS'leri gönderilsin"
+            label="Randevu bilgilendirme mesajları gönderilsin"
             description="Onay, hatırlatma ve değişiklik mesajları."
             {...form.register('sendAppointmentSms')}
           />
         </div>
         <p className={styles.formNote}>
-          Kampanya mesajı izni müşteriden alınır. Müşteri ilk randevusunda SMS ile onay verebilir.
+          Kampanya mesajı izni müşteriden alınır. Müşteri ilk randevusunda onay verebilir.
         </p>
       </form>
     </Modal>

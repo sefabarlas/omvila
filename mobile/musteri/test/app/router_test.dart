@@ -11,7 +11,7 @@ import '../helpers/fixtures.dart';
 import '../helpers/harness.dart';
 import '../helpers/hesap_fixtures.dart';
 
-const _banner = 'Bildirimler kapalı. Hatırlatmalar SMS ile gelecek.';
+const _banner = "Bildirimler kapalı. Hatırlatmalar WhatsApp'tan gelecek.";
 
 Future<TestDeps> _start(
   WidgetTester tester, {

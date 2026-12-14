@@ -19,6 +19,8 @@ abstract class _$MeProfileCWProxy {
 
   MeProfile language(MeLanguage language);
 
+  MeProfile messageChannels(MessageChannels? messageChannels);
+
   MeProfile version(String version);
 
   /// Creates a new instance with the provided field values.
@@ -36,6 +38,7 @@ abstract class _$MeProfileCWProxy {
     String phone,
     String? email,
     MeLanguage language,
+    MessageChannels? messageChannels,
     String version,
   });
 }
@@ -67,6 +70,10 @@ class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
   MeProfile language(MeLanguage language) => call(language: language);
 
   @override
+  MeProfile messageChannels(MessageChannels? messageChannels) =>
+      call(messageChannels: messageChannels);
+
+  @override
   MeProfile version(String version) => call(version: version);
 
   /// Creates a new instance with the provided field values.
@@ -85,6 +92,7 @@ class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
     Object? phone = const $CopyWithPlaceholder(),
     Object? email = const $CopyWithPlaceholder(),
     Object? language = const $CopyWithPlaceholder(),
+    Object? messageChannels = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return MeProfile(
@@ -112,6 +120,10 @@ class _$MeProfileCWProxyImpl implements _$MeProfileCWProxy {
           ? _value.language
           // ignore: cast_nullable_to_non_nullable
           : language as MeLanguage,
+      messageChannels: messageChannels == const $CopyWithPlaceholder()
+          ? _value.messageChannels
+          // ignore: cast_nullable_to_non_nullable
+          : messageChannels as MessageChannels?,
       version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
@@ -162,6 +174,12 @@ MeProfile _$MeProfileFromJson(Map<String, dynamic> json) =>
             unknownValue: MeLanguage.unknownDefaultOpenApi,
           ),
         ),
+        messageChannels: $checkedConvert(
+          'messageChannels',
+          (v) => v == null
+              ? null
+              : MessageChannels.fromJson(v as Map<String, dynamic>),
+        ),
         version: $checkedConvert('version', (v) => v as String),
       );
       return val;
@@ -174,6 +192,7 @@ Map<String, dynamic> _$MeProfileToJson(MeProfile instance) => <String, dynamic>{
   'phone': instance.phone,
   'email': instance.email,
   'language': _$MeLanguageEnumMap[instance.language]!,
+  'messageChannels': ?instance.messageChannels?.toJson(),
   'version': instance.version,
 };
 

@@ -19,4 +19,5 @@ internal sealed record PendingApprovalItem(
     Instant CreatedUtc,
     string Channel,
     string? DepositStatus,
-    Money? DepositAmount);
+    Money? DepositAmount,
+    bool? AutoCancelDisabled);

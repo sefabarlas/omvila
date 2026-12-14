@@ -1,3 +1,4 @@
+using Omvila.Modules.Notifications.Contracts;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -92,6 +93,7 @@ internal static class CustomerEndpoints
         ITenantQueries tenants,
         IPermissionResolver permissions,
         CustomerSummaryDetails details,
+        ICustomerMessageStatus messages,
         IClock clock,
         CancellationToken ct)
     {
@@ -104,7 +106,8 @@ internal static class CustomerEndpoints
 
         var view = await CustomerViewContext.LoadAsync(brandId, user, tenants, permissions, clock, ct);
         var items = await details.FillAsync(brandId, [row.ToResponse(view)], view, ct);
-        return TypedResults.Ok(items[0]);
+        var last = row.PhoneE164 is { } phone ? await messages.GetLastAsync(brandId, phone, ct) : null;
+        return TypedResults.Ok(items[0] with { LastNotification = last });
     }
 
     // Personel rolü (takvimde yalnız kendi kolonu, calendar.view = K) yalnız kendi kalemi olan randevuları görür.

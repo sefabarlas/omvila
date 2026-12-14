@@ -73,10 +73,10 @@ internal sealed class OverviewReader(
         if (cards.Approvals)
         {
             var holds = await db.Appointments.AsNoTracking()
-                .Where(a => a.BranchId == branch.Id && a.Status == AppointmentStatus.PendingApproval && a.HoldExpiresUtc != null && a.HoldExpiresUtc > now)
-                .Select(a => a.HoldExpiresUtc!.Value)
+                .Where(a => a.BranchId == branch.Id && a.Status == AppointmentStatus.PendingApproval && (a.HoldExpiresUtc == null || a.HoldExpiresUtc > now))
+                .Select(a => a.HoldExpiresUtc)
                 .ToListAsync(ct);
-            pending = new OverviewPendingApproval(holds.Count, holds.Count == 0 ? null : holds.Min());
+            pending = new OverviewPendingApproval(holds.Count, holds.Min());
         }
 
         var queue = cards.WalkIns ? await walkIns.LoadAsync(brandId, branch.Id, ct) : null;

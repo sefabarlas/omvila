@@ -15,6 +15,7 @@ import {
   normalizeIban,
   withTimeSuffix,
 } from '@omvila/ui-web/format';
+import { alsoViaChannels, channelNames, resolveChannels } from '@omvila/ui-web/channels';
 import type { Clock } from '@omvila/ui-web/time';
 import { Hourglass, Info, Timer } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -63,6 +64,8 @@ export function DepositTransfer({
   onStale,
   children,
 }: DepositTransferProps) {
+  const channels = resolveChannels(appointment.messageChannels);
+  const arrives = channels.whatsAppEnabled ? `${channelNames(channels)} mesajı` : 'SMS';
   const deposit = awaitingTransfer(appointment);
   const now = useNow(clock);
   const [busy, setBusy] = useState(false);
@@ -140,7 +143,7 @@ export function DepositTransfer({
             </h2>
             <p>
               Havalenizi salona bildirdik. Salon kaporayı hesabında görünce randevunuzu onaylar ve
-              size SMS gelir.
+              size {arrives} gelir.
             </p>
           </div>
         </section>
@@ -174,8 +177,8 @@ export function DepositTransfer({
       <div className={styles.info}>
         <Info size={20} aria-hidden="true" className={styles.infoIcon} />
         <p>
-          Salon havaleyi görünce onaylar, size SMS gelir. Kapora {dueTime} kadar gelmezse randevu
-          otomatik iptal olur ve saat başkasına açılır.
+          Salon havaleyi görünce onaylar, size {arrives} gelir. Kapora {dueTime} kadar gelmezse
+          randevu otomatik iptal olur ve saat başkasına açılır.
         </p>
       </div>
 
@@ -202,7 +205,7 @@ export function DepositTransfer({
               Havaleyi yaptım, salona bildir
             </BookingButton>
           }
-          note="Bu bilgiler SMS ile de gönderildi."
+          note={`Bu bilgiler ${alsoViaChannels(channels)} gönderildi.`}
         />
       )}
     </div>

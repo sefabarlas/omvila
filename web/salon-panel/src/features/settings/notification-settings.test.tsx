@@ -24,7 +24,7 @@ describe('Bildirimler ve SMS', () => {
     expect(
       within(nav).getByRole('link', { name: 'Bildirimler ve SMS' }).getAttribute('aria-current'),
     ).toBe('page');
-    const credits = screen.getByRole('region', { name: 'SMS kontörü' });
+    const credits = screen.getByRole('region', { name: 'Mesaj kontörü' });
     expect(within(credits).getByText('1.240')).toBeTruthy();
     expect(within(credits).getByText('bu tempoyla ~18 gün yeter')).toBeTruthy();
     const sent = screen.getByRole('region', { name: 'Bu ay gönderilen' });
@@ -45,7 +45,7 @@ describe('Bildirimler ve SMS', () => {
 
   it('tahmin yoksa alt satır yazılmaz (sahte sayı yok)', async () => {
     await open({ notificationSettings: { noEstimate: true } });
-    const credits = screen.getByRole('region', { name: 'SMS kontörü' });
+    const credits = screen.getByRole('region', { name: 'Mesaj kontörü' });
     expect(within(credits).queryByText(/gün yeter/)).toBeNull();
   });
 

@@ -6,6 +6,7 @@
 import 'package:omvila_api/src/model/manage_session_brand.dart';
 import 'package:omvila_api/src/model/manage_session_membership.dart';
 import 'package:omvila_api/src/model/subscription_banner.dart';
+import 'package:omvila_api/src/model/message_channels.dart';
 import 'package:omvila_api/src/model/manage_session_user.dart';
 import 'package:omvila_api/src/model/branch_ref.dart';
 import 'package:omvila_api/src/model/manage_session_sms_credits.dart';
@@ -31,6 +32,8 @@ class ManageSession {
     required  this.user,
 
     required  this.brand,
+
+     this.messageChannels,
 
     required  this.membership,
 
@@ -64,6 +67,18 @@ class ManageSession {
 
 
   final ManageSessionBrand brand;
+
+
+
+  @JsonKey(
+    
+    name: r'messageChannels',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MessageChannels? messageChannels;
 
 
 
@@ -134,6 +149,7 @@ class ManageSession {
     bool operator ==(Object other) => identical(this, other) || other is ManageSession &&
       other.user == user &&
       other.brand == brand &&
+      other.messageChannels == messageChannels &&
       other.membership == membership &&
       other.permissions == permissions &&
       other.branches == branches &&
@@ -144,6 +160,7 @@ class ManageSession {
     int get hashCode =>
         user.hashCode +
         brand.hashCode +
+        messageChannels.hashCode +
         membership.hashCode +
         permissions.hashCode +
         branches.hashCode +

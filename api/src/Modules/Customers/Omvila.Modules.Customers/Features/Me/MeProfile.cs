@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Text.Json.Serialization;
 using Omvila.Infrastructure.Http;
 using Omvila.Modules.Customers.Domain;
@@ -12,6 +13,7 @@ namespace Omvila.Modules.Customers.Features.Me;
 /// <param name="Email">E-posta.</param>
 /// <param name="Language">Dil (v1'de yalnız tr).</param>
 /// <param name="Version">Sürüm (ETag ile aynı).</param>
+/// <param name="MessageChannels">Açık mesaj kanalları (T-177).</param>
 internal sealed record MeProfile(
     Guid Id,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? FullName,
@@ -19,16 +21,18 @@ internal sealed record MeProfile(
     string Phone,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Email,
     string Language,
-    string Version)
+    string Version,
+    MessageChannels MessageChannels)
 {
-    public static MeProfile From(Customer customer) => new(
+    public static MeProfile From(Customer customer, MessageChannels channels) => new(
         customer.Id,
         customer.HasName ? customer.FullName : null,
         customer.HasName ? ReviewerName(customer.FullName) : null,
         customer.PhoneE164!,
         customer.Email,
         Customer.DefaultLanguageCode,
-        ETagVersion.Format(customer.Version));
+        ETagVersion.Format(customer.Version),
+        channels);
 
     // "Merve Yıldız" → "Merve Y." (ilk ad + soyadın baş harfi; tek kelimelik ad olduğu gibi).
     private static string ReviewerName(string fullName)

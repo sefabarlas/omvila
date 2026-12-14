@@ -65,6 +65,8 @@ final class FakeAuthRepository implements AuthRepository {
     otpId: 'otp-1',
     expiresInSeconds: 180,
     resendAfterSeconds: 60,
+    channel: MessageChannel.whatsApp,
+    smsFallback: false,
     phoneMasked: '0532 *** ** 67',
   );
   Object? requestError;

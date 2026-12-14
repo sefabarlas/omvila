@@ -86,7 +86,7 @@ describe('yeni randevu (kriter 11)', () => {
     expect(within(dialog).getByText('Çar 25 Kas · 14:30–15:15')).toBeTruthy();
     expect(within(dialog).getByText(/^Saç kesimi · Defne Kaya · 450/)).toBeTruthy();
     expect(
-      within(dialog).getByRole<HTMLInputElement>('switch', { name: /Müşteriye SMS gönder/ })
+      within(dialog).getByRole<HTMLInputElement>('switch', { name: /Müşteriye mesaj gönder/ })
         .checked,
     ).toBe(true);
 
@@ -194,7 +194,7 @@ describe('yeni randevu (kriter 11)', () => {
     await pickDerya(dialog);
     await pickHaircut(dialog);
     await userEvent.click(await within(dialog).findByRole('radio', { name: '14:30' }));
-    await userEvent.click(within(dialog).getByRole('switch', { name: /Müşteriye SMS gönder/ }));
+    await userEvent.click(within(dialog).getByRole('switch', { name: /Müşteriye mesaj gönder/ }));
     expect(within(dialog).getByText('Onay mesajı gitmez; hatırlatmalar yine gider.')).toBeTruthy();
     await userEvent.type(within(dialog).getByLabelText('Not (isteğe bağlı)'), 'Kısa kesim');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Randevu oluştur' }));
@@ -304,7 +304,7 @@ describe('ön doldurma', () => {
 });
 
 // Kural: yol-haritasi.md B4 (ürün sahibi kararı, 6 Ara 2026), acik-sorular.md T-161 — "Kapora iste": IBAN yoksa pasif,
-// tutar hizmet ayarından önerilir veya salon girer, kapora açıkken SMS her zaman gider; kapıda sıra ve tekrarda pasif.
+// tutar hizmet ayarından önerilir veya salon girer, kapora açıkken mesaj her zaman gider; kapıda sıra ve tekrarda pasif.
 describe('yeni randevu: kapora iste (B4)', () => {
   const depositSwitch = (dialog: HTMLElement) =>
     within(dialog).getByRole<HTMLInputElement>('switch', { name: /Kapora iste/ });
@@ -335,7 +335,7 @@ describe('yeni randevu: kapora iste (B4)', () => {
       within(dialog).getByText('Hizmetin kapora ayarından; değiştirebilirsiniz.'),
     ).toBeTruthy();
     const sms = within(dialog).getByRole<HTMLInputElement>('switch', {
-      name: /Müşteriye SMS gönder/,
+      name: /Müşteriye mesaj gönder/,
     });
     expect(sms.checked).toBe(true);
     expect(sms.disabled).toBe(true);

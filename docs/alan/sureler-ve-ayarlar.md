@@ -134,6 +134,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `SmsMaxCharsSingleCredit` | 150 | Platform | Türkçe karakterle 1 kontör sınırı: tek mesaj 155 birim, sağlayıcının her mesaja eklediği BTK "Bxxx" kodu için 5 birim ayrılır (ürün sahibi kararı 8.12.2026, T-03). Kodda `GsmLength.SingleSmsLimit`. Şablon testleri bunu doğrular | |
 | `PushTitleMaxChars` / `PushBodyMaxChars` | 40 / 90 | Platform | | |
 | `NotificationMaxAttempts` | 5 | Platform | Üstel geri çekilme: 30 sn, 2 dk, 10 dk, 30 dk, 2 sa | |
+| `WhatsAppStatusWindowHours` | 24 | Platform | WhatsApp mesajının teslim durumu gönderimden sonra bu süre boyunca sorgulanır (`PollWhatsAppDeliveries`, `Notifications:WhatsAppStatusIntervalSeconds` 20); süre dolunca durum bilinmiyor kalır (T-176) | |
 | `DefaultSmsSender` | `OMVILA` | Platform | Salona özel ad onaylanana kadar | |
 
 ## Kimlik ve güvenlik

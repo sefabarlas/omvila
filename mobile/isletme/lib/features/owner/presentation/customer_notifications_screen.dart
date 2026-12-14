@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/owner/data/owner_settings_repository.dart';
 import 'package:omvila_isletme/features/owner/presentation/owner_scaffold.dart';
 import 'package:omvila_isletme/shared/choice_sheet.dart';
@@ -79,6 +80,7 @@ class _FormState extends ConsumerState<_Form> {
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
+    final channels = ref.watch(channelsProvider);
     final note = OmvilaYazi.aciklama.copyWith(color: r.metinIkincil);
     return OwnerForm(
       title: 'Bildirimler ve SMS',
@@ -102,7 +104,7 @@ class _FormState extends ConsumerState<_Form> {
                   ),
                   Text(
                     'Her hatırlatma ayrı mesajdır. Uygulama yüklüyse önce '
-                    'bildirim gider, ulaşmazsa SMS.',
+                    'bildirim gider, ulaşmazsa ${channels.names}.',
                     style: note,
                   ),
                   Wrap(
@@ -134,9 +136,13 @@ class _FormState extends ConsumerState<_Form> {
                 ],
               ),
             ),
+            // SMS kapalıyken davet yalnız push ile gider (T-177 (b)).
             SwitchRow(
               title: 'Değerlendirme daveti',
-              subtitle: 'Randevu tamamlandığında müşteriye gönderilir.',
+              subtitle: channels.smsEnabled
+                  ? 'Randevu tamamlandığında müşteriye gönderilir.'
+                  : 'Randevu tamamlandığında OMVILA uygulaması olan müşteriye '
+                        'bildirim olarak gider.',
               value: _review,
               onChanged: (v) => setState(() => _review = v),
             ),
@@ -159,7 +165,7 @@ class _FormState extends ConsumerState<_Form> {
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk6),
-        const SectionHeader('Mesaj şablonları'),
+        const SectionHeader('SMS şablonları'),
         const SizedBox(height: OmvilaBosluk.bosluk2),
         if (s.templates.isEmpty)
           Text('Düzenlenebilen şablon yok.', style: note)
@@ -202,7 +208,13 @@ class _FormState extends ConsumerState<_Form> {
             ],
           ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
-        Text('Şablon metinlerini salon panelinden düzenlersiniz.', style: note),
+        Text(
+          channels.smsEnabled
+              ? 'Şablon metinlerini salon panelinden düzenlersiniz.'
+              : 'SMS açılınca kullanılır. Metinleri salon panelinden '
+                    'düzenlersiniz.',
+          style: note,
+        ),
       ],
     );
   }

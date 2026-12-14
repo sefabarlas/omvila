@@ -158,7 +158,7 @@ class _NotificationSettingsScreenState
         if (!(session?.isStaff ?? true)) ...[
           const SizedBox(height: OmvilaBosluk.bosluk3),
           Text(
-            'SMS kontörünün azalması, abonelik ödemesi ve müşterinin havale '
+            'Mesaj kontörünün azalması, abonelik ödemesi ve müşterinin havale '
             'bildirimi kapatılamaz.',
             style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
           ),

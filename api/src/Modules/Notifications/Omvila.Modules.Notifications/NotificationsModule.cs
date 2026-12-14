@@ -41,8 +41,7 @@ public static class NotificationsModule
         services.AddScoped<ICreditLedger, CreditLedger>();
         // Platform paneli: bakiyeler, kontör hareketleri, gönderen adı ve platform kontör eklemesi (K4).
         services.AddScoped<IPlatformCredits, Infrastructure.PlatformCredits>();
-        services.AddPeriodicJob<DispatchNotifications, NotificationsOptions>(o => Duration.FromSeconds(o.DispatchIntervalSeconds));
-        services.AddScoped<SmsDeliveryReportHandler>();
+        AddDispatch(services);
         AddAppointmentSms(services);
         services.AddScoped<InAppNotifier>();
         services.AddScoped<ICustomerDevices, CustomerDevices>();
@@ -78,11 +77,21 @@ public static class NotificationsModule
         return services;
     }
 
+    // Gönderim ve teslim durumu (SMS raporu webhook'la, WhatsApp durumu sorguyla; T-176).
+    private static void AddDispatch(IServiceCollection services)
+    {
+        services.AddPeriodicJob<DispatchNotifications, NotificationsOptions>(o => Duration.FromSeconds(o.DispatchIntervalSeconds));
+        services.AddPeriodicJob<PollWhatsAppDeliveries, NotificationsOptions>(o => Duration.FromSeconds(o.WhatsAppStatusIntervalSeconds));
+        services.AddScoped<SmsDeliveryReportHandler>();
+    }
+
     // Randevu ve kapora SMS'lerinin ortak işleri; müşteri kartı "SMS gönder" metinleri (T-140).
     private static void AddAppointmentSms(IServiceCollection services)
     {
         services.AddScoped<AppointmentSms>();
         services.AddScoped<DepositSms>();
+        services.AddScoped<IDepositRequestReach, DepositRequestReach>();
+        services.AddScoped<ICustomerMessageStatus, CustomerMessageStatus>();
         // Saklama (T-169): bildirim gövdesi, telefon, panel ve uygulama bildirimleri, pasif cihazlar.
         services.AddExpiredRecordPurger<NotificationsRecordPurger>();
         services.AddScoped<ICustomerSmsDrafts, CustomerSmsDrafts>();

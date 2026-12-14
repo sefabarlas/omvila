@@ -11,6 +11,7 @@
 | `lib/format.dart` | Para, tarih, süre, telefon, IBAN, sayı biçimleri; `parseLocalDate` / `localDateOf` (API'nin `format: date` alanı ↔ "2026-11-25"); `packages/ui-web/src/format` ile aynı kurallar ve test örnekleri |
 | `lib/person_name.dart` | Ad soyad kuralı (T-130): `personNameError`, `normalizePersonName`, `personNameMessage`; `packages/ui-web/src/format/name.ts` ile aynı örnekler |
 | `lib/turkish_suffix.dart` | Özel ada Türkçe ekler: `withGenitive` ("Kuaför Defne'nin", "Spa Moda'nın"; ek çıkarılamazsa `null`, çağıran eksiz cümle kurar); bildirimler.md § ek uyumu |
+| `lib/channels.dart` | Kanal adı geçen metinler (`via`, `alsoVia`, `names`, `codeSentText`; T-176 (8)); `packages/ui-web/src/channels` ile aynı kurallar |
 | `lib/time.dart` | `Clock` / `SystemClock` / `FixedClock` ("şimdi" yalnız buradan) ve şube saat dilimiyle dönüşüm (`timezone` paketi); `packages/ui-web/src/time` ile aynı işlevler |
 | `lib/motion.dart` | Azaltılmış hareket (`reduceMotion`, `motionDuration`); süre ve eğri sabitleri temadaki `OmvilaHareket` |
 | `lib/errors/tr.dart` | `ErrorCode` → Türkçe mesaj; metinler `packages/ui-web/src/errors/tr.ts` ile birebir (test denetler) |

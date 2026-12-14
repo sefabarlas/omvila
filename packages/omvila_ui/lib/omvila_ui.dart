@@ -4,6 +4,7 @@ library;
 
 export 'api/api_client.dart';
 export 'api/api_problem.dart';
+export 'channels.dart';
 export 'errors/tr.dart';
 export 'format.dart';
 export 'motion.dart';

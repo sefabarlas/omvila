@@ -181,6 +181,12 @@ class AuthController extends AsyncNotifier<ManageSession?> {
   }
 }
 
+/// Açık mesaj kanalları (oturumdan; T-176 (8)).
+final channelsProvider = Provider<MessageChannels>(
+  (ref) =>
+      resolveChannels(ref.watch(authControllerProvider).value?.messageChannels),
+);
+
 /// Oturumdaki kullanıcının izinleri ve rolü.
 extension SessionPermissions on ManageSession {
   /// İzin var mı (roller-yetkiler.md).

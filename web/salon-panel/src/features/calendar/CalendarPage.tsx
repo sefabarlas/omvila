@@ -185,7 +185,7 @@ export function CalendarPage({ search }: { search: CalendarSearch }) {
       : mode === 'hafta'
         ? `${formatDate(target.date, 'panel')} gününe taşı`
         : 'Saati değiştir';
-    return `${where} · ${target.startTime}–${target.endTime} · müşteriye SMS gider`;
+    return `${where} · ${target.startTime}–${target.endTime} · müşteriye mesaj gider`;
   };
 
   const onSlotClick = (slot: CalendarSlot) => {

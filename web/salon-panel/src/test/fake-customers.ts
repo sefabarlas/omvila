@@ -62,6 +62,11 @@ export const customersFixture: CustomerSummary[] = [
     lastVisitOn: '2026-11-25',
     totalSpent: money(14860),
     tags: ['Düzenli', 'Paketli'],
+    lastNotification: {
+      channel: 'WhatsApp',
+      status: 'Delivered',
+      sentUtc: '2026-11-24T09:00:00Z',
+    },
     notes: 'Boya: 7.1, %6 oksidan. Amonyaksız ürün tercih ediyor.',
   },
   {

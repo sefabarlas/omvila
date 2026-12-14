@@ -266,14 +266,14 @@ const screens: ScreenCase[] = [
     name: 'AyarlarBildirim',
     heading: 'Ayarlar',
     setup: ownerScreen,
-    act: (page) => expect(page.getByRole('heading', { name: 'Mesaj şablonları' })).toBeVisible(),
+    act: (page) => expect(page.getByRole('heading', { name: 'SMS şablonları' })).toBeVisible(),
   },
   {
     path: '/ayarlar/bildirimler',
     name: 'AyarlarBildirim899',
     heading: 'Ayarlar',
     setup: ownerScreen,
-    act: (page) => expect(page.getByRole('heading', { name: 'Mesaj şablonları' })).toBeVisible(),
+    act: (page) => expect(page.getByRole('heading', { name: 'SMS şablonları' })).toBeVisible(),
     viewport: { width: 899, height: 1200 },
   },
   {
@@ -883,7 +883,8 @@ const screens: ScreenCase[] = [
     name: 'MusteriKartiSms',
     heading: 'Selin Öztürk',
     setup: async (page) => {
-      await customersDemo(page);
+      // Elle SMS yalnız SMS kanalı açıkken sunulur (T-176 (8)).
+      await customersDemo(page, { smsEnabled: true });
       await page.route(/\/api\/v1\/manage\/customers\/[^/?]+\/sms$/, (route) =>
         route.fulfill({
           json: {
@@ -1202,7 +1203,7 @@ const screens: ScreenCase[] = [
     act: async (page) => {
       await page.getByRole('button', { name: 'Kontör al' }).first().click();
       const dialog = page.getByRole('dialog', { name: 'Kontör al' });
-      await expect(dialog.getByText('20.000 SMS')).toBeVisible();
+      await expect(dialog.getByText('20.000 kontör')).toBeVisible();
       await settle(page);
     },
   },
@@ -1288,7 +1289,7 @@ const screens: ScreenCase[] = [
     setup: loginDemo,
     act: async (page) => {
       await page.getByLabel('Cep telefonu').fill('0532 418 77 05');
-      await page.getByRole('button', { name: 'SMS kodu gönder' }).click();
+      await page.getByRole('button', { name: 'Doğrulama kodu gönder' }).click();
       await expect(page.getByRole('heading', { level: 1, name: 'Kodu girin' })).toBeVisible();
       await page.getByLabel('Doğrulama kodu, hane 1').click();
       await page.keyboard.type('4821');

@@ -19,6 +19,8 @@ abstract class _$PublicAppointmentCWProxy {
 
   PublicAppointment displayStatus(DisplayStatus displayStatus);
 
+  PublicAppointment messageChannels(MessageChannels? messageChannels);
+
   PublicAppointment brand(PublicAppointmentBrand brand);
 
   PublicAppointment branch(PublicAppointmentBranch branch);
@@ -68,6 +70,7 @@ abstract class _$PublicAppointmentCWProxy {
     String manageUrl,
     AppointmentStatus status,
     DisplayStatus displayStatus,
+    MessageChannels? messageChannels,
     PublicAppointmentBrand brand,
     PublicAppointmentBranch branch,
     DateTime startUtc,
@@ -115,6 +118,10 @@ class _$PublicAppointmentCWProxyImpl implements _$PublicAppointmentCWProxy {
   @override
   PublicAppointment displayStatus(DisplayStatus displayStatus) =>
       call(displayStatus: displayStatus);
+
+  @override
+  PublicAppointment messageChannels(MessageChannels? messageChannels) =>
+      call(messageChannels: messageChannels);
 
   @override
   PublicAppointment brand(PublicAppointmentBrand brand) => call(brand: brand);
@@ -192,6 +199,7 @@ class _$PublicAppointmentCWProxyImpl implements _$PublicAppointmentCWProxy {
     Object? manageUrl = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
     Object? displayStatus = const $CopyWithPlaceholder(),
+    Object? messageChannels = const $CopyWithPlaceholder(),
     Object? brand = const $CopyWithPlaceholder(),
     Object? branch = const $CopyWithPlaceholder(),
     Object? startUtc = const $CopyWithPlaceholder(),
@@ -237,6 +245,10 @@ class _$PublicAppointmentCWProxyImpl implements _$PublicAppointmentCWProxy {
           ? _value.displayStatus
           // ignore: cast_nullable_to_non_nullable
           : displayStatus as DisplayStatus,
+      messageChannels: messageChannels == const $CopyWithPlaceholder()
+          ? _value.messageChannels
+          // ignore: cast_nullable_to_non_nullable
+          : messageChannels as MessageChannels?,
       brand: brand == const $CopyWithPlaceholder() || brand == null
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
@@ -373,6 +385,12 @@ PublicAppointment _$PublicAppointmentFromJson(
         unknownValue: DisplayStatus.unknownDefaultOpenApi,
       ),
     ),
+    messageChannels: $checkedConvert(
+      'messageChannels',
+      (v) => v == null
+          ? null
+          : MessageChannels.fromJson(v as Map<String, dynamic>),
+    ),
     brand: $checkedConvert(
       'brand',
       (v) => PublicAppointmentBrand.fromJson(v as Map<String, dynamic>),
@@ -445,6 +463,7 @@ Map<String, dynamic> _$PublicAppointmentToJson(
   'manageUrl': instance.manageUrl,
   'status': _$AppointmentStatusEnumMap[instance.status]!,
   'displayStatus': _$DisplayStatusEnumMap[instance.displayStatus]!,
+  'messageChannels': ?instance.messageChannels?.toJson(),
   'brand': instance.brand.toJson(),
   'branch': instance.branch.toJson(),
   'startUtc': instance.startUtc.toIso8601String(),

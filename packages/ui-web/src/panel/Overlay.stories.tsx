@@ -47,7 +47,7 @@ export const ModalVeYanPanel = () => {
           </>
         }
       >
-        Müşteriye iptal SMS'i gider. Bu işlem geri alınamaz.
+        Müşteriye iptal mesajı gider. Bu işlem geri alınamaz.
       </Modal>
       <Drawer
         open={drawer}

@@ -1,3 +1,4 @@
+import { resolveChannels, viaChannels } from '@omvila/ui-web/channels';
 import { formatMoney } from '@omvila/ui-web/format';
 import type { Clock } from '@omvila/ui-web/time';
 import { Clock as ClockIcon, Info } from 'lucide-react';
@@ -33,8 +34,8 @@ export function RequestStep({ appointment, phoneMasked, showPrices, clock }: Req
       <div className={shared.center} role="status">
         <h2 className={shared.titleMedium}>Talebiniz alındı</h2>
         <p className={styles.lead}>
-          {responseSentence(brand.name, window)} Onaylandığında {sentTo(phoneMasked)} SMS
-          göndereceğiz.
+          {responseSentence(brand.name, window)} Onaylandığında {sentTo(phoneMasked)}{' '}
+          {viaChannels(resolveChannels(appointment.messageChannels))} haber vereceğiz.
         </p>
       </div>
 
@@ -42,7 +43,7 @@ export function RequestStep({ appointment, phoneMasked, showPrices, clock }: Req
         {showPrices ? (
           <strong className={cardStyles.total}>{formatMoney(appointment.total)}</strong>
         ) : null}
-        <span className={cardStyles.footNote}>Salon onaylayınca SMS ile bildireceğiz</span>
+        <span className={cardStyles.footNote}>Salon onaylayınca haber vereceğiz</span>
       </AppointmentCard>
 
       <div className={shared.infoBox}>

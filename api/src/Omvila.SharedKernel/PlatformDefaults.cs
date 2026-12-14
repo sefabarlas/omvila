@@ -120,6 +120,9 @@ public static class PlatformDefaults
     /// <summary>sureler-ve-ayarlar.md § Bildirim ve iletişim: SmsUsageWindowDays 30 ("bu tempoyla ~18 gün yeter" son 30 günün ortalamasıyla; sözleşme SmsOverview).</summary>
     public const int SmsUsageWindowDays = 30;
 
+    /// <summary>sureler-ve-ayarlar.md § Bildirim ve iletişim: WhatsAppStatusWindowHours 24 (teslim durumu bu süre boyunca sorgulanır; T-176).</summary>
+    public const int WhatsAppStatusWindowHours = 24;
+
     /// <summary>sureler-ve-ayarlar.md § Bildirim ve iletişim: ReviewInviteDelayMinutes (değerlendirme daveti tamamlandıktan 120 dk sonra).</summary>
     public const int ReviewInviteDelayMinutes = 120;
 
