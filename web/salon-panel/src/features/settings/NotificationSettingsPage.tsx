@@ -310,19 +310,15 @@ export function NotificationSettingsPage() {
               description={
                 channels.smsEnabled
                   ? 'Randevu tamamlandığında müşteriye gönderilir.'
-                  : 'Randevu tamamlandığında müşteriye gönderilir. SMS açılana kadar gönderilmez.'
+                  : 'Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider.'
               }
             >
-              {channels.smsEnabled ? (
-                <Switch
-                  label="Değerlendirme daveti"
-                  hideLabel
-                  aria-describedby="degerlendirme-daveti-aciklama"
-                  {...form.register('reviewInviteEnabled')}
-                />
-              ) : (
-                <Badge>Gönderilmiyor</Badge>
-              )}
+              <Switch
+                label="Değerlendirme daveti"
+                hideLabel
+                aria-describedby="degerlendirme-daveti-aciklama"
+                {...form.register('reviewInviteEnabled')}
+              />
             </SettingRow>
           </SettingRows>
         </SettingsCard>
