@@ -68,4 +68,4 @@ Material'da doğrudan karşılığı olmayan bileşenler için ortak bir `omvila
 - `Switch.adaptive`, `AlertDialog.adaptive` ve `showAdaptiveDialog` kullanın. iOS'ta Cupertino görünümü otomatik gelir.
 - Kök ekranlarda iOS'ta `CupertinoSliverNavigationBar` (büyük başlık), Android'de `SliverAppBar.large` kullanın.
 - Geri hareketi iOS'ta kenardan kaydırmadır. Android'de sistem geri tuşu alt sayfayı ve diyaloğu önce kapatır.
-- SMS kodunu otomatik doldurmak için iOS'ta `AutofillHints.oneTimeCode`, Android'de SMS Retriever API kullanın.
+- Doğrulama kodu WhatsApp'tan gelir. Otomatik doldurma SMS açılınca çalışır; bunun için iOS'ta `AutofillHints.oneTimeCode`, Android'de SMS Retriever API kullanın.
