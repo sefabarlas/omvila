@@ -19,7 +19,7 @@ export interface ModalProps { title: string; description?: string; open?: boolea
 export interface ToastProps { tone?: 'basari' | 'hata' | 'uyari' | 'bilgi'; title: string; description?: string; action?: React.ReactNode; onClose?: () => void }
 export interface BannerProps { tone?: 'basari' | 'hata' | 'uyari' | 'bilgi'; title?: string; action?: React.ReactNode; children?: React.ReactNode }
 export interface EmptyStateProps { icon?: string; title: string; description?: string; action?: React.ReactNode }
-export interface SidebarProps { items: Array<{ title?: string; items: Array<{ id: string; label: string; icon: string; count?: number }> }>; active?: string; branch?: string; user?: { name: string; role?: string }; collapsed?: boolean }
+export interface SidebarProps { items: Array<{ title?: string; items: Array<{ id: string; label: string; icon: string; count?: number }> }>; active?: string; branch?: string; user?: { name: string; role?: string; open?: boolean }; collapsed?: boolean }
 export interface TopbarProps { title: string; subtitle?: string; actions?: React.ReactNode; search?: boolean; notifications?: number }
 export interface FilterBarProps { filters: Array<{ id: string; label: string; active?: boolean }>; onRemove?: (id: string) => void; children?: React.ReactNode }
 export interface StatCardProps { label: string; value: React.ReactNode; delta?: string; trend?: 'up' | 'down'; hint?: string; icon?: string }
@@ -62,3 +62,5 @@ export declare function DayCalendar(props: DayCalendarProps): React.ReactElement
 export declare function WeekCalendar(props: WeekCalendarProps): React.ReactElement;
 export declare function TimeSlotPicker(props: TimeSlotPickerProps): React.ReactElement;
 declare global { interface Window { OmvilaPanel: { Logo: typeof Logo; Icon: typeof Icon; Button: typeof Button; IconButton: typeof IconButton; TextField: typeof TextField; Select: typeof Select; Checkbox: typeof Checkbox; Radio: typeof Radio; Switch: typeof Switch; Badge: typeof Badge; StatusBadge: typeof StatusBadge; Avatar: typeof Avatar; Tooltip: typeof Tooltip; Tabs: typeof Tabs; Modal: typeof Modal; Toast: typeof Toast; Banner: typeof Banner; EmptyState: typeof EmptyState; Sidebar: typeof Sidebar; Topbar: typeof Topbar; FilterBar: typeof FilterBar; StatCard: typeof StatCard; DataTable: typeof DataTable; CustomerRow: typeof CustomerRow; AppointmentBlock: typeof AppointmentBlock; AppointmentCard: typeof AppointmentCard; CalendarToolbar: typeof CalendarToolbar; DayCalendar: typeof DayCalendar; WeekCalendar: typeof WeekCalendar; TimeSlotPicker: typeof TimeSlotPicker } } }
+export interface ProfileMenuProps { name: string; role?: string; theme?: 'acik' | 'koyu' | 'sistem'; onTheme?: (t: 'acik' | 'koyu' | 'sistem') => void; onSignOut?: () => void; style?: React.CSSProperties }
+export declare function ProfileMenu(props: ProfileMenuProps): React.ReactElement;
