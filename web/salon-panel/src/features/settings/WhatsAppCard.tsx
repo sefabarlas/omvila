@@ -32,11 +32,11 @@ export function WhatsAppCard({ smsEnabled }: { smsEnabled: boolean }) {
         <SettingRow
           id="yalniz-sms"
           narrow
-          title="Değerlendirme daveti, sıra yaklaştı"
+          title="Sıra yaklaştı"
           description={
             smsEnabled
-              ? 'Bu mesajlar yalnız SMS ile gider.'
-              : 'Bu mesajlar yalnız SMS ile gider; SMS açılana kadar gönderilmez.'
+              ? 'Bu mesaj yalnız SMS ile gider.'
+              : 'Bu mesaj yalnız SMS ile gider; SMS açılana kadar gönderilmez.'
           }
         >
           <Badge>{smsEnabled ? 'Yalnız SMS' : 'Gönderilmiyor'}</Badge>
