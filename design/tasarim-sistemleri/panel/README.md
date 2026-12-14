@@ -90,7 +90,7 @@ Bu bölüm `omvila-teknik-kurallar-ve-kisitlar.md` ile hizalanmıştır.
 - **Prim:** Randevu **tamamlanınca** doğar; iptal ve gelmemede ters kayıt açılır.
 - **Telefon:** `Staff` rolü maskeli, yönetici ve sahip tam numara görür.
 - **Kişisel veri:** Sağlık verisi (alerji, hassasiyet, rahatsızlık) için alan, etiket veya örnek metin kullanılmaz. Doğum tarihi yerine doğum yılı.
-- **Sistem durumları** (Salon Paneli tuvalinde "Durum desenleri"): kayıt çakışması (RowVersion), saat az önce doldu, SMS kodu deneme sınırı, kontör az, bulunamadı (404), yetkiniz yok (403), abonelik ödeme gecikti / salt okunur, Google Takvim bağlantısı koptu, kapora alınamaz. Hepsi `Banner` veya `EmptyState` ile kurulur.
+- **Sistem durumları** (Salon Paneli tuvalinde "Durum desenleri"): kayıt çakışması (RowVersion), saat az önce doldu, doğrulama kodu deneme sınırı, kontör az, bulunamadı (404), yetkiniz yok (403), abonelik ödeme gecikti / salt okunur, Google Takvim bağlantısı koptu, kapora alınamaz. Hepsi `Banner` veya `EmptyState` ile kurulur.
 
 ## Tablet, telefon ve dokunmatik (son kontrol)
 - **600–1199px:** kenar menü 72px ikon şeridine iner (etiketler gizlenir, sayı rozeti ikonun köşesine geçer), arama kutusu 220px olur.
