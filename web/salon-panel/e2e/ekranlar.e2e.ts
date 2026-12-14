@@ -266,14 +266,14 @@ const screens: ScreenCase[] = [
     name: 'AyarlarBildirim',
     heading: 'Ayarlar',
     setup: ownerScreen,
-    act: (page) => expect(page.getByRole('heading', { name: 'Mesaj şablonları' })).toBeVisible(),
+    act: (page) => expect(page.getByRole('heading', { name: 'SMS şablonları' })).toBeVisible(),
   },
   {
     path: '/ayarlar/bildirimler',
     name: 'AyarlarBildirim899',
     heading: 'Ayarlar',
     setup: ownerScreen,
-    act: (page) => expect(page.getByRole('heading', { name: 'Mesaj şablonları' })).toBeVisible(),
+    act: (page) => expect(page.getByRole('heading', { name: 'SMS şablonları' })).toBeVisible(),
     viewport: { width: 899, height: 1200 },
   },
   {
@@ -883,7 +883,8 @@ const screens: ScreenCase[] = [
     name: 'MusteriKartiSms',
     heading: 'Selin Öztürk',
     setup: async (page) => {
-      await customersDemo(page);
+      // Elle SMS yalnız SMS kanalı açıkken sunulur (T-176 (8)).
+      await customersDemo(page, { smsEnabled: true });
       await page.route(/\/api\/v1\/manage\/customers\/[^/?]+\/sms$/, (route) =>
         route.fulfill({
           json: {

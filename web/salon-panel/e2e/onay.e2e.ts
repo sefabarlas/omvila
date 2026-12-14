@@ -466,7 +466,11 @@ function depositDetail(state: DepositState, remindedUtc: string | null = null) {
 }
 
 /** Genel bakış ve takvim demosu + kaporalı randevunun ayrıntısı, kuyruğu ve kapora uçları. */
-async function depositDemo(page: Page, initial: DepositState = 'Awaiting'): Promise<DepositCall[]> {
+async function depositDemo(
+  page: Page,
+  initial: DepositState = 'Awaiting',
+  undelivered = false,
+): Promise<DepositCall[]> {
   await overviewDemo(page, { noShows: false });
   const calls: DepositCall[] = [];
   let state: DepositState = initial;
@@ -509,7 +513,15 @@ async function depositDemo(page: Page, initial: DepositState = 'Awaiting'): Prom
   await page.route(`**/api/v1/manage/appointments/${depositId}`, (route) =>
     route.request().method() === 'OPTIONS'
       ? route.fallback()
-      : route.fulfill(json(depositDetail(state, remindedUtc))),
+      : route.fulfill(
+          json({
+            ...depositDetail(state, remindedUtc),
+            // Kapora isteği ulaşmadı: otomatik iptal kapalı (T-177).
+            undeliveredMessage: undelivered
+              ? { eventCode: 'deposit.awaiting', autoCancelDisabled: true }
+              : null,
+          }),
+        ),
   );
   await page.route(
     new RegExp(
@@ -657,11 +669,17 @@ test.describe('Kapora: panelde kapora bekleyen randevu', () => {
   });
 });
 
-const depositScreens: { name: string; state: DepositState; ready: string }[] = [
+const depositScreens: {
+  name: string;
+  state: DepositState;
+  ready: string;
+  undelivered?: boolean;
+}[] = [
   {
     name: 'RandevuPanelKapora',
     state: 'Awaiting',
-    ready: 'Banka uygulamanızda açıklama kodunu arayın.',
+    undelivered: true,
+    ready: 'Müşteriye ulaşılamadı.',
   },
   {
     name: 'RandevuPanelHavale',
@@ -693,7 +711,7 @@ for (const screen of depositScreens) {
           // Depolama kapalıysa sistem teması kullanılır.
         }
       }, theme);
-      await depositDemo(page, screen.state);
+      await depositDemo(page, screen.state, screen.undelivered);
       await page.goto('/takvim');
       await page
         .getByRole('region', { name: 'Günlük takvim' })
