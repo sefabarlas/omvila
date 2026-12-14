@@ -54,6 +54,10 @@ const customers = demoCustomers.map(
     fullName,
     phone,
     birthYear: i === 0 ? 1994 : null,
+    lastNotification:
+      i === 0
+        ? { channel: 'WhatsApp', status: 'Delivered', sentUtc: '2026-11-25T07:30:00Z' }
+        : null,
     visitCount: visits,
     noShowCount: noShows ?? 0,
     lastVisitOn: last,
@@ -144,11 +148,15 @@ const rebookItems = demoRebook.map(
  * Müşteri listesi, kartı ve randevuları; tam yetkili sahip oturumu. `empty`: hiç müşteri yok (MusterilerBos). `rebookEmpty`:
  * tekrar zamanı gelen müşteri yok (MusterilerTekrarBos).
  */
-export async function customersDemo(page: Page, { empty = false, rebookEmpty = false } = {}) {
+export async function customersDemo(
+  page: Page,
+  { empty = false, rebookEmpty = false, smsEnabled = false } = {},
+) {
   await page.clock.setFixedTime(demoNow);
   await sessionAs(page, {
     permissions: ownerPermissions,
     membership: { role: 'Owner', branchIds: [], staffId: '0193a8f0-0000-7000-8000-0000000000c1' },
+    messageChannels: { whatsAppEnabled: true, smsEnabled },
   });
   await page.route(/\/api\/v1\/manage\/customers(\?.*)?$/, async (route) => {
     const request = route.request();
