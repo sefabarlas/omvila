@@ -17,9 +17,13 @@ x-api-env: &api-env
   # Staging'de sahte SMS/push sağlayıcısına izin (T-73); gerçek SMS sağlayıcısı canlıya çıkışta (T-03).
   Staging__AllowFakeProviders: 'true'
   # SMS_PROVIDER boş yazılırsa SMS kapanır: canlıya çıkıştaki durum (T-177) böyle denenir. Yazılmazsa Fake.
+  # SMS_PROVIDER=Mutlucell gerçek SMS gönderir (T-03); kimlik yalnız staging.env'de.
   Sms__Provider: ${SMS_PROVIDER-Fake}
+  Sms__Providers__mutlucell__Username: ${SMS_MUTLUCELL_USERNAME:-}
+  Sms__Providers__mutlucell__Password: ${SMS_MUTLUCELL_PASSWORD:-}
   # WhatsApp: varsayılan sahte (mesajlar SMS günlüğünde); WHATSAPP_PROVIDER=Verimor gerçek mesaj gönderir (T-176).
-  WhatsApp__Provider: ${WHATSAPP_PROVIDER:-Fake}
+  # Boş yazılırsa WhatsApp kapanır ve mesajlar doğrudan SMS'e gider (gerçek SMS denemesi).
+  WhatsApp__Provider: ${WHATSAPP_PROVIDER-Fake}
   WhatsApp__Providers__verimor__ApiKey: ${WHATSAPP_VERIMOR_API_KEY:-}
   # /dev/sms yalnız SMS günlüğünün korumalı adresinden (Caddy özgün Host'u iletir); diğer Host'lar 404 (ek savunma).
   Sms__DevLog__AllowedHost: ${SMS_HOST:-sms.test.omvila.com.tr}
