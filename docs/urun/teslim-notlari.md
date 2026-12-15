@@ -36,7 +36,7 @@ Renkler yalnızca semantik tokenlarla verilir; koyu tema `data-theme="dark"` ile
 
 - OMVILA ödeme almaz ve uygulamada kartla ödeme yoktur. Kaporayı müşteri salonun IBAN'ına havale eder, salon "Kapora geldi" ile işaretler; iadeyi salon yapar.
 - Uygulamada salon keşfi yoktur; müşteri salonu bağlantı veya QR ile ekler.
-- Kanallar SMS, push, e-posta ve WhatsApp. WhatsApp yalnız randevu ve kapora bildirimleri ile doğrulama kodu içindir (Meta onaylı şablon); kampanya yoktur. Canlıya WhatsApp ile çıkılır, SMS kapalı yedektir; açıldığında WhatsApp'ın ulaşamadığı mesaj SMS ile gider (14 Aralık 2026).
+- Kanallar SMS, push, e-posta ve WhatsApp. WhatsApp yalnız randevu ve kapora bildirimleri ile doğrulama kodu içindir (Meta onaylı şablon); kampanya yoktur. Canlıya WhatsApp ile çıkılır, SMS yedektir; WhatsApp'ın ulaşamadığı mesaj SMS ile gider (14 Aralık 2026). Canlıda SMS 15 Aralık 2026'da Mutlucell ile açıldı.
 - Sağlık verisi tutulmaz.
 
 ## Yüzey bazında akışlar
