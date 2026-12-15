@@ -156,7 +156,7 @@ public static class InfrastructureServiceCollectionExtensions
         }
 
         // Mutlucell (OMVILA başlığı onaylı sağlayıcı, T-03): kimlik ortamdan gelmeli, eksikse açılış durur. Teslim raporu web
-        // kancası yok (rapor sorguyla; ayrı iş), bu yüzden teslim raporu adaptörü kaydedilmez.
+        // kancası yok: web kancası adaptörü kaydedilmez, rapor PollSmsDeliveries işiyle sorgulanır.
         var mutlucell = services.AddOptions<MutlucellSmsProviderOptions>().Bind(configuration.GetSection(MutlucellSmsProviderOptions.Section));
         services.AddHttpClient(MutlucellSmsSender.HttpClientName);
         if (string.Equals(smsProvider, SmsOptions.MutlucellProvider, StringComparison.Ordinal))
@@ -164,6 +164,11 @@ public static class InfrastructureServiceCollectionExtensions
             mutlucell
                 .Validate(o => o.IsValid(), "Mutlucell ayarları eksik (Sms__Providers__mutlucell__Username, __Password ortam değişkenleri).")
                 .ValidateOnStart();
+            services.AddScoped<ISmsDeliveryReportPoller, MutlucellSmsDeliveryReportPoller>();
+        }
+        else
+        {
+            services.AddSingleton<ISmsDeliveryReportPoller, NoSmsDeliveryReportPoller>();
         }
     }
 

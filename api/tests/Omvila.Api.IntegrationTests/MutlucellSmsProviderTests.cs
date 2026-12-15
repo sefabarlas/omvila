@@ -9,7 +9,7 @@ using Omvila.TestKit;
 namespace Omvila.Api.IntegrationTests;
 
 // Kural: T-03 Mutlucell adaptörü — Sms:Provider=Mutlucell iken kimlik zorunludur (eksikse açılış durur); teslim raporu web
-// kancası yoktur, bu yüzden hiçbir sağlayıcının rapor yolu açık değildir.
+// kancası yoktur, bu yüzden hiçbir sağlayıcının rapor yolu açık değildir; rapor sorguyla alınır (PollSmsDeliveries).
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class MutlucellSmsProviderTests(PostgresFixture db)
@@ -25,6 +25,8 @@ public sealed class MutlucellSmsProviderTests(PostgresFixture db)
         (await PostAsync(client, "/api/v1/webhooks/sms/mutlucell")).StatusCode.ShouldBe(HttpStatusCode.NotFound);
         (await PostAsync(client, "/api/v1/webhooks/sms/fake")).StatusCode.ShouldBe(HttpStatusCode.NotFound);
         factory.Services.GetRequiredService<IOptions<SmsOptions>>().Value.Provider.ShouldBe(SmsOptions.MutlucellProvider);
+        using var scope = factory.Services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<ISmsDeliveryReportPoller>().GetType().Name.ShouldBe("MutlucellSmsDeliveryReportPoller");
     }
 
     [Fact]
