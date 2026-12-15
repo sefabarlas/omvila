@@ -136,13 +136,12 @@ class _FormState extends ConsumerState<_Form> {
                 ],
               ),
             ),
-            // SMS kapalıyken davet yalnız push ile gider (T-177 (b)).
+            // Davet yalnız push ile gider (bildirimler.md review.invite).
             SwitchRow(
               title: 'Değerlendirme daveti',
-              subtitle: channels.smsEnabled
-                  ? 'Randevu tamamlandığında müşteriye gönderilir.'
-                  : 'Randevu tamamlandığında OMVILA uygulaması olan müşteriye '
-                        'bildirim olarak gider.',
+              subtitle:
+                  'Randevu tamamlandığında OMVILA uygulaması olan '
+                  'müşteriye bildirim olarak gider.',
               value: _review,
               onChanged: (v) => setState(() => _review = v),
             ),

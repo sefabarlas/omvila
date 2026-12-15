@@ -71,10 +71,12 @@ describe('Bildirimler ve SMS: kanal durumu', () => {
     });
   });
 
-  it('SMS de açık: ulaşmayan mesaj SMS ile gider, davet her müşteriye gider', async () => {
+  it('SMS de açık: ulaşmayan mesaj SMS ile gider, davet yine yalnız bildirimle gider', async () => {
     renderApp('/ayarlar/bildirimler', { session: both });
     expect(await screen.findByText(/WhatsApp'a ulaşmayan mesaj SMS ile gider\.$/)).toBeTruthy();
-    expect(screen.getByText('Randevu tamamlandığında müşteriye gönderilir.')).toBeTruthy();
+    expect(
+      screen.getByText('Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider.'),
+    ).toBeTruthy();
     expect(screen.getByText('SMS · 120 WhatsApp · 1.904 bildirim')).toBeTruthy();
     expect(screen.getByText('Kontör biterse WhatsApp mesajı ve SMS gönderilmez.')).toBeTruthy();
   });
