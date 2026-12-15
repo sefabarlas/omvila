@@ -221,7 +221,7 @@ describe('tamamla ve ödeme al (OdemeAl)', () => {
     expect(within(modal).getByLabelText<HTMLInputElement>('Tutar').value).toBe('450');
     expect(
       await within(modal).findByText(
-        "Tamamlandığında Defne Kaya'nın primi hak edilir ve müşteriye değerlendirme daveti gider.",
+        "Tamamlandığında Defne Kaya'nın primi hak edilir; müşterinin uygulaması varsa değerlendirme daveti gider.",
       ),
     ).toBeTruthy();
 
@@ -435,7 +435,7 @@ describe('sadakat hediyesi (OdemeAlHediye)', () => {
   });
 
   // Kural: T-177 (b), ürün sahibi kararı 14.12.2026: SMS kapalıyken davet yalnız uygulaması olan müşteriye gider.
-  it('SMS kapalı: davet cümlesi "müşterinin uygulaması varsa" der', async () => {
+  it('SMS kapalı da açık da: davet cümlesi "müşterinin uygulaması varsa" der', async () => {
     const { modal } = await openCheckout({
       loyalty: { unconfigured: true },
       session: { ...owner, messageChannels: { whatsAppEnabled: true, smsEnabled: false } },
@@ -460,7 +460,7 @@ describe('sadakat hediyesi (OdemeAlHediye)', () => {
     expect(within(modal).queryByLabelText('Tutar')).toBeNull();
     expect(
       within(modal).getByText(
-        'Tamamlandığında randevu kapanır (hediye kaleminde prim yok) ve müşteriye değerlendirme daveti gider.',
+        'Tamamlandığında randevu kapanır (hediye kaleminde prim yok); müşterinin uygulaması varsa değerlendirme daveti gider.',
       ),
     ).toBeTruthy();
 

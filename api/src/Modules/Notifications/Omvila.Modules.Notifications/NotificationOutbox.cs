@@ -25,6 +25,14 @@ internal sealed class NotificationOutbox(
         // Şablon ve değişkenler kuyruğa yazarken denetlenir: eksik değişken gönderimde değil burada patlar.
         _ = SmsTemplates.Render(notification.EventCode, notification.Values, notification.Variant);
 
+        // Kural: bildirimler.md review.invite — yalnız push; SMS ve WhatsApp açık olsa da denenmez. Uygulama hesabı yoksa satır yazılmaz.
+        var pushCustomer = PushCustomer(notification);
+        var pushOnly = PushOnlyEvents.Contains(notification.EventCode);
+        if (pushOnly && pushCustomer is null)
+        {
+            return;
+        }
+
         db.Outbox.Add(NotificationMessage.ForPhone(
             ids.New(),
             notification.BrandId,
@@ -36,8 +44,9 @@ internal sealed class NotificationOutbox(
             notification.Reference?.Type,
             notification.Reference?.Id,
             notification.Variant,
-            PushCustomer(notification),
-            whatsApp.Value.IsEnabled && WhatsAppTemplates.Has(notification.EventCode, notification.Variant)));
+            pushCustomer,
+            !pushOnly && whatsApp.Value.IsEnabled && WhatsAppTemplates.Has(notification.EventCode, notification.Variant),
+            pushOnly));
         await db.SaveChangesAsync(ct);
     }
 
@@ -106,6 +115,9 @@ internal sealed class NotificationOutbox(
             : null;
 
     private const string DepositEventPrefix = "deposit.";
+
+    // Yalnız push ile giden müşteri olayları (ürün sahibi kararı, 15.12.2026: değerlendirme daveti SMS'e ve WhatsApp'a düşmez).
+    private static readonly HashSet<string> PushOnlyEvents = new(StringComparer.Ordinal) { NotificationEvents.ReviewInvite };
 
     public Task<int> CancelPendingAsync(string eventCode, NotificationReference reference, CancellationToken ct)
     {

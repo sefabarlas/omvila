@@ -307,11 +307,7 @@ export function NotificationSettingsPage() {
               id="degerlendirme-daveti"
               narrow
               title="Değerlendirme daveti"
-              description={
-                channels.smsEnabled
-                  ? 'Randevu tamamlandığında müşteriye gönderilir.'
-                  : 'Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider.'
-              }
+              description="Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider."
             >
               <Switch
                 label="Değerlendirme daveti"

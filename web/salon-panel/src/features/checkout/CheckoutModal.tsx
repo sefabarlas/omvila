@@ -94,7 +94,7 @@ export function CheckoutModal({
   const api = useApi();
   const toast = useToast();
   const queryClient = useQueryClient();
-  const { can, channels } = useSession();
+  const { can } = useSession();
   const complete = useCompleteAppointment();
   const customerId = detail.customer.brandCustomerId;
   const packages = useQuery({
@@ -506,14 +506,10 @@ export function CheckoutModal({
         : 'Tamamlandığında randevu kapanır';
   const effects = [
     ...(products.length > 0 ? ['ürün stoktan düşer'] : []),
-    ...(invite && channels.smsEnabled ? ['müşteriye değerlendirme daveti gider'] : []),
     ...(stamp ? ['sadakat kartına 1 damga eklenir'] : []),
   ];
-  // SMS kapalıyken davet yalnız uygulaması olan müşteriye gider (T-177 (b)).
-  const pushInvite =
-    invite && !channels.smsEnabled
-      ? '; müşterinin uygulaması varsa değerlendirme daveti gider'
-      : '';
+  // Davet yalnız push ile, uygulaması olan müşteriye gider (bildirimler.md review.invite; ürün sahibi kararı, 15.12.2026).
+  const pushInvite = invite ? '; müşterinin uygulaması varsa değerlendirme daveti gider' : '';
   const voucherNote =
     (showRows && voucherRows > 0
       ? ' Çekle ödenen tutar bugünkü tahsilata girmez; çek satıldığı gün tahsil edildi.'
