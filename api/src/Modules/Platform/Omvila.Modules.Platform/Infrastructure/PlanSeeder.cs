@@ -5,9 +5,9 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Platform.Infrastructure;
 
 /// <summary>
-/// Geliştirme ve test planları (S-14: "geliştirmede sınırsız plan seed'i"). Yalnız Platform:SeedPlans doluysa çalışır;
-/// üretim yapılandırmasında bu bölüm yoktur. Var olan koda dokunmaz. Platform:SeedCreditPackages doluysa fiyatsız kontör
-/// paketleri de eklenir.
+/// Plan ve kontör paketi kümesi (S-14, T-25). Yalnız Platform:SeedPlans veya Platform:SeedCreditPackages doluysa çalışır
+/// (geliştirme, test sunucusu ve canlı compose). Fiyatsız ekler ve var olan koda dokunmaz; fiyat ve sınırlar platform
+/// panelinden girilir (panel satır eklemez).
 /// </summary>
 public sealed class PlanSeeder(IOptions<PlatformOptions> options, IIdGenerator ids)
 {
