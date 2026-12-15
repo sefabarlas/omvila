@@ -75,7 +75,9 @@ describe('Bildirimler ve SMS: kanal durumu', () => {
     renderApp('/ayarlar/bildirimler', { session: both });
     expect(await screen.findByText(/WhatsApp'a ulaşmayan mesaj SMS ile gider\.$/)).toBeTruthy();
     expect(
-      screen.getByText('Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider.'),
+      screen.getByText(
+        'Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider.',
+      ),
     ).toBeTruthy();
     expect(screen.getByText('SMS · 120 WhatsApp · 1.904 bildirim')).toBeTruthy();
     expect(screen.getByText('Kontör biterse WhatsApp mesajı ve SMS gönderilmez.')).toBeTruthy();
