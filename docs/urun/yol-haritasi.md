@@ -68,7 +68,7 @@ Kapsam notları dilim belgesine dönüşürken kabul kriteri olur. Her biri önc
 
 | # | İş | Bağımlılık | Durum |
 |---|---|---|---|
-| D1 | Gerçek SMS gönderimi ve başlık onayı (T-03) | Şirket, sağlayıcı sözleşmesi; A5 | Başlık onaylandı (Mutlucell, 15 Ara 2026), gerçek gönderim test sunucusunda doğrulandı. Canlıda SMS kapalı yedek (T-177); açılması ayrı karar |
+| D1 | Gerçek SMS gönderimi ve başlık onayı (T-03) | Şirket, sağlayıcı sözleşmesi; A5 | Başlık onaylandı (Mutlucell, 15 Ara 2026), gerçek gönderim test sunucusunda doğrulandı. Canlıda SMS şimdilik kapalı yedek; başlık onaylandığı için ayarla açılabilir (T-177) |
 | D2 | Mağaza yayını: D-U-N-S, Play kurumsal hesap, imza, iOS Firebase (T-134, K4) | Şirket; A6 | Bekliyor |
 | D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Bekliyor |
 | D4 | Abonelikte kartla otomatik çekim (T-06) | Şirket, sağlayıcı seçimi | Bekliyor |
