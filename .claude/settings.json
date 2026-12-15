@@ -21,7 +21,8 @@
       "Bash(git log:*)",
       "Bash(git switch -c:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "mcp__ccd_pr__set_monitor"
     ],
     "deny": [
       "Bash(git push --force:*)",
