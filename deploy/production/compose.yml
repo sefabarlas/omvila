@@ -73,6 +73,11 @@ x-api-env: &api-env
   Email__Smtp__UserName: ${EMAIL_SMTP_USER:?EMAIL_SMTP_USER}
   Email__Smtp__Password: ${EMAIL_SMTP_PASSWORD:?EMAIL_SMTP_PASSWORD}
   Platform__OpsAlertEmail: ${OPS_ALERT_EMAIL:?OPS_ALERT_EMAIL}
+  # OMVILA'nın havale alacağı hesap (S-14): abonelik ve kontör havalesi ekranı, salt okunur e-postası, fatura "Düzenleyen".
+  # Boşken havale bilgisi gösterilmez ve "Havaleyi bildir" çıkmaz; unvan ve IBAN birlikte verilir (biri eksik veya IBAN geçersizse api açılmaz).
+  Platform__OmvilaBankAccount__AccountHolderName: ${OMVILA_BANK_ACCOUNT_HOLDER:-}
+  Platform__OmvilaBankAccount__Iban: ${OMVILA_BANK_IBAN:-}
+  Platform__OmvilaBankAccount__BankName: ${OMVILA_BANK_NAME:-}
   # Plan ve kontör paketi kümesi (yalnız kod ve ad, fiyatsız): `--role=migrate` eksik olanı ekler, var olana dokunmaz.
   # Fiyat ve sınırlar platform panelinden (Planlar ve fiyat) girilir; panel satır eklemez (S-14, T-25). Deneme planı
   # (Platform:TrialPlanCode = salon_plus) yoksa salon kaydı başarısız olur.
