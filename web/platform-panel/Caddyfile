@@ -13,7 +13,16 @@
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 	header ?Cache-Control "no-cache"
 
+	# Çalışma zamanı ayarı (ADR-0013): API kökü kapsayıcı ortamından (API_URL; biçimini deploy/web/baslat.sh denetler).
+	# index.html uygulama betiğinden önce yükler; aynı imaj test ve canlıda çalışır.
+	handle /config.js {
+		header Content-Type "text/javascript; charset=utf-8"
+		respond `window.__OMVILA_CONFIG__={"apiUrl":"{$API_URL}"};`
+	}
+
 	# SPA geri düşüşü: dosya yoksa index.html (TanStack Router istemcide çözer).
-	try_files {path} /index.html
-	file_server
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
 }
