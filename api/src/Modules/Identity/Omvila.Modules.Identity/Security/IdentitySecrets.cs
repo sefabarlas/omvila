@@ -63,6 +63,44 @@ internal static class IdentitySecrets
             : $"Auth:Otp:HmacKey base64 ve en az {MinOtpKeyBytes} bayt olmalı.";
     }
 
+    /// <summary>
+    /// İnceleme girişi ayarı (D2): numara ve kod birlikte verilir; kod <see cref="OtpOptions.Length"/> haneli, tek rakamın
+    /// tekrarı veya ardışık dizi değil. Her ortamda denetlenir.
+    /// </summary>
+    public static string? OtpReviewError(OtpOptions options)
+    {
+        var hasPhones = !string.IsNullOrWhiteSpace(options.ReviewPhones);
+        var hasCode = !string.IsNullOrWhiteSpace(options.ReviewCode);
+        if (!hasPhones && !hasCode)
+        {
+            return null;
+        }
+
+        if (!hasPhones || !hasCode)
+        {
+            return "Auth__Otp__ReviewPhones ve Auth__Otp__ReviewCode birlikte verilir (inceleme girişi).";
+        }
+
+        var parts = options.ReviewPhones.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (parts.Length == 0 || parts.Any(p => !Omvila.SharedKernel.PhoneNumber.TryParse(p, out _)))
+        {
+            return "Auth__Otp__ReviewPhones okunamadı: virgülle ayrılmış telefon numaraları (+90…).";
+        }
+
+        var code = options.ReviewCode;
+        if (code.Length != options.Length || !code.All(char.IsAsciiDigit) || IsWeakCode(code))
+        {
+            return $"Auth__Otp__ReviewCode {options.Length} haneli olmalı; tek rakam tekrarı veya ardışık dizi olmaz.";
+        }
+
+        return null;
+    }
+
+    private static bool IsWeakCode(string code) =>
+        code.Distinct().Count() == 1
+        || "01234567890".Contains(code, StringComparison.Ordinal)
+        || "09876543210".Contains(code, StringComparison.Ordinal);
+
     private static bool IsP256PrivateKey(string pem)
     {
         try

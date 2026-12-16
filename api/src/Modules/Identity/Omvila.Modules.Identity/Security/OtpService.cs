@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NodaTime;
 using Npgsql;
@@ -18,7 +19,7 @@ namespace Omvila.Modules.Identity.Security;
 /// Yanlış deneme sayacı ayrı transaction'da yazılır: istek 4xx döndüğü için kendi transaction'ı geri alınır,
 /// sayaç alınmamalıdır. Kod bildirim outbox'ı üzerinden SMS olarak gider (bildirimler.md otp.code).
 /// </summary>
-internal sealed class OtpService(
+internal sealed partial class OtpService(
     IdentityDbContext db,
     IDbSession session,
     OtpHasher hasher,
@@ -27,7 +28,8 @@ internal sealed class OtpService(
     IIdGenerator ids,
     IOptions<OtpOptions> options,
     OtpBudget budget,
-    IServiceScopeFactory scopes)
+    IServiceScopeFactory scopes,
+    ILogger<OtpService> logger)
 {
     public Task<Result<OtpIssued>> RequestAsync(PhoneNumber phone, OtpPurpose purpose, CancellationToken ct) =>
         RequestAsync(phone, purpose, branchId: null, ct);
@@ -89,20 +91,41 @@ internal sealed class OtpService(
             return TooMany(ErrorCodes.RateLimited, budgetRetry);
         }
 
-        var code = NewCode(settings.Length);
+        // İnceleme girişi (D2): tanımlı numarada kod sabittir ve mesaj gitmez; kayıt sınırlar için gönderilmiş sayılır
+        // (deliver), böylece bekleme, saatlik sınır, kilit ve bütçe aynen işler. Platform girişi (deliver false) kapsam dışı.
+        var review = deliver && settings.ReviewPhoneSet().Contains(phone.E164);
+        var code = review ? settings.ReviewCode : NewCode(settings.Length);
         var challenge = OtpChallenge.Create(
             ids.New(), phone.E164, purpose, hasher.Hash(purpose, phone.E164, code), now, Duration.FromSeconds(settings.TtlSeconds), branchId, deliver);
         db.OtpChallenges.Add(challenge);
         await db.SaveChangesAsync(ct);
-        if (deliver)
-        {
-            await notifications.EnqueueSmsAsync(
-                new SmsNotification(NotificationEvents.OtpCode, phone.E164, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = code }),
-                ct);
-            await budget.RecordDeliveredAsync(usage, now, ct);
-        }
-
+        await DeliverAsync(phone, purpose, code, review ? Delivery.Review : deliver ? Delivery.Message : Delivery.None, usage, now, ct);
         return new OtpIssued(challenge.Id, settings.TtlSeconds, settings.ResendCooldownSeconds, phone.Masked);
+    }
+
+    private enum Delivery
+    {
+        None,
+        Message,
+        Review,
+    }
+
+    private async Task DeliverAsync(PhoneNumber phone, OtpPurpose purpose, string code, Delivery delivery, OtpBudgetUsage usage, Instant now, CancellationToken ct)
+    {
+        switch (delivery)
+        {
+            case Delivery.Review:
+                LogReviewCode(logger, purpose);
+                break;
+            case Delivery.Message:
+                await notifications.EnqueueSmsAsync(
+                    new SmsNotification(NotificationEvents.OtpCode, phone.E164, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = code }),
+                    ct);
+                await budget.RecordDeliveredAsync(usage, now, ct);
+                break;
+            case Delivery.None:
+                break;
+        }
     }
 
     public Task<Result<VerifiedOtp>> VerifyAsync(Guid otpId, string code, OtpPurpose purpose, CancellationToken ct) =>
@@ -196,4 +219,8 @@ internal sealed class OtpService(
         await independent.CommitAsync(ct);
         return attempts.Single();
     }
+
+    // Telefon günlüğe yazılmaz (kişisel veri); yalnız amaç.
+    [LoggerMessage(Level = LogLevel.Information, Message = "Review sign-in code issued for {Purpose} (no message sent)")]
+    private static partial void LogReviewCode(ILogger logger, OtpPurpose purpose);
 }
