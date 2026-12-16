@@ -57,7 +57,7 @@ describe('onay yan paneli (RandevuPanel)', () => {
     expect(within(drawer).getByText('Cilt bakımı · Zeynep Aksoy · 1 sa')).toBeTruthy();
     expect(within(drawer).getByText('Salonda ödenecek')).toBeTruthy();
     expect(within(drawer).getByText('Parfümsüz ürün tercih ediyorum.')).toBeTruthy();
-    expect(within(drawer).getByText('Online talep oluşturuldu, SMS ile doğrulandı')).toBeTruthy();
+    expect(within(drawer).getByText('Online talep oluşturuldu, kodla doğrulandı')).toBeTruthy();
     expect(within(drawer).getByText('İşletmeye bildirim gönderildi')).toBeTruthy();
     expect(within(drawer).getAllByText('11:35')).toHaveLength(2);
     // Onay bekleyen talepte iptal/taşıma eylemleri yerine Reddet / Onayla.

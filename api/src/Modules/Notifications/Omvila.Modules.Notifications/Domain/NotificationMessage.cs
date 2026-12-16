@@ -7,7 +7,7 @@ namespace Omvila.Modules.Notifications.Domain;
 
 /// <summary>
 /// notifications.notification_outbox satırı (alan-modeli.md § NotificationOutbox). Alıcı: telefon (SMS), müşteri
-/// (kanal planı [Push, Sms]: aktif cihaz yoksa veya push başarısızsa SMS) veya işletme kullanıcısı (yalnız push).
+/// (kanal planı [Push, WhatsApp, Sms]: sıradaki kanal ancak önceki ulaştıramazsa denenir) veya işletme kullanıcısı (yalnız push).
 /// </summary>
 internal sealed class NotificationMessage
 {
@@ -67,7 +67,11 @@ internal sealed class NotificationMessage
 
     public bool HasSmsFallback => ChannelPlan.Contains(SmsChannel, StringComparer.Ordinal);
 
+    public bool HasWhatsApp => ChannelPlan.Contains(WhatsAppChannel, StringComparer.Ordinal);
+
     public const string PushChannel = "Push";
+
+    public const string WhatsAppChannel = "WhatsApp";
 
     public const string EmailChannel = "Email";
 
@@ -77,7 +81,8 @@ internal sealed class NotificationMessage
 
     /// <summary>
     /// Telefona SMS satırı; zamanlanmış gönderim verilmezse hemen. <paramref name="customerId"/> verilirse kanal planı
-    /// [Push, Sms] (bildirimler.md § Kanal planı).
+    /// Push ile başlar; <paramref name="whatsApp"/> olayın WhatsApp şablonu olduğunda SMS'ten önce WhatsApp'ı ekler
+    /// (bildirimler.md § Kanal planı). <paramref name="pushOnly"/> planı yalnız [Push] yapar (review.invite); müşteri hesabı gerekir.
     /// </summary>
     public static NotificationMessage ForPhone(
         Guid id,
@@ -90,7 +95,9 @@ internal sealed class NotificationMessage
         string? referenceType = null,
         Guid? referenceId = null,
         string? templateVariant = null,
-        Guid? customerId = null) => new()
+        Guid? customerId = null,
+        bool whatsApp = false,
+        bool pushOnly = false) => new()
         {
             Id = id,
             BrandId = brandId,
@@ -98,7 +105,9 @@ internal sealed class NotificationMessage
             RecipientPhone = phoneE164,
             RecipientType = customerId is null ? "Phone" : "Customer",
             RecipientId = customerId,
-            ChannelPlan = customerId is null ? [SmsChannel] : [PushChannel, SmsChannel],
+            ChannelPlan = pushOnly && customerId is not null
+                ? [PushChannel]
+                : [.. customerId is null ? [] : new[] { PushChannel }, .. whatsApp ? [WhatsAppChannel] : Array.Empty<string>(), SmsChannel],
             Payload = payload,
             ScheduledUtc = scheduledUtc ?? now,
             CreatedUtc = now,
@@ -171,6 +180,13 @@ internal sealed class NotificationMessage
         RedactOneTimeCode();
     }
 
+    /// <summary>Sağlayıcı WhatsApp mesajını kuyruğa aldı; teslim durumu ayrıca sorgulanır (T-176).</summary>
+    public void MarkSentByWhatsApp(string body, string? providerMessageId, int credits)
+    {
+        MarkSent(body, providerMessageId, credits);
+        ChannelUsed = WhatsAppChannel;
+    }
+
     /// <summary>Gönderilmedi ve gönderilmeyecek (ör. <c>insufficient_credits</c>; alan-modeli.md § CreditTransaction).</summary>
     public void MarkSkipped(string reason)
     {
@@ -221,6 +237,35 @@ internal sealed class NotificationMessage
         CreditsConsumed = 0;
         Status = NotificationStatus.Pending;
         ScheduleRetryOrFail(reason, now, backoff, maxAttempts, permanent: IsOneTimeCode);
+        return refund;
+    }
+
+    /// <summary>
+    /// WhatsApp mesajı teslim edilemedi (T-176): WhatsApp yeniden denenmez. <paramref name="smsEnabled"/> ise satır hemen SMS için
+    /// kuyruğa döner, değilse Failed. Doğrulama kodu SMS'e düşmez (kod gönderimde silinmiştir; kişi yeni kod ister). Düşülen kontör
+    /// iade edilmek üzere döner; satır artık izlenmiyorsa null.
+    /// </summary>
+    public int? MarkWhatsAppUndelivered(string reason, Instant now, bool smsEnabled)
+    {
+        if (Status != NotificationStatus.Sent || DeliveredUtc is not null || !string.Equals(ChannelUsed, WhatsAppChannel, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        var refund = CreditsConsumed;
+        CreditsConsumed = 0;
+        FailureReason = reason;
+        ChannelUsed = null;
+        if (!smsEnabled || !HasSmsFallback || IsOneTimeCode)
+        {
+            Status = NotificationStatus.Failed;
+            return refund;
+        }
+
+        ChannelPlan = [SmsChannel];
+        ProviderMessageId = null;
+        ScheduledUtc = now;
+        Status = NotificationStatus.Pending;
         return refund;
     }
 

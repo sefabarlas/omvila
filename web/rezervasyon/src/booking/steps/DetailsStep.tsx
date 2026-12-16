@@ -1,4 +1,6 @@
 import { BookingButton } from '@omvila/ui-web/booking';
+import { resolveChannels, viaChannels } from '@omvila/ui-web/channels';
+import type { MessageChannels } from '@omvila/ui-web/channels';
 import { parseMobilePhone } from '@omvila/ui-web/format';
 import { ClockAlert } from 'lucide-react';
 import { useState } from 'react';
@@ -35,6 +37,7 @@ interface DetailsStepProps {
   brandName: string;
   /** Salonun bağlantı adı; aydınlatma metni bağlantısı (/{slug}/aydinlatma). */
   brandSlug: string;
+  channels: MessageChannels | undefined;
   branchId: string;
   form: DetailsForm;
   onFormChange: (form: DetailsForm) => void;
@@ -67,6 +70,7 @@ function validate(form: DetailsForm): Errors {
 export function DetailsStep({
   brandName,
   brandSlug,
+  channels,
   branchId,
   form,
   onFormChange,
@@ -76,6 +80,7 @@ export function DetailsStep({
   summary,
   waitlist = false,
 }: DetailsStepProps) {
+  const openChannels = resolveChannels(channels);
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState<unknown>(null);
   const [sending, setSending] = useState(false);
@@ -156,7 +161,7 @@ export function DetailsStep({
         maxLength={20}
         value={form.phone}
         error={errors.phone}
-        hint="Doğrulama kodu bu numaraya SMS ile gelir. Şifre veya üyelik gerekmez."
+        hint={`Doğrulama kodu bu numaraya ${viaChannels(openChannels)} gelir. Şifre veya üyelik gerekmez.`}
         onChange={(event) => {
           set('phone', event.target.value);
         }}
@@ -198,6 +203,12 @@ export function DetailsStep({
           <span className={fieldStyles.optional}>(İsteğe bağlı)</span>
         </CheckboxField>
       )}
+      {/* WhatsApp mesajı OMVILA numarasından gelir; kimin adına gittiği önceden söylenir (T-176 (8)). */}
+      {openChannels.whatsAppEnabled ? (
+        <p className={styles.note}>
+          Randevu bildirimleri {brandName} adına {viaChannels(openChannels)} gelir.
+        </p>
+      ) : null}
       {failure ? (
         limited ? (
           <StateBanner

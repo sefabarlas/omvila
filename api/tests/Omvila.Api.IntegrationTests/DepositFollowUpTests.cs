@@ -373,6 +373,7 @@ public sealed class DepositFollowUpTests(PostgresFixture db) : IAsyncLifetime
     public async Task Criterion6_HoldExpires_DepositNotReceivedSms_NotApprovalExpired()
     {
         var (id, _, _) = await CreateDepositPendingAsync();
+        await DispatchAsync();
         _factory.Clock.Advance(Duration.FromMinutes(120));
 
         await _api.RunJobAsync(ExpireJob);

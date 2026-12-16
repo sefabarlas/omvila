@@ -51,7 +51,9 @@ void main() {
     expect(request.body, {'phone': '+905324187705', 'purpose': 'Login'});
     expect(request.header('X-Client-Type'), 'mobile');
     expect(
-      find.text('0532 *** ** 05 numarasına 6 haneli kod gönderdik.'),
+      find.text(
+        "0532 *** ** 05 numarasına WhatsApp'tan 6 haneli kod gönderdik.",
+      ),
       findsOneWidget,
     );
     expect(

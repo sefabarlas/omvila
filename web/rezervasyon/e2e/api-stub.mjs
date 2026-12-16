@@ -58,6 +58,7 @@ const brand = (overrides) => ({
   showPrices: true,
   bookingEnabled: true,
   privacyNoticeVersion: '2026-12-03',
+  messageChannels: { whatsAppEnabled: true, smsEnabled: false },
   rating: null,
   branches: [branch({})],
   gallery,

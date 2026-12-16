@@ -67,13 +67,22 @@ export function approvalTitle(items: readonly PendingApprovalItem[]): string {
   return `${String(items.length)} ${online ? 'online talep' : 'talep'} onay bekliyor`;
 }
 
+/** Kapora isteği ulaşmadıysa otomatik iptal yoktur, kalan süre yerine salonun araması gerektiği yazılır (T-177). */
+function depositDue(item: PendingApprovalItem, minutes: number): string {
+  if (item.autoCancelDisabled) {
+    return 'müşteriye ulaşılamadı, arayın';
+  }
+
+  return minutes > 0 ? `${formatDuration(minutes)} kaldı` : 'süre doldu';
+}
+
 /** "14:30 · havale işaretlenmedi · 1 sa 20 dk kaldı"; müşteri bildirdiyse "Havale bildirildi · kontrol edin". */
 export function depositLine(item: PendingApprovalItem, now: string): string {
   const minutes = remainingMinutes(item.holdExpiresUtc, now);
   return [
     formatTime(item.startUtc, item.timeZone),
     item.depositStatus === 'CustomerReported' ? transferReportedTitle : 'havale işaretlenmedi',
-    minutes > 0 ? `${formatDuration(minutes)} kaldı` : 'süre doldu',
+    depositDue(item, minutes),
   ].join(' · ');
 }
 
@@ -126,7 +135,7 @@ export function AttentionCard({
         toast.show({
           tone: 'basari',
           title: 'Hatırlatma gönderildi',
-          message: 'Kapora SMS’i müşteriye yeniden gider.',
+          message: 'Kapora mesajı müşteriye yeniden gider.',
         });
       },
       onError: (error) => {
@@ -147,7 +156,7 @@ export function AttentionCard({
           toast.show({
             tone: 'basari',
             title: 'Kapora geldi olarak işaretlendi',
-            message: `${item.customerName} randevusu onaylandı, müşteriye SMS gider.`,
+            message: `${item.customerName} randevusu onaylandı, müşteriye mesaj gider.`,
           });
         },
         onError: showError,

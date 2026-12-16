@@ -1,4 +1,5 @@
 import { BookingButton } from '@omvila/ui-web/booking';
+import { codeVia } from '@omvila/ui-web/channels';
 import { ClockAlert, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { StateBanner } from '@/components/StateBanner';
@@ -50,6 +51,7 @@ export function CodeStep({
   onNewChallenge,
   onChangeNumber,
 }: CodeStepProps) {
+  const via = codeVia(challenge);
   const [code, setCode] = useState('');
   const [failure, setFailure] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
@@ -105,7 +107,8 @@ export function CodeStep({
     <div className={styles.stack}>
       <h2 className={styles.title}>Telefonunuza gelen kodu girin</h2>
       <p className={styles.text}>
-        {challenge.phoneMasked} numarasına {codeLength} haneli bir kod gönderdik.{' '}
+        {challenge.phoneMasked} numarasına {via ? `${via} ` : ''}
+        {codeLength} haneli bir kod gönderdik.{' '}
         <button
           type="button"
           className={[styles.linkButton, styles.inlineLink].join(' ')}

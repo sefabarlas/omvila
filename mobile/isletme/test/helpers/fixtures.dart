@@ -44,6 +44,7 @@ const _ownerPermissions = [
 
 /// İşletme sahibi oturumu.
 const Map<String, Object?> ownerSessionJson = {
+  'messageChannels': {'whatsAppEnabled': true, 'smsEnabled': false},
   'user': {
     'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0001',
     'fullName': 'Defne Kaya',
@@ -63,9 +64,16 @@ const Map<String, Object?> ownerSessionJson = {
   'subscription': {'status': 'Active'},
 };
 
+/// Oturumun SMS kanalı da açık hâli.
+Map<String, Object?> smsOn(Map<String, Object?> session) => {
+  ...session,
+  'messageChannels': {'whatsAppEnabled': true, 'smsEnabled': true},
+};
+
 /// Personel oturumu (roller-yetkiler.md: Takvimim, Müşteriler, Kapıda sıra,
 /// Primim; onay yok).
 const Map<String, Object?> staffSessionJson = {
+  'messageChannels': {'whatsAppEnabled': true, 'smsEnabled': false},
   'user': {
     'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f0003',
     'fullName': 'Can Yücel',
@@ -228,6 +236,8 @@ const Map<String, Object?> otpChallengeJson = {
   'expiresInSeconds': 180,
   'resendAfterSeconds': 60,
   'phoneMasked': '0532 *** ** 05',
+  'channel': 'WhatsApp',
+  'smsFallback': false,
 };
 
 /// Doğrulama: oturum açıldı.

@@ -27,6 +27,8 @@ abstract class _$AppointmentDetailCWProxy {
 
   AppointmentDetail holdExpiresUtc(DateTime? holdExpiresUtc);
 
+  AppointmentDetail undeliveredMessage(UndeliveredMessage? undeliveredMessage);
+
   AppointmentDetail customer(AppointmentDetailCustomer customer);
 
   AppointmentDetail items(List<AppointmentItemView> items);
@@ -76,6 +78,7 @@ abstract class _$AppointmentDetailCWProxy {
     DateTime endUtc,
     String timeZone,
     DateTime? holdExpiresUtc,
+    UndeliveredMessage? undeliveredMessage,
     AppointmentDetailCustomer customer,
     List<AppointmentItemView> items,
     DepositView? deposit,
@@ -133,6 +136,11 @@ class _$AppointmentDetailCWProxyImpl implements _$AppointmentDetailCWProxy {
   @override
   AppointmentDetail holdExpiresUtc(DateTime? holdExpiresUtc) =>
       call(holdExpiresUtc: holdExpiresUtc);
+
+  @override
+  AppointmentDetail undeliveredMessage(
+    UndeliveredMessage? undeliveredMessage,
+  ) => call(undeliveredMessage: undeliveredMessage);
 
   @override
   AppointmentDetail customer(AppointmentDetailCustomer customer) =>
@@ -208,6 +216,7 @@ class _$AppointmentDetailCWProxyImpl implements _$AppointmentDetailCWProxy {
     Object? endUtc = const $CopyWithPlaceholder(),
     Object? timeZone = const $CopyWithPlaceholder(),
     Object? holdExpiresUtc = const $CopyWithPlaceholder(),
+    Object? undeliveredMessage = const $CopyWithPlaceholder(),
     Object? customer = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
     Object? deposit = const $CopyWithPlaceholder(),
@@ -266,6 +275,10 @@ class _$AppointmentDetailCWProxyImpl implements _$AppointmentDetailCWProxy {
           ? _value.holdExpiresUtc
           // ignore: cast_nullable_to_non_nullable
           : holdExpiresUtc as DateTime?,
+      undeliveredMessage: undeliveredMessage == const $CopyWithPlaceholder()
+          ? _value.undeliveredMessage
+          // ignore: cast_nullable_to_non_nullable
+          : undeliveredMessage as UndeliveredMessage?,
       customer: customer == const $CopyWithPlaceholder() || customer == null
           ? _value.customer
           // ignore: cast_nullable_to_non_nullable
@@ -401,6 +414,12 @@ AppointmentDetail _$AppointmentDetailFromJson(
       'holdExpiresUtc',
       (v) => v == null ? null : DateTime.parse(v as String),
     ),
+    undeliveredMessage: $checkedConvert(
+      'undeliveredMessage',
+      (v) => v == null
+          ? null
+          : UndeliveredMessage.fromJson(v as Map<String, dynamic>),
+    ),
     customer: $checkedConvert(
       'customer',
       (v) => AppointmentDetailCustomer.fromJson(v as Map<String, dynamic>),
@@ -472,6 +491,7 @@ Map<String, dynamic> _$AppointmentDetailToJson(AppointmentDetail instance) =>
       'endUtc': instance.endUtc.toIso8601String(),
       'timeZone': instance.timeZone,
       'holdExpiresUtc': ?instance.holdExpiresUtc?.toIso8601String(),
+      'undeliveredMessage': ?instance.undeliveredMessage?.toJson(),
       'customer': instance.customer.toJson(),
       'items': instance.items.map((e) => e.toJson()).toList(),
       'deposit': ?instance.deposit?.toJson(),

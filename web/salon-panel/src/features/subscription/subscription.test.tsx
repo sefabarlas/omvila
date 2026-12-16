@@ -236,12 +236,12 @@ describe('Kontör al (K1: yalnız havale)', () => {
     const { notices } = open('/ayarlar/bildirimler', { configured: true });
     await userEvent.click(await screen.findByRole('button', { name: 'Kontör al' }));
     const dialog = screen.getByRole('dialog', { name: 'Kontör al' });
-    expect(await within(dialog).findByText('1.000 SMS')).toBeTruthy();
+    expect(await within(dialog).findByText('1.000 kontör')).toBeTruthy();
     expect(within(dialog).getByText('250 ₺')).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('radio', { name: /Orta/ }));
     await userEvent.click(within(dialog).getByRole('button', { name: 'Havale bilgisini göster' }));
     expect(await within(dialog).findByText('KNT-KD-1125')).toBeTruthy();
-    expect(within(dialog).getByText('5.000 SMS kontörü · havale ile')).toBeTruthy();
+    expect(within(dialog).getByText('5.000 kontör · havale ile')).toBeTruthy();
     expect(within(dialog).getByText('1.000 ₺')).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Havaleyi bildir' }));
     await userEvent.click(within(dialog).getByRole('button', { name: 'Bildir' }));
@@ -271,7 +271,7 @@ describe('Kontör al (K1: yalnız havale)', () => {
       {},
       { session: sessionFixture({ permissions: managerPermissions }) },
     );
-    await screen.findByRole('region', { name: 'SMS kontörü' });
+    await screen.findByRole('region', { name: 'Mesaj kontörü' });
     expect(screen.queryByRole('button', { name: 'Kontör al' })).toBeNull();
   });
 });

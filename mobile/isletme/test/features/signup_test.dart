@@ -68,7 +68,7 @@ void main() {
     expect(find.text('1 / 2 · Ücretsiz deneme, kart gerekmez'), findsOneWidget);
     await fillForm(tester);
     await acceptTerms(tester);
-    await tapSubmit(tester, 'SMS kodu gönder');
+    await tapSubmit(tester, 'Doğrulama kodu gönder');
 
     expect(h.api.to('POST', otpRequest).single.body, {
       'phone': '+905324187705',
@@ -97,7 +97,7 @@ void main() {
     final h = signedOut();
     await openSignup(tester, h);
     await fillForm(tester);
-    await tapSubmit(tester, 'SMS kodu gönder');
+    await tapSubmit(tester, 'Doğrulama kodu gönder');
 
     expect(
       find.text('Devam etmek için kullanım koşullarını kabul edin.'),
@@ -110,7 +110,7 @@ void main() {
     final h = signedOut();
     await openSignup(tester, h);
     await acceptTerms(tester);
-    await tapSubmit(tester, 'SMS kodu gönder');
+    await tapSubmit(tester, 'Doğrulama kodu gönder');
 
     expect(find.text('Adınızı ve soyadınızı yazın.'), findsOneWidget);
     expect(find.text('İşletme adı en az 2 harf olmalı.'), findsOneWidget);
@@ -131,7 +131,7 @@ void main() {
     await openSignup(tester, h);
     await fillForm(tester);
     await acceptTerms(tester);
-    await tapSubmit(tester, 'SMS kodu gönder');
+    await tapSubmit(tester, 'Doğrulama kodu gönder');
     await tester.enterText(find.byType(EditableText).last, '482193');
     await tester.pumpAndSettle();
 

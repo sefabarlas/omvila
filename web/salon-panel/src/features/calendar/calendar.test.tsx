@@ -288,7 +288,7 @@ describe('sürükle-bırak (kriter 12)', () => {
     const { calls } = openCalendar();
     await dragDeryaToZeynep();
     expect(
-      screen.getAllByText("Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye SMS gider").length,
+      screen.getAllByText("Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye mesaj gider").length,
     ).toBeGreaterThan(0);
     await press('Space');
     await waitFor(() => {

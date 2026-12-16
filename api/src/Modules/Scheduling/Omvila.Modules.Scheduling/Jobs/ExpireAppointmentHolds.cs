@@ -19,13 +19,15 @@ namespace Omvila.Modules.Scheduling.Jobs;
 /// DepositNotReceived), dilimler pasifleşir, saat boşalır ve <c>AppointmentApprovalExpired</c> aynı transaction'da outbox'a
 /// yazılır. Adaylar platform kapsamında kısmi indeksle (<c>ix_appointments_hold_candidates</c>) bulunur; her marka kendi
 /// kiracı bağlamında işlenir. Satırlar <c>FOR UPDATE SKIP LOCKED</c> ile kilitlenir: o an onaylanmakta olan talep atlanır
-/// (onay kazanır), kilitlenen talebe eşzamanlı onay 412 alır (T-63). Sayaç değişmez.
+/// (onay kazanır), kilitlenen talebe eşzamanlı onay 412 alır (T-63). Sayaç değişmez. Kapora isteği
+/// müşteriye ulaşmamış talep iptal edilmez (<see cref="HoldExpiry"/>; T-177).
 /// </summary>
 internal sealed partial class ExpireAppointmentHolds(
     SchedulingDbContext db,
     IDbSession session,
     IOutbox outbox,
     IPackageSessions packageSessions,
+    HoldExpiry holdExpiry,
     IClock clock,
     ILogger<ExpireAppointmentHolds> logger) : IPeriodicJob
 {
@@ -66,13 +68,13 @@ internal sealed partial class ExpireAppointmentHolds(
             .Include(a => a.Items).ThenInclude(i => i.Segments)
             .Where(a => ids.Contains(a.Id))
             .ToListAsync(ct);
-        var expired = due.Where(a => a.ExpireHold(now).IsSuccess).ToList();
+        var expired = await holdExpiry.ExpireAsync(brandId, due, now, ct);
+        await db.SaveChangesAsync(ct);
         if (expired.Count == 0)
         {
             return 0;
         }
 
-        await db.SaveChangesAsync(ct);
         await packageSessions.ReleaseAsync(brandId, expired, ct);
         foreach (var appointment in expired)
         {

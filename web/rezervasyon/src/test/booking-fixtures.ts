@@ -173,6 +173,7 @@ export function appointmentFixture(overrides: Partial<PublicAppointment> = {}): 
     manageUrl: 'https://omvila.com/r/7Kx2Pq9a',
     status: 'Confirmed',
     displayStatus: 'Confirmed',
+    messageChannels: { whatsAppEnabled: true, smsEnabled: false },
     brand: { name: 'Kuaför Defne', slug: 'kuafor-defne', logoUrl: null },
     branch: {
       id: branchId,
@@ -277,6 +278,8 @@ export const challengeFixture = {
   expiresInSeconds: 180,
   resendAfterSeconds: 60,
   phoneMasked: '0532 *** ** 67',
+  channel: 'WhatsApp',
+  smsFallback: false,
 };
 
 export const tokenFixture = {

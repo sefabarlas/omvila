@@ -1,10 +1,10 @@
 # Bildirimler: olay kataloğu ve kurallar
 
-Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `PushKatalog.png`, e-posta `Eposta*.png`). Metinler oradaki gibidir. Değiştirmek ürün kararıdır.
+Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `PushKatalog.png`, WhatsApp `WhatsAppKatalog.png`, e-posta `Eposta*.png`). Metinler oradaki gibidir. Değiştirmek ürün kararıdır.
 
 ## Genel kurallar
 - **Outbox:** her bildirim iş transaction'ında `notification_outbox` satırı olarak yazılır (ADR-0005). Kodda doğrudan SMS veya push gönderilmez.
-- **Kanal planı:** müşteri için uygulaması (aktif `Device`) varsa `[Push, WhatsApp, Sms]`, yoksa `[WhatsApp, Sms]`; olayın WhatsApp şablonu yoksa WhatsApp adımı atlanır. Push başarısız olursa veya 2 dk içinde teslim raporu gelmezse sıradaki kanala düşer; WhatsApp `failed` olursa SMS gider (geri düşme süresi T-176). **Doğrulama kodu her zaman SMS'tir. Kapora mesajlarında push denenmez:** `[WhatsApp, Sms]` (12 Aralık 2026 kararı).
+- **Kanal planı:** müşteri için uygulaması (aktif `Device`) varsa `[Push, WhatsApp, Sms]`, yoksa `[WhatsApp, Sms]`; olayın WhatsApp şablonu yoksa WhatsApp adımı atlanır. Push başarısız olursa veya 2 dk içinde teslim raporu gelmezse sıradaki kanala düşer; WhatsApp `failed` olursa SMS gider (geri düşme süresi T-176). **Doğrulama kodunda ve kapora mesajlarında push denenmez:** `[WhatsApp, Sms]` (12 ve 14 Aralık 2026 kararları). **Değerlendirme daveti yalnız push'tur:** `[Push]`; SMS ve WhatsApp açık olsa da denenmez, müşterinin uygulama hesabı yoksa satır yazılmaz, cihaz yoksa `Skipped`/`no_device` (ürün sahibi kararı, 15 Aralık 2026). **SMS canlıda kapalı başlar** (`Sms:Provider` boş): kapalıyken `Sms` adımı gönderimde atlanır, WhatsApp'ın geçici hatası geri çekilmeyle yeniden denenir, yalnız SMS'i olan mesaj (`walkin.almost_turn`, `staff.invite`, elle gönderilen hatırlatma ve bağlantı) `Skipped`/`sms_disabled` olur; başlık onaylanınca ayar açılır, bekleyen mesajlar da SMS'e düşebilir (T-177). SMS açıkken WhatsApp gönderemezse aynı çalışmada SMS denenir.
 - **İşlem / kampanya:** randevu mesajları `Transactional`'dır; rıza istemez, kapatılamaz. `Marketing` göndermeden önce rıza + İYS kontrolü zorunlu (v1'de kampanya gönderimi yok; altyapı hazır).
 - **Sessiz saatler (22:00–08:00, şube yerel):** işletme push'ları ertelenir. Müşteri hatırlatması sessiz saate denk gelirse 08:00'e kaydırılır. Kod, kapora ve bekleme teklifi kaydırılmaz.
 - **SMS:** salon adıyla ve iki noktayla başlar. Tek bağlantı. Türkçe karakter setiyle (GSM 03.38 Türkçe tekli kaydırma tablosu) **≤ 150 karakter = 1 kontör**. Neden 155 değil: BTK kuralı gereği sağlayıcı her mesajın sonuna kendi "Bxxx" kodunu (ör. B038, B186) ekler; bu yaklaşık 5 birim tutar ve Türkçe başlıklı tek mesajın 155 birimlik kapasitesinden düşer (ürün sahibi kararı 8.12.2026, T-03). Birleştirilmiş mesajda parça başına 149 birim, ek son parçaya sayılır. Tutar "150 TL" yazılır (₺ işareti SMS'te değil). Tarih "Sal 25 Kas 14:30". Her şablonun en uzun değişken değerleriyle 150'yi geçmediği testle doğrulanır.
@@ -20,7 +20,7 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 
 | EventCode | Tetikleyici | Kanal | SMS metni (şablon) | Push başlık / metin |
 |---|---|---|---|---|
-| `otp.code` | OTP isteği | SMS (OMVILA) | `OMVILA giriş kodunuz: {kod}. Bu kodu kimseyle paylaşmayın.` | — |
+| `otp.code` | OTP isteği | WhatsApp → SMS (OMVILA) | `OMVILA giriş kodunuz: {kod}. Bu kodu kimseyle paylaşmayın.` | — |
 | `appointment.confirmed` | Online oluşturma (onaysız) veya panel oluşturma (bildir açık) | Push → SMS | `{salon}: {tarih} {saat} {hizmet} ({personel}) randevunuz onaylandı. Değişiklik/iptal: {bağlantı}` | Randevunuz onaylandı / `{salon} · {tarih} {saat}. Görüşmek üzere.` |
 | `appointment.requested` | Online oluşturma, onay gerekli | Push → SMS | `{salon}: Talebiniz alındı. {tarih} {saat} için salon onaylayınca haber vereceğiz. {bağlantı}` | Talebiniz alındı / `Salon onaylayınca haber vereceğiz.` |
 | `appointment.approved` | A2 | Push → SMS | `{salon} talebinizi onayladı: {tarih} {saat}, {hizmet}. Görüşmek üzere! {bağlantı}` ² | Randevunuz onaylandı / `{salon} · {tarih} {saat}. Görüşmek üzere.` |
@@ -34,8 +34,8 @@ Kaynak: `design/ekranlar/bildirim-dagitim/` (SMS şablonları `Main.png`, push `
 | `appointment.rescheduled` | A14 (salon veya müşteri) | Push → SMS | `{salon}: Randevunuz {yeni tarih} {saat} olarak güncellendi. Detay: {bağlantı}` | Randevu saatiniz değişti / `{salon} · {tarih} {saat}. Ayrıntı için dokunun.` (yeni tarih ve saat) |
 | `appointment.cancelled_by_salon` | A7 | Push → SMS | `{salon}, {tarih} {saat} randevunuzu iptal etti.` + kapora alınmışsa ` Kapora iadesi için salon sizinle iletişime geçecek.` + ` {rezervasyon bağlantısı}` | Randevunuz iptal edildi / `{salon}, {tarih} {saat} randevunuzu iptal etti.`; kapora alınmışsa `{salon} · {tarih} {saat}. Kapora iadesi için sizi arayacak.` |
 | `waitlist.offer` | Teklif oluştu | Push → SMS | `{salon}: Beklediğiniz {tarih} {saat} boşaldı. 15 dk içinde onaylarsanız sizin: {b bağlantısı}` | Beklediğiniz saat boşaldı / `{salon} · {tarih} {saat} · 15 dk.` |
-| `walkin.almost_turn` | Önünde 1 kişi kalınca (telefon verildiyse) | SMS | `{salon}: Sıranız yaklaştı, önünüzde 1 kişi var. Salona yakın olun.` ¹ | — |
-| `review.invite` | Completed + 2 saat | Push → SMS | `{salon}'teki randevunuz nasıldı? 10 saniyenizi alır: {d bağlantısı}` | Nasıldı? / `{salon}'teki randevunuzu değerlendirin.` |
+| `walkin.almost_turn` | Önünde 1 kişi kalınca (telefon verildiyse) | SMS (kapalıyken gönderilmez, T-177) | `{salon}: Sıranız yaklaştı, önünüzde 1 kişi var. Salona yakın olun.` ¹ | — |
+| `review.invite` | Completed + 2 saat | Yalnız push (SMS ve WhatsApp'a düşmez; 15 Aralık 2026) | `{salon}'teki randevunuz nasıldı? 10 saniyenizi alır: {d bağlantısı}` | Nasıldı? / `{salon}'teki randevunuzu değerlendirin.` |
 | `appointment.confirmed.email` | Onay (doğrudan onay veya salonun talep onayı; "Müşteriye bildir" açık, seride ilk randevu; e-posta adresi varsa) | E-posta (salon adına) | Bkz. `EpostaOnay.png`; konu `Randevunuz onaylandı · {tarih} {saat}` (T-149) | |
 | `appointment.requested.email` | Online talep, onay gerekli (e-posta adresi varsa) | E-posta (salon adına) | Konu `Talebiniz alındı · {tarih} {saat}`; kapora bekleniyorsa tutar, havale bilgisi SMS'te (brif D1, T-149) | |
 | `appointment.reminder.email` | Bir gün önceki hatırlatmayla ("Yarın") aynı anda, onaylı randevuda, e-posta adresi varsa; bildirim kuyruğundan (kanal `Email`), iptal ve saat değişikliğinde hatırlatmalarla birlikte düşer/yeniden planlanır | E-posta (salon adına) | Konu `Randevunuz yarın · {tarih} {saat}`; butonlar `Yol tarifi`, `Randevuyu görüntüle` (brif D4, T-150) | |
@@ -51,7 +51,7 @@ Türkçe ek uyumu (`'da/'de`, `'te/'ta`) şablon motorunda `{salon|bulunma}` gib
 
 ## WhatsApp şablonları
 
-Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir. Hepsi kategori **Utility**, dil **tr**, alt bilgi `Bu mesaj işletme adına OMVILA ile gönderilmiştir.` Meta kuralı gereği gövde değişkenle başlamaz veya bitmez (bağlantıyla biten gövde de değişkenle biter, ardına metin satırı gelir), değişkenler sırayla `{{1}}`, `{{2}}`… yazılır ve her biri bir kez geçer. Bağlantıların adres kısmı sabittir, yalnız kod değişkendir (Verimor API'si düğmeye değişken göndermez). Tarih biçimi SMS ile aynıdır ("Sal 25 Kas 14:30", "Yarın 14:30"); tutar "150 TL". Satırlar `\n` ile ayrılır. Metinler tasarım tuvaline henüz girmedi (T-176); tuvale girince kaynak orası olur.
+Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir. Hepsi kategori **Utility**, dil **tr**, alt bilgi `Bu mesaj işletme adına OMVILA ile gönderilmiştir.` Meta kuralı gereği gövde değişkenle başlamaz veya bitmez (bağlantıyla biten gövde de değişkenle biter, ardına metin satırı gelir), değişkenler sırayla `{{1}}`, `{{2}}`… yazılır ve her biri bir kez geçer. Bağlantıların adres kısmı sabittir, yalnız kod değişkendir (Verimor API'si düğmeye değişken göndermez). Tarih biçimi SMS ile aynıdır ("Sal 25 Kas 14:30", "Yarın 14:30"); tutar "150 TL". Satırlar `\n` ile ayrılır. Metinler tasarım tuvalindedir (`design/ekranlar/bildirim-dagitim/WhatsAppKatalog.png`, T-176); değişiklik önce orada ve Meta'da yapılır, sonra bu tabloya ve koda geçer.
 
 | Şablon | EventCode | Değişkenler | Gövde |
 |---|---|---|---|
@@ -67,10 +67,12 @@ Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir. Hepsi kategori
 | `kapora_alindi` | `deposit.received` | salon, tarih saat, tutar, randevu kodu | `Kaporanız alındı, randevunuz kesinleşti.` · `İşletme: {{1}}` · `Tarih: {{2}}` · `Tutar: {{3}} TL` · `Ayrıntı: https://r.omvila.com.tr/r/{{4}}` · `Görüşmek üzere.` |
 | `kapora_gelmedi_iptal` | `deposit.not_received` | salon, tarih saat, tutar | `Randevunuz iptal edildi.` · `İşletme: {{1}}` · `Tarih: {{2}}` · `{{3}} TL kapora süresi içinde gelmediği için randevu iptal edildi. Havale yaptıysanız işletmeyi arayın.` |
 
-`·` paragraf ayırır (boş satır); "İşletme/Tarih/Hizmet…" satırları tek satır sonuyla alt alta yazılır. Şablonu olmayan olaylar (`otp.code`, `review.invite`, `walkin.almost_turn`, işletme mesajları) WhatsApp'a gitmez.
+`·` paragraf ayırır (boş satır); "İşletme/Tarih/Hizmet…" satırları tek satır sonuyla alt alta yazılır. Şablonu olmayan olaylar (`review.invite`, `walkin.almost_turn`, işletme mesajları) WhatsApp'a gitmez.
+
+**Doğrulama kodu (`otp.code`)** yukarıdaki tabloya girmez: hizmet değil **Authentication** kategorisinde ayrı bir şablondur ve `POST /v1/messages/otp` ile gönderilir, tek parametresi koddur. Şablon `giris_kodu` 14.12.2026'da incelemeye gönderildi, onay bekliyor: `Doğrulama kodunuz: *{{1}}*. Güvenliğiniz için bu kodu paylaşmayın.` · `Süresi 3 dakika sonra doluyor.` · düğme `Kodu Kopyala`. Süre `OtpTtlSeconds` ile aynıdır; biri değişirse şablon yeniden onaylanır (T-177).
 
 ## Elle gönderilen SMS'ler (müşteri kartı "SMS gönder", T-140)
-Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (işlem mesajı, kampanya izni gerekmez). Yalnız SMS (push denenmez), kontör harcar, salt okunur abonelikte kapalıdır. Hatırlatma ve bağlantı sessiz saatte 08:00'e kayar; kapora kaydırılmaz.
+Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (işlem mesajı, kampanya izni gerekmez). Yalnız SMS (push ve WhatsApp denenmez; kapora hatırlatma `deposit.awaiting` olduğu için WhatsApp → SMS), kontör harcar, salt okunur abonelikte kapalıdır. Hatırlatma ve bağlantı sessiz saatte 08:00'e kayar; kapora kaydırılmaz.
 
 | Şablon | EventCode | SMS metni (şablon) |
 |---|---|---|

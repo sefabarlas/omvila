@@ -231,7 +231,7 @@ dc exec -T postgres pg_restore -U omvila_migrator -d omvila --clean --if-exists 
 
 ## Bilinen sınırlar
 
-- **Sahte SMS ve push:** hiçbir telefona SMS gitmez; kodlar ve mesajlar yalnız SMS günlüğü sayfasındadır. Gerçek sağlayıcı (Verimor, T-03) yalnız canlıda.
+- **Sahte SMS, WhatsApp ve push:** hiçbir telefona mesaj gitmez (sahte WhatsApp mesajı günlükte gönderen "WhatsApp" ile görünür; `WHATSAPP_PROVIDER=Verimor` gerçek mesaj gönderir, `SMS_PROVIDER=` boş satırı SMS'i kapatır); kodlar ve mesajlar yalnız SMS günlüğü sayfasındadır. Gerçek sağlayıcı (Verimor, T-03) yalnız canlıda.
 - **Push:** varsayılan sahte. `staging.env`'de `PUSH_FCM_PROJECT_ID` ve `PUSH_FCM_CREDENTIALS_JSON` (yalnız FCM gönderim rolü olan hizmet hesabı) var; `PUSH_PROVIDER=Fcm` ile gerçek FCM'e geçilir (T-134).
 - **E-posta gerçektir:** test sunucusu Zoho Mail'den gönderir (T-05; ürün sahibi kararı 2026-12-01). İşletme e-postası girilmiş her markaya ve dışa aktarma isteyen adrese e-posta gerçekten gider; denemede kendi adresinizi kullanın. Mailpit yalnız yerelde (kök `docker-compose.yml`) ve yerel staging denemesindedir; otomatik testler sahte sağlayıcı (`Fake`) kullanır.
 - **DataProtection anahtarları** kapsayıcı içinde: api yeniden başlayınca açılışta uyarı yazar. Şu an bu anahtarlarla korunan kalıcı veri yok (T-75 (12)).

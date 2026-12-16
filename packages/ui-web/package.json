@@ -15,6 +15,7 @@
     "./status": "./src/status/index.ts",
     "./panel": "./src/panel/index.ts",
     "./calendar": "./src/calendar/index.ts",
+    "./channels": "./src/channels/index.ts",
     "./time": "./src/time/index.ts"
   },
   "scripts": {

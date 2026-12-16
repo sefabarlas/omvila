@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/message_channel.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -29,6 +30,10 @@ class OtpChallengeResponse {
     required  this.resendAfterSeconds,
 
     required  this.phoneMasked,
+
+     this.channel,
+
+     this.smsFallback,
   });
 
   @JsonKey(
@@ -79,6 +84,33 @@ class OtpChallengeResponse {
 
 
 
+      /// Kodun ilk deneneceği kanal (\"{numara} numarasına WhatsApp'tan 6 haneli kod gönderdik\")
+  @JsonKey(
+    
+    name: r'channel',
+    required: false,
+    includeIfNull: false,
+  unknownEnumValue: MessageChannel.unknownDefaultOpenApi,
+  )
+
+
+  final MessageChannel? channel;
+
+
+
+      /// Kod WhatsApp'tan gönderilemezse SMS denenir
+  @JsonKey(
+    
+    name: r'smsFallback',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? smsFallback;
+
+
+
 
 
     @override
@@ -86,14 +118,18 @@ class OtpChallengeResponse {
       other.otpId == otpId &&
       other.expiresInSeconds == expiresInSeconds &&
       other.resendAfterSeconds == resendAfterSeconds &&
-      other.phoneMasked == phoneMasked;
+      other.phoneMasked == phoneMasked &&
+      other.channel == channel &&
+      other.smsFallback == smsFallback;
 
     @override
     int get hashCode =>
         otpId.hashCode +
         expiresInSeconds.hashCode +
         resendAfterSeconds.hashCode +
-        phoneMasked.hashCode;
+        phoneMasked.hashCode +
+        channel.hashCode +
+        smsFallback.hashCode;
 
   factory OtpChallengeResponse.fromJson(Map<String, dynamic> json) => _$OtpChallengeResponseFromJson(json);
 

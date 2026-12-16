@@ -90,7 +90,7 @@ export function LoginScreen({ redirectTo }: { redirectTo: string | undefined }) 
             loading={form.formState.isSubmitting}
             loadingLabel="Gönderiliyor…"
           >
-            SMS kodu gönder
+            Doğrulama kodu gönder
           </Button>
           <p className={styles.footer}>
             İşletmeniz OMVILA&apos;da değil mi?{' '}

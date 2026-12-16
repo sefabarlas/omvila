@@ -121,6 +121,7 @@ Bkz. ADR-0005. Özet: Hangfire yok. Zamana bağlı işler veriden türer (`HoldE
 | `ExpireWaitlistOffers` | Scheduling | 1 dk |
 | `ExtendRecurringSeries` | Scheduling | günlük |
 | `DispatchNotifications` | Notifications | sürekli (1 sn bekleme) |
+| `PollWhatsAppDeliveries` | Notifications | 20 sn |
 | `DispatchIntegrationEvents` | Infrastructure | sürekli |
 | `ExpireCustomerPackages` | Sales | günlük |
 | `ExpireLoyaltyRewards` | Sales | günlük |

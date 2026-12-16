@@ -11,10 +11,10 @@ namespace Omvila.Modules.Scheduling.Features.Approvals;
 /// <summary>
 /// Onay kuyruğu (sözleşme manageListPendingApprovals; GenelBakis "Onay bekliyor" bentosu, "Dikkat isteyenler"). Yalnız
 /// tutma süresi henüz geçmemiş PendingApproval randevular (süresi geçmiş olan yanıtlanamaz, iş bir dakika içinde iptal
-/// eder), <c>holdExpiresUtc</c> artan sıralı, sayfasız (T-62 (2)). Şube verilmezse kullanıcının kapsamındaki bütün şubeler;
+/// eder) ve kapora isteği ulaşmadığı için tutması süresiz kalanlar (A5 istisnası; en sonda), <c>holdExpiresUtc</c> artan sıralı, sayfasız (T-62 (2)). Şube verilmezse kullanıcının kapsamındaki bütün şubeler;
 /// kapsam dışı şube 404. Müşteri adları ve personel kartları toplu okunur.
 /// </summary>
-internal sealed class ApprovalQueueReader(SchedulingDbContext db, ITenantQueries tenants, ICustomerDirectory customers, IClock clock)
+internal sealed class ApprovalQueueReader(SchedulingDbContext db, ITenantQueries tenants, ICustomerDirectory customers, UndeliveredMessages undelivered, IClock clock)
 {
     private const string ServiceSeparator = " + ";
 
@@ -29,23 +29,13 @@ internal sealed class ApprovalQueueReader(SchedulingDbContext db, ITenantQueries
 
         var now = clock.GetCurrentInstant();
         var scopeIds = access.Branches.BranchIds.ToList();
-        var query = db.Appointments.AsNoTracking().Include(a => a.Items)
-            .Where(a => a.Status == AppointmentStatus.PendingApproval && a.HoldExpiresUtc != null && a.HoldExpiresUtc > now);
-        if (branchId is { } only)
-        {
-            query = query.Where(a => a.BranchId == only);
-        }
-        else if (!access.Branches.All)
-        {
-            query = query.Where(a => scopeIds.Contains(a.BranchId));
-        }
-
-        var pending = await query.OrderBy(a => a.HoldExpiresUtc).ThenBy(a => a.Id).ToListAsync(ct);
+        var pending = await PendingAsync(branchId, access, scopeIds, now, ct);
         if (pending.Count == 0)
         {
             return new PendingApprovalList(now, 0, null, []);
         }
 
+        var unreached = await undelivered.GetAsync(brandId, pending, ct);
         var summary = await tenants.GetSummaryAsync(brandId, access.Branches.All ? null : scopeIds, ct);
         var branchNames = summary?.Branches.ToDictionary(b => b.Id, b => b.Name) ?? [];
         var zones = new Dictionary<Guid, string>();
@@ -73,14 +63,37 @@ internal sealed class ApprovalQueueReader(SchedulingDbContext db, ITenantQueries
                 first is { } staffId && staff.TryGetValue(staffId, out var card) ? card.FullName : null,
                 a.StartUtc,
                 a.EndUtc,
-                a.HoldExpiresUtc!.Value,
+                a.DepositDueUtc,
                 a.CreatedUtc,
                 a.Channel.ToString(),
                 a.DepositStatus?.ToString(),
-                DepositAmount(a));
+                DepositAmount(a),
+                AutoCancelDisabled(a, unreached) ? true : null);
         }).ToList();
-        return new PendingApprovalList(now, items.Count, items[0].HoldExpiresUtc, items);
+        // En yakın otomatik iptal; iptal olmayacak talepler sayılmaz.
+        var earliest = pending.Where(a => !AutoCancelDisabled(a, unreached)).Select(a => a.HoldExpiresUtc).Min();
+        return new PendingApprovalList(now, items.Count, earliest, items);
     }
+
+    private async Task<List<Appointment>> PendingAsync(Guid? branchId, ManageAccess access, List<Guid> scopeIds, Instant now, CancellationToken ct)
+    {
+        var query = db.Appointments.AsNoTracking().Include(a => a.Items)
+            .Where(a => a.Status == AppointmentStatus.PendingApproval && (a.HoldExpiresUtc == null || a.HoldExpiresUtc > now));
+        if (branchId is { } only)
+        {
+            query = query.Where(a => a.BranchId == only);
+        }
+        else if (!access.Branches.All)
+        {
+            query = query.Where(a => scopeIds.Contains(a.BranchId));
+        }
+
+        return await query.OrderBy(a => a.HoldExpiresUtc).ThenBy(a => a.Id).ToListAsync(ct);
+    }
+
+    // Kural: durum-makinesi.md A5 istisnası (T-177)
+    private static bool AutoCancelDisabled(Appointment a, IReadOnlyDictionary<Guid, UndeliveredMessageView> unreached) =>
+        a.HoldExpiresUtc is null || unreached.GetValueOrDefault(a.Id) is { AutoCancelDisabled: true };
 
     private static Money? DepositAmount(Appointment a) =>
         a.DepositRequiredMinor is { } deposit

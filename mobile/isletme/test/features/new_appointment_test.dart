@@ -18,7 +18,7 @@ import 'today_screen_test.dart' show tapCentered;
 // roller-yetkiler.md (personel yalnız kendine randevu ekler), salt okunur
 // abonelikte yeni randevu pasif (mobile/isletme/AGENTS.md). "Kapora iste"
 // (B4, acik-sorular.md T-161): IBAN, kanal, tekrar ve telefon koşulu, tutar
-// önerisi ve sınırı, kapora isterken SMS kapatılamaz.
+// önerisi ve sınırı, kapora isterken mesaj kapatılamaz.
 void main() {
   const slotsPath = '/api/v1/manage/branches/$branchId/availability/slots';
   const createPath = '/api/v1/manage/appointments';
@@ -328,7 +328,7 @@ void main() {
     );
   });
 
-  testWidgets('kapora: önerilen tutar, SMS kapatılamaz, gövdede deposit', (
+  testWidgets('kapora: önerilen tutar, mesaj kapatılamaz, gövdede deposit', (
     tester,
   ) async {
     final h = await openForm(
@@ -351,9 +351,9 @@ void main() {
         confirmedJson(),
       );
     await fill(tester);
-    await tester.tap(find.text('Müşteriye SMS gönder', skipOffstage: false));
+    await tester.tap(find.text('Müşteriye mesaj gönder', skipOffstage: false));
     await tester.pump();
-    expect(switchTile(tester, 'Müşteriye SMS gönder').value, isFalse);
+    expect(switchTile(tester, 'Müşteriye mesaj gönder').value, isFalse);
 
     await tester.ensureVisible(find.text('Kapora iste', skipOffstage: false));
     await tester.tap(find.text('Kapora iste'));
@@ -366,7 +366,7 @@ void main() {
       '150',
     );
     expect(find.text('Hizmetin kapora ayarından önerildi'), findsOneWidget);
-    final sms = switchTile(tester, 'Müşteriye SMS gönder');
+    final sms = switchTile(tester, 'Müşteriye mesaj gönder');
     expect(sms.value, isTrue);
     expect(sms.onChanged, isNull);
     expect(

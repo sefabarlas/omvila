@@ -16,13 +16,19 @@ x-api-image: &api-image
 # api, worker ve migrate aynı imaj ve yapılandırmayla çalışır; yalnız rol değişir.
 x-api-env: &api-env
   ASPNETCORE_ENVIRONMENT: Production
-  # Production'da sahte sağlayıcı hiçbir ayarla açılmaz (HostEnvironmentExtensions.AllowsFakeProviders). Sağlayıcı Verimor
-  # (T-03); hesap ve OMVILA başlığı onaylanana kadar SMS_PROVIDER boştur: yığın açılır ve prova edilir, ama SMS kodu
-  # gönderilemediği için giriş çalışmaz. SMS_PROVIDER=Verimor iken üç Verimor değeri zorunludur (eksikse açılış durur).
+  # Production'da sahte sağlayıcı hiçbir ayarla açılmaz (HostEnvironmentExtensions.AllowsFakeProviders). Sağlayıcı Mutlucell
+  # (T-03; OMVILA başlığı onaylı). SMS_PROVIDER boşken SMS kapalıdır (T-177). SMS_PROVIDER=Mutlucell iken iki Mutlucell
+  # değeri, Verimor iken üç Verimor değeri zorunludur (eksikse açılış durur).
   Sms__Provider: ${SMS_PROVIDER:-}
+  Sms__Providers__mutlucell__Username: ${SMS_MUTLUCELL_USERNAME:-}
+  Sms__Providers__mutlucell__Password: ${SMS_MUTLUCELL_PASSWORD:-}
   Sms__Providers__verimor__Username: ${SMS_VERIMOR_USERNAME:-}
   Sms__Providers__verimor__Password: ${SMS_VERIMOR_PASSWORD:-}
   Sms__Providers__verimor__WebhookSecret: ${SMS_VERIMOR_WEBHOOK_SECRET:-}
+  # Bildirimler ve giriş kodu WhatsApp'tan gider (T-176, T-177). WHATSAPP_PROVIDER=Verimor iken anahtar zorunludur; ikisi de
+  # boşken hiçbir kod gitmez ve giriş çalışmaz.
+  WhatsApp__Provider: ${WHATSAPP_PROVIDER:-}
+  WhatsApp__Providers__verimor__ApiKey: ${WHATSAPP_VERIMOR_API_KEY:-}
   Push__Provider: Fcm
   Push__Fcm__ProjectId: ${PUSH_FCM_PROJECT_ID:?PUSH_FCM_PROJECT_ID}
   Push__Fcm__CredentialsJson: ${PUSH_FCM_CREDENTIALS_JSON:?PUSH_FCM_CREDENTIALS_JSON}
@@ -67,6 +73,29 @@ x-api-env: &api-env
   Email__Smtp__UserName: ${EMAIL_SMTP_USER:?EMAIL_SMTP_USER}
   Email__Smtp__Password: ${EMAIL_SMTP_PASSWORD:?EMAIL_SMTP_PASSWORD}
   Platform__OpsAlertEmail: ${OPS_ALERT_EMAIL:?OPS_ALERT_EMAIL}
+  # OMVILA'nın havale alacağı hesap (S-14): abonelik ve kontör havalesi ekranı, salt okunur e-postası, fatura "Düzenleyen".
+  # Boşken havale bilgisi gösterilmez ve "Havaleyi bildir" çıkmaz; unvan ve IBAN birlikte verilir (biri eksik veya IBAN geçersizse api açılmaz).
+  Platform__OmvilaBankAccount__AccountHolderName: ${OMVILA_BANK_ACCOUNT_HOLDER:-}
+  Platform__OmvilaBankAccount__Iban: ${OMVILA_BANK_IBAN:-}
+  Platform__OmvilaBankAccount__BankName: ${OMVILA_BANK_NAME:-}
+  # Plan ve kontör paketi kümesi (yalnız kod ve ad, fiyatsız): `--role=migrate` eksik olanı ekler, var olana dokunmaz.
+  # Fiyat ve sınırlar platform panelinden (Planlar ve fiyat) girilir; panel satır eklemez (S-14, T-25). Deneme planı
+  # (Platform:TrialPlanCode = salon_plus) yoksa salon kaydı başarısız olur.
+  Platform__SeedPlans__0__Code: solo
+  Platform__SeedPlans__0__Name: Tekil
+  Platform__SeedPlans__1__Code: salon
+  Platform__SeedPlans__1__Name: Salon
+  Platform__SeedPlans__2__Code: salon_plus
+  Platform__SeedPlans__2__Name: Salon Plus
+  Platform__SeedCreditPackages__0__Code: starter
+  Platform__SeedCreditPackages__0__Name: Başlangıç
+  Platform__SeedCreditPackages__0__Credits: '1000'
+  Platform__SeedCreditPackages__1__Code: medium
+  Platform__SeedCreditPackages__1__Name: Orta
+  Platform__SeedCreditPackages__1__Credits: '5000'
+  Platform__SeedCreditPackages__2__Code: large
+  Platform__SeedCreditPackages__2__Name: Büyük
+  Platform__SeedCreditPackages__2__Credits: '20000'
   # Metrik ve günlükler izleme yığınına (ADR-0012); günlük konsola da yazılır.
   Telemetry__OtlpEndpoint: http://otel-collector:4318
 

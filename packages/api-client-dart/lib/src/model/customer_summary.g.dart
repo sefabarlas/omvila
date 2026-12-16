@@ -37,6 +37,8 @@ abstract class _$CustomerSummaryCWProxy {
 
   CustomerSummary notes(String? notes);
 
+  CustomerSummary lastNotification(CustomerLastNotification? lastNotification);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSummary(...).copyWith.fieldName(value)`.
@@ -61,6 +63,7 @@ abstract class _$CustomerSummaryCWProxy {
     bool? isNoShowRisk,
     List<String> tags,
     String? notes,
+    CustomerLastNotification? lastNotification,
   });
 }
 
@@ -122,6 +125,11 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
   @override
   CustomerSummary notes(String? notes) => call(notes: notes);
 
+  @override
+  CustomerSummary lastNotification(
+    CustomerLastNotification? lastNotification,
+  ) => call(lastNotification: lastNotification);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomerSummary(...).copyWith.fieldName(value)`.
@@ -147,6 +155,7 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
     Object? isNoShowRisk = const $CopyWithPlaceholder(),
     Object? tags = const $CopyWithPlaceholder(),
     Object? notes = const $CopyWithPlaceholder(),
+    Object? lastNotification = const $CopyWithPlaceholder(),
   }) {
     return CustomerSummary(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -211,6 +220,10 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
           ? _value.notes
           // ignore: cast_nullable_to_non_nullable
           : notes as String?,
+      lastNotification: lastNotification == const $CopyWithPlaceholder()
+          ? _value.lastNotification
+          // ignore: cast_nullable_to_non_nullable
+          : lastNotification as CustomerLastNotification?,
     );
   }
 }
@@ -275,6 +288,12 @@ CustomerSummary _$CustomerSummaryFromJson(Map<String, dynamic> json) =>
           (v) => (v as List<dynamic>).map((e) => e as String).toList(),
         ),
         notes: $checkedConvert('notes', (v) => v as String?),
+        lastNotification: $checkedConvert(
+          'lastNotification',
+          (v) => v == null
+              ? null
+              : CustomerLastNotification.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     });
@@ -302,6 +321,7 @@ Map<String, dynamic> _$CustomerSummaryToJson(CustomerSummary instance) =>
       'isNoShowRisk': ?instance.isNoShowRisk,
       'tags': instance.tags,
       'notes': ?instance.notes,
+      'lastNotification': ?instance.lastNotification?.toJson(),
     };
 
 Value? _$JsonConverterFromJson<Json, Value>(

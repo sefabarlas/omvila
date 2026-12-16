@@ -59,7 +59,14 @@ void main() {
     expect(find.text('1.240'), findsOneWidget);
     expect(find.text('bu tempoyla ~18 gün yeter'), findsOneWidget);
     expect(find.text('KUAFORALYA'), findsOneWidget);
-    expect(find.text('operatör onaylı'), findsOneWidget);
+    // Yalnız WhatsApp açık (T-176 (8)).
+    expect(find.text('862'), findsOneWidget);
+    expect(find.textContaining('WhatsApp mesajı · 1.904'), findsOneWidget);
+    expect(find.text('SMS açılınca kullanılır'), findsOneWidget);
+    expect(
+      find.textContaining('Kontör biterse WhatsApp mesajı gönderilmez.'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Kontör al'));
     await tester.pumpAndSettle();
@@ -71,7 +78,7 @@ void main() {
     expect(h.api.to('POST', purchasePath).single.body, {
       'creditPackageId': ortaPackageId,
     });
-    expect(find.text('5.000 SMS kontörü · havale ile'), findsOneWidget);
+    expect(find.text('5.000 kontör · havale ile'), findsOneWidget);
     expect(find.text('KNT-KD-1125'), findsOneWidget);
     expect(find.text('Belirlenmedi'), findsNWidgets(3));
 

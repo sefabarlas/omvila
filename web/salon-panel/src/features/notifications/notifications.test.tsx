@@ -27,7 +27,7 @@ describe('bildirim paneli', () => {
       'Yeni online talep · Pınar Yalçın (okunmadı)Cilt bakımı, bugün 16:00 · 1 sa 35 dk kaldı12:02',
       'Müşteri iptal etti · Hande Er (okunmadı)Saç kesimi 15:00 · Mert · sebep: planım değişti10:15',
       'Yeni değerlendirme · 3 yıldızEce Koç · Zeynep09:40',
-      'SMS kontörü azalıyor (okunmadı)1.240 kontör · ~18 günDün',
+      'Mesaj kontörü azalıyor (okunmadı)1.240 kontör · ~18 günDün',
     ]);
     expect(document.activeElement).toBe(panel);
   });
@@ -117,7 +117,7 @@ describe('kontör az şeridi', () => {
     renderApp('/hizmetler', {
       session: sessionFixture({ smsCredits: { balance: 180, isLow: true } }),
     });
-    expect(await screen.findByText("SMS kontörünüz 180'e düştü.")).toBeTruthy();
+    expect(await screen.findByText("Mesaj kontörünüz 180'e düştü.")).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Kontör al' }));
     expect(await screen.findByRole('dialog', { name: 'Kontör al' })).toBeTruthy();
   });
@@ -129,10 +129,10 @@ describe('kontör az şeridi', () => {
         permissions: ownerPermissions.filter((p) => p !== 'subscription.manage'),
       }),
     });
-    expect(await screen.findByText("SMS kontörünüz 180'e düştü.")).toBeTruthy();
+    expect(await screen.findByText("Mesaj kontörünüz 180'e düştü.")).toBeTruthy();
     expect(
       screen.getByText(
-        "Bitince hatırlatma ve onay SMS'leri gitmez; uygulama bildirimleri devam eder.",
+        'Bitince hatırlatma ve onay mesajları gitmez; uygulama bildirimleri devam eder.',
       ),
     ).toBeTruthy();
     await userEvent.click(screen.getByRole('button', { name: 'Kontör al' }));
@@ -145,7 +145,7 @@ describe('kontör az şeridi', () => {
     renderApp('/hizmetler', {
       session: sessionFixture({ smsCredits: { balance: 0, isLow: true } }),
     });
-    expect(await screen.findByText('SMS kontörünüz bitti.')).toBeTruthy();
+    expect(await screen.findByText('Mesaj kontörünüz bitti.')).toBeTruthy();
   });
 
   it('eşiğin üstünde şerit yok (eşik sunucuda; istemci sayıyı karşılaştırmaz)', async () => {
@@ -153,7 +153,7 @@ describe('kontör az şeridi', () => {
       session: sessionFixture({ smsCredits: { balance: 150, isLow: false } }),
     });
     await screen.findByRole('heading', { level: 1, name: 'Hizmetler' });
-    expect(screen.queryByText(/SMS kontörünüz/)).toBeNull();
+    expect(screen.queryByText(/Mesaj kontörünüz/)).toBeNull();
   });
 
   it('personel rolünde alan yok, şerit yok', async () => {
@@ -168,6 +168,6 @@ describe('kontör az şeridi', () => {
       }),
     });
     await screen.findByRole('heading', { level: 1, name: 'Müşteriler' });
-    expect(screen.queryByText(/SMS kontörünüz/)).toBeNull();
+    expect(screen.queryByText(/Mesaj kontörünüz/)).toBeNull();
   });
 });

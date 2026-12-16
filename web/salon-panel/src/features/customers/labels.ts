@@ -10,6 +10,8 @@ import type {
   PaymentView,
 } from './api';
 
+type CustomerLastNotification = NonNullable<CustomerSummary['lastNotification']>;
+
 /**
  * Filtre çipleri (salon-paneli/Musteriler). "Paketi olan" (WithPackage) D5'te paketlerle açıldı (T-99). Adreste Türkçe
  * değer: ?filtre=duzenli.
@@ -255,4 +257,16 @@ export function overdueLabel(days: number): string {
 export function lastVisitDetail(services: readonly string[], staff: readonly string[]): string {
   const firstNames = staff.map((name) => name.split(' ')[0] ?? name);
   return [services.join(', '), firstNames.join(', ')].filter((part) => part !== '').join(' · ');
+}
+
+const channelLabel: Record<CustomerLastNotification['channel'], string> = {
+  WhatsApp: 'WhatsApp',
+  Sms: 'SMS',
+  Push: 'Uygulama bildirimi',
+  Email: 'E-posta',
+};
+
+/** "WhatsApp · teslim edildi" (müşteri kartı "Son bildirim", T-176 (8) (b)). */
+export function lastNotificationText({ channel, status }: CustomerLastNotification): string {
+  return `${channelLabel[channel]} · ${status === 'Delivered' ? 'teslim edildi' : 'gönderildi'}`;
 }

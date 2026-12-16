@@ -76,7 +76,7 @@ function inviteNotice(smsCredits: ManageSession['smsCredits']): {
 
   return smsCredits.balance > 0
     ? { tone: 'basari', message: "Davet SMS'i gönderildi." }
-    : { tone: 'uyari', message: "SMS kontörünüz bittiği için davet SMS'i gönderilmedi." };
+    : { tone: 'uyari', message: "Mesaj kontörünüz bittiği için davet SMS'i gönderilmedi." };
 }
 
 /**
@@ -97,7 +97,9 @@ export function AddStaffDrawer({
   onCreated: (staff: StaffDetail) => void;
 }) {
   const toast = useToast();
-  const { session } = useSession();
+  const { session, channels } = useSession();
+  // Davet yalnız SMS'le gider; SMS açılana kadar gizli (ürün sahibi kararı, T-176 (8) (g)).
+  const canInvite = channels.smsEnabled;
   const create = useCreateStaff();
   const [key] = useState(() => idempotencyKey()['Idempotency-Key']);
   const [limitReached, setLimitReached] = useState(false);
@@ -154,10 +156,10 @@ export function AddStaffDrawer({
           serviceCommissionPercent:
             values.commission === '' ? 0 : Number(values.commission.replace('%', '')),
           isBookableOnline: values.isBookableOnline,
-          sendInvite: values.phone !== '' && values.sendInvite,
+          sendInvite: canInvite && values.phone !== '' && values.sendInvite,
         },
       });
-      const invited = values.phone !== '' && values.sendInvite;
+      const invited = canInvite && values.phone !== '' && values.sendInvite;
       const invite = invited ? inviteNotice(session.smsCredits) : null;
       toast.show({
         tone: invite?.tone ?? 'basari',
@@ -316,7 +318,7 @@ export function AddStaffDrawer({
             {...form.register('isBookableOnline')}
           />
         </div>
-        {phone.trim() !== '' ? (
+        {canInvite && phone.trim() !== '' ? (
           <div className={styles.full}>
             <Switch
               label="Davet SMS'i gönder"

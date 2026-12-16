@@ -231,7 +231,7 @@ class _WaitlistOfferSheetState extends ConsumerState<WaitlistOfferSheet> {
         ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         Text(
-          'Teklif ${e.customer.fullName} için SMS ile gider. '
+          '${e.customer.fullName} için teklif gider. '
           '${widget.holdMinutes} dakika içinde onaylarsa randevu oluşur; '
           'onaylamazsa teklif düşer.',
           style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),

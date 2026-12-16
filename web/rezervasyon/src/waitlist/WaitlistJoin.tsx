@@ -1,4 +1,6 @@
 import { BookingButton } from '@omvila/ui-web/booking';
+import { resolveChannels, viaChannels } from '@omvila/ui-web/channels';
+import type { MessageChannels } from '@omvila/ui-web/channels';
 import { formatDate } from '@omvila/ui-web/format';
 import { BellRing, WifiOff } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -103,10 +105,11 @@ export function WaitlistJoin({
 interface WaitlistJoinedProps {
   entry: WaitlistEntry;
   brandSlug: string;
+  channels: MessageChannels | undefined;
 }
 
 /** Katılım sonucu (tasarımda ayrı ekran yok; Talep deseni, T-100): istenen gün, saatler ve personel. */
-export function WaitlistJoined({ entry, brandSlug }: WaitlistJoinedProps) {
+export function WaitlistJoined({ entry, brandSlug, channels }: WaitlistJoinedProps) {
   const days = entry.dates.map((date) => formatDate(date, 'panel')).join(', ');
   return (
     <div className={shared.stack}>
@@ -116,8 +119,8 @@ export function WaitlistJoined({ entry, brandSlug }: WaitlistJoinedProps) {
       <div className={shared.center} role="status">
         <h2 className={shared.titleMedium}>Bekleme listesine katıldınız</h2>
         <p className={shared.note}>
-          Yer açılırsa size SMS göndereceğiz. Bağlantıdaki süre içinde onaylarsanız randevu sizin
-          olur.
+          Yer açılırsa size {viaChannels(resolveChannels(channels))} haber vereceğiz. Bağlantıdaki
+          süre içinde onaylarsanız randevu sizin olur.
         </p>
       </div>
       <dl className={styles.facts} aria-label="Bekleme tercihiniz">

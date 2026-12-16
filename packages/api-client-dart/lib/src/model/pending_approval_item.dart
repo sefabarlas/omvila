@@ -49,6 +49,8 @@ class PendingApprovalItem {
 
     required  this.holdExpiresUtc,
 
+     this.autoCancelDisabled,
+
     required  this.createdUtc,
 
     required  this.channel,
@@ -201,7 +203,7 @@ class PendingApprovalItem {
 
 
 
-      /// Bu anda yanıtlanmamışsa otomatik iptal olur (A5)
+      /// Bu anda yanıtlanmamışsa otomatik iptal olur (A5). autoCancelDisabled true ise iptal olmaz ve süre dolduktan sonra randevu başlangıcı döner
   @JsonKey(
     
     name: r'holdExpiresUtc',
@@ -211,6 +213,19 @@ class PendingApprovalItem {
 
 
   final DateTime holdExpiresUtc;
+
+
+
+      /// Kapora isteği müşteriye ulaşmadı (A5 istisnası, T-177): talep siz işlem yapana kadar iptal olmaz, kalan süre gösterilmez
+  @JsonKey(
+    
+    name: r'autoCancelDisabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? autoCancelDisabled;
 
 
 
@@ -283,6 +298,7 @@ class PendingApprovalItem {
       other.startUtc == startUtc &&
       other.endUtc == endUtc &&
       other.holdExpiresUtc == holdExpiresUtc &&
+      other.autoCancelDisabled == autoCancelDisabled &&
       other.createdUtc == createdUtc &&
       other.channel == channel &&
       other.depositStatus == depositStatus &&
@@ -302,6 +318,7 @@ class PendingApprovalItem {
         startUtc.hashCode +
         endUtc.hashCode +
         holdExpiresUtc.hashCode +
+        autoCancelDisabled.hashCode +
         createdUtc.hashCode +
         channel.hashCode +
         depositStatus.hashCode +

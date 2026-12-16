@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -38,7 +39,7 @@ internal static partial class ManageAuthEndpoints
         auth.MapPost("/logout", LogoutAsync).WithName("manageLogout").RequireAuthenticated(Audiences.Manage);
     }
 
-    private static async Task<IResult> RequestOtpAsync(ManageOtpRequest body, HttpRequest request, OtpService otp, CancellationToken ct)
+    private static async Task<IResult> RequestOtpAsync(ManageOtpRequest body, HttpRequest request, OtpService otp, MessageChannels channels, CancellationToken ct)
     {
         var client = ClientTypeHeader.Read(request);
         if (!client.IsSuccess)
@@ -65,7 +66,7 @@ internal static partial class ManageAuthEndpoints
 
         var issued = await otp.RequestAsync(phone, purpose.Value, ct);
         return issued.ToHttp(i => TypedResults.Json(
-            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked), statusCode: StatusCodes.Status202Accepted));
+            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked, channels.CodeChannel, channels.CodeSmsFallback), statusCode: StatusCodes.Status202Accepted));
     }
 
     private static async Task<IResult> VerifyOtpAsync(

@@ -58,6 +58,7 @@ internal sealed class AppointmentConfiguration : IEntityTypeConfiguration<Appoin
         builder.Property(x => x.DepositRefundNote).HasMaxLength(Appointment.DepositRefundNoteMaxLength);
         builder.Property(x => x.Version).IsRowVersion();
         builder.Ignore(x => x.DisplayStatus);
+        builder.Ignore(x => x.DepositDueUtc);
         builder.Ignore(x => x.DepositCustomerReported);
         builder.Ignore(x => x.DepositStatus);
         builder.Ignore(x => x.AmountDueMinor);

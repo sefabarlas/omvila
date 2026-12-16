@@ -23,8 +23,8 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto('/takvim');
     await expect(page.getByRole('heading', { level: 1, name: 'Takvim' })).toBeVisible();
 
-    const credits = page.getByRole('status').filter({ hasText: 'SMS kontörünüz' });
-    await expect(credits).toContainText("SMS kontörünüz 180'e düştü.");
+    const credits = page.getByRole('status').filter({ hasText: 'Mesaj kontörünüz' });
+    await expect(credits).toContainText("Mesaj kontörünüz 180'e düştü.");
     await credits.screenshot({ path: `e2e-results/ekranlar/DurumKontorAz${suffix}.png` });
 
     const bell = page.getByRole('button', { name: 'Bildirimler, 3 okunmamış' });

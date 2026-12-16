@@ -3294,7 +3294,8 @@ paths:
                 isLow: false
                 sentThisMonth:
                   month: '2026-11-01'
-                  smsCount: 862
+                  smsCount: 0
+                  whatsAppCount: 862
                   creditsUsed: 862
                   notificationCount: 1904
                 sender:
@@ -6501,6 +6502,7 @@ paths:
                 phone: '+905326112467'
                 email: merve.yildiz@example.com
                 language: tr
+                messageChannels: { whatsAppEnabled: true, smsEnabled: false }
                 version: 'W/"5120"'
         '401': { $ref: '#/components/responses/Unauthorized' }
     patch:
@@ -8919,6 +8921,21 @@ components:
         expiresInSeconds: { type: integer, example: 180 }
         resendAfterSeconds: { type: integer, example: 60 }
         phoneMasked: { type: string, example: '0532 *** ** 05' }
+        channel: { $ref: '#/components/schemas/MessageChannel', description: 'Kodun ilk deneneceği kanal ("{numara} numarasına WhatsApp''tan 6 haneli kod gönderdik")' }
+        smsFallback: { type: boolean, description: Kod WhatsApp'tan gönderilemezse SMS denenir, example: false }
+    MessageChannel:
+      type: string
+      description: Müşteriye veya kullanıcıya telefonla ulaşan kanal. İstemciler bilinmeyen değerde kanal adı yazmaz
+      enum: [WhatsApp, Sms]
+    MessageChannels:
+      type: object
+      description: |
+        Platformda açık mesaj kanalları (T-177). İstemci metinleri buna göre yazar: yalnız WhatsApp → "WhatsApp'tan"; ikisi de açık →
+        "WhatsApp'tan, ulaşmazsa SMS ile"; yalnız SMS → "SMS ile". SMS kapalıyken elle SMS ve davet SMS'i gösterilmez.
+      required: [whatsAppEnabled, smsEnabled]
+      properties:
+        whatsAppEnabled: { type: boolean, description: Randevu ve kapora mesajları WhatsApp'tan gider, example: true }
+        smsEnabled: { type: boolean, description: SMS gönderimi açık, example: false }
     OtpVerifyRequest:
       type: object
       required: [otpId, code]
@@ -9005,6 +9022,7 @@ components:
             slug: { type: string, example: kuafor-defne }
             logoUrl: { type: [string, 'null'] }
             status: { type: string, enum: [Onboarding, Active, Suspended, Archived] }
+        messageChannels: { $ref: '#/components/schemas/MessageChannels' }
         membership:
           type: object
           required: [role, branchIds]
@@ -9763,6 +9781,19 @@ components:
           items: { type: string }
           example: [Düzenli, Paketli]
         notes: { type: [string, 'null'] }
+        lastNotification:
+          description: '"Son bildirim · WhatsApp · teslim edildi": müşteriye giden son bildirim; yalnız müşteri kartında (manageGetCustomer) döner, hiç gitmediyse null'
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/CustomerLastNotification'
+    CustomerLastNotification:
+      type: object
+      description: Müşteriye giden son bildirimin kanalı ve durumu
+      required: [channel, status, sentUtc]
+      properties:
+        channel: { type: string, enum: [WhatsApp, Sms, Push, Email], description: Bildirimin gittiği kanal, example: WhatsApp }
+        status: { type: string, enum: [Sent, Delivered], description: Sent = gönderildi (teslim bilgisi yok), example: Delivered }
+        sentUtc: { type: string, format: date-time, description: Gönderim anı }
     RebookDueCustomer:
       type: object
       description: 'Tekrar zamanı satırı ("Burcu Aydın · 2 Eylül · Dip boya · Can · 6 haftada bir · 6 hafta gecikti · 7")'
@@ -10057,6 +10088,11 @@ components:
         endUtc: { type: string, format: date-time }
         timeZone: { $ref: '#/components/schemas/TimeZoneId' }
         holdExpiresUtc: { type: [string, 'null'], format: date-time }
+        undeliveredMessage:
+          description: '"Müşteriye ulaşılamadı" şeridi: randevunun en son müşteri mesajı hiçbir kanaldan teslim edilmediyse dolu, yoksa null'
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/UndeliveredMessage'
         customer:
           type: object
           required: [brandCustomerId, fullName, visitCount]
@@ -10102,6 +10138,13 @@ components:
           type: array
           items: { $ref: '#/components/schemas/AppointmentHistoryEntry' }
         version: { $ref: '#/components/schemas/Version' }
+    UndeliveredMessage:
+      type: object
+      description: Müşteriye hiçbir kanaldan ulaşmayan mesaj (T-177)
+      required: [eventCode, autoCancelDisabled]
+      properties:
+        eventCode: { type: string, description: 'Olay kodu (docs/standartlar/bildirimler.md), ör. deposit.awaiting. İstemci mesaj adını bundan üretir; bilinmeyen kodda genel ad yazar', example: deposit.awaiting }
+        autoCancelDisabled: { type: boolean, description: 'Kapora isteği ulaşmadı: randevu siz işlem yapana kadar iptal olmaz ("Otomatik iptal: Kapalı")', example: true }
     AppointmentItemRequest:
       type: object
       required: [serviceId]
@@ -10224,7 +10267,8 @@ components:
         staffName: { type: [string, 'null'], description: İlk kalemin personeli, example: Zeynep Aksoy }
         startUtc: { type: string, format: date-time, description: Randevu başlangıcı }
         endUtc: { type: string, format: date-time, description: Randevu bitişi }
-        holdExpiresUtc: { type: string, format: date-time, description: Bu anda yanıtlanmamışsa otomatik iptal olur (A5) }
+        holdExpiresUtc: { type: string, format: date-time, description: 'Bu anda yanıtlanmamışsa otomatik iptal olur (A5). autoCancelDisabled true ise iptal olmaz ve süre dolduktan sonra randevu başlangıcı döner' }
+        autoCancelDisabled: { type: boolean, description: 'Kapora isteği müşteriye ulaşmadı (A5 istisnası, T-177): talep siz işlem yapana kadar iptal olmaz, kalan süre gösterilmez' }
         createdUtc: { type: string, format: date-time, description: Talebin geldiği an }
         channel: { $ref: '#/components/schemas/AppointmentChannel' }
         depositStatus: { $ref: '#/components/schemas/DepositStatus', description: 'Yalnız kapora istenmiş talepte bulunur: Awaiting = "Kapora bekleniyor", CustomerReported = "Havale bildirildi · kontrol edin"' }
@@ -10239,7 +10283,7 @@ components:
         earliestHoldExpiresUtc:
           type: [string, 'null']
           format: date-time
-          description: En yakın otomatik iptal anı ("ilki 1 sa 35 dk içinde iptal olur"); liste boşsa null
+          description: En yakın otomatik iptal anı ("ilki 1 sa 35 dk içinde iptal olur"); liste boşsa veya hiçbir talep otomatik iptal olmayacaksa null
         items:
           type: array
           description: holdExpiresUtc'ye göre artan sıralı
@@ -10456,7 +10500,7 @@ components:
       description: AyarlarBildirim üst kartları ve kontör uyarısı
       required: [creditBalance, estimatedDaysLeft, lowCreditThreshold, isLow, sentThisMonth, sender]
       properties:
-        creditBalance: { type: integer, minimum: 0, description: SMS kontörü bakiyesi, example: 1240 }
+        creditBalance: { type: integer, minimum: 0, description: Mesaj kontörü bakiyesi (SMS parçası veya WhatsApp mesajı başına 1), example: 1240 }
         estimatedDaysLeft:
           type: [integer, 'null']
           minimum: 0
@@ -10471,6 +10515,7 @@ components:
           properties:
             month: { type: string, format: date, description: Ayın ilk günü (yerel) }
             smsCount: { type: integer, minimum: 0, description: Gönderilen SMS sayısı ("862 SMS"), example: 862 }
+            whatsAppCount: { type: integer, minimum: 0, description: Gönderilen WhatsApp mesajı sayısı, example: 862 }
             creditsUsed: { type: integer, minimum: 0, description: Düşülen kontör, example: 862 }
             notificationCount: { type: integer, minimum: 0, description: Bütün kanallarda gönderilen bildirim ("1.904 bildirim"), example: 1904 }
         sender: { $ref: '#/components/schemas/SmsSender' }
@@ -10635,6 +10680,7 @@ components:
         coverColor: { type: string, enum: [petrol, mercan, kum] }
         showPrices: { type: boolean }
         bookingEnabled: { type: boolean }
+        messageChannels: { $ref: '#/components/schemas/MessageChannels' }
         privacyNoticeVersion:
           type: string
           maxLength: 20
@@ -10826,6 +10872,7 @@ components:
         manageUrl: { type: string, format: uri, example: 'https://omvila.com/r/7Kx2Pq9a' }
         status: { $ref: '#/components/schemas/AppointmentStatus' }
         displayStatus: { $ref: '#/components/schemas/DisplayStatus' }
+        messageChannels: { $ref: '#/components/schemas/MessageChannels' }
         brand:
           type: object
           required: [name, slug]
@@ -12364,6 +12411,7 @@ components:
         phone: { $ref: '#/components/schemas/PhoneE164' }
         email: { type: [string, 'null'], format: email, description: '"Makbuz ve hatırlatma için" (isteğe bağlı)' }
         language: { $ref: '#/components/schemas/MeLanguage' }
+        messageChannels: { $ref: '#/components/schemas/MessageChannels' }
         version: { $ref: '#/components/schemas/Version' }
     MeProfileUpdate:
       type: object

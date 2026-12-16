@@ -11,6 +11,8 @@ abstract class _$ManageSessionCWProxy {
 
   ManageSession brand(ManageSessionBrand brand);
 
+  ManageSession messageChannels(MessageChannels? messageChannels);
+
   ManageSession membership(ManageSessionMembership membership);
 
   ManageSession permissions(List<String> permissions);
@@ -32,6 +34,7 @@ abstract class _$ManageSessionCWProxy {
   ManageSession call({
     ManageSessionUser user,
     ManageSessionBrand brand,
+    MessageChannels? messageChannels,
     ManageSessionMembership membership,
     List<String> permissions,
     List<BranchRef> branches,
@@ -52,6 +55,10 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
 
   @override
   ManageSession brand(ManageSessionBrand brand) => call(brand: brand);
+
+  @override
+  ManageSession messageChannels(MessageChannels? messageChannels) =>
+      call(messageChannels: messageChannels);
 
   @override
   ManageSession membership(ManageSessionMembership membership) =>
@@ -84,6 +91,7 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
   ManageSession call({
     Object? user = const $CopyWithPlaceholder(),
     Object? brand = const $CopyWithPlaceholder(),
+    Object? messageChannels = const $CopyWithPlaceholder(),
     Object? membership = const $CopyWithPlaceholder(),
     Object? permissions = const $CopyWithPlaceholder(),
     Object? branches = const $CopyWithPlaceholder(),
@@ -99,6 +107,10 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as ManageSessionBrand,
+      messageChannels: messageChannels == const $CopyWithPlaceholder()
+          ? _value.messageChannels
+          // ignore: cast_nullable_to_non_nullable
+          : messageChannels as MessageChannels?,
       membership:
           membership == const $CopyWithPlaceholder() || membership == null
           ? _value.membership
@@ -159,6 +171,12 @@ ManageSession _$ManageSessionFromJson(Map<String, dynamic> json) =>
           'brand',
           (v) => ManageSessionBrand.fromJson(v as Map<String, dynamic>),
         ),
+        messageChannels: $checkedConvert(
+          'messageChannels',
+          (v) => v == null
+              ? null
+              : MessageChannels.fromJson(v as Map<String, dynamic>),
+        ),
         membership: $checkedConvert(
           'membership',
           (v) => ManageSessionMembership.fromJson(v as Map<String, dynamic>),
@@ -191,6 +209,7 @@ Map<String, dynamic> _$ManageSessionToJson(ManageSession instance) =>
     <String, dynamic>{
       'user': instance.user.toJson(),
       'brand': instance.brand.toJson(),
+      'messageChannels': ?instance.messageChannels?.toJson(),
       'membership': instance.membership.toJson(),
       'permissions': instance.permissions,
       'branches': instance.branches.map((e) => e.toJson()).toList(),

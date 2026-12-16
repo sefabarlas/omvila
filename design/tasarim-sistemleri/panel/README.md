@@ -11,6 +11,7 @@ Panel, gün boyu açık kalan bir iş aracıdır. Resepsiyonist telefonla konuş
 ## Yerleşim
 
 - Kenar menüsü `sidebar-genislik` (248px), 1280px altında 64px'e daralır. Üst bar `ustbar-yukseklik` (56px).
+- **Profil menüsü:** kenar menüsünün altındaki kullanıcı satırından açılır (`ProfileMenu`): tema (Açık · Koyu · Sistem, varsayılan Sistem) ve Oturumu kapat. Tema seçimi kullanıcıya özeldir, cihazda hatırlanır.
 - Sayfa zemini `zemin`; kartlar, tablolar ve takvim `zemin-yukseltilmis` üzerinde, `cizgi` kenarlı ve `golge-sm` gölgeli.
 - İçerik kenar boşluğu `bosluk-6` (24px), kartlar arası `bosluk-6`, bölümler arası `bosluk-8`. İçerik en fazla `icerik-genislik` (1440px).
 - Her sayfa: üst barda sayfa adı ve tek `primary` eylem → isteğe bağlı filtre çubuğu → içerik.
@@ -29,7 +30,7 @@ Panel, gün boyu açık kalan bir iş aracıdır. Resepsiyonist telefonla konuş
 
 Plus Jakarta Sans, panel ölçeğinde:
 
-- Sayfa başlığı `sayfa-basligi` (28px, 800, sıkı harf aralığı); bölüm ve modal `bolum-basligi`; kart ve tablo `kart-basligi`.
+- Sayfa başlığı `sayfa-basligi` (28px, 800, sıkı harf aralığı); bölüm ve modal `bolum-basligi`; kart ve tablo `kart-basligi` (16px, 800, sıkı harf aralığı).
 - Varsayılan metin `govde` (14px); satırdaki birincil değer `govde-guclu`; ikincil satır `kucuk` (13px).
 - Buton, sekme, etiket `etiket` (13px); butonlar 700 ağırlıkla yazılır.
 - Saat ve tutarlar `rakam`, istatistik `metrik`; ikisi de `tabular-nums`. Tablolarda sayılar sağa hizalanır.
@@ -90,7 +91,7 @@ Bu bölüm `omvila-teknik-kurallar-ve-kisitlar.md` ile hizalanmıştır.
 - **Prim:** Randevu **tamamlanınca** doğar; iptal ve gelmemede ters kayıt açılır.
 - **Telefon:** `Staff` rolü maskeli, yönetici ve sahip tam numara görür.
 - **Kişisel veri:** Sağlık verisi (alerji, hassasiyet, rahatsızlık) için alan, etiket veya örnek metin kullanılmaz. Doğum tarihi yerine doğum yılı.
-- **Sistem durumları** (Salon Paneli tuvalinde "Durum desenleri"): kayıt çakışması (RowVersion), saat az önce doldu, SMS kodu deneme sınırı, kontör az, bulunamadı (404), yetkiniz yok (403), abonelik ödeme gecikti / salt okunur, Google Takvim bağlantısı koptu, kapora alınamaz. Hepsi `Banner` veya `EmptyState` ile kurulur.
+- **Sistem durumları** (Salon Paneli tuvalinde "Durum desenleri"): kayıt çakışması (RowVersion), saat az önce doldu, doğrulama kodu deneme sınırı, kontör az, bulunamadı (404), yetkiniz yok (403), abonelik ödeme gecikti / salt okunur, Google Takvim bağlantısı koptu, kapora alınamaz. Hepsi `Banner` veya `EmptyState` ile kurulur.
 
 ## Tablet, telefon ve dokunmatik (son kontrol)
 - **600–1199px:** kenar menü 72px ikon şeridine iner (etiketler gizlenir, sayı rozeti ikonun köşesine geçer), arama kutusu 220px olur.

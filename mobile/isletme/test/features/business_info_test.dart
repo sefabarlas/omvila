@@ -36,6 +36,11 @@ void main() {
     );
     await tapCentered(tester, find.text('İşletme bilgileri'));
     await tester.pumpAndSettle();
+    // Açıklama test yazı tipinde iki satır; son alan da ağaçta kalsın.
+    final size = tester.view.physicalSize;
+    tester.view.physicalSize = Size(size.width, size.height * 1.2);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pumpAndSettle();
     return h;
   }
 
@@ -55,7 +60,10 @@ void main() {
 
   testWidgets('dolu: marka ve şube alanları', (tester) async {
     await open(tester);
-    expect(find.text("Rezervasyon sayfanızda ve SMS'lerde görünür."), findsOne);
+    expect(
+      find.text('Rezervasyon sayfanızda ve mesajlarda görünür.'),
+      findsOne,
+    );
     expect(
       tester.widget<TextField>(field('İşletme adı')).controller!.text,
       'Kuaför Defne',

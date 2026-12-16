@@ -1,8 +1,8 @@
 # OtpInput
 
-6 haneli SMS doğrulama kodu.
+WhatsApp'tan gelen 6 haneli doğrulama kodu.
 
-- SMS'ten otomatik doldurma açık; kod tamamlanınca kendiliğinden doğrulanır.
+- Kod tamamlanınca kendiliğinden doğrulanır. Otomatik doldurma SMS açılınca çalışır.
 - Hata: "Kod hatalı. Tekrar deneyin."; 60 sn sonra "Kodu yeniden gönder".
 
-**Flutter:** `pinput` paketi veya 6 `TextField`; iOS'ta `autofillHints: [AutofillHints.oneTimeCode]`, Android'de SMS Retriever.
+**Flutter:** `pinput` paketi veya 6 `TextField`; SMS açılınca iOS'ta `autofillHints: [AutofillHints.oneTimeCode]`, Android'de SMS Retriever.
