@@ -1,6 +1,6 @@
 # OMVILA yol haritası (v1 sonrası)
 
-Dilim 1–6 uygulandı. v1'in canlıya çıkışı şirket tescilini bekliyor (SMS sağlayıcısı, mağaza hesapları, OMVILA banka hesabı). Bu belge o süreyi ve sonrasını fazlara ayırır. Kararlar ve gerekçeleri [KARAR-GUNLUGU.md](KARAR-GUNLUGU.md) dosyasındadır; bu belge sırayı ve durumu tutar.
+Dilim 1–6 uygulandı. v1'in canlıya çıkışı şirket tescilini bekliyor (mağaza hesapları; SMS sağlayıcısı ve OMVILA banka hesabı canlıda bağlandı, banka hesabı ticari hesap açılana kadar bireysel). Bu belge o süreyi ve sonrasını fazlara ayırır. Kararlar ve gerekçeleri [KARAR-GUNLUGU.md](KARAR-GUNLUGU.md) dosyasındadır; bu belge sırayı ve durumu tutar.
 
 **Nasıl kullanılır:** Bir madde ürün sahibi onayıyla "Onaylandı" olur. Görünümü değiştiren madde önce tasarıma girer ([tasarim-akisi.md](../standartlar/tasarim-akisi.md)). Onaylanan maddeler `docs/dilimler/` altında kabul kriterli bir dilim belgesine dönüşür (Dilim 7, 8…). Bu belgede olmayan bir özellik koda geçmez.
 
@@ -70,7 +70,7 @@ Kapsam notları dilim belgesine dönüşürken kabul kriteri olur. Her biri önc
 |---|---|---|---|
 | D1 | Gerçek SMS gönderimi ve başlık onayı (T-03) | Şirket, sağlayıcı sözleşmesi; A5 | Başlık onaylandı (Mutlucell, 15 Ara 2026), gerçek gönderim test sunucusunda doğrulandı. Canlıda SMS açıldı (15 Ara 2026): doğrulama kodu canlıdan gerçek telefona ulaştı. Teslim raporu sorgusu #522 ile gelir |
 | D2 | Mağaza yayını: D-U-N-S, Play kurumsal hesap, imza, iOS Firebase (T-134, K4) | Şirket; A6 | Bekliyor |
-| D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Bekliyor |
+| D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Banka hesabı canlıda bağlandı (15 Ara 2026): ticari hesap açılana kadar bireysel hesap; ticari hesaba geçişte yalnız `production.env` değişir. Fatura, plan ve kontör paketi fiyatları platform panelinden girilince kesilir |
 | D4 | Abonelikte kartla otomatik çekim (T-06) | Şirket, sağlayıcı seçimi | Bekliyor |
 | D5 | Kampanya SMS'i ve İYS entegrasyonu (T-09) | D1 | Bekliyor |
 | D6 | WhatsApp bildirimleri | — | Faz A'ya alındı (A10, 12 Ara 2026) |

@@ -63,7 +63,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
 
 - **Alan adı `omvila.com.tr`, rezervasyon `r.omvila.com.tr`** (2 Aralık 2026; rezervasyon alt alan adı 6 Aralık 2026). Rezervasyon sayfası ve SMS bağlantıları `r.omvila.com.tr` alt alan adında: `r.omvila.com.tr/{salon}`, `/r/{kod}`, `/b/{kod}`, `/d/{kod}`. Panel `salon.omvila.com.tr`, tanıtım sitesi `www.omvila.com.tr`. 2 Aralık'ta çıplak `omvila.com.tr` seçilmişti; ürün sahibi 6 Aralık'ta rezervasyonu ayrı alt alan adına aldı. `randevu.omvila.com.tr` değil `r.`: `randevu.` bağlantıyı 8 karakter uzatıp onay SMS'ini en uzun değerlerde 155 birimin üstüne çıkarıyordu (hizmet ve personel adı kırpılırdı); `r.` yalnız 2 karakter ekler, bütün SMS şablonları en uzun değerlerle kırpılmadan tek kontöre sığar. Müşteri uygulaması çıplak `omvila.com.tr` ve `omvila.com` bağlantılarını da tanır.
 - **KDV oranı %20** (2 Aralık 2026); abonelik faturasında uygulanır. Fiyatın KDV dahil mi hariç mi gösterileceği fiyat kararıyla verilir.
-- **OMVILA banka hesabı** henüz açılmadı; şirket kuruluşundan sonra canlı ortamın yapılandırmasına girer (depoya girmez).
+- **OMVILA banka hesabı** canlı ortamın yapılandırmasına girer (depoya girmez). 15 Aralık 2026'dan beri canlıda yalnız bu iş için kullanılan bireysel hesap bağlı; şirket ticari hesabı açılınca değer değiştirilir.
 - **Fiyatlar** (2 Aralık 2026; [rakip araştırması](../fiyatlandirma/rakip-arastirmasi.md) önerisi onaylandı). Orta segment; fiyatlar KDV hariç, yıllık ödeme 10 ay bedeli:
   - Tekil: 549 TL/ay, 5.490 TL/yıl; 1 personel, 1 şube.
   - Salon: 1.290 TL/ay, 12.900 TL/yıl; 10 personel, 1 şube.
