@@ -24,6 +24,7 @@ on:
     paths:
       - .github/workflows/mobil-yayin-ios.yml
       - mobile/*/ios/**
+      - scripts/mobil-dart-define.sh
 
 permissions:
   contents: read
@@ -54,6 +55,7 @@ jobs:
       SIGNING_P12_B64: ${{ secrets.APPLE_DEVELOPMENT_CERT_P12_B64 }}
       SIGNING_P12_PASSWORD: ${{ secrets.APPLE_DEVELOPMENT_CERT_PASSWORD }}
       GOOGLE_SERVICE_INFO_B64: ${{ secrets[format('GOOGLE_SERVICE_INFO_PLIST_{0}_B64', matrix.key)] }}
+      SUPPORT_EMAIL: ${{ vars.OMVILA_SUPPORT_EMAIL }}
       UPLOAD: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v7
@@ -122,27 +124,19 @@ jobs:
           id=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' "$out")
           [ "$id" = "$BUNDLE_ID" ] || { echo "GoogleService-Info.plist $BUNDLE_ID için değil ($id)."; exit 1; }
       # Yapı numarası 100 + çalıştırma numarası: Mac'ten elle yüklenen yapılardan (müşteri 4, işletme 6) büyük kalır.
-      # Ortam: test (varsayılan; mobil-yayin'deki Android derlemesiyle aynı adresler) veya canli (canli-ortam.md).
-      # PR derlemesi her zaman test adresleriyle yapılır.
+      # Ortam: test (varsayılan) veya canli (canli-ortam.md). PR derlemesi her zaman test adresleriyle yapılır.
+      # --dart-define değerleri mobil-yayin'deki Android derlemesiyle aynı betikten (magaza-yayini.md § 7.1).
       - name: Flutter yapılandırması
         if: steps.guard.outputs.go == 'true'
-        working-directory: mobile/${{ matrix.app }}
         env:
           ORTAM: ${{ inputs.ortam || 'test' }}
         run: |
           build=$((100 + GITHUB_RUN_NUMBER))
-          case "$ORTAM" in
-            test) sub=.test ;;
-            canli) sub= ;;
-            *) echo "Bilinmeyen ortam: $ORTAM"; exit 1 ;;
-          esac
-          echo "Yapı numarası: $build, ortam: $ORTAM (https://api$sub.omvila.com.tr)"
-          flutter build ios --release --config-only \
-            --build-number=$build \
-            --dart-define=API_URL=https://api$sub.omvila.com.tr \
-            --dart-define=BOOKING_URL=https://r$sub.omvila.com.tr \
-            --dart-define=PANEL_URL=https://salon$sub.omvila.com.tr \
-            --dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/
+          defs=$(scripts/mobil-dart-define.sh ${{ matrix.app }} "$ORTAM")
+          echo "Yapı numarası: $build, ortam: $ORTAM"; echo "$defs"
+          cd mobile/${{ matrix.app }}
+          # shellcheck disable=SC2086 # her satır ayrı argüman
+          flutter build ios --release --config-only --build-number=$build $defs
       - name: Arşiv
         if: steps.guard.outputs.go == 'true'
         working-directory: mobile/${{ matrix.app }}
