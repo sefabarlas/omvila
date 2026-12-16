@@ -10,6 +10,7 @@ set -eu
 while [ "$#" -gt 0 ] && [ "$1" != "--" ]; do
   name=$1
   shift
+  value=
   eval "value=\${$name:-}"
   if ! printf '%s\n' "$value" | grep -Eqx 'https?://[A-Za-z0-9.-]+(:[0-9]+)?'; then
     echo "$name kökeni geçersiz: '$value' (beklenen biçim: https://api.omvila.com.tr)" >&2
