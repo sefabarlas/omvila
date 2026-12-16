@@ -130,8 +130,13 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateOnStart();
         services.AddSingleton<ImageReencoder>();
 
-        // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
-        // Sahte sağlayıcının raporu yalnız sahte sağlayıcı seçiliyken (Development, Testing, izinli Staging) açılır.
+        AddSmsProviderAdapters(services, configuration);
+    }
+
+    // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
+    // Sahte sağlayıcının raporu yalnız sahte sağlayıcı seçiliyken (Development, Testing, izinli Staging) açılır.
+    private static void AddSmsProviderAdapters(IServiceCollection services, IConfiguration configuration)
+    {
         services.AddOptions<FakeSmsProviderOptions>().Bind(configuration.GetSection(FakeSmsProviderOptions.Section));
         var smsProvider = configuration[$"{SmsOptions.Section}:{nameof(SmsOptions.Provider)}"];
         if (string.Equals(smsProvider, SmsOptions.FakeProvider, StringComparison.Ordinal))
@@ -148,6 +153,22 @@ public static class InfrastructureServiceCollectionExtensions
                 .Validate(o => o.IsValid(), "Verimor ayarları eksik (Sms__Providers__verimor__Username, __Password, __WebhookSecret ortam değişkenleri).")
                 .ValidateOnStart();
             services.AddKeyedSingleton<ISmsDeliveryReportVerifier, VerimorSmsDeliveryReportVerifier>(VerimorSmsDeliveryReportVerifier.ProviderCode);
+        }
+
+        // Mutlucell (OMVILA başlığı onaylı sağlayıcı, T-03): kimlik ortamdan gelmeli, eksikse açılış durur. Teslim raporu web
+        // kancası yok: web kancası adaptörü kaydedilmez, rapor PollSmsDeliveries işiyle sorgulanır.
+        var mutlucell = services.AddOptions<MutlucellSmsProviderOptions>().Bind(configuration.GetSection(MutlucellSmsProviderOptions.Section));
+        services.AddHttpClient(MutlucellSmsSender.HttpClientName);
+        if (string.Equals(smsProvider, SmsOptions.MutlucellProvider, StringComparison.Ordinal))
+        {
+            mutlucell
+                .Validate(o => o.IsValid(), "Mutlucell ayarları eksik (Sms__Providers__mutlucell__Username, __Password ortam değişkenleri).")
+                .ValidateOnStart();
+            services.AddScoped<ISmsDeliveryReportPoller, MutlucellSmsDeliveryReportPoller>();
+        }
+        else
+        {
+            services.AddSingleton<ISmsDeliveryReportPoller, NoSmsDeliveryReportPoller>();
         }
     }
 
@@ -178,7 +199,7 @@ public static class InfrastructureServiceCollectionExtensions
             }));
     }
 
-    // Sağlayıcı seçimi (T-03): boş → SMS kapalı (T-177); Fake (ortam izni FakeProviderOptionsValidator'da) veya Verimor.
+    // Sağlayıcı seçimi (T-03): boş → SMS kapalı (T-177); Fake (ortam izni FakeProviderOptionsValidator'da), Mutlucell veya Verimor.
     private static ISmsSender CreateSmsSender(IServiceProvider services)
     {
         var options = services.GetRequiredService<IOptions<SmsOptions>>().Value;
@@ -187,7 +208,8 @@ public static class InfrastructureServiceCollectionExtensions
             "" => new DisabledSmsSender(),
             SmsOptions.FakeProvider => ActivatorUtilities.CreateInstance<FakeSmsSender>(services),
             SmsOptions.VerimorProvider => ActivatorUtilities.CreateInstance<VerimorSmsSender>(services),
-            _ => throw new InvalidOperationException($"Desteklenmeyen SMS sağlayıcısı: '{options.Provider}' (Fake veya Verimor)."),
+            SmsOptions.MutlucellProvider => ActivatorUtilities.CreateInstance<MutlucellSmsSender>(services),
+            _ => throw new InvalidOperationException($"Desteklenmeyen SMS sağlayıcısı: '{options.Provider}' (Fake, Verimor veya Mutlucell)."),
         };
     }
 

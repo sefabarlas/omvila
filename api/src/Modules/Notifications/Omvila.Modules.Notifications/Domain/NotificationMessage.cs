@@ -82,7 +82,7 @@ internal sealed class NotificationMessage
     /// <summary>
     /// Telefona SMS satırı; zamanlanmış gönderim verilmezse hemen. <paramref name="customerId"/> verilirse kanal planı
     /// Push ile başlar; <paramref name="whatsApp"/> olayın WhatsApp şablonu olduğunda SMS'ten önce WhatsApp'ı ekler
-    /// (bildirimler.md § Kanal planı).
+    /// (bildirimler.md § Kanal planı). <paramref name="pushOnly"/> planı yalnız [Push] yapar (review.invite); müşteri hesabı gerekir.
     /// </summary>
     public static NotificationMessage ForPhone(
         Guid id,
@@ -96,7 +96,8 @@ internal sealed class NotificationMessage
         Guid? referenceId = null,
         string? templateVariant = null,
         Guid? customerId = null,
-        bool whatsApp = false) => new()
+        bool whatsApp = false,
+        bool pushOnly = false) => new()
         {
             Id = id,
             BrandId = brandId,
@@ -104,7 +105,9 @@ internal sealed class NotificationMessage
             RecipientPhone = phoneE164,
             RecipientType = customerId is null ? "Phone" : "Customer",
             RecipientId = customerId,
-            ChannelPlan = [.. customerId is null ? [] : new[] { PushChannel }, .. whatsApp ? [WhatsAppChannel] : Array.Empty<string>(), SmsChannel],
+            ChannelPlan = pushOnly && customerId is not null
+                ? [PushChannel]
+                : [.. customerId is null ? [] : new[] { PushChannel }, .. whatsApp ? [WhatsAppChannel] : Array.Empty<string>(), SmsChannel],
             Payload = payload,
             ScheduledUtc = scheduledUtc ?? now,
             CreatedUtc = now,

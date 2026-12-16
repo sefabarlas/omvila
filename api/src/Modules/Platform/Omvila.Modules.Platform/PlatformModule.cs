@@ -33,7 +33,8 @@ public static class PlatformModule
     {
         services.AddOptions<PlatformOptions>()
             .Bind(configuration.GetSection(PlatformOptions.Section))
-            .Validate(o => o.IsValid(), "Platform ayarları eksik veya geçersiz (appsettings \"Platform\").");
+            .Validate(o => o.IsValid(), "Platform ayarları eksik veya geçersiz (appsettings \"Platform\").")
+            .ValidateOnStart(); // Canlıda yanlış girilen OMVILA IBAN'ı kayıt anında değil, dağıtımda (api sağlıksız) yakalanır.
         services.AddModuleDbContext<PlatformDbContext>(PlatformDbContext.Schema);
         services.AddExpiredRecordPurger<PlatformRecordPurger>();
         services.AddScoped<ISubscriptionProvisioning, SubscriptionProvisioning>();

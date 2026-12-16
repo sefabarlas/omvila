@@ -97,6 +97,77 @@ void main() {
     expect(deps.device.tokens, isEmpty);
   });
 
+  group('saklanan izin yanıtı', () {
+    Future<String> path(
+      WidgetTester tester, {
+      required PushPermission permission,
+      bool supported = true,
+      bool skipped = false,
+    }) async {
+      usePhone(tester);
+      final deps = TestDeps(
+        store: signedInStore(skipped: skipped),
+        push: FakePush(pushToken: token, supported: supported)
+          ..current = permission,
+        appointments: FakeAppointmentsRepository(
+          home: doluHome,
+          detail: detay(),
+        ),
+      );
+      final container = deps.container();
+      addTearDown(container.dispose);
+      await tester.pumpWidget(routedApp(container));
+      await tester.pumpAndSettle();
+      return container.read(routerProvider).state.uri.path;
+    }
+
+    testWidgets('sistem izni hiç istenmediyse izin ekranı yeniden açılır', (
+      tester,
+    ) async {
+      expect(
+        await path(tester, permission: PushPermission.notDetermined),
+        Routes.bildirimIzni,
+      );
+    });
+
+    testWidgets('izin verildiyse veya reddedildiyse yeniden sorulmaz', (
+      tester,
+    ) async {
+      expect(
+        await path(tester, permission: PushPermission.granted),
+        Routes.randevularim,
+      );
+      expect(
+        await path(tester, permission: PushPermission.denied),
+        Routes.randevularim,
+      );
+    });
+
+    testWidgets('"Şimdi değil" denmişse ekran değil şerit kalır', (
+      tester,
+    ) async {
+      expect(
+        await path(
+          tester,
+          permission: PushPermission.notDetermined,
+          skipped: true,
+        ),
+        Routes.randevularim,
+      );
+    });
+
+    testWidgets('push altyapısı yoksa yeniden sorulmaz', (tester) async {
+      expect(
+        await path(
+          tester,
+          permission: PushPermission.notDetermined,
+          supported: false,
+        ),
+        Routes.randevularim,
+      );
+    });
+  });
+
   testWidgets('bildirime dokununca randevu detayı açılır', (tester) async {
     final (deps, container) = await start(tester);
     deps.push.opened.add(const AppointmentTarget(appointmentId));

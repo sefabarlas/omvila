@@ -347,9 +347,13 @@ final class FakeDeviceRepository implements DeviceRepository {
 }
 
 final class FakePush implements PushService {
-  new({this.grant = true, this.pushToken});
+  new({this.grant = true, this.pushToken, this.supported = false});
 
   final bool grant;
+
+  @override
+  final bool supported;
+
   String? pushToken;
   PushPermission current = PushPermission.notDetermined;
   int requests = 0;

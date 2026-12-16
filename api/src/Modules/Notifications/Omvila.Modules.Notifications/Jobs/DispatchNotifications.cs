@@ -172,7 +172,7 @@ internal sealed partial class DispatchNotifications(
 
             if (!message.HasSmsFallback)
             {
-                // İşletme push'u SMS'e düşmez (bildirimler.md § İşletme olayları).
+                // İşletme push'u ve yalnız push olan müşteri mesajı (review.invite) SMS'e düşmez (bildirimler.md).
                 if (pushed == PushSendStatus.Failed)
                 {
                     message.MarkAttemptFailed(ProviderError, now, Backoff, options.Value.MaxAttempts);
