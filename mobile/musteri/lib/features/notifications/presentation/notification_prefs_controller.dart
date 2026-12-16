@@ -32,9 +32,17 @@ class NotificationPrefsController extends AsyncNotifier<NotificationPrefs> {
   @override
   Future<NotificationPrefs> build() async {
     final store = ref.read(keyValueStoreProvider);
-    final asked = await store.read(_askedKey) == '1';
     final skipped = await store.read(_skippedKey) == '1';
     final dismissed = await store.read(_dismissedKey) == '1';
+    // Yanıt anahtar zincirinde durur, uygulama silinse de kalır. Sistem izni
+    // hiç istenmemişse (ör. push'suz bir derlemede "izin ver" denmiş) ekran
+    // yeniden gösterilir; yoksa iOS izni ve cihaz kaydı hiç olmaz.
+    final push = ref.read(pushServiceProvider);
+    final asked =
+        await store.read(_askedKey) == '1' &&
+        (skipped ||
+            !push.supported ||
+            await push.permission() != PushPermission.notDetermined);
     return NotificationPrefs(asked: asked, showBanner: skipped && !dismissed);
   }
 
