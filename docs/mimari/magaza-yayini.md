@@ -23,7 +23,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | APNs anahtarı, iOS Firebase, TestFlight'ta push | (c) | A6, 12 Aralık |
 | iOS CI yüklemesi, ortam seçimi | (c) | `mobil-yayin-ios` (#529) |
 | Android upload key'ler, `google-services.json`, FCM | (c) | T-134 (3), (6) |
-| Android imzalı app bundle CI'da | (c) | `mobil-yayin`; ortam seçimi ve Play yüklemesi § 7 |
+| Android imzalı app bundle CI'da | (c) | `mobil-yayin`; ortam seçimi ve Play yüklemesi #535, § 7 |
 | Mağaza metinleri | (a) | § 3 (bu belge) |
 | App Store gizlilik etiketleri, Play Veri güvenliği | (a) | § 4 (bu belge) |
 | İnceleme notları | (a) | § 5 (bu belge); giriş yöntemi (k) |
@@ -321,7 +321,7 @@ Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.p
 
 ### 7.1 `--dart-define` değerleri
 
-Değerler iki iş akışında tek betikten gelir: [`scripts/mobil-dart-define.sh`](../../scripts/mobil-dart-define.sh) `<uygulama> <ortam>`. Betik yalnız uygulamanın okuduğu değerleri verir.
+Değerler iki iş akışında tek betikten gelir (#535): [`scripts/mobil-dart-define.sh`](../../scripts/mobil-dart-define.sh) `<uygulama> <ortam>`. Betik yalnız uygulamanın okuduğu değerleri verir.
 
 | Anahtar | Okuyan | test | canli |
 |---|---|---|---|
@@ -332,7 +332,7 @@ Değerler iki iş akışında tek betikten gelir: [`scripts/mobil-dart-define.sh
 | `SUPPORT_EMAIL` | müşteri (Yardım ve iletişim) | depo değişkeni `OMVILA_SUPPORT_EMAIL`; boşsa uyarı | aynı; boşsa derleme durur |
 | `APP_VERSION` | ikisi (cihaz kaydı) | `pubspec.yaml` sürümü | aynı |
 
-Bulgular (bu belgeyle birlikte düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` ve `PRIVACY_NOTICE_URL` okumaz; verilmesi zararsızdı, artık verilmez.
+Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` ve `PRIVACY_NOTICE_URL` okumaz; verilmesi zararsızdı, artık verilmez.
 
 Sürüm: iki uygulama `0.1.0`. Mağazaya ilk gönderimden önce `pubspec.yaml`'da `version: 1.0.0+1` yapılır (yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
 
