@@ -8,7 +8,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 
 /// <summary>
-/// Kapora SMS'leri (bildirimler.md deposit.awaiting, deposit.not_received). Kapora mesajı her zaman SMS'tir (push denenmez)
+/// Kapora SMS'leri (bildirimler.md deposit.awaiting, deposit.not_received). Kapora mesajında push denenmez (WhatsApp, sonra SMS)
 /// ve hemen gider (sessiz saatte kaydırılmaz). IBAN, alıcı ve havale süresi randevuda tutulmaz; güncel aktif hesaptan
 /// okunur (V10). IBAN ve alıcı adı yalnız outbox satırına yazılır, günlüğe yazılmaz.
 /// </summary>
@@ -47,7 +47,7 @@ internal sealed class DepositSms(AppointmentSms sms, IBrandBankAccounts bankAcco
         }
 
         var start = context.Appointment.StartUtc;
-        return new Dictionary<string, string>(StringComparer.Ordinal)
+        var values = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["salon"] = context.Branch.BrandName,
             ["tarih"] = AppointmentSms.Date(context, start),
@@ -58,6 +58,14 @@ internal sealed class DepositSms(AppointmentSms sms, IBrandBankAccounts bankAcco
             ["alıcı"] = account.AccountHolderName,
             ["kod"] = deposit.TransferCode,
         };
+
+        // Yalnız WhatsApp şablonunda ("Havaleyi yaptıysanız buradan bildirin"); SMS metninde bağlantı yoktur.
+        if (sms.ManageLink(context) is { } link)
+        {
+            values["bağlantı"] = link;
+        }
+
+        return values;
     }
 
     /// <summary>

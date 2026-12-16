@@ -108,6 +108,56 @@ describe('Şubeler ve saatler', () => {
     expect(calls[base]?.[0]).toEqual({ slotIntervalMinutes: 10 });
   });
 
+  // salon-paneli/AyarlarSube "şube bilgileri"; AyarlarIsletme "Şube adres ve telefonları Şubeler sayfasında."
+  it('şube bilgileri seçili şubenin ad, adres, ilçe, il ve telefonuyla dolu gelir', async () => {
+    renderApp('/ayarlar/sube');
+    const card = await screen.findByRole('region', { name: 'Merkez · şube bilgileri' });
+    const field = (name: string) => within(card).getByLabelText<HTMLInputElement>(name).value;
+    expect(field('Şube adı')).toBe('Merkez');
+    expect(field('Adres')).toBe('Moda Cad. 42');
+    expect(field('İlçe')).toBe('Kadıköy');
+    expect(field('İl')).toBe('İstanbul');
+    expect(field('Şube telefonu')).toBe('');
+  });
+
+  it('değişen şube bilgileri sürümle şubeye kaydedilir; yalnız değişen alanlar gider', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/sube', { calls });
+    await screen.findByRole('region', { name: 'Merkez · şube bilgileri' });
+    await userEvent.clear(screen.getByLabelText('Adres'));
+    await userEvent.type(screen.getByLabelText('Adres'), 'Bahariye Cad. 10');
+    await userEvent.type(screen.getByLabelText('Şube telefonu'), '0216 330 40 40');
+    await userEvent.click(screen.getByRole('radio', { name: '10 dk' }));
+    await save();
+    expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
+    expect(calls[`PATCH ${base} If-Match`]).toEqual(['5']);
+    expect(calls[base]).toEqual([
+      { addressLine: 'Bahariye Cad. 10', phone: '0216 330 40 40', slotIntervalMinutes: 10 },
+    ]);
+  });
+
+  it('boş adres ve kısa şube adı gönderilmez; alanın altında yazar', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/sube', { calls });
+    await screen.findByRole('region', { name: 'Merkez · şube bilgileri' });
+    await userEvent.clear(screen.getByLabelText('Adres'));
+    await userEvent.clear(screen.getByLabelText('Şube adı'));
+    await userEvent.type(screen.getByLabelText('Şube adı'), 'M');
+    await save();
+    expect(await screen.findByText('Adresi girin.')).toBeTruthy();
+    expect(screen.getByText('Şube adı en az 2 karakter olmalı.')).toBeTruthy();
+    expect(calls[`${base}/working-hours`]).toBeUndefined();
+    expect(calls[base]).toBeUndefined();
+  });
+
+  it('sunucu telefonu reddederse telefon alanının altında yazar', async () => {
+    renderApp('/ayarlar/sube', { saveError: 'validation_failed:phone' });
+    await screen.findByRole('region', { name: 'Merkez · şube bilgileri' });
+    await userEvent.type(screen.getByLabelText('Şube telefonu'), '123');
+    await save();
+    expect(await screen.findByText('Telefon numarasını kontrol edin: 0216 330 40 40')).toBeTruthy();
+  });
+
   it('iki şubede geçiş süresi marka ayarına kaydedilir', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/ayarlar/sube', {

@@ -11,15 +11,41 @@ import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Gönderen adının durum satırı.
-String senderStatusLine(SmsSender s) => switch (s.status) {
-  SmsSenderStatus.approved => 'operatör onaylı',
-  SmsSenderStatus.pending =>
-    '${s.name ?? ''} başvurusu operatör onayı bekliyor',
-  SmsSenderStatus.rejected =>
-    '${s.name ?? ''} başvurusu onaylanmadı'
-        '${s.rejectionReason == null ? '' : ': ${s.rejectionReason}'}',
-  _ => 'Salon adıyla göndermek için başvurun',
-};
+String senderStatusLine(SmsSender s, {bool smsEnabled = true}) =>
+    switch (s.status) {
+      SmsSenderStatus.approved ||
+      SmsSenderStatus.none when !smsEnabled => 'SMS açılınca kullanılır',
+      SmsSenderStatus.approved => 'operatör onaylı',
+      SmsSenderStatus.pending =>
+        '${s.name ?? ''} başvurusu operatör onayı bekliyor',
+      SmsSenderStatus.rejected =>
+        '${s.name ?? ''} başvurusu onaylanmadı'
+            '${s.rejectionReason == null ? '' : ': ${s.rejectionReason}'}',
+      _ => 'Salon adıyla göndermek için başvurun',
+    };
+
+/// "862 · WhatsApp mesajı"; SMS de açıksa "862 · SMS · 120 WhatsApp".
+(int, String) sentThisMonthText(SmsOverview s, MessageChannels channels) {
+  final whatsApp = s.sentThisMonth.whatsAppCount ?? 0;
+  return switch ((channels.whatsAppEnabled, channels.smsEnabled)) {
+    (false, _) => (s.sentThisMonth.smsCount, 'SMS'),
+    (true, true) => (
+      s.sentThisMonth.smsCount,
+      'SMS · ${formatCount(whatsApp)} WhatsApp',
+    ),
+    (true, false) => (whatsApp, 'WhatsApp mesajı'),
+  };
+}
+
+/// "Kontör biterse WhatsApp mesajı gönderilmez."
+String creditsEndNote(MessageChannels channels) {
+  final what = switch ((channels.whatsAppEnabled, channels.smsEnabled)) {
+    (false, _) => 'SMS',
+    (true, true) => 'WhatsApp mesajı ve SMS',
+    (true, false) => 'WhatsApp mesajı',
+  };
+  return 'Kontör biterse $what gönderilmez.';
+}
 
 /// SMS ve kontör (Kontor; settings.manage): bakiye, bu ay gönderilen,
 /// gönderen adı; "Kontör al" yalnız subscription.manage ile. Kontör
@@ -43,16 +69,18 @@ class SmsScreen extends ConsumerWidget {
   }
 }
 
-class _SmsView extends StatelessWidget {
+class _SmsView extends ConsumerWidget {
   const new({required this.overview, required this.canBuy});
 
   final SmsOverview overview;
   final bool canBuy;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final r = context.omvilaRenkler;
     final s = overview;
+    final channels = ref.watch(channelsProvider);
+    final (sentCount, sentLabel) = sentThisMonthText(s, channels);
     final sender = s.sender;
     final days = s.estimatedDaysLeft;
     final pending = sender.status == SmsSenderStatus.pending;
@@ -81,7 +109,7 @@ class _SmsView extends StatelessWidget {
                   Expanded(
                     child: BentoBlok(
                       ton: s.isLow ? BentoTonu.vurgu : BentoTonu.kum,
-                      ustEtiket: 'SMS KONTÖRÜ',
+                      ustEtiket: 'MESAJ KONTÖRÜ',
                       deger: formatCount(s.creditBalance),
                       aciklama: days == null
                           ? null
@@ -92,9 +120,9 @@ class _SmsView extends StatelessWidget {
                     child: BentoBlok(
                       ton: BentoTonu.yuzey,
                       ustEtiket: 'BU AY GÖNDERİLEN',
-                      deger: formatCount(s.sentThisMonth.smsCount),
+                      deger: formatCount(sentCount),
                       aciklama:
-                          'SMS · '
+                          '$sentLabel · '
                           '${formatCount(s.sentThisMonth.notificationCount)}'
                           ' bildirim',
                     ),
@@ -126,7 +154,10 @@ class _SmsView extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          senderStatusLine(sender),
+                          senderStatusLine(
+                            sender,
+                            smsEnabled: channels.smsEnabled,
+                          ),
                           style: OmvilaYazi.aciklama.copyWith(
                             color: sender.status == SmsSenderStatus.rejected
                                 ? r.hata
@@ -162,7 +193,7 @@ class _SmsView extends StatelessWidget {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Kontör biterse SMS gönderilmez. ',
+                              text: '${creditsEndNote(channels)} ',
                               style: OmvilaYazi.govdeGuclu.copyWith(
                                 color: r.uyari,
                               ),
@@ -186,7 +217,8 @@ class _SmsView extends StatelessWidget {
             const SizedBox(height: OmvilaBosluk.bosluk4),
             Text(
               'Kontör, havale eşleşince bakiyenize eklenir. Uygulama '
-              'yüklü müşteriye önce bildirim gider; ulaşmazsa SMS.',
+              'yüklü müşteriye önce bildirim gider; ulaşmazsa '
+              '${channels.names}.',
               style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
             ),
           ],

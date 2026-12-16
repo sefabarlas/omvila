@@ -197,7 +197,7 @@ export function ImportCustomersModal({ onClose }: { onClose: () => void }) {
               kişi sayılır. Birleşenlerde mevcut notlar korunur.
             </p>
             <Checkbox
-              label="İçe aktarılanlara randevu bilgilendirme SMS’i gönderilebilir"
+              label="İçe aktarılanlara randevu bilgilendirme mesajı gönderilebilir"
               description="Kampanya izni içe aktarılmaz; müşteriden ayrıca alınır."
               checked={sendInfoSms}
               onChange={(event) => {

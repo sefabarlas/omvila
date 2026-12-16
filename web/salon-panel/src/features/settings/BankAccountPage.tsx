@@ -1,7 +1,9 @@
+import { alsoViaChannels } from '@omvila/ui-web/channels';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { formatIban, formatMoney, isValidIban, normalizeIban } from '@omvila/ui-web/format';
 import { Banner, Select, TextField, useToast } from '@omvila/ui-web/panel';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSession } from '@/app/session';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -105,6 +107,7 @@ const fieldMessages: Partial<Record<keyof FormValues, (code: string) => string>>
  */
 export function BankAccountPage() {
   const api = useApi();
+  const { channels } = useSession();
   const toast = useToast();
   const query = useSuspenseQuery(bankAccountQuery(api));
   const account = query.data;
@@ -254,8 +257,8 @@ export function BankAccountPage() {
             </div>
           </dl>
           <p className={styles.cardText}>
-            Aynı bilgiler SMS ile de gider. Müşteri “Havaleyi yaptım” derse size bildirim düşer;
-            asıl onay sizin işaretinizdir.
+            Aynı bilgiler {alsoViaChannels(channels)} gider. Müşteri “Havaleyi yaptım” derse size
+            bildirim düşer; asıl onay sizin işaretinizdir.
           </p>
         </SettingsCard>
       </div>

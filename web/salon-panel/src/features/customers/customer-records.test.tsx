@@ -296,7 +296,7 @@ describe('CSV içe ve dışa aktarma', () => {
     await userEvent.click(within(dialog).getByRole('button', { name: 'Hatalı satırları indir' }));
     expect(downloads[0]?.name).toBe('musteriler-eski-program-hatali-satirlar.csv');
 
-    await userEvent.click(within(dialog).getByLabelText(/randevu bilgilendirme SMS/));
+    await userEvent.click(within(dialog).getByLabelText(/randevu bilgilendirme mesajı/));
     await userEvent.click(within(dialog).getByRole('button', { name: '1.242 kaydı içe aktar' }));
     expect(calls[`/api/v1/manage/customers/imports/${importId}/commit`]).toEqual([
       { sendInfoSms: true },

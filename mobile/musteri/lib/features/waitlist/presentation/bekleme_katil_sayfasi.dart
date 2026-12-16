@@ -10,6 +10,8 @@ import 'package:omvila_musteri/features/booking/presentation/booking_controller.
 import 'package:omvila_musteri/features/booking/presentation/hizmet_ekrani.dart';
 import 'package:omvila_musteri/features/booking/presentation/onay_ekrani.dart';
 import 'package:omvila_musteri/features/booking/presentation/personel_ekrani.dart';
+import 'package:omvila_musteri/features/profile/domain/kanal_metinleri.dart';
+import 'package:omvila_musteri/features/profile/presentation/profile_providers.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_musteri/shared/widgets/salon_aydinlatma_satiri.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -248,7 +250,8 @@ class _BeklemeKatilSayfasiState extends ConsumerState<BeklemeKatilSayfasi> {
         BilgiKutusu(
           ikon: LucideIcons.timer,
           metin:
-              'Uygun bir saat boşalınca bildirim ve SMS ile haber veririz. '
+              'Uygun bir saat boşalınca bildirimle, ulaşmazsa '
+              '${mesajYolu(ref.watch(kanallarProvider))} haber veririz. '
               'Saat kısa bir süre sizin için tutulur; süreyi mesajda '
               'görürsünüz. Gün veya saat seçmezseniz hepsi uyar sayılır.',
           renk: r.metin,

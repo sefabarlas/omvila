@@ -125,8 +125,11 @@ void main() {
   });
 
   group('Personel ekle', () {
-    Future<Harness> openForm(WidgetTester tester) async {
-      final h = await open(tester);
+    Future<Harness> openForm(
+      WidgetTester tester, {
+      Map<String, Object?>? session,
+    }) async {
+      final h = await open(tester, session: session);
       await tester.tap(find.widgetWithText(FilledButton, 'Personel'));
       await tester.pumpAndSettle();
       return h;
@@ -140,7 +143,7 @@ void main() {
     );
 
     testWidgets('gövde: hizmete özel ayar, prim, rol, renk', (tester) async {
-      final h = await openForm(tester);
+      final h = await openForm(tester, session: smsOn(ownerSessionJson));
       h.api.on(
         'POST',
         staffPath,
@@ -225,6 +228,26 @@ void main() {
       // #14857A, #D85E40, #9C8566, #2F6BB8 kullanılıyor.
       expect(body['calendarColor'], '#2E7D32');
       expect(body['services'], isEmpty);
+    });
+
+    // Kural: T-176 (8): davet yalnız SMS ile gider; kapalıyken sorulmaz.
+    testWidgets('SMS kapalıyken davet anahtarı yok, davet istenmez', (
+      tester,
+    ) async {
+      final h = await openForm(tester);
+      h.api.reply('POST', staffPath, staffDetailJson(), status: 201);
+      expect(
+        find.text("Davet SMS'i gönder", skipOffstage: false),
+        findsNothing,
+      );
+      await tester.enterText(field('Ad soyad'), 'Deniz Kara');
+      await tester.enterText(field('Cep telefonu'), '5382741905');
+      await tester.tap(find.text('Personeli ekle'));
+      await tester.pumpAndSettle();
+      final body =
+          h.api.to('POST', staffPath).single.body! as Map<String, Object?>;
+      expect(body['phone'], '+905382741905');
+      expect(body['sendInvite'], isFalse);
     });
 
     testWidgets('doğrulama: ad ve telefon; istek gitmez', (tester) async {

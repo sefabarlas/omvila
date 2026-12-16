@@ -31,6 +31,8 @@ abstract class _$PendingApprovalItemCWProxy {
 
   PendingApprovalItem holdExpiresUtc(DateTime holdExpiresUtc);
 
+  PendingApprovalItem autoCancelDisabled(bool? autoCancelDisabled);
+
   PendingApprovalItem createdUtc(DateTime createdUtc);
 
   PendingApprovalItem channel(AppointmentChannel channel);
@@ -60,6 +62,7 @@ abstract class _$PendingApprovalItemCWProxy {
     DateTime startUtc,
     DateTime endUtc,
     DateTime holdExpiresUtc,
+    bool? autoCancelDisabled,
     DateTime createdUtc,
     AppointmentChannel channel,
     DepositStatus? depositStatus,
@@ -119,6 +122,10 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
       call(holdExpiresUtc: holdExpiresUtc);
 
   @override
+  PendingApprovalItem autoCancelDisabled(bool? autoCancelDisabled) =>
+      call(autoCancelDisabled: autoCancelDisabled);
+
+  @override
   PendingApprovalItem createdUtc(DateTime createdUtc) =>
       call(createdUtc: createdUtc);
 
@@ -156,6 +163,7 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
     Object? startUtc = const $CopyWithPlaceholder(),
     Object? endUtc = const $CopyWithPlaceholder(),
     Object? holdExpiresUtc = const $CopyWithPlaceholder(),
+    Object? autoCancelDisabled = const $CopyWithPlaceholder(),
     Object? createdUtc = const $CopyWithPlaceholder(),
     Object? channel = const $CopyWithPlaceholder(),
     Object? depositStatus = const $CopyWithPlaceholder(),
@@ -218,6 +226,10 @@ class _$PendingApprovalItemCWProxyImpl implements _$PendingApprovalItemCWProxy {
           ? _value.holdExpiresUtc
           // ignore: cast_nullable_to_non_nullable
           : holdExpiresUtc as DateTime,
+      autoCancelDisabled: autoCancelDisabled == const $CopyWithPlaceholder()
+          ? _value.autoCancelDisabled
+          // ignore: cast_nullable_to_non_nullable
+          : autoCancelDisabled as bool?,
       createdUtc:
           createdUtc == const $CopyWithPlaceholder() || createdUtc == null
           ? _value.createdUtc
@@ -289,6 +301,10 @@ PendingApprovalItem _$PendingApprovalItemFromJson(Map<String, dynamic> json) =>
           'holdExpiresUtc',
           (v) => DateTime.parse(v as String),
         ),
+        autoCancelDisabled: $checkedConvert(
+          'autoCancelDisabled',
+          (v) => v as bool?,
+        ),
         createdUtc: $checkedConvert(
           'createdUtc',
           (v) => DateTime.parse(v as String),
@@ -332,6 +348,7 @@ Map<String, dynamic> _$PendingApprovalItemToJson(
   'startUtc': instance.startUtc.toIso8601String(),
   'endUtc': instance.endUtc.toIso8601String(),
   'holdExpiresUtc': instance.holdExpiresUtc.toIso8601String(),
+  'autoCancelDisabled': ?instance.autoCancelDisabled,
   'createdUtc': instance.createdUtc.toIso8601String(),
   'channel': _$AppointmentChannelEnumMap[instance.channel]!,
   'depositStatus': ?_$DepositStatusEnumMap[instance.depositStatus],

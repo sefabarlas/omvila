@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Tenancy.Features.Brand;
 
 namespace Omvila.Modules.Tenancy.Features.PublicBrand;
@@ -16,4 +17,5 @@ internal sealed record PublicBrandResponse(
     bool BookingEnabled,
     string PrivacyNoticeVersion,
     PublicRating? Rating,
-    IReadOnlyList<PublicBranchResponse> Branches);
+    IReadOnlyList<PublicBranchResponse> Branches,
+    MessageChannels MessageChannels);

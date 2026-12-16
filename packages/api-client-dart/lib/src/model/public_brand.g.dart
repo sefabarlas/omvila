@@ -27,6 +27,8 @@ abstract class _$PublicBrandCWProxy {
 
   PublicBrand bookingEnabled(bool bookingEnabled);
 
+  PublicBrand messageChannels(MessageChannels? messageChannels);
+
   PublicBrand privacyNoticeVersion(String? privacyNoticeVersion);
 
   PublicBrand rating(PublicBrandRating? rating);
@@ -52,6 +54,7 @@ abstract class _$PublicBrandCWProxy {
     PublicBrandCoverColorEnum coverColor,
     bool showPrices,
     bool bookingEnabled,
+    MessageChannels? messageChannels,
     String? privacyNoticeVersion,
     PublicBrandRating? rating,
     List<PublicBrandBranchesInner> branches,
@@ -100,6 +103,10 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
       call(bookingEnabled: bookingEnabled);
 
   @override
+  PublicBrand messageChannels(MessageChannels? messageChannels) =>
+      call(messageChannels: messageChannels);
+
+  @override
   PublicBrand privacyNoticeVersion(String? privacyNoticeVersion) =>
       call(privacyNoticeVersion: privacyNoticeVersion);
 
@@ -130,6 +137,7 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
     Object? coverColor = const $CopyWithPlaceholder(),
     Object? showPrices = const $CopyWithPlaceholder(),
     Object? bookingEnabled = const $CopyWithPlaceholder(),
+    Object? messageChannels = const $CopyWithPlaceholder(),
     Object? privacyNoticeVersion = const $CopyWithPlaceholder(),
     Object? rating = const $CopyWithPlaceholder(),
     Object? branches = const $CopyWithPlaceholder(),
@@ -179,6 +187,10 @@ class _$PublicBrandCWProxyImpl implements _$PublicBrandCWProxy {
           ? _value.bookingEnabled
           // ignore: cast_nullable_to_non_nullable
           : bookingEnabled as bool,
+      messageChannels: messageChannels == const $CopyWithPlaceholder()
+          ? _value.messageChannels
+          // ignore: cast_nullable_to_non_nullable
+          : messageChannels as MessageChannels?,
       privacyNoticeVersion: privacyNoticeVersion == const $CopyWithPlaceholder()
           ? _value.privacyNoticeVersion
           // ignore: cast_nullable_to_non_nullable
@@ -244,6 +256,12 @@ PublicBrand _$PublicBrandFromJson(
     ),
     showPrices: $checkedConvert('showPrices', (v) => v as bool),
     bookingEnabled: $checkedConvert('bookingEnabled', (v) => v as bool),
+    messageChannels: $checkedConvert(
+      'messageChannels',
+      (v) => v == null
+          ? null
+          : MessageChannels.fromJson(v as Map<String, dynamic>),
+    ),
     privacyNoticeVersion: $checkedConvert(
       'privacyNoticeVersion',
       (v) => v as String?,
@@ -278,6 +296,7 @@ Map<String, dynamic> _$PublicBrandToJson(PublicBrand instance) =>
       'coverColor': _$PublicBrandCoverColorEnumEnumMap[instance.coverColor]!,
       'showPrices': instance.showPrices,
       'bookingEnabled': instance.bookingEnabled,
+      'messageChannels': ?instance.messageChannels?.toJson(),
       'privacyNoticeVersion': ?instance.privacyNoticeVersion,
       'rating': ?instance.rating?.toJson(),
       'branches': instance.branches.map((e) => e.toJson()).toList(),

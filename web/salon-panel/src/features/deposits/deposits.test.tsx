@@ -87,7 +87,7 @@ describe('yan panel: kapora bekleyen randevu', () => {
     expect(rowValue(section, 'Kalan süre')).toBe('1 sa 20 dk');
     expect(
       within(section).getByText(
-        'Banka uygulamanızda açıklama kodunu arayın. İşaretleyince randevu kesinleşir ve müşteriye SMS gider.',
+        'Banka uygulamanızda açıklama kodunu arayın. İşaretleyince randevu kesinleşir ve müşteriye mesaj gider.',
       ),
     ).toBeTruthy();
     expect(within(drawer).getAllByText('Kapora bekleniyor').length).toBeGreaterThan(0);
@@ -132,12 +132,12 @@ describe('yan panel: kapora bekleyen randevu', () => {
     expect(within(drawer).getByText('Kapora hatırlatması gönderildi')).toBeTruthy();
   });
 
-  it('Hatırlat: kontör yoksa "SMS kontörünüz az." ve düğme açık kalır', async () => {
+  it('Hatırlat: kontör yoksa "Mesaj kontörünüz az." ve düğme açık kalır', async () => {
     const { drawer } = await openFromCalendar(/^Gizem Arslan/, {
       calendar: { remindError: 'insufficient_credits' },
     });
     await userEvent.click(within(drawer).getByRole('button', { name: 'Hatırlat' }));
-    expect(await screen.findByText('SMS kontörünüz az.')).toBeTruthy();
+    expect(await screen.findByText('Mesaj kontörünüz az.')).toBeTruthy();
     expect(
       within(drawer).getByRole<HTMLButtonElement>('button', { name: 'Hatırlat' }).disabled,
     ).toBe(false);

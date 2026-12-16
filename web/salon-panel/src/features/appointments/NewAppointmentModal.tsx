@@ -1,3 +1,4 @@
+import { viaChannels } from '@omvila/ui-web/channels';
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import {
@@ -77,7 +78,7 @@ type Problem =
 
 /**
  * Yeni randevu (salon-paneli/YeniRandevu, kabul kriterleri 11 ve 13): müşteri, hizmetler, personel, "Nasıl geldi?",
- * boş saatler, tekrar, not, "Kapora iste" (B4, T-161), "Müşteriye SMS gönder". Panel randevusu Confirmed oluşur; kapora
+ * boş saatler, tekrar, not, "Kapora iste" (B4, T-161), "Müşteriye mesaj gönder". Panel randevusu Confirmed oluşur; kapora
  * istenirse Kapora bekleniyor başlar ve kapora SMS'i her zaman gider. Çalışma saati dışında önce 409
  * gelir, onaylanınca allowOutsideWorkingHours ile tekrar gönderilir; 409 slot_taken "Saat az önce doldu" ve
  * alternatifler; salt okunur abonelikte 403 subscription_read_only. Aynı gövde aynı Idempotency-Key ile gider.
@@ -95,7 +96,7 @@ export function NewAppointmentModal({
   const clock = useClock();
   const toast = useToast();
   const queryClient = useQueryClient();
-  const { session } = useSession();
+  const { session, channels } = useSession();
   const create = useCreateAppointment();
   const [choice, setChoice] = useState<CustomerChoice>(
     prefill.customer ? { kind: 'existing', customer: prefill.customer } : { kind: 'search' },
@@ -549,7 +550,9 @@ export function NewAppointmentModal({
         <div className={styles.row}>
           <Switch
             label="Kapora iste"
-            description={depositBlocked ?? 'IBAN ve açıklama kodu müşteriye SMS ile gider'}
+            description={
+              depositBlocked ?? `IBAN ve açıklama kodu müşteriye ${viaChannels(channels)} gider`
+            }
             checked={withDeposit}
             disabled={depositBlocked !== null}
             onChange={(event) => {
@@ -557,10 +560,10 @@ export function NewAppointmentModal({
             }}
           />
           <Switch
-            label="Müşteriye SMS gönder"
+            label="Müşteriye mesaj gönder"
             description={
               withDeposit
-                ? 'Kapora istendiğinde SMS her zaman gider'
+                ? 'Kapora istendiğinde mesaj her zaman gider'
                 : notify
                   ? 'Randevu bilgisi ve iptal bağlantısı'
                   : 'Onay mesajı gitmez; hatırlatmalar yine gider.'

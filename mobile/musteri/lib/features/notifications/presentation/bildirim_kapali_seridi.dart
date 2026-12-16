@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/features/notifications/presentation/notification_prefs_controller.dart';
+import 'package:omvila_musteri/features/profile/domain/kanal_metinleri.dart';
+import 'package:omvila_musteri/features/profile/presentation/profile_providers.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// "Bildirimler kapalı" şeridi (MainBildirimKapali.png): "Şimdi değil"
@@ -39,7 +41,8 @@ class BildirimKapaliSeridi extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Bildirimler kapalı. Hatırlatmalar SMS ile gelecek.',
+                    'Bildirimler kapalı. Hatırlatmalar '
+                    '${mesajYolu(ref.watch(kanallarProvider))} gelecek.',
                     style: OmvilaYazi.ikincil.copyWith(color: r.metin),
                   ),
                   TextButton(

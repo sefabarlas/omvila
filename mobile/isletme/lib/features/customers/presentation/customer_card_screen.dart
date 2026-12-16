@@ -237,17 +237,18 @@ class _CardContentState extends ConsumerState<_CardContent> {
                 : () => _contact(PhoneRevealRequestPurposeEnum.call),
           ),
         // Şablondan SMS (MusteriSms, T-140); numara veya izin yoksa
-        // şablonlar nedeniyle pasif gelir.
-        _SquareButton(
-          icon: LucideIcons.messageSquare,
-          tooltip: 'SMS gönder',
-          onPressed: _busy
-              ? null
-              : () => showOmvilaSheet<bool>(
-                  context,
-                  builder: (_) => CustomerSmsSheet(customer: c),
-                ),
-        ),
+        // şablonlar nedeniyle pasif gelir. SMS kapalıyken gösterilmez.
+        if (ref.watch(channelsProvider).smsEnabled)
+          _SquareButton(
+            icon: LucideIcons.messageSquare,
+            tooltip: 'SMS gönder',
+            onPressed: _busy
+                ? null
+                : () => showOmvilaSheet<bool>(
+                    context,
+                    builder: (_) => CustomerSmsSheet(customer: c),
+                  ),
+          ),
       ],
     );
 

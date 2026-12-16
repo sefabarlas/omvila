@@ -4996,6 +4996,34 @@ export interface components {
             resendAfterSeconds: number;
             /** @example 0532 *** ** 05 */
             phoneMasked: string;
+            /** @description Kodun ilk deneneceği kanal ("{numara} numarasına WhatsApp'tan 6 haneli kod gönderdik") */
+            channel?: components["schemas"]["MessageChannel"];
+            /**
+             * @description Kod WhatsApp'tan gönderilemezse SMS denenir
+             * @example false
+             */
+            smsFallback?: boolean;
+        };
+        /**
+         * @description Müşteriye veya kullanıcıya telefonla ulaşan kanal. İstemciler bilinmeyen değerde kanal adı yazmaz
+         * @enum {string}
+         */
+        MessageChannel: "WhatsApp" | "Sms";
+        /**
+         * @description Platformda açık mesaj kanalları (T-177). İstemci metinleri buna göre yazar: yalnız WhatsApp → "WhatsApp'tan"; ikisi de açık →
+         *     "WhatsApp'tan, ulaşmazsa SMS ile"; yalnız SMS → "SMS ile". SMS kapalıyken elle SMS ve davet SMS'i gösterilmez.
+         */
+        MessageChannels: {
+            /**
+             * @description Randevu ve kapora mesajları WhatsApp'tan gider
+             * @example true
+             */
+            whatsAppEnabled: boolean;
+            /**
+             * @description SMS gönderimi açık
+             * @example false
+             */
+            smsEnabled: boolean;
         };
         OtpVerifyRequest: {
             /** Format: uuid */
@@ -5084,6 +5112,7 @@ export interface components {
                 /** @enum {string} */
                 status: "Onboarding" | "Active" | "Suspended" | "Archived";
             };
+            messageChannels?: components["schemas"]["MessageChannels"];
             membership: {
                 /** @enum {string} */
                 role: "Owner" | "BranchManager" | "Staff";
@@ -5933,6 +5962,28 @@ export interface components {
              */
             tags: string[];
             notes?: string | null;
+            /** @description "Son bildirim · WhatsApp · teslim edildi": müşteriye giden son bildirim; yalnız müşteri kartında (manageGetCustomer) döner, hiç gitmediyse null */
+            lastNotification?: null | components["schemas"]["CustomerLastNotification"];
+        };
+        /** @description Müşteriye giden son bildirimin kanalı ve durumu */
+        CustomerLastNotification: {
+            /**
+             * @description Bildirimin gittiği kanal
+             * @example WhatsApp
+             * @enum {string}
+             */
+            channel: "WhatsApp" | "Sms" | "Push" | "Email";
+            /**
+             * @description Sent = gönderildi (teslim bilgisi yok)
+             * @example Delivered
+             * @enum {string}
+             */
+            status: "Sent" | "Delivered";
+            /**
+             * Format: date-time
+             * @description Gönderim anı
+             */
+            sentUtc: string;
         };
         /** @description Tekrar zamanı satırı ("Burcu Aydın · 2 Eylül · Dip boya · Can · 6 haftada bir · 6 hafta gecikti · 7") */
         RebookDueCustomer: {
@@ -6276,6 +6327,8 @@ export interface components {
             timeZone: components["schemas"]["TimeZoneId"];
             /** Format: date-time */
             holdExpiresUtc?: string | null;
+            /** @description "Müşteriye ulaşılamadı" şeridi: randevunun en son müşteri mesajı hiçbir kanaldan teslim edilmediyse dolu, yoksa null */
+            undeliveredMessage?: null | components["schemas"]["UndeliveredMessage"];
             customer: {
                 /** Format: uuid */
                 brandCustomerId: string;
@@ -6323,6 +6376,19 @@ export interface components {
             payments?: components["schemas"]["PaymentView"][];
             history: components["schemas"]["AppointmentHistoryEntry"][];
             version: components["schemas"]["Version"];
+        };
+        /** @description Müşteriye hiçbir kanaldan ulaşmayan mesaj (T-177) */
+        UndeliveredMessage: {
+            /**
+             * @description Olay kodu (docs/standartlar/bildirimler.md), ör. deposit.awaiting. İstemci mesaj adını bundan üretir; bilinmeyen kodda genel ad yazar
+             * @example deposit.awaiting
+             */
+            eventCode: string;
+            /**
+             * @description Kapora isteği ulaşmadı: randevu siz işlem yapana kadar iptal olmaz ("Otomatik iptal: Kapalı")
+             * @example true
+             */
+            autoCancelDisabled: boolean;
         };
         AppointmentItemRequest: {
             /** Format: uuid */
@@ -6496,9 +6562,11 @@ export interface components {
             endUtc: string;
             /**
              * Format: date-time
-             * @description Bu anda yanıtlanmamışsa otomatik iptal olur (A5)
+             * @description Bu anda yanıtlanmamışsa otomatik iptal olur (A5). autoCancelDisabled true ise iptal olmaz ve süre dolduktan sonra randevu başlangıcı döner
              */
             holdExpiresUtc: string;
+            /** @description Kapora isteği müşteriye ulaşmadı (A5 istisnası, T-177): talep siz işlem yapana kadar iptal olmaz, kalan süre gösterilmez */
+            autoCancelDisabled?: boolean;
             /**
              * Format: date-time
              * @description Talebin geldiği an
@@ -6524,7 +6592,7 @@ export interface components {
             totalCount: number;
             /**
              * Format: date-time
-             * @description En yakın otomatik iptal anı ("ilki 1 sa 35 dk içinde iptal olur"); liste boşsa null
+             * @description En yakın otomatik iptal anı ("ilki 1 sa 35 dk içinde iptal olur"); liste boşsa veya hiçbir talep otomatik iptal olmayacaksa null
              */
             earliestHoldExpiresUtc: string | null;
             /** @description holdExpiresUtc'ye göre artan sıralı */
@@ -6757,7 +6825,7 @@ export interface components {
         /** @description AyarlarBildirim üst kartları ve kontör uyarısı */
         SmsOverview: {
             /**
-             * @description SMS kontörü bakiyesi
+             * @description Mesaj kontörü bakiyesi (SMS parçası veya WhatsApp mesajı başına 1)
              * @example 1240
              */
             creditBalance: number;
@@ -6785,6 +6853,11 @@ export interface components {
                  * @example 862
                  */
                 smsCount: number;
+                /**
+                 * @description Gönderilen WhatsApp mesajı sayısı
+                 * @example 862
+                 */
+                whatsAppCount?: number;
                 /**
                  * @description Düşülen kontör
                  * @example 862
@@ -6956,6 +7029,7 @@ export interface components {
             coverColor: "petrol" | "mercan" | "kum";
             showPrices: boolean;
             bookingEnabled: boolean;
+            messageChannels?: components["schemas"]["MessageChannels"];
             /**
              * @description Salonun yürürlükteki aydınlatma metninin sürümü (publicGetPrivacyNotice); randevu ve bekleme isteğinde privacyNoticeVersion olarak gönderilir
              * @example 2026-12-03
@@ -7155,6 +7229,7 @@ export interface components {
             manageUrl: string;
             status: components["schemas"]["AppointmentStatus"];
             displayStatus: components["schemas"]["DisplayStatus"];
+            messageChannels?: components["schemas"]["MessageChannels"];
             brand: {
                 name: string;
                 slug: string;
@@ -9194,6 +9269,7 @@ export interface components {
              */
             email: string | null;
             language: components["schemas"]["MeLanguage"];
+            messageChannels?: components["schemas"]["MessageChannels"];
             version: components["schemas"]["Version"];
         };
         /** @description "Profil bilgilerim" kaydı; gönderilmeyen alan değişmez */
@@ -15315,7 +15391,8 @@ export interface operations {
                      *       "isLow": false,
                      *       "sentThisMonth": {
                      *         "month": "2026-11-01",
-                     *         "smsCount": 862,
+                     *         "smsCount": 0,
+                     *         "whatsAppCount": 862,
                      *         "creditsUsed": 862,
                      *         "notificationCount": 1904
                      *       },
@@ -19294,6 +19371,10 @@ export interface operations {
                      *       "phone": "+905326112467",
                      *       "email": "merve.yildiz@example.com",
                      *       "language": "tr",
+                     *       "messageChannels": {
+                     *         "whatsAppEnabled": true,
+                     *         "smsEnabled": false
+                     *       },
                      *       "version": "W/\"5120\""
                      *     }
                      */

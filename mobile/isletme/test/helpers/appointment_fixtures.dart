@@ -157,6 +157,24 @@ Map<String, Object?> depositJson({String? remindedUtc}) => {
   'version': 'W/"8839"',
 };
 
+/// Kapora isteği müşteriye ulaşmamış talep: otomatik iptal yok (KaporaOnay).
+Map<String, Object?> unreachedDepositJson() {
+  final json = depositJson();
+  return {
+    ...json,
+    'holdExpiresUtc': null,
+    'deposit': {
+      ...json['deposit']! as Map<String, Object?>,
+      'status': 'Awaiting',
+      'customerReportedUtc': null,
+    },
+    'undeliveredMessage': {
+      'eventCode': 'deposit.awaiting',
+      'autoCancelDisabled': true,
+    },
+  };
+}
+
 /// Onaylı randevu (Derya Şahin 13:00).
 /// Kaporası alınmış, müşterinin iptal ettiği randevu (RandevuDetayIade).
 Map<String, Object?> cancelledDepositJson() => {
@@ -179,7 +197,7 @@ Map<String, Object?> cancelledDepositJson() => {
     {
       'occurredUtc': '2026-11-24T08:40:00Z',
       'kind': 'Created',
-      'detail': 'Online talep oluşturuldu, SMS ile doğrulandı',
+      'detail': 'Online talep oluşturuldu, kodla doğrulandı',
     },
     {'occurredUtc': '2026-11-25T06:12:00Z', 'kind': 'DepositReceived'},
     {

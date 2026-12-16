@@ -422,9 +422,9 @@ internal sealed class AppointmentQueries(SchedulingDbContext db, ITenantQueries 
     }
 
     private static AwaitedDepositInfo? AwaitedDeposit(Appointment a) =>
-        a is { DisplayStatus: DisplayStatus.DepositPending, DepositRequiredMinor: { } amount, DepositTransferCode: { } code, HoldExpiresUtc: { } due }
+        a is { DisplayStatus: DisplayStatus.DepositPending, DepositRequiredMinor: { } amount, DepositTransferCode: { } code }
             ? new AwaitedDepositInfo(
-                new Money(amount, Enum.TryParse<Currency>(a.CurrencyCode, out var currency) ? currency : PlatformDefaults.DefaultCurrency), code, due)
+                new Money(amount, Enum.TryParse<Currency>(a.CurrencyCode, out var currency) ? currency : PlatformDefaults.DefaultCurrency), code, a.DepositDueUtc)
             : null;
 
     private static string Encode(Instant start, Guid id) =>

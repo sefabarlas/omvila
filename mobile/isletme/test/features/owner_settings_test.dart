@@ -59,6 +59,14 @@ void main() {
     final h = await open(tester, 'Müşteri bildirimleri');
     h.api.reply('PUT', notificationsPath, notificationSettingsJson());
     expect(find.text('1 gün önce'), findsOneWidget);
+    // SMS kapalı: davet yalnız bildirimle gider (T-177 (b)).
+    expect(
+      find.text(
+        'Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim '
+        'olarak gider.',
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Sizin metniniz'), findsOneWidget);
     expect(find.text('Sistem şablonu'), findsNWidgets(2));
     await tester.tap(find.byTooltip('2 saat önce hatırlatmasını kaldır'));

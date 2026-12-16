@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/gallery_photo.dart';
+import 'package:omvila_api/src/model/message_channels.dart';
 import 'package:omvila_api/src/model/public_brand_rating.dart';
 import 'package:omvila_api/src/model/public_brand_branches_inner.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -44,6 +45,8 @@ class PublicBrand {
     required  this.showPrices,
 
     required  this.bookingEnabled,
+
+     this.messageChannels,
 
      this.privacyNoticeVersion,
 
@@ -174,6 +177,18 @@ class PublicBrand {
 
 
 
+  @JsonKey(
+    
+    name: r'messageChannels',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final MessageChannels? messageChannels;
+
+
+
       /// Salonun yürürlükteki aydınlatma metninin sürümü (publicGetPrivacyNotice); randevu ve bekleme isteğinde privacyNoticeVersion olarak gönderilir
   @JsonKey(
     
@@ -225,6 +240,7 @@ class PublicBrand {
       other.coverColor == coverColor &&
       other.showPrices == showPrices &&
       other.bookingEnabled == bookingEnabled &&
+      other.messageChannels == messageChannels &&
       other.privacyNoticeVersion == privacyNoticeVersion &&
       other.rating == rating &&
       other.branches == branches;
@@ -241,6 +257,7 @@ class PublicBrand {
         coverColor.hashCode +
         showPrices.hashCode +
         bookingEnabled.hashCode +
+        messageChannels.hashCode +
         privacyNoticeVersion.hashCode +
         (rating == null ? 0 : rating.hashCode) +
         branches.hashCode;

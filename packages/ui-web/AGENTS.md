@@ -10,6 +10,7 @@ Salon paneli, platform paneli, rezervasyon sayfası ve tanıtım sitesinin ortak
 | `src/booking/` | Mobil tasarım sisteminin web karşılıkları (rezervasyon, `@omvila/ui-web/booking`): SalonHeader, BookingSteps, ServiceItem, CategoryChips, StaffPicker, SwitchCard, DayStrip, TimeSlotGrid, FullDayNotice, StickyFooter, AppointmentTicket, CopyField, BookingButton, BookingAvatar, BookingStatusBadge; `branchOpenStatus`. Yalnız **mobil** ölçeğin tokenlarını kullanır (test denetler); panel bileşenlerini içe aktarmaz |
 | `src/format/` | `formatMoney`, `formatCount` ("1.240"), `formatPrice`, `formatDate`, `formatTime`, `formatDuration`, `formatPhone`, `maskPhone`, `formatIban`, `isValidIban`, `initials`, `normalizePersonName`, `personNameError` (kayıttaki ad soyad kuralları, T-130), `withTimeSuffix` ("20:00'ye"), özel ada `withGenitive` ("Defne Kaya'nın") ve `withAblative` ("Kadıköy'den"; sayı veya kısaltmada null) |
 | `src/time/` | Şube saat dilimiyle dönüşüm (`toBranchTime`, `branchToday`, `localDateTimeToUtc`) |
+| `src/channels/` | Mesaj kanalını anan metinler (T-176): `resolveChannels`, `viaChannels` ("WhatsApp'tan, ulaşmazsa SMS ile"), `alsoViaChannels`, `channelNames`, `codeVia`, `codeSentText` |
 | `src/errors/tr.ts` | `ErrorCode` → Türkçe kullanıcı mesajı (sözleşmedeki her kod için bir girdi; test eksik kodu yakalar) |
 | `src/status/` | `displayStatus` → etiket ("Onay bekliyor") + token öneki (`durum-onay`) |
 

@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -30,7 +31,7 @@ internal static class ManageSessionEndpoints
             .RequireAuthenticated(Audiences.Manage);
 
     private static async Task<IResult> GetAsync(
-        ClaimsPrincipal principal, IdentityDbContext db, ITenantQueries tenants, ISubscriptionQueries subscriptions, ICreditLedger credits, CancellationToken ct)
+        ClaimsPrincipal principal, IdentityDbContext db, ITenantQueries tenants, ISubscriptionQueries subscriptions, ICreditLedger credits, MessageChannels channels, CancellationToken ct)
     {
         if (!Guid.TryParse(principal.FindFirst(OmvilaClaims.Subject)?.Value, out var userId)
             || !Guid.TryParse(principal.FindFirst(OmvilaClaims.MembershipId)?.Value, out var membershipId))
@@ -81,6 +82,7 @@ internal static class ManageSessionEndpoints
             permissions,
             [.. tenant.Branches.Select(b => new SessionBranch(b.Id, b.Name))],
             new SessionSubscription(subscription.Status, subscription.TrialEndsOn, subscription.PastDueSince, subscription.ReadOnlyOn),
-            smsCredits));
+            smsCredits,
+            channels));
     }
 }

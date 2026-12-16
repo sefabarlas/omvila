@@ -1,3 +1,4 @@
+import { useSession } from '@/app/session';
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { formatDuration, parseMobilePhone } from '@omvila/ui-web/format';
@@ -32,6 +33,7 @@ export function AddWalkInModal({
   queue: WalkInQueue | undefined;
   onClose: () => void;
 }) {
+  const { channels } = useSession();
   const api = useApi();
   const clock = useClock();
   const toast = useToast();
@@ -83,9 +85,10 @@ export function AddWalkInModal({
       toast.show({
         tone: 'basari',
         title: `Sıraya eklendi · No ${String(ticket.queueNumber)}`,
-        message: ticket.phoneMasked
-          ? `${ticket.customerName}; sırası yaklaşınca SMS gider.`
-          : ticket.customerName,
+        message:
+          ticket.phoneMasked && channels.smsEnabled
+            ? `${ticket.customerName}; sırası yaklaşınca SMS gider.`
+            : ticket.customerName,
       });
       onClose();
     } catch (error) {
@@ -121,7 +124,11 @@ export function AddWalkInModal({
           autoComplete="off"
           maxLength={120}
           value={fullName}
-          hint="Telefon isteğe bağlı; girilirse sıra gelince SMS gider"
+          hint={
+            channels.smsEnabled
+              ? 'Telefon isteğe bağlı; girilirse sıra gelince SMS gider'
+              : 'Telefon isteğe bağlı'
+          }
           error={showErrors ? nameError : undefined}
           onChange={(event) => {
             setFullName(event.target.value);

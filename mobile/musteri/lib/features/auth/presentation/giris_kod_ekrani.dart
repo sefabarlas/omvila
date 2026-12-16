@@ -167,8 +167,7 @@ class _GirisKodEkraniState extends ConsumerState<GirisKodEkrani> {
                     ),
                     const SizedBox(height: OmvilaBosluk.bosluk2),
                     Text(
-                      '${_challenge.phoneMasked} numarasına $_length haneli '
-                      'kod gönderdik.',
+                      codeSentText(_challenge),
                       style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
                     ),
                     const SizedBox(height: OmvilaBosluk.bosluk6),

@@ -169,6 +169,7 @@ lib/src/model/customer_import_commit_request.dart
 lib/src/model/customer_import_preview.dart
 lib/src/model/customer_import_result.dart
 lib/src/model/customer_import_row_error.dart
+lib/src/model/customer_last_notification.dart
 lib/src/model/customer_loyalty_card.dart
 lib/src/model/customer_loyalty_card_program.dart
 lib/src/model/customer_loyalty_reward.dart
@@ -311,6 +312,8 @@ lib/src/model/me_review.dart
 lib/src/model/me_review_create.dart
 lib/src/model/me_save_brand_request.dart
 lib/src/model/membership_role.dart
+lib/src/model/message_channel.dart
+lib/src/model/message_channels.dart
 lib/src/model/money.dart
 lib/src/model/my_commission_entry.dart
 lib/src/model/my_commission_summary.dart
@@ -479,6 +482,7 @@ lib/src/model/today_commission.dart
 lib/src/model/today_walk_in_summary.dart
 lib/src/model/today_working_interval.dart
 lib/src/model/token_pair.dart
+lib/src/model/undelivered_message.dart
 lib/src/model/unread_notification_count.dart
 lib/src/model/usable_package_item.dart
 lib/src/model/waitlist_entry_status.dart

@@ -227,8 +227,8 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
         ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         Text(
-          'Saat boşalınca müşteriye SMS ile teklif gider; ilk onaylayan '
-          'saati alır.',
+          'Saat boşalınca müşteriye teklif gider; ilk onaylayan saati '
+          'alır.',
           style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
         ),
         if (error != null) ...[

@@ -35,7 +35,7 @@ export function WalkInsPage() {
   const api = useApi();
   const toast = useToast();
   const queryClient = useQueryClient();
-  const { session, can } = useSession();
+  const { session, can, channels } = useSession();
   const { branchId: selected } = useSelectedBranch();
   const branchId = selected ?? session.branches[0]?.id ?? '';
   const branchName = session.branches.find((b) => b.id === branchId)?.name ?? '';
@@ -145,7 +145,9 @@ export function WalkInsPage() {
             icon={<Users size={24} />}
             headingLevel={2}
             title="Sırada kimse yok"
-            description="Randevusuz gelen müşteriyi sıraya alın. Numara her gün 1’den başlar; sırası yaklaşınca müşteriye SMS gider."
+            description={`Randevusuz gelen müşteriyi sıraya alın. Numara her gün 1’den başlar${
+              channels.smsEnabled ? '; sırası yaklaşınca müşteriye SMS gider' : ''
+            }.`}
             actions={
               <Button variant="primary" icon={<Plus size={16} aria-hidden="true" />} onClick={add}>
                 Sıraya ekle

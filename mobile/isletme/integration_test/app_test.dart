@@ -106,7 +106,7 @@ void main() {
     await tester.ensureVisible(find.byType(Checkbox));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(Checkbox));
-    await tapText(tester, 'SMS kodu gönder', expect: 'İşletmeyi oluştur');
+    await tapText(tester, 'Doğrulama kodu gönder', expect: 'İşletmeyi oluştur');
     await tester.enterText(find.byType(EditableText).last, '123456');
     await settleNetwork(tester, until: find.text('Şimdi değil'));
 

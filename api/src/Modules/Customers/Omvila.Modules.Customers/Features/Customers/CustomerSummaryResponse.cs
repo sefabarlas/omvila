@@ -1,3 +1,4 @@
+using Omvila.Modules.Notifications.Contracts;
 using NodaTime;
 using Omvila.SharedKernel;
 
@@ -22,4 +23,5 @@ internal sealed record CustomerSummaryResponse(
     bool IsNoShowRisk,
     IReadOnlyList<string> Tags,
     string? Notes,
-    LocalDate? LastVisitNoShowOn = null);
+    LocalDate? LastVisitNoShowOn = null,
+    CustomerLastNotification? LastNotification = null);

@@ -9,13 +9,15 @@ import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.da
 import 'package:omvila_musteri/features/appointments/presentation/appointment_providers.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevu_detay_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/randevu_sayfalari.dart';
+import 'package:omvila_musteri/features/profile/domain/kanal_metinleri.dart';
+import 'package:omvila_musteri/features/profile/presentation/profile_providers.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Başlık ve açıklama randevunun gerçek durumundan (T-108): tasarımda yalnız
 /// "onaylandı" var; onay bekleyen ve kapora bekleyen randevuya "onaylandı"
 /// denmez (S-03).
-(String, String) basariMetni(MeAppointment a) {
+(String, String) basariMetni(MeAppointment a, MessageChannels? kanallar) {
   final deposit = a.deposit?.status;
   return switch (a.displayStatus) {
     DisplayStatus.confirmed => (
@@ -26,15 +28,15 @@ import 'package:omvila_ui/omvila_ui.dart';
         when deposit == DepositStatus.customerReported =>
       (
         'Havaleniz salona bildirildi',
-        'Salon onayı bekleniyor. Salon havaleyi görünce onaylar, size SMS '
-            'gelir.',
+        'Salon onayı bekleniyor. Salon havaleyi görünce onaylar, size '
+            '${mesajAdi(kanallar)} gelir.',
       ),
     DisplayStatus.depositPending => (
       'Kaporanız bekleniyor',
       'Randevunuz kapora gelince kesinleşir. Havale bilgileri randevu '
           'detayında.',
     ),
-    _ => ('Talebiniz alındı', 'Salon onaylayınca SMS ile bildireceğiz.'),
+    _ => ('Talebiniz alındı', 'Salon onaylayınca size haber vereceğiz.'),
   };
 }
 
@@ -107,7 +109,7 @@ class _Govde extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final r = context.omvilaRenkler;
     final a = randevu;
-    final (title, subtitle) = basariMetni(a);
+    final (title, subtitle) = basariMetni(a, ref.watch(kanallarProvider));
     final confirmed = a.displayStatus == DisplayStatus.confirmed;
     final status = RandevuDurumu.fromDisplayStatus(a.displayStatus);
     // YRBasari.png: kartlar 16, başlık bloğu 20 px kenar boşluğuyla.

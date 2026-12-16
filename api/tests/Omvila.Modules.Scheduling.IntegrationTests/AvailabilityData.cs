@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NodaTime;
 using Npgsql;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Catalog;
 using Omvila.Modules.Sales;
 using Omvila.Modules.Scheduling.Domain;
@@ -63,6 +64,9 @@ internal sealed class AvailabilityData
         db.CreateServices(configure: s =>
         {
             s.AddTenancyModule(db.Configuration()).AddCatalogModule().AddSalesModule().AddSchedulingModule(db.Configuration());
+            // Notifications yüklenmez: kapora isteği ulaşmış sayılır (A5 istisnası Api testlerinde).
+            s.AddScoped<IDepositRequestReach, AlwaysReached>();
+            s.AddScoped<ICustomerMessageStatus, AlwaysReached>();
             if (interceptor is not null)
             {
                 s.AddSingleton(interceptor);

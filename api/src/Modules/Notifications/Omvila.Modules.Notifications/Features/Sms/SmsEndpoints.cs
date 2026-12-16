@@ -62,6 +62,7 @@ internal static partial class SmsEndpoints
             && m.EventCode != NotificationEvents.OtpCode && m.ScheduledUtc >= from && m.ScheduledUtc < to);
         var notificationCount = await sent.CountAsync(ct);
         var smsCount = await sent.CountAsync(m => m.ChannelUsed == NotificationMessage.SmsChannel, ct);
+        var whatsAppCount = await sent.CountAsync(m => m.ChannelUsed == NotificationMessage.WhatsAppChannel, ct);
         var creditsUsed = await usage.NetConsumedAsync(brandId, from, to, ct);
 
         var sender = await db.SmsSenders.AsNoTracking().SingleOrDefaultAsync(s => s.BrandId == brandId, ct);
@@ -70,7 +71,7 @@ internal static partial class SmsEndpoints
             await usage.EstimateDaysLeftAsync(brandId, balance, ct),
             PlatformDefaults.LowCreditThreshold,
             balance < PlatformDefaults.LowCreditThreshold,
-            new SmsMonthUsage(month, smsCount, creditsUsed, notificationCount),
+            new SmsMonthUsage(month, smsCount, whatsAppCount, creditsUsed, notificationCount),
             SmsSenderResponse.From(sender, smsOptions.Value.DefaultSender)));
     }
 

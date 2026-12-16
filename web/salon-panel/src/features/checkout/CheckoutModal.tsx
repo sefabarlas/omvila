@@ -506,14 +506,15 @@ export function CheckoutModal({
         : 'Tamamlandığında randevu kapanır';
   const effects = [
     ...(products.length > 0 ? ['ürün stoktan düşer'] : []),
-    ...(invite ? ['müşteriye değerlendirme daveti gider'] : []),
     ...(stamp ? ['sadakat kartına 1 damga eklenir'] : []),
   ];
+  // Davet yalnız push ile, uygulaması olan müşteriye gider (bildirimler.md review.invite; ürün sahibi kararı, 15.12.2026).
+  const pushInvite = invite ? '; müşterinin uygulaması varsa değerlendirme daveti gider' : '';
   const voucherNote =
     (showRows && voucherRows > 0
       ? ' Çekle ödenen tutar bugünkü tahsilata girmez; çek satıldığı gün tahsil edildi.'
       : '') + (products.length > 0 ? ' Hediye çeki ürün tutarını ödemez.' : '');
-  const info = `${commission}${effects.length > 0 ? `${effects.length > 1 ? ', ' : ' ve '}${effects.join(' ve ')}` : ''}.${voucherNote}`;
+  const info = `${commission}${effects.length > 0 ? `${effects.length > 1 ? ', ' : ' ve '}${effects.join(' ve ')}` : ''}${pushInvite}.${voucherNote}`;
 
   return (
     <Modal

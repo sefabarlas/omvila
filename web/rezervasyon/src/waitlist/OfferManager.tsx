@@ -258,7 +258,7 @@ export function OfferManager({ code, clock = systemClock }: OfferManagerProps) {
         <h1 className={styles.title}>{titles[closed]}</h1>
         <p className={styles.lead}>
           {reasons[closed]} Bekleme listesinde kalmaya devam ediyorsunuz; yeni bir saat boşalınca
-          tekrar SMS göndereceğiz.
+          tekrar haber vereceğiz.
         </p>
         {noticeLine}
         {errorLine}

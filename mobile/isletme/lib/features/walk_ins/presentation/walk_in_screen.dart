@@ -49,15 +49,17 @@ class WalkInScreen extends ConsumerWidget {
       }
     }
 
+    final smsEnabled = ref.watch(channelsProvider).smsEnabled;
     final Widget body;
     if (data != null) {
       body = data.items.isEmpty
           ? OmvilaBosDurum(
               ikon: LucideIcons.users,
               baslik: 'Sırada kimse yok',
-              aciklama:
-                  'Randevusu olmadan gelen müşteriyi sıraya alın. Sırası '
-                  'yaklaşınca SMS ile haber verilir.',
+              aciklama: smsEnabled
+                  ? 'Randevusu olmadan gelen müşteriyi sıraya alın. '
+                        'Sırası yaklaşınca SMS ile haber verilir.'
+                  : 'Randevusu olmadan gelen müşteriyi sıraya alın.',
               eylemEtiketi: 'Sıraya ekle',
               eylemIkonu: LucideIcons.plus,
               onEylem: add,

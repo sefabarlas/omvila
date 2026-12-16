@@ -1,4 +1,6 @@
 import { BookingButton, SwitchCard } from '@omvila/ui-web/booking';
+import { resolveChannels, viaChannels } from '@omvila/ui-web/channels';
+import type { MessageChannels } from '@omvila/ui-web/channels';
 import { formatDate } from '@omvila/ui-web/format';
 import { Check } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -16,6 +18,7 @@ interface WaitlistFormProps {
   date: string;
   /** Tek personel seçildiyse adı ("Başka personel de olur" anahtarı); "Fark etmez"de null, anahtar gösterilmez. */
   staffName: string | null;
+  channels: MessageChannels | undefined;
   onJoin: (choice: WaitlistChoice) => void;
   /** Form bir bağlantıyla açıldıysa (Saat.png) odak başlığa taşınır; ekran okuyucu formu okur. */
   focusOnMount?: boolean;
@@ -25,7 +28,13 @@ interface WaitlistFormProps {
  * DoluGun.png "Bekleme listesine katılın": saat dilimi çipleri (çoklu; hiçbiri seçilmezse her saat uyar) ve
  * "Başka personel de olur". Telefon bir sonraki adımda doğrulanır (mevcut bilgiler + kod adımı).
  */
-export function WaitlistForm({ date, staffName, onJoin, focusOnMount = false }: WaitlistFormProps) {
+export function WaitlistForm({
+  date,
+  staffName,
+  channels,
+  onJoin,
+  focusOnMount = false,
+}: WaitlistFormProps) {
   const [selected, setSelected] = useState<TimeWindow[]>([]);
   const [otherStaff, setOtherStaff] = useState(false);
   const titleId = useId();
@@ -52,8 +61,9 @@ export function WaitlistForm({ date, staffName, onJoin, focusOnMount = false }: 
         Bekleme listesine katılın
       </h3>
       <p className={styles.text}>
-        {formatDate(date, 'weekday')} için yer açılırsa size SMS göndeririz. Bağlantıdaki süre
-        içinde onaylarsanız randevu sizin olur.
+        {formatDate(date, 'weekday')} için yer açılırsa size{' '}
+        {viaChannels(resolveChannels(channels))} haber veririz. Bağlantıdaki süre içinde
+        onaylarsanız randevu sizin olur.
       </p>
       <div className={styles.group}>
         <p className={styles.label} id={`${titleId}-saat`}>

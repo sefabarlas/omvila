@@ -23,6 +23,7 @@ using Omvila.Infrastructure.Retention;
 using Omvila.Infrastructure.Security;
 using Omvila.Infrastructure.Push;
 using Omvila.Infrastructure.Sms;
+using Omvila.Infrastructure.WhatsApp;
 
 namespace Omvila.Infrastructure;
 
@@ -44,6 +45,7 @@ public static class InfrastructureServiceCollectionExtensions
             options.SerializerOptions.ConfigureForNodaTime(DateTimeZoneProviders.Tzdb);
         });
         AddMessagingProviders(services, configuration);
+        AddWhatsAppProvider(services, configuration);
 
         // Veri kaynağı ilk kullanımda kurulur: OpenAPI belge üretimi gibi veritabanısız çalıştırmalar etkilenmez.
         // Bağlantılar bu veri kaynağından açılır ve DbContext'lere verilir: NodaTime eşlemesi burada da açık olmalı.
@@ -100,7 +102,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<IValidateOptions<SmsOptions>, FakeProviderOptionsValidator>();
         services.AddSingleton<IValidateOptions<PushOptions>, FakeProviderOptionsValidator>();
         services.AddOptions<SmsOptions>().Bind(configuration.GetSection(SmsOptions.Section)).ValidateOnStart();
-        services.AddScoped<ISmsSender>(sp => new MeteredSmsSender(CreateSmsSender(sp)));
+        services.AddScoped<ISmsSender>(sp => CreateSmsSender(sp) is var sender && sender is DisabledSmsSender ? sender : new MeteredSmsSender(sender));
         services.AddOptions<DevSmsLogOptions>()
             .Bind(configuration.GetSection(DevSmsLogOptions.Section))
             .Validate(o => o.IsValid(), "Sahte SMS günlüğü ayarları geçersiz (appsettings \"Sms:DevLog\": Limit 1–1000, RefreshSeconds 0–3600).");
@@ -128,8 +130,13 @@ public static class InfrastructureServiceCollectionExtensions
             .ValidateOnStart();
         services.AddSingleton<ImageReencoder>();
 
-        // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
-        // Sahte sağlayıcının raporu yalnız sahte sağlayıcı seçiliyken (Development, Testing, izinli Staging) açılır.
+        AddSmsProviderAdapters(services, configuration);
+    }
+
+    // Teslim raporu adaptörleri sağlayıcı koduyla kaydedilir (webhook yolu /webhooks/sms/{provider}); kayıtsız kod 404.
+    // Sahte sağlayıcının raporu yalnız sahte sağlayıcı seçiliyken (Development, Testing, izinli Staging) açılır.
+    private static void AddSmsProviderAdapters(IServiceCollection services, IConfiguration configuration)
+    {
         services.AddOptions<FakeSmsProviderOptions>().Bind(configuration.GetSection(FakeSmsProviderOptions.Section));
         var smsProvider = configuration[$"{SmsOptions.Section}:{nameof(SmsOptions.Provider)}"];
         if (string.Equals(smsProvider, SmsOptions.FakeProvider, StringComparison.Ordinal))
@@ -147,17 +154,62 @@ public static class InfrastructureServiceCollectionExtensions
                 .ValidateOnStart();
             services.AddKeyedSingleton<ISmsDeliveryReportVerifier, VerimorSmsDeliveryReportVerifier>(VerimorSmsDeliveryReportVerifier.ProviderCode);
         }
+
+        // Mutlucell (OMVILA başlığı onaylı sağlayıcı, T-03): kimlik ortamdan gelmeli, eksikse açılış durur. Teslim raporu web
+        // kancası yok: web kancası adaptörü kaydedilmez, rapor PollSmsDeliveries işiyle sorgulanır.
+        var mutlucell = services.AddOptions<MutlucellSmsProviderOptions>().Bind(configuration.GetSection(MutlucellSmsProviderOptions.Section));
+        services.AddHttpClient(MutlucellSmsSender.HttpClientName);
+        if (string.Equals(smsProvider, SmsOptions.MutlucellProvider, StringComparison.Ordinal))
+        {
+            mutlucell
+                .Validate(o => o.IsValid(), "Mutlucell ayarları eksik (Sms__Providers__mutlucell__Username, __Password ortam değişkenleri).")
+                .ValidateOnStart();
+            services.AddScoped<ISmsDeliveryReportPoller, MutlucellSmsDeliveryReportPoller>();
+        }
+        else
+        {
+            services.AddSingleton<ISmsDeliveryReportPoller, NoSmsDeliveryReportPoller>();
+        }
     }
 
-    // Sağlayıcı seçimi (T-03): Fake (ortam izni FakeProviderOptionsValidator'da) veya Verimor.
+    // WhatsApp sağlayıcısı (T-176): boş → kapalı; Fake ortam izniyle; Verimor seçiliyse anahtar ortamdan gelmeli, eksikse açılış durur.
+    private static void AddWhatsAppProvider(IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddSingleton<IValidateOptions<WhatsAppOptions>, FakeProviderOptionsValidator>();
+        services.AddOptions<WhatsAppOptions>()
+            .Bind(configuration.GetSection(WhatsAppOptions.Section))
+            .Validate(o => o.IsValid(), "WhatsApp:Provider geçersiz (boş, Fake veya Verimor).")
+            .ValidateOnStart();
+        var verimor = services.AddOptions<VerimorWhatsAppProviderOptions>().Bind(configuration.GetSection(VerimorWhatsAppProviderOptions.Section));
+        if (string.Equals(configuration[$"{WhatsAppOptions.Section}:{nameof(WhatsAppOptions.Provider)}"], WhatsAppOptions.VerimorProvider, StringComparison.Ordinal))
+        {
+            verimor
+                .Validate(o => o.IsValid(), "Verimor WhatsApp anahtarı eksik (WhatsApp__Providers__verimor__ApiKey ortam değişkeni).")
+                .ValidateOnStart();
+        }
+
+        services.AddSingleton<MessageChannels>();
+        services.AddHttpClient(VerimorWhatsAppSender.HttpClientName);
+        services.AddScoped<IWhatsAppSender>(sp => new MeteredWhatsAppSender(
+            sp.GetRequiredService<IOptions<WhatsAppOptions>>().Value.Provider switch
+            {
+                WhatsAppOptions.FakeProvider => ActivatorUtilities.CreateInstance<FakeWhatsAppSender>(sp),
+                WhatsAppOptions.VerimorProvider => ActivatorUtilities.CreateInstance<VerimorWhatsAppSender>(sp),
+                _ => new DisabledWhatsAppSender(),
+            }));
+    }
+
+    // Sağlayıcı seçimi (T-03): boş → SMS kapalı (T-177); Fake (ortam izni FakeProviderOptionsValidator'da), Mutlucell veya Verimor.
     private static ISmsSender CreateSmsSender(IServiceProvider services)
     {
         var options = services.GetRequiredService<IOptions<SmsOptions>>().Value;
         return options.Provider switch
         {
+            "" => new DisabledSmsSender(),
             SmsOptions.FakeProvider => ActivatorUtilities.CreateInstance<FakeSmsSender>(services),
             SmsOptions.VerimorProvider => ActivatorUtilities.CreateInstance<VerimorSmsSender>(services),
-            _ => throw new InvalidOperationException($"Desteklenmeyen SMS sağlayıcısı: '{options.Provider}' (Fake veya Verimor)."),
+            SmsOptions.MutlucellProvider => ActivatorUtilities.CreateInstance<MutlucellSmsSender>(services),
+            _ => throw new InvalidOperationException($"Desteklenmeyen SMS sağlayıcısı: '{options.Provider}' (Fake, Verimor veya Mutlucell)."),
         };
     }
 

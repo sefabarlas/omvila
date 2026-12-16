@@ -524,7 +524,7 @@ void main() {
     Future<TestDeps> start(WidgetTester tester, FakeProfileRepository repo) =>
         _routed(tester, repo);
 
-    testWidgets('uyarı, SMS kodu, silme, oturum kapanır', (tester) async {
+    testWidgets('uyarı, kod, silme, oturum kapanır', (tester) async {
       final repo = FakeProfileRepository(
         profile: profil(),
         preview: silmeOnizleme(),
@@ -547,7 +547,7 @@ void main() {
       expect(find.text('SALONLARDA KALANLAR'), findsOneWidget);
       expect(find.text('Kalan paket seansları'), findsOneWidget);
 
-      await tester.tap(find.text('SMS koduyla onayla ve sil'));
+      await tester.tap(find.text('Kodla onayla ve sil'));
       await tester.pumpAndSettle();
       expect(repo.otpRequests, 1);
       expect(find.textContaining('0532 *** ** 67'), findsOneWidget);
@@ -573,7 +573,7 @@ void main() {
               meta: {'attemptsLeft': 2},
             );
       final d = await start(tester, repo);
-      await tester.tap(find.text('SMS koduyla onayla ve sil'));
+      await tester.tap(find.text('Kodla onayla ve sil'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(EditableText).first, '000000');
       await tester.pumpAndSettle();
@@ -597,7 +597,7 @@ void main() {
       await start(tester, repo);
       expect(find.textContaining('yaklaşan randevunuz'), findsNothing);
       expect(find.text('Kalan paket seansları'), findsNothing);
-      await tester.tap(find.text('SMS koduyla onayla ve sil'));
+      await tester.tap(find.text('Kodla onayla ve sil'));
       await tester.pumpAndSettle();
       expect(find.byType(OtpSiniriKutusu), findsOneWidget);
       expect(
@@ -613,7 +613,7 @@ void main() {
         ..previewError = _offline;
       await start(tester, repo);
       expect(find.text('Bağlantı yok'), findsOneWidget);
-      expect(find.text('SMS koduyla onayla ve sil'), findsNothing);
+      expect(find.text('Kodla onayla ve sil'), findsNothing);
     });
   });
 }

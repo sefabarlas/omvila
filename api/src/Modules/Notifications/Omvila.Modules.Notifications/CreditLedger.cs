@@ -41,4 +41,21 @@ internal sealed class CreditLedger(NotificationsDbContext db, IClock clock, IIdG
             .Where(t => t.BrandId == brandId)
             .SumAsync(t => t.Amount, ct);
     }
+
+    /// <summary>
+    /// Kural: T-64 — teslim edilemeyen mesajın kontörü iade edilir; yeniden gönderim yeniden düşer. Aynı markanın sonraki iadesi
+    /// güncel bakiyeyi görsün diye hemen kaydedilir. Platform mesajında veya düşüm yoksa bir şey yapmaz.
+    /// </summary>
+    public static async Task RefundAsync(
+        NotificationsDbContext db, IIdGenerator ids, NotificationMessage message, int credits, Instant now, CancellationToken ct)
+    {
+        if (credits <= 0 || message.BrandId is not { } brandId)
+        {
+            return;
+        }
+
+        var balance = await LockBalanceAsync(db, brandId, ct);
+        db.CreditTransactions.Add(CreditTransaction.Refund(ids.New(), brandId, credits, balance, message.Id, now));
+        await db.SaveChangesAsync(ct);
+    }
 }

@@ -215,7 +215,7 @@ export function SignupScreen() {
           loading={form.formState.isSubmitting}
           loadingLabel="Gönderiliyor…"
         >
-          {verified ? 'İşletmeyi oluştur' : 'SMS kodu gönder'}
+          {verified ? 'İşletmeyi oluştur' : 'Doğrulama kodu gönder'}
         </Button>
         <p className={styles.footer}>
           Zaten hesabınız var mı?{' '}

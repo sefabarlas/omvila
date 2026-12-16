@@ -1,3 +1,4 @@
+import { useSession } from './session';
 import { Banner, Button } from '@omvila/ui-web/panel';
 import { branchToday, daysBetween } from '@omvila/ui-web/time';
 import { useNavigate } from '@tanstack/react-router';
@@ -42,6 +43,7 @@ export function SubscriptionBanner({
   onSubscriptionPage = false,
 }: SubscriptionBannerProps) {
   const clock = useClock();
+  const { channels } = useSession();
   const navigate = useNavigate();
   const { status } = subscription;
   if (!manages && !blocksNewWork(status)) {
@@ -124,7 +126,10 @@ export function SubscriptionBanner({
           {days !== null && days > 0
             ? `Abonelik ödemesi ${String(days)} gündür alınamadı. `
             : 'Abonelik ödemesi alınamadı. '}
-          Randevularınız ve verileriniz duruyor; yeni randevu, online rezervasyon ve elle SMS
+          Randevularınız ve verileriniz duruyor;{' '}
+          {channels.smsEnabled
+            ? 'yeni randevu, online rezervasyon ve elle SMS'
+            : 'yeni randevu ve online rezervasyon'}{' '}
           kapalı. Var olan randevuların hatırlatmaları gider.
         </Banner>
       );

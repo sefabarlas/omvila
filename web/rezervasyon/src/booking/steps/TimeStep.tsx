@@ -1,4 +1,5 @@
 import { BookingAvatar, DayStrip, FullDayNotice, TimeSlotGrid } from '@omvila/ui-web/booking';
+import type { MessageChannels } from '@omvila/ui-web/channels';
 import type { TimeSlot } from '@omvila/ui-web/booking';
 import { formatDate, formatTime, withTimeSuffix } from '@omvila/ui-web/format';
 import { daysBetween, toBranchDate } from '@omvila/ui-web/time';
@@ -21,6 +22,8 @@ interface TimeStepProps {
   slots: SlotSearchResult | undefined;
   /** Tek personel seçildiyse "{ad} için uygun saatler". */
   staffName: string | null;
+  /** Açık mesaj kanalları (bekleme listesi metni). */
+  channels: MessageChannels | undefined;
   onSelectDate: (date: string) => void;
   onSelectTime: (time: string) => void;
   /** Dolu günden en yakın uygun saate geçiş (kriter 7). */
@@ -58,6 +61,7 @@ export function TimeStep({
   time,
   slots,
   staffName,
+  channels,
   onSelectDate,
   onSelectTime,
   onJump,
@@ -125,7 +129,12 @@ export function TimeStep({
       {full && date ? (
         <>
           {notice}
-          <WaitlistForm date={date} staffName={staffName} onJoin={onJoinWaitlist} />
+          <WaitlistForm
+            date={date}
+            staffName={staffName}
+            channels={channels}
+            onJoin={onJoinWaitlist}
+          />
         </>
       ) : slots === undefined ? (
         <div className={styles.skeleton} aria-hidden="true" />
@@ -133,7 +142,13 @@ export function TimeStep({
         <>
           <TimeSlotGrid slots={grid} value={time} onChange={onSelectTime} empty={notice} />
           {canJoinWaitlist && waitlistOpen ? (
-            <WaitlistForm date={date} staffName={staffName} onJoin={onJoinWaitlist} focusOnMount />
+            <WaitlistForm
+              date={date}
+              staffName={staffName}
+              channels={channels}
+              onJoin={onJoinWaitlist}
+              focusOnMount
+            />
           ) : canJoinWaitlist ? (
             <p className={styles.note}>
               Uygun saat bulamadınız mı?{' '}
