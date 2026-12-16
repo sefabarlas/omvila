@@ -33,6 +33,14 @@ final class FirebasePushService implements PushService {
 
   final FirebaseMessaging _messaging;
 
+  /// iOS'ta APNs jetonu izinden birkaç saniye sonra gelir; o gelmeden
+  /// getToken `apns-token-not-set` hatası verir.
+  static const _apnsWait = Duration(seconds: 10);
+  static const _apnsPoll = Duration(milliseconds: 500);
+
+  @override
+  bool get supported => true;
+
   /// Android bildirim ayarı (MainActivity).
   static const _settings = MethodChannel('com.omvila.app/settings');
 
@@ -47,6 +55,11 @@ final class FirebasePushService implements PushService {
   @override
   Future<String?> token() async {
     try {
+      if (defaultTargetPlatform == TargetPlatform.iOS &&
+          !await _waitForApnsToken()) {
+        return null;
+      }
+
       // Sunucu FCM v1 `message.token` ile gönderir (FcmPushSender); FID
       // tabanlı register()/onRegistered o gönderimle uyumlu değil.
       // ignore: deprecated_member_use
@@ -55,6 +68,18 @@ final class FirebasePushService implements PushService {
       // Çevrimdışı veya Play hizmetleri yok: kayıt jeton yenilenince yapılır.
       return null;
     }
+  }
+
+  Future<bool> _waitForApnsToken() async {
+    for (var waited = Duration.zero; waited < _apnsWait; waited += _apnsPoll) {
+      if (await _messaging.getAPNSToken() != null) {
+        return true;
+      }
+
+      await Future<void>.delayed(_apnsPoll);
+    }
+
+    return await _messaging.getAPNSToken() != null;
   }
 
   @override

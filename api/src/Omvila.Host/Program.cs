@@ -59,7 +59,7 @@ builder.Services.AddOpenApi("v1", options => options.AddDocumentTransformer((doc
 var app = builder.Build();
 
 // `--role=migrate` (veya eski biçim `migrate`): migration'ları migrator bağlantısıyla uygular ve çıkar; sunucu başlamaz.
-// Platform:SeedPlans doluysa (geliştirme ve test sunucusu yapılandırması) planlar da eklenir (S-14).
+// Platform:SeedPlans/SeedCreditPackages doluysa (geliştirme, test sunucusu, canlı compose) eksik plan ve paketler fiyatsız eklenir (S-14).
 if (role == HostRole.Migrate || args.Contains("migrate", StringComparer.Ordinal))
 {
     var migrator = builder.Configuration.GetConnectionString(InfrastructureServiceCollectionExtensions.MigratorConnectionName)

@@ -135,6 +135,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `PushTitleMaxChars` / `PushBodyMaxChars` | 40 / 90 | Platform | | |
 | `NotificationMaxAttempts` | 5 | Platform | Üstel geri çekilme: 30 sn, 2 dk, 10 dk, 30 dk, 2 sa | |
 | `WhatsAppStatusWindowHours` | 24 | Platform | WhatsApp mesajının teslim durumu gönderimden sonra bu süre boyunca sorgulanır (`PollWhatsAppDeliveries`, `Notifications:WhatsAppStatusIntervalSeconds` 20); süre dolunca durum bilinmiyor kalır (T-176) | |
+| `SmsStatusWindowHours` | 48 | Platform | Teslim raporunu sorguyla veren SMS sağlayıcısında (Mutlucell) teslim durumu gönderimden sonra bu süre boyunca sorgulanır (`PollSmsDeliveries`, `Notifications:SmsStatusIntervalSeconds` 900: Mutlucell en fazla 15 dakikada bir sorgu ister); Mutlucell kapalı telefonu 24 saat dener; süre dolunca durum bilinmiyor kalır (T-03) | |
 | `DefaultSmsSender` | `OMVILA` | Platform | Salona özel ad onaylanana kadar | |
 
 ## Kimlik ve güvenlik

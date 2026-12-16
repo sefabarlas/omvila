@@ -77,11 +77,12 @@ public static class NotificationsModule
         return services;
     }
 
-    // Gönderim ve teslim durumu (SMS raporu webhook'la, WhatsApp durumu sorguyla; T-176).
+    // Gönderim ve teslim durumu (SMS raporu Verimor'da webhook'la, Mutlucell'de sorguyla; WhatsApp durumu sorguyla; T-176, T-03).
     private static void AddDispatch(IServiceCollection services)
     {
         services.AddPeriodicJob<DispatchNotifications, NotificationsOptions>(o => Duration.FromSeconds(o.DispatchIntervalSeconds));
         services.AddPeriodicJob<PollWhatsAppDeliveries, NotificationsOptions>(o => Duration.FromSeconds(o.WhatsAppStatusIntervalSeconds));
+        services.AddPeriodicJob<PollSmsDeliveries, NotificationsOptions>(o => Duration.FromSeconds(o.SmsStatusIntervalSeconds));
         services.AddScoped<SmsDeliveryReportHandler>();
     }
 

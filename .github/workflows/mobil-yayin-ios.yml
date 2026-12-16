@@ -15,6 +15,11 @@ on:
         type: choice
         options: [ikisi, musteri, isletme]
         default: ikisi
+      ortam:
+        description: Uygulamanın bağlanacağı ortam
+        type: choice
+        options: [test, canli]
+        default: test
   pull_request:
     paths:
       - .github/workflows/mobil-yayin-ios.yml
@@ -117,18 +122,26 @@ jobs:
           id=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' "$out")
           [ "$id" = "$BUNDLE_ID" ] || { echo "GoogleService-Info.plist $BUNDLE_ID için değil ($id)."; exit 1; }
       # Yapı numarası 100 + çalıştırma numarası: Mac'ten elle yüklenen yapılardan (müşteri 4, işletme 6) büyük kalır.
-      # dart-define değerleri mobil-yayin'deki Android derlemesiyle aynı (test ortamı; canlı adres T-07).
+      # Ortam: test (varsayılan; mobil-yayin'deki Android derlemesiyle aynı adresler) veya canli (canli-ortam.md).
+      # PR derlemesi her zaman test adresleriyle yapılır.
       - name: Flutter yapılandırması
         if: steps.guard.outputs.go == 'true'
         working-directory: mobile/${{ matrix.app }}
+        env:
+          ORTAM: ${{ inputs.ortam || 'test' }}
         run: |
           build=$((100 + GITHUB_RUN_NUMBER))
-          echo "Yapı numarası: $build"
+          case "$ORTAM" in
+            test) sub=.test ;;
+            canli) sub= ;;
+            *) echo "Bilinmeyen ortam: $ORTAM"; exit 1 ;;
+          esac
+          echo "Yapı numarası: $build, ortam: $ORTAM (https://api$sub.omvila.com.tr)"
           flutter build ios --release --config-only \
             --build-number=$build \
-            --dart-define=API_URL=https://api.test.omvila.com.tr \
-            --dart-define=BOOKING_URL=https://r.test.omvila.com.tr \
-            --dart-define=PANEL_URL=https://salon.test.omvila.com.tr \
+            --dart-define=API_URL=https://api$sub.omvila.com.tr \
+            --dart-define=BOOKING_URL=https://r$sub.omvila.com.tr \
+            --dart-define=PANEL_URL=https://salon$sub.omvila.com.tr \
             --dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/
       - name: Arşiv
         if: steps.guard.outputs.go == 'true'

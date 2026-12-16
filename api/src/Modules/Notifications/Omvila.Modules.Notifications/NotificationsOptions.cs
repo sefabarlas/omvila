@@ -24,8 +24,14 @@ public sealed class NotificationsOptions
     /// <summary>WhatsApp teslim durumunu sorgulama aralığı (PollWhatsAppDeliveries; T-176).</summary>
     public int WhatsAppStatusIntervalSeconds { get; set; }
 
+    /// <summary>
+    /// Sorguyla raporlanan SMS'in (Mutlucell) teslim durumunu sorgulama aralığı (PollSmsDeliveries; T-03). Mutlucell bekleyen mesaj
+    /// varken en fazla 15 dakikada bir sorgu ister; daha kısası hesabı kilitletebilir.
+    /// </summary>
+    public int SmsStatusIntervalSeconds { get; set; }
+
     internal bool IsValid() =>
         DispatchIntervalSeconds > 0 && BatchSize > 0 && MaxAttempts > 0 && QueueWeeklySummariesIntervalMinutes > 0
-        && WhatsAppStatusIntervalSeconds > 0
+        && WhatsAppStatusIntervalSeconds > 0 && SmsStatusIntervalSeconds > 0
         && RetryBaseDelaySeconds > 0 && RetryMaxDelaySeconds >= RetryBaseDelaySeconds;
 }
