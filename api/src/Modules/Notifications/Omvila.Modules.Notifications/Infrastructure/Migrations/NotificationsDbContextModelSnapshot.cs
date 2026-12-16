@@ -503,6 +503,10 @@ namespace Omvila.Modules.Notifications.Infrastructure.Migrations
                         .HasDatabaseName("ix_notification_outbox_brand_id_reference_id")
                         .HasFilter("reference_id IS NOT NULL");
 
+                    b.HasIndex("RecipientPhone", "CreatedUtc")
+                        .HasDatabaseName("ix_notification_outbox_otp_failed")
+                        .HasFilter("event_code = 'otp.code' AND status = 'Failed'");
+
                     b.HasIndex(new[] { "ScheduledUtc" }, "ix_notification_outbox_scheduled_utc")
                         .HasDatabaseName("ix_notification_outbox_scheduled_utc")
                         .HasFilter("status = 'Pending'");
