@@ -2,9 +2,11 @@ name: canli-dagitim
 
 # Canlı ortama dağıtım (docs/mimari/canli-ortam.md § 4). Yalnız elle tetiklenir; iş "production" ortamında çalışır ve
 # ürün sahibinin onayını bekler (Settings › Environments › production: zorunlu onaylayan, yalnız main dalı).
-# Sunucuya giden anahtar yalnız /srv/omvila/bin/deploy komutuna yetkilidir (authorized_keys command=); sunucu commit'in
-# main'de olduğunu ayrıca doğrular, kaynağı GitHub'dan indirip derler. Dağıtım geçmişi bu ortamın sayfasında görünür.
-# Gizli değerler (ortam düzeyinde): PRODUCTION_HOST, PRODUCTION_KNOWN_HOSTS, PRODUCTION_SSH_KEY.
+# Aynı imaj kuralı (ADR-0013): canlıya yalnız test sunucusunda denenmiş imaj özetleri çıkar. Özetler commit'in `test`
+# ortamındaki dağıtım kaydından okunur (deploy/staging/deploy.sh açar; kayıt yoksa iş durur). Canlıda derleme yok.
+# Sunucuya giden anahtar yalnız /srv/omvila/bin/deploy komutuna yetkilidir (authorized_keys command=); komut commit'in
+# main'de olduğunu ayrıca doğrular, imajları GHCR'dan özetle çeker ve revizyon etiketlerini denetler. Dağıtım geçmişi
+# bu ortamın sayfasında görünür. Gizli değerler (ortam düzeyinde): PRODUCTION_HOST, PRODUCTION_KNOWN_HOSTS, PRODUCTION_SSH_KEY.
 on:
   workflow_dispatch:
     inputs:
@@ -19,6 +21,7 @@ concurrency:
 
 permissions:
   contents: read
+  deployments: read
 
 jobs:
   deploy:
@@ -43,6 +46,20 @@ jobs:
           echo "rev=$rev" >> "$GITHUB_OUTPUT"
           echo "### Canlıya dağıtılan: \`${rev:0:12}\` $(git log -1 --format=%s "$rev")" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Testte denenmiş özetleri bul
+        id: images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REV: ${{ steps.rev.outputs.rev }}
+        run: |
+          images=$(deploy/production/tested-images.sh "$REV")
+          echo "images=$images" >> "$GITHUB_OUTPUT"
+          {
+            echo "| Servis | Özet (test ortamında denenmiş) |"
+            echo "|---|---|"
+            for pair in $images; do echo "| \`${pair%%=*}\` | \`${pair#*=}\` |"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: SSH anahtarını kur
         env:
           SSH_KEY: ${{ secrets.PRODUCTION_SSH_KEY }}
@@ -57,7 +74,8 @@ jobs:
         env:
           HOST: ${{ secrets.PRODUCTION_HOST }}
           REV: ${{ steps.rev.outputs.rev }}
-        run: ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "deploy@$HOST" "$REV"
+          IMAGES: ${{ steps.images.outputs.images }}
+        run: ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "deploy@$HOST" "$REV $IMAGES"
 
       - name: Anahtarı sil
         if: always()
