@@ -10,9 +10,8 @@ set -euo pipefail
 
 dir=${PRODUCTION_DIR:-/srv/omvila}
 cd "$dir/app"
-export TAG
-TAG=$(cat REVISION)
-compose() { docker compose -f deploy/production/compose.yml --env-file ../production.env "$@"; }
+# Uygulama imaj özetleri release.env'de (dağıtım komutu yazar; ADR-0013); compose onlarsız açılmaz.
+compose() { docker compose -f deploy/production/compose.yml --env-file ../production.env --env-file release.env "$@"; }
 pg() { compose exec -T -u postgres postgres "$@"; }
 
 echo "WAL-G tam yedek başlıyor"
