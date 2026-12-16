@@ -51,7 +51,7 @@ Türkçe ek uyumu (`'da/'de`, `'te/'ta`) şablon motorunda `{salon|bulunma}` gib
 
 ## WhatsApp şablonları
 
-Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir. Hepsi kategori **Utility**, dil **tr**, alt bilgi `Bu mesaj işletme adına OMVILA ile gönderilmiştir.` Meta kuralı gereği gövde değişkenle başlamaz veya bitmez (bağlantıyla biten gövde de değişkenle biter, ardına metin satırı gelir), değişkenler sırayla `{{1}}`, `{{2}}`… yazılır ve her biri bir kez geçer. Bağlantıların adres kısmı sabittir, yalnız kod değişkendir (Verimor API'si düğmeye değişken göndermez). Tarih biçimi SMS ile aynıdır ("Sal 25 Kas 14:30", "Yarın 14:30"); tutar "150 TL". Satırlar `\n` ile ayrılır. Metinler tasarım tuvalindedir (`design/ekranlar/bildirim-dagitim/WhatsAppKatalog.png`, T-176); değişiklik önce orada ve Meta'da yapılır, sonra bu tabloya ve koda geçer.
+Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir; 11 şablonun hepsi onaylı, dil `tr`, kategori Hizmet (16.12.2026'da Verimor panelinde görüldü). Hepsi kategori **Utility**, dil **tr**, alt bilgi `Bu mesaj işletme adına OMVILA ile gönderilmiştir.` Meta kuralı gereği gövde değişkenle başlamaz veya bitmez (bağlantıyla biten gövde de değişkenle biter, ardına metin satırı gelir), değişkenler sırayla `{{1}}`, `{{2}}`… yazılır ve her biri bir kez geçer. Bağlantıların adres kısmı sabittir, yalnız kod değişkendir (Verimor API'si düğmeye değişken göndermez). Tarih biçimi SMS ile aynıdır ("Sal 25 Kas 14:30", "Yarın 14:30"); tutar "150 TL". Satırlar `\n` ile ayrılır. Metinler tasarım tuvalindedir (`design/ekranlar/bildirim-dagitim/WhatsAppKatalog.png`, T-176); değişiklik önce orada ve Meta'da yapılır, sonra bu tabloya ve koda geçer.
 
 | Şablon | EventCode | Değişkenler | Gövde |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Meta'ya Verimor panelinden (WhatsApp › Şablonlar) gönderilir. Hepsi kategori
 
 `·` paragraf ayırır (boş satır); "İşletme/Tarih/Hizmet…" satırları tek satır sonuyla alt alta yazılır. Şablonu olmayan olaylar (`review.invite`, `walkin.almost_turn`, işletme mesajları) WhatsApp'a gitmez.
 
-**Doğrulama kodu (`otp.code`)** yukarıdaki tabloya girmez: hizmet değil **Authentication** kategorisinde ayrı bir şablondur ve `POST /v1/messages/otp` ile gönderilir, tek parametresi koddur. Şablon `giris_kodu` 14.12.2026'da incelemeye gönderildi, onay bekliyor: `Doğrulama kodunuz: *{{1}}*. Güvenliğiniz için bu kodu paylaşmayın.` · `Süresi 3 dakika sonra doluyor.` · düğme `Kodu Kopyala`. Süre `OtpTtlSeconds` ile aynıdır; biri değişirse şablon yeniden onaylanır (T-177).
+**Doğrulama kodu (`otp.code`)** yukarıdaki tabloya girmez: hizmet değil **Authentication** kategorisinde ayrı bir şablondur ve `POST /v1/messages/otp` ile gönderilir, tek parametresi koddur. Şablon `giris_kodu` 14.12.2026'da incelemeye gönderildi, onaylı (16.12.2026'da Verimor panelinde görüldü): `Doğrulama kodunuz: *{{1}}*. Güvenliğiniz için bu kodu paylaşmayın.` · `Süresi 3 dakika sonra doluyor.` · düğme `Kodu Kopyala`. Süre `OtpTtlSeconds` ile aynıdır; biri değişirse şablon yeniden onaylanır (T-177).
 
 ## Elle gönderilen SMS'ler (müşteri kartı "SMS gönder", T-140)
 Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (işlem mesajı, kampanya izni gerekmez). Yalnız SMS (push ve WhatsApp denenmez; kapora hatırlatma `deposit.awaiting` olduğu için WhatsApp → SMS), kontör harcar, salt okunur abonelikte kapalıdır. Hatırlatma ve bağlantı sessiz saatte 08:00'e kayar; kapora kaydırılmaz.
