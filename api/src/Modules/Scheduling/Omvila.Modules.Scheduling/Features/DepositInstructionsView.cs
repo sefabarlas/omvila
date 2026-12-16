@@ -21,9 +21,8 @@ internal sealed record DepositInstructionsView(string AccountHolderName, string?
                 DisplayStatus: DisplayStatus.DepositPending,
                 DepositRequiredMinor: { } amount,
                 DepositTransferCode: { } code,
-                HoldExpiresUtc: { } due,
             }
-            ? new DepositInstructionsView(account.AccountHolderName, account.BankName, account.Iban.Grouped, new Money(amount, currency), code, due)
+            ? new DepositInstructionsView(account.AccountHolderName, account.BankName, account.Iban.Grouped, new Money(amount, currency), code, appointment.DepositDueUtc)
             : null;
     }
 }

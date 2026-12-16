@@ -7,12 +7,12 @@ namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 
 /// <summary>
 /// <c>review.invite</c> (bildirimler.md § Müşteri olayları; durum-makinesi.md A11): tamamlandıktan ReviewInviteDelayMinutes sonra
-/// zamanlanmış "Nasıldı?" satırı. Kanal planı Push → SMS (müşterinin uygulama hesabı verilir). Sessiz saate denk gelirse sabaha
+/// zamanlanmış "Nasıldı?" satırı. Kanal planı yalnız Push (NotificationOutbox; cihaz yoksa davet gitmez). Sessiz saate denk gelirse sabaha
 /// kayar (T-89). Müşterinin "Randevu bilgilendirme SMS'leri" kapalıysa veya randevu artık tamamlanmış değilse yazılmaz.
 /// </summary>
 internal sealed class NotifyReviewInvite(AppointmentSms sms) : IIntegrationEventHandler<ReviewInviteScheduled>
 {
-    // Kural: bildirimler.md review.invite (Completed + 2 saat, Push → SMS)
+    // Kural: bildirimler.md review.invite (Completed + 2 saat, yalnız Push)
     public async Task HandleAsync(ReviewInviteScheduled integrationEvent, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(integrationEvent);

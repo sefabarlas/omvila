@@ -10,7 +10,7 @@ using Omvila.TestKit;
 namespace Omvila.Api.IntegrationTests;
 
 // Kural: dilim-05 kabul kriteri 8 (yalnız tamamlanan randevu, bir kez; ikinci deneme already_reviewed); alan-modeli.md § Review,
-// § AppointmentAccessCode (/d/); bildirimler.md review.invite (Completed + 2 saat, Push → SMS), staff.review_received (Owner +
+// § AppointmentAccessCode (/d/); bildirimler.md review.invite (Completed + 2 saat, yalnız Push), staff.review_received (Owner +
 // şube yöneticisi; personel almaz, W8); roller-yetkiler.md review.view / review.reply (Owner, BranchManager Ş, personel 403);
 // sureler-ve-ayarlar.md ReviewInviteEnabled, ReviewInviteDelayMinutes, ReviewPublicThreshold; sözleşme publicGetReviewInvite,
 // publicCreateReview, manageListReviews, manageReplyReview, manageListCustomerReviews, PublicBrand.rating.
@@ -73,7 +73,7 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
     // ───────── Davet (review.invite) ─────────
 
     [Fact]
-    public async Task Invite_AfterCompletion_PlansPushThenSms_TwoHoursLater_Once()
+    public async Task Invite_AfterCompletion_PlansPushOnly_TwoHoursLater_Once()
     {
         var id = await CreateCompletedAsync("2026-11-25T06:00:00Z");
         var now = _factory.Clock.GetCurrentInstant();
@@ -84,14 +84,17 @@ public sealed class ReviewTests(PostgresFixture db) : IAsyncLifetime
 
         var code = await ReviewCodeAsync(id);
         (await _api.ScalarAsync<string>(
-            "SELECT to_char(scheduled_utc AT TIME ZONE 'UTC', 'MM-DD HH24:MI') || '|' || (payload->>'bağlantı') || '|' || (recipient_id IS NOT NULL) || '|' || reference_id "
+            "SELECT to_char(scheduled_utc AT TIME ZONE 'UTC', 'MM-DD HH24:MI') || '|' || (payload->>'bağlantı') || '|' || (recipient_id IS NOT NULL) || '|' || reference_id || '|' || array_to_string(channel_plan, ',') "
             + "FROM notifications.notification_outbox WHERE event_code = 'review.invite'"))
-            .ShouldBe($"{(now + Duration.FromMinutes(120)).ToDateTimeUtc():MM-dd HH:mm}|omvila.com/d/{code}|true|{id}", "Completed + 120 dk; müşteri hesabı verildi (Push → SMS)");
+            .ShouldBe($"{(now + Duration.FromMinutes(120)).ToDateTimeUtc():MM-dd HH:mm}|omvila.com/d/{code}|true|{id}|Push", "Completed + 120 dk; müşteri hesabı verildi, yalnız Push");
 
+        // Kural: bildirimler.md review.invite — SMS açıkken de SMS'e (ve WhatsApp'a) düşmez; cihaz yoksa davet gitmez.
         _factory.Clock.Advance(Duration.FromMinutes(121));
         await _api.RunJobAsync(DispatchSmsJob);
-        (await _api.ScalarAsync<string>($"SELECT body FROM infra.dev_sms_log WHERE phone_e164 = '{CustomerPhone}' AND body LIKE '%nasıldı%'"))
-            .ShouldBe($"Kuaför Defne'deki randevunuz nasıldı? 10 saniyenizi alır: omvila.com/d/{code}");
+        (await _api.ScalarAsync<string>("SELECT status || '|' || failure_reason FROM notifications.notification_outbox WHERE event_code = 'review.invite'"))
+            .ShouldBe("Skipped|no_device");
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM infra.dev_sms_log WHERE phone_e164 = '{CustomerPhone}' AND body LIKE '%nasıldı%'"))
+            .ShouldBe(0L);
     }
 
     // T-88 → T-89: tamamla ucunun outbox'a yazdığı AppointmentCompleted olayı daveti planlar (ScheduleReviewInvite işleyicisi).

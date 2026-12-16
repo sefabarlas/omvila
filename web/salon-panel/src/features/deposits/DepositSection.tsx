@@ -12,6 +12,8 @@ interface PendingDepositSectionProps {
   detail: AppointmentDetail;
   /** Havale süresinden kalan dakika (0 = doldu); tutma süresi yoksa null. */
   minutesLeft: number | null;
+  /** Kapora isteği ulaşmadı: "Kalan süre" yerine "Otomatik iptal: Kapalı". */
+  autoCancelDisabled: boolean;
   /** Hatırlat ve Kaporasız onayla görünür mü (süre dolmadı, izin var). */
   showActions: boolean;
   canMark: boolean;
@@ -31,6 +33,7 @@ interface PendingDepositSectionProps {
 export function PendingDepositSection({
   detail,
   minutesLeft,
+  autoCancelDisabled,
   showActions,
   canMark,
   canApprove,
@@ -75,7 +78,12 @@ export function PendingDepositSection({
           <dt>Müşteri bildirimi</dt>
           <dd>{reportedUtc ? `“Havaleyi yaptım” · ${formatTime(reportedUtc, tz)}` : 'Yok'}</dd>
         </div>
-        {minutesLeft !== null ? (
+        {autoCancelDisabled ? (
+          <div className={approvalStyles.row}>
+            <dt>Otomatik iptal</dt>
+            <dd>Kapalı</dd>
+          </div>
+        ) : minutesLeft !== null ? (
           <div className={approvalStyles.row}>
             <dt>Kalan süre</dt>
             <dd>{minutesLeft > 0 ? formatDuration(minutesLeft) : 'Süre doldu'}</dd>

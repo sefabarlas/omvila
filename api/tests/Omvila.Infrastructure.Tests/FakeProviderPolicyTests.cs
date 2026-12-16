@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using Omvila.Infrastructure.Hosting;
 using Omvila.Infrastructure.Push;
 using Omvila.Infrastructure.Sms;
+using Omvila.Infrastructure.WhatsApp;
 
 namespace Omvila.Infrastructure.Tests;
 
@@ -37,6 +38,7 @@ public sealed class FakeProviderPolicyTests
 
         validator.Validate(null, new SmsOptions { Provider = SmsOptions.FakeProvider }).Failed.ShouldBeTrue();
         validator.Validate(null, new PushOptions { Provider = PushOptions.FakeProvider }).Failed.ShouldBeTrue();
+        validator.Validate(null, new WhatsAppOptions { Provider = WhatsAppOptions.FakeProvider }).Failed.ShouldBeTrue();
     }
 
     [Fact]
@@ -55,6 +57,7 @@ public sealed class FakeProviderPolicyTests
 
         validator.Validate(null, new SmsOptions { Provider = SmsOptions.FakeProvider }).Succeeded.ShouldBeTrue();
         validator.Validate(null, new PushOptions { Provider = PushOptions.FakeProvider }).Succeeded.ShouldBeTrue();
+        validator.Validate(null, new WhatsAppOptions { Provider = WhatsAppOptions.FakeProvider }).Succeeded.ShouldBeTrue();
     }
 
     [Fact]

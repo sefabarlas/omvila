@@ -1,4 +1,5 @@
 import { AppointmentTicket, BookingButton } from '@omvila/ui-web/booking';
+import { resolveChannels, viaChannels } from '@omvila/ui-web/channels';
 import { formatMoney } from '@omvila/ui-web/format';
 import { displayStatus } from '@omvila/ui-web/status';
 import type { Clock as ClockSource } from '@omvila/ui-web/time';
@@ -260,7 +261,8 @@ export function AppointmentView({
                   appointment.brand.name,
                   responseWindow(appointment.holdExpiresUtc, clock),
                 )}{' '}
-                Onaylandığında SMS ile bildireceğiz; yanıt gelmezse talep iptal olur.
+                Onaylandığında {viaChannels(resolveChannels(appointment.messageChannels))}{' '}
+                bildireceğiz; yanıt gelmezse talep iptal olur.
               </p>
             </div>
           </section>

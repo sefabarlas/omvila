@@ -13,7 +13,7 @@ afterEach(() => {
 
 async function enterPhoneAndCode(phone = '0532 418 77 05') {
   await userEvent.type(await screen.findByLabelText('Cep telefonu'), phone);
-  await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
   expect(await screen.findByText('0532 *** ** 05 numarasına 6 haneli kod gönderdik.')).toBeTruthy();
   await userEvent.click(screen.getByLabelText('Doğrulama kodu, hane 1'));
   await userEvent.keyboard('482193');
@@ -44,7 +44,7 @@ describe('giriş', () => {
   it('geçersiz telefon alan hatası', async () => {
     renderApp('/giris', { signedIn: false });
     await userEvent.type(await screen.findByLabelText('Cep telefonu'), '0212 555 12 34');
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
     expect(await screen.findByText('Telefon numarası 10 haneli olmalı.')).toBeTruthy();
   });
 
@@ -65,7 +65,7 @@ describe('giriş', () => {
   it('yeniden gönderme sayacı', async () => {
     renderApp('/giris', { signedIn: false });
     await userEvent.type(await screen.findByLabelText('Cep telefonu'), '0532 418 77 05');
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
     expect(
       await screen.findByText('Kod gelmedi mi? 1:00 sonra tekrar gönderebilirsiniz.'),
     ).toBeTruthy();
@@ -121,7 +121,7 @@ describe('kayıt', () => {
     await userEvent.click(
       screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
     );
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
 
     expect(await screen.findByText('2 / 2 · Telefon doğrulama')).toBeTruthy();
     expect(screen.queryByRole('checkbox', { name: 'Bu bilgisayarda 30 gün hatırla' })).toBeNull();
@@ -148,7 +148,7 @@ describe('kayıt', () => {
     renderApp('/kayit', { signedIn: false, calls });
     await userEvent.type(await screen.findByLabelText('İşletme adı'), 'K');
     await userEvent.type(screen.getByLabelText('Cep telefonunuz'), '0532 418 77 05');
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
 
     expect(await screen.findByText('İşletme adı en az 2 harf olmalı.')).toBeTruthy();
     expect(screen.getByText('Devam etmek için kullanım koşullarını kabul edin.')).toBeTruthy();
@@ -192,7 +192,7 @@ describe('kayıt', () => {
       screen.getByLabelText('Ne tür bir işletme?'),
       screen.getByLabelText('Cep telefonunuz'),
       screen.getByRole('checkbox', { name: 'Kullanım koşullarını okudum, kabul ediyorum' }),
-      screen.getByRole('button', { name: 'SMS kodu gönder' }),
+      screen.getByRole('button', { name: 'Doğrulama kodu gönder' }),
     ];
     controls.slice(1).forEach((control, index) => {
       const previous = controls[index];
@@ -216,7 +216,7 @@ describe('kayıt', () => {
     }
 
     await fillSignupExceptName();
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
 
     expect(await screen.findByText('Adınızı ve soyadınızı yazın.')).toBeTruthy();
     expect(name.getAttribute('aria-invalid')).toBe('true');
@@ -229,7 +229,7 @@ describe('kayıt', () => {
     const name = await screen.findByLabelText('Adınız soyadınız');
     await userEvent.type(name, 'Defne Kaya 2');
     await fillSignupExceptName();
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
     expect(
       await screen.findByText(
         'Adınızı ve soyadınızı yalnız harfle yazın; kesme işareti ve tire kullanabilirsiniz.',
@@ -239,7 +239,7 @@ describe('kayıt', () => {
     await userEvent.clear(name);
     await userEvent.click(name);
     await userEvent.paste('a'.repeat(121));
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
     expect(
       await screen.findByText('Adınız soyadınız en fazla 120 karakter olabilir.'),
     ).toBeTruthy();
@@ -251,7 +251,7 @@ describe('kayıt', () => {
     renderApp('/kayit', { signedIn: false, calls });
     await userEvent.type(await screen.findByLabelText('Adınız soyadınız'), 'Çağrı Işık');
     await fillSignupExceptName();
-    await userEvent.click(screen.getByRole('button', { name: 'SMS kodu gönder' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Doğrulama kodu gönder' }));
     expect(await screen.findByText('2 / 2 · Telefon doğrulama')).toBeTruthy();
     // Ad kod doğrulanana kadar yalnız formda bekler: kod isteğinde gitmez, hesap henüz yok.
     expect(calls['/api/v1/manage/auth/otp/request']?.[0]).toEqual({

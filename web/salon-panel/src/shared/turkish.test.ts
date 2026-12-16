@@ -73,7 +73,7 @@ describe('saatin bulunma eki', () => {
   });
 });
 
-// Kural: Durumlar "Kontör az" ("SMS kontörünüz 180'e düştü."), binlik nokta (urun-kurallari.md § Biçimler).
+// Kural: Durumlar "Kontör az" ("Mesaj kontörünüz 180'e düştü."), binlik nokta (urun-kurallari.md § Biçimler).
 describe('sayının yönelme eki', () => {
   it.each([
     [180, "180'e"],

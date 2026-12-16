@@ -26,6 +26,8 @@ class SmsOverviewSentThisMonth {
 
     required  this.smsCount,
 
+     this.whatsAppCount,
+
     required  this.creditsUsed,
 
     required  this.notificationCount,
@@ -56,6 +58,20 @@ class SmsOverviewSentThisMonth {
 
 
   final int smsCount;
+
+
+
+      /// Gönderilen WhatsApp mesajı sayısı
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'whatsAppCount',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final int? whatsAppCount;
 
 
 
@@ -93,6 +109,7 @@ class SmsOverviewSentThisMonth {
     bool operator ==(Object other) => identical(this, other) || other is SmsOverviewSentThisMonth &&
       other.month == month &&
       other.smsCount == smsCount &&
+      other.whatsAppCount == whatsAppCount &&
       other.creditsUsed == creditsUsed &&
       other.notificationCount == notificationCount;
 
@@ -100,6 +117,7 @@ class SmsOverviewSentThisMonth {
     int get hashCode =>
         month.hashCode +
         smsCount.hashCode +
+        whatsAppCount.hashCode +
         creditsUsed.hashCode +
         notificationCount.hashCode;
 

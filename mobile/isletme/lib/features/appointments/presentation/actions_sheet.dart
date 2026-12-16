@@ -310,7 +310,7 @@ class _CancelSheetState extends ConsumerState<CancelSheet> {
           value: _notify,
           onChanged: (v) => setState(() => _notify = v),
           title: const Text('Müşteriye bildir'),
-          subtitle: const Text('İptal SMS’i gider'),
+          subtitle: const Text('İptal mesajı gider'),
         ),
         if (canOfferWaitlist)
           SwitchListTile(

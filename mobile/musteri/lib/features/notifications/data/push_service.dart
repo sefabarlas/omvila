@@ -46,6 +46,9 @@ PushTarget? pushTargetFromData(Map<String, dynamic> data) {
 /// yapılandırması yoksa (google-services.json'suz derleme, iOS) ve testte
 /// [FakePushService] (T-134 (6)).
 abstract interface class PushService {
+  /// Gerçek push altyapısı (FCM) var mı; yoksa izin sistemden istenmez.
+  bool get supported;
+
   /// Şu anki izin.
   Future<PushPermission> permission();
 
@@ -75,6 +78,9 @@ final class FakePushService implements PushService {
   final bool grantOnRequest;
 
   PushPermission _permission = PushPermission.notDetermined;
+
+  @override
+  bool get supported => false;
 
   @override
   Future<PushPermission> permission() async => _permission;

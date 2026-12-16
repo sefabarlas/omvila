@@ -185,7 +185,7 @@ describe('online randevu akışı', () => {
     expect(await screen.findByRole('heading', { name: 'Talebiniz alındı' })).toBeTruthy();
     expect(
       screen.getByText(
-        'Kuaför Defne en geç 2 saat içinde yanıtlar. Onaylandığında 0532 *** ** 67 numarasına SMS göndereceğiz.',
+        "Kuaför Defne en geç 2 saat içinde yanıtlar. Onaylandığında 0532 *** ** 67 numarasına WhatsApp'tan haber vereceğiz.",
       ),
     ).toBeTruthy();
     const card = within(screen.getByRole('region', { name: 'Talep özeti' }));
@@ -548,7 +548,7 @@ describe('kapora havalesi (Dilim 4)', () => {
     expect(
       screen.getByText(/Kapora 11:58'e kadar gelmezse randevu otomatik iptal olur/),
     ).toBeTruthy();
-    expect(screen.getByText('Bu bilgiler SMS ile de gönderildi.')).toBeTruthy();
+    expect(screen.getByText("Bu bilgiler WhatsApp'tan da gönderildi.")).toBeTruthy();
 
     // IBAN boşluksuz, tutar sembolsüz kopyalanır.
     await user.click(screen.getByRole('button', { name: 'Kopyala IBAN' }));

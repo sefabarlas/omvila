@@ -41,7 +41,7 @@ export function DoneStep({ appointment, phoneMasked, showPrices }: DoneStepProps
         <p className={styles.note}>
           {confirmed
             ? `Onay mesajını ${sentTo(phoneMasked)} gönderdik.`
-            : `Salon onaylayınca ${sentTo(phoneMasked)} SMS göndeririz.`}
+            : `Salon onaylayınca ${sentTo(phoneMasked)} haber veririz.`}
         </p>
       </div>
       <AppointmentCard
@@ -66,7 +66,7 @@ export function DoneStep({ appointment, phoneMasked, showPrices }: DoneStepProps
         ) : null}
       </div>
       <p className={[styles.note, styles.center].join(' ')}>
-        Randevunuzu SMS’teki bağlantıdan veya{' '}
+        Randevunuzu mesajdaki bağlantıdan veya{' '}
         <a className={styles.linkButton} href={managePath(appointment.accessCode)}>
           randevu sayfanızdan
         </a>{' '}

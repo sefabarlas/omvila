@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -115,7 +116,9 @@ class _WalkInAddFormState extends ConsumerState<WalkInAddForm> {
         // boşluğu kadar girintili çiziliyordu).
         const SizedBox(height: OmvilaBosluk.bosluk1 + 2),
         Text(
-          'Telefon isteğe bağlı; girilirse sıra gelince SMS gider',
+          ref.watch(channelsProvider).smsEnabled
+              ? 'Telefon isteğe bağlı; girilirse sıra gelince SMS gider'
+              : 'Telefon isteğe bağlı',
           style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk3),

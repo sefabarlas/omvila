@@ -5,13 +5,14 @@ import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
+import 'package:omvila_isletme/features/appointments/presentation/contact_customer.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// "Kapora geldi mi?" (KaporaOnay, Dilim 4): tutar, açıklama kodu, müşteri
 /// bildirimi, kalan süre; "Kapora geldi" (If-Match + Idempotency-Key),
-/// "Henüz gelmedi, hatırlat" (randevu başına bir kez) ve
+/// "Hatırlat" (randevu başına bir kez) ve
 /// `appointment.approve` izniyle "Kaporasız onayla" (Dilim 10). Yalnız
 /// `appointment.deposit.mark` izniyle açılır. Değişiklik olursa true döner.
 class DepositSheet extends ConsumerStatefulWidget {
@@ -69,7 +70,7 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
     try {
       await ref.read(appointmentActionsProvider).remindDeposit(_a);
       messenger.showSnackBar(
-        const SnackBar(content: Text('Hatırlatma SMS’i gönderildi.')),
+        const SnackBar(content: Text('Hatırlatma mesajı gönderildi.')),
       );
       setState(() => _reminded = true);
     } on ApiProblem catch (e) {
@@ -115,6 +116,8 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
     final reported = deposit.customerReportedUtc;
     final hold = _a.holdExpiresUtc;
     final remaining = hold?.difference(now);
+    // Kapora isteği ulaşmadı: salon işlem yapana kadar iptal olmaz (T-177).
+    final unreached = _a.undeliveredMessage?.autoCancelDisabled ?? false;
     final staff = {
       for (final i in activeItems(_a))
         if (i.staffName != null) i.staffName!,
@@ -124,6 +127,26 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
         ref.watch(authControllerProvider).value?.can('appointment.approve') ??
         false;
     final busy = _marking || _reminding || _waiving;
+    // KaporaOnay.png: iki ikincil düğme yan yana; büyük yazıda alt alta.
+    final sideBySide = MediaQuery.textScalerOf(context).scale(1) <= 1.1;
+    final remind = OmvilaButon(
+      etiket: reminded ? 'Hatırlatıldı' : 'Hatırlat',
+      ikon: LucideIcons.messageSquare,
+      tur: OmvilaButonTuru.ikincil,
+      tamGenislik: true,
+      yukleniyor: _reminding,
+      yukleniyorEtiketi: 'Gönderiliyor…',
+      onPressed: reminded || busy ? null : _remind,
+    );
+    final waive = OmvilaButon(
+      etiket: 'Kaporasız onayla',
+      ikon: LucideIcons.circleCheck,
+      tur: OmvilaButonTuru.ikincil,
+      tamGenislik: true,
+      yukleniyor: _waiving,
+      yukleniyorEtiketi: 'Onaylanıyor…',
+      onPressed: busy ? null : _waive,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -154,6 +177,10 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
+        if (unreached) ...[
+          _UnreachedNotice(customer: _a.customer),
+          const SizedBox(height: OmvilaBosluk.bosluk4),
+        ],
         SurfaceCard(
           color: r.zeminIkincil,
           padding: const EdgeInsets.symmetric(
@@ -169,10 +196,12 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
               LabelValue(
                 'Müşteri bildirimi',
                 reported == null
-                    ? 'Henüz yok'
+                    ? 'Yok'
                     : '“Havaleyi yaptım” · ${formatTime(reported, tz)}',
               ),
-              if (remaining != null)
+              if (unreached)
+                const LabelValue('Otomatik iptal', 'Kapalı')
+              else if (remaining != null)
                 LabelValue(
                   'Kalan süre',
                   remaining.isNegative
@@ -186,7 +215,7 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
         const SizedBox(height: OmvilaBosluk.bosluk4),
         Text(
           'Banka uygulamanızda açıklama kodunu arayın. İşaretleyince randevu '
-          'kesinleşir ve müşteriye SMS gider.',
+          'kesinleşir ve müşteriye mesaj gider.',
           style: OmvilaYazi.ikincil.copyWith(color: r.metin),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
@@ -199,30 +228,88 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
           onPressed: busy ? null : _mark,
         ),
         const SizedBox(height: OmvilaBosluk.bosluk2),
-        OmvilaButon(
-          etiket: reminded
-              ? 'Hatırlatma gönderildi'
-              : 'Henüz gelmedi, hatırlat',
-          ikon: LucideIcons.messageSquare,
-          tur: OmvilaButonTuru.ikincil,
-          tamGenislik: true,
-          yukleniyor: _reminding,
-          yukleniyorEtiketi: 'Gönderiliyor…',
-          onPressed: reminded || busy ? null : _remind,
-        ),
-        if (canWaive) ...[
-          const SizedBox(height: OmvilaBosluk.bosluk2),
-          OmvilaButon(
-            etiket: 'Kaporasız onayla',
-            ikon: LucideIcons.circleCheck,
-            tur: OmvilaButonTuru.hayalet,
-            tamGenislik: true,
-            yukleniyor: _waiving,
-            yukleniyorEtiketi: 'Onaylanıyor…',
-            onPressed: busy ? null : _waive,
-          ),
+        if (canWaive && sideBySide)
+          Row(
+            spacing: OmvilaBosluk.bosluk2,
+            children: [
+              Expanded(flex: 3, child: remind),
+              Expanded(flex: 4, child: waive),
+            ],
+          )
+        else ...[
+          remind,
+          if (canWaive) ...[
+            const SizedBox(height: OmvilaBosluk.bosluk2),
+            waive,
+          ],
         ],
       ],
+    );
+  }
+}
+
+/// "Müşteriye ulaşılamadı." uyarısı ve "Müşteriyi ara" (KaporaOnay).
+class _UnreachedNotice extends ConsumerWidget {
+  const new({required this.customer});
+
+  final AppointmentDetailCustomer customer;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final r = context.omvilaRenkler;
+    return SurfaceCard(
+      color: r.uyariZemin,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: OmvilaBosluk.bosluk3,
+        children: [
+          Icon(LucideIcons.triangleAlert, size: 20, color: r.uyari),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'Müşteriye ulaşılamadı. ',
+                        style: OmvilaYazi.ikincil.copyWith(
+                          color: r.uyari,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const TextSpan(
+                        text:
+                            'Kapora isteği teslim edilmedi. Siz işlem yapana '
+                            'kadar randevu iptal olmaz.',
+                      ),
+                    ],
+                  ),
+                  style: OmvilaYazi.ikincil.copyWith(color: r.uyari),
+                ),
+                TextButton(
+                  onPressed: () => contactCustomer(
+                    context,
+                    ref,
+                    customer,
+                    PhoneRevealRequestPurposeEnum.call,
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: r.uyari,
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, OmvilaBoyut.dokunmaMin),
+                    textStyle: OmvilaYazi.ikincil.copyWith(
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  child: const Text('Müşteriyi ara'),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

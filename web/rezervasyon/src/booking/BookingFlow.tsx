@@ -503,6 +503,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
                 time={lostTime ? null : selection.time}
                 slots={slotsQuery.data}
                 staffName={singleStaffName}
+                channels={brand.messageChannels}
                 onSelectDate={(value) => {
                   update({ date: value, time: null });
                 }}
@@ -533,6 +534,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             <DetailsStep
               brandName={brand.name}
               brandSlug={brand.slug}
+              channels={brand.messageChannels}
               branchId={branch.id}
               form={form}
               onFormChange={setForm}
@@ -643,7 +645,9 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
           />
         ) : null;
       case 'waitlisted':
-        return joined ? <WaitlistJoined entry={joined} brandSlug={brand.slug} /> : null;
+        return joined ? (
+          <WaitlistJoined entry={joined} brandSlug={brand.slug} channels={brand.messageChannels} />
+        ) : null;
       case 'done':
         if (!appointment) return null;
         // Kapora isteyen randevu Havale ekranına (KK3); onay gerektiren salonda talep (A1); onaylı randevu Başarı.

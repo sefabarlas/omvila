@@ -32,7 +32,7 @@ function staffName(id: string): string {
 /** salon-paneli/TakvimSurukle: "Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye SMS gider". */
 function describeDrop(target: CalendarDropTarget): string {
   const where = target.staffChanged ? `${staffName(target.staffId)}'a taşı` : 'Saati değiştir';
-  return `${where} · ${target.startTime}–${target.endTime} · müşteriye SMS gider`;
+  return `${where} · ${target.startTime}–${target.endTime} · müşteriye mesaj gider`;
 }
 
 function applyMove(blocks: CalendarBlock[], move: CalendarMove): CalendarBlock[] {
@@ -136,7 +136,7 @@ export const Hafta = () => {
       blocks={blocks}
       now={previewNow}
       describeDrop={(t) =>
-        `${formatDate(t.date, 'panel')} · ${t.startTime}–${t.endTime} · müşteriye SMS gider`
+        `${formatDate(t.date, 'panel')} · ${t.startTime}–${t.endTime} · müşteriye mesaj gider`
       }
       onMove={(move) => {
         setBlocks((current) => applyMove(current, move));

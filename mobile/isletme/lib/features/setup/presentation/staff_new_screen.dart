@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/setup/data/staff_form.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_sheets.dart';
@@ -136,6 +137,10 @@ class _StaffFormState extends ConsumerState<_StaffForm> {
     setState(() => _saving = true);
     final router = GoRouter.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    if (!ref.read(channelsProvider).smsEnabled) {
+      _draft.sendInvite = false;
+    }
+
     try {
       final staff = await ref
           .read(staffActionsProvider)
@@ -168,6 +173,7 @@ class _StaffFormState extends ConsumerState<_StaffForm> {
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final data = widget.data;
+    final smsEnabled = ref.watch(channelsProvider).smsEnabled;
     Text hint(String text) =>
         Text(text, style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil));
     final commission = _draft.serviceCommissionPercent;
@@ -301,13 +307,15 @@ class _StaffFormState extends ConsumerState<_StaffForm> {
                     value: _draft.isBookableOnline,
                     onChanged: (v) => _draft.isBookableOnline = v,
                   ),
-                  Divider(height: 1, color: r.cizgi),
-                  _switch(
-                    "Davet SMS'i gönder",
-                    "OMVILA İşletme'nin indirme bağlantısı gider",
-                    value: _draft.sendInvite,
-                    onChanged: (v) => _draft.sendInvite = v,
-                  ),
+                  if (smsEnabled) ...[
+                    Divider(height: 1, color: r.cizgi),
+                    _switch(
+                      "Davet SMS'i gönder",
+                      "OMVILA İşletme'nin indirme bağlantısı gider",
+                      value: _draft.sendInvite,
+                      onChanged: (v) => _draft.sendInvite = v,
+                    ),
+                  ],
                 ],
               ),
             ),

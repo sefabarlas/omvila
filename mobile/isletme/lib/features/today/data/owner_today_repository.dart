@@ -80,7 +80,13 @@ String depositLine(PendingApprovalItem i, DateTime now) {
       'Havale bildirildi · kontrol edin'
     else
       'havale işaretlenmedi',
-    if (minutes > 0) '${formatDuration(minutes)} kaldı' else 'süre doldu',
+    // Kapora isteği ulaşmadıysa otomatik iptal yoktur (T-177).
+    if (i.autoCancelDisabled ?? false)
+      'müşteriye ulaşılamadı, arayın'
+    else if (minutes > 0)
+      '${formatDuration(minutes)} kaldı'
+    else
+      'süre doldu',
   ].join(' · ');
 }
 

@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Switch, TextField, useToast } from '@omvila/ui-web/panel';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { useSession } from '@/app/session';
 import { ExternalLink, Link2, QrCode, Share2 } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -62,6 +63,7 @@ function toForm(settings: BookingPageSettings): FormValues {
  */
 export function BookingPageSettingsPage() {
   const api = useApi();
+  const { channels } = useSession();
   const toast = useToast();
   const copy = useCopyBookingLink();
   const qr = useDownloadQrCard();
@@ -229,7 +231,11 @@ export function BookingPageSettingsPage() {
         </SettingsCard>
         <SettingsCard
           title="Randevu öncesi bilgi"
-          description="Onay ekranında ve onay SMS'inde gösterilir."
+          description={
+            channels.smsEnabled
+              ? "Onay ekranında ve onay SMS'inde gösterilir."
+              : 'Onay ekranında gösterilir.'
+          }
         >
           <TextField
             label="Müşteriye not"

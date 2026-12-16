@@ -1,3 +1,4 @@
+using Omvila.Infrastructure.WhatsApp;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -32,7 +33,7 @@ internal static partial class MeAccountDeletionEndpoints
         group.MapPost(string.Empty, DeleteAsync).WithName("meRequestAccountDeletion").RequireAuthenticated(Audiences.Me);
     }
 
-    private static async Task<IResult> RequestOtpAsync(HttpContext http, ICustomerAccounts customers, OtpService otp, CancellationToken ct)
+    private static async Task<IResult> RequestOtpAsync(HttpContext http, ICustomerAccounts customers, OtpService otp, MessageChannels channels, CancellationToken ct)
     {
         if (!TryCustomerId(http, out var customerId) || await customers.GetIdentityAsync(customerId, ct) is not { } identity)
         {
@@ -41,7 +42,7 @@ internal static partial class MeAccountDeletionEndpoints
 
         var issued = await otp.RequestAsync(identity.Phone, OtpPurpose.AccountDeletion, ct);
         return issued.ToHttp(i => TypedResults.Json(
-            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked), statusCode: StatusCodes.Status202Accepted));
+            new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked, channels.CodeChannel, channels.CodeSmsFallback), statusCode: StatusCodes.Status202Accepted));
     }
 
     // Kural: guvenlik-kvkk.md § Haklar ve işleyiş (Silme, müşteri: SMS koduyla); sözleşme meRequestAccountDeletion

@@ -13,6 +13,7 @@ using NodaTime;
 using NodaTime.Text;
 using Omvila.Infrastructure.Hosting;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.SharedKernel;
 
 namespace Omvila.Infrastructure.Sms;
@@ -22,7 +23,7 @@ namespace Omvila.Infrastructure.Sms;
 /// (giriş kodları, onay ve hatırlatma SMS'leri), test edenler kodu buradan okur. Sunucuda üretilen düz HTML; sözleşmede
 /// (contracts/) yoktur ve OpenAPI belgesine girmez, çünkü tarayıcı doğrudan HTML ister ve API istemcisi kullanmaz.
 /// <para>
-/// Yalnız sahte SMS sağlayıcısı etkinken eşlenir (Development, Testing, Staging + Staging:AllowFakeProviders); Production'da
+/// Yalnız sahte SMS veya WhatsApp sağlayıcısı etkinken eşlenir (Development, Testing, Staging + Staging:AllowFakeProviders); Production'da
 /// yol hiç yoktur (404). <b>Kimlik doğrulaması yoktur:</b> test sunucusunda koruma ters vekildedir (Caddy basic auth,
 /// https://sms.test.omvila.com.tr). Ek savunma: <c>Sms:DevLog:AllowedHost</c> doluysa başka Host başlığıyla gelen istek 404
 /// alır (API adresinden erişim, vekil kuralı unutulsa da kapalı kalır). Mesajlar giriş kodu içerir; bu yol vekilsiz dışarı
@@ -67,7 +68,11 @@ public static class DevSmsLogPage
         var environment = services.GetRequiredService<IHostEnvironment>();
         var staging = services.GetRequiredService<IOptions<StagingOptions>>().Value;
         var sms = services.GetRequiredService<IOptions<SmsOptions>>().Value;
-        if (!environment.AllowsFakeProviders(staging) || !string.Equals(sms.Provider, SmsOptions.FakeProvider, StringComparison.Ordinal))
+        // Sahte WhatsApp aynı günlüğe yazar: SMS kapalıyken de (T-177) kod bu sayfadan okunur.
+        var whatsApp = services.GetRequiredService<IOptions<WhatsAppOptions>>().Value;
+        if (!environment.AllowsFakeProviders(staging)
+            || (!string.Equals(sms.Provider, SmsOptions.FakeProvider, StringComparison.Ordinal)
+                && !string.Equals(whatsApp.Provider, WhatsAppOptions.FakeProvider, StringComparison.Ordinal)))
         {
             return app;
         }

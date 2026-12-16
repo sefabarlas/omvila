@@ -7,7 +7,7 @@ using Omvila.TestKit;
 
 namespace Omvila.Host.Tests;
 
-// Kural: T-76 — /dev/sms yalnız sahte SMS sağlayıcısı etkinken eşlenir (Development, Testing, izinli Staging);
+// Kural: T-76 — /dev/sms yalnız sahte SMS veya sahte WhatsApp sağlayıcısı etkinken eşlenir (Development, Testing, izinli Staging);
 // Production'da yol yoktur (404). Sayfanın içeriği Omvila.Api.IntegrationTests/DevSmsLogPageTests'te.
 public sealed class DevSmsLogMappingTests
 {
@@ -35,12 +35,22 @@ public sealed class DevSmsLogMappingTests
     }
 
     [Fact]
-    public async Task Development_WithoutFakeSmsProvider_HasNoDevSmsPage()
+    public async Task Development_WithoutFakeProviders_HasNoDevSmsPage()
     {
-        await using var factory = Create("Development", allowFake: null, smsProvider: "");
+        await using var factory = Create("Development", allowFake: null, smsProvider: "", whatsAppProvider: "");
         using var client = factory.CreateClient();
 
         IsMapped(factory).ShouldBeFalse();
+    }
+
+    // SMS kapalıyken (T-177) giriş kodu yalnız sahte WhatsApp'ın yazdığı bu günlükten okunur.
+    [Fact]
+    public async Task Development_WithOnlyFakeWhatsApp_MapsDevSmsPage()
+    {
+        await using var factory = Create("Development", allowFake: null, smsProvider: "", whatsAppProvider: "Fake");
+        using var client = factory.CreateClient();
+
+        IsMapped(factory).ShouldBeTrue();
     }
 
     [Fact]
@@ -61,7 +71,7 @@ public sealed class DevSmsLogMappingTests
             .OfType<RouteEndpoint>()
             .Any(e => string.Equals(e.RoutePattern.RawText, Path, StringComparison.Ordinal));
 
-    private static WebApplicationFactory<Program> Create(string environment, string? allowFake, string? smsProvider) =>
+    private static WebApplicationFactory<Program> Create(string environment, string? allowFake, string? smsProvider, string? whatsAppProvider = null) =>
         new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment(environment);
@@ -83,6 +93,11 @@ public sealed class DevSmsLogMappingTests
             if (smsProvider is not null)
             {
                 builder.UseSetting("Sms:Provider", smsProvider);
+            }
+
+            if (whatsAppProvider is not null)
+            {
+                builder.UseSetting("WhatsApp:Provider", whatsAppProvider);
             }
         });
 }

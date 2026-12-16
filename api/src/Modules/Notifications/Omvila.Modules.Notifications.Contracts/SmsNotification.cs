@@ -13,6 +13,7 @@ namespace Omvila.Modules.Notifications.Contracts;
 /// <param name="CustomerId">
 /// Müşteri uygulaması hesabı (alan-modeli.md § Device.OwnerId, OwnerType Customer). Verilirse ve olayın push metni varsa
 /// kanal planı [Push, Sms]: aktif cihaz yoksa veya push başarısızsa SMS gider (bildirimler.md § Kanal planı). Giriş kodunda yok sayılır.
+/// Değerlendirme davetinde (review.invite) plan yalnız [Push]: SMS'e düşmez, hesap yoksa yazılmaz.
 /// </param>
 public sealed record SmsNotification(
     string EventCode,

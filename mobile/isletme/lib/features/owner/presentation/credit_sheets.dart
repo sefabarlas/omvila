@@ -83,10 +83,7 @@ class _CreditSheetState extends ConsumerState<CreditSheet> {
         children: [
           title,
           const SizedBox(height: OmvilaBosluk.bosluk2),
-          Text(
-            '${formatCount(info.credits)} SMS kontörü · havale ile',
-            style: sub,
-          ),
+          Text('${formatCount(info.credits)} kontör · havale ile', style: sub),
           const SizedBox(height: OmvilaBosluk.bosluk4),
           TransferInfoCard(
             fields: TransferInfoCard.standard(
@@ -191,7 +188,7 @@ class _PackageTile extends StatelessWidget {
           style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
         ),
         subtitle: Text(
-          '${formatCount(package.credits)} SMS',
+          '${formatCount(package.credits)} kontör',
           style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
         ),
         secondary: Text(

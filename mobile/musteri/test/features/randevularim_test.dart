@@ -115,12 +115,9 @@ void main() {
       expect(find.text('Yaklaşan'), findsOneWidget);
       expect(find.text('Nail Studio Moda'), findsOneWidget);
       expect(find.text('Onay bekliyor'), findsOneWidget);
+      expect(find.text('Salon onaylayınca haber vereceğiz'), findsOneWidget);
       expect(
-        find.text('Salon onaylayınca SMS ile bildireceğiz'),
-        findsOneWidget,
-      );
-      expect(
-        find.text('Bildirimler kapalı. Hatırlatmalar SMS ile gelecek.'),
+        find.text("Bildirimler kapalı. Hatırlatmalar WhatsApp'tan gelecek."),
         findsNothing,
       );
     });
@@ -320,13 +317,13 @@ void main() {
       await _pump(tester, deps);
       await tester.pump();
       expect(
-        find.text('Bildirimler kapalı. Hatırlatmalar SMS ile gelecek.'),
+        find.text("Bildirimler kapalı. Hatırlatmalar WhatsApp'tan gelecek."),
         findsOneWidget,
       );
       await tester.tap(find.byTooltip('Kapat'));
       await tester.pump();
       expect(
-        find.text('Bildirimler kapalı. Hatırlatmalar SMS ile gelecek.'),
+        find.text("Bildirimler kapalı. Hatırlatmalar WhatsApp'tan gelecek."),
         findsNothing,
       );
       expect(deps.store.values['push.bannerDismissed'], '1');

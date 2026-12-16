@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useState } from 'react';
 import type { SyntheticEvent } from 'react';
+import { codeSentText } from '../channels';
 import styles from './Auth.module.css';
 import { describeAuthProblem, formatCountdown } from './authProblem';
 import { Banner } from './Banner';
@@ -9,11 +10,15 @@ import { Checkbox } from './Checkbox';
 import { CodeInput } from './CodeInput';
 import { useCountdown } from './useCountdown';
 
-/** SMS kodu isteğinin yanıtı (OtpChallengeResponse; salon ve platform girişi). */
+/** Doğrulama kodu isteğinin yanıtı (OtpChallengeResponse; salon ve platform girişi). */
 export interface OtpChallenge {
   otpId: string;
   phoneMasked: string;
   resendAfterSeconds: number;
+  /** Kodun gittiği kanal; eski sunucuda yoktur. */
+  channel?: 'WhatsApp' | 'Sms';
+  /** WhatsApp ulaşmazsa SMS denenir mi. */
+  smsFallback?: boolean;
 }
 
 export interface CodeStepProps {
@@ -104,9 +109,7 @@ export function CodeStep({
       <div className={styles.header}>
         {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
         <h1 className={styles.title}>Kodu girin</h1>
-        <p className={styles.description}>
-          {active.phoneMasked} numarasına 6 haneli kod gönderdik.
-        </p>
+        <p className={styles.description}>{codeSentText(active)}</p>
       </div>
       {lockedFor > 0 ? (
         <Banner tone="hata" title="Çok fazla deneme yaptınız.">

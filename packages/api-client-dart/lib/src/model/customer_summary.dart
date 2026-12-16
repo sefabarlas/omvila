@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/money.dart';
+import 'package:omvila_api/src/model/customer_last_notification.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -52,6 +53,8 @@ class CustomerSummary {
     required  this.tags,
 
      this.notes,
+
+     this.lastNotification,
   });
 
       /// BrandCustomer kimliği
@@ -241,6 +244,19 @@ class CustomerSummary {
 
 
 
+      /// \"Son bildirim · WhatsApp · teslim edildi\": müşteriye giden son bildirim; yalnız müşteri kartında (manageGetCustomer) döner, hiç gitmediyse null
+  @JsonKey(
+    
+    name: r'lastNotification',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final CustomerLastNotification? lastNotification;
+
+
+
 
 
     @override
@@ -259,7 +275,8 @@ class CustomerSummary {
       other.isNew == isNew &&
       other.isNoShowRisk == isNoShowRisk &&
       other.tags == tags &&
-      other.notes == notes;
+      other.notes == notes &&
+      other.lastNotification == lastNotification;
 
     @override
     int get hashCode =>
@@ -277,7 +294,8 @@ class CustomerSummary {
         isNew.hashCode +
         isNoShowRisk.hashCode +
         tags.hashCode +
-        (notes == null ? 0 : notes.hashCode);
+        (notes == null ? 0 : notes.hashCode) +
+        (lastNotification == null ? 0 : lastNotification.hashCode);
 
   factory CustomerSummary.fromJson(Map<String, dynamic> json) => _$CustomerSummaryFromJson(json);
 

@@ -100,7 +100,7 @@ export function OfferSlotModal({
 
           setProblem(
             code === 'insufficient_credits'
-              ? 'SMS kontörünüz az. Teklif müşteriye ulaşamayacağı için gönderilmedi; kontör yükleyip tekrar deneyin.'
+              ? 'Mesaj kontörünüz az. Teklif müşteriye ulaşamayacağı için gönderilmedi; kontör yükleyip tekrar deneyin.'
               : errorMessage(code),
           );
         },

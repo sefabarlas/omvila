@@ -1,6 +1,8 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using NodaTime;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Domain;
 using Omvila.Modules.Notifications.Infrastructure;
@@ -9,7 +11,8 @@ using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Notifications;
 
-internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock, IIdGenerator ids) : INotificationOutbox
+internal sealed class NotificationOutbox(
+    NotificationsDbContext db, IClock clock, IIdGenerator ids, IOptions<WhatsAppOptions> whatsApp) : INotificationOutbox
 {
     public async Task EnqueueSmsAsync(SmsNotification notification, CancellationToken ct)
     {
@@ -22,6 +25,14 @@ internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock
         // Şablon ve değişkenler kuyruğa yazarken denetlenir: eksik değişken gönderimde değil burada patlar.
         _ = SmsTemplates.Render(notification.EventCode, notification.Values, notification.Variant);
 
+        // Kural: bildirimler.md review.invite — yalnız push; SMS ve WhatsApp açık olsa da denenmez. Uygulama hesabı yoksa satır yazılmaz.
+        var pushCustomer = PushCustomer(notification);
+        var pushOnly = PushOnlyEvents.Contains(notification.EventCode);
+        if (pushOnly && pushCustomer is null)
+        {
+            return;
+        }
+
         db.Outbox.Add(NotificationMessage.ForPhone(
             ids.New(),
             notification.BrandId,
@@ -33,7 +44,9 @@ internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock
             notification.Reference?.Type,
             notification.Reference?.Id,
             notification.Variant,
-            PushCustomer(notification)));
+            pushCustomer,
+            !pushOnly && whatsApp.Value.IsEnabled && WhatsAppTemplates.Has(notification.EventCode, notification.Variant),
+            pushOnly));
         await db.SaveChangesAsync(ct);
     }
 
@@ -91,8 +104,8 @@ internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock
         await db.SaveChangesAsync(ct);
     }
 
-    // Kural: bildirimler.md § Kanal planı — push metni olan müşteri mesajı [Push, Sms]; giriş kodu ve kapora mesajları
-    // (deposit.*: IBAN ve tutar içerir, V3) her zaman SMS.
+    // Kural: bildirimler.md § Kanal planı — push metni olan müşteri mesajı push ile başlar; giriş kodu ve kapora mesajları
+    // (deposit.*: IBAN ve tutar içerir, V3) push'suz gider.
     private static Guid? PushCustomer(SmsNotification notification) =>
         notification.CustomerId is { } customerId
         && !string.Equals(notification.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal)
@@ -102,6 +115,9 @@ internal sealed class NotificationOutbox(NotificationsDbContext db, IClock clock
             : null;
 
     private const string DepositEventPrefix = "deposit.";
+
+    // Yalnız push ile giden müşteri olayları (ürün sahibi kararı, 15.12.2026: değerlendirme daveti SMS'e ve WhatsApp'a düşmez).
+    private static readonly HashSet<string> PushOnlyEvents = new(StringComparer.Ordinal) { NotificationEvents.ReviewInvite };
 
     public Task<int> CancelPendingAsync(string eventCode, NotificationReference reference, CancellationToken ct)
     {

@@ -93,14 +93,15 @@ randevu.test.omvila.com.tr {
 }
 
 # Açılışa kadar çıplak alan adı "Yakında yayında" sayfasını gösterir (T-153). Kök /yakinda/'ya yeniden yazılır;
-# sayfanın kullandığı dosyalar (Next, ürün görselleri, yasal yer tutucular) açıktır, diğer yollar köke döner.
+# sayfanın kullandığı dosyalar (Next, ürün görselleri, yasal yer tutucular) ve e-posta imzasının logosu (/imza/) açıktır,
+# diğer yollar köke döner.
 # DNS: omvila.com.tr ve www için sunucunun IP'sine A kaydı, proxy kapalı (sertifikayı Caddy alır).
 {$YAKINDA_HOST:omvila.com.tr} {
 	import common
 	import csp "'unsafe-inline'"
 	@root path /
 	rewrite @root /yakinda/
-	@other not path / /yakinda/* /_next/* /ekranlar/* /yasal/* /icon.svg /favicon.ico /robots.txt
+	@other not path / /yakinda/* /_next/* /ekranlar/* /imza/* /yasal/* /icon.svg /favicon.ico /robots.txt
 	redir @other / 302
 	reverse_proxy tanitim:8080
 }

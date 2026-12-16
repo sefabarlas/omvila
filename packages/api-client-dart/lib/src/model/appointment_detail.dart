@@ -13,6 +13,7 @@ import 'package:omvila_api/src/model/appointment_detail_cancellation.dart';
 import 'package:omvila_api/src/model/deposit_view.dart';
 import 'package:omvila_api/src/model/payment_view.dart';
 import 'package:omvila_api/src/model/display_status.dart';
+import 'package:omvila_api/src/model/undelivered_message.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -51,6 +52,8 @@ class AppointmentDetail {
     required  this.timeZone,
 
      this.holdExpiresUtc,
+
+     this.undeliveredMessage,
 
     required  this.customer,
 
@@ -205,6 +208,19 @@ class AppointmentDetail {
 
 
   final DateTime? holdExpiresUtc;
+
+
+
+      /// \"Müşteriye ulaşılamadı\" şeridi: randevunun en son müşteri mesajı hiçbir kanaldan teslim edilmediyse dolu, yoksa null
+  @JsonKey(
+    
+    name: r'undeliveredMessage',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final UndeliveredMessage? undeliveredMessage;
 
 
 
@@ -407,6 +423,7 @@ class AppointmentDetail {
       other.endUtc == endUtc &&
       other.timeZone == timeZone &&
       other.holdExpiresUtc == holdExpiresUtc &&
+      other.undeliveredMessage == undeliveredMessage &&
       other.customer == customer &&
       other.items == items &&
       other.deposit == deposit &&
@@ -435,6 +452,7 @@ class AppointmentDetail {
         endUtc.hashCode +
         timeZone.hashCode +
         (holdExpiresUtc == null ? 0 : holdExpiresUtc.hashCode) +
+        (undeliveredMessage == null ? 0 : undeliveredMessage.hashCode) +
         customer.hashCode +
         items.hashCode +
         (deposit == null ? 0 : deposit.hashCode) +

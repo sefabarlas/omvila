@@ -34,7 +34,7 @@ void main() {
     expect(find.text('Randevunuzu kaçırmayın'), findsOneWidget);
     await tapText(tester, 'Şimdi değil', expect: 'Merhaba Merve');
     expect(
-      find.text('Bildirimler kapalı. Hatırlatmalar SMS ile gelecek.'),
+      find.text("Bildirimler kapalı. Hatırlatmalar WhatsApp'tan gelecek."),
       findsOneWidget,
     );
 

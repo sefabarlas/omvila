@@ -70,7 +70,7 @@ internal sealed class TodayReader(
 
         int? pending = cards.Approvals
             ? await db.Appointments.CountAsync(
-                a => a.BranchId == branch.Id && a.Status == AppointmentStatus.PendingApproval && a.HoldExpiresUtc != null && a.HoldExpiresUtc > now, ct)
+                a => a.BranchId == branch.Id && a.Status == AppointmentStatus.PendingApproval && (a.HoldExpiresUtc == null || a.HoldExpiresUtc > now), ct)
             : null;
         var queue = cards.WalkIns ? await walkIns.LoadAsync(brandId, branch.Id, ct) : null;
         var commission = cards.Commission && access.OwnStaffId is { } staffId ? await CommissionAsync(brandId, staffId, today, zoneId, ct) : null;

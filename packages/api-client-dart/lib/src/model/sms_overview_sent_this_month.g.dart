@@ -11,6 +11,8 @@ abstract class _$SmsOverviewSentThisMonthCWProxy {
 
   SmsOverviewSentThisMonth smsCount(int smsCount);
 
+  SmsOverviewSentThisMonth whatsAppCount(int? whatsAppCount);
+
   SmsOverviewSentThisMonth creditsUsed(int creditsUsed);
 
   SmsOverviewSentThisMonth notificationCount(int notificationCount);
@@ -26,6 +28,7 @@ abstract class _$SmsOverviewSentThisMonthCWProxy {
   SmsOverviewSentThisMonth call({
     DateTime month,
     int smsCount,
+    int? whatsAppCount,
     int creditsUsed,
     int notificationCount,
   });
@@ -44,6 +47,10 @@ class _$SmsOverviewSentThisMonthCWProxyImpl
 
   @override
   SmsOverviewSentThisMonth smsCount(int smsCount) => call(smsCount: smsCount);
+
+  @override
+  SmsOverviewSentThisMonth whatsAppCount(int? whatsAppCount) =>
+      call(whatsAppCount: whatsAppCount);
 
   @override
   SmsOverviewSentThisMonth creditsUsed(int creditsUsed) =>
@@ -65,6 +72,7 @@ class _$SmsOverviewSentThisMonthCWProxyImpl
   SmsOverviewSentThisMonth call({
     Object? month = const $CopyWithPlaceholder(),
     Object? smsCount = const $CopyWithPlaceholder(),
+    Object? whatsAppCount = const $CopyWithPlaceholder(),
     Object? creditsUsed = const $CopyWithPlaceholder(),
     Object? notificationCount = const $CopyWithPlaceholder(),
   }) {
@@ -77,6 +85,10 @@ class _$SmsOverviewSentThisMonthCWProxyImpl
           ? _value.smsCount
           // ignore: cast_nullable_to_non_nullable
           : smsCount as int,
+      whatsAppCount: whatsAppCount == const $CopyWithPlaceholder()
+          ? _value.whatsAppCount
+          // ignore: cast_nullable_to_non_nullable
+          : whatsAppCount as int?,
       creditsUsed:
           creditsUsed == const $CopyWithPlaceholder() || creditsUsed == null
           ? _value.creditsUsed
@@ -122,6 +134,10 @@ SmsOverviewSentThisMonth _$SmsOverviewSentThisMonthFromJson(
       (v) => const DateOnlyConverter().fromJson(v as String),
     ),
     smsCount: $checkedConvert('smsCount', (v) => (v as num).toInt()),
+    whatsAppCount: $checkedConvert(
+      'whatsAppCount',
+      (v) => (v as num?)?.toInt(),
+    ),
     creditsUsed: $checkedConvert('creditsUsed', (v) => (v as num).toInt()),
     notificationCount: $checkedConvert(
       'notificationCount',
@@ -136,6 +152,7 @@ Map<String, dynamic> _$SmsOverviewSentThisMonthToJson(
 ) => <String, dynamic>{
   'month': const DateOnlyConverter().toJson(instance.month),
   'smsCount': instance.smsCount,
+  'whatsAppCount': ?instance.whatsAppCount,
   'creditsUsed': instance.creditsUsed,
   'notificationCount': instance.notificationCount,
 };

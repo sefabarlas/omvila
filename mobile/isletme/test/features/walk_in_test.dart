@@ -138,11 +138,7 @@ void main() {
 
     // SiraEkle: yardım metni alanın sol kenarıyla hizalı.
     expect(
-      tester
-          .getTopLeft(
-            find.text('Telefon isteğe bağlı; girilirse sıra gelince SMS gider'),
-          )
-          .dx,
+      tester.getTopLeft(find.text('Telefon isteğe bağlı')).dx,
       tester.getTopLeft(_field('Ad')).dx,
     );
 

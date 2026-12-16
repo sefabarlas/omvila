@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
+import 'package:omvila_musteri/features/profile/domain/kanal_metinleri.dart';
 import 'package:omvila_musteri/features/profile/presentation/profile_providers.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_musteri/shared/widgets/ic_sayfa.dart';
@@ -85,7 +86,8 @@ class _IzinlerEkraniState extends ConsumerState<IzinlerEkrani> {
                 child: Text(
                   'Onay, hatırlatma ve değişiklik mesajları randevunun '
                   'parçasıdır, her zaman gönderilir. Uygulama bildirimleri '
-                  'açıksa önce bildirim gelir, ulaşmazsa SMS gönderilir.',
+                  'açıksa önce bildirim gelir, ulaşmazsa '
+                  '${mesajYolu(ref.watch(kanallarProvider))} gönderilir.',
                   style: OmvilaYazi.ikincil.copyWith(color: r.metin),
                 ),
               ),

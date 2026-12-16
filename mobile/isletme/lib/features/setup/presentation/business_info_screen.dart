@@ -178,7 +178,7 @@ class _BusinessInfoState extends ConsumerState<BusinessInfoScreen> {
             const ScreenTitle(title: 'İşletme bilgileri', showBack: true),
             const SizedBox(height: OmvilaBosluk.bosluk1),
             Text(
-              "Rezervasyon sayfanızda ve SMS'lerde görünür.",
+              'Rezervasyon sayfanızda ve mesajlarda görünür.',
               style: OmvilaYazi.govde.copyWith(color: r.metinIkincil),
             ),
             const SizedBox(height: OmvilaBosluk.bosluk5),
