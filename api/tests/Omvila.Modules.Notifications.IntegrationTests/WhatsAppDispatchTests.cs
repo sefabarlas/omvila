@@ -64,6 +64,27 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
         (await ScalarAsync<long>("SELECT count(*) FROM notifications.credit_transactions")).ShouldBe(0);
     }
 
+    // Kural: canli-ortam.md § WhatsApp'ı açma — deneme sırasında WhatsApp yalnız izin listesindeki numaraya gider, diğerleri
+    // aynı çalışmada SMS alır ve WhatsApp kontörü düşmez (T-177).
+    [Fact]
+    public async Task DuringATrial_OnlyAllowedRecipientsGetWhatsApp_OthersGetSms()
+    {
+        await using var services = Services(allowed: "+905550000002");
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|Sms|Sent|1|");
+        (await ScalarAsync<long>("SELECT count(*) FROM infra.dev_sms_log WHERE sender = 'WhatsApp'")).ShouldBe(0);
+
+        await EnqueueAsync(services, Reminder() with { PhoneE164 = "+905550000002" });
+        await DispatchAsync(services);
+
+        (await ScalarAsync<long>("SELECT count(*) FROM infra.dev_sms_log WHERE sender = 'WhatsApp'")).ShouldBe(1);
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(8);
+    }
+
     [Fact]
     public async Task EventWithoutTemplate_GoesBySms_WhenSmsIsOn()
     {
@@ -253,14 +274,18 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
     private static SmsNotification Otp() => new(
         NotificationEvents.OtpCode, Phone, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = "482193" });
 
-    private ServiceProvider Services(bool smsOn = true, StubWhatsAppSender? sender = null)
+    private ServiceProvider Services(bool smsOn = true, StubWhatsAppSender? sender = null, string allowed = "")
     {
         var settings = db.Settings();
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
         return db.CreateServices(configure: services =>
         {
             services.AddNotificationsModule(configuration);
-            services.Configure<WhatsAppOptions>(o => o.Provider = WhatsAppOptions.FakeProvider);
+            services.Configure<WhatsAppOptions>(o =>
+            {
+                o.Provider = WhatsAppOptions.FakeProvider;
+                o.AllowedRecipients = allowed;
+            });
             if (!smsOn)
             {
                 services.Configure<Omvila.Infrastructure.Sms.SmsOptions>(o => o.Provider = string.Empty);
