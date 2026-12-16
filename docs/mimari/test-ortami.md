@@ -52,7 +52,7 @@ flowchart LR
 - İç ağın alt ağı sabittir (`STAGING_SUBNET`, varsayılan `172.30.0.0/24`). API, `X-Forwarded-For` ve `X-Forwarded-Proto` başlıklarına yalnız bu ağdan gelirse güvenir; OTP'nin IP başına sınırı böylece ziyaretçinin gerçek IP'sini görür.
 - İzleme yığını (otel-collector, prometheus, loki, alertmanager, grafana) aynı compose'ta, dışarı kapalı; yalnız Grafana Caddy üzerinden `https://grafana.test.omvila.com.tr`'de, kendi girişiyle (basic auth yok; yedek yol `127.0.0.1:3000`, ssh -L). Test sunucusu canlının `/health/live` adresini yoklar: canlı düşünce uyarıyı bu sunucu gönderir. İşletim: [izleme.md](izleme.md) (ADR-0012).
 - api, worker, migrate ve seed aynı imajdır; yalnız `--role` değişir. `migrate` her açılışta önce çalışır ve çıkar; api ve worker onu bekler.
-- İmajlar: `ghcr.io/sefabarlas/omvila-<api|salon-panel|platform-panel|rezervasyon|tanitim>:<TAG>`. API ve site adresleri web imajlarına derlemede gömülür; adres değişirse web imajları yeniden derlenir.
+- İmajlar: `ghcr.io/sefabarlas/omvila-<api|salon-panel|platform-panel|rezervasyon|tanitim>`, `imajlar` iş akışının main'deki her commit için derleyip ittiği, canlıyla aynı imajlar (aynı imaj kuralı, [ADR-0013](adr/0013-ayni-imaj.md)). Sunucu onları commit etiketiyle çeker ve özetlerini `app/release.env`'ye yazar. Web imajları ortamdan bağımsızdır: API ve site adresleri kapsayıcılara ortam değişkeniyle verilir (`staging.env`'deki `API_URL`, `SALON_URL`, `RANDEVU_URL`); adres değişince yeniden derleme gerekmez, `dc up -d` yeter. Tanıtım sitesinin arama motoru kapısı kenardadır: Caddy bütün test adlarında `X-Robots-Tag` verir ve `robots.txt`'yi `Disallow: /` olarak kendisi yanıtlar.
 - Yüklenen dosyalar (dekont, marka logosu, personel fotoğrafı) api'nin `/data/files` biriminde (`FileStorage__RootPath`). Logo adresinin kökü `FileStorage__PublicBaseUrl` (compose'da `https://${API_HOST}/`; yeni gizli değer gerekmez): `logoUrl` = `https://api.test.omvila.com.tr/api/v1/public/brand-logos/<kimlik>.png` (T-159). Personel fotoğrafı aynı kökle: `photoUrl` = `…/api/v1/public/staff-photos/<kimlik>.jpg` (T-160).
 
 ### Güvenlik başlıkları
@@ -177,7 +177,7 @@ Giriş: platform panelinde (`admin.test.omvila.com.tr`, T-123) telefonu yazın, 
 Sunucuda kısaltma olarak (`/srv/omvila/app` içinde çalışır):
 
 ```bash
-alias dc='cd /srv/omvila/app && docker compose -f deploy/staging/compose.yml --env-file ../staging.env'
+alias dc='cd /srv/omvila/app && docker compose -f deploy/staging/compose.yml --env-file ../staging.env --env-file release.env'
 ```
 
 | İş | Komut |
@@ -190,20 +190,30 @@ alias dc='cd /srv/omvila/app && docker compose -f deploy/staging/compose.yml --e
 
 ### Güncelleme
 
-Kendi bilgisayarınızdan, depo kökünde (main güncel iken):
+Kendi bilgisayarınızdan, depo kökünde (`gh` oturumu açık):
 
 ```bash
-STAGING_SSH=deploy@<sunucu> deploy/staging/deploy.sh          # HEAD
-STAGING_SSH=deploy@<sunucu> deploy/staging/deploy.sh 1a2b3c4  # belirli bir commit
+STAGING_SSH=deploy@<sunucu> deploy/staging/deploy.sh                    # origin/main'in son commit'i
+STAGING_SSH=deploy@<sunucu> deploy/staging/deploy.sh 1a2b3c4            # main'deki belirli bir commit
+STAGING_SSH=deploy@<sunucu> deploy/staging/deploy.sh --derle [revizyon]  # birleşmemiş dal: sunucuda derle
 ```
 
-[`deploy/staging/deploy.sh`](../../deploy/staging/deploy.sh) commit'i `git archive` ile `/srv/omvila/app.new`'e kopyalar ve imajları orada derler; çalışan yığın derleme süresince eski imajlarla sürer. Ardından kopyayı `app` yapar (eskisi `app.prev`), `up -d --wait` ile başlatır. Migration'lar `migrate` hizmetiyle kendiliğinden uygulanır, demo verisine dokunulmaz. İşlenmemiş yerel değişiklikler gönderilmez. İmajlar sunucuda derlenir, GHCR'a yayımlanmaz; API ve site adresleri derlemede `staging.env`'den gömülür.
+[`deploy/staging/deploy.sh`](../../deploy/staging/deploy.sh) (aynı imaj kuralı, [ADR-0013](adr/0013-ayni-imaj.md)):
+1. Commit main'de olmalı ve `imajlar` iş akışı onun imajlarını GHCR'a itmiş olmalı (Actions › imajlar; birleşmeden birkaç dakika sonra).
+2. Commit `git archive` ile `/srv/omvila/app.new`'e kopyalanır (compose, Caddyfile, izleme yapılandırması).
+3. Sunucu beş imajı commit etiketiyle çeker, her imajın revizyon etiketini commit'le karşılaştırır ve çektiği özetleri `app.new/release.env`'ye yazar. Çalışan yığın bu sürede eski imajlarla sürer.
+4. Kopya `app` olur (eskisi `app.prev`), yığın `up -d --wait` ile bu özetlerle başlar. Migration'lar `migrate` hizmetiyle kendiliğinden uygulanır, demo verisine dokunulmaz.
+5. Başarıdan sonra GitHub'da `test` ortamına bir dağıtım kaydı açılır (Environments › test); kaydın yükünde beş özet vardır. **Canlıya yalnız bu kaydı olan commit ve bu özetler çıkar** (`canli-dagitim`, [canli-ortam.md](canli-ortam.md) § 4).
 
-Hangi sürümün çalıştığı: `cat /srv/omvila/app/REVISION`.
+`--derle` eski yoldur: revizyon (varsayılan HEAD) kopyalanır, imajlar sunucuda derlenir. Birleşmemiş bir dalı denemek içindir; kayıt açmaz, bu yüzden canlıya gidemez. İşlenmemiş yerel değişiklikler gönderilmez.
 
-**Geri dönüş:** `app.prev`'i `app` yapıp `dc up -d --build --wait`, ya da önceki commit'i betikle yeniden dağıtın. Migration geri alınmaz; geri dönüş yalnız şemayı değiştirmeyen sürümler arasında güvenlidir.
+Hangi sürümün çalıştığı: `cat /srv/omvila/app/REVISION` ve `cat /srv/omvila/app/release.env`.
 
-Otomatik dağıtım (main'e her birleşmede GitHub Actions) henüz yok: deponun GitHub ayarlarına bir dağıtım SSH anahtarı eklenmesini gerektirir.
+**Geri dönüş:** önceki commit'i betikle yeniden dağıtın; imajları GHCR'da durur, aynı özet yeniden çekilir. Migration geri alınmaz; geri dönüş yalnız şemayı değiştirmeyen sürümler arasında güvenlidir.
+
+**GHCR erişimi:** paketler herkese açıksa sunucuda giriş gerekmez. Kapalıysa bir kez `docker login ghcr.io -u sefabarlas` (`read:packages` izinli jetonla).
+
+Otomatik test dağıtımı (main'e her birleşmede GitHub Actions) henüz yok: deponun GitHub ayarlarına test sunucusu için bir dağıtım SSH anahtarı eklenmesini gerektirir.
 
 ### Yedek ve geri yükleme
 

@@ -171,5 +171,6 @@ Ayrıntılar her projenin `AGENTS.md` dosyasında.
 | [0010](adr/0010-monorepo-ve-araclar.md) | Monorepo ve araçlar |
 | [0011](adr/0011-barindirma.md) | Canlı ortamın barındırılması (yurt içi VDS, yurt içi S3, kendi izlememiz) |
 | [0012](adr/0012-izleme-ve-hata-takibi.md) | İzleme ve hata takibi (OpenTelemetry Collector, Prometheus, Loki, Alertmanager, Grafana; kişisel veri süzgeci) |
+| [0013](adr/0013-ayni-imaj.md) | Aynı imaj kuralı (web yüzeylerinde çalışma zamanı ayarı, GHCR'dan özetle dağıtım, testte denenmiş özetin canlıya çıkması) |
 
 Yeni bir mimari karar ADR olmadan uygulanmaz. Şablon: [adr/0000-sablon.md](adr/0000-sablon.md).
