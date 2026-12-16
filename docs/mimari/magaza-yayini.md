@@ -26,10 +26,10 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Android imzalı app bundle CI'da | (c) | `mobil-yayin`; ortam seçimi ve Play yüklemesi #535, § 7 |
 | Mağaza metinleri | (a) | § 3 (bu belge) |
 | App Store gizlilik etiketleri, Play Veri güvenliği | (a) | § 4 (bu belge) |
-| İnceleme notları | (a) | § 5 (bu belge); giriş yöntemi (k) |
+| İnceleme notları | (a) | § 5 (bu belge) |
 | Ekran görüntüsü listesi ve üretimi | (a) | § 6; görseller gerçek ekranla üretilir |
 | Derleme ayarları (`--dart-define`) | (a) | § 7 |
-| İnceleme ekibinin girişi (telefon + kod) | (k) | § 5.1: bugün kodu alamazlar |
+| İnceleme ekibinin girişi (telefon + kod) | (a) | #543; açmak (b): § 5.1 |
 | OMVILA İşletme'de hesap silme | (k) | § 8 R1: Apple 5.1.1(v) |
 | İşletme uygulamasında kontör ve abonelik satın alma | (k) | § 8 R2: Apple 3.1.1, Play ödeme politikası |
 | Play hesap silme bağlantısı (web) | (a) tasarımla | § 8 R3 |
@@ -61,7 +61,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 
 ### 2.2 App Store (şirket tescilini beklemez)
 
-1. § 8'deki R1 ve R2 kararlarını verin; § 5.1'deki inceleme girişi uygulanmış olsun.
+1. § 8'deki R1 ve R2 kararlarını verin. #543 birleşince canlı ortamda inceleme girişini açın ve demo işletmeyi kurun (§ 5.1).
 2. `pubspec.yaml`'larda sürümü `1.0.0` yapan PR birleşir (§ 7.1).
 3. GitHub › Actions › `mobil-yayin-ios` › Run workflow: uygulama `ikisi`, ortam `canli`. Yapı TestFlight'a düşünce iPhone'da kurup § 2.1 adım 7'deki denemeleri yapın.
 4. App Store Connect › uygulama › Uygulama Bilgileri: kategori (§ 3.4), içerik hakları (üçüncü taraf içerik yok), yaş derecelendirmesi anketi.
@@ -227,21 +227,22 @@ Toplanan türler (hepsi "toplanıyor", "isteğe bağlı değil" yalnız telefon 
 
 ## 5. İnceleme notları
 
-### 5.1 Giriş yöntemi (karar bekliyor)
+### 5.1 Giriş yöntemi: inceleme girişi (#543)
 
-İki uygulamada giriş yalnız telefon ve doğrulama koduyla (ürün kuralı 7); şifreli demo hesap yoktur. Apple ve Google incelemecileri Türkiye'deki bir numaraya gelen kodu alamaz, bu yüzden bugün uygulamalara giremezler ve inceleme "giriş yapılamadı" (Apple 2.1) ile reddedilir.
+İki uygulamada giriş yalnız telefon ve doğrulama koduyla (ürün kuralı 7); şifreli demo hesap yoktur. Apple ve Google incelemecileri Türkiye'deki bir numaraya gelen kodu alamaz. Bu yüzden inceleme girişi var (ürün sahibi onayı 16 Aralık 2026):
 
-Önerilen yol (uygulanmadı; API değişikliği, ürün sahibi onayıyla ayrı PR):
-
-- Canlı ortam dosyasında yalnız inceleme için ayrılmış en çok iki telefon (`AUTH_REVIEW_PHONES`, biri işletme sahibi, biri müşteri) ve sabit kod (`AUTH_REVIEW_OTP_CODE`, kasada). Bu numaralara kod istenince mesaj gönderilmez, kontör ve OTP bütçesi harcanmaz; doğrulama sabit kodla yapılır, deneme sınırı ve denetim kaydı diğer girişler gibi işler. Değişkenler boşken mekanizma kapalıdır; numaralar gerçek bir hatta ait olmamalı (ör. hiç tahsis edilmemiş bir blok).
-- İnceleme numarası canlıda ayrı bir demo işletmeye ("Kuaför Defne", sahibi uydurma "Defne Kaya") bağlıdır; içinde uydurma müşteriler, hizmetler ve randevular vardır, gerçek kişi yoktur. Müşteri incelemecisi bu işletmenin `r.omvila.com.tr/{slug}` bağlantısıyla salonu ekler ve randevu alır.
-- Kod sızarsa erişilen tek veri bu demo işletmedir; ortam değişkeni silinince kapanır. İnceleme bitince kapatılması önerilir, her sürüm gönderiminde yeniden açılır.
-
-Alternatif: incelemeci notlardaki numarayla girişi dener, ürün sahibi o anda gelen kodu App Store Connect mesajıyla iletir. İnceleme saat farkıyla gece yapıldığı için güvenilir değildir; önerilmez.
+- Canlı ortam dosyasında yalnız inceleme için ayrılmış iki telefon `AUTH_OTP_REVIEW_PHONES` (virgülle; biri işletme sahibi, biri müşteri) ve sabit kod `AUTH_OTP_REVIEW_CODE` (6 hane, kasada) yazılır.
+- Bu numaralara kod istenince mesaj gitmez, doğrulama sabit kodla yapılır.
+- Kod sınırlar için gönderilmiş sayılır: bekleme, saatte 5 kod, 5 yanlış denemede telefon kilidi ve platform OTP bütçesi diğer numaralardaki gibi işler. Bu yüzden sabit kod tahminle bulunamaz.
+- Platform girişinde (admin) inceleme kodu geçmez.
+- Değişkenler boşken mekanizma kapalıdır. Yarım ayar veya zayıf kod (`111111`, `123456`) açılışı durdurur.
+- Numaralar gerçek bir kişiye ait olmamalıdır (ör. hiç tahsis edilmemiş bir blok).
+- İnceleme numarası canlıda ayrı bir demo işletmeye ("Kuaför Defne", sahibi uydurma "Defne Kaya") bağlıdır; ürün sahibi işletme numarasıyla OMVILA İşletme'den kaydolup işletmeyi kurar. İçinde uydurma müşteriler, hizmetler ve randevular vardır, gerçek kişi yoktur. Müşteri incelemecisi bu işletmenin `r.omvila.com.tr/{slug}` bağlantısıyla salonu ekler ve randevu alır.
+- Kod sızarsa erişilen tek veri bu demo işletmedir; değişkenler boşaltılıp API yeniden başlatılınca kapanır. İnceleme bitince kapatılır, her sürüm gönderiminde yeniden açılır.
 
 ### 5.2 Notlar (App Store "Notlar", Play "Uygulama erişimi" talimatı)
 
-İncelemeciler için İngilizce; köşeli parantezli değerler § 5.1 uygulanınca doldurulur ve depoya yazılmaz.
+İncelemeciler için İngilizce; `< >` içindeki değerler inceleme girişi açılınca (§ 5.1) doldurulur ve depoya yazılmaz.
 
 **OMVILA (müşteri):**
 
@@ -358,7 +359,7 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 | R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir) | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Mağaza derlemelerinde satın alma akışlarını (Kontör al, Havale bildir) kaldırıp yalnız bilgi göstermek: bakiye, plan, abonelik durumu ve bağlantısız "Kontör ve abonelik salon panelinden yönetilir." metni. Dışarıdaki ödeme yoluna giden buton veya bağlantı olmaz. Ürün kararı ve tasarım gerekir |
 | R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/`: iki uygulamada silme adımları ve e-posta ile başvuru. Önce tasarım (tanıtım sitesi tuvali) |
 | R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Menü › Ayarlar'a "Aydınlatma metni" satırı (`PRIVACY_NOTICE_URL`); tasarım gerekir |
-| R5 | **İnceleme girişi** | § 5.1 | Ürün sahibi onayıyla API PR'ı |
+| R5 | **İnceleme girişi** | § 5.1 | #543 (onaylandı, 16 Aralık 2026) |
 | R6 | Müşteri uygulamasının `Info.plist`'inde `NSContactsUsageDescription` ("Takvime eklerken konum önerileri için kullanılır.") | Uygulama kişilere erişmiyor; incelemeci izin metnini sorgulayabilir | Hangi eklentinin istediği doğrulanıp gerekmiyorsa kaldırılır |
 | R7 | İşletme mağaza görseli 2'nin alt metni | § 6 tasarım notu | Tasarım ekibi |
 | R8 | Android 13 tek renkli tema ikonu yok | İnceleme engeli değil | Sonraki sürüm |
