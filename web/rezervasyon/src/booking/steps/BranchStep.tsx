@@ -3,6 +3,7 @@ import type { Clock } from '@omvila/ui-web/time';
 import { ChevronRight } from 'lucide-react';
 import type { PublicBrand } from '@/lib/brand';
 import styles from './steps.module.css';
+import { branchAddress } from '@/lib/address';
 
 interface BranchStepProps {
   brand: PublicBrand;
@@ -18,6 +19,10 @@ export function BranchStep({ brand, clock, onSelect }: BranchStepProps) {
       <div className={styles.list}>
         {brand.branches.map((branch, index) => {
           const status = branchOpenStatus(branch, clock);
+          const address = branchAddress({
+            addressLine: branch.addressLine,
+            district: branch.district,
+          });
           return (
             <button
               key={branch.id}
@@ -35,9 +40,7 @@ export function BranchStep({ brand, clock, onSelect }: BranchStepProps) {
               />
               <span className={styles.branchText}>
                 <span className={styles.branchName}>{branch.name}</span>
-                <span className={styles.note}>
-                  {branch.addressLine}, {branch.district}
-                </span>
+                {address ? <span className={styles.note}>{address}</span> : null}
                 <span
                   className={[styles.pill, status.open && styles.pillOpen]
                     .filter(Boolean)

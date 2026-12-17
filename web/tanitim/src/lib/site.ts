@@ -1,10 +1,10 @@
 import siteJson from '@content/site.json';
 
-// Adresler derlemede ortamdan okunur (statik çıktıya gömülür; ortam başına ayrı derleme):
-//   NEXT_PUBLIC_SITE_URL   sitenin kendi kökü (canonical, Open Graph, sitemap)
-//   NEXT_PUBLIC_PANEL_URL  salon panelinin kökü; "Giriş yap" → /giris, "Ücretsiz dene" → /kayit
-//   NEXT_PUBLIC_NOINDEX    "true" ise arama motorlarına kapalı (test ortamı)
-// Yoksa yerel geliştirme adresleri (salon paneli Vite :5173).
+// Statik çıktı her ortamda aynıdır (ADR-0013, aynı imaj kuralı). Derlemede okunanlar ortamdan bağımsızdır:
+//   NEXT_PUBLIC_SITE_URL   sitenin kanonik kökü (canonical, Open Graph, sitemap); imajda her ortam için canlı adres
+//   NEXT_PUBLIC_NOINDEX    "true" ise arama motorlarına kapalı
+// Salon paneli bağlantıları site içi yoldur (/giris, /kayit): imajdaki Caddy onları kapsayıcı ortamındaki PANEL_URL'ye
+// yönlendirir. Yerel geliştirmede (Caddy yok) NEXT_PUBLIC_PANEL_URL verilirse bağlantı doğrudan oraya gider.
 
 function trimSlash(url: string): string {
   return url.replace(/\/+$/, '');
@@ -14,8 +14,9 @@ export function siteUrl(): string {
   return trimSlash(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3001');
 }
 
+/** Salon panelinin kökü; imajda boş (bağlantılar site içi, Caddy yönlendirir). */
 export function panelUrl(): string {
-  return trimSlash(process.env.NEXT_PUBLIC_PANEL_URL ?? 'http://localhost:5173');
+  return trimSlash(process.env.NEXT_PUBLIC_PANEL_URL ?? '');
 }
 
 export function signInUrl(): string {

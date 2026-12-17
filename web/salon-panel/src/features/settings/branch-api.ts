@@ -49,8 +49,11 @@ export function overridesQuery(api: Api, branchId: string, from: string) {
 export interface BranchSaveInput {
   branchId: string;
   hours: { version: string; body: WeeklyHours };
-  /** Yalnız değişen şube alanları (şube bilgileri, randevu saat aralığı); boşsa gönderilmez. */
-  branch?: { version: string; body: BranchUpdate };
+  /**
+   * Yalnız değişen şube alanları (şube bilgileri, randevu saat aralığı); boşsa gönderilmez. Sürümü saat kaydının
+   * yanıtından gelir (T-29).
+   */
+  branch?: BranchUpdate;
   /** Yalnız değiştiyse: şubeler arası geçiş süresi (marka ayarı). */
   transfer?: { settings: BrandSettings; value: number };
 }
@@ -58,7 +61,9 @@ export interface BranchSaveInput {
 /**
  * "Değişiklikleri kaydet" (AyarlarSube): haftalık saatler, gerekiyorsa şube bilgileri ile saat aralığı ve marka geçiş
  * süresi.
- * Her biri kendi sürümüyle (If-Match) sırayla kaydedilir; biri başarısız olursa sonrakiler gönderilmez.
+ * Her biri sürümüyle (If-Match) sırayla kaydedilir; biri başarısız olursa sonrakiler gönderilmez.
+ * Haftalık saatlerin sürümü şube satırının sürümüdür ve saat kaydı onu ilerletir (T-29): şube kaydı saat yanıtındaki
+ * yeni sürümle gider, kayıttan sonra iki önbellek de son sürüme getirilir; yoksa sonraki kayıt 412 alır.
  */
 export function useSaveBranchSettings() {
   const api = useApi();
@@ -72,18 +77,28 @@ export function useSaveBranchSettings() {
         }),
       );
       queryClient.setQueryData(queryKeys.workingHours(branchId), savedHours);
+      const hoursVersion = savedHours.version ?? '';
+      queryClient.setQueryData(queryKeys.branch(branchId), (cached: Branch | undefined) =>
+        cached ? { ...cached, version: hoursVersion } : cached,
+      );
 
       let branch: Branch | undefined;
       if (patch) {
         branch = await unwrap(
           api.PATCH('/api/v1/manage/branches/{branchId}', {
-            params: { path: { branchId }, header: ifMatch(patch.version) },
-            body: patch.body,
+            params: { path: { branchId }, header: ifMatch(hoursVersion) },
+            body: patch,
           }),
         );
         queryClient.setQueryData(queryKeys.branch(branchId), branch);
+        const branchVersion = branch.version;
+        queryClient.setQueryData(
+          queryKeys.workingHours(branchId),
+          (cached: WeeklyHours | undefined) =>
+            cached ? { ...cached, version: branchVersion } : cached,
+        );
         // Şube adı kenar menüdeki seçicide ve oturum özetinde de görünür.
-        if (patch.body.name !== undefined) {
+        if (patch.name !== undefined) {
           await queryClient.invalidateQueries({ queryKey: queryKeys.session() });
         }
       }

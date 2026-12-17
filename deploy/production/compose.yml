@@ -1,5 +1,6 @@
 # Canlı ortam (tek sunucu; ADR-0011, docs/mimari/canli-ortam.md). Ortam değişkenleri: deploy/production/env.example
-#   Sunucuda: cd /srv/omvila/app && docker compose -f deploy/production/compose.yml --env-file ../production.env up -d --wait
+#   Sunucuda: cd /srv/omvila/app && docker compose -f deploy/production/compose.yml --env-file ../production.env \
+#     --env-file release.env up -d --wait
 # Yalnız Caddy dışarı açılır (80/443). Docker'ın yayınladığı portlar ufw'yi atlar: başka hizmete `ports` eklemeyin
 # (istisna: yalnız 127.0.0.1'e yayınlanan Grafana ve Collector; dışarıdan erişilmez).
 # YASAK: `down -v` ve `volume rm` (pgdata canlı veritabanıdır, caddy_data sertifikalardır).
@@ -7,11 +8,11 @@
 # altyapı imajları özetle sabit (A3 bulgu 22), PostgreSQL 8 GB sunucuya göre ayarlı.
 name: omvila-production
 
+# Uygulama imajları (aynı imaj kuralı, ADR-0013): GHCR'dan, testte denenmiş özetle; canlıda derlenmez, bu yüzden `build`
+# bölümü yok. *_IMAGE değerlerini dağıtım komutu app/release.env'ye yazar (deploy/production/server/deploy.sh; ikinci
+# --env-file). Elle: docker compose -f deploy/production/compose.yml --env-file ../production.env --env-file release.env …
 x-api-image: &api-image
-  image: ghcr.io/sefabarlas/omvila-api:${TAG:?TAG (commit) zorunlu}
-  build:
-    context: ../../api
-    dockerfile: Dockerfile
+  image: ${API_IMAGE:?API_IMAGE (release.env)}
 
 # api, worker ve migrate aynı imaj ve yapılandırmayla çalışır; yalnız rol değişir.
 x-api-env: &api-env
@@ -185,14 +186,12 @@ services:
         limits:
           memory: 1g
 
-  # Web imajları adresleri derlemede gömer; canlı için ayrı derlenir (canli-ortam.md § Kod değişiklikleri).
+  # Web imajları ortamdan bağımsızdır; adresler aşağıdaki ortam değişkenleriyle çalışma zamanında verilir (ADR-0013).
   salon-panel:
-    image: ghcr.io/sefabarlas/omvila-salon-panel:${TAG:?TAG}
-    build:
-      context: ../..
-      dockerfile: web/salon-panel/Dockerfile
-      args:
-        VITE_API_URL: ${API_URL:-https://api.omvila.com.tr}
+    image: ${SALON_PANEL_IMAGE:?SALON_PANEL_IMAGE (release.env)}
+    # Çalışma zamanı ayarı (ADR-0013): imaj ortamdan bağımsız, API kökü /config.js ile tarayıcıya.
+    environment:
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
     restart: unless-stopped
     deploy:
       resources:
@@ -200,12 +199,10 @@ services:
           memory: 128m
 
   platform-panel:
-    image: ghcr.io/sefabarlas/omvila-platform-panel:${TAG:?TAG}
-    build:
-      context: ../..
-      dockerfile: web/platform-panel/Dockerfile
-      args:
-        VITE_API_URL: ${API_URL:-https://api.omvila.com.tr}
+    image: ${PLATFORM_PANEL_IMAGE:?PLATFORM_PANEL_IMAGE (release.env)}
+    # Çalışma zamanı ayarı (ADR-0013): imaj ortamdan bağımsız, API kökü /config.js ile tarayıcıya.
+    environment:
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
     restart: unless-stopped
     deploy:
       resources:
@@ -213,16 +210,13 @@ services:
           memory: 128m
 
   rezervasyon:
-    image: ghcr.io/sefabarlas/omvila-rezervasyon:${TAG:?TAG}
-    build:
-      context: ../..
-      dockerfile: web/rezervasyon/Dockerfile
-      args:
-        NEXT_PUBLIC_API_URL: ${API_URL:-https://api.omvila.com.tr}
-        NEXT_PUBLIC_SITE_URL: ${RANDEVU_URL:-https://r.omvila.com.tr}
-        NEXT_PUBLIC_PRIVACY_NOTICE_VERSION: ${PRIVACY_NOTICE_VERSION:-}
+    image: ${REZERVASYON_IMAGE:?REZERVASYON_IMAGE (release.env)}
     # Derin bağlantı doğrulama dosyaları (/.well-known/…; T-100).
     environment:
+      # Çalışma zamanı ayarı (ADR-0013): sunucu tarafı değişkenler, imaj ortamdan bağımsız.
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
+      SITE_URL: ${RANDEVU_URL:-https://r.omvila.com.tr}
+      PRIVACY_NOTICE_VERSION: ${PRIVACY_NOTICE_VERSION:-}
       APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
       ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
     restart: unless-stopped
@@ -231,23 +225,14 @@ services:
         limits:
           memory: 512m
 
-  # Tanıtım sitesi çıplak alan adında (www ona yönlenir); arama motorlarına açık.
+  # Tanıtım sitesi çıplak alan adında (www ona yönlenir); arama motorlarına açık. Veri sorumlusu ve iletişim bilgisi
+  # imajda (imajlar iş akışı, Actions değişkenleri).
   tanitim:
-    image: ghcr.io/sefabarlas/omvila-tanitim:${TAG:?TAG}
-    build:
-      context: ../..
-      dockerfile: web/tanitim/Dockerfile
-      args:
-        NEXT_PUBLIC_SITE_URL: ${WWW_URL:-https://omvila.com.tr}
-        NEXT_PUBLIC_PANEL_URL: ${SALON_URL:-https://salon.omvila.com.tr}
-        NEXT_PUBLIC_API_URL: ${API_URL:-https://api.omvila.com.tr}
-        NEXT_PUBLIC_NOINDEX: 'false'
-        NEXT_PUBLIC_VERI_SORUMLUSU_AD: ${VERI_SORUMLUSU_AD:?VERI_SORUMLUSU_AD}
-        NEXT_PUBLIC_VERI_SORUMLUSU_ADRES: ${VERI_SORUMLUSU_ADRES:?VERI_SORUMLUSU_ADRES}
-        NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA: ${VERI_SORUMLUSU_EPOSTA:?VERI_SORUMLUSU_EPOSTA}
-        # İletişim satırları (6563 md. 3, T-155): açılıştan önce dolu olmalı; boşsa satır çıkmaz.
-        NEXT_PUBLIC_ILETISIM_TELEFON: ${ILETISIM_TELEFON:-}
-        NEXT_PUBLIC_ILETISIM_VERGI: ${ILETISIM_VERGI:-}
+    image: ${TANITIM_IMAGE:?TANITIM_IMAGE (release.env)}
+    # Çalışma zamanı ayarı (ADR-0013): "Haber al" formu /config.json'dan, /giris ve /kayit panele yönlenir.
+    environment:
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
+      PANEL_URL: ${SALON_URL:-https://salon.omvila.com.tr}
     restart: unless-stopped
     deploy:
       resources:

@@ -23,8 +23,14 @@
 
 (common) {
 	import security
-	# Test ortamı arama motorlarına kapalı.
+	# Test ortamı arama motorlarına kapalı. Tanıtım imajı canlıyla aynıdır (aynı imaj kuralı, ADR-0013); kapıyı derleme
+	# değil kenar verir: başlık her yanıtta, robots.txt bütün adlarda burada yanıtlanır.
 	header X-Robots-Tag "noindex, nofollow"
+	@robots path /robots.txt
+	respond @robots <<TXT
+		User-agent: *
+		Disallow: /
+		TXT 200
 	encode zstd gzip
 }
 
@@ -34,7 +40,7 @@
 # anı sha256 özetleri, sayfa başına meta etiketi). Tarayıcı iki politikayı kesiştirir: yalnız nonce'lu veya özeti alınmış
 # betik çalışır. Bu yüzden başlık eklenir (+), arka ucun politikasını ezmez ve onun yerine geçmez; defer: arka uç
 # başlıkları yazıldıktan sonra. style-src 'unsafe-inline': Next sunucuda style="" yazar. img-src: API (logo, galeri,
-# personel fotoğrafı), blob: (kırpma önizlemesi), data:. connect-src: API. API_URL web imajlarının derleme argümanıyla
+# personel fotoğrafı), blob: (kırpma önizlemesi), data:. connect-src: API. API_URL web kapsayıcılarına verilen API_URL'yle
 # aynı köken (yerel denemede port dahil).
 (csp) {
 	header {
@@ -93,15 +99,15 @@ randevu.test.omvila.com.tr {
 }
 
 # Açılışa kadar çıplak alan adı "Yakında yayında" sayfasını gösterir (T-153). Kök /yakinda/'ya yeniden yazılır;
-# sayfanın kullandığı dosyalar (Next, ürün görselleri, yasal yer tutucular) ve e-posta imzasının logosu (/imza/) açıktır,
-# diğer yollar köke döner.
+# sayfanın kullandığı dosyalar (Next, ürün görselleri, yasal yer tutucular, formun API ayarı /config.json) ve e-posta
+# imzasının logosu (/imza/) açıktır, diğer yollar köke döner.
 # DNS: omvila.com.tr ve www için sunucunun IP'sine A kaydı, proxy kapalı (sertifikayı Caddy alır).
 {$YAKINDA_HOST:omvila.com.tr} {
 	import common
 	import csp "'unsafe-inline'"
 	@root path /
 	rewrite @root /yakinda/
-	@other not path / /yakinda/* /_next/* /ekranlar/* /imza/* /yasal/* /icon.svg /favicon.ico /robots.txt
+	@other not path / /yakinda/* /_next/* /ekranlar/* /imza/* /yasal/* /icon.svg /favicon.ico /robots.txt /config.json
 	redir @other / 302
 	reverse_proxy tanitim:8080
 }
