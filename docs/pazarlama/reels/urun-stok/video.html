@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels · Ürün ve stok</title>
+<!-- 1080×1920, 11 sn; seslendirme ses.mp3 (0,3 sn gecikmeli), altında efekt.py'nin efektleri. Sahneler cümle başlarına hizalı. Ürün satışı ve stok (Dilim 11): ürün Tamamla ve ödeme al'da kaleme yazılır, stok hareket defterinden düşer;
+     azalan ve tükenen ürün Ürünler listesinde işaretlenir (bildirim yok). Satış yalnız salonda.
+     Ekranlar gorseller/isletme-*@3x.png (İşletme ekran goldenleri, 3x). Telefon ortak/telefon.css. Adlar uydurmadır.
+     Güvenli alan: üst ~220, alt ~380 px. -->
+<meta name="kapak" content="2.5">
+<meta name="ses-gecikme" content="300">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<link rel="stylesheet" href="../ortak/telefon.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin); color: var(--metin); position: relative; }
+  i, b { font-style: normal; }
+  .sahne { position: absolute; inset: 0; }
+  .ust { position: absolute; left: 90px; right: 90px; top: 340px; display: flex; justify-content: space-between; align-items: center; }
+  .ust-etiket { font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust img { height: 46px; display: block; }
+  .baslik { position: absolute; left: 90px; right: 90px; top: 408px; font-size: 92px; line-height: 100px; font-weight: 700; letter-spacing: -0.025em; }
+  .baslik span { display: block; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+
+  @keyframes yuksel { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+  @keyframes cik { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-80px); } }
+  @keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes bas { 0% { opacity: 0; transform: scale(1.8) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+  @keyframes ucus { to { opacity: 0; transform: translate(760px, 260px) rotate(38deg); } }
+  @keyframes telefonGir { from { opacity: 0; transform: translateY(700px) rotate(-10deg); } to { opacity: 1; transform: translateY(0) rotate(-2deg); } }
+  @keyframes solGir { from { opacity: 0; transform: translateY(600px) rotate(-14deg); } to { opacity: 1; transform: translateY(0) rotate(-5deg); } }
+  @keyframes sagGir { from { opacity: 0; transform: translateY(600px) rotate(14deg); } to { opacity: 1; transform: translateY(0) rotate(5deg); } }
+  @keyframes dokun { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); } 30% { opacity: .9; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(2.4); } }
+  @keyframes perde { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  /* Sahne 1: raf */
+  .s1 { animation: cik .45s cubic-bezier(.5,0,.8,.3) 2.55s both; }
+  .raf { position: absolute; left: 150px; right: 150px; top: 1180px; height: 18px; border-radius: 999px; background: var(--cizgi-guclu); transform-origin: left; }
+  .siseler { position: absolute; left: 190px; right: 190px; top: 820px; height: 360px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .sise { width: 120px; display: flex; flex-direction: column; align-items: center; }
+  .boyun { width: 44px; height: 52px; border-radius: 12px 12px 0 0; background: var(--metin); }
+  .govde { width: 120px; height: 250px; border-radius: 30px; background: var(--r); display: flex; align-items: center; justify-content: center; }
+  .govde b { width: 84px; height: 90px; border-radius: 14px; background: var(--zemin-yukseltilmis); }
+  .bos-sise { width: 120px; height: 302px; border: 4px dashed var(--cizgi-guclu); border-radius: 30px; }
+  .soru { position: absolute; left: 50%; top: 1250px; transform: translateX(-50%); }
+  .soru span { display: inline-flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 700; padding: 16px 36px; border-radius: 999px; background: var(--zemin-vurgu-yumusak); color: var(--blok-vurgu); white-space: nowrap; }
+  .soru span::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+
+  /* Telefon */
+  .halka { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: var(--marka); mix-blend-mode: multiply; }
+  .isaret { position: absolute; border: 5px solid var(--blok-vurgu); border-radius: 999px; transform-origin: center; }
+  .cip { position: absolute; display: inline-flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; padding: 16px 32px; border-radius: 999px; background: var(--zemin-marka); color: var(--metin-ters); white-space: nowrap; z-index: 3; }
+  .cip svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .s2 { z-index: 2; animation: cik .45s cubic-bezier(.5,0,.8,.3) 5.7s both; }
+
+  .s4 { background: var(--zemin-marka); color: var(--metin-ters); animation: perde .6s cubic-bezier(.7,0,.2,1) 8.1s both; display: flex; flex-direction: column; justify-content: center; padding: 0 100px 200px; z-index: 5; }
+  .s4 .buyuk { font-size: 104px; line-height: 112px; font-weight: 700; letter-spacing: -0.025em; }
+  .s4 .adres { font-size: 48px; font-weight: 600; margin-top: 90px; color: var(--petrol-100); }
+  .s4 .adres strong { color: var(--metin-ters); font-weight: 700; }
+  .serit { display: flex; gap: 14px; margin-top: 60px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); transform-origin: left; }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <span class="ust-etiket">Ürün ve stok</span>
+  <img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA">
+</header>
+
+<!-- 1 · 0–3 sn: raftaki şampuandan kaç tane kaldı -->
+<section class="sahne s1">
+  <h1 class="baslik">
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:.4s">Raftaki şampuandan</span>
+    <span class="anim vurgu" style="animation-name:yuksel; animation-duration:.6s; animation-delay:1.69s">kaç tane kaldı?</span>
+  </h1>
+  <div class="raf anim" style="animation-name:cizgi; animation-duration:.5s; animation-delay:.45s"></div>
+  <div class="siseler">
+    <div class="sise anim" style="--r:var(--zemin-marka); animation-name:yuksel; animation-duration:.5s; animation-delay:0.6s"><i class="boyun"></i><i class="govde"><b></b></i></div><div class="sise anim" style="--r:var(--marka); animation-name:yuksel; animation-duration:.5s; animation-delay:0.7s"><i class="boyun"></i><i class="govde"><b></b></i></div><div class="sise anim" style="--r:var(--zemin-marka); animation-name:yuksel; animation-duration:.5s; animation-delay:0.8s"><i class="boyun"></i><i class="govde"><b></b></i></div><div class="bos-sise anim" style="animation-name:belir; animation-duration:.4s; animation-delay:1.8s"></div><div class="bos-sise anim" style="animation-name:belir; animation-duration:.4s; animation-delay:1.9s"></div>
+  </div>
+  <div class="soru"><span class="anim" style="animation-name:pop; animation-duration:.45s; animation-delay:2.15s">Sayılmadı</span></div>
+</section>
+
+<!-- 2 · 2,6–6,1 sn: kasaya yazın, stoktan düşer -->
+<section class="sahne s2">
+  <h1 class="baslik">
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:2.9s">Kasaya yazın,</span>
+    <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:4.1s">stoktan düşsün.</span>
+  </h1>
+  <span class="cip anim" style="left:170px; top:1380px; animation-name:pop; animation-duration:.45s; animation-delay:4.85s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Stoktan kendiliğinden düştü</span>
+</section>
+
+<!-- 3 · 5,7–8,1 sn: azalan ürün listede işaretlenir -->
+<h1 class="baslik">
+  <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:6.0s">Azalan ürün</span>
+  <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:6.85s">listede işaretli.</span>
+</h1>
+
+<div class="tel anim" style="--g:380px; left:336px; top:660px; animation-name:telefonGir; animation-duration:.9s; animation-delay:2.6s">
+  <div class="ekran">
+    <div class="katman"><div class="durum"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div><div class="uygulama"><img src="gorseller/isletme-odeme-al-urun@3x.png" alt=""></div></div>
+    <div class="katman anim" style="animation-name:belir; animation-duration:.35s; animation-delay:5.7s"><div class="durum"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div><div class="uygulama"><img src="gorseller/isletme-urunler@3x.png" alt=""></div></div>
+  </div>
+  <!-- dokunuş: Onarıcı şampuan + (pt 326,447), "al ve tamamla" (pt 195,795) -->
+  <div class="halka anim" style="left:calc(14px + var(--g) * 195 / 390); top:calc(14px + var(--g) * (54 + 795) / 390); animation-name:dokun; animation-duration:.7s; animation-delay:4.55s; animation-timing-function:ease-out"></div>
+  <!-- işaretler: Azalan filtresi, Azaldı ve Tükendi rozetleri -->
+  <div class="isaret anim" style="left:calc(14px + var(--g) * 103 / 390); top:calc(14px + var(--g) * (54 + 402) / 390); width:calc(var(--g) * 96 / 390); height:calc(var(--g) * 44 / 390); animation-name:pop; animation-duration:0.45s; animation-delay:6.4s"></div><div class="isaret anim" style="left:calc(14px + var(--g) * 288 / 390); top:calc(14px + var(--g) * (54 + 571) / 390); width:calc(var(--g) * 76 / 390); height:calc(var(--g) * 30 / 390); animation-name:pop; animation-duration:0.45s; animation-delay:7.1s"></div><div class="isaret anim" style="left:calc(14px + var(--g) * 280 / 390); top:calc(14px + var(--g) * (54 + 651) / 390); width:calc(var(--g) * 84 / 390); height:calc(var(--g) * 30 / 390); animation-name:pop; animation-duration:0.45s; animation-delay:7.35s"></div>
+</div>
+
+<!-- 4 · 8,1 sn: kapanış -->
+<section class="sahne s4">
+  <img class="anim" src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA" style="height:96px; align-self:flex-start; margin-bottom:110px; animation-name:belir; animation-duration:.5s; animation-delay:8.37s">
+  <p class="buyuk anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:8.55s">Raftaki ürün de<br>kayıtlı.</p>
+  <div class="serit">
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.75s"></span>
+    <span class="anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.83s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.91s"></span>
+    <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:8.99s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:9.07s"></span>
+  </div>
+  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:9.24s"><strong>Yakında</strong> · omvila.com.tr</p>
+</section>
+
+</body>
+</html>

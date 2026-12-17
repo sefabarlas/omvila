@@ -1,0 +1,27 @@
+/* Reels telefon çerçevesi: OMVILA İşletme ve müşteri ekranları için gerçek oranlı telefon.
+   Ekran = durum çubuğu (54 pt) + uygulamanın tam ekranı (390×844 pt; 3x görüntü 1170×2532).
+   --g ekranın genişliği (px). Bulanık gölge yok; gövde ve tuşlar düz çizilir.
+
+   <div class="tel" style="--g:460px; left:…; top:…">
+     <div class="ekran">
+       <div class="katman">
+         <div class="durum">…</div>                       koyu üst kenarlı ekranda class="durum koyu"
+         <div class="uygulama"><img src="gorseller/…@3x.png" alt=""></div>
+       </div>
+       <div class="katman ust">…</div>                    üstüne gelecek ikinci ekran (animasyonla)
+     </div>
+   </div>
+   Durum çubuğunun içeriği her videoda aynıdır: telefondan/video.html'den kopyalanır. */
+.tel { position: absolute; --g: 460px; width: calc(var(--g) + 28px); padding: 14px; border-radius: calc(var(--g) * .17); background: var(--gri-900); box-shadow: 0 0 0 3px var(--gri-700) inset, 0 0 0 2px var(--gri-800); }
+.tel::before, .tel::after { content: ""; position: absolute; width: 6px; border-radius: 3px; background: var(--gri-700); }
+.tel::before { left: -6px; top: 22%; height: 9%; box-shadow: 0 calc(var(--g) * .26) 0 var(--gri-700); }
+.tel::after { right: -6px; top: 27%; height: 14%; }
+.tel .ekran { position: relative; width: var(--g); height: calc(var(--g) * 898 / 390); border-radius: calc(var(--g) * .145); overflow: hidden; background: var(--gri-50); }
+.tel .katman { position: absolute; inset: 0; background: var(--gri-50); }
+.tel .durum { position: relative; height: calc(var(--g) * 54 / 390); display: flex; align-items: center; justify-content: space-between; padding: calc(var(--g) * 6 / 390) calc(var(--g) * 30 / 390) 0 calc(var(--g) * 42 / 390); font-size: calc(var(--g) * 16 / 390); font-weight: 650; color: var(--gri-900); }
+.tel .durum.koyu { background: var(--zemin-marka); color: var(--metin-ters); }
+.tel .ada { position: absolute; left: 50%; top: calc(var(--g) * 9 / 390); width: calc(var(--g) * 124 / 390); height: calc(var(--g) * 36 / 390); transform: translateX(-50%); border-radius: 999px; background: var(--gri-900); }
+.tel .simgeler { display: flex; gap: calc(var(--g) * 6 / 390); align-items: center; }
+.tel .durum svg { height: calc(var(--g) * 12 / 390); display: block; fill: currentColor; }
+.tel .uygulama { position: relative; overflow: hidden; height: calc(var(--g) * 844 / 390); }
+.tel .uygulama img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
