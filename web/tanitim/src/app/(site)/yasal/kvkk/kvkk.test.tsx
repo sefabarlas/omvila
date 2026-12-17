@@ -30,16 +30,27 @@ describe('KVKK aydınlatma metni', () => {
     renderPage();
     expect(
       screen.getByText(
-        /mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya \(ABD\) aktarılır/,
+        /müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya \(ABD\) aktarılır/,
       ),
     ).toBeTruthy();
     expect(screen.getByText(/Bu verilerin veri sorumlusu salondur/)).toBeTruthy();
   });
 
+  // Kural: acik-sorular.md H-07 ve T-177 (ürün sahibi kararı 2026-12-14, metin 2026-12-17): giriş ve doğrulama kodu da
+  // WhatsApp ile gider; telefon ve kod Meta'ya (ABD) aktarılır, bu aktarımın veri sorumlusu OMVILA'dır.
+  it("doğrulama kodunun WhatsApp ile Meta'ya aktarımı", () => {
+    renderPage();
+    expect(
+      screen.getByText(/Giriş ve doğrulama kodları WhatsApp ile, ulaşmazsa SMS ile gönderilir/),
+    ).toBeTruthy();
+    expect(screen.getByText(/Bu aktarımda veri sorumlusu OMVILA'dır/)).toBeTruthy();
+    expect(screen.getByText(/SMS ve WhatsApp mesajı gönderimi/)).toBeTruthy();
+  });
+
   it('başlık, sürüm ve Tebliğ md. 4 bölümleri', () => {
     renderPage();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('KVKK aydınlatma metni');
-    expect(screen.getByText('Sürüm: 12 Aralık 2026')).toBeTruthy();
+    expect(screen.getByText('Sürüm: 17 Aralık 2026')).toBeTruthy();
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual([
       'Veri sorumlusu',
