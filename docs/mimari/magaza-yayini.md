@@ -80,7 +80,7 @@ Bağlantılar (iki uygulama, iki mağaza):
 | Gizlilik politikası | `https://omvila.com.tr/yasal/kvkk/` |
 | Destek URL'si | `https://omvila.com.tr/yasal/iletisim/` |
 | Pazarlama URL'si (App Store, isteğe bağlı) | `https://omvila.com.tr` |
-| Destek e-postası (Play zorunlu) | Ürün sahibinin seçeceği adres; uygulamanın Yardım sayfasındaki adresle aynı (`OMVILA_SUPPORT_EMAIL`, § 7.1) |
+| Destek e-postası (Play zorunlu) | `info@omvila.com.tr`; uygulamanın Yardım sayfasındaki adresle aynı (`OMVILA_SUPPORT_EMAIL`, § 7.1) |
 
 ### 3.1 OMVILA (müşteri)
 
@@ -337,7 +337,7 @@ Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu,
 
 Sürüm: iki uygulama `0.1.0`. Mağazaya ilk gönderimden önce `pubspec.yaml`'da `version: 1.0.0+1` yapılır (yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
 
-Ürün sahibi GitHub › Settings › Secrets and variables › Actions › **Variables**'a `OMVILA_SUPPORT_EMAIL` ekler (gizli değer değildir; uygulamada görünür). Adres mağazadaki destek e-postasıyla aynıdır.
+Depo değişkeni `OMVILA_SUPPORT_EMAIL` = `info@omvila.com.tr` (GitHub › Settings › Secrets and variables › Actions › **Variables**; 17 Aralık 2026'da eklendi). Gizli değer değildir, uygulamada görünür; adres mağazadaki destek e-postasıyla aynıdır.
 
 ### 7.2 İş akışları
 
