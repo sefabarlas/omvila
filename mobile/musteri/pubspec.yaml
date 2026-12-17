@@ -3,7 +3,7 @@
 name: omvila_musteri
 description: OMVILA müşteri uygulaması
 publish_to: none
-version: 0.1.0+1
+version: 1.0.0+1
 resolution: workspace
 
 environment:
