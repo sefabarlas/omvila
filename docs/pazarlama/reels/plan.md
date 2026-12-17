@@ -12,18 +12,25 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 
 | Sıra | Ad | İçerik | Eşi olan gönderi |
 |---|---|---|---|
-| 1 | `logo` | Amblemin hikâyesi, kelime markası, "Her randevu tek yerde.", "Yakında". Profilde sabitlenir (hazır, ses efektli) | Her randevu tek yerde |
-| 2 | `kimin-icin` | "Berberler için. Kuaförler için. Spalar için. Diyetisyenler için." → "Randevuyla çalışan her işletme için." (hazır, ses efektli) | Her randevu tek yerde |
-| 3 | `daginik-gun` | "Randevular her yerde." Defter, cevapsız arama, "yarın 3'te yeriniz var mı?" mesajı, aynı saate iki kişi üst üste birikir; hepsi tek takvime toplanır, çakışma engeli görünür. Seslendirmesiz (hazır, ses efektli) | Randevular telefonda, defterde, mesajlarda |
-| 4 | `kapora` | § 2'deki kapora videosu; kapanış "Yakında" (hazır; sondaki "Yakında." bekleme seslendirmesinden eklendi) | Kapora doğrudan sizin hesabınıza |
-| 5 | `bekleme` | § 2; kapanış "İptal edilen saat boş kalmasın." (hazır; seslendirme ve altında efektler, kapanışta "Omvila. Yakında.") | İptal edilen saat boş kalmasın |
-| 6 | `gece-randevu` | § 2; kapanış "Kapalıyken de randevu alın." (hazır; seslendirme ve altında efektler) | Online randevu, dört adımda |
-| 7 | `hatirlatma` | § 2; kapanış "Unutulan randevu kalmasın." (hazır; seslendirme ve altında efektler) | Randevular telefonda, defterde… |
-| — | hikâye anketleri | Reels değil hikâye, aralara: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" | — |
-| Lansman | `yayinda` | Logo animasyonu + "Omvila yayında" + 14 gün ücretsiz deneme; ardından § 2'nin kalanı | — |
+| 1 | `logo` | Amblemin hikâyesi, kelime markası, "Her randevu tek yerde.", "Yakında". Profilde sabitlenir (paylaşıldı, ses efektli) | Her randevu tek yerde |
+| 2 | `kimin-icin` | "Berberler için. Kuaförler için. Spalar için. Diyetisyenler için." → "Randevuyla çalışan her işletme için." (paylaşıldı, ses efektli) | Her randevu tek yerde |
+| 3 | `daginik-gun` | "Randevular her yerde." Defter, cevapsız arama, "yarın 3'te yeriniz var mı?" mesajı, aynı saate iki kişi üst üste birikir; hepsi tek takvime toplanır, çakışma engeli görünür. Seslendirmesiz (paylaşıldı, ses efektli) | Randevular telefonda, defterde, mesajlarda |
+| 4 | `kapora` | § 2'deki kapora videosu; kapanış "Yakında" (paylaşıldı; sondaki "Yakında." bekleme seslendirmesinden eklendi) | Kapora doğrudan sizin hesabınıza |
+| 5 | `bekleme` | § 2; kapanış "İptal edilen saat boş kalmasın." (paylaşıldı; seslendirme ve altında efektler, kapanışta "Omvila. Yakında.") | İptal edilen saat boş kalmasın |
+| 6 | `gece-randevu` | § 2; kapanış "Kapalıyken de randevu alın." (paylaşıldı; seslendirme ve altında efektler) | Online randevu, dört adımda |
+| 7 | `hatirlatma` | § 2; kapanış "Unutulan randevu kalmasın." (paylaşıldı; seslendirme ve altında efektler) | Randevular telefonda, defterde… |
+| 8 | `telefondan` | Salonda bilgisayar yok; kayıt, kurulum ve günlük işler OMVILA İşletme'de (Dilim 10). Kapanış "Salonunuz cebinizde." (hazır; seslendirme ve altında efektler) | Salonda panel, cepte uygulama |
+| 9 | `tekrar-randevu` | Düzenli müşteri olağan aralığını geçti; Müşteriler › Tekrar zamanı listesi, salon arar, "Arandı" (Dilim 7). OMVILA müşteriye mesaj göndermez. Kapanış "Düzenli müşteriniz kaybolmasın." (hazır; seslendirme ve altında efektler, 13,5 sn) | — |
+| 10 | `sadakat` | Kâğıt damga kartı yerine her tamamlanan randevuda damga, hedefe ulaşınca hediye hizmet; müşteri ilerlemeyi telefonda görür (Dilim 8). Bildirim gitmez. Kapanış "Kartı kaybolmayan sadakat." (hazır; seslendirme ve altında efektler, 14 sn) | — |
+| 11 | `urun-stok` | Raftaki ürünün kaçı kaldı; ürün kasaya yazılır, stoktan düşer, azalan ürün işaretlenir (Dilim 11). Yalnız salonda satış. Kapanış "Raftaki ürün de kayıtlı." (hazır; seslendirme ve altında efektler, 11 sn) | — |
+| 12 | `hediye-ceki` | Salonda hediye çeki satılır, müşteri kodla kullanır, tutar hesaptan düşer (Dilim 9). Para salonun kasasına girer; online satış yok. Kapanış "Hediyesi salonunuzdan." (hazır; seslendirme ve altında efektler, 13 sn; H-06 yüzünden tam ekran yerine kırpılmış ekran parçaları) | — |
+| — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
+| Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "14 gün ücretsiz deneyin · Kart bilgisi gerekmez · omvila.com.tr" (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. On dört gün ücretsiz deneyin… kart bilgisi gerekmeden."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
 | Lansman sonrası | `kurucu` | Kurucunun kameraya 30–40 sn konuşması: neden, hangi dert. Kurucu kameraya hazır olduğunda; metni biz hazırlarız | — |
 
-Profil: biyografi bağlantısı Yakında sayfası; öne çıkan hikâyeler "Omvila nedir", "Soru-cevap", "Kimin için". Mevcut gönderiler silinmez; sıfırdan başlamak istenirse Instagram'ın "Arşivle" seçeneği kullanılır (geri alınabilir).
+1–7 Aralık 2026'da paylaşıldı. 8–12, açılış tarihi belli olmadığı için hesabı açılışa kadar canlı tutar; açılıştan önce çıkarsa "Yakında" ile, sonra çıkarsa "On dört gün ücretsiz deneyin" ile biter (yalnız kapanış sahnesi ve son cümle değişir).
+
+Profil: biyografi bağlantısı omvila.com.tr (Yakında sayfası, "Haber al" formu); öne çıkan hikâyeler "Omvila nedir", "Soru-cevap", "Kimin için" yayında; `logo` sabitli. Mevcut gönderiler silinmez; sıfırdan başlamak istenirse Instagram'ın "Arşivle" seçeneği kullanılır (geri alınabilir).
 
 ## 1. Kalıp
 
@@ -44,7 +51,8 @@ Sabitler:
 - **Ekranlar:** gerçek ürün ekranı, demo verisiyle, 3 kat çözünürlükte (bkz. § 4). Tasarım PNG'si ya da sitedeki küçük kopya kullanılmaz.
 - **Kapak ve ızgara:** profil ızgarası videonun ortadaki 1080×1440'ını gösterir (y 240–1680). İlk kare gönderilerle aynı düzendedir: sol üstte mercan büyük harfli etiket (ör. "KAPORA"), sağ üstte küçük yatay logo, y ≈ 340’ta (kırpımın üstünden ~100 px pay); başlık altında. Kapak karesi HTML'deki `<meta name="kapak" content="<sn>">` ile seçilir, `kaydet.mjs` onu `<ad>/kapak.png` olarak da yazar; Instagram'da kapak olarak bu görsel yüklenir.
 - **Metin kuralları:** "siz" hitabı; ünlem, emoji, "lütfen", "başarıyla", "kolayca", "sadece" yok. Uydurma sayı ("yüzde 40 daha az gelmeyen") ve müşteri yorumu yok; ekrandaki demo rakamları seslendirmede söylenmez.
-- **Söz verme sınırları:** kapora doğrudan işletmenin hesabına; WhatsApp (kanal canlıda çalışana kadar), salon keşfi ve kartla abonelik ödemesi anılmaz; "güzellik sektörü" diye daraltılmaz.
+- **Söz verme sınırları:** kapora doğrudan işletmenin hesabına; WhatsApp (kanal canlıda çalışana kadar), salon keşfi, kartla abonelik ödemesi ve fiyat anılmaz; "güzellik sektörü" diye daraltılmaz. Hediye çekinde geçerlilik süresi, süresi dolan bakiye ve iade anılmaz; bunlar hukuk teyidini (H-06) bekliyor. Kontör ürünün her yerinde "mesaj kontörü"dür (bir mesaj bir kontör; T-176), "SMS kontörü" denmez.
+- **Kapsam dışı vaat yok:** OMVILA tekrar randevu ve sadakat için müşteriye mesaj göndermez (kampanya iletisi, İYS); ürün yalnız salonda satılır, online satış yok. Seslendirme "hatırlatır", "haber verir" gibi bir mesajı ima etmez.
 
 ## 2. Seri
 
@@ -56,16 +64,20 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 2 | `hatirlatma` | Müşteri randevuyu unuttu | 1 gün ve 2 saat önce SMS kendiliğinden gider; uygulaması olana bildirim | SMS ve kilit ekranı bildirimi çizildi (metinler `bildirimler.md` şablonlarından, kilit ekranı `PushMusteri` düzeninde) | Hazır (seslendirmeli) |
 | 3 | `bekleme` | İptal geldi, saat boş kalacak | Saat bekleme listesindekine teklif edilir, 15 dk onun için tutulur | Rezervasyon `BeklemeTeklif` (panel listesi şeritli ve küçük kaldığı için salon tarafı kartla anlatıldı) | Hazır (seslendirmeli) |
 | 4 | `gece-randevu` | Saat 23:40, telefonunuz sessizde | Müşteri bağlantınızdan üye olmadan randevu alır; sabah takvimde görürsünüz | Rezervasyon `Saat` (gün şeridi kırpıldı), `Basari`; sabah takvimi çizildi (panel `Main` görüntüsünde başka tarih ve şeritler var) | Hazır (seslendirmeli) |
-| 5 | `baglanti-qr` | Instagram'dan "fiyat ne, yer var mı" mesajları | Profildeki bağlantı ve tezgâhtaki QR kart randevu alır | Panel QR kartı (`qr-kart.e2e`), rezervasyon salon sayfası | Metin |
-| 6 | `kapida-sira` | Randevusuz gelen müşteri ne kadar bekleyecek | Kapıda sıra: kim bekliyor, tahmini süre; sırası gelince randevuya çevir | Panel `KapidaSira` | Metin |
-| 7 | `gelmedi` | 15 dakika geçti, müşteri yok | Randevu kendiliğinden "Gelmedi" olur; geldiyse geri alınır; iki kez gelmeyen riskli sayılır | Panel `Main`, müşteri kartı | Metin |
-| 8 | `kasa` | Gün bitti, kasa tuttu mu | Tamamla ve ödeme al; günün tahsilatları; günü kapat | Panel `OdemeAl`, `Kasa` | Metin |
-| 9 | `prim` | Ay sonu prim hesabı | Prim kendiliğinden hesaplanır; personel kendi primini görür | Panel `Raporlar`, işletme uygulaması Primim | Metin |
-| 10 | `paket` | 10 seanslık paketin kaçı kaldı | Paket satılır, seans her randevuda düşer, müşteri kalanını görür | Panel `PaketSat`, müşteri kartı paketler | Metin |
-| 11 | `gecis` | Eski programdan geçmek gözünüzü korkutuyor | Müşteri listesi CSV ile gelir, aynı kişiler birleşir; veri size aittir | Panel `MusteriIceAktar`, `Musteriler` | Metin |
-| 12 | `deneme` | Kart bilgisi istemeyen deneme var mı | 14 gün ücretsiz, kart gerekmez, 200 SMS kontörü hediye | Panel `Kayit`, `KayitKurulum` | Metin |
+| 5 | `baglanti-qr` | Instagram'dan "fiyat ne, yer var mı" mesajları | Bağlantı hikâye görseliyle paylaşılır, QR kart tezgâhta durur; müşteri boş saati kendisi seçer | İşletme `RezervasyonSayfasi`, QR kartı ve hikâye görseli (adres r.omvila.com.tr ile geçici çizildi), rezervasyon `Saat` (gece-randevu ile aynı kırpma) | Hazır: seslendirme ve altında efektler, 13,2 sn |
+| 6 | `kapida-sira` | Randevusuz gelen müşteri ne kadar bekleyecek | Kapıda sıra: kim bekliyor, tahmini süre; sırası gelince randevuya çevir | İşletme `Sira`, `SiraEkle` (yalnız panel kısmı, Sıra'nın üstüne kayar) | Hazır: seslendirme ve altında efektler, 13,2 sn |
+| 7 | `gelmedi` | 15 dakika geçti, müşteri yok | Randevu kendiliğinden "Gelmedi" olur; geldiyse geri alınır; iki kez gelmeyen riskli sayılır | İşletme randevu ayrıntısı (Gelmedi), "Gelmedi işaretini geri al" paneli, müşteri kartı ("2 kez gelmedi"); üçü bu video için geçici golden testiyle çizildi, testler depoya girmedi. Kapora çipinde "Kapora ayarı sizde" | Hazır: seslendirme ve altında efektler, 14,9 sn |
+| 8 | `kasa` | Gün bitti, kasa tuttu mu | Tamamla ve ödeme al; günün tahsilatları; günü kapat | İşletme `OdemeAl` ve `GunKapat` (yalnız alttan açılan panel, `BugunSahip` ve `Kasa`nın üstüne kayar), `Kasa` | Hazır: seslendirme ve altında efektler, 12,6 sn |
+| 9 | `prim` | Ay sonu prim hesabı | Prim kendiliğinden hesaplanır; personel kendi primini görür | İşletme `Raporlar` (Personel ve prim satırları), personelin `Primim` ekranı | Hazır: seslendirme ve altında efektler, 13 sn |
+| 10 | `paket` | 10 seanslık paketin kaçı kaldı | Paket satılır, seans her randevuda düşer, müşteri kalanını görür | İşletme `PaketSat`, `MusteriKartiPaketler` (seansın düşmesi ekranın üstüne çizilir: 3/5 → 2/5), müşteri `Paketlerim` | Hazır: seslendirme ve altında efektler, 12,3 sn |
+| 11 | `gecis` | Eski programdan geçmek gözünüzü korkutuyor | Müşteri listesi CSV ile gelir, aynı kişiler birleşir; veri size aittir | Panel `MusteriIceAktar`, `Musteriler` (e2e, 2x; deneme ve kontör şeritleri kırpıldı), dizüstü çerçevesi | Hazır: seslendirme ve altında efektler, 13,3 sn |
+| 12 | `deneme` | Kart bilgisi istemeyen deneme var mı | 14 gün ücretsiz, kart gerekmez, 200 mesaj kontörü hediye | İşletme `Kayit` ("Ücretsiz deneme, kart gerekmez" satırı); kart ve kontör hediyesi çizim (kontör ekranı WhatsApp'ı andığı, abonelik ekranında tutar ve IBAN olduğu için kullanılmaz) | Hazır: seslendirme ve altında efektler, 11,5 sn |
+| 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
+
 
 "Metin": seslendirme taslağı aşağıda, ürün sahibinin onayını bekliyor.
+
+Ekranlar mümkün olduğunca OMVILA İşletme'den alınır: Dilim 10 ile salon işleri telefonda da yapılıyor ve videodaki telefon çerçevesine panel tablosundan iyi oturuyor. Panel ekranında deneme ve kontör şeritleri, tablolarda okunmayan yazı kalır (bkz. § 4).
 
 ## 3. Seslendirme taslakları
 
@@ -115,7 +127,8 @@ Randevu orada.
 [warm] "Yarına yer var mı?"
 Gün boyu aynı mesaj.
 
-[confident] Bağlantınızı profilinize ekleyin… QR kartı tezgâha koyun.
+[confident] Rezervasyon bağlantınızı… hikâyenizde paylaşın.
+Karekod kartını tezgâha koyun.
 
 [cheerful] Müşteri boş saati kendisi seçer.
 
@@ -152,7 +165,7 @@ Geç geldiyse geri alırsınız.
 [warm] Gün bitti.
 Kasa tuttu mu?
 
-[confident] Randevuyu tamamlarken ödemeyi alırsınız.
+[confident] Randevu biterken ödemeyi yazın.
 Nakit, kart, havale… hepsi tek listede.
 
 [cheerful] Günü kapatın… rakamlar hazır.
@@ -205,16 +218,91 @@ Gerek yok.
 [confident] Telefon numaranızla kaydolun.
 On dört gün ücretsiz.
 
-[cheerful] İki yüz SMS kontörü de… bizden.
+[cheerful] İki yüz mesaj kontörü de… bizden.
 
 [warm] Omvila. Bugün başlayın.
+```
+
+### Yeni lansman öncesi videolar (§ 0, 8–12)
+
+Kapanış "Omvila. Yakında."; açılıştan sonra çıkarsa "Omvila. On dört gün ücretsiz deneyin."
+
+**8 · telefondan**
+```
+[warm] Salonda bilgisayar yok mu?
+Gerek yok.
+
+[confident] Telefon numaranızla kaydolun.
+Saatler, hizmetler, ekibiniz… hepsi telefondan kurulur.
+
+[cheerful] Kasa, paket, stok… cebinizde.
+
+[warm] Omvila. Yakında.
+```
+
+**9 · tekrar-randevu**
+```
+[warm] Her ay gelen müşteriniz…
+bu ay hiç uğramadı mı?
+
+[confident] Omvila, her müşterinin ne sıklıkla geldiğini bilir.
+Zamanı geçeni listeler.
+
+[cheerful] Siz arayın… arandı diye işaretleyin.
+
+[warm] Omvila. Yakında.
+```
+
+**10 · sadakat**
+```
+[warm] Kâğıt damga kartı…
+yine kayboldu mu?
+
+[confident] Her tamamlanan randevuda… damga kendiliğinden eklenir.
+
+[cheerful] Hedefe ulaşınca hediye hizmet hazır.
+Müşteriniz kartını telefonundan görür.
+
+[warm] Omvila. Yakında.
+```
+
+**11 · urun-stok**
+```
+[warm] Raftaki şampuandan…
+kaç tane kaldı?
+
+[confident] Ürünü kasaya yazın… stoktan kendiliğinden düşer.
+
+[cheerful] Azalan ürün… listede işaretlenir.
+
+[warm] Omvila. Yakında.
+```
+
+**12 · hediye-ceki**
+```
+[warm] Müşteriniz hediye almak istiyor.
+Salonunuzdan bir çek olsa?
+
+[confident] Hediye çekini salonda satın… kodunu müşteriye verin.
+
+[cheerful] Kod randevuda girilir… tutar hesaptan düşer.
+
+[warm] Omvila. Yakında.
 ```
 
 Notlar:
 
 - **7 · gelmedi:** "iki kez gelmeyenden kapora" yalnız işletme kaporayı "riskli müşterilerden" seçtiyse doğrudur (varsayılan). Ekranda "isterseniz" alt yazısı gösterilir.
 - **8 · kasa:** "kart" burada salonun kendi POS'uyla aldığı ödemenin kaydıdır; OMVILA kartla ödeme almaz. Seslendirme "kartla ödeme alın" demez.
-- **12 · deneme:** 200 kontör, SMS sağlayıcısı (T-03) ve kontör fiyatı kesinleşince yeniden doğrulanır.
+- **12 · deneme:** 200 kontör deneme hediyesidir (`TrialCredits`, S-14). SMS sağlayıcısı kesinleşti (T-03, Mutlucell); kontör hem WhatsApp hem SMS mesajında kullanıldığı için seslendirme "mesaj kontörü" der.
+- **5 · baglanti-qr:** hikâye görseli ve QR kartı OMVILA İşletme › Rezervasyon sayfasından paylaşılır (C5).
+- **8 · telefondan:** kayıt, kurulum, kasa, paket ve ürün işleri İşletme'de var (Dilim 10, 11). CSV, birleştirme, Google Takvim ve ikinci şube webde kalır; seslendirme "her şey telefonda" demez.
+- **9 · tekrar-randevu:** olağan aralık en az 3 ziyaretten hesaplanır, aralığın 1,5 katı geçince liste gelir (`RebookMinVisits`, `RebookOverdueFactor`). OMVILA müşteriye mesaj göndermez; salon arar. Liste Personel rolünde görünmez.
+- **10 · sadakat:** hedef ve hediye hizmeti salon seçer (2–50 randevu); demo verisinde 10 randevuda bir Fön. Seslendirme sayı söylemez. İlerleme bildirimle gitmez; müşteri rezervasyon sayfasındaki Randevum'da ve müşteri uygulamasındaki Paketlerim'de görür.
+- **11 · urun-stok:** ekranlar İşletme `Urunler`, `UrunSat`, `OdemeAlUrun`. Satış yalnız salonda; stok eksiye düşebilir, azalan ürün için bildirim yok ("listede işaretlenir" bu yüzden).
+- **12 · hediye-ceki:** ekranlar İşletme `HediyeCekleri`, `HediyeCekiSat`, `OdemeAlHediyeCeki`. Çek yalnız salonda satılır ve kullanılır; parayı salon kendi kasasına alır, OMVILA aracılık etmez. Kod SMS ya da e-postayla gitmez, salon müşteriye kendisi verir ("kodunu müşteriye verin"). Geçerlilik süresi, kısmi kullanım, süresi dolan bakiye ve iade seslendirmede ve ekranda anılmaz (H-06 açık); ekran görüntüsünde son kullanma günü görünüyorsa kırpılır.
+- **13 · whatsapp:** metin, canlıdaki kanal sırası ve onaylı şablonlar kesinleşince yazılır (T-176, T-177). O zamana kadar hiçbir videoda WhatsApp anılmaz.
+
 
 ## 4. Üretim akışı (bir video)
 
@@ -227,9 +315,18 @@ Notlar:
    export default { ...base, use: { ...base.use, deviceScaleFactor: 3 } };
    ```
    Rezervasyon sayfası için Next.js geliştirme sunucusu `web/rezervasyon/AGENTS.md`'ye kendi bölümünü ekler; çekimden sonra `git checkout` ile geri alınır.
+   OMVILA İşletme ekranları ekran goldenlerinin sahte verisiyle (`test/helpers/fake_api.dart`, Kuaför Defne) 3 kat çizilir; simülatör ve giriş gerekmez. Geçici olarak (commit edilmez, iş bitince `git checkout` ile geri alınır):
+   - `mobile/isletme/test/flutter_test_config.dart`: `AlchemistConfig`'e `ciGoldensConfig: CiGoldensConfig(enabled: Platform.environment['OMVILA_REELS'] != '1')` (depodaki CI goldenleri değişmesin).
+   - `mobile/isletme/test/helpers/screen_golden.dart`: `OMVILA_REELS=1` iken `screenGoldenTest` yalnız açık temayı, `fileName: 'reels_$fileName'` adıyla, `SizedBox(1170×2532)` → `OverflowBox(390×844)` → `Transform.scale(3, topLeft)` içinde çizer (Transform ile çizim keskin kalır).
+   ```bash
+   cd mobile/isletme && OMVILA_PLATFORM_GOLDENS=1 OMVILA_REELS=1 fvm flutter test --update-goldens test/goldens_test.dart test/goldens_screens_test.dart test/goldens_products_test.dart test/goldens_owner_test.dart --name 'Kasa|Ürünler'
+   ```
+   - Rezervasyon adresi görünecekse `mobile/isletme/test/helpers/fixtures.dart`'taki `'url': 'https://omvila.com/kuafor-defne'` geçici olarak `https://r.omvila.com.tr/kuafor-defne` yapılır (sahte verideki adres gerçek alan adı değil).
+   Çıktı `test/goldens/macos/reels_<ad>.png` (1170×2532, gerçek yazı tipi); `<ad>/gorseller/isletme-<ad>@3x.png` olarak kopyalanıp silinir. Sahte veride tarih 25 Kasım 2026'dır; tarih satırı görüntü yukarı kaydırılarak gizlenir.
+   **Telefon çerçevesi:** `ortak/telefon.css` (gerçek oran: 54 pt durum çubuğu + 390×844 pt uygulama, kamera adası, yan tuşlar, düz gövde). Kullanımı dosyanın başında, örneği `telefondan/video.html`'de; koyu üst kenarlı ekranda `durum koyu`. Eski kesik çerçeve (yalnız ekranın üstü) yeni videolarda kullanılmaz.
 4. **Sahneler:** `<ad>/video.html`, `kapora/video.html`'den kopyalanır (varlık yolları `../../../../packages/…`). Cümle başları sesten ölçülür:
    ```bash
-   ffmpeg -i docs/pazarlama/reels/<ad>/ses.mp3 -af silencedetect=noise=-35dB:d=0.25 -f null - 2>&1 | grep silence_
+   ffmpeg -i docs/pazarlama/reels/<ad>/ses.mp3 -af silencedetect=noise=-38dB:d=0.12 -f null - 2>&1 | grep silence_
    ```
    Başlık satırları ve geçişler bu anlara (+0,3 sn ses gecikmesi) yerleştirilir.
 5. **Kayıt:** `node docs/pazarlama/reels/ortak/kaydet.mjs <ad> <süre_sn>`; klasördeki ses kendiliğinden eklenir.
@@ -246,6 +343,8 @@ Notlar:
 ### Açıklamalar (lansman öncesi)
 
 Lansman öncesi videolar deneme yerine Yakında sayfasındaki "Haber al" listesine yönlendirir. Kapak olarak klasördeki `kapak.png` yüklenir.
+
+WhatsApp canlıda açılınca hatırlatmalar önce WhatsApp'tan gider. O gün `hatirlatma` videosunun açıklamasındaki "SMS ile hatırlatır" cümlesi "mesajla hatırlatır" diye düzenlenir; video silinmez.
 
 **1 · logo** (profilde sabitlenir)
 ```
@@ -308,6 +407,159 @@ Unutulan randevu boş kalan bir saat demek. OMVILA randevudan 1 gün ve 2 saat �
 Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
 
 #randevuhatırlatma #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**8 · telefondan**
+```
+Salonda bilgisayar olmasa da olur. OMVILA İşletme'de telefon numaranızla kaydolur; saatleri, hizmetleri ve ekibinizi telefondan kurarsınız. Kasa, paket ve stok da cebinizde.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#salonyönetimi #salonuygulaması #randevu #onlinerandevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**9 · tekrar-randevu**
+```
+Her ay gelen müşteriniz bu ay uğramadıysa OMVILA bunu fark eder. Her müşterinin ne sıklıkla geldiğini bilir, zamanı geçeni Müşteriler › Tekrar zamanı listesinde gösterir. Siz arar, "Arandı" diye işaretlersiniz; OMVILA müşterinize mesaj göndermez.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#salonyönetimi #müşteritakibi #randevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**10 · sadakat**
+```
+Kâğıt damga kartı kaybolur, OMVILA'daki kaybolmaz. Her tamamlanan randevuda damga kendiliğinden eklenir; hedefe ulaşınca hediye hizmet kasada hazır olur. Hedefi ve hediyeyi siz seçersiniz. Müşteriniz kartını OMVILA uygulamasında görür.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#salonyönetimi #sadakatkartı #müşterisadakati #kuaför #berber #güzelliksalonu #omvila
+```
+
+**11 · urun-stok**
+```
+Raftaki ürünü de OMVILA'da tutun. Ürünü Tamamla ve ödeme al'da kaleme yazarsınız ya da randevusuz satarsınız; stoktan kendiliğinden düşer. Azalan ve tükenen ürün Ürünler listesinde işaretlenir. Satış salonda yapılır.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#salonyönetimi #stoktakibi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**12 · hediye-ceki**
+```
+Hediye almak isteyen müşteriniz salonunuzdan alsın. Hediye çekini salonda satarsınız, kodunu müşterinize siz verirsiniz. Kod randevunun ödemesinde girilir, tutar ödemeden düşer. Çek salonda satılır ve salonda kullanılır.
+
+Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profilde).
+
+#salonyönetimi #hediyeçeki #kuaför #berber #güzelliksalonu #omvila
+```
+
+### Açılış sonrası takvim
+
+Açılış tarihi kesinleşmediği için takvim açılış gününe (A) göre yazıldı; tarih belli olunca günler takvime oturtulur. Haftada iki video (§ 5), aralar üç ve dört gün. Sıra ürün sahibinin seçtiği gibi: önce duyuru ve deneme, sonra her gün kullanılan işler (kasa, paket, gelmedi, sıra), en sonda geçişi kolaylaştıranlar.
+
+| Gün | Video | Aynı gün |
+|---|---|---|
+| A | `yayinda` | Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "14 gün ücretsiz deneyin" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
+| A+3 | `deneme` | Hikâyede video ve bağlantı çıkartması |
+| A+7 | `kasa` | Hikâyede video |
+| A+10 | `paket` | Hikâyede video |
+| A+14 | `gelmedi` | Hikâyede video |
+| A+17 | `kapida-sira` | Hikâyede video |
+| A+21 | `prim` | Hikâyede video |
+| A+24 | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
+| A+28 | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
+
+Paylaşmadan önce her seferinde:
+
+- Kapak olarak klasördeki `kapak.png` yüklenir; açıklama aşağıdan aynen kopyalanır.
+- Açılışa kadar paylaşılmamış bir lansman öncesi video (§ 0, 8–12) varsa bu sıranın arasına girer; kapanışı "On dört gün ücretsiz deneyin" ile yeniden kaydedilir ve açıklamasındaki "Haber al" satırı "14 gün ücretsiz deneyin: omvila.com.tr" olur.
+- Mağaza uygulamaları (OMVILA İşletme ve müşteri uygulaması) mağazada değilse açıklamalara mağaza adı ve indirme bağlantısı eklenmez; açıklamalar bu yüzden mağaza anmaz.
+- WhatsApp kanalı canlıda açılmadan hiçbir açıklama WhatsApp anmaz.
+
+### Açıklamalar (açılış sonrası)
+
+Kalıp: dert, çözüm, "14 gün ücretsiz deneyin: omvila.com.tr" (bağlantı profilde). Fiyat, WhatsApp ve uydurma sayı yok; videodaki demo rakamları açıklamada tekrarlanmaz. "Kart" geçen yerde kastedilen salonun kendi POS cihazıdır; OMVILA ödeme almaz.
+
+**A · yayinda** (profilde sabitlenir)
+```
+OMVILA artık yayında. Online randevu, takvim, kapora, kasa ve müşterileriniz tek yerde.
+
+14 gün ücretsiz deneyin, kart bilgisi gerekmez: omvila.com.tr (bağlantı profilde).
+
+#omvila #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #spa
+```
+
+**A+3 · deneme**
+```
+Denemek için kart bilgisi vermeniz gerekmez. Telefon numaranızla kaydolursunuz; 14 gün ücretsiz kullanırsınız ve 200 mesaj kontörü hediye.
+
+Bugün başlayın: omvila.com.tr (bağlantı profilde).
+
+#omvila #ücretsizdeneme #salonyönetimi #randevu #kuaför #berber #güzelliksalonu #diyetisyen
+```
+
+**A+7 · kasa**
+```
+Gün bitti, kasa tuttu mu? Randevu biterken ödemeyi yazarsınız: nakit, kendi POS cihazınızdan kart ya da havale. Gün sonunda tahsilatlar tek ekranda, günü kapatırken sayımla karşılaştırırsınız.
+
+OMVILA ödemeye aracılık etmez, komisyon almaz. 14 gün ücretsiz deneyin: omvila.com.tr
+
+#kasatakibi #salonyönetimi #randevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+10 · paket**
+```
+Paketin kaçıncı seansındaydık? Paketi OMVILA'da satarsınız; her tamamlanan randevuda seans kendiliğinden düşer. Kalanı siz de müşteriniz de görür.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#seanspaketi #salonyönetimi #randevu #güzelliksalonu #spa #kuaför #omvila
+```
+
+**A+14 · gelmedi**
+```
+Randevu saatinden 15 dakika geçti, müşteri yok. Randevu kendiliğinden "Gelmedi" olur; geç geldiyse aynı gün geri alırsınız. İki kez gelmeyen müşteri işaretlenir, bir sonraki randevusunda kapora isteyip istemeyeceğinize siz karar verirsiniz.
+
+Süreyi ve sınırı ayarlardan değiştirebilirsiniz. 14 gün ücretsiz deneyin: omvila.com.tr
+
+#gelmeyenmüşteri #kapora #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+17 · kapida-sira**
+```
+Randevusuz gelen müşteri ne kadar bekleyecek? Kapıdan geleni sıraya eklersiniz; kim bekliyor ve tahmini süre görünür. Sırası gelince randevuya çevirirsiniz, takvime de işlenir.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#berber #kuaför #randevusuz #salonyönetimi #randevu #omvila
+```
+
+**A+21 · prim**
+```
+Ay sonu prim hesabı kâğıtta bitmesin. Randevu tamamlandıkça her personelin primi kendiliğinden hesaplanır; siz raporda görürsünüz, ekibiniz kendi primini kendi telefonunda.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#personelprimi #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+24 · baglanti-qr**
+```
+"Yarına yer var mı?" sorusuna gün boyu cevap yetiştirmeyin. Rezervasyon bağlantınızı hikâye görseliyle paylaşın, QR kartı tezgâha koyun; müşteriniz üye olmadan boş saati kendisi seçer.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#onlinerandevu #randevual #qrkod #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+28 · gecis**
+```
+Eski programdan geçmek gözünüzü korkutmasın. Müşteri listenizi CSV dosyasıyla panelden içe aktarırsınız; aynı numaralı kayıtlar birleşir, mevcut notlar korunur. Müşterileriniz size aittir, istediğiniz an dışa aktarırsınız.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#salonyönetimi #müşterilistesi #randevu #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş

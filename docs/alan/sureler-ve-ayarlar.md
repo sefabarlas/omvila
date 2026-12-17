@@ -136,6 +136,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `NotificationMaxAttempts` | 5 | Platform | Üstel geri çekilme: 30 sn, 2 dk, 10 dk, 30 dk, 2 sa | |
 | `WhatsAppStatusWindowHours` | 24 | Platform | WhatsApp mesajının teslim durumu gönderimden sonra bu süre boyunca sorgulanır (`PollWhatsAppDeliveries`, `Notifications:WhatsAppStatusIntervalSeconds` 20); süre dolunca durum bilinmiyor kalır (T-176) | |
 | `OtpSmsAfterUndeliveredWhatsAppHours` | 24 | Platform | Doğrulama kodu WhatsApp'tan teslim edilemezse (`failed`) kişinin bu süre içinde istediği sonraki kod, SMS açıkken WhatsApp denenmeden SMS'ten gider; süre geçince yeniden WhatsApp denenir (`DispatchNotifications`; T-176 (10), T-177) | |
+| `WhatsApp:Providers:verimor:MaxRequestsPerMinute` | 55 | Platform (appsettings, ortamdan değişir) | Verimor WhatsApp API'sine dakikada en çok istek; gönderim ve teslim sorgusu ortak (Verimor sınırı IP başına 60). Sınıra takılan mesaj SMS'e düşmez, deneme sayılmadan 1 dakika sonra yeniden denenir; doğrulama kodu SMS açıksa SMS'ten gider (`WhatsAppRequestBudget`, `DispatchNotifications`; T-177) | |
 | `SmsStatusWindowHours` | 48 | Platform | Teslim raporunu sorguyla veren SMS sağlayıcısında (Mutlucell) teslim durumu gönderimden sonra bu süre boyunca sorgulanır (`PollSmsDeliveries`, `Notifications:SmsStatusIntervalSeconds` 900: Mutlucell en fazla 15 dakikada bir sorgu ister); Mutlucell kapalı telefonu 24 saat dener; süre dolunca durum bilinmiyor kalır (T-03) | |
 | `DefaultSmsSender` | `OMVILA` | Platform | Salona özel ad onaylanana kadar | |
 
@@ -183,7 +184,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `DevSmsLogRetentionDays` | 30 | Platform | Sahte SMS günlüğü (`infra.dev_sms_log`, yalnız test ortamları) 30 gün sonra silinir (T-169) | |
 | `WalkInTicketRetentionDays` | 30 | Platform | Müşteri kartına bağlanmamış kapıda sıra bileti (ad, telefon) sıra gününden 30 gün sonra silinir; karta bağlı bilet kartla anonimleşir (T-169) | |
 | `Retention:PurgeIntervalMinutes` | 1440 | appsettings | `PurgeExpiredRecords` çalışma aralığı (günlük) | |
-| `PrivacyNoticeVersion` | `2026-12-12` | Platform | OMVILA'nın kendi aydınlatma metni (salon sahibi kaydı; tanıtım sitesi `kvkk.json` ve panel `config.ts` ile aynı, `scripts/check_legal_versions.py`) | |
+| `PrivacyNoticeVersion` | `2026-12-17` | Platform | OMVILA'nın kendi aydınlatma metni (salon sahibi kaydı; tanıtım sitesi `kvkk.json` ve panel `config.ts` ile aynı, `scripts/check_legal_versions.py`) | |
 | `StandardPrivacyNoticeVersion` | `2026-12-12` | Platform / Brand | Salon adına "OMVILA standart aydınlatma metni" (`StandardPrivacyNotice`); salonun kendi metninde sürüm `salon-` + son güncelleme. 2026-12-08: Google Takvim (ABD) eklendi (T-169) | |
 | `TermsOfUseVersion` | `2026-12-03` | Platform | Kayıtta kabul edilen kullanım koşulları sürümü; zaman ve IP ile `terms_acceptances`'a yazılır. Tanıtım sitesindeki metnin (`web/tanitim/content/kullanim-kosullari.json`) sürümüyle aynı olmalı (`scripts/check_legal_versions.py`, T-156) | |
 | `PrivacyNoticeMode` | `Standard` | Brand (`Standard`, `Custom`) | "Kendi metnimi kullan"; `Custom` iken salonun metni (`CustomPrivacyNoticeText`, en fazla 20.000 karakter) gösterilir (`manageUpdatePrivacySettings`) | |

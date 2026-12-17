@@ -37,6 +37,17 @@ const seek = (page, ms) =>
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+// Animasyonlar yüklenirken hiç oynamasın: oynayıp duraklatılan bir animasyonun eski hâli, kendi gecikmesi
+// dolana kadar ekranda kalabiliyor (Chrome; ilk karelerde yarım çizilmiş öğe). Kareler aşağıda tek tek sarılır.
+await page.addInitScript(() => {
+  const ekle = () => {
+    const stil = document.createElement('style');
+    stil.textContent = '*, *::before, *::after { animation-play-state: paused !important; }';
+    document.documentElement.appendChild(stil);
+  };
+  if (document.documentElement) ekle();
+  else new MutationObserver((_, g) => { if (document.documentElement) { g.disconnect(); ekle(); } }).observe(document, { childList: true });
+});
 await page.goto(`file://${join(klasor, 'video.html')}`);
 await page.evaluate(() => document.fonts.ready);
 await page.waitForLoadState('networkidle');
@@ -46,6 +57,9 @@ const kapakSn = await meta('kapak');
 const gecikme = (await meta('ses-gecikme')) || 0;
 
 const toplam = Math.round(sure * fps);
+// Yükleme sırasında animasyonlar gerçek zamanda ilerler; ilk kare bu kaymayı taşımasın diye başa sarılıp iki kare beklenir.
+await seek(page, 0);
+await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 for (let i = 0; i < toplam; i++) {
   await seek(page, (i * 1000) / fps);
   await page.screenshot({ path: join(kareler, `${String(i).padStart(4, '0')}.png`) });

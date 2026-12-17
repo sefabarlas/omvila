@@ -62,6 +62,7 @@ import { compactWhen, countLabel, longWhen, summarize, totalLabel } from './summ
 import { useDays } from './use-days';
 import { useRemote } from './use-remote';
 import styles from './BookingFlow.module.css';
+import { branchAddress } from '@/lib/address';
 
 // Hizmet adımı ilk boyamada gerekir; diğer adımlar ayrı parçalar halinde, katalog gelince arka planda yüklenir
 // (salon sayfasının JS bütçesi, T-55/T-56).
@@ -344,7 +345,10 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
       ? (catalog.staff.find((member) => member.id === selection.staff[0])?.displayName ?? null)
       : null;
 
-  const place = branch ? `${brand.name} · ${branch.addressLine}, ${branch.district}` : brand.name;
+  const placeAddress = branch
+    ? branchAddress({ addressLine: branch.addressLine, district: branch.district })
+    : null;
+  const place = placeAddress ? `${brand.name} · ${placeAddress}` : brand.name;
   // Kapora ipucu (bilgi amaçlı); kesin kapora oluşturma yanıtında, müşteriye göre (sureler-ve-ayarlar.md § Kapora).
   // Paketten düşülen kalemde kapora yok (KK8, publicCreateAppointment usePackageItems).
   const depositHintFor = (packaged: readonly string[] = []) =>
@@ -726,11 +730,7 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             category={salonCategory(brand, shownStep === 'branch')}
             rating={brand.rating ?? null}
             openStatus={branch ? branchOpenStatus(branch, clock) : null}
-            address={
-              branch
-                ? `${branch.addressLine}, ${branch.district} · ${branch.city}`
-                : `${String(brand.branches.length)} şube`
-            }
+            address={branch ? branchAddress(branch) : `${String(brand.branches.length)} şube`}
           />
           <SalonGallery photos={brand.gallery ?? []} />
         </div>
