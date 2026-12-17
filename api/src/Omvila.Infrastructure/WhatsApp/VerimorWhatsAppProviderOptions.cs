@@ -10,5 +10,11 @@ public sealed class VerimorWhatsAppProviderOptions
 
     public string ApiKey { get; set; } = string.Empty;
 
-    internal bool IsValid() => !string.IsNullOrWhiteSpace(ApiKey);
+    /// <summary>
+    /// Dakikada en çok istek (gönderim ve teslim sorgusu birlikte; sureler-ve-ayarlar.md). Verimor'un sınırı IP başına 60'tır;
+    /// payı saat kayması ve elle yapılan istekler içindir. Verimor sınırı yükseltirse yalnız bu değer değişir.
+    /// </summary>
+    public int MaxRequestsPerMinute { get; set; } = 55;
+
+    internal bool IsValid() => !string.IsNullOrWhiteSpace(ApiKey) && MaxRequestsPerMinute > 0;
 }

@@ -208,6 +208,16 @@ internal sealed class NotificationMessage
         ScheduleRetryOrFail(reason, now, backoff, maxAttempts, permanent);
     }
 
+    /// <summary>
+    /// Sağlayıcının istek sınırına takıldı (T-177): mesaj gitmedi, deneme sayılmaz; <paramref name="until"/> anında aynı planla
+    /// yeniden denenir.
+    /// </summary>
+    public void Postpone(Instant until)
+    {
+        EnsurePending();
+        ScheduledUtc = until;
+    }
+
     /// <summary>Teslim raporu "teslim edildi": Sent satırda ilk raporda true; tekrar gelen veya geç kalan rapor false.</summary>
     public bool MarkDelivered(Instant now)
     {
