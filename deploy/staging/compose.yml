@@ -25,6 +25,8 @@ x-api-env: &api-env
   # Boş yazılırsa WhatsApp kapanır ve mesajlar doğrudan SMS'e gider (gerçek SMS denemesi).
   WhatsApp__Provider: ${WHATSAPP_PROVIDER-Fake}
   WhatsApp__Providers__verimor__ApiKey: ${WHATSAPP_VERIMOR_API_KEY:-}
+  # Deneme (T-177): doluysa WhatsApp yalnız bu numaralara (virgülle, E.164) gider, diğerleri SMS alır.
+  WhatsApp__AllowedRecipients: ${WHATSAPP_ALLOWED_RECIPIENTS:-}
   # /dev/sms yalnız SMS günlüğünün korumalı adresinden (Caddy özgün Host'u iletir); diğer Host'lar 404 (ek savunma).
   Sms__DevLog__AllowedHost: ${SMS_HOST:-sms.test.omvila.com.tr}
   # Push: varsayılan sahte; PUSH_PROVIDER=Fcm ile gerçek FCM (hizmet hesabı yalnız staging.env'de, T-134).
@@ -37,6 +39,8 @@ x-api-env: &api-env
   Auth__SigningKeys__0__Kid: ${AUTH_SIGNING_KEY_ID:?AUTH_SIGNING_KEY_ID}
   Auth__SigningKeys__0__PrivateKeyPem: ${AUTH_SIGNING_KEY_PEM:?AUTH_SIGNING_KEY_PEM}
   Auth__Otp__HmacKey: ${AUTH_OTP_HMAC_KEY:?AUTH_OTP_HMAC_KEY}
+  Auth__Otp__ReviewPhones: ${AUTH_OTP_REVIEW_PHONES:-}
+  Auth__Otp__ReviewCode: ${AUTH_OTP_REVIEW_CODE:-}
   Tenancy__IbanEncryptionKey: ${TENANCY_IBAN_KEY:?TENANCY_IBAN_KEY}
   Customers__DataExport__LinkSigningKey: ${DATA_EXPORT_LINK_KEY:?DATA_EXPORT_LINK_KEY}
   Customers__DataExport__DownloadBaseUrl: https://${API_HOST:-api.test.omvila.com.tr}/

@@ -14,7 +14,7 @@ internal sealed class IdentitySecretsValidator(IHostEnvironment? environment = n
         environment is null ? ValidateOptionsResult.Success : Result(IdentitySecrets.SigningKeysError(options, environment));
 
     public ValidateOptionsResult Validate(string? name, OtpOptions options) =>
-        environment is null ? ValidateOptionsResult.Success : Result(IdentitySecrets.OtpKeyError(options, environment));
+        Result(IdentitySecrets.OtpReviewError(options) ?? (environment is null ? null : IdentitySecrets.OtpKeyError(options, environment)));
 
     private static ValidateOptionsResult Result(string? error) =>
         error is null ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(error);

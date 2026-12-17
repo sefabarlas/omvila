@@ -35,7 +35,7 @@ dependencies:
   # tarayıcı uygulamasına çıkmaz.
   # Material bileşenleri: Flutter 3.50'de package:flutter/material.dart kullanımdan kalktı, yerine ayrı
   # material_ui paketi (go_router 18.2 ve alchemist 0.15 de buna geçti).
-  material_ui: ^1.11.1
+  material_ui: ^1.13.0
   mobile_scanner: ^7.0.0
   omvila_api:
     path: ../../packages/api-client-dart

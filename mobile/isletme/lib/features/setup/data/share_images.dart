@@ -51,12 +51,10 @@ String qrCardFileName(String url) => '${bookingSlug(url)}-qr-kart.png';
 /// "kuafor-defne-hikaye.png"
 String storyFileName(String url) => '${bookingSlug(url)}-hikaye.png';
 
-/// QR modülleri (hata düzeltme M: masa kartı kirlenebilir; sessiz bölgeyi
-/// kartın beyaz kutusu sağlar).
+/// QR modülleri (hata düzeltme M, paketin varsayılanı `medium`: masa kartı
+/// kirlenebilir; sessiz bölgeyi kartın beyaz kutusu sağlar).
 List<List<bool>> qrModules(String url) {
-  final image = QrImage(
-    QrCode.fromData(data: url, errorCorrectLevel: QrErrorCorrectLevel.M),
-  );
+  final image = QrImage(QrCode(payload: QrPayload.fromString(url)));
   final n = image.moduleCount;
   return [
     for (var y = 0; y < n; y++)
