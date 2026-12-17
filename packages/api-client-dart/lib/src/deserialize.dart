@@ -82,6 +82,7 @@ import 'package:omvila_api/src/model/branch_service_price.dart';
 import 'package:omvila_api/src/model/branch_update.dart';
 import 'package:omvila_api/src/model/brand.dart';
 import 'package:omvila_api/src/model/brand_closure_request.dart';
+import 'package:omvila_api/src/model/brand_closure_terms.dart';
 import 'package:omvila_api/src/model/brand_gallery_order.dart';
 import 'package:omvila_api/src/model/brand_settings.dart';
 import 'package:omvila_api/src/model/brand_update.dart';
@@ -614,6 +615,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
         case 'BrandClosureRequestStatus':
           
           
+        case 'BrandClosureTerms':
+          return BrandClosureTerms.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandGalleryOrder':
           return BrandGalleryOrder.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandSettings':

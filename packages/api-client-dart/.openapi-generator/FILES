@@ -136,6 +136,7 @@ lib/src/model/branch_update.dart
 lib/src/model/brand.dart
 lib/src/model/brand_closure_request.dart
 lib/src/model/brand_closure_request_status.dart
+lib/src/model/brand_closure_terms.dart
 lib/src/model/brand_gallery_order.dart
 lib/src/model/brand_settings.dart
 lib/src/model/brand_update.dart

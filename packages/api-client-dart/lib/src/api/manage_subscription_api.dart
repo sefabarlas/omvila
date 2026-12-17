@@ -14,6 +14,7 @@ import 'package:dio/dio.dart';
 import 'dart:typed_data';
 import 'package:omvila_api/src/model/account_deletion_confirm.dart';
 import 'package:omvila_api/src/model/brand_closure_request.dart';
+import 'package:omvila_api/src/model/brand_closure_terms.dart';
 import 'package:omvila_api/src/model/credit_package_list.dart';
 import 'package:omvila_api/src/model/credit_purchase_instructions.dart';
 import 'package:omvila_api/src/model/credit_purchase_request.dart';
@@ -94,6 +95,82 @@ _responseData = rawData == null ? null : deserialize<BrandClosureRequest, BrandC
     }
 
     return Response<BrandClosureRequest>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// İşletmeyi kapatma koşulları (talepten önce)
+  /// İşletme uygulaması IsletmeKapat ekranı \&quot;Veriler 30 gün salt okunur kalır\&quot; satırındaki süreyi buradan okur (CancelledArchiveDays; sureler-ve-ayarlar.md). Talep olsun olmasın döner. İzin subscription.manage (yalnız işletme sahibi). 
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BrandClosureTerms] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BrandClosureTerms>> manageGetBrandClosureTerms({ 
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/closure-terms';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BrandClosureTerms? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<BrandClosureTerms, BrandClosureTerms>(rawData, 'BrandClosureTerms', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BrandClosureTerms>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

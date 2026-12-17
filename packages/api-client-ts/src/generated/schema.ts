@@ -2647,6 +2647,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/brand/closure-terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * İşletmeyi kapatma koşulları (talepten önce)
+         * @description İşletme uygulaması IsletmeKapat ekranı "Veriler 30 gün salt okunur kalır" satırındaki süreyi buradan okur (CancelledArchiveDays; sureler-ve-ayarlar.md).
+         *     Talep olsun olmasın döner. İzin subscription.manage (yalnız işletme sahibi).
+         */
+        get: operations["manageGetBrandClosureTerms"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand/closure-request": {
         parameters: {
             query?: never;
@@ -9848,6 +9869,11 @@ export interface components {
             requestedUtc: string;
             /** @description Bilginin gideceği işletme e-postası ("E-posta"); yoksa null */
             notifyEmail: string | null;
+            /** @description Kapatılınca verilerin salt okunur kaldığı gün sayısı (CancelledArchiveDays; "Veriler 30 gün salt okunur kalır") */
+            archiveAfterDays: number;
+        };
+        /** @description İşletmeyi kapatma koşulları (IsletmeKapat) */
+        BrandClosureTerms: {
             /** @description Kapatılınca verilerin salt okunur kaldığı gün sayısı (CancelledArchiveDays; "Veriler 30 gün salt okunur kalır") */
             archiveAfterDays: number;
         };
@@ -17429,6 +17455,33 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             409: components["responses"]["Conflict"];
             422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageGetBrandClosureTerms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kapatma koşulları */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "archiveAfterDays": 30
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BrandClosureTerms"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
         };
     };
     manageGetBrandClosureRequest: {
