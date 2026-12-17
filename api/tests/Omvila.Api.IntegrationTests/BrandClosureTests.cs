@@ -7,7 +7,7 @@ using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: R1 (magaza-yayini.md § 8; T-179), sözleşme manageGetBrandClosureRequest, manageRequestBrandClosure, adminListApprovalQueue
+// Kural: R1 (magaza-yayini.md § 8; T-179), sözleşme manageGetBrandClosureTerms, manageGetBrandClosureRequest, manageRequestBrandClosure, adminListApprovalQueue
 // (BrandClosure), adminCompleteBrandClosure, adminRejectBrandClosure; durum-makinesi.md § 10 BrandClosureRequest.Status; bildirimler.md
 // owner.brand_closure_requested / owner.brand_closure_rejected / owner.subscription_cancelled. Sahip kodla talep gönderir; markada tek
 // Pending; satırlar yalnız platform.brands.manage izninde; "Kapatmayı onayla" aboneliği hemen Cancelled yapar; "Reddet" neden ister.
@@ -16,6 +16,7 @@ namespace Omvila.Api.IntegrationTests;
 public sealed class BrandClosureTests(PostgresFixture db) : IAsyncLifetime
 {
     private const string ClosurePath = "/api/v1/manage/brand/closure-request";
+    private const string TermsPath = "/api/v1/manage/brand/closure-terms";
     private const string OtpPath = "/api/v1/manage/me/account/deletion/otp";
     private const string AdminPhone = "+905550009921";
     private const string SupportPhone = "+905550009922";
@@ -31,7 +32,12 @@ public sealed class BrandClosureTests(PostgresFixture db) : IAsyncLifetime
     public async ValueTask InitializeAsync()
     {
         await ManageApi.ResetAsync(db);
-        _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal) { ["Auth:AccessTokenMinutes"] = "600" });
+        _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal)
+        {
+            ["Auth:AccessTokenMinutes"] = "600",
+            // Süre ayardan gelir (sureler-ve-ayarlar.md CancelledArchiveDays); varsayılandan farklı değer sabit yazılmadığını sınar.
+            ["Platform:CancelledArchiveDays"] = "45",
+        });
         _api = new ManageApi(_factory, db);
         _owner = await _api.SignupAsync(OwnerPhone, "Kuaför Defne");
         _brand = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body.GetProperty("brand").GetProperty("id").GetString()!;
@@ -47,12 +53,15 @@ public sealed class BrandClosureTests(PostgresFixture db) : IAsyncLifetime
     public async Task OwnerRequests_WithCode_SinglePending_AdminCompletes_SubscriptionCancelled_OwnerEmailed()
     {
         (await _api.GetAsync(ClosurePath, _owner)).Status.ShouldBe(404);
+        var terms = await _api.GetAsync(TermsPath, _owner);
+        terms.Status.ShouldBe(200, terms.Body.ToString());
+        terms.Body.GetProperty("archiveAfterDays").GetInt32().ShouldBe(45, "talep yokken de ayardan");
 
         var created = await RequestAsync(_owner);
         created.Status.ShouldBe(201, created.Body.ToString());
         created.Body.GetProperty("status").GetString().ShouldBe("Pending");
         created.Body.GetProperty("notifyEmail").GetString().ShouldBe("salon@example.com");
-        created.Body.GetProperty("archiveAfterDays").GetInt32().ShouldBe(30);
+        created.Body.GetProperty("archiveAfterDays").GetInt32().ShouldBe(45);
         var requestId = created.Body.GetProperty("id").GetString()!;
         (await _api.GetAsync(ClosurePath, _owner)).Body.GetProperty("id").GetString().ShouldBe(requestId);
         (await RequestAsync(_owner)).Status.ShouldBe(409, "markada tek bekleyen talep");
@@ -63,6 +72,7 @@ public sealed class BrandClosureTests(PostgresFixture db) : IAsyncLifetime
         var requested = Emails().Sent.Single(e => string.Equals(e.EventCode, "owner.brand_closure_requested", StringComparison.Ordinal));
         requested.To.ShouldBe("salon@example.com");
         requested.Subject.ShouldBe("İşletmenizi kapatma talebiniz alındı");
+        requested.TextBody.ShouldContain("45 gün salt okunur");
 
         await SupportSeesNoClosureAsync(requestId);
         var (admin, version) = await AdminQueueRowAsync(requestId);
@@ -121,6 +131,7 @@ public sealed class BrandClosureTests(PostgresFixture db) : IAsyncLifetime
         var session = (await _api.GetAsync("/api/v1/manage/session", _owner)).Body;
         var staff = await _api.AddMemberAndSignInAsync(_owner, MertPhone, "Staff", session.GetProperty("branches")[0].GetProperty("id").GetString()!);
         (await _api.GetAsync(ClosurePath, staff)).Status.ShouldBe(403);
+        (await _api.GetAsync(TermsPath, staff)).Status.ShouldBe(403);
         (await _api.SendAsync(HttpMethod.Post, ClosurePath, new { otpId = Guid.Empty, code = "123456" }, staff)).Status.ShouldBe(403);
     }
 

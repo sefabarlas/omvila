@@ -16,7 +16,7 @@ using static Omvila.Modules.Platform.Features.AdminApprovals.AdminApprovalViews;
 namespace Omvila.Modules.Platform.Features.BrandClosure;
 
 /// <summary>
-/// İşletmeyi kapatma talebi uçları (R1, T-179). Sahip: manageGetBrandClosureRequest, manageRequestBrandClosure (subscription.manage; kod
+/// İşletmeyi kapatma talebi uçları (R1, T-179). Sahip: manageGetBrandClosureTerms, manageGetBrandClosureRequest, manageRequestBrandClosure (subscription.manage; kod
 /// Identity.Contracts <see cref="IOwnAccountCodes"/> ile). Platform: adminCompleteBrandClosure, adminRejectBrandClosure
 /// (platform.brands.manage, If-Match). Her yazım denetime yazılır.
 /// </summary>
@@ -27,6 +27,10 @@ internal static partial class BrandClosureEndpoints
 
     public static void Map(IEndpointRouteBuilder app)
     {
+        app.MapApiGroup("/api/v1/manage/brand/closure-terms", Audiences.Manage)
+            .MapGet(string.Empty, (BrandClosures closures) => TypedResults.Ok(closures.Terms()))
+            .WithName("manageGetBrandClosureTerms").RequirePermission(Permissions.Subscription.Manage);
+
         var manage = app.MapApiGroup("/api/v1/manage/brand/closure-request", Audiences.Manage);
         manage.MapGet(string.Empty, GetAsync).WithName("manageGetBrandClosureRequest").RequirePermission(Permissions.Subscription.Manage);
         manage.MapPost(string.Empty, RequestAsync).WithName("manageRequestBrandClosure").RequirePermission(Permissions.Subscription.Manage);

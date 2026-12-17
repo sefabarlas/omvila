@@ -29,6 +29,12 @@ internal sealed class BrandClosures(
     /// <summary>Sözleşme BrandClosureRequest.</summary>
     public sealed record BrandClosureRequestView(Guid Id, string Status, Instant RequestedUtc, string? NotifyEmail, int ArchiveAfterDays);
 
+    /// <summary>Sözleşme BrandClosureTerms.</summary>
+    public sealed record BrandClosureTermsView(int ArchiveAfterDays);
+
+    // Kural: sözleşme manageGetBrandClosureTerms — süre CancelledArchiveDays ayarından (sureler-ve-ayarlar.md), kodda sabit yok.
+    public BrandClosureTermsView Terms() => new(options.Value.CancelledArchiveDays);
+
     public async Task<BrandClosureRequestView?> GetPendingAsync(Guid brandId, CancellationToken ct) =>
         await db.BrandClosureRequests.AsNoTracking()
             .SingleOrDefaultAsync(r => r.BrandId == brandId && r.Status == BrandClosureRequestStatus.Pending, ct) is { } request
