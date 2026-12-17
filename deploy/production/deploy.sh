@@ -3,17 +3,20 @@
 # Commit'in testte denenmiş imaj özetlerini bulur (tested-images.sh) ve sunucudaki /srv/omvila/bin/deploy komutunu
 # (deploy/production/server/deploy.sh) onlarla çağırır: imajları GHCR'dan özetle çeker ve yığını günceller.
 #
-#   PRODUCTION_SSH=deploy@<sunucu> deploy/production/deploy.sh <commit>
+#   PRODUCTION_SSH=deploy@<sunucu> deploy/production/deploy.sh [commit]   # boş: testte en son denenen commit
 set -euo pipefail
 
 : "${PRODUCTION_SSH:?PRODUCTION_SSH=deploy@<sunucu> verin}"
-: "${1:?Commit verin (origin/main üzerinde, testte denenmiş)}"
 
 cd "$(git rev-parse --show-toplevel)"
 git fetch -q origin main
-rev=$(git rev-parse --verify "$1^{commit}")
+if [ -n "${1:-}" ]; then
+  rev=$(git rev-parse --verify "$1^{commit}")
+else
+  rev=$(deploy/production/tested-images.sh --son)
+fi
 if ! git merge-base --is-ancestor "$rev" origin/main; then
-  echo "Hata: $1 origin/main'de değil; canlıya yalnız birleşmiş commit gider." >&2
+  echo "Hata: ${rev:0:12} origin/main'de değil; canlıya yalnız birleşmiş commit gider." >&2
   exit 1
 fi
 images=$(deploy/production/tested-images.sh "$rev")

@@ -2,7 +2,8 @@ name: canli-dagitim
 
 # Canlı ortama dağıtım (docs/mimari/canli-ortam.md § 4). Yalnız elle tetiklenir; iş "production" ortamında çalışır ve
 # ürün sahibinin onayını bekler (Settings › Environments › production: zorunlu onaylayan, yalnız main dalı).
-# Aynı imaj kuralı (ADR-0013): canlıya yalnız test sunucusunda denenmiş imaj özetleri çıkar. Özetler commit'in `test`
+# Aynı imaj kuralı (ADR-0013): canlıya yalnız test sunucusunda denenmiş imaj özetleri çıkar. Revizyon boşsa testte en
+# son başarıyla denenen commit çıkar. Özetler commit'in `test`
 # ortamındaki dağıtım kaydından okunur (deploy/staging/deploy.sh açar; kayıt yoksa iş durur). Canlıda derleme yok.
 # Sunucuya giden anahtar yalnız /srv/omvila/bin/deploy komutuna yetkilidir (authorized_keys command=); komut commit'in
 # main'de olduğunu ayrıca doğrular, imajları GHCR'dan özetle çeker ve revizyon etiketlerini denetler. Dağıtım geçmişi
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       revision:
-        description: "main üzerindeki commit (boş: main'in son commit'i)"
+        description: "main üzerindeki commit (boş: testte en son denenen commit)"
         required: false
         default: ''
 
@@ -39,9 +40,15 @@ jobs:
       - name: Revizyonu çöz ve main'de olduğunu doğrula
         id: rev
         env:
+          GH_TOKEN: ${{ github.token }}
           INPUT_REVISION: ${{ inputs.revision }}
         run: |
-          rev=$(git rev-parse --verify "${INPUT_REVISION:-origin/main}^{commit}")
+          # Boşsa testte en son başarıyla denenen commit (main ilerlemiş olsa da).
+          if [ -n "$INPUT_REVISION" ]; then
+            rev=$(git rev-parse --verify "$INPUT_REVISION^{commit}")
+          else
+            rev=$(deploy/production/tested-images.sh --son)
+          fi
           git merge-base --is-ancestor "$rev" origin/main || { echo "::error::$rev main'de değil"; exit 1; }
           echo "rev=$rev" >> "$GITHUB_OUTPUT"
           echo "### Canlıya dağıtılan: \`${rev:0:12}\` $(git log -1 --format=%s "$rev")" >> "$GITHUB_STEP_SUMMARY"
