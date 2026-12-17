@@ -39,6 +39,33 @@ public sealed class OtpOptions
     /// <summary>Base64, en az 32 bayt. Development'ta yoksa geçici anahtar üretilir.</summary>
     public string HmacKey { get; set; } = string.Empty;
 
+    /// <summary>
+    /// İnceleme girişi (D2, docs/mimari/magaza-yayini.md § 5.1): App Store ve Play incelemecisinin kullandığı numaralar,
+    /// virgülle ayrılmış. Bu numaralarda kod <see cref="ReviewCode"/>'dur ve mesaj gitmez; platform girişi hariç. Boşsa kapalı.
+    /// Ortam değişkeni Auth__Otp__ReviewPhones; gerçek bir kişiye ait numara yazılmaz.
+    /// </summary>
+    public string ReviewPhones { get; set; } = string.Empty;
+
+    /// <summary>İnceleme numaralarının sabit kodu (Auth__Otp__ReviewCode, kasadan); <see cref="Length"/> haneli.</summary>
+    public string ReviewCode { get; set; } = string.Empty;
+
+    /// <summary>İnceleme numaraları E.164 olarak; ayar geçersizse boş (açılış <see cref="IdentitySecrets.OtpReviewError"/> ile durur).</summary>
+    internal IReadOnlySet<string> ReviewPhoneSet()
+    {
+        var phones = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var part in ReviewPhones.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (!Omvila.SharedKernel.PhoneNumber.TryParse(part, out var phone))
+            {
+                return new HashSet<string>(StringComparer.Ordinal);
+            }
+
+            phones.Add(phone.E164);
+        }
+
+        return phones;
+    }
+
     internal bool IsValid() =>
         Length is >= 4 and <= 8 && TtlSeconds > 0 && ResendCooldownSeconds > 0 && MaxAttempts > 0 && LockoutMinutes > 0 && MaxPerPhonePerHour > 0 && MaxPerIpPerHour > 0
         && GlobalMaxPerHour > 0 && GlobalMaxPerDay >= GlobalMaxPerHour && GlobalAlertPercent is > 0 and < 100;
