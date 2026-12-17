@@ -19,7 +19,7 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("platform")
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -92,6 +92,78 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                             t.HasCheckConstraint("ck_audit_logs_action", "action IN ('Create', 'Update', 'Delete', 'View', 'Approve', 'Match', 'Export', 'Anonymize')");
 
                             t.HasCheckConstraint("ck_audit_logs_actor_type", "actor_type IN ('User', 'PlatformUser', 'Customer', 'System')");
+                        });
+                });
+
+            modelBuilder.Entity("Omvila.Modules.Platform.Domain.BrandClosureRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("BrandId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("brand_id");
+
+                    b.Property<string>("Message")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("message");
+
+                    b.Property<string>("NotifyEmail")
+                        .HasMaxLength(254)
+                        .HasColumnType("character varying(254)")
+                        .HasColumnName("notify_email");
+
+                    b.Property<Guid>("RequestedByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("requested_by_user_id");
+
+                    b.Property<Instant>("RequestedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("requested_utc");
+
+                    b.Property<Guid?>("ResolvedByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("resolved_by_user_id");
+
+                    b.Property<Instant?>("ResolvedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("resolved_utc");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("status");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_brand_closure_requests");
+
+                    b.HasIndex("BrandId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_brand_closure_requests_pending")
+                        .HasFilter("status = 'Pending'");
+
+                    b.HasIndex("BrandId", "RequestedUtc")
+                        .HasDatabaseName("ix_brand_closure_requests_brand_id_requested_utc");
+
+                    b.HasIndex("Status", "RequestedUtc")
+                        .HasDatabaseName("ix_brand_closure_requests_status_requested_utc");
+
+                    b.ToTable("brand_closure_requests", "platform", t =>
+                        {
+                            t.HasCheckConstraint("ck_brand_closure_requests_message", "(status = 'Rejected') = (message IS NOT NULL)");
+
+                            t.HasCheckConstraint("ck_brand_closure_requests_resolved", "(status = 'Pending') = (resolved_utc IS NULL AND resolved_by_user_id IS NULL)");
+
+                            t.HasCheckConstraint("ck_brand_closure_requests_status", "status IN ('Pending', 'Completed', 'Rejected')");
                         });
                 });
 
