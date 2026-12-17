@@ -9,7 +9,6 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
     show defaultTimeZone;
 import 'package:omvila_isletme/features/owner/data/subscription_repository.dart';
 import 'package:omvila_isletme/features/owner/presentation/owner_scaffold.dart';
-import 'package:omvila_isletme/features/owner/presentation/transfer_widgets.dart';
 import 'package:omvila_isletme/shared/choice_sheet.dart' show RowsCard;
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
@@ -24,15 +23,13 @@ import 'package:omvila_ui/omvila_ui.dart';
       _ => ('İptal', TagTone.notr),
     };
 
-/// Bildirim günü ("18 Kasım").
-String noticeDay(PaymentNoticeSummary n) => formatDate(
-  toBranchDate(n.notifiedUtc, defaultTimeZone),
-  DateStyle.dayMonth,
-);
+/// Kontör ve abonelik yalnız salon panelinden yönetilir (mağaza R2: Apple
+/// 3.1.1, Play ödeme politikası). Bağlantısız düz metin.
+const panelManagedNote = 'Kontör ve abonelik salon panelinden yönetilir.';
 
 /// Abonelik ve fatura (Abonelik; subscription.manage, yalnız Owner):
-/// şerit, plan, şube, personel, faturalar (PDF paylaş), havale bilgisi,
-/// "Havaleyi bildir". OMVILA ödeme almaz; abonelik havaleyle ödenir.
+/// şerit, plan, şube, personel, faturalar (PDF paylaş). Yalnız bilgi:
+/// satın alma, havale bilgisi ve ödeme yoluna yönlendirme yok (mağaza R2).
 class SubscriptionScreen extends StatelessWidget {
   /// Ekran.
   const new({super.key});
@@ -70,25 +67,12 @@ class _View extends ConsumerWidget {
     }
   }
 
-  Future<void> _notify(BuildContext context, WidgetRef ref) async {
-    final done = await showOmvilaSheet<bool>(
-      context,
-      builder: (_) =>
-          const TransferNoticeSheet(purpose: PaymentNoticePurpose.subscription),
-    );
-    if (done ?? false) {
-      ref.invalidate(subscriptionProvider);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final r = context.omvilaRenkler;
     final d = data.detail;
     final today = branchToday(ref.watch(clockProvider), defaultTimeZone);
     final strip = subscriptionStrip(d, today);
-    final pending = d.pendingNotice;
-    final amount = d.amountDue;
     final note = OmvilaYazi.aciklama.copyWith(color: r.metinIkincil);
     return Scaffold(
       body: SafeArea(
@@ -168,72 +152,12 @@ class _View extends ConsumerWidget {
                     ),
                 ],
               ),
-            const SizedBox(height: OmvilaBosluk.bosluk6),
-            const SectionHeader('Havale / EFT ile öde'),
-            const SizedBox(height: OmvilaBosluk.bosluk2),
-            SurfaceCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: OmvilaBosluk.bosluk3,
-                children: [
-                  TransferInfoCard(
-                    fields: TransferInfoCard.standard(
-                      account: d.omvilaBankAccount,
-                      code: d.transferCode,
-                      amount: amount == null ? null : money(amount),
-                    ),
-                  ),
-                  if (pending != null)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: OmvilaBosluk.bosluk2,
-                      children: [
-                        const TagPill(
-                          'Eşleştirme bekliyor',
-                          tone: TagTone.bilgi,
-                        ),
-                        Expanded(
-                          child: Text(
-                            'Havale ${noticeDay(pending)} tarihinde '
-                            'bildirildi; ekibimiz eşleştirince aboneliğiniz '
-                            'etkinleşir.',
-                            style: note,
-                          ),
-                        ),
-                      ],
-                    )
-                  else
-                    Text(
-                      'Açıklamaya kodu yazmayı unutmayın. Gönderdiyseniz '
-                      'bildirin; ekibimiz banka hareketiyle eşleştirince '
-                      'aboneliğiniz etkinleşir.',
-                      style: note,
-                    ),
-                ],
-              ),
-            ),
+            const SizedBox(height: OmvilaBosluk.bosluk4),
+            // Mağaza R2: satın alma ve ödeme yolu yok; bağlantısız bilgi.
+            Text(panelManagedNote, style: note),
           ],
         ),
       ),
-      bottomNavigationBar: pending == null && d.omvilaBankAccount != null
-          ? SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  OmvilaBosluk.bosluk4,
-                  OmvilaBosluk.bosluk2,
-                  OmvilaBosluk.bosluk4,
-                  OmvilaBosluk.bosluk4,
-                ),
-                child: OmvilaButon(
-                  etiket: 'Havaleyi bildir',
-                  ikon: LucideIcons.send,
-                  tamGenislik: true,
-                  onPressed: () => _notify(context, ref),
-                ),
-              ),
-            )
-          : null,
     );
   }
 }
