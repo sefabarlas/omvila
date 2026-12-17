@@ -68,3 +68,15 @@ final FutureProvider<BrandClosureRequest?> brandClosureRequestProvider =
         rethrow;
       }
     });
+
+/// İşletmeyi kapatma koşulları (manageGetBrandClosureTerms): kapatılınca
+/// verilerin salt okunur kaldığı gün sayısı ayardan gelir.
+final FutureProvider<BrandClosureTerms> brandClosureTermsProvider =
+    FutureProvider.autoDispose<BrandClosureTerms>(
+      (ref) => _call(
+        () => ref
+            .watch(apiProvider)
+            .getManageSubscriptionApi()
+            .manageGetBrandClosureTerms(),
+      ),
+    );

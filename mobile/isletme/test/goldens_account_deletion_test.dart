@@ -22,6 +22,9 @@ void main() {
     clockProvider.overrideWithValue(clock),
     authControllerProvider.overrideWith(() => FixedAuth(session(sessionJson))),
     brandClosureRequestProvider.overrideWith((ref) => pending),
+    brandClosureTermsProvider.overrideWith(
+      (ref) => BrandClosureTerms(archiveAfterDays: 30),
+    ),
   ];
 
   final challenge = OtpChallengeResponse.fromJson(otpChallengeJson);

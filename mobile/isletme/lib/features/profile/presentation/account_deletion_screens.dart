@@ -71,9 +71,11 @@ class AccountDeletionScreen extends ConsumerWidget {
       );
     }
 
+    final terms = ref.watch(brandClosureTermsProvider);
     return switch (ref.watch(brandClosureRequestProvider)) {
       AsyncData(value: final request?) => _ClosureRequested(request: request),
-      AsyncData() => const _IntroScaffold(
+      AsyncData() when terms.isLoading => const _Plain(child: Loading()),
+      AsyncData() => _IntroScaffold(
         icon: LucideIcons.doorOpen,
         title: 'İşletmeyi kapatma talebi',
         lead:
@@ -97,7 +99,7 @@ class AccountDeletionScreen extends ConsumerWidget {
               (
                 LucideIcons.lock,
                 false,
-                'Veriler 30 gün salt okunur kalır',
+                _readOnlyTitle(terms.value?.archiveAfterDays),
                 'Bu sürede salon panelinden verilerinizi dışa '
                     'aktarabilirsiniz. Sonra işletme arşivlenir.',
               ),
@@ -128,6 +130,12 @@ class AccountDeletionScreen extends ConsumerWidget {
 }
 
 typedef _Entry = (IconData icon, bool danger, String title, String body);
+
+/// "Veriler 30 gün salt okunur kalır": süre CancelledArchiveDays ayarından
+/// (manageGetBrandClosureTerms); okunamazsa süre yazılmaz.
+String _readOnlyTitle(int? days) => days == null
+    ? 'Veriler bir süre salt okunur kalır'
+    : 'Veriler $days gün salt okunur kalır';
 
 /// Başlık çubuğu "Hesabı sil" ve geri oku.
 AppBar _appBar(BuildContext context) {
