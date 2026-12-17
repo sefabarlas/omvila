@@ -1,4 +1,4 @@
-// Yasal metinlerin ortak biçimi (content/kvkk.json, content/kullanim-kosullari.json) ve hizmet sağlayıcının kimliği.
+// Yasal metinlerin ortak biçimi (content/kvkk.json, content/kullanim-kosullari.json, content/hesap-silme.json) ve hizmet sağlayıcının kimliği.
 // Kimlik depoda yazılmaz; derlemede ortamdan okunur (statik çıktıya gömülür):
 //   NEXT_PUBLIC_VERI_SORUMLUSU_AD      ad soyad (şirket kurulunca ticaret unvanı)
 //   NEXT_PUBLIC_VERI_SORUMLUSU_ADRES   tebligat adresi
@@ -8,7 +8,10 @@
 // Zorunlu üçü yoksa yerel geliştirme için demo değerleri (test ve canlı derlemede compose bunları zorunlu tutar).
 
 export type LegalBlock =
-  { p: string } | { ul: string[] } | { table: { head: string[]; rows: string[][] } };
+  | { p: string }
+  | { ul: string[] }
+  | { ol: string[] }
+  | { table: { head: string[]; rows: string[][] } };
 
 export interface LegalSection {
   id: string;

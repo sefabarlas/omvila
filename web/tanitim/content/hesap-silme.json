@@ -1,0 +1,112 @@
+{
+  "$comment": "Hesap silme sayfası (/yasal/hesap-silme/, HesapSilme.png). Google Play Veri güvenliği › hesap silme URL'si (docs/mimari/magaza-yayini.md § 8 R3). Süreler content/site.json'dan ({SILME_GUNU}, {ISLEM_YILLARI}, {KAYIT_YILI}, {MESAJ_GUNU}); {EPOSTA} destek adresi. Açık hukuki sorular: docs/acik-sorular.md H-04, H-08.",
+  "version": "2026-12-17",
+  "title": "Hesap silme",
+  "lead": "OMVILA ve OMVILA İşletme uygulamalarındaki hesabınızı nasıl silebileceğinizi, neyin silindiğini ve neyin ne kadar saklandığını anlatıyoruz.",
+  "sections": [
+    {
+      "id": "omvila",
+      "title": "OMVILA uygulamasında",
+      "blocks": [
+        {
+          "p": "Randevu aldığınız OMVILA uygulamasındaki hesabınızı uygulamadan kendiniz silebilirsiniz:"
+        },
+        {
+          "ol": [
+            "Profil sekmesini açın.",
+            "İzinlerim (KVKK) satırına dokunun.",
+            "Sayfanın altındaki Hesabımı ve verilerimi sil bağlantısına dokunun.",
+            "Silinecek ve salonlarda kalacak kayıtları okuyun, Kodla onayla ve sil'e dokunun.",
+            "Telefonunuza gönderilen doğrulama kodunu girin."
+          ]
+        },
+        {
+          "p": "Kod doğrulanınca hesabınız hemen silinir ve bu işlem geri alınamaz. Aynı numarayla yeniden kayıt olursanız yeni ve boş bir hesap açılır."
+        }
+      ]
+    },
+    {
+      "id": "isletme",
+      "title": "OMVILA İşletme uygulamasında",
+      "blocks": [
+        {
+          "p": "Menü › Hesap › Hesabı sil adımıyla başlarsınız. Ne olacağı işletmedeki rolünüze bağlıdır:"
+        },
+        {
+          "ul": [
+            "Şube yöneticisi ve personel: işletmedeki üyeliğiniz sona erer ve o işletmenin hesabına giremezsiniz. Verdiğiniz hizmetlerin randevu, ödeme ve prim kayıtları işletmede kalır.",
+            "İşletme sahibi: işletmeyi kapatma talebi oluşturursunuz. Abonelik, işletmenin müşteri kayıtları ve yasal saklama süreleri nedeniyle işletme hemen silinmez. Talebinizi e-postayla teyit eder, kapatmayı en geç {SILME_GUNU} gün içinde sonuçlandırırız."
+          ]
+        },
+        {
+          "p": "Kapatma talebinden önce müşteri, randevu ve ödeme kayıtlarınızı salon panelinde Ayarlar › KVKK ve veri › Tüm verileri dışa aktar ile indirebilirsiniz."
+        }
+      ]
+    },
+    {
+      "id": "e-posta",
+      "title": "Uygulamaya giremiyorsanız",
+      "blocks": [
+        {
+          "p": "Uygulamayı kullanamıyorsanız silme talebinizi {EPOSTA} adresine e-postayla gönderebilirsiniz. E-postanıza şunları yazın:"
+        },
+        {
+          "ul": [
+            "Hesabın kayıtlı olduğu cep telefonu numarası.",
+            "Hangi uygulamadaki hesabın silinmesini istediğiniz: OMVILA ya da OMVILA İşletme. İşletme hesabıysa işletmenin adı."
+          ]
+        },
+        {
+          "p": "Talebin size ait olduğunu bu numara üzerinden doğrularız; doğrulama bitmeden hesap silinmez. Talebinizi en geç {SILME_GUNU} gün içinde sonuçlandırır, sonucu e-postayla bildiririz."
+        }
+      ]
+    },
+    {
+      "id": "silinenler",
+      "title": "Neler silinir",
+      "blocks": [
+        { "p": "OMVILA uygulamasındaki hesabınızı sildiğinizde:" },
+        {
+          "ul": [
+            "Profiliniz silinir: ad, telefon, e-posta, doğum yılı ve bildirim tercihleriniz.",
+            "Yaklaşan randevularınız iptal edilir ve salonlara iptal bildirimi gider.",
+            "Bütün oturumlarınız kapanır; size bildirim ve mesaj gönderilmez.",
+            "Salonlardaki müşteri kartlarınızda adınız, telefonunuz, e-postanız ve notlar silinir.",
+            "Kalan paket seanslarınız kullanılamaz hale gelir. Silmeden önce salonla görüşmenizi öneririz."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saklananlar",
+      "title": "Neler, ne kadar saklanır",
+      "blocks": [
+        {
+          "p": "Randevu aldığınız salondaki kayıtların veri sorumlusu salondur; bu kayıtlar salona aittir. Bazı kayıtlar yasal yükümlülükler nedeniyle silmeden sonra da saklanır:"
+        },
+        {
+          "ul": [
+            "Geçmiş randevu, ödeme ve paket kayıtları: salonlarda adınız gizlenmiş olarak kalır. Salon bu kayıtları seçtiği saklama süresi boyunca ({ISLEM_YILLARI} yıl) tutar.",
+            "Güvenlik ve işlem kayıtları (giriş zamanı, IP adresi): {KAYIT_YILI} yıl.",
+            "Gönderilmiş mesajlardaki telefon numarası ve metin: gönderimden {MESAJ_GUNU} gün sonra silinir.",
+            "Hangi metni ne zaman onayladığınızı gösteren onay kayıtları: yalnız ispat için saklanır.",
+            "Kapanan işletmenin fatura ve muhasebe kayıtları: ilgili kanunlardaki süre kadar (5 yıl)."
+          ]
+        },
+        { "p": "Süre dolunca kayıtlar silinir, yok edilir veya anonim hale getirilir." }
+      ]
+    },
+    {
+      "id": "salon",
+      "title": "Uygulama hesabınız yoksa",
+      "blocks": [
+        {
+          "p": "Rezervasyon sayfasından üye olmadan randevu aldıysanız OMVILA'da silinecek bir uygulama hesabınız yoktur. Salonun sizin için tuttuğu kayıtların silinmesini randevu aldığınız salona başvurarak isteyebilirsiniz."
+        },
+        {
+          "p": "Kişisel verilerinizle ilgili diğer haklarınız [KVKK aydınlatma metninde](/yasal/kvkk/) anlatılır."
+        }
+      ]
+    }
+  ]
+}

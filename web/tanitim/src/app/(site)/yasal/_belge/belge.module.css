@@ -85,13 +85,15 @@
 }
 
 .section p,
-.section ul {
+.section ul,
+.section ol {
   margin: var(--bosluk-3) 0 0;
   font-size: var(--yazi-govde-boyut);
   line-height: 26px;
 }
 
-.section ul {
+.section ul,
+.section ol {
   display: flex;
   flex-direction: column;
   gap: var(--bosluk-2);
