@@ -1,5 +1,14 @@
+"""design/ekran-envanteri.md üreticisi (docs/standartlar/tasarim-akisi.md § 3).
+
+Kullanım: python3 scripts/gen_inventory.py [--check] [design/ekranlar]
+Ekran eklenince, çıkınca veya açıklaması değişince aşağıdaki E güncellenir ve betik çalıştırılır;
+envanter elle düzenlenmez. --check yazmaz: envanter betiğin çıktısından farklıysa veya bir PNG
+envanterde yoksa (ya da tersi) 1 ile çıkar (CI `odeme-taramasi` işi).
+"""
 import os, sys
-root = sys.argv[1]
+args = [a for a in sys.argv[1:] if a != '--check']
+check = '--check' in sys.argv[1:]
+root = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'design', 'ekranlar')
 E = {
 'rezervasyon-sayfasi': ('Rezervasyon sayfası', 'web/rezervasyon', [
  ('Sube', 'Şube seçimi (çok şubeli salon); salon kartında galeri şeridi (T-165)', '2 / B3', 'publicGetBrand'),
@@ -237,11 +246,16 @@ E = {
  ('MusteriKartiYeni', 'Yeni müşteri kartı', '5', 'manageGetCustomer'),
  ('Bildirimler', 'Bildirimler', '5', 'manageListInAppNotifications'),
  ('BildirimlerBos', 'Bildirim yok', '5', '—'),
- ('Profil', 'Menü sekmesi: profil + primim; İşletme (Ürünler dahil), Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli dahil) bölümleri (S-30)', '5 / 10', 'manageGetSession, manageGetCommissionReport'),
+ ('Profil', 'Menü sekmesi: profil + primim; İşletme (Ürünler dahil), Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli, Hesabı sil dahil) bölümleri (S-30, R1)', '5 / 10', 'manageGetSession, manageGetCommissionReport'),
  ('Profilim', 'Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160)', 'B2', 'manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto'),
  ('FotografKirp', 'Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince)', 'B2', 'manageUploadStaffPhoto'),
- ('Ayarlar', 'Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda)', '—', 'manageGetBrand, manageUploadBrandLogo'),
+ ('Ayarlar', 'Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda), Yasal › Aydınlatma metni (PRIVACY_NOTICE_URL, dış tarayıcı; yoksa gizli; R4)', '—', 'manageGetBrand, manageUploadBrandLogo'),
  ('LogoKirp', 'Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince)', 'B2', 'manageUploadBrandLogo'),
+ ('HesapSil', 'Hesabı sil (personel): silinenler ve salonda kalanlar, "Kodla onayla ve sil" (R1, Apple 5.1.1(v))', 'D2', 'manageRequestAccountDeletionOtp'),
+ ('HesapSilKod', 'Hesabı sil: doğrulama kodu (personelde silme, sahipte "Talebi gönder")', 'D2', 'manageDeleteAccount, manageRequestBrandClosure'),
+ ('HesapSilindi', 'Hesabınız silindi (personel; "Kapat" girişe döner)', 'D2', '—'),
+ ('IsletmeKapat', 'Hesabı sil (sahip): işletmeyi kapatma talebi, kapatılınca ne olur', 'D2', 'manageRequestAccountDeletionOtp'),
+ ('IsletmeKapatTalep', 'Kapatma talebi alındı (bekleyen talep varken Hesabı sil bu ekranı açar)', 'D2', 'manageGetBrandClosureRequest'),
  ('BildirimAyar', 'Bildirim ayarları', '5', 'manageGetMyNotificationPreferences'),
  ('IsletmeBilgileri', 'İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon', '10', 'manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch'),
  ('CalismaSaatleri', 'Çalışma saatleri: haftalık aralıklar, gece taşması, özel günler', '10', 'manageGetBranchWorkingHours, manageSetBranchWorkingHours, manageListBranchOverrides, manageDeleteBranchOverride'),
@@ -305,11 +319,8 @@ E = {
  ('MainSahip', 'Bugün, işletme sahibi: ciro, doluluk, Dikkat isteyenler (report.view)', '10', 'manageGetToday, manageGetOverview'),
  ('Raporlar', 'Raporlar ve prim: dönem, hak edilen gelir, tahsilat, gelmedi, online pay, günlük tahsilat, personel primi', '10', 'manageGetReportOverview, manageGetCommissionReport'),
  ('RaporlarBos', 'Raporlar: veri yok', '10', '—'),
- ('Abonelik', 'Abonelik ve fatura: plan, şube, personel, faturalar (PDF paylaş), havale bilgisi', '10', 'manageGetSubscription, manageListInvoices, manageGetInvoicePdf'),
- ('HavaleBildir', 'Havaleyi bildir (alt sayfa): gönderen adı, dekont', '10', 'manageNotifyTransfer'),
- ('Kontor', 'SMS ve kontör: mesaj kontörü bakiyesi, bu ay gönderilen, gönderen adı', '10', 'manageGetSmsOverview'),
- ('KontorAl', 'Kontör al (alt sayfa): paket seçimi', '10', 'manageListCreditPackages'),
- ('KontorAlHavale', 'Kontör al: havale bilgisi (alt sayfa)', '10', 'managePurchaseCredits'),
+ ('Abonelik', 'Abonelik ve fatura: şerit, plan, şube, personel, faturalar (PDF paylaş); satın alma ve havale bilgisi yok, "Kontör ve abonelik salon panelinden yönetilir." (mağaza R2)', '10', 'manageGetSubscription, manageListInvoices, manageGetInvoicePdf'),
+ ('Kontor', 'SMS ve kontör: mesaj kontörü bakiyesi, bu ay gönderilen, gönderen adı; "Kontör al" yok (mağaza R2)', '10', 'manageGetSmsOverview'),
  ('GonderenAdi', 'Gönderen adı başvurusu (alt sayfa)', '10', 'manageRequestSmsSender'),
  ('BildirimAyarlariMarka', 'Müşteri bildirimleri: hatırlatma zamanları, değerlendirme daveti, haftalık özet, şablon listesi', '10', 'manageGetNotificationSettings, manageUpdateNotificationSettings'),
  ('Sadakat', 'Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme', '10', 'manageGetLoyaltyProgram, manageUpdateLoyaltyProgram'),
@@ -365,6 +376,8 @@ E = {
  ('KullanimKosullariMobil', 'Kullanım koşulları (mobil)', '—', '—'),
  ('Iletisim', 'İletişim (masaüstü)', '—', '—'),
  ('IletisimMobil', 'İletişim (mobil)', '—', '—'),
+ ('HesapSilme', 'Hesap silme (masaüstü)', '—', '—'),
+ ('HesapSilmeMobil', 'Hesap silme (mobil)', '—', '—'),
 ]),
 }
 out = ["# Ekran envanteri", "",
@@ -384,5 +397,16 @@ for folder,(title,proj,rows) in E.items():
         dark = '✓' if f'{name}Koyu.png' in files else '—'
         out.append(f"| [{name}](ekranlar/{folder}/{name}.png) | {desc} | {d} | {ops} | {dark} |")
     out.append("")
-open(os.path.join(os.path.dirname(root), 'ekran-envanteri.md'), 'w').write('\n'.join(out))
+target = os.path.join(os.path.dirname(os.path.normpath(root)), 'ekran-envanteri.md')
+text = '\n'.join(out)
+if check:
+    with open(target, encoding='utf-8') as f:
+        stale = f.read() != text
+    for m in missing:
+        print('Envanter ve dosyalar uyuşmuyor:', m)
+    if stale:
+        print('design/ekran-envanteri.md betiğin çıktısından farklı: E\'yi güncelleyip python3 scripts/gen_inventory.py çalıştırın.')
+    sys.exit(1 if stale or missing else 0)
+with open(target, 'w', encoding='utf-8') as f:
+    f.write(text)
 print('missing/mismatch:', missing)

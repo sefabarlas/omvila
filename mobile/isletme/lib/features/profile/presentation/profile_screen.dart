@@ -237,7 +237,7 @@ class ProfileScreen extends ConsumerWidget {
                   MenuItem(
                     icon: LucideIcons.receipt,
                     title: 'Abonelik ve fatura',
-                    subtitle: 'Plan, faturalar, havale',
+                    subtitle: 'Plan ve faturalar',
                     onTap: () => context.push(Routes.subscription),
                   ),
                 if (canManage)

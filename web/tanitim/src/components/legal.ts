@@ -2,5 +2,6 @@
 export const legalPages = [
   { slug: 'kvkk', title: 'KVKK aydınlatma metni' },
   { slug: 'kullanim-kosullari', title: 'Kullanım koşulları' },
+  { slug: 'hesap-silme', title: 'Hesap silme' },
   { slug: 'iletisim', title: 'İletişim' },
 ] as const;
