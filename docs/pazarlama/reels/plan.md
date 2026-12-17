@@ -454,6 +454,114 @@ Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profil
 #salonyönetimi #hediyeçeki #kuaför #berber #güzelliksalonu #omvila
 ```
 
+### Açılış sonrası takvim
+
+Açılış tarihi kesinleşmediği için takvim açılış gününe (A) göre yazıldı; tarih belli olunca günler takvime oturtulur. Haftada iki video (§ 5), aralar üç ve dört gün. Sıra ürün sahibinin seçtiği gibi: önce duyuru ve deneme, sonra her gün kullanılan işler (kasa, paket, gelmedi, sıra), en sonda geçişi kolaylaştıranlar.
+
+| Gün | Video | Aynı gün |
+|---|---|---|
+| A | `yayinda` | Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "14 gün ücretsiz deneyin" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
+| A+3 | `deneme` | Hikâyede video ve bağlantı çıkartması |
+| A+7 | `kasa` | Hikâyede video |
+| A+10 | `paket` | Hikâyede video |
+| A+14 | `gelmedi` | Hikâyede video |
+| A+17 | `kapida-sira` | Hikâyede video |
+| A+21 | `prim` | Hikâyede video |
+| A+24 | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
+| A+28 | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
+
+Paylaşmadan önce her seferinde:
+
+- Kapak olarak klasördeki `kapak.png` yüklenir; açıklama aşağıdan aynen kopyalanır.
+- Açılışa kadar paylaşılmamış bir lansman öncesi video (§ 0, 8–12) varsa bu sıranın arasına girer; kapanışı "On dört gün ücretsiz deneyin" ile yeniden kaydedilir ve açıklamasındaki "Haber al" satırı "14 gün ücretsiz deneyin: omvila.com.tr" olur.
+- Mağaza uygulamaları (OMVILA İşletme ve müşteri uygulaması) mağazada değilse açıklamalara mağaza adı ve indirme bağlantısı eklenmez; açıklamalar bu yüzden mağaza anmaz.
+- WhatsApp kanalı canlıda açılmadan hiçbir açıklama WhatsApp anmaz.
+
+### Açıklamalar (açılış sonrası)
+
+Kalıp: dert, çözüm, "14 gün ücretsiz deneyin: omvila.com.tr" (bağlantı profilde). Fiyat, WhatsApp ve uydurma sayı yok; videodaki demo rakamları açıklamada tekrarlanmaz. "Kart" geçen yerde kastedilen salonun kendi POS cihazıdır; OMVILA ödeme almaz.
+
+**A · yayinda** (profilde sabitlenir)
+```
+OMVILA artık yayında. Online randevu, takvim, kapora, kasa ve müşterileriniz tek yerde.
+
+14 gün ücretsiz deneyin, kart bilgisi gerekmez: omvila.com.tr (bağlantı profilde).
+
+#omvila #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #spa
+```
+
+**A+3 · deneme**
+```
+Denemek için kart bilgisi vermeniz gerekmez. Telefon numaranızla kaydolursunuz; 14 gün ücretsiz kullanırsınız ve 200 mesaj kontörü hediye.
+
+Bugün başlayın: omvila.com.tr (bağlantı profilde).
+
+#omvila #ücretsizdeneme #salonyönetimi #randevu #kuaför #berber #güzelliksalonu #diyetisyen
+```
+
+**A+7 · kasa**
+```
+Gün bitti, kasa tuttu mu? Randevu biterken ödemeyi yazarsınız: nakit, kendi POS cihazınızdan kart ya da havale. Gün sonunda tahsilatlar tek ekranda, günü kapatırken sayımla karşılaştırırsınız.
+
+OMVILA ödemeye aracılık etmez, komisyon almaz. 14 gün ücretsiz deneyin: omvila.com.tr
+
+#kasatakibi #salonyönetimi #randevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+10 · paket**
+```
+Paketin kaçıncı seansındaydık? Paketi OMVILA'da satarsınız; her tamamlanan randevuda seans kendiliğinden düşer. Kalanı siz de müşteriniz de görür.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#seanspaketi #salonyönetimi #randevu #güzelliksalonu #spa #kuaför #omvila
+```
+
+**A+14 · gelmedi**
+```
+Randevu saatinden 15 dakika geçti, müşteri yok. Randevu kendiliğinden "Gelmedi" olur; geç geldiyse aynı gün geri alırsınız. İki kez gelmeyen müşteri işaretlenir, bir sonraki randevusunda kapora isteyip istemeyeceğinize siz karar verirsiniz.
+
+Süreyi ve sınırı ayarlardan değiştirebilirsiniz. 14 gün ücretsiz deneyin: omvila.com.tr
+
+#gelmeyenmüşteri #kapora #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+17 · kapida-sira**
+```
+Randevusuz gelen müşteri ne kadar bekleyecek? Kapıdan geleni sıraya eklersiniz; kim bekliyor ve tahmini süre görünür. Sırası gelince randevuya çevirirsiniz, takvime de işlenir.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#berber #kuaför #randevusuz #salonyönetimi #randevu #omvila
+```
+
+**A+21 · prim**
+```
+Ay sonu prim hesabı kâğıtta bitmesin. Randevu tamamlandıkça her personelin primi kendiliğinden hesaplanır; siz raporda görürsünüz, ekibiniz kendi primini kendi telefonunda.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#personelprimi #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+24 · baglanti-qr**
+```
+"Yarına yer var mı?" sorusuna gün boyu cevap yetiştirmeyin. Rezervasyon bağlantınızı hikâye görseliyle paylaşın, QR kartı tezgâha koyun; müşteriniz üye olmadan boş saati kendisi seçer.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#onlinerandevu #randevual #qrkod #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**A+28 · gecis**
+```
+Eski programdan geçmek gözünüzü korkutmasın. Müşteri listenizi CSV dosyasıyla panelden içe aktarırsınız; aynı numaralı kayıtlar birleşir, mevcut notlar korunur. Müşterileriniz size aittir, istediğiniz an dışa aktarırsınız.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#salonyönetimi #müşterilistesi #randevu #kuaför #berber #güzelliksalonu #omvila
+```
+
 ## 6. Altyapıda sıradaki iş
 
 Seri büyüdükçe kopyala-yapıştır yerine:
