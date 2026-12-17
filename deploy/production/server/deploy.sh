@@ -88,7 +88,7 @@ rm -rf app.prev
 mv app.new app
 cd app
 echo "Başlatılıyor: $short"
-# Uygulama imajlarının `build` bölümü yok; yalnız altyapı imajı (postgres + WAL-G) yoksa sunucuda derlenir.
+# Canlı compose'ta `build` bölümü yok: uygulama imajları release.env'deki özetlerle, postgres compose'taki özetle gelir.
 if ! compose up -d --remove-orphans --wait --wait-timeout 300; then
   echo "Yığın sağlıklı açılmadı. Günlük: cd $dir/app && docker compose -f deploy/production/compose.yml --env-file ../production.env --env-file release.env logs migrate api worker" >&2
   exit 1
