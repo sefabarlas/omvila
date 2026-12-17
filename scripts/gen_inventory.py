@@ -240,6 +240,7 @@ E = {
  ('PushMusteri','Müşteri push','3 / 5','—'),('PushIsletme','İşletme push','3 / 5','—'),('PushKatalog','Push şablonları','3','—'),('WhatsAppKatalog','WhatsApp şablonları (11 Meta hizmet şablonu, T-176)','A10','—'),
  ('EpostaOnay','Randevu onayı e-postası','3','—'),('EpostaDeneme','Deneme bitiyor','6','—'),('EpostaKontor','Kontör azaldı','6','—'),('EpostaOdemeHata','Ödeme alınamadı','6','—'),
  ('Ikonlar','Uygulama ikonları','5','—'),('MagazaIsletme','Mağaza: İşletme','5','—'),('MagazaMusteri','Mağaza: müşteri','5','—'),
+ ('PlayOneCikanMusteri','Play öne çıkan görsel: müşteri (1024×500, mağaza varlığı)','5','—'),('PlayOneCikanIsletme','Play öne çıkan görsel: İşletme (1024×500, mağaza varlığı)','5','—'),
  ('QrKart','QR masa kartı','1','—'),('BaglantiKiti','Bağlantı paylaşım kiti','1','—'),('Hikaye','Hikâye görseli','1','—'),
  ('PaylasimOnizleme','Bağlantı önizlemesi (Open Graph)','2','publicGetBrand'),('Hareket','Hareket kuralları','1','—'),
 ]),
