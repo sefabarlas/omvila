@@ -105,11 +105,10 @@ x-api-env: &api-env
   Telemetry__OtlpEndpoint: http://otel-collector:4318
 
 services:
-  # Resmî imaj + WAL-G (postgres/Dockerfile; taban imaj ve WAL-G ikilisi sabit). Sunucuda derlenir.
+  # Resmî imaj + WAL-G (postgres/Dockerfile; taban imaj ve WAL-G ikilisi sabit). `postgres-imaji` iş akışı GHCR'da derler;
+  # burada etiket ve özetle sabit, Dependabot yeni özeti getirir (ADR-0013 § 3). Özet değişince postgres yeniden başlar.
   postgres:
-    image: omvila-postgres:17.12-walg-v3.0.10
-    build:
-      context: ./postgres
+    image: ghcr.io/sefabarlas/omvila-postgres:17.12-walg-v3.0.10@sha256:d7c2c3036b64640fe6b4dec0c8a12f4abd85512f35e79312686471cd387117c2
     restart: unless-stopped
     command: ['postgres', '-c', 'config_file=/etc/postgresql/postgresql.conf']
     shm_size: 512m
