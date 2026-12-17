@@ -43,7 +43,7 @@ export default defineConfig({
       cwd: '..',
       port,
       reuseExistingServer: !ci,
-      env: { NEXT_PUBLIC_API_URL: 'http://localhost:4011' },
+      env: { API_URL: 'http://localhost:4011' },
       timeout: 120_000,
     },
   ],

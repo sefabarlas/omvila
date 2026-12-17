@@ -13,6 +13,8 @@
 !web/platform-panel/
 !web/rezervasyon/
 !web/tanitim/
+# Caddy'li web imajlarının başlatıcısı (ADR-0013).
+!deploy/web/baslat.sh
 
 # İzin verilen klasörlerin içindeki üretilmiş ve yerel dosyalar.
 **/node_modules/

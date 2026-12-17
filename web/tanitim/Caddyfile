@@ -13,6 +13,19 @@
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 	header ?Cache-Control "no-cache"
 
+	# Çalışma zamanı ayarı (ADR-0013): HTML her ortamda aynıdır (derleme anı CSP özetleri geçerli kalır); ortama bağlı
+	# adresler kapsayıcı ortamından (API_URL, PANEL_URL; biçimlerini deploy/web/baslat.sh denetler).
+	# "Haber al" formu API kökünü buradan okur (src/lib/api.ts).
+	handle /config.json {
+		header Content-Type "application/json"
+		respond `{"apiUrl":"{$API_URL}"}`
+	}
+	# "Giriş yap" ve "Ücretsiz dene" site içi bağlantıdır (src/lib/site.ts); salon paneline gider.
+	@signIn path /giris /giris/
+	redir @signIn {$PANEL_URL}/giris 302
+	@signUp path /kayit /kayit/
+	redir @signUp {$PANEL_URL}/kayit 302
+
 	# trailingSlash: /fiyatlar → /fiyatlar/ (dizinin index.html'i). Bilinmeyen yol 404.html.
 	file_server
 	handle_errors {
