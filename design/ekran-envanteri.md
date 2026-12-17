@@ -403,3 +403,5 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [KullanimKosullariMobil](ekranlar/tanitim-sitesi/KullanimKosullariMobil.png) | Kullanım koşulları (mobil) | — | — | ✓ |
 | [Iletisim](ekranlar/tanitim-sitesi/Iletisim.png) | İletişim (masaüstü) | — | — | ✓ |
 | [IletisimMobil](ekranlar/tanitim-sitesi/IletisimMobil.png) | İletişim (mobil) | — | — | ✓ |
+| [HesapSilme](ekranlar/tanitim-sitesi/HesapSilme.png) | Hesap silme (masaüstü) | — | — | ✓ |
+| [HesapSilmeMobil](ekranlar/tanitim-sitesi/HesapSilmeMobil.png) | Hesap silme (mobil) | — | — | ✓ |

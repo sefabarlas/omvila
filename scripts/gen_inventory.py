@@ -249,6 +249,7 @@ E = {
  ('Kvkk','KVKK aydınlatma metni (masaüstü)','—','—'),('KvkkMobil','KVKK aydınlatma metni (mobil)','—','—'),
  ('KullanimKosullari','Kullanım koşulları (masaüstü)','—','—'),('KullanimKosullariMobil','Kullanım koşulları (mobil)','—','—'),
  ('Iletisim','İletişim (masaüstü)','—','—'),('IletisimMobil','İletişim (mobil)','—','—'),
+ ('HesapSilme','Hesap silme (masaüstü)','—','—'),('HesapSilmeMobil','Hesap silme (mobil)','—','—'),
 ]),
 }
 out = ["# Ekran envanteri", "",
