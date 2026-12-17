@@ -32,7 +32,7 @@ describe('createLaunchNotification', () => {
     const { createLaunchNotification } = await import('./api');
     await createLaunchNotification('defne@ornek.com', true);
     expect(post).toHaveBeenCalledWith('/api/v1/public/launch-notifications', {
-      body: { email: 'defne@ornek.com', consent: true, consentVersion: '2026-12-12' },
+      body: { email: 'defne@ornek.com', consent: true, consentVersion: '2026-12-17' },
     });
   });
 

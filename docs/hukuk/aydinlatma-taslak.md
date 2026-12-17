@@ -10,7 +10,7 @@ Veri sorumlusunun kimliği depoda yazılmaz. Sayfada `{AD_SOYAD}`, `{ADRES}`, `{
 
 ## 1. OMVILA aydınlatma metni (`/yasal/kvkk/`)
 
-**Sürüm:** 2026-12-12 (WhatsApp/Meta notu eklendi, H-07)
+**Sürüm:** 2026-12-17 (doğrulama kodlarının WhatsApp ile Meta'ya aktarımı eklendi, H-07 ve T-177; önceki: 2026-12-12 WhatsApp/Meta notu)
 
 ### Veri sorumlusu
 Bu metin, OMVILA'nın veri sorumlusu olarak işlediği kişisel veriler içindir. Veri sorumlusu: {AD_SOYAD}, {ADRES}. İletişim: {EPOSTA}.
@@ -35,12 +35,12 @@ Sağlık verisi ve özel nitelikli kişisel veri işlemiyoruz. Ödeme kartı bil
 Verileri siz formları doldurduğunuzda, uygulamayı ve paneli kullandığınızda elektronik ortamda topluyoruz. Personel bilgilerini personeli ekleyen işletme yöneticisi girer.
 
 ### Kimlere aktarıyoruz
-- **Altyapı hizmet sağlayıcıları:** sunucu barındırma (Türkiye), e-posta gönderimi, SMS gönderimi, mobil bildirim (Google Firebase). Yalnız hizmetin gerektirdiği kadar ve sözleşmeyle.
+- **Altyapı hizmet sağlayıcıları:** sunucu barındırma (Türkiye), e-posta gönderimi, SMS ve WhatsApp mesajı gönderimi (Verimor; WhatsApp mesajları Meta altyapısından geçer), mobil bildirim (Google Firebase). Yalnız hizmetin gerektirdiği kadar ve sözleşmeyle.
 - **Yetkili kamu kurumları:** kanunun zorunlu kıldığı hallerde.
 - **Muhasebe hizmeti:** fatura ve kayıtlar için.
 
 ### Yurt dışına aktarım
-Hizmet Türkiye'deki sunucularda çalışır. Şu hizmet sağlayıcılarının sunucuları yurt dışındadır: mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (AB). Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır. Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları WhatsApp ile gidebilir; bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu verilerin veri sorumlusu salondur; salonun aydınlatma metni geçerlidir. Bu aktarımlar KVKK md. 9 uyarınca Kurul'un yayımladığı standart sözleşmeyle yapılır ve sözleşme Kurul'a bildirilir.
+Hizmet Türkiye'deki sunucularda çalışır. Şu hizmet sağlayıcılarının sunucuları yurt dışındadır: mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (AB). Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır. Giriş ve doğrulama kodları WhatsApp ile, ulaşmazsa SMS ile gönderilir. WhatsApp ile gönderildiğinde cep telefonu numaranız ve kod, mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu aktarımda veri sorumlusu OMVILA'dır. Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları WhatsApp ile gidebilir; bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu verilerin veri sorumlusu salondur; salonun aydınlatma metni geçerlidir. Bu aktarımlar KVKK md. 9 uyarınca Kurul'un yayımladığı standart sözleşmeyle yapılır ve sözleşme Kurul'a bildirilir.
 
 ### Ne kadar saklıyoruz
 - Açılış duyurusu kaydı: duyuru gönderilince ya da onayınızı geri aldığınızda kullanılmaz hale gelir. Onayın ispatı için onay kaydı (adres, onay zamanı, metin sürümü, IP adresi) yalnız bu amaçla 3 yıl saklanır, sonra silinir.
