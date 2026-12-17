@@ -33,13 +33,13 @@ dependencies:
   lucide_icons_flutter: ^4.0.5
   # Material bileşenleri: Flutter 3.50'de package:flutter/material.dart kullanımdan kalktı, yerine ayrı
   # material_ui paketi (go_router 18.2 ve alchemist 0.15 de buna geçti).
-  material_ui: ^1.11.1
+  material_ui: ^1.13.0
   omvila_api:
     path: ../../packages/api-client-dart
   omvila_ui:
     path: ../../packages/omvila_ui
   # MainBos "Rezervasyon bağlantısını paylaş": sistem paylaşım sayfası (iOS/Android yerel paylaşım).
-  qr: ^3.0.2
+  qr: ^4.0.1
   share_plus: ^13.3.1
   # RandevuDetay "Ara" / "SMS": açılan numarayla tel: / sms: bağlantısı (musteri ile aynı paket).
   url_launcher: ^6.3.0

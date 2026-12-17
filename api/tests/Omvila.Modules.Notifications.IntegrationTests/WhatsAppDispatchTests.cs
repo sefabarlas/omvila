@@ -64,6 +64,27 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
         (await ScalarAsync<long>("SELECT count(*) FROM notifications.credit_transactions")).ShouldBe(0);
     }
 
+    // Kural: canli-ortam.md § WhatsApp'ı açma — deneme sırasında WhatsApp yalnız izin listesindeki numaraya gider, diğerleri
+    // aynı çalışmada SMS alır ve WhatsApp kontörü düşmez (T-177).
+    [Fact]
+    public async Task DuringATrial_OnlyAllowedRecipientsGetWhatsApp_OthersGetSms()
+    {
+        await using var services = Services(allowed: "+905550000002");
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|Sms|Sent|1|");
+        (await ScalarAsync<long>("SELECT count(*) FROM infra.dev_sms_log WHERE sender = 'WhatsApp'")).ShouldBe(0);
+
+        await EnqueueAsync(services, Reminder() with { PhoneE164 = "+905550000002" });
+        await DispatchAsync(services);
+
+        (await ScalarAsync<long>("SELECT count(*) FROM infra.dev_sms_log WHERE sender = 'WhatsApp'")).ShouldBe(1);
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(8);
+    }
+
     [Fact]
     public async Task EventWithoutTemplate_GoesBySms_WhenSmsIsOn()
     {
@@ -206,6 +227,75 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
         (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Failed|0|whatsapp_undelivered");
     }
 
+    // Kural: bildirimler.md § Kanal planı — önceki kodu WhatsApp'tan teslim edilemeyen kişinin sonraki kodu SMS açıkken
+    // doğrudan SMS'ten gider (T-176 (10), T-177; OtpSmsAfterUndeliveredWhatsAppHours).
+    [Fact]
+    public async Task NextOtpCode_GoesBySms_AfterThePreviousOneWasUndeliveredByWhatsApp()
+    {
+        var sender = Undelivered();
+        await using var services = Services(sender: sender);
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+        await PollAsync(services);
+
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+
+        sender.Sent.Count.ShouldBe(1);
+        (await LatestOutboxAsync()).ShouldBe("WhatsApp,Sms|Sms|Sent|0|");
+        (await ScalarAsync<string>("SELECT sender FROM infra.dev_sms_log")).ShouldBe("OMVILA");
+    }
+
+    [Fact]
+    public async Task NextOtpCode_TriesWhatsAppAgain_OnceTheWindowHasPassed()
+    {
+        var sender = Undelivered();
+        await using var services = Services(sender: sender);
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+        await PollAsync(services);
+        ((FakeClock)services.GetRequiredService<IClock>()).Advance(
+            Duration.FromHours(Omvila.SharedKernel.PlatformDefaults.OtpSmsAfterUndeliveredWhatsAppHours) + Duration.FromMinutes(1));
+
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+
+        sender.Sent.Count.ShouldBe(2);
+        (await LatestOutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|0|");
+    }
+
+    [Fact]
+    public async Task NextOtpCode_StaysOnWhatsApp_WhenSmsIsOff()
+    {
+        var sender = Undelivered();
+        await using var services = Services(smsOn: false, sender: sender);
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+        await PollAsync(services);
+
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+
+        sender.Sent.Count.ShouldBe(2);
+        (await LatestOutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|0|");
+    }
+
+    [Fact]
+    public async Task OtpCodeToAnotherPhone_IsNotAffected_ByAnUndeliveredCode()
+    {
+        var sender = Undelivered();
+        await using var services = Services(sender: sender);
+        await EnqueueAsync(services, Otp());
+        await DispatchAsync(services);
+        await PollAsync(services);
+
+        await EnqueueAsync(services, Otp() with { PhoneE164 = "+905550000002" });
+        await DispatchAsync(services);
+
+        sender.Sent.Count.ShouldBe(2);
+        (await LatestOutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|0|");
+    }
+
     [Fact]
     public async Task PendingDelivery_IsAskedAgain_OnlyWithinTheWindow()
     {
@@ -253,14 +343,18 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
     private static SmsNotification Otp() => new(
         NotificationEvents.OtpCode, Phone, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = "482193" });
 
-    private ServiceProvider Services(bool smsOn = true, StubWhatsAppSender? sender = null)
+    private ServiceProvider Services(bool smsOn = true, StubWhatsAppSender? sender = null, string allowed = "")
     {
         var settings = db.Settings();
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
         return db.CreateServices(configure: services =>
         {
             services.AddNotificationsModule(configuration);
-            services.Configure<WhatsAppOptions>(o => o.Provider = WhatsAppOptions.FakeProvider);
+            services.Configure<WhatsAppOptions>(o =>
+            {
+                o.Provider = WhatsAppOptions.FakeProvider;
+                o.AllowedRecipients = allowed;
+            });
             if (!smsOn)
             {
                 services.Configure<Omvila.Infrastructure.Sms.SmsOptions>(o => o.Provider = string.Empty);
@@ -296,6 +390,12 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
     private Task<string> OutboxAsync() => ScalarAsync<string>("""
         SELECT array_to_string(channel_plan, ',') || '|' || coalesce(channel_used, '-') || '|' || status || '|' || credits_consumed || '|' || coalesce(failure_reason, '')
         FROM notifications.notification_outbox
+        """);
+
+    /// <summary>Son yazılan satır: plan|kullanılan kanal|durum|kontör|hata.</summary>
+    private Task<string> LatestOutboxAsync() => ScalarAsync<string>("""
+        SELECT array_to_string(channel_plan, ',') || '|' || coalesce(channel_used, '-') || '|' || status || '|' || credits_consumed || '|' || coalesce(failure_reason, '')
+        FROM notifications.notification_outbox ORDER BY id DESC LIMIT 1
         """);
 
     private async Task<T> ScalarAsync<T>(string sql)

@@ -68,7 +68,7 @@ internal sealed class PollWhatsAppDeliveries(
             return;
         }
 
-        if (message.MarkWhatsAppUndelivered(delivery.FailureReason ?? "whatsapp_undelivered", now, smsOptions.Value.IsEnabled) is not { } refund)
+        if (message.MarkWhatsAppUndelivered(delivery.FailureReason ?? WhatsAppDelivery.UndeliveredReason, now, smsOptions.Value.IsEnabled) is not { } refund)
         {
             return;
         }

@@ -36,6 +36,10 @@ internal sealed class NotificationMessageConfiguration : IEntityTypeConfiguratio
         builder.HasIndex(x => x.ScheduledUtc)
             .HasFilter("status = 'Sent' AND channel_used = 'WhatsApp' AND delivered_utc IS NULL")
             .HasDatabaseName("ix_notification_outbox_whatsapp_open");
+        // WhatsApp'tan ulaşmayan önceki kod (DispatchNotifications; T-177): kişinin sonraki kodu SMS'ten gider.
+        builder.HasIndex(x => new { x.RecipientPhone, x.CreatedUtc })
+            .HasFilter("event_code = 'otp.code' AND status = 'Failed'")
+            .HasDatabaseName("ix_notification_outbox_otp_failed");
         // Teslim raporu satırı sağlayıcı kimliğiyle bulur (platform bağlamında, marka bilinmeden).
         builder.HasIndex(x => x.ProviderMessageId).HasFilter("provider_message_id IS NOT NULL");
     }

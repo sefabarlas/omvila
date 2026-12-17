@@ -3,6 +3,51 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
+/// Büyük başlık metni. Tek sözcüklük uzun başlık ("Değerlendirmeler") harf
+/// ortasından kırılmaz, sığacak kadar küçülür. Çok sözcüklü başlık en çok
+/// [_minScale]'e kadar küçülür; daha uzunsa (uzun ürün veya müşteri adı)
+/// tam boyutta alt satıra sarar.
+class _TitleText extends StatelessWidget {
+  const new(this.title, {required this.style});
+
+  final String title;
+  final TextStyle style;
+
+  static const _minScale = 0.8;
+  static const _maxLines = 3;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final singleWord = !title.trim().contains(RegExp(r'\s'));
+      if (!singleWord) {
+        final painter = TextPainter(
+          text: TextSpan(text: title, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final width = painter.width;
+        painter.dispose();
+        if (width * _minScale > constraints.maxWidth) {
+          return Text(
+            title,
+            maxLines: _maxLines,
+            overflow: TextOverflow.ellipsis,
+            style: style,
+          );
+        }
+      }
+
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(title, maxLines: 1, style: style),
+      );
+    },
+  );
+}
+
 /// Sekme ve alt ekran başlığı: geri oku (yığında önceki sayfa varsa), üst
 /// satır ("Randevusuz gelenler", "Kadıköy"), büyük başlık ve sağda eylem.
 class ScreenTitle extends StatelessWidget {
@@ -64,24 +109,21 @@ class ScreenTitle extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                  // Tek sözcüklük uzun başlık ("Değerlendirmeler") büyük
-                  // yazıda harf ortasından kırılmaz, sığacak kadar küçülür.
                   Semantics(
                     header: true,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
-                      ),
+                    child: _TitleText(
+                      title,
+                      style: OmvilaYazi.buyukBaslik.copyWith(color: r.metin),
                     ),
                   ),
                 ],
               ),
             ),
-            ?action,
+            // Başlığın son harfi yuvarlak düğmeye değmez (UrunDetay).
+            if (action != null) ...[
+              const SizedBox(width: OmvilaBosluk.bosluk3),
+              action,
+            ],
           ],
         ),
       ],

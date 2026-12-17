@@ -13,6 +13,20 @@ public sealed class WhatsAppOptions
 
     public string Provider { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Deneme (T-177): virgülle ayrılmış E.164 numaralar. Doluysa WhatsApp yalnız bu numaralara gider; diğer numaralar için
+    /// kanal kapalı sayılır ve mesaj aynı çalışmada SMS'e geçer. Ekran metinleri bu sürede SMS'i anlatır (MessageChannels).
+    /// Boş: kısıt yok. Ortamdan: <c>WhatsApp__AllowedRecipients</c>.
+    /// </summary>
+    public string AllowedRecipients { get; set; } = string.Empty;
+
+    /// <summary>İzin listesi dolu mu?</summary>
+    public bool RestrictsRecipients => ParseRecipients(AllowedRecipients).Count > 0;
+
+    public static IReadOnlySet<string> ParseRecipients(string? value) =>
+        (value ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToHashSet(StringComparer.Ordinal);
+
     /// <summary>Kanal açık mı (sağlayıcı seçili)?</summary>
     public bool IsEnabled => Provider.Length > 0;
 
