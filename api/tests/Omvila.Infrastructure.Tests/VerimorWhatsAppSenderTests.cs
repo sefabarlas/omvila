@@ -69,7 +69,7 @@ public sealed class VerimorWhatsAppSenderTests
     [InlineData(HttpStatusCode.UnprocessableEntity, "{}", WhatsAppSendStatus.Rejected, "whatsapp_422")]
     [InlineData(HttpStatusCode.Unauthorized, "{\"detail\":\"Invalid or inactive API key\"}", WhatsAppSendStatus.Failed, "whatsapp_401")]
     [InlineData(HttpStatusCode.Forbidden, "{\"detail\":\"Pazarlama şablonları harici API'den gönderilemez.\"}", WhatsAppSendStatus.Failed, "whatsapp_403")]
-    [InlineData(HttpStatusCode.TooManyRequests, "{\"error\":\"Rate limit exceeded: 60 per 1 minute\"}", WhatsAppSendStatus.Failed, "whatsapp_429")]
+    [InlineData(HttpStatusCode.TooManyRequests, "{\"error\":\"Rate limit exceeded: 60 per 1 minute\"}", WhatsAppSendStatus.Throttled, "whatsapp_429")]
     [InlineData(HttpStatusCode.BadGateway, "<html></html>", WhatsAppSendStatus.Failed, "whatsapp_502")]
     public async Task ProviderErrors_AreClassified(HttpStatusCode status, string body, WhatsAppSendStatus expected, string reason)
     {
@@ -107,7 +107,7 @@ public sealed class VerimorWhatsAppSenderTests
               {"id":"other","status":"failed"}],"total":4,"limit":100,"offset":0}
             """);
 
-        var (result, logs) = await DeliveriesAsync(handler, "a", "b", "c", "missing");
+        var (result, logs) = await DeliveriesAsync(handler, ["a", "b", "c", "missing"]);
 
         result.Count.ShouldBe(3);
         result["a"].ShouldBe(new WhatsAppDelivery(WhatsAppDeliveryStatus.Delivered, Instant.FromUtc(2026, 12, 14, 10, 0)));
@@ -122,7 +122,7 @@ public sealed class VerimorWhatsAppSenderTests
     {
         var handler = new PagedHandler(page => page == 1 ? FullPage("wanted") : FullPage("x"));
 
-        var (result, _) = await DeliveriesAsync(handler, "wanted");
+        var (result, _) = await DeliveriesAsync(handler, ["wanted"]);
 
         result.ShouldContainKey("wanted");
         handler.Urls.Count.ShouldBe(2);
@@ -133,7 +133,7 @@ public sealed class VerimorWhatsAppSenderTests
     {
         var handler = new PagedHandler(_ => FullPage("x"));
 
-        var (result, _) = await DeliveriesAsync(handler, "wanted");
+        var (result, _) = await DeliveriesAsync(handler, ["wanted"]);
 
         result.ShouldBeEmpty();
         handler.Urls.Count.ShouldBe(VerimorWhatsAppSender.MaxStatusPages, "hız sınırı gönderimle ortak");
@@ -142,20 +142,52 @@ public sealed class VerimorWhatsAppSenderTests
     [Fact]
     public async Task Deliveries_OnError_ReturnWhatWasFound()
     {
-        var (result, logs) = await DeliveriesAsync(new PagedHandler(_ => null), "a");
+        var (result, logs) = await DeliveriesAsync(new PagedHandler(_ => null), ["a"]);
 
         result.ShouldBeEmpty();
         logs.ShouldHaveSingleItem();
     }
 
+    // Kural: bütçe doluysa istek Verimor'a gitmez; gönderim Throttled döner (dağıtıcı mesajı erteler), teslim sorgusu o turu bırakır.
+    [Fact]
+    public async Task Send_WhenTheBudgetIsSpent_IsThrottledWithoutARequest()
+    {
+        var budget = WhatsAppRequestBudgetTests.Budget(new WhatsAppRequestBudgetTests.SettableClock(Instant.FromUtc(2026, 12, 17, 9, 0)), limit: 1);
+        var handler = new StubHandler(HttpStatusCode.Accepted, $$"""{"id":"{{MessageId}}","status":"pending"}""");
+
+        (await SendAsync(handler, Utility, budget)).Result.Status.ShouldBe(WhatsAppSendStatus.Accepted);
+        handler.Request = null;
+        var (result, logs) = await SendAsync(handler, Utility, budget);
+
+        result.ShouldBe(new WhatsAppSendResult(WhatsAppSendStatus.Throttled, FailureReason: VerimorWhatsAppSender.ThrottledReason));
+        handler.Request.ShouldBeNull();
+        logs.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Deliveries_ShareTheBudget_AndStopWhenItIsSpent()
+    {
+        var budget = WhatsAppRequestBudgetTests.Budget(new WhatsAppRequestBudgetTests.SettableClock(Instant.FromUtc(2026, 12, 17, 9, 0)), limit: 2);
+        var handler = new PagedHandler(_ => FullPage("x"));
+
+        var (result, _) = await DeliveriesAsync(handler, ["wanted"], budget);
+
+        result.ShouldBeEmpty();
+        handler.Urls.Count.ShouldBe(2, "üçüncü sayfa bütçeyi aşardı");
+    }
+
+    private static WhatsAppRequestBudget OpenBudget() =>
+        WhatsAppRequestBudgetTests.Budget(new WhatsAppRequestBudgetTests.SettableClock(Instant.FromUtc(2026, 12, 17, 9, 0)), limit: 1000);
+
     private static string FullPage(string firstId) =>
         $$"""{"data":[{"id":"{{firstId}}","status":"delivered"}{{string.Concat(Enumerable.Repeat(""",{"id":"y","status":"sent"}""", 99))}}]}""";
 
-    private static async Task<(IReadOnlyDictionary<string, WhatsAppDelivery> Result, List<string> Logs)> DeliveriesAsync(PagedHandler handler, params string[] ids)
+    private static async Task<(IReadOnlyDictionary<string, WhatsAppDelivery> Result, List<string> Logs)> DeliveriesAsync(
+        PagedHandler handler, string[] ids, WhatsAppRequestBudget? budget = null)
     {
         var logger = new CapturingLogger();
         var sender = new VerimorWhatsAppSender(
-            new StubHttpClientFactory(handler), Options.Create(new VerimorWhatsAppProviderOptions { ApiKey = ApiKey }), logger);
+            new StubHttpClientFactory(handler), Options.Create(new VerimorWhatsAppProviderOptions { ApiKey = ApiKey }), budget ?? OpenBudget(), logger);
         return (await sender.GetDeliveriesAsync(ids, Instant.FromUtc(2026, 12, 14, 9, 0), TestContext.Current.CancellationToken), logger.Lines);
     }
 
@@ -177,17 +209,18 @@ public sealed class VerimorWhatsAppSenderTests
         }
     }
 
-    private static async Task<(WhatsAppSendResult Result, List<string> Logs)> SendAsync(HttpMessageHandler handler, WhatsAppMessage message)
+    private static async Task<(WhatsAppSendResult Result, List<string> Logs)> SendAsync(
+        HttpMessageHandler handler, WhatsAppMessage message, WhatsAppRequestBudget? budget = null)
     {
         var logger = new CapturingLogger();
         var sender = new VerimorWhatsAppSender(
-            new StubHttpClientFactory(handler), Options.Create(new VerimorWhatsAppProviderOptions { ApiKey = ApiKey }), logger);
+            new StubHttpClientFactory(handler), Options.Create(new VerimorWhatsAppProviderOptions { ApiKey = ApiKey }), budget ?? OpenBudget(), logger);
         return (await sender.SendAsync(message, TestContext.Current.CancellationToken), logger.Lines);
     }
 
     private sealed class StubHandler(HttpStatusCode status, string body) : HttpMessageHandler
     {
-        public HttpRequestMessage? Request { get; private set; }
+        public HttpRequestMessage? Request { get; set; }
 
         public string? Body { get; private set; }
 
