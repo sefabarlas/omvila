@@ -173,6 +173,9 @@ describe('düzen', () => {
     expect(
       within(footer).getByRole('link', { name: 'KVKK aydınlatma metni' }).getAttribute('href'),
     ).toMatch(/^\/yasal\/kvkk\/?$/);
+    expect(within(footer).getByRole('link', { name: 'Hesap silme' }).getAttribute('href')).toMatch(
+      /^\/yasal\/hesap-silme\/?$/,
+    );
   });
 });
 

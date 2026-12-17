@@ -93,6 +93,37 @@ void main() {
     expect(find.text('Talepleri anında görün'), findsOneWidget);
   });
 
+  // Adresler dart-define'dan (TERMS_OF_USE_URL, PRIVACY_NOTICE_URL); yoksa
+  // metin bağlantısız yazılır (T-56 (7) deseni), sabit adres kodda yok.
+  testWidgets('koşullar ve aydınlatma metni dış tarayıcıda açılır', (
+    tester,
+  ) async {
+    final terms = Uri.parse('https://omvila.com.tr/yasal/kullanim-kosullari/');
+    final notice = Uri.parse('https://omvila.com.tr/yasal/kvkk/');
+    final h = signedOut()
+      ..termsOfUseUrl = terms
+      ..privacyNoticeUrl = notice;
+    await openSignup(tester, h);
+    await tester.ensureVisible(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    await tester.tapOnText(find.textRange.ofSubstring('Kullanım koşullarını'));
+    await tester.tapOnText(find.textRange.ofSubstring('aydınlatma metninde'));
+    await tester.pumpAndSettle();
+    expect(h.launcher.opened, [terms, notice]);
+  });
+
+  testWidgets('adresler yoksa metin bağlantısız', (tester) async {
+    final h = signedOut();
+    await openSignup(tester, h);
+    await tester.ensureVisible(find.byType(Checkbox));
+    await tester.pumpAndSettle();
+    await tester.tapOnText(find.textRange.ofSubstring('Kullanım koşullarını'));
+    await tester.tapOnText(find.textRange.ofSubstring('aydınlatma metninde'));
+    await tester.pumpAndSettle();
+    expect(h.launcher.opened, isEmpty);
+    expect(find.text('İşletmenizi oluşturun'), findsOneWidget);
+  });
+
   testWidgets('koşullar kabul edilmeden kod gönderilmez', (tester) async {
     final h = signedOut();
     await openSignup(tester, h);
