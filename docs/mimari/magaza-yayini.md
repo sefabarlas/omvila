@@ -32,7 +32,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | İnceleme ekibinin girişi (telefon + kod) | (a) | #543; açmak (b): § 5.1 |
 | OMVILA İşletme'de hesap silme | (k) | § 8 R1: Apple 5.1.1(v) |
 | İşletme uygulamasında kontör ve abonelik satın alma | (k) | § 8 R2: Apple 3.1.1, Play ödeme politikası |
-| Play hesap silme bağlantısı (web) | (a) tasarımla | § 8 R3 |
+| Play hesap silme bağlantısı (web) | (a) | § 8 R3: `https://omvila.com.tr/yasal/hesap-silme/` (tanıtım sitesi; açılışa kadar test sunucusunda) |
 | Play öne çıkan görsel (1024 × 500) | (a) tasarımla | § 6 |
 | D-U-N-S, Play kurumsal hesap, Play kayıtları | (b) | § 2.1; şirket tescilini bekler |
 | Play App Signing parmak izinin sunucuya girilmesi | (b) | § 2.1 adım 6 |
@@ -205,7 +205,8 @@ Kamera (QR okuma) ve takvim (takvime ekle) izinleri veri toplamaz; görüntü ve
 |---|---|
 | Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | Evet |
 | Toplanan tüm veriler aktarım sırasında şifreleniyor mu? | Evet |
-| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sağlıyor musunuz? | Müşteri: evet (uygulamada Profil › Hesabı sil; web bağlantısı § 8 R3). İşletme: § 8 R1 kararına bağlı |
+| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sağlıyor musunuz? | Evet. Müşteri: uygulamada Profil › İzinlerim (KVKK) › Hesabımı ve verilerimi sil. İşletme: Menü › Hesap › Hesabı sil (§ 8 R1) |
+| Hesap silme URL'si | `https://omvila.com.tr/yasal/hesap-silme/` (iki uygulama için aynı; uygulamadaki adımlar, `info@omvila.com.tr` ile başvuru, silinen ve saklanan veriler, § 8 R3) |
 | Paylaşılan veri | Yok (FCM, SMS ve e-posta sağlayıcıları hizmet sağlayıcıdır) |
 
 Toplanan türler (hepsi "toplanıyor", "isteğe bağlı değil" yalnız telefon ve kimlik; amaç "Uygulama işlevselliği" ve "Hesap yönetimi"; geçici işleme değil):
@@ -357,7 +358,7 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 |---|---|---|---|
 | R1 | **OMVILA İşletme'de hesap silme yok.** Uygulamada işletme kaydı (Kayıt ekranı) var, hesap veya işletme silme yok; sözleşmede de uç yok | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de hesap silme bağlantısı ister. İnceleme reddi | Menü › Hesap'ta "Hesabı sil": personel için üyeliği bitirir; sahip için işletmeyi kapatma talebi (abonelik, saklama süreleri ve müşteri verisinin salona ait olması nedeniyle anında silme yerine talep + e-posta onayı). Ürün kararı, tasarım ve sözleşme gerekir |
 | R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir) | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Mağaza derlemelerinde satın alma akışlarını (Kontör al, Havale bildir) kaldırıp yalnız bilgi göstermek: bakiye, plan, abonelik durumu ve bağlantısız "Kontör ve abonelik salon panelinden yönetilir." metni. Dışarıdaki ödeme yoluna giden buton veya bağlantı olmaz. Ürün kararı ve tasarım gerekir |
-| R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/`: iki uygulamada silme adımları ve e-posta ile başvuru. Önce tasarım (tanıtım sitesi tuvali) |
+| R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Yapıldı (17 Aralık 2026): tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/` (HesapSilme.png): iki uygulamada silme adımları, `info@omvila.com.tr` ile başvuru (telefon numarasıyla doğrulama), silinen ve saklanan veriler. Sayfa robots.txt'de kapalı ama erişilebilir. Açılış `omvila.com.tr`'yi Yakında'dan siteye çevirmeden Play formuna girilmez; hukuk teyidi H-08. İşletme akışı R1'le değişirse metin de değişir |
 | R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Menü › Ayarlar'a "Aydınlatma metni" satırı (`PRIVACY_NOTICE_URL`); tasarım gerekir |
 | R5 | **İnceleme girişi** | § 5.1 | #543 (onaylandı, 16 Aralık 2026) |
 | R6 | Müşteri uygulamasının `Info.plist`'inde `NSContactsUsageDescription` ("Takvime eklerken konum önerileri için kullanılır.") | Uygulama kişilere erişmiyor; incelemeci izin metnini sorgulayabilir | Hangi eklentinin istediği doğrulanıp gerekmiyorsa kaldırılır |
