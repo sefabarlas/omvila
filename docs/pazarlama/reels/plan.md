@@ -25,7 +25,7 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | 11 | `urun-stok` | Raftaki ürünün kaçı kaldı; ürün kasaya yazılır, stoktan düşer, azalan ürün işaretlenir (Dilim 11). Yalnız salonda satış. Kapanış "Raftaki ürün de kayıtlı." (hazır; seslendirme ve altında efektler, 11 sn) | — |
 | 12 | `hediye-ceki` | Salonda hediye çeki satılır, müşteri kodla kullanır, tutar hesaptan düşer (Dilim 9). Para salonun kasasına girer; online satış yok. Kapanış "Hediyesi salonunuzdan." (hazır; seslendirme ve altında efektler, 13 sn; H-06 yüzünden tam ekran yerine kırpılmış ekran parçaları) | — |
 | — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
-| Lansman | `yayinda` | Logo animasyonu + "Omvila yayında" + 14 gün ücretsiz deneme; ardından § 2'nin kalanı | — |
+| Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "14 gün ücretsiz deneyin · Kart bilgisi gerekmez · omvila.com.tr" (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. On dört gün ücretsiz deneyin… kart bilgisi gerekmeden."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
 | Lansman sonrası | `kurucu` | Kurucunun kameraya 30–40 sn konuşması: neden, hangi dert. Kurucu kameraya hazır olduğunda; metni biz hazırlarız | — |
 
 1–7 Aralık 2026'da paylaşıldı. 8–12, açılış tarihi belli olmadığı için hesabı açılışa kadar canlı tutar; açılıştan önce çıkarsa "Yakında" ile, sonra çıkarsa "On dört gün ücretsiz deneyin" ile biter (yalnız kapanış sahnesi ve son cümle değişir).
@@ -64,14 +64,14 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 2 | `hatirlatma` | Müşteri randevuyu unuttu | 1 gün ve 2 saat önce SMS kendiliğinden gider; uygulaması olana bildirim | SMS ve kilit ekranı bildirimi çizildi (metinler `bildirimler.md` şablonlarından, kilit ekranı `PushMusteri` düzeninde) | Hazır (seslendirmeli) |
 | 3 | `bekleme` | İptal geldi, saat boş kalacak | Saat bekleme listesindekine teklif edilir, 15 dk onun için tutulur | Rezervasyon `BeklemeTeklif` (panel listesi şeritli ve küçük kaldığı için salon tarafı kartla anlatıldı) | Hazır (seslendirmeli) |
 | 4 | `gece-randevu` | Saat 23:40, telefonunuz sessizde | Müşteri bağlantınızdan üye olmadan randevu alır; sabah takvimde görürsünüz | Rezervasyon `Saat` (gün şeridi kırpıldı), `Basari`; sabah takvimi çizildi (panel `Main` görüntüsünde başka tarih ve şeritler var) | Hazır (seslendirmeli) |
-| 5 | `baglanti-qr` | Instagram'dan "fiyat ne, yer var mı" mesajları | Bağlantı hikâye görseliyle paylaşılır, QR kart tezgâhta durur; müşteri boş saati kendisi seçer | İşletme `RezervasyonSayfasi` (paylaş, QR kartı, hikâye görseli), rezervasyon salon sayfası | Metin (yeniden yazıldı) |
-| 6 | `kapida-sira` | Randevusuz gelen müşteri ne kadar bekleyecek | Kapıda sıra: kim bekliyor, tahmini süre; sırası gelince randevuya çevir | İşletme `Sira`, `SiraEkle` | Metin |
-| 7 | `gelmedi` | 15 dakika geçti, müşteri yok | Randevu kendiliğinden "Gelmedi" olur; geldiyse geri alınır; iki kez gelmeyen riskli sayılır | Panel `Main`, müşteri kartı | Metin |
-| 8 | `kasa` | Gün bitti, kasa tuttu mu | Tamamla ve ödeme al; günün tahsilatları; günü kapat | İşletme `OdemeAl`, `Kasa`, `GunKapat` | Metin |
-| 9 | `prim` | Ay sonu prim hesabı | Prim kendiliğinden hesaplanır; personel kendi primini görür | İşletme `Raporlar`, Menü'deki primim kartı | Metin |
-| 10 | `paket` | 10 seanslık paketin kaçı kaldı | Paket satılır, seans her randevuda düşer, müşteri kalanını görür | İşletme `PaketSat`, `MusteriKartiPaketler` | Metin |
-| 11 | `gecis` | Eski programdan geçmek gözünüzü korkutuyor | Müşteri listesi CSV ile gelir, aynı kişiler birleşir; veri size aittir | Panel `MusteriIceAktar`, `Musteriler` | Metin |
-| 12 | `deneme` | Kart bilgisi istemeyen deneme var mı | 14 gün ücretsiz, kart gerekmez, 200 mesaj kontörü hediye | İşletme `Kayit`, `MainKurulum` | Metin (kontör adı güncellendi) |
+| 5 | `baglanti-qr` | Instagram'dan "fiyat ne, yer var mı" mesajları | Bağlantı hikâye görseliyle paylaşılır, QR kart tezgâhta durur; müşteri boş saati kendisi seçer | İşletme `RezervasyonSayfasi`, QR kartı ve hikâye görseli (adres r.omvila.com.tr ile geçici çizildi), rezervasyon `Saat` (gece-randevu ile aynı kırpma) | Hazır: seslendirme ve altında efektler, 13,2 sn |
+| 6 | `kapida-sira` | Randevusuz gelen müşteri ne kadar bekleyecek | Kapıda sıra: kim bekliyor, tahmini süre; sırası gelince randevuya çevir | İşletme `Sira`, `SiraEkle` (yalnız panel kısmı, Sıra'nın üstüne kayar) | Hazır: seslendirme ve altında efektler, 13,2 sn |
+| 7 | `gelmedi` | 15 dakika geçti, müşteri yok | Randevu kendiliğinden "Gelmedi" olur; geldiyse geri alınır; iki kez gelmeyen riskli sayılır | İşletme randevu ayrıntısı (Gelmedi), "Gelmedi işaretini geri al" paneli, müşteri kartı ("2 kez gelmedi"); üçü bu video için geçici golden testiyle çizildi, testler depoya girmedi. Kapora çipinde "Kapora ayarı sizde" | Hazır: seslendirme ve altında efektler, 14,9 sn |
+| 8 | `kasa` | Gün bitti, kasa tuttu mu | Tamamla ve ödeme al; günün tahsilatları; günü kapat | İşletme `OdemeAl` ve `GunKapat` (yalnız alttan açılan panel, `BugunSahip` ve `Kasa`nın üstüne kayar), `Kasa` | Hazır: seslendirme ve altında efektler, 12,6 sn |
+| 9 | `prim` | Ay sonu prim hesabı | Prim kendiliğinden hesaplanır; personel kendi primini görür | İşletme `Raporlar` (Personel ve prim satırları), personelin `Primim` ekranı | Hazır: seslendirme ve altında efektler, 13 sn |
+| 10 | `paket` | 10 seanslık paketin kaçı kaldı | Paket satılır, seans her randevuda düşer, müşteri kalanını görür | İşletme `PaketSat`, `MusteriKartiPaketler` (seansın düşmesi ekranın üstüne çizilir: 3/5 → 2/5), müşteri `Paketlerim` | Hazır: seslendirme ve altında efektler, 12,3 sn |
+| 11 | `gecis` | Eski programdan geçmek gözünüzü korkutuyor | Müşteri listesi CSV ile gelir, aynı kişiler birleşir; veri size aittir | Panel `MusteriIceAktar`, `Musteriler` (e2e, 2x; deneme ve kontör şeritleri kırpıldı), dizüstü çerçevesi | Hazır: seslendirme ve altında efektler, 13,3 sn |
+| 12 | `deneme` | Kart bilgisi istemeyen deneme var mı | 14 gün ücretsiz, kart gerekmez, 200 mesaj kontörü hediye | İşletme `Kayit` ("Ücretsiz deneme, kart gerekmez" satırı); kart ve kontör hediyesi çizim (kontör ekranı WhatsApp'ı andığı, abonelik ekranında tutar ve IBAN olduğu için kullanılmaz) | Hazır: seslendirme ve altında efektler, 11,5 sn |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -128,7 +128,7 @@ Randevu orada.
 Gün boyu aynı mesaj.
 
 [confident] Rezervasyon bağlantınızı… hikâyenizde paylaşın.
-QR kartı tezgâha koyun.
+Karekod kartını tezgâha koyun.
 
 [cheerful] Müşteri boş saati kendisi seçer.
 
@@ -165,7 +165,7 @@ Geç geldiyse geri alırsınız.
 [warm] Gün bitti.
 Kasa tuttu mu?
 
-[confident] Randevuyu tamamlarken ödemeyi alırsınız.
+[confident] Randevu biterken ödemeyi yazın.
 Nakit, kart, havale… hepsi tek listede.
 
 [cheerful] Günü kapatın… rakamlar hazır.
