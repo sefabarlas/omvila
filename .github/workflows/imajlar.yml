@@ -1,0 +1,113 @@
+name: imajlar
+
+# Aynı imaj kuralı (yol haritası A9, ADR-0013): main'e her birleşmede uygulama imajları bir kez derlenir ve GHCR'a commit
+# etiketiyle konur: ghcr.io/sefabarlas/omvila-<servis>:<40 haneli commit>. Test sunucusu bu etiketle çeker ve çektiği
+# özeti kaydeder; canlı yalnız testte denenmiş özeti çeker. Sunucularda uygulama derlenmez.
+# İmaja org.opencontainers.image.revision etiketi konur; sunucular çektikleri imajın bu etiketini commit'le karşılaştırır.
+# Web imajları itilmeden önce duman testinden geçer (deploy/web/smoke.sh). PR'da yalnız derlenir ve denenir, itilmez.
+#
+# Tanıtım sitesinin ortamdan bağımsız derleme değerleri Actions değişkenlerindendir (Settings › Secrets and variables ›
+# Actions › Variables; depoya yazılmaz): VERI_SORUMLUSU_AD, VERI_SORUMLUSU_ADRES, VERI_SORUMLUSU_EPOSTA, ILETISIM_TELEFON,
+# ILETISIM_VERGI. İlk üçü yoksa main derlemesi durur (KVKK aydınlatma metni); PR derlemesi demo değerle sürer.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - '**/Dockerfile'
+      - '.dockerignore'
+      - 'deploy/web/**'
+      - 'web/*/Caddyfile'
+      - '.github/workflows/imajlar.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: imajlar-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { service: api, context: api, dockerfile: api/Dockerfile }
+          - { service: salon-panel, context: ., dockerfile: web/salon-panel/Dockerfile }
+          - { service: platform-panel, context: ., dockerfile: web/platform-panel/Dockerfile }
+          - { service: rezervasyon, context: ., dockerfile: web/rezervasyon/Dockerfile }
+          - { service: tanitim, context: ., dockerfile: web/tanitim/Dockerfile }
+    env:
+      IMAGE: ghcr.io/sefabarlas/omvila-${{ matrix.service }}
+      SERVICE: ${{ matrix.service }}
+      PUSH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: GHCR'a giriş
+        if: env.PUSH == 'true'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+
+      # Katman önbelleği GHCR'da (<imaj>:buildcache); docker-container sürücüsü dışa aktarabilir.
+      - name: Derleyiciyi hazırla
+        run: docker buildx create --use --driver docker-container --name omvila >/dev/null
+
+      - name: Derle
+        env:
+          CONTEXT: ${{ matrix.context }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+          EVENT: ${{ github.event_name }}
+          VERI_SORUMLUSU_AD: ${{ vars.VERI_SORUMLUSU_AD }}
+          VERI_SORUMLUSU_ADRES: ${{ vars.VERI_SORUMLUSU_ADRES }}
+          VERI_SORUMLUSU_EPOSTA: ${{ vars.VERI_SORUMLUSU_EPOSTA }}
+          ILETISIM_TELEFON: ${{ vars.ILETISIM_TELEFON }}
+          ILETISIM_VERGI: ${{ vars.ILETISIM_VERGI }}
+        run: |
+          args=()
+          if [ "$SERVICE" = tanitim ]; then
+            if [ "$EVENT" = pull_request ]; then
+              # PR derlemesi itilmez: değişken yoksa lib/kvkk.ts'teki demo değerleri.
+              : "${VERI_SORUMLUSU_AD:=Defne Kaya}" "${VERI_SORUMLUSU_ADRES:=Moda Caddesi No 1, Kadıköy, İstanbul}"
+              : "${VERI_SORUMLUSU_EPOSTA:=kvkk@omvila.com.tr}"
+            fi
+            # Kanonik kök her ortamda canlı adres (ADR-0013); test kopyası kenarda noindex.
+            args+=(
+              --build-arg NEXT_PUBLIC_SITE_URL=https://omvila.com.tr
+              --build-arg "NEXT_PUBLIC_VERI_SORUMLUSU_AD=$VERI_SORUMLUSU_AD"
+              --build-arg "NEXT_PUBLIC_VERI_SORUMLUSU_ADRES=$VERI_SORUMLUSU_ADRES"
+              --build-arg "NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA=$VERI_SORUMLUSU_EPOSTA"
+              --build-arg "NEXT_PUBLIC_ILETISIM_TELEFON=$ILETISIM_TELEFON"
+              --build-arg "NEXT_PUBLIC_ILETISIM_VERGI=$ILETISIM_VERGI"
+            )
+          fi
+          if [ "$PUSH" = true ]; then
+            args+=(--cache-to "type=registry,ref=$IMAGE:buildcache,mode=max")
+          fi
+          docker buildx build "$CONTEXT" -f "$DOCKERFILE" --platform linux/amd64 --load \
+            --tag "$IMAGE:$GITHUB_SHA" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --cache-from "type=registry,ref=$IMAGE:buildcache" \
+            "${args[@]}"
+
+      - name: Duman testi
+        if: matrix.service != 'api'
+        run: deploy/web/smoke.sh "$SERVICE" "$IMAGE:$GITHUB_SHA"
+
+      - name: GHCR'a it
+        if: env.PUSH == 'true'
+        run: |
+          docker push -q "$IMAGE:$GITHUB_SHA"
+          digest=$(docker image inspect -f '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE:$GITHUB_SHA" | grep -m1 "^$IMAGE@")
+          echo "| \`$SERVICE\` | \`$digest\` |" >> "$GITHUB_STEP_SUMMARY"
