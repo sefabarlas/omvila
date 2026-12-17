@@ -1,12 +1,19 @@
 import { createManageClient } from '@omvila/api-client-ts';
 import type { components } from '@omvila/api-client-ts';
+import { browserRuntimeConfig, firstUrl } from '@omvila/ui-web/runtime-config';
 import { auth } from './auth';
 
 export type ManageSession = components['schemas']['ManageSession'];
 
-/** API kökü: VITE_API_URL, yoksa Prism mock (pnpm --filter @omvila/contracts mock). */
-export const apiBaseUrl: string =
-  (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:4010';
+/**
+ * API kökü: imajdaki Caddy'nin /config.js'i (çalışma zamanı ayarı, ADR-0013); yerel geliştirmede VITE_API_URL, o da
+ * yoksa Prism mock (pnpm --filter @omvila/contracts mock).
+ */
+export const apiBaseUrl: string = firstUrl(
+  'http://localhost:4010',
+  browserRuntimeConfig().apiUrl,
+  import.meta.env.VITE_API_URL as string | undefined,
+);
 
 const webHeaders = { 'X-Client-Type': 'web', 'X-Requested-With': 'XMLHttpRequest' };
 

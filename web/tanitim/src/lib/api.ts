@@ -1,9 +1,23 @@
 import { createPublicClient, unwrap } from '@omvila/api-client-ts';
+import { firstUrl, type RuntimeConfig } from '@omvila/ui-web/runtime-config';
 import { kvkkVersion } from './kvkk';
 
-/** API kökü: NEXT_PUBLIC_API_URL (derlemede gömülür), yoksa Prism mock (pnpm --filter @omvila/contracts mock). */
-export function apiBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4010').replace(/\/+$/, '');
+let configured: string | undefined;
+
+/**
+ * API kökü (ADR-0013, aynı imaj kuralı): site statiktir ve her ortamda aynıdır; kök, imajdaki Caddy'nin kapsayıcı
+ * ortamından ürettiği /config.json'dan okunur. Yerel geliştirmede public/config.json boştur: NEXT_PUBLIC_API_URL, o da
+ * yoksa Prism mock (pnpm --filter @omvila/contracts mock). Ayar okunamazsa hata fırlatılır (form genel hatayı gösterir,
+ * yeniden denenir); başarılı okuma sayfa boyunca saklanır.
+ */
+export async function apiBaseUrl(): Promise<string> {
+  if (configured !== undefined) return configured;
+  // eslint-disable-next-line no-restricted-globals -- API çağrısı değil: aynı kökenden ayar dosyası (ADR-0013).
+  const response = await fetch('/config.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`/config.json ${String(response.status)}`);
+  const config = (await response.json()) as RuntimeConfig;
+  configured = firstUrl('http://localhost:4010', config.apiUrl, process.env.NEXT_PUBLIC_API_URL);
+  return configured;
 }
 
 /**
@@ -13,8 +27,11 @@ export function apiBaseUrl(): string {
  */
 export async function createLaunchNotification(email: string, consent: boolean): Promise<void> {
   await unwrap(
-    createPublicClient({ baseUrl: apiBaseUrl() }).POST('/api/v1/public/launch-notifications', {
-      body: { email, consent, consentVersion: kvkkVersion },
-    }),
+    createPublicClient({ baseUrl: await apiBaseUrl() }).POST(
+      '/api/v1/public/launch-notifications',
+      {
+        body: { email, consent, consentVersion: kvkkVersion },
+      },
+    ),
   );
 }

@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import type { PublicBrand } from './brand';
-
-/** Sayfanın kendi kökü (Open Graph bağlantıları): NEXT_PUBLIC_SITE_URL, yoksa yerel geliştirme. */
-export const siteUrl: string = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+import { siteUrl } from './runtime-config';
 
 /** Bağlantı önizlemesi (design/ekranlar/bildirim-dagitim/PaylasimOnizleme.png): salon adı, açıklama, logo. */
 export function brandMetadata(brand: PublicBrand): Metadata {
@@ -12,7 +10,7 @@ export function brandMetadata(brand: PublicBrand): Metadata {
     short !== undefined && short.length > 0
       ? short
       : `${brand.name} için hizmetinizi ve saatinizi seçin, üye olmadan randevu alın.`;
-  const url = `${siteUrl}/${brand.slug}`;
+  const url = `${siteUrl()}/${brand.slug}`;
   const images = brand.logoUrl ? [{ url: brand.logoUrl, alt: brand.name }] : undefined;
 
   return {

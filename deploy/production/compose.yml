@@ -185,14 +185,15 @@ services:
         limits:
           memory: 1g
 
-  # Web imajları adresleri derlemede gömer; canlı için ayrı derlenir (canli-ortam.md § Kod değişiklikleri).
+  # Web imajları ortamdan bağımsızdır; adresler aşağıdaki ortam değişkenleriyle çalışma zamanında verilir (ADR-0013).
   salon-panel:
     image: ghcr.io/sefabarlas/omvila-salon-panel:${TAG:?TAG}
     build:
       context: ../..
       dockerfile: web/salon-panel/Dockerfile
-      args:
-        VITE_API_URL: ${API_URL:-https://api.omvila.com.tr}
+    # Çalışma zamanı ayarı (ADR-0013): imaj ortamdan bağımsız, API kökü /config.js ile tarayıcıya.
+    environment:
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
     restart: unless-stopped
     deploy:
       resources:
@@ -204,8 +205,9 @@ services:
     build:
       context: ../..
       dockerfile: web/platform-panel/Dockerfile
-      args:
-        VITE_API_URL: ${API_URL:-https://api.omvila.com.tr}
+    # Çalışma zamanı ayarı (ADR-0013): imaj ortamdan bağımsız, API kökü /config.js ile tarayıcıya.
+    environment:
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
     restart: unless-stopped
     deploy:
       resources:
@@ -217,12 +219,12 @@ services:
     build:
       context: ../..
       dockerfile: web/rezervasyon/Dockerfile
-      args:
-        NEXT_PUBLIC_API_URL: ${API_URL:-https://api.omvila.com.tr}
-        NEXT_PUBLIC_SITE_URL: ${RANDEVU_URL:-https://r.omvila.com.tr}
-        NEXT_PUBLIC_PRIVACY_NOTICE_VERSION: ${PRIVACY_NOTICE_VERSION:-}
     # Derin bağlantı doğrulama dosyaları (/.well-known/…; T-100).
     environment:
+      # Çalışma zamanı ayarı (ADR-0013): sunucu tarafı değişkenler, imaj ortamdan bağımsız.
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
+      SITE_URL: ${RANDEVU_URL:-https://r.omvila.com.tr}
+      PRIVACY_NOTICE_VERSION: ${PRIVACY_NOTICE_VERSION:-}
       APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
       ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
     restart: unless-stopped
@@ -239,8 +241,6 @@ services:
       dockerfile: web/tanitim/Dockerfile
       args:
         NEXT_PUBLIC_SITE_URL: ${WWW_URL:-https://omvila.com.tr}
-        NEXT_PUBLIC_PANEL_URL: ${SALON_URL:-https://salon.omvila.com.tr}
-        NEXT_PUBLIC_API_URL: ${API_URL:-https://api.omvila.com.tr}
         NEXT_PUBLIC_NOINDEX: 'false'
         NEXT_PUBLIC_VERI_SORUMLUSU_AD: ${VERI_SORUMLUSU_AD:?VERI_SORUMLUSU_AD}
         NEXT_PUBLIC_VERI_SORUMLUSU_ADRES: ${VERI_SORUMLUSU_ADRES:?VERI_SORUMLUSU_ADRES}
@@ -248,6 +248,10 @@ services:
         # İletişim satırları (6563 md. 3, T-155): açılıştan önce dolu olmalı; boşsa satır çıkmaz.
         NEXT_PUBLIC_ILETISIM_TELEFON: ${ILETISIM_TELEFON:-}
         NEXT_PUBLIC_ILETISIM_VERGI: ${ILETISIM_VERGI:-}
+    # Çalışma zamanı ayarı (ADR-0013): "Haber al" formu /config.json'dan, /giris ve /kayit panele yönlenir.
+    environment:
+      API_URL: ${API_URL:-https://api.omvila.com.tr}
+      PANEL_URL: ${SALON_URL:-https://salon.omvila.com.tr}
     restart: unless-stopped
     deploy:
       resources:
