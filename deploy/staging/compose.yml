@@ -2,11 +2,13 @@
 #   cp deploy/staging/env.example deploy/staging/.env   # değerleri doldurun (depoya girmez)
 #   docker compose -f deploy/staging/compose.yml --env-file deploy/staging/.env up -d            # GHCR imajları
 #   docker compose -f deploy/staging/compose.yml --env-file deploy/staging/.env up -d --build    # yerelde derle
+# Uygulama imajları (aynı imaj kuralı, ADR-0013): sunucuda deploy/staging/deploy.sh imajları GHCR'dan commit etiketiyle
+# çeker ve özetleri app/release.env'ye yazar (*_IMAGE=ghcr.io/…@sha256:…; ikinci --env-file). Yoksa TAG etiketi.
 # Yalnız Caddy dışarı açılır (80/443); postgres, api vb. yalnız iç ağda (Grafana yalnız 127.0.0.1:3000, ssh -L ile).
 name: omvila-staging
 
 x-api-image: &api-image
-  image: ghcr.io/sefabarlas/omvila-api:${TAG:-latest}
+  image: ${API_IMAGE:-ghcr.io/sefabarlas/omvila-api:${TAG:-latest}}
   build:
     context: ../../api
     dockerfile: Dockerfile
@@ -150,7 +152,7 @@ services:
         condition: service_completed_successfully
 
   salon-panel:
-    image: ghcr.io/sefabarlas/omvila-salon-panel:${TAG:-latest}
+    image: ${SALON_PANEL_IMAGE:-ghcr.io/sefabarlas/omvila-salon-panel:${TAG:-latest}}
     build:
       context: ../..
       dockerfile: web/salon-panel/Dockerfile
@@ -161,7 +163,7 @@ services:
 
   # Platform paneli (iç ekip; T-123). Salon paneliyle aynı desen: Vite derlemesi + Caddy statik sunucu.
   platform-panel:
-    image: ghcr.io/sefabarlas/omvila-platform-panel:${TAG:-latest}
+    image: ${PLATFORM_PANEL_IMAGE:-ghcr.io/sefabarlas/omvila-platform-panel:${TAG:-latest}}
     build:
       context: ../..
       dockerfile: web/platform-panel/Dockerfile
@@ -171,7 +173,7 @@ services:
     restart: unless-stopped
 
   rezervasyon:
-    image: ghcr.io/sefabarlas/omvila-rezervasyon:${TAG:-latest}
+    image: ${REZERVASYON_IMAGE:-ghcr.io/sefabarlas/omvila-rezervasyon:${TAG:-latest}}
     build:
       context: ../..
       dockerfile: web/rezervasyon/Dockerfile
@@ -185,18 +187,20 @@ services:
       ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
     restart: unless-stopped
 
-  # Tanıtım sitesi: statik dosyalar + Caddy (web/tanitim/Dockerfile). Test ortamında arama motorlarına kapalı.
+  # Tanıtım sitesi: statik dosyalar + Caddy (web/tanitim/Dockerfile). Test ortamında arama motorlarına kapalı (kenar
+  # Caddy: X-Robots-Tag ve robots.txt). Derleme argümanları yalnız yerel derlemede (--build) kullanılır; GHCR imajı
+  # Actions'ta derlenir (imajlar iş akışı), veri sorumlusu orada Actions değişkenlerinden gelir.
   tanitim:
-    image: ghcr.io/sefabarlas/omvila-tanitim:${TAG:-latest}
+    image: ${TANITIM_IMAGE:-ghcr.io/sefabarlas/omvila-tanitim:${TAG:-latest}}
     build:
       context: ../..
       dockerfile: web/tanitim/Dockerfile
       args:
         NEXT_PUBLIC_SITE_URL: ${WWW_URL:-https://www.test.omvila.com.tr}
         NEXT_PUBLIC_NOINDEX: ${SITE_NOINDEX:-true}
-        NEXT_PUBLIC_VERI_SORUMLUSU_AD: ${VERI_SORUMLUSU_AD:?KVKK veri sorumlusu (ad soyad) staging.env'de zorunlu}
-        NEXT_PUBLIC_VERI_SORUMLUSU_ADRES: ${VERI_SORUMLUSU_ADRES:?KVKK veri sorumlusu adresi staging.env'de zorunlu}
-        NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA: ${VERI_SORUMLUSU_EPOSTA:?KVKK başvuru e-postası staging.env'de zorunlu}
+        NEXT_PUBLIC_VERI_SORUMLUSU_AD: ${VERI_SORUMLUSU_AD:-}
+        NEXT_PUBLIC_VERI_SORUMLUSU_ADRES: ${VERI_SORUMLUSU_ADRES:-}
+        NEXT_PUBLIC_VERI_SORUMLUSU_EPOSTA: ${VERI_SORUMLUSU_EPOSTA:-}
         NEXT_PUBLIC_ILETISIM_TELEFON: ${ILETISIM_TELEFON:-}
         NEXT_PUBLIC_ILETISIM_VERGI: ${ILETISIM_VERGI:-}
     # Çalışma zamanı ayarı (ADR-0013): "Haber al" formu /config.json'dan, /giris ve /kayit panele yönlenir.

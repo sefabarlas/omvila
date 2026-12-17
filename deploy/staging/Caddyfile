@@ -23,8 +23,14 @@
 
 (common) {
 	import security
-	# Test ortamı arama motorlarına kapalı.
+	# Test ortamı arama motorlarına kapalı. Tanıtım imajı canlıyla aynıdır (aynı imaj kuralı, ADR-0013); kapıyı derleme
+	# değil kenar verir: başlık her yanıtta, robots.txt bütün adlarda burada yanıtlanır.
 	header X-Robots-Tag "noindex, nofollow"
+	@robots path /robots.txt
+	respond @robots <<TXT
+		User-agent: *
+		Disallow: /
+		TXT 200
 	encode zstd gzip
 }
 
