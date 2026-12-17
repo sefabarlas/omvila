@@ -138,8 +138,8 @@ internal sealed partial class VerimorWhatsAppSender(
         "failed" => new WhatsAppDelivery(
             WhatsAppDeliveryStatus.Failed,
             FailureReason: MetaErrorCode().Match(item.ErrorMessage ?? string.Empty) is { Success: true } match
-                ? $"whatsapp_undelivered_{match.Groups["code"].Value}"
-                : "whatsapp_undelivered"),
+                ? $"{WhatsAppDelivery.UndeliveredReason}_{match.Groups["code"].Value}"
+                : WhatsAppDelivery.UndeliveredReason),
         _ => new WhatsAppDelivery(WhatsAppDeliveryStatus.Pending),
     };
 
