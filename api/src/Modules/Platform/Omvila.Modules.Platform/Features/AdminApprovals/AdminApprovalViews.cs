@@ -12,6 +12,7 @@ internal static class AdminApprovalViews
     public sealed record AdminApprovalQueue(
         int PaymentNoticeCount,
         int SmsSenderCount,
+        int BrandClosureCount,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? OldestSubmittedUtc,
         IReadOnlyList<AdminApprovalQueueItem> Items);
 
@@ -23,7 +24,8 @@ internal static class AdminApprovalViews
         string BrandName,
         Instant SubmittedUtc,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] QueuedPaymentNotice? PaymentNotice,
-        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] QueuedSmsSender? SmsSender);
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] QueuedSmsSender? SmsSender,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] AdminBrandClosureSummary? BrandClosure = null);
 
     /// <summary>Kuyruktaki havale bildirimi.</summary>
     public sealed record QueuedPaymentNotice(
@@ -42,6 +44,17 @@ internal static class AdminApprovalViews
 
     /// <summary>Kuyruktaki SMS başlığı başvurusu.</summary>
     public sealed record QueuedSmsSender(string RequestedName, string CurrentEffectiveName, string Version);
+
+    /// <summary>Sözleşme AdminBrandClosureSummary (işletmeyi kapatma talebi; R1, T-179).</summary>
+    public sealed record AdminBrandClosureSummary(
+        string Status,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? OwnerName,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? NotifyEmail,
+        string SubscriptionStatus,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? ResolvedUtc,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? ResolvedByName,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Message,
+        string Version);
 
     /// <summary>Sözleşme AdminPaymentNoticeDetail.</summary>
     public sealed record AdminPaymentNoticeDetail(
