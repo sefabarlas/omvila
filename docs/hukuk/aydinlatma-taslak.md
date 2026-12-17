@@ -10,7 +10,7 @@ Veri sorumlusunun kimliği depoda yazılmaz. Sayfada `{AD_SOYAD}`, `{ADRES}`, `{
 
 ## 1. OMVILA aydınlatma metni (`/yasal/kvkk/`)
 
-**Sürüm:** 2026-12-17 (doğrulama kodlarının WhatsApp ile Meta'ya aktarımı eklendi, H-07 ve T-177; önceki: 2026-12-12 WhatsApp/Meta notu)
+**Sürüm:** 2026-12-17 (WhatsApp ile doğrulama kodu ve Meta aktarımının dayanağı eklendi, H-07 K4; önceki 2026-12-12)
 
 ### Veri sorumlusu
 Bu metin, OMVILA'nın veri sorumlusu olarak işlediği kişisel veriler içindir. Veri sorumlusu: {AD_SOYAD}, {ADRES}. İletişim: {EPOSTA}.
@@ -25,6 +25,7 @@ Salonların müşterilerine ait randevu, iletişim ve ödeme kayıtlarında veri
 | İşletme hesabı açanlar (salon sahibi, yönetici, personel) | Ad soyad, cep telefonu, işletme adı ve türü, şube bilgileri, çalışma saatleri, rol | Hesabı açmak, telefonla giriş yapmak, hizmeti sunmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
 | İşletme hesabı sahipleri | Fatura bilgileri, abonelik ve ödeme (havale) kayıtları | Abonelik ücretini tahsil etmek, fatura düzenlemek | Sözleşmenin ifası; kanuni yükümlülük (md. 5/2-ç, VUK) |
 | İşletme hesabı sahipleri | Kapora için IBAN ve hesap sahibi adı (şifreli saklanır) | Müşterinin kaporayı salona göndermesi için IBAN'ı göstermek | Sözleşmenin ifası |
+| Tüm kullanıcılar | Cep telefonu, doğrulama kodu ve gönderim durumu | Girişte kimliğinizi doğrulamak; kod WhatsApp ile, isterseniz SMS ile gönderilir | Sözleşmenin kurulması ve ifası |
 | Tüm kullanıcılar | Giriş kayıtları, IP adresi, cihaz ve tarayıcı bilgisi, işlem kayıtları | Güvenlik, kötüye kullanımı önleme, hata ayıklama | Meşru menfaat (md. 5/2-f); kanuni yükümlülük |
 | Müşteri uygulaması kullanıcıları | Ad soyad, cep telefonu, doğum yılı, bildirim tercihleri, cihaz bildirim anahtarı | Uygulama hesabını açmak, randevularını göstermek, bildirim göndermek | Sözleşmenin kurulması ve ifası |
 | Bize yazanlar | Ad, iletişim bilgisi, mesaj içeriği | Başvuruyu ve soruyu yanıtlamak | Meşru menfaat; başvurular için kanuni yükümlülük |
@@ -35,12 +36,16 @@ Sağlık verisi ve özel nitelikli kişisel veri işlemiyoruz. Ödeme kartı bil
 Verileri siz formları doldurduğunuzda, uygulamayı ve paneli kullandığınızda elektronik ortamda topluyoruz. Personel bilgilerini personeli ekleyen işletme yöneticisi girer.
 
 ### Kimlere aktarıyoruz
-- **Altyapı hizmet sağlayıcıları:** sunucu barındırma (Türkiye), e-posta gönderimi, SMS ve WhatsApp mesajı gönderimi (Verimor; WhatsApp mesajları Meta altyapısından geçer), mobil bildirim (Google Firebase). Yalnız hizmetin gerektirdiği kadar ve sözleşmeyle.
+- **Altyapı hizmet sağlayıcıları:** sunucu barındırma (Türkiye), e-posta gönderimi, SMS gönderimi (Türkiye), WhatsApp mesajları (mesaj sağlayıcısı Verimor, Türkiye; WhatsApp'ı sağlayan Meta), mobil bildirim (Google Firebase). Yalnız hizmetin gerektirdiği kadar ve sözleşmeyle.
 - **Yetkili kamu kurumları:** kanunun zorunlu kıldığı hallerde.
 - **Muhasebe hizmeti:** fatura ve kayıtlar için.
 
 ### Yurt dışına aktarım
-Hizmet Türkiye'deki sunucularda çalışır. Şu hizmet sağlayıcılarının sunucuları yurt dışındadır: mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (AB). Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır. Giriş ve doğrulama kodları WhatsApp ile, ulaşmazsa SMS ile gönderilir. WhatsApp ile gönderildiğinde cep telefonu numaranız ve kod, mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu aktarımda veri sorumlusu OMVILA'dır. Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları WhatsApp ile gidebilir; bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu verilerin veri sorumlusu salondur; salonun aydınlatma metni geçerlidir. Bu aktarımlar KVKK md. 9 uyarınca Kurul'un yayımladığı standart sözleşmeyle yapılır ve sözleşme Kurul'a bildirilir.
+Hizmet Türkiye'deki sunucularda çalışır. Şu hizmet sağlayıcılarının sunucuları yurt dışındadır: mobil bildirim (Google Firebase, ABD), e-posta gönderimi (AB) ve WhatsApp (Meta, ABD ve hizmet verdiği diğer ülkeler). Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır.
+
+Giriş için doğrulama kodu WhatsApp ile gönderildiğinde cep telefonu numaranız ve kod Meta'ya aktarılır; bu aktarımın veri sorumlusu OMVILA'dır. Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları da WhatsApp ile gidebilir; bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler Verimor'a ve Meta'ya aktarılır. Bu mesajların veri sorumlusu salondur; salonun aydınlatma metni geçerlidir. WhatsApp yerine SMS seçebilirsiniz; SMS yurt içinde gönderilir.
+
+Yurt dışına aktarımlar KVKK md. 9 uyarınca Kişisel Verileri Koruma Kurulu'nun yayımladığı standart sözleşmelere dayanır; Meta'ya aktarımda Meta'nın WhatsApp Business veri aktarım şartlarına ekli standart sözleşme hükümleri uygulanır. Meta, WhatsApp'ın işletme şartlarına göre mesajların teslim bilgisi gibi bazı verileri güvenlik ve kötüye kullanımı önleme için kendi sorumluluğunda da işleyebilir; bunun için Meta'nın gizlilik politikası geçerlidir.
 
 ### Ne kadar saklıyoruz
 - Açılış duyurusu kaydı: duyuru gönderilince ya da onayınızı geri aldığınızda kullanılmaz hale gelir. Onayın ispatı için onay kaydı (adres, onay zamanı, metin sürümü, IP adresi) yalnız bu amaçla 3 yıl saklanır, sonra silinir.
@@ -62,7 +67,7 @@ Başvurunuzu {EPOSTA} adresine, kimliğinizi doğrulayabileceğimiz bilgilerle (
 
 Salon "Standart metin" seçtiğinde rezervasyon sayfasında ve müşteri uygulamasında bu metin gösterilir. Köşeli değişkenler salonun kendi ayarlarından doldurulur: `{MARKA}`, `{YASAL_UNVAN}`, `{SALON_EPOSTA}`, `{SALON_TELEFON}`, `{SAKLAMA_YIL}`.
 
-**Sürüm:** 2026-12-12 (`Legal:StandardPrivacyNoticeVersion`; Google Takvim eklendi T-169, WhatsApp/Meta eklendi H-07)
+**Sürüm:** 2026-12-17 (`Legal:StandardPrivacyNoticeVersion`; Google Takvim eklendi T-169, WhatsApp/Meta eklendi H-07, Meta'nın konumu, SMS seçeneği ve aktarımın dayanağı eklendi H-07 K4)
 
 ### Veri sorumlusu
 Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {SALON_EPOSTA}, {SALON_TELEFON}. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi yalnız salon adına ve salonun talimatıyla işler.
@@ -74,13 +79,13 @@ Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {
 | Randevu bilgileri (hizmet, personel, tarih, durum, notunuz) | Randevuyu yerine getirmek, geçmiş randevularınızı göstermek | Sözleşmenin ifası |
 | Doğum yılı (isterseniz) | Size uygun hizmet sunmak | Sözleşmenin ifası |
 | Kapora ve ödeme kayıtları (tutar, tarih, havale açıklaması) | Kaporayı ve ödemeyi takip etmek | Sözleşmenin ifası; kanuni yükümlülük |
-| Randevu ve kapora mesajları (SMS veya WhatsApp) ve hatırlatmalar | Randevunuzu bildirmek ve hatırlatmak | Sözleşmenin ifası |
+| Randevu ve kapora mesajları (WhatsApp veya SMS) ve hatırlatmalar | Randevunuzu bildirmek ve hatırlatmak; WhatsApp yerine SMS seçebilirsiniz | Sözleşmenin ifası |
 | Değerlendirmeniz (isterseniz) | Hizmeti iyileştirmek; yayımlanırsa adınız kısaltılarak gösterilir | Meşru menfaat |
 
 Kampanya ve indirim mesajları yalnız ayrıca onay verirseniz gönderilir; onay vermemeniz randevu almanızı etkilemez.
 
 ### Kimlere aktarılır
-Randevu sistemini sağlayan OMVILA ve onun altyapı sağlayıcıları (sunucu, SMS, WhatsApp, bildirim, takvim), yalnız hizmet için gerektiği kadar. Personel randevularını Google Takvim'de izliyorsa randevunun tarihi, hizmeti ve kısaltılmış ad (ad ve soyadın baş harfi) Google Takvim'e gider; telefon ve not gitmez. Mesajlar WhatsApp ile gönderilirse cep telefonu numarası ve mesajdaki bilgiler (ad, salon, hizmet, randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya gider. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim, WhatsApp (Meta), takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, AB); aktarım KVKK md. 9'daki standart sözleşmeyle yapılır. Kanunen zorunlu hallerde yetkili kurumlar.
+Randevu sistemini sağlayan OMVILA ve onun altyapı sağlayıcıları (sunucu, SMS, WhatsApp, bildirim, takvim), yalnız hizmet için gerektiği kadar. Personel randevularını Google Takvim'de izliyorsa randevunun tarihi, hizmeti ve kısaltılmış ad (ad ve soyadın baş harfi) Google Takvim'e gider; telefon ve not gitmez. Mesajlar WhatsApp ile gönderilirse cep telefonu numarası ve mesajdaki bilgiler (ad, salon, hizmet, randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya gider; SMS seçerseniz mesajlar yurt içinden gönderilir. Meta, WhatsApp'ın işletme şartlarına göre mesajların teslim bilgisi gibi bazı verileri güvenlik ve kötüye kullanımı önleme için kendi sorumluluğunda da işleyebilir; bunun için Meta'nın gizlilik politikası geçerlidir. Hizmet Türkiye'deki sunucularda çalışır; mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışında (ABD, AB), Meta'nınki ABD'de ve hizmet verdiği diğer ülkelerdedir; bu aktarımlar KVKK md. 9 uyarınca Kurul'un yayımladığı standart sözleşmelere dayanır. Kanunen zorunlu hallerde yetkili kurumlar.
 
 ### Ne kadar saklanır
 Son randevunuzdan sonra {SAKLAMA_YIL} yıl; fatura ve muhasebe kayıtları kanuni süre kadar. Sonra silinir veya anonim hale getirilir.
@@ -112,7 +117,7 @@ v1'de kampanya gönderimi yok (T-09); metin ileride gönderim açılınca kullan
 
 ## Metin dışı yükümlülükler (karar bekleyenler)
 
-1. **Yurt dışı aktarım.** Canlı ortam Türkiye'deki sunucularda çalışacak (ürün sahibi kararı). Kalan yurt dışı aktarımlar: Firebase (ABD), e-posta sağlayıcısı (AB) ve açılışa kadar test sunucusu (Hostinger, Almanya). Her biri için Kurul'un Türkçe standart sözleşmesi + imzadan sonra 5 iş günü içinde Kurul'a bildirim; sağlayıcı yalnız AB SCC sunuyorsa KVKK için yetmez.
+1. **Yurt dışı aktarım.** Canlı ortam Türkiye'deki sunucularda çalışacak (ürün sahibi kararı). Kalan yurt dışı aktarımlar: Firebase (ABD), WhatsApp/Meta (ABD ve diğer ülkeler), Google Takvim (ABD), e-posta sağlayıcısı (AB) ve açılışa kadar test sunucusu (Hostinger, Almanya). Meta için karar (17.12.2026, KARAR-GUNLUGU § WhatsApp hukuk kararları K1): Meta'nın veri aktarım ekindeki SS-2, aktaran ve bildiren OMVILA. Yayındaki metinler bildirim yapılmadan "Kurum'a bildirildi" demez. Her biri için Kurul'un Türkçe standart sözleşmesi + imzadan sonra 5 iş günü içinde Kurul'a bildirim; sağlayıcı yalnız AB SCC sunuyorsa KVKK için yetmez.
 2. **İYS.** Açılış duyurusu ticari iletidir. Göndermeden önce İYS'ye kayıt ve onayların 3 iş günü içinde yüklenmesi gerekir; yüklenmeyen onay geçersiz sayılır. Şahıs olarak kayıt olunup olunamayacağı İYS'ye sorulmalı.
 3. **Onay kaydı.** Karar: zaman, metin sürümü ve IP saklanır (T-153 güncellenir).
 4. **Veri işleme eki.** Salon aboneliği sözleşmesine, OMVILA'nın veri işleyen olduğu, alt işleyenleri ve ülkelerini sayan bir ek.
