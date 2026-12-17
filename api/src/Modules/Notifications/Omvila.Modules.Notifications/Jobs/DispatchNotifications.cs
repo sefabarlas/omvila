@@ -187,7 +187,7 @@ internal sealed partial class DispatchNotifications(
             }
         }
 
-        if (message.HasWhatsApp && await TryWhatsAppAsync(message, run, now, ct))
+        if (message.HasWhatsApp && !await SkipsWhatsAppAsync(message, now, ct) && await TryWhatsAppAsync(message, run, now, ct))
         {
             return;
         }
@@ -400,6 +400,28 @@ internal sealed partial class DispatchNotifications(
             result.FailureReason ?? ProviderError, now, Backoff, options.Value.MaxAttempts, permanent: result.Status == WhatsAppSendStatus.Rejected);
         LogFailed(logger, message.Id, message.EventCode);
         return true;
+    }
+
+    /// <summary>
+    /// Kural: bildirimler.md § Kanal planı — doğrulama kodu WhatsApp'tan teslim edilemezse SMS'e düşmez (kişi yeni kod ister);
+    /// SMS açıkken o kişinin <see cref="PlatformDefaults.OtpSmsAfterUndeliveredWhatsAppHours"/> içindeki sonraki kodu WhatsApp
+    /// denenmeden SMS'ten gider (T-176 (10), T-177). Aksi hâlde WhatsApp'ı olmayan kişi, SMS açık olsa da kod alamazdı.
+    /// </summary>
+    private async Task<bool> SkipsWhatsAppAsync(NotificationMessage message, Instant now, CancellationToken ct)
+    {
+        if (!smsOptions.Value.IsEnabled
+            || !string.Equals(message.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal)
+            || message.RecipientPhone is not { } phone)
+        {
+            return false;
+        }
+
+        var from = now - Duration.FromHours(PlatformDefaults.OtpSmsAfterUndeliveredWhatsAppHours);
+        return await db.Outbox.AsNoTracking().AnyAsync(
+            m => m.EventCode == NotificationEvents.OtpCode && m.RecipientPhone == phone && m.CreatedUtc >= from && m.Id != message.Id
+                && m.Status == NotificationStatus.Failed && m.FailureReason != null
+                && m.FailureReason.StartsWith(WhatsAppDelivery.UndeliveredReason),
+            ct);
     }
 
     // Kural: bildirimler.md § Kontör — doğrulama kodu salonun değil OMVILA'nın hesabından.

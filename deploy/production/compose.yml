@@ -30,6 +30,8 @@ x-api-env: &api-env
   # boşken hiçbir kod gitmez ve giriş çalışmaz.
   WhatsApp__Provider: ${WHATSAPP_PROVIDER:-}
   WhatsApp__Providers__verimor__ApiKey: ${WHATSAPP_VERIMOR_API_KEY:-}
+  # Deneme (T-177): doluysa WhatsApp yalnız bu numaralara (virgülle, E.164) gider, diğerleri SMS alır.
+  WhatsApp__AllowedRecipients: ${WHATSAPP_ALLOWED_RECIPIENTS:-}
   Push__Provider: Fcm
   Push__Fcm__ProjectId: ${PUSH_FCM_PROJECT_ID:?PUSH_FCM_PROJECT_ID}
   Push__Fcm__CredentialsJson: ${PUSH_FCM_CREDENTIALS_JSON:?PUSH_FCM_CREDENTIALS_JSON}
@@ -38,6 +40,8 @@ x-api-env: &api-env
   Auth__SigningKeys__0__Kid: ${AUTH_SIGNING_KEY_ID:?AUTH_SIGNING_KEY_ID}
   Auth__SigningKeys__0__PrivateKeyPem: ${AUTH_SIGNING_KEY_PEM:?AUTH_SIGNING_KEY_PEM}
   Auth__Otp__HmacKey: ${AUTH_OTP_HMAC_KEY:?AUTH_OTP_HMAC_KEY}
+  Auth__Otp__ReviewPhones: ${AUTH_OTP_REVIEW_PHONES:-}
+  Auth__Otp__ReviewCode: ${AUTH_OTP_REVIEW_CODE:-}
   Tenancy__IbanEncryptionKey: ${TENANCY_IBAN_KEY:?TENANCY_IBAN_KEY}
   Customers__DataExport__LinkSigningKey: ${DATA_EXPORT_LINK_KEY:?DATA_EXPORT_LINK_KEY}
   Customers__DataExport__DownloadBaseUrl: https://${API_HOST:-api.omvila.com.tr}/
@@ -236,7 +240,7 @@ services:
           memory: 128m
 
   caddy:
-    image: caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de0ad085a91306d42c7dba41
+    image: caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     restart: unless-stopped
     ports:
       - '80:80'
