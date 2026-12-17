@@ -59,6 +59,7 @@ const queueItems: Schemas['AdminApprovalQueueItem'][] = [
       },
     },
     smsSender: null,
+    brandClosure: null,
   },
   {
     type: 'PaymentNotice',
@@ -83,6 +84,7 @@ const queueItems: Schemas['AdminApprovalQueueItem'][] = [
       },
     },
     smsSender: null,
+    brandClosure: null,
   },
   {
     type: 'SmsSender',
@@ -92,6 +94,7 @@ const queueItems: Schemas['AdminApprovalQueueItem'][] = [
     submittedUtc: '2026-11-19T15:00:00Z',
     paymentNotice: null,
     smsSender: { requestedName: 'NAILSTUDIO', currentEffectiveName: 'OMVILA', version: 'W/"7002"' },
+    brandClosure: null,
   },
 ];
 
@@ -436,6 +439,7 @@ export async function platformRoute(
       return json(200, {
         paymentNoticeCount: items.filter((i) => i.type === 'PaymentNotice').length,
         smsSenderCount: items.filter((i) => i.type === 'SmsSender').length,
+        brandClosureCount: 0,
         oldestSubmittedUtc: items[0]?.submittedUtc ?? null,
         items,
       });

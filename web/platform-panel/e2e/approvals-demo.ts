@@ -45,12 +45,14 @@ const notice = (
     ...patch,
   },
   smsSender: null,
+  brandClosure: null,
 });
 
 export function queueDemoBody() {
   return {
     paymentNoticeCount: 3,
     smsSenderCount: 1,
+    brandClosureCount: 0,
     oldestSubmittedUtc: daysAgo(2),
     items: [
       notice(defneNoticeId, 'Kuaför Defne', daysAgo(2), {
@@ -98,6 +100,7 @@ export function queueDemoBody() {
           currentEffectiveName: 'OMVILA',
           version: 'W/"7002"',
         },
+        brandClosure: null,
       },
     ],
   };
@@ -113,6 +116,7 @@ export async function emptyQueueDemo(page: Page) {
   await respond(page, '/approval-queue*', {
     paymentNoticeCount: 0,
     smsSenderCount: 0,
+    brandClosureCount: 0,
     oldestSubmittedUtc: null,
     items: [],
   });

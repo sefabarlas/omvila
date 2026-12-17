@@ -46,6 +46,7 @@ public static class NotificationsModule
         services.AddScoped<InAppNotifier>();
         services.AddScoped<ICustomerDevices, CustomerDevices>();
         services.AddScoped<ICustomerAppDataEraser, CustomerAppDataEraser>();
+        services.AddScoped<IUserAppDataEraser, UserAppDataEraser>();
         services.AddScoped<SmsUsage>();
         // Demo verisi --reset (T-74): markanın bildirim kuyruğu, kontör defteri, cihazları ve panel bildirimleri.
         services.AddDemoData();

@@ -70,8 +70,9 @@ internal static class AdminApprovalEndpoints
             .Where(i => type is null || string.Equals(i.Type, type, StringComparison.Ordinal))
             .OrderBy(i => i.SubmittedUtc).ThenBy(i => i.Id)
             .ToList();
+        // Kapatma talebi satırları (R1, T-179) kapatma talebi uçlarıyla birlikte eklenir; o zamana kadar sayı 0.
         return TypedResults.Ok(new AdminApprovalQueue(
-            notices.Count, pendingSenders.Count, all.Count == 0 ? null : all.Min(i => i.SubmittedUtc), items));
+            notices.Count, pendingSenders.Count, 0, all.Count == 0 ? null : all.Min(i => i.SubmittedUtc), items));
     }
 
     private static async Task<IResult> GetAsync(Guid noticeId, HttpContext http, PaymentNoticeReview review, IAuditLog audit, CancellationToken ct)

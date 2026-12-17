@@ -111,7 +111,8 @@ Kullanıcının bir markadaki rolü. (Eski adı `UserRole`.)
 | StaffId | uuid? | Bağlı personel kaydı (jeton iddiası `staff_id`) |
 | Status | enum | `Invited`, `Active`, `Disabled` ("Davet gönderildi" rozeti) |
 
-Değişmezler: bir kullanıcının bir markada en fazla bir `Owner` üyeliği vardır. Her markada en az bir aktif `Owner` bulunur. v1'de bir kullanıcı yalnız bir markaya üye olabilir (çoklu marka hesabı v2).
+Değişmezler: bir kullanıcının bir markada en fazla bir `Owner` üyeliği vardır. Her markada en az bir aktif `Owner` bulunur.
+**Hesabı sil (R1):** sahip olmayan kullanıcı OMVILA İşletme'den kendi hesabını doğrulama koduyla siler: üyelik `Disabled` olur, bütün oturumları ve uygulama cihazları kapanır; platform rolü yoksa `User` anonimleşir (`PhoneE164` → `+000…{id hash}`, `FullName` boş, `IsActive = false`), böylece aynı numara sonradan yeni hesap açabilir. Personel kaydı (`Staff`) ve iş kayıtları salona aittir, değişmez. Sahip bu yolu kullanamaz (son sahip kuralı); işletmeyi kapatma talebi gönderir (`BrandClosureRequest`). v1'de bir kullanıcı yalnız bir markaya üye olabilir (çoklu marka hesabı v2).
 
 ### OtpChallenge
 SMS doğrulama kodu. (Eski adı `OtpCode`.)
@@ -119,7 +120,7 @@ SMS doğrulama kodu. (Eski adı `OtpCode`.)
 | Alan | Tip | Not |
 |---|---|---|
 | PhoneE164 | string | |
-| Purpose | enum | `ManageLogin`, `ManageSignup`, `CustomerLogin`, `PublicBooking`, `AccountDeletion` |
+| Purpose | enum | `ManageLogin`, `ManageSignup`, `CustomerLogin`, `PublicBooking`, `AccountDeletion` (müşterinin hesabı silmesi; salon kullanıcısının Hesabı sil'i ve sahibin kapatma talebi de bu amacı kullanır) |
 | CodeHash | string | Kod düz metin saklanmaz (HMAC-SHA256) |
 | ExpiresUtc | Instant | |
 | AttemptCount | int | Sınır aşılınca kilitlenir (bkz. süreler) |
@@ -674,6 +675,11 @@ Salonun "Havaleyi bildir" ile yaptığı abonelik veya kontör ödemesi bildirim
 
 ### PlatformBankTransaction
 OMVILA hesabına gelen havaleler: banka dökümünden CSV ile içe aktarılır veya elle girilir. `ValueDate`, `ReceivedUtc?`, `AmountMinor`, `SenderName`, `Description?`, `BankReference` (UNIQUE), `Source` (`Import`, `Manual`), `MatchedNoticeId?`.
+
+### BrandClosureRequest (İşletmeyi kapatma talebi)
+İşletme sahibinin OMVILA İşletme'de "Hesabı sil" ile gönderdiği talep (R1, [magaza-yayini.md](../mimari/magaza-yayini.md) § 8; Apple 5.1.1(v)). Sahibin hesabı anında silinmez: abonelik, yasal saklama süreleri ve müşteri verisinin salona ait olması nedeniyle talep platform ekibine düşer.
+`BrandId`, `RequestedByUserId`, `NotifyEmail?` (talep anındaki işletme e-postası; yoksa e-posta gitmez), `Status` (`Pending`, `Completed`, `Rejected`), `RequestedUtc`, `ResolvedUtc?`, `ResolvedByUserId?`, `Message?` (ret nedeni, sahibe gider). Markada aynı anda tek `Pending` talep olur (kısmi UNIQUE).
+Kurallar: talep sahibin kendi numarasına giden doğrulama koduyla onaylanır (`OtpPurpose.AccountDeletion`); talep sonuçlanana kadar işletmede hiçbir şey değişmez. Platform ekibi onay kuyruğunda "Kapatmayı onayla" derse abonelik hemen `Cancelled` olur (durum-makinesi.md § 8: salt okunur, dışa aktarma açık, `CancelledArchiveDays` sonra arşiv). "Reddet" işletmeye dokunmaz. Her adımda sahibe işletme e-postası gider (alındı, kapatıldı, reddedildi). Denetime yazılır.
 
 ### BrandDataExport
 "Tüm verileri dışa aktar" isteği (AyarlarKvkk): `BrandId`, `RequestedByUserId`, `Email`, `Status` (`Queued`, `Processing`, `Sent`, `Failed`), `RequestedUtc`, `CompletedUtc?`. Müşteriler, randevular ve ödemeler CSV olarak hazırlanır; indirme bağlantısı e-postayla gider. Markada aynı anda tek açık istek olur.

@@ -23,6 +23,8 @@ abstract class _$AdminApprovalQueueItemCWProxy {
 
   AdminApprovalQueueItem smsSender(AdminApprovalQueueItemSmsSender? smsSender);
 
+  AdminApprovalQueueItem brandClosure(AdminBrandClosureSummary? brandClosure);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItem(...).copyWith.fieldName(value)`.
@@ -39,6 +41,7 @@ abstract class _$AdminApprovalQueueItemCWProxy {
     DateTime submittedUtc,
     AdminApprovalQueueItemPaymentNotice? paymentNotice,
     AdminApprovalQueueItemSmsSender? smsSender,
+    AdminBrandClosureSummary? brandClosure,
   });
 }
 
@@ -78,6 +81,10 @@ class _$AdminApprovalQueueItemCWProxyImpl
     AdminApprovalQueueItemSmsSender? smsSender,
   ) => call(smsSender: smsSender);
 
+  @override
+  AdminApprovalQueueItem brandClosure(AdminBrandClosureSummary? brandClosure) =>
+      call(brandClosure: brandClosure);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminApprovalQueueItem(...).copyWith.fieldName(value)`.
@@ -95,6 +102,7 @@ class _$AdminApprovalQueueItemCWProxyImpl
     Object? submittedUtc = const $CopyWithPlaceholder(),
     Object? paymentNotice = const $CopyWithPlaceholder(),
     Object? smsSender = const $CopyWithPlaceholder(),
+    Object? brandClosure = const $CopyWithPlaceholder(),
   }) {
     return AdminApprovalQueueItem(
       type: type == const $CopyWithPlaceholder() || type == null
@@ -126,6 +134,10 @@ class _$AdminApprovalQueueItemCWProxyImpl
           ? _value.smsSender
           // ignore: cast_nullable_to_non_nullable
           : smsSender as AdminApprovalQueueItemSmsSender?,
+      brandClosure: brandClosure == const $CopyWithPlaceholder()
+          ? _value.brandClosure
+          // ignore: cast_nullable_to_non_nullable
+          : brandClosure as AdminBrandClosureSummary?,
     );
   }
 }
@@ -155,6 +167,7 @@ AdminApprovalQueueItem _$AdminApprovalQueueItemFromJson(
       'submittedUtc',
       'paymentNotice',
       'smsSender',
+      'brandClosure',
     ],
   );
   final val = AdminApprovalQueueItem(
@@ -187,6 +200,12 @@ AdminApprovalQueueItem _$AdminApprovalQueueItemFromJson(
           ? null
           : AdminApprovalQueueItemSmsSender.fromJson(v as Map<String, dynamic>),
     ),
+    brandClosure: $checkedConvert(
+      'brandClosure',
+      (v) => v == null
+          ? null
+          : AdminBrandClosureSummary.fromJson(v as Map<String, dynamic>),
+    ),
   );
   return val;
 });
@@ -201,11 +220,13 @@ Map<String, dynamic> _$AdminApprovalQueueItemToJson(
   'submittedUtc': instance.submittedUtc.toIso8601String(),
   'paymentNotice': instance.paymentNotice?.toJson(),
   'smsSender': instance.smsSender?.toJson(),
+  'brandClosure': instance.brandClosure?.toJson(),
 };
 
 const _$AdminApprovalQueueItemTypeEnumEnumMap = {
   AdminApprovalQueueItemTypeEnum.paymentNotice: 'PaymentNotice',
   AdminApprovalQueueItemTypeEnum.smsSender: 'SmsSender',
+  AdminApprovalQueueItemTypeEnum.brandClosure: 'BrandClosure',
   AdminApprovalQueueItemTypeEnum.unknownDefaultOpenApi:
       'unknown_default_open_api',
 };

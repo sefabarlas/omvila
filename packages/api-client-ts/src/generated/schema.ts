@@ -2598,6 +2598,105 @@ export interface paths {
         patch: operations["manageUpdateMyProfile"];
         trace?: never;
     };
+    "/api/v1/manage/me/account/deletion/otp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Hesabı sil için doğrulama kodu iste ("Kodla onayla ve sil", "Kodla onayla ve talep gönder")
+         * @description İşletme uygulaması Menü › Hesap › Hesabı sil (isletme-uygulamasi/HesapSil.png personel, IsletmeKapat.png sahip; R1, Apple 5.1.1(v)).
+         *     Oturumdaki kullanıcının kendi giriş numarasına kod gönderir (OtpChallenge.Purpose AccountDeletion; müşteri hesabı silmeyle aynı amaç,
+         *     kod hangi oturumda doğrulanırsa yalnız o kullanıcıya uygulanır). Kod iki işte kullanılır: sahip olmayan kullanıcı manageDeleteAccount ile
+         *     hesabını siler; işletme sahibi manageRequestBrandClosure ile işletmeyi kapatma talebi gönderir. Sınırlar giriş koduyla aynıdır (429).
+         *     İzin gerekmez; her rol kendi hesabı için ister.
+         */
+        post: operations["manageRequestAccountDeletionOtp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/me/account/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Hesabı sil (personel ve şube yöneticisi; kodla onay)
+         * @description HesapSilKod → HesapSilindi. Kod doğruysa silme hemen uygulanır: kullanıcının bu markadaki üyeliği kapanır (UserMembership Disabled),
+         *     bütün oturumları (panel ve uygulama) kapanır, uygulama cihazları silinir. Kullanıcının platform rolü yoksa giriş kaydı anonimleşir
+         *     (telefon ve ad silinir; aynı numara sonradan yeni bir hesap açabilir). Personel kaydı (Staff) ve randevu, tahsilat ve prim kayıtları
+         *     salona aittir, değişmez; salon personeli Personel ekranında pasife alabilir. İşletme sahibi bu uçla hesabını silemez: 409
+         *     last_owner_required (sahip manageRequestBrandClosure kullanır). Kod hatalıysa 422 otp_invalid, süresi dolmuşsa 422 otp_expired.
+         *     Denetime yazılır (Delete, UserMembership). Yanıttan sonra jetonlar geçersizdir; uygulama HesapSilindi ekranını gösterir.
+         */
+        post: operations["manageDeleteAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/brand/closure-terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * İşletmeyi kapatma koşulları (talepten önce)
+         * @description İşletme uygulaması IsletmeKapat ekranı "Veriler 30 gün salt okunur kalır" satırındaki süreyi buradan okur (CancelledArchiveDays; sureler-ve-ayarlar.md).
+         *     Talep olsun olmasın döner. İzin subscription.manage (yalnız işletme sahibi).
+         */
+        get: operations["manageGetBrandClosureTerms"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/brand/closure-request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Bekleyen işletmeyi kapatma talebi (Kapatma talebiniz alındı)
+         * @description İşletme uygulaması Hesabı sil (sahip): bekleyen talep varken IsletmeKapatTalep ekranı açılır ("Gönderildi", "Durum İnceleniyor", "E-posta").
+         *     Yalnız Pending talep döner; yoksa 404 not_found (uygulama IsletmeKapat ekranını gösterir). İzin subscription.manage (yalnız işletme sahibi).
+         */
+        get: operations["manageGetBrandClosureRequest"];
+        put?: never;
+        /**
+         * İşletmeyi kapatma talebi gönder (sahip; kodla onay)
+         * @description IsletmeKapat → HesapSilKod ("Talebi gönder") → IsletmeKapatTalep. İşletme sahibinin hesabı anında silinmez (R1; abonelik, yasal saklama
+         *     süreleri ve müşteri verisinin salona ait olması). Kod (manageRequestAccountDeletionOtp) doğruysa BrandClosureRequest (Pending) yazılır,
+         *     talep platform onay kuyruğuna düşer (adminListApprovalQueue, BrandClosure) ve işletme e-postası varsa sahibe "talebiniz alındı" e-postası
+         *     gider. Talep sonuçlanana kadar işletmede hiçbir şey değişmez. Bekleyen talep varken 409 invalid_state_transition. Kod hatalıysa 422
+         *     otp_invalid, süresi dolmuşsa 422 otp_expired. İzin subscription.manage (yalnız işletme sahibi). Denetime yazılır (Create, BrandClosureRequest).
+         */
+        post: operations["manageRequestBrandClosure"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/me/commission-summary": {
         parameters: {
             query?: never;
@@ -4514,17 +4613,71 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Onay kuyrukları (havale bildirimi, SMS başlığı)
+         * Onay kuyrukları (havale bildirimi, SMS başlığı, kapatma talebi)
          * @description POnay / POnayBos: "7 bekleyen · en eskisi 2 gün", sekmeler "Havale bildirimi 5" ve "SMS başlığı 2". Yalnız bekleyen kayıtlar (PaymentNotice Pending,
          *     BrandSmsSender Pending), en eskiden yeniye. Müşteri kaporaları bu kuyruğa düşmez; onları salon işaretler.
          *     Havale satırındaki candidate en iyi eşleşme adayıdır (adminGetPaymentNotice'taki ilk aday): verdict CodeMatches = açıklamada markanın kodu var ve tutar tutuyor
          *     ("Bankada eşleşen hareket var", "tutar ve açıklama tutuyor"); CheckRequired = kod yok veya tutar farklı ("Kontrol edin: açıklama kodu yok; tutar ve gönderen adıyla eşleştirin");
          *     aday yoksa candidate null. SMS başlığı satırları yalnız platform.sms-senders.decide izninde döner (Finans rolünde smsSenders sayısı 0 ve satır yok).
+         *     Kapatma talebi (BrandClosureRequest Pending; R1, işletme sahibinin "Hesabı sil"i) satırları yalnız platform.brands.manage izninde döner
+         *     (diğer rollerde brandClosureCount 0 ve satır yok); sekme "Kapatma talebi".
          *     İzin: platform.payments.match (bütün platform rolleri).
          */
         get: operations["adminListApprovalQueue"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/brand-closure-requests/{requestId}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description İşletmeyi kapatma talebi (BrandClosureRequest) kimliği */
+                requestId: components["parameters"]["ClosureRequestIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Kapatmayı onayla ("Kapatmayı onayla")
+         * @description Kapatma talebi Completed olur ve markanın aboneliği hemen Cancelled olur (durum-makinesi.md § 8): panel ve uygulama salt okunur kalır, online
+         *     rezervasyon, yeni randevu ve SMS kapanır, veriler dışa aktarılabilir; CancelledArchiveDays gün sonra marka arşivlenir (arşivden önce uyarı
+         *     e-postası gider). Var olan randevular durur. Sahibe işletme e-postasıyla "işletmeniz kapatıldı" e-postası gider (e-posta yoksa gitmez).
+         *     Abonelik zaten Cancelled ise yalnız talep kapanır. Talep Pending değilse 409 invalid_state_transition. Denetime yazılır (Update, BrandClosureRequest).
+         *     İzin: platform.brands.manage (yalnız PlatformAdmin); diğer roller 403.
+         */
+        post: operations["adminCompleteBrandClosure"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/brand-closure-requests/{requestId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description İşletmeyi kapatma talebi (BrandClosureRequest) kimliği */
+                requestId: components["parameters"]["ClosureRequestIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Kapatma talebini reddet ("Reddet")
+         * @description Talep Rejected olur (ör. sahip vazgeçti, talep sahipten gelmiyor); işletmede hiçbir şey değişmez. Neden zorunludur ve sahibe işletme e-postasıyla
+         *     gider (e-posta yoksa gitmez). Sahip yeniden talep gönderebilir. Talep Pending değilse 409 invalid_state_transition. Denetime yazılır
+         *     (Update, BrandClosureRequest). İzin: platform.brands.manage (yalnız PlatformAdmin); diğer roller 403.
+         */
+        post: operations["adminRejectBrandClosure"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9692,6 +9845,43 @@ export interface components {
             /** @example 482193 */
             code: string;
         };
+        /** @description Hesabı sil doğrulama kodu (manageRequestAccountDeletionOtp'tan) */
+        AccountDeletionConfirm: {
+            /** Format: uuid */
+            otpId: string;
+            /** @example 482193 */
+            code: string;
+        };
+        /** @description Hesap silindi (HesapSilindi) */
+        ManageAccountDeletionResult: {
+            /** Format: date-time */
+            deletedUtc: string;
+        };
+        /** @description İşletmeyi kapatma talebi (IsletmeKapatTalep) */
+        BrandClosureRequest: {
+            /** Format: uuid */
+            id: string;
+            status: components["schemas"]["BrandClosureRequestStatus"];
+            /**
+             * Format: date-time
+             * @description "Gönderildi"
+             */
+            requestedUtc: string;
+            /** @description Bilginin gideceği işletme e-postası ("E-posta"); yoksa null */
+            notifyEmail: string | null;
+            /** @description Kapatılınca verilerin salt okunur kaldığı gün sayısı (CancelledArchiveDays; "Veriler 30 gün salt okunur kalır") */
+            archiveAfterDays: number;
+        };
+        /** @description İşletmeyi kapatma koşulları (IsletmeKapat) */
+        BrandClosureTerms: {
+            /** @description Kapatılınca verilerin salt okunur kaldığı gün sayısı (CancelledArchiveDays; "Veriler 30 gün salt okunur kalır") */
+            archiveAfterDays: number;
+        };
+        /**
+         * @description Kapatma talebinin durumu (Pending → Completed / Rejected). İstemciler bilinmeyen değeri Pending gibi gösterir
+         * @enum {string}
+         */
+        BrandClosureRequestStatus: "Pending" | "Completed" | "Rejected";
         /** @description Hesap silindi (HesapSilindi) */
         MeAccountDeletionResult: {
             /** Format: date-time */
@@ -10976,16 +11166,16 @@ export interface components {
          * @enum {string}
          */
         MatchVerdict: "CodeMatches" | "CheckRequired";
-        /** @description Onay kuyruğu satırı (type'a göre paymentNotice veya smsSender dolu) */
+        /** @description Onay kuyruğu satırı (type'a göre paymentNotice, smsSender veya brandClosure dolu) */
         AdminApprovalQueueItem: {
             /**
-             * @description Satır türü
+             * @description Satır türü; istemciler bilinmeyen türü göstermez
              * @enum {string}
              */
-            type: "PaymentNotice" | "SmsSender";
+            type: "PaymentNotice" | "SmsSender" | "BrandClosure";
             /**
              * Format: uuid
-             * @description PaymentNotice veya BrandSmsSender kimliği
+             * @description PaymentNotice, BrandSmsSender veya BrandClosureRequest kimliği
              */
             id: string;
             /**
@@ -11050,6 +11240,35 @@ export interface components {
                 currentEffectiveName: string;
                 version: components["schemas"]["Version"];
             };
+            /** @description Kapatma talebi ayrıntısı; diğer satırlarda null */
+            brandClosure: null | components["schemas"]["AdminBrandClosureSummary"];
+        };
+        /** @description Kapatma talebinin kuyruk ve karar bilgisi */
+        AdminBrandClosureSummary: {
+            status: components["schemas"]["BrandClosureRequestStatus"];
+            /**
+             * @description Talebi gönderen işletme sahibi (kullanıcı adı); ad yoksa null
+             * @example Defne Kaya
+             */
+            ownerName: string | null;
+            /** @description Sahibe bilginin gideceği işletme e-postası; yoksa null (e-posta gitmez, ekip sahibi arar) */
+            notifyEmail: string | null;
+            subscriptionStatus: components["schemas"]["SubscriptionStatus"];
+            /**
+             * Format: date-time
+             * @description Sonuçlandığı an; Pending'de null
+             */
+            resolvedUtc: string | null;
+            /** @description Sonuçlandıran platform kullanıcısı; Pending'de null */
+            resolvedByName: string | null;
+            /** @description Ret nedeni (sahibe e-postayla gider); diğer durumlarda null */
+            message: string | null;
+            version: components["schemas"]["Version"];
+        };
+        /** @description Kapatma talebini reddetme nedeni (ör. sahip vazgeçti) */
+        AdminBrandClosureRejection: {
+            /** @description Sahibe e-postayla giden not */
+            message: string;
         };
         /** @description Onay kuyrukları */
         AdminApprovalQueue: {
@@ -11057,6 +11276,8 @@ export interface components {
             paymentNoticeCount: number;
             /** @description "SMS başlığı 2" */
             smsSenderCount: number;
+            /** @description "Kapatma talebi 1"; platform.brands.manage izni yoksa 0 */
+            brandClosureCount: number;
             /**
              * Format: date-time
              * @description "en eskisi 2 gün"; kuyruk boşsa null
@@ -11707,6 +11928,8 @@ export interface components {
         ReportTo: string;
         /** @description Marka kimliği */
         BrandIdPath: string;
+        /** @description İşletmeyi kapatma talebi (BrandClosureRequest) kimliği */
+        ClosureRequestIdPath: string;
         /** @description Havale bildirimi (PaymentNotice) kimliği */
         NoticeIdPath: string;
         /** @description SMS gönderen adı başvurusu (BrandSmsSender) kimliği */
@@ -17179,6 +17402,149 @@ export interface operations {
             412: components["responses"]["PreconditionFailed"];
         };
     };
+    manageRequestAccountDeletionOtp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kod gönderildi */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OtpChallengeResponse"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    manageDeleteAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountDeletionConfirm"];
+            };
+        };
+        responses: {
+            /** @description Hesap silindi */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "deletedUtc": "2026-12-17T11:20:00Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ManageAccountDeletionResult"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    manageGetBrandClosureTerms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kapatma koşulları */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "archiveAfterDays": 30
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BrandClosureTerms"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    manageGetBrandClosureRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bekleyen talep */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb101",
+                     *       "status": "Pending",
+                     *       "requestedUtc": "2026-12-17T11:20:00Z",
+                     *       "notifyEmail": "info@kuafordefne.com",
+                     *       "archiveAfterDays": 30
+                     *     }
+                     */
+                    "application/json": components["schemas"]["BrandClosureRequest"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    manageRequestBrandClosure: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountDeletionConfirm"];
+            };
+        };
+        responses: {
+            /** @description Talep alındı */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrandClosureRequest"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
     manageGetMyCommissionSummary: {
         parameters: {
             query?: {
@@ -21104,7 +21470,7 @@ export interface operations {
         parameters: {
             query?: {
                 /** @description Sekme; verilmezse ikisi birden */
-                type?: "PaymentNotice" | "SmsSender";
+                type?: "PaymentNotice" | "SmsSender" | "BrandClosure";
             };
             header?: never;
             path?: never;
@@ -21122,6 +21488,7 @@ export interface operations {
                      * @example {
                      *       "paymentNoticeCount": 1,
                      *       "smsSenderCount": 1,
+                     *       "brandClosureCount": 0,
                      *       "oldestSubmittedUtc": "2026-11-18T11:20:00Z",
                      *       "items": [
                      *         {
@@ -21146,7 +21513,8 @@ export interface operations {
                      *               "amountMatches": true
                      *             }
                      *           },
-                     *           "smsSender": null
+                     *           "smsSender": null,
+                     *           "brandClosure": null
                      *         },
                      *         {
                      *           "type": "SmsSender",
@@ -21159,7 +21527,8 @@ export interface operations {
                      *             "requestedName": "NAILSTUDIO",
                      *             "currentEffectiveName": "OMVILA",
                      *             "version": "W/\"7002\""
-                     *           }
+                     *           },
+                     *           "brandClosure": null
                      *         }
                      *       ]
                      *     }
@@ -21170,6 +21539,78 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCompleteBrandClosure: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                /** @description İşletmeyi kapatma talebi (BrandClosureRequest) kimliği */
+                requestId: components["parameters"]["ClosureRequestIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kapatıldı */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBrandClosureSummary"];
+                };
+            };
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    adminRejectBrandClosure: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                /** @description İşletmeyi kapatma talebi (BrandClosureRequest) kimliği */
+                requestId: components["parameters"]["ClosureRequestIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "message": "İşletme sahibi telefonla vazgeçtiğini bildirdi."
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminBrandClosureRejection"];
+            };
+        };
+        responses: {
+            /** @description Reddedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminBrandClosureSummary"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            412: components["responses"]["PreconditionFailed"];
         };
     };
     adminGetPaymentNotice: {

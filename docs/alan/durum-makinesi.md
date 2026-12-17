@@ -163,5 +163,6 @@ Not: Teknik kurallardaki eski tabloya göre ReadOnly'de salon elle randevu ekley
 | `BrandSmsSender.Status` | `Pending` → `Approved` / `Rejected` (yeniden başvuru yeni satır) |
 | `PaymentNotice.Status` | `Pending` → `Matched` / `NotFound` ("Bulunamadı, markaya yaz") / `Rejected` |
 | `DataDeletionRequest.Status` | `Pending` → `Completed` / `Rejected` |
+| `BrandClosureRequest.Status` | `Pending` → `Completed` (platform "Kapatmayı onayla"; abonelik hemen `Cancelled`) / `Rejected` (neden zorunlu; işletme değişmez). Markada tek `Pending` |
 | `CalendarLink.Status` | `Active` → `TokenExpired` (yenilenemedi; "Google Takvim bağlantısı koptu") / `Revoked` |
 | `AppointmentSeries.Status` | `Active` ↔ `Paused` → `Ended` |
