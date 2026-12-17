@@ -144,6 +144,58 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
         sender.Sent.Count.ShouldBe(2);
     }
 
+    // Kural: Verimor'un dakikalık istek sınırı (T-177). Sınıra takılan mesaj SMS'e düşmez ve deneme sayılmaz: bir dakika sonra
+    // WhatsApp'tan yeniden denenir. Kontör yalnız giden mesajda düşer.
+    [Fact]
+    public async Task ThrottledWhatsApp_IsPostponedOneMinute_NotSentBySms()
+    {
+        var sender = new StubWhatsAppSender(WhatsAppSendStatus.Throttled);
+        await using var services = Services(sender: sender);
+        await GrantAsync(services, 10);
+        await EnqueueAsync(services, Reminder());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Pending|0|");
+        (await ScalarAsync<int>("SELECT attempt_count FROM notifications.notification_outbox")).ShouldBe(0);
+        (await ScalarAsync<long>("SELECT count(*) FROM infra.dev_sms_log")).ShouldBe(0);
+
+        sender.Status = WhatsAppSendStatus.Accepted;
+        var clock = (FakeClock)services.GetRequiredService<IClock>();
+        clock.Advance(Duration.FromSeconds(59));
+        await DispatchAsync(services);
+        sender.Sent.Count.ShouldBe(1, "bir dakika dolmadan yeniden denenmez");
+
+        clock.Advance(Duration.FromSeconds(1));
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|WhatsApp|Sent|1|");
+        (await ScalarAsync<long>("SELECT sum(amount) FROM notifications.credit_transactions")).ShouldBe(9);
+    }
+
+    // Kural: doğrulama kodu beklemez (süresi 3 dakika): sınıra takılırsa SMS açıksa aynı çalışmada SMS'ten gider.
+    [Fact]
+    public async Task ThrottledOtpCode_GoesBySmsAtOnce_WhenSmsIsOn()
+    {
+        await using var services = Services(sender: new StubWhatsAppSender(WhatsAppSendStatus.Throttled));
+        await EnqueueAsync(services, Otp());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|Sms|Sent|0|");
+    }
+
+    [Fact]
+    public async Task ThrottledOtpCode_WaitsForWhatsApp_WhenSmsIsOff()
+    {
+        await using var services = Services(smsOn: false, new StubWhatsAppSender(WhatsAppSendStatus.Throttled));
+        await EnqueueAsync(services, Otp());
+
+        await DispatchAsync(services);
+
+        (await OutboxAsync()).ShouldBe("WhatsApp,Sms|-|Pending|0|");
+    }
+
     [Fact]
     public async Task RejectedWhatsApp_FailsPermanently_WhenSmsIsOff()
     {

@@ -190,6 +190,7 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddSingleton<MessageChannels>();
         services.AddHttpClient(VerimorWhatsAppSender.HttpClientName);
+        services.AddSingleton<WhatsAppRequestBudget>();
         services.AddScoped<IWhatsAppSender>(sp =>
         {
             var whatsApp = sp.GetRequiredService<IOptions<WhatsAppOptions>>().Value;

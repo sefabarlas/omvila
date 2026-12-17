@@ -391,7 +391,15 @@ internal sealed partial class DispatchNotifications(
             return true;
         }
 
-        if (result.Status == WhatsAppSendStatus.Disabled || smsOptions.Value.IsEnabled)
+        // Kural: sağlayıcının dakikalık istek sınırı (T-177) — sınıra takılan mesaj SMS'e düşmez, bir pencere sonra WhatsApp'tan
+        // yeniden denenir. Doğrulama kodu beklemez: SMS açıksa aynı çalışmada SMS'ten gider.
+        if (result.Status == WhatsAppSendStatus.Throttled && !(IsOneTimeCode(message) && smsOptions.Value.IsEnabled))
+        {
+            message.Postpone(now + WhatsAppRequestBudget.Window);
+            return true;
+        }
+
+        if (result.Status is WhatsAppSendStatus.Disabled or WhatsAppSendStatus.Throttled || smsOptions.Value.IsEnabled)
         {
             return false;
         }
@@ -424,9 +432,11 @@ internal sealed partial class DispatchNotifications(
             ct);
     }
 
+    private static bool IsOneTimeCode(NotificationMessage message) =>
+        string.Equals(message.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal);
+
     // Kural: bildirimler.md § Kontör — doğrulama kodu salonun değil OMVILA'nın hesabından.
-    private static Guid? PayingBrand(NotificationMessage message) =>
-        string.Equals(message.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal) ? null : message.BrandId;
+    private static Guid? PayingBrand(NotificationMessage message) => IsOneTimeCode(message) ? null : message.BrandId;
 
     /// <summary>
     /// Marka defterini kilitler ve bakiyeyi denetler; düşülecek kontörü döner (platform mesajında 0). Yetmezse mesajı atlar ve

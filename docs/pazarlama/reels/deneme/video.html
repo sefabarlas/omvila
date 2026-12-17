@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels · Deneme</title>
+<!-- 1080×1920, 11,5 sn; seslendirme ses.mp3 (0,3 sn gecikmeli), altında efekt.py'nin efektleri. Sahneler cümle başlarına hizalı. Açılış sonrası (§ 2, 12): 14 gün ücretsiz deneme, kart gerekmez, 200 mesaj kontörü hediye
+     (TrialDays, TrialCredits; sureler-ve-ayarlar.md). Ekran: gorseller/isletme-kayit@3x.png (İşletme Kayıt goldeni, 3x;
+     başlığında "Ücretsiz deneme, kart gerekmez"). Kontör ve abonelik ekranları kullanılmadı: kontör ekranı WhatsApp'ı anar
+     (kanal canlıda çalışmadan anılmaz), abonelik ekranında fatura tutarı ve IBAN var. Kart ve kontör çizimdir.
+     Telefon ortak/telefon.css. Güvenli alan: üst ~220, alt ~380 px. -->
+<meta name="kapak" content="2.7">
+<meta name="ses-gecikme" content="300">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<link rel="stylesheet" href="../ortak/telefon.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin); color: var(--metin); position: relative; }
+  i, b { font-style: normal; }
+  .sahne { position: absolute; inset: 0; }
+  .ust { position: absolute; left: 90px; right: 90px; top: 340px; display: flex; justify-content: space-between; align-items: center; }
+  .ust-etiket { font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust img { height: 46px; display: block; }
+  .baslik { position: absolute; left: 90px; right: 90px; top: 408px; font-size: 92px; line-height: 100px; font-weight: 700; letter-spacing: -0.025em; }
+  .baslik span { display: block; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+
+  @keyframes yuksel { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+  @keyframes cik { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-80px); } }
+  @keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes bas { 0% { opacity: 0; transform: scale(1.8) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+  @keyframes ucus { to { opacity: 0; transform: translate(760px, 260px) rotate(38deg); } }
+  @keyframes telefonGir { from { opacity: 0; transform: translateY(700px) rotate(-10deg); } to { opacity: 1; transform: translateY(0) rotate(-2deg); } }
+  @keyframes solGir { from { opacity: 0; transform: translateY(600px) rotate(-14deg); } to { opacity: 1; transform: translateY(0) rotate(-5deg); } }
+  @keyframes sagGir { from { opacity: 0; transform: translateY(600px) rotate(14deg); } to { opacity: 1; transform: translateY(0) rotate(5deg); } }
+  @keyframes dokun { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); } 30% { opacity: .9; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(2.4); } }
+  @keyframes perde { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ciz { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes hediye { 0% { opacity: 0; transform: translateY(120px) rotate(-8deg) scale(.85); } 70% { opacity: 1; transform: rotate(2deg) scale(1.03); } 100% { opacity: 1; transform: rotate(-3deg); } }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  /* Sahne 1: kart bilgisi istenmez */
+  .s1 { animation: cik .45s cubic-bezier(.5,0,.8,.3) 2.75s both; }
+  .kart { position: absolute; left: 230px; top: 790px; width: 620px; height: 390px; border-radius: 36px; border: 4px dashed var(--cizgi-guclu); padding: 56px 60px; }
+  .kart .cip-sekli { width: 110px; height: 80px; border-radius: 16px; background: var(--cizgi); }
+  .kart .no { display: flex; gap: 30px; margin-top: 70px; }
+  .kart .no i { width: 100px; height: 22px; border-radius: 999px; background: var(--cizgi); }
+  .kart .ad { width: 240px; height: 22px; border-radius: 999px; background: var(--cizgi); margin-top: 44px; }
+  .cizik { position: absolute; left: 190px; top: 978px; width: 700px; height: 14px; transform: rotate(-22deg); }
+  .cizik i { display: block; width: 100%; height: 100%; border-radius: 999px; background: var(--blok-vurgu); transform-origin: left; }
+  .gerek { position: absolute; left: 50%; top: 1270px; transform: translateX(-50%); }
+  .gerek span { display: inline-flex; align-items: center; gap: 14px; font-size: 44px; font-weight: 700; padding: 18px 40px; border-radius: 999px; background: var(--zemin-marka-yumusak); color: var(--metin-marka); border: 2px solid var(--cizgi); white-space: nowrap; }
+  .gerek svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Sahne 2: telefonla kayıt */
+  .halka { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: var(--marka); mix-blend-mode: multiply; }
+  .isaret { position: absolute; border: 5px solid var(--vurgu); border-radius: 14px; }
+  .rozet { position: absolute; z-index: 3; width: 300px; padding: 30px 0 34px; border-radius: 36px; background: var(--vurgu); color: var(--metin-ters); text-align: center; }
+  .rozet b { display: block; font-size: 120px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+  .rozet span { display: block; font-size: 38px; font-weight: 700; margin-top: 6px; }
+  .s2 { z-index: 2; animation: cik .45s cubic-bezier(.5,0,.8,.3) 6.05s both; }
+
+  /* Sahne 3: kontör hediyesi */
+  .hediye { position: absolute; left: 190px; top: 760px; width: 700px; height: 520px; border-radius: 40px; background: var(--zemin-marka); color: var(--metin-ters); overflow: hidden; }
+  .hediye .serit-d { position: absolute; left: 590px; top: 0; bottom: 0; width: 70px; background: var(--vurgu); }
+  .hediye .serit-y { position: absolute; left: 0; right: 0; top: 120px; height: 70px; background: var(--vurgu); }
+  .hediye .ic { position: absolute; left: 60px; right: 60px; bottom: 56px; }
+  .hediye b { display: block; font-size: 150px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+  .hediye span { display: block; font-size: 46px; font-weight: 700; color: var(--petrol-100); margin-top: 8px; }
+
+  .s4 { background: var(--zemin-marka); color: var(--metin-ters); animation: perde .6s cubic-bezier(.7,0,.2,1) 8.45s both; display: flex; flex-direction: column; justify-content: center; padding: 0 100px 200px; z-index: 5; }
+  .s4 .buyuk { font-size: 104px; line-height: 112px; font-weight: 700; letter-spacing: -0.025em; }
+  .s4 .adres { font-size: 48px; font-weight: 600; margin-top: 90px; color: var(--petrol-100); }
+  .s4 .adres strong { color: var(--metin-ters); font-weight: 700; }
+  .serit { display: flex; gap: 14px; margin-top: 60px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); transform-origin: left; }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <span class="ust-etiket">Ücretsiz deneme</span>
+  <img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA">
+</header>
+
+<!-- 1 · 0–3,2 sn: kart bilgisi istenmez -->
+<section class="sahne s1">
+  <h1 class="baslik">
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:.44s">Denemek için</span>
+    <span class="anim vurgu" style="animation-name:yuksel; animation-duration:.6s; animation-delay:1.35s">kart bilgisi mi?</span>
+  </h1>
+  <div class="kart anim" style="animation-name:yuksel; animation-duration:.7s; animation-delay:.6s"><div class="cip-sekli"></div><div class="no"><i></i><i></i><i></i><i></i></div><div class="ad"></div></div>
+  <div class="cizik"><i class="anim" style="animation-name:ciz; animation-duration:.35s; animation-delay:1.95s"></i></div>
+  <div class="gerek"><span class="anim" style="animation-name:pop; animation-duration:.45s; animation-delay:2.2s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Gerek yok</span></div>
+</section>
+
+<!-- 2 · 2,75–6,5 sn: telefonla kaydolun, 14 gün ücretsiz -->
+<section class="sahne s2">
+  <h1 class="baslik">
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:3.1s">Telefonla kaydolun,</span>
+    <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:4.75s">14 gün ücretsiz.</span>
+  </h1>
+  <div class="tel anim" style="--g:380px; left:120px; top:660px; animation-name:telefonGir; animation-duration:.9s; animation-delay:2.75s">
+    <div class="ekran">
+      <div class="katman"><div class="durum koyu"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div><div class="uygulama"><img src="gorseller/isletme-kayit@3x.png" alt=""></div></div>
+    </div>
+    <!-- Cep telefonu alanı (pt 195,686) ve "Ücretsiz deneme, kart gerekmez" satırı (pt 20–254, 121–143) -->
+    <div class="halka anim" style="left:calc(14px + var(--g) * 195 / 390); top:calc(14px + var(--g) * (54 + 686) / 390); animation-name:dokun; animation-duration:.7s; animation-delay:3.9s; animation-timing-function:ease-out"></div>
+    <div class="isaret anim" style="left:calc(14px + var(--g) * 18 / 390); top:calc(14px + var(--g) * (54 + 119) / 390); width:calc(var(--g) * 240 / 390); height:calc(var(--g) * 26 / 390); animation-name:pop; animation-duration:.45s; animation-delay:4.85s"></div>
+  </div>
+  <div class="rozet anim" style="left:640px; top:900px; animation-name:hediye; animation-duration:.6s; animation-delay:5.1s"><b>14</b><span>gün ücretsiz</span></div>
+  <div class="rozet anim" style="left:640px; top:1180px; width:300px; padding:22px 0; background:var(--zemin-yukseltilmis); color:var(--metin); border:2px solid var(--cizgi); animation-name:pop; animation-duration:.45s; animation-delay:5.55s"><span style="margin:0">Kart gerekmez</span></div>
+</section>
+
+<!-- 3 · 6,35–8,45 sn: 200 mesaj kontörü hediye -->
+<h1 class="baslik">
+  <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:6.35s">Mesaj kontörü de</span>
+  <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:7.9s">bizden.</span>
+</h1>
+<div class="hediye anim" style="animation-name:hediye; animation-duration:.7s; animation-delay:6.45s">
+  <i class="serit-d"></i><i class="serit-y"></i>
+  <div class="ic"><b>200</b><span>mesaj kontörü hediye</span></div>
+</div>
+
+<!-- 4 · 8,45 sn: kapanış -->
+<section class="sahne s4">
+  <img class="anim" src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA" style="height:96px; align-self:flex-start; margin-bottom:110px; animation-name:belir; animation-duration:.5s; animation-delay:8.71s">
+  <p class="buyuk anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:9.45s">Bugün<br>başlayın.</p>
+  <div class="serit">
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:9.7s"></span>
+    <span class="anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:9.78s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:9.86s"></span>
+    <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:9.94s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:10.02s"></span>
+  </div>
+  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:10.1s"><strong>14 gün ücretsiz</strong> · omvila.com.tr</p>
+</section>
+
+</body>
+</html>

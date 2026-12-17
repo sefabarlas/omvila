@@ -15,13 +15,20 @@ namespace Omvila.Infrastructure.WhatsApp;
 /// Verimor WhatsApp adaptörü (T-176): hizmet şablonu <c>POST /v1/messages/utility</c>, doğrulama kodu
 /// <c>POST /v1/messages/otp</c>; kimlik <c>X-API-Key</c> başlığında. 202 mesajın kuyruğa alındığını söyler, teslim durumu
 /// dönen <c>id</c> ile <c>GET /v1/messages</c> listesinden okunur (sayfa başına 100 mesaj, yeniden eskiye): mesaj başına istek
-/// atılmaz, çünkü IP başına dakikada 60 istek gönderimle ortaktır. 422 (parametre sayısı, numara) kalıcı redtir; 401, 403, 429, 5xx ve ağ hatası
-/// yapılandırma düzelince veya bekleyince geçer, yeniden denenir. Telefon, değişkenler, anahtar ve sağlayıcının serbest hata
+/// atılmaz, çünkü IP başına dakikada 60 istek gönderimle ortaktır; her istek <see cref="WhatsAppRequestBudget"/>'ten geçer, bütçe
+/// doluysa veya sağlayıcı 429 dönerse gönderim <see cref="WhatsAppSendStatus.Throttled"/> olur. 422 (parametre sayısı, numara) kalıcı
+/// redtir; 401, 403, 5xx ve ağ hatası yapılandırma düzelince veya bekleyince geçer, yeniden denenir. Telefon, değişkenler, anahtar ve sağlayıcının serbest hata
 /// metni günlüğe yazılmaz; metnin başındaki Meta hata kodu (<c>[132000]</c>) yazılır.
 /// </summary>
 internal sealed partial class VerimorWhatsAppSender(
-    IHttpClientFactory httpFactory, IOptions<VerimorWhatsAppProviderOptions> options, ILogger<VerimorWhatsAppSender> logger) : IWhatsAppSender
+    IHttpClientFactory httpFactory,
+    IOptions<VerimorWhatsAppProviderOptions> options,
+    WhatsAppRequestBudget budget,
+    ILogger<VerimorWhatsAppSender> logger) : IWhatsAppSender
 {
+    /// <summary>Bütçe dolduğu için istek gönderilmedi.</summary>
+    public const string ThrottledReason = "whatsapp_throttled";
+
     public const string HttpClientName = "verimor-whatsapp";
 
     public const string BaseUrl = "https://wapi.verimor.com.tr";
@@ -53,6 +60,11 @@ internal sealed partial class VerimorWhatsAppSender(
             message.TemplateName,
             Language,
             message.Parameters.Count == 0 ? null : message.Parameters);
+        if (!budget.TryTake())
+        {
+            return new WhatsAppSendResult(WhatsAppSendStatus.Throttled, FailureReason: ThrottledReason);
+        }
+
         try
         {
             var http = httpFactory.CreateClient(HttpClientName);
@@ -73,7 +85,12 @@ internal sealed partial class VerimorWhatsAppSender(
             var code = MetaErrorCode().Match(body) is { Success: true } match ? match.Groups["code"].Value : null;
             LogRejected(logger, status, code ?? "-");
             return new WhatsAppSendResult(
-                response.StatusCode == HttpStatusCode.UnprocessableEntity ? WhatsAppSendStatus.Rejected : WhatsAppSendStatus.Failed,
+                response.StatusCode switch
+                {
+                    HttpStatusCode.UnprocessableEntity => WhatsAppSendStatus.Rejected,
+                    HttpStatusCode.TooManyRequests => WhatsAppSendStatus.Throttled,
+                    _ => WhatsAppSendStatus.Failed,
+                },
                 FailureReason: code is null ? $"whatsapp_{status}" : $"whatsapp_{status}_{code}");
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
@@ -115,6 +132,12 @@ internal sealed partial class VerimorWhatsAppSender(
 
     private async Task<StatusPage?> StatusPageAsync(string url, CancellationToken ct)
     {
+        // Bütçe doluysa sorgu sonraki tura kalır; gönderim önceliklidir.
+        if (!budget.TryTake())
+        {
+            return null;
+        }
+
         try
         {
             var http = httpFactory.CreateClient(HttpClientName);
