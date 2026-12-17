@@ -104,9 +104,7 @@ function BranchSettings({ branchId }: { branchId: string }) {
       const saved = await save.mutateAsync({
         branchId,
         hours: { version: hoursResult.data.version ?? '', body: toWeeklyHours(days) },
-        ...(Object.keys(patch).length > 0
-          ? { branch: { version: branch.version, body: patch } }
-          : {}),
+        ...(Object.keys(patch).length > 0 ? { branch: patch } : {}),
         ...(transfer !== settings.defaultBranchTransferMinutes
           ? { transfer: { settings, value: transfer } }
           : {}),
