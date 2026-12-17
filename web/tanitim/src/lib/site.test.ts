@@ -7,6 +7,13 @@ describe('salon paneli adresleri', () => {
     expect(signInUrl()).toBe('https://salon.test.omvila.com.tr/giris');
     expect(signUpUrl()).toBe('https://salon.test.omvila.com.tr/kayit');
   });
+
+  // Aynı imaj kuralı (ADR-0013): imajda panel kökü gömülmez; /giris ve /kayit'i Caddy PANEL_URL'ye yönlendirir.
+  it('kök verilmezse site içi yol', () => {
+    vi.stubEnv('NEXT_PUBLIC_PANEL_URL', undefined);
+    expect(signInUrl()).toBe('/giris');
+    expect(signUpUrl()).toBe('/kayit');
+  });
 });
 
 describe('noIndex', () => {
