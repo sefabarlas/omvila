@@ -33,6 +33,8 @@ echo "--dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/"
 
 if [ "$app" = isletme ]; then
   echo "--dart-define=PANEL_URL=https://salon$sub.omvila.com.tr"
+  # Kayıt ekranındaki "Kullanım koşullarını okudum, kabul ediyorum" bağlantısı.
+  echo "--dart-define=TERMS_OF_USE_URL=https://omvila.com.tr/yasal/kullanim-kosullari/"
   exit 0
 fi
 

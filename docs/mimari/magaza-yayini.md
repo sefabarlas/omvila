@@ -330,10 +330,11 @@ Değerler iki iş akışında tek betikten gelir (#535): [`scripts/mobil-dart-de
 | `BOOKING_URL` | müşteri | `https://r.test.omvila.com.tr` | `https://r.omvila.com.tr` |
 | `PANEL_URL` | işletme | `https://salon.test.omvila.com.tr` | `https://salon.omvila.com.tr` |
 | `PRIVACY_NOTICE_URL` | ikisi (müşteri Giriş ve Profil, işletme Ayarlar › Yasal; R4) | `https://omvila.com.tr/yasal/kvkk/` | aynı |
+| `TERMS_OF_USE_URL` | işletme (Kayıt: kullanım koşulları) | `https://omvila.com.tr/yasal/kullanim-kosullari/` | aynı |
 | `SUPPORT_EMAIL` | müşteri (Yardım ve iletişim) | depo değişkeni `OMVILA_SUPPORT_EMAIL`; boşsa uyarı | aynı; boşsa derleme durur |
 | `APP_VERSION` | ikisi (cihaz kaydı) | `pubspec.yaml` sürümü | aynı |
 
-Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` okumaz; verilmesi zararsızdı, artık verilmez. `PRIVACY_NOTICE_URL` R4 ile işletme uygulamasına da verilir.
+Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` okumaz; verilmesi zararsızdı, artık verilmez. `PRIVACY_NOTICE_URL` R4 ile işletme uygulamasına da verilir. İşletme uygulamasının Kayıt ekranındaki iki adres önceden kodda sabitti; artık `TERMS_OF_USE_URL` ve `PRIVACY_NOTICE_URL`'den gelir (yoksa metin bağlantısız).
 
 Sürüm: iki uygulama `1.0.0` (mağazaya ilk gönderim; yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
 

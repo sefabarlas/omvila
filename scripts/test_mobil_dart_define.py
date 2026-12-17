@@ -84,6 +84,7 @@ class IsletmeTesti(unittest.TestCase):
                 "APP_VERSION": pubspec_surumu("isletme"),
                 "PANEL_URL": "https://salon.omvila.com.tr",
                 "PRIVACY_NOTICE_URL": "https://omvila.com.tr/yasal/kvkk/",
+                "TERMS_OF_USE_URL": "https://omvila.com.tr/yasal/kullanim-kosullari/",
             },
         )
 

@@ -20,11 +20,19 @@ const panelUrl = String.fromEnvironment(
   defaultValue: 'https://salon.omvila.com.tr',
 );
 
-/// OMVILA'nın aydınlatma metni (Ayarlar › Yasal; Apple 5.1.1(i), R4):
-/// `--dart-define=PRIVACY_NOTICE_URL=…` (mobil yayında
-/// `scripts/mobil-dart-define.sh`); yoksa satır gizlenir. Testler ezer.
+/// OMVILA'nın aydınlatma metni (Kayıt, Ayarlar › Yasal; Apple 5.1.1(i),
+/// R4): `--dart-define=PRIVACY_NOTICE_URL=…` (mobil yayında
+/// `scripts/mobil-dart-define.sh`). Yoksa Kayıt'ta metin bağlantısız
+/// yazılır, Ayarlar'daki satır gizlenir. Testler ezer.
 final privacyNoticeUrlProvider = Provider<Uri?>((ref) {
   const url = String.fromEnvironment('PRIVACY_NOTICE_URL');
+  return url.isEmpty ? null : Uri.parse(url);
+});
+
+/// Kayıt ekranındaki kullanım koşulları (tanıtım sitesinde yayımlanan metin):
+/// `--dart-define=TERMS_OF_USE_URL=…`; yoksa metin bağlantısız yazılır.
+final termsOfUseUrlProvider = Provider<Uri?>((ref) {
+  const url = String.fromEnvironment('TERMS_OF_USE_URL');
   return url.isEmpty ? null : Uri.parse(url);
 });
 
@@ -36,14 +44,6 @@ const clientType = 'mobile';
 /// karşılaştırır. Metin değişince birlikte güncellenir;
 /// `scripts/check_legal_versions.py` eşleşmeyi denetler (T-156).
 const privacyNoticeVersion = '2026-12-17';
-
-/// Kayıt ekranındaki kullanım koşulları (tanıtım sitesinde yayımlanan metin).
-final Uri termsOfUseUri = Uri.parse(
-  'https://omvila.com.tr/yasal/kullanim-kosullari/',
-);
-
-/// Kayıt ekranındaki OMVILA aydınlatma metni.
-final Uri privacyNoticeUri = Uri.parse('https://omvila.com.tr/yasal/kvkk/');
 
 /// "Şimdi" yalnız buradan (AGENTS.md § 5).
 final clockProvider = Provider<Clock>((ref) => const SystemClock());
