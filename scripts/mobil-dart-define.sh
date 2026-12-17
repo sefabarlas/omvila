@@ -28,6 +28,8 @@ surum=$(sed -n 's/^version:[[:space:]]*\([0-9][0-9.]*\).*$/\1/p' "$kok/mobile/$a
 
 echo "--dart-define=API_URL=https://api$sub.omvila.com.tr"
 echo "--dart-define=APP_VERSION=$surum"
+# OMVILA'nın aydınlatma metni: müşteri Giriş ve Profil, işletme Ayarlar › Yasal (Apple 5.1.1(i), R4).
+echo "--dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/"
 
 if [ "$app" = isletme ]; then
   echo "--dart-define=PANEL_URL=https://salon$sub.omvila.com.tr"
@@ -35,7 +37,6 @@ if [ "$app" = isletme ]; then
 fi
 
 echo "--dart-define=BOOKING_URL=https://r$sub.omvila.com.tr"
-echo "--dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/"
 destek=${SUPPORT_EMAIL:-}
 if [ -n "$destek" ]; then
   if ! [[ "$destek" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]]; then

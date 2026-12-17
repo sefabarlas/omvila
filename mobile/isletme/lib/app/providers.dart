@@ -20,6 +20,14 @@ const panelUrl = String.fromEnvironment(
   defaultValue: 'https://salon.omvila.com.tr',
 );
 
+/// OMVILA'nın aydınlatma metni (Ayarlar › Yasal; Apple 5.1.1(i), R4):
+/// `--dart-define=PRIVACY_NOTICE_URL=…` (mobil yayında
+/// `scripts/mobil-dart-define.sh`); yoksa satır gizlenir. Testler ezer.
+final privacyNoticeUrlProvider = Provider<Uri?>((ref) {
+  const url = String.fromEnvironment('PRIVACY_NOTICE_URL');
+  return url.isEmpty ? null : Uri.parse(url);
+});
+
 /// Mobil istemci: yenileme jetonu gövdede döner.
 const clientType = 'mobile';
 
