@@ -4,26 +4,61 @@ name: mobil-yayin
 # depoya girmez; derleme sonunda imzanın SHA-256 parmak izi beklenen değerle karşılaştırılır (parmak izi gizli değil).
 # Gizli değerlere erişimi olmayan çalıştırmalar (çatal PR'lar) derlemeyi atlar. Firebase yapılandırması
 # (google-services.json, T-134 (6)) da gizli değerden yazılır; yayın derlemesi onsuz push alamayacağı için durur.
+# Elle başlatınca (Actions › mobil-yayin › Run workflow) uygulama, ortam ve isteğe bağlı Play dahili test
+# yüklemesi seçilir (D2, docs/mimari/magaza-yayini.md § 7.2). Play'e ilk yükleme Console'dan elle yapılır.
 on:
   workflow_dispatch:
+    inputs:
+      app:
+        description: Derlenecek uygulama
+        type: choice
+        options: [ikisi, musteri, isletme]
+        default: ikisi
+      ortam:
+        description: Uygulamanın bağlanacağı ortam
+        type: choice
+        options: [test, canli]
+        default: test
+      play:
+        description: Play kanalı (yok = yalnız app bundle)
+        type: choice
+        options: [yok, internal]
+        default: yok
+      play_durum:
+        description: Play sürüm durumu (hiç yayınlanmamış uygulamada draft)
+        type: choice
+        options: [completed, draft]
+        default: completed
   push:
     branches: [main]
     paths:
       - .github/workflows/mobil-yayin.yml
       - mobile/*/android/**
+      - scripts/mobil-dart-define.sh
+      - scripts/test_mobil_dart_define.py
   pull_request:
     paths:
       - .github/workflows/mobil-yayin.yml
       - mobile/*/android/**
+      - scripts/mobil-dart-define.sh
+      - scripts/test_mobil_dart_define.py
 
 permissions:
   contents: read
 
+# Elle başlatılan (yükleme yapabilen) çalıştırma, main'e gelen push ile iptal edilmesin diye ayrı grupta.
 concurrency:
-  group: mobil-yayin-${{ github.ref }}
-  cancel-in-progress: true
+  group: mobil-yayin-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
+  # Derleme ayarı betiğinin sınamaları (gizli değer istemez, çatal PR'da da çalışır).
+  dart-define:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest scripts/test_mobil_dart_define.py
+
   android:
     runs-on: ubuntu-latest
     strategy:
@@ -43,15 +78,28 @@ jobs:
       KEYSTORE_B64: ${{ secrets[format('ANDROID_UPLOAD_KEYSTORE_{0}_B64', matrix.key)] }}
       OMVILA_UPLOAD_STORE_PASSWORD: ${{ secrets[format('ANDROID_UPLOAD_KEYSTORE_PASSWORD_{0}', matrix.key)] }}
       GOOGLE_SERVICES_B64: ${{ secrets[format('GOOGLE_SERVICES_JSON_{0}_B64', matrix.key)] }}
+      PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      SUPPORT_EMAIL: ${{ vars.OMVILA_SUPPORT_EMAIL }}
+      DISPATCH: ${{ github.event_name == 'workflow_dispatch' }}
+      SELECTED: ${{ inputs.app || 'ikisi' }}
+      PLAY: ${{ inputs.play || 'yok' }}
     steps:
       - uses: actions/checkout@v7
       - name: Gizli değerler var mı
         id: guard
         run: |
           echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+          if [ "$SELECTED" != "ikisi" ] && [ "$SELECTED" != "${{ matrix.app }}" ]; then
+            echo "Seçilen uygulama $SELECTED; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ -z "$KEYSTORE_B64" ] || [ -z "$OMVILA_UPLOAD_STORE_PASSWORD" ]; then
-            echo "Upload key gizli değerleri yok (çatal PR?); atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
-          else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+            if [ "$DISPATCH" = "true" ]; then echo "ANDROID_UPLOAD_KEYSTORE_* gizli değerleri yok."; exit 1; fi
+            echo "Upload key gizli değerleri yok (çatal PR?); atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$PLAY" != "yok" ] && [ -z "$PLAY_JSON" ]; then
+            echo "PLAY_SERVICE_ACCOUNT_JSON gizli değeri yok (magaza-yayini.md § 2.1 adım 8)."; exit 1
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
       - uses: subosito/flutter-action@v2
         if: steps.guard.outputs.go == 'true'
         with:
@@ -85,18 +133,18 @@ jobs:
           echo "$GOOGLE_SERVICES_B64" | base64 -d > "$out"
           jq -e --arg id "$APP_ID" '[.client[].client_info.android_client_info.package_name] | index($id) != null' "$out" > /dev/null \
             || { echo "google-services.json içinde $APP_ID yok."; exit 1; }
-      # Şimdilik test ortamı API'si ve rezervasyon sayfası; canlı adres barındırma seçilince (T-07). OMVILA'nın
-      # aydınlatma metni tanıtım sitesinde (müşteri uygulaması Giriş ve Profil; işletme uygulaması okumaz).
+      # Ortam: test (varsayılan; PR ve main derlemesi her zaman test) veya canli. --dart-define değerleri
+      # mobil-yayin-ios ile aynı betikten (docs/mimari/magaza-yayini.md § 7.1).
       - name: App bundle
         if: steps.guard.outputs.go == 'true'
-        working-directory: mobile/${{ matrix.app }}
-        run: >-
-          flutter build appbundle --release
-          --build-number=${{ github.run_number }}
-          --dart-define=API_URL=https://api.test.omvila.com.tr
-          --dart-define=BOOKING_URL=https://r.test.omvila.com.tr
-          --dart-define=PANEL_URL=https://salon.test.omvila.com.tr
-          --dart-define=PRIVACY_NOTICE_URL=https://omvila.com.tr/yasal/kvkk/
+        env:
+          ORTAM: ${{ inputs.ortam || 'test' }}
+        run: |
+          defs=$(scripts/mobil-dart-define.sh ${{ matrix.app }} "$ORTAM")
+          echo "Yapı numarası: $GITHUB_RUN_NUMBER, ortam: $ORTAM"; echo "$defs"
+          cd mobile/${{ matrix.app }}
+          # shellcheck disable=SC2086 # her satır ayrı argüman
+          flutter build appbundle --release --build-number="$GITHUB_RUN_NUMBER" $defs
       - name: İmza parmak izi
         if: steps.guard.outputs.go == 'true'
         env:
@@ -112,3 +160,14 @@ jobs:
           name: ${{ matrix.app }}-aab
           path: mobile/${{ matrix.app }}/build/app/outputs/bundle/release/app-release.aab
           retention-days: 7
+      # Dahili test kanalına yükleme. Hizmet hesabı Play Console'da iki uygulamada "test kanallarına yayınla"
+      # iznine sahiptir; üretime Console'da sürüm yükseltilerek geçilir (CI'dan üretime yükleme yok).
+      - name: Play yüklemesi (${{ inputs.play }})
+        if: steps.guard.outputs.go == 'true' && github.event_name == 'workflow_dispatch' && inputs.play != 'yok'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ matrix.appId }}
+          releaseFiles: mobile/${{ matrix.app }}/build/app/outputs/bundle/release/app-release.aab
+          track: ${{ inputs.play }}
+          status: ${{ inputs.play_durum }}
