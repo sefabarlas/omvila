@@ -1,6 +1,6 @@
 # ADR-0013: Aynı imaj kuralı (A9)
 
-- Durum: Önerildi
+- Durum: Kabul edildi (2026-12-17: ilk canlı dağıtım `9c7b15c7` testte denenen özetlerle yapıldı)
 - Tarih: 2026-12-16
 - Karar veren: Ürün sahibi (ADR-0011'deki dağıtım kararının uygulaması; yol haritası A9)
 
