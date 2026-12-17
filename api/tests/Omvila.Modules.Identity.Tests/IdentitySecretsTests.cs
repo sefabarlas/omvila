@@ -66,6 +66,37 @@ public sealed class IdentitySecretsTests
         validator.Validate(null, new OtpOptions()).Succeeded.ShouldBeTrue();
     }
 
+    // Kural: inceleme girişi (D2, magaza-yayini.md § 5.1) numara ve kodla birlikte açılır; yarım veya zayıf ayar açılışı durdurur.
+    [Theory]
+    [InlineData("+905550000090", "")]
+    [InlineData("", "482915")]
+    [InlineData("+905550000090", "12345")]
+    [InlineData("+905550000090", "48291a")]
+    [InlineData("+905550000090", "111111")]
+    [InlineData("+905550000090", "123456")]
+    [InlineData("+905550000090,0212 abc", "482915")]
+    public void Validator_InvalidReviewLogin_Fails(string phones, string code)
+    {
+        var options = new OtpOptions { Length = 6, ReviewPhones = phones, ReviewCode = code };
+
+        var result = new IdentitySecretsValidator(new Env(Environments.Development)).Validate(null, options);
+
+        result.Failed.ShouldBeTrue();
+        result.FailureMessage.ShouldContain("Auth__Otp__Review");
+    }
+
+    [Theory]
+    [InlineData("", "")]
+    [InlineData("+905550000090", "482915")]
+    [InlineData("+905550000090, 0555 000 00 91", "482915")]
+    public void Validator_ValidOrDisabledReviewLogin_Succeeds(string phones, string code)
+    {
+        var options = new OtpOptions { Length = 6, ReviewPhones = phones, ReviewCode = code };
+
+        new IdentitySecretsValidator(new Env(Environments.Development)).Validate(null, options).Succeeded.ShouldBeTrue();
+        options.ReviewPhoneSet().Count.ShouldBe(phones.Length == 0 ? 0 : phones.Split(',').Length);
+    }
+
     [Fact]
     public void OtpHasher_InStagingWithoutKey_FailsFast() =>
         Should.Throw<InvalidOperationException>(() =>

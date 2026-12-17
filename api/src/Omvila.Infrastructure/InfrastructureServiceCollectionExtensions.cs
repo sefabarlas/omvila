@@ -190,13 +190,21 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddSingleton<MessageChannels>();
         services.AddHttpClient(VerimorWhatsAppSender.HttpClientName);
-        services.AddScoped<IWhatsAppSender>(sp => new MeteredWhatsAppSender(
-            sp.GetRequiredService<IOptions<WhatsAppOptions>>().Value.Provider switch
+        services.AddScoped<IWhatsAppSender>(sp =>
+        {
+            var whatsApp = sp.GetRequiredService<IOptions<WhatsAppOptions>>().Value;
+            IWhatsAppSender provider = whatsApp.Provider switch
             {
                 WhatsAppOptions.FakeProvider => ActivatorUtilities.CreateInstance<FakeWhatsAppSender>(sp),
                 WhatsAppOptions.VerimorProvider => ActivatorUtilities.CreateInstance<VerimorWhatsAppSender>(sp),
                 _ => new DisabledWhatsAppSender(),
-            }));
+            };
+
+            // Deneme (T-177): izin listesi doluysa yalnız o numaralara WhatsApp, diğerlerine SMS.
+            return new MeteredWhatsAppSender(whatsApp.RestrictsRecipients
+                ? new RecipientFilteredWhatsAppSender(provider, WhatsAppOptions.ParseRecipients(whatsApp.AllowedRecipients))
+                : provider);
+        });
     }
 
     // Sağlayıcı seçimi (T-03): boş → SMS kapalı (T-177); Fake (ortam izni FakeProviderOptionsValidator'da), Mutlucell veya Verimor.
