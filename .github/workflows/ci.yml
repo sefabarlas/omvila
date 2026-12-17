@@ -79,6 +79,8 @@ jobs:
         if: steps.guard.outputs.go == 'true'
         working-directory: api
         run: dotnet format Omvila.slnx --verify-no-changes --no-restore
+      - uses: ./.github/actions/docker-ayna
+        if: steps.guard.outputs.go == 'true'
       # Alan, entegrasyon (Testcontainers; runner'da Docker var) ve mimari testler.
       - name: Testler
         if: steps.guard.outputs.go == 'true'
@@ -372,6 +374,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/docker-ayna
       - name: Uyarı kurallarını sına (promtool)
         run: docker run --rm -v "$PWD/deploy/monitoring/prometheus:/r:ro" -w /r --entrypoint promtool prom/prometheus:v3.16.0 test rules rules.test.yml
       - name: Collector yapılandırmasını doğrula
