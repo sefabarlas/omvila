@@ -333,7 +333,8 @@ export const workingHoursFixture = {
     { dayOfWeek: 2, intervals: [{ start: '10:00', end: '20:00' }] },
     { dayOfWeek: 6, intervals: [{ start: '09:00', end: '19:00' }] },
   ],
-  version: '9',
+  // Haftalık saatlerin sürümü şube satırının sürümüdür (T-29).
+  version: branchFixture.version,
 };
 
 const closedDay = (id: string, date: string, note: string) => ({
@@ -514,6 +515,13 @@ export function fakeFetch({
         headers: { 'Content-Type': 'application/json' },
       }),
     );
+  // Seçili şube ve haftalık saatleri tek sürüm paylaşır; ikisinin kaydı da sürümü ilerletir (T-29).
+  type Versioned = Record<string, unknown> & { version: string };
+  let branchState: Versioned = { ...branchFixture };
+  let hoursState: Versioned = { ...workingHoursFixture };
+  const branchVersionMatches = (request: Request) =>
+    request.headers.get('If-Match') === branchState.version;
+  const bumpBranchVersion = () => String(Number(branchState.version) + 1);
   return async (request: Request): Promise<Response> => {
     const path = new URL(request.url).pathname;
     if (request.method !== 'GET') {
@@ -855,9 +863,22 @@ export function fakeFetch({
     }
 
     if (path === branchBase) {
-      return request.method === 'GET'
-        ? json(200, branchFixture)
-        : (saveFailure() ?? json(200, { ...branchFixture, ...(await body()), version: '6' }));
+      if (request.method === 'GET') {
+        return json(200, branchState);
+      }
+
+      const failure = saveFailure();
+      if (failure) {
+        return failure;
+      }
+
+      if (!branchVersionMatches(request)) {
+        return json(412, { code: 'concurrency_conflict' });
+      }
+
+      branchState = { ...branchState, ...(await body()), version: bumpBranchVersion() };
+      hoursState = { ...hoursState, version: branchState.version };
+      return json(200, branchState);
     }
 
     // İkinci şube (Nişantaşı) yalnız pazartesi açık (salon-paneli/PersonelEkle "Pazartesi").
@@ -872,9 +893,22 @@ export function fakeFetch({
     }
 
     if (path === `${branchBase}/working-hours`) {
-      return request.method === 'GET'
-        ? json(200, workingHoursFixture)
-        : (saveFailure() ?? json(200, { ...(await body()), version: '10' }));
+      if (request.method === 'GET') {
+        return json(200, hoursState);
+      }
+
+      const failure = saveFailure();
+      if (failure) {
+        return failure;
+      }
+
+      if (!branchVersionMatches(request)) {
+        return json(412, { code: 'concurrency_conflict' });
+      }
+
+      branchState = { ...branchState, version: bumpBranchVersion() };
+      hoursState = { ...(await body()), version: branchState.version };
+      return json(200, hoursState);
     }
 
     if (path === `${branchBase}/overrides`) {

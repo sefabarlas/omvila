@@ -31,6 +31,7 @@ import type { Loaded, PublicAppointment } from './appointment-api';
 import { durationMinutes, isActive, planText, staffNames, whenLabel } from './details';
 import { LoyaltyCard } from './LoyaltyCard';
 import styles from './appointment.module.css';
+import { branchAddress } from '@/lib/address';
 
 /** Randevum üstündeki işlem sonucu. */
 export type Notice =
@@ -198,7 +199,10 @@ export function AppointmentView({
         headingLevel={1}
         salonName={appointment.brand.name}
         logoUrl={appointment.brand.logoUrl ?? null}
-        branchAddress={`${branch.addressLine}, ${branch.district}`}
+        branchAddress={branchAddress({
+          addressLine: branch.addressLine,
+          district: branch.district,
+        })}
         status={status}
         startUtc={appointment.startUtc}
         timeZone={appointment.timeZone}
