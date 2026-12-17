@@ -24,7 +24,7 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | 10 | `sadakat` | Kâğıt damga kartı yerine her tamamlanan randevuda damga, hedefe ulaşınca hediye hizmet; müşteri ilerlemeyi telefonda görür (Dilim 8). Bildirim gitmez. Kapanış "Kartı kaybolmayan sadakat." (hazır; seslendirme ve altında efektler, 14 sn) | — |
 | 11 | `urun-stok` | Raftaki ürünün kaçı kaldı; ürün kasaya yazılır, stoktan düşer, azalan ürün işaretlenir (Dilim 11). Yalnız salonda satış. Kapanış "Raftaki ürün de kayıtlı." (hazır; seslendirme ve altında efektler, 11 sn) | — |
 | 12 | `hediye-ceki` | Salonda hediye çeki satılır, müşteri kodla kullanır, tutar hesaptan düşer (Dilim 9). Para salonun kasasına girer; online satış yok. Kapanış "Hediyesi salonunuzdan." (hazır; seslendirme ve altında efektler, 13 sn; H-06 yüzünden tam ekran yerine kırpılmış ekran parçaları) | — |
-| — | hikâye anketleri | Reels değil hikâye, aralara: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" | — |
+| — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
 | Lansman | `yayinda` | Logo animasyonu + "Omvila yayında" + 14 gün ücretsiz deneme; ardından § 2'nin kalanı | — |
 | Lansman sonrası | `kurucu` | Kurucunun kameraya 30–40 sn konuşması: neden, hangi dert. Kurucu kameraya hazır olduğunda; metni biz hazırlarız | — |
 
