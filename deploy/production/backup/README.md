@@ -25,8 +25,8 @@ Tasarım ve hedefler: [docs/mimari/canli-ortam.md](../../../docs/mimari/canli-or
 ## Denetim
 
 ```bash
-cd /srv/omvila/app && export TAG=$(cat REVISION)
-c="docker compose -f deploy/production/compose.yml --env-file ../production.env"
+cd /srv/omvila/app
+c="docker compose -f deploy/production/compose.yml --env-file ../production.env --env-file release.env"
 $c exec -T -u postgres postgres wal-g backup-list                                    # tam yedekler
 $c exec -T -u postgres postgres psql -Atc "select * from pg_stat_archiver"           # son arşivlenen WAL, hata sayısı
 ```
