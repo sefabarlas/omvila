@@ -31,7 +31,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Derleme ayarları (`--dart-define`) | (a) | § 7 |
 | İnceleme ekibinin girişi (telefon + kod) | (a) | #543; açmak (b): § 5.1 |
 | OMVILA İşletme'de hesap silme | (k) | § 8 R1: Apple 5.1.1(v) |
-| İşletme uygulamasında kontör ve abonelik satın alma | (k) | § 8 R2: Apple 3.1.1, Play ödeme politikası |
+| İşletme uygulamasında kontör ve abonelik satın alma | (c) | § 8 R2: karar 17 Aralık 2026; satın alma akışları uygulamadan kaldırıldı |
 | Play hesap silme bağlantısı (web) | (a) tasarımla | § 8 R3 |
 | Play öne çıkan görsel (1024 × 500) | (a) tasarımla | § 6 |
 | D-U-N-S, Play kurumsal hesap, Play kayıtları | (b) | § 2.1; şirket tescilini bekler |
@@ -279,7 +279,9 @@ This signs in as the owner of a demo salon with fictitious customers and appoint
 
 Payments: the app does not process any payment. "Tamamla ve ödeme al" only records a payment the salon
 took in person (cash, the salon's own card terminal, bank transfer).
-<R2 kararına göre kontör ve abonelik cümlesi>
+In-app purchases: none. The app sells nothing: SMS credits and the OMVILA subscription are managed only in
+the salon's web panel. The app shows the credit balance, plan, subscription status and invoices as
+information only, and has no button or link that leads to an external payment method.
 Account deletion: <R1 kararına göre yol>
 Photo library access is used only to pick a profile photo, the business logo and gallery photos.
 ```
@@ -356,7 +358,7 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 | # | Konu | Neden önemli | Öneri |
 |---|---|---|---|
 | R1 | **OMVILA İşletme'de hesap silme yok.** Uygulamada işletme kaydı (Kayıt ekranı) var, hesap veya işletme silme yok; sözleşmede de uç yok | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de hesap silme bağlantısı ister. İnceleme reddi | Menü › Hesap'ta "Hesabı sil": personel için üyeliği bitirir; sahip için işletmeyi kapatma talebi (abonelik, saklama süreleri ve müşteri verisinin salona ait olması nedeniyle anında silme yerine talep + e-posta onayı). Ürün kararı, tasarım ve sözleşme gerekir |
-| R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir) | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Mağaza derlemelerinde satın alma akışlarını (Kontör al, Havale bildir) kaldırıp yalnız bilgi göstermek: bakiye, plan, abonelik durumu ve bağlantısız "Kontör ve abonelik salon panelinden yönetilir." metni. Dışarıdaki ödeme yoluna giden buton veya bağlantı olmaz. Ürün kararı ve tasarım gerekir |
+| R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir). **Karar verildi (17 Aralık 2026), uygulandı** | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Ürün sahibi öneriyi onayladı ([KARAR-GUNLUGU](../urun/KARAR-GUNLUGU.md)). İşletme'de "Kontör al", "Havaleyi bildir", OMVILA havale bilgisi ve ödemeye çağıran metin kaldırıldı; kontör bakiyesi, plan, abonelik durumu ve faturalar yalnız bilgi olarak kalır, yerine bağlantısız "Kontör ve abonelik salon panelinden yönetilir." yazar. Mağaza ve APK derlemesi ayrı değil, davranış her derlemede aynı. Kalan: `owner.payment_notice_not_found` push metni ("yeniden bildirin") İşletme'ye de gider; nötr metne çevrilmesi ayrı iştir. Menü › Salon paneli alt sayfası (Paneli aç) ödeme için değil, webde kalan işler (S-31) içindir |
 | R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/`: iki uygulamada silme adımları ve e-posta ile başvuru. Önce tasarım (tanıtım sitesi tuvali) |
 | R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Menü › Ayarlar'a "Aydınlatma metni" satırı (`PRIVACY_NOTICE_URL`); tasarım gerekir |
 | R5 | **İnceleme girişi** | § 5.1 | #543 (onaylandı, 16 Aralık 2026) |

@@ -11,7 +11,7 @@ Salonun OMVILA'ya ödemesi (kart veya havale/EFT), abonelik durumlarının otoma
 
 ## Kapsam
 - `Subscription` durum makinesi ve `AdvanceSubscriptionStatuses` işi; şeritler (deneme, gecikti, salt okunur); salt okunurda online rezervasyon, yeni randevu ve SMS kapalı.
-- Ayarlar → Abonelik ve fatura: plan, şube/personel sayısı, faturalar (PDF), kartla öde (sağlayıcı), havale/EFT bilgisi (`[OMVILA ŞİRKET UNVANI]`, `[OMVILA IBAN]`, `ABN-…` kodu, tutar) ve "Havaleyi bildir" (dekont isteğe bağlı); kontör satın alma (kart veya havale `KNT-…`).
+- Ayarlar → Abonelik ve fatura: plan, şube/personel sayısı, faturalar (PDF), kartla öde (sağlayıcı), havale/EFT bilgisi (`[OMVILA ŞİRKET UNVANI]`, `[OMVILA IBAN]`, `ABN-…` kodu, tutar) ve "Havaleyi bildir" (dekont isteğe bağlı); kontör satın alma (kart veya havale `KNT-…`). Bunlar salon panelindedir; OMVILA İşletme abonelik durumunu ve faturaları yalnız gösterir, satın alma ve havale bildirimi sunmaz (mağaza R2, 17 Aralık 2026; [KARAR-GUNLUGU](../urun/KARAR-GUNLUGU.md)).
 - Platform paneli: genel bakış (aktivasyon hunisi, dikkat isteyen markalar), markalar ve marka detayı (görüntüleme denetime yazılır), onay kuyrukları (havale bildirimi ↔ banka hareketi eşleştirme, SMS gönderen adı), abonelikler, denetim kaydı, planlar ve fiyat, banka hareketi CSV içe aktarma.
 - Faturalama: boşluksuz fatura numarası, ek şube ücreti.
 - Raporlar ve prim: hak edilen gelir / tahsilat ayrımı, günlük tahsilat grafiği, gelmedi oranı, online payı, personel bazında prim; Genel bakış bento ve haftalık doluluk.
