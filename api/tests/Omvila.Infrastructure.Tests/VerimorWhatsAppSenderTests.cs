@@ -33,6 +33,8 @@ public sealed class VerimorWhatsAppSenderTests
         handler.Request.Method.ShouldBe(HttpMethod.Post);
         handler.ApiKey.ShouldBe(ApiKey);
         handler.ContentType.ShouldBe("application/json; charset=utf-8");
+        // Verimor'un önündeki Cloudflare Accept başlığı olmayan isteği HTML 403 ile engeller; HttpClient varsayılan olarak göndermez.
+        handler.Accept.ShouldBe("application/json");
         using var json = JsonDocument.Parse(handler.Body!);
         var root = json.RootElement;
         root.GetProperty("to").GetString().ShouldBe("905321234567");
@@ -165,6 +167,7 @@ public sealed class VerimorWhatsAppSenderTests
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             request.Headers.GetValues(VerimorWhatsAppSender.ApiKeyHeader).ShouldHaveSingleItem().ShouldBe(ApiKey);
+            request.Headers.Accept.ToString().ShouldBe("application/json");
             Urls.Add(request.RequestUri!.AbsoluteUri);
             var body = page(Urls.Count - 1);
             return Task.FromResult(new HttpResponseMessage(body is null ? HttpStatusCode.TooManyRequests : HttpStatusCode.OK)
@@ -192,12 +195,15 @@ public sealed class VerimorWhatsAppSenderTests
 
         public string? ContentType { get; private set; }
 
+        public string? Accept { get; private set; }
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Request = request;
             ApiKey = request.Headers.TryGetValues(VerimorWhatsAppSender.ApiKeyHeader, out var keys) ? keys.Single() : null;
             Body = await request.Content!.ReadAsStringAsync(cancellationToken);
             ContentType = request.Content.Headers.ContentType?.ToString();
+            Accept = request.Headers.Accept.ToString();
             return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
         }
     }
