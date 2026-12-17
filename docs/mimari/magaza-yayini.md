@@ -1,0 +1,365 @@
+# Mağaza yayını (D2): App Store ve Google Play
+
+Yol haritası [D2](../urun/yol-haritasi.md) (T-134, K4). Bu belge iki uygulamanın mağazaya çıkışı için gereken her şeyi tek yerde toplar: kalan adımlar ve kimin yapacağı, mağaza metinleri, gizlilik formlarının cevapları, inceleme notları, ekran görüntüleri ve derleme. Hesap, imza ve Firebase geçmişi [acik-sorular.md](../acik-sorular.md) T-134'tedir; burada tekrarlanmaz.
+
+| | Müşteri uygulaması | İşletme uygulaması |
+|---|---|---|
+| Klasör | `mobile/musteri` | `mobile/isletme` |
+| Mağaza adı | OMVILA | OMVILA İşletme |
+| Kimlik (iOS ve Android) | `com.omvila.app` | `com.omvila.isletme` |
+| App Store Connect SKU | `omvila-musteri` | `omvila-isletme` |
+| Cihaz | Yalnız iPhone (`TARGETED_DEVICE_FAMILY = 1`), Android telefon | Aynı |
+| Fiyat | Ücretsiz, uygulama içi satın alma yok | Aynı |
+
+Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün sahibinin şifreli kasasındadır; bu belgede yalnız adları geçer. Hesaplara giriş, mağazaya yükleme, inceleme gönderimi ve canlı sunucudaki değişiklik ürün sahibinin işidir.
+
+## 1. Durum (16 Aralık 2026)
+
+İşaretler: **(c)** bitti, **(a)** depoda yapılabilir, **(b)** ürün sahibi hesapta veya sunucuda yapar, **(k)** önce ürün kararı gerekir.
+
+| Konu | Durum | Not |
+|---|---|---|
+| Apple bireysel hesap, App ID'ler, App Store Connect kayıtları | (c) | T-134 (5); şirket tescilini beklemez |
+| APNs anahtarı, iOS Firebase, TestFlight'ta push | (c) | A6, 12 Aralık |
+| iOS CI yüklemesi, ortam seçimi | (c) | `mobil-yayin-ios` (#529) |
+| Android upload key'ler, `google-services.json`, FCM | (c) | T-134 (3), (6) |
+| Android imzalı app bundle CI'da | (c) | `mobil-yayin`; ortam seçimi ve Play yüklemesi #535, § 7 |
+| Mağaza metinleri | (a) | § 3 (bu belge) |
+| App Store gizlilik etiketleri, Play Veri güvenliği | (a) | § 4 (bu belge) |
+| İnceleme notları | (a) | § 5 (bu belge) |
+| Ekran görüntüsü listesi ve üretimi | (a) | § 6; görseller gerçek ekranla üretilir |
+| Derleme ayarları (`--dart-define`) | (a) | § 7 |
+| İnceleme ekibinin girişi (telefon + kod) | (a) | #543; açmak (b): § 5.1 |
+| OMVILA İşletme'de hesap silme | (k) | § 8 R1: Apple 5.1.1(v) |
+| İşletme uygulamasında kontör ve abonelik satın alma | (k) | § 8 R2: Apple 3.1.1, Play ödeme politikası |
+| Play hesap silme bağlantısı (web) | (a) tasarımla | § 8 R3 |
+| Play öne çıkan görsel (1024 × 500) | (a) tasarımla | § 6 |
+| D-U-N-S, Play kurumsal hesap, Play kayıtları | (b) | § 2.1; şirket tescilini bekler |
+| Play App Signing parmak izinin sunucuya girilmesi | (b) | § 2.1 adım 6 |
+| Canlı ortamda push (FCM hizmet hesabı) | (b) | `deploy/production/env.example` `PUSH_FCM_*` |
+| Hukuk metinleri H-01…H-05 | (b) | Taslaklar yayında; mağaza için gizlilik bağlantısı bugün de çalışır |
+
+## 2. Ürün sahibinin adımları
+
+### 2.1 Google Play (şirket tescilinden sonra)
+
+1. **Şirket tescili ve vergi levhası.** Unvanda "Omvila" geçer (T-134 (1)).
+2. **D-U-N-S.** Şahıs şirketinin unvanı ve adresiyle başvurun (Dun & Bradstreet Türkiye veya Google'ın başvuru sırasında yönlendirdiği form). Numara gelince unvan ve adresin vergi levhasıyla birebir aynı olduğunu kontrol edin; Play doğrulaması bu kayıtla karşılaştırır.
+3. **Play Console kurumsal hesap.** Hesap türü "Kuruluş", D-U-N-S numarası, geliştirici adı **OMVILA**, web sitesi `https://omvila.com.tr`, iletişim e-postası ve telefonu. Kayıt ücreti ürün sahibinin kartıyla. Kimlik ve kuruluş doğrulaması birkaç gün sürebilir; istenirse alan adı doğrulamasını Search Console'da yapın (DNS kaydı Cloudflare'de).
+4. **İki uygulama kaydı.** Varsayılan dil Türkçe (tr-TR), uygulama, ücretsiz. Adlar "OMVILA" ve "OMVILA İşletme". Uygulama kimlikleri ilk yüklemede kesinleşir.
+5. **İlk iç test sürümü (elle).** Play, yeni bir uygulamanın ilk app bundle'ını API'den kabul etmez.
+   1. GitHub › Actions › `mobil-yayin` › Run workflow: uygulama `ikisi`, ortam `canli`, Play `yok`.
+   2. İş bitince çalıştırmanın Artifacts bölümünden `musteri-aab` ve `isletme-aab`'yi indirin.
+   3. Play Console › uygulama › Test › Dahili test › Yeni sürüm: Play App Signing'i kabul edin (Google'ın oluşturduğu anahtar), app bundle'ı yükleyin, sürüm notu § 3.3, test kullanıcısı listesine kendi Google hesabınızı ekleyin, sürümü yayınlayın.
+6. **Play App Signing parmak izi.** Play Console › `com.omvila.app` › Test ve yayınla › Kurulum › Uygulama bütünlüğü › Uygulama imzalama: "Uygulama imzalama anahtarı sertifikası"nın SHA-256'sını kopyalayın. Canlı ve test sunucusunun ortam dosyasında `ANDROID_CERT_SHA256`'ya upload key ile birlikte virgülle yazın, API'yi yeniden başlatın:
+   `ANDROID_CERT_SHA256=<Play uygulama imzalama SHA-256>,2D:C4:D6:54:B7:33:8E:D9:A1:00:ED:20:BE:32:0A:24:23:B0:01:2F:AA:62:66:13:33:9F:1E:2E:A1:20:D5:AB`
+   Ardından `https://r.omvila.com.tr/.well-known/assetlinks.json` 200 dönmeli. Play Console › Derin bağlantılar sayfası `r.omvila.com.tr`'yi doğrulanmış göstermeli. İşletme uygulamasında derin bağlantı yoktur, bu adım yalnız müşteri uygulaması içindir.
+7. **Dahili testte deneme.** Play'den kurulan iki uygulamada: açılışta API'ye bağlanma, giriş kodu, push (müşteri iptali işletme uygulamasına gelir), müşteri uygulamasında `r.omvila.com.tr/{slug}` bağlantısının uygulamayı açması.
+8. **Hizmet hesabı (CI'dan sonraki yüklemeler için).** Google Cloud'da (Play'e bağlı proje) `omvila-play-yayin` adlı hizmet hesabı ve JSON anahtarı oluşturun; Play Console › Kullanıcılar ve izinler › Yeni kullanıcı davet et: hizmet hesabının e-postası, iki uygulamaya "Sürümleri test kanallarına yayınla" izni (üretim izni gerekmez). JSON'u kasaya koyun ve GitHub › Settings › Secrets › Actions'a `PLAY_SERVICE_ACCOUNT_JSON` olarak ekleyin. Bundan sonra Play `internal` seçilerek `mobil-yayin` dahili test kanalına yükler (§ 7.2).
+9. **Mağaza girişi ve uygulama içeriği.** § 3 metinleri, § 6 görselleri, § 4.2 Veri güvenliği, uygulama erişimi (§ 5), reklam yok, içerik derecelendirmesi (IARC anketi, § 3.4), hedef kitle 18 yaş ve üstü, haber uygulaması değil, devlet uygulaması değil, finansal özellik yok, sağlık özelliği yok, hesap silme bağlantısı (§ 8 R3).
+10. **Üretime gönderim.** Dahili test sürümünü Üretim kanalına yükseltin, ülke Türkiye, incelemeye gönderin. Kurumsal hesapta kapalı test şartı yoktur (T-134 (1)).
+
+### 2.2 App Store (şirket tescilini beklemez)
+
+1. § 8'deki R1 ve R2 kararlarını verin. #543 birleşince canlı ortamda inceleme girişini açın ve demo işletmeyi kurun (§ 5.1).
+2. `pubspec.yaml`'larda sürümü `1.0.0` yapan PR birleşir (§ 7.1).
+3. GitHub › Actions › `mobil-yayin-ios` › Run workflow: uygulama `ikisi`, ortam `canli`. Yapı TestFlight'a düşünce iPhone'da kurup § 2.1 adım 7'deki denemeleri yapın.
+4. App Store Connect › uygulama › Uygulama Bilgileri: kategori (§ 3.4), içerik hakları (üçüncü taraf içerik yok), yaş derecelendirmesi anketi.
+5. App Store Connect › Uygulama Gizliliği: gizlilik politikası URL'si ve § 4.1 cevapları; yayınlayın.
+6. Sürüm sayfası: § 3 metinleri, § 6 ekran görüntüleri (6,9 inç), destek ve pazarlama URL'si, yapıyı seçin, inceleme bilgileri (§ 5), "Elle yayınla" seçeneği. İncelemeye gönderin.
+7. Onaydan sonra yayınlayın; Türkiye dışı ülkeleri kapatın (Fiyat ve Bulunabilirlik › yalnız Türkiye).
+
+## 3. Mağaza metinleri
+
+Ses tonu [urun-kurallari.md](../urun/urun-kurallari.md) § Ses ve ton: "siz", ünlem, emoji, "lütfen", "kolayca", "sadece", "başarıyla" yok. Canlıda çalışmayan kanal vaat edilmez: WhatsApp (T-177) açılana kadar metinlerde geçmez, hatırlatma kanalı "bildirim veya mesaj" diye yazılır. Fiyat, deneme süresi ve kontör adedi yazılmaz (S-14 ve plan kararları değişebilir). Sınırlar: App Store ad ve alt başlık 30, tanıtım metni 170, anahtar kelimeler 100, açıklama 4000; Play ad 30, kısa açıklama 80, tam açıklama 4000 karakter.
+
+Bağlantılar (iki uygulama, iki mağaza):
+
+| Alan | Değer |
+|---|---|
+| Gizlilik politikası | `https://omvila.com.tr/yasal/kvkk/` |
+| Destek URL'si | `https://omvila.com.tr/yasal/iletisim/` |
+| Pazarlama URL'si (App Store, isteğe bağlı) | `https://omvila.com.tr` |
+| Destek e-postası (Play zorunlu) | `info@omvila.com.tr`; uygulamanın Yardım sayfasındaki adresle aynı (`OMVILA_SUPPORT_EMAIL`, § 7.1) |
+
+### 3.1 OMVILA (müşteri)
+
+**Ad:** OMVILA
+**Alt başlık (App Store):** Salon randevularınız bir arada
+**Kısa açıklama (Play):** Kuaför, berber ve güzellik salonu randevularınızı tek yerde görün ve yönetin.
+**Tanıtım metni (App Store):** Gittiğiniz salonları bir kez ekleyin; randevu alın, saatini değiştirin, bekleme listesine katılın ve hatırlatmaları telefonunuzda alın.
+**Anahtar kelimeler (App Store):** `randevu,kuaför,berber,güzellik,salon,spa,diyetisyen,manikür,rezervasyon,hatırlatma`
+
+**Açıklama:**
+
+> Kuaförünüzün, berberinizin, güzellik salonunuzun randevuları tek uygulamada.
+>
+> OMVILA, randevuyla çalışan salonların müşterileri içindir. Salonunuz OMVILA kullanıyorsa paylaştığı bağlantıyı açın veya QR kodunu okutun; salon uygulamanıza eklenir.
+>
+> Randevu alın
+> Hizmeti, personeli ve boş saati seçin, randevu talebinizi gönderin; salon onaylayınca haber veririz. Kapora isteyen salonlarda havale bilgileri ve açıklama kodu ekranda görünür; havaleyi yaptığınızda salona tek dokunuşla bildirirsiniz. Ödeme salonla aranızdadır; OMVILA ödeme almaz.
+>
+> Randevularınızı yönetin
+> Farklı salonlardaki yaklaşan ve geçmiş randevularınız tek listede. Salonun izin verdiği süre içinde saati değiştirin veya iptal edin, randevuyu takviminize ekleyin, salonun yerini haritada açın.
+>
+> Boşalan saati kaçırmayın
+> İstediğiniz gün doluysa bekleme listesine katılın. Saat boşalınca haber veririz; teklif süresi içinde saati alabilirsiniz.
+>
+> Paketleriniz ve ödemeleriniz
+> Aldığınız paketlerde kalan seansları, salonda yaptığınız ödemeleri ve sadakat kartı ilerlemenizi görün.
+>
+> Hatırlatmalar
+> Randevunuz yaklaşınca bildirim gelir. Bildirimlere izin vermezseniz hatırlatmalar mesajla gelir.
+>
+> Değerlendirin
+> Tamamlanan randevunuzu puanlayın, isterseniz yorum yazın.
+>
+> Verileriniz
+> Randevu bilgileriniz randevu aldığınız salona aittir; bir salon başka salondaki randevularınızı görmez. Kampanya mesajlarını salon bazında açıp kapatabilir, hesabınızı uygulamadan silebilirsiniz.
+>
+> OMVILA müşteriler için ücretsizdir.
+
+### 3.2 OMVILA İşletme
+
+**Ad:** OMVILA İşletme
+**Alt başlık (App Store):** Randevu ve salon yönetimi
+**Kısa açıklama (Play):** Takvim, onay bekleyen talepler, kapıda sıra ve kasa; salonunuzun günü cebinizde.
+**Tanıtım metni (App Store):** Sıradaki müşteri, onay bekleyen talepler, kapora ve kapıdaki sıra tek ekranda. Gün içinde ayaktayken salonunuzu telefonunuzdan yönetin.
+**Anahtar kelimeler (App Store):** `salon,kuaför,berber,randevu,takvim,ajanda,güzellik,spa,personel,kasa,stok,prim`
+
+**Açıklama:**
+
+> Salonunuzun günü telefonunuzda.
+>
+> OMVILA İşletme, kuaför, berber, güzellik salonu, spa ve diyetisyenler için randevu ve salon yönetimi uygulamasıdır. Salon panelindeki hesabınızla girersiniz; yeni işletmeyi uygulamadan kaydedip kuruluma başlayabilirsiniz.
+>
+> Bugün
+> Sıradaki müşteri, onay bekleyen talepler ve kapıdaki sıra tek ekranda. Geleni "Geldi" ile işaretleyin, müşteriyi bir dokunuşla arayın.
+>
+> Takvim
+> Gün ve personel bazında randevular. Yeni randevu ekleyin, saatini değiştirin, iptal edin.
+>
+> Onay ve kapora
+> Online gelen talepleri onaylayın. Kapora isteyen randevularda havale gelince "Kapora geldi" ile işaretleyin, gelmediyse müşteriye hatırlatın.
+>
+> Kapıda sıra
+> Randevusuz gelenleri sıraya alın; sırası yaklaşınca müşteriye mesaj gider.
+>
+> Müşteriler
+> Müşteri kartında geçmiş randevular, paketler, ödemeler, değerlendirmeler ve sadakat kartı. Tekrar zamanı gelen müşterileri görün.
+>
+> Kasa
+> Randevuyu tamamlayıp ödemeyi kaydedin: nakit, salonun POS'uyla kart, havale veya paketten. Paket, hediye çeki ve ürün satışı, stok, gün kapatma. Uygulama ödeme almaz; ödemenin kaydını tutar.
+>
+> Ekip ve kurulum
+> Hizmetler, personel, çalışma saatleri, izinler, prim ve roller. Personel yalnız kendi randevularını ve primini görür; müşteri telefonu personelde gizlenir.
+>
+> Bildirimler
+> Yeni talep, iptal ve kapora bildirimi telefonunuza gelir.
+>
+> Müşteri verisi işletmenize aittir. Bir işletme başka işletmenin verisini görmez.
+
+### 3.3 Sürüm notu (ilk sürüm, iki uygulama)
+
+> OMVILA'nın ilk sürümü.
+
+Sonraki sürümlerde not, kullanıcıya görünen değişikliği bir iki cümleyle söyler ("Bekleme listesi teklifleri artık bildirimle gelir."); teknik ayrıntı yazılmaz.
+
+### 3.4 Kategori ve derecelendirme
+
+| | OMVILA | OMVILA İşletme |
+|---|---|---|
+| App Store birincil / ikincil kategori | Yaşam Tarzı / — | İş / Verimlilik |
+| Play kategori | Güzellik | İş |
+| Yaş derecelendirmesi (cevaplar) | Şiddet, cinsellik, kumar, uyuşturucu yok; sınırsız web erişimi yok; kullanıcıların birbiriyle mesajlaşması yok. Değerlendirme yorumu salonun rezervasyon sayfasında görünebildiği için IARC'de "kullanıcı içerik paylaşabilir" evet | Aynı; işletmenin yorum yanıtı da paylaşılan içeriktir |
+| Play hedef kitle | 18 yaş ve üstü | 18 yaş ve üstü |
+
+## 4. Gizlilik formları
+
+Kaynak: [kisisel-veri-envanteri.md](../hukuk/kisisel-veri-envanteri.md) (O4, O8, O12, S1–S9, § 5). Ortak gerçekler: reklam yok, izleme (tracking) yok, analitik yok (Firebase Analytics kapalı), istemci hata bildirimi yok ([ADR-0012](adr/0012-izleme-ve-hata-takibi.md) madde 7), konum toplanmaz (salon adresi cihaz konumu değildir), sağlık verisi yok, kart bilgisi yok. Bütün trafik HTTPS. Push jetonu Firebase'e (Google, ABD) gider; Firebase burada hizmet sağlayıcıdır, veri "paylaşılmış" sayılmaz.
+
+### 4.1 App Store: Uygulama Gizliliği
+
+"Bu uygulamadan veri topluyor musunuz?" → Evet. Her türde: **kullanıcıya bağlı: evet, izleme: hayır, amaç: Uygulama İşlevselliği** (İşletme uygulamasında IBAN'da ayrıca bkz. not).
+
+| Veri türü | OMVILA | OMVILA İşletme | Not |
+|---|---|---|---|
+| İletişim › Ad | ✓ | ✓ | Profil adı; işletmede müşteri adları da girilir |
+| İletişim › E-posta adresi | ✓ | ✓ | Müşteride isteğe bağlı |
+| İletişim › Telefon numarası | ✓ | ✓ | Giriş |
+| İletişim › Fiziksel adres | — | ✓ | İşletme adresi |
+| Finansal › Diğer finansal bilgiler | — | ✓ | Kapora IBAN'ı (şifreli saklanır) |
+| Satın almalar › Satın alma geçmişi | ✓ | ✓ | Salonda kaydedilen ödemeler, paketler; işletmede kontör ve abonelik faturası |
+| Kullanıcı içeriği › Fotoğraflar | — | ✓ | Profil fotoğrafı, logo, galeri |
+| Kullanıcı içeriği › Diğer | ✓ | ✓ | Randevu notu, değerlendirme yorumu, işletmenin yanıtı ve notları |
+| Tanımlayıcılar › Kullanıcı kimliği | ✓ | ✓ | Hesap kimliği |
+| Tanımlayıcılar › Cihaz kimliği | ✓ | ✓ | Push jetonu (FCM) |
+| Diğer veri | ✓ | ✓ | Doğum yılı (isteğe bağlı; tam doğum tarihi tutulmaz) |
+| Konum, sağlık, hassas bilgi, kişiler, tarama/arama geçmişi, tanılama, kullanım verisi | — | — | |
+
+Kamera (QR okuma) ve takvim (takvime ekle) izinleri veri toplamaz; görüntü ve takvim içeriği sunucuya gitmez.
+
+### 4.2 Google Play: Veri güvenliği
+
+| Soru | Cevap |
+|---|---|
+| Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | Evet |
+| Toplanan tüm veriler aktarım sırasında şifreleniyor mu? | Evet |
+| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sağlıyor musunuz? | Müşteri: evet (uygulamada Profil › Hesabı sil; web bağlantısı § 8 R3). İşletme: § 8 R1 kararına bağlı |
+| Paylaşılan veri | Yok (FCM, SMS ve e-posta sağlayıcıları hizmet sağlayıcıdır) |
+
+Toplanan türler (hepsi "toplanıyor", "isteğe bağlı değil" yalnız telefon ve kimlik; amaç "Uygulama işlevselliği" ve "Hesap yönetimi"; geçici işleme değil):
+
+| Play veri türü | OMVILA | OMVILA İşletme |
+|---|---|---|
+| Kişisel bilgiler › Ad | ✓ | ✓ |
+| Kişisel bilgiler › E-posta adresi | ✓ (isteğe bağlı) | ✓ |
+| Kişisel bilgiler › Telefon numarası | ✓ | ✓ |
+| Kişisel bilgiler › Adres | — | ✓ |
+| Kişisel bilgiler › Kullanıcı kimlikleri | ✓ | ✓ |
+| Kişisel bilgiler › Diğer bilgiler | ✓ (doğum yılı, isteğe bağlı) | ✓ |
+| Finansal bilgiler › Satın alma geçmişi | ✓ | ✓ |
+| Finansal bilgiler › Diğer finansal bilgiler | — | ✓ (IBAN) |
+| Fotoğraflar ve videolar › Fotoğraflar | — | ✓ (isteğe bağlı) |
+| Uygulama etkinliği › Diğer kullanıcı tarafından oluşturulan içerik | ✓ | ✓ |
+| Cihaz veya diğer kimlikler | ✓ (push jetonu) | ✓ |
+| Konum, sağlık, mesajlar, kişiler, takvim, uygulama bilgisi ve performansı, web tarama | — | — |
+
+## 5. İnceleme notları
+
+### 5.1 Giriş yöntemi: inceleme girişi (#543)
+
+İki uygulamada giriş yalnız telefon ve doğrulama koduyla (ürün kuralı 7); şifreli demo hesap yoktur. Apple ve Google incelemecileri Türkiye'deki bir numaraya gelen kodu alamaz. Bu yüzden inceleme girişi var (ürün sahibi onayı 16 Aralık 2026):
+
+- Canlı ortam dosyasında yalnız inceleme için ayrılmış iki telefon `AUTH_OTP_REVIEW_PHONES` (virgülle; biri işletme sahibi, biri müşteri) ve sabit kod `AUTH_OTP_REVIEW_CODE` (6 hane, kasada) yazılır.
+- Bu numaralara kod istenince mesaj gitmez, doğrulama sabit kodla yapılır.
+- Kod sınırlar için gönderilmiş sayılır: bekleme, saatte 5 kod, 5 yanlış denemede telefon kilidi ve platform OTP bütçesi diğer numaralardaki gibi işler. Bu yüzden sabit kod tahminle bulunamaz.
+- Platform girişinde (admin) inceleme kodu geçmez.
+- Değişkenler boşken mekanizma kapalıdır. Yarım ayar veya zayıf kod (`111111`, `123456`) açılışı durdurur.
+- Numaralar gerçek bir kişiye ait olmamalıdır (ör. hiç tahsis edilmemiş bir blok).
+- İnceleme numarası canlıda ayrı bir demo işletmeye ("Kuaför Defne", sahibi uydurma "Defne Kaya") bağlıdır; ürün sahibi işletme numarasıyla OMVILA İşletme'den kaydolup işletmeyi kurar. İçinde uydurma müşteriler, hizmetler ve randevular vardır, gerçek kişi yoktur. Müşteri incelemecisi bu işletmenin `r.omvila.com.tr/{slug}` bağlantısıyla salonu ekler ve randevu alır.
+- Kod sızarsa erişilen tek veri bu demo işletmedir; değişkenler boşaltılıp API yeniden başlatılınca kapanır. İnceleme bitince kapatılır, her sürüm gönderiminde yeniden açılır.
+
+### 5.2 Notlar (App Store "Notlar", Play "Uygulama erişimi" talimatı)
+
+İncelemeciler için İngilizce; `< >` içindeki değerler inceleme girişi açılınca (§ 5.1) doldurulur ve depoya yazılmaz.
+
+**OMVILA (müşteri):**
+
+```text
+OMVILA lets customers of appointment-based salons (hairdressers, barbers, beauty salons) book and manage
+their appointments. There is no salon discovery by design: a salon is added from the link or QR code the
+salon shares.
+
+Sign-in: phone number + one-time code (no passwords).
+  Phone: <review customer phone>   Code: <review code>
+After signing in, tap "Bağlantıyı yapıştır" and paste: https://r.omvila.com.tr/<demo salon slug>
+You can then book an appointment, reschedule or cancel it, and join a waitlist. All data in the demo salon
+is fictitious.
+
+Payments: the app does not take any payment. Some salons ask for a deposit, which the customer pays by
+bank transfer directly to the salon (a real-world service, guideline 3.1.3(e)); the app only shows the
+salon's bank details and lets the customer tell the salon the transfer was made.
+
+Account deletion: Profil > Hesabı sil.
+Camera is used only to scan the salon's QR code. Calendar access is used only to add an appointment to the
+user's calendar.
+```
+
+**OMVILA İşletme:**
+
+```text
+OMVILA İşletme is the staff app for appointment-based salons: daily agenda, calendar, approving online
+booking requests, marking bank-transfer deposits as received, walk-in queue, customers, and recording
+payments taken at the salon.
+
+Sign-in: phone number + one-time code (no passwords).
+  Phone: <review owner phone>   Code: <review code>
+This signs in as the owner of a demo salon with fictitious customers and appointments.
+
+Payments: the app does not process any payment. "Tamamla ve ödeme al" only records a payment the salon
+took in person (cash, the salon's own card terminal, bank transfer).
+<R2 kararına göre kontör ve abonelik cümlesi>
+Account deletion: <R1 kararına göre yol>
+Photo library access is used only to pick a profile photo, the business logo and gallery photos.
+```
+
+Play "Uygulama erişimi": "Tüm işlevler veya bazı işlevler kısıtlı" → talimat adı "İnceleme girişi", kullanıcı adı alanına telefon, şifre alanına kod, diğer bilgiler alanına yukarıdaki metnin giriş paragrafı.
+
+## 6. Ekran görüntüleri
+
+Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.png) ve [MagazaIsletme](../../design/ekranlar/bildirim-dagitim/MagazaIsletme.png) (üç çerçeve; 1290 × 2796 dışa aktarılır, başlık iki satırı geçmez, sahte rakam ve yorum yok). Çerçevelerin içindeki telefon ekranı gerçek uygulama ekranıdır.
+
+| Mağaza | Boyut | Adet | Not |
+|---|---|---|---|
+| App Store, iPhone 6,9 inç | 1290 × 2796 (dikey) | 3–10 | Zorunlu tek boyut; küçük iPhone'lar bundan ölçeklenir. iPad yok (yalnız iPhone) |
+| Play, telefon | 1080 × 1920 veya 1290 × 2796 (9:16 ile 9:19,5 arası) | 2–8 | Aynı görseller kullanılır |
+| Play, öne çıkan görsel | 1024 × 500 | 1 | **Tasarımda yok**; tasarım ekibinden istenir |
+| Play, uygulama ikonu | 512 × 512 PNG | 1 | `pnpm --filter @omvila/design-tokens app-icons` çıktısından |
+
+| Uygulama | Çerçeve | Başlık | İçteki ekran (tasarım adı) |
+|---|---|---|---|
+| OMVILA | 1 | Randevularınız bir arada | `Main` (iki salondan yaklaşan randevular) |
+| OMVILA | 2 | Saniyeler içinde randevu | `YRSaat` (boş saatler) |
+| OMVILA | 3 | Boşalan saati kaçırmayın | `BeklemeTeklif` |
+| OMVILA İşletme | 1 | Gününüz tek ekranda | `Main` (Bugün; sahip özeti olmadan) |
+| OMVILA İşletme | 2 | Takvim cebinizde | `Takvim` |
+| OMVILA İşletme | 3 | Kapıdaki sıra düzenli | `Sira` |
+
+**Tasarım notu (design/ salt okunur, tasarım ekibi düzeltir):** İşletme çerçeve 2'nin alt metni "Randevuyu sürükleyin, boşluğu doldurun." uygulamada karşılıksız: OMVILA İşletme takviminde sürükle-bırak yok. Önerilen alt metin: "Personelin gününü görün, boş saate randevu ekleyin." Mağaza görseli bu düzeltmeden önce üretilmez.
+
+**Üretim yolu:**
+
+1. Test sunucusunda demo verisi (`--role=seed`, Kuaför Defne) güncel olsun; ekranlardaki bütün adlar uydurma olmalı (yasaklı ad listesi: `scripts/check_forbidden_names.py`).
+2. iOS Simülatör'de iPhone 17 Pro Max (6,9 inç, 1320 × 2868) açılır; uygulama test ortamıyla çalıştırılır: `fvm flutter run --release --dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=BOOKING_URL=https://r.test.omvila.com.tr` (müşteri) veya `--dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=PANEL_URL=https://salon.test.omvila.com.tr` (işletme).
+3. Saat çubuğu sabitlenir: `xcrun simctl status_bar booted override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4`.
+4. Açık temada ilgili ekran açılır, `xcrun simctl io booted screenshot <ad>.png` ile alınır.
+5. Görüntü tasarım tuvalindeki çerçeveye (MagazaMusteri / MagazaIsletme) yerleştirilir ve 1290 × 2796 dışa aktarılır. Dışa aktarılan dosyalar depoya girmez (mağaza varlığı); tuvalde kalır.
+
+Önizleme videosu (App Store, isteğe bağlı) ilk sürümde yok.
+
+## 7. Derleme ve yükleme
+
+### 7.1 `--dart-define` değerleri
+
+Değerler iki iş akışında tek betikten gelir (#535): [`scripts/mobil-dart-define.sh`](../../scripts/mobil-dart-define.sh) `<uygulama> <ortam>`. Betik yalnız uygulamanın okuduğu değerleri verir.
+
+| Anahtar | Okuyan | test | canli |
+|---|---|---|---|
+| `API_URL` | ikisi | `https://api.test.omvila.com.tr` | `https://api.omvila.com.tr` |
+| `BOOKING_URL` | müşteri | `https://r.test.omvila.com.tr` | `https://r.omvila.com.tr` |
+| `PANEL_URL` | işletme | `https://salon.test.omvila.com.tr` | `https://salon.omvila.com.tr` |
+| `PRIVACY_NOTICE_URL` | müşteri | `https://omvila.com.tr/yasal/kvkk/` | aynı |
+| `SUPPORT_EMAIL` | müşteri (Yardım ve iletişim) | depo değişkeni `OMVILA_SUPPORT_EMAIL`; boşsa uyarı | aynı; boşsa derleme durur |
+| `APP_VERSION` | ikisi (cihaz kaydı) | `pubspec.yaml` sürümü | aynı |
+
+Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` ve `PRIVACY_NOTICE_URL` okumaz; verilmesi zararsızdı, artık verilmez.
+
+Sürüm: iki uygulama `0.1.0`. Mağazaya ilk gönderimden önce `pubspec.yaml`'da `version: 1.0.0+1` yapılır (yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
+
+Depo değişkeni `OMVILA_SUPPORT_EMAIL` = `info@omvila.com.tr` (GitHub › Settings › Secrets and variables › Actions › **Variables**; 17 Aralık 2026'da eklendi). Gizli değer değildir, uygulamada görünür; adres mağazadaki destek e-postasıyla aynıdır.
+
+### 7.2 İş akışları
+
+| | iOS: `mobil-yayin-ios` | Android: `mobil-yayin` |
+|---|---|---|
+| Elle başlatma | Uygulama (`ikisi`/`musteri`/`isletme`), ortam (`test`/`canli`) | Aynı + Play (`yok`/`internal`) ve Play durumu (`completed`/`draft`) |
+| Yapı numarası | 100 + çalıştırma numarası | Çalıştırma numarası |
+| Çıktı | TestFlight | İmzalı app bundle (Artifacts, 7 gün); Play `internal` seçilirse dahili test kanalı |
+| PR'da | Derlenir ve imzalanır, yüklenmez, test ortamı | Aynı |
+| Gizli değerler | `APP_STORE_CONNECT_*`, `GOOGLE_SERVICE_INFO_PLIST_*`, `APPLE_DEVELOPMENT_CERT_*` | `ANDROID_UPLOAD_KEYSTORE_*`, `GOOGLE_SERVICES_JSON_*`, `PLAY_SERVICE_ACCOUNT_JSON` (Play yüklemesi için; § 2.1 adım 8) |
+
+Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanalına CI'dan yükleme yoktur; üretime Play Console'da dahili test sürümü yükseltilerek geçilir. Uygulama henüz hiç yayınlanmamışken (taslak uygulama) Play yalnız `draft` sürüm kabul eder; bu durumda Play durumu `draft` seçilir ve sürüm Console'dan yayınlanır.
+
+## 8. Riskler ve karar bekleyenler
+
+| # | Konu | Neden önemli | Öneri |
+|---|---|---|---|
+| R1 | **OMVILA İşletme'de hesap silme yok.** Uygulamada işletme kaydı (Kayıt ekranı) var, hesap veya işletme silme yok; sözleşmede de uç yok | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de hesap silme bağlantısı ister. İnceleme reddi | Menü › Hesap'ta "Hesabı sil": personel için üyeliği bitirir; sahip için işletmeyi kapatma talebi (abonelik, saklama süreleri ve müşteri verisinin salona ait olması nedeniyle anında silme yerine talep + e-posta onayı). Ürün kararı, tasarım ve sözleşme gerekir |
+| R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir) | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Mağaza derlemelerinde satın alma akışlarını (Kontör al, Havale bildir) kaldırıp yalnız bilgi göstermek: bakiye, plan, abonelik durumu ve bağlantısız "Kontör ve abonelik salon panelinden yönetilir." metni. Dışarıdaki ödeme yoluna giden buton veya bağlantı olmaz. Ürün kararı ve tasarım gerekir |
+| R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/`: iki uygulamada silme adımları ve e-posta ile başvuru. Önce tasarım (tanıtım sitesi tuvali) |
+| R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Menü › Ayarlar'a "Aydınlatma metni" satırı (`PRIVACY_NOTICE_URL`); tasarım gerekir |
+| R5 | **İnceleme girişi** | § 5.1 | #543 (onaylandı, 16 Aralık 2026) |
+| R6 | Müşteri uygulamasının `Info.plist`'inde `NSContactsUsageDescription` ("Takvime eklerken konum önerileri için kullanılır.") | Uygulama kişilere erişmiyor; incelemeci izin metnini sorgulayabilir | Hangi eklentinin istediği doğrulanıp gerekmiyorsa kaldırılır |
+| R7 | İşletme mağaza görseli 2'nin alt metni | § 6 tasarım notu | Tasarım ekibi |
+| R8 | Android 13 tek renkli tema ikonu yok | İnceleme engeli değil | Sonraki sürüm |

@@ -28,6 +28,10 @@ internal sealed partial class VerimorWhatsAppSender(
 
     public const string ApiKeyHeader = "X-API-Key";
 
+    // Verimor'un önündeki Cloudflare Accept başlığı olmayan isteği HTML "Attention Required" 403'üyle engeller; HttpClient bu başlığı
+    // kendiliğinden göndermez (canlı denemede, 17.12.2026).
+    private static readonly MediaTypeWithQualityHeaderValue JsonAccept = new("application/json");
+
     private const string Language = "tr";
 
     public const int StatusPageSize = 100;
@@ -54,6 +58,7 @@ internal sealed partial class VerimorWhatsAppSender(
             var http = httpFactory.CreateClient(HttpClientName);
             using var request = new HttpRequestMessage(HttpMethod.Post, BaseUrl + (message.IsOneTimeCode ? "/v1/messages/otp" : "/v1/messages/utility"));
             request.Headers.Add(ApiKeyHeader, options.Value.ApiKey);
+            request.Headers.Accept.Add(JsonAccept);
             request.Content = new ByteArrayContent(JsonSerializer.SerializeToUtf8Bytes(payload));
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
             using var response = await http.SendAsync(request, ct);
@@ -115,6 +120,7 @@ internal sealed partial class VerimorWhatsAppSender(
             var http = httpFactory.CreateClient(HttpClientName);
             using var request = new HttpRequestMessage(HttpMethod.Get, url);
             request.Headers.Add(ApiKeyHeader, options.Value.ApiKey);
+            request.Headers.Accept.Add(JsonAccept);
             using var response = await http.SendAsync(request, ct);
             if (!response.IsSuccessStatusCode)
             {
@@ -138,8 +144,8 @@ internal sealed partial class VerimorWhatsAppSender(
         "failed" => new WhatsAppDelivery(
             WhatsAppDeliveryStatus.Failed,
             FailureReason: MetaErrorCode().Match(item.ErrorMessage ?? string.Empty) is { Success: true } match
-                ? $"whatsapp_undelivered_{match.Groups["code"].Value}"
-                : "whatsapp_undelivered"),
+                ? $"{WhatsAppDelivery.UndeliveredReason}_{match.Groups["code"].Value}"
+                : WhatsAppDelivery.UndeliveredReason),
         _ => new WhatsAppDelivery(WhatsAppDeliveryStatus.Pending),
     };
 

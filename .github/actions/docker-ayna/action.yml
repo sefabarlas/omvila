@@ -1,0 +1,16 @@
+name: Docker Hub aynası
+description: >
+  Runner'daki Docker'ı Docker Hub imajlarını önce mirror.gcr.io'dan çekecek şekilde ayarlar.
+  GitHub runner IP'leri Docker Hub'ın anonim çekme sınırına (429 Too Many Requests) takılıyor;
+  aynada olmayan imaj yine Docker Hub'dan gelir. Testcontainers da aynı daemon'u kullanır.
+runs:
+  using: composite
+  steps:
+    - name: Docker Hub aynasını ayarla
+      shell: bash
+      run: |
+        f=/etc/docker/daemon.json
+        cur=$( [ -s "$f" ] && sudo cat "$f" || echo '{}' )
+        echo "$cur" | jq '. + {"registry-mirrors": ["https://mirror.gcr.io"]}' | sudo tee "$f" >/dev/null
+        sudo systemctl restart docker
+        docker info --format '{{.RegistryConfig.Mirrors}}'
