@@ -12,6 +12,8 @@ import 'package:omvila_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
+import 'package:omvila_api/src/model/account_deletion_confirm.dart';
+import 'package:omvila_api/src/model/brand_closure_request.dart';
 import 'package:omvila_api/src/model/credit_package_list.dart';
 import 'package:omvila_api/src/model/credit_purchase_instructions.dart';
 import 'package:omvila_api/src/model/credit_purchase_request.dart';
@@ -26,6 +28,82 @@ class ManageSubscriptionApi {
   final Dio _dio;
 
   const ManageSubscriptionApi(this._dio);
+
+  /// Bekleyen işletmeyi kapatma talebi (Kapatma talebiniz alındı)
+  /// İşletme uygulaması Hesabı sil (sahip): bekleyen talep varken IsletmeKapatTalep ekranı açılır (\&quot;Gönderildi\&quot;, \&quot;Durum İnceleniyor\&quot;, \&quot;E-posta\&quot;). Yalnız Pending talep döner; yoksa 404 not_found (uygulama IsletmeKapat ekranını gösterir). İzin subscription.manage (yalnız işletme sahibi). 
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BrandClosureRequest] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BrandClosureRequest>> manageGetBrandClosureRequest({ 
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/closure-request';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BrandClosureRequest? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<BrandClosureRequest, BrandClosureRequest>(rawData, 'BrandClosureRequest', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BrandClosureRequest>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// Fatura PDF&#39;i (\&quot;PDF\&quot;)
   /// Faturanın bilgi amaçlı PDF&#39;i; sunucuda üretilir (e-Arşiv değil). Başka markanın faturası veya olmayan fatura 404 not_found. Yanıt Cache-Control: private, no-store taşır. İzin: subscription.manage (Owner). 
@@ -541,6 +619,103 @@ _responseData = rawData == null ? null : deserialize<CreditPurchaseInstructions,
     }
 
     return Response<CreditPurchaseInstructions>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// İşletmeyi kapatma talebi gönder (sahip; kodla onay)
+  /// IsletmeKapat → HesapSilKod (\&quot;Talebi gönder\&quot;) → IsletmeKapatTalep. İşletme sahibinin hesabı anında silinmez (R1; abonelik, yasal saklama süreleri ve müşteri verisinin salona ait olması). Kod (manageRequestAccountDeletionOtp) doğruysa BrandClosureRequest (Pending) yazılır, talep platform onay kuyruğuna düşer (adminListApprovalQueue, BrandClosure) ve işletme e-postası varsa sahibe \&quot;talebiniz alındı\&quot; e-postası gider. Talep sonuçlanana kadar işletmede hiçbir şey değişmez. Bekleyen talep varken 409 invalid_state_transition. Kod hatalıysa 422 otp_invalid, süresi dolmuşsa 422 otp_expired. İzin subscription.manage (yalnız işletme sahibi). Denetime yazılır (Create, BrandClosureRequest). 
+  ///
+  /// Parameters:
+  /// * [accountDeletionConfirm] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BrandClosureRequest] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BrandClosureRequest>> manageRequestBrandClosure({ 
+    required AccountDeletionConfirm accountDeletionConfirm,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/brand/closure-request';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(accountDeletionConfirm);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BrandClosureRequest? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<BrandClosureRequest, BrandClosureRequest>(rawData, 'BrandClosureRequest', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BrandClosureRequest>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

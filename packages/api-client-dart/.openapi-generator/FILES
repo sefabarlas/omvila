@@ -47,6 +47,7 @@ lib/src/auth/bearer_auth.dart
 lib/src/auth/oauth.dart
 lib/src/date_only.dart
 lib/src/deserialize.dart
+lib/src/model/account_deletion_confirm.dart
 lib/src/model/admin_approval_queue.dart
 lib/src/model/admin_approval_queue_item.dart
 lib/src/model/admin_approval_queue_item_payment_notice.dart
@@ -54,6 +55,8 @@ lib/src/model/admin_approval_queue_item_payment_notice_candidate.dart
 lib/src/model/admin_approval_queue_item_sms_sender.dart
 lib/src/model/admin_attention_brand.dart
 lib/src/model/admin_auth_result.dart
+lib/src/model/admin_brand_closure_rejection.dart
+lib/src/model/admin_brand_closure_summary.dart
 lib/src/model/admin_brand_detail.dart
 lib/src/model/admin_brand_detail_appointments_this_month.dart
 lib/src/model/admin_brand_detail_credits.dart
@@ -131,6 +134,8 @@ lib/src/model/branch_ref.dart
 lib/src/model/branch_service_price.dart
 lib/src/model/branch_update.dart
 lib/src/model/brand.dart
+lib/src/model/brand_closure_request.dart
+lib/src/model/brand_closure_request_status.dart
 lib/src/model/brand_gallery_order.dart
 lib/src/model/brand_settings.dart
 lib/src/model/brand_update.dart
@@ -229,6 +234,7 @@ lib/src/model/loyalty_program_reward_service.dart
 lib/src/model/loyalty_program_update.dart
 lib/src/model/loyalty_reward_redemption_request.dart
 lib/src/model/loyalty_reward_summary.dart
+lib/src/model/manage_account_deletion_result.dart
 lib/src/model/manage_appointment_create.dart
 lib/src/model/manage_appointment_create_deposit.dart
 lib/src/model/manage_appointment_create_items_inner.dart

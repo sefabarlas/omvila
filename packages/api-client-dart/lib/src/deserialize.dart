@@ -1,3 +1,4 @@
+import 'package:omvila_api/src/model/account_deletion_confirm.dart';
 import 'package:omvila_api/src/model/admin_approval_queue.dart';
 import 'package:omvila_api/src/model/admin_approval_queue_item.dart';
 import 'package:omvila_api/src/model/admin_approval_queue_item_payment_notice.dart';
@@ -5,6 +6,8 @@ import 'package:omvila_api/src/model/admin_approval_queue_item_payment_notice_ca
 import 'package:omvila_api/src/model/admin_approval_queue_item_sms_sender.dart';
 import 'package:omvila_api/src/model/admin_attention_brand.dart';
 import 'package:omvila_api/src/model/admin_auth_result.dart';
+import 'package:omvila_api/src/model/admin_brand_closure_rejection.dart';
+import 'package:omvila_api/src/model/admin_brand_closure_summary.dart';
 import 'package:omvila_api/src/model/admin_brand_detail.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_appointments_this_month.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_credits.dart';
@@ -78,6 +81,7 @@ import 'package:omvila_api/src/model/branch_ref.dart';
 import 'package:omvila_api/src/model/branch_service_price.dart';
 import 'package:omvila_api/src/model/branch_update.dart';
 import 'package:omvila_api/src/model/brand.dart';
+import 'package:omvila_api/src/model/brand_closure_request.dart';
 import 'package:omvila_api/src/model/brand_gallery_order.dart';
 import 'package:omvila_api/src/model/brand_settings.dart';
 import 'package:omvila_api/src/model/brand_update.dart';
@@ -160,6 +164,7 @@ import 'package:omvila_api/src/model/loyalty_program_reward_service.dart';
 import 'package:omvila_api/src/model/loyalty_program_update.dart';
 import 'package:omvila_api/src/model/loyalty_reward_redemption_request.dart';
 import 'package:omvila_api/src/model/loyalty_reward_summary.dart';
+import 'package:omvila_api/src/model/manage_account_deletion_result.dart';
 import 'package:omvila_api/src/model/manage_appointment_create.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_deposit.dart';
 import 'package:omvila_api/src/model/manage_appointment_create_items_inner.dart';
@@ -426,6 +431,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return (valueString == 'true' || valueString == '1') as ReturnType;
         case 'double':
           return (value is double ? value : double.parse('$value')) as ReturnType;
+        case 'AccountDeletionConfirm':
+          return AccountDeletionConfirm.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminApprovalQueue':
           return AdminApprovalQueue.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminApprovalQueueItem':
@@ -440,6 +447,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminAttentionBrand.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminAuthResult':
           return AdminAuthResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandClosureRejection':
+          return AdminBrandClosureRejection.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandClosureSummary':
+          return AdminBrandClosureSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandDetail':
           return AdminBrandDetail.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandDetailAppointmentsThisMonth':
@@ -598,6 +609,11 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return BranchUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'Brand':
           return Brand.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BrandClosureRequest':
+          return BrandClosureRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'BrandClosureRequestStatus':
+          
+          
         case 'BrandGalleryOrder':
           return BrandGalleryOrder.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'BrandSettings':
@@ -810,6 +826,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return LoyaltyRewardRedemptionRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'LoyaltyRewardSummary':
           return LoyaltyRewardSummary.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ManageAccountDeletionResult':
+          return ManageAccountDeletionResult.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreate':
           return ManageAppointmentCreate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageAppointmentCreateDeposit':
