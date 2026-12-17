@@ -1,6 +1,6 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { branchId, sessionFixture } from '../../test/fake-api';
 import { renderApp } from '../../test/render-app';
 
@@ -43,7 +43,7 @@ describe('Şubeler ve saatler', () => {
     await setTime('Salı 2. aralık bitiş', '19:00');
     await save();
     expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
-    expect(calls[`PUT ${base}/working-hours If-Match`]).toEqual(['9']);
+    expect(calls[`PUT ${base}/working-hours If-Match`]).toEqual(['5']);
     expect(calls[`${base}/working-hours`]?.[0]).toEqual({
       days: [
         {
@@ -104,7 +104,7 @@ describe('Şubeler ve saatler', () => {
         { dayOfWeek: 6 },
       ],
     });
-    expect(calls[`PATCH ${base} If-Match`]).toEqual(['5']);
+    expect(calls[`PATCH ${base} If-Match`]).toEqual(['6']);
     expect(calls[base]?.[0]).toEqual({ slotIntervalMinutes: 10 });
   });
 
@@ -130,10 +130,34 @@ describe('Şubeler ve saatler', () => {
     await userEvent.click(screen.getByRole('radio', { name: '10 dk' }));
     await save();
     expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
-    expect(calls[`PATCH ${base} If-Match`]).toEqual(['5']);
+    expect(calls[`PATCH ${base} If-Match`]).toEqual(['6']);
     expect(calls[base]).toEqual([
       { addressLine: 'Bahariye Cad. 10', phone: '0216 330 40 40', slotIntervalMinutes: 10 },
     ]);
+  });
+
+  // T-29: saat kaydı şubenin sürümünü ilerletir; şube kaydı saatlerin yeni sürümüyle gider (412 olmaz).
+  it('saat ve şube kaydı art arda iki kez sürümü izleyerek kaydedilir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/sube', { calls });
+    await screen.findByRole('region', { name: 'Merkez · şube bilgileri' });
+    await userEvent.type(screen.getByLabelText('Şube telefonu'), '0216 330 40 40');
+    await save();
+    expect(await screen.findByText('Değişiklikler kaydedildi')).toBeTruthy();
+    expect(screen.queryByText('Kayıt çakışması')).toBeNull();
+
+    // İkinci kayıt: yalnız saat, sonra yalnız şube bilgisi.
+    await setTime('Salı 1. aralık bitiş', '19:00');
+    await save();
+    await userEvent.clear(screen.getByLabelText('Adres'));
+    await userEvent.type(screen.getByLabelText('Adres'), 'Bahariye Cad. 10');
+    await save();
+    await vi.waitFor(() => {
+      expect(calls[`PATCH ${base} If-Match`]).toHaveLength(2);
+    });
+    expect(calls[`PUT ${base}/working-hours If-Match`]).toEqual(['5', '7', '8']);
+    expect(calls[`PATCH ${base} If-Match`]).toEqual(['6', '9']);
+    expect(screen.queryByText('Kayıt çakışması')).toBeNull();
   });
 
   it('boş adres ve kısa şube adı gönderilmez; alanın altında yazar', async () => {
