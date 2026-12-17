@@ -60,13 +60,39 @@ internal static class WorkingHoursEndpoints
             return hours.Error.ToProblem();
         }
 
+        var firstHours = !await db.BranchHours.AnyAsync(h => h.BranchId == branchId, ct);
         await db.BranchHours.Where(h => h.BranchId == branchId).ExecuteDeleteAsync(ct);
-        db.BranchHours.AddRange(BranchWorkingHours.From(branch.BrandId, branchId, hours.Value.Hours, ids.New));
+        var branchRows = BranchWorkingHours.From(branch.BrandId, branchId, hours.Value.Hours, ids.New).ToList();
+        db.BranchHours.AddRange(branchRows);
+        if (firstHours)
+        {
+            await CopyToOwnerWithoutHoursAsync(db, ids, branchId, branchRows, ct);
+        }
+
         db.Entry(branch).State = EntityState.Modified;
         await db.SaveChangesAsync(ct);
 
         var rows = await db.BranchHours.AsNoTracking().Where(h => h.BranchId == branchId).ToListAsync(ct);
         return Versioned(http, branch.Version, ToDto(rows, branch.Version));
+    }
+
+    // Kayıt şubeyi ve sahip personelini saatsiz kurar (TenantProvisioning); personel eklemedeki "İşletme saatleriyle
+    // aynı" varsayılanı sahibe burada uygulanır: şubenin ilk saatleri, birincil şubesi bu olan ve hiçbir şubede saati
+    // olmayan sahibe kopyalanır. Sonraki kayıtlar kopyalamaz (bağ tutulmaz, dilim-01 § Alan kuralları). Saatsiz sahip
+    // müsaitlik motorunda (musaitlik.md § 2 adım 2) hep dolu görünür.
+    private static async Task CopyToOwnerWithoutHoursAsync(
+        TenancyDbContext db, IIdGenerator ids, Guid branchId, IReadOnlyList<BranchWorkingHours> rows, CancellationToken ct)
+    {
+        var links = await (
+            from link in db.StaffBranches
+            join staff in db.Staff on link.StaffId equals staff.Id
+            where link.BranchId == branchId && link.IsPrimary && link.IsActive && staff.IsActive && staff.UserId != null
+                && !db.StaffBranches.Any(other => other.StaffId == staff.Id && db.StaffHours.Any(h => h.StaffBranchId == other.Id))
+            select link).AsNoTracking().ToListAsync(ct);
+        foreach (var link in links)
+        {
+            db.StaffHours.AddRange(rows.Select(h => StaffWorkingHours.Create(ids.New(), link.BrandId, link.Id, h.DayOfWeek, h.StartTime, h.EndTime)));
+        }
     }
 
     private static WeeklyHoursDto ToDto(IEnumerable<BranchWorkingHours> rows, uint version) => new(
