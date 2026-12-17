@@ -36,7 +36,7 @@ Google Cloud'un Türkiye bölgesi (Turkcell ile) 2028–2029'da açılacak; bug�
 ## Sonuçlar
 - Olumlu: aylık maliyet düşük (seçilen ikili yaklaşık ₺1.355–1.705, KDV hariç), şirket şartı yok, veri Türkiye'de kalır, test sunucusunda denenmiş yapı aynen kullanılır.
 - Olumsuz: veritabanının bakımı, yedeği, güncellemesi ve yüksek erişilebilirliği bizdedir. Tek sunucu: bakım sırasında kesinti olur, otomatik yük devri yoktur. Yurt içi VDS sağlayıcılarının SLA'sı zayıftır.
-- Takip: A1'in uygulama adımları [canli-ortam.md](../canli-ortam.md)'de. Kodda gereken iki değişiklik: S3 uyumlu `IFileStorage` uygulaması (bugün yalnız `DiskFileStorage` var) ve web imajlarına derlemede gömülen API adresinin ortamdan bağımsız hâle getirilmesi (aynı imajın test ve canlıda çalışması için).
+- Takip: A1'in uygulama adımları [canli-ortam.md](../canli-ortam.md)'de. Kodda gereken iki değişiklik: S3 uyumlu `IFileStorage` uygulaması (bugün yalnız `DiskFileStorage` var) ve web imajlarına derlemede gömülen API adresinin ortamdan bağımsız hâle getirilmesi (aynı imajın test ve canlıda çalışması için). İkincisi ve GHCR'dan özetle dağıtım: [ADR-0013](0013-ayni-imaj.md) (A9).
 - Geçiş yolu: hacim büyür veya yüksek erişilebilirlik gerekirse veritabanı yönetilen bir yurt içi hizmete (ör. Huawei Cloud TR-Istanbul RDS) taşınır; uygulama yalnız bağlantı dizesi değişikliğiyle çalışır.
 
 ## Değerlendirilen alternatifler
