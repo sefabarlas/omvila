@@ -335,7 +335,7 @@ Değerler iki iş akışında tek betikten gelir (#535): [`scripts/mobil-dart-de
 
 Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` ve `PRIVACY_NOTICE_URL` okumaz; verilmesi zararsızdı, artık verilmez.
 
-Sürüm: iki uygulama `0.1.0`. Mağazaya ilk gönderimden önce `pubspec.yaml`'da `version: 1.0.0+1` yapılır (yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
+Sürüm: iki uygulama `1.0.0` (mağazaya ilk gönderim; yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
 
 Depo değişkeni `OMVILA_SUPPORT_EMAIL` = `info@omvila.com.tr` (GitHub › Settings › Secrets and variables › Actions › **Variables**; 17 Aralık 2026'da eklendi). Gizli değer değildir, uygulamada görünür; adres mağazadaki destek e-postasıyla aynıdır.
 
