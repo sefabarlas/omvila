@@ -1,5 +1,14 @@
+"""design/ekran-envanteri.md üreticisi (docs/standartlar/tasarim-akisi.md § 3).
+
+Kullanım: python3 scripts/gen_inventory.py [--check] [design/ekranlar]
+Ekran eklenince, çıkınca veya açıklaması değişince aşağıdaki E güncellenir ve betik çalıştırılır;
+envanter elle düzenlenmez. --check yazmaz: envanter betiğin çıktısından farklıysa veya bir PNG
+envanterde yoksa (ya da tersi) 1 ile çıkar (CI `odeme-taramasi` işi).
+"""
 import os, sys
-root = sys.argv[1]
+args = [a for a in sys.argv[1:] if a != '--check']
+check = '--check' in sys.argv[1:]
+root = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'design', 'ekranlar')
 E = {
 'rezervasyon-sayfasi': ('Rezervasyon sayfası', 'web/rezervasyon', [
  ('Sube', 'Şube seçimi (çok şubeli salon); salon kartında galeri şeridi (T-165)', '2 / B3', 'publicGetBrand'),
@@ -384,5 +393,16 @@ for folder,(title,proj,rows) in E.items():
         dark = '✓' if f'{name}Koyu.png' in files else '—'
         out.append(f"| [{name}](ekranlar/{folder}/{name}.png) | {desc} | {d} | {ops} | {dark} |")
     out.append("")
-open(os.path.join(os.path.dirname(root), 'ekran-envanteri.md'), 'w').write('\n'.join(out))
+target = os.path.join(os.path.dirname(os.path.normpath(root)), 'ekran-envanteri.md')
+text = '\n'.join(out)
+if check:
+    with open(target, encoding='utf-8') as f:
+        stale = f.read() != text
+    for m in missing:
+        print('Envanter ve dosyalar uyuşmuyor:', m)
+    if stale:
+        print('design/ekran-envanteri.md betiğin çıktısından farklı: E\'yi güncelleyip python3 scripts/gen_inventory.py çalıştırın.')
+    sys.exit(1 if stale or missing else 0)
+with open(target, 'w', encoding='utf-8') as f:
+    f.write(text)
 print('missing/mismatch:', missing)
