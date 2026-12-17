@@ -83,12 +83,16 @@ class IsletmeTesti(unittest.TestCase):
                 "API_URL": "https://api.omvila.com.tr",
                 "APP_VERSION": pubspec_surumu("isletme"),
                 "PANEL_URL": "https://salon.omvila.com.tr",
+                "PRIVACY_NOTICE_URL": "https://omvila.com.tr/yasal/kvkk/",
+                "TERMS_OF_USE_URL": "https://omvila.com.tr/yasal/kullanim-kosullari/",
             },
         )
 
     def test_test_ortami(self) -> None:
         d = degerler(calistir("isletme", "test").stdout)
         self.assertEqual(d["PANEL_URL"], "https://salon.test.omvila.com.tr")
+        # R4 (Apple 5.1.1(i)): Ayarlar › Aydınlatma metni; test ortamında da aynı adres.
+        self.assertEqual(d["PRIVACY_NOTICE_URL"], "https://omvila.com.tr/yasal/kvkk/")
 
 
 class GirdiTesti(unittest.TestCase):

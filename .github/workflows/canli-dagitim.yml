@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       revision:
-        description: "main üzerindeki commit (boş: testte en son denenen commit)"
+        description: 'main üzerindeki commit (boş: testte en son denenen commit)'
         required: false
         default: ''
 

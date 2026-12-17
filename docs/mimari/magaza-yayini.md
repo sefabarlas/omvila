@@ -33,7 +33,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | OMVILA İşletme'de hesap silme | (k) | § 8 R1: Apple 5.1.1(v) |
 | İşletme uygulamasında kontör ve abonelik satın alma | (k) | § 8 R2: Apple 3.1.1, Play ödeme politikası |
 | Play hesap silme bağlantısı (web) | (a) tasarımla | § 8 R3 |
-| Play öne çıkan görsel (1024 × 500) | (a) tasarımla | § 6 |
+| Play öne çıkan görsel (1024 × 500) | (c) | § 6; `design/ekranlar/bildirim-dagitim/PlayOneCikan*.png`, yükleme (b) |
 | D-U-N-S, Play kurumsal hesap, Play kayıtları | (b) | § 2.1; şirket tescilini bekler |
 | Play App Signing parmak izinin sunucuya girilmesi | (b) | § 2.1 adım 6 |
 | Canlı ortamda push (FCM hizmet hesabı) | (b) | `deploy/production/env.example` `PUSH_FCM_*` |
@@ -294,7 +294,7 @@ Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.p
 |---|---|---|---|
 | App Store, iPhone 6,9 inç | 1290 × 2796 (dikey) | 3–10 | Zorunlu tek boyut; küçük iPhone'lar bundan ölçeklenir. iPad yok (yalnız iPhone) |
 | Play, telefon | 1080 × 1920 veya 1290 × 2796 (9:16 ile 9:19,5 arası) | 2–8 | Aynı görseller kullanılır |
-| Play, öne çıkan görsel | 1024 × 500 | 1 | **Tasarımda yok**; tasarım ekibinden istenir |
+| Play, öne çıkan görsel | 1024 × 500, PNG, alfa yok | 1 | Tuvalde `PlayOneCikanMusteri` ve `PlayOneCikanIsletme`; dosyalar depoda, olduğu gibi yüklenir (aşağıda) |
 | Play, uygulama ikonu | 512 × 512 PNG | 1 | `pnpm --filter @omvila/design-tokens app-icons` çıktısından |
 
 | Uygulama | Çerçeve | Başlık | İçteki ekran (tasarım adı) |
@@ -306,7 +306,18 @@ Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.p
 | OMVILA İşletme | 2 | Takvim cebinizde | `Takvim` |
 | OMVILA İşletme | 3 | Kapıdaki sıra düzenli | `Sira` |
 
-**Tasarım notu (design/ salt okunur, tasarım ekibi düzeltir):** İşletme çerçeve 2'nin alt metni "Randevuyu sürükleyin, boşluğu doldurun." uygulamada karşılıksız: OMVILA İşletme takviminde sürükle-bırak yok. Önerilen alt metin: "Personelin gününü görün, boş saate randevu ekleyin." Mağaza görseli bu düzeltmeden önce üretilmez.
+İşletme çerçeve 2'nin alt metni "Personelin gününü görün, boş saate randevu ekleyin." (17 Aralık 2026, R7). Eski metin "Randevuyu sürükleyin, boşluğu doldurun." uygulamada karşılıksızdı: OMVILA İşletme takviminde sürükle-bırak yok; personel sütunları, gün şeridi ve boş saatten seçilen "Yeni randevu" var.
+
+**Play öne çıkan görsel** (feature graphic, 1024 × 500, PNG, alfa kanalı yok):
+
+| Uygulama | Dosya | Başlık | Alt metin |
+|---|---|---|---|
+| OMVILA | [`PlayOneCikanMusteri.png`](../../design/ekranlar/bildirim-dagitim/PlayOneCikanMusteri.png) | Randevularınız bir arada | Salonunuzun bağlantısıyla randevu alın, boşalan saati kaçırmayın. |
+| OMVILA İşletme | [`PlayOneCikanIsletme.png`](../../design/ekranlar/bildirim-dagitim/PlayOneCikanIsletme.png) | Salonunuzun günü cebinizde | Takvim, onay bekleyen talepler ve kapıdaki sıra tek uygulamada. |
+
+Mağaza çerçeveleriyle aynı dil: petrol (müşteri) ve mercan (İşletme) zemin, köşelerde kum ve mercan/petrol yuvarlak bloklar, ortada uygulama ikonu, uygulama adı, başlık ve alt metin. Play kuralları: yazı ve ikon ortadaki 640 px'lik sütunda, kenarlara dayanan metin yok; cihaz çerçevesi, ödül, fiyat, "en iyi" iddiası, çağrı ("indirin") yok. Salon keşfi, ödeme veya WhatsApp vaadi yok.
+
+**Tuvalden PNG:** Çerçeveler tuvalin `project/*.dc.html` dosyalarıdır. Dosyalar (ve mağaza çerçevelerindeki ekran görüntüleri, `/_blob/<id>`) Artifact aracıyla indirilir, `<x-dc>`/`<helmet>` sarmalı ve `support.js` çıkarılır, blob adresleri yerel dosyaya çevrilir, `ds/omvilamobil/fonts/` altına `packages/design-tokens/fonts/` konur ve Chrome başsız çalıştırılır: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1024,500 --screenshot=PlayOneCikanMusteri.png file://…/PlayOneCikanMusteri.html` (mağaza çerçevelerinde 1490,1120). Çıktıda alfa olmadığını `sips -g hasAlpha` ile doğrulayın.
 
 **Üretim yolu:**
 
@@ -314,7 +325,7 @@ Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.p
 2. iOS Simülatör'de iPhone 17 Pro Max (6,9 inç, 1320 × 2868) açılır; uygulama test ortamıyla çalıştırılır: `fvm flutter run --release --dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=BOOKING_URL=https://r.test.omvila.com.tr` (müşteri) veya `--dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=PANEL_URL=https://salon.test.omvila.com.tr` (işletme).
 3. Saat çubuğu sabitlenir: `xcrun simctl status_bar booted override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4`.
 4. Açık temada ilgili ekran açılır, `xcrun simctl io booted screenshot <ad>.png` ile alınır.
-5. Görüntü tasarım tuvalindeki çerçeveye (MagazaMusteri / MagazaIsletme) yerleştirilir ve 1290 × 2796 dışa aktarılır. Dışa aktarılan dosyalar depoya girmez (mağaza varlığı); tuvalde kalır.
+5. Görüntü tasarım tuvalindeki çerçeveye (MagazaMusteri / MagazaIsletme) yerleştirilir ve 1290 × 2796 dışa aktarılır. Dışa aktarılan ekran görüntüleri depoya girmez (mağaza varlığı); tuvalde kalır. Play öne çıkan görselleri istisnadır: gerçek ekran içermez, depodaki dosya olduğu gibi yüklenir.
 
 Önizleme videosu (App Store, isteğe bağlı) ilk sürümde yok.
 
@@ -329,11 +340,12 @@ Değerler iki iş akışında tek betikten gelir (#535): [`scripts/mobil-dart-de
 | `API_URL` | ikisi | `https://api.test.omvila.com.tr` | `https://api.omvila.com.tr` |
 | `BOOKING_URL` | müşteri | `https://r.test.omvila.com.tr` | `https://r.omvila.com.tr` |
 | `PANEL_URL` | işletme | `https://salon.test.omvila.com.tr` | `https://salon.omvila.com.tr` |
-| `PRIVACY_NOTICE_URL` | müşteri | `https://omvila.com.tr/yasal/kvkk/` | aynı |
+| `PRIVACY_NOTICE_URL` | ikisi (müşteri Giriş ve Profil, işletme Ayarlar › Yasal; R4) | `https://omvila.com.tr/yasal/kvkk/` | aynı |
+| `TERMS_OF_USE_URL` | işletme (Kayıt: kullanım koşulları) | `https://omvila.com.tr/yasal/kullanim-kosullari/` | aynı |
 | `SUPPORT_EMAIL` | müşteri (Yardım ve iletişim) | depo değişkeni `OMVILA_SUPPORT_EMAIL`; boşsa uyarı | aynı; boşsa derleme durur |
 | `APP_VERSION` | ikisi (cihaz kaydı) | `pubspec.yaml` sürümü | aynı |
 
-Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` ve `PRIVACY_NOTICE_URL` okumaz; verilmesi zararsızdı, artık verilmez.
+Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` okumaz; verilmesi zararsızdı, artık verilmez. `PRIVACY_NOTICE_URL` R4 ile işletme uygulamasına da verilir. İşletme uygulamasının Kayıt ekranındaki iki adres önceden kodda sabitti; artık `TERMS_OF_USE_URL` ve `PRIVACY_NOTICE_URL`'den gelir (yoksa metin bağlantısız).
 
 Sürüm: iki uygulama `1.0.0` (mağazaya ilk gönderim; yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
 
@@ -358,8 +370,8 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 | R1 | **OMVILA İşletme'de hesap silme yok.** Uygulamada işletme kaydı (Kayıt ekranı) var, hesap veya işletme silme yok; sözleşmede de uç yok | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de hesap silme bağlantısı ister. İnceleme reddi | Menü › Hesap'ta "Hesabı sil": personel için üyeliği bitirir; sahip için işletmeyi kapatma talebi (abonelik, saklama süreleri ve müşteri verisinin salona ait olması nedeniyle anında silme yerine talep + e-posta onayı). Ürün kararı, tasarım ve sözleşme gerekir |
 | R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir) | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Mağaza derlemelerinde satın alma akışlarını (Kontör al, Havale bildir) kaldırıp yalnız bilgi göstermek: bakiye, plan, abonelik durumu ve bağlantısız "Kontör ve abonelik salon panelinden yönetilir." metni. Dışarıdaki ödeme yoluna giden buton veya bağlantı olmaz. Ürün kararı ve tasarım gerekir |
 | R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/`: iki uygulamada silme adımları ve e-posta ile başvuru. Önce tasarım (tanıtım sitesi tuvali) |
-| R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Menü › Ayarlar'a "Aydınlatma metni" satırı (`PRIVACY_NOTICE_URL`); tasarım gerekir |
+| R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Çözüldü: Menü › Ayarlar › Yasal'da "Aydınlatma metni" satırı `PRIVACY_NOTICE_URL` adresini dış tarayıcıda açar (değer yoksa gizli); betik işletme derlemelerine de verir. Tasarım: Ayarlar, AyarlarKoyu |
 | R5 | **İnceleme girişi** | § 5.1 | #543 (onaylandı, 16 Aralık 2026) |
 | R6 | Müşteri uygulamasının `Info.plist`'inde `NSContactsUsageDescription` ("Takvime eklerken konum önerileri için kullanılır.") | Uygulama kişilere erişmiyor; incelemeci izin metnini sorgulayabilir | Hangi eklentinin istediği doğrulanıp gerekmiyorsa kaldırılır |
-| R7 | İşletme mağaza görseli 2'nin alt metni | § 6 tasarım notu | Tasarım ekibi |
+| R7 | ~~İşletme mağaza görseli 2'nin alt metni~~ | § 6 | Kapandı (17 Aralık 2026): "Personelin gününü görün, boş saate randevu ekleyin."; tuval ve `MagazaIsletme.png` güncellendi |
 | R8 | Android 13 tek renkli tema ikonu yok | İnceleme engeli değil | Sonraki sürüm |

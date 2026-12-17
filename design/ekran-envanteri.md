@@ -270,7 +270,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Menü sekmesi: profil + primim; İşletme (Ürünler dahil), Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli dahil) bölümleri (S-30) | 5 / 10 | manageGetSession, manageGetCommissionReport | ✓ |
 | [Profilim](ekranlar/isletme-uygulamasi/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [FotografKirp](ekranlar/isletme-uygulamasi/FotografKirp.png) | Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince) | B2 | manageUploadStaffPhoto | ✓ |
-| [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
+| [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda), Yasal › Aydınlatma metni (PRIVACY_NOTICE_URL, dış tarayıcı; yoksa gizli; R4) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
 | [LogoKirp](ekranlar/isletme-uygulamasi/LogoKirp.png) | Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince) | B2 | manageUploadBrandLogo | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
 | [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
@@ -376,6 +376,8 @@ Proje: `api (Notifications) + mağaza` · Klasör: `design/ekranlar/bildirim-dag
 | [Ikonlar](ekranlar/bildirim-dagitim/Ikonlar.png) | Uygulama ikonları | 5 | — | — |
 | [MagazaIsletme](ekranlar/bildirim-dagitim/MagazaIsletme.png) | Mağaza: İşletme | 5 | — | — |
 | [MagazaMusteri](ekranlar/bildirim-dagitim/MagazaMusteri.png) | Mağaza: müşteri | 5 | — | — |
+| [PlayOneCikanMusteri](ekranlar/bildirim-dagitim/PlayOneCikanMusteri.png) | Play öne çıkan görsel: müşteri (1024×500, mağaza varlığı) | 5 | — | — |
+| [PlayOneCikanIsletme](ekranlar/bildirim-dagitim/PlayOneCikanIsletme.png) | Play öne çıkan görsel: İşletme (1024×500, mağaza varlığı) | 5 | — | — |
 | [QrKart](ekranlar/bildirim-dagitim/QrKart.png) | QR masa kartı | 1 | — | — |
 | [BaglantiKiti](ekranlar/bildirim-dagitim/BaglantiKiti.png) | Bağlantı paylaşım kiti | 1 | — | — |
 | [Hikaye](ekranlar/bildirim-dagitim/Hikaye.png) | Hikâye görseli | 1 | — | — |

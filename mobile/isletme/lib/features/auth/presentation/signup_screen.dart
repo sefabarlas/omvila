@@ -387,12 +387,17 @@ class _Terms extends ConsumerStatefulWidget {
 }
 
 class _TermsState extends ConsumerState<_Terms> {
+  // Adres yoksa (dart-define verilmemiş) metin bağlantısız yazılır.
   late final _terms = TapGestureRecognizer()
-    ..onTap = () => _open(termsOfUseUri);
+    ..onTap = () => _open(ref.read(termsOfUseUrlProvider));
   late final _notice = TapGestureRecognizer()
-    ..onTap = () => _open(privacyNoticeUri);
+    ..onTap = () => _open(ref.read(privacyNoticeUrlProvider));
 
-  void _open(Uri uri) => ref.read(externalLauncherProvider).open(uri);
+  Future<void> _open(Uri? uri) async {
+    if (uri != null) {
+      await ref.read(externalLauncherProvider).open(uri);
+    }
+  }
 
   @override
   void dispose() {
@@ -409,6 +414,8 @@ class _TermsState extends ConsumerState<_Terms> {
       fontWeight: FontWeight.w700,
       decoration: TextDecoration.underline,
     );
+    final hasTerms = ref.watch(termsOfUseUrlProvider) != null;
+    final hasNotice = ref.watch(privacyNoticeUrlProvider) != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: OmvilaBosluk.bosluk1,
@@ -432,8 +439,8 @@ class _TermsState extends ConsumerState<_Terms> {
                   children: [
                     TextSpan(
                       text: 'Kullanım koşullarını',
-                      style: link,
-                      recognizer: _terms,
+                      style: hasTerms ? link : null,
+                      recognizer: hasTerms ? _terms : null,
                     ),
                     const TextSpan(text: ' okudum, kabul ediyorum. '),
                     const TextSpan(
@@ -441,8 +448,8 @@ class _TermsState extends ConsumerState<_Terms> {
                     ),
                     TextSpan(
                       text: 'aydınlatma metninde',
-                      style: link,
-                      recognizer: _notice,
+                      style: hasNotice ? link : null,
+                      recognizer: hasNotice ? _notice : null,
                     ),
                     const TextSpan(text: ' anlatıyoruz.'),
                   ],
