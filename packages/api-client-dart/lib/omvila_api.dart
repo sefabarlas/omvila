@@ -138,6 +138,7 @@ export 'package:omvila_api/src/model/branch_update.dart';
 export 'package:omvila_api/src/model/brand.dart';
 export 'package:omvila_api/src/model/brand_closure_request.dart';
 export 'package:omvila_api/src/model/brand_closure_request_status.dart';
+export 'package:omvila_api/src/model/brand_closure_terms.dart';
 export 'package:omvila_api/src/model/brand_gallery_order.dart';
 export 'package:omvila_api/src/model/brand_settings.dart';
 export 'package:omvila_api/src/model/brand_update.dart';
