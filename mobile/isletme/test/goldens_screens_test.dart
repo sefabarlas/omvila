@@ -942,6 +942,9 @@ void main() {
     overrides: [
       ...base(),
       keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+      privacyNoticeUrlProvider.overrideWithValue(
+        Uri.parse('https://omvila.com.tr/yasal/kvkk/'),
+      ),
     ],
     builder: (_) => const SettingsScreen(),
   );
@@ -962,6 +965,9 @@ void main() {
         },
       ),
       keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+      privacyNoticeUrlProvider.overrideWithValue(
+        Uri.parse('https://omvila.com.tr/yasal/kvkk/'),
+      ),
     ],
     builder: (_) => const SettingsScreen(),
   );

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/profile/data/profile_repository.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -15,7 +16,8 @@ import 'package:omvila_ui/omvila_ui.dart';
 
 /// Ayarlar (Ayarlar): Profil'deki ayarlar ikonu açar. Bildirim ayarlarına
 /// geçiş, işletme logosu (yalnız `settings.manage`; T-159, T-160) ve bu
-/// telefondaki tema tercihi (Açık / Koyu / Sistem).
+/// telefondaki tema tercihi (Açık / Koyu / Sistem). Yasal › Aydınlatma metni
+/// `PRIVACY_NOTICE_URL` adresini dış tarayıcıda açar; adres yoksa gizli (R4).
 class SettingsScreen extends ConsumerWidget {
   /// Ayarlar.
   const new({super.key});
@@ -26,6 +28,7 @@ class SettingsScreen extends ConsumerWidget {
     final tema =
         ref.watch(temaTercihiProvider).value ?? OmvilaTemaTercihi.sistem;
     final session = ref.watch(authControllerProvider).value;
+    final privacyUrl = ref.watch(privacyNoticeUrlProvider);
     return Scaffold(
       backgroundColor: r.zemin,
       body: SafeArea(
@@ -72,6 +75,22 @@ class SettingsScreen extends ConsumerWidget {
                 onSecildi: (t) => ref.read(temaTercihiProvider.notifier).sec(t),
               ),
             ),
+            if (privacyUrl != null) ...[
+              const SizedBox(height: OmvilaBosluk.bosluk5),
+              const SectionHeader('Yasal'),
+              const SizedBox(height: OmvilaBosluk.bosluk2),
+              MenuGroup(
+                items: [
+                  MenuItem(
+                    icon: LucideIcons.shieldCheck,
+                    title: 'Aydınlatma metni',
+                    subtitle: 'Kişisel verilerin nasıl işlendiği',
+                    onTap: () =>
+                        ref.read(externalLauncherProvider).open(privacyUrl),
+                  ),
+                ],
+              ),
+            ],
           ],
         ),
       ),
