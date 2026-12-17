@@ -200,7 +200,7 @@ E = {
  ('Profil',"Menü sekmesi: profil + primim; İşletme, Kurulum, Hesap bölümleri (S-30)",'5 / 10','manageGetSession, manageGetCommissionReport'),
  ('Profilim','Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160)','B2','manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto'),
  ('FotografKirp','Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince)','B2','manageUploadStaffPhoto'),
- ('Ayarlar','Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda)','—','manageGetBrand, manageUploadBrandLogo'),
+ ('Ayarlar','Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda), Yasal › Aydınlatma metni (PRIVACY_NOTICE_URL, dış tarayıcı; yoksa gizli; R4)','—','manageGetBrand, manageUploadBrandLogo'),
  ('LogoKirp','Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince)','B2','manageUploadBrandLogo'),
  ('BildirimAyar','Bildirim ayarları','5','manageGetMyNotificationPreferences'),
  ('IsletmeBilgileri','İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon','10','manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch'),
