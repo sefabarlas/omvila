@@ -67,8 +67,10 @@ ya da `localhost`). İmajlar bu yedek değişkenleri artık almaz.
   sızan anahtar başka kayıt defterine yönlendiremez), çektiği imajın revizyon etiketini commit'le karşılaştırır.
   Kaynak arşivi yine indirilir (compose, Caddyfile, izleme yapılandırması, yedek betikleri), ama uygulama derlenmez:
   canlı compose'ta uygulama servislerinin `build` bölümü yoktur.
-- `postgres` altyapı imajı (resmî imaj + WAL-G) bu kapsamın dışındadır: sürüme bağlı değildir, Dockerfile değişmedikçe
-  sunucudaki önbellekten gelir. GHCR'a taşınması ayrı iştir.
+- `postgres` altyapı imajı (resmî imaj + WAL-G) commit'e değil sürüme bağlıdır. `postgres-imaji` iş akışı onu Dockerfile
+  değişince GHCR'da derler, dener ve `ghcr.io/sefabarlas/omvila-postgres:<pg>-walg-<WAL-G>` etiketiyle iter. Canlı compose
+  etiketi özetle sabitler; Dependabot yeni özeti PR olarak getirir. Özet değişince dağıtımda postgres yeniden başlar
+  (kısa kesinti). Test sunucusu bu imajı kullanmaz (resmî `postgres:17`); deneme iş akışının içindedir.
 
 ### 4. Geri dönüş
 - Olağan yol: `canli-dagitim`'e önceki commit verilir; o commit'in `test` kaydı kalıcıdır (GitHub dağıtım kayıtları
