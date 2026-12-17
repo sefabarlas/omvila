@@ -32,6 +32,7 @@ Aşağıdaki tablo koruma özetidir. Tablo ve alan düzeyinde tam envanter (ama�
 | Bilgi alma / erişim | Müşteri uygulaması "İzinlerim"; salon panelinden CSV dışa aktarma |
 | Düzeltme | Müşteri profilini düzenler; salon kendi `DisplayName`'ini düzenler |
 | Silme (müşteri) | Uygulamada "Hesabımı ve verilerimi sil" (doğrulama koduyla). Tüm markalarda anonimleştirme, yaklaşan randevular iptal |
+| Silme (salon kullanıcısı) | OMVILA İşletme Menü › Hesap › "Hesabı sil" (doğrulama koduyla; R1). Personel ve şube yöneticisi: üyelik kapanır, oturumlar ve cihazlar silinir, giriş kaydı (ad, telefon) anonimleşir; personel kaydı ve iş kayıtları salonda kalır (müşteri ve işlem verisi salona aittir). İşletme sahibi: anında silme yok, işletmeyi kapatma talebi platform ekibine düşer; onaylanınca abonelik iptal olur, veriler `CancelledArchiveDays` gün dışa aktarılabilir, sonra arşiv. İşlem kayıtları saklama süresince kalır (`TransactionRetentionYears`) |
 | Silme (salona talep) | Panelde "KVKK silme talebi" (yalnız o marka). Ad yazılarak onaylanır; geri alınamaz |
 | İtiraz (kampanya) | Salon bazında kampanya izni kapatılır; İYS'ye iletilir |
 

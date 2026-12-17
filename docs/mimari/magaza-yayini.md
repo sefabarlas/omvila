@@ -280,7 +280,10 @@ This signs in as the owner of a demo salon with fictitious customers and appoint
 Payments: the app does not process any payment. "Tamamla ve ödeme al" only records a payment the salon
 took in person (cash, the salon's own card terminal, bank transfer).
 <R2 kararına göre kontör ve abonelik cümlesi>
-Account deletion: <R1 kararına göre yol>
+Account deletion: Menü > Hesabı sil (confirmed with a one-time code). For staff accounts the account is
+deleted at once: access to the salon ends, sign-in data is erased and all sessions close. The demo account
+is a business owner: for owners the same screen sends a request to close the business, which our team
+processes, because the subscription and the salon's customer and transaction records are involved.
 Photo library access is used only to pick a profile photo, the business logo and gallery photos.
 ```
 
@@ -366,7 +369,7 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 
 | # | Konu | Neden önemli | Öneri |
 |---|---|---|---|
-| R1 | **OMVILA İşletme'de hesap silme yok.** Uygulamada işletme kaydı (Kayıt ekranı) var, hesap veya işletme silme yok; sözleşmede de uç yok | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de hesap silme bağlantısı ister. İnceleme reddi | Menü › Hesap'ta "Hesabı sil": personel için üyeliği bitirir; sahip için işletmeyi kapatma talebi (abonelik, saklama süreleri ve müşteri verisinin salona ait olması nedeniyle anında silme yerine talep + e-posta onayı). Ürün kararı, tasarım ve sözleşme gerekir |
+| R1 | **OMVILA İşletme'de hesap silme** | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de ister | Yön ürün sahibince onaylandı (17 Aralık 2026): Menü › Hesap › "Hesabı sil", doğrulama koduyla; personelde silme, sahipte işletmeyi kapatma talebi. Uygulanıyor (T-179): personel `manageDeleteAccount`; sahip `manageRequestBrandClosure`. Sahip talebinin platform tarafı (onay kuyruğunda "Kapatma talebi", onaylanınca abonelik iptali) öneridir, ürün sahibi onayı bekliyor. Tasarım `design/ekranlar/isletme-uygulamasi/HesapSil*`, `IsletmeKapat*` |
 | R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir) | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Mağaza derlemelerinde satın alma akışlarını (Kontör al, Havale bildir) kaldırıp yalnız bilgi göstermek: bakiye, plan, abonelik durumu ve bağlantısız "Kontör ve abonelik salon panelinden yönetilir." metni. Dışarıdaki ödeme yoluna giden buton veya bağlantı olmaz. Ürün kararı ve tasarım gerekir |
 | R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/`: iki uygulamada silme adımları ve e-posta ile başvuru. Önce tasarım (tanıtım sitesi tuvali) |
 | R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Menü › Ayarlar'a "Aydınlatma metni" satırı (`PRIVACY_NOTICE_URL`); tasarım gerekir |
