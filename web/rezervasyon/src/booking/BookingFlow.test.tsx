@@ -54,6 +54,21 @@ beforeEach(() => {
 });
 
 describe('online randevu akışı', () => {
+  // Yeni işletmede şube adresi boş olabilir; başlıkta ", ·" gibi artık ayırıcı görünmez.
+  it('adresi boş şubede başlıkta ayırıcı kalmaz', async () => {
+    mockBooking();
+    const base = brandFixture();
+    const [first] = base.branches;
+    if (!first) throw new Error('şube yok');
+    renderFlow('', {
+      ...base,
+      branches: [{ ...first, addressLine: '', district: '', city: '' }],
+    });
+    await screen.findByRole('heading', { name: 'Kuaför Defne' });
+    expect(screen.queryByText(/,\s*·/)).toBeNull();
+    expect(screen.queryByText(/^\s*,\s*$/)).toBeNull();
+  });
+
   it('hizmet → personel → saat → telefon → kod → onay → başarı (kriter 1)', async () => {
     const calls = mockBooking();
     const user = renderFlow();
