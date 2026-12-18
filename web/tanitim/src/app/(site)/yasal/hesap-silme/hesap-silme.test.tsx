@@ -29,7 +29,7 @@ describe('Hesap silme', () => {
   it('başlık, sürüm, bölümler ve bölüm listesi', () => {
     renderPage();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Hesap silme');
-    expect(screen.getByText('Sürüm: 17 Aralık 2026')).toBeTruthy();
+    expect(screen.getByText('Sürüm: 18 Aralık 2026')).toBeTruthy();
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual(accountDeletion.sections.map((s) => s.title));
     const contents = screen.getByRole('navigation', { name: 'Bu sayfada' });
@@ -50,12 +50,16 @@ describe('Hesap silme', () => {
     expect(sectionText('omvila')).toContain('geri alınamaz');
   });
 
-  it('İşletme: personel üyeliği biter, sahip kapatma talebi oluşturur', () => {
+  it('İşletme (R1, T-179): kodla onay; personelde ad ve telefon silinir, sahip kapatma talebi oluşturur', () => {
     renderPage();
     const text = sectionText('isletme');
     expect(text).toContain('Menü › Hesap › Hesabı sil');
+    expect(text).toContain('doğrulama koduyla onaylarsınız');
     expect(text).toContain('üyeliğiniz sona erer');
+    expect(text).toContain("adınız ve telefonunuz OMVILA'dan silinir");
+    expect(text).toContain('personel kaydınız');
     expect(text).toContain('kapatma talebi');
+    expect(text).toContain(`${String(site.cancelledArchiveDays)} gün açık kalır`);
   });
 
   it('e-postayla başvuru destek adresine; telefon numarası istenir', () => {

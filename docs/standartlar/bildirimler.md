@@ -94,7 +94,7 @@ Serbest metin yoktur; salon yalnız bu bilgilendirme şablonlarından seçer (i�
 | `owner.credits_low` | Owner | `SMS kontörü azaldı` | `{kalan} SMS kaldı, tahmini {gün} gün yeter.` | Panel · kontör |
 | `owner.subscription_payment_failed` | Owner | `Abonelik ödemesi alınamadı` | `{gün} gün içinde kartı güncelleyin ya da havale ile ödeyin; {tarih} salt okunur.` | Panel · abonelik |
 | `owner.payment_notice_matched` | Owner | `Havaleniz eşleşti` | Abonelik: `Abonelik ödemeniz alındı; aboneliğiniz aktif.` · Kontör: `{kontör} SMS kontörü hesabınıza eklendi.` | Panel · abonelik |
-| `owner.payment_notice_not_found` | Owner | `Havaleniz bulunamadı` | `Bildirdiğiniz havale OMVILA hesabında görünmüyor. Kontrol edip yeniden bildirin.` (platformun notu e-postada) | Panel · abonelik |
+| `owner.payment_notice_not_found` | Owner | `Havaleniz bulunamadı` | `Bildirdiğiniz havale OMVILA hesabında görünmüyor. Ayrıntı e-postanızda.` (platformun notu ve "Yeniden bildir" e-postada; push İşletme uygulamasına da gittiği için ödeme çağrısı yazmaz, mağaza R2) | Panel · abonelik |
 | `owner.payment_notice_rejected` | Owner | `Havale bildiriminiz reddedildi` | `Bildirim yinelenen veya geçersiz bulundu. Nedeni e-postanızda.` (platformun notu e-postada) | Panel · abonelik |
 | `owner.sms_sender_approved` | Owner | `SMS gönderen adınız onaylandı` | `SMS'leriniz bundan sonra {ad} adıyla gider.` (yalnız bildirim paneli ve e-posta; işletme push'u yok, T-132) | Panel · Bildirimler ve SMS |
 | `owner.sms_sender_rejected` | Owner | `SMS gönderen adınız onaylanmadı` | `{ad} onaylanmadı. Nedeni Ayarlar → Bildirimler ve SMS'te.` (yalnız bildirim paneli ve e-posta; işletme push'u yok; ret nedeni ayar ekranında ve e-postada, T-132) | Panel · Bildirimler ve SMS |

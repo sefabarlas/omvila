@@ -66,7 +66,8 @@ internal static partial class PushTemplates
         // Havale bildirimi sonuçları (T-124; platform ekibinin notu e-postadadır).
         [Key(NotificationEvents.OwnerPaymentNoticeMatched, SubscriptionVariant)] = ("Havaleniz eşleşti", "Abonelik ödemeniz alındı; aboneliğiniz aktif."),
         [Key(NotificationEvents.OwnerPaymentNoticeMatched, CreditsVariant)] = ("Havaleniz eşleşti", "{kontör} SMS kontörü hesabınıza eklendi."),
-        [Key(NotificationEvents.OwnerPaymentNoticeNotFound, null)] = ("Havaleniz bulunamadı", "Bildirdiğiniz havale OMVILA hesabında görünmüyor. Kontrol edip yeniden bildirin."),
+        // Mağaza R2: push OMVILA İşletme'ye de gider; yeniden bildirme çağrısı yalnız e-postada (Apple 3.1.1).
+        [Key(NotificationEvents.OwnerPaymentNoticeNotFound, null)] = ("Havaleniz bulunamadı", "Bildirdiğiniz havale OMVILA hesabında görünmüyor. Ayrıntı e-postanızda."),
         [Key(NotificationEvents.OwnerPaymentNoticeRejected, null)] = ("Havale bildiriminiz reddedildi", "Bildirim yinelenen veya geçersiz bulundu. Nedeni e-postanızda."),
 
         // SMS gönderen adı kararı (T-132): yalnız bildirim paneli metni, işletme push'u gönderilmez. Ret nedeni ayar ekranında ve e-postadadır.
