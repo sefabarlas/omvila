@@ -164,6 +164,7 @@ internal sealed class BrandClosures(
                 users.GetValueOrDefault(r.RequestedByUserId)?.FullName,
                 r.NotifyEmail,
                 statuses.TryGetValue(r.BrandId, out var status) ? status.ToString() : nameof(SubscriptionStatus.Cancelled),
+                options.Value.CancelledArchiveDays,
                 r.ResolvedUtc,
                 r.ResolvedByUserId is { } by ? users.GetValueOrDefault(by)?.FullName : null,
                 r.Message,

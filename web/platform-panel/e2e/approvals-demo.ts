@@ -131,6 +131,7 @@ const closure = (
     ownerName,
     notifyEmail,
     subscriptionStatus,
+    archiveAfterDays: 30,
     resolvedUtc: null,
     resolvedByName: null,
     message: null,
