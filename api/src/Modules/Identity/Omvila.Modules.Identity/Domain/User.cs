@@ -12,6 +12,9 @@ internal sealed class User
     {
     }
 
+    /// <summary>Anonim telefonun öneki (gerçek E.164 numarası +0 ile başlamaz).</summary>
+    public const string AnonymizedPhonePrefix = "+000";
+
     public Guid Id { get; private set; }
 
     public string PhoneE164 { get; private set; } = string.Empty;
@@ -48,6 +51,17 @@ internal sealed class User
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fullName);
         FullName = fullName.Trim();
+    }
+
+    /// <summary>
+    /// Hesabı sil (R1, manageDeleteAccount): telefon ve ad silinir, hesap pasifleşir. Telefon benzersiz kaldığı için kimlikten türetilen
+    /// "+000…" değeri yazılır (müşteri anonimleştirmesiyle aynı önek); aynı numara sonradan yeni hesap açabilir.
+    /// </summary>
+    public void Anonymize()
+    {
+        PhoneE164 = AnonymizedPhonePrefix + Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(Id.ToByteArray()))[..12];
+        FullName = null;
+        IsActive = false;
     }
 
     /// <summary>Platform kullanıcısı (sunucu komutuyla; K2). Ad verilirse güncellenir; hesap etkinleşir.</summary>

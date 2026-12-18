@@ -354,6 +354,7 @@ export function fakeFetch({
           version: 'W/"5121"',
         });
       default: {
+        platform.brandsManage = session.permissions.includes('platform.brands.manage');
         const handled = await platformRoute(key, url, request, platform);
         return handled ?? problem(404, 'not_found');
       }

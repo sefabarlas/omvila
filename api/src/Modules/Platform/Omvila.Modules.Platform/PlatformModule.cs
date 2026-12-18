@@ -51,11 +51,13 @@ public static class PlatformModule
         services.AddPeriodicJob<AdvanceSubscriptionStatuses, PlatformOptions>(o => Duration.FromMinutes(o.AdvanceSubscriptionStatusesIntervalMinutes));
         // Eşzamanlı iki bildirimden ikincisi bekleyen bildirim indeksine takılır.
         services.AddUniqueConstraintError(PaymentNoticeConfiguration.PendingIndex, ErrorCodes.PaymentNoticeAlreadyPending);
+        services.AddUniqueConstraintError(BrandClosureRequestConfiguration.PendingIndex, ErrorCodes.InvalidStateTransition);
         // Platform paneli (admin yüzeyi; T-119): onay sayıları, genel bakış ve markalar okuma modeli.
         services.AddScoped<IPendingApprovalCounts, PendingApprovals>();
         services.AddScoped<AdminBrandReader>();
         // Onay kuyrukları, banka hareketleri, abonelikler, denetim kaydı ve planlar (T-124).
         services.AddScoped<PaymentNoticeReview>();
+        services.AddScoped<Features.BrandClosure.BrandClosures>();
         services.AddScoped<BankTransactionBook>();
         services.AddScoped<AdminSubscriptionReader>();
         services.AddScoped<AuditLogReader>();
@@ -82,6 +84,7 @@ public static class PlatformModule
         AdminAuditEndpoints.Map(app);
         AdminPlanEndpoints.Map(app);
         ManageSubscriptionEndpoints.Map(app);
+        Features.BrandClosure.BrandClosureEndpoints.Map(app);
         LaunchNotificationEndpoints.Map(app);
         return app;
     }

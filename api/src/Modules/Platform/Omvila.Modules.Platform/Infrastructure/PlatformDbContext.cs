@@ -15,6 +15,8 @@ internal sealed class PlatformDbContext(DbContextOptions<PlatformDbContext> opti
 
     public DbSet<PaymentNotice> PaymentNotices => Set<PaymentNotice>();
 
+    public DbSet<BrandClosureRequest> BrandClosureRequests => Set<BrandClosureRequest>();
+
     public DbSet<CreditPackage> CreditPackages => Set<CreditPackage>();
 
     public DbSet<InvoiceNumberCounter> InvoiceNumberCounters => Set<InvoiceNumberCounter>();

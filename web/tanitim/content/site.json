@@ -1,7 +1,13 @@
 {
-  "$comment": "Sitede anılan varsayılan ayarlar (docs/alan/sureler-ve-ayarlar.md ile aynı değerler; değişince birlikte güncellenir, T-117) ve alt bilgideki telif yılı.",
+  "$comment": "Sitede anılan varsayılan ayarlar (docs/alan/sureler-ve-ayarlar.md ile aynı değerler; değişince birlikte güncellenir, T-117), destek e-postası (mağaza belgesi § 3, OMVILA_SUPPORT_EMAIL ile aynı) ve alt bilgideki telif yılı.",
   "copyrightYear": 2026,
   "reminderOffsetsMinutes": [1440, 120],
   "waitlistOfferHoldMinutes": 15,
-  "readOnlyToCancelledDays": 30
+  "readOnlyToCancelledDays": 30,
+  "supportEmail": "info@omvila.com.tr",
+  "deletionRequestDueDays": 30,
+  "cancelledArchiveDays": 30,
+  "transactionRetentionYearsOptions": [3, 5, 10],
+  "auditLogRetentionYears": 2,
+  "outboxRetentionDays": 180
 }

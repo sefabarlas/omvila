@@ -137,6 +137,15 @@ internal sealed class RefreshTokenService(
             .ExecuteUpdateAsync(set => set.SetProperty(t => t.RevokedUtc, now).SetProperty(t => t.RevokedReason, LogoutReason), ct);
     }
 
+    /// <summary>Kullanıcının bütün geçerli salon (manage) jetonlarını iptal eder (Hesabı sil, manageDeleteAccount); platform oturumu kalır.</summary>
+    public async Task RevokeManageSessionsAsync(Guid userId, CancellationToken ct)
+    {
+        var now = clock.GetCurrentInstant();
+        await db.RefreshTokens
+            .Where(t => t.UserId == userId && t.Audience == RefreshToken.ManageAudience && t.RevokedUtc == null)
+            .ExecuteUpdateAsync(set => set.SetProperty(t => t.RevokedUtc, now).SetProperty(t => t.RevokedReason, LogoutReason), ct);
+    }
+
     /// <summary>Üyeliğin belirtilen istemci türündeki bütün geçerli jetonlarını iptal eder (mobil çıkış).</summary>
     public async Task RevokeMembershipAsync(Guid membershipId, RefreshClientType clientType, CancellationToken ct)
     {

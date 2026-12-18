@@ -220,6 +220,41 @@ void main() {
       );
     });
 
+    // R4 (magaza-yayini.md § 8, Apple 5.1.1(i)): Yasal › Aydınlatma metni
+    // PRIVACY_NOTICE_URL adresini dış tarayıcıda açar; adres yoksa satır
+    // ve bölüm gizlenir (müşteri uygulamasıyla aynı boş değer davranışı).
+    Future<Harness> openSettings(WidgetTester tester, Uri? privacyUrl) async {
+      final h = Harness()
+        ..signIn()
+        ..privacyNoticeUrl = privacyUrl;
+      h.api.reply('GET', '/api/v1/manage/today', todayJson());
+      await h.pumpApp(tester);
+      await tester.tap(find.bySemanticsLabel(RegExp(r'^Menü(,|$)')));
+      await tester.pumpAndSettle();
+      await reveal(tester, 'Ayarlar');
+      await tapCentered(tester, find.text('Ayarlar'));
+      await tester.pumpAndSettle();
+      return h;
+    }
+
+    testWidgets('Aydınlatma metni dış tarayıcıda açılır', (tester) async {
+      final url = Uri.parse('https://omvila.com.tr/yasal/kvkk/');
+      final h = await openSettings(tester, url);
+      await reveal(tester, 'Aydınlatma metni');
+      expect(find.text('Yasal'), findsOneWidget);
+      expect(find.text('Kişisel verilerin nasıl işlendiği'), findsOneWidget);
+      await tapCentered(tester, find.text('Aydınlatma metni'));
+      await tester.pumpAndSettle();
+      expect(h.launcher.opened, [url]);
+    });
+
+    testWidgets('adres yoksa Aydınlatma metni gizlenir', (tester) async {
+      await openSettings(tester, null);
+      expect(find.text(OmvilaTemaTercihi.aciklama), findsOneWidget);
+      expect(find.text('Yasal'), findsNothing);
+      expect(find.text('Aydınlatma metni'), findsNothing);
+    });
+
     testWidgets('kayıtlı tercihle açılır', (tester) async {
       final h = Harness()..signIn();
       h.store.values['tema'] = 'acik';

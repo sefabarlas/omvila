@@ -19,8 +19,30 @@ namespace Omvila.Modules.Notifications.IntegrationEventHandlers;
 internal sealed class EmailOwnerAboutSubscription(
     IDbSession session, IBrandBilling brands, IEmailSender email, IOptions<EmailOptions> options, IClock clock)
     : IIntegrationEventHandler<SubscriptionTrialEnding>, IIntegrationEventHandler<SubscriptionPastDue>, IIntegrationEventHandler<SubscriptionReadOnly>,
-      IIntegrationEventHandler<SubscriptionReadOnlySoon>, IIntegrationEventHandler<SubscriptionCancelled>, IIntegrationEventHandler<SubscriptionArchiveSoon>
+      IIntegrationEventHandler<SubscriptionReadOnlySoon>, IIntegrationEventHandler<SubscriptionCancelled>, IIntegrationEventHandler<SubscriptionArchiveSoon>,
+      IIntegrationEventHandler<BrandClosureRequested>, IIntegrationEventHandler<BrandClosureRejected>
 {
+    // Kural: bildirimler.md owner.brand_closure_requested — alıcı talep anındaki işletme e-postası (yoksa gönderilmez).
+    public async Task HandleAsync(BrandClosureRequested integrationEvent, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        if (string.IsNullOrWhiteSpace(integrationEvent.NotifyEmail))
+        {
+            return;
+        }
+
+        await session.SetTenantAsync(TenantScope.ForBrand(integrationEvent.BrandId), ct);
+        var name = (await brands.GetProfileAsync(integrationEvent.BrandId, ct))?.Name ?? string.Empty;
+        await email.SendAsync(
+            EmailTemplates.BrandClosureRequested(integrationEvent.NotifyEmail, name, integrationEvent.RequestedUtc, integrationEvent.ArchiveAfterDays), ct);
+    }
+
+    public Task HandleAsync(BrandClosureRejected integrationEvent, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(integrationEvent);
+        return SendAsync(integrationEvent.BrandId, (to, name) => EmailTemplates.BrandClosureRejected(to, name, integrationEvent.Message, Panel()), ct);
+    }
+
     public async Task HandleAsync(SubscriptionTrialEnding integrationEvent, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(integrationEvent);
@@ -81,7 +103,8 @@ internal sealed class EmailOwnerAboutSubscription(
     public Task HandleAsync(SubscriptionCancelled integrationEvent, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(integrationEvent);
-        return SendAsync(integrationEvent.BrandId, (to, name) => EmailTemplates.Cancelled(to, name, integrationEvent.ArchivesOn, Panel()), ct);
+        return SendAsync(
+            integrationEvent.BrandId, (to, name) => EmailTemplates.Cancelled(to, name, integrationEvent.ArchivesOn, Panel(), integrationEvent.OnRequest), ct);
     }
 
     public Task HandleAsync(SubscriptionArchiveSoon integrationEvent, CancellationToken ct)

@@ -11,6 +11,10 @@ export const noticeIds = {
   kaan: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9b03',
 };
 export const senderId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa501';
+export const closureIds = {
+  defne: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa601',
+  can: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa602',
+};
 export const txIds = {
   defne: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa401',
   kaan: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa402',
@@ -29,6 +33,12 @@ export interface PlatformFakeOptions {
   plansConflict?: boolean;
   /** CSV dosyası CSV değil (errors.file = invalid_format). */
   importInvalidFile?: boolean;
+  /** Kapatma talebi yok (POnayKapatmaBos). */
+  noClosures?: boolean;
+  /** Kapatma kararı yanıtı. */
+  closureError?: 'concurrency_conflict' | 'invalid_state_transition';
+  /** Oturumda platform.brands.manage var mı (fake-api doldurur); yoksa kapatma talepleri dönmez. */
+  brandsManage?: boolean;
   /** Sonuçlanan bildirimler (kuyruktan düşer). */
   resolved?: Set<string>;
 }
@@ -59,6 +69,7 @@ const queueItems: Schemas['AdminApprovalQueueItem'][] = [
       },
     },
     smsSender: null,
+    brandClosure: null,
   },
   {
     type: 'PaymentNotice',
@@ -83,6 +94,7 @@ const queueItems: Schemas['AdminApprovalQueueItem'][] = [
       },
     },
     smsSender: null,
+    brandClosure: null,
   },
   {
     type: 'SmsSender',
@@ -92,6 +104,48 @@ const queueItems: Schemas['AdminApprovalQueueItem'][] = [
     submittedUtc: '2026-11-19T15:00:00Z',
     paymentNotice: null,
     smsSender: { requestedName: 'NAILSTUDIO', currentEffectiveName: 'OMVILA', version: 'W/"7002"' },
+    brandClosure: null,
+  },
+];
+
+const closure = (
+  ownerName: string,
+  notifyEmail: string | null,
+  subscriptionStatus: Schemas['SubscriptionStatus'],
+  version: string,
+): Schemas['AdminBrandClosureSummary'] => ({
+  status: 'Pending',
+  ownerName,
+  notifyEmail,
+  subscriptionStatus,
+  archiveAfterDays: 45,
+  resolvedUtc: null,
+  resolvedByName: null,
+  message: null,
+  version,
+});
+
+// POnayKapatma: kapatma talepleri (R1); yalnız platform.brands.manage izninde döner.
+const closureItems: Schemas['AdminApprovalQueueItem'][] = [
+  {
+    type: 'BrandClosure',
+    id: closureIds.defne,
+    brandId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5001',
+    brandName: 'Kuaför Defne',
+    submittedUtc: '2026-11-18T09:00:00Z',
+    paymentNotice: null,
+    smsSender: null,
+    brandClosure: closure('Defne Kaya', 'iletisim@kuafordefne.com.tr', 'Active', 'W/"7101"'),
+  },
+  {
+    type: 'BrandClosure',
+    id: closureIds.can,
+    brandId: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa203',
+    brandName: 'Berber Can',
+    submittedUtc: '2026-11-20T06:00:00Z',
+    paymentNotice: null,
+    smsSender: null,
+    brandClosure: closure('Can Yücel', null, 'ReadOnly', 'W/"7102"'),
   },
 ];
 
@@ -430,12 +484,41 @@ export async function platformRoute(
     }
   }
 
+  const closureMatch =
+    /^POST \/api\/v1\/admin\/brand-closure-requests\/([^/]+)\/(complete|reject)$/.exec(key);
+  const closureItem = closureItems.find((i) => i.id === closureMatch?.[1]);
+  if (closureMatch && closureItem?.brandClosure) {
+    if (options.closureError === 'concurrency_conflict')
+      return problem(412, 'concurrency_conflict');
+    if (options.closureError) return problem(409, options.closureError);
+    const body = (await request
+      .clone()
+      .json()
+      .catch(() => ({}))) as { message?: string };
+    resolved.add(closureItem.id);
+    return json(200, {
+      ...closureItem.brandClosure,
+      status: closureMatch[2] === 'complete' ? 'Completed' : 'Rejected',
+      subscriptionStatus:
+        closureMatch[2] === 'complete' ? 'Cancelled' : closureItem.brandClosure.subscriptionStatus,
+      resolvedUtc: '2026-11-20T07:00:00Z',
+      resolvedByName: 'Kerem Öz',
+      message: body.message ?? null,
+      version: 'W/"7110"',
+    });
+  }
+
   switch (key) {
     case 'GET /api/v1/admin/approval-queue': {
-      const items = options.emptyQueue ? [] : queueItems.filter((i) => !resolved.has(i.id));
+      const all = [
+        ...queueItems,
+        ...(options.brandsManage && !options.noClosures ? closureItems : []),
+      ].sort((a, b) => a.submittedUtc.localeCompare(b.submittedUtc));
+      const items = options.emptyQueue ? [] : all.filter((i) => !resolved.has(i.id));
       return json(200, {
         paymentNoticeCount: items.filter((i) => i.type === 'PaymentNotice').length,
         smsSenderCount: items.filter((i) => i.type === 'SmsSender').length,
+        brandClosureCount: items.filter((i) => i.type === 'BrandClosure').length,
         oldestSubmittedUtc: items[0]?.submittedUtc ?? null,
         items,
       });
