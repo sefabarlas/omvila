@@ -19,6 +19,7 @@ export function choiceText(values: number[]): string {
 export function accountDeletionValues(settings: SiteContent = site): Record<string, string> {
   return {
     SILME_GUNU: String(settings.deletionRequestDueDays),
+    ARSIV_GUNU: String(settings.cancelledArchiveDays),
     ISLEM_YILLARI: choiceText(settings.transactionRetentionYearsOptions),
     KAYIT_YILI: String(settings.auditLogRetentionYears),
     MESAJ_GUNU: String(settings.outboxRetentionDays),

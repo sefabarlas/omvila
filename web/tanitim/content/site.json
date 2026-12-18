@@ -6,6 +6,7 @@
   "readOnlyToCancelledDays": 30,
   "supportEmail": "info@omvila.com.tr",
   "deletionRequestDueDays": 30,
+  "cancelledArchiveDays": 30,
   "transactionRetentionYearsOptions": [3, 5, 10],
   "auditLogRetentionYears": 2,
   "outboxRetentionDays": 180
