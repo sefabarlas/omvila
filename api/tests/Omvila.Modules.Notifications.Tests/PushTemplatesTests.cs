@@ -101,6 +101,30 @@ public sealed class PushTemplatesTests
         body.ShouldBe("180 SMS kaldı, tahmini 3 gün yeter.");
     }
 
+    // Kural: mağaza R2 (magaza-yayini.md § 8; Apple 3.1.1): işletme push'u OMVILA İşletme'ye de gider; uygulama dışındaki
+    // ödeme yoluna (havaleyi bildirme, ödeme) çağırmaz. Platformun notu ve yapılacaklar e-postadadır.
+    [Fact]
+    public void PaymentNoticeNotFound_DoesNotCallToNotifyAgain()
+    {
+        PushTemplates.TryRender(NotificationEvents.OwnerPaymentNoticeNotFound, Values(), null, out var title, out var body).ShouldBeTrue();
+
+        title.ShouldBe("Havaleniz bulunamadı");
+        body.ShouldBe("Bildirdiğiniz havale OMVILA hesabında görünmüyor. Ayrıntı e-postanızda.");
+    }
+
+    [Fact]
+    public void OwnerTemplates_DoNotCallToPay()
+    {
+        foreach (var (eventCode, variant) in PushTemplates.Keys.Where(k => k.EventCode.StartsWith("owner.", StringComparison.Ordinal)))
+        {
+            PushTemplates.TryRender(eventCode, LongestValues[(eventCode, variant)], variant, out var title, out var body).ShouldBeTrue();
+            foreach (var call in new[] { "bildirin", "ödeyin", "satın al", "kontör alın" })
+            {
+                $"{title} {body}".ShouldNotContain(call, Case.Insensitive, $"{eventCode} {variant}");
+            }
+        }
+    }
+
     [Fact]
     public void OverlongValues_AreTrimmedToTheLimits()
     {
