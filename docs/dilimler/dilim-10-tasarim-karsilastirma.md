@@ -45,8 +45,8 @@ Bu kayıt, Dilim 10 ([dilim-10-isletme-uygulamasi-yonetim.md](dilim-10-isletme-u
 |---|---|---|
 | Sadakat, PanelGerekli | #462 | **Uyumlu.** **Sapmalar:** <ul><li>Hediye hizmet ve geçerlilik seçim satırıyla seçilir.</li><li>"Seçili hizmetler" listesi kartın içinde açılır.</li></ul> |
 | PersonelYetkileri, BildirimAyarlariMarka | #463 | **Uyumlu.** Bağlam satırı "Bütün şubeler için ortak" (ayar marka geneli). |
-| Kontor, KontorAl, KontorAlHavale, GonderenAdi | #464 | **Uyumlu.** **Sapmalar:** <ul><li>Dekont JPG veya PNG seçilir; PDF panelden gönderilir.</li><li>Menü satırında kontör sayısı yazmaz.</li></ul> |
-| Abonelik, HavaleBildir | #465 | **Uyumlu.** **Sapmalar:** <ul><li>Fatura satırında dönem ve tutar yazar.</li><li>1.3×'te "PERSONEL" etiketi iki satıra bölünür.</li></ul> |
+| Kontor, KontorAl, KontorAlHavale, GonderenAdi | #464 (KontorAl ve KontorAlHavale mağaza R2 ile kaldırıldı) | **Uyumlu.** **Sapmalar:** <ul><li>Dekont JPG veya PNG seçilir; PDF panelden gönderilir.</li><li>Menü satırında kontör sayısı yazmaz.</li></ul> |
+| Abonelik, HavaleBildir | #465 (HavaleBildir ve havale bilgisi mağaza R2 ile kaldırıldı) | **Uyumlu.** **Sapmalar:** <ul><li>Fatura satırında dönem ve tutar yazar.</li><li>1.3×'te "PERSONEL" etiketi iki satıra bölünür.</li></ul> |
 | Raporlar, RaporlarBos | #466 | **Uyumlu.** **Sapma:** grafik bugüne kadarki günleri gösterir; Ay görünümünde gün etiketleri gizlenir. |
 | MainSahip | #467 | **Uyumlu.** **Sapmalar:** <ul><li>Sahibin personel kaydı varsa prim kartı da görünür.</li><li>"Geldiyse geri al" randevu ayrıntısında yapılır.</li></ul> |
 

@@ -160,8 +160,7 @@ class ReadOnlyBanner extends StatelessWidget {
                       text:
                           'Abonelik ödemesi alınamadı. Randevuları '
                           'görebilirsiniz; yeni randevu, sıra ve SMS kapalı. '
-                          'İşletme sahibinin salon panelinden ödemeyi '
-                          'tamamlaması gerekir.',
+                          'Kontör ve abonelik salon panelinden yönetilir.',
                     ),
                   ],
                 ),

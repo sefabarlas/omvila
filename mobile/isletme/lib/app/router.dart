@@ -25,6 +25,7 @@ import 'package:omvila_isletme/features/owner/presentation/staff_permissions_scr
 import 'package:omvila_isletme/features/owner/presentation/subscription_screen.dart';
 import 'package:omvila_isletme/features/packages/presentation/packages_screen.dart';
 import 'package:omvila_isletme/features/products/presentation/products_screen.dart';
+import 'package:omvila_isletme/features/profile/presentation/account_deletion_screens.dart';
 import 'package:omvila_isletme/features/profile/presentation/commission_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/my_profile_screen.dart';
 import 'package:omvila_isletme/features/profile/presentation/notification_settings_screen.dart';
@@ -216,6 +217,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const MyProfileScreen(),
       ),
       GoRoute(
+        path: Routes.accountDeletion,
+        builder: (_, _) => const AccountDeletionScreen(),
+      ),
+      GoRoute(
+        path: Routes.accountDeletionCode,
+        builder: (_, state) =>
+            AccountDeletionCodeScreen(step: state.extra! as DeletionCodeStep),
+      ),
+      GoRoute(
+        path: Routes.accountDeleted,
+        builder: (_, state) => AccountDeletedScreen(
+          brandName: state.extra is String ? state.extra! as String : '',
+        ),
+      ),
+      GoRoute(
         path: Routes.notificationSettings,
         builder: (_, _) => const NotificationSettingsScreen(),
       ),
@@ -249,6 +265,11 @@ String? redirectFor({
   if (location == Routes.splash && !splashIntroDone) {
     return null;
   }
+  // HesapSilindi oturum silinirken ve silindikten sonra açık kalır.
+  if (location == Routes.accountDeleted) {
+    return null;
+  }
+
   final promptState = prompt.value;
   if (!auth.hasValue || promptState == null) {
     // Açılış: oturum okunuyor veya bağlantı hatası (Açılış "Tekrar dene").

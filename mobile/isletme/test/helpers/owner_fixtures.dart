@@ -70,9 +70,6 @@ Map<String, Object?> notificationSettingsJson() => {
   'version': 'W/"9"',
 };
 
-/// Orta paket.
-const ortaPackageId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a02';
-
 /// SMS ve kontör (manageGetSmsOverview).
 Map<String, Object?> smsOverviewJson({String status = 'Approved'}) => {
   'creditBalance': 1240,
@@ -94,42 +91,6 @@ Map<String, Object?> smsOverviewJson({String status = 'Approved'}) => {
     'decidedUtc': null,
     'rejectionReason': null,
   },
-};
-
-/// Kontör paketleri; fiyat S-14'e kadar tanımsız.
-Map<String, Object?> creditPackagesJson() => {
-  'items': [
-    {
-      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a01',
-      'code': 'small',
-      'name': 'Başlangıç',
-      'credits': 1000,
-      'price': null,
-    },
-    {
-      'id': ortaPackageId,
-      'code': 'medium',
-      'name': 'Orta',
-      'credits': 5000,
-      'price': null,
-    },
-    {
-      'id': '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f9a03',
-      'code': 'large',
-      'name': 'Büyük',
-      'credits': 20000,
-      'price': null,
-    },
-  ],
-};
-
-/// Kontör havale bilgisi; OMVILA hesabı ve fiyat tanımsız (S-14).
-Map<String, Object?> creditInstructionsJson() => {
-  'creditPackageId': ortaPackageId,
-  'credits': 5000,
-  'amount': null,
-  'transferCode': 'KNT-KD-1125',
-  'omvilaBankAccount': null,
 };
 
 /// Havale bildirimi yanıtı (manageNotifyTransfer).

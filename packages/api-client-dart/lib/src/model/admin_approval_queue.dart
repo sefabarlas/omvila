@@ -27,6 +27,8 @@ class AdminApprovalQueue {
 
     required  this.smsSenderCount,
 
+    required  this.brandClosureCount,
+
     required  this.oldestSubmittedUtc,
 
     required  this.items,
@@ -57,6 +59,20 @@ class AdminApprovalQueue {
 
 
   final int smsSenderCount;
+
+
+
+      /// \"Kapatma talebi 1\"; platform.brands.manage izni yoksa 0
+          // minimum: 0
+  @JsonKey(
+    
+    name: r'brandClosureCount',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final int brandClosureCount;
 
 
 
@@ -92,6 +108,7 @@ class AdminApprovalQueue {
     bool operator ==(Object other) => identical(this, other) || other is AdminApprovalQueue &&
       other.paymentNoticeCount == paymentNoticeCount &&
       other.smsSenderCount == smsSenderCount &&
+      other.brandClosureCount == brandClosureCount &&
       other.oldestSubmittedUtc == oldestSubmittedUtc &&
       other.items == items;
 
@@ -99,6 +116,7 @@ class AdminApprovalQueue {
     int get hashCode =>
         paymentNoticeCount.hashCode +
         smsSenderCount.hashCode +
+        brandClosureCount.hashCode +
         (oldestSubmittedUtc == null ? 0 : oldestSubmittedUtc.hashCode) +
         items.hashCode;
 

@@ -100,7 +100,8 @@ String invoicePeriod(SubscriptionInvoice i) {
       '${formatDate(end, DateStyle.dayMonthShort)} ${end.substring(0, 4)}';
 }
 
-/// Abonelik şeridi (panelle aynı metinler); gösterilmeyecekse null.
+/// Abonelik şeridi; gösterilmeyecekse null. Panelden farkı: ödemeye çağıran
+/// cümle yok (mağaza R2).
 ({String title, String? body, bool warn})? subscriptionStrip(
   SubscriptionDetail d,
   String today,
@@ -117,22 +118,20 @@ String invoicePeriod(SubscriptionInvoice i) {
         title: days > 0
             ? 'Deneme sürenizin bitmesine $days gün var.'
             : 'Deneme süreniz bugün bitiyor.',
-        body:
-            'Havale ile ödeyin; ödeme eşleşince abonelik deneme bitince '
-            'kesintisiz devam eder.',
+        body: null,
         warn: false,
       );
     case SubscriptionStatus.pastDue:
       final on = d.readOnlyOn;
       final left = on == null ? null : daysBetween(today, localDateOf(on));
       final when = left == null
-          ? 'Havale ile ödemezseniz'
+          ? 'Salon yakında'
           : left > 0
-          ? '$left gün içinde havale ile ödemezseniz'
-          : 'Bugün havale ile ödemezseniz';
+          ? '$left gün sonra salon'
+          : 'Bugün salon';
       return (
         title: 'Abonelik ödemesi alınamadı.',
-        body: '$when uygulama salt okunur olur ve online randevu kapanır.',
+        body: '$when salt okunur olur ve online randevu kapanır.',
         warn: true,
       );
     case SubscriptionStatus.readOnly:

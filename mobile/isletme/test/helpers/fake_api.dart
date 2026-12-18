@@ -168,6 +168,12 @@ class Harness {
   /// Kırpıcı (çözülen boyut ve çizimler).
   final cropper = FakeImageCropper();
 
+  /// OMVILA aydınlatma metni (`PRIVACY_NOTICE_URL`); varsayılan yok.
+  Uri? privacyNoticeUrl;
+
+  /// Kullanım koşulları (`TERMS_OF_USE_URL`); varsayılan yok.
+  Uri? termsOfUseUrl;
+
   /// Sözleşme örneğindeki an (Bugün `generatedUtc`).
   Clock clock = FixedClock.parse('2026-11-25T09:10:00Z');
 
@@ -178,6 +184,8 @@ class Harness {
     pushServiceProvider.overrideWithValue(push),
     clockProvider.overrideWithValue(clock),
     externalLauncherProvider.overrideWithValue(launcher),
+    privacyNoticeUrlProvider.overrideWithValue(privacyNoticeUrl),
+    termsOfUseUrlProvider.overrideWithValue(termsOfUseUrl),
     imagePickerProvider.overrideWithValue(() => imagePicker()),
     imageCropperProvider.overrideWithValue(cropper),
     shareImageProvider.overrideWithValue(
