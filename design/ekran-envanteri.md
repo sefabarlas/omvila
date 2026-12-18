@@ -175,6 +175,10 @@ Proje: `web/platform-panel` · Klasör: `design/ekranlar/platform-paneli/`
 | [PMarkaDetayKontorEkle](ekranlar/platform-paneli/PMarkaDetayKontorEkle.png) | Kontör ekle penceresi | 6 | adminGrantCredits | ✓ |
 | [POnay](ekranlar/platform-paneli/POnay.png) | Onay kuyrukları | 6 | adminListApprovalQueue | ✓ |
 | [POnaySms](ekranlar/platform-paneli/POnaySms.png) | Onay kuyrukları: SMS başlığı | 6 | adminApproveSmsSender, adminRejectSmsSender | ✓ |
+| [POnayKapatma](ekranlar/platform-paneli/POnayKapatma.png) | Onay kuyrukları: kapatma talebi (R1; yalnız Yönetici rolü, e-posta yoksa uyarı) | D2 | adminListApprovalQueue | ✓ |
+| [POnayKapatmaBos](ekranlar/platform-paneli/POnayKapatmaBos.png) | Bekleyen kapatma talebi yok | D2 | — | ✓ |
+| [POnayKapatmaOnayla](ekranlar/platform-paneli/POnayKapatmaOnayla.png) | İşletmeyi kapat penceresi ("Kapatmayı onayla") | D2 | adminCompleteBrandClosure | ✓ |
+| [POnayKapatmaReddet](ekranlar/platform-paneli/POnayKapatmaReddet.png) | Kapatma talebini reddet penceresi (neden zorunlu, sahibe e-postayla gider) | D2 | adminRejectBrandClosure | ✓ |
 | [POnayBos](ekranlar/platform-paneli/POnayBos.png) | Bekleyen onay yok | 6 | — | ✓ |
 | [POnayDetay](ekranlar/platform-paneli/POnayDetay.png) | Havale bildirimi eşleştirme | 6 | adminGetPaymentNotice, adminMatchPaymentNotice | ✓ |
 | [POnayDetayKontrol](ekranlar/platform-paneli/POnayDetayKontrol.png) | Havale eşleştirme: uyuşmayan aday (Kontrol edin) | 6 | adminMarkPaymentNoticeNotFound, adminRejectPaymentNotice | ✓ |
