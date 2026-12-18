@@ -179,6 +179,14 @@ class AuthController extends AsyncNotifier<ManageSession?> {
     await ref.read(authTokensProvider).clear();
     state = const AsyncData(null);
   }
+
+  /// Hesabı sil (manageDeleteAccount) sonrası: sunucu oturumları zaten
+  /// kapattı; push jetonu ve yerel jetonlar silinir.
+  Future<void> forgetDeletedAccount() async {
+    await ref.read(pushServiceProvider).deleteToken();
+    await ref.read(authTokensProvider).clear();
+    state = const AsyncData(null);
+  }
 }
 
 /// Açık mesaj kanalları (oturumdan; T-176 (8)).

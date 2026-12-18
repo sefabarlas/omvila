@@ -35,7 +35,7 @@
 	<key>NSCalendarsUsageDescription</key>
 	<string>Randevunuzu takviminize eklemek için kullanırız.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Takvime eklerken konum önerileri için kullanılır.</string>
+	<string>Randevuyu takviminize eklerken açılan ekranda konum önerileri için kullanılır. Kişileriniz OMVILA'ya gönderilmez.</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>https</string>

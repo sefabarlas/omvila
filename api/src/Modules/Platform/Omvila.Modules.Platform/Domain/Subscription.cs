@@ -204,6 +204,24 @@ internal sealed class Subscription
         return Result.Success();
     }
 
+    /// <summary>
+    /// İşletmeyi kapatma talebi onaylandı (durum-makinesi.md § 8, R1 / T-179): deneme, aktif, gecikmiş ve salt okunur abonelik hemen
+    /// Cancelled olur. Zaten Cancelled ise değişmez (false döner).
+    /// </summary>
+    public bool CloseOnRequest(LocalDate today, Instant now)
+    {
+        if (Status == SubscriptionStatus.Cancelled)
+        {
+            return false;
+        }
+
+        Status = SubscriptionStatus.Cancelled;
+        CancelledUtc = now;
+        CancelledOn = today;
+        CancelAtPeriodEnd = false;
+        return true;
+    }
+
     /// <summary>Salt okunurda ReadOnlyToCancelledDays doldu mu.</summary>
     public bool IsReadOnlyExpired(LocalDate today, int readOnlyToCancelledDays) =>
         Status == SubscriptionStatus.ReadOnly && ReadOnlySince is { } since && today >= since.PlusDays(readOnlyToCancelledDays);

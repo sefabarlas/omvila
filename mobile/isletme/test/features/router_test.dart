@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/router.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
@@ -62,6 +63,15 @@ void main() {
       redirectFor(location: Routes.splash, auth: owner, prompt: asked),
       Routes.today,
     );
+  });
+
+  test('HesapSilindi oturum silinirken ve sonra açık kalır (R1)', () {
+    for (final auth in [owner, const AsyncData<ManageSession?>(null)]) {
+      expect(
+        redirectFor(location: Routes.accountDeleted, auth: auth, prompt: asked),
+        isNull,
+      );
+    }
   });
 
   test('oturum yoksa giriş; kod adımı serbest', () {

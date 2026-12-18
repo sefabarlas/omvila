@@ -1,6 +1,6 @@
 # web/platform-panel/: Platform paneli ajan kuralları
 
-OMVILA iç ekibinin paneli: markalar, onay kuyrukları (havale bildirimi eşleştirme, SMS gönderen adı), abonelikler, denetim kaydı, planlar ve fiyat. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun.
+OMVILA iç ekibinin paneli: markalar, onay kuyrukları (havale bildirimi eşleştirme, SMS gönderen adı, işletmeyi kapatma talebi), abonelikler, denetim kaydı, planlar ve fiyat. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun.
 
 Ekranlar: `design/ekranlar/platform-paneli/`. Yığın, yapı ve stil kuralları salon paneliyle aynıdır ([web/salon-panel/AGENTS.md](../salon-panel/AGENTS.md)). Aynı `@omvila/ui-web` bileşenleri kullanılır.
 
@@ -25,7 +25,7 @@ pnpm --filter @omvila/platform-panel e2e    # Playwright, Prism mock'a karşı (
 - İzin kancası: `useSession().can('platform.credits.grant')` (`AdminPermission`). İzinsiz eylem butonu kilitli ve pasif; ipucu "Yönetici yetkisi ister".
 - Menü: `src/app/menu.ts`; öğe izinle süzülür, rota aynı izni `shared/RequirePermission` ile denetler (adres elle yazılsa da yetki sayfası).
 - Kilitli eylem butonu: `shared/PermissionButton` (ipucu sağa hizalı; Yönetici + Finans izinlerinde `adminOrFinanceHint`).
-- Karar uçları (eşleştir, bulunamadı, reddet, SMS adı) If-Match ile; 412 ve 409 metinleri `features/approvals/decision-error.ts`. Sonuçlanan kayıt ekrandan kalktığından `mutateAsync` kullanılır.
+- Karar uçları (eşleştir, bulunamadı, reddet, SMS adı, kapatma talebi) If-Match ile; 412 ve 409 metinleri `features/approvals/decision-error.ts`. Sonuçlanan kayıt ekrandan kalktığından `mutateAsync` kullanılır.
 - Denetim kaydı satır metinleri (işlem adı, ayrıntı, kim) `features/audit/labels.ts`; marka detayı sekmesi de kullanır.
 - Testte PP2 uçları `src/test/fake-platform.ts`; e2e tasarım verisi `e2e/approvals-demo.ts` (tarayıcı saati ekran anına sabit).
 - e2e: `giris` (giriş, marka detayı), `eslestirme` (KK2), `karar-ve-yetki` (KK3 "Bulunamadı, markaya yaz", KK4 kilitli butonlar ve kontör ekleme), `ekranlar` (görüntüler; ProfilMenu dahil). Eşleme: [dilim-06-tasarim-karsilastirma.md](../../docs/dilimler/dilim-06-tasarim-karsilastirma.md).

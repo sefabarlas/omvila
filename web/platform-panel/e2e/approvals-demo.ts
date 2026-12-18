@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { api, json, respond } from './support';
+import { api, asAdmin, json, respond } from './support';
 
 // Tasarımdaki veri (platform-paneli/POnay, POnayDetay, PAbonelikler, PDenetim, PPlanlar): Prism örnekleri bir iki
 // satırlık; ekran karşılaştırması tasarımla aynı satırlarla yapılır. Bildirimler ekran gününden 2 gün önce gelmiş
@@ -45,12 +45,14 @@ const notice = (
     ...patch,
   },
   smsSender: null,
+  brandClosure: null,
 });
 
 export function queueDemoBody() {
   return {
     paymentNoticeCount: 3,
     smsSenderCount: 1,
+    brandClosureCount: 0,
     oldestSubmittedUtc: daysAgo(2),
     items: [
       notice(defneNoticeId, 'Kuaför Defne', daysAgo(2), {
@@ -98,6 +100,7 @@ export function queueDemoBody() {
           currentEffectiveName: 'OMVILA',
           version: 'W/"7002"',
         },
+        brandClosure: null,
       },
     ],
   };
@@ -108,11 +111,65 @@ export async function queueDemo(page: Page) {
   await respond(page, '/approval-queue*', queueDemoBody());
 }
 
+const closure = (
+  n: string,
+  brandName: string,
+  submittedUtc: string,
+  ownerName: string,
+  notifyEmail: string | null,
+  subscriptionStatus: string,
+) => ({
+  type: 'BrandClosure',
+  id: `0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa60${n}`,
+  brandId: `0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa20${n}`,
+  brandName,
+  submittedUtc,
+  paymentNotice: null,
+  smsSender: null,
+  brandClosure: {
+    status: 'Pending',
+    ownerName,
+    notifyEmail,
+    subscriptionStatus,
+    archiveAfterDays: 30,
+    resolvedUtc: null,
+    resolvedByName: null,
+    message: null,
+    version: `W/"710${n}"`,
+  },
+});
+
+/** POnayKapatma: Yönetici rolünde kuyruk ve iki kapatma talebi (biri e-postasız); kapatma yoksa POnayKapatmaBos. */
+export async function closureQueueDemo(page: Page, withClosures = true) {
+  await fixedScreenClock(page);
+  await asAdmin(page);
+  const body = queueDemoBody();
+  const closures = withClosures
+    ? [
+        closure(
+          '1',
+          'Kuaför Defne',
+          daysAgo(2, 9),
+          'Defne Kaya',
+          'iletisim@kuafordefne.com.tr',
+          'Active',
+        ),
+        closure('2', 'Berber Can', daysAgo(0, 6), 'Can Yücel', null, 'ReadOnly'),
+      ]
+    : [];
+  await respond(page, '/approval-queue*', {
+    ...body,
+    brandClosureCount: closures.length,
+    items: [...body.items, ...closures],
+  });
+}
+
 export async function emptyQueueDemo(page: Page) {
   await fixedScreenClock(page);
   await respond(page, '/approval-queue*', {
     paymentNoticeCount: 0,
     smsSenderCount: 0,
+    brandClosureCount: 0,
     oldestSubmittedUtc: null,
     items: [],
   });

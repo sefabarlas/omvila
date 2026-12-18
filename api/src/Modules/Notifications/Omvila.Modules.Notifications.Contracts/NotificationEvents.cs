@@ -165,6 +165,12 @@ public static class NotificationEvents
     /// <summary>İşletme push'u, bildirim paneli ve e-posta (Owner): "Havale bildiriminiz reddedildi" (T-124).</summary>
     public const string OwnerPaymentNoticeRejected = "owner.payment_notice_rejected";
 
+    /// <summary>E-posta (Owner): "İşletmenizi kapatma talebiniz alındı" (R1, T-179).</summary>
+    public const string OwnerBrandClosureRequested = "owner.brand_closure_requested";
+
+    /// <summary>E-posta (Owner): "İşletmenizi kapatma talebiniz sonuçlanmadı" (R1, T-179).</summary>
+    public const string OwnerBrandClosureRejected = "owner.brand_closure_rejected";
+
     /// <summary>Bildirim paneli ve e-posta (Owner): "SMS gönderen adınız onaylandı" (T-124, T-132; push yok).</summary>
     public const string OwnerSmsSenderApproved = "owner.sms_sender_approved";
 

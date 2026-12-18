@@ -257,3 +257,15 @@
     flex-wrap: wrap;
   }
 }
+
+/* POnayKapatmaOnayla: kapatılınca ne olur (madde işaretli, aralar 8 px). */
+.consequences {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  margin: 0;
+  padding-left: var(--bosluk-5);
+  color: var(--metin);
+  font-size: var(--yazi-govde-boyut);
+  line-height: var(--yazi-govde-satir);
+}

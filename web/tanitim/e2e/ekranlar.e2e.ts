@@ -10,6 +10,7 @@ const pages = [
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
   { name: 'KullanimKosullari', path: '/yasal/kullanim-kosullari/', heading: 'Kullanım koşulları' },
   { name: 'Iletisim', path: '/yasal/iletisim/', heading: 'İletişim' },
+  { name: 'HesapSilme', path: '/yasal/hesap-silme/', heading: 'Hesap silme' },
 ] as const;
 
 for (const mobile of [false, true]) {

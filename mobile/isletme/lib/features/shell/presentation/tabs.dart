@@ -156,6 +156,15 @@ abstract final class Routes {
   /// Verdiği hizmetler yolu.
   static String staffServices(String id) => '/profil/personel/$id/hizmetler';
 
+  /// Hesabı sil (HesapSil; sahipte IsletmeKapat / IsletmeKapatTalep).
+  static const accountDeletion = '/profil/hesabi-sil';
+
+  /// Hesabı sil kodu (HesapSilKod).
+  static const accountDeletionCode = '/profil/hesabi-sil/kod';
+
+  /// Hesabınız silindi (HesapSilindi); oturumsuz açılır.
+  static const accountDeleted = '/hesap-silindi';
+
   /// Bildirim ayarları (BildirimAyar).
   static const notificationSettings = '/profil/bildirim-ayarlari';
 
