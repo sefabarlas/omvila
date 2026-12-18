@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import {
   auditDemo,
   bankDemo,
+  closureQueueDemo,
   defneNoticeId,
   emptyQueueDemo,
   noticeDetailDemo,
@@ -128,6 +129,45 @@ const screens: ScreenCase[] = [
     heading: 'Onay kuyrukları',
     setup: emptyQueueDemo,
     act: (page) => expect(page.getByRole('heading', { name: 'Bekleyen onay yok' })).toBeVisible(),
+  },
+  // R1: kapatma talebi sekmesi (yalnız Yönetici rolü).
+  {
+    path: '/onay?sekme=kapatma',
+    name: 'POnayKapatma',
+    heading: 'Onay kuyrukları',
+    setup: closureQueueDemo,
+    act: (page) => expect(page.getByText('E-posta yok:')).toBeVisible(),
+  },
+  {
+    path: '/onay?sekme=kapatma',
+    name: 'POnayKapatmaBos',
+    heading: 'Onay kuyrukları',
+    setup: (page) => closureQueueDemo(page, false),
+    act: (page) =>
+      expect(page.getByRole('heading', { name: 'Bekleyen kapatma talebi yok' })).toBeVisible(),
+  },
+  {
+    path: '/onay?sekme=kapatma',
+    name: 'POnayKapatmaOnayla',
+    heading: 'Onay kuyrukları',
+    setup: closureQueueDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Kuaför Defne işletmesini kapat' }).click();
+      await expect(page.getByRole('dialog', { name: 'İşletmeyi kapat' })).toBeVisible();
+      await settle(page);
+    },
+  },
+  {
+    path: '/onay?sekme=kapatma',
+    name: 'POnayKapatmaReddet',
+    heading: 'Onay kuyrukları',
+    setup: closureQueueDemo,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Kuaför Defne kapatma talebini reddet' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Kapatma talebini reddet' });
+      await dialog.getByLabel('Neden').fill('İşletme sahibi telefonla vazgeçtiğini bildirdi.');
+      await settle(page);
+    },
   },
   {
     path: `/onay/havale/${defneNoticeId}`,
