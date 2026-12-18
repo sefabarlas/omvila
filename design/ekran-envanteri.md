@@ -270,7 +270,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Profil](ekranlar/isletme-uygulamasi/Profil.png) | Menü sekmesi: profil + primim; İşletme (Ürünler dahil), Kurulum (Personel yetkileri dahil), Hesap (Müşteri bildirimleri, Salon paneli, Hesabı sil dahil) bölümleri (S-30, R1) | 5 / 10 | manageGetSession, manageGetCommissionReport | ✓ |
 | [Profilim](ekranlar/isletme-uygulamasi/Profilim.png) | Profilim: kendi fotoğrafı, adı; unvan (staff.manage) (T-160) | B2 | manageGetMyProfile, manageUpdateMyProfile, manageUploadStaffPhoto | ✓ |
 | [FotografKirp](ekranlar/isletme-uygulamasi/FotografKirp.png) | Profilim: fotoğrafı kare kırpma, yuvarlak önizleme (galeriden seçince) | B2 | manageUploadStaffPhoto | ✓ |
-| [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
+| [Ayarlar](ekranlar/isletme-uygulamasi/Ayarlar.png) | Ayarlar: bildirim ayarlarına geçiş, işletme logosu (settings.manage, T-159), tema (yalnız cihazda), Yasal › Aydınlatma metni (PRIVACY_NOTICE_URL, dış tarayıcı; yoksa gizli; R4) | — | manageGetBrand, manageUploadBrandLogo | ✓ |
 | [LogoKirp](ekranlar/isletme-uygulamasi/LogoKirp.png) | Ayarlar: logoyu kare kırpma, uzaklaştırınca saydam dolgu (galeriden seçince) | B2 | manageUploadBrandLogo | ✓ |
 | [HesapSil](ekranlar/isletme-uygulamasi/HesapSil.png) | Hesabı sil (personel): silinenler ve salonda kalanlar, "Kodla onayla ve sil" (R1, Apple 5.1.1(v)) | D2 | manageRequestAccountDeletionOtp | ✓ |
 | [HesapSilKod](ekranlar/isletme-uygulamasi/HesapSilKod.png) | Hesabı sil: doğrulama kodu (personelde silme, sahipte "Talebi gönder") | D2 | manageDeleteAccount, manageRequestBrandClosure | ✓ |
@@ -340,11 +340,8 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MainSahip](ekranlar/isletme-uygulamasi/MainSahip.png) | Bugün, işletme sahibi: ciro, doluluk, Dikkat isteyenler (report.view) | 10 | manageGetToday, manageGetOverview | ✓ |
 | [Raporlar](ekranlar/isletme-uygulamasi/Raporlar.png) | Raporlar ve prim: dönem, hak edilen gelir, tahsilat, gelmedi, online pay, günlük tahsilat, personel primi | 10 | manageGetReportOverview, manageGetCommissionReport | ✓ |
 | [RaporlarBos](ekranlar/isletme-uygulamasi/RaporlarBos.png) | Raporlar: veri yok | 10 | — | ✓ |
-| [Abonelik](ekranlar/isletme-uygulamasi/Abonelik.png) | Abonelik ve fatura: plan, şube, personel, faturalar (PDF paylaş), havale bilgisi | 10 | manageGetSubscription, manageListInvoices, manageGetInvoicePdf | ✓ |
-| [HavaleBildir](ekranlar/isletme-uygulamasi/HavaleBildir.png) | Havaleyi bildir (alt sayfa): gönderen adı, dekont | 10 | manageNotifyTransfer | ✓ |
-| [Kontor](ekranlar/isletme-uygulamasi/Kontor.png) | SMS ve kontör: mesaj kontörü bakiyesi, bu ay gönderilen, gönderen adı | 10 | manageGetSmsOverview | ✓ |
-| [KontorAl](ekranlar/isletme-uygulamasi/KontorAl.png) | Kontör al (alt sayfa): paket seçimi | 10 | manageListCreditPackages | ✓ |
-| [KontorAlHavale](ekranlar/isletme-uygulamasi/KontorAlHavale.png) | Kontör al: havale bilgisi (alt sayfa) | 10 | managePurchaseCredits | ✓ |
+| [Abonelik](ekranlar/isletme-uygulamasi/Abonelik.png) | Abonelik ve fatura: şerit, plan, şube, personel, faturalar (PDF paylaş); satın alma ve havale bilgisi yok, "Kontör ve abonelik salon panelinden yönetilir." (mağaza R2) | 10 | manageGetSubscription, manageListInvoices, manageGetInvoicePdf | ✓ |
+| [Kontor](ekranlar/isletme-uygulamasi/Kontor.png) | SMS ve kontör: mesaj kontörü bakiyesi, bu ay gönderilen, gönderen adı; "Kontör al" yok (mağaza R2) | 10 | manageGetSmsOverview | ✓ |
 | [GonderenAdi](ekranlar/isletme-uygulamasi/GonderenAdi.png) | Gönderen adı başvurusu (alt sayfa) | 10 | manageRequestSmsSender | ✓ |
 | [BildirimAyarlariMarka](ekranlar/isletme-uygulamasi/BildirimAyarlariMarka.png) | Müşteri bildirimleri: hatırlatma zamanları, değerlendirme daveti, haftalık özet, şablon listesi | 10 | manageGetNotificationSettings, manageUpdateNotificationSettings | ✓ |
 | [Sadakat](ekranlar/isletme-uygulamasi/Sadakat.png) | Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme | 10 | manageGetLoyaltyProgram, manageUpdateLoyaltyProgram | ✓ |
@@ -410,3 +407,5 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [KullanimKosullariMobil](ekranlar/tanitim-sitesi/KullanimKosullariMobil.png) | Kullanım koşulları (mobil) | — | — | ✓ |
 | [Iletisim](ekranlar/tanitim-sitesi/Iletisim.png) | İletişim (masaüstü) | — | — | ✓ |
 | [IletisimMobil](ekranlar/tanitim-sitesi/IletisimMobil.png) | İletişim (mobil) | — | — | ✓ |
+| [HesapSilme](ekranlar/tanitim-sitesi/HesapSilme.png) | Hesap silme (masaüstü) | — | — | ✓ |
+| [HesapSilmeMobil](ekranlar/tanitim-sitesi/HesapSilmeMobil.png) | Hesap silme (mobil) | — | — | ✓ |

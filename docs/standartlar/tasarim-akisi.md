@@ -8,7 +8,7 @@ Tasarım ile çalışan uygulama aynı şeyi göstermelidir. Görünümü deği�
 |---|---|---|
 | claude.ai tasarım tuvalleri (aşağıdaki tablo) | **Asıl kaynak.** Düzenlenebilir hâl; her ekranın açık ve koyu kopyası akış sırasıyla | Tasarım oturumu (Artifact aracıyla okunur ve yeniden yayınlanır) |
 | `design/ekranlar/<yüzey>/<Ekran>.png`, `…Koyu.png` | Tuvalden alınmış görüntüler; kod yazan ajanın baktığı referans | Tuval güncellendikten sonra aynı PR'da |
-| `design/ekran-envanteri.md` | Ekran → ne → dilim → API işlemleri | `scripts/gen_inventory.py` ile, ekran eklenince veya çıkınca |
+| `design/ekran-envanteri.md` | Ekran → ne → dilim → API işlemleri | `scripts/gen_inventory.py` ile, ekran eklenince, çıkınca veya açıklaması değişince; elle düzenlenmez (CI `--check` ile denetler) |
 | `design/tasarim-sistemleri/` | Token, bileşen kuralları | Yalnız ürün sahibi onayıyla, ayrı PR (düzenleme `.claude/settings.json`'da kapalı) |
 
 | Tuval | Bağlantı | Yüzey klasörü |
@@ -47,7 +47,7 @@ Emin değilseniz tasarımı güncelleyin.
 
 1. **Tuvali güncelleyin.** İlgili tuvali okuyun (Artifact `read`), ekranı açık ve koyu kopyasıyla değiştirin veya ekleyin, yeniden yayınlayın. Tasarım sistemi kurallarına uyun (semantik token, bileşen README'leri, ses-tonu). Tasarım sisteminde olmayan bir bileşen gerekiyorsa durun ve sorun.
 2. **Görüntüleri depoya alın.** Ekranın `<Ekran>.png` ve `<Ekran>Koyu.png` görüntüsünü `design/ekranlar/<yüzey>/` altına koyun. Ad akışı anlatır; var olan adlandırmayı izleyin (`…Bos` boş hâl).
-3. **Envanteri güncelleyin.** Yeni veya kalkan ekran varsa `scripts/gen_inventory.py`'yi güncelleyip çalıştırın.
+3. **Envanteri güncelleyin.** Yeni veya kalkan ekran varsa ya da ekranın açıklaması değiştiyse `scripts/gen_inventory.py`'deki listeyi güncelleyip çalıştırın. `ekran-envanteri.md` elle düzenlenmez; CI `python3 scripts/gen_inventory.py --check` ile farkı yakalar.
 4. **Tasarım commit'i koddan önce gelir.** Aynı PR'da olabilir; ayrı ve önce gelen commit olur: `docs(<yüzey kapsamı>): <ekran> tasarımını güncelle`. Ürün sahibi PR'da tasarım commit'ini ayrıca görebilmelidir.
 5. **Sonra kod.** Ekran yeni tasarıma göre yapılır ve [tanım-bitti](tanim-bitti.md) § Web/mobil ekranı uyarınca yan yana karşılaştırılır.
 

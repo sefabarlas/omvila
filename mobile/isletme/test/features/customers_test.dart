@@ -715,7 +715,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('SMS gönder'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Kontör yetmiyor'), findsOneWidget);
+      expect(
+        find.text(
+          'Kontör yetmiyor. Kontör ve abonelik salon panelinden yönetilir.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('kontör alın'), findsNothing);
       await tester.tap(find.text("SMS'i gönder"));
       await tester.pumpAndSettle();
       expect(h.api.to('POST', '$selinPath/sms'), isEmpty);

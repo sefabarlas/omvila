@@ -4,8 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/owner/data/billing_repository.dart';
-import 'package:omvila_isletme/features/owner/presentation/credit_sheets.dart';
 import 'package:omvila_isletme/features/owner/presentation/owner_scaffold.dart';
+import 'package:omvila_isletme/features/owner/presentation/sender_sheet.dart';
+import 'package:omvila_isletme/features/owner/presentation/subscription_screen.dart'
+    show panelManagedNote;
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -48,32 +50,25 @@ String creditsEndNote(MessageChannels channels) {
 }
 
 /// SMS ve kontör (Kontor; settings.manage): bakiye, bu ay gönderilen,
-/// gönderen adı; "Kontör al" yalnız subscription.manage ile. Kontör
-/// markaya aittir.
+/// gönderen adı. Kontör markaya aittir; uygulamada alınmaz (mağaza R2).
 class SmsScreen extends ConsumerWidget {
   /// Ekran.
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final canBuy =
-        ref.watch(authControllerProvider).value?.can('subscription.manage') ??
-        false;
-    return OwnerLoader<SmsOverview>(
-      title: 'SMS ve kontör',
-      provider: smsOverviewProvider,
-      errorTitle: 'Kontör bilgisi yüklenemedi',
-      icon: LucideIcons.messageSquare,
-      form: (s) => _SmsView(overview: s, canBuy: canBuy),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => OwnerLoader<SmsOverview>(
+    title: 'SMS ve kontör',
+    provider: smsOverviewProvider,
+    errorTitle: 'Kontör bilgisi yüklenemedi',
+    icon: LucideIcons.messageSquare,
+    form: (s) => _SmsView(overview: s),
+  );
 }
 
 class _SmsView extends ConsumerWidget {
-  const new({required this.overview, required this.canBuy});
+  const new({required this.overview});
 
   final SmsOverview overview;
-  final bool canBuy;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -216,33 +211,19 @@ class _SmsView extends ConsumerWidget {
             ),
             const SizedBox(height: OmvilaBosluk.bosluk4),
             Text(
-              'Kontör, havale eşleşince bakiyenize eklenir. Uygulama '
-              'yüklü müşteriye önce bildirim gider; ulaşmazsa '
+              'Uygulama yüklü müşteriye önce bildirim gider; ulaşmazsa '
               '${channels.names}.',
+              style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+            ),
+            const SizedBox(height: OmvilaBosluk.bosluk3),
+            // Mağaza R2: satın alma yok; bağlantısız bilgi.
+            Text(
+              panelManagedNote,
               style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: canBuy
-          ? SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  OmvilaBosluk.bosluk4,
-                  OmvilaBosluk.bosluk2,
-                  OmvilaBosluk.bosluk4,
-                  OmvilaBosluk.bosluk4,
-                ),
-                child: OmvilaButon(
-                  etiket: 'Kontör al',
-                  ikon: LucideIcons.coins,
-                  tamGenislik: true,
-                  onPressed: () => showCreditSheet(context),
-                ),
-              ),
-            )
-          : null,
     );
   }
 }

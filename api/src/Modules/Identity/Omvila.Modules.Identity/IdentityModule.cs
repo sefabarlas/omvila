@@ -47,6 +47,7 @@ public static class IdentityModule
         services.AddSingleton<OtpHasher>();
         services.AddScoped<OtpBudget>();
         services.AddScoped<OtpService>();
+        services.AddScoped<IOwnAccountCodes, OwnAccountCodes>();
         services.AddScoped<TrustedDeviceService>();
         services.AddSingleton<SignupTokenService>();
         services.AddScoped<ManageSignInService>();

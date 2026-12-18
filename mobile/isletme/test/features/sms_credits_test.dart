@@ -7,18 +7,15 @@ import '../helpers/fixtures.dart';
 import '../helpers/open_tab.dart';
 import '../helpers/owner_fixtures.dart';
 import 'loyalty_test.dart' show tap;
+import 'subscription_test.dart' show expectPlainText, panelManaged;
 
-// Kural: dilim-10 Parça 3 (Kontor, KontorAl, KontorAlHavale, GonderenAdi,
-// HavaleBildir), dilim-06: kontör yalnız havaleyle (K1), OMVILA ödeme
-// almaz; paket seçilince havale bilgisi gösterilir (kayıt oluşmaz),
-// bildirim purpose = Credits ve paketle gider (Idempotency-Key). Tanımsız
-// fiyat ve hesap "Belirlenmedi" (S-14). Gönderen adı operatör biçimine
+// Kural: dilim-10 Parça 3 (Kontor, GonderenAdi). Mağaza R2 (17 Aralık 2026;
+// Apple 3.1.1, Play ödeme politikası): uygulamada kontör alınmaz; "Kontör
+// al", paket listesi ve havale bilgisi yok, yerine bağlantısız "Kontör ve
+// abonelik salon panelinden yönetilir.". Gönderen adı operatör biçimine
 // çevrilir (3–11, büyük Latin harf ve rakam).
 void main() {
   const smsPath = '/api/v1/manage/brand/sms';
-  const packagesPath = '/api/v1/manage/credit-packages';
-  const purchasePath = '/api/v1/manage/credits/purchase';
-  const noticePath = '/api/v1/manage/subscription/payment-notices';
   const senderPath = '/api/v1/manage/brand/sms-sender';
 
   Future<Harness> open(WidgetTester tester) async {
@@ -30,9 +27,6 @@ void main() {
           'code': 'not_found',
         }, status: 404)
         ..reply('GET', smsPath, smsOverviewJson())
-        ..reply('GET', packagesPath, creditPackagesJson())
-        ..reply('POST', purchasePath, creditInstructionsJson())
-        ..reply('POST', noticePath, paymentNoticeJson(), status: 201)
         ..reply('POST', senderPath, smsOverviewJson()['sender'], status: 201),
     );
     await tap(tester, find.text('SMS ve kontör'));
@@ -52,9 +46,7 @@ void main() {
     expect(find.text('SMS ve kontör'), findsNothing);
   });
 
-  testWidgets('bakiye, gönderen adı; kontör al → havale → bildir', (
-    tester,
-  ) async {
+  testWidgets('bakiye, gönderen adı; kontör al yok', (tester) async {
     final h = await open(tester);
     expect(find.text('1.240'), findsOneWidget);
     expect(find.text('bu tempoyla ~18 gün yeter'), findsOneWidget);
@@ -68,37 +60,17 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('Kontör al'));
-    await tester.pumpAndSettle();
-    expect(find.text('Belirlenmedi'), findsNWidgets(3));
-    await tester.tap(find.text('Orta'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Havale bilgisini göster'));
-    await tester.pumpAndSettle();
-    expect(h.api.to('POST', purchasePath).single.body, {
-      'creditPackageId': ortaPackageId,
-    });
-    expect(find.text('5.000 kontör · havale ile'), findsOneWidget);
-    expect(find.text('KNT-KD-1125'), findsOneWidget);
-    expect(find.text('Belirlenmedi'), findsNWidgets(3));
-
-    await tester.tap(find.text('Havaleyi bildir'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Defne Kaya');
-    await tester.tap(find.text('Bildir'));
-    await tester.pumpAndSettle();
-    final post = h.api.to('POST', noticePath).single;
-    expect(post.header('Idempotency-Key'), isNotEmpty);
-    final body = post.body! as String;
-    expect(body, contains('Credits'));
-    expect(body, contains(ortaPackageId));
-    expect(body, contains('Defne Kaya'));
+    expectPlainText(tester, panelManaged);
+    expect(find.text('Kontör al'), findsNothing);
     expect(
-      find.text('Havale bildirildi. Ekibimiz eşleştirince haber verir.'),
-      findsOneWidget,
+      find.textContaining(RegExp('havale', caseSensitive: false)),
+      findsNothing,
     );
-    // İki alt sayfa da kapandı; kontör ekranı açık.
-    expect(find.text('Havale bilgisini göster'), findsNothing);
+    expect(
+      h.api.requests.where((r) => r.options.path.contains('credit')),
+      isEmpty,
+    );
+    expect(h.launcher.opened, isEmpty);
   });
 
   testWidgets('gönderen adı başvurusu', (tester) async {

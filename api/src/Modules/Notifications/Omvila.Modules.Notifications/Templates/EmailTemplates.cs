@@ -185,16 +185,46 @@ internal static class EmailTemplates
     }
 
     // Kural: brif C4 (abonelik iptal; durum-makinesi.md § 8 ReadOnly → Cancelled, veri silinmez, arşiv CancelledArchiveDays sonra)
-    public static EmailMessage Cancelled(string to, string brandName, LocalDate archivesOn, Uri panel)
+    // Kapatma talebiyle iptalde (R1, T-179) neden cümlesi değişir; gerisi aynıdır.
+    public static EmailMessage Cancelled(string to, string brandName, LocalDate archivesOn, Uri panel, bool onRequest = false)
     {
         const string title = "OMVILA aboneliğiniz iptal edildi";
+        var reason = onRequest ? "işletmeyi kapatma talebiniz üzerine" : "ödeme gelmediği için";
         return new EmailBuilder(title, $"Hesabınız {Day(archivesOn)} tarihinde arşivlenecek. O güne kadar verilerinizi indirebilirsiniz.")
-            .Paragraph($"Merhaba, {brandName} aboneliği ödeme gelmediği için iptal edildi. Rezervasyon bağlantınız kapandı.")
+            .Paragraph($"Merhaba, {brandName} aboneliği {reason} iptal edildi. Rezervasyon bağlantınız kapandı.")
             .Summary(EmailTone.Uyari, "Hesabın arşivleneceği tarih", Day(archivesOn), "Bu tarihe kadar verilerinizi dışa aktarabilirsiniz.")
             .Row("Verileri dışa aktarma", "Açık · CSV olarak")
             .Row("Dosyalar", "Müşteriler, randevular, ödemeler")
             .Button("Verileri dışa aktar", new Uri(panel, DataExportPath))
             .Build(to, title, NotificationEvents.OwnerSubscriptionCancelled);
+    }
+
+    // Kural: bildirimler.md § E-posta owner.brand_closure_requested (R1, T-179); buton yok
+    public static EmailMessage BrandClosureRequested(string to, string brandName, Instant requestedUtc, int archiveAfterDays)
+    {
+        const string title = "İşletmenizi kapatma talebiniz alındı";
+        var at = requestedUtc.InZone(DateTimeZoneProviders.Tzdb[Omvila.SharedKernel.PlatformDefaults.DefaultTimeZoneId]).LocalDateTime;
+        return new EmailBuilder(title, "Talep sonuçlanana kadar işletmeniz açık kalır.")
+            .Paragraph($"Merhaba, {brandName} için OMVILA İşletme'den gönderdiğiniz kapatma talebini aldık. OMVILA ekibi talebi inceleyip size bu adresten bilgi verecek.")
+            .Summary(EmailTone.Notr, "Talep durumu", "İnceleniyor", $"Gönderildi: {at.ToString("d MMMM yyyy, HH:mm", Turkish)}")
+            .Row("Abonelik", "Kapatılınca biter")
+            .Row("Veriler", $"{archiveAfterDays} gün salt okunur ve dışa aktarılabilir, sonra arşiv")
+            .Row("İşlem kayıtları", "Yasal saklama süresince kalır")
+            .Paragraph("Vazgeçerseniz bu e-postayı yanıtlayın; talep kapatılmadan geri çekilir.")
+            .Build(to, title, NotificationEvents.OwnerBrandClosureRequested);
+    }
+
+    // Kural: bildirimler.md § E-posta owner.brand_closure_rejected (R1, T-179)
+    public static EmailMessage BrandClosureRejected(string to, string brandName, string message, Uri panel)
+    {
+        const string title = "İşletmenizi kapatma talebiniz sonuçlanmadı";
+        return new EmailBuilder(title, "İşletmeniz açık; aboneliğiniz değişmedi.")
+            .Paragraph($"Merhaba, {brandName} için gönderdiğiniz kapatma talebi işleme alınmadı.")
+            .Summary(EmailTone.Uyari, "Talep durumu", "Sonuçlanmadı")
+            .Note(message, TeamNote)
+            .Paragraph("İşletmeniz açık; aboneliğiniz değişmedi. İsterseniz OMVILA İşletme'den yeniden talep gönderebilirsiniz.")
+            .Button("Paneli aç", panel)
+            .Build(to, title, NotificationEvents.OwnerBrandClosureRejected);
     }
 
     // Kural: brif C5 (arşivden önceki uyarı); tasarım EpostaC5Arsiv

@@ -48,6 +48,17 @@ function Block({ block, fill }: { block: LegalBlock; fill: Fill }) {
       </ul>
     );
   }
+  if ('ol' in block) {
+    return (
+      <ol>
+        {block.ol.map((item) => (
+          <li key={item}>
+            <Text value={item} fill={fill} />
+          </li>
+        ))}
+      </ol>
+    );
+  }
   const columns = block.table.head.slice(1);
   return (
     <>
@@ -98,7 +109,7 @@ function Block({ block, fill }: { block: LegalBlock; fill: Fill }) {
 }
 
 /**
- * Yasal metin sayfası (Kvkk.png, KullanimKosullari.png ve mobil kopyaları): solda yapışkan "Bu sayfada" listesi, sağda
+ * Yasal metin sayfası (Kvkk.png, KullanimKosullari.png, HesapSilme.png ve mobil kopyaları): solda yapışkan "Bu sayfada" listesi, sağda
  * okuma sütunu; başlık, sürüm tarihi, giriş ve bölümler.
  */
 export function LegalDocument({ content, fill }: { content: LegalContent; fill: Fill }) {

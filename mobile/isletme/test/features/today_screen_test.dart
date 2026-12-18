@@ -184,6 +184,18 @@ void main() {
     expect((box.decoration as BoxDecoration).color, r.cizgiGuclu);
     expect(tester.widget<Text>(find.text('Randevu')).style?.color, r.zemin);
     expect(find.text('Derya Şahin'), findsOneWidget);
+    // Mağaza R2: ödemeye çağırmaz, bağlantı yok.
+    expect(
+      find.textContaining(
+        'Kontör ve abonelik salon panelinden yönetilir.',
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('ödemeyi tamamla', findRichText: true),
+      findsNothing,
+    );
   });
 
   testWidgets('etkin abonelikte şerit yok', (tester) async {

@@ -9,6 +9,7 @@ using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Platform.Contracts;
 using Omvila.Modules.Platform.Domain;
+using Omvila.Modules.Platform.Features.BrandClosure;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 using static Omvila.Modules.Platform.Features.AdminApprovals.AdminApprovalViews;
@@ -49,10 +50,10 @@ internal static class AdminApprovalEndpoints
 
     // Kural: sözleşme adminListApprovalQueue — SMS başlığı satırları yalnız platform.sms-senders.decide izninde (Finans'ta sayı 0, satır yok).
     private static async Task<IResult> QueueAsync(
-        string? type, HttpContext http, PaymentNoticeReview review, IPlatformSmsSenders senders, IPlatformBrandDirectory brands,
-        IAdminPermissionResolver permissions, CancellationToken ct)
+        string? type, HttpContext http, PaymentNoticeReview review, BrandClosures closures, IPlatformSmsSenders senders,
+        IPlatformBrandDirectory brands, IAdminPermissionResolver permissions, CancellationToken ct)
     {
-        if (type is not (null or "PaymentNotice" or "SmsSender"))
+        if (type is not (null or "PaymentNotice" or "SmsSender" or "BrandClosure"))
         {
             return Error.Validation("type", "invalid_format").ToProblem();
         }
@@ -61,18 +62,19 @@ internal static class AdminApprovalEndpoints
         var canDecide = role is not null && permissions.HasPermission(role, AdminPermissions.SmsSendersDecide);
         var notices = await review.QueueAsync(ct);
         var pendingSenders = canDecide ? await senders.ListPendingAsync(ct) : [];
-        var names = pendingSenders.Count == 0 ? [] : (await brands.ListAsync(ct)).ToDictionary(b => b.Id, b => b.Name);
+        var names = (await brands.ListAsync(ct)).ToDictionary(b => b.Id, b => b.Name);
+        // Kapatma talebi satırları yalnız platform.brands.manage izninde (R1, T-179).
+        var closureItems = role is not null && permissions.HasPermission(role, AdminPermissions.BrandsManage) ? await closures.QueueAsync(names, ct) : [];
         var senderItems = pendingSenders.Select(s => new AdminApprovalQueueItem(
             "SmsSender", s.SenderId, s.BrandId, names.GetValueOrDefault(s.BrandId) ?? string.Empty, s.SubmittedUtc, null,
             new QueuedSmsSender(s.RequestedName, s.CurrentEffectiveName, ETagVersion.Format(s.Version))));
-        var all = notices.Concat(senderItems).ToList();
+        var all = notices.Concat(senderItems).Concat(closureItems).ToList();
         var items = all
             .Where(i => type is null || string.Equals(i.Type, type, StringComparison.Ordinal))
             .OrderBy(i => i.SubmittedUtc).ThenBy(i => i.Id)
             .ToList();
-        // Kapatma talebi satırları (R1, T-179) kapatma talebi uçlarıyla birlikte eklenir; o zamana kadar sayı 0.
         return TypedResults.Ok(new AdminApprovalQueue(
-            notices.Count, pendingSenders.Count, 0, all.Count == 0 ? null : all.Min(i => i.SubmittedUtc), items));
+            notices.Count, pendingSenders.Count, closureItems.Count, all.Count == 0 ? null : all.Min(i => i.SubmittedUtc), items));
     }
 
     private static async Task<IResult> GetAsync(Guid noticeId, HttpContext http, PaymentNoticeReview review, IAuditLog audit, CancellationToken ct)

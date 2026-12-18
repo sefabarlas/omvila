@@ -368,6 +368,8 @@ jobs:
         run: python3 scripts/check_forbidden_names.py
       - name: Yasal metin sürümleri
         run: python3 scripts/check_legal_versions.py
+      - name: Ekran envanteri betikle uyumlu
+        run: python3 scripts/gen_inventory.py --check
 
   # İzleme yapılandırması (ADR-0012, docs/mimari/izleme.md): uyarı kuralı sınamaları ve Collector/Loki doğrulaması.
   izleme:

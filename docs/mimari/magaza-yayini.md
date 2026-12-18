@@ -31,8 +31,8 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Derleme ayarları (`--dart-define`) | (a) | § 7 |
 | İnceleme ekibinin girişi (telefon + kod) | (a) | #543; açmak (b): § 5.1 |
 | OMVILA İşletme'de hesap silme | (k) | § 8 R1: Apple 5.1.1(v) |
-| İşletme uygulamasında kontör ve abonelik satın alma | (k) | § 8 R2: Apple 3.1.1, Play ödeme politikası |
-| Play hesap silme bağlantısı (web) | (a) tasarımla | § 8 R3 |
+| İşletme uygulamasında kontör ve abonelik satın alma | (c) | § 8 R2: karar 17 Aralık 2026; satın alma akışları uygulamadan kaldırıldı |
+| Play hesap silme bağlantısı (web) | (a) | § 8 R3: `https://omvila.com.tr/yasal/hesap-silme/` (tanıtım sitesi; açılışa kadar test sunucusunda) |
 | Play öne çıkan görsel (1024 × 500) | (c) | § 6; `design/ekranlar/bildirim-dagitim/PlayOneCikan*.png`, yükleme (b) |
 | D-U-N-S, Play kurumsal hesap, Play kayıtları | (b) | § 2.1; şirket tescilini bekler |
 | Play App Signing parmak izinin sunucuya girilmesi | (b) | § 2.1 adım 6 |
@@ -205,7 +205,8 @@ Kamera (QR okuma) ve takvim (takvime ekle) izinleri veri toplamaz; görüntü ve
 |---|---|
 | Uygulama gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | Evet |
 | Toplanan tüm veriler aktarım sırasında şifreleniyor mu? | Evet |
-| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sağlıyor musunuz? | Müşteri: evet (uygulamada Profil › Hesabı sil; web bağlantısı § 8 R3). İşletme: § 8 R1 kararına bağlı |
+| Kullanıcıların verilerinin silinmesini isteyebileceği bir yol sağlıyor musunuz? | Evet. Müşteri: uygulamada Profil › İzinlerim (KVKK) › Hesabımı ve verilerimi sil. İşletme: Menü › Hesap › Hesabı sil (§ 8 R1) |
+| Hesap silme URL'si | `https://omvila.com.tr/yasal/hesap-silme/` (iki uygulama için aynı; uygulamadaki adımlar, `info@omvila.com.tr` ile başvuru, silinen ve saklanan veriler, § 8 R3) |
 | Paylaşılan veri | Yok (FCM, SMS ve e-posta sağlayıcıları hizmet sağlayıcıdır) |
 
 Toplanan türler (hepsi "toplanıyor", "isteğe bağlı değil" yalnız telefon ve kimlik; amaç "Uygulama işlevselliği" ve "Hesap yönetimi"; geçici işleme değil):
@@ -279,7 +280,9 @@ This signs in as the owner of a demo salon with fictitious customers and appoint
 
 Payments: the app does not process any payment. "Tamamla ve ödeme al" only records a payment the salon
 took in person (cash, the salon's own card terminal, bank transfer).
-<R2 kararına göre kontör ve abonelik cümlesi>
+In-app purchases: none. The app sells nothing: SMS credits and the OMVILA subscription are managed only in
+the salon's web panel. The app shows the credit balance, plan, subscription status and invoices as
+information only, and has no button or link that leads to an external payment method.
 Account deletion: Menü > Hesabı sil (confirmed with a one-time code). For staff accounts the account is
 deleted at once: access to the salon ends, sign-in data is erased and all sessions close. The demo account
 is a business owner: for owners the same screen sends a request to close the business, which our team
@@ -343,11 +346,12 @@ Değerler iki iş akışında tek betikten gelir (#535): [`scripts/mobil-dart-de
 | `API_URL` | ikisi | `https://api.test.omvila.com.tr` | `https://api.omvila.com.tr` |
 | `BOOKING_URL` | müşteri | `https://r.test.omvila.com.tr` | `https://r.omvila.com.tr` |
 | `PANEL_URL` | işletme | `https://salon.test.omvila.com.tr` | `https://salon.omvila.com.tr` |
-| `PRIVACY_NOTICE_URL` | müşteri | `https://omvila.com.tr/yasal/kvkk/` | aynı |
+| `PRIVACY_NOTICE_URL` | ikisi (müşteri Giriş ve Profil, işletme Ayarlar › Yasal; R4) | `https://omvila.com.tr/yasal/kvkk/` | aynı |
+| `TERMS_OF_USE_URL` | işletme (Kayıt: kullanım koşulları) | `https://omvila.com.tr/yasal/kullanim-kosullari/` | aynı |
 | `SUPPORT_EMAIL` | müşteri (Yardım ve iletişim) | depo değişkeni `OMVILA_SUPPORT_EMAIL`; boşsa uyarı | aynı; boşsa derleme durur |
 | `APP_VERSION` | ikisi (cihaz kaydı) | `pubspec.yaml` sürümü | aynı |
 
-Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` ve `PRIVACY_NOTICE_URL` okumaz; verilmesi zararsızdı, artık verilmez.
+Bulgular (#535 ile düzeltildi): `SUPPORT_EMAIL` hiçbir derlemede verilmiyordu, bu yüzden TestFlight'taki müşteri uygulamasının Yardım sayfasında "E-posta gönder" yoktu. `APP_VERSION` verilmiyordu, cihaz kaydına her zaman `0.1.0` gidiyordu. Android derlemesi yalnız test ortamına bağlanabiliyordu. İşletme uygulaması `BOOKING_URL` okumaz; verilmesi zararsızdı, artık verilmez. `PRIVACY_NOTICE_URL` R4 ile işletme uygulamasına da verilir. İşletme uygulamasının Kayıt ekranındaki iki adres önceden kodda sabitti; artık `TERMS_OF_USE_URL` ve `PRIVACY_NOTICE_URL`'den gelir (yoksa metin bağlantısız).
 
 Sürüm: iki uygulama `1.0.0` (mağazaya ilk gönderim; yapı numarasını CI verir). Sonraki sürümlerde küçük düzeltme yaması, yeni özellik ara sürümü artırır.
 
@@ -369,10 +373,10 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 
 | # | Konu | Neden önemli | Öneri |
 |---|---|---|---|
-| R1 | **OMVILA İşletme'de hesap silme** | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de ister | Yön ürün sahibince onaylandı (17 Aralık 2026): Menü › Hesap › "Hesabı sil", doğrulama koduyla; personelde silme, sahipte işletmeyi kapatma talebi. Uygulanıyor (T-179): personel `manageDeleteAccount`; sahip `manageRequestBrandClosure`. Sahip talebinin platform tarafı (onay kuyruğunda "Kapatma talebi", onaylanınca abonelik iptali) öneridir, ürün sahibi onayı bekliyor. Tasarım `design/ekranlar/isletme-uygulamasi/HesapSil*`, `IsletmeKapat*` |
-| R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir) | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Mağaza derlemelerinde satın alma akışlarını (Kontör al, Havale bildir) kaldırıp yalnız bilgi göstermek: bakiye, plan, abonelik durumu ve bağlantısız "Kontör ve abonelik salon panelinden yönetilir." metni. Dışarıdaki ödeme yoluna giden buton veya bağlantı olmaz. Ürün kararı ve tasarım gerekir |
-| R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/`: iki uygulamada silme adımları ve e-posta ile başvuru. Önce tasarım (tanıtım sitesi tuvali) |
-| R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Menü › Ayarlar'a "Aydınlatma metni" satırı (`PRIVACY_NOTICE_URL`); tasarım gerekir |
+| R1 | **OMVILA İşletme'de hesap silme** | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de ister | Yön ürün sahibince onaylandı (17 Aralık 2026): Menü › Hesap › "Hesabı sil", doğrulama koduyla; personelde silme, sahipte işletmeyi kapatma talebi. Uygulanıyor (T-179): personel `manageDeleteAccount`; sahip `manageRequestBrandClosure`. Sahip talebinin platform tarafı (onay kuyruğunda "Kapatma talebi", onaylanınca abonelik iptali) de ürün sahibince onaylandı (17 Aralık 2026). Tasarım `design/ekranlar/isletme-uygulamasi/HesapSil*`, `IsletmeKapat*` |
+| R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir). **Karar verildi (17 Aralık 2026), uygulandı** | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Ürün sahibi öneriyi onayladı ([KARAR-GUNLUGU](../urun/KARAR-GUNLUGU.md)). İşletme'de "Kontör al", "Havaleyi bildir", OMVILA havale bilgisi ve ödemeye çağıran metin kaldırıldı; kontör bakiyesi, plan, abonelik durumu ve faturalar yalnız bilgi olarak kalır, yerine bağlantısız "Kontör ve abonelik salon panelinden yönetilir." yazar. Mağaza ve APK derlemesi ayrı değil, davranış her derlemede aynı. Kalan: `owner.payment_notice_not_found` push metni ("yeniden bildirin") İşletme'ye de gider; nötr metne çevrilmesi ayrı iştir. Menü › Salon paneli alt sayfası (Paneli aç) ödeme için değil, webde kalan işler (S-31) içindir |
+| R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Yapıldı (17 Aralık 2026): tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/` (HesapSilme.png): iki uygulamada silme adımları, `info@omvila.com.tr` ile başvuru (telefon numarasıyla doğrulama), silinen ve saklanan veriler. Sayfa robots.txt'de kapalı ama erişilebilir. Açılış `omvila.com.tr`'yi Yakında'dan siteye çevirmeden Play formuna girilmez; hukuk teyidi H-08. İşletme akışı R1'le değişirse metin de değişir |
+| R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Çözüldü: Menü › Ayarlar › Yasal'da "Aydınlatma metni" satırı `PRIVACY_NOTICE_URL` adresini dış tarayıcıda açar (değer yoksa gizli); betik işletme derlemelerine de verir. Tasarım: Ayarlar, AyarlarKoyu |
 | R5 | **İnceleme girişi** | § 5.1 | #543 (onaylandı, 16 Aralık 2026) |
 | R6 | Müşteri uygulamasının `Info.plist`'inde `NSContactsUsageDescription` ("Takvime eklerken konum önerileri için kullanılır.") | Uygulama kişilere erişmiyor; incelemeci izin metnini sorgulayabilir | Hangi eklentinin istediği doğrulanıp gerekmiyorsa kaldırılır |
 | R7 | ~~İşletme mağaza görseli 2'nin alt metni~~ | § 6 | Kapandı (17 Aralık 2026): "Personelin gününü görün, boş saate randevu ekleyin."; tuval ve `MagazaIsletme.png` güncellendi |
