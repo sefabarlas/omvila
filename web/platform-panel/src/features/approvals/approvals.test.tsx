@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { sessionFixture } from '@/test/fake-api';
 import type { FakeApiOptions } from '@/test/fake-api';
-import { noticeIds, senderId, txIds } from '@/test/fake-platform';
+import { closureIds, noticeIds, senderId, txIds } from '@/test/fake-platform';
 import type { PlatformFakeOptions } from '@/test/fake-platform';
 import { renderApp } from '@/test/render-app';
 
@@ -125,6 +125,134 @@ describe('onay kuyrukları', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: 'Bu sayfayı görme yetkiniz yok' }),
     ).toBeTruthy();
+  });
+});
+
+// Kural: platform-paneli/POnayKapatma, POnayKapatmaBos, POnayKapatmaOnayla, POnayKapatmaReddet (R1, T-179): kapatma
+// talepleri yalnız platform.brands.manage izninde (Yönetici) görünür; "Kapatmayı onayla" onay penceresinden sonra
+// adminCompleteBrandClosure, "Reddet" zorunlu nedenle adminRejectBrandClosure (If-Match); e-posta yoksa uyarı.
+describe('kapatma talebi', () => {
+  const admin = { session: sessionFixture('PlatformAdmin') };
+
+  it('Destek rolü sekmeyi görmez; adres elle yazılsa da havale sekmesi açılır', async () => {
+    open('/onay?sekme=kapatma');
+    await screen.findByRole('list', { name: 'Bekleyen kayıtlar' });
+    expect(screen.queryByRole('tab', { name: /Kapatma talebi/ })).toBeNull();
+    expect(screen.getByText('3 bekleyen · en eskisi 2 gün')).toBeTruthy();
+    expect(
+      screen.getByRole('tab', { name: /Havale bildirimi/ }).getAttribute('aria-selected'),
+    ).toBe('true');
+  });
+
+  it('Yönetici sekmeyi, sayıyı ve talepleri görür; e-posta yoksa uyarı', async () => {
+    open('/onay?sekme=kapatma', {}, admin);
+    const list = await screen.findByRole('list', { name: 'Bekleyen kayıtlar' });
+    expect(screen.getByText('5 bekleyen · en eskisi 2 gün')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: /Kapatma talebi/ }).textContent).toContain('2');
+    const [defne = list, can = list] = within(list).getAllByRole('listitem');
+    expect(within(defne).getByText('· İşletmeyi kapatma talebi')).toBeTruthy();
+    expect(
+      within(defne).getByText(
+        'Defne Kaya · abonelik Aktif · bilgi iletisim@kuafordefne.com.tr adresine gider · 2 gündür bekliyor',
+      ),
+    ).toBeTruthy();
+    expect(within(defne).queryByText('E-posta yok:')).toBeNull();
+    expect(within(can).getByText('Can Yücel · abonelik Salt okunur · bugün geldi')).toBeTruthy();
+    expect(within(can).getByText('E-posta yok:')).toBeTruthy();
+    expect(
+      within(can).getByText(
+        'işletmenin e-postası kayıtlı değil; kararı sahibe telefonla bildirin.',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('"Kapatmayı onayla" pencereyle sorar, onayda kapatır (If-Match)', async () => {
+    const { calls } = open('/onay?sekme=kapatma', {}, admin);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Kuaför Defne işletmesini kapat' }),
+    );
+    const dialog = await screen.findByRole('dialog', { name: 'İşletmeyi kapat' });
+    expect(within(dialog).getByText('Kuaför Defne · Defne Kaya')).toBeTruthy();
+    expect(
+      within(dialog).getByText(
+        'Abonelik hemen iptal olur; panel ve İşletme uygulaması salt okunur kalır.',
+      ),
+    ).toBeTruthy();
+    expect(
+      within(dialog).getByText(
+        'Sahibe iletisim@kuafordefne.com.tr adresine “işletmeniz kapatıldı” e-postası gider.',
+      ),
+    ).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Vazgeç' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(
+      calls[`/api/v1/admin/brand-closure-requests/${closureIds.defne}/complete`],
+    ).toBeUndefined();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Kuaför Defne işletmesini kapat' }));
+    const again = await screen.findByRole('dialog', { name: 'İşletmeyi kapat' });
+    await userEvent.click(within(again).getByRole('button', { name: 'Kapatmayı onayla' }));
+    expect(await screen.findByText('İşletme kapatıldı')).toBeTruthy();
+    expect(
+      calls[`POST /api/v1/admin/brand-closure-requests/${closureIds.defne}/complete If-Match`]?.[0],
+    ).toBe('W/"7101"');
+    // Kuyruk tazelenir; kapatılan talep düşer.
+    expect(await screen.findByText('4 bekleyen · en eskisi 2 gün')).toBeTruthy();
+    expect(screen.queryByText(/Defne Kaya · abonelik/)).toBeNull();
+  });
+
+  it('e-posta yoksa pencere telefonla bildirmeyi söyler', async () => {
+    open('/onay?sekme=kapatma', {}, admin);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Berber Can işletmesini kapat' }),
+    );
+    const dialog = await screen.findByRole('dialog', { name: 'İşletmeyi kapat' });
+    expect(
+      within(dialog).getByText(
+        'İşletmenin e-postası kayıtlı değil; kararı sahibe telefonla bildirin.',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('ret nedeni zorunlu; nedenle reddeder (If-Match)', async () => {
+    const { calls } = open('/onay?sekme=kapatma', {}, admin);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Kuaför Defne kapatma talebini reddet' }),
+    );
+    const dialog = await screen.findByRole('dialog', { name: 'Kapatma talebini reddet' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Talebi reddet' }));
+    expect(await within(dialog).findByText('Nedeni en az 3 harfle yazın.')).toBeTruthy();
+    await userEvent.type(
+      within(dialog).getByLabelText('Neden'),
+      'İşletme sahibi telefonla vazgeçtiğini bildirdi.',
+    );
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Talebi reddet' }));
+    expect(await screen.findByText('Kapatma talebi reddedildi')).toBeTruthy();
+    expect(calls[`/api/v1/admin/brand-closure-requests/${closureIds.defne}/reject`]?.[0]).toEqual({
+      message: 'İşletme sahibi telefonla vazgeçtiğini bildirdi.',
+    });
+    expect(
+      calls[`POST /api/v1/admin/brand-closure-requests/${closureIds.defne}/reject If-Match`]?.[0],
+    ).toBe('W/"7101"');
+  });
+
+  it('başkası karar verdiyse (409) pencerede yazar', async () => {
+    open('/onay?sekme=kapatma', { closureError: 'invalid_state_transition' }, admin);
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Kuaför Defne işletmesini kapat' }),
+    );
+    const dialog = await screen.findByRole('dialog', { name: 'İşletmeyi kapat' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Kapatmayı onayla' }));
+    expect(await within(dialog).findByText(/Bu kayıt zaten sonuçlandı\./)).toBeTruthy();
+  });
+
+  it('bekleyen kapatma talebi yoksa sekmenin boş hâli (POnayKapatmaBos)', async () => {
+    open('/onay?sekme=kapatma', { noClosures: true }, admin);
+    expect(
+      await screen.findByRole('heading', { name: 'Bekleyen kapatma talebi yok' }),
+    ).toBeTruthy();
+    // Ortak Tabs 0 sayısını yazmaz (sahte sayı yok).
+    expect(screen.getByRole('tab', { name: /Kapatma talebi/ }).textContent).toBe('Kapatma talebi');
   });
 });
 
