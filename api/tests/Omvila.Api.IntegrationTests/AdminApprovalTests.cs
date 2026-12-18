@@ -288,6 +288,8 @@ public sealed class AdminApprovalTests(PostgresFixture db) : IAsyncLifetime
         var queue = (await _api.GetAsync("/api/v1/admin/approval-queue?type=SmsSender", support)).Body;
         queue.GetProperty("smsSenderCount").GetInt32().ShouldBe(2);
         var rows = queue.GetProperty("items").EnumerateArray().ToList();
+        queue.GetProperty("brandClosureCount").GetInt32().ShouldBe(0);
+        rows[0].GetProperty("brandClosure").ValueKind.ShouldBe(System.Text.Json.JsonValueKind.Null, "sözleşmede zorunlu, SMS başlığı satırında null");
         rows.Select(r => r.GetProperty("smsSender").GetProperty("requestedName").GetString()).ShouldBe(["KUAFORDEFNE", "BERBERKAAN"]);
         rows[0].GetProperty("smsSender").GetProperty("currentEffectiveName").GetString().ShouldBe("OMVILA");
         rows[0].GetProperty("id").GetString().ShouldBe(_defneBrand);

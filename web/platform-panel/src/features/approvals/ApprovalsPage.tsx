@@ -10,11 +10,13 @@ import { useSession } from '@/app/session';
 import { Page } from '@/shared/Page';
 import { QueryState } from '@/shared/QueryState';
 import { approvalQueueQuery, useApproveSender, useMatchNotice } from './api';
-import type { ApprovalItem, ApprovalQueue, QueueNotice, QueueSender } from './api';
+import type { ApprovalItem, ApprovalQueue, QueueClosure, QueueNotice, QueueSender } from './api';
 import styles from './Approvals.module.css';
+import { CompleteClosureModal, RejectClosureModal } from './ClosureModals';
 import { decisionError } from './decision-error';
 import {
   checkReason,
+  closureDetails,
   expectedAmountText,
   noticeHeadline,
   waitingDays,
@@ -22,17 +24,18 @@ import {
 } from './labels';
 import { RejectSenderModal } from './RejectSenderModal';
 
-export type ApprovalTab = 'havale' | 'sms';
+export type ApprovalTab = 'havale' | 'sms' | 'kapatma';
 
 /**
- * platform-paneli/POnay ve POnayBos: bekleyen havale bildirimleri ve SMS gönderen adı başvuruları (en eski üstte).
- * "Kod tutuyor" adayı olan bildirim listeden eşleştirilir; diğerleri "İncele" ile POnayDetay'da karara bağlanır.
+ * platform-paneli/POnay ve POnayBos: bekleyen havale bildirimleri, SMS gönderen adı başvuruları ve işletmeyi kapatma
+ * talepleri (en eski üstte). "Kod tutuyor" adayı olan bildirim listeden eşleştirilir; diğerleri "İncele" ile
+ * POnayDetay'da karara bağlanır. Kapatma talebi (POnayKapatma, R1) yalnız platform.brands.manage izninde görünür.
  */
 export function ApprovalsPage({ tab }: { tab: ApprovalTab | undefined }) {
   const query = useQuery(approvalQueueQuery(useApi()));
   const now = useNow();
   const queue = query.data;
-  const total = queue ? queue.paymentNoticeCount + queue.smsSenderCount : 0;
+  const total = queue ? pendingTotal(queue) : 0;
   const context = !queue
     ? undefined
     : total === 0
@@ -54,11 +57,23 @@ export function ApprovalsPage({ tab }: { tab: ApprovalTab | undefined }) {
   );
 }
 
+/** Bekleyen toplamı; kapatma talebi sayısı izin yoksa API'de 0'dır. */
+function pendingTotal(queue: ApprovalQueue): number {
+  return queue.paymentNoticeCount + queue.smsSenderCount + queue.brandClosureCount;
+}
+
+const emptyTabTitles: Record<ApprovalTab, string> = {
+  havale: 'Bekleyen havale bildirimi yok',
+  sms: 'Bekleyen SMS başlığı yok',
+  kapatma: 'Bekleyen kapatma talebi yok',
+};
+
 function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefined }) {
   const navigate = useNavigate();
   const { can } = useSession();
   const canDecideSenders = can('platform.sms-senders.decide');
-  if (queue.paymentNoticeCount + queue.smsSenderCount === 0) {
+  const canDecideClosures = can('platform.brands.manage');
+  if (pendingTotal(queue) === 0) {
     return (
       <div className={styles.emptyCard}>
         <EmptyState
@@ -78,16 +93,31 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
     );
   }
 
-  // Varsayılan sekme: havale bildirimi varsa o, yoksa SMS başlığı.
-  const active: ApprovalTab =
-    tab ?? (queue.paymentNoticeCount === 0 && canDecideSenders ? 'sms' : 'havale');
-  const items = queue.items.filter((item) =>
-    active === 'sms' ? item.type === 'SmsSender' : item.type === 'PaymentNotice',
-  );
+  // Varsayılan sekme: havale bildirimi varsa o, yoksa bekleyeni olan ilk sekme. İzni olmayan sekme adres elle
+  // yazılsa da açılmaz.
+  const allowed: Record<ApprovalTab, boolean> = {
+    havale: true,
+    sms: canDecideSenders,
+    kapatma: canDecideClosures,
+  };
+  const fallback: ApprovalTab =
+    queue.paymentNoticeCount === 0 && canDecideSenders && queue.smsSenderCount > 0
+      ? 'sms'
+      : queue.paymentNoticeCount === 0 && canDecideClosures && queue.brandClosureCount > 0
+        ? 'kapatma'
+        : queue.paymentNoticeCount === 0 && canDecideSenders
+          ? 'sms'
+          : 'havale';
+  const active: ApprovalTab = tab && allowed[tab] ? tab : fallback;
+  const itemType = { havale: 'PaymentNotice', sms: 'SmsSender', kapatma: 'BrandClosure' }[active];
+  const items = queue.items.filter((item) => item.type === itemType);
   const tabs = [
     { value: 'havale', label: 'Havale bildirimi', count: queue.paymentNoticeCount },
     ...(canDecideSenders
       ? [{ value: 'sms', label: 'SMS başlığı', count: queue.smsSenderCount }]
+      : []),
+    ...(canDecideClosures
+      ? [{ value: 'kapatma', label: 'Kapatma talebi', count: queue.brandClosureCount }]
       : []),
   ];
 
@@ -99,7 +129,10 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
         items={tabs}
         value={active}
         onChange={(next) =>
-          void navigate({ to: '/onay', search: next === 'havale' ? {} : { sekme: 'sms' } })
+          void navigate({
+            to: '/onay',
+            search: next === 'sms' || next === 'kapatma' ? { sekme: next } : {},
+          })
         }
       />
       <div role="tabpanel" id={`onay-panel-${active}`} aria-labelledby={`onay-tab-${active}`}>
@@ -107,10 +140,12 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
           <div className={styles.emptyCard}>
             <EmptyState
               icon={<Check size={22} />}
-              title={
-                active === 'sms' ? 'Bekleyen SMS başlığı yok' : 'Bekleyen havale bildirimi yok'
+              title={emptyTabTitles[active]}
+              description={
+                active === 'kapatma'
+                  ? 'İşletme sahibi İşletme uygulamasında “Hesabı sil” ile talep gönderdiğinde burada sıraya girer.'
+                  : 'Yeni talep geldiğinde burada sıraya girer.'
               }
-              description="Yeni talep geldiğinde burada sıraya girer."
             />
           </div>
         ) : (
@@ -120,15 +155,25 @@ function Queue({ queue, tab }: { queue: ApprovalQueue; tab: ApprovalTab | undefi
                 <NoticeItem key={item.id} item={item} notice={item.paymentNotice} />
               ) : item.smsSender ? (
                 <SenderItem key={item.id} item={item} sender={item.smsSender} />
+              ) : item.brandClosure ? (
+                <ClosureItem key={item.id} item={item} closure={item.brandClosure} />
               ) : null,
             )}
           </ul>
         )}
       </div>
-      <p className={styles.note}>
-        Eşleşen havale aboneliği ya da kontörü hemen açar ve markaya bildirim gider. Müşteri
-        kaporaları buraya düşmez; onları salon kendisi işaretler.
-      </p>
+      {active === 'kapatma' ? (
+        <p className={styles.note}>
+          Onaylanan talepte abonelik hemen iptal olur: panel ve İşletme uygulaması salt okunur
+          kalır, online rezervasyon ve SMS kapanır, süre dolunca marka arşivlenir. Kapatma
+          taleplerini yalnız Yönetici rolü görür.
+        </p>
+      ) : (
+        <p className={styles.note}>
+          Eşleşen havale aboneliği ya da kontörü hemen açar ve markaya bildirim gider. Müşteri
+          kaporaları buraya düşmez; onları salon kendisi işaretler.
+        </p>
+      )}
     </div>
   );
 }
@@ -304,6 +349,70 @@ function SenderItem({ item, sender }: { item: ApprovalItem; sender: QueueSender 
           onClose={() => {
             setRejecting(false);
           }}
+        />
+      ) : null}
+    </li>
+  );
+}
+
+function ClosureItem({ item, closure }: { item: ApprovalItem; closure: QueueClosure }) {
+  const now = useNow();
+  const [dialog, setDialog] = useState<'complete' | 'reject' | null>(null);
+  const close = () => {
+    setDialog(null);
+  };
+
+  return (
+    <li className={styles.item}>
+      <div className={styles.row}>
+        <Avatar name={item.brandName} size="sm" />
+        <div className={styles.body}>
+          <p className={styles.title}>
+            {item.brandName} <span>· İşletmeyi kapatma talebi</span>
+          </p>
+          <span>{closureDetails(closure, item.submittedUtc, now)}</span>
+        </div>
+        <div className={styles.actions}>
+          <Button
+            size="sm"
+            onClick={() => {
+              setDialog('reject');
+            }}
+            aria-label={`${item.brandName} kapatma talebini reddet`}
+          >
+            Reddet
+          </Button>
+          <Button
+            size="sm"
+            variant="danger"
+            onClick={() => {
+              setDialog('complete');
+            }}
+            aria-label={`${item.brandName} işletmesini kapat`}
+          >
+            Kapatmayı onayla
+          </Button>
+        </div>
+      </div>
+      {closure.notifyEmail ? null : (
+        <Banner tone="uyari" title="E-posta yok:">
+          işletmenin e-postası kayıtlı değil; kararı sahibe telefonla bildirin.
+        </Banner>
+      )}
+      {dialog === 'complete' ? (
+        <CompleteClosureModal
+          brandName={item.brandName}
+          requestId={item.id}
+          closure={closure}
+          onClose={close}
+        />
+      ) : null}
+      {dialog === 'reject' ? (
+        <RejectClosureModal
+          brandName={item.brandName}
+          requestId={item.id}
+          closure={closure}
+          onClose={close}
         />
       ) : null}
     </li>

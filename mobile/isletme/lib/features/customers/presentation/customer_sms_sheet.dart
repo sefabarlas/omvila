@@ -214,8 +214,8 @@ class _SmsState extends ConsumerState<CustomerSmsSheet> {
               padding: const EdgeInsets.only(top: OmvilaBosluk.bosluk2),
               child: Text(
                 _error ??
-                    'Kontör yetmiyor. Menü › Ayarlar › Bildirimler ve SMS '
-                        'bölümünden kontör alın.',
+                    'Kontör yetmiyor. Kontör ve abonelik salon panelinden '
+                        'yönetilir.',
                 style: OmvilaYazi.ikincil.copyWith(color: r.hata),
               ),
             ),

@@ -9,15 +9,14 @@ import 'package:omvila_isletme/features/owner/data/loyalty_repository.dart';
 import 'package:omvila_isletme/features/owner/data/owner_settings_repository.dart';
 import 'package:omvila_isletme/features/owner/data/reports_repository.dart';
 import 'package:omvila_isletme/features/owner/data/subscription_repository.dart';
-import 'package:omvila_isletme/features/owner/presentation/credit_sheets.dart';
 import 'package:omvila_isletme/features/owner/presentation/customer_notifications_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/loyalty_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/panel_sheet.dart';
 import 'package:omvila_isletme/features/owner/presentation/reports_screen.dart';
+import 'package:omvila_isletme/features/owner/presentation/sender_sheet.dart';
 import 'package:omvila_isletme/features/owner/presentation/sms_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/staff_permissions_screen.dart';
 import 'package:omvila_isletme/features/owner/presentation/subscription_screen.dart';
-import 'package:omvila_isletme/features/owner/presentation/transfer_widgets.dart';
 import 'package:omvila_isletme/features/setup/data/services_repository.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -28,8 +27,7 @@ import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
 
 // Kural: dilim-10 Parça 3 — Sadakat, PanelGerekli, PersonelYetkileri,
-// BildirimAyarlariMarka, Kontor, KontorAl, KontorAlHavale, GonderenAdi,
-// HavaleBildir, Abonelik açık/koyu ve 1.3× yazı
+// BildirimAyarlariMarka, Kontor, GonderenAdi, Abonelik açık/koyu ve 1.3× yazı
 // ölçeğinde golden (design/ekranlar/isletme-uygulamasi/ ile karşılaştırma).
 void main() {
   final clock = FixedClock.parse('2026-11-25T09:10:00Z');
@@ -127,47 +125,10 @@ void main() {
   );
 
   screenGoldenTest(
-    'Kontör al',
-    fileName: 'kontor_al',
-    overrides: [
-      ...base(),
-      creditPackagesProvider.overrideWith(
-        (ref) => [
-          for (final j in creditPackagesJson()['items']! as List)
-            CreditPackage.fromJson(j as Map<String, Object?>),
-        ],
-      ),
-    ],
-    builder: (context) => sheet(context, const CreditSheet()),
-  );
-
-  screenGoldenTest(
-    'Kontör al: havale bilgisi',
-    fileName: 'kontor_al_havale',
-    overrides: base(),
-    builder: (context) => sheet(
-      context,
-      CreditSheet(
-        initial: CreditPurchaseInstructions.fromJson(creditInstructionsJson()),
-      ),
-    ),
-  );
-
-  screenGoldenTest(
     'Gönderen adı başvurusu',
     fileName: 'gonderen_adi',
     overrides: base(),
     builder: (context) => sheet(context, const SenderSheet()),
-  );
-
-  screenGoldenTest(
-    'Havaleyi bildir',
-    fileName: 'havale_bildir',
-    overrides: base(),
-    builder: (context) => sheet(
-      context,
-      const TransferNoticeSheet(purpose: PaymentNoticePurpose.subscription),
-    ),
   );
 
   screenGoldenTest(

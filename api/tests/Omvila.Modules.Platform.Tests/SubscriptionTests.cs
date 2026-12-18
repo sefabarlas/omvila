@@ -241,6 +241,26 @@ public sealed class SubscriptionTests
         ReadOnly().ArchivesOn(30).ShouldBeNull();
     }
 
+    // Kural: durum-makinesi.md § 8 (kapatma talebi onaylandı → Cancelled; R1, T-179)
+    [Fact]
+    public void CloseOnRequest_FromEveryOpenStatus_CancelsAtOnce_CancelledStaysUnchanged()
+    {
+        var pastDue = Trial();
+        pastDue.MarkPastDue(TrialEnd);
+        var today = SignupDay.PlusDays(3);
+        foreach (var subscription in new[] { Trial(), Active(SignupDay), pastDue, ReadOnly() })
+        {
+            subscription.CloseOnRequest(today, Now).ShouldBeTrue();
+            subscription.Status.ShouldBe(SubscriptionStatus.Cancelled);
+            subscription.ArchivesOn(30).ShouldBe(today.PlusDays(30));
+        }
+
+        var cancelled = Cancelled();
+        var archivesOn = cancelled.ArchivesOn(30);
+        cancelled.CloseOnRequest(today, Now).ShouldBeFalse();
+        cancelled.ArchivesOn(30).ShouldBe(archivesOn);
+    }
+
     [Fact]
     public void BillingCalendar_YearlyPeriodEndsDayBeforeAnniversary() =>
         BillingCalendar.PeriodEnd(new LocalDate(2026, 12, 9), BillingCycle.Yearly).ShouldBe(new LocalDate(2027, 12, 8));

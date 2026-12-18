@@ -47,6 +47,7 @@ public static class IdentityModule
         services.AddSingleton<OtpHasher>();
         services.AddScoped<OtpBudget>();
         services.AddScoped<OtpService>();
+        services.AddScoped<IOwnAccountCodes, OwnAccountCodes>();
         services.AddScoped<TrustedDeviceService>();
         services.AddSingleton<SignupTokenService>();
         services.AddScoped<ManageSignInService>();
@@ -93,6 +94,7 @@ public static class IdentityModule
         PublicOtpEndpoints.Map(app);
         Features.MeAuth.MeAuthEndpoints.Map(app);
         Features.MeAuth.MeAccountDeletionEndpoints.Map(app);
+        ManageAccountDeletionEndpoints.Map(app);
         Features.Users.UserEndpoints.Map(app);
         Features.AdminAuth.AdminAuthEndpoints.Map(app);
         return app;

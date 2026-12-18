@@ -11,6 +11,8 @@ abstract class _$AdminApprovalQueueCWProxy {
 
   AdminApprovalQueue smsSenderCount(int smsSenderCount);
 
+  AdminApprovalQueue brandClosureCount(int brandClosureCount);
+
   AdminApprovalQueue oldestSubmittedUtc(DateTime? oldestSubmittedUtc);
 
   AdminApprovalQueue items(List<AdminApprovalQueueItem> items);
@@ -26,6 +28,7 @@ abstract class _$AdminApprovalQueueCWProxy {
   AdminApprovalQueue call({
     int paymentNoticeCount,
     int smsSenderCount,
+    int brandClosureCount,
     DateTime? oldestSubmittedUtc,
     List<AdminApprovalQueueItem> items,
   });
@@ -47,6 +50,10 @@ class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
       call(smsSenderCount: smsSenderCount);
 
   @override
+  AdminApprovalQueue brandClosureCount(int brandClosureCount) =>
+      call(brandClosureCount: brandClosureCount);
+
+  @override
   AdminApprovalQueue oldestSubmittedUtc(DateTime? oldestSubmittedUtc) =>
       call(oldestSubmittedUtc: oldestSubmittedUtc);
 
@@ -66,6 +73,7 @@ class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
   AdminApprovalQueue call({
     Object? paymentNoticeCount = const $CopyWithPlaceholder(),
     Object? smsSenderCount = const $CopyWithPlaceholder(),
+    Object? brandClosureCount = const $CopyWithPlaceholder(),
     Object? oldestSubmittedUtc = const $CopyWithPlaceholder(),
     Object? items = const $CopyWithPlaceholder(),
   }) {
@@ -82,6 +90,12 @@ class _$AdminApprovalQueueCWProxyImpl implements _$AdminApprovalQueueCWProxy {
           ? _value.smsSenderCount
           // ignore: cast_nullable_to_non_nullable
           : smsSenderCount as int,
+      brandClosureCount:
+          brandClosureCount == const $CopyWithPlaceholder() ||
+              brandClosureCount == null
+          ? _value.brandClosureCount
+          // ignore: cast_nullable_to_non_nullable
+          : brandClosureCount as int,
       oldestSubmittedUtc: oldestSubmittedUtc == const $CopyWithPlaceholder()
           ? _value.oldestSubmittedUtc
           // ignore: cast_nullable_to_non_nullable
@@ -113,6 +127,7 @@ AdminApprovalQueue _$AdminApprovalQueueFromJson(Map<String, dynamic> json) =>
         requiredKeys: const [
           'paymentNoticeCount',
           'smsSenderCount',
+          'brandClosureCount',
           'oldestSubmittedUtc',
           'items',
         ],
@@ -124,6 +139,10 @@ AdminApprovalQueue _$AdminApprovalQueueFromJson(Map<String, dynamic> json) =>
         ),
         smsSenderCount: $checkedConvert(
           'smsSenderCount',
+          (v) => (v as num).toInt(),
+        ),
+        brandClosureCount: $checkedConvert(
+          'brandClosureCount',
           (v) => (v as num).toInt(),
         ),
         oldestSubmittedUtc: $checkedConvert(
@@ -147,6 +166,7 @@ Map<String, dynamic> _$AdminApprovalQueueToJson(AdminApprovalQueue instance) =>
     <String, dynamic>{
       'paymentNoticeCount': instance.paymentNoticeCount,
       'smsSenderCount': instance.smsSenderCount,
+      'brandClosureCount': instance.brandClosureCount,
       'oldestSubmittedUtc': instance.oldestSubmittedUtc?.toIso8601String(),
       'items': instance.items.map((e) => e.toJson()).toList(),
     };

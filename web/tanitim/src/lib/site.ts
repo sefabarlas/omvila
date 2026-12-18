@@ -37,6 +37,18 @@ export interface SiteContent {
   waitlistOfferHoldMinutes: number;
   /** Salt okunur abonelik bu kadar gün sonra iptal olur (ReadOnlyToCancelledDays). */
   readOnlyToCancelledDays: number;
+  /** Destek ve hesap silme başvuru adresi (uygulamalardaki OMVILA_SUPPORT_EMAIL ile aynı). */
+  supportEmail: string;
+  /** Silme talepleri bu kadar gün içinde sonuçlanır (DeletionRequestDueDays). */
+  deletionRequestDueDays: number;
+  /** İptal edilen (kapanan) işletmenin verileri bu kadar gün dışa aktarılabilir, sonra arşivlenir (CancelledArchiveDays). */
+  cancelledArchiveDays: number;
+  /** Salonun seçebildiği işlem kaydı saklama süreleri (TransactionRetentionYears). */
+  transactionRetentionYearsOptions: number[];
+  /** Güvenlik ve işlem kayıtları (AuditLogRetentionYears). */
+  auditLogRetentionYears: number;
+  /** Gönderilmiş mesajın telefonu ve metni bu kadar gün sonra silinir (OutboxRetentionDays). */
+  outboxRetentionDays: number;
 }
 
 export const site: SiteContent = siteJson;
