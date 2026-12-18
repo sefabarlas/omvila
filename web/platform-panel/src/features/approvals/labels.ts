@@ -136,13 +136,13 @@ export function closureDetails(closure: QueueClosure, submittedUtc: string, now:
 
 /**
  * "İşletmeyi kapat" penceresindeki sonuçlar (POnayKapatmaOnayla; adminCompleteBrandClosure). Arşiv süresi
- * (CancelledArchiveDays) admin yanıtında yok; süre yazılmaz, "süre dolunca" denir.
+ * yanıttan (archiveAfterDays = CancelledArchiveDays ayarı), kodda sabit yok.
  */
 export function closureConsequences(closure: QueueClosure): string[] {
   return [
     'Abonelik hemen iptal olur; panel ve İşletme uygulaması salt okunur kalır.',
     'Online rezervasyon, yeni randevu ve SMS kapanır; var olan randevular durur.',
-    'Veriler dışa aktarılabilir; süre dolunca marka arşivlenir.',
+    `Veriler dışa aktarılabilir; ${formatCount(closure.archiveAfterDays)} gün sonra marka arşivlenir.`,
     closure.notifyEmail
       ? `Sahibe ${closure.notifyEmail} adresine “işletmeniz kapatıldı” e-postası gider.`
       : 'İşletmenin e-postası kayıtlı değil; kararı sahibe telefonla bildirin.',

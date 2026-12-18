@@ -179,6 +179,9 @@ describe('kapatma talebi', () => {
       ),
     ).toBeTruthy();
     expect(
+      within(dialog).getByText('Veriler dışa aktarılabilir; 45 gün sonra marka arşivlenir.'),
+    ).toBeTruthy();
+    expect(
       within(dialog).getByText(
         'Sahibe iletisim@kuafordefne.com.tr adresine “işletmeniz kapatıldı” e-postası gider.',
       ),

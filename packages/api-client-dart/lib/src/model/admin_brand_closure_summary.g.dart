@@ -17,6 +17,8 @@ abstract class _$AdminBrandClosureSummaryCWProxy {
     SubscriptionStatus subscriptionStatus,
   );
 
+  AdminBrandClosureSummary archiveAfterDays(int archiveAfterDays);
+
   AdminBrandClosureSummary resolvedUtc(DateTime? resolvedUtc);
 
   AdminBrandClosureSummary resolvedByName(String? resolvedByName);
@@ -38,6 +40,7 @@ abstract class _$AdminBrandClosureSummaryCWProxy {
     String? ownerName,
     String? notifyEmail,
     SubscriptionStatus subscriptionStatus,
+    int archiveAfterDays,
     DateTime? resolvedUtc,
     String? resolvedByName,
     String? message,
@@ -71,6 +74,10 @@ class _$AdminBrandClosureSummaryCWProxyImpl
   ) => call(subscriptionStatus: subscriptionStatus);
 
   @override
+  AdminBrandClosureSummary archiveAfterDays(int archiveAfterDays) =>
+      call(archiveAfterDays: archiveAfterDays);
+
+  @override
   AdminBrandClosureSummary resolvedUtc(DateTime? resolvedUtc) =>
       call(resolvedUtc: resolvedUtc);
 
@@ -98,6 +105,7 @@ class _$AdminBrandClosureSummaryCWProxyImpl
     Object? ownerName = const $CopyWithPlaceholder(),
     Object? notifyEmail = const $CopyWithPlaceholder(),
     Object? subscriptionStatus = const $CopyWithPlaceholder(),
+    Object? archiveAfterDays = const $CopyWithPlaceholder(),
     Object? resolvedUtc = const $CopyWithPlaceholder(),
     Object? resolvedByName = const $CopyWithPlaceholder(),
     Object? message = const $CopyWithPlaceholder(),
@@ -122,6 +130,12 @@ class _$AdminBrandClosureSummaryCWProxyImpl
           ? _value.subscriptionStatus
           // ignore: cast_nullable_to_non_nullable
           : subscriptionStatus as SubscriptionStatus,
+      archiveAfterDays:
+          archiveAfterDays == const $CopyWithPlaceholder() ||
+              archiveAfterDays == null
+          ? _value.archiveAfterDays
+          // ignore: cast_nullable_to_non_nullable
+          : archiveAfterDays as int,
       resolvedUtc: resolvedUtc == const $CopyWithPlaceholder()
           ? _value.resolvedUtc
           // ignore: cast_nullable_to_non_nullable
@@ -164,6 +178,7 @@ AdminBrandClosureSummary _$AdminBrandClosureSummaryFromJson(
       'ownerName',
       'notifyEmail',
       'subscriptionStatus',
+      'archiveAfterDays',
       'resolvedUtc',
       'resolvedByName',
       'message',
@@ -189,6 +204,10 @@ AdminBrandClosureSummary _$AdminBrandClosureSummaryFromJson(
         unknownValue: SubscriptionStatus.unknownDefaultOpenApi,
       ),
     ),
+    archiveAfterDays: $checkedConvert(
+      'archiveAfterDays',
+      (v) => (v as num).toInt(),
+    ),
     resolvedUtc: $checkedConvert(
       'resolvedUtc',
       (v) => v == null ? null : DateTime.parse(v as String),
@@ -208,6 +227,7 @@ Map<String, dynamic> _$AdminBrandClosureSummaryToJson(
   'notifyEmail': instance.notifyEmail,
   'subscriptionStatus':
       _$SubscriptionStatusEnumMap[instance.subscriptionStatus]!,
+  'archiveAfterDays': instance.archiveAfterDays,
   'resolvedUtc': instance.resolvedUtc?.toIso8601String(),
   'resolvedByName': instance.resolvedByName,
   'message': instance.message,

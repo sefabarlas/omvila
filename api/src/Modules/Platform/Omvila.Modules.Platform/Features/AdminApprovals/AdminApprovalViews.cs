@@ -51,6 +51,7 @@ internal static class AdminApprovalViews
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? OwnerName,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? NotifyEmail,
         string SubscriptionStatus,
+        int ArchiveAfterDays,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? ResolvedUtc,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? ResolvedByName,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? Message,

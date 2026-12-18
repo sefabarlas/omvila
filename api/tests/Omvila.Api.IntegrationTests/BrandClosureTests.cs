@@ -83,6 +83,7 @@ public sealed class BrandClosureTests(PostgresFixture db) : IAsyncLifetime
         completed.Status.ShouldBe(200, completed.Body.ToString());
         completed.Body.GetProperty("status").GetString().ShouldBe("Completed");
         completed.Body.GetProperty("subscriptionStatus").GetString().ShouldBe("Cancelled");
+        completed.Body.GetProperty("archiveAfterDays").GetInt32().ShouldBe(45);
         completed.Body.GetProperty("resolvedByName").GetString().ShouldBe("Deniz Yılmaz");
         (await SubscriptionStatusAsync()).ShouldBe("Cancelled");
         (await _api.GetAsync(ClosurePath, _owner)).Status.ShouldBe(404);
@@ -158,6 +159,7 @@ public sealed class BrandClosureTests(PostgresFixture db) : IAsyncLifetime
         var summary = row.GetProperty("brandClosure");
         summary.GetProperty("ownerName").GetString().ShouldBe("Defne Kaya");
         summary.GetProperty("subscriptionStatus").GetString().ShouldBe("Trialing");
+        summary.GetProperty("archiveAfterDays").GetInt32().ShouldBe(45, "CancelledArchiveDays ayarından (POnayKapatmaOnayla)");
         return (admin, summary.GetProperty("version").GetString()!);
     }
 

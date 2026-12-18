@@ -13943,12 +13943,13 @@ components:
     AdminBrandClosureSummary:
       type: object
       description: Kapatma talebinin kuyruk ve karar bilgisi
-      required: [status, ownerName, notifyEmail, subscriptionStatus, resolvedUtc, resolvedByName, message, version]
+      required: [status, ownerName, notifyEmail, subscriptionStatus, archiveAfterDays, resolvedUtc, resolvedByName, message, version]
       properties:
         status: { $ref: '#/components/schemas/BrandClosureRequestStatus' }
         ownerName: { type: [string, 'null'], description: Talebi gönderen işletme sahibi (kullanıcı adı); ad yoksa null, example: Defne Kaya }
         notifyEmail: { type: [string, 'null'], description: 'Sahibe bilginin gideceği işletme e-postası; yoksa null (e-posta gitmez, ekip sahibi arar)' }
         subscriptionStatus: { $ref: '#/components/schemas/SubscriptionStatus' }
+        archiveAfterDays: { type: integer, minimum: 1, description: 'Kapatılınca marka kaç gün sonra arşivlenir (CancelledArchiveDays; POnayKapatmaOnayla "30 gün sonra marka arşivlenir")' }
         resolvedUtc: { type: [string, 'null'], format: date-time, description: Sonuçlandığı an; Pending'de null }
         resolvedByName: { type: [string, 'null'], description: Sonuçlandıran platform kullanıcısı; Pending'de null }
         message: { type: [string, 'null'], description: Ret nedeni (sahibe e-postayla gider); diğer durumlarda null }

@@ -32,6 +32,8 @@ class AdminBrandClosureSummary {
 
     required  this.subscriptionStatus,
 
+    required  this.archiveAfterDays,
+
     required  this.resolvedUtc,
 
     required  this.resolvedByName,
@@ -90,6 +92,20 @@ class AdminBrandClosureSummary {
 
 
   final SubscriptionStatus subscriptionStatus;
+
+
+
+      /// Kapatılınca marka kaç gün sonra arşivlenir (CancelledArchiveDays; POnayKapatmaOnayla \"30 gün sonra marka arşivlenir\")
+          // minimum: 1
+  @JsonKey(
+    
+    name: r'archiveAfterDays',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final int archiveAfterDays;
 
 
 
@@ -153,6 +169,7 @@ class AdminBrandClosureSummary {
       other.ownerName == ownerName &&
       other.notifyEmail == notifyEmail &&
       other.subscriptionStatus == subscriptionStatus &&
+      other.archiveAfterDays == archiveAfterDays &&
       other.resolvedUtc == resolvedUtc &&
       other.resolvedByName == resolvedByName &&
       other.message == message &&
@@ -164,6 +181,7 @@ class AdminBrandClosureSummary {
         (ownerName == null ? 0 : ownerName.hashCode) +
         (notifyEmail == null ? 0 : notifyEmail.hashCode) +
         subscriptionStatus.hashCode +
+        archiveAfterDays.hashCode +
         (resolvedUtc == null ? 0 : resolvedUtc.hashCode) +
         (resolvedByName == null ? 0 : resolvedByName.hashCode) +
         (message == null ? 0 : message.hashCode) +

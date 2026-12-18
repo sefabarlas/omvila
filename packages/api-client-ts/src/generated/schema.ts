@@ -11254,6 +11254,8 @@ export interface components {
             /** @description Sahibe bilginin gideceği işletme e-postası; yoksa null (e-posta gitmez, ekip sahibi arar) */
             notifyEmail: string | null;
             subscriptionStatus: components["schemas"]["SubscriptionStatus"];
+            /** @description Kapatılınca marka kaç gün sonra arşivlenir (CancelledArchiveDays; POnayKapatmaOnayla "30 gün sonra marka arşivlenir") */
+            archiveAfterDays: number;
             /**
              * Format: date-time
              * @description Sonuçlandığı an; Pending'de null
