@@ -18,6 +18,8 @@ function Approvals() {
 
 export const Route = createFileRoute('/_panel/onay/')({
   validateSearch: (search: Record<string, unknown>): ApprovalsSearch =>
-    search.sekme === 'sms' || search.sekme === 'havale' ? { sekme: search.sekme } : {},
+    search.sekme === 'sms' || search.sekme === 'havale' || search.sekme === 'kapatma'
+      ? { sekme: search.sekme }
+      : {},
   component: Approvals,
 });
