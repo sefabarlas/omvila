@@ -197,7 +197,7 @@ Kaynak: [kisisel-veri-envanteri.md](../hukuk/kisisel-veri-envanteri.md) (O4, O8,
 | Diğer veri | ✓ | ✓ | Doğum yılı (isteğe bağlı; tam doğum tarihi tutulmaz) |
 | Konum, sağlık, hassas bilgi, kişiler, tarama/arama geçmişi, tanılama, kullanım verisi | — | — | |
 
-Kamera (QR okuma) ve takvim (takvime ekle) izinleri veri toplamaz; görüntü ve takvim içeriği sunucuya gitmez.
+Kamera (QR okuma), takvim (takvime ekle) ve kişiler (takvime ekle ekranında konum önerisi) izinleri veri toplamaz; görüntü, takvim ve kişi içeriği sunucuya gitmez.
 
 ### 4.2 Google Play: Veri güvenliği
 
@@ -265,6 +265,9 @@ salon's bank details and lets the customer tell the salon the transfer was made.
 Account deletion: Profil > Hesabı sil.
 Camera is used only to scan the salon's QR code. Calendar access is used only to add an appointment to the
 user's calendar.
+Contacts: the app does not read contacts. "Add to calendar" opens Apple's standard event editor
+(EKEventEditViewController), whose location field can suggest addresses from contacts; the usage
+description is there for that system screen. No contact data is sent to OMVILA.
 ```
 
 **OMVILA İşletme:**
@@ -378,6 +381,6 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 | R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Yapıldı (17 Aralık 2026): tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/` (HesapSilme.png): iki uygulamada silme adımları, `info@omvila.com.tr` ile başvuru (telefon numarasıyla doğrulama), silinen ve saklanan veriler. Sayfa robots.txt'de kapalı ama erişilebilir. Açılış `omvila.com.tr`'yi Yakında'dan siteye çevirmeden Play formuna girilmez; hukuk teyidi H-08. İşletme akışı R1'le değişirse metin de değişir |
 | R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Çözüldü: Menü › Ayarlar › Yasal'da "Aydınlatma metni" satırı `PRIVACY_NOTICE_URL` adresini dış tarayıcıda açar (değer yoksa gizli); betik işletme derlemelerine de verir. Tasarım: Ayarlar, AyarlarKoyu |
 | R5 | **İnceleme girişi** | § 5.1 | #543 (onaylandı, 16 Aralık 2026) |
-| R6 | Müşteri uygulamasının `Info.plist`'inde `NSContactsUsageDescription` ("Takvime eklerken konum önerileri için kullanılır.") | Uygulama kişilere erişmiyor; incelemeci izin metnini sorgulayabilir | Hangi eklentinin istediği doğrulanıp gerekmiyorsa kaldırılır |
+| R6 | Müşteri uygulamasının `Info.plist`'inde `NSContactsUsageDescription` | Uygulama kişileri okumuyor; incelemeci izin metnini sorgulayabilir | Çözüldü (18 Aralık 2026): anahtar `add_2_calendar`'ın açtığı Apple etkinlik ekranının (`EKEventEditViewController`) konum önerileri için gerekli; eklenti belgesine göre yoksa uygulama o ekranda çökebilir, kaldırılmadı. Metin "Randevuyu takviminize eklerken açılan ekranda konum önerileri için kullanılır. Kişileriniz OMVILA'ya gönderilmez." oldu; § 5.2 notuna açıklama eklendi |
 | R7 | ~~İşletme mağaza görseli 2'nin alt metni~~ | § 6 | Kapandı (17 Aralık 2026): "Personelin gününü görün, boş saate randevu ekleyin."; tuval ve `MagazaIsletme.png` güncellendi |
 | R8 | Android 13 tek renkli tema ikonu yok | İnceleme engeli değil | Sonraki sürüm |
