@@ -73,6 +73,10 @@ Ortak farklar (aşağıda yinelenmez): üst bar araması "Marka, telefon veya ba
 | PMarkaDetay: Yönetici, Kontör ekle, Kontör sekmesi | PMarkaDetayYonetici, PMarkaDetayKontorEkle, PMarkaDetayKontor | …Koyu | ≈ | Tasarımda görüntü yok; butonlar açık, pencere panel deseninde, sekme Kontör hareketleri tablo deseninde (T-123 (6)). |
 | POnay | POnay | POnayKoyu | ≈ | Sekmeler, satır kartları, "Bankada eşleşen hareket var" rozeti, "Kontrol edin:" şeridi ve dipnot tasarımdaki gibi. Havale sekmesinde SMS satırı yok (sekme istemcide süzer); "Eşleştir" yalnız "Kod tutuyor" adayı olan satırda, diğerinde "Banka hareketlerinde ara" + "İncele" (T-126 (1), (2)); satırda "N gündür bekliyor". |
 | POnaySms | POnaySms | POnaySmsKoyu | ≈ | Tasarımda SMS satırı Havale sekmesinde; ayrı sekmede aynı satır deseni (T-126 (1)). |
+| POnayKapatma | POnayKapatma | POnayKapatmaKoyu | ≈ | R1 (T-179). Yalnız Yönetici rolü. "E-posta yok:" başlığı ortak `Banner`'da metnin üstünde ("Kontrol edin:" şeridiyle aynı); sayılar e2e verisinden. |
+| POnayKapatmaBos | POnayKapatmaBos | POnayKapatmaBosKoyu | ≈ | Sekmenin boş hâli; ortak `Tabs` 0 sayısını yazmaz (tasarım da yazmaz). |
+| POnayKapatmaOnayla | POnayKapatmaOnayla | POnayKapatmaOnaylaKoyu | ≈ | Pencere ortak `Modal` konumunda (üstte). |
+| POnayKapatmaReddet | POnayKapatmaReddet | POnayKapatmaReddetKoyu | ≈ | Neden 3–300 karakter, boşsa "Nedeni en az 3 harfle yazın." |
 | POnayBos | POnayBos | POnayBosKoyu | ≈ | "Bekleyen onay yok" ve "Denetim kaydı" tasarımdaki gibi. Görüntüde menü ve zil rozeti 7 gösterir: sayaç Prism oturum örneğinden gelir, kuyruk test verisiyle boştur (yalnız görüntü tutarsızlığı). Başlık ortak `EmptyState` ölçüsünde. |
 | POnayDetay | POnayDetay | POnayDetayKoyu | ≈ | Markanın bildirimi, Dekont, aday hareketler ("Kod tutuyor" seçili), Karar kartı ve açıklama tasarımdaki gibi. İkincil "Reddet" eklendi (T-126 (2)); uyuşmayan adaylarda "Kontrol edin" rozeti; yer tutucular yerine demo tutarları. |
 | POnayDetay: kontrol | POnayDetayKontrol | …Koyu | ≈ | Tasarımda görüntü yok; uyuşmayan aday seçiliyken Karar kartında "Kontrol edin:" şeridi (KK3). |

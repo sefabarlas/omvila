@@ -11,6 +11,7 @@ export type ApprovalQueue = Schemas['AdminApprovalQueue'];
 export type ApprovalItem = Schemas['AdminApprovalQueueItem'];
 export type QueueNotice = NonNullable<ApprovalItem['paymentNotice']>;
 export type QueueSender = NonNullable<ApprovalItem['smsSender']>;
+export type QueueClosure = NonNullable<ApprovalItem['brandClosure']>;
 export type NoticeDetail = Schemas['AdminPaymentNoticeDetail'];
 export type Candidate = Schemas['BankTransactionCandidate'];
 
@@ -134,6 +135,42 @@ export function useRejectSender() {
         api.POST('/api/v1/admin/sms-senders/{senderId}/reject', {
           params: { path: { senderId }, header: ifMatch(version) },
           body: { reason },
+        }),
+      ),
+    onSuccess: refresh,
+  });
+}
+
+interface ClosureTarget {
+  requestId: string;
+  version: string;
+}
+
+/** "Kapatmayı onayla" (adminCompleteBrandClosure; If-Match): abonelik iptal olur, marka salt okunur kalır. */
+export function useCompleteClosure() {
+  const api = useApi();
+  const refresh = useRefreshAfterDecision();
+  return useMutation({
+    mutationFn: ({ requestId, version }: ClosureTarget) =>
+      unwrap(
+        api.POST('/api/v1/admin/brand-closure-requests/{requestId}/complete', {
+          params: { path: { requestId }, header: ifMatch(version) },
+        }),
+      ),
+    onSuccess: refresh,
+  });
+}
+
+/** Kapatma talebini "Reddet" (neden sahibe e-postayla gider; If-Match). */
+export function useRejectClosure() {
+  const api = useApi();
+  const refresh = useRefreshAfterDecision();
+  return useMutation({
+    mutationFn: ({ requestId, version, message }: ClosureTarget & { message: string }) =>
+      unwrap(
+        api.POST('/api/v1/admin/brand-closure-requests/{requestId}/reject', {
+          params: { path: { requestId }, header: ifMatch(version) },
+          body: { message },
         }),
       ),
     onSuccess: refresh,

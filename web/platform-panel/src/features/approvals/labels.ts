@@ -1,7 +1,8 @@
 import { formatCount, formatDate, formatMoney, formatTime } from '@omvila/ui-web/format';
 import { daysBetween, toBranchDate } from '@omvila/ui-web/time';
 import { platformTimeZone } from '@/app/config';
-import type { Candidate, NoticeDetail, QueueNotice } from './api';
+import { subscriptionLabels } from '@/features/brands/labels';
+import type { Candidate, NoticeDetail, QueueClosure, QueueNotice } from './api';
 
 /** Bildirimden bu yana geçen takvim günü (İstanbul takvimi; dün gelen 1 gün). */
 export function waitingDays(submittedUtc: string, now: Date): number {
@@ -114,4 +115,36 @@ export function matchConsequence(notice: NoticeDetail): string {
       ? `Eşleştirince ${notice.credits === null ? 'paketin' : formatCount(notice.credits)} kontörü markaya eklenir`
       : `Eşleştirince ${notice.periodStart ? `${periodMonth(notice.periodStart)} dönemi` : 'dönem'} ödendi sayılır, fatura kesilir`;
   return `${what} ve markaya bildirim gider. Eşleştirme denetim kaydına yazılır.`;
+}
+
+/** Kapatma talebi penceresinin alt başlığı: "Kuaför Defne · Defne Kaya" (sahibin adı yoksa yalnız marka). */
+export function closureDescription(brandName: string, closure: QueueClosure): string {
+  return [brandName, closure.ownerName].filter(Boolean).join(' · ');
+}
+
+/** Kuyruk satırı: "Defne Kaya · abonelik Aktif · bilgi … adresine gider · 2 gündür bekliyor" (POnayKapatma). */
+export function closureDetails(closure: QueueClosure, submittedUtc: string, now: Date): string {
+  return [
+    closure.ownerName,
+    `abonelik ${subscriptionLabels[closure.subscriptionStatus]}`,
+    closure.notifyEmail ? `bilgi ${closure.notifyEmail} adresine gider` : null,
+    waitingText(submittedUtc, now),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/**
+ * "İşletmeyi kapat" penceresindeki sonuçlar (POnayKapatmaOnayla; adminCompleteBrandClosure). Arşiv süresi
+ * (CancelledArchiveDays) admin yanıtında yok; süre yazılmaz, "süre dolunca" denir.
+ */
+export function closureConsequences(closure: QueueClosure): string[] {
+  return [
+    'Abonelik hemen iptal olur; panel ve İşletme uygulaması salt okunur kalır.',
+    'Online rezervasyon, yeni randevu ve SMS kapanır; var olan randevular durur.',
+    'Veriler dışa aktarılabilir; süre dolunca marka arşivlenir.',
+    closure.notifyEmail
+      ? `Sahibe ${closure.notifyEmail} adresine “işletmeniz kapatıldı” e-postası gider.`
+      : 'İşletmenin e-postası kayıtlı değil; kararı sahibe telefonla bildirin.',
+  ];
 }
