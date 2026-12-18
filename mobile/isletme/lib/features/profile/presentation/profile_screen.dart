@@ -273,6 +273,17 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle: 'Birleştirme, CSV, KVKK ve veri',
                     onTap: () => showPanelSheet(context),
                   ),
+                // R1 (T-179): sahipte işletmeyi kapatma talebi.
+                MenuItem(
+                  icon: LucideIcons.userX,
+                  title: 'Hesabı sil',
+                  subtitle:
+                      session.membership.role ==
+                          ManageSessionMembershipRoleEnum.owner
+                      ? 'İşletmeyi kapatma talebi'
+                      : 'Giriş hesabınızı silin',
+                  onTap: () => context.push(Routes.accountDeletion),
+                ),
               ],
             ),
             const SizedBox(height: OmvilaBosluk.bosluk6),
