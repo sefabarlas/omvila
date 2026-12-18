@@ -1,6 +1,6 @@
 {
-  "$comment": "Hesap silme sayfası (/yasal/hesap-silme/, HesapSilme.png). Google Play Veri güvenliği › hesap silme URL'si (docs/mimari/magaza-yayini.md § 8 R3). Süreler content/site.json'dan ({SILME_GUNU}, {ISLEM_YILLARI}, {KAYIT_YILI}, {MESAJ_GUNU}); {EPOSTA} destek adresi. Açık hukuki sorular: docs/acik-sorular.md H-04, H-08.",
-  "version": "2026-12-17",
+  "$comment": "Hesap silme sayfası (/yasal/hesap-silme/, HesapSilme.png). Google Play Veri güvenliği › hesap silme URL'si (docs/mimari/magaza-yayini.md § 8 R3). Süreler content/site.json'dan ({SILME_GUNU}, {ARSIV_GUNU}, {ISLEM_YILLARI}, {KAYIT_YILI}, {MESAJ_GUNU}); {EPOSTA} destek adresi. Açık hukuki sorular: docs/acik-sorular.md H-04, H-08.",
+  "version": "2026-12-18",
   "title": "Hesap silme",
   "lead": "OMVILA ve OMVILA İşletme uygulamalarındaki hesabınızı nasıl silebileceğinizi, neyin silindiğini ve neyin ne kadar saklandığını anlatıyoruz.",
   "sections": [
@@ -30,16 +30,16 @@
       "title": "OMVILA İşletme uygulamasında",
       "blocks": [
         {
-          "p": "Menü › Hesap › Hesabı sil adımıyla başlarsınız. Ne olacağı işletmedeki rolünüze bağlıdır:"
+          "p": "Menü › Hesap › Hesabı sil adımıyla başlarsınız ve telefonunuza gönderilen doğrulama koduyla onaylarsınız. Ne olacağı işletmedeki rolünüze bağlıdır:"
         },
         {
           "ul": [
-            "Şube yöneticisi ve personel: işletmedeki üyeliğiniz sona erer ve o işletmenin hesabına giremezsiniz. Verdiğiniz hizmetlerin randevu, ödeme ve prim kayıtları işletmede kalır.",
-            "İşletme sahibi: işletmeyi kapatma talebi oluşturursunuz. Abonelik, işletmenin müşteri kayıtları ve yasal saklama süreleri nedeniyle işletme hemen silinmez. Talebinizi e-postayla teyit eder, kapatmayı en geç {SILME_GUNU} gün içinde sonuçlandırırız."
+            "Şube yöneticisi ve personel: üyeliğiniz sona erer ve oturumlarınız kapanır. Giriş hesabınızdaki adınız ve telefonunuz OMVILA'dan silinir. İşletmedeki personel kaydınız ve verdiğiniz hizmetlerin randevu, ödeme ve prim kayıtları işletmede kalır.",
+            "İşletme sahibi: işletmeyi kapatma talebi oluşturursunuz. Abonelik, işletmenin müşteri kayıtları ve yasal saklama süreleri nedeniyle işletme hemen silinmez. Talebinizi inceler, sonucu e-postayla bildirir ve en geç {SILME_GUNU} gün içinde sonuçlandırırız. Kapatma onaylanınca abonelik sona erer."
           ]
         },
         {
-          "p": "Kapatma talebinden önce müşteri, randevu ve ödeme kayıtlarınızı salon panelinde Ayarlar › KVKK ve veri › Tüm verileri dışa aktar ile indirebilirsiniz."
+          "p": "Müşteri, randevu ve ödeme kayıtlarınızı salon panelinde Ayarlar › KVKK ve veri › Tüm verileri dışa aktar ile indirebilirsiniz. Bu yol kapatma onaylandıktan sonra da {ARSIV_GUNU} gün açık kalır."
         }
       ]
     },
@@ -65,7 +65,9 @@
       "id": "silinenler",
       "title": "Neler silinir",
       "blocks": [
-        { "p": "OMVILA uygulamasındaki hesabınızı sildiğinizde:" },
+        {
+          "p": "OMVILA uygulamasındaki hesabınızı sildiğinizde:"
+        },
         {
           "ul": [
             "Profiliniz silinir: ad, telefon, e-posta, doğum yılı ve bildirim tercihleriniz.",
@@ -93,7 +95,9 @@
             "Kapanan işletmenin fatura ve muhasebe kayıtları: ilgili kanunlardaki süre kadar (5 yıl)."
           ]
         },
-        { "p": "Süre dolunca kayıtlar silinir, yok edilir veya anonim hale getirilir." }
+        {
+          "p": "Süre dolunca kayıtlar silinir, yok edilir veya anonim hale getirilir."
+        }
       ]
     },
     {

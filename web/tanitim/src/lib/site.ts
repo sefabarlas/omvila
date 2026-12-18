@@ -41,6 +41,8 @@ export interface SiteContent {
   supportEmail: string;
   /** Silme talepleri bu kadar gün içinde sonuçlanır (DeletionRequestDueDays). */
   deletionRequestDueDays: number;
+  /** İptal edilen (kapanan) işletmenin verileri bu kadar gün dışa aktarılabilir, sonra arşivlenir (CancelledArchiveDays). */
+  cancelledArchiveDays: number;
   /** Salonun seçebildiği işlem kaydı saklama süreleri (TransactionRetentionYears). */
   transactionRetentionYearsOptions: number[];
   /** Güvenlik ve işlem kayıtları (AuditLogRetentionYears). */
