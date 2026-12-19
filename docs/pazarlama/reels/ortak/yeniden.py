@@ -7,7 +7,7 @@ aynı ayar; yeni seslendirme gerekmez). Çıktı <ad>-deneyin/ klasörüdür (gi
 
 Kullanım: python3 docs/pazarlama/reels/ortak/yeniden.py <ad>
           node docs/pazarlama/reels/ortak/kaydet.mjs <ad>-deneyin <süre>
-Önce asıl klasörde ses.mp3 ve efekt.wav bulunmalı (efekt.py ile).
+Önce asıl klasörde ses.mp3 ve (varsa) efekt.wav bulunmalı (efekt.py ile).
 """
 import re
 import shutil
@@ -19,6 +19,7 @@ REELS = Path(__file__).resolve().parent.parent
 
 # Asıl seslendirmede "Omvila. Yakında." cümlesinden önceki sessizliğin ortası (sn; silencedetect -38 dB, 0,12 sn).
 KES = {
+    'kapora': 10.98,
     'bekleme': 10.47,
     'gece-randevu': 9.66,
     'telefondan': 10.93,
@@ -40,7 +41,8 @@ def main(ad: str) -> None:
     html = html.replace('<strong>Yakında</strong>', '<strong>14 gün ücretsiz</strong>')
     html = re.sub(r'(src|href)="gorseller/', rf'\1="../{ad}/gorseller/', html)
     (hedef / 'video.html').write_text(html, encoding='utf-8')
-    shutil.copy(kaynak / 'efekt.wav', hedef / 'efekt.wav')
+    if (kaynak / 'efekt.wav').exists():  # kapora gibi eski videolarda efekt yok
+        shutil.copy(kaynak / 'efekt.wav', hedef / 'efekt.wav')
 
     k_ad, k_bas, k_son = KAPANIS
     subprocess.run([

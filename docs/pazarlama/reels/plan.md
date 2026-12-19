@@ -573,7 +573,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | Gün | İçerik | Tür | Ne |
 |---|---|---|---|
 | 11 Ocak Pazartesi | `bilgi-hatirlatma` (taslak hazır) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
-| 12 Ocak Salı | `kapora` | Yeniden | |
+| 12 Ocak Salı | `kapora` (taslak hazır) | Yeniden | `kapora-deneyin`, 14,5 sn; efekt yok (asıl video da efektsiz) |
 | 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
 | 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
 | 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
@@ -865,6 +865,15 @@ Tatile mi çıkıyorsunuz, bakımda mı kapalısınız? Önceden söyleyin. Kapa
 OMVILA kullanıyorsanız aynı günleri Çalışma saatleri › Özel gün ekle ile girin; randevu bağlantınız o günlere saat vermez.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #tatil #omvila
+```
+
+**kapora, yeniden** (12 Ocak)
+```
+Gelmeyen müşteri boş kalan bir saat demek. Daha önce gelmeyenden kapora isteyin: müşteri havaleyi doğrudan sizin hesabınıza yapar, siz "Kapora geldi" deyince randevu onaylanır.
+
+OMVILA ödemeye aracılık etmez, komisyon almaz. 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kapora #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 **gece-randevu, yeniden** (19 Ocak)
