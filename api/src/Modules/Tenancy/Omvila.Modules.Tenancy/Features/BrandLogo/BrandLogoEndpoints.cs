@@ -25,7 +25,7 @@ namespace Omvila.Modules.Tenancy.Features.BrandLogo;
 internal static class BrandLogoEndpoints
 {
     // Kural: T-159 (2): PNG/JPG, ≤ 2 MB, iki kenar ≥ 400 px, uzun kenar ≤ 1024 px.
-    private static readonly PublicImageFiles Logos = new(
+    internal static readonly PublicImageFiles Logos = new(
         "brand-logos",
         "logo",
         new ImageLimits(PlatformDefaults.BrandLogoMaxBytes, PlatformDefaults.BrandLogoMinSidePixels, PlatformDefaults.BrandLogoMaxSidePixels));
