@@ -613,7 +613,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 4 Şubat Perşembe | `soru-iptal` (taslak hazır) | Soru-cevap | "Müşteri iptal için beni aramak zorunda mı?" Hayır: randevu mesajındaki bağlantıdan üye olmadan iptal eder ya da saatini değiştirir. `soru-personel` yerine (o soruyu 29 Ocak `personel` cevapladı) |
 | 5 Şubat Cuma | `ozel-gun` (taslak hazır) | Ürün | Kapalı gün ve özel saat: o gün online randevuya kapanır (`OzelGunEkle`, `OzelGunEkleOzelSaat`) |
 | 6 Şubat Cumartesi | `sablon-hediye-ceki` (taslak hazır) | Şablon | "Sevgililer Günü'ne hediye çeki salonumuzda": salon adı ve hizmet satırları boş |
-| 7 Şubat Pazar | `hediye-ceki` | Yeniden | Sevgililer Günü haftası |
+| 7 Şubat Pazar | `hediye-ceki` (taslak hazır) | Yeniden | Sevgililer Günü haftası; `hediye-ceki-deneyin`, 13,2 sn |
 
 Yeniden kurulacaklar sırası: `kapora`, `hatirlatma`, `gece-randevu`, `bekleme`, `telefondan`, `tekrar-randevu`, `daginik-gun`, `hediye-ceki`. 24 Ocak'tan sonra en iyi izlenen üç video, farklı açılış başlığıyla bu sıraya eklenebilir. `sadakat` ve `urun-stok` 8 Şubat sonrasına kalır.
 
@@ -955,6 +955,15 @@ Defterde bir saat, mesajda bir soru, cevapsız aramalarda bir randevu; sonunda a
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #randevu #randevutakvimi #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**hediye-ceki, yeniden** (7 Şubat)
+```
+14 Şubat'a bir hafta var. Hediye almak isteyen müşteriniz salonunuzdan alsın. Hediye çekini salonda satarsınız, kodunu müşterinize siz verirsiniz. Kod randevunun ödemesinde girilir, tutar ödemeden düşer. Çek salonda satılır ve salonda kullanılır.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#salonyönetimi #hediyeçeki #sevgililergünü #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
