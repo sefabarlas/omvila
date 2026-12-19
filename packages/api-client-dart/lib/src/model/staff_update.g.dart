@@ -29,6 +29,10 @@ abstract class _$StaffUpdateCWProxy {
 
   StaffUpdate isActive(bool? isActive);
 
+  StaffUpdate phone(String? phone);
+
+  StaffUpdate sendInvite(bool? sendInvite);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffUpdate(...).copyWith.fieldName(value)`.
@@ -49,6 +53,8 @@ abstract class _$StaffUpdateCWProxy {
     num? saleCommissionPercent,
     bool? isBookableOnline,
     bool? isActive,
+    String? phone,
+    bool? sendInvite,
   });
 }
 
@@ -97,6 +103,12 @@ class _$StaffUpdateCWProxyImpl implements _$StaffUpdateCWProxy {
   @override
   StaffUpdate isActive(bool? isActive) => call(isActive: isActive);
 
+  @override
+  StaffUpdate phone(String? phone) => call(phone: phone);
+
+  @override
+  StaffUpdate sendInvite(bool? sendInvite) => call(sendInvite: sendInvite);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StaffUpdate(...).copyWith.fieldName(value)`.
@@ -118,6 +130,8 @@ class _$StaffUpdateCWProxyImpl implements _$StaffUpdateCWProxy {
     Object? saleCommissionPercent = const $CopyWithPlaceholder(),
     Object? isBookableOnline = const $CopyWithPlaceholder(),
     Object? isActive = const $CopyWithPlaceholder(),
+    Object? phone = const $CopyWithPlaceholder(),
+    Object? sendInvite = const $CopyWithPlaceholder(),
   }) {
     return StaffUpdate(
       fullName: fullName == const $CopyWithPlaceholder()
@@ -166,6 +180,14 @@ class _$StaffUpdateCWProxyImpl implements _$StaffUpdateCWProxy {
           ? _value.isActive
           // ignore: cast_nullable_to_non_nullable
           : isActive as bool?,
+      phone: phone == const $CopyWithPlaceholder()
+          ? _value.phone
+          // ignore: cast_nullable_to_non_nullable
+          : phone as String?,
+      sendInvite: sendInvite == const $CopyWithPlaceholder()
+          ? _value.sendInvite
+          // ignore: cast_nullable_to_non_nullable
+          : sendInvite as bool?,
     );
   }
 }
@@ -213,6 +235,8 @@ StaffUpdate _$StaffUpdateFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       isBookableOnline: $checkedConvert('isBookableOnline', (v) => v as bool?),
       isActive: $checkedConvert('isActive', (v) => v as bool?),
+      phone: $checkedConvert('phone', (v) => v as String?),
+      sendInvite: $checkedConvert('sendInvite', (v) => v as bool? ?? true),
     );
     return val;
   },
@@ -231,6 +255,8 @@ Map<String, dynamic> _$StaffUpdateToJson(StaffUpdate instance) =>
       'saleCommissionPercent': ?instance.saleCommissionPercent,
       'isBookableOnline': ?instance.isBookableOnline,
       'isActive': ?instance.isActive,
+      'phone': ?instance.phone,
+      'sendInvite': ?instance.sendInvite,
     };
 
 const _$StaffUpdateRoleEnumEnumMap = {

@@ -48,6 +48,8 @@ class StaffDetail {
 
      this.phoneMasked,
 
+     this.phone,
+
      this.bio,
 
     required  this.serviceCommissionPercent,
@@ -210,6 +212,19 @@ class StaffDetail {
 
 
 
+      /// Üyeliğin telefonu (E.164); yalnız staff.manage izniyle dolu, diğerlerinde null. Düzenleme alanını doldurur (T-182)
+  @JsonKey(
+    
+    name: r'phone',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? phone;
+
+
+
   @JsonKey(
     
     name: r'bio',
@@ -312,6 +327,7 @@ class StaffDetail {
       other.role == role &&
       other.membershipStatus == membershipStatus &&
       other.phoneMasked == phoneMasked &&
+      other.phone == phone &&
       other.bio == bio &&
       other.serviceCommissionPercent == serviceCommissionPercent &&
       other.saleCommissionPercent == saleCommissionPercent &&
@@ -334,6 +350,7 @@ class StaffDetail {
         (role == null ? 0 : role.hashCode) +
         (membershipStatus == null ? 0 : membershipStatus.hashCode) +
         (phoneMasked == null ? 0 : phoneMasked.hashCode) +
+        (phone == null ? 0 : phone.hashCode) +
         (bio == null ? 0 : bio.hashCode) +
         serviceCommissionPercent.hashCode +
         saleCommissionPercent.hashCode +

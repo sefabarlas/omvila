@@ -16,6 +16,7 @@ import { commissionReportQuery } from '@/features/reports/api';
 import { formatPercent, periodRange } from '@/features/reports/period';
 import { Page } from '@/shared/Page';
 import { AddStaffDrawer } from './AddStaffDrawer';
+import { EditStaffDrawer } from './EditStaffDrawer';
 import { GoogleCalendarCard } from './GoogleCalendarCard';
 import { staffDetailQuery, useConfirmSolo } from './api';
 import type { StaffDetail, StaffSummary } from './api';
@@ -28,7 +29,7 @@ import { StaffHoursCard } from './StaffHoursCard';
 import { StaffServicesModal } from './StaffServicesModal';
 import { TimeOffModal } from './TimeOffModal';
 
-type Dialog = 'none' | 'add' | 'timeOff' | 'services';
+type Dialog = 'none' | 'add' | 'edit' | 'timeOff' | 'services';
 
 /**
  * Personel (salon-paneli/Personel, PersonelBos): kartlar, seçili kişinin saatleri, verdiği hizmetler ve prim;
@@ -108,11 +109,22 @@ export function StaffPage() {
                 }}
               />
               {person.id === selected?.id && can('staff.manage') ? (
-                <StaffPhotoButton
-                  staffId={person.id}
-                  name={person.displayName ?? person.fullName}
-                  hasPhoto={person.photoUrl != null}
-                />
+                <>
+                  <StaffPhotoButton
+                    staffId={person.id}
+                    name={person.displayName ?? person.fullName}
+                    hasPhoto={person.photoUrl != null}
+                  />
+                  <Button
+                    size="sm"
+                    className={styles.editButton}
+                    onClick={() => {
+                      setDialog('edit');
+                    }}
+                  >
+                    Düzenle
+                  </Button>
+                </>
               ) : null}
             </li>
           ))}
@@ -143,6 +155,17 @@ export function StaffPage() {
             setSelectedId(staff.id);
           }}
         />
+      ) : null}
+      {dialog === 'edit' && selected ? (
+        <Suspense fallback={null}>
+          <EditDialog
+            staffId={selected.id}
+            onClose={close}
+            onDeactivated={() => {
+              setSelectedId(people.find((p) => p.id !== selected.id)?.id);
+            }}
+          />
+        </Suspense>
       ) : null}
       {dialog === 'timeOff' && selected ? (
         <TimeOffModal
@@ -434,4 +457,18 @@ function ServicesDialog({
   const api = useApi();
   const staff = useSuspenseQuery(staffDetailQuery(api, staffId)).data;
   return <StaffServicesModal staff={staff} services={services} onClose={onClose} />;
+}
+
+function EditDialog({
+  staffId,
+  onClose,
+  onDeactivated,
+}: {
+  staffId: string;
+  onClose: () => void;
+  onDeactivated: () => void;
+}) {
+  const api = useApi();
+  const staff = useSuspenseQuery(staffDetailQuery(api, staffId)).data;
+  return <EditStaffDrawer staff={staff} onClose={onClose} onDeactivated={onDeactivated} />;
 }

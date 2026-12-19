@@ -113,10 +113,11 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [HizmetlerBos](ekranlar/salon-paneli/HizmetlerBos.png) | Hizmet yok, hazır liste önerisi | 1 | manageListServiceTemplates | ✓ |
 | [HizmetEkle](ekranlar/salon-paneli/HizmetEkle.png) | Hizmet ekle (aşama, kapora, gelişmiş) | 1 | manageCreateService, manageUpdateService | ✓ |
 | [KategoriEkle](ekranlar/salon-paneli/KategoriEkle.png) | Kategori ekle | 1 | manageCreateServiceCategory | ✓ |
-| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle ve kaldır (T-160); Google Takvim kartı yalnız takvim sağlayıcısı açıkken (T-181) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto, manageDeleteStaffPhoto | ✓ |
+| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle ve kaldır (T-160), Düzenle (#489); Google Takvim kartı yalnız takvim sağlayıcısı açıkken (T-181) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto, manageDeleteStaffPhoto | ✓ |
 | [PersonelHizmetBos](ekranlar/salon-paneli/PersonelHizmetBos.png) | Personel: verdiği hizmet yok | 1 | manageSetStaffServices | ✓ |
 | [PersonelBos](ekranlar/salon-paneli/PersonelBos.png) | Personel yok | 1 | — | ✓ |
 | [PersonelEkle](ekranlar/salon-paneli/PersonelEkle.png) | Personel ekle (yan panel) | 1 | manageCreateStaff, manageSetStaffServices | ✓ |
+| [PersonelDuzenle](ekranlar/salon-paneli/PersonelDuzenle.png) | Personeli düzenle (yan panel): ad, telefon (değişince davet), unvan, rol, renk, prim, online, pasifleştir (#489) | 1 | manageGetStaff, manageUpdateStaff | ✓ |
 | [PersonelRolu](ekranlar/salon-paneli/PersonelRolu.png) | Personel rolüyle panel görünümü | 1 / 2 | manageGetSession | ✓ |
 | [Primim](ekranlar/salon-paneli/Primim.png) | Primim (personel) | 6 | manageGetMyCommissionSummary | ✓ |
 | [IzinEkle](ekranlar/salon-paneli/IzinEkle.png) | İzin veya tatil ekle | 1 | manageCreateTimeOff | ✓ |
@@ -304,7 +305,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Personel](ekranlar/isletme-uygulamasi/Personel.png) | Personel listesi | 10 | manageListStaff | ✓ |
 | [PersonelBos](ekranlar/isletme-uygulamasi/PersonelBos.png) | Personel yok: ilk personeli ekle | 10 | — | ✓ |
 | [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
-| [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, prim | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
+| [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, kişi bilgileri, prim, rol, unvan | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
 | [IzinEkle](ekranlar/isletme-uygulamasi/IzinEkle.png) | İzin ekle (alt sayfa) | 10 | manageCreateTimeOff | ✓ |
 | [IzinEkleSaatli](ekranlar/isletme-uygulamasi/IzinEkleSaatli.png) | İzin ekle: saatli (tek tarih, başlangıç ve bitiş saati) | 10 | manageCreateTimeOff | ✓ |
 | [PersonelHizmetAyar](ekranlar/isletme-uygulamasi/PersonelHizmetAyar.png) | Personel: hizmete özel süre ve ek ücret (alt sayfa) | 10 | manageSetStaffServices | ✓ |
@@ -313,6 +314,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [PersonelHizmetler](ekranlar/isletme-uygulamasi/PersonelHizmetler.png) | Personel: verdiği hizmetler | 10 | manageSetStaffServices | ✓ |
 | [PersonelRol](ekranlar/isletme-uygulamasi/PersonelRol.png) | Personel: rol seçimi (alt sayfa) | 10 | manageUpdateStaff | ✓ |
 | [PersonelUnvan](ekranlar/isletme-uygulamasi/PersonelUnvan.png) | Personel: unvan (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelBilgi](ekranlar/isletme-uygulamasi/PersonelBilgi.png) | Personel: kişi bilgileri (alt sayfa): ad, telefon (değişince davet), takvim rengi (#489) | 10 | manageUpdateStaff | ✓ |
 | [PersonelPasif](ekranlar/isletme-uygulamasi/PersonelPasif.png) | Personel: pasifleştir onayı | 10 | manageUpdateStaff | ✓ |
 | [RezervasyonGaleriFoto](ekranlar/isletme-uygulamasi/RezervasyonGaleriFoto.png) | Rezervasyon sayfası: galeri fotoğrafı (sola, sağa taşı, kaldır; alt sayfa) | 10 | manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
 | [GaleriKirp](ekranlar/isletme-uygulamasi/GaleriKirp.png) | Rezervasyon sayfası: galeri fotoğrafını 4:3 kırpma (galeriden seçince) | 10 | manageAddBrandGalleryPhoto | ✓ |

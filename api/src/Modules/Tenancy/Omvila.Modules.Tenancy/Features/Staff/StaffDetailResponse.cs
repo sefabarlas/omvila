@@ -15,6 +15,7 @@ internal sealed record StaffDetailResponse(
     string? Role,
     string? MembershipStatus,
     string? PhoneMasked,
+    string? Phone,
     string? Bio,
     decimal ServiceCommissionPercent,
     decimal SaleCommissionPercent,

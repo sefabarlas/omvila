@@ -8,6 +8,7 @@ import { queryKeys } from '@/app/query-keys';
 export type StaffSummary = components['schemas']['StaffSummary'];
 export type StaffDetail = components['schemas']['StaffDetail'];
 export type StaffCreate = components['schemas']['StaffCreate'];
+export type StaffUpdate = components['schemas']['StaffUpdate'];
 export type StaffServiceAssignment = components['schemas']['StaffServiceAssignment'];
 export type TimeOffCreate = components['schemas']['TimeOffCreate'];
 export type WeeklyHours = components['schemas']['WeeklyHours'];
@@ -86,6 +87,37 @@ export function useCreateStaff() {
         api.POST('/api/v1/manage/staff', { params: { header: { 'Idempotency-Key': key } }, body }),
       ),
     onSuccess: invalidate,
+  });
+}
+
+/**
+ * Personeli düzenle (salon-paneli/PersonelDuzenle, #489; sözleşme manageUpdateStaff). Telefon değişince üyelik yeni numaraya
+ * taşınır ve "Davet gönderildi"ye döner (T-182); liste, Roller'deki kullanıcılar ve hizmetlerdeki kişiler birlikte yenilenir.
+ */
+export function useUpdateStaff() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  const invalidate = useStaffInvalidation();
+  return useMutation({
+    mutationFn: ({
+      staffId,
+      version,
+      body,
+    }: {
+      staffId: string;
+      version: string;
+      body: StaffUpdate;
+    }) =>
+      unwrap(
+        api.PATCH('/api/v1/manage/staff/{staffId}', {
+          params: { path: { staffId }, header: ifMatch(version) },
+          body,
+        }),
+      ),
+    onSuccess: async (detail) => {
+      queryClient.setQueryData(queryKeys.staffDetail(detail.id), detail);
+      await invalidate();
+    },
   });
 }
 

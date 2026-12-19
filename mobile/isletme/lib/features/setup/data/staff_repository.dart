@@ -230,12 +230,19 @@ class StaffActions {
       ..invalidate(onboardingProvider);
   }
 
-  /// Rol, unvan, online veya pasifleştirme (If-Match). Üretilmiş istemci
-  /// boş unvanı, görünen adı ve bio'yu null olarak gönderir (PATCH'te
-  /// siler); bu yüzden üçü her istekte mevcut değeriyle gider. [title]
-  /// verilirse yeni unvan (null: unvanı kaldır).
+  /// Kişi bilgileri, prim, rol, unvan, online veya pasifleştirme (If-Match).
+  /// Üretilmiş istemci boş unvanı, görünen adı ve bio'yu null olarak
+  /// gönderir (PATCH'te siler); bu yüzden üçü her istekte mevcut değeriyle
+  /// gider. [title] verilirse yeni unvan (null: unvanı kaldır). [phone] E.164;
+  /// değişince üyelik yeni numaraya taşınır, [sendInvite] davet SMS'i
+  /// (T-182).
   Future<StaffDetail> update(
     StaffDetail staff, {
+    String? fullName,
+    String? phone,
+    bool? sendInvite,
+    String? calendarColor,
+    Commission? commission,
     StaffUpdateRoleEnum? role,
     String? Function()? title,
     bool? isBookableOnline,
@@ -246,6 +253,12 @@ class StaffActions {
         ifMatch: ifMatch(staff.version),
         staffId: staff.id,
         staffUpdate: StaffUpdate(
+          fullName: fullName,
+          phone: phone,
+          sendInvite: phone == null ? null : sendInvite,
+          calendarColor: calendarColor,
+          serviceCommissionPercent: commission?.service,
+          saleCommissionPercent: commission?.sale,
           displayName: staff.displayName,
           bio: staff.bio,
           title: title == null ? staff.title : title(),

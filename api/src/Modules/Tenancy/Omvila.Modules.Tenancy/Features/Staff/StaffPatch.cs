@@ -2,11 +2,15 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Omvila.Modules.Tenancy.Domain;
 using Omvila.Modules.Tenancy.Features.Brand;
+using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Tenancy.Features.Staff;
 
-/// <summary>Sözleşme StaffUpdate: gelmeyen alan değişmez, null temizler (ad, renk ve oranlar boşaltılamaz).</summary>
-internal sealed partial record StaffPatch(StaffProfile Profile, StaffRole? Role, IReadOnlyList<Guid>? BranchIds)
+/// <summary>
+/// Sözleşme StaffUpdate: gelmeyen alan değişmez, null temizler (ad, renk, oranlar ve telefon boşaltılamaz). Telefon cep
+/// telefonu olmalı (giriş kodu); <see cref="SendInvite"/> yalnız telefon değişince kullanılır (T-182).
+/// </summary>
+internal sealed partial record StaffPatch(StaffProfile Profile, StaffRole? Role, IReadOnlyList<Guid>? BranchIds, PhoneNumber? Phone, bool SendInvite)
 {
     public static StaffPatch Read(JsonBody input, Domain.Staff staff)
     {
@@ -48,7 +52,30 @@ internal sealed partial record StaffPatch(StaffProfile Profile, StaffRole? Role,
             }
         }
 
-        return new StaffPatch(profile, role, ReadBranchIds(input));
+        return new StaffPatch(profile, role, ReadBranchIds(input), ReadPhone(input), input.Bool("sendInvite", true));
+    }
+
+    private static PhoneNumber? ReadPhone(JsonBody input)
+    {
+        if (!input.Has("phone"))
+        {
+            return null;
+        }
+
+        var text = input.String("phone", null);
+        if (text is null)
+        {
+            input.Errors["phone"] = ["required"];
+            return null;
+        }
+
+        if (!PhoneNumber.TryParse(text, out var phone) || !phone.IsMobile)
+        {
+            input.Errors["phone"] = ["invalid_format"];
+            return null;
+        }
+
+        return phone;
     }
 
     private static List<Guid>? ReadBranchIds(JsonBody input)
