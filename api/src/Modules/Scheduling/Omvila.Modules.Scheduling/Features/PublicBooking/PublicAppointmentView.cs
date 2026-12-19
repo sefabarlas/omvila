@@ -33,7 +33,7 @@ internal sealed record PublicAppointmentView(
     PublicAppointmentView.CancellationView? Cancellation,
     string Version,
     LoyaltyCardProgress? LoyaltyCard = null,
-    MessageChannels? MessageChannels = null)
+    BrandMessageChannels? MessageChannels = null)
 {
     /// <summary>PublicAppointment.brand.</summary>
     internal sealed record BrandView(string Name, string Slug, string? LogoUrl);

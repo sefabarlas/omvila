@@ -74,7 +74,8 @@ internal static class PublicBrandEndpoints
         await session.SetTenantAsync(TenantScope.ForBrand(brandId), ct);
         var brand = await db.Brands.AsNoTracking().SingleAsync(b => b.Id == brandId, ct);
         var page = await db.BookingPageSettings.AsNoTracking().SingleAsync(p => p.BrandId == brandId, ct);
-        var noticeVersion = BrandPrivacyNotice.Version(await db.BrandSettings.AsNoTracking().SingleAsync(s => s.BrandId == brandId, ct), notice.Value);
+        var settings = await db.BrandSettings.AsNoTracking().SingleAsync(s => s.BrandId == brandId, ct);
+        var noticeVersion = BrandPrivacyNotice.Version(settings, notice.Value);
         var cards = await LoadBranchCardsAsync(db, brandId, now, ct);
 
         // Kural: sureler-ve-ayarlar.md ReviewPublicThreshold; sözleşme PublicBrand.rating (salon gösteriyorsa, tüm yayınlanmışlar)
@@ -93,7 +94,7 @@ internal static class PublicBrandEndpoints
             noticeVersion,
             rating,
             cards,
-            channels));
+            channels.ForBrand(settings.CustomerWhatsAppEnabled)));
     }
 
     /// <summary>Açık şubelerin kartları: adres, bugünkü kapanış ve sonraki açılış (BranchOpening).</summary>

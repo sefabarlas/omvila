@@ -11,6 +11,7 @@ using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Jobs;
 using Omvila.TestKit;
 using Omvila.Modules.Customers;
+using Omvila.Modules.Tenancy;
 
 namespace Omvila.Modules.Notifications.IntegrationTests;
 
@@ -142,7 +143,7 @@ public sealed class SmsDeliveryPollingTests(PostgresFixture db) : IAsyncLifetime
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(db.Settings()).Build();
         return db.CreateServices(configure: services =>
         {
-            services.AddNotificationsModule(configuration).AddCustomersModule();
+            services.AddNotificationsModule(configuration).AddCustomersModule().AddTenancyModule(configuration);
             services.Configure<WhatsAppOptions>(o => o.Provider = string.Empty);
             services.AddSingleton<ISmsDeliveryReportPoller>(poller);
         });

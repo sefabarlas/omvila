@@ -3208,6 +3208,7 @@ paths:
                 reminderOffsetsMinutes: [1440, 120]
                 reviewInviteEnabled: true
                 weeklySummaryEmailEnabled: true
+                whatsAppEnabled: true
                 templates:
                   - eventCode: appointment.confirmed
                     variant: null
@@ -9172,7 +9173,9 @@ components:
       type: object
       description: |
         Platformda açık mesaj kanalları (T-177). İstemci metinleri buna göre yazar: yalnız WhatsApp → "WhatsApp'tan"; ikisi de açık →
-        "WhatsApp'tan, ulaşmazsa SMS ile"; yalnız SMS → "SMS ile". SMS kapalıyken elle SMS ve davet SMS'i gösterilmez.
+        "WhatsApp'tan, ulaşmazsa SMS ile"; yalnız SMS → "SMS ile". SMS kapalıyken elle SMS ve davet SMS'i gösterilmez. Bir markaya bağlı
+        yanıtlarda (ManageSession, PublicBrand, PublicAppointment) whatsAppEnabled markanın "Müşteri mesajlarını WhatsApp ile gönder"
+        anahtarını da yansıtır (NotificationSettings.whatsAppEnabled; H-07 K3): anahtar kapalı ve SMS açıksa false.
       required: [whatsAppEnabled, smsEnabled]
       properties:
         whatsAppEnabled: { type: boolean, description: Randevu ve kapora mesajları WhatsApp'tan gider, example: true }
@@ -10663,7 +10666,7 @@ components:
       description: |
         Ayarlar → Bildirimler ve SMS. reminderOffsetsMinutes ve reviewInviteEnabled için kanonik kaynak; BrandSettings'teki aynı adlı alanlar
         aynı saklanan değeri yansıtır (deprecated).
-      required: [reminderOffsetsMinutes, reviewInviteEnabled, weeklySummaryEmailEnabled, templates, version]
+      required: [reminderOffsetsMinutes, reviewInviteEnabled, weeklySummaryEmailEnabled, whatsAppEnabled, templates, version]
       properties:
         reminderOffsetsMinutes:
           type: array
@@ -10678,6 +10681,13 @@ components:
           description: |
             "Haftalık özet e-postası": her pazartesi geçen haftanın özeti işletmenin e-postasına gider (owner.weekly_summary).
             Varsayılan açık. Diğer işletme e-postaları (abonelik, havale, kontör) kapatılamaz.
+        whatsAppEnabled:
+          type: boolean
+          description: |
+            "Müşteri mesajlarını WhatsApp ile gönder" (H-07 K3). Varsayılan açık. Kapalıysa ve SMS açıksa markanın müşteriye giden bütün
+            mesajları (rezervasyon doğrulama kodu dahil) WhatsApp denenmeden SMS ile gider. Panel anahtarı yalnız platformda WhatsApp ve SMS
+            ikisi de açıkken gösterir (ManageSession.messageChannels platform değerini değil markanın etkin değerini taşıdığından ayarın
+            kendisi buradan okunur)
         templates:
           type: array
           description: Salonun ezebildiği SMS şablonları
@@ -10697,6 +10707,11 @@ components:
           example: [1440, 120]
         reviewInviteEnabled: { type: boolean, description: Değerlendirme daveti açık mı }
         weeklySummaryEmailEnabled: { type: boolean, description: 'Haftalık özet e-postası açık mı; gönderilmezse değişmez' }
+        whatsAppEnabled:
+          type: boolean
+          description: |
+            "Müşteri mesajlarını WhatsApp ile gönder"; gönderilmezse değişmez. SMS kapalıyken false 400 validation_failed,
+            errors.whatsAppEnabled = [unavailable] (mesaj gönderecek kanal kalmaz)
         templates:
           type: array
           description: Değiştirilen şablonlar; gönderilmeyen şablon olduğu gibi kalır

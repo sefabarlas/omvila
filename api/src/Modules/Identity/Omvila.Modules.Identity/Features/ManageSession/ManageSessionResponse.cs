@@ -11,4 +11,4 @@ internal sealed record ManageSessionResponse(
     IReadOnlyList<SessionBranch> Branches,
     SessionSubscription Subscription,
     SessionSmsCredits? SmsCredits,
-    MessageChannels MessageChannels);
+    BrandMessageChannels MessageChannels);

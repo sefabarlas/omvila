@@ -10,6 +10,7 @@ using Omvila.Modules.Notifications;
 using Omvila.SharedKernel;
 using Omvila.TestKit;
 using Omvila.Modules.Customers;
+using Omvila.Modules.Tenancy;
 
 namespace Omvila.Modules.Identity.IntegrationTests;
 
@@ -36,7 +37,7 @@ public sealed class OtpTests(PostgresFixture db) : IAsyncLifetime
         }
 
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(db.Settings()).Build();
-        _services = db.CreateServices(configure: s => s.AddIdentityModule(configuration).AddNotificationsModule(configuration).AddCustomersModule());
+        _services = db.CreateServices(configure: s => s.AddIdentityModule(configuration).AddNotificationsModule(configuration).AddCustomersModule().AddTenancyModule(configuration));
     }
 
     public async ValueTask DisposeAsync() => await _services.DisposeAsync();

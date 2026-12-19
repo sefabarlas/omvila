@@ -44,7 +44,9 @@ internal static partial class PublicOtpEndpoints
         AccessTokenIssuer tokens,
         IPublicBookingQueries booking,
         ICustomerDirectory customers,
-        MessageChannels channels, CancellationToken ct)
+        ITenantQueries tenants,
+        MessageChannels channels,
+        CancellationToken ct)
     {
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
         PhoneNumber? phone = null;
@@ -79,8 +81,10 @@ internal static partial class PublicOtpEndpoints
             return TypedResults.Ok(new PublicOtpRequestResult("AlreadyVerified", Booking: result));
         }
 
-        // Kural: sözleşme PublicOtpRequest.channel (K3, "SMS ile al"): SMS açıksa kod WhatsApp denenmeden SMS'ten gider.
-        var smsOnly = body.Channel == MessageChannel.Sms && channels.SmsEnabled;
+        // Kural: sözleşme PublicOtpRequest.channel (K3, "SMS ile al") ve NotificationSettings.whatsAppEnabled (salon anahtarı): SMS açıksa
+        // kod WhatsApp denenmeden SMS'ten gider.
+        var smsOnly = channels.SmsEnabled
+            && (body.Channel == MessageChannel.Sms || !await tenants.AllowsCustomerWhatsAppAsync(scope.BrandId, ct));
         var issued = await otp.RequestAsync(phone!, OtpPurpose.PublicBooking, scope.BranchId, smsOnly, ct);
         return issued.ToHttp(i => TypedResults.Ok(new PublicOtpRequestResult(
             "CodeSent",
