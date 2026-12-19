@@ -15,7 +15,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | D3 | Test sunucusu diski | %81, derleme önbelleği 66 GB; aynı uyarı açık. Açılışa kadar `omvila.com.tr` Yakında sayfası ve canlının dış erişilebilirlik denetimi bu sunucuda | ✅ #581; 19.12 temizlikle %18 |
 | D4 | **`infra.job_runs`** | 9 günde 1,42 milyon satır, 345 MB (veritabanının tamamı 359 MB, canlı veri yokken). Saniyede bir çalışan `DispatchIntegrationEvents` ve `DispatchNotifications` her çalışmayı yazıyor, silen iş yoktu. Yerel `pg_dump` bu yüzden günde ~6 MB büyüyor (21 → 45 MB) | 🔴 #580 (7 gün saklama) |
 | D5 | Gece yedeği | `omvila-backup.timer` 00:30 UTC (03:30 TSİ). Son başarı 19.12 00:39 UTC; WAL-G'de 10.12'den bu yana 11 tam yedek, 15'ten eskiler silinir; yerel `pg_dump` 7 gün | ✅ |
-| D6 | WAL arşivi | `pg_stat_archiver`: 12.578 arşiv, 8 hata (hepsi 10.12, #392 öncesi), son arşiv dakikalık. `archive_timeout = 60s` günde ~1.440 bölüm yazar; yedek kovasının doluluğu (100 GB kota) sunucudan ölçülemedi | 🟡 panelden bakılır (§ 2 İ12) |
+| D6 | WAL arşivi | `pg_stat_archiver`: 12.578 arşiv, 8 hata (hepsi 10.12, #392 öncesi), son arşiv dakikalık. `archive_timeout = 60s` günde ~1.440 bölüm yazar; yedek kovası 19.12'de panelden ölçüldü: 690,7 MB, 13.055 nesne (100 GB kotanın %0,7'si; 10.12'den bu yana günde ~75 MB); versioning ve object lock (14 gün) açık | ✅ 19.12 |
 | D7 | Geri yükleme provası | 10.12'de iki kez, canlı veri yokken; IBAN çözme denenememişti. 19.12'de canlı veriyle yeniden yapıldı: 64 sn, satır sayıları tutuyor, IBAN 1/1 çözüldü ([canli-ortam.md](canli-ortam.md) § 5) | ✅ 19.12 |
 | D8 | Sertifikalar | `salon`, `admin`, `api`, `r` 10 Mart 2027'ye, `grafana` 11 Mart 2027'ye kadar (Let's Encrypt; Caddy kendisi yeniler) | ✅ |
 | D9 | Alan adları | `salon`, `admin`, `api`, `r`, `grafana` canlıyı gösteriyor. `omvila.com.tr` ve `www` test sunucusunda (Yakında; `www` 302). Canlıda `SITE_TLS=tls internal` var. Canlıdaki tanıtım sitesi (Host başlığıyla denendi): `/`, `/fiyatlar/`, `/yasal/*` 200, `robots.txt` açık, `/giris` panele yönleniyor; `/yakinda/` canlıda da yayında | ✅ açılışta geçiş (§ 5) |
@@ -70,7 +70,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | İ9 | `production.env`'den kullanılmayan `ILETISIM_*` satırlarının silinmesi | Ürün sahibi | Açılıştan sonra |
 | İ10 | Dilim demoları ve kapanışları (Dilim 1–6, 8–11) | Ürün sahibi | Açılıştan bağımsız |
 | İ11 | WAL arşivi yaşı metriği ve uyarısı (ADR-0012 takip) | Ajan | Ocak |
-| İ12 | Yedek kovasının doluluğu sunucu.com.tr panelinden (100 GB; %80'de sağlayıcı uyarır) | Ürün sahibi | 21.12 |
+| İ12 | ✅ Yedek kovasının doluluğu sunucu.com.tr panelinden (100 GB; %80'de sağlayıcı uyarır): 19.12'de 690,7 MB (%0,7), ürün sahibi baktı. Bu hızla kota yıllarca yeter; açılıştan sonra ayda bir bakılır | Ürün sahibi | 21.12 |
 
 ## 3. Takvim (19–26 Aralık)
 
