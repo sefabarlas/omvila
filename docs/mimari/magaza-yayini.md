@@ -33,7 +33,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" inceleme numarasıyla kayıtlı, 18 hizmet ve 4 randevu var; kurulum adımları bitmedi (durum `Onboarding`), müşteri inceleme numarası hiç girmedi |
 | OMVILA İşletme'de hesap silme | (c) | § 8 R1: Apple 5.1.1(v); API, uygulama, platform paneli main'de (#568, #570, #571, #573, #576) |
 | Canlıda platform panelinin "Kapatma talebi" sekmesi | (c) | 19 Aralık'ta `canli-dagitim` ile `53a4e14b` canlıda (önce test sunucusunda denendi); #572, #573, #576 dahil |
-| Gönderilecek iOS yapısı | (b) | Yapı 119 R6 `Info.plist` metnini (#572) içermez; K3 (kanal tercihi) birleştikten sonra `mobil-yayin-ios` `ikisi`/`canli` ile yeni yapı (§ 2.2) |
+| Gönderilecek iOS yapısı | (b) | 19 Aralık: iki uygulama canlı ortamla yapı 122 (`53a4e14b`, R6 Info.plist dahil) TestFlight'a yüklendi. K3 birleşirse `mobil-yayin-ios` (ikisi, canli) yeniden çalıştırılır; gönderimde en son yapı seçilir |
 | İşletme uygulamasında kontör ve abonelik satın alma | (c) | § 8 R2: karar 17 Aralık 2026; satın alma akışları uygulamadan kaldırıldı |
 | Play hesap silme bağlantısı (web) | (a) | § 8 R3: `https://omvila.com.tr/yasal/hesap-silme/` (tanıtım sitesi; açılışa kadar test sunucusunda) |
 | Play öne çıkan görsel (1024 × 500) | (c) | § 6; `design/ekranlar/bildirim-dagitim/PlayOneCikan*.png`, yükleme (b) |
