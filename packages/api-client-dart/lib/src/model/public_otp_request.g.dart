@@ -11,6 +11,8 @@ abstract class _$PublicOtpRequestCWProxy {
 
   PublicOtpRequest branchId(String branchId);
 
+  PublicOtpRequest channel(MessageChannel? channel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicOtpRequest(...).copyWith.fieldName(value)`.
@@ -19,7 +21,11 @@ abstract class _$PublicOtpRequestCWProxy {
   /// ```dart
   /// PublicOtpRequest(...).copyWith(id: 12, name: "My name")
   /// ```
-  PublicOtpRequest call({String phone, String branchId});
+  PublicOtpRequest call({
+    String phone,
+    String branchId,
+    MessageChannel? channel,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -35,6 +41,9 @@ class _$PublicOtpRequestCWProxyImpl implements _$PublicOtpRequestCWProxy {
   @override
   PublicOtpRequest branchId(String branchId) => call(branchId: branchId);
 
+  @override
+  PublicOtpRequest channel(MessageChannel? channel) => call(channel: channel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicOtpRequest(...).copyWith.fieldName(value)`.
@@ -47,6 +56,7 @@ class _$PublicOtpRequestCWProxyImpl implements _$PublicOtpRequestCWProxy {
   PublicOtpRequest call({
     Object? phone = const $CopyWithPlaceholder(),
     Object? branchId = const $CopyWithPlaceholder(),
+    Object? channel = const $CopyWithPlaceholder(),
   }) {
     return PublicOtpRequest(
       phone: phone == const $CopyWithPlaceholder() || phone == null
@@ -57,6 +67,10 @@ class _$PublicOtpRequestCWProxyImpl implements _$PublicOtpRequestCWProxy {
           ? _value.branchId
           // ignore: cast_nullable_to_non_nullable
           : branchId as String,
+      channel: channel == const $CopyWithPlaceholder()
+          ? _value.channel
+          // ignore: cast_nullable_to_non_nullable
+          : channel as MessageChannel?,
     );
   }
 }
@@ -78,9 +92,27 @@ PublicOtpRequest _$PublicOtpRequestFromJson(Map<String, dynamic> json) =>
       final val = PublicOtpRequest(
         phone: $checkedConvert('phone', (v) => v as String),
         branchId: $checkedConvert('branchId', (v) => v as String),
+        channel: $checkedConvert(
+          'channel',
+          (v) => $enumDecodeNullable(
+            _$MessageChannelEnumMap,
+            v,
+            unknownValue: MessageChannel.unknownDefaultOpenApi,
+          ),
+        ),
       );
       return val;
     });
 
 Map<String, dynamic> _$PublicOtpRequestToJson(PublicOtpRequest instance) =>
-    <String, dynamic>{'phone': instance.phone, 'branchId': instance.branchId};
+    <String, dynamic>{
+      'phone': instance.phone,
+      'branchId': instance.branchId,
+      'channel': ?_$MessageChannelEnumMap[instance.channel],
+    };
+
+const _$MessageChannelEnumMap = {
+  MessageChannel.whatsApp: 'WhatsApp',
+  MessageChannel.sms: 'Sms',
+  MessageChannel.unknownDefaultOpenApi: 'unknown_default_open_api',
+};

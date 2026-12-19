@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/message_channel.dart';
 import 'package:omvila_api/src/model/appointment_item_request.dart';
 import 'package:omvila_api/src/model/public_appointment_create_use_package_items_inner.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -41,6 +42,8 @@ class PublicAppointmentCreate {
     required  this.privacyNoticeVersion,
 
      this.marketingConsent = false,
+
+     this.messageChannel,
   });
 
   @JsonKey(
@@ -155,6 +158,20 @@ class PublicAppointmentCreate {
 
 
 
+      /// Randevu mesajlarının kanalı (H-07 K3; rezervasyon Bilgileriniz ve uygulama Son kontrol, \"SMS ile al\"). Gönderilirse o marka için WhatsAppMessages kanal tercihi (ConsentRecord; WhatsApp = verildi, Sms = verilmedi) privacyNoticeVersion ile yazılır; değer son kayıtla aynıysa satır yazılmaz. Gönderilmezse kayıt değişmez. Kanal tercihi açık rıza değildir, kampanya onayından ayrıdır. SMS kapalıyken Sms yok sayılır (WhatsApp tek kanal). Tercih Sms ise bu markanın müşteriye giden mesajlarında WhatsApp denenmez 
+  @JsonKey(
+    
+    name: r'messageChannel',
+    required: false,
+    includeIfNull: false,
+  unknownEnumValue: MessageChannel.unknownDefaultOpenApi,
+  )
+
+
+  final MessageChannel? messageChannel;
+
+
+
 
 
     @override
@@ -167,7 +184,8 @@ class PublicAppointmentCreate {
       other.usePackageItems == usePackageItems &&
       other.privacyNoticeAcknowledged == privacyNoticeAcknowledged &&
       other.privacyNoticeVersion == privacyNoticeVersion &&
-      other.marketingConsent == marketingConsent;
+      other.marketingConsent == marketingConsent &&
+      other.messageChannel == messageChannel;
 
     @override
     int get hashCode =>
@@ -179,7 +197,8 @@ class PublicAppointmentCreate {
         usePackageItems.hashCode +
         privacyNoticeAcknowledged.hashCode +
         privacyNoticeVersion.hashCode +
-        marketingConsent.hashCode;
+        marketingConsent.hashCode +
+        messageChannel.hashCode;
 
   factory PublicAppointmentCreate.fromJson(Map<String, dynamic> json) => _$PublicAppointmentCreateFromJson(json);
 

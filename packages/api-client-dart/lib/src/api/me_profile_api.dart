@@ -15,6 +15,7 @@ import 'package:omvila_api/src/model/me_account_deletion_confirm.dart';
 import 'package:omvila_api/src/model/me_account_deletion_result.dart';
 import 'package:omvila_api/src/model/me_consent_list.dart';
 import 'package:omvila_api/src/model/me_marketing_consent_update.dart';
+import 'package:omvila_api/src/model/me_message_channel_update.dart';
 import 'package:omvila_api/src/model/me_profile.dart';
 import 'package:omvila_api/src/model/me_profile_update.dart';
 import 'package:omvila_api/src/model/otp_challenge_response.dart';
@@ -398,6 +399,103 @@ _responseData = rawData == null ? null : deserialize<OtpChallengeResponse, OtpCh
 
     try {
       _bodyData = jsonEncode(meMarketingConsentUpdate);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    MeConsentList? _responseData;
+
+    try {
+final rawData = _response.data;
+_responseData = rawData == null ? null : deserialize<MeConsentList, MeConsentList>(rawData, 'MeConsentList', growable: true);
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MeConsentList>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Bir salonun randevu mesajlarının kanalını seç (WhatsApp veya SMS)
+  /// İzinlerim › Randevu mesajları seçicisi (H-07 K3). Kanal tercihi açık rıza değildir; sunucu o marka için WhatsAppMessages kaydını (ConsentRecord, Channel CustomerApp; WhatsApp &#x3D; verildi, Sms &#x3D; verilmedi) müşterinin son aydınlatma metni sürümüyle ekler. Değer zaten aynıysa yeni satır yazılmaz; istek kendiliğinden idempotenttir, If-Match almaz. Müşteri kaydı olmayan marka 404 not_found. SMS kapalıysa Sms seçimi 400 validation_failed, errors.channel &#x3D; [unavailable] (WhatsApp tek kanal). Yanıt güncel listedir. 
+  ///
+  /// Parameters:
+  /// * [meMessageChannelUpdate] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [MeConsentList] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<MeConsentList>> meUpdateMessageChannel({ 
+    required MeMessageChannelUpdate meMessageChannelUpdate,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/me/consents/message-channel';
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'meBearer',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      _bodyData = jsonEncode(meMessageChannelUpdate);
 
     } catch(error, stackTrace) {
       throw DioException(
