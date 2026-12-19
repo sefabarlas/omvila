@@ -65,7 +65,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | İ4 | Google Play: 19.12 D-U-N-S ön başvurusu CRIF Türkiye'ye yapıldı, dönüş bekleniyor; sonra Play kurumsal hesap ve dahili test ([magaza-yayini.md](magaza-yayini.md) § 2.1) | Ürün sahibi | D-U-N-S sonrası, tahminen Ocak 2027 (D2) |
 | İ5 | Canlıda `/yakinda/` yolunun `/`'a yönlenmesi (açılıştan sonra Haber al formu anlamsız) | Ajan | 24.12 |
 | İ6 | Test sunucusundaki Yakında kuralının kaldırılması (DNS gidince Caddy `omvila.com.tr` sertifikasını yenileyemez, günlükte hata birikir) | Ajan | 28.12 |
-| İ7 | Google Takvim gerçek istemci (K7); o zamana kadar kapalı | Ürün sahibi | Açılıştan sonra |
+| İ7 | Google Takvim gerçek istemci (K7); o zamana kadar kapalı. Kapalıyken panel kartı ve uygulama menü satırı gizlenir (ürün sahibi kararı 19.12.2026, T-181; kod işi 22.12'ye kadar) | Ürün sahibi (istemci), ajan (gizleme) | Gizleme 22.12; istemci açılıştan sonra |
 | İ8 | `ANDROID_CERT_SHA256` (Android uygulama bağlantıları) | Ürün sahibi | Play yayınıyla |
 | İ9 | `production.env`'den kullanılmayan `ILETISIM_*` satırlarının silinmesi | Ürün sahibi | Açılıştan sonra |
 | İ10 | Dilim demoları ve kapanışları (Dilim 1–6, 8–11) | Ürün sahibi | Açılıştan bağımsız |
