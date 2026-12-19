@@ -681,7 +681,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 15 Şubat Pazartesi | `bilgi-bos-saat` (taslak hazır) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
 | 16 Şubat Salı | 1. en iyi video | Yeniden | 24 Ocak istatistiğine göre, farklı açılış başlığıyla |
 | 17 Şubat Çarşamba | `sesli-mesaj` (taslak hazır) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
-| 18 Şubat Perşembe | `soru-kontor` (yeni) | Soru-cevap | "Mesaj kontörü bitince ne olur?" SMS gönderilmez, uygulama bildirimi sürer, sahibe e-posta gider; kontör paketi alınır (`owner.credits_exhausted`). Tutar yok |
+| 18 Şubat Perşembe | `soru-kontor` (taslak hazır) | Soru-cevap | "SMS kontörü bitince ne olur?" Randevular durmaz, SMS gönderilmez; azalınca panelde uyarı ve e-posta, bitince günde bir e-posta (`owner.credits_low`, `owner.credits_exhausted`); "Kontör al", havaleyle. Tutar, eşik sayısı ve uygulama bildirimi yok |
 | 19 Şubat Cuma | `surukle` (yeni) | Ürün | Randevu takvimde sürüklenip başka saate ya da personele taşınır; dolu yere bırakılamaz, müşteriye haber gider (Dilim 2 KK12) |
 | 20 Şubat Cumartesi | `sablon-yorum` (yeni) | Şablon | Müşteri yorumu kartı: alıntı alanı boş, ad yerine baş harf |
 | 21 Şubat Pazar | 2. en iyi video | Yeniden | İstatistiğe göre |
@@ -1213,6 +1213,7 @@ Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5)
 | 3 | `soru-veri` | "Müşteri listem kimde kalır?" Sizde: başka salon göremez, istediğiniz an CSV olarak indirirsiniz, eski listeyi CSV ile getirirsiniz. Panelde Müşteriler › Dışa aktar, yetki işletme sahibinde; abonelik kapansa da panel salt okunur, liste dışa aktarılır. Arşiv ve silme süreleri anılmaz | Taslak |
 | 4 | `soru-iptal` | "Müşteri iptal için beni aramak zorunda mı?" Hayır: randevu mesajındaki bağlantıdan iptal eder ya da saatini değiştirir; üye olmaz, uygulama indirmez; iptal edilen saat takvimde boşalır. Ücretsiz iptal süresini salon Ayarlar › Randevu kuralları'ndan belirler; süre geçince bağlantı "salonu arayın" der, salon her zaman iptal edebilir. Kanal adı ve süre sayısı anılmaz | Taslak |
 | 5 | `soru-online-hizmet` | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: önce görüşmek istediğiniz hizmeti online randevuya kapatırsınız, sayfada görünmez; aynı ayar personelde de var; özel gün eklenen gün online randevuya kapanır. Açık olanı da "Randevular onayımla kesinleşsin" ile görmeden kesinleştirmezsiniz. Salonu tümden kapatan ayar olmadığı için o vaat edilmez | Taslak |
+| 6 | `soru-kontor` | "SMS kontörü bitince ne olur?" Cevap "Durmaz.": Randevu (online randevu alınır, takvim çalışır) / SMS (kontör gelene kadar gönderilmez) / Haber (azalınca panelde uyarı ve e-posta, bitince günde bir e-posta). Son sayfa "Bitmeden alın.": panelde "Kontör al", paket seçilir, havaleyle ödenir; bakiye Ayarlar › Bildirimler ve SMS'te. Tutar, eşik sayısı, uygulama bildirimi ve WhatsApp yok | Taslak |
 
 **soru-uygulama**
 ```
@@ -1294,6 +1295,15 @@ Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #salonyönetimi #omvila
+```
+
+**soru-kontor** (18 Şubat)
+```
+SMS kontörü bitince ne olur? Randevular durmaz: bağlantınızdan online randevu alınır, takviminiz çalışır. Kontör gelene kadar yalnız müşteriye SMS gönderilmez. Kontör azalınca panelde uyarı ve e-posta, bitince günde bir e-posta gelir. Bitmeden panelde "Kontör al"a basın, paketi seçin, havaleyle ödeyin.
+
+Sorunuz mu var? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #sms #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
