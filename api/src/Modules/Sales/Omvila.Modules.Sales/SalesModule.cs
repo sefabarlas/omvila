@@ -4,6 +4,7 @@ using NodaTime;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Sales.Features.Cash;
 using Omvila.Modules.Sales.Features.Commissions;
 using Omvila.Modules.Sales.Features.CustomerPayments;
@@ -58,6 +59,7 @@ public static class SalesModule
         services.AddScoped<Features.Reports.CommissionReportReader>();
         services.AddUniqueConstraintError(CashDayCloseConfiguration.BranchDayIndex, ErrorCodes.CashDayAlreadyClosed);
         // Müşteri birleştirme ve KVKK silmesi (T-92): tahsilatlar.
+        services.AddArchivedBrandPurger<SalesArchivedBrandPurger>();
         services.AddScoped<CustomerPaymentsParticipant>();
         services.AddScoped<Customers.Contracts.ICustomerMergeParticipant>(sp => sp.GetRequiredService<CustomerPaymentsParticipant>());
         services.AddScoped<Customers.Contracts.ICustomerErasureParticipant>(sp => sp.GetRequiredService<CustomerPaymentsParticipant>());

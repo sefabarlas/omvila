@@ -261,6 +261,24 @@ public sealed class SubscriptionTests
         cancelled.ArchivesOn(30).ShouldBe(archivesOn);
     }
 
+    // Kural: kisisel-veri-envanteri.md § 7 E5 (arşivden ArchivedBrandDeletionDays sonra, bir kez)
+    [Fact]
+    public void BrandDataErasure_DueDeletionDaysAfterArchive_Once()
+    {
+        var subscription = Cancelled();
+        subscription.IsDueForBrandDataErasure(Now, 90).ShouldBeFalse("arşivlenmedi");
+        Should.Throw<DomainException>(() => subscription.MarkBrandDataErased(Now));
+
+        subscription.MarkBrandArchived(Now);
+        subscription.IsDueForBrandDataErasure(Now + Duration.FromDays(90) - Duration.FromSeconds(1), 90).ShouldBeFalse();
+        subscription.IsDueForBrandDataErasure(Now + Duration.FromDays(90), 90).ShouldBeTrue();
+
+        subscription.MarkBrandDataErased(Now + Duration.FromDays(90));
+        subscription.MarkBrandDataErased(Now + Duration.FromDays(91));
+        subscription.BrandDataErasedUtc.ShouldBe(Now + Duration.FromDays(90));
+        subscription.IsDueForBrandDataErasure(Now + Duration.FromDays(91), 90).ShouldBeFalse();
+    }
+
     [Fact]
     public void BillingCalendar_YearlyPeriodEndsDayBeforeAnniversary() =>
         BillingCalendar.PeriodEnd(new LocalDate(2026, 12, 9), BillingCycle.Yearly).ShouldBe(new LocalDate(2027, 12, 8));

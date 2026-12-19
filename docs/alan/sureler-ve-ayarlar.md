@@ -208,6 +208,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `PastDueGraceDays` | 7 | 7 gün hatırlatma, sonra salt okunur | |
 | `ReadOnlyToCancelledDays` | 30 | Salt okunurdan 30 gün sonra iptal (durum-makinesi.md § 8 "ReadOnly → Cancelled: 30 gün"; `CancelledArchiveDays`'ten ayrı anahtar, T-118) | |
 | `CancelledArchiveDays` | 30 | İptalden 30 gün sonra arşiv | |
+| `ArchivedBrandDeletionDays` | 90 | Arşivden 90 gün sonra salonun müşteri ve personel verisi anonimleşir (`PurgeArchivedBrandData`, günlük; `Platform:ArchivedBrandDeletionDays`). Veri işleme eki "en geç 90 gün" taahhüt eder: değer 90'ı geçmez. Ürün sahibi kararı 2026-12-19: anonimleştirme, personel dahil (kisisel-veri-envanteri.md § 7 E5) | ✔ |
 | `TrialEndingNoticeDays` | 3 | owner.trial_ending e-postası deneme bitmeden 3 gün önce (bildirimler.md § E-posta) | |
 | `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142; `Platform:PaymentNoticeMatchBusinessDays`) | ✔ |
 | `ReadOnlyNoticeDays` | 1 | owner.subscription_read_only_soon e-postası salt okunura geçmeden bu kadar gün önce, gecikme dönemi başına bir kez (T-143) | |

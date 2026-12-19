@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using Omvila.Infrastructure.Files;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.Modules.Tenancy.Features.BankAccount;
 using Omvila.Modules.Tenancy.Features.Brand;
@@ -37,6 +38,7 @@ public static class TenancyModule
         services.AddScoped<IBrandBankAccounts, BrandBankAccounts>();
         // Abonelik: faturalama bilgisi ve iptal sonrası arşiv (Platform, ADR-0006 K4).
         services.AddScoped<IBrandBilling, BrandBilling>();
+        services.AddArchivedBrandPurger<TenancyArchivedBrandPurger>();
         services.AddModuleDbContext<TenancyDbContext>(TenancyDbContext.Schema);
         services.AddScoped<SlugRegistry>();
         services.AddScoped<ITenantProvisioning, TenantProvisioning>();
