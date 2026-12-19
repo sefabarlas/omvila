@@ -9,6 +9,7 @@ using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Idempotency;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Infrastructure.Security;
+using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Tenancy.Contracts;
@@ -94,6 +95,7 @@ internal static class CustomerEndpoints
         IPermissionResolver permissions,
         CustomerSummaryDetails details,
         ICustomerMessageStatus messages,
+        IMessageChannelPreferences channels,
         IClock clock,
         CancellationToken ct)
     {
@@ -107,7 +109,12 @@ internal static class CustomerEndpoints
         var view = await CustomerViewContext.LoadAsync(brandId, user, tenants, permissions, clock, ct);
         var items = await details.FillAsync(brandId, [row.ToResponse(view)], view, ct);
         var last = row.PhoneE164 is { } phone ? await messages.GetLastAsync(brandId, phone, ct) : null;
-        return TypedResults.Ok(items[0] with { LastNotification = last });
+
+        // Kural: sözleşme CustomerSummary.messageChannel (K3; yalnız müşteri kartında, müşteri seçmediyse yok)
+        var preference = (await channels.LatestAsync(row.CustomerId, [brandId], ct)).TryGetValue(brandId, out var whatsApp)
+            ? whatsApp ? MessageChannel.WhatsApp : MessageChannel.Sms
+            : (MessageChannel?)null;
+        return TypedResults.Ok(items[0] with { LastNotification = last, MessageChannel = preference });
     }
 
     // Personel rolü (takvimde yalnız kendi kolonu, calendar.view = K) yalnız kendi kalemi olan randevuları görür.

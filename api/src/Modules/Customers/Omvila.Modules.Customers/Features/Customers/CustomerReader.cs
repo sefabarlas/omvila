@@ -26,6 +26,7 @@ internal sealed class CustomerReader(CustomersDbContext db, ICustomerPackageBadg
         select new CustomerRow
         {
             Id = b.Id,
+            CustomerId = b.CustomerId,
             IsAnonymized = b.AnonymizedUtc != null,
             FullName = b.DisplayName ?? c.FullName,
             PhoneE164 = c.PhoneE164,

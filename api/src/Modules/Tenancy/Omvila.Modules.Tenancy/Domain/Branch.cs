@@ -71,6 +71,22 @@ internal sealed class Branch
 
     /// <summary>Kayıttaki ilk şube: ad "Merkez", saat dilimi Europe/Istanbul, adres sonra girilir (dilim-01).</summary>
     /// <summary>Eşzamanlı düzenleme sürümü (PostgreSQL xmin; If-Match/ETag).</summary>
+    /// <summary>
+    /// Arşivlenen markanın şube adresi ve iletişimi (kisisel-veri-envanteri.md § 7 E5, O4; şahıs işletmesinde sahibin adresi olabilir):
+    /// adres satırları boşalır, posta kodu, konum, telefon ve e-posta silinir. Ad ve saat dilimi kalır.
+    /// </summary>
+    public void EraseContactDetails()
+    {
+        AddressLine = string.Empty;
+        District = string.Empty;
+        City = string.Empty;
+        PostalCode = null;
+        Latitude = null;
+        Longitude = null;
+        Phone = null;
+        Email = null;
+    }
+
     public uint Version { get; private set; }
 
     public static Branch CreateFirst(Guid id, Guid brandId, string name, string slug, string timeZoneId, Instant now) => new()

@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using NodaTime;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Retention;
 using Omvila.Modules.Integrations.Calendar;
 using Omvila.Modules.Integrations.Contracts;
 using Omvila.Modules.Integrations.Features.GoogleCalendar;
@@ -35,6 +36,7 @@ public static class IntegrationsModule
         services.AddScoped<CalendarConnections>();
         services.AddScoped<ICalendarLinkQueries, CalendarLinkQueries>();
         services.AddScoped<IPlatformCalendarLinks, PlatformCalendarLinks>();
+        services.AddArchivedBrandPurger<IntegrationsArchivedBrandPurger>();
         services.AddPeriodicJob<RefreshCalendarTokens, CalendarOptions>(o => Duration.FromSeconds(o.SyncIntervalSeconds));
         services.AddPeriodicJob<SyncCalendarEvents, CalendarOptions>(o => Duration.FromSeconds(o.SyncIntervalSeconds));
         // Demo verisi --reset (T-74): markanın bağlantıları ve aktarım kayıtları.

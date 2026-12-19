@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/message_channel.dart';
 import 'package:omvila_api/src/model/money.dart';
 import 'package:omvila_api/src/model/customer_last_notification.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -53,6 +54,8 @@ class CustomerSummary {
     required  this.tags,
 
      this.notes,
+
+     this.messageChannel,
 
      this.lastNotification,
   });
@@ -244,6 +247,20 @@ class CustomerSummary {
 
 
 
+      /// \"Mesaj tercihi · SMS · müşteri seçti\" (H-07 K3): müşterinin bu markada seçtiği randevu mesajı kanalı; yalnız müşteri kartında (manageGetCustomer) döner, müşteri hiç seçmediyse null (satır gösterilmez). Salon değiştiremez 
+  @JsonKey(
+    
+    name: r'messageChannel',
+    required: false,
+    includeIfNull: false,
+  unknownEnumValue: MessageChannel.unknownDefaultOpenApi,
+  )
+
+
+  final MessageChannel? messageChannel;
+
+
+
       /// \"Son bildirim · WhatsApp · teslim edildi\": müşteriye giden son bildirim; yalnız müşteri kartında (manageGetCustomer) döner, hiç gitmediyse null
   @JsonKey(
     
@@ -276,6 +293,7 @@ class CustomerSummary {
       other.isNoShowRisk == isNoShowRisk &&
       other.tags == tags &&
       other.notes == notes &&
+      other.messageChannel == messageChannel &&
       other.lastNotification == lastNotification;
 
     @override
@@ -295,6 +313,7 @@ class CustomerSummary {
         isNoShowRisk.hashCode +
         tags.hashCode +
         (notes == null ? 0 : notes.hashCode) +
+        (messageChannel == null ? 0 : messageChannel.hashCode) +
         (lastNotification == null ? 0 : lastNotification.hashCode);
 
   factory CustomerSummary.fromJson(Map<String, dynamic> json) => _$CustomerSummaryFromJson(json);

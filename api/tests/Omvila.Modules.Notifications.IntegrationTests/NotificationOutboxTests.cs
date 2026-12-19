@@ -8,6 +8,7 @@ using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Jobs;
 using Omvila.TestKit;
+using Omvila.Modules.Customers;
 
 namespace Omvila.Modules.Notifications.IntegrationTests;
 
@@ -146,7 +147,7 @@ public sealed class NotificationOutboxTests(PostgresFixture db) : IAsyncLifetime
     private ServiceProvider Services()
     {
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(db.Settings()).Build();
-        return db.CreateServices(configure: services => services.AddNotificationsModule(configuration));
+        return db.CreateServices(configure: services => services.AddNotificationsModule(configuration).AddCustomersModule());
     }
 
     private static async Task GrantAsync(IServiceProvider services, Guid brandId, int credits)

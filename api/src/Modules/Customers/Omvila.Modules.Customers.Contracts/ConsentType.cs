@@ -14,4 +14,9 @@ public enum ConsentType
 
     /// <summary>Kampanya bildirim izni.</summary>
     MarketingPush,
+
+    /// <summary>
+    /// Randevu mesajı kanal tercihi (KARAR-GUNLUGU K3): verildi = WhatsApp, verilmedi = SMS. Kayıt yoksa WhatsApp sayılır.
+    /// </summary>
+    WhatsAppMessages,
 }

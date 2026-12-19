@@ -79,6 +79,29 @@ internal sealed class Brand
         return previous;
     }
 
+    /// <summary>
+    /// Arşivlenen markanın işletme bilgileri (kisisel-veri-envanteri.md § 7 E5, O4; ürün sahibi kararı 2026-12-19): telefon,
+    /// e-posta, Instagram, web sitesi, kısa tanıtım, logo ve galeri silinir. Ad, bağlantı adı ve fatura alanları (unvan, vergi dairesi,
+    /// vergi numarası; OMVILA'nın faturası bunları markadan okur) VUK süresince kalır. Silinecek dosyaların adreslerini döner.
+    /// </summary>
+    public IReadOnlyList<string> EraseContactDetails()
+    {
+        var files = _gallery.Select(p => p.Url).ToList();
+        if (LogoUrl is not null)
+        {
+            files.Add(LogoUrl);
+        }
+
+        Phone = null;
+        Email = null;
+        Instagram = null;
+        Website = null;
+        ShortDescription = null;
+        LogoUrl = null;
+        _gallery.Clear();
+        return files;
+    }
+
     /// <summary>Logo kaldırılır (T-159 (4)); önceki adresi döner, logo yoksa null.</summary>
     public string? RemoveLogo()
     {

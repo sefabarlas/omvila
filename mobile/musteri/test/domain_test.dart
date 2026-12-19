@@ -19,7 +19,7 @@ void main() {
 
     test('yapıştırılan bağlantıdan ad çıkar', () {
       expect(
-        brandSlugFromText('https://r.omvila.com.tr/kuafor-defne', hosts),
+        brandSlugFromText('https://omvila.com.tr/kuafor-defne', hosts),
         'kuafor-defne',
       );
       expect(
@@ -33,6 +33,20 @@ void main() {
         ),
         'kuafor-defne',
       );
+    });
+
+    test('eski r. adresi de tanınır', () {
+      expect(
+        brandSlugFromText('https://r.omvila.com.tr/kuafor-defne', hosts),
+        'kuafor-defne',
+      );
+    });
+
+    test('tanıtım sitesinin yolları salon değildir', () {
+      for (final segment in siteSegments) {
+        expect(brandSlugFromText('omvila.com.tr/$segment', hosts), isNull);
+        expect(isBrandSlug(segment), isFalse);
+      }
     });
 
     test('kişiye özel, yabancı ve bozuk bağlantı salon değildir', () {

@@ -5,7 +5,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Tenancy.Domain;
 
 /// <summary>
-/// Rezervasyon bağlantı adı: <c>r.omvila.com.tr/{slug}</c> (alan-modeli.md § Brand). Küçük harf, <c>[a-z0-9-]</c>,
+/// Rezervasyon bağlantı adı: <c>omvila.com.tr/{slug}</c> (alan-modeli.md § Brand). Küçük harf, <c>[a-z0-9-]</c>,
 /// 3–60 karakter (sözleşme BookingPageSettingsUpdate.slug); ayrılmış adlar kullanılamaz.
 /// </summary>
 internal sealed partial record Slug
@@ -13,12 +13,18 @@ internal sealed partial record Slug
     public const int MinLength = 3;
     public const int MaxLength = 60;
 
-    // dilim-01 § Alan kuralları: r, b, d, api, giris, kayit, admin, panel, www… Kısa bağlantı ve site yolları.
+    // dilim-01 § Alan kuralları: r, b, d, api, giris, kayit, admin, panel, www… Kısa bağlantı ve site yolları. Tanıtım
+    // sitesi aynı alan adını paylaşır (deploy/production/Caddyfile § kok-yollari): onun üst düzey yolları da burada
+    // olmalı (scripts/check_kok_yollari.py denetler). Müşteri uygulaması derin bağlantıda aynı yolları kendi ekranlarına
+    // eşler (mobile/musteri lib/app/router.dart Routes): o adlar da salon adı olamaz.
     private static readonly HashSet<string> ReservedNames = new(StringComparer.Ordinal)
     {
         "r", "b", "d", "api", "giris", "kayit", "admin", "panel", "www",
         "app", "health", "openapi", "static", "assets", "destek", "yardim", "iletisim",
         "gizlilik", "kosullar", "kvkk", "fiyatlar", "blog", "omvila",
+        "yasal", "yakinda", "ekranlar", "imza",
+        "acilis", "bildirim-izni", "paketler", "profil", "randevu-al", "bildirimler", "odemeler", "izinler",
+        "hesap-sil", "hesap-silindi",
     };
 
     private Slug(string value) => Value = value;

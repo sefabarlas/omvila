@@ -36,7 +36,11 @@ internal sealed partial class OtpService(
 
     /// <summary>Rezervasyon kodu: <paramref name="branchId"/> kodun istendiği şube (doğrulamada geri verilir).</summary>
     public Task<Result<OtpIssued>> RequestAsync(PhoneNumber phone, OtpPurpose purpose, Guid? branchId, CancellationToken ct) =>
-        RequestCoreAsync(phone, purpose, branchId, deliver: true, ct);
+        RequestCoreAsync(phone, purpose, branchId, deliver: true, preferSms: false, ct);
+
+    /// <summary>Rezervasyon kodu, müşteri SMS'i seçtiyse (<paramref name="preferSms"/>, K3) WhatsApp denenmeden SMS'ten.</summary>
+    public Task<Result<OtpIssued>> RequestAsync(PhoneNumber phone, OtpPurpose purpose, Guid? branchId, bool preferSms, CancellationToken ct) =>
+        RequestCoreAsync(phone, purpose, branchId, deliver: true, preferSms, ct);
 
     /// <summary>
     /// <paramref name="deliver"/> false ise kod kaydı, bekleme ve kilit aynen işler ama SMS gitmez (platform girişi: numaranın
@@ -44,9 +48,10 @@ internal sealed partial class OtpService(
     /// Böyle kayıt telefonun saatlik sınırına sayılmaz (<see cref="OtpChallenge.Delivered"/>).
     /// </summary>
     public Task<Result<OtpIssued>> RequestAsync(PhoneNumber phone, OtpPurpose purpose, bool deliver, CancellationToken ct) =>
-        RequestCoreAsync(phone, purpose, branchId: null, deliver, ct);
+        RequestCoreAsync(phone, purpose, branchId: null, deliver, preferSms: false, ct);
 
-    private async Task<Result<OtpIssued>> RequestCoreAsync(PhoneNumber phone, OtpPurpose purpose, Guid? branchId, bool deliver, CancellationToken ct)
+    private async Task<Result<OtpIssued>> RequestCoreAsync(
+        PhoneNumber phone, OtpPurpose purpose, Guid? branchId, bool deliver, bool preferSms, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(phone);
         var settings = options.Value;
@@ -99,7 +104,7 @@ internal sealed partial class OtpService(
             ids.New(), phone.E164, purpose, hasher.Hash(purpose, phone.E164, code), now, Duration.FromSeconds(settings.TtlSeconds), branchId, deliver);
         db.OtpChallenges.Add(challenge);
         await db.SaveChangesAsync(ct);
-        await DeliverAsync(phone, purpose, code, review ? Delivery.Review : deliver ? Delivery.Message : Delivery.None, usage, now, ct);
+        await DeliverAsync(phone, purpose, code, review ? Delivery.Review : deliver ? Delivery.Message : Delivery.None, usage, now, preferSms, ct);
         return new OtpIssued(challenge.Id, settings.TtlSeconds, settings.ResendCooldownSeconds, phone.Masked);
     }
 
@@ -110,7 +115,8 @@ internal sealed partial class OtpService(
         Review,
     }
 
-    private async Task DeliverAsync(PhoneNumber phone, OtpPurpose purpose, string code, Delivery delivery, OtpBudgetUsage usage, Instant now, CancellationToken ct)
+    private async Task DeliverAsync(
+        PhoneNumber phone, OtpPurpose purpose, string code, Delivery delivery, OtpBudgetUsage usage, Instant now, bool preferSms, CancellationToken ct)
     {
         switch (delivery)
         {
@@ -119,7 +125,7 @@ internal sealed partial class OtpService(
                 break;
             case Delivery.Message:
                 await notifications.EnqueueSmsAsync(
-                    new SmsNotification(NotificationEvents.OtpCode, phone.E164, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = code }),
+                    new SmsNotification(NotificationEvents.OtpCode, phone.E164, new Dictionary<string, string>(StringComparer.Ordinal) { ["kod"] = code }, PreferSms: preferSms),
                     ct);
                 await budget.RecordDeliveredAsync(usage, now, ct);
                 break;

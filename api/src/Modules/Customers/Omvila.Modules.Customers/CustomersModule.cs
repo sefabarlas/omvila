@@ -32,6 +32,8 @@ public static class CustomersModule
     {
         services.AddModuleDbContext<CustomersDbContext>(CustomersDbContext.Schema);
         services.AddExpiredRecordPurger<CustomersRecordPurger>();
+        services.AddArchivedBrandPurger<CustomersArchivedBrandPurger>();
+        services.AddScoped<CardAnonymizer>();
         services.AddScoped<CustomerRegistry>();
         // Platform paneli marka detayı müşteri sayısı (yalnız platform bağlamında).
         services.AddScoped<IPlatformCustomerStats, Infrastructure.PlatformCustomerStats>();
@@ -39,6 +41,7 @@ public static class CustomersModule
         services.AddScoped<CustomerSummaryDetails>();
         services.AddScoped<CustomerWriter>();
         services.AddScoped<ICustomerDirectory, CustomerDirectory>();
+        services.AddScoped<IMessageChannelPreferences, MessageChannelPreferences>();
         // Dilim 7 (C1): olağan ziyaret aralığı; tamamlamada ve birleştirmede yeniden hesaplanır.
         services.AddScoped<ICustomerVisitIntervals, CustomerVisitIntervals>();
         services.AddScoped<Features.Rebook.RebookDueReader>();

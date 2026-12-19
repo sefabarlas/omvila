@@ -7,4 +7,7 @@ internal enum ConsentKind
     MarketingSms,
     MarketingEmail,
     MarketingPush,
+
+    /// <summary>Randevu mesajı kanal tercihi (K3): verildi = WhatsApp, verilmedi = SMS.</summary>
+    WhatsAppMessages,
 }

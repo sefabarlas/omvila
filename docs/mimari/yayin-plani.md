@@ -31,6 +31,15 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | D19 | Açılış duyurusu listesi | Test veritabanında `platform.launch_notifications` 1 kayıt | ✅ taşıma § 5 |
 | D20 | Belge uyumsuzluğu | `env.example`'da "SMS boş = canlıya çıkıştaki durum" yazıyordu; SMS 15.12'den beri açık (#581'de düzeltildi). `canli-ortam.md` § WhatsApp'ı açma "yapılmadı" diyor; canlıda deneme kipi açık (D12) | 🟡 kanal kararıyla birlikte güncellenir |
 
+### Alan adı değişikliği (19.12, Z10)
+Ürün sahibi rezervasyonu `r.omvila.com.tr`'den çıplak `omvila.com.tr`'ye aldı; tanıtım sitesiyle aynı kökü paylaşır (`deploy/production/Caddyfile` § kok-yollari). Sıra:
+1. **Kod** (bu değişikliğin PR'ı) birleşir ve test sunucusuna gider: test ortamında rezervasyon `www.test.omvila.com.tr/<salon>`, `r.test` oraya 301. Test sunucusunun `staging.env`'inde `RANDEVU_URL`/`RANDEVU_HOST` yazılıysa silinir (yoksa eski adres kalır).
+2. **Canlı ortam dosyası:** `production.env`'de `RANDEVU_URL` ve `RANDEVU_HOST` satırları varsa silinir; `SITE_YAKINDA=1` eklenir; `SITE_TLS=tls internal` DNS'e kadar kalır.
+3. **Ayrılmış adlar:** canlıdaki ve testteki markaların `slug`'ı yeni ayrılmış adlarla (`yasal`, `yakinda`, `ekranlar`, `imza`, uygulama ekran adları; `Slug.cs`) çakışıyorsa önce değiştirilir (D15: canlıda 2 marka).
+4. **Canlıya dağıtım** (`canli-dagitim`), sonra **DNS:** Cloudflare'de `omvila.com.tr` ve `www` A kayıtları canlı sunucuya (proxy kapalı); `SITE_TLS` satırı silinir, `up -d caddy`. Doğrulama: `/` Yakında, `/<salon>` rezervasyon, `/r/<kod>` randevu sayfası, `https://r.omvila.com.tr/<salon>` 301 köke, `/.well-known/apple-app-site-association` 200. Test sunucusundaki Yakında bloğu bundan sonra kaldırılır (İ6).
+5. **WhatsApp şablonları:** bağlantı içeren 10 şablon (`randevu_onaylandi`, `randevu_talebi_alindi`, `randevu_hatirlatma`, `randevu_saati_degisti`, `randevu_iptal_edildi`, `randevu_iptal_kapora_iadesi`, `talep_iptal`, `bekleme_yer_acildi`, `kapora_bekleniyor`, `kapora_alindi`) Verimor panelinden `https://omvila.com.tr/…` metniyle yeniden onaya gönderilir; metinler `bildirimler.md`'deki gibi. Onay gelene kadar canlıdaki WhatsApp mesajı eski metinle reddedilebilir; SMS yedeği açık olduğundan mesaj SMS'ten gider.
+6. **Mağaza:** müşteri uygulamasının yeni yapısı (`applinks:omvila.com.tr`, `BOOKING_URL=https://omvila.com.tr`) TestFlight'a; incelemede bekleyen eski yapı varsa yenisiyle değiştirilir.
+
 ## 2. Açılış ölçütleri
 
 ### Zorunlu (biri eksikse açılmaz)
@@ -45,6 +54,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | Z7 | Plan ve kontör paketi fiyatları canlıda sitedekilerle aynı; OMVILA banka hesabı bağlı | Ürün sahibi | — | ✅ D13 |
 | Z8 | Canlıda uçtan uca tur: kayıt ve kod, kurulum, rezervasyon sayfasından talep, onay mesajı, Tamamla ve ödeme al, platform panelinde marka görünür | Ürün sahibi (telefonla), ajan (liste ve izleme) | 22.12 | Bekliyor |
 | Z9 | Duyuru e-postası için İYS kararı verilmiş (gönderilmeyecekse bu satır düşer) | Ürün sahibi | 23.12 | Bekliyor |
+| Z10 | Rezervasyon çıplak alan adında (KARAR-GUNLUGU, 19.12): kök canlı sunucuda `SITE_YAKINDA=1` ile (Yakında sayfası, rezervasyon açık), `r.omvila.com.tr` köke 301; bağlantı içeren 10 WhatsApp şablonu yeni adresle onaylı; mağazaya giden müşteri uygulaması yapısı `applinks:omvila.com.tr` taşıyor; canlıdaki markaların adı ayrılmış adlarla çakışmıyor | Ürün sahibi (DNS, Meta, mağaza), ajan (dağıtım, doğrulama) | 23.12 | Bekliyor (aşağıda § Alan adı değişikliği) |
 
 ### İyi olur (açılışı durdurmaz)
 | # | İş | Sorumlu | Son tarih |
@@ -109,11 +119,11 @@ Saatler Türkiye saatidir. Her adımın sonunda sonuç bu belgeye veya `canli-or
    | ssh deploy@<canlı> 'cd /srv/omvila/app && docker compose -f deploy/production/compose.yml --env-file ../production.env --env-file release.env exec -T -u postgres postgres psql -U omvila_migrator -d omvila -X -c "\copy platform.launch_notifications (id, email, consented_utc, consent_version, consent_ip) FROM STDIN"'
    ```
    İki tarafta `SELECT count(*)` aynıysa test veritabanından silinir (`DELETE FROM platform.launch_notifications`; KARAR-GUNLUGU § Yakında yayında). Sütun listesi tablonun o günkü tanımıyla karşılaştırılır.
-5. **10:00 Alan adı geçişi** (ürün sahibi DNS, ajan sunucu): Cloudflare'de `omvila.com.tr` ve `www` A kayıtları canlı sunucuya çevrilir (proxy kapalı, gri bulut). `production.env`'den `SITE_TLS` satırı silinir, `docker compose … up -d caddy`. Doğrulama: `curl -sI https://omvila.com.tr` 200 ve `strict-transport-security`; `https://www.omvila.com.tr` 301; sertifika Let's Encrypt. Proxy kapalı kayıtta TTL "Auto" (5 dakika) ise eski adres birkaç dakika görülebilir; 25.12'de TTL'ye bakılır.
+5. **10:00 Yakında kapanır** (ajan sunucu): kök alan adı Z10 ile zaten canlıda. `production.env`'den `SITE_YAKINDA` satırı silinir, `docker compose … up -d caddy`. Doğrulama: `curl -s https://omvila.com.tr/` tanıtım ana sayfası (Yakında değil), `/fiyatlar/` 200, `https://omvila.com.tr/<salon>` rezervasyon sayfası, `https://www.omvila.com.tr` 301.
 6. **10:30 Doğrulama turu** (ürün sahibi telefonla, ajan izleyerek):
    - Tanıtım: `/`, `/fiyatlar/`, `/yasal/kvkk/`, `/yasal/kullanim-kosullari/`, `/yasal/iletisim/`; `/kayit` salon panelindeki kayda yönlenir.
    - Salon paneli: yeni numarayla kayıt, kod gelir (kanal kararına göre), kurulum, hizmet ve personel.
-   - Rezervasyon sayfası (`r.omvila.com.tr/<salon>`): başka bir telefonla talep, salona bildirim, onay, müşteriye onay mesajı.
+   - Rezervasyon sayfası (`omvila.com.tr/<salon>`): başka bir telefonla talep, salona bildirim, onay, müşteriye onay mesajı.
    - Kapora: IBAN girilir, kaporalı hizmette havale ekranı görünür.
    - Platform paneli: yeni marka listede; abonelik Denemede.
    - Grafana: istek ve hata panoları, `IsGecikti` yok; uyarı e-postası gelmedi.
@@ -128,7 +138,7 @@ Karar ürün sahibinindir; ajan durumu ve seçeneği yazar.
 | Sorun | İlk 30 dakikada | Geri dönüş |
 |---|---|---|
 | Yeni sürümde hata (5xx, akış kırık) | Loki ve panodan yol bulunur | `canli-dagitim`'e önceki commit yazılır (testteki kaydı kalıcı, imajı GHCR'da; derleme yok). Migration geriye uyumludur |
-| Alan adı veya sertifika açılmıyor | `docker compose … logs caddy`, Cloudflare kaydı | İki A kaydı test sunucusuna geri çevrilir (Yakında sayfası döner), canlıda `SITE_TLS=tls internal` geri yazılır. Uygulama alt adları etkilenmez |
+| Alan adı veya sertifika açılmıyor | `docker compose … logs caddy`, Cloudflare kaydı | Kök alan adı rezervasyonu da taşıdığından test sunucusuna geri çevrilmez; canlıda `SITE_YAKINDA=1` geri yazılır (Yakında sayfası döner, rezervasyon açık kalır). Uygulama alt adları etkilenmez |
 | Giriş kodu gitmiyor | `SmsSaglayiciReddi` uyarısı, Loki'de sağlayıcı hata kodu, Mutlucell panelinde kontör ve başlık | Kanal A ise `WHATSAPP_PROVIDER=` boş (yalnız SMS); kanal B'de SMS çökerse WhatsApp yalnız Meta doğrulaması tamamsa açılır. İkisi de çalışmazsa kayıt ertelenir, tanıtım sitesi açık kalır |
 | Veri bozulması | Yazmayı durdurmak için api ve worker durdurulur | Sabah 09:15 yedeğine veya PITR ile önceki bir ana ([backup/README.md](../../deploy/production/backup/README.md)); RTO hedefi 4 saat |
 | Sunucu düştü | Test sunucusundan `KarsiSunucuErisilemiyor` e-postası; Burtinet paneli, kritik destek talebi (ilk yanıt hedefi 4 saat) | Uzun sürerse ana alan adı Yakında sayfasına çevrilir; yeni sunucuya kurulum + PITR |

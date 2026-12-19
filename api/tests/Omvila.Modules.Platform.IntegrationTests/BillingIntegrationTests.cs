@@ -11,6 +11,7 @@ using Omvila.Modules.Tenancy;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 using Omvila.TestKit;
+using Omvila.Modules.Customers;
 
 namespace Omvila.Modules.Platform.IntegrationTests;
 
@@ -40,7 +41,7 @@ public sealed class BillingIntegrationTests(PostgresFixture db) : IAsyncLifetime
         var configuration = db.Configuration();
         _services = db.CreateServices(
             maxPoolSize: 20,
-            configure: s => s.AddTenancyModule(configuration).AddNotificationsModule(configuration).AddPlatformModule(configuration));
+            configure: s => s.AddTenancyModule(configuration).AddNotificationsModule(configuration).AddCustomersModule().AddPlatformModule(configuration));
     }
 
     public async ValueTask DisposeAsync()
