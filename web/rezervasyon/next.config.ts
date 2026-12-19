@@ -5,6 +5,10 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Çıplak alan adını tanıtım sitesiyle paylaşır (deploy/production/Caddyfile § kok-yollari): /_next/ tanıtım sitesinin,
+  // rezervasyonun Next dosyaları /_r/_next/ altında. "_" salon adında geçemez (Slug.cs), çakışma olmaz. Next sunucusu
+  // öneki kendisi kaldırır.
+  assetPrefix: '/_r',
   // Geliştirme rozeti ekran görüntülerine girmesin (e2e/ekranlar.e2e.ts).
   devIndicators: false,
   transpilePackages: ['@omvila/api-client-ts', '@omvila/design-tokens', '@omvila/ui-web'],

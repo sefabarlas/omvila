@@ -1,10 +1,24 @@
-// Derin bağlantı doğrulama dosyaları (K3): uygulamalar randevu alanındaki /r/, /b/, /d/ ve /{brandSlug} bağlantılarını
-// açar. Uygulama kimliği com.omvila.app; Apple Team ID ve Android imza parmak izleri henüz yok (K4), ortam
+// Derin bağlantı doğrulama dosyaları (K3): uygulamalar omvila.com.tr'deki /r/, /b/, /d/ ve /{brandSlug} bağlantılarını
+// açar; alan adını paylaşan tanıtım sitesinin yolları (siteSegments) tarayıcıda kalır. Uygulama kimliği com.omvila.app; Apple Team ID ve Android imza parmak izleri henüz yok (K4), ortam
 // değişkeninden okunur. Değer yoksa dosya sunulmaz (404): yanlış değerli dosya doğrulamayı önbellekte bozar (T-100).
 
 export const appId = 'com.omvila.app';
 
 type Env = Record<string, string | undefined>;
+
+/**
+ * Tanıtım sitesinin tek bölümlü yolları (deploy/production/Caddyfile § kok-yollari, ayrılmış salon adları Slug.cs).
+ * Liste kökteki üç yerle aynı olmalı: scripts/check_kok_yollari.py denetler.
+ */
+export const siteSegments = [
+  'fiyatlar',
+  'yasal',
+  'yakinda',
+  'giris',
+  'kayit',
+  'ekranlar',
+  'imza',
+] as const;
 
 /** Apple Team ID: 10 karakter, büyük harf ve rakam. */
 const teamIdPattern = /^[A-Z0-9]{10}$/;
@@ -13,7 +27,8 @@ const fingerprintPattern = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/;
 
 /**
  * apple-app-site-association (Universal Links). Sıra önemlidir, ilk eşleşen kural geçer: SMS bağlantıları, sonra
- * kökü ve iki ya da daha fazla bölümlü adresleri dışarıda bırakıp tek bölümlü salon adresi.
+ * kökü, tanıtım sitesinin yollarını, Next dosyalarını (/_next/, /_r/), uzantılı dosyaları ve iki ya da daha fazla bölümlü
+ * adresleri dışarıda bırakıp tek bölümlü salon adresi.
  */
 export function appleAppSiteAssociation(env: Env) {
   const teamId = env.APPLE_TEAM_ID?.trim();
@@ -28,6 +43,9 @@ export function appleAppSiteAssociation(env: Env) {
             { '/': '/b/*' },
             { '/': '/d/*' },
             { '/': '/', exclude: true },
+            ...siteSegments.map((segment) => ({ '/': `/${segment}`, exclude: true })),
+            { '/': '/_*', exclude: true },
+            { '/': '/*.*', exclude: true },
             { '/': '/*/*', exclude: true },
             { '/': '/*' },
           ],

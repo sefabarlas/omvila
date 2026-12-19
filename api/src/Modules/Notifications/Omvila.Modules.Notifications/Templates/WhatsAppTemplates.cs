@@ -22,7 +22,7 @@ internal static partial class WhatsAppTemplates
 
     private static readonly Template Confirmed = new(
         "randevu_onaylandi",
-        "Randevunuz onaylandı.\n\nİşletme: {{1}}\nTarih: {{2}}\nHizmet: {{3}}\n\nDeğişiklik ve iptal: https://r.omvila.com.tr/r/{{4}}\n\nGörüşmek üzere.",
+        "Randevunuz onaylandı.\n\nİşletme: {{1}}\nTarih: {{2}}\nHizmet: {{3}}\n\nDeğişiklik ve iptal: https://omvila.com.tr/r/{{4}}\n\nGörüşmek üzere.",
         ["{salon}", "{tarih} {saat}", "{hizmet} ({personel})", "{bağlantı}"]);
 
     private static readonly Template ConfirmedWithoutStaff = Confirmed with
@@ -32,12 +32,12 @@ internal static partial class WhatsAppTemplates
 
     private static readonly Template RequestCancelled = new(
         "talep_iptal",
-        "Randevu talebiniz iptal edildi.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nBaşka bir saat seçmek için: https://r.omvila.com.tr/{{3}}\n\nUygun bir saatte sizi bekleriz.",
+        "Randevu talebiniz iptal edildi.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nBaşka bir saat seçmek için: https://omvila.com.tr/{{3}}\n\nUygun bir saatte sizi bekleriz.",
         ["{salon}", "{tarih} {saat}", "{rezervasyon bağlantısı}"]);
 
     private static readonly Template Reminder = new(
         "randevu_hatirlatma",
-        "Randevu hatırlatması.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nAyrıntı, yol tarifi ve değişiklik: https://r.omvila.com.tr/r/{{3}}\n\nGörüşmek üzere.",
+        "Randevu hatırlatması.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nAyrıntı, yol tarifi ve değişiklik: https://omvila.com.tr/r/{{3}}\n\nGörüşmek üzere.",
         ["{salon}", "Yarın {saat}", "{bağlantı}"]);
 
     private static readonly Dictionary<(string EventCode, string? Variant), Template> Templates = new()
@@ -47,7 +47,7 @@ internal static partial class WhatsAppTemplates
         [(NotificationEvents.AppointmentApproved, null)] = ConfirmedWithoutStaff,
         [(NotificationEvents.AppointmentRequested, null)] = new(
             "randevu_talebi_alindi",
-            "Randevu talebiniz alındı.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nTalebinizin durumu: https://r.omvila.com.tr/r/{{3}}\n\nİşletme onaylayınca size haber vereceğiz.",
+            "Randevu talebiniz alındı.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nTalebinizin durumu: https://omvila.com.tr/r/{{3}}\n\nİşletme onaylayınca size haber vereceğiz.",
             ["{salon}", "{tarih} {saat}", "{bağlantı}"]),
         [(NotificationEvents.AppointmentReminder, null)] = Reminder,
         [(NotificationEvents.AppointmentReminder, SmsTemplates.SameDayVariant)] = Reminder with
@@ -56,29 +56,29 @@ internal static partial class WhatsAppTemplates
         },
         [(NotificationEvents.AppointmentRescheduled, null)] = new(
             "randevu_saati_degisti",
-            "Randevunuzun saati değişti.\n\nİşletme: {{1}}\nYeni tarih: {{2}}\n\nAyrıntı: https://r.omvila.com.tr/r/{{3}}\n\nYeni saat size uymuyorsa bu bağlantıdan değiştirebilir veya iptal edebilirsiniz.",
+            "Randevunuzun saati değişti.\n\nİşletme: {{1}}\nYeni tarih: {{2}}\n\nAyrıntı: https://omvila.com.tr/r/{{3}}\n\nYeni saat size uymuyorsa bu bağlantıdan değiştirebilir veya iptal edebilirsiniz.",
             ["{salon}", "{yeni tarih} {saat}", "{bağlantı}"]),
         [(NotificationEvents.AppointmentCancelledBySalon, null)] = new(
             "randevu_iptal_edildi",
-            "İşletme randevunuzu iptal etti.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nBaşka bir saat seçmek için: https://r.omvila.com.tr/{{3}}\n\nSorunuz varsa işletmeyle iletişime geçin.",
+            "İşletme randevunuzu iptal etti.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nBaşka bir saat seçmek için: https://omvila.com.tr/{{3}}\n\nSorunuz varsa işletmeyle iletişime geçin.",
             ["{salon}", "{tarih} {saat}", "{rezervasyon bağlantısı}"]),
         [(NotificationEvents.AppointmentCancelledBySalon, SmsTemplates.DepositReceivedVariant)] = new(
             "randevu_iptal_kapora_iadesi",
-            "İşletme randevunuzu iptal etti.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nBaşka bir saat seçmek için: https://r.omvila.com.tr/{{3}}\n\nKaporanızın iadesi için işletme sizinle iletişime geçecek.",
+            "İşletme randevunuzu iptal etti.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nBaşka bir saat seçmek için: https://omvila.com.tr/{{3}}\n\nKaporanızın iadesi için işletme sizinle iletişime geçecek.",
             ["{salon}", "{tarih} {saat}", "{rezervasyon bağlantısı}"]),
         [(NotificationEvents.AppointmentDeclined, null)] = RequestCancelled,
         [(NotificationEvents.AppointmentApprovalExpired, null)] = RequestCancelled,
         [(NotificationEvents.WaitlistOffer, null)] = new(
             "bekleme_yer_acildi",
-            "Bekleme listesindeki talebiniz için yer açıldı.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nRandevuyu {{3}} dakika içinde bu bağlantıdan onaylayabilirsiniz: https://r.omvila.com.tr/b/{{4}}\n\nSüre dolarsa talebiniz bekleme listesinde kalır.",
+            "Bekleme listesindeki talebiniz için yer açıldı.\n\nİşletme: {{1}}\nTarih: {{2}}\n\nRandevuyu {{3}} dakika içinde bu bağlantıdan onaylayabilirsiniz: https://omvila.com.tr/b/{{4}}\n\nSüre dolarsa talebiniz bekleme listesinde kalır.",
             ["{salon}", "{tarih} {saat}", "{dakika}", "{b bağlantısı}"]),
         [(NotificationEvents.DepositAwaiting, null)] = new(
             "kapora_bekleniyor",
-            "Randevunuz için kapora bekleniyor.\n\nİşletme: {{1}}\nTarih: {{2}}\nTutar: {{3}} TL\nGönderim süresi: {{4}}\n\nIBAN: {{5}}\nAlıcı: {{6}}\nAçıklama: {{7}}\n\nHavaleyi yaptıysanız buradan bildirin: https://r.omvila.com.tr/r/{{8}}\n\nKapora işletmenin hesabına gider; işletme onaylayınca randevunuz kesinleşir.",
+            "Randevunuz için kapora bekleniyor.\n\nİşletme: {{1}}\nTarih: {{2}}\nTutar: {{3}} TL\nGönderim süresi: {{4}}\n\nIBAN: {{5}}\nAlıcı: {{6}}\nAçıklama: {{7}}\n\nHavaleyi yaptıysanız buradan bildirin: https://omvila.com.tr/r/{{8}}\n\nKapora işletmenin hesabına gider; işletme onaylayınca randevunuz kesinleşir.",
             ["{salon}", "{tarih} {saat}", "{tutar}", "{süre}", "{iban}", "{alıcı}", "{kod}", "{bağlantı}"]),
         [(NotificationEvents.DepositReceived, null)] = new(
             "kapora_alindi",
-            "Kaporanız alındı, randevunuz kesinleşti.\n\nİşletme: {{1}}\nTarih: {{2}}\nTutar: {{3}} TL\n\nAyrıntı: https://r.omvila.com.tr/r/{{4}}\n\nGörüşmek üzere.",
+            "Kaporanız alındı, randevunuz kesinleşti.\n\nİşletme: {{1}}\nTarih: {{2}}\nTutar: {{3}} TL\n\nAyrıntı: https://omvila.com.tr/r/{{4}}\n\nGörüşmek üzere.",
             ["{salon}", "{tarih} {saat}", "{tutar}", "{bağlantı}"]),
         [(NotificationEvents.DepositNotReceived, null)] = new(
             "kapora_gelmedi_iptal",
@@ -156,7 +156,7 @@ internal static partial class WhatsAppTemplates
     [GeneratedRegex(@"\{(?<name>[^{}]+)\}", RegexOptions.ExplicitCapture, RegexTimeoutMilliseconds)]
     private static partial Regex Placeholder();
 
-    [GeneratedRegex(@"https://r\.omvila\.com\.tr/\S*\{\{\d\}\}", RegexOptions.ExplicitCapture, RegexTimeoutMilliseconds)]
+    [GeneratedRegex(@"https://omvila\.com\.tr/\S*\{\{\d\}\}", RegexOptions.ExplicitCapture, RegexTimeoutMilliseconds)]
     private static partial Regex FixedLink();
 
     /// <param name="Name">Verimor'daki şablon adı.</param>

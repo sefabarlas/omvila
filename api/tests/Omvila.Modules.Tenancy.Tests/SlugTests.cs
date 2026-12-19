@@ -67,9 +67,20 @@ public sealed class SlugTests
     public void Create_RejectsInvalidFormat(string value) =>
         Slug.Create(value).Error!.Code.ShouldBe(ErrorCodes.ValidationFailed);
 
-    [Fact]
-    public void Create_RejectsReservedName() =>
-        Slug.Create("giris").Error!.Code.ShouldBe(ErrorCodes.SlugUnavailable);
+    // Tanıtım sitesi aynı alan adında (deploy/production/Caddyfile § kok-yollari) ve müşteri uygulaması alan adının
+    // yollarını açar: ikisinin üst düzey yolları salon adı olamaz.
+    [Theory]
+    [InlineData("giris")]
+    [InlineData("kayit")]
+    [InlineData("fiyatlar")]
+    [InlineData("yasal")]
+    [InlineData("yakinda")]
+    [InlineData("ekranlar")]
+    [InlineData("imza")]
+    [InlineData("profil")]
+    [InlineData("randevu-al")]
+    public void Create_RejectsReservedName(string value) =>
+        Slug.Create(value).Error!.Code.ShouldBe(ErrorCodes.SlugUnavailable);
 
     [Fact]
     public void Availability_RejectsAnotherBrandsCurrentSlug() =>

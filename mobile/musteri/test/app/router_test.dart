@@ -86,6 +86,22 @@ void main() {
     expect(find.text('Merhaba Merve'), findsOneWidget);
   });
 
+  testWidgets(
+    'tanıtım sitesi adresi tarayıcıda açılır, uygulama Randevularım',
+    (tester) async {
+      final deps = await _start(
+        tester,
+        store: signedInStore(),
+        location: '/fiyatlar/',
+      );
+      expect(deps.external.webPages, [
+        Uri.parse('https://omvila.com.tr/fiyatlar'),
+      ]);
+      expect(find.text('Merhaba Merve'), findsOneWidget);
+      expect(find.text('Bu bağlantı geçersiz'), findsNothing);
+    },
+  );
+
   testWidgets('bekleme teklifi bağlantısı /b/ teklifi açar', (tester) async {
     await _start(
       tester,
