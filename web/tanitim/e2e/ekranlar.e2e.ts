@@ -11,6 +11,7 @@ const pages = [
   { name: 'KullanimKosullari', path: '/yasal/kullanim-kosullari/', heading: 'Kullanım koşulları' },
   { name: 'Iletisim', path: '/yasal/iletisim/', heading: 'İletişim' },
   { name: 'HesapSilme', path: '/yasal/hesap-silme/', heading: 'Hesap silme' },
+  { name: 'VeriIslemeEki', path: '/yasal/veri-isleme-eki/', heading: 'Veri işleme eki' },
 ] as const;
 
 for (const mobile of [false, true]) {
