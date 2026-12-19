@@ -550,7 +550,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
 | 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
 | 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
-| 16 Ocak Cumartesi | `sablon-kurallar` (yeni) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
+| 16 Ocak Cumartesi | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
 | 17 Ocak Pazar | `hatirlatma` | Yeniden | |
 | 18 Ocak Pazartesi | `bilgi-gec-kalan` (yeni) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
 | 19 Ocak Salı | `gece-randevu` | Yeniden | |
@@ -588,6 +588,7 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak · taslak hazır |
 | `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak · taslak hazır |
 | `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerimiz": günler yazılı, saatlerin yeri ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma saatler) ve 3 sayfalık kullanım gönderisi (ekran görüntüsü al, yazı aracıyla yaz, bağlantı çıkartması koy) | 6 Ocak · taslak hazır |
+| `sablon-kurallar` | Hikâye şablonu | "Randevu kurallarımız": İptal ve erteleme ("En geç … önce haber verin"), Kapora, Geç kalma başlıkları yazılı, kural alanları ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma kurallar, kapora salonun IBAN'ına havale) ve 3 sayfalık kullanım gönderisi; `bilgi-iptal`e gönderme yapar | 16 Ocak · taslak hazır |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -783,6 +784,15 @@ Bu hafta boş saatiniz mi var? Hikâyenizde söyleyin. Günleri yazdığımız b
 Kaydedin; boş saat kalan her hafta işinize yarar.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #salonyönetimi #omvila
+```
+
+**sablon-kurallar** (gönderi `01`–`03`)
+```
+Kuralınız var mı? Hikâyenizde yazın. İptal ve erteleme, kapora ve geç kalma başlıklarını yazdığımız boş şablon hikâyemizde ve öne çıkanlarda "Şablon" adıyla duruyor: ekran görüntüsünü alın, kuralınızı yazı aracıyla ekleyin, alttaki alana bağlantı çıkartmasını koyun, hikâyeyi öne çıkanlara ekleyin.
+
+Yazılı kural tartışmayı baştan bitirir. Kuralı nasıl yazacağınızı "İptal kuralınızı nasıl yazarsınız" gönderimizde anlattık.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #iptalkuralı #omvila
 ```
 
 ### Bilgi (kaydırmalı)
