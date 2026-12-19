@@ -107,7 +107,7 @@ randevu.test.omvila.com.tr {
 	import csp "'unsafe-inline'"
 	@root path /
 	rewrite @root /yakinda/
-	@other not path / /yakinda/* /_next/* /ekranlar/* /imza/* /yasal/* /icon.svg /favicon.ico /robots.txt /config.json
+	@other not path / /yakinda/* /_next/* /ekranlar/* /imza/* /yasal /yasal/* /icon.svg /favicon.ico /robots.txt /config.json
 	redir @other / 302
 	reverse_proxy tanitim:8080
 }
