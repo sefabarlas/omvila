@@ -514,7 +514,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). A günü yalnız açılışa ayrılır
 
 | İçerik | Tür | Ne | Son gün |
 |---|---|---|---|
-| `bilgi-iptal` | Kaydırmalı | Randevu iptal kuralınızı nasıl yazarsınız: süre, kapora iadesi, tekrar eden iptal; biyografi ve onay mesajı için örnek cümleler | 27 Aralık |
+| `bilgi-iptal` | Kaydırmalı | Randevu iptal kuralınızı nasıl yazarsınız: süre, kapora iadesi, tekrar eden iptal; biyografi ve onay mesajı için örnek cümleler | 27 Aralık · taslak hazır |
 | `fiyat-ne` | Tanıdık an | Gün boyu "Fiyat ne?" mesajları; her biri ayrı cevap ister, iş yarıda kalır. Cevap gösterilmez, fiyat yazılmaz | 29 Aralık |
 | `yilbasi` | Tekil görsel | Yeni yıl kartı; vaat ve sayı yok, OMVILA imzası | 31 Aralık |
 | `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak |
@@ -672,7 +672,7 @@ Siz gece kaçta son mesaja cevap verdiniz? Yorumlara yazın.
 | Sıra | Ad | Konu | Durum |
 |---|---|---|---|
 | 1 | `bilgi-kapora` | Gelmeyen müşteriden kapora nasıl istenir: kuralı duyurun, herkesten istemeyin, mesaj şablonu, iade kuralı, takip (8 sayfa) | Taslak |
-| 2 | — | Randevu iptal kuralınızı nasıl yazarsınız | Fikir |
+| 2 | `bilgi-iptal` | Randevu iptal kuralınızı nasıl yazarsınız: süre, geç iptal, tekrar eden, başka saat önerme, görünür yer (8 sayfa) | Taslak |
 | 3 | — | Instagram biyografinize randevu bağlantısı | Fikir |
 
 **bilgi-kapora**
@@ -682,6 +682,15 @@ Haber vermeden gelmeyen müşteri yüzünden saatleriniz boşa gidiyorsa kapora 
 Kaydedin; kapora isteyeceğiniz gün lazım olur.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #kapora #randevu #salonyönetimi #omvila
+```
+
+**bilgi-iptal**
+```
+Kural yoksa her iptal pazarlık olur. Süreyi, geç iptalde ne olacağını ve tekrar edene ne yapacağınızı baştan yazın; örnek cümleler sayfalarda, kopyalayıp kullanabilirsiniz.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #iptal #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
