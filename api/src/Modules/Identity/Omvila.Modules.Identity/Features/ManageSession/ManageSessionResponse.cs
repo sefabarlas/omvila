@@ -11,4 +11,5 @@ internal sealed record ManageSessionResponse(
     IReadOnlyList<SessionBranch> Branches,
     SessionSubscription Subscription,
     SessionSmsCredits? SmsCredits,
-    BrandMessageChannels MessageChannels);
+    BrandMessageChannels MessageChannels,
+    bool GoogleCalendarEnabled);

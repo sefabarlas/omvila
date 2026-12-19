@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -11,10 +12,20 @@ const panelOnlyTasks = <(IconData, String)>[
   (LucideIcons.users, 'Müşteri birleştirme'),
   (LucideIcons.list, 'CSV içe ve dışa aktarma'),
   (LucideIcons.lock, 'KVKK silme talebi ve veri dışa aktarma'),
-  (LucideIcons.calendar, 'Google Takvim bağlantısı'),
+  (LucideIcons.calendar, _googleCalendarTask),
   (LucideIcons.shieldCheck, 'Rol izinleri ve kullanıcı daveti'),
   (LucideIcons.store, 'Şube ekleme'),
 ];
+
+/// Gösterilecek satırlar: takvim sağlayıcısı kapalıyken (canlıda açılışta;
+/// `ManageSession.googleCalendarEnabled` false, T-181) Google Takvim satırı
+/// yok. Alan yoksa (eski sunucu) açık kabul edilir.
+List<(IconData, String)> panelTasks({required bool googleCalendarEnabled}) => [
+  for (final task in panelOnlyTasks)
+    if (googleCalendarEnabled || task.$2 != _googleCalendarTask) task,
+];
+
+const _googleCalendarTask = 'Google Takvim bağlantısı';
 
 /// "Salon panelinden yapılır" alt sayfasını açar (Menü › Salon paneli).
 Future<void> showPanelSheet(BuildContext context) =>
@@ -30,6 +41,11 @@ class PanelSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final r = context.omvilaRenkler;
     final host = Uri.parse(panelUrl).host;
+    final tasks = panelTasks(
+      googleCalendarEnabled:
+          ref.watch(authControllerProvider).value?.googleCalendarEnabled !=
+          false,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -51,7 +67,7 @@ class PanelSheet extends ConsumerWidget {
           ),
           child: Column(
             children: [
-              for (final (i, (icon, label)) in panelOnlyTasks.indexed) ...[
+              for (final (i, (icon, label)) in tasks.indexed) ...[
                 if (i > 0) Divider(height: 1, color: r.cizgi),
                 Padding(
                   padding: const EdgeInsets.symmetric(

@@ -66,6 +66,29 @@ describe('Google Takvim', () => {
     expect(screen.queryByRole('region', { name: 'Google Takvim' })).toBeNull();
   });
 
+  // Kural: ManageSession.googleCalendarEnabled (K7, T-181) — canlıda sağlayıcı kapalıyken kart gösterilmez.
+  it('sağlayıcı kapalı: kart yok, durum sorulmaz', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', {
+      calls,
+      withServices: true,
+      access: { google: 'Active' },
+      session: sessionFixture({ googleCalendarEnabled: false }),
+    });
+    expect(await screen.findByRole('region', { name: 'Verdiği hizmetler' })).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Google Takvim' })).toBeNull();
+    expect(screen.queryByText('Google Takvim · bağlı')).toBeNull();
+    expect(calls['/api/v1/manage/integrations/google']).toBeUndefined();
+  });
+
+  it('sağlayıcı açık: kart görünür', async () => {
+    renderApp('/personel', {
+      withServices: true,
+      session: sessionFixture({ googleCalendarEnabled: true }),
+    });
+    expect((await card()).textContent).toContain('Google Takvim · bağlı değil');
+  });
+
   it('geri dönüş: bağlantı tamamlanır, Personel sayfasına dönülür', async () => {
     const calls: Record<string, unknown[]> = {};
     const { router } = renderApp('/ayarlar/google-takvim?code=fake-kod&state=ornek-state', {

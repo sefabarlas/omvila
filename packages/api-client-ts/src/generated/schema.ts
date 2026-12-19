@@ -5291,6 +5291,13 @@ export interface components {
                 status: "Onboarding" | "Active" | "Suspended" | "Archived";
             };
             messageChannels?: components["schemas"]["MessageChannels"];
+            /**
+             * @description Google Takvim sağlayıcısı açık mı (K7, T-181). false iken manageGetGoogleCalendarConnectUrl bağlantı adresi vermez; istemci Personel'deki
+             *     Google Takvim kartını ve işletme uygulamasındaki "Google Takvim bağlantısı" satırını göstermez. Sunucu her zaman yazar; alan yoksa
+             *     (eski sunucu) istemci açık kabul eder.
+             * @example true
+             */
+            googleCalendarEnabled?: boolean;
             membership: {
                 /** @enum {string} */
                 role: "Owner" | "BranchManager" | "Staff";

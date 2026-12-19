@@ -35,6 +35,7 @@ public static class IntegrationsModule
         services.AddScoped<ICalendarProvider>(CreateProvider);
         services.AddScoped<CalendarConnections>();
         services.AddScoped<ICalendarLinkQueries, CalendarLinkQueries>();
+        services.AddScoped<ICalendarAvailability, CalendarAvailability>();
         services.AddScoped<IPlatformCalendarLinks, PlatformCalendarLinks>();
         services.AddArchivedBrandPurger<IntegrationsArchivedBrandPurger>();
         services.AddPeriodicJob<RefreshCalendarTokens, CalendarOptions>(o => Duration.FromSeconds(o.SyncIntervalSeconds));
