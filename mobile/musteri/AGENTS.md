@@ -26,7 +26,7 @@ Riverpod kod üretimsiz kullanılır (T-106 (1)); "şimdi" yalnız `clockProvide
 - **Randevu alma** rezervasyon sayfasıyla aynı akış ve kurallar ([web/rezervasyon/AGENTS.md](../../web/rezervasyon/AGENTS.md) § Akış kuralları). Telefon zaten doğrulandığı için kod adımı yoktur.
 - **Ödemelerim salt okunur.** Kapora durumları: "Salon onayı bekleniyor", "Alındı", "Salon iade etti". "Havaleyi yaptım" yalnız salona bildirimdir.
 - **Bildirim izni** kendi ekranımızla; "Şimdi değil" → "Hatırlatmalar SMS ile gelir" şeridi.
-- **İzinlerim:** randevu mesajları kapatılamaz (açıklama metni). Salon bazında yalnız kampanya izni anahtarı.
+- **İzinlerim:** randevu mesajları kapatılamaz (açıklama metni). Salon bazında kampanya izni anahtarı; WhatsApp ve SMS ikisi de açıkken salon bazında randevu mesajı kanalı (`meUpdateMessageChannel`, KARAR-GUNLUGU K3). Son kontrol'de "SMS ile al" (salon kartının `messageChannels`'ı iki kanalı da açık gösterirken) yalnız dokunulursa `messageChannel` gönderir; dokunulmazsa İzinlerim'deki tercih korunur.
 - **Hesap silme:** yaklaşan randevular iptal edilir uyarısı, silinen/korunan veri listesi, SMS koduyla onay.
 - **Değerlendirme:** yalnız tamamlanan randevu, bir kez; puan, isteğe bağlı yorum, personel. Etiket yok.
 - **İptal:** neden zorunlu. Son süre geçmişse buton yerine "Salonu ara". Saat değişikliği ayrı son süre.

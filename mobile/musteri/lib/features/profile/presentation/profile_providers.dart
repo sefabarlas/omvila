@@ -35,6 +35,14 @@ class ConsentsController extends AsyncNotifier<List<MeConsent>> {
         .setMarketing(brandId, granted: granted);
     state = AsyncData(next);
   }
+
+  /// Randevu mesajı kanalı (H-07 K3); hata ApiProblem olarak fırlar.
+  Future<void> setChannel(String brandId, MessageChannel channel) async {
+    final next = await ref
+        .read(profileRepositoryProvider)
+        .setMessageChannel(brandId, channel);
+    state = AsyncData(next);
+  }
 }
 
 /// HesapSil önizlemesi.

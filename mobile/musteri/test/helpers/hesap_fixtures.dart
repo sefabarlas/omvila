@@ -170,18 +170,27 @@ MePaymentPage odemeler({String? next}) => MePaymentPage(
   ],
 );
 
-MeProfile profil({String? name = 'Merve Yıldız', String? email}) => MeProfile(
+MeProfile profil({
+  String? name = 'Merve Yıldız',
+  String? email,
+  bool smsEnabled = false,
+}) => MeProfile(
   id: 'cus-1',
   fullName: name,
   reviewerDisplayName: name == null ? null : 'Merve Y.',
   phone: '+905326112467',
   email: email,
   language: MeLanguage.tr,
-  messageChannels: MessageChannels(whatsAppEnabled: true, smsEnabled: false),
+  messageChannels: MessageChannels(
+    whatsAppEnabled: true,
+    smsEnabled: smsEnabled,
+  ),
   version: 'v1',
 );
 
-List<MeConsent> izinler() => [
+List<MeConsent> izinler({
+  MessageChannel nailStudio = MessageChannel.whatsApp,
+}) => [
   MeConsent(
     brand: ref('Kuaför Defne'),
     marketingGranted: true,
@@ -192,7 +201,7 @@ List<MeConsent> izinler() => [
     brand: ref('Nail Studio Moda', 'nail-studio'),
     marketingGranted: false,
     updatedUtc: null,
-    messageChannel: MessageChannel.whatsApp,
+    messageChannel: nailStudio,
   ),
 ];
 
