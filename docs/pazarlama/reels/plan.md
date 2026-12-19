@@ -572,7 +572,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 22 Ocak Cuma | `musteri-karti` (taslak hazır) | Ürün | Müşterinin geçmişi (hizmet, personel, tarih), notu ve paketleri tek kartta (`MusteriKarti`, `MusteriKartiPaketler`); tutar ve Ödemeler sekmesi gösterilmez |
 | 23 Ocak Cumartesi | `sablon-kapali` (taslak hazır) | Şablon | "Bu tarihlerde kapalıyız": kapalı günler, açılış ve mesajlara dönüş satırı boş, bağlantı çıkartması yeri. Gönderi `01`–`03`, hikâye önce `05`, sonra `04` |
 | 24 Ocak Pazar | `bekleme` (taslak hazır) | Yeniden | `bekleme-deneyin`, 13,8 sn; İstatistik değerlendirmesi bugün |
-| 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (aday) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
+| 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (taslak hazır) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
 | 26 Ocak Salı | `telefondan` | Yeniden | |
 | 27 Ocak Çarşamba | `kapali-gun` (aday) | Tanıdık an | Pazartesi, salon kapalı; telefon gün boyu çalar |
 | 28 Ocak Perşembe | `soru-veri` (aday) | Soru-cevap | "Müşteri listem kimde kalır?" Sizde; CSV ile dışa aktarılır, OMVILA başka markaya göstermez |
@@ -869,6 +869,7 @@ Saat gece 23:30, salon kapalı, telefonunuz sessizde. Müşteriniz bağlantını
 | 3 | `bilgi-baglanti` | Instagram biyografinize randevu bağlantısı: biyografiye ekleme, biyografi cümlesi, hikâyede bağlantı çıkartması, öne çıkanlar, mesaja bağlantıyla cevap (8 sayfa) | Taslak |
 | 4 | `bilgi-hatirlatma` | Hatırlatma mesajını nasıl yazarsınız: iki kez gönderin, gerekeni yazın, değiştirme yolunu ekleyin, kısa ve sıcak tutun; örnek mesajlar (8 sayfa) | Taslak |
 | 5 | `bilgi-gec-kalan` | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısalacaksa kapıda söyleme, haber vereni ayırma, tekrar edene çözüm önerme, kuralı bir kez yazma; örnek mesajlar (8 sayfa) | Taslak |
+| 6 | `bilgi-tekrar-gelen` | Düzenli müşteriniz neden gelmez oldu: ritmini bilin, sonraki randevuyu kapıda verin, ritmi geçeni arayın, nedenini sorun, listeyi her hafta açın; örnek cümleler. Mesaj ve kampanya önerilmez (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -929,6 +930,15 @@ Unutan müşteri kötü niyetli değildir; hatırlatma ona gelemeyeceğini zaman
 Geç kalan müşteriye ne dersiniz? Kızmadan, baştan söylenmiş bir kuralla. Tolerans süresini belirleyin, hizmet kısalacaksa kapıda söyleyin, "yoldayım" diyeni ayırın, tekrar edene sitem değil çözüm önerin. Örnek mesajlar içeride.
 
 Kaydedin; bir sonraki gecikmede lazım olur. Bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #müşteriilişkileri #omvila
+```
+
+**bilgi-tekrar-gelen** (25 Ocak)
+```
+Düzenli müşteriniz neden gelmez oldu? Genelde küsmedi; araya iş girdi, unuttu. Her müşterinin ritmini bilin, sonraki randevuyu kapıda verin, ritmi geçeni toplu mesajla değil kişisel bir aramayla arayın, nedenini sorun. Örnek cümleler içeride.
+
+Kaydedin; bu hafta kimi arayacağınızı bilin. Bir salon sahibi arkadaşınıza da gönderin.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #müşteriilişkileri #omvila
 ```
