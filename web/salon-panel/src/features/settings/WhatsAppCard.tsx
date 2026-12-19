@@ -1,25 +1,27 @@
 import { Badge } from '@omvila/ui-web/panel';
+import type { ReactNode } from 'react';
 import { SettingRow, SettingRows, SettingsCard } from './SettingsLayout';
 
 /**
  * "WhatsApp" kartı (salon-paneli/AyarlarBildirim; T-176 (8) (a)). SMS kapalıyken salon WhatsApp'ı kapatamaz (ürün sahibi
- * kararı, 14.12.2026). SMS açılınca gelecek salon anahtarı sözleşmede henüz yok; o zamana kadar rozet durur.
+ * kararı, 14.12.2026): rozet durur. SMS açıkken "Müşteri mesajlarını WhatsApp ile gönder" anahtarı (KARAR-GUNLUGU K3,
+ * NotificationSettings.whatsAppEnabled) gelir; kapalıysa bütün müşteri mesajları SMS ile gider.
  */
-export function WhatsAppCard({ smsEnabled }: { smsEnabled: boolean }) {
+export function WhatsAppCard({ smsEnabled, toggle }: { smsEnabled: boolean; toggle: ReactNode }) {
   return (
     <SettingsCard title="WhatsApp">
       <SettingRows>
         <SettingRow
           id="whatsapp-kanal"
           narrow
-          title="Müşteri mesajları WhatsApp ile gider"
+          title="Müşteri mesajlarını WhatsApp ile gönder"
           description={`Randevu ve kapora mesajları OMVILA'nın WhatsApp hesabından, Meta onaylı metinle gider; işletme adınız metindedir. ${
             smsEnabled
-              ? "WhatsApp'a ulaşmayan mesaj SMS ile gider."
+              ? "WhatsApp'a ulaşmayan mesaj ve SMS'i seçen müşterinin mesajları SMS ile gider. Kapatırsanız bütün mesajlar SMS ile gider."
               : 'SMS açılana kadar kapatılamaz.'
           }`}
         >
-          <Badge tone="marka">Açık</Badge>
+          {smsEnabled ? toggle : <Badge tone="marka">Açık</Badge>}
         </SettingRow>
         <SettingRow
           id="whatsapp-kontor"

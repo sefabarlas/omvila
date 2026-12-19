@@ -189,6 +189,7 @@ describe('müşteri ekle', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Müşteri ekle' });
     expect(within(dialog).getByText('Sağlık bilgisi yazmayın.')).toBeTruthy();
     expect(within(dialog).getByText(/Kampanya mesajı izni müşteriden alınır/)).toBeTruthy();
+    expect(within(dialog).queryByText(/Mesajları işletmeniz adına OMVILA gönderir/)).toBeNull();
     await userEvent.type(within(dialog).getByLabelText('Ad soyad'), 'Kaan Yıldız');
     await userEvent.type(within(dialog).getByLabelText('Cep telefonu'), '0533 222 11 00');
     await userEvent.type(within(dialog).getByLabelText('Doğum yılı (isteğe bağlı)'), '1990');
@@ -271,6 +272,9 @@ describe('müşteri kartı', () => {
     expect(within(card).getByText('0532 418 33 21')).toBeTruthy();
     expect(within(card).getByText('Düzenli')).toBeTruthy();
     expect(within(card).getByText('1994')).toBeTruthy();
+    // Kural: KARAR-GUNLUGU K3 — müşterinin seçtiği kanal salt okunur.
+    expect(within(card).getByText('Mesaj tercihi')).toBeTruthy();
+    expect(within(card).getByText('SMS · müşteri seçti')).toBeTruthy();
     const summary = screen.getByRole('group', { name: 'Müşteri özeti' });
     expect(within(summary).getByText('son: bugün')).toBeTruthy();
     expect(within(summary).getByText('14.860 ₺')).toBeTruthy();

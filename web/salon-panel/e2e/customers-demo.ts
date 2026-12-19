@@ -54,10 +54,10 @@ const customers = demoCustomers.map(
     fullName,
     phone,
     birthYear: i === 0 ? 1994 : null,
+    // Selin SMS'i seçmiştir (MusteriKarti: "Mesaj tercihi · SMS · müşteri seçti", H-07 K3).
+    ...(i === 0 ? { messageChannel: 'Sms' } : {}),
     lastNotification:
-      i === 0
-        ? { channel: 'WhatsApp', status: 'Delivered', sentUtc: '2026-11-25T07:30:00Z' }
-        : null,
+      i === 0 ? { channel: 'Sms', status: 'Delivered', sentUtc: '2026-11-25T07:30:00Z' } : null,
     visitCount: visits,
     noShowCount: noShows ?? 0,
     lastVisitOn: last,

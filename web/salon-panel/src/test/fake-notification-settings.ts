@@ -8,6 +8,8 @@ export interface NotificationSettingsFakeOptions {
   senderStatus?: 'None' | 'Pending' | 'Approved' | 'Rejected';
   /** Kontör tahmini yok (yeni marka, tüketim geçmişi yok). */
   noEstimate?: boolean;
+  /** Salonun "Müşteri mesajlarını WhatsApp ile gönder" anahtarı (varsayılan açık; H-07 K3). */
+  whatsAppEnabled?: boolean;
 }
 
 export function notificationSettingsFixture() {
@@ -80,7 +82,10 @@ export function createNotificationSettingsFake(options: NotificationSettingsFake
   return async (request: Request): Promise<Response | null> => {
     const path = new URL(request.url).pathname;
     if (path === '/api/v1/manage/brand/notification-settings') {
-      const settings = notificationSettingsFixture();
+      const settings = {
+        ...notificationSettingsFixture(),
+        whatsAppEnabled: options.whatsAppEnabled ?? true,
+      };
       if (request.method === 'GET') {
         return json(200, settings);
       }
@@ -100,6 +105,7 @@ export function createNotificationSettingsFake(options: NotificationSettingsFake
         reminderOffsetsMinutes: number[];
         reviewInviteEnabled: boolean;
         weeklySummaryEmailEnabled?: boolean;
+        whatsAppEnabled?: boolean;
         templates?: { eventCode: string; variant: string | null; customBody: string | null }[];
       };
       return json(200, {
@@ -108,6 +114,7 @@ export function createNotificationSettingsFake(options: NotificationSettingsFake
         reviewInviteEnabled: body.reviewInviteEnabled,
         weeklySummaryEmailEnabled:
           body.weeklySummaryEmailEnabled ?? settings.weeklySummaryEmailEnabled,
+        whatsAppEnabled: body.whatsAppEnabled ?? settings.whatsAppEnabled,
         templates: settings.templates.map((t) => {
           const sent = body.templates?.find((s) => s.eventCode === t.eventCode);
           return sent ? { ...t, customBody: sent.customBody } : t;
