@@ -10,7 +10,7 @@ Veri sorumlusunun kimliği depoda yazılmaz. Sayfada `{AD_SOYAD}`, `{ADRES}`, `{
 
 ## 1. OMVILA aydınlatma metni (`/yasal/kvkk/`)
 
-**Sürüm:** 2026-12-17 (WhatsApp ile doğrulama kodu ve Meta aktarımının dayanağı eklendi, H-07 K4; önceki 2026-12-12)
+**Sürüm:** 2026-12-19 (SMS seçeneği eklendi, H-07 K3; 2026-12-17: WhatsApp ile doğrulama kodu ve Meta aktarımının dayanağı, H-07 K4; önceki 2026-12-12)
 
 ### Veri sorumlusu
 Bu metin, OMVILA'nın veri sorumlusu olarak işlediği kişisel veriler içindir. Veri sorumlusu: {AD_SOYAD}, {ADRES}. İletişim: {EPOSTA}.
@@ -67,7 +67,7 @@ Başvurunuzu {EPOSTA} adresine, kimliğinizi doğrulayabileceğimiz bilgilerle (
 
 Salon "Standart metin" seçtiğinde rezervasyon sayfasında ve müşteri uygulamasında bu metin gösterilir. Köşeli değişkenler salonun kendi ayarlarından doldurulur: `{MARKA}`, `{YASAL_UNVAN}`, `{SALON_EPOSTA}`, `{SALON_TELEFON}`, `{SAKLAMA_YIL}`.
 
-**Sürüm:** 2026-12-17 (`Legal:StandardPrivacyNoticeVersion`; Google Takvim eklendi T-169, WhatsApp/Meta eklendi H-07, Meta'nın konumu, SMS seçeneği ve aktarımın dayanağı eklendi H-07 K4). Kodda (`StandardPrivacyNotice`) SMS seçeneğinin iki cümlesi ("WhatsApp yerine SMS seçebilirsiniz", "SMS seçerseniz mesajlar yurt içinden gönderilir") yok: seçenek K3 ekranlarıyla gelir, o PR metne ekler; sürüm yine yükselir. Kod ayrıca bu tablodaki doğum yılı satırını içerir
+**Sürüm:** 2026-12-19 (`Legal:StandardPrivacyNoticeVersion`; Google Takvim eklendi T-169, WhatsApp/Meta eklendi H-07, Meta'nın konumu ve aktarımın dayanağı eklendi H-07 K4 (2026-12-17); SMS seçeneğinin iki cümlesi K3 ekranlarıyla koda girdi (2026-12-19)). Kod ayrıca bu tablodaki doğum yılı satırını içerir
 
 ### Veri sorumlusu
 Randevu kayıtlarınızın veri sorumlusu {YASAL_UNVAN} ({MARKA}). İletişim: {SALON_EPOSTA}, {SALON_TELEFON}. Randevu sistemi OMVILA tarafından sağlanır; OMVILA verilerinizi yalnız salon adına ve salonun talimatıyla işler.

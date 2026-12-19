@@ -91,7 +91,7 @@ for (const mobile of [false, true]) {
       await tab.getByRole('button', { name: 'Haber al' }).click();
       await expect(tab.getByText('Kaydınız alındı')).toBeVisible();
       expect(bodies).toEqual([
-        { email: 'defne@ornek.com', consent: true, consentVersion: '2026-12-17' },
+        { email: 'defne@ornek.com', consent: true, consentVersion: '2026-12-19' },
       ]);
       for (const img of await tab.locator('img:visible').all()) {
         await img.scrollIntoViewIfNeeded();

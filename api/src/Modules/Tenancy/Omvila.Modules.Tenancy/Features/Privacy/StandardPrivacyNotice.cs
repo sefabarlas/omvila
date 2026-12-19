@@ -24,7 +24,7 @@ internal static class StandardPrivacyNotice
             "İşlenen veriler ve amaçlar: Ad soyad ve cep telefonu numaranızı randevuyu oluşturmak, onaylamak ve size ulaşmak için; randevu "
                 + "bilgilerini (hizmet, personel, tarih, durum, notunuz) randevuyu yerine getirmek ve geçmiş randevularınızı göstermek için; "
                 + "doğum yılınızı (isterseniz) size uygun hizmet sunmak için; randevu ve kapora mesajlarını (SMS veya WhatsApp) ve "
-                + "hatırlatmaları randevunuzu bildirmek için işliyoruz. Bunların hukuki sebebi sözleşmenin kurulması ve "
+                + "hatırlatmaları randevunuzu bildirmek için işliyoruz; WhatsApp yerine SMS seçebilirsiniz. Bunların hukuki sebebi sözleşmenin kurulması ve "
                 + "ifasıdır (KVKK md. 5/2-c). Kapora ve ödeme kayıtlarını ödemeyi takip etmek için sözleşmenin ifası ve kanuni yükümlülük "
                 + "(md. 5/2-ç) sebebiyle işliyoruz. Değerlendirme yazarsanız hizmeti iyileştirmek için meşru menfaatimize (md. 5/2-f) "
                 + "dayanarak işleriz; yayımlanırsa adınız kısaltılarak gösterilir.",
@@ -33,7 +33,8 @@ internal static class StandardPrivacyNotice
                 + "hizmet için gerektiği kadar, kanunen zorunlu hallerde yetkili kurumlara aktarılır. Personelimiz randevularını Google Takvim'de "
                 + "izliyorsa randevunun tarihi, hizmeti ve kısaltılmış adınız (ad ve soyadın baş harfi) Google Takvim'e aktarılır; telefonunuz ve "
                 + "notunuz aktarılmaz. Mesajlar WhatsApp ile gönderilirse cep telefonu numaranız ve mesajdaki bilgiler (adınız, salon, hizmet, "
-                + "randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya aktarılır. Meta, WhatsApp'ın "
+                + "randevu saati, kapora tutarı) mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya aktarılır; SMS seçerseniz mesajlar yurt "
+                + "içinden gönderilir. Meta, WhatsApp'ın "
                 + "işletme şartlarına göre mesajların teslim bilgisi gibi bazı verileri güvenlik ve kötüye kullanımı önleme için kendi "
                 + "sorumluluğunda da işleyebilir; bunun için Meta'nın gizlilik politikası geçerlidir. Hizmet Türkiye'deki sunucularda "
                 + "çalışır; mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği), "

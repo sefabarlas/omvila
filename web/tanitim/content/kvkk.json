@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17",
+  "version": "2026-12-19",
   "title": "KVKK aydınlatma metni",
   "lead": "OMVILA'yı kullanırken ve bu siteyi ziyaret ederken hangi kişisel verilerinizi, neden ve nasıl işlediğimizi 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi uyarınca anlatıyoruz.",
   "sections": [
@@ -106,7 +106,7 @@
           "p": "Giriş ve doğrulama kodları WhatsApp ile, ulaşmazsa SMS ile gönderilir. WhatsApp ile gönderildiğinde cep telefonu numaranız ve kod, mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu aktarımda veri sorumlusu OMVILA'dır."
         },
         {
-          "p": "Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları WhatsApp ile gidebilir. Bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu verilerin veri sorumlusu salondur; salonun aydınlatma metni geçerlidir."
+          "p": "Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları WhatsApp ile gidebilir. Bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu verilerin veri sorumlusu salondur; salonun aydınlatma metni geçerlidir. WhatsApp yerine SMS seçebilirsiniz; SMS yurt içinde gönderilir."
         },
         {
           "p": "Bu aktarımlar KVKK'nın 9. maddesi uyarınca Kişisel Verileri Koruma Kurulu'nun yayımladığı standart sözleşmelere dayanır; Meta'ya aktarımda Meta'nın WhatsApp Business veri aktarım şartlarına ekli standart sözleşme hükümleri uygulanır."
