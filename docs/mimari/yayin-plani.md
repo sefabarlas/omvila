@@ -23,8 +23,8 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | D11 | İzleme | Canlı ve testte açık tek uyarı `DiskDoluyor`; `KarsiSunucuErisilemiyor` yok. Uyarı e-postası 11.12'de iki sunucudan doğrulanmıştı | ✅ (D2 düzelince kapanır) |
 | D12 | Giriş kanalı | Canlıda SMS açık (Mutlucell). `WHATSAPP_PROVIDER` ve anahtarı dolu, **`WHATSAPP_ALLOWED_RECIPIENTS` dolu**: WhatsApp yalnız listedeki numaralara gidiyor (deneme kipi), diğer herkes SMS alıyor. Outbox'ta 16 SMS, 4 WhatsApp, 9 push gönderilmiş | 🟡 kanal kararı (§ 4) |
 | D13 | Plan ve kontör fiyatları | Canlı veritabanında üç plan (549, 1.290, 2.490 ₺) ve üç kontör paketi (349, 1.490, 4.990 ₺) fiyatlı; tanıtım sitesindeki `pricing.json` ile aynı. `acik-sorular.md` S-14 ve yol haritası D3 "henüz boş" diyordu, düzeltildi | ✅ |
-| D14 | Mağaza inceleme girişi | `AUTH_OTP_REVIEW_PHONES` ve `AUTH_OTP_REVIEW_CODE` dolu: inceleme numaraları sabit kodla giriyor. `env.example`'a göre inceleme bitince boşaltılır | 🟡 App Store oturumu |
-| D15 | Canlıdaki kayıtlar | 2 marka, 3 kullanıcı var (ürün sahibinin denemeleri ve inceleme hesabı olabilir; adlarına bakılmadı) | 🟡 karar (§ 7) |
+| D14 | Mağaza inceleme girişi | `AUTH_OTP_REVIEW_PHONES` ve `AUTH_OTP_REVIEW_CODE` dolu: inceleme numaraları sabit kodla giriyor. `env.example`'a göre inceleme bitince boşaltılır | ✅ karar 19.12: açılışta açık kalır, iki mağaza da onaylayınca boşaltılır (§ 7.6) |
+| D15 | Canlıdaki kayıtlar | 2 marka (`omvila-guzellik-salonu` 15.12, ürün sahibinin denemesi; `kuafor-defne` 17.12, mağaza inceleme demosu), 19.12'de 9 kullanıcı | ✅ karar 19.12: ikisi de kalır (§ 7.5) |
 | D16 | `production.env` boş değerler (yalnız adlar) | `CALENDAR_PROVIDER`, `CALENDAR_GOOGLE_CLIENT_ID`, `CALENDAR_GOOGLE_CLIENT_SECRET` (K7: Google Takvim kapalı, beklenen); `EMAIL_FROM_ADDRESS` (varsayılan `bildirim@omvila.com.tr`); `PRIVACY_NOTICE_VERSION` (rezervasyon sayfasının yedek değeri; salon kartı sürüm gönderir); `ANDROID_CERT_SHA256` (Android uygulama bağlantıları 404, Play yayınına bağlı); `ILETISIM_TELEFON`, `ILETISIM_VERGI` (artık GitHub Actions değişkeni, bu satırlar kullanılmıyor). Tanımsız ama isteğe bağlı: `OMVILA_BANK_NAME`, `UPTIME_CHECK_URL` | ✅ açılışı durdurmaz |
 | D17 | Gizli dosya | `production.env` izin 600, sahibi `deploy`; sunucuda 16.12 tarihli bir yedek kopyası da var (600) | ✅ |
 | D18 | Günlük uyarıları | Son 24 saatte api ve worker'da yalnız ASP.NET DataProtection anahtar halkası uyarısı (kalıcı değil). Uygulama DataProtection kullanmıyor (`IbanProtector`, `ConfiguredSecretKey`), zararsız | ✅ |
@@ -48,12 +48,12 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | Z1 | Canlı yığın sağlıklı; açılış sürümü testte denenmiş özetlerle `canli-dagitim`'den dağıtılmış | Ürün sahibi (onay), ajan (seçim ve doğrulama) | 24.12 | ✅ altyapı hazır |
 | Z2 | Canlı disk %70'in altında, açık kritik uyarı yok | Ürün sahibi (temizlik onayı), ajan | 20.12 | ✅ 19.12 temizlikten sonra %32, uyarı kapandı |
 | Z3 | Son gece yedeği 26 saatten yeni; canlı veriyle geri yükleme provası başarılı (IBAN çözme dahil) | Ajan (prova), ürün sahibi (onay) | 22.12 | ✅ prova 19.12; yedeğin yaşı açılış sabahı denetlenir |
-| Z4 | En az bir giriş kanalı canlıda çalışıyor ve kanal kararı (§ 4) verilmiş; `WHATSAPP_*` satırları karara uygun | Ürün sahibi | 23.12 | 🟡 SMS çalışıyor, karar bekliyor |
-| Z5 | Hukuk metinleri yayında: OMVILA aydınlatma metni, salonlar adına standart metin, kullanım koşulları; "açılışa kadar Almanya'daki sunucu" cümlesi kaldırılmış; WhatsApp açılacaksa H-07 aktarım metni | Hukuk oturumu (metin), ürün sahibi (onay) | 24.12 | 🟡 ayrı oturumda |
+| Z4 | En az bir giriş kanalı canlıda çalışıyor ve kanal kararı (§ 4) verilmiş; `WHATSAPP_*` satırları karara uygun | Ürün sahibi | 23.12 | 🟡 SMS çalışıyor; karar 19.12 koşullu (§ 7.2), 23.12'de koşula göre A veya B uygulanır |
+| Z5 | Hukuk metinleri yayında: OMVILA aydınlatma metni, salonlar adına standart metin, kullanım koşulları; "açılışa kadar Almanya'daki sunucu" cümlesi kaldırılmış; WhatsApp açılacaksa H-07 aktarım metni | Hukuk oturumu (metin), ürün sahibi (onay) | 24.12 | 🟡 ayrı oturumda; hukukçu incelemesi açılış koşulu değil (§ 7.4) |
 | Z6 | `omvila.com.tr` ve `www` canlıda, geçerli sertifikayla | Ürün sahibi (DNS), ajan (doğrulama) | 26.12 | ✅ 19.12: DNS canlıda, Let's Encrypt sertifikaları (Mart 2027'ye kadar); `www` köke 301 |
 | Z7 | Plan ve kontör paketi fiyatları canlıda sitedekilerle aynı; OMVILA banka hesabı bağlı | Ürün sahibi | — | ✅ D13 |
 | Z8 | Canlıda uçtan uca tur: kayıt ve kod, kurulum, rezervasyon sayfasından talep, onay mesajı, Tamamla ve ödeme al, platform panelinde marka görünür | Ürün sahibi (telefonla), ajan (liste ve izleme) | 22.12 | Bekliyor |
-| Z9 | Duyuru e-postası için İYS kararı verilmiş (gönderilmeyecekse bu satır düşer) | Ürün sahibi | 23.12 | Bekliyor |
+| Z9 | ~~Duyuru e-postası için İYS kararı verilmiş~~ | Ürün sahibi | 23.12 | Düştü: 19.12 kararı, duyuru e-postası gönderilmez (§ 7.3) |
 | Z10 | Rezervasyon çıplak alan adında (KARAR-GUNLUGU, 19.12): kök canlı sunucuda, açılıştan önce de tam tanıtım sitesiyle (ürün sahibi 19.12; Yakında yok), `r.omvila.com.tr` köke 301; bağlantı içeren 10 WhatsApp şablonu yeni adresle onaylı; mağazaya giden müşteri uygulaması yapısı `applinks:omvila.com.tr` taşıyor; canlıdaki markaların adı ayrılmış adlarla çakışmıyor | Ürün sahibi (DNS, Meta, mağaza), ajan (dağıtım, doğrulama) | 23.12 | ✅ 19.12: 21fa914d canlıda, `r.omvila.com.tr` köke 301; ayrılmış adlarla çakışma yok. Kalan: 10 WhatsApp şablonunun yeni adresle onayı (ürün sahibi) |
 
 ### İyi olur (açılışı durdurmaz)
@@ -128,7 +128,7 @@ Saatler Türkiye saatidir. Her adımın sonunda sonuç bu belgeye veya `canli-or
    - Platform paneli: yeni marka listede; abonelik Denemede.
    - Grafana: istek ve hata panoları, `IsGecikti` yok; uyarı e-postası gelmedi.
    - Turdan sonra deneme markası ürün sahibinin kararına göre kalır veya platform panelinden kapatılır.
-7. **11:30 Açılış duyurusu e-postası** (ürün sahibi; İYS kararına bağlı, Z9): taşınan adres(ler)e Zoho'dan tek tek (gizli alıcı yok, adres başına ayrı ileti). Metin ajan taslağıyla, ses tonu kurallarına göre: başlık "OMVILA açıldı", iki cümle, `https://omvila.com.tr` bağlantısı, alt bilgide aydınlatma bağlantısı ve "Bu e-postayı açılış duyurusu için kayıt olduğunuz için aldınız." Adres başka iş için kullanılmaz; onay kaydı ispat için 3 yıl kalır, sonra `PurgeExpiredRecords` siler.
+7. **~~11:30 Açılış duyurusu e-postası~~ Gönderilmez (ürün sahibi kararı 19.12, § 7.3; duyuru 12:00'de sosyal medya ve tanıdık salonlarla).** Eski adım, kayıt için: taşınan adres(ler)e Zoho'dan tek tek (gizli alıcı yok, adres başına ayrı ileti). Metin ajan taslağıyla, ses tonu kurallarına göre: başlık "OMVILA açıldı", iki cümle, `https://omvila.com.tr` bağlantısı, alt bilgide aydınlatma bağlantısı ve "Bu e-postayı açılış duyurusu için kayıt olduğunuz için aldınız." Adres başka iş için kullanılmaz; onay kaydı ispat için 3 yıl kalır, sonra `PurgeExpiredRecords` siler.
 8. **12:00 Duyuru** (ürün sahibi): sosyal medya ve tanıdık salonlar. Uzun yayın videosu hazır (#577).
 9. **Açılıştan sonraki 24 saat** (ajan): 2 saatte bir Grafana ve Alertmanager; ilk gece yedeğinin başarısı (27.12 03:30); `job_runs`, disk, outbox gecikmesi.
 
@@ -149,9 +149,9 @@ Karar ürün sahibinindir; ajan durumu ve seçeneği yazar.
 
 ## 7. Ürün sahibinin kararları
 1. Tek seferlik derleme önbelleği temizliği, iki sunucuda (20.12).
-2. Giriş ve bildirim kanalı: A, B veya geçici C (§ 4; son gün 23.12).
-3. Açılış duyurusu e-postası: İYS kaydı yapılıp gönderilecek mi, kayıt yapılmadan gönderilmeyecek mi (liste 1 adres; [aydinlatma-taslak.md](../hukuk/aydinlatma-taslak.md) "Metin dışı yükümlülükler" 2).
-4. Hukuk metinleri hukukçu incelemesi olmadan açılışta yayınlanabilir mi (H-01…H-05, H-07); olmazsa açılış ertelenir mi.
-5. Canlıdaki 2 marka ve 3 kullanıcıdan hangileri açılıştan sonra kalır (D15).
-6. Mağaza inceleme girişi (D14) açılış sırasında açık kalabilir mi.
-7. Git / gitme kararı (25.12) ve açılış saatleri (§ 5).
+2. Giriş ve bildirim kanalı: A, B veya geçici C (§ 4; son gün 23.12). **Karar (19.12): koşullu.** Meta işletme doğrulaması ve Verimor'un yazılı teyidi 23.12'ye kadar gelirse A; gelmezse B ile açılır ve WhatsApp ikisi gelince açılır (§ 4 B'den A'ya geçiş; o durumda karar günlüğüne geçici satır). C (deneme kipi) açılışta kapanır: `WHATSAPP_ALLOWED_RECIPIENTS` boşaltılır.
+3. Açılış duyurusu e-postası: İYS kaydı yapılıp gönderilecek mi, kayıt yapılmadan gönderilmeyecek mi (liste 1 adres; [aydinlatma-taslak.md](../hukuk/aydinlatma-taslak.md) "Metin dışı yükümlülükler" 2). **Karar (19.12): gönderilmez;** İYS kaydı yapılmaz, Z9 düşer, adres saklama süresi sonunda silinir.
+4. Hukuk metinleri hukukçu incelemesi olmadan açılışta yayınlanabilir mi (H-01…H-05, H-07); olmazsa açılış ertelenir mi. **Karar (19.12): yayınlanır;** hukukçu incelemesi 31.01.2027'ye kadar yapılır, düzeltmeler yeni metin sürümüyle yayınlanır (sorumlu: ürün sahibi).
+5. Canlıdaki 2 marka ve 3 kullanıcıdan hangileri açılıştan sonra kalır (D15). **Karar (19.12): ikisi de kalır** (`omvila-guzellik-salonu` ve `kuafor-defne`).
+6. Mağaza inceleme girişi (D14) açılış sırasında açık kalabilir mi. **Karar (19.12): açık kalır;** App Store ve Google Play incelemeleri onaylanınca `AUTH_OTP_REVIEW_*` boşaltılır.
+7. Git / gitme kararı (25.12) ve açılış saatleri (§ 5). **Saatler onaylandı (19.12)** (11:30 e-posta adımı 7.3 gereği düştü); git / gitme 25.12'de Z1–Z9'a göre.
