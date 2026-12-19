@@ -9,6 +9,9 @@ internal sealed class CustomerRow
 {
     public Guid Id { get; init; }
 
+    /// <summary>Global müşteri (rıza defteri bu kimlikle tutulur).</summary>
+    public Guid CustomerId { get; init; }
+
     public bool IsAnonymized { get; init; }
 
     public string FullName { get; init; } = string.Empty;

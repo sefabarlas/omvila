@@ -12,6 +12,7 @@ using Omvila.Modules.Notifications.Infrastructure;
 using Omvila.Modules.Notifications.Jobs;
 using Omvila.SharedKernel;
 using Omvila.TestKit;
+using Omvila.Modules.Customers;
 
 namespace Omvila.Modules.Notifications.IntegrationTests;
 
@@ -268,7 +269,7 @@ public sealed class PushDispatchTests(PostgresFixture db) : IAsyncLifetime
     private ServiceProvider Services(RecordingPushSender push) =>
         db.CreateServices(configure: services =>
         {
-            services.AddNotificationsModule(db.Configuration());
+            services.AddNotificationsModule(db.Configuration()).AddCustomersModule();
             services.AddScoped<IPushSender>(_ => push);
         });
 

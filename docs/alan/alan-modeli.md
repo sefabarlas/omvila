@@ -366,7 +366,7 @@ Her rıza veya geri çekme bir satırdır; güncellenmez, yeni satır eklenir.
 |---|---|---|
 | CustomerId | uuid | |
 | BrandId | uuid? | Kampanya izni markaya özeldir; aydınlatma metni okundu bilgisi marka bazlıdır |
-| ConsentType | enum | `PrivacyNoticeAcknowledged` (aydınlatma metni okundu), `MarketingSms`, `MarketingEmail`, `MarketingPush` |
+| ConsentType | enum | `PrivacyNoticeAcknowledged` (aydınlatma metni okundu), `MarketingSms`, `MarketingEmail`, `MarketingPush`, `WhatsAppMessages` (randevu mesajı kanal tercihi, K3: verildi = WhatsApp, verilmedi = SMS; kayıt yoksa WhatsApp; açık rıza değildir) |
 | IsGranted | bool | |
 | DocumentVersion | string(20) | Aydınlatma metni sürümü |
 | Channel | enum | `Web`, `CustomerApp`, `BusinessApp`, `Panel`, `Import` |
