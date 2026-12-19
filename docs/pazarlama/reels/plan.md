@@ -80,6 +80,7 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 15 | `musteri-karti` | Geçen sefer ne yapılmıştı | Kart açılır: geçmişte hizmet, personel, tarih; not; Paketler sekmesi; ziyaret sayısı | İşletme `MusteriKarti` (uzun çekim, Not için kayar) ve `MusteriKartiPaketler`; çekimde satır ve paket tutarları çıkarıldı, Toplam "—" (fiyat yok) | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 16 | `personel` | Ekip büyüdü, herkes her şeyi görmeli mi | Personel kendi telefonuyla girer, yalnız kendi takvimini görür; rolü sahip verir; müşteri numarası personelde maskeli | İşletme `Personel`, `PersonelRol`, `PersonelYetkileri`, personel oturumunda `Takvimim` (geçici golden testi, depoya girmedi) ve `MusteriKartiYeni` (maskeli numara); rol paneli `Personel` üstüne kayar | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 17 | `ozel-gun` | Salon bir gün kapalı, randevu bağlantısı hâlâ açık mı | Özel gün eklenir, o gün online randevuya kapanır (müşterinin gün şeridinde "Kapalı"); uzun ya da kısa günde yalnız o günün saati değişir | İşletme `CalismaSaatleri` (Özel günler ve tatiller: 14 Şubat Uzun gün 09:00–22:00, 17 Şubat Eğitim günü kapalı), `OzelGunEkle`, `OzelGunEkleOzelSaat`; üçü geçici golden testiyle 3x çizildi, test depoya girmedi; müşterinin gördüğü "Kapalı" ve özel saat rozetle gösterilir | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
+| 18 | `tekrarlayan` | Düzenli müşteri dört haftada bir gelir, her seferinde baştan mı yazılır | Yeni randevu'da "Tekrar › 4 haftada bir"; sonrakiler takvime kendiliğinden yazılır; iptalde "Yalnız bu randevu" ya da "Bu ve sonrakiler" | İşletme `YeniRandevu` (Tekrar'a kaydırılmış; alt çubuktaki tutar zemin rengiyle örtüldü) ve iptal alt sayfası (iki seçim); geçici golden testiyle 3x çizildi, test depoya girmedi; sonraki tarihler rozetle | Taslak: seslendirme ve altında efektler, 20,6 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -350,6 +351,19 @@ Notlar: personelin gördüğü (`calendar.view` K, `customer.phone.view` yok) `r
 ```
 
 Notlar: özel gün haftalık saatlerin yerine geçer; kapalı günde müşterinin gün şeridinde "Kapalı" yazar ve seçilemez, özel saatte yalnız o aralık verilir (Dilim 2, Dilim 10; `DayStrip`, `SpecialDaySheet`). Ad alanı "takvimde ve müşterinin göreceği kapalı gün notunda yazar". O güne önceden alınmış randevuların ne olacağı anılmaz. Örnek günler uydurmadır; 14 Şubat Sevgililer Günü'ne denk gelir.
+
+**tekrarlayan**
+```
+[warm] Düzenli müşteriniz her dört haftada bir geliyor… her seferinde yeniden mi yazacaksınız?
+
+[confident] Randevuyu bir kez girersiniz, "dört haftada bir" dersiniz… sonrakiler takvime kendiliğinden düşer.
+
+[confident] Bir kez gelemeyecekse yalnız o randevuyu iptal edersiniz… bırakırsa, bu ve sonrakileri.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
+Notlar: Yeni randevu'da "Tekrar": Tekrarlanmasın, Her hafta, 2 haftada bir, 4 haftada bir (`AppointmentSeries`, v1 yalnız haftalık 1/2/4); seri `ExtendRecurringSeries` işiyle ileriye üretilir, süre ve sayı anılmaz. Çakışan tekrar eklenmez, salona söylenir ("… tekrar çakıştığı için eklenmedi"); videoda anılmaz. İptalde "Tekrarlayan randevu: Yalnız bu randevu / Bu ve sonrakiler" (`CancelSheet`); saat değiştirmede yalnız o randevu değişir. Ekranlar: İşletme `YeniRandevu` (Tekrar bölümü, "4 haftada bir" seçili) ve iptal alt sayfası ("Bu ve sonrakiler"), geçici golden testiyle 3x; sonraki tarihler rozetle gösterilir. Müşteri adı demo verisinden.
 
 **musteri-karti**
 ```
@@ -660,7 +674,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 9 Şubat Salı | `urun-stok` (taslak hazır) | Yeniden | Lansman öncesi video, kapanışı "14 gün ücretsiz"; `urun-stok-deneyin`, 11,6 sn |
 | 10 Şubat Çarşamba | `not-kagidi` (taslak hazır) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
 | 11 Şubat Perşembe | `soru-online-hizmet` (taslak hazır) | Soru-cevap | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: hizmette ve personelde "Online randevuya açık" kapatılır, özel gün o gün kapanır; "Randevular onayımla kesinleşsin". `soru-online-kapat` yerine: salonun online randevusunu tümden kapatan ayar yok (yalnız salt okunur abonelikte kapanır) |
-| 12 Şubat Cuma | `tekrarlayan` (yeni) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
+| 12 Şubat Cuma | `tekrarlayan` (taslak hazır) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
 | 13 Şubat Cumartesi | `sablon-hizmetler` (yeni) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
 | 14 Şubat Pazar | `sadakat` | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz" |
 | 15 Şubat Pazartesi | `bilgi-bos-saat` (yeni) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
@@ -1100,6 +1114,15 @@ Salon bir gün kapalı ama randevu bağlantınız açık mı? Çalışma saatler
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #salonyönetimi #çalışmasaatleri #onlinerandevu #kuaför #berber #güzelliksalonu #salonsahibi #omvila
+```
+
+**tekrarlayan** (12 Şubat)
+```
+Düzenli müşteriniz dört haftada bir geliyor; her seferinde baştan mı yazıyorsunuz? Yeni randevuda "Tekrar"dan her hafta, 2 haftada bir ya da 4 haftada bir seçersiniz; sonraki randevular takvime kendiliğinden yazılır. Bir kez gelemeyecekse yalnız o randevuyu, bırakırsa bu ve sonrakileri iptal edersiniz.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#salonyönetimi #randevu #düzenlimüşteri #kuaför #berber #güzelliksalonu #salonsahibi #omvila
 ```
 
 **bilgi-hatirlatma**
