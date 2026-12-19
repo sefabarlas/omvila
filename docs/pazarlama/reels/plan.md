@@ -472,26 +472,40 @@ Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profil
 #salonyönetimi #hediyeçeki #kuaför #berber #güzelliksalonu #omvila
 ```
 
+### Açılışa kadar günlük takvim (20–25 Aralık 2026)
+
+Açılış 26 Aralık 2026 Cumartesi (A). 19 Aralık'a kadar lansman öncesi 1–9 paylaşıldı (son: `tekrar-randevu`, 19 Aralık). Açılışa kadar her gün bir içerik; tür sırayla değişir (ürün videosu, bilgi, tanıdık an), aynı türden iki içerik art arda gelmez. Lansman öncesi videolar "Yakında" ile bittiği için hepsi açılıştan önce çıkar; tanıdık an videolarının tarih sınırı yoktur, `yoldayim` açılış sonrasına kaldı (A+12).
+
+| Gün | İçerik | Aynı gün |
+|---|---|---|
+| 20 Aralık Pazar | `hediye-ceki` (§ 0, 12) | Yılbaşına 11 gün kala. Hikâyede video ve "Haber al" bağlantı çıkartması |
+| 21 Aralık Pazartesi | `bilgi-kapora` (kaydırmalı, 8 sayfa) | Hikâyede 5. sayfa (mesaj şablonu) ve "Gönderiye bak" çıkartması |
+| 22 Aralık Salı | `sadakat` (§ 0, 10) | Hikâyede video |
+| 23 Aralık Çarşamba | `cumartesi` (tanıdık an) | Cumartesi randevusu hafta içinde sorulur; hafta ortası buna uygun. Hikâyede video ve "Sizin en çok istenen saatiniz?" sorusu (soru çıkartması) |
+| 24 Aralık Perşembe | `urun-stok` (§ 0, 11) | Hikâyede video |
+| 25 Aralık Cuma | `gece-mesaj` (tanıdık an) | Kilit ekranında "Cuma 23:40" yazar; akşam paylaşılır. Hikâyede video ve "Haber al" bağlantı çıkartması |
+
 ### Açılış sonrası takvim
 
-Açılış tarihi kesinleşmediği için takvim açılış gününe (A) göre yazıldı; tarih belli olunca günler takvime oturtulur. Haftada iki video (§ 5), aralar üç ve dört gün. Sıra ürün sahibinin seçtiği gibi: önce duyuru ve deneme, sonra her gün kullanılan işler (kasa, paket, gelmedi, sıra), en sonda geçişi kolaylaştıranlar.
+Açılış 26 Aralık 2026 Cumartesi (A); günlerin tarihi parantezde. A günü yalnız açılışa ayrılır, aynı gün başka gönderi yok; Meta reklamı (`yayinda-uzun`, § 5 Reklam metni) aynı gün başlar. Açılıştan sonra haftada iki video (§ 5), aralar üç ve dört gün. Sıra ürün sahibinin seçtiği gibi: önce duyuru ve deneme, sonra her gün kullanılan işler (kasa, paket, gelmedi, sıra), en sonda geçişi kolaylaştıranlar.
 
 | Gün | Video | Aynı gün |
 |---|---|---|
-| A | `yayinda` | Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "14 gün ücretsiz deneyin" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
-| A+3 | `deneme` | Hikâyede video ve bağlantı çıkartması |
-| A+7 | `kasa` | Hikâyede video |
-| A+10 | `paket` | Hikâyede video |
-| A+14 | `gelmedi` | Hikâyede video |
-| A+17 | `kapida-sira` | Hikâyede video |
-| A+21 | `prim` | Hikâyede video |
-| A+24 | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
-| A+28 | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
+| A (26 Aralık Cmt) | `yayinda` | Reklam `yayinda-uzun` ile başlar. Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "14 gün ücretsiz deneyin" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
+| A+3 (29 Aralık Sal) | `deneme` | Hikâyede video ve bağlantı çıkartması |
+| A+7 (2 Ocak Cmt) | `kasa` | Hikâyede video |
+| A+10 (5 Ocak Sal) | `paket` | Hikâyede video |
+| A+12 (7 Ocak Per) | `yoldayim` (tanıdık an) | Hikâyede video; `gelmedi`den önce gecikme derdini açar |
+| A+14 (9 Ocak Cmt) | `gelmedi` | Hikâyede video |
+| A+17 (12 Ocak Sal) | `kapida-sira` | Hikâyede video |
+| A+21 (16 Ocak Cmt) | `prim` | Hikâyede video |
+| A+24 (19 Ocak Sal) | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
+| A+28 (23 Ocak Cmt) | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
 
 Paylaşmadan önce her seferinde:
 
 - Kapak olarak klasördeki `kapak.png` yüklenir; açıklama aşağıdan aynen kopyalanır.
-- Açılışa kadar paylaşılmamış bir lansman öncesi video (§ 0, 8–12) varsa bu sıranın arasına girer; kapanışı "On dört gün ücretsiz deneyin" ile yeniden kaydedilir ve açıklamasındaki "Haber al" satırı "14 gün ücretsiz deneyin: omvila.com.tr" olur.
+- Günlük takvim kayarsa ve bir lansman öncesi video (§ 0, 8–12) açılışa kadar paylaşılmazsa bu sıranın arasına girer; kapanışı "On dört gün ücretsiz deneyin" ile yeniden kaydedilir ve açıklamasındaki "Haber al" satırı "14 gün ücretsiz deneyin: omvila.com.tr" olur.
 - Mağaza uygulamaları (OMVILA İşletme ve müşteri uygulaması) mağazada değilse açıklamalara mağaza adı ve indirme bağlantısı eklenmez; açıklamalar bu yüzden mağaza anmaz.
 - WhatsApp kanalı canlıda açılmadan hiçbir açıklama WhatsApp anmaz.
 
