@@ -677,7 +677,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 11 Şubat Perşembe | `soru-online-hizmet` (taslak hazır) | Soru-cevap | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: hizmette ve personelde "Online randevuya açık" kapatılır, özel gün o gün kapanır; "Randevular onayımla kesinleşsin". `soru-online-kapat` yerine: salonun online randevusunu tümden kapatan ayar yok (yalnız salt okunur abonelikte kapanır) |
 | 12 Şubat Cuma | `tekrarlayan` (taslak hazır) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
 | 13 Şubat Cumartesi | `sablon-hizmetler` (taslak hazır) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
-| 14 Şubat Pazar | `sadakat` | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz" |
+| 14 Şubat Pazar | `sadakat` (taslak hazır) | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz"; `sadakat-deneyin`, 14,6 sn |
 | 15 Şubat Pazartesi | `bilgi-bos-saat` (yeni) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
 | 16 Şubat Salı | 1. en iyi video | Yeniden | 24 Ocak istatistiğine göre, farklı açılış başlığıyla |
 | 17 Şubat Çarşamba | `sesli-mesaj` (yeni) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
@@ -1037,6 +1037,15 @@ Raftaki ürünü de OMVILA'da tutun. Ürünü Tamamla ve ödeme al'da kaleme yaz
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #salonyönetimi #stoktakibi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**sadakat, yeniden** (14 Şubat)
+```
+Kâğıt damga kartı kaybolur, OMVILA'daki kaybolmaz. Her tamamlanan randevuda damga kendiliğinden eklenir; hedefe ulaşınca hediye hizmet kasada hazır olur. Hedefi ve hediyeyi siz seçersiniz. Müşteriniz kartını telefonundan görür.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#salonyönetimi #sadakatkartı #müşterisadakati #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
