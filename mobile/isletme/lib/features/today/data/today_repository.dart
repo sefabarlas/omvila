@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 /// Bugün verisi ve okunduğu an (enjekte saatle). Kalan süreler
@@ -29,7 +30,10 @@ final FutureProvider<TodaySnapshot> todayProvider =
       final api = ref.watch(apiProvider);
       final clock = ref.watch(clockProvider);
       try {
-        final response = await api.getManageTodayApi().manageGetToday();
+        final branch = await watchCurrentBranch(ref);
+        final response = await api.getManageTodayApi().manageGetToday(
+          branchId: branch.id,
+        );
         return TodaySnapshot(today: response.data!, fetchedAt: clock.now());
       } on DioException catch (e) {
         throw ApiProblem.fromDioException(e);

@@ -11,7 +11,7 @@ import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Kişinin haftalık saatleri (PersonelSaatleri): ilk şubede; "İşletme
+/// Kişinin haftalık saatleri (PersonelSaatleri): seçili şubede; "İşletme
 /// saatlerini kopyala" şubenin saatlerini forma alır.
 class StaffHoursScreen extends ConsumerStatefulWidget {
   /// Saatler.

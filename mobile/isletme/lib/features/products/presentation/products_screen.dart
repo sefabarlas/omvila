@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart'
     show defaultTimeZone;
 import 'package:omvila_isletme/features/products/data/product_repository.dart';
@@ -34,7 +35,7 @@ Color stockColor(BuildContext context, ProductStockStatus status) {
   };
 }
 
-/// Ürünler (Urunler, UrunlerBos, Dilim 11): ilk şubenin stoğu, dört blok,
+/// Ürünler (Urunler, UrunlerBos, Dilim 11): seçili şubenin stoğu, dört blok,
 /// ad veya barkod araması, Azalan / Tükendi / Arşiv süzgeci. "Stok sayımı"
 /// `stock.manage`, "Ürün ekle" `product.manage`, "Ürün sat"
 /// `payment.collect`. Ürün yalnız salonda satılır.
@@ -77,11 +78,11 @@ class _ProductsState extends ConsumerState<ProductsScreen> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(authControllerProvider).value;
-    if (session == null || session.branches.isEmpty) {
+    final branch = ref.watch(currentBranchProvider);
+    if (session == null || branch == null) {
       return const SizedBox.shrink();
     }
 
-    final branch = session.branches.first;
     final query = (branchId: branch.id, filter: _filter, q: _q);
     final async = ref.watch(productsProvider(query));
     final page = async.value;

@@ -36,7 +36,7 @@ String? staffStatsLine(StaffStats? stats) {
   return line[0].toUpperCase() + line.substring(1);
 }
 
-/// Personel (Personel, PersonelBos, Dilim 10): ilk şubenin ekibi; yalnız
+/// Personel (Personel, PersonelBos, Dilim 10): seçili şubenin ekibi; yalnız
 /// sahip varsa ekip daveti ve "Tek başıma çalışıyorum".
 class StaffScreen extends ConsumerWidget {
   /// Personel.

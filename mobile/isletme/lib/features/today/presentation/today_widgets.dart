@@ -11,6 +11,7 @@ class TodayHeader extends StatelessWidget {
   /// Başlık.
   const new({
     this.subtitle,
+    this.onBranchTap,
     this.onNewAppointment,
     this.newAppointmentEnabled = true,
     super.key,
@@ -18,6 +19,10 @@ class TodayHeader extends StatelessWidget {
 
   /// Tarih ve şube; veri gelene kadar null.
   final String? subtitle;
+
+  /// Birden çok şubede şube seçimini açar (SubeSec; #492); tek şubede null,
+  /// satır düz yazıdır.
+  final VoidCallback? onBranchTap;
 
   /// "+ Randevu" (appointment.create izni yoksa null, buton gizli).
   final VoidCallback? onNewAppointment;
@@ -37,14 +42,7 @@ class TodayHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (line != null)
-                Text(
-                  line,
-                  style: OmvilaYazi.ikincil.copyWith(
-                    color: r.metinIkincil,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+              if (line != null) _subtitle(context, line),
               Semantics(
                 header: true,
                 child: Text(
@@ -67,6 +65,38 @@ class TodayHeader extends StatelessWidget {
           else
             const PassiveNewAppointmentButton(),
       ],
+    );
+  }
+
+  Widget _subtitle(BuildContext context, String line) {
+    final r = context.omvilaRenkler;
+    final style = OmvilaYazi.ikincil.copyWith(
+      color: r.metinIkincil,
+      fontWeight: FontWeight.w600,
+    );
+    final onTap = onBranchTap;
+    if (onTap == null) {
+      return Text(line, style: style);
+    }
+
+    return Semantics(
+      button: true,
+      hint: 'Şubeyi değiştir',
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(OmvilaKose.koseSm),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: OmvilaBosluk.bosluk1,
+            children: [
+              Flexible(child: Text(line, style: style)),
+              Icon(LucideIcons.chevronDown, size: 16, color: r.metinIkincil),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

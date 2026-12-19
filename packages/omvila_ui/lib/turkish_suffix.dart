@@ -45,3 +45,39 @@ String? withGenitive(String name) {
   final buffer = _vowels.contains(word[word.length - 1]) ? 'n' : '';
   return "$trimmed'$buffer${_highVowel(vowel)}n";
 }
+
+const _voiceless = 'fstkçşhp';
+
+/// Adın son sözcüğüne ayrılma eki: "Kadıköy" → "Kadıköy'den", "Beşiktaş" →
+/// "Beşiktaş'tan", "Moda" → "Moda'dan" (web: `withAblative`,
+/// packages/ui-web/src/format/name-suffix.ts). Son sözcük sayı veya büyük
+/// harfli kısaltmaysa `null`. Dar ünlüyle (ı, i, u, ü) bitip üç ve daha çok
+/// heceliyse de `null`: iyelikli bileşik ad olabilir ve "n" kaynaştırması
+/// alır ("Nişantaşı'ndan"); çağıran eksiz bir metin kurar.
+String? withAblative(String name) {
+  final trimmed = name.trim();
+  final original = trimmed.split(RegExp(r'\s+')).last;
+  if (original.length > 1 &&
+      original == original.replaceAll('i', 'İ').toUpperCase()) {
+    return null;
+  }
+
+  final word = _lowerTr(original);
+  if (word.isEmpty || !RegExp(r'\p{L}$', unicode: true).hasMatch(word)) {
+    return null;
+  }
+
+  final vowel = _lastVowel(word);
+  if (vowel == null) {
+    return null;
+  }
+
+  final last = word[word.length - 1];
+  final syllables = word.split('').where(_vowels.contains).length;
+  if ('ıiuü'.contains(last) && syllables >= 3) {
+    return null;
+  }
+
+  final consonant = _voiceless.contains(last) ? 't' : 'd';
+  return "$trimmed'$consonant${'aıou'.contains(vowel) ? 'an' : 'en'}";
+}
