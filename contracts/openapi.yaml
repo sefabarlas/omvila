@@ -1296,7 +1296,10 @@ paths:
     patch:
       tags: [manage-staff]
       operationId: manageUpdateStaff
-      summary: Personeli güncelle
+      summary: Personeli güncelle ("Personeli düzenle")
+      description: |
+        Gelmeyen alan değişmez. Telefon değişikliği StaffUpdate.phone'da (T-182). Sahibin rolü ve etkinliği değişmez
+        (409 invalid_state_transition). İzin: staff.manage; şube yöneticisi yalnız kendi şubelerindeki Staff rolündeki personeli düzenler.
       security: [ { manageBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -1318,6 +1321,7 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
 
   /api/v1/manage/staff/{staffId}/photo:
@@ -9915,6 +9919,10 @@ components:
           required: [serviceCommissionPercent, saleCommissionPercent, services, workingHours, version]
           properties:
             phoneMasked: { type: [string, 'null'] }
+            phone:
+              type: [string, 'null']
+              description: 'Üyeliğin telefonu (E.164); yalnız staff.manage izniyle dolu, diğerlerinde null. Düzenleme alanını doldurur (T-182)'
+              example: '+905382741905'
             bio: { type: [string, 'null'] }
             serviceCommissionPercent: { type: number, example: 24 }
             saleCommissionPercent: { type: number, example: 10 }
@@ -9969,6 +9977,14 @@ components:
         saleCommissionPercent: { type: number, minimum: 0, maximum: 100 }
         isBookableOnline: { type: boolean }
         isActive: { type: boolean }
+        phone:
+          allOf: [ { $ref: '#/components/schemas/PhoneInput' } ]
+          description: |
+            Yeni giriş telefonu (T-182). Aynıysa bir şey değişmez. Üyelik yoksa davet oluşur (rol: istekteki rol, yoksa Staff);
+            varsa üyelik yeni numaranın kullanıcısına taşınır, durumu Invited olur ve eski numaranın salon oturumları kapanır.
+            Sahibin veya pasif personelin telefonu değişmez (409 invalid_state_transition); numaranın başka üyeliği varsa
+            409 phone_already_exists. Boşaltılamaz.
+        sendInvite: { type: boolean, default: true, description: 'Telefon değişince yeni numaraya davet SMS''i ("Davet SMS''i gönder"); telefon değişmezse yok sayılır' }
     TimeOff:
       type: object
       required: [id, staffId, type, startUtc, endUtc, isAllDay]
