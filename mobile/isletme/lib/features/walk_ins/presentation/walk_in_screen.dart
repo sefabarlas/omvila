@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
@@ -21,11 +22,12 @@ class WalkInScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(authControllerProvider).value;
-    if (session == null || session.branches.isEmpty) {
+    final branch = ref.watch(currentBranchProvider);
+    if (session == null || branch == null) {
       return const SizedBox.shrink();
     }
 
-    final branchId = session.branches.first.id;
+    final branchId = branch.id;
     final queue = ref.watch(walkInQueueProvider(branchId));
     final data = queue.value;
 

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_grid.dart';
 import 'package:omvila_isletme/features/calendar/presentation/day_strip.dart';
@@ -91,7 +92,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
       return const SizedBox.shrink();
     }
 
-    final branch = session.branches.first;
+    final branch = ref.watch(currentBranchProvider);
+    if (branch == null) {
+      return const SizedBox.shrink();
+    }
+
     final range = (
       branchId: branch.id,
       from: _windowStart,

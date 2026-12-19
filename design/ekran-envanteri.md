@@ -249,7 +249,8 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Kayit](ekranlar/isletme-uygulamasi/Kayit.png) | Kayıt: işletmenizi oluşturun (ad, işletme adı, tür (7), telefon, koşullar) | 10 | manageSignup | ✓ |
 | [MainKurulum](ekranlar/isletme-uygulamasi/MainKurulum.png) | Bugün: ilk randevuya 4 adım kurulum kartı | 10 | manageGetOnboarding, manageRecordOnboardingEvent | ✓ |
 | [BildirimIzni](ekranlar/isletme-uygulamasi/BildirimIzni.png) | Bildirim izni | 5 | manageRegisterDevice | ✓ |
-| [Main](ekranlar/isletme-uygulamasi/Main.png) | Bugün | 5 | manageGetToday | ✓ |
+| [Main](ekranlar/isletme-uygulamasi/Main.png) | Bugün; birden çok şubede başlıktaki şube adına dokununca şube seçimi (#492) | 5 | manageGetToday | ✓ |
+| [SubeSec](ekranlar/isletme-uygulamasi/SubeSec.png) | Şube seç (alt sayfa): erişilen şubeler, seçili şube işaretli, "Şube ekle" (settings.manage; #492) | 10 | manageGetSession | ✓ |
 | [MainBos](ekranlar/isletme-uygulamasi/MainBos.png) | Bugün randevu yok | 5 | — | ✓ |
 | [MainBildirimKapali](ekranlar/isletme-uygulamasi/MainBildirimKapali.png) | Bildirim kapalı şeridi | 5 | — | ✓ |
 | [MainSaltOkunur](ekranlar/isletme-uygulamasi/MainSaltOkunur.png) | Salt okunur | 6 | manageGetSession | ✓ |
@@ -282,7 +283,9 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [IsletmeKapat](ekranlar/isletme-uygulamasi/IsletmeKapat.png) | Hesabı sil (sahip): işletmeyi kapatma talebi, kapatılınca ne olur | D2 | manageRequestAccountDeletionOtp | ✓ |
 | [IsletmeKapatTalep](ekranlar/isletme-uygulamasi/IsletmeKapatTalep.png) | Kapatma talebi alındı (bekleyen talep varken Hesabı sil bu ekranı açar) | D2 | manageGetBrandClosureRequest | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
-| [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
+| [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), seçili şubenin adı, adresi, ilçesi, ili, telefonu; "Şube ekle" (settings.manage; #492) | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
+| [SubeEkle](ekranlar/isletme-uygulamasi/SubeEkle.png) | Şube ekle: ad, adres, ilçe, il, telefon; saatleri ve fiyatları seçili şubeden kopyala veya sonra gir (#492) | 10 | manageCreateBranch | ✓ |
+| [SubeEkleSinir](ekranlar/isletme-uygulamasi/SubeEkleSinir.png) | Şube ekle: plan şube sınırında (403 planLimit) uyarı şeridi, buton pasif (#492) | 10 | manageCreateBranch | ✓ |
 | [CalismaSaatleri](ekranlar/isletme-uygulamasi/CalismaSaatleri.png) | Çalışma saatleri: haftalık aralıklar, gece taşması, özel günler | 10 | manageGetBranchWorkingHours, manageSetBranchWorkingHours, manageListBranchOverrides, manageDeleteBranchOverride | ✓ |
 | [CalismaSaatleriAralik](ekranlar/isletme-uygulamasi/CalismaSaatleriAralik.png) | Çalışma saatleri: aralığa dokununca menü (Saati değiştir, Aralığı kaldır) | 10 | — | ✓ |
 | [OzelGunEkle](ekranlar/isletme-uygulamasi/OzelGunEkle.png) | Özel gün ekle (alt sayfa): kapalı gün, tek veya çok günlü | 10 | manageCreateBranchOverride | ✓ |

@@ -26,7 +26,7 @@ String periodLabel(String from, String to) {
 
 /// Raporlar ve prim (Raporlar, RaporlarBos; report.view, dilim-06 KK6):
 /// Gün / Hafta / Ay; hak edilen gelir, tahsilat, gelmedi, online pay;
-/// günlük tahsilat; personel ve prim (commission.view). İlk şube.
+/// günlük tahsilat; personel ve prim (commission.view). Seçili şube.
 class ReportsScreen extends ConsumerStatefulWidget {
   /// Ekran.
   const new({super.key});

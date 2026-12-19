@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
-import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/setup/data/service_form.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
@@ -17,7 +17,7 @@ Future<T> _call<T>(Future<Response<T>> Function() request) async {
   }
 }
 
-/// Hizmetler ekranının verisi: ilk şubenin fiyatlarıyla hizmetler ve
+/// Hizmetler ekranının verisi: seçili şubenin fiyatlarıyla hizmetler ve
 /// kategoriler.
 typedef ServicesData = ({
   String branchName,
@@ -28,9 +28,8 @@ typedef ServicesData = ({
 /// Hizmetler (Hizmetler, HizmetlerBos).
 final FutureProvider<ServicesData> catalogServicesProvider =
     FutureProvider.autoDispose<ServicesData>((ref) async {
-      final session = await ref.watch(authControllerProvider.future);
       final api = ref.watch(apiProvider).getManageCatalogApi();
-      final branch = session!.branches.first;
+      final branch = await watchCurrentBranch(ref);
       final (services, categories) = await (
         _call(() => api.manageListServices(branchId: branch.id)),
         _call(api.manageListServiceCategories),
@@ -86,9 +85,8 @@ final FutureProviderFamily<ServiceFormData, String?> serviceFormProvider =
       ref,
       serviceId,
     ) async {
-      final session = await ref.watch(authControllerProvider.future);
       final api = ref.watch(apiProvider);
-      final branch = session!.branches.first;
+      final branch = await watchCurrentBranch(ref);
       final (catalog, staff, depositAvailable) = await (
         ref.watch(catalogServicesProvider.future),
         ref.watch(staffProvider(branch.id).future),

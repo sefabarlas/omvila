@@ -1,10 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/industries.dart';
 import 'package:omvila_isletme/features/setup/data/business_repository.dart';
+import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/image_upload.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
@@ -36,8 +38,9 @@ String? branchPhoneInput(String text) {
   return digits.length == 10 ? '+90$digits' : '';
 }
 
-/// İşletme bilgileri (IsletmeBilgileri, Dilim 10): marka adı ve türü, ilk
-/// şubenin adı, adresi ve telefonu. Değişen kayıt If-Match ile kaydedilir.
+/// İşletme bilgileri (IsletmeBilgileri, Dilim 10): marka adı ve türü,
+/// seçili şubenin adı, adresi ve telefonu; "Şube ekle" (#492). Değişen
+/// kayıt If-Match ile kaydedilir.
 class BusinessInfoScreen extends ConsumerStatefulWidget {
   /// İşletme bilgileri.
   const new({super.key});
@@ -319,8 +322,16 @@ class _BusinessInfoState extends ConsumerState<BusinessInfoScreen> {
       ),
       const SizedBox(height: OmvilaBosluk.bosluk3),
       Text(
-        "Logo Menü › Ayarlar'da. İkinci şube salon panelinden eklenir.",
+        "Logo Menü › Ayarlar'da.",
         style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+      ),
+      const SizedBox(height: OmvilaBosluk.bosluk4),
+      OmvilaButon(
+        etiket: 'Şube ekle',
+        ikon: LucideIcons.plus,
+        tur: OmvilaButonTuru.ikincil,
+        tamGenislik: true,
+        onPressed: () => context.push(Routes.branchNew),
       ),
     ];
   }
