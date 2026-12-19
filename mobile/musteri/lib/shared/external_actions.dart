@@ -39,6 +39,11 @@ abstract interface class ExternalActions {
   /// Bağlantıyı dış uygulamada açar; açılamazsa false.
   Future<bool> openUrl(Uri url);
 
+  /// OMVILA'nın kendi sitesindeki sayfayı uygulama içi tarayıcıda açar. Dış
+  /// uygulamada açılırsa alan adı uygulamaya bağlı olduğundan bağlantı yeniden
+  /// uygulamaya dönebilir.
+  Future<bool> openWebPage(Uri url);
+
   /// Yerel takvimin "etkinlik ekle" ekranını açar.
   Future<bool> addToCalendar(CalendarEntry entry);
 }
@@ -51,6 +56,10 @@ final class PlatformExternalActions implements ExternalActions {
   @override
   Future<bool> openUrl(Uri url) =>
       launchUrl(url, mode: LaunchMode.externalApplication);
+
+  @override
+  Future<bool> openWebPage(Uri url) =>
+      launchUrl(url, mode: LaunchMode.inAppBrowserView);
 
   @override
   Future<bool> addToCalendar(CalendarEntry entry) => Add2Calendar.addEvent2Cal(

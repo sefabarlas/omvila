@@ -52,10 +52,10 @@ x-api-env: &api-env
   Integrations__Calendar__Google__ClientSecret: ${CALENDAR_GOOGLE_CLIENT_SECRET:-}
   Integrations__Calendar__RedirectUris__Web: ${SALON_URL:-https://salon.omvila.com.tr}/ayarlar/google-takvim
   Auth__PanelSignInUrl: ${SALON_URL:-https://salon.omvila.com.tr}/giris
-  Tenancy__BookingPageBaseUrl: ${RANDEVU_URL:-https://r.omvila.com.tr}/
+  Tenancy__BookingPageBaseUrl: ${RANDEVU_URL:-https://omvila.com.tr}/
   Email__PanelBaseUrl: ${SALON_URL:-https://salon.omvila.com.tr}/
   Cors__Surfaces__Manage__Origins__0: ${SALON_URL:-https://salon.omvila.com.tr}
-  Cors__Surfaces__Public__Origins__0: ${RANDEVU_URL:-https://r.omvila.com.tr}
+  Cors__Surfaces__Public__Origins__0: ${RANDEVU_URL:-https://omvila.com.tr}
   Cors__Surfaces__Public__Origins__1: ${WWW_URL:-https://omvila.com.tr}
   Cors__Surfaces__Admin__Origins__0: ${ADMIN_URL:-https://admin.omvila.com.tr}
   # İstemci IP'si Caddy'nin X-Forwarded-For başlığından; yalnız aşağıdaki sabit iç ağdan gelen başlığa güvenilir.
@@ -214,7 +214,7 @@ services:
     environment:
       # Çalışma zamanı ayarı (ADR-0013): sunucu tarafı değişkenler, imaj ortamdan bağımsız.
       API_URL: ${API_URL:-https://api.omvila.com.tr}
-      SITE_URL: ${RANDEVU_URL:-https://r.omvila.com.tr}
+      SITE_URL: ${RANDEVU_URL:-https://omvila.com.tr}
       PRIVACY_NOTICE_VERSION: ${PRIVACY_NOTICE_VERSION:-}
       APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
       ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
@@ -224,7 +224,8 @@ services:
         limits:
           memory: 512m
 
-  # Tanıtım sitesi çıplak alan adında (www ona yönlenir); arama motorlarına açık. Veri sorumlusu ve iletişim bilgisi
+  # Tanıtım sitesi çıplak alan adını rezervasyon sayfasıyla paylaşır (www ona yönlenir; Caddyfile § kok-yollari);
+  # arama motorlarına açık. Veri sorumlusu ve iletişim bilgisi
   # imajda (imajlar iş akışı, Actions değişkenleri).
   tanitim:
     image: ${TANITIM_IMAGE:?TANITIM_IMAGE (release.env)}
@@ -249,9 +250,11 @@ services:
       SALON_HOST: ${SALON_HOST:-salon.omvila.com.tr}
       ADMIN_HOST: ${ADMIN_HOST:-admin.omvila.com.tr}
       API_HOST: ${API_HOST:-api.omvila.com.tr}
-      RANDEVU_HOST: ${RANDEVU_HOST:-r.omvila.com.tr}
+      ESKI_RANDEVU_HOST: ${ESKI_RANDEVU_HOST:-r.omvila.com.tr}
       SITE_HOST: ${SITE_HOST:-omvila.com.tr}
       SITE_TLS: ${SITE_TLS:-}
+      # Açılışa kadar 1: kök "Yakında yayında" sayfası, rezervasyon açık (Caddyfile § SITE_HOST).
+      SITE_YAKINDA: ${SITE_YAKINDA:-}
       GRAFANA_HOST: ${GRAFANA_HOST:-grafana.omvila.com.tr}
       API_URL: ${API_URL:-https://api.omvila.com.tr}
       ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL (Let's Encrypt bildirimleri)}

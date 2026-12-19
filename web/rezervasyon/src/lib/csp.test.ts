@@ -21,7 +21,7 @@ describe('csp', () => {
   });
 
   it('proxy aynı nonce’u istek başlığına ve yanıt politikasına yazar', () => {
-    const response = proxy(new NextRequest('https://r.test.omvila.com.tr/kuafor-defne'));
+    const response = proxy(new NextRequest('https://www.test.omvila.com.tr/kuafor-defne'));
 
     const policy = response.headers.get('content-security-policy') ?? '';
     const forwarded = response.headers.get(`x-middleware-request-${nonceHeader}`);
@@ -29,7 +29,7 @@ describe('csp', () => {
     expect(policy).toContain(`'nonce-${forwarded ?? ''}'`);
     expect(response.headers.get('x-middleware-request-content-security-policy')).toBe(policy);
     expect(
-      proxy(new NextRequest('https://r.test.omvila.com.tr/kuafor-defne')).headers.get(
+      proxy(new NextRequest('https://www.test.omvila.com.tr/kuafor-defne')).headers.get(
         'content-security-policy',
       ),
     ).not.toBe(policy);
