@@ -647,6 +647,7 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `sablon-kapali` | Hikâye şablonu | "Bu tarihlerde kapalıyız": Kapalı olduğumuz günler (başlangıç – bitiş), Yeniden açılıyoruz, Mesajlarınıza dönüş başlıkları yazılı, alanlar ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma tarihler) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: İşletme › Çalışma saatleri › "Özel gün ekle" ile randevu bağlantısı o günlere saat vermez | 23 Ocak · taslak hazır |
 | `sablon-ekibimiz` | Hikâye şablonu | "Ekibimizle tanışın": dört kişilik ızgara; fotoğraf dairesi, ad ve uzmanlık satırı boş, altta "Kiminle isterseniz, bağlantıdan seçin." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (fotoğraf yerine baş harfler, demo verisindeki uydurma adlar) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri bağlantıdan kiminle olacağını seçer ya da "Fark etmez" der | 30 Ocak · taslak hazır |
 | `sablon-hediye-ceki` | Hikâye şablonu | "Hediye çeki salonumuzda" (üstte "14 Şubat"): çek kartında salon adı ve hediye edilebilecek üç hizmet satırı boş, altta "Salona uğrayın, kartı birlikte hazırlayalım." ve konum çıkartmasının yeri (çek yalnız salonda satılır, bağlantı çıkartması önerilmez); köşede küçük OMVILA imzası. Tutar, geçerlilik ve iade yok (H-06). Doldurulmuş örnek (Kuaför Defne; Fön, Kesim ve fön, Boya ve bakım) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: çek Kasa › Hediye çekleri'nden satılır, kodu salon verir | 6 Şubat · taslak hazır |
+| `sablon-hizmetler` | Hikâye şablonu | "Hizmetlerimiz ve süreleri" (üstte "Randevudan önce"): dört satırda hizmet adı, kısa açıklama ve süre alanları boş, tutar yok; altta "Hizmeti seçin, saati bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (Saç kesimi, Kesim ve fön, Fön, Boya; süreler örnek) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri randevu bağlantısında hizmeti adı, süresi ve açıklamasıyla görüp seçer; `bilgi-hizmet-listesi`ne gönderme yapar | 13 Şubat · taslak hazır |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -675,7 +676,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 10 Şubat Çarşamba | `not-kagidi` (taslak hazır) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
 | 11 Şubat Perşembe | `soru-online-hizmet` (taslak hazır) | Soru-cevap | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: hizmette ve personelde "Online randevuya açık" kapatılır, özel gün o gün kapanır; "Randevular onayımla kesinleşsin". `soru-online-kapat` yerine: salonun online randevusunu tümden kapatan ayar yok (yalnız salt okunur abonelikte kapanır) |
 | 12 Şubat Cuma | `tekrarlayan` (taslak hazır) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
-| 13 Şubat Cumartesi | `sablon-hizmetler` (yeni) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
+| 13 Şubat Cumartesi | `sablon-hizmetler` (taslak hazır) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
 | 14 Şubat Pazar | `sadakat` | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz" |
 | 15 Şubat Pazartesi | `bilgi-bos-saat` (yeni) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
 | 16 Şubat Salı | 1. en iyi video | Yeniden | 24 Ocak istatistiğine göre, farklı açılış başlığıyla |
@@ -1220,6 +1221,15 @@ Müşteri koltuğa oturmadan sizi tanısın. Hikâyemizdeki boş şablonun ekran
 Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; 14 Şubat'a kadar birkaç kez paylaşın. Nasıl satılır: 1 Şubat'taki gönderimiz.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #hediyeçeki #sevgililergünü #hikâyeşablonu #omvila
+```
+
+**sablon-hizmetler** (gönderi, 13 Şubat)
+```
+Hizmet listeniz hikâyenizde. Hikâyemizdeki boş şablonun ekran görüntüsünü alın, en çok sorulan dört hizmetinizi, süresini ve neyin dahil olduğunu yazı aracıyla yazın, alttaki alana bağlantı çıkartmasını koyun. OMVILA'da müşteri randevu bağlantınızda hizmeti adı, süresi ve açıklamasıyla görüp seçer.
+
+Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; hizmet değişince yeniden paylaşın. Liste nasıl yazılır: 8 Şubat'taki gönderimiz.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #hizmetlistesi #hikâyeşablonu #omvila
 ```
 
 **soru-veri**
