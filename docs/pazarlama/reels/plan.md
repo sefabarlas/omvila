@@ -574,7 +574,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 24 Ocak Pazar | `bekleme` (taslak hazır) | Yeniden | `bekleme-deneyin`, 13,8 sn; İstatistik değerlendirmesi bugün |
 | 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (taslak hazır) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
 | 26 Ocak Salı | `telefondan` (taslak hazır) | Yeniden | `telefondan-deneyin`, 14,2 sn; kurulum ekranı #605'teki omvila.com.tr görüntüsüyle işlenir |
-| 27 Ocak Çarşamba | `kapali-gun` (aday) | Tanıdık an | Pazartesi, salon kapalı; telefon gün boyu çalar |
+| 27 Ocak Çarşamba | `kapali-gun` (taslak hazır) | Tanıdık an | Pazartesi, salon kapalı; telefon gün boyu çalar |
 | 28 Ocak Perşembe | `soru-veri` (aday) | Soru-cevap | "Müşteri listem kimde kalır?" Sizde; CSV ile dışa aktarılır, OMVILA başka markaya göstermez |
 | 29 Ocak Cuma | `personel` (aday) | Ürün | Personel kendi takvimini görür, yetkileri siz verirsiniz, müşteri numarası personelde maskelidir (`PersonelYetkileri`, `PersonelRol`) |
 | 30 Ocak Cumartesi | `sablon-ekibimiz` (aday) | Şablon | "Ekibimizle tanışın": fotoğraf ve unvan alanları boş |
@@ -741,6 +741,7 @@ Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşt
 | 5 | `son-dakika` | 13:02, boya karıştırılmış, 14:00–16:00 Selin'e ayrılmış; "Çok özür dilerim, bugün gelemeyeceğim." Blok boşalır, "şu an" çizgisi boş iki saatin içinden geçer: "İki saat, boş kaldı." → "Boşalan saati kim duyacak?" Müşteri özür diler, küçümsenmez | Taslak (12,5 sn) |
 | 6 | `yanlis-gun` | Salı 13:05, kapıda Selin: "13:00'te randevum vardı." 13:00'te Ece var; yarının kartı kayarak gelir: Çarşamba 13:00 Selin. "Bugün değil miydi?" → "Randevu yarın, bugün yer yok." → "Tarih müşterinin elinde yazılı mı?" Kimin yanıldığı söylenmez | Taslak (12,5 sn) |
 | 7 | `gecen-sefer` | Koltukta Melis: "Geçen seferki rengin aynısı." Defterde 5 Ekim satırı var, renk yazılmamış; mesajlarda "renk" araması boş; yan koltuktan Buse: "Ben yapmadım, sen yapmıştın." "Geçen seferki gibi olsun." → "Defterde yok, mesajlarda yok." → "Kimse hatırlamıyor." → "Müşterinin rengi nerede yazılı?" Renk numarası yok, müşteri küçümsenmez | Taslak (12,5 sn) |
+| 8 | `kapali-gun` | Pazartesi, "Salon kapalı": 09:12'den 21:30'a cevapsız aramalar ve "Bugün açık mısınız?", "Kaçta açıyorsunuz?", "Hâlâ kapalı mısınız?" mesajları düşer. "Pazartesi. Salon kapalı." → "Telefon susmuyor." → "İzin günü, izin değil." → "Kapalı gününüz nerede yazılı?" Soran müşteri küçümsenmez | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -811,6 +812,17 @@ Siz müşterilerinizin rengini nereye yazıyorsunuz? Yorumlara yazın.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #saçboyası #randevu #salonhayatı #omvila
+```
+
+**kapali-gun**
+```
+Pazartesi, salon kapalı. Sabah cevapsız arama, öğlen "Bugün açık mısınız?", akşam "Yarın sabah yer var mı?" İzin günü, izin değil. Kapalı gününüz randevu sayfanızda yazılıysa müşteri sormadan görür, açık olduğunuz günden saatini kendisi seçer.
+
+Siz izin gününüzde telefona bakıyor musunuz? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #izingünü #omvila
 ```
 
 **sablon-bos-saat** (gönderi `01`–`03`)
