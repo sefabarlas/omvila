@@ -50,9 +50,15 @@ function Card({
  * Personel → "Google Takvim · bağlı" kartı (salon-paneli/Personel; Durumlar "Google Takvim bağlantısı koptu"; K7).
  * Bağlan ve bağlantıyı kes yalnız oturumdaki kullanıcının kendi personel kaydında (uçlar kendi kaydına bağlı); diğer
  * personelde durum StaffDetail.googleCalendarStatus'tan salt okunur, bağlantı yoksa kart görünmez (T-127).
+ * Takvim sağlayıcısı kapalıyken (session.googleCalendarEnabled = false; canlıda açılışta, T-181) kart hiç görünmez;
+ * alan yoksa (eski sunucu) açık kabul edilir.
  */
 export function GoogleCalendarCard({ staff }: { staff: StaffDetail }) {
   const { session } = useSession();
+  if (session.googleCalendarEnabled === false) {
+    return null;
+  }
+
   return staff.id === session.membership.staffId ? (
     <OwnGoogleCalendar />
   ) : (
