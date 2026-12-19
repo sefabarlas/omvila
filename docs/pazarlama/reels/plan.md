@@ -76,6 +76,7 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 10 | `paket` | 10 seanslık paketin kaçı kaldı | Paket satılır, seans her randevuda düşer, müşteri kalanını görür | İşletme `PaketSat`, `MusteriKartiPaketler` (seansın düşmesi ekranın üstüne çizilir: 3/5 → 2/5), müşteri `Paketlerim` | Hazır: seslendirme ve altında efektler, 12,3 sn |
 | 11 | `gecis` | Eski programdan geçmek gözünüzü korkutuyor | Müşteri listesi CSV ile gelir, aynı kişiler birleşir; veri size aittir | Panel `MusteriIceAktar`, `Musteriler` (e2e, 2x; deneme ve kontör şeritleri kırpıldı), dizüstü çerçevesi | Hazır: seslendirme ve altında efektler, 13,3 sn |
 | 12 | `deneme` | Kart bilgisi istemeyen deneme var mı | 14 gün ücretsiz, kart gerekmez, 200 mesaj kontörü hediye | İşletme `Kayit` ("Ücretsiz deneme, kart gerekmez" satırı); kart ve kontör hediyesi çizim (kontör ekranı WhatsApp'ı andığı, abonelik ekranında tutar ve IBAN olduğu için kullanılmaz) | Hazır: seslendirme ve altında efektler, 11,5 sn |
+| 14 | `onay` | Online randevu kontrolden çıkar mı | "Randevular onayımla kesinleşsin" açılır; talep Bildirimler'de tek dokunuşla onaylanır, müşteriye haber gider | İşletme `Randevu kuralları` (anahtarın kapalı hâli üstüne çizildi), `Bildirimler`; müşteri mesajı `appointment.approved` metninden çizildi | Taslak: seslendirme ve altında efektler, 14,7 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -308,6 +309,19 @@ Salonunuzdan bir çek olsa?
 [warm] Omvila. Yakında.
 ```
 
+### Açılış sonrası ürün videoları (§ 5, 11 Ocak – 7 Şubat takvimi)
+
+**onay**
+```
+[warm] Online randevu açmak istiyorsunuz… ama takvim kontrolünüzden çıkmasın.
+
+[confident] Randevular… sizin onayınızla kesinleşsin.
+
+[confident] Talep düşer, tek dokunuşla onaylarsınız… müşteriye haber gider.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
 Notlar:
 
 - **7 · gelmedi:** "iki kez gelmeyenden kapora" yalnız işletme kaporayı "riskli müşterilerden" seçtiyse doğrudur (varsayılan). Ekranda "isterseniz" alt yazısı gösterilir.
@@ -319,6 +333,7 @@ Notlar:
 - **10 · sadakat:** hedef ve hediye hizmeti salon seçer (2–50 randevu); demo verisinde 10 randevuda bir Fön. Seslendirme sayı söylemez. İlerleme bildirimle gitmez; müşteri rezervasyon sayfasındaki Randevum'da ve müşteri uygulamasındaki Paketlerim'de görür.
 - **11 · urun-stok:** ekranlar İşletme `Urunler`, `UrunSat`, `OdemeAlUrun`. Satış yalnız salonda; stok eksiye düşebilir, azalan ürün için bildirim yok ("listede işaretlenir" bu yüzden).
 - **12 · hediye-ceki:** ekranlar İşletme `HediyeCekleri`, `HediyeCekiSat`, `OdemeAlHediyeCeki`. Çek yalnız salonda satılır ve kullanılır; parayı salon kendi kasasına alır, OMVILA aracılık etmez. Kod SMS ya da e-postayla gitmez, salon müşteriye kendisi verir ("kodunu müşteriye verin"). Geçerlilik süresi, kısmi kullanım, süresi dolan bakiye ve iade seslendirmede ve ekranda anılmaz (H-06 açık); ekran görüntüsünde son kullanma günü görünüyorsa kırpılır.
+- **onay:** "Randevular onayımla kesinleşsin" marka ayarıdır (`RequiresApproval`, varsayılan kapalı); açıksa online talep "Onay bekliyor" düşer, yanıt süresi (`ApprovalTimeoutMinutes`, varsayılan 2 saat) dolarsa talep iptal olur. Onaylanınca müşteriye `appointment.approved` gider. Hizmete özel onay İşletme'nin hizmet formunda olmadığı için anılmaz. Ekranlar İşletme `Bugün` (Gün akışında "Onayla"), `Randevu kuralları` (anahtar), `Bildirimler` ("Yeni online randevu" · Onayla); ciro ve prim kutuları kırpılır.
 - **13 · whatsapp:** metin, canlıdaki kanal sırası ve onaylı şablonlar kesinleşince yazılır (T-176, T-177). O zamana kadar hiçbir videoda WhatsApp anılmaz.
 
 
@@ -534,7 +549,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 12 Ocak Salı | `kapora` | Yeniden | |
 | 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
 | 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
-| 15 Ocak Cuma | `onay` (yeni) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
+| 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
 | 16 Ocak Cumartesi | `sablon-kurallar` (yeni) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
 | 17 Ocak Pazar | `hatirlatma` | Yeniden | |
 | 18 Ocak Pazartesi | `bilgi-gec-kalan` (yeni) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
@@ -806,6 +821,15 @@ Müşteri yazmadan önce profilinize bakar. Randevu bağlantısı oradaysa "yer 
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #instagramipuçları #salonyönetimi #omvila
+```
+
+**onay** (15 Ocak)
+```
+Online randevuya geçmek istiyorsunuz ama takvim kontrolünüzden çıkmasın. "Randevular onayımla kesinleşsin" açıkken her talep onayınızı bekler; tek dokunuşla onaylarsınız, müşteriye haber gider.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#onlinerandevu #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #salonsahibi #omvila
 ```
 
 **bilgi-hatirlatma**
