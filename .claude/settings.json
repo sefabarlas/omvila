@@ -34,5 +34,8 @@
       "Edit(packages/api-client-dart/lib/**)",
       "Edit(docs/referans/**)"
     ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false
   }
 }
