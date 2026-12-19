@@ -101,13 +101,14 @@ Toplam yaklaşık ₺1.705/ay (aylık ödemede) veya ₺1.355/ay (yıllık ödem
 - **Prova (ilk kez canlı açılmadan önce, sonra ayda bir):** `ssh deploy@<sunucu> /srv/omvila/app/deploy/production/backup/prova.sh` aşağıdaki 1–4'ü canlı sunucuda, canlıdan yalıtılmış geçici kapsayıcılarda (ayrı ağ, port yok, arşiv kapalı) yapar ve kendini temizler. Veri sunucudan çıkmaz. **Test sunucusu prova için kullanılmaz:** Almanya'dadır, canlı veriyi oraya geri yüklemek yurt dışı aktarım olur. Yılda bir, sunucunun tamamen kaybını denemek için geçici bir yurt içi VDS'e kurulumla birlikte prova yapılır (RTO'nun asıl ölçümü); bunun için üçüncü, yalnız yedek kovasına açık ve prova sonrası silinen anahtar kullanılır.
   1. Boş bir birime son tam yedek çekilir (prova betiği canlı sunucuda, yıllık prova geçici VDS'te).
   2. Belirli bir ana PITR geri yükleme (`wal-g backup-fetch` + `recovery_target_time`).
-  3. Doğrulama: tablo satır sayıları kaynakla karşılaştırılır, `migrate` rolü "yapılacak migration yok" der, API bu veritabanıyla `/health/ready` 200 döner, şifreli bir IBAN anahtarla çözülür.
+  3. Doğrulama: tablo satır sayıları kaynakla karşılaştırılır, `migrate` rolü "yapılacak migration yok" der, API bu veritabanıyla `/health/ready` 200 döner, şifreli IBAN'lar anahtarla çözülür (`prova.sh`, 19.12.2026'dan beri; değer yazdırılmaz).
   4. Süre ölçülür (RTO) ve tarih, süre, sonuç bu belgedeki prova tablosuna yazılır. Geçici sunucu ve veri silinir.
 
 | Tarih | Yedek anı | Süre | Sonuç | Not |
 |---|---|---|---|---|
 | 2026-12-10 | 17:24:33 UTC (PITR) | 9 sn geri yükleme | ✅ | İlk prova, canlı sunucuda yalıtılmış kapsayıcıda; canlı veri yok (93 tablo, 527 satır: plan, migration geçmişi, iş kayıtları). 92 tablo aynı; `infra.job_runs`'ta hedef andan 0,16 sn sonra yazılan 1 kayıt beklendiği gibi yok. `migrate` yeni migration bulmadı, api `/health/ready` 200. Şifreli IBAN denemesi yapılamadı (IBAN kaydı yok); ilk salon kaydından sonraki provada yapılır |
 | 2026-12-10 | 17:26:54 UTC (PITR) | 22 sn toplam | ✅ | `prova.sh`'ın ilk çalıştırması; aynı sonuç |
+| 2026-12-19 | 11:56:38 UTC (PITR) | 49 sn geri yükleme, 64 sn toplam | ✅ | Açılış öncesi prova ([yayin-plani.md](yayin-plani.md) Z3), canlı sürüm `a8c726e3`. 105 tablo; 104'ü aynı, `infra.job_runs`'ta hedef andan sonra yazılan 2 satır beklendiği gibi yok. `migrate` yeni migration bulmadı, api `/health/ready` sağlıklı. Şifreli IBAN 1/1 canlının anahtarıyla çözüldü, sağlama ve son 4 hane tuttu (denetim bu provadan beri `prova.sh`'ta). Geçici kapsayıcı, birim ve dosyalar silindi. Sonraki prova Ocak 2027 |
 
 ### 6. İzleme bağlantısı (A2, T-10)
 Araç kararı [ADR-0012](adr/0012-izleme-ve-hata-takibi.md) (2026-12-11): Collector, Prometheus, Loki, Alertmanager, Grafana aynı sunucuda; dış erişilebilirlik denetimini iki sunucu karşılıklı yapar; Tempo ve istemci hata bildirimi v1'de yok. A1'deki ilk notlar:

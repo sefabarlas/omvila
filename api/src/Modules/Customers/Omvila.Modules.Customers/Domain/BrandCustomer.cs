@@ -179,6 +179,29 @@ internal sealed class BrandCustomer
         return Result.Success();
     }
 
+    /// <summary>
+    /// Birleştirmede arşivlenen kaynak kartın kişisel alanları (arşivlenen markanın verisi, kisisel-veri-envanteri.md § 7 E5):
+    /// işlem satırları hedefe taşındığı için yalnız kart anonimleşir. Etkin kart <see cref="Anonymize"/> yolundan gider.
+    /// </summary>
+    public Result AnonymizeMergedSource(Guid anonymousCustomerId, Instant now)
+    {
+        if (MergedIntoId is null || AnonymizedUtc is not null)
+        {
+            return Error.Conflict(ErrorCodes.InvalidStateTransition);
+        }
+
+        CustomerId = anonymousCustomerId;
+        DisplayName = Customer.AnonymizedName;
+        Notes = null;
+        BirthYear = null;
+        PreferredStaffId = null;
+        IsBlocked = false;
+        BlockReason = null;
+        AppointmentSmsEnabled = false;
+        AnonymizedUtc = now;
+        return Result.Success();
+    }
+
     /// <summary>İçe aktarmada numarası kayıtlı kart: mevcut değerler korunur, yalnız boş not ve doğum yılı dolar.</summary>
     public void FillBlanks(string? notes, int? birthYear)
     {

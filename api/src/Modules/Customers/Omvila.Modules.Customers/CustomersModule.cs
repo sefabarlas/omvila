@@ -32,6 +32,8 @@ public static class CustomersModule
     {
         services.AddModuleDbContext<CustomersDbContext>(CustomersDbContext.Schema);
         services.AddExpiredRecordPurger<CustomersRecordPurger>();
+        services.AddArchivedBrandPurger<CustomersArchivedBrandPurger>();
+        services.AddScoped<CardAnonymizer>();
         services.AddScoped<CustomerRegistry>();
         // Platform paneli marka detayı müşteri sayısı (yalnız platform bağlamında).
         services.AddScoped<IPlatformCustomerStats, Infrastructure.PlatformCustomerStats>();

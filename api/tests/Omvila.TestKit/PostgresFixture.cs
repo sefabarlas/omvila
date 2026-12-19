@@ -180,6 +180,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Platform:SeedPlans:0:Name"] = "Salon Plus",
         ["Platform:ReadOnlyToCancelledDays"] = "30",
         ["Platform:CancelledArchiveDays"] = "30",
+        ["Platform:ArchivedBrandDeletionDays"] = "90",
         ["Platform:TrialEndingNoticeDays"] = "3",
         ["Platform:ReadOnlyNoticeDays"] = "1",
         ["Platform:ArchiveNoticeDays"] = "7",

@@ -17,7 +17,7 @@ Proje: `web/rezervasyon` · Klasör: `design/ekranlar/rezervasyon-sayfasi/`
 | [Personel](ekranlar/rezervasyon-sayfasi/Personel.png) | Personel seçimi, "Fark etmez", "İki hizmet de aynı kişiden" | 2 | publicGetBranchCatalog | ✓ |
 | [Saat](ekranlar/rezervasyon-sayfasi/Saat.png) | Gün şeridi + saat ızgarası | 2 | publicSearchDays, publicSearchSlots | ✓ |
 | [DoluGun](ekranlar/rezervasyon-sayfasi/DoluGun.png) | Dolu gün + bekleme listesi formu | 2 (liste: 5) | publicSearchDays, publicJoinWaitlist | ✓ |
-| [Telefon](ekranlar/rezervasyon-sayfasi/Telefon.png) | Ad, telefon, not, aydınlatma ve kampanya onayı, WhatsApp bildirim satırı (T-176) | 2 | publicRequestOtp | ✓ |
+| [Telefon](ekranlar/rezervasyon-sayfasi/Telefon.png) | Ad, telefon, not, aydınlatma ve kampanya onayı; telefonun altında kanal bilgisi ve "SMS ile al" (H-07 K3) | 2 | publicRequestOtp | ✓ |
 | [Aydinlatma](ekranlar/rezervasyon-sayfasi/Aydinlatma.png) | Salonun aydınlatma metni (Telefon'daki bağlantı, yeni sekme) | 2 | publicGetPrivacyNotice | ✓ |
 | [Kod](ekranlar/rezervasyon-sayfasi/Kod.png) | Doğrulama kodu | 2 | publicVerifyOtp | ✓ |
 | [Onay](ekranlar/rezervasyon-sayfasi/Onay.png) | Son kontrol: özet, paketten düşme, kapora kutusu | 2 (paket 5, kapora 4) | publicListMyPackages, publicCreateAppointment | ✓ |
@@ -76,8 +76,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [MusterilerAramaYok](ekranlar/salon-paneli/MusterilerAramaYok.png) | Arama sonucu yok | 2 | manageListCustomers | ✓ |
 | [MusterilerTekrar](ekranlar/salon-paneli/MusterilerTekrar.png) | Tekrar zamanı gelen müşteriler, "Arandı" (yol haritası C1) | C1 | — (sözleşme C1 dilim belgesiyle) | ✓ |
 | [MusterilerTekrarBos](ekranlar/salon-paneli/MusterilerTekrarBos.png) | Tekrar zamanı gelen müşteri yok | C1 | — | ✓ |
-| [MusteriEkle](ekranlar/salon-paneli/MusteriEkle.png) | Müşteri ekle, aynı numara uyarısı | 2 | manageCreateCustomer | ✓ |
-| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı (sadakat kartı bloğu C6; son bildirim kanalı T-176) | 2 (sekmeler 5) | manageGetCustomer | ✓ |
+| [MusteriEkle](ekranlar/salon-paneli/MusteriEkle.png) | Müşteri ekle, aynı numara uyarısı, salonun bilgilendirme notu (H-07 K3) | 2 | manageCreateCustomer | ✓ |
+| [MusteriKarti](ekranlar/salon-paneli/MusteriKarti.png) | Müşteri kartı (sadakat kartı bloğu C6; mesaj tercihi H-07 K3; son bildirim kanalı T-176) | 2 (sekmeler 5) | manageGetCustomer | ✓ |
 | [SadakatDuzelt](ekranlar/salon-paneli/SadakatDuzelt.png) | Müşteri kartı: sadakat damgasını düzelt (ekle / geri al, neden zorunlu; C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [MusteriKartiPaketler](ekranlar/salon-paneli/MusteriKartiPaketler.png) | Müşteri kartı: Paketler sekmesi | 5 | manageListCustomerPackages | ✓ |
 | [MusteriKartiOdemeler](ekranlar/salon-paneli/MusteriKartiOdemeler.png) | Müşteri kartı: Ödemeler sekmesi | 5 | manageListCustomerPayments | ✓ |
@@ -137,7 +137,7 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [AyarlarOdeme](ekranlar/salon-paneli/AyarlarOdeme.png) | Kapora ve IBAN | 4 | manageGetBankAccount, manageUpdateBankAccount | ✓ |
 | [AyarlarSadakat](ekranlar/salon-paneli/AyarlarSadakat.png) | Sadakat kartı: kural, hedef, hediye hizmet, geçerlilik (C6) | C6 | — (sözleşme dilim 8 belgesiyle) | ✓ |
 | [AyarlarKaporaYok](ekranlar/salon-paneli/AyarlarKaporaYok.png) | Randevu kuralları: IBAN yok, kapora alınamaz | 4 | manageGetBrandSettings | ✓ |
-| [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS; WhatsApp kanalı ve kontörü (T-176) | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
+| [AyarlarBildirim](ekranlar/salon-paneli/AyarlarBildirim.png) | Bildirimler ve SMS; WhatsApp anahtarı ve kontörü (T-176, H-07 K3) | 3 | manageGetNotificationSettings, manageGetSmsOverview | ✓ |
 | [AyarlarRoller](ekranlar/salon-paneli/AyarlarRoller.png) | Roller ve yetkiler (B5: "Personele ek yetkiler") | 6 | — | ✓ |
 | [AyarlarKvkk](ekranlar/salon-paneli/AyarlarKvkk.png) | KVKK ve veri | 5 / 6 | — | ✓ |
 | [AyarlarAbonelik](ekranlar/salon-paneli/AyarlarAbonelik.png) | Abonelik ve fatura | 6 | manageGetSubscription, manageNotifyTransfer | ✓ |
@@ -212,7 +212,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [YRHizmet](ekranlar/musteri-uygulamasi/YRHizmet.png) | Hizmet | 5 | publicGetBranchCatalog | ✓ |
 | [YRPersonel](ekranlar/musteri-uygulamasi/YRPersonel.png) | Personel | 5 | publicGetBranchCatalog | ✓ |
 | [YRSaat](ekranlar/musteri-uygulamasi/YRSaat.png) | Saat | 5 | publicSearchDays, publicSearchSlots | ✓ |
-| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol; bildirim kanalı satırı (T-176), salonun aydınlatma metni bağlantısı | 5 | publicCreateAppointment, publicGetPrivacyNotice | ✓ |
+| [YROnay](ekranlar/musteri-uygulamasi/YROnay.png) | Son kontrol; bildirim kanalı satırı ve "SMS ile al" (H-07 K3), salonun aydınlatma metni bağlantısı | 5 | publicCreateAppointment, publicGetPrivacyNotice | ✓ |
 | [YRHavale](ekranlar/musteri-uygulamasi/YRHavale.png) | Kapora havale | 5 (4) | meReportDepositTransfer | ✓ |
 | [YRBasari](ekranlar/musteri-uygulamasi/YRBasari.png) | Başarı | 5 | — | ✓ |
 | [YRBasariOnayBekliyor](ekranlar/musteri-uygulamasi/YRBasariOnayBekliyor.png) | Talep alındı, onay bekliyor | 5 | — | ✓ |
@@ -228,7 +228,7 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [Degerlendir](ekranlar/musteri-uygulamasi/Degerlendir.png) | Değerlendirme | 5 | meCreateReview | ✓ |
 | [Odemelerim](ekranlar/musteri-uygulamasi/Odemelerim.png) | Ödemelerim (salt okunur) | 5 | meListPayments | ✓ |
 | [OdemelerimBos](ekranlar/musteri-uygulamasi/OdemelerimBos.png) | Ödeme yok | 5 | — | ✓ |
-| [Izinler](ekranlar/musteri-uygulamasi/Izinler.png) | İzinlerim (kampanya izni) | 5 | meListConsents, meUpdateMarketingConsent | ✓ |
+| [Izinler](ekranlar/musteri-uygulamasi/Izinler.png) | İzinlerim: salon başına randevu mesajı kanalı (H-07 K3), kampanya izni | 5 | meListConsents, meUpdateMarketingConsent | ✓ |
 | [HesapSil](ekranlar/musteri-uygulamasi/HesapSil.png) | Hesabı sil | 5 | meRequestAccountDeletion | ✓ |
 | [HesapSilindi](ekranlar/musteri-uygulamasi/HesapSilindi.png) | Hesap silindi | 5 | — | ✓ |
 | [ProfilTema](ekranlar/musteri-uygulamasi/ProfilTema.png) | Tema seçimi (alt sayfa; yalnız cihazda) | — | — | ✓ |
@@ -413,3 +413,5 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [IletisimMobil](ekranlar/tanitim-sitesi/IletisimMobil.png) | İletişim (mobil) | — | — | ✓ |
 | [HesapSilme](ekranlar/tanitim-sitesi/HesapSilme.png) | Hesap silme (masaüstü) | — | — | ✓ |
 | [HesapSilmeMobil](ekranlar/tanitim-sitesi/HesapSilmeMobil.png) | Hesap silme (mobil) | — | — | ✓ |
+| [VeriIslemeEki](ekranlar/tanitim-sitesi/VeriIslemeEki.png) | Veri işleme eki (masaüstü) | — | — | ✓ |
+| [VeriIslemeEkiMobil](ekranlar/tanitim-sitesi/VeriIslemeEkiMobil.png) | Veri işleme eki (mobil) | — | — | ✓ |
