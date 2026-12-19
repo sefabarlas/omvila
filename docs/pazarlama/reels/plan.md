@@ -659,7 +659,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 8 Şubat Pazartesi | `bilgi-hizmet-listesi` (taslak hazır) | Bilgi | Hizmet listenizi nasıl yazarsınız: ad, süre, neyin dahil olduğu; tutar yazılmaz. `fiyat-ne` ile bağlantılı |
 | 9 Şubat Salı | `urun-stok` (taslak hazır) | Yeniden | Lansman öncesi video, kapanışı "14 gün ücretsiz"; `urun-stok-deneyin`, 11,6 sn |
 | 10 Şubat Çarşamba | `not-kagidi` (taslak hazır) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
-| 11 Şubat Perşembe | `soru-online-kapat` (yeni) | Soru-cevap | "Online randevuyu kapatabilir miyim?" Evet: Rezervasyon sayfası'nda online randevu açık/kapalı; onay modu ve kapalı gün ara yollar (Dilim 10) |
+| 11 Şubat Perşembe | `soru-online-hizmet` (taslak hazır) | Soru-cevap | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: hizmette ve personelde "Online randevuya açık" kapatılır, özel gün o gün kapanır; "Randevular onayımla kesinleşsin". `soru-online-kapat` yerine: salonun online randevusunu tümden kapatan ayar yok (yalnız salt okunur abonelikte kapanır) |
 | 12 Şubat Cuma | `tekrarlayan` (yeni) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
 | 13 Şubat Cumartesi | `sablon-hizmetler` (yeni) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
 | 14 Şubat Pazar | `sadakat` | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz" |
@@ -1157,6 +1157,7 @@ Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5)
 | 2 | `soru-kart` | "Denemek için kart bilgisi gerekiyor mu?" Hayır: telefon numarası, gelen kod, salon kurulumu; kart ve şifre yok. Denemede 14 gün her şey açık, 200 mesaj kontörü hediye. Süre bitince kendiliğinden ücret çekilmez; devam edilmezse 7 gün her şey çalışır, sonra salt okunur, veriler görünür ve dışa aktarılır. Fiyat, plan adı ve ödeme yolu yok | Taslak |
 | 3 | `soru-veri` | "Müşteri listem kimde kalır?" Sizde: başka salon göremez, istediğiniz an CSV olarak indirirsiniz, eski listeyi CSV ile getirirsiniz. Panelde Müşteriler › Dışa aktar, yetki işletme sahibinde; abonelik kapansa da panel salt okunur, liste dışa aktarılır. Arşiv ve silme süreleri anılmaz | Taslak |
 | 4 | `soru-iptal` | "Müşteri iptal için beni aramak zorunda mı?" Hayır: randevu mesajındaki bağlantıdan iptal eder ya da saatini değiştirir; üye olmaz, uygulama indirmez; iptal edilen saat takvimde boşalır. Ücretsiz iptal süresini salon Ayarlar › Randevu kuralları'ndan belirler; süre geçince bağlantı "salonu arayın" der, salon her zaman iptal edebilir. Kanal adı ve süre sayısı anılmaz | Taslak |
+| 5 | `soru-online-hizmet` | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: önce görüşmek istediğiniz hizmeti online randevuya kapatırsınız, sayfada görünmez; aynı ayar personelde de var; özel gün eklenen gün online randevuya kapanır. Açık olanı da "Randevular onayımla kesinleşsin" ile görmeden kesinleştirmezsiniz. Salonu tümden kapatan ayar olmadığı için o vaat edilmez | Taslak |
 
 **soru-uygulama**
 ```
@@ -1218,6 +1219,17 @@ Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #iptal #salonyönetimi #omvila
+```
+
+**soru-online-hizmet** (11 Şubat)
+```
+"Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır. Önce görüşmek istediğiniz hizmeti online randevuya kapatırsınız, bağlantınızda görünmez; aynı ayar personelde de var. Özel gün eklediğiniz gün online randevuya kapanır. Açık olanı da görmeden kesinleştirmek istemezseniz "Randevular onayımla kesinleşsin" deyin.
+
+Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
