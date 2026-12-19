@@ -79,6 +79,7 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 14 | `onay` | Online randevu kontrolden çıkar mı | "Randevular onayımla kesinleşsin" açılır; talep Bildirimler'de tek dokunuşla onaylanır, müşteriye haber gider | İşletme `Randevu kuralları` (anahtarın kapalı hâli üstüne çizildi), `Bildirimler`; müşteri mesajı `appointment.approved` metninden çizildi | Taslak: seslendirme ve altında efektler, 14,7 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 15 | `musteri-karti` | Geçen sefer ne yapılmıştı | Kart açılır: geçmişte hizmet, personel, tarih; not; Paketler sekmesi; ziyaret sayısı | İşletme `MusteriKarti` (uzun çekim, Not için kayar) ve `MusteriKartiPaketler`; çekimde satır ve paket tutarları çıkarıldı, Toplam "—" (fiyat yok) | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 16 | `personel` | Ekip büyüdü, herkes her şeyi görmeli mi | Personel kendi telefonuyla girer, yalnız kendi takvimini görür; rolü sahip verir; müşteri numarası personelde maskeli | İşletme `Personel`, `PersonelRol`, `PersonelYetkileri`, personel oturumunda `Takvimim` (geçici golden testi, depoya girmedi) ve `MusteriKartiYeni` (maskeli numara); rol paneli `Personel` üstüne kayar | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
+| 17 | `ozel-gun` | Salon bir gün kapalı, randevu bağlantısı hâlâ açık mı | Özel gün eklenir, o gün online randevuya kapanır (müşterinin gün şeridinde "Kapalı"); uzun ya da kısa günde yalnız o günün saati değişir | İşletme `CalismaSaatleri` (Özel günler ve tatiller: 14 Şubat Uzun gün 09:00–22:00, 17 Şubat Eğitim günü kapalı), `OzelGunEkle`, `OzelGunEkleOzelSaat`; üçü geçici golden testiyle 3x çizildi, test depoya girmedi; müşterinin gördüğü "Kapalı" ve özel saat rozetle gösterilir | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -336,6 +337,19 @@ Salonunuzdan bir çek olsa?
 ```
 
 Notlar: personelin gördüğü (`calendar.view` K, `customer.phone.view` yok) `roller-yetkiler.md` matrisinden. Personelin kendi randevusunu iptal etmesi ve kapora işaretlemesi Personele ek yetkiler'den açılır; videoda anılmaz. Prim ("Primim") ve izin girme anılmaz.
+
+**ozel-gun**
+```
+[warm] Salon bir gün kapalı… ama randevu bağlantınız hâlâ açık mı?
+
+[confident] Özel gün eklersiniz… o gün online randevuya kapanır.
+
+[confident] Uzun bir gün mü? Yalnız o günün saatlerini değiştirirsiniz.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
+Notlar: özel gün haftalık saatlerin yerine geçer; kapalı günde müşterinin gün şeridinde "Kapalı" yazar ve seçilemez, özel saatte yalnız o aralık verilir (Dilim 2, Dilim 10; `DayStrip`, `SpecialDaySheet`). Ad alanı "takvimde ve müşterinin göreceği kapalı gün notunda yazar". O güne önceden alınmış randevuların ne olacağı anılmaz. Örnek günler uydurmadır; 14 Şubat Sevgililer Günü'ne denk gelir.
 
 **musteri-karti**
 ```
@@ -597,7 +611,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 2 Şubat Salı | `daginik-gun` (taslak hazır) | Yeniden | `daginik-gun-deneyin`, 11 sn; seslendirme yok, yalnız yazı değişir |
 | 3 Şubat Çarşamba | `iki-ayse` (taslak hazır) | Tanıdık an | "Ayşe Hanım geldi." Hangi Ayşe? Aynı gün iki Ayşe, defterde soyadı yok |
 | 4 Şubat Perşembe | `soru-iptal` (taslak hazır) | Soru-cevap | "Müşteri iptal için beni aramak zorunda mı?" Hayır: randevu mesajındaki bağlantıdan üye olmadan iptal eder ya da saatini değiştirir. `soru-personel` yerine (o soruyu 29 Ocak `personel` cevapladı) |
-| 5 Şubat Cuma | `ozel-gun` (aday) | Ürün | Kapalı gün ve özel saat: o gün online randevuya kapanır (`OzelGunEkle`, `OzelGunEkleOzelSaat`) |
+| 5 Şubat Cuma | `ozel-gun` (taslak hazır) | Ürün | Kapalı gün ve özel saat: o gün online randevuya kapanır (`OzelGunEkle`, `OzelGunEkleOzelSaat`) |
 | 6 Şubat Cumartesi | `sablon-hediye-ceki` (aday) | Şablon | "Sevgililer Günü'ne hediye çeki salonumuzda": salon adı ve hizmet satırları boş |
 | 7 Şubat Pazar | `hediye-ceki` | Yeniden | Sevgililer Günü haftası |
 
@@ -1008,6 +1022,15 @@ Ekip büyüdü, kim neyi görsün? Her personel kendi telefonuyla girer ve yaln�
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #salonyönetimi #salonuygulaması #kuaför #berber #güzelliksalonu #salonsahibi #ekip #omvila
+```
+
+**ozel-gun** (5 Şubat)
+```
+Salon bir gün kapalı ama randevu bağlantınız açık mı? Çalışma saatleri › Özel gün ekle ile o günü kapatırsınız; müşteriniz bağlantıda "Kapalı" görür, saat seçemez. Uzun ya da kısa bir günde yalnız o günün saatlerini değiştirirsiniz.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#salonyönetimi #çalışmasaatleri #onlinerandevu #kuaför #berber #güzelliksalonu #salonsahibi #omvila
 ```
 
 **bilgi-hatirlatma**
