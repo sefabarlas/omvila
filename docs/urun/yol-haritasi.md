@@ -70,7 +70,7 @@ Kapsam notları dilim belgesine dönüşürken kabul kriteri olur. Her biri önc
 |---|---|---|---|
 | D1 | Gerçek SMS gönderimi ve başlık onayı (T-03) | Şirket, sağlayıcı sözleşmesi; A5 | Başlık onaylandı (Mutlucell, 15 Ara 2026), gerçek gönderim test sunucusunda doğrulandı. Canlıda SMS açıldı (15 Ara 2026): doğrulama kodu canlıdan gerçek telefona ulaştı. Teslim raporu sorgusu #522 ile gelir |
 | D2 | Mağaza yayını: D-U-N-S, Play kurumsal hesap, imza, iOS Firebase (T-134, K4) | Şirket; A6 | Bekliyor. Adımlar, metinler ve gizlilik formları [magaza-yayini.md](../mimari/magaza-yayini.md)'de; App Store şirketi beklemez, inceleme girişi ve İşletme'de hesap silme kararını bekler |
-| D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Banka hesabı canlıda bağlandı (15 Ara 2026): ticari hesap açılana kadar bireysel hesap; ticari hesaba geçişte yalnız `production.env` değişir. Fatura, plan ve kontör paketi fiyatları platform panelinden girilince kesilir |
+| D3 | OMVILA banka hesabı ve fatura (S-14) | Şirket | Banka hesabı canlıda bağlandı (15 Ara 2026): ticari hesap açılana kadar bireysel hesap; ticari hesaba geçişte yalnız `production.env` değişir. Plan ve kontör paketi fiyatları canlıda girildi (2026-12-19 denetiminde görüldü, [yayin-plani.md](../mimari/yayin-plani.md) D13); fatura bunlarla kesilir |
 | D4 | Abonelikte kartla otomatik çekim (T-06) | Şirket, sağlayıcı seçimi | Bekliyor |
 | D5 | Kampanya SMS'i ve İYS entegrasyonu (T-09) | D1 | Bekliyor |
 | D6 | WhatsApp bildirimleri | — | Faz A'ya alındı (A10, 12 Ara 2026) |

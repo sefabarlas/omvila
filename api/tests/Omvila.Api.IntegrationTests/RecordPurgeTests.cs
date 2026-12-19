@@ -5,7 +5,8 @@ namespace Omvila.Api.IntegrationTests;
 
 // Kural: guvenlik-kvkk.md § Saklama; kisisel-veri-envanteri.md § 7 E1, E2, E4; sureler-ve-ayarlar.md § KVKK ve saklama
 // (OutboxRetentionDays, NotificationInboxRetentionDays, ExpiredCredentialRetentionDays, InactiveDeviceRetentionDays,
-// LaunchNotificationRetentionYears, ProcessedEventRetentionDays, DevSmsLogRetentionDays, WalkInTicketRetentionDays); T-169.
+// LaunchNotificationRetentionYears, ProcessedEventRetentionDays, DevSmsLogRetentionDays, WalkInTicketRetentionDays,
+// JobRunRetentionDays); T-169.
 // Saat 2026-11-25 09:00 UTC.
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
@@ -105,6 +106,20 @@ public sealed class RecordPurgeTests(PostgresFixture db) : IAsyncLifetime
         (await IdsAsync("infra.outbox_events", "type = 'Test'")).ShouldBe("0193a8f0-0000-7000-8000-000000000122", "işlenmiş olay 30 gün");
         (await _api.ScalarAsync<string>("SELECT string_agg(event_id::text, ',') FROM infra.processed_events WHERE handler = 'Test'")).ShouldBe("0193a8f0-0000-7000-8000-000000000122");
         (await IdsAsync("infra.dev_sms_log", "true")).ShouldBe("0193a8f0-0000-7000-8000-000000000132", "sahte SMS günlüğü 30 gün");
+    }
+
+    [Fact]
+    public async Task Purge_DeletesJobRunsOlderThan7Days()
+    {
+        await ExecAsync("""
+            INSERT INTO infra.job_runs (id, job_key, started_utc, finished_utc, status)
+            VALUES ('0193a8f0-0000-7000-8000-000000000151', 'TestJob', '2026-11-17T08:00:00Z', '2026-11-17T08:00:01Z', 'Succeeded'),
+                   ('0193a8f0-0000-7000-8000-000000000152', 'TestJob', '2026-11-19T08:00:00Z', '2026-11-19T08:00:01Z', 'Failed');
+            """);
+
+        await _api.RunJobAsync(PurgeJob);
+
+        (await IdsAsync("infra.job_runs", "job_key = 'TestJob'")).ShouldBe("0193a8f0-0000-7000-8000-000000000152", "iş çalışma kaydı 7 gün");
     }
 
     [Fact]
