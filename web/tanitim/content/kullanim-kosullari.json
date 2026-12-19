@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-03",
+  "version": "2026-12-19",
   "title": "Kullanım koşulları",
   "lead": "OMVILA'yı işletmeniz için ya da bir işletmeden randevu almak için kullanırken geçerli olan kuralları anlatıyoruz. Hesap açtığınızda veya randevu talebi gönderdiğinizde bu koşulların o günkü sürümü geçerlidir.",
   "sections": [
@@ -58,7 +58,7 @@
         {
           "ul": [
             "İşletme hesabı ticari veya mesleki faaliyet için açılır. Hesabı açan kişi 18 yaşını doldurmuş olmalı ve işletmeyi temsile yetkili olmalıdır.",
-            "Giriş cep telefonu ve SMS koduyla yapılır. Telefonunuzun ve kodlarınızın güvenliğinden siz sorumlusunuz; hesabınızın izinsiz kullanıldığını düşünürseniz hemen bize yazın.",
+            "Giriş cep telefonunuza WhatsApp veya SMS ile gelen doğrulama koduyla yapılır. Telefonunuzun ve kodlarınızın güvenliğinden siz sorumlusunuz; hesabınızın izinsiz kullanıldığını düşünürseniz hemen bize yazın.",
             "Personeli siz ekler, rolünü ve yetkisini siz belirlersiniz. Personelin panelde yaptığı işlemler işletmenin işlemi sayılır.",
             "Hesaba girdiğiniz işletme, şube, hizmet, fiyat ve IBAN bilgilerinin doğru ve güncel olmasından siz sorumlusunuz. IBAN'ın işletmeye ait olması gerekir."
           ]
@@ -93,9 +93,11 @@
         {
           "ul": [
             "Müşterilerinizi aydınlatma yükümlülüğü sizindir. OMVILA rezervasyon sayfanızda sizin adınıza standart bir aydınlatma metni gösterir; panelde kendi metninizi yazabilirsiniz.",
+            "Rezervasyon sayfasından ve OMVILA uygulamasından gelen müşteri, bildirimlerin nasıl gönderileceğini formda görür. Müşteriyi panelden veya OMVILA İşletme'den kendiniz eklediğinizde, randevu ve kapora bildirimlerinin sizin adınıza OMVILA tarafından WhatsApp veya SMS ile gönderileceğini, WhatsApp'ta numarasının ve mesajdaki bilgilerin yurt dışındaki Meta'ya aktarılacağını ve WhatsApp yerine SMS'i seçebileceğini müşterinize anlatmak sizin yükümlülüğünüzdür.",
             "Bir işletme başka bir işletmenin müşteri verisini göremez. OMVILA müşteri verisini kendi amaçları için kullanmaz, satmaz ve başka işletmeyle paylaşmaz.",
             "Sağlık verisi ve diğer özel nitelikli kişisel verileri not alanlarına veya etiketlere yazmayın. Doğum tarihi yerine yalnız doğum yılı tutulur.",
             "Verilerinizi panelden dilediğiniz zaman dışa aktarabilirsiniz. Hesap kapandıktan sonra veriler, kanunların öngördüğü saklama süreleri dolunca silinir veya anonim hale getirilir.",
+            "OMVILA'nın veri işleyen olarak yükümlülükleri, alt işleyenler ve yurt dışına aktarım [Veri işleme ekinde](/yasal/veri-isleme-eki/) yazar. Bu ek koşulların parçasıdır.",
             "OMVILA kendi veri sorumlusu olduğu veriler için [KVKK aydınlatma metnini](/yasal/kvkk/) uygular."
           ]
         }
@@ -103,11 +105,12 @@
     },
     {
       "id": "mesajlar",
-      "title": "SMS, bildirim ve e-posta",
+      "title": "Mesajlar ve bildirimler",
       "blocks": [
         {
           "ul": [
             "Randevu onayı, hatırlatma, değişiklik ve iptal mesajları işlem mesajıdır; randevunun yürümesi için gönderilir ve müşteri tarafından kapatılamaz.",
+            "Bu mesajlar uygulama bildirimi, WhatsApp, SMS veya e-postayla gider. WhatsApp mesajları Meta'nın onayladığı şablonlarla gönderilir ve kampanya içermez.",
             "Kampanya veya tanıtım mesajı göndermek için müşterinin onayını almak ve İleti Yönetim Sistemi'ne (İYS) kaydetmek işletmenin sorumluluğundadır. Onayı olmayan müşteriye OMVILA kampanya mesajı göndermez.",
             "SMS gönderimi kontör harcar. Kontör biterse SMS gönderilmez; uygulama bildirimi ve e-posta etkilenmez."
           ]
@@ -120,7 +123,7 @@
       "blocks": [
         {
           "ul": [
-            "Rezervasyon sayfası üyelik istemez; cep telefonunuza gelen SMS koduyla randevu talebi gönderirsiniz. OMVILA uygulaması ücretsizdir.",
+            "Rezervasyon sayfası üyelik istemez; cep telefonunuza gelen doğrulama koduyla randevu talebi gönderirsiniz. OMVILA uygulaması ücretsizdir.",
             "Talebiniz işletmenin onayıyla kesinleşir. İşletme belirlediği sürede onaylamazsa talep iptal edilir.",
             "İptal ve saat değişikliği için son süreleri işletme belirler ve rezervasyon sayfasında gösterilir.",
             "Hizmetle, fiyatla veya kaporayla ilgili sorularınız ve şikâyetleriniz için doğrudan işletmeye başvurun. Uygulamayla ilgili sorunlar için bize yazabilirsiniz."
