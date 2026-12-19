@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/calendar/presentation/day_strip.dart';
@@ -142,10 +143,11 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
     bool allowOutsideWorkingHours = false,
   }) async {
     final slot = _slot!;
+    final branchId = ref.read(currentBranchProvider)!.id;
     final customer = _customer;
     final interval = _interval;
     final service = ref
-        .read(servicesProvider(session.branches.first.id))
+        .read(servicesProvider(branchId))
         .value
         ?.where((s) => s.id == _serviceId)
         .firstOrNull;
@@ -159,7 +161,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
     try {
       final created = await ref.read(createAppointmentProvider)(
         ManageAppointmentCreate(
-          branchId: session.branches.first.id,
+          branchId: branchId,
           channel: _channel,
           brandCustomerId: customer?.id,
           newCustomer: customer == null
@@ -264,11 +266,12 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final session = ref.watch(authControllerProvider).value;
-    if (session == null) {
+    final branch = ref.watch(currentBranchProvider);
+    if (session == null || branch == null) {
       return const Scaffold(body: Loading());
     }
 
-    final branchId = session.branches.first.id;
+    final branchId = branch.id;
     final readOnly =
         session.subscription.status == SubscriptionBannerStatusEnum.readOnly;
     final services = ref.watch(servicesProvider(branchId));
@@ -550,7 +553,7 @@ class _NewAppointmentScreenState extends ConsumerState<NewAppointmentScreen> {
         else
           SlotGrid(
             query: SlotQuery(
-              branchId: session.branches.first.id,
+              branchId: ref.watch(currentBranchProvider)!.id,
               date: _date,
               serviceIds: [service.id],
               staffId: _staffId,

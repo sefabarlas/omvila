@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/packages/data/package_repository.dart';
 import 'package:omvila_isletme/features/packages/presentation/package_edit_screen.dart';
 import 'package:omvila_isletme/features/packages/presentation/package_sell_screen.dart';
@@ -14,7 +15,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 /// yalnız metinde.
 const _expiringSoonDays = 30;
 
-/// Paketler (Paketler, PaketlerBos, Dilim 10): ilk şubenin üst kartları ve
+/// Paketler (Paketler, PaketlerBos, Dilim 10): seçili şubenin üst kartları ve
 /// paket tanımları. Oluşturma ve düzenleme `package.manage` ile.
 class PackagesScreen extends ConsumerWidget {
   /// Paketler.
@@ -24,11 +25,11 @@ class PackagesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final r = context.omvilaRenkler;
     final session = ref.watch(authControllerProvider).value;
-    if (session == null || session.branches.isEmpty) {
+    final branch = ref.watch(currentBranchProvider);
+    if (session == null || branch == null) {
       return const SizedBox.shrink();
     }
 
-    final branch = session.branches.first;
     final async = ref.watch(packagesProvider(branch.id));
     final data = async.value;
     final canManage = session.can('package.manage');

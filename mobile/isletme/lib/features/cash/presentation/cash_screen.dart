@@ -6,6 +6,7 @@ import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart'
     show defaultTimeZone;
 import 'package:omvila_isletme/features/cash/data/cash_repository.dart';
@@ -18,7 +19,7 @@ import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Kasa (Kasa, KasaBos, Dilim 10): ilk şubenin bir yerel günündeki
+/// Kasa (Kasa, KasaBos, Dilim 10): seçili şubenin bir yerel günündeki
 /// tahsilatlar, yöntem kartları ve "Günü kapat" (`cash.close`). Saat
 /// simgesi önceki bir günü açar. Uygulama ödeme almaz; "Kart" salonun
 /// POS'udur. İzin: `payment.collect`.
@@ -62,13 +63,14 @@ class _CashScreenState extends ConsumerState<CashScreen> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(authControllerProvider).value;
-    if (session == null || session.branches.isEmpty) {
+    final branch = ref.watch(currentBranchProvider);
+    if (session == null || branch == null) {
       return const SizedBox.shrink();
     }
 
     final today = branchToday(ref.watch(clockProvider), defaultTimeZone);
     final date = _date ?? today;
-    final key = (branchId: session.branches.first.id, date: date);
+    final key = (branchId: branch.id, date: date);
     final async = ref.watch(cashDayProvider(key));
     final day = async.value;
     final canClose =

@@ -14,7 +14,6 @@ const panelOnlyTasks = <(IconData, String)>[
   (LucideIcons.lock, 'KVKK silme talebi ve veri dışa aktarma'),
   (LucideIcons.calendar, _googleCalendarTask),
   (LucideIcons.shieldCheck, 'Rol izinleri ve kullanıcı daveti'),
-  (LucideIcons.store, 'Şube ekleme'),
 ];
 
 /// Gösterilecek satırlar: takvim sağlayıcısı kapalıyken (canlıda açılışta;

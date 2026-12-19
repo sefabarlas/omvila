@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 Future<T> _call<T>(Future<Response<T>> Function() request) async {
@@ -13,16 +14,14 @@ Future<T> _call<T>(Future<Response<T>> Function() request) async {
   }
 }
 
-/// İşletme bilgileri: marka ve oturumdaki ilk şube (ikinci şube salon
-/// panelinden eklenir).
+/// İşletme bilgileri: marka ve seçili şube (#492).
 typedef BusinessInfo = ({Brand brand, Branch branch});
 
 /// İşletme bilgileri (IsletmeBilgileri).
 final FutureProvider<BusinessInfo> businessInfoProvider =
     FutureProvider.autoDispose<BusinessInfo>((ref) async {
-      final session = await ref.watch(authControllerProvider.future);
       final api = ref.watch(apiProvider);
-      final branchId = session!.branches.first.id;
+      final branchId = (await watchCurrentBranch(ref)).id;
       final (brand, branch) = await (
         _call(api.getManageBrandApi().manageGetBrand),
         _call(

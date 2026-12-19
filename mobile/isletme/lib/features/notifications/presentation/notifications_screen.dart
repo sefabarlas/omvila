@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/notifications/data/notification_repository.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
@@ -131,9 +132,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       body = const [Loading()];
     }
 
-    final branch = session == null || session.branches.isEmpty
-        ? null
-        : session.branches.first.name;
+    final branch = ref.watch(currentBranchProvider)?.name;
     return SafeArea(
       bottom: false,
       child: RefreshIndicator(

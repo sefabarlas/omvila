@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/industries.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/features/today/data/onboarding_repository.dart';
@@ -44,9 +45,7 @@ class OnboardingView extends ConsumerWidget {
             trialEnd != null
         ? daysBetween(today, localDateOf(trialEnd))
         : null;
-    final branch = session.branches.isEmpty
-        ? null
-        : session.branches.first.name;
+    final branch = ref.watch(currentBranchProvider)?.name;
     final industry = ref.watch(brandIndustryProvider).value;
     final bookingUrl = ref.watch(bookingUrlProvider).value;
     final actions = ref.read(onboardingActionsProvider);

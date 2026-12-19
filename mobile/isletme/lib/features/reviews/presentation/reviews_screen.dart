@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart'
     show defaultTimeZone;
 import 'package:omvila_isletme/features/reviews/data/review_repository.dart';
@@ -13,7 +14,7 @@ import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Değerlendirmeler (Degerlendirmeler, Dilim 10): ilk şubenin ortalaması,
+/// Değerlendirmeler (Degerlendirmeler, Dilim 10): seçili şubenin ortalaması,
 /// yanıt bekleyen sayısı, süzgeç çipleri ve kartlar. "Yanıtla" yalnız
 /// `review.reply` ile. İzin: `review.view`.
 class ReviewsScreen extends ConsumerStatefulWidget {
@@ -30,11 +31,11 @@ class _ReviewsScreenState extends ConsumerState<ReviewsScreen> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(authControllerProvider).value;
-    if (session == null || session.branches.isEmpty) {
+    final branch = ref.watch(currentBranchProvider);
+    if (session == null || branch == null) {
       return const SizedBox.shrink();
     }
 
-    final branch = session.branches.first;
     final query = (branchId: branch.id, filter: _filter);
     final async = ref.watch(reviewsProvider(query));
     final page = async.value;

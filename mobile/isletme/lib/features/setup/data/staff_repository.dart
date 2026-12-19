@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart'
     show defaultTimeZone;
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
@@ -48,13 +49,13 @@ Future<T?> _optional<T>(bool allowed, Future<T> Function() load) async {
   }
 }
 
-/// Personel (Personel, PersonelBos): ilk şubenin etkin personeli; birden çok
+/// Personel (Personel, PersonelBos): seçili şubenin etkin personeli; birden çok
 /// kişi varsa haftalık randevu (commission.view) ve doluluk (report.view).
 final FutureProvider<StaffListData> staffListProvider =
     FutureProvider.autoDispose<StaffListData>((ref) async {
-      final session = await ref.watch(authControllerProvider.future);
+      final session = (await ref.watch(authControllerProvider.future))!;
       final api = ref.watch(apiProvider);
-      final branch = session!.branches.first;
+      final branch = await watchCurrentBranch(ref);
       final staff = await ref.watch(staffProvider(branch.id).future);
       final stats = <String, StaffStats>{};
       if (staff.length > 1) {
@@ -140,7 +141,7 @@ typedef StaffDetailData = ({
   List<Service> services,
 });
 
-/// Kişinin ilk şubedeki haftalık saatleri; yoksa null.
+/// Kişinin seçili şubedeki haftalık saatleri; yoksa null.
 WeeklyHours? staffHoursIn(StaffDetail staff, String branchId) =>
     staff.workingHours.where((w) => w.branchId == branchId).firstOrNull?.hours;
 

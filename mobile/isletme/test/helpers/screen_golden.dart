@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/main.dart';
@@ -20,7 +21,11 @@ void screenGoldenTest(
   List<Override> overrides = const [],
 }) {
   Widget scenario(ThemeData theme, double textScale) => ProviderScope(
-    overrides: overrides,
+    // Cihaz deposu goldende yok: seçili şube kaydı yok, oturumun ilk şubesi.
+    overrides: [
+      selectedBranchIdProvider.overrideWith(NoBranchSelection.new),
+      ...overrides,
+    ],
     retry: noRetry,
     child: Theme(
       data: theme,
@@ -94,4 +99,10 @@ class FixedPushPrompt extends PushPromptController {
     bannerDismissed: false,
     permission: permission,
   );
+}
+
+/// Cihazda şube seçimi kaydı yok (oturumun ilk şubesi).
+class NoBranchSelection extends SelectedBranchController {
+  @override
+  Future<String?> build() async => null;
 }

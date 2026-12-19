@@ -9,6 +9,7 @@ import 'package:omvila_isletme/features/auth/presentation/login_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/signup_screen.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_intro.dart';
 import 'package:omvila_isletme/features/auth/presentation/splash_screen.dart';
+import 'package:omvila_isletme/features/branches/presentation/branch_new_screen.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/cash/presentation/cash_screen.dart';
 import 'package:omvila_isletme/features/customers/presentation/customer_card_screen.dart';
@@ -136,6 +137,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.businessInfo,
         builder: (_, _) => const BusinessInfoScreen(),
+      ),
+      GoRoute(
+        path: Routes.branchNew,
+        builder: (_, _) => const BranchNewScreen(),
       ),
       GoRoute(
         path: Routes.workingHours,

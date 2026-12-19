@@ -6,6 +6,7 @@ import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/packages/data/package_repository.dart';
 import 'package:omvila_isletme/features/packages/presentation/package_sell_screen.dart';
@@ -50,7 +51,7 @@ class CustomerPackagesTab extends ConsumerWidget {
           : const Loading();
     }
 
-    final branch = session?.branches.firstOrNull;
+    final branch = ref.watch(currentBranchProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: OmvilaBosluk.bosluk3,
