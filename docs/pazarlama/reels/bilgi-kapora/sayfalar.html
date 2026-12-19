@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kaydırmalı · Gelmeyen müşteriden kapora nasıl istenir?</title>
+<!-- Bilgi serisinin ilki (plan § 5, Bilgi): 8 sayfa, 1080×1350. Ürünü anlatmaz, salon sahibine işe yarar bilgi verir;
+     amaç kaydedilmek ve paylaşılmak. OMVILA yalnız 7. sayfada bir cümleyle ve sonda imzada geçer. Kapora müşterinin
+     salonun IBAN'ına havalesidir; OMVILA ödeme almaz. Tutar, fiyat ve uydurma sayı yok; adlar uydurmadır.
+     PNG: node docs/pazarlama/reels/ortak/sayfala.mjs bilgi-kapora -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--gri-300); color: var(--metin); width: 1080px; }
+  i, b { font-style: normal; }
+  .sayfa { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--zemin); padding: 120px 96px 0; display: flex; flex-direction: column; }
+  .sayfa.koyu { background: var(--zemin-marka); color: var(--metin-ters); }
+
+  .ust { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust .no { color: var(--metin-ikincil); letter-spacing: .02em; }
+  .koyu .ust { color: var(--vurgu); }
+  .koyu .ust .no { color: var(--petrol-200); }
+
+  h1 { margin-top: 70px; font-size: 100px; line-height: 108px; font-weight: 700; letter-spacing: -0.025em; }
+  h2 { margin-top: 64px; font-size: 80px; line-height: 88px; font-weight: 700; letter-spacing: -0.025em; }
+  .adim { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 44px; font-weight: 800; margin-top: 70px; }
+  .adim + h2 { margin-top: 30px; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+  .koyu .vurgu { color: var(--vurgu); }
+  p.govde { margin-top: 40px; font-size: 46px; line-height: 62px; font-weight: 500; color: var(--metin-ikincil); }
+  .koyu p.govde { color: var(--petrol-100); }
+  p.govde b { color: var(--metin); font-weight: 700; }
+
+  .alinti { margin-top: 50px; padding: 44px 50px; border-radius: 36px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 46px; line-height: 64px; font-weight: 600; }
+  .alinti small { display: block; margin-bottom: 18px; font-size: 28px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-ikincil); }
+  .mesaj { margin-top: 44px; padding: 40px 46px; border-radius: 44px 44px 44px 12px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 42px; line-height: 60px; font-weight: 500; }
+  .ipucu { margin-top: 34px; display: flex; gap: 18px; align-items: center; font-size: 34px; font-weight: 600; color: var(--metin-ikincil); }
+  .ipucu svg { width: 46px; height: 46px; flex: none; fill: none; stroke: var(--marka); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .alt { position: absolute; left: 96px; right: 96px; bottom: 90px; display: flex; justify-content: space-between; align-items: center; }
+  .alt img { height: 44px; display: block; }
+  .kaydir { display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; color: var(--petrol-100); }
+  .kaydir svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .alt .ad { font-size: 30px; font-weight: 700; color: var(--metin-ikincil); }
+
+  .serit { display: flex; gap: 14px; margin-top: 70px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Kapak -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">1 / 8</span></div>
+  <h1 style="margin-top:140px">Gelmeyen müşteriden <span class="vurgu">kapora nasıl istenir?</span></h1>
+  <p class="govde" style="margin-top:56px">Kimseyi kırmadan, dört adımda.</p>
+  <div class="serit"><span class="on"></span><span></span><span class="on"></span><span class="vu"></span><span class="on"></span></div>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">Kaydırın<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</section>
+
+<!-- 2 · Önce şunu bilin -->
+<section class="sayfa">
+  <div class="ust"><span>Önce şunu bilin</span><span class="no">2 / 8</span></div>
+  <h2>Kapora ceza değil.</h2>
+  <h2 style="margin-top:10px" class="marka">Saati o müşteri için tuttuğunuzun güvencesi.</h2>
+  <p class="govde">Gelen müşteri için kapora, ödemesinden düşülür. <b>Kimse fazla ödemez</b>; boşa giden saat ise geri gelmez.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 3 · Adım 1 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">3 / 8</span></div>
+  <span class="adim">1</span>
+  <h2>Kuralı önceden duyurun.</h2>
+  <p class="govde">Biyografinize ve randevu onay mesajınıza tek cümle ekleyin:</p>
+  <div class="alinti"><small>Örnek</small>Daha önce haber vermeden gelmeyen müşterilerimizden randevu için kapora alıyoruz.</div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 4 · Adım 2 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">4 / 8</span></div>
+  <span class="adim">2</span>
+  <h2>Herkesten istemeyin.</h2>
+  <p class="govde">Düzenli müşteriniz kırılmasın. Kaporayı <b>daha önce haber vermeden gelmeyenden</b> ya da <b>saatlerce süren hizmetlerde</b> isteyin.</p>
+  <p class="govde">Kural herkes için aynı olsun; kişiye göre değişen kural tartışma çıkarır.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 5 · Adım 3 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">5 / 8</span></div>
+  <span class="adim">3</span>
+  <h2>Mesajı hazır tutun.</h2>
+  <div class="mesaj">Merhaba Ayşe Hanım, cumartesi 11:00 randevunuzu sizin için ayırdık. Saati tutabilmemiz için kaporayı aşağıdaki IBAN'a gönderebilir misiniz? Açıklamaya adınızı yazmanız yeterli. Kapora ödemenizden düşülür.</div>
+  <p class="ipucu"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Bu sayfayı kaydedin, metni kendinize göre düzenleyin.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 6 · Adım 4 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">6 / 8</span></div>
+  <span class="adim">4</span>
+  <h2>İade kuralını baştan söyleyin.</h2>
+  <p class="govde">Ne zaman iade edeceğinizi ilk mesajda yazın. Sonradan konuşulan kural tatsızlık çıkarır.</p>
+  <div class="alinti"><small>Örnek</small>Randevudan bir gün önce haber verirseniz kaporanızı iade ederiz.</div>
+  <p class="ipucu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Süreyi salonunuzun yoğunluğuna göre seçin.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 7 · Takip -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">7 / 8</span></div>
+  <h2>Takibi hafızaya bırakmayın.</h2>
+  <p class="govde">Kim gönderdi, hangi randevu için, iade edildi mi? Hesap dökümünde aramak yorar; <b>bir yere not alın</b>.</p>
+  <p class="govde">OMVILA'da kapora randevuya bağlıdır. Havale doğrudan sizin hesabınıza gelir; geldiğinde <b>“Kapora geldi”</b> ile işaretlersiniz.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 8 · Son -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">8 / 8</span></div>
+  <h1 style="margin-top:160px">Kaydedin.</h1>
+  <h1 style="margin-top:0" class="vurgu">Kapora isteyeceğiniz gün lazım olur.</h1>
+  <p class="govde" style="margin-top:60px">Bir salon sahibi arkadaşınıza da gönderin.</p>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">omvila.com.tr</span></div>
+</section>
+
+</body>
+</html>

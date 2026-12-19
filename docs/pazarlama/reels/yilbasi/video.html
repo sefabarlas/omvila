@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels · Yeni yıl</title>
+<!-- 1080×1920, 9 sn; seslendirme yok, efekt.py'nin sesi. 1 Ocak 2027 reels'i (plan § 5); sayfalar.html'deki kartın
+     videolu hâli. Saat 23:59:57'den 00:00:00'a sayar, 31 Aralık yaprağı yırtılıp uçar, altından 1 Ocak çıkar, marka
+     renklerinde ışıltılar dağılır; sonra dilek ve imza. Ürün anlatılmaz; vaat, sayı ve fiyat yok. 31 Aralık 2026
+     Perşembe, 1 Ocak 2027 Cuma. Başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasının içinde (y 285–1635). -->
+<meta name="kapak" content="7.2">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin-marka); color: var(--metin-ters); position: relative; }
+  i, b { font-style: normal; }
+  .baslik { position: absolute; left: 90px; right: 90px; top: 380px; font-size: 100px; line-height: 108px; font-weight: 700; letter-spacing: -0.025em; }
+  .baslik span { display: block; }
+  .vurgu { color: var(--vurgu); }
+
+  @keyframes yuksel { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+  @keyframes cik { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-80px); } }
+  @keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sondur { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes yirt {
+    0% { transform: none; opacity: 1; }
+    0% { z-index: 1; }
+    22% { transform: translateY(14px) rotate(-3deg); opacity: 1; z-index: 4; }
+    75% { opacity: 1; z-index: 4; }
+    100% { transform: translate(560px, -760px) rotate(42deg); opacity: 0; z-index: 4; }
+  }
+  @keyframes patla { 0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0deg); } 15% { opacity: 1; } 100% { opacity: .85; transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r)); } }
+  @keyframes nabiz { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  .b1 { animation: cik .4s cubic-bezier(.5,0,.8,.3) 3.0s both; }
+
+  /* Saat */
+  .saat { position: absolute; left: 0; right: 0; top: 630px; height: 150px; animation: sondur .4s ease-in 4.3s both; }
+  .saat b { position: absolute; left: 0; right: 0; text-align: center; font-size: 140px; line-height: 150px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--petrol-100); }
+  .saat b.sifir { color: var(--vurgu); font-weight: 700; }
+
+  /* Takvim */
+  .takvim { position: absolute; left: 260px; top: 830px; width: 560px; height: 600px; }
+  .yaprak { position: absolute; inset: 0; border-radius: 42px; background: var(--zemin-yukseltilmis); color: var(--metin); overflow: hidden; box-shadow: 0 30px 60px rgb(0 0 0 / .28); transform-origin: 50% 0; }
+  .yaprak header { height: 140px; display: grid; place-items: center; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 50px; font-weight: 800; letter-spacing: .12em; }
+  .yaprak b { display: block; text-align: center; font-size: 300px; line-height: 320px; font-weight: 800; letter-spacing: -0.04em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .yaprak small { display: block; text-align: center; font-size: 48px; font-weight: 700; color: var(--metin-ikincil); margin-top: -14px; }
+  .yaprak.eski header { background: var(--gri-500); }
+  .halkalar { position: absolute; left: 0; right: 0; top: -28px; display: flex; justify-content: center; gap: 240px; z-index: 3; }
+  .halkalar span { width: 32px; height: 76px; border-radius: 16px; background: var(--gri-700); box-shadow: inset 0 0 0 6px var(--gri-500); }
+
+  /* Işıltılar: takvimin ortasından dağılır */
+  .isik { position: absolute; left: 540px; top: 1100px; border-radius: 999px; animation: patla 1.1s cubic-bezier(.1,.7,.3,1) 3.45s both; }
+
+  .son { position: absolute; left: 90px; right: 90px; top: 1510px; display: flex; justify-content: space-between; align-items: center; }
+  .son span { font-size: 54px; font-weight: 700; }
+  .son img { height: 52px; display: block; }
+  .serit { position: absolute; left: 90px; top: 1610px; display: flex; gap: 14px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); transform-origin: left; }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<!-- 0–3 sn: yılın son saniyeleri; başlık ilk karede hazır -->
+<h1 class="baslik b1"><span>Yılın son</span><span class="vurgu">saniyeleri.</span></h1>
+<!-- 4,6 sn–: dilek -->
+<h1 class="baslik"><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:4.6s">Yeni yılda</span><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:5.0s">takviminiz</span><span class="anim vurgu" style="animation-name:yuksel; animation-duration:.5s; animation-delay:5.4s">hep dolu olsun.</span></h1>
+
+<div class="saat">
+  <b class="anim" style="animation-name:sondur; animation-duration:.05s; animation-delay:1.0s">23:59:57</b>
+  <b class="anim" style="animation-name:belir, sondur; animation-duration:.05s, .05s; animation-fill-mode:both, forwards; animation-delay:1.0s, 2.0s">23:59:58</b>
+  <b class="anim" style="animation-name:belir, sondur; animation-duration:.05s, .05s; animation-fill-mode:both, forwards; animation-delay:2.0s, 3.0s">23:59:59</b>
+  <b class="sifir anim" style="animation-name:belir, nabiz; animation-duration:.05s, .5s; animation-delay:3.0s, 3.0s">00:00:00</b>
+</div>
+
+<div class="takvim">
+  <div class="yaprak"><header>OCAK 2027</header><b>1</b><small>Cuma</small></div>
+  <div class="yaprak eski anim" style="animation-name:yirt; animation-duration:.85s; animation-delay:3.05s; animation-timing-function:cubic-bezier(.5,0,.6,1)"><header>ARALIK 2026</header><b>31</b><small>Perşembe</small></div>
+  <div class="halkalar"><span></span><span></span></div>
+</div>
+
+<i class="isik" style="width:26px; height:26px; background:var(--vurgu); --x:-400px; --y:-330px; --r:0deg"></i>
+<i class="isik" style="width:20px; height:20px; background:var(--petrol-300); --x:380px; --y:-350px; --r:0deg"></i>
+<i class="isik" style="width:30px; height:30px; background:var(--kum-300); --x:420px; --y:-120px; --r:0deg"></i>
+<i class="isik" style="width:22px; height:22px; background:var(--vurgu); --x:-430px; --y:60px; --r:0deg"></i>
+<i class="isik" style="width:18px; height:18px; background:var(--petrol-300); --x:-300px; --y:300px; --r:0deg"></i>
+<i class="isik" style="width:24px; height:24px; background:var(--kum-300); --x:330px; --y:330px; --r:0deg"></i>
+<i class="isik" style="width:90px; height:14px; background:var(--petrol-300); --x:-430px; --y:-220px; --r:-30deg"></i>
+<i class="isik" style="width:76px; height:14px; background:var(--vurgu); --x:410px; --y:-250px; --r:40deg"></i>
+<i class="isik" style="width:84px; height:14px; background:var(--kum-300); --x:-380px; --y:220px; --r:25deg"></i>
+<i class="isik" style="width:70px; height:14px; background:var(--petrol-300); --x:410px; --y:160px; --r:-50deg"></i>
+<i class="isik" style="width:16px; height:16px; background:var(--metin-ters); --x:-470px; --y:-120px; --r:0deg"></i>
+<i class="isik" style="width:16px; height:16px; background:var(--metin-ters); --x:460px; --y:-30px; --r:0deg"></i>
+
+<div class="son anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:6.4s"><span>İyi yıllar.</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"></div>
+<div class="serit">
+  <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:6.7s"></span>
+  <span class="anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:6.78s"></span>
+  <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:6.86s"></span>
+  <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:6.94s"></span>
+  <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:7.02s"></span>
+</div>
+
+</body>
+</html>
