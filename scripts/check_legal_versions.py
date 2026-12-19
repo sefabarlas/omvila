@@ -2,11 +2,12 @@
 """Yasal metin sürümleri eşleşmesi (T-156).
 
 Sunucu kayıtta istemcinin gönderdiği aydınlatma metni sürümünü yürürlüktekiyle karşılaştırır; koşul kabulünü yürürlükteki
-koşul sürümüyle kaydeder. Bu sürümler beş yerde yazılıdır ve biri unutulursa salon kaydı 400 ile düşer veya kayda
+koşul sürümüyle kaydeder. Bu sürümler altı yerde yazılıdır ve biri unutulursa salon kaydı 400 ile düşer veya kayda
 yayımlanmamış bir sürüm geçer:
 
 - api/src/Omvila.Host/appsettings.json "Legal" (TermsOfUseVersion, PrivacyNoticeVersion)
 - web/tanitim/content/kullanim-kosullari.json ve kvkk.json "version" (yayımlanan metin)
+- web/tanitim/content/veri-isleme-eki.json "version" (kullanım koşullarının parçası; koşullarla aynı sürüm, H-07)
 - web/salon-panel/src/app/config.ts privacyNoticeVersion (kayıt isteği)
 - mobile/isletme/lib/app/providers.dart privacyNoticeVersion (uygulamadan kayıt, Dilim 10)
 
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def main() -> int:
     legal = json.loads((ROOT / "api/src/Omvila.Host/appsettings.json").read_text(encoding="utf-8"))["Legal"]
     terms_page = json.loads((ROOT / "web/tanitim/content/kullanim-kosullari.json").read_text(encoding="utf-8"))["version"]
+    processing_page = json.loads((ROOT / "web/tanitim/content/veri-isleme-eki.json").read_text(encoding="utf-8"))["version"]
     notice_page = json.loads((ROOT / "web/tanitim/content/kvkk.json").read_text(encoding="utf-8"))["version"]
     config = (ROOT / "web/salon-panel/src/app/config.ts").read_text(encoding="utf-8")
     match = re.search(r"privacyNoticeVersion\s*=\s*'([^']+)'", config)
@@ -38,6 +40,7 @@ def main() -> int:
         "Kullanım koşulları": {
             "appsettings.json Legal:TermsOfUseVersion": legal.get("TermsOfUseVersion"),
             "web/tanitim/content/kullanim-kosullari.json version": terms_page,
+            "web/tanitim/content/veri-isleme-eki.json version": processing_page,
         },
         "Aydınlatma metni": {
             "appsettings.json Legal:PrivacyNoticeVersion": legal.get("PrivacyNoticeVersion"),

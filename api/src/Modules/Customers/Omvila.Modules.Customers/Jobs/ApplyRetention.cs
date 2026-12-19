@@ -5,6 +5,7 @@ using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Customers.Domain;
+using Omvila.Modules.Customers.Features.Deletion;
 using Omvila.Modules.Customers.Infrastructure;
 using Omvila.Modules.Platform.Contracts;
 using Omvila.Modules.Tenancy.Contracts;
@@ -23,10 +24,9 @@ internal sealed partial class ApplyRetention(
     CustomersDbContext db,
     IDbSession session,
     ITenantQueries tenants,
-    IEnumerable<ICustomerErasureParticipant> participants,
+    CardAnonymizer anonymizer,
     IAuditLog audit,
     IAuditLogRetention auditRetention,
-    IIdGenerator ids,
     IClock clock,
     ILogger<ApplyRetention> logger) : IPeriodicJob
 {
@@ -65,27 +65,12 @@ internal sealed partial class ApplyRetention(
         var anonymized = 0;
         foreach (var card in cards)
         {
-            var upcoming = 0;
-            foreach (var participant in participants)
-            {
-                upcoming += (await participant.GetFootprintAsync(brandId, card.Id, now, ct)).UpcomingAppointments;
-            }
-
-            if (upcoming > 0)
+            if ((await anonymizer.FootprintAsync(brandId, card.Id, now, ct)).UpcomingAppointments > 0)
             {
                 continue;
             }
 
-            var anonymous = Customer.CreateAnonymous(ids.New(), now);
-            db.Customers.Add(anonymous);
-            card.Anonymize(anonymous.Id, now);
-            await db.SaveChangesAsync(ct);
-            var erasure = new CustomerErasure(brandId, card.Id, anonymous.Id, UserId: null, now);
-            foreach (var participant in participants)
-            {
-                await participant.EraseAsync(erasure, ct);
-            }
-
+            await anonymizer.AnonymizeAsync(card, now, ct);
             await audit.WriteAsync(
                 new AuditEntry(brandId, AuditActorType.System, null, AuditAction.Anonymize, nameof(BrandCustomer), card.Id, new Dictionary<string, object?>(StringComparer.Ordinal)
                 {

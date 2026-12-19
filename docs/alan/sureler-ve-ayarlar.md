@@ -187,7 +187,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `Retention:PurgeIntervalMinutes` | 1440 | appsettings | `PurgeExpiredRecords` çalışma aralığı (günlük) | |
 | `PrivacyNoticeVersion` | `2026-12-17` | Platform | OMVILA'nın kendi aydınlatma metni (salon sahibi kaydı; tanıtım sitesi `kvkk.json` ve panel `config.ts` ile aynı, `scripts/check_legal_versions.py`) | |
 | `StandardPrivacyNoticeVersion` | `2026-12-12` | Platform / Brand | Salon adına "OMVILA standart aydınlatma metni" (`StandardPrivacyNotice`); salonun kendi metninde sürüm `salon-` + son güncelleme. 2026-12-08: Google Takvim (ABD) eklendi (T-169) | |
-| `TermsOfUseVersion` | `2026-12-03` | Platform | Kayıtta kabul edilen kullanım koşulları sürümü; zaman ve IP ile `terms_acceptances`'a yazılır. Tanıtım sitesindeki metnin (`web/tanitim/content/kullanim-kosullari.json`) sürümüyle aynı olmalı (`scripts/check_legal_versions.py`, T-156) | |
+| `TermsOfUseVersion` | `2026-12-19` | Platform | Kayıtta kabul edilen kullanım koşulları sürümü; zaman ve IP ile `terms_acceptances`'a yazılır. Tanıtım sitesindeki metnin (`web/tanitim/content/kullanim-kosullari.json`) sürümüyle aynı olmalı (`scripts/check_legal_versions.py`, T-156) | |
 | `PrivacyNoticeMode` | `Standard` | Brand (`Standard`, `Custom`) | "Kendi metnimi kullan"; `Custom` iken salonun metni (`CustomPrivacyNoticeText`, en fazla 20.000 karakter) gösterilir (`manageUpdatePrivacySettings`) | |
 | `DataExportLinkValidityDays` | 7 | Platform | "Tüm verileri dışa aktar" e-postasındaki indirme bağlantısının geçerliliği (T-116) | |
 
@@ -208,6 +208,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `PastDueGraceDays` | 7 | 7 gün hatırlatma, sonra salt okunur | |
 | `ReadOnlyToCancelledDays` | 30 | Salt okunurdan 30 gün sonra iptal (durum-makinesi.md § 8 "ReadOnly → Cancelled: 30 gün"; `CancelledArchiveDays`'ten ayrı anahtar, T-118) | |
 | `CancelledArchiveDays` | 30 | İptalden 30 gün sonra arşiv | |
+| `ArchivedBrandDeletionDays` | 90 | Arşivden 90 gün sonra salonun müşteri ve personel verisi anonimleşir (`PurgeArchivedBrandData`, günlük; `Platform:ArchivedBrandDeletionDays`). Veri işleme eki "en geç 90 gün" taahhüt eder: değer 90'ı geçmez. Ürün sahibi kararı 2026-12-19: anonimleştirme, personel dahil (kisisel-veri-envanteri.md § 7 E5) | ✔ |
 | `TrialEndingNoticeDays` | 3 | owner.trial_ending e-postası deneme bitmeden 3 gün önce (bildirimler.md § E-posta) | |
 | `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142; `Platform:PaymentNoticeMatchBusinessDays`) | ✔ |
 | `ReadOnlyNoticeDays` | 1 | owner.subscription_read_only_soon e-postası salt okunura geçmeden bu kadar gün önce, gecikme dönemi başına bir kez (T-143) | |
