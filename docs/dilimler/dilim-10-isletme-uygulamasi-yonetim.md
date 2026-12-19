@@ -52,8 +52,12 @@ Satırların görünürlüğü [roller-yetkiler.md § Menü görünürlüğü](.
 - **SMS ve kontör:** kalan kontör, SMS gönderen adı başvurusu, marka bildirim ayarları (`manageGetSmsOverview`, `manageRequestSmsSender`, `manageGetNotificationSettings`, `manageUpdateNotificationSettings`). Kontör alma uygulamada yoktur, salon panelindedir (mağaza R2).
 - **Sadakat kartı ve personele ek yetkiler:** `manageGetLoyaltyProgram`, `manageUpdateLoyaltyProgram`, `manageGetStaffPermissionSettings`, `manageUpdateStaffPermissionSettings`.
 
+### Şubeler (#492; 19 Aralık 2026)
+- **Şube seçici:** birden çok şubeye erişen kullanıcıda Bugün başlığındaki şube adı dokunulabilir; alt sayfada erişilen şubeler listelenir (`SubeSec`). Seçim cihazda hatırlanır; şubeye bağlı bütün ekranlar seçili şubeyi gösterir. Tek şubede ve şube yöneticisinde seçici yoktur. Seçili şube oturumdaki şubeler arasında değilse ilk şubeye dönülür.
+- **Şube ekle** (`settings.manage`): şube seçimi alt sayfasından ve İşletme bilgileri'nden (`SubeEkle`). Ad, adres, ilçe, il, telefon; çalışma saatleri ve şube fiyatları seçili şubeden kopyalanır veya sonra girilir (`manageCreateBranch`). Plan sınırında (403 `planLimit`) uyarı şeridi çıkar, buton pasifleşir (`SubeEkleSinir`); abonelik uygulamada değiştirilmez (mağaza R2). Eklenen şube seçili olur.
+
 ### Kapsam dışı (webde kalır; S-31)
-CSV içe ve dışa aktarma, müşteri birleştirme, KVKK silme talebi, veri dışa aktarma ve saklama süresi, Google Takvim bağlantısı, rol matrisinin görüntülenmesi, ikinci şube ekleme. Bunlar seyrek yapılır ve büyük ekran ister. Uygulamada ilgili yerde "Bu işlem salon panelinden yapılır" notu ve panel bağlantısı gösterilir. Panel bu sayfalarda telefon tarayıcısında okunur ve kullanılabilir olmalıdır (en az 375 px). Bu, panelin geri kalanını telefona uyarlamak anlamına gelmez.
+CSV içe ve dışa aktarma, müşteri birleştirme, KVKK silme talebi, veri dışa aktarma ve saklama süresi, Google Takvim bağlantısı, rol matrisinin görüntülenmesi. (İkinci şube ekleme 19 Aralık 2026'da kapsama alındı; yukarıda "Şubeler (#492)".) Bunlar seyrek yapılır ve büyük ekran ister. Uygulamada ilgili yerde "Bu işlem salon panelinden yapılır" notu ve panel bağlantısı gösterilir. Panel bu sayfalarda telefon tarayıcısında okunur ve kullanılabilir olmalıdır (en az 375 px). Bu, panelin geri kalanını telefona uyarlamak anlamına gelmez.
 
 Ödeme alınmaz (kural 1): kasa, paket ve hediye çeki ekranları yalnız kayıt tutar. Abonelikte kart akışı T-06'ya bağlıdır ve bu dilime girmez. Uygulamada kontör ve abonelik satın alınmaz, havale bildirilmez; bunlar yalnız salon panelinden yapılır (mağaza R2: Apple 3.1.1, Play ödeme politikası).
 
