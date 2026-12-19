@@ -34,6 +34,10 @@ describe('KVKK aydınlatma metni', () => {
       ),
     ).toBeTruthy();
     expect(screen.getByText(/Bu verilerin veri sorumlusu salondur/)).toBeTruthy();
+    // Kural: KARAR-GUNLUGU K3 ve K4 (aydinlatma-taslak.md § 1, sürüm 2026-12-19): SMS seçeneği ve yurt içi gönderim.
+    expect(
+      screen.getByText(/WhatsApp yerine SMS seçebilirsiniz; SMS yurt içinde gönderilir\./),
+    ).toBeTruthy();
   });
 
   // Kural: acik-sorular.md H-07 ve T-177 (ürün sahibi kararı 2026-12-14, metin 2026-12-17): giriş ve doğrulama kodu da
@@ -50,7 +54,7 @@ describe('KVKK aydınlatma metni', () => {
   it('başlık, sürüm ve Tebliğ md. 4 bölümleri', () => {
     renderPage();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('KVKK aydınlatma metni');
-    expect(screen.getByText('Sürüm: 17 Aralık 2026')).toBeTruthy();
+    expect(screen.getByText('Sürüm: 19 Aralık 2026')).toBeTruthy();
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual([
       'Veri sorumlusu',

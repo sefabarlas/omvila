@@ -70,7 +70,7 @@ public sealed class StandardPrivacyNoticeTests
 
     // Kural: KARAR-GUNLUGU § WhatsApp hukuk kararları K1 ve K4 (ürün sahibi kararı 2026-12-17; aydinlatma-taslak.md § 2 sürüm
     // 2026-12-17): Meta'nın konumu yalnız ABD değil; Meta teslim bilgisi gibi verileri kendi sorumluluğunda da işler; aktarım
-    // standart sözleşmelere dayanır, Kurul'a bildirildiği söylenmez. SMS seçeneği cümleleri K3 ekranlarıyla gelir.
+    // standart sözleşmelere dayanır, Kurul'a bildirildiği söylenmez.
     [Fact]
     public void DescribesMetaLocationOwnProcessingAndTransferBasis()
     {
@@ -81,7 +81,17 @@ public sealed class StandardPrivacyNoticeTests
         text.ShouldContain("Meta'nın gizlilik politikası geçerlidir");
         text.ShouldContain("Kurulu'nun yayımladığı standart sözleşmelere dayanır");
         text.ShouldNotContain("bildirilir");
-        text.ShouldNotContain("SMS seç");
+    }
+
+    // Kural: KARAR-GUNLUGU § WhatsApp hukuk kararları K3 ve K4 (aydinlatma-taslak.md § 2 sürüm 2026-12-19): müşteri WhatsApp
+    // yerine SMS seçebilir (rezervasyon ve uygulama); SMS yurt içinden gönderilir.
+    [Fact]
+    public void OffersSmsInsteadOfWhatsApp()
+    {
+        var text = Render();
+
+        text.ShouldContain("WhatsApp yerine SMS seçebilirsiniz");
+        text.ShouldContain("SMS seçerseniz mesajlar yurt içinden gönderilir");
     }
 
     // Kural: aydinlatma-taslak.md § 2 tablo (doğum yılı, isteğe bağlı; ürün kuralı 4: doğum tarihi değil yalnız yıl).

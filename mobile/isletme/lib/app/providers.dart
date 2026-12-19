@@ -43,7 +43,7 @@ const clientType = 'mobile';
 /// PrivacyNoticeVersion); kayıtta gönderilir, sunucu yürürlüktekiyle
 /// karşılaştırır. Metin değişince birlikte güncellenir;
 /// `scripts/check_legal_versions.py` eşleşmeyi denetler (T-156).
-const privacyNoticeVersion = '2026-12-17';
+const privacyNoticeVersion = '2026-12-19';
 
 /// "Şimdi" yalnız buradan (AGENTS.md § 5).
 final clockProvider = Provider<Clock>((ref) => const SystemClock());
