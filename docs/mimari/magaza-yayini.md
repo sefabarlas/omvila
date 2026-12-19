@@ -27,7 +27,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Mağaza metinleri | (c) | § 3; App Store Connect'e girmek (b): § 2.2 |
 | App Store gizlilik etiketleri, Play Veri güvenliği | (c) | § 4; formu doldurmak (b) |
 | İnceleme notları | (c) | § 5.2; müşteri uygulamasındaki hesap silme yolu 19 Aralık'ta düzeltildi |
-| Ekran görüntüsü listesi ve üretimi | (a) | § 6; 19 Aralık'ta çerçevelerdeki görüntüler hâlâ tasarım taslağıydı, gerçek ekranla üretim § 6.1 |
+| Ekran görüntüsü listesi ve üretimi | (c) | § 6; altı görsel 19 Aralık'ta gerçek uygulamayla üretildi (§ 6.1); dosyalar depo dışında, ürün sahibine teslim edildi |
 | Derleme ayarları (`--dart-define`) | (c) | § 7; canlı yapı 119 (18 Aralık) doğru adreslerle TestFlight'ta |
 | İnceleme ekibinin girişi (telefon + kod) | (c) | #543; canlıda açık (iki numara ve kod `production.env`'de, 17 Aralık) |
 | Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" inceleme numarasıyla kayıtlı, 18 hizmet ve 4 randevu var; kurulum adımları bitmedi (durum `Onboarding`), müşteri inceleme numarası hiç girmedi |
@@ -70,7 +70,7 @@ Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkı�
 
 - [ ] GitHub › Actions › `canli-dagitim` › Run workflow: güncel `main`; Environment onayını verin. Platform panelinde Onaylar › "Kapatma talebi" sekmesi görünmeli (incelemeci sahibin "Hesabı sil" akışını denerse talep buraya düşer).
 - [ ] Demo işletmeyi tamamlayın (§ 5.1): işletme inceleme numarasıyla OMVILA İşletme'ye girin, Bugün'deki kurulum adımlarını bitirin (rezervasyon bağlantısını paylaşma adımı dahil; işletme `Onboarding`'den `Active`'e geçer). Uydurma adlarla 5–6 müşteri ve önümüzdeki iki haftaya dağılmış 8–10 randevu ekleyin; en az biri "Onay bekliyor" olsun. Gerçek kişi adı ve telefonu kullanmayın.
-- [ ] Müşteri inceleme numarasıyla OMVILA'ya bir kez girin, `https://r.omvila.com.tr/kuafor-defne` bağlantısını yapıştırıp salonu ekleyin, bir randevu talebi gönderin; işletme uygulamasında talebin geldiğini görün. Sonra müşteri uygulamasından çıkın (incelemeci kendisi girecek).
+- [ ] Müşteri inceleme numarasını **kullanmayın**: incelemeci boş ekrandaki "Bağlantıyı yapıştır" ile başlar (§ 5.2 notu); bu düğme yalnız salonu olmayan müşteride görünür. Müşteri akışını kendi numaranızla deneyin: `https://r.omvila.com.tr/kuafor-defne` bağlantısını yapıştırın, bir randevu talebi gönderin, işletme uygulamasında talebin geldiğini görün, sonra talebi iptal edin.
 
 **21 Aralık (Pazartesi): yapı**
 
@@ -366,6 +366,19 @@ Mağaza çerçeveleriyle aynı dil: petrol (müşteri) ve mercan (İşletme) zem
 3. Saat çubuğu sabitlenir: `xcrun simctl status_bar booted override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4`.
 4. Açık temada ilgili ekran açılır, `xcrun simctl io booted screenshot <ad>.png` ile alınır.
 5. Görüntü tasarım tuvalindeki çerçeveye (MagazaMusteri / MagazaIsletme) yerleştirilir ve 1290 × 2796 dışa aktarılır. Dışa aktarılan ekran görüntüleri depoya girmez (mağaza varlığı); tuvalde kalır. Play öne çıkan görselleri istisnadır: gerçek ekran içermez, depodaki dosya olduğu gibi yüklenir.
+
+### 6.1 Üretilen görseller (19 Aralık 2026)
+
+Altı görsel test sunucusunda (demo verisi 19 Aralık'ta `--reset` ile yenilendi) iPhone 18 Pro Max simülatöründe (1320 × 2868, saat 09:41) açık temada alındı ve 1290 × 2796, alfasız PNG olarak çerçevelendi. Çerçeve tuval yerine aynı ölçülerle yerel bir HTML sayfasında (`mobil.css` tokenları, Plus Jakarta Sans, başsız Chrome) kuruldu; başlık ve alt metinler § 6 tablosu ve MagazaMusteri/MagazaIsletme ile birebir. Dosyalar depoya girmez; ürün sahibine teslim edildi (`musteri-1..3.png`, `isletme-1..3.png`, ham ekranlar `ham/`).
+
+| Dosya | İçteki ekran | Not |
+|---|---|---|
+| `musteri-1.png` | Randevularım: Kuaför Defne ve Nar Güzellik'ten yaklaşan randevular (Buse Kaya) | Nar Güzellik randevusu rezervasyon sayfasından aynı demo numarasıyla alındı |
+| `musteri-2.png` | Ne zaman? (Kuaför Defne, Defne Kaya, Per 24, 15:30 seçili) | |
+| `musteri-3.png` | Bekleme teklifi ("Buse, beklediğiniz saat boşaldı", 14:38 kala) | Teklif, Sal 22'deki demo randevusu iptal edilip sıradaki iki demo teklifi reddedilerek üretildi |
+| `isletme-1.png` | Bugün (sahip, Kadıköy) | Sapma: § 6 "sahip özeti olmadan" diyor; sahip ve şube yöneticisinde özet her zaman görünür, sahip görünümü alındı (rakamlar demo verisinin gerçek hesabı) |
+| `isletme-2.png` | Takvim (Sal 22 Aralık, Kadıköy; Can, Defne, Mert sütunları) | |
+| `isletme-3.png` | Sıra (2 bekleyen, ~35 dk) | Alt metin "sırası gelince SMS gitsin": `walkin.almost_turn` yalnız SMS'tir; canlıda SMS kapatılırsa metin değişmeli |
 
 Önizleme videosu (App Store, isteğe bağlı) ilk sürümde yok.
 
