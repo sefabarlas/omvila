@@ -1,5 +1,7 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:omvila_isletme/features/setup/presentation/deposit_account_screen.dart';
 
 import '../helpers/appointment_fixtures.dart';
 import '../helpers/fake_api.dart';
@@ -202,6 +204,87 @@ void main() {
       expect(body['iban'], 'TR290006400000112345678901');
       expect(body['transferWindowMinutes'], 240);
       expect(h.api.to('PUT', settingsPath), isEmpty);
+    });
+
+    testWidgets(
+      'yapıştırılan IBAN temizlenir; maskeli değer dokununca boşalır',
+      (tester) async {
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async => switch (call.method) {
+            // Banka uygulamasından kopyalanmış gibi: önek, bölünmez boşluk,
+            // görünmez yön işareti.
+            'Clipboard.getData' => {
+              'text': 'IBAN: TR29\u00a00006 4000 0011 2345 6789 01\u200e',
+            },
+            'Clipboard.hasStrings' => {'value': true},
+            _ => null,
+          },
+        );
+        addTearDown(
+          () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+            SystemChannels.platform,
+            null,
+          ),
+        );
+        final h = await open(tester, 'Kapora ve IBAN');
+        h.api.reply('PUT', accountPath, bankAccountJson());
+        final field = find.byType(TextField).at(2);
+        TextEditingController controller() =>
+            tester.widget<TextField>(field).controller!;
+
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        expect(controller().text, isEmpty);
+        FocusManager.instance.primaryFocus?.unfocus();
+        await tester.pumpAndSettle();
+        expect(controller().text, 'TR29 •••• 6789 01');
+
+        await tester.tap(field);
+        await tester.pumpAndSettle();
+        final editable = find.descendant(
+          of: field,
+          matching: find.byType(EditableText),
+        );
+        await tester
+            .state<EditableTextState>(editable)
+            .pasteText(SelectionChangedCause.toolbar);
+        await tester.pumpAndSettle();
+        expect(controller().text, 'TR29 0006 4000 0011 2345 6789 01');
+
+        await tester.tap(find.text('Kaydet'));
+        await tester.pumpAndSettle();
+        expect(putBody(h, accountPath)['iban'], 'TR290006400000112345678901');
+      },
+    );
+
+    test('IBAN biçimleyici: gruplar, imleç, boşluğu silme', () {
+      final f = IbanInputFormatter();
+      TextEditingValue edit(String old, int oldAt, String text, int at) =>
+          f.formatEditUpdate(
+            TextEditingValue(
+              text: old,
+              selection: TextSelection.collapsed(offset: oldAt),
+            ),
+            TextEditingValue(
+              text: text,
+              selection: TextSelection.collapsed(offset: at),
+            ),
+          );
+
+      final typed = edit('TR29', 4, 'TR290', 5);
+      expect(typed.text, 'TR29 0');
+      expect(typed.selection.baseOffset, 6);
+      final lower = edit('', 0, 'tr29 0006 4000 0011 2345 6789 01 99', 35);
+      expect(lower.text, 'TR29 0006 4000 0011 2345 6789 01');
+      // "TR29 |0006": boşluğu silen geri tuşu önceki rakamı siler.
+      final back = edit('TR29 0006', 5, 'TR290006', 4);
+      expect(back.text, 'TR20 006');
+      expect(back.selection.baseOffset, 3);
+      // Ortadaki ekleme imleci yerinde tutar.
+      final mid = edit('TR29 0006', 2, 'TR129 0006', 3);
+      expect(mid.text, 'TR12 9000 6');
+      expect(mid.selection.baseOffset, 3);
     });
 
     testWidgets('sunucu IBAN hatası alanın altında', (tester) async {
