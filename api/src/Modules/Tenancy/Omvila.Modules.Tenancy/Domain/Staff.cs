@@ -102,6 +102,28 @@ internal sealed class Staff
         return previous;
     }
 
+    /// <summary>Arşivlenen markada personelin anonim adı (kisisel-veri-envanteri.md § 7 E5).</summary>
+    public const string AnonymizedName = "Silinmiş personel";
+
+    /// <summary>
+    /// Arşivlenen markanın personel verisi (kisisel-veri-envanteri.md § 7 E5; veri işleme eki varsayım 2): ad "Silinmiş personel",
+    /// görünen ad, unvan, tanıtım ve fotoğraf silinir, kayıt pasif ve online randevuya kapalı olur; kullanıcı bağı kopar. Prim oranı
+    /// ve takvim rengi kalır (kişisel veri değil). Önceki fotoğraf adresini döner (dosyayı çağıran siler).
+    /// </summary>
+    public string? Anonymize()
+    {
+        var previous = PhotoUrl;
+        FullName = AnonymizedName;
+        DisplayName = null;
+        Title = null;
+        Bio = null;
+        PhotoUrl = null;
+        UserId = null;
+        IsActive = false;
+        IsBookableOnline = false;
+        return previous;
+    }
+
     /// <summary>Fotoğraf kaldırılır (manageDeleteStaffPhoto); önceki adresi döner, fotoğraf yoksa null.</summary>
     public string? RemovePhoto()
     {
