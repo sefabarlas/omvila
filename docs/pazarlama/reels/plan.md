@@ -632,6 +632,25 @@ Siz gece kaçta son mesaja cevap verdiniz? Yorumlara yazın.
 #kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #randevu #salonhayatı #omvila
 ```
 
+### Bilgi (kaydırmalı)
+
+Ürünü anlatmayan, salon sahibine işe yarar bilgi veren kaydırmalı gönderiler (4:5, 1080×1350). Amaç kaydedilmek ve bir salon sahibine gönderilmek; OMVILA en fazla bir sayfada bir cümleyle ve sonda imzada geçer. Hazır metin (mesaj, biyografi cümlesi) içerir. Fiyat, tutar, uydurma sayı yok; kapora her yerde salonun kendi IBAN'ına havaledir. PNG'ler `node docs/pazarlama/reels/ortak/sayfala.mjs <klasör>` ile `01.png`… olarak yazılır (git dışında).
+
+| Sıra | Ad | Konu | Durum |
+|---|---|---|---|
+| 1 | `bilgi-kapora` | Gelmeyen müşteriden kapora nasıl istenir: kuralı duyurun, herkesten istemeyin, mesaj şablonu, iade kuralı, takip (8 sayfa) | Taslak |
+| 2 | — | Randevu iptal kuralınızı nasıl yazarsınız | Fikir |
+| 3 | — | Instagram biyografinize randevu bağlantısı | Fikir |
+
+**bilgi-kapora**
+```
+Haber vermeden gelmeyen müşteri yüzünden saatleriniz boşa gidiyorsa kapora isteme zamanı gelmiştir. Kimseyi kırmadan kapora istemenin dört adımı ve kopyalayıp kullanabileceğiniz mesaj 5. sayfada.
+
+Kaydedin; kapora isteyeceğiniz gün lazım olur.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #kapora #randevu #salonyönetimi #omvila
+```
+
 ## 6. Altyapıda sıradaki iş
 
 Seri büyüdükçe kopyala-yapıştır yerine:
