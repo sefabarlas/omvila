@@ -76,6 +76,8 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 10 | `paket` | 10 seanslık paketin kaçı kaldı | Paket satılır, seans her randevuda düşer, müşteri kalanını görür | İşletme `PaketSat`, `MusteriKartiPaketler` (seansın düşmesi ekranın üstüne çizilir: 3/5 → 2/5), müşteri `Paketlerim` | Hazır: seslendirme ve altında efektler, 12,3 sn |
 | 11 | `gecis` | Eski programdan geçmek gözünüzü korkutuyor | Müşteri listesi CSV ile gelir, aynı kişiler birleşir; veri size aittir | Panel `MusteriIceAktar`, `Musteriler` (e2e, 2x; deneme ve kontör şeritleri kırpıldı), dizüstü çerçevesi | Hazır: seslendirme ve altında efektler, 13,3 sn |
 | 12 | `deneme` | Kart bilgisi istemeyen deneme var mı | 14 gün ücretsiz, kart gerekmez, 200 mesaj kontörü hediye | İşletme `Kayit` ("Ücretsiz deneme, kart gerekmez" satırı); kart ve kontör hediyesi çizim (kontör ekranı WhatsApp'ı andığı, abonelik ekranında tutar ve IBAN olduğu için kullanılmaz) | Hazır: seslendirme ve altında efektler, 11,5 sn |
+| 14 | `onay` | Online randevu kontrolden çıkar mı | "Randevular onayımla kesinleşsin" açılır; talep Bildirimler'de tek dokunuşla onaylanır, müşteriye haber gider | İşletme `Randevu kuralları` (anahtarın kapalı hâli üstüne çizildi), `Bildirimler`; müşteri mesajı `appointment.approved` metninden çizildi | Taslak: seslendirme ve altında efektler, 14,7 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
+| 15 | `musteri-karti` | Geçen sefer ne yapılmıştı | Kart açılır: geçmişte hizmet, personel, tarih; not; Paketler sekmesi; ziyaret sayısı | İşletme `MusteriKarti` (uzun çekim, Not için kayar) ve `MusteriKartiPaketler`; çekimde satır ve paket tutarları çıkarıldı, Toplam "—" (fiyat yok) | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -308,6 +310,30 @@ Salonunuzdan bir çek olsa?
 [warm] Omvila. Yakında.
 ```
 
+### Açılış sonrası ürün videoları (§ 5, 11 Ocak – 7 Şubat takvimi)
+
+**onay**
+```
+[warm] Online randevu açmak istiyorsunuz… ama takvim kontrolünüzden çıkmasın.
+
+[confident] Randevular… sizin onayınızla kesinleşsin.
+
+[confident] Talep düşer, tek dokunuşla onaylarsınız… müşteriye haber gider.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
+**musteri-karti**
+```
+[warm] Müşteri koltukta… geçen sefer ne yapılmıştı?
+
+[confident] Müşteri kartını açın: hangi hizmet, kim yaptı, ne zaman… hepsi orada.
+
+[confident] Notu, paketi, kaç kez geldiği… tek kartta.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
 Notlar:
 
 - **7 · gelmedi:** "iki kez gelmeyenden kapora" yalnız işletme kaporayı "riskli müşterilerden" seçtiyse doğrudur (varsayılan). Ekranda "isterseniz" alt yazısı gösterilir.
@@ -319,6 +345,8 @@ Notlar:
 - **10 · sadakat:** hedef ve hediye hizmeti salon seçer (2–50 randevu); demo verisinde 10 randevuda bir Fön. Seslendirme sayı söylemez. İlerleme bildirimle gitmez; müşteri rezervasyon sayfasındaki Randevum'da ve müşteri uygulamasındaki Paketlerim'de görür.
 - **11 · urun-stok:** ekranlar İşletme `Urunler`, `UrunSat`, `OdemeAlUrun`. Satış yalnız salonda; stok eksiye düşebilir, azalan ürün için bildirim yok ("listede işaretlenir" bu yüzden).
 - **12 · hediye-ceki:** ekranlar İşletme `HediyeCekleri`, `HediyeCekiSat`, `OdemeAlHediyeCeki`. Çek yalnız salonda satılır ve kullanılır; parayı salon kendi kasasına alır, OMVILA aracılık etmez. Kod SMS ya da e-postayla gitmez, salon müşteriye kendisi verir ("kodunu müşteriye verin"). Geçerlilik süresi, kısmi kullanım, süresi dolan bakiye ve iade seslendirmede ve ekranda anılmaz (H-06 açık); ekran görüntüsünde son kullanma günü görünüyorsa kırpılır.
+- **onay:** "Randevular onayımla kesinleşsin" marka ayarıdır (`RequiresApproval`, varsayılan kapalı); açıksa online talep "Onay bekliyor" düşer, yanıt süresi (`ApprovalTimeoutMinutes`, varsayılan 2 saat) dolarsa talep iptal olur. Onaylanınca müşteriye `appointment.approved` gider. Hizmete özel onay İşletme'nin hizmet formunda olmadığı için anılmaz. Ekranlar İşletme `Randevu kuralları` (anahtar) ve `Bildirimler` ("Yeni online randevu" · Onayla).
+- **musteri-karti:** ekranlar İşletme `MusteriKarti` (Geçmiş, Notlar, Ziyaret/Gelmedi) ve `MusteriKartiPaketler`. Not müşteri eklenirken yazılır; kartta not düzenleme ve randevuya renk kaydı yok, seslendirme "not yazın" demez. "Toplam" tutarı ve Ödemeler sekmesi fiyat gösterdiği için kapatılır ya da kullanılmaz. "Gelmedi" `gelmedi` videosunda anlatıldı, burada yalnız sayaç olarak görünür.
 - **13 · whatsapp:** metin, canlıdaki kanal sırası ve onaylı şablonlar kesinleşince yazılır (T-176, T-177). O zamana kadar hiçbir videoda WhatsApp anılmaz.
 
 
@@ -517,7 +545,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 | Gün | Tür | Ne |
 |---|---|---|
 | Pazartesi | Bilgi | Kaydırmalı "Salon notları": ürünü anlatmaz, kaydedilmek için |
-| Salı | Yeniden | Açılıştan önce "Yakında" ile biten bir video, kapanışı "On dört gün ücretsiz deneyin" ile (§ 0: yalnız kapanış sahnesi ve son cümle değişir; seslendirmedeki son cümle `deneme`deki kayıttan alınır, yeni seslendirme gerekmez) |
+| Salı | Yeniden | Açılıştan önce "Yakında" ile biten bir video, kapanışı "On dört gün ücretsiz deneyin" ile (§ 0: yalnız kapanış sahnesi ve son cümle değişir; seslendirmedeki "Omvila. Yakında." kesilir, yerine `onay` kaydındaki "Omvila. On dört gün ücretsiz deneyin." eklenir, yeni seslendirme gerekmez; `ortak/yeniden.py <ad>` `<ad>-deneyin/` klasörünü kurar, git dışında) |
 | Çarşamba | Tanıdık an | Seslendirmesiz, 12,5 sn; § 5 Tanıdık an kuralları |
 | Perşembe | Soru-cevap | Salon sahibinin sorduğu tek soru, 2–3 sayfalık kaydırmalı; cevap ürün gerçeğine dayanır, yeni vaat yok |
 | Cuma | Ürün | Henüz anlatılmamış bir özellik, § 1 kalıbıyla (seslendirmeli, gerçek ekran) |
@@ -530,20 +558,20 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 
 | Gün | İçerik | Tür | Ne |
 |---|---|---|---|
-| 11 Ocak Pazartesi | `bilgi-hatirlatma` (yeni) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
+| 11 Ocak Pazartesi | `bilgi-hatirlatma` (taslak hazır) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
 | 12 Ocak Salı | `kapora` | Yeniden | |
-| 13 Ocak Çarşamba | `yanlis-gun` (yeni) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
-| 14 Ocak Perşembe | `soru-uygulama` (yeni) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
-| 15 Ocak Cuma | `onay` (yeni) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
-| 16 Ocak Cumartesi | `sablon-kurallar` (yeni) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
+| 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
+| 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
+| 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
+| 16 Ocak Cumartesi | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
 | 17 Ocak Pazar | `hatirlatma` | Yeniden | |
-| 18 Ocak Pazartesi | `bilgi-gec-kalan` (yeni) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
-| 19 Ocak Salı | `gece-randevu` | Yeniden | |
-| 20 Ocak Çarşamba | `gecen-sefer` (yeni) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
-| 21 Ocak Perşembe | `soru-kart` (yeni) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
-| 22 Ocak Cuma | `musteri-karti` (yeni) | Ürün | Müşterinin geçmişi, notları, ödemeleri, paketleri tek kartta; "2 kez gelmedi" uyarısı (`MusteriKarti` ve sekmeleri) |
-| 23 Ocak Cumartesi | `sablon-kapali` (yeni) | Şablon | "Bu tarihlerde kapalıyız": tarih ve açılış satırı boş, bağlantı çıkartması yeri |
-| 24 Ocak Pazar | `bekleme` | Yeniden | İstatistik değerlendirmesi bugün |
+| 18 Ocak Pazartesi | `bilgi-gec-kalan` (taslak hazır) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
+| 19 Ocak Salı | `gece-randevu` (taslak hazır) | Yeniden | `gece-randevu-deneyin`, 13,4 sn |
+| 20 Ocak Çarşamba | `gecen-sefer` (taslak hazır) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
+| 21 Ocak Perşembe | `soru-kart` (taslak hazır) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
+| 22 Ocak Cuma | `musteri-karti` (taslak hazır) | Ürün | Müşterinin geçmişi (hizmet, personel, tarih), notu ve paketleri tek kartta (`MusteriKarti`, `MusteriKartiPaketler`); tutar ve Ödemeler sekmesi gösterilmez |
+| 23 Ocak Cumartesi | `sablon-kapali` (taslak hazır) | Şablon | "Bu tarihlerde kapalıyız": kapalı günler, açılış ve mesajlara dönüş satırı boş, bağlantı çıkartması yeri. Gönderi `01`–`03`, hikâye önce `05`, sonra `04` |
+| 24 Ocak Pazar | `bekleme` (taslak hazır) | Yeniden | `bekleme-deneyin`, 13,8 sn; İstatistik değerlendirmesi bugün |
 | 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (aday) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
 | 26 Ocak Salı | `telefondan` | Yeniden | |
 | 27 Ocak Çarşamba | `kapali-gun` (aday) | Tanıdık an | Pazartesi, salon kapalı; telefon gün boyu çalar |
@@ -573,6 +601,8 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak · taslak hazır |
 | `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak · taslak hazır |
 | `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerimiz": günler yazılı, saatlerin yeri ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma saatler) ve 3 sayfalık kullanım gönderisi (ekran görüntüsü al, yazı aracıyla yaz, bağlantı çıkartması koy) | 6 Ocak · taslak hazır |
+| `sablon-kurallar` | Hikâye şablonu | "Randevu kurallarımız": İptal ve erteleme ("En geç … önce haber verin"), Kapora, Geç kalma başlıkları yazılı, kural alanları ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma kurallar, kapora salonun IBAN'ına havale) ve 3 sayfalık kullanım gönderisi; `bilgi-iptal`e gönderme yapar | 16 Ocak · taslak hazır |
+| `sablon-kapali` | Hikâye şablonu | "Bu tarihlerde kapalıyız": Kapalı olduğumuz günler (başlangıç – bitiş), Yeniden açılıyoruz, Mesajlarınıza dönüş başlıkları yazılı, alanlar ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma tarihler) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: İşletme › Çalışma saatleri › "Özel gün ekle" ile randevu bağlantısı o günlere saat vermez | 23 Ocak · taslak hazır |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -709,6 +739,8 @@ Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşt
 | 3 | `gece-mesaj` | 23:40, salon kapalı, mesajlar düşer; sabah aynı kişiler takvimde | Taslak (12,5 sn) |
 | 4 | `fiyat-ne` | Fön çekerken altı "Fiyat ne?" mesajı; her mesajda iş durur, fön üçte birde "Yarıda kaldı": "Her mesaj, yarım kalan bir iş." → "Fiyatlarınız bir yerde yazılı mı?" Fiyat ve cevap yok | Taslak (12,5 sn) |
 | 5 | `son-dakika` | 13:02, boya karıştırılmış, 14:00–16:00 Selin'e ayrılmış; "Çok özür dilerim, bugün gelemeyeceğim." Blok boşalır, "şu an" çizgisi boş iki saatin içinden geçer: "İki saat, boş kaldı." → "Boşalan saati kim duyacak?" Müşteri özür diler, küçümsenmez | Taslak (12,5 sn) |
+| 6 | `yanlis-gun` | Salı 13:05, kapıda Selin: "13:00'te randevum vardı." 13:00'te Ece var; yarının kartı kayarak gelir: Çarşamba 13:00 Selin. "Bugün değil miydi?" → "Randevu yarın, bugün yer yok." → "Tarih müşterinin elinde yazılı mı?" Kimin yanıldığı söylenmez | Taslak (12,5 sn) |
+| 7 | `gecen-sefer` | Koltukta Melis: "Geçen seferki rengin aynısı." Defterde 5 Ekim satırı var, renk yazılmamış; mesajlarda "renk" araması boş; yan koltuktan Buse: "Ben yapmadım, sen yapmıştın." "Geçen seferki gibi olsun." → "Defterde yok, mesajlarda yok." → "Kimse hatırlamıyor." → "Müşterinin rengi nerede yazılı?" Renk numarası yok, müşteri küçümsenmez | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -759,6 +791,28 @@ Siz son dakika iptalinden sonra boş saati nasıl dolduruyorsunuz? Yorumlara yaz
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #iptal #salonhayatı #omvila
 ```
 
+**yanlis-gun**
+```
+Kapı çalar: "13:00'te randevum vardı." Takvime bakarsınız, 13:00'te başka biri var; onun randevusu yarın. Bugün yer yok. Randevunun tarihi müşterinin elinde yazılı olursa bu kapıdaki konuşma hiç yaşanmaz.
+
+Sizin kapınızda kaç kez "bugün değil miydi?" soruldu? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #hatırlatma #omvila
+```
+
+**gecen-sefer**
+```
+"Geçen seferki rengin aynısı." Deftere bakarsınız, tarih var, renk yok. Mesajlarda da yok, yan koltuktaki de hatırlamıyor. Kim yaptı, hangi hizmet, ne zaman: müşterinin geçmişi tek kartta durursa bir sonraki gelişinde aramak gerekmez.
+
+Siz müşterilerinizin rengini nereye yazıyorsunuz? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #saçboyası #randevu #salonhayatı #omvila
+```
+
 **sablon-bos-saat** (gönderi `01`–`03`)
 ```
 Bu hafta boş saatiniz mi var? Hikâyenizde söyleyin. Günleri yazdığımız boş şablon hikâyemizde ve öne çıkanlarda "Şablon" adıyla duruyor: ekran görüntüsünü alın, saatlerinizi yazı aracıyla ekleyin, alttaki alana bağlantı çıkartmasını koyun.
@@ -766,6 +820,42 @@ Bu hafta boş saatiniz mi var? Hikâyenizde söyleyin. Günleri yazdığımız b
 Kaydedin; boş saat kalan her hafta işinize yarar.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #salonyönetimi #omvila
+```
+
+**sablon-kurallar** (gönderi `01`–`03`)
+```
+Kuralınız var mı? Hikâyenizde yazın. İptal ve erteleme, kapora ve geç kalma başlıklarını yazdığımız boş şablon hikâyemizde ve öne çıkanlarda "Şablon" adıyla duruyor: ekran görüntüsünü alın, kuralınızı yazı aracıyla ekleyin, alttaki alana bağlantı çıkartmasını koyun, hikâyeyi öne çıkanlara ekleyin.
+
+Yazılı kural tartışmayı baştan bitirir. Kuralı nasıl yazacağınızı "İptal kuralınızı nasıl yazarsınız" gönderimizde anlattık.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #iptalkuralı #omvila
+```
+
+**sablon-kapali** (gönderi `01`–`03`)
+```
+Tatile mi çıkıyorsunuz, bakımda mı kapalısınız? Önceden söyleyin. Kapalı günleri, açılış gününü ve mesajlara ne zaman döneceğinizi yazdığınız boş şablon hikâyemizde ve öne çıkanlarda "Şablon" adıyla duruyor: ekran görüntüsünü alın, tarihleri yazı aracıyla ekleyin, alttaki alana bağlantı çıkartmasını koyun.
+
+OMVILA kullanıyorsanız aynı günleri Çalışma saatleri › Özel gün ekle ile girin; randevu bağlantınız o günlere saat vermez.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #tatil #omvila
+```
+
+**gece-randevu, yeniden** (19 Ocak)
+```
+Saat gece 23:30, salon kapalı, telefonunuz sessizde. Müşteriniz bağlantınızdan üye olmadan randevu alır; sabah takviminizi açtığınızda randevu orada.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#onlinerandevu #randevu #randevual #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**bekleme, yeniden** (24 Ocak)
+```
+İptal gelen saat boş kalmak zorunda değil. Saat bekleme listesindeki müşteriye teklif edilir, 15 dakika onun için tutulur; kabul ederse randevu takviminizde.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#beklemelistesi #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
@@ -777,6 +867,8 @@ Kaydedin; boş saat kalan her hafta işinize yarar.
 | 1 | `bilgi-kapora` | Gelmeyen müşteriden kapora nasıl istenir: kuralı duyurun, herkesten istemeyin, mesaj şablonu, iade kuralı, takip (8 sayfa) | Taslak |
 | 2 | `bilgi-iptal` | Randevu iptal kuralınızı nasıl yazarsınız: süre, geç iptal, tekrar eden, başka saat önerme, görünür yer (8 sayfa) | Taslak |
 | 3 | `bilgi-baglanti` | Instagram biyografinize randevu bağlantısı: biyografiye ekleme, biyografi cümlesi, hikâyede bağlantı çıkartması, öne çıkanlar, mesaja bağlantıyla cevap (8 sayfa) | Taslak |
+| 4 | `bilgi-hatirlatma` | Hatırlatma mesajını nasıl yazarsınız: iki kez gönderin, gerekeni yazın, değiştirme yolunu ekleyin, kısa ve sıcak tutun; örnek mesajlar (8 sayfa) | Taslak |
+| 5 | `bilgi-gec-kalan` | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısalacaksa kapıda söyleme, haber vereni ayırma, tekrar edene çözüm önerme, kuralı bir kez yazma; örnek mesajlar (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -803,6 +895,73 @@ Müşteri yazmadan önce profilinize bakar. Randevu bağlantısı oradaysa "yer 
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #instagramipuçları #salonyönetimi #omvila
+```
+
+**onay** (15 Ocak)
+```
+Online randevuya geçmek istiyorsunuz ama takvim kontrolünüzden çıkmasın. "Randevular onayımla kesinleşsin" açıkken her talep onayınızı bekler; tek dokunuşla onaylarsınız, müşteriye haber gider.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#onlinerandevu #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #salonsahibi #omvila
+```
+
+**musteri-karti** (22 Ocak)
+```
+"Geçen seferki gibi olsun." Müşteri kartını açın: hangi hizmet, kim yaptı, ne zaman; müşteri eklenirken yazdığınız not, paketi ve kaç kez geldiği aynı kartta.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#müşteriyönetimi #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #salonsahibi #omvila
+```
+
+**bilgi-hatirlatma**
+```
+Unutan müşteri kötü niyetli değildir; hatırlatma ona gelemeyeceğini zamanında söyleme fırsatı verir. Ne zaman gönderilir, içinde ne olur, nasıl yazılır: dört adım ve kopyalayıp kullanabileceğiniz örnek mesajlar sayfalarda.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #hatırlatma #salonyönetimi #omvila
+```
+
+**bilgi-gec-kalan** (18 Ocak)
+```
+Geç kalan müşteriye ne dersiniz? Kızmadan, baştan söylenmiş bir kuralla. Tolerans süresini belirleyin, hizmet kısalacaksa kapıda söyleyin, "yoldayım" diyeni ayırın, tekrar edene sitem değil çözüm önerin. Örnek mesajlar içeride.
+
+Kaydedin; bir sonraki gecikmede lazım olur. Bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #müşteriilişkileri #omvila
+```
+
+### Soru-cevap
+
+Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5): soru (koyu), cevap, "sonra ne olur" (koyu). Cevap ürünün bugünkü gerçeğine dayanır, yeni vaat ve sayı yok; kanal adı (SMS, WhatsApp) gerekmedikçe anılmaz, mağaza uygulamaları (K4) anılmaz. Son sayfa yorumda soru ister: sonraki soru-cevaplar yorumlardan da seçilebilir. PNG'ler `sayfala.mjs` ile (git dışında).
+
+| Sıra | Ad | Soru | Durum |
+|---|---|---|---|
+| 1 | `soru-uygulama` | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıya dokunur, hizmeti ve saati seçer, telefonuna gelen kodu yazar; randevusunu mesajdaki bağlantıdan görür, süre içinde değiştirir ya da iptal eder | Taslak |
+| 2 | `soru-kart` | "Denemek için kart bilgisi gerekiyor mu?" Hayır: telefon numarası, gelen kod, salon kurulumu; kart ve şifre yok. Denemede 14 gün her şey açık, 200 mesaj kontörü hediye. Süre bitince kendiliğinden ücret çekilmez; devam edilmezse 7 gün her şey çalışır, sonra salt okunur, veriler görünür ve dışa aktarılır. Fiyat, plan adı ve ödeme yolu yok | Taslak |
+
+**soru-uygulama**
+```
+"Müşterim uygulama indirmek zorunda mı?" Hayır. Bağlantınıza dokunur, hizmeti ve boş saati seçer, telefonuna gelen kodu yazar; üyelik ve şifre yok. Randevusunu da mesajdaki bağlantıdan görür, değiştirir.
+
+Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #randevu #salonyönetimi #omvila
+```
+
+**soru-kart**
+```
+"Denemek için kart bilgisi gerekiyor mu?" Hayır. Telefon numaranızı yazar, gelen kodu girer, salonunuzu kurarsınız. 14 gün her şey açık, 200 mesaj kontörü hediye. Süre bitince kendiliğinden ücret çekilmez; devam etmezseniz verileriniz görünür kalır, dışa aktarabilirsiniz.
+
+Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #ücretsizdeneme #randevu #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş

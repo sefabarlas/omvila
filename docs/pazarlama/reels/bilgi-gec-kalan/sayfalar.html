@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kaydırmalı · Geç kalan müşteriye ne dersiniz?</title>
+<!-- Bilgi serisinin beşincisi (plan § 5, 18 Ocak 2027): 8 sayfa, 1080×1350. Salon sahibine geç kalan müşteriyle
+     konuşmayı anlatır: tolerans süresi, kısaltılmış hizmet, haber veren müşteri, tekrar eden. OMVILA yalnız 7. sayfada
+     bir cümleyle ("Gelmedi" sayılma süresi NoShowAfterMinutes, Brand ayarı: sureler-ve-ayarlar.md; işaret geri alınır)
+     ve sonda imzada geçer. Durumla dalga geçer, müşteriyle değil. Örnek adlar ve saatler uydurmadır; fiyat yok.
+     PNG: node docs/pazarlama/reels/ortak/sayfala.mjs bilgi-gec-kalan -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--gri-300); color: var(--metin); width: 1080px; }
+  i, b { font-style: normal; }
+  .sayfa { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--zemin); padding: 120px 96px 0; display: flex; flex-direction: column; }
+  .sayfa.koyu { background: var(--zemin-marka); color: var(--metin-ters); }
+
+  .ust { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust .no { color: var(--metin-ikincil); letter-spacing: .02em; }
+  .koyu .ust { color: var(--vurgu); }
+  .koyu .ust .no { color: var(--petrol-200); }
+
+  h1 { margin-top: 70px; font-size: 100px; line-height: 108px; font-weight: 700; letter-spacing: -0.025em; }
+  h2 { margin-top: 64px; font-size: 80px; line-height: 88px; font-weight: 700; letter-spacing: -0.025em; }
+  .adim { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 44px; font-weight: 800; margin-top: 70px; }
+  .adim + h2 { margin-top: 30px; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+  .koyu .vurgu { color: var(--vurgu); }
+  p.govde { margin-top: 40px; font-size: 46px; line-height: 62px; font-weight: 500; color: var(--metin-ikincil); }
+  .koyu p.govde { color: var(--petrol-100); }
+  p.govde b { color: var(--metin); font-weight: 700; }
+
+  .alinti { margin-top: 50px; padding: 44px 50px; border-radius: 36px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 46px; line-height: 64px; font-weight: 600; }
+  .alinti small { display: block; margin-bottom: 18px; font-size: 28px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-ikincil); }
+  .mesaj { margin-top: 44px; padding: 40px 46px; border-radius: 44px 44px 44px 12px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 42px; line-height: 60px; font-weight: 500; }
+  .ipucu { margin-top: 34px; display: flex; gap: 18px; align-items: center; font-size: 34px; font-weight: 600; color: var(--metin-ikincil); }
+  .ipucu svg { width: 46px; height: 46px; flex: none; fill: none; stroke: var(--marka); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .alt { position: absolute; left: 96px; right: 96px; bottom: 90px; display: flex; justify-content: space-between; align-items: center; }
+  .alt img { height: 44px; display: block; }
+  .kaydir { display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; color: var(--petrol-100); }
+  .kaydir svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .alt .ad { font-size: 30px; font-weight: 700; color: var(--metin-ikincil); }
+
+  .serit { display: flex; gap: 14px; margin-top: 70px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+
+  .zaman { margin-top: 44px; display: flex; gap: 28px; }
+  .zaman div { flex: 1; padding: 34px 36px; border-radius: 32px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); }
+  .zaman b { display: block; font-size: 52px; font-weight: 800; color: var(--blok-vurgu); }
+  .zaman span { display: block; margin-top: 10px; font-size: 36px; line-height: 48px; font-weight: 600; color: var(--metin-ikincil); }
+  .yok { margin-top: 30px; font-size: 34px; font-weight: 600; color: var(--metin-ikincil); }
+  .liste { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .liste span { padding: 14px 26px; border-radius: 999px; background: var(--zemin-marka-yumusak); color: var(--metin-marka); font-size: 32px; font-weight: 700; }
+  .ters { margin-top: 30px; display: flex; flex-direction: column; gap: 18px; }
+  .ters div { display: flex; gap: 20px; align-items: center; font-size: 38px; font-weight: 600; }
+  .ters i { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: var(--metin-ters); }
+  .ters .h i { background: var(--blok-vurgu); }
+  .ters .e i { background: var(--marka); }
+  .ters .h span { color: var(--metin-ikincil); text-decoration: line-through; text-decoration-thickness: 3px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Kapak -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">1 / 8</span></div>
+  <h1 style="margin-top:140px">Geç kalan müşteriye <span class="vurgu">ne dersiniz?</span></h1>
+  <p class="govde" style="margin-top:56px">Kızmadan, baştan söylenmiş bir kuralla.</p>
+  <div class="serit"><span class="on"></span><span></span><span class="on"></span><span class="vu"></span><span class="on"></span></div>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">Kaydırın<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</section>
+
+<!-- 2 -->
+<section class="sayfa">
+  <div class="ust"><span>Önce şunu bilin</span><span class="no">2 / 8</span></div>
+  <h2>Geç kalan, sonraki müşterinin saatinden yer.</h2>
+  <h2 style="margin-top:10px" class="marka">Kural yoksa her gecikme sabrınıza kalır.</h2>
+  <p class="govde">Bir gün idare edersiniz, ertesi gün kızarsınız. <b>Herkese aynı kural</b> ikisinden de iyidir.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 3 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">3 / 8</span></div>
+  <span class="adim">1</span>
+  <h2>Tolerans süresini belirleyin.</h2>
+  <div class="zaman">
+    <div><b>Süre içinde</b><span>Hizmet tam yapılır, kimse bir şey söylemez.</span></div>
+    <div><b>Süre aşılınca</b><span>Hizmet kısalır ya da yeni saat verilir.</span></div>
+  </div>
+  <p class="yok">Süreyi hizmete göre seçin: kısa hizmette tolerans da kısa olur.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 4 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">4 / 8</span></div>
+  <span class="adim">2</span>
+  <h2>Kısalacaksa kapıda söyleyin.</h2>
+  <p class="govde">Müşteri bunu işlem bitince değil, <b>koltuğa oturmadan</b> duymalı.</p>
+  <div class="mesaj">Selin Hanım, sonraki randevuyu bekletmemek için bugün fönü kısa tutacağız. Boyayı tam yapmak isterseniz size yeni saat verelim.</div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 5 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">5 / 8</span></div>
+  <span class="adim">3</span>
+  <h2>Haber veren müşteriyi ayırın.</h2>
+  <p class="govde">"Yoldayım" diyen size zaman kazandırır. Cevabınız kuralı da hatırlatsın.</p>
+  <div class="mesaj">Haber verdiğiniz için teşekkür ederiz. 14:15'e kadar gelirseniz işleminizi tam yaparız; daha geç olursa size yeni saat verelim.</div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 6 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">6 / 8</span></div>
+  <span class="adim">4</span>
+  <h2>Tekrar edene sakin ve net olun.</h2>
+  <p class="govde">Sitem değil, çözüm önerin.</p>
+  <div class="ters">
+    <div class="h"><i>×</i><span>YİNE Mİ GEÇ KALDINIZ?</span></div>
+    <div class="e"><i>✓</i><span>Size günün ilk saatini verelim mi?</span></div>
+  </div>
+  <p class="govde" style="margin-top:56px">Günün ilk saatinde arkada bekleyen olmaz; gecikme <b>kimsenin gününü bozmaz</b>.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 7 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">7 / 8</span></div>
+  <h2>Kuralı bir kez yazın.</h2>
+  <p class="govde">Geç kalma kuralınızı biyografinize ve randevu onay mesajınıza yazın. <b>Kapıda ilk kez duyulan kural tartışma çıkarır.</b></p>
+  <p class="govde">OMVILA'da "Gelmedi" sayılma süresini siz belirlersiniz. Müşteri bu süre içinde gelmezse randevu Gelmedi olur; geç geldiyse işareti geri alırsınız.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 8 · Son -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">8 / 8</span></div>
+  <h1 style="margin-top:160px">Kaydedin.</h1>
+  <h1 style="margin-top:0" class="vurgu">Bir sonraki gecikmede lazım olur.</h1>
+  <p class="govde" style="margin-top:60px">Bir salon sahibi arkadaşınıza da gönderin.</p>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">omvila.com.tr</span></div>
+</section>
+
+</body>
+</html>

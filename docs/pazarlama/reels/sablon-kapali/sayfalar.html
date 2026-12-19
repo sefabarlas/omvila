@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hikâye şablonu · Bu tarihlerde kapalıyız</title>
+<!-- 23 Ocak 2027 (plan § 5). Salonların kendi hikâyesinde paylaşacağı 9:16 şablon: kapalı günler (başlangıç ve bitiş),
+     yeniden açılış ve mesajlara dönüş satırı boş; salon yazı aracıyla doldurur, alttaki alana bağlantı çıkartmasını koyar. Gönderide OMVILA
+     tek cümleyle anılır: İşletme › Çalışma saatleri › "Özel gün ekle" (WorkingHoursOverride); rezervasyon sayfası kapalı
+     güne saat vermez (dilim-02 KK16). Doldurulmuş örnekteki tarihler uydurmadır. Hikâyede üstten 220, alttan 380 px boş.
+     Sayfalar: 01–03 gönderi (4:5): kapak, nasıl kullanılır, kapanış. 04 boş şablon (9:16; OMVILA hikâyesinde paylaşılır,
+     öne çıkan "Şablon"da kalır). 05 doldurulmuş örnek (9:16).
+     PNG: node docs/pazarlama/reels/ortak/sayfala.mjs sablon-kapali -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--gri-300); color: var(--metin); width: 1080px; }
+  i, b { font-style: normal; }
+  .sayfa { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--zemin); padding: 120px 96px 0; display: flex; flex-direction: column; }
+  .sayfa.koyu { background: var(--zemin-marka); color: var(--metin-ters); }
+  .sayfa.hikaye { height: 1920px; padding: 0; }
+
+  /* Şablon: 1080×1920 tasarlanır; gönderide küçültülür */
+  .sablon { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--zemin); color: var(--metin); transform-origin: left top; }
+  .s-ust { position: absolute; left: 96px; top: 260px; font-size: 36px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .s-baslik { position: absolute; left: 96px; top: 320px; font-size: 150px; line-height: 150px; font-weight: 800; letter-spacing: -0.035em; }
+  .s-baslik span { color: var(--blok-vurgu); }
+  .kurallar { position: absolute; left: 96px; right: 96px; top: 690px; display: flex; flex-direction: column; gap: 34px; }
+  .kural { display: flex; gap: 30px; align-items: flex-start; padding-bottom: 34px; border-bottom: 3px solid var(--cizgi); }
+  .kural:last-child { border-bottom: 0; padding-bottom: 0; }
+  .kural > div { flex: 1; }
+  .kural .no { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 38px; font-weight: 800; }
+  .kural h3 { font-size: 50px; line-height: 72px; font-weight: 800; letter-spacing: -0.015em; }
+  .cumle { margin-top: 10px; font-size: 40px; line-height: 64px; font-weight: 600; color: var(--metin-ikincil); }
+  .cumle .kisa { display: inline-block; vertical-align: middle; width: 300px; height: 60px; border-radius: 14px; border: 3px dashed var(--cizgi-guclu); }
+  .kural .uzun { display: block; margin-top: 14px; height: 90px; border-radius: 16px; border: 3px dashed var(--cizgi-guclu); }
+  .kural .yazi { font-size: 44px; line-height: 58px; font-weight: 800; color: var(--marka); }
+  .kural > div > .yazi { display: block; margin-top: 8px; }
+  .s-alt { position: absolute; left: 96px; right: 96px; top: 1400px; }
+  .s-alt p { font-size: 38px; font-weight: 600; color: var(--metin-ikincil); }
+  .bos-alan { margin-top: 24px; height: 100px; width: 420px; border-radius: 22px; border: 3px dashed var(--cizgi); }
+  .cikartma { margin-top: 24px; display: inline-flex; align-items: center; gap: 14px; padding: 24px 36px; border-radius: 22px; background: var(--zemin-yukseltilmis); color: var(--marka); font-size: 42px; font-weight: 800; box-shadow: 0 10px 30px rgb(0 0 0 / .12); transform: rotate(-2deg); }
+  .cikartma svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .s-imza { position: absolute; right: 96px; top: 1438px; opacity: .55; }
+  .s-imza img { height: 30px; display: block; }
+
+  /* Gönderi sayfaları */
+  .ust { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust .no { color: var(--metin-ikincil); letter-spacing: .02em; }
+  .koyu .ust { color: var(--vurgu); }
+  .koyu .ust .no { color: var(--petrol-200); }
+  h1 { margin-top: 70px; font-size: 92px; line-height: 100px; font-weight: 700; letter-spacing: -0.025em; }
+  h2 { margin-top: 60px; font-size: 76px; line-height: 84px; font-weight: 700; letter-spacing: -0.025em; }
+  .vurgu { color: var(--blok-vurgu); }
+  .koyu .vurgu { color: var(--vurgu); }
+  p.govde { margin-top: 36px; font-size: 44px; line-height: 60px; font-weight: 500; color: var(--metin-ikincil); }
+  .koyu p.govde { color: var(--petrol-100); }
+  .kucuk { position: absolute; width: 1080px; height: 1920px; transform: scale(.36); transform-origin: left top; border-radius: 60px; overflow: hidden; box-shadow: 0 60px 120px rgb(0 0 0 / .35); }
+  .kucuk .sablon { position: static; }
+  .adimlar { margin-top: 50px; display: flex; flex-direction: column; gap: 34px; }
+  .adimlar div { display: flex; gap: 28px; align-items: flex-start; font-size: 42px; line-height: 56px; font-weight: 500; color: var(--metin-ikincil); }
+  .adimlar div b { color: var(--metin); font-weight: 700; }
+  .adimlar span { flex: none; display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 38px; font-weight: 800; }
+  .alt { position: absolute; left: 96px; right: 96px; bottom: 90px; display: flex; justify-content: space-between; align-items: center; }
+  .alt img { height: 44px; display: block; }
+  .kaydir { display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; color: var(--petrol-100); }
+  .kaydir svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .alt .ad { font-size: 30px; font-weight: 700; color: var(--metin-ikincil); }
+  .tire { display: inline-block; margin: 0 18px; font-size: 50px; font-weight: 800; color: var(--metin-ikincil); vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- 01 · Gönderi kapağı -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Hazır şablon</span><span class="no">1 / 3</span></div>
+  <h1 style="margin-top:60px">Kapalı mısınız? <span class="vurgu">Önceden söyleyin.</span></h1>
+  <div class="kucuk" style="left:590px; top:560px; transform: scale(.31) rotate(4deg)"><div class="sablon">
+    <div class="s-ust">Duyuru</div>
+    <div class="s-baslik">Bu tarihlerde<br><span>kapalıyız</span></div>
+    <div class="kurallar"><div class="kural"><span class="no">1</span><div><h3>Kapalı olduğumuz günler</h3><p class="cumle"><b class="yazi">1 Şubat</b><span class="tire">–</span><b class="yazi">3 Şubat</b></p></div></div><div class="kural"><span class="no">2</span><div><h3>Yeniden açılıyoruz</h3><b class="yazi">4 Şubat Perşembe, 10:00</b></div></div><div class="kural"><span class="no">3</span><div><h3>Mesajlarınıza dönüş</h3><b class="yazi">Açılış günü, gelen sırayla</b></div></div></div>
+    <div class="s-alt"><p>Açılıştan sonrası için randevu bağlantıda.</p><div class="cikartma"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>RANDEVU AL</div></div>
+    <div class="s-imza"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></div>
+  </div></div>
+  <p class="govde" style="max-width:440px; margin-top:80px">Başlıklar yazılı, tarihleri siz eklersiniz.</p>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">Kaydırın<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</section>
+
+<!-- 02 · Nasıl kullanılır -->
+<section class="sayfa">
+  <div class="ust"><span>Nasıl kullanılır</span><span class="no">2 / 3</span></div>
+  <h2>Üç adımda hikâyenizde.</h2>
+  <div class="adimlar">
+    <div><span>1</span><p>Hikâyemizdeki boş şablonun <b>ekran görüntüsünü alın</b>. Öne çıkanlarda "Şablon" adıyla duruyor.</p></div>
+    <div><span>2</span><p>Kapalı olduğunuz günleri ve <b>açılış gününü</b> yazı aracıyla yazın.</p></div>
+    <div><span>3</span><p>Alttaki boş alana <b>bağlantı çıkartmasını</b> koyun; müşteri açılıştan sonrası için yerini ayırsın.</p></div>
+  </div>
+  <p class="govde" style="margin-top:56px">OMVILA'da aynı günleri Çalışma saatleri › <b style="color:var(--metin)">Özel gün ekle</b> ile girin; randevu bağlantınız o günlere saat vermez.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 03 · Kapanış -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Hazır şablon</span><span class="no">3 / 3</span></div>
+  <h1 style="margin-top:160px">Kapalı kapıya</h1>
+  <h1 style="margin-top:0" class="vurgu">kimse gelmesin.</h1>
+  <p class="govde" style="margin-top:60px">Kaydedin; tatilden önce lazım olur.</p>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">omvila.com.tr</span></div>
+</section>
+
+<!-- 04 · Boş şablon (hikâye) -->
+<section class="sayfa hikaye">
+  <div class="sablon">
+    <div class="s-ust">Duyuru</div>
+    <div class="s-baslik">Bu tarihlerde<br><span>kapalıyız</span></div>
+    <div class="kurallar"><div class="kural"><span class="no">1</span><div><h3>Kapalı olduğumuz günler</h3><p class="cumle"><i class="kisa"></i><span class="tire">–</span><i class="kisa"></i></p></div></div><div class="kural"><span class="no">2</span><div><h3>Yeniden açılıyoruz</h3><i class="uzun"></i></div></div><div class="kural"><span class="no">3</span><div><h3>Mesajlarınıza dönüş</h3><i class="uzun"></i></div></div></div>
+    <div class="s-alt"><p>Açılıştan sonrası için randevu bağlantıda.</p><div class="bos-alan"></div></div>
+    <div class="s-imza"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></div>
+  </div>
+</section>
+
+<!-- 05 · Doldurulmuş örnek (hikâye) -->
+<section class="sayfa hikaye">
+  <div class="sablon">
+    <div class="s-ust">Duyuru</div>
+    <div class="s-baslik">Bu tarihlerde<br><span>kapalıyız</span></div>
+    <div class="kurallar"><div class="kural"><span class="no">1</span><div><h3>Kapalı olduğumuz günler</h3><p class="cumle"><b class="yazi">1 Şubat</b><span class="tire">–</span><b class="yazi">3 Şubat</b></p></div></div><div class="kural"><span class="no">2</span><div><h3>Yeniden açılıyoruz</h3><b class="yazi">4 Şubat Perşembe, 10:00</b></div></div><div class="kural"><span class="no">3</span><div><h3>Mesajlarınıza dönüş</h3><b class="yazi">Açılış günü, gelen sırayla</b></div></div></div>
+    <div class="s-alt"><p>Açılıştan sonrası için randevu bağlantıda.</p><div class="cikartma"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>RANDEVU AL</div></div>
+    <div class="s-imza"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA"></div>
+  </div>
+</section>
+
+</body>
+</html>
