@@ -680,7 +680,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 14 Şubat Pazar | `sadakat` (taslak hazır) | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz"; `sadakat-deneyin`, 14,6 sn |
 | 15 Şubat Pazartesi | `bilgi-bos-saat` (taslak hazır) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
 | 16 Şubat Salı | 1. en iyi video | Yeniden | 24 Ocak istatistiğine göre, farklı açılış başlığıyla |
-| 17 Şubat Çarşamba | `sesli-mesaj` (yeni) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
+| 17 Şubat Çarşamba | `sesli-mesaj` (taslak hazır) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
 | 18 Şubat Perşembe | `soru-kontor` (yeni) | Soru-cevap | "Mesaj kontörü bitince ne olur?" SMS gönderilmez, uygulama bildirimi sürer, sahibe e-posta gider; kontör paketi alınır (`owner.credits_exhausted`). Tutar yok |
 | 19 Şubat Cuma | `surukle` (yeni) | Ürün | Randevu takvimde sürüklenip başka saate ya da personele taşınır; dolu yere bırakılamaz, müşteriye haber gider (Dilim 2 KK12) |
 | 20 Şubat Cumartesi | `sablon-yorum` (yeni) | Şablon | Müşteri yorumu kartı: alıntı alanı boş, ad yerine baş harf |
@@ -826,6 +826,7 @@ Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşt
 | 8 | `kapali-gun` | Pazartesi, "Salon kapalı": 09:12'den 21:30'a cevapsız aramalar ve "Bugün açık mısınız?", "Kaçta açıyorsunuz?", "Hâlâ kapalı mısınız?" mesajları düşer. "Pazartesi. Salon kapalı." → "Telefon susmuyor." → "İzin günü, izin değil." → "Kapalı gününüz nerede yazılı?" Soran müşteri küçümsenmez | Taslak (12,5 sn) |
 | 9 | `iki-ayse` | Salı 13:00, kapı zili: "Kapıda: Ayşe Hanım." Defterde bugün iki Ayşe, 11:00 Boya ve 15:00 Fön; soyadı ve numara yok. İki satır işaretlenir, notlar düşer: "2 saat geç?", "2 saat erken?" "Ayşe Hanım geldi." → "Hangi Ayşe?" → "Biri geç mi, biri erken mi?" → "Defterinizde soyadı var mı?" Kimin yanıldığı söylenmez | Taslak (12,5 sn) |
 | 10 | `not-kagidi` | Aynanın kenarı randevu notlarıyla dolu: "Ayşe H. 3'te", "Cuma 11 Melis", "Seda pzt?", "Seda salı 4", "Ece perşembe?". "Ece" notu kopup düşer: "Biri düştü. Ne yazıyordu?" Seda'nın iki notuna soru işareti: "Seda pazartesi mi, salı mı?" → "Hangi not güncel?" Çözüm ve ürün ekranı yok, OMVILA yalnız imzada | Taslak (12,5 sn) |
+| 11 | `sesli-mesaj` | "Elleriniz boyada, sesli mesaj geldi." Nur Hanım'dan 1:47'lik sesli mesaj; dinlemeye başlanır, konuşma parçaları düşer ("Merhaba, kusura bakmayın…", "Hani geçen sefer konuşmuştuk ya…", "Neyse, onu sonra anlatırım…"): "Bir dakika kırk yedi saniye." İleri sarılır, son parça işaretlenir: "Perşembe 4 olur mu?" → "İşe yarayan cümle en sonda." → "Bugün kaç tane dinlediniz?" Mesajlaşma ekranı genel çizim, uygulama adı ve logosu yok; OMVILA yalnız imzada | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -929,6 +930,17 @@ Sizin aynanızda kaç not var? Yorumlara yazın.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #notkağıdı #omvila
+```
+
+**sesli-mesaj** (17 Şubat)
+```
+Elleriniz boyada, telefona bir dakika kırk yedi saniyelik sesli mesaj geliyor. Selam, özür, araya giren konular; işe yarayan tek cümle en sonda: "Perşembe 4 olur mu?" Müşteri boş saati kendisi görüp seçebilseydi bu mesaj hiç gelmezdi.
+
+Bugün kaç tane dinlediniz? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #seslimesaj #omvila
 ```
 
 **sablon-bos-saat** (gönderi `01`–`03`)
