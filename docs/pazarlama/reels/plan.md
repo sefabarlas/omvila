@@ -612,7 +612,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 3 Şubat Çarşamba | `iki-ayse` (taslak hazır) | Tanıdık an | "Ayşe Hanım geldi." Hangi Ayşe? Aynı gün iki Ayşe, defterde soyadı yok |
 | 4 Şubat Perşembe | `soru-iptal` (taslak hazır) | Soru-cevap | "Müşteri iptal için beni aramak zorunda mı?" Hayır: randevu mesajındaki bağlantıdan üye olmadan iptal eder ya da saatini değiştirir. `soru-personel` yerine (o soruyu 29 Ocak `personel` cevapladı) |
 | 5 Şubat Cuma | `ozel-gun` (taslak hazır) | Ürün | Kapalı gün ve özel saat: o gün online randevuya kapanır (`OzelGunEkle`, `OzelGunEkleOzelSaat`) |
-| 6 Şubat Cumartesi | `sablon-hediye-ceki` (aday) | Şablon | "Sevgililer Günü'ne hediye çeki salonumuzda": salon adı ve hizmet satırları boş |
+| 6 Şubat Cumartesi | `sablon-hediye-ceki` (taslak hazır) | Şablon | "Sevgililer Günü'ne hediye çeki salonumuzda": salon adı ve hizmet satırları boş |
 | 7 Şubat Pazar | `hediye-ceki` | Yeniden | Sevgililer Günü haftası |
 
 Yeniden kurulacaklar sırası: `kapora`, `hatirlatma`, `gece-randevu`, `bekleme`, `telefondan`, `tekrar-randevu`, `daginik-gun`, `hediye-ceki`. 24 Ocak'tan sonra en iyi izlenen üç video, farklı açılış başlığıyla bu sıraya eklenebilir. `sadakat` ve `urun-stok` 8 Şubat sonrasına kalır.
@@ -632,6 +632,7 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `sablon-kurallar` | Hikâye şablonu | "Randevu kurallarımız": İptal ve erteleme ("En geç … önce haber verin"), Kapora, Geç kalma başlıkları yazılı, kural alanları ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma kurallar, kapora salonun IBAN'ına havale) ve 3 sayfalık kullanım gönderisi; `bilgi-iptal`e gönderme yapar | 16 Ocak · taslak hazır |
 | `sablon-kapali` | Hikâye şablonu | "Bu tarihlerde kapalıyız": Kapalı olduğumuz günler (başlangıç – bitiş), Yeniden açılıyoruz, Mesajlarınıza dönüş başlıkları yazılı, alanlar ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma tarihler) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: İşletme › Çalışma saatleri › "Özel gün ekle" ile randevu bağlantısı o günlere saat vermez | 23 Ocak · taslak hazır |
 | `sablon-ekibimiz` | Hikâye şablonu | "Ekibimizle tanışın": dört kişilik ızgara; fotoğraf dairesi, ad ve uzmanlık satırı boş, altta "Kiminle isterseniz, bağlantıdan seçin." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (fotoğraf yerine baş harfler, demo verisindeki uydurma adlar) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri bağlantıdan kiminle olacağını seçer ya da "Fark etmez" der | 30 Ocak · taslak hazır |
+| `sablon-hediye-ceki` | Hikâye şablonu | "Hediye çeki salonumuzda" (üstte "14 Şubat"): çek kartında salon adı ve hediye edilebilecek üç hizmet satırı boş, altta "Salona uğrayın, kartı birlikte hazırlayalım." ve konum çıkartmasının yeri (çek yalnız salonda satılır, bağlantı çıkartması önerilmez); köşede küçük OMVILA imzası. Tutar, geçerlilik ve iade yok (H-06). Doldurulmuş örnek (Kuaför Defne; Fön, Kesim ve fön, Boya ve bakım) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: çek Kasa › Hediye çekleri'nden satılır, kodu salon verir | 6 Şubat · taslak hazır |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -1109,6 +1110,15 @@ Müşteri koltuğa oturmadan sizi tanısın. Hikâyemizdeki boş şablonun ekran
 Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; ekibe yeni biri katılınca yeniden paylaşın.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #ekibimiz #hikâyeşablonu #instagramhikâye #omvila
+```
+
+**sablon-hediye-ceki** (gönderi, 6 Şubat)
+```
+14 Şubat'a hazır şablon. Hikâyemizdeki boş şablonun ekran görüntüsünü alın, salonunuzun adını ve hediye edilebilecek hizmetleri yazı aracıyla yazın, alttaki alana konum çıkartmasını koyun. OMVILA'da çeki Kasa › Hediye çekleri'nden satarsınız; kodu müşterinize siz verirsiniz.
+
+Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; 14 Şubat'a kadar birkaç kez paylaşın. Nasıl satılır: 1 Şubat'taki gönderimiz.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #hediyeçeki #sevgililergünü #hikâyeşablonu #omvila
 ```
 
 **soru-veri**
