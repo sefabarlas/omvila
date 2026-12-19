@@ -352,7 +352,7 @@ Notlar:
 
 ## 5. Yayın
 
-- **Sıklık:** 20 Aralık 2026'dan 10 Ocak 2027'ye kadar her gün bir içerik (§ 5 takvimleri); türler sırayla değişir. Sonrası o hafta yeniden planlanır. Seri bitince en iyi izlenen üçü farklı açılış cümlesiyle yeniden kurulur.
+- **Sıklık:** 20 Aralık 2026'dan başlayarak her gün bir içerik (§ 5 takvimleri); türler sırayla değişir. 11 Ocak'tan sonra haftalık düzen: bilgi, yeniden, tanıdık an, soru-cevap, ürün, şablon, yeniden (§ 5, 11 Ocak – 7 Şubat takvimi). Seri bitince en iyi izlenen üçü farklı açılış cümlesiyle yeniden kurulur.
 - **Kapak:** sahne 1'in başlığı tam göründüğü kare (yaklaşık 2. saniye).
 - **Açıklama:** iki cümle (dert ve çözüm) + "14 gün ücretsiz deneyin: omvila.com.tr". Emoji yok.
 - **Etiketler:** #kuaför #berber #güzelliksalonu #spa #diyetisyen #randevu #onlinerandevu #salonyönetimi (her videoda en fazla 8).
@@ -508,7 +508,60 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 | 9 Ocak Cumartesi | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
 | 10 Ocak Pazar | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
 
-11 Ocak'tan sonrası: hazır ürün videosu kalmaz. Yeni seri o hafta planlanır (kurucu videoları, ilk salonların izinli hikâyeleri, yeni bilgi ve tanıdık an içerikleri); ilk hafta en iyi izlenen üç video farklı açılış cümlesiyle yeniden kurulabilir (§ 5).
+11 Ocak'tan sonrası aşağıdaki haftalık düzenle sürer.
+
+### 11 Ocak – 7 Şubat 2027 takvimi
+
+11 Ocak'ta hazır ürün videosu kalmaz. Her gün bir içerik sürer; yük haftalık bir düzene bağlanır, aynı türden iki içerik art arda gelmez:
+
+| Gün | Tür | Ne |
+|---|---|---|
+| Pazartesi | Bilgi | Kaydırmalı "Salon notları": ürünü anlatmaz, kaydedilmek için |
+| Salı | Yeniden | Açılıştan önce "Yakında" ile biten bir video, kapanışı "On dört gün ücretsiz deneyin" ile (§ 0: yalnız kapanış sahnesi ve son cümle değişir; seslendirmedeki son cümle `deneme`deki kayıttan alınır, yeni seslendirme gerekmez) |
+| Çarşamba | Tanıdık an | Seslendirmesiz, 12,5 sn; § 5 Tanıdık an kuralları |
+| Perşembe | Soru-cevap | Salon sahibinin sorduğu tek soru, 2–3 sayfalık kaydırmalı; cevap ürün gerçeğine dayanır, yeni vaat yok |
+| Cuma | Ürün | Henüz anlatılmamış bir özellik, § 1 kalıbıyla (seslendirmeli, gerçek ekran) |
+| Cumartesi | Şablon | Salonun kendi hikâyesinde kullanacağı 9:16 şablon ve kısa kullanım gönderisi (`sablon-bos-saat` gibi) |
+| Pazar | Yeniden | Salı ile aynı |
+
+İlk iki hafta kesin; 3. ve 4. hafta adaydır. 24 Ocak'ta İstatistikler'e bakılır: en çok izlenen ve kaydedilen türler, takipçilerin en aktif saati. Buna göre 3–4. hafta değişebilir ve günlük paylaşım saati sabitlenir. `kurucu` videosu ve hikâye anketleri (§ 0) hazır olduklarında bir Cumartesi ya da Pazar yerine girer.
+
+Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama bildirimiyle gider (`bildirimler.md`, `review.invite`); mağaza uygulamaları yayında değilken (K4) değerlendirme videosu yapılmaz. Google Takvim aktarımı gerçek OAuth istemcisi gelene kadar (K7) anılmaz.
+
+| Gün | İçerik | Tür | Ne |
+|---|---|---|---|
+| 11 Ocak Pazartesi | `bilgi-hatirlatma` (yeni) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
+| 12 Ocak Salı | `kapora` | Yeniden | |
+| 13 Ocak Çarşamba | `yanlis-gun` (yeni) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
+| 14 Ocak Perşembe | `soru-uygulama` (yeni) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
+| 15 Ocak Cuma | `onay` (yeni) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
+| 16 Ocak Cumartesi | `sablon-kurallar` (yeni) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
+| 17 Ocak Pazar | `hatirlatma` | Yeniden | |
+| 18 Ocak Pazartesi | `bilgi-gec-kalan` (yeni) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
+| 19 Ocak Salı | `gece-randevu` | Yeniden | |
+| 20 Ocak Çarşamba | `gecen-sefer` (yeni) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
+| 21 Ocak Perşembe | `soru-kart` (yeni) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
+| 22 Ocak Cuma | `musteri-karti` (yeni) | Ürün | Müşterinin geçmişi, notları, ödemeleri, paketleri tek kartta; "2 kez gelmedi" uyarısı (`MusteriKarti` ve sekmeleri) |
+| 23 Ocak Cumartesi | `sablon-kapali` (yeni) | Şablon | "Bu tarihlerde kapalıyız": tarih ve açılış satırı boş, bağlantı çıkartması yeri |
+| 24 Ocak Pazar | `bekleme` | Yeniden | İstatistik değerlendirmesi bugün |
+| 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (aday) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
+| 26 Ocak Salı | `telefondan` | Yeniden | |
+| 27 Ocak Çarşamba | `kapali-gun` (aday) | Tanıdık an | Pazartesi, salon kapalı; telefon gün boyu çalar |
+| 28 Ocak Perşembe | `soru-veri` (aday) | Soru-cevap | "Müşteri listem kimde kalır?" Sizde; CSV ile dışa aktarılır, OMVILA başka markaya göstermez |
+| 29 Ocak Cuma | `personel` (aday) | Ürün | Personel kendi takvimini görür, yetkileri siz verirsiniz, müşteri numarası personelde maskelidir (`PersonelYetkileri`, `PersonelRol`) |
+| 30 Ocak Cumartesi | `sablon-ekibimiz` (aday) | Şablon | "Ekibimizle tanışın": fotoğraf ve unvan alanları boş |
+| 31 Ocak Pazar | `tekrar-randevu` | Yeniden | |
+| 1 Şubat Pazartesi | `bilgi-hediye-ceki` (aday) | Bilgi | Sevgililer Günü'ne iki hafta: salonda hediye çeki nasıl satılır (geçerlilik, iade ve süresi dolan bakiye anılmaz, H-06) |
+| 2 Şubat Salı | `daginik-gun` | Yeniden | |
+| 3 Şubat Çarşamba | `iki-ayse` (aday) | Tanıdık an | "Ayşe Hanım geldi." Hangi Ayşe? Aynı gün iki Ayşe, defterde soyadı yok |
+| 4 Şubat Perşembe | `soru-personel` (aday) | Soru-cevap | "Personel müşterilerin numarasını görür mü?" Personel rolünde numara maskelidir |
+| 5 Şubat Cuma | `ozel-gun` (aday) | Ürün | Kapalı gün ve özel saat: o gün online randevuya kapanır (`OzelGunEkle`, `OzelGunEkleOzelSaat`) |
+| 6 Şubat Cumartesi | `sablon-hediye-ceki` (aday) | Şablon | "Sevgililer Günü'ne hediye çeki salonumuzda": salon adı ve hizmet satırları boş |
+| 7 Şubat Pazar | `hediye-ceki` | Yeniden | Sevgililer Günü haftası |
+
+Yeniden kurulacaklar sırası: `kapora`, `hatirlatma`, `gece-randevu`, `bekleme`, `telefondan`, `tekrar-randevu`, `daginik-gun`, `hediye-ceki`. 24 Ocak'tan sonra en iyi izlenen üç video, farklı açılış başlığıyla bu sıraya eklenebilir. `sadakat` ve `urun-stok` 8 Şubat sonrasına kalır.
+
+Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları gerçek ekran istediği için diğerlerinden iki gün önce başlanır.
 
 #### Hazırlanacaklar
 
