@@ -28,10 +28,17 @@ final FutureProvider<String?> profileNameProvider =
 /// sürüm taşımazsa yapılandırmadaki yedek.
 final FutureProviderFamily<String, String> salonPrivacyNoticeVersionProvider =
     FutureProvider.autoDispose.family<String, String>((ref, brandSlug) async {
-      final brand = await ref.watch(bookingRepositoryProvider).brand(brandSlug);
+      final brand = await ref.watch(salonKartiProvider(brandSlug).future);
       return brand.privacyNoticeVersion ??
           ref.read(configProvider).privacyNoticeVersion;
     });
+
+/// Salon kartı (publicGetBrand): aydınlatma sürümü ve salonun etkin mesaj
+/// kanalları (salonun WhatsApp anahtarı dahil; H-07 K3).
+final FutureProviderFamily<PublicBrand, String> salonKartiProvider =
+    FutureProvider.autoDispose.family<PublicBrand, String>(
+      (ref, brandSlug) => ref.watch(bookingRepositoryProvider).brand(brandSlug),
+    );
 
 /// "Fön paketi" → "Fön paketinizden düşülsün".
 String paketDusulsun(String packageName) {
@@ -58,6 +65,10 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
   DateTime? _keySlot;
   bool _sending = false;
   ApiProblem? _error;
+
+  /// "SMS ile al" / "WhatsApp ile al" seçimi; null = seçilmedi, istekte kanal
+  /// gönderilmez (İzinlerim'deki tercih korunur).
+  MessageChannel? _channel;
 
   @override
   void dispose() {
@@ -107,6 +118,7 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
               // (SalonAydinlatmaSatiri).
               privacyNoticeAcknowledged: true,
               privacyNoticeVersion: noticeVersion,
+              messageChannel: _channel,
             ),
             idempotencyKey: _key,
           );
@@ -176,17 +188,15 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
                   spacing: OmvilaBosluk.bosluk1,
                   children: [
                     // WhatsApp mesajı OMVILA numarasından gelir; kimin adına
-                    // gittiği önceden söylenir (T-176 (8)).
-                    if (ref.watch(kanallarProvider) case final k?
-                        when k.whatsAppEnabled)
-                      Text(
-                        'Randevu mesajları ${draft.brandName} adına '
-                        'bildirimle veya ${k.via} gelir.',
-                        textAlign: TextAlign.center,
-                        style: OmvilaYazi.aciklama.copyWith(
-                          color: context.omvilaRenkler.metinIkincil,
-                        ),
-                      ),
+                    // gittiği önceden söylenir (T-176 (8)). İki kanal da
+                    // açıksa "SMS ile al" (KARAR-GUNLUGU K3).
+                    if (ref
+                                .watch(salonKartiProvider(draft.brandSlug))
+                                .value
+                                ?.messageChannels ??
+                            ref.watch(kanallarProvider)
+                        case final k? when k.whatsAppEnabled)
+                      _channelLine(context, draft, k),
                     SalonAydinlatmaSatiri(
                       brandSlug: draft.brandSlug,
                       brandName: draft.brandName,
@@ -197,6 +207,67 @@ class _OnayEkraniState extends ConsumerState<OnayEkrani> {
               ),
             )
           : null,
+    );
+  }
+
+  Widget _channelLine(
+    BuildContext context,
+    BookingDraft draft,
+    MessageChannels k,
+  ) {
+    final r = context.omvilaRenkler;
+    final choosable = k.smsEnabled;
+    // Seçilmediyse İzinlerim'deki tercih; kayıt yoksa WhatsApp.
+    final saved = ref
+        .watch(consentsProvider)
+        .value
+        ?.where((c) => c.brand.slug == draft.brandSlug)
+        .firstOrNull
+        ?.messageChannel;
+    final sms = choosable && (_channel ?? saved) == MessageChannel.sms;
+    final via = !choosable
+        ? k.via
+        : sms
+        ? 'SMS ile'
+        : "WhatsApp'tan";
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text:
+                'Randevu mesajlarını ${draft.brandName} adına OMVILA '
+                'bildirimle veya $via gönderir.',
+          ),
+          if (choosable) ...[
+            const TextSpan(text: ' '),
+            WidgetSpan(
+              alignment: PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
+              child: Semantics(
+                button: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(
+                    () => _channel = sms
+                        ? MessageChannel.whatsApp
+                        : MessageChannel.sms,
+                  ),
+                  child: Text(
+                    sms ? 'WhatsApp ile al' : 'SMS ile al',
+                    style: OmvilaYazi.aciklama.copyWith(
+                      color: r.metinMarka,
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+      textAlign: TextAlign.center,
+      style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
     );
   }
 

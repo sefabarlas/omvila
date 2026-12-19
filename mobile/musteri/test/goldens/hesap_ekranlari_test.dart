@@ -113,8 +113,14 @@ void main() {
     'İzinlerim',
     fileName: 'izinler',
     screen: () => const IzinlerEkrani(),
-    deps: () =>
-        TestDeps(profile: FakeProfileRepository(consentList: izinler())),
+    // WhatsApp ve SMS açık (canlıdaki durum): salon başına kanal seçici,
+    // Nail Studio Moda SMS'i seçmiş (Izinler.png; H-07 K3).
+    deps: () => TestDeps(
+      profile: FakeProfileRepository(
+        profile: profil(smsEnabled: true),
+        consentList: izinler(nailStudio: MessageChannel.sms),
+      ),
+    ),
   );
 
   screenGoldenTest(
