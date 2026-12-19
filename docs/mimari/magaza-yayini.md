@@ -32,7 +32,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | İnceleme ekibinin girişi (telefon + kod) | (c) | #543; canlıda açık (iki numara ve kod `production.env`'de, 17 Aralık) |
 | Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" inceleme numarasıyla kayıtlı, 18 hizmet ve 4 randevu var; kurulum adımları bitmedi (durum `Onboarding`), müşteri inceleme numarası hiç girmedi |
 | OMVILA İşletme'de hesap silme | (c) | § 8 R1: Apple 5.1.1(v); API, uygulama, platform paneli main'de (#568, #570, #571, #573, #576) |
-| Canlıda platform panelinin "Kapatma talebi" sekmesi | (b) | Canlı `a8c726e3`'te (18 Aralık); sekme (#573) ve arşiv süresi (#576) sonra birleşti. `canli-dagitim` ile güncel main dağıtılmadan sahibin kapatma talebi canlı panelde görünmez |
+| Canlıda platform panelinin "Kapatma talebi" sekmesi | (c) | 19 Aralık'ta `canli-dagitim` ile `53a4e14b` canlıda (önce test sunucusunda denendi); #572, #573, #576 dahil |
 | Gönderilecek iOS yapısı | (b) | Yapı 119 R6 `Info.plist` metnini (#572) içermez; K3 (kanal tercihi) birleştikten sonra `mobil-yayin-ios` `ikisi`/`canli` ile yeni yapı (§ 2.2) |
 | İşletme uygulamasında kontör ve abonelik satın alma | (c) | § 8 R2: karar 17 Aralık 2026; satın alma akışları uygulamadan kaldırıldı |
 | Play hesap silme bağlantısı (web) | (a) | § 8 R3: `https://omvila.com.tr/yasal/hesap-silme/` (tanıtım sitesi; açılışa kadar test sunucusunda) |
@@ -68,7 +68,7 @@ Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkı�
 
 **20 Aralık (Pazar): canlı ortam**
 
-- [ ] GitHub › Actions › `canli-dagitim` › Run workflow: güncel `main`; Environment onayını verin. Platform panelinde Onaylar › "Kapatma talebi" sekmesi görünmeli (incelemeci sahibin "Hesabı sil" akışını denerse talep buraya düşer).
+- [x] GitHub › Actions › `canli-dagitim` › Run workflow: güncel `main`; Environment onayını verin (19 Aralık, `53a4e14b`). Platform panelinde Onaylar › "Kapatma talebi" sekmesi görünmeli (incelemeci sahibin "Hesabı sil" akışını denerse talep buraya düşer).
 - [ ] Demo işletmeyi tamamlayın (§ 5.1): işletme inceleme numarasıyla OMVILA İşletme'ye girin, Bugün'deki kurulum adımlarını bitirin (rezervasyon bağlantısını paylaşma adımı dahil; işletme `Onboarding`'den `Active`'e geçer). Uydurma adlarla 5–6 müşteri ve önümüzdeki iki haftaya dağılmış 8–10 randevu ekleyin; en az biri "Onay bekliyor" olsun. Gerçek kişi adı ve telefonu kullanmayın.
 - [ ] Müşteri inceleme numarasını **kullanmayın**: incelemeci boş ekrandaki "Bağlantıyı yapıştır" ile başlar (§ 5.2 notu); bu düğme yalnız salonu olmayan müşteride görünür. Müşteri akışını kendi numaranızla deneyin: `https://r.omvila.com.tr/kuafor-defne` bağlantısını yapıştırın, bir randevu talebi gönderin, işletme uygulamasında talebin geldiğini görün, sonra talebi iptal edin.
 
