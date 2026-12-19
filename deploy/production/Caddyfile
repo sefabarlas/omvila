@@ -86,6 +86,10 @@
 	rewrite @yakindaKok /yakinda/
 	@yakindaGizli expression `{env.SITE_YAKINDA} == "1" && path('/fiyatlar', '/fiyatlar/*')`
 	redir @yakindaGizli / 302
+	# Site açıkken Yakında sayfası ve Haber al formu gösterilmez (yayin-plani.md İ5). Yukarıdaki rewrite önce çalışır;
+	# SITE_YAKINDA=1 iken kökün /yakinda/'ya yeniden yazılması bu kurala takılmaz.
+	@yakindaSonra expression `{env.SITE_YAKINDA} != "1" && path('/yakinda', '/yakinda/*')`
+	redir @yakindaSonra / 301
 	import kok-yollari
 }
 
