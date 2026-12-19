@@ -532,7 +532,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 |---|---|---|---|
 | 11 Ocak Pazartesi | `bilgi-hatirlatma` (taslak hazır) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
 | 12 Ocak Salı | `kapora` | Yeniden | |
-| 13 Ocak Çarşamba | `yanlis-gun` (yeni) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
+| 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
 | 14 Ocak Perşembe | `soru-uygulama` (yeni) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
 | 15 Ocak Cuma | `onay` (yeni) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
 | 16 Ocak Cumartesi | `sablon-kurallar` (yeni) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
@@ -699,6 +699,7 @@ Meta reklamı (Instagram Reels ve akış), video `yayinda-uzun.mp4`, kapak `kapa
 | 3 | `gece-mesaj` | 23:40, salon kapalı, mesajlar düşer; sabah aynı kişiler takvimde | Taslak (12,5 sn) |
 | 4 | `fiyat-ne` | Fön çekerken altı "Fiyat ne?" mesajı; her mesajda iş durur, fön üçte birde "Yarıda kaldı": "Her mesaj, yarım kalan bir iş." → "Fiyatlarınız bir yerde yazılı mı?" Fiyat ve cevap yok | Taslak (12,5 sn) |
 | 5 | `son-dakika` | 13:02, boya karıştırılmış, 14:00–16:00 Selin'e ayrılmış; "Çok özür dilerim, bugün gelemeyeceğim." Blok boşalır, "şu an" çizgisi boş iki saatin içinden geçer: "İki saat, boş kaldı." → "Boşalan saati kim duyacak?" Müşteri özür diler, küçümsenmez | Taslak (12,5 sn) |
+| 6 | `yanlis-gun` | Salı 13:05, kapıda Selin: "13:00'te randevum vardı." 13:00'te Ece var; yarının kartı kayarak gelir: Çarşamba 13:00 Selin. "Bugün değil miydi?" → "Randevu yarın, bugün yer yok." → "Tarih müşterinin elinde yazılı mı?" Kimin yanıldığı söylenmez | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -747,6 +748,17 @@ Siz son dakika iptalinden sonra boş saati nasıl dolduruyorsunuz? Yorumlara yaz
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #iptal #salonhayatı #omvila
+```
+
+**yanlis-gun**
+```
+Kapı çalar: "13:00'te randevum vardı." Takvime bakarsınız, 13:00'te başka biri var; onun randevusu yarın. Bugün yer yok. Randevunun tarihi müşterinin elinde yazılı olursa bu kapıdaki konuşma hiç yaşanmaz.
+
+Sizin kapınızda kaç kez "bugün değil miydi?" soruldu? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #hatırlatma #omvila
 ```
 
 **sablon-bos-saat** (gönderi `01`–`03`)
