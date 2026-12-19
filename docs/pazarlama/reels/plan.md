@@ -530,7 +530,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 
 | Gün | İçerik | Tür | Ne |
 |---|---|---|---|
-| 11 Ocak Pazartesi | `bilgi-hatirlatma` (yeni) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
+| 11 Ocak Pazartesi | `bilgi-hatirlatma` (taslak hazır) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
 | 12 Ocak Salı | `kapora` | Yeniden | |
 | 13 Ocak Çarşamba | `yanlis-gun` (yeni) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
 | 14 Ocak Perşembe | `soru-uygulama` (yeni) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
@@ -767,6 +767,7 @@ Kaydedin; boş saat kalan her hafta işinize yarar.
 | 1 | `bilgi-kapora` | Gelmeyen müşteriden kapora nasıl istenir: kuralı duyurun, herkesten istemeyin, mesaj şablonu, iade kuralı, takip (8 sayfa) | Taslak |
 | 2 | `bilgi-iptal` | Randevu iptal kuralınızı nasıl yazarsınız: süre, geç iptal, tekrar eden, başka saat önerme, görünür yer (8 sayfa) | Taslak |
 | 3 | `bilgi-baglanti` | Instagram biyografinize randevu bağlantısı: biyografiye ekleme, biyografi cümlesi, hikâyede bağlantı çıkartması, öne çıkanlar, mesaja bağlantıyla cevap (8 sayfa) | Taslak |
+| 4 | `bilgi-hatirlatma` | Hatırlatma mesajını nasıl yazarsınız: iki kez gönderin, gerekeni yazın, değiştirme yolunu ekleyin, kısa ve sıcak tutun; örnek mesajlar (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -793,6 +794,15 @@ Müşteri yazmadan önce profilinize bakar. Randevu bağlantısı oradaysa "yer 
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #instagramipuçları #salonyönetimi #omvila
+```
+
+**bilgi-hatirlatma**
+```
+Unutan müşteri kötü niyetli değildir; hatırlatma ona gelemeyeceğini zamanında söyleme fırsatı verir. Ne zaman gönderilir, içinde ne olur, nasıl yazılır: dört adım ve kopyalayıp kullanabileceğiniz örnek mesajlar sayfalarda.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #hatırlatma #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
