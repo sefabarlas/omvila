@@ -3792,7 +3792,7 @@ export interface paths {
          *     tam ekranı (GuncellemeZorunlu), recommendedVersion'dan eskiyse ana ekranda kapatılabilir "Yeni sürüm hazır" şeridi (MainGuncellemeVar) gösterilir.
          *     Sürümler noktayla ayrılmış üç sayıdır (1.10.0 > 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz.
          *     storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android'de uygulama önce Play uygulama içi güncellemesini dener.
-         *     Yanıt kısa süre önbelleklenebilir (Cache-Control: public, max-age=300).
+         *     Yanıt kısa süre önbelleklenebilir (Cache-Control: public, max-age = Platform:AppVersions:CacheSeconds).
          */
         get: operations["publicGetAppVersionPolicy"];
         put?: never;
@@ -11004,7 +11004,7 @@ export interface components {
          * @description Platform izin kodu (docs/alan/roller-yetkiler.md § Platform rolleri)
          * @enum {string}
          */
-        AdminPermission: "platform.brands.view" | "platform.brands.manage" | "platform.payments.match" | "platform.sms-senders.decide" | "platform.credits.grant" | "platform.plans.view" | "platform.plans.manage" | "platform.billing.manage" | "platform.audit.view" | "platform.audit.export";
+        AdminPermission: "platform.brands.view" | "platform.brands.manage" | "platform.payments.match" | "platform.sms-senders.decide" | "platform.credits.grant" | "platform.plans.view" | "platform.plans.manage" | "platform.billing.manage" | "platform.audit.view" | "platform.audit.export" | "platform.app-versions.view" | "platform.app-versions.manage";
         /** @description Platform girişi kod isteği */
         AdminOtpRequest: {
             phone: components["schemas"]["PhoneInput"];
