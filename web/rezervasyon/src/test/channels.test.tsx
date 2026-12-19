@@ -1,7 +1,7 @@
 import { fixedClock } from '@omvila/ui-web/time';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { DetailsStep } from '@/booking/steps/DetailsStep';
+import { DetailsStep, emptyDetails } from '@/booking/steps/DetailsStep';
 import { RequestStep } from '@/booking/steps/RequestStep';
 import { CodeStep } from '@/booking/steps/CodeStep';
 import { DepositTransfer } from '@/deposit/DepositTransfer';
@@ -19,10 +19,10 @@ const text = () => document.body.textContent.replace(/\s+/g, ' ');
 // Kural: acik-sorular.md T-176 (8): kanal adı yalnız açıklama satırında ve açık kanala göre yazılır.
 describe('mesaj kanalına göre metinler', () => {
   it.each([
-    [whatsApp, "numaraya WhatsApp'tan gelir."],
-    [both, "numaraya WhatsApp'tan, ulaşmazsa SMS ile gelir."],
-    [sms, 'numaraya SMS ile gelir.'],
-    [undefined, 'numaraya SMS ile gelir.'],
+    [whatsApp, "WhatsApp'tan gelir."],
+    [both, "WhatsApp'tan gelir."],
+    [sms, 'SMS ile gelir.'],
+    [undefined, 'SMS ile gelir.'],
   ])('bilgiler adımı %o', (channels, expected) => {
     render(
       <DetailsStep
@@ -30,7 +30,7 @@ describe('mesaj kanalına göre metinler', () => {
         brandSlug="kuafor-defne"
         channels={channels}
         branchId="sube"
-        form={{ fullName: '', phone: '', note: '', privacy: false, marketing: false }}
+        form={emptyDetails}
         onFormChange={vi.fn()}
         existingToken={null}
         onCodeSent={vi.fn()}
@@ -38,9 +38,12 @@ describe('mesaj kanalına göre metinler', () => {
         summary={null}
       />,
     );
-    expect(text()).toContain(`Doğrulama kodu bu ${expected}`);
-    const onBehalf = screen.queryByText(/Randevu bildirimleri Kuaför Defne adına/);
-    expect(onBehalf !== null).toBe(channels?.whatsAppEnabled === true);
+    expect(text()).toContain(`Doğrulama kodu ve randevu bildirimleri ${expected}`);
+    expect(text().includes('Bildirimleri Kuaför Defne adına OMVILA gönderir.')).toBe(
+      channels?.whatsAppEnabled === true,
+    );
+    // Kural: H-07 K3 — seçim yalnız WhatsApp ve SMS ikisi de açıkken.
+    expect(screen.queryByRole('button', { name: 'SMS ile al' }) !== null).toBe(channels === both);
     expect(screen.getByRole('button', { name: 'Doğrulama kodu gönder' })).toBeTruthy();
   });
 
