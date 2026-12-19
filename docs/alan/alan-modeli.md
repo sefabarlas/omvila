@@ -159,7 +159,7 @@ Kiracı (tenant). Platform panelinde "Marka", salon tarafında "İşletme" diye 
 | Alan | Tip | Not |
 |---|---|---|
 | Name | string(160) | "Kuaför Defne" |
-| Slug | string(120) | UNIQUE; rezervasyon adresi `r.omvila.com.tr/{slug}` |
+| Slug | string(120) | UNIQUE; rezervasyon adresi `omvila.com.tr/{slug}` |
 | IndustryId | uuid | Kayıt ekranındaki "Ne tür bir işletme?" |
 | Status | enum | `Onboarding`, `Active`, `Suspended`, `Archived` |
 | ShortDescription | string(160)? | Rezervasyon sayfasında görünür |
@@ -483,7 +483,7 @@ Kalemin kullandığı kaynak: `AppointmentItemId`, `ResourceId`, `During`, `IsAc
 Kural: ilk 3 aylık randevular somut satır olarak üretilir; günlük iş ufku ileri kaydırır. Çakışan tekrar atlanır ve salona bildirilir. "Yalnızca bu" değişikliği tek randevuyu seriden koparmaz, yalnız o randevuyu değiştirir. "Bu ve sonrakiler" seriyi o tarihten böler. Geçmiş randevular etkilenmez.
 
 ### AppointmentAccessCode
-SMS'teki `r.omvila.com.tr/r/{code}` bağlantısı. Bağlantıyı açan kişi o randevu için kimliği doğrulanmış sayılır ("Bu sayfa yalnızca bu bağlantıyı açan kişiye görünür").
+SMS'teki `omvila.com.tr/r/{code}` bağlantısı. Bağlantıyı açan kişi o randevu için kimliği doğrulanmış sayılır ("Bu sayfa yalnızca bu bağlantıyı açan kişiye görünür").
 
 | Alan | Tip | Not |
 |---|---|---|

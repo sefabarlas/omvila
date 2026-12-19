@@ -56,8 +56,8 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
    3. Play Console › uygulama › Test › Dahili test › Yeni sürüm: Play App Signing'i kabul edin (Google'ın oluşturduğu anahtar), app bundle'ı yükleyin, sürüm notu § 3.3, test kullanıcısı listesine kendi Google hesabınızı ekleyin, sürümü yayınlayın.
 6. **Play App Signing parmak izi.** Play Console › `com.omvila.app` › Test ve yayınla › Kurulum › Uygulama bütünlüğü › Uygulama imzalama: "Uygulama imzalama anahtarı sertifikası"nın SHA-256'sını kopyalayın. Canlı ve test sunucusunun ortam dosyasında `ANDROID_CERT_SHA256`'ya upload key ile birlikte virgülle yazın, API'yi yeniden başlatın:
    `ANDROID_CERT_SHA256=<Play uygulama imzalama SHA-256>,2D:C4:D6:54:B7:33:8E:D9:A1:00:ED:20:BE:32:0A:24:23:B0:01:2F:AA:62:66:13:33:9F:1E:2E:A1:20:D5:AB`
-   Ardından `https://r.omvila.com.tr/.well-known/assetlinks.json` 200 dönmeli. Play Console › Derin bağlantılar sayfası `r.omvila.com.tr`'yi doğrulanmış göstermeli. İşletme uygulamasında derin bağlantı yoktur, bu adım yalnız müşteri uygulaması içindir.
-7. **Dahili testte deneme.** Play'den kurulan iki uygulamada: açılışta API'ye bağlanma, giriş kodu, push (müşteri iptali işletme uygulamasına gelir), müşteri uygulamasında `r.omvila.com.tr/{slug}` bağlantısının uygulamayı açması.
+   Ardından `https://omvila.com.tr/.well-known/assetlinks.json` 200 dönmeli. Play Console › Derin bağlantılar sayfası `omvila.com.tr`'yi doğrulanmış göstermeli. İşletme uygulamasında derin bağlantı yoktur, bu adım yalnız müşteri uygulaması içindir.
+7. **Dahili testte deneme.** Play'den kurulan iki uygulamada: açılışta API'ye bağlanma, giriş kodu, push (müşteri iptali işletme uygulamasına gelir), müşteri uygulamasında `omvila.com.tr/{slug}` bağlantısının uygulamayı açması.
 8. **Hizmet hesabı (CI'dan sonraki yüklemeler için).** Google Cloud'da (Play'e bağlı proje) `omvila-play-yayin` adlı hizmet hesabı ve JSON anahtarı oluşturun; Play Console › Kullanıcılar ve izinler › Yeni kullanıcı davet et: hizmet hesabının e-postası, iki uygulamaya "Sürümleri test kanallarına yayınla" izni (üretim izni gerekmez). JSON'u kasaya koyun ve GitHub › Settings › Secrets › Actions'a `PLAY_SERVICE_ACCOUNT_JSON` olarak ekleyin. Bundan sonra Play `internal` seçilerek `mobil-yayin` dahili test kanalına yükler (§ 7.2).
 9. **Mağaza girişi ve uygulama içeriği.** § 3 metinleri, § 6 görselleri, § 4.2 Veri güvenliği, uygulama erişimi (§ 5), reklam yok, içerik derecelendirmesi (IARC anketi, § 3.4), hedef kitle 18 yaş ve üstü, haber uygulaması değil, devlet uygulaması değil, finansal özellik yok, sağlık özelliği yok, hesap silme bağlantısı (§ 8 R3).
 10. **Üretime gönderim.** Dahili test sürümünü Üretim kanalına yükseltin, ülke Türkiye, incelemeye gönderin. Kurumsal hesapta kapalı test şartı yoktur (T-134 (1)).
@@ -70,7 +70,7 @@ Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkı�
 
 - [x] GitHub › Actions › `canli-dagitim` › Run workflow: güncel `main`; Environment onayını verin (19 Aralık, `53a4e14b`). Platform panelinde Onaylar › "Kapatma talebi" sekmesi görünmeli (incelemeci sahibin "Hesabı sil" akışını denerse talep buraya düşer).
 - [ ] Demo işletmeyi tamamlayın (§ 5.1): işletme inceleme numarasıyla OMVILA İşletme'ye girin, Bugün'deki kurulum adımlarını bitirin (rezervasyon bağlantısını paylaşma adımı dahil; işletme `Onboarding`'den `Active`'e geçer). Uydurma adlarla 5–6 müşteri ve önümüzdeki iki haftaya dağılmış 8–10 randevu ekleyin; en az biri "Onay bekliyor" olsun. Gerçek kişi adı ve telefonu kullanmayın.
-- [ ] Müşteri inceleme numarasını **kullanmayın**: incelemeci boş ekrandaki "Bağlantıyı yapıştır" ile başlar (§ 5.2 notu); bu düğme yalnız salonu olmayan müşteride görünür. Müşteri akışını kendi numaranızla deneyin: `https://r.omvila.com.tr/kuafor-defne` bağlantısını yapıştırın, bir randevu talebi gönderin, işletme uygulamasında talebin geldiğini görün, sonra talebi iptal edin.
+- [ ] Müşteri inceleme numarasını **kullanmayın**: incelemeci boş ekrandaki "Bağlantıyı yapıştır" ile başlar (§ 5.2 notu); bu düğme yalnız salonu olmayan müşteride görünür. Müşteri akışını kendi numaranızla deneyin: `https://omvila.com.tr/kuafor-defne` bağlantısını yapıştırın, bir randevu talebi gönderin, işletme uygulamasında talebin geldiğini görün, sonra talebi iptal edin.
 
 **21 Aralık (Pazartesi): yapı**
 
@@ -267,7 +267,7 @@ Toplanan türler (hepsi "toplanıyor", "isteğe bağlı değil" yalnız telefon 
 - Platform girişinde (admin) inceleme kodu geçmez.
 - Değişkenler boşken mekanizma kapalıdır. Yarım ayar veya zayıf kod (`111111`, `123456`) açılışı durdurur.
 - Numaralar gerçek bir kişiye ait olmamalıdır (ör. hiç tahsis edilmemiş bir blok).
-- İnceleme numarası canlıda ayrı bir demo işletmeye ("Kuaför Defne", sahibi uydurma "Defne Kaya") bağlıdır; ürün sahibi işletme numarasıyla OMVILA İşletme'den kaydolup işletmeyi kurar. İçinde uydurma müşteriler, hizmetler ve randevular vardır, gerçek kişi yoktur. Müşteri incelemecisi bu işletmenin `r.omvila.com.tr/{slug}` bağlantısıyla salonu ekler ve randevu alır.
+- İnceleme numarası canlıda ayrı bir demo işletmeye ("Kuaför Defne", sahibi uydurma "Defne Kaya") bağlıdır; ürün sahibi işletme numarasıyla OMVILA İşletme'den kaydolup işletmeyi kurar. İçinde uydurma müşteriler, hizmetler ve randevular vardır, gerçek kişi yoktur. Müşteri incelemecisi bu işletmenin `omvila.com.tr/{slug}` bağlantısıyla salonu ekler ve randevu alır.
 - Canlıdaki durum (19 Aralık 2026): değişkenler dolu (17 Aralık'tan beri). İşletme numarası "Kuaför Defne"nin (`kuafor-defne`) sahibi; işletme `Onboarding`'de, aboneliği deneme sürümünde, 18 hizmet ve 4 randevu var. Müşteri numarasıyla henüz giriş yapılmadı. Kurulumun bitirilmesi ve örnek randevular § 2.2'de.
 - Kod sızarsa erişilen tek veri bu demo işletmedir; değişkenler boşaltılıp API yeniden başlatılınca kapanır. İnceleme bitince kapatılır, her sürüm gönderiminde yeniden açılır.
 
@@ -284,7 +284,7 @@ salon shares.
 
 Sign-in: phone number + one-time code (no passwords).
   Phone: <review customer phone>   Code: <review code>
-After signing in, tap "Bağlantıyı yapıştır" and paste: https://r.omvila.com.tr/<demo salon slug>
+After signing in, tap "Bağlantıyı yapıştır" and paste: https://omvila.com.tr/<demo salon slug>
 You can then book an appointment, reschedule or cancel it, and join a waitlist. All data in the demo salon
 is fictitious.
 
@@ -362,7 +362,7 @@ Mağaza çerçeveleriyle aynı dil: petrol (müşteri) ve mercan (İşletme) zem
 **Üretim yolu:**
 
 1. Test sunucusunda demo verisi (`--role=seed`, Kuaför Defne) güncel olsun; ekranlardaki bütün adlar uydurma olmalı (yasaklı ad listesi: `scripts/check_forbidden_names.py`).
-2. iOS Simülatör'de iPhone 17 Pro Max (6,9 inç, 1320 × 2868) açılır; uygulama test ortamıyla çalıştırılır: `fvm flutter run --release --dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=BOOKING_URL=https://r.test.omvila.com.tr` (müşteri) veya `--dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=PANEL_URL=https://salon.test.omvila.com.tr` (işletme).
+2. iOS Simülatör'de iPhone 17 Pro Max (6,9 inç, 1320 × 2868) açılır; uygulama test ortamıyla çalıştırılır: `fvm flutter run --release --dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=BOOKING_URL=https://www.test.omvila.com.tr` (müşteri) veya `--dart-define=API_URL=https://api.test.omvila.com.tr --dart-define=PANEL_URL=https://salon.test.omvila.com.tr` (işletme).
 3. Saat çubuğu sabitlenir: `xcrun simctl status_bar booted override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4`.
 4. Açık temada ilgili ekran açılır, `xcrun simctl io booted screenshot <ad>.png` ile alınır.
 5. Görüntü tasarım tuvalindeki çerçeveye (MagazaMusteri / MagazaIsletme) yerleştirilir ve 1290 × 2796 dışa aktarılır. Dışa aktarılan ekran görüntüleri depoya girmez (mağaza varlığı); tuvalde kalır. Play öne çıkan görselleri istisnadır: gerçek ekran içermez, depodaki dosya olduğu gibi yüklenir.
@@ -391,7 +391,7 @@ Değerler iki iş akışında tek betikten gelir (#535): [`scripts/mobil-dart-de
 | Anahtar | Okuyan | test | canli |
 |---|---|---|---|
 | `API_URL` | ikisi | `https://api.test.omvila.com.tr` | `https://api.omvila.com.tr` |
-| `BOOKING_URL` | müşteri | `https://r.test.omvila.com.tr` | `https://r.omvila.com.tr` |
+| `BOOKING_URL` | müşteri | `https://www.test.omvila.com.tr` | `https://omvila.com.tr` |
 | `PANEL_URL` | işletme | `https://salon.test.omvila.com.tr` | `https://salon.omvila.com.tr` |
 | `PRIVACY_NOTICE_URL` | ikisi (müşteri Giriş ve Profil, işletme Ayarlar › Yasal; R4) | `https://omvila.com.tr/yasal/kvkk/` | aynı |
 | `TERMS_OF_USE_URL` | işletme (Kayıt: kullanım koşulları) | `https://omvila.com.tr/yasal/kullanim-kosullari/` | aynı |
