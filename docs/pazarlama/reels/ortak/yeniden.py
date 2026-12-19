@@ -7,7 +7,8 @@ aynı ayar; yeni seslendirme gerekmez). Çıktı <ad>-deneyin/ klasörüdür (gi
 
 Kullanım: python3 docs/pazarlama/reels/ortak/yeniden.py <ad>
           node docs/pazarlama/reels/ortak/kaydet.mjs <ad>-deneyin <süre>
-Önce asıl klasörde ses.mp3 ve efekt.wav bulunmalı (efekt.py ile).
+Önce asıl klasörde ses.mp3 ve (varsa) efekt.wav bulunmalı (efekt.py ile). Seslendirmesiz videoda (KES değeri None)
+yalnız yazı değişir, efekt.wav olduğu gibi kalır.
 """
 import re
 import shutil
@@ -19,8 +20,14 @@ REELS = Path(__file__).resolve().parent.parent
 
 # Asıl seslendirmede "Omvila. Yakında." cümlesinden önceki sessizliğin ortası (sn; silencedetect -38 dB, 0,12 sn).
 KES = {
+    'kapora': 10.98,
     'bekleme': 10.47,
     'gece-randevu': 9.66,
+    'telefondan': 10.93,
+    'hatirlatma': 11.71,
+    'tekrar-randevu': 10.05,
+    'hediye-ceki': 9.89,
+    'daginik-gun': None,  # seslendirme yok (yalnız efekt): yalnız yazı değişir
 }
 # onay/ses.mp3'te "Omvila. On dört gün ücretsiz deneyin."in başı (önündeki sessizliğin sonuna 0,15 sn kala) ve sonu.
 KAPANIS = ('onay', 11.62, 14.37)
@@ -38,7 +45,12 @@ def main(ad: str) -> None:
     html = html.replace('<strong>Yakında</strong>', '<strong>14 gün ücretsiz</strong>')
     html = re.sub(r'(src|href)="gorseller/', rf'\1="../{ad}/gorseller/', html)
     (hedef / 'video.html').write_text(html, encoding='utf-8')
-    shutil.copy(kaynak / 'efekt.wav', hedef / 'efekt.wav')
+    if (kaynak / 'efekt.wav').exists():  # kapora gibi eski videolarda efekt yok
+        shutil.copy(kaynak / 'efekt.wav', hedef / 'efekt.wav')
+
+    if KES[ad] is None:
+        print(hedef)
+        return
 
     k_ad, k_bas, k_son = KAPANIS
     subprocess.run([
