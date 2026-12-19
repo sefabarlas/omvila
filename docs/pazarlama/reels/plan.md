@@ -352,7 +352,7 @@ Notlar:
 
 ## 5. Yayın
 
-- **Sıklık:** haftada iki video; sıra § 2'deki gibi. Seri bitince en iyi izlenen üçü farklı açılış cümlesiyle yeniden kurulur.
+- **Sıklık:** 20 Aralık 2026'dan 10 Ocak 2027'ye kadar her gün bir içerik (§ 5 takvimleri); türler sırayla değişir. Sonrası o hafta yeniden planlanır. Seri bitince en iyi izlenen üçü farklı açılış cümlesiyle yeniden kurulur.
 - **Kapak:** sahne 1'in başlığı tam göründüğü kare (yaklaşık 2. saniye).
 - **Açıklama:** iki cümle (dert ve çözüm) + "14 gün ücretsiz deneyin: omvila.com.tr". Emoji yok.
 - **Etiketler:** #kuaför #berber #güzelliksalonu #spa #diyetisyen #randevu #onlinerandevu #salonyönetimi (her videoda en fazla 8).
@@ -474,7 +474,7 @@ Açılışta haber almak için: omvila.com.tr'deki "Haber al" (bağlantı profil
 
 ### Açılışa kadar günlük takvim (20–25 Aralık 2026)
 
-Açılış 26 Aralık 2026 Cumartesi (A). 19 Aralık'a kadar lansman öncesi 1–9 paylaşıldı (son: `tekrar-randevu`, 19 Aralık). Açılışa kadar her gün bir içerik; tür sırayla değişir (ürün videosu, bilgi, tanıdık an), aynı türden iki içerik art arda gelmez. Lansman öncesi videolar "Yakında" ile bittiği için hepsi açılıştan önce çıkar; tanıdık an videolarının tarih sınırı yoktur, `yoldayim` açılış sonrasına kaldı (A+12).
+Açılış 26 Aralık 2026 Cumartesi (A). 19 Aralık'a kadar lansman öncesi 1–9 paylaşıldı (son: `tekrar-randevu`, 19 Aralık). Açılışa kadar her gün bir içerik; tür sırayla değişir (ürün videosu, bilgi, tanıdık an), aynı türden iki içerik art arda gelmez. Lansman öncesi videolar "Yakında" ile bittiği için hepsi açılıştan önce çıkar; tanıdık an videolarının tarih sınırı yoktur, `yoldayim` açılış sonrasına kaldı (2 Ocak).
 
 | Gün | İçerik | Aynı gün |
 |---|---|---|
@@ -487,20 +487,39 @@ Açılış 26 Aralık 2026 Cumartesi (A). 19 Aralık'a kadar lansman öncesi 1�
 
 ### Açılış sonrası takvim
 
-Açılış 26 Aralık 2026 Cumartesi (A); günlerin tarihi parantezde. A günü yalnız açılışa ayrılır, aynı gün başka gönderi yok; Meta reklamı (`yayinda-uzun`, § 5 Reklam metni) aynı gün başlar. Açılıştan sonra haftada iki video (§ 5), aralar üç ve dört gün. Sıra ürün sahibinin seçtiği gibi: önce duyuru ve deneme, sonra her gün kullanılan işler (kasa, paket, gelmedi, sıra), en sonda geçişi kolaylaştıranlar.
+Açılış 26 Aralık 2026 Cumartesi (A). A günü yalnız açılışa ayrılır, aynı gün başka gönderi yok; Meta reklamı (`yayinda-uzun`, § 5 Reklam metni) aynı gün başlar. Açılıştan sonra da her gün bir içerik. Ürün videolarının sırası ürün sahibinin seçtiği gibi kalır (önce deneme, sonra her gün kullanılan işler, en sonda geçişi kolaylaştıranlar); araya tanıdık an, bilgi ve şablon girer, aynı türden iki içerik art arda gelmez. "Yeni" işaretli içerikler henüz yok; tarihinden en az bir gün önce hazırlanır (aşağıdaki "Hazırlanacaklar").
 
-| Gün | Video | Aynı gün |
+| Gün | İçerik | Aynı gün |
 |---|---|---|
-| A (26 Aralık Cmt) | `yayinda` | Reklam `yayinda-uzun` ile başlar. Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "14 gün ücretsiz deneyin" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
-| A+3 (29 Aralık Sal) | `deneme` | Hikâyede video ve bağlantı çıkartması |
-| A+7 (2 Ocak Cmt) | `kasa` | Hikâyede video |
-| A+10 (5 Ocak Sal) | `paket` | Hikâyede video |
-| A+12 (7 Ocak Per) | `yoldayim` (tanıdık an) | Hikâyede video; `gelmedi`den önce gecikme derdini açar |
-| A+14 (9 Ocak Cmt) | `gelmedi` | Hikâyede video |
-| A+17 (12 Ocak Sal) | `kapida-sira` | Hikâyede video |
-| A+21 (16 Ocak Cmt) | `prim` | Hikâyede video |
-| A+24 (19 Ocak Sal) | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
-| A+28 (23 Ocak Cmt) | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
+| A · 26 Aralık Cumartesi | `yayinda` | Reklam `yayinda-uzun` ile başlar. Profilde sabitlenir (`logo`un yanında; üç sabit hakkı var). Biyografi "Yakında · Haber al" yerine "14 gün ücretsiz deneyin" olur, bağlantı omvila.com.tr. Hikâyede video ve bağlantı çıkartması. |
+| 27 Aralık Pazar | `deneme` | Hikâyede video ve bağlantı çıkartması |
+| 28 Aralık Pazartesi | `bilgi-iptal` (yeni, kaydırmalı) | Hikâyede örnek iptal kuralı sayfası ve "Gönderiye bak" çıkartması |
+| 29 Aralık Salı | `kasa` | Hikâyede video |
+| 30 Aralık Çarşamba | `fiyat-ne` (yeni, tanıdık an) | Hikâyede video |
+| 31 Aralık Perşembe | `paket` | Hikâyede video |
+| 1 Ocak Cuma | `yilbasi` (yeni, tekil görsel) | Hikâyede görsel; yılın ilk günü, ürün anlatılmaz |
+| 2 Ocak Cumartesi | `yoldayim` (tanıdık an) | Hikâyede video |
+| 3 Ocak Pazar | `bilgi-baglanti` (yeni, kaydırmalı) | Hikâyede bağlantı çıkartması |
+| 4 Ocak Pazartesi | `gelmedi` | Hikâyede video |
+| 5 Ocak Salı | `son-dakika` (yeni, tanıdık an) | Hikâyede video |
+| 6 Ocak Çarşamba | `kapida-sira` | Hikâyede video |
+| 7 Ocak Perşembe | `sablon-bos-saat` (yeni, hikâye şablonu) | Şablon gönderide ve hikâyede; salonların kendi hikâyesinde kullanması için |
+| 8 Ocak Cuma | `prim` | Hikâyede video |
+| 9 Ocak Cumartesi | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
+| 10 Ocak Pazar | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
+
+11 Ocak'tan sonrası: hazır ürün videosu kalmaz. Yeni seri o hafta planlanır (kurucu videoları, ilk salonların izinli hikâyeleri, yeni bilgi ve tanıdık an içerikleri); ilk hafta en iyi izlenen üç video farklı açılış cümlesiyle yeniden kurulabilir (§ 5).
+
+#### Hazırlanacaklar
+
+| İçerik | Tür | Ne | Son gün |
+|---|---|---|---|
+| `bilgi-iptal` | Kaydırmalı | Randevu iptal kuralınızı nasıl yazarsınız: süre, kapora iadesi, tekrar eden iptal; biyografi ve onay mesajı için örnek cümleler | 27 Aralık |
+| `fiyat-ne` | Tanıdık an | Gün boyu "Fiyat ne?" mesajları; her biri ayrı cevap ister, iş yarıda kalır. Cevap gösterilmez, fiyat yazılmaz | 29 Aralık |
+| `yilbasi` | Tekil görsel | Yeni yıl kartı; vaat ve sayı yok, OMVILA imzası | 31 Aralık |
+| `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak |
+| `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak |
+| `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerim": salonun kendi saatlerini yazıp paylaşacağı 9:16 şablon, köşede küçük OMVILA imzası | 6 Ocak |
 
 Paylaşmadan önce her seferinde:
 
