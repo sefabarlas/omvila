@@ -658,7 +658,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 |---|---|---|---|
 | 8 Şubat Pazartesi | `bilgi-hizmet-listesi` (taslak hazır) | Bilgi | Hizmet listenizi nasıl yazarsınız: ad, süre, neyin dahil olduğu; tutar yazılmaz. `fiyat-ne` ile bağlantılı |
 | 9 Şubat Salı | `urun-stok` (taslak hazır) | Yeniden | Lansman öncesi video, kapanışı "14 gün ücretsiz"; `urun-stok-deneyin`, 11,6 sn |
-| 10 Şubat Çarşamba | `not-kagidi` (yeni) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
+| 10 Şubat Çarşamba | `not-kagidi` (taslak hazır) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
 | 11 Şubat Perşembe | `soru-online-kapat` (yeni) | Soru-cevap | "Online randevuyu kapatabilir miyim?" Evet: Rezervasyon sayfası'nda online randevu açık/kapalı; onay modu ve kapalı gün ara yollar (Dilim 10) |
 | 12 Şubat Cuma | `tekrarlayan` (yeni) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
 | 13 Şubat Cumartesi | `sablon-hizmetler` (yeni) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
@@ -810,6 +810,7 @@ Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşt
 | 7 | `gecen-sefer` | Koltukta Melis: "Geçen seferki rengin aynısı." Defterde 5 Ekim satırı var, renk yazılmamış; mesajlarda "renk" araması boş; yan koltuktan Buse: "Ben yapmadım, sen yapmıştın." "Geçen seferki gibi olsun." → "Defterde yok, mesajlarda yok." → "Kimse hatırlamıyor." → "Müşterinin rengi nerede yazılı?" Renk numarası yok, müşteri küçümsenmez | Taslak (12,5 sn) |
 | 8 | `kapali-gun` | Pazartesi, "Salon kapalı": 09:12'den 21:30'a cevapsız aramalar ve "Bugün açık mısınız?", "Kaçta açıyorsunuz?", "Hâlâ kapalı mısınız?" mesajları düşer. "Pazartesi. Salon kapalı." → "Telefon susmuyor." → "İzin günü, izin değil." → "Kapalı gününüz nerede yazılı?" Soran müşteri küçümsenmez | Taslak (12,5 sn) |
 | 9 | `iki-ayse` | Salı 13:00, kapı zili: "Kapıda: Ayşe Hanım." Defterde bugün iki Ayşe, 11:00 Boya ve 15:00 Fön; soyadı ve numara yok. İki satır işaretlenir, notlar düşer: "2 saat geç?", "2 saat erken?" "Ayşe Hanım geldi." → "Hangi Ayşe?" → "Biri geç mi, biri erken mi?" → "Defterinizde soyadı var mı?" Kimin yanıldığı söylenmez | Taslak (12,5 sn) |
+| 10 | `not-kagidi` | Aynanın kenarı randevu notlarıyla dolu: "Ayşe H. 3'te", "Cuma 11 Melis", "Seda pzt?", "Seda salı 4", "Ece perşembe?". "Ece" notu kopup düşer: "Biri düştü. Ne yazıyordu?" Seda'nın iki notuna soru işareti: "Seda pazartesi mi, salı mı?" → "Hangi not güncel?" Çözüm ve ürün ekranı yok, OMVILA yalnız imzada | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -902,6 +903,17 @@ Sizin salonunuzda kaç Ayşe var? Yorumlara yazın.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #müşterikaydı #omvila
+```
+
+**not-kagidi** (10 Şubat)
+```
+Aynanın kenarı randevu notlarıyla dolu. Biri düştü; ne yazıyordu? Seda için iki not var, biri pazartesi, biri salı. Hangisi güncel? Not kâğıdı yapışır, düşer, eskisi atılmaz; randevu tek yerde yazılıysa hangisinin güncel olduğu sorulmaz.
+
+Sizin aynanızda kaç not var? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #notkağıdı #omvila
 ```
 
 **sablon-bos-saat** (gönderi `01`–`03`)
