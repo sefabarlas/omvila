@@ -11,12 +11,12 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | # | Konu | Bulgu | Durum |
 |---|---|---|---|
 | D1 | Sürüm | Canlıda `a8c726e3` (#570, 18.12 11:05 UTC), testle aynı commit ve özetler; `main` 10 commit ileride. 13 kapsayıcının hepsi ayakta, sağlık denetimi olanlar `healthy`; `api.omvila.com.tr/health/ready` 200; sunucu 8 gündür açık | ✅ |
-| D2 | **Disk** | Kök dosya sistemi **%84** (61/76 GB). `DiskDoluyor` uyarısı 18.12 11:07'den beri açık; `DiskDolu` eşiği %85. Nedeni Docker derleme önbelleği: 44 GB (36 GB geri kazanılabilir), A9 öncesi sunucuda yapılan derlemelerden kalma. Veritabanı birimi 576 MB | 🔴 #581 + tek seferlik temizlik (§ 3, 20.12) |
-| D3 | Test sunucusu diski | %81, derleme önbelleği 66 GB; aynı uyarı açık. Açılışa kadar `omvila.com.tr` Yakında sayfası ve canlının dış erişilebilirlik denetimi bu sunucuda | 🟡 #581 + tek seferlik temizlik |
+| D2 | **Disk** | Kök dosya sistemi **%84** (61/76 GB). `DiskDoluyor` uyarısı 18.12 11:07'den beri açık; `DiskDolu` eşiği %85. Nedeni Docker derleme önbelleği: 44 GB (36 GB geri kazanılabilir), A9 öncesi sunucuda yapılan derlemelerden kalma. Veritabanı birimi 576 MB | ✅ #581; tek seferlik temizlikle 19.12'de %32 |
+| D3 | Test sunucusu diski | %81, derleme önbelleği 66 GB; aynı uyarı açık. Açılışa kadar `omvila.com.tr` Yakında sayfası ve canlının dış erişilebilirlik denetimi bu sunucuda | ✅ #581; 19.12 temizlikle %18 |
 | D4 | **`infra.job_runs`** | 9 günde 1,42 milyon satır, 345 MB (veritabanının tamamı 359 MB, canlı veri yokken). Saniyede bir çalışan `DispatchIntegrationEvents` ve `DispatchNotifications` her çalışmayı yazıyor, silen iş yoktu. Yerel `pg_dump` bu yüzden günde ~6 MB büyüyor (21 → 45 MB) | 🔴 #580 (7 gün saklama) |
 | D5 | Gece yedeği | `omvila-backup.timer` 00:30 UTC (03:30 TSİ). Son başarı 19.12 00:39 UTC; WAL-G'de 10.12'den bu yana 11 tam yedek, 15'ten eskiler silinir; yerel `pg_dump` 7 gün | ✅ |
 | D6 | WAL arşivi | `pg_stat_archiver`: 12.578 arşiv, 8 hata (hepsi 10.12, #392 öncesi), son arşiv dakikalık. `archive_timeout = 60s` günde ~1.440 bölüm yazar; yedek kovasının doluluğu (100 GB kota) sunucudan ölçülemedi | 🟡 panelden bakılır (§ 2 İ12) |
-| D7 | Geri yükleme provası | Yalnız 10.12'de (iki kez, canlı veri yokken). Şifreli IBAN çözme denemesi yapılamamıştı (kayıt yoktu). Açılıştan önce canlı veriyle bir prova gerekli | 🟡 22.12 |
+| D7 | Geri yükleme provası | 10.12'de iki kez, canlı veri yokken; IBAN çözme denenememişti. 19.12'de canlı veriyle yeniden yapıldı: 64 sn, satır sayıları tutuyor, IBAN 1/1 çözüldü ([canli-ortam.md](canli-ortam.md) § 5) | ✅ 19.12 |
 | D8 | Sertifikalar | `salon`, `admin`, `api`, `r` 10 Mart 2027'ye, `grafana` 11 Mart 2027'ye kadar (Let's Encrypt; Caddy kendisi yeniler) | ✅ |
 | D9 | Alan adları | `salon`, `admin`, `api`, `r`, `grafana` canlıyı gösteriyor. `omvila.com.tr` ve `www` test sunucusunda (Yakında; `www` 302). Canlıda `SITE_TLS=tls internal` var. Canlıdaki tanıtım sitesi (Host başlığıyla denendi): `/`, `/fiyatlar/`, `/yasal/*` 200, `robots.txt` açık, `/giris` panele yönleniyor; `/yakinda/` canlıda da yayında | ✅ açılışta geçiş (§ 5) |
 | D10 | E-posta DNS | MX Zoho'da; SPF, DKIM, DMARC daha önce kuruldu | ✅ |
@@ -37,8 +37,8 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | # | Ölçüt | Sorumlu | Son tarih | Durum |
 |---|---|---|---|---|
 | Z1 | Canlı yığın sağlıklı; açılış sürümü testte denenmiş özetlerle `canli-dagitim`'den dağıtılmış | Ürün sahibi (onay), ajan (seçim ve doğrulama) | 24.12 | ✅ altyapı hazır |
-| Z2 | Canlı disk %70'in altında, açık kritik uyarı yok | Ürün sahibi (temizlik onayı), ajan | 20.12 | 🔴 D2 |
-| Z3 | Son gece yedeği 26 saatten yeni; canlı veriyle geri yükleme provası başarılı (IBAN çözme dahil) | Ajan (prova), ürün sahibi (onay) | 22.12 | 🟡 D7 |
+| Z2 | Canlı disk %70'in altında, açık kritik uyarı yok | Ürün sahibi (temizlik onayı), ajan | 20.12 | ✅ 19.12 temizlikten sonra %32, uyarı kapandı |
+| Z3 | Son gece yedeği 26 saatten yeni; canlı veriyle geri yükleme provası başarılı (IBAN çözme dahil) | Ajan (prova), ürün sahibi (onay) | 22.12 | ✅ prova 19.12; yedeğin yaşı açılış sabahı denetlenir |
 | Z4 | En az bir giriş kanalı canlıda çalışıyor ve kanal kararı (§ 4) verilmiş; `WHATSAPP_*` satırları karara uygun | Ürün sahibi | 23.12 | 🟡 SMS çalışıyor, karar bekliyor |
 | Z5 | Hukuk metinleri yayında: OMVILA aydınlatma metni, salonlar adına standart metin, kullanım koşulları; "açılışa kadar Almanya'daki sunucu" cümlesi kaldırılmış; WhatsApp açılacaksa H-07 aktarım metni | Hukuk oturumu (metin), ürün sahibi (onay) | 24.12 | 🟡 ayrı oturumda |
 | Z6 | `omvila.com.tr` ve `www` canlıda, geçerli sertifikayla | Ürün sahibi (DNS), ajan (doğrulama) | 26.12 | Açılış günü |
@@ -50,7 +50,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | # | İş | Sorumlu | Son tarih |
 |---|---|---|---|
 | İ1 | WhatsApp tam açık: Meta işletme doğrulaması, Verimor'un yazılı teyidi, `WHATSAPP_ALLOWED_RECIPIENTS` boş (§ 4) | Ürün sahibi | 23.12; olmazsa açılıştan sonra |
-| İ2 | #580 (`job_runs` saklama) canlıda | Ürün sahibi (birleştirme, dağıtım) | 24.12 |
+| İ2 | #580 (`job_runs` saklama) canlıda | Ürün sahibi (dağıtım; birleşti) | 24.12, açılış sürümüyle |
 | İ3 | Uygulamalar App Store'da (yoksa müşteri rezervasyon sayfasından, salon web panelinden çalışır) | App Store oturumu, ürün sahibi | Apple incelemesine bağlı |
 | İ4 | Google Play | Ürün sahibi | Şirket tescili ve D-U-N-S sonrası (D2) |
 | İ5 | Canlıda `/yakinda/` yolunun `/`'a yönlenmesi (açılıştan sonra Haber al formu anlamsız) | Ajan | 24.12 |
@@ -69,7 +69,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | **19 Cmt** | Karar listesini okur (§ 7) | ✅ Denetim, bu plan, #580 ve #581 |
 | **20 Paz** | #580 ve #581'i birleştirir. İki sunucuda tek seferlik derleme önbelleği temizliğini onaylar (`docker builder prune -af`; çalışan kapsayıcılara dokunmaz). | Onaydan sonra temizlik ve `df -h`; `DiskDoluyor` uyarısının "Düzeldi" e-postası. Main'i test sunucusuna dağıtır, duman denemesi |
 | **21 Pzt** | Meta işletme doğrulamasının durumuna bakar, Verimor'dan yazılı teyidi ister (T-177 (2), (3)). Yedek kovasının doluluğuna bakar (İ12). Hukuk metinleri taslaklarını okur | İ5 PR'ı (`/yakinda/` yönlendirmesi). Duyuru e-postası taslağı (§ 5 adım 7) |
-| **22 Sal** | Uçtan uca turu canlıda yapar (Z8). Prova için onay verir | Geri yükleme provası (`prova.sh`, IBAN çözme dahil) ve [canli-ortam.md](canli-ortam.md) § 5 tablosu. Turu Grafana ve Loki'den izler |
+| **22 Sal** | Uçtan uca turu canlıda yapar (Z8). Prova için onay verir | ✅ Prova 19.12'de yapıldı. Turu Grafana ve Loki'den izler |
 | **23 Çar** | **Kanal kararı son günü** (§ 4). İYS kararı (Z9). Akşam: kod dondurma, yalnız açılışı engelleyen hata düzeltmesi birleşir | Karara göre `canli-ortam.md`, `acik-sorular.md` T-177 ve karar günlüğü satırı |
 | **24 Per** | Hukuk metinlerinin son hâlini onaylar (Z5). Açılış sürümünü `canli-dagitim`'den onaylar | Açılış sürümünü teste dağıtır, testte tur; canlıda doğrulama |
 | **25 Cum** | **Git / gitme kararı** (Z1–Z9). Cloudflare'de iki kaydın hazır olduğunu görür | Zorunlu ölçütlerin son durumu; açılış günü komutlarının denenmesi (taşıma betiği test veritabanında okuma) |
