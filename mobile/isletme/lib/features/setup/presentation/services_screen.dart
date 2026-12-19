@@ -44,7 +44,7 @@ List<(String, TagTone)> serviceTags(Service s) {
   ];
 }
 
-/// Hizmetler (Hizmetler, HizmetlerBos, Dilim 10): ilk şubenin fiyatlarıyla
+/// Hizmetler (Hizmetler, HizmetlerBos, Dilim 10): seçili şubenin fiyatlarıyla
 /// liste, kategori süzgeci, kategori ekleme; boşsa hazır liste daveti.
 class ServicesScreen extends ConsumerStatefulWidget {
   /// Hizmetler.

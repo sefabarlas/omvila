@@ -96,10 +96,8 @@ class _RescheduleScreenState extends ConsumerState<RescheduleScreen> {
     final r = context.omvilaRenkler;
     final session = ref.watch(authControllerProvider).value;
     final detail = ref.watch(appointmentProvider(widget.appointmentId));
-    final staff = session == null
-        ? null
-        : ref.watch(staffProvider(session.branches.first.id));
     final a = detail.value;
+    final staff = a == null ? null : ref.watch(staffProvider(a.branchId));
     final staffList = staff?.value;
 
     Widget body;

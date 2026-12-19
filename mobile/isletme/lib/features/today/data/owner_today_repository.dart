@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 Future<T> _call<T>(Future<Response<T>> Function() request) async {
@@ -26,37 +27,44 @@ typedef OwnerToday = ({
 });
 
 /// Sahip özeti; report.view yoksa null (personel özeti Bugün'dür).
-final FutureProvider<OwnerToday?>
-ownerTodayProvider = FutureProvider.autoDispose<OwnerToday?>((ref) async {
-  final session = await ref.watch(authControllerProvider.future);
-  if (session == null || !session.can('report.view')) {
-    return null;
-  }
+final FutureProvider<OwnerToday?> ownerTodayProvider =
+    FutureProvider.autoDispose<OwnerToday?>((ref) async {
+      final session = await ref.watch(authControllerProvider.future);
+      if (session == null || !session.can('report.view')) {
+        return null;
+      }
 
-  final api = ref.watch(apiProvider);
-  final clock = ref.watch(clockProvider);
-  final (overview, queue, rebook) = await (
-    _call(() => api.getManageReportsApi().manageGetOverview()),
-    _optional(
-      session.can('appointment.approve'),
-      () =>
-          _call(() => api.getManageCalendarApi().manageListPendingApprovals()),
-    ),
-    _optional(
-      session.can('customer.phone.view'),
-      () => _call(
-        () =>
-            api.getManageCustomersApi().manageListRebookDueCustomers(limit: 2),
-      ),
-    ),
-  ).wait;
-  return (
-    overview: overview,
-    queue: queue,
-    rebook: rebook,
-    fetchedAt: clock.now(),
-  );
-});
+      final api = ref.watch(apiProvider);
+      final clock = ref.watch(clockProvider);
+      final branchId = (await watchCurrentBranch(ref)).id;
+      final (overview, queue, rebook) = await (
+        _call(
+          () => api.getManageReportsApi().manageGetOverview(branchId: branchId),
+        ),
+        _optional(
+          session.can('appointment.approve'),
+          () => _call(
+            () => api.getManageCalendarApi().manageListPendingApprovals(
+              branchId: branchId,
+            ),
+          ),
+        ),
+        _optional(
+          session.can('customer.phone.view'),
+          () => _call(
+            () => api.getManageCustomersApi().manageListRebookDueCustomers(
+              limit: 2,
+            ),
+          ),
+        ),
+      ).wait;
+      return (
+        overview: overview,
+        queue: queue,
+        rebook: rebook,
+        fetchedAt: clock.now(),
+      );
+    });
 
 /// Kapora bekleyen talep (müşteri bildirdiyse de).
 bool depositAwaitedItem(PendingApprovalItem i) =>
