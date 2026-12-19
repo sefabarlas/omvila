@@ -20,6 +20,12 @@ public sealed class PlatformOptions
     /// <summary>CancelledArchiveDays: iptalden kaç gün sonra marka arşive alınır.</summary>
     public int CancelledArchiveDays { get; set; }
 
+    /// <summary>
+    /// ArchivedBrandDeletionDays: arşivden kaç gün sonra markanın müşteri ve personel verisi anonimleşir (veri işleme eki: en geç 90;
+    /// kisisel-veri-envanteri.md § 7 E5).
+    /// </summary>
+    public int ArchivedBrandDeletionDays { get; set; }
+
     /// <summary>TrialEndingNoticeDays: owner.trial_ending e-postası deneme bitmeden kaç gün önce (bildirimler.md: 3).</summary>
     public int TrialEndingNoticeDays { get; set; }
 
@@ -63,7 +69,7 @@ public sealed class PlatformOptions
     public IList<CreditPackageSeed> SeedCreditPackages { get; } = [];
 
     internal bool IsValid() =>
-        TrialDays > 0 && PastDueGraceDays > 0 && ReadOnlyToCancelledDays > 0 && CancelledArchiveDays > 0
+        TrialDays > 0 && PastDueGraceDays > 0 && ReadOnlyToCancelledDays > 0 && CancelledArchiveDays > 0 && ArchivedBrandDeletionDays > 0
         && TrialEndingNoticeDays > 0 && TrialEndingNoticeDays < TrialDays && AdvanceSubscriptionStatusesIntervalMinutes > 0
         && ReadOnlyNoticeDays > 0 && ReadOnlyNoticeDays < PastDueGraceDays && ArchiveNoticeDays > 0 && ArchiveNoticeDays < CancelledArchiveDays
         && PaymentNoticeMatchBusinessDays > 0

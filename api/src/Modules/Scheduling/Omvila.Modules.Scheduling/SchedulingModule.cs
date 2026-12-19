@@ -105,6 +105,7 @@ public static class SchedulingModule
     // Gelmedi ve seri işleri; Dilim 6 (T-120): Genel bakış ve gün sonu özeti.
     private static void AddJobsAndReporting(IServiceCollection services)
     {
+        services.AddArchivedBrandPurger<SchedulingArchivedBrandPurger>();
         services.AddPeriodicJob<MarkNoShows, SchedulingOptions>(o => Duration.FromSeconds(o.MarkNoShowsIntervalSeconds));
         services.AddPeriodicJob<ExtendRecurringSeries, SchedulingOptions>(
             o => Duration.FromMinutes(o.ExtendRecurringSeriesIntervalMinutes));

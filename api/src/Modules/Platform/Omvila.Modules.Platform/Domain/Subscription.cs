@@ -61,6 +61,12 @@ internal sealed class Subscription
     /// <summary>İptalden CancelledArchiveDays sonra marka arşive alındı (iş bir kez yapar).</summary>
     public Instant? BrandArchivedUtc { get; private set; }
 
+    /// <summary>
+    /// Arşivden ArchivedBrandDeletionDays sonra markanın müşteri ve personel verisi anonimleştirildi (kisisel-veri-envanteri.md
+    /// § 7 E5; PurgeArchivedBrandData bir kez yapar).
+    /// </summary>
+    public Instant? BrandDataErasedUtc { get; private set; }
+
     /// <summary>Salt okunurdan önceki son hatırlatma yazıldı (gecikme dönemi başına bir kez; ödeme gelince sıfırlanır).</summary>
     public Instant? ReadOnlySoonNotifiedUtc { get; private set; }
 
@@ -238,6 +244,20 @@ internal sealed class Subscription
         }
 
         BrandArchivedUtc ??= now;
+    }
+
+    /// <summary>Arşivden deletionDays geçti ve markanın verisi henüz anonimleştirilmedi mi (E5).</summary>
+    public bool IsDueForBrandDataErasure(Instant now, int deletionDays) =>
+        BrandArchivedUtc is { } archived && BrandDataErasedUtc is null && now >= archived + Duration.FromDays(deletionDays);
+
+    public void MarkBrandDataErased(Instant now)
+    {
+        if (BrandArchivedUtc is null)
+        {
+            throw new DomainException("Yalnız arşivlenen markanın verisi anonimleştirilir.");
+        }
+
+        BrandDataErasedUtc ??= now;
     }
 
     /// <summary>Deneme bitişine noticeDays veya daha az kaldı ve uyarı henüz yazılmadı mı (bildirimler.md owner.trial_ending).</summary>
