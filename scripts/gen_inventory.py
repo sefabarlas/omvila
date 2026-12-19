@@ -382,6 +382,8 @@ E = {
  ('IletisimMobil', 'İletişim (mobil)', '—', '—'),
  ('HesapSilme', 'Hesap silme (masaüstü)', '—', '—'),
  ('HesapSilmeMobil', 'Hesap silme (mobil)', '—', '—'),
+ ('VeriIslemeEki', 'Veri işleme eki (masaüstü)', '—', '—'),
+ ('VeriIslemeEkiMobil', 'Veri işleme eki (mobil)', '—', '—'),
 ]),
 }
 out = ["# Ekran envanteri", "",

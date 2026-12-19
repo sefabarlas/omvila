@@ -413,3 +413,5 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [IletisimMobil](ekranlar/tanitim-sitesi/IletisimMobil.png) | İletişim (mobil) | — | — | ✓ |
 | [HesapSilme](ekranlar/tanitim-sitesi/HesapSilme.png) | Hesap silme (masaüstü) | — | — | ✓ |
 | [HesapSilmeMobil](ekranlar/tanitim-sitesi/HesapSilmeMobil.png) | Hesap silme (mobil) | — | — | ✓ |
+| [VeriIslemeEki](ekranlar/tanitim-sitesi/VeriIslemeEki.png) | Veri işleme eki (masaüstü) | — | — | ✓ |
+| [VeriIslemeEkiMobil](ekranlar/tanitim-sitesi/VeriIslemeEkiMobil.png) | Veri işleme eki (mobil) | — | — | ✓ |
