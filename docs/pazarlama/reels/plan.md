@@ -575,7 +575,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (taslak hazır) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
 | 26 Ocak Salı | `telefondan` (taslak hazır) | Yeniden | `telefondan-deneyin`, 14,2 sn; kurulum ekranı #605'teki omvila.com.tr görüntüsüyle işlenir |
 | 27 Ocak Çarşamba | `kapali-gun` (taslak hazır) | Tanıdık an | Pazartesi, salon kapalı; telefon gün boyu çalar |
-| 28 Ocak Perşembe | `soru-veri` (aday) | Soru-cevap | "Müşteri listem kimde kalır?" Sizde; CSV ile dışa aktarılır, OMVILA başka markaya göstermez |
+| 28 Ocak Perşembe | `soru-veri` (taslak hazır) | Soru-cevap | "Müşteri listem kimde kalır?" Sizde; CSV ile dışa aktarılır, OMVILA başka markaya göstermez |
 | 29 Ocak Cuma | `personel` (aday) | Ürün | Personel kendi takvimini görür, yetkileri siz verirsiniz, müşteri numarası personelde maskelidir (`PersonelYetkileri`, `PersonelRol`) |
 | 30 Ocak Cumartesi | `sablon-ekibimiz` (aday) | Şablon | "Ekibimizle tanışın": fotoğraf ve unvan alanları boş |
 | 31 Ocak Pazar | `tekrar-randevu` | Yeniden | |
@@ -972,6 +972,7 @@ Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5)
 |---|---|---|---|
 | 1 | `soru-uygulama` | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıya dokunur, hizmeti ve saati seçer, telefonuna gelen kodu yazar; randevusunu mesajdaki bağlantıdan görür, süre içinde değiştirir ya da iptal eder | Taslak |
 | 2 | `soru-kart` | "Denemek için kart bilgisi gerekiyor mu?" Hayır: telefon numarası, gelen kod, salon kurulumu; kart ve şifre yok. Denemede 14 gün her şey açık, 200 mesaj kontörü hediye. Süre bitince kendiliğinden ücret çekilmez; devam edilmezse 7 gün her şey çalışır, sonra salt okunur, veriler görünür ve dışa aktarılır. Fiyat, plan adı ve ödeme yolu yok | Taslak |
+| 3 | `soru-veri` | "Müşteri listem kimde kalır?" Sizde: başka salon göremez, istediğiniz an CSV olarak indirirsiniz, eski listeyi CSV ile getirirsiniz. Panelde Müşteriler › Dışa aktar, yetki işletme sahibinde; abonelik kapansa da panel salt okunur, liste dışa aktarılır. Arşiv ve silme süreleri anılmaz | Taslak |
 
 **soru-uygulama**
 ```
@@ -993,6 +994,17 @@ Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #ücretsizdeneme #randevu #salonyönetimi #omvila
+```
+
+**soru-veri**
+```
+"Müşteri listem kimde kalır?" Sizde. Başka bir salon listenizi göremez; istediğiniz an panelde Müşteriler › Dışa aktar ile CSV olarak indirirsiniz. Eski programınızdaki listeyi de CSV ile getirirsiniz. Aboneliğinizi kapatsanız da listenizi yine dışa aktarabilirsiniz.
+
+Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #müşterilistesi #randevu #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
