@@ -615,7 +615,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 6 Şubat Cumartesi | `sablon-hediye-ceki` (taslak hazır) | Şablon | "Sevgililer Günü'ne hediye çeki salonumuzda": salon adı ve hizmet satırları boş |
 | 7 Şubat Pazar | `hediye-ceki` (taslak hazır) | Yeniden | Sevgililer Günü haftası; `hediye-ceki-deneyin`, 13,2 sn |
 
-Yeniden kurulacaklar sırası: `kapora`, `hatirlatma`, `gece-randevu`, `bekleme`, `telefondan`, `tekrar-randevu`, `daginik-gun`, `hediye-ceki`. 24 Ocak'tan sonra en iyi izlenen üç video, farklı açılış başlığıyla bu sıraya eklenebilir. `sadakat` ve `urun-stok` 8 Şubat sonrasına kalır.
+Yeniden kurulacaklar sırası: `kapora`, `hatirlatma`, `gece-randevu`, `bekleme`, `telefondan`, `tekrar-randevu`, `daginik-gun`, `hediye-ceki`. 24 Ocak'tan sonra en iyi izlenen üç video, farklı açılış başlığıyla bu sıraya eklenebilir. `urun-stok` (9 Şubat) ve `sadakat` (14 Şubat) sonraki takvimdedir.
 
 Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları gerçek ekran istediği için diğerlerinden iki gün önce başlanır.
 
@@ -647,6 +647,43 @@ Paylaşmadan önce her seferinde:
 - Günlük takvim kayarsa ve bir lansman öncesi video (§ 0, 8–12) açılışa kadar paylaşılmazsa bu sıranın arasına girer; kapanışı "On dört gün ücretsiz deneyin" ile yeniden kaydedilir ve açıklamasındaki "Haber al" satırı "14 gün ücretsiz deneyin: omvila.com.tr" olur.
 - Mağaza uygulamaları (OMVILA İşletme ve müşteri uygulaması) mağazada değilse açıklamalara mağaza adı ve indirme bağlantısı eklenmez; açıklamalar bu yüzden mağaza anmaz.
 - WhatsApp kanalı canlıda açılmadan hiçbir açıklama WhatsApp anmaz.
+
+### 8 Şubat – 7 Mart 2027 takvimi (aday)
+
+Haftalık düzen aynı kalır (Pazartesi bilgi, Salı yeniden, Çarşamba tanıdık an, Perşembe soru-cevap, Cuma ürün, Cumartesi şablon, Pazar yeniden). Lansman öncesi videoların sonuncusu (`urun-stok`, `sadakat`) bu dönemde yeniden paylaşılır; ardından Salı ve Pazar 24 Ocak istatistiğindeki en iyi üç videoya, farklı açılış başlığıyla ayrılır. Yeniden havuzu 23 Şubat'ta biter; 28 Şubat'tan sonra Salı ikinci ürün günü, Pazar ikinci tanıdık an günü olur. Hepsi adaydır; 24 Ocak istatistiği 3. ve 4. haftayı değiştirebilir.
+
+Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap başka bir soruyla değişir. Tutar, mağaza uygulaması (K4), Google Takvim (K7) ve WhatsApp anılmaz; değerlendirme videosu yapılmaz. Ramazan Bayramı tarihi metne yazılmadan önce teyit edilir.
+
+| Gün | İçerik | Tür | Ne |
+|---|---|---|---|
+| 8 Şubat Pazartesi | `bilgi-hizmet-listesi` (yeni) | Bilgi | Hizmet listenizi nasıl yazarsınız: ad, süre, neyin dahil olduğu; tutar yazılmaz. `fiyat-ne` ile bağlantılı |
+| 9 Şubat Salı | `urun-stok` | Yeniden | Lansman öncesi video, kapanışı "14 gün ücretsiz" (`ortak/yeniden.py`) |
+| 10 Şubat Çarşamba | `not-kagidi` (yeni) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
+| 11 Şubat Perşembe | `soru-online-kapat` (yeni) | Soru-cevap | "Online randevuyu kapatabilir miyim?" Evet: Rezervasyon sayfası'nda online randevu açık/kapalı; onay modu ve kapalı gün ara yollar (Dilim 10) |
+| 12 Şubat Cuma | `tekrarlayan` (yeni) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
+| 13 Şubat Cumartesi | `sablon-hizmetler` (yeni) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
+| 14 Şubat Pazar | `sadakat` | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz" |
+| 15 Şubat Pazartesi | `bilgi-bos-saat` (yeni) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
+| 16 Şubat Salı | 1. en iyi video | Yeniden | 24 Ocak istatistiğine göre, farklı açılış başlığıyla |
+| 17 Şubat Çarşamba | `sesli-mesaj` (yeni) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
+| 18 Şubat Perşembe | `soru-kontor` (yeni) | Soru-cevap | "Mesaj kontörü bitince ne olur?" SMS gönderilmez, uygulama bildirimi sürer, sahibe e-posta gider; kontör paketi alınır (`owner.credits_exhausted`). Tutar yok |
+| 19 Şubat Cuma | `surukle` (yeni) | Ürün | Randevu takvimde sürüklenip başka saate ya da personele taşınır; dolu yere bırakılamaz, müşteriye haber gider (Dilim 2 KK12) |
+| 20 Şubat Cumartesi | `sablon-yorum` (yeni) | Şablon | Müşteri yorumu kartı: alıntı alanı boş, ad yerine baş harf |
+| 21 Şubat Pazar | 2. en iyi video | Yeniden | İstatistiğe göre |
+| 22 Şubat Pazartesi | `bilgi-fotograf-izni` (yeni) | Bilgi | Müşteri fotoğrafını paylaşmadan önce izin istemek; örnek izin cümlesi |
+| 23 Şubat Salı | 3. en iyi video | Yeniden | İstatistiğe göre; yeniden havuzu biter |
+| 24 Şubat Çarşamba | `mesai-sonu` (yeni) | Tanıdık an | 19:58, kapı kilitlenirken: "5 dakikalık bir kesim olur mu?" |
+| 25 Şubat Perşembe | `soru-izin` (yeni) | Soru-cevap | "Personelin izin günü nasıl girilir?" Personel › izin ekle (gün ya da saat); o saatler randevuya kapanır (`TimeOff`, Dilim 10) |
+| 26 Şubat Cuma | `sayfa-galeri` (yeni) | Ürün | Rezervasyon sayfası: galeri (en çok 10 fotoğraf), müşteriye not, görünüm (`RezervasyonSayfasi`, `RezervasyonGaleriFoto`) |
+| 27 Şubat Cumartesi | `sablon-once-sonra` (yeni) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
+| 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
+| 1 Mart Pazartesi | `bilgi-bayram` (yeni) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
+| 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
+| 3 Mart Çarşamba | `erken-gelen` (yeni) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
+| 4 Mart Perşembe | `soru-gelmeyen` (yeni) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
+| 5 Mart Cuma | `sessiz-saat` (yeni) | Ürün | Gece denk gelen müşteri hatırlatması 08:00'e kayar; işletme bildirimi sessiz saatte gelmez (`QuietHoursLocal`) |
+| 6 Mart Cumartesi | `sablon-bayram` (yeni) | Şablon | "Bayramda çalışma saatlerimiz": günler ve saatler boş |
+| 7 Mart Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 
 ### Açıklamalar (açılış sonrası)
 
