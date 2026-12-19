@@ -28,6 +28,7 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "14 gün ücretsiz deneyin · Kart bilgisi gerekmez · omvila.com.tr" (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. On dört gün ücretsiz deneyin… kart bilgisi gerekmeden."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
 | Lansman (reklam) | `yayinda-uzun` | Reklam için 28 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "14 gün ücretsiz deneyin · Kart bilgisi gerekmez". Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 24,5 sn; reklam metni § 5) | — |
 | Tanıdık an 1 | `cumartesi` | "Cumartesi 10:00 için" mesaj, cevapsız arama, Instagram mesajı ve defterden dört istek düşer, aynı saatin üstüne yığılır: "Saat bir, isteyen dört." → "Kime 'evet' dediniz?" Çözüm gösterilmez, OMVILA yalnız sondaki imzada (taslak, 12,5 sn: seslendirmesiz; ses ortam, olay sesleri ve yükselen ritimden oluşur; § 5 Tanıdık an) | — |
+| Tanıdık an 2 | `yoldayim` | 14:00 randevusu "Yoldayım, 5 dk" yazar; saat 14:12, 14:25, 14:38'e atlar, mesajlar gelir ("Az kaldı", "Park yeri arıyorum", "Geldim sayılır"). Sonra günün takvimi domino gibi kayar: "Bir gecikme, bütün gün kayar." Çözüm gösterilmez (taslak, 12,5 sn: seslendirmesiz; ortam, mesaj ve saat sesleri, her gecikmede yarım ton inen bas; § 5 Tanıdık an) | — |
 | Lansman sonrası | `kurucu` | Kurucunun kameraya 30–40 sn konuşması: neden, hangi dert. Kurucu kameraya hazır olduğunda; metni biz hazırlarız | — |
 
 1–7 Aralık 2026'da paylaşıldı. 8–12, açılış tarihi belli olmadığı için hesabı açılışa kadar canlı tutar; açılıştan önce çıkarsa "Yakında" ile, sonra çıkarsa "On dört gün ücretsiz deneyin" ile biter (yalnız kapanış sahnesi ve son cümle değişir).
@@ -600,7 +601,7 @@ Meta reklamı (Instagram Reels ve akış), video `yayinda-uzun.mp4`, kapak `kapa
 | Sıra | Ad | An | Durum |
 |---|---|---|---|
 | 1 | `cumartesi` | Aynı saati dört kanaldan dört kişi ister | Taslak (12,5 sn) |
-| 2 | `yoldayim` | "Yoldayım, 5 dk" ile gerçek saat; bir gecikme günü kaydırır | Fikir |
+| 2 | `yoldayim` | "Yoldayım, 5 dk" ile gerçek saat; bir gecikme günü kaydırır | Taslak (12,5 sn) |
 | 3 | `gece-mesaj` | 23:40, salon kapalı, mesajlar düşer; bağlantı yerinize cevap verir | Fikir |
 
 **cumartesi**
@@ -610,6 +611,15 @@ Cumartesi 10:00. Biri mesaj atar, biri arar, biri Instagram'dan yazar, defterde 
 Sizin en çok istenen saatiniz hangisi? Yorumlara yazın.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #cumartesi #salonhayatı #omvila
+```
+
+**yoldayim**
+```
+"Yoldayım, 5 dakika." Saat 14:00, sonra 14:12, 14:25, 14:38. Bir randevu gecikince arkasındaki bütün gün kayar.
+
+Sizin duyduğunuz en uzun "5 dakika" kaç dakikaydı? Yorumlara yazın.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #gecikme #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş

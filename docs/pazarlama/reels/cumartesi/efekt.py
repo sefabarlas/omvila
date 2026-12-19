@@ -9,123 +9,14 @@
 Anlar video.html'deki animation-delay değerleriyle aynıdır; biri değişirse burası da değişir.
 Kullanım: python3 docs/pazarlama/reels/cumartesi/efekt.py && node docs/pazarlama/reels/ortak/kaydet.mjs cumartesi 12.5
 """
-import math
-import random
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'ortak'))
-from sesler import ORAN, Karisim, nefes, pop, tik, zil, zarf  # noqa: E402
+from sesler import ORAN, Karisim, akor, bas, fon, kalem, makas, nefes, pop, tel, tik, titresim, yukselen, zil, zilcik  # noqa: E402
 
 SURE = 12.5
 VURUS = 0.5  # 120 vuruş/dk; istekler 1, 2, 3, 4. saniyede vuruşa denk gelir
-rnd = random.Random(11)
-
-
-def bas(f, sure=0.45):
-    """Yumuşak bas vuruşu: sinüs ve hafif üst harmonik, hızlı sönüm."""
-    n = int(sure * ORAN)
-    e = zarf(n, 0.006, 0.12)
-    return [(math.sin(2 * math.pi * f * i / ORAN) + 0.3 * math.sin(4 * math.pi * f * i / ORAN)) * e[i] for i in range(n)]
-
-
-def tel(f, sure=0.3):
-    """Kısa, tok tel sesi (karşı vuruş)."""
-    n = int(sure * ORAN)
-    e = zarf(n, 0.003, 0.07)
-    return [(math.sin(2 * math.pi * f * i / ORAN) + 0.5 * math.sin(2 * math.pi * 2.01 * f * i / ORAN) + 0.2 * math.sin(2 * math.pi * 3 * f * i / ORAN)) * e[i] for i in range(n)]
-
-
-def zilcik(sure=0.06):
-    """Hi-hat benzeri kısa parlak gürültü."""
-    n = int(sure * ORAN)
-    e = zarf(n, 0.001, 0.015)
-    cikti, onceki = [], 0.0
-    for i in range(n):
-        x = rnd.uniform(-1, 1)
-        cikti.append((x - onceki) * e[i])  # yüksek geçiren: parlaklık
-        onceki = x
-    return cikti
-
-
-def akor(notalar, sure, atak=0.4, birak=0.8):
-    """Yumuşak tutulan akor (pad): hafif titreşimli sinüsler, yavaş giriş ve çıkış."""
-    n = int(sure * ORAN)
-    a, b = int(atak * ORAN), int(birak * ORAN)
-    cikti = [0.0] * n
-    for f in notalar:
-        for kay in (-0.6, 0.6):  # iki hafif kaymış ses: genişlik
-            ff = f + kay
-            for i in range(n):
-                cikti[i] += math.sin(2 * math.pi * ff * i / ORAN)
-    for i in range(n):
-        g = min(1.0, i / a) * min(1.0, (n - i) / b)
-        cikti[i] *= g / (2 * len(notalar))
-    return cikti
-
-
-def fon(sure):
-    """Uzaktaki fön makinesi: süzgeçli gürültü ve motor tonu, yavaş dalgalanma."""
-    n = int(sure * ORAN)
-    cikti, y1, y2 = [], 0.0, 0.0
-    a1, a2 = 2 * math.pi * 1800 / ORAN, 2 * math.pi * 300 / ORAN
-    for i in range(n):
-        x = rnd.uniform(-1, 1)
-        y1 += a1 * (x - y1)
-        y2 += a2 * (y1 - y2)
-        motor = 0.25 * math.sin(2 * math.pi * 196 * i / ORAN) + 0.1 * math.sin(2 * math.pi * 392 * i / ORAN)
-        dalga = 0.8 + 0.2 * math.sin(2 * math.pi * 0.4 * i / ORAN)
-        cikti.append(((y1 - y2) * 2.2 + motor) * dalga)
-    return cikti
-
-
-def makas():
-    """İki kısa metalik çıt."""
-    cikti = [0.0] * int(0.2 * ORAN)
-    for d in (0.0, 0.09):
-        p = tik(5200, 0.025)
-        q = tik(7300, 0.02)
-        i0 = int(d * ORAN)
-        for i, v in enumerate(p):
-            cikti[i0 + i] += v
-        for i, v in enumerate(q):
-            cikti[i0 + i] += 0.6 * v
-    return cikti
-
-
-def titresim(sure=0.32):
-    """Telefon titreşimi: 160 Hz uğultu, 25 Hz darbeli."""
-    n = int(sure * ORAN)
-    e = zarf(n, 0.01, 1.0)
-    return [math.copysign(1, math.sin(2 * math.pi * 160 * i / ORAN)) * 0.35 * (0.6 + 0.4 * math.sin(2 * math.pi * 25 * i / ORAN)) * e[i] * min(1, (n - i) / (0.03 * ORAN)) for i in range(n)]
-
-
-def kalem(sure=0.5):
-    """Kâğıtta kalem: kısa süzgeçli gürültü vuruşları."""
-    n = int(sure * ORAN)
-    cikti, y = [], 0.0
-    a = 2 * math.pi * 3500 / ORAN
-    for i in range(n):
-        x = rnd.uniform(-1, 1)
-        y += a * (x - y)
-        vurus = abs(math.sin(2 * math.pi * 7 * i / ORAN)) ** 3
-        cikti.append((x - y) * vurus * min(1, (n - i) / (0.05 * ORAN)))
-    return cikti
-
-
-def yukselen(sure):
-    """Yığılmadan önce yükselen gürültü (riser)."""
-    n = int(sure * ORAN)
-    cikti, y = [], 0.0
-    for i in range(n):
-        t = i / n
-        a = 2 * math.pi * (400 + 5000 * t * t) / ORAN
-        x = rnd.uniform(-1, 1)
-        y += a * (x - y)
-        cikti.append(y * t ** 2)
-    return cikti
-
-
 k = Karisim(SURE)
 
 # 1 · Ortam: fön 0–6 sn ve 6,6–10,8 sn (yığılmada o da susar), makas arada
