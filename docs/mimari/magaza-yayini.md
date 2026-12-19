@@ -33,7 +33,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" kuruldu (durum `Active`, 19.12.2026): 18 hizmet, 7 personel, 6 uydurma müşteri, 21.12–2.1 arasında 10 onaylı randevu; randevu hatırlatmaları kapalı; müşteri inceleme numarası hiç girmedi |
 | OMVILA İşletme'de hesap silme | (c) | § 8 R1: Apple 5.1.1(v); API, uygulama, platform paneli main'de (#568, #570, #571, #573, #576) |
 | Canlıda platform panelinin "Kapatma talebi" sekmesi | (c) | 19 Aralık'ta `canli-dagitim` ile `53a4e14b` canlıda (önce test sunucusunda denendi); #572, #573, #576 dahil |
-| Gönderilecek iOS yapısı | (b) | 19 Aralık: iki uygulama canlı ortamla yapı 122 (`53a4e14b`, R6 Info.plist dahil) TestFlight'a yüklendi. K3 birleşirse `mobil-yayin-ios` (ikisi, canli) yeniden çalıştırılır; gönderimde en son yapı seçilir |
+| Gönderilecek iOS yapısı | (b) | 19 Aralık: iki uygulama canlı ortamla yapı 122 (`53a4e14b`, R6 Info.plist dahil) TestFlight'a yüklendi. K3 birleşirse `mobil-yayin-ios` (ikisi, canli) yeniden çalıştırılır; gönderimde ortamı `canli` olan en son yapı seçilir (§ 7.3) |
 | İşletme uygulamasında kontör ve abonelik satın alma | (c) | § 8 R2: karar 17 Aralık 2026; satın alma akışları uygulamadan kaldırıldı |
 | Play hesap silme bağlantısı (web) | (a) | § 8 R3: `https://omvila.com.tr/yasal/hesap-silme/` (tanıtım sitesi; açılışa kadar test sunucusunda) |
 | Play öne çıkan görsel (1024 × 500) | (c) | § 6; `design/ekranlar/bildirim-dagitim/PlayOneCikan*.png`, yükleme (b) |
@@ -85,7 +85,7 @@ Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkı�
 - [ ] Fiyat ve Bulunabilirlik: Ücretsiz; ülkeler yalnız Türkiye.
 - [ ] Uygulama Gizliliği: § 4.1 tablosu (izleme yok, her tür "kullanıcıya bağlı", amaç "Uygulama İşlevselliği"); Yayınla.
 - [ ] Sürüm 1.0.0 sayfası: tanıtım metni, açıklama, anahtar kelimeler (§ 3), destek URL'si `https://omvila.com.tr/yasal/iletisim/`, pazarlama URL'si `https://omvila.com.tr`, telif hakkı satırı "2026 " + satıcı adı, 6,9 inç ekran görüntüleri (§ 6.1'deki üç PNG, sırayla).
-- [ ] Yapı: 21 Aralık'ta yüklenen yapıyı seçin. Şifreleme sorusu çıkmaz (`ITSAppUsesNonExemptEncryption = false`).
+- [ ] Yapı: 21 Aralık'ta `canli` ortamıyla yüklenen yapıyı seçin; numarasını iş günlüğündeki "Yapı numarası: …, ortam: canli" satırıyla karşılaştırın (§ 7.3). Şifreleme sorusu çıkmaz (`ITSAppUsesNonExemptEncryption = false`).
 - [ ] Uygulama İncelemesi Bilgileri: "Oturum açma gerekli" işaretli; kullanıcı adı alanına uygulamanın inceleme numarası (müşteride müşteri, işletmede sahip numarası; `0` ile değil `5…` diye 10 hane), parola alanına inceleme kodu; Notlar'a § 5.2'deki İngilizce metin (`< >` değerleri doldurulmuş); iletişim bilgisi sizin ad, telefon ve e-postanız.
 - [ ] Sürüm yayını: "Bu sürümü elle yayınla".
 
@@ -416,6 +416,25 @@ Depo değişkeni `OMVILA_SUPPORT_EMAIL` = `info@omvila.com.tr` (GitHub › Setti
 | Gizli değerler | `APP_STORE_CONNECT_*`, `GOOGLE_SERVICE_INFO_PLIST_*`, `APPLE_DEVELOPMENT_CERT_*` | `ANDROID_UPLOAD_KEYSTORE_*`, `GOOGLE_SERVICES_JSON_*`, `PLAY_SERVICE_ACCOUNT_JSON` (Play yüklemesi için; § 2.1 adım 8) |
 
 Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanalına CI'dan yükleme yoktur; üretime Play Console'da dahili test sürümü yükseltilerek geçilir. Uygulama henüz hiç yayınlanmamışken (taslak uygulama) Play yalnız `draft` sürüm kabul eder; bu durumda Play durumu `draft` seçilir ve sürüm Console'dan yayınlanır.
+
+### 7.3 Mağazadan sonra test ortamını denemek
+
+Mağazadaki yapı yalnız canlıya bağlanır; ortam derlemede seçilir, uygulamada ortam değiştirici yoktur (ürün sahibi kararı, 20 Aralık 2026). Test ortamı ayrı bir yapıyla denenir. Bu yapı mağaza uygulamasıyla aynı kimliği taşır, telefonda onun yerine geçer; ikisi yan yana kurulamaz.
+
+| | iOS | Android |
+|---|---|---|
+| Yapı | `mobil-yayin-ios`, ortam `test` | `mobil-yayin`, ortam `test`, Play `internal` |
+| Kim kurar | App Store Connect kullanıcıları (dahili test), TestFlight'tan | Dahili test listesindeki Google hesapları, Play'den |
+| Canlıya dönüş | Uygulamayı App Store'dan yeniden kurmak | Hesabı dahili test listesinden çıkarıp Play'den yeniden kurmak |
+
+Kurallar:
+
+1. **Test yapısı incelemeye gönderilmez, üretime yükseltilmez.** iOS'ta gönderim sayfasında yalnız ortamı `canli` olan yapı seçilir. Yapının ortamı TestFlight'ta görünmez; iş günlüğündeki "Yapı numarası: …, ortam: …" satırına bakılır. Test yapısı canlıdan sonra yüklendiyse "en son yapı" odur.
+2. **Android'de üretime geçmeden önce dahili kanala canlı yapı yüklenir.** Üretime dahili test sürümü yükseltilerek çıkılır (§ 7.2). Dahili kanalda test yapısı varken yükseltme yapılırsa mağazaya test sunucusuna bağlı uygulama çıkar. Sıra: `mobil-yayin` ortam `canli`, Play `internal` → dahili testte kurup canlıya bağlandığını deneyin → yükseltin.
+3. **İş akışlarında ortamın varsayılanı `test`'tir.** Canlı yapı için ortam her seferinde elle `canli` seçilir.
+4. **Dahili test listesi canlıda kalacak telefonları içermez.** Android'de listedeki hesaplar sürüm kodu yüksek olan test yapısını otomatik güncellemeyle alır; iOS'ta TestFlight'tan kurmayan telefon etkilenmez.
+
+Canlı ve test uygulamasını aynı telefonda yan yana tutmak gerekirse ayrı kimlikli bir test uygulaması (Flutter flavor, `com.omvila.app.test` gibi; yeni App ID, Firebase uygulaması ve Play kaydı) kurulur; bugün gerekmiyor.
 
 ## 8. Riskler ve karar bekleyenler
 
