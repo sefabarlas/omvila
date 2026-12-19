@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using NodaTime;
+using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Identity.Domain;
@@ -27,6 +28,7 @@ internal sealed class ManageSignupService(
     RefreshTokenService refreshTokens,
     AccessTokenIssuer accessTokens,
     IIdGenerator ids,
+    IOutbox outbox,
     IClock clock,
     IOptions<LegalOptions> legal)
 {
@@ -80,6 +82,9 @@ internal sealed class ManageSignupService(
         db.Memberships.Add(membership);
         await db.SaveChangesAsync(ct);
         await subscriptions.StartTrialAsync(tenant.BrandId, PlatformDefaults.DefaultTimeZoneId, ct);
+
+        // Kural: T-180 — OMVILA ekibine "Yeni işletme kaydı" e-postası (kayıtla aynı commit'te; demo tohumlaması bu yoldan geçmez).
+        await outbox.EnqueueAsync(new BrandSignedUp(tenant.BrandId, command.BusinessName, command.IndustryCode, now), ct);
 
         // Kayıtta "hatırla" seçeneği yok (sözleşme): web oturumu girişteki varsayılanla (hatırlama kapalı) açılır.
         var refresh = await refreshTokens.IssueAsync(user.Id, membership.Id, clientType, rememberDevice: false, ct);

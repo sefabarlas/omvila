@@ -185,4 +185,16 @@ public static class NotificationEvents
     /// ulaşıldı (T-167). Adres boşsa yalnız günlük.
     /// </summary>
     public const string OpsOtpBudget = "ops.otp_budget";
+
+    /// <summary>OMVILA ekibine e-posta: yeni işletme kaydı; sahibin adı ve telefonuyla (T-180).</summary>
+    public const string OpsBrandSignedUp = "ops.brand_signed_up";
+
+    /// <summary>OMVILA ekibine e-posta: salon havaleyi bildirdi, onay kuyruğunda (T-180).</summary>
+    public const string OpsPaymentNoticeSubmitted = "ops.payment_notice_submitted";
+
+    /// <summary>OMVILA ekibine e-posta: SMS gönderen adı başvurusu, onay kuyruğunda (T-180).</summary>
+    public const string OpsSmsSenderRequested = "ops.sms_sender_requested";
+
+    /// <summary>OMVILA ekibine e-posta: işletmeyi kapatma talebi, onay kuyruğunda (T-180).</summary>
+    public const string OpsBrandClosureRequested = "ops.brand_closure_requested";
 }

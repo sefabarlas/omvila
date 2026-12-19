@@ -8,6 +8,7 @@ using NodaTime;
 using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Idempotency;
+using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Infrastructure.Security;
 using Omvila.Infrastructure.Sms;
@@ -76,7 +77,13 @@ internal static partial class SmsEndpoints
     }
 
     private static async Task<IResult> RequestSenderAsync(
-        SmsSenderRequest body, IDbSession session, NotificationsDbContext db, IClock clock, IOptions<SmsOptions> smsOptions, CancellationToken ct)
+        SmsSenderRequest body,
+        IDbSession session,
+        NotificationsDbContext db,
+        IOutbox outbox,
+        IClock clock,
+        IOptions<SmsOptions> smsOptions,
+        CancellationToken ct)
     {
         // Kural: T-62 (6) — 3–11 büyük Latin harf/rakam, en az bir harf.
         if (body.Name is null || !NamePattern().IsMatch(body.Name))
@@ -102,6 +109,8 @@ internal static partial class SmsEndpoints
         }
 
         await db.SaveChangesAsync(ct);
+        // Kural: T-180 — başvuru OMVILA ekibine e-postayla bildirilir (onay kuyruğu).
+        await outbox.EnqueueAsync(new SmsSenderRequested(brandId, body.Name), ct);
         return TypedResults.Created("/api/v1/manage/brand/sms", SmsSenderResponse.From(sender, smsOptions.Value.DefaultSender));
     }
 
