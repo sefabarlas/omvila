@@ -533,7 +533,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 11 Ocak Pazartesi | `bilgi-hatirlatma` (taslak hazır) | Bilgi | Hatırlatma mesajını nasıl yazarsınız: ne zaman gider, içinde ne olur (saat, adres, değiştirme yolu), örnek metinler |
 | 12 Ocak Salı | `kapora` | Yeniden | |
 | 13 Ocak Çarşamba | `yanlis-gun` (taslak hazır) | Tanıdık an | Müşteri kapıda: "Bugün değil miydi?" Randevusu yarın; bugünün takvimi dolu |
-| 14 Ocak Perşembe | `soru-uygulama` (yeni) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
+| 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
 | 15 Ocak Cuma | `onay` (yeni) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
 | 16 Ocak Cumartesi | `sablon-kurallar` (yeni) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
 | 17 Ocak Pazar | `hatirlatma` | Yeniden | |
@@ -815,6 +815,25 @@ Unutan müşteri kötü niyetli değildir; hatırlatma ona gelemeyeceğini zaman
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hatırlatma #salonyönetimi #omvila
+```
+
+### Soru-cevap
+
+Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5): soru (koyu), cevap, "sonra ne olur" (koyu). Cevap ürünün bugünkü gerçeğine dayanır, yeni vaat ve sayı yok; kanal adı (SMS, WhatsApp) gerekmedikçe anılmaz, mağaza uygulamaları (K4) anılmaz. Son sayfa yorumda soru ister: sonraki soru-cevaplar yorumlardan da seçilebilir. PNG'ler `sayfala.mjs` ile (git dışında).
+
+| Sıra | Ad | Soru | Durum |
+|---|---|---|---|
+| 1 | `soru-uygulama` | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıya dokunur, hizmeti ve saati seçer, telefonuna gelen kodu yazar; randevusunu mesajdaki bağlantıdan görür, süre içinde değiştirir ya da iptal eder | Taslak |
+
+**soru-uygulama**
+```
+"Müşterim uygulama indirmek zorunda mı?" Hayır. Bağlantınıza dokunur, hizmeti ve boş saati seçer, telefonuna gelen kodu yazar; üyelik ve şifre yok. Randevusunu da mesajdaki bağlantıdan görür, değiştirir.
+
+Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #randevu #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
