@@ -1,0 +1,212 @@
+{
+  "$comment": "Veri işleme eki (/yasal/veri-isleme-eki/, VeriIslemeEki.png). Kullanım koşullarının parçasıdır; sürümü kullanım koşullarıyla aynı tutulur (scripts/check_legal_versions.py). Gerekçe ve varsayımlar: docs/hukuk/veri-isleme-eki-taslak.md. {ARSIV_GUNU} site.json cancelledArchiveDays.",
+  "version": "2026-12-19",
+  "title": "Veri işleme eki",
+  "lead": "Salonların müşteri verilerini salon adına nasıl işlediğimizi anlatıyoruz. Bu ek kullanım koşullarının parçasıdır; işletme hesabı açılırken koşullarla birlikte kabul edilir.",
+  "sections": [
+    {
+      "id": "taraflar",
+      "title": "Taraflar ve konu",
+      "blocks": [
+        {
+          "p": "Bu ek, OMVILA'yı kullanan işletme (\"salon\") ile OMVILA'yı sunan {AD_SOYAD} ({ADRES}) arasındaki [kullanım koşullarının](/yasal/kullanim-kosullari/) parçasıdır. Salon, müşterilerine ait kişisel verilerin veri sorumlusudur. OMVILA bu verileri salon adına, salonun talimatıyla ve yalnız hizmeti sunmak için işler (6698 sayılı KVKK'ya göre veri işleyen)."
+        },
+        {
+          "p": "Bu ek, OMVILA'nın kendi veri sorumlusu olduğu veriler (işletme hesabı, giriş, abonelik ve fatura, OMVILA uygulaması hesabı) için geçerli değildir; onlar için [KVKK aydınlatma metni](/yasal/kvkk/) geçerlidir."
+        }
+      ]
+    },
+    {
+      "id": "sure",
+      "title": "Süre",
+      "blocks": [
+        {
+          "p": "Ek, salonun hesabı açıldığında yürürlüğe girer ve abonelik sona erip verilerin silinmesi tamamlanana kadar sürer. Gizlilik yükümlülüğü ek sona erdikten sonra da sürer."
+        }
+      ]
+    },
+    {
+      "id": "veriler",
+      "title": "İşlenen veriler ve ilgili kişiler",
+      "blocks": [
+        {
+          "p": "İlgili kişiler salonun müşterileri (randevu alan, bekleme listesine veya kapıda sıraya yazılan, salonun elle eklediği kişiler) ve personel kaydındaki çalışma bilgileri için salonun personelidir."
+        },
+        {
+          "table": {
+            "head": ["Veri kategorisi", "Veriler"],
+            "rows": [
+              ["Kimlik", "Ad soyad, doğum yılı (isteğe bağlı)"],
+              ["İletişim", "Cep telefonu, e-posta"],
+              [
+                "Müşteri işlem",
+                "Randevular, hizmet ve personel tercihi, notlar, bekleme listesi ve kapıda sıra kaydı, değerlendirmeler, paketler, sadakat damgaları, hediye çekleri"
+              ],
+              [
+                "Finans",
+                "Kapora, tahsilat, iade ve prim kayıtları (tutar, yöntem, açıklama); kart bilgisi yok"
+              ],
+              ["Pazarlama", "Kanal tercihi ve kampanya onayı kayıtları"],
+              ["İşlem güvenliği", "Onay ve aydınlatma kayıtlarında zaman, metin sürümü, IP adresi"],
+              ["Personel", "Ad, fotoğraf, çalışma saatleri, izinler, prim oranları"]
+            ]
+          }
+        },
+        {
+          "p": "Sağlık verisi ve diğer özel nitelikli kişisel veriler işlenmez; salon bu verileri not alanlarına ve etiketlere yazmaz. Tam doğum tarihi, kimlik numarası, cinsiyet ve kart bilgisi tutulmaz."
+        }
+      ]
+    },
+    {
+      "id": "amac",
+      "title": "İşlemenin amacı ve salonun talimatı",
+      "blocks": [
+        {
+          "p": "Verileri yalnız şu amaçlarla işleriz: randevu almak ve yönetmek, randevu ve kapora bildirimlerini göndermek, salonun kasa, paket, prim ve rapor kayıtlarını tutmak, salonun istediği dışa aktarma, silme ve takvim aktarımını yapmak, hizmetin güvenliğini ve sürekliliğini sağlamak."
+        },
+        {
+          "p": "Salonun talimatı bu ek, kullanım koşulları ve salonun panelde yaptığı ayarlar ile işlemlerdir: saklama süresi, bildirim ayarları, dışa aktarma, KVKK silme talebi, takvim bağlantısı gibi. Bu verileri kendi amaçlarımız için kullanmaz, satmaz, reklam için kullanmaz ve başka bir işletmeyle paylaşmayız. Bir talimatın kanuna aykırı olduğunu düşünürsek salonu bilgilendiririz ve o talimatı uygulamayabiliriz."
+        }
+      ]
+    },
+    {
+      "id": "gizlilik",
+      "title": "Gizlilik",
+      "blocks": [
+        {
+          "p": "Verilere OMVILA'da yalnız hizmeti sunmak, destek vermek ve güvenliği sağlamak için gereken kişiler, gerektiği kadar erişir. Bu kişiler gizlilik taahhüdüyle bağlıdır ve platform ekibinin her görüntülemesi denetim kaydına yazılır. Platform ekibi salonun verisini değiştiremez. Gizlilik yükümlülüğü ek ve görev sona erdikten sonra da sürer."
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik tedbirleri",
+      "blocks": [
+        {
+          "p": "KVKK md. 12 uyarınca şu teknik ve idari tedbirleri alırız:"
+        },
+        {
+          "ul": [
+            "Her salonun verisi veritabanı düzeyinde ayrılır; bir salon başka salonun verisini göremez.",
+            "Rol ve yetki denetimi uygulanır; personel rolünde telefon numarası maskeli gösterilir.",
+            "IBAN ve takvim erişim anahtarları şifreli saklanır; doğrulama kodları ve oturum anahtarları yalnız özetleriyle tutulur.",
+            "Bağlantılar HTTPS ile şifrelenir; hız sınırları ve giriş deneme kilidi uygulanır.",
+            "Günlüklere ad, telefon, IBAN ve not içeriği yazılmaz.",
+            "Yüklenen fotoğraflardaki konum ve cihaz bilgisi silinir; dışa aktarma bağlantıları kısa ömürlü ve imzalıdır.",
+            "Sunucular ve yedekler Türkiye'dedir; yedekler her gün alınır ve şifrelidir.",
+            "Saklama süresi dolan veriler her gün çalışan işlerle silinir veya anonim hale getirilir.",
+            "Yazılım bağımlılıkları ve gizli değerler düzenli taranır; erişim yetkileri gözden geçirilir."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alt-isleyenler",
+      "title": "Alt işleyenler",
+      "blocks": [
+        {
+          "p": "Salon, aşağıdaki alt işleyenlerle çalışmamıza bu ekle izin verir. Her alt işleyene bu ekteki yükümlülüklerden az olmayan yükümlülükleri sözleşmeyle yükleriz ve onların işlemlerinden salona karşı sorumluyuz."
+        },
+        {
+          "table": {
+            "head": ["Alt işleyen", "Hizmet", "Konum", "Hangi veri"],
+            "rows": [
+              ["Burtinet", "Sunucu ve veritabanı", "Türkiye (İstanbul)", "Tümü"],
+              [
+                "sunucu.com.tr",
+                "Dosya deposu ve şifreli yedek",
+                "Türkiye (İstanbul)",
+                "Tümü (yedek), fotoğraflar ve dosyalar"
+              ],
+              ["Mutlucell", "SMS gönderimi", "Türkiye", "Telefon, mesaj metni"],
+              [
+                "Verimor",
+                "WhatsApp mesaj aracılığı, yedek SMS gönderimi",
+                "Türkiye",
+                "Telefon, mesaj değişkenleri, teslim durumu"
+              ],
+              [
+                "Meta Platforms (WhatsApp LLC)",
+                "WhatsApp mesajları",
+                "ABD ve hizmet verdiği diğer ülkeler",
+                "Telefon, mesaj değişkenleri (ad, salon, hizmet, randevu saati, kapora tutarı), teslim durumu"
+              ],
+              [
+                "Google (Firebase Cloud Messaging; iOS'ta Apple üzerinden)",
+                "Uygulama bildirimi",
+                "ABD",
+                "Cihaz bildirim anahtarı, bildirim başlığı ve metni"
+              ],
+              [
+                "Google (Google Takvim)",
+                "Personelin bağladığı takvime tek yönlü aktarım",
+                "ABD",
+                "Randevu tarihi, hizmet adı, kısaltılmış müşteri adı; telefon ve not gitmez"
+              ],
+              ["Zoho", "E-posta gönderimi", "AB", "Alıcı e-postası, e-posta içeriği"]
+            ]
+          }
+        },
+        {
+          "p": "Google Takvim yalnız personel kendi takvimini bağlarsa kullanılır. Alt işleyen eklemeyi veya değiştirmeyi yürürlükten en az 15 gün önce e-postayla ve panelde bildiririz. Salon bu süre içinde itiraz edebilir; anlaşamazsak salon aboneliğini iptal edebilir. İptal, kullanım koşullarındaki gibi ödenmiş dönemin sonunda geçerli olur."
+        }
+      ]
+    },
+    {
+      "id": "yurt-disi",
+      "title": "Yurt dışına aktarım",
+      "blocks": [
+        {
+          "p": "Hizmet Türkiye'deki sunucularda çalışır. Yukarıdaki tabloda yurt dışında olan alt işleyenlere aktarım, KVKK md. 9 uyarınca Kişisel Verileri Koruma Kurulu'nun yayımladığı standart sözleşmelere dayanır. Meta'ya aktarımda Meta'nın WhatsApp Business veri aktarım şartlarına ekli standart sözleşme hükümleri uygulanır; aktaran taraf OMVILA'dır. Meta, WhatsApp'ın işletme şartlarına göre mesajların teslim bilgisi gibi bazı verileri güvenlik ve kötüye kullanımı önleme için kendi sorumluluğunda da işleyebilir."
+        },
+        {
+          "p": "Müşteri WhatsApp yerine SMS'i seçerse mesajlar yurt içinden gönderilir ve Meta'ya aktarım olmaz. Salon aktarımı ve SMS seçeneğini kendi aydınlatma metninde anlatır; OMVILA'nın standart aydınlatma metni bunu salon adına anlatır."
+        }
+      ]
+    },
+    {
+      "id": "salon",
+      "title": "Salonun yükümlülükleri",
+      "blocks": [
+        {
+          "ul": [
+            "Müşterileri aydınlatmak salonun yükümlülüğüdür. Rezervasyon sayfası ve OMVILA uygulaması bu bilgiyi formda gösterir. Salon müşteriyi panelden veya OMVILA İşletme'den kendisi eklediğinde, bildirimlerin salon adına OMVILA tarafından WhatsApp veya SMS ile gönderileceğini, WhatsApp'ta bilgilerin Meta'ya aktarılacağını ve müşterinin SMS'i seçebileceğini müşteriye salon anlatır.",
+            "Verileri hukuka uygun elde etmek, doğru ve güncel tutmak ve özel nitelikli veri girmemek salonun sorumluluğundadır.",
+            "Kampanya mesajı için müşteri onayı almak ve İleti Yönetim Sistemi'ne kaydetmek salonun yükümlülüğüdür."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basvurular",
+      "title": "Başvurular, ihlal ve denetim",
+      "blocks": [
+        {
+          "ul": [
+            "Başvurular: müşteriler KVKK md. 11'deki haklarını salona karşı kullanır. Panelde dışa aktarma, düzeltme ve KVKK silme araçları vardır. Bir müşteri salonun verisi için doğrudan bize başvurursa başvuruyu en geç 5 iş günü içinde salona iletir, müşteriye salona yönlendirdiğimizi bildiririz.",
+            "İhlal bildirimi: salonun verisini etkileyen bir veri ihlalini öğrendiğimiz andan itibaren gecikmeksizin, en geç 48 saat içinde salona e-postayla bildiririz. Bildirimde ihlalin ne zaman ve nasıl olduğu, etkilenen veri ve kişi grupları, olası sonuçları ve aldığımız tedbirler yer alır; bilmediklerimizi öğrendikçe tamamlarız. Salonun Kurul'a ve müşterilerine 72 saat içinde yapacağı bildirim için gereken bilgiyi veririz.",
+            "Denetim: salon, bu ekteki yükümlülüklere uyduğumuzu gösteren bilgi ve belgeleri (veri envanteri, tedbirler, alt işleyen listesi) isteyebilir; en geç 30 gün içinde veririz. Bunlar yetmezse salon, önceden yazılı bildirerek, yılda en fazla bir kez ve masrafı kendisine ait olmak üzere, diğer salonların verisini ve hizmetin güvenliğini etkilemeyecek biçimde denetim yaptırabilir. Kişisel Verileri Koruma Kurulu'nun denetimlerinde iş birliği yaparız."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sona-erme",
+      "title": "Sözleşme sona erince",
+      "blocks": [
+        {
+          "p": "Abonelik sona erince veriler {ARSIV_GUNU} gün görünür ve panelden dışa aktarılabilir kalır. Bu sürenin sonunda salonun müşteri verileri en geç 90 gün içinde silinir veya anonim hale getirilir; şifreli yedeklerde silinen veri en fazla 16 gün daha kalır. Kanunun saklamamızı zorunlu kıldığı kayıtlar bu süre kadar saklanır ve başka amaçla kullanılmaz. Salon kendi kanuni saklama yükümlülükleri (ör. vergi kayıtları) için verilerini abonelik sona ermeden dışa aktarır."
+        }
+      ]
+    },
+    {
+      "id": "degisiklik",
+      "title": "Değişiklik ve iletişim",
+      "blocks": [
+        {
+          "p": "Bu ek kullanım koşullarıyla birlikte değişir; önemli değişiklikleri yürürlükten en az 15 gün önce e-postayla ve panelde bildiririz. Sorularınız için {EPOSTA} adresine yazabilirsiniz."
+        }
+      ]
+    }
+  ]
+}
