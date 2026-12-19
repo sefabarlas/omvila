@@ -7,7 +7,8 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// Hareket yarışına girmez (ham işaretçi dinleyicisi): butonlar, sürükleme ve
 /// iki parmakla yakınlaştırma eskisi gibi çalışır. Başka bir metin alanına
-/// basınca odak oraya geçer, klavye kapanmaz. Alana odaklanınca yapılan
+/// basınca odak oraya geçer, klavye kapanmaz; alanın menüsüne ve seçim
+/// tutamaçlarına basmak da odağı bırakmaz. Alana odaklanınca yapılan
 /// kaydırma parmakla olmadığı için klavyeyi kapatmaz.
 class KeyboardDismiss extends StatelessWidget {
   /// Klavyeyi kapatma.
@@ -27,10 +28,20 @@ class KeyboardDismiss extends StatelessWidget {
     }
   }
 
+  /// Metin alanı ya da onun "Yapıştır" menüsü ve seçim tutamaçları: Flutter
+  /// bunları alanla aynı dokunma grubuna koyar (TextFieldTapRegion). Menüye
+  /// basınca odak bırakılırsa menü parmak kalkmadan kapanır, yapıştırma
+  /// olmaz (#530).
   static bool _onTextField(PointerDownEvent event) {
     final result = HitTestResult();
     WidgetsBinding.instance.hitTestInView(result, event.position, event.viewId);
-    return result.path.any((entry) => entry.target is RenderEditable);
+    return result.path.any(
+      (entry) => switch (entry.target) {
+        RenderEditable() => true,
+        RenderTapRegion(:final groupId) => groupId == EditableText,
+        _ => false,
+      },
+    );
   }
 
   @override
