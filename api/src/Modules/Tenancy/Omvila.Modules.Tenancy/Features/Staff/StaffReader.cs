@@ -13,7 +13,9 @@ namespace Omvila.Modules.Tenancy.Features.Staff;
 /// Personel okuma: kapsam (jetondaki şubeler), liste özeti ve ayrıntı. Rol ve üyelik durumu Identity'den,
 /// hizmetler Catalog'dan gelir. Kapsam dışı personel bulunamaz (404).
 /// </summary>
-internal sealed class StaffReader(TenancyDbContext db, IStaffMemberships memberships, IStaffServiceAssignments services, Integrations.Contracts.ICalendarLinkQueries calendars)
+internal sealed class StaffReader(
+    TenancyDbContext db, IStaffMemberships memberships, IStaffServiceAssignments services, Integrations.Contracts.ICalendarLinkQueries calendars,
+    IPermissionResolver permissions)
 {
     public async Task<Domain.Staff?> FindAsync(Guid brandId, Guid staffId, ClaimsPrincipal user, bool track, CancellationToken ct)
     {
@@ -51,7 +53,8 @@ internal sealed class StaffReader(TenancyDbContext db, IStaffMemberships members
         return [.. staff.Select(s => Summary(s, [.. branchesByStaff[s.Id]], info.GetValueOrDefault(s.Id)))];
     }
 
-    public async Task<StaffDetailResponse> DetailAsync(Domain.Staff staff, CancellationToken ct)
+    /// <summary>Ayrıntı; tam telefon yalnız <paramref name="viewer"/> staff.manage izinliyse (T-182), diğerlerinde maskeli.</summary>
+    public async Task<StaffDetailResponse> DetailAsync(Domain.Staff staff, ClaimsPrincipal viewer, CancellationToken ct)
     {
         var links = await db.StaffBranches.AsNoTracking().Where(b => b.StaffId == staff.Id && b.IsActive).OrderByDescending(b => b.IsPrimary).ToListAsync(ct);
         var linkIds = links.Select(l => l.Id).ToList();
@@ -62,7 +65,7 @@ internal sealed class StaffReader(TenancyDbContext db, IStaffMemberships members
         var calendar = (await calendars.GetStatusesAsync(staff.BrandId, [staff.Id], ct)).GetValueOrDefault(staff.Id);
         return new StaffDetailResponse(
             summary.Id, summary.FullName, summary.DisplayName, summary.Title, summary.PhotoUrl, summary.CalendarColor, summary.IsBookableOnline,
-            summary.IsActive, summary.BranchIds, summary.Role, summary.MembershipStatus, info?.PhoneMasked, staff.Bio,
+            summary.IsActive, summary.BranchIds, summary.Role, summary.MembershipStatus, info?.PhoneMasked, CanManage(viewer) ? info?.PhoneE164 : null, staff.Bio,
             staff.ServiceCommissionPercent, staff.SaleCommissionPercent,
             [.. assigned.Select(a => new StaffServiceDto(a.ServiceId, a.DurationOverrideMinutes, a.Surcharge, a.CommissionPercentOverride))],
             [.. links.Select(l => new StaffBranchHoursDto(l.BranchId, new WeeklyHoursDto(
@@ -72,6 +75,9 @@ internal sealed class StaffReader(TenancyDbContext db, IStaffMemberships members
             calendar,
             staff.Version.ToString(CultureInfo.InvariantCulture));
     }
+
+    private bool CanManage(ClaimsPrincipal viewer) =>
+        viewer.FindFirst(OmvilaClaims.Role)?.Value is { } role && permissions.Resolve(role, Permissions.Staff.Manage) is not null;
 
     private static StaffSummaryResponse Summary(Domain.Staff s, IReadOnlyList<Guid> branchIds, MembershipInfo? info) => new(
         s.Id, s.FullName, s.DisplayName, s.Title, s.PhotoUrl, s.CalendarColor, s.IsBookableOnline, s.IsActive, branchIds, info?.Role, info?.Status);

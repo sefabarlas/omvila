@@ -51,6 +51,6 @@ internal static class StaffEndpoints
     private static async Task<IResult> GetAsync(Guid staffId, HttpContext http, ITenantContext tenant, StaffReader reader, CancellationToken ct)
     {
         var staff = await reader.FindAsync(tenant.RequireBrandId(), staffId, http.User, track: false, ct);
-        return staff is null ? Error.NotFound().ToProblem() : VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, ct));
+        return staff is null ? Error.NotFound().ToProblem() : VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, http.User, ct));
     }
 }
