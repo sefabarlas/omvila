@@ -592,7 +592,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 28 Ocak Perşembe | `soru-veri` (taslak hazır) | Soru-cevap | "Müşteri listem kimde kalır?" Sizde; CSV ile dışa aktarılır, OMVILA başka markaya göstermez |
 | 29 Ocak Cuma | `personel` (taslak hazır) | Ürün | Personel kendi takvimini görür, yetkileri siz verirsiniz, müşteri numarası personelde maskelidir (`PersonelYetkileri`, `PersonelRol`) |
 | 30 Ocak Cumartesi | `sablon-ekibimiz` (taslak hazır) | Şablon | "Ekibimizle tanışın": fotoğraf ve unvan alanları boş |
-| 31 Ocak Pazar | `tekrar-randevu` | Yeniden | |
+| 31 Ocak Pazar | `tekrar-randevu` (taslak hazır) | Yeniden | `tekrar-randevu-deneyin`, 13,6 sn |
 | 1 Şubat Pazartesi | `bilgi-hediye-ceki` (aday) | Bilgi | Sevgililer Günü'ne iki hafta: salonda hediye çeki nasıl satılır (geçerlilik, iade ve süresi dolan bakiye anılmaz, H-06) |
 | 2 Şubat Salı | `daginik-gun` | Yeniden | |
 | 3 Şubat Çarşamba | `iki-ayse` (aday) | Tanıdık an | "Ayşe Hanım geldi." Hangi Ayşe? Aynı gün iki Ayşe, defterde soyadı yok |
@@ -892,6 +892,15 @@ Salonda bilgisayar olmasa da olur. Telefon numaranızla kaydolur; saatleri, hizm
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #salonyönetimi #salonuygulaması #randevu #onlinerandevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**tekrar-randevu, yeniden** (31 Ocak)
+```
+Her ay gelen müşteriniz bu ay uğramadıysa OMVILA bunu fark eder. Her müşterinin ne sıklıkla geldiğini bilir, zamanı geçeni Müşteriler › Tekrar zamanı listesinde gösterir. Siz arar, "Arandı" diye işaretlersiniz; OMVILA müşterinize mesaj göndermez.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#salonyönetimi #müşteritakibi #randevu #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
