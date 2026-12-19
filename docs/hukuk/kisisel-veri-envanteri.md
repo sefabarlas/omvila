@@ -23,7 +23,7 @@ Bu envanter H-02 ve H-03'ün hukukçuya götürülecek girdisidir.
 | Veri | Veri sorumlusu | OMVILA'nın rolü | Not |
 |---|---|---|---|
 | İşletme hesabı: salon sahibi, yönetici, personel kullanıcıları; marka, şube, abonelik, fatura | OMVILA | Veri sorumlusu | Sözleşme (kullanım koşulları) OMVILA ile salon arasında |
-| Personel kaydı (`tenancy.staff`: ad, fotoğraf, çalışma saati, izin, prim oranı) | **Karma, karar gerekiyor** | Salonun iş ilişkisi verisi için veri işleyen; personelin kendi hesabı için veri sorumlusu | Prim, izin, çalışma saati salonun işveren sıfatıyla tuttuğu veridir |
+| Personel kaydı (`tenancy.staff`: ad, fotoğraf, çalışma saati, izin, prim oranı) | Salon (Brand); personelin giriş hesabı OMVILA | Salonun iş ilişkisi verisi için veri işleyen; personelin kendi hesabı için veri sorumlusu | Prim, izin, çalışma saati salonun işveren sıfatıyla tuttuğu veridir. Ürün sahibi kararı (19.12.2026): veri işleme ekinde salon adına işlenen veri sayılır; hukukçuya yine sorulur (§ 10 soru 2) |
 | Salon müşterisi: kart, randevu, ödeme, paket, not, değerlendirme, bekleme, kapıda sıra, rıza | Salon (Brand) | Veri işleyen (H-02) | Salon başına ayrı RLS; OMVILA bu veriyi kendi amacıyla kullanmaz |
 | Müşteri uygulaması hesabı (`customers.customers` küresel kimlik, cihaz, kayıtlı salonlar, uygulama içi bildirim) | OMVILA | Veri sorumlusu | Kimlik birden çok salonda ortak; aydınlatma taslağı bunu OMVILA'ya bağlıyor (T-154) |
 | Platform ekibi (`identity.users.platform_role`, denetim kaydı) | OMVILA | Veri sorumlusu | |
@@ -105,7 +105,7 @@ VERBİS'te işaretlenecek tedbirler (kodda ve belgelerde karşılığı olanlar)
 | E2 | `walk_in_tickets.customer_name` ve `phone_e164` hiç silinmiyor, KVKK silmesi ve `ApplyRetention` bu tabloya dokunmuyor (Scheduling katılımcısı yalnız yaklaşan randevuları iptal ediyor) | Silme talebi yerine getirilmiş sayılır ama ad ve telefon kalır | Erasure katılımcısında karta bağlı biletleri anonimleştirmek; karta bağlı olmayanları sıra gününden N gün sonra silmek **Uygulandı (T-169):** karta bağlı biletin anonimleşmesi koddaydı (#104) ve artık testle doğrulanıyor; karta bağlı olmayan bilet sıra gününden 30 gün sonra silinir. |
 | E3 | Anonimleştirmede serbest metinler kalıyor: `appointments.customer_note`, `staff_note`, `cancellation_note`, `waitlist_entries.note`, `sales.payments.reference`, `customer_packages.refund_note`, `reviews.comment` | Notta ad, telefon veya sağlık bilgisi yazılmışsa anonim kayıt kişiyi belirlenebilir kılar | Erasure ve retention'da müşteriye ait serbest metinleri boşaltmak (işlem tutarları kalır) **Uygulandı (T-169):** notlar, ödeme açıklaması, paket iade notu; ürün sahibi kararıyla (8 Aralık 2026) `reviews.comment` ve salonun yanıtı (`reply_text`, yanıt zamanı ve yanıtlayan) da boşalır, puan kalır. |
 | E4 | Yarım kalan `customer_imports.rows` (tüm CSV satırları) `expires_utc` sonrası silinmiyor | Salonun yüklediği müşteri listesi süresiz kalır | E1 işine eklemek **Uygulandı (T-169).** |
-| E5 | Arşivlenen markanın (abonelik bitti, `brand_archived_utc`) verisi için silme süresi ve işi yok; işletme kullanıcısı hesabını silme yolu yok | Veri sorumlusu olarak OMVILA'nın saklama süresi tanımsız; veri işleyen olarak sözleşme bitince salonun verisini iade/silme yükümlülüğü | Ürün kararı: arşivden N ay sonra salon verisinin silinmesi (dışa aktarma imkânıyla), fatura kayıtları VUK süresince |
+| E5 | Arşivlenen markanın (abonelik bitti, `brand_archived_utc`) verisi için silme süresi ve işi yok; işletme kullanıcısı hesabını silme yolu yok | Veri sorumlusu olarak OMVILA'nın saklama süresi tanımsız; veri işleyen olarak sözleşme bitince salonun verisini iade/silme yükümlülüğü | **Süre kararlaştı (ürün sahibi, 19.12.2026; veri işleme eki):** arşivden sonra en geç 90 gün içinde salonun müşteri verisi silinir veya anonimleşir, yedekte en çok 16 gün daha kalır; fatura kayıtları VUK süresince. Silme işi yazılacak (ilk ücretli abonelik sona ermeden önce) |
 | E6 | Uygulama günlüklerinin (Serilog) saklama süresi ve konumu tanımlı değil | IP ve kimlik içeren günlükler süresiz kalabilir | Canlı ortamda (A1) günlük döndürme ve azami süre (öneri 6 ay–1 yıl) |
 | E7 | `guvenlik-kvkk.md` envanterinde "cinsiyet" alanı geçiyor; kodda böyle bir alan yok | Belge hatası | Bu PR'da belgeden çıkarıldı |
 | E8 | Google Takvim etkinlik başlığında kısaltılmış müşteri adı (ad + soyadın baş harfi) ABD'ye gidiyor | Yurt dışı aktarım; salonun aydınlatmasında yazmıyor | Karar (8 Aralık 2026): ad kalır; salon adına standart aydınlatma metnine (`StandardPrivacyNotice`, yeni sürüm) ve veri işleme ekine yazılır **Uygulandı (T-169):** standart metin sürümü `Legal:StandardPrivacyNoticeVersion` 2026-12-08. |
@@ -128,7 +128,7 @@ VERBİS'te işaretlenecek tedbirler (kodda ve belgelerde karşılığı olanlar)
 | Fatura ve muhasebe kaydı | 5 yıl (VUK), ticari defter belgesi 10 yıl (TTK) | Hesap yılı sonu | Silme | ❌ (henüz fatura kesilmiyor, S-14) |
 | Kapıda sıra bileti | 30 gün (karta bağlı değilse); karta bağlıysa kartla | Sıra günü | Silme / anonimleştirme | ✅ `PurgeExpiredRecords`, katılımcı |
 | Dışa aktarma dosyası | 7 gün | Hazırlanma | Silme | ✅ |
-| Arşivlenmiş marka verisi | Karar | Arşiv | Silme / iade | ❌ E5 |
+| Arşivlenmiş marka verisi | 90 gün (veri işleme eki) | Arşiv | Silme / anonimleştirme | ❌ E5 (iş yazılacak) |
 | Uygulama günlükleri | Öneri 6 ay | Kayıt | Döndürme | ❌ E6 |
 | Veritabanı yedeği | 14 gün (WAL-G; nesne kilidi ve temizlik nedeniyle en çok yaklaşık 16 gün), yerel `pg_dump` 7 gün ([canli-ortam.md](../mimari/canli-ortam.md)) | Yedek anı | Süresi dolan yedek silinir; anonimleştirilen veri yedekte en fazla bu süre kalır. Silinen dosyanın eski sürümü dosya deposunda 7 gün kalır | ✅ plan (A1) |
 
@@ -170,7 +170,7 @@ Diğer istisnalar (OMVILA'ya uygulanmaz): noterler, avukatlar, mali müşavirler
 
 ### 9.5 VERBİS'ten bağımsız, açılıştan önce yapılacaklar
 1. **Yurt dışı aktarım** (md. 9, 7499 ile değişik; Yurt Dışına Aktarım Yönetmeliği, RG 10.07.2024): Firebase (ABD), WhatsApp/Meta (ABD ve diğer ülkeler; H-07 K1: Meta'nın veri aktarım ekindeki SS-2, OMVILA bildirir), Zoho Mail (AB), Google Takvim (ABD) ve açılışa kadar Hostinger (Almanya) için Kurul'un standart sözleşmesi; imzadan sonra **5 iş günü** içinde Kurum'a bildirim (Standart Sözleşme Bildirim Modülü). Bildirmeme cezası veri işleyene de uygulanır (md. 18/1-d). [R]
-2. **Veri işleme eki** (salon aboneliği): OMVILA'nın veri işleyen olduğu, talimatla işleme, alt işleyen listesi ve ülkeleri (§ 5), sözleşme bitince iade veya silme (E5).
+2. **Veri işleme eki** (salon aboneliği): yazıldı ve yayına hazır (19.12.2026, [veri-isleme-eki-taslak.md](veri-isleme-eki-taslak.md), `/yasal/veri-isleme-eki/`): OMVILA veri işleyen, talimatla işleme, alt işleyen listesi ve ülkeleri (§ 5), ihlalde salona 48 saat, arşivden sonra 90 gün içinde silme. Silmeyi yapan iş henüz yok (E5).
 3. **Saklama ve imha politikası** (§ 8) ve **veri ihlali müdahale planı** (72 saat).
 4. **İYS:** açılış duyurusu ticari iletidir ([aydinlatma-taslak.md](aydinlatma-taslak.md) "Metin dışı yükümlülükler" 2).
 5. Bu envanteri hukukçuya götürmek (§ 10).
