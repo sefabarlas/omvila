@@ -135,6 +135,9 @@ public static class NotificationsModule
         services.AddIntegrationEventHandler<Platform.Contracts.PaymentNoticeSubmitted, EmailOpsAboutTeamEvents>();
         services.AddIntegrationEventHandler<SmsSenderRequested, EmailOpsAboutTeamEvents>();
         services.AddIntegrationEventHandler<Platform.Contracts.BrandClosureRequested, EmailOpsAboutTeamEvents>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionReadOnly, EmailOpsAboutTeamEvents>();
+        services.AddIntegrationEventHandler<Platform.Contracts.SubscriptionCancelled, EmailOpsAboutTeamEvents>();
+        services.AddIntegrationEventHandler<Platform.Contracts.StalledOnboardingDigestDue, EmailOpsAboutTeamEvents>();
     }
 
     // Müşteriye salon adına randevu e-postaları (T-149); SMS ve push işleyicilerinden bağımsız.

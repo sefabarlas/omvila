@@ -41,6 +41,15 @@ public sealed class PlatformOptions
     /// <summary>AdvanceSubscriptionStatuses turu (dakika). Kurallar gün bazlıdır; saatlik tur yeterlidir.</summary>
     public int AdvanceSubscriptionStatusesIntervalMinutes { get; set; }
 
+    /// <summary>StalledOnboardingDays: kaydının üzerinden bu kadar gün geçip kurulumu eksik marka ekip e-postasında listelenir (T-180).</summary>
+    public int StalledOnboardingDays { get; set; }
+
+    /// <summary>StalledOnboardingDigestHour: kurulumda takılanlar e-postasının kuyruğa girdiği saat (Europe/Istanbul, 0–23; T-180).</summary>
+    public int StalledOnboardingDigestHour { get; set; }
+
+    /// <summary>QueueStalledOnboardingDigest turu (dakika); saatlik tur yeterlidir, tekrarı e-posta damgası önler.</summary>
+    public int QueueStalledOnboardingDigestIntervalMinutes { get; set; }
+
     /// <summary>Banka dökümü CSV'sinin en büyük boyutu (bayt; adminImportBankTransactions errors.file = [too_large]; T-124).</summary>
     public int BankImportMaxBytes { get; set; }
 
@@ -73,6 +82,7 @@ public sealed class PlatformOptions
         && TrialEndingNoticeDays > 0 && TrialEndingNoticeDays < TrialDays && AdvanceSubscriptionStatusesIntervalMinutes > 0
         && ReadOnlyNoticeDays > 0 && ReadOnlyNoticeDays < PastDueGraceDays && ArchiveNoticeDays > 0 && ArchiveNoticeDays < CancelledArchiveDays
         && PaymentNoticeMatchBusinessDays > 0
+        && StalledOnboardingDays > 0 && StalledOnboardingDigestHour is >= 0 and <= 23 && QueueStalledOnboardingDigestIntervalMinutes > 0
         && BankImportMaxBytes > 0 && BankImportMaxRows > 0 && LaunchNotificationMaxPerIpPerHour > 0
         && !string.IsNullOrWhiteSpace(TrialPlanCode) && TrialCredits is null or > 0
         && VatRatePercent is null or (>= 0 and <= 100)

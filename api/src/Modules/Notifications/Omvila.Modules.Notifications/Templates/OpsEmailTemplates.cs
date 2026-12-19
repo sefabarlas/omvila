@@ -54,12 +54,7 @@ internal static class OpsEmailTemplates
             .Paragraph($"{signup.BrandName} OMVILA'ya kaydoldu; deneme süresi başladı.")
             .Row("İşletme", signup.BrandName)
             .Row("Sektör", industry ?? signup.IndustryCode);
-        if (owner is not null)
-        {
-            builder.Row("Sahibi", owner.FullName);
-            builder.Row("Telefon", PhoneNumber.TryParse(owner.PhoneE164, out var phone) ? phone.Display : owner.PhoneE164);
-        }
-
+        AddOwner(builder, owner);
         builder.Row("Kayıt anı", At(signup.SignedUpUtc));
         AddButton(builder, "Markayı aç", brandLink);
         return builder.Build(to, title, NotificationEvents.OpsBrandSignedUp, TeamFooter);
@@ -116,6 +111,82 @@ internal static class OpsEmailTemplates
         AddButton(builder, "Onay kuyruğunu aç", queueLink);
         return builder.Build(to, title, NotificationEvents.OpsBrandClosureRequested, TeamFooter);
     }
+
+    // Kural: T-180: salt okunur; ekip ödeme gelmeden arar
+    public static EmailMessage SubscriptionReadOnly(string to, string brandName, SubscriptionReadOnly change, BrandOwnerInfo? owner, Uri? brandLink)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+        var title = $"Panel salt okunura geçti: {brandName}";
+        var builder = new EmailBuilder(title, "Ödeme gelmedi; panel salt okunur.")
+            .Paragraph($"{brandName} için ödeme gelmedi ve panel salt okunura geçti. Ödeme gelmezse abonelik iptal edilir.")
+            .Row("İşletme", brandName);
+        AddOwner(builder, owner);
+        builder.Row("İptal günü", Day(change.CancelsOn))
+            .Row("Açıklama kodu", change.TransferCode);
+        AddButton(builder, "Markayı aç", brandLink);
+        return builder.Build(to, title, NotificationEvents.OpsSubscriptionReadOnly, TeamFooter);
+    }
+
+    // Kural: T-180: abonelik iptal (ödeme gelmedi ya da kapatma talebi onaylandı)
+    public static EmailMessage SubscriptionCancelled(string to, string brandName, SubscriptionCancelled change, BrandOwnerInfo? owner, Uri? brandLink)
+    {
+        ArgumentNullException.ThrowIfNull(change);
+        var title = $"Abonelik iptal edildi: {brandName}";
+        var builder = new EmailBuilder(title, "Marka arşiv gününe kadar salt okunur.")
+            .Paragraph($"{brandName} aboneliği iptal edildi. Marka arşiv gününe kadar salt okunur; veriler dışa aktarılabilir.")
+            .Row("İşletme", brandName)
+            .Row("Neden", change.OnRequest ? "İşletmeyi kapatma talebi onaylandı" : "Ödeme gelmedi");
+        AddOwner(builder, owner);
+        builder.Row("Arşiv günü", Day(change.ArchivesOn));
+        AddButton(builder, "Markayı aç", brandLink);
+        return builder.Build(to, title, NotificationEvents.OpsSubscriptionCancelled, TeamFooter);
+    }
+
+    // Kural: T-180: kurulumda takılanlar, günlük; her markada sahibin adı ve telefonu, eksik adımlar
+    public static EmailMessage StalledOnboarding(
+        string to, IReadOnlyList<StalledBrand> brands, IReadOnlyDictionary<Guid, BrandOwnerInfo> owners, Func<Guid, Uri?> brandLink)
+    {
+        ArgumentNullException.ThrowIfNull(brands);
+        ArgumentNullException.ThrowIfNull(owners);
+        ArgumentNullException.ThrowIfNull(brandLink);
+        var count = StaffText.Count(brands.Count);
+        var title = $"Kurulumda takılan {count} işletme";
+        var builder = new EmailBuilder(title, "Hizmet veya çalışma saati eksik.")
+            .Paragraph("Bu işletmeler kaydolalı birkaç gün oldu; hizmet veya çalışma saati eksik olduğu için randevu alamıyorlar.")
+            .Summary(EmailTone.Uyari, "Takılan işletme", count);
+        foreach (var brand in brands)
+        {
+            builder.Paragraph(brand.Name);
+            AddOwner(builder, owners.GetValueOrDefault(brand.BrandId));
+            builder.Row("Kayıt günü", Day(brand.SignedUpUtc.InZone(Zone).Date))
+                .Row("Eksik", Missing(brand));
+            AddButton(builder, "Markayı aç", brandLink(brand.BrandId));
+        }
+
+        return builder.Build(to, title, NotificationEvents.OpsStalledOnboarding, TeamFooter);
+    }
+
+    private static string Missing(StalledBrand brand) => (brand.MissingServices, brand.MissingWorkingHours) switch
+    {
+        (true, true) => "Hizmet, çalışma saatleri",
+        (true, false) => "Hizmet",
+        _ => "Çalışma saatleri",
+    };
+
+    private static void AddOwner(EmailBuilder builder, BrandOwnerInfo? owner)
+    {
+        if (owner is null)
+        {
+            return;
+        }
+
+        builder.Row("Sahibi", owner.FullName);
+        builder.Row("Telefon", PhoneNumber.TryParse(owner.PhoneE164, out var phone) ? phone.Display : owner.PhoneE164);
+    }
+
+    private static DateTimeZone Zone => DateTimeZoneProviders.Tzdb[PlatformDefaults.DefaultTimeZoneId];
+
+    private static string Day(LocalDate day) => day.ToString("d MMMM yyyy", Turkish);
 
     private static void AddButton(EmailBuilder builder, string label, Uri? link)
     {
