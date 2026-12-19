@@ -338,6 +338,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Bekleme](ekranlar/isletme-uygulamasi/Bekleme.png) | Bekleme listesi | 10 | manageListWaitlist, manageWithdrawWaitlistOffer | ✓ |
 | [BeklemeBos](ekranlar/isletme-uygulamasi/BeklemeBos.png) | Bekleme listesi: bekleyen yok | 10 | manageListWaitlist | ✓ |
 | [BeklemeEkle](ekranlar/isletme-uygulamasi/BeklemeEkle.png) | Bekleme listesine ekle (alt sayfa) | 10 | manageAddToWaitlist | ✓ |
+| [BeklemeEkleYeni](ekranlar/isletme-uygulamasi/BeklemeEkleYeni.png) | Bekleme listesine ekle, yeni müşteri (ad soyad + cep telefonu) | 10 | manageAddToWaitlist | ✓ |
 | [BeklemeSaatOner](ekranlar/isletme-uygulamasi/BeklemeSaatOner.png) | Bekleme: saat öner (alt sayfa) | 10 | manageOfferSlot | ✓ |
 | [Degerlendirmeler](ekranlar/isletme-uygulamasi/Degerlendirmeler.png) | Değerlendirmeler: liste ve süzgeç | 10 | manageListReviews | ✓ |
 | [DegerlendirmeYanit](ekranlar/isletme-uygulamasi/DegerlendirmeYanit.png) | Değerlendirmeyi yanıtla (alt sayfa) | 10 | manageReplyReview | ✓ |

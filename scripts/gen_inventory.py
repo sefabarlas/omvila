@@ -317,6 +317,7 @@ E = {
  ('Bekleme', 'Bekleme listesi', '10', 'manageListWaitlist, manageWithdrawWaitlistOffer'),
  ('BeklemeBos', 'Bekleme listesi: bekleyen yok', '10', 'manageListWaitlist'),
  ('BeklemeEkle', 'Bekleme listesine ekle (alt sayfa)', '10', 'manageAddToWaitlist'),
+ ('BeklemeEkleYeni', 'Bekleme listesine ekle, yeni müşteri (ad soyad + cep telefonu)', '10', 'manageAddToWaitlist'),
  ('BeklemeSaatOner', 'Bekleme: saat öner (alt sayfa)', '10', 'manageOfferSlot'),
  ('Degerlendirmeler', 'Değerlendirmeler: liste ve süzgeç', '10', 'manageListReviews'),
  ('DegerlendirmeYanit', 'Değerlendirmeyi yanıtla (alt sayfa)', '10', 'manageReplyReview'),
