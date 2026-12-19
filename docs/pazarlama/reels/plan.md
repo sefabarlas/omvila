@@ -552,7 +552,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
 | 16 Ocak Cumartesi | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
 | 17 Ocak Pazar | `hatirlatma` | Yeniden | |
-| 18 Ocak Pazartesi | `bilgi-gec-kalan` (yeni) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
+| 18 Ocak Pazartesi | `bilgi-gec-kalan` (taslak hazır) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
 | 19 Ocak Salı | `gece-randevu` | Yeniden | |
 | 20 Ocak Çarşamba | `gecen-sefer` (yeni) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
 | 21 Ocak Perşembe | `soru-kart` (yeni) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
@@ -805,6 +805,7 @@ Yazılı kural tartışmayı baştan bitirir. Kuralı nasıl yazacağınızı "�
 | 2 | `bilgi-iptal` | Randevu iptal kuralınızı nasıl yazarsınız: süre, geç iptal, tekrar eden, başka saat önerme, görünür yer (8 sayfa) | Taslak |
 | 3 | `bilgi-baglanti` | Instagram biyografinize randevu bağlantısı: biyografiye ekleme, biyografi cümlesi, hikâyede bağlantı çıkartması, öne çıkanlar, mesaja bağlantıyla cevap (8 sayfa) | Taslak |
 | 4 | `bilgi-hatirlatma` | Hatırlatma mesajını nasıl yazarsınız: iki kez gönderin, gerekeni yazın, değiştirme yolunu ekleyin, kısa ve sıcak tutun; örnek mesajlar (8 sayfa) | Taslak |
+| 5 | `bilgi-gec-kalan` | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısalacaksa kapıda söyleme, haber vereni ayırma, tekrar edene çözüm önerme, kuralı bir kez yazma; örnek mesajlar (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -849,6 +850,15 @@ Unutan müşteri kötü niyetli değildir; hatırlatma ona gelemeyeceğini zaman
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hatırlatma #salonyönetimi #omvila
+```
+
+**bilgi-gec-kalan** (18 Ocak)
+```
+Geç kalan müşteriye ne dersiniz? Kızmadan, baştan söylenmiş bir kuralla. Tolerans süresini belirleyin, hizmet kısalacaksa kapıda söyleyin, "yoldayım" diyeni ayırın, tekrar edene sitem değil çözüm önerin. Örnek mesajlar içeride.
+
+Kaydedin; bir sonraki gecikmede lazım olur. Bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #müşteriilişkileri #omvila
 ```
 
 ### Soru-cevap
