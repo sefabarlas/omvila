@@ -176,6 +176,21 @@ describe('düzen', () => {
     expect(within(footer).getByRole('link', { name: 'Hesap silme' }).getAttribute('href')).toMatch(
       /^\/yasal\/hesap-silme\/?$/,
     );
+    expect(
+      within(footer).getByRole('link', { name: 'Veri işleme eki' }).getAttribute('href'),
+    ).toMatch(/^\/yasal\/veri-isleme-eki\/?$/);
+    expect(
+      within(footer)
+        .getAllByRole('link')
+        .slice(-5)
+        .map((link) => link.textContent),
+    ).toEqual([
+      'KVKK aydınlatma metni',
+      'Kullanım koşulları',
+      'Veri işleme eki',
+      'Hesap silme',
+      'İletişim',
+    ]);
   });
 });
 

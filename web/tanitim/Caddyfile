@@ -26,6 +26,10 @@
 	@signUp path /kayit /kayit/
 	redir @signUp {$PANEL_URL}/kayit 302
 
+	# /yasal/ dizininin kendi sayfası yok; ilk yasal metne gider (alt bilgideki ilk bağlantı).
+	@legalIndex path /yasal /yasal/
+	redir @legalIndex /yasal/kvkk/ 302
+
 	# trailingSlash: /fiyatlar → /fiyatlar/ (dizinin index.html'i). Bilinmeyen yol 404.html.
 	file_server
 	handle_errors {
