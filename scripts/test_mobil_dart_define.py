@@ -45,7 +45,7 @@ class MusteriTesti(unittest.TestCase):
             {
                 "API_URL": "https://api.omvila.com.tr",
                 "APP_VERSION": pubspec_surumu("musteri"),
-                "BOOKING_URL": "https://r.omvila.com.tr",
+                "BOOKING_URL": "https://omvila.com.tr",
                 "PRIVACY_NOTICE_URL": "https://omvila.com.tr/yasal/kvkk/",
                 "SUPPORT_EMAIL": "destek@example.com",
             },
@@ -54,7 +54,7 @@ class MusteriTesti(unittest.TestCase):
     def test_test_ortami_alt_alan_adlari(self) -> None:
         d = degerler(calistir("musteri", "test", "destek@example.com").stdout)
         self.assertEqual(d["API_URL"], "https://api.test.omvila.com.tr")
-        self.assertEqual(d["BOOKING_URL"], "https://r.test.omvila.com.tr")
+        self.assertEqual(d["BOOKING_URL"], "https://www.test.omvila.com.tr")
 
     def test_canlida_destek_zorunlu(self) -> None:
         for destek in (None, ""):

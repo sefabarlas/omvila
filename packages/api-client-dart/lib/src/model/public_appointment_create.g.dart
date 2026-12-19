@@ -29,6 +29,8 @@ abstract class _$PublicAppointmentCreateCWProxy {
 
   PublicAppointmentCreate marketingConsent(bool? marketingConsent);
 
+  PublicAppointmentCreate messageChannel(MessageChannel? messageChannel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCreate(...).copyWith.fieldName(value)`.
@@ -47,6 +49,7 @@ abstract class _$PublicAppointmentCreateCWProxy {
     bool privacyNoticeAcknowledged,
     String privacyNoticeVersion,
     bool? marketingConsent,
+    MessageChannel? messageChannel,
   });
 }
 
@@ -95,6 +98,10 @@ class _$PublicAppointmentCreateCWProxyImpl
   PublicAppointmentCreate marketingConsent(bool? marketingConsent) =>
       call(marketingConsent: marketingConsent);
 
+  @override
+  PublicAppointmentCreate messageChannel(MessageChannel? messageChannel) =>
+      call(messageChannel: messageChannel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PublicAppointmentCreate(...).copyWith.fieldName(value)`.
@@ -114,6 +121,7 @@ class _$PublicAppointmentCreateCWProxyImpl
     Object? privacyNoticeAcknowledged = const $CopyWithPlaceholder(),
     Object? privacyNoticeVersion = const $CopyWithPlaceholder(),
     Object? marketingConsent = const $CopyWithPlaceholder(),
+    Object? messageChannel = const $CopyWithPlaceholder(),
   }) {
     return PublicAppointmentCreate(
       items: items == const $CopyWithPlaceholder() || items == null
@@ -157,6 +165,10 @@ class _$PublicAppointmentCreateCWProxyImpl
           ? _value.marketingConsent
           // ignore: cast_nullable_to_non_nullable
           : marketingConsent as bool?,
+      messageChannel: messageChannel == const $CopyWithPlaceholder()
+          ? _value.messageChannel
+          // ignore: cast_nullable_to_non_nullable
+          : messageChannel as MessageChannel?,
     );
   }
 }
@@ -224,6 +236,14 @@ PublicAppointmentCreate _$PublicAppointmentCreateFromJson(
       'marketingConsent',
       (v) => v as bool? ?? false,
     ),
+    messageChannel: $checkedConvert(
+      'messageChannel',
+      (v) => $enumDecodeNullable(
+        _$MessageChannelEnumMap,
+        v,
+        unknownValue: MessageChannel.unknownDefaultOpenApi,
+      ),
+    ),
   );
   return val;
 });
@@ -240,4 +260,11 @@ Map<String, dynamic> _$PublicAppointmentCreateToJson(
   'privacyNoticeAcknowledged': instance.privacyNoticeAcknowledged,
   'privacyNoticeVersion': instance.privacyNoticeVersion,
   'marketingConsent': ?instance.marketingConsent,
+  'messageChannel': ?_$MessageChannelEnumMap[instance.messageChannel],
+};
+
+const _$MessageChannelEnumMap = {
+  MessageChannel.whatsApp: 'WhatsApp',
+  MessageChannel.sms: 'Sms',
+  MessageChannel.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

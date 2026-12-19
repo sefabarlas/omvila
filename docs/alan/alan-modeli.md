@@ -159,7 +159,7 @@ Kiracı (tenant). Platform panelinde "Marka", salon tarafında "İşletme" diye 
 | Alan | Tip | Not |
 |---|---|---|
 | Name | string(160) | "Kuaför Defne" |
-| Slug | string(120) | UNIQUE; rezervasyon adresi `r.omvila.com.tr/{slug}` |
+| Slug | string(120) | UNIQUE; rezervasyon adresi `omvila.com.tr/{slug}` |
 | IndustryId | uuid | Kayıt ekranındaki "Ne tür bir işletme?" |
 | Status | enum | `Onboarding`, `Active`, `Suspended`, `Archived` |
 | ShortDescription | string(160)? | Rezervasyon sayfasında görünür |
@@ -366,7 +366,7 @@ Her rıza veya geri çekme bir satırdır; güncellenmez, yeni satır eklenir.
 |---|---|---|
 | CustomerId | uuid | |
 | BrandId | uuid? | Kampanya izni markaya özeldir; aydınlatma metni okundu bilgisi marka bazlıdır |
-| ConsentType | enum | `PrivacyNoticeAcknowledged` (aydınlatma metni okundu), `MarketingSms`, `MarketingEmail`, `MarketingPush` |
+| ConsentType | enum | `PrivacyNoticeAcknowledged` (aydınlatma metni okundu), `MarketingSms`, `MarketingEmail`, `MarketingPush`, `WhatsAppMessages` (randevu mesajı kanal tercihi, K3: verildi = WhatsApp, verilmedi = SMS; kayıt yoksa WhatsApp; açık rıza değildir) |
 | IsGranted | bool | |
 | DocumentVersion | string(20) | Aydınlatma metni sürümü |
 | Channel | enum | `Web`, `CustomerApp`, `BusinessApp`, `Panel`, `Import` |
@@ -483,7 +483,7 @@ Kalemin kullandığı kaynak: `AppointmentItemId`, `ResourceId`, `During`, `IsAc
 Kural: ilk 3 aylık randevular somut satır olarak üretilir; günlük iş ufku ileri kaydırır. Çakışan tekrar atlanır ve salona bildirilir. "Yalnızca bu" değişikliği tek randevuyu seriden koparmaz, yalnız o randevuyu değiştirir. "Bu ve sonrakiler" seriyi o tarihten böler. Geçmiş randevular etkilenmez.
 
 ### AppointmentAccessCode
-SMS'teki `r.omvila.com.tr/r/{code}` bağlantısı. Bağlantıyı açan kişi o randevu için kimliği doğrulanmış sayılır ("Bu sayfa yalnızca bu bağlantıyı açan kişiye görünür").
+SMS'teki `omvila.com.tr/r/{code}` bağlantısı. Bağlantıyı açan kişi o randevu için kimliği doğrulanmış sayılır ("Bu sayfa yalnızca bu bağlantıyı açan kişiye görünür").
 
 | Alan | Tip | Not |
 |---|---|---|

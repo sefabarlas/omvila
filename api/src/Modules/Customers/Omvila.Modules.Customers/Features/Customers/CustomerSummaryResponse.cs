@@ -1,5 +1,6 @@
 using Omvila.Modules.Notifications.Contracts;
 using NodaTime;
+using Omvila.Modules.Customers.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Customers.Features.Customers;
@@ -24,4 +25,5 @@ internal sealed record CustomerSummaryResponse(
     IReadOnlyList<string> Tags,
     string? Notes,
     LocalDate? LastVisitNoShowOn = null,
-    CustomerLastNotification? LastNotification = null);
+    CustomerLastNotification? LastNotification = null,
+    MessageChannel? MessageChannel = null);

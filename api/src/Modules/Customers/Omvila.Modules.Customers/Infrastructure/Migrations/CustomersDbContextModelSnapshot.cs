@@ -19,7 +19,7 @@ namespace Omvila.Modules.Customers.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("customers")
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -216,7 +216,7 @@ namespace Omvila.Modules.Customers.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("ck_consent_records_channel", "channel IN ('Web', 'CustomerApp', 'BusinessApp', 'Panel', 'Import')");
 
-                            t.HasCheckConstraint("ck_consent_records_consent_type", "consent_type IN ('PrivacyNoticeAcknowledged', 'MarketingSms', 'MarketingEmail', 'MarketingPush')");
+                            t.HasCheckConstraint("ck_consent_records_consent_type", "consent_type IN ('PrivacyNoticeAcknowledged', 'MarketingSms', 'MarketingEmail', 'MarketingPush', 'WhatsAppMessages')");
                         });
                 });
 

@@ -301,6 +301,7 @@ export 'package:omvila_api/src/model/me_language.dart';
 export 'package:omvila_api/src/model/me_logout_request.dart';
 export 'package:omvila_api/src/model/me_loyalty_card.dart';
 export 'package:omvila_api/src/model/me_marketing_consent_update.dart';
+export 'package:omvila_api/src/model/me_message_channel_update.dart';
 export 'package:omvila_api/src/model/me_notification.dart';
 export 'package:omvila_api/src/model/me_notification_event.dart';
 export 'package:omvila_api/src/model/me_notification_page.dart';

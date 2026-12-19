@@ -1,7 +1,8 @@
 # Canlı ortamın kenar sunucusu: otomatik HTTPS (Let's Encrypt), alan adına göre yönlendirme.
 # Test ortamının Caddyfile'ından (deploy/staging/Caddyfile) türetilmiştir; güvenlik başlıkları ve CSP aynıdır.
-# Farklar: SMS günlüğü ve basic auth yok; tanıtım sitesi çıplak alan adında ve arama motorlarına açık (www yönlenir);
-# paneller ve API noindex; rezervasyon sayfası robots kararını kendisi verir (salon keşfi yok, sayfalar noindex yazar).
+# Farklar: SMS günlüğü ve basic auth yok; tanıtım sitesi ve rezervasyon sayfası çıplak alan adını paylaşır (www yönlenir),
+# tanıtım sitesi arama motorlarına açık; paneller ve API noindex; rezervasyon sayfası robots kararını kendisi verir (salon
+# keşfi yok, sayfalar noindex yazar).
 # Anonim uçlara IP başına hız sınırı (A3 bulgu 14) ayrı adımdır: standart Caddy imajında yok, API'de eklenir.
 {
 	email {$ACME_EMAIL}
@@ -58,24 +59,44 @@
 	reverse_proxy api:8080
 }
 
-{$RANDEVU_HOST} {
-	import common
-	import csp "'unsafe-inline'"
-	reverse_proxy rezervasyon:3000
+# Çıplak alan adını tanıtım sitesi ve rezervasyon sayfası paylaşır (ürün sahibi kararı 2026-12-19, KARAR-GUNLUGU):
+# salon adresi omvila.com.tr/{slug}, SMS ve WhatsApp bağlantıları /r/, /b/, /d/. Tanıtım sitesinin yolları (kok-yollari)
+# tek tek sayılır; geri kalan her yol rezervasyona gider. Rezervasyonun Next varlıkları /_r/ altındadır (next.config.ts
+# assetPrefix), /_next/ tanıtım sitesinindir. Tanıtım sitesine yeni üst düzey yol eklenirse aynı ad bu listeye, test
+# ortamının Caddyfile'ına ve ayrılmış salon adlarına (Slug.cs) da girer; scripts/check_kok_yollari.py denetler.
+(kok-yollari) {
+	@tanitim path / /fiyatlar /fiyatlar/* /yasal /yasal/* /yakinda /yakinda/* /giris /giris/ /kayit /kayit/ /_next/* /ekranlar/* /imza/* /icon.svg /favicon.ico /robots.txt /sitemap.xml /config.json
+	handle @tanitim {
+		reverse_proxy tanitim:8080
+	}
+	handle {
+		reverse_proxy rezervasyon:3000
+	}
 }
 
-# Açılışa kadar ana alan adı test sunucusundaki "Yakında" sayfasını gösterir (DNS orada). SITE_TLS="tls internal" iken Caddy bu iki
-# ad için Let's Encrypt'e gitmez (başarısız doğrulama ve oran sınırı olmaz). Açılışta: SITE_TLS boşaltılır, DNS buraya çevrilir,
-# caddy yeniden başlatılır (canli-ortam.md § 7).
+# Açılışa kadar (SITE_YAKINDA=1, production.env) kök "Yakında yayında" sayfasını gösterir ve fiyat sayfası köke döner;
+# yasal metinler ve rezervasyon açıktır. Açılış günü SITE_YAKINDA satırı silinir, caddy yeniden başlatılır.
+# SITE_TLS="tls internal" yalnız DNS canlı sunucuya çevrilene kadar gerekir (Let's Encrypt'e gidilmez); DNS çevrilince
+# boşaltılır (canli-ortam.md § 7).
 {$SITE_HOST} {
 	{$SITE_TLS}
 	import common
 	import csp "'unsafe-inline'"
-	reverse_proxy tanitim:8080
+	@yakindaKok expression `{env.SITE_YAKINDA} == "1" && {path} == "/"`
+	rewrite @yakindaKok /yakinda/
+	@yakindaGizli expression `{env.SITE_YAKINDA} == "1" && path('/fiyatlar', '/fiyatlar/*')`
+	redir @yakindaGizli / 302
+	import kok-yollari
 }
 
 www.{$SITE_HOST} {
 	{$SITE_TLS}
+	import security
+	redir https://{$SITE_HOST}{uri} 301
+}
+
+# Eski rezervasyon adresi (6–19 Aralık 2026): paylaşılmış bağlantılar, QR'lar ve gönderilmiş mesajlar köke yönlenir.
+{$ESKI_RANDEVU_HOST:r.omvila.com.tr} {
 	import security
 	redir https://{$SITE_HOST}{uri} 301
 }

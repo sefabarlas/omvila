@@ -3918,6 +3918,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/consents/message-channel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Bir salonun randevu mesajlarının kanalını seç (WhatsApp veya SMS)
+         * @description İzinlerim › Randevu mesajları seçicisi (H-07 K3). Kanal tercihi açık rıza değildir; sunucu o marka için WhatsAppMessages kaydını
+         *     (ConsentRecord, Channel CustomerApp; WhatsApp = verildi, Sms = verilmedi) müşterinin son aydınlatma metni sürümüyle ekler. Değer zaten
+         *     aynıysa yeni satır yazılmaz; istek kendiliğinden idempotenttir, If-Match almaz. Müşteri kaydı olmayan marka 404 not_found. SMS kapalıysa
+         *     Sms seçimi 400 validation_failed, errors.channel = [unavailable] (WhatsApp tek kanal). Yanıt güncel listedir.
+         */
+        put: operations["meUpdateMessageChannel"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/account/deletion/otp": {
         parameters: {
             query?: never;
@@ -4149,7 +4172,7 @@ export interface paths {
         put?: never;
         /**
          * Salonu ekle ("QR kodu okut", "Bağlantıyı yapıştır")
-         * @description MainBos ve derin bağlantı (r.omvila.com.tr/{brandSlug}, K3). Uygulama QR veya yapıştırılan bağlantıdan brandSlug'ı çıkarır.
+         * @description MainBos ve derin bağlantı (omvila.com.tr/{brandSlug}, K3). Uygulama QR veya yapıştırılan bağlantıdan brandSlug'ı çıkarır.
          *     CustomerSavedBrand yazılır; BrandCustomer **oluşmaz** ve salon bu kişiyi müşteri listesinde görmez (KK1). Müşteri kaydı ilk randevuda açılır.
          *     Eski bağlantı adı yönlendirmesi sürüyorsa güncel markaya kaydedilir. Zaten kayıtlı veya randevu alınmış marka için aynı satır 200 ile döner
          *     (kendiliğinden idempotent; Idempotency-Key almaz). Bilinmeyen bağlantı 404 not_found ("Bu bağlantıda salon bulunamadı").
@@ -6115,6 +6138,11 @@ export interface components {
              */
             tags: string[];
             notes?: string | null;
+            /**
+             * @description "Mesaj tercihi · SMS · müşteri seçti" (H-07 K3): müşterinin bu markada seçtiği randevu mesajı kanalı; yalnız müşteri kartında
+             *     (manageGetCustomer) döner, müşteri hiç seçmediyse null (satır gösterilmez). Salon değiştiremez
+             */
+            messageChannel?: null | components["schemas"]["MessageChannel"];
             /** @description "Son bildirim · WhatsApp · teslim edildi": müşteriye giden son bildirim; yalnız müşteri kartında (manageGetCustomer) döner, hiç gitmediyse null */
             lastNotification?: null | components["schemas"]["CustomerLastNotification"];
         };
@@ -7286,6 +7314,12 @@ export interface components {
             phone: components["schemas"]["PhoneInput"];
             /** Format: uuid */
             branchId: string;
+            /**
+             * @description Bilgileriniz ekranında seçilen kanal (H-07 K3, "SMS ile al"). Sms ve SMS açıksa kod WhatsApp denenmeden SMS'ten gider ve yanıtın
+             *     challenge.channel değeri Sms olur. Yoksa veya WhatsApp ise bugünkü sıra (WhatsApp, ulaşmazsa SMS). Tercih burada kaydedilmez;
+             *     kayıt randevu oluşurken (PublicAppointmentCreate.messageChannel) yazılır
+             */
+            channel?: components["schemas"]["MessageChannel"];
         };
         PublicOtpRequestResult: {
             /** @enum {string} */
@@ -7350,6 +7384,13 @@ export interface components {
              * @default false
              */
             marketingConsent?: boolean;
+            /**
+             * @description Randevu mesajlarının kanalı (H-07 K3; rezervasyon Bilgileriniz ve uygulama Son kontrol, "SMS ile al"). Gönderilirse o marka için
+             *     WhatsAppMessages kanal tercihi (ConsentRecord; WhatsApp = verildi, Sms = verilmedi) privacyNoticeVersion ile yazılır; değer son kayıtla
+             *     aynıysa satır yazılmaz. Gönderilmezse kayıt değişmez. Kanal tercihi açık rıza değildir, kampanya onayından ayrıdır. SMS kapalıyken Sms
+             *     yok sayılır (WhatsApp tek kanal). Tercih Sms ise bu markanın müşteriye giden mesajlarında WhatsApp denenmez
+             */
+            messageChannel?: components["schemas"]["MessageChannel"];
         };
         /** @description Havale ekranı; tüm alanlar kopyalanabilir */
         DepositInstructions: {
@@ -9828,6 +9869,11 @@ export interface components {
              * @description Son rıza kaydının anı; hiç kayıt yoksa null
              */
             updatedUtc: string | null;
+            /**
+             * @description Randevu mesajlarının kanalı (H-07 K3; İzinlerim › Randevu mesajları): o markadaki son WhatsAppMessages kaydı (verildi = WhatsApp,
+             *     verilmedi = Sms); kayıt yoksa WhatsApp. Yalnız WhatsApp ve SMS ikisi de açıkken seçici gösterilir (MessageChannels)
+             */
+            messageChannel?: components["schemas"]["MessageChannel"];
         };
         MeConsentList: {
             items: components["schemas"]["MeConsent"][];
@@ -9837,6 +9883,12 @@ export interface components {
             /** Format: uuid */
             brandId: string;
             granted: boolean;
+        };
+        /** @description Bir markanın randevu mesajı kanalı (H-07 K3) */
+        MeMessageChannelUpdate: {
+            /** Format: uuid */
+            brandId: string;
+            channel: components["schemas"]["MessageChannel"];
         };
         /** @description Hesap silme onay kodu (meRequestAccountDeletionOtp'tan) */
         MeAccountDeletionConfirm: {
@@ -19815,7 +19867,8 @@ export interface operations {
                      *             "logoUrl": null
                      *           },
                      *           "marketingGranted": true,
-                     *           "updatedUtc": "2026-10-21T09:12:00Z"
+                     *           "updatedUtc": "2026-10-21T09:12:00Z",
+                     *           "messageChannel": "WhatsApp"
                      *         },
                      *         {
                      *           "brand": {
@@ -19825,7 +19878,8 @@ export interface operations {
                      *             "logoUrl": null
                      *           },
                      *           "marketingGranted": false,
-                     *           "updatedUtc": null
+                     *           "updatedUtc": null,
+                     *           "messageChannel": "Sms"
                      *         }
                      *       ]
                      *     }
@@ -19852,6 +19906,39 @@ export interface operations {
                  *     }
                  */
                 "application/json": components["schemas"]["MeMarketingConsentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Kaydedildi */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeConsentList"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    meUpdateMessageChannel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "brandId": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c21",
+                 *       "channel": "Sms"
+                 *     }
+                 */
+                "application/json": components["schemas"]["MeMessageChannelUpdate"];
             };
         };
         responses: {

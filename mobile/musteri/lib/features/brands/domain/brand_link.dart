@@ -2,10 +2,24 @@
 /// teklifi, /d/ değerlendirme); salon adı olamaz.
 const linkPrefixes = {'r', 'b', 'd'};
 
+/// Alan adını paylaşan tanıtım sitesinin üst düzey yolları
+/// (deploy/production/Caddyfile § kok-yollari); salon adı olamaz, uygulamada
+/// değil tarayıcıda açılır. Liste kökteki diğer kopyalarla aynı olmalı
+/// (scripts/check_kok_yollari.py).
+const siteSegments = {
+  'fiyatlar',
+  'yasal',
+  'yakinda',
+  'giris',
+  'kayit',
+  'ekranlar',
+  'imza',
+};
+
 final _slug = RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$');
 
 /// Yapıştırılan metinden veya QR değerinden salon bağlantı adını çıkarır
-/// ("r.omvila.com.tr/kuafor-defne" → "kuafor-defne"). Salon bağlantısı
+/// ("omvila.com.tr/kuafor-defne" → "kuafor-defne"). Salon bağlantısı
 /// değilse null.
 String? brandSlugFromText(String text, Set<String> hosts) {
   for (final token in text.trim().split(RegExp(r'\s+'))) {
@@ -26,7 +40,7 @@ String? brandSlugFromText(String text, Set<String> hosts) {
     }
 
     final slug = segments.single.toLowerCase();
-    return _slug.hasMatch(slug) && !linkPrefixes.contains(slug) ? slug : null;
+    return isBrandSlug(slug) ? slug : null;
   }
 
   return null;
@@ -35,4 +49,6 @@ String? brandSlugFromText(String text, Set<String> hosts) {
 /// Uygulama içi adresin salon bağlantı adı olup olmadığı (derin bağlantı
 /// `/{brandSlug}`).
 bool isBrandSlug(String value) =>
-    _slug.hasMatch(value) && !linkPrefixes.contains(value);
+    _slug.hasMatch(value) &&
+    !linkPrefixes.contains(value) &&
+    !siteSegments.contains(value);

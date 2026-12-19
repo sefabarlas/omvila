@@ -79,9 +79,13 @@ internal static partial class PublicOtpEndpoints
             return TypedResults.Ok(new PublicOtpRequestResult("AlreadyVerified", Booking: result));
         }
 
-        var issued = await otp.RequestAsync(phone!, OtpPurpose.PublicBooking, scope.BranchId, ct);
+        // Kural: sözleşme PublicOtpRequest.channel (K3, "SMS ile al"): SMS açıksa kod WhatsApp denenmeden SMS'ten gider.
+        var smsOnly = body.Channel == MessageChannel.Sms && channels.SmsEnabled;
+        var issued = await otp.RequestAsync(phone!, OtpPurpose.PublicBooking, scope.BranchId, smsOnly, ct);
         return issued.ToHttp(i => TypedResults.Ok(new PublicOtpRequestResult(
-            "CodeSent", Challenge: new OtpChallengeResponse(i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked, channels.CodeChannel, channels.CodeSmsFallback))));
+            "CodeSent",
+            Challenge: new OtpChallengeResponse(
+                i.OtpId, i.ExpiresInSeconds, i.ResendAfterSeconds, i.PhoneMasked, smsOnly ? "Sms" : channels.CodeChannel, !smsOnly && channels.CodeSmsFallback))));
     }
 
     private static async Task<IResult> VerifyAsync(

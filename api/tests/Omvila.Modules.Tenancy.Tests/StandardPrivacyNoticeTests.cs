@@ -52,7 +52,7 @@ public sealed class StandardPrivacyNoticeTests
         text.ShouldContain("Google Takvim");
         text.ShouldContain("kısaltılmış adınız (ad ve soyadın baş harfi)");
         text.ShouldContain("telefonunuz ve notunuz aktarılmaz");
-        text.ShouldContain("mobil bildirim, WhatsApp (Meta), takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği)");
+        text.ShouldContain("mobil bildirim, takvim ve e-posta sağlayıcılarının sunucuları yurt dışındadır (ABD, Avrupa Birliği)");
     }
 
     // Kural: kisisel-veri-envanteri.md § 5 WhatsApp satırı, acik-sorular.md T-176 ve H-07 (ürün sahibi kararı 2026-12-12): WhatsApp
@@ -66,6 +66,29 @@ public sealed class StandardPrivacyNoticeTests
         text.ShouldContain("(sunucu, SMS, WhatsApp, bildirim, takvim)");
         text.ShouldContain("cep telefonu numaranız ve mesajdaki bilgiler");
         text.ShouldContain("mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya aktarılır");
+    }
+
+    // Kural: KARAR-GUNLUGU § WhatsApp hukuk kararları K1 ve K4 (ürün sahibi kararı 2026-12-17; aydinlatma-taslak.md § 2 sürüm
+    // 2026-12-17): Meta'nın konumu yalnız ABD değil; Meta teslim bilgisi gibi verileri kendi sorumluluğunda da işler; aktarım
+    // standart sözleşmelere dayanır, Kurul'a bildirildiği söylenmez. SMS seçeneği cümleleri K3 ekranlarıyla gelir.
+    [Fact]
+    public void DescribesMetaLocationOwnProcessingAndTransferBasis()
+    {
+        var text = Render();
+
+        text.ShouldContain("Meta'nın sunucuları ABD'de ve hizmet verdiği diğer ülkelerdedir");
+        text.ShouldContain("kendi sorumluluğunda da işleyebilir");
+        text.ShouldContain("Meta'nın gizlilik politikası geçerlidir");
+        text.ShouldContain("Kurulu'nun yayımladığı standart sözleşmelere dayanır");
+        text.ShouldNotContain("bildirilir");
+        text.ShouldNotContain("SMS seç");
+    }
+
+    // Kural: aydinlatma-taslak.md § 2 tablo (doğum yılı, isteğe bağlı; ürün kuralı 4: doğum tarihi değil yalnız yıl).
+    [Fact]
+    public void ListsOptionalBirthYear()
+    {
+        Render().ShouldContain("doğum yılınızı (isterseniz)");
     }
 
     [Theory]
