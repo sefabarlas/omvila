@@ -62,6 +62,7 @@ export const customersFixture: CustomerSummary[] = [
     lastVisitOn: '2026-11-25',
     totalSpent: money(14860),
     tags: ['Düzenli', 'Paketli'],
+    messageChannel: 'Sms',
     lastNotification: {
       channel: 'WhatsApp',
       status: 'Delivered',

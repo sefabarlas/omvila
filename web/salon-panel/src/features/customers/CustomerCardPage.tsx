@@ -172,6 +172,15 @@ function CustomerCard({ customer }: { customer: CustomerSummary }) {
         ]
       : []),
     ...(customer.birthYear ? [{ label: 'Doğum yılı', value: String(customer.birthYear) }] : []),
+    // KARAR-GUNLUGU K3: müşterinin seçtiği kanal; salon değiştirmez (müşteri rezervasyonda veya uygulamada seçer).
+    ...(customer.messageChannel
+      ? [
+          {
+            label: 'Mesaj tercihi',
+            value: `${customer.messageChannel === 'Sms' ? 'SMS' : 'WhatsApp'} · müşteri seçti`,
+          },
+        ]
+      : []),
     ...(customer.lastNotification
       ? [{ label: 'Son bildirim', value: lastNotificationText(customer.lastNotification) }]
       : []),

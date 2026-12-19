@@ -22,7 +22,7 @@ import { reviewsDemo } from './reviews-demo';
 import { servicesDemo, staffServicesDemo } from './services-demo';
 import { emptyDayDemo, firstWeekDemo, loginDemo, onboardingDemo } from './setup-demo';
 import { subscriptionDemo, subscriptionSession } from './subscription-demo';
-import { depositSetup, fullPageShot, signedOut } from './support';
+import { depositSetup, fullPageShot, sessionAs, signedOut } from './support';
 
 // Görsel karşılaştırma (test-stratejisi.md): ekranların açık ve koyu ekran görüntüleri e2e-results/ekranlar altına
 // yazılır; tasarım görüntüleriyle (design/ekranlar/salon-paneli) yan yana insan gözüyle karşılaştırılır. Otomatik piksel
@@ -64,6 +64,13 @@ const customerTable = (page: Page) =>
 const ownerScreen = async (page: Page) => {
   await page.clock.setFixedTime(demoNow);
   await ownerSession(page);
+};
+const ownerBothChannels = async (page: Page) => {
+  await page.clock.setFixedTime(demoNow);
+  await sessionAs(page, {
+    ...ownerSessionPatch,
+    messageChannels: { whatsAppEnabled: true, smsEnabled: true },
+  });
 };
 const ownerDeposit = (depositAvailable?: boolean) => async (page: Page) => {
   await page.clock.setFixedTime(demoNow);
@@ -265,14 +272,16 @@ const screens: ScreenCase[] = [
     path: '/ayarlar/bildirimler',
     name: 'AyarlarBildirim',
     heading: 'Ayarlar',
-    setup: ownerScreen,
+    // WhatsApp ve SMS açık (canlıdaki durum): "Müşteri mesajlarını WhatsApp ile gönder" anahtarı görünür (H-07 K3).
+    setup: ownerBothChannels,
     act: (page) => expect(page.getByRole('heading', { name: 'SMS şablonları' })).toBeVisible(),
   },
   {
     path: '/ayarlar/bildirimler',
     name: 'AyarlarBildirim899',
     heading: 'Ayarlar',
-    setup: ownerScreen,
+    // WhatsApp ve SMS açık (canlıdaki durum): "Müşteri mesajlarını WhatsApp ile gönder" anahtarı görünür (H-07 K3).
+    setup: ownerBothChannels,
     act: (page) => expect(page.getByRole('heading', { name: 'SMS şablonları' })).toBeVisible(),
     viewport: { width: 899, height: 1200 },
   },
@@ -831,7 +840,8 @@ const screens: ScreenCase[] = [
     path: '/musteriler',
     name: 'MusteriEkle',
     heading: 'Müşteriler',
-    setup: customersDemo,
+    // WhatsApp ve SMS açık (canlıdaki durum): not "müşteri SMS'i … seçebilir" der (H-07 K3).
+    setup: (page) => customersDemo(page, { smsEnabled: true }),
     act: async (page) => {
       await page.getByRole('button', { name: 'Müşteri ekle' }).click();
       const dialog = page.getByRole('dialog', { name: 'Müşteri ekle' });

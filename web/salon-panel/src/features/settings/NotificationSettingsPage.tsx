@@ -51,6 +51,8 @@ const schema = z.object({
     .refine((list) => new Set(list).size === list.length, 'Aynı zaman iki kez eklenemez.'),
   reviewInviteEnabled: z.boolean(),
   weeklySummaryEmailEnabled: z.boolean(),
+  /** "Müşteri mesajlarını WhatsApp ile gönder" (H-07 K3); yalnız SMS açıkken gönderilir. */
+  whatsAppEnabled: z.boolean(),
   /** Şablon anahtarı → salon metni (null = sistem şablonu). */
   templates: z.record(z.string(), z.string().nullable()),
 });
@@ -62,12 +64,17 @@ function toForm(settings: NotificationSettings): FormValues {
     reminderOffsetsMinutes: [...settings.reminderOffsetsMinutes],
     reviewInviteEnabled: settings.reviewInviteEnabled,
     weeklySummaryEmailEnabled: settings.weeklySummaryEmailEnabled,
+    whatsAppEnabled: settings.whatsAppEnabled,
     templates: Object.fromEntries(settings.templates.map((t) => [templateKey(t), t.customBody])),
   };
 }
 
 /** Yalnız değişen şablonlar gönderilir; gönderilmeyen şablon olduğu gibi kalır. */
-function toBody(settings: NotificationSettings, values: FormValues): NotificationSettingsUpdate {
+function toBody(
+  settings: NotificationSettings,
+  values: FormValues,
+  smsEnabled: boolean,
+): NotificationSettingsUpdate {
   const changed = settings.templates.filter(
     (t) => (values.templates[templateKey(t)] ?? null) !== t.customBody,
   );
@@ -75,6 +82,8 @@ function toBody(settings: NotificationSettings, values: FormValues): Notificatio
     reminderOffsetsMinutes: values.reminderOffsetsMinutes,
     reviewInviteEnabled: values.reviewInviteEnabled,
     weeklySummaryEmailEnabled: values.weeklySummaryEmailEnabled,
+    // SMS kapalıyken anahtar kullanılamaz (sunucu 400 unavailable döner).
+    ...(smsEnabled ? { whatsAppEnabled: values.whatsAppEnabled } : {}),
     ...(changed.length > 0
       ? {
           templates: changed.map((t) => ({
@@ -151,7 +160,7 @@ export function NotificationSettingsPage() {
   };
 
   const onSubmit = form.handleSubmit(async (values) => {
-    const body = toBody(settings, values);
+    const body = toBody(settings, values, channels.smsEnabled);
     try {
       const saved = await update.mutateAsync({ version: settings.version, body });
       form.reset(toForm(saved));
@@ -192,6 +201,10 @@ export function NotificationSettingsPage() {
     setConflict(false);
   };
 
+  // Oturumdaki kanal salonun anahtarını yansıtır (H-07 K3): anahtar kapalı ve SMS açıkken WhatsApp platformda yine
+  // açıktır, kart yeniden açılabilsin diye durur.
+  const platformWhatsApp =
+    channels.whatsAppEnabled || (channels.smsEnabled && !settings.whatsAppEnabled);
   const available = reminderChoices.filter((m) => !offsets.includes(m));
   const editingTemplate = settings.templates.find((t) => templateKey(t) === editing);
 
@@ -227,7 +240,19 @@ export function NotificationSettingsPage() {
         noValidate
         onSubmit={(e) => void onSubmit(e)}
       >
-        {channels.whatsAppEnabled ? <WhatsAppCard smsEnabled={channels.smsEnabled} /> : null}
+        {platformWhatsApp ? (
+          <WhatsAppCard
+            smsEnabled={channels.smsEnabled}
+            toggle={
+              <Switch
+                label="Müşteri mesajlarını WhatsApp ile gönder"
+                hideLabel
+                aria-describedby="whatsapp-kanal-aciklama"
+                {...form.register('whatsAppEnabled')}
+              />
+            }
+          />
+        ) : null}
         <SettingsCard title="Hatırlatmalar">
           <SettingRows>
             <li className={styles.reminderRow}>
