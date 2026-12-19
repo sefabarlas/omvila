@@ -3774,6 +3774,35 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/app-version-policies/{app}/{platform}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Uygulama (Customer = OMVILA, Business = OMVILA İşletme) */
+                app: components["parameters"]["MobileAppPath"];
+                /** @description Mağaza platformu */
+                platform: components["parameters"]["MobilePlatformPath"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Uygulamanın sürüm kuralı (zorunlu güncelleme denetimi)
+         * @description OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-182). Giriş istemez. Yüklü sürüm minimumVersion'dan eskiyse "Güncelleme gerekli"
+         *     tam ekranı (GuncellemeZorunlu), recommendedVersion'dan eskiyse ana ekranda kapatılabilir "Yeni sürüm hazır" şeridi (MainGuncellemeVar) gösterilir.
+         *     Sürümler noktayla ayrılmış üç sayıdır (1.10.0 > 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz.
+         *     storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android'de uygulama önce Play uygulama içi güncellemesini dener.
+         *     Yanıt kısa süre önbelleklenebilir (Cache-Control: public, max-age=300).
+         */
+        get: operations["publicGetAppVersionPolicy"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/auth/otp/request": {
         parameters: {
             query?: never;
@@ -5059,6 +5088,85 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/app-version-policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Uygulama sürümleri
+         * @description PSurumler (Destek › Uygulama sürümleri): uygulama ve platform başına en düşük ve önerilen sürüm, "Önerilenin altında" (son 30 günde görülen
+         *     ve recommendedVersion'dan eski kayıtlı cihaz; Device.AppVersion, Device.LastSeenUtc), "Son değişiklik". Dört satır her zaman döner
+         *     (Customer/Business × iOS/Android); hiç düzenlenmemiş satırda değerler yapılandırmadaki varsayılandır, updatedAtUtc ve updatedByName yoktur.
+         *     İzin: platform.app-versions.view (bütün platform rolleri; Destek ve Finans görüntüler, "Düzenle" kilitli).
+         */
+        get: operations["adminListAppVersionPolicies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/app-version-policies/{app}/{platform}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Uygulama (Customer = OMVILA, Business = OMVILA İşletme) */
+                app: components["parameters"]["MobileAppPath"];
+                /** @description Mağaza platformu */
+                platform: components["parameters"]["MobilePlatformPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Sürüm kuralını kaydet ("Sürüm kuralını düzenle")
+         * @description PSurumDuzenle penceresi. Sürümler noktayla ayrılmış üç sayıdır (ör. 1.1.0); değilse 400 (errors.minimumVersion veya recommendedVersion = [invalid_format]).
+         *     recommendedVersion minimumVersion'dan eski olamaz: 400 (errors.recommendedVersion = [out_of_range]). minimumVersion yükseliyorsa
+         *     storeAvailabilityConfirmed true olmalıdır ("1.1.0 App Store'da herkese açık"); değilse 400 (errors.storeAvailabilityConfirmed = [required]).
+         *     Düşürmek ve önerileni değiştirmek onay istemez. Kayıt ilk kez düzenleniyorsa If-Match W/"0" gönderilir.
+         *     Denetime yazılır (Update, AppVersionPolicy; eski ve yeni sürümler). İzin: platform.app-versions.manage (yalnız PlatformAdmin); Destek ve Finans 403.
+         */
+        put: operations["adminUpdateAppVersionPolicy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/app-version-policies/{app}/{platform}/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Uygulama (Customer = OMVILA, Business = OMVILA İşletme) */
+                app: components["parameters"]["MobileAppPath"];
+                /** @description Mağaza platformu */
+                platform: components["parameters"]["MobilePlatformPath"];
+            };
+            cookie?: never;
+        };
+        /**
+         * En düşük sürümü yükseltmenin etkisi
+         * @description PSurumDuzenle uyarısı ("Son 30 günde görülen 37 cihaz güncellemeden uygulamayı kullanamayacak"): son deviceWindowDays günde görülen ve
+         *     minimumVersion'dan eski kayıtlı cihaz sayısı. Pencere en düşük sürüm alanı değiştikçe çağırır. Sürüm biçimi hatalıysa 400 (minimumVersion invalid_format).
+         *     İzin: platform.app-versions.view.
+         */
+        get: operations["adminGetAppVersionImpact"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/webhooks/sms/{provider}": {
         parameters: {
             query?: never;
@@ -5118,7 +5226,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable" | "app_update_required";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -7079,6 +7187,86 @@ export interface components {
         } | {
             [key: string]: unknown;
         }[];
+        /**
+         * @description Mobil uygulama (Customer = OMVILA müşteri uygulaması, Business = OMVILA İşletme)
+         * @enum {string}
+         */
+        MobileApp: "Customer" | "Business";
+        /**
+         * @description Uygulama sürümü, noktayla ayrılmış üç sayı (MAJOR.MINOR.PATCH); karşılaştırma sayısaldır
+         * @example 1.1.0
+         */
+        AppVersion: string;
+        /** @description Bir uygulama ve platform için sürüm kuralı (uygulamanın okuduğu hali) */
+        AppVersionPolicy: {
+            app: components["schemas"]["MobileApp"];
+            platform: components["schemas"]["DevicePlatform"];
+            /** @description Bundan eski sürüm açılmaz ("Güncelleme gerekli") */
+            minimumVersion: components["schemas"]["AppVersion"];
+            /** @description Bundan eski sürümde "Yeni sürüm hazır" şeridi; minimumVersion'dan eski olamaz */
+            recommendedVersion: components["schemas"]["AppVersion"];
+            /**
+             * Format: uri
+             * @description Mağaza sayfası ("App Store'da güncelle", "Google Play'de güncelle"; yapılandırmadan)
+             */
+            storeUrl: string;
+        };
+        /** @description Platform panelinde bir sürüm kuralı satırı (PSurumler) */
+        AdminAppVersionPolicy: {
+            app: components["schemas"]["MobileApp"];
+            platform: components["schemas"]["DevicePlatform"];
+            /** @description "En düşük sürüm" */
+            minimumVersion: components["schemas"]["AppVersion"];
+            /** @description "Önerilen sürüm" */
+            recommendedVersion: components["schemas"]["AppVersion"];
+            /**
+             * @description "Önerilenin altında": son deviceWindowDays günde görülen, önerilenden eski cihaz
+             * @example 37
+             */
+            devicesBelowRecommended: number;
+            /**
+             * Format: date-time
+             * @description "Son değişiklik" anı; hiç düzenlenmediyse yok
+             */
+            updatedAtUtc?: string;
+            /**
+             * @description "Son değişiklik" yapan platform kullanıcısı; hiç düzenlenmediyse yok
+             * @example Ayşe Demir
+             */
+            updatedByName?: string;
+            version: components["schemas"]["Version"];
+        };
+        /** @description Uygulama sürümleri (dört satır, Customer/Business × iOS/Android) */
+        AdminAppVersionPolicyList: {
+            /** @description Uygulama, sonra platform sırasıyla */
+            items: components["schemas"]["AdminAppVersionPolicy"][];
+            /**
+             * @description Cihaz sayımının penceresi (gün; yapılandırmadan)
+             * @example 30
+             */
+            deviceWindowDays: number;
+        };
+        /** @description Sürüm kuralını kaydetme */
+        AdminAppVersionPolicyUpdate: {
+            minimumVersion: components["schemas"]["AppVersion"];
+            recommendedVersion: components["schemas"]["AppVersion"];
+            /** @description "… App Store'da herkese açık" onayı; minimumVersion yükselirken true olmalı */
+            storeAvailabilityConfirmed: boolean;
+        };
+        /** @description En düşük sürümü yükseltmenin etkisi (PSurumDuzenle uyarısı) */
+        AdminAppVersionImpact: {
+            minimumVersion: components["schemas"]["AppVersion"];
+            /**
+             * @description Son deviceWindowDays günde görülen ve minimumVersion'dan eski cihaz
+             * @example 37
+             */
+            devicesBelow: number;
+            /**
+             * @description Pencere (gün)
+             * @example 30
+             */
+            deviceWindowDays: number;
+        };
         /**
          * @description Cihaz platformu (alan modeli Device.Platform)
          * @enum {string}
@@ -11965,6 +12153,31 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
+        /**
+         * @description Uygulama sürümü artık desteklenmiyor (app_update_required, T-182). X-App-Version minimumVersion'dan eski olan her mobil istekte dönebilir;
+         *     uygulama "Güncelleme gerekli" ekranını açar. meta: minimumVersion, storeUrl.
+         */
+        UpgradeRequired: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "type": "https://docs.omvila.com/errors/app_update_required",
+                 *       "title": "App update required",
+                 *       "status": 426,
+                 *       "code": "app_update_required",
+                 *       "traceId": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+                 *       "meta": {
+                 *         "minimumVersion": "1.1.0",
+                 *         "storeUrl": "https://apps.apple.com/tr/app/omvila-isletme/id0000000000"
+                 *       }
+                 *     }
+                 */
+                "application/problem+json": components["schemas"]["Problem"];
+            };
+        };
         /** @description Geçici yoğunluk (try_again); istemci bir kez otomatik tekrar dener */
         TryAgain: {
             headers: {
@@ -11982,6 +12195,10 @@ export interface components {
         IfMatch: string;
         /** @description web ise yenileme jetonu HttpOnly çerezde, mobile ise gövdede döner */
         ClientType: "web" | "mobile";
+        /** @description Uygulama (Customer = OMVILA, Business = OMVILA İşletme) */
+        MobileAppPath: components["schemas"]["MobileApp"];
+        /** @description Mağaza platformu */
+        MobilePlatformPath: components["schemas"]["DevicePlatform"];
         ClientHeader: "booking-page" | "customer-app";
         BranchIdPath: string;
         BranchIdQuery: string;
@@ -12195,6 +12412,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            426: components["responses"]["UpgradeRequired"];
         };
     };
     manageGetOnboarding: {
@@ -19655,6 +19873,42 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
         };
     };
+    publicGetAppVersionPolicy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Uygulama (Customer = OMVILA, Business = OMVILA İşletme) */
+                app: components["parameters"]["MobileAppPath"];
+                /** @description Mağaza platformu */
+                platform: components["parameters"]["MobilePlatformPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sürüm kuralı */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "app": "Business",
+                     *       "platform": "iOS",
+                     *       "minimumVersion": "1.0.0",
+                     *       "recommendedVersion": "1.1.0",
+                     *       "storeUrl": "https://apps.apple.com/tr/app/omvila-isletme/id0000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AppVersionPolicy"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
     meRequestOtp: {
         parameters: {
             query?: never;
@@ -19824,6 +20078,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            426: components["responses"]["UpgradeRequired"];
         };
     };
     meUpdateProfile: {
@@ -22565,6 +22820,168 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    adminListAppVersionPolicies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sürüm kuralları */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "deviceWindowDays": 30,
+                     *       "items": [
+                     *         {
+                     *           "app": "Customer",
+                     *           "platform": "iOS",
+                     *           "minimumVersion": "1.0.0",
+                     *           "recommendedVersion": "1.0.0",
+                     *           "devicesBelowRecommended": 0,
+                     *           "updatedAtUtc": "2026-12-18T11:20:00Z",
+                     *           "updatedByName": "Ayşe Demir",
+                     *           "version": "W/\"411\""
+                     *         },
+                     *         {
+                     *           "app": "Customer",
+                     *           "platform": "Android",
+                     *           "minimumVersion": "1.0.0",
+                     *           "recommendedVersion": "1.0.0",
+                     *           "devicesBelowRecommended": 0,
+                     *           "updatedAtUtc": "2026-12-18T11:20:00Z",
+                     *           "updatedByName": "Ayşe Demir",
+                     *           "version": "W/\"412\""
+                     *         },
+                     *         {
+                     *           "app": "Business",
+                     *           "platform": "iOS",
+                     *           "minimumVersion": "1.0.0",
+                     *           "recommendedVersion": "1.1.0",
+                     *           "devicesBelowRecommended": 37,
+                     *           "updatedAtUtc": "2026-12-19T07:05:00Z",
+                     *           "updatedByName": "Ayşe Demir",
+                     *           "version": "W/\"415\""
+                     *         },
+                     *         {
+                     *           "app": "Business",
+                     *           "platform": "Android",
+                     *           "minimumVersion": "1.0.0",
+                     *           "recommendedVersion": "1.1.0",
+                     *           "devicesBelowRecommended": 22,
+                     *           "updatedAtUtc": "2026-12-19T07:05:00Z",
+                     *           "updatedByName": "Ayşe Demir",
+                     *           "version": "W/\"416\""
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminAppVersionPolicyList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminUpdateAppVersionPolicy: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                /** @description Uygulama (Customer = OMVILA, Business = OMVILA İşletme) */
+                app: components["parameters"]["MobileAppPath"];
+                /** @description Mağaza platformu */
+                platform: components["parameters"]["MobilePlatformPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "minimumVersion": "1.1.0",
+                 *       "recommendedVersion": "1.1.0",
+                 *       "storeAvailabilityConfirmed": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminAppVersionPolicyUpdate"];
+            };
+        };
+        responses: {
+            /** @description Kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "app": "Business",
+                     *       "platform": "iOS",
+                     *       "minimumVersion": "1.1.0",
+                     *       "recommendedVersion": "1.1.0",
+                     *       "devicesBelowRecommended": 37,
+                     *       "updatedAtUtc": "2026-12-20T09:40:00Z",
+                     *       "updatedByName": "Ayşe Demir",
+                     *       "version": "W/\"420\""
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminAppVersionPolicy"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    adminGetAppVersionImpact: {
+        parameters: {
+            query: {
+                /** @description Denenen en düşük sürüm */
+                minimumVersion: components["schemas"]["AppVersion"];
+            };
+            header?: never;
+            path: {
+                /** @description Uygulama (Customer = OMVILA, Business = OMVILA İşletme) */
+                app: components["parameters"]["MobileAppPath"];
+                /** @description Mağaza platformu */
+                platform: components["parameters"]["MobilePlatformPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Etkilenecek cihaz sayısı */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "minimumVersion": "1.1.0",
+                     *       "devicesBelow": 37,
+                     *       "deviceWindowDays": 30
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminAppVersionImpact"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
         };
     };
     webhookSmsDeliveryReport: {

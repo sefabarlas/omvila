@@ -1,6 +1,7 @@
 analysis_options.yaml
 lib/omvila_api.dart
 lib/src/api.dart
+lib/src/api/admin_app_versions_api.dart
 lib/src/api/admin_approvals_api.dart
 lib/src/api/admin_audit_api.dart
 lib/src/api/admin_auth_api.dart
@@ -33,6 +34,7 @@ lib/src/api/me_brands_api.dart
 lib/src/api/me_notifications_api.dart
 lib/src/api/me_profile_api.dart
 lib/src/api/me_wallet_api.dart
+lib/src/api/public_app_api.dart
 lib/src/api/public_appointment_link_api.dart
 lib/src/api/public_booking_api.dart
 lib/src/api/public_data_export_api.dart
@@ -48,6 +50,10 @@ lib/src/auth/oauth.dart
 lib/src/date_only.dart
 lib/src/deserialize.dart
 lib/src/model/account_deletion_confirm.dart
+lib/src/model/admin_app_version_impact.dart
+lib/src/model/admin_app_version_policy.dart
+lib/src/model/admin_app_version_policy_list.dart
+lib/src/model/admin_app_version_policy_update.dart
 lib/src/model/admin_approval_queue.dart
 lib/src/model/admin_approval_queue_item.dart
 lib/src/model/admin_approval_queue_item_payment_notice.dart
@@ -104,6 +110,7 @@ lib/src/model/admin_subscription_list_item.dart
 lib/src/model/admin_subscription_list_item_next_step.dart
 lib/src/model/admin_subscription_page.dart
 lib/src/model/admin_subscription_page_counts.dart
+lib/src/model/app_version_policy.dart
 lib/src/model/appointment_channel.dart
 lib/src/model/appointment_created.dart
 lib/src/model/appointment_detail.dart
@@ -322,6 +329,7 @@ lib/src/model/me_save_brand_request.dart
 lib/src/model/membership_role.dart
 lib/src/model/message_channel.dart
 lib/src/model/message_channels.dart
+lib/src/model/mobile_app.dart
 lib/src/model/money.dart
 lib/src/model/my_commission_entry.dart
 lib/src/model/my_commission_summary.dart

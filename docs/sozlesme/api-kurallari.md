@@ -107,6 +107,7 @@ RFC 9457 `application/problem+json`:
 | 422 | `idempotency_key_reused` | Aynı anahtar, farklı gövde | Geliştirici hatası |
 | 422 | `otp_invalid` | Kod yanlış | "Kod hatalı" + `meta.attemptsLeft` |
 | 422 | `otp_expired` | Kod süresi doldu | "Yeni kod isteyin" |
+| 426 | `app_update_required` | Mobil uygulamanın sürümü en düşük sürümden eski (T-182) | "Güncelleme gerekli" tam ekranı + `meta.minimumVersion`, `meta.storeUrl` |
 | 428 | `precondition_required` | `If-Match` yok | Geliştirici hatası |
 | 429 | `otp_attempts_exceeded` | Deneme sınırı | "Çok fazla deneme yaptınız" + `meta.retryAfterSeconds` |
 | 429 | `otp_resend_too_soon` | Bekleme süresi dolmadı | Geri sayım + `meta.retryAfterSeconds` |
@@ -117,6 +118,12 @@ RFC 9457 `application/problem+json`:
 - `Authorization: Bearer <jwt>`. Yüzeyin `aud` değeri tutmazsa `401`.
 - Kiracı kimliği istekten alınmaz (ADR-0006). `manage` uçlarında `branchId` sorgu parametresi yalnız **filtre**dir, yetki kapsamı jetondan gelir.
 - Public uçlar `X-Client: booking-page|customer-app` başlığı gönderir (analitik, hız sınırı ayrımı).
+
+## Mobil sürüm denetimi (T-182)
+- OMVILA ve OMVILA İşletme her isteğe `X-App-Version` (`1.0.3`; `MAJOR.MINOR.PATCH`) ve `X-App-Platform` (`iOS`, `Android`) başlıklarını ekler. Başlıkları üretilmiş istemcinin ara katmanı (interceptor) ekler; işlemlerde parametre olarak yazılmaz.
+- Uygulama yüzeyden çıkar: `/manage` → `Business`, `/me` ve `/public` → `Customer`. Başlık yoksa (web paneli, rezervasyon sayfası) denetim yapılmaz.
+- Sürüm, `publicGetAppVersionPolicy`'deki `minimumVersion`'dan eskiyse istek işlenmeden `426 app_update_required` döner (`meta.minimumVersion`, `meta.storeUrl`). `publicGetAppVersionPolicy` bu denetimden muaftır.
+- Uygulama açılışta ve ön plana dönünce kuralı okur; okuyamazsa engel koymaz. Kurallar platform panelinde (`adminListAppVersionPolicies`, `adminUpdateAppVersionPolicy`) düzenlenir, kodda yazmaz.
 
 ## Sürümleme
 - `/api/v1` içinde yalnız geriye uyumlu değişiklik: yeni isteğe bağlı alan, yeni uç, yeni enum değeri.

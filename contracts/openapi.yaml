@@ -23,6 +23,10 @@ info:
     - /api/v1/admin — platform paneli (JWT aud=admin; jetonlar gövdede, çerez yok) — Dilim 6
     - /api/v1/webhooks — dış sağlayıcı geri çağrıları (JWT yok, sağlayıcı imzası)
 
+    Mobil sürüm başlıkları (T-182): OMVILA ve OMVILA İşletme her isteğe X-App-Version (ör. 1.0.3) ve X-App-Platform (iOS, Android) başlıklarını ekler.
+    Sürüm, publicGetAppVersionPolicy'deki minimumVersion'dan eskiyse API 426 app_update_required döner; uygulama tam ekran güncelleme ekranını açar.
+    Başlık gelmeyen istek (web, eski istemci) denetlenmez. Ayrıntı: docs/sozlesme/api-kurallari.md § Mobil sürüm denetimi.
+
     Zaman: anlık zaman UTC RFC 3339; yerel tarih/saat şubenin timeZone alanına göredir.
     Para: kuruş cinsinden tamsayı (amountMinor) + currency.
 servers:
@@ -81,6 +85,8 @@ tags:
     description: '"Tüm verileri dışa aktar" e-postasındaki indirme bağlantısı (Dilim 6)'
   - name: public-launch
     description: Yakında yayında sayfası (omvila.com.tr, açılışa kadar) e-posta ile haber alma formu
+  - name: public-app
+    description: Mobil uygulamaların sürüm kuralı (zorunlu güncelleme, T-182)
   - name: me-auth
     description: Müşteri uygulaması girişi (telefon + SMS kodu), jeton yenileme, çıkış
   - name: me-profile
@@ -107,6 +113,8 @@ tags:
     description: Denetim kaydı ve dışa aktarma
   - name: admin-plans
     description: Planlar, fiyatlar ve kontör paketleri
+  - name: admin-app-versions
+    description: Mobil uygulama sürüm kuralları (Uygulama sürümleri, T-182)
   - name: webhooks
     description: Dış sağlayıcıların geri çağrıları (JWT yok; sağlayıcı imzasıyla doğrulanır)
 
@@ -265,6 +273,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ManageSession'
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '426': { $ref: '#/components/responses/UpgradeRequired' }
 
   /api/v1/manage/onboarding:
     get:
@@ -6490,6 +6499,36 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /api/v1/public/app-version-policies/{app}/{platform}:
+    parameters:
+      - $ref: '#/components/parameters/MobileAppPath'
+      - $ref: '#/components/parameters/MobilePlatformPath'
+    get:
+      tags: [public-app]
+      operationId: publicGetAppVersionPolicy
+      summary: Uygulamanın sürüm kuralı (zorunlu güncelleme denetimi)
+      description: |
+        OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-182). Giriş istemez. Yüklü sürüm minimumVersion'dan eskiyse "Güncelleme gerekli"
+        tam ekranı (GuncellemeZorunlu), recommendedVersion'dan eskiyse ana ekranda kapatılabilir "Yeni sürüm hazır" şeridi (MainGuncellemeVar) gösterilir.
+        Sürümler noktayla ayrılmış üç sayıdır (1.10.0 > 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz.
+        storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android'de uygulama önce Play uygulama içi güncellemesini dener.
+        Yanıt kısa süre önbelleklenebilir (Cache-Control: public, max-age=300).
+      responses:
+        '200':
+          description: Sürüm kuralı
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppVersionPolicy'
+              example:
+                app: Business
+                platform: iOS
+                minimumVersion: 1.0.0
+                recommendedVersion: 1.1.0
+                storeUrl: https://apps.apple.com/tr/app/omvila-isletme/id0000000000
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   # ───────────────────────────── me-auth (müşteri uygulaması) ─────────────────────────────
   /api/v1/me/auth/otp/request:
     post:
@@ -6636,6 +6675,7 @@ paths:
                 messageChannels: { whatsAppEnabled: true, smsEnabled: false }
                 version: 'W/"5120"'
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '426': { $ref: '#/components/responses/UpgradeRequired' }
     patch:
       tags: [me-profile]
       operationId: meUpdateProfile
@@ -8764,6 +8804,107 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
 
+  /api/v1/admin/app-version-policies:
+    get:
+      tags: [admin-app-versions]
+      operationId: adminListAppVersionPolicies
+      summary: Uygulama sürümleri
+      description: |
+        PSurumler (Destek › Uygulama sürümleri): uygulama ve platform başına en düşük ve önerilen sürüm, "Önerilenin altında" (son 30 günde görülen
+        ve recommendedVersion'dan eski kayıtlı cihaz; Device.AppVersion, Device.LastSeenUtc), "Son değişiklik". Dört satır her zaman döner
+        (Customer/Business × iOS/Android); hiç düzenlenmemiş satırda değerler yapılandırmadaki varsayılandır, updatedAtUtc ve updatedByName yoktur.
+        İzin: platform.app-versions.view (bütün platform rolleri; Destek ve Finans görüntüler, "Düzenle" kilitli).
+      security: [ { adminBearer: [] } ]
+      responses:
+        '200':
+          description: Sürüm kuralları
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminAppVersionPolicyList'
+              example:
+                deviceWindowDays: 30
+                items:
+                  - { app: Customer, platform: iOS, minimumVersion: 1.0.0, recommendedVersion: 1.0.0, devicesBelowRecommended: 0, updatedAtUtc: '2026-12-18T11:20:00Z', updatedByName: Ayşe Demir, version: 'W/"411"' }
+                  - { app: Customer, platform: Android, minimumVersion: 1.0.0, recommendedVersion: 1.0.0, devicesBelowRecommended: 0, updatedAtUtc: '2026-12-18T11:20:00Z', updatedByName: Ayşe Demir, version: 'W/"412"' }
+                  - { app: Business, platform: iOS, minimumVersion: 1.0.0, recommendedVersion: 1.1.0, devicesBelowRecommended: 37, updatedAtUtc: '2026-12-19T07:05:00Z', updatedByName: Ayşe Demir, version: 'W/"415"' }
+                  - { app: Business, platform: Android, minimumVersion: 1.0.0, recommendedVersion: 1.1.0, devicesBelowRecommended: 22, updatedAtUtc: '2026-12-19T07:05:00Z', updatedByName: Ayşe Demir, version: 'W/"416"' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/v1/admin/app-version-policies/{app}/{platform}:
+    parameters:
+      - $ref: '#/components/parameters/MobileAppPath'
+      - $ref: '#/components/parameters/MobilePlatformPath'
+    put:
+      tags: [admin-app-versions]
+      operationId: adminUpdateAppVersionPolicy
+      summary: Sürüm kuralını kaydet ("Sürüm kuralını düzenle")
+      description: |
+        PSurumDuzenle penceresi. Sürümler noktayla ayrılmış üç sayıdır (ör. 1.1.0); değilse 400 (errors.minimumVersion veya recommendedVersion = [invalid_format]).
+        recommendedVersion minimumVersion'dan eski olamaz: 400 (errors.recommendedVersion = [out_of_range]). minimumVersion yükseliyorsa
+        storeAvailabilityConfirmed true olmalıdır ("1.1.0 App Store'da herkese açık"); değilse 400 (errors.storeAvailabilityConfirmed = [required]).
+        Düşürmek ve önerileni değiştirmek onay istemez. Kayıt ilk kez düzenleniyorsa If-Match W/"0" gönderilir.
+        Denetime yazılır (Update, AppVersionPolicy; eski ve yeni sürümler). İzin: platform.app-versions.manage (yalnız PlatformAdmin); Destek ve Finans 403.
+      security: [ { adminBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminAppVersionPolicyUpdate'
+            example:
+              minimumVersion: 1.1.0
+              recommendedVersion: 1.1.0
+              storeAvailabilityConfirmed: true
+      responses:
+        '200':
+          description: Kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminAppVersionPolicy'
+              example:
+                { app: Business, platform: iOS, minimumVersion: 1.1.0, recommendedVersion: 1.1.0, devicesBelowRecommended: 37, updatedAtUtc: '2026-12-20T09:40:00Z', updatedByName: Ayşe Demir, version: 'W/"420"' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /api/v1/admin/app-version-policies/{app}/{platform}/impact:
+    parameters:
+      - $ref: '#/components/parameters/MobileAppPath'
+      - $ref: '#/components/parameters/MobilePlatformPath'
+    get:
+      tags: [admin-app-versions]
+      operationId: adminGetAppVersionImpact
+      summary: En düşük sürümü yükseltmenin etkisi
+      description: |
+        PSurumDuzenle uyarısı ("Son 30 günde görülen 37 cihaz güncellemeden uygulamayı kullanamayacak"): son deviceWindowDays günde görülen ve
+        minimumVersion'dan eski kayıtlı cihaz sayısı. Pencere en düşük sürüm alanı değiştikçe çağırır. Sürüm biçimi hatalıysa 400 (minimumVersion invalid_format).
+        İzin: platform.app-versions.view.
+      security: [ { adminBearer: [] } ]
+      parameters:
+        - name: minimumVersion
+          in: query
+          required: true
+          description: Denenen en düşük sürüm
+          schema: { $ref: '#/components/schemas/AppVersion' }
+      responses:
+        '200':
+          description: Etkilenecek cihaz sayısı
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminAppVersionImpact'
+              example: { minimumVersion: 1.1.0, devicesBelow: 37, deviceWindowDays: 30 }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
   # ───────────────────────────── webhooks ─────────────────────────────
   /api/v1/webhooks/sms/{provider}:
     parameters:
@@ -8848,6 +8989,18 @@ components:
       required: true
       description: web ise yenileme jetonu HttpOnly çerezde, mobile ise gövdede döner
       schema: { type: string, enum: [web, mobile] }
+    MobileAppPath:
+      name: app
+      in: path
+      required: true
+      description: Uygulama (Customer = OMVILA, Business = OMVILA İşletme)
+      schema: { $ref: '#/components/schemas/MobileApp' }
+    MobilePlatformPath:
+      name: platform
+      in: path
+      required: true
+      description: Mağaza platformu
+      schema: { $ref: '#/components/schemas/DevicePlatform' }
     ClientHeader:
       name: X-Client
       in: header
@@ -9030,6 +9183,22 @@ components:
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
+    UpgradeRequired:
+      description: |
+        Uygulama sürümü artık desteklenmiyor (app_update_required, T-182). X-App-Version minimumVersion'dan eski olan her mobil istekte dönebilir;
+        uygulama "Güncelleme gerekli" ekranını açar. meta: minimumVersion, storeUrl.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example:
+            type: https://docs.omvila.com/errors/app_update_required
+            title: App update required
+            status: 426
+            code: app_update_required
+            traceId: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
+            meta:
+              minimumVersion: 1.1.0
+              storeUrl: https://apps.apple.com/tr/app/omvila-isletme/id0000000000
     TryAgain:
       description: Geçici yoğunluk (try_again); istemci bir kez otomatik tekrar dener
       content:
@@ -9109,6 +9278,7 @@ components:
         - plan_limit_exceeded
         - no_eligible_appointment
         - customer_sms_unavailable
+        - app_update_required
     Money:
       type: object
       description: Kuruş cinsinden tutar
@@ -10798,6 +10968,74 @@ components:
           items:
             type: object
             additionalProperties: true
+
+    # ───────── mobil sürüm kuralı (T-182) ─────────
+    MobileApp:
+      type: string
+      description: Mobil uygulama (Customer = OMVILA müşteri uygulaması, Business = OMVILA İşletme)
+      enum: [Customer, Business]
+    AppVersion:
+      type: string
+      description: Uygulama sürümü, noktayla ayrılmış üç sayı (MAJOR.MINOR.PATCH); karşılaştırma sayısaldır
+      pattern: '^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})$'
+      example: 1.1.0
+    AppVersionPolicy:
+      type: object
+      description: Bir uygulama ve platform için sürüm kuralı (uygulamanın okuduğu hali)
+      required: [app, platform, minimumVersion, recommendedVersion, storeUrl]
+      properties:
+        app: { $ref: '#/components/schemas/MobileApp' }
+        platform: { $ref: '#/components/schemas/DevicePlatform' }
+        minimumVersion:
+          $ref: '#/components/schemas/AppVersion'
+          description: Bundan eski sürüm açılmaz ("Güncelleme gerekli")
+        recommendedVersion:
+          $ref: '#/components/schemas/AppVersion'
+          description: Bundan eski sürümde "Yeni sürüm hazır" şeridi; minimumVersion'dan eski olamaz
+        storeUrl: { type: string, format: uri, description: 'Mağaza sayfası ("App Store''da güncelle", "Google Play''de güncelle"; yapılandırmadan)' }
+    AdminAppVersionPolicy:
+      type: object
+      description: Platform panelinde bir sürüm kuralı satırı (PSurumler)
+      required: [app, platform, minimumVersion, recommendedVersion, devicesBelowRecommended, version]
+      properties:
+        app: { $ref: '#/components/schemas/MobileApp' }
+        platform: { $ref: '#/components/schemas/DevicePlatform' }
+        minimumVersion:
+          $ref: '#/components/schemas/AppVersion'
+          description: '"En düşük sürüm"'
+        recommendedVersion:
+          $ref: '#/components/schemas/AppVersion'
+          description: '"Önerilen sürüm"'
+        devicesBelowRecommended: { type: integer, minimum: 0, description: '"Önerilenin altında": son deviceWindowDays günde görülen, önerilenden eski cihaz', example: 37 }
+        updatedAtUtc: { type: string, format: date-time, description: '"Son değişiklik" anı; hiç düzenlenmediyse yok' }
+        updatedByName: { type: string, description: '"Son değişiklik" yapan platform kullanıcısı; hiç düzenlenmediyse yok', example: Ayşe Demir }
+        version: { $ref: '#/components/schemas/Version' }
+    AdminAppVersionPolicyList:
+      type: object
+      description: Uygulama sürümleri (dört satır, Customer/Business × iOS/Android)
+      required: [items, deviceWindowDays]
+      properties:
+        items:
+          type: array
+          description: Uygulama, sonra platform sırasıyla
+          items: { $ref: '#/components/schemas/AdminAppVersionPolicy' }
+        deviceWindowDays: { type: integer, minimum: 1, description: Cihaz sayımının penceresi (gün; yapılandırmadan), example: 30 }
+    AdminAppVersionPolicyUpdate:
+      type: object
+      description: Sürüm kuralını kaydetme
+      required: [minimumVersion, recommendedVersion, storeAvailabilityConfirmed]
+      properties:
+        minimumVersion: { $ref: '#/components/schemas/AppVersion' }
+        recommendedVersion: { $ref: '#/components/schemas/AppVersion' }
+        storeAvailabilityConfirmed: { type: boolean, description: '"… App Store''da herkese açık" onayı; minimumVersion yükselirken true olmalı' }
+    AdminAppVersionImpact:
+      type: object
+      description: En düşük sürümü yükseltmenin etkisi (PSurumDuzenle uyarısı)
+      required: [minimumVersion, devicesBelow, deviceWindowDays]
+      properties:
+        minimumVersion: { $ref: '#/components/schemas/AppVersion' }
+        devicesBelow: { type: integer, minimum: 0, description: 'Son deviceWindowDays günde görülen ve minimumVersion''dan eski cihaz', example: 37 }
+        deviceWindowDays: { type: integer, minimum: 1, description: Pencere (gün), example: 30 }
 
     # ───────── cihaz ve tercihler ─────────
     DevicePlatform:

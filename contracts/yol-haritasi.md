@@ -1,6 +1,6 @@
 # Sözleşme yol haritası
 
-`openapi.yaml` şu an Dilim 1–6'yı kapsar (206 işlem). Aşağıdaki uçlar ilgili dilime başlanırken **önce sözleşmeye** eklenir, sonra uygulanır. Adlar ve yollar burada sabittir. Değiştirmek gerekirse önce bu dosya güncellenir.
+`openapi.yaml` şu an Dilim 1–6'yı kapsar (255 işlem). Aşağıdaki uçlar ilgili dilime başlanırken **önce sözleşmeye** eklenir, sonra uygulanır. Adlar ve yollar burada sabittir. Değiştirmek gerekirse önce bu dosya güncellenir.
 
 ## Dilim 5: tamamlandı
 Dilim 5'in bütün uçları sözleşmede (web/backend: T-86; müşteri ve işletme uygulaması: T-101). Yol haritasında adı olmayan ve sözleşmede konan adlar:
@@ -24,3 +24,6 @@ Dilim 6'nın uçları sözleşmede (T-116). Kartla ödeme ucu `manageUpdateCard`
 
 ## Yakında yayında (açılış öncesi)
 Sözleşmede (T-153): `publicCreateLaunchNotification` (`POST /public/launch-notifications`, "Haber al" formu; 204, aynı adres yeniden gelirse de 204).
+
+## Zorunlu uygulama güncellemesi (T-182)
+Sözleşmede: `publicGetAppVersionPolicy` (`GET /public/app-version-policies/{app}/{platform}`; giriş istemez), `adminListAppVersionPolicies` (`GET /admin/app-version-policies`), `adminUpdateAppVersionPolicy` (`PUT /admin/app-version-policies/{app}/{platform}`, If-Match; ilk düzenlemede W/"0"), `adminGetAppVersionImpact` (`GET /admin/app-version-policies/{app}/{platform}/impact?minimumVersion=`). Hata kodu `app_update_required` (426); istek başlıkları `X-App-Version`, `X-App-Platform` (api-kurallari.md § Mobil sürüm denetimi).
