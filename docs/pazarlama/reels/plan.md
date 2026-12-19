@@ -555,7 +555,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 18 Ocak Pazartesi | `bilgi-gec-kalan` (taslak hazır) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
 | 19 Ocak Salı | `gece-randevu` (taslak hazır) | Yeniden | `gece-randevu-deneyin`, 13,4 sn |
 | 20 Ocak Çarşamba | `gecen-sefer` (taslak hazır) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
-| 21 Ocak Perşembe | `soru-kart` (yeni) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
+| 21 Ocak Perşembe | `soru-kart` (taslak hazır) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
 | 22 Ocak Cuma | `musteri-karti` (yeni) | Ürün | Müşterinin geçmişi, notları, ödemeleri, paketleri tek kartta; "2 kez gelmedi" uyarısı (`MusteriKarti` ve sekmeleri) |
 | 23 Ocak Cumartesi | `sablon-kapali` (yeni) | Şablon | "Bu tarihlerde kapalıyız": tarih ve açılış satırı boş, bağlantı çıkartması yeri |
 | 24 Ocak Pazar | `bekleme` | Yeniden | İstatistik değerlendirmesi bugün |
@@ -889,6 +889,7 @@ Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5)
 | Sıra | Ad | Soru | Durum |
 |---|---|---|---|
 | 1 | `soru-uygulama` | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıya dokunur, hizmeti ve saati seçer, telefonuna gelen kodu yazar; randevusunu mesajdaki bağlantıdan görür, süre içinde değiştirir ya da iptal eder | Taslak |
+| 2 | `soru-kart` | "Denemek için kart bilgisi gerekiyor mu?" Hayır: telefon numarası, gelen kod, salon kurulumu; kart ve şifre yok. Denemede 14 gün her şey açık, 200 mesaj kontörü hediye. Süre bitince kendiliğinden ücret çekilmez; devam edilmezse 7 gün her şey çalışır, sonra salt okunur, veriler görünür ve dışa aktarılır. Fiyat, plan adı ve ödeme yolu yok | Taslak |
 
 **soru-uygulama**
 ```
@@ -899,6 +900,17 @@ Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #randevu #salonyönetimi #omvila
+```
+
+**soru-kart**
+```
+"Denemek için kart bilgisi gerekiyor mu?" Hayır. Telefon numaranızı yazar, gelen kodu girer, salonunuzu kurarsınız. 14 gün her şey açık, 200 mesaj kontörü hediye. Süre bitince kendiliğinden ücret çekilmez; devam etmezseniz verileriniz görünür kalır, dışa aktarabilirsiniz.
+
+Sizin sorunuz ne? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #ücretsizdeneme #randevu #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
