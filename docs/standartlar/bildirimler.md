@@ -139,7 +139,7 @@ Alıcı `Platform:OpsAlertEmail` (boşsa e-posta yok, alarm yalnız Critical gü
 | `ops.otp_budget` | Platform geneli OTP SMS bütçesinin (`OtpGlobalMaxPerHour` 300 / `OtpGlobalMaxPerDay` 3000) `OtpGlobalAlertPercent` (50) yüzdesine ulaşıldığında ve bütçe dolduğunda; pencere ve düzey başına pencere süresinde bir kez. Konu `Doğrulama kodu SMS bütçesi uyarı eşiğinde: son 1 saat 150 / 300` veya `Doğrulama kodu SMS bütçesi doldu: son 24 saat 3.000 / 3.000`; gönderilen kod / sınır, pencere, zaman (Europe/Istanbul) ve kontrol notu. Dolunca yeni kod istekleri 429 alır |
 
 ### OMVILA ekibine iş bildirimleri (T-180)
-Alıcı yine `Platform:OpsAlertEmail` (boşsa e-posta yok). Altbilgi `OMVILA · Ekip bildirimi. Adres Platform:OpsAlertEmail ayarındadır.` Bağlantılar platform paneline `Platform:AdminPanelBaseUrl` ile kurulur; ayar boşsa buton yazılmaz. Kayıt e-postasında sahibin adı ve telefonu (`0532 123 45 67`) yazılır: ekip yeni salonu arar (ürün sahibi kararı 2026-12-19). Onay işlerinde telefon yazılmaz. Ad ve telefon günlüğe yazılmaz. Demo tohumlaması bu olayları üretmez. İşleyiciler işletmeye giden e-postalardan bağımsızdır; biri hata verirse diğeri yine gider.
+Alıcı yine `Platform:OpsAlertEmail` (boşsa e-posta yok). Altbilgi `OMVILA · Ekip bildirimi. Adres Platform:OpsAlertEmail ayarındadır.` Bağlantılar platform paneline `Platform:AdminPanelBaseUrl` ile kurulur; ayar boşsa buton yazılmaz. Kayıt, kayıp ve kurulumda takılanlar e-postalarında sahibin adı ve telefonu (`0532 123 45 67`) yazılır: ekip salonu arar (ürün sahibi kararı 2026-12-19). Onay işlerinde telefon yazılmaz. Ad ve telefon günlüğe yazılmaz. Demo tohumlaması bu olayları üretmez. İşleyiciler işletmeye giden e-postalardan bağımsızdır; biri hata verirse diğeri yine gider.
 
 | EventCode | Ne zaman | Konu ve içerik |
 |---|---|---|
@@ -147,8 +147,9 @@ Alıcı yine `Platform:OpsAlertEmail` (boşsa e-posta yok). Altbilgi `OMVILA · 
 | `ops.payment_notice_submitted` | Salon havaleyi bildirince (abonelik veya kontör) | Konu `Havale bildirimi: {marka}`; amaç (abonelik / {n} SMS), beklenen tutar (varsa), açıklama kodu, dekont eklendi mi; buton `Bildirimi aç` (`onay/havale/{id}`) |
 | `ops.sms_sender_requested` | Salon SMS gönderen adı başvurusu yapınca (ilk başvuru ve ret sonrası yeniden) | Konu `SMS başlığı başvurusu: {marka}`; istenen ad; buton `Onay kuyruğunu aç` (`onay`) |
 | `ops.brand_closure_requested` | Sahip işletmeyi kapatma talebi gönderince | Konu `İşletmeyi kapatma talebi: {marka}`; talep anı, bildirim e-postası var mı; buton `Onay kuyruğunu aç` (`onay`) |
-
-Sırada (T-180): `ops.subscription_read_only`, `ops.subscription_cancelled` (sahibin adı ve telefonuyla) ve günlük `ops.stalled_onboarding`.
+| `ops.subscription_read_only` | Abonelik salt okunura geçince (`AdvanceSubscriptionStatuses`) | Konu `Panel salt okunura geçti: {marka}`; sahibin adı ve telefonu, iptal günü, açıklama kodu; buton `Markayı aç` |
+| `ops.subscription_cancelled` | Abonelik iptal edilince (ödeme gelmedi ya da kapatma talebi onaylandı) | Konu `Abonelik iptal edildi: {marka}`; neden, sahibin adı ve telefonu, arşiv günü; buton `Markayı aç` |
+| `ops.stalled_onboarding` | Her gün `StalledOnboardingDigestHour` (09:00–10:00, Europe/Istanbul; `QueueStalledOnboardingDigest`), liste boş değilse; gün başına bir kez | Konu `Kurulumda takılan {n} işletme`; kaydı tam `StalledOnboardingDays` (3) gün önce olan, arşivlenmemiş ve hizmet **veya** çalışma saati eksik markalar: marka, sahibin adı ve telefonu, kayıt günü, eksik adımlar, satır başına `Markayı aç`. Her marka bir kez görünür; o saatte iş çalışmazsa o günün listesi atlanır |
 
 ## Şablon testi (zorunlu)
 `Notifications.Tests/TemplateLengthTests`: her SMS şablonu, en uzun gerçekçi değerlerle (salon adı 30 karakter, en uzun Türkçe ay ve gün kısaltması, 4 haneli tutar, 26 karakter IBAN, 10 karakter kod) render edilir. GSM-7 Türkçe ile 150 karakteri geçmemeli (sağlayıcının BTK eki için 5 birim ayrılır). Geçerse test başarısız olur; şablon kısaltılır veya değişken kırpılır (salon adı kısaltması).
