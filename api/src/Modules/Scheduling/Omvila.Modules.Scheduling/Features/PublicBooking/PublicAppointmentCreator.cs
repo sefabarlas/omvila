@@ -1,5 +1,6 @@
 using NodaTime;
 using Omvila.Infrastructure.Messaging;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Sales.Contracts;
 using Omvila.Modules.Scheduling.Contracts;
@@ -33,6 +34,8 @@ internal sealed class PublicAppointmentCreator(
     IBrandBankAccounts bankAccounts,
     IPackageSessions packageSessions,
     IOutbox outbox,
+    IMessageChannelPreferences channelPreferences,
+    MessageChannels channels,
     IClock clock)
 {
     private const int NameMinLength = 2;
@@ -127,8 +130,8 @@ internal sealed class PublicAppointmentCreator(
     }
 
     /// <summary>
-    /// Aydınlatma metni okundu (zorunlu) ve kampanya izni (verildiyse SMS ve e-posta; "Salonun kampanyalarından SMS ve
-    /// e-posta"). Rıza markaya özeldir; işaretlenmeyen izin geri çekme sayılmaz, satır yazılmaz.
+    /// Aydınlatma metni okundu (zorunlu), kampanya izni (verildiyse SMS ve e-posta; "Salonun kampanyalarından SMS ve
+    /// e-posta") ve seçildiyse randevu mesajı kanalı (K3). Rıza markaya özeldir; işaretlenmeyen izin geri çekme sayılmaz, satır yazılmaz.
     /// </summary>
     private async Task RecordConsentsAsync(PublicBookingRequest context, PublicAppointmentCreate body, Guid customerId, CancellationToken ct)
     {
@@ -144,6 +147,16 @@ internal sealed class PublicAppointmentCreator(
         {
             await customers.RecordConsentAsync(
                 new ConsentEntry(customerId, context.Scope.BrandId, type, IsGranted: true, version, context.ConsentChannel, context.IpAddress, now), ct);
+        }
+
+        // Kural: KARAR-GUNLUGU K3 (kanal tercihi aydınlatma sürümüyle; aynı değer yeni satır yazmaz); sözleşme
+        // PublicAppointmentCreate.messageChannel (SMS kapalıyken Sms yok sayılır)
+        if (body.MessageChannel is { } channel && (channel == MessageChannel.WhatsApp || channels.SmsEnabled))
+        {
+            await channelPreferences.RecordAsync(
+                new MessageChannelChoice(
+                    customerId, context.Scope.BrandId, channel == MessageChannel.WhatsApp, version, context.ConsentChannel, context.IpAddress, now),
+                ct);
         }
     }
 

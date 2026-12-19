@@ -13,6 +13,8 @@ abstract class _$MeConsentCWProxy {
 
   MeConsent updatedUtc(DateTime? updatedUtc);
 
+  MeConsent messageChannel(MessageChannel? messageChannel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `MeConsent(...).copyWith.fieldName(value)`.
@@ -25,6 +27,7 @@ abstract class _$MeConsentCWProxy {
     MeBrandRef brand,
     bool marketingGranted,
     DateTime? updatedUtc,
+    MessageChannel? messageChannel,
   });
 }
 
@@ -45,6 +48,10 @@ class _$MeConsentCWProxyImpl implements _$MeConsentCWProxy {
   @override
   MeConsent updatedUtc(DateTime? updatedUtc) => call(updatedUtc: updatedUtc);
 
+  @override
+  MeConsent messageChannel(MessageChannel? messageChannel) =>
+      call(messageChannel: messageChannel);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `MeConsent(...).copyWith.fieldName(value)`.
@@ -58,6 +65,7 @@ class _$MeConsentCWProxyImpl implements _$MeConsentCWProxy {
     Object? brand = const $CopyWithPlaceholder(),
     Object? marketingGranted = const $CopyWithPlaceholder(),
     Object? updatedUtc = const $CopyWithPlaceholder(),
+    Object? messageChannel = const $CopyWithPlaceholder(),
   }) {
     return MeConsent(
       brand: brand == const $CopyWithPlaceholder() || brand == null
@@ -74,6 +82,10 @@ class _$MeConsentCWProxyImpl implements _$MeConsentCWProxy {
           ? _value.updatedUtc
           // ignore: cast_nullable_to_non_nullable
           : updatedUtc as DateTime?,
+      messageChannel: messageChannel == const $CopyWithPlaceholder()
+          ? _value.messageChannel
+          // ignore: cast_nullable_to_non_nullable
+          : messageChannel as MessageChannel?,
     );
   }
 }
@@ -105,6 +117,14 @@ MeConsent _$MeConsentFromJson(Map<String, dynamic> json) =>
           'updatedUtc',
           (v) => v == null ? null : DateTime.parse(v as String),
         ),
+        messageChannel: $checkedConvert(
+          'messageChannel',
+          (v) => $enumDecodeNullable(
+            _$MessageChannelEnumMap,
+            v,
+            unknownValue: MessageChannel.unknownDefaultOpenApi,
+          ),
+        ),
       );
       return val;
     });
@@ -113,4 +133,11 @@ Map<String, dynamic> _$MeConsentToJson(MeConsent instance) => <String, dynamic>{
   'brand': instance.brand.toJson(),
   'marketingGranted': instance.marketingGranted,
   'updatedUtc': instance.updatedUtc?.toIso8601String(),
+  'messageChannel': ?_$MessageChannelEnumMap[instance.messageChannel],
+};
+
+const _$MessageChannelEnumMap = {
+  MessageChannel.whatsApp: 'WhatsApp',
+  MessageChannel.sms: 'Sms',
+  MessageChannel.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

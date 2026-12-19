@@ -9,6 +9,7 @@ using Omvila.Modules.Identity.Security;
 using Omvila.Modules.Notifications;
 using Omvila.SharedKernel;
 using Omvila.TestKit;
+using Omvila.Modules.Customers;
 
 namespace Omvila.Modules.Identity.IntegrationTests;
 
@@ -44,7 +45,7 @@ public sealed class OtpReviewTests(PostgresFixture db) : IAsyncLifetime
             ["Auth:Otp:ReviewCode"] = ReviewCode,
         };
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
-        _services = db.CreateServices(configure: s => s.AddIdentityModule(configuration).AddNotificationsModule(configuration));
+        _services = db.CreateServices(configure: s => s.AddIdentityModule(configuration).AddNotificationsModule(configuration).AddCustomersModule());
     }
 
     public async ValueTask DisposeAsync() => await _services.DisposeAsync();

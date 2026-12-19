@@ -15,6 +15,10 @@ namespace Omvila.Modules.Notifications.Contracts;
 /// kanal planı [Push, Sms]: aktif cihaz yoksa veya push başarısızsa SMS gider (bildirimler.md § Kanal planı). Giriş kodunda yok sayılır.
 /// Değerlendirme davetinde (review.invite) plan yalnız [Push]: SMS'e düşmez, hesap yoksa yazılmaz.
 /// </param>
+/// <param name="PreferSms">
+/// Müşteri bu mesaj için SMS'i seçti (K3; rezervasyonda "SMS ile al" ile istenen kod): SMS açıksa WhatsApp denenmez. Salon mesajında
+/// tercih ayrıca rıza defterinden okunur (<c>IMessageChannelPreferences</c>).
+/// </param>
 public sealed record SmsNotification(
     string EventCode,
     string PhoneE164,
@@ -23,4 +27,5 @@ public sealed record SmsNotification(
     NotificationReference? Reference = null,
     Instant? ScheduledUtc = null,
     string? Variant = null,
-    Guid? CustomerId = null);
+    Guid? CustomerId = null,
+    bool PreferSms = false);

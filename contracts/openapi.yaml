@@ -6690,9 +6690,11 @@ paths:
                   - brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c20, name: Kuaför Defne, slug: kuafor-defne, logoUrl: null }
                     marketingGranted: true
                     updatedUtc: '2026-10-21T09:12:00Z'
+                    messageChannel: WhatsApp
                   - brand: { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c21, name: Nail Studio Moda, slug: nail-studio-moda, logoUrl: null }
                     marketingGranted: false
                     updatedUtc: null
+                    messageChannel: Sms
         '401': { $ref: '#/components/responses/Unauthorized' }
     put:
       tags: [me-profile]
@@ -6713,6 +6715,37 @@ paths:
             example:
               brandId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c21
               granted: true
+      responses:
+        '200':
+          description: Kaydedildi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeConsentList'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/me/consents/message-channel:
+    put:
+      tags: [me-profile]
+      operationId: meUpdateMessageChannel
+      summary: Bir salonun randevu mesajlarının kanalını seç (WhatsApp veya SMS)
+      description: |
+        İzinlerim › Randevu mesajları seçicisi (H-07 K3). Kanal tercihi açık rıza değildir; sunucu o marka için WhatsAppMessages kaydını
+        (ConsentRecord, Channel CustomerApp; WhatsApp = verildi, Sms = verilmedi) müşterinin son aydınlatma metni sürümüyle ekler. Değer zaten
+        aynıysa yeni satır yazılmaz; istek kendiliğinden idempotenttir, If-Match almaz. Müşteri kaydı olmayan marka 404 not_found. SMS kapalıysa
+        Sms seçimi 400 validation_failed, errors.channel = [unavailable] (WhatsApp tek kanal). Yanıt güncel listedir.
+      security: [ { meBearer: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MeMessageChannelUpdate'
+            example:
+              brandId: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f6c21
+              channel: Sms
       responses:
         '200':
           description: Kaydedildi
@@ -9989,6 +10022,13 @@ components:
           items: { type: string }
           example: [Düzenli, Paketli]
         notes: { type: [string, 'null'] }
+        messageChannel:
+          description: |
+            "Mesaj tercihi · SMS · müşteri seçti" (H-07 K3): müşterinin bu markada seçtiği randevu mesajı kanalı; yalnız müşteri kartında
+            (manageGetCustomer) döner, müşteri hiç seçmediyse null (satır gösterilmez). Salon değiştiremez
+          oneOf:
+            - type: 'null'
+            - $ref: '#/components/schemas/MessageChannel'
         lastNotification:
           description: '"Son bildirim · WhatsApp · teslim edildi": müşteriye giden son bildirim; yalnız müşteri kartında (manageGetCustomer) döner, hiç gitmediyse null'
           oneOf:
@@ -10999,6 +11039,12 @@ components:
       properties:
         phone: { $ref: '#/components/schemas/PhoneInput' }
         branchId: { type: string, format: uuid }
+        channel:
+          $ref: '#/components/schemas/MessageChannel'
+          description: |
+            Bilgileriniz ekranında seçilen kanal (H-07 K3, "SMS ile al"). Sms ve SMS açıksa kod WhatsApp denenmeden SMS'ten gider ve yanıtın
+            challenge.channel değeri Sms olur. Yoksa veya WhatsApp ise bugünkü sıra (WhatsApp, ulaşmazsa SMS). Tercih burada kaydedilmez;
+            kayıt randevu oluşurken (PublicAppointmentCreate.messageChannel) yazılır
     PublicOtpRequestResult:
       type: object
       required: [status]
@@ -11055,6 +11101,13 @@ components:
         privacyNoticeAcknowledged: { type: boolean, const: true, description: Aydınlatma metni okundu }
         privacyNoticeVersion: { type: string }
         marketingConsent: { type: boolean, default: false, description: Salonun kampanyalarından SMS ve e-posta (isteğe bağlı) }
+        messageChannel:
+          $ref: '#/components/schemas/MessageChannel'
+          description: |
+            Randevu mesajlarının kanalı (H-07 K3; rezervasyon Bilgileriniz ve uygulama Son kontrol, "SMS ile al"). Gönderilirse o marka için
+            WhatsAppMessages kanal tercihi (ConsentRecord; WhatsApp = verildi, Sms = verilmedi) privacyNoticeVersion ile yazılır; değer son kayıtla
+            aynıysa satır yazılmaz. Gönderilmezse kayıt değişmez. Kanal tercihi açık rıza değildir, kampanya onayından ayrıdır. SMS kapalıyken Sms
+            yok sayılır (WhatsApp tek kanal). Tercih Sms ise bu markanın müşteriye giden mesajlarında WhatsApp denenmez
     DepositInstructions:
       type: object
       description: Havale ekranı; tüm alanlar kopyalanabilir
@@ -12952,6 +13005,11 @@ components:
         brand: { $ref: '#/components/schemas/MeBrandRef' }
         marketingGranted: { type: boolean, description: Son kampanya rızası verilmiş mi }
         updatedUtc: { type: [string, 'null'], format: date-time, description: Son rıza kaydının anı; hiç kayıt yoksa null }
+        messageChannel:
+          $ref: '#/components/schemas/MessageChannel'
+          description: |
+            Randevu mesajlarının kanalı (H-07 K3; İzinlerim › Randevu mesajları): o markadaki son WhatsAppMessages kaydı (verildi = WhatsApp,
+            verilmedi = Sms); kayıt yoksa WhatsApp. Yalnız WhatsApp ve SMS ikisi de açıkken seçici gösterilir (MessageChannels)
     MeConsentList:
       type: object
       required: [items]
@@ -12966,6 +13024,13 @@ components:
       properties:
         brandId: { type: string, format: uuid }
         granted: { type: boolean }
+    MeMessageChannelUpdate:
+      type: object
+      description: Bir markanın randevu mesajı kanalı (H-07 K3)
+      required: [brandId, channel]
+      properties:
+        brandId: { type: string, format: uuid }
+        channel: { $ref: '#/components/schemas/MessageChannel' }
     MeAccountDeletionConfirm:
       type: object
       description: Hesap silme onay kodu (meRequestAccountDeletionOtp'tan)

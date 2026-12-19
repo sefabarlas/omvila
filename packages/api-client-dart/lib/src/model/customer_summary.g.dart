@@ -37,6 +37,8 @@ abstract class _$CustomerSummaryCWProxy {
 
   CustomerSummary notes(String? notes);
 
+  CustomerSummary messageChannel(MessageChannel? messageChannel);
+
   CustomerSummary lastNotification(CustomerLastNotification? lastNotification);
 
   /// Creates a new instance with the provided field values.
@@ -63,6 +65,7 @@ abstract class _$CustomerSummaryCWProxy {
     bool? isNoShowRisk,
     List<String> tags,
     String? notes,
+    MessageChannel? messageChannel,
     CustomerLastNotification? lastNotification,
   });
 }
@@ -126,6 +129,10 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
   CustomerSummary notes(String? notes) => call(notes: notes);
 
   @override
+  CustomerSummary messageChannel(MessageChannel? messageChannel) =>
+      call(messageChannel: messageChannel);
+
+  @override
   CustomerSummary lastNotification(
     CustomerLastNotification? lastNotification,
   ) => call(lastNotification: lastNotification);
@@ -155,6 +162,7 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
     Object? isNoShowRisk = const $CopyWithPlaceholder(),
     Object? tags = const $CopyWithPlaceholder(),
     Object? notes = const $CopyWithPlaceholder(),
+    Object? messageChannel = const $CopyWithPlaceholder(),
     Object? lastNotification = const $CopyWithPlaceholder(),
   }) {
     return CustomerSummary(
@@ -220,6 +228,10 @@ class _$CustomerSummaryCWProxyImpl implements _$CustomerSummaryCWProxy {
           ? _value.notes
           // ignore: cast_nullable_to_non_nullable
           : notes as String?,
+      messageChannel: messageChannel == const $CopyWithPlaceholder()
+          ? _value.messageChannel
+          // ignore: cast_nullable_to_non_nullable
+          : messageChannel as MessageChannel?,
       lastNotification: lastNotification == const $CopyWithPlaceholder()
           ? _value.lastNotification
           // ignore: cast_nullable_to_non_nullable
@@ -288,6 +300,14 @@ CustomerSummary _$CustomerSummaryFromJson(Map<String, dynamic> json) =>
           (v) => (v as List<dynamic>).map((e) => e as String).toList(),
         ),
         notes: $checkedConvert('notes', (v) => v as String?),
+        messageChannel: $checkedConvert(
+          'messageChannel',
+          (v) => $enumDecodeNullable(
+            _$MessageChannelEnumMap,
+            v,
+            unknownValue: MessageChannel.unknownDefaultOpenApi,
+          ),
+        ),
         lastNotification: $checkedConvert(
           'lastNotification',
           (v) => v == null
@@ -321,6 +341,7 @@ Map<String, dynamic> _$CustomerSummaryToJson(CustomerSummary instance) =>
       'isNoShowRisk': ?instance.isNoShowRisk,
       'tags': instance.tags,
       'notes': ?instance.notes,
+      'messageChannel': ?_$MessageChannelEnumMap[instance.messageChannel],
       'lastNotification': ?instance.lastNotification?.toJson(),
     };
 
@@ -328,6 +349,12 @@ Value? _$JsonConverterFromJson<Json, Value>(
   Object? json,
   Value? Function(Json json) fromJson,
 ) => json == null ? null : fromJson(json as Json);
+
+const _$MessageChannelEnumMap = {
+  MessageChannel.whatsApp: 'WhatsApp',
+  MessageChannel.sms: 'Sms',
+  MessageChannel.unknownDefaultOpenApi: 'unknown_default_open_api',
+};
 
 Json? _$JsonConverterToJson<Json, Value>(
   Value? value,

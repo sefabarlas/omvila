@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/me_brand_ref.dart';
+import 'package:omvila_api/src/model/message_channel.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -28,6 +29,8 @@ class MeConsent {
     required  this.marketingGranted,
 
     required  this.updatedUtc,
+
+     this.messageChannel,
   });
 
   @JsonKey(
@@ -68,19 +71,35 @@ class MeConsent {
 
 
 
+      /// Randevu mesajlarının kanalı (H-07 K3; İzinlerim › Randevu mesajları): o markadaki son WhatsAppMessages kaydı (verildi = WhatsApp, verilmedi = Sms); kayıt yoksa WhatsApp. Yalnız WhatsApp ve SMS ikisi de açıkken seçici gösterilir (MessageChannels) 
+  @JsonKey(
+    
+    name: r'messageChannel',
+    required: false,
+    includeIfNull: false,
+  unknownEnumValue: MessageChannel.unknownDefaultOpenApi,
+  )
+
+
+  final MessageChannel? messageChannel;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is MeConsent &&
       other.brand == brand &&
       other.marketingGranted == marketingGranted &&
-      other.updatedUtc == updatedUtc;
+      other.updatedUtc == updatedUtc &&
+      other.messageChannel == messageChannel;
 
     @override
     int get hashCode =>
         brand.hashCode +
         marketingGranted.hashCode +
-        (updatedUtc == null ? 0 : updatedUtc.hashCode);
+        (updatedUtc == null ? 0 : updatedUtc.hashCode) +
+        messageChannel.hashCode;
 
   factory MeConsent.fromJson(Map<String, dynamic> json) => _$MeConsentFromJson(json);
 

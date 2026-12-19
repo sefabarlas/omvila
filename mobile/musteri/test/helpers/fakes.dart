@@ -518,6 +518,7 @@ final class FakeProfileRepository implements ProfileRepository {
             brand: c.brand,
             marketingGranted: granted,
             updatedUtc: c.updatedUtc,
+            messageChannel: c.messageChannel,
           )
         else
           c,

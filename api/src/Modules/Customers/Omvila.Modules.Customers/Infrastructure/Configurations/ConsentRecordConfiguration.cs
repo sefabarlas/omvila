@@ -11,7 +11,7 @@ internal sealed class ConsentRecordConfiguration : IEntityTypeConfiguration<Cons
         builder.ToTable("consent_records", table =>
         {
             table.HasCheckConstraint(
-                "ck_consent_records_consent_type", "consent_type IN ('PrivacyNoticeAcknowledged', 'MarketingSms', 'MarketingEmail', 'MarketingPush')");
+                "ck_consent_records_consent_type", "consent_type IN ('PrivacyNoticeAcknowledged', 'MarketingSms', 'MarketingEmail', 'MarketingPush', 'WhatsAppMessages')");
             table.HasCheckConstraint(
                 "ck_consent_records_channel", "channel IN ('Web', 'CustomerApp', 'BusinessApp', 'Panel', 'Import')");
         });
