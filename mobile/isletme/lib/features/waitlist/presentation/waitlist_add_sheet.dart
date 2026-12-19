@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart'
     show defaultTimeZone;
+import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart';
 import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart'
     show PickerField;
@@ -16,12 +18,13 @@ import 'package:omvila_isletme/shared/customer_search_field.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// "Listeye ekle" (BeklemeEkle, Dilim 10): kayıtlı müşteri, hizmet,
+/// "Listeye ekle" (BeklemeEkle, BeklemeEkleYeni; Dilim 10): kayıtlı ya da
+/// yeni müşteri (ad soyad + cep telefonu; kart kayıtla açılır), hizmet,
 /// personel ("Fark etmez"), günler ve saat dilimleri. Idempotency-Key
 /// tekrar denemede aynı kalır; müşteriye bildirim gitmez. Eklenirse true.
 class WaitlistAddSheet extends ConsumerStatefulWidget {
   /// Alt sayfa.
-  const new({required this.branchId, this.customer, super.key});
+  const new({required this.branchId, this.customer, this.draft, super.key});
 
   /// Şube.
   final String branchId;
@@ -29,19 +32,38 @@ class WaitlistAddSheet extends ConsumerStatefulWidget {
   /// Seçili gelen müşteri (golden).
   final CustomerSummary? customer;
 
+  /// Doldurulmuş yeni müşteri (golden, BeklemeEkleYeni).
+  final ({String fullName, String phone})? draft;
+
   @override
   ConsumerState<WaitlistAddSheet> createState() => _WaitlistAddSheetState();
 }
 
 class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
-  final String _key = newIdempotencyKey();
+  String _key = newIdempotencyKey();
   late CustomerSummary? _customer = widget.customer;
+  late bool _newCustomer = widget.draft != null;
+  late final _name = TextEditingController(text: widget.draft?.fullName);
+  late final _phone = TextEditingController(text: widget.draft?.phone);
   Service? _service;
   String? _staffId;
   Set<WaitlistDays> _days = {WaitlistDays.any};
   final Set<WaitlistTimeWindow> _windows = {};
   bool _busy = false;
   String? _error;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _phone.dispose();
+    super.dispose();
+  }
+
+  String? get _newPhone => parseMobilePhone(_phone.text);
+
+  bool get _customerReady =>
+      _customer != null ||
+      (_newCustomer && _name.text.trim().length >= 2 && _newPhone != null);
 
   void _toggleDay(WaitlistDays d) => setState(() {
     if (d == WaitlistDays.any) {
@@ -87,7 +109,7 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
   Future<void> _submit() async {
     final customer = _customer;
     final service = _service;
-    if (customer == null || service == null) {
+    if (!_customerReady || service == null) {
       return;
     }
 
@@ -104,7 +126,13 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
           .add(
             ManageWaitlistCreate(
               branchId: widget.branchId,
-              brandCustomerId: customer.id,
+              brandCustomerId: customer?.id,
+              newCustomer: customer == null
+                  ? ManageAppointmentCreateNewCustomer(
+                      fullName: _name.text.trim(),
+                      phone: _newPhone!,
+                    )
+                  : null,
               preferences: WaitlistPreferences(
                 serviceIds: [service.id],
                 preferredStaffId: _staffId,
@@ -121,15 +149,43 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
             ),
             key: _key,
           );
-      messenger.showSnackBar(
-        SnackBar(content: Text('${customer.fullName} listeye eklendi.')),
-      );
+      final name = customer?.fullName ?? _name.text.trim();
+      messenger.showSnackBar(SnackBar(content: Text('$name listeye eklendi.')));
       navigator.pop(true);
     } on ApiProblem catch (e) {
-      setState(() => _error = errorMessage(e.code));
+      final existingId = e.meta['brandCustomerId'];
+      if (e.code == 'phone_already_exists' && existingId is String) {
+        await _pickExisting(existingId);
+      } else {
+        setState(() => _error = errorMessage(e.code));
+      }
     } finally {
       if (mounted) {
         setState(() => _busy = false);
+      }
+    }
+  }
+
+  /// Numara kayıtlıysa o müşteri seçilir (paneldeki gibi); gövde değiştiği
+  /// için yeni anahtar.
+  Future<void> _pickExisting(String id) async {
+    try {
+      final existing = await ref.read(customerProvider(id).future);
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _customer = existing;
+        _newCustomer = false;
+        _key = newIdempotencyKey();
+        _error =
+            'Bu numara kayıtlı; kayıtlı müşteri seçildi. Bilgileri kontrol '
+            'edip ekleyin.';
+      });
+    } on ApiProblem catch (e) {
+      if (mounted) {
+        setState(() => _error = errorMessage(e.code));
       }
     }
   }
@@ -155,7 +211,10 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
           ),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
-        LabeledField(label: 'Müşteri', child: _customerField(context)),
+        if (_newCustomer && _customer == null)
+          ..._newCustomerFields(context)
+        else
+          LabeledField(label: 'Müşteri', child: _customerField(context)),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,7 +301,7 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
           tamGenislik: true,
           yukleniyor: _busy,
           yukleniyorEtiketi: 'Ekleniyor…',
-          onPressed: _customer != null && _service != null && !_busy
+          onPressed: _customerReady && _service != null && !_busy
               ? _submit
               : null,
         ),
@@ -270,6 +329,64 @@ class _WaitlistAddSheetState extends ConsumerState<WaitlistAddSheet> {
       );
     }
 
-    return CustomerSearchField(onPicked: (c) => setState(() => _customer = c));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CustomerSearchField(onPicked: (c) => setState(() => _customer = c)),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => setState(() => _newCustomer = true),
+            icon: const Icon(LucideIcons.userPlus, size: 18),
+            label: const Text('Yeni müşteri ekle'),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// BeklemeEkleYeni: ad soyad, cep telefonu; "Kayıtlı müşteri ara" geri
+  /// döner.
+  List<Widget> _newCustomerFields(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return [
+      const SectionLabel('Yeni müşteri'),
+      const SizedBox(height: OmvilaBosluk.bosluk2),
+      TextField(
+        controller: _name,
+        textCapitalization: TextCapitalization.words,
+        decoration: const InputDecoration(labelText: 'Ad soyad'),
+        onChanged: (_) => setState(() {}),
+      ),
+      const SizedBox(height: OmvilaBosluk.bosluk2),
+      TextField(
+        controller: _phone,
+        keyboardType: TextInputType.phone,
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(RegExp(r'[\d\s+]')),
+        ],
+        decoration: const InputDecoration(
+          labelText: 'Cep telefonu',
+          hintText: '0532 123 45 67',
+          prefixIcon: Icon(LucideIcons.phone, size: 20),
+        ),
+        onChanged: (_) => setState(() {}),
+      ),
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Müşteri kartı kayıtla birlikte açılır.',
+              style: OmvilaYazi.aciklama.copyWith(color: r.metinIkincil),
+            ),
+          ),
+          TextButton.icon(
+            onPressed: () => setState(() => _newCustomer = false),
+            icon: const Icon(LucideIcons.search, size: 16),
+            label: const Text('Kayıtlı müşteri ara'),
+          ),
+        ],
+      ),
+    ];
   }
 }
