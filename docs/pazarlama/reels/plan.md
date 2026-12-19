@@ -77,6 +77,7 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 11 | `gecis` | Eski programdan geçmek gözünüzü korkutuyor | Müşteri listesi CSV ile gelir, aynı kişiler birleşir; veri size aittir | Panel `MusteriIceAktar`, `Musteriler` (e2e, 2x; deneme ve kontör şeritleri kırpıldı), dizüstü çerçevesi | Hazır: seslendirme ve altında efektler, 13,3 sn |
 | 12 | `deneme` | Kart bilgisi istemeyen deneme var mı | 14 gün ücretsiz, kart gerekmez, 200 mesaj kontörü hediye | İşletme `Kayit` ("Ücretsiz deneme, kart gerekmez" satırı); kart ve kontör hediyesi çizim (kontör ekranı WhatsApp'ı andığı, abonelik ekranında tutar ve IBAN olduğu için kullanılmaz) | Hazır: seslendirme ve altında efektler, 11,5 sn |
 | 14 | `onay` | Online randevu kontrolden çıkar mı | "Randevular onayımla kesinleşsin" açılır; talep Bildirimler'de tek dokunuşla onaylanır, müşteriye haber gider | İşletme `Randevu kuralları` (anahtarın kapalı hâli üstüne çizildi), `Bildirimler`; müşteri mesajı `appointment.approved` metninden çizildi | Taslak: seslendirme ve altında efektler, 14,7 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
+| 15 | `musteri-karti` | Geçen sefer ne yapılmıştı | Kart açılır: geçmişte hizmet, personel, tarih; not; Paketler sekmesi; ziyaret sayısı | İşletme `MusteriKarti` (uzun çekim, Not için kayar) ve `MusteriKartiPaketler`; çekimde satır ve paket tutarları çıkarıldı, Toplam "—" (fiyat yok) | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -322,6 +323,17 @@ Salonunuzdan bir çek olsa?
 [warm] Omvila. On dört gün ücretsiz deneyin.
 ```
 
+**musteri-karti**
+```
+[warm] Müşteri koltukta… geçen sefer ne yapılmıştı?
+
+[confident] Müşteri kartını açın: hangi hizmet, kim yaptı, ne zaman… hepsi orada.
+
+[confident] Notu, paketi, kaç kez geldiği… tek kartta.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
 Notlar:
 
 - **7 · gelmedi:** "iki kez gelmeyenden kapora" yalnız işletme kaporayı "riskli müşterilerden" seçtiyse doğrudur (varsayılan). Ekranda "isterseniz" alt yazısı gösterilir.
@@ -334,6 +346,7 @@ Notlar:
 - **11 · urun-stok:** ekranlar İşletme `Urunler`, `UrunSat`, `OdemeAlUrun`. Satış yalnız salonda; stok eksiye düşebilir, azalan ürün için bildirim yok ("listede işaretlenir" bu yüzden).
 - **12 · hediye-ceki:** ekranlar İşletme `HediyeCekleri`, `HediyeCekiSat`, `OdemeAlHediyeCeki`. Çek yalnız salonda satılır ve kullanılır; parayı salon kendi kasasına alır, OMVILA aracılık etmez. Kod SMS ya da e-postayla gitmez, salon müşteriye kendisi verir ("kodunu müşteriye verin"). Geçerlilik süresi, kısmi kullanım, süresi dolan bakiye ve iade seslendirmede ve ekranda anılmaz (H-06 açık); ekran görüntüsünde son kullanma günü görünüyorsa kırpılır.
 - **onay:** "Randevular onayımla kesinleşsin" marka ayarıdır (`RequiresApproval`, varsayılan kapalı); açıksa online talep "Onay bekliyor" düşer, yanıt süresi (`ApprovalTimeoutMinutes`, varsayılan 2 saat) dolarsa talep iptal olur. Onaylanınca müşteriye `appointment.approved` gider. Hizmete özel onay İşletme'nin hizmet formunda olmadığı için anılmaz. Ekranlar İşletme `Randevu kuralları` (anahtar) ve `Bildirimler` ("Yeni online randevu" · Onayla).
+- **musteri-karti:** ekranlar İşletme `MusteriKarti` (Geçmiş, Notlar, Ziyaret/Gelmedi) ve `MusteriKartiPaketler`. Not müşteri eklenirken yazılır; kartta not düzenleme ve randevuya renk kaydı yok, seslendirme "not yazın" demez. "Toplam" tutarı ve Ödemeler sekmesi fiyat gösterdiği için kapatılır ya da kullanılmaz. "Gelmedi" `gelmedi` videosunda anlatıldı, burada yalnız sayaç olarak görünür.
 - **13 · whatsapp:** metin, canlıdaki kanal sırası ve onaylı şablonlar kesinleşince yazılır (T-176, T-177). O zamana kadar hiçbir videoda WhatsApp anılmaz.
 
 
@@ -556,7 +569,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 19 Ocak Salı | `gece-randevu` (taslak hazır) | Yeniden | `gece-randevu-deneyin`, 13,4 sn |
 | 20 Ocak Çarşamba | `gecen-sefer` (taslak hazır) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
 | 21 Ocak Perşembe | `soru-kart` (taslak hazır) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
-| 22 Ocak Cuma | `musteri-karti` (yeni) | Ürün | Müşterinin geçmişi, notları, ödemeleri, paketleri tek kartta; "2 kez gelmedi" uyarısı (`MusteriKarti` ve sekmeleri) |
+| 22 Ocak Cuma | `musteri-karti` (taslak hazır) | Ürün | Müşterinin geçmişi (hizmet, personel, tarih), notu ve paketleri tek kartta (`MusteriKarti`, `MusteriKartiPaketler`); tutar ve Ödemeler sekmesi gösterilmez |
 | 23 Ocak Cumartesi | `sablon-kapali` (yeni) | Şablon | "Bu tarihlerde kapalıyız": tarih ve açılış satırı boş, bağlantı çıkartması yeri |
 | 24 Ocak Pazar | `bekleme` | Yeniden | İstatistik değerlendirmesi bugün |
 | 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (aday) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
@@ -790,7 +803,7 @@ Sizin kapınızda kaç kez "bugün değil miydi?" soruldu? Yorumlara yazın.
 
 **gecen-sefer**
 ```
-"Geçen seferki rengin aynısı." Deftere bakarsınız, tarih var, renk yok. Mesajlarda da yok, yan koltuktaki de hatırlamıyor. Müşterinin rengi kartına bir kez yazılırsa bir sonraki gelişinde aramak gerekmez.
+"Geçen seferki rengin aynısı." Deftere bakarsınız, tarih var, renk yok. Mesajlarda da yok, yan koltuktaki de hatırlamıyor. Kim yaptı, hangi hizmet, ne zaman: müşterinin geçmişi tek kartta durursa bir sonraki gelişinde aramak gerekmez.
 
 Siz müşterilerinizin rengini nereye yazıyorsunuz? Yorumlara yazın.
 
@@ -872,6 +885,15 @@ Online randevuya geçmek istiyorsunuz ama takvim kontrolünüzden çıkmasın. "
 14 gün ücretsiz deneyin: omvila.com.tr
 
 #onlinerandevu #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #salonsahibi #omvila
+```
+
+**musteri-karti** (22 Ocak)
+```
+"Geçen seferki gibi olsun." Müşteri kartını açın: hangi hizmet, kim yaptı, ne zaman; müşteri eklenirken yazdığınız not, paketi ve kaç kez geldiği aynı kartta.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#müşteriyönetimi #randevu #salonyönetimi #kuaför #berber #güzelliksalonu #salonsahibi #omvila
 ```
 
 **bilgi-hatirlatma**
