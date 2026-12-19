@@ -662,6 +662,7 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `sablon-ekibimiz` | Hikâye şablonu | "Ekibimizle tanışın": dört kişilik ızgara; fotoğraf dairesi, ad ve uzmanlık satırı boş, altta "Kiminle isterseniz, bağlantıdan seçin." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (fotoğraf yerine baş harfler, demo verisindeki uydurma adlar) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri bağlantıdan kiminle olacağını seçer ya da "Fark etmez" der | 30 Ocak · taslak hazır |
 | `sablon-hediye-ceki` | Hikâye şablonu | "Hediye çeki salonumuzda" (üstte "14 Şubat"): çek kartında salon adı ve hediye edilebilecek üç hizmet satırı boş, altta "Salona uğrayın, kartı birlikte hazırlayalım." ve konum çıkartmasının yeri (çek yalnız salonda satılır, bağlantı çıkartması önerilmez); köşede küçük OMVILA imzası. Tutar, geçerlilik ve iade yok (H-06). Doldurulmuş örnek (Kuaför Defne; Fön, Kesim ve fön, Boya ve bakım) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: çek Kasa › Hediye çekleri'nden satılır, kodu salon verir | 6 Şubat · taslak hazır |
 | `sablon-hizmetler` | Hikâye şablonu | "Hizmetlerimiz ve süreleri" (üstte "Randevudan önce"): dört satırda hizmet adı, kısa açıklama ve süre alanları boş, tutar yok; altta "Hizmeti seçin, saati bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (Saç kesimi, Kesim ve fön, Fön, Boya; süreler örnek) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri randevu bağlantısında hizmeti adı, süresi ve açıklamasıyla görüp seçer; `bilgi-hizmet-listesi`ne gönderme yapar | 13 Şubat · taslak hazır |
+| `sablon-yorum` | Hikâye şablonu | "Sizden gelenler" (üstte "Müşterimiz ne dedi?"): beş boş yıldız, alıntı satırları boş, ad yerine baş harf ve hizmet adı; altta "Siz de randevunuzu bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma alıntı, "S. A.", Kesim ve fön) ve 3 sayfalık kullanım gönderisi: müşteriden izin alın, tam ad yazmayın. OMVILA'nın değerlendirme daveti anılmaz (yalnız push, müşteri uygulaması K4'e bağlı); puan ortalaması ve sayı yok | 20 Şubat · taslak hazır |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -697,7 +698,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 17 Şubat Çarşamba | `sesli-mesaj` (taslak hazır) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
 | 18 Şubat Perşembe | `soru-kontor` (taslak hazır) | Soru-cevap | "SMS kontörü bitince ne olur?" Randevular durmaz, SMS gönderilmez; azalınca panelde uyarı ve e-posta, bitince günde bir e-posta (`owner.credits_low`, `owner.credits_exhausted`); "Kontör al", havaleyle. Tutar, eşik sayısı ve uygulama bildirimi yok |
 | 19 Şubat Cuma | `surukle` (taslak hazır) | Ürün | Randevu takvimde sürüklenip başka saate ya da personele taşınır; dolu yere bırakılamaz, müşteriye haber gider (Dilim 2 KK12) |
-| 20 Şubat Cumartesi | `sablon-yorum` (yeni) | Şablon | Müşteri yorumu kartı: alıntı alanı boş, ad yerine baş harf |
+| 20 Şubat Cumartesi | `sablon-yorum` (taslak hazır) | Şablon | Müşteri yorumu kartı: alıntı alanı boş, ad yerine baş harf |
 | 21 Şubat Pazar | 2. en iyi video | Yeniden | İstatistiğe göre |
 | 22 Şubat Pazartesi | `bilgi-fotograf-izni` (yeni) | Bilgi | Müşteri fotoğrafını paylaşmadan önce izin istemek; örnek izin cümlesi |
 | 23 Şubat Salı | 3. en iyi video | Yeniden | İstatistiğe göre; yeniden havuzu biter |
@@ -1285,6 +1286,15 @@ Hizmet listeniz hikâyenizde. Hikâyemizdeki boş şablonun ekran görüntüsün
 Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; hizmet değişince yeniden paylaşın. Liste nasıl yazılır: 8 Şubat'taki gönderimiz.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #hizmetlistesi #hikâyeşablonu #omvila
+```
+
+**sablon-yorum** (gönderi, 20 Şubat)
+```
+Güzel yorumu hikâyenize taşıyın. Önce müşterinize sorun: yorumunu paylaşabilir misiniz? İzin vermeyeninkini paylaşmayın. Hikâyemizdeki boş şablonun ekran görüntüsünü alın; yorumu, yıldızları ve hizmeti yazın, tam ad yerine baş harf kullanın. Alttaki alana bağlantı çıkartmasını koyun; yorumu okuyan, randevusunu aynı hikâyeden alır.
+
+Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; her güzel yorumda yeniden kullanın.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #müşteriyorumu #hikâyeşablonu #omvila
 ```
 
 **soru-veri**
