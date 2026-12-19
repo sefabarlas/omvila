@@ -10,6 +10,7 @@ using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Reviews.Contracts;
+using Omvila.Modules.Tenancy.Contracts;
 using Omvila.Modules.Tenancy.Domain;
 using Omvila.Modules.Tenancy.Features.Brand;
 using Omvila.Modules.Tenancy.Features.Privacy;
@@ -25,17 +26,6 @@ namespace Omvila.Modules.Tenancy.Features.PublicBrand;
 /// </summary>
 internal static class PublicBrandEndpoints
 {
-    // Sözleşme IndustryCode → salon kartındaki sektör adı (salon paneli kayıt ekranıyla aynı adlar).
-    private static readonly Dictionary<string, string> IndustryLabels = new(StringComparer.Ordinal)
-    {
-        ["hair_salon"] = "Kuaför",
-        ["barber"] = "Berber",
-        ["beauty"] = "Güzellik salonu",
-        ["nail"] = "Tırnak",
-        ["spa"] = "Spa ve masaj",
-        ["dietitian"] = "Diyetisyen",
-    };
-
     public static void Map(IEndpointRouteBuilder app)
     {
         var group = app.MapApiGroup("/api/v1/public/brands");
@@ -87,7 +77,7 @@ internal static class PublicBrandEndpoints
             brand.ShortDescription,
             brand.LogoUrl,
             GalleryPhotoResponse.From(brand.Gallery),
-            IndustryLabels.GetValueOrDefault(brand.IndustryCode),
+            IndustryNames.For(brand.IndustryCode),
             page.CoverColorToken,
             page.ShowPrices,
             await booking.IsBookingEnabledAsync(brand.Id, brand.Status, ct),

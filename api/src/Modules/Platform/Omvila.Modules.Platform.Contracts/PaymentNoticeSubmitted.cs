@@ -9,5 +9,7 @@ namespace Omvila.Modules.Platform.Contracts;
 /// <param name="TransferCode">Açıklama kodu.</param>
 /// <param name="HasReceipt">Dekont eklendi mi.</param>
 /// <param name="MatchBusinessDays">Eşleştirme süresi (iş günü; PaymentNoticeMatchBusinessDays).</param>
-public sealed record PaymentNoticeSubmitted(Guid BrandId, int? Credits, long? AmountMinor, string TransferCode, bool HasReceipt, int MatchBusinessDays)
+/// <param name="NoticeId">Bildirim; OMVILA ekibine giden e-postadaki bağlantı için (T-180). Eski olaylarda boş.</param>
+public sealed record PaymentNoticeSubmitted(
+    Guid BrandId, int? Credits, long? AmountMinor, string TransferCode, bool HasReceipt, int MatchBusinessDays, Guid NoticeId = default)
     : IIntegrationEvent;

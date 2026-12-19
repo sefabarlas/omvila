@@ -78,7 +78,7 @@ internal sealed class PaymentNoticeIntake(
         await outbox.EnqueueAsync(
             new PaymentNoticeSubmitted(
                 brandId, notice.Credits, notice.ExpectedAmountMinor, notice.TransferCode, notice.ReceiptFileKey is not null,
-                options.Value.PaymentNoticeMatchBusinessDays),
+                options.Value.PaymentNoticeMatchBusinessDays, notice.Id),
             ct);
         await db.SaveChangesAsync(ct);
         return PaymentNoticeSummary.From(notice);
