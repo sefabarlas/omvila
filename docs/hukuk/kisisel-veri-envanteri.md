@@ -23,7 +23,7 @@ Bu envanter H-02 ve H-03'ün hukukçuya götürülecek girdisidir.
 | Veri | Veri sorumlusu | OMVILA'nın rolü | Not |
 |---|---|---|---|
 | İşletme hesabı: salon sahibi, yönetici, personel kullanıcıları; marka, şube, abonelik, fatura | OMVILA | Veri sorumlusu | Sözleşme (kullanım koşulları) OMVILA ile salon arasında |
-| Personel kaydı (`tenancy.staff`: ad, fotoğraf, çalışma saati, izin, prim oranı) | **Karma, karar gerekiyor** | Salonun iş ilişkisi verisi için veri işleyen; personelin kendi hesabı için veri sorumlusu | Prim, izin, çalışma saati salonun işveren sıfatıyla tuttuğu veridir |
+| Personel kaydı (`tenancy.staff`: ad, fotoğraf, çalışma saati, izin, prim oranı) | Salon (Brand); personelin giriş hesabı OMVILA | Salonun iş ilişkisi verisi için veri işleyen; personelin kendi hesabı için veri sorumlusu | Prim, izin, çalışma saati salonun işveren sıfatıyla tuttuğu veridir. Ürün sahibi kararı (19.12.2026): veri işleme ekinde salon adına işlenen veri sayılır; hukukçuya yine sorulur (§ 10 soru 2) |
 | Salon müşterisi: kart, randevu, ödeme, paket, not, değerlendirme, bekleme, kapıda sıra, rıza | Salon (Brand) | Veri işleyen (H-02) | Salon başına ayrı RLS; OMVILA bu veriyi kendi amacıyla kullanmaz |
 | Müşteri uygulaması hesabı (`customers.customers` küresel kimlik, cihaz, kayıtlı salonlar, uygulama içi bildirim) | OMVILA | Veri sorumlusu | Kimlik birden çok salonda ortak; aydınlatma taslağı bunu OMVILA'ya bağlıyor (T-154) |
 | Platform ekibi (`identity.users.platform_role`, denetim kaydı) | OMVILA | Veri sorumlusu | |
@@ -170,7 +170,7 @@ Diğer istisnalar (OMVILA'ya uygulanmaz): noterler, avukatlar, mali müşavirler
 
 ### 9.5 VERBİS'ten bağımsız, açılıştan önce yapılacaklar
 1. **Yurt dışı aktarım** (md. 9, 7499 ile değişik; Yurt Dışına Aktarım Yönetmeliği, RG 10.07.2024): Firebase (ABD), WhatsApp/Meta (ABD ve diğer ülkeler; H-07 K1: Meta'nın veri aktarım ekindeki SS-2, OMVILA bildirir), Zoho Mail (AB), Google Takvim (ABD) ve açılışa kadar Hostinger (Almanya) için Kurul'un standart sözleşmesi; imzadan sonra **5 iş günü** içinde Kurum'a bildirim (Standart Sözleşme Bildirim Modülü). Bildirmeme cezası veri işleyene de uygulanır (md. 18/1-d). [R]
-2. **Veri işleme eki** (salon aboneliği): OMVILA'nın veri işleyen olduğu, talimatla işleme, alt işleyen listesi ve ülkeleri (§ 5), sözleşme bitince iade veya silme (E5).
+2. **Veri işleme eki** (salon aboneliği): yazıldı ve yayına hazır (19.12.2026, [veri-isleme-eki-taslak.md](veri-isleme-eki-taslak.md), `/yasal/veri-isleme-eki/`): OMVILA veri işleyen, talimatla işleme, alt işleyen listesi ve ülkeleri (§ 5), ihlalde salona 48 saat, arşivden sonra 90 gün içinde silme. Silmeyi yapan iş yazıldı (`PurgeArchivedBrandData`, E5).
 3. **Saklama ve imha politikası** (§ 8) ve **veri ihlali müdahale planı** (72 saat).
 4. **İYS:** açılış duyurusu ticari iletidir ([aydinlatma-taslak.md](aydinlatma-taslak.md) "Metin dışı yükümlülükler" 2).
 5. Bu envanteri hukukçuya götürmek (§ 10).

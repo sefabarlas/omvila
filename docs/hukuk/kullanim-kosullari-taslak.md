@@ -1,6 +1,6 @@
 # Kullanım koşulları ve İletişim: gerekçe (inceleme için)
 
-Durum: **taslak, ürün sahibinin onayını bekliyor** (T-155). Hukukçu incelemesinden geçmedi; mevzuat araştırmasıyla yazıldı. Metnin kendisi `web/tanitim/content/kullanim-kosullari.json`, İletişim sayfası `web/tanitim/src/app/(site)/yasal/iletisim/page.tsx`.
+Durum: **ürün sahibi onayladı** (T-155; 2026-12-19 sürümü H-07 ile). Sürüm 2026-12-19: salonun elle eklediği müşteriyi bilgilendirme yükümlülüğü (K3), [veri işleme eki](veri-isleme-eki-taslak.md) bağlantısı, doğrulama kodu ve bildirim kanallarında WhatsApp. Hukukçu incelemesinden geçmedi; mevzuat araştırmasıyla yazıldı. Metnin kendisi `web/tanitim/content/kullanim-kosullari.json`, İletişim sayfası `web/tanitim/src/app/(site)/yasal/iletisim/page.tsx`.
 
 Hizmet sağlayıcının kimliği depoda yazılmaz. `{AD_SOYAD}`, `{ADRES}`, `{EPOSTA}` KVKK metniyle aynı ortam değişkenlerinden (`NEXT_PUBLIC_VERI_SORUMLUSU_*`) derlemede dolar. İletişim sayfasındaki telefon (`NEXT_PUBLIC_ILETISIM_TELEFON`, E.164) ve vergi bilgisi (`NEXT_PUBLIC_ILETISIM_VERGI`) isteğe bağlıdır; boşsa satır çıkmaz. Şirket kurulunca ad yerine ticaret unvanı, vergi bilgisi yerine MERSİS no ve KEP adresi gelir.
 
@@ -23,6 +23,14 @@ Hizmet sağlayıcının kimliği depoda yazılmaz. `{AD_SOYAD}`, `{ADRES}`, `{EP
 - **Sağlık verisi yok** (kural 4): not alanına özel nitelikli veri yazılmaz; doğum yılı.
 - **Kart ile abonelik** T-06'ya kadar anılmaz; ödeme havale/EFT ve açıklama kodu.
 - Süreler metne gömülmez: deneme (`pricing.json` `trialDays`), gecikme (`pastDueGraceDays`), salt okunurdan iptal (`site.json` `readOnlyToCancelledDays`; sureler-ve-ayarlar.md `ReadOnlyToCancelledDays`).
+
+## 2026-12-19 değişiklikleri (H-07; KARAR-GUNLUGU § WhatsApp hukuk kararları K1–K3)
+
+- **Salonun bilgilendirme yükümlülüğü** (Müşteri verileri ve KVKK): müşteriyi panelden veya OMVILA İşletme'den kendisi ekleyen salon; bildirimlerin salon adına OMVILA tarafından WhatsApp veya SMS ile gideceğini, WhatsApp'ta numaranın ve mesaj bilgilerinin yurt dışındaki Meta'ya aktarılacağını ve müşterinin SMS'i seçebileceğini müşteriye anlatır. Rezervasyon sayfası ve uygulama bunu formda gösterir (K3 ekranları ayrı iş). Panelde müşteri ekleme formundaki kısa not da K3'tür.
+- **Veri işleme eki** (`/yasal/veri-isleme-eki/`) koşulların parçasıdır; kayıttaki koşul kabulü eki de kapsar, ayrı imza yok. Gerekçe: [veri-isleme-eki-taslak.md](veri-isleme-eki-taslak.md).
+- **Giriş kodu:** "SMS koduyla" yerine "WhatsApp veya SMS ile gelen doğrulama koduyla" (14.12.2026 kararı); rezervasyon sayfasında "doğrulama koduyla".
+- **Mesajlar ve bildirimler** (eski başlık "SMS, bildirim ve e-posta"): işlem mesajları uygulama bildirimi, WhatsApp, SMS veya e-postayla gider; WhatsApp mesajları Meta onaylı şablonla, kampanyasız (K2, ürün kuralı 3).
+- Koşullar 15 gün önceden bildirim taahhüdü içerir; bu sürüm canlıya çıkıştan (26.12.2026) önce, ücretli salon yokken yayımlandığı için bildirim yapılmaz. Sürüm kayıttaki kabule `Legal:TermsOfUseVersion` ile yazılır.
 
 ## Varsayımlar (ürün sahibi onayı gerekir)
 
