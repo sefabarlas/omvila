@@ -23,6 +23,7 @@ KES = {
     'bekleme': 10.47,
     'gece-randevu': 9.66,
     'telefondan': 10.93,
+    'hatirlatma': 11.71,
     'tekrar-randevu': 10.05,
 }
 # onay/ses.mp3'te "Omvila. On dört gün ücretsiz deneyin."in başı (önündeki sessizliğin sonuna 0,15 sn kala) ve sonu.

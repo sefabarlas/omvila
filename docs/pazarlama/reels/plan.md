@@ -578,7 +578,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 14 Ocak Perşembe | `soru-uygulama` (taslak hazır) | Soru-cevap | "Müşterim uygulama indirmek zorunda mı?" Hayır: bağlantıdan üye olmadan randevu alır |
 | 15 Ocak Cuma | `onay` (taslak hazır) | Ürün | Online talep gelir, "Onay bekliyor"; tek dokunuşla onaylanır, müşteriye haber gider; onay gerekmeyen hizmet doğrudan takvime düşer (`RandevuKurallari`, `RandevuDetay`) |
 | 16 Ocak Cumartesi | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
-| 17 Ocak Pazar | `hatirlatma` | Yeniden | |
+| 17 Ocak Pazar | `hatirlatma` (taslak hazır) | Yeniden | `hatirlatma-deneyin`, 15 sn |
 | 18 Ocak Pazartesi | `bilgi-gec-kalan` (taslak hazır) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
 | 19 Ocak Salı | `gece-randevu` (taslak hazır) | Yeniden | `gece-randevu-deneyin`, 13,4 sn |
 | 20 Ocak Çarşamba | `gecen-sefer` (taslak hazır) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
@@ -874,6 +874,15 @@ Gelmeyen müşteri boş kalan bir saat demek. Daha önce gelmeyenden kapora iste
 OMVILA ödemeye aracılık etmez, komisyon almaz. 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kapora #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**hatirlatma, yeniden** (17 Ocak)
+```
+Unutulan randevu boş kalan bir saat demek. OMVILA randevudan 1 gün ve 2 saat önce müşteriye SMS ile hatırlatır; uygulaması olan müşteriye bildirim olarak gider.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#randevuhatırlatma #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 **gece-randevu, yeniden** (19 Ocak)
