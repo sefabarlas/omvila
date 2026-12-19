@@ -657,7 +657,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | Gün | İçerik | Tür | Ne |
 |---|---|---|---|
 | 8 Şubat Pazartesi | `bilgi-hizmet-listesi` (taslak hazır) | Bilgi | Hizmet listenizi nasıl yazarsınız: ad, süre, neyin dahil olduğu; tutar yazılmaz. `fiyat-ne` ile bağlantılı |
-| 9 Şubat Salı | `urun-stok` | Yeniden | Lansman öncesi video, kapanışı "14 gün ücretsiz" (`ortak/yeniden.py`) |
+| 9 Şubat Salı | `urun-stok` (taslak hazır) | Yeniden | Lansman öncesi video, kapanışı "14 gün ücretsiz"; `urun-stok-deneyin`, 11,6 sn |
 | 10 Şubat Çarşamba | `not-kagidi` (yeni) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
 | 11 Şubat Perşembe | `soru-online-kapat` (yeni) | Soru-cevap | "Online randevuyu kapatabilir miyim?" Evet: Rezervasyon sayfası'nda online randevu açık/kapalı; onay modu ve kapalı gün ara yollar (Dilim 10) |
 | 12 Şubat Cuma | `tekrarlayan` (yeni) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
@@ -1001,6 +1001,15 @@ Defterde bir saat, mesajda bir soru, cevapsız aramalarda bir randevu; sonunda a
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #salonyönetimi #hediyeçeki #sevgililergünü #kuaför #berber #güzelliksalonu #omvila
+```
+
+**urun-stok, yeniden** (9 Şubat)
+```
+Raftaki ürünü de OMVILA'da tutun. Ürünü Tamamla ve ödeme al'da kaleme yazarsınız ya da randevusuz satarsınız; stoktan kendiliğinden düşer. Azalan ve tükenen ürün Ürünler listesinde işaretlenir. Satış salonda yapılır.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#salonyönetimi #stoktakibi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
