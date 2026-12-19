@@ -22,14 +22,14 @@ afterEach(() => {
 
 describe('QR masa kartı', () => {
   it('QR matrisi kare ve adres uzadıkça büyür', () => {
-    const short = qrModules('https://randevu.omvila.com.tr/kd');
+    const short = qrModules('https://omvila.com.tr/kd');
     const long = qrModules(`https://randevu.test.omvila.com.tr/${'a'.repeat(60)}`);
     expect(short.every((row) => row.length === short.length)).toBe(true);
     expect(long.length).toBeGreaterThan(short.length);
   });
 
   it('dosya adı bağlantı adından', () => {
-    expect(qrCardFileName('https://randevu.omvila.com.tr/kuafor-defne')).toBe(
+    expect(qrCardFileName('https://omvila.com.tr/kuafor-defne')).toBe(
       'kuafor-defne-qr-kart.png',
     );
     expect(qrCardFileName('https://randevu.test.omvila.com.tr/kuafor-defne/')).toBe(
@@ -92,7 +92,7 @@ describe('QR masa kartı', () => {
         (key) => [key, key],
       ),
     ) as QrCardColors;
-    const url = 'https://randevu.omvila.com.tr/kuafor-defne';
+    const url = 'https://omvila.com.tr/kuafor-defne';
     drawQrCard(ctx, { url, brandName: 'Kuaför Defne', colors, family: 'sans-serif' });
 
     expect(texts).toEqual([
@@ -100,7 +100,7 @@ describe('QR masa kartı', () => {
       'Kuaför Defne',
       'Sıradaki randevunuzu',
       'şimdi alın',
-      'randevu.omvila.com.tr/kuafor-defne',
+      'omvila.com.tr/kuafor-defne',
       qrCardHint,
     ]);
     const dark = qrModules(url).flat().filter(Boolean).length;

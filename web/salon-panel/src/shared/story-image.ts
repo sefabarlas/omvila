@@ -43,7 +43,7 @@ export function readStoryColors(root: HTMLElement = document.documentElement): S
   return readLightTokens(colorTokens, root);
 }
 
-/** "https://randevu.omvila.com.tr/kuafor-defne" → "kuafor-defne-hikaye.png" */
+/** "https://omvila.com.tr/kuafor-defne" → "kuafor-defne-hikaye.png" */
 export function storyFileName(url: string): string {
   return `${bookingSlug(displayUrl(url))}-hikaye.png`;
 }
