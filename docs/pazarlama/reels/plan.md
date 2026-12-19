@@ -532,7 +532,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 | Gün | Tür | Ne |
 |---|---|---|
 | Pazartesi | Bilgi | Kaydırmalı "Salon notları": ürünü anlatmaz, kaydedilmek için |
-| Salı | Yeniden | Açılıştan önce "Yakında" ile biten bir video, kapanışı "On dört gün ücretsiz deneyin" ile (§ 0: yalnız kapanış sahnesi ve son cümle değişir; seslendirmedeki son cümle `deneme`deki kayıttan alınır, yeni seslendirme gerekmez) |
+| Salı | Yeniden | Açılıştan önce "Yakında" ile biten bir video, kapanışı "On dört gün ücretsiz deneyin" ile (§ 0: yalnız kapanış sahnesi ve son cümle değişir; seslendirmedeki "Omvila. Yakında." kesilir, yerine `onay` kaydındaki "Omvila. On dört gün ücretsiz deneyin." eklenir, yeni seslendirme gerekmez; `ortak/yeniden.py <ad>` `<ad>-deneyin/` klasörünü kurar, git dışında) |
 | Çarşamba | Tanıdık an | Seslendirmesiz, 12,5 sn; § 5 Tanıdık an kuralları |
 | Perşembe | Soru-cevap | Salon sahibinin sorduğu tek soru, 2–3 sayfalık kaydırmalı; cevap ürün gerçeğine dayanır, yeni vaat yok |
 | Cuma | Ürün | Henüz anlatılmamış bir özellik, § 1 kalıbıyla (seslendirmeli, gerçek ekran) |
@@ -553,7 +553,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 16 Ocak Cumartesi | `sablon-kurallar` (taslak hazır) | Şablon | "Randevu kurallarımız": iptal süresi, kapora, geç kalma satırları boş; `bilgi-iptal` ile aynı dil |
 | 17 Ocak Pazar | `hatirlatma` | Yeniden | |
 | 18 Ocak Pazartesi | `bilgi-gec-kalan` (taslak hazır) | Bilgi | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısaltılmış hizmet, tekrar edene kural, örnek mesaj |
-| 19 Ocak Salı | `gece-randevu` | Yeniden | |
+| 19 Ocak Salı | `gece-randevu` (taslak hazır) | Yeniden | `gece-randevu-deneyin`, 13,4 sn |
 | 20 Ocak Çarşamba | `gecen-sefer` (yeni) | Tanıdık an | "Geçen sefer hangi renkti?" Defterde sayfa yok, mesajlarda yok, kimse hatırlamıyor |
 | 21 Ocak Perşembe | `soru-kart` (yeni) | Soru-cevap | "Denemek için kart bilgisi gerekiyor mu?" Hayır; 14 gün, 200 mesaj kontörü hediye (`deneme` ile aynı gerçekler) |
 | 22 Ocak Cuma | `musteri-karti` (yeni) | Ürün | Müşterinin geçmişi, notları, ödemeleri, paketleri tek kartta; "2 kez gelmedi" uyarısı (`MusteriKarti` ve sekmeleri) |
@@ -793,6 +793,15 @@ Kuralınız var mı? Hikâyenizde yazın. İptal ve erteleme, kapora ve geç kal
 Yazılı kural tartışmayı baştan bitirir. Kuralı nasıl yazacağınızı "İptal kuralınızı nasıl yazarsınız" gönderimizde anlattık.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #iptalkuralı #omvila
+```
+
+**gece-randevu, yeniden** (19 Ocak)
+```
+Saat gece 23:30, salon kapalı, telefonunuz sessizde. Müşteriniz bağlantınızdan üye olmadan randevu alır; sabah takviminizi açtığınızda randevu orada.
+
+14 gün ücretsiz deneyin: omvila.com.tr
+
+#onlinerandevu #randevu #randevual #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
