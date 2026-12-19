@@ -97,6 +97,8 @@ monitoring=$(compose config --services | grep -xE 'otel-collector|prometheus|lok
 # shellcheck disable=SC2086 # hizmet adları boşlukla ayrık liste
 compose restart caddy $monitoring >/dev/null
 docker image prune -f >/dev/null
+# Derleme önbelleği yalnız --derle içindir (olağan dağıtım GHCR'dan çeker); 7 günden eskisi silinir (2026-12-19: 66 GB birikmişti).
+docker builder prune -af --filter until=168h >/dev/null
 compose ps --format '{{.Service}} {{.Status}}'
 echo "Dağıtıldı: $short"
 REMOTE
