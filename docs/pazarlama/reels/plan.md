@@ -503,7 +503,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 | 4 Ocak Pazartesi | `gelmedi` | Hikâyede video |
 | 5 Ocak Salı | `son-dakika` (yeni, tanıdık an) | Hikâyede video |
 | 6 Ocak Çarşamba | `kapida-sira` | Hikâyede video |
-| 7 Ocak Perşembe | `sablon-bos-saat` (yeni, hikâye şablonu) | Şablon gönderide ve hikâyede; salonların kendi hikâyesinde kullanması için |
+| 7 Ocak Perşembe | `sablon-bos-saat` (yeni, hikâye şablonu) | Gönderi: `01`–`03` (4:5, kaydırmalı). Hikâye: önce doldurulmuş örnek (`05`), sonra boş şablon (`04`); boş şablon "Şablon" adlı öne çıkana eklenir, salonlar ekran görüntüsünü oradan alır |
 | 8 Ocak Cuma | `prim` | Hikâyede video |
 | 9 Ocak Cumartesi | `baglanti-qr` | Hikâyede video ve bağlantı çıkartması |
 | 10 Ocak Pazar | `gecis` | Hikâyede video ve bağlantı çıkartması; öne çıkan hikâyelere "Başlarken" (deneme, baglanti-qr, gecis) eklenir |
@@ -519,7 +519,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 | `yilbasi` | Reels ve tekil görsel | Yeni yıl; vaat ve sayı yok, OMVILA imzası. Reels (9 sn): saat 23:59:57'den 00:00:00'a sayar, 31 Aralık yaprağı yırtılıp uçar, 1 Ocak çıkar, ışıltılar; "Yeni yılda takviminiz hep dolu olsun." Gece yarısından sonra Jingle Bells nakaratı çalar (1857 bestesi, kamu malı; çan ve kızak çıngırağıyla `efekt.py`'de sentez, lisans gerekmez). Seçilmeyen kendi melodimiz `efekt.py ozgun` ile üretilir. Aynı tasarım görsel olarak: akış (`01.png`, yedek) ve hikâye (`02.png`) | 31 Aralık · taslak hazır |
 | `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak · taslak hazır |
 | `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak · taslak hazır |
-| `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerim": salonun kendi saatlerini yazıp paylaşacağı 9:16 şablon, köşede küçük OMVILA imzası | 6 Ocak |
+| `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerimiz": günler yazılı, saatlerin yeri ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma saatler) ve 3 sayfalık kullanım gönderisi (ekran görüntüsü al, yazı aracıyla yaz, bağlantı çıkartması koy) | 6 Ocak · taslak hazır |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -694,6 +694,15 @@ Siz son dakika iptalinden sonra boş saati nasıl dolduruyorsunuz? Yorumlara yaz
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #iptal #salonhayatı #omvila
+```
+
+**sablon-bos-saat** (gönderi `01`–`03`)
+```
+Bu hafta boş saatiniz mi var? Hikâyenizde söyleyin. Günleri yazdığımız boş şablon hikâyemizde ve öne çıkanlarda "Şablon" adıyla duruyor: ekran görüntüsünü alın, saatlerinizi yazı aracıyla ekleyin, alttaki alana bağlantı çıkartmasını koyun.
+
+Kaydedin; boş saat kalan her hafta işinize yarar.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #hikâyeşablonu #salonyönetimi #omvila
 ```
 
 ### Bilgi (kaydırmalı)
