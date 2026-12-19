@@ -593,7 +593,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 29 Ocak Cuma | `personel` (taslak hazır) | Ürün | Personel kendi takvimini görür, yetkileri siz verirsiniz, müşteri numarası personelde maskelidir (`PersonelYetkileri`, `PersonelRol`) |
 | 30 Ocak Cumartesi | `sablon-ekibimiz` (taslak hazır) | Şablon | "Ekibimizle tanışın": fotoğraf ve unvan alanları boş |
 | 31 Ocak Pazar | `tekrar-randevu` (taslak hazır) | Yeniden | `tekrar-randevu-deneyin`, 13,6 sn |
-| 1 Şubat Pazartesi | `bilgi-hediye-ceki` (aday) | Bilgi | Sevgililer Günü'ne iki hafta: salonda hediye çeki nasıl satılır (geçerlilik, iade ve süresi dolan bakiye anılmaz, H-06) |
+| 1 Şubat Pazartesi | `bilgi-hediye-ceki` (taslak hazır) | Bilgi | Sevgililer Günü'ne iki hafta: salonda hediye çeki nasıl satılır (geçerlilik, iade ve süresi dolan bakiye anılmaz, H-06) |
 | 2 Şubat Salı | `daginik-gun` | Yeniden | |
 | 3 Şubat Çarşamba | `iki-ayse` (aday) | Tanıdık an | "Ayşe Hanım geldi." Hangi Ayşe? Aynı gün iki Ayşe, defterde soyadı yok |
 | 4 Şubat Perşembe | `soru-personel` (aday) | Soru-cevap | "Personel müşterilerin numarasını görür mü?" Personel rolünde numara maskelidir |
@@ -933,6 +933,7 @@ Her ay gelen müşteriniz bu ay uğramadıysa OMVILA bunu fark eder. Her müşte
 | 4 | `bilgi-hatirlatma` | Hatırlatma mesajını nasıl yazarsınız: iki kez gönderin, gerekeni yazın, değiştirme yolunu ekleyin, kısa ve sıcak tutun; örnek mesajlar (8 sayfa) | Taslak |
 | 5 | `bilgi-gec-kalan` | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısalacaksa kapıda söyleme, haber vereni ayırma, tekrar edene çözüm önerme, kuralı bir kez yazma; örnek mesajlar (8 sayfa) | Taslak |
 | 6 | `bilgi-tekrar-gelen` | Düzenli müşteriniz neden gelmez oldu: ritmini bilin, sonraki randevuyu kapıda verin, ritmi geçeni arayın, nedenini sorun, listeyi her hafta açın; örnek cümleler. Mesaj ve kampanya önerilmez (8 sayfa) | Taslak |
+| 7 | `bilgi-hediye-ceki` | Sevgililer Günü'nde hediye salonunuzdan olsun: tutarı hizmete bağlayın, kasada bir cümleyle sorun, hikâyede duyurun, kodu kartla verin, her çeki kaydedin; örnek cümleler. Geçerlilik, son kullanma, kısmi kullanım ve iade anılmaz (H-06) (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -1013,6 +1014,15 @@ Düzenli müşteriniz neden gelmez oldu? Genelde küsmedi; araya iş girdi, unut
 Kaydedin; bu hafta kimi arayacağınızı bilin. Bir salon sahibi arkadaşınıza da gönderin.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #müşteriilişkileri #omvila
+```
+
+**bilgi-hediye-ceki** (1 Şubat)
+```
+14 Şubat'a iki hafta var. Hediye arayan çok, salonunuzda hediye çeki olduğunu bilen az. Tutarı bir hizmete bağlayın, kasada bir cümleyle sorun, hikâyenizde duyurun, kodu küçük bir kartla verin ve her çeki kaydedin. Kopyalayabileceğiniz cümleler içeride.
+
+Kaydedin; 14 Şubat'a hazır girin. Bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #hediyeçeki #sevgililergünü #salonyönetimi #omvila
 ```
 
 ### Soru-cevap
