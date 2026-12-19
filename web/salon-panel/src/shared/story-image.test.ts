@@ -44,9 +44,7 @@ const colors = Object.fromEntries(
 
 describe('Hikâye görseli', () => {
   it('dosya adı bağlantı adından', () => {
-    expect(storyFileName('https://omvila.com.tr/kuafor-defne')).toBe(
-      'kuafor-defne-hikaye.png',
-    );
+    expect(storyFileName('https://omvila.com.tr/kuafor-defne')).toBe('kuafor-defne-hikaye.png');
   });
 
   it('gölge tokenından ilk rengi alır', () => {

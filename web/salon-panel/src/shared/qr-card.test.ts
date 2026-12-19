@@ -29,9 +29,7 @@ describe('QR masa kartı', () => {
   });
 
   it('dosya adı bağlantı adından', () => {
-    expect(qrCardFileName('https://omvila.com.tr/kuafor-defne')).toBe(
-      'kuafor-defne-qr-kart.png',
-    );
+    expect(qrCardFileName('https://omvila.com.tr/kuafor-defne')).toBe('kuafor-defne-qr-kart.png');
     expect(qrCardFileName('https://randevu.test.omvila.com.tr/kuafor-defne/')).toBe(
       'kuafor-defne-qr-kart.png',
     );
