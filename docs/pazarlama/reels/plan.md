@@ -517,7 +517,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 | `bilgi-iptal` | Kaydırmalı | Randevu iptal kuralınızı nasıl yazarsınız: süre, kapora iadesi, tekrar eden iptal; biyografi ve onay mesajı için örnek cümleler | 27 Aralık · taslak hazır |
 | `fiyat-ne` | Tanıdık an | Gün boyu "Fiyat ne?" mesajları; her biri ayrı cevap ister, iş yarıda kalır. Cevap gösterilmez, fiyat yazılmaz | 29 Aralık · taslak hazır |
 | `yilbasi` | Reels ve tekil görsel | Yeni yıl; vaat ve sayı yok, OMVILA imzası. Reels (9 sn): saat 23:59:57'den 00:00:00'a sayar, 31 Aralık yaprağı yırtılıp uçar, 1 Ocak çıkar, ışıltılar; "Yeni yılda takviminiz hep dolu olsun." Gece yarısından sonra Jingle Bells nakaratı çalar (1857 bestesi, kamu malı; çan ve kızak çıngırağıyla `efekt.py`'de sentez, lisans gerekmez). Seçilmeyen kendi melodimiz `efekt.py ozgun` ile üretilir. Aynı tasarım görsel olarak: akış (`01.png`, yedek) ve hikâye (`02.png`) | 31 Aralık · taslak hazır |
-| `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak |
+| `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak · taslak hazır |
 | `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak |
 | `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerim": salonun kendi saatlerini yazıp paylaşacağı 9:16 şablon, köşede küçük OMVILA imzası | 6 Ocak |
 
@@ -692,7 +692,7 @@ Bugün kaç kez "fiyat ne?" diye soruldu? Yorumlara yazın.
 |---|---|---|---|
 | 1 | `bilgi-kapora` | Gelmeyen müşteriden kapora nasıl istenir: kuralı duyurun, herkesten istemeyin, mesaj şablonu, iade kuralı, takip (8 sayfa) | Taslak |
 | 2 | `bilgi-iptal` | Randevu iptal kuralınızı nasıl yazarsınız: süre, geç iptal, tekrar eden, başka saat önerme, görünür yer (8 sayfa) | Taslak |
-| 3 | — | Instagram biyografinize randevu bağlantısı | Fikir |
+| 3 | `bilgi-baglanti` | Instagram biyografinize randevu bağlantısı: biyografiye ekleme, biyografi cümlesi, hikâyede bağlantı çıkartması, öne çıkanlar, mesaja bağlantıyla cevap (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -710,6 +710,15 @@ Kural yoksa her iptal pazarlık olur. Süreyi, geç iptalde ne olacağını ve t
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #iptal #salonyönetimi #omvila
+```
+
+**bilgi-baglanti**
+```
+Müşteri yazmadan önce profilinize bakar. Randevu bağlantısı oradaysa "yer var mı" diye sormaz, saatini kendisi seçer. Biyografiye eklemek, hikâyede çıkartma ve öne çıkanlar için dört adım sayfalarda.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #instagramipuçları #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş

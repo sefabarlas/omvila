@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kaydırmalı · Instagram biyografinize randevu bağlantısı</title>
+<!-- Bilgi serisinin üçüncüsü (plan § 5, Bilgi): 8 sayfa, 1080×1350. Salon sahibine randevu bağlantısını Instagram'da
+     nereye koyacağını anlatır: biyografi, biyografi cümlesi, hikâyede bağlantı çıkartması, öne çıkanlar, mesaja cevap.
+     Bağlantı herhangi bir randevu sayfası olabilir; OMVILA yalnız 7. sayfada bir cümleyle (rezervasyon bağlantısı
+     r.omvila.com.tr/<ad>, üyeliksiz) ve sonda imzada geçer. Profil ve salon adı uydurmadır; Instagram arayüzü çizilmez,
+     yalnız sade bir profil kartı. Fiyat ve uydurma sayı yok. PNG: node docs/pazarlama/reels/ortak/sayfala.mjs bilgi-baglanti -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--gri-300); color: var(--metin); width: 1080px; }
+  i, b { font-style: normal; }
+  .sayfa { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--zemin); padding: 120px 96px 0; display: flex; flex-direction: column; }
+  .sayfa.koyu { background: var(--zemin-marka); color: var(--metin-ters); }
+
+  .ust { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust .no { color: var(--metin-ikincil); letter-spacing: .02em; }
+  .koyu .ust { color: var(--vurgu); }
+  .koyu .ust .no { color: var(--petrol-200); }
+
+  h1 { margin-top: 70px; font-size: 100px; line-height: 108px; font-weight: 700; letter-spacing: -0.025em; }
+  h2 { margin-top: 64px; font-size: 80px; line-height: 88px; font-weight: 700; letter-spacing: -0.025em; }
+  .adim { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 44px; font-weight: 800; margin-top: 70px; }
+  .adim + h2 { margin-top: 30px; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+  .koyu .vurgu { color: var(--vurgu); }
+  p.govde { margin-top: 40px; font-size: 46px; line-height: 62px; font-weight: 500; color: var(--metin-ikincil); }
+  .koyu p.govde { color: var(--petrol-100); }
+  p.govde b { color: var(--metin); font-weight: 700; }
+
+  .alinti { margin-top: 50px; padding: 44px 50px; border-radius: 36px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 46px; line-height: 64px; font-weight: 600; }
+  .alinti small { display: block; margin-bottom: 18px; font-size: 28px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-ikincil); }
+  .mesaj { margin-top: 44px; padding: 40px 46px; border-radius: 44px 44px 44px 12px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 42px; line-height: 60px; font-weight: 500; }
+  .ipucu { margin-top: 34px; display: flex; gap: 18px; align-items: center; font-size: 34px; font-weight: 600; color: var(--metin-ikincil); }
+  .ipucu svg { width: 46px; height: 46px; flex: none; fill: none; stroke: var(--marka); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .alt { position: absolute; left: 96px; right: 96px; bottom: 90px; display: flex; justify-content: space-between; align-items: center; }
+  .alt img { height: 44px; display: block; }
+  .kaydir { display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; color: var(--petrol-100); }
+  .kaydir svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .alt .ad { font-size: 30px; font-weight: 700; color: var(--metin-ikincil); }
+
+  .serit { display: flex; gap: 14px; margin-top: 70px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+
+  .yol { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 31px; font-weight: 700; }
+  .yol span { padding: 12px 22px; border-radius: 999px; background: var(--zemin-yukseltilmis); border: 3px solid var(--cizgi); }
+  .yol i { color: var(--metin-ikincil); }
+  .profil { margin-top: 50px; padding: 44px 46px; border-radius: 36px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); }
+  .profil .bas { display: flex; align-items: center; gap: 30px; }
+  .profil .av { width: 120px; height: 120px; border-radius: 50%; background: var(--blok-vurgu); display: grid; place-items: center; color: var(--metin-ters); font-size: 54px; font-weight: 800; flex: none; }
+  .profil .ad2 { font-size: 42px; font-weight: 700; }
+  .profil .tur { font-size: 32px; font-weight: 500; color: var(--metin-ikincil); margin-top: 4px; }
+  .profil .bio { margin-top: 30px; font-size: 38px; line-height: 54px; font-weight: 500; }
+  .profil .link { margin-top: 18px; display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; color: var(--marka); }
+  .profil .link svg, .cikartma svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .isaret { background: var(--kum-300); padding: 2px 10px; margin: 0 -10px; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .form { margin-top: 44px; padding: 32px 40px; border-radius: 36px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); }
+  .form label { display: block; font-size: 28px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-ikincil); }
+  .form div { margin: 10px 0 24px; padding: 16px 26px; border-radius: 18px; border: 3px solid var(--cizgi); font-size: 40px; font-weight: 600; }
+  .form div:last-child { margin-bottom: 0; border-color: var(--vurgu); }
+  .hikaye { margin-top: 44px; display: flex; gap: 40px; align-items: flex-start; }
+  .tel { width: 340px; height: 600px; border-radius: 40px; background: var(--zemin-marka); position: relative; flex: none; padding: 60px 30px; color: var(--metin-ters); }
+  .tel .s1 { font-size: 34px; line-height: 44px; font-weight: 700; }
+  .tel .s2 { margin-top: 16px; font-size: 26px; line-height: 36px; font-weight: 500; color: var(--petrol-100); }
+  .cikartma { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%) rotate(-3deg); display: flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 16px; background: var(--zemin-yukseltilmis); color: var(--marka); font-size: 30px; font-weight: 800; white-space: nowrap; }
+  .cikartma svg { width: 32px; height: 32px; }
+  .yanmetin { font-size: 38px; line-height: 54px; font-weight: 500; color: var(--metin-ikincil); }
+  .yanmetin b { color: var(--metin); }
+  .halkalar2 { margin-top: 50px; display: flex; gap: 40px; }
+  .halkalar2 div { text-align: center; font-size: 30px; font-weight: 600; color: var(--metin-ikincil); }
+  .halkalar2 span { display: grid; place-items: center; width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--cizgi); background: var(--zemin-yukseltilmis); margin-bottom: 14px; }
+  .halkalar2 .on span { border-color: var(--vurgu); }
+  .halkalar2 svg { width: 60px; height: 60px; fill: none; stroke: var(--marka); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Kapak -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">1 / 8</span></div>
+  <h1 style="margin-top:140px">Instagram biyografinize <span class="vurgu">randevu bağlantısı</span></h1>
+  <p class="govde" style="margin-top:56px">Nereye konur, nasıl yazılır, nerede tekrar edilir.</p>
+  <div class="serit"><span class="on"></span><span></span><span class="on"></span><span class="vu"></span><span class="on"></span></div>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">Kaydırın<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</section>
+
+<!-- 2 · Neden -->
+<section class="sayfa">
+  <div class="ust"><span>Önce şunu bilin</span><span class="no">2 / 8</span></div>
+  <h2>Müşteri yazmadan önce profilinize bakar.</h2>
+  <h2 style="margin-top:10px" class="marka">Bağlantı oradaysa saatini kendisi seçer.</h2>
+  <p class="govde">Bağlantı yoksa tek yol mesajdır: "Yer var mı?", "Yarın olur mu?" <b>Her biri sizin cevabınızı bekler.</b></p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 3 · Adım 1 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">3 / 8</span></div>
+  <span class="adim" style="margin-top:50px">1</span>
+  <h2>Bağlantıyı biyografiye ekleyin.</h2>
+  <div class="yol"><span>Profili düzenle</span><i>›</i><span>Bağlantılar</span><i>›</i><span>Harici bağlantı ekle</span></div>
+  <p class="govde" style="margin-top:34px">Başlık alanına "Randevu al" yazın; profilde uzun adres yerine bu görünür.</p>
+  <div class="form" style="margin-top:34px"><label>URL</label><div>r.omvila.com.tr/lale-kuafor</div><label>Başlık</label><div>Randevu al</div></div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 4 · Adım 2 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">4 / 8</span></div>
+  <span class="adim">2</span>
+  <h2>Biyografide bağlantıyı gösterin.</h2>
+  <p class="govde" style="margin-top:30px">Son satır bağlantıyı işaret etsin; mesaj atmaya gerek olmadığını söylesin.</p>
+  <div class="profil">
+    <div class="bas"><div class="av">L</div><div><div class="ad2">Lale Kuaför</div><div class="tur">Kuaför · Moda</div></div></div>
+    <div class="bio">Saç kesimi, boya, fön.<br>Salı–Pazar 10:00–20:00<br><span class="isaret">Randevu için saatinizi aşağıdan seçin.</span></div>
+    <div class="link"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Randevu al</div>
+  </div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 5 · Adım 3 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">5 / 8</span></div>
+  <span class="adim">3</span>
+  <h2>Hikâyede bağlantı çıkartması kullanın.</h2>
+  <div class="hikaye">
+    <div class="tel"><div class="s1">Yarın 14:00 ve 16:30 boş.</div><div class="s2">Saatinizi bağlantıdan seçin.</div><div class="cikartma"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>RANDEVU AL</div></div>
+    <p class="yanmetin">Hikâye oluşturun, çıkartmalardan <b>Bağlantı</b>'yı seçin, metnini <b>"Randevu al"</b> yapın.<br><br>En iyi an: <b>boş saat kalan gün</b>. Hangi saatin boş olduğunu yazın.</p>
+  </div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 6 · Adım 4 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">6 / 8</span></div>
+  <span class="adim">4</span>
+  <h2>Öne çıkanlara ekleyin.</h2>
+  <p class="govde">Hikâye bir gün sonra kaybolur. Bağlantılı hikâyeyi <b>"Randevu"</b> adlı öne çıkana ekleyin; profilin en başında kalsın.</p>
+  <div class="halkalar2">
+    <div class="on"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Randevu</div>
+    <div><span><svg viewBox="0 0 24 24"><path d="M6 4l12 16M18 4L6 20"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></span>Hizmetler</div>
+    <div><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Adres</div>
+  </div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 7 · Mesajlar ve OMVILA -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">7 / 8</span></div>
+  <h2>Mesajlara da bağlantıyla cevap verin.</h2>
+  <div class="mesaj">Boş saatlerimizi buradan görebilir, size uyanı seçebilirsiniz: r.omvila.com.tr/lale-kuafor</div>
+  <p class="govde">OMVILA'da rezervasyon bağlantınız hazırdır. Müşteri <b>üye olmadan</b> hizmeti ve boş saati kendisi seçer.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 8 · Son -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">8 / 8</span></div>
+  <h1 style="margin-top:160px">Kaydedin.</h1>
+  <h1 style="margin-top:0" class="vurgu">Profilinizi düzenleyeceğiniz gün lazım olur.</h1>
+  <p class="govde" style="margin-top:60px">Bir salon sahibi arkadaşınıza da gönderin.</p>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">omvila.com.tr</span></div>
+</section>
+
+</body>
+</html>
