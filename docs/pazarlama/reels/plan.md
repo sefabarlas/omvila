@@ -27,6 +27,7 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
 | Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "14 gün ücretsiz deneyin · Kart bilgisi gerekmez · omvila.com.tr" (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. On dört gün ücretsiz deneyin… kart bilgisi gerekmeden."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
 | Lansman (reklam) | `yayinda-uzun` | Reklam için 28 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "14 gün ücretsiz deneyin · Kart bilgisi gerekmez". Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 24,5 sn; reklam metni § 5) | — |
+| Tanıdık an 1 | `cumartesi` | "Cumartesi 10:00 için" mesaj, cevapsız arama, Instagram mesajı ve defterden dört istek düşer, aynı saatin üstüne yığılır: "Saat bir, isteyen dört." → "Kime 'evet' dediniz?" Çözüm gösterilmez, OMVILA yalnız sondaki imzada (taslak, 12,5 sn: seslendirmesiz; ses ortam, olay sesleri ve yükselen ritimden oluşur; § 5 Tanıdık an) | — |
 | Lansman sonrası | `kurucu` | Kurucunun kameraya 30–40 sn konuşması: neden, hangi dert. Kurucu kameraya hazır olduğunda; metni biz hazırlarız | — |
 
 1–7 Aralık 2026'da paylaşıldı. 8–12, açılış tarihi belli olmadığı için hesabı açılışa kadar canlı tutar; açılıştan önce çıkarsa "Yakında" ile, sonra çıkarsa "On dört gün ücretsiz deneyin" ile biter (yalnız kapanış sahnesi ve son cümle değişir).
@@ -591,6 +592,25 @@ Meta reklamı (Instagram Reels ve akış), video `yayinda-uzun.mp4`, kapak `kapa
 - **Açıklama:** `Kart bilgisi gerekmez`
 - **Düğme:** Kaydol (Sign up)
 - **Kısa ana metin (yer darsa):** `Online randevu, hatırlatma, kapora ve kasa tek yerde. 14 gün ücretsiz, kart bilgisi gerekmez.`
+
+### Tanıdık an
+
+Özellik anlatmayan, salon sahibinin yaşadığı anı gösteren kısa videolar. Ürün ekranı yok; seslendirme yok, her şey ekranda yazılı. Ses yine boş kalmaz: ortam (salon uğultusu, makas), olay sesleri (bildirim, titreşim, kalem) ve anla birlikte yükselip kesilen ritim (`efekt.py`'de sentezlenir, lisans gerekmez); OMVILA yalnız son 1,5 saniyede imza ("Her randevu tek yerde."). Amaç kaydedilmek ve etiketlenmek; açıklama yorum sorusuyla biter. Gülünen durumdur, müşteri küçümsenmez. Adlar uydurma; sayı, fiyat ve WhatsApp yok.
+
+| Sıra | Ad | An | Durum |
+|---|---|---|---|
+| 1 | `cumartesi` | Aynı saati dört kanaldan dört kişi ister | Taslak (12,5 sn) |
+| 2 | `yoldayim` | "Yoldayım, 5 dk" ile gerçek saat; bir gecikme günü kaydırır | Fikir |
+| 3 | `gece-mesaj` | 23:40, salon kapalı, mesajlar düşer; bağlantı yerinize cevap verir | Fikir |
+
+**cumartesi**
+```
+Cumartesi 10:00. Biri mesaj atar, biri arar, biri Instagram'dan yazar, defterde de iki isim var. Saat bir, isteyen dört.
+
+Sizin en çok istenen saatiniz hangisi? Yorumlara yazın.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #cumartesi #salonhayatı #omvila
+```
 
 ## 6. Altyapıda sıradaki iş
 
