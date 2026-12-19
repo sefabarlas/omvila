@@ -761,6 +761,7 @@ Map<String, Object?> teamOverviewJson() => {
 Map<String, Object?> mertDetailJson({
   String role = 'Staff',
   bool online = true,
+  String? phone,
 }) => {
   ..._member(
     teamIds.mert,
@@ -771,6 +772,7 @@ Map<String, Object?> mertDetailJson({
     online: online,
   ),
   'phoneMasked': '0538 *** ** 05',
+  'phone': ?phone,
   'serviceCommissionPercent': 22,
   'saleCommissionPercent': 10,
   'services': [

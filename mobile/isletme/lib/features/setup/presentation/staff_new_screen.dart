@@ -256,7 +256,10 @@ class _StaffFormState extends ConsumerState<_StaffForm> {
             const SizedBox(height: OmvilaBosluk.bosluk4),
             const SectionLabel('Takvim rengi'),
             const SizedBox(height: OmvilaBosluk.bosluk2),
-            _colors(context),
+            StaffColorPicker(
+              value: _draft.calendarColor,
+              onChanged: (hex) => _update(() => _draft.calendarColor = hex),
+            ),
             const SizedBox(height: OmvilaBosluk.bosluk6),
             const SectionHeader('Verdiği hizmetler'),
             const SizedBox(height: OmvilaBosluk.bosluk1),
@@ -358,50 +361,6 @@ class _StaffFormState extends ConsumerState<_StaffForm> {
       value: value,
       thumbIcon: switchThumbIcon,
       onChanged: (v) => _update(() => onChanged(v)),
-    );
-  }
-
-  Widget _colors(BuildContext context) {
-    final r = context.omvilaRenkler;
-    return Wrap(
-      spacing: OmvilaBosluk.bosluk3,
-      children: [
-        for (final (i, hex) in omvilaPersonelRenkleri.indexed)
-          Semantics(
-            button: true,
-            selected: _draft.calendarColor == hex,
-            label: 'Renk ${i + 1}',
-            child: InkResponse(
-              onTap: () => _update(() => _draft.calendarColor = hex),
-              radius: 22,
-              child: SizedBox.square(
-                dimension: 44,
-                child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: _draft.calendarColor == hex
-                            ? r.metin
-                            : Colors.transparent,
-                        width: 2,
-                      ),
-                    ),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: staffColor(context, hex),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

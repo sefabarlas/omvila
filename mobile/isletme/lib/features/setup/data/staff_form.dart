@@ -41,6 +41,9 @@ num? parsePercentInput(String input) {
   return value;
 }
 
+/// Prim (PersonelPrim): hizmet ve satış primi yüzdesi.
+typedef Commission = ({num service, num sale});
+
 /// Kişiye özel hizmet ayarı (PersonelHizmetAyar): süre ve ek ücret; ikisi de
 /// boşsa hizmetinki geçerli.
 typedef ServiceOverride = ({int? durationMinutes, int? surchargeMinor});

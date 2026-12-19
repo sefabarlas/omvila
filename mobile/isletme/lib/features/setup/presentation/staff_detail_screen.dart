@@ -9,6 +9,7 @@ import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.da
 import 'package:omvila_isletme/features/setup/data/staff_form.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart';
 import 'package:omvila_isletme/features/setup/data/time_off.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_info_sheet.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_sheets.dart';
 import 'package:omvila_isletme/features/setup/presentation/time_off_sheet.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -18,9 +19,10 @@ import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_isletme/shared/widgets.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// Personel detayı (PersonelDetay, PersonelRol, PersonelUnvan, PersonelPasif):
-/// haftalık sayılar, saat özeti, yaklaşan izinler, verdiği hizmetler, rol,
-/// unvan, online ve pasifleştirme.
+/// Personel detayı (PersonelDetay, PersonelBilgi, PersonelPrim, PersonelRol,
+/// PersonelUnvan, PersonelPasif): haftalık sayılar, saat özeti, yaklaşan
+/// izinler, verdiği hizmetler, kişi bilgileri, prim, rol, unvan, online ve
+/// pasifleştirme.
 class StaffDetailScreen extends ConsumerWidget {
   /// Personel detayı.
   const new({required this.staffId, super.key});
@@ -144,6 +146,44 @@ class _Body extends ConsumerWidget {
     }
   }
 
+  Future<void> _info(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await showOmvilaSheet<StaffInfoResult>(
+      context,
+      builder: (_) => StaffInfoSheet(staff: data.staff),
+    );
+    switch (result) {
+      case (done: final done?, error: _):
+        messenger.showSnackBar(SnackBar(content: Text(done)));
+      case (done: _, error: final error?):
+        showStaffError(ref, messenger, error);
+      case _:
+        break;
+    }
+  }
+
+  Future<void> _commission(BuildContext context, WidgetRef ref) async {
+    final staff = data.staff;
+    final commission = await showOmvilaSheet<Commission>(
+      context,
+      builder: (_) => CommissionSheet(
+        personName: staff.fullName,
+        initial: (
+          service: staff.serviceCommissionPercent,
+          sale: staff.saleCommissionPercent,
+        ),
+      ),
+    );
+    if (commission != null && context.mounted) {
+      await _update(
+        context,
+        ref,
+        (a) => a.update(staff, commission: commission),
+        'Prim kaydedildi',
+      );
+    }
+  }
+
   Future<void> _deactivate(BuildContext context, WidgetRef ref) async {
     final name = data.staff.fullName;
     final ok = await showDialog<bool>(
@@ -201,7 +241,10 @@ class _Body extends ConsumerWidget {
     final subtitle = [
       if (staff.title?.trim() case final t? when t.isNotEmpty) t,
       staffRoleLabel(staff.role?.value),
-      ?staff.phoneMasked,
+      ?switch (staff.phone) {
+        final p? => formatPhone(p),
+        null => staff.phoneMasked,
+      },
     ].join(' · ');
     final stats = data.stats;
     final names = {for (final s in data.services) s.id: s.name};
@@ -354,6 +397,28 @@ class _Body extends ConsumerWidget {
         const SectionHeader('Ayarlar'),
         const SizedBox(height: OmvilaBosluk.bosluk2),
         card([
+          PickRow(
+            title: 'Kişi bilgileri',
+            subtitle: 'Ad, telefon, takvim rengi',
+            marker: Container(
+              width: 16,
+              height: 16,
+              decoration: BoxDecoration(
+                color: staffColor(context, staff.calendarColor),
+                shape: BoxShape.circle,
+              ),
+            ),
+            onTap: () => _info(context, ref),
+          ),
+          PickRow(
+            title: 'Prim',
+            subtitle: 'Hizmet ve paket satışı',
+            value: [
+              staff.serviceCommissionPercent,
+              staff.saleCommissionPercent,
+            ].map((p) => p == 0 ? 'Yok' : formatPercentValue(p)).join(' · '),
+            onTap: () => _commission(context, ref),
+          ),
           if (!owner)
             PickRow(
               title: 'Rol',

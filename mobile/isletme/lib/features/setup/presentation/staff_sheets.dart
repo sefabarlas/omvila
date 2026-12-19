@@ -14,6 +14,7 @@ class PickRow extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.value,
+    this.marker,
     this.onTap,
     super.key,
   });
@@ -26,6 +27,9 @@ class PickRow extends StatelessWidget {
 
   /// Sağdaki değer.
   final String? value;
+
+  /// Değerin yerine sağda gösterilen işaret (renk noktası).
+  final Widget? marker;
 
   /// Dokunma; null ise ok çizilmez.
   final VoidCallback? onTap;
@@ -59,6 +63,7 @@ class PickRow extends StatelessWidget {
                 ],
               ),
             ),
+            ?marker,
             if (value != null)
               Text(
                 value,
@@ -322,9 +327,6 @@ class _StaffServiceState extends State<StaffServiceSheet> {
   }
 }
 
-/// Prim (PersonelPrim): hizmet ve satış primi yüzdesi.
-typedef Commission = ({num service, num sale});
-
 /// Prim alt sayfası.
 class CommissionSheet extends StatefulWidget {
   /// Alt sayfa.
@@ -421,6 +423,61 @@ class _CommissionState extends State<CommissionSheet> {
           ),
         ),
         OmvilaButon(etiket: 'Kaydet', tamGenislik: true, onPressed: _save),
+      ],
+    );
+  }
+}
+
+/// Takvim rengi seçimi (PersonelEkle, PersonelBilgi): personel paletinden.
+class StaffColorPicker extends StatelessWidget {
+  /// Seçici.
+  const new({required this.value, required this.onChanged, super.key});
+
+  /// Seçili renk (hex).
+  final String value;
+
+  /// Seçim.
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.omvilaRenkler;
+    return Wrap(
+      spacing: OmvilaBosluk.bosluk3,
+      children: [
+        for (final (i, hex) in omvilaPersonelRenkleri.indexed)
+          Semantics(
+            button: true,
+            selected: value == hex,
+            label: 'Renk ${i + 1}',
+            child: InkResponse(
+              onTap: () => onChanged(hex),
+              radius: 22,
+              child: SizedBox.square(
+                dimension: 44,
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: value == hex ? r.metin : Colors.transparent,
+                        width: 2,
+                      ),
+                    ),
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: staffColor(context, hex),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }
