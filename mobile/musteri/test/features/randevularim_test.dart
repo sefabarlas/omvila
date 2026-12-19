@@ -184,7 +184,7 @@ void main() {
         appointments: FakeAppointmentsRepository(home: bosHome),
         brands: FakeBrandsRepository(brands: [brand('Kuaför Defne')]),
       );
-      _clipboard(tester, 'https://r.omvila.com.tr/kuafor-defne');
+      _clipboard(tester, 'https://omvila.com.tr/kuafor-defne');
       await _pump(tester, deps);
       await tester.tap(find.text('Bağlantıyı yapıştır'));
       await tester.pump();

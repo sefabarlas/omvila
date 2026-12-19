@@ -10,9 +10,9 @@ describe('runtime config on the server', () => {
 
   it('reads the addresses from the container environment at run time', () => {
     vi.stubEnv('API_URL', 'https://api.omvila.com.tr/');
-    vi.stubEnv('SITE_URL', 'https://r.omvila.com.tr');
+    vi.stubEnv('SITE_URL', 'https://omvila.com.tr');
     expect(apiBaseUrl()).toBe('https://api.omvila.com.tr');
-    expect(siteUrl()).toBe('https://r.omvila.com.tr');
+    expect(siteUrl()).toBe('https://omvila.com.tr');
   });
 
   it('falls back to local development addresses', () => {

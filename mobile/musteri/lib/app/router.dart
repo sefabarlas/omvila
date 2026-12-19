@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/features/appointments/presentation/basari_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/degerlendir_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/ertele_ekrani.dart';
@@ -36,7 +39,7 @@ import 'package:omvila_musteri/features/wallet/presentation/odemelerim_ekrani.da
 import 'package:omvila_musteri/features/wallet/presentation/paketler_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/baglanti_gecersiz_ekrani.dart';
 
-/// Uygulama adresleri. Derin bağlantılar (K3) r.omvila.com.tr ile aynı
+/// Uygulama adresleri. Derin bağlantılar (K3) omvila.com.tr ile aynı
 /// yolları kullanır: `/{brandSlug}`, `/r/{code}`, `/b/{code}`, `/d/{code}`.
 abstract final class Routes {
   /// Açılış.
@@ -321,6 +324,29 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 String? _redirect(Ref ref, GoRouterState state) {
+  // Alan adını paylaşan tanıtım sitesinin adresi (Android alan adının her
+  // yolunu uygulamaya verir): sayfa tarayıcıda açılır, uygulama Randevularım'da
+  // kalır. /giris uygulamanın kendi ekranıdır.
+  final segments = state.uri.pathSegments.where((s) => s.isNotEmpty);
+  if (segments.isNotEmpty &&
+      siteSegments.contains(segments.first) &&
+      segments.first != Routes.giris.substring(1)) {
+    final root = Uri.parse(
+      ref.read(configProvider).bookingUrl ?? 'https://omvila.com.tr',
+    );
+    unawaited(
+      ref
+          .read(externalActionsProvider)
+          .openWebPage(
+            root.replace(
+              path: state.uri.path,
+              query: state.uri.hasQuery ? state.uri.query : null,
+            ),
+          ),
+    );
+    return Routes.randevularim;
+  }
+
   final auth = ref.read(authControllerProvider);
   final prefs = ref.read(notificationPrefsProvider);
   final location = state.uri.toString();

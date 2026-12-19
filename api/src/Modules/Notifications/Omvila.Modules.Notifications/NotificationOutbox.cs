@@ -2,7 +2,9 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using NodaTime;
+using Omvila.Infrastructure.Sms;
 using Omvila.Infrastructure.WhatsApp;
+using Omvila.Modules.Customers.Contracts;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Domain;
 using Omvila.Modules.Notifications.Infrastructure;
@@ -12,7 +14,12 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Notifications;
 
 internal sealed class NotificationOutbox(
-    NotificationsDbContext db, IClock clock, IIdGenerator ids, IOptions<WhatsAppOptions> whatsApp) : INotificationOutbox
+    NotificationsDbContext db,
+    IClock clock,
+    IIdGenerator ids,
+    IOptions<WhatsAppOptions> whatsApp,
+    IOptions<SmsOptions> sms,
+    IMessageChannelPreferences channelPreferences) : INotificationOutbox
 {
     public async Task EnqueueSmsAsync(SmsNotification notification, CancellationToken ct)
     {
@@ -45,7 +52,8 @@ internal sealed class NotificationOutbox(
             notification.Reference?.Id,
             notification.Variant,
             pushCustomer,
-            !pushOnly && whatsApp.Value.IsEnabled && WhatsAppTemplates.Has(notification.EventCode, notification.Variant),
+            !pushOnly && whatsApp.Value.IsEnabled && WhatsAppTemplates.Has(notification.EventCode, notification.Variant)
+                && !await PrefersSmsAsync(notification, phone.E164, ct),
             pushOnly));
         await db.SaveChangesAsync(ct);
     }
@@ -106,6 +114,15 @@ internal sealed class NotificationOutbox(
 
     // Kural: bildirimler.md § Kanal planı — push metni olan müşteri mesajı push ile başlar; giriş kodu ve kapora mesajları
     // (deposit.*: IBAN ve tutar içerir, V3) push'suz gider.
+    /// <summary>
+    /// Müşteri SMS'i seçtiyse WhatsApp denenmez (KARAR-GUNLUGU K3): istekteki seçim (doğrulama kodu) veya salon mesajında markadaki
+    /// son kanal tercihi. SMS kapalıyken tercih yok sayılır: WhatsApp tek kanaldır.
+    /// </summary>
+    private async Task<bool> PrefersSmsAsync(SmsNotification notification, string phoneE164, CancellationToken ct) =>
+        sms.Value.IsEnabled
+        && (notification.PreferSms
+            || (notification.BrandId is { } brandId && await channelPreferences.PrefersSmsAsync(brandId, phoneE164, ct)));
+
     private static Guid? PushCustomer(SmsNotification notification) =>
         notification.CustomerId is { } customerId
         && !string.Equals(notification.EventCode, NotificationEvents.OtpCode, StringComparison.Ordinal)

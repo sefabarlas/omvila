@@ -186,11 +186,13 @@ List<MeConsent> izinler() => [
     brand: ref('Kuaför Defne'),
     marketingGranted: true,
     updatedUtc: DateTime.parse('2026-10-01T09:00:00Z'),
+    messageChannel: MessageChannel.whatsApp,
   ),
   MeConsent(
     brand: ref('Nail Studio Moda', 'nail-studio'),
     marketingGranted: false,
     updatedUtc: null,
+    messageChannel: MessageChannel.whatsApp,
   ),
 ];
 

@@ -299,6 +299,7 @@ lib/src/model/me_language.dart
 lib/src/model/me_logout_request.dart
 lib/src/model/me_loyalty_card.dart
 lib/src/model/me_marketing_consent_update.dart
+lib/src/model/me_message_channel_update.dart
 lib/src/model/me_notification.dart
 lib/src/model/me_notification_event.dart
 lib/src/model/me_notification_page.dart

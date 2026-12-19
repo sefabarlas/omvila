@@ -26,11 +26,12 @@ final class AppConfig {
     );
   }
 
-  /// Salon ve SMS bağlantılarının alan adları (S-14: r.omvila.com.tr;
-  /// eski çıplak omvila.com.tr ve omvila.com bağlantıları da açılır).
+  /// Salon ve SMS bağlantılarının alan adları (S-14: omvila.com.tr, tanıtım
+  /// sitesiyle paylaşılır; eski r.omvila.com.tr ve kısa omvila.com
+  /// bağlantıları da açılır).
   static const defaultLinkHosts = {
-    'r.omvila.com.tr',
     'omvila.com.tr',
+    'r.omvila.com.tr',
     'omvila.com',
   };
 

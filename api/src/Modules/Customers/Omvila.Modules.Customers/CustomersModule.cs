@@ -41,6 +41,7 @@ public static class CustomersModule
         services.AddScoped<CustomerSummaryDetails>();
         services.AddScoped<CustomerWriter>();
         services.AddScoped<ICustomerDirectory, CustomerDirectory>();
+        services.AddScoped<IMessageChannelPreferences, MessageChannelPreferences>();
         // Dilim 7 (C1): olağan ziyaret aralığı; tamamlamada ve birleştirmede yeniden hesaplanır.
         services.AddScoped<ICustomerVisitIntervals, CustomerVisitIntervals>();
         services.AddScoped<Features.Rebook.RebookDueReader>();

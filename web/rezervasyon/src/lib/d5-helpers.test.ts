@@ -56,7 +56,7 @@ describe('derin bağlantı doğrulama dosyaları', () => {
     expect(await response.text()).toBe('');
   });
 
-  it('apple-app-site-association: com.omvila.app, /r/ /b/ /d/ ve tek bölümlü salon adresi', async () => {
+  it('apple-app-site-association: com.omvila.app, /r/ /b/ /d/ ve tek bölümlü salon adresi; tanıtım yolları hariç', async () => {
     const body = appleAppSiteAssociation({ APPLE_TEAM_ID: 'AB12CD34EF' });
     const [detail] = body?.applinks.details ?? [];
     expect(detail?.appIDs).toEqual(['AB12CD34EF.com.omvila.app']);
@@ -65,6 +65,15 @@ describe('derin bağlantı doğrulama dosyaları', () => {
       { '/': '/b/*' },
       { '/': '/d/*' },
       { '/': '/', exclude: true },
+      { '/': '/fiyatlar', exclude: true },
+      { '/': '/yasal', exclude: true },
+      { '/': '/yakinda', exclude: true },
+      { '/': '/giris', exclude: true },
+      { '/': '/kayit', exclude: true },
+      { '/': '/ekranlar', exclude: true },
+      { '/': '/imza', exclude: true },
+      { '/': '/_*', exclude: true },
+      { '/': '/*.*', exclude: true },
       { '/': '/*/*', exclude: true },
       { '/': '/*' },
     ]);

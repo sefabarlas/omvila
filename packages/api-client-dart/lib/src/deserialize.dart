@@ -227,6 +227,7 @@ import 'package:omvila_api/src/model/me_consent_list.dart';
 import 'package:omvila_api/src/model/me_logout_request.dart';
 import 'package:omvila_api/src/model/me_loyalty_card.dart';
 import 'package:omvila_api/src/model/me_marketing_consent_update.dart';
+import 'package:omvila_api/src/model/me_message_channel_update.dart';
 import 'package:omvila_api/src/model/me_notification.dart';
 import 'package:omvila_api/src/model/me_notification_page.dart';
 import 'package:omvila_api/src/model/me_notification_target.dart';
@@ -959,6 +960,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return MeLoyaltyCard.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MeMarketingConsentUpdate':
           return MeMarketingConsentUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MeMessageChannelUpdate':
+          return MeMessageChannelUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MeNotification':
           return MeNotification.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MeNotificationEvent':

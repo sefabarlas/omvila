@@ -10,6 +10,7 @@ using Omvila.Modules.Notifications.Infrastructure;
 using Omvila.Modules.Notifications.Jobs;
 using Omvila.SharedKernel;
 using Omvila.TestKit;
+using Omvila.Modules.Customers;
 
 namespace Omvila.Modules.Notifications.IntegrationTests;
 
@@ -121,7 +122,7 @@ public sealed class StaffPushPreferenceTests(PostgresFixture db) : IAsyncLifetim
         PlatformDefaults.DefaultTimeZoneId,
         NotificationReference.ForAppointment(AppointmentId));
 
-    private ServiceProvider Services() => db.CreateServices(configure: services => services.AddNotificationsModule(db.Configuration()));
+    private ServiceProvider Services() => db.CreateServices(configure: services => services.AddNotificationsModule(db.Configuration()).AddCustomersModule());
 
     private static async Task InBrandAsync(IServiceProvider services, Func<IServiceProvider, Task> action)
     {

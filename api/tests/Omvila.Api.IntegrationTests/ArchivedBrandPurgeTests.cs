@@ -5,7 +5,8 @@ namespace Omvila.Api.IntegrationTests;
 
 // Kural: kisisel-veri-envanteri.md § 7 E5, § 8 "Arşivlenmiş marka verisi"; veri işleme eki varsayım 5 (arşivden sonra en geç
 // 90 gün içinde salonun müşteri ve personel verisi silinir veya anonimleşir; ürün sahibi onayı 2026-12-19: anonimleştirme,
-// personel dahil); sureler-ve-ayarlar.md ArchivedBrandDeletionDays; guvenlik-kvkk.md § Anonimleştirme. OMVILA'nın kendi abonelik
+// personel dahil; 2026-12-19 ikinci karar: işletme iletişim bilgileri, adres, görseller ve kapora hesabı silinir, fatura
+// alanları (unvan, vergi) kalır; başka markada üyeliği ve platform rolü olmayan kullanıcının hesabı anonimleşir); sureler-ve-ayarlar.md ArchivedBrandDeletionDays; guvenlik-kvkk.md § Anonimleştirme. OMVILA'nın kendi abonelik
 // ve fatura kayıtları (VUK) ile rıza kayıtları (H-03) dokunulmaz.
 // Saat 2026-11-25 09:00 UTC.
 [Trait("Category", "Integration")]
@@ -55,6 +56,13 @@ public sealed class ArchivedBrandPurgeTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<long>($"SELECT (SELECT count(*) FROM notifications.in_app_notifications WHERE brand_id = '{d}') + (SELECT count(*) FROM notifications.customer_notifications WHERE brand_id = '{d}')"))
             .ShouldBe(0L, "panel ve uygulama bildirimleri silinir");
         (await _api.ScalarAsync<long>($"SELECT count(*) FROM customers.consent_records WHERE brand_id = '{d}'")).ShouldBe(_defne.Consents, "rıza kaydı silinmez (H-03)");
+        (await _api.ScalarAsync<string>($"SELECT concat_ws('/', coalesce(phone, '-'), coalesce(email, '-'), coalesce(instagram, '-'), coalesce(website, '-'), coalesce(logo_url, '-'), coalesce(short_description, '-'), gallery::text, legal_name, tax_office, tax_number) FROM tenancy.brands WHERE id = '{d}'"))
+            .ShouldBe("-/-/-/-/-/-/[]/Defne Kaya Güzellik/Kadıköy/1234567890", "iletişim, görseller silinir; fatura alanları VUK süresince kalır");
+        (await _api.ScalarAsync<string>($"SELECT string_agg(concat_ws('/', address_line, district, city, coalesce(postal_code, '-'), coalesce(phone, '-'), coalesce(email, '-'), coalesce(latitude::text, '-')), ',') FROM tenancy.branches WHERE brand_id = '{d}'"))
+            .ShouldBe("///-/-/-/-");
+        (await _api.ScalarAsync<bool>($"SELECT pre_appointment_note IS NULL FROM tenancy.booking_page_settings WHERE brand_id = '{d}'")).ShouldBeTrue();
+        (await _api.ScalarAsync<string>($"SELECT string_agg(left(coalesce(u.phone_e164, '-'), 4) || '/' || coalesce(u.full_name, '-'), ',' ORDER BY u.full_name NULLS FIRST) FROM identity.users u JOIN identity.user_memberships m ON m.user_id = u.id WHERE m.brand_id = '{d}'"))
+            .ShouldBe("+000/-,+000/-", "sahibin ve personelin giriş hesabı anonimleşir (v1'de kullanıcı tek markaya üyedir)");
         (await _api.ScalarAsync<string>($"SELECT status FROM platform.subscriptions WHERE brand_id = '{d}'")).ShouldBe("Cancelled", "OMVILA'nın abonelik kaydı kalır");
         (await _api.ScalarAsync<bool>($"SELECT brand_data_erased_utc = '{_factory.Clock.GetCurrentInstant()}' FROM platform.subscriptions WHERE brand_id = '{d}'")).ShouldBeTrue();
         (await _api.ScalarAsync<long>($"SELECT count(*) FROM platform.audit_logs WHERE brand_id = '{d}' AND action = 'Anonymize' AND actor_type = 'System' AND entity_type = 'Brand'"))
@@ -99,7 +107,10 @@ public sealed class ArchivedBrandPurgeTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<long>($"SELECT count(*) FROM notifications.notification_outbox WHERE brand_id = '{b}' AND recipient_phone IS NOT NULL")).ShouldBe(2L);
         (await _api.ScalarAsync<long>($"SELECT count(*) FROM notifications.in_app_notifications WHERE brand_id = '{b}'")).ShouldBe(1L);
         (await _api.ScalarAsync<long>($"SELECT count(*) FROM notifications.customer_notifications WHERE brand_id = '{b}'")).ShouldBe(1L);
-        (await _api.ScalarAsync<long>($"SELECT count(*) FROM identity.user_memberships WHERE brand_id = '{b}' AND status <> 'Disabled'")).ShouldBe(2L);
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM identity.user_memberships WHERE brand_id = '{b}' AND status = 'Disabled'")).ShouldBe(0L);
+        (await _api.ScalarAsync<string>($"SELECT concat_ws('/', phone, email, legal_name) FROM tenancy.brands WHERE id = '{b}'")).ShouldBe("+902161234567/salon@example.com/Defne Kaya Güzellik");
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM tenancy.branches WHERE brand_id = '{b}' AND phone IS NOT NULL")).ShouldBe(1L);
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM identity.users u JOIN identity.user_memberships m ON m.user_id = u.id WHERE m.brand_id = '{b}' AND u.phone_e164 LIKE '+000%'")).ShouldBe(0L);
     }
 
     private async Task<Brand> SetUpBrandAsync(string ownerPhone, string businessName, string staffPhone, string customerName, string customerPhone)
@@ -126,6 +137,11 @@ public sealed class ArchivedBrandPurgeTests(PostgresFixture db) : IAsyncLifetime
         var userId = await _api.ScalarAsync<Guid>($"SELECT user_id FROM identity.user_memberships WHERE brand_id = '{brandId}' AND role = 'Owner'");
         await ExecAsync($"""
             UPDATE tenancy.staff SET title = 'Kuaför', bio = 'Kadıköy''de 10 yıl' WHERE brand_id = '{brandId}';
+            UPDATE tenancy.brands SET phone = '+902161234567', email = 'salon@example.com', instagram = 'kuafordefne', website = 'https://example.com',
+                logo_url = 'https://api.example.com/api/v1/public/brand-logos/logo.png', short_description = 'Kadıköy''de saç bakımı',
+                legal_name = 'Defne Kaya Güzellik', tax_office = 'Kadıköy', tax_number = '1234567890' WHERE id = '{brandId}';
+            UPDATE tenancy.branches SET phone = '+902161234567', email = 'sube@example.com', postal_code = '34710', latitude = 40.99, longitude = 29.02 WHERE brand_id = '{brandId}';
+            UPDATE tenancy.booking_page_settings SET pre_appointment_note = 'Randevudan 5 dakika önce gelin' WHERE brand_id = '{brandId}';
             INSERT INTO tenancy.time_offs (id, brand_id, staff_id, type, start_utc, end_utc, is_all_day, note, created_utc)
             VALUES (gen_random_uuid(), '{brandId}', '{ownerStaff}', 'Sick', '2026-08-01T06:00:00Z', '2026-08-01T15:00:00Z', true, 'Doktor raporu', '2026-07-30T08:00:00Z');
             INSERT INTO notifications.notification_outbox (id, brand_id, event_code, category, recipient_type, recipient_phone, channel_plan, channel_used, payload, rendered_body, scheduled_utc, status, attempt_count, credits_consumed, created_utc)
