@@ -176,6 +176,8 @@ E = {
  ('PDenetim', 'Denetim kaydı', '6', 'adminListAuditLog'),
  ('PPlanlar', 'Planlar ve fiyat', '6', '—'),
  ('PProfilMenu', 'Profil menüsü: tema, oturumu kapat', '6', 'adminLogout'),
+ ('PSurumler', 'Uygulama sürümleri: uygulama ve platform başına en düşük ve önerilen sürüm (T-182)', 'T-182', 'adminListAppVersionPolicies'),
+ ('PSurumDuzenle', 'Sürüm kuralını düzenle penceresi (yalnız Yönetici; en düşük yükselirken uyarı ve mağaza onayı)', 'T-182', 'adminUpdateAppVersionPolicy'),
 ]),
 'musteri-uygulamasi': ('Müşteri uygulaması', 'mobile/musteri', [
  ('Acilis', 'Açılış', '5', '—'),
@@ -220,6 +222,8 @@ E = {
  ('BildirimlerBos', 'Bildirim yok', '5', '—'),
  ('Durumlar', 'Durum desenleri', '5', '—'),
  ('BaglantiGecersiz', 'Salon bağlantısı geçersiz', '5', 'meSaveBrand'),
+ ('GuncellemeZorunlu', 'Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426)', 'T-182', 'publicGetAppVersionPolicy'),
+ ('MainGuncellemeVar', 'Randevularım: yeni sürüm şeridi (önerilen sürümün altı)', 'T-182', 'publicGetAppVersionPolicy'),
 ]),
 'isletme-uygulamasi': ('İşletme uygulaması', 'mobile/isletme', [
  ('Acilis', 'Açılış', '5', '—'),
@@ -333,6 +337,8 @@ E = {
  ('Sadakat', 'Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme', '10', 'manageGetLoyaltyProgram, manageUpdateLoyaltyProgram'),
  ('PersonelYetkileri', 'Personele ek yetkiler: kendi randevusunu iptal, kapora işaretleme', '10', 'manageGetStaffPermissionSettings, manageUpdateStaffPermissionSettings'),
  ('PanelGerekli', 'Salon panelinden yapılır (alt sayfa): webde kalan işler, panel bağlantısı (S-31); Google Takvim satırı yalnız takvim sağlayıcısı açıkken (T-181)', '10', '—'),
+ ('GuncellemeZorunlu', 'Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426), salon paneli bağlantısı', 'T-182', 'publicGetAppVersionPolicy'),
+ ('MainGuncellemeVar', 'Bugün: yeni sürüm şeridi (önerilen sürümün altı)', 'T-182', 'publicGetAppVersionPolicy'),
  ('Urunler', 'Ürünler: bloklar, arama, Azalan/Tükendi/Arşiv süzgeci, şube stoklu liste, Ürün sat (C3)', '11', 'manageListProducts'),
  ('UrunlerBos', 'Ürün yok', '11', '—'),
  ('UrunDetay', 'Ürün ayrıntısı: stok ve eşik, fiyat, prim, son hareketler, stok girişi/düş, düzenle, arşivle', '11', 'manageGetProduct, manageUpdateProduct'),
