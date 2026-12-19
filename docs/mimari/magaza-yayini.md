@@ -13,7 +13,7 @@ Yol haritası [D2](../urun/yol-haritasi.md) (T-134, K4). Bu belge iki uygulaman�
 
 Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün sahibinin şifreli kasasındadır; bu belgede yalnız adları geçer. Hesaplara giriş, mağazaya yükleme, inceleme gönderimi ve canlı sunucudaki değişiklik ürün sahibinin işidir.
 
-## 1. Durum (16 Aralık 2026)
+## 1. Durum (19 Aralık 2026)
 
 İşaretler: **(c)** bitti, **(a)** depoda yapılabilir, **(b)** ürün sahibi hesapta veya sunucuda yapar, **(k)** önce ürün kararı gerekir.
 
@@ -24,13 +24,16 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | iOS CI yüklemesi, ortam seçimi | (c) | `mobil-yayin-ios` (#529) |
 | Android upload key'ler, `google-services.json`, FCM | (c) | T-134 (3), (6) |
 | Android imzalı app bundle CI'da | (c) | `mobil-yayin`; ortam seçimi ve Play yüklemesi #535, § 7 |
-| Mağaza metinleri | (a) | § 3 (bu belge) |
-| App Store gizlilik etiketleri, Play Veri güvenliği | (a) | § 4 (bu belge) |
-| İnceleme notları | (a) | § 5 (bu belge) |
-| Ekran görüntüsü listesi ve üretimi | (a) | § 6; görseller gerçek ekranla üretilir |
-| Derleme ayarları (`--dart-define`) | (a) | § 7 |
-| İnceleme ekibinin girişi (telefon + kod) | (a) | #543; açmak (b): § 5.1 |
-| OMVILA İşletme'de hesap silme | (k) | § 8 R1: Apple 5.1.1(v) |
+| Mağaza metinleri | (c) | § 3; App Store Connect'e girmek (b): § 2.2 |
+| App Store gizlilik etiketleri, Play Veri güvenliği | (c) | § 4; formu doldurmak (b) |
+| İnceleme notları | (c) | § 5.2; müşteri uygulamasındaki hesap silme yolu 19 Aralık'ta düzeltildi |
+| Ekran görüntüsü listesi ve üretimi | (a) | § 6; 19 Aralık'ta çerçevelerdeki görüntüler hâlâ tasarım taslağıydı, gerçek ekranla üretim § 6.1 |
+| Derleme ayarları (`--dart-define`) | (c) | § 7; canlı yapı 119 (18 Aralık) doğru adreslerle TestFlight'ta |
+| İnceleme ekibinin girişi (telefon + kod) | (c) | #543; canlıda açık (iki numara ve kod `production.env`'de, 17 Aralık) |
+| Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" inceleme numarasıyla kayıtlı, 18 hizmet ve 4 randevu var; kurulum adımları bitmedi (durum `Onboarding`), müşteri inceleme numarası hiç girmedi |
+| OMVILA İşletme'de hesap silme | (c) | § 8 R1: Apple 5.1.1(v); API, uygulama, platform paneli main'de (#568, #570, #571, #573, #576) |
+| Canlıda platform panelinin "Kapatma talebi" sekmesi | (b) | Canlı `a8c726e3`'te (18 Aralık); sekme (#573) ve arşiv süresi (#576) sonra birleşti. `canli-dagitim` ile güncel main dağıtılmadan sahibin kapatma talebi canlı panelde görünmez |
+| Gönderilecek iOS yapısı | (b) | Yapı 119 R6 `Info.plist` metnini (#572) içermez; K3 (kanal tercihi) birleştikten sonra `mobil-yayin-ios` `ikisi`/`canli` ile yeni yapı (§ 2.2) |
 | İşletme uygulamasında kontör ve abonelik satın alma | (c) | § 8 R2: karar 17 Aralık 2026; satın alma akışları uygulamadan kaldırıldı |
 | Play hesap silme bağlantısı (web) | (a) | § 8 R3: `https://omvila.com.tr/yasal/hesap-silme/` (tanıtım sitesi; açılışa kadar test sunucusunda) |
 | Play öne çıkan görsel (1024 × 500) | (c) | § 6; `design/ekranlar/bildirim-dagitim/PlayOneCikan*.png`, yükleme (b) |
@@ -59,15 +62,41 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 9. **Mağaza girişi ve uygulama içeriği.** § 3 metinleri, § 6 görselleri, § 4.2 Veri güvenliği, uygulama erişimi (§ 5), reklam yok, içerik derecelendirmesi (IARC anketi, § 3.4), hedef kitle 18 yaş ve üstü, haber uygulaması değil, devlet uygulaması değil, finansal özellik yok, sağlık özelliği yok, hesap silme bağlantısı (§ 8 R3).
 10. **Üretime gönderim.** Dahili test sürümünü Üretim kanalına yükseltin, ülke Türkiye, incelemeye gönderin. Kurumsal hesapta kapalı test şartı yoktur (T-134 (1)).
 
-### 2.2 App Store (şirket tescilini beklemez)
+### 2.2 App Store (şirket tescilini beklemez): gönderim listesi
 
-1. § 8'deki R1 ve R2 kararlarını verin. #543 birleşince canlı ortamda inceleme girişini açın ve demo işletmeyi kurun (§ 5.1).
-2. `pubspec.yaml`'larda sürümü `1.0.0` yapan PR birleşir (§ 7.1).
-3. GitHub › Actions › `mobil-yayin-ios` › Run workflow: uygulama `ikisi`, ortam `canli`. Yapı TestFlight'a düşünce iPhone'da kurup § 2.1 adım 7'deki denemeleri yapın.
-4. App Store Connect › uygulama › Uygulama Bilgileri: kategori (§ 3.4), içerik hakları (üçüncü taraf içerik yok), yaş derecelendirmesi anketi.
-5. App Store Connect › Uygulama Gizliliği: gizlilik politikası URL'si ve § 4.1 cevapları; yayınlayın.
-6. Sürüm sayfası: § 3 metinleri, § 6 ekran görüntüleri (6,9 inç), destek ve pazarlama URL'si, yapıyı seçin, inceleme bilgileri (§ 5), "Elle yayınla" seçeneği. İncelemeye gönderin.
-7. Onaydan sonra yayınlayın; Türkiye dışı ülkeleri kapatın (Fiyat ve Bulunabilirlik › yalnız Türkiye).
+Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkış 26 Aralık; inceleme birkaç gün sürebilir). Her madde iki uygulama için yapılır; "OMVILA" müşteri, "OMVILA İşletme" işletme uygulamasıdır. Değerler bu belgededir, gizli değerler kasadadır.
+
+**20 Aralık (Pazar): canlı ortam**
+
+- [ ] GitHub › Actions › `canli-dagitim` › Run workflow: güncel `main`; Environment onayını verin. Platform panelinde Onaylar › "Kapatma talebi" sekmesi görünmeli (incelemeci sahibin "Hesabı sil" akışını denerse talep buraya düşer).
+- [ ] Demo işletmeyi tamamlayın (§ 5.1): işletme inceleme numarasıyla OMVILA İşletme'ye girin, Bugün'deki kurulum adımlarını bitirin (rezervasyon bağlantısını paylaşma adımı dahil; işletme `Onboarding`'den `Active`'e geçer). Uydurma adlarla 5–6 müşteri ve önümüzdeki iki haftaya dağılmış 8–10 randevu ekleyin; en az biri "Onay bekliyor" olsun. Gerçek kişi adı ve telefonu kullanmayın.
+- [ ] Müşteri inceleme numarasıyla OMVILA'ya bir kez girin, `https://r.omvila.com.tr/kuafor-defne` bağlantısını yapıştırıp salonu ekleyin, bir randevu talebi gönderin; işletme uygulamasında talebin geldiğini görün. Sonra müşteri uygulamasından çıkın (incelemeci kendisi girecek).
+
+**21 Aralık (Pazartesi): yapı**
+
+- [ ] Kanal tercihi (K3) PR'ı o gün birleşecekse bekleyin; birleşmeyecekse beklemeyin, ilk sürüm onsuz gider.
+- [ ] GitHub › Actions › `mobil-yayin-ios` › Run workflow: uygulama `ikisi`, ortam `canli`. İş bitince yapı numarası 100 + çalıştırma numarasıdır (iş günlüğünde "Yapı numarası: …, ortam: canli").
+- [ ] Yapı TestFlight'ta "Hazır" olunca iPhone'a kurun: açılışta API'ye bağlanma, iki inceleme numarasıyla giriş, işletmede Menü › Hesap › Hesabı sil ekranının açılması (göndermeden geri dönün), müşteri iptalinin işletmeye push olarak gelmesi.
+
+**21–22 Aralık: App Store Connect** (her uygulama için)
+
+- [ ] Uygulama Bilgileri: alt başlık (§ 3.1 / § 3.2), birincil ve ikincil kategori (§ 3.4), içerik hakları "üçüncü taraf içerik yok", yaş derecelendirmesi anketi (§ 3.4 cevapları), gizlilik politikası URL'si `https://omvila.com.tr/yasal/kvkk/`.
+- [ ] Fiyat ve Bulunabilirlik: Ücretsiz; ülkeler yalnız Türkiye.
+- [ ] Uygulama Gizliliği: § 4.1 tablosu (izleme yok, her tür "kullanıcıya bağlı", amaç "Uygulama İşlevselliği"); Yayınla.
+- [ ] Sürüm 1.0.0 sayfası: tanıtım metni, açıklama, anahtar kelimeler (§ 3), destek URL'si `https://omvila.com.tr/yasal/iletisim/`, pazarlama URL'si `https://omvila.com.tr`, telif hakkı satırı "2026 " + satıcı adı, 6,9 inç ekran görüntüleri (§ 6.1'deki üç PNG, sırayla).
+- [ ] Yapı: 21 Aralık'ta yüklenen yapıyı seçin. Şifreleme sorusu çıkmaz (`ITSAppUsesNonExemptEncryption = false`).
+- [ ] Uygulama İncelemesi Bilgileri: "Oturum açma gerekli" işaretli; kullanıcı adı alanına uygulamanın inceleme numarası (müşteride müşteri, işletmede sahip numarası; `0` ile değil `5…` diye 10 hane), parola alanına inceleme kodu; Notlar'a § 5.2'deki İngilizce metin (`< >` değerleri doldurulmuş); iletişim bilgisi sizin ad, telefon ve e-postanız.
+- [ ] Sürüm yayını: "Bu sürümü elle yayınla".
+
+**22 Aralık (en geç 23 Aralık): gönderim**
+
+- [ ] Her iki uygulamada "İncelemeye Ekle" › "İncelemeye Gönder". Durum "İncelemeyi Bekliyor" olmalı.
+- [ ] İnceleme sürerken `AUTH_OTP_REVIEW_*` değerlerine ve demo işletmeye dokunmayın; Apple'ın mesajlarını App Store Connect › Uygulama İncelemesi'nden izleyin. Ret gelirse metni olduğu gibi depoya (bu belgenin § 8'ine) taşıyın.
+
+**Onaydan sonra**
+
+- [ ] "Bu sürümü yayınla" (26 Aralık açılışıyla birlikte veya önce).
+- [ ] İnceleme girişini kapatın: `production.env`'de `AUTH_OTP_REVIEW_PHONES` ve `AUTH_OTP_REVIEW_CODE` boşaltılır, API yeniden başlatılır (§ 5.1). Sonraki sürüm gönderiminde yeniden açılır.
 
 ## 3. Mağaza metinleri
 
@@ -239,6 +268,7 @@ Toplanan türler (hepsi "toplanıyor", "isteğe bağlı değil" yalnız telefon 
 - Değişkenler boşken mekanizma kapalıdır. Yarım ayar veya zayıf kod (`111111`, `123456`) açılışı durdurur.
 - Numaralar gerçek bir kişiye ait olmamalıdır (ör. hiç tahsis edilmemiş bir blok).
 - İnceleme numarası canlıda ayrı bir demo işletmeye ("Kuaför Defne", sahibi uydurma "Defne Kaya") bağlıdır; ürün sahibi işletme numarasıyla OMVILA İşletme'den kaydolup işletmeyi kurar. İçinde uydurma müşteriler, hizmetler ve randevular vardır, gerçek kişi yoktur. Müşteri incelemecisi bu işletmenin `r.omvila.com.tr/{slug}` bağlantısıyla salonu ekler ve randevu alır.
+- Canlıdaki durum (19 Aralık 2026): değişkenler dolu (17 Aralık'tan beri). İşletme numarası "Kuaför Defne"nin (`kuafor-defne`) sahibi; işletme `Onboarding`'de, aboneliği deneme sürümünde, 18 hizmet ve 4 randevu var. Müşteri numarasıyla henüz giriş yapılmadı. Kurulumun bitirilmesi ve örnek randevular § 2.2'de.
 - Kod sızarsa erişilen tek veri bu demo işletmedir; değişkenler boşaltılıp API yeniden başlatılınca kapanır. İnceleme bitince kapatılır, her sürüm gönderiminde yeniden açılır.
 
 ### 5.2 Notlar (App Store "Notlar", Play "Uygulama erişimi" talimatı)
@@ -262,7 +292,8 @@ Payments: the app does not take any payment. Some salons ask for a deposit, whic
 bank transfer directly to the salon (a real-world service, guideline 3.1.3(e)); the app only shows the
 salon's bank details and lets the customer tell the salon the transfer was made.
 
-Account deletion: Profil > Hesabı sil.
+Account deletion: Profil > İzinlerim (KVKK) > "Hesabımı ve verilerimi sil" (confirmed with a one-time code;
+the review code works here too).
 Camera is used only to scan the salon's QR code. Calendar access is used only to add an appointment to the
 user's calendar.
 Contacts: the app does not read contacts. "Add to calendar" opens Apple's standard event editor
@@ -286,7 +317,7 @@ took in person (cash, the salon's own card terminal, bank transfer).
 In-app purchases: none. The app sells nothing: SMS credits and the OMVILA subscription are managed only in
 the salon's web panel. The app shows the credit balance, plan, subscription status and invoices as
 information only, and has no button or link that leads to an external payment method.
-Account deletion: Menü > Hesabı sil (confirmed with a one-time code). For staff accounts the account is
+Account deletion: Menü > Hesap > Hesabı sil (confirmed with a one-time code). For staff accounts the account is
 deleted at once: access to the salon ends, sign-in data is erased and all sessions close. The demo account
 is a business owner: for owners the same screen sends a request to close the business, which our team
 processes, because the subscription and the salon's customer and transaction records are involved.
@@ -376,7 +407,7 @@ Play yüklemesi `r0adkll/upload-google-play` eylemiyle yapılır. Üretim kanal�
 
 | # | Konu | Neden önemli | Öneri |
 |---|---|---|---|
-| R1 | **OMVILA İşletme'de hesap silme** | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de ister | Yön ürün sahibince onaylandı (17 Aralık 2026): Menü › Hesap › "Hesabı sil", doğrulama koduyla; personelde silme, sahipte işletmeyi kapatma talebi. Uygulanıyor (T-179): personel `manageDeleteAccount`; sahip `manageRequestBrandClosure`. Sahip talebinin platform tarafı (onay kuyruğunda "Kapatma talebi", onaylanınca abonelik iptali) de ürün sahibince onaylandı (17 Aralık 2026). Tasarım `design/ekranlar/isletme-uygulamasi/HesapSil*`, `IsletmeKapat*`. Platform panelinde onay kuyruğunun "Kapatma talebi" sekmesi yapıldı (18 Aralık 2026; `design/ekranlar/platform-paneli/POnayKapatma*`): yalnız Yönetici rolü görür, "Kapatmayı onayla" onay penceresiyle, "Reddet" zorunlu nedenle |
+| R1 | ~~OMVILA İşletme'de hesap silme~~ **Kapandı (19 Aralık 2026)** | Apple 5.1.1(v): hesap açılabilen uygulama, hesabı uygulamadan silme yolu sunmalı. Play de ister | Yön ürün sahibince onaylandı (17 Aralık 2026): Menü › Hesap › "Hesabı sil", doğrulama koduyla; personelde silme, sahipte işletmeyi kapatma talebi. Uygulanıyor (T-179): personel `manageDeleteAccount`; sahip `manageRequestBrandClosure`. Sahip talebinin platform tarafı (onay kuyruğunda "Kapatma talebi", onaylanınca abonelik iptali) de ürün sahibince onaylandı (17 Aralık 2026). Tasarım `design/ekranlar/isletme-uygulamasi/HesapSil*`, `IsletmeKapat*`. Platform panelinde onay kuyruğunun "Kapatma talebi" sekmesi yapıldı (18 Aralık 2026; `design/ekranlar/platform-paneli/POnayKapatma*`): yalnız Yönetici rolü görür, "Kapatmayı onayla" onay penceresiyle, "Reddet" zorunlu nedenle. Uçtan uca doğrulama (19 Aralık): API `ManageAccountDeletionTests`, `BrandClosureTests`; uygulama `account_deletion_test.dart` (personel silme, hatalı kod, sahip talebi, bekleyen talep, süre okunamazsa) ve beş ekranın golden'ı geçiyor; tasarım karşılaştırması [dilim-10-tasarim-karsilastirma.md](../dilimler/dilim-10-tasarim-karsilastirma.md) § D2. Canlıda platform sekmesi için dağıtım gerekir (§ 1) |
 | R2 | **İşletme uygulamasında kontör alma ve abonelik havalesi** (Kontör al, Havale bildir). **Karar verildi (17 Aralık 2026), uygulandı** | Apple 3.1.1: uygulamada kullanılan dijital hizmetin satın alınması uygulama içi satın almayla olmalı; dışarıdaki ödeme yoluna yönlendiren buton reddedilebilir. Play ödeme politikası benzer | Ürün sahibi öneriyi onayladı ([KARAR-GUNLUGU](../urun/KARAR-GUNLUGU.md)). İşletme'de "Kontör al", "Havaleyi bildir", OMVILA havale bilgisi ve ödemeye çağıran metin kaldırıldı; kontör bakiyesi, plan, abonelik durumu ve faturalar yalnız bilgi olarak kalır, yerine bağlantısız "Kontör ve abonelik salon panelinden yönetilir." yazar. Mağaza ve APK derlemesi ayrı değil, davranış her derlemede aynı. İşletme'ye de giden `owner.payment_notice_not_found` push metni "Ayrıntı e-postanızda." olarak nötrleştirildi; işletme push'larında ödeme çağrısı olmadığını `PushTemplatesTests` denetler. Menü › Salon paneli alt sayfası (Paneli aç) ödeme için değil, webde kalan işler (S-31) içindir |
 | R3 | **Play hesap silme web bağlantısı** | Play, hesap açılabilen uygulamalar için uygulama dışından da erişilebilen bir silme sayfası ister | Yapıldı (17 Aralık 2026): tanıtım sitesinde `omvila.com.tr/yasal/hesap-silme/` (HesapSilme.png): iki uygulamada silme adımları, `info@omvila.com.tr` ile başvuru (telefon numarasıyla doğrulama), silinen ve saklanan veriler. Sayfa robots.txt'de kapalı ama erişilebilir. Açılış `omvila.com.tr`'yi Yakında'dan siteye çevirmeden Play formuna girilmez; hukuk teyidi H-08. İşletme akışı R1'le değişirse metin de değişir |
 | R4 | **İşletme uygulamasında gizlilik politikası bağlantısı yok** | Apple 5.1.1(i): gizlilik politikası uygulama içinden de erişilebilir olmalı | Çözüldü: Menü › Ayarlar › Yasal'da "Aydınlatma metni" satırı `PRIVACY_NOTICE_URL` adresini dış tarayıcıda açar (değer yoksa gizli); betik işletme derlemelerine de verir. Tasarım: Ayarlar, AyarlarKoyu |
