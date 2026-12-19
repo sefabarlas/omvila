@@ -225,6 +225,143 @@ void main() {
       expect(h.api.to('GET', listPath), hasLength(2));
     });
 
+    Future<Harness> openAdd(
+      WidgetTester tester, {
+      void Function(FakeApi api)? setup,
+    }) async {
+      final h = await open(
+        tester,
+        setup: (api) {
+          api
+            ..reply('GET', '/api/v1/manage/services', servicesJson())
+            ..reply('GET', '/api/v1/manage/staff', staffJson())
+            ..reply('GET', '/api/v1/manage/customers', customersJson());
+          setup?.call(api);
+        },
+      );
+      await tester.tap(find.byTooltip('Listeye ekle'));
+      await tester.pumpAndSettle();
+      return h;
+    }
+
+    Future<void> fillNewCustomer(WidgetTester tester) async {
+      await tester.tap(find.text('Yeni müşteri ekle'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Ad soyad'),
+        'Seda Aksoy',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Cep telefonu'),
+        '0532 901 44 18',
+      );
+      await tester.tap(find.text('Seçin'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Keratin'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('yeni müşteri: ad ve telefon newCustomer olarak gider', (
+      tester,
+    ) async {
+      final h = await openAdd(
+        tester,
+        setup: (api) => api.reply(
+          'POST',
+          listPath,
+          (waitlistJson()['items']! as List).last,
+        ),
+      );
+      final button = find.widgetWithText(OmvilaButon, 'Listeye ekle');
+      await tester.tap(find.text('Yeni müşteri ekle'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Müşteri kartı kayıtla birlikte açılır.'),
+        findsOneWidget,
+      );
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Ad soyad'),
+        'Seda Aksoy',
+      );
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Cep telefonu'),
+        '0532 901',
+      );
+      await tester.tap(find.text('Seçin'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Keratin'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<OmvilaButon>(button).onPressed, isNull);
+
+      await tester.enterText(
+        find.widgetWithText(TextField, 'Cep telefonu'),
+        '0532 901 44 18',
+      );
+      await tester.pump();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final post = h.api.to('POST', listPath).single;
+      final body = post.body! as Map;
+      expect(body.containsKey('brandCustomerId'), isFalse);
+      expect(body['newCustomer'], {
+        'fullName': 'Seda Aksoy',
+        'phone': '+905329014418',
+      });
+      expect(find.text('Seda Aksoy listeye eklendi.'), findsOneWidget);
+    });
+
+    testWidgets('Kayıtlı müşteri ara aramaya döner', (tester) async {
+      await openAdd(tester);
+      await tester.tap(find.text('Yeni müşteri ekle'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Kayıtlı müşteri ara'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ad veya telefonla arayın'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Ad soyad'), findsNothing);
+    });
+
+    testWidgets('numara kayıtlıysa kayıtlı müşteri seçilir, yeni anahtar', (
+      tester,
+    ) async {
+      const existingId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5b13';
+      final h = await openAdd(
+        tester,
+        setup: (api) => api
+          ..reply(
+            'GET',
+            '/api/v1/manage/customers/$existingId',
+            (customersJson()['items']! as List).single,
+          )
+          ..on(
+            'POST',
+            listPath,
+            (r) => (r.body! as Map).containsKey('newCustomer')
+                ? const FakeResponse(409, {
+                    'code': 'phone_already_exists',
+                    'meta': {'brandCustomerId': existingId},
+                  })
+                : FakeResponse(200, (waitlistJson()['items']! as List).last),
+          ),
+      );
+      await fillNewCustomer(tester);
+      final button = find.widgetWithText(OmvilaButon, 'Listeye ekle');
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Bu numara kayıtlı'), findsOneWidget);
+      expect(find.text('Derya Şahin'), findsOneWidget);
+
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      final posts = h.api.to('POST', listPath);
+      expect(posts, hasLength(2));
+      expect((posts.last.body! as Map)['brandCustomerId'], existingId);
+      expect(
+        posts.last.header('Idempotency-Key'),
+        isNot(posts.first.header('Idempotency-Key')),
+      );
+      expect(find.text('Derya Şahin listeye eklendi.'), findsOneWidget);
+    });
+
     test('hafta içi günler iki haftayla sınırlı', () {
       final dates = waitlistDates({WaitlistDays.weekdays}, '2026-11-25');
       expect(dates, hasLength(10));
