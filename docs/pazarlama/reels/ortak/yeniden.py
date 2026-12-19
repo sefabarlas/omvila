@@ -7,7 +7,8 @@ aynı ayar; yeni seslendirme gerekmez). Çıktı <ad>-deneyin/ klasörüdür (gi
 
 Kullanım: python3 docs/pazarlama/reels/ortak/yeniden.py <ad>
           node docs/pazarlama/reels/ortak/kaydet.mjs <ad>-deneyin <süre>
-Önce asıl klasörde ses.mp3 ve (varsa) efekt.wav bulunmalı (efekt.py ile).
+Önce asıl klasörde ses.mp3 ve (varsa) efekt.wav bulunmalı (efekt.py ile). Seslendirmesiz videoda (KES değeri None)
+yalnız yazı değişir, efekt.wav olduğu gibi kalır.
 """
 import re
 import shutil
@@ -25,6 +26,7 @@ KES = {
     'telefondan': 10.93,
     'hatirlatma': 11.71,
     'tekrar-randevu': 10.05,
+    'daginik-gun': None,  # seslendirme yok (yalnız efekt): yalnız yazı değişir
 }
 # onay/ses.mp3'te "Omvila. On dört gün ücretsiz deneyin."in başı (önündeki sessizliğin sonuna 0,15 sn kala) ve sonu.
 KAPANIS = ('onay', 11.62, 14.37)
@@ -44,6 +46,10 @@ def main(ad: str) -> None:
     (hedef / 'video.html').write_text(html, encoding='utf-8')
     if (kaynak / 'efekt.wav').exists():  # kapora gibi eski videolarda efekt yok
         shutil.copy(kaynak / 'efekt.wav', hedef / 'efekt.wav')
+
+    if KES[ad] is None:
+        print(hedef)
+        return
 
     k_ad, k_bas, k_son = KAPANIS
     subprocess.run([

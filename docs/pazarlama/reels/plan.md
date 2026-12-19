@@ -594,7 +594,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 30 Ocak Cumartesi | `sablon-ekibimiz` (taslak hazır) | Şablon | "Ekibimizle tanışın": fotoğraf ve unvan alanları boş |
 | 31 Ocak Pazar | `tekrar-randevu` (taslak hazır) | Yeniden | `tekrar-randevu-deneyin`, 13,6 sn |
 | 1 Şubat Pazartesi | `bilgi-hediye-ceki` (taslak hazır) | Bilgi | Sevgililer Günü'ne iki hafta: salonda hediye çeki nasıl satılır (geçerlilik, iade ve süresi dolan bakiye anılmaz, H-06) |
-| 2 Şubat Salı | `daginik-gun` | Yeniden | |
+| 2 Şubat Salı | `daginik-gun` (taslak hazır) | Yeniden | `daginik-gun-deneyin`, 11 sn; seslendirme yok, yalnız yazı değişir |
 | 3 Şubat Çarşamba | `iki-ayse` (aday) | Tanıdık an | "Ayşe Hanım geldi." Hangi Ayşe? Aynı gün iki Ayşe, defterde soyadı yok |
 | 4 Şubat Perşembe | `soru-personel` (aday) | Soru-cevap | "Personel müşterilerin numarasını görür mü?" Personel rolünde numara maskelidir |
 | 5 Şubat Cuma | `ozel-gun` (aday) | Ürün | Kapalı gün ve özel saat: o gün online randevuya kapanır (`OzelGunEkle`, `OzelGunEkleOzelSaat`) |
@@ -919,6 +919,15 @@ Her ay gelen müşteriniz bu ay uğramadıysa OMVILA bunu fark eder. Her müşte
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #salonyönetimi #müşteritakibi #randevu #kuaför #berber #güzelliksalonu #omvila
+```
+
+**daginik-gun, yeniden** (2 Şubat)
+```
+Defterde bir saat, mesajda bir soru, cevapsız aramalarda bir randevu; sonunda aynı saate iki kişi. OMVILA'da hepsi tek takvimde ve dolu saate ikinci randevu verilmez.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#randevu #randevutakvimi #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
