@@ -21,6 +21,7 @@ REELS = Path(__file__).resolve().parent.parent
 KES = {
     'bekleme': 10.47,
     'gece-randevu': 9.66,
+    'telefondan': 10.93,
 }
 # onay/ses.mp3'te "Omvila. On dört gün ücretsiz deneyin."in başı (önündeki sessizliğin sonuna 0,15 sn kala) ve sonu.
 KAPANIS = ('onay', 11.62, 14.37)

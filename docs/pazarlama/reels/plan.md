@@ -573,7 +573,7 @@ Anılmayacaklar (§ 1 sınırlarına ek): değerlendirme daveti yalnız uygulama
 | 23 Ocak Cumartesi | `sablon-kapali` (taslak hazır) | Şablon | "Bu tarihlerde kapalıyız": kapalı günler, açılış ve mesajlara dönüş satırı boş, bağlantı çıkartması yeri. Gönderi `01`–`03`, hikâye önce `05`, sonra `04` |
 | 24 Ocak Pazar | `bekleme` (taslak hazır) | Yeniden | `bekleme-deneyin`, 13,8 sn; İstatistik değerlendirmesi bugün |
 | 25 Ocak Pazartesi | `bilgi-tekrar-gelen` (taslak hazır) | Bilgi | Düzenli müşteriyi kaybetmemek: olağan aralığı bilmek, aramak, bir sonraki randevuyu kapıda vermek (mesaj gönderimi önerilmez) |
-| 26 Ocak Salı | `telefondan` | Yeniden | |
+| 26 Ocak Salı | `telefondan` (taslak hazır) | Yeniden | `telefondan-deneyin`, 14,2 sn; kurulum ekranı #605'teki omvila.com.tr görüntüsüyle işlenir |
 | 27 Ocak Çarşamba | `kapali-gun` (aday) | Tanıdık an | Pazartesi, salon kapalı; telefon gün boyu çalar |
 | 28 Ocak Perşembe | `soru-veri` (aday) | Soru-cevap | "Müşteri listem kimde kalır?" Sizde; CSV ile dışa aktarılır, OMVILA başka markaya göstermez |
 | 29 Ocak Cuma | `personel` (aday) | Ürün | Personel kendi takvimini görür, yetkileri siz verirsiniz, müşteri numarası personelde maskelidir (`PersonelYetkileri`, `PersonelRol`) |
@@ -856,6 +856,15 @@ Saat gece 23:30, salon kapalı, telefonunuz sessizde. Müşteriniz bağlantını
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #beklemelistesi #randevu #onlinerandevu #salonyönetimi #kuaför #berber #güzelliksalonu #omvila
+```
+
+**telefondan, yeniden** (26 Ocak)
+```
+Salonda bilgisayar olmasa da olur. Telefon numaranızla kaydolur; saatleri, hizmetleri ve ekibinizi telefondan kurarsınız. Kasa, paket ve stok da cebinizde.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#salonyönetimi #salonuygulaması #randevu #onlinerandevu #kuaför #berber #güzelliksalonu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
