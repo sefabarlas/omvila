@@ -56,7 +56,7 @@ export function useRemote<R, T>(request: R | null, load: (request: R) => Promise
     setVersion((value) => value + 1);
   }, [cache, key]);
 
-  const current = settled !== null && settled.key === key ? settled : null;
+  const current = settled?.key === key ? settled : null;
   return {
     data: current?.data,
     error: current?.error,

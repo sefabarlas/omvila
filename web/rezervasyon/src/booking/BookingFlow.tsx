@@ -203,13 +203,12 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
 
   // Kataloğa göre düzeltilmiş seçim; bellekteki adımlar (kod, onay, başarı) durumları yoksa geri çekilir.
   let selection = raw;
-  const waitlistDay = waitlist !== null && waitlist.date === raw.date && raw.time === null;
+  const waitlistDay = waitlist?.date === raw.date && raw.time === null;
   if (catalog && raw.step !== 'branch' && raw.step !== 'done' && raw.step !== 'waitlisted') {
     selection = reconcile(raw, catalog, waitlistDay);
   }
   // Bekleme listesi kipi: dolu gün için form gönderildi, saat seçilmedi (bilgiler → kod → katılım).
-  const waitlistMode =
-    waitlist !== null && waitlist.date === selection.date && selection.time === null;
+  const waitlistMode = waitlist?.date === selection.date && selection.time === null;
   if (
     ['details', 'code', 'confirm'].includes(selection.step) &&
     selection.time === null &&
