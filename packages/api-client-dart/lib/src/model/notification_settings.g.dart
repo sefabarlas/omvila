@@ -15,6 +15,8 @@ abstract class _$NotificationSettingsCWProxy {
     bool weeklySummaryEmailEnabled,
   );
 
+  NotificationSettings whatsAppEnabled(bool whatsAppEnabled);
+
   NotificationSettings templates(List<NotificationTemplateSetting> templates);
 
   NotificationSettings version(String version);
@@ -31,6 +33,7 @@ abstract class _$NotificationSettingsCWProxy {
     Set<int> reminderOffsetsMinutes,
     bool reviewInviteEnabled,
     bool weeklySummaryEmailEnabled,
+    bool whatsAppEnabled,
     List<NotificationTemplateSetting> templates,
     String version,
   });
@@ -59,6 +62,10 @@ class _$NotificationSettingsCWProxyImpl
   ) => call(weeklySummaryEmailEnabled: weeklySummaryEmailEnabled);
 
   @override
+  NotificationSettings whatsAppEnabled(bool whatsAppEnabled) =>
+      call(whatsAppEnabled: whatsAppEnabled);
+
+  @override
   NotificationSettings templates(List<NotificationTemplateSetting> templates) =>
       call(templates: templates);
 
@@ -78,6 +85,7 @@ class _$NotificationSettingsCWProxyImpl
     Object? reminderOffsetsMinutes = const $CopyWithPlaceholder(),
     Object? reviewInviteEnabled = const $CopyWithPlaceholder(),
     Object? weeklySummaryEmailEnabled = const $CopyWithPlaceholder(),
+    Object? whatsAppEnabled = const $CopyWithPlaceholder(),
     Object? templates = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
@@ -100,6 +108,12 @@ class _$NotificationSettingsCWProxyImpl
           ? _value.weeklySummaryEmailEnabled
           // ignore: cast_nullable_to_non_nullable
           : weeklySummaryEmailEnabled as bool,
+      whatsAppEnabled:
+          whatsAppEnabled == const $CopyWithPlaceholder() ||
+              whatsAppEnabled == null
+          ? _value.whatsAppEnabled
+          // ignore: cast_nullable_to_non_nullable
+          : whatsAppEnabled as bool,
       templates: templates == const $CopyWithPlaceholder() || templates == null
           ? _value.templates
           // ignore: cast_nullable_to_non_nullable
@@ -133,6 +147,7 @@ NotificationSettings _$NotificationSettingsFromJson(
       'reminderOffsetsMinutes',
       'reviewInviteEnabled',
       'weeklySummaryEmailEnabled',
+      'whatsAppEnabled',
       'templates',
       'version',
     ],
@@ -150,6 +165,7 @@ NotificationSettings _$NotificationSettingsFromJson(
       'weeklySummaryEmailEnabled',
       (v) => v as bool,
     ),
+    whatsAppEnabled: $checkedConvert('whatsAppEnabled', (v) => v as bool),
     templates: $checkedConvert(
       'templates',
       (v) => (v as List<dynamic>)
@@ -170,6 +186,7 @@ Map<String, dynamic> _$NotificationSettingsToJson(
   'reminderOffsetsMinutes': instance.reminderOffsetsMinutes.toList(),
   'reviewInviteEnabled': instance.reviewInviteEnabled,
   'weeklySummaryEmailEnabled': instance.weeklySummaryEmailEnabled,
+  'whatsAppEnabled': instance.whatsAppEnabled,
   'templates': instance.templates.map((e) => e.toJson()).toList(),
   'version': instance.version,
 };

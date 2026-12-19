@@ -29,6 +29,8 @@ class NotificationSettingsUpdate {
 
      this.weeklySummaryEmailEnabled,
 
+     this.whatsAppEnabled,
+
      this.templates,
   });
 
@@ -71,6 +73,19 @@ class NotificationSettingsUpdate {
 
 
 
+      /// \"Müşteri mesajlarını WhatsApp ile gönder\"; gönderilmezse değişmez. SMS kapalıyken false 400 validation_failed, errors.whatsAppEnabled = [unavailable] (mesaj gönderecek kanal kalmaz) 
+  @JsonKey(
+    
+    name: r'whatsAppEnabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? whatsAppEnabled;
+
+
+
       /// Değiştirilen şablonlar; gönderilmeyen şablon olduğu gibi kalır
   @JsonKey(
     
@@ -91,6 +106,7 @@ class NotificationSettingsUpdate {
       other.reminderOffsetsMinutes == reminderOffsetsMinutes &&
       other.reviewInviteEnabled == reviewInviteEnabled &&
       other.weeklySummaryEmailEnabled == weeklySummaryEmailEnabled &&
+      other.whatsAppEnabled == whatsAppEnabled &&
       other.templates == templates;
 
     @override
@@ -98,6 +114,7 @@ class NotificationSettingsUpdate {
         reminderOffsetsMinutes.hashCode +
         reviewInviteEnabled.hashCode +
         weeklySummaryEmailEnabled.hashCode +
+        whatsAppEnabled.hashCode +
         templates.hashCode;
 
   factory NotificationSettingsUpdate.fromJson(Map<String, dynamic> json) => _$NotificationSettingsUpdateFromJson(json);

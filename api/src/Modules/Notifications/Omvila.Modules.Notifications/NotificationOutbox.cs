@@ -9,6 +9,7 @@ using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Domain;
 using Omvila.Modules.Notifications.Infrastructure;
 using Omvila.Modules.Notifications.Templates;
+using Omvila.Modules.Tenancy.Contracts;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Notifications;
@@ -19,7 +20,8 @@ internal sealed class NotificationOutbox(
     IIdGenerator ids,
     IOptions<WhatsAppOptions> whatsApp,
     IOptions<SmsOptions> sms,
-    IMessageChannelPreferences channelPreferences) : INotificationOutbox
+    IMessageChannelPreferences channelPreferences,
+    ITenantQueries tenants) : INotificationOutbox
 {
     public async Task EnqueueSmsAsync(SmsNotification notification, CancellationToken ct)
     {
@@ -115,13 +117,15 @@ internal sealed class NotificationOutbox(
     // Kural: bildirimler.md § Kanal planı — push metni olan müşteri mesajı push ile başlar; giriş kodu ve kapora mesajları
     // (deposit.*: IBAN ve tutar içerir, V3) push'suz gider.
     /// <summary>
-    /// Müşteri SMS'i seçtiyse WhatsApp denenmez (KARAR-GUNLUGU K3): istekteki seçim (doğrulama kodu) veya salon mesajında markadaki
-    /// son kanal tercihi. SMS kapalıyken tercih yok sayılır: WhatsApp tek kanaldır.
+    /// Müşteri SMS'i seçtiyse veya salon WhatsApp anahtarını kapattıysa WhatsApp denenmez (KARAR-GUNLUGU K3 ve ek): istekteki seçim
+    /// (doğrulama kodu), salon mesajında markanın anahtarı ve markadaki son kanal tercihi. SMS kapalıyken ikisi de yok sayılır: WhatsApp
+    /// tek kanaldır.
     /// </summary>
     private async Task<bool> PrefersSmsAsync(SmsNotification notification, string phoneE164, CancellationToken ct) =>
         sms.Value.IsEnabled
         && (notification.PreferSms
-            || (notification.BrandId is { } brandId && await channelPreferences.PrefersSmsAsync(brandId, phoneE164, ct)));
+            || (notification.BrandId is { } brandId
+                && (!await tenants.AllowsCustomerWhatsAppAsync(brandId, ct) || await channelPreferences.PrefersSmsAsync(brandId, phoneE164, ct))));
 
     private static Guid? PushCustomer(SmsNotification notification) =>
         notification.CustomerId is { } customerId

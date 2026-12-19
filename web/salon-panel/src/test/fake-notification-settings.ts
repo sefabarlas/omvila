@@ -15,6 +15,7 @@ export function notificationSettingsFixture() {
     reminderOffsetsMinutes: [1440, 120],
     reviewInviteEnabled: true,
     weeklySummaryEmailEnabled: true,
+    whatsAppEnabled: true,
     templates: [
       {
         eventCode: 'appointment.confirmed',

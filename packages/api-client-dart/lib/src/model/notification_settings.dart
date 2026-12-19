@@ -29,6 +29,8 @@ class NotificationSettings {
 
     required  this.weeklySummaryEmailEnabled,
 
+    required  this.whatsAppEnabled,
+
     required  this.templates,
 
     required  this.version,
@@ -73,6 +75,19 @@ class NotificationSettings {
 
 
 
+      /// \"Müşteri mesajlarını WhatsApp ile gönder\" (H-07 K3). Varsayılan açık. Kapalıysa ve SMS açıksa markanın müşteriye giden bütün mesajları (rezervasyon doğrulama kodu dahil) WhatsApp denenmeden SMS ile gider. Panel anahtarı yalnız platformda WhatsApp ve SMS ikisi de açıkken gösterir (ManageSession.messageChannels platform değerini değil markanın etkin değerini taşıdığından ayarın kendisi buradan okunur) 
+  @JsonKey(
+    
+    name: r'whatsAppEnabled',
+    required: true,
+    includeIfNull: false,
+  )
+
+
+  final bool whatsAppEnabled;
+
+
+
       /// Salonun ezebildiği SMS şablonları
   @JsonKey(
     
@@ -106,6 +121,7 @@ class NotificationSettings {
       other.reminderOffsetsMinutes == reminderOffsetsMinutes &&
       other.reviewInviteEnabled == reviewInviteEnabled &&
       other.weeklySummaryEmailEnabled == weeklySummaryEmailEnabled &&
+      other.whatsAppEnabled == whatsAppEnabled &&
       other.templates == templates &&
       other.version == version;
 
@@ -114,6 +130,7 @@ class NotificationSettings {
         reminderOffsetsMinutes.hashCode +
         reviewInviteEnabled.hashCode +
         weeklySummaryEmailEnabled.hashCode +
+        whatsAppEnabled.hashCode +
         templates.hashCode +
         version.hashCode;
 

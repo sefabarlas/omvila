@@ -21,6 +21,13 @@ public sealed class MessageChannels(IOptions<WhatsAppOptions> whatsApp, IOptions
     [JsonIgnore]
     public string CodeChannel => WhatsAppEnabled ? "WhatsApp" : "Sms";
 
+    /// <summary>
+    /// Markanın etkin kanalları (H-07 K3): anahtar kapalıysa ve SMS açıksa WhatsApp yok. SMS kapalıyken anahtar yok sayılır
+    /// (kapatılamaz; WhatsApp tek kanaldır).
+    /// </summary>
+    /// <param name="brandAllowsWhatsApp">Markanın "Müşteri mesajlarını WhatsApp ile gönder" anahtarı.</param>
+    public BrandMessageChannels ForBrand(bool brandAllowsWhatsApp) => new(WhatsAppEnabled && (brandAllowsWhatsApp || !SmsEnabled), SmsEnabled);
+
     /// <summary>Kod WhatsApp'tan gönderilemezse SMS denenir.</summary>
     [JsonIgnore]
     public bool CodeSmsFallback => WhatsAppEnabled && SmsEnabled;

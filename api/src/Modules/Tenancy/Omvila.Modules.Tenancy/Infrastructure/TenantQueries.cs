@@ -76,6 +76,9 @@ internal sealed class TenantQueries(TenancyDbContext db) : ITenantQueries
     public async Task<int?> GetTransactionRetentionYearsAsync(Guid brandId, CancellationToken ct) =>
         await db.BrandSettings.AsNoTracking().Where(s => s.BrandId == brandId).Select(s => (int?)s.TransactionRetentionYears).SingleOrDefaultAsync(ct);
 
+    public async Task<bool> AllowsCustomerWhatsAppAsync(Guid brandId, CancellationToken ct) =>
+        await db.BrandSettings.AsNoTracking().Where(s => s.BrandId == brandId).Select(s => (bool?)s.CustomerWhatsAppEnabled).SingleOrDefaultAsync(ct) ?? true;
+
     public async Task<BrandNotificationSettings?> GetNotificationSettingsAsync(Guid brandId, CancellationToken ct)
     {
         var row = await db.BrandSettings.AsNoTracking()

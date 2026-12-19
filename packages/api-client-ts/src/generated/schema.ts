@@ -5187,7 +5187,9 @@ export interface components {
         MessageChannel: "WhatsApp" | "Sms";
         /**
          * @description Platformda açık mesaj kanalları (T-177). İstemci metinleri buna göre yazar: yalnız WhatsApp → "WhatsApp'tan"; ikisi de açık →
-         *     "WhatsApp'tan, ulaşmazsa SMS ile"; yalnız SMS → "SMS ile". SMS kapalıyken elle SMS ve davet SMS'i gösterilmez.
+         *     "WhatsApp'tan, ulaşmazsa SMS ile"; yalnız SMS → "SMS ile". SMS kapalıyken elle SMS ve davet SMS'i gösterilmez. Bir markaya bağlı
+         *     yanıtlarda (ManageSession, PublicBrand, PublicAppointment) whatsAppEnabled markanın "Müşteri mesajlarını WhatsApp ile gönder"
+         *     anahtarını da yansıtır (NotificationSettings.whatsAppEnabled; H-07 K3): anahtar kapalı ve SMS açıksa false.
          */
         MessageChannels: {
             /**
@@ -6934,6 +6936,13 @@ export interface components {
              *     Varsayılan açık. Diğer işletme e-postaları (abonelik, havale, kontör) kapatılamaz.
              */
             weeklySummaryEmailEnabled: boolean;
+            /**
+             * @description "Müşteri mesajlarını WhatsApp ile gönder" (H-07 K3). Varsayılan açık. Kapalıysa ve SMS açıksa markanın müşteriye giden bütün
+             *     mesajları (rezervasyon doğrulama kodu dahil) WhatsApp denenmeden SMS ile gider. Panel anahtarı yalnız platformda WhatsApp ve SMS
+             *     ikisi de açıkken gösterir (ManageSession.messageChannels platform değerini değil markanın etkin değerini taşıdığından ayarın
+             *     kendisi buradan okunur)
+             */
+            whatsAppEnabled: boolean;
             /** @description Salonun ezebildiği SMS şablonları */
             templates: components["schemas"]["NotificationTemplateSetting"][];
             version: components["schemas"]["Version"];
@@ -6952,6 +6961,11 @@ export interface components {
             reviewInviteEnabled: boolean;
             /** @description Haftalık özet e-postası açık mı; gönderilmezse değişmez */
             weeklySummaryEmailEnabled?: boolean;
+            /**
+             * @description "Müşteri mesajlarını WhatsApp ile gönder"; gönderilmezse değişmez. SMS kapalıyken false 400 validation_failed,
+             *     errors.whatsAppEnabled = [unavailable] (mesaj gönderecek kanal kalmaz)
+             */
+            whatsAppEnabled?: boolean;
             /** @description Değiştirilen şablonlar; gönderilmeyen şablon olduğu gibi kalır */
             templates?: {
                 eventCode: components["schemas"]["CustomerNotificationEvent"];
@@ -15544,6 +15558,7 @@ export interface operations {
                      *       ],
                      *       "reviewInviteEnabled": true,
                      *       "weeklySummaryEmailEnabled": true,
+                     *       "whatsAppEnabled": true,
                      *       "templates": [
                      *         {
                      *           "eventCode": "appointment.confirmed",

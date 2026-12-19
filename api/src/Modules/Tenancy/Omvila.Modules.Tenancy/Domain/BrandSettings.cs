@@ -47,6 +47,12 @@ internal sealed class BrandSettings
     /// <summary>"Haftalık özet e-postası" (owner.weekly_summary; varsayılan açık; T-145).</summary>
     public bool WeeklySummaryEmailEnabled { get; private set; } = true;
 
+    /// <summary>
+    /// "Müşteri mesajlarını WhatsApp ile gönder" (H-07 K3; varsayılan açık). Kapalıyken ve SMS açıkken markanın müşteri mesajları
+    /// WhatsApp denenmeden SMS ile gider; SMS kapalıyken kapatılamaz (uç denetler).
+    /// </summary>
+    public bool CustomerWhatsAppEnabled { get; private set; } = true;
+
     /// <summary>Aydınlatma metni seçimi: Standard (OMVILA metni) veya Custom (salonun metni).</summary>
     public string PrivacyNoticeMode { get; private set; } = PrivacySettingsRules.Standard;
 
@@ -93,12 +99,14 @@ internal sealed class BrandSettings
     /// Bildirim ayarları (sözleşme manageUpdateNotificationSettings; T-62 (4)): kanonik düzenleyici. Değerler bu satırda
     /// saklanır, BrandSettings yanıtındaki aynı alanlar aynı değeri yansıtır ve iki kaynağın sürümü (xmin) birlikte değişir.
     /// </summary>
-    public void ApplyNotificationSettings(IReadOnlyCollection<int> reminderOffsetsMinutes, bool reviewInviteEnabled, bool? weeklySummaryEmailEnabled = null)
+    public void ApplyNotificationSettings(
+        IReadOnlyCollection<int> reminderOffsetsMinutes, bool reviewInviteEnabled, bool? weeklySummaryEmailEnabled = null, bool? customerWhatsAppEnabled = null)
     {
         ArgumentNullException.ThrowIfNull(reminderOffsetsMinutes);
         ReminderOffsetsMinutes = [.. reminderOffsetsMinutes.Distinct().OrderDescending()];
         ReviewInviteEnabled = reviewInviteEnabled;
         WeeklySummaryEmailEnabled = weeklySummaryEmailEnabled ?? WeeklySummaryEmailEnabled;
+        CustomerWhatsAppEnabled = customerWhatsAppEnabled ?? CustomerWhatsAppEnabled;
     }
 
     /// <summary>
