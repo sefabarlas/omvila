@@ -71,6 +71,9 @@ public sealed class PlatformOptions
     /// <summary>OmvilaBankAccount ([OMVILA ŞİRKET UNVANI], [OMVILA IBAN]). Boşsa havale bilgisi null döner.</summary>
     public OmvilaBankAccountOptions OmvilaBankAccount { get; set; } = new();
 
+    /// <summary>Mobil sürüm kuralının varsayılanları, cihaz penceresi ve önbellek süresi (T-182).</summary>
+    public AppVersionOptions AppVersions { get; set; } = new();
+
     /// <summary>Yalnız geliştirme ve test: migrate sonrası eklenecek planlar (S-14: fiyatsız, sınırsız).</summary>
     public IList<PlanSeed> SeedPlans { get; } = [];
 
@@ -87,6 +90,7 @@ public sealed class PlatformOptions
         && !string.IsNullOrWhiteSpace(TrialPlanCode) && TrialCredits is null or > 0
         && VatRatePercent is null or (>= 0 and <= 100)
         && OmvilaBankAccount.IsEmptyOrValid()
+        && AppVersions.IsValid()
         && SeedPlans.All(p => !string.IsNullOrWhiteSpace(p.Code) && !string.IsNullOrWhiteSpace(p.Name))
         && SeedCreditPackages.All(p => !string.IsNullOrWhiteSpace(p.Code) && !string.IsNullOrWhiteSpace(p.Name) && p.Credits > 0);
 }

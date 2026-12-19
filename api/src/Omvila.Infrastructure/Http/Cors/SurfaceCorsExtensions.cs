@@ -14,7 +14,7 @@ public static class SurfaceCorsExtensions
     internal static readonly string[] AllowedHeaders =
     [
         "Authorization", "Content-Type", "Accept", "Accept-Language",
-        "If-Match", "Idempotency-Key", "X-Client-Type", "X-Client", "X-Requested-With",
+        "If-Match", "Idempotency-Key", "X-Client-Type", "X-Client", "X-Requested-With", "X-App-Version", "X-App-Platform",
     ];
 
     internal static readonly string[] AllowedMethods = ["GET", "POST", "PUT", "PATCH", "DELETE"];

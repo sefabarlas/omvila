@@ -14,4 +14,7 @@ public enum ErrorKind
 
     /// <summary>Geçici yoğunluk (503 try_again; ör. randevu kilidi zaman aşımı, musaitlik.md § Katman 2).</summary>
     Unavailable,
+
+    /// <summary>Mobil uygulama güncellenmeli (426 app_update_required; T-182).</summary>
+    UpgradeRequired,
 }

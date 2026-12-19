@@ -24,6 +24,65 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Omvila.Modules.Platform.Domain.AppVersionPolicy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("App")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("app");
+
+                    b.Property<string>("MinimumVersion")
+                        .IsRequired()
+                        .HasMaxLength(14)
+                        .HasColumnType("character varying(14)")
+                        .HasColumnName("minimum_version");
+
+                    b.Property<string>("Platform")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("platform");
+
+                    b.Property<string>("RecommendedVersion")
+                        .IsRequired()
+                        .HasMaxLength(14)
+                        .HasColumnType("character varying(14)")
+                        .HasColumnName("recommended_version");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("updated_by_user_id");
+
+                    b.Property<Instant?>("UpdatedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("updated_utc");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_app_version_policies");
+
+                    b.HasIndex("App", "Platform")
+                        .IsUnique()
+                        .HasDatabaseName("ix_app_version_policies_app_platform");
+
+                    b.ToTable("app_version_policies", "platform", t =>
+                        {
+                            t.HasCheckConstraint("ck_app_version_policies_app", "app IN ('Customer', 'Business')");
+
+                            t.HasCheckConstraint("ck_app_version_policies_platform", "platform IN ('iOS', 'Android')");
+                        });
+                });
+
             modelBuilder.Entity("Omvila.Modules.Platform.Domain.AuditLogEntry", b =>
                 {
                     b.Property<long>("Id")

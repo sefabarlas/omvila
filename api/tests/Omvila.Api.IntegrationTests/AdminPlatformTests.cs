@@ -111,7 +111,7 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         session.Body.GetProperty("user").GetProperty("fullName").GetString().ShouldBe("Ayşe Demir");
         session.Body.GetProperty("user").GetProperty("phoneMasked").GetString().ShouldBe("0555 *** ** 02");
         Strings(session.Body.GetProperty("permissions")).ShouldBe(
-            ["platform.brands.view", "platform.payments.match", "platform.sms-senders.decide", "platform.plans.view", "platform.audit.view"]);
+            ["platform.brands.view", "platform.payments.match", "platform.sms-senders.decide", "platform.plans.view", "platform.audit.view", "platform.app-versions.view"]);
         (await _api.ScalarAsync<string>("SELECT audience || ':' || client_type FROM identity.refresh_tokens WHERE audience = 'admin'")).ShouldBe("admin:Web");
         (await _api.ScalarAsync<string>("SELECT purpose FROM identity.otp_challenges ORDER BY created_utc DESC LIMIT 1")).ShouldBe("AdminLogin");
         (await _api.ScalarAsync<string>("SELECT action || ':' || entity_type || ':' || actor_type FROM platform.audit_logs WHERE entity_type = 'PlatformSession'"))

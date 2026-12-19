@@ -50,7 +50,7 @@ Backend modüler monolittir. Her modül kendi PostgreSQL şemasına (schema) sah
 | Reviews | `reviews` | Review, ReviewInvitation |
 | Notifications | `notifications` | NotificationOutbox, InAppNotification, NotificationTemplate, BrandSmsSender, CreditTransaction, NotificationPreference, Device |
 | Integrations | `integrations` | CalendarLink, AppointmentCalendarSync |
-| Platform | `platform` | Plan, CreditPackage, Subscription, SubscriptionInvoice, PaymentNotice, PlatformBankTransaction, AuditLog, LaunchNotification |
+| Platform | `platform` | Plan, CreditPackage, Subscription, SubscriptionInvoice, PaymentNotice, PlatformBankTransaction, AuditLog, LaunchNotification, AppVersionPolicy |
 
 Ortak altyapı tabloları (modül değil): `infra.job_runs` (zamanlanmış iş kayıtları), `infra.idempotency_keys`, `infra.outbox_events` (modüller arası olaylar).
 
@@ -688,6 +688,10 @@ Eşleştirme sonucu: abonelikte fatura `Paid` olur, durum `Active`'e döner; kon
 ### AuditLog
 `Id: bigint`, `ActorType` (`User`, `PlatformUser`, `Customer`, `System`), `ActorId?`, `BrandId?`, `Action` (`Create`, `Update`, `Delete`, `View`, `Approve`, `Match`, `Export`, `Anonymize`), `EntityType`, `EntityId?`, `Changes` (jsonb; telefon ve ad maskeli), `IpAddress?`, `UserAgent?`, `OccurredUtc`.
 Kurallar: platform kullanıcısının marka verisini her görüntülemesi `View` olarak yazılır. Kayıt değiştirilemez ve silinemez (yalnız `INSERT` izni). Saklama 2 yıl.
+
+### AppVersionPolicy (Uygulama sürüm kuralı, T-182)
+Platform verisi, marka yok: `App` (`Customer` = OMVILA, `Business` = OMVILA İşletme), `Platform` (`iOS`, `Android`), `MinimumVersion`, `RecommendedVersion` (`MAJOR.MINOR.PATCH`, karşılaştırma sayısal), `UpdatedByUserId?`, `UpdatedUtc?`, `xmin`. (`App`, `Platform`) tekil; satır panelde ilk kayıtta açılır, o zamana kadar değerler `Platform:AppVersions` varsayılanıdır (sureler-ve-ayarlar.md § Abonelik ve platform). Mağaza adresi yapılandırmadandır.
+Kurallar: önerilen en düşükten eski olamaz; en düşük yükselirken "mağazada herkese açık" onayı gerekir; her kayıt denetime yazılır (`Update`, `AppVersionPolicy`). `X-App-Version` en düşükten eski olan mobil istek 426 `app_update_required` alır (api-kurallari.md § Mobil sürüm denetimi). "Önerilenin altında" sayısı `Device.AppVersion` ve `Device.LastSeenUtc`'den türetilir, saklanmaz.
 
 ---
 
