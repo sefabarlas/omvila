@@ -47,7 +47,7 @@ export function qrModules(url: string): boolean[][] {
   return encode(url, { ecc: 'M', border: 0 }).data;
 }
 
-/** "https://randevu.omvila.com.tr/kuafor-defne" → "kuafor-defne-qr-kart.png" */
+/** "https://omvila.com.tr/kuafor-defne" → "kuafor-defne-qr-kart.png" */
 export function qrCardFileName(url: string): string {
   return `${bookingSlug(displayUrl(url))}-qr-kart.png`;
 }
