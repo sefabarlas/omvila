@@ -518,7 +518,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım 
 | `fiyat-ne` | Tanıdık an | Gün boyu "Fiyat ne?" mesajları; her biri ayrı cevap ister, iş yarıda kalır. Cevap gösterilmez, fiyat yazılmaz | 29 Aralık · taslak hazır |
 | `yilbasi` | Reels ve tekil görsel | Yeni yıl; vaat ve sayı yok, OMVILA imzası. Reels (9 sn): saat 23:59:57'den 00:00:00'a sayar, 31 Aralık yaprağı yırtılıp uçar, 1 Ocak çıkar, ışıltılar; "Yeni yılda takviminiz hep dolu olsun." Gece yarısından sonra Jingle Bells nakaratı çalar (1857 bestesi, kamu malı; çan ve kızak çıngırağıyla `efekt.py`'de sentez, lisans gerekmez). Seçilmeyen kendi melodimiz `efekt.py ozgun` ile üretilir. Aynı tasarım görsel olarak: akış (`01.png`, yedek) ve hikâye (`02.png`) | 31 Aralık · taslak hazır |
 | `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak · taslak hazır |
-| `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak |
+| `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak · taslak hazır |
 | `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerim": salonun kendi saatlerini yazıp paylaşacağı 9:16 şablon, köşede küçük OMVILA imzası | 6 Ocak |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
@@ -645,6 +645,7 @@ Meta reklamı (Instagram Reels ve akış), video `yayinda-uzun.mp4`, kapak `kapa
 | 2 | `yoldayim` | "Yoldayım, 5 dk" ile gerçek saat; bir gecikme günü kaydırır | Taslak (12,5 sn) |
 | 3 | `gece-mesaj` | 23:40, salon kapalı, mesajlar düşer; sabah aynı kişiler takvimde | Taslak (12,5 sn) |
 | 4 | `fiyat-ne` | Fön çekerken altı "Fiyat ne?" mesajı; her mesajda iş durur, fön üçte birde "Yarıda kaldı": "Her mesaj, yarım kalan bir iş." → "Fiyatlarınız bir yerde yazılı mı?" Fiyat ve cevap yok | Taslak (12,5 sn) |
+| 5 | `son-dakika` | 13:02, boya karıştırılmış, 14:00–16:00 Selin'e ayrılmış; "Çok özür dilerim, bugün gelemeyeceğim." Blok boşalır, "şu an" çizgisi boş iki saatin içinden geçer: "İki saat, boş kaldı." → "Boşalan saati kim duyacak?" Müşteri özür diler, küçümsenmez | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -682,6 +683,17 @@ Bugün kaç kez "fiyat ne?" diye soruldu? Yorumlara yazın.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #onlinerandevu #omvila
+```
+
+**son-dakika**
+```
+Boya karıştırıldı, koltuk hazır, saat 13:02. "Çok özür dilerim, bugün gelemeyeceğim." İki saat bir anda boşalır. Boşalan saati bekleyen biri varsa ona haber gitmeli; yoksa o iki saat öylece geçer.
+
+Siz son dakika iptalinden sonra boş saati nasıl dolduruyorsunuz? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #iptal #salonhayatı #omvila
 ```
 
 ### Bilgi (kaydırmalı)
