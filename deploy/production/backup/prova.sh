@@ -2,7 +2,8 @@
 # Aylık geri yükleme provası (docs/mimari/canli-ortam.md § 5). Canlı sunucuda, canlıdan yalıtılmış geçici kapsayıcılarda:
 #  1. Canlıda tablo satır sayıları ve hedef an alınır, WAL kapatılıp arşivlenir.
 #  2. Son tam yedek boş bir birime çekilir (backup-fetch), hedef ana PITR yapılır (ayrı ağ, port yok, arşiv kapalı).
-#  3. Satır sayıları karşılaştırılır; aynı api imajıyla migrate ("yeni migration yok") ve api /health/ready 200 denenir.
+#  3. Satır sayıları karşılaştırılır; aynı api imajıyla migrate ("yeni migration yok") ve api /health/ready 200 denenir;
+#     şifreli IBAN'lar canlının anahtarıyla çözülür (değer yazdırılmaz, yalnız sayı; sunucuda python3-cryptography).
 #  4. Süre yazılır, geçici kapsayıcı, birim ve dosyalar silinir.
 # Veri sunucudan çıkmaz (yurt dışı aktarım yok); WAL-G'nin mevcut anahtarı kullanılır. Prova api'si worker çalıştırmaz.
 # Fark: hedef andan sonraki milisaniyelerde yazılan kayıt (ör. infra.job_runs) kaynak sayımına girebilir; PITR doğrudur.
@@ -92,4 +93,25 @@ for _ in $(seq 40); do
 done
 echo "api /health/ready: $health"
 [ "$health" = healthy ] || exit 1
+# Şifreli IBAN geri yüklenen veritabanında canlının anahtarıyla çözülüyor mu (IbanProtector biçimi; değer yazdırılmaz).
+docker exec -u postgres omvila-prova-pg psql -At -F'|' -c "select brand_id, encode(iban_encrypted,'hex'), iban_last4 from tenancy.brand_bank_accounts" </dev/null > "$work/iban.txt"
+python3 - "$work/iban.txt" <<'PY'
+import base64, json, subprocess, sys, uuid
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+env = dict(e.split("=", 1) for e in json.loads(subprocess.check_output(["docker", "inspect", "omvila-production-api-1"]))[0]["Config"]["Env"])
+aes = AESGCM(base64.b64decode(env["Tenancy__IbanEncryptionKey"]))
+ok = total = 0
+for line in open(sys.argv[1]).read().split():
+    brand, hexdata, last4 = line.split("|")
+    total += 1
+    data = bytes.fromhex(hexdata)
+    try:
+        iban = aes.decrypt(data[1:13], data[29:] + data[13:29], uuid.UUID(brand).bytes_le).decode("ascii")
+        r = iban[4:] + iban[:4]
+        valid = data[0] == 1 and iban.startswith("TR") and len(iban) == 26 and int("".join(str(int(c, 36)) for c in r)) % 97 == 1
+        ok += valid and iban[-4:] == last4
+    except Exception:
+        pass
+print(f"IBAN çözme: {ok}/{total} kayıt çözüldü, sağlama ve son 4 hane tutuyor")
+PY
 echo "Prova tamam: toplam $(( $(date +%s) - start )) sn. Sonucu canli-ortam.md § 5 prova tablosuna yazın."
