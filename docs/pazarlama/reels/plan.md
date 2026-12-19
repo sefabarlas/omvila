@@ -487,7 +487,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). 19 Aralık'a kadar lansman öncesi 1�
 
 ### Açılış sonrası takvim
 
-Açılış 26 Aralık 2026 Cumartesi (A). A günü yalnız açılışa ayrılır, aynı gün başka gönderi yok; Meta reklamı (`yayinda-uzun`, § 5 Reklam metni) aynı gün başlar. Açılıştan sonra da her gün bir içerik. Ürün videolarının sırası ürün sahibinin seçtiği gibi kalır (önce deneme, sonra her gün kullanılan işler, en sonda geçişi kolaylaştıranlar); araya tanıdık an, bilgi ve şablon girer, aynı türden iki içerik art arda gelmez. "Yeni" işaretli içerikler henüz yok; tarihinden en az bir gün önce hazırlanır (aşağıdaki "Hazırlanacaklar").
+Açılış 26 Aralık 2026 Cumartesi (A). Saat yazılmayan günlerde paylaşım saati serbesttir; açılıştan bir iki hafta sonra İstatistikler › Takipçiler'deki en aktif saatlere göre sabitlenir. A günü yalnız açılışa ayrılır, aynı gün başka gönderi yok; Meta reklamı (`yayinda-uzun`, § 5 Reklam metni) aynı gün başlar. Açılıştan sonra da her gün bir içerik. Ürün videolarının sırası ürün sahibinin seçtiği gibi kalır (önce deneme, sonra her gün kullanılan işler, en sonda geçişi kolaylaştıranlar); araya tanıdık an, bilgi ve şablon girer, aynı türden iki içerik art arda gelmez. "Yeni" işaretli içerikler henüz yok; tarihinden en az bir gün önce hazırlanır (aşağıdaki "Hazırlanacaklar").
 
 | Gün | İçerik | Aynı gün |
 |---|---|---|
@@ -496,8 +496,8 @@ Açılış 26 Aralık 2026 Cumartesi (A). A günü yalnız açılışa ayrılır
 | 28 Aralık Pazartesi | `bilgi-iptal` (yeni, kaydırmalı) | Hikâyede örnek iptal kuralı sayfası ve "Gönderiye bak" çıkartması |
 | 29 Aralık Salı | `kasa` | Hikâyede video |
 | 30 Aralık Çarşamba | `fiyat-ne` (yeni, tanıdık an) | Hikâyede video |
-| 31 Aralık Perşembe | `paket` | Hikâyede video |
-| 1 Ocak Cuma | `yilbasi` (yeni, tekil görsel) | Hikâyede görsel; yılın ilk günü, ürün anlatılmaz |
+| 31 Aralık Perşembe | `paket` | Sabah, en geç 10:00 (akşam yılbaşı paylaşımlarında kaybolur). Hikâyede video |
+| 1 Ocak Cuma | `yilbasi` (yeni, reels; yedeği tekil görsel) | Hikâye 00:00–00:05: dikey görsel (`02.png`), Meta Business Suite'ten zamanlanabilir. Reels 11:00–13:00: tatil sabahı salon sahipleri telefonda, gece yarısının kalabalığı geçmiş. Yılın ilk günü, ürün anlatılmaz |
 | 2 Ocak Cumartesi | `yoldayim` (tanıdık an) | Hikâyede video |
 | 3 Ocak Pazar | `bilgi-baglanti` (yeni, kaydırmalı) | Hikâyede bağlantı çıkartması |
 | 4 Ocak Pazartesi | `gelmedi` | Hikâyede video |
@@ -516,10 +516,17 @@ Açılış 26 Aralık 2026 Cumartesi (A). A günü yalnız açılışa ayrılır
 |---|---|---|---|
 | `bilgi-iptal` | Kaydırmalı | Randevu iptal kuralınızı nasıl yazarsınız: süre, kapora iadesi, tekrar eden iptal; biyografi ve onay mesajı için örnek cümleler | 27 Aralık · taslak hazır |
 | `fiyat-ne` | Tanıdık an | Gün boyu "Fiyat ne?" mesajları; her biri ayrı cevap ister, iş yarıda kalır. Cevap gösterilmez, fiyat yazılmaz | 29 Aralık · taslak hazır |
-| `yilbasi` | Tekil görsel | Yeni yıl kartı; vaat ve sayı yok, OMVILA imzası | 31 Aralık |
+| `yilbasi` | Reels ve tekil görsel | Yeni yıl; vaat ve sayı yok, OMVILA imzası. Reels (9 sn): saat 23:59:57'den 00:00:00'a sayar, 31 Aralık yaprağı yırtılıp uçar, 1 Ocak çıkar, ışıltılar; "Yeni yılda takviminiz hep dolu olsun." Aynı tasarım görsel olarak: akış (`01.png`, yedek) ve hikâye (`02.png`) | 31 Aralık · taslak hazır |
 | `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak |
 | `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak |
 | `sablon-bos-saat` | Hikâye şablonu | "Bu hafta boş saatlerim": salonun kendi saatlerini yazıp paylaşacağı 9:16 şablon, köşede küçük OMVILA imzası | 6 Ocak |
+
+**yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
+```
+Yeni yılda takviminiz hep dolu olsun. İyi yıllar.
+
+#omvila #yeniyıl #kuaför #berber #güzelliksalonu #salonsahibi
+```
 
 Paylaşmadan önce her seferinde:
 

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tekil görsel · Yeni yıl</title>
+<!-- 1 Ocak 2027 paylaşımı (plan § 5, açılış sonrası takvim): yeni yıl kartı. Ürün anlatılmaz; vaat, sayı ve fiyat yok,
+     yalnız dilek ve OMVILA imzası. 01: akış (1080×1350), 02: hikâye (1080×1920; üst 220, alt 380 px güvenli alan boş).
+     Yıl değişiminin görüntüsü: yırtılan 31 Aralık yaprağı, altında 1 Ocak. 1 Ocak 2027 Cuma'dır.
+     PNG: node docs/pazarlama/reels/ortak/sayfala.mjs yilbasi -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--gri-300); width: 1080px; }
+  i, b { font-style: normal; }
+  .sayfa { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--zemin-marka); color: var(--metin-ters); }
+  .sayfa.hikaye { height: 1920px; }
+
+  .ust { position: absolute; left: 96px; right: 96px; top: 110px; display: flex; justify-content: space-between; align-items: center; }
+  .ust span { font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--vurgu); }
+  .ust img { height: 46px; display: block; }
+
+  /* Takvim yaprakları */
+  .takvim { position: absolute; width: 520px; height: 560px; }
+  .yaprak { position: absolute; left: 0; top: 0; width: 520px; height: 560px; border-radius: 40px; background: var(--zemin-yukseltilmis); color: var(--metin); overflow: hidden; box-shadow: 0 30px 60px rgb(0 0 0 / .25); }
+  .yaprak header { height: 130px; display: grid; place-items: center; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 46px; font-weight: 800; letter-spacing: .12em; }
+  .yaprak b { display: block; text-align: center; font-size: 280px; line-height: 300px; font-weight: 800; letter-spacing: -0.04em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .yaprak small { display: block; text-align: center; font-size: 44px; font-weight: 700; color: var(--metin-ikincil); margin-top: -14px; }
+  .eski { opacity: .6; }
+  .eski .yaprak header { background: var(--gri-500); }
+  .eski .yaprak b { color: var(--metin-ikincil); }
+  .halkalar { position: absolute; left: 0; right: 0; top: -26px; display: flex; justify-content: center; gap: 220px; z-index: 2; }
+  .halkalar span { width: 30px; height: 70px; border-radius: 15px; background: var(--gri-700); box-shadow: inset 0 0 0 6px var(--gri-500); }
+
+  /* Işıltı: marka renklerinde yuvarlak ve çizgiler */
+  .isik { position: absolute; border-radius: 999px; }
+
+  .dilek { position: absolute; left: 96px; right: 96px; }
+  .dilek p { font-size: 84px; line-height: 92px; font-weight: 700; letter-spacing: -0.025em; }
+  .dilek p span { color: var(--vurgu); }
+  .imza { position: absolute; left: 96px; right: 96px; display: flex; justify-content: space-between; align-items: center; font-size: 40px; font-weight: 700; }
+  .imza small { font-size: 34px; font-weight: 600; color: var(--petrol-100); }
+  .serit { display: flex; gap: 14px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<!-- 01 · Akış 1080×1350 -->
+<section class="sayfa">
+  <div class="ust"><span>Yeni yıl</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"></div>
+  <i class="isik" style="left:120px; top:300px; width:22px; height:22px; background:var(--vurgu)"></i>
+  <i class="isik" style="left:880px; top:260px; width:16px; height:16px; background:var(--petrol-300)"></i>
+  <i class="isik" style="left:930px; top:700px; width:26px; height:26px; background:var(--kum-300)"></i>
+  <i class="isik" style="left:150px; top:760px; width:90px; height:14px; background:var(--petrol-300); transform:rotate(-30deg)"></i>
+  <i class="isik" style="left:820px; top:430px; width:70px; height:14px; background:var(--vurgu); transform:rotate(40deg)"></i>
+  <div class="takvim eski" style="left:60px; top:310px; transform:rotate(-13deg) scale(.78); transform-origin:left top">
+    <div class="yaprak"><header>ARALIK 2026</header><b>31</b><small>Perşembe</small></div>
+    <div class="halkalar"><span></span><span></span></div>
+  </div>
+  <div class="takvim" style="left:470px; top:300px; transform:rotate(4deg)">
+    <div class="yaprak"><header>OCAK 2027</header><b>1</b><small>Cuma</small></div>
+    <div class="halkalar"><span></span><span></span></div>
+  </div>
+  <div class="dilek" style="top:950px"><p>Yeni yılda takviminiz <span>hep dolu olsun.</span></p></div>
+  <div class="imza" style="bottom:90px"><span>İyi yıllar.</span><div class="serit"><span class="on"></span><span></span><span class="on"></span><span class="vu"></span><span class="on"></span></div></div>
+</section>
+
+<!-- 02 · Hikâye 1080×1920 -->
+<section class="sayfa hikaye">
+  <div class="ust" style="top:250px"><span>Yeni yıl</span><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"></div>
+  <i class="isik" style="left:120px; top:430px; width:22px; height:22px; background:var(--vurgu)"></i>
+  <i class="isik" style="left:880px; top:400px; width:16px; height:16px; background:var(--petrol-300)"></i>
+  <i class="isik" style="left:930px; top:900px; width:26px; height:26px; background:var(--kum-300)"></i>
+  <i class="isik" style="left:150px; top:960px; width:90px; height:14px; background:var(--petrol-300); transform:rotate(-30deg)"></i>
+  <i class="isik" style="left:820px; top:600px; width:70px; height:14px; background:var(--vurgu); transform:rotate(40deg)"></i>
+  <div class="takvim eski" style="left:60px; top:520px; transform:rotate(-13deg) scale(.78); transform-origin:left top">
+    <div class="yaprak"><header>ARALIK 2026</header><b>31</b><small>Perşembe</small></div>
+    <div class="halkalar"><span></span><span></span></div>
+  </div>
+  <div class="takvim" style="left:470px; top:500px; transform:rotate(4deg)">
+    <div class="yaprak"><header>OCAK 2027</header><b>1</b><small>Cuma</small></div>
+    <div class="halkalar"><span></span><span></span></div>
+  </div>
+  <div class="dilek" style="top:1160px"><p>Yeni yılda takviminiz <span>hep dolu olsun.</span></p></div>
+  <div class="imza" style="top:1440px"><span>İyi yıllar.</span><div class="serit"><span class="on"></span><span></span><span class="on"></span><span class="vu"></span><span class="on"></span></div></div>
+</section>
+
+</body>
+</html>
