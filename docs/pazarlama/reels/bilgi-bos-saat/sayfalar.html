@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kaydırmalı · Hafta içi boş saat boş kalmak zorunda değil</title>
+<!-- Bilgi serisi (plan § 5, 15 Şubat 2027): 8 sayfa, 1080×1350. Hafta içi boş saatleri indirimsiz doldurmak: boşluğu
+     görmek, hikâyede duyurmak (`sablon-bos-saat` şablonu), isteyenleri listede tutmak, düzenli müşteriye hafta içi
+     önermek, uzun işleri sakin saate almak. İndirim, kampanya, tutar ve uydurma sayı yok; haftalık desen örnektir.
+     OMVILA yalnız 7. sayfada bir cümleyle: iptal olan saat bekleme listesindekine teklif edilir (Dilim 5), zamanı gelen
+     düzenli müşteriler Müşteriler › Tekrar zamanı'nda görünür (Dilim 7); sonda imzada geçer.
+     PNG: node docs/pazarlama/reels/ortak/sayfala.mjs bilgi-bos-saat -->
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--yazi-aile-sans); background: var(--gri-300); color: var(--metin); width: 1080px; }
+  i, b { font-style: normal; }
+  .sayfa { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--zemin); padding: 120px 96px 0; display: flex; flex-direction: column; }
+  .sayfa.koyu { background: var(--zemin-marka); color: var(--metin-ters); }
+
+  .ust { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust .no { color: var(--metin-ikincil); letter-spacing: .02em; }
+  .koyu .ust { color: var(--vurgu); }
+  .koyu .ust .no { color: var(--petrol-200); }
+
+  h1 { margin-top: 70px; font-size: 100px; line-height: 108px; font-weight: 700; letter-spacing: -0.025em; }
+  h2 { margin-top: 64px; font-size: 80px; line-height: 88px; font-weight: 700; letter-spacing: -0.025em; }
+  .adim { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--blok-vurgu); color: var(--metin-ters); font-size: 44px; font-weight: 800; margin-top: 70px; }
+  .adim + h2 { margin-top: 30px; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+  .koyu .vurgu { color: var(--vurgu); }
+  p.govde { margin-top: 40px; font-size: 46px; line-height: 62px; font-weight: 500; color: var(--metin-ikincil); }
+  .koyu p.govde { color: var(--petrol-100); }
+  p.govde b { color: var(--metin); font-weight: 700; }
+
+  .alinti { margin-top: 50px; padding: 44px 50px; border-radius: 36px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 46px; line-height: 64px; font-weight: 600; }
+  .alinti small { display: block; margin-bottom: 18px; font-size: 28px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-ikincil); }
+  .mesaj { margin-top: 44px; padding: 40px 46px; border-radius: 44px 44px 44px 12px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); font-size: 42px; line-height: 60px; font-weight: 500; }
+  .ipucu { margin-top: 34px; display: flex; gap: 18px; align-items: center; font-size: 34px; font-weight: 600; color: var(--metin-ikincil); }
+  .ipucu svg { width: 46px; height: 46px; flex: none; fill: none; stroke: var(--marka); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .alt { position: absolute; left: 96px; right: 96px; bottom: 90px; display: flex; justify-content: space-between; align-items: center; }
+  .alt img { height: 44px; display: block; }
+  .kaydir { display: flex; align-items: center; gap: 16px; font-size: 36px; font-weight: 700; color: var(--petrol-100); }
+  .kaydir svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .alt .ad { font-size: 30px; font-weight: 700; color: var(--metin-ikincil); }
+
+  .serit { display: flex; gap: 14px; margin-top: 70px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+
+  .zaman { margin-top: 44px; display: flex; gap: 28px; }
+  .zaman div { flex: 1; padding: 34px 36px; border-radius: 32px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); }
+  .zaman b { display: block; font-size: 52px; font-weight: 800; color: var(--blok-vurgu); }
+  .zaman span { display: block; margin-top: 10px; font-size: 36px; line-height: 48px; font-weight: 600; color: var(--metin-ikincil); }
+  .yok { margin-top: 30px; font-size: 34px; font-weight: 600; color: var(--metin-ikincil); }
+  .liste { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .liste span { padding: 14px 26px; border-radius: 999px; background: var(--zemin-marka-yumusak); color: var(--metin-marka); font-size: 32px; font-weight: 700; }
+  .ters { margin-top: 30px; display: flex; flex-direction: column; gap: 18px; }
+  .ters div { display: flex; gap: 20px; align-items: center; font-size: 38px; font-weight: 600; }
+  .ters i { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: var(--metin-ters); }
+  .ters .h i { background: var(--blok-vurgu); }
+  .ters .e i { background: var(--marka); }
+  .ters .h span { color: var(--metin-ikincil); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .hafta { margin-top: 44px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .hafta div { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .hafta small { font-size: 28px; font-weight: 700; color: var(--metin-ikincil); }
+  .hafta i { width: 100%; height: 56px; border-radius: 12px; background: var(--zemin-marka-yumusak); }
+  .hafta i.b { background: transparent; border: 3px dashed var(--blok-vurgu); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Kapak -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">1 / 8</span></div>
+  <h1 style="margin-top:140px">Hafta içi boş saat, <span class="vurgu">boş kalmak zorunda değil.</span></h1>
+  <p class="govde" style="margin-top:56px">İndirim yapmadan doldurmanın beş yolu.</p>
+  <div class="serit"><span class="on"></span><span></span><span class="on"></span><span class="vu"></span><span class="on"></span></div>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">Kaydırın<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</section>
+
+<!-- 2 -->
+<section class="sayfa">
+  <div class="ust"><span>Önce şunu bilin</span><span class="no">2 / 8</span></div>
+  <h2>Cumartesi dolar.</h2>
+  <h2 style="margin-top:10px" class="marka">Salı sabahı boş kalır.</h2>
+  <p class="govde">Boş saat geri gelmez. Ama çoğu zaman boş olduğunu <b>bilen tek kişi sizsiniz</b>; müşteri bilmiyor.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 3 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">3 / 8</span></div>
+  <span class="adim">1</span>
+  <h2>Boşluğun desenini görün.</h2>
+  <div class="hafta"><div><small>Pzt</small><i class="b"></i><i class="b"></i><i class="b"></i><i></i></div><div><small>Sal</small><i class="b"></i><i class="b"></i><i></i><i></i></div><div><small>Çar</small><i class="b"></i><i></i><i></i><i></i></div><div><small>Per</small><i></i><i class="b"></i><i></i><i></i></div><div><small>Cum</small><i></i><i></i><i></i><i></i></div><div><small>Cmt</small><i></i><i></i><i></i><i></i></div></div>
+  <p class="yok">Kesik çizgili kutu: boş saat. Her hafta aynı saatler mi boş? Rastgele değilse, doldurması daha kolaydır.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 4 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">4 / 8</span></div>
+  <span class="adim">2</span>
+  <h2>Hikâyenizde duyurun.</h2>
+  <p class="govde">Haftanın başında, boş saatleri <b>gün gün</b> yazın.</p>
+  <div class="mesaj">Bu hafta boş saatlerimiz: Salı 10:00 ve 11:30, Çarşamba 10:00. Bağlantıdan hemen alabilirsiniz.</div>
+  <p class="yok">Hazır şablonumuz öne çıkanlarda, "Şablon" adıyla.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 5 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">5 / 8</span></div>
+  <span class="adim">3</span>
+  <h2>İsteyenleri bir listede tutun.</h2>
+  <p class="govde">"Cumartesi dolu" dediğiniz müşteri <b>başka bir gün</b> gelebilir. Adını ve uyan günleri not edin; saat açılınca ilk ona haber verin.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 6 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">6 / 8</span></div>
+  <span class="adim">4</span>
+  <h2>Düzenli müşteriye hafta içini önerin.</h2>
+  <p class="govde">Zamanı gelen müşteriyi aradığınızda <b>boş saati siz söyleyin</b>.</p>
+  <div class="mesaj">Boyanızın zamanı geldi. Cumartesi dolu ama perşembe 11:00 boş, size uyar mı?</div>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 7 -->
+<section class="sayfa">
+  <div class="ust"><span>Salon notları</span><span class="no">7 / 8</span></div>
+  <span class="adim">5</span>
+  <h2>Uzun işleri sakin saate alın.</h2>
+  <p class="govde">Boya, bakım, keratin: hafta içi sabah <b>acele etmeden</b> yapılır, müşteri de bunu sever.</p>
+  <p class="govde">OMVILA'da iptal olan saat bekleme listesindeki müşteriye kendiliğinden teklif edilir; zamanı gelen düzenli müşterileriniz Müşteriler › Tekrar zamanı'nda görünür.</p>
+  <div class="alt"><span class="ad">omvila.com.tr</span><span class="ad">Kaydedin</span></div>
+</section>
+
+<!-- 8 · Son -->
+<section class="sayfa koyu">
+  <div class="ust"><span>Salon notları</span><span class="no">8 / 8</span></div>
+  <h1 style="margin-top:160px">Kaydedin.</h1>
+  <h1 style="margin-top:0" class="vurgu">Bu hafta bir boş saati doldurun.</h1>
+  <p class="govde" style="margin-top:60px">Bir salon sahibi arkadaşınıza da gönderin.</p>
+  <div class="alt"><img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA"><span class="kaydir">omvila.com.tr</span></div>
+</section>
+
+</body>
+</html>

@@ -678,7 +678,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 12 Şubat Cuma | `tekrarlayan` (taslak hazır) | Ürün | Düzenli müşteriye tekrarlayan randevu (her hafta, 2 haftada, 4 haftada bir); iptalde "yalnız bu" ya da "bu ve sonrakiler" (`AppointmentSeries`, Dilim 2) |
 | 13 Şubat Cumartesi | `sablon-hizmetler` (taslak hazır) | Şablon | "Hizmetlerimiz": ad ve süre satırları boş, tutar yok; `bilgi-hizmet-listesi` ile aynı dil |
 | 14 Şubat Pazar | `sadakat` (taslak hazır) | Yeniden | Sevgililer Günü; kapanışı "14 gün ücretsiz"; `sadakat-deneyin`, 14,6 sn |
-| 15 Şubat Pazartesi | `bilgi-bos-saat` (yeni) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
+| 15 Şubat Pazartesi | `bilgi-bos-saat` (taslak hazır) | Bilgi | Hafta içi boş saatleri doldurmak: hikâyede duyurmak, bekleme listesi, düzenli müşteriye önermek; indirim ve tutar önerilmez |
 | 16 Şubat Salı | 1. en iyi video | Yeniden | 24 Ocak istatistiğine göre, farklı açılış başlığıyla |
 | 17 Şubat Çarşamba | `sesli-mesaj` (yeni) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
 | 18 Şubat Perşembe | `soru-kontor` (yeni) | Soru-cevap | "Mesaj kontörü bitince ne olur?" SMS gönderilmez, uygulama bildirimi sürer, sahibe e-posta gider; kontör paketi alınır (`owner.credits_exhausted`). Tutar yok |
@@ -1062,6 +1062,7 @@ Kâğıt damga kartı kaybolur, OMVILA'daki kaybolmaz. Her tamamlanan randevuda 
 | 6 | `bilgi-tekrar-gelen` | Düzenli müşteriniz neden gelmez oldu: ritmini bilin, sonraki randevuyu kapıda verin, ritmi geçeni arayın, nedenini sorun, listeyi her hafta açın; örnek cümleler. Mesaj ve kampanya önerilmez (8 sayfa) | Taslak |
 | 7 | `bilgi-hediye-ceki` | Sevgililer Günü'nde hediye salonunuzdan olsun: tutarı hizmete bağlayın, kasada bir cümleyle sorun, hikâyede duyurun, kodu kartla verin, her çeki kaydedin; örnek cümleler. Geçerlilik, son kullanma, kısmi kullanım ve iade anılmaz (H-06) (8 sayfa) | Taslak |
 | 8 | `bilgi-hizmet-listesi` | Hizmet listeniz soruları sizin yerinize cevaplasın: adı müşterinin diliyle yazın, süreyi gerçek yazın (bekleyen hizmette aşamalar), neyin dahil olduğunu bir satırda söyleyin, fiyatı sabit ya da başlayan olarak gösterin, listeyi kısa tutun. Tutar ve fiyat örneği yok; süreler örnek (8 sayfa) | Taslak |
+| 9 | `bilgi-bos-saat` | Hafta içi boş saat boş kalmak zorunda değil: boşluğun desenini görün, hikâyenizde duyurun (`sablon-bos-saat`), isteyenleri bir listede tutun, düzenli müşteriye hafta içini önerin, uzun işleri sakin saate alın; örnek mesajlar. İndirim, kampanya ve tutar yok; haftalık desen örnek (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -1178,6 +1179,15 @@ Kaydedin; 14 Şubat'a hazır girin. Bir salon sahibi arkadaşınıza da gönderi
 Kaydedin; listenizi bu hafta müşterinin gözüyle bir kez okuyun. Bir salon sahibi arkadaşınıza da gönderin.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #hizmetlistesi #salonyönetimi #omvila
+```
+
+**bilgi-bos-saat** (15 Şubat)
+```
+Cumartesi dolar, salı sabahı boş kalır. Boş olduğunu çoğu zaman bilen tek kişi sizsiniz. İndirim yapmadan doldurmanın beş yolu: boşluğun desenini görün, hikâyenizde gün gün duyurun, isteyenleri bir listede tutun, düzenli müşteriye hafta içini önerin, uzun işleri sakin saate alın. Kopyalayabileceğiniz cümleler içeride.
+
+Kaydedin; bu hafta bir boş saati doldurun. Bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonyönetimi #omvila
 ```
 
 ### Soru-cevap
