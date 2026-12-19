@@ -38,7 +38,12 @@ if [ "$app" = isletme ]; then
   exit 0
 fi
 
-echo "--dart-define=BOOKING_URL=https://r$sub.omvila.com.tr"
+# Rezervasyon sayfası tanıtım sitesiyle aynı adı paylaşır: canlıda çıplak alan adı, testte www.test.
+if [ -n "$sub" ]; then
+  echo "--dart-define=BOOKING_URL=https://www$sub.omvila.com.tr"
+else
+  echo "--dart-define=BOOKING_URL=https://omvila.com.tr"
+fi
 destek=${SUPPORT_EMAIL:-}
 if [ -n "$destek" ]; then
   if ! [[ "$destek" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]]; then

@@ -208,6 +208,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `PastDueGraceDays` | 7 | 7 gün hatırlatma, sonra salt okunur | |
 | `ReadOnlyToCancelledDays` | 30 | Salt okunurdan 30 gün sonra iptal (durum-makinesi.md § 8 "ReadOnly → Cancelled: 30 gün"; `CancelledArchiveDays`'ten ayrı anahtar, T-118) | |
 | `CancelledArchiveDays` | 30 | İptalden 30 gün sonra arşiv | |
+| `ArchivedBrandDeletionDays` | 90 | Arşivden 90 gün sonra salonun müşteri ve personel verisi anonimleşir (`PurgeArchivedBrandData`, günlük; `Platform:ArchivedBrandDeletionDays`). Veri işleme eki "en geç 90 gün" taahhüt eder: değer 90'ı geçmez. Ürün sahibi kararı 2026-12-19: anonimleştirme, personel dahil (kisisel-veri-envanteri.md § 7 E5) | ✔ |
 | `TrialEndingNoticeDays` | 3 | owner.trial_ending e-postası deneme bitmeden 3 gün önce (bildirimler.md § E-posta) | |
 | `PaymentNoticeMatchBusinessDays` | 1 | Havale bildirimi en geç bu kadar iş günü içinde eşleştirilir; salt okunur, fatura ve "havale bildiriminiz alındı" e-postalarında işletmeye söylenir (ürün sahibi kararı 2026-12-01, T-142; `Platform:PaymentNoticeMatchBusinessDays`) | ✔ |
 | `ReadOnlyNoticeDays` | 1 | owner.subscription_read_only_soon e-postası salt okunura geçmeden bu kadar gün önce, gecikme dönemi başına bir kez (T-143) | |
@@ -221,7 +222,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `OmvilaBankAccount` | `[OMVILA ŞİRKET UNVANI]`, `[OMVILA IBAN]` | Abonelik havalesinde gösterilir; yapılandırmadan okunur | ✔ |
 | `ReviewPublicThreshold` | 5 | Rezervasyon sayfasında puan için en az 5 yayınlanmış değerlendirme | ✔ |
 | `ReviewOverviewWindowDays` | 90 | Değerlendirmeler "Ortalama · son 90 gün" ve "En çok övülen" penceresi (T-89); işletme uygulaması Primim "Puan" da aynı pencere (personelin değerlendirmeleri, T-105) | |
-| `BookingDomain` | `r.omvila.com.tr` | Rezervasyon sayfası ve SMS bağlantıları (`/r`, `/b`, `/d`) alt alan adında: `Tenancy:BookingPageBaseUrl` = `https://r.omvila.com.tr/` (test ortamında `https://r.test.omvila.com.tr/`). Panel `salon.omvila.com.tr`, tanıtım sitesi `www.omvila.com.tr`. Kısa `r.` alt alan adı SMS bağlantısını çıplak alan adına göre yalnız 2 karakter uzatır; bütün şablonlar en uzun değerlerle tek kontöre sığar (`randevu.` sığmıyordu). Ürün sahibi kararı 2026-12-06; 2026-12-02'deki çıplak alan adı kararının yerine (KARAR-GUNLUGU) | ✔ |
+| `BookingDomain` | `omvila.com.tr` | Rezervasyon sayfası ve SMS/WhatsApp bağlantıları (`/{slug}`, `/r`, `/b`, `/d`) çıplak alan adında, tanıtım sitesiyle aynı kökte: `Tenancy:BookingPageBaseUrl` = `https://omvila.com.tr/` (test ortamında `https://www.test.omvila.com.tr/`). Panel `salon.omvila.com.tr`. Tanıtım sitesinin yolları kenardaki Caddy'de sayılır, salon adı olamaz (`deploy/production/Caddyfile` § kok-yollari). Eski `r.` adresi köke yönlenir. Ürün sahibi kararı 2026-12-19; 2026-12-06'daki `r.` alt alan adı kararının yerine (KARAR-GUNLUGU) | ✔ |
 | `GalleryMaxPhotos` | 10 | Salon galerisinde en fazla bu kadar fotoğraf (`PlatformDefaults.GalleryMaxPhotos`; ürün sahibi kararı 2026-12-06, T-165); fazlası 400 `errors.photo = [limit_reached]` | ✔ |
 | `SlugRedirectDays` | 30 | Rezervasyon bağlantı adı değişince eski adres bu kadar gün yeni adrese yönlenir (alan-modeli.md § Brand, `BrandSlugHistory`) | |
 

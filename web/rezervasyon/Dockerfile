@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Rezervasyon sayfası: Next.js standalone çıktısı. Derleme bağlamı depo köküdür (pnpm çalışma alanı):
 #   docker build -f web/rezervasyon/Dockerfile .
-#   docker run -e API_URL=https://api.test.omvila.com.tr -e SITE_URL=https://r.test.omvila.com.tr …
+#   docker run -e API_URL=https://api.test.omvila.com.tr -e SITE_URL=https://www.test.omvila.com.tr …
 # İmaj ortamdan bağımsızdır (ADR-0013): adresler sunucu tarafı ortam değişkenidir (API_URL, SITE_URL,
 # PRIVACY_NOTICE_VERSION), çalışma zamanında okunur; tarayıcı payını kök düzen verir (src/lib/runtime-config.ts).
 

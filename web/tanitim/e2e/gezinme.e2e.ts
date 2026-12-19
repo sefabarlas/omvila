@@ -40,6 +40,7 @@ test('alt bilgideki yasal bağlantılar kendi sayfalarına gider', async ({ page
   for (const [name, heading] of [
     ['KVKK aydınlatma metni', 'KVKK aydınlatma metni'],
     ['Kullanım koşulları', 'Kullanım koşulları'],
+    ['Veri işleme eki', 'Veri işleme eki'],
     ['Hesap silme', 'Hesap silme'],
     ['İletişim', 'İletişim'],
   ] as const) {

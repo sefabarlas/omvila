@@ -96,6 +96,7 @@ public static class NotificationsModule
         services.AddScoped<ICustomerMessageStatus, CustomerMessageStatus>();
         // Saklama (T-169): bildirim gövdesi, telefon, panel ve uygulama bildirimleri, pasif cihazlar.
         services.AddExpiredRecordPurger<NotificationsRecordPurger>();
+        services.AddArchivedBrandPurger<NotificationsArchivedBrandPurger>();
         services.AddScoped<ICustomerSmsDrafts, CustomerSmsDrafts>();
     }
 

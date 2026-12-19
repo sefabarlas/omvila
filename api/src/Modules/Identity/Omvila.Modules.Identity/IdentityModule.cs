@@ -39,6 +39,7 @@ public static class IdentityModule
         services.AddSingleton<IAdminPermissionResolver, PlatformRolePermissionResolver>();
         services.AddModuleDbContext<IdentityDbContext>(IdentityDbContext.Schema);
         services.AddExpiredRecordPurger<IdentityRecordPurger>();
+        services.AddArchivedBrandPurger<IdentityArchivedBrandPurger>();
         services.AddScoped<RefreshTokenService>();
         services.AddOptions<OtpOptions>()
             .Bind(configuration.GetSection(OtpOptions.Section))

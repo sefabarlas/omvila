@@ -396,11 +396,18 @@ final class FakeSmsCodeRetriever implements SmsCodeRetriever {
 
 final class FakeExternalActions implements ExternalActions {
   final urls = <Uri>[];
+  final webPages = <Uri>[];
   final calendar = <CalendarEntry>[];
 
   @override
   Future<bool> openUrl(Uri url) async {
     urls.add(url);
+    return true;
+  }
+
+  @override
+  Future<bool> openWebPage(Uri url) async {
+    webPages.add(url);
     return true;
   }
 

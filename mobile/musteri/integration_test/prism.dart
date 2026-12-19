@@ -46,6 +46,9 @@ final class NoExternalActions implements ExternalActions {
   Future<bool> openUrl(Uri url) async => false;
 
   @override
+  Future<bool> openWebPage(Uri url) async => false;
+
+  @override
   Future<bool> addToCalendar(CalendarEntry entry) async => false;
 }
 

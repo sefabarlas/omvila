@@ -18,9 +18,9 @@ public sealed partial class WhatsAppTemplatesTests
         ["saat"] = "14:30",
         ["hizmet"] = "Saç kesimi",
         ["personel"] = "Mert",
-        ["bağlantı"] = "r.test.omvila.com.tr/r/AbCdEfGh12",
-        ["b bağlantısı"] = "r.test.omvila.com.tr/b/ZyXwVuTs98",
-        ["rezervasyon bağlantısı"] = "r.test.omvila.com.tr/kuafor-defne",
+        ["bağlantı"] = "www.test.omvila.com.tr/r/AbCdEfGh12",
+        ["b bağlantısı"] = "www.test.omvila.com.tr/b/ZyXwVuTs98",
+        ["rezervasyon bağlantısı"] = "www.test.omvila.com.tr/kuafor-defne",
         ["dakika"] = "15",
         ["tutar"] = "150",
         ["süre"] = "2 saat",
@@ -72,7 +72,7 @@ public sealed partial class WhatsAppTemplatesTests
             }
 
             expected.ShouldNotContain("{{", customMessage: message.TemplateName);
-            Flatten(message.Body.Replace("r.test.omvila.com.tr", "https://r.omvila.com.tr", StringComparison.Ordinal))
+            Flatten(message.Body.Replace("www.test.omvila.com.tr", "https://omvila.com.tr", StringComparison.Ordinal))
                 .ShouldBe(Flatten(expected) + " Bu mesaj işletme adına OMVILA ile gönderilmiştir.");
         }
     }
@@ -84,7 +84,7 @@ public sealed partial class WhatsAppTemplatesTests
 
         message.TemplateName.ShouldBe("randevu_hatirlatma");
         message.Parameters.ShouldBe(["Kuaför Defne", "Bugün 14:30", "AbCdEfGh12"]);
-        message.Body.ShouldContain("r.test.omvila.com.tr/r/AbCdEfGh12");
+        message.Body.ShouldContain("www.test.omvila.com.tr/r/AbCdEfGh12");
     }
 
     [Fact]

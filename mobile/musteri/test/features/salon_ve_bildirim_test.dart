@@ -167,7 +167,7 @@ void main() {
         find.text('Salondaki QR kartı çerçeveye getirin.'),
         findsOneWidget,
       );
-      scan('https://r.omvila.com.tr/kuafor-defne');
+      scan('https://omvila.com.tr/kuafor-defne');
       await tester.pumpAndSettle();
       expect(find.text('sonuc:kuafor-defne'), findsOneWidget);
     });

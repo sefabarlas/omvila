@@ -1,7 +1,7 @@
 # Test ortamının kenar sunucusu: otomatik HTTPS (Let's Encrypt), alan adına göre yönlendirme.
 # Alan adları ve portlar ortamdan gelir (varsayılanlar test ortamı); yerel deneme: deploy/staging/compose.local.yml.
-# Basic auth yalnız geliştirici aracında (sms: giriş kodları). Ürün yüzeyleri (salon, admin, randevu,
-# www) ürün sahibinin kararıyla açık; kendi girişleri (telefon + SMS kodu) korur, arama motorlarına noindex ile kapalı.
+# Basic auth yalnız geliştirici aracında (sms: giriş kodları). Ürün yüzeyleri (salon, admin, www: tanıtım ve
+# rezervasyon) ürün sahibinin kararıyla açık; kendi girişleri (telefon + SMS kodu) korur, arama motorlarına noindex ile kapalı.
 {
 	http_port {$CADDY_HTTP_PORT:80}
 	https_port {$CADDY_HTTPS_PORT:443}
@@ -79,23 +79,27 @@
 	reverse_proxy api:8080
 }
 
-{$RANDEVU_HOST:r.test.omvila.com.tr} {
-	import common
-	import csp "'unsafe-inline'"
-	reverse_proxy rezervasyon:3000
-}
-
-# Eski rezervasyon adresi (6 Aralık 2026'ya kadar): demoda paylaşılan bağlantılar ve QR'lar yeni adrese yönlenir.
-randevu.test.omvila.com.tr {
-	import security
-	redir https://{$RANDEVU_HOST:r.test.omvila.com.tr}{uri} 301
-}
-
-# Tanıtım sitesi (statik). Test ortamında noindex.
+# Tanıtım sitesi ve rezervasyon sayfası aynı adı paylaşır; canlıdaki çıplak alan adının karşılığı (deploy/production/
+# Caddyfile § kok-yollari, ürün sahibi kararı 2026-12-19). Salon adresi www.test.omvila.com.tr/{slug}, bağlantılar /r/,
+# /b/, /d/. Tanıtım sitesinin yolları tek tek sayılır, geri kalan her yol rezervasyona gider; rezervasyonun Next
+# varlıkları /_r/ altında. Liste canlıyla aynı olmalı (scripts/check_kok_yollari.py).
 {$WWW_HOST:www.test.omvila.com.tr} {
 	import common
 	import csp "'unsafe-inline'"
-	reverse_proxy tanitim:8080
+	@tanitim path / /fiyatlar /fiyatlar/* /yasal /yasal/* /yakinda /yakinda/* /giris /giris/ /kayit /kayit/ /_next/* /ekranlar/* /imza/* /icon.svg /favicon.ico /robots.txt /sitemap.xml /config.json
+	handle @tanitim {
+		reverse_proxy tanitim:8080
+	}
+	handle {
+		reverse_proxy rezervasyon:3000
+	}
+}
+
+# Eski rezervasyon adresleri (randevu.: 6 Aralık 2026'ya kadar; r.: 19 Aralık 2026'ya kadar): demoda paylaşılan
+# bağlantılar ve QR'lar yeni adrese yönlenir.
+{$ESKI_RANDEVU_HOST:r.test.omvila.com.tr}, randevu.test.omvila.com.tr {
+	import security
+	redir https://{$WWW_HOST:www.test.omvila.com.tr}{uri} 301
 }
 
 # Açılışa kadar çıplak alan adı "Yakında yayında" sayfasını gösterir (T-153). Kök /yakinda/'ya yeniden yazılır;

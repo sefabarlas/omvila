@@ -589,6 +589,10 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("brand_archived_utc");
 
+                    b.Property<Instant?>("BrandDataErasedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("brand_data_erased_utc");
+
                     b.Property<Guid>("BrandId")
                         .HasColumnType("uuid")
                         .HasColumnName("brand_id");

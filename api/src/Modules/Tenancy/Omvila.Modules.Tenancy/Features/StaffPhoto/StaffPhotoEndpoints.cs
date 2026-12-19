@@ -26,7 +26,7 @@ namespace Omvila.Modules.Tenancy.Features.StaffPhoto;
 internal static class StaffPhotoEndpoints
 {
     // Kural: T-160 (2): PNG/JPG, ≤ 2 MB, iki kenar ≥ 400 px, uzun kenar ≤ 1024 px.
-    private static readonly PublicImageFiles Photos = new(
+    internal static readonly PublicImageFiles Photos = new(
         "staff-photos",
         "photo",
         new ImageLimits(PlatformDefaults.StaffPhotoMaxBytes, PlatformDefaults.StaffPhotoMinSidePixels, PlatformDefaults.StaffPhotoMaxSidePixels));
