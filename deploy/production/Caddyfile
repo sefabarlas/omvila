@@ -74,8 +74,8 @@
 	}
 }
 
-# Açılışa kadar (SITE_YAKINDA=1, production.env) kök "Yakında yayında" sayfasını gösterir ve fiyat sayfası köke döner;
-# yasal metinler ve rezervasyon açıktır. Açılış günü SITE_YAKINDA satırı silinir, caddy yeniden başlatılır.
+# SITE_YAKINDA=1 (production.env) kökte "Yakında yayında" sayfasını gösterir ve fiyat sayfası köke döner; yasal metinler
+# ve rezervasyon açık kalır. Acil geri dönüş anahtarıdır: ürün sahibi 19.12'de açılıştan önce de tam siteyi seçti.
 # SITE_TLS="tls internal" yalnız DNS canlı sunucuya çevrilene kadar gerekir (Let's Encrypt'e gidilmez); DNS çevrilince
 # boşaltılır (canli-ortam.md § 7).
 {$SITE_HOST} {
