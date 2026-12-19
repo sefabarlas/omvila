@@ -49,6 +49,8 @@ public static class PlatformModule
         // Platform paneli eşleştirmesi (adminMatchPaymentNotice) bunu çağırır (T-118).
         services.AddScoped<IPaymentNoticeSettlement, PaymentNoticeSettlement>();
         services.AddPeriodicJob<AdvanceSubscriptionStatuses, PlatformOptions>(o => Duration.FromMinutes(o.AdvanceSubscriptionStatusesIntervalMinutes));
+        // T-180: OMVILA ekibine "kurulumda takılan işletmeler" e-postası.
+        services.AddPeriodicJob<QueueStalledOnboardingDigest, PlatformOptions>(o => Duration.FromMinutes(o.QueueStalledOnboardingDigestIntervalMinutes));
         // E5: günlük; aralık PurgeExpiredRecords ile aynı ayar (Retention:PurgeIntervalMinutes).
         services.AddPeriodicJob<PurgeArchivedBrandData, RetentionOptions>(o => Duration.FromMinutes(o.PurgeIntervalMinutes));
         // Eşzamanlı iki bildirimden ikincisi bekleyen bildirim indeksine takılır.

@@ -9,7 +9,9 @@ namespace Omvila.Api.IntegrationTests;
 // Kural: T-180 (ürün sahibi kararı 2026-12-19); bildirimler.md § OMVILA ekibine iş bildirimleri. Yeni işletme kaydı, havale
 // bildirimi, SMS başlığı başvurusu ve işletmeyi kapatma talebi Platform:OpsAlertEmail'e anında e-posta olur. Kayıt e-postasında
 // sahibin adı ve telefonu yazılır (ekip arar), onay işlerinde telefon yazılmaz; ad ve telefon günlüğe yazılmaz. Bağlantılar
-// Platform:AdminPanelBaseUrl'den; ayar boşsa buton yok. Adres boşsa e-posta yok.
+// Platform:AdminPanelBaseUrl'den; ayar boşsa buton yok. Adres boşsa e-posta yok. Salt okunur, iptal ve kurulumda takılanlar
+// (StalledOnboardingDays 3, StalledOnboardingDigestHour 9, Europe/Istanbul) e-postalarında da sahibin adı ve telefonu yazılır.
+// Saat: 2026-11-25 09:00Z (Çarşamba 12:00 İstanbul); deneme 14 gün → 2026-12-09.
 [Trait("Category", "Integration")]
 [Collection(PostgresTests.Name)]
 public sealed class OpsTeamEmailTests(PostgresFixture db) : IAsyncLifetime
@@ -17,6 +19,8 @@ public sealed class OpsTeamEmailTests(PostgresFixture db) : IAsyncLifetime
     private const string OpsAddress = "ekip@example.com";
     private const string AdminBase = "https://admin.example.test/";
     private const string OwnerPhone = "+905324187731";
+    private const string AdvanceJob = "Omvila.Modules.Platform.Jobs.AdvanceSubscriptionStatuses, Omvila.Modules.Platform";
+    private const string StalledJob = "Omvila.Modules.Platform.Jobs.QueueStalledOnboardingDigest, Omvila.Modules.Platform";
 
     private readonly SerilogCapture _logs = new();
     private OmvilaApiFactory? _factory;
@@ -151,6 +155,117 @@ public sealed class OpsTeamEmailTests(PostgresFixture db) : IAsyncLifetime
         mail.TextBody.ShouldContain("İşletme e-postası: Yok");
         mail.TextBody.ShouldContain($"Onay kuyruğunu aç: {AdminBase}onay");
         mail.TextBody.ShouldNotContain("418 77 31");
+    }
+
+    [Fact]
+    public async Task ReadOnlyThenCancelled_EmailsTeam_WithOwnerNameAndPhone()
+    {
+        Start(OpsAddress, AdminBase);
+        var token = await _api.SignupAsync(OwnerPhone, "Kuaför Defne");
+        var brandId = await BrandIdAsync(token);
+
+        foreach (var day in new[] { Instant.FromUtc(2026, 12, 9, 9, 0), Instant.FromUtc(2026, 12, 15, 9, 0), Instant.FromUtc(2026, 12, 16, 9, 0) })
+        {
+            AdvanceTo(day);
+            await _api.RunJobAsync(AdvanceJob);
+        }
+
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var readOnly = OpsEmails("ops.subscription_read_only").ShouldHaveSingleItem();
+        readOnly.To.ShouldBe(OpsAddress);
+        readOnly.Subject.ShouldBe("Panel salt okunura geçti: Kuaför Defne");
+        readOnly.TextBody.ShouldContain("Sahibi: Defne Kaya");
+        readOnly.TextBody.ShouldContain("Telefon: 0532 418 77 31");
+        readOnly.TextBody.ShouldContain("İptal günü: 15 Ocak 2027");
+        readOnly.TextBody.ShouldContain($"Markayı aç: {AdminBase}markalar/{brandId}");
+
+        AdvanceTo(Instant.FromUtc(2027, 1, 15, 9, 0));
+        await _api.RunJobAsync(AdvanceJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        var cancelled = OpsEmails("ops.subscription_cancelled").ShouldHaveSingleItem();
+        cancelled.Subject.ShouldBe("Abonelik iptal edildi: Kuaför Defne");
+        cancelled.TextBody.ShouldContain("Neden: Ödeme gelmedi");
+        cancelled.TextBody.ShouldContain("Telefon: 0532 418 77 31");
+        cancelled.TextBody.ShouldContain("Arşiv günü: 14 Şubat 2027");
+
+        _logs.ShouldNotContainAny("0532 418 77 31", "5324187731");
+    }
+
+    [Fact]
+    public async Task StalledOnboarding_ThreeDaysAfterSignup_ListsBrandMissingSteps_OncePerDay()
+    {
+        Start(OpsAddress, AdminBase);
+        var stalled = await _api.SignupAsync(OwnerPhone, "Kuaför Defne");
+        var stalledId = await BrandIdAsync(stalled);
+        var ready = await _api.SignupAsync("+905324187732", "Berber Ali");
+        await CompleteSetupAsync(ready);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        // 2 gün sonra 09:30 İstanbul: henüz liste yok.
+        AdvanceTo(Instant.FromUtc(2026, 11, 27, 6, 30));
+        await _api.RunJobAsync(StalledJob);
+        // 3 gün sonra: saat 09:00–10:00 dışında liste yok, içinde iki tur bir e-posta.
+        AdvanceTo(Instant.FromUtc(2026, 11, 28, 5, 30));
+        await _api.RunJobAsync(StalledJob);
+        AdvanceTo(Instant.FromUtc(2026, 11, 28, 6, 10));
+        await _api.RunJobAsync(StalledJob);
+        AdvanceTo(Instant.FromUtc(2026, 11, 28, 6, 50));
+        await _api.RunJobAsync(StalledJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+
+        var mail = OpsEmails("ops.stalled_onboarding").ShouldHaveSingleItem();
+        mail.To.ShouldBe(OpsAddress);
+        mail.Subject.ShouldBe("Kurulumda takılan 1 işletme");
+        mail.TextBody.ShouldContain("Kuaför Defne");
+        mail.TextBody.ShouldNotContain("Berber Ali", customMessage: "kurulumu tamam olan listelenmez");
+        mail.TextBody.ShouldContain("Sahibi: Defne Kaya");
+        mail.TextBody.ShouldContain("Telefon: 0532 418 77 31");
+        mail.TextBody.ShouldContain("Kayıt günü: 25 Kasım 2026");
+        mail.TextBody.ShouldContain("Eksik: Hizmet, çalışma saatleri");
+        mail.TextBody.ShouldContain($"Markayı aç: {AdminBase}markalar/{stalledId}");
+
+        // Ertesi gün aynı marka yeniden listelenmez.
+        AdvanceTo(Instant.FromUtc(2026, 11, 29, 6, 30));
+        await _api.RunJobAsync(StalledJob);
+        await _api.RunJobAsync(ManageApi.OutboxDispatcherJob);
+        OpsEmails("ops.stalled_onboarding").Count.ShouldBe(1);
+        _logs.ShouldNotContainAny("0532 418 77 31", "5324187731");
+    }
+
+    private async Task CompleteSetupAsync(string token)
+    {
+        var session = (await _api.GetAsync("/api/v1/manage/session", token)).Body;
+        var branch = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
+        var owner = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        var week = new
+        {
+            days = Enumerable.Range(1, 6).Select(d => new { dayOfWeek = d, intervals = new[] { new { start = "09:00", end = "19:00" } } }).ToArray(),
+        };
+        var hours = await _api.GetAsync($"/api/v1/manage/branches/{branch}/working-hours", token);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{branch}/working-hours", week, token, hours.ETag)).Status.ShouldBe(200);
+        var category = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/service-categories", new { name = "Saç" }, token, Key()))
+            .Body.GetProperty("id").GetString()!;
+        var service = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/services", new
+        {
+            categoryId = category,
+            name = "Saç kesimi",
+            durationMinutes = 45,
+            price = new { amountMinor = 45000, currency = "TRY" },
+            priceDisplay = "Fixed",
+            deposit = new { mode = "Inherit" },
+            isOnlineBookable = true,
+            staffIds = new[] { owner },
+        }, token, Key());
+        service.Status.ShouldBe(201, service.Body.ToString());
+    }
+
+    private void AdvanceTo(Instant target)
+    {
+        var now = _factory!.Clock.GetCurrentInstant();
+        if (target > now)
+        {
+            _factory.Clock.Advance(target - now);
+        }
     }
 
     private void Start(string opsAddress, string adminBase)

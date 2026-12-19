@@ -197,4 +197,13 @@ public static class NotificationEvents
 
     /// <summary>OMVILA ekibine e-posta: işletmeyi kapatma talebi, onay kuyruğunda (T-180).</summary>
     public const string OpsBrandClosureRequested = "ops.brand_closure_requested";
+
+    /// <summary>OMVILA ekibine e-posta: abonelik salt okunura geçti; sahibin adı ve telefonuyla (T-180).</summary>
+    public const string OpsSubscriptionReadOnly = "ops.subscription_read_only";
+
+    /// <summary>OMVILA ekibine e-posta: abonelik iptal edildi; sahibin adı ve telefonuyla (T-180).</summary>
+    public const string OpsSubscriptionCancelled = "ops.subscription_cancelled";
+
+    /// <summary>OMVILA ekibine günlük e-posta: kurulumda takılan işletmeler; gün başına bir kez (T-180).</summary>
+    public const string OpsStalledOnboarding = "ops.stalled_onboarding";
 }
