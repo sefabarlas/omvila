@@ -10,9 +10,10 @@ Next.js statik üretim (`output: 'export'`, `trailingSlash`), CSS Modules + `@om
 content/pricing.json   # planlar, fiyatlar (kuruş), plan sınırları, kontör paketleri, deneme süresi, KDV notu: tek kaynak
 content/site.json      # sitede anılan varsayılan ayarlar (hatırlatma zamanları, bekleme teklifi süresi), telif yılı
 src/app/               # kök düzen (tema, hareket), not-found, robots.txt, sitemap.xml
-src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /fiyatlar/, /yasal/kvkk/, /yasal/kullanim-kosullari/, /yasal/hesap-silme/, /yasal/iletisim/ (ortak düzen: yasal/_belge/)
+src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /fiyatlar/, /yasal/kvkk/, /yasal/kullanim-kosullari/, /yasal/hesap-silme/, /yasal/veri-isleme-eki/, /yasal/iletisim/ (ortak düzen: yasal/_belge/)
 content/kvkk.json      # KVKK aydınlatma metni (taslak ve gerekçe: docs/hukuk/aydinlatma-taslak.md)
 content/kullanim-kosullari.json # Kullanım koşulları (gerekçe: docs/hukuk/kullanim-kosullari-taslak.md)
+content/veri-isleme-eki.json # Veri işleme eki (kullanım koşullarının parçası; gerekçe: docs/hukuk/veri-isleme-eki-taslak.md)
 content/hesap-silme.json # Hesap silme (Google Play hesap silme bağlantısı, magaza-yayini.md § 8 R3)
 src/app/yakinda/       # Yakında yayında: menüsüz düzen, "Haber al" formu (publicCreateLaunchNotification, T-153)
 src/app/(site)/fiyatlar/ # BillingPlans (aylık/yıllık), Comparison (mobilde plan sekmeli), SmsEstimator (istemci bileşenleri)
@@ -29,7 +30,8 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 - Söz verme sınırları: ödeme doğrudan işletmeye gider; WhatsApp hatırlatma kanal canlıda çalışana kadar anılmaz (ürün kuralı 3); salon keşfi "yakında" bile denmez; "güzellik sektörü yazılımı" diye daraltılmaz ("randevuyla çalışan her işletme için"). Kartla abonelik ödemesi T-06'ya kadar anılmaz (`cardPaymentEnabled`).
 - **Hareket (T-152):** giriş `data-enter` (`--enter-step`), kaydırınca belirme `data-reveal` (yalnız `Motion` `html[data-reveal]` koyunca gizlenir, JS yoksa her şey görünür). Süre ve eğri `var(--sure-*, yedek)`. `prefers-reduced-motion` hiçbir şeyi gizlemez ve canlandırmaz; e2e ekran görüntüleri `reducedMotion: 'reduce'` ile alınır.
 - **KVKK aydınlatma metni** (`/yasal/kvkk/`, Kvkk.png): metin `content/kvkk.json`'dan; veri sorumlusunun adı, adresi ve e-postası depoda yazılmaz, `NEXT_PUBLIC_VERI_SORUMLUSU_*` ile derlemede gelir (Docker imajı bunlar olmadan derlenmez). Metin değişince `version` yükselir; "Haber al" onayı bu sürümle gider (`consentVersion`). Aydınlatma ile rıza ayrı durur: onay kutucuğu yalnız rıza beyanıdır, aydınlatma bağlantısı kutucuğun dışındadır (Kurul ilke kararı 2026/347).
-- **Kullanım koşulları** (`/yasal/kullanim-kosullari/`, KullanimKosullari.png) KVKK sayfasıyla aynı düzende (`LegalDocument`); metinde `{AD_SOYAD}`, `{ADRES}`, `{EPOSTA}`, süreler (`{DENEME_GUNU}`, `{GECIKME_GUNU}`, `{SALT_OKUNUR_GUNU}`; pricing.json ve site.json) ve site içi bağlantı `[metin](/yol/)`. Ürün kuralları bağlayıcı: ödeme alınmaz, kapora işletmenin IBAN'ına havale, keşif yok, randevu verisinde veri sorumlusu işletme (T-155).
+- **Kullanım koşulları** (`/yasal/kullanim-kosullari/`, KullanimKosullari.png) KVKK sayfasıyla aynı düzende (`LegalDocument`); metinde `{AD_SOYAD}`, `{ADRES}`, `{EPOSTA}`, süreler (`{DENEME_GUNU}`, `{GECIKME_GUNU}`, `{SALT_OKUNUR_GUNU}`; pricing.json ve site.json) ve site içi bağlantı `[metin](/yol/)`. Ürün kuralları bağlayıcı: ödeme alınmaz, kapora işletmenin IBAN'ına havale, keşif yok, randevu verisinde veri sorumlusu işletme (T-155). Elle eklenen müşteriyi WhatsApp/SMS ve Meta aktarımı konusunda bilgilendirmek salonun yükümlülüğüdür (H-07 K3).
+- **Veri işleme eki** (`/yasal/veri-isleme-eki/`, VeriIslemeEki.png): kullanım koşullarının parçası (KVKK md. 12); koşullardaki Müşteri verileri bölümünden bağlantı, alt bilgide yok. Sürümü koşullarla aynı (`scripts/check_legal_versions.py`). Alt işleyen eklenir veya değişirse tablo ve tuval birlikte güncellenir. "Kurum'a bildirildi" veya "KVKK uyumlu" yazılmaz (K1 (c)); `{ARSIV_GUNU}` site.json'dan.
 - **Hesap silme** (`/yasal/hesap-silme/`, HesapSilme.png): Google Play Veri güvenliği formundaki hesap silme bağlantısı; uygulama dışından erişilebilir olmalı (robots.txt kapatsa da sayfa yayında). `LegalDocument` düzeni; adımlar uygulamalardaki adlarla aynı (müşteri: Profil › İzinlerim (KVKK) › Hesabımı ve verilerimi sil; İşletme: Menü › Hesap › Hesabı sil; R1, T-179). Uygulamada akış değişirse metin de değişir. `{EPOSTA}` burada destek adresidir (`site.json` `supportEmail`); süreler `site.json`'dan (`{SILME_GUNU}`, `{ARSIV_GUNU}`, `{ISLEM_YILLARI}`, `{KAYIT_YILI}`, `{MESAJ_GUNU}`). Kanal adı (WhatsApp, SMS) yazılmaz.
 - **İletişim** (`/yasal/iletisim/`, Iletisim.png): 6563 md. 3 hizmet sağlayıcı bilgileri ortamdan; telefon ve vergi bilgisi tanımlı değilse satır çıkmaz.
 - **Yakında yayında (T-153):** açılışa kadar `omvila.com.tr` bu sayfayı gösterir (üretimde ters vekil). Site haritasında yoktur. API'yi yalnız `@omvila/api-client-ts` ile çağırır (`src/lib/api.ts`); elle `fetch` yazılmaz. Form istemcide ve sunucuda aynı kurallarla denetlenir (`launch-form.ts`); adres günlüğe yazılmaz.
@@ -54,3 +56,21 @@ pnpm --filter @omvila/tanitim test
 pnpm --filter @omvila/tanitim e2e          # gezinme + ekran görüntüleri (e2e-results/ekranlar)
 pnpm --filter @omvila/tanitim lighthouse   # önce build
 ```
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
