@@ -50,6 +50,18 @@ Bu kayıt, Dilim 10 ([dilim-10-isletme-uygulamasi-yonetim.md](dilim-10-isletme-u
 | Raporlar, RaporlarBos | #466 | **Uyumlu.** **Sapma:** grafik bugüne kadarki günleri gösterir; Ay görünümünde gün etiketleri gizlenir. |
 | MainSahip | #467 | **Uyumlu.** **Sapmalar:** <ul><li>Sahibin personel kaydı varsa prim kartı da görünür.</li><li>"Geldiyse geri al" randevu ayrıntısında yapılır.</li></ul> |
 
+## D2: Hesabı sil ve işletmeyi kapatma talebi (R1)
+
+Mağaza yayını R1 ([magaza-yayini.md](../mimari/magaza-yayini.md) § 8; Apple 5.1.1(v), T-179). Dilim 10'un parçası değil; aynı uygulama ve yöntemle karşılaştırıldığı için burada.
+
+| Ekranlar | PR | Sonuç |
+|---|---|---|
+| HesapSil, HesapSilKod, HesapSilindi (personel ve şube yöneticisi) | #568 (tasarım ve API), #570 | **Uyumlu.** Personelde Menü satırının alt metni "Giriş hesabınızı silin" (tuvalde personel satırı çizilmedi; varsayım). |
+| IsletmeKapat, IsletmeKapatTalep (sahip) | #570, #571 | **Uyumlu.** 19 Aralık 2026'da macOS görüntüsüyle yeniden karşılaştırıldı (açık, koyu, 1.3×). **Sapma:** tuvaldeki HesapSilKod altındaki "İşletme sahibinde bu adım kapatma talebini gönderir." notu tuval açıklaması sayıldı; sahipte buton "Talebi gönder", açıklama "Kod doğrulanınca kapatma talebiniz gönderilir.". Arşiv süresi `manageGetBrandClosureTerms`'ten (`CancelledArchiveDays`); okunamazsa süresiz cümle. |
+| POnayKapatma, POnayKapatmaBos, POnayKapatmaOnayla, POnayKapatmaReddet (platform paneli) | #573, #576 | Karşılaştırma [dilim-06-tasarim-karsilastirma.md](dilim-06-tasarim-karsilastirma.md)'de. |
+
+Testler: `account_deletion_test.dart` (personel silme, hatalı kod, sahip talebi, süre okunamazsa, bekleyen talep), `router_test.dart` (HesapSilindi oturumsuz açık), `goldens_account_deletion_test.dart` (beş ekran); API `ManageAccountDeletionTests`, `BrandClosureTests`.
+
 ## Kabul kriterleri
 
 | # | Kriter | Kapsayan testler |
