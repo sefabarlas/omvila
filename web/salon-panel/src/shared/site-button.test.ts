@@ -21,11 +21,11 @@ const colors = { background: '#0F6D64', color: '#FFFFFF' };
 describe('site butonu kodu', () => {
   it('salonun bağlantısına giden, yeni sekmede açılan düz bir bağlantı', () => {
     const html = buildSiteButtonHtml({
-      url: 'https://randevu.omvila.com.tr/kuafor-defne',
+      url: 'https://omvila.com.tr/kuafor-defne',
       label: 'Online randevu al',
       colors,
     });
-    expect(html.startsWith('<a href="https://randevu.omvila.com.tr/kuafor-defne"')).toBe(true);
+    expect(html.startsWith('<a href="https://omvila.com.tr/kuafor-defne"')).toBe(true);
     expect(html).toContain('target="_blank" rel="noopener"');
     expect(html).toContain('background:#0F6D64;color:#FFFFFF;');
     expect(html.endsWith('Online randevu al</a>')).toBe(true);
@@ -35,11 +35,11 @@ describe('site butonu kodu', () => {
 
   it('yazı ve adres HTML olarak kaçırılır', () => {
     const html = buildSiteButtonHtml({
-      url: 'https://randevu.omvila.com.tr/a"b',
+      url: 'https://omvila.com.tr/a"b',
       label: '<b>Randevu & bilgi</b>',
       colors,
     });
-    expect(html).toContain('href="https://randevu.omvila.com.tr/a&quot;b"');
+    expect(html).toContain('href="https://omvila.com.tr/a&quot;b"');
     expect(html).toContain('&lt;b&gt;Randevu &amp; bilgi&lt;/b&gt;</a>');
   });
 
