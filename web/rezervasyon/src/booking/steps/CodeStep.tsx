@@ -79,7 +79,12 @@ export function CodeStep({
     setBusy(true);
     setFailure(null);
     try {
-      const result = await requestOtp(branchId, phone);
+      // "SMS ile al" seçilmişse yeni kod da SMS'ten (H-07 K3).
+      const result = await requestOtp(
+        branchId,
+        phone,
+        challenge.channel === 'Sms' ? 'Sms' : undefined,
+      );
       if (result.status === 'AlreadyVerified' && result.booking) {
         onVerified(result.booking);
       } else if (result.challenge) {

@@ -17,6 +17,7 @@ export type Slot = Schemas['Slot'];
 export type ItemRequest = Schemas['AppointmentItemRequest'];
 export type OtpRequestResult = Schemas['PublicOtpRequestResult'];
 export type OtpChallenge = Schemas['OtpChallengeResponse'];
+export type MessageChannel = Schemas['MessageChannel'];
 export type BookingToken = Schemas['BookingTokenResult'];
 export type AppointmentCreate = Schemas['PublicAppointmentCreate'];
 export type PublicAppointment = Schemas['PublicAppointment'];
@@ -57,8 +58,17 @@ export function searchSlots(branchId: string, body: SlotSearchRequest): Promise<
   );
 }
 
-export function requestOtp(branchId: string, phone: string): Promise<OtpRequestResult> {
-  return unwrap(otpApi().POST('/api/v1/public/otp/request', { body: { phone, branchId } }));
+/** `channel` Sms: müşteri "SMS ile al" dedi, kod WhatsApp denenmeden SMS'ten gider (H-07 K3). */
+export function requestOtp(
+  branchId: string,
+  phone: string,
+  channel?: MessageChannel,
+): Promise<OtpRequestResult> {
+  return unwrap(
+    otpApi().POST('/api/v1/public/otp/request', {
+      body: { phone, branchId, ...(channel === 'Sms' ? { channel } : {}) },
+    }),
+  );
 }
 
 /** `rememberDevice`: aynı tarayıcıda sonraki randevuda kod adımı atlanır (kriter 9, T-51 (9)). */

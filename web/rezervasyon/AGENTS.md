@@ -25,7 +25,7 @@ Next.js (App Router), React 19, TypeScript strict, CSS Modules + `@omvila/design
 - Personel adımında ilk seçenek "Fark etmez" (marka ayarı kapalıysa gösterilmez; personel seçimi kapalıysa adım atlanır).
 - Gün şeridi `POST …/availability/days`, saat ızgarası `POST …/availability/slots`. Dolu gün: "Perşembe dolu · en yakın uygun saat …" + "Bekleme listesine katılın".
 - Telefon → `public/otp/request` → kod → `verify` → `bookingToken` (bellekte). `AlreadyVerified` gelirse kod adımı atlanır. "Tekrar hoş geldiniz, Ayşe" `knownCustomerFirstName`'den.
-- Bilgiler ekranı (Telefon.png): ad, telefon, not, "Aydınlatma metnini okudum ve anladım" (zorunlu; bağlantı salonun metnine, `/{slug}/aydinlatma`), kampanya izni (isteğe bağlı, varsayılan kapalı). İstekteki `privacyNoticeVersion` salon kartından (`PublicBrand.privacyNoticeVersion`, `lib/legal.ts`).
+- Bilgiler ekranı (Telefon.png): ad, telefon, not, "Aydınlatma metnini okudum ve anladım" (zorunlu; bağlantı salonun metnine, `/{slug}/aydinlatma`), kampanya izni (isteğe bağlı, varsayılan kapalı). İstekteki `privacyNoticeVersion` salon kartından (`PublicBrand.privacyNoticeVersion`, `lib/legal.ts`). Kanal kutusu kodun ve bildirimlerin kanalını yazar (`PublicBrand.messageChannels`, salonun WhatsApp anahtarı dahil); WhatsApp ve SMS ikisi de açıksa "SMS ile al" / "WhatsApp ile al" seçimi kod isteğine (`channel`) ve randevu oluşturmaya (`messageChannel`) gider (H-07 K3).
 - Onay ekranı: özet, paketten düşme anahtarı (`my-packages`), kapora kutusu (hizmette kapora varsa bilgi). Alt not: "Ödeme sayfadan alınmaz; havaleyi kendi bankanızdan yaparsınız."
 - `Randevuyu oluştur` → `Idempotency-Key` ile. Sonuç:
   - `Confirmed` → Başarı ("Randevunuz onaylandı").

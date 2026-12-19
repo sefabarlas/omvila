@@ -58,7 +58,8 @@ const brand = (overrides) => ({
   showPrices: true,
   bookingEnabled: true,
   privacyNoticeVersion: '2026-12-03',
-  messageChannels: { whatsAppEnabled: true, smsEnabled: false },
+  // Canlıdaki durum (T-177): WhatsApp ve SMS ikisi de açık; Bilgileriniz'de "SMS ile al" görünür (H-07 K3).
+  messageChannels: { whatsAppEnabled: true, smsEnabled: true },
   rating: null,
   branches: [branch({})],
   gallery,
