@@ -186,6 +186,9 @@ public static class PlatformDefaults
     /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: DevSmsLogRetentionDays 30 (sahte SMS günlüğü, yalnız test ortamları; T-169).</summary>
     public const int DevSmsLogRetentionDays = 30;
 
+    /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: JobRunRetentionDays 7 (periyodik iş çalışma kayıtları, infra.job_runs; saniyede bir çalışan işler günde ~160 bin satır yazar).</summary>
+    public const int JobRunRetentionDays = 7;
+
     /// <summary>sureler-ve-ayarlar.md § KVKK ve saklama: WalkInTicketRetentionDays 30 (karta bağlı olmayan kapıda sıra bileti sıra gününden sonra silinir; T-169).</summary>
     public const int WalkInTicketRetentionDays = 30;
 
