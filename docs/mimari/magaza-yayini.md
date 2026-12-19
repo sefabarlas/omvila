@@ -30,7 +30,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Ekran görüntüsü listesi ve üretimi | (c) | § 6; altı görsel 19 Aralık'ta gerçek uygulamayla üretildi (§ 6.1); dosyalar depo dışında, ürün sahibine teslim edildi |
 | Derleme ayarları (`--dart-define`) | (c) | § 7; canlı yapı 119 (18 Aralık) doğru adreslerle TestFlight'ta |
 | İnceleme ekibinin girişi (telefon + kod) | (c) | #543; canlıda açık (iki numara ve kod `production.env`'de, 17 Aralık) |
-| Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" inceleme numarasıyla kayıtlı, 18 hizmet ve 4 randevu var; kurulum adımları bitmedi (durum `Onboarding`), müşteri inceleme numarası hiç girmedi |
+| Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" kuruldu (durum `Active`, 19.12.2026): 18 hizmet, 7 personel, 6 uydurma müşteri, 21.12–2.1 arasında 10 onaylı randevu; randevu hatırlatmaları kapalı; müşteri inceleme numarası hiç girmedi |
 | OMVILA İşletme'de hesap silme | (c) | § 8 R1: Apple 5.1.1(v); API, uygulama, platform paneli main'de (#568, #570, #571, #573, #576) |
 | Canlıda platform panelinin "Kapatma talebi" sekmesi | (c) | 19 Aralık'ta `canli-dagitim` ile `53a4e14b` canlıda (önce test sunucusunda denendi); #572, #573, #576 dahil |
 | Gönderilecek iOS yapısı | (b) | 19 Aralık: iki uygulama canlı ortamla yapı 122 (`53a4e14b`, R6 Info.plist dahil) TestFlight'a yüklendi. K3 birleşirse `mobil-yayin-ios` (ikisi, canli) yeniden çalıştırılır; gönderimde en son yapı seçilir |
@@ -69,7 +69,7 @@ Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkı�
 **20 Aralık (Pazar): canlı ortam**
 
 - [x] GitHub › Actions › `canli-dagitim` › Run workflow: güncel `main`; Environment onayını verin (19 Aralık, `53a4e14b`). Platform panelinde Onaylar › "Kapatma talebi" sekmesi görünmeli (incelemeci sahibin "Hesabı sil" akışını denerse talep buraya düşer).
-- [ ] Demo işletmeyi tamamlayın (§ 5.1): işletme inceleme numarasıyla OMVILA İşletme'ye girin, Bugün'deki kurulum adımlarını bitirin (rezervasyon bağlantısını paylaşma adımı dahil; işletme `Onboarding`'den `Active`'e geçer). Uydurma adlarla 5–6 müşteri ve önümüzdeki iki haftaya dağılmış 8–10 randevu ekleyin; en az biri "Onay bekliyor" olsun. Gerçek kişi adı ve telefonu kullanmayın.
+- [x] Demo işletmeyi tamamlayın (§ 5.1): işletme inceleme numarasıyla OMVILA İşletme'ye girin, Bugün'deki kurulum adımlarını bitirin (rezervasyon bağlantısını paylaşma adımı dahil; işletme `Onboarding`'den `Active`'e geçer). Uydurma adlarla 5–6 müşteri ve önümüzdeki iki haftaya dağılmış 8–10 randevu ekleyin; en az biri "Onay bekliyor" olsun. Gerçek kişi adı ve telefonu kullanmayın. **Yapıldı (19.12.2026):** işletme `Active`; müşteriler `0528 000 01 0x` bloğunda (tahsis edilmemiş), randevular panelden "Müşteriye mesaj gönder" kapalı girildi, bu işletmede hatırlatmalar kapatıldı (Ayarlar › Bildirimler ve SMS), gönderilen mesaj yok. "Onay bekliyor" randevu yok: yalnız rezervasyon sayfasındaki talepten doğar, gerçek bir telefona kod ister. Tarihi geçen randevular "Gelmedi"ye döner; inceleme Ocak'a uzarsa gönderimden önce ileri tarihli randevu eklenir.
 - [ ] Müşteri inceleme numarasını **kullanmayın**: incelemeci boş ekrandaki "Bağlantıyı yapıştır" ile başlar (§ 5.2 notu); bu düğme yalnız salonu olmayan müşteride görünür. Müşteri akışını kendi numaranızla deneyin: `https://omvila.com.tr/kuafor-defne` bağlantısını yapıştırın, bir randevu talebi gönderin, işletme uygulamasında talebin geldiğini görün, sonra talebi iptal edin.
 
 **21 Aralık (Pazartesi): yapı**
@@ -268,7 +268,7 @@ Toplanan türler (hepsi "toplanıyor", "isteğe bağlı değil" yalnız telefon 
 - Değişkenler boşken mekanizma kapalıdır. Yarım ayar veya zayıf kod (`111111`, `123456`) açılışı durdurur.
 - Numaralar gerçek bir kişiye ait olmamalıdır (ör. hiç tahsis edilmemiş bir blok).
 - İnceleme numarası canlıda ayrı bir demo işletmeye ("Kuaför Defne", sahibi uydurma "Defne Kaya") bağlıdır; ürün sahibi işletme numarasıyla OMVILA İşletme'den kaydolup işletmeyi kurar. İçinde uydurma müşteriler, hizmetler ve randevular vardır, gerçek kişi yoktur. Müşteri incelemecisi bu işletmenin `omvila.com.tr/{slug}` bağlantısıyla salonu ekler ve randevu alır.
-- Canlıdaki durum (19 Aralık 2026): değişkenler dolu (17 Aralık'tan beri). İşletme numarası "Kuaför Defne"nin (`kuafor-defne`) sahibi; işletme `Onboarding`'de, aboneliği deneme sürümünde, 18 hizmet ve 4 randevu var. Müşteri numarasıyla henüz giriş yapılmadı. Kurulumun bitirilmesi ve örnek randevular § 2.2'de.
+- Canlıdaki durum (19 Aralık 2026): değişkenler dolu (17 Aralık'tan beri). İşletme numarası "Kuaför Defne"nin (`kuafor-defne`) sahibi; işletme `Active`, aboneliği deneme sürümünde; 18 hizmet, 6 uydurma müşteri, 21.12–2.1 arasında 10 randevu, hatırlatmalar kapalı. Müşteri numarasıyla henüz giriş yapılmadı.
 - Kod sızarsa erişilen tek veri bu demo işletmedir; değişkenler boşaltılıp API yeniden başlatılınca kapanır. İnceleme bitince kapatılır, her sürüm gönderiminde yeniden açılır.
 
 ### 5.2 Notlar (App Store "Notlar", Play "Uygulama erişimi" talimatı)
