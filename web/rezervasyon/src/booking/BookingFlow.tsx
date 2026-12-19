@@ -55,7 +55,7 @@ import type { Selection, Step } from './selection';
 import { SalonGallery } from './SalonGallery';
 import { AsideSummary, SummaryCard } from './SummaryCard';
 import { BranchStep } from './steps/BranchStep';
-import { emptyDetails } from './steps/DetailsStep';
+import { canChooseChannel, emptyDetails } from './steps/DetailsStep';
 import type { DetailsForm } from './steps/DetailsStep';
 import { ServicesStep } from './steps/ServicesStep';
 import { compactWhen, countLabel, longWhen, summarize, totalLabel } from './summary';
@@ -626,6 +626,9 @@ export function BookingFlow({ brand, initialSearch, clock = systemClock }: Booki
             fullName={form.fullName}
             note={form.note}
             marketingConsent={form.marketing}
+            {...(canChooseChannel(brand.messageChannels)
+              ? { messageChannel: form.messageChannel }
+              : {})}
             privacyNoticeVersion={privacyNoticeVersionOf(brand)}
             services={summary.lines.map((line) => ({ id: line.serviceId, name: line.name }))}
             summary={(packaged) => summaryCard(undefined, depositHintFor(packaged), packaged)}

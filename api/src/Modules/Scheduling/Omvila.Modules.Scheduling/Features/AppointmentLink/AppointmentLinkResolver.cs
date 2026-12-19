@@ -77,6 +77,6 @@ internal sealed class AppointmentLinkResolver(
         var account = appointment.DisplayStatus == DisplayStatus.DepositPending ? await bankAccounts.GetActiveAsync(appointment.BrandId, ct) : null;
         var view = PublicAppointmentMapper.Map(appointment, code, booking.AppointmentPageUrl(code), card, settings, staff, account, clock.GetCurrentInstant());
         // Kural: dilim-08 kabul kriteri 12 (Randevum "Sadakat kartınız 7/10"; kural kapalıysa alan yok)
-        return view with { LoyaltyCard = await loyalty.GetProgressAsync(appointment.BrandId, appointment.BrandCustomerId, ct), MessageChannels = channels };
+        return view with { LoyaltyCard = await loyalty.GetProgressAsync(appointment.BrandId, appointment.BrandCustomerId, ct), MessageChannels = channels.ForBrand(await tenants.AllowsCustomerWhatsAppAsync(appointment.BrandId, ct)) };
     }
 }

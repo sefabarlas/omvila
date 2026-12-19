@@ -12,6 +12,7 @@ using Omvila.Modules.Notifications;
 using Omvila.SharedKernel;
 using Omvila.TestKit;
 using Omvila.Modules.Customers;
+using Omvila.Modules.Tenancy;
 
 namespace Omvila.Modules.Identity.IntegrationTests;
 
@@ -48,7 +49,7 @@ public sealed class OtpBudgetTests(PostgresFixture db) : IAsyncLifetime
         settings["Auth:Otp:GlobalMaxPerDay"] = "6";
         settings["Auth:Otp:GlobalAlertPercent"] = "50";
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
-        _services = db.CreateServices(configure: s => s.AddIdentityModule(configuration).AddNotificationsModule(configuration).AddCustomersModule().AddSingleton<ILogger<OtpBudget>>(_logs));
+        _services = db.CreateServices(configure: s => s.AddIdentityModule(configuration).AddNotificationsModule(configuration).AddCustomersModule().AddTenancyModule(configuration).AddSingleton<ILogger<OtpBudget>>(_logs));
     }
 
     public async ValueTask DisposeAsync() => await _services.DisposeAsync();

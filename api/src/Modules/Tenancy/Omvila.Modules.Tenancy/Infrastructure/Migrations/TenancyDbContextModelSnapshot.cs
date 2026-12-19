@@ -20,7 +20,7 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("tenancy")
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -457,6 +457,10 @@ namespace Omvila.Modules.Tenancy.Infrastructure.Migrations
                     b.Property<Instant?>("CustomPrivacyNoticeUpdatedUtc")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("custom_privacy_notice_updated_utc");
+
+                    b.Property<bool>("CustomerWhatsAppEnabled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("customer_whats_app_enabled");
 
                     b.Property<int>("DefaultBranchTransferMinutes")
                         .HasColumnType("integer")

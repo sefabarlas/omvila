@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -10,8 +12,9 @@ import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
 import 'package:omvila_musteri/shared/widgets/ic_sayfa.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-/// İzinlerim (Izinler): randevu mesajları kapatılamaz (açıklama); salon
-/// bazında kampanya izni anahtarı; "Hesabımı ve verilerimi sil".
+/// İzinlerim (Izinler): randevu mesajları kapatılamaz (açıklama); WhatsApp ve
+/// SMS ikisi de açıkken salon bazında randevu mesajı kanalı (KARAR-GUNLUGU
+/// K3); salon bazında kampanya izni anahtarı; "Hesabımı ve verilerimi sil".
 class IzinlerEkrani extends ConsumerStatefulWidget {
   /// Ekran.
   const new({super.key});
@@ -38,10 +41,68 @@ class _IzinlerEkraniState extends ConsumerState<IzinlerEkrani> {
     }
   }
 
+  Future<void> _choose(MeConsent consent, MessageChannel channel) async {
+    final id = consent.brand.id;
+    setState(() => _busy.add(id));
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(consentsProvider.notifier).setChannel(id, channel);
+    } on ApiProblem catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) {
+        setState(() => _busy.remove(id));
+      }
+    }
+  }
+
+  Widget _channelRow(MeConsent c) {
+    final r = context.omvilaRenkler;
+    return Padding(
+      padding: const EdgeInsets.all(OmvilaBosluk.bosluk4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            c.brand.name,
+            style: OmvilaYazi.govdeGuclu.copyWith(color: r.metin),
+          ),
+          Text(
+            '${c.brand.name} adına OMVILA gönderir',
+            style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+          ),
+          const SizedBox(height: OmvilaBosluk.bosluk3),
+          IgnorePointer(
+            ignoring: _busy.contains(c.brand.id),
+            child: OmvilaSegment<MessageChannel>(
+              ogeler: const [
+                OmvilaSegmentOgesi(MessageChannel.whatsApp, 'WhatsApp'),
+                OmvilaSegmentOgesi(MessageChannel.sms, 'SMS'),
+              ],
+              // Kayıt yoksa WhatsApp (MeConsent.messageChannel).
+              secili: c.messageChannel == MessageChannel.sms
+                  ? MessageChannel.sms
+                  : MessageChannel.whatsApp,
+              onSecildi: (v) {
+                if (v != c.messageChannel) {
+                  unawaited(_choose(c, v));
+                }
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final r = context.omvilaRenkler;
     final consents = ref.watch(consentsProvider);
+    final kanallar = ref.watch(kanallarProvider);
+    // Seçici yalnız WhatsApp ve SMS ikisi de açıkken (H-07 K3).
+    final choosable =
+        kanallar != null && kanallar.whatsAppEnabled && kanallar.smsEnabled;
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.only(
         top: OmvilaBosluk.bosluk2,
@@ -61,9 +122,11 @@ class _IzinlerEkraniState extends ConsumerState<IzinlerEkrani> {
 
     return IcSayfa(
       baslik: 'İzinlerim',
-      aciklama:
-          'Kampanya mesajlarını her salon için ayrı ayrı açıp '
-          'kapatabilirsiniz.',
+      aciklama: choosable
+          ? 'Randevu mesajlarının nereden geleceğini ve kampanya '
+                'mesajlarını her salon için ayrı ayrı seçebilirsiniz.'
+          : 'Kampanya mesajlarını her salon için ayrı ayrı açıp '
+                'kapatabilirsiniz.',
       onRefresh: () => ref.refresh(consentsProvider.future),
       children: [
         heading('Randevu mesajları'),
@@ -87,13 +150,19 @@ class _IzinlerEkraniState extends ConsumerState<IzinlerEkrani> {
                   'Onay, hatırlatma ve değişiklik mesajları randevunun '
                   'parçasıdır, her zaman gönderilir. Uygulama bildirimleri '
                   'açıksa önce bildirim gelir, ulaşmazsa '
-                  '${mesajYolu(ref.watch(kanallarProvider))} gönderilir.',
+                  '${choosable ? 'seçtiğiniz kanaldan' : mesajYolu(kanallar)} '
+                  'gönderilir.',
                   style: OmvilaYazi.ikincil.copyWith(color: r.metin),
                 ),
               ),
             ],
           ),
         ),
+        if (choosable)
+          if (consents case AsyncData(:final value) when value.isNotEmpty) ...[
+            const SizedBox(height: OmvilaBosluk.bosluk3),
+            GrupKarti(children: [for (final c in value) _channelRow(c)]),
+          ],
         const SizedBox(height: OmvilaBosluk.bosluk4),
         heading('Kampanyalar'),
         ...switch (consents) {

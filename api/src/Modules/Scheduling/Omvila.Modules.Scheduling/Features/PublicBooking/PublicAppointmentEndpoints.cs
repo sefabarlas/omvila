@@ -105,7 +105,7 @@ internal static class PublicAppointmentEndpoints
         var account = appointment.DisplayStatus == DisplayStatus.DepositPending ? await bankAccounts.GetActiveAsync(scope.BrandId, ct) : null;
         var view = PublicAppointmentMapper.Map(
             appointment, accessCode!.Code, booking.AppointmentPageUrl(accessCode.Code), card!, settings!, staff, account, clock.GetCurrentInstant()) with
-        { MessageChannels = channels };
+        { MessageChannels = channels.ForBrand(await tenants.AllowsCustomerWhatsAppAsync(scope.BrandId, ct)) };
         http.Response.Headers.ETag = ETagVersion.Format(appointment.Version);
         return TypedResults.Created($"/api/v1/public/appointments/{accessCode.Code}", view);
     }

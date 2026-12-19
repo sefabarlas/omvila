@@ -11,6 +11,7 @@ using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Notifications.Jobs;
 using Omvila.TestKit;
 using Omvila.Modules.Customers;
+using Omvila.Modules.Tenancy;
 
 namespace Omvila.Modules.Notifications.IntegrationTests;
 
@@ -402,7 +403,7 @@ public sealed class WhatsAppDispatchTests(PostgresFixture db) : IAsyncLifetime
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
         return db.CreateServices(configure: services =>
         {
-            services.AddNotificationsModule(configuration).AddCustomersModule();
+            services.AddNotificationsModule(configuration).AddCustomersModule().AddTenancyModule(configuration);
             services.Configure<WhatsAppOptions>(o =>
             {
                 o.Provider = WhatsAppOptions.FakeProvider;

@@ -228,10 +228,11 @@ void main() {
     fileName: 'yr_onay',
     screen: () => const OnayEkrani(),
     deps: () => TestDeps(
+      // WhatsApp ve SMS açık: "SMS ile al" görünür (YROnay.png; H-07 K3).
       booking: FakeBookingRepository(
         catalogValue: kuaforDefneKatalog(depositLira: 150),
         usable: [fonPaketi],
-      ),
+      )..brandValue = kuaforDefneKarti(smsEnabled: true),
     ),
     overrides: [
       seedBooking(

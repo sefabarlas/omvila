@@ -18,4 +18,4 @@ internal sealed record PublicBrandResponse(
     string PrivacyNoticeVersion,
     PublicRating? Rating,
     IReadOnlyList<PublicBranchResponse> Branches,
-    MessageChannels MessageChannels);
+    BrandMessageChannels MessageChannels);

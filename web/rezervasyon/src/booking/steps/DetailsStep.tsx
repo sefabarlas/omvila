@@ -8,7 +8,7 @@ import type { ReactNode, SyntheticEvent } from 'react';
 import { StateBanner } from '@/components/StateBanner';
 import { privacyNoticePath } from '@/lib/legal';
 import { requestOtp } from '../booking-api';
-import type { BookingToken, OtpChallenge } from '../booking-api';
+import type { BookingToken, MessageChannel, OtpChallenge } from '../booking-api';
 import { CheckboxField } from '../fields/CheckboxField';
 import fieldStyles from '../fields/fields.module.css';
 import { TextField } from '../fields/TextField';
@@ -21,6 +21,8 @@ export interface DetailsForm {
   note: string;
   privacy: boolean;
   marketing: boolean;
+  /** Randevu mesajlarının kanalı (H-07 K3, "SMS ile al"); yalnız WhatsApp ve SMS ikisi de açıkken seçilir. */
+  messageChannel: MessageChannel;
 }
 
 export const emptyDetails: DetailsForm = {
@@ -29,7 +31,13 @@ export const emptyDetails: DetailsForm = {
   note: '',
   privacy: false,
   marketing: false,
+  messageChannel: 'WhatsApp',
 };
+
+/** Müşteri kanal seçebilir mi: WhatsApp ve SMS ikisi de açık (salon anahtarı dahil, MessageChannels). */
+export function canChooseChannel(channels: MessageChannels | undefined): boolean {
+  return channels?.whatsAppEnabled === true && channels.smsEnabled;
+}
 
 type Errors = Partial<Record<'fullName' | 'phone' | 'privacy', string>>;
 
@@ -66,6 +74,8 @@ function validate(form: DetailsForm): Errors {
  * Bilgileriniz (Telefon.png): ad, telefon, not, aydınlatma metnini okudum ve anladım (zorunlu; onay değil, Kurul ilke
  * kararı 2026/347: bilgiler randevu sözleşmesi için işlenir) ve kampanya izni (açık rıza; isteğe bağlı,
  * varsayılan kapalı). Kod isteğinde güvenilir cihaz çerezi gider; aynı telefonsa kod adımı atlanır (kriter 9).
+ * Kanal kutusu kodun ve bildirimlerin nereden geleceğini yazar; WhatsApp ve SMS ikisi de açıksa "SMS ile al" / "WhatsApp ile al"
+ * seçimi sunar (H-07 K3). Seçim kod isteğine ve randevu oluştururken tercih kaydına gider.
  */
 export function DetailsStep({
   brandName,
@@ -81,6 +91,13 @@ export function DetailsStep({
   waitlist = false,
 }: DetailsStepProps) {
   const openChannels = resolveChannels(channels);
+  const choosable = canChooseChannel(openChannels);
+  // Seçim varken kutu seçilen kanalı yazar (Telefon.png: "WhatsApp'tan gelir" / "SMS ile gelir"); SMS yedeği bağlantıda.
+  const via = choosable
+    ? form.messageChannel === 'Sms'
+      ? 'SMS ile'
+      : "WhatsApp'tan"
+    : viaChannels(openChannels);
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState<unknown>(null);
   const [sending, setSending] = useState(false);
@@ -103,7 +120,7 @@ export function DetailsStep({
     }
     setSending(true);
     try {
-      const result = await requestOtp(branchId, phone);
+      const result = await requestOtp(branchId, phone, choosable ? form.messageChannel : undefined);
       if (result.status === 'AlreadyVerified' && result.booking) {
         onVerified(result.booking, phone);
       } else if (result.challenge) {
@@ -161,11 +178,31 @@ export function DetailsStep({
         maxLength={20}
         value={form.phone}
         error={errors.phone}
-        hint={`Doğrulama kodu bu numaraya ${viaChannels(openChannels)} gelir. Şifre veya üyelik gerekmez.`}
+        hint="Şifre veya üyelik gerekmez."
         onChange={(event) => {
           set('phone', event.target.value);
         }}
       />
+      {/* WhatsApp mesajı OMVILA numarasından gelir; kimin adına gittiği önceden söylenir (T-176 (8)). */}
+      <div className={styles.channelBox}>
+        <p>
+          Doğrulama kodu ve randevu bildirimleri {via} gelir.
+          {openChannels.whatsAppEnabled
+            ? ` Bildirimleri ${brandName} adına OMVILA gönderir.`
+            : null}
+        </p>
+        {choosable ? (
+          <button
+            type="button"
+            className={styles.channelSwitch}
+            onClick={() => {
+              set('messageChannel', form.messageChannel === 'Sms' ? 'WhatsApp' : 'Sms');
+            }}
+          >
+            {form.messageChannel === 'Sms' ? 'WhatsApp ile al' : 'SMS ile al'}
+          </button>
+        ) : null}
+      </div>
       {waitlist ? null : (
         <TextField
           label="Salona notunuz (isteğe bağlı)"
@@ -203,12 +240,6 @@ export function DetailsStep({
           <span className={fieldStyles.optional}>(İsteğe bağlı)</span>
         </CheckboxField>
       )}
-      {/* WhatsApp mesajı OMVILA numarasından gelir; kimin adına gittiği önceden söylenir (T-176 (8)). */}
-      {openChannels.whatsAppEnabled ? (
-        <p className={styles.note}>
-          Randevu bildirimleri {brandName} adına {viaChannels(openChannels)} gelir.
-        </p>
-      ) : null}
       {failure ? (
         limited ? (
           <StateBanner

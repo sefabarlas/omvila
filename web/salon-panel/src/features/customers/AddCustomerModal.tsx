@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ApiProblem, idempotencyKey } from '@omvila/api-client-ts';
+import { viaChannels } from '@omvila/ui-web/channels';
 import { errorMessage } from '@omvila/ui-web/errors';
 import { parseMobilePhone } from '@omvila/ui-web/format';
 import { Banner, Button, Checkbox, Modal, TextField, useToast } from '@omvila/ui-web/panel';
@@ -11,6 +12,7 @@ import { z } from 'zod';
 import { useApi } from '@/app/api-context';
 import { useClock } from '@/app/clock';
 import { defaultTimeZone } from '@/app/config';
+import { useSession } from '@/app/session';
 import { customerQuery, useCreateCustomer } from './api';
 import styles from './Customers.module.css';
 import { inlineDayLabel } from './labels';
@@ -62,6 +64,7 @@ export function AddCustomerModal({
   const api = useApi();
   const clock = useClock();
   const toast = useToast();
+  const { channels } = useSession();
   const create = useCreateCustomer();
   const [key] = useState(() => idempotencyKey()['Idempotency-Key']);
   // Kayıtlı numara: mevcut kartın kimliği (meta yoksa null: eşzamanlı ekleme, T-46 (7)).
@@ -216,10 +219,20 @@ export function AddCustomerModal({
         <div className={styles.full}>
           <Checkbox
             label="Randevu bilgilendirme mesajları gönderilsin"
-            description="Onay, hatırlatma ve değişiklik mesajları."
+            description={`Onay, hatırlatma ve değişiklik mesajları ${viaChannels(channels)} gider.`}
             {...form.register('sendAppointmentSms')}
           />
         </div>
+        {channels.whatsAppEnabled ? (
+          // KARAR-GUNLUGU K3, T-176 (8): müşteriyi WhatsApp konusunda salon bilgilendirir; SMS'i müşteri seçer.
+          <p className={styles.formNote}>
+            Mesajları işletmeniz adına OMVILA gönderir. Müşteriyi WhatsApp kullanımı konusunda siz
+            bilgilendirirsiniz
+            {channels.smsEnabled
+              ? "; müşteri SMS'i online randevuda veya OMVILA uygulamasında seçebilir."
+              : '.'}
+          </p>
+        ) : null}
         <p className={styles.formNote}>
           Kampanya mesajı izni müşteriden alınır. Müşteri ilk randevusunda onay verebilir.
         </p>

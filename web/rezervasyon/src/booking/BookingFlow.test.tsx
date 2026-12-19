@@ -173,6 +173,41 @@ describe('online randevu akışı', () => {
     expect(create?.request.credentials).not.toBe('include');
   });
 
+  // Kural: KARAR-GUNLUGU K3 — "SMS ile al" seçimi kod isteğinde ve randevu oluştururken tercih kaydına gider.
+  it('WhatsApp ve SMS açık salonda "SMS ile al" kod ve randevu isteğine gider', async () => {
+    const calls = mockBooking();
+    const user = renderFlow(
+      detailsSearch(),
+      brandFixture({ messageChannels: { whatsAppEnabled: true, smsEnabled: true } }),
+    );
+    await user.click(await screen.findByRole('button', { name: 'SMS ile al' }));
+    await fillDetails(user);
+    expect(lastCall(calls, '/otp/request')?.body).toMatchObject({ channel: 'Sms' });
+
+    await user.type(
+      await screen.findByRole('textbox', { name: 'Doğrulama kodu, hane 1' }),
+      '482193',
+    );
+    await user.click(await screen.findByRole('button', { name: 'Randevuyu oluştur' }));
+    expect(await screen.findByRole('heading', { name: 'Randevunuz onaylandı' })).toBeTruthy();
+    expect(lastCall(calls, '/appointments')?.body).toMatchObject({ messageChannel: 'Sms' });
+  });
+
+  it('kanal seçimi olmayan salonda randevu isteğinde kanal gönderilmez', async () => {
+    const calls = mockBooking();
+    const user = renderFlow(detailsSearch());
+    expect(await screen.findByText(/bildirimleri SMS ile gelir/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'SMS ile al' })).toBeNull();
+    await fillDetails(user);
+    await user.type(
+      await screen.findByRole('textbox', { name: 'Doğrulama kodu, hane 1' }),
+      '482193',
+    );
+    await user.click(await screen.findByRole('button', { name: 'Randevuyu oluştur' }));
+    expect(await screen.findByRole('heading', { name: 'Randevunuz onaylandı' })).toBeTruthy();
+    expect(lastCall(calls, '/appointments')?.body).not.toHaveProperty('messageChannel');
+  });
+
   it('onay gerektiren salonda talep ekranı: "Onay bekliyor", kalan yanıt süresi (Dilim 3 kriter 1)', async () => {
     mockBooking({
       routes: [

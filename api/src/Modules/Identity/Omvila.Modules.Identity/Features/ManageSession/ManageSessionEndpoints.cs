@@ -83,6 +83,6 @@ internal static class ManageSessionEndpoints
             [.. tenant.Branches.Select(b => new SessionBranch(b.Id, b.Name))],
             new SessionSubscription(subscription.Status, subscription.TrialEndsOn, subscription.PastDueSince, subscription.ReadOnlyOn),
             smsCredits,
-            channels));
+            channels.ForBrand(await tenants.AllowsCustomerWhatsAppAsync(tenant.BrandId, ct))));
     }
 }

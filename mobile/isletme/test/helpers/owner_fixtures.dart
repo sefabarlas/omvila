@@ -49,6 +49,7 @@ Map<String, Object?> notificationSettingsJson() => {
   'reminderOffsetsMinutes': [1440, 120],
   'reviewInviteEnabled': true,
   'weeklySummaryEmailEnabled': true,
+  'whatsAppEnabled': true,
   'templates': [
     _template(
       'appointment.confirmed',

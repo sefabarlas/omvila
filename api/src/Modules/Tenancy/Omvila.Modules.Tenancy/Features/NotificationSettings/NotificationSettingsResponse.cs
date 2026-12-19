@@ -11,9 +11,10 @@ internal sealed record NotificationSettingsResponse(
     IReadOnlyList<int> ReminderOffsetsMinutes,
     bool ReviewInviteEnabled,
     bool WeeklySummaryEmailEnabled,
+    bool WhatsAppEnabled,
     IReadOnlyList<object> Templates,
     string Version)
 {
     public static NotificationSettingsResponse From(BrandSettings s) =>
-        new(s.ReminderOffsetsMinutes, s.ReviewInviteEnabled, s.WeeklySummaryEmailEnabled, [], s.Version.ToString(CultureInfo.InvariantCulture));
+        new(s.ReminderOffsetsMinutes, s.ReviewInviteEnabled, s.WeeklySummaryEmailEnabled, s.CustomerWhatsAppEnabled, [], s.Version.ToString(CultureInfo.InvariantCulture));
 }

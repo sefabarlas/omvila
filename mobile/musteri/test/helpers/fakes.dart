@@ -238,16 +238,7 @@ final class FakeBookingRepository implements BookingRepository {
 
   /// Salon kartı; yoksa 404. Varsayılan: aydınlatma metni sürümü
   /// `2026-12-03`, şubesiz.
-  PublicBrand? brandValue = PublicBrand(
-    id: 'b1',
-    name: 'Kuaför Defne',
-    slug: 'kuafor-defne',
-    coverColor: PublicBrandCoverColorEnum.petrol,
-    showPrices: true,
-    bookingEnabled: true,
-    privacyNoticeVersion: '2026-12-03',
-    branches: const [],
-  );
+  PublicBrand? brandValue = kuaforDefneKarti();
   List<UsablePackageItem> usable;
   DaySearchResult? dayResult;
   Object? daysError;
@@ -475,6 +466,7 @@ final class FakeProfileRepository implements ProfileRepository {
   Object? consentsError;
   Object? consentUpdateError;
   final consentUpdates = <(String, bool)>[];
+  final channelUpdates = <(String, MessageChannel)>[];
 
   DeletionPreview? preview;
   Object? previewError;
@@ -519,6 +511,31 @@ final class FakeProfileRepository implements ProfileRepository {
             marketingGranted: granted,
             updatedUtc: c.updatedUtc,
             messageChannel: c.messageChannel,
+          )
+        else
+          c,
+    ];
+    return Future.syncValue(consentList);
+  }
+
+  @override
+  Future<List<MeConsent>> setMessageChannel(
+    String brandId,
+    MessageChannel channel,
+  ) {
+    channelUpdates.add((brandId, channel));
+    if (consentUpdateError != null) {
+      return Future.error(consentUpdateError!);
+    }
+
+    consentList = [
+      for (final c in consentList)
+        if (c.brand.id == brandId)
+          MeConsent(
+            brand: c.brand,
+            marketingGranted: c.marketingGranted,
+            updatedUtc: c.updatedUtc,
+            messageChannel: channel,
           )
         else
           c,
@@ -642,3 +659,20 @@ final class FakeWaitlistRepository implements WaitlistRepository {
     return _answer<void>(null, actionError);
   }
 }
+
+/// Kuaför Defne salon kartı: aydınlatma metni sürümü `2026-12-03`, şubesiz;
+/// [smsEnabled] ise WhatsApp ve SMS ikisi de açık (H-07 K3), değilse kanal
+/// bilgisi yok.
+PublicBrand kuaforDefneKarti({bool smsEnabled = false}) => PublicBrand(
+  id: 'b1',
+  name: 'Kuaför Defne',
+  slug: 'kuafor-defne',
+  coverColor: PublicBrandCoverColorEnum.petrol,
+  showPrices: true,
+  bookingEnabled: true,
+  privacyNoticeVersion: '2026-12-03',
+  branches: const [],
+  messageChannels: smsEnabled
+      ? MessageChannels(whatsAppEnabled: true, smsEnabled: true)
+      : null,
+);

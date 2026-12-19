@@ -57,6 +57,22 @@ Future<TestDeps> _pump(
   return deps;
 }
 
+PublicBrand _brandWith({required bool whatsApp, required bool sms}) =>
+    PublicBrand(
+      id: 'b1',
+      name: 'Kuaför Defne',
+      slug: 'kuafor-defne',
+      coverColor: PublicBrandCoverColorEnum.petrol,
+      showPrices: true,
+      bookingEnabled: true,
+      privacyNoticeVersion: '2026-12-03',
+      branches: const [],
+      messageChannels: MessageChannels(
+        whatsAppEnabled: whatsApp,
+        smsEnabled: sms,
+      ),
+    );
+
 BookingDraft _read(WidgetTester tester, Type screen) =>
     ProviderScope.containerOf(tester.element(find.byType(screen)))
         .read(bookingProvider)!;
@@ -501,6 +517,63 @@ void main() {
         [('fon', 'cpi-fon')],
       );
     });
+
+    // Kural: KARAR-GUNLUGU K3, T-176 (8)(c) — "SMS ile al" yalnız salonda
+    // WhatsApp ve SMS ikisi de açıkken; seçim randevu isteğinde gider.
+    testWidgets('"SMS ile al" seçimi randevu isteğine gider', (tester) async {
+      final booking = FakeBookingRepository(catalogValue: kuaforDefneKatalog())
+        ..brandValue = _brandWith(whatsApp: true, sms: true)
+        ..createAnswers.add(olusan());
+      await _pump(tester, const OnayEkrani(), draft: draft(), booking: booking);
+      expect(
+        find.textContaining(
+          'Randevu mesajlarını Kuaför Defne adına OMVILA bildirimle veya '
+          "WhatsApp'tan gönderir.",
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('SMS ile al'));
+      await tester.pump();
+      expect(
+        find.textContaining(
+          'bildirimle veya SMS ile gönderir.',
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('WhatsApp ile al'), findsOneWidget);
+      await tester.tap(find.text('Randevuyu oluştur'));
+      await tester.pumpAndSettle();
+      expect(booking.created.single.$1.messageChannel, MessageChannel.sms);
+    });
+
+    testWidgets(
+      'seçim yapılmazsa kanal gönderilmez; tek kanalda bağlantı yok',
+      (tester) async {
+        final booking =
+            FakeBookingRepository(catalogValue: kuaforDefneKatalog())
+              ..brandValue = _brandWith(whatsApp: true, sms: false)
+              ..createAnswers.add(olusan());
+        await _pump(
+          tester,
+          const OnayEkrani(),
+          draft: draft(),
+          booking: booking,
+        );
+        expect(
+          find.textContaining(
+            "adına OMVILA bildirimle veya WhatsApp'tan gönderir.",
+            findRichText: true,
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('SMS ile al'), findsNothing);
+        await tester.tap(find.text('Randevuyu oluştur'));
+        await tester.pumpAndSettle();
+        expect(booking.created.single.$1.messageChannel, isNull);
+      },
+    );
 
     testWidgets('kapora bekleniyorsa havale ekranı', (tester) async {
       final booking = FakeBookingRepository(catalogValue: kuaforDefneKatalog())

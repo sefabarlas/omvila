@@ -7,6 +7,7 @@ import { StateBanner } from '@/components/StateBanner';
 import { createAppointment, listMyPackages } from '../booking-api';
 import type {
   ItemRequest,
+  MessageChannel,
   Money,
   PublicAppointment,
   Slot,
@@ -28,6 +29,8 @@ interface ConfirmStepProps {
   fullName: string;
   note: string;
   marketingConsent: boolean;
+  /** Randevu mesajı kanal tercihi (H-07 K3); yalnız seçim sunulduysa gönderilir. */
+  messageChannel?: MessageChannel;
   /** Salonun aydınlatma metni sürümü (PublicBrand.privacyNoticeVersion). */
   privacyNoticeVersion: string;
   /** Seçilen hizmetler (paket anahtarının adı: "Fön paketinizden düşülsün"). */
@@ -70,6 +73,7 @@ export function ConfirmStep({
   fullName,
   note,
   marketingConsent,
+  messageChannel,
   privacyNoticeVersion,
   services,
   summary,
@@ -123,6 +127,7 @@ export function ConfirmStep({
           privacyNoticeAcknowledged: true,
           privacyNoticeVersion,
           marketingConsent,
+          ...(messageChannel ? { messageChannel } : {}),
           ...(used.length > 0
             ? {
                 usePackageItems: used.map((option) => ({

@@ -13,6 +13,7 @@ using Omvila.Modules.Notifications.Infrastructure;
 using Omvila.Modules.Notifications.Jobs;
 using Omvila.TestKit;
 using Omvila.Modules.Customers;
+using Omvila.Modules.Tenancy;
 
 namespace Omvila.Modules.Notifications.IntegrationTests;
 
@@ -243,7 +244,7 @@ public sealed class DispatchNotificationsTests(PostgresFixture db) : IAsyncLifet
         var configuration = new ConfigurationBuilder().AddInMemoryCollection(settings).Build();
         return db.CreateServices(configure: services =>
         {
-            services.AddNotificationsModule(configuration).AddCustomersModule();
+            services.AddNotificationsModule(configuration).AddCustomersModule().AddTenancyModule(configuration);
             if (sender is not null)
             {
                 services.AddScoped<ISmsSender>(_ => sender);

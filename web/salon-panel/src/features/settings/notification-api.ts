@@ -45,6 +45,8 @@ export function useUpdateNotificationSettings() {
     onSuccess: async (settings) => {
       queryClient.setQueryData(queryKeys.notificationSettings(), settings);
       await queryClient.invalidateQueries({ queryKey: queryKeys.brandSettings() });
+      // Oturumdaki kanallar salonun WhatsApp anahtarını yansıtır (H-07 K3).
+      await queryClient.invalidateQueries({ queryKey: queryKeys.session() });
     },
   });
 }

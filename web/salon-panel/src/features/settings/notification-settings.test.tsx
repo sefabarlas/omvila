@@ -72,6 +72,7 @@ describe('Bildirimler ve SMS', () => {
       reminderOffsetsMinutes: [1440, 180],
       reviewInviteEnabled: false,
       weeklySummaryEmailEnabled: true,
+      whatsAppEnabled: true,
     });
   });
 
@@ -120,6 +121,7 @@ describe('Bildirimler ve SMS', () => {
       reminderOffsetsMinutes: [1440, 120],
       reviewInviteEnabled: true,
       weeklySummaryEmailEnabled: true,
+      whatsAppEnabled: true,
       templates: [
         {
           eventCode: 'appointment.reminder',

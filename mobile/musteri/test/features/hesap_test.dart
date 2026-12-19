@@ -494,6 +494,51 @@ void main() {
       expect(switches.every((s) => s.value), isTrue);
     });
 
+    // Kural: KARAR-GUNLUGU K3 — randevu mesajı kanalı salon başına; seçici
+    // yalnız WhatsApp ve SMS ikisi de açıkken.
+    testWidgets('WhatsApp ve SMS açık: salon başına kanal seçilir', (
+      tester,
+    ) async {
+      final repo = FakeProfileRepository(
+        profile: profil(smsEnabled: true),
+        consentList: izinler(),
+      );
+      await _pump(tester, const IzinlerEkrani(), TestDeps(profile: repo));
+      expect(
+        find.textContaining('ulaşmazsa seçtiğiniz kanaldan gönderilir'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Nail Studio Moda adına OMVILA gönderir'),
+        findsOneWidget,
+      );
+      expect(find.byType(OmvilaSegment<MessageChannel>), findsNWidgets(2));
+      await tester.tap(find.text('SMS').last);
+      await tester.pumpAndSettle();
+      expect(repo.channelUpdates.single, (
+        'brand-nail-studio',
+        MessageChannel.sms,
+      ));
+      expect(
+        tester
+            .widgetList<OmvilaSegment<MessageChannel>>(
+              find.byType(OmvilaSegment<MessageChannel>),
+            )
+            .map((s) => s.secili),
+        [MessageChannel.whatsApp, MessageChannel.sms],
+      );
+    });
+
+    testWidgets('yalnız WhatsApp: kanal seçici yok', (tester) async {
+      final repo = FakeProfileRepository(
+        profile: profil(),
+        consentList: izinler(),
+      );
+      await _pump(tester, const IzinlerEkrani(), TestDeps(profile: repo));
+      expect(find.byType(OmvilaSegment<MessageChannel>), findsNothing);
+      expect(find.textContaining("ulaşmazsa WhatsApp'tan"), findsOneWidget);
+    });
+
     testWidgets('anahtar hatasında mesaj, değer değişmez', (tester) async {
       final repo = FakeProfileRepository(consentList: izinler())
         ..consentUpdateError = _server;

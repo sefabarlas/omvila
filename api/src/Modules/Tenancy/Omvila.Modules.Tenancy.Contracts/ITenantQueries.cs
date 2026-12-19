@@ -51,6 +51,14 @@ public interface ITenantQueries
     /// <param name="ct">İptal belirteci.</param>
     Task<BrandNotificationSettings?> GetNotificationSettingsAsync(Guid brandId, CancellationToken ct);
 
+    /// <summary>
+    /// "Müşteri mesajlarını WhatsApp ile gönder" anahtarı (H-07 K3; satır yoksa true). Etkin kanal ayrıca platformun açık kanallarına
+    /// bağlıdır (<c>MessageChannels.ForBrand</c>).
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<bool> AllowsCustomerWhatsAppAsync(Guid brandId, CancellationToken ct);
+
     /// <summary>İşlem kayıtlarını saklama süresi (yıl; sureler-ve-ayarlar.md TransactionRetentionYears); marka yoksa null.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="ct">İptal belirteci.</param>

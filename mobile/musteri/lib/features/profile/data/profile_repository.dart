@@ -17,7 +17,8 @@ class DeletionPreview {
 }
 
 /// Profil, izinler ve hesap silme (meGetProfile, meUpdateProfile,
-/// meListConsents, meUpdateMarketingConsent, meRequestAccountDeletionOtp,
+/// meListConsents, meUpdateMarketingConsent, meUpdateMessageChannel,
+/// meRequestAccountDeletionOtp,
 /// meRequestAccountDeletion).
 abstract interface class ProfileRepository {
   /// Profil.
@@ -36,6 +37,12 @@ abstract interface class ProfileRepository {
 
   /// Bir salonun kampanya izni anahtarı.
   Future<List<MeConsent>> setMarketing(String brandId, {required bool granted});
+
+  /// Bir salonun randevu mesajı kanalı (H-07 K3).
+  Future<List<MeConsent>> setMessageChannel(
+    String brandId,
+    MessageChannel channel,
+  );
 
   /// Yaklaşan randevular ve kullanılabilir paketler.
   Future<DeletionPreview> deletionPreview();
@@ -92,6 +99,20 @@ final class ApiProfileRepository implements ProfileRepository {
       meMarketingConsentUpdate: MeMarketingConsentUpdate(
         brandId: brandId,
         granted: granted,
+      ),
+    );
+    return response.data!.items;
+  });
+
+  @override
+  Future<List<MeConsent>> setMessageChannel(
+    String brandId,
+    MessageChannel channel,
+  ) => apiCall(() async {
+    final response = await api.getMeProfileApi().meUpdateMessageChannel(
+      meMessageChannelUpdate: MeMessageChannelUpdate(
+        brandId: brandId,
+        channel: channel,
       ),
     );
     return response.data!.items;

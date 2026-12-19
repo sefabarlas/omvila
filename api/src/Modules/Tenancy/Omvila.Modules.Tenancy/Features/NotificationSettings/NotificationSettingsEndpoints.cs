@@ -6,6 +6,7 @@ using Omvila.Infrastructure;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Infrastructure.Security;
+using Omvila.Infrastructure.WhatsApp;
 using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Tenancy.Domain;
 using Omvila.Modules.Tenancy.Infrastructure;
@@ -37,7 +38,7 @@ internal static class NotificationSettingsEndpoints
     }
 
     private static async Task<IResult> UpdateAsync(
-        NotificationSettingsUpdate body, HttpContext http, ITenantContext tenant, TenancyDbContext db, CancellationToken ct)
+        NotificationSettingsUpdate body, HttpContext http, ITenantContext tenant, TenancyDbContext db, MessageChannels channels, CancellationToken ct)
     {
         var settings = await db.BrandSettings.SingleAsync(s => s.BrandId == BrandOf(tenant), ct);
         if (!Matches(db, settings, settings.Version, http.GetIfMatchVersion()))
@@ -45,19 +46,19 @@ internal static class NotificationSettingsEndpoints
             return Error.PreconditionFailed().ToProblem();
         }
 
-        var errors = Validate(body);
+        var errors = Validate(body, channels);
         if (errors.Count > 0)
         {
             return Error.Validation(errors).ToProblem();
         }
 
-        settings.ApplyNotificationSettings(body.ReminderOffsetsMinutes!, body.ReviewInviteEnabled!.Value, body.WeeklySummaryEmailEnabled);
+        settings.ApplyNotificationSettings(body.ReminderOffsetsMinutes!, body.ReviewInviteEnabled!.Value, body.WeeklySummaryEmailEnabled, body.WhatsAppEnabled);
         db.Entry(settings).State = EntityState.Modified;
         await db.SaveChangesAsync(ct);
         return Versioned(http, settings.Version, NotificationSettingsResponse.From(settings));
     }
 
-    private static Dictionary<string, string[]> Validate(NotificationSettingsUpdate body)
+    private static Dictionary<string, string[]> Validate(NotificationSettingsUpdate body, MessageChannels channels)
     {
         var errors = new Dictionary<string, string[]>(StringComparer.Ordinal);
         if (body.ReminderOffsetsMinutes is null)
@@ -72,6 +73,12 @@ internal static class NotificationSettingsEndpoints
         if (body.ReviewInviteEnabled is null)
         {
             errors["reviewInviteEnabled"] = ["required"];
+        }
+
+        // Kural: K3 ek (19.12.2026) — anahtar yalnız SMS açıkken kapatılır; yoksa mesaj gönderecek kanal kalmaz.
+        if (body.WhatsAppEnabled == false && !channels.SmsEnabled)
+        {
+            errors["whatsAppEnabled"] = ["unavailable"];
         }
 
         // Ezilebilen şablon yok (GET templates boş): her satır "ezilemeyen olay kodu" (T-71).

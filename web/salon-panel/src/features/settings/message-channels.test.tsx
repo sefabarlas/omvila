@@ -73,7 +73,11 @@ describe('Bildirimler ve SMS: kanal durumu', () => {
 
   it('SMS de açık: ulaşmayan mesaj SMS ile gider, davet yine yalnız bildirimle gider', async () => {
     renderApp('/ayarlar/bildirimler', { session: both });
-    expect(await screen.findByText(/WhatsApp'a ulaşmayan mesaj SMS ile gider\.$/)).toBeTruthy();
+    expect(
+      await screen.findByText(
+        /WhatsApp'a ulaşmayan mesaj ve SMS'i seçen müşterinin mesajları SMS ile gider\./,
+      ),
+    ).toBeTruthy();
     expect(
       screen.getByText(
         'Randevu tamamlandığında OMVILA uygulaması olan müşteriye bildirim olarak gider.',
@@ -81,6 +85,53 @@ describe('Bildirimler ve SMS: kanal durumu', () => {
     ).toBeTruthy();
     expect(screen.getByText('SMS · 120 WhatsApp · 1.904 bildirim')).toBeTruthy();
     expect(screen.getByText('Kontör biterse WhatsApp mesajı ve SMS gönderilmez.')).toBeTruthy();
+  });
+
+  // Kural: KARAR-GUNLUGU K3 — salon anahtarı yalnız SMS açıkken kullanılır; kapalıysa bütün müşteri mesajları SMS.
+  it('SMS de açık: "Müşteri mesajlarını WhatsApp ile gönder" anahtarı kapatılıp kaydedilir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/bildirimler', { session: both, calls });
+    const toggle = await screen.findByRole('switch', {
+      name: 'Müşteri mesajlarını WhatsApp ile gönder',
+    });
+    expect(toggle).toHaveProperty('checked', true);
+    expect(
+      screen.getByText(
+        /WhatsApp'a ulaşmayan mesaj ve SMS'i seçen müşterinin mesajları SMS ile gider\. Kapatırsanız bütün mesajlar SMS ile gider\.$/,
+      ),
+    ).toBeTruthy();
+    expect(screen.queryByText('Açık')).toBeNull();
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole('button', { name: 'Değişiklikleri kaydet' }));
+    await waitFor(() => {
+      expect(calls['/api/v1/manage/brand/notification-settings']?.[0]).toMatchObject({
+        whatsAppEnabled: false,
+      });
+    });
+  });
+
+  it('SMS kapalıyken anahtar gönderilmez', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/ayarlar/bildirimler', { session: launch, calls });
+    await userEvent.click(await screen.findByRole('switch', { name: 'Değerlendirme daveti' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Değişiklikleri kaydet' }));
+    await waitFor(() => {
+      expect(calls['/api/v1/manage/brand/notification-settings']?.[0]).toBeTruthy();
+    });
+    expect(calls['/api/v1/manage/brand/notification-settings']?.[0]).not.toHaveProperty(
+      'whatsAppEnabled',
+    );
+  });
+
+  it('salon anahtarı kapalı (oturum yalnız SMS der): kart kalır, anahtar yeniden açılabilir', async () => {
+    renderApp('/ayarlar/bildirimler', {
+      session: session(false, true),
+      notificationSettings: { whatsAppEnabled: false },
+    });
+    const toggle = await screen.findByRole('switch', {
+      name: 'Müşteri mesajlarını WhatsApp ile gönder',
+    });
+    expect(toggle).toHaveProperty('checked', false);
   });
 
   it('WhatsApp kapalı (yalnız SMS): kart yok', async () => {
@@ -150,5 +201,48 @@ describe('"Müşteriye ulaşılamadı" (RandevuPanelKapora)', () => {
   it('mesaj ulaştı: şerit yok', async () => {
     const drawer = await openDeposit({ calendar: { deposits: true } });
     expect(within(drawer).queryByText('Müşteriye ulaşılamadı.')).toBeNull();
+  });
+});
+
+// Kural: KARAR-GUNLUGU K3, T-176 (8) — MusteriEkle: kanal metni açık kanala göre; WhatsApp açıkken bilgilendirme notu.
+describe('Müşteri ekle: kanal notu', () => {
+  async function openAdd(options: FakeApiOptions) {
+    renderApp('/musteriler', options);
+    await userEvent.click(await screen.findByRole('button', { name: 'Müşteri ekle' }));
+    return screen.findByRole('dialog', { name: 'Müşteri ekle' });
+  }
+
+  it('WhatsApp ve SMS açık: ulaşmazsa SMS; müşteri SMS seçebilir', async () => {
+    const dialog = await openAdd({ session: both });
+    expect(
+      within(dialog).getByText(
+        "Onay, hatırlatma ve değişiklik mesajları WhatsApp'tan, ulaşmazsa SMS ile gider.",
+      ),
+    ).toBeTruthy();
+    expect(
+      within(dialog).getByText(
+        "Mesajları işletmeniz adına OMVILA gönderir. Müşteriyi WhatsApp kullanımı konusunda siz bilgilendirirsiniz; müşteri SMS'i online randevuda veya OMVILA uygulamasında seçebilir.",
+      ),
+    ).toBeTruthy();
+  });
+
+  it('yalnız WhatsApp: SMS seçimi vaat edilmez', async () => {
+    const dialog = await openAdd({ session: launch });
+    expect(
+      within(dialog).getByText("Onay, hatırlatma ve değişiklik mesajları WhatsApp'tan gider."),
+    ).toBeTruthy();
+    expect(
+      within(dialog).getByText(
+        'Mesajları işletmeniz adına OMVILA gönderir. Müşteriyi WhatsApp kullanımı konusunda siz bilgilendirirsiniz.',
+      ),
+    ).toBeTruthy();
+  });
+});
+
+describe('Müşteri kartı: mesaj tercihi', () => {
+  it('tercih kaydı yoksa satır yok', async () => {
+    renderApp(`/musteriler/${customerIds.derya}`, { session: both });
+    const card = await screen.findByRole('region', { name: 'Müşteri' });
+    expect(within(card).queryByText('Mesaj tercihi')).toBeNull();
   });
 });
