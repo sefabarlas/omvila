@@ -656,7 +656,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 
 | Gün | İçerik | Tür | Ne |
 |---|---|---|---|
-| 8 Şubat Pazartesi | `bilgi-hizmet-listesi` (yeni) | Bilgi | Hizmet listenizi nasıl yazarsınız: ad, süre, neyin dahil olduğu; tutar yazılmaz. `fiyat-ne` ile bağlantılı |
+| 8 Şubat Pazartesi | `bilgi-hizmet-listesi` (taslak hazır) | Bilgi | Hizmet listenizi nasıl yazarsınız: ad, süre, neyin dahil olduğu; tutar yazılmaz. `fiyat-ne` ile bağlantılı |
 | 9 Şubat Salı | `urun-stok` | Yeniden | Lansman öncesi video, kapanışı "14 gün ücretsiz" (`ortak/yeniden.py`) |
 | 10 Şubat Çarşamba | `not-kagidi` (yeni) | Tanıdık an | Ayna kenarında kâğıt notlar ("Ayşe H. 3'te", "Seda pzt?"), biri yere düşer: "Hangi not güncel?" |
 | 11 Şubat Perşembe | `soru-online-kapat` (yeni) | Soru-cevap | "Online randevuyu kapatabilir miyim?" Evet: Rezervasyon sayfası'nda online randevu açık/kapalı; onay modu ve kapalı gün ara yollar (Dilim 10) |
@@ -1016,6 +1016,7 @@ Defterde bir saat, mesajda bir soru, cevapsız aramalarda bir randevu; sonunda a
 | 5 | `bilgi-gec-kalan` | Geç kalan müşteriye ne dersiniz: tolerans süresi, kısalacaksa kapıda söyleme, haber vereni ayırma, tekrar edene çözüm önerme, kuralı bir kez yazma; örnek mesajlar (8 sayfa) | Taslak |
 | 6 | `bilgi-tekrar-gelen` | Düzenli müşteriniz neden gelmez oldu: ritmini bilin, sonraki randevuyu kapıda verin, ritmi geçeni arayın, nedenini sorun, listeyi her hafta açın; örnek cümleler. Mesaj ve kampanya önerilmez (8 sayfa) | Taslak |
 | 7 | `bilgi-hediye-ceki` | Sevgililer Günü'nde hediye salonunuzdan olsun: tutarı hizmete bağlayın, kasada bir cümleyle sorun, hikâyede duyurun, kodu kartla verin, her çeki kaydedin; örnek cümleler. Geçerlilik, son kullanma, kısmi kullanım ve iade anılmaz (H-06) (8 sayfa) | Taslak |
+| 8 | `bilgi-hizmet-listesi` | Hizmet listeniz soruları sizin yerinize cevaplasın: adı müşterinin diliyle yazın, süreyi gerçek yazın (bekleyen hizmette aşamalar), neyin dahil olduğunu bir satırda söyleyin, fiyatı sabit ya da başlayan olarak gösterin, listeyi kısa tutun. Tutar ve fiyat örneği yok; süreler örnek (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -1114,6 +1115,15 @@ Kaydedin; bu hafta kimi arayacağınızı bilin. Bir salon sahibi arkadaşınız
 Kaydedin; 14 Şubat'a hazır girin. Bir salon sahibi arkadaşınıza da gönderin.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #hediyeçeki #sevgililergünü #salonyönetimi #omvila
+```
+
+**bilgi-hizmet-listesi** (8 Şubat)
+```
+"Bu ne, ne kadar sürer?" diye yazan müşteri cevap bekler, siz o sırada koltuktasınız. Hizmet listeniz bu soruları sizin yerinize cevaplasın: adı müşterinin diliyle yazın, süreyi gerçek yazın, neyin dahil olduğunu bir satırda söyleyin, fiyatı sabit mi başlayan mı göstereceğinize karar verin, listeyi kısa tutun.
+
+Kaydedin; listenizi bu hafta müşterinin gözüyle bir kez okuyun. Bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #hizmetlistesi #salonyönetimi #omvila
 ```
 
 ### Soru-cevap
