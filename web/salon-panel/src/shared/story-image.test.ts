@@ -44,9 +44,7 @@ const colors = Object.fromEntries(
 
 describe('Hikâye görseli', () => {
   it('dosya adı bağlantı adından', () => {
-    expect(storyFileName('https://randevu.omvila.com.tr/kuafor-defne')).toBe(
-      'kuafor-defne-hikaye.png',
-    );
+    expect(storyFileName('https://omvila.com.tr/kuafor-defne')).toBe('kuafor-defne-hikaye.png');
   });
 
   it('gölge tokenından ilk rengi alır', () => {
@@ -60,7 +58,7 @@ describe('Hikâye görseli', () => {
     const { ctx, texts, images } = recordingContext();
     const emblem = {} as CanvasImageSource;
     drawStoryImage(ctx, {
-      url: 'https://randevu.omvila.com.tr/kuafor-defne',
+      url: 'https://omvila.com.tr/kuafor-defne',
       brandName: 'Kuaför Defne',
       branchName: 'Kadıköy',
       colors,
@@ -75,7 +73,7 @@ describe('Hikâye görseli', () => {
       'randevu',
       'açıldı',
       storyStickerHint,
-      'randevu.omvila.com.tr/kuafor-defne',
+      'omvila.com.tr/kuafor-defne',
       storyFooter,
     ]);
     expect(images).toEqual([emblem]);
@@ -84,7 +82,7 @@ describe('Hikâye görseli', () => {
   it('şube adı verilmezse yazmaz', () => {
     const { ctx, texts } = recordingContext();
     drawStoryImage(ctx, {
-      url: 'https://randevu.omvila.com.tr/kuafor-defne',
+      url: 'https://omvila.com.tr/kuafor-defne',
       brandName: 'Kuaför Defne',
       colors,
       family: 'sans-serif',

@@ -122,7 +122,7 @@ export function renderPng(
   });
 }
 
-/** "https://randevu.omvila.com.tr/kuafor-defne" → "kuafor-defne" */
+/** "https://omvila.com.tr/kuafor-defne" → "kuafor-defne" */
 export function bookingSlug(displayed: string): string {
   return displayed.split('/').filter(Boolean).pop() ?? 'rezervasyon';
 }
