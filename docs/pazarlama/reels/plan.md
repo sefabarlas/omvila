@@ -515,7 +515,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). A günü yalnız açılışa ayrılır
 | İçerik | Tür | Ne | Son gün |
 |---|---|---|---|
 | `bilgi-iptal` | Kaydırmalı | Randevu iptal kuralınızı nasıl yazarsınız: süre, kapora iadesi, tekrar eden iptal; biyografi ve onay mesajı için örnek cümleler | 27 Aralık · taslak hazır |
-| `fiyat-ne` | Tanıdık an | Gün boyu "Fiyat ne?" mesajları; her biri ayrı cevap ister, iş yarıda kalır. Cevap gösterilmez, fiyat yazılmaz | 29 Aralık |
+| `fiyat-ne` | Tanıdık an | Gün boyu "Fiyat ne?" mesajları; her biri ayrı cevap ister, iş yarıda kalır. Cevap gösterilmez, fiyat yazılmaz | 29 Aralık · taslak hazır |
 | `yilbasi` | Tekil görsel | Yeni yıl kartı; vaat ve sayı yok, OMVILA imzası | 31 Aralık |
 | `bilgi-baglanti` | Kaydırmalı | Instagram biyografinize randevu bağlantısı: nereye konur, hikâyede bağlantı çıkartması, öne çıkanlar | 2 Ocak |
 | `son-dakika` | Tanıdık an | Randevuya bir saat kala "Gelemeyeceğim" mesajı; saat boş kalır | 4 Ocak |
@@ -637,6 +637,7 @@ Meta reklamı (Instagram Reels ve akış), video `yayinda-uzun.mp4`, kapak `kapa
 | 1 | `cumartesi` | Aynı saati dört kanaldan dört kişi ister | Taslak (12,5 sn) |
 | 2 | `yoldayim` | "Yoldayım, 5 dk" ile gerçek saat; bir gecikme günü kaydırır | Taslak (12,5 sn) |
 | 3 | `gece-mesaj` | 23:40, salon kapalı, mesajlar düşer; sabah aynı kişiler takvimde | Taslak (12,5 sn) |
+| 4 | `fiyat-ne` | Fön çekerken altı "Fiyat ne?" mesajı; her mesajda iş durur, fön üçte birde "Yarıda kaldı": "Her mesaj, yarım kalan bir iş." → "Fiyatlarınız bir yerde yazılı mı?" Fiyat ve cevap yok | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -663,6 +664,17 @@ Salon kapandı, telefon susmadı. "Yarın yeriniz var mı?", "Kaçta açıyorsun
 Siz gece kaçta son mesaja cevap verdiniz? Yorumlara yazın.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #onlinerandevu #randevu #salonhayatı #omvila
+```
+
+**fiyat-ne**
+```
+Fön yarıda, telefon elde: "Fiyat ne?" Her mesaj ayrı bir cevap, her cevap yarım kalan bir iş. Fiyatlarınız randevu sayfanızda yazılıysa müşteri sormadan görür, boş saati de kendisi seçer.
+
+Bugün kaç kez "fiyat ne?" diye soruldu? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonhayatı #onlinerandevu #omvila
 ```
 
 ### Bilgi (kaydırmalı)
