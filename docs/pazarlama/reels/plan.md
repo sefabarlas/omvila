@@ -26,6 +26,7 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | 12 | `hediye-ceki` | Salonda hediye çeki satılır, müşteri kodla kullanır, tutar hesaptan düşer (Dilim 9). Para salonun kasasına girer; online satış yok. Kapanış "Hediyesi salonunuzdan." (hazır; seslendirme ve altında efektler, 13 sn; H-06 yüzünden tam ekran yerine kırpılmış ekran parçaları) | — |
 | — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
 | Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "14 gün ücretsiz deneyin · Kart bilgisi gerekmez · omvila.com.tr" (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. On dört gün ücretsiz deneyin… kart bilgisi gerekmeden."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
+| Lansman (reklam) | `yayinda-uzun` | Reklam için 28 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "14 gün ücretsiz deneyin · Kart bilgisi gerekmez". Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 24,5 sn; reklam metni § 5) | — |
 | Lansman sonrası | `kurucu` | Kurucunun kameraya 30–40 sn konuşması: neden, hangi dert. Kurucu kameraya hazır olduğunda; metni biz hazırlarız | — |
 
 1–7 Aralık 2026'da paylaşıldı. 8–12, açılış tarihi belli olmadığı için hesabı açılışa kadar canlı tutar; açılıştan önce çıkarsa "Yakında" ile, sonra çıkarsa "On dört gün ücretsiz deneyin" ile biter (yalnız kapanış sahnesi ve son cümle değişir).
@@ -221,6 +222,20 @@ On dört gün ücretsiz.
 [cheerful] İki yüz mesaj kontörü de… bizden.
 
 [warm] Omvila. Bugün başlayın.
+```
+
+**Lansman (reklam) · yayinda-uzun**
+```
+[warm] Randevular hâlâ… defterde, mesajda, aramalarda mı?
+
+[confident] Omvila artık yayında.
+Müşteriniz bağlantınızdan… gece gündüz randevu alır.
+Hatırlatma kendiliğinden gider.
+Gelmeyenden kapora istersiniz… havale doğrudan size.
+
+[cheerful] Kasa, paket, prim… hepsi telefonunuzda.
+
+[warm] Omvila. On dört gün ücretsiz deneyin… kart bilgisi gerekmez.
 ```
 
 ### Yeni lansman öncesi videolar (§ 0, 8–12)
@@ -561,6 +576,21 @@ Eski programdan geçmek gözünüzü korkutmasın. Müşteri listenizi CSV dosya
 
 #salonyönetimi #müşterilistesi #randevu #kuaför #berber #güzelliksalonu #omvila
 ```
+
+### Reklam metni (yayinda-uzun)
+
+Meta reklamı (Instagram Reels ve akış), video `yayinda-uzun.mp4`, kapak `kapak.png`. Hedef bağlantı omvila.com.tr'nin kayıt sayfası. Kural aynı: fiyat, WhatsApp, mağaza, uydurma sayı ve müşteri yorumu yok.
+
+- **Ana metin:**
+  ```
+  Randevular defterde, mesajda, cevapsız aramalarda dağılmasın. OMVILA ile müşteriniz bağlantınızdan gece gündüz randevu alır, hatırlatma SMS'i kendiliğinden gider, gelmeyenden kapora istersiniz; havale doğrudan sizin hesabınıza. Kasa, paket ve prim de telefonunuzda.
+
+  14 gün ücretsiz deneyin, kart bilgisi gerekmez.
+  ```
+- **Başlık:** `14 gün ücretsiz deneyin`
+- **Açıklama:** `Kart bilgisi gerekmez`
+- **Düğme:** Kaydol (Sign up)
+- **Kısa ana metin (yer darsa):** `Online randevu, hatırlatma, kapora ve kasa tek yerde. 14 gün ücretsiz, kart bilgisi gerekmez.`
 
 ## 6. Altyapıda sıradaki iş
 
