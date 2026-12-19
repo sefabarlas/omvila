@@ -81,6 +81,7 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 16 | `personel` | Ekip büyüdü, herkes her şeyi görmeli mi | Personel kendi telefonuyla girer, yalnız kendi takvimini görür; rolü sahip verir; müşteri numarası personelde maskeli | İşletme `Personel`, `PersonelRol`, `PersonelYetkileri`, personel oturumunda `Takvimim` (geçici golden testi, depoya girmedi) ve `MusteriKartiYeni` (maskeli numara); rol paneli `Personel` üstüne kayar | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 17 | `ozel-gun` | Salon bir gün kapalı, randevu bağlantısı hâlâ açık mı | Özel gün eklenir, o gün online randevuya kapanır (müşterinin gün şeridinde "Kapalı"); uzun ya da kısa günde yalnız o günün saati değişir | İşletme `CalismaSaatleri` (Özel günler ve tatiller: 14 Şubat Uzun gün 09:00–22:00, 17 Şubat Eğitim günü kapalı), `OzelGunEkle`, `OzelGunEkleOzelSaat`; üçü geçici golden testiyle 3x çizildi, test depoya girmedi; müşterinin gördüğü "Kapalı" ve özel saat rozetle gösterilir | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 18 | `tekrarlayan` | Düzenli müşteri dört haftada bir gelir, her seferinde baştan mı yazılır | Yeni randevu'da "Tekrar › 4 haftada bir"; sonrakiler takvime kendiliğinden yazılır; iptalde "Yalnız bu randevu" ya da "Bu ve sonrakiler" | İşletme `YeniRandevu` (Tekrar'a kaydırılmış; alt çubuktaki tutar zemin rengiyle örtüldü) ve iptal alt sayfası (iki seçim); geçici golden testiyle 3x çizildi, test depoya girmedi; sonraki tarihler rozetle | Taslak: seslendirme ve altında efektler, 20,6 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
+| 19 | `surukle` | Müşteri saatini değiştirmek istiyor, randevu silinip yeniden mi yazılır | Salon panelinin takviminde randevu sürüklenip yeni saate ya da başka personele bırakılır; ipucu "… taşı · 14:00–14:45 · müşteriye mesaj gider"; dolu saate bırakılırsa randevu geri döner, "Saat dolu" | Taslak (20,6 sn) |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -364,6 +365,19 @@ Notlar: özel gün haftalık saatlerin yerine geçer; kapalı günde müşterini
 ```
 
 Notlar: Yeni randevu'da "Tekrar": Tekrarlanmasın, Her hafta, 2 haftada bir, 4 haftada bir (`AppointmentSeries`, v1 yalnız haftalık 1/2/4); seri `ExtendRecurringSeries` işiyle ileriye üretilir, süre ve sayı anılmaz. Çakışan tekrar eklenmez, salona söylenir ("… tekrar çakıştığı için eklenmedi"); videoda anılmaz. İptalde "Tekrarlayan randevu: Yalnız bu randevu / Bu ve sonrakiler" (`CancelSheet`); saat değiştirmede yalnız o randevu değişir. Ekranlar: İşletme `YeniRandevu` (Tekrar bölümü, "4 haftada bir" seçili) ve iptal alt sayfası ("Bu ve sonrakiler"), geçici golden testiyle 3x; sonraki tarihler rozetle gösterilir. Müşteri adı demo verisinden.
+
+**surukle**
+```
+[warm] Müşteri arıyor… "Saatimi biraz ileri alabilir miyiz?"
+
+[confident] Randevuyu tutun, yeni saate sürükleyin… müşteriye yeni saati bildiren mesaj kendiliğinden gider.
+
+[confident] İsterseniz başka bir personele taşıyın… saat doluysa randevu geri döner; iki randevu üst üste binmez.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
+Notlar: Sürükle-bırak yalnız salon panelinin takviminde (web; Dilim 2 KK12); İşletme uygulamasında yok, videoda telefon gösterilmez. Bırakırken ipucu: "Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye mesaj gider" (`CalendarPage.describeDrop`); dolu yere bırakılırsa blok geri döner, "Saat dolu: … artık boş değil." Müşteriye `appointment.rescheduled` gider; kanal anılmaz ("mesaj"). Mesai dışına taşımada "Yine de taşı" onayı videoda yok. Ekran: `design/ekranlar/salon-paneli/TakvimSaltOkunur.png`'nin takvim kartı (aynı gün verisi; salt okunur şeridi ve tutarlı özet kartları kırpıldı); sürükleme, ipucu ve "Saat dolu" uyarısı videoda canlandırılır (`uret.py`).
 
 **musteri-karti**
 ```
@@ -682,7 +696,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 16 Şubat Salı | 1. en iyi video | Yeniden | 24 Ocak istatistiğine göre, farklı açılış başlığıyla |
 | 17 Şubat Çarşamba | `sesli-mesaj` (taslak hazır) | Tanıdık an | Boya yaparken 1 dk 47 sn'lik sesli mesaj; işe yarayan tek cümle sonda: "Perşembe 4 olur mu?" Uygulama adı ve logosu yok |
 | 18 Şubat Perşembe | `soru-kontor` (taslak hazır) | Soru-cevap | "SMS kontörü bitince ne olur?" Randevular durmaz, SMS gönderilmez; azalınca panelde uyarı ve e-posta, bitince günde bir e-posta (`owner.credits_low`, `owner.credits_exhausted`); "Kontör al", havaleyle. Tutar, eşik sayısı ve uygulama bildirimi yok |
-| 19 Şubat Cuma | `surukle` (yeni) | Ürün | Randevu takvimde sürüklenip başka saate ya da personele taşınır; dolu yere bırakılamaz, müşteriye haber gider (Dilim 2 KK12) |
+| 19 Şubat Cuma | `surukle` (taslak hazır) | Ürün | Randevu takvimde sürüklenip başka saate ya da personele taşınır; dolu yere bırakılamaz, müşteriye haber gider (Dilim 2 KK12) |
 | 20 Şubat Cumartesi | `sablon-yorum` (yeni) | Şablon | Müşteri yorumu kartı: alıntı alanı boş, ad yerine baş harf |
 | 21 Şubat Pazar | 2. en iyi video | Yeniden | İstatistiğe göre |
 | 22 Şubat Pazartesi | `bilgi-fotograf-izni` (yeni) | Bilgi | Müşteri fotoğrafını paylaşmadan önce izin istemek; örnek izin cümlesi |
@@ -1146,6 +1160,15 @@ Düzenli müşteriniz dört haftada bir geliyor; her seferinde baştan mı yazı
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #salonyönetimi #randevu #düzenlimüşteri #kuaför #berber #güzelliksalonu #salonsahibi #omvila
+```
+
+**surukle** (19 Şubat)
+```
+Müşteri arıyor: "Saatimi biraz ileri alabilir miyiz?" OMVILA'nın salon panelinde randevuyu tutun, yeni saate sürükleyin; müşteriye yeni saati bildiren mesaj kendiliğinden gider. İsterseniz başka bir personele taşıyın. Saat doluysa randevu geri döner; iki randevu üst üste binmez.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonyönetimi #omvila
 ```
 
 **bilgi-hatirlatma**
