@@ -13,6 +13,8 @@ abstract class _$ManageSessionCWProxy {
 
   ManageSession messageChannels(MessageChannels? messageChannels);
 
+  ManageSession googleCalendarEnabled(bool? googleCalendarEnabled);
+
   ManageSession membership(ManageSessionMembership membership);
 
   ManageSession permissions(List<String> permissions);
@@ -35,6 +37,7 @@ abstract class _$ManageSessionCWProxy {
     ManageSessionUser user,
     ManageSessionBrand brand,
     MessageChannels? messageChannels,
+    bool? googleCalendarEnabled,
     ManageSessionMembership membership,
     List<String> permissions,
     List<BranchRef> branches,
@@ -59,6 +62,10 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
   @override
   ManageSession messageChannels(MessageChannels? messageChannels) =>
       call(messageChannels: messageChannels);
+
+  @override
+  ManageSession googleCalendarEnabled(bool? googleCalendarEnabled) =>
+      call(googleCalendarEnabled: googleCalendarEnabled);
 
   @override
   ManageSession membership(ManageSessionMembership membership) =>
@@ -92,6 +99,7 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
     Object? user = const $CopyWithPlaceholder(),
     Object? brand = const $CopyWithPlaceholder(),
     Object? messageChannels = const $CopyWithPlaceholder(),
+    Object? googleCalendarEnabled = const $CopyWithPlaceholder(),
     Object? membership = const $CopyWithPlaceholder(),
     Object? permissions = const $CopyWithPlaceholder(),
     Object? branches = const $CopyWithPlaceholder(),
@@ -111,6 +119,11 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
           ? _value.messageChannels
           // ignore: cast_nullable_to_non_nullable
           : messageChannels as MessageChannels?,
+      googleCalendarEnabled:
+          googleCalendarEnabled == const $CopyWithPlaceholder()
+          ? _value.googleCalendarEnabled
+          // ignore: cast_nullable_to_non_nullable
+          : googleCalendarEnabled as bool?,
       membership:
           membership == const $CopyWithPlaceholder() || membership == null
           ? _value.membership
@@ -177,6 +190,10 @@ ManageSession _$ManageSessionFromJson(Map<String, dynamic> json) =>
               ? null
               : MessageChannels.fromJson(v as Map<String, dynamic>),
         ),
+        googleCalendarEnabled: $checkedConvert(
+          'googleCalendarEnabled',
+          (v) => v as bool?,
+        ),
         membership: $checkedConvert(
           'membership',
           (v) => ManageSessionMembership.fromJson(v as Map<String, dynamic>),
@@ -210,6 +227,7 @@ Map<String, dynamic> _$ManageSessionToJson(ManageSession instance) =>
       'user': instance.user.toJson(),
       'brand': instance.brand.toJson(),
       'messageChannels': ?instance.messageChannels?.toJson(),
+      'googleCalendarEnabled': ?instance.googleCalendarEnabled,
       'membership': instance.membership.toJson(),
       'permissions': instance.permissions,
       'branches': instance.branches.map((e) => e.toJson()).toList(),

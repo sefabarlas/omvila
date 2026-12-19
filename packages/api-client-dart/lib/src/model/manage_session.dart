@@ -35,6 +35,8 @@ class ManageSession {
 
      this.messageChannels,
 
+     this.googleCalendarEnabled,
+
     required  this.membership,
 
     required  this.permissions,
@@ -79,6 +81,19 @@ class ManageSession {
 
 
   final MessageChannels? messageChannels;
+
+
+
+      /// Google Takvim sağlayıcısı açık mı (K7, T-181). false iken manageGetGoogleCalendarConnectUrl bağlantı adresi vermez; istemci Personel'deki Google Takvim kartını ve işletme uygulamasındaki \"Google Takvim bağlantısı\" satırını göstermez. Sunucu her zaman yazar; alan yoksa (eski sunucu) istemci açık kabul eder. 
+  @JsonKey(
+    
+    name: r'googleCalendarEnabled',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? googleCalendarEnabled;
 
 
 
@@ -150,6 +165,7 @@ class ManageSession {
       other.user == user &&
       other.brand == brand &&
       other.messageChannels == messageChannels &&
+      other.googleCalendarEnabled == googleCalendarEnabled &&
       other.membership == membership &&
       other.permissions == permissions &&
       other.branches == branches &&
@@ -161,6 +177,7 @@ class ManageSession {
         user.hashCode +
         brand.hashCode +
         messageChannels.hashCode +
+        googleCalendarEnabled.hashCode +
         membership.hashCode +
         permissions.hashCode +
         branches.hashCode +

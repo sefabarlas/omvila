@@ -9267,6 +9267,13 @@ components:
             logoUrl: { type: [string, 'null'] }
             status: { type: string, enum: [Onboarding, Active, Suspended, Archived] }
         messageChannels: { $ref: '#/components/schemas/MessageChannels' }
+        googleCalendarEnabled:
+          type: boolean
+          description: |
+            Google Takvim sağlayıcısı açık mı (K7, T-181). false iken manageGetGoogleCalendarConnectUrl bağlantı adresi vermez; istemci Personel'deki
+            Google Takvim kartını ve işletme uygulamasındaki "Google Takvim bağlantısı" satırını göstermez. Sunucu her zaman yazar; alan yoksa
+            (eski sunucu) istemci açık kabul eder.
+          example: true
         membership:
           type: object
           required: [role, branchIds]
