@@ -50,11 +50,11 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | Z3 | Son gece yedeği 26 saatten yeni; canlı veriyle geri yükleme provası başarılı (IBAN çözme dahil) | Ajan (prova), ürün sahibi (onay) | 22.12 | ✅ prova 19.12; yedeğin yaşı açılış sabahı denetlenir |
 | Z4 | En az bir giriş kanalı canlıda çalışıyor ve kanal kararı (§ 4) verilmiş; `WHATSAPP_*` satırları karara uygun | Ürün sahibi | 23.12 | 🟡 SMS çalışıyor, karar bekliyor |
 | Z5 | Hukuk metinleri yayında: OMVILA aydınlatma metni, salonlar adına standart metin, kullanım koşulları; "açılışa kadar Almanya'daki sunucu" cümlesi kaldırılmış; WhatsApp açılacaksa H-07 aktarım metni | Hukuk oturumu (metin), ürün sahibi (onay) | 24.12 | 🟡 ayrı oturumda |
-| Z6 | `omvila.com.tr` ve `www` canlıda, geçerli sertifikayla | Ürün sahibi (DNS), ajan (doğrulama) | 26.12 | Açılış günü |
+| Z6 | `omvila.com.tr` ve `www` canlıda, geçerli sertifikayla | Ürün sahibi (DNS), ajan (doğrulama) | 26.12 | ✅ 19.12: DNS canlıda, Let's Encrypt sertifikaları (Mart 2027'ye kadar); `www` köke 301 |
 | Z7 | Plan ve kontör paketi fiyatları canlıda sitedekilerle aynı; OMVILA banka hesabı bağlı | Ürün sahibi | — | ✅ D13 |
 | Z8 | Canlıda uçtan uca tur: kayıt ve kod, kurulum, rezervasyon sayfasından talep, onay mesajı, Tamamla ve ödeme al, platform panelinde marka görünür | Ürün sahibi (telefonla), ajan (liste ve izleme) | 22.12 | Bekliyor |
 | Z9 | Duyuru e-postası için İYS kararı verilmiş (gönderilmeyecekse bu satır düşer) | Ürün sahibi | 23.12 | Bekliyor |
-| Z10 | Rezervasyon çıplak alan adında (KARAR-GUNLUGU, 19.12): kök canlı sunucuda, açılıştan önce de tam tanıtım sitesiyle (ürün sahibi 19.12; Yakında yok), `r.omvila.com.tr` köke 301; bağlantı içeren 10 WhatsApp şablonu yeni adresle onaylı; mağazaya giden müşteri uygulaması yapısı `applinks:omvila.com.tr` taşıyor; canlıdaki markaların adı ayrılmış adlarla çakışmıyor | Ürün sahibi (DNS, Meta, mağaza), ajan (dağıtım, doğrulama) | 23.12 | Bekliyor (aşağıda § Alan adı değişikliği) |
+| Z10 | Rezervasyon çıplak alan adında (KARAR-GUNLUGU, 19.12): kök canlı sunucuda, açılıştan önce de tam tanıtım sitesiyle (ürün sahibi 19.12; Yakında yok), `r.omvila.com.tr` köke 301; bağlantı içeren 10 WhatsApp şablonu yeni adresle onaylı; mağazaya giden müşteri uygulaması yapısı `applinks:omvila.com.tr` taşıyor; canlıdaki markaların adı ayrılmış adlarla çakışmıyor | Ürün sahibi (DNS, Meta, mağaza), ajan (dağıtım, doğrulama) | 23.12 | ✅ 19.12: 21fa914d canlıda, `r.omvila.com.tr` köke 301; ayrılmış adlarla çakışma yok. Kalan: 10 WhatsApp şablonunun yeni adresle onayı (ürün sahibi) |
 
 ### İyi olur (açılışı durdurmaz)
 | # | İş | Sorumlu | Son tarih |
@@ -76,7 +76,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 
 | Gün | Ürün sahibi | Ajan |
 |---|---|---|
-| **19 Cmt** | Karar listesini okur (§ 7) | ✅ Denetim, bu plan, #580 ve #581 |
+| **19 Cmt** | Karar listesini okur (§ 7). DNS'i canlıya çevirir; tanıtım sitesini erken yayına alma kararı | ✅ Denetim, bu plan, #580 ve #581; 21fa914d teste ve canlıya; Z6, Z10; Yakında kapandı, site yayında |
 | **20 Paz** | #580 ve #581'i birleştirir. İki sunucuda tek seferlik derleme önbelleği temizliğini onaylar (`docker builder prune -af`; çalışan kapsayıcılara dokunmaz). | Onaydan sonra temizlik ve `df -h`; `DiskDoluyor` uyarısının "Düzeldi" e-postası. Main'i test sunucusuna dağıtır, duman denemesi |
 | **21 Pzt** | Meta işletme doğrulamasının durumuna bakar, Verimor'dan yazılı teyidi ister (T-177 (2), (3)). Yedek kovasının doluluğuna bakar (İ12). Hukuk metinleri taslaklarını okur | İ5 PR'ı (`/yakinda/` yönlendirmesi). Duyuru e-postası taslağı (§ 5 adım 7) |
 | **22 Sal** | Uçtan uca turu canlıda yapar (Z8). Prova için onay verir | ✅ Prova 19.12'de yapıldı. Turu Grafana ve Loki'den izler |
@@ -119,7 +119,7 @@ Saatler Türkiye saatidir. Her adımın sonunda sonuç bu belgeye veya `canli-or
    | ssh deploy@<canlı> 'cd /srv/omvila/app && docker compose -f deploy/production/compose.yml --env-file ../production.env --env-file release.env exec -T -u postgres postgres psql -U omvila_migrator -d omvila -X -c "\copy platform.launch_notifications (id, email, consented_utc, consent_version, consent_ip) FROM STDIN"'
    ```
    İki tarafta `SELECT count(*)` aynıysa test veritabanından silinir (`DELETE FROM platform.launch_notifications`; KARAR-GUNLUGU § Yakında yayında). Sütun listesi tablonun o günkü tanımıyla karşılaştırılır.
-5. **10:00 Kök alan adı denetimi** (ajan sunucu): kök alan adı Z10 ile zaten canlıda ve tam sitede (ürün sahibi 19.12); `production.env`'de `SITE_YAKINDA` olmadığına bakılır. Doğrulama: `curl -s https://omvila.com.tr/` tanıtım ana sayfası (Yakında değil), `/fiyatlar/` 200, `https://omvila.com.tr/<salon>` rezervasyon sayfası, `https://www.omvila.com.tr` 301.
+5. **~~10:00 Yakında kapanır~~ Yapıldı (19.12, ürün sahibi kararı):** tanıtım sitesi açılıştan bir hafta önce yayına alındı; `SITE_YAKINDA` silindi (yedek `production.env.bak-20261219-site`). Kaydol ve Giriş canlı salon paneline gider, yani kayıt 19.12'den beri açık. Açılış günü bu adım yalnız doğrulamadır.
 6. **10:30 Doğrulama turu** (ürün sahibi telefonla, ajan izleyerek):
    - Tanıtım: `/`, `/fiyatlar/`, `/yasal/kvkk/`, `/yasal/kullanim-kosullari/`, `/yasal/iletisim/`; `/kayit` salon panelindeki kayda yönlenir.
    - Salon paneli: yeni numarayla kayıt, kod gelir (kanal kararına göre), kurulum, hizmet ve personel.

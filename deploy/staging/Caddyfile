@@ -102,25 +102,6 @@
 	redir https://{$WWW_HOST:www.test.omvila.com.tr}{uri} 301
 }
 
-# Açılışa kadar çıplak alan adı "Yakında yayında" sayfasını gösterir (T-153). Kök /yakinda/'ya yeniden yazılır;
-# sayfanın kullandığı dosyalar (Next, ürün görselleri, yasal yer tutucular, formun API ayarı /config.json) ve e-posta
-# imzasının logosu (/imza/) açıktır, diğer yollar köke döner.
-# DNS: omvila.com.tr ve www için sunucunun IP'sine A kaydı, proxy kapalı (sertifikayı Caddy alır).
-{$YAKINDA_HOST:omvila.com.tr} {
-	import common
-	import csp "'unsafe-inline'"
-	@root path /
-	rewrite @root /yakinda/
-	@other not path / /yakinda/* /_next/* /ekranlar/* /imza/* /yasal /yasal/* /icon.svg /favicon.ico /robots.txt /config.json
-	redir @other / 302
-	reverse_proxy tanitim:8080
-}
-
-www.{$YAKINDA_HOST:omvila.com.tr} {
-	import security
-	redir https://{$YAKINDA_HOST:omvila.com.tr}{uri} 302
-}
-
 # Grafana (izleme; ADR-0012, ürün sahibi kararı 2026-12-11): yalnız Grafana'nın kendi girişi korur (önde basic auth ve
 # IP kısıtı yok; anonim erişim ve kayıt kapalı, kaba kuvvet koruması açık: deploy/monitoring/compose.yml). Grafana kendi
 # CSP'sini vermez; satır içi betik kullandığından ön yüzlerin CSP'si uygulanmaz, yalnız çerçeveleme kapalı.

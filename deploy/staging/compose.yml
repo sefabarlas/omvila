@@ -60,8 +60,6 @@ x-api-env: &api-env
   Cors__Surfaces__Public__Origins__0: ${RANDEVU_URL:-https://www.test.omvila.com.tr}
   # Tanıtım sitesinin "Yakında yayında" formu (publicCreateLaunchNotification; T-153).
   Cors__Surfaces__Public__Origins__1: ${WWW_URL:-https://www.test.omvila.com.tr}
-  # Açılışa kadar çıplak alan adı Yakında sayfasını gösterir (T-153).
-  Cors__Surfaces__Public__Origins__2: https://${YAKINDA_HOST:-omvila.com.tr}
   # Platform paneli kökeni (admin yüzeyi; T-119, T-123).
   Cors__Surfaces__Admin__Origins__0: ${ADMIN_URL:-https://admin.test.omvila.com.tr}
   # İstemci IP'si ve şeması Caddy'nin X-Forwarded-For/-Proto başlıklarından (OTP IP sınırı, T-07). Yalnız iç ağdan
@@ -225,7 +223,6 @@ services:
       SMS_HOST: ${SMS_HOST:-sms.test.omvila.com.tr}
       WWW_HOST: ${WWW_HOST:-www.test.omvila.com.tr}
       ESKI_RANDEVU_HOST: ${ESKI_RANDEVU_HOST:-r.test.omvila.com.tr}
-      YAKINDA_HOST: ${YAKINDA_HOST:-omvila.com.tr}
       GRAFANA_HOST: ${GRAFANA_HOST:-grafana.test.omvila.com.tr}
       SMS_LOG_PATH: ${SMS_LOG_PATH:-/dev/sms}
       # Ön yüzlerin CSP'sinde connect-src ve img-src kökeni (web imajlarına gömülen API adresiyle aynı).
