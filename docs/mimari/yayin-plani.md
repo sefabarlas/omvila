@@ -62,7 +62,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | İ1 | WhatsApp tam açık: Meta işletme doğrulaması, Verimor'un yazılı teyidi, `WHATSAPP_ALLOWED_RECIPIENTS` boş (§ 4) | Ürün sahibi | 23.12; olmazsa açılıştan sonra |
 | İ2 | #580 (`job_runs` saklama) canlıda | Ürün sahibi (dağıtım; birleşti) | 24.12, açılış sürümüyle |
 | İ3 | Uygulamalar App Store'da (yoksa müşteri rezervasyon sayfasından, salon web panelinden çalışır) | App Store oturumu, ürün sahibi | Apple incelemesine bağlı |
-| İ4 | Google Play | Ürün sahibi | Şirket tescili ve D-U-N-S sonrası (D2) |
+| İ4 | Google Play: 19.12 D-U-N-S ön başvurusu CRIF Türkiye'ye yapıldı, dönüş bekleniyor; sonra Play kurumsal hesap ve dahili test ([magaza-yayini.md](magaza-yayini.md) § 2.1) | Ürün sahibi | D-U-N-S sonrası, tahminen Ocak 2027 (D2) |
 | İ5 | Canlıda `/yakinda/` yolunun `/`'a yönlenmesi (açılıştan sonra Haber al formu anlamsız) | Ajan | 24.12 |
 | İ6 | Test sunucusundaki Yakında kuralının kaldırılması (DNS gidince Caddy `omvila.com.tr` sertifikasını yenileyemez, günlükte hata birikir) | Ajan | 28.12 |
 | İ7 | Google Takvim gerçek istemci (K7); o zamana kadar kapalı | Ürün sahibi | Açılıştan sonra |
