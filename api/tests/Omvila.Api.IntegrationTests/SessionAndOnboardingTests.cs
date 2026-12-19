@@ -72,6 +72,28 @@ public sealed class SessionAndOnboardingTests(PostgresFixture db) : IAsyncLifeti
         permissions.ShouldNotContain(p => string.Equals(p, "customer.phone.view", StringComparison.Ordinal));
     }
 
+    // Kural: sözleşme ManageSession.googleCalendarEnabled (K7, T-181) — sağlayıcı kapalıyken istemci Google Takvim kartını gizler.
+    [Theory]
+    [InlineData("Fake", null, true)]
+    [InlineData("Google", "ornek-istemci", true)]
+    [InlineData("Google", null, false)]
+    [InlineData("", null, false)]
+    public async Task Session_GoogleCalendarEnabled_FollowsCalendarProvider(string provider, string? clientId, bool expected)
+    {
+        await _factory.DisposeAsync();
+        _factory = new OmvilaApiFactory(db, new Dictionary<string, string?>(StringComparer.Ordinal)
+        {
+            ["Integrations:Calendar:Provider"] = provider,
+            ["Integrations:Calendar:Google:ClientId"] = clientId,
+            ["Integrations:Calendar:Google:ClientSecret"] = clientId is null ? null : "ornek-gizli",
+        });
+        var token = await SignupAsync();
+
+        var session = (await GetAsync("/api/v1/manage/session", token)).Body;
+
+        session.GetProperty("googleCalendarEnabled").GetBoolean().ShouldBe(expected);
+    }
+
     [Fact]
     public async Task Session_WithoutToken_Returns401() =>
         (await GetAsync("/api/v1/manage/session", bearer: null)).Status.ShouldBe(401);

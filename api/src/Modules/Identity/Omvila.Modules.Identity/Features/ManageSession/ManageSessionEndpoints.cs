@@ -11,6 +11,7 @@ using Omvila.Modules.Identity.Contracts;
 using Omvila.Modules.Identity.Domain;
 using Omvila.Modules.Identity.Infrastructure;
 using Omvila.Modules.Identity.Security;
+using Omvila.Modules.Integrations.Contracts;
 using Omvila.Modules.Notifications.Contracts;
 using Omvila.Modules.Platform.Contracts;
 using Omvila.Modules.Tenancy.Contracts;
@@ -31,7 +32,8 @@ internal static class ManageSessionEndpoints
             .RequireAuthenticated(Audiences.Manage);
 
     private static async Task<IResult> GetAsync(
-        ClaimsPrincipal principal, IdentityDbContext db, ITenantQueries tenants, ISubscriptionQueries subscriptions, ICreditLedger credits, MessageChannels channels, CancellationToken ct)
+        ClaimsPrincipal principal, IdentityDbContext db, ITenantQueries tenants, ISubscriptionQueries subscriptions, ICreditLedger credits, MessageChannels channels,
+        ICalendarAvailability calendar, CancellationToken ct)
     {
         if (!Guid.TryParse(principal.FindFirst(OmvilaClaims.Subject)?.Value, out var userId)
             || !Guid.TryParse(principal.FindFirst(OmvilaClaims.MembershipId)?.Value, out var membershipId))
@@ -83,6 +85,7 @@ internal static class ManageSessionEndpoints
             [.. tenant.Branches.Select(b => new SessionBranch(b.Id, b.Name))],
             new SessionSubscription(subscription.Status, subscription.TrialEndsOn, subscription.PastDueSince, subscription.ReadOnlyOn),
             smsCredits,
-            channels.ForBrand(await tenants.AllowsCustomerWhatsAppAsync(tenant.BrandId, ct))));
+            channels.ForBrand(await tenants.AllowsCustomerWhatsAppAsync(tenant.BrandId, ct)),
+            calendar.IsGoogleCalendarEnabled));
     }
 }
