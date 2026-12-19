@@ -99,6 +99,8 @@ monitoring=$(compose config --services | grep -xE 'otel-collector|prometheus|lok
 # shellcheck disable=SC2086 # hizmet adları boşlukla ayrık liste
 compose restart caddy $monitoring >/dev/null
 docker image prune -f >/dev/null
+# Canlıda imaj derlenmez (A9, ADR-0013); A9 öncesi derlemelerden kalan önbellek diski doldurmuştu (2026-12-19, 44 GB).
+docker builder prune -af >/dev/null
 compose ps --format '{{.Service}} {{.Status}}'
 # Komutun kendisi de sürümle gelir.
 install -m 0755 "$dir/app/deploy/production/server/deploy.sh" "$dir/bin/deploy"

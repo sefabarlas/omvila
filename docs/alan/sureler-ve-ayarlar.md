@@ -182,6 +182,7 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `LaunchNotificationRetentionYears` | 3 | Platform | Açılış duyurusu onay kaydı (adres, zaman, sürüm, IP) onaydan 3 yıl sonra silinir (T-154 (3), T-169) | ✔ aydınlatma metni |
 | `ProcessedEventRetentionDays` | 30 | Platform | İşlenmiş entegrasyon olayları (`infra.outbox_events`, `processed_events`) 30 gün sonra silinir (T-169) | |
 | `DevSmsLogRetentionDays` | 30 | Platform | Sahte SMS günlüğü (`infra.dev_sms_log`, yalnız test ortamları) 30 gün sonra silinir (T-169) | |
+| `JobRunRetentionDays` | 7 | Platform | Periyodik iş çalışma kayıtları (`infra.job_runs`; kişisel veri yok) 7 gün sonra silinir; saniyede bir çalışan dağıtıcılar günde ~160 bin satır yazar, canlıda 9 günde 345 MB'a ulaştı (2026-12-19). Sorun incelemesi için son 7 gün yeter; işin sağlığı metrikten (`IsGecikti`) izlenir | |
 | `WalkInTicketRetentionDays` | 30 | Platform | Müşteri kartına bağlanmamış kapıda sıra bileti (ad, telefon) sıra gününden 30 gün sonra silinir; karta bağlı bilet kartla anonimleşir (T-169) | |
 | `Retention:PurgeIntervalMinutes` | 1440 | appsettings | `PurgeExpiredRecords` çalışma aralığı (günlük) | |
 | `PrivacyNoticeVersion` | `2026-12-17` | Platform | OMVILA'nın kendi aydınlatma metni (salon sahibi kaydı; tanıtım sitesi `kvkk.json` ve panel `config.ts` ile aynı, `scripts/check_legal_versions.py`) | |

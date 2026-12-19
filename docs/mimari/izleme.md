@@ -44,7 +44,7 @@ E-posta konusu `[OMVILA canlı] Uyarı: <ad>` veya `[OMVILA test] …`. Eşikler
 | `IsArtArdaHata` (uyarı) | İş 30 dakikada en az 3 kez hata verdi | Aynı |
 | `SmsSaglayiciReddi` (kritik) | 15 dakikada gönderimlerin > %20'si reddedildi veya hata verdi (en az 5) | Giriş kodları gitmiyor olabilir. Loki'de "[Verimor]" (hata kodu), sağlayıcı panelinde kontör ve başlık |
 | `SmsTeslimHatasi` (uyarı) | 1 saatte teslim raporlarının > %20'si teslim edilemedi (en az 5) | Sağlayıcı panelinde operatör ve BTK başlık durumu |
-| `DiskDoluyor` (uyarı) / `DiskDolu` (kritik) | Bir dosya sistemi %70 / %85 üstünde | `df -h`, `docker system df`, `/srv/omvila/backups`; kalıcıysa disk büyütülür ([canli-ortam.md](canli-ortam.md) § 1) |
+| `DiskDoluyor` (uyarı) / `DiskDolu` (kritik) | Bir dosya sistemi %70 / %85 üstünde | `df -h`, `docker system df` (derleme önbelleği: `docker builder prune -af`; dağıtım betikleri her dağıtımda temizler), `/srv/omvila/backups`; kalıcıysa disk büyütülür ([canli-ortam.md](canli-ortam.md) § 1) |
 | `KarsiSunucuErisilemiyor` (kritik) | Diğer sunucunun `/health/live` adresi 5 dakikadır 2xx dönmüyor | Canlıdan geliyorsa test sunucusu düşmüştür (önemsiz olabilir); testten geliyorsa **canlı düşmüştür**: sağlayıcı paneli, `ssh`, `docker compose ps` |
 | `YedekEski` (kritik, yalnız canlı) | Son başarılı gece yedeği 26 saatten eski | `journalctl -u omvila-backup -n 100` ([backup/README.md](../../deploy/production/backup/README.md)) |
 
