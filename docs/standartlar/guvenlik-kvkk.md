@@ -60,7 +60,7 @@ Rıza kayıtlarının (`consent_records`) silme süresi hukukçu görüşüne ba
 - **Webhook'lar:** SMS teslim raporları imza veya IP listesiyle doğrulanır.
 - **Gizli değerler:** depoda yok (gitleaks CI). Yapılandırma ortam değişkeni / kasa. Geliştirme için `.env.example`.
 - **Bağımlılıklar:** Dependabot/Renovate; yüksek ve kritik açık birleştirmeyi durdurur.
-- **Platform erişimi:** her görüntüleme denetime yazılır; platform kullanıcıları marka verisini değiştiremez; telefon maskeli.
+- **Platform erişimi:** her görüntüleme denetime yazılır; platform kullanıcıları marka verisini değiştiremez; telefon maskeli. İstisna: yeni işletme kaydı e-postası sahibin adını ve telefonunu yalnız OMVILA ekip adresine (`Platform:OpsAlertEmail`) yazar, ekip yeni salonu arar (ürün sahibi kararı 2026-12-19, T-180); günlüğe yazılmaz.
 
 ## İYS (İleti Yönetim Sistemi)
 - Kampanya (ticari elektronik ileti) göndermeden önce alıcının İYS'de onaylı olması gerekir. v1'de kampanya gönderimi yok. Rıza toplanır ve `ConsentRecord`'a yazılır; İYS'ye iletim SMS sağlayıcısı seçilince eklenir (T-09).
