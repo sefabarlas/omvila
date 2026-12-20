@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/app_update/app_update_controller.dart';
 import 'package:omvila_isletme/shared/external_launcher.dart';
 import 'package:omvila_isletme/shared/key_value_store.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -77,6 +78,10 @@ final class PreferExampleAdapter implements HttpClientAdapter {
 List<Override> prismOverrides({Map<String, String> examples = const {}}) => [
   keyValueStoreProvider.overrideWithValue(MemoryStore()),
   clockProvider.overrideWithValue(prismClock),
+  // Prism'in sürüm kuralı örneği (en düşük 1.0.0, önerilen 1.1.0);
+  // `APP_VERSION` verilmeyen derleme 0.1.0 sayılıp güncelleme ekranına
+  // takılmasın (T-183).
+  installedVersionProvider.overrideWithValue('1.1.0'),
   externalLauncherProvider.overrideWithValue(NoLauncher()),
   if (examples.isNotEmpty)
     httpAdapterProvider.overrideWithValue(PreferExampleAdapter(examples)),
