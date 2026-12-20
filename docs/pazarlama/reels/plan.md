@@ -82,6 +82,7 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 17 | `ozel-gun` | Salon bir gün kapalı, randevu bağlantısı hâlâ açık mı | Özel gün eklenir, o gün online randevuya kapanır (müşterinin gün şeridinde "Kapalı"); uzun ya da kısa günde yalnız o günün saati değişir | İşletme `CalismaSaatleri` (Özel günler ve tatiller: 14 Şubat Uzun gün 09:00–22:00, 17 Şubat Eğitim günü kapalı), `OzelGunEkle`, `OzelGunEkleOzelSaat`; üçü geçici golden testiyle 3x çizildi, test depoya girmedi; müşterinin gördüğü "Kapalı" ve özel saat rozetle gösterilir | Taslak: seslendirme ve altında efektler, 15 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 18 | `tekrarlayan` | Düzenli müşteri dört haftada bir gelir, her seferinde baştan mı yazılır | Yeni randevu'da "Tekrar › 4 haftada bir"; sonrakiler takvime kendiliğinden yazılır; iptalde "Yalnız bu randevu" ya da "Bu ve sonrakiler" | İşletme `YeniRandevu` (Tekrar'a kaydırılmış; alt çubuktaki tutar zemin rengiyle örtüldü) ve iptal alt sayfası (iki seçim); geçici golden testiyle 3x çizildi, test depoya girmedi; sonraki tarihler rozetle | Taslak: seslendirme ve altında efektler, 20,6 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 19 | `surukle` | Müşteri saatini değiştirmek istiyor, randevu silinip yeniden mi yazılır | Salon panelinin takviminde randevu sürüklenip yeni saate ya da başka personele bırakılır; ipucu "… taşı · 14:00–14:45 · müşteriye mesaj gider"; dolu saate bırakılırsa randevu geri döner, "Saat dolu" | Taslak (20,6 sn) |
+| 20 | `sayfa-galeri` | Müşteri bağlantıyı açıyor, salonu hiç görmemiş | Rezervasyon sayfası ayarında galeriye salon fotoğrafları eklenir, sıralanır, kapak rengi seçilir; müşteri bağlantıda hizmeti seçmeden önce salon kartını ve fotoğraf şeridini görür | Taslak (18,8 sn) |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -378,6 +379,19 @@ Notlar: Yeni randevu'da "Tekrar": Tekrarlanmasın, Her hafta, 2 haftada bir, 4 h
 ```
 
 Notlar: Sürükle-bırak yalnız salon panelinin takviminde (web; Dilim 2 KK12); İşletme uygulamasında yok, videoda telefon gösterilmez. Bırakırken ipucu: "Zeynep Aksoy'a taşı · 14:00–14:45 · müşteriye mesaj gider" (`CalendarPage.describeDrop`); dolu yere bırakılırsa blok geri döner, "Saat dolu: … artık boş değil." Müşteriye `appointment.rescheduled` gider; kanal anılmaz ("mesaj"). Mesai dışına taşımada "Yine de taşı" onayı videoda yok. Ekran: `design/ekranlar/salon-paneli/TakvimSaltOkunur.png`'nin takvim kartı (aynı gün verisi; salt okunur şeridi ve tutarlı özet kartları kırpıldı); sürükleme, ipucu ve "Saat dolu" uyarısı videoda canlandırılır (`uret.py`).
+
+**sayfa-galeri**
+```
+[warm] Müşteri bağlantınızı açtı… salonunuzu hiç görmedi.
+
+[confident] Rezervasyon sayfanıza salonunuzun fotoğraflarını ekleyin… sıralayın, kapak rengini seçin.
+
+[confident] Müşteri hizmeti seçmeden önce salonunuzu görür… randevusunu da aynı sayfadan alır.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
+Notlar: Galeri `BrandGallery` (T-165): fotoğraflar salon kartının altında yatay şeritte, 4:3 kırpılır; galeri boşsa şerit çizilmez (`SalonGallery`). Kapak rengi `BookingPageSettings.CoverColorToken` (petrol, mercan, kum), salon başlığının zemini. En çok fotoğraf sayısı ayardan gelir, anılmaz. "Müşteriye not" (`PreAppointmentNote`) yalnız müşteri uygulamasının randevu ekranında gösteriliyor, web rezervasyon sayfasında gösterilmiyor (20 Aralık 2026 itibarıyla); bu yüzden videoda yok. Değerlendirmeler ve puan anılmaz (davet yalnız push, K4). Ekranlar: İşletme `RezervasyonSayfasi` (Galeri ve Görünüm) ve rezervasyon sayfası `Main`'in üst kısmı (salon kartı ve fotoğraf şeridi; puan satırı örtülür, hizmet listesi ve tutarlar kırpılır). Sahne yüzeyden bağımsız anlatılır; panelde de Ayarlar › Rezervasyon sayfası.
 
 **musteri-karti**
 ```
@@ -704,7 +718,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 23 Şubat Salı | 3. en iyi video | Yeniden | İstatistiğe göre; yeniden havuzu biter |
 | 24 Şubat Çarşamba | `mesai-sonu` (taslak hazır) | Tanıdık an | 19:58, kapı kilitlenirken: "5 dakikalık bir kesim olur mu?" |
 | 25 Şubat Perşembe | `soru-izin` (taslak hazır) | Soru-cevap | "Personelin izin günü nasıl girilir?" Personel › izin ekle (gün ya da saat); o saatler randevuya kapanır (`TimeOff`, Dilim 10) |
-| 26 Şubat Cuma | `sayfa-galeri` (yeni) | Ürün | Rezervasyon sayfası: galeri (en çok 10 fotoğraf), müşteriye not, görünüm (`RezervasyonSayfasi`, `RezervasyonGaleriFoto`) |
+| 26 Şubat Cuma | `sayfa-galeri` (taslak hazır) | Ürün | Rezervasyon sayfası: galeri ve kapak rengi; müşteri salonu hizmet seçmeden önce görür (`RezervasyonSayfasi`, `Main`). Fotoğraf sayısı, müşteriye not ve değerlendirmeler anılmaz |
 | 27 Şubat Cumartesi | `sablon-once-sonra` (yeni) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
 | 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 1 Mart Pazartesi | `bilgi-bayram` (yeni) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
@@ -1179,6 +1193,15 @@ Düzenli müşteriniz dört haftada bir geliyor; her seferinde baştan mı yazı
 **surukle** (19 Şubat)
 ```
 Müşteri arıyor: "Saatimi biraz ileri alabilir miyiz?" OMVILA'nın salon panelinde randevuyu tutun, yeni saate sürükleyin; müşteriye yeni saati bildiren mesaj kendiliğinden gider. İsterseniz başka bir personele taşıyın. Saat doluysa randevu geri döner; iki randevu üst üste binmez.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonyönetimi #omvila
+```
+
+**sayfa-galeri** (26 Şubat)
+```
+Müşteri bağlantınızı açtı ama salonunuzu hiç görmedi. OMVILA'da rezervasyon sayfanıza salonunuzun fotoğraflarını ekleyin, sıralayın, kapak rengini seçin. Müşteri hizmeti seçmeden önce salonunuzu görür, randevusunu da aynı sayfadan alır.
 
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
