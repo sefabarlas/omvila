@@ -700,7 +700,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 19 Şubat Cuma | `surukle` (taslak hazır) | Ürün | Randevu takvimde sürüklenip başka saate ya da personele taşınır; dolu yere bırakılamaz, müşteriye haber gider (Dilim 2 KK12) |
 | 20 Şubat Cumartesi | `sablon-yorum` (taslak hazır) | Şablon | Müşteri yorumu kartı: alıntı alanı boş, ad yerine baş harf |
 | 21 Şubat Pazar | 2. en iyi video | Yeniden | İstatistiğe göre |
-| 22 Şubat Pazartesi | `bilgi-fotograf-izni` (yeni) | Bilgi | Müşteri fotoğrafını paylaşmadan önce izin istemek; örnek izin cümlesi |
+| 22 Şubat Pazartesi | `bilgi-fotograf-izni` (taslak hazır) | Bilgi | Müşteri fotoğrafını paylaşmadan önce izin istemek; örnek izin cümlesi |
 | 23 Şubat Salı | 3. en iyi video | Yeniden | İstatistiğe göre; yeniden havuzu biter |
 | 24 Şubat Çarşamba | `mesai-sonu` (yeni) | Tanıdık an | 19:58, kapı kilitlenirken: "5 dakikalık bir kesim olur mu?" |
 | 25 Şubat Perşembe | `soru-izin` (yeni) | Soru-cevap | "Personelin izin günü nasıl girilir?" Personel › izin ekle (gün ya da saat); o saatler randevuya kapanır (`TimeOff`, Dilim 10) |
@@ -1090,6 +1090,7 @@ Kâğıt damga kartı kaybolur, OMVILA'daki kaybolmaz. Her tamamlanan randevuda 
 | 7 | `bilgi-hediye-ceki` | Sevgililer Günü'nde hediye salonunuzdan olsun: tutarı hizmete bağlayın, kasada bir cümleyle sorun, hikâyede duyurun, kodu kartla verin, her çeki kaydedin; örnek cümleler. Geçerlilik, son kullanma, kısmi kullanım ve iade anılmaz (H-06) (8 sayfa) | Taslak |
 | 8 | `bilgi-hizmet-listesi` | Hizmet listeniz soruları sizin yerinize cevaplasın: adı müşterinin diliyle yazın, süreyi gerçek yazın (bekleyen hizmette aşamalar), neyin dahil olduğunu bir satırda söyleyin, fiyatı sabit ya da başlayan olarak gösterin, listeyi kısa tutun. Tutar ve fiyat örneği yok; süreler örnek (8 sayfa) | Taslak |
 | 9 | `bilgi-bos-saat` | Hafta içi boş saat boş kalmak zorunda değil: boşluğun desenini görün, hikâyenizde duyurun (`sablon-bos-saat`), isteyenleri bir listede tutun, düzenli müşteriye hafta içini önerin, uzun işleri sakin saate alın; örnek mesajlar. İndirim, kampanya ve tutar yok; haftalık desen örnek (8 sayfa) | Taslak |
+| 10 | `bilgi-fotograf-izni` | Fotoğrafı paylaşmadan önce sorun: "Saç sizin eseriniz, yüz müşterinin."; çekmeden önce sorun (örnek cümle), nerede paylaşacağınızı söyleyin (etiket için ayrıca sorun), yüz görünmeden de olur ("hayır"a ısrar yok), izni not edin ve vazgeçerse kaldırın. OMVILA yalnız 7. sayfada: galeriye yüklerken panelin hatırlatması, konum bilgisi silinir; OMVILA onay kaydı tutmaz. Hukuki görüş değil, yasa maddesi yok (8 sayfa) | Taslak |
 
 **bilgi-kapora**
 ```
@@ -1224,6 +1225,15 @@ Cumartesi dolar, salı sabahı boş kalır. Boş olduğunu çoğu zaman bilen te
 Kaydedin; bu hafta bir boş saati doldurun. Bir salon sahibi arkadaşınıza da gönderin.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonyönetimi #omvila
+```
+
+**bilgi-fotograf-izni** (22 Şubat)
+```
+Saç sizin eseriniz, yüz müşterinin. Fotoğrafı paylaşmadan önce sorun: sonuç ortadayken tek cümle yeter. Nerede paylaşacağınızı söyleyin, etiketlemeden önce ayrıca sorun. Yüz görünmeden de güzel fotoğraf olur; "hayır" diyene ısrar etmeyin. İzni not edin, müşteri vazgeçerse fotoğrafı kaldırın. Kopyalayabileceğiniz izin cümlesi içeride.
+
+Kaydedin; bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #fotoğraf #salonyönetimi #omvila
 ```
 
 ### Soru-cevap
