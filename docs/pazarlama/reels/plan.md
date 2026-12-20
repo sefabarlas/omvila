@@ -661,7 +661,7 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `sablon-kapali` | Hikâye şablonu | "Bu tarihlerde kapalıyız": Kapalı olduğumuz günler (başlangıç – bitiş), Yeniden açılıyoruz, Mesajlarınıza dönüş başlıkları yazılı, alanlar ve bağlantı çıkartmasının yeri boş 9:16 şablon, köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma tarihler) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: İşletme › Çalışma saatleri › "Özel gün ekle" ile randevu bağlantısı o günlere saat vermez | 23 Ocak · taslak hazır |
 | `sablon-ekibimiz` | Hikâye şablonu | "Ekibimizle tanışın": dört kişilik ızgara; fotoğraf dairesi, ad ve uzmanlık satırı boş, altta "Kiminle isterseniz, bağlantıdan seçin." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (fotoğraf yerine baş harfler, demo verisindeki uydurma adlar) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri bağlantıdan kiminle olacağını seçer ya da "Fark etmez" der | 30 Ocak · taslak hazır |
 | `sablon-hediye-ceki` | Hikâye şablonu | "Hediye çeki salonumuzda" (üstte "14 Şubat"): çek kartında salon adı ve hediye edilebilecek üç hizmet satırı boş, altta "Salona uğrayın, kartı birlikte hazırlayalım." ve konum çıkartmasının yeri (çek yalnız salonda satılır, bağlantı çıkartması önerilmez); köşede küçük OMVILA imzası. Tutar, geçerlilik ve iade yok (H-06). Doldurulmuş örnek (Kuaför Defne; Fön, Kesim ve fön, Boya ve bakım) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: çek Kasa › Hediye çekleri'nden satılır, kodu salon verir | 6 Şubat · taslak hazır |
-| `sablon-hizmetler` | Hikâye şablonu | "Hizmetlerimiz ve süreleri" (üstte "Randevudan önce"): dört satırda hizmet adı, kısa açıklama ve süre alanları boş, tutar yok; altta "Hizmeti seçin, saati bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (Saç kesimi, Kesim ve fön, Fön, Boya; süreler örnek) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri randevu bağlantısında hizmeti adı, süresi ve açıklamasıyla görüp seçer; `bilgi-hizmet-listesi`ne gönderme yapar | 13 Şubat · taslak hazır |
+| `sablon-hizmetler` | Hikâye şablonu | "Hizmetlerimiz ve süreleri" (üstte "Randevudan önce"): dört satırda hizmet adı, kısa açıklama ve süre alanları boş, tutar yok; altta "Hizmeti seçin, saati bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (Saç kesimi, Kesim ve fön, Fön, Boya; süreler örnek) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri randevu bağlantısında hizmeti adı, süresi ve açıklamasıyla görüp seçer | 13 Şubat · taslak hazır |
 | `sablon-yorum` | Hikâye şablonu | "Sizden gelenler" (üstte "Müşterimiz ne dedi?"): beş boş yıldız, alıntı satırları boş, ad yerine baş harf ve hizmet adı; altta "Siz de randevunuzu bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma alıntı, "S. A.", Kesim ve fön) ve 3 sayfalık kullanım gönderisi: müşteriden izin alın, tam ad yazmayın. OMVILA'nın değerlendirme daveti anılmaz (yalnız push, müşteri uygulaması K4'e bağlı); puan ortalaması ve sayı yok | 20 Şubat · taslak hazır |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
@@ -703,7 +703,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 22 Şubat Pazartesi | `bilgi-fotograf-izni` (taslak hazır) | Bilgi | Müşteri fotoğrafını paylaşmadan önce izin istemek; örnek izin cümlesi |
 | 23 Şubat Salı | 3. en iyi video | Yeniden | İstatistiğe göre; yeniden havuzu biter |
 | 24 Şubat Çarşamba | `mesai-sonu` (taslak hazır) | Tanıdık an | 19:58, kapı kilitlenirken: "5 dakikalık bir kesim olur mu?" |
-| 25 Şubat Perşembe | `soru-izin` (yeni) | Soru-cevap | "Personelin izin günü nasıl girilir?" Personel › izin ekle (gün ya da saat); o saatler randevuya kapanır (`TimeOff`, Dilim 10) |
+| 25 Şubat Perşembe | `soru-izin` (taslak hazır) | Soru-cevap | "Personelin izin günü nasıl girilir?" Personel › izin ekle (gün ya da saat); o saatler randevuya kapanır (`TimeOff`, Dilim 10) |
 | 26 Şubat Cuma | `sayfa-galeri` (yeni) | Ürün | Rezervasyon sayfası: galeri (en çok 10 fotoğraf), müşteriye not, görünüm (`RezervasyonSayfasi`, `RezervasyonGaleriFoto`) |
 | 27 Şubat Cumartesi | `sablon-once-sonra` (yeni) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
 | 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
@@ -1260,6 +1260,7 @@ Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5)
 | 4 | `soru-iptal` | "Müşteri iptal için beni aramak zorunda mı?" Hayır: randevu mesajındaki bağlantıdan iptal eder ya da saatini değiştirir; üye olmaz, uygulama indirmez; iptal edilen saat takvimde boşalır. Ücretsiz iptal süresini salon Ayarlar › Randevu kuralları'ndan belirler; süre geçince bağlantı "salonu arayın" der, salon her zaman iptal edebilir. Kanal adı ve süre sayısı anılmaz | Taslak |
 | 5 | `soru-online-hizmet` | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: önce görüşmek istediğiniz hizmeti online randevuya kapatırsınız, sayfada görünmez; aynı ayar personelde de var; özel gün eklenen gün online randevuya kapanır. Açık olanı da "Randevular onayımla kesinleşsin" ile görmeden kesinleştirmezsiniz. Salonu tümden kapatan ayar olmadığı için o vaat edilmez | Taslak |
 | 6 | `soru-kontor` | "SMS kontörü bitince ne olur?" Cevap "Durmaz.": Randevu (online randevu alınır, takvim çalışır) / SMS (kontör gelene kadar gönderilmez) / Haber (azalınca panelde uyarı ve e-posta, bitince günde bir e-posta). Son sayfa "Bitmeden alın.": panelde "Kontör al", paket seçilir, havaleyle ödenir; bakiye Ayarlar › Bildirimler ve SMS'te. Tutar, eşik sayısı, uygulama bildirimi ve WhatsApp yok | Taslak |
+| 7 | `soru-izin` | "Personelin izin günü nasıl girilir?" Cevap "Bir kayıt.": Personel bölümünden izin eklenir (panelde Personel › İzin ve tatil, İşletme uygulamasında personel kartı › İzinler; ikisi de adıyla anılmaz); Kim, ne zaman (tüm gün ya da birkaç saat) / Saatler kapanır (o saatlere bağlantıdan randevu alınmaz) / Randevular silinmez (etkilenenler görünür, başka kişiye taşınır). Son sayfa: tür (yıllık izin, eğitim, mola), bütün şubelerde geçerli. sağlık anılmaz | Taslak |
 
 **soru-uygulama**
 ```
@@ -1296,7 +1297,7 @@ Müşteri koltuğa oturmadan sizi tanısın. Hikâyemizdeki boş şablonun ekran
 ```
 14 Şubat'a hazır şablon. Hikâyemizdeki boş şablonun ekran görüntüsünü alın, salonunuzun adını ve hediye edilebilecek hizmetleri yazı aracıyla yazın, alttaki alana konum çıkartmasını koyun. OMVILA'da çeki Kasa › Hediye çekleri'nden satarsınız; kodu müşterinize siz verirsiniz.
 
-Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; 14 Şubat'a kadar birkaç kez paylaşın. Nasıl satılır: 1 Şubat'taki gönderimiz.
+Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; 14 Şubat'a kadar birkaç kez paylaşın.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #hediyeçeki #sevgililergünü #hikâyeşablonu #omvila
 ```
@@ -1305,7 +1306,7 @@ Müşteri koltuğa oturmadan sizi tanısın. Hikâyemizdeki boş şablonun ekran
 ```
 Hizmet listeniz hikâyenizde. Hikâyemizdeki boş şablonun ekran görüntüsünü alın, en çok sorulan dört hizmetinizi, süresini ve neyin dahil olduğunu yazı aracıyla yazın, alttaki alana bağlantı çıkartmasını koyun. OMVILA'da müşteri randevu bağlantınızda hizmeti adı, süresi ve açıklamasıyla görüp seçer.
 
-Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; hizmet değişince yeniden paylaşın. Liste nasıl yazılır: 8 Şubat'taki gönderimiz.
+Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; hizmet değişince yeniden paylaşın.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #hizmetlistesi #hikâyeşablonu #omvila
 ```
@@ -1359,6 +1360,15 @@ SMS kontörü bitince ne olur? Randevular durmaz: bağlantınızdan online rande
 Sorunuz mu var? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #sms #salonyönetimi #omvila
+```
+
+**soru-izin** (25 Şubat)
+```
+Personelin izin günü nasıl girilir? OMVILA'da Personel bölümünden izin ekleyin: kişiyi seçin, tüm gün ya da birkaç saat girin. O saatlere bağlantınızdan randevu alınmaz. Var olan randevular silinmez; etkilenenleri görür, başka kişiye taşırsınız. Eğitim ve mola da aynı yerden girilir; izin kişinin çalıştığı bütün şubelerde geçerlidir.
+
+Sorunuz mu var? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #personel #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
