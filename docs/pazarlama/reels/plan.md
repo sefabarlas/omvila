@@ -725,7 +725,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 1 Mart Pazartesi | `bilgi-bayram` (taslak hazır) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
 | 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 3 Mart Çarşamba | `erken-gelen` (taslak hazır) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
-| 4 Mart Perşembe | `soru-gelmeyen` (yeni) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
+| 4 Mart Perşembe | `soru-gelmeyen` (taslak hazır) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
 | 5 Mart Cuma | `sessiz-saat` (yeni) | Ürün | Gece denk gelen müşteri hatırlatması 08:00'e kayar; işletme bildirimi sessiz saatte gelmez (`QuietHoursLocal`) |
 | 6 Mart Cumartesi | `sablon-bayram` (yeni) | Şablon | "Bayramda çalışma saatlerimiz": günler ve saatler boş |
 | 7 Mart Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
@@ -1307,6 +1307,7 @@ Salon sahibinin sorduğu tek soru ve kısa cevap; 3 sayfalık kaydırmalı (4:5)
 | 5 | `soru-online-hizmet` | "Her hizmetimi online randevuya açmak zorunda mıyım?" Hayır: önce görüşmek istediğiniz hizmeti online randevuya kapatırsınız, sayfada görünmez; aynı ayar personelde de var; özel gün eklenen gün online randevuya kapanır. Açık olanı da "Randevular onayımla kesinleşsin" ile görmeden kesinleştirmezsiniz. Salonu tümden kapatan ayar olmadığı için o vaat edilmez | Taslak |
 | 6 | `soru-kontor` | "SMS kontörü bitince ne olur?" Cevap "Durmaz.": Randevu (online randevu alınır, takvim çalışır) / SMS (kontör gelene kadar gönderilmez) / Haber (azalınca panelde uyarı ve e-posta, bitince günde bir e-posta). Son sayfa "Bitmeden alın.": panelde "Kontör al", paket seçilir, havaleyle ödenir; bakiye Ayarlar › Bildirimler ve SMS'te. Tutar, eşik sayısı, uygulama bildirimi ve WhatsApp yok | Taslak |
 | 7 | `soru-izin` | "Personelin izin günü nasıl girilir?" Cevap "Bir kayıt.": Personel bölümünden izin eklenir (panelde Personel › İzin ve tatil, İşletme uygulamasında personel kartı › İzinler; ikisi de adıyla anılmaz); Kim, ne zaman (tüm gün ya da birkaç saat) / Saatler kapanır (o saatlere bağlantıdan randevu alınmaz) / Randevular silinmez (etkilenenler görünür, başka kişiye taşınır). Son sayfa: tür (yıllık izin, eğitim, mola), bütün şubelerde geçerli. sağlık anılmaz | Taslak |
+| 8 | `soru-gelmeyen` | "Hep gelmeyen müşteriye ne yapabilirim?" Cevap "Kapora isteyin.": Sayılır (gelmediği her randevu müşteri kartına yazılır) / Riskli olur (kaç kez gelmeyenin riskli sayılacağını salon seçer; varsayılan sayı yazılmaz) / Kapora istenir (riskli müşteri havaleyi salonun hesabına yapar; kapora ayarı "Yalnızca riskli müşterilerde" iken, varsayılan). Sayfa 3: salonun girdiği randevuda "Kapora iste", tutarı salon yazar; havale gelince "Kapora geldi". Tutar yok | Taslak (3 sayfa) |
 
 **soru-uygulama**
 ```
@@ -1424,6 +1425,15 @@ Personelin izin günü nasıl girilir? OMVILA'da Personel bölümünden izin ekl
 Sorunuz mu var? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #personel #salonyönetimi #omvila
+```
+
+**soru-gelmeyen** (4 Mart)
+```
+Hep gelmeyen müşteriye ne yapabilirim? Kapora isteyin. OMVILA'da gelmediği her randevu müşteri kartına yazılır; kaç kez gelmeyenin riskli sayılacağını siz seçersiniz. Riskli müşteri bağlantıdan randevu alırken kaporayı salonunuzun hesabına havale eder. Telefonla gelen randevuda da "Kapora iste" deyin; havale gelince "Kapora geldi" ile işaretleyin.
+
+Sorunuz mu var? Yorumlara yazın, sıradaki soru-cevapta cevaplayalım.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #kapora #salonyönetimi #omvila
 ```
 
 ## 6. Altyapıda sıradaki iş
