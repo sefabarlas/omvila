@@ -53,6 +53,7 @@ Dio createOmvilaDio({
   Map<String, String> headers = const {},
   String Function()? idempotencyKey,
   HttpClientAdapter? httpClientAdapter,
+  Interceptor? appVersion,
 }) {
   final dio = Dio(
     BaseOptions(
@@ -64,6 +65,11 @@ Dio createOmvilaDio({
   );
   if (httpClientAdapter != null) {
     dio.httpClientAdapter = httpClientAdapter;
+  }
+
+  // Sürüm başlıkları ve 426 bildirimi (T-182; `AppVersionInterceptor`).
+  if (appVersion != null) {
+    dio.interceptors.add(appVersion);
   }
 
   dio.interceptors.add(
