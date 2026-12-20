@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/app/router.dart';
+import 'package:omvila_isletme/features/app_update/app_update_view.dart';
 import 'package:omvila_isletme/features/push/data/device_registration.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -58,8 +59,9 @@ class _IsletmeAppState extends ConsumerState<IsletmeApp> {
       supportedLocales: const [Locale('tr', 'TR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) =>
-          KeyboardDismiss(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => AppUpdateBoundary(
+        child: KeyboardDismiss(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }

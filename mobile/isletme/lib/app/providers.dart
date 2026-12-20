@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
+import 'package:omvila_isletme/features/app_update/app_update_controller.dart';
 import 'package:omvila_isletme/features/auth/data/auth_tokens.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/shared/external_launcher.dart';
@@ -64,6 +65,16 @@ final externalLauncherProvider = Provider<ExternalLauncher>(
 /// Testte sahte HTTP bağdaştırıcısı; üretimde null (Dio varsayılanı).
 final httpAdapterProvider = Provider<HttpClientAdapter?>((ref) => null);
 
+/// Sürüm başlıkları ve 426 (T-182): eski sürümde GuncellemeZorunlu açılır.
+final appVersionInterceptorProvider = Provider<AppVersionInterceptor>(
+  (ref) => AppVersionInterceptor(
+    version: ref.watch(installedVersionProvider),
+    platform: ref.watch(appPlatformProvider),
+    onUpgradeRequired: (problem) =>
+        ref.read(appUpdateProvider.notifier).requireUpdate(problem),
+  ),
+);
+
 /// Kimliksiz istemci: yalnız jeton yenileme (oturumlu istemciyle döngü
 /// kurmamak için ayrı).
 final _refreshApiProvider = Provider<OmvilaApi>(
@@ -71,6 +82,7 @@ final _refreshApiProvider = Provider<OmvilaApi>(
     createOmvilaDio(
       baseUrl: apiUrl,
       httpClientAdapter: ref.watch(httpAdapterProvider),
+      appVersion: ref.watch(appVersionInterceptorProvider),
     ),
   ),
 );
@@ -99,6 +111,7 @@ final apiProvider = Provider<OmvilaApi>((ref) {
     baseUrl: apiUrl,
     session: ref.watch(authTokensProvider),
     httpClientAdapter: ref.watch(httpAdapterProvider),
+    appVersion: ref.watch(appVersionInterceptorProvider),
   );
   return createOmvilaApi(dio);
 });
