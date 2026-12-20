@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import {
+  appVersionsDemo,
   auditDemo,
   bankDemo,
   closureQueueDemo,
@@ -218,6 +219,35 @@ const screens: ScreenCase[] = [
     act: async (page) => {
       await expect(page.getByText('241 marka')).toBeVisible();
       await expect(page.getByRole('button', { name: 'Planı düzenle' })).toBeDisabled();
+    },
+  },
+  // T-183: uygulama sürümleri (Yönetici; tasarımdaki gibi Düzenle açık).
+  {
+    path: '/surumler',
+    name: 'PSurumler',
+    heading: 'Uygulama sürümleri',
+    setup: async (page) => {
+      await asAdmin(page);
+      await appVersionsDemo(page);
+    },
+    act: (page) => expect(page.getByText('Ayşe Demir · 19 Ara 10:05').first()).toBeVisible(),
+  },
+  {
+    path: '/surumler',
+    name: 'PSurumDuzenle',
+    heading: 'Uygulama sürümleri',
+    setup: async (page) => {
+      await asAdmin(page);
+      await appVersionsDemo(page);
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Düzenle: OMVILA İşletme iOS' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Sürüm kuralını düzenle' });
+      await dialog.getByLabel('En düşük sürüm').fill('1.1.0');
+      await expect(dialog.getByText(/37 cihaz güncellemeden/)).toBeVisible();
+      await dialog.getByRole('checkbox').check();
+      await page.mouse.move(0, 0);
+      await settle(page);
     },
   },
   // T-129: kenar menüdeki kullanıcı satırından açılan profil menüsü (kimlik, tema, "Oturumu kapat").

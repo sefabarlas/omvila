@@ -175,5 +175,9 @@ const _$AdminPermissionEnumMap = {
   AdminPermission.platformPeriodBillingPeriodManage: 'platform.billing.manage',
   AdminPermission.platformPeriodAuditPeriodView: 'platform.audit.view',
   AdminPermission.platformPeriodAuditPeriodExport: 'platform.audit.export',
+  AdminPermission.platformPeriodAppVersionsPeriodView:
+      'platform.app-versions.view',
+  AdminPermission.platformPeriodAppVersionsPeriodManage:
+      'platform.app-versions.manage',
   AdminPermission.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

@@ -35,4 +35,10 @@ public static class AdminPermissions
 
     /// <summary>Denetim kaydı dışa aktarma.</summary>
     public const string AuditExport = "platform.audit.export";
+
+    /// <summary>Uygulama sürüm kurallarını görme (T-183).</summary>
+    public const string AppVersionsView = "platform.app-versions.view";
+
+    /// <summary>Uygulama sürüm kurallarını değiştirme: zorunlu güncelleme (T-183).</summary>
+    public const string AppVersionsManage = "platform.app-versions.manage";
 }

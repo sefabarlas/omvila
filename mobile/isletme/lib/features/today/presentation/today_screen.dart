@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/app_update/app_update_view.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/branches/presentation/branch_picker_sheet.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
@@ -145,6 +146,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               const ReadOnlyBanner(),
               const SizedBox(height: OmvilaBosluk.bosluk3),
             ],
+            const AppUpdateBanner(),
             if (showBanner) ...[
               NotificationsOffBanner(
                 canApprove: session?.can('appointment.approve') ?? false,

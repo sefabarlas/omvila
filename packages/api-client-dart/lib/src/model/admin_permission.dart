@@ -27,6 +27,10 @@ enum AdminPermission {
   platformPeriodAuditPeriodView(r'platform.audit.view'),
   @JsonValue(r'platform.audit.export')
   platformPeriodAuditPeriodExport(r'platform.audit.export'),
+  @JsonValue(r'platform.app-versions.view')
+  platformPeriodAppVersionsPeriodView(r'platform.app-versions.view'),
+  @JsonValue(r'platform.app-versions.manage')
+  platformPeriodAppVersionsPeriodManage(r'platform.app-versions.manage'),
   @JsonValue(r'unknown_default_open_api')
   unknownDefaultOpenApi(r'unknown_default_open_api');
 

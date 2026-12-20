@@ -50,6 +50,7 @@ public static class ResultHttpExtensions
         ErrorKind.Unprocessable => StatusCodes.Status422UnprocessableEntity,
         ErrorKind.TooManyRequests => StatusCodes.Status429TooManyRequests,
         ErrorKind.Unavailable => StatusCodes.Status503ServiceUnavailable,
+        ErrorKind.UpgradeRequired => StatusCodes.Status426UpgradeRequired,
         _ => throw new DomainException($"Eşlenmemiş hata türü: {kind}"),
     };
 }

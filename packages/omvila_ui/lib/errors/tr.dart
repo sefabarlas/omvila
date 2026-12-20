@@ -76,6 +76,8 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.customerSmsUnavailable:
       'Bu müşteriye SMS gönderilemiyor. '
       'Numarayı ve SMS tercihini kontrol edin.',
+  ErrorCode.appUpdateRequired:
+      'Bu sürüm artık desteklenmiyor. Uygulamayı güncelleyin.',
 };
 
 /// Bilinmeyen kod (yeni sunucu, eski istemci) için genel mesaj.

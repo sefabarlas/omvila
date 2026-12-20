@@ -49,6 +49,8 @@ export async function asAdmin(page: Page) {
       'platform.billing.manage',
       'platform.audit.view',
       'platform.audit.export',
+      'platform.app-versions.view',
+      'platform.app-versions.manage',
     ],
     pendingApprovalCount: 7,
   });

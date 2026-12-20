@@ -58,6 +58,7 @@ export const errorMessages: Record<ErrorCode, string> = {
   no_eligible_appointment: 'Bu SMS için uygun randevu yok.',
   customer_sms_unavailable:
     'Bu müşteriye SMS gönderilemiyor. Numarayı ve SMS tercihini kontrol edin.',
+  app_update_required: 'Bu sürüm artık desteklenmiyor. Uygulamayı güncelleyin.',
 };
 
 /** Bilinmeyen kod (yeni sunucu, eski istemci) için genel mesaj. */

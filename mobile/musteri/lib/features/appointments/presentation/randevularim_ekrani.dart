@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/providers.dart';
 import 'package:omvila_musteri/app/router.dart';
+import 'package:omvila_musteri/features/app_update/app_update_view.dart';
 import 'package:omvila_musteri/features/appointments/data/appointments_repository.dart';
 import 'package:omvila_musteri/features/appointments/domain/randevu_metinleri.dart';
 import 'package:omvila_musteri/features/appointments/presentation/home_provider.dart';
@@ -41,6 +42,7 @@ class RandevularimEkrani extends ConsumerWidget {
       HomeData(:final firstName) => _join('Merhaba', firstName),
     };
     final children = <Widget>[
+      const AppUpdateBanner(),
       if (showBanner) ...[
         const BildirimKapaliSeridi(),
         const SizedBox(height: OmvilaBosluk.bosluk3),

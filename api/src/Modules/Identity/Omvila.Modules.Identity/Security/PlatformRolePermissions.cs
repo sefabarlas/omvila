@@ -22,6 +22,8 @@ internal static class PlatformRolePermissions
         (AdminPermissions.BillingManage, true, false, true),
         (AdminPermissions.AuditView, true, true, true),
         (AdminPermissions.AuditExport, true, false, false),
+        (AdminPermissions.AppVersionsView, true, true, true),
+        (AdminPermissions.AppVersionsManage, true, false, false),
     ];
 
     public static IReadOnlyDictionary<string, IReadOnlySet<string>> ByRole { get; } = new Dictionary<string, IReadOnlySet<string>>(StringComparer.Ordinal)

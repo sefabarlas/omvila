@@ -39,8 +39,7 @@ public static class NotificationsModule
         services.AddModuleDbContext<NotificationsDbContext>(NotificationsDbContext.Schema);
         services.AddScoped<INotificationOutbox, NotificationOutbox>();
         services.AddScoped<ICreditLedger, CreditLedger>();
-        // Platform paneli: bakiyeler, kontör hareketleri, gönderen adı ve platform kontör eklemesi (K4).
-        services.AddScoped<IPlatformCredits, Infrastructure.PlatformCredits>();
+        AddPlatformServices(services);
         AddDispatch(services);
         AddAppointmentSms(services);
         services.AddScoped<InAppNotifier>();
@@ -79,6 +78,14 @@ public static class NotificationsModule
     }
 
     // Gönderim ve teslim durumu (SMS raporu Verimor'da webhook'la, Mutlucell'de sorguyla; WhatsApp durumu sorguyla; T-176, T-03).
+    private static void AddPlatformServices(IServiceCollection services)
+    {
+        // Platform paneli: bakiyeler, kontör hareketleri, gönderen adı ve platform kontör eklemesi (K4).
+        services.AddScoped<IPlatformCredits, Infrastructure.PlatformCredits>();
+        // Platform paneli "Uygulama sürümleri" cihaz sayımı (T-183).
+        services.AddScoped<IPlatformDeviceVersions, Infrastructure.PlatformDeviceVersions>();
+    }
+
     private static void AddDispatch(IServiceCollection services)
     {
         services.AddPeriodicJob<DispatchNotifications, NotificationsOptions>(o => Duration.FromSeconds(o.DispatchIntervalSeconds));

@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/router.dart';
+import 'package:omvila_musteri/features/app_update/app_update_controller.dart';
+import 'package:omvila_musteri/features/app_update/app_update_view.dart';
 import 'package:omvila_musteri/features/appointments/presentation/basari_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/degerlendir_ekrani.dart';
 import 'package:omvila_musteri/features/appointments/presentation/ertele_ekrani.dart';
@@ -23,6 +25,7 @@ import 'package:omvila_musteri/features/shell/sekme_kabugu.dart';
 import 'package:omvila_musteri/features/wallet/presentation/paketler_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/baglanti_gecersiz_ekrani.dart';
 import 'package:omvila_musteri/shared/widgets/durum_desenleri.dart';
+import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/booking_fixtures.dart';
 import '../helpers/fakes.dart';
@@ -80,6 +83,45 @@ void main() {
     fileName: 'main',
     screen: () => _sekme(const RandevularimEkrani()),
     deps: () => TestDeps(store: signedInStore()),
+  );
+
+  // T-183: MainGuncellemeVar ve GuncellemeZorunlu.
+  screenGoldenTest(
+    'Randevularım: yeni sürüm şeridi',
+    fileName: 'main_guncelleme_var',
+    screen: () => _sekme(const RandevularimEkrani()),
+    deps: () => TestDeps(store: signedInStore()),
+    overrides: [
+      appUpdateProvider.overrideWith(
+        () => _FixedAppUpdate(
+          const AppUpdateState(
+            installed: '1.0.0',
+            need: UpdateNeed.recommended,
+            minimum: '1.0.0',
+            recommended: '1.1.0',
+          ),
+        ),
+      ),
+    ],
+  );
+
+  screenGoldenTest(
+    'Güncelleme zorunlu',
+    fileName: 'guncelleme_zorunlu',
+    screen: () => const AppUpdateBoundary(child: SizedBox.shrink()),
+    deps: () => TestDeps()..appPlatform = DevicePlatform.iOS,
+    overrides: [
+      appUpdateProvider.overrideWith(
+        () => _FixedAppUpdate(
+          const AppUpdateState(
+            installed: '1.0.0',
+            need: UpdateNeed.required,
+            minimum: '1.1.0',
+            recommended: '1.1.0',
+          ),
+        ),
+      ),
+    ],
   );
 
   screenGoldenTest(
@@ -370,4 +412,16 @@ void main() {
       appointments: FakeAppointmentsRepository()..review = degerlendirme(),
     ),
   );
+}
+
+class _FixedAppUpdate extends AppUpdateController {
+  new(this.fixed);
+
+  final AppUpdateState fixed;
+
+  @override
+  AppUpdateState build() => fixed;
+
+  @override
+  Future<void> check() async {}
 }

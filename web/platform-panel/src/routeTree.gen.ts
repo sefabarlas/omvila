@@ -16,6 +16,7 @@ import { Route as PanelSplatRouteImport } from './routes/_panel/$'
 import { Route as PanelAboneliklerRouteImport } from './routes/_panel/abonelikler'
 import { Route as PanelDenetimRouteImport } from './routes/_panel/denetim'
 import { Route as PanelPlanlarRouteImport } from './routes/_panel/planlar'
+import { Route as PanelSurumlerRouteImport } from './routes/_panel/surumler'
 import { Route as PanelMarkalarIndexRouteImport } from './routes/_panel/markalar/index'
 import { Route as PanelMarkalarBrandIdRouteImport } from './routes/_panel/markalar/$brandId'
 import { Route as PanelOnayIndexRouteImport } from './routes/_panel/onay/index'
@@ -56,6 +57,11 @@ const PanelPlanlarRoute = PanelPlanlarRouteImport.update({
   path: '/planlar',
   getParentRoute: () => PanelRoute,
 } as any)
+const PanelSurumlerRoute = PanelSurumlerRouteImport.update({
+  id: '/surumler',
+  path: '/surumler',
+  getParentRoute: () => PanelRoute,
+} as any)
 const PanelMarkalarIndexRoute = PanelMarkalarIndexRouteImport.update({
   id: '/markalar/',
   path: '/markalar/',
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/abonelikler': typeof PanelAboneliklerRoute
   '/denetim': typeof PanelDenetimRoute
   '/planlar': typeof PanelPlanlarRoute
+  '/surumler': typeof PanelSurumlerRoute
   '/markalar/$brandId': typeof PanelMarkalarBrandIdRoute
   '/onay/banka-hareketleri': typeof PanelOnayBankaHareketleriRoute
   '/markalar/': typeof PanelMarkalarIndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/abonelikler': typeof PanelAboneliklerRoute
   '/denetim': typeof PanelDenetimRoute
   '/planlar': typeof PanelPlanlarRoute
+  '/surumler': typeof PanelSurumlerRoute
   '/': typeof PanelIndexRoute
   '/markalar/$brandId': typeof PanelMarkalarBrandIdRoute
   '/onay/banka-hareketleri': typeof PanelOnayBankaHareketleriRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/_panel/abonelikler': typeof PanelAboneliklerRoute
   '/_panel/denetim': typeof PanelDenetimRoute
   '/_panel/planlar': typeof PanelPlanlarRoute
+  '/_panel/surumler': typeof PanelSurumlerRoute
   '/_panel/': typeof PanelIndexRoute
   '/_panel/markalar/$brandId': typeof PanelMarkalarBrandIdRoute
   '/_panel/onay/banka-hareketleri': typeof PanelOnayBankaHareketleriRoute
@@ -133,6 +142,7 @@ export interface FileRouteTypes {
     | '/abonelikler'
     | '/denetim'
     | '/planlar'
+    | '/surumler'
     | '/markalar/$brandId'
     | '/onay/banka-hareketleri'
     | '/markalar/'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
     | '/abonelikler'
     | '/denetim'
     | '/planlar'
+    | '/surumler'
     | '/'
     | '/markalar/$brandId'
     | '/onay/banka-hareketleri'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '/_panel/abonelikler'
     | '/_panel/denetim'
     | '/_panel/planlar'
+    | '/_panel/surumler'
     | '/_panel/'
     | '/_panel/markalar/$brandId'
     | '/_panel/onay/banka-hareketleri'
@@ -223,6 +235,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelPlanlarRouteImport
       parentRoute: typeof PanelRoute
     }
+    '/_panel/surumler': {
+      id: '/_panel/surumler'
+      path: '/surumler'
+      fullPath: '/surumler'
+      preLoaderRoute: typeof PanelSurumlerRouteImport
+      parentRoute: typeof PanelRoute
+    }
     '/_panel/markalar/': {
       id: '/_panel/markalar/'
       path: '/markalar'
@@ -266,6 +285,7 @@ interface PanelRouteChildren {
   PanelAboneliklerRoute: typeof PanelAboneliklerRoute
   PanelDenetimRoute: typeof PanelDenetimRoute
   PanelPlanlarRoute: typeof PanelPlanlarRoute
+  PanelSurumlerRoute: typeof PanelSurumlerRoute
   PanelIndexRoute: typeof PanelIndexRoute
   PanelMarkalarBrandIdRoute: typeof PanelMarkalarBrandIdRoute
   PanelOnayBankaHareketleriRoute: typeof PanelOnayBankaHareketleriRoute
@@ -279,6 +299,7 @@ const PanelRouteChildren: PanelRouteChildren = {
   PanelAboneliklerRoute: PanelAboneliklerRoute,
   PanelDenetimRoute: PanelDenetimRoute,
   PanelPlanlarRoute: PanelPlanlarRoute,
+  PanelSurumlerRoute: PanelSurumlerRoute,
   PanelIndexRoute: PanelIndexRoute,
   PanelMarkalarBrandIdRoute: PanelMarkalarBrandIdRoute,
   PanelOnayBankaHareketleriRoute: PanelOnayBankaHareketleriRoute,
