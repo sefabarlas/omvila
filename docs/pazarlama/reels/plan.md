@@ -724,7 +724,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 1 Mart Pazartesi | `bilgi-bayram` (taslak hazır) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
 | 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
-| 3 Mart Çarşamba | `erken-gelen` (yeni) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
+| 3 Mart Çarşamba | `erken-gelen` (taslak hazır) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
 | 4 Mart Perşembe | `soru-gelmeyen` (yeni) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
 | 5 Mart Cuma | `sessiz-saat` (yeni) | Ürün | Gece denk gelen müşteri hatırlatması 08:00'e kayar; işletme bildirimi sessiz saatte gelmez (`QuietHoursLocal`) |
 | 6 Mart Cumartesi | `sablon-bayram` (yeni) | Şablon | "Bayramda çalışma saatlerimiz": günler ve saatler boş |
@@ -858,6 +858,7 @@ Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşt
 | 10 | `not-kagidi` | Aynanın kenarı randevu notlarıyla dolu: "Ayşe H. 3'te", "Cuma 11 Melis", "Seda pzt?", "Seda salı 4", "Ece perşembe?". "Ece" notu kopup düşer: "Biri düştü. Ne yazıyordu?" Seda'nın iki notuna soru işareti: "Seda pazartesi mi, salı mı?" → "Hangi not güncel?" Çözüm ve ürün ekranı yok, OMVILA yalnız imzada | Taslak (12,5 sn) |
 | 11 | `sesli-mesaj` | "Elleriniz boyada, sesli mesaj geldi." Nur Hanım'dan 1:47'lik sesli mesaj; dinlemeye başlanır, konuşma parçaları düşer ("Merhaba, kusura bakmayın…", "Hani geçen sefer konuşmuştuk ya…", "Neyse, onu sonra anlatırım…"): "Bir dakika kırk yedi saniye." İleri sarılır, son parça işaretlenir: "Perşembe 4 olur mu?" → "İşe yarayan cümle en sonda." → "Bugün kaç tane dinlediniz?" Mesajlaşma ekranı genel çizim, uygulama adı ve logosu yok; OMVILA yalnız imzada | Taslak (12,5 sn) |
 | 12 | `mesai-sonu` | "Saat 19:58, kapı kilitleniyor." Tabela "Kapalı"ya döner, kilit çevrilir; "Tam o an kapı çalınır.": "Beş dakikalık bir kesim olur mu?" Tabela geri "Açık", saat 20:41'e akar, "5 dk · 43 dk": "Beş dakika, kırk üç sürdü." → "Siz kapıyı açar mısınız?" Kapı çizim; kapıdaki kişi gösterilmez; OMVILA yalnız imzada | Taslak (12,5 sn) |
+| 13 | `erken-gelen` | "Randevusu 14:00, 13:20'de kapıda.": "Erken geldim, hemen alabilir misiniz?" Koltukta "Dolu" rozeti, "Koltuk dolu, fön daha bitmedi."; saat 14:00'e akar, üç çay bardağı gelir: "Kırk dakika, üç çay." → "Erken geleni ne yaparsınız?" Saat ve koltuk çizim; müşteri gösterilmez; OMVILA yalnız imzada | Taslak (12,5 sn) |
 
 **cumartesi**
 ```
@@ -983,6 +984,17 @@ Siz kapıyı açar mısınız? Yorumlara yazın.
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
 #kuaför #berber #güzelliksalonu #salonsahibi #salonhayatı #mesaisonu #omvila
+```
+
+**erken-gelen** (3 Mart)
+```
+Randevusu 14:00, saat 13:20'de kapıda: "Erken geldim, hemen alabilir misiniz?" Koltuk dolu, fön daha bitmedi. Kırk dakika, üç çay.
+
+Erken geleni ne yaparsınız? Yorumlara yazın.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #salonhayatı #randevu #omvila
 ```
 
 **sablon-bos-saat** (gönderi `01`–`03`)
