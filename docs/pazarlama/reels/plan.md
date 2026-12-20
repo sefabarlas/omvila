@@ -83,6 +83,7 @@ Sıra, en sık duyulan dertten başlar. Her satırdaki süre ve sayılar `docs/a
 | 18 | `tekrarlayan` | Düzenli müşteri dört haftada bir gelir, her seferinde baştan mı yazılır | Yeni randevu'da "Tekrar › 4 haftada bir"; sonrakiler takvime kendiliğinden yazılır; iptalde "Yalnız bu randevu" ya da "Bu ve sonrakiler" | İşletme `YeniRandevu` (Tekrar'a kaydırılmış; alt çubuktaki tutar zemin rengiyle örtüldü) ve iptal alt sayfası (iki seçim); geçici golden testiyle 3x çizildi, test depoya girmedi; sonraki tarihler rozetle | Taslak: seslendirme ve altında efektler, 20,6 sn; sahneler `uret.py` ile `zaman.json`'dan üretilir |
 | 19 | `surukle` | Müşteri saatini değiştirmek istiyor, randevu silinip yeniden mi yazılır | Salon panelinin takviminde randevu sürüklenip yeni saate ya da başka personele bırakılır; ipucu "… taşı · 14:00–14:45 · müşteriye mesaj gider"; dolu saate bırakılırsa randevu geri döner, "Saat dolu" | Taslak (20,6 sn) |
 | 20 | `sayfa-galeri` | Müşteri bağlantıyı açıyor, salonu hiç görmemiş | Rezervasyon sayfası ayarında galeriye salon fotoğrafları eklenir, sıralanır, kapak rengi seçilir; müşteri bağlantıda hizmeti seçmeden önce salon kartını ve fotoğraf şeridini görür | Taslak (18,8 sn) |
+| 21 | `sessiz-saat` | Randevu 09:00, iki saat önceki hatırlatma 07:00'ye düşüyor | Hatırlatma zamanlarını salon seçer; sessiz saate denk gelen hatırlatma 08:00'e kayar; doğrulama kodu ve kapora mesajı hemen gider | Taslak (16,9 sn) |
 | 13 | `whatsapp` | Müşteri mesajı görmedi | Randevu ve hatırlatma WhatsApp'tan gider; ulaşmazsa SMS (T-176, T-177) | Kanal canlıda açılınca belirlenir | Kanal canlıda çalışınca yazılır |
 
 
@@ -392,6 +393,19 @@ Notlar: Sürükle-bırak yalnız salon panelinin takviminde (web; Dilim 2 KK12);
 ```
 
 Notlar: Galeri `BrandGallery` (T-165): fotoğraflar salon kartının altında yatay şeritte, 4:3 kırpılır; galeri boşsa şerit çizilmez (`SalonGallery`). Kapak rengi `BookingPageSettings.CoverColorToken` (petrol, mercan, kum), salon başlığının zemini. En çok fotoğraf sayısı ayardan gelir, anılmaz. "Müşteriye not" (`PreAppointmentNote`) yalnız müşteri uygulamasının randevu ekranında gösteriliyor, web rezervasyon sayfasında gösterilmiyor (20 Aralık 2026 itibarıyla); bu yüzden videoda yok. Değerlendirmeler ve puan anılmaz (davet yalnız push, K4). Ekranlar: İşletme `RezervasyonSayfasi` (Galeri ve Görünüm) ve rezervasyon sayfası `Main`'in üst kısmı (salon kartı ve fotoğraf şeridi; puan satırı örtülür, hizmet listesi ve tutarlar kırpılır). Sahne yüzeyden bağımsız anlatılır; panelde de Ayarlar › Rezervasyon sayfası.
+
+**sessiz-saat**
+```
+[warm] Randevu sabah dokuzda… iki saat önceki hatırlatma, yedide mi gitsin?
+
+[confident] Hatırlatma zamanlarını siz seçersiniz… gece ya da sabah erkene denk gelen, sabah sekize kayar.
+
+[confident] Doğrulama kodu ve kapora mesajı beklemez… hemen gider.
+
+[warm] Omvila. On dört gün ücretsiz deneyin.
+```
+
+Notlar: Sessiz saat 22:00–08:00, şube yerel saati (`QuietHoursLocal`, platform ayarı; müşteri tarafında salon değiştiremez, bu yüzden "siz seçersiniz" yalnız hatırlatma zamanları için). `ReminderPlanner`: başlangıç − ofset sessiz saate düşerse 08:00'e kayar; kayan an randevudan sonraya düşerse atlanır; varsayılan ofsetler 1 gün ve 2 saat önce, salon ekler veya kaldırır. Kod, kapora ve bekleme teklifi kaydırılmaz (`bildirimler.md`). İşletme push'unun sessiz saati anılmaz (uygulama mağazada değil, K4). Kanal adı anılmaz: mesaj balonu yalnız "Hatırlatma: Bugün 09:00'da … randevunuz var." metniyle, kanal ve gönderen adı olmadan çizilir. Ekranlar: panel `AyarlarBildirim`'in Hatırlatmalar kartı (açıklama satırı WhatsApp ve uygulama andığı için örtülür) ve çizim mesaj ekranı; saat 07:00'den 08:00'e kayar.
 
 **musteri-karti**
 ```
@@ -726,7 +740,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 3 Mart Çarşamba | `erken-gelen` (taslak hazır) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
 | 4 Mart Perşembe | `soru-gelmeyen` (taslak hazır) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
-| 5 Mart Cuma | `sessiz-saat` (yeni) | Ürün | Gece denk gelen müşteri hatırlatması 08:00'e kayar; işletme bildirimi sessiz saatte gelmez (`QuietHoursLocal`) |
+| 5 Mart Cuma | `sessiz-saat` (taslak hazır) | Ürün | Sessiz saate (22:00–08:00) denk gelen müşteri hatırlatması 08:00'e kayar; doğrulama kodu ve kapora mesajı beklemez (`QuietHoursLocal`, `ReminderPlanner`). İşletme bildirimi anılmaz (push, K4) |
 | 6 Mart Cumartesi | `sablon-bayram` (yeni) | Şablon | "Bayramda çalışma saatlerimiz": günler ve saatler boş |
 | 7 Mart Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 
@@ -1216,6 +1230,15 @@ Müşteri arıyor: "Saatimi biraz ileri alabilir miyiz?" OMVILA'nın salon panel
 **sayfa-galeri** (26 Şubat)
 ```
 Müşteri bağlantınızı açtı ama salonunuzu hiç görmedi. OMVILA'da rezervasyon sayfanıza salonunuzun fotoğraflarını ekleyin, sıralayın, kapak rengini seçin. Müşteri hizmeti seçmeden önce salonunuzu görür, randevusunu da aynı sayfadan alır.
+
+14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
+
+#kuaför #berber #güzelliksalonu #salonsahibi #randevu #salonyönetimi #omvila
+```
+
+**sessiz-saat** (5 Mart)
+```
+Randevu sabah dokuzda; iki saat önceki hatırlatma yedide mi gitsin? OMVILA'da hatırlatma zamanlarını siz seçersiniz; gece ya da sabah erkene denk gelen hatırlatma sabah sekize kayar. Doğrulama kodu ve kapora mesajı beklemez, hemen gider.
 
 14 gün ücretsiz deneyin: omvila.com.tr (bağlantı profilde).
 
