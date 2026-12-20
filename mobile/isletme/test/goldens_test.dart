@@ -131,7 +131,7 @@ void main() {
     builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
   );
 
-  // T-182: MainGuncellemeVar ve GuncellemeZorunlu (iOS metni, tasarım gibi).
+  // T-183: MainGuncellemeVar ve GuncellemeZorunlu (iOS metni, tasarım gibi).
   screenGoldenTest(
     'Bugün: yeni sürüm şeridi',
     fileName: 'bugun_guncelleme_var',

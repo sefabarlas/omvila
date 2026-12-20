@@ -23,7 +23,7 @@ info:
     - /api/v1/admin — platform paneli (JWT aud=admin; jetonlar gövdede, çerez yok) — Dilim 6
     - /api/v1/webhooks — dış sağlayıcı geri çağrıları (JWT yok, sağlayıcı imzası)
 
-    Mobil sürüm başlıkları (T-182): OMVILA ve OMVILA İşletme her isteğe X-App-Version (ör. 1.0.3) ve X-App-Platform (iOS, Android) başlıklarını ekler.
+    Mobil sürüm başlıkları (T-183): OMVILA ve OMVILA İşletme her isteğe X-App-Version (ör. 1.0.3) ve X-App-Platform (iOS, Android) başlıklarını ekler.
     Sürüm, publicGetAppVersionPolicy'deki minimumVersion'dan eskiyse API 426 app_update_required döner; uygulama tam ekran güncelleme ekranını açar.
     Başlık gelmeyen istek (web, eski istemci) denetlenmez. Ayrıntı: docs/sozlesme/api-kurallari.md § Mobil sürüm denetimi.
 
@@ -86,7 +86,7 @@ tags:
   - name: public-launch
     description: Yakında yayında sayfası (omvila.com.tr, açılışa kadar) e-posta ile haber alma formu
   - name: public-app
-    description: Mobil uygulamaların sürüm kuralı (zorunlu güncelleme, T-182)
+    description: Mobil uygulamaların sürüm kuralı (zorunlu güncelleme, T-183)
   - name: me-auth
     description: Müşteri uygulaması girişi (telefon + SMS kodu), jeton yenileme, çıkış
   - name: me-profile
@@ -114,7 +114,7 @@ tags:
   - name: admin-plans
     description: Planlar, fiyatlar ve kontör paketleri
   - name: admin-app-versions
-    description: Mobil uygulama sürüm kuralları (Uygulama sürümleri, T-182)
+    description: Mobil uygulama sürüm kuralları (Uygulama sürümleri, T-183)
   - name: webhooks
     description: Dış sağlayıcıların geri çağrıları (JWT yok; sağlayıcı imzasıyla doğrulanır)
 
@@ -6508,7 +6508,7 @@ paths:
       operationId: publicGetAppVersionPolicy
       summary: Uygulamanın sürüm kuralı (zorunlu güncelleme denetimi)
       description: |
-        OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-182). Giriş istemez. Yüklü sürüm minimumVersion'dan eskiyse "Güncelleme gerekli"
+        OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-183). Giriş istemez. Yüklü sürüm minimumVersion'dan eskiyse "Güncelleme gerekli"
         tam ekranı (GuncellemeZorunlu), recommendedVersion'dan eskiyse ana ekranda kapatılabilir "Yeni sürüm hazır" şeridi (MainGuncellemeVar) gösterilir.
         Sürümler noktayla ayrılmış üç sayıdır (1.10.0 > 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz.
         storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android'de uygulama önce Play uygulama içi güncellemesini dener.
@@ -9185,7 +9185,7 @@ components:
           schema: { $ref: '#/components/schemas/Problem' }
     UpgradeRequired:
       description: |
-        Uygulama sürümü artık desteklenmiyor (app_update_required, T-182). X-App-Version minimumVersion'dan eski olan her mobil istekte dönebilir;
+        Uygulama sürümü artık desteklenmiyor (app_update_required, T-183). X-App-Version minimumVersion'dan eski olan her mobil istekte dönebilir;
         uygulama "Güncelleme gerekli" ekranını açar. meta: minimumVersion, storeUrl.
       content:
         application/problem+json:
@@ -10969,7 +10969,7 @@ components:
             type: object
             additionalProperties: true
 
-    # ───────── mobil sürüm kuralı (T-182) ─────────
+    # ───────── mobil sürüm kuralı (T-183) ─────────
     MobileApp:
       type: string
       description: Mobil uygulama (Customer = OMVILA müşteri uygulaması, Business = OMVILA İşletme)

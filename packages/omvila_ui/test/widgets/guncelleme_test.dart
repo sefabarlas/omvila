@@ -4,7 +4,7 @@ import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/golden.dart';
 
-// Kural: T-182; design/ekranlar/*/GuncellemeZorunlu ve MainGuncellemeVar.
+// Kural: T-183; design/ekranlar/*/GuncellemeZorunlu ve MainGuncellemeVar.
 const _aciklama =
     'Kullandığınız sürüm artık desteklenmiyor. Randevularınız yerinde; '
     'güncelledikten sonra kaldığınız yerden devam edersiniz.';

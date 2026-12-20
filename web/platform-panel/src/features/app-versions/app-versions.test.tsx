@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { sessionFixture } from '@/test/fake-api';
 import { renderApp } from '@/test/render-app';
 
-// Kural (T-182): platform-paneli/PSurumler bütün rollerde görünür, düzenleme yalnız Yönetici; en düşük sürüm
+// Kural (T-183): platform-paneli/PSurumler bütün rollerde görünür, düzenleme yalnız Yönetici; en düşük sürüm
 // yükselirken etkilenecek cihaz uyarısı ve mağaza onayı olmadan kaydedilmez; sürüm biçimi ve sırası denetlenir.
 afterEach(cleanup);
 

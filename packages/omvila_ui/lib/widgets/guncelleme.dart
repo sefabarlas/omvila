@@ -1,4 +1,4 @@
-// Güncelleme ekranı ve şeridi (T-182; design/ekranlar/*/GuncellemeZorunlu,
+// Güncelleme ekranı ve şeridi (T-183; design/ekranlar/*/GuncellemeZorunlu,
 // MainGuncellemeVar). İkonlar uygulamadan gelir (Lucide: refresh-cw,
 // arrow-right, globe, sparkles, x).
 import 'package:material_ui/material_ui.dart';

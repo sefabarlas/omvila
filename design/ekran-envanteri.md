@@ -187,8 +187,8 @@ Proje: `web/platform-panel` · Klasör: `design/ekranlar/platform-paneli/`
 | [PDenetim](ekranlar/platform-paneli/PDenetim.png) | Denetim kaydı | 6 | adminListAuditLog | ✓ |
 | [PPlanlar](ekranlar/platform-paneli/PPlanlar.png) | Planlar ve fiyat | 6 | — | ✓ |
 | [PProfilMenu](ekranlar/platform-paneli/PProfilMenu.png) | Profil menüsü: tema, oturumu kapat | 6 | adminLogout | ✓ |
-| [PSurumler](ekranlar/platform-paneli/PSurumler.png) | Uygulama sürümleri: uygulama ve platform başına en düşük ve önerilen sürüm (T-182) | T-182 | adminListAppVersionPolicies | ✓ |
-| [PSurumDuzenle](ekranlar/platform-paneli/PSurumDuzenle.png) | Sürüm kuralını düzenle penceresi (yalnız Yönetici; en düşük yükselirken uyarı ve mağaza onayı) | T-182 | adminUpdateAppVersionPolicy | ✓ |
+| [PSurumler](ekranlar/platform-paneli/PSurumler.png) | Uygulama sürümleri: uygulama ve platform başına en düşük ve önerilen sürüm (T-183) | T-183 | adminListAppVersionPolicies | ✓ |
+| [PSurumDuzenle](ekranlar/platform-paneli/PSurumDuzenle.png) | Sürüm kuralını düzenle penceresi (yalnız Yönetici; en düşük yükselirken uyarı ve mağaza onayı) | T-183 | adminUpdateAppVersionPolicy | ✓ |
 
 ## Müşteri uygulaması
 
@@ -238,8 +238,8 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [BildirimlerBos](ekranlar/musteri-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
 | [Durumlar](ekranlar/musteri-uygulamasi/Durumlar.png) | Durum desenleri | 5 | — | ✓ |
 | [BaglantiGecersiz](ekranlar/musteri-uygulamasi/BaglantiGecersiz.png) | Salon bağlantısı geçersiz | 5 | meSaveBrand | ✓ |
-| [GuncellemeZorunlu](ekranlar/musteri-uygulamasi/GuncellemeZorunlu.png) | Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426) | T-182 | publicGetAppVersionPolicy | ✓ |
-| [MainGuncellemeVar](ekranlar/musteri-uygulamasi/MainGuncellemeVar.png) | Randevularım: yeni sürüm şeridi (önerilen sürümün altı) | T-182 | publicGetAppVersionPolicy | ✓ |
+| [GuncellemeZorunlu](ekranlar/musteri-uygulamasi/GuncellemeZorunlu.png) | Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426) | T-183 | publicGetAppVersionPolicy | ✓ |
+| [MainGuncellemeVar](ekranlar/musteri-uygulamasi/MainGuncellemeVar.png) | Randevularım: yeni sürüm şeridi (önerilen sürümün altı) | T-183 | publicGetAppVersionPolicy | ✓ |
 
 ## İşletme uygulaması
 
@@ -358,8 +358,8 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Sadakat](ekranlar/isletme-uygulamasi/Sadakat.png) | Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme | 10 | manageGetLoyaltyProgram, manageUpdateLoyaltyProgram | ✓ |
 | [PersonelYetkileri](ekranlar/isletme-uygulamasi/PersonelYetkileri.png) | Personele ek yetkiler: kendi randevusunu iptal, kapora işaretleme | 10 | manageGetStaffPermissionSettings, manageUpdateStaffPermissionSettings | ✓ |
 | [PanelGerekli](ekranlar/isletme-uygulamasi/PanelGerekli.png) | Salon panelinden yapılır (alt sayfa): webde kalan işler, panel bağlantısı (S-31); Google Takvim satırı yalnız takvim sağlayıcısı açıkken (T-181) | 10 | — | ✓ |
-| [GuncellemeZorunlu](ekranlar/isletme-uygulamasi/GuncellemeZorunlu.png) | Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426), salon paneli bağlantısı | T-182 | publicGetAppVersionPolicy | ✓ |
-| [MainGuncellemeVar](ekranlar/isletme-uygulamasi/MainGuncellemeVar.png) | Bugün: yeni sürüm şeridi (önerilen sürümün altı) | T-182 | publicGetAppVersionPolicy | ✓ |
+| [GuncellemeZorunlu](ekranlar/isletme-uygulamasi/GuncellemeZorunlu.png) | Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426), salon paneli bağlantısı | T-183 | publicGetAppVersionPolicy | ✓ |
+| [MainGuncellemeVar](ekranlar/isletme-uygulamasi/MainGuncellemeVar.png) | Bugün: yeni sürüm şeridi (önerilen sürümün altı) | T-183 | publicGetAppVersionPolicy | ✓ |
 | [Urunler](ekranlar/isletme-uygulamasi/Urunler.png) | Ürünler: bloklar, arama, Azalan/Tükendi/Arşiv süzgeci, şube stoklu liste, Ürün sat (C3) | 11 | manageListProducts | ✓ |
 | [UrunlerBos](ekranlar/isletme-uygulamasi/UrunlerBos.png) | Ürün yok | 11 | — | ✓ |
 | [UrunDetay](ekranlar/isletme-uygulamasi/UrunDetay.png) | Ürün ayrıntısı: stok ve eşik, fiyat, prim, son hareketler, stok girişi/düş, düzenle, arşivle | 11 | manageGetProduct, manageUpdateProduct | ✓ |

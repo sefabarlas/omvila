@@ -62,7 +62,7 @@ public sealed record Error
     public static Error Unavailable(string code = ErrorCodes.TryAgain) =>
         new(code, ErrorKind.Unavailable, null, null);
 
-    /// <summary>426: mobil uygulamanın sürümü artık desteklenmiyor (meta: minimumVersion, storeUrl; T-182).</summary>
+    /// <summary>426: mobil uygulamanın sürümü artık desteklenmiyor (meta: minimumVersion, storeUrl; T-183).</summary>
     public static Error UpgradeRequired(IReadOnlyDictionary<string, object?> meta) =>
         new(ErrorCodes.AppUpdateRequired, ErrorKind.UpgradeRequired, null, meta);
 

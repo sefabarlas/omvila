@@ -3,7 +3,7 @@ using NodaTime;
 namespace Omvila.Modules.Notifications.Contracts;
 
 /// <summary>
-/// Platform paneli "Uygulama sürümleri" cihaz sayımı (T-182; alan-modeli.md § Device: App, Platform, AppVersion, LastSeenUtc). Platform
+/// Platform paneli "Uygulama sürümleri" cihaz sayımı (T-183; alan-modeli.md § Device: App, Platform, AppVersion, LastSeenUtc). Platform
 /// servisidir (ADR-0006): yalnız admin yüzeyinin platform bağlamında çağrılır, başka bağlamda istisna atar.
 /// </summary>
 public interface IPlatformDeviceVersions

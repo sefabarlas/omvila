@@ -78,7 +78,7 @@ public static class PlatformModule
         services.AddBrandDataEraser<PlatformDbContext>();
         // "Yakında yayında" sayfasının açılış duyurusu kaydı (T-153).
         services.AddLaunchNotificationRateLimiting();
-        // Mobil sürüm kuralı ve 426 denetimi (T-182).
+        // Mobil sürüm kuralı ve 426 denetimi (T-183).
         services.AddScoped<AppVersionPolicyBook>();
         services.AddSingleton<AppVersionGateCache>();
         return services;
@@ -100,7 +100,7 @@ public static class PlatformModule
     }
 
     /// <summary>
-    /// Mobil sürüm denetimi (426 app_update_required; T-182). UseOmvilaDbSession'dan sonra çağrılır: kuralları açık oturumdan okur.
+    /// Mobil sürüm denetimi (426 app_update_required; T-183). UseOmvilaDbSession'dan sonra çağrılır: kuralları açık oturumdan okur.
     /// </summary>
     public static IApplicationBuilder UseAppVersionGate(this IApplicationBuilder app) =>
         app.UseMiddleware<AppVersionGateMiddleware>();

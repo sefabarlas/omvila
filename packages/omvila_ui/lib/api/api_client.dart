@@ -67,7 +67,7 @@ Dio createOmvilaDio({
     dio.httpClientAdapter = httpClientAdapter;
   }
 
-  // Sürüm başlıkları ve 426 bildirimi (T-182; `AppVersionInterceptor`).
+  // Sürüm başlıkları ve 426 bildirimi (T-183; `AppVersionInterceptor`).
   if (appVersion != null) {
     dio.interceptors.add(appVersion);
   }

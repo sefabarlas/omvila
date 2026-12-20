@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
-// Kural: T-182, docs/sozlesme/api-kurallari.md § Mobil sürüm denetimi;
+// Kural: T-183, docs/sozlesme/api-kurallari.md § Mobil sürüm denetimi;
 // sunucudaki AppVersion (api/.../Domain/AppVersion.cs) ile aynı biçim ve
 // sayısal karşılaştırma.
 class _Adapter implements HttpClientAdapter {

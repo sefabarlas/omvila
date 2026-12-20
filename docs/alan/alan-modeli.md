@@ -689,7 +689,7 @@ Eşleştirme sonucu: abonelikte fatura `Paid` olur, durum `Active`'e döner; kon
 `Id: bigint`, `ActorType` (`User`, `PlatformUser`, `Customer`, `System`), `ActorId?`, `BrandId?`, `Action` (`Create`, `Update`, `Delete`, `View`, `Approve`, `Match`, `Export`, `Anonymize`), `EntityType`, `EntityId?`, `Changes` (jsonb; telefon ve ad maskeli), `IpAddress?`, `UserAgent?`, `OccurredUtc`.
 Kurallar: platform kullanıcısının marka verisini her görüntülemesi `View` olarak yazılır. Kayıt değiştirilemez ve silinemez (yalnız `INSERT` izni). Saklama 2 yıl.
 
-### AppVersionPolicy (Uygulama sürüm kuralı, T-182)
+### AppVersionPolicy (Uygulama sürüm kuralı, T-183)
 Platform verisi, marka yok: `App` (`Customer` = OMVILA, `Business` = OMVILA İşletme), `Platform` (`iOS`, `Android`), `MinimumVersion`, `RecommendedVersion` (`MAJOR.MINOR.PATCH`, karşılaştırma sayısal), `UpdatedByUserId?`, `UpdatedUtc?`, `xmin`. (`App`, `Platform`) tekil; satır panelde ilk kayıtta açılır, o zamana kadar değerler `Platform:AppVersions` varsayılanıdır (sureler-ve-ayarlar.md § Abonelik ve platform). Mağaza adresi yapılandırmadandır.
 Kurallar: önerilen en düşükten eski olamaz; en düşük yükselirken "mağazada herkese açık" onayı gerekir; her kayıt denetime yazılır (`Update`, `AppVersionPolicy`). `X-App-Version` en düşükten eski olan mobil istek 426 `app_update_required` alır (api-kurallari.md § Mobil sürüm denetimi). "Önerilenin altında" sayısı `Device.AppVersion` ve `Device.LastSeenUtc`'den türetilir, saklanmaz.
 

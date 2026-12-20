@@ -3,7 +3,7 @@ using System.Globalization;
 namespace Omvila.Modules.Platform.Domain;
 
 /// <summary>
-/// Mobil uygulama sürümü (sözleşme AppVersion, T-182): noktayla ayrılmış üç sayı, her biri 0–9999, baştaki sıfır yok. Karşılaştırma sayısaldır
+/// Mobil uygulama sürümü (sözleşme AppVersion, T-183): noktayla ayrılmış üç sayı, her biri 0–9999, baştaki sıfır yok. Karşılaştırma sayısaldır
 /// (1.10.0 &gt; 1.9.0).
 /// </summary>
 internal readonly record struct AppVersion(int Major, int Minor, int Patch) : IComparable<AppVersion>

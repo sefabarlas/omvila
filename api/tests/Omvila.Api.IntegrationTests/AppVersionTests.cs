@@ -5,7 +5,7 @@ using Omvila.TestKit;
 
 namespace Omvila.Api.IntegrationTests;
 
-// Kural: T-182 zorunlu güncelleme. Sözleşme publicGetAppVersionPolicy (girişsiz; satır yokken Platform:AppVersions varsayılanı),
+// Kural: T-183 zorunlu güncelleme. Sözleşme publicGetAppVersionPolicy (girişsiz; satır yokken Platform:AppVersions varsayılanı),
 // adminListAppVersionPolicies (dört satır, "Önerilenin altında" son DeviceWindowDays günde görülen cihaz), adminUpdateAppVersionPolicy
 // (yalnız Yönetici; If-Match, ilk kayıtta W/"0"; recommended < minimum out_of_range; en düşük yükselirken mağaza onayı; denetim),
 // adminGetAppVersionImpact; api-kurallari.md § Mobil sürüm denetimi (eski sürüme 426 app_update_required, web ve kural ucu muaf).

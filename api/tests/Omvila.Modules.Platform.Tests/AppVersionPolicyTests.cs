@@ -5,7 +5,7 @@ namespace Omvila.Modules.Platform.Tests;
 
 // Kural: sözleşme AppVersion (noktayla ayrılmış üç sayı, her biri 0–9999, baştaki sıfır yok; karşılaştırma sayısal), adminUpdateAppVersionPolicy
 // (recommendedVersion < minimumVersion → out_of_range; minimumVersion yükselirken storeAvailabilityConfirmed true değilse required),
-// api-kurallari.md § Mobil sürüm denetimi (/manage → Business, /me ve /public → Customer; minimumVersion'dan eski sürüm 426), T-182.
+// api-kurallari.md § Mobil sürüm denetimi (/manage → Business, /me ve /public → Customer; minimumVersion'dan eski sürüm 426), T-183.
 public sealed class AppVersionPolicyTests
 {
     private static readonly Guid PolicyId = Guid.Parse("01940000-0000-7000-8000-000000000182");

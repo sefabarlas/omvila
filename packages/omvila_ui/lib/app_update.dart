@@ -1,4 +1,4 @@
-// Zorunlu ve önerilen uygulama güncellemesi (T-182; api-kurallari.md § Mobil
+// Zorunlu ve önerilen uygulama güncellemesi (T-183; api-kurallari.md § Mobil
 // sürüm denetimi). Sunucu uygulama ve platform başına en düşük ve önerilen
 // sürümü verir (publicGetAppVersionPolicy); en düşüğün altı tam ekran
 // GuncellemeZorunlu, önerilenin altı kapatılabilir şerit. Denetim

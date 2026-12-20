@@ -3788,7 +3788,7 @@ export interface paths {
         };
         /**
          * Uygulamanın sürüm kuralı (zorunlu güncelleme denetimi)
-         * @description OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-182). Giriş istemez. Yüklü sürüm minimumVersion'dan eskiyse "Güncelleme gerekli"
+         * @description OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-183). Giriş istemez. Yüklü sürüm minimumVersion'dan eskiyse "Güncelleme gerekli"
          *     tam ekranı (GuncellemeZorunlu), recommendedVersion'dan eskiyse ana ekranda kapatılabilir "Yeni sürüm hazır" şeridi (MainGuncellemeVar) gösterilir.
          *     Sürümler noktayla ayrılmış üç sayıdır (1.10.0 > 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz.
          *     storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android'de uygulama önce Play uygulama içi güncellemesini dener.
@@ -12154,7 +12154,7 @@ export interface components {
             };
         };
         /**
-         * @description Uygulama sürümü artık desteklenmiyor (app_update_required, T-182). X-App-Version minimumVersion'dan eski olan her mobil istekte dönebilir;
+         * @description Uygulama sürümü artık desteklenmiyor (app_update_required, T-183). X-App-Version minimumVersion'dan eski olan her mobil istekte dönebilir;
          *     uygulama "Güncelleme gerekli" ekranını açar. meta: minimumVersion, storeUrl.
          */
         UpgradeRequired: {

@@ -3,7 +3,7 @@ using Omvila.Modules.Platform.Domain;
 namespace Omvila.Modules.Platform;
 
 /// <summary>
-/// "Platform:AppVersions" (sureler-ve-ayarlar.md § Mobil sürüm denetimi; T-182). Kural hiç düzenlenmemişse en düşük ve önerilen sürüm buradan
+/// "Platform:AppVersions" (sureler-ve-ayarlar.md § Mobil sürüm denetimi; T-183). Kural hiç düzenlenmemişse en düşük ve önerilen sürüm buradan
 /// okunur; mağaza adresi her zaman buradandır. Kodda sürüm yazılmaz.
 /// </summary>
 public sealed class AppVersionOptions

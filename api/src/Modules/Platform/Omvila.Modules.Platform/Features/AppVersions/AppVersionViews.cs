@@ -2,7 +2,7 @@ using NodaTime;
 
 namespace Omvila.Modules.Platform.Features.AppVersions;
 
-/// <summary>Sürüm kuralı uçlarının kayıtları (sözleşme public-app, admin-app-versions; T-182).</summary>
+/// <summary>Sürüm kuralı uçlarının kayıtları (sözleşme public-app, admin-app-versions; T-183).</summary>
 internal static class AppVersionViews
 {
     /// <summary>Sözleşme AppVersionPolicy.</summary>

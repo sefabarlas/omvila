@@ -99,7 +99,7 @@ public static class ErrorCodes
     /// <summary>Müşteri kartı "SMS gönder": numara yok veya "Randevu bilgilendirme SMS'leri" kapalı (T-140).</summary>
     public const string CustomerSmsUnavailable = "customer_sms_unavailable";
 
-    /// <summary>Mobil uygulamanın sürümü en düşük sürümden eski (426, T-182).</summary>
+    /// <summary>Mobil uygulamanın sürümü en düşük sürümden eski (426, T-183).</summary>
     public const string AppUpdateRequired = "app_update_required";
 
     /// <summary>Bütün kodlar.</summary>

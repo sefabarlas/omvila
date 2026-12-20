@@ -17,7 +17,7 @@ import { appNames, lastChangeText, platformNames } from './labels';
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
 /**
- * platform-paneli/PSurumler (T-182): uygulama ve platform başına en düşük ve önerilen sürüm. Bütün platform rolleri
+ * platform-paneli/PSurumler (T-183): uygulama ve platform başına en düşük ve önerilen sürüm. Bütün platform rolleri
  * görür (platform.app-versions.view); "Düzenle" yalnız Yönetici (platform.app-versions.manage), diğerlerinde kilitli.
  */
 export function AppVersionsPage() {

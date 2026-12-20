@@ -23,7 +23,7 @@ class PublicAppApi {
   const PublicAppApi(this._dio);
 
   /// Uygulamanın sürüm kuralı (zorunlu güncelleme denetimi)
-  /// OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-182). Giriş istemez. Yüklü sürüm minimumVersion&#39;dan eskiyse \&quot;Güncelleme gerekli\&quot; tam ekranı (GuncellemeZorunlu), recommendedVersion&#39;dan eskiyse ana ekranda kapatılabilir \&quot;Yeni sürüm hazır\&quot; şeridi (MainGuncellemeVar) gösterilir. Sürümler noktayla ayrılmış üç sayıdır (1.10.0 &gt; 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz. storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android&#39;de uygulama önce Play uygulama içi güncellemesini dener. Yanıt kısa süre önbelleklenebilir (Cache-Control: public, max-age &#x3D; Platform:AppVersions:CacheSeconds). 
+  /// OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-183). Giriş istemez. Yüklü sürüm minimumVersion&#39;dan eskiyse \&quot;Güncelleme gerekli\&quot; tam ekranı (GuncellemeZorunlu), recommendedVersion&#39;dan eskiyse ana ekranda kapatılabilir \&quot;Yeni sürüm hazır\&quot; şeridi (MainGuncellemeVar) gösterilir. Sürümler noktayla ayrılmış üç sayıdır (1.10.0 &gt; 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz. storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android&#39;de uygulama önce Play uygulama içi güncellemesini dener. Yanıt kısa süre önbelleklenebilir (Cache-Control: public, max-age &#x3D; Platform:AppVersions:CacheSeconds). 
   ///
   /// Parameters:
   /// * [app] - Uygulama (Customer = OMVILA, Business = OMVILA İşletme)

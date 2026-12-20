@@ -221,7 +221,7 @@ const screens: ScreenCase[] = [
       await expect(page.getByRole('button', { name: 'Planı düzenle' })).toBeDisabled();
     },
   },
-  // T-182: uygulama sürümleri (Yönetici; tasarımdaki gibi Düzenle açık).
+  // T-183: uygulama sürümleri (Yönetici; tasarımdaki gibi Düzenle açık).
   {
     path: '/surumler',
     name: 'PSurumler',

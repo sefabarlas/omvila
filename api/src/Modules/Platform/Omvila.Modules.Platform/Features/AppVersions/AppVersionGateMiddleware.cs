@@ -9,7 +9,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Platform.Features.AppVersions;
 
 /// <summary>
-/// Mobil sürüm denetimi (api-kurallari.md § Mobil sürüm denetimi, T-182). X-App-Version ve X-App-Platform gelen /manage, /me ve /public isteğinde
+/// Mobil sürüm denetimi (api-kurallari.md § Mobil sürüm denetimi, T-183). X-App-Version ve X-App-Platform gelen /manage, /me ve /public isteğinde
 /// sürüm, yüzeyin uygulamasının (Business / Customer) en düşük sürümünden eskiyse istek işlenmeden 426 app_update_required döner
 /// (meta.minimumVersion, meta.storeUrl). Başlıksız (web) veya ayrıştırılamayan başlıklı istek denetlenmez; publicGetAppVersionPolicy muaftır.
 /// Oturum açıldıktan sonra çalışır (UseOmvilaDbSession); transaction'sız uçlara (sağlık, dev sayfası) dokunmaz.

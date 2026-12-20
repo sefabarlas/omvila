@@ -4,7 +4,7 @@ using Omvila.SharedKernel;
 namespace Omvila.Modules.Platform.Domain;
 
 /// <summary>
-/// Uygulama ve platform başına sürüm kuralı (sözlük AppVersionPolicy; T-182). Platform verisidir. Satır ilk düzenlemede açılır; o zamana kadar
+/// Uygulama ve platform başına sürüm kuralı (sözlük AppVersionPolicy; T-183). Platform verisidir. Satır ilk düzenlemede açılır; o zamana kadar
 /// değerler yapılandırmadaki varsayılandır (Platform:AppVersions). Bundan eski sürüm açılmaz (426 app_update_required); önerilenden eski sürümde
 /// "Yeni sürüm hazır" şeridi gösterilir. Mağaza adresi yapılandırmadandır, burada saklanmaz.
 /// </summary>

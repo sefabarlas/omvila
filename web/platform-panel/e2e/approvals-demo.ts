@@ -499,7 +499,7 @@ export async function captureMatch(
   });
 }
 
-/** platform-paneli/PSurumler ve PSurumDuzenle (T-182): tasarımdaki dört satır ve OMVILA İşletme iOS etkisi. */
+/** platform-paneli/PSurumler ve PSurumDuzenle (T-183): tasarımdaki dört satır ve OMVILA İşletme iOS etkisi. */
 export async function appVersionsDemo(page: Page) {
   await fixedScreenClock(page);
   const row = (

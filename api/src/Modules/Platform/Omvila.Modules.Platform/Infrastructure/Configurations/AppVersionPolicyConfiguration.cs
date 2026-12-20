@@ -4,7 +4,7 @@ using Omvila.Modules.Platform.Domain;
 
 namespace Omvila.Modules.Platform.Infrastructure.Configurations;
 
-/// <summary>platform.app_version_policies: uygulama × platform başına tek satır (T-182); platform verisi, marka yok.</summary>
+/// <summary>platform.app_version_policies: uygulama × platform başına tek satır (T-183); platform verisi, marka yok.</summary>
 internal sealed class AppVersionPolicyConfiguration : IEntityTypeConfiguration<AppVersionPolicy>
 {
     public const string AppPlatformIndex = "ix_app_version_policies_app_platform";

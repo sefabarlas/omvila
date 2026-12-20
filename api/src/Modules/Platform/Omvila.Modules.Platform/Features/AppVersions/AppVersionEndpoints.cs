@@ -14,7 +14,7 @@ using static Omvila.Modules.Platform.Features.AppVersions.AppVersionViews;
 namespace Omvila.Modules.Platform.Features.AppVersions;
 
 /// <summary>
-/// Mobil sürüm kuralı (sözleşme public-app, admin-app-versions; T-182). Uygulama kuralı girişsiz okur; panelde görme platform.app-versions.view
+/// Mobil sürüm kuralı (sözleşme public-app, admin-app-versions; T-183). Uygulama kuralı girişsiz okur; panelde görme platform.app-versions.view
 /// (bütün platform rolleri), kaydetme platform.app-versions.manage (yalnız Yönetici). Her kayıt denetime yazılır (Update, AppVersionPolicy).
 /// </summary>
 internal static class AppVersionEndpoints

@@ -96,7 +96,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 app.UseOmvilaDbSession();
-// Mobil sürüm denetimi (T-182): oturumdan sonra, uç çalışmadan önce; eski uygulama sürümüne 426 app_update_required.
+// Mobil sürüm denetimi (T-183): oturumdan sonra, uç çalışmadan önce; eski uygulama sürümüne 426 app_update_required.
 app.UseAppVersionGate();
 
 // Canlılık: süreç ayakta. Hazırlık: bağımlılıklar (veritabanı, outbox gecikmesi) "ready" etiketiyle eklenir.

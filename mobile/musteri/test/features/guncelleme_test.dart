@@ -8,7 +8,7 @@ import '../helpers/fakes.dart';
 import '../helpers/fixtures.dart';
 import '../helpers/harness.dart';
 
-// Kural: T-182 (GuncellemeZorunlu, MainGuncellemeVar; api-kurallari.md §
+// Kural: T-183 (GuncellemeZorunlu, MainGuncellemeVar; api-kurallari.md §
 // Mobil sürüm denetimi). En düşüğün altı tam ekran, önerilenin altı
 // Randevularım'da kapatılabilir şerit; denetim yapılamazsa engel yok.
 void main() {

@@ -195,7 +195,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["RateLimit:PublicMaxPerIpPerMinute"] = "100000",
         ["RateLimit:PublicAvailabilityMaxPerIpPerMinute"] = "100000",
         ["Platform:BankImportMaxRows"] = "50",
-        // Mobil sürüm kuralı varsayılanları (T-182; appsettings.json ile aynı): satır yokken kimse engellenmez.
+        // Mobil sürüm kuralı varsayılanları (T-183; appsettings.json ile aynı): satır yokken kimse engellenmez.
         ["Platform:AppVersions:DeviceWindowDays"] = "30",
         ["Platform:AppVersions:CacheSeconds"] = "60",
         ["Platform:AppVersions:Apps:Customer:iOS:MinimumVersion"] = "0.0.0",

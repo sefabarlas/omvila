@@ -82,7 +82,7 @@ public static class NotificationsModule
     {
         // Platform paneli: bakiyeler, kontör hareketleri, gönderen adı ve platform kontör eklemesi (K4).
         services.AddScoped<IPlatformCredits, Infrastructure.PlatformCredits>();
-        // Platform paneli "Uygulama sürümleri" cihaz sayımı (T-182).
+        // Platform paneli "Uygulama sürümleri" cihaz sayımı (T-183).
         services.AddScoped<IPlatformDeviceVersions, Infrastructure.PlatformDeviceVersions>();
     }
 

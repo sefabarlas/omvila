@@ -4,7 +4,7 @@ import 'package:omvila_api/omvila_api.dart';
 import '../helpers/fake_api.dart';
 import '../helpers/fixtures.dart';
 
-// Kural: T-182 (GuncellemeZorunlu, MainGuncellemeVar; api-kurallari.md §
+// Kural: T-183 (GuncellemeZorunlu, MainGuncellemeVar; api-kurallari.md §
 // Mobil sürüm denetimi). En düşüğün altı tam ekran, önerilenin altı Bugün'de
 // kapatılabilir şerit; denetim yapılamazsa engel yok.
 void main() {

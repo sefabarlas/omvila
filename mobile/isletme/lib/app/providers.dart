@@ -65,7 +65,7 @@ final externalLauncherProvider = Provider<ExternalLauncher>(
 /// Testte sahte HTTP bağdaştırıcısı; üretimde null (Dio varsayılanı).
 final httpAdapterProvider = Provider<HttpClientAdapter?>((ref) => null);
 
-/// Sürüm başlıkları ve 426 (T-182): eski sürümde GuncellemeZorunlu açılır.
+/// Sürüm başlıkları ve 426 (T-183): eski sürümde GuncellemeZorunlu açılır.
 final appVersionInterceptorProvider = Provider<AppVersionInterceptor>(
   (ref) => AppVersionInterceptor(
     version: ref.watch(installedVersionProvider),

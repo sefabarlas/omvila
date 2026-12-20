@@ -1,6 +1,6 @@
 import type { components } from '@omvila/api-client-ts';
 
-// Sahte sürüm kuralı uçları (T-182; platform-paneli/PSurumler, PSurumDuzenle). Veriler tasarımdaki satırlarla aynı.
+// Sahte sürüm kuralı uçları (T-183; platform-paneli/PSurumler, PSurumDuzenle). Veriler tasarımdaki satırlarla aynı.
 type Schemas = components['schemas'];
 
 export interface AppVersionFakeOptions {

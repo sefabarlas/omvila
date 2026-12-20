@@ -1,4 +1,4 @@
-// Zorunlu ve önerilen güncelleme (T-182): kural açılışta ve uygulama öne
+// Zorunlu ve önerilen güncelleme (T-183): kural açılışta ve uygulama öne
 // gelince okunur, `426 app_update_required` yanıtı ekranı hemen açar.
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

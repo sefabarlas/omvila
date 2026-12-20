@@ -176,7 +176,7 @@ class Harness {
   /// Kullanım koşulları (`TERMS_OF_USE_URL`); varsayılan yok.
   Uri? termsOfUseUrl;
 
-  /// `X-App-Platform` (T-182); varsayılan yok: başlık ve sürüm denetimi
+  /// `X-App-Platform` (T-183); varsayılan yok: başlık ve sürüm denetimi
   /// gönderilmez, istek sayan testler etkilenmez.
   DevicePlatform? appPlatform;
 

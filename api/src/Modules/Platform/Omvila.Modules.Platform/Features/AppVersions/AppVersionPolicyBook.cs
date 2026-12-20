@@ -12,7 +12,7 @@ using static Omvila.Modules.Platform.Features.AppVersions.AppVersionViews;
 namespace Omvila.Modules.Platform.Features.AppVersions;
 
 /// <summary>
-/// Sürüm kuralları (publicGetAppVersionPolicy, adminListAppVersionPolicies, adminUpdateAppVersionPolicy, adminGetAppVersionImpact; T-182).
+/// Sürüm kuralları (publicGetAppVersionPolicy, adminListAppVersionPolicies, adminUpdateAppVersionPolicy, adminGetAppVersionImpact; T-183).
 /// Satır yoksa değerler Platform:AppVersions varsayılanıdır ve sürüm W/"0"'dır; ilk kayıt satırı açar. Mağaza adresi her zaman yapılandırmadan.
 /// </summary>
 internal sealed class AppVersionPolicyBook(

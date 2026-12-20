@@ -64,7 +64,7 @@ class TestDeps {
   final sms = FakeSmsCodeRetriever();
   final external = FakeExternalActions();
 
-  /// `X-App-Platform` (T-182); varsayılan yok: sürüm denetimi yapılmaz.
+  /// `X-App-Platform` (T-183); varsayılan yok: sürüm denetimi yapılmaz.
   DevicePlatform? appPlatform;
 
   /// Sürüm kuralı; null ise okunamadı sayılır.

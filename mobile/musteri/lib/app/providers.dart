@@ -32,7 +32,7 @@ final keyValueStoreProvider = Provider<KeyValueStore>(
   (_) => const SecureKeyValueStore(),
 );
 
-/// Sürüm başlıkları ve 426 (T-182): eski sürümde GuncellemeZorunlu açılır.
+/// Sürüm başlıkları ve 426 (T-183): eski sürümde GuncellemeZorunlu açılır.
 final appVersionInterceptorProvider = Provider<AppVersionInterceptor>(
   (ref) => AppVersionInterceptor(
     version: ref.watch(installedVersionProvider),
