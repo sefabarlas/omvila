@@ -33,6 +33,8 @@ abstract class _$StaffDetailCWProxy {
 
   StaffDetail phoneMasked(String? phoneMasked);
 
+  StaffDetail phone(String? phone);
+
   StaffDetail bio(String? bio);
 
   StaffDetail serviceCommissionPercent(num serviceCommissionPercent);
@@ -70,6 +72,7 @@ abstract class _$StaffDetailCWProxy {
     StaffDetailRoleEnum? role,
     StaffDetailMembershipStatusEnum? membershipStatus,
     String? phoneMasked,
+    String? phone,
     String? bio,
     num serviceCommissionPercent,
     num saleCommissionPercent,
@@ -130,6 +133,9 @@ class _$StaffDetailCWProxyImpl implements _$StaffDetailCWProxy {
       call(phoneMasked: phoneMasked);
 
   @override
+  StaffDetail phone(String? phone) => call(phone: phone);
+
+  @override
   StaffDetail bio(String? bio) => call(bio: bio);
 
   @override
@@ -178,6 +184,7 @@ class _$StaffDetailCWProxyImpl implements _$StaffDetailCWProxy {
     Object? role = const $CopyWithPlaceholder(),
     Object? membershipStatus = const $CopyWithPlaceholder(),
     Object? phoneMasked = const $CopyWithPlaceholder(),
+    Object? phone = const $CopyWithPlaceholder(),
     Object? bio = const $CopyWithPlaceholder(),
     Object? serviceCommissionPercent = const $CopyWithPlaceholder(),
     Object? saleCommissionPercent = const $CopyWithPlaceholder(),
@@ -238,6 +245,10 @@ class _$StaffDetailCWProxyImpl implements _$StaffDetailCWProxy {
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String?,
+      phone: phone == const $CopyWithPlaceholder()
+          ? _value.phone
+          // ignore: cast_nullable_to_non_nullable
+          : phone as String?,
       bio: bio == const $CopyWithPlaceholder()
           ? _value.bio
           // ignore: cast_nullable_to_non_nullable
@@ -334,6 +345,7 @@ StaffDetail _$StaffDetailFromJson(Map<String, dynamic> json) =>
           ),
         ),
         phoneMasked: $checkedConvert('phoneMasked', (v) => v as String?),
+        phone: $checkedConvert('phone', (v) => v as String?),
         bio: $checkedConvert('bio', (v) => v as String?),
         serviceCommissionPercent: $checkedConvert(
           'serviceCommissionPercent',
@@ -391,6 +403,7 @@ Map<String, dynamic> _$StaffDetailToJson(StaffDetail instance) =>
       'membershipStatus':
           ?_$StaffDetailMembershipStatusEnumEnumMap[instance.membershipStatus],
       'phoneMasked': ?instance.phoneMasked,
+      'phone': ?instance.phone,
       'bio': ?instance.bio,
       'serviceCommissionPercent': instance.serviceCommissionPercent,
       'saleCommissionPercent': instance.saleCommissionPercent,

@@ -82,7 +82,7 @@ internal sealed class StaffWriter(
         }
 
         http.Response.Headers.ETag = ETagVersion.Format(staff.Version);
-        return TypedResults.Created($"/api/v1/manage/staff/{staff.Id}", await reader.DetailAsync(staff, ct));
+        return TypedResults.Created($"/api/v1/manage/staff/{staff.Id}", await reader.DetailAsync(staff, http.User, ct));
     }
 
     public async Task<IResult> UpdateAsync(Guid staffId, Brand.JsonBody input, HttpContext http, CancellationToken ct)
@@ -140,7 +140,8 @@ internal sealed class StaffWriter(
 
         await db.SaveChangesAsync(ct);
         await memberships.UpdateAsync(brandId, staffId, new MembershipChange(patch.Role?.ToString(), branchIds, patch.Profile.IsActive ? null : false), ct);
-        return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, ct));
+        var phoned = patch.Phone is { } phone ? await ChangePhoneAsync(staff, membership, patch, phone, ct) : Result.Success();
+        return phoned.IsSuccess ? VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, http.User, ct)) : phoned.Error.ToProblem();
     }
 
     private async Task<Domain.Staff> AddStaffAsync(StaffCreateRequest body, StaffDraft draft, List<Guid> branchIds, CancellationToken ct)
@@ -175,6 +176,27 @@ internal sealed class StaffWriter(
         var invited = await memberships.InviteAsync(
             new StaffInvitation(staff.BrandId, brandName, staff.Id, mobile.E164, staff.FullName, role.ToString(), branchIds, sendInvite), ct);
         return invited.IsSuccess ? Result.Success() : invited.Error;
+    }
+
+    // Telefon (T-182): üyelik yoksa davet (rol istekteki, yoksa Staff), varsa üyelik yeni numaraya taşınır. Pasif personel ve
+    // sahip 409; istek transaction'ı içinde olduğundan hata önceki değişiklikleri de geri alır.
+    private async Task<Result> ChangePhoneAsync(Domain.Staff staff, MembershipInfo? membership, StaffPatch patch, PhoneNumber phone, CancellationToken ct)
+    {
+        if (!staff.IsActive)
+        {
+            return Error.Conflict(ErrorCodes.InvalidStateTransition);
+        }
+
+        if (membership is null)
+        {
+            var branchIds = await db.StaffBranches.Where(b => b.StaffId == staff.Id && b.IsActive).Select(b => b.BranchId).ToListAsync(ct);
+            return await InviteAsync(staff, phone, patch.Role ?? StaffRole.Staff, branchIds, patch.SendInvite, ct);
+        }
+
+        var brandName = await db.Brands.Where(b => b.Id == staff.BrandId).Select(b => b.Name).SingleAsync(ct);
+        var changed = await memberships.ChangePhoneAsync(
+            new StaffPhoneChange(staff.BrandId, brandName, staff.Id, phone.E164, staff.FullName, patch.SendInvite), ct);
+        return changed.IsSuccess ? Result.Success() : changed.Error;
     }
 
     // Sahibin rolü ve etkinliği değişmez; şube yöneticisi yönetici atayamaz ve kapsamı dışına taşıyamaz.

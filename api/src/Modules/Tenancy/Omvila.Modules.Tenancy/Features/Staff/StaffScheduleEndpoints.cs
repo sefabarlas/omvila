@@ -67,7 +67,7 @@ internal static class StaffScheduleEndpoints
 
         db.Entry(staff).State = EntityState.Modified;
         await db.SaveChangesAsync(ct);
-        return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, ct));
+        return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, http.User, ct));
     }
 
     private static async Task<IResult> SetHoursAsync(

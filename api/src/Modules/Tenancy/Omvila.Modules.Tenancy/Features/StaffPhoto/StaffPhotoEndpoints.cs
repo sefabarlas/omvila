@@ -77,7 +77,7 @@ internal static class StaffPhotoEndpoints
 
         staff.SetPhoto(await Photos.SaveAsync(image.Value, files, ids.New(), options.Value, ct));
         await db.SaveChangesAsync(ct);
-        return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, ct));
+        return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, http.User, ct));
     }
 
     private static async Task<IResult> DeleteAsync(
@@ -104,7 +104,7 @@ internal static class StaffPhotoEndpoints
         var previous = staff.RemovePhoto();
         await db.SaveChangesAsync(ct);
         await Photos.DeleteAsync(previous, files, ct);
-        return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, ct));
+        return VersionedResults.Versioned(http, staff.Version, await reader.DetailAsync(staff, http.User, ct));
     }
 
     /// <summary>

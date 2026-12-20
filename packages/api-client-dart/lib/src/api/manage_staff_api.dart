@@ -999,8 +999,8 @@ _responseData = rawData == null ? null : deserialize<MyProfile, MyProfile>(rawDa
     );
   }
 
-  /// Personeli güncelle
-  /// 
+  /// Personeli güncelle (\&quot;Personeli düzenle\&quot;)
+  /// Gelmeyen alan değişmez. Telefon değişikliği StaffUpdate.phone&#39;da (T-182). Sahibin rolü ve etkinliği değişmez (409 invalid_state_transition). İzin: staff.manage; şube yöneticisi yalnız kendi şubelerindeki Staff rolündeki personeli düzenler. 
   ///
   /// Parameters:
   /// * [ifMatch] - GET yanıtındaki ETag değeri

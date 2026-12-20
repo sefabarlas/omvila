@@ -43,6 +43,10 @@ class StaffUpdate {
      this.isBookableOnline,
 
      this.isActive,
+
+     this.phone,
+
+     this.sendInvite = true,
   });
 
   @JsonKey(
@@ -182,6 +186,32 @@ class StaffUpdate {
 
 
 
+      /// Yeni giriş telefonu (T-182). Aynıysa bir şey değişmez. Üyelik yoksa davet oluşur (rol: istekteki rol, yoksa Staff); varsa üyelik yeni numaranın kullanıcısına taşınır, durumu Invited olur ve eski numaranın salon oturumları kapanır. Sahibin veya pasif personelin telefonu değişmez (409 invalid_state_transition); numaranın başka üyeliği varsa 409 phone_already_exists. Boşaltılamaz. 
+  @JsonKey(
+    
+    name: r'phone',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? phone;
+
+
+
+      /// Telefon değişince yeni numaraya davet SMS'i (\"Davet SMS'i gönder\"); telefon değişmezse yok sayılır
+  @JsonKey(
+    defaultValue: true,
+    name: r'sendInvite',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? sendInvite;
+
+
+
 
 
     @override
@@ -196,7 +226,9 @@ class StaffUpdate {
       other.serviceCommissionPercent == serviceCommissionPercent &&
       other.saleCommissionPercent == saleCommissionPercent &&
       other.isBookableOnline == isBookableOnline &&
-      other.isActive == isActive;
+      other.isActive == isActive &&
+      other.phone == phone &&
+      other.sendInvite == sendInvite;
 
     @override
     int get hashCode =>
@@ -210,7 +242,9 @@ class StaffUpdate {
         serviceCommissionPercent.hashCode +
         saleCommissionPercent.hashCode +
         isBookableOnline.hashCode +
-        isActive.hashCode;
+        isActive.hashCode +
+        phone.hashCode +
+        sendInvite.hashCode;
 
   factory StaffUpdate.fromJson(Map<String, dynamic> json) => _$StaffUpdateFromJson(json);
 

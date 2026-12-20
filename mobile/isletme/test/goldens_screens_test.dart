@@ -37,6 +37,7 @@ import 'package:omvila_isletme/features/setup/presentation/services_screen.dart'
 import 'package:omvila_isletme/features/setup/presentation/special_day_sheet.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_detail_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_hours_screen.dart';
+import 'package:omvila_isletme/features/setup/presentation/staff_info_sheet.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_new_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_screen.dart';
 import 'package:omvila_isletme/features/setup/presentation/staff_services_screen.dart';
@@ -701,7 +702,7 @@ void main() {
     ),
   );
 
-  final mert = StaffDetail.fromJson(mertDetailJson());
+  final mert = StaffDetail.fromJson(mertDetailJson(phone: '+905382741905'));
   StaffDetailData mertData() => (
     branchId: branchId,
     branchName: 'Kadıköy',
@@ -812,6 +813,13 @@ void main() {
       context,
       const TitleSheet(staffName: 'Mert Demir', initial: 'Berber'),
     ),
+  );
+
+  screenGoldenTest(
+    'Personel bilgi',
+    fileName: 'personel_bilgi',
+    overrides: base(),
+    builder: (context) => sheet(context, StaffInfoSheet(staff: mert)),
   );
 
   screenGoldenTest(

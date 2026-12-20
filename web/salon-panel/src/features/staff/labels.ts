@@ -18,6 +18,20 @@ export function roleLabel(role: StaffSummary['role']): string {
   }
 }
 
+/** Üyelik durumu (Personeli düzenle alt başlığı); üyelik yoksa null. */
+export function membershipLabel(status: StaffSummary['membershipStatus']): string | null {
+  switch (status) {
+    case 'Invited':
+      return 'Davet gönderildi';
+    case 'Active':
+      return 'Davet kabul edildi';
+    case 'Disabled':
+      return 'Pasif';
+    default:
+      return null;
+  }
+}
+
 /**
  * Çalışma özeti (PersonelBos "Pzt–Cmt · 10:00–20:00"): ardışık günler aralık olarak; günler farklı saatteyse
  * "Sal–Cmt · farklı saatler". Hiç gün yoksa "Saat girilmedi".

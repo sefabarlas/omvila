@@ -576,6 +576,33 @@ void main() {
   );
 
   screenGoldenTest(
+    'Listeye ekle · yeni müşteri',
+    fileName: 'bekleme_ekle_yeni',
+    overrides: [
+      ...base(),
+      servicesProvider.overrideWith(
+        (ref, id) => [
+          for (final s in servicesJson()['items']! as List<Object?>)
+            Service.fromJson(s! as Map<String, dynamic>),
+        ],
+      ),
+      staffProvider.overrideWith(
+        (ref, id) => [
+          for (final s in staffJson()['items']! as List<Object?>)
+            StaffSummary.fromJson(s! as Map<String, dynamic>),
+        ],
+      ),
+    ],
+    builder: (context) => sheet(
+      context,
+      const WaitlistAddSheet(
+        branchId: branchId,
+        draft: (fullName: 'Seda Aksoy', phone: '0532 901 44 18'),
+      ),
+    ),
+  );
+
+  screenGoldenTest(
     'Saat öner',
     fileName: 'bekleme_saat_oner',
     overrides: base(),

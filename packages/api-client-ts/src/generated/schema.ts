@@ -681,7 +681,11 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Personeli güncelle */
+        /**
+         * Personeli güncelle ("Personeli düzenle")
+         * @description Gelmeyen alan değişmez. Telefon değişikliği StaffUpdate.phone'da (T-182). Sahibin rolü ve etkinliği değişmez
+         *     (409 invalid_state_transition). İzin: staff.manage; şube yöneticisi yalnız kendi şubelerindeki Staff rolündeki personeli düzenler.
+         */
         patch: operations["manageUpdateStaff"];
         trace?: never;
     };
@@ -6113,6 +6117,11 @@ export interface components {
         };
         StaffDetail: components["schemas"]["StaffSummary"] & {
             phoneMasked?: string | null;
+            /**
+             * @description Üyeliğin telefonu (E.164); yalnız staff.manage izniyle dolu, diğerlerinde null. Düzenleme alanını doldurur (T-182)
+             * @example +905382741905
+             */
+            phone?: string | null;
             bio?: string | null;
             /** @example 24 */
             serviceCommissionPercent: number;
@@ -6167,6 +6176,18 @@ export interface components {
             saleCommissionPercent?: number;
             isBookableOnline?: boolean;
             isActive?: boolean;
+            /**
+             * @description Yeni giriş telefonu (T-182). Aynıysa bir şey değişmez. Üyelik yoksa davet oluşur (rol: istekteki rol, yoksa Staff);
+             *     varsa üyelik yeni numaranın kullanıcısına taşınır, durumu Invited olur ve eski numaranın salon oturumları kapanır.
+             *     Sahibin veya pasif personelin telefonu değişmez (409 invalid_state_transition); numaranın başka üyeliği varsa
+             *     409 phone_already_exists. Boşaltılamaz.
+             */
+            phone?: components["schemas"]["PhoneInput"];
+            /**
+             * @description Telefon değişince yeni numaraya davet SMS'i ("Davet SMS'i gönder"); telefon değişmezse yok sayılır
+             * @default true
+             */
+            sendInvite?: boolean;
         };
         TimeOff: {
             /** Format: uuid */
@@ -13603,6 +13624,7 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
             404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             412: components["responses"]["PreconditionFailed"];
         };
     };

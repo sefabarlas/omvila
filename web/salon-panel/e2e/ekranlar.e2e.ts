@@ -1451,6 +1451,27 @@ const screens: ScreenCase[] = [
     viewport: { width: 1440, height: 1160 },
   },
   {
+    // #489: seçili kişinin "Düzenle"si; telefon değişince uyarı ve davet seçeneği (T-182).
+    path: '/personel',
+    name: 'PersonelDuzenle',
+    heading: 'Personel',
+    setup: async (page) => {
+      await servicesDemo(page);
+    },
+    act: async (page) => {
+      const cards = page.getByRole('list', { name: 'Personel' });
+      await cards.getByRole('button', { name: /^Mert Demir/ }).click();
+      await cards.getByRole('button', { name: 'Düzenle' }).click();
+      const drawer = page.getByRole('dialog', { name: 'Personeli düzenle' });
+      await drawer.getByRole('textbox', { name: 'Cep telefonu' }).fill('0538 274 19 06');
+      await drawer.getByRole('radio', { name: 'Renk 2' }).check({ force: true });
+      await drawer.getByLabel('Hizmet primi').fill('22');
+      await drawer.getByRole('textbox', { name: 'Ad soyad' }).focus();
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 1160 },
+  },
+  {
     path: '/personel',
     name: 'IzinEkle',
     heading: 'Personel',
