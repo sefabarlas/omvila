@@ -6515,7 +6515,7 @@ paths:
         OMVILA ve OMVILA İşletme açılışta ve ön plana dönünce çağırır (T-183). Giriş istemez. Yüklü sürüm minimumVersion'dan eskiyse "Güncelleme gerekli"
         tam ekranı (GuncellemeZorunlu), recommendedVersion'dan eskiyse ana ekranda kapatılabilir "Yeni sürüm hazır" şeridi (MainGuncellemeVar) gösterilir.
         Sürümler noktayla ayrılmış üç sayıdır (1.10.0 > 1.9.0); karşılaştırma sayısaldır. Çağrı başarısız olursa (çevrimdışı, 5xx) uygulama engel koymaz.
-        storeUrl güncelleme butonunun açtığı mağaza sayfasıdır; Android'de uygulama önce Play uygulama içi güncellemesini dener.
+        storeUrl güncelleme butonunun açtığı mağaza sayfasıdır (iki platformda da; Play uygulama içi güncellemesi sonraya, T-183 (10)).
         Yanıt kısa süre önbelleklenebilir (Cache-Control: public, max-age = Platform:AppVersions:CacheSeconds).
       responses:
         '200':
