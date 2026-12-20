@@ -677,6 +677,7 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `sablon-hediye-ceki` | Hikâye şablonu | "Hediye çeki salonumuzda" (üstte "14 Şubat"): çek kartında salon adı ve hediye edilebilecek üç hizmet satırı boş, altta "Salona uğrayın, kartı birlikte hazırlayalım." ve konum çıkartmasının yeri (çek yalnız salonda satılır, bağlantı çıkartması önerilmez); köşede küçük OMVILA imzası. Tutar, geçerlilik ve iade yok (H-06). Doldurulmuş örnek (Kuaför Defne; Fön, Kesim ve fön, Boya ve bakım) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: çek Kasa › Hediye çekleri'nden satılır, kodu salon verir | 6 Şubat · taslak hazır |
 | `sablon-hizmetler` | Hikâye şablonu | "Hizmetlerimiz ve süreleri" (üstte "Randevudan önce"): dört satırda hizmet adı, kısa açıklama ve süre alanları boş, tutar yok; altta "Hizmeti seçin, saati bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (Saç kesimi, Kesim ve fön, Fön, Boya; süreler örnek) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri randevu bağlantısında hizmeti adı, süresi ve açıklamasıyla görüp seçer | 13 Şubat · taslak hazır |
 | `sablon-yorum` | Hikâye şablonu | "Sizden gelenler" (üstte "Müşterimiz ne dedi?"): beş boş yıldız, alıntı satırları boş, ad yerine baş harf ve hizmet adı; altta "Siz de randevunuzu bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma alıntı, "S. A.", Kesim ve fön) ve 3 sayfalık kullanım gönderisi: müşteriden izin alın, tam ad yazmayın. OMVILA'nın değerlendirme daveti anılmaz (yalnız push, müşteri uygulaması K4'e bağlı); puan ortalaması ve sayı yok | 20 Şubat · taslak hazır |
+| `sablon-once-sonra` | Hikâye şablonu | "Önce, sonra" (üstte "Salonumuzdan"): yan yana iki boş fotoğraf alanı (Önce / Sonra etiketli), hizmet adı alanı, sabit not "Müşterimizin izniyle paylaşıldı."; altta "Siz de randevunuzu bağlantıdan alın." ve bağlantı çıkartmasının yeri. Gönderi: izin al, aynı açı ve ışık, izin notunu silme; OMVILA cümlesi: aynı fotoğraf rezervasyon sayfasının galerisine | Taslak (3 sayfa + boş ve dolu hikâye) |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -719,7 +720,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 24 Şubat Çarşamba | `mesai-sonu` (taslak hazır) | Tanıdık an | 19:58, kapı kilitlenirken: "5 dakikalık bir kesim olur mu?" |
 | 25 Şubat Perşembe | `soru-izin` (taslak hazır) | Soru-cevap | "Personelin izin günü nasıl girilir?" Personel › izin ekle (gün ya da saat); o saatler randevuya kapanır (`TimeOff`, Dilim 10) |
 | 26 Şubat Cuma | `sayfa-galeri` (taslak hazır) | Ürün | Rezervasyon sayfası: galeri ve kapak rengi; müşteri salonu hizmet seçmeden önce görür (`RezervasyonSayfasi`, `Main`). Fotoğraf sayısı, müşteriye not ve değerlendirmeler anılmaz |
-| 27 Şubat Cumartesi | `sablon-once-sonra` (yeni) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
+| 27 Şubat Cumartesi | `sablon-once-sonra` (taslak hazır) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
 | 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 1 Mart Pazartesi | `bilgi-bayram` (yeni) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
 | 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
@@ -1341,6 +1342,15 @@ Güzel yorumu hikâyenize taşıyın. Önce müşterinize sorun: yorumunu payla�
 Şablon öne çıkanlarda "Şablon" adıyla duruyor. Kaydedin; her güzel yorumda yeniden kullanın.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #müşteriyorumu #hikâyeşablonu #omvila
+```
+
+**sablon-once-sonra** (gönderi, 27 Şubat)
+```
+Emeğinizi yan yana gösterin. Çekmeden önce müşterinize sorun; isterse yüzü görünmeden çekin. İki fotoğrafı aynı açıdan, aynı ışıkta çekin. Hikâyemizdeki boş şablonun ekran görüntüsünü alın, fotoğrafları yerleştirin, hizmeti yazın; alttaki alana bağlantı çıkartmasını koyun. İzin notunu silmeyin.
+
+OMVILA'da aynı fotoğrafı rezervasyon sayfanızın galerisine de ekleyin; müşteri randevu almadan önce görür. Şablon öne çıkanlarda "Şablon" adıyla duruyor.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #öncesonra #hikâyeşablonu #omvila
 ```
 
 **soru-veri**
