@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
+import 'package:omvila_isletme/features/hints/presentation/hint_card.dart';
 import 'package:omvila_isletme/features/waitlist/data/waitlist_repository.dart';
 import 'package:omvila_isletme/features/waitlist/presentation/waitlist_add_sheet.dart';
 import 'package:omvila_isletme/features/waitlist/presentation/waitlist_offer_sheet.dart';
@@ -71,6 +72,16 @@ class WaitlistScreen extends ConsumerWidget {
                   icon: const Icon(LucideIcons.plus, size: 20),
                 ),
               ),
+              // Boş hâlde (BeklemeBos) boş durum anlatır; ipucu yok.
+              if (data != null && data.items.isNotEmpty)
+                const HintCard(
+                  hint: HintKey.waitlist,
+                  title: 'Dolu günler için müşteriyi listeye ekleyin.',
+                  body:
+                      'Saat boşalınca bekleyene teklif gider. Saat öner ile '
+                      'kendiniz de önerebilirsiniz.',
+                  padding: EdgeInsets.only(top: OmvilaBosluk.bosluk3),
+                ),
               const SizedBox(height: OmvilaBosluk.bosluk4),
               if (data != null)
                 ..._content(context, data, add)

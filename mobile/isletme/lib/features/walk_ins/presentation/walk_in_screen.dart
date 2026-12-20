@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
+import 'package:omvila_isletme/features/hints/presentation/hint_card.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/today/data/today_repository.dart';
 import 'package:omvila_isletme/features/walk_ins/data/walk_in_repository.dart';
@@ -103,6 +104,16 @@ class WalkInScreen extends ConsumerWidget {
                       title: 'Sıra',
                       showBack: true,
                     ),
+                    // Boş hâlde (SiraBos) boş durum anlatır; ipucu yok.
+                    if (hasItems)
+                      const HintCard(
+                        hint: HintKey.walkInQueue,
+                        title: 'Randevusuz gelenler burada sıralanır.',
+                        body:
+                            "Numara her gün 1'den başlar. Sırası gelen kişide "
+                            "Başlat'a dokunun.",
+                        padding: EdgeInsets.only(top: OmvilaBosluk.bosluk3),
+                      ),
                     const SizedBox(height: OmvilaBosluk.bosluk4),
                     body,
                   ],

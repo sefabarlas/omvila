@@ -11,6 +11,7 @@ import 'package:omvila_isletme/features/appointments/presentation/checkout.dart'
 import 'package:omvila_isletme/features/appointments/presentation/voucher_payment.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
+import 'package:omvila_isletme/features/hints/presentation/hint_card.dart';
 import 'package:omvila_isletme/features/new_appointment/data/booking_repository.dart'
     show staffProvider;
 import 'package:omvila_isletme/features/products/data/product_repository.dart';
@@ -470,6 +471,14 @@ class _CheckoutSheetState extends ConsumerState<CheckoutSheet> {
             ?status?.etiket,
           ].join(' · '),
           style: OmvilaYazi.ikincil.copyWith(color: r.metinIkincil),
+        ),
+        const HintCard(
+          hint: HintKey.checkout,
+          title: 'Ödemeyi salonda alırsınız.',
+          body:
+              'Burada yalnız nasıl ödendiğini seçersiniz. Kartla ödemede '
+              'salonunuzun POS cihazını kullanın.',
+          padding: EdgeInsets.only(top: OmvilaBosluk.bosluk3),
         ),
         const SizedBox(height: OmvilaBosluk.bosluk3),
         if (gift != null) ...[

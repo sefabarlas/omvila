@@ -61,6 +61,7 @@ import 'helpers/cash_fixtures.dart';
 import 'helpers/fake_api.dart' show MemoryKeyValueStore;
 import 'helpers/fake_cropper.dart';
 import 'helpers/fixtures.dart';
+import 'helpers/hints.dart';
 import 'helpers/review_fixtures.dart';
 import 'helpers/screen_fixtures.dart';
 import 'helpers/screen_golden.dart';
@@ -110,6 +111,13 @@ void main() {
     'Sıra',
     fileName: 'sira',
     overrides: queue(),
+    builder: (_) => const WalkInScreen(),
+  );
+
+  screenGoldenTest(
+    'Sıra: ipucu',
+    fileName: 'sira_ipucu',
+    overrides: [...queue(), noHintsSeen],
     builder: (_) => const WalkInScreen(),
   );
 
