@@ -113,10 +113,11 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 | [HizmetlerBos](ekranlar/salon-paneli/HizmetlerBos.png) | Hizmet yok, hazır liste önerisi | 1 | manageListServiceTemplates | ✓ |
 | [HizmetEkle](ekranlar/salon-paneli/HizmetEkle.png) | Hizmet ekle (aşama, kapora, gelişmiş) | 1 | manageCreateService, manageUpdateService | ✓ |
 | [KategoriEkle](ekranlar/salon-paneli/KategoriEkle.png) | Kategori ekle | 1 | manageCreateServiceCategory | ✓ |
-| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle ve kaldır (T-160); Google Takvim kartı yalnız takvim sağlayıcısı açıkken (T-181) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto, manageDeleteStaffPhoto | ✓ |
+| [Personel](ekranlar/salon-paneli/Personel.png) | Personel listesi + saatler + hizmetler + prim; seçili kartta fotoğraf yükle ve kaldır (T-160), Düzenle (#489); Google Takvim kartı yalnız takvim sağlayıcısı açıkken (T-181) | 1 | manageListStaff, manageGetStaff, manageUploadStaffPhoto, manageDeleteStaffPhoto | ✓ |
 | [PersonelHizmetBos](ekranlar/salon-paneli/PersonelHizmetBos.png) | Personel: verdiği hizmet yok | 1 | manageSetStaffServices | ✓ |
 | [PersonelBos](ekranlar/salon-paneli/PersonelBos.png) | Personel yok | 1 | — | ✓ |
 | [PersonelEkle](ekranlar/salon-paneli/PersonelEkle.png) | Personel ekle (yan panel) | 1 | manageCreateStaff, manageSetStaffServices | ✓ |
+| [PersonelDuzenle](ekranlar/salon-paneli/PersonelDuzenle.png) | Personeli düzenle (yan panel): ad, telefon (değişince davet), unvan, rol, renk, prim, online, pasifleştir (#489) | 1 | manageGetStaff, manageUpdateStaff | ✓ |
 | [PersonelRolu](ekranlar/salon-paneli/PersonelRolu.png) | Personel rolüyle panel görünümü | 1 / 2 | manageGetSession | ✓ |
 | [Primim](ekranlar/salon-paneli/Primim.png) | Primim (personel) | 6 | manageGetMyCommissionSummary | ✓ |
 | [IzinEkle](ekranlar/salon-paneli/IzinEkle.png) | İzin veya tatil ekle | 1 | manageCreateTimeOff | ✓ |
@@ -187,6 +188,8 @@ Proje: `web/platform-panel` · Klasör: `design/ekranlar/platform-paneli/`
 | [PDenetim](ekranlar/platform-paneli/PDenetim.png) | Denetim kaydı | 6 | adminListAuditLog | ✓ |
 | [PPlanlar](ekranlar/platform-paneli/PPlanlar.png) | Planlar ve fiyat | 6 | — | ✓ |
 | [PProfilMenu](ekranlar/platform-paneli/PProfilMenu.png) | Profil menüsü: tema, oturumu kapat | 6 | adminLogout | ✓ |
+| [PSurumler](ekranlar/platform-paneli/PSurumler.png) | Uygulama sürümleri: uygulama ve platform başına en düşük ve önerilen sürüm (T-183) | T-183 | adminListAppVersionPolicies | ✓ |
+| [PSurumDuzenle](ekranlar/platform-paneli/PSurumDuzenle.png) | Sürüm kuralını düzenle penceresi (yalnız Yönetici; en düşük yükselirken uyarı ve mağaza onayı) | T-183 | adminUpdateAppVersionPolicy | ✓ |
 
 ## Müşteri uygulaması
 
@@ -236,6 +239,8 @@ Proje: `mobile/musteri` · Klasör: `design/ekranlar/musteri-uygulamasi/`
 | [BildirimlerBos](ekranlar/musteri-uygulamasi/BildirimlerBos.png) | Bildirim yok | 5 | — | ✓ |
 | [Durumlar](ekranlar/musteri-uygulamasi/Durumlar.png) | Durum desenleri | 5 | — | ✓ |
 | [BaglantiGecersiz](ekranlar/musteri-uygulamasi/BaglantiGecersiz.png) | Salon bağlantısı geçersiz | 5 | meSaveBrand | ✓ |
+| [GuncellemeZorunlu](ekranlar/musteri-uygulamasi/GuncellemeZorunlu.png) | Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426) | T-183 | publicGetAppVersionPolicy | ✓ |
+| [MainGuncellemeVar](ekranlar/musteri-uygulamasi/MainGuncellemeVar.png) | Randevularım: yeni sürüm şeridi (önerilen sürümün altı) | T-183 | publicGetAppVersionPolicy | ✓ |
 
 ## İşletme uygulaması
 
@@ -249,7 +254,8 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Kayit](ekranlar/isletme-uygulamasi/Kayit.png) | Kayıt: işletmenizi oluşturun (ad, işletme adı, tür (7), telefon, koşullar) | 10 | manageSignup | ✓ |
 | [MainKurulum](ekranlar/isletme-uygulamasi/MainKurulum.png) | Bugün: ilk randevuya 4 adım kurulum kartı | 10 | manageGetOnboarding, manageRecordOnboardingEvent | ✓ |
 | [BildirimIzni](ekranlar/isletme-uygulamasi/BildirimIzni.png) | Bildirim izni | 5 | manageRegisterDevice | ✓ |
-| [Main](ekranlar/isletme-uygulamasi/Main.png) | Bugün | 5 | manageGetToday | ✓ |
+| [Main](ekranlar/isletme-uygulamasi/Main.png) | Bugün; birden çok şubede başlıktaki şube adına dokununca şube seçimi (#492) | 5 | manageGetToday | ✓ |
+| [SubeSec](ekranlar/isletme-uygulamasi/SubeSec.png) | Şube seç (alt sayfa): erişilen şubeler, seçili şube işaretli, "Şube ekle" (settings.manage; #492) | 10 | manageGetSession | ✓ |
 | [MainBos](ekranlar/isletme-uygulamasi/MainBos.png) | Bugün randevu yok | 5 | — | ✓ |
 | [MainBildirimKapali](ekranlar/isletme-uygulamasi/MainBildirimKapali.png) | Bildirim kapalı şeridi | 5 | — | ✓ |
 | [MainSaltOkunur](ekranlar/isletme-uygulamasi/MainSaltOkunur.png) | Salt okunur | 6 | manageGetSession | ✓ |
@@ -282,7 +288,9 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [IsletmeKapat](ekranlar/isletme-uygulamasi/IsletmeKapat.png) | Hesabı sil (sahip): işletmeyi kapatma talebi, kapatılınca ne olur | D2 | manageRequestAccountDeletionOtp | ✓ |
 | [IsletmeKapatTalep](ekranlar/isletme-uygulamasi/IsletmeKapatTalep.png) | Kapatma talebi alındı (bekleyen talep varken Hesabı sil bu ekranı açar) | D2 | manageGetBrandClosureRequest | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
-| [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), şube adı, adres, ilçe, il, telefon | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
+| [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), seçili şubenin adı, adresi, ilçesi, ili, telefonu; "Şube ekle" (settings.manage; #492) | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
+| [SubeEkle](ekranlar/isletme-uygulamasi/SubeEkle.png) | Şube ekle: ad, adres, ilçe, il, telefon; saatleri ve fiyatları seçili şubeden kopyala veya sonra gir (#492) | 10 | manageCreateBranch | ✓ |
+| [SubeEkleSinir](ekranlar/isletme-uygulamasi/SubeEkleSinir.png) | Şube ekle: plan şube sınırında (403 planLimit) uyarı şeridi, buton pasif (#492) | 10 | manageCreateBranch | ✓ |
 | [CalismaSaatleri](ekranlar/isletme-uygulamasi/CalismaSaatleri.png) | Çalışma saatleri: haftalık aralıklar, gece taşması, özel günler | 10 | manageGetBranchWorkingHours, manageSetBranchWorkingHours, manageListBranchOverrides, manageDeleteBranchOverride | ✓ |
 | [CalismaSaatleriAralik](ekranlar/isletme-uygulamasi/CalismaSaatleriAralik.png) | Çalışma saatleri: aralığa dokununca menü (Saati değiştir, Aralığı kaldır) | 10 | — | ✓ |
 | [OzelGunEkle](ekranlar/isletme-uygulamasi/OzelGunEkle.png) | Özel gün ekle (alt sayfa): kapalı gün, tek veya çok günlü | 10 | manageCreateBranchOverride | ✓ |
@@ -301,7 +309,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Personel](ekranlar/isletme-uygulamasi/Personel.png) | Personel listesi | 10 | manageListStaff | ✓ |
 | [PersonelBos](ekranlar/isletme-uygulamasi/PersonelBos.png) | Personel yok: ilk personeli ekle | 10 | — | ✓ |
 | [PersonelEkle](ekranlar/isletme-uygulamasi/PersonelEkle.png) | Personel ekle: telefon, rol, renk, hizmetler, çalışma, prim | 10 | manageCreateStaff, manageSetStaffServices | ✓ |
-| [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, prim | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
+| [PersonelDetay](ekranlar/isletme-uygulamasi/PersonelDetay.png) | Personel detayı: hizmetler, saatler, izinler, kişi bilgileri, prim, rol, unvan | 10 | manageGetStaff, manageUpdateStaff, manageSetStaffWorkingHours, manageListTimeOff, manageDeleteTimeOff | ✓ |
 | [IzinEkle](ekranlar/isletme-uygulamasi/IzinEkle.png) | İzin ekle (alt sayfa) | 10 | manageCreateTimeOff | ✓ |
 | [IzinEkleSaatli](ekranlar/isletme-uygulamasi/IzinEkleSaatli.png) | İzin ekle: saatli (tek tarih, başlangıç ve bitiş saati) | 10 | manageCreateTimeOff | ✓ |
 | [PersonelHizmetAyar](ekranlar/isletme-uygulamasi/PersonelHizmetAyar.png) | Personel: hizmete özel süre ve ek ücret (alt sayfa) | 10 | manageSetStaffServices | ✓ |
@@ -310,6 +318,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [PersonelHizmetler](ekranlar/isletme-uygulamasi/PersonelHizmetler.png) | Personel: verdiği hizmetler | 10 | manageSetStaffServices | ✓ |
 | [PersonelRol](ekranlar/isletme-uygulamasi/PersonelRol.png) | Personel: rol seçimi (alt sayfa) | 10 | manageUpdateStaff | ✓ |
 | [PersonelUnvan](ekranlar/isletme-uygulamasi/PersonelUnvan.png) | Personel: unvan (alt sayfa) | 10 | manageUpdateStaff | ✓ |
+| [PersonelBilgi](ekranlar/isletme-uygulamasi/PersonelBilgi.png) | Personel: kişi bilgileri (alt sayfa): ad, telefon (değişince davet), takvim rengi (#489) | 10 | manageUpdateStaff | ✓ |
 | [PersonelPasif](ekranlar/isletme-uygulamasi/PersonelPasif.png) | Personel: pasifleştir onayı | 10 | manageUpdateStaff | ✓ |
 | [RezervasyonGaleriFoto](ekranlar/isletme-uygulamasi/RezervasyonGaleriFoto.png) | Rezervasyon sayfası: galeri fotoğrafı (sola, sağa taşı, kaldır; alt sayfa) | 10 | manageReorderBrandGallery, manageDeleteBrandGalleryPhoto | ✓ |
 | [GaleriKirp](ekranlar/isletme-uygulamasi/GaleriKirp.png) | Rezervasyon sayfası: galeri fotoğrafını 4:3 kırpma (galeriden seçince) | 10 | manageAddBrandGalleryPhoto | ✓ |
@@ -338,6 +347,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Bekleme](ekranlar/isletme-uygulamasi/Bekleme.png) | Bekleme listesi | 10 | manageListWaitlist, manageWithdrawWaitlistOffer | ✓ |
 | [BeklemeBos](ekranlar/isletme-uygulamasi/BeklemeBos.png) | Bekleme listesi: bekleyen yok | 10 | manageListWaitlist | ✓ |
 | [BeklemeEkle](ekranlar/isletme-uygulamasi/BeklemeEkle.png) | Bekleme listesine ekle (alt sayfa) | 10 | manageAddToWaitlist | ✓ |
+| [BeklemeEkleYeni](ekranlar/isletme-uygulamasi/BeklemeEkleYeni.png) | Bekleme listesine ekle, yeni müşteri (ad soyad + cep telefonu) | 10 | manageAddToWaitlist | ✓ |
 | [BeklemeSaatOner](ekranlar/isletme-uygulamasi/BeklemeSaatOner.png) | Bekleme: saat öner (alt sayfa) | 10 | manageOfferSlot | ✓ |
 | [Degerlendirmeler](ekranlar/isletme-uygulamasi/Degerlendirmeler.png) | Değerlendirmeler: liste ve süzgeç | 10 | manageListReviews | ✓ |
 | [DegerlendirmeYanit](ekranlar/isletme-uygulamasi/DegerlendirmeYanit.png) | Değerlendirmeyi yanıtla (alt sayfa) | 10 | manageReplyReview | ✓ |
@@ -351,6 +361,8 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [Sadakat](ekranlar/isletme-uygulamasi/Sadakat.png) | Sadakat kartı: açık/kapalı, hedef, hediye hizmet, damga veren hizmetler, geçerlilik, önizleme | 10 | manageGetLoyaltyProgram, manageUpdateLoyaltyProgram | ✓ |
 | [PersonelYetkileri](ekranlar/isletme-uygulamasi/PersonelYetkileri.png) | Personele ek yetkiler: kendi randevusunu iptal, kapora işaretleme | 10 | manageGetStaffPermissionSettings, manageUpdateStaffPermissionSettings | ✓ |
 | [PanelGerekli](ekranlar/isletme-uygulamasi/PanelGerekli.png) | Salon panelinden yapılır (alt sayfa): webde kalan işler, panel bağlantısı (S-31); Google Takvim satırı yalnız takvim sağlayıcısı açıkken (T-181) | 10 | — | ✓ |
+| [GuncellemeZorunlu](ekranlar/isletme-uygulamasi/GuncellemeZorunlu.png) | Güncelleme gerekli (tam ekran; en düşük sürümün altı veya 426), salon paneli bağlantısı | T-183 | publicGetAppVersionPolicy | ✓ |
+| [MainGuncellemeVar](ekranlar/isletme-uygulamasi/MainGuncellemeVar.png) | Bugün: yeni sürüm şeridi (önerilen sürümün altı) | T-183 | publicGetAppVersionPolicy | ✓ |
 | [Urunler](ekranlar/isletme-uygulamasi/Urunler.png) | Ürünler: bloklar, arama, Azalan/Tükendi/Arşiv süzgeci, şube stoklu liste, Ürün sat (C3) | 11 | manageListProducts | ✓ |
 | [UrunlerBos](ekranlar/isletme-uygulamasi/UrunlerBos.png) | Ürün yok | 11 | — | ✓ |
 | [UrunDetay](ekranlar/isletme-uygulamasi/UrunDetay.png) | Ürün ayrıntısı: stok ve eşik, fiyat, prim, son hareketler, stok girişi/düş, düzenle, arşivle | 11 | manageGetProduct, manageUpdateProduct | ✓ |

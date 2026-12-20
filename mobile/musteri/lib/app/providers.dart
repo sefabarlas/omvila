@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/config.dart';
+import 'package:omvila_musteri/features/app_update/app_update_controller.dart';
 import 'package:omvila_musteri/features/appointments/data/appointments_repository.dart';
 import 'package:omvila_musteri/features/auth/data/auth_repository.dart';
 import 'package:omvila_musteri/features/auth/data/customer_session.dart';
@@ -31,12 +32,23 @@ final keyValueStoreProvider = Provider<KeyValueStore>(
   (_) => const SecureKeyValueStore(),
 );
 
+/// Sürüm başlıkları ve 426 (T-183): eski sürümde GuncellemeZorunlu açılır.
+final appVersionInterceptorProvider = Provider<AppVersionInterceptor>(
+  (ref) => AppVersionInterceptor(
+    version: ref.watch(installedVersionProvider),
+    platform: ref.watch(appPlatformProvider),
+    onUpgradeRequired: (problem) =>
+        ref.read(appUpdateProvider.notifier).requireUpdate(problem),
+  ),
+);
+
 /// Oturumsuz API (jeton yenileme; interceptor'sız).
 final _bareApiProvider = Provider<OmvilaApi>(
   (ref) => createOmvilaApi(
     createOmvilaDio(
       baseUrl: ref.watch(configProvider).apiUrl,
       headers: const {'X-Client': customerAppClient},
+      appVersion: ref.watch(appVersionInterceptorProvider),
     ),
   ),
 );
@@ -62,6 +74,7 @@ final omvilaApiProvider = Provider<OmvilaApi>(
       baseUrl: ref.watch(configProvider).apiUrl,
       session: ref.watch(customerSessionProvider),
       headers: const {'X-Client': customerAppClient},
+      appVersion: ref.watch(appVersionInterceptorProvider),
     ),
   ),
 );

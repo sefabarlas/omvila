@@ -6,9 +6,11 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_musteri/app/app.dart';
 import 'package:omvila_musteri/app/config.dart';
 import 'package:omvila_musteri/app/providers.dart';
+import 'package:omvila_musteri/features/app_update/app_update_controller.dart';
 import 'package:omvila_musteri/features/booking/domain/booking_draft.dart';
 import 'package:omvila_musteri/features/booking/presentation/booking_controller.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -62,6 +64,15 @@ class TestDeps {
   final sms = FakeSmsCodeRetriever();
   final external = FakeExternalActions();
 
+  /// `X-App-Platform` (T-183); varsayılan yok: sürüm denetimi yapılmaz.
+  DevicePlatform? appPlatform;
+
+  /// Sürüm kuralı; null ise okunamadı sayılır.
+  AppVersionPolicy? appVersionPolicy;
+
+  /// Yüklü sürüm.
+  String installedVersion = '1.0.0';
+
   List<Override> get overrides => [
     configProvider.overrideWithValue(config),
     clockProvider.overrideWithValue(clock),
@@ -78,6 +89,11 @@ class TestDeps {
     waitlistRepositoryProvider.overrideWithValue(waitlist),
     smsCodeRetrieverProvider.overrideWithValue(sms),
     externalActionsProvider.overrideWithValue(external),
+    appPlatformProvider.overrideWith((_) => appPlatform),
+    installedVersionProvider.overrideWith((_) => installedVersion),
+    appVersionPolicyFetcherProvider.overrideWithValue(
+      () async => appVersionPolicy,
+    ),
   ];
 
   ProviderContainer container() =>

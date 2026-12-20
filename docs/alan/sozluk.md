@@ -78,6 +78,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Onay kuyrukları | `PaymentNotice` + `BrandSmsSender` (Pending) | |
 | Özel gün / Kapalı gün | `WorkingHoursOverride` | |
 | İzin / tatil (personel) | `TimeOff` | |
+| Uygulama sürüm kuralı (en düşük / önerilen sürüm) | `AppVersionPolicy` | Uygulama (`MobileApp`: `Customer` = OMVILA, `Business` = OMVILA İşletme) ve platform başına; en düşüğün altı "Güncelleme gerekli", önerilenin altı "Yeni sürüm hazır" (Platform, T-183) |
 | Açılış duyurusu kaydı ("Haber al") | `LaunchNotification` | Yakında yayında sayfasında bırakılan e-posta; markaya ait değil (Platform, T-153) |
 
 ## Randevu durumları

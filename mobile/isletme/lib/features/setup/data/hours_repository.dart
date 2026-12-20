@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
-import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
 Future<T> _call<T>(Future<Response<T>> Function() request) async {
@@ -24,9 +24,8 @@ typedef HoursData = ({
 /// Çalışma saatleri (CalismaSaatleri).
 final FutureProvider<HoursData> hoursProvider =
     FutureProvider.autoDispose<HoursData>((ref) async {
-      final session = await ref.watch(authControllerProvider.future);
       final api = ref.watch(apiProvider).getManageBranchesApi();
-      final branchId = session!.branches.first.id;
+      final branchId = (await watchCurrentBranch(ref)).id;
       final branch = await _call(() => api.manageGetBranch(branchId: branchId));
       final today = branchToday(ref.watch(clockProvider), branch.timeZone);
       final (hours, overrides) = await (

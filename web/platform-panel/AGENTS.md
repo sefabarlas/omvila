@@ -1,6 +1,6 @@
 # web/platform-panel/: Platform paneli ajan kuralları
 
-OMVILA iç ekibinin paneli: markalar, onay kuyrukları (havale bildirimi eşleştirme, SMS gönderen adı, işletmeyi kapatma talebi), abonelikler, denetim kaydı, planlar ve fiyat. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun.
+OMVILA iç ekibinin paneli: markalar, onay kuyrukları (havale bildirimi eşleştirme, SMS gönderen adı, işletmeyi kapatma talebi), abonelikler, denetim kaydı, planlar ve fiyat, uygulama sürümleri. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun.
 
 Ekranlar: `design/ekranlar/platform-paneli/`. Yığın, yapı ve stil kuralları salon paneliyle aynıdır ([web/salon-panel/AGENTS.md](../salon-panel/AGENTS.md)). Aynı `@omvila/ui-web` bileşenleri kullanılır.
 
@@ -29,4 +29,5 @@ pnpm --filter @omvila/platform-panel e2e    # Playwright, Prism mock'a karşı (
 - Denetim kaydı satır metinleri (işlem adı, ayrıntı, kim) `features/audit/labels.ts`; marka detayı sekmesi de kullanır.
 - Testte PP2 uçları `src/test/fake-platform.ts`; e2e tasarım verisi `e2e/approvals-demo.ts` (tarayıcı saati ekran anına sabit).
 - e2e: `giris` (giriş, marka detayı), `eslestirme` (KK2), `karar-ve-yetki` (KK3 "Bulunamadı, markaya yaz", KK4 kilitli butonlar ve kontör ekleme), `ekranlar` (görüntüler; ProfilMenu dahil). Eşleme: [dilim-06-tasarim-karsilastirma.md](../../docs/dilimler/dilim-06-tasarim-karsilastirma.md).
+- Uygulama sürümleri (T-183, `features/app-versions/`, `/surumler`): görme `platform.app-versions.view` (bütün roller), düzenleme `platform.app-versions.manage` (yalnız Yönetici). En düşük sürüm yükselirken etki uyarısı (`adminGetAppVersionImpact`) ve mağaza onayı; onaysız Kaydet pasif. Test uçları `src/test/fake-app-versions.ts`.
 - Giriş bileşenleri (`AuthLayout`, `CodeStep`) ve filtre çipleri salon paneliyle ortak (`@omvila/ui-web/panel`).

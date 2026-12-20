@@ -87,6 +87,9 @@ abstract final class Routes {
   /// İşletme bilgileri (IsletmeBilgileri).
   static const businessInfo = '/profil/isletme-bilgileri';
 
+  /// Şube ekle (SubeEkle; #492).
+  static const branchNew = '/profil/sube-ekle';
+
   /// Çalışma saatleri ve özel günler (CalismaSaatleri).
   static const workingHours = '/profil/calisma-saatleri';
 

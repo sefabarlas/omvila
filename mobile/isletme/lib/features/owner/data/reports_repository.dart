@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/setup/data/staff_repository.dart'
     show weekStartOf;
 import 'package:omvila_ui/omvila_ui.dart';
@@ -43,12 +44,12 @@ typedef ReportData = ({
   CommissionReport? commissions,
 });
 
-/// Raporlar ve prim (Raporlar, RaporlarBos; report.view): ilk şube.
+/// Raporlar ve prim (Raporlar, RaporlarBos; report.view): seçili şube.
 final FutureProviderFamily<ReportData, ({String from, String to})>
 reportProvider = FutureProvider.autoDispose
     .family<ReportData, ({String from, String to})>((ref, range) async {
-      final session = await ref.watch(authControllerProvider.future);
-      final branch = session!.branches.first;
+      final session = (await ref.watch(authControllerProvider.future))!;
+      final branch = await watchCurrentBranch(ref);
       final api = ref.watch(apiProvider).getManageReportsApi();
       final from = parseLocalDate(range.from);
       final to = parseLocalDate(range.to);

@@ -27,6 +27,8 @@ internal sealed class PlatformDbContext(DbContextOptions<PlatformDbContext> opti
 
     public DbSet<LaunchNotification> LaunchNotifications => Set<LaunchNotification>();
 
+    public DbSet<AppVersionPolicy> AppVersionPolicies => Set<AppVersionPolicy>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);

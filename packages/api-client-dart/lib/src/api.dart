@@ -7,6 +7,7 @@ import 'package:omvila_api/src/auth/api_key_auth.dart';
 import 'package:omvila_api/src/auth/basic_auth.dart';
 import 'package:omvila_api/src/auth/bearer_auth.dart';
 import 'package:omvila_api/src/auth/oauth.dart';
+import 'package:omvila_api/src/api/admin_app_versions_api.dart';
 import 'package:omvila_api/src/api/admin_approvals_api.dart';
 import 'package:omvila_api/src/api/admin_audit_api.dart';
 import 'package:omvila_api/src/api/admin_auth_api.dart';
@@ -39,6 +40,7 @@ import 'package:omvila_api/src/api/me_brands_api.dart';
 import 'package:omvila_api/src/api/me_notifications_api.dart';
 import 'package:omvila_api/src/api/me_profile_api.dart';
 import 'package:omvila_api/src/api/me_wallet_api.dart';
+import 'package:omvila_api/src/api/public_app_api.dart';
 import 'package:omvila_api/src/api/public_appointment_link_api.dart';
 import 'package:omvila_api/src/api/public_booking_api.dart';
 import 'package:omvila_api/src/api/public_data_export_api.dart';
@@ -136,6 +138,12 @@ class OmvilaApi {
     if (this.dio.interceptors.any((i) => i is ApiKeyAuthInterceptor)) {
       (this.dio.interceptors.firstWhere((element) => element is ApiKeyAuthInterceptor) as ApiKeyAuthInterceptor).apiKeys.remove(name);
     }
+  }
+
+  /// Get AdminAppVersionsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  AdminAppVersionsApi getAdminAppVersionsApi() {
+    return AdminAppVersionsApi(dio);
   }
 
   /// Get AdminApprovalsApi instance, base route and serializer can be overridden by a given but be careful,
@@ -328,6 +336,12 @@ class OmvilaApi {
   /// by doing that all interceptors will not be executed
   MeWalletApi getMeWalletApi() {
     return MeWalletApi(dio);
+  }
+
+  /// Get PublicAppApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PublicAppApi getPublicAppApi() {
+    return PublicAppApi(dio);
   }
 
   /// Get PublicAppointmentLinkApi instance, base route and serializer can be overridden by a given but be careful,

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart';
 import 'package:omvila_isletme/features/customers/data/customer_repository.dart';
 import 'package:omvila_isletme/features/customers/data/rebook_repository.dart';
@@ -98,9 +99,7 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
     final list = ref.watch(customerListProvider(_query));
     final page = list.value;
     final searching = _q.isNotEmpty || _filter != CustomerFilter.all;
-    final branch = session == null || session.branches.isEmpty
-        ? null
-        : session.branches.first.name;
+    final branch = ref.watch(currentBranchProvider)?.name;
 
     final canRebook = session?.can('customer.phone.view') ?? false;
     final List<Widget> body;

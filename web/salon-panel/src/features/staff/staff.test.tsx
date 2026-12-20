@@ -521,3 +521,83 @@ describe('personel fotoğrafı (T-160)', () => {
     expect(await screen.findByText('Fotoğraf en az 400 × 400 piksel olmalı.')).toBeTruthy();
   });
 });
+
+// Kural: #489 (salon-paneli/PersonelDuzenle), T-182: telefon değişince eski numara giriş yapamaz, yeni numaraya davet.
+describe('personeli düzenle', () => {
+  const openEdit = async (name: string) => {
+    const cards = await screen.findByRole('list', { name: 'Personel' });
+    await userEvent.click(within(cards).getByRole('button', { name: new RegExp(`^${name}`) }));
+    await userEvent.click(await within(cards).findByRole('button', { name: 'Düzenle' }));
+    return screen.findByRole('dialog', { name: 'Personeli düzenle' });
+  };
+
+  it('bilgiler sürümle kaydedilir; telefon değişince uyarı ve davet seçeneği', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', { calls, withServices: true });
+    const drawer = await openEdit('Mert Demir');
+    expect(within(drawer).getByText(/Mert Demir · Personel · Davet kabul edildi/)).toBeTruthy();
+    const phone = within(drawer).getByLabelText<HTMLInputElement>('Cep telefonu');
+    expect(phone.value).toBe('0538 274 19 05');
+    expect(within(drawer).queryByText('Telefon değişiyor')).toBeNull();
+
+    await userEvent.clear(phone);
+    await userEvent.type(phone, '0538 274 19 06');
+    expect(within(drawer).getByText('Telefon değişiyor')).toBeTruthy();
+    expect(within(drawer).getByText(/0538 274 19 05 artık giriş yapamaz/)).toBeTruthy();
+    const title = within(drawer).getByLabelText('Unvan');
+    await userEvent.type(title, 'Berber');
+    const sale = within(drawer).getByLabelText<HTMLInputElement>('Paket satışı primi');
+    await userEvent.clear(sale);
+    await userEvent.type(sale, '12');
+    await userEvent.click(within(drawer).getByRole('button', { name: 'Kaydet' }));
+
+    expect(await screen.findByText('Mert Demir kaydedildi')).toBeTruthy();
+    const staffPath = '/api/v1/manage/staff/0193a8f0-0000-7000-8000-0000000000c2';
+    expect(calls[staffPath]).toEqual([
+      {
+        fullName: 'Mert Demir',
+        title: 'Berber',
+        calendarColor: '#0F6E5C',
+        serviceCommissionPercent: 20,
+        saleCommissionPercent: 12,
+        isBookableOnline: true,
+        role: 'Staff',
+        phone: '+905382741906',
+        sendInvite: true,
+      },
+    ]);
+    expect(calls[`PATCH ${staffPath} If-Match`]).toBeTruthy();
+  });
+
+  it('numara başka üyelikteyse alanda hata', async () => {
+    renderApp('/personel', { withServices: true, saveError: 'phone_already_exists' });
+    const drawer = await openEdit('Mert Demir');
+    const phone = within(drawer).getByLabelText('Cep telefonu');
+    await userEvent.clear(phone);
+    await userEvent.type(phone, '0532 418 77 05');
+    await userEvent.click(within(drawer).getByRole('button', { name: 'Kaydet' }));
+    expect(await within(drawer).findByText('Bu numara zaten kayıtlı.')).toBeTruthy();
+  });
+
+  it('pasifleştirme onayla yapılır', async () => {
+    const calls: Record<string, unknown[]> = {};
+    renderApp('/personel', { calls, withServices: true });
+    const drawer = await openEdit('Mert Demir');
+    await userEvent.click(within(drawer).getByRole('button', { name: 'Personeli pasifleştir' }));
+    const confirm = await screen.findByRole('dialog', { name: 'Mert Demir pasifleştirilsin mi?' });
+    await userEvent.click(within(confirm).getByRole('button', { name: 'Pasifleştir' }));
+    expect(await screen.findByText('Mert Demir pasifleştirildi')).toBeTruthy();
+    expect(calls['/api/v1/manage/staff/0193a8f0-0000-7000-8000-0000000000c2']).toEqual([
+      { isActive: false },
+    ]);
+  });
+
+  it('sahipte telefon kapalı, rol ve pasifleştirme yok', async () => {
+    renderApp('/personel', { withServices: true });
+    const drawer = await openEdit('Defne Kaya');
+    expect(within(drawer).getByLabelText<HTMLInputElement>('Cep telefonu').disabled).toBe(true);
+    expect(within(drawer).getByText('İşletme sahibinin numarası buradan değişmez')).toBeTruthy();
+    expect(within(drawer).queryByLabelText('Rol')).toBeNull();
+    expect(within(drawer).queryByRole('button', { name: 'Personeli pasifleştir' })).toBeNull();
+  });
+});

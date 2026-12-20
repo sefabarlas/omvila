@@ -61,6 +61,14 @@ export const menuEntries: readonly MenuEntry[] = [
     available: true,
     group: 'destek',
   },
+  {
+    key: 'surumler',
+    label: 'Uygulama sürümleri',
+    to: '/surumler',
+    permission: 'platform.app-versions.view',
+    available: true,
+    group: 'destek',
+  },
 ];
 
 /** Kullanıcının görebileceği öğeler; `ignoreAvailability` henüz yapılmamış bölümleri de verir (test). */

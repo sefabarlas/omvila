@@ -4,6 +4,7 @@ library;
 
 export 'api/api_client.dart';
 export 'api/api_problem.dart';
+export 'app_update.dart';
 export 'channels.dart';
 export 'errors/tr.dart';
 export 'format.dart';
@@ -21,6 +22,7 @@ export 'widgets/bos_durum.dart';
 export 'widgets/buton.dart';
 export 'widgets/durum_rozeti.dart';
 export 'widgets/gun_seridi.dart';
+export 'widgets/guncelleme.dart';
 export 'widgets/otp_girisi.dart';
 export 'widgets/randevu_karti.dart';
 export 'widgets/randevu_satiri.dart';

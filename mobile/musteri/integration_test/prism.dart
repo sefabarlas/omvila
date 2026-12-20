@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_musteri/app/config.dart';
 import 'package:omvila_musteri/app/providers.dart';
+import 'package:omvila_musteri/features/app_update/app_update_controller.dart';
 import 'package:omvila_musteri/features/auth/data/auth_repository.dart';
 import 'package:omvila_musteri/features/auth/data/sms_code_retriever.dart';
 import 'package:omvila_musteri/shared/external_actions.dart';
@@ -172,6 +173,10 @@ final class CatalogStub extends Interceptor {
 List<Override> prismOverrides(CatalogStub stub) => [
   configProvider.overrideWithValue(const AppConfig(apiUrl: prismUrl)),
   clockProvider.overrideWithValue(prismClock),
+  // Prism'in sürüm kuralı örneği (en düşük 1.0.0, önerilen 1.1.0);
+  // `APP_VERSION` verilmeyen derleme 0.1.0 sayılıp güncelleme ekranına
+  // takılmasın (T-183).
+  installedVersionProvider.overrideWithValue('1.1.0'),
   keyValueStoreProvider.overrideWithValue(MemoryStore()),
   smsCodeRetrieverProvider.overrideWithValue(const NoSmsCodeRetriever()),
   externalActionsProvider.overrideWithValue(NoExternalActions()),

@@ -2,7 +2,7 @@ import { Sidebar } from '@omvila/ui-web/panel';
 import type { SidebarGroup } from '@omvila/ui-web/panel';
 import { useQueryClient } from '@tanstack/react-query';
 import { Outlet, useLocation, useNavigate } from '@tanstack/react-router';
-import { CreditCard, History, Inbox, LayoutGrid, Store, Tag } from 'lucide-react';
+import { CreditCard, History, Inbox, LayoutGrid, RefreshCw, Store, Tag } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useApi } from './api-context';
 import styles from './AppLayout.module.css';
@@ -19,6 +19,7 @@ const icons: Record<string, ReactNode> = {
   abonelikler: <CreditCard size={18} />,
   denetim: <History size={18} />,
   planlar: <Tag size={18} />,
+  surumler: <RefreshCw size={18} />,
 };
 
 /** Oturumlu panel düzeni: izinle süzülmüş kenar menü ve sayfa içeriği. */

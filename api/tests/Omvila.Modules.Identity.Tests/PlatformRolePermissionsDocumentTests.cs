@@ -13,7 +13,7 @@ public sealed partial class PlatformRolePermissionsDocumentTests
     public void Matrix_MatchesDocumentTable()
     {
         var expected = ParseDocument();
-        expected.Count.ShouldBe(10);
+        expected.Count.ShouldBe(12);
         var resolver = new PlatformRolePermissionResolver();
 
         foreach (var (permission, admin, support, finance) in expected)

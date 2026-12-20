@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_screen.dart'
     show defaultTimeZone;
 import 'package:omvila_isletme/features/gift_vouchers/data/gift_voucher_repository.dart';
@@ -51,7 +52,8 @@ class _GiftVouchersState extends ConsumerState<GiftVouchersScreen> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(authControllerProvider).value;
-    if (session == null || session.branches.isEmpty) {
+    final branch = ref.watch(currentBranchProvider);
+    if (session == null || branch == null) {
       return const SizedBox.shrink();
     }
 
@@ -72,8 +74,7 @@ class _GiftVouchersState extends ConsumerState<GiftVouchersScreen> {
             children: [
               ScreenTitle(
                 title: 'Hediye çekleri',
-                eyebrow:
-                    '${session.branches.first.name} · bütün şubelerde geçerli',
+                eyebrow: '${branch.name} · bütün şubelerde geçerli',
                 showBack: true,
               ),
               const SizedBox(height: OmvilaBosluk.bosluk4),
@@ -108,8 +109,7 @@ class _GiftVouchersState extends ConsumerState<GiftVouchersScreen> {
             tamGenislik: true,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) =>
-                    GiftVoucherSellScreen(branch: session.branches.first),
+                builder: (_) => GiftVoucherSellScreen(branch: branch),
               ),
             ),
           ),

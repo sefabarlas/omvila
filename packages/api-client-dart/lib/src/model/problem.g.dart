@@ -232,5 +232,6 @@ const _$ErrorCodeEnumMap = {
   ErrorCode.planLimitExceeded: 'plan_limit_exceeded',
   ErrorCode.noEligibleAppointment: 'no_eligible_appointment',
   ErrorCode.customerSmsUnavailable: 'customer_sms_unavailable',
+  ErrorCode.appUpdateRequired: 'app_update_required',
   ErrorCode.unknownDefaultOpenApi: 'unknown_default_open_api',
 };

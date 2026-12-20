@@ -90,6 +90,26 @@ internal sealed class UserMembership
         BranchIds = string.Equals(role, Contracts.Roles.Owner, StringComparison.Ordinal) ? [] : [.. branchIds.Distinct()];
     }
 
+    /// <summary>Telefon değişikliğiyle başka kullanıcıya taşınabilir mi (T-182): Owner ve devre dışı üyelik taşınmaz.</summary>
+    public bool CanMove => Status != MembershipStatus.Disabled && !string.Equals(Role, Contracts.Roles.Owner, StringComparison.Ordinal);
+
+    /// <summary>
+    /// Personelin telefonu değişti (T-182): üyelik yeni numaranın kullanıcısına geçer ve yeni numara ilk girişte etkinleşsin diye
+    /// Invited'a döner. Owner ve devre dışı üyelik taşınmaz.
+    /// </summary>
+    public Result MoveTo(Guid userId)
+    {
+        if (!CanMove)
+        {
+            return Error.Conflict(ErrorCodes.InvalidStateTransition);
+        }
+
+        UserId = userId;
+        Status = MembershipStatus.Invited;
+        ActivatedUtc = null;
+        return Result.Success();
+    }
+
     /// <summary>Personel aynı numarayla ilk girişte Active olur (ADR-0007, kabul kriteri 10).</summary>
     public Result Activate(Instant now)
     {

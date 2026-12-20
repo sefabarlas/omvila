@@ -135,6 +135,96 @@ public sealed class StaffTests(PostgresFixture db) : IAsyncLifetime
         (await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{_ownerStaffId}", new { isActive = false }, _token, owner.ETag)).Status.ShouldBe(409);
     }
 
+    // T-182: telefon değişince üyelik yeni numaraya taşınır, eski numara giriş yapamaz, oturumları kapanır.
+    [Fact]
+    public async Task Patch_PhoneChange_MovesMembership_RevokesOldSessions_InvitesNewNumber()
+    {
+        const string yeni = "+905382741906";
+        var created = await CreateAsync(new { fullName = "Deniz Kara", phone = Deniz, role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } });
+        var id = created.Body.GetProperty("id").GetString();
+        (await _api.SignInAsync(Deniz)).Body.GetProperty("result").GetString().ShouldBe("SignedIn");
+        var current = await _api.GetAsync($"/api/v1/manage/staff/{id}", _token);
+        current.Body.GetProperty("phone").GetString().ShouldBe(Deniz, "staff.manage tam numarayı görür");
+
+        var changed = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}",
+            new { fullName = "Deniz Kara Yıldız", phone = "0538 274 19 06", sendInvite = true }, _token, current.ETag);
+
+        changed.Status.ShouldBe(200, changed.Body.ToString());
+        changed.Body.GetProperty("fullName").GetString().ShouldBe("Deniz Kara Yıldız");
+        changed.Body.GetProperty("phone").GetString().ShouldBe(yeni);
+        changed.Body.GetProperty("phoneMasked").GetString().ShouldBe("0538 *** ** 06");
+        changed.Body.GetProperty("membershipStatus").GetString().ShouldBe("Invited", "yeni numara henüz giriş yapmadı");
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'staff.invite' AND recipient_phone = '{yeni}'"))
+            .ShouldBe(1);
+        (await _api.ScalarAsync<long>(
+            $"SELECT count(*) FROM identity.refresh_tokens t JOIN identity.users u ON u.id = t.user_id WHERE u.phone_e164 = '{Deniz}' AND t.revoked_utc IS NULL AND t.used_utc IS NULL"))
+            .ShouldBe(0, "eski numaranın salon oturumları kapanır");
+        (await _api.SignInAsync(Deniz)).Body.GetProperty("result").GetString().ShouldBe("SignupRequired", "eski numara artık giriş yapamaz");
+
+        var login = await _api.SignInAsync(yeni);
+        login.Body.GetProperty("result").GetString().ShouldBe("SignedIn");
+        (await _api.GetAsync("/api/v1/manage/session", login.Body.GetProperty("accessToken").GetString()!)).Body
+            .GetProperty("membership").GetProperty("staffId").GetString().ShouldBe(id);
+    }
+
+    [Fact]
+    public async Task Patch_PhoneAddedToStaffWithoutMembership_CreatesInvitation_WithoutSmsWhenNotWanted()
+    {
+        var created = await CreateAsync(new { fullName = "Mert Demir", role = "Staff", calendarColor = "#B4532A", branchIds = new[] { _merkez }, sendInvite = false });
+        var id = created.Body.GetProperty("id").GetString();
+
+        var changed = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}",
+            new { phone = "0538 274 19 05", sendInvite = false, role = "BranchManager" }, _token, created.ETag);
+
+        changed.Status.ShouldBe(200, changed.Body.ToString());
+        changed.Body.GetProperty("membershipStatus").GetString().ShouldBe("Invited");
+        changed.Body.GetProperty("role").GetString().ShouldBe("BranchManager");
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'staff.invite' AND recipient_phone = '{Deniz}'"))
+            .ShouldBe(0);
+        (await _api.SignInAsync(Deniz)).Body.GetProperty("result").GetString().ShouldBe("SignedIn");
+    }
+
+    [Fact]
+    public async Task Patch_Phone_OwnerTakenInvalidAndSame_AreRejectedOrIgnored()
+    {
+        var owner = await _api.GetAsync($"/api/v1/manage/staff/{_ownerStaffId}", _token);
+        var ownerChange = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{_ownerStaffId}", new { phone = "0538 274 19 09" }, _token, owner.ETag);
+        ownerChange.Status.ShouldBe(409);
+        ownerChange.Body.GetProperty("code").GetString().ShouldBe("invalid_state_transition");
+
+        var created = await CreateAsync(new { fullName = "Deniz Kara", phone = Deniz, role = "Staff", calendarColor = "#2F5D8A", branchIds = new[] { _merkez } });
+        var id = created.Body.GetProperty("id").GetString();
+        var taken = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}", new { phone = "0532 418 77 05" }, _token, created.ETag);
+        taken.Status.ShouldBe(409);
+        taken.Body.GetProperty("code").GetString().ShouldBe("phone_already_exists");
+
+        var invalid = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}", new { phone = "12" }, _token, created.ETag);
+        invalid.Status.ShouldBe(400);
+        invalid.Body.GetProperty("errors").TryGetProperty("phone", out _).ShouldBeTrue();
+        var cleared = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}", new { phone = (string?)null }, _token, created.ETag);
+        cleared.Status.ShouldBe(400, "telefon boşaltılamaz");
+
+        var same = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}", new { phone = "0538 274 19 05", sendInvite = true }, _token, created.ETag);
+        same.Status.ShouldBe(200);
+        (await _api.ScalarAsync<long>($"SELECT count(*) FROM notifications.notification_outbox WHERE event_code = 'staff.invite' AND recipient_phone = '{Deniz}'"))
+            .ShouldBe(1, "aynı numara yeniden davet göndermez");
+
+        var disabled = await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}", new { isActive = false }, _token, same.ETag);
+        (await _api.WriteAsync(HttpMethod.Patch, $"/api/v1/manage/staff/{id}", new { phone = "0538 274 19 07" }, _token, disabled.ETag)).Status
+            .ShouldBe(409, "pasif personelin telefonu değişmez");
+    }
+
+    [Fact]
+    public async Task GetStaff_FullPhone_OnlyWithStaffManage()
+    {
+        var staffToken = await _api.AddMemberAndSignInAsync(_token, Deniz, "Staff", _merkez);
+        var detail = await _api.GetAsync($"/api/v1/manage/staff/{_ownerStaffId}", staffToken);
+
+        detail.Status.ShouldBe(200);
+        (detail.Body.TryGetProperty("phone", out var phone) && phone.ValueKind != JsonValueKind.Null).ShouldBeFalse("tam numara yalnız staff.manage ile");
+        detail.Body.GetProperty("phoneMasked").GetString().ShouldBe("0532 *** ** 05");
+    }
+
     [Fact]
     public async Task BranchManager_AddsStaffOnlyInOwnBranch_AsStaffRole()
     {

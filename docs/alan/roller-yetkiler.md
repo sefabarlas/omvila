@@ -94,6 +94,8 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 | Fatura işlemleri, banka hareketi içe aktarma ve elle ekleme | `platform.billing.manage` | ✔ | — | ✔ |
 | Denetim kaydı görüntüleme | `platform.audit.view` | ✔ | ✔ | ✔ |
 | Denetim kaydı dışa aktarma | `platform.audit.export` | ✔ | — | — |
+| Uygulama sürüm kurallarını görme (T-183) | `platform.app-versions.view` | ✔ | ✔ | ✔ |
+| Uygulama sürüm kurallarını değiştirme (zorunlu güncelleme) | `platform.app-versions.manage` | ✔ | — | — |
 
 İzni olmayan rol ilgili uçtan `403 forbidden` alır; arayüz butonu kilitli gösterir (PMarkaDetay "Kontör ekle", "Planı değiştir"). Salt okunur abonelik platform işlemi değil, durum makinesinin sonucudur (`AdvanceSubscriptionStatuses`).
 

@@ -7,8 +7,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/app.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/app_update/app_update_controller.dart';
 import 'package:omvila_isletme/features/owner/data/subscription_repository.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
 import 'package:omvila_isletme/features/setup/data/share_images.dart';
@@ -174,12 +176,21 @@ class Harness {
   /// Kullanım koşulları (`TERMS_OF_USE_URL`); varsayılan yok.
   Uri? termsOfUseUrl;
 
+  /// `X-App-Platform` (T-183); varsayılan yok: başlık ve sürüm denetimi
+  /// gönderilmez, istek sayan testler etkilenmez.
+  DevicePlatform? appPlatform;
+
+  /// Yüklü sürüm.
+  String installedVersion = '1.0.0';
+
   /// Sözleşme örneğindeki an (Bugün `generatedUtc`).
   Clock clock = FixedClock.parse('2026-11-25T09:10:00Z');
 
   /// Sağlayıcı ezmeleri.
   List<Override> get overrides => [
     httpAdapterProvider.overrideWithValue(api),
+    appPlatformProvider.overrideWithValue(appPlatform),
+    installedVersionProvider.overrideWithValue(installedVersion),
     keyValueStoreProvider.overrideWithValue(store),
     pushServiceProvider.overrideWithValue(push),
     clockProvider.overrideWithValue(clock),

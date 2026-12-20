@@ -97,6 +97,8 @@ enum ErrorCode {
   noEligibleAppointment(r'no_eligible_appointment'),
   @JsonValue(r'customer_sms_unavailable')
   customerSmsUnavailable(r'customer_sms_unavailable'),
+  @JsonValue(r'app_update_required')
+  appUpdateRequired(r'app_update_required'),
   @JsonValue(r'unknown_default_open_api')
   unknownDefaultOpenApi(r'unknown_default_open_api');
 

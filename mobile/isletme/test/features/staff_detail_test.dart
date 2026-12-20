@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:omvila_isletme/shared/ui.dart';
+import 'package:omvila_ui/omvila_ui.dart';
 
 import '../helpers/fake_api.dart';
+import '../helpers/fixtures.dart';
 import '../helpers/open_tab.dart';
 import '../helpers/screen_fixtures.dart';
 import 'today_screen_test.dart' show tapCentered;
@@ -13,7 +16,10 @@ import 'today_screen_test.dart' show tapCentered;
 // etmez, kaydetmeden önce kişinin açık randevuları sayılır (iptal sayılmaz,
 // bir randevunun kalemleri tek sayılır, saatli izinde yalnız örtüşenler);
 // kişinin saatleri If-Match ile saatlerin sürümünü taşır; hizmetler
-// kaydedilirken hizmete özel prim korunur.
+// kaydedilirken hizmete özel prim korunur. #489 (PersonelBilgi, T-182):
+// ad, telefon ve takvim rengi düzenlenir; telefon değişince uyarı çıkar,
+// davet SMS'i yalnız SMS açıkken seçilir; sahibin telefonu değişmez; prim
+// hizmet ve paket satışı için ayrı kaydedilir.
 void main() {
   const staffPath = '/api/v1/manage/staff';
   final mertPath = '$staffPath/${teamIds.mert}';
@@ -22,10 +28,12 @@ void main() {
   Future<Harness> open(
     WidgetTester tester, {
     Map<String, Object?>? detail,
+    Map<String, Object?>? session,
   }) async {
     final h = await openTab(
       tester,
       'Menü',
+      session: session,
       setup: (api) => api
         ..reply('GET', '/api/v1/manage/me/commission-summary', {
           'code': 'not_found',
@@ -142,6 +150,138 @@ void main() {
     expect(find.text('Unvan'), findsOneWidget);
     expect(find.text('Rol'), findsNothing);
     expect(find.text('Personeli pasifleştir'), findsNothing);
+  });
+
+  group('kişi bilgileri', () {
+    const phone = '+905382741905';
+
+    Future<void> openInfo(WidgetTester tester) async {
+      await tap(tester, find.text('Kişi bilgileri'));
+      expect(find.text('Kişi bilgileri · Mert Demir'), findsOneWidget);
+    }
+
+    Finder field(String label) => find.descendant(
+      of: find.ancestor(
+        of: find.text(label),
+        matching: find.byType(LabeledField),
+      ),
+      matching: find.byType(TextField),
+    );
+
+    testWidgets('telefon değişince uyarı ve davet; If-Match ile gövde', (
+      tester,
+    ) async {
+      final h = await open(
+        tester,
+        detail: mertDetailJson(phone: phone),
+        session: smsOn(ownerSessionJson),
+      );
+      expect(find.text('Berber · Personel · 0538 274 19 05'), findsOneWidget);
+      h.api.reply('PATCH', mertPath, mertDetailJson(phone: phone));
+      await openInfo(tester);
+      expect(find.text('Telefon değişiyor'), findsNothing);
+      await tester.enterText(field('Ad soyad'), 'Mert Demirci');
+      await tester.enterText(field('Cep telefonu'), '0538 274 19 06');
+      await tester.pumpAndSettle();
+      expect(find.text('Telefon değişiyor'), findsOneWidget);
+      expect(
+        find.text(
+          '0538 274 19 05 artık giriş yapamaz, açık oturumları kapanır. '
+          'Mert Demir yeni numarayla giriş yaptığında hesabı açılır.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.bySemanticsLabel('Renk 3'));
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      expect(patchBody(h), {
+        'fullName': 'Mert Demirci',
+        'calendarColor': omvilaPersonelRenkleri[2],
+        'displayName': null,
+        'title': 'Berber',
+        'bio': null,
+        'phone': '+905382741906',
+        'sendInvite': true,
+      });
+      expect(h.api.to('PATCH', mertPath).single.header('If-Match'), 'W/"s9"');
+      expect(
+        find.text("Kişi bilgileri kaydedildi. Davet SMS'i sıraya alındı."),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('SMS kapalı: davet seçeneği yok; telefon aynıysa gitmez', (
+      tester,
+    ) async {
+      final h = await open(tester, detail: mertDetailJson(phone: phone));
+      h.api.reply('PATCH', mertPath, mertDetailJson(phone: phone));
+      await openInfo(tester);
+      await tester.enterText(field('Cep telefonu'), '0538 274 19 06');
+      await tester.pumpAndSettle();
+      expect(find.text('Telefon değişiyor'), findsOneWidget);
+      expect(find.text("Davet SMS'i gönder"), findsNothing);
+      await tester.enterText(field('Cep telefonu'), '0538 274 19 05');
+      await tester.pumpAndSettle();
+      expect(find.text('Telefon değişiyor'), findsNothing);
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      expect(patchBody(h).containsKey('phone'), isFalse);
+      expect(find.text('Kişi bilgileri kaydedildi'), findsOneWidget);
+    });
+
+    testWidgets('numara kayıtlı veya geçersiz: alanda hata, sayfa açık', (
+      tester,
+    ) async {
+      final h = await open(tester, detail: mertDetailJson(phone: phone));
+      h.api.reply('PATCH', mertPath, {
+        'code': 'phone_already_exists',
+      }, status: 409);
+      await openInfo(tester);
+      await tester.enterText(field('Cep telefonu'), '0212 123 45 67');
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Cep telefonu 10 haneli olmalı: 0538 274 19 05'),
+        findsOneWidget,
+      );
+      expect(h.api.to('PATCH', mertPath), isEmpty);
+      await tester.enterText(field('Cep telefonu'), '');
+      await tester.pumpAndSettle();
+      expect(find.text('Cep telefonunu girin.'), findsOneWidget);
+      await tester.enterText(field('Cep telefonu'), '0532 418 77 05');
+      await tester.tap(find.text('Kaydet'));
+      await tester.pumpAndSettle();
+      expect(find.text('Bu numara zaten kayıtlı.'), findsOneWidget);
+      expect(find.text('Kişi bilgileri · Mert Demir'), findsOneWidget);
+    });
+
+    testWidgets('sahibin telefonu değişmez', (tester) async {
+      await open(
+        tester,
+        detail: mertDetailJson(role: 'Owner', phone: phone),
+      );
+      await openInfo(tester);
+      expect(tester.widget<TextField>(field('Cep telefonu')).enabled, isFalse);
+      expect(
+        find.text('İşletme sahibinin numarası buradan değişmez.'),
+        findsOneWidget,
+      );
+    });
+  });
+
+  testWidgets('prim: hizmet ve paket satışı ayrı kaydedilir', (tester) async {
+    final h = await open(tester);
+    h.api.reply('PATCH', mertPath, mertDetailJson());
+    expect(find.text('%22 · %10'), findsOneWidget);
+    await tap(tester, find.text('%22 · %10'));
+    expect(find.text('Prim · Mert Demir'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, '25');
+    await tester.enterText(find.byType(TextField).last, '12,5');
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+    expect(patchBody(h)['serviceCommissionPercent'], 25);
+    expect(patchBody(h)['saleCommissionPercent'], 12.5);
+    expect(find.text('Prim kaydedildi'), findsOneWidget);
   });
 
   testWidgets('412: güncel kayıt yeniden okunur', (tester) async {

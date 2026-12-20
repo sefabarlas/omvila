@@ -115,6 +115,7 @@ export interface FakeApiOptions {
   saveError?:
     | 'concurrency_conflict'
     | 'slug_unavailable'
+    | 'phone_already_exists'
     | 'validation_failed:phone'
     | 'validation_failed:iban'
     | 'validation_failed:photo'
@@ -274,6 +275,7 @@ export function staffDetail(person: (typeof staffFixture)[number]) {
   return {
     ...person,
     phoneMasked: '0532 *** ** 05',
+    phone: isDefne ? '+905324187705' : person.fullName === 'Mert Demir' ? '+905382741905' : null,
     bio: null,
     serviceCommissionPercent: isDefne ? 24 : 20,
     saleCommissionPercent: 10,
@@ -656,6 +658,8 @@ export function fakeFetch({
           return json(409, { code: 'slug_unavailable' });
         case 'validation_failed:phone':
           return json(400, { code: 'validation_failed', errors: { phone: ['invalid_format'] } });
+        case 'phone_already_exists':
+          return json(409, { code: 'phone_already_exists' });
         case 'validation_failed:iban':
           return json(400, { code: 'validation_failed', errors: { iban: ['invalid_format'] } });
         default:
@@ -808,6 +812,19 @@ export function fakeFetch({
       const rest = staffMatch[2] ?? '';
       if (rest === '' && request.method === 'GET') {
         return json(200, staffDetail(person));
+      }
+
+      if (rest === '' && request.method === 'PATCH') {
+        const patch = await body();
+        return (
+          saveFailure() ??
+          json(200, {
+            ...staffDetail(person),
+            ...patch,
+            ...(patch.phone ? { membershipStatus: 'Invited' } : {}),
+            version: '8',
+          })
+        );
       }
 
       if (rest === '/photo') {

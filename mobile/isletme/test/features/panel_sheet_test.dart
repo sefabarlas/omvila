@@ -31,7 +31,8 @@ void main() {
     });
     expect(find.text('Google Takvim bağlantısı'), findsNothing);
     expect(find.text('Müşteri birleştirme'), findsOneWidget);
-    expect(find.text('Şube ekleme'), findsOneWidget);
+    // Şube ekleme uygulamada (#492).
+    expect(find.text('Şube ekleme'), findsNothing);
   });
 
   testWidgets('sağlayıcı açık: satır var', (tester) async {

@@ -28,4 +28,13 @@ public interface IStaffMemberships
     /// <param name="change">Değişiklik (boş alan değişmez).</param>
     /// <param name="ct">İptal belirteci.</param>
     Task UpdateAsync(Guid brandId, Guid staffId, MembershipChange change, CancellationToken ct);
+
+    /// <summary>
+    /// Var olan üyeliği yeni numaranın kullanıcısına taşır (T-182): durum Invited olur, eski kullanıcının bu üyelikle açtığı
+    /// salon oturumları kapanır, istenirse davet SMS'i gider. Numara aynıysa bir şey yapmaz. Üyelik yoksa, Owner'sa veya
+    /// devre dışıysa 409 invalid_state_transition; numaranın başka üyeliği varsa 409 phone_already_exists.
+    /// </summary>
+    /// <param name="change">Değişiklik.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<Result<MembershipInfo>> ChangePhoneAsync(StaffPhoneChange change, CancellationToken ct);
 }

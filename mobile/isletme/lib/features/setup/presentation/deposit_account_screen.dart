@@ -138,6 +138,7 @@ class _DepositFormState extends ConsumerState<_DepositForm> {
   );
   late final _bank = TextEditingController(text: _account.bankName ?? '');
   late final _iban = TextEditingController(text: _account.ibanMasked ?? '');
+  late final _ibanFocus = FocusNode()..addListener(_ibanFocusChanged);
   late final _prefix = TextEditingController(text: _account.transferCodePrefix);
   late int _window = int.parse(_account.transferWindowMinutes.value);
   late BrandSettingsDepositPolicyEnum _policy = _settings.depositPolicy;
@@ -150,8 +151,25 @@ class _DepositFormState extends ConsumerState<_DepositForm> {
     _holder.dispose();
     _bank.dispose();
     _iban.dispose();
+    _ibanFocus.dispose();
     _prefix.dispose();
     super.dispose();
+  }
+
+  /// Maskeli kayıtlı IBAN dokununca boşalır ki yeni IBAN yazılıp
+  /// yapıştırılabilsin; boş bırakılıp çıkılınca maskeli değer geri gelir
+  /// (boş IBAN kayıtlı olanı korur).
+  void _ibanFocusChanged() {
+    final masked = _account.ibanMasked;
+    if (masked == null) {
+      return;
+    }
+
+    if (_ibanFocus.hasFocus && _iban.text == masked) {
+      setState(_iban.clear);
+    } else if (!_ibanFocus.hasFocus && _iban.text.trim().isEmpty) {
+      setState(() => _iban.text = masked);
+    }
   }
 
   Future<void> _save() async {
@@ -383,23 +401,13 @@ class _DepositFormState extends ConsumerState<_DepositForm> {
               label: 'IBAN',
               child: TextField(
                 controller: _iban,
-                maxLength: 40,
+                focusNode: _ibanFocus,
                 autocorrect: false,
                 enableSuggestions: false,
                 textCapitalization: TextCapitalization.characters,
-                onTap: () {
-                  // Maskeli değer duruyorsa yazılan yeni IBAN onun yerine
-                  // geçsin.
-                  if (_iban.text == _account.ibanMasked) {
-                    _iban.selection = TextSelection(
-                      baseOffset: 0,
-                      extentOffset: _iban.text.length,
-                    );
-                  }
-                },
+                inputFormatters: [IbanInputFormatter()],
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  counterText: '',
                   hintText: 'TR00 0000 0000 0000 0000 0000 00',
                   helperText: _account.configured
                       ? 'Kayıtlı IBAN maskeli görünür; değiştirmek için '
@@ -519,4 +527,55 @@ class _UpperCase extends TextInputFormatter {
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) => newValue.copyWith(text: newValue.text.toUpperCase());
+}
+
+/// IBAN alanı: yazılanı ve yapıştırılanı temizler ("IBAN:" öneki, bölünmez
+/// boşluk, görünmez işaretler), büyük harfe çevirir, 26 karaktere keser ve
+/// dörtlü gruplar. İmleç yazılan karakterin ardında kalır.
+class IbanInputFormatter extends TextInputFormatter {
+  static final _alnum = RegExp('[A-Z0-9]');
+
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final text = newValue.text;
+    final end = newValue.selection.end.clamp(0, text.length);
+    var chars = _clean(text);
+    var before = _clean(text.substring(0, end)).length;
+
+    // Grup boşluğunu silen geri tuşu, boşluktan önceki karakteri siler.
+    if (text.length < oldValue.text.length &&
+        chars == _clean(oldValue.text) &&
+        before > 0) {
+      chars = chars.substring(0, before - 1) + chars.substring(before);
+      before--;
+    }
+
+    // "IBAN TR29…" gibi önekli yapıştırmada IBAN, TR ve rakamla başlar.
+    final start = chars.indexOf(RegExp(r'TR\d'));
+    if (start > 0) {
+      chars = chars.substring(start);
+      before = (before - start).clamp(0, chars.length);
+    }
+
+    if (chars.length > 26) {
+      chars = chars.substring(0, 26);
+    }
+
+    before = before.clamp(0, chars.length);
+    final formatted = chars.replaceAllMapped(
+      RegExp('(.{4})(?=.)'),
+      (m) => '${m.group(1)} ',
+    );
+    final offset = before == 0 ? 0 : before + (before - 1) ~/ 4;
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: offset),
+    );
+  }
+
+  static String _clean(String s) =>
+      s.toUpperCase().split('').where(_alnum.hasMatch).join();
 }

@@ -44,6 +44,16 @@ public sealed class ResultTests
     }
 
     [Fact]
+    public void UpgradeRequired_IsAppUpdateRequired_WithMeta()
+    {
+        var error = Error.UpgradeRequired(new Dictionary<string, object?>(StringComparer.Ordinal) { ["minimumVersion"] = "1.1.0" });
+
+        error.Code.ShouldBe(ErrorCodes.AppUpdateRequired);
+        error.Kind.ShouldBe(ErrorKind.UpgradeRequired);
+        error.Meta["minimumVersion"].ShouldBe("1.1.0");
+    }
+
+    [Fact]
     public void Error_WithCodeOutsideContract_ThrowsDomainException() =>
         Should.Throw<DomainException>(() => Error.Conflict("made_up_code"));
 }

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/app_update/app_update_controller.dart';
+import 'package:omvila_isletme/features/app_update/app_update_view.dart';
 import 'package:omvila_isletme/features/appointments/data/appointment_repository.dart';
 import 'package:omvila_isletme/features/appointments/presentation/actions_sheet.dart';
 import 'package:omvila_isletme/features/appointments/presentation/appointment_detail_screen.dart';
@@ -127,6 +129,45 @@ void main() {
     fileName: 'bugun',
     overrides: todayOverrides(todayJson()),
     builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
+  );
+
+  // T-183: MainGuncellemeVar ve GuncellemeZorunlu (iOS metni, tasarım gibi).
+  screenGoldenTest(
+    'Bugün: yeni sürüm şeridi',
+    fileName: 'bugun_guncelleme_var',
+    overrides: [
+      ...todayOverrides(todayJson()),
+      appUpdateProvider.overrideWith(
+        () => FixedAppUpdate(
+          const AppUpdateState(
+            installed: '1.0.0',
+            need: UpdateNeed.recommended,
+            minimum: '1.0.0',
+            recommended: '1.1.0',
+          ),
+        ),
+      ),
+    ],
+    builder: (_) => const AppShell(location: '/bugun', child: TodayScreen()),
+  );
+
+  screenGoldenTest(
+    'Güncelleme zorunlu',
+    fileName: 'guncelleme_zorunlu',
+    overrides: [
+      appPlatformProvider.overrideWithValue(DevicePlatform.iOS),
+      appUpdateProvider.overrideWith(
+        () => FixedAppUpdate(
+          const AppUpdateState(
+            installed: '1.0.0',
+            need: UpdateNeed.required,
+            minimum: '1.1.0',
+            recommended: '1.1.0',
+          ),
+        ),
+      ),
+    ],
+    builder: (_) => const AppUpdateBoundary(child: SizedBox.shrink()),
   );
 
   screenGoldenTest(
@@ -535,6 +576,33 @@ void main() {
   );
 
   screenGoldenTest(
+    'Listeye ekle · yeni müşteri',
+    fileName: 'bekleme_ekle_yeni',
+    overrides: [
+      ...base(),
+      servicesProvider.overrideWith(
+        (ref, id) => [
+          for (final s in servicesJson()['items']! as List<Object?>)
+            Service.fromJson(s! as Map<String, dynamic>),
+        ],
+      ),
+      staffProvider.overrideWith(
+        (ref, id) => [
+          for (final s in staffJson()['items']! as List<Object?>)
+            StaffSummary.fromJson(s! as Map<String, dynamic>),
+        ],
+      ),
+    ],
+    builder: (context) => sheet(
+      context,
+      const WaitlistAddSheet(
+        branchId: branchId,
+        draft: (fullName: 'Seda Aksoy', phone: '0532 901 44 18'),
+      ),
+    ),
+  );
+
+  screenGoldenTest(
     'Saat öner',
     fileName: 'bekleme_saat_oner',
     overrides: base(),
@@ -689,4 +757,19 @@ void main() {
     ],
     builder: (_) => const NewAppointmentScreen(initialDate: '2026-11-26'),
   );
+}
+
+/// Sabit sürüm durumu; denetim yapmaz.
+class FixedAppUpdate extends AppUpdateController {
+  /// [fixed] durumu.
+  new(this.fixed);
+
+  /// Durum.
+  final AppUpdateState fixed;
+
+  @override
+  AppUpdateState build() => fixed;
+
+  @override
+  Future<void> check() async {}
 }

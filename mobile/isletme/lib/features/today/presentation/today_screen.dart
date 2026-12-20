@@ -6,7 +6,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/app/providers.dart';
+import 'package:omvila_isletme/features/app_update/app_update_view.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/branches/presentation/branch_picker_sheet.dart';
 import 'package:omvila_isletme/features/push/data/push_prompt_controller.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
@@ -78,6 +80,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final today = ref.watch(todayProvider);
     final showBanner = ref.watch(pushPromptProvider).value?.showBanner ?? false;
     final canCreate = session?.can('appointment.create') ?? false;
+    final multiBranch = (session?.branches.length ?? 0) > 1;
     // Salt okunur abonelik (MainSaltOkunur): şerit, "+ Randevu" pasif.
     final readOnly =
         session?.subscription.status == SubscriptionBannerStatusEnum.readOnly;
@@ -132,6 +135,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           children: [
             TodayHeader(
               subtitle: snapshot == null ? null : todayHeader(snapshot.today),
+              onBranchTap: multiBranch ? () => showBranchPicker(context) : null,
               onNewAppointment: canCreate
                   ? () => context.push(Routes.newAppointment)
                   : null,
@@ -142,6 +146,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
               const ReadOnlyBanner(),
               const SizedBox(height: OmvilaBosluk.bosluk3),
             ],
+            const AppUpdateBanner(),
             if (showBanner) ...[
               NotificationsOffBanner(
                 canApprove: session?.can('appointment.approve') ?? false,

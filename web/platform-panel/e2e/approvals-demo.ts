@@ -498,3 +498,38 @@ export async function captureMatch(
     );
   });
 }
+
+/** platform-paneli/PSurumler ve PSurumDuzenle (T-183): tasarımdaki dört satır ve OMVILA İşletme iOS etkisi. */
+export async function appVersionsDemo(page: Page) {
+  await fixedScreenClock(page);
+  const row = (
+    app: 'Customer' | 'Business',
+    platform: 'iOS' | 'Android',
+    recommendedVersion: string,
+    devicesBelowRecommended: number,
+    updatedAtUtc: string,
+  ) => ({
+    app,
+    platform,
+    minimumVersion: '1.0.0',
+    recommendedVersion,
+    devicesBelowRecommended,
+    updatedAtUtc,
+    updatedByName: 'Ayşe Demir',
+    version: 'W/"13"',
+  });
+  await respond(page, '/app-version-policies', {
+    deviceWindowDays: 30,
+    items: [
+      row('Customer', 'iOS', '1.0.0', 0, '2026-12-18T11:20:00Z'),
+      row('Customer', 'Android', '1.0.0', 0, '2026-12-18T11:20:00Z'),
+      row('Business', 'iOS', '1.1.0', 37, '2026-12-19T07:05:00Z'),
+      row('Business', 'Android', '1.1.0', 22, '2026-12-19T07:05:00Z'),
+    ],
+  });
+  await respond(page, '/app-version-policies/Business/iOS/impact?**', {
+    minimumVersion: '1.1.0',
+    devicesBelow: 37,
+    deviceWindowDays: 30,
+  });
+}

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,6 +13,7 @@ using Omvila.Modules.Platform.Features.AdminAudit;
 using Omvila.Modules.Platform.Features.AdminBrands;
 using Omvila.Modules.Platform.Features.AdminFinance;
 using Omvila.Modules.Platform.Features.AdminPlans;
+using Omvila.Modules.Platform.Features.AppVersions;
 using Omvila.Modules.Platform.Features.LaunchNotifications;
 using Omvila.Modules.Platform.Features.ManageSubscription;
 using Omvila.Modules.Platform.Features.PaymentNotices;
@@ -76,10 +78,13 @@ public static class PlatformModule
         services.AddBrandDataEraser<PlatformDbContext>();
         // "Yakında yayında" sayfasının açılış duyurusu kaydı (T-153).
         services.AddLaunchNotificationRateLimiting();
+        // Mobil sürüm kuralı ve 426 denetimi (T-183).
+        services.AddScoped<AppVersionPolicyBook>();
+        services.AddSingleton<AppVersionGateCache>();
         return services;
     }
 
-    /// <summary>Platform uçlarını eşler (admin-overview, admin-brands, admin-approvals, admin-finance, admin-audit, admin-plans, manage-subscription, public-launch).</summary>
+    /// <summary>Platform uçlarını eşler (admin-overview, admin-brands, admin-approvals, admin-finance, admin-audit, admin-plans, admin-app-versions, manage-subscription, public-launch, public-app).</summary>
     public static IEndpointRouteBuilder MapPlatformEndpoints(this IEndpointRouteBuilder app)
     {
         AdminBrandEndpoints.Map(app);
@@ -90,6 +95,13 @@ public static class PlatformModule
         ManageSubscriptionEndpoints.Map(app);
         Features.BrandClosure.BrandClosureEndpoints.Map(app);
         LaunchNotificationEndpoints.Map(app);
+        AppVersionEndpoints.Map(app);
         return app;
     }
+
+    /// <summary>
+    /// Mobil sürüm denetimi (426 app_update_required; T-183). UseOmvilaDbSession'dan sonra çağrılır: kuralları açık oturumdan okur.
+    /// </summary>
+    public static IApplicationBuilder UseAppVersionGate(this IApplicationBuilder app) =>
+        app.UseMiddleware<AppVersionGateMiddleware>();
 }

@@ -273,6 +273,32 @@
   grid-column: 1 / -1;
 }
 
+/* Personeli düzenle: telefon değişikliği uyarısı ve pasifleştirme bölümü (PersonelDuzenle). */
+.phoneNotice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  padding: var(--bosluk-3) var(--bosluk-4);
+  border-radius: var(--kose-md);
+  background: var(--zemin);
+}
+
+.phoneNotice p {
+  margin: 0;
+}
+
+.dangerZone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-2);
+  padding-top: var(--bosluk-4);
+  border-top: 1px solid var(--cizgi);
+}
+
+.dangerZone p {
+  margin: 0;
+}
+
 .group {
   display: flex;
   flex-direction: column;
@@ -441,4 +467,15 @@
   .googleText {
     flex-basis: 220px;
   }
+}
+
+/* Seçili kartın sağ altında "Düzenle" (#489; salon-paneli/Personel); rozetler altına girmez. */
+.editButton {
+  position: absolute;
+  right: var(--bosluk-4);
+  bottom: var(--bosluk-4);
+}
+
+.cardItem:has(.editButton) .badges {
+  padding-inline-end: var(--bosluk-20);
 }

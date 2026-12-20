@@ -1,4 +1,8 @@
 import 'package:omvila_api/src/model/account_deletion_confirm.dart';
+import 'package:omvila_api/src/model/admin_app_version_impact.dart';
+import 'package:omvila_api/src/model/admin_app_version_policy.dart';
+import 'package:omvila_api/src/model/admin_app_version_policy_list.dart';
+import 'package:omvila_api/src/model/admin_app_version_policy_update.dart';
 import 'package:omvila_api/src/model/admin_approval_queue.dart';
 import 'package:omvila_api/src/model/admin_approval_queue_item.dart';
 import 'package:omvila_api/src/model/admin_approval_queue_item_payment_notice.dart';
@@ -54,6 +58,7 @@ import 'package:omvila_api/src/model/admin_subscription_list_item.dart';
 import 'package:omvila_api/src/model/admin_subscription_list_item_next_step.dart';
 import 'package:omvila_api/src/model/admin_subscription_page.dart';
 import 'package:omvila_api/src/model/admin_subscription_page_counts.dart';
+import 'package:omvila_api/src/model/app_version_policy.dart';
 import 'package:omvila_api/src/model/appointment_created.dart';
 import 'package:omvila_api/src/model/appointment_detail.dart';
 import 'package:omvila_api/src/model/appointment_detail_cancellation.dart';
@@ -435,6 +440,14 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return (value is double ? value : double.parse('$value')) as ReturnType;
         case 'AccountDeletionConfirm':
           return AccountDeletionConfirm.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminAppVersionImpact':
+          return AdminAppVersionImpact.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminAppVersionPolicy':
+          return AdminAppVersionPolicy.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminAppVersionPolicyList':
+          return AdminAppVersionPolicyList.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminAppVersionPolicyUpdate':
+          return AdminAppVersionPolicyUpdate.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminApprovalQueue':
           return AdminApprovalQueue.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminApprovalQueueItem':
@@ -548,6 +561,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminSubscriptionPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminSubscriptionPageCounts':
           return AdminSubscriptionPageCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AppVersionPolicy':
+          return AppVersionPolicy.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppointmentChannel':
           
           
@@ -1011,6 +1026,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           
         case 'MessageChannels':
           return MessageChannels.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'MobileApp':
+          
+          
         case 'Money':
           return Money.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'MyCommissionEntry':
