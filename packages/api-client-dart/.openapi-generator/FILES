@@ -231,6 +231,7 @@ lib/src/model/gift_voucher_summary.dart
 lib/src/model/google_calendar_callback_request.dart
 lib/src/model/google_calendar_connect_url.dart
 lib/src/model/google_calendar_connection.dart
+lib/src/model/hint_key.dart
 lib/src/model/in_app_notification.dart
 lib/src/model/in_app_notification_page.dart
 lib/src/model/industry_code.dart

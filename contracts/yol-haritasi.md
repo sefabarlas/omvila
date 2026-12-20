@@ -27,3 +27,6 @@ Sözleşmede (T-153): `publicCreateLaunchNotification` (`POST /public/launch-not
 
 ## Zorunlu uygulama güncellemesi (T-183)
 Sözleşmede: `publicGetAppVersionPolicy` (`GET /public/app-version-policies/{app}/{platform}`; giriş istemez), `adminListAppVersionPolicies` (`GET /admin/app-version-policies`), `adminUpdateAppVersionPolicy` (`PUT /admin/app-version-policies/{app}/{platform}`, If-Match; ilk düzenlemede W/"0"), `adminGetAppVersionImpact` (`GET /admin/app-version-policies/{app}/{platform}/impact?minimumVersion=`). Hata kodu `app_update_required` (426); istek başlıkları `X-App-Version`, `X-App-Platform` (api-kurallari.md § Mobil sürüm denetimi).
+
+## İlk giriş ipuçları (T-184)
+Sözleşmede: `manageMarkHintSeen` (`PUT /manage/me/hints/{hint}`; 204, tekrar çağrı aynı sonucu verir), `ManageSession.user.seenHints` (kapatılan ipuçları, `HintKey`). İpucu kartı işletme uygulamasındadır (TakvimIpucu, KaporaOnayIpucu, OdemeAlIpucu, SiraIpucu, BeklemeIpucu); kayıt kullanıcıya bağlıdır, markadan bağımsızdır.

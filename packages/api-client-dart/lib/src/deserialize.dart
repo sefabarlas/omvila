@@ -821,6 +821,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return GoogleCalendarConnectUrl.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'GoogleCalendarConnection':
           return GoogleCalendarConnection.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'HintKey':
+          
+          
         case 'InAppNotification':
           return InAppNotification.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'InAppNotificationPage':
