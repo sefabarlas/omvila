@@ -1,5 +1,7 @@
 import type { components } from '@omvila/api-client-ts';
 import type { AdminPermission, AdminSession } from '@/app/api';
+import { appVersionRoute } from './fake-app-versions';
+import type { AppVersionFakeOptions } from './fake-app-versions';
 import { platformRoute } from './fake-platform';
 import type { PlatformFakeOptions } from './fake-platform';
 
@@ -13,6 +15,7 @@ export const supportPermissions: AdminPermission[] = [
   'platform.sms-senders.decide',
   'platform.plans.view',
   'platform.audit.view',
+  'platform.app-versions.view',
 ];
 export const adminPermissions: AdminPermission[] = [
   ...supportPermissions,
@@ -21,6 +24,7 @@ export const adminPermissions: AdminPermission[] = [
   'platform.plans.manage',
   'platform.billing.manage',
   'platform.audit.export',
+  'platform.app-versions.manage',
 ];
 
 export const financePermissions: AdminPermission[] = [
@@ -30,6 +34,7 @@ export const financePermissions: AdminPermission[] = [
   'platform.plans.manage',
   'platform.billing.manage',
   'platform.audit.view',
+  'platform.app-versions.view',
 ];
 
 const rolePermissions: Record<AdminSession['role'], AdminPermission[]> = {
@@ -219,6 +224,8 @@ export interface FakeApiOptions {
   planError?: 'plan_limit_exceeded' | 'concurrency_conflict';
   /** Onay kuyruğu, bildirim, banka hareketleri, abonelik, denetim ve plan uçları (fake-platform.ts). */
   platform?: PlatformFakeOptions;
+  /** Sürüm kuralı uçları (fake-app-versions.ts). */
+  appVersions?: AppVersionFakeOptions;
 }
 
 function json(status: number, body: unknown): Response {
@@ -242,6 +249,7 @@ export function fakeFetch({
   paged = false,
   planError,
   platform = {},
+  appVersions = {},
 }: FakeApiOptions = {}) {
   return async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
@@ -355,7 +363,9 @@ export function fakeFetch({
         });
       default: {
         platform.brandsManage = session.permissions.includes('platform.brands.manage');
-        const handled = await platformRoute(key, url, request, platform);
+        const handled =
+          (await appVersionRoute(key, url, request, appVersions)) ??
+          (await platformRoute(key, url, request, platform));
         return handled ?? problem(404, 'not_found');
       }
     }
