@@ -125,8 +125,12 @@ public sealed partial class IsolationAndPermissionTests(PostgresFixture db) : IA
         (await SendAsync("GET", $"/api/v1/manage/branches/{_defneIds["branchId"]}", manager)).Status.ShouldBe(404, "kabul kriteri 13");
     }
 
-    // Markaya ait olmayan rota parametreleri (platform verisi; her marka aynı değeri kullanır).
-    private static readonly Dictionary<string, string> PlatformParameters = new(StringComparer.Ordinal) { ["industryCode"] = "hair_salon" };
+    // Markaya ait olmayan rota parametreleri (platform verisi; her marka aynı değeri kullanır). hint: kullanıcının ipucu adı (T-184).
+    private static readonly Dictionary<string, string> PlatformParameters = new(StringComparer.Ordinal)
+    {
+        ["industryCode"] = "hair_salon",
+        ["hint"] = "CalendarSwipe",
+    };
 
     private IEnumerable<(string Method, string Pattern)> ManageEndpoints() =>
         ManageEndpointsWithPermission().Select(e => (e.Method, e.Pattern)).Concat(RouteEndpoints()

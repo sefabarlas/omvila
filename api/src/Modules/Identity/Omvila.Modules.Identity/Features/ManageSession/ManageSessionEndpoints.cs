@@ -78,7 +78,7 @@ internal static class ManageSessionEndpoints
         var phone = PhoneNumber.TryParse(user.PhoneE164, out var parsed) ? parsed.Masked : string.Empty;
 
         return TypedResults.Ok(new ManageSessionResponse(
-            new SessionUser(user.Id, user.FullName ?? string.Empty, phone),
+            new SessionUser(user.Id, user.FullName ?? string.Empty, phone, user.SeenHints),
             new SessionBrand(tenant.BrandId, tenant.Name, tenant.Slug, tenant.LogoUrl, tenant.Status),
             new SessionMembership(membership.Role, allBranches ? [] : membership.BranchIds, membership.StaffId),
             permissions,
