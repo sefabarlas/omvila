@@ -692,6 +692,7 @@ Her yeni içerik tarihinden en az bir gün önce hazırlanır. Ürün videoları
 | `sablon-hizmetler` | Hikâye şablonu | "Hizmetlerimiz ve süreleri" (üstte "Randevudan önce"): dört satırda hizmet adı, kısa açıklama ve süre alanları boş, tutar yok; altta "Hizmeti seçin, saati bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (Saç kesimi, Kesim ve fön, Fön, Boya; süreler örnek) ve 3 sayfalık kullanım gönderisi; gönderide tek cümle: müşteri randevu bağlantısında hizmeti adı, süresi ve açıklamasıyla görüp seçer | 13 Şubat · taslak hazır |
 | `sablon-yorum` | Hikâye şablonu | "Sizden gelenler" (üstte "Müşterimiz ne dedi?"): beş boş yıldız, alıntı satırları boş, ad yerine baş harf ve hizmet adı; altta "Siz de randevunuzu bağlantıdan alın." ve bağlantı çıkartmasının yeri; köşede küçük OMVILA imzası. Doldurulmuş örnek (uydurma alıntı, "S. A.", Kesim ve fön) ve 3 sayfalık kullanım gönderisi: müşteriden izin alın, tam ad yazmayın. OMVILA'nın değerlendirme daveti anılmaz (yalnız push, müşteri uygulaması K4'e bağlı); puan ortalaması ve sayı yok | 20 Şubat · taslak hazır |
 | `sablon-once-sonra` | Hikâye şablonu | "Önce, sonra" (üstte "Salonumuzdan"): yan yana iki boş fotoğraf alanı (Önce / Sonra etiketli), hizmet adı alanı, sabit not "Müşterimizin izniyle paylaşıldı."; altta "Siz de randevunuzu bağlantıdan alın." ve bağlantı çıkartmasının yeri. Gönderi: izin al, aynı açı ve ışık, izin notunu silme; OMVILA cümlesi: aynı fotoğraf rezervasyon sayfasının galerisine | Taslak (3 sayfa + boş ve dolu hikâye) |
+| `sablon-bayram` | Hikâye şablonu | "Çalışma saatlerimiz" (üstte "Bayram"): dört boş gün satırı (gün adı ve saat ya da "Kapalı"); altta "Randevunuzu bağlantıdan şimdiden alın." ve bağlantı çıkartmasının yeri. Bayram tarihi yazılmaz. Gönderi: ekran görüntüsü, günü ve saati yaz, çıkartma; OMVILA cümlesi: aynı günler özel gün olarak girilir, kapalı günler online randevuya kapanır | Taslak (3 sayfa + boş ve dolu hikâye) |
 
 **yilbasi** (1 Ocak; reels `yilbasi.mp4`, hikâyede `02.png`; reels yerine görsel paylaşılırsa `01.png`)
 ```
@@ -741,7 +742,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 3 Mart Çarşamba | `erken-gelen` (taslak hazır) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
 | 4 Mart Perşembe | `soru-gelmeyen` (taslak hazır) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
 | 5 Mart Cuma | `sessiz-saat` (taslak hazır) | Ürün | Sessiz saate (22:00–08:00) denk gelen müşteri hatırlatması 08:00'e kayar; doğrulama kodu ve kapora mesajı beklemez (`QuietHoursLocal`, `ReminderPlanner`). İşletme bildirimi anılmaz (push, K4) |
-| 6 Mart Cumartesi | `sablon-bayram` (yeni) | Şablon | "Bayramda çalışma saatlerimiz": günler ve saatler boş |
+| 6 Mart Cumartesi | `sablon-bayram` (taslak hazır) | Şablon | "Bayramda çalışma saatlerimiz": günler ve saatler boş |
 | 7 Mart Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 
 ### Açıklamalar (açılış sonrası)
@@ -1397,6 +1398,15 @@ Emeğinizi yan yana gösterin. Çekmeden önce müşterinize sorun; isterse yüz
 OMVILA'da aynı fotoğrafı rezervasyon sayfanızın galerisine de ekleyin; müşteri randevu almadan önce görür. Şablon öne çıkanlarda "Şablon" adıyla duruyor.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #öncesonra #hikâyeşablonu #omvila
+```
+
+**sablon-bayram** (gönderi, 6 Mart)
+```
+Bayram saatleriniz tek hikâyede. Hikâyemizdeki boş şablonun ekran görüntüsünü alın; her satıra günü ve saati yazın, kapalı gün için "Kapalı" yazın. Alttaki alana bağlantı çıkartmasını koyun; müşteri sormadan bilir, randevusunu şimdiden alır. Arifeden birkaç gün önce bir kez daha paylaşın.
+
+OMVILA'da aynı günleri özel gün olarak girin; kapalı günler online randevuya kapanır. Şablon öne çıkanlarda "Şablon" adıyla duruyor.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #bayram #hikâyeşablonu #omvila
 ```
 
 **soru-veri**
