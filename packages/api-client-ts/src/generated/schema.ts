@@ -21363,7 +21363,8 @@ export interface operations {
                      *         "platform.payments.match",
                      *         "platform.sms-senders.decide",
                      *         "platform.plans.view",
-                     *         "platform.audit.view"
+                     *         "platform.audit.view",
+                     *         "platform.app-versions.view"
                      *       ],
                      *       "pendingApprovalCount": 7
                      *     }
