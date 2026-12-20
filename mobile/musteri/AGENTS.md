@@ -30,6 +30,7 @@ Riverpod kod üretimsiz kullanılır (T-106 (1)); "şimdi" yalnız `clockProvide
 - **Hesap silme:** yaklaşan randevular iptal edilir uyarısı, silinen/korunan veri listesi, SMS koduyla onay.
 - **Değerlendirme:** yalnız tamamlanan randevu, bir kez; puan, isteğe bağlı yorum, personel. Etiket yok.
 - **İptal:** neden zorunlu. Son süre geçmişse buton yerine "Salonu ara". Saat değişikliği ayrı son süre.
+- **Zorunlu güncelleme (T-182):** `lib/features/app_update/` (`appUpdateProvider`, `AppUpdateBoundary` uygulamanın `builder`'ında en düşük sürümün altında GuncellemeZorunlu çizer; Randevularım'daki `AppUpdateBanner` önerilen sürümün şeridi). Her Dio `appVersionInterceptorProvider` ile sürüm başlıklarını gönderir, 426 ekranı açar. Testte platform varsayılan yok (denetim yapılmaz); sürüm testleri `appPlatform` verir.
 
 ## Komutlar
 ```bash
