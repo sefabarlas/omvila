@@ -722,7 +722,7 @@ Her konu yazılmadan önce belgeden doğrulanır; doğrulanamayan soru-cevap ba�
 | 26 Şubat Cuma | `sayfa-galeri` (taslak hazır) | Ürün | Rezervasyon sayfası: galeri ve kapak rengi; müşteri salonu hizmet seçmeden önce görür (`RezervasyonSayfasi`, `Main`). Fotoğraf sayısı, müşteriye not ve değerlendirmeler anılmaz |
 | 27 Şubat Cumartesi | `sablon-once-sonra` (taslak hazır) | Şablon | Önce/sonra fotoğraf çerçevesi ve "izinle paylaşıldı" notu; `bilgi-fotograf-izni` ile bağlantılı |
 | 28 Şubat Pazar | — | Tanıdık an (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
-| 1 Mart Pazartesi | `bilgi-bayram` (yeni) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
+| 1 Mart Pazartesi | `bilgi-bayram` (taslak hazır) | Bilgi | Bayram öncesi yoğunluk: erken duyurmak, kapalı günü ve uzun günü girmek (`ozel-gun` ile bağlantılı) |
 | 2 Mart Salı | — | Ürün (ikinci) | Konu 24 Ocak istatistiğinden sonra seçilir |
 | 3 Mart Çarşamba | `erken-gelen` (yeni) | Tanıdık an | Müşteri 40 dakika erken gelir, koltuk dolu |
 | 4 Mart Perşembe | `soru-gelmeyen` (yeni) | Soru-cevap | "Hep gelmeyen müşteriye ne yapabilirim?" Riskli işaretlenir, kapora istenebilir (`gelmedi`, `kapora` ile aynı gerçekler) |
@@ -1118,6 +1118,7 @@ Kâğıt damga kartı kaybolur, OMVILA'daki kaybolmaz. Her tamamlanan randevuda 
 | 8 | `bilgi-hizmet-listesi` | Hizmet listeniz soruları sizin yerinize cevaplasın: adı müşterinin diliyle yazın, süreyi gerçek yazın (bekleyen hizmette aşamalar), neyin dahil olduğunu bir satırda söyleyin, fiyatı sabit ya da başlayan olarak gösterin, listeyi kısa tutun. Tutar ve fiyat örneği yok; süreler örnek (8 sayfa) | Taslak |
 | 9 | `bilgi-bos-saat` | Hafta içi boş saat boş kalmak zorunda değil: boşluğun desenini görün, hikâyenizde duyurun (`sablon-bos-saat`), isteyenleri bir listede tutun, düzenli müşteriye hafta içini önerin, uzun işleri sakin saate alın; örnek mesajlar. İndirim, kampanya ve tutar yok; haftalık desen örnek (8 sayfa) | Taslak |
 | 10 | `bilgi-fotograf-izni` | Fotoğrafı paylaşmadan önce sorun: "Saç sizin eseriniz, yüz müşterinin."; çekmeden önce sorun (örnek cümle), nerede paylaşacağınızı söyleyin (etiket için ayrıca sorun), yüz görünmeden de olur ("hayır"a ısrar yok), izni not edin ve vazgeçerse kaldırın. OMVILA yalnız 7. sayfada: galeriye yüklerken panelin hatırlatması, konum bilgisi silinir; OMVILA onay kaydı tutmaz. Hukuki görüş değil, yasa maddesi yok (8 sayfa) | Taslak |
+| 11 | `bilgi-bayram` | Bayram öncesi beş hazırlık: günleri kararlaştır (arife uzun gün, ilk iki gün kapalı, üçüncü gün kısa gün örneği), hikâyede erken duyur, düzenli müşteriyi ara, uzun işleri arifeden öne al, kapalı günü takvime de gir. Bayram tarihi yazılmaz. OMVILA cümlesi: çok günlü kapalı gün tek kayıt, online randevuya kapanır; arifede yalnız o günün saati | Taslak (8 sayfa) |
 
 **bilgi-kapora**
 ```
@@ -1270,6 +1271,15 @@ Saç sizin eseriniz, yüz müşterinin. Fotoğrafı paylaşmadan önce sorun: so
 Kaydedin; bir salon sahibi arkadaşınıza da gönderin.
 
 #kuaför #berber #güzelliksalonu #salonsahibi #fotoğraf #salonyönetimi #omvila
+```
+
+**bilgi-bayram** (1 Mart)
+```
+Bayramdan önceki günler her yıl dolar; günlerini erken söyleyen salon takvimini sakin doldurur. Hangi gün kapalı, arife uzun mu, kim çalışıyor: şimdi kararlaştırın, hikâyenizde tek paylaşımla duyurun. Düzenli müşterinizi yer kalmadan siz arayın, uzun işleri arifeden öne alın. Kapalı günü takvime de girin: OMVILA'da bayram günleri tek kayıtla kapalı gün olur, o günler online randevuya kapanır.
+
+Kaydedin; bir salon sahibi arkadaşınıza da gönderin.
+
+#kuaför #berber #güzelliksalonu #salonsahibi #bayram #salonyönetimi #omvila
 ```
 
 ### Soru-cevap
