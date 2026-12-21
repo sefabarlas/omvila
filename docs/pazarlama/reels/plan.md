@@ -591,7 +591,7 @@ Açılış 26 Aralık 2026 Cumartesi (A). 19 Aralık'a kadar lansman öncesi 1�
 | Gün | İçerik | Aynı gün |
 |---|---|---|
 | 20 Aralık Pazar | `hediye-ceki` (§ 0, 12) | Yılbaşına 11 gün kala. Hikâyede video ve "Haber al" bağlantı çıkartması |
-| 21 Aralık Pazartesi | `bilgi-kapora` (kaydırmalı, 8 sayfa) | Hikâyede 5. sayfa (mesaj şablonu) ve "Gönderiye bak" çıkartması |
+| 21 Aralık Pazartesi | `bilgi-kapora` (kaydırmalı, 8 sayfa) | Hikâyede gönderi kartı ("Hikâyene ekle") |
 | 22 Aralık Salı | `sadakat` (§ 0, 10) | Hikâyede video |
 | 23 Aralık Çarşamba | `cumartesi` (tanıdık an) | Cumartesi randevusu hafta içinde sorulur; hafta ortası buna uygun. Hikâyede video ve "Sizin en çok istenen saatiniz?" sorusu (soru çıkartması) |
 | 24 Aralık Perşembe | `urun-stok` (§ 0, 11) | Hikâyede video |
@@ -1135,7 +1135,7 @@ Kâğıt damga kartı kaybolur, OMVILA'daki kaybolmaz. Her tamamlanan randevuda 
 
 | Sıra | Ad | Konu | Durum |
 |---|---|---|---|
-| 1 | `bilgi-kapora` | Gelmeyen müşteriden kapora nasıl istenir: kuralı duyurun, herkesten istemeyin, mesaj şablonu, iade kuralı, takip (8 sayfa) | Taslak |
+| 1 | `bilgi-kapora` | Gelmeyen müşteriden kapora nasıl istenir: kuralı duyurun, herkesten istemeyin, mesajı siz yazmayın, iade kuralı, takip (8 sayfa). Kapora mesajını OMVILA kendisi gönderdiği için elle yazılacak şablon yok; OMVILA 5. ve 7. sayfada geçer (21 Aralık 2026 düzeltmesi) | Taslak |
 | 2 | `bilgi-iptal` | Randevu iptal kuralınızı nasıl yazarsınız: süre, geç iptal, tekrar eden, başka saat önerme, görünür yer (8 sayfa) | Taslak |
 | 3 | `bilgi-baglanti` | Instagram biyografinize randevu bağlantısı: biyografiye ekleme, biyografi cümlesi, hikâyede bağlantı çıkartması, öne çıkanlar, mesaja bağlantıyla cevap (8 sayfa) | Taslak |
 | 4 | `bilgi-hatirlatma` | Hatırlatma mesajını nasıl yazarsınız: iki kez gönderin, gerekeni yazın, değiştirme yolunu ekleyin, kısa ve sıcak tutun; örnek mesajlar (8 sayfa) | Taslak |
@@ -1149,7 +1149,7 @@ Kâğıt damga kartı kaybolur, OMVILA'daki kaybolmaz. Her tamamlanan randevuda 
 
 **bilgi-kapora**
 ```
-Haber vermeden gelmeyen müşteri yüzünden saatleriniz boşa gidiyorsa kapora isteme zamanı gelmiştir. Kimseyi kırmadan kapora istemenin dört adımı ve kopyalayıp kullanabileceğiniz mesaj 5. sayfada.
+Haber vermeden gelmeyen müşteri yüzünden saatleriniz boşa gidiyorsa kapora isteme zamanı gelmiştir. Kimseyi kırmadan kapora istemenin dört adımı sayfalarda; havale bilgisini müşterinize OMVILA gönderir.
 
 Kaydedin; kapora isteyeceğiniz gün lazım olur.
 
