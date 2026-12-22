@@ -27,7 +27,7 @@ Amaç: Yakında sayfasının "Haber al" listesine yönlendirmek. Her videonun so
 | — | hikâye anketleri | **Ertelendi (17 Aralık 2026):** takipçi az; anket ya boş kalır ya da birkaç yanıtla yanıltır. Takipçi sayısı anlamlı yanıt alınacak düzeye gelince açılır, açılıştan sonra da olabilir. Reels değil hikâye: "Haftada kaç müşteriniz gelmiyor?", "Randevuları nerede tutuyorsunuz?" O zamana kadar hikâyede yeni videolar ve "Haber al" bağlantısı paylaşılır. | — |
 | Lansman | `yayinda` | Logo animasyonu + "Artık yayında." + "14 gün ücretsiz deneyin · Kart bilgisi gerekmez · omvila.com.tr" (hazır, 11 sn; efektler ve 4. saniyeden başlayan kısa seslendirme: "Omvila artık yayında. On dört gün ücretsiz deneyin… kart bilgisi gerekmeden."; açılış günü paylaşılır); ardından § 2'nin kalanı | — |
 | Lansman (reklam) | `yayinda-uzun` | Reklam için 24,5 sn: dert (defter, cevapsız arama, "Yarına yer var mı?"), "Artık yayında.", online randevu, SMS hatırlatma, kapora, kasa/paket/prim, "14 gün ücretsiz deneyin · Kart bilgisi gerekmez". Ses kapalı izlenebilsin diye her cümle ekranda; başlık ilk karede hazır; önemli her şey 4:5 akış kırpmasında. Ekranlar diğer videolardan (hazır: seslendirme ve altında efektler, 24,5 sn; reklam metni § 5) | — |
-| Tanıdık an 1 | `cumartesi` | "Cumartesi 10:00 için" mesaj, cevapsız arama, Instagram mesajı ve defterden dört istek düşer, aynı saatin üstüne yığılır: "Saat bir, isteyen dört." → "Kime 'evet' dediniz?" Çözüm gösterilmez, OMVILA yalnız sondaki imzada (taslak, 12,5 sn: seslendirmesiz; ses ortam, olay sesleri ve yükselen ritimden oluşur; § 5 Tanıdık an) | — |
+| Tanıdık an 1 | `cumartesi` | "Cumartesi 10:00 için" mesaj, cevapsız arama, Instagram mesajı ve iki isimli defter kartı düşer, aynı saatin üstüne yığılır: "Saat bir, isteyen beş." → "Kime 'evet' dediniz?" Çözüm gösterilmez, OMVILA yalnız sondaki imzada (taslak, 12,5 sn: seslendirmesiz; ses ortam, olay sesleri ve yükselen ritimden oluşur; § 5 Tanıdık an) | — |
 | Tanıdık an 2 | `yoldayim` | 14:00 randevusu "Yoldayım, 5 dk" yazar; saat 14:12, 14:25, 14:38'e atlar, mesajlar gelir ("Az kaldı", "Park yeri arıyorum", "Geldim sayılır"). Sonra günün takvimi domino gibi kayar: "Bir gecikme, bütün gün kayar." Çözüm gösterilmez (taslak, 12,5 sn: seslendirmesiz; ortam, mesaj ve saat sesleri, her gecikmede yarım ton inen bas; § 5 Tanıdık an) | — |
 | Tanıdık an 3 | `gece-mesaj` | 23:40, salon kapalı: kilit ekranına SMS ve Instagram mesajları düşer ("Yarın yeriniz var mı?", "Fiyat ne?", "Kaçta açıyorsunuz?"): "Salon kapandı. Mesai bitmedi." Sabah 08:30'da aynı kişiler takvimde online randevuyla: "Bağlantınız gece de çalışır." Uygulama bildirimi gösterilmez (K4), fiyatın cevabı yok (taslak, 12,5 sn: seslendirmesiz; gece odası, titreşim, alçak akor; sabahta kuş ve aydınlık arpej; § 5 Tanıdık an) | — |
 | Lansman sonrası | `kurucu` | Kurucunun kameraya 30–40 sn konuşması: neden, hangi dert. Kurucu kameraya hazır olduğunda; metni biz hazırlarız | — |
@@ -861,7 +861,7 @@ Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşt
 
 | Sıra | Ad | An | Durum |
 |---|---|---|---|
-| 1 | `cumartesi` | Aynı saati dört kanaldan dört kişi ister | Taslak (12,5 sn) |
+| 1 | `cumartesi` | Aynı saati dört kanaldan beş kişi ister | Taslak (12,5 sn) |
 | 2 | `yoldayim` | "Yoldayım, 5 dk" ile gerçek saat; bir gecikme günü kaydırır | Taslak (12,5 sn) |
 | 3 | `gece-mesaj` | 23:40, salon kapalı, mesajlar düşer; sabah aynı kişiler takvimde | Taslak (12,5 sn) |
 | 4 | `fiyat-ne` | Fön çekerken altı "Fiyat ne?" mesajı; her mesajda iş durur, fön üçte birde "Yarıda kaldı": "Her mesaj, yarım kalan bir iş." → "Fiyatlarınız bir yerde yazılı mı?" Fiyat ve cevap yok | Taslak (12,5 sn) |
@@ -877,7 +877,7 @@ Randevular hâlâ defterde, mesajda, cevapsız aramalarda mı? OMVILA ile müşt
 
 **cumartesi**
 ```
-Cumartesi 10:00. Biri mesaj atar, biri arar, biri Instagram'dan yazar, defterde de iki isim var. Saat bir, isteyen dört.
+Cumartesi 10:00. Biri mesaj atar, biri arar, biri Instagram'dan yazar, defterde de iki isim var. Saat bir, isteyen beş.
 
 Sizin en çok istenen saatiniz hangisi? Yorumlara yazın.
 
