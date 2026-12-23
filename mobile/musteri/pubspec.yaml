@@ -27,7 +27,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   # OMVILA amblemi (packages/design-tokens/assets/logos).
   flutter_svg: ^2.6.0
-  go_router: ^18.2.0
+  go_router: ^18.2.1
   # Lucide ikonları (kodlama-flutter.md § Tema). `lucide_icons` paketi Flutter 3.47 ile derlenmiyor
   # (IconData final sınıf); bakımı süren eşdeğeri.
   lucide_icons_flutter: ^4.0.5
@@ -35,7 +35,7 @@ dependencies:
   # tarayıcı uygulamasına çıkmaz.
   # Material bileşenleri: Flutter 3.50'de package:flutter/material.dart kullanımdan kalktı, yerine ayrı
   # material_ui paketi (go_router 18.2 ve alchemist 0.15 de buna geçti).
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
   mobile_scanner: ^7.5.1
   omvila_api:
     path: ../../packages/api-client-dart
