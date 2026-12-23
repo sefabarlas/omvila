@@ -15,6 +15,7 @@ Her dilim, uçtan uca çalışan ve gösterilebilen bir parçadır: sözleşme +
 | 9 | [Hediye çeki (C4)](dilim-09-hediye-ceki.md) | api, salon-panel | Uygulandı ([karşılaştırma kaydı](dilim-09-tasarim-karsilastirma.md)); tasarım onaylandı (11 Aralık 2026); ürün sahibi demosu yapıldı (19 Aralık 2026, test sunucusu); hukuk teyidi (H-06) bekliyor |
 | 10 | [Salon yönetimi OMVILA İşletme'de (A8)](dilim-10-isletme-uygulamasi-yonetim.md) | isletme, salon-panel | Uygulandı (Parça 1–3, 12 Aralık 2026; [karşılaştırma kaydı](dilim-10-tasarim-karsilastirma.md)); ürün sahibi demosu bekliyor |
 | 11 | [Ürün satışı ve stok (C3)](dilim-11-urun-satisi-stok.md) | api, salon-panel | Uygulandı ([karşılaştırma kaydı](dilim-11-tasarim-karsilastirma.md)); tasarım ve varsayımlar (T-175) onaylandı (12 Aralık 2026); tamamlandı, ürün sahibi demosu yapıldı (19 Aralık 2026, test sunucusu) |
+| 12 | [Platform panelinde marka takibi](dilim-12-marka-takibi.md) | api, platform-panel | Tasarım hazır, ürün sahibi onayı bekliyor |
 
 ## Bir dilime başlarken (ajan)
 1. Dilim belgesini, ilgili ekranları (`design/ekran-envanteri.md`) ve açık soruları okuyun.
