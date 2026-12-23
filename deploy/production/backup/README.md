@@ -3,7 +3,7 @@
 Tasarım ve hedefler: [docs/mimari/canli-ortam.md](../../../docs/mimari/canli-ortam.md) § 5. Özet:
 
 - **Sürekli:** PostgreSQL her WAL dosyasını en geç 60 saniyede WAL-G ile `omvila-prod-backup` kovasına gönderir (`archive_command`, `../postgresql.conf`). Yedek istemci tarafında libsodium ile şifrelidir.
-- **Günlük (03:30 Europe/Istanbul):** `backup.sh` WAL-G tam yedek alır, 15'ten eskileri siler ve 7 günlük yerel `pg_dump` yazar.
+- **Günlük (03:30 Europe/Istanbul):** `backup.sh` WAL-G tam yedek alır, 7 günlük yerel `pg_dump` yazar, sonra 15'ten eski tam yedekleri siler. Silme `S3_ENABLE_VERSIONING=disabled` ile çalışır: yalnız silme işareti konur. Bu ayar olmadan WAL-G kilitli sürümü silmeye çalışır, `AccessDenied` alır ve betik düşer.
 - **Koruma:** Kovada nesne kilidi var (14 gün, Governance). Sunucu ele geçirilse bile son 14 günün yedeği silinemez.
 
 ## Kurulum (bir kez, sunucuda)
