@@ -12,6 +12,11 @@ type Env = Record<string, string | undefined>;
  */
 export const siteSegments = [
   'kapora',
+  'kuafor',
+  'berber',
+  'guzellik-merkezi',
+  'spa-masaj',
+  'diyetisyen',
   'fiyatlar',
   'yasal',
   'yakinda',
