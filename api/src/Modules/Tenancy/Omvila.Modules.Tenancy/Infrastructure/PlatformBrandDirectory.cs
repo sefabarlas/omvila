@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Tenancy.Contracts;
 using Omvila.Modules.Tenancy.Domain;
+using Omvila.Modules.Tenancy.Features.Onboarding;
 using Omvila.SharedKernel;
 
 namespace Omvila.Modules.Tenancy.Infrastructure;
@@ -10,7 +11,8 @@ namespace Omvila.Modules.Tenancy.Infrastructure;
 /// <see cref="IPlatformBrandDirectory"/>: platform okuma servisi (ADR-0006). Admin isteği platform bağlamındadır (RLS bütün
 /// markaları gösterir); başka bağlamda çağrı programlama hatasıdır.
 /// </summary>
-internal sealed class PlatformBrandDirectory(TenancyDbContext db, ITenantContext tenant, PublicBookingQueries booking) : IPlatformBrandDirectory
+internal sealed class PlatformBrandDirectory(TenancyDbContext db, ITenantContext tenant, PublicBookingQueries booking, OnboardingService onboarding)
+    : IPlatformBrandDirectory
 {
     public async Task<IReadOnlyList<PlatformBrandRow>> ListAsync(CancellationToken ct)
     {
@@ -35,6 +37,12 @@ internal sealed class PlatformBrandDirectory(TenancyDbContext db, ITenantContext
             .Select(b => new BranchSummary(b.Id, b.Name))
             .ToListAsync(ct);
         return new PlatformBrandProfile(row, branches, booking.BookingPageUrl(brand.Slug));
+    }
+
+    public async Task<IReadOnlyList<OnboardingProgress>> GetOnboardingAsync(Guid brandId, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        return [.. (await onboarding.ReadAsync(brandId, ct)).Select(s => new OnboardingProgress(s.Step, s.Done))];
     }
 
     public async Task<Result> ChangeStatusAsync(Guid brandId, string status, CancellationToken ct)

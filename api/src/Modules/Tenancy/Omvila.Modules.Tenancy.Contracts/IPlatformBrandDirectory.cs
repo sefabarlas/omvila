@@ -18,6 +18,14 @@ public interface IPlatformBrandDirectory
     /// <param name="ct">İptal belirteci.</param>
     Task<PlatformBrandProfile?> GetAsync(Guid brandId, CancellationToken ct);
 
+    /// <summary>
+    /// Kurulum adımları (marka detayı "Kurulum"; Dilim 12). Salon panelindeki listeyle aynı kural; yalnız okur, tamamlanan
+    /// kurulumda marka durumunu değiştirmez.
+    /// </summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyList<OnboardingProgress>> GetOnboardingAsync(Guid brandId, CancellationToken ct);
+
     /// <summary>Active ↔ Suspended; marka yoksa 404, geçiş geçersizse 409 invalid_state_transition.</summary>
     /// <param name="brandId">Marka.</param>
     /// <param name="status"><c>Active</c> veya <c>Suspended</c>.</param>

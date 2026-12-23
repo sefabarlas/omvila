@@ -20,4 +20,9 @@ public interface IPlatformAppointmentStats
     /// <param name="brandIds">Markalar.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<IReadOnlySet<Guid>> GetBrandsWithOnlineAppointmentAsync(IReadOnlyCollection<Guid> brandIds, CancellationToken ct);
+
+    /// <summary>Markanın ilk randevusunun ve ilk online randevusunun oluşturulduğu anlar (taslak hariç, iptal dahil).</summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<PlatformFirstAppointments> GetFirstAppointmentsAsync(Guid brandId, CancellationToken ct);
 }
