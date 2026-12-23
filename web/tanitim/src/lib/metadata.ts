@@ -3,6 +3,14 @@ import { noIndex, siteUrl } from './site';
 
 const closedRobots: Metadata['robots'] = { index: false, follow: false };
 
+/** Bağlantı önizleme görseli (scripts/paylasim-gorseli.mjs). */
+const shareImage = {
+  path: '/ekranlar/paylasim.png',
+  width: 1200,
+  height: 630,
+  alt: 'OMVILA: Saatiniz boş kalmasın',
+};
+
 /** Sayfa başlığı, açıklaması, canonical ve Open Graph (web/tanitim/AGENTS.md § SEO). */
 export function pageMetadata(input: {
   title: string;
@@ -12,6 +20,7 @@ export function pageMetadata(input: {
   index?: boolean;
 }): Metadata {
   const url = `${siteUrl()}${input.path}`;
+  const image = `${siteUrl()}${shareImage.path}`;
   const closed = noIndex() || input.index === false;
   return {
     title: input.title,
@@ -24,8 +33,16 @@ export function pageMetadata(input: {
       title: input.title,
       description: input.description,
       url,
+      images: [
+        { url: image, width: shareImage.width, height: shareImage.height, alt: shareImage.alt },
+      ],
     },
-    twitter: { card: 'summary', title: input.title, description: input.description },
+    twitter: {
+      card: 'summary_large_image',
+      title: input.title,
+      description: input.description,
+      images: [image],
+    },
     ...(closed ? { robots: closedRobots } : {}),
   };
 }
