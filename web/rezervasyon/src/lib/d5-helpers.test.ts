@@ -65,6 +65,7 @@ describe('derin bağlantı doğrulama dosyaları', () => {
       { '/': '/b/*' },
       { '/': '/d/*' },
       { '/': '/', exclude: true },
+      { '/': '/kapora', exclude: true },
       { '/': '/fiyatlar', exclude: true },
       { '/': '/yasal', exclude: true },
       { '/': '/yakinda', exclude: true },

@@ -5,6 +5,7 @@ import { expect, test } from '@playwright/test';
 // Otomatik piksel karşılaştırması yok. Dosya adları tasarımla aynı: Main, MainKoyu, MainMobil, MainMobilKoyu…
 const pages = [
   { name: 'Main', path: '/', heading: 'Saatiniz boş kalmasın' },
+  { name: 'Kapora', path: '/kapora/', heading: 'Kapora sizin hesabınıza, komisyonsuz' },
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },

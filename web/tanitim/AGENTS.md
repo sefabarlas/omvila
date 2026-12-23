@@ -1,6 +1,6 @@
 # web/tanitim/: Tanıtım sitesi ajan kuralları
 
-Ana sayfa, Fiyatlar ve Yakında yayında (`/yakinda/`); masaüstü, mobil, açık ve koyu. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun. Ekranlar: `design/ekranlar/tanitim-sitesi/`. Marka kuralları: [design/tasarim-sistemleri/marka/README.md](../../design/tasarim-sistemleri/marka/README.md).
+Ana sayfa, Kapora, Fiyatlar ve Yakında yayında (`/yakinda/`); masaüstü, mobil, açık ve koyu. Önce kök [AGENTS.md](../../AGENTS.md)'yi okuyun. Ekranlar: `design/ekranlar/tanitim-sitesi/`. Marka kuralları: [design/tasarim-sistemleri/marka/README.md](../../design/tasarim-sistemleri/marka/README.md).
 
 ## Yığın
 Next.js statik üretim (`output: 'export'`, `trailingSlash`), CSS Modules + `@omvila/design-tokens` (`marka.css`), `@omvila/ui-web/format` (tutar, sayı). Görseller gerçek ürün ekranlarının görüntüleri; koyu temada koyu ekranlar. Kaynak: salon paneli ve rezervasyon sayfasının Playwright `ekranlar` görüntüleri (demo verisi), webp'ye çevrilmiş kopyalar `public/ekranlar/` (T-117). Test: Vitest + Testing Library, Playwright, Lighthouse CI.
@@ -10,14 +10,14 @@ Next.js statik üretim (`output: 'export'`, `trailingSlash`), CSS Modules + `@om
 content/pricing.json   # planlar, fiyatlar (kuruş), plan sınırları, kontör paketleri, deneme süresi, KDV notu: tek kaynak
 content/site.json      # sitede anılan varsayılan ayarlar (hatırlatma zamanları, bekleme teklifi süresi), telif yılı
 src/app/               # kök düzen (tema, hareket), not-found, robots.txt, sitemap.xml
-src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /fiyatlar/, /yasal/kvkk/, /yasal/kullanim-kosullari/, /yasal/hesap-silme/, /yasal/veri-isleme-eki/, /yasal/iletisim/ (ortak düzen: yasal/_belge/)
+src/app/(site)/        # üst menü + alt bilgi düzeni: / (ana sayfa), /kapora/, /fiyatlar/, /yasal/kvkk/, /yasal/kullanim-kosullari/, /yasal/hesap-silme/, /yasal/veri-isleme-eki/, /yasal/iletisim/ (ortak düzen: yasal/_belge/)
 content/kvkk.json      # KVKK aydınlatma metni (taslak ve gerekçe: docs/hukuk/aydinlatma-taslak.md)
 content/kullanim-kosullari.json # Kullanım koşulları (gerekçe: docs/hukuk/kullanim-kosullari-taslak.md)
 content/veri-isleme-eki.json # Veri işleme eki (kullanım koşullarının parçası; gerekçe: docs/hukuk/veri-isleme-eki-taslak.md)
 content/hesap-silme.json # Hesap silme (Google Play hesap silme bağlantısı, magaza-yayini.md § 8 R3)
 src/app/yakinda/       # Yakında yayında: menüsüz düzen, "Haber al" formu (publicCreateLaunchNotification, T-153)
 src/app/(site)/fiyatlar/ # BillingPlans (aylık/yıllık), Comparison (mobilde plan sekmeli), SmsEstimator (istemci bileşenleri)
-src/components/        # üst menü (yapışkan; 900 px altında menü butonu), alt bilgi, logo, ekran görüntüsü, Motion
+src/components/        # üst menü (yapışkan; 900 px altında menü butonu), alt bilgi, logo, ekran görüntüsü, Motion; ortak bölümler (sections.module.css, Faq, TrialCta)
 src/lib/               # pricing.ts, site.ts (ortam adresleri), metadata.ts (SEO), motion.ts, api.ts (üretilmiş istemci)
 scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Dockerfile, Caddyfile)
 ```
@@ -37,6 +37,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 - **Yakında yayında (T-153):** açılışa kadar `omvila.com.tr` bu sayfayı gösterir (üretimde ters vekil). Site haritasında yoktur. API'yi yalnız `@omvila/api-client-ts` ile çağırır (`src/lib/api.ts`); elle `fetch` yazılmaz. Form istemcide ve sunucuda aynı kurallarla denetlenir (`launch-form.ts`); adres günlüğe yazılmaz.
 - **CSP özetleri (A3 bulgu 19):** `pnpm build` `next build`'den sonra `scripts/csp-hashes.mjs`'i çalıştırır; her HTML'e o sayfanın satır içi betiklerinin sha256 özetlerini taşıyan CSP meta etiketi yazılır. `out/`'u başka yolla üretmeyin; satır içi olay işleyicisi (`onclick="…"`) çalışmaz.
 - **Yapılandırılmış veri ve paylaşım görseli (T-186):** JSON-LD `src/lib/structured-data.ts`'ten (ana sayfa: kurum, site, yazılım ve plan fiyatları; Fiyatlar: SSS); yalnız sayfada görünen bilgi, puan ve yorum yok, hizmet sağlayıcının kimliği yazılmaz. Paylaşım görseli `public/ekranlar/paylasim.png`; açılış metni, logo veya takvim görüntüsü değişince `paylasim-gorseli` komutuyla yeniden üretilir.
+- **Kapora** (`/kapora/`, Kapora.png, T-187): kural seçenekleri (`DepositPolicy`), havale süreleri (`site.json` `transferWindowMinutesOptions`) ve işlem adları panelle aynı; panelde değişirse sayfa ve tuval de değişir. Yeni üst düzey yol eklenince `scripts/check_kok_yollari.py`'nin saydığı dosyalar aynı PR'da güncellenir.
 - SEO: her sayfada başlık, açıklama, Open Graph, canonical; `lang="tr"`. `NEXT_PUBLIC_NOINDEX=true` (test ortamı) robots.txt'yi ve meta robots'u kapatır.
 
 ## Ortam (derlemede gömülür)

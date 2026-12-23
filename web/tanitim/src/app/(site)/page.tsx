@@ -11,12 +11,15 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import { Screenshot } from '@/components/Screenshot';
 import type { ScreenshotKind } from '@/components/Screenshot';
+import styles from '@/components/sections.module.css';
+import { TrialCta } from '@/components/TrialCta';
 import ui from '@/components/ui.module.css';
 import { cx } from '@/lib/cx';
+import { enter } from '@/lib/enter';
 import { pageMetadata } from '@/lib/metadata';
 import {
   annualGiftMonths,
@@ -28,24 +31,12 @@ import {
 } from '@/lib/pricing';
 import { reminderText, signUpUrl, site } from '@/lib/site';
 import { organization, softwareApplication, website } from '@/lib/structured-data';
-import styles from './page.module.css';
 
 export const metadata = pageMetadata({
   title: 'Randevuyla çalışan işletmeler için randevu programı · OMVILA',
   description: `Online randevu, ekip takvimi, hatırlatma ve kapora takibi tek yerde. Müşteriniz uygulama indirmeden randevu alır. ${trialText()}, kart gerekmez.`,
   path: '/',
 });
-
-/**
- * Açılış girişinde sıra (global.css [data-enter]). `slide`: yalnız kayar, saydamlaşmaz; başlık ve giriş
- * metni ilk boyamada görünür kalır ve LCP adayı olur (Lighthouse bütçesi).
- */
-function enter(
-  step: number,
-  slide = false,
-): { 'data-enter': true | 'slide'; style: CSSProperties } {
-  return { 'data-enter': slide ? 'slide' : true, style: { '--enter-step': step } as CSSProperties };
-}
 
 const trust: { icon: ReactNode; text: string }[] = [
   { icon: <Landmark size={22} aria-hidden />, text: 'Kapora sizin hesabınıza geçer' },
@@ -241,6 +232,14 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          <Link
+            href="/kapora/"
+            className={cx(ui.button, ui.large, ui.secondary, styles.more)}
+            data-reveal
+          >
+            Kaporanın nasıl çalıştığını görün
+            <ArrowRight size={18} aria-hidden />
+          </Link>
         </div>
         <div className={styles.splitVisual} data-reveal>
           <Screenshot
@@ -312,25 +311,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={cx(ui.container, styles.section)}>
-        <div className={styles.cta} data-reveal>
-          <div>
-            <h2 className={styles.ctaTitle}>{trial} deneyin</h2>
-            <p className={styles.ctaText}>
-              Kart gerekmez. Denemede {pricing.trialCredits} SMS kontörü hediye. Deneme bitince
-              planınızı seçersiniz; seçmezseniz verileriniz silinmez.
-            </p>
-          </div>
-          <div className={styles.ctaActions}>
-            <a href={signUpUrl()} className={cx(ui.button, ui.large, ui.inverse)}>
-              Ücretsiz dene
-            </a>
-            <Link href="/fiyatlar/" className={cx(ui.button, ui.large, ui.inverseGhost)}>
-              Fiyatları gör
-            </Link>
-          </div>
-        </div>
-      </section>
+      <TrialCta />
     </>
   );
 }

@@ -7,6 +7,7 @@ const linkPrefixes = {'r', 'b', 'd'};
 /// değil tarayıcıda açılır. Liste kökteki diğer kopyalarla aynı olmalı
 /// (scripts/check_kok_yollari.py).
 const siteSegments = {
+  'kapora',
   'fiyatlar',
   'yasal',
   'yakinda',

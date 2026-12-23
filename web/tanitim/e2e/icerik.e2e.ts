@@ -29,7 +29,7 @@ const money = (minor: number) =>
 const pending = 'Fiyat yakında açıklanacak';
 const signUp = 'https://salon.example.test/kayit';
 
-for (const route of ['/', '/fiyatlar/']) {
+for (const route of ['/', '/kapora/', '/fiyatlar/']) {
   test(`${route}: yer tutucu, uydurma sayı, yorum veya logo yok (KK7)`, async ({ page }) => {
     await page.goto(route);
     const text = await page.locator('body').innerText();

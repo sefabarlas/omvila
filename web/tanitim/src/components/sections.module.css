@@ -1,10 +1,14 @@
-/* Ana sayfa (Main.png, Yön A: sakin ürün vitrini). Başlık ölçüleri tasarımdan; renkler yalnız semantik token. */
+/* Ana sayfa ve Kapora bölümleri (Main.png, Kapora.png; Yön A: sakin ürün vitrini). Başlık ölçüleri tasarımdan; renkler yalnız semantik token. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: center;
   gap: var(--bosluk-12);
   padding-block: var(--bosluk-12) 0;
+}
+
+.heroEven {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 
 .heroText {
@@ -97,6 +101,17 @@
 
 .sectionLead {
   margin-top: var(--bosluk-4);
+}
+
+.leadNarrow {
+  max-width: 680px;
+}
+
+.aside {
+  margin-top: var(--bosluk-5);
+  color: var(--metin-ikincil);
+  font-size: 15px;
+  line-height: 23px;
 }
 
 .segments {
@@ -221,6 +236,17 @@
 
 .splitReverse {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+/* Telefon görüntüsü metnin yanında, kendi sütununda ortalı (Kapora.png). */
+.phoneVisual {
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+.more {
+  margin-top: var(--bosluk-6);
 }
 
 .steps {
@@ -380,6 +406,7 @@
 
 @media (width < 900px) {
   .hero,
+  .heroEven,
   .split,
   .splitReverse,
   .problems,
