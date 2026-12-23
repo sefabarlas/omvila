@@ -164,7 +164,7 @@ describe('düzen', () => {
       within(menu)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Özellikler', 'Nasıl çalışır', 'Fiyatlar', 'Sık sorulanlar']);
+    ).toEqual(['Özellikler', 'Nasıl çalışır', 'Kapora', 'Fiyatlar', 'Sık sorulanlar']);
     expect(
       screen.getByRole('banner').querySelector('a[href$="/giris"]')?.getAttribute('href'),
     ).toBe('https://salon.example.test/giris');

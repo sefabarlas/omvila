@@ -9,6 +9,7 @@ module.exports = {
       startServerReadyPattern: 'Ready on',
       url: [
         'http://localhost:3001/',
+        'http://localhost:3001/kapora/',
         'http://localhost:3001/fiyatlar/',
         'http://localhost:3001/yakinda/',
       ],

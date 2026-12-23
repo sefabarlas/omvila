@@ -1,0 +1,45 @@
+.title {
+  margin-bottom: var(--bosluk-6);
+}
+
+.item {
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.item > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-4);
+  min-height: 44px;
+  padding-block: var(--bosluk-4);
+  list-style: none;
+  cursor: pointer;
+}
+
+.item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.item > summary svg {
+  flex: none;
+  color: var(--metin-ikincil);
+  transition: rotate var(--sure-hizli, 150ms) var(--egri-standart, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.item[open] > summary svg {
+  rotate: 180deg;
+}
+
+.question {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 25px;
+}
+
+.answer {
+  max-width: 820px;
+  padding-bottom: var(--bosluk-5);
+  color: var(--metin-ikincil);
+  line-height: var(--yazi-govde-satir);
+}

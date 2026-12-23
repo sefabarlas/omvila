@@ -23,6 +23,7 @@ export function SiteFooter() {
             Ürün
           </h2>
           <Link href="/#ozellikler">Özellikler</Link>
+          <Link href="/kapora/">Kapora</Link>
           <Link href="/fiyatlar/">Fiyatlar</Link>
           <a href={signInUrl()}>Giriş yap</a>
         </nav>

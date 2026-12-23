@@ -11,6 +11,7 @@ const shots = {
   transfer: { file: 'rezervasyon-havale', width: 390, height: 1000, small: null, frame: 'phone' },
   waitlist: { file: 'rezervasyon-bekleme', width: 390, height: 844, small: null, frame: 'phone' },
   deposit: { file: 'salon-kapora', width: 960, height: 694, small: null, frame: 'panel' },
+  account: { file: 'salon-kapora-hesap', width: 516, height: 400, small: null, frame: 'panel' },
   import: { file: 'salon-musteri-aktar', width: 960, height: 614, small: null, frame: 'panel' },
 } as const;
 
