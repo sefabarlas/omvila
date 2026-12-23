@@ -310,6 +310,26 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
 
+  /api/v1/manage/me/hints/{hint}:
+    put:
+      tags: [manage-session]
+      operationId: manageMarkHintSeen
+      summary: İlk giriş ipucunu görüldü olarak işaretle
+      description: |
+        İşletme uygulamasındaki ipucu kartının ✕ düğmesi (TakvimIpucu, KaporaOnayIpucu, OdemeAlIpucu, SiraIpucu, BeklemeIpucu). Kayıt
+        kullanıcıya bağlıdır; ipucu bütün markalarda ve cihazlarda bir daha gösterilmez (manageGetSession user.seenHints). Tekrar çağrı
+        aynı sonucu verir.
+      security: [ { manageBearer: [] } ]
+      parameters:
+        - name: hint
+          in: path
+          required: true
+          schema: { $ref: '#/components/schemas/HintKey' }
+      responses:
+        '204': { description: Kaydedildi }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
   # ───────────────────────────── manage-brand ─────────────────────────────
   /api/v1/manage/brand:
     get:
@@ -9420,6 +9440,12 @@ components:
       type: string
       description: docs/alan/roller-yetkiler.md izin kodları
       example: appointment.approve
+    HintKey:
+      type: string
+      description: |
+        İşletme uygulamasında bir kez gösterilen ipucu: CalendarSwipe (Takvim, kaydırarak gün geçişi), DepositConfirm (Kapora geldi mi?),
+        Checkout (Tamamla ve ödeme al), WalkInQueue (Sıra), Waitlist (Bekleme listesi).
+      enum: [CalendarSwipe, DepositConfirm, Checkout, WalkInQueue, Waitlist]
     ManageSession:
       type: object
       required: [user, brand, membership, permissions, branches, subscription]
@@ -9431,6 +9457,13 @@ components:
             id: { type: string, format: uuid }
             fullName: { type: string, example: Defne Kaya }
             phoneMasked: { type: string }
+            seenHints:
+              type: array
+              description: |
+                Kullanıcının kapattığı ilk giriş ipuçları (manageMarkHintSeen). Kullanıcıya bağlıdır, markadan bağımsızdır; listede olan
+                ipucu işletme uygulamasında bir daha gösterilmez. Sunucu her zaman yazar; alan yoksa (eski sunucu) istemci boş kabul eder.
+              items: { $ref: '#/components/schemas/HintKey' }
+              example: [CalendarSwipe]
         brand:
           type: object
           required: [id, name, slug, status]

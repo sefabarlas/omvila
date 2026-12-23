@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/hint_key.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -27,6 +28,8 @@ class ManageSessionUser {
     required  this.fullName,
 
     required  this.phoneMasked,
+
+     this.seenHints,
   });
 
   @JsonKey(
@@ -65,19 +68,35 @@ class ManageSessionUser {
 
 
 
+      /// Kullanıcının kapattığı ilk giriş ipuçları (manageMarkHintSeen). Kullanıcıya bağlıdır, markadan bağımsızdır; listede olan ipucu işletme uygulamasında bir daha gösterilmez. Sunucu her zaman yazar; alan yoksa (eski sunucu) istemci boş kabul eder. 
+  @JsonKey(
+    
+    name: r'seenHints',
+    required: false,
+    includeIfNull: false,
+  unknownEnumValue: HintKey.unknownDefaultOpenApi,
+  )
+
+
+  final List<HintKey>? seenHints;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is ManageSessionUser &&
       other.id == id &&
       other.fullName == fullName &&
-      other.phoneMasked == phoneMasked;
+      other.phoneMasked == phoneMasked &&
+      other.seenHints == seenHints;
 
     @override
     int get hashCode =>
         id.hashCode +
         fullName.hashCode +
-        phoneMasked.hashCode;
+        phoneMasked.hashCode +
+        seenHints.hashCode;
 
   factory ManageSessionUser.fromJson(Map<String, dynamic> json) => _$ManageSessionUserFromJson(json);
 

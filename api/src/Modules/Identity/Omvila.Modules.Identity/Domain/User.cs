@@ -36,6 +36,9 @@ internal sealed class User
 
     public Instant? LastLoginUtc { get; private set; }
 
+    /// <summary>Kapatılan ilk giriş ipuçları (<see cref="HintKey"/> adları; T-184). Markadan bağımsızdır.</summary>
+    public string[] SeenHints { get; private set; } = [];
+
     public static User Create(Guid id, string phoneE164, string? fullName, Instant now) => new()
     {
         Id = id,
@@ -45,6 +48,19 @@ internal sealed class User
     };
 
     public void RecordLogin(Instant now) => LastLoginUtc = now;
+
+    /// <summary>İpucunu görüldü olarak işaretler; zaten işaretliyse değişiklik yapmaz ve false döner.</summary>
+    public bool MarkHintSeen(HintKey hint)
+    {
+        var name = hint.ToString();
+        if (SeenHints.Contains(name, StringComparer.Ordinal))
+        {
+            return false;
+        }
+
+        SeenHints = [.. SeenHints, name];
+        return true;
+    }
 
     /// <summary>Kullanıcının kendi yazdığı ad (kayıt ekranı, T-130). Kurallar <see cref="PersonName"/>'dedir.</summary>
     public void Rename(string fullName)
@@ -62,6 +78,7 @@ internal sealed class User
         PhoneE164 = AnonymizedPhonePrefix + Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(Id.ToByteArray()))[..12];
         FullName = null;
         IsActive = false;
+        SeenHints = [];
     }
 
     /// <summary>Platform kullanıcısı (sunucu komutuyla; K2). Ad verilirse güncellenir; hesap etkinleşir.</summary>

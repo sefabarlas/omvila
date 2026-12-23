@@ -7,6 +7,7 @@ import 'package:omvila_isletme/features/appointments/data/appointment_repository
 import 'package:omvila_isletme/features/appointments/presentation/appointment_format.dart';
 import 'package:omvila_isletme/features/appointments/presentation/contact_customer.dart';
 import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
+import 'package:omvila_isletme/features/hints/presentation/hint_card.dart';
 import 'package:omvila_isletme/shared/ui.dart';
 import 'package:omvila_ui/omvila_ui.dart';
 
@@ -177,6 +178,14 @@ class _DepositSheetState extends ConsumerState<DepositSheet> {
           ],
         ),
         const SizedBox(height: OmvilaBosluk.bosluk4),
+        const HintCard(
+          hint: HintKey.depositConfirm,
+          title: 'Kapora salonunuzun hesabına gelir.',
+          body:
+              "Müşteri havaleyi IBAN'ınıza yapar, OMVILA para almaz. Havaleyi "
+              'hesabınızda görünce buradan işaretlersiniz.',
+          padding: EdgeInsets.only(bottom: OmvilaBosluk.bosluk4),
+        ),
         if (unreached) ...[
           _UnreachedNotice(customer: _a.customer),
           const SizedBox(height: OmvilaBosluk.bosluk4),

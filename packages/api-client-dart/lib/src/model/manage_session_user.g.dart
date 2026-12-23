@@ -13,6 +13,8 @@ abstract class _$ManageSessionUserCWProxy {
 
   ManageSessionUser phoneMasked(String phoneMasked);
 
+  ManageSessionUser seenHints(List<HintKey>? seenHints);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionUser(...).copyWith.fieldName(value)`.
@@ -21,7 +23,12 @@ abstract class _$ManageSessionUserCWProxy {
   /// ```dart
   /// ManageSessionUser(...).copyWith(id: 12, name: "My name")
   /// ```
-  ManageSessionUser call({String id, String fullName, String phoneMasked});
+  ManageSessionUser call({
+    String id,
+    String fullName,
+    String phoneMasked,
+    List<HintKey>? seenHints,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -41,6 +48,10 @@ class _$ManageSessionUserCWProxyImpl implements _$ManageSessionUserCWProxy {
   ManageSessionUser phoneMasked(String phoneMasked) =>
       call(phoneMasked: phoneMasked);
 
+  @override
+  ManageSessionUser seenHints(List<HintKey>? seenHints) =>
+      call(seenHints: seenHints);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ManageSessionUser(...).copyWith.fieldName(value)`.
@@ -54,6 +65,7 @@ class _$ManageSessionUserCWProxyImpl implements _$ManageSessionUserCWProxy {
     Object? id = const $CopyWithPlaceholder(),
     Object? fullName = const $CopyWithPlaceholder(),
     Object? phoneMasked = const $CopyWithPlaceholder(),
+    Object? seenHints = const $CopyWithPlaceholder(),
   }) {
     return ManageSessionUser(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -69,6 +81,10 @@ class _$ManageSessionUserCWProxyImpl implements _$ManageSessionUserCWProxy {
           ? _value.phoneMasked
           // ignore: cast_nullable_to_non_nullable
           : phoneMasked as String,
+      seenHints: seenHints == const $CopyWithPlaceholder()
+          ? _value.seenHints
+          // ignore: cast_nullable_to_non_nullable
+          : seenHints as List<HintKey>?,
     );
   }
 }
@@ -92,13 +108,36 @@ ManageSessionUser _$ManageSessionUserFromJson(Map<String, dynamic> json) =>
         id: $checkedConvert('id', (v) => v as String),
         fullName: $checkedConvert('fullName', (v) => v as String),
         phoneMasked: $checkedConvert('phoneMasked', (v) => v as String),
+        seenHints: $checkedConvert(
+          'seenHints',
+          (v) => (v as List<dynamic>?)
+              ?.map(
+                (e) => $enumDecode(
+                  _$HintKeyEnumMap,
+                  e,
+                  unknownValue: HintKey.unknownDefaultOpenApi,
+                ),
+              )
+              .toList(),
+        ),
       );
       return val;
     });
 
-Map<String, dynamic> _$ManageSessionUserToJson(ManageSessionUser instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'fullName': instance.fullName,
-      'phoneMasked': instance.phoneMasked,
-    };
+Map<String, dynamic> _$ManageSessionUserToJson(
+  ManageSessionUser instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'fullName': instance.fullName,
+  'phoneMasked': instance.phoneMasked,
+  'seenHints': ?instance.seenHints?.map((e) => _$HintKeyEnumMap[e]!).toList(),
+};
+
+const _$HintKeyEnumMap = {
+  HintKey.calendarSwipe: 'CalendarSwipe',
+  HintKey.depositConfirm: 'DepositConfirm',
+  HintKey.checkout: 'Checkout',
+  HintKey.walkInQueue: 'WalkInQueue',
+  HintKey.waitlist: 'Waitlist',
+  HintKey.unknownDefaultOpenApi: 'unknown_default_open_api',
+};

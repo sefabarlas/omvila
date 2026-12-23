@@ -158,6 +158,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/me/hints/{hint}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * İlk giriş ipucunu görüldü olarak işaretle
+         * @description İşletme uygulamasındaki ipucu kartının ✕ düğmesi (TakvimIpucu, KaporaOnayIpucu, OdemeAlIpucu, SiraIpucu, BeklemeIpucu). Kayıt
+         *     kullanıcıya bağlıdır; ipucu bütün markalarda ve cihazlarda bir daha gösterilmez (manageGetSession user.seenHints). Tekrar çağrı
+         *     aynı sonucu verir.
+         */
+        put: operations["manageMarkHintSeen"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/brand": {
         parameters: {
             query?: never;
@@ -5383,6 +5405,12 @@ export interface components {
          * @example appointment.approve
          */
         Permission: string;
+        /**
+         * @description İşletme uygulamasında bir kez gösterilen ipucu: CalendarSwipe (Takvim, kaydırarak gün geçişi), DepositConfirm (Kapora geldi mi?),
+         *     Checkout (Tamamla ve ödeme al), WalkInQueue (Sıra), Waitlist (Bekleme listesi).
+         * @enum {string}
+         */
+        HintKey: "CalendarSwipe" | "DepositConfirm" | "Checkout" | "WalkInQueue" | "Waitlist";
         ManageSession: {
             user: {
                 /** Format: uuid */
@@ -5390,6 +5418,14 @@ export interface components {
                 /** @example Defne Kaya */
                 fullName: string;
                 phoneMasked: string;
+                /**
+                 * @description Kullanıcının kapattığı ilk giriş ipuçları (manageMarkHintSeen). Kullanıcıya bağlıdır, markadan bağımsızdır; listede olan
+                 *     ipucu işletme uygulamasında bir daha gösterilmez. Sunucu her zaman yazar; alan yoksa (eski sunucu) istemci boş kabul eder.
+                 * @example [
+                 *       "CalendarSwipe"
+                 *     ]
+                 */
+                seenHints?: components["schemas"]["HintKey"][];
             };
             brand: {
                 /** Format: uuid */
@@ -12472,6 +12508,28 @@ export interface operations {
                 };
             };
         };
+        responses: {
+            /** @description Kaydedildi */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    manageMarkHintSeen: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                hint: components["schemas"]["HintKey"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Kaydedildi */
             204: {

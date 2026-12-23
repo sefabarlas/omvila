@@ -64,6 +64,18 @@ const Map<String, Object?> ownerSessionJson = {
   'subscription': {'status': 'Active'},
 };
 
+/// Oturumda bütün ilk giriş ipuçları kapatılmış (T-184).
+Map<String, Object?> withAllHintsSeen(Map<String, Object?> session) => {
+  ...session,
+  'user': {
+    ...(session['user']! as Map<String, Object?>),
+    'seenHints': [
+      for (final hint in HintKey.values)
+        if (hint != HintKey.unknownDefaultOpenApi) hint.value,
+    ],
+  },
+};
+
 /// Oturumun SMS kanalı da açık hâli.
 Map<String, Object?> smsOn(Map<String, Object?> session) => {
   ...session,
@@ -107,8 +119,10 @@ const Map<String, Object?> staffSessionJson = {
 };
 
 /// Oturum modeli.
-ManageSession session(Map<String, Object?> json) =>
-    ManageSession.fromJson(json);
+/// Oturum. İlk giriş ipuçları (T-184) varsayılan olarak görülmüştür
+/// (tasarım görüntüleri ipuçsuzdur); `showHints` ile JSON olduğu gibi kalır.
+ManageSession session(Map<String, Object?> json, {bool showHints = false}) =>
+    ManageSession.fromJson(showHints ? json : withAllHintsSeen(json));
 
 /// Bekleyen randevu kimliği.
 const pendingId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a62';

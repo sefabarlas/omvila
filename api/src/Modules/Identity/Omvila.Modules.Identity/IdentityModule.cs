@@ -92,6 +92,7 @@ public static class IdentityModule
     {
         ManageAuthEndpoints.Map(app);
         ManageSessionEndpoints.Map(app);
+        Features.Hints.HintEndpoints.Map(app);
         PublicOtpEndpoints.Map(app);
         Features.MeAuth.MeAuthEndpoints.Map(app);
         Features.MeAuth.MeAccountDeletionEndpoints.Map(app);

@@ -11,6 +11,7 @@ import 'package:omvila_isletme/features/branches/data/branch_selection.dart';
 import 'package:omvila_isletme/features/calendar/data/calendar_repository.dart';
 import 'package:omvila_isletme/features/calendar/presentation/calendar_grid.dart';
 import 'package:omvila_isletme/features/calendar/presentation/day_strip.dart';
+import 'package:omvila_isletme/features/hints/presentation/hint_card.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
 import 'package:omvila_isletme/shared/ui.dart';
@@ -212,6 +213,19 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                       ),
                     ],
                   ],
+                ),
+              ),
+              const HintCard(
+                hint: HintKey.calendarSwipe,
+                title: 'Günler arasında geçin.',
+                body:
+                    'Takvimi sola kaydırınca sonraki güne, sağa kaydırınca '
+                    'önceki güne geçersiniz.',
+                padding: EdgeInsets.fromLTRB(
+                  OmvilaBosluk.bosluk4,
+                  OmvilaBosluk.bosluk3,
+                  OmvilaBosluk.bosluk4,
+                  0,
                 ),
               ),
               const SizedBox(height: OmvilaBosluk.bosluk4),

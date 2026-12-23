@@ -260,14 +260,18 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MainBildirimKapali](ekranlar/isletme-uygulamasi/MainBildirimKapali.png) | Bildirim kapalı şeridi | 5 | — | ✓ |
 | [MainSaltOkunur](ekranlar/isletme-uygulamasi/MainSaltOkunur.png) | Salt okunur | 6 | manageGetSession | ✓ |
 | [Takvim](ekranlar/isletme-uygulamasi/Takvim.png) | Takvim | 5 | manageGetCalendar | ✓ |
+| [TakvimIpucu](ekranlar/isletme-uygulamasi/TakvimIpucu.png) | Takvim: ilk giriş ipucu (kaydırarak gün geçişi; T-184) | 5 | manageGetCalendar, manageMarkHintSeen | ✓ |
 | [TakvimBos](ekranlar/isletme-uygulamasi/TakvimBos.png) | Boş gün | 5 | — | ✓ |
 | [TakvimKapali](ekranlar/isletme-uygulamasi/TakvimKapali.png) | Kapalı gün | 5 | — | ✓ |
 | [RandevuDetay](ekranlar/isletme-uygulamasi/RandevuDetay.png) | Randevu detayı | 5 | manageGetAppointment | ✓ |
 | [RandevuIslem](ekranlar/isletme-uygulamasi/RandevuIslem.png) | Randevu işlemleri alt sayfası | 5 | manageRescheduleAppointment, manageCancelAppointment | ✓ |
 | [KaporaOnay](ekranlar/isletme-uygulamasi/KaporaOnay.png) | Kapora geldi mi? (Kaporasız onayla, Dilim 10); müşteriye ulaşılamadı uyarısı (T-177) | 5 (4) | manageMarkDepositReceived, manageRemindDeposit, manageApproveAppointment | ✓ |
+| [KaporaOnayIpucu](ekranlar/isletme-uygulamasi/KaporaOnayIpucu.png) | Kapora geldi mi?: ilk giriş ipucu (T-184) | 5 (4) | manageMarkHintSeen | ✓ |
 | [OdemeAl](ekranlar/isletme-uygulamasi/OdemeAl.png) | Tamamla ve ödeme al | 5 | manageCompleteAppointment | ✓ |
+| [OdemeAlIpucu](ekranlar/isletme-uygulamasi/OdemeAlIpucu.png) | Tamamla ve ödeme al: ilk giriş ipucu (T-184) | 5 | manageMarkHintSeen | ✓ |
 | [YeniRandevu](ekranlar/isletme-uygulamasi/YeniRandevu.png) | Yeni randevu (B4: "Kapora iste") | 5 | manageSearchSlots, manageCreateAppointment, manageGetBrandSettings | ✓ |
 | [Sira](ekranlar/isletme-uygulamasi/Sira.png) | Kapıda sıra | 5 | manageListWalkIns | ✓ |
+| [SiraIpucu](ekranlar/isletme-uygulamasi/SiraIpucu.png) | Kapıda sıra: ilk giriş ipucu (T-184) | 5 | manageListWalkIns, manageMarkHintSeen | ✓ |
 | [SiraEkle](ekranlar/isletme-uygulamasi/SiraEkle.png) | Sıraya ekle | 5 | manageCreateWalkIn | ✓ |
 | [SiraBos](ekranlar/isletme-uygulamasi/SiraBos.png) | Sıra boş | 5 | — | ✓ |
 | [Musteriler](ekranlar/isletme-uygulamasi/Musteriler.png) | Müşteriler | 5 | manageListCustomers | ✓ |
@@ -345,6 +349,7 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [MusterilerTekrar](ekranlar/isletme-uygulamasi/MusterilerTekrar.png) | Müşteriler › Tekrar zamanı: Ara, Arandı | 10 | manageListRebookDueCustomers, manageMarkCustomerCalled | ✓ |
 | [MusterilerTekrarBos](ekranlar/isletme-uygulamasi/MusterilerTekrarBos.png) | Müşteriler › Tekrar zamanı: aranacak yok | 10 | manageListRebookDueCustomers | ✓ |
 | [Bekleme](ekranlar/isletme-uygulamasi/Bekleme.png) | Bekleme listesi | 10 | manageListWaitlist, manageWithdrawWaitlistOffer | ✓ |
+| [BeklemeIpucu](ekranlar/isletme-uygulamasi/BeklemeIpucu.png) | Bekleme listesi: ilk giriş ipucu (T-184) | 10 | manageListWaitlist, manageMarkHintSeen | ✓ |
 | [BeklemeBos](ekranlar/isletme-uygulamasi/BeklemeBos.png) | Bekleme listesi: bekleyen yok | 10 | manageListWaitlist | ✓ |
 | [BeklemeEkle](ekranlar/isletme-uygulamasi/BeklemeEkle.png) | Bekleme listesine ekle (alt sayfa) | 10 | manageAddToWaitlist | ✓ |
 | [BeklemeEkleYeni](ekranlar/isletme-uygulamasi/BeklemeEkleYeni.png) | Bekleme listesine ekle, yeni müşteri (ad soyad + cep telefonu) | 10 | manageAddToWaitlist | ✓ |
