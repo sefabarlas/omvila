@@ -39,6 +39,7 @@ internal static class AdminBrandEndpoints
         admin.MapGet("/brands/{brandId:guid}", GetAsync).WithName("adminGetBrand").RequireAdminPermission(AdminPermissions.BrandsView);
         admin.MapGet("/brands/{brandId:guid}/sessions", ListSessionsAsync).WithName("adminListBrandSessions")
             .RequireAdminPermission(AdminPermissions.BrandsView);
+        admin.MapGet("/brands/{brandId:guid}/usage", GetUsageAsync).WithName("adminGetBrandUsage").RequireAdminPermission(AdminPermissions.BrandsView);
         admin.MapGet("/brands/{brandId:guid}/invoices", ListInvoicesAsync).WithName("adminListBrandInvoices")
             .RequireAdminPermission(AdminPermissions.BrandsView);
         admin.MapGet("/brands/{brandId:guid}/credit-transactions", ListCreditsAsync).WithName("adminListBrandCreditTransactions")
@@ -79,6 +80,19 @@ internal static class AdminBrandEndpoints
         CancellationToken ct) =>
         TabAsync(brandId, "Sessions", http, brands, audit, async () =>
             (await activity.ListAsync(brandId, limit, cursor, ct)).ToHttp(page => TypedResults.Ok(page)), ct);
+
+    // Kullanım sekmesi: haftalık randevu, kullanılan özellikler, iletilemeyen mesajlar (dilim-12 KK4–KK6, KK9).
+    private static async Task<IResult> GetUsageAsync(
+        Guid brandId, HttpContext http, AdminBrandUsageReader reader, IAuditLog audit, CancellationToken ct)
+    {
+        if (await reader.GetAsync(brandId, ct) is not { } usage)
+        {
+            return Error.NotFound().ToProblem();
+        }
+
+        await WriteViewAsync(http, audit, brandId, "Usage", ct);
+        return TypedResults.Ok(usage);
+    }
 
     // Faturalar sekmesi: salonun manageListInvoices ile aynı sayfa (SubscriptionInvoicePage; T-118).
     private static Task<IResult> ListInvoicesAsync(
@@ -320,7 +334,7 @@ internal static class AdminBrandEndpoints
         return after is { } updated ? VersionedResults.Versioned(http, updated.Version, updated.Detail) : Error.NotFound().ToProblem();
     }
 
-    // Kural: sözleşme adminGetBrand — AuditLog Action = View, EntityType = Brand, changes.section (Summary, Sessions, Invoices, Credits, Payments).
+    // Kural: sözleşme adminGetBrand — AuditLog Action = View, EntityType = Brand, changes.section (Summary, Sessions, Usage, Invoices, Credits, Payments).
     private static Task WriteViewAsync(HttpContext http, IAuditLog audit, Guid brandId, string section, CancellationToken ct) =>
         audit.WriteAsync(
             Entry(http, brandId, AuditAction.View, BrandEntity, brandId, new Dictionary<string, object?>(StringComparer.Ordinal) { ["section"] = section }),

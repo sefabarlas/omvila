@@ -55,6 +55,8 @@ public static class SalesModule
         services.AddScoped<MyCommissionSummaryReader>();
         // Dilim 6 raporlar (T-120): hak edilen gelir, tahsilat, prim raporu; net tahsilat Genel bakış ve gün sonu özeti için.
         services.AddScoped<ICollectionQueries, CollectionLedger>();
+        // Platform paneli "Kullandığı özellikler" (T-185).
+        services.AddScoped<IPlatformSalesStats, PlatformSalesStats>();
         services.AddScoped<Features.Reports.ReportReader>();
         services.AddScoped<Features.Reports.CommissionReportReader>();
         services.AddUniqueConstraintError(CashDayCloseConfiguration.BranchDayIndex, ErrorCodes.CashDayAlreadyClosed);

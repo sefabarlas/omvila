@@ -46,7 +46,7 @@ internal sealed partial class DispatchNotifications(
     IOptions<SmsOptions> smsOptions,
     ILogger<DispatchNotifications> logger) : IPeriodicJob
 {
-    public const string InsufficientCredits = "insufficient_credits";
+    public const string InsufficientCredits = UndeliveredReason.CreditsCode;
 
     /// <summary>SMS kapalı ve mesajı taşıyacak başka kanal yok (T-177).</summary>
     public const string SmsDisabled = "sms_disabled";
