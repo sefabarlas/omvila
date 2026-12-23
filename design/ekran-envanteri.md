@@ -424,6 +424,18 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 | [Fiyatlar](ekranlar/tanitim-sitesi/Fiyatlar.png) | Fiyatlar (masaüstü) | 6 | — | ✓ |
 | [FiyatlarMobil](ekranlar/tanitim-sitesi/FiyatlarMobil.png) | Fiyatlar (mobil) | 6 | — | ✓ |
 | [TemaMenu](ekranlar/tanitim-sitesi/TemaMenu.png) | Tema menüsü açık | 6 | — | ✓ |
+| [Kapora](ekranlar/tanitim-sitesi/Kapora.png) | Kapora (masaüstü) | — | — | ✓ |
+| [KaporaMobil](ekranlar/tanitim-sitesi/KaporaMobil.png) | Kapora (mobil) | — | — | ✓ |
+| [Kuafor](ekranlar/tanitim-sitesi/Kuafor.png) | İşletme türü: Kuaför (masaüstü) | — | — | ✓ |
+| [KuaforMobil](ekranlar/tanitim-sitesi/KuaforMobil.png) | İşletme türü: Kuaför (mobil) | — | — | ✓ |
+| [Berber](ekranlar/tanitim-sitesi/Berber.png) | İşletme türü: Berber (masaüstü) | — | — | ✓ |
+| [BerberMobil](ekranlar/tanitim-sitesi/BerberMobil.png) | İşletme türü: Berber (mobil) | — | — | ✓ |
+| [GuzellikMerkezi](ekranlar/tanitim-sitesi/GuzellikMerkezi.png) | İşletme türü: Güzellik salonu (masaüstü) | — | — | ✓ |
+| [GuzellikMerkeziMobil](ekranlar/tanitim-sitesi/GuzellikMerkeziMobil.png) | İşletme türü: Güzellik salonu (mobil) | — | — | ✓ |
+| [SpaMasaj](ekranlar/tanitim-sitesi/SpaMasaj.png) | İşletme türü: Spa ve masaj (masaüstü) | — | — | ✓ |
+| [SpaMasajMobil](ekranlar/tanitim-sitesi/SpaMasajMobil.png) | İşletme türü: Spa ve masaj (mobil) | — | — | ✓ |
+| [Diyetisyen](ekranlar/tanitim-sitesi/Diyetisyen.png) | İşletme türü: Diyetisyen (masaüstü) | — | — | ✓ |
+| [DiyetisyenMobil](ekranlar/tanitim-sitesi/DiyetisyenMobil.png) | İşletme türü: Diyetisyen (mobil) | — | — | ✓ |
 | [Yakinda](ekranlar/tanitim-sitesi/Yakinda.png) | Yakında yayında (masaüstü) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaMobil](ekranlar/tanitim-sitesi/YakindaMobil.png) | Yakında yayında (mobil) | — | publicCreateLaunchNotification | ✓ |
 | [YakindaTamam](ekranlar/tanitim-sitesi/YakindaTamam.png) | Yakında yayında, kayıt alındı (masaüstü) | — | publicCreateLaunchNotification | ✓ |
