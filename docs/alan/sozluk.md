@@ -75,6 +75,7 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Ödeme gecikti | `SubscriptionStatus.PastDue` | |
 | Salt okunur | `SubscriptionStatus.ReadOnly` | |
 | Denetim kaydı | `AuditLog` | |
+| Dikkat işareti (Markalar "Dikkat") | `AdminBrandAttention` | Platform panelinde türetilir, saklanmaz; nedenler `AdminBrandAttentionReason` (Dilim 12, T-185) |
 | Onay kuyrukları | `PaymentNotice` + `BrandSmsSender` (Pending) | |
 | Özel gün / Kapalı gün | `WorkingHoursOverride` | |
 | İzin / tatil (personel) | `TimeOff` | |
