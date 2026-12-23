@@ -169,10 +169,16 @@ Proje: `web/platform-panel` · Klasör: `design/ekranlar/platform-paneli/`
 | Ekran | Ne | Dilim | API işlemleri | Koyu |
 |---|---|---|---|---|
 | [Main](ekranlar/platform-paneli/Main.png) | Genel bakış, aktivasyon hunisi | 6 | adminGetOverview | ✓ |
-| [PMarkalar](ekranlar/platform-paneli/PMarkalar.png) | Markalar | 6 | adminListBrands | ✓ |
-| [PMarkaDetay](ekranlar/platform-paneli/PMarkaDetay.png) | Marka detayı, kontör hareketleri | 6 | adminGetBrand, adminGrantCredits | ✓ |
+| [PMarkalar](ekranlar/platform-paneli/PMarkalar.png) | Markalar; Dikkat sütunu (Dilim 12) | 6, 12 | adminListBrands | ✓ |
+| [PMarkalarDikkat](ekranlar/platform-paneli/PMarkalarDikkat.png) | Markalar: "Dikkat isteyen" süzgeci | 12 | adminListBrands | ✓ |
+| [PMarkaDetay](ekranlar/platform-paneli/PMarkaDetay.png) | Marka detayı: zaman çizelgesi, son giriş, kontör hareketleri | 6, 12 | adminGetBrand, adminGrantCredits | ✓ |
 | [PMarkaDetayYonetici](ekranlar/platform-paneli/PMarkaDetayYonetici.png) | Marka detayı: Yönetici rolü | 6 | adminGetBrand | ✓ |
 | [PMarkaDetayKontor](ekranlar/platform-paneli/PMarkaDetayKontor.png) | Marka detayı: Kontör sekmesi | 6 | adminListBrandCreditTransactions | ✓ |
+| [PMarkaDetayKurulum](ekranlar/platform-paneli/PMarkaDetayKurulum.png) | Marka detayı: kurulumu bitmemiş marka, Kurulum kartı ve dikkat şeridi | 12 | adminGetBrand | ✓ |
+| [PMarkaDetayEtkinlik](ekranlar/platform-paneli/PMarkaDetayEtkinlik.png) | Marka detayı: Etkinlik sekmesi (son 30 günün girişleri, uygulama cihazları) | 12 | adminListBrandSessions | ✓ |
+| [PMarkaDetayEtkinlikBos](ekranlar/platform-paneli/PMarkaDetayEtkinlikBos.png) | Etkinlik: son 30 günde giriş yok | 12 | adminListBrandSessions | ✓ |
+| [PMarkaDetayKullanim](ekranlar/platform-paneli/PMarkaDetayKullanim.png) | Marka detayı: Kullanım sekmesi (haftalık randevu, özellikler, iletilemeyen mesajlar) | 12 | adminGetBrandUsage | ✓ |
+| [PMarkaDetayKullanimBos](ekranlar/platform-paneli/PMarkaDetayKullanimBos.png) | Kullanım: henüz randevu ve iletilemeyen mesaj yok | 12 | adminGetBrandUsage | ✓ |
 | [PMarkaDetayKontorEkle](ekranlar/platform-paneli/PMarkaDetayKontorEkle.png) | Kontör ekle penceresi | 6 | adminGrantCredits | ✓ |
 | [POnay](ekranlar/platform-paneli/POnay.png) | Onay kuyrukları | 6 | adminListApprovalQueue | ✓ |
 | [POnaySms](ekranlar/platform-paneli/POnaySms.png) | Onay kuyrukları: SMS başlığı | 6 | adminApproveSmsSender, adminRejectSmsSender | ✓ |
