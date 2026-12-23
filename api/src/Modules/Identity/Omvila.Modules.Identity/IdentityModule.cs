@@ -91,6 +91,7 @@ public static class IdentityModule
         services.AddScoped<IPlatformUserProvisioning>(sp => sp.GetRequiredService<PlatformUsers>());
         services.AddScoped<IBrandOwnerDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
         services.AddScoped<IBrandSignInDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
+        services.AddScoped<IBrandSessionDirectory, BrandSessions>();
         services.AddScoped<IUserNameDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
     }
 

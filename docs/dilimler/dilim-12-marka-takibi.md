@@ -47,7 +47,7 @@ Eklemeler kırıcı değildir. İzin: `platform.brands.view`.
 
 ## Kabul kriterleri
 1. **Kurulum:** Given yalnız kaydolmuş marka, When `adminGetBrand`, Then beş adımdan biri tamamdır ve randevu alınamadığı döner; beş adım tamamlanınca `onboarding` null olur ve kart görünmez.
-2. **Oturumlar:** Given web'den girip çıkan sahip ve uygulamada oturumu açık personel, When `adminListBrandSessions`, Then iki satır döner: ilki kapanış anıyla, ikincisi açık. Jeton yenilemek yeni satır üretmez, son etkinliği ilerletir. 30 günden eski oturum dönmez.
+2. **Oturumlar:** Given web'den girip çıkan sahip ve uygulamada oturumu açık personel, When `adminListBrandSessions`, Then iki satır döner: ilki kapanış anıyla, ikincisi açık. Jeton yenilemek yeni satır üretmez, son etkinliği ilerletir. Süresi dolan oturum kapanmış döner. Son 30 günde etkin olmayan oturum dönmez.
 3. **Zaman çizelgesi:** Given ilk randevusu panelden, ikincisi online alınmış marka, Then ilk randevu ve ilk online randevu ayrı anlarla döner; ödeme yoksa `null`.
 4. **Haftalık kullanım:** haftalar Pazartesi başlar (Europe/Istanbul), sekiz satırdır; taslak ve iptal sayılmaz; randevusuz hafta 0 döner.
 5. **Özellikler:** Given son 30 günde bir kapora işaretlenmiş, paket satılmamış marka, Then kapora "kullanıyor", paketler "kullanmıyor" döner.
