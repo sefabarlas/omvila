@@ -4,12 +4,16 @@
 
 // ignore_for_file: unused_element
 import 'package:omvila_api/src/model/sms_sender.dart';
+import 'package:omvila_api/src/model/admin_brand_attention.dart';
+import 'package:omvila_api/src/model/admin_brand_last_sign_in.dart';
 import 'package:omvila_api/src/model/industry_code.dart';
+import 'package:omvila_api/src/model/admin_brand_timeline.dart';
 import 'package:omvila_api/src/model/admin_credit_transaction.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_subscription.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_owner.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_appointments_this_month.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_credits.dart';
+import 'package:omvila_api/src/model/admin_brand_onboarding.dart';
 import 'package:omvila_api/src/model/branch_ref.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -65,6 +69,14 @@ class AdminBrandDetail {
     required  this.appointmentsThisMonth,
 
     required  this.recentCreditTransactions,
+
+     this.onboarding,
+
+     this.timeline,
+
+     this.lastSignIn,
+
+     this.attention,
 
     required  this.version,
   });
@@ -302,6 +314,57 @@ class AdminBrandDetail {
 
 
 
+      /// \"Kurulum\" kartı; beş adım tamamlanınca null
+  @JsonKey(
+    
+    name: r'onboarding',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminBrandOnboarding? onboarding;
+
+
+
+  @JsonKey(
+    
+    name: r'timeline',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminBrandTimeline? timeline;
+
+
+
+      /// \"Son giriş\"; kayıtlı oturum yoksa null
+  @JsonKey(
+    
+    name: r'lastSignIn',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminBrandLastSignIn? lastSignIn;
+
+
+
+      /// Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur
+  @JsonKey(
+    
+    name: r'attention',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminBrandAttention>? attention;
+
+
+
       /// Kaynak sürümü (ETag ile aynı değer)
   @JsonKey(
     
@@ -337,6 +400,10 @@ class AdminBrandDetail {
       other.credits == credits &&
       other.appointmentsThisMonth == appointmentsThisMonth &&
       other.recentCreditTransactions == recentCreditTransactions &&
+      other.onboarding == onboarding &&
+      other.timeline == timeline &&
+      other.lastSignIn == lastSignIn &&
+      other.attention == attention &&
       other.version == version;
 
     @override
@@ -359,6 +426,10 @@ class AdminBrandDetail {
         credits.hashCode +
         appointmentsThisMonth.hashCode +
         recentCreditTransactions.hashCode +
+        (onboarding == null ? 0 : onboarding.hashCode) +
+        timeline.hashCode +
+        (lastSignIn == null ? 0 : lastSignIn.hashCode) +
+        attention.hashCode +
         version.hashCode;
 
   factory AdminBrandDetail.fromJson(Map<String, dynamic> json) => _$AdminBrandDetailFromJson(json);

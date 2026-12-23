@@ -49,6 +49,14 @@ abstract class _$AdminBrandDetailCWProxy {
     List<AdminCreditTransaction> recentCreditTransactions,
   );
 
+  AdminBrandDetail onboarding(AdminBrandOnboarding? onboarding);
+
+  AdminBrandDetail timeline(AdminBrandTimeline? timeline);
+
+  AdminBrandDetail lastSignIn(AdminBrandLastSignIn? lastSignIn);
+
+  AdminBrandDetail attention(List<AdminBrandAttention>? attention);
+
   AdminBrandDetail version(String version);
 
   /// Creates a new instance with the provided field values.
@@ -78,6 +86,10 @@ abstract class _$AdminBrandDetailCWProxy {
     AdminBrandDetailCredits credits,
     AdminBrandDetailAppointmentsThisMonth appointmentsThisMonth,
     List<AdminCreditTransaction> recentCreditTransactions,
+    AdminBrandOnboarding? onboarding,
+    AdminBrandTimeline? timeline,
+    AdminBrandLastSignIn? lastSignIn,
+    List<AdminBrandAttention>? attention,
     String version,
   });
 }
@@ -161,6 +173,22 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
   ) => call(recentCreditTransactions: recentCreditTransactions);
 
   @override
+  AdminBrandDetail onboarding(AdminBrandOnboarding? onboarding) =>
+      call(onboarding: onboarding);
+
+  @override
+  AdminBrandDetail timeline(AdminBrandTimeline? timeline) =>
+      call(timeline: timeline);
+
+  @override
+  AdminBrandDetail lastSignIn(AdminBrandLastSignIn? lastSignIn) =>
+      call(lastSignIn: lastSignIn);
+
+  @override
+  AdminBrandDetail attention(List<AdminBrandAttention>? attention) =>
+      call(attention: attention);
+
+  @override
   AdminBrandDetail version(String version) => call(version: version);
 
   /// Creates a new instance with the provided field values.
@@ -191,6 +219,10 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
     Object? credits = const $CopyWithPlaceholder(),
     Object? appointmentsThisMonth = const $CopyWithPlaceholder(),
     Object? recentCreditTransactions = const $CopyWithPlaceholder(),
+    Object? onboarding = const $CopyWithPlaceholder(),
+    Object? timeline = const $CopyWithPlaceholder(),
+    Object? lastSignIn = const $CopyWithPlaceholder(),
+    Object? attention = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandDetail(
@@ -280,6 +312,22 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
           ? _value.recentCreditTransactions
           // ignore: cast_nullable_to_non_nullable
           : recentCreditTransactions as List<AdminCreditTransaction>,
+      onboarding: onboarding == const $CopyWithPlaceholder()
+          ? _value.onboarding
+          // ignore: cast_nullable_to_non_nullable
+          : onboarding as AdminBrandOnboarding?,
+      timeline: timeline == const $CopyWithPlaceholder()
+          ? _value.timeline
+          // ignore: cast_nullable_to_non_nullable
+          : timeline as AdminBrandTimeline?,
+      lastSignIn: lastSignIn == const $CopyWithPlaceholder()
+          ? _value.lastSignIn
+          // ignore: cast_nullable_to_non_nullable
+          : lastSignIn as AdminBrandLastSignIn?,
+      attention: attention == const $CopyWithPlaceholder()
+          ? _value.attention
+          // ignore: cast_nullable_to_non_nullable
+          : attention as List<AdminBrandAttention>?,
       version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
@@ -299,112 +347,132 @@ extension $AdminBrandDetailCopyWith on AdminBrandDetail {
 // JsonSerializableGenerator
 // **************************************************************************
 
-AdminBrandDetail _$AdminBrandDetailFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('AdminBrandDetail', json, ($checkedConvert) {
-      $checkKeys(
-        json,
-        requiredKeys: const [
-          'id',
-          'name',
-          'slug',
-          'industryCode',
-          'city',
-          'brandStatus',
-          'createdUtc',
-          'bookingUrl',
-          'owner',
-          'branches',
-          'activeStaffCount',
-          'customerCount',
-          'googleCalendarConnectedStaffCount',
-          'smsSender',
-          'subscription',
-          'credits',
-          'appointmentsThisMonth',
-          'recentCreditTransactions',
-          'version',
-        ],
-      );
-      final val = AdminBrandDetail(
-        id: $checkedConvert('id', (v) => v as String),
-        name: $checkedConvert('name', (v) => v as String),
-        slug: $checkedConvert('slug', (v) => v as String),
-        industryCode: $checkedConvert(
-          'industryCode',
-          (v) => $enumDecode(
-            _$IndustryCodeEnumMap,
-            v,
-            unknownValue: IndustryCode.unknownDefaultOpenApi,
-          ),
-        ),
-        city: $checkedConvert('city', (v) => v as String?),
-        brandStatus: $checkedConvert(
-          'brandStatus',
-          (v) => $enumDecode(
-            _$AdminBrandDetailBrandStatusEnumEnumMap,
-            v,
-            unknownValue: AdminBrandDetailBrandStatusEnum.unknownDefaultOpenApi,
-          ),
-        ),
-        createdUtc: $checkedConvert(
-          'createdUtc',
-          (v) => DateTime.parse(v as String),
-        ),
-        bookingUrl: $checkedConvert('bookingUrl', (v) => v as String),
-        owner: $checkedConvert(
-          'owner',
-          (v) => AdminBrandDetailOwner.fromJson(v as Map<String, dynamic>),
-        ),
-        branches: $checkedConvert(
-          'branches',
-          (v) => (v as List<dynamic>)
-              .map((e) => BranchRef.fromJson(e as Map<String, dynamic>))
-              .toList(),
-        ),
-        activeStaffCount: $checkedConvert(
-          'activeStaffCount',
-          (v) => (v as num).toInt(),
-        ),
-        customerCount: $checkedConvert(
-          'customerCount',
-          (v) => (v as num).toInt(),
-        ),
-        googleCalendarConnectedStaffCount: $checkedConvert(
-          'googleCalendarConnectedStaffCount',
-          (v) => (v as num).toInt(),
-        ),
-        smsSender: $checkedConvert(
-          'smsSender',
-          (v) => SmsSender.fromJson(v as Map<String, dynamic>),
-        ),
-        subscription: $checkedConvert(
-          'subscription',
-          (v) =>
-              AdminBrandDetailSubscription.fromJson(v as Map<String, dynamic>),
-        ),
-        credits: $checkedConvert(
-          'credits',
-          (v) => AdminBrandDetailCredits.fromJson(v as Map<String, dynamic>),
-        ),
-        appointmentsThisMonth: $checkedConvert(
-          'appointmentsThisMonth',
-          (v) => AdminBrandDetailAppointmentsThisMonth.fromJson(
-            v as Map<String, dynamic>,
-          ),
-        ),
-        recentCreditTransactions: $checkedConvert(
-          'recentCreditTransactions',
-          (v) => (v as List<dynamic>)
-              .map(
-                (e) =>
-                    AdminCreditTransaction.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
-        ),
-        version: $checkedConvert('version', (v) => v as String),
-      );
-      return val;
-    });
+AdminBrandDetail _$AdminBrandDetailFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('AdminBrandDetail', json, ($checkedConvert) {
+  $checkKeys(
+    json,
+    requiredKeys: const [
+      'id',
+      'name',
+      'slug',
+      'industryCode',
+      'city',
+      'brandStatus',
+      'createdUtc',
+      'bookingUrl',
+      'owner',
+      'branches',
+      'activeStaffCount',
+      'customerCount',
+      'googleCalendarConnectedStaffCount',
+      'smsSender',
+      'subscription',
+      'credits',
+      'appointmentsThisMonth',
+      'recentCreditTransactions',
+      'version',
+    ],
+  );
+  final val = AdminBrandDetail(
+    id: $checkedConvert('id', (v) => v as String),
+    name: $checkedConvert('name', (v) => v as String),
+    slug: $checkedConvert('slug', (v) => v as String),
+    industryCode: $checkedConvert(
+      'industryCode',
+      (v) => $enumDecode(
+        _$IndustryCodeEnumMap,
+        v,
+        unknownValue: IndustryCode.unknownDefaultOpenApi,
+      ),
+    ),
+    city: $checkedConvert('city', (v) => v as String?),
+    brandStatus: $checkedConvert(
+      'brandStatus',
+      (v) => $enumDecode(
+        _$AdminBrandDetailBrandStatusEnumEnumMap,
+        v,
+        unknownValue: AdminBrandDetailBrandStatusEnum.unknownDefaultOpenApi,
+      ),
+    ),
+    createdUtc: $checkedConvert(
+      'createdUtc',
+      (v) => DateTime.parse(v as String),
+    ),
+    bookingUrl: $checkedConvert('bookingUrl', (v) => v as String),
+    owner: $checkedConvert(
+      'owner',
+      (v) => AdminBrandDetailOwner.fromJson(v as Map<String, dynamic>),
+    ),
+    branches: $checkedConvert(
+      'branches',
+      (v) => (v as List<dynamic>)
+          .map((e) => BranchRef.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
+    activeStaffCount: $checkedConvert(
+      'activeStaffCount',
+      (v) => (v as num).toInt(),
+    ),
+    customerCount: $checkedConvert('customerCount', (v) => (v as num).toInt()),
+    googleCalendarConnectedStaffCount: $checkedConvert(
+      'googleCalendarConnectedStaffCount',
+      (v) => (v as num).toInt(),
+    ),
+    smsSender: $checkedConvert(
+      'smsSender',
+      (v) => SmsSender.fromJson(v as Map<String, dynamic>),
+    ),
+    subscription: $checkedConvert(
+      'subscription',
+      (v) => AdminBrandDetailSubscription.fromJson(v as Map<String, dynamic>),
+    ),
+    credits: $checkedConvert(
+      'credits',
+      (v) => AdminBrandDetailCredits.fromJson(v as Map<String, dynamic>),
+    ),
+    appointmentsThisMonth: $checkedConvert(
+      'appointmentsThisMonth',
+      (v) => AdminBrandDetailAppointmentsThisMonth.fromJson(
+        v as Map<String, dynamic>,
+      ),
+    ),
+    recentCreditTransactions: $checkedConvert(
+      'recentCreditTransactions',
+      (v) => (v as List<dynamic>)
+          .map(
+            (e) => AdminCreditTransaction.fromJson(e as Map<String, dynamic>),
+          )
+          .toList(),
+    ),
+    onboarding: $checkedConvert(
+      'onboarding',
+      (v) => v == null
+          ? null
+          : AdminBrandOnboarding.fromJson(v as Map<String, dynamic>),
+    ),
+    timeline: $checkedConvert(
+      'timeline',
+      (v) => v == null
+          ? null
+          : AdminBrandTimeline.fromJson(v as Map<String, dynamic>),
+    ),
+    lastSignIn: $checkedConvert(
+      'lastSignIn',
+      (v) => v == null
+          ? null
+          : AdminBrandLastSignIn.fromJson(v as Map<String, dynamic>),
+    ),
+    attention: $checkedConvert(
+      'attention',
+      (v) => (v as List<dynamic>?)
+          ?.map((e) => AdminBrandAttention.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
+    version: $checkedConvert('version', (v) => v as String),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$AdminBrandDetailToJson(AdminBrandDetail instance) =>
     <String, dynamic>{
@@ -430,6 +498,10 @@ Map<String, dynamic> _$AdminBrandDetailToJson(AdminBrandDetail instance) =>
       'recentCreditTransactions': instance.recentCreditTransactions
           .map((e) => e.toJson())
           .toList(),
+      'onboarding': ?instance.onboarding?.toJson(),
+      'timeline': ?instance.timeline?.toJson(),
+      'lastSignIn': ?instance.lastSignIn?.toJson(),
+      'attention': ?instance.attention?.map((e) => e.toJson()).toList(),
       'version': instance.version,
     };
 

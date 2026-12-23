@@ -30,3 +30,6 @@ Sözleşmede: `publicGetAppVersionPolicy` (`GET /public/app-version-policies/{ap
 
 ## İlk giriş ipuçları (T-184)
 Sözleşmede: `manageMarkHintSeen` (`PUT /manage/me/hints/{hint}`; 204, tekrar çağrı aynı sonucu verir), `ManageSession.user.seenHints` (kapatılan ipuçları, `HintKey`). İpucu kartı işletme uygulamasındadır (TakvimIpucu, KaporaOnayIpucu, OdemeAlIpucu, SiraIpucu, BeklemeIpucu); kayıt kullanıcıya bağlıdır, markadan bağımsızdır.
+
+## Marka takibi (Dilim 12, T-185)
+Sözleşmede: `adminListBrandSessions` (`GET /admin/brands/{brandId}/sessions`; Etkinlik sekmesi, oturumlar ve cihazlar), `adminGetBrandUsage` (`GET /admin/brands/{brandId}/usage`; Kullanım sekmesi). `AdminBrandDetail.onboarding/timeline/lastSignIn/attention`, `AdminBrandListItem.attention`, `adminListBrands` `filter=NeedsAttention`. Yeni alanlar API doldurana kadar `required` listesinde değildir. Genel bakış'taki `AdminAttentionBrand.reason` değişmez; yeni nedenler `AdminBrandAttentionReason`'dadır.

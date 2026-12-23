@@ -7726,8 +7726,8 @@ paths:
       operationId: adminListBrands
       summary: Markalar
       description: |
-        Platform paneli Markalar (PMarkalar): "412 aktif · 64 denemede", filtreler (Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık) ve tablo
-        (Marka, Plan, Durum, Şube, Bu ay randevu). "Kapora açık" = etkin kapora IBAN hesabı olan marka (BrandBankAccount.IsActive = true).
+        Platform paneli Markalar (PMarkalar): "412 aktif · 64 denemede", filtreler (Tümü, Dikkat isteyen, Denemede, Ödeme gecikti, Salt okunur, Kapora açık) ve tablo
+        (Marka, Plan, Durum, Dikkat, Şube, Bu ay randevu). "Dikkat isteyen" (PMarkalarDikkat) = en az bir dikkat işareti olan marka (attention boş değil). "Kapora açık" = etkin kapora IBAN hesabı olan marka (BrandBankAccount.IsActive = true).
         q marka adı, bağlantı adı (slug) veya sahibin telefonunun son 4 hanesiyle arar. Ada göre sıralı. Liste görüntülemesi denetime yazılmaz;
         tek markanın açılışı (adminGetBrand) yazılır. İzin: platform.brands.view (bütün platform rolleri).
       security: [ { adminBearer: [] } ]
@@ -7735,8 +7735,8 @@ paths:
         - name: filter
           in: query
           required: false
-          description: Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık
-          schema: { type: string, enum: [All, Trialing, PastDue, ReadOnly, DepositEnabled], default: All }
+          description: Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık, Dikkat isteyen
+          schema: { type: string, enum: [All, Trialing, PastDue, ReadOnly, DepositEnabled, NeedsAttention], default: All }
         - name: q
           in: query
           required: false
@@ -7768,6 +7768,7 @@ paths:
                     appointmentsThisMonth: 412
                     creditBalance: 1240
                     depositEnabled: true
+                    attention: []
                 nextCursor: null
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -7781,10 +7782,11 @@ paths:
       operationId: adminGetBrand
       summary: Marka detayı (Özet)
       description: |
-        PMarkaDetay "Özet" sekmesi: abonelik, kontör, bu ay randevu ve abonelik ödemesi kartları, "Marka bilgileri" ve son 30 günün "Kontör hareketleri".
+        PMarkaDetay "Özet" sekmesi: abonelik, kontör, bu ay randevu ve abonelik ödemesi kartları, "Marka bilgileri", "Zaman çizelgesi" ve son 30 günün "Kontör hareketleri".
+        PMarkaDetayKurulum: kurulumu bitmemiş markada "Kurulum" kartı (onboarding) ve dikkat şeridi (attention).
         Her açılış denetime yazılır (AuditLog Action = View, EntityType = Brand, changes.section = Summary): "Bu görüntüleme denetim kaydına yazıldı."
         Telefonlar her zaman maskelidir; platform kullanıcısı marka verisini değiştiremez, yalnız plan, kontör, durum ve eşleştirme işlemleri yapar.
-        Diğer sekmeler: adminListBrandInvoices (Abonelik ve fatura), adminListBrandCreditTransactions (Kontör), adminListBrandPaymentNotices (Ödemeler),
+        Diğer sekmeler: adminGetBrandUsage (Kullanım), adminListBrandSessions (Etkinlik), adminListBrandInvoices (Abonelik ve fatura), adminListBrandCreditTransactions (Kontör), adminListBrandPaymentNotices (Ödemeler),
         adminListAuditLog?brandId= (Denetim kaydı). ETag, durum ve plan değişikliklerinde If-Match ile gönderilir. İzin: platform.brands.view.
       security: [ { adminBearer: [] } ]
       responses:
@@ -7832,7 +7834,99 @@ paths:
                   - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa301, occurredUtc: '2026-11-18T12:00:00Z', type: Purchase, credits: 1000, balanceAfter: 1240, note: null }
                   - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa302, occurredUtc: '2026-11-18T06:00:00Z', type: Usage, credits: -46, balanceAfter: 240, note: null }
                   - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa303, occurredUtc: '2026-11-11T09:00:00Z', type: TrialGift, credits: 500, balanceAfter: 500, note: null }
+                onboarding: null
+                timeline:
+                  signedUpUtc: '2026-11-11T09:00:00Z'
+                  firstServiceUtc: '2026-11-11T09:41:00Z'
+                  firstAppointmentUtc: '2026-11-11T10:05:00Z'
+                  firstOnlineAppointmentUtc: '2026-11-12T06:18:00Z'
+                  firstSubscriptionPaymentUtc: null
+                lastSignIn: { signedInUtc: '2026-11-20T06:12:00Z', fullName: Defne Kaya }
+                attention: []
                 version: 'W/"5120"'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/admin/brands/{brandId}/sessions:
+    parameters:
+      - $ref: '#/components/parameters/BrandIdPath'
+    get:
+      tags: [admin-brands]
+      operationId: adminListBrandSessions
+      summary: Marka oturumları ("Etkinlik" sekmesi)
+      description: |
+        PMarkaDetayEtkinlik: markanın kullanıcılarının son 30 günde açılan veya etkin olan oturumları, girişe göre yeniden eskiye, ve OMVILA İşletme cihazları.
+        Bir giriş bir satırdır; jeton yenilemek yeni satır üretmez, lastActiveUtc'yi ilerletir. closedUtc çıkışta veya yetki değişikliğinde dolar;
+        ikisi ayrılmaz ("Kapandı"). IP adresi, telefon ve tarayıcı bilgisi dönmez. Uygulama sürümü oturuma bağlı değildir, cihaz satırındadır.
+        Sekmenin açılışı denetime yazılır (View, changes.section = Sessions). İzin: platform.brands.view.
+      security: [ { adminBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Oturum sayfası
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminBrandSessionPage'
+              example:
+                items:
+                  - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb101, fullName: Mert Demir, role: Staff, client: BusinessApp, signedInUtc: '2026-11-20T06:12:00Z', lastActiveUtc: '2026-11-20T09:40:00Z', closedUtc: null }
+                  - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb102, fullName: Defne Kaya, role: Owner, client: Web, signedInUtc: '2026-11-19T07:05:00Z', lastActiveUtc: '2026-11-19T15:30:00Z', closedUtc: '2026-11-19T15:31:00Z' }
+                nextCursor: null
+                devices:
+                  - { fullName: Mert Demir, platform: Android, appVersion: 1.0.0, lastSeenUtc: '2026-11-20T09:40:00Z' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/admin/brands/{brandId}/usage:
+    parameters:
+      - $ref: '#/components/parameters/BrandIdPath'
+    get:
+      tags: [admin-brands]
+      operationId: adminGetBrandUsage
+      summary: Marka kullanımı ("Kullanım" sekmesi)
+      description: |
+        PMarkaDetayKullanim: son 8 haftanın randevu sayıları (Pazartesi başlar, Europe/Istanbul; taslak ve iptal sayılmaz), son 30 günde kullanılan
+        özellikler ve son 30 günün iletilemeyen mesajları. Yalnız sayı döner; müşteri adı, telefon ve mesaj metni dönmez.
+        Sekmenin açılışı denetime yazılır (View, changes.section = Usage). İzin: platform.brands.view.
+      security: [ { adminBearer: [] } ]
+      responses:
+        '200':
+          description: Marka kullanımı
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminBrandUsage'
+              example:
+                weeks:
+                  - { weekStart: '2026-09-28', appointmentCount: 22, onlineCount: 10 }
+                  - { weekStart: '2026-10-05', appointmentCount: 24, onlineCount: 11 }
+                  - { weekStart: '2026-10-12', appointmentCount: 21, onlineCount: 9 }
+                  - { weekStart: '2026-10-19', appointmentCount: 23, onlineCount: 11 }
+                  - { weekStart: '2026-10-26', appointmentCount: 21, onlineCount: 9 }
+                  - { weekStart: '2026-11-02', appointmentCount: 19, onlineCount: 8 }
+                  - { weekStart: '2026-11-09', appointmentCount: 13, onlineCount: 5 }
+                  - { weekStart: '2026-11-16', appointmentCount: 6, onlineCount: 2 }
+                features:
+                  - { feature: Deposit, inUse: true, configured: true, count: 9 }
+                  - { feature: CashRegister, inUse: true, configured: true, count: 61 }
+                  - { feature: Packages, inUse: false, configured: true, count: 0 }
+                  - { feature: LoyaltyCard, inUse: false, configured: false, count: 0 }
+                  - { feature: GiftVouchers, inUse: false, configured: true, count: 0 }
+                  - { feature: ProductSales, inUse: false, configured: true, count: 0 }
+                  - { feature: BusinessApp, inUse: true, configured: true, count: 2 }
+                undeliveredMessages:
+                  attemptedCount: 96
+                  undeliveredCount: 17
+                  reasons:
+                    - { reason: InsufficientCredits, channel: Sms, count: 14, lastOccurredUtc: '2026-11-20T08:15:00Z' }
+                    - { reason: InvalidNumber, channel: Sms, count: 2, lastOccurredUtc: '2026-11-17T12:00:00Z' }
+                    - { reason: Undelivered, channel: Sms, count: 1, lastOccurredUtc: '2026-11-12T09:20:00Z' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -14108,6 +14202,10 @@ components:
         appointmentsThisMonth: { type: integer, minimum: 0, description: '"Bu ay randevu"' }
         creditBalance: { type: integer, minimum: 0, description: Kontör bakiyesi }
         depositEnabled: { type: boolean, description: '"Kapora açık": etkin kapora IBAN hesabı var' }
+        attention:
+          type: array
+          description: Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur
+          items: { $ref: '#/components/schemas/AdminBrandAttention' }
     AdminBrandPage:
       type: object
       description: Marka sayfası
@@ -14227,7 +14325,161 @@ components:
           type: array
           description: Son 30 günün kontör hareketleri (en fazla 10)
           items: { $ref: '#/components/schemas/AdminCreditTransaction' }
+        onboarding:
+          description: '"Kurulum" kartı; beş adım tamamlanınca null'
+          oneOf:
+            - $ref: '#/components/schemas/AdminBrandOnboarding'
+            - type: 'null'
+        timeline: { $ref: '#/components/schemas/AdminBrandTimeline' }
+        lastSignIn:
+          description: '"Son giriş"; kayıtlı oturum yoksa null'
+          oneOf:
+            - $ref: '#/components/schemas/AdminBrandLastSignIn'
+            - type: 'null'
+        attention:
+          type: array
+          description: Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur
+          items: { $ref: '#/components/schemas/AdminBrandAttention' }
         version: { $ref: '#/components/schemas/Version' }
+    AdminBrandOnboarding:
+      type: object
+      description: Markanın kurulum durumu; adımlar salon panelindeki kurulum listesiyle aynı kuraldan gelir
+      required: [checklist, canTakeBookings]
+      properties:
+        checklist: { $ref: '#/components/schemas/OnboardingChecklist' }
+        canTakeBookings: { type: boolean, description: Çalışma saati ve hizmet girilmiş; değilse rezervasyon sayfasından randevu alınamaz }
+    AdminBrandTimeline:
+      type: object
+      description: '"Zaman çizelgesi"; gerçekleşmeyen adım null ("Henüz yok")'
+      required: [signedUpUtc, firstServiceUtc, firstAppointmentUtc, firstOnlineAppointmentUtc, firstSubscriptionPaymentUtc]
+      properties:
+        signedUpUtc: { type: string, format: date-time, description: Kayıt }
+        firstServiceUtc: { type: [string, 'null'], format: date-time, description: İlk hizmetin eklendiği an }
+        firstAppointmentUtc: { type: [string, 'null'], format: date-time, description: İlk randevunun oluşturulduğu an }
+        firstOnlineAppointmentUtc: { type: [string, 'null'], format: date-time, description: İlk online randevunun oluşturulduğu an }
+        firstSubscriptionPaymentUtc: { type: [string, 'null'], format: date-time, description: İlk abonelik ödemesi }
+    AdminBrandLastSignIn:
+      type: object
+      description: Markadaki en son giriş
+      required: [signedInUtc, fullName]
+      properties:
+        signedInUtc: { type: string, format: date-time, description: Giriş anı }
+        fullName: { type: string, description: Giren kullanıcı, example: Defne Kaya }
+    AdminBrandAttentionReason:
+      type: string
+      description: |
+        PastDue "Ödeme gecikti", CreditsDepleted "Kontör bitti", TrialEnding "Deneme bitiyor", StalledOnboarding "Kurulum takıldı",
+        Inactive "Giriş yok", AppointmentDrop "Randevu düştü", MessagesFailing "Mesaj iletilemiyor". Eşikler sureler-ve-ayarlar.md'dedir.
+      enum: [PastDue, CreditsDepleted, TrialEnding, StalledOnboarding, Inactive, AppointmentDrop, MessagesFailing]
+    AdminBrandAttention:
+      type: object
+      description: Dikkat işareti ve nedenini yazan değerler; işaretle ilgisi olmayan alan dönmez
+      required: [reason]
+      properties:
+        reason: { $ref: '#/components/schemas/AdminBrandAttentionReason' }
+        days: { type: integer, minimum: 0, description: 'PastDue gecikme, TrialEnding kalan, StalledOnboarding kayıttan beri, Inactive son etkinlikten beri geçen gün (30 günden eskiyse dönmez)', example: 6 }
+        missingSteps:
+          type: array
+          description: 'StalledOnboarding: randevu almayı engelleyen eksik adımlar'
+          items: { type: string, enum: [WorkingHours, Services] }
+        hasAppointments: { type: boolean, description: 'TrialEnding: marka hiç randevu aldı mı' }
+        recentAppointmentCount: { type: integer, minimum: 0, description: 'AppointmentDrop: son 7 günün randevusu', example: 8 }
+        weeklyAppointmentAverage: { type: number, minimum: 0, description: 'AppointmentDrop: önceki 4 haftanın haftalık ortalaması', example: 20 }
+        failedMessageCount: { type: integer, minimum: 0, description: 'MessagesFailing: son 7 günün iletilemeyen mesajı (kontör yetersizliği hariç)', example: 7 }
+        attemptedMessageCount: { type: integer, minimum: 0, description: 'MessagesFailing: son 7 günde denenen mesaj', example: 40 }
+    AdminBrandSession:
+      type: object
+      description: '"Etkinlik" satırı: bir giriş'
+      required: [id, fullName, role, client, signedInUtc, lastActiveUtc, closedUtc]
+      properties:
+        id: { type: string, format: uuid, description: Oturum }
+        fullName: { type: string, description: Kullanıcı, example: Defne Kaya }
+        role: { $ref: '#/components/schemas/MembershipRole' }
+        client: { type: string, enum: [Web, BusinessApp], description: Salon paneli (web) veya OMVILA İşletme }
+        signedInUtc: { type: string, format: date-time, description: Giriş }
+        lastActiveUtc: { type: string, format: date-time, description: Son etkinlik (son jeton yenileme) }
+        closedUtc: { type: [string, 'null'], format: date-time, description: Kapanış; oturum açıksa null }
+    AdminBrandDevice:
+      type: object
+      description: OMVILA İşletme kurulu cihaz
+      required: [fullName, platform, appVersion, lastSeenUtc]
+      properties:
+        fullName: { type: string, description: Kullanıcı, example: Mert Demir }
+        platform: { $ref: '#/components/schemas/DevicePlatform' }
+        appVersion: { type: string, description: Son bildirilen sürüm, example: 1.0.0 }
+        lastSeenUtc: { type: string, format: date-time, description: Son görülme }
+    AdminBrandSessionPage:
+      type: object
+      description: Marka oturumları sayfası
+      required: [items, nextCursor, devices]
+      properties:
+        items:
+          type: array
+          description: Yeniden eskiye
+          items: { $ref: '#/components/schemas/AdminBrandSession' }
+        nextCursor: { type: [string, 'null'], description: Sonraki sayfa imleci }
+        devices:
+          type: array
+          description: Son 30 günde görülen cihazlar; her sayfada aynıdır
+          items: { $ref: '#/components/schemas/AdminBrandDevice' }
+    AdminBrandUsageWeek:
+      type: object
+      description: '"Haftalık randevu" satırı'
+      required: [weekStart, appointmentCount, onlineCount]
+      properties:
+        weekStart: { type: string, format: date, description: Haftanın Pazartesi günü }
+        appointmentCount: { type: integer, minimum: 0, description: Randevu (taslak ve iptal hariç) }
+        onlineCount: { type: integer, minimum: 0, description: Bunların online alınanı }
+    AdminBrandFeature:
+      type: string
+      description: Kapora havalesi, Kasa, Paketler, Sadakat kartı, Hediye çeki, Ürün satışı, İşletme uygulaması
+      enum: [Deposit, CashRegister, Packages, LoyaltyCard, GiftVouchers, ProductSales, BusinessApp]
+    AdminBrandFeatureUsage:
+      type: object
+      description: '"Kullandığı özellikler" satırı'
+      required: [feature, inUse, configured, count]
+      properties:
+        feature: { $ref: '#/components/schemas/AdminBrandFeature' }
+        inUse: { type: boolean, description: '"Kullanıyor": son 30 günde en az bir kayıt' }
+        configured: { type: boolean, description: 'Özellik açık; Deposit için IBAN girilmiş, LoyaltyCard için kural açık. Ayar istemeyen özellikte true' }
+        count: { type: integer, minimum: 0, description: Son 30 günün kaydı (BusinessApp için cihaz sayısı) }
+    AdminUndeliveredMessageReason:
+      type: string
+      description: Kontör yetersiz, Numara geçersiz, Teslim edilemedi, Sağlayıcı hatası, Diğer
+      enum: [InsufficientCredits, InvalidNumber, Undelivered, ProviderError, Other]
+    AdminUndeliveredMessageGroup:
+      type: object
+      description: '"İletilemeyen mesajlar" satırı'
+      required: [reason, channel, count, lastOccurredUtc]
+      properties:
+        reason: { $ref: '#/components/schemas/AdminUndeliveredMessageReason' }
+        channel: { type: string, enum: [Sms, WhatsApp, Push, Email], description: Kanal }
+        count: { type: integer, minimum: 1, description: Mesaj sayısı }
+        lastOccurredUtc: { type: string, format: date-time, description: '"Son"' }
+    AdminBrandUsage:
+      type: object
+      description: Marka kullanımı (yalnız sayılar)
+      required: [weeks, features, undeliveredMessages]
+      properties:
+        weeks:
+          type: array
+          description: Son 8 hafta, eskiden yeniye; son satır içinde bulunulan hafta. Randevusuz hafta 0 döner
+          items: { $ref: '#/components/schemas/AdminBrandUsageWeek' }
+        features:
+          type: array
+          description: Yedi özellik, sabit sırada
+          items: { $ref: '#/components/schemas/AdminBrandFeatureUsage' }
+        undeliveredMessages:
+          type: object
+          description: Son 30 günün iletilemeyen mesajları
+          required: [attemptedCount, undeliveredCount, reasons]
+          properties:
+            attemptedCount: { type: integer, minimum: 0, description: Denenen mesaj (iletilemeyenler dahil) }
+            undeliveredCount: { type: integer, minimum: 0, description: İletilemeyen mesaj }
+            reasons:
+              type: array
+              description: Neden ve kanala göre, sayısı çoktan aza
+              items: { $ref: '#/components/schemas/AdminUndeliveredMessageGroup' }
     AdminCreditGrant:
       type: object
       description: Kontör ekleme veya düzeltme

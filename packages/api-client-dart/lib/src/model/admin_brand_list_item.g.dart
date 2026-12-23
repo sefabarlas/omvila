@@ -35,6 +35,8 @@ abstract class _$AdminBrandListItemCWProxy {
 
   AdminBrandListItem depositEnabled(bool depositEnabled);
 
+  AdminBrandListItem attention(List<AdminBrandAttention>? attention);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandListItem(...).copyWith.fieldName(value)`.
@@ -58,6 +60,7 @@ abstract class _$AdminBrandListItemCWProxy {
     int appointmentsThisMonth,
     int creditBalance,
     bool depositEnabled,
+    List<AdminBrandAttention>? attention,
   });
 }
 
@@ -121,6 +124,10 @@ class _$AdminBrandListItemCWProxyImpl implements _$AdminBrandListItemCWProxy {
   AdminBrandListItem depositEnabled(bool depositEnabled) =>
       call(depositEnabled: depositEnabled);
 
+  @override
+  AdminBrandListItem attention(List<AdminBrandAttention>? attention) =>
+      call(attention: attention);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandListItem(...).copyWith.fieldName(value)`.
@@ -145,6 +152,7 @@ class _$AdminBrandListItemCWProxyImpl implements _$AdminBrandListItemCWProxy {
     Object? appointmentsThisMonth = const $CopyWithPlaceholder(),
     Object? creditBalance = const $CopyWithPlaceholder(),
     Object? depositEnabled = const $CopyWithPlaceholder(),
+    Object? attention = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandListItem(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -213,6 +221,10 @@ class _$AdminBrandListItemCWProxyImpl implements _$AdminBrandListItemCWProxy {
           ? _value.depositEnabled
           // ignore: cast_nullable_to_non_nullable
           : depositEnabled as bool,
+      attention: attention == const $CopyWithPlaceholder()
+          ? _value.attention
+          // ignore: cast_nullable_to_non_nullable
+          : attention as List<AdminBrandAttention>?,
     );
   }
 }
@@ -293,6 +305,12 @@ AdminBrandListItem _$AdminBrandListItemFromJson(
     ),
     creditBalance: $checkedConvert('creditBalance', (v) => (v as num).toInt()),
     depositEnabled: $checkedConvert('depositEnabled', (v) => v as bool),
+    attention: $checkedConvert(
+      'attention',
+      (v) => (v as List<dynamic>?)
+          ?.map((e) => AdminBrandAttention.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
   );
   return val;
 });
@@ -315,6 +333,7 @@ Map<String, dynamic> _$AdminBrandListItemToJson(AdminBrandListItem instance) =>
       'appointmentsThisMonth': instance.appointmentsThisMonth,
       'creditBalance': instance.creditBalance,
       'depositEnabled': instance.depositEnabled,
+      'attention': ?instance.attention?.map((e) => e.toJson()).toList(),
     };
 
 const _$IndustryCodeEnumMap = {

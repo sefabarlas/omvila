@@ -10,6 +10,7 @@ import 'package:omvila_api/src/model/admin_approval_queue_item_payment_notice_ca
 import 'package:omvila_api/src/model/admin_approval_queue_item_sms_sender.dart';
 import 'package:omvila_api/src/model/admin_attention_brand.dart';
 import 'package:omvila_api/src/model/admin_auth_result.dart';
+import 'package:omvila_api/src/model/admin_brand_attention.dart';
 import 'package:omvila_api/src/model/admin_brand_closure_rejection.dart';
 import 'package:omvila_api/src/model/admin_brand_closure_summary.dart';
 import 'package:omvila_api/src/model/admin_brand_detail.dart';
@@ -17,11 +18,21 @@ import 'package:omvila_api/src/model/admin_brand_detail_appointments_this_month.
 import 'package:omvila_api/src/model/admin_brand_detail_credits.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_owner.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_subscription.dart';
+import 'package:omvila_api/src/model/admin_brand_device.dart';
+import 'package:omvila_api/src/model/admin_brand_feature_usage.dart';
+import 'package:omvila_api/src/model/admin_brand_last_sign_in.dart';
 import 'package:omvila_api/src/model/admin_brand_list_item.dart';
+import 'package:omvila_api/src/model/admin_brand_onboarding.dart';
 import 'package:omvila_api/src/model/admin_brand_page.dart';
 import 'package:omvila_api/src/model/admin_brand_page_counts.dart';
 import 'package:omvila_api/src/model/admin_brand_ref.dart';
+import 'package:omvila_api/src/model/admin_brand_session.dart';
+import 'package:omvila_api/src/model/admin_brand_session_page.dart';
 import 'package:omvila_api/src/model/admin_brand_status_change.dart';
+import 'package:omvila_api/src/model/admin_brand_timeline.dart';
+import 'package:omvila_api/src/model/admin_brand_usage.dart';
+import 'package:omvila_api/src/model/admin_brand_usage_undelivered_messages.dart';
+import 'package:omvila_api/src/model/admin_brand_usage_week.dart';
 import 'package:omvila_api/src/model/admin_credit_grant.dart';
 import 'package:omvila_api/src/model/admin_credit_grant_result.dart';
 import 'package:omvila_api/src/model/admin_credit_package.dart';
@@ -58,6 +69,7 @@ import 'package:omvila_api/src/model/admin_subscription_list_item.dart';
 import 'package:omvila_api/src/model/admin_subscription_list_item_next_step.dart';
 import 'package:omvila_api/src/model/admin_subscription_page.dart';
 import 'package:omvila_api/src/model/admin_subscription_page_counts.dart';
+import 'package:omvila_api/src/model/admin_undelivered_message_group.dart';
 import 'package:omvila_api/src/model/app_version_policy.dart';
 import 'package:omvila_api/src/model/appointment_created.dart';
 import 'package:omvila_api/src/model/appointment_detail.dart';
@@ -462,6 +474,11 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminAttentionBrand.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminAuthResult':
           return AdminAuthResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandAttention':
+          return AdminBrandAttention.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandAttentionReason':
+          
+          
         case 'AdminBrandClosureRejection':
           return AdminBrandClosureRejection.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandClosureSummary':
@@ -476,16 +493,39 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminBrandDetailOwner.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandDetailSubscription':
           return AdminBrandDetailSubscription.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandDevice':
+          return AdminBrandDevice.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandFeature':
+          
+          
+        case 'AdminBrandFeatureUsage':
+          return AdminBrandFeatureUsage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandLastSignIn':
+          return AdminBrandLastSignIn.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandListItem':
           return AdminBrandListItem.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandOnboarding':
+          return AdminBrandOnboarding.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandPage':
           return AdminBrandPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandPageCounts':
           return AdminBrandPageCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandRef':
           return AdminBrandRef.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandSession':
+          return AdminBrandSession.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandSessionPage':
+          return AdminBrandSessionPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandStatusChange':
           return AdminBrandStatusChange.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandTimeline':
+          return AdminBrandTimeline.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandUsage':
+          return AdminBrandUsage.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandUsageUndeliveredMessages':
+          return AdminBrandUsageUndeliveredMessages.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandUsageWeek':
+          return AdminBrandUsageWeek.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCreditGrant':
           return AdminCreditGrant.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminCreditGrantResult':
@@ -561,6 +601,11 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminSubscriptionPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminSubscriptionPageCounts':
           return AdminSubscriptionPageCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUndeliveredMessageGroup':
+          return AdminUndeliveredMessageGroup.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminUndeliveredMessageReason':
+          
+          
         case 'AppVersionPolicy':
           return AppVersionPolicy.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AppointmentChannel':
