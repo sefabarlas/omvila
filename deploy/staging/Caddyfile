@@ -86,7 +86,7 @@
 {$WWW_HOST:www.test.omvila.com.tr} {
 	import common
 	import csp "'unsafe-inline'"
-	@tanitim path / /fiyatlar /fiyatlar/* /yasal /yasal/* /yakinda /yakinda/* /giris /giris/ /kayit /kayit/ /_next/* /ekranlar/* /imza/* /icon.svg /favicon.ico /robots.txt /sitemap.xml /config.json
+	@tanitim path / /kapora /kapora/* /kuafor /kuafor/* /berber /berber/* /guzellik-merkezi /guzellik-merkezi/* /spa-masaj /spa-masaj/* /diyetisyen /diyetisyen/* /fiyatlar /fiyatlar/* /yasal /yasal/* /yakinda /yakinda/* /giris /giris/ /kayit /kayit/ /_next/* /ekranlar/* /imza/* /icon.svg /favicon.ico /robots.txt /sitemap.xml /config.json
 	handle @tanitim {
 		reverse_proxy tanitim:8080
 	}

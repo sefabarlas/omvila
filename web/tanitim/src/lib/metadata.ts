@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { BusinessType } from './business-types';
 import { noIndex, siteUrl } from './site';
 
 const closedRobots: Metadata['robots'] = { index: false, follow: false };
@@ -45,4 +46,12 @@ export function pageMetadata(input: {
     },
     ...(closed ? { robots: closedRobots } : {}),
   };
+}
+
+export function businessTypeMetadata(type: BusinessType) {
+  return pageMetadata({
+    title: type.metaTitle,
+    description: type.metaDescription,
+    path: `/${type.slug}/`,
+  });
 }

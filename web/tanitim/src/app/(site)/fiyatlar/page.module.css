@@ -237,8 +237,7 @@
   margin-top: var(--bosluk-6);
 }
 
-.compareDetails > summary,
-.faqItem > summary {
+.compareDetails > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -249,20 +248,17 @@
   cursor: pointer;
 }
 
-.compareDetails > summary::-webkit-details-marker,
-.faqItem > summary::-webkit-details-marker {
+.compareDetails > summary::-webkit-details-marker {
   display: none;
 }
 
-.compareDetails > summary svg,
-.faqItem > summary svg {
+.compareDetails > summary svg {
   flex: none;
   color: var(--metin-ikincil);
   transition: rotate var(--sure-hizli, 150ms) var(--egri-standart, cubic-bezier(0.2, 0, 0, 1));
 }
 
-.compareDetails[open] > summary svg,
-.faqItem[open] > summary svg {
+.compareDetails[open] > summary svg {
   rotate: 180deg;
 }
 
@@ -587,31 +583,6 @@
   font-size: var(--yazi-govde-boyut);
   font-weight: 800;
   text-align: left;
-}
-
-.faqTitle {
-  margin-bottom: var(--bosluk-6);
-}
-
-.faqItem {
-  border-bottom: 1px solid var(--cizgi);
-}
-
-.faqItem > summary {
-  padding-block: var(--bosluk-4);
-}
-
-.question {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 25px;
-}
-
-.answer {
-  max-width: 820px;
-  padding-bottom: var(--bosluk-5);
-  color: var(--metin-ikincil);
-  line-height: var(--yazi-govde-satir);
 }
 
 .cta {

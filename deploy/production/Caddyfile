@@ -65,7 +65,7 @@
 # assetPrefix), /_next/ tanıtım sitesinindir. Tanıtım sitesine yeni üst düzey yol eklenirse aynı ad bu listeye, test
 # ortamının Caddyfile'ına ve ayrılmış salon adlarına (Slug.cs) da girer; scripts/check_kok_yollari.py denetler.
 (kok-yollari) {
-	@tanitim path / /fiyatlar /fiyatlar/* /yasal /yasal/* /yakinda /yakinda/* /giris /giris/ /kayit /kayit/ /_next/* /ekranlar/* /imza/* /icon.svg /favicon.ico /robots.txt /sitemap.xml /config.json
+	@tanitim path / /kapora /kapora/* /kuafor /kuafor/* /berber /berber/* /guzellik-merkezi /guzellik-merkezi/* /spa-masaj /spa-masaj/* /diyetisyen /diyetisyen/* /fiyatlar /fiyatlar/* /yasal /yasal/* /yakinda /yakinda/* /giris /giris/ /kayit /kayit/ /_next/* /ekranlar/* /imza/* /icon.svg /favicon.ico /robots.txt /sitemap.xml /config.json
 	handle @tanitim {
 		reverse_proxy tanitim:8080
 	}

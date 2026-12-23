@@ -3,6 +3,7 @@
   "copyrightYear": 2026,
   "reminderOffsetsMinutes": [1440, 120],
   "waitlistOfferHoldMinutes": 15,
+  "transferWindowMinutesOptions": [60, 120, 240],
   "readOnlyToCancelledDays": 30,
   "supportEmail": "info@omvila.com.tr",
   "deletionRequestDueDays": 30,

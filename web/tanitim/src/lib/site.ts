@@ -35,6 +35,8 @@ export interface SiteContent {
   copyrightYear: number;
   reminderOffsetsMinutes: number[];
   waitlistOfferHoldMinutes: number;
+  /** Salonun seçebildiği havale süreleri (TransferWindowMinutes). */
+  transferWindowMinutesOptions: number[];
   /** Salt okunur abonelik bu kadar gün sonra iptal olur (ReadOnlyToCancelledDays). */
   readOnlyToCancelledDays: number;
   /** Destek ve hesap silme başvuru adresi (uygulamalardaki OMVILA_SUPPORT_EMAIL ile aynı). */
@@ -71,4 +73,11 @@ export function reminderText(offsets: number[] = site.reminderOffsetsMinutes): s
   const parts = offsets.map(offsetText);
   if (parts.length <= 1) return parts.join('');
   return `${parts.slice(0, -1).join(', ')} ve ${parts.at(-1) ?? ''}`;
+}
+
+/** [60, 120, 240] → "1, 2 ya da 4 saat": salonun seçebildiği havale süreleri. */
+export function transferWindowText(options: number[] = site.transferWindowMinutesOptions): string {
+  const hours = options.map((minutes) => String(minutes / 60));
+  if (hours.length <= 1) return `${hours.join('')} saat`;
+  return `${hours.slice(0, -1).join(', ')} ya da ${hours.at(-1) ?? ''} saat`;
 }

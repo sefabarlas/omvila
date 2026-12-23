@@ -11,6 +11,12 @@ type Env = Record<string, string | undefined>;
  * Liste kökteki üç yerle aynı olmalı: scripts/check_kok_yollari.py denetler.
  */
 export const siteSegments = [
+  'kapora',
+  'kuafor',
+  'berber',
+  'guzellik-merkezi',
+  'spa-masaj',
+  'diyetisyen',
   'fiyatlar',
   'yasal',
   'yakinda',

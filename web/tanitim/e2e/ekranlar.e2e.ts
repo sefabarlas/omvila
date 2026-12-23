@@ -5,6 +5,16 @@ import { expect, test } from '@playwright/test';
 // Otomatik piksel karşılaştırması yok. Dosya adları tasarımla aynı: Main, MainKoyu, MainMobil, MainMobilKoyu…
 const pages = [
   { name: 'Main', path: '/', heading: 'Saatiniz boş kalmasın' },
+  { name: 'Kapora', path: '/kapora/', heading: 'Kapora sizin hesabınıza, komisyonsuz' },
+  { name: 'Kuafor', path: '/kuafor/', heading: 'Kuaförler için online randevu' },
+  { name: 'Berber', path: '/berber/', heading: 'Berberler için online randevu' },
+  {
+    name: 'GuzellikMerkezi',
+    path: '/guzellik-merkezi/',
+    heading: 'Güzellik salonları için online randevu',
+  },
+  { name: 'SpaMasaj', path: '/spa-masaj/', heading: 'Spa ve masaj salonları için online randevu' },
+  { name: 'Diyetisyen', path: '/diyetisyen/', heading: 'Diyetisyenler için online randevu' },
   { name: 'Fiyatlar', path: '/fiyatlar/', heading: 'İşletmenize göre plan' },
   { name: 'Yakinda', path: '/yakinda/', heading: 'Saatiniz boş kalmasın' },
   { name: 'Kvkk', path: '/yasal/kvkk/', heading: 'KVKK aydınlatma metni' },
