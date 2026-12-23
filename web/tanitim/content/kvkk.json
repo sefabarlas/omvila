@@ -100,10 +100,10 @@
       "title": "Yurt dışına aktarım",
       "blocks": [
         {
-          "p": "Hizmet Türkiye'deki sunucularda çalışır. Mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (Avrupa Birliği) sağlayıcılarının sunucuları yurt dışındadır. Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır."
+          "p": "Hizmet Türkiye'deki sunucularda çalışır. Mobil bildirim (Google Firebase, ABD) ve e-posta gönderimi (Avrupa Birliği) sağlayıcılarının sunucuları yurt dışındadır."
         },
         {
-          "p": "Giriş ve doğrulama kodları WhatsApp ile, ulaşmazsa SMS ile gönderilir. WhatsApp ile gönderildiğinde cep telefonu numaranız ve kod, mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu aktarımda veri sorumlusu OMVILA'dır."
+          "p": "Giriş ve doğrulama kodları SMS veya WhatsApp ile gönderilir. WhatsApp ile gönderildiğinde cep telefonu numaranız ve kod, mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu aktarımda veri sorumlusu OMVILA'dır."
         },
         {
           "p": "Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları WhatsApp ile gidebilir. Bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler mesaj sağlayıcısı Verimor'a ve WhatsApp'ı sağlayan Meta'ya (ABD) aktarılır. Bu verilerin veri sorumlusu salondur; salonun aydınlatma metni geçerlidir. WhatsApp yerine SMS seçebilirsiniz; SMS yurt içinde gönderilir."

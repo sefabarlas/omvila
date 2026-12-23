@@ -121,7 +121,7 @@ Araç kararı [ADR-0012](adr/0012-izleme-ve-hata-takibi.md) (2026-12-11): Collec
 Açılışın takvimi, ölçütleri, günün adımları ve geri dönüş planı: [yayin-plani.md](yayin-plani.md) (26 Aralık 2026).
 - **DNS (2026-12-10):** uygulama alt adları (`salon`, `admin`, `api`, `r`) canlı sunucuya yönlendi, sertifikaları Caddy alır. `omvila.com.tr` ve `www` açılışa kadar test sunucusundaki Yakında sayfasında kalır; canlı Caddy bu iki ad için `SITE_TLS=tls internal` (production.env) ile Let's Encrypt'e gitmez. **Açılış günü:** Cloudflare'de iki A kaydı canlı sunucuya çevrilir (proxy kapalı), `SITE_TLS` satırı silinir, `docker compose … up -d caddy` yapılır. **19.12 değişikliği:** rezervasyon artık kökte olduğundan kök alan adı açılış gününden önce, 19.12'de canlıya çevrildi (sıra [yayin-plani.md](yayin-plani.md) § Alan adı değişikliği); ürün sahibi kararıyla Yakında sayfası olmadan, tam tanıtım sitesiyle.
 - "Haber al" adresleri test veritabanından canlıya taşınır ve testten silinir (KARAR-GUNLUGU, Yakında yayında).
-- Aydınlatma metnindeki "açılışa kadar Almanya'daki sunucu" cümlesi açılışta kaldırılır (`docs/hukuk/aydinlatma-taslak.md`).
+- Aydınlatma metnindeki "açılışa kadar Almanya'daki sunucu" cümlesi kaldırıldı (`docs/hukuk/aydinlatma-taslak.md`, 23.12.2026). **Sıra:** bu metni taşıyan sürüm canlıya çıkmadan önce "Haber al" adresleri canlıya taşınmış ve testten silinmiş olmalıdır; yoksa metin yanlış olur.
 
 ## Kod değişiklikleri (A1 içinde)
 - **Web imajlarının ortamdan bağımsız olması:** ✅ yapıldı (A9, [ADR-0013](adr/0013-ayni-imaj.md)). Adresler kapsayıcı ortamından okunur: paneller `/config.js`, rezervasyon sunucu tarafı `API_URL`/`SITE_URL`, tanıtım `/config.json` ve `/giris`, `/kayit` yönlendirmesi.
