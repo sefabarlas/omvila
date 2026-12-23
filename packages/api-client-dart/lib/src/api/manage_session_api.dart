@@ -11,6 +11,7 @@ import 'package:omvila_api/src/date_only.dart';
 import 'package:omvila_api/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:omvila_api/src/model/hint_key.dart';
 import 'package:omvila_api/src/model/manage_record_onboarding_event_request.dart';
 import 'package:omvila_api/src/model/manage_session.dart';
 import 'package:omvila_api/src/model/onboarding_checklist.dart';
@@ -172,6 +173,59 @@ _responseData = rawData == null ? null : deserialize<ManageSession, ManageSessio
       statusMessage: _response.statusMessage,
       extra: _response.extra,
     );
+  }
+
+  /// İlk giriş ipucunu görüldü olarak işaretle
+  /// İşletme uygulamasındaki ipucu kartının ✕ düğmesi (TakvimIpucu, KaporaOnayIpucu, OdemeAlIpucu, SiraIpucu, BeklemeIpucu). Kayıt kullanıcıya bağlıdır; ipucu bütün markalarda ve cihazlarda bir daha gösterilmez (manageGetSession user.seenHints). Tekrar çağrı aynı sonucu verir. 
+  ///
+  /// Parameters:
+  /// * [hint] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future]
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<void>> manageMarkHintSeen({ 
+    required HintKey hint,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/api/v1/manage/me/hints/{hint}'.replaceAll('{' r'hint' '}', hint.toString());
+    final _options = Options(
+      method: r'PUT',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'manageBearer',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    return _response;
   }
 
   /// Kurulum olayı bildir (bağlantı kopyalandı, QR indirildi, tek başıma çalışıyorum)

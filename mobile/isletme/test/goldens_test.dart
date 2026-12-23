@@ -56,6 +56,7 @@ import 'helpers/appointment_fixtures.dart';
 import 'helpers/cash_fixtures.dart';
 import 'helpers/fixtures.dart';
 import 'helpers/gift_voucher_fixtures.dart';
+import 'helpers/hints.dart';
 import 'helpers/owner_fixtures.dart';
 import 'helpers/package_fixtures.dart';
 import 'helpers/review_fixtures.dart';
@@ -268,6 +269,14 @@ void main() {
   );
 
   screenGoldenTest(
+    'Takvim: ipucu',
+    fileName: 'takvim_ipucu',
+    overrides: [...calendarOverrides(calendarJson()), noHintsSeen],
+    builder: (_) =>
+        const AppShell(location: '/takvim', child: CalendarScreen()),
+  );
+
+  screenGoldenTest(
     'Takvim boş',
     fileName: 'takvim_bos',
     overrides: calendarOverrides(calendarJson(empty: true)),
@@ -352,6 +361,16 @@ void main() {
     'Ödeme al',
     fileName: 'odeme_al',
     overrides: detailOverrides(checkedInJson()),
+    builder: (context) => sheet(
+      context,
+      CheckoutSheet(appointment: AppointmentDetail.fromJson(checkedInJson())),
+    ),
+  );
+
+  screenGoldenTest(
+    'Ödeme al: ipucu',
+    fileName: 'odeme_al_ipucu',
+    overrides: [...detailOverrides(checkedInJson()), noHintsSeen],
     builder: (context) => sheet(
       context,
       CheckoutSheet(appointment: AppointmentDetail.fromJson(checkedInJson())),
@@ -474,6 +493,18 @@ void main() {
   );
 
   screenGoldenTest(
+    'Kapora onayı: ipucu',
+    fileName: 'kapora_onay_ipucu',
+    overrides: [...base(), noHintsSeen],
+    builder: (context) => sheet(
+      context,
+      DepositSheet(
+        appointment: AppointmentDetail.fromJson(unreachedDepositJson()),
+      ),
+    ),
+  );
+
+  screenGoldenTest(
     'Randevu ayrıntısı: kapora iadesi',
     fileName: 'randevu_detay_iade',
     overrides: detailOverrides(cancelledDepositJson()),
@@ -536,6 +567,13 @@ void main() {
     'Bekleme listesi',
     fileName: 'bekleme',
     overrides: waitlistOverrides(waitlistJson()),
+    builder: (_) => const WaitlistScreen(),
+  );
+
+  screenGoldenTest(
+    'Bekleme listesi: ipucu',
+    fileName: 'bekleme_ipucu',
+    overrides: [...waitlistOverrides(waitlistJson()), noHintsSeen],
     builder: (_) => const WaitlistScreen(),
   );
 

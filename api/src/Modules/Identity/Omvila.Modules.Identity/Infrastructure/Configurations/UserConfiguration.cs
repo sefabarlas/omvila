@@ -17,5 +17,6 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(x => x.FullName).HasMaxLength(120);
         builder.Property(x => x.LanguageCode).HasMaxLength(5);
         builder.Property(x => x.PlatformRole).HasConversion<string>().HasMaxLength(20);
+        builder.Property(x => x.SeenHints).HasDefaultValueSql("'{}'::text[]");
     }
 }

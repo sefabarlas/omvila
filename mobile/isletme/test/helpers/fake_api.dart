@@ -209,16 +209,36 @@ class Harness {
     ),
   ];
 
-  /// Yenileme jetonu kayıtlı, oturum ve izin ekranı geçilmiş.
-  void signIn({Map<String, Object?>? session, bool promptAsked = true}) {
+  /// Yenileme jetonu kayıtlı, oturum ve izin ekranı geçilmiş. İlk giriş
+  /// ipuçları (T-184) varsayılan olarak görülmüştür; ekranların tasarım
+  /// görüntüleri ipuçsuzdur. `showHints` ile oturumdaki `seenHints` olduğu
+  /// gibi kalır (yoksa boş: bütün ipuçları görünür).
+  void signIn({
+    Map<String, Object?>? session,
+    bool promptAsked = true,
+    bool showHints = false,
+  }) {
     store.values['auth.refreshToken'] = 'rt-1';
     if (promptAsked) {
       store.values['push.asked'] = '1';
     }
 
+    final base = session ?? ownerSessionJson;
     api
       ..reply('POST', '/api/v1/manage/auth/refresh', tokenPairJson)
-      ..reply('GET', '/api/v1/manage/session', session ?? ownerSessionJson);
+      ..reply(
+        'GET',
+        '/api/v1/manage/session',
+        showHints ? base : withAllHintsSeen(base),
+      );
+    for (final hint in HintKey.values) {
+      api.reply(
+        'PUT',
+        '/api/v1/manage/me/hints/${hint.value}',
+        null,
+        status: 204,
+      );
+    }
   }
 
   /// Uygulamayı açar ve yerleşmesini bekler.

@@ -233,6 +233,7 @@ export 'package:omvila_api/src/model/gift_voucher_summary.dart';
 export 'package:omvila_api/src/model/google_calendar_callback_request.dart';
 export 'package:omvila_api/src/model/google_calendar_connect_url.dart';
 export 'package:omvila_api/src/model/google_calendar_connection.dart';
+export 'package:omvila_api/src/model/hint_key.dart';
 export 'package:omvila_api/src/model/in_app_notification.dart';
 export 'package:omvila_api/src/model/in_app_notification_page.dart';
 export 'package:omvila_api/src/model/industry_code.dart';
