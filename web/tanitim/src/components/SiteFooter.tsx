@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { businessTypeList } from '@/lib/business-types';
 import { signInUrl, site } from '@/lib/site';
 import { legalPages } from './legal';
 import { Logo } from './Logo';
@@ -26,6 +27,16 @@ export function SiteFooter() {
           <Link href="/kapora/">Kapora</Link>
           <Link href="/fiyatlar/">Fiyatlar</Link>
           <a href={signInUrl()}>Giriş yap</a>
+        </nav>
+        <nav aria-labelledby="footer-isletme-turleri" className={styles.column}>
+          <h2 id="footer-isletme-turleri" className={styles.heading}>
+            İşletme türleri
+          </h2>
+          {businessTypeList.map((type) => (
+            <Link key={type.slug} href={`/${type.slug}/`}>
+              {type.name}
+            </Link>
+          ))}
         </nav>
         <nav aria-labelledby="footer-yasal" className={styles.column}>
           <h2 id="footer-yasal" className={styles.heading}>
