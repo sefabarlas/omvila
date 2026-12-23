@@ -121,7 +121,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--bosluk-4);
-  padding-block: 15px;
+  padding-block: var(--bosluk-4);
   border-top: 1px solid var(--cizgi);
   font-size: 17px;
   font-weight: 700;
