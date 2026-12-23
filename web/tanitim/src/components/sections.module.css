@@ -103,6 +103,49 @@
   margin-top: var(--bosluk-4);
 }
 
+/* İşletme türü açılışındaki örnek hizmet listesi. */
+.services {
+  padding: var(--bosluk-6);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--kose-xl);
+  background: var(--zemin-yukseltilmis);
+}
+
+.serviceList {
+  margin-top: var(--bosluk-4);
+  padding: 0;
+  list-style: none;
+}
+
+.serviceList li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--bosluk-4);
+  padding-block: var(--bosluk-4);
+  border-top: 1px solid var(--cizgi);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.serviceList span {
+  color: var(--metin-ikincil);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.servicesNote {
+  padding-top: var(--bosluk-4);
+  border-top: 1px solid var(--cizgi);
+  color: var(--metin-ikincil);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.wideShot {
+  margin-top: var(--bosluk-8);
+}
+
 .leadNarrow {
   max-width: 680px;
 }

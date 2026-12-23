@@ -8,6 +8,11 @@ const linkPrefixes = {'r', 'b', 'd'};
 /// (scripts/check_kok_yollari.py).
 const siteSegments = {
   'kapora',
+  'kuafor',
+  'berber',
+  'guzellik-merkezi',
+  'spa-masaj',
+  'diyetisyen',
   'fiyatlar',
   'yasal',
   'yakinda',

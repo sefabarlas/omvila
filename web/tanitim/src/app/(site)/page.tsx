@@ -3,16 +3,16 @@ import {
   Banknote,
   Bell,
   CalendarCheck,
-  Download,
   KeyRound,
   Landmark,
-  ShieldCheck,
   Smartphone,
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { DataOwnership } from '@/components/DataOwnership';
 import { JsonLd } from '@/components/JsonLd';
+import { PricingSummary } from '@/components/PricingSummary';
 import { Screenshot } from '@/components/Screenshot';
 import type { ScreenshotKind } from '@/components/Screenshot';
 import styles from '@/components/sections.module.css';
@@ -21,14 +21,7 @@ import ui from '@/components/ui.module.css';
 import { cx } from '@/lib/cx';
 import { enter } from '@/lib/enter';
 import { pageMetadata } from '@/lib/metadata';
-import {
-  annualGiftMonths,
-  branchText,
-  priceText,
-  pricing,
-  staffText,
-  trialText,
-} from '@/lib/pricing';
+import { trialText } from '@/lib/pricing';
 import { reminderText, signUpUrl, site } from '@/lib/site';
 import { organization, softwareApplication, website } from '@/lib/structured-data';
 
@@ -101,32 +94,8 @@ const depositSteps = [
   },
 ];
 
-const dataPoints: { icon: ReactNode; text: string }[] = [
-  {
-    icon: <Download size={22} aria-hidden />,
-    text: 'Listenizi CSV dosyasıyla getirir, istediğiniz an dışa aktarırsınız.',
-  },
-  {
-    icon: <Users size={22} aria-hidden />,
-    text: 'Aynı kişiyi iki kez girdiyseniz birleştirirsiniz.',
-  },
-  {
-    icon: <ShieldCheck size={22} aria-hidden />,
-    text: 'Sağlık bilgisi tutulmaz; doğum tarihi yerine yalnız doğum yılı istenir.',
-  },
-  { icon: <KeyRound size={22} aria-hidden />, text: 'Personel, müşteri telefonunu maskeli görür.' },
-];
-
-function lowestMonthlyPrice(): string | null {
-  const prices = pricing.plans
-    .map((plan) => plan.monthlyPriceMinor)
-    .filter((price): price is number => price !== null);
-  return prices.length === 0 ? null : priceText(Math.min(...prices));
-}
-
 export default function HomePage() {
   const trial = trialText();
-  const lowest = lowestMonthlyPrice();
   return (
     <>
       <JsonLd data={organization()} />
@@ -249,68 +218,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className={cx(ui.container, styles.section, styles.split, styles.splitReverse)}>
-        <div className={styles.splitVisual} data-reveal>
-          <Screenshot kind="import" alt="Salon panelinde CSV ile müşteri aktarma ekranı" />
-        </div>
-        <div>
-          <p className={ui.eyebrow} data-reveal>
-            Veriniz sizde
-          </p>
-          <h2 className={styles.title} data-reveal>
-            Müşterileriniz size aittir
-          </h2>
-          <p className={cx(ui.lead, styles.sectionLead)} data-reveal>
-            OMVILA bir pazar yeri değildir. Müşterilerinize başka işletme önerilmez, başka bir
-            işletme onları göremez.
-          </p>
-          <ul className={styles.points}>
-            {dataPoints.map((point) => (
-              <li key={point.text} data-reveal>
-                {point.icon}
-                <span>{point.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={cx(ui.container, styles.section)}>
-        <div className={styles.pricing} data-reveal>
-          <div>
-            <p className={ui.eyebrow}>Fiyatlar</p>
-            <h2 className={styles.pricingTitle}>
-              {lowest === null ? 'Planlar ve fiyatlar' : `Aylık ${lowest}’den başlayan planlar`}
-            </h2>
-            <p className={styles.pricingNote}>
-              {pricing.vatNote ? `${pricing.vatNote} · ` : ''}Yıllık ödemede {annualGiftMonths()} ay
-              hediye
-            </p>
-            <Link href="/fiyatlar/" className={cx(ui.button, ui.large, ui.secondary)}>
-              Fiyatları gör
-              <ArrowRight size={18} aria-hidden />
-            </Link>
-          </div>
-          <ul className={styles.planTiles}>
-            {pricing.plans.map((plan) => {
-              const price = priceText(plan.monthlyPriceMinor);
-              return (
-                <li key={plan.code}>
-                  <strong className={styles.planName}>{plan.name}</strong>
-                  <span className={styles.planLimits}>
-                    {staffText(plan)} · {branchText(plan)}
-                  </span>
-                  <span className={styles.planPrice}>
-                    {price ?? 'Fiyat yakında açıklanacak'}
-                    {price !== null && <small>/ay</small>}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
+      <DataOwnership />
+      <PricingSummary />
       <TrialCta />
     </>
   );
