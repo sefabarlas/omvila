@@ -65,7 +65,7 @@ for t in (5.45, 5.55, 5.65, 5.75):                                   # yığıl�
 k.ekle(6.0, pop(150, 55, 0.5, 0.14), 1.0)
 k.ekle(6.0, bas(55.0, 0.8), 0.5)
 
-# Saat bir, isteyen dört: altta alçak, karanlık akor (La minör), tek tük tik
+# Saat bir, isteyen beş: altta alçak, karanlık akor (La minör), tek tük tik
 k.ekle(6.5, akor([110.0, 130.81, 164.81], 2.3, 0.6, 0.5), 0.32)
 for t in (6.25, 6.75, 7.75, 8.75, 9.75):
     k.ekle(t, tik(2300, 0.02), 0.2)

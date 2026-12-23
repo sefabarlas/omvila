@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels · Tekrarlayan randevu</title>
+<!-- uret.py ile üretilir; elle değiştirmeyin. 1080×1920; seslendirme ses.mp3 (0,3 sn gecikmeli), altında efekt.py'nin
+     efektleri; sahneler zaman.json'daki anlara hizalı. Açılış sonrası ürün videosu (plan § 5, 12 Şubat 2027): Yeni
+     randevu'da "Tekrar › 4 haftada bir"; sonrakiler takvime kendiliğinden yazılır (AppointmentSeries, Dilim 2); iptalde
+     "Yalnız bu randevu" ya da "Bu ve sonrakiler". Ekranlar gorseller/isletme-*@3x.png: İşletme YeniRandevu (Tekrar'a
+     kaydırılmış; alt çubuktaki tutar zemin rengiyle örtüldü, fiyat yok kuralı) ve iptal alt sayfası (iki seçim);
+     geçici golden testiyle 3x çizildi (plan § 4), test depoya girmedi. Sahte veride tarih 26 Kasım 2026; rozetteki
+     sonraki tarihler ondan dört hafta arayla. Müşteri demo verisinden. Güvenli alan: üst ~220, alt ~380 px. -->
+<meta name="kapak" content="10.2">
+<meta name="ses-gecikme" content="300">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<link rel="stylesheet" href="../ortak/telefon.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin); color: var(--metin); position: relative; }
+  i, b { font-style: normal; }
+  .sahne { position: absolute; inset: 0; }
+  .ust { position: absolute; left: 90px; right: 90px; top: 340px; display: flex; justify-content: space-between; align-items: center; }
+  .ust-etiket { font-size: 30px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blok-vurgu); }
+  .ust img { height: 46px; display: block; }
+  .baslik { position: absolute; left: 90px; right: 90px; top: 408px; font-size: 92px; line-height: 100px; font-weight: 700; letter-spacing: -0.025em; }
+  .baslik span { display: block; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+
+  @keyframes yuksel { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+  @keyframes cik { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-80px); } }
+  @keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes bas { 0% { opacity: 0; transform: scale(1.8) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+  @keyframes ucus { to { opacity: 0; transform: translate(760px, 260px) rotate(38deg); } }
+  @keyframes telefonGir { from { opacity: 0; transform: translateY(700px) rotate(-10deg); } to { opacity: 1; transform: translateY(0) rotate(-2deg); } }
+  @keyframes solGir { from { opacity: 0; transform: translateY(600px) rotate(-14deg); } to { opacity: 1; transform: translateY(0) rotate(-5deg); } }
+  @keyframes sagGir { from { opacity: 0; transform: translateY(600px) rotate(14deg); } to { opacity: 1; transform: translateY(0) rotate(5deg); } }
+  @keyframes dokun { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4); } 30% { opacity: .9; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(2.4); } }
+  @keyframes perde { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  .halka { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: var(--marka); mix-blend-mode: multiply; }
+  .isaret { position: absolute; border: 5px solid var(--blok-vurgu); border-radius: 999px; transform-origin: center; }
+  .cip { position: absolute; display: inline-flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 700; padding: 16px 32px; border-radius: 999px; background: var(--zemin-marka); color: var(--metin-ters); white-space: nowrap; z-index: 3; }
+  .cip svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .s1, .s2, .s3 { z-index: 2; }
+  .s1 { animation: cik .45s cubic-bezier(.5,0,.8,.3) 5.46s both; }
+  .s2 { animation: cik .45s cubic-bezier(.5,0,.8,.3) 11.34s both; }
+  .tel { z-index: 1; animation: telefonGir .9s cubic-bezier(.2,.8,.2,1) 0.50s both; }
+  @keyframes sondur { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes panel { from { transform: translateY(100%); } to { transform: none; } }
+  .cerceve { position: absolute; border: calc(var(--g) * 3 / 390) solid var(--blok-vurgu); border-radius: calc(var(--g) * 18 / 390); box-shadow: 0 0 0 calc(var(--g) * 4 / 390) rgb(255 255 255 / .6); }
+  .rozet { position: absolute; z-index: 3; padding: 22px 34px; border-radius: 999px; background: var(--zemin-yukseltilmis); border: 3px solid var(--cizgi); font-size: 38px; font-weight: 700; box-shadow: 0 20px 44px rgb(0 0 0 / .1); }
+  .rozet b { color: var(--blok-vurgu); font-variant-numeric: tabular-nums; }
+  .s4 { background: var(--zemin-marka); color: var(--metin-ters); animation: perde .6s cubic-bezier(.7,0,.2,1) 17.46s both; display: flex; flex-direction: column; justify-content: center; padding: 0 100px 200px; z-index: 5; }
+  .s4 .buyuk { font-size: 104px; line-height: 112px; font-weight: 700; letter-spacing: -0.025em; }
+  .s4 .adres { font-size: 48px; font-weight: 600; margin-top: 90px; color: var(--petrol-100); }
+  .s4 .adres strong { color: var(--metin-ters); font-weight: 700; }
+  .serit { display: flex; gap: 14px; margin-top: 60px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); transform-origin: left; }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <span class="ust-etiket">Tekrarlayan randevu</span>
+  <img src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay.svg" alt="OMVILA">
+</header>
+
+<!-- 1 · dert -->
+<section class="sahne s1">
+  <h1 class="baslik">
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:0.40s">Dört haftada bir gelir,</span>
+    <span class="anim vurgu" style="animation-name:yuksel; animation-duration:.6s; animation-delay:3.46s">baştan mı yazılır?</span>
+  </h1>
+</section>
+
+<!-- 2 · seri -->
+<section class="sahne s2">
+  <h1 class="baslik">
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:5.81s">Bir kez girin,</span>
+    <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:9.28s">sonrakiler takvimde.</span>
+  </h1>
+</section>
+
+<!-- 3 · iptal -->
+<section class="sahne s3">
+  <h1 class="baslik">
+    <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:11.69s">Gelemiyorsa yalnız o,</span>
+    <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:15.89s">bırakırsa hepsi.</span>
+  </h1>
+</section>
+
+<div class="tel" style="--g:400px; left:326px; top:650px">
+  <div class="ekran">
+    <div class="katman"><div class="durum"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div><div class="uygulama"><img src="gorseller/isletme-yeni-randevu-tekrar@3x.png" alt="">
+      <i class="cerceve" style="left:calc(var(--g) * 14 / 390); top:calc(var(--g) * 30 / 390); width:calc(var(--g) * 362 / 390); height:calc(var(--g) * 81 / 390); animation: pop .35s ease-out 3.46s both, sondur .3s ease-in 5.61s forwards"></i>
+      <i class="cerceve" style="left:calc(var(--g) * 14 / 390); top:calc(var(--g) * 630 / 390); width:calc(var(--g) * 362 / 390); height:calc(var(--g) * 116 / 390); animation: pop .35s ease-out 7.50s both, sondur .3s ease-in 11.49s forwards"></i>
+    </div></div>
+    <div class="katman anim" style="animation-name:belir; animation-duration:.3s; animation-delay:11.49s"><div class="durum"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div><div class="uygulama"><img src="gorseller/isletme-iptal-bu@3x.png" alt="">
+      <i class="cerceve" style="left:calc(var(--g) * 16 / 390); top:calc(var(--g) * 568 / 390); width:calc(var(--g) * 152 / 390); height:calc(var(--g) * 44 / 390); animation: pop .35s ease-out 12.19s both, sondur .3s ease-in 14.95s forwards"></i>
+    </div></div>
+    <div class="katman anim" style="animation-name:belir; animation-duration:.2s; animation-delay:15.15s"><div class="durum"><span>09:41</span><i class="ada"></i><span class="simgeler"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.4 0 2.6.5 3.5 1.4l1.2-1.3A6.6 6.6 0 0 0 8 4a6.6 6.6 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.1-1.4 3.5-1.4Zm0 3.6c.5 0 1 .2 1.3.5L8 11.3 6.7 9.9c.3-.3.8-.5 1.3-.5Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="24.5" y="4" width="1.8" height="4" rx=".9" opacity=".4"/></svg></span></div><div class="uygulama"><img src="gorseller/isletme-iptal-tekrar@3x.png" alt="">
+      <i class="cerceve" style="left:calc(var(--g) * 165 / 390); top:calc(var(--g) * 568 / 390); width:calc(var(--g) * 166 / 390); height:calc(var(--g) * 44 / 390); animation: pop .35s ease-out 15.89s both, sondur .3s ease-in 17.76s forwards"></i>
+    </div></div>
+  </div>
+  <div class="halka anim" style="left:calc(14px + var(--g) * 205 / 390); top:calc(14px + var(--g) * (54 + 722) / 390); animation-name:dokun; animation-duration:.7s; animation-delay:7.40s; animation-timing-function:ease-out"></div>
+  <div class="halka anim" style="left:calc(14px + var(--g) * 248 / 390); top:calc(14px + var(--g) * (54 + 590) / 390); animation-name:dokun; animation-duration:.7s; animation-delay:15.05s; animation-timing-function:ease-out"></div>
+</div>
+<div class="rozet anim" style="left:110px; top:1500px; white-space:nowrap; animation: yuksel .5s cubic-bezier(.2,.8,.2,1) 9.63s both, sondur .3s ease-in 11.49s forwards">Takvime yazılır: <b>24 Ara · 21 Oca · 18 Şub</b></div>
+
+<!-- 4 · kapanış -->
+<section class="sahne s4">
+  <img class="anim" src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA" style="height:96px; align-self:flex-start; margin-bottom:110px; animation-name:belir; animation-duration:.5s; animation-delay:17.71s">
+  <p class="buyuk anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:17.81s">Bir kez girin,<br>gerisi takvimde.</p>
+  <div class="serit">
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:18.06s"></span>
+    <span class=" anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:18.14s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:18.22s"></span>
+    <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:18.30s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:18.38s"></span>
+  </div>
+  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:18.41s"><strong>14 gün ücretsiz</strong> · omvila.com.tr</p>
+</section>
+
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Reels · Cumartesi 10:00 (tanıdık an)</title>
 <!-- 1080×1920, 12,5 sn; seslendirme yok, efekt.py'nin efektleri. Tanıdık an serisinin ilki (plan § 0): ürün ekranı yok, salon
-     sahibinin yaşadığı an. Cumartesi 10:00 için dört kanaldan dört istek gelir, aynı saatin üstüne yığılır; çözüm
+     sahibinin yaşadığı an. Cumartesi 10:00 için dört kanaldan beş kişi ister, istekler aynı saatin üstüne yığılır; çözüm
      gösterilmez, OMVILA yalnız sondaki imzada. Ses kapalı izlenebilsin diye her şey ekranda yazılı; başlık ilk karede hazır.
      Önemli her şey 4:5 akış kırpmasının içinde (y 285–1635). Adlar uydurmadır; WhatsApp, fiyat ve sayı anılmaz. -->
 <meta name="kapak" content="7.4">
@@ -42,7 +42,7 @@
   .saat small { display: block; font-size: 34px; font-weight: 600; color: var(--metin-ikincil); }
   .saat .bos { font-size: 38px; font-weight: 700; padding: 12px 30px; border-radius: 999px; background: var(--zemin-ikincil); color: var(--metin-ikincil); }
 
-  /* Dört istek: dış kutu yığılır, iç kutu belirir */
+  /* Dört kart: dış kutu yığılır, iç kutu belirir */
   .istek { position: absolute; transform: rotate(var(--r)); animation: yigil .55s cubic-bezier(.6,0,.3,1) both; }
   .istek > .anim { animation-name: pop; animation-duration: .45s; }
   .kanal { display: block; font-size: 28px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--metin-ikincil); margin-bottom: 10px; animation: sondur .25s ease-out 5.4s both; }
@@ -73,7 +73,7 @@
 <!-- 0–6 sn: başlık ilk karede hazır, istekler birer birer düşer -->
 <h1 class="baslik b1"><span>Cumartesi</span><span class="vurgu">10:00 için</span></h1>
 <!-- 6,2–8,6 sn: yığıldıktan sonra -->
-<h1 class="baslik b2"><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:6.25s">Saat bir,</span><span class="anim vurgu" style="animation-name:yuksel; animation-duration:.5s; animation-delay:6.75s">isteyen dört.</span></h1>
+<h1 class="baslik b2"><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:6.25s">Saat bir,</span><span class="anim vurgu" style="animation-name:yuksel; animation-duration:.5s; animation-delay:6.75s">isteyen beş.</span></h1>
 <!-- 8,8 sn–: soru -->
 <h1 class="baslik"><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:8.85s">Kime “evet”</span><span class="anim marka" style="animation-name:yuksel; animation-duration:.5s; animation-delay:9.25s">dediniz?</span></h1>
 

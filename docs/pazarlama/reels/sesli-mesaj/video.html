@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Reels · Sesli mesaj (tanıdık an)</title>
+<!-- 1080×1920, 12,5 sn; seslendirme yok, efekt.py'nin sesi. Tanıdık an serisinin on birincisi (plan § 5, 17 Şubat 2027):
+     elleriniz boyadayken 1:47'lik sesli mesaj gelir. Dinlemeye başlarsınız: selam, özür, araya giren konular; işe yarayan
+     tek cümle en sonda: "Perşembe 4 olur mu?". Mesajlaşma ekranı genel çizimdir: uygulama adı, logosu ve renkleri yok.
+     Müşteri küçümsenmez; gülünen durumdur. Çözüm ve ürün ekranı yok, soru: "Bugün kaç tane dinlediniz?". OMVILA yalnız
+     sondaki imzada. WhatsApp anılmaz. Önemli her şey 4:5 akış kırpmasının içinde (y 285–1635). Ad uydurmadır. -->
+<meta name="kapak" content="7.2">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/fonts.css">
+<link rel="stylesheet" href="../../../../packages/design-tokens/dist/marka.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: var(--yazi-aile-sans); background: var(--zemin); color: var(--metin); position: relative; }
+  i, b { font-style: normal; }
+  .sahne { position: absolute; inset: 0; }
+  .baslik { position: absolute; left: 90px; right: 90px; top: 380px; font-size: 100px; line-height: 108px; font-weight: 700; letter-spacing: -0.025em; }
+  .baslik span { display: block; }
+  .vurgu { color: var(--blok-vurgu); }
+  .marka { color: var(--marka); }
+
+  @keyframes yuksel { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+  @keyframes cik { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-80px); } }
+  @keyframes belir { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sondur { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes perde { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes cizgi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes balon { 0% { opacity: 0; transform: translateY(40px) scale(.9); } 100% { opacity: 1; transform: none; } }
+  @keyframes durdu { 0%, 100% { border-color: var(--cizgi); transform: none; } 30% { border-color: var(--blok-vurgu); transform: translateX(-8px); } 60% { transform: translateX(6px); } }
+  /* Fön ilerlemesi: her mesajda durur (0,8 / 1,8 / 2,7 / 3,5 / 4,2 / 4,8 sn), 4,8'den sonra hiç ilerlemez. Süre 6,4 sn. */
+  @keyframes ilerle {
+    0% { width: 0%; } 12.5% { width: 20%; } 20.3% { width: 20%; } 28.1% { width: 25%; } 35.9% { width: 25%; }
+    42.2% { width: 29%; } 50% { width: 29%; } 54.7% { width: 31%; } 62.5% { width: 31%; } 65.6% { width: 32%; }
+    73.4% { width: 32%; } 75% { width: 33%; } 100% { width: 33%; }
+  }
+  .anim { animation-fill-mode: both; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  .b1 { animation: cik .4s cubic-bezier(.5,0,.8,.3) 3.2s both; }
+  .b2 { animation: cik .4s cubic-bezier(.5,0,.8,.3) 5.6s both; }
+  .b3 { animation: cik .4s cubic-bezier(.5,0,.8,.3) 8.4s both; }
+
+  @keyframes titret { 0%, 100% { transform: none; } 20% { transform: translateX(-12px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+  @keyframes dus { from { opacity: 0; transform: translateY(-30px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes kay { to { transform: translateY(-96px); } }
+
+  /* Mesajlaşma ekranı (uygulama adı ve logosu yok) */
+  .sohbet { position: absolute; left: 90px; right: 90px; top: 680px; height: 725px; border-radius: 36px; background: var(--zemin-yukseltilmis); border: 4px solid var(--cizgi); overflow: hidden; }
+  .sohbet header { height: 120px; padding: 0 36px; display: flex; align-items: center; gap: 22px; border-bottom: 3px solid var(--cizgi); }
+  .sohbet header i { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--zemin-vurgu-yumusak); color: var(--blok-vurgu); font-size: 34px; font-weight: 800; }
+  .sohbet header b { display: block; font-size: 40px; font-weight: 800; }
+  .sohbet header small { display: block; font-size: 28px; font-weight: 600; color: var(--metin-ikincil); }
+  .ses { position: absolute; left: 32px; top: 160px; width: 760px; padding: 26px 30px; border-radius: 40px 40px 40px 12px; background: var(--zemin-ikincil); display: flex; align-items: center; gap: 24px; }
+  .ses .oynat { flex: none; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: var(--marka); }
+  .ses .oynat svg { width: 40px; height: 40px; fill: var(--metin-ters); }
+  .dalga { position: relative; flex: 1; height: 80px; display: flex; align-items: center; gap: 6px; }
+  .dalga i { flex: 1; border-radius: 4px; background: var(--cizgi-guclu); }
+  .dalga .dolu { position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; clip-path: inset(0 100% 0 0); }
+  .dalga .dolu i { flex: 1; background: var(--marka); }
+  .ses .sure { flex: none; font-size: 34px; font-weight: 800; color: var(--metin-ikincil); font-variant-numeric: tabular-nums; }
+  .yazi { position: absolute; left: 32px; right: 32px; display: flex; flex-direction: column; gap: 18px; top: 320px; }
+  .parca { align-self: flex-start; padding: 18px 28px; border-radius: 26px; background: var(--zemin-ikincil); font-size: 36px; font-weight: 600; color: var(--metin-ikincil); }
+  .parca.can { background: var(--blok-vurgu); color: var(--metin-ters); font-weight: 800; }
+  @keyframes dinle { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 82% 0 0); } }
+  @keyframes atla { from { clip-path: inset(0 82% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes soluk { to { opacity: .35; } }
+  @keyframes bildir { 0% { opacity: 0; transform: translateY(30px) scale(.96); } 100% { opacity: 1; transform: none; } }
+
+  /* Kapanış: imza */
+  .son { background: var(--zemin-marka); color: var(--metin-ters); animation: perde .6s cubic-bezier(.7,0,.2,1) 10.6s both; display: flex; flex-direction: column; justify-content: center; padding: 0 100px 200px; z-index: 5; }
+  .son img { height: 96px; align-self: flex-start; margin-bottom: 80px; }
+  .son p { font-size: 104px; line-height: 112px; font-weight: 700; letter-spacing: -0.025em; }
+  .serit { display: flex; gap: 14px; margin-top: 60px; }
+  .serit span { width: 90px; height: 20px; border-radius: 999px; background: var(--petrol-800); transform-origin: left; }
+  .serit .on { background: var(--petrol-300); }
+  .serit .vu { background: var(--vurgu); }
+</style>
+</head>
+<body>
+
+<!-- 0–3,2 sn; başlık ilk karede hazır -->
+<h1 class="baslik b1"><span>Elleriniz boyada,</span><span class="vurgu">sesli mesaj geldi.</span></h1>
+<!-- 3,6–5,6 sn -->
+<h1 class="baslik b2"><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:3.6s">Bir dakika</span><span class="anim vurgu" style="animation-name:yuksel; animation-duration:.5s; animation-delay:4.0s">kırk yedi saniye.</span></h1>
+<!-- 6,0–8,4 sn -->
+<h1 class="baslik b3"><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:6.0s">İşe yarayan cümle</span><span class="anim vurgu" style="animation-name:yuksel; animation-duration:.5s; animation-delay:6.45s">en sonda.</span></h1>
+<!-- 8,6 sn–: soru -->
+<h1 class="baslik"><span class="anim" style="animation-name:yuksel; animation-duration:.5s; animation-delay:8.65s">Bugün kaç tane</span><span class="anim marka" style="animation-name:yuksel; animation-duration:.5s; animation-delay:9.05s">dinlediniz?</span></h1>
+
+<div class="sohbet">
+  <header><i>N</i><div><b>Nur Hanım</b><small>Sesli mesaj</small></div></header>
+  <div class="ses anim" style="animation-name:bildir; animation-duration:.45s; animation-delay:0.5s">
+    <span class="oynat"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    <div class="dalga"><i style="height:38px"></i><i style="height:27px"></i><i style="height:43px"></i><i style="height:59px"></i><i style="height:21px"></i><i style="height:22px"></i><i style="height:70px"></i><i style="height:52px"></i><i style="height:24px"></i><i style="height:41px"></i><i style="height:55px"></i><i style="height:21px"></i><i style="height:76px"></i><i style="height:50px"></i><i style="height:31px"></i><i style="height:20px"></i><i style="height:23px"></i><i style="height:45px"></i><i style="height:44px"></i><i style="height:22px"></i><i style="height:33px"></i><i style="height:23px"></i><i style="height:53px"></i><i style="height:45px"></i><i style="height:21px"></i><i style="height:70px"></i><i style="height:54px"></i><i style="height:25px"></i><i style="height:32px"></i><i style="height:58px"></i><i style="height:58px"></i><i style="height:55px"></i><i style="height:21px"></i><i style="height:54px"></i><div class="dolu" style="animation: dinle 2.2s linear 3.6s both, atla .5s cubic-bezier(.5,0,.2,1) 6.0s forwards"><i style="height:38px"></i><i style="height:27px"></i><i style="height:43px"></i><i style="height:59px"></i><i style="height:21px"></i><i style="height:22px"></i><i style="height:70px"></i><i style="height:52px"></i><i style="height:24px"></i><i style="height:41px"></i><i style="height:55px"></i><i style="height:21px"></i><i style="height:76px"></i><i style="height:50px"></i><i style="height:31px"></i><i style="height:20px"></i><i style="height:23px"></i><i style="height:45px"></i><i style="height:44px"></i><i style="height:22px"></i><i style="height:33px"></i><i style="height:23px"></i><i style="height:53px"></i><i style="height:45px"></i><i style="height:21px"></i><i style="height:70px"></i><i style="height:54px"></i><i style="height:25px"></i><i style="height:32px"></i><i style="height:58px"></i><i style="height:58px"></i><i style="height:55px"></i><i style="height:21px"></i><i style="height:54px"></i></div></div>
+    <span class="sure">1:47</span>
+  </div>
+  <div class="yazi">
+    <span class="parca anim" style="animation: balon .35s cubic-bezier(.2,.8,.2,1) 3.9s both, soluk .3s ease 6.3s forwards">"Merhaba, kusura bakmayın…"</span>
+    <span class="parca anim" style="animation: balon .35s cubic-bezier(.2,.8,.2,1) 4.6s both, soluk .3s ease 6.3s forwards">"Hani geçen sefer konuşmuştuk ya…"</span>
+    <span class="parca anim" style="animation: balon .35s cubic-bezier(.2,.8,.2,1) 5.3s both, soluk .3s ease 6.3s forwards">"Neyse, onu sonra anlatırım…"</span>
+    <span class="parca can anim" style="animation: balon .4s cubic-bezier(.2,.8,.2,1) 6.45s both">"Perşembe 4 olur mu?"</span>
+  </div>
+</div>
+
+<!-- 10,6–12,5 sn: imza -->
+<section class="sahne son">
+  <img class="anim" src="../../../../packages/design-tokens/assets/logos/omvila-logo-yatay-ters.svg" alt="OMVILA" style="animation-name:belir; animation-duration:.5s; animation-delay:10.85s">
+  <p class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:10.95s">Her randevu<br>tek yerde.</p>
+  <div class="serit">
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:11.2s"></span>
+    <span class="anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:11.28s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:11.36s"></span>
+    <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:11.44s"></span>
+    <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:11.52s"></span>
+  </div>
+</section>
+
+</body>
+</html>
