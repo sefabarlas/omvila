@@ -61,7 +61,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 |---|---|---|---|
 | İ1 | WhatsApp tam açık: Meta işletme doğrulaması ve görünen ad onayı (131037), gerçek telefonla giriş kodu denemesi (§ 4). Verimor'un yazılı teyidi ✅ 22.12 | Ürün sahibi | Açılıştan sonra (23.12 kararı) |
 | İ2 | #580 (`job_runs` saklama) canlıda | Ürün sahibi (dağıtım; birleşti) | 24.12, açılış sürümüyle |
-| İ3 | Uygulamalar App Store'da (yoksa müşteri rezervasyon sayfasından, salon web panelinden çalışır) | App Store oturumu, ürün sahibi | Apple incelemesine bağlı |
+| İ3 | Uygulamalar App Store'da (yoksa müşteri rezervasyon sayfasından, salon web panelinden çalışır). ✅ 23.12 iki uygulama 1.0.0 (127) ile incelemeye gönderildi; onaydan sonra elle yayınlanır ([magaza-yayini.md](magaza-yayini.md) § 2.2) | App Store oturumu, ürün sahibi | Apple incelemesine bağlı |
 | İ4 | Google Play: D-U-N-S talebi 21.12'de Apple'ın sayfasından D&B'ye gönderildi, numara bekleniyor; sonra Play kurumsal hesap ve dahili test ([magaza-yayini.md](magaza-yayini.md) § 2.1) | Ürün sahibi | D-U-N-S sonrası, tahminen Ocak 2027 (D2) |
 | İ5 | Canlıda `/yakinda/` yolunun `/`'a yönlenmesi (açılıştan sonra Haber al formu anlamsız) | Ajan | 24.12 |
 | İ6 | Test sunucusundaki Yakında kuralının kaldırılması (DNS gidince Caddy `omvila.com.tr` sertifikasını yenileyemez, günlükte hata birikir) | Ajan | 28.12 |

@@ -28,7 +28,8 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | App Store gizlilik etiketleri, Play Veri güvenliği | (c) | § 4; formu doldurmak (b) |
 | İnceleme notları | (c) | § 5.2; müşteri uygulamasındaki hesap silme yolu 19 Aralık'ta düzeltildi |
 | Ekran görüntüsü listesi ve üretimi | (c) | § 6; altı görsel 19 Aralık'ta gerçek uygulamayla üretildi (§ 6.1); dosyalar depo dışında, ürün sahibine teslim edildi |
-| Derleme ayarları (`--dart-define`) | (c) | § 7; canlı yapı 119 (18 Aralık) doğru adreslerle TestFlight'ta |
+| Derleme ayarları (`--dart-define`) | (c) | § 7; canlı yapı 119 (18 Aralık) doğru adreslerle TestFlight'ta; incelemeye giden yapı iki uygulamada **127** (23 Aralık, `d8a5146b`) |
+| App Store gönderimi | (b) | İki uygulama 1.0.0 (127) ile 23 Aralık 2026'da gönderildi, durum "İncelemeyi Bekliyor" (§ 2.2) |
 | İnceleme ekibinin girişi (telefon + kod) | (c) | #543; canlıda açık (iki numara ve kod `production.env`'de, 17 Aralık) |
 | Demo işletme (canlı) | (b) | § 5.1: "Kuaför Defne" kuruldu (durum `Active`, 19.12.2026): 18 hizmet, 7 personel, 6 uydurma müşteri, 21.12–2.1 arasında 10 onaylı randevu; randevu hatırlatmaları kapalı; müşteri inceleme numarası hiç girmedi |
 | OMVILA İşletme'de hesap silme | (c) | § 8 R1: Apple 5.1.1(v); API, uygulama, platform paneli main'de (#568, #570, #571, #573, #576) |
@@ -67,31 +68,33 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 
 Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkış 26 Aralık; inceleme birkaç gün sürebilir). Her madde iki uygulama için yapılır; "OMVILA" müşteri, "OMVILA İşletme" işletme uygulamasıdır. Değerler bu belgededir, gizli değerler kasadadır.
 
+**Durum (23 Aralık 2026):** iki uygulama 1.0.0 (127) ile gönderildi, App Store Connect'te "İncelemeyi Bekliyor". Yayın elle yapılacak.
+
 **20 Aralık (Pazar): canlı ortam**
 
 - [x] GitHub › Actions › `canli-dagitim` › Run workflow: güncel `main`; Environment onayını verin (19 Aralık, `53a4e14b`). Platform panelinde Onaylar › "Kapatma talebi" sekmesi görünmeli (incelemeci sahibin "Hesabı sil" akışını denerse talep buraya düşer).
 - [x] Demo işletmeyi tamamlayın (§ 5.1): işletme inceleme numarasıyla OMVILA İşletme'ye girin, Bugün'deki kurulum adımlarını bitirin (rezervasyon bağlantısını paylaşma adımı dahil; işletme `Onboarding`'den `Active`'e geçer). Uydurma adlarla 5–6 müşteri ve önümüzdeki iki haftaya dağılmış 8–10 randevu ekleyin; en az biri "Onay bekliyor" olsun. Gerçek kişi adı ve telefonu kullanmayın. **Yapıldı (19.12.2026):** işletme `Active`; müşteriler `0528 000 01 0x` bloğunda (tahsis edilmemiş), randevular panelden "Müşteriye mesaj gönder" kapalı girildi, bu işletmede hatırlatmalar kapatıldı (Ayarlar › Bildirimler ve SMS), gönderilen mesaj yok. "Onay bekliyor" randevu yok: yalnız rezervasyon sayfasındaki talepten doğar, gerçek bir telefona kod ister. Tarihi geçen randevular "Gelmedi"ye döner; inceleme Ocak'a uzarsa gönderimden önce ileri tarihli randevu eklenir.
-- [ ] Müşteri inceleme numarasını **kullanmayın**: incelemeci boş ekrandaki "Bağlantıyı yapıştır" ile başlar (§ 5.2 notu); bu düğme yalnız salonu olmayan müşteride görünür. Müşteri akışını kendi numaranızla deneyin: `https://omvila.com.tr/kuafor-defne` bağlantısını yapıştırın, bir randevu talebi gönderin, işletme uygulamasında talebin geldiğini görün, sonra talebi iptal edin.
+- [x] Müşteri inceleme numarasını **kullanmayın**: incelemeci boş ekrandaki "Bağlantıyı yapıştır" ile başlar (§ 5.2 notu); bu düğme yalnız salonu olmayan müşteride görünür. Müşteri akışını kendi numaranızla deneyin: `https://omvila.com.tr/kuafor-defne` bağlantısını yapıştırın, bir randevu talebi gönderin, işletme uygulamasında talebin geldiğini görün, sonra talebi iptal edin. **Yapıldı:** akış ürün sahibinin kendi numarasıyla denendi.
 
 **21 Aralık (Pazartesi): yapı**
 
-- [ ] Kanal tercihi (K3) PR'ı o gün birleşecekse bekleyin; birleşmeyecekse beklemeyin, ilk sürüm onsuz gider.
-- [ ] GitHub › Actions › `mobil-yayin-ios` › Run workflow: uygulama `ikisi`, ortam `canli`. İş bitince yapı numarası 100 + çalıştırma numarasıdır (iş günlüğünde "Yapı numarası: …, ortam: canli").
-- [ ] Yapı TestFlight'ta "Hazır" olunca iPhone'a kurun: açılışta API'ye bağlanma, iki inceleme numarasıyla giriş, işletmede Menü › Hesap › Hesabı sil ekranının açılması (göndermeden geri dönün), müşteri iptalinin işletmeye push olarak gelmesi.
+- [x] Kanal tercihi (K3) PR'ı o gün birleşecekse bekleyin; birleşmeyecekse beklemeyin, ilk sürüm onsuz gider. **Birleşti (#588, #599); yapı 127 içeriyor.**
+- [x] GitHub › Actions › `mobil-yayin-ios` › Run workflow: uygulama `ikisi`, ortam `canli`. İş bitince yapı numarası 100 + çalıştırma numarasıdır (iş günlüğünde "Yapı numarası: …, ortam: canli"). **23 Aralık:** çalıştırma 27, yapı **127**, ortam `canli`, `d8a5146b`; zorunlu güncelleme (T-183) içindedir. Müşteri işi GitHub'da macOS makinesi bulunamadığı için altı kez iptal oldu, yedinci denemede geçti; numara yeniden denemede değişmez.
+- [x] Yapı TestFlight'ta "Hazır" olunca iPhone'a kurun: açılışta API'ye bağlanma, iki inceleme numarasıyla giriş, işletmede Menü › Hesap › Hesabı sil ekranının açılması (göndermeden geri dönün), müşteri iptalinin işletmeye push olarak gelmesi. **23 Aralık:** ürün sahibi 127'yi iki uygulamada telefonda denedi, sorun yok; müşteri inceleme numarası bilerek kullanılmadı.
 
 **21–22 Aralık: App Store Connect** (her uygulama için)
 
-- [ ] Uygulama Bilgileri: alt başlık (§ 3.1 / § 3.2), birincil ve ikincil kategori (§ 3.4), içerik hakları "üçüncü taraf içerik yok", yaş derecelendirmesi anketi (§ 3.4 cevapları), gizlilik politikası URL'si `https://omvila.com.tr/yasal/kvkk/`.
-- [ ] Fiyat ve Bulunabilirlik: Ücretsiz; ülkeler yalnız Türkiye.
-- [ ] Uygulama Gizliliği: § 4.1 tablosu (izleme yok, her tür "kullanıcıya bağlı", amaç "Uygulama İşlevselliği"); Yayınla.
-- [ ] Sürüm 1.0.0 sayfası: tanıtım metni, açıklama, anahtar kelimeler (§ 3), destek URL'si `https://omvila.com.tr/yasal/iletisim/`, pazarlama URL'si `https://omvila.com.tr`, telif hakkı satırı "2026 " + satıcı adı, 6,9 inç ekran görüntüleri (§ 6.1'deki üç PNG, sırayla).
-- [ ] Yapı: 21 Aralık'ta `canli` ortamıyla yüklenen yapıyı seçin; numarasını iş günlüğündeki "Yapı numarası: …, ortam: canli" satırıyla karşılaştırın (§ 7.3). Şifreleme sorusu çıkmaz (`ITSAppUsesNonExemptEncryption = false`).
-- [ ] Uygulama İncelemesi Bilgileri: "Oturum açma gerekli" işaretli; kullanıcı adı alanına uygulamanın inceleme numarası (müşteride müşteri, işletmede sahip numarası; `0` ile değil `5…` diye 10 hane), parola alanına inceleme kodu; Notlar'a § 5.2'deki İngilizce metin (`< >` değerleri doldurulmuş); iletişim bilgisi sizin ad, telefon ve e-postanız.
-- [ ] Sürüm yayını: "Bu sürümü elle yayınla".
+- [x] Uygulama Bilgileri: alt başlık (§ 3.1 / § 3.2), birincil ve ikincil kategori (§ 3.4), içerik hakları "üçüncü taraf içerik yok", yaş derecelendirmesi anketi (§ 3.4 cevapları), gizlilik politikası URL'si `https://omvila.com.tr/yasal/kvkk/`. **Sonuç:** 4+. Apple anketindeki kullanıcı içeriği sorusuna iki uygulamada "Hayır" dendi; IARC cevabı § 3.4'teki gibi kalır.
+- [x] Fiyat ve Bulunabilirlik: Ücretsiz; ülkeler yalnız Türkiye. Apple Silicon Mac ve Apple Vision Pro'da sunum iki uygulamada kapatıldı (ürün sahibi, 23 Aralık): oralarda denenmedi, varsayılan açıktır.
+- [x] Uygulama Gizliliği: § 4.1 tablosu (izleme yok, her tür "kullanıcıya bağlı", amaç "Uygulama İşlevselliği"); Yayınla. **Yayınlandı (23 Aralık):** OMVILA 8, OMVILA İşletme 11 tür.
+- [x] Sürüm 1.0.0 sayfası: tanıtım metni, açıklama, anahtar kelimeler (§ 3), destek URL'si `https://omvila.com.tr/yasal/iletisim/`, pazarlama URL'si `https://omvila.com.tr`, telif hakkı satırı "2026 " + satıcı adı, 6,9 inç ekran görüntüleri (§ 6.1'deki üç PNG, sırayla). **Yüklenen (23 Aralık):** müşteri 8, işletme 10 görsel. App Store Connect'in zorunlu alanı artık 6,1/6,3 inç (1179 × 2556); 1290 × 2796 dosyalar bu boyuta küçültülerek yüklendi, öbür boyutlar bundan ölçeklenir.
+- [x] Yapı: 21 Aralık'ta `canli` ortamıyla yüklenen yapıyı seçin; numarasını iş günlüğündeki "Yapı numarası: …, ortam: canli" satırıyla karşılaştırın (§ 7.3). Şifreleme sorusu çıkmaz (`ITSAppUsesNonExemptEncryption = false`). **Seçilen:** 127.
+- [x] Uygulama İncelemesi Bilgileri: "Oturum açma gerekli" işaretli; kullanıcı adı alanına uygulamanın inceleme numarası (müşteride müşteri, işletmede sahip numarası; `0` ile değil `5…` diye 10 hane), parola alanına inceleme kodu; Notlar'a § 5.2'deki İngilizce metin (`< >` değerleri doldurulmuş); iletişim bilgisi sizin ad, telefon ve e-postanız.
+- [x] Sürüm yayını: "Bu sürümü elle yayınla".
 
 **22 Aralık (en geç 23 Aralık): gönderim**
 
-- [ ] Her iki uygulamada "İncelemeye Ekle" › "İncelemeye Gönder". Durum "İncelemeyi Bekliyor" olmalı.
+- [x] Her iki uygulamada "İncelemeye Ekle" › "İncelemeye Gönder". Durum "İncelemeyi Bekliyor" olmalı. **23 Aralık:** ikisi de "İncelemeyi Bekliyor".
 - [ ] İnceleme sürerken `AUTH_OTP_REVIEW_*` değerlerine ve demo işletmeye dokunmayın; Apple'ın mesajlarını App Store Connect › Uygulama İncelemesi'nden izleyin. Ret gelirse metni olduğu gibi depoya (bu belgenin § 8'ine) taşıyın.
 
 **Onaydan sonra**
@@ -218,7 +221,7 @@ Kaynak: [kisisel-veri-envanteri.md](../hukuk/kisisel-veri-envanteri.md) (O4, O8,
 | İletişim › E-posta adresi | ✓ | ✓ | Müşteride isteğe bağlı |
 | İletişim › Telefon numarası | ✓ | ✓ | Giriş |
 | İletişim › Fiziksel adres | — | ✓ | İşletme adresi |
-| Finansal › Diğer finansal bilgiler | — | ✓ | Kapora IBAN'ı (şifreli saklanır) |
+| Finansal › Ödeme bilgileri (Payment Info) | — | ✓ | Kapora IBAN'ı (şifreli saklanır); Apple banka hesap numarasını bu türde sayar, formda "Diğer finansal bilgiler" değil bu seçildi |
 | Satın almalar › Satın alma geçmişi | ✓ | ✓ | Salonda kaydedilen ödemeler, paketler; işletmede kontör ve abonelik faturası |
 | Kullanıcı içeriği › Fotoğraflar | — | ✓ | Profil fotoğrafı, logo, galeri |
 | Kullanıcı içeriği › Diğer | ✓ | ✓ | Randevu notu, değerlendirme yorumu, işletmenin yanıtı ve notları |
