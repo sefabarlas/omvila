@@ -27,7 +27,7 @@ Gizli değerler (anahtar, keystore, parola, .p8, hizmet hesabı JSON'u) ürün s
 | Mağaza metinleri | (c) | § 3; App Store Connect'e girmek (b): § 2.2 |
 | App Store gizlilik etiketleri, Play Veri güvenliği | (c) | § 4; formu doldurmak (b) |
 | İnceleme notları | (c) | § 5.2; müşteri uygulamasındaki hesap silme yolu 19 Aralık'ta düzeltildi |
-| Ekran görüntüsü listesi ve üretimi | (c) | § 6; altı görsel 19 Aralık'ta gerçek uygulamayla üretildi (§ 6.1); dosyalar depo dışında, ürün sahibine teslim edildi |
+| Ekran görüntüsü listesi ve üretimi | (c) | § 6; set 23 Aralık'ta müşteri 8, işletme 10 görsele çıkarıldı (§ 6.2); dosyalar depo dışında, ürün sahibine teslim edildi |
 | Derleme ayarları (`--dart-define`) | (c) | § 7; canlı yapı 119 (18 Aralık) doğru adreslerle TestFlight'ta; incelemeye giden yapı iki uygulamada **127** (23 Aralık, `d8a5146b`) |
 | App Store gönderimi | (b) | İki uygulama 1.0.0 (127) ile 23 Aralık 2026'da gönderildi, durum "İncelemeyi Bekliyor" (§ 2.2) |
 | İnceleme ekibinin girişi (telefon + kod) | (c) | #543; canlıda açık (iki numara ve kod `production.env`'de, 17 Aralık) |
@@ -87,7 +87,7 @@ Hedef: iki uygulama en geç **23 Aralık 2026**'de incelemede (canlıya çıkı�
 - [x] Uygulama Bilgileri: alt başlık (§ 3.1 / § 3.2), birincil ve ikincil kategori (§ 3.4), içerik hakları "üçüncü taraf içerik yok", yaş derecelendirmesi anketi (§ 3.4 cevapları), gizlilik politikası URL'si `https://omvila.com.tr/yasal/kvkk/`. **Sonuç:** 4+. Apple anketindeki kullanıcı içeriği sorusuna iki uygulamada "Hayır" dendi; IARC cevabı § 3.4'teki gibi kalır.
 - [x] Fiyat ve Bulunabilirlik: Ücretsiz; ülkeler yalnız Türkiye. Apple Silicon Mac ve Apple Vision Pro'da sunum iki uygulamada kapatıldı (ürün sahibi, 23 Aralık): oralarda denenmedi, varsayılan açıktır.
 - [x] Uygulama Gizliliği: § 4.1 tablosu (izleme yok, her tür "kullanıcıya bağlı", amaç "Uygulama İşlevselliği"); Yayınla. **Yayınlandı (23 Aralık):** OMVILA 8, OMVILA İşletme 11 tür.
-- [x] Sürüm 1.0.0 sayfası: tanıtım metni, açıklama, anahtar kelimeler (§ 3), destek URL'si `https://omvila.com.tr/yasal/iletisim/`, pazarlama URL'si `https://omvila.com.tr`, telif hakkı satırı "2026 " + satıcı adı, 6,9 inç ekran görüntüleri (§ 6.1'deki üç PNG, sırayla). **Yüklenen (23 Aralık):** müşteri 8, işletme 10 görsel. App Store Connect'in zorunlu alanı artık 6,1/6,3 inç (1179 × 2556); 1290 × 2796 dosyalar bu boyuta küçültülerek yüklendi, öbür boyutlar bundan ölçeklenir.
+- [x] Sürüm 1.0.0 sayfası: tanıtım metni, açıklama, anahtar kelimeler (§ 3), destek URL'si `https://omvila.com.tr/yasal/iletisim/`, pazarlama URL'si `https://omvila.com.tr`, telif hakkı satırı "2026 " + satıcı adı, 6,9 inç ekran görüntüleri (§ 6.2'deki PNG'ler, sırayla: müşteri 8, işletme 10). **Yüklenen (23 Aralık):** müşteri 8, işletme 10 görsel. App Store Connect'in zorunlu alanı artık 6,1/6,3 inç (1179 × 2556); 1290 × 2796 dosyalar bu boyuta küçültülerek yüklendi, öbür boyutlar bundan ölçeklenir.
 - [x] Yapı: 21 Aralık'ta `canli` ortamıyla yüklenen yapıyı seçin; numarasını iş günlüğündeki "Yapı numarası: …, ortam: canli" satırıyla karşılaştırın (§ 7.3). Şifreleme sorusu çıkmaz (`ITSAppUsesNonExemptEncryption = false`). **Seçilen:** 127.
 - [x] Uygulama İncelemesi Bilgileri: "Oturum açma gerekli" işaretli; kullanıcı adı alanına uygulamanın inceleme numarası (müşteride müşteri, işletmede sahip numarası; `0` ile değil `5…` diye 10 hane), parola alanına inceleme kodu; Notlar'a § 5.2'deki İngilizce metin (`< >` değerleri doldurulmuş); iletişim bilgisi sizin ad, telefon ve e-postanız.
 - [x] Sürüm yayını: "Bu sürümü elle yayınla".
@@ -332,12 +332,12 @@ Play "Uygulama erişimi": "Tüm işlevler veya bazı işlevler kısıtlı" → t
 
 ## 6. Ekran görüntüleri
 
-Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.png) ve [MagazaIsletme](../../design/ekranlar/bildirim-dagitim/MagazaIsletme.png) (üç çerçeve; 1290 × 2796 dışa aktarılır, başlık iki satırı geçmez, sahte rakam ve yorum yok). Çerçevelerin içindeki telefon ekranı gerçek uygulama ekranıdır.
+Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.png) ve [MagazaIsletme](../../design/ekranlar/bildirim-dagitim/MagazaIsletme.png) (müşteri 8, işletme 10 çerçeve; 1290 × 2796 dışa aktarılır, başlık iki satırı geçmez, sahte rakam ve yorum yok). Çerçevelerin içindeki telefon ekranı gerçek uygulama ekranıdır.
 
 | Mağaza | Boyut | Adet | Not |
 |---|---|---|---|
-| App Store, iPhone 6,9 inç | 1290 × 2796 (dikey) | 3–10 | Zorunlu tek boyut; küçük iPhone'lar bundan ölçeklenir. iPad yok (yalnız iPhone) |
-| Play, telefon | 1080 × 1920 veya 1290 × 2796 (9:16 ile 9:19,5 arası) | 2–8 | Aynı görseller kullanılır |
+| App Store, iPhone 6,9 inç | 1290 × 2796 (dikey) | 3–10 | Üretim boyutu; App Store Connect'in zorunlu alanı 23 Aralık 2026'da 6,1/6,3 inçti (1179 × 2556), dosyalar ona küçültülür (§ 2.2). iPad yok (yalnız iPhone) |
+| Play, telefon | 1080 × 1920 veya 1290 × 2796 (9:16 ile 9:19,5 arası) | 2–8 | Aynı görseller; işletmede ilk sekizi (9 ve 10 yalnız App Store) |
 | Play, öne çıkan görsel | 1024 × 500, PNG, alfa yok | 1 | Tuvalde `PlayOneCikanMusteri` ve `PlayOneCikanIsletme`; dosyalar depoda, olduğu gibi yüklenir (aşağıda) |
 | Play, uygulama ikonu | 512 × 512 PNG | 1 | `pnpm --filter @omvila/design-tokens app-icons` çıktısından |
 
@@ -346,9 +346,21 @@ Tasarım: [MagazaMusteri](../../design/ekranlar/bildirim-dagitim/MagazaMusteri.p
 | OMVILA | 1 | Randevularınız bir arada | `Main` (iki salondan yaklaşan randevular) |
 | OMVILA | 2 | Saniyeler içinde randevu | `YRSaat` (boş saatler) |
 | OMVILA | 3 | Boşalan saati kaçırmayın | `BeklemeTeklif` |
+| OMVILA | 4 | Planınız değişirse saati değiştirin | `RandevuErtele` |
+| OMVILA | 5 | Paket ve sadakat kartınız | `Paketler` |
+| OMVILA | 6 | Kapora bilgisi elinizin altında | `YRHavale` |
+| OMVILA | 7 | Her gelişmeden haberiniz olsun | `Bildirimler` |
+| OMVILA | 8 | Deneyiminizi paylaşın | `Degerlendir` |
 | OMVILA İşletme | 1 | Gününüz tek ekranda | `Main` (Bugün; sahip özeti olmadan) |
 | OMVILA İşletme | 2 | Takvim cebinizde | `Takvim` |
 | OMVILA İşletme | 3 | Kapıdaki sıra düzenli | `Sira` |
+| OMVILA İşletme | 4 | Online talepler elinizin altında | `Bildirimler` |
+| OMVILA İşletme | 5 | Kaporayı takip edin | `KaporaOnay` (müşteri "Havaleyi yaptım" demiş) |
+| OMVILA İşletme | 6 | Müşterinizi tanıyın | `MusteriKarti` |
+| OMVILA İşletme | 7 | Günün kasası ortada | `Kasa` |
+| OMVILA İşletme | 8 | Haftanız rakamlarla | `Raporlar` |
+| OMVILA İşletme | 9 | Ürün satışı ve stok (yalnız App Store) | `Urunler` |
+| OMVILA İşletme | 10 | Boşalan saati doldurun (yalnız App Store) | `Bekleme` |
 
 İşletme çerçeve 2'nin alt metni "Personelin gününü görün, boş saate randevu ekleyin." (17 Aralık 2026, R7). Eski metin "Randevuyu sürükleyin, boşluğu doldurun." uygulamada karşılıksızdı: OMVILA İşletme takviminde sürükle-bırak yok; personel sütunları, gün şeridi ve boş saatten seçilen "Yeni randevu" var.
 
@@ -383,6 +395,15 @@ Altı görsel test sunucusunda (demo verisi 19 Aralık'ta `--reset` ile yenilend
 | `isletme-1.png` | Bugün (sahip, Kadıköy) | Sapma: § 6 "sahip özeti olmadan" diyor; sahip ve şube yöneticisinde özet her zaman görünür, sahip görünümü alındı (rakamlar demo verisinin gerçek hesabı) |
 | `isletme-2.png` | Takvim (Sal 22 Aralık, Kadıköy; Can, Defne, Mert sütunları) | |
 | `isletme-3.png` | Sıra (2 bekleyen, ~35 dk) | Alt metin "sırası gelince SMS gitsin": `walkin.almost_turn` yalnız SMS'tir; canlıda SMS kapatılırsa metin değişmeli |
+
+### 6.2 Genişletilen set (23 Aralık 2026)
+
+Üçer görsel uygulamanın özelliklerini anlatmaya yetmediği için set müşteride 8'e, işletmede 10'a çıkarıldı; § 6.1'deki altı görselin yerine geçer. Dosyalar `musteri-01..08.png` ve `isletme-01..10.png` (1290 × 2796, alfasız), depoya girmez, ürün sahibine teslim edildi.
+
+- **Ekranların kaynağı:** simülatör ve test sunucusu yerine uygulamanın gerçek ekran kodu, golden testlerinin uydurma verisiyle (Kuaför Defne) açık temada 390 × 845 pt, 3× çizildi. Depodaki testler değişmedi; çekim geçici bir kopyada yapıldı.
+- **Çekim için kopyada değişen örnek veri:** takvime yedi randevu, bekleme listesine iki kişi, raporlara tam hafta eklendi; kasa toplamları listedeki altı ödemeye eşitlendi; rezervasyon adresi `omvila.com.tr` yapıldı.
+- **Farklar:** telefonun saat ve pil çubuğu yoktur (tuvaldeki gibi boş bırakıldı); bazı alt ekranlarda geri oku görünmez, çünkü ekran tek başına açıldı.
+- **Metin koşulu:** işletme 3'ün alt metni SMS vaat eder; canlıda SMS kapatılırsa değişmelidir (§ 6.1).
 
 Önizleme videosu (App Store, isteğe bağlı) ilk sürümde yok.
 
