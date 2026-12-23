@@ -397,8 +397,8 @@ Proje: `api (Notifications) + mağaza` · Klasör: `design/ekranlar/bildirim-dag
 | [EpostaKontor](ekranlar/bildirim-dagitim/EpostaKontor.png) | Kontör azaldı | 6 | — | — |
 | [EpostaOdemeHata](ekranlar/bildirim-dagitim/EpostaOdemeHata.png) | Ödeme alınamadı | 6 | — | — |
 | [Ikonlar](ekranlar/bildirim-dagitim/Ikonlar.png) | Uygulama ikonları | 5 | — | — |
-| [MagazaIsletme](ekranlar/bildirim-dagitim/MagazaIsletme.png) | Mağaza: İşletme | 5 | — | — |
-| [MagazaMusteri](ekranlar/bildirim-dagitim/MagazaMusteri.png) | Mağaza: müşteri | 5 | — | — |
+| [MagazaIsletme](ekranlar/bildirim-dagitim/MagazaIsletme.png) | Mağaza: İşletme (10 görsel) | 5 | — | — |
+| [MagazaMusteri](ekranlar/bildirim-dagitim/MagazaMusteri.png) | Mağaza: müşteri (8 görsel) | 5 | — | — |
 | [PlayOneCikanMusteri](ekranlar/bildirim-dagitim/PlayOneCikanMusteri.png) | Play öne çıkan görsel: müşteri (1024×500, mağaza varlığı) | 5 | — | — |
 | [PlayOneCikanIsletme](ekranlar/bildirim-dagitim/PlayOneCikanIsletme.png) | Play öne çıkan görsel: İşletme (1024×500, mağaza varlığı) | 5 | — | — |
 | [QrKart](ekranlar/bildirim-dagitim/QrKart.png) | QR masa kartı | 1 | — | — |
