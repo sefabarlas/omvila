@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/admin_brand_attention.dart';
 import 'package:omvila_api/src/model/industry_code.dart';
 import 'package:omvila_api/src/model/subscription_status.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -51,6 +52,8 @@ class AdminBrandListItem {
     required  this.creditBalance,
 
     required  this.depositEnabled,
+
+     this.attention,
   });
 
       /// Marka
@@ -241,6 +244,19 @@ class AdminBrandListItem {
 
 
 
+      /// Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur
+  @JsonKey(
+    
+    name: r'attention',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final List<AdminBrandAttention>? attention;
+
+
+
 
 
     @override
@@ -258,7 +274,8 @@ class AdminBrandListItem {
       other.branchCount == branchCount &&
       other.appointmentsThisMonth == appointmentsThisMonth &&
       other.creditBalance == creditBalance &&
-      other.depositEnabled == depositEnabled;
+      other.depositEnabled == depositEnabled &&
+      other.attention == attention;
 
     @override
     int get hashCode =>
@@ -275,7 +292,8 @@ class AdminBrandListItem {
         branchCount.hashCode +
         appointmentsThisMonth.hashCode +
         creditBalance.hashCode +
-        depositEnabled.hashCode;
+        depositEnabled.hashCode +
+        attention.hashCode;
 
   factory AdminBrandListItem.fromJson(Map<String, dynamic> json) => _$AdminBrandListItemFromJson(json);
 

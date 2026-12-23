@@ -4495,8 +4495,8 @@ export interface paths {
         };
         /**
          * Markalar
-         * @description Platform paneli Markalar (PMarkalar): "412 aktif · 64 denemede", filtreler (Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık) ve tablo
-         *     (Marka, Plan, Durum, Şube, Bu ay randevu). "Kapora açık" = etkin kapora IBAN hesabı olan marka (BrandBankAccount.IsActive = true).
+         * @description Platform paneli Markalar (PMarkalar): "412 aktif · 64 denemede", filtreler (Tümü, Dikkat isteyen, Denemede, Ödeme gecikti, Salt okunur, Kapora açık) ve tablo
+         *     (Marka, Plan, Durum, Dikkat, Şube, Bu ay randevu). "Dikkat isteyen" (PMarkalarDikkat) = en az bir dikkat işareti olan marka (attention boş değil). "Kapora açık" = etkin kapora IBAN hesabı olan marka (BrandBankAccount.IsActive = true).
          *     q marka adı, bağlantı adı (slug) veya sahibin telefonunun son 4 hanesiyle arar. Ada göre sıralı. Liste görüntülemesi denetime yazılmaz;
          *     tek markanın açılışı (adminGetBrand) yazılır. İzin: platform.brands.view (bütün platform rolleri).
          */
@@ -4521,13 +4521,65 @@ export interface paths {
         };
         /**
          * Marka detayı (Özet)
-         * @description PMarkaDetay "Özet" sekmesi: abonelik, kontör, bu ay randevu ve abonelik ödemesi kartları, "Marka bilgileri" ve son 30 günün "Kontör hareketleri".
+         * @description PMarkaDetay "Özet" sekmesi: abonelik, kontör, bu ay randevu ve abonelik ödemesi kartları, "Marka bilgileri", "Zaman çizelgesi" ve son 30 günün "Kontör hareketleri".
+         *     PMarkaDetayKurulum: kurulumu bitmemiş markada "Kurulum" kartı (onboarding) ve dikkat şeridi (attention).
          *     Her açılış denetime yazılır (AuditLog Action = View, EntityType = Brand, changes.section = Summary): "Bu görüntüleme denetim kaydına yazıldı."
          *     Telefonlar her zaman maskelidir; platform kullanıcısı marka verisini değiştiremez, yalnız plan, kontör, durum ve eşleştirme işlemleri yapar.
-         *     Diğer sekmeler: adminListBrandInvoices (Abonelik ve fatura), adminListBrandCreditTransactions (Kontör), adminListBrandPaymentNotices (Ödemeler),
+         *     Diğer sekmeler: adminGetBrandUsage (Kullanım), adminListBrandSessions (Etkinlik), adminListBrandInvoices (Abonelik ve fatura), adminListBrandCreditTransactions (Kontör), adminListBrandPaymentNotices (Ödemeler),
          *     adminListAuditLog?brandId= (Denetim kaydı). ETag, durum ve plan değişikliklerinde If-Match ile gönderilir. İzin: platform.brands.view.
          */
         get: operations["adminGetBrand"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/brands/{brandId}/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Marka kimliği */
+                brandId: components["parameters"]["BrandIdPath"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Marka oturumları ("Etkinlik" sekmesi)
+         * @description PMarkaDetayEtkinlik: markanın kullanıcılarının son 30 günde açılan veya etkin olan oturumları, girişe göre yeniden eskiye, ve OMVILA İşletme cihazları.
+         *     Bir giriş bir satırdır; jeton yenilemek yeni satır üretmez, lastActiveUtc'yi ilerletir. closedUtc çıkışta veya yetki değişikliğinde dolar;
+         *     ikisi ayrılmaz ("Kapandı"). IP adresi, telefon ve tarayıcı bilgisi dönmez. Uygulama sürümü oturuma bağlı değildir, cihaz satırındadır.
+         *     Sekmenin açılışı denetime yazılır (View, changes.section = Sessions). İzin: platform.brands.view.
+         */
+        get: operations["adminListBrandSessions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/brands/{brandId}/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Marka kimliği */
+                brandId: components["parameters"]["BrandIdPath"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Marka kullanımı ("Kullanım" sekmesi)
+         * @description PMarkaDetayKullanim: son 8 haftanın randevu sayıları (Pazartesi başlar, Europe/Istanbul; taslak ve iptal sayılmaz), son 30 günde kullanılan
+         *     özellikler ve son 30 günün iletilemeyen mesajları. Yalnız sayı döner; müşteri adı, telefon ve mesaj metni dönmez.
+         *     Sekmenin açılışı denetime yazılır (View, changes.section = Usage). İzin: platform.brands.view.
+         */
+        get: operations["adminGetBrandUsage"];
         put?: never;
         post?: never;
         delete?: never;
@@ -11264,6 +11316,8 @@ export interface components {
             creditBalance: number;
             /** @description "Kapora açık": etkin kapora IBAN hesabı var */
             depositEnabled: boolean;
+            /** @description Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur */
+            attention?: components["schemas"]["AdminBrandAttention"][];
         };
         /** @description Marka sayfası */
         AdminBrandPage: {
@@ -11440,7 +11494,226 @@ export interface components {
             };
             /** @description Son 30 günün kontör hareketleri (en fazla 10) */
             recentCreditTransactions: components["schemas"]["AdminCreditTransaction"][];
+            /** @description "Kurulum" kartı; beş adım tamamlanınca null */
+            onboarding?: components["schemas"]["AdminBrandOnboarding"] | null;
+            timeline?: components["schemas"]["AdminBrandTimeline"];
+            /** @description "Son giriş"; kayıtlı oturum yoksa null */
+            lastSignIn?: components["schemas"]["AdminBrandLastSignIn"] | null;
+            /** @description Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur */
+            attention?: components["schemas"]["AdminBrandAttention"][];
             version: components["schemas"]["Version"];
+        };
+        /** @description Markanın kurulum durumu; adımlar salon panelindeki kurulum listesiyle aynı kuraldan gelir */
+        AdminBrandOnboarding: {
+            checklist: components["schemas"]["OnboardingChecklist"];
+            /** @description Çalışma saati ve hizmet girilmiş; değilse rezervasyon sayfasından randevu alınamaz */
+            canTakeBookings: boolean;
+        };
+        /** @description "Zaman çizelgesi"; gerçekleşmeyen adım null ("Henüz yok") */
+        AdminBrandTimeline: {
+            /**
+             * Format: date-time
+             * @description Kayıt
+             */
+            signedUpUtc: string;
+            /**
+             * Format: date-time
+             * @description İlk hizmetin eklendiği an
+             */
+            firstServiceUtc: string | null;
+            /**
+             * Format: date-time
+             * @description İlk randevunun oluşturulduğu an
+             */
+            firstAppointmentUtc: string | null;
+            /**
+             * Format: date-time
+             * @description İlk online randevunun oluşturulduğu an
+             */
+            firstOnlineAppointmentUtc: string | null;
+            /**
+             * Format: date-time
+             * @description İlk abonelik ödemesi
+             */
+            firstSubscriptionPaymentUtc: string | null;
+        };
+        /** @description Markadaki en son giriş */
+        AdminBrandLastSignIn: {
+            /**
+             * Format: date-time
+             * @description Giriş anı
+             */
+            signedInUtc: string;
+            /**
+             * @description Giren kullanıcı
+             * @example Defne Kaya
+             */
+            fullName: string;
+        };
+        /**
+         * @description PastDue "Ödeme gecikti", CreditsDepleted "Kontör bitti", TrialEnding "Deneme bitiyor", StalledOnboarding "Kurulum takıldı",
+         *     Inactive "Giriş yok", AppointmentDrop "Randevu düştü", MessagesFailing "Mesaj iletilemiyor". Eşikler sureler-ve-ayarlar.md'dedir.
+         * @enum {string}
+         */
+        AdminBrandAttentionReason: "PastDue" | "CreditsDepleted" | "TrialEnding" | "StalledOnboarding" | "Inactive" | "AppointmentDrop" | "MessagesFailing";
+        /** @description Dikkat işareti ve nedenini yazan değerler; işaretle ilgisi olmayan alan dönmez */
+        AdminBrandAttention: {
+            reason: components["schemas"]["AdminBrandAttentionReason"];
+            /**
+             * @description PastDue gecikme, TrialEnding kalan, StalledOnboarding kayıttan beri, Inactive son etkinlikten beri geçen gün (30 günden eskiyse dönmez)
+             * @example 6
+             */
+            days?: number;
+            /** @description StalledOnboarding: randevu almayı engelleyen eksik adımlar */
+            missingSteps?: ("WorkingHours" | "Services")[];
+            /** @description TrialEnding: marka hiç randevu aldı mı */
+            hasAppointments?: boolean;
+            /**
+             * @description AppointmentDrop: son 7 günün randevusu
+             * @example 8
+             */
+            recentAppointmentCount?: number;
+            /**
+             * @description AppointmentDrop: önceki 4 haftanın haftalık ortalaması
+             * @example 20
+             */
+            weeklyAppointmentAverage?: number;
+            /**
+             * @description MessagesFailing: son 7 günün iletilemeyen mesajı (kontör yetersizliği hariç)
+             * @example 7
+             */
+            failedMessageCount?: number;
+            /**
+             * @description MessagesFailing: son 7 günde denenen mesaj
+             * @example 40
+             */
+            attemptedMessageCount?: number;
+        };
+        /** @description "Etkinlik" satırı: bir giriş */
+        AdminBrandSession: {
+            /**
+             * Format: uuid
+             * @description Oturum
+             */
+            id: string;
+            /**
+             * @description Kullanıcı
+             * @example Defne Kaya
+             */
+            fullName: string;
+            role: components["schemas"]["MembershipRole"];
+            /**
+             * @description Salon paneli (web) veya OMVILA İşletme
+             * @enum {string}
+             */
+            client: "Web" | "BusinessApp";
+            /**
+             * Format: date-time
+             * @description Giriş
+             */
+            signedInUtc: string;
+            /**
+             * Format: date-time
+             * @description Son etkinlik (son jeton yenileme)
+             */
+            lastActiveUtc: string;
+            /**
+             * Format: date-time
+             * @description Kapanış; oturum açıksa null
+             */
+            closedUtc: string | null;
+        };
+        /** @description OMVILA İşletme kurulu cihaz */
+        AdminBrandDevice: {
+            /**
+             * @description Kullanıcı
+             * @example Mert Demir
+             */
+            fullName: string;
+            platform: components["schemas"]["DevicePlatform"];
+            /**
+             * @description Son bildirilen sürüm
+             * @example 1.0.0
+             */
+            appVersion: string;
+            /**
+             * Format: date-time
+             * @description Son görülme
+             */
+            lastSeenUtc: string;
+        };
+        /** @description Marka oturumları sayfası */
+        AdminBrandSessionPage: {
+            /** @description Yeniden eskiye */
+            items: components["schemas"]["AdminBrandSession"][];
+            /** @description Sonraki sayfa imleci */
+            nextCursor: string | null;
+            /** @description Son 30 günde görülen cihazlar; her sayfada aynıdır */
+            devices: components["schemas"]["AdminBrandDevice"][];
+        };
+        /** @description "Haftalık randevu" satırı */
+        AdminBrandUsageWeek: {
+            /**
+             * Format: date
+             * @description Haftanın Pazartesi günü
+             */
+            weekStart: string;
+            /** @description Randevu (taslak ve iptal hariç) */
+            appointmentCount: number;
+            /** @description Bunların online alınanı */
+            onlineCount: number;
+        };
+        /**
+         * @description Kapora havalesi, Kasa, Paketler, Sadakat kartı, Hediye çeki, Ürün satışı, İşletme uygulaması
+         * @enum {string}
+         */
+        AdminBrandFeature: "Deposit" | "CashRegister" | "Packages" | "LoyaltyCard" | "GiftVouchers" | "ProductSales" | "BusinessApp";
+        /** @description "Kullandığı özellikler" satırı */
+        AdminBrandFeatureUsage: {
+            feature: components["schemas"]["AdminBrandFeature"];
+            /** @description "Kullanıyor": son 30 günde en az bir kayıt */
+            inUse: boolean;
+            /** @description Özellik açık; Deposit için IBAN girilmiş, LoyaltyCard için kural açık. Ayar istemeyen özellikte true */
+            configured: boolean;
+            /** @description Son 30 günün kaydı (BusinessApp için cihaz sayısı) */
+            count: number;
+        };
+        /**
+         * @description Kontör yetersiz, Numara geçersiz, Teslim edilemedi, Sağlayıcı hatası, Diğer
+         * @enum {string}
+         */
+        AdminUndeliveredMessageReason: "InsufficientCredits" | "InvalidNumber" | "Undelivered" | "ProviderError" | "Other";
+        /** @description "İletilemeyen mesajlar" satırı */
+        AdminUndeliveredMessageGroup: {
+            reason: components["schemas"]["AdminUndeliveredMessageReason"];
+            /**
+             * @description Kanal
+             * @enum {string}
+             */
+            channel: "Sms" | "WhatsApp" | "Push" | "Email";
+            /** @description Mesaj sayısı */
+            count: number;
+            /**
+             * Format: date-time
+             * @description "Son"
+             */
+            lastOccurredUtc: string;
+        };
+        /** @description Marka kullanımı (yalnız sayılar) */
+        AdminBrandUsage: {
+            /** @description Son 8 hafta, eskiden yeniye; son satır içinde bulunulan hafta. Randevusuz hafta 0 döner */
+            weeks: components["schemas"]["AdminBrandUsageWeek"][];
+            /** @description Yedi özellik, sabit sırada */
+            features: components["schemas"]["AdminBrandFeatureUsage"][];
+            /** @description Son 30 günün iletilemeyen mesajları */
+            undeliveredMessages: {
+                /** @description Denenen mesaj (iletilemeyenler dahil) */
+                attemptedCount: number;
+                /** @description İletilemeyen mesaj */
+                undeliveredCount: number;
+                /** @description Neden ve kanala göre, sayısı çoktan aza */
+                reasons: components["schemas"]["AdminUndeliveredMessageGroup"][];
+            };
         };
         /** @description Kontör ekleme veya düzeltme */
         AdminCreditGrant: {
@@ -21523,8 +21796,8 @@ export interface operations {
     adminListBrands: {
         parameters: {
             query?: {
-                /** @description Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık */
-                filter?: "All" | "Trialing" | "PastDue" | "ReadOnly" | "DepositEnabled";
+                /** @description Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık, Dikkat isteyen */
+                filter?: "All" | "Trialing" | "PastDue" | "ReadOnly" | "DepositEnabled" | "NeedsAttention";
                 /** @description Marka adı, bağlantı adı veya sahip telefonunun son 4 hanesi */
                 q?: string;
                 limit?: components["parameters"]["Limit"];
@@ -21563,7 +21836,8 @@ export interface operations {
                      *           "branchCount": 2,
                      *           "appointmentsThisMonth": 412,
                      *           "creditBalance": 1240,
-                     *           "depositEnabled": true
+                     *           "depositEnabled": true,
+                     *           "attention": []
                      *         }
                      *       ],
                      *       "nextCursor": null
@@ -21676,10 +21950,226 @@ export interface operations {
                      *           "note": null
                      *         }
                      *       ],
+                     *       "onboarding": null,
+                     *       "timeline": {
+                     *         "signedUpUtc": "2026-11-11T09:00:00Z",
+                     *         "firstServiceUtc": "2026-11-11T09:41:00Z",
+                     *         "firstAppointmentUtc": "2026-11-11T10:05:00Z",
+                     *         "firstOnlineAppointmentUtc": "2026-11-12T06:18:00Z",
+                     *         "firstSubscriptionPaymentUtc": null
+                     *       },
+                     *       "lastSignIn": {
+                     *         "signedInUtc": "2026-11-20T06:12:00Z",
+                     *         "fullName": "Defne Kaya"
+                     *       },
+                     *       "attention": [],
                      *       "version": "W/\"5120\""
                      *     }
                      */
                     "application/json": components["schemas"]["AdminBrandDetail"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListBrandSessions: {
+        parameters: {
+            query?: {
+                limit?: components["parameters"]["Limit"];
+                cursor?: components["parameters"]["Cursor"];
+            };
+            header?: never;
+            path: {
+                /** @description Marka kimliği */
+                brandId: components["parameters"]["BrandIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Oturum sayfası */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "items": [
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb101",
+                     *           "fullName": "Mert Demir",
+                     *           "role": "Staff",
+                     *           "client": "BusinessApp",
+                     *           "signedInUtc": "2026-11-20T06:12:00Z",
+                     *           "lastActiveUtc": "2026-11-20T09:40:00Z",
+                     *           "closedUtc": null
+                     *         },
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb102",
+                     *           "fullName": "Defne Kaya",
+                     *           "role": "Owner",
+                     *           "client": "Web",
+                     *           "signedInUtc": "2026-11-19T07:05:00Z",
+                     *           "lastActiveUtc": "2026-11-19T15:30:00Z",
+                     *           "closedUtc": "2026-11-19T15:31:00Z"
+                     *         }
+                     *       ],
+                     *       "nextCursor": null,
+                     *       "devices": [
+                     *         {
+                     *           "fullName": "Mert Demir",
+                     *           "platform": "Android",
+                     *           "appVersion": "1.0.0",
+                     *           "lastSeenUtc": "2026-11-20T09:40:00Z"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminBrandSessionPage"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminGetBrandUsage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Marka kimliği */
+                brandId: components["parameters"]["BrandIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Marka kullanımı */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "weeks": [
+                     *         {
+                     *           "weekStart": "2026-09-28",
+                     *           "appointmentCount": 22,
+                     *           "onlineCount": 10
+                     *         },
+                     *         {
+                     *           "weekStart": "2026-10-05",
+                     *           "appointmentCount": 24,
+                     *           "onlineCount": 11
+                     *         },
+                     *         {
+                     *           "weekStart": "2026-10-12",
+                     *           "appointmentCount": 21,
+                     *           "onlineCount": 9
+                     *         },
+                     *         {
+                     *           "weekStart": "2026-10-19",
+                     *           "appointmentCount": 23,
+                     *           "onlineCount": 11
+                     *         },
+                     *         {
+                     *           "weekStart": "2026-10-26",
+                     *           "appointmentCount": 21,
+                     *           "onlineCount": 9
+                     *         },
+                     *         {
+                     *           "weekStart": "2026-11-02",
+                     *           "appointmentCount": 19,
+                     *           "onlineCount": 8
+                     *         },
+                     *         {
+                     *           "weekStart": "2026-11-09",
+                     *           "appointmentCount": 13,
+                     *           "onlineCount": 5
+                     *         },
+                     *         {
+                     *           "weekStart": "2026-11-16",
+                     *           "appointmentCount": 6,
+                     *           "onlineCount": 2
+                     *         }
+                     *       ],
+                     *       "features": [
+                     *         {
+                     *           "feature": "Deposit",
+                     *           "inUse": true,
+                     *           "configured": true,
+                     *           "count": 9
+                     *         },
+                     *         {
+                     *           "feature": "CashRegister",
+                     *           "inUse": true,
+                     *           "configured": true,
+                     *           "count": 61
+                     *         },
+                     *         {
+                     *           "feature": "Packages",
+                     *           "inUse": false,
+                     *           "configured": true,
+                     *           "count": 0
+                     *         },
+                     *         {
+                     *           "feature": "LoyaltyCard",
+                     *           "inUse": false,
+                     *           "configured": false,
+                     *           "count": 0
+                     *         },
+                     *         {
+                     *           "feature": "GiftVouchers",
+                     *           "inUse": false,
+                     *           "configured": true,
+                     *           "count": 0
+                     *         },
+                     *         {
+                     *           "feature": "ProductSales",
+                     *           "inUse": false,
+                     *           "configured": true,
+                     *           "count": 0
+                     *         },
+                     *         {
+                     *           "feature": "BusinessApp",
+                     *           "inUse": true,
+                     *           "configured": true,
+                     *           "count": 2
+                     *         }
+                     *       ],
+                     *       "undeliveredMessages": {
+                     *         "attemptedCount": 96,
+                     *         "undeliveredCount": 17,
+                     *         "reasons": [
+                     *           {
+                     *             "reason": "InsufficientCredits",
+                     *             "channel": "Sms",
+                     *             "count": 14,
+                     *             "lastOccurredUtc": "2026-11-20T08:15:00Z"
+                     *           },
+                     *           {
+                     *             "reason": "InvalidNumber",
+                     *             "channel": "Sms",
+                     *             "count": 2,
+                     *             "lastOccurredUtc": "2026-11-17T12:00:00Z"
+                     *           },
+                     *           {
+                     *             "reason": "Undelivered",
+                     *             "channel": "Sms",
+                     *             "count": 1,
+                     *             "lastOccurredUtc": "2026-11-12T09:20:00Z"
+                     *           }
+                     *         ]
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminBrandUsage"];
                 };
             };
             401: components["responses"]["Unauthorized"];

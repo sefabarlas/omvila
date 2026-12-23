@@ -2,7 +2,7 @@ import { pricing } from './pricing';
 import type { Plan, Pricing } from './pricing';
 import { site, siteUrl } from './site';
 
-// schema.org verisi (JSON-LD, T-185): arama motorları ve yapay zekâ araçları ürünü, fiyatı ve SSS'yi buradan okur.
+// schema.org verisi (JSON-LD, T-186): arama motorları ve yapay zekâ araçları ürünü, fiyatı ve SSS'yi buradan okur.
 // Yalnız sayfada da görünen bilgi yazılır; puan, yorum ve müşteri sayısı yok (uydurma iddia yasağı). Hizmet
 // sağlayıcının adı, adresi ve telefonu bilerek yazılmaz (T-155 (5)).
 
