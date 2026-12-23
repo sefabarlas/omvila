@@ -1,12 +1,16 @@
 import type { components } from '@omvila/api-client-ts';
-import { formatCount } from '@omvila/ui-web/format';
+import { formatCount, formatDate, formatTime } from '@omvila/ui-web/format';
 import type { BadgeTone } from '@omvila/ui-web/panel';
+import { toBranchDate } from '@omvila/ui-web/time';
+import { platformTimeZone } from '@/app/config';
 
 type Schemas = components['schemas'];
 export type BrandListItem = Schemas['AdminBrandListItem'];
 export type BrandDetail = Schemas['AdminBrandDetail'];
 export type CreditTransaction = Schemas['AdminCreditTransaction'];
 export type AttentionBrand = Schemas['AdminAttentionBrand'];
+export type BrandSession = Schemas['AdminBrandSession'];
+export type BrandDevice = Schemas['AdminBrandDevice'];
 export type IndustryCode = Schemas['IndustryCode'];
 export type SubscriptionStatus = Schemas['SubscriptionStatus'];
 
@@ -23,6 +27,7 @@ export type BrandFilter = (typeof brandFilters)[number]['value'];
 /** PMarkaDetay sekmeleri (URL: ?sekme=). */
 export const brandTabs = [
   { value: 'ozet', label: 'Özet' },
+  { value: 'etkinlik', label: 'Etkinlik' },
   { value: 'fatura', label: 'Abonelik ve fatura' },
   { value: 'kontor', label: 'Kontör' },
   { value: 'odemeler', label: 'Ödemeler' },
@@ -128,4 +133,24 @@ export function signedCount(value: number): string {
 /** "Bu ay randevu": sıfır gerçek değerdir; veri yoksa çizgi (sahte sayı yok). */
 export function countOrDash(value: number | null | undefined): string {
   return value === null || value === undefined ? '—' : formatCount(value);
+}
+
+/** "20 Kas 09:12" (platformun saat dilimi). */
+export function shortDateTime(utc: string): string {
+  const day = formatDate(toBranchDate(new Date(utc), platformTimeZone), 'dayMonthShort');
+  return `${day} ${formatTime(utc, platformTimeZone)}`;
+}
+
+/** "Son giriş": "Bugün 09:12 · Defne Kaya", "16 Kas 22:36 · Defne Kaya"; giriş yoksa çizgi. */
+export function lastSignInText(lastSignIn: BrandDetail['lastSignIn'], today: string): string {
+  if (!lastSignIn) {
+    return '—';
+  }
+
+  const { signedInUtc, fullName } = lastSignIn;
+  const isToday = toBranchDate(new Date(signedInUtc), platformTimeZone) === today;
+  const when = isToday
+    ? `Bugün ${formatTime(signedInUtc, platformTimeZone)}`
+    : shortDateTime(signedInUtc);
+  return `${when} · ${fullName}`;
 }

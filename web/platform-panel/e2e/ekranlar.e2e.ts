@@ -12,7 +12,15 @@ import {
   queueDemo,
   subscriptionsDemo,
 } from './approvals-demo';
-import { brandDetailDemo, brandsDemo, demoBrandId, overviewDemo } from './platform-demo';
+import {
+  brandDetailDemo,
+  brandsDemo,
+  demoBrandId,
+  newBrandDemo,
+  noSessionsDemo,
+  overviewDemo,
+  sessionsDemo,
+} from './platform-demo';
 import { asAdmin } from './support';
 
 // Görsel karşılaştırma (test-stratejisi.md): ekranların açık ve koyu görüntüleri e2e-results/ekranlar altına yazılır;
@@ -101,6 +109,31 @@ const screens: ScreenCase[] = [
     name: 'PMarkaDetayKontor',
     heading: 'Kuaför Defne',
     act: (page) => expect(page.getByRole('table', { name: 'Kontör hareketleri' })).toBeVisible(),
+  },
+  // Dilim 12: kurulumu bitmemiş marka ve Etkinlik sekmesi.
+  ...[1440, 1199, 899].map((width) => ({
+    path: `/markalar/${demoBrandId}`,
+    name: width === 1440 ? 'PMarkaDetayKurulum' : `PMarkaDetayKurulum${String(width)}`,
+    heading: 'Berber Cem',
+    setup: newBrandDemo,
+    act: (page: Page) => expect(page.getByText('1/5 tamam')).toBeVisible(),
+    viewport: { width, height: 900 },
+  })),
+  ...[1440, 1199, 899].map((width) => ({
+    path: `/markalar/${demoBrandId}?sekme=etkinlik`,
+    name: width === 1440 ? 'PMarkaDetayEtkinlik' : `PMarkaDetayEtkinlik${String(width)}`,
+    heading: 'Kuaför Defne',
+    setup: sessionsDemo,
+    act: (page: Page) => expect(page.getByText('son 30 gün · 6 giriş')).toBeVisible(),
+    viewport: { width, height: 900 },
+  })),
+  {
+    path: `/markalar/${demoBrandId}?sekme=etkinlik`,
+    name: 'PMarkaDetayEtkinlikBos',
+    heading: 'Kuaför Defne',
+    setup: noSessionsDemo,
+    act: (page) =>
+      expect(page.getByRole('heading', { name: 'Son 30 günde giriş yok' })).toBeVisible(),
   },
   {
     path: '/onay',
