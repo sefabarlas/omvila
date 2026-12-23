@@ -28,7 +28,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | D16 | `production.env` boş değerler (yalnız adlar) | `CALENDAR_PROVIDER`, `CALENDAR_GOOGLE_CLIENT_ID`, `CALENDAR_GOOGLE_CLIENT_SECRET` (K7: Google Takvim kapalı, beklenen); `EMAIL_FROM_ADDRESS` (varsayılan `bildirim@omvila.com.tr`); `PRIVACY_NOTICE_VERSION` (rezervasyon sayfasının yedek değeri; salon kartı sürüm gönderir); `ANDROID_CERT_SHA256` (Android uygulama bağlantıları 404, Play yayınına bağlı); `ILETISIM_TELEFON`, `ILETISIM_VERGI` (artık GitHub Actions değişkeni, bu satırlar kullanılmıyor). Tanımsız ama isteğe bağlı: `OMVILA_BANK_NAME`, `UPTIME_CHECK_URL` | ✅ açılışı durdurmaz |
 | D17 | Gizli dosya | `production.env` izin 600, sahibi `deploy`; sunucuda 16.12 tarihli bir yedek kopyası da var (600) | ✅ |
 | D18 | Günlük uyarıları | Son 24 saatte api ve worker'da yalnız ASP.NET DataProtection anahtar halkası uyarısı (kalıcı değil). Uygulama DataProtection kullanmıyor (`IbanProtector`, `ConfiguredSecretKey`), zararsız | ✅ |
-| D19 | Açılış duyurusu listesi | Test veritabanında `platform.launch_notifications` 1 kayıt | ✅ taşıma § 5 |
+| D19 | Açılış duyurusu listesi | Test veritabanında `platform.launch_notifications` 1 kayıt | ✅ 23.12: silindi, taşıma gerekmedi (§ 5 adım 4) |
 | D20 | Belge uyumsuzluğu | `env.example`'da "SMS boş = canlıya çıkıştaki durum" yazıyordu; SMS 15.12'den beri açık (#581'de düzeltildi). `canli-ortam.md` § WhatsApp'ı açma "yapılmadı" diyor; canlıda deneme kipi açık (D12) | 🟡 kanal kararıyla birlikte güncellenir |
 
 ### Alan adı değişikliği (19.12, Z10)
@@ -82,7 +82,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | **22 Sal** | Uçtan uca turu canlıda yapar (Z8). Prova için onay verir | ✅ Prova 19.12'de yapıldı. Turu Grafana ve Loki'den izler |
 | **23 Çar** | **Kanal kararı son günü** (§ 4). İYS kararı (Z9). Akşam: kod dondurma, yalnız açılışı engelleyen hata düzeltmesi birleşir | Karara göre `canli-ortam.md`, `acik-sorular.md` T-177 ve karar günlüğü satırı |
 | **24 Per** | Hukuk metinlerinin son hâlini onaylar (Z5). Açılış sürümünü `canli-dagitim`'den onaylar | Açılış sürümünü teste dağıtır, testte tur; canlıda doğrulama |
-| **25 Cum** | **Git / gitme kararı** (Z1–Z9). Cloudflare'de iki kaydın hazır olduğunu görür | Zorunlu ölçütlerin son durumu; açılış günü komutlarının denenmesi (taşıma betiği test veritabanında okuma) |
+| **25 Cum** | **Git / gitme kararı** (Z1–Z9). Cloudflare'de iki kaydın hazır olduğunu görür | Zorunlu ölçütlerin son durumu; açılış günü komutlarının denenmesi |
 | **26 Cmt** | Açılış (§ 5) | Açılış adımları ve ilk 24 saat izleme |
 
 **Kritik yol:** disk (D2) → prova (Z3) → kanal kararı (Z4) → hukuk metinleri (Z5) → açılış sürümü (Z1) → DNS (Z6). Hukuk metinleri ve kanal kararı dış bağımlıdır (hukukçu, Meta, Verimor); ikisi 23–24 Aralık'ta kapanmazsa açılış SMS ile ve bugünkü metinlerle yapılabilir mi, bu ürün sahibinin kararıdır (§ 7).
@@ -113,12 +113,7 @@ Saatler Türkiye saatidir. Her adımın sonunda sonuç bu belgeye veya `canli-or
 1. **09:00 Son kontrol** (ajan): `docker compose … ps` hepsi sağlıklı, `/health/ready` 200, son gece yedeği bu gece, Alertmanager'da açık uyarı yok, disk %70 altı. Biri tutmazsa 10:00'a kadar düzelmezse açılış ertelenir.
 2. **09:15 Elle tam yedek** (ajan, onayla): `sudo systemctl start omvila-backup.service` ve `journalctl -u omvila-backup -n 30`. Geri dönüşün başlangıç noktası budur.
 3. **09:30 Dağıtım** (ürün sahibi onaylar): açılış sürümü 24.12'de çıktıysa bu adım yalnız `REVISION`'ı doğrulamaktır. Değilse `canli-dagitim` (boş kutu = testte son denenen commit).
-4. **09:45 "Haber al" adreslerinin taşınması** (ajan; değerler sohbete ve günlüğe çıkmaz, iki sunucu arası boru hattıyla):
-   ```bash
-   ssh deploy@<test> 'cd /srv/omvila/app && docker compose -f deploy/staging/compose.yml --env-file ../staging.env --env-file release.env exec -T postgres psql -U omvila_migrator -d omvila -XAt -c "\copy (SELECT id, email, consented_utc, consent_version, consent_ip FROM platform.launch_notifications) TO STDOUT"' \
-   | ssh deploy@<canlı> 'cd /srv/omvila/app && docker compose -f deploy/production/compose.yml --env-file ../production.env --env-file release.env exec -T -u postgres postgres psql -U omvila_migrator -d omvila -X -c "\copy platform.launch_notifications (id, email, consented_utc, consent_version, consent_ip) FROM STDIN"'
-   ```
-   İki tarafta `SELECT count(*)` aynıysa test veritabanından silinir (`DELETE FROM platform.launch_notifications`; KARAR-GUNLUGU § Yakında yayında). Sütun listesi tablonun o günkü tanımıyla karşılaştırılır.
+4. **~~09:45 "Haber al" adreslerinin taşınması~~ Gerekmiyor (ürün sahibi 23.12: listedeki tek kayıt kendisinindi):** kayıt 23.12'de test veritabanından silindi, canlıya taşınmadı; iki tarafta da kayıt yok.
 5. **~~10:00 Yakında kapanır~~ Yapıldı (19.12, ürün sahibi kararı):** tanıtım sitesi açılıştan bir hafta önce yayına alındı; `SITE_YAKINDA` silindi (yedek `production.env.bak-20261219-site`). Kaydol ve Giriş canlı salon paneline gider, yani kayıt 19.12'den beri açık. Açılış günü bu adım yalnız doğrulamadır.
 6. **10:30 Doğrulama turu** (ürün sahibi telefonla, ajan izleyerek):
    - Tanıtım: `/`, `/fiyatlar/`, `/yasal/kvkk/`, `/yasal/kullanim-kosullari/`, `/yasal/iletisim/`; `/kayit` salon panelindeki kayda yönlenir.
