@@ -69,6 +69,7 @@ Gerekçe ve ayrıntı: [rakip site araştırması](../tanitim/rakip-site-arastir
   - Salon: 1.290 TL/ay, 12.900 TL/yıl; 10 personel, 1 şube.
   - Salon Plus: 2.490 TL/ay, 24.900 TL/yıl; sınırsız personel, 2 şube; ek şube 990 TL/ay.
   - SMS kontörü: 1.000 = 349 TL, 5.000 = 1.490 TL, 20.000 = 4.990 TL.
+    - **Kontör fiyatları değişmez** (ürün sahibi kararı, 24 Aralık 2026). Mutlucell'den 10.000 SMS 999 TL'ye alınınca (vergilerin dahil olup olmadığı teyit edilmedi) paketleri 299 / 1.190 / 3.990 TL'ye indirmek değerlendirildi, yapılmadı: Mutlucell'in zam yapacağı varsayılıyor. Liste fiyatına %30 zam varsayımıyla 10.000'lik alımda (KDV hariç yaklaşık 0,24 TL/SMS) brüt marj şimdiki fiyatlarla %31 / %19 / %3, indirimli fiyatlarla %19 / -%2 / -%21 olurdu. Yeni tarife açıklanınca yeniden bakılır; zam yaklaşık %34'ü aşarsa 20.000'lik paket 10.000'lik alımla zarar eder.
   - Deneme 14 gün, Salon Plus olarak; 200 deneme kontörü.
 - Planlara aylık SMS dahil edilmedi (yükleme işi yok). Plan özelliklerinin (kapıda sıra, bekleme listesi, paketler, şubeler arası rapor) plana göre kapatılması ayrı karar: şu an planları yalnız personel ve şube sınırı ayırıyor.
 - Fiyatlar veridir: canlıda platform panelinden girilir, kodda yazılmaz.
