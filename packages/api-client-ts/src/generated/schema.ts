@@ -4550,8 +4550,8 @@ export interface paths {
         /**
          * Marka oturumları ("Etkinlik" sekmesi)
          * @description PMarkaDetayEtkinlik: markanın kullanıcılarının son 30 günde açılan veya etkin olan oturumları, girişe göre yeniden eskiye, ve OMVILA İşletme cihazları.
-         *     Bir giriş bir satırdır; jeton yenilemek yeni satır üretmez, lastActiveUtc'yi ilerletir. closedUtc çıkışta veya yetki değişikliğinde dolar;
-         *     ikisi ayrılmaz ("Kapandı"). IP adresi, telefon ve tarayıcı bilgisi dönmez. Uygulama sürümü oturuma bağlı değildir, cihaz satırındadır.
+         *     Bir giriş bir satırdır; jeton yenilemek yeni satır üretmez, lastActiveUtc'yi ilerletir. closedUtc çıkışta, yetki değişikliğinde veya
+         *     oturumun süresi dolunca dolar; nedenler ayrılmaz ("Kapandı"). IP adresi, telefon ve tarayıcı bilgisi dönmez. Uygulama sürümü oturuma bağlı değildir, cihaz satırındadır.
          *     Sekmenin açılışı denetime yazılır (View, changes.section = Sessions). İzin: platform.brands.view.
          */
         get: operations["adminListBrandSessions"];
