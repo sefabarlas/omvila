@@ -45,10 +45,18 @@ describe('KVKK aydınlatma metni', () => {
   it("doğrulama kodunun WhatsApp ile Meta'ya aktarımı", () => {
     renderPage();
     expect(
-      screen.getByText(/Giriş ve doğrulama kodları WhatsApp ile, ulaşmazsa SMS ile gönderilir/),
+      screen.getByText(/Giriş ve doğrulama kodları SMS veya WhatsApp ile gönderilir\./),
     ).toBeTruthy();
     expect(screen.getByText(/Bu aktarımda veri sorumlusu OMVILA'dır/)).toBeTruthy();
     expect(screen.getByText(/SMS ve WhatsApp mesajı gönderimi/)).toBeTruthy();
+  });
+
+  // Kural: canli-ortam.md § 7 (açılışta kaldırılır): duyuru kayıtları canlıya taşındıktan sonra Almanya cümlesi kalmaz.
+  it('açılış öncesindeki geçici sunucu cümlesi yok', () => {
+    renderPage();
+    const section = document.getElementById('yurt-disi');
+    expect(section?.textContent).toContain("Hizmet Türkiye'deki sunucularda çalışır.");
+    expect(section?.textContent).not.toMatch(/Almanya|Açılışa kadar/);
   });
 
   it('başlık, sürüm ve Tebliğ md. 4 bölümleri', () => {

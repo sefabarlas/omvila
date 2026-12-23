@@ -10,7 +10,7 @@ Veri sorumlusunun kimliği depoda yazılmaz. Sayfada `{AD_SOYAD}`, `{ADRES}`, `{
 
 ## 1. OMVILA aydınlatma metni (`/yasal/kvkk/`)
 
-**Sürüm:** 2026-12-19 (SMS seçeneği eklendi, H-07 K3; 2026-12-17: WhatsApp ile doğrulama kodu ve Meta aktarımının dayanağı, H-07 K4; önceki 2026-12-12)
+**Sürüm:** 2026-12-19 (23.12.2026'da sürüm yükseltilmeden iki düzeltme, ürün sahibi kararı: açılışa kadarki Almanya sunucusu cümlesi kalktı, doğrulama kodu "SMS veya WhatsApp ile" oldu; sürüm sabit, çünkü sunucu kayıtta sürümü birebir karşılaştırır ve mağazaya giden OMVILA İşletme yapısı 2026-12-19 gönderir. SMS seçeneği eklendi, H-07 K3; 2026-12-17: WhatsApp ile doğrulama kodu ve Meta aktarımının dayanağı, H-07 K4; önceki 2026-12-12)
 
 ### Veri sorumlusu
 Bu metin, OMVILA'nın veri sorumlusu olarak işlediği kişisel veriler içindir. Veri sorumlusu: {AD_SOYAD}, {ADRES}. İletişim: {EPOSTA}.
@@ -25,7 +25,7 @@ Salonların müşterilerine ait randevu, iletişim ve ödeme kayıtlarında veri
 | İşletme hesabı açanlar (salon sahibi, yönetici, personel) | Ad soyad, cep telefonu, işletme adı ve türü, şube bilgileri, çalışma saatleri, rol | Hesabı açmak, telefonla giriş yapmak, hizmeti sunmak | Sözleşmenin kurulması ve ifası (md. 5/2-c) |
 | İşletme hesabı sahipleri | Fatura bilgileri, abonelik ve ödeme (havale) kayıtları | Abonelik ücretini tahsil etmek, fatura düzenlemek | Sözleşmenin ifası; kanuni yükümlülük (md. 5/2-ç, VUK) |
 | İşletme hesabı sahipleri | Kapora için IBAN ve hesap sahibi adı (şifreli saklanır) | Müşterinin kaporayı salona göndermesi için IBAN'ı göstermek | Sözleşmenin ifası |
-| Tüm kullanıcılar | Cep telefonu, doğrulama kodu ve gönderim durumu | Girişte kimliğinizi doğrulamak; kod WhatsApp ile, isterseniz SMS ile gönderilir | Sözleşmenin kurulması ve ifası |
+| Tüm kullanıcılar | Cep telefonu, doğrulama kodu ve gönderim durumu | Girişte kimliğinizi doğrulamak; kod SMS veya WhatsApp ile gönderilir | Sözleşmenin kurulması ve ifası |
 | Tüm kullanıcılar | Giriş kayıtları, IP adresi, cihaz ve tarayıcı bilgisi, işlem kayıtları | Güvenlik, kötüye kullanımı önleme, hata ayıklama | Meşru menfaat (md. 5/2-f); kanuni yükümlülük |
 | Müşteri uygulaması kullanıcıları | Ad soyad, cep telefonu, doğum yılı, bildirim tercihleri, cihaz bildirim anahtarı | Uygulama hesabını açmak, randevularını göstermek, bildirim göndermek | Sözleşmenin kurulması ve ifası |
 | Bize yazanlar | Ad, iletişim bilgisi, mesaj içeriği | Başvuruyu ve soruyu yanıtlamak | Meşru menfaat; başvurular için kanuni yükümlülük |
@@ -41,7 +41,7 @@ Verileri siz formları doldurduğunuzda, uygulamayı ve paneli kullandığınız
 - **Muhasebe hizmeti:** fatura ve kayıtlar için.
 
 ### Yurt dışına aktarım
-Hizmet Türkiye'deki sunucularda çalışır. Şu hizmet sağlayıcılarının sunucuları yurt dışındadır: mobil bildirim (Google Firebase, ABD), e-posta gönderimi (AB) ve WhatsApp (Meta, ABD ve hizmet verdiği diğer ülkeler). Açılışa kadar açılış duyurusu kayıtları geçici olarak Almanya'daki bir sunucuda tutulur ve açılışta Türkiye'ye taşınır.
+Hizmet Türkiye'deki sunucularda çalışır. Şu hizmet sağlayıcılarının sunucuları yurt dışındadır: mobil bildirim (Google Firebase, ABD), e-posta gönderimi (AB) ve WhatsApp (Meta, ABD ve hizmet verdiği diğer ülkeler).
 
 Giriş için doğrulama kodu WhatsApp ile gönderildiğinde cep telefonu numaranız ve kod Meta'ya aktarılır; bu aktarımın veri sorumlusu OMVILA'dır. Salonların müşterilerine salon adına gönderilen randevu ve kapora mesajları da WhatsApp ile gidebilir; bu durumda müşterinin cep telefonu numarası ve mesajdaki bilgiler Verimor'a ve Meta'ya aktarılır. Bu mesajların veri sorumlusu salondur; salonun aydınlatma metni geçerlidir. WhatsApp yerine SMS seçebilirsiniz; SMS yurt içinde gönderilir.
 
