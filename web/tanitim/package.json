@@ -8,6 +8,7 @@
     "dev": "next dev --port 3001",
     "build": "next build && node scripts/csp-hashes.mjs",
     "start": "node scripts/serve.mjs",
+    "paylasim-gorseli": "node scripts/paylasim-gorseli.mjs",
     "typecheck": "tsc -p tsconfig.json && tsc -p e2e",
     "lint": "eslint --max-warnings=0 src e2e scripts *.config.ts lighthouserc.cjs",
     "test": "vitest run",

@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { formatCount } from '@omvila/ui-web/format';
+import { JsonLd } from '@/components/JsonLd';
 import ui from '@/components/ui.module.css';
 import { cx } from '@/lib/cx';
 import { pageMetadata } from '@/lib/metadata';
@@ -16,13 +17,14 @@ import {
   withVat,
 } from '@/lib/pricing';
 import { signUpUrl } from '@/lib/site';
+import { faqPage } from '@/lib/structured-data';
 import { BillingPlans } from './BillingPlans';
 import { Comparison } from './Comparison';
 import { SmsEstimator } from './SmsEstimator';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata({
-  title: 'Fiyatlar · OMVILA',
+  title: 'Randevu programı fiyatları ve planları · OMVILA',
   description:
     'Planlar personel ve şube sayısına göre ayrılır; özellikler bütün planlarda aynıdır. SMS kontörüyle gönderdiğiniz kadar ödersiniz.',
   path: '/fiyatlar/',
@@ -102,8 +104,10 @@ export default function PricingPage() {
   const perAppointment = messagesPerAppointment();
   const e = pricing.smsEstimator;
   const example = estimateExample();
+  const questions = faq();
   return (
     <>
+      <JsonLd data={faqPage(questions)} />
       <section className={cx(ui.container, styles.intro)}>
         <p className={ui.eyebrow} data-enter>
           Fiyatlar
@@ -214,7 +218,7 @@ export default function PricingPage() {
       <section id="sss" className={cx(ui.container, styles.section)}>
         <p className={ui.eyebrow}>Sık sorulanlar</p>
         <h2 className={cx(styles.sectionTitle, styles.faqTitle)}>Merak edilenler</h2>
-        {faq().map((item, index) => (
+        {questions.map((item, index) => (
           <details key={item.question} className={styles.faqItem} open={index === 0}>
             <summary>
               <h3 className={styles.question}>{item.question}</h3>

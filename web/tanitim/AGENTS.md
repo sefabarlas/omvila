@@ -36,6 +36,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 - **İletişim** (`/yasal/iletisim/`, Iletisim.png): 6563 md. 3 hizmet sağlayıcı bilgileri ortamdan; telefon ve vergi bilgisi tanımlı değilse satır çıkmaz.
 - **Yakında yayında (T-153):** açılışa kadar `omvila.com.tr` bu sayfayı gösterir (üretimde ters vekil). Site haritasında yoktur. API'yi yalnız `@omvila/api-client-ts` ile çağırır (`src/lib/api.ts`); elle `fetch` yazılmaz. Form istemcide ve sunucuda aynı kurallarla denetlenir (`launch-form.ts`); adres günlüğe yazılmaz.
 - **CSP özetleri (A3 bulgu 19):** `pnpm build` `next build`'den sonra `scripts/csp-hashes.mjs`'i çalıştırır; her HTML'e o sayfanın satır içi betiklerinin sha256 özetlerini taşıyan CSP meta etiketi yazılır. `out/`'u başka yolla üretmeyin; satır içi olay işleyicisi (`onclick="…"`) çalışmaz.
+- **Yapılandırılmış veri ve paylaşım görseli (T-185):** JSON-LD `src/lib/structured-data.ts`'ten (ana sayfa: kurum, site, yazılım ve plan fiyatları; Fiyatlar: SSS); yalnız sayfada görünen bilgi, puan ve yorum yok, hizmet sağlayıcının kimliği yazılmaz. Paylaşım görseli `public/ekranlar/paylasim.png`; açılış metni, logo veya takvim görüntüsü değişince `paylasim-gorseli` komutuyla yeniden üretilir.
 - SEO: her sayfada başlık, açıklama, Open Graph, canonical; `lang="tr"`. `NEXT_PUBLIC_NOINDEX=true` (test ortamı) robots.txt'yi ve meta robots'u kapatır.
 
 ## Ortam (derlemede gömülür)
@@ -53,6 +54,7 @@ scripts/serve.mjs      # out/'u yerelde sunar (Lighthouse); üretimde Caddy (Doc
 pnpm --filter @omvila/tanitim dev          # http://localhost:3001
 pnpm --filter @omvila/tanitim build        # out/ statik çıktı
 pnpm --filter @omvila/tanitim test
+pnpm --filter @omvila/tanitim paylasim-gorseli   # Open Graph görseli (yerelde kurulu Chrome)
 pnpm --filter @omvila/tanitim e2e          # gezinme + ekran görüntüleri (e2e-results/ekranlar)
 pnpm --filter @omvila/tanitim lighthouse   # önce build
 ```

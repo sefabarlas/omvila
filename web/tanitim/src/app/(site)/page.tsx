@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
+import { JsonLd } from '@/components/JsonLd';
 import { Screenshot } from '@/components/Screenshot';
 import type { ScreenshotKind } from '@/components/Screenshot';
 import ui from '@/components/ui.module.css';
@@ -26,12 +27,12 @@ import {
   trialText,
 } from '@/lib/pricing';
 import { reminderText, signUpUrl, site } from '@/lib/site';
+import { organization, softwareApplication, website } from '@/lib/structured-data';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata({
-  title: 'OMVILA · Randevuyla çalışan işletmeler için online randevu',
-  description:
-    'Müşterileriniz bağlantınızdan uygulama indirmeden randevu alır. Hatırlatma kendiliğinden gider, gelmeyen müşteriden kapora istenir, boşalan saat bekleyen müşteriye teklif edilir.',
+  title: 'Randevuyla çalışan işletmeler için randevu programı · OMVILA',
+  description: `Online randevu, ekip takvimi, hatırlatma ve kapora takibi tek yerde. Müşteriniz uygulama indirmeden randevu alır. ${trialText()}, kart gerekmez.`,
   path: '/',
 });
 
@@ -137,6 +138,9 @@ export default function HomePage() {
   const lowest = lowestMonthlyPrice();
   return (
     <>
+      <JsonLd data={organization()} />
+      <JsonLd data={website()} />
+      <JsonLd data={softwareApplication()} />
       <section className={cx(ui.container, styles.hero)}>
         <div className={styles.heroText}>
           <p className={ui.eyebrow} {...enter(0)}>
