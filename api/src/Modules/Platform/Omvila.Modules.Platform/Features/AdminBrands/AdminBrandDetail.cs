@@ -23,6 +23,9 @@ internal sealed record AdminBrandDetail(
     AdminBrandDetail.CreditsCard Credits,
     AdminBrandDetail.AppointmentsCard AppointmentsThisMonth,
     IReadOnlyList<AdminCreditTransaction> RecentCreditTransactions,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] AdminBrandDetail.OnboardingCard? Onboarding,
+    AdminBrandDetail.TimelineCard Timeline,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] AdminBrandDetail.LastSignInInfo? LastSignIn,
     string Version)
 {
     /// <summary>"Sahip" (telefon maskeli).</summary>
@@ -54,6 +57,26 @@ internal sealed record AdminBrandDetail(
         string TransferCode,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Guid? PendingNoticeId,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? PendingNoticeNotifiedUtc);
+
+    /// <summary>"Kurulum" kartı (sözleşme AdminBrandOnboarding).</summary>
+    internal sealed record OnboardingCard(OnboardingSteps Checklist, bool CanTakeBookings);
+
+    /// <summary>Sözleşme OnboardingChecklist.</summary>
+    internal sealed record OnboardingSteps(int CompletedCount, int TotalCount, IReadOnlyList<OnboardingStepState> Steps);
+
+    /// <summary>Kurulum adımı.</summary>
+    internal sealed record OnboardingStepState(string Key, bool Done);
+
+    /// <summary>"Zaman çizelgesi"; gerçekleşmeyen adım null.</summary>
+    internal sealed record TimelineCard(
+        Instant SignedUpUtc,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? FirstServiceUtc,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? FirstAppointmentUtc,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? FirstOnlineAppointmentUtc,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Instant? FirstSubscriptionPaymentUtc);
+
+    /// <summary>"Son giriş".</summary>
+    internal sealed record LastSignInInfo(Instant SignedInUtc, string FullName);
 
     /// <summary>"KONTÖR 1.240 · tahmini 26 gün yeter".</summary>
     internal sealed record CreditsCard(int Balance, [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] int? EstimatedDaysLeft);

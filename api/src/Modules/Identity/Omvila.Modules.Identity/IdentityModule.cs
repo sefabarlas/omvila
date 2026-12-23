@@ -60,10 +60,7 @@ public static class IdentityModule
         services.AddScoped<IUserProfiles, UserProfiles>();
         services.AddScoped<IBrandUserDirectory, BrandUserDirectory>();
         // Platform kullanıcısı (K2: --role=platform-user) ve platform paneli okuma servisi (marka sahipleri).
-        services.AddScoped<PlatformUsers>();
-        services.AddScoped<IPlatformUserProvisioning>(sp => sp.GetRequiredService<PlatformUsers>());
-        services.AddScoped<IBrandOwnerDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
-        services.AddScoped<IUserNameDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
+        AddPlatformUsers(services);
         // Demo verisi (--role=seed; T-74): kayıt akışının adımları ve --reset için markanın üyelik satırları.
         services.AddScoped(sp => new DemoData.IdentityDemoData(
             sp.GetRequiredService<IdentityDbContext>(), sp.GetRequiredService<IDbSession>(), sp.GetRequiredService<Tenancy.Contracts.ITenantProvisioning>(),
@@ -85,6 +82,16 @@ public static class IdentityModule
         }
 
         return services;
+    }
+
+    // Platform kullanıcısı oluşturma ve platform okuma servisleri (ADR-0006).
+    private static void AddPlatformUsers(IServiceCollection services)
+    {
+        services.AddScoped<PlatformUsers>();
+        services.AddScoped<IPlatformUserProvisioning>(sp => sp.GetRequiredService<PlatformUsers>());
+        services.AddScoped<IBrandOwnerDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
+        services.AddScoped<IBrandSignInDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
+        services.AddScoped<IUserNameDirectory>(sp => sp.GetRequiredService<PlatformUsers>());
     }
 
     /// <summary>Identity uçlarını eşler (manage-auth, manage-session/session, rezervasyon sayfası telefon doğrulaması, me-auth, admin-auth ve platform oturumu).</summary>

@@ -353,6 +353,93 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync("/api/v1/admin/brands/0193a8f0-0000-7000-8000-00000000dead/invoices", support)).Status.ShouldBe(404);
     }
 
+    // ───────── Dilim 12: kurulum, zaman çizelgesi, son giriş (KK1, KK3, KK9; T-185) ─────────
+
+    [Fact]
+    public async Task D12Criterion1_NewBrandShowsOnboardingSteps_AndCompletedBrandHidesThem()
+    {
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        var fresh = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body.GetProperty("onboarding");
+        fresh.GetProperty("canTakeBookings").GetBoolean().ShouldBeFalse();
+        Checklist(fresh).ShouldBe("1/5:BusinessCreated");
+
+        await SetUpBookableBrandAsync();
+        var bookable = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body.GetProperty("onboarding");
+        bookable.GetProperty("canTakeBookings").GetBoolean().ShouldBeTrue();
+        Checklist(bookable).ShouldBe("3/5:BusinessCreated,WorkingHours,Services");
+
+        // Başka markanın adımları karışmaz.
+        Checklist((await _api.GetAsync($"/api/v1/admin/brands/{_kaanBrand}", support)).Body.GetProperty("onboarding")).ShouldBe("1/5:BusinessCreated");
+
+        // Platformun okuması marka durumunu değiştirmez; adımlar doğrudan yazılır ki salonun kendi değerlendirmesi araya girmesin.
+        await _api.ScalarAsync<int>($"""
+            INSERT INTO tenancy.brand_onboarding (brand_id, solo_confirmed_utc, booking_link_shared_utc) VALUES ('{_defneBrand}', now(), now())
+            ON CONFLICT (brand_id) DO UPDATE SET solo_confirmed_utc = now(), booking_link_shared_utc = now() RETURNING 1
+            """);
+        var done = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support);
+        done.Body.GetProperty("onboarding").ValueKind.ShouldBe(JsonValueKind.Null);
+        done.Body.GetProperty("brandStatus").GetString().ShouldBe("Onboarding");
+    }
+
+    [Fact]
+    public async Task D12Criterion3_TimelineSeparatesFirstAppointmentFromFirstOnline_AndSkipsMissingSteps()
+    {
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+        var empty = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body;
+        var timeline = empty.GetProperty("timeline");
+        timeline.GetProperty("signedUpUtc").GetString().ShouldBe(empty.GetProperty("createdUtc").GetString());
+        foreach (var step in new[] { "firstServiceUtc", "firstAppointmentUtc", "firstOnlineAppointmentUtc", "firstSubscriptionPaymentUtc" })
+        {
+            timeline.GetProperty(step).ValueKind.ShouldBe(JsonValueKind.Null, step);
+        }
+
+        var serviceAt = _factory.Clock.GetCurrentInstant();
+        var (service, staff, branch) = await SetUpBookableBrandAsync();
+        _factory.Clock.Advance(Duration.FromHours(1));
+        var firstAt = _factory.Clock.GetCurrentInstant();
+        await BookAsync(service, staff, branch, "2026-11-27T09:00:00Z");
+        _factory.Clock.Advance(Duration.FromHours(1));
+        var onlineAt = _factory.Clock.GetCurrentInstant();
+        var online = await BookAsync(service, staff, branch, "2026-11-27T11:00:00Z");
+        await _api.ScalarAsync<int>($"UPDATE scheduling.appointments SET channel = 'Online' WHERE id = '{online}' RETURNING 1");
+        await _api.ScalarAsync<int>($"""
+            INSERT INTO platform.subscription_invoices (id, brand_id, subscription_id, invoice_number, period_start, period_end, amount_minor, tax_minor, currency, status, issued_utc, due_on, paid_utc, paid_via)
+            SELECT gen_random_uuid(), brand_id, id, x.no, current_period_start + x.shift, current_period_end + x.shift, 100000, 20000, 'TRY', 'Paid', now(), current_period_start, x.paid::timestamptz, 'BankTransfer'
+            FROM platform.subscriptions, (VALUES ('OMV-2026-000008', 0, '2026-12-01T10:00:00Z'), ('OMV-2026-000009', 40, '2027-01-01T10:00:00Z')) AS x(no, shift, paid)
+            WHERE brand_id = '{_defneBrand}';
+            SELECT 1
+            """);
+
+        timeline = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body.GetProperty("timeline");
+        At(timeline, "firstServiceUtc").ShouldBe(serviceAt);
+        At(timeline, "firstAppointmentUtc").ShouldBe(firstAt);
+        At(timeline, "firstOnlineAppointmentUtc").ShouldBe(onlineAt);
+        At(timeline, "firstSubscriptionPaymentUtc").ShouldBe(Instant.FromUtc(2026, 12, 1, 10, 0));
+
+        // Başka markanın çizelgesi boş kalır.
+        (await _api.GetAsync($"/api/v1/admin/brands/{_kaanBrand}", support)).Body.GetProperty("timeline")
+            .GetProperty("firstAppointmentUtc").ValueKind.ShouldBe(JsonValueKind.Null);
+    }
+
+    [Fact]
+    public async Task D12LastSignIn_IsTheLatestLoginOfTheBrandsOwnUsers()
+    {
+        _factory.Clock.Advance(Duration.FromHours(3));
+        (await _api.SignInAsync(DefnePhone)).Status.ShouldBe(200);
+        var signedIn = await _api.ScalarAsync<DateTime>($"SELECT last_login_utc FROM identity.users WHERE phone_e164 = '{DefnePhone}'");
+        _factory.Clock.Advance(Duration.FromHours(1));
+        (await _api.SignInAsync(KaanPhone)).Status.ShouldBe(200);
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        var body = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body;
+        At(body.GetProperty("lastSignIn"), "signedInUtc").ShouldBe(Instant.FromDateTimeUtc(DateTime.SpecifyKind(signedIn, DateTimeKind.Utc)));
+        body.GetProperty("lastSignIn").GetProperty("fullName").GetString().ShouldBe(body.GetProperty("owner").GetProperty("fullName").GetString());
+
+        await _api.ScalarAsync<int>($"UPDATE identity.users SET last_login_utc = NULL WHERE phone_e164 = '{DefnePhone}' RETURNING 1");
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body.GetProperty("lastSignIn").ValueKind.ShouldBe(JsonValueKind.Null);
+    }
+
     // ───────── Markalar (filtreler) ve Genel bakış ─────────
 
     [Fact]
@@ -446,6 +533,65 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         var finance = (await AdminSignInAsync(FinancePhone)).Access;
         (await _api.GetAsync("/api/v1/admin/session", finance)).Body.GetProperty("pendingApprovalCount").GetInt32().ShouldBe(0, "Finans SMS başlığı onaylamaz");
     }
+
+    /// <summary>Kuaför Defne'ye çalışma saati ve hizmet girer (kurulumun 2. ve 3. adımı).</summary>
+    private async Task<(string Service, string Staff, string Branch)> SetUpBookableBrandAsync()
+    {
+        var session = (await _api.GetAsync("/api/v1/manage/session", _defneToken)).Body;
+        var branch = session.GetProperty("branches")[0].GetProperty("id").GetString()!;
+        var staff = session.GetProperty("membership").GetProperty("staffId").GetString()!;
+        var hours = await _api.GetAsync($"/api/v1/manage/branches/{branch}/working-hours", _defneToken);
+        (await _api.WriteAsync(HttpMethod.Put, $"/api/v1/manage/branches/{branch}/working-hours", Week(), _defneToken, hours.ETag)).Status.ShouldBe(200);
+        var category = (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/service-categories", new { name = "Saç" }, _defneToken, Key())).Body.GetProperty("id").GetString()!;
+        var service = await _api.SendAsync(
+            HttpMethod.Post,
+            "/api/v1/manage/services",
+            new
+            {
+                categoryId = category,
+                name = "Saç kesimi",
+                durationMinutes = 45,
+                price = new { amountMinor = 45000, currency = "TRY" },
+                priceDisplay = "Fixed",
+                deposit = new { mode = "Inherit" },
+                isOnlineBookable = true,
+                staffIds = new[] { staff },
+            },
+            _defneToken,
+            Key());
+        service.Status.ShouldBe(201, service.Body.ToString());
+        return (service.Body.GetProperty("id").GetString()!, staff, branch);
+    }
+
+    private async Task<string> BookAsync(string serviceId, string staffId, string branchId, string startUtc)
+    {
+        var created = await _api.SendAsync(
+            HttpMethod.Post,
+            "/api/v1/manage/appointments",
+            new
+            {
+                branchId,
+                newCustomer = new { fullName = "Selin Öztürk", phone = $"0532 111 22 {_requests:D2}" },
+                channel = "Panel",
+                startUtc,
+                items = new[] { new { serviceId, staffId } },
+                notifyCustomer = false,
+            },
+            _defneToken,
+            Key());
+        created.Status.ShouldBe(201, created.Body.ToString());
+        return created.Body.GetProperty("appointment").GetProperty("id").GetString()!;
+    }
+
+    private static string Checklist(JsonElement onboarding)
+    {
+        var checklist = onboarding.GetProperty("checklist");
+        var done = checklist.GetProperty("steps").EnumerateArray().Where(s => s.GetProperty("done").GetBoolean()).Select(s => s.GetProperty("key").GetString());
+        return $"{checklist.GetProperty("completedCount").GetInt32()}/{checklist.GetProperty("totalCount").GetInt32()}:{string.Join(',', done)}";
+    }
+
+    private static Instant At(JsonElement parent, string name) =>
+        NodaTime.Text.InstantPattern.ExtendedIso.Parse(parent.GetProperty(name).GetString()!).Value;
 
     private async Task<int> CreatePlatformUserAsync(string phone, string name, string role, TextWriter? output = null)
     {

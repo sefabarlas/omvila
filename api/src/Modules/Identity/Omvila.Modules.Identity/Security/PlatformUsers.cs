@@ -13,7 +13,7 @@ namespace Omvila.Modules.Identity.Security;
 /// istisna). Aynı kullanıcı hem marka üyesi hem platform kullanıcısı olabilir; oturumlar ayrı audience'tır (T-128).
 /// </summary>
 internal sealed class PlatformUsers(IdentityDbContext db, ITenantContext tenant, IIdGenerator ids, IClock clock)
-    : IPlatformUserProvisioning, IBrandOwnerDirectory, IUserNameDirectory
+    : IPlatformUserProvisioning, IBrandOwnerDirectory, IBrandSignInDirectory, IUserNameDirectory
 {
     private const int NameSearchLimit = 200;
 
@@ -63,6 +63,17 @@ internal sealed class PlatformUsers(IdentityDbContext db, ITenantContext tenant,
         // Birden çok sahip olursa (v1'de olmaz) ilk eklenen gösterilir.
         return rows.GroupBy(r => r.BrandId)
             .ToDictionary(g => g.Key, g => g.OrderBy(r => r.CreatedUtc).Select(r => new BrandOwnerInfo(r.FullName ?? string.Empty, r.PhoneE164)).First());
+    }
+
+    public async Task<BrandSignInInfo?> GetLastSignInAsync(Guid brandId, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        var last = await (from m in db.Memberships.AsNoTracking()
+                          join u in db.Users.AsNoTracking() on m.UserId equals u.Id
+                          where m.BrandId == brandId && u.LastLoginUtc != null
+                          orderby u.LastLoginUtc descending, u.Id
+                          select new { u.LastLoginUtc, u.FullName }).FirstOrDefaultAsync(ct);
+        return last is null ? null : new BrandSignInInfo(last.LastLoginUtc!.Value, last.FullName ?? string.Empty);
     }
 
     public async Task<IReadOnlyDictionary<Guid, UserNameInfo>> GetAsync(IReadOnlyCollection<Guid> userIds, CancellationToken ct)

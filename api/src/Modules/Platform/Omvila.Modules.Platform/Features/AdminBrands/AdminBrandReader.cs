@@ -31,6 +31,7 @@ internal sealed class AdminBrandReader(
     IPlatformCatalogStats catalog,
     IPlatformCustomerStats customers,
     IBrandOwnerDirectory owners,
+    IBrandSignInDirectory signIns,
     IPendingApprovalCounts approvals,
     Integrations.Contracts.IPlatformCalendarLinks calendars,
     IClock clock,
@@ -196,10 +197,11 @@ internal sealed class AdminBrandReader(
                 pending?.Id,
                 pending?.NotifiedUtc),
             new AdminBrandDetail.CreditsCard(balance, consumed > 0 ? (int)(balance * (long)RecentCreditDays / consumed) : null),
-            new AdminBrandDetail.AppointmentsCard(
-                facts.Month.Total,
-                facts.Month.Total == 0 ? null : Math.Round(facts.Month.Online * 100.0 / facts.Month.Total, 0, MidpointRounding.AwayFromZero)),
+            MonthCard(facts.Month),
             [.. recent.Take(RecentCreditLimit)],
+            OnboardingCard(await brands.GetOnboardingAsync(brandId, ct)),
+            await TimelineAsync(profile.Brand, ct),
+            await LastSignInAsync(brandId, ct),
             ETagVersion.Format(version));
         return (detail, version);
     }
@@ -431,6 +433,33 @@ internal sealed class AdminBrandReader(
         int? TrialDaysLeft,
         int? PastDueDays,
         LocalDate? ReadOnlyOn);
+
+    private static AdminBrandDetail.AppointmentsCard MonthCard(PlatformAppointmentCount month) => new(
+        month.Total,
+        month.Total == 0 ? null : Math.Round(month.Online * 100.0 / month.Total, 0, MidpointRounding.AwayFromZero));
+
+    private async Task<AdminBrandDetail.LastSignInInfo?> LastSignInAsync(Guid brandId, CancellationToken ct) =>
+        await signIns.GetLastSignInAsync(brandId, ct) is { } last ? new AdminBrandDetail.LastSignInInfo(last.SignedInUtc, last.FullName) : null;
+
+    // Kural: dilim-12 KK1 — kurulum bitince kart yok; randevu için çalışma saati ve hizmet gerekir.
+    private static AdminBrandDetail.OnboardingCard? OnboardingCard(IReadOnlyList<OnboardingProgress> steps) =>
+        steps.All(s => s.Done)
+            ? null
+            : new AdminBrandDetail.OnboardingCard(
+                new AdminBrandDetail.OnboardingSteps(
+                    steps.Count(s => s.Done), steps.Count, [.. steps.Select(s => new AdminBrandDetail.OnboardingStepState(s.Step.ToString(), s.Done))]),
+                steps.Where(s => s.Step is OnboardingStep.WorkingHours or OnboardingStep.Services).All(s => s.Done));
+
+    private async Task<AdminBrandDetail.TimelineCard> TimelineAsync(PlatformBrandRow brand, CancellationToken ct)
+    {
+        var first = await appointments.GetFirstAppointmentsAsync(brand.Id, ct);
+        return new AdminBrandDetail.TimelineCard(
+            brand.CreatedUtc,
+            await catalog.GetFirstServiceUtcAsync(brand.Id, ct),
+            first.FirstUtc,
+            first.FirstOnlineUtc,
+            await db.Invoices.AsNoTracking().Where(i => i.BrandId == brand.Id).MinAsync(i => i.PaidUtc, ct));
+    }
 
     // "Havale bildirildi · eşleştirme bekliyor" (T-118): markanın en yeni bekleyen abonelik bildirimi.
     private async Task<(Guid Id, Instant NotifiedUtc)?> PendingSubscriptionNoticeAsync(Guid brandId, CancellationToken ct)

@@ -13,7 +13,8 @@ namespace Omvila.Modules.Tenancy.Features.Onboarding;
 /// </summary>
 internal sealed class OnboardingService(TenancyDbContext db, IEnumerable<IOnboardingStepProvider> providers, IClock clock)
 {
-    public async Task<IReadOnlyList<(OnboardingStep Step, bool Done)>> EvaluateAsync(Guid brandId, CancellationToken ct)
+    /// <summary>Adımların güncel hâli; hiçbir şey yazmaz.</summary>
+    public async Task<IReadOnlyList<(OnboardingStep Step, bool Done)>> ReadAsync(Guid brandId, CancellationToken ct)
     {
         var byStep = providers.ToLookup(p => p.Step);
         var steps = new List<(OnboardingStep, bool)>();
@@ -28,7 +29,14 @@ internal sealed class OnboardingService(TenancyDbContext db, IEnumerable<IOnboar
             steps.Add((step, done));
         }
 
-        if (steps.TrueForAll(s => s.Item2))
+        return steps;
+    }
+
+    /// <summary>Adımları okur; hepsi tamamsa markayı Onboarding → Active yapar.</summary>
+    public async Task<IReadOnlyList<(OnboardingStep Step, bool Done)>> EvaluateAsync(Guid brandId, CancellationToken ct)
+    {
+        var steps = await ReadAsync(brandId, ct);
+        if (steps.All(s => s.Done))
         {
             var brand = await db.Brands.SingleAsync(b => b.Id == brandId, ct);
             if (brand.CompleteOnboarding())

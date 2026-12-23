@@ -38,6 +38,17 @@ internal sealed class PlatformAppointmentStats(SchedulingDbContext db, ITenantCo
             .ToHashSet();
     }
 
+    public async Task<PlatformFirstAppointments> GetFirstAppointmentsAsync(Guid brandId, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        var created = db.Appointments.AsNoTracking().Where(a => a.BrandId == brandId && a.Status != AppointmentStatus.Draft);
+        var first = await created.MinAsync(a => (Instant?)a.CreatedUtc, ct);
+        var online = first is null
+            ? null
+            : await created.Where(a => a.Channel == AppointmentChannel.Online).MinAsync(a => (Instant?)a.CreatedUtc, ct);
+        return new PlatformFirstAppointments(first, online);
+    }
+
     private void RequirePlatformScope()
     {
         if (!tenant.Scope.IsPlatform)
