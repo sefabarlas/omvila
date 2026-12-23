@@ -48,7 +48,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 | Z1 | Canlı yığın sağlıklı; açılış sürümü testte denenmiş özetlerle `canli-dagitim`'den dağıtılmış | Ürün sahibi (onay), ajan (seçim ve doğrulama) | 24.12 | ✅ altyapı hazır |
 | Z2 | Canlı disk %70'in altında, açık kritik uyarı yok | Ürün sahibi (temizlik onayı), ajan | 20.12 | ✅ 19.12 temizlikten sonra %32, uyarı kapandı |
 | Z3 | Son gece yedeği 26 saatten yeni; canlı veriyle geri yükleme provası başarılı (IBAN çözme dahil) | Ajan (prova), ürün sahibi (onay) | 22.12 | ✅ prova 19.12; yedeğin yaşı açılış sabahı denetlenir |
-| Z4 | En az bir giriş kanalı canlıda çalışıyor ve kanal kararı (§ 4) verilmiş; `WHATSAPP_*` satırları karara uygun | Ürün sahibi | 23.12 | 🟡 SMS çalışıyor; karar 19.12 koşullu (§ 7.2), 23.12'de koşula göre A veya B uygulanır |
+| Z4 | En az bir giriş kanalı canlıda çalışıyor ve kanal kararı (§ 4) verilmiş; `WHATSAPP_*` satırları karara uygun | Ürün sahibi | 23.12 | ✅ 23.12: B, SMS ile açılış (§ 7.2). `WHATSAPP_PROVIDER` ve `WHATSAPP_ALLOWED_RECIPIENTS` boş, `SMS_PROVIDER=Mutlucell` |
 | Z5 | Hukuk metinleri yayında: OMVILA aydınlatma metni, salonlar adına standart metin, kullanım koşulları; "açılışa kadar Almanya'daki sunucu" cümlesi kaldırılmış; WhatsApp açılacaksa H-07 aktarım metni | Hukuk oturumu (metin), ürün sahibi (onay) | 24.12 | 🟡 ayrı oturumda; hukukçu incelemesi açılış koşulu değil (§ 7.4) |
 | Z6 | `omvila.com.tr` ve `www` canlıda, geçerli sertifikayla | Ürün sahibi (DNS), ajan (doğrulama) | 26.12 | ✅ 19.12: DNS canlıda, Let's Encrypt sertifikaları (Mart 2027'ye kadar); `www` köke 301 |
 | Z7 | Plan ve kontör paketi fiyatları canlıda sitedekilerle aynı; OMVILA banka hesabı bağlı | Ürün sahibi | — | ✅ D13 |
@@ -59,7 +59,7 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 ### İyi olur (açılışı durdurmaz)
 | # | İş | Sorumlu | Son tarih |
 |---|---|---|---|
-| İ1 | WhatsApp tam açık: Meta işletme doğrulaması, Verimor'un yazılı teyidi, `WHATSAPP_ALLOWED_RECIPIENTS` boş (§ 4) | Ürün sahibi | 23.12; olmazsa açılıştan sonra |
+| İ1 | WhatsApp tam açık: Meta işletme doğrulaması ve görünen ad onayı (131037), gerçek telefonla giriş kodu denemesi (§ 4). Verimor'un yazılı teyidi ✅ 22.12 | Ürün sahibi | Açılıştan sonra (23.12 kararı) |
 | İ2 | #580 (`job_runs` saklama) canlıda | Ürün sahibi (dağıtım; birleşti) | 24.12, açılış sürümüyle |
 | İ3 | Uygulamalar App Store'da (yoksa müşteri rezervasyon sayfasından, salon web panelinden çalışır) | App Store oturumu, ürün sahibi | Apple incelemesine bağlı |
 | İ4 | Google Play: D-U-N-S talebi 21.12'de Apple'ın sayfasından D&B'ye gönderildi, numara bekleniyor; sonra Play kurumsal hesap ve dahili test ([magaza-yayini.md](magaza-yayini.md) § 2.1) | Ürün sahibi | D-U-N-S sonrası, tahminen Ocak 2027 (D2) |
@@ -88,6 +88,8 @@ Canlı ve test sunucusuna SSH ile salt okunur bakıldı; hiçbir şey değiştir
 **Kritik yol:** disk (D2) → prova (Z3) → kanal kararı (Z4) → hukuk metinleri (Z5) → açılış sürümü (Z1) → DNS (Z6). Hukuk metinleri ve kanal kararı dış bağımlıdır (hukukçu, Meta, Verimor); ikisi 23–24 Aralık'ta kapanmazsa açılış SMS ile ve bugünkü metinlerle yapılabilir mi, bu ürün sahibinin kararıdır (§ 7).
 
 ## 4. Giriş kanalı: WhatsApp hazır değilse SMS ile açılış
+
+**Sonuç (23.12): seçenek B.** Açılış SMS ile; WhatsApp, Meta işletme doğrulaması ve görünen ad onayı tamamlanıp denendikten sonra açılır. Aşağıdaki değerlendirme karardan öncedir, kayıt için durur.
 
 Karar (KARAR-GUNLUGU § WhatsApp kararları, 14.12.2026; kök `AGENTS.md` kural 3): canlıya WhatsApp ile çıkılır, SMS yedektir. WhatsApp tam açılışı için eksikler: Meta işletme doğrulaması (yoksa günde 250 müşteri sınırı, kodlar da buna girer), Verimor'un WhatsApp'ı canlıda onaylı SMS başlığından bağımsız çalıştırdığının yazılı teyidi, H-07 aktarım metni. Bugün canlı **deneme kipinde** (D12).
 
@@ -149,7 +151,7 @@ Karar ürün sahibinindir; ajan durumu ve seçeneği yazar.
 
 ## 7. Ürün sahibinin kararları
 1. Tek seferlik derleme önbelleği temizliği, iki sunucuda (20.12).
-2. Giriş ve bildirim kanalı: A, B veya geçici C (§ 4; son gün 23.12). **Karar (19.12): koşullu.** Meta işletme doğrulaması ve Verimor'un yazılı teyidi 23.12'ye kadar gelirse A; gelmezse B ile açılır ve WhatsApp ikisi gelince açılır (§ 4 B'den A'ya geçiş; o durumda karar günlüğüne geçici satır). C (deneme kipi) açılışta kapanır: `WHATSAPP_ALLOWED_RECIPIENTS` boşaltılır.
+2. Giriş ve bildirim kanalı: A, B veya geçici C (§ 4; son gün 23.12). **Karar (19.12): koşullu.** Meta işletme doğrulaması ve Verimor'un yazılı teyidi 23.12'ye kadar gelirse A; gelmezse B ile açılır ve WhatsApp ikisi gelince açılır (§ 4 B'den A'ya geçiş; o durumda karar günlüğüne geçici satır). C (deneme kipi) açılışta kapanır: `WHATSAPP_ALLOWED_RECIPIENTS` boşaltılır. **Sonuç (23.12): B.** Verimor'un teyidi 22.12'de geldi (506149: WhatsApp için onaylı SMS başlığı şart değil, mesajlar SMS kredisinden düşer); Meta doğrulaması gelmedi. Canlıda deneme listesi boşaltıldı; çalışan kapsayıcılar yeni değeri açılış sürümünün dağıtımıyla okur, `WHATSAPP_PROVIDER` zaten boş olduğundan arada davranış değişmez.
 3. Açılış duyurusu e-postası: İYS kaydı yapılıp gönderilecek mi, kayıt yapılmadan gönderilmeyecek mi (liste 1 adres; [aydinlatma-taslak.md](../hukuk/aydinlatma-taslak.md) "Metin dışı yükümlülükler" 2). **Karar (19.12): gönderilmez;** İYS kaydı yapılmaz, Z9 düşer, adres saklama süresi sonunda silinir.
 4. Hukuk metinleri hukukçu incelemesi olmadan açılışta yayınlanabilir mi (H-01…H-05, H-07); olmazsa açılış ertelenir mi. **Karar (19.12): yayınlanır;** hukukçu incelemesi 31.01.2027'ye kadar yapılır, düzeltmeler yeni metin sürümüyle yayınlanır (sorumlu: ürün sahibi).
 5. Canlıdaki 2 marka ve 3 kullanıcıdan hangileri açılıştan sonra kalır (D15). **Karar (19.12): ikisi de kalır** (`omvila-guzellik-salonu` ve `kuafor-defne`).
