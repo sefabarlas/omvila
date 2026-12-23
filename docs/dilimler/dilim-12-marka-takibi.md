@@ -58,7 +58,7 @@ Eklemeler kırıcı değildir. İzin: `platform.brands.view`.
 10. **Panel:** yeni sekmeler, boş hâller, şerit ve süzgeç tasarımla karşılaştırılır (açık + koyu).
 
 ## İş planı (PR'lar)
-1. Bu belge, T-185, eşikler, envanter ve tasarım. **Ürün sahibi onayı.**
+1. Bu belge, T-185, eşikler, envanter ve tasarım. Ürün sahibi onayı: verildi, 24 Aralık 2026.
 2. Sözleşme (hepsi).
 3. API: kurulum, zaman çizelgesi, son giriş (1, 3).
 4. API: oturumlar ve cihazlar (2, 9).
