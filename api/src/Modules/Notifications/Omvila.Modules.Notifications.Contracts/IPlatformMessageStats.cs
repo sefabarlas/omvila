@@ -13,4 +13,10 @@ public interface IPlatformMessageStats
     /// <param name="since">Pencere başı.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<PlatformUndeliveredMessages> GetUndeliveredAsync(Guid brandId, Instant since, CancellationToken ct);
+
+    /// <summary>Verilen andan bu yana denenen ve başarısız mesaj, marka başına (dikkat işareti); mesajı olmayan marka sözlükte yoktur.</summary>
+    /// <param name="brandIds">Markalar.</param>
+    /// <param name="since">Pencere başı.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, PlatformMessageFailures>> CountFailuresAsync(IReadOnlyCollection<Guid> brandIds, Instant since, CancellationToken ct);
 }

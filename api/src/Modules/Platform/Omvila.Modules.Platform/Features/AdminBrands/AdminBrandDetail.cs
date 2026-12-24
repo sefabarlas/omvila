@@ -26,6 +26,7 @@ internal sealed record AdminBrandDetail(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] AdminBrandDetail.OnboardingCard? Onboarding,
     AdminBrandDetail.TimelineCard Timeline,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] AdminBrandDetail.LastSignInInfo? LastSignIn,
+    IReadOnlyList<AdminBrandAttention> Attention,
     string Version)
 {
     /// <summary>"Sahip" (telefon maskeli).</summary>

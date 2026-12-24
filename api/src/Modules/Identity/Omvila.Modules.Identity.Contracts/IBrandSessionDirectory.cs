@@ -15,4 +15,12 @@ public interface IBrandSessionDirectory
     /// <param name="limit">En fazla satır.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<IReadOnlyList<BrandSessionInfo>> ListAsync(Guid brandId, Instant activeSinceUtc, Guid? before, int limit, CancellationToken ct);
+
+    /// <summary>
+    /// Markaların son salon oturumu etkinliği (giriş veya jeton yenileme; dikkat işareti "Giriş yok"). Kayıtlı oturumu olmayan marka
+    /// sözlükte yoktur.
+    /// </summary>
+    /// <param name="brandIds">Markalar.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyDictionary<Guid, Instant>> GetLastActivityAsync(IReadOnlyCollection<Guid> brandIds, CancellationToken ct);
 }

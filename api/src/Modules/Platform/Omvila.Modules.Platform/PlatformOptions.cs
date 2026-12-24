@@ -74,6 +74,9 @@ public sealed class PlatformOptions
     /// <summary>Mobil sürüm kuralının varsayılanları, cihaz penceresi ve önbellek süresi (T-183).</summary>
     public AppVersionOptions AppVersions { get; set; } = new();
 
+    /// <summary>Dikkat işaretlerinin eşikleri (Dilim 12, T-185).</summary>
+    public BrandAttentionOptions BrandAttention { get; set; } = new();
+
     /// <summary>Yalnız geliştirme ve test: migrate sonrası eklenecek planlar (S-14: fiyatsız, sınırsız).</summary>
     public IList<PlanSeed> SeedPlans { get; } = [];
 
@@ -91,6 +94,7 @@ public sealed class PlatformOptions
         && VatRatePercent is null or (>= 0 and <= 100)
         && OmvilaBankAccount.IsEmptyOrValid()
         && AppVersions.IsValid()
+        && BrandAttention.IsValid()
         && SeedPlans.All(p => !string.IsNullOrWhiteSpace(p.Code) && !string.IsNullOrWhiteSpace(p.Name))
         && SeedCreditPackages.All(p => !string.IsNullOrWhiteSpace(p.Code) && !string.IsNullOrWhiteSpace(p.Name) && p.Credits > 0);
 }

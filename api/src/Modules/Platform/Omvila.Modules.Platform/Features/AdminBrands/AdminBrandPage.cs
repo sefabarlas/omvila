@@ -26,5 +26,6 @@ internal sealed record AdminBrandPage(
         int BranchCount,
         int AppointmentsThisMonth,
         int CreditBalance,
-        bool DepositEnabled);
+        bool DepositEnabled,
+        IReadOnlyList<AdminBrandAttention> Attention);
 }

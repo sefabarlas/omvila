@@ -14,10 +14,7 @@ internal sealed class PlatformMessageStats(NotificationsDbContext db, ITenantCon
     // deneme değildir. An, son denemenin zamanıdır (ScheduledUtc tekrar denemede ilerler).
     public async Task<PlatformUndeliveredMessages> GetUndeliveredAsync(Guid brandId, Instant since, CancellationToken ct)
     {
-        if (!tenant.Scope.IsPlatform)
-        {
-            throw new DomainException("Platform okuma servisi yalnız platform bağlamında çağrılır (ADR-0006).");
-        }
+        RequirePlatformScope();
 
         var recent = db.Outbox.AsNoTracking().Where(m => m.BrandId == brandId && m.ScheduledUtc >= since);
         var sent = await recent.CountAsync(m => m.Status == NotificationStatus.Sent, ct);
@@ -42,5 +39,28 @@ internal sealed class PlatformMessageStats(NotificationsDbContext db, ITenantCon
             .OrderByDescending(g => g.Count).ThenByDescending(g => g.LastOccurredUtc)
             .ToList();
         return new PlatformUndeliveredMessages(sent + groups.Sum(g => g.Count), groups);
+    }
+
+    // Kural: dilim-12 § Dikkat işaretleri — kontör yetersizliği sayılmaz; o "Kontör bitti" işaretidir.
+    public async Task<IReadOnlyDictionary<Guid, PlatformMessageFailures>> CountFailuresAsync(
+        IReadOnlyCollection<Guid> brandIds, Instant since, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        var ids = brandIds.Select(id => (Guid?)id).ToList();
+        return await db.Outbox.AsNoTracking()
+            .Where(m => ids.Contains(m.BrandId) && m.ScheduledUtc >= since
+                && (m.Status == NotificationStatus.Sent
+                    || (m.Status == NotificationStatus.Failed && (m.FailureReason == null || m.FailureReason != UndeliveredReason.CreditsCode))))
+            .GroupBy(m => m.BrandId!.Value)
+            .Select(g => new { BrandId = g.Key, Attempted = g.Count(), Failed = g.Count(m => m.Status == NotificationStatus.Failed) })
+            .ToDictionaryAsync(g => g.BrandId, g => new PlatformMessageFailures(g.Attempted, g.Failed), ct);
+    }
+
+    private void RequirePlatformScope()
+    {
+        if (!tenant.Scope.IsPlatform)
+        {
+            throw new DomainException("Platform okuma servisi yalnız platform bağlamında çağrılır (ADR-0006).");
+        }
     }
 }
