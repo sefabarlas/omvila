@@ -12,6 +12,7 @@ import { adminOrFinanceHint, PermissionButton } from '@/shared/PermissionButton'
 import { QueryState } from '@/shared/QueryState';
 import { creditPackagesQuery } from './api';
 import type { PackageCatalog, Plan, PlanCatalog } from './api';
+import { CampaignsCard } from './CampaignsCard';
 import { EditPackagesModal } from './EditPackagesModal';
 import { EditPlansModal } from './EditPlansModal';
 import { planLines, planPriceText } from './labels';
@@ -29,7 +30,7 @@ function featuredCode(plans: Plan[]): string | null {
 }
 
 /**
- * platform-paneli/PPlanlar: plan kartları, ortak kurallar ve kontör paketleri. Fiyat ve sınırlar veriden (S-14);
+ * platform-paneli/PPlanlar: plan kartları, ortak kurallar, kontör paketleri ve kampanyalar. Fiyat ve sınırlar veriden (S-14);
  * yoksa "belirlenmedi". Düzenleme Yönetici ve Finans'ta (platform.plans.manage); Destek görür, buton kilitli.
  */
 export function PlansPage() {
@@ -86,6 +87,7 @@ export function PlansPage() {
           </QueryState>
         </section>
       </div>
+      <CampaignsCard />
       {dialog === 'plans' && plans.data ? (
         <EditPlansModal
           catalog={plans.data}

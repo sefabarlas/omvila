@@ -29,6 +29,10 @@ export interface PlatformFakeOptions {
     'bank_transaction_already_matched' | 'concurrency_conflict' | 'invalid_state_transition';
   /** Elle hareket eklemede aynı referans. */
   duplicateReference?: boolean;
+  /** Kampanyalar (varsayılan: süren Açılış, planlanan Bahar). */
+  campaigns?: Schemas['AdminTrialCampaign'][];
+  /** Kampanya kaydında dönen hata. */
+  campaignError?: 'trial_campaign_overlap' | 'validation_failed' | 'concurrency_conflict';
   /** Plan veya paket kaydında 412. */
   plansConflict?: boolean;
   /** CSV dosyası CSV değil (errors.file = invalid_format). */
@@ -391,6 +395,49 @@ export const planCatalogFixture: Schemas['AdminPlanCatalog'] = {
   version: 'W/"301"',
 };
 
+const activeCampaignId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801';
+const plannedCampaignId = '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb802';
+
+const campaignFixture = (
+  patch: Partial<Schemas['AdminTrialCampaign']>,
+): Schemas['AdminTrialCampaign'] => ({
+  id: activeCampaignId,
+  name: 'Açılış',
+  startsOn: '2026-11-15',
+  endsOn: '2027-01-31',
+  trialDays: 30,
+  trialCredits: 400,
+  siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.',
+  status: 'Active',
+  signupCount: 18,
+  version: 'W/"511"',
+  ...patch,
+});
+
+export const campaignFixtures: Schemas['AdminTrialCampaign'][] = [
+  campaignFixture({
+    id: plannedCampaignId,
+    name: 'Bahar',
+    startsOn: '2027-03-01',
+    endsOn: '2027-03-31',
+    trialDays: 21,
+    trialCredits: 300,
+    siteText: 'Mart boyunca 21 gün ücretsiz kullanın.',
+    status: 'Planned',
+    signupCount: 0,
+    version: 'W/"512"',
+  }),
+  campaignFixture({}),
+  campaignFixture({
+    id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb803',
+    name: 'Deneme',
+    startsOn: '2026-11-01',
+    endsOn: '2026-11-05',
+    status: 'Ended',
+    signupCount: 2,
+  }),
+];
+
 export const packageCatalogFixture: Schemas['AdminCreditPackageCatalog'] = {
   packages: [
     { code: 'starter', name: 'Başlangıç', credits: 1000, price: null, isActive: true },
@@ -658,6 +705,25 @@ export async function platformRoute(
       const body = (await request.clone().json()) as Schemas['AdminCreditPackageCatalogUpdate'];
       return json(200, { packages: body.packages, version: 'W/"304"' });
     }
+    case 'GET /api/v1/admin/trial-campaigns':
+      return json(200, {
+        items: options.campaigns ?? campaignFixtures,
+        standardTrialDays: 14,
+        standardTrialCredits: 200,
+      });
+    case 'POST /api/v1/admin/trial-campaigns':
+    case `PUT /api/v1/admin/trial-campaigns/${plannedCampaignId}`:
+    case `POST /api/v1/admin/trial-campaigns/${activeCampaignId}/end`:
+      if (options.campaignError === 'validation_failed') {
+        return problem(400, 'validation_failed', { errors: { trialDays: ['out_of_range'] } });
+      }
+      if (options.campaignError) {
+        return problem(
+          options.campaignError === 'concurrency_conflict' ? 412 : 409,
+          options.campaignError,
+        );
+      }
+      return json(request.method === 'POST' ? 201 : 200, campaignFixtures[1]);
     default:
       return undefined;
   }

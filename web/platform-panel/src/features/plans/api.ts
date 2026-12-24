@@ -11,6 +11,9 @@ export type Plan = Schemas['AdminPlan'];
 export type PlanUpdate = Schemas['AdminPlanUpdate'];
 export type PackageCatalog = Schemas['AdminCreditPackageCatalog'];
 export type CreditPackage = Schemas['AdminCreditPackage'];
+export type TrialCampaign = Schemas['AdminTrialCampaign'];
+export type TrialCampaignList = Schemas['AdminTrialCampaignList'];
+export type TrialCampaignInput = Schemas['AdminTrialCampaignInput'];
 
 /** Kontör paketleri (adminListCreditPackages). */
 export function creditPackagesQuery(api: Api) {
@@ -50,5 +53,52 @@ export function useUpdatePackages() {
     onSuccess: (catalog) => {
       queryClient.setQueryData(queryKeys.creditPackages(), catalog);
     },
+  });
+}
+
+/** Deneme kampanyaları ve standart deneme (adminListTrialCampaigns; T-188). */
+export function trialCampaignsQuery(api: Api) {
+  return queryOptions({
+    queryKey: queryKeys.trialCampaigns(),
+    queryFn: () => unwrap(api.GET('/api/v1/admin/trial-campaigns')),
+  });
+}
+
+/** Kampanya ekle (Idempotency-Key istemcide) veya planlananı düzenle (If-Match). */
+export function useSaveTrialCampaign() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      campaign,
+      body,
+    }: {
+      campaign: TrialCampaign | null;
+      body: TrialCampaignInput;
+    }) =>
+      campaign
+        ? unwrap(
+            api.PUT('/api/v1/admin/trial-campaigns/{campaignId}', {
+              params: { path: { campaignId: campaign.id }, header: ifMatch(campaign.version) },
+              body,
+            }),
+          )
+        : unwrap(api.POST('/api/v1/admin/trial-campaigns', { body })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.trialCampaigns() }),
+  });
+}
+
+/** "Kampanyayı bitir" (adminEndTrialCampaign; If-Match). */
+export function useEndTrialCampaign() {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (campaign: TrialCampaign) =>
+      unwrap(
+        api.POST('/api/v1/admin/trial-campaigns/{campaignId}/end', {
+          params: { path: { campaignId: campaign.id }, header: ifMatch(campaign.version) },
+        }),
+      ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.trialCampaigns() }),
   });
 }

@@ -192,7 +192,10 @@ Proje: `web/platform-panel` · Klasör: `design/ekranlar/platform-paneli/`
 | [PBankaHareketleri](ekranlar/platform-paneli/PBankaHareketleri.png) | Banka hareketleri | 6 | adminListBankTransactions, adminImportBankTransactions, adminCreateBankTransaction | ✓ |
 | [PAbonelikler](ekranlar/platform-paneli/PAbonelikler.png) | Abonelikler | 6 | adminListSubscriptions | ✓ |
 | [PDenetim](ekranlar/platform-paneli/PDenetim.png) | Denetim kaydı | 6 | adminListAuditLog | ✓ |
-| [PPlanlar](ekranlar/platform-paneli/PPlanlar.png) | Planlar ve fiyat | 6 | — | ✓ |
+| [PPlanlar](ekranlar/platform-paneli/PPlanlar.png) | Planlar ve fiyat; Kampanyalar kartı (T-188) | 6 | adminListPlans, adminListCreditPackages, adminListTrialCampaigns | ✓ |
+| [PPlanlarKampanyaBos](ekranlar/platform-paneli/PPlanlarKampanyaBos.png) | Planlar ve fiyat: kampanya yok | T-188 | adminListTrialCampaigns | ✓ |
+| [PKampanyaEkle](ekranlar/platform-paneli/PKampanyaEkle.png) | Kampanya ekle ve düzenle penceresi (Yönetici, Finans) | T-188 | adminCreateTrialCampaign, adminUpdateTrialCampaign | ✓ |
+| [PKampanyaBitir](ekranlar/platform-paneli/PKampanyaBitir.png) | Kampanyayı bitir penceresi | T-188 | adminEndTrialCampaign | ✓ |
 | [PProfilMenu](ekranlar/platform-paneli/PProfilMenu.png) | Profil menüsü: tema, oturumu kapat | 6 | adminLogout | ✓ |
 | [PSurumler](ekranlar/platform-paneli/PSurumler.png) | Uygulama sürümleri: uygulama ve platform başına en düşük ve önerilen sürüm (T-183) | T-183 | adminListAppVersionPolicies | ✓ |
 | [PSurumDuzenle](ekranlar/platform-paneli/PSurumDuzenle.png) | Sürüm kuralını düzenle penceresi (yalnız Yönetici; en düşük yükselirken uyarı ve mağaza onayı) | T-183 | adminUpdateAppVersionPolicy | ✓ |

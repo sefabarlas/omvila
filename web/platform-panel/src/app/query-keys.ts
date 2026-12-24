@@ -9,6 +9,7 @@ export const queryKeys = {
   brandTab: (brandId: string, tab: string) => ['brands', brandId, tab] as const,
   plans: () => ['plans'] as const,
   creditPackages: () => ['credit-packages'] as const,
+  trialCampaigns: () => ['trial-campaigns'] as const,
   appVersions: () => ['app-versions'] as const,
   appVersionImpact: (app: string, platform: string, minimumVersion: string) =>
     ['app-versions', 'impact', app, platform, minimumVersion] as const,
