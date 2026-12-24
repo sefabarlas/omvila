@@ -1,7 +1,13 @@
-import { cleanup, screen, within } from '@testing-library/react';
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
-import { brandId, newBrandPatch, sessionFixture, sessionsFixture } from '@/test/fake-api';
+import {
+  brandId,
+  emptyUsageFixture,
+  newBrandPatch,
+  sessionFixture,
+  sessionsFixture,
+} from '@/test/fake-api';
 import { renderApp } from '@/test/render-app';
 
 // Kural: platform-paneli/PMarkalar ve PMarkaDetay (KK4, KK5): süzgeç, arama, imleç; Özet; "Bu görüntüleme denetim
@@ -18,6 +24,10 @@ describe('markalar', () => {
     expect(screen.getByText('412 aktif · 64 denemede')).toBeTruthy();
     expect(within(table).getByText('Deneme · 9 gün')).toBeTruthy();
     expect(within(table).getByText('Ödeme gecikti')).toBeTruthy();
+    // Dilim 12 KK7: "Dikkat" sütunu; işareti olmayan markada çizgi.
+    expect(within(table).getByText('Ödeme gecikti · 6 gün')).toBeTruthy();
+    expect(within(table).getByText('Giriş yok · 30+ gün')).toBeTruthy();
+    expect(within(table).getAllByText('—')).toHaveLength(2);
     expect(within(table).getByText('Salt okunur')).toBeTruthy();
     expect(within(table).getByText('Berber · Ankara')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Dışa aktar' })).toBeNull();
@@ -33,6 +43,23 @@ describe('markalar', () => {
     expect(within(table).queryByText('Berber Kaan')).toBeNull();
     expect(calls['/api/v1/admin/brands']?.at(-1)).toEqual({
       filter: 'DepositEnabled',
+      limit: '25',
+    });
+  });
+
+  // Dilim 12 KK8 (PMarkalarDikkat).
+  it('Dikkat isteyen süzgeci yalnız işareti olan markaları gösterir', async () => {
+    const calls: Record<string, unknown[]> = {};
+    const { router } = renderApp('/markalar', { calls });
+    await screen.findByRole('table', { name: 'Markalar' });
+    await userEvent.click(screen.getByRole('radio', { name: 'Dikkat isteyen' }));
+    expect(router.state.location.search).toEqual({ filtre: 'NeedsAttention' });
+    await waitFor(() => {
+      expect(screen.queryByText('Kuaför Defne')).toBeNull();
+    });
+    expect(screen.getByText('Berber Kaan')).toBeTruthy();
+    expect(calls['/api/v1/admin/brands']?.at(-1)).toEqual({
+      filter: 'NeedsAttention',
       limit: '25',
     });
   });
@@ -183,6 +210,75 @@ describe('marka detayı', () => {
       await screen.findByText('Son giriş 14 Ekim, Kaan Er. Daha eski oturum kayıtları silinir.'),
     ).toBeTruthy();
     expect(screen.queryByRole('table')).toBeNull();
+  });
+
+  // Dilim 12 KK4–KK7 (PMarkaDetayKullanim, PMarkaDetayKullanimBos).
+  it('Kullanım: haftalar, özellikler, iletilemeyen mesajlar ve dikkat şeridi', async () => {
+    const { router } = renderApp(`/markalar/${brandId}`, {
+      brand: {
+        attention: [
+          { reason: 'CreditsDepleted' },
+          { reason: 'AppointmentDrop', recentAppointmentCount: 8, weeklyAppointmentAverage: 20 },
+        ],
+      },
+    });
+    expect((await screen.findByText('Kontör bitti.')).closest('[role=status]')?.textContent).toBe(
+      "Kontör bitti. Bakiye 0; randevu SMS'leri gönderilmiyor.Randevu düştü. Son 7 günde 8 randevu; önceki 4 haftanın ortalaması 20.",
+    );
+    await userEvent.click(screen.getByRole('tab', { name: 'Kullanım' }));
+    expect(router.state.location.search).toEqual({ sekme: 'kullanim' });
+
+    const weeks = await screen.findByRole('region', { name: 'Haftalık randevu' });
+    const rows = within(weeks).getAllByRole('listitem');
+    expect(rows).toHaveLength(8);
+    expect(rows[0]?.textContent).toBe('28 Eyl – 4 Eki22 · 10 online');
+    expect(rows[1]?.textContent).toBe('5 – 11 Eki24 · 11 online');
+    expect(rows[7]?.textContent).toBe('Bu hafta6 · 2 online');
+
+    const features = screen.getByRole('region', { name: 'Kullandığı özellikler' });
+    expect(
+      within(features)
+        .getAllByRole('listitem')
+        .map((row) => row.textContent),
+    ).toEqual([
+      'Kapora havalesi9 kapora geldiKullanıyor',
+      'Kasa61 ödeme kaydıKullanıyor',
+      'PaketlerSatış yokKullanmıyor',
+      'Sadakat kartıKapalıKullanmıyor',
+      'Hediye çekiSatış yokKullanmıyor',
+      'Ürün satışıSatış yokKullanmıyor',
+      'İşletme uygulaması2 cihazKullanıyor',
+    ]);
+
+    const messages = screen.getByRole('table', { name: 'İletilemeyen mesajlar' });
+    expect(screen.getByText("son 30 gün · 96 mesajın 17'si")).toBeTruthy();
+    expect(within(messages).getAllByRole('row')[1]?.textContent).toBe('Kontör yetersizSMS20 Kas14');
+    expect(screen.getByText('Bu görüntüleme denetim kaydına yazıldı.')).toBeTruthy();
+  });
+
+  it('Kullanım boş hâli; işaret yoksa şerit yok', async () => {
+    renderApp(`/markalar/${brandId}?sekme=kullanim`, {
+      brand: newBrandPatch,
+      usage: emptyUsageFixture,
+    });
+    expect(await screen.findByRole('heading', { name: 'Henüz randevu yok' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'İletilemeyen mesaj yok' })).toBeTruthy();
+    expect(screen.getByText('IBAN girilmedi')).toBeTruthy();
+    expect(screen.queryByText('Kullanıyor')).toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('Kullanım: daha önce randevu almış marka sıfır haftaları görür', async () => {
+    renderApp(`/markalar/${brandId}?sekme=kullanim`, { usage: emptyUsageFixture });
+    const weeks = await screen.findByRole('region', { name: 'Haftalık randevu' });
+    expect(within(weeks).getAllByText('· 0 online')).toHaveLength(8);
+  });
+
+  it('Kullanım hatasında tekrar dene şeridi', async () => {
+    renderApp(`/markalar/${brandId}?sekme=kullanim`, {
+      failures: { [`/api/v1/admin/brands/${brandId}/usage`]: 500 },
+    });
+    expect(await screen.findByRole('alert')).toBeTruthy();
   });
 
   it('Yönetici kontör ekler; neden ve miktar gönderilir', async () => {

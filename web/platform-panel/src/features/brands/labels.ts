@@ -17,6 +17,7 @@ export type SubscriptionStatus = Schemas['SubscriptionStatus'];
 /** PMarkalar filtre çipleri (sözleşme: filter). */
 export const brandFilters = [
   { value: 'All', label: 'Tümü' },
+  { value: 'NeedsAttention', label: 'Dikkat isteyen' },
   { value: 'Trialing', label: 'Denemede' },
   { value: 'PastDue', label: 'Ödeme gecikti' },
   { value: 'ReadOnly', label: 'Salt okunur' },
@@ -27,6 +28,7 @@ export type BrandFilter = (typeof brandFilters)[number]['value'];
 /** PMarkaDetay sekmeleri (URL: ?sekme=). */
 export const brandTabs = [
   { value: 'ozet', label: 'Özet' },
+  { value: 'kullanim', label: 'Kullanım' },
   { value: 'etkinlik', label: 'Etkinlik' },
   { value: 'fatura', label: 'Abonelik ve fatura' },
   { value: 'kontor', label: 'Kontör' },

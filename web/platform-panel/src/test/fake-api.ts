@@ -118,6 +118,7 @@ const brandItem = (
   appointmentsThisMonth: 38,
   creditBalance: 500,
   depositEnabled: false,
+  attention: [],
   ...patch,
 });
 
@@ -135,6 +136,7 @@ export const brandsFixture: Schemas['AdminBrandListItem'][] = [
     subscriptionStatus: 'PastDue',
     pastDueDays: 6,
     appointmentsThisMonth: 0,
+    attention: [{ reason: 'PastDue', days: 6 }, { reason: 'Inactive' }],
   }),
   brandItem('0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa204', 'Saç Atölyesi', {
     city: 'İzmir',
@@ -278,6 +280,60 @@ export const sessionsFixture: Schemas['AdminBrandSessionPage'] = {
   ],
 };
 
+/** Kullanım sekmesi (PMarkaDetayKullanim). */
+export const usageFixture: Schemas['AdminBrandUsage'] = {
+  weeks: [
+    { weekStart: '2026-09-28', appointmentCount: 22, onlineCount: 10 },
+    { weekStart: '2026-10-05', appointmentCount: 24, onlineCount: 11 },
+    { weekStart: '2026-10-12', appointmentCount: 21, onlineCount: 9 },
+    { weekStart: '2026-10-19', appointmentCount: 23, onlineCount: 11 },
+    { weekStart: '2026-10-26', appointmentCount: 21, onlineCount: 9 },
+    { weekStart: '2026-11-02', appointmentCount: 19, onlineCount: 8 },
+    { weekStart: '2026-11-09', appointmentCount: 13, onlineCount: 5 },
+    { weekStart: '2026-11-16', appointmentCount: 6, onlineCount: 2 },
+  ],
+  features: [
+    { feature: 'Deposit', inUse: true, configured: true, count: 9 },
+    { feature: 'CashRegister', inUse: true, configured: true, count: 61 },
+    { feature: 'Packages', inUse: false, configured: true, count: 0 },
+    { feature: 'LoyaltyCard', inUse: false, configured: false, count: 0 },
+    { feature: 'GiftVouchers', inUse: false, configured: true, count: 0 },
+    { feature: 'ProductSales', inUse: false, configured: true, count: 0 },
+    { feature: 'BusinessApp', inUse: true, configured: true, count: 2 },
+  ],
+  undeliveredMessages: {
+    attemptedCount: 96,
+    undeliveredCount: 17,
+    reasons: [
+      {
+        reason: 'InsufficientCredits',
+        channel: 'Sms',
+        count: 14,
+        lastOccurredUtc: '2026-11-20T09:00:00Z',
+      },
+      {
+        reason: 'InvalidNumber',
+        channel: 'Sms',
+        count: 2,
+        lastOccurredUtc: '2026-11-17T09:00:00Z',
+      },
+      { reason: 'Undelivered', channel: 'Sms', count: 1, lastOccurredUtc: '2026-11-12T09:00:00Z' },
+    ],
+  },
+};
+
+/** Hiç kullanmamış marka (PMarkaDetayKullanimBos). */
+export const emptyUsageFixture: Schemas['AdminBrandUsage'] = {
+  weeks: usageFixture.weeks.map((week) => ({ ...week, appointmentCount: 0, onlineCount: 0 })),
+  features: usageFixture.features.map((f) => ({
+    feature: f.feature,
+    inUse: false,
+    configured: f.feature !== 'Deposit' && f.feature !== 'LoyaltyCard',
+    count: 0,
+  })),
+  undeliveredMessages: { attemptedCount: 0, undeliveredCount: 0, reasons: [] },
+};
+
 export interface FakeApiOptions {
   /** Tarayıcıda yenileme çerezi var mı (sayfa yenilendiğinde oturum sürer mi). Giriş koyar, çıkış siler. */
   signedIn?: boolean;
@@ -295,6 +351,8 @@ export interface FakeApiOptions {
   /** Etkinlik sekmesi; imleçli istekte ikinci sayfa. */
   sessions?: Schemas['AdminBrandSessionPage'];
   moreSessions?: Schemas['AdminBrandSessionPage'];
+  /** Kullanım sekmesi. */
+  usage?: Schemas['AdminBrandUsage'];
   /** Plan değişikliği yanıtı. */
   planError?: 'plan_limit_exceeded' | 'concurrency_conflict';
   /** Onay kuyruğu, bildirim, banka hareketleri, abonelik, denetim ve plan uçları (fake-platform.ts). */
@@ -325,6 +383,7 @@ export function fakeFetch({
   brand = {},
   sessions = sessionsFixture,
   moreSessions = sessionsFixture,
+  usage = usageFixture,
   planError,
   platform = {},
   appVersions = {},
@@ -392,7 +451,11 @@ export function fakeFetch({
           (b) =>
             (!q || b.name.toLocaleLowerCase('tr').includes(q)) &&
             (filter === 'All' ||
-              (filter === 'DepositEnabled' ? b.depositEnabled : b.subscriptionStatus === filter)),
+              (filter === 'DepositEnabled'
+                ? b.depositEnabled
+                : filter === 'NeedsAttention'
+                  ? (b.attention ?? []).length > 0
+                  : b.subscriptionStatus === filter)),
         );
         const second = url.searchParams.get('cursor') === 'sayfa-2';
         const page = paged ? (second ? items.slice(2) : items.slice(0, 2)) : items;
@@ -406,6 +469,8 @@ export function fakeFetch({
         return json(200, { ...brandDetailFixture, ...brand });
       case `GET /api/v1/admin/brands/${brandId}/sessions`:
         return json(200, url.searchParams.has('cursor') ? moreSessions : sessions);
+      case `GET /api/v1/admin/brands/${brandId}/usage`:
+        return json(200, usage);
       case `GET /api/v1/admin/brands/${brandId}/credit-transactions`:
         return json(200, { items: creditTransactions, nextCursor: null });
       case `GET /api/v1/admin/brands/${brandId}/invoices`:

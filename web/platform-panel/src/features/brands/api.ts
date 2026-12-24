@@ -69,6 +69,17 @@ export function sessionsQuery(api: Api, brandId: string) {
   });
 }
 
+/** Kullanım (adminGetBrandUsage; açılış denetime yazılır, kendiliğinden yeniden çekilmez). */
+export function usageQuery(api: Api, brandId: string) {
+  return queryOptions({
+    queryKey: queryKeys.brandTab(brandId, 'kullanim'),
+    queryFn: () =>
+      unwrap(api.GET('/api/v1/admin/brands/{brandId}/usage', { params: { path: { brandId } } })),
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+  });
+}
+
 export function invoicesQuery(api: Api, brandId: string) {
   return infiniteQueryOptions({
     queryKey: queryKeys.brandTab(brandId, 'fatura'),

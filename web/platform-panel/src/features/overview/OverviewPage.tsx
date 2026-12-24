@@ -143,7 +143,7 @@ function AttentionBrands({ brands }: { brands: Overview['attentionBrands'] }) {
         <h2 id="dikkat-baslik" className={cardStyles.cardTitle}>
           Dikkat isteyen markalar
         </h2>
-        <Link to="/markalar" className={cardStyles.link}>
+        <Link to="/markalar" search={{ filtre: 'NeedsAttention' }} className={cardStyles.link}>
           Tümü
         </Link>
       </div>

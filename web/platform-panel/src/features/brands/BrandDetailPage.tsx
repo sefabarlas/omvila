@@ -16,6 +16,7 @@ import { Page } from '@/shared/Page';
 import { QueryState } from '@/shared/QueryState';
 import { brandQuery } from './api';
 import { AuditNote } from './AuditNote';
+import { AttentionBanner } from './BrandAttention';
 import { OnboardingCard, TimelineCard } from './BrandProgressCards';
 import { BrandTabPanel } from './BrandTabs';
 import styles from './Brands.module.css';
@@ -88,6 +89,7 @@ export function BrandDetailPage({ brandId, tab }: { brandId: string; tab: BrandT
           })
         }
       />
+      <AttentionBanner signs={brand?.attention ?? []} />
       <div role="tabpanel" id={`marka-panel-${tab}`} aria-labelledby={`marka-tab-${tab}`}>
         {tab === 'ozet' ? (
           <QueryState

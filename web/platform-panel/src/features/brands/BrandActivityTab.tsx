@@ -1,12 +1,11 @@
 import { formatCount, formatDate } from '@omvila/ui-web/format';
-import { Badge, DataTable, EmptyState } from '@omvila/ui-web/panel';
+import { Badge, DataTable } from '@omvila/ui-web/panel';
 import { toBranchDate } from '@omvila/ui-web/time';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { History } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useApi } from '@/app/api-context';
 import { platformTimeZone } from '@/app/config';
-import cardStyles from '@/shared/Card.module.css';
 import { brandQuery, sessionsQuery } from './api';
 import { AuditNote } from './AuditNote';
 import { BrandCell } from './BrandCell';
@@ -14,6 +13,7 @@ import styles from './Brands.module.css';
 import { shortDateTime } from './labels';
 import type { BrandDetail, BrandDevice, BrandSession } from './labels';
 import { PagedTab } from './PagedTab';
+import { EmptyCard, TableCard } from './TableCard';
 
 const roleLabels: Record<BrandSession['role'], string> = {
   Owner: 'İşletme sahibi',
@@ -37,18 +37,11 @@ export function BrandActivityTab({ brandId }: { brandId: string }) {
       {(rows, footer) => (
         <div className={styles.side}>
           {rows.length === 0 ? (
-            <DataTable
+            <EmptyCard
               caption="Girişler"
-              rows={[]}
-              rowKey={String}
-              columns={[]}
-              empty={
-                <EmptyState
-                  icon={<History size={22} />}
-                  title="Son 30 günde giriş yok"
-                  description={emptyDescription(brand?.lastSignIn)}
-                />
-              }
+              icon={<History size={22} />}
+              title="Son 30 günde giriş yok"
+              description={emptyDescription(brand?.lastSignIn)}
             />
           ) : (
             <SessionsCard rows={rows} complete={!query.hasNextPage} footer={footer} />
@@ -77,30 +70,6 @@ function emptyDescription(lastSignIn: BrandDetail['lastSignIn']): string {
     'dayMonth',
   );
   return `Son giriş ${day}, ${lastSignIn.fullName}. ${retention}`;
-}
-
-function TableCard({
-  id,
-  title,
-  note,
-  children,
-}: {
-  id: string;
-  title: string;
-  note: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className={`${cardStyles.card ?? ''} ${cardStyles.flush ?? ''}`} aria-labelledby={id}>
-      <div className={cardStyles.cardHead}>
-        <h2 id={id} className={cardStyles.cardTitle}>
-          {title}
-        </h2>
-        <span className={cardStyles.muted}>{note}</span>
-      </div>
-      {children}
-    </section>
-  );
 }
 
 function SessionsCard({

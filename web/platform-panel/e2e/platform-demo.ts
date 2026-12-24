@@ -60,10 +60,10 @@ const brand = (
   n: number,
   name: string,
   industryCode: string,
-  city: string,
+  city: string | null,
   planName: string,
   subscriptionStatus: string,
-  patch: Record<string, unknown> = {},
+  patch: { attention?: object[]; [key: string]: unknown } = {},
 ) => ({
   id: n === 1 ? demoBrandId : `0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f500${String(n)}`,
   name,
@@ -79,34 +79,67 @@ const brand = (
   appointmentsThisMonth: 0,
   creditBalance: 500,
   depositEnabled: false,
+  attention: [],
   ...patch,
 });
 
+const stalled = {
+  reason: 'StalledOnboarding',
+  days: 4,
+  missingSteps: ['WorkingHours', 'Services'],
+};
+const nailSigns = [
+  { reason: 'CreditsDepleted' },
+  { reason: 'AppointmentDrop', recentAppointmentCount: 8, weeklyAppointmentAverage: 20 },
+];
+
+const demoBrands = [
+  brand(1, 'Kuaför Defne', 'hair_salon', 'İstanbul', 'Salon', 'Trialing', {
+    trialDaysLeft: 9,
+    branchCount: 2,
+    appointmentsThisMonth: 412,
+  }),
+  brand(2, 'Berber Kaan', 'barber', 'Ankara', 'Salon', 'PastDue', {
+    pastDueDays: 6,
+    attention: [{ reason: 'PastDue', days: 6 }, { reason: 'Inactive' }],
+  }),
+  brand(3, 'Nail Studio Moda', 'nail', 'İstanbul', 'Salon', 'Active', {
+    appointmentsThisMonth: 38,
+    attention: nailSigns,
+  }),
+  brand(4, 'Spa Moda', 'spa', 'İstanbul', 'Salon Plus', 'Active', {
+    branchCount: 3,
+    appointmentsThisMonth: 291,
+  }),
+  brand(5, 'Dyt. Ece Arslan', 'dietitian', 'İstanbul', 'Tekil', 'Trialing', {
+    trialDaysLeft: 2,
+    appointmentsThisMonth: 12,
+    attention: [{ reason: 'TrialEnding', days: 2, hasAppointments: true }],
+  }),
+  brand(6, 'Saç Atölyesi', 'hair_salon', 'İzmir', 'Salon', 'ReadOnly'),
+  brand(7, 'Berber Cem', 'barber', null, 'Salon Plus', 'Trialing', {
+    trialDaysLeft: 10,
+    attention: [stalled],
+  }),
+];
+
+/** Markalar; "Dikkat isteyen" süzgecinde yalnız işareti olanlar, ada göre (PMarkalarDikkat). */
 export async function brandsDemo(page: Page) {
-  await respond(page, '/brands*', {
+  const reply = (items: unknown[]) => ({
     counts: { active: 412, trialing: 64 },
-    items: [
-      brand(1, 'Kuaför Defne', 'hair_salon', 'İstanbul', 'Salon', 'Trialing', {
-        trialDaysLeft: 9,
-        branchCount: 2,
-        appointmentsThisMonth: 412,
-      }),
-      brand(2, 'Berber Kaan', 'barber', 'Ankara', 'Salon', 'PastDue', { pastDueDays: 6 }),
-      brand(3, 'Nail Studio Moda', 'nail', 'İstanbul', 'Salon', 'Active', {
-        appointmentsThisMonth: 38,
-      }),
-      brand(4, 'Spa Moda', 'spa', 'İstanbul', 'Salon Plus', 'Active', {
-        branchCount: 3,
-        appointmentsThisMonth: 291,
-      }),
-      brand(5, 'Dyt. Ece Arslan', 'dietitian', 'İstanbul', 'Tekil', 'Trialing', {
-        trialDaysLeft: 2,
-        appointmentsThisMonth: 12,
-      }),
-      brand(6, 'Saç Atölyesi', 'hair_salon', 'İzmir', 'Salon', 'ReadOnly'),
-    ],
+    items,
     nextCursor: null,
   });
+  await respond(page, '/brands*', reply(demoBrands));
+  await respond(
+    page,
+    '/brands?filter=NeedsAttention*',
+    reply(
+      demoBrands
+        .filter((b) => b.attention.length > 0)
+        .sort((a, b) => a.name.localeCompare(b.name, 'tr')),
+    ),
+  );
 }
 
 /** Prism örneği tasarımla aynı; yalnız dördüncü kontör satırı ("Onay ve hatırlatma") eklenir. */
@@ -203,6 +236,7 @@ export async function newBrandDemo(page: Page) {
           firstSubscriptionPaymentUtc: null,
         },
         lastSignIn: { signedInUtc: '2026-11-16T19:36:00Z', fullName: 'Cem Arı' },
+        attention: [stalled],
       },
     });
   });
@@ -263,6 +297,7 @@ export async function noSessionsDemo(page: Page) {
       json: {
         ...((await response.json()) as object),
         lastSignIn: { signedInUtc: '2026-10-14T09:00:00Z', fullName: 'Defne Kaya' },
+        attention: [{ reason: 'PastDue', days: 6 }, { reason: 'Inactive' }],
       },
     });
   });
@@ -270,5 +305,53 @@ export async function noSessionsDemo(page: Page) {
     items: [],
     nextCursor: null,
     devices: [],
+  });
+}
+
+/** Kullanım sekmesi (PMarkaDetayKullanim): Prism'in kullanım örneği tasarımla aynı; marka alanları ve şerit eklenir. */
+export async function usageDemo(page: Page) {
+  await page.route(`${api}/brands/${demoBrandId}`, async (route) => {
+    const response = await route.fetch();
+    const detail = (await response.json()) as { branches: unknown[] };
+    await route.fulfill({
+      response,
+      json: {
+        ...detail,
+        name: 'Nail Studio Moda',
+        industryCode: 'beauty',
+        createdUtc: '2026-09-02T08:00:00Z',
+        branches: detail.branches.slice(0, 1),
+        attention: nailSigns,
+      },
+    });
+  });
+}
+
+const featureKeys = [
+  'Deposit',
+  'CashRegister',
+  'Packages',
+  'LoyaltyCard',
+  'GiftVouchers',
+  'ProductSales',
+  'BusinessApp',
+];
+
+/** Kullanım boş hâli (PMarkaDetayKullanimBos). */
+export async function emptyUsageDemo(page: Page) {
+  await newBrandDemo(page);
+  await respond(page, `/brands/${demoBrandId}/usage`, {
+    weeks: ['09-28', '10-05', '10-12', '10-19', '10-26', '11-02', '11-09', '11-16'].map((day) => ({
+      weekStart: `2026-${day}`,
+      appointmentCount: 0,
+      onlineCount: 0,
+    })),
+    features: featureKeys.map((feature) => ({
+      feature,
+      inUse: false,
+      configured: feature !== 'Deposit' && feature !== 'LoyaltyCard',
+      count: 0,
+    })),
+    undeliveredMessages: { attemptedCount: 0, undeliveredCount: 0, reasons: [] },
   });
 }

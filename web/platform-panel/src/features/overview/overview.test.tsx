@@ -38,6 +38,14 @@ describe('genel bakış', () => {
     expect(router.state.location.pathname).toBe('/markalar/0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa202');
   });
 
+  it('Tümü, Markalar listesini Dikkat isteyen süzgeciyle açar', async () => {
+    const { router } = renderApp('/');
+    const attention = await screen.findByRole('region', { name: 'Dikkat isteyen markalar' });
+    await userEvent.click(within(attention).getByRole('link', { name: 'Tümü' }));
+    expect(router.state.location.pathname).toBe('/markalar');
+    expect(router.state.location.search).toEqual({ filtre: 'NeedsAttention' });
+  });
+
   it('boş hâller: sahte sayı yok', async () => {
     renderApp('/', {
       overview: {

@@ -40,9 +40,15 @@ function highVowel(vowel: string): string {
   return 'ou'.includes(vowel) ? 'u' : 'ü';
 }
 
-/** 9 → "9'u", 3 → "3'ü", 40 → "40'ı", 6 → "6'yı", 1240 → "1.240'ı". */
-export function accusativeCount(n: number): string {
+// Son ünlüye uyan dar ünlü; sözcük ünlüyle bitiyorsa araya kaynaştırma harfi girer.
+function withNarrowVowel(n: number, buffer: 'y' | 's'): string {
   const word = spokenLastWord(Math.abs(Math.trunc(n)));
   const vowel = /[aıoueiöü](?=[^aıoueiöü]*$)/.exec(word)?.[0] ?? 'e';
-  return `${formatCount(n)}'${/[aıoueiöü]$/.test(word) ? 'y' : ''}${highVowel(vowel)}`;
+  return `${formatCount(n)}'${/[aıoueiöü]$/.test(word) ? buffer : ''}${highVowel(vowel)}`;
 }
+
+/** 9 → "9'u", 3 → "3'ü", 40 → "40'ı", 6 → "6'yı", 1240 → "1.240'ı". */
+export const accusativeCount = (n: number): string => withNarrowVowel(n, 'y');
+
+/** İyelik hâli ("96 mesajın 17'si"): 17 → "17'si", 6 → "6'sı", 9 → "9'u", 40 → "40'ı". */
+export const possessiveCount = (n: number): string => withNarrowVowel(n, 's');
