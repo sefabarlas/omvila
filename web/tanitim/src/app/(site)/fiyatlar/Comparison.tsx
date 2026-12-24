@@ -2,7 +2,9 @@
 
 import { Check } from 'lucide-react';
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { formatCount } from '@omvila/ui-web/format';
+import { TrialCredits } from '@/components/TrialOffer';
 import { priceText, pricing, staffCell } from '@/lib/pricing';
 import type { Pricing } from '@/lib/pricing';
 import styles from './page.module.css';
@@ -10,7 +12,7 @@ import styles from './page.module.css';
 // Fiyatlar.png "Her plan tam ürün": planlar personel ve şube sayısına göre ayrılır, özellik kapatılmaz.
 // Masaüstünde üç sütunlu tablo; 900 px altında plan sekmeli tek sütun (FiyatlarMobil.png, varsayılan önerilen plan).
 
-type Cell = string | true;
+type Cell = ReactNode;
 
 interface Row {
   label: string;
@@ -67,7 +69,7 @@ export function comparisonRows(data: Pricing = pricing): Row[] {
       muted: multi.map((m) => !m),
     },
     ...everyPlanAfter.map(all),
-    { label: 'Deneme kontörü', cells: plans.map(() => formatCount(data.trialCredits)) },
+    { label: 'Deneme kontörü', cells: plans.map(() => <TrialCredits key="deneme" />) },
   ];
 }
 

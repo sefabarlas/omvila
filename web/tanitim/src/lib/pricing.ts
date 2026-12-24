@@ -128,7 +128,7 @@ export function creditsLabel(credits: number): string {
 }
 
 /** "14 gün ücretsiz" */
-export function trialText(data: Pricing = pricing): string {
+export function trialText(data: Pick<Pricing, 'trialDays'> = pricing): string {
   return `${String(data.trialDays)} gün ücretsiz`;
 }
 

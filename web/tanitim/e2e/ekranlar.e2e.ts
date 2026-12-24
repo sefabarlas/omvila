@@ -76,6 +76,40 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+// T-188: deneme kampanyası sürerken ana sayfa (MainKampanya). API Playwright'ta karşılanır.
+for (const mobile of [false, true]) {
+  for (const theme of ['light', 'dark'] as const) {
+    const name = `MainKampanya${mobile ? 'Mobil' : ''}${theme === 'dark' ? 'Koyu' : ''}`;
+    test(name, async ({ page: tab }) => {
+      const siteText = '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.';
+      await tab.route('**/api/v1/public/trial-offer', (route) =>
+        route.fulfill({
+          headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
+          json: { trialDays: 30, trialCredits: 400, campaign: { siteText, endsOn: '2027-01-31' } },
+        }),
+      );
+      if (mobile) await tab.setViewportSize({ width: 390, height: 844 });
+      await tab.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await tab.goto('/');
+      await expect(tab.getByText(siteText)).toBeVisible();
+      await expect(tab.getByRole('heading', { name: '30 gün ücretsiz deneyin' })).toBeVisible();
+      await expect(tab.getByText(/Denemede 400 SMS kontörü hediye\./)).toBeVisible();
+      for (const img of await tab.locator('img:visible').all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect(img).toHaveJSProperty('complete', true);
+      }
+      await tab.evaluate(() => {
+        window.scrollTo(0, 0);
+      });
+      await tab.screenshot({
+        path: `e2e-results/ekranlar/${name}.png`,
+        fullPage: true,
+        animations: 'disabled',
+      });
+    });
+  }
+}
+
 // T-153: "Haber al" sonrası (YakindaTamam). API Playwright'ta karşılanır (CORS başlıklarıyla; ön uçuş dahil).
 for (const mobile of [false, true]) {
   for (const theme of ['light', 'dark'] as const) {

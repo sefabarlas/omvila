@@ -18,6 +18,7 @@ import type { ScreenshotKind } from '@/components/Screenshot';
 import styles from '@/components/sections.module.css';
 import { TrialCta } from '@/components/TrialCta';
 import ui from '@/components/ui.module.css';
+import { CampaignNote, TrialText } from '@/components/TrialOffer';
 import { cx } from '@/lib/cx';
 import { enter } from '@/lib/enter';
 import { pageMetadata } from '@/lib/metadata';
@@ -95,7 +96,6 @@ const depositSteps = [
 ];
 
 export default function HomePage() {
-  const trial = trialText();
   return (
     <>
       <JsonLd data={organization()} />
@@ -124,8 +124,9 @@ export default function HomePage() {
             </Link>
           </div>
           <p className={styles.note} {...enter(4)}>
-            {trial} · Kart gerekmez · Telefonla giriş
+            <TrialText /> · Kart gerekmez · Telefonla giriş
           </p>
+          <CampaignNote />
         </div>
         <div className={styles.heroVisual}>
           <div {...enter(2)}>

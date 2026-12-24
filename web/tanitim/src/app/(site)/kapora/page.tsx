@@ -7,10 +7,10 @@ import { Screenshot } from '@/components/Screenshot';
 import styles from '@/components/sections.module.css';
 import { TrialCta } from '@/components/TrialCta';
 import ui from '@/components/ui.module.css';
+import { TrialText } from '@/components/TrialOffer';
 import { cx } from '@/lib/cx';
 import { enter } from '@/lib/enter';
 import { pageMetadata } from '@/lib/metadata';
-import { trialText } from '@/lib/pricing';
 import { signUpUrl, transferWindowText } from '@/lib/site';
 
 export const metadata = pageMetadata({
@@ -111,7 +111,7 @@ export default function DepositPage() {
             </Link>
           </div>
           <p className={styles.note} {...enter(4)}>
-            {trialText()} · Kart gerekmez · Telefonla giriş
+            <TrialText /> · Kart gerekmez · Telefonla giriş
           </p>
         </div>
         <div {...enter(2)}>

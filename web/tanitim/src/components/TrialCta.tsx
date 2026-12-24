@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { cx } from '@/lib/cx';
-import { pricing, trialText } from '@/lib/pricing';
 import { signUpUrl } from '@/lib/site';
+import { TrialGift, TrialText } from './TrialOffer';
 import styles from './sections.module.css';
 import ui from './ui.module.css';
 
@@ -11,10 +11,12 @@ export function TrialCta() {
     <section className={cx(ui.container, styles.section)}>
       <div className={styles.cta} data-reveal>
         <div>
-          <h2 className={styles.ctaTitle}>{trialText()} deneyin</h2>
+          <h2 className={styles.ctaTitle}>
+            <TrialText /> deneyin
+          </h2>
           <p className={styles.ctaText}>
-            Kart gerekmez. Denemede {pricing.trialCredits} SMS kontörü hediye. Deneme bitince
-            planınızı seçersiniz; seçmezseniz verileriniz silinmez.
+            Kart gerekmez. <TrialGift /> Deneme bitince planınızı seçersiniz; seçmezseniz
+            verileriniz silinmez.
           </p>
         </div>
         <div className={styles.ctaActions}>

@@ -393,6 +393,8 @@ E = {
 'tanitim-sitesi': ('Tanıtım sitesi', 'web/tanitim', [
  ('Main', 'Ana sayfa (masaüstü)', '6', '—'),
  ('MainMobil', 'Ana sayfa (mobil)', '6', '—'),
+ ('MainKampanya', 'Ana sayfa: deneme kampanyası sürerken (masaüstü)', 'T-188', 'publicGetTrialOffer'),
+ ('MainKampanyaMobil', 'Ana sayfa: deneme kampanyası sürerken (mobil)', 'T-188', 'publicGetTrialOffer'),
  ('Fiyatlar', 'Fiyatlar (masaüstü)', '6', '—'),
  ('FiyatlarMobil', 'Fiyatlar (mobil)', '6', '—'),
  ('TemaMenu', 'Tema menüsü açık', '6', '—'),
