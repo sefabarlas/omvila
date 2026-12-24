@@ -193,6 +193,7 @@ const _$ErrorCodeEnumMap = {
   ErrorCode.forbidden: 'forbidden',
   ErrorCode.bookingDisabled: 'booking_disabled',
   ErrorCode.subscriptionReadOnly: 'subscription_read_only',
+  ErrorCode.brandSuspended: 'brand_suspended',
   ErrorCode.customerBlocked: 'customer_blocked',
   ErrorCode.notFound: 'not_found',
   ErrorCode.accessCodeInvalid: 'access_code_invalid',

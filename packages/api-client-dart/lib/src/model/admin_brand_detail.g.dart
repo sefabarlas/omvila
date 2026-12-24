@@ -57,6 +57,14 @@ abstract class _$AdminBrandDetailCWProxy {
 
   AdminBrandDetail attention(List<AdminBrandAttention>? attention);
 
+  AdminBrandDetail hasBrandEmail(bool? hasBrandEmail);
+
+  AdminBrandDetail suspension(AdminBrandSuspension? suspension);
+
+  AdminBrandDetail suspensionImpact(
+    AdminBrandSuspensionImpact? suspensionImpact,
+  );
+
   AdminBrandDetail version(String version);
 
   /// Creates a new instance with the provided field values.
@@ -90,6 +98,9 @@ abstract class _$AdminBrandDetailCWProxy {
     AdminBrandTimeline? timeline,
     AdminBrandLastSignIn? lastSignIn,
     List<AdminBrandAttention>? attention,
+    bool? hasBrandEmail,
+    AdminBrandSuspension? suspension,
+    AdminBrandSuspensionImpact? suspensionImpact,
     String version,
   });
 }
@@ -189,6 +200,19 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
       call(attention: attention);
 
   @override
+  AdminBrandDetail hasBrandEmail(bool? hasBrandEmail) =>
+      call(hasBrandEmail: hasBrandEmail);
+
+  @override
+  AdminBrandDetail suspension(AdminBrandSuspension? suspension) =>
+      call(suspension: suspension);
+
+  @override
+  AdminBrandDetail suspensionImpact(
+    AdminBrandSuspensionImpact? suspensionImpact,
+  ) => call(suspensionImpact: suspensionImpact);
+
+  @override
   AdminBrandDetail version(String version) => call(version: version);
 
   /// Creates a new instance with the provided field values.
@@ -223,6 +247,9 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
     Object? timeline = const $CopyWithPlaceholder(),
     Object? lastSignIn = const $CopyWithPlaceholder(),
     Object? attention = const $CopyWithPlaceholder(),
+    Object? hasBrandEmail = const $CopyWithPlaceholder(),
+    Object? suspension = const $CopyWithPlaceholder(),
+    Object? suspensionImpact = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandDetail(
@@ -328,6 +355,18 @@ class _$AdminBrandDetailCWProxyImpl implements _$AdminBrandDetailCWProxy {
           ? _value.attention
           // ignore: cast_nullable_to_non_nullable
           : attention as List<AdminBrandAttention>?,
+      hasBrandEmail: hasBrandEmail == const $CopyWithPlaceholder()
+          ? _value.hasBrandEmail
+          // ignore: cast_nullable_to_non_nullable
+          : hasBrandEmail as bool?,
+      suspension: suspension == const $CopyWithPlaceholder()
+          ? _value.suspension
+          // ignore: cast_nullable_to_non_nullable
+          : suspension as AdminBrandSuspension?,
+      suspensionImpact: suspensionImpact == const $CopyWithPlaceholder()
+          ? _value.suspensionImpact
+          // ignore: cast_nullable_to_non_nullable
+          : suspensionImpact as AdminBrandSuspensionImpact?,
       version: version == const $CopyWithPlaceholder() || version == null
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
@@ -469,6 +508,19 @@ AdminBrandDetail _$AdminBrandDetailFromJson(
           ?.map((e) => AdminBrandAttention.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
+    hasBrandEmail: $checkedConvert('hasBrandEmail', (v) => v as bool?),
+    suspension: $checkedConvert(
+      'suspension',
+      (v) => v == null
+          ? null
+          : AdminBrandSuspension.fromJson(v as Map<String, dynamic>),
+    ),
+    suspensionImpact: $checkedConvert(
+      'suspensionImpact',
+      (v) => v == null
+          ? null
+          : AdminBrandSuspensionImpact.fromJson(v as Map<String, dynamic>),
+    ),
     version: $checkedConvert('version', (v) => v as String),
   );
   return val;
@@ -502,6 +554,9 @@ Map<String, dynamic> _$AdminBrandDetailToJson(AdminBrandDetail instance) =>
       'timeline': ?instance.timeline?.toJson(),
       'lastSignIn': ?instance.lastSignIn?.toJson(),
       'attention': ?instance.attention?.map((e) => e.toJson()).toList(),
+      'hasBrandEmail': ?instance.hasBrandEmail,
+      'suspension': ?instance.suspension?.toJson(),
+      'suspensionImpact': ?instance.suspensionImpact?.toJson(),
       'version': instance.version,
     };
 

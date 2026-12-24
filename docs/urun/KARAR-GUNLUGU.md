@@ -148,7 +148,7 @@ Hukukçu yokken ürün sahibi ve ajan birlikte verdi; mevzuat ve Meta'nın yayı
 
 ### Markayı askıya alma kararları (24 Aralık 2026; T-189, [Dilim 13](../dilimler/dilim-13-marka-askiya-alma.md))
 
-Platform ekibi bir markanın kullanımını durdurabilir. Askıda salon paneli ve OMVILA İşletme tamamen kapanır; sahip yalnız verisini dışa aktarır, kapatma talebi gönderir veya hesabını siler. Salona ayrı bir not gösterilir, iç neden denetim kaydında kalır. Abonelik süresi durur. Onaylı randevular ve hatırlatmaları sürer; askıda saati geçen randevu otomatik "Gelmedi" olmaz. Üst süre yoktur.
+Platform ekibi bir markanın kullanımını durdurabilir. Askıda salon paneli ve OMVILA İşletme tamamen kapanır; sahip yalnız verisini dışa aktarır, kapatma talebi gönderir veya hesabını siler. Salona ayrı bir not gösterilir, iç neden denetim kaydında kalır. Abonelik süresi durur. Onaylı randevular ve hatırlatmaları sürer; askıda saati geçen randevu otomatik "Gelmedi" olmaz, Onaylandı kalır; marka açılınca salon gelen müşteriyi "Geldi" ile işaretleyip tamamlar, "Gelmedi" seçemez (K4, aynı gün daraltıldı). Üst süre yoktur.
 
 ## v2'ye ertelenenler
 

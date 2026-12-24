@@ -11,6 +11,8 @@ abstract class _$ManageSessionCWProxy {
 
   ManageSession brand(ManageSessionBrand brand);
 
+  ManageSession suspension(ManageSuspension? suspension);
+
   ManageSession messageChannels(MessageChannels? messageChannels);
 
   ManageSession googleCalendarEnabled(bool? googleCalendarEnabled);
@@ -36,6 +38,7 @@ abstract class _$ManageSessionCWProxy {
   ManageSession call({
     ManageSessionUser user,
     ManageSessionBrand brand,
+    ManageSuspension? suspension,
     MessageChannels? messageChannels,
     bool? googleCalendarEnabled,
     ManageSessionMembership membership,
@@ -58,6 +61,10 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
 
   @override
   ManageSession brand(ManageSessionBrand brand) => call(brand: brand);
+
+  @override
+  ManageSession suspension(ManageSuspension? suspension) =>
+      call(suspension: suspension);
 
   @override
   ManageSession messageChannels(MessageChannels? messageChannels) =>
@@ -98,6 +105,7 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
   ManageSession call({
     Object? user = const $CopyWithPlaceholder(),
     Object? brand = const $CopyWithPlaceholder(),
+    Object? suspension = const $CopyWithPlaceholder(),
     Object? messageChannels = const $CopyWithPlaceholder(),
     Object? googleCalendarEnabled = const $CopyWithPlaceholder(),
     Object? membership = const $CopyWithPlaceholder(),
@@ -115,6 +123,10 @@ class _$ManageSessionCWProxyImpl implements _$ManageSessionCWProxy {
           ? _value.brand
           // ignore: cast_nullable_to_non_nullable
           : brand as ManageSessionBrand,
+      suspension: suspension == const $CopyWithPlaceholder()
+          ? _value.suspension
+          // ignore: cast_nullable_to_non_nullable
+          : suspension as ManageSuspension?,
       messageChannels: messageChannels == const $CopyWithPlaceholder()
           ? _value.messageChannels
           // ignore: cast_nullable_to_non_nullable
@@ -184,6 +196,12 @@ ManageSession _$ManageSessionFromJson(Map<String, dynamic> json) =>
           'brand',
           (v) => ManageSessionBrand.fromJson(v as Map<String, dynamic>),
         ),
+        suspension: $checkedConvert(
+          'suspension',
+          (v) => v == null
+              ? null
+              : ManageSuspension.fromJson(v as Map<String, dynamic>),
+        ),
         messageChannels: $checkedConvert(
           'messageChannels',
           (v) => v == null
@@ -226,6 +244,7 @@ Map<String, dynamic> _$ManageSessionToJson(ManageSession instance) =>
     <String, dynamic>{
       'user': instance.user.toJson(),
       'brand': instance.brand.toJson(),
+      'suspension': ?instance.suspension?.toJson(),
       'messageChannels': ?instance.messageChannels?.toJson(),
       'googleCalendarEnabled': ?instance.googleCalendarEnabled,
       'membership': instance.membership.toJson(),

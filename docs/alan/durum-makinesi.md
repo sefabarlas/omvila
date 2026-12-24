@@ -54,7 +54,7 @@ stateDiagram-v2
 | A5 | PendingApproval | Cancelled | Sistem | `HoldExpiresUtc <= şimdi` | Neden kapora istenmişse `DepositNotReceived`, değilse `ApprovalExpired`; A4 ile aynı yan etkiler. **İstisna (ürün sahibi kararı 14.12.2026, T-177):** kapora isteği (`deposit.awaiting`) hiçbir kanaldan müşteriye ulaşmadıysa (gönderilemedi, yazılmadı veya WhatsApp teslimi henüz belli değil) A5 uygulanmaz: `HoldExpiresUtc` boşalır, randevu "Kapora bekleniyor" kalır ve saat dolu tutulur; salon "Kapora geldi", "Kaporasız onayla" veya iptal ile kapatır. Havale ekranında son an randevu saatidir. Salona uyarının tasarımı hazır (RandevuPanelKapora, KaporaOnay; T-176 (8) (f)), sözleşme ve ekran kodu ayrı iştir |
 | A6 | PendingApproval / Confirmed | Cancelled | Müşteri | Başlangıca kalan süre ≥ `CancellationCutoffHours` (PendingApproval'da sınır yok); neden zorunlu | `CancelledBy = Customer`; `BrandCustomer.CancelCount++`; seans geri; salona bildirim; bekleme listesi |
 | A7 | PendingApproval / Confirmed | Cancelled | Salon | `appointment.cancel`; personel yalnız kendi randevusunu, ayar izin veriyorsa. Salon sınıra tabi değildir | Müşteriye bildirim (anahtar kapalıysa gönderilmez: "Müşteriye bildir"); seans geri; prim yok |
-| A8 | Confirmed | NoShow | Sistem | `StartUtc + NoShowAfterMinutes <= şimdi` ve `CheckedInUtc` yok | `NoShowCount++`; segmentler pasif; seans **geri dönmez**; salon bildirimi ("Ece Koç gelmedi olarak işaretlendi") |
+| A8 | Confirmed | NoShow | Sistem | `StartUtc + NoShowAfterMinutes <= şimdi` ve `CheckedInUtc` yok; marka askıda değil ve bu an bir askı süresine denk gelmiyor (§ 10) | `NoShowCount++`; segmentler pasif; seans **geri dönmez**; salon bildirimi ("Ece Koç gelmedi olarak işaretlendi") |
 | A9 | NoShow | CheckedIn | Salon "Geldiyse geri al" | Aynı yerel gün içinde; `appointment.checkin` | `NoShowCount--`; segmentler yeniden aktif (çakışma olursa `409`) |
 | A10 | Confirmed | CheckedIn | Salon "Geldi" | `appointment.checkin`; başlangıçtan en fazla 60 dk önce | `CheckedInUtc`; işletme uygulamasına bildirim (tercih açıksa) |
 | A11 | CheckedIn | Completed | Salon "Tamamla ve ödeme al" | `appointment.complete` | Kalemler `Completed`; tahsilatlar kaydedilir; prim doğar; sayaçlar (`VisitCount`, `LastVisitOn`, `TotalSpentMinor`); değerlendirme daveti planlanır |
@@ -153,6 +153,8 @@ stateDiagram-v2
 | `ReadOnly` | Online rezervasyon kapalı (public uçlar `403 booking_disabled`, sayfa "Online randevu kapalı · Salonu arayın"); yeni randevu, SMS ve kampanya kapalı; veriler görünür; kırmızı şerit. Var olan randevular durur, hatırlatmalar gider (işlem mesajı) |
 | `Cancelled` | Panel salt okunur kalır (ürün sahibi kararı, 2026-12-02; T-143): `ReadOnly` ile aynı kurallar (online rezervasyon, yeni randevu, SMS ve kampanya kapalı; `SubscriptionBannerInfo.BlocksNewWork`), veriler görünür ve **dışa aktarılabilir**. Ödemeyle geri açılmaz (ödeme yalnız `ReadOnly → Active`). Veri silinmez; `CancelledArchiveDays` (30) gün sonra arşiv (`Brand.Status = Archived`); arşivden 7 gün önce uyarı e-postası (`ArchiveNoticeDays`). Arşivden `ArchivedBrandDeletionDays` (90) gün sonra salonun müşteri ve personel verisi anonimleşir (`PurgeArchivedBrandData`; kisisel-veri-envanteri.md § 7 E5) |
 
+**Askıda süre durur (K3, T-189):** marka `Suspended` iken `AdvanceSubscriptionStatuses` aboneliği atlar; durum ilerlemez, abonelik e-postası gitmez. Yeniden açılınca deneme bitişi, dönem ve gecikme tarihleri askıda geçen gün kadar ileri kayar (9 günü kalan denemede yine 9 gün kalır). Kapatma talebinin onayı askıda da geçerlidir.
+
 Not: Teknik kurallardaki eski tabloya göre ReadOnly'de salon elle randevu ekleyebiliyordu. Tasarım ("yeni randevu, online rezervasyon ve SMS kapalı") daha yeni olduğu için yeni randevu da kapalıdır. → `docs/acik-sorular.md` S-05.
 
 ## 9. Bildirim (`NotificationOutbox.Status`)
@@ -162,7 +164,7 @@ Not: Teknik kurallardaki eski tabloya göre ReadOnly'de salon elle randevu ekley
 
 | Varlık | Durumlar |
 |---|---|
-| `Brand.Status` | `Onboarding` (kurulum adımları bitmedi) → `Active` → `Suspended` (platform askıya aldı) / `Archived` |
+| `Brand.Status` | `Onboarding` (kurulum adımları bitmedi) → `Active`; `Onboarding` / `Active` ↔ `Suspended` (platform askıya aldı); her durumdan → `Archived`. Ayrıntı: aşağıda |
 | `UserMembership.Status` | `Invited` → `Active` → `Disabled`; `Invited` → `Disabled` (personel pasife alındı, davet kapanır); `Active` → `Invited` yalnız telefon değişince, üyelik yeni numaranın kullanıcısına taşınırken (T-182; Owner ve `Disabled` taşınmaz) |
 | `BrandSmsSender.Status` | `Pending` → `Approved` / `Rejected` (yeniden başvuru yeni satır) |
 | `PaymentNotice.Status` | `Pending` → `Matched` / `NotFound` ("Bulunamadı, markaya yaz") / `Rejected` |
@@ -170,3 +172,32 @@ Not: Teknik kurallardaki eski tabloya göre ReadOnly'de salon elle randevu ekley
 | `BrandClosureRequest.Status` | `Pending` → `Completed` (platform "Kapatmayı onayla"; abonelik hemen `Cancelled`) / `Rejected` (neden zorunlu; işletme değişmez). Markada tek `Pending` |
 | `CalendarLink.Status` | `Active` → `TokenExpired` (yenilenemedi; "Google Takvim bağlantısı koptu") / `Revoked` |
 | `AppointmentSeries.Status` | `Active` ↔ `Paused` → `Ended` |
+
+### Markayı askıya alma (`Brand.Status = Suspended`; Dilim 13, T-189)
+Kural ihlalinde platform ekibi kullanır; ödemeyen markanın karşılığı salt okunur aboneliktir (§ 8), marka durumu değişmez.
+
+| Başlangıç | Hedef | Tetikleyen | Koşul / yetki | Yan etkiler |
+|---|---|---|---|---|
+| Onboarding / Active | Suspended | Platform "Askıya al" | `platform.brands.manage`; iç neden, salona yazılacak not ve bildirim seçimi ("Önceden bildirildi" / "Acil durum") zorunlu | Askıdan önceki durum, askı anı ve not saklanır; salon paneli ve OMVILA İşletme kapanır (`403 brand_suspended`); yeni online randevu kapanır (`403 booking_disabled`); abonelik süresi durur; denetim; işletme e-postasına bilgi |
+| Suspended | Askıdan önceki durum (Onboarding / Active) | Platform "Yeniden aç" | `platform.brands.manage`; iç neden zorunlu | Askı alanları boşalır; abonelik tarihleri kayar; denetim; işletme e-postasına bilgi |
+| Suspended | Archived | Sistem | Abonelik kapatma talebiyle iptal edildi ve `CancelledArchiveDays` geçti | § 8 `Cancelled` ile aynı |
+
+`Archived` marka askıya alınmaz ve açılmaz; zaten istenen durumdaki marka da `409 invalid_state_transition` alır. Askının üst süresi yoktur (K6; saklama H-03'e bağlı). Açık kalan uçlar: [api-kurallari.md § Askıdaki marka](../sozlesme/api-kurallari.md).
+
+Askıda randevular:
+- Onaylı randevular durur, hatırlatmaları gider (K5). Müşteri görüntüler ve iptal eder (A6); saatini değiştiremez (`403 booking_disabled`).
+- Onay veya kapora bekleyen taleplerin süresi işler, dolunca A5 uygulanır. Yeni kapora hatırlatması gitmez.
+- Saati geçen onaylı randevu `Confirmed` kalır; marka açıldıktan sonra da sistem `NoShow` yazmaz, salon işaretler (K4).
+
+Sistem işleri:
+
+| İş | Askıda |
+|---|---|
+| `MarkNoShows` | Çalışmaz; askı süresine denk gelen randevuyu açıldıktan sonra da atlar |
+| `ExtendRecurringSeries` | Yeni randevu üretmez |
+| Bekleme listesi teklif motoru | Yeni teklif üretmez |
+| `AdvanceSubscriptionStatuses` | Markayı atlar (§ 8) |
+| Personel ve sahip bildirimleri (push, gün sonu, haftalık özet) | Gitmez |
+| `ExpireAppointmentHolds`, `ExpireWaitlistOffers` | Çalışır; dolan teklif sıradakine geçmez |
+| `ExpireCustomerPackages`, `ExpireGiftVouchers`, `ExpireLoyaltyRewards` | Çalışır (müşterinin gördüğü tarih değişmez) |
+| KVKK silme talepleri, saklama süresi ve veri dışa aktarma işleri | Çalışır |

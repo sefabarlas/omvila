@@ -40,7 +40,9 @@ void main() {
     await tapText(tester, 'Sonra yaparım', expect: 'Gün akışı');
 
     // Bugün (manageGetToday); sahipte bento Genel bakıştan (MainSahip,
-    // manageGetOverview, report.view).
+    // manageGetOverview, report.view). Genel bakış ayrı istektir, gün akışından
+    // sonra gelebilir.
+    await settleNetwork(tester, until: find.text('BUGÜNKÜ CİRO'));
     expect(find.text('Çarşamba 25 Kasım · Kadıköy'), findsOneWidget);
     expect(find.text('BUGÜNKÜ CİRO'), findsOneWidget);
     expect(find.text('SIRADAKİ'), findsNothing);

@@ -25,9 +25,13 @@ class AdminBrandStatusChange {
     required  this.status,
 
     required  this.reason,
+
+     this.messageToBrand,
+
+     this.noticeGiven,
   });
 
-      /// Yeni durum
+      /// Suspended \"Askıya al\", Active \"Yeniden aç\" (marka askıdan önceki durumuna döner)
   @JsonKey(
     
     name: r'status',
@@ -41,7 +45,7 @@ class AdminBrandStatusChange {
 
 
 
-      /// Neden; denetime yazılır
+      /// \"İç neden\"; denetime yazılır, salon görmez
   @JsonKey(
     
     name: r'reason',
@@ -54,17 +58,47 @@ class AdminBrandStatusChange {
 
 
 
+      /// \"Salona yazılacak not\"; sahibe e-postayla gider ve kapanan panelde görünür. Suspended isteğinde zorunlu, Active isteğinde yok sayılır
+  @JsonKey(
+    
+    name: r'messageToBrand',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final String? messageToBrand;
+
+
+
+      /// \"Bildirim\": true \"Önceden bildirildi\", false \"Acil durum\"; denetime yazılır. Suspended isteğinde zorunlu, Active isteğinde yok sayılır
+  @JsonKey(
+    
+    name: r'noticeGiven',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? noticeGiven;
+
+
+
 
 
     @override
     bool operator ==(Object other) => identical(this, other) || other is AdminBrandStatusChange &&
       other.status == status &&
-      other.reason == reason;
+      other.reason == reason &&
+      other.messageToBrand == messageToBrand &&
+      other.noticeGiven == noticeGiven;
 
     @override
     int get hashCode =>
         status.hashCode +
-        reason.hashCode;
+        reason.hashCode +
+        messageToBrand.hashCode +
+        noticeGiven.hashCode;
 
   factory AdminBrandStatusChange.fromJson(Map<String, dynamic> json) => _$AdminBrandStatusChangeFromJson(json);
 
@@ -77,7 +111,7 @@ class AdminBrandStatusChange {
 
 }
 
-/// Yeni durum
+/// Suspended \"Askıya al\", Active \"Yeniden aç\" (marka askıdan önceki durumuna döner)
 enum AdminBrandStatusChangeStatusEnum {
 @JsonValue(r'Active')
 active(r'Active'),

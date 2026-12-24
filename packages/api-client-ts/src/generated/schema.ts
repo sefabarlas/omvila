@@ -114,6 +114,7 @@ export interface paths {
         /**
          * Oturumdaki kullanıcı, işletme, rol, izinler ve şubeler
          * @description Panel açılışında bir kez çağrılır; menü görünürlüğü permissions listesine göre kurulur.
+         *     Askıdaki markada da çalışır (brand.status = Suspended, suspension dolu); "Hesabınız askıda" ekranı (HesapAskida, HesapAskidaPersonel) bu yanıttan kurulur.
          */
         get: operations["manageGetSession"];
         put?: never;
@@ -4546,6 +4547,7 @@ export interface paths {
          * @description PMarkaDetay "Özet" sekmesi: abonelik, kontör, bu ay randevu ve abonelik ödemesi kartları, "Marka bilgileri", "Zaman çizelgesi" ve son 30 günün "Kontör hareketleri".
          *     PMarkaDetayKurulum: kurulumu bitmemiş markada "Kurulum" kartı (onboarding) ve dikkat şeridi (attention).
          *     Her açılış denetime yazılır (AuditLog Action = View, EntityType = Brand, changes.section = Summary): "Bu görüntüleme denetim kaydına yazıldı."
+         *     "Marka durumu" kartı (PMarkaDetayAskida): askıdaki markada suspension. "Askıya al" penceresinin sayıları suspensionImpact'tedir (Dilim 13, T-189).
          *     Telefonlar her zaman maskelidir; platform kullanıcısı marka verisini değiştiremez, yalnız plan, kontör, durum ve eşleştirme işlemleri yapar.
          *     Diğer sekmeler: adminGetBrandUsage (Kullanım), adminListBrandSessions (Etkinlik), adminListBrandInvoices (Abonelik ve fatura), adminListBrandCreditTransactions (Kontör), adminListBrandPaymentNotices (Ödemeler),
          *     adminListAuditLog?brandId= (Denetim kaydı). ETag, durum ve plan değişikliklerinde If-Match ile gönderilir. İzin: platform.brands.view.
@@ -4720,9 +4722,12 @@ export interface paths {
         put?: never;
         /**
          * Markayı askıya al veya yeniden aç
-         * @description Brand.Status Active ↔ Suspended. Askıdaki markanın paneli ve rezervasyon sayfası kapanır (public uçlar 403 booking_disabled), veriler silinmez.
-         *     Onboarding veya Archived markada ya da durum zaten istenen değerdeyse 409 invalid_state_transition. Identity modülünün Contracts arayüzü üzerinden
-         *     yazılır (K4). Neden zorunludur; denetime yazılır (Update, Brand). İzin: platform.brands.manage (yalnız PlatformAdmin); diğer roller 403.
+         * @description PMarkaDetayAskiyaAl ve PMarkaDetayYenidenAc pencereleri. Brand.Status Onboarding / Active ↔ Suspended; yeniden açılan marka askıdan önceki durumuna döner:
+         *     status = Active "yeniden aç" demektir, kurulumu bitmemiş marka Onboarding olur (yanıttaki brandStatus). Askıda salon paneli ve OMVILA İşletme kapanır
+         *     (manage uçları 403 brand_suspended; açık kalan uçlar docs/sozlesme/api-kurallari.md § Askıdaki marka), yeni online randevu alınmaz (public uçlar 403 booking_disabled),
+         *     veriler silinmez, var olan randevular durur. Archived markada ya da marka zaten istenen durumdaysa 409 invalid_state_transition.
+         *     Suspended isteğinde messageToBrand ve noticeGiven yoksa 400 validation_failed (errors.<alan> = [required]). Tenancy modülünün Contracts arayüzü üzerinden
+         *     yazılır (K4). İç neden zorunludur; denetime yazılır (Update, Brand), salona gösterilmez. İzin: platform.brands.manage (yalnız PlatformAdmin); diğer roller 403.
          */
         post: operations["adminChangeBrandStatus"];
         delete?: never;
@@ -5404,7 +5409,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "trial_campaign_overlap" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable" | "app_update_required";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "brand_suspended" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "trial_campaign_overlap" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable" | "app_update_required";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -5590,6 +5595,8 @@ export interface components {
                 /** @enum {string} */
                 status: "Onboarding" | "Active" | "Suspended" | "Archived";
             };
+            /** @description Askı bilgisi ("Hesabınız askıda" ekranı); marka askıda değilse null. Alan yoksa (eski sunucu) istemci brand.status'a bakar. */
+            suspension?: components["schemas"]["ManageSuspension"] | null;
             messageChannels?: components["schemas"]["MessageChannels"];
             /**
              * @description Google Takvim sağlayıcısı açık mı (K7, T-181). false iken manageGetGoogleCalendarConnectUrl bağlantı adresi vermez; istemci Personel'deki
@@ -5665,6 +5672,20 @@ export interface components {
                 /** @description Bakiye LowCreditThreshold'un altında */
                 isLow: boolean;
             };
+        };
+        /** @description Markanın askı bilgisi, salon tarafı (HesapAskida, HesapAskidaPersonel). İç neden, askıya alan kişi ve bildirim seçimi burada hiç dönmez. */
+        ManageSuspension: {
+            /**
+             * Format: date-time
+             * @description Askıya alındığı an
+             * @example 2026-11-20T11:10:00Z
+             */
+            suspendedUtc: string;
+            /**
+             * @description "OMVILA'nın notu". Yalnız Owner rolüne döner; diğer rollerde alan yoktur.
+             * @example Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.
+             */
+            messageToBrand?: string;
         };
         /** @description Panel şeritleri için abonelik özeti */
         SubscriptionBanner: {
@@ -11550,7 +11571,7 @@ export interface components {
                  * @description Deneme bitişi
                  */
                 trialEndsOn: string | null;
-                /** @description "9 gün kaldı" */
+                /** @description "9 gün kaldı"; askıdaki markada süre durur, sayı askıya alındığı günkü değerde kalır */
                 trialDaysLeft: number | null;
                 /**
                  * Format: date
@@ -11601,7 +11622,53 @@ export interface components {
             lastSignIn?: components["schemas"]["AdminBrandLastSignIn"] | null;
             /** @description Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur */
             attention?: components["schemas"]["AdminBrandAttention"][];
+            /** @description İşletme e-postası kayıtlı mı. false ise askıya alma ve yeniden açma e-postası gitmez; pencere bunu söyler */
+            hasBrandEmail?: boolean;
+            /** @description "Marka durumu" kartındaki askı bilgisi; marka askıda değilse null */
+            suspension?: components["schemas"]["AdminBrandSuspension"] | null;
+            suspensionImpact?: components["schemas"]["AdminBrandSuspensionImpact"];
             version: components["schemas"]["Version"];
+        };
+        /**
+         * @description Süren askı (PMarkaDetayAskida, PMarkaDetayYenidenAc). Askıya alan, bildirim seçimi ve iç neden denetim kaydından okunur;
+         *     denetim kaydının saklama süresi dolduysa null döner.
+         */
+        AdminBrandSuspension: {
+            /**
+             * Format: date-time
+             * @description "Askıya alındı"
+             * @example 2026-11-20T11:10:00Z
+             */
+            suspendedUtc: string;
+            /**
+             * @description Askıya alan platform kullanıcısı
+             * @example Kerem Öz
+             */
+            suspendedByName: string | null;
+            /** @description "Bildirim": true "Önceden bildirildi", false "Acil durum" */
+            noticeGiven: boolean | null;
+            /** @description "Salona yazılan not" */
+            messageToBrand: string;
+            /** @description "İç neden"; salon görmez */
+            reason: string | null;
+            /**
+             * @description Askıdayken saati geçen ve Onaylandı kalan randevu; yeniden açılınca salon işaretler ("Askıdayken saati geçen 4 randevu")
+             * @example 4
+             */
+            unmarkedAppointmentCount: number;
+        };
+        /** @description "Markayı askıya al" penceresinin sayıları (PMarkaDetayAskiyaAl) */
+        AdminBrandSuspensionImpact: {
+            /**
+             * @description Başlangıcı gelmemiş Onaylandı randevu ("Yaklaşan 18 randevu"); askıda sürer
+             * @example 18
+             */
+            upcomingAppointmentCount: number;
+            /**
+             * @description Onay veya kapora bekleyen talep (PendingApproval); süresi dolunca iptal olur
+             * @example 3
+             */
+            pendingAppointmentCount: number;
         };
         /** @description Markanın kurulum durumu; adımlar salon panelindeki kurulum listesiyle aynı kuraldan gelir */
         AdminBrandOnboarding: {
@@ -11834,12 +11901,16 @@ export interface components {
         /** @description Marka durumu değişikliği */
         AdminBrandStatusChange: {
             /**
-             * @description Yeni durum
+             * @description Suspended "Askıya al", Active "Yeniden aç" (marka askıdan önceki durumuna döner)
              * @enum {string}
              */
             status: "Active" | "Suspended";
-            /** @description Neden; denetime yazılır */
+            /** @description "İç neden"; denetime yazılır, salon görmez */
             reason: string;
+            /** @description "Salona yazılacak not"; sahibe e-postayla gider ve kapanan panelde görünür. Suspended isteğinde zorunlu, Active isteğinde yok sayılır */
+            messageToBrand?: string;
+            /** @description "Bildirim": true "Önceden bildirildi", false "Acil durum"; denetime yazılır. Suspended isteğinde zorunlu, Active isteğinde yok sayılır */
+            noticeGiven?: boolean;
         };
         /** @description Plan değişikliği */
         AdminPlanChange: {
@@ -12645,7 +12716,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description Yetki yok (forbidden, booking_disabled, subscription_read_only, customer_blocked) */
+        /** @description Yetki yok (forbidden, booking_disabled, subscription_read_only, brand_suspended, customer_blocked) */
         Forbidden: {
             headers: {
                 [name: string]: unknown;
@@ -22228,6 +22299,12 @@ export interface operations {
                      *         "fullName": "Defne Kaya"
                      *       },
                      *       "attention": [],
+                     *       "hasBrandEmail": true,
+                     *       "suspension": null,
+                     *       "suspensionImpact": {
+                     *         "upcomingAppointmentCount": 18,
+                     *         "pendingAppointmentCount": 3
+                     *       },
                      *       "version": "W/\"5120\""
                      *     }
                      */
@@ -22601,7 +22678,9 @@ export interface operations {
                 /**
                  * @example {
                  *       "status": "Suspended",
-                 *       "reason": "Kullanım koşulları ihlali"
+                 *       "reason": "Üç müşteri şikâyeti; 18 Kasım'da telefonla uyarıldı.",
+                 *       "messageToBrand": "Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.",
+                 *       "noticeGiven": true
                  *     }
                  */
                 "application/json": components["schemas"]["AdminBrandStatusChange"];

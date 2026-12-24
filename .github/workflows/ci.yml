@@ -66,6 +66,11 @@ jobs:
           if [ "$RUN" != "true" ]; then echo "Backend dosyaları değişmedi; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
           elif [ ! -f api/Omvila.slnx ]; then echo "api/Omvila.slnx henüz yok; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
           else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      # Test projelerinin çıktısı ~10 GB (SkiaSharp'ın bütün platform dosyaları), üstüne Testcontainers.
+      - uses: ./.github/actions/disk-ac
+        if: steps.guard.outputs.go == 'true'
+        with:
+          paths: /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift
       - uses: actions/setup-dotnet@v6
         if: steps.guard.outputs.go == 'true'
         with:
@@ -280,6 +285,11 @@ jobs:
           if [ "$RUN" != "true" ]; then echo "Flutter dosyaları değişmedi; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
           elif ! grep -qE '^workspace:[[:space:]]*$' pubspec.yaml; then echo "Workspace'te paket yok; atlandı."; echo "go=false" >> "$GITHUB_OUTPUT"
           else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      # Android derlemesi (Gradle) diski dolduruyor; Android SDK'sı gerekli, o kalır.
+      - uses: ./.github/actions/disk-ac
+        if: steps.guard.outputs.go == 'true'
+        with:
+          paths: /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift
       - uses: subosito/flutter-action@v2
         if: steps.guard.outputs.go == 'true'
         with:

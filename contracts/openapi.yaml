@@ -265,7 +265,9 @@ paths:
       tags: [manage-session]
       operationId: manageGetSession
       summary: Oturumdaki kullanıcı, işletme, rol, izinler ve şubeler
-      description: Panel açılışında bir kez çağrılır; menü görünürlüğü permissions listesine göre kurulur.
+      description: |
+        Panel açılışında bir kez çağrılır; menü görünürlüğü permissions listesine göre kurulur.
+        Askıdaki markada da çalışır (brand.status = Suspended, suspension dolu); "Hesabınız askıda" ekranı (HesapAskida, HesapAskidaPersonel) bu yanıttan kurulur.
       security: [ { manageBearer: [] } ]
       responses:
         '200':
@@ -7811,6 +7813,7 @@ paths:
         PMarkaDetay "Özet" sekmesi: abonelik, kontör, bu ay randevu ve abonelik ödemesi kartları, "Marka bilgileri", "Zaman çizelgesi" ve son 30 günün "Kontör hareketleri".
         PMarkaDetayKurulum: kurulumu bitmemiş markada "Kurulum" kartı (onboarding) ve dikkat şeridi (attention).
         Her açılış denetime yazılır (AuditLog Action = View, EntityType = Brand, changes.section = Summary): "Bu görüntüleme denetim kaydına yazıldı."
+        "Marka durumu" kartı (PMarkaDetayAskida): askıdaki markada suspension. "Askıya al" penceresinin sayıları suspensionImpact'tedir (Dilim 13, T-189).
         Telefonlar her zaman maskelidir; platform kullanıcısı marka verisini değiştiremez, yalnız plan, kontör, durum ve eşleştirme işlemleri yapar.
         Diğer sekmeler: adminGetBrandUsage (Kullanım), adminListBrandSessions (Etkinlik), adminListBrandInvoices (Abonelik ve fatura), adminListBrandCreditTransactions (Kontör), adminListBrandPaymentNotices (Ödemeler),
         adminListAuditLog?brandId= (Denetim kaydı). ETag, durum ve plan değişikliklerinde If-Match ile gönderilir. İzin: platform.brands.view.
@@ -7869,6 +7872,9 @@ paths:
                   firstSubscriptionPaymentUtc: null
                 lastSignIn: { signedInUtc: '2026-11-20T06:12:00Z', fullName: Defne Kaya }
                 attention: []
+                hasBrandEmail: true
+                suspension: null
+                suspensionImpact: { upcomingAppointmentCount: 18, pendingAppointmentCount: 3 }
                 version: 'W/"5120"'
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -8078,9 +8084,12 @@ paths:
       operationId: adminChangeBrandStatus
       summary: Markayı askıya al veya yeniden aç
       description: |
-        Brand.Status Active ↔ Suspended. Askıdaki markanın paneli ve rezervasyon sayfası kapanır (public uçlar 403 booking_disabled), veriler silinmez.
-        Onboarding veya Archived markada ya da durum zaten istenen değerdeyse 409 invalid_state_transition. Identity modülünün Contracts arayüzü üzerinden
-        yazılır (K4). Neden zorunludur; denetime yazılır (Update, Brand). İzin: platform.brands.manage (yalnız PlatformAdmin); diğer roller 403.
+        PMarkaDetayAskiyaAl ve PMarkaDetayYenidenAc pencereleri. Brand.Status Onboarding / Active ↔ Suspended; yeniden açılan marka askıdan önceki durumuna döner:
+        status = Active "yeniden aç" demektir, kurulumu bitmemiş marka Onboarding olur (yanıttaki brandStatus). Askıda salon paneli ve OMVILA İşletme kapanır
+        (manage uçları 403 brand_suspended; açık kalan uçlar docs/sozlesme/api-kurallari.md § Askıdaki marka), yeni online randevu alınmaz (public uçlar 403 booking_disabled),
+        veriler silinmez, var olan randevular durur. Archived markada ya da marka zaten istenen durumdaysa 409 invalid_state_transition.
+        Suspended isteğinde messageToBrand ve noticeGiven yoksa 400 validation_failed (errors.<alan> = [required]). Tenancy modülünün Contracts arayüzü üzerinden
+        yazılır (K4). İç neden zorunludur; denetime yazılır (Update, Brand), salona gösterilmez. İzin: platform.brands.manage (yalnız PlatformAdmin); diğer roller 403.
       security: [ { adminBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -8092,7 +8101,9 @@ paths:
               $ref: '#/components/schemas/AdminBrandStatusChange'
             example:
               status: Suspended
-              reason: Kullanım koşulları ihlali
+              reason: Üç müşteri şikâyeti; 18 Kasım'da telefonla uyarıldı.
+              messageToBrand: Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.
+              noticeGiven: true
       responses:
         '200':
           description: Durum değişti; güncel marka detayı
@@ -9419,7 +9430,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     Forbidden:
-      description: Yetki yok (forbidden, booking_disabled, subscription_read_only, customer_blocked)
+      description: Yetki yok (forbidden, booking_disabled, subscription_read_only, brand_suspended, customer_blocked)
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -9515,6 +9526,7 @@ components:
         - forbidden
         - booking_disabled
         - subscription_read_only
+        - brand_suspended
         - customer_blocked
         - not_found
         - access_code_invalid
@@ -9726,6 +9738,11 @@ components:
             slug: { type: string, example: kuafor-defne }
             logoUrl: { type: [string, 'null'] }
             status: { type: string, enum: [Onboarding, Active, Suspended, Archived] }
+        suspension:
+          description: Askı bilgisi ("Hesabınız askıda" ekranı); marka askıda değilse null. Alan yoksa (eski sunucu) istemci brand.status'a bakar.
+          oneOf:
+            - $ref: '#/components/schemas/ManageSuspension'
+            - type: 'null'
         messageChannels: { $ref: '#/components/schemas/MessageChannels' }
         googleCalendarEnabled:
           type: boolean
@@ -9802,6 +9819,16 @@ components:
           properties:
             balance: { type: integer, minimum: 0, description: SMS kontörü bakiyesi, example: 180 }
             isLow: { type: boolean, description: Bakiye LowCreditThreshold'un altında }
+    ManageSuspension:
+      type: object
+      description: Markanın askı bilgisi, salon tarafı (HesapAskida, HesapAskidaPersonel). İç neden, askıya alan kişi ve bildirim seçimi burada hiç dönmez.
+      required: [suspendedUtc]
+      properties:
+        suspendedUtc: { type: string, format: date-time, description: Askıya alındığı an, example: '2026-11-20T11:10:00Z' }
+        messageToBrand:
+          type: string
+          description: '"OMVILA''nın notu". Yalnız Owner rolüne döner; diğer rollerde alan yoktur.'
+          example: Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.
     SubscriptionBanner:
       type: object
       description: Panel şeritleri için abonelik özeti
@@ -14460,7 +14487,7 @@ components:
                 - $ref: '#/components/schemas/SubscriptionPaymentMethod'
                 - type: 'null'
             trialEndsOn: { type: [string, 'null'], format: date, description: Deneme bitişi }
-            trialDaysLeft: { type: [integer, 'null'], minimum: 0, description: '"9 gün kaldı"' }
+            trialDaysLeft: { type: [integer, 'null'], minimum: 0, description: '"9 gün kaldı"; askıdaki markada süre durur, sayı askıya alındığı günkü değerde kalır' }
             pastDueSince: { type: [string, 'null'], format: date, description: Ödeme gecikti başlangıcı }
             readOnlyOn: { type: [string, 'null'], format: date, description: Salt okunura geçeceği gün }
             transferCode: { type: string, description: Abonelik havale kodu, example: ABN-KD-1125 }
@@ -14499,7 +14526,38 @@ components:
           type: array
           description: Dikkat işaretleri, aciliyete göre; yoksa boş. Askıdaki ve arşivdeki markada hep boştur
           items: { $ref: '#/components/schemas/AdminBrandAttention' }
+        hasBrandEmail: { type: boolean, description: İşletme e-postası kayıtlı mı. false ise askıya alma ve yeniden açma e-postası gitmez; pencere bunu söyler }
+        suspension:
+          description: '"Marka durumu" kartındaki askı bilgisi; marka askıda değilse null'
+          oneOf:
+            - $ref: '#/components/schemas/AdminBrandSuspension'
+            - type: 'null'
+        suspensionImpact: { $ref: '#/components/schemas/AdminBrandSuspensionImpact' }
         version: { $ref: '#/components/schemas/Version' }
+    AdminBrandSuspension:
+      type: object
+      description: |
+        Süren askı (PMarkaDetayAskida, PMarkaDetayYenidenAc). Askıya alan, bildirim seçimi ve iç neden denetim kaydından okunur;
+        denetim kaydının saklama süresi dolduysa null döner.
+      required: [suspendedUtc, suspendedByName, noticeGiven, messageToBrand, reason, unmarkedAppointmentCount]
+      properties:
+        suspendedUtc: { type: string, format: date-time, description: '"Askıya alındı"', example: '2026-11-20T11:10:00Z' }
+        suspendedByName: { type: [string, 'null'], description: Askıya alan platform kullanıcısı, example: Kerem Öz }
+        noticeGiven: { type: [boolean, 'null'], description: '"Bildirim": true "Önceden bildirildi", false "Acil durum"' }
+        messageToBrand: { type: string, description: '"Salona yazılan not"' }
+        reason: { type: [string, 'null'], description: '"İç neden"; salon görmez' }
+        unmarkedAppointmentCount:
+          type: integer
+          minimum: 0
+          description: Askıdayken saati geçen ve Onaylandı kalan randevu; yeniden açılınca salon işaretler ("Askıdayken saati geçen 4 randevu")
+          example: 4
+    AdminBrandSuspensionImpact:
+      type: object
+      description: '"Markayı askıya al" penceresinin sayıları (PMarkaDetayAskiyaAl)'
+      required: [upcomingAppointmentCount, pendingAppointmentCount]
+      properties:
+        upcomingAppointmentCount: { type: integer, minimum: 0, description: 'Başlangıcı gelmemiş Onaylandı randevu ("Yaklaşan 18 randevu"); askıda sürer', example: 18 }
+        pendingAppointmentCount: { type: integer, minimum: 0, description: 'Onay veya kapora bekleyen talep (PendingApproval); süresi dolunca iptal olur', example: 3 }
     AdminBrandOnboarding:
       type: object
       description: Markanın kurulum durumu; adımlar salon panelindeki kurulum listesiyle aynı kuraldan gelir
@@ -14658,8 +14716,16 @@ components:
       description: Marka durumu değişikliği
       required: [status, reason]
       properties:
-        status: { type: string, enum: [Active, Suspended], description: Yeni durum }
-        reason: { type: string, minLength: 3, maxLength: 300, description: Neden; denetime yazılır }
+        status: { type: string, enum: [Active, Suspended], description: 'Suspended "Askıya al", Active "Yeniden aç" (marka askıdan önceki durumuna döner)' }
+        reason: { type: string, minLength: 3, maxLength: 300, description: '"İç neden"; denetime yazılır, salon görmez' }
+        messageToBrand:
+          type: string
+          minLength: 3
+          maxLength: 300
+          description: '"Salona yazılacak not"; sahibe e-postayla gider ve kapanan panelde görünür. Suspended isteğinde zorunlu, Active isteğinde yok sayılır'
+        noticeGiven:
+          type: boolean
+          description: '"Bildirim": true "Önceden bildirildi", false "Acil durum"; denetime yazılır. Suspended isteğinde zorunlu, Active isteğinde yok sayılır'
     AdminPlanChange:
       type: object
       description: Plan değişikliği

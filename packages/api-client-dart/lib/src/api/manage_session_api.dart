@@ -100,7 +100,7 @@ _responseData = rawData == null ? null : deserialize<OnboardingChecklist, Onboar
   }
 
   /// Oturumdaki kullanıcı, işletme, rol, izinler ve şubeler
-  /// Panel açılışında bir kez çağrılır; menü görünürlüğü permissions listesine göre kurulur.
+  /// Panel açılışında bir kez çağrılır; menü görünürlüğü permissions listesine göre kurulur. Askıdaki markada da çalışır (brand.status &#x3D; Suspended, suspension dolu); \&quot;Hesabınız askıda\&quot; ekranı (HesapAskida, HesapAskidaPersonel) bu yanıttan kurulur. 
   ///
   /// Parameters:
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation

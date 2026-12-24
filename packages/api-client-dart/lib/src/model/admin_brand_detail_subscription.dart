@@ -130,7 +130,7 @@ class AdminBrandDetailSubscription {
 
 
 
-      /// \"9 gün kaldı\"
+      /// \"9 gün kaldı\"; askıdaki markada süre durur, sayı askıya alındığı günkü değerde kalır
           // minimum: 0
   @JsonKey(
     

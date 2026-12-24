@@ -74,6 +74,9 @@ Kod tanımlayıcıları (sınıf, tablo, alan, API) **İngilizce**dir. Arayüz m
 | Deneme | `SubscriptionStatus.Trialing` | |
 | Ödeme gecikti | `SubscriptionStatus.PastDue` | |
 | Salt okunur | `SubscriptionStatus.ReadOnly` | |
+| Askıya alma / Askıda | `BrandStatus.Suspended` (API: `suspension`) | Platformun markayı durdurması; salon tarafında "Hesabınız askıda". Salt okunur (`ReadOnly`) ödeme gecikmesidir, ayrı kavramdır (T-189) |
+| Salona yazılan not / "OMVILA'nın notu" | `MessageToBrand` | Askıda sahibe görünür; iç neden (`reason`) yalnız platformda |
+| Önceden bildirildi / Acil durum | `noticeGiven` (`true` / `false`) | Askıya alma penceresindeki "Bildirim" seçimi |
 | Denetim kaydı | `AuditLog` | |
 | Dikkat işareti (Markalar "Dikkat") | `AdminBrandAttention` | Platform panelinde türetilir, saklanmaz; nedenler `AdminBrandAttentionReason` (Dilim 12, T-185) |
 | Onay kuyrukları | `PaymentNotice` + `BrandSmsSender` (Pending) | |

@@ -31,6 +31,9 @@ Sözleşmede: `publicGetAppVersionPolicy` (`GET /public/app-version-policies/{ap
 ## Deneme kampanyaları (T-188)
 Sözleşmede: `adminListTrialCampaigns` (`GET /admin/trial-campaigns`), `adminCreateTrialCampaign` (`POST`, Idempotency-Key), `adminUpdateTrialCampaign` (`PUT /admin/trial-campaigns/{campaignId}`, If-Match; yalnız planlanan), `adminEndTrialCampaign` (`POST …/end`, If-Match), `publicGetTrialOffer` (`GET /public/trial-offer`; giriş istemez, tanıtım sitesi okur). Hata kodu `trial_campaign_overlap` (409).
 
+## Markayı askıya alma (Dilim 13, T-189)
+Sözleşmede, yeni uç yok: `ErrorCode.brand_suspended`; `AdminBrandStatusChange.messageToBrand/noticeGiven` (`Suspended` isteğinde zorunlu); `AdminBrandDetail.suspension/suspensionImpact/hasBrandEmail`; `ManageSession.suspension` (not yalnız Owner'a). Yanıttaki yeni alanlar API doldurana kadar `required` listesinde değildir. Açık kalan `manage` uçları: [api-kurallari.md § Askıdaki marka](../docs/sozlesme/api-kurallari.md).
+
 ## İlk giriş ipuçları (T-184)
 Sözleşmede: `manageMarkHintSeen` (`PUT /manage/me/hints/{hint}`; 204, tekrar çağrı aynı sonucu verir), `ManageSession.user.seenHints` (kapatılan ipuçları, `HintKey`). İpucu kartı işletme uygulamasındadır (TakvimIpucu, KaporaOnayIpucu, OdemeAlIpucu, SiraIpucu, BeklemeIpucu); kayıt kullanıcıya bağlıdır, markadan bağımsızdır.
 

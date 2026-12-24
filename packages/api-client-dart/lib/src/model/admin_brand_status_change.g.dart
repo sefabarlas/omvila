@@ -11,6 +11,10 @@ abstract class _$AdminBrandStatusChangeCWProxy {
 
   AdminBrandStatusChange reason(String reason);
 
+  AdminBrandStatusChange messageToBrand(String? messageToBrand);
+
+  AdminBrandStatusChange noticeGiven(bool? noticeGiven);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandStatusChange(...).copyWith.fieldName(value)`.
@@ -22,6 +26,8 @@ abstract class _$AdminBrandStatusChangeCWProxy {
   AdminBrandStatusChange call({
     AdminBrandStatusChangeStatusEnum status,
     String reason,
+    String? messageToBrand,
+    bool? noticeGiven,
   });
 }
 
@@ -40,6 +46,14 @@ class _$AdminBrandStatusChangeCWProxyImpl
   @override
   AdminBrandStatusChange reason(String reason) => call(reason: reason);
 
+  @override
+  AdminBrandStatusChange messageToBrand(String? messageToBrand) =>
+      call(messageToBrand: messageToBrand);
+
+  @override
+  AdminBrandStatusChange noticeGiven(bool? noticeGiven) =>
+      call(noticeGiven: noticeGiven);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminBrandStatusChange(...).copyWith.fieldName(value)`.
@@ -52,6 +66,8 @@ class _$AdminBrandStatusChangeCWProxyImpl
   AdminBrandStatusChange call({
     Object? status = const $CopyWithPlaceholder(),
     Object? reason = const $CopyWithPlaceholder(),
+    Object? messageToBrand = const $CopyWithPlaceholder(),
+    Object? noticeGiven = const $CopyWithPlaceholder(),
   }) {
     return AdminBrandStatusChange(
       status: status == const $CopyWithPlaceholder() || status == null
@@ -62,6 +78,14 @@ class _$AdminBrandStatusChangeCWProxyImpl
           ? _value.reason
           // ignore: cast_nullable_to_non_nullable
           : reason as String,
+      messageToBrand: messageToBrand == const $CopyWithPlaceholder()
+          ? _value.messageToBrand
+          // ignore: cast_nullable_to_non_nullable
+          : messageToBrand as String?,
+      noticeGiven: noticeGiven == const $CopyWithPlaceholder()
+          ? _value.noticeGiven
+          // ignore: cast_nullable_to_non_nullable
+          : noticeGiven as bool?,
     );
   }
 }
@@ -92,6 +116,8 @@ AdminBrandStatusChange _$AdminBrandStatusChangeFromJson(
       ),
     ),
     reason: $checkedConvert('reason', (v) => v as String),
+    messageToBrand: $checkedConvert('messageToBrand', (v) => v as String?),
+    noticeGiven: $checkedConvert('noticeGiven', (v) => v as bool?),
   );
   return val;
 });
@@ -101,6 +127,8 @@ Map<String, dynamic> _$AdminBrandStatusChangeToJson(
 ) => <String, dynamic>{
   'status': _$AdminBrandStatusChangeStatusEnumEnumMap[instance.status]!,
   'reason': instance.reason,
+  'messageToBrand': ?instance.messageToBrand,
+  'noticeGiven': ?instance.noticeGiven,
 };
 
 const _$AdminBrandStatusChangeStatusEnumEnumMap = {

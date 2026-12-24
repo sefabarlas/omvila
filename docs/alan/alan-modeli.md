@@ -161,7 +161,10 @@ Kiracı (tenant). Platform panelinde "Marka", salon tarafında "İşletme" diye 
 | Name | string(160) | "Kuaför Defne" |
 | Slug | string(120) | UNIQUE; rezervasyon adresi `omvila.com.tr/{slug}` |
 | IndustryId | uuid | Kayıt ekranındaki "Ne tür bir işletme?" |
-| Status | enum | `Onboarding`, `Active`, `Suspended`, `Archived` |
+| Status | enum | `Onboarding`, `Active`, `Suspended`, `Archived` ([durum-makinesi.md § 10](durum-makinesi.md)) |
+| SuspendedUtc | Instant? | Askıya alındığı an; yalnız `Suspended`'da dolu (T-189) |
+| StatusBeforeSuspension | enum? | `Onboarding` / `Active`; yeniden açılınca dönülecek durum |
+| MessageToBrand | string(300)? | Salona yazılan not; salon tarafında yalnız Owner görür. İç neden, askıya alan ve bildirim seçimi burada değil `AuditLog`'dadır |
 | ShortDescription | string(160)? | Rezervasyon sayfasında görünür |
 | About | string(2000)? | |
 | LogoUrl | string? | En az 400×400 |
@@ -663,7 +666,7 @@ Google Takvim'e **tek yönlü** aktarım (OMVILA → Google). `CalendarLink`: `S
 Fiyat değerleri yer tutucudur (`[AYLIK FİYAT]`, `[FİYAT]`); kod sabit değer içermez, veriden okur.
 
 ### Subscription
-`BrandId`, `PlanId`, `BillingCycle` (`Monthly`, `Yearly`), `Status` (bkz. durum makinesi), `TrialEndsOn?`, `CurrentPeriodStart`, `CurrentPeriodEnd`, `PastDueSince?`, `ReadOnlySince?`, `CancelAtPeriodEnd`, `CancelledUtc?`, `PaymentMethod` (`Card`, `BankTransfer`), `BranchCount`, `StaffCount`, `TransferCode` (`ABN-KD-1125` biçiminde sabit marka kodu), `CreditTransferCode` (`KNT-…` biçiminde sabit kontör havale kodu; kontör siparişi kaydı yoktur, paket havale bildiriminde seçilir, T-116).
+`BrandId`, `PlanId`, `BillingCycle` (`Monthly`, `Yearly`), `Status` (bkz. durum makinesi), `TrialEndsOn?`, `CurrentPeriodStart`, `CurrentPeriodEnd`, `PastDueSince?`, `ReadOnlySince?`, `CancelAtPeriodEnd`, `CancelledUtc?`, `PaymentMethod` (`Card`, `BankTransfer`), `BranchCount`, `StaffCount`, `TransferCode` (`ABN-KD-1125` biçiminde sabit marka kodu), `CreditTransferCode` (`KNT-…` biçiminde sabit kontör havale kodu; kontör siparişi kaydı yoktur, paket havale bildiriminde seçilir, T-116), `PausedOn?` (marka askıya alınınca sürenin durduğu gün; yeniden açılınca tarihler aradaki gün kadar kayar ve alan boşalır, T-189).
 Kartla ödeme için kart bilgisi OMVILA'da tutulmaz; ödeme sağlayıcısının saklı kart referansı tutulur (sağlayıcı kararı açık soru).
 
 ### SubscriptionInvoice

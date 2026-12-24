@@ -1,6 +1,6 @@
 # Dilim 13: Markayı askıya alma
 
-> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sırada sözleşme var. Uygulama açılıştan (26 Aralık 2026) sonradır.
+> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sözleşme ve alan belgeleri hazır (3. PR); sırada API var. Uygulama açılıştan (26 Aralık 2026) sonradır.
 
 ## Amaç
 OMVILA ekibi, kuralları ihlal eden veya sahte olan bir markanın kullanımını platform panelinden durdurur ve yeniden açar. Veri silinmez, müşterilerin var olan randevuları bozulmaz.
@@ -55,7 +55,7 @@ Kod okunarak çıkarıldı (24 Aralık 2026).
 | Paket, hediye çeki ve sadakat ödülü süre dolumu | Çalışır (müşterinin gördüğü tarih değişmez) |
 | `AdvanceSubscriptionStatuses` | Askıdaki markayı atlar (K3) |
 
-Yeniden açılınca `MarkNoShows` geçmiş randevuları topluca "Gelmedi" yapmamalıdır: askı süresine denk gelen onaylı randevular salonun işaretlemesine kalır (K4).
+Yeniden açılınca `MarkNoShows` geçmiş randevuları topluca "Gelmedi" yapmamalıdır: askı süresine denk gelen onaylı randevular Onaylandı kalır; salon yalnız gelen müşterileri işaretler (K4).
 
 ## Kararlar (ürün sahibi, 24 Aralık 2026)
 
@@ -64,7 +64,7 @@ Yeniden açılınca `MarkNoShows` geçmiş randevuları topluca "Gelmedi" yapmam
 | K1 | Panel tamamen mi kapansın, salt okunur mu kalsın? | **Tamamen kapansın.** Salt okunur mod zaten ödeme gecikmesinin karşılığı; kural ihlalinde müşteri listesine erişim sürmemeli. Sahip dışa aktarabilir |
 | K2 | Neden salona gösterilsin mi? | **Ayrı not gösterilsin.** İç neden denetimde kalır; salona giden not ayrı yazılır |
 | K3 | Abonelik süresi askıda işlesin mi? | **İşlemesin.** Deneme, dönem ve gecikme tarihleri yeniden açılınca askıda geçen gün kadar ileri kayar; askıda ödeme e-postası gitmez. |
-| K4 | Askıda geçen onaylı randevular açılınca ne olsun? | **Onaylandı kalsın,** salon Geldi, Gelmedi veya Tamamlandı seçsin. Otomatik "Gelmedi" yazılmaz |
+| K4 | Askıda geçen onaylı randevular açılınca ne olsun? | **Onaylandı kalsın.** Salon gelen müşteriyi "Geldi" olarak işaretleyip tamamlar (Tamamlandı yalnız Geldi'den sonra seçilir; A10, A11). İşaretlenmeyen randevu Onaylandı kalır, gelmeme sayacı artmaz; otomatik "Gelmedi" yazılmaz. Salon "Gelmedi" seçemez; yeni uç, geçiş veya ekran eklenmez (aynı gün daraltıldı) |
 | K5 | Var olan randevulara hatırlatma gitsin mi? | **Gitsin.** Salon çalışmaya devam ediyor olabilir. Sahte markada ekip bunu istemezse ayrı seçenek gerekir; bu dilimde yok |
 | K6 | Askının üst süresi olsun mu? | **Bu dilimde olmasın.** Uzayan askıda verinin ne kadar tutulacağı hukuk sorusudur (H-03) |
 
@@ -76,14 +76,14 @@ Hepsi yeni tasarımdır; koddan önce tuval ve `design/ekranlar/` güncellenir (
 - `platform-paneli/` (ürün sahibince onaylandı, 24 Aralık 2026): PMarkaDetayAskiyaAl, PMarkaDetayAskida, PMarkaDetayYenidenAc (yeni); PMarkaDetay, PMarkaDetayYonetici, PMarkaDetayKontorEkle, PMarkaDetayKurulum (Özet sekmesine "Marka durumu" kartı). Düğme üst barda değil bu karttadır; Destek rolünde kilitlidir.
 - `salon-paneli/` (ürün sahibince onaylandı, 24 Aralık 2026): HesapAskida (Owner: not, "OMVILA'ya yaz", "Verileri dışa aktar"), HesapAskidaPersonel (diğer roller: not yok, "Yeniden dene").
 - `isletme-uygulamasi/` (ürün sahibince onaylandı, 24 Aralık 2026): aynı iki ekranın mobil hâli. Altta "Hesabı sil" de durur; sahipte işletmeyi kapatma talebini (IsletmeKapat), personelde hesap silmeyi (HesapSil) açar. Salon panelinde kapatma talebi ekranı bugün yoktur, bu dilimde de eklenmez.
-- `bildirim-dagitim/` (ürün sahibince onaylandı, 24 Aralık 2026; tuvale eklenmesi bekliyor): EpostaAski, EpostaAskiKalkti. Bildirim tercihlerinden bağımsız gönderilir. Deneme satırı yalnız denemedeki markada, "İşaretlenecek randevu" satırı ve açıklaması yalnız sayı sıfırdan büyükse görünür.
+- `bildirim-dagitim/` (ürün sahibince onaylandı, 24 Aralık 2026; tuvale eklenmesi bekliyor): EpostaAski, EpostaAskiKalkti. Bildirim tercihlerinden bağımsız gönderilir. Deneme satırı yalnız denemedeki markada, "İşaretlenecek randevu" satırı ve açıklaması yalnız sayı sıfırdan büyükse görünür. EpostaAskiKalkti görüntüsü K4 daraltılınca güncellendi: metinden "Gelmedi" çıktı.
 
 ## Sözleşme
 Eklemeler kırıcı değildir.
 - `ErrorCode`: `brand_suspended` (403; "Hesabınız askıda").
 - `AdminBrandStatusChange`: isteğe bağlı `messageToBrand` ve `noticeGiven`; `Suspended` isteğinde yoksa 400 `validation_failed`. Uç bugün hiçbir istemcide kullanılmaz.
 - `adminChangeBrandStatus` açıklaması: `Onboarding` da askıya alınır; "Identity modülü" ifadesi Tenancy olarak düzeltilir.
-- `adminGetBrand`: `suspension` (tarih, askıya alan, bildirim seçimi, salona not, iç neden, askıda saati geçen randevu sayısı) ve askıya alma penceresi için yaklaşan ve bekleyen randevu sayıları.
+- `adminGetBrand`: `suspension` (tarih, askıya alan, bildirim seçimi, salona not, iç neden, askıda saati geçen randevu sayısı), askıya alma penceresi için yaklaşan ve bekleyen randevu sayıları (`suspensionImpact`) ve işletme e-postasının olup olmadığı (`hasBrandEmail`).
 - `manageGetSession`: `suspension` (tarih; not yalnız Owner'a). `brand.status` zaten `Suspended` döner.
 
 Eski OMVILA İşletme sürümü yeni kodu tanımaz ve genel hata gösterir; erişim yine kapalıdır.
@@ -100,7 +100,7 @@ Eski OMVILA İşletme sürümü yeni kodu tanımaz ve genel hata gösterir; eri�
 3. **Açık uçlar:** Owner oturum özetini alır, veri dışa aktarır ve kapatma talebi gönderir; personel dışa aktaramaz.
 4. **Kurulumdaki marka:** Given `Onboarding` marka, When askıya alınıp açılır, Then yine `Onboarding` olur; `Active` marka `Active` olur; `Archived` marka 409 alır.
 5. **Müşteri tarafı:** askıda yeni randevu ve saat değişikliği 403 `booking_disabled` alır; randevu görüntüleme ve iptal çalışır; hatırlatma gider.
-6. **Gelmedi yazılmaz:** Given askıda saati geçen onaylı randevu, When `MarkNoShows` çalışır, Then durum ve gelmeme sayacı değişmez; marka açıldıktan sonra da değişmez.
+6. **Gelmedi yazılmaz:** Given askıda saati geçen onaylı randevu, When `MarkNoShows` çalışır, Then durum ve gelmeme sayacı değişmez; marka açıldıktan sonra da sistem değiştirmez. Salon "Geldi" ile işaretleyip tamamlayabilir; işaretlenmeyen randevu Onaylandı kalır.
 7. **Abonelik durur:** Given 9 günü kalan deneme, When marka 5 gün askıda kalıp açılır, Then yine 9 gün kalır; askıda abonelik e-postası gitmez.
 8. **Yetki ve denetim:** Destek rolü 403 alır; iki geçiş de iç neden ve bildirim seçimiyle denetime yazılır; eski sürümle istek 412 alır.
 9. **İzolasyon:** bir markanın askısı başka markanın isteğini etkilemez.

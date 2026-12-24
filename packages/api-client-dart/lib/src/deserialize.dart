@@ -29,6 +29,8 @@ import 'package:omvila_api/src/model/admin_brand_ref.dart';
 import 'package:omvila_api/src/model/admin_brand_session.dart';
 import 'package:omvila_api/src/model/admin_brand_session_page.dart';
 import 'package:omvila_api/src/model/admin_brand_status_change.dart';
+import 'package:omvila_api/src/model/admin_brand_suspension.dart';
+import 'package:omvila_api/src/model/admin_brand_suspension_impact.dart';
 import 'package:omvila_api/src/model/admin_brand_timeline.dart';
 import 'package:omvila_api/src/model/admin_brand_usage.dart';
 import 'package:omvila_api/src/model/admin_brand_usage_undelivered_messages.dart';
@@ -221,6 +223,7 @@ import 'package:omvila_api/src/model/manage_session_membership.dart';
 import 'package:omvila_api/src/model/manage_session_sms_credits.dart';
 import 'package:omvila_api/src/model/manage_session_user.dart';
 import 'package:omvila_api/src/model/manage_set_staff_services_request.dart';
+import 'package:omvila_api/src/model/manage_suspension.dart';
 import 'package:omvila_api/src/model/manage_today.dart';
 import 'package:omvila_api/src/model/manage_user.dart';
 import 'package:omvila_api/src/model/manage_user_list.dart';
@@ -523,6 +526,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminBrandSessionPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandStatusChange':
           return AdminBrandStatusChange.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandSuspension':
+          return AdminBrandSuspension.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminBrandSuspensionImpact':
+          return AdminBrandSuspensionImpact.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandTimeline':
           return AdminBrandTimeline.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminBrandUsage':
@@ -976,6 +983,8 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return ManageSessionUser.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageSetStaffServicesRequest':
           return ManageSetStaffServicesRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'ManageSuspension':
+          return ManageSuspension.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageToday':
           return ManageToday.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'ManageUser':

@@ -18,6 +18,9 @@ public static class ErrorCodes
 
     public const string SubscriptionReadOnly = "subscription_read_only";
 
+    /// <summary>Marka askıda; açık kalan uçlar dışında manage uçları kapalı (T-189).</summary>
+    public const string BrandSuspended = "brand_suspended";
+
     public const string CustomerBlocked = "customer_blocked";
 
     public const string NotFound = "not_found";
@@ -114,6 +117,7 @@ public static class ErrorCodes
         Forbidden,
         BookingDisabled,
         SubscriptionReadOnly,
+        BrandSuspended,
         CustomerBlocked,
         NotFound,
         AccessCodeInvalid,
