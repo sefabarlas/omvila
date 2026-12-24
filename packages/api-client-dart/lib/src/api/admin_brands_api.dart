@@ -757,7 +757,7 @@ _responseData = rawData == null ? null : deserialize<AdminPaymentNoticePage, Adm
   }
 
   /// Marka oturumları (\&quot;Etkinlik\&quot; sekmesi)
-  /// PMarkaDetayEtkinlik: markanın kullanıcılarının son 30 günde açılan veya etkin olan oturumları, girişe göre yeniden eskiye, ve OMVILA İşletme cihazları. Bir giriş bir satırdır; jeton yenilemek yeni satır üretmez, lastActiveUtc&#39;yi ilerletir. closedUtc çıkışta veya yetki değişikliğinde dolar; ikisi ayrılmaz (\&quot;Kapandı\&quot;). IP adresi, telefon ve tarayıcı bilgisi dönmez. Uygulama sürümü oturuma bağlı değildir, cihaz satırındadır. Sekmenin açılışı denetime yazılır (View, changes.section &#x3D; Sessions). İzin: platform.brands.view. 
+  /// PMarkaDetayEtkinlik: markanın kullanıcılarının son 30 günde açılan veya etkin olan oturumları, girişe göre yeniden eskiye, ve OMVILA İşletme cihazları. Bir giriş bir satırdır; jeton yenilemek yeni satır üretmez, lastActiveUtc&#39;yi ilerletir. closedUtc çıkışta, yetki değişikliğinde veya oturumun süresi dolunca dolar; nedenler ayrılmaz (\&quot;Kapandı\&quot;). IP adresi, telefon ve tarayıcı bilgisi dönmez. Uygulama sürümü oturuma bağlı değildir, cihaz satırındadır. Sekmenin açılışı denetime yazılır (View, changes.section &#x3D; Sessions). İzin: platform.brands.view. 
   ///
   /// Parameters:
   /// * [brandId] - Marka kimliği

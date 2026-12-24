@@ -3,7 +3,7 @@ using NodaTime;
 namespace Omvila.Modules.Notifications.Contracts;
 
 /// <summary>
-/// Platform paneli "Uygulama sürümleri" cihaz sayımı (T-183; alan-modeli.md § Device: App, Platform, AppVersion, LastSeenUtc). Platform
+/// Platform paneli "Uygulama sürümleri" cihaz sayımı ve marka detayı cihaz listesi (T-183, T-185; alan-modeli.md § Device: App, Platform, AppVersion, LastSeenUtc). Platform
 /// servisidir (ADR-0006): yalnız admin yüzeyinin platform bağlamında çağrılır, başka bağlamda istisna atar.
 /// </summary>
 public interface IPlatformDeviceVersions
@@ -20,4 +20,10 @@ public interface IPlatformDeviceVersions
     /// <param name="seenSinceUtc">Pencerenin başı.</param>
     /// <param name="ct">İptal belirteci.</param>
     Task<int> CountOlderThanAsync(string app, string platform, int major, int minor, int patch, Instant seenSinceUtc, CancellationToken ct);
+
+    /// <summary>Markanın <paramref name="seenSinceUtc"/>'den beri görülen aktif OMVILA İşletme cihazları, son görülene göre (marka detayı "Etkinlik").</summary>
+    /// <param name="brandId">Marka.</param>
+    /// <param name="seenSinceUtc">Pencerenin başı.</param>
+    /// <param name="ct">İptal belirteci.</param>
+    Task<IReadOnlyList<PlatformBrandDevice>> ListBrandDevicesAsync(Guid brandId, Instant seenSinceUtc, CancellationToken ct);
 }

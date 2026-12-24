@@ -61,6 +61,7 @@ public static class PlatformModule
         // Platform paneli (admin yüzeyi; T-119): onay sayıları, genel bakış ve markalar okuma modeli.
         services.AddScoped<IPendingApprovalCounts, PendingApprovals>();
         services.AddScoped<AdminBrandReader>();
+        services.AddScoped<AdminBrandActivityReader>();
         // Onay kuyrukları, banka hareketleri, abonelikler, denetim kaydı ve planlar (T-124).
         services.AddScoped<PaymentNoticeReview>();
         services.AddScoped<Features.BrandClosure.BrandClosures>();

@@ -193,6 +193,9 @@ namespace Omvila.Modules.Identity.Infrastructure.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_refresh_tokens_token_hash");
 
+                    b.HasIndex("MembershipId", "CreatedUtc")
+                        .HasDatabaseName("ix_refresh_tokens_membership_id_created_utc");
+
                     b.ToTable("refresh_tokens", "identity", t =>
                         {
                             t.HasCheckConstraint("ck_refresh_tokens_audience", "audience IN ('manage', 'me', 'admin')");

@@ -18,6 +18,8 @@ internal sealed class RefreshTokenConfiguration : IEntityTypeConfiguration<Refre
         builder.Property(x => x.TokenHash).HasMaxLength(64);
         builder.HasIndex(x => x.TokenHash).IsUnique();
         builder.HasIndex(x => x.FamilyId);
+        // Marka oturum listesi (platform paneli "Etkinlik"; T-185) ve üyelik oturumlarının iptali.
+        builder.HasIndex(x => new { x.MembershipId, x.CreatedUtc });
         builder.Property(x => x.ClientType).HasConversion<string>().HasMaxLength(10);
         builder.Property(x => x.RevokedReason).HasMaxLength(30);
         builder.Property(x => x.Audience).HasMaxLength(10).HasDefaultValue(RefreshToken.ManageAudience);

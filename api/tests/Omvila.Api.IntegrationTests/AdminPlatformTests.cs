@@ -440,6 +440,119 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body.GetProperty("lastSignIn").ValueKind.ShouldBe(JsonValueKind.Null);
     }
 
+    // ───────── Dilim 12: Etkinlik sekmesi (KK2, KK9; T-185) ─────────
+
+    [Fact]
+    public async Task D12Criterion2_SessionsShowOneRowPerSignIn_WithActivityClosureAndDevices()
+    {
+        var branch = (await _api.GetAsync("/api/v1/manage/session", _defneToken)).Body.GetProperty("branches")[0].GetProperty("id").GetString()!;
+
+        // Sahip web'den girer, oturumu yeniler (yeni satır üretmez) ve çıkar.
+        var owner = await _api.SignInAsync(DefnePhone);
+        var ownerIn = _factory.Clock.GetCurrentInstant();
+        _factory.Clock.Advance(Duration.FromHours(2));
+        var ownerActive = _factory.Clock.GetCurrentInstant();
+        var refreshed = await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/auth/refresh", new { }, headers: AdminCookieHeaders(AdminCookie(owner)));
+        refreshed.Status.ShouldBe(200, refreshed.Body.ToString());
+        _factory.Clock.Advance(Duration.FromHours(1));
+        var ownerOut = _factory.Clock.GetCurrentInstant();
+        (await _api.SendAsync(
+            HttpMethod.Post, "/api/v1/manage/auth/logout", new { }, refreshed.Body.GetProperty("accessToken").GetString()!, AdminCookieHeaders(AdminCookie(refreshed))))
+            .Status.ShouldBe(204);
+
+        // Personel uygulamadan girer; oturumu açık kalır.
+        var staff = await _api.AddMemberAndSignInAsync(_defneToken, "+905324187707", "Staff", branch);
+        var staffIn = _factory.Clock.GetCurrentInstant();
+        await _api.ScalarAsync<int>("""
+            UPDATE identity.refresh_tokens SET client_type = 'Mobile', expires_utc = created_utc + interval '30 days'
+            WHERE user_id = (SELECT id FROM identity.users WHERE phone_e164 = '+905324187707') RETURNING 1
+            """);
+        (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/devices", new { platform = "Android", pushToken = "fcm-token-staff-0123456789-abcdefgh", appVersion = "1.0.0" }, staff))
+            .Status.ShouldBeInRange(200, 204);
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        var page = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions", support);
+        page.Status.ShouldBe(200, page.Body.ToString());
+        var rows = page.Body.GetProperty("items").EnumerateArray().ToList();
+        rows.Count.ShouldBe(3, "personel, sahip ve kayıt oturumu; Berber Kaan'ın oturumu yok");
+        rows[0].GetProperty("fullName").GetString().ShouldBe("Deniz Kara");
+        rows[0].GetProperty("role").GetString().ShouldBe("Staff");
+        rows[0].GetProperty("client").GetString().ShouldBe("BusinessApp");
+        At(rows[0], "signedInUtc").ShouldBe(staffIn);
+        rows[0].GetProperty("closedUtc").ValueKind.ShouldBe(JsonValueKind.Null);
+        rows[1].GetProperty("fullName").GetString().ShouldBe("Defne Kaya");
+        rows[1].GetProperty("role").GetString().ShouldBe("Owner");
+        rows[1].GetProperty("client").GetString().ShouldBe("Web");
+        At(rows[1], "signedInUtc").ShouldBe(ownerIn);
+        At(rows[1], "lastActiveUtc").ShouldBe(ownerActive);
+        At(rows[1], "closedUtc").ShouldBe(ownerOut);
+        var device = page.Body.GetProperty("devices").EnumerateArray().ShouldHaveSingleItem();
+        device.GetProperty("fullName").GetString().ShouldBe("Deniz Kara");
+        device.GetProperty("platform").GetString().ShouldBe("Android");
+        device.GetProperty("appVersion").GetString().ShouldBe("1.0.0");
+        At(device, "lastSeenUtc").ShouldBe(staffIn);
+        page.Body.ToString().ShouldNotContain("4187707");
+        page.Body.ToString().ShouldNotContain("fcm-token");
+    }
+
+    [Fact]
+    public async Task D12Criterion9_SessionsPageByCursor_AndStayInsideTheBrand()
+    {
+        (await _api.SignInAsync(DefnePhone)).Status.ShouldBe(200);
+        (await _api.SignInAsync(DefnePhone)).Status.ShouldBe(200);
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+        var all = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions", support)).Body.GetProperty("items");
+        all.GetArrayLength().ShouldBe(3, "kayıt oturumu ve iki giriş");
+
+        var first = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions?limit=2", support);
+        first.Body.GetProperty("items").GetArrayLength().ShouldBe(2);
+        var second = await _api.GetAsync(
+            $"/api/v1/admin/brands/{_defneBrand}/sessions?limit=2&cursor={Uri.EscapeDataString(first.Body.GetProperty("nextCursor").GetString()!)}", support);
+        second.Body.GetProperty("items").EnumerateArray().ShouldHaveSingleItem().GetProperty("id").GetString().ShouldBe(all[2].GetProperty("id").GetString());
+        second.Body.GetProperty("nextCursor").ValueKind.ShouldBe(JsonValueKind.Null);
+
+        var other = (await _api.GetAsync($"/api/v1/admin/brands/{_kaanBrand}/sessions", support)).Body;
+        other.GetProperty("items").GetArrayLength().ShouldBe(1);
+        other.GetProperty("devices").GetArrayLength().ShouldBe(0);
+    }
+
+    [Fact]
+    public async Task D12Criterion2_ExpiredSessionIsClosed_AndOldSessionsLeaveTheList()
+    {
+        var signedIn = _factory.Clock.GetCurrentInstant();
+        (await _api.SignInAsync(DefnePhone)).Status.ShouldBe(200);
+        var expires = Instant.FromDateTimeUtc(DateTime.SpecifyKind(
+            await _api.ScalarAsync<DateTime>("SELECT max(expires_utc) FROM identity.refresh_tokens WHERE audience = 'manage'"), DateTimeKind.Utc));
+        _factory.Clock.Advance(Duration.FromDays(10));
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        var latest = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions", support)).Body.GetProperty("items")[0];
+        At(latest, "signedInUtc").ShouldBeGreaterThan(signedIn);
+        At(latest, "closedUtc").ShouldBe(expires, "çıkış yapılmadan süresi dolan oturum açık sayılmaz");
+
+        _factory.Clock.Advance(Duration.FromDays(21));
+        support = (await AdminSignInAsync(SupportPhone)).Access;
+        var old = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions", support);
+        old.Status.ShouldBe(200);
+        old.Body.GetProperty("items").GetArrayLength().ShouldBe(0);
+        old.Body.GetProperty("nextCursor").ValueKind.ShouldBe(JsonValueKind.Null);
+    }
+
+    [Fact]
+    public async Task D12Criterion9_SessionsRequireBrandsView_AreAudited_AndRejectBadInput()
+    {
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions?limit=0", support)).Status.ShouldBe(400);
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions?cursor=bozuk", support)).Status.ShouldBe(400);
+        (await _api.GetAsync("/api/v1/admin/brands/0193a8f0-0000-7000-8000-00000000dead/sessions", support)).Status.ShouldBe(404);
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions", _defneToken)).Status.ShouldBe(401, "salon jetonu admin yüzeyinde geçmez");
+        const string Views = "SELECT count(*) FROM platform.audit_logs WHERE action = 'View' AND entity_type = 'Brand' AND changes->>'section' = 'Sessions'";
+        (await _api.ScalarAsync<long>(Views)).ShouldBe(0, "hatalı istek denetime yazılmaz");
+
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/sessions", support)).Status.ShouldBe(200);
+        (await _api.ScalarAsync<long>($"{Views} AND brand_id = '{_defneBrand}' AND actor_type = 'PlatformUser'")).ShouldBe(1);
+    }
+
     // ───────── Markalar (filtreler) ve Genel bakış ─────────
 
     [Fact]
