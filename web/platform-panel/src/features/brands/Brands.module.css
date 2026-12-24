@@ -104,6 +104,86 @@
   text-align: right;
 }
 
+/* PMarkaDetayKurulum: ilerleme çubuğu, adımlar ve alt açıklama. */
+.progress {
+  display: block;
+  width: 100%;
+  height: calc(var(--bosluk-2) + var(--bosluk-0-5));
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--kose-tam);
+  appearance: none;
+  background: var(--zemin-ikincil);
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--zemin-ikincil);
+}
+
+.progress::-webkit-progress-value {
+  border-radius: var(--kose-tam);
+  background: var(--marka);
+}
+
+.progress::-moz-progress-bar {
+  border-radius: var(--kose-tam);
+  background: var(--marka);
+}
+
+.steps {
+  margin: var(--bosluk-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: var(--bosluk-4);
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--bosluk-2) + var(--bosluk-0-5)) 0;
+  border-top: 1px solid var(--cizgi);
+}
+
+.cardNote {
+  margin: calc(var(--bosluk-2) + var(--bosluk-0-5)) 0 calc(var(--bosluk-4) - var(--bosluk-6));
+  padding-top: calc(var(--bosluk-2) + var(--bosluk-0-5));
+  border-top: 1px solid var(--cizgi);
+  color: var(--metin-ikincil);
+  font-size: var(--yazi-kucuk-boyut);
+  line-height: var(--yazi-kucuk-satir);
+}
+
+/* PMarkaDetay "Zaman çizelgesi": gerçekleşen adım petrol noktalı ve kalın. */
+.timeline dt::before {
+  display: inline-block;
+  width: var(--bosluk-2);
+  height: var(--bosluk-2);
+  margin-right: calc(var(--bosluk-2) + var(--bosluk-0-5));
+  border-radius: var(--kose-tam);
+  background: var(--cizgi-guclu);
+  vertical-align: 1px;
+  content: '';
+}
+
+.timeline dd {
+  color: var(--metin-ikincil);
+  font-weight: 400;
+}
+
+.timeline .reached dt,
+.timeline .reached dd {
+  color: var(--metin);
+}
+
+.timeline .reached dt::before {
+  background: var(--marka);
+}
+
+.timeline .reached dd {
+  font-weight: 700;
+}
+
 .auditNote {
   display: flex;
   gap: var(--bosluk-3);
@@ -113,6 +193,10 @@
   color: var(--metin);
   font-size: var(--yazi-kucuk-boyut);
   line-height: var(--yazi-kucuk-satir);
+}
+
+.auditNote svg {
+  flex: none;
 }
 
 .auditNote p {

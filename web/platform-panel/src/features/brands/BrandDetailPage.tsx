@@ -1,25 +1,28 @@
 import { formatCount, formatDate } from '@omvila/ui-web/format';
 import { Bento, BentoBlock, Button, Skeleton, Tabs, Tooltip } from '@omvila/ui-web/panel';
-import { toBranchDate } from '@omvila/ui-web/time';
+import { branchToday, toBranchDate } from '@omvila/ui-web/time';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { ChevronLeft, Lock, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, Lock } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { AdminPermission } from '@/app/api';
 import { useApi } from '@/app/api-context';
+import { useClock } from '@/app/clock';
 import { platformTimeZone } from '@/app/config';
 import { useSession } from '@/app/session';
 import cardStyles from '@/shared/Card.module.css';
 import { Page } from '@/shared/Page';
 import { QueryState } from '@/shared/QueryState';
 import { brandQuery } from './api';
+import { AuditNote } from './AuditNote';
+import { OnboardingCard, TimelineCard } from './BrandProgressCards';
 import { BrandTabPanel } from './BrandTabs';
 import styles from './Brands.module.css';
 import { ChangePlanModal } from './ChangePlanModal';
 import { CreditTransactionsTable } from './CreditTransactionsTable';
 import { GrantCreditsModal } from './GrantCreditsModal';
-import { brandSubtitle, brandTabs, subscriptionLabels } from './labels';
+import { brandSubtitle, brandTabs, lastSignInText, subscriptionLabels } from './labels';
 import type { BrandDetail, BrandTab } from './labels';
 
 const localDate = (utc: string) => toBranchDate(new Date(utc), platformTimeZone);
@@ -144,6 +147,7 @@ function ManageButton({
 
 function Summary({ brand }: { brand: BrandDetail }) {
   const { can } = useSession();
+  const today = branchToday(useClock(), platformTimeZone);
   const { subscription, credits, appointmentsThisMonth } = brand;
   const editsLocked = !can('platform.brands.manage') || !can('platform.credits.grant');
   return (
@@ -168,9 +172,7 @@ function Summary({ brand }: { brand: BrandDetail }) {
         <BentoBlock
           label="Bu ay randevu"
           value={formatCount(appointmentsThisMonth.count)}
-          {...(appointmentsThisMonth.onlinePercent === null
-            ? {}
-            : { sub: `Online oranı %${String(Math.round(appointmentsThisMonth.onlinePercent))}` })}
+          {...appointmentsSub(brand)}
         />
         <BentoBlock
           tone={subscription.pendingNoticeId ? 'vurgu' : 'default'}
@@ -190,29 +192,34 @@ function Summary({ brand }: { brand: BrandDetail }) {
         />
       </Bento>
       <div className={cardStyles.grid}>
-        <section className={cardStyles.card} aria-labelledby="marka-bilgileri">
-          <h2 id="marka-bilgileri" className={cardStyles.cardTitle}>
-            Marka bilgileri
-          </h2>
-          <dl className={styles.facts}>
-            <Fact label="Sahip">{`${brand.owner.fullName} · ${brand.owner.phoneMasked}`}</Fact>
-            <Fact label="Rezervasyon bağlantısı">
-              {brand.bookingUrl.replace(/^https?:\/\//, '')}
-            </Fact>
-            <Fact label="Şubeler">
-              {brand.branches.length > 0 ? brand.branches.map((b) => b.name).join(', ') : '—'}
-            </Fact>
-            <Fact label="Personel">{`${formatCount(brand.activeStaffCount)} aktif`}</Fact>
-            <Fact label="Müşteri kaydı">{formatCount(brand.customerCount)}</Fact>
-            <Fact label="Google Takvim">
-              {brand.googleCalendarConnectedStaffCount > 0
-                ? `${formatCount(brand.googleCalendarConnectedStaffCount)} personelde bağlı (tek yönlü)`
-                : 'Bağlı değil'}
-            </Fact>
-            <Fact label="SMS gönderen adı">{smsSenderText(brand.smsSender)}</Fact>
-          </dl>
-        </section>
         <div className={styles.side}>
+          {brand.onboarding ? <OnboardingCard onboarding={brand.onboarding} /> : null}
+          <section className={cardStyles.card} aria-labelledby="marka-bilgileri">
+            <h2 id="marka-bilgileri" className={cardStyles.cardTitle}>
+              Marka bilgileri
+            </h2>
+            <dl className={styles.facts}>
+              <Fact label="Sahip">{`${brand.owner.fullName} · ${brand.owner.phoneMasked}`}</Fact>
+              <Fact label="Son giriş">{lastSignInText(brand.lastSignIn, today)}</Fact>
+              <Fact label="Rezervasyon bağlantısı">
+                {brand.bookingUrl.replace(/^https?:\/\//, '')}
+              </Fact>
+              <Fact label="Şubeler">
+                {brand.branches.length > 0 ? brand.branches.map((b) => b.name).join(', ') : '—'}
+              </Fact>
+              <Fact label="Personel">{`${formatCount(brand.activeStaffCount)} aktif`}</Fact>
+              <Fact label="Müşteri kaydı">{formatCount(brand.customerCount)}</Fact>
+              <Fact label="Google Takvim">
+                {brand.googleCalendarConnectedStaffCount > 0
+                  ? `${formatCount(brand.googleCalendarConnectedStaffCount)} personelde bağlı (tek yönlü)`
+                  : 'Bağlı değil'}
+              </Fact>
+              <Fact label="SMS gönderen adı">{smsSenderText(brand.smsSender)}</Fact>
+            </dl>
+          </section>
+        </div>
+        <div className={styles.side}>
+          {brand.timeline ? <TimelineCard timeline={brand.timeline} /> : null}
           <section
             className={`${cardStyles.card ?? ''} ${cardStyles.flush ?? ''}`}
             aria-labelledby="kontor-hareketleri"
@@ -225,16 +232,12 @@ function Summary({ brand }: { brand: BrandDetail }) {
             </div>
             <CreditTransactionsTable rows={brand.recentCreditTransactions} />
           </section>
-          <aside className={styles.auditNote}>
-            <ShieldCheck size={16} aria-hidden="true" />
-            <p>
-              <strong>Bu görüntüleme denetim kaydına yazıldı.</strong>
-              {editsLocked
-                ? 'Rolünüz görüntüler; kontör, plan ve durum değişiklikleri yönetici yetkisi ister. '
-                : ''}
-              Müşteri telefonları maskelenir.
-            </p>
-          </aside>
+          <AuditNote>
+            {editsLocked
+              ? 'Rolünüz görüntüler; kontör, plan ve durum değişiklikleri yönetici yetkisi ister. '
+              : ''}
+            Müşteri telefonları maskelenir.
+          </AuditNote>
         </div>
       </div>
     </div>
@@ -248,6 +251,15 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
       <dd>{children}</dd>
     </div>
   );
+}
+
+/** Hiç randevu almamış markada "Henüz randevu yok"; yalnız bu ay randevusuzsa alt satır yok. */
+function appointmentsSub({ appointmentsThisMonth, timeline }: BrandDetail): { sub?: string } {
+  if (appointmentsThisMonth.onlinePercent !== null) {
+    return { sub: `Online oranı %${String(Math.round(appointmentsThisMonth.onlinePercent))}` };
+  }
+
+  return timeline?.firstAppointmentUtc === null ? { sub: 'Henüz randevu yok' } : {};
 }
 
 function subscriptionSub(subscription: BrandDetail['subscription']): string {

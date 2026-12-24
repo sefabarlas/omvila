@@ -1,26 +1,27 @@
 import type { components } from '@omvila/api-client-ts';
-import { formatCount, formatDate, formatMoney, formatTime } from '@omvila/ui-web/format';
-import { Badge, Button, DataTable, EmptyState, Skeleton } from '@omvila/ui-web/panel';
+import { formatCount, formatDate, formatMoney } from '@omvila/ui-web/format';
+import { Badge, DataTable, EmptyState } from '@omvila/ui-web/panel';
 import type { BadgeTone } from '@omvila/ui-web/panel';
 import { addDays, branchToday, localDateTimeToUtc, toBranchDate } from '@omvila/ui-web/time';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { FileText, History, Landmark } from 'lucide-react';
 import { useMemo } from 'react';
-import type { ReactNode } from 'react';
 import type { Api } from '@/app/api';
 import { useApi } from '@/app/api-context';
 import { useClock } from '@/app/clock';
 import { platformTimeZone } from '@/app/config';
 import { auditActionLabel, auditActorLabel, auditDetail } from '@/features/audit/labels';
-import { QueryState } from '@/shared/QueryState';
 import {
   brandAuditQuery,
   creditTransactionsQuery,
   invoicesQuery,
   paymentNoticesQuery,
 } from './api';
+import { BrandActivityTab } from './BrandActivityTab';
 import { CreditTransactionsTable } from './CreditTransactionsTable';
+import { shortDateTime } from './labels';
 import type { BrandTab } from './labels';
+import { PagedTab } from './PagedTab';
 
 type Schemas = components['schemas'];
 type Invoice = Schemas['SubscriptionInvoice'];
@@ -44,6 +45,8 @@ export function BrandTabPanel({
   tab: Exclude<BrandTab, 'ozet'>;
 }) {
   switch (tab) {
+    case 'etkinlik':
+      return <BrandActivityTab brandId={brandId} />;
     case 'fatura':
       return <InvoicesTab brandId={brandId} />;
     case 'kontor':
@@ -53,49 +56,6 @@ export function BrandTabPanel({
     case 'denetim':
       return <AuditTab brandId={brandId} />;
   }
-}
-
-interface Paged<T> {
-  data: { pages: { items: T[] }[] } | undefined;
-  error: unknown;
-  isPending: boolean;
-  hasNextPage: boolean;
-  isFetchingNextPage: boolean;
-  fetchNextPage: () => Promise<unknown>;
-  refetch: () => Promise<unknown>;
-}
-
-/** İmleçli sekme: yükleniyor, hata, boş ve "Daha fazla göster". */
-function PagedTab<T>({
-  query,
-  children,
-}: {
-  query: Paged<T>;
-  children: (rows: T[], footer: ReactNode) => ReactNode;
-}) {
-  const rows = query.data?.pages.flatMap((page) => page.items);
-  return (
-    <QueryState
-      query={{ ...query, data: rows }}
-      loading={<Skeleton variant="block" height="calc(var(--bosluk-12) * 3)" />}
-    >
-      {(items) =>
-        children(
-          items,
-          query.hasNextPage ? (
-            <Button
-              size="sm"
-              loading={query.isFetchingNextPage}
-              loadingLabel="Yükleniyor…"
-              onClick={() => void query.fetchNextPage()}
-            >
-              Daha fazla göster
-            </Button>
-          ) : null,
-        )
-      }
-    </QueryState>
-  );
 }
 
 const invoiceStatus: Record<Invoice['status'], { label: string; tone: BadgeTone }> = {
@@ -254,8 +214,7 @@ function AuditTab({ brandId }: { brandId: string }) {
             {
               key: 'time',
               label: 'Zaman',
-              render: (entry) =>
-                `${localDate(entry.occurredUtc)} ${formatTime(entry.occurredUtc, platformTimeZone)}`,
+              render: (entry) => shortDateTime(entry.occurredUtc),
             },
             { key: 'actor', label: 'Kim', render: (entry) => auditActorLabel(entry.actor) },
             { key: 'action', label: 'İşlem', render: auditActionLabel },
