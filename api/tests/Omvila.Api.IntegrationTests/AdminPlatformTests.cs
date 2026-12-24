@@ -658,6 +658,89 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<long>($"{Views} AND brand_id = '{_defneBrand}' AND actor_type = 'PlatformUser'")).ShouldBe(1);
     }
 
+    // ───────── Dilim 12: dikkat işaretleri ve süzgeci (KK7, KK8; T-185) ─────────
+
+    [Fact]
+    public async Task D12Criterion7_DetailAndListReturnSameSigns_AndSuspendedBrandHasNone()
+    {
+        // 25 Kasım'da: kayıt 25 Ekim, son oturum 15 Kasım; hizmet ve çalışma saati var.
+        var (service, staff, branch) = await SetUpBookableBrandAsync();
+        await SeedAppointmentsAsync(await BookAsync(service, staff, branch, "2026-11-27T09:00:00Z"), 20, "2026-11-10T09:00:00Z");
+        for (var i = 0; i < 5; i++)
+        {
+            await SeedMessageAsync(_defneBrand, "Failed", "mutlucell_failed", "2026-11-22T09:00:00Z");
+            await SeedMessageAsync(_defneBrand, "Sent", null, "2026-11-22T09:00:00Z");
+            await SeedMessageAsync(_defneBrand, "Skipped", "insufficient_credits", "2026-11-22T09:00:00Z");
+            await SeedMessageAsync(_defneBrand, "Failed", "mutlucell_failed", "2026-11-10T09:00:00Z");
+        }
+
+        await SetSubscriptionAsync(_defneBrand, "trial_ends_on = '2026-11-27'");
+        await AgeBrandAsync(_defneBrand, "2026-10-25T09:00:00Z", "2026-11-15T09:00:00Z");
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        string[] expected =
+        [
+            """{"reason":"TrialEnding","days":2,"hasAppointments":true}""",
+            """{"reason":"Inactive","days":10}""",
+            """{"reason":"AppointmentDrop","recentAppointmentCount":0,"weeklyAppointmentAverage":5}""",
+            """{"reason":"MessagesFailing","failedMessageCount":5,"attemptedMessageCount":10}""",
+        ];
+        Signs((await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body).ShouldBe(expected);
+        var items = (await _api.GetAsync("/api/v1/admin/brands", support)).Body.GetProperty("items");
+        Signs(items[1]).ShouldBe(expected);
+        Signs(items[0]).ShouldBeEmpty("yeni kaydolan markanın işareti yoktur; başka markanın kaydı karışmaz");
+
+        await _api.ScalarAsync<int>($"UPDATE tenancy.brands SET status = 'Suspended' WHERE id = '{_defneBrand}' RETURNING 1");
+        Signs((await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body).ShouldBeEmpty();
+        Names((await _api.GetAsync("/api/v1/admin/brands?filter=NeedsAttention", support)).Body).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task D12Criterion7_BrandWithoutSetupIsStalled_AndUnusedTrialSaysSo()
+    {
+        await SetSubscriptionAsync(_kaanBrand, "trial_ends_on = '2026-11-25'");
+        await AgeBrandAsync(_kaanBrand, "2026-10-01T09:00:00Z", "2026-10-20T09:00:00Z");
+        await AgeBrandAsync(_defneBrand, "2026-11-22T21:00:00Z", "2026-11-25T08:00:00Z");
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        Signs((await _api.GetAsync($"/api/v1/admin/brands/{_kaanBrand}", support)).Body).ShouldBe(
+        [
+            """{"reason":"TrialEnding","days":0,"hasAppointments":false}""",
+            """{"reason":"StalledOnboarding","days":55,"missingSteps":["WorkingHours","Services"]}""",
+            """{"reason":"Inactive"}""",
+        ]);
+
+        // İstanbul'da 23 Kasım 00:00: iki takvim günü. Bir saniye öncesi 22 Kasım'dır, üç gün eder.
+        Signs((await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body).ShouldBeEmpty();
+        await AgeBrandAsync(_defneBrand, "2026-11-22T20:59:59Z", "2026-11-25T08:00:00Z");
+        Signs((await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}", support)).Body)
+            .ShouldBe(["""{"reason":"StalledOnboarding","days":3,"missingSteps":["WorkingHours","Services"]}"""]);
+    }
+
+    [Fact]
+    public async Task D12Criterion8_NeedsAttentionFilter_WorksWithSearchAndCursor()
+    {
+        var salonToken = await _api.SignupAsync("+905324187707", "Salon Moda");
+        salonToken.ShouldNotBeNullOrEmpty();
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+        Names((await _api.GetAsync("/api/v1/admin/brands?filter=NeedsAttention", support)).Body).ShouldBeEmpty();
+
+        await SetSubscriptionAsync(_defneBrand, "status = 'PastDue', past_due_since = '2026-11-19'");
+        await _api.ScalarAsync<int>("UPDATE platform.subscriptions SET trial_ends_on = '2026-11-27' WHERE brand_id = (SELECT id FROM tenancy.brands WHERE name = 'Salon Moda') RETURNING 1");
+
+        var first = await _api.GetAsync("/api/v1/admin/brands?filter=NeedsAttention&limit=1", support);
+        Names(first.Body).ShouldBe(["Kuaför Defne"]);
+        Signs(first.Body.GetProperty("items")[0]).ShouldBe(["""{"reason":"PastDue","days":6}"""]);
+        first.Body.GetProperty("counts").GetProperty("trialing").GetInt32().ShouldBe(2, "sayılar süzgeçten bağımsızdır");
+        var cursor = Uri.EscapeDataString(first.Body.GetProperty("nextCursor").GetString()!);
+        var second = await _api.GetAsync($"/api/v1/admin/brands?filter=NeedsAttention&limit=1&cursor={cursor}", support);
+        Names(second.Body).ShouldBe(["Salon Moda"]);
+        second.Body.GetProperty("nextCursor").ValueKind.ShouldBe(JsonValueKind.Null);
+
+        Names((await _api.GetAsync("/api/v1/admin/brands?filter=NeedsAttention&q=salon", support)).Body).ShouldBe(["Salon Moda"]);
+        Names((await _api.GetAsync("/api/v1/admin/brands?filter=NeedsAttention&q=berber", support)).Body).ShouldBeEmpty("işareti olmayan marka aramada da çıkmaz");
+    }
+
     // ───────── Markalar (filtreler) ve Genel bakış ─────────
 
     [Fact]
@@ -814,6 +897,24 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         UPDATE scheduling.appointments SET start_utc = '{startUtc}', end_utc = '{startUtc}'::timestamptz + interval '45 minutes', {assignment}
         WHERE id = '{appointmentId}' RETURNING 1
         """);
+
+    // Var olan randevunun verilen ana taşınmış kopyaları (çakışma denetimine girmesin diye kalemsiz).
+    private Task<int> SeedAppointmentsAsync(string appointmentId, int count, string startUtc) => _api.ScalarAsync<int>($"""
+        INSERT INTO scheduling.appointments
+        SELECT (jsonb_populate_record(a, jsonb_build_object('id', gen_random_uuid(), 'start_utc', '{startUtc}'::timestamptz, 'end_utc', '{startUtc}'::timestamptz + interval '45 minutes'))).*
+        FROM scheduling.appointments a, generate_series(1, {count}) WHERE a.id = '{appointmentId}';
+        SELECT 1
+        """);
+
+    // Markanın kayıt ve son oturum anını geçmişe alır.
+    private Task<int> AgeBrandAsync(string brandId, string signedUpUtc, string lastActiveUtc) => _api.ScalarAsync<int>($"""
+        UPDATE identity.refresh_tokens SET created_utc = '{lastActiveUtc}'
+        WHERE membership_id IN (SELECT id FROM identity.user_memberships WHERE brand_id = '{brandId}');
+        UPDATE tenancy.brands SET created_utc = '{signedUpUtc}' WHERE id = '{brandId}' RETURNING 1
+        """);
+
+    private static List<string> Signs(JsonElement brand) =>
+        [.. brand.GetProperty("attention").EnumerateArray().Select(a => a.GetRawText())];
 
     private Task<int> SeedPaymentAsync(string brandId, bool isDeposit, string method, string paidUtc) => _api.ScalarAsync<int>($"""
         INSERT INTO sales.payments (id, brand_id, branch_id, method, amount_minor, currency_code, is_deposit, status, refunded_amount_minor, paid_utc)

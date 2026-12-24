@@ -33,6 +33,7 @@ internal sealed class AdminBrandReader(
     IBrandOwnerDirectory owners,
     IBrandSignInDirectory signIns,
     IPendingApprovalCounts approvals,
+    AdminBrandAttentionReader attention,
     Integrations.Contracts.IPlatformCalendarLinks calendars,
     IClock clock,
     IOptions<PlatformOptions> options)
@@ -43,11 +44,11 @@ internal sealed class AdminBrandReader(
     // Kural: sözleşme adminGetOverview ve T-116 (7) — gösterim pencereleri (ayar değil, ekran tanımı).
     private const int EndingThisWeekDays = 7;
     private const int ReadOnlySoonDays = 2;
-    private const int AttentionTrialDays = 3;
     private const int AttentionLimit = 10;
     private const int FunnelWindowDays = 30;
     private const int RecentCreditDays = 30;
     private const int RecentCreditLimit = 10;
+    private const string NeedsAttentionFilter = "NeedsAttention";
     private const string CreditTransactionEntity = "CreditTransaction";
 
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
@@ -120,17 +121,7 @@ internal sealed class AdminBrandReader(
 
         var facts = await LoadAsync(null, ct);
         var counts = new AdminBrandPage.BrandCounts(facts.Count(IsActiveBrand), facts.Count(f => f.Subscription.Status == SubscriptionStatus.Trialing));
-        var rows = facts.Where(predicate!);
-        if (!string.IsNullOrEmpty(search))
-        {
-            var ownerPhones = await owners.GetOwnersAsync(null, ct);
-            var digits = search.Length == 4 && search.All(char.IsAsciiDigit);
-            rows = rows.Where(f =>
-                Turkish.CompareInfo.IndexOf(f.Brand.Name, search, CompareOptions.IgnoreCase) >= 0
-                || f.Brand.Slug.Contains(search, StringComparison.OrdinalIgnoreCase)
-                || (digits && ownerPhones.TryGetValue(f.Brand.Id, out var owner) && owner.PhoneE164.EndsWith(search, StringComparison.Ordinal)));
-        }
-
+        var rows = await SearchAsync(facts.Where(predicate!), search, ct);
         var ordered = rows.OrderBy(f => f.Brand.Name, NameOrder).ThenBy(f => f.Brand.Id).ToList();
         if (after is { } a)
         {
@@ -138,9 +129,33 @@ internal sealed class AdminBrandReader(
         }
 
         var take = limit ?? DefaultLimit;
+        IReadOnlyDictionary<Guid, IReadOnlyList<AdminBrandAttention>>? signs = null;
+        if (string.Equals(filter, NeedsAttentionFilter, StringComparison.Ordinal))
+        {
+            signs = await attention.GetAsync(ordered, ct);
+            ordered = [.. ordered.Where(f => signs.ContainsKey(f.Brand.Id))];
+        }
+
         var page = ordered.Take(take).ToList();
+        signs ??= await attention.GetAsync(page, ct);
         var next = ordered.Count > take ? EncodeNameCursor(page[^1].Brand.Name, page[^1].Brand.Id) : null;
-        return new AdminBrandPage(counts, [.. page.Select(ListItem)], next);
+        return new AdminBrandPage(counts, [.. page.Select(f => ListItem(f, signs.GetValueOrDefault(f.Brand.Id) ?? []))], next);
+    }
+
+    // Marka adı, bağlantı adı veya sahip telefonunun son 4 hanesi (sözleşme adminListBrands q).
+    private async Task<IEnumerable<AdminBrandFacts>> SearchAsync(IEnumerable<AdminBrandFacts> rows, string? search, CancellationToken ct)
+    {
+        if (string.IsNullOrEmpty(search))
+        {
+            return rows;
+        }
+
+        var ownerPhones = await owners.GetOwnersAsync(null, ct);
+        var digits = search.Length == 4 && search.All(char.IsAsciiDigit);
+        return rows.Where(f =>
+            Turkish.CompareInfo.IndexOf(f.Brand.Name, search, CompareOptions.IgnoreCase) >= 0
+            || f.Brand.Slug.Contains(search, StringComparison.OrdinalIgnoreCase)
+            || (digits && ownerPhones.TryGetValue(f.Brand.Id, out var owner) && owner.PhoneE164.EndsWith(search, StringComparison.Ordinal)));
     }
 
     /// <summary>Marka detayı ve sürümü (marka + abonelik satırı); marka veya abonelik yoksa null.</summary>
@@ -202,6 +217,7 @@ internal sealed class AdminBrandReader(
             OnboardingCard(await brands.GetOnboardingAsync(brandId, ct)),
             await TimelineAsync(profile.Brand, ct),
             await LastSignInAsync(brandId, ct),
+            (await attention.GetAsync([facts], ct)).GetValueOrDefault(brandId) ?? [],
             ETagVersion.Format(version));
         return (detail, version);
     }
@@ -245,7 +261,7 @@ internal sealed class AdminBrandReader(
         new(entry.Id, entry.OccurredUtc, entry.Type, entry.Credits, entry.BalanceAfter, reason);
 
     /// <summary>Marka satırı + abonelik + plan + kontör + bu ay randevu; aboneliği olmayan marka (olmamalı) dışarıda kalır.</summary>
-    private async Task<List<BrandFacts>> LoadAsync(IReadOnlyList<PlatformBrandRow>? only, CancellationToken ct)
+    private async Task<List<AdminBrandFacts>> LoadAsync(IReadOnlyList<PlatformBrandRow>? only, CancellationToken ct)
     {
         var rows = only ?? await brands.ListAsync(ct);
         var ids = rows.Select(r => r.Id).ToList();
@@ -260,7 +276,7 @@ internal sealed class AdminBrandReader(
         var monthEnd = MonthStart(today.PlusMonths(1));
         var months = await appointments.CountAsync(monthStart, monthEnd, only is null ? null : ids, ct);
         var grace = options.Value.PastDueGraceDays;
-        var result = new List<BrandFacts>(rows.Count);
+        var result = new List<AdminBrandFacts>(rows.Count);
         foreach (var row in rows)
         {
             if (!subscriptions.TryGetValue(row.Id, out var sub))
@@ -276,7 +292,7 @@ internal sealed class AdminBrandReader(
                 ? Math.Max(0, Period.Between(since, today, PeriodUnits.Days).Days)
                 : null;
             LocalDate? readOnlyOn = s.Status == SubscriptionStatus.PastDue && s.PastDueSince is { } from ? from.PlusDays(grace) : null;
-            result.Add(new BrandFacts(
+            result.Add(new AdminBrandFacts(
                 row, s, sub.Plan, balances.GetValueOrDefault(row.Id), months.GetValueOrDefault(row.Id) ?? new PlatformAppointmentCount(0, 0),
                 trialLeft, pastDueDays, readOnlyOn));
         }
@@ -305,20 +321,20 @@ internal sealed class AdminBrandReader(
             .SqlQuery<long>($"""SELECT xmin::text::bigint AS "Value" FROM platform.subscriptions WHERE brand_id = {brandId}""")
             .SingleAsync(ct);
 
-    private static List<AdminOverview.AttentionBrand> Attention(List<BrandFacts> facts)
+    private static List<AdminOverview.AttentionBrand> Attention(List<AdminBrandFacts> facts)
     {
-        var candidates = new List<(int Rank, int Key, BrandFacts Facts, string Reason)>();
-        foreach (var f in facts.Where(f => string.Equals(f.Brand.Status, "Active", StringComparison.Ordinal) || string.Equals(f.Brand.Status, "Onboarding", StringComparison.Ordinal)))
+        var candidates = new List<(int Rank, int Key, AdminBrandFacts Facts, string Reason)>();
+        foreach (var f in facts.Where(f => AdminBrandAttentionRules.IsWatched(f.Brand.Status)))
         {
             if (f.PastDueDays is { } days)
             {
                 candidates.Add((0, -days, f, "PastDue"));
             }
-            else if (f.TrialDaysLeft is { } left && left <= AttentionTrialDays)
+            else if (f.TrialDaysLeft is { } left && AdminBrandAttentionRules.IsTrialEnding(left))
             {
                 candidates.Add((1, left, f, "TrialEnding"));
             }
-            else if (f.CreditBalance <= 0 && LiveStatuses.Contains(f.Subscription.Status))
+            else if (AdminBrandAttentionRules.AreCreditsDepleted(f.CreditBalance, f.Subscription.Status))
             {
                 candidates.Add((2, 0, f, "CreditsDepleted"));
             }
@@ -332,26 +348,27 @@ internal sealed class AdminBrandReader(
                 c.Facts.PastDueDays, c.Facts.TrialDaysLeft, c.Facts.Brand.BranchCount, c.Facts.Month.Total))];
     }
 
-    // Kural: sözleşme adminListBrands filter — Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık (etkin IBAN hesabı).
-    private static Func<BrandFacts, bool>? FilterPredicate(string? filter) => (filter ?? "All") switch
+    // Kural: sözleşme adminListBrands filter — Tümü, Denemede, Ödeme gecikti, Salt okunur, Kapora açık (etkin IBAN hesabı), Dikkat isteyen.
+    private static Func<AdminBrandFacts, bool>? FilterPredicate(string? filter) => (filter ?? "All") switch
     {
         "All" => _ => true,
         "Trialing" => f => f.Subscription.Status == SubscriptionStatus.Trialing,
         "PastDue" => f => f.Subscription.Status == SubscriptionStatus.PastDue,
         "ReadOnly" => f => f.Subscription.Status == SubscriptionStatus.ReadOnly,
         "DepositEnabled" => f => f.Brand.DepositEnabled,
+        NeedsAttentionFilter => _ => true, // işaretler ListAsync'te okunur
         _ => null,
     };
 
-    private static AdminBrandPage.Item ListItem(BrandFacts f) => new(
+    private static AdminBrandPage.Item ListItem(AdminBrandFacts f, IReadOnlyList<AdminBrandAttention> signs) => new(
         f.Brand.Id, f.Brand.Name, f.Brand.IndustryCode, f.Brand.City, f.Brand.Status, f.Plan.Code, f.Plan.Name, f.Subscription.Status.ToString(),
-        f.TrialDaysLeft, f.PastDueDays, f.Brand.BranchCount, f.Month.Total, Math.Max(0, f.CreditBalance), f.Brand.DepositEnabled);
+        f.TrialDaysLeft, f.PastDueDays, f.Brand.BranchCount, f.Month.Total, Math.Max(0, f.CreditBalance), f.Brand.DepositEnabled, signs);
 
     // Kural: sözleşme adminGetOverview — aktif marka = Brand Active ve abonelik Trialing, Active veya PastDue.
-    private static bool IsActiveBrand(BrandFacts f) =>
+    private static bool IsActiveBrand(AdminBrandFacts f) =>
         string.Equals(f.Brand.Status, "Active", StringComparison.Ordinal) && LiveStatuses.Contains(f.Subscription.Status);
 
-    private static int Compare(BrandFacts f, (string Name, Guid Id) after)
+    private static int Compare(AdminBrandFacts f, (string Name, Guid Id) after)
     {
         var byName = NameOrder.Compare(f.Brand.Name, after.Name);
         return byName != 0 ? byName : f.Brand.Id.CompareTo(after.Id);
@@ -423,16 +440,6 @@ internal sealed class AdminBrandReader(
 
         return false;
     }
-
-    private sealed record BrandFacts(
-        PlatformBrandRow Brand,
-        Subscription Subscription,
-        Plan Plan,
-        int CreditBalance,
-        PlatformAppointmentCount Month,
-        int? TrialDaysLeft,
-        int? PastDueDays,
-        LocalDate? ReadOnlyOn);
 
     private static AdminBrandDetail.AppointmentsCard MonthCard(PlatformAppointmentCount month) => new(
         month.Total,

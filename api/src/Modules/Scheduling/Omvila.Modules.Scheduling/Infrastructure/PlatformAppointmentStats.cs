@@ -38,6 +38,17 @@ internal sealed class PlatformAppointmentStats(SchedulingDbContext db, ITenantCo
             .ToHashSet();
     }
 
+    public async Task<IReadOnlySet<Guid>> GetBrandsWithAppointmentAsync(IReadOnlyCollection<Guid> brandIds, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        return (await db.Appointments.AsNoTracking()
+                .Where(a => brandIds.Contains(a.BrandId) && a.Status != AppointmentStatus.Draft)
+                .Select(a => a.BrandId)
+                .Distinct()
+                .ToListAsync(ct))
+            .ToHashSet();
+    }
+
     public async Task<PlatformFirstAppointments> GetFirstAppointmentsAsync(Guid brandId, CancellationToken ct)
     {
         RequirePlatformScope();

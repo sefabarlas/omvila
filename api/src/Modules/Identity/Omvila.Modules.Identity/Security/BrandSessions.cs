@@ -16,10 +16,7 @@ internal sealed class BrandSessions(IdentityDbContext db, ITenantContext tenant,
 {
     public async Task<IReadOnlyList<BrandSessionInfo>> ListAsync(Guid brandId, Instant activeSinceUtc, Guid? before, int limit, CancellationToken ct)
     {
-        if (!tenant.Scope.IsPlatform)
-        {
-            throw new DomainException("Platform okuma servisi yalnız platform bağlamında çağrılır (ADR-0006).");
-        }
+        RequirePlatformScope();
 
         var rows = await db.Database.SqlQuery<SessionRow>($"""
             SELECT t.family_id, u.full_name, m.role, bool_or(t.client_type = 'Mobile') AS is_mobile,
@@ -37,6 +34,24 @@ internal sealed class BrandSessions(IdentityDbContext db, ITenantContext tenant,
         return [.. rows.Select(r => new BrandSessionInfo(
             r.FamilyId, r.FullName ?? string.Empty, r.Role, r.IsMobile, SignedInAt(r.FamilyId), r.LastActiveUtc,
             r.RevokedUtc ?? (r.ExpiresUtc <= now ? r.ExpiresUtc : null)))];
+    }
+
+    public async Task<IReadOnlyDictionary<Guid, Instant>> GetLastActivityAsync(IReadOnlyCollection<Guid> brandIds, CancellationToken ct)
+    {
+        RequirePlatformScope();
+        return await (from m in db.Memberships.AsNoTracking()
+                      join t in db.RefreshTokens.AsNoTracking() on m.Id equals t.MembershipId
+                      where brandIds.Contains(m.BrandId) && t.Audience == RefreshToken.ManageAudience
+                      group t.CreatedUtc by m.BrandId into g
+                      select new { BrandId = g.Key, Last = g.Max() }).ToDictionaryAsync(g => g.BrandId, g => g.Last, ct);
+    }
+
+    private void RequirePlatformScope()
+    {
+        if (!tenant.Scope.IsPlatform)
+        {
+            throw new DomainException("Platform okuma servisi yalnız platform bağlamında çağrılır (ADR-0006).");
+        }
     }
 
     // UUID v7: ilk 48 bit Unix milisaniyesidir (UuidV7IdGenerator).

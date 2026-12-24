@@ -189,6 +189,11 @@ public sealed class PostgresFixture : IAsyncLifetime
         ["Platform:StalledOnboardingDays"] = "3",
         ["Platform:StalledOnboardingDigestHour"] = "9",
         ["Platform:QueueStalledOnboardingDigestIntervalMinutes"] = "60",
+        ["Platform:BrandAttention:InactiveDays"] = "7",
+        ["Platform:BrandAttention:AppointmentDropPercent"] = "50",
+        ["Platform:BrandAttention:AppointmentDropMinWeekly"] = "5",
+        ["Platform:BrandAttention:FailedMessageMinCount"] = "5",
+        ["Platform:BrandAttention:FailedMessagePercent"] = "10",
         ["Platform:BankImportMaxBytes"] = "65536",
         ["Platform:LaunchNotificationMaxPerIpPerHour"] = "10",
         // Testler tek IP'den hızlı istek atar; sınırın kendisi PublicRateLimitTests'te dar değerle denenir.
