@@ -421,6 +421,8 @@ Proje: `web/tanitim` · Klasör: `design/ekranlar/tanitim-sitesi/`
 |---|---|---|---|---|
 | [Main](ekranlar/tanitim-sitesi/Main.png) | Ana sayfa (masaüstü) | 6 | — | ✓ |
 | [MainMobil](ekranlar/tanitim-sitesi/MainMobil.png) | Ana sayfa (mobil) | 6 | — | ✓ |
+| [MainKampanya](ekranlar/tanitim-sitesi/MainKampanya.png) | Ana sayfa: deneme kampanyası sürerken (masaüstü) | T-188 | publicGetTrialOffer | ✓ |
+| [MainKampanyaMobil](ekranlar/tanitim-sitesi/MainKampanyaMobil.png) | Ana sayfa: deneme kampanyası sürerken (mobil) | T-188 | publicGetTrialOffer | ✓ |
 | [Fiyatlar](ekranlar/tanitim-sitesi/Fiyatlar.png) | Fiyatlar (masaüstü) | 6 | — | ✓ |
 | [FiyatlarMobil](ekranlar/tanitim-sitesi/FiyatlarMobil.png) | Fiyatlar (mobil) | 6 | — | ✓ |
 | [TemaMenu](ekranlar/tanitim-sitesi/TemaMenu.png) | Tema menüsü açık | 6 | — | ✓ |
