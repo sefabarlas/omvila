@@ -10,6 +10,7 @@ export type AuditEntry = components['schemas']['AuditLogEntry'];
 
 const sectionLabels: Record<string, string> = {
   Summary: 'Özet',
+  Sessions: 'Etkinlik',
   Invoices: 'Abonelik ve fatura',
   Credits: 'Kontör',
   Payments: 'Ödemeler',

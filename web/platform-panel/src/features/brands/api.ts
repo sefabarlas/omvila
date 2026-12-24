@@ -49,6 +49,26 @@ export function brandQuery(api: Api, brandId: string) {
 
 const tabPage = { limit: pageSize };
 
+/** Etkinlik (adminListBrandSessions): son 30 günün girişleri ve uygulama cihazları. */
+export function sessionsQuery(api: Api, brandId: string) {
+  return infiniteQueryOptions({
+    queryKey: queryKeys.brandTab(brandId, 'etkinlik'),
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET('/api/v1/admin/brands/{brandId}/sessions', {
+          params: {
+            path: { brandId },
+            query: { ...tabPage, ...(pageParam ? { cursor: pageParam } : {}) },
+          },
+        }),
+      ),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+  });
+}
+
 export function invoicesQuery(api: Api, brandId: string) {
   return infiniteQueryOptions({
     queryKey: queryKeys.brandTab(brandId, 'fatura'),
