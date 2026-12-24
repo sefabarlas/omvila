@@ -228,6 +228,7 @@ const _$ErrorCodeEnumMap = {
   ErrorCode.paymentNoticeAlreadyPending: 'payment_notice_already_pending',
   ErrorCode.bankTransactionAlreadyMatched: 'bank_transaction_already_matched',
   ErrorCode.bankTransactionDuplicate: 'bank_transaction_duplicate',
+  ErrorCode.trialCampaignOverlap: 'trial_campaign_overlap',
   ErrorCode.lastOwnerRequired: 'last_owner_required',
   ErrorCode.planLimitExceeded: 'plan_limit_exceeded',
   ErrorCode.noEligibleAppointment: 'no_eligible_appointment',

@@ -216,6 +216,9 @@ Yüzde kapora kuruşa yukarı yuvarlanmaz, **liraya** yuvarlanır (en yakın tam
 | `ArchiveNoticeDays` | 7 | owner.subscription_archive_soon e-postası iptal edilen hesabın arşivinden bu kadar gün önce, bir kez (T-143) | |
 | `VatRate` | 20 | Fatura KDV oranı, yüzde (`Platform:VatRatePercent`; ürün sahibi kararı 2026-12-02, S-14); tanımlı değilse fatura vergisi 0 yazılır (T-118) | ✔ |
 | `TrialCredits` | 200 | Deneme hediyesi SMS (`Platform:TrialCredits`; ürün sahibi kararı 2026-12-02, S-14) | ✔ |
+| `TrialCampaignMaxDays` | 90 | Deneme kampanyasında en uzun süre; en kısası `TrialDays` (`Platform:TrialCampaignMaxDays`, T-188) | |
+| `TrialCampaignMaxCredits` | 5000 | Deneme kampanyasında en çok hediye SMS; en azı `TrialCredits` (`Platform:TrialCampaignMaxCredits`, T-188) | |
+| `TrialOfferCacheSeconds` | 60 | `publicGetTrialOffer` yanıtı bu kadar önbelleklenir (`Platform:TrialOfferCacheSeconds`, T-188) | |
 | `OpsAlertEmail` | boş | OMVILA ekibinin işletim alarmı adresi (`Platform:OpsAlertEmail`; ortamdan, depoda adres yok). Boşsa alarm yalnız günlükte. OTP SMS bütçesi alarmı (T-167) ve ekip bildirimleri (T-180) buraya gider | |
 | `AdminPanelBaseUrl` | `https://admin.omvila.com.tr/` | Ekip e-postalarındaki platform paneli bağlantılarının kökü (`Platform:AdminPanelBaseUrl`; test ortamında `https://admin.test.omvila.com.tr/`). Boşsa e-postada buton yazılmaz. T-180 | |
 | `StalledOnboardingDays` | 3 | Kaydının üzerinden bu kadar gün geçip hizmet veya çalışma saati eksik marka, o günün ekip e-postasında (`ops.stalled_onboarding`) bir kez listelenir (`Platform:StalledOnboardingDays`). T-180 | |

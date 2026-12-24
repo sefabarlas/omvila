@@ -46,6 +46,7 @@ import 'package:omvila_api/src/api/public_booking_api.dart';
 import 'package:omvila_api/src/api/public_data_export_api.dart';
 import 'package:omvila_api/src/api/public_launch_api.dart';
 import 'package:omvila_api/src/api/public_review_api.dart';
+import 'package:omvila_api/src/api/public_trial_api.dart';
 import 'package:omvila_api/src/api/public_waitlist_api.dart';
 import 'package:omvila_api/src/api/webhooks_api.dart';
 
@@ -372,6 +373,12 @@ class OmvilaApi {
   /// by doing that all interceptors will not be executed
   PublicReviewApi getPublicReviewApi() {
     return PublicReviewApi(dio);
+  }
+
+  /// Get PublicTrialApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  PublicTrialApi getPublicTrialApi() {
+    return PublicTrialApi(dio);
   }
 
   /// Get PublicWaitlistApi instance, base route and serializer can be overridden by a given but be careful,

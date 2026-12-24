@@ -40,6 +40,7 @@ lib/src/api/public_booking_api.dart
 lib/src/api/public_data_export_api.dart
 lib/src/api/public_launch_api.dart
 lib/src/api/public_review_api.dart
+lib/src/api/public_trial_api.dart
 lib/src/api/public_waitlist_api.dart
 lib/src/api/webhooks_api.dart
 lib/src/auth/api_key_auth.dart
@@ -123,6 +124,9 @@ lib/src/model/admin_subscription_list_item.dart
 lib/src/model/admin_subscription_list_item_next_step.dart
 lib/src/model/admin_subscription_page.dart
 lib/src/model/admin_subscription_page_counts.dart
+lib/src/model/admin_trial_campaign.dart
+lib/src/model/admin_trial_campaign_input.dart
+lib/src/model/admin_trial_campaign_list.dart
 lib/src/model/admin_undelivered_message_group.dart
 lib/src/model/admin_undelivered_message_reason.dart
 lib/src/model/app_version_policy.dart
@@ -441,6 +445,8 @@ lib/src/model/public_review_invite_brand.dart
 lib/src/model/public_review_invite_review.dart
 lib/src/model/public_review_invite_staff.dart
 lib/src/model/public_search_reschedule_slots_request.dart
+lib/src/model/public_trial_campaign.dart
+lib/src/model/public_trial_offer.dart
 lib/src/model/public_waitlist_entry.dart
 lib/src/model/public_waitlist_join.dart
 lib/src/model/public_waitlist_offer.dart
@@ -514,6 +520,7 @@ lib/src/model/today_commission.dart
 lib/src/model/today_walk_in_summary.dart
 lib/src/model/today_working_interval.dart
 lib/src/model/token_pair.dart
+lib/src/model/trial_campaign_status.dart
 lib/src/model/undelivered_message.dart
 lib/src/model/unread_notification_count.dart
 lib/src/model/usable_package_item.dart

@@ -89,6 +89,9 @@ public static class ErrorCodes
 
     public const string BankTransactionDuplicate = "bank_transaction_duplicate";
 
+    /// <summary>Deneme kampanyasının tarihleri bitmemiş başka kampanyayla çakışıyor (T-188).</summary>
+    public const string TrialCampaignOverlap = "trial_campaign_overlap";
+
     public const string LastOwnerRequired = "last_owner_required";
 
     public const string PlanLimitExceeded = "plan_limit_exceeded";
@@ -146,6 +149,7 @@ public static class ErrorCodes
         PaymentNoticeAlreadyPending,
         BankTransactionAlreadyMatched,
         BankTransactionDuplicate,
+        TrialCampaignOverlap,
         LastOwnerRequired,
         PlanLimitExceeded,
         NoEligibleAppointment,

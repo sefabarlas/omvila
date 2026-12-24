@@ -53,6 +53,7 @@ export const errorMessages: Record<ErrorCode, string> = {
   bank_transaction_already_matched:
     'Bu banka hareketi başka bir bildirimle eşleştirildi. Sayfayı yenileyin.',
   bank_transaction_duplicate: 'Bu banka referansıyla kayıtlı bir hareket var.',
+  trial_campaign_overlap: 'Bu tarihlerde başka bir kampanya var.',
   last_owner_required: 'İşletmede en az bir işletme sahibi kalmalı.',
   plan_limit_exceeded: 'Markanın personel veya şube sayısı bu planın sınırını aşıyor.',
   no_eligible_appointment: 'Bu SMS için uygun randevu yok.',

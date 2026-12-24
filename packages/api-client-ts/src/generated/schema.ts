@@ -3800,6 +3800,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/trial-offer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Bugün kaydolana verilen deneme
+         * @description Tanıtım sitesi deneme süresini ve hediyesini buradan yazar (T-188). Giriş istemez. Süren kampanya varsa trialDays ve trialCredits kampanyanındır
+         *     ve campaign dolar; yoksa standart deneme döner (Platform:TrialDays, Platform:TrialCredits) ve campaign null'dır. Kampanyanın panel adı dönmez.
+         *     Çağrı başarısız olursa site standart denemeyi gösterir. Yanıt kısa süre önbelleklenir (Cache-Control: public, max-age = Platform:TrialOfferCacheSeconds).
+         */
+        get: operations["publicGetTrialOffer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/app-version-policies/{app}/{platform}": {
         parameters: {
             query?: never;
@@ -5166,6 +5188,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/trial-campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Deneme kampanyaları
+         * @description PPlanlar "Kampanyalar" kartı (T-188): bütün kampanyalar, başlangıcı en yeni olan önce. status türetilir (bugün Europe/Istanbul): Planned "Planlandı",
+         *     Active "Sürüyor", Ended "Bitti". signupCount kampanyayla kaydolan marka sayısıdır. standardTrialDays ve standardTrialCredits kampanya yokken uygulanan
+         *     denemedir (yapılandırmadan; hediye tanımlı değilse null). İzin: platform.plans.view (bütün platform rolleri; Destek görüntüler, düğmeler kilitli).
+         */
+        get: operations["adminListTrialCampaigns"];
+        put?: never;
+        /**
+         * Kampanya ekle ("Kampanyayı kaydet")
+         * @description PKampanyaEkle. Yalnız startsOn – endsOn günlerinde (ikisi dahil, Europe/Istanbul) kaydolan markaya uygulanır; mevcut markalar değişmez. startsOn bugünden,
+         *     endsOn startsOn'dan önce olamaz; trialDays ve trialCredits standart denemenin altında veya Platform:TrialCampaignMaxDays / TrialCampaignMaxCredits
+         *     üstünde olamaz (400, errors.<alan> = [out_of_range]). Tarihleri bitmemiş başka kampanyayla çakışırsa 409 trial_campaign_overlap.
+         *     Denetime yazılır (Create, TrialCampaign). İzin: platform.plans.manage (PlatformAdmin, PlatformFinance); Destek 403.
+         */
+        post: operations["adminCreateTrialCampaign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/trial-campaigns/{campaignId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Deneme kampanyası kimliği */
+                campaignId: components["parameters"]["TrialCampaignIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Planlanan kampanyayı düzenle
+         * @description Yalnız Planned kampanya düzenlenir; başlamış veya bitmiş kampanyada 409 invalid_state_transition (ilan edilen koşul değişmez).
+         *     Kurallar adminCreateTrialCampaign ile aynıdır. Denetime yazılır (Update, TrialCampaign). İzin: platform.plans.manage; Destek 403.
+         */
+        put: operations["adminUpdateTrialCampaign"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/trial-campaigns/{campaignId}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Deneme kampanyası kimliği */
+                campaignId: components["parameters"]["TrialCampaignIdPath"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Kampanyayı bitir
+         * @description PKampanyaBitir. Hemen geçerlidir: sonraki kayıtlara standart deneme uygulanır, kampanyayla kaydolmuş markaların hakkı değişmez. Planned kampanya da
+         *     bitirilebilir (hiç başlamaz). Bitmiş kampanyada 409 invalid_state_transition; yeniden açılamaz. Denetime yazılır (Update, TrialCampaign).
+         *     İzin: platform.plans.manage; Destek 403.
+         */
+        post: operations["adminEndTrialCampaign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/app-version-policies": {
         parameters: {
             query?: never;
@@ -5304,7 +5404,7 @@ export interface components {
          * @description docs/sozlesme/api-kurallari.md § Hata kodu kataloğu. İstemciler bilinmeyen değeri genel hata olarak ele alır.
          * @enum {string}
          */
-        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable" | "app_update_required";
+        ErrorCode: "validation_failed" | "unauthorized" | "token_expired" | "forbidden" | "booking_disabled" | "subscription_read_only" | "customer_blocked" | "not_found" | "access_code_invalid" | "slot_taken" | "invalid_state_transition" | "cutoff_passed" | "hold_expired" | "already_reviewed" | "phone_already_exists" | "slug_unavailable" | "deposit_unavailable_no_iban" | "deposit_unavailable_no_phone" | "deposit_required" | "deposit_reminder_already_sent" | "payment_total_mismatch" | "package_session_unavailable" | "loyalty_reward_unavailable" | "gift_voucher_unavailable" | "product_unavailable" | "cash_day_already_closed" | "outside_working_hours" | "staff_on_time_off" | "insufficient_credits" | "concurrency_conflict" | "idempotency_key_reused" | "otp_invalid" | "otp_expired" | "precondition_required" | "otp_attempts_exceeded" | "otp_resend_too_soon" | "rate_limited" | "try_again" | "payment_notice_already_pending" | "bank_transaction_already_matched" | "bank_transaction_duplicate" | "trial_campaign_overlap" | "last_owner_required" | "plan_limit_exceeded" | "no_eligible_appointment" | "customer_sms_unavailable" | "app_update_required";
         /** @description Kuruş cinsinden tutar */
         Money: {
             /**
@@ -12355,6 +12455,138 @@ export interface components {
             };
             version: components["schemas"]["Version"];
         };
+        /**
+         * @description Deneme kampanyasının durumu (türetilir, saklanmaz)
+         * @enum {string}
+         */
+        TrialCampaignStatus: "Planned" | "Active" | "Ended";
+        /** @description Kampanya ekleme ve düzenleme */
+        AdminTrialCampaignInput: {
+            /**
+             * @description Yalnız platform panelinde görünür
+             * @example Açılış
+             */
+            name: string;
+            /**
+             * Format: date
+             * @description İlk kayıt günü (Europe/Istanbul, dahil)
+             * @example 2026-12-26
+             */
+            startsOn: string;
+            /**
+             * Format: date
+             * @description Son kayıt günü (Europe/Istanbul, dahil)
+             * @example 2027-01-31
+             */
+            endsOn: string;
+            /**
+             * @description Deneme süresi (gün)
+             * @example 30
+             */
+            trialDays: number;
+            /**
+             * @description Deneme hediyesi (SMS)
+             * @example 400
+             */
+            trialCredits: number;
+            /**
+             * @description Kampanya sürerken tanıtım sitesinde görünen metin
+             * @example 31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.
+             */
+            siteText: string;
+        };
+        /** @description Deneme kampanyası (T-188) */
+        AdminTrialCampaign: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description Yalnız platform panelinde görünür
+             * @example Açılış
+             */
+            name: string;
+            /**
+             * Format: date
+             * @description İlk kayıt günü (Europe/Istanbul, dahil)
+             * @example 2026-12-26
+             */
+            startsOn: string;
+            /**
+             * Format: date
+             * @description Son kayıt günü (Europe/Istanbul, dahil)
+             * @example 2027-01-31
+             */
+            endsOn: string;
+            /**
+             * @description Deneme süresi (gün)
+             * @example 30
+             */
+            trialDays: number;
+            /**
+             * @description Deneme hediyesi (SMS)
+             * @example 400
+             */
+            trialCredits: number;
+            /**
+             * @description Kampanya sürerken tanıtım sitesinde görünen metin
+             * @example 31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.
+             */
+            siteText: string;
+            status: components["schemas"]["TrialCampaignStatus"];
+            /**
+             * @description Kampanyayla kaydolan marka sayısı
+             * @example 18
+             */
+            signupCount: number;
+            /**
+             * @description Satır sürümü (If-Match)
+             * @example W/"512"
+             */
+            version: string;
+        };
+        /** @description Kampanyalar ve standart deneme */
+        AdminTrialCampaignList: {
+            /** @description Başlangıcı en yeni olan önce */
+            items: components["schemas"]["AdminTrialCampaign"][];
+            /**
+             * @description Kampanya yokken deneme süresi (gün)
+             * @example 14
+             */
+            standardTrialDays: number;
+            /**
+             * @description Kampanya yokken deneme hediyesi (SMS); tanımlı değilse null
+             * @example 200
+             */
+            standardTrialCredits: number | null;
+        };
+        /** @description Süren kampanyanın sitede görünen kısmı */
+        PublicTrialCampaign: {
+            /**
+             * @description Sitede görünen metin
+             * @example 31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.
+             */
+            siteText: string;
+            /**
+             * Format: date
+             * @description Son kayıt günü (dahil)
+             * @example 2027-01-31
+             */
+            endsOn: string;
+        };
+        /** @description Bugün kaydolana verilen deneme (T-188) */
+        PublicTrialOffer: {
+            /**
+             * @description Deneme süresi (gün)
+             * @example 30
+             */
+            trialDays: number;
+            /**
+             * @description Deneme hediyesi (SMS); yoksa null
+             * @example 400
+             */
+            trialCredits: number | null;
+            /** @description Süren kampanya; yoksa null */
+            campaign: components["schemas"]["PublicTrialCampaign"] | null;
+        };
         /** @description Planları kaydetme */
         AdminPlanCatalogUpdate: {
             /** @description Düzenlenen planlar */
@@ -12431,7 +12663,7 @@ export interface components {
                 "application/problem+json": components["schemas"]["Problem"];
             };
         };
-        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, product_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
+        /** @description İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, product_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, trial_campaign_overlap, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable) */
         Conflict: {
             headers: {
                 [name: string]: unknown;
@@ -12548,6 +12780,8 @@ export interface components {
         ReportFrom: string;
         /** @description Aralığın son günü (dahil); from ile arası en fazla 31 gün */
         ReportTo: string;
+        /** @description Deneme kampanyası kimliği */
+        TrialCampaignIdPath: string;
         /** @description Marka kimliği */
         BrandIdPath: string;
         /** @description İşletmeyi kapatma talebi (BrandClosureRequest) kimliği */
@@ -20226,6 +20460,37 @@ export interface operations {
             429: components["responses"]["TooManyRequests"];
         };
     };
+    publicGetTrialOffer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Geçerli deneme */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "trialDays": 30,
+                     *       "trialCredits": 400,
+                     *       "campaign": {
+                     *         "siteText": "31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.",
+                     *         "endsOn": "2027-01-31"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["PublicTrialOffer"];
+                };
+            };
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
     publicGetAppVersionPolicy: {
         parameters: {
             query?: never;
@@ -23390,6 +23655,209 @@ export interface operations {
             };
             400: components["responses"]["BadRequest"];
             403: components["responses"]["Forbidden"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    adminListTrialCampaigns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Kampanyalar */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "standardTrialDays": 14,
+                     *       "standardTrialCredits": 200,
+                     *       "items": [
+                     *         {
+                     *           "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801",
+                     *           "name": "Açılış",
+                     *           "startsOn": "2026-12-26",
+                     *           "endsOn": "2027-01-31",
+                     *           "trialDays": 30,
+                     *           "trialCredits": 400,
+                     *           "siteText": "31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.",
+                     *           "status": "Active",
+                     *           "signupCount": 18,
+                     *           "version": "W/\"512\""
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminTrialCampaignList"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    adminCreateTrialCampaign: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description İstemcinin ürettiği UUID; aynı anahtarla tekrar gelen istek ilk yanıtı alır (24 saat) */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": "Açılış",
+                 *       "startsOn": "2026-12-26",
+                 *       "endsOn": "2027-01-31",
+                 *       "trialDays": 30,
+                 *       "trialCredits": 400,
+                 *       "siteText": "31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın."
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminTrialCampaignInput"];
+            };
+        };
+        responses: {
+            /** @description Eklendi */
+            201: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801",
+                     *       "name": "Açılış",
+                     *       "startsOn": "2026-12-26",
+                     *       "endsOn": "2027-01-31",
+                     *       "trialDays": 30,
+                     *       "trialCredits": 400,
+                     *       "siteText": "31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.",
+                     *       "status": "Planned",
+                     *       "signupCount": 0,
+                     *       "version": "W/\"511\""
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminTrialCampaign"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            409: components["responses"]["Conflict"];
+            422: components["responses"]["Unprocessable"];
+        };
+    };
+    adminUpdateTrialCampaign: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                /** @description Deneme kampanyası kimliği */
+                campaignId: components["parameters"]["TrialCampaignIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": "Açılış",
+                 *       "startsOn": "2026-12-26",
+                 *       "endsOn": "2027-01-31",
+                 *       "trialDays": 30,
+                 *       "trialCredits": 400,
+                 *       "siteText": "31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın."
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminTrialCampaignInput"];
+            };
+        };
+        responses: {
+            /** @description Kaydedildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801",
+                     *       "name": "Açılış",
+                     *       "startsOn": "2026-12-26",
+                     *       "endsOn": "2027-01-31",
+                     *       "trialDays": 30,
+                     *       "trialCredits": 400,
+                     *       "siteText": "31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.",
+                     *       "status": "Planned",
+                     *       "signupCount": 0,
+                     *       "version": "W/\"513\""
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminTrialCampaign"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            412: components["responses"]["PreconditionFailed"];
+        };
+    };
+    adminEndTrialCampaign: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description GET yanıtındaki ETag değeri */
+                "If-Match": components["parameters"]["IfMatch"];
+            };
+            path: {
+                /** @description Deneme kampanyası kimliği */
+                campaignId: components["parameters"]["TrialCampaignIdPath"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bitirildi */
+            200: {
+                headers: {
+                    ETag: components["headers"]["ETag"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801",
+                     *       "name": "Açılış",
+                     *       "startsOn": "2026-12-26",
+                     *       "endsOn": "2027-01-31",
+                     *       "trialDays": 30,
+                     *       "trialCredits": 400,
+                     *       "siteText": "31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.",
+                     *       "status": "Ended",
+                     *       "signupCount": 18,
+                     *       "version": "W/\"514\""
+                     *     }
+                     */
+                    "application/json": components["schemas"]["AdminTrialCampaign"];
+                };
+            };
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
             412: components["responses"]["PreconditionFailed"];
         };
     };

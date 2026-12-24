@@ -85,6 +85,8 @@ tags:
     description: '"Tüm verileri dışa aktar" e-postasındaki indirme bağlantısı (Dilim 6)'
   - name: public-launch
     description: Yakında yayında sayfası (omvila.com.tr, açılışa kadar) e-posta ile haber alma formu
+  - name: public-trial
+    description: Tanıtım sitesinin okuduğu geçerli deneme teklifi (T-188)
   - name: public-app
     description: Mobil uygulamaların sürüm kuralı (zorunlu güncelleme, T-183)
   - name: me-auth
@@ -6523,6 +6525,30 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  # ───────────────────────────── public-trial (tanıtım sitesi) ─────────────────────────────
+  /api/v1/public/trial-offer:
+    get:
+      tags: [public-trial]
+      operationId: publicGetTrialOffer
+      summary: Bugün kaydolana verilen deneme
+      description: |
+        Tanıtım sitesi deneme süresini ve hediyesini buradan yazar (T-188). Giriş istemez. Süren kampanya varsa trialDays ve trialCredits kampanyanındır
+        ve campaign dolar; yoksa standart deneme döner (Platform:TrialDays, Platform:TrialCredits) ve campaign null'dır. Kampanyanın panel adı dönmez.
+        Çağrı başarısız olursa site standart denemeyi gösterir. Yanıt kısa süre önbelleklenir (Cache-Control: public, max-age = Platform:TrialOfferCacheSeconds).
+      security: []
+      responses:
+        '200':
+          description: Geçerli deneme
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicTrialOffer'
+              example:
+                trialDays: 30
+                trialCredits: 400
+                campaign: { siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.', endsOn: '2027-01-31' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /api/v1/public/app-version-policies/{app}/{platform}:
     parameters:
       - $ref: '#/components/parameters/MobileAppPath'
@@ -8922,6 +8948,132 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
 
+  /api/v1/admin/trial-campaigns:
+    get:
+      tags: [admin-plans]
+      operationId: adminListTrialCampaigns
+      summary: Deneme kampanyaları
+      description: |
+        PPlanlar "Kampanyalar" kartı (T-188): bütün kampanyalar, başlangıcı en yeni olan önce. status türetilir (bugün Europe/Istanbul): Planned "Planlandı",
+        Active "Sürüyor", Ended "Bitti". signupCount kampanyayla kaydolan marka sayısıdır. standardTrialDays ve standardTrialCredits kampanya yokken uygulanan
+        denemedir (yapılandırmadan; hediye tanımlı değilse null). İzin: platform.plans.view (bütün platform rolleri; Destek görüntüler, düğmeler kilitli).
+      security: [ { adminBearer: [] } ]
+      responses:
+        '200':
+          description: Kampanyalar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTrialCampaignList'
+              example:
+                standardTrialDays: 14
+                standardTrialCredits: 200
+                items:
+                  - { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801, name: Açılış, startsOn: '2026-12-26', endsOn: '2027-01-31', trialDays: 30, trialCredits: 400, siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.', status: Active, signupCount: 18, version: 'W/"512"' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [admin-plans]
+      operationId: adminCreateTrialCampaign
+      summary: Kampanya ekle ("Kampanyayı kaydet")
+      description: |
+        PKampanyaEkle. Yalnız startsOn – endsOn günlerinde (ikisi dahil, Europe/Istanbul) kaydolan markaya uygulanır; mevcut markalar değişmez. startsOn bugünden,
+        endsOn startsOn'dan önce olamaz; trialDays ve trialCredits standart denemenin altında veya Platform:TrialCampaignMaxDays / TrialCampaignMaxCredits
+        üstünde olamaz (400, errors.<alan> = [out_of_range]). Tarihleri bitmemiş başka kampanyayla çakışırsa 409 trial_campaign_overlap.
+        Denetime yazılır (Create, TrialCampaign). İzin: platform.plans.manage (PlatformAdmin, PlatformFinance); Destek 403.
+      security: [ { adminBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminTrialCampaignInput'
+            example: { name: Açılış, startsOn: '2026-12-26', endsOn: '2027-01-31', trialDays: 30, trialCredits: 400, siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.' }
+      responses:
+        '201':
+          description: Eklendi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTrialCampaign'
+              example:
+                { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801, name: Açılış, startsOn: '2026-12-26', endsOn: '2027-01-31', trialDays: 30, trialCredits: 400, siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.', status: Planned, signupCount: 0, version: 'W/"511"' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /api/v1/admin/trial-campaigns/{campaignId}:
+    parameters:
+      - $ref: '#/components/parameters/TrialCampaignIdPath'
+    put:
+      tags: [admin-plans]
+      operationId: adminUpdateTrialCampaign
+      summary: Planlanan kampanyayı düzenle
+      description: |
+        Yalnız Planned kampanya düzenlenir; başlamış veya bitmiş kampanyada 409 invalid_state_transition (ilan edilen koşul değişmez).
+        Kurallar adminCreateTrialCampaign ile aynıdır. Denetime yazılır (Update, TrialCampaign). İzin: platform.plans.manage; Destek 403.
+      security: [ { adminBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminTrialCampaignInput'
+            example: { name: Açılış, startsOn: '2026-12-26', endsOn: '2027-01-31', trialDays: 30, trialCredits: 400, siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.' }
+      responses:
+        '200':
+          description: Kaydedildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTrialCampaign'
+              example:
+                { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801, name: Açılış, startsOn: '2026-12-26', endsOn: '2027-01-31', trialDays: 30, trialCredits: 400, siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.', status: Planned, signupCount: 0, version: 'W/"513"' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
+  /api/v1/admin/trial-campaigns/{campaignId}/end:
+    parameters:
+      - $ref: '#/components/parameters/TrialCampaignIdPath'
+    post:
+      tags: [admin-plans]
+      operationId: adminEndTrialCampaign
+      summary: Kampanyayı bitir
+      description: |
+        PKampanyaBitir. Hemen geçerlidir: sonraki kayıtlara standart deneme uygulanır, kampanyayla kaydolmuş markaların hakkı değişmez. Planned kampanya da
+        bitirilebilir (hiç başlamaz). Bitmiş kampanyada 409 invalid_state_transition; yeniden açılamaz. Denetime yazılır (Update, TrialCampaign).
+        İzin: platform.plans.manage; Destek 403.
+      security: [ { adminBearer: [] } ]
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      responses:
+        '200':
+          description: Bitirildi
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTrialCampaign'
+              example:
+                { id: 0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801, name: Açılış, startsOn: '2026-12-26', endsOn: '2027-01-31', trialDays: 30, trialCredits: 400, siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.', status: Ended, signupCount: 18, version: 'W/"514"' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '412': { $ref: '#/components/responses/PreconditionFailed' }
+
   /api/v1/admin/app-version-policies:
     get:
       tags: [admin-app-versions]
@@ -9195,6 +9347,12 @@ components:
       required: true
       description: Aralığın son günü (dahil); from ile arası en fazla 31 gün
       schema: { type: string, format: date, example: '2026-11-24' }
+    TrialCampaignIdPath:
+      name: campaignId
+      in: path
+      required: true
+      description: Deneme kampanyası kimliği
+      schema: { type: string, format: uuid }
     BrandIdPath:
       name: brandId
       in: path
@@ -9271,7 +9429,7 @@ components:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
     Conflict:
-      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, product_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
+      description: İş kuralı çakışması (slot_taken, invalid_state_transition, cutoff_passed, hold_expired, phone_already_exists, slug_unavailable, outside_working_hours, staff_on_time_off, deposit_unavailable_no_iban, deposit_unavailable_no_phone, deposit_required, deposit_reminder_already_sent, payment_total_mismatch, package_session_unavailable, loyalty_reward_unavailable, gift_voucher_unavailable, product_unavailable, cash_day_already_closed, insufficient_credits, already_reviewed, payment_notice_already_pending, bank_transaction_already_matched, bank_transaction_duplicate, trial_campaign_overlap, last_owner_required, plan_limit_exceeded, no_eligible_appointment, customer_sms_unavailable)
       content:
         application/problem+json:
           schema: { $ref: '#/components/schemas/Problem' }
@@ -9392,6 +9550,7 @@ components:
         - payment_notice_already_pending
         - bank_transaction_already_matched
         - bank_transaction_duplicate
+        - trial_campaign_overlap
         - last_owner_required
         - plan_limit_exceeded
         - no_eligible_appointment
@@ -14933,6 +15092,66 @@ components:
             pastDueGraceDays: { type: integer, minimum: 0, description: '"Ödeme gecikmesinde … gün hatırlatma, sonra salt okunur"', example: 7 }
             trialCredits: { type: [integer, 'null'], minimum: 0, description: '"Deneme hediyesi" SMS; tanımlı değilse null' }
         version: { $ref: '#/components/schemas/Version' }
+    TrialCampaignStatus:
+      type: string
+      description: Deneme kampanyasının durumu (türetilir, saklanmaz)
+      enum: [Planned, Active, Ended]
+    AdminTrialCampaignInput:
+      type: object
+      description: Kampanya ekleme ve düzenleme
+      required: [name, startsOn, endsOn, trialDays, trialCredits, siteText]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 60, description: Yalnız platform panelinde görünür, example: Açılış }
+        startsOn: { type: string, format: date, description: 'İlk kayıt günü (Europe/Istanbul, dahil)', example: '2026-12-26' }
+        endsOn: { type: string, format: date, description: 'Son kayıt günü (Europe/Istanbul, dahil)', example: '2027-01-31' }
+        trialDays: { type: integer, minimum: 1, description: Deneme süresi (gün), example: 30 }
+        trialCredits: { type: integer, minimum: 0, description: Deneme hediyesi (SMS), example: 400 }
+        siteText: { type: string, minLength: 10, maxLength: 120, description: Kampanya sürerken tanıtım sitesinde görünen metin, example: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.' }
+    AdminTrialCampaign:
+      type: object
+      description: Deneme kampanyası (T-188)
+      required: [id, name, startsOn, endsOn, trialDays, trialCredits, siteText, status, signupCount, version]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string, minLength: 2, maxLength: 60, description: Yalnız platform panelinde görünür, example: Açılış }
+        startsOn: { type: string, format: date, description: 'İlk kayıt günü (Europe/Istanbul, dahil)', example: '2026-12-26' }
+        endsOn: { type: string, format: date, description: 'Son kayıt günü (Europe/Istanbul, dahil)', example: '2027-01-31' }
+        trialDays: { type: integer, minimum: 1, description: Deneme süresi (gün), example: 30 }
+        trialCredits: { type: integer, minimum: 0, description: Deneme hediyesi (SMS), example: 400 }
+        siteText: { type: string, minLength: 10, maxLength: 120, description: Kampanya sürerken tanıtım sitesinde görünen metin, example: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.' }
+        status: { $ref: '#/components/schemas/TrialCampaignStatus' }
+        signupCount: { type: integer, minimum: 0, description: Kampanyayla kaydolan marka sayısı, example: 18 }
+        version: { type: string, description: Satır sürümü (If-Match), example: 'W/"512"' }
+    AdminTrialCampaignList:
+      type: object
+      description: Kampanyalar ve standart deneme
+      required: [items, standardTrialDays, standardTrialCredits]
+      properties:
+        items:
+          type: array
+          description: Başlangıcı en yeni olan önce
+          items: { $ref: '#/components/schemas/AdminTrialCampaign' }
+        standardTrialDays: { type: integer, minimum: 1, description: Kampanya yokken deneme süresi (gün), example: 14 }
+        standardTrialCredits: { type: [integer, 'null'], minimum: 0, description: Kampanya yokken deneme hediyesi (SMS); tanımlı değilse null, example: 200 }
+    PublicTrialCampaign:
+      type: object
+      description: Süren kampanyanın sitede görünen kısmı
+      required: [siteText, endsOn]
+      properties:
+        siteText: { type: string, description: Sitede görünen metin, example: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.' }
+        endsOn: { type: string, format: date, description: Son kayıt günü (dahil), example: '2027-01-31' }
+    PublicTrialOffer:
+      type: object
+      description: Bugün kaydolana verilen deneme (T-188)
+      required: [trialDays, trialCredits, campaign]
+      properties:
+        trialDays: { type: integer, minimum: 1, description: Deneme süresi (gün), example: 30 }
+        trialCredits: { type: [integer, 'null'], minimum: 0, description: Deneme hediyesi (SMS); yoksa null, example: 400 }
+        campaign:
+          description: Süren kampanya; yoksa null
+          oneOf:
+            - $ref: '#/components/schemas/PublicTrialCampaign'
+            - type: 'null'
     AdminPlanCatalogUpdate:
       type: object
       description: Planları kaydetme
