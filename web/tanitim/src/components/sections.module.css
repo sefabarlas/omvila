@@ -43,6 +43,26 @@
   line-height: var(--yazi-govde-kucuk-satir);
 }
 
+/* MainKampanya: süren deneme kampanyası (T-188). */
+.campaign {
+  display: inline-flex;
+  gap: var(--bosluk-2);
+  align-items: center;
+  justify-self: start;
+  margin-top: var(--bosluk-4);
+  padding: 10px 14px;
+  border-radius: var(--kose-md);
+  background: var(--zemin-marka-yumusak);
+  color: var(--metin-marka);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.campaign svg {
+  flex: none;
+}
+
 .heroVisual {
   position: relative;
   padding-bottom: var(--bosluk-8);

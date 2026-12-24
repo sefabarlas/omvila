@@ -4,6 +4,7 @@ import { formatCount } from '@omvila/ui-web/format';
 import { Faq } from '@/components/Faq';
 import type { FaqItem } from '@/components/Faq';
 import ui from '@/components/ui.module.css';
+import { TrialGift, TrialText } from '@/components/TrialOffer';
 import { cx } from '@/lib/cx';
 import { pageMetadata } from '@/lib/metadata';
 import {
@@ -14,7 +15,6 @@ import {
   pricePendingText,
   pricing,
   trialEndAnswer,
-  trialText,
   withVat,
 } from '@/lib/pricing';
 import { signUpUrl } from '@/lib/site';
@@ -69,7 +69,8 @@ function faq(): FaqItem[] {
     },
     {
       question: 'SMS ücreti nasıl hesaplanır?',
-      answer: `SMS’ler kontörle gider; Türkçe karakterli ${String(pricing.smsCharactersPerCredit)} karaktere kadar bir mesaj bir kontördür. Giriş ve doğrulama kodları kontörünüzden düşmez. Denemede ${formatCount(pricing.trialCredits)} kontör hediye edilir.`,
+      answer: `SMS’ler kontörle gider; Türkçe karakterli ${String(pricing.smsCharactersPerCredit)} karaktere kadar bir mesaj bir kontördür. Giriş ve doğrulama kodları kontörünüzden düşmez.`,
+      note: <TrialGift unit="kontör hediye edilir" />,
     },
     {
       question: 'Müşterilerimin verisi kime ait?',
@@ -95,7 +96,6 @@ function faq(): FaqItem[] {
 }
 
 export default function PricingPage() {
-  const trial = trialText();
   const multi = multiBranchPlan();
   const extraVat =
     multi?.extraBranchMonthlyMinor == null
@@ -123,7 +123,7 @@ export default function PricingPage() {
           style={{ '--enter-step': 2 } as CSSProperties}
         >
           Bütün planlarda online randevu, hatırlatma, kapora takibi, bekleme listesi ve kapıda sıra
-          var. {trial}, kart gerekmez.
+          var. <TrialText />, kart gerekmez.
         </p>
       </section>
 
@@ -218,9 +218,11 @@ export default function PricingPage() {
       <section className={cx(ui.container, styles.section)}>
         <div className={styles.cta} data-reveal>
           <div>
-            <h2 className={styles.ctaTitle}>{trial} deneyin</h2>
+            <h2 className={styles.ctaTitle}>
+              <TrialText /> deneyin
+            </h2>
             <p className={styles.ctaText}>
-              Kart gerekmez. Denemede {formatCount(pricing.trialCredits)} SMS kontörü hediye.
+              Kart gerekmez. <TrialGift />
             </p>
           </div>
           <a href={signUpUrl()} className={cx(ui.button, ui.large, ui.inverse)}>

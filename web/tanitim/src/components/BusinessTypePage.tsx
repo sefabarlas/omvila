@@ -3,12 +3,12 @@ import Link from 'next/link';
 import type { BusinessType } from '@/lib/business-types';
 import { cx } from '@/lib/cx';
 import { enter } from '@/lib/enter';
-import { trialText } from '@/lib/pricing';
 import { signUpUrl } from '@/lib/site';
 import { DataOwnership } from './DataOwnership';
 import { Faq } from './Faq';
 import { PricingSummary } from './PricingSummary';
 import { Screenshot } from './Screenshot';
+import { TrialText } from './TrialOffer';
 import styles from './sections.module.css';
 import { TrialCta } from './TrialCta';
 import ui from './ui.module.css';
@@ -93,7 +93,7 @@ export function BusinessTypePage({ type }: { type: BusinessType }) {
             </Link>
           </div>
           <p className={styles.note} {...enter(4)}>
-            {trialText()} · Kart gerekmez · Telefonla giriş
+            <TrialText /> · Kart gerekmez · Telefonla giriş
           </p>
         </div>
         <div className={styles.services} {...enter(2)}>

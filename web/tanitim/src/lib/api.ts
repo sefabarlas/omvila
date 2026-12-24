@@ -1,4 +1,5 @@
 import { createPublicClient, unwrap } from '@omvila/api-client-ts';
+import type { components } from '@omvila/api-client-ts';
 import { firstUrl, type RuntimeConfig } from '@omvila/ui-web/runtime-config';
 import { kvkkVersion } from './kvkk';
 
@@ -33,5 +34,14 @@ export async function createLaunchNotification(email: string, consent: boolean):
         body: { email, consent, consentVersion: kvkkVersion },
       },
     ),
+  );
+}
+
+export type TrialOffer = components['schemas']['PublicTrialOffer'];
+
+/** Bugün kaydolana verilen deneme (publicGetTrialOffer, T-188). Hata yanıtında ApiProblem fırlatır. */
+export async function fetchTrialOffer(): Promise<TrialOffer> {
+  return unwrap(
+    createPublicClient({ baseUrl: await apiBaseUrl() }).GET('/api/v1/public/trial-offer'),
   );
 }
