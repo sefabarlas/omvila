@@ -17,6 +17,7 @@ using Omvila.Modules.Platform.Features.AppVersions;
 using Omvila.Modules.Platform.Features.LaunchNotifications;
 using Omvila.Modules.Platform.Features.ManageSubscription;
 using Omvila.Modules.Platform.Features.PaymentNotices;
+using Omvila.Modules.Platform.Features.TrialCampaigns;
 using Omvila.Modules.Platform.Infrastructure;
 using Omvila.Modules.Platform.Infrastructure.Configurations;
 using Omvila.Modules.Platform.Jobs;
@@ -84,10 +85,13 @@ public static class PlatformModule
         // Mobil sürüm kuralı ve 426 denetimi (T-183).
         services.AddScoped<AppVersionPolicyBook>();
         services.AddSingleton<AppVersionGateCache>();
+        // Deneme kampanyaları (T-188); eşzamanlı iki kayıttan ikincisi dışlama kısıtına takılır.
+        services.AddScoped<TrialCampaignBook>();
+        services.AddUniqueConstraintError(TrialCampaignConfiguration.DatesConstraint, ErrorCodes.TrialCampaignOverlap);
         return services;
     }
 
-    /// <summary>Platform uçlarını eşler (admin-overview, admin-brands, admin-approvals, admin-finance, admin-audit, admin-plans, admin-app-versions, manage-subscription, public-launch, public-app).</summary>
+    /// <summary>Platform uçlarını eşler (admin-overview, admin-brands, admin-approvals, admin-finance, admin-audit, admin-plans, admin-app-versions, manage-subscription, public-launch, public-app, public-trial).</summary>
     public static IEndpointRouteBuilder MapPlatformEndpoints(this IEndpointRouteBuilder app)
     {
         AdminBrandEndpoints.Map(app);
@@ -99,6 +103,7 @@ public static class PlatformModule
         Features.BrandClosure.BrandClosureEndpoints.Map(app);
         LaunchNotificationEndpoints.Map(app);
         AppVersionEndpoints.Map(app);
+        TrialCampaignEndpoints.Map(app);
         return app;
     }
 

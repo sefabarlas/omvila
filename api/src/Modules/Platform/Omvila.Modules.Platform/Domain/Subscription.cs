@@ -51,6 +51,9 @@ internal sealed class Subscription
     /// <summary>Sabit kontör havale kodu (KNT-KD-1125; T-116).</summary>
     public string CreditTransferCode { get; private set; } = string.Empty;
 
+    /// <summary>Kayıtta uygulanan deneme kampanyası (T-188); standart denemede boş.</summary>
+    public Guid? TrialCampaignId { get; private set; }
+
     public int BranchCount { get; private set; }
 
     public int StaffCount { get; private set; }
@@ -90,7 +93,7 @@ internal sealed class Subscription
     /// Bir şube, bir personel (sahip). Havale kodları markaya sabittir.
     /// </summary>
     public static Subscription StartTrial(
-        Guid id, Guid brandId, Guid planId, LocalDate today, int trialDays, TransferCodes codes, Instant now)
+        Guid id, Guid brandId, Guid planId, LocalDate today, int trialDays, TransferCodes codes, Instant now, Guid? trialCampaignId = null)
     {
         ArgumentNullException.ThrowIfNull(codes);
         var endsOn = today.PlusDays(trialDays);
@@ -108,9 +111,13 @@ internal sealed class Subscription
             StaffCount = 1,
             TransferCode = codes.Subscription,
             CreditTransferCode = codes.Credits,
+            TrialCampaignId = trialCampaignId,
             CreatedUtc = now,
         };
     }
+
+    /// <summary>Bu aboneliğe verilen deneme süresi (gün): kampanya veya sonradan değişen TrialDays ayarından bağımsız (T-188).</summary>
+    public int TrialLengthDays() => TrialEndsOn is { } end && Status == SubscriptionStatus.Trialing ? Period.DaysBetween(CurrentPeriodStart, end) : 0;
 
     /// <summary>Deneme bitti mi (TrialEndsOn günü dahil biter).</summary>
     public bool IsTrialOver(LocalDate today) => Status == SubscriptionStatus.Trialing && TrialEndsOn is { } end && today >= end;

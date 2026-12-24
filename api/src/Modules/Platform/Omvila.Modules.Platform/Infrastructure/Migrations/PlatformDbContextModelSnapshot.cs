@@ -723,6 +723,10 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("transfer_code");
 
+                    b.Property<Guid?>("TrialCampaignId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("trial_campaign_id");
+
                     b.Property<Instant?>("TrialEndingNotifiedUtc")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("trial_ending_notified_utc");
@@ -751,6 +755,9 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                     b.HasIndex("TransferCode")
                         .IsUnique()
                         .HasDatabaseName("ix_subscriptions_transfer_code");
+
+                    b.HasIndex("TrialCampaignId")
+                        .HasDatabaseName("ix_subscriptions_trial_campaign_id");
 
                     b.ToTable("subscriptions", "platform", t =>
                         {
@@ -854,6 +861,65 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Omvila.Modules.Platform.Domain.TrialCampaign", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Instant>("CreatedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_utc");
+
+                    b.Property<Instant?>("EndedUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ended_utc");
+
+                    b.Property<LocalDate>("EndsOn")
+                        .HasColumnType("date")
+                        .HasColumnName("ends_on");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("SiteText")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("site_text");
+
+                    b.Property<LocalDate>("StartsOn")
+                        .HasColumnType("date")
+                        .HasColumnName("starts_on");
+
+                    b.Property<int>("TrialCredits")
+                        .HasColumnType("integer")
+                        .HasColumnName("trial_credits");
+
+                    b.Property<int>("TrialDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("trial_days");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_trial_campaigns");
+
+                    b.ToTable("trial_campaigns", "platform", t =>
+                        {
+                            t.HasCheckConstraint("ck_trial_campaigns_dates", "ends_on >= starts_on");
+
+                            t.HasCheckConstraint("ck_trial_campaigns_terms", "trial_days > 0 AND trial_credits >= 0");
+                        });
+                });
+
             modelBuilder.Entity("Omvila.Modules.Platform.Domain.PaymentNotice", b =>
                 {
                     b.HasOne("Omvila.Modules.Platform.Domain.CreditPackage", null)
@@ -871,6 +937,12 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_subscriptions_plans_plan_id");
+
+                    b.HasOne("Omvila.Modules.Platform.Domain.TrialCampaign", null)
+                        .WithMany()
+                        .HasForeignKey("TrialCampaignId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_subscriptions_trial_campaigns_trial_campaign_id");
                 });
 
             modelBuilder.Entity("Omvila.Modules.Platform.Domain.SubscriptionInvoice", b =>

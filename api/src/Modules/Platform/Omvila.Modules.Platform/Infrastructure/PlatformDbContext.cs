@@ -29,6 +29,8 @@ internal sealed class PlatformDbContext(DbContextOptions<PlatformDbContext> opti
 
     public DbSet<AppVersionPolicy> AppVersionPolicies => Set<AppVersionPolicy>();
 
+    public DbSet<TrialCampaign> TrialCampaigns => Set<TrialCampaign>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schema);
