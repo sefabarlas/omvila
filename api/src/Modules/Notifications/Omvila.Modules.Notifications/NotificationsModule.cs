@@ -84,6 +84,8 @@ public static class NotificationsModule
         services.AddScoped<IPlatformCredits, Infrastructure.PlatformCredits>();
         // Platform paneli "Uygulama sürümleri" cihaz sayımı (T-183).
         services.AddScoped<IPlatformDeviceVersions, Infrastructure.PlatformDeviceVersions>();
+        // Platform paneli "İletilemeyen mesajlar" (T-185).
+        services.AddScoped<IPlatformMessageStats, Infrastructure.PlatformMessageStats>();
     }
 
     private static void AddDispatch(IServiceCollection services)

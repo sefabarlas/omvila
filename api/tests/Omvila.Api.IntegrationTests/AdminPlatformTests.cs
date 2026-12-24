@@ -553,6 +553,111 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         (await _api.ScalarAsync<long>($"{Views} AND brand_id = '{_defneBrand}' AND actor_type = 'PlatformUser'")).ShouldBe(1);
     }
 
+    // ───────── Dilim 12: Kullanım sekmesi (KK4, KK5, KK6, KK9; T-185) ─────────
+
+    [Fact]
+    public async Task D12Criterion4_UsageWeeksStartOnMonday_SkipDraftAndCancelled_AndFillEmptyWeeksWithZero()
+    {
+        var (service, staff, branch) = await SetUpBookableBrandAsync();
+        await MoveAsync(await BookAsync(service, staff, branch, "2026-11-27T07:00:00Z"), "2026-11-22T21:00:00Z", "channel = 'Online'");
+        await MoveAsync(await BookAsync(service, staff, branch, "2026-11-27T08:00:00Z"), "2026-11-22T20:59:00Z", "channel = 'Panel'");
+        await MoveAsync(await BookAsync(service, staff, branch, "2026-11-27T09:00:00Z"), "2026-10-04T21:00:00Z", "channel = 'Panel'");
+        await MoveAsync(await BookAsync(service, staff, branch, "2026-11-27T10:00:00Z"), "2026-10-04T20:59:00Z", "channel = 'Panel'");
+        await MoveAsync(await BookAsync(service, staff, branch, "2026-11-27T11:00:00Z"), "2026-11-24T09:00:00Z", "status = 'Cancelled', cancelled_by = 'Salon', cancellation_reason = 'CustomerRequested', cancelled_utc = '2026-11-24T08:00:00Z'");
+        await MoveAsync(await BookAsync(service, staff, branch, "2026-11-27T12:00:00Z"), "2026-11-24T10:00:00Z", "status = 'Draft'");
+        await BookAsync(service, staff, branch, "2026-11-27T13:00:00Z");
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        var usage = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/usage", support);
+        usage.Status.ShouldBe(200, usage.Body.ToString());
+        Weeks(usage.Body).ShouldBe(
+        [
+            "2026-10-05:1:0", "2026-10-12:0:0", "2026-10-19:0:0", "2026-10-26:0:0", "2026-11-02:0:0", "2026-11-09:0:0", "2026-11-16:1:0", "2026-11-23:2:1",
+        ]);
+
+        var other = (await _api.GetAsync($"/api/v1/admin/brands/{_kaanBrand}/usage", support)).Body;
+        Weeks(other).ShouldAllBe(w => w.EndsWith(":0:0", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task D12Criterion5_MarkedDepositIsInUse_UnsoldPackagesAreNot()
+    {
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+        await SeedPaymentAsync(_defneBrand, isDeposit: true, "Transfer", "2026-11-20T09:00:00Z");
+        await SeedPaymentAsync(_defneBrand, isDeposit: true, "Transfer", "2026-10-20T09:00:00Z");
+        await SeedPaymentAsync(_kaanBrand, isDeposit: false, "Cash", "2026-11-20T09:00:00Z");
+
+        var usage = await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/usage", support);
+        usage.Status.ShouldBe(200, usage.Body.ToString());
+        Features(usage.Body).ShouldBe(
+        [
+            "Deposit:True:False:1", "CashRegister:False:True:0", "Packages:False:True:0", "LoyaltyCard:False:False:0",
+            "GiftVouchers:False:True:0", "ProductSales:False:True:0", "BusinessApp:False:True:0",
+        ]);
+    }
+
+    [Fact]
+    public async Task D12Criterion5_EveryFeatureCountsItsOwnRecords_AndShowsItsSetup()
+    {
+        (await _api.WriteAsync(
+            HttpMethod.Put,
+            "/api/v1/manage/brand/bank-account",
+            new { accountHolderName = "Defne Kaya", bankName = "Ziraat Bankası", iban = "TR29 0006 4000 0011 2345 6789 01", transferCodePrefix = "OMV", transferWindowMinutes = 120 },
+            _defneToken,
+            "W/\"0\"")).Status.ShouldBe(200);
+        (await _api.SendAsync(HttpMethod.Post, "/api/v1/manage/devices", new { platform = "iOS", pushToken = "fcm-token-owner-0123456789-abcdefgh", appVersion = "1.0.0" }, _defneToken))
+            .Status.ShouldBeInRange(200, 204);
+        await SeedPaymentAsync(_defneBrand, isDeposit: false, "Cash", "2026-11-20T09:00:00Z");
+        await SeedPaymentAsync(_defneBrand, isDeposit: false, "Card", "2026-11-21T09:00:00Z");
+        await SeedPaymentAsync(_defneBrand, isDeposit: false, "GiftVoucher", "2026-11-21T09:00:00Z");
+        await SeedSalesFeaturesAsync();
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        Features((await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/usage", support)).Body).ShouldBe(
+        [
+            "Deposit:False:True:0", "CashRegister:True:True:2", "Packages:True:True:1", "LoyaltyCard:True:True:1",
+            "GiftVouchers:True:True:1", "ProductSales:True:True:1", "BusinessApp:True:True:1",
+        ]);
+    }
+
+    [Fact]
+    public async Task D12Criterion6_UndeliveredMessagesGroupByReasonAndChannel_WithoutPhoneOrText()
+    {
+        await SeedMessageAsync(_defneBrand, "Sent", null, "2026-11-20T09:00:00Z");
+        await SeedMessageAsync(_defneBrand, "Skipped", "insufficient_credits", "2026-11-20T09:00:00Z");
+        await SeedMessageAsync(_defneBrand, "Skipped", "insufficient_credits", "2026-11-21T09:00:00Z");
+        await SeedMessageAsync(_defneBrand, "Failed", "mutlucell_failed", "2026-11-22T09:00:00Z");
+        await SeedMessageAsync(_defneBrand, "Skipped", "preference_off", "2026-11-20T09:00:00Z");
+        await SeedMessageAsync(_defneBrand, "Cancelled", null, "2026-11-20T09:00:00Z");
+        await SeedMessageAsync(_defneBrand, "Failed", "mutlucell_failed", "2026-10-20T09:00:00Z");
+        await SeedMessageAsync(_kaanBrand, "Failed", "provider_error", "2026-11-20T09:00:00Z");
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+
+        var body = (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/usage", support)).Body;
+        var undelivered = body.GetProperty("undeliveredMessages");
+        undelivered.GetProperty("attemptedCount").GetInt32().ShouldBe(4);
+        undelivered.GetProperty("undeliveredCount").GetInt32().ShouldBe(3);
+        var reasons = undelivered.GetProperty("reasons").EnumerateArray().ToList();
+        reasons.Select(r => $"{r.GetProperty("reason").GetString()}:{r.GetProperty("channel").GetString()}:{r.GetProperty("count").GetInt32()}")
+            .ShouldBe(["InsufficientCredits:Sms:2", "Undelivered:Sms:1"]);
+        At(reasons[0], "lastOccurredUtc").ShouldBe(Instant.FromUtc(2026, 11, 21, 9, 0));
+        body.ToString().ShouldNotContain("5321112233");
+        body.ToString().ShouldNotContain("Gizli metin");
+    }
+
+    [Fact]
+    public async Task D12Criterion9_UsageIsAudited_AndRejectsUnknownBrandAndSalonToken()
+    {
+        var support = (await AdminSignInAsync(SupportPhone)).Access;
+        (await _api.GetAsync("/api/v1/admin/brands/0193a8f0-0000-7000-8000-00000000dead/usage", support)).Status.ShouldBe(404);
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/usage", _defneToken)).Status.ShouldBe(401, "salon jetonu admin yüzeyinde geçmez");
+        const string Views = "SELECT count(*) FROM platform.audit_logs WHERE action = 'View' AND entity_type = 'Brand' AND changes->>'section' = 'Usage'";
+        (await _api.ScalarAsync<long>(Views)).ShouldBe(0);
+
+        (await _api.GetAsync($"/api/v1/admin/brands/{_defneBrand}/usage", support)).Status.ShouldBe(200);
+        (await _api.ScalarAsync<long>($"{Views} AND brand_id = '{_defneBrand}' AND actor_type = 'PlatformUser'")).ShouldBe(1);
+    }
+
     // ───────── Markalar (filtreler) ve Genel bakış ─────────
 
     [Fact]
@@ -695,6 +800,54 @@ public sealed class AdminPlatformTests(PostgresFixture db) : IAsyncLifetime
         created.Status.ShouldBe(201, created.Body.ToString());
         return created.Body.GetProperty("appointment").GetProperty("id").GetString()!;
     }
+
+    private static List<string> Weeks(JsonElement usage) =>
+        [.. usage.GetProperty("weeks").EnumerateArray()
+            .Select(w => $"{w.GetProperty("weekStart").GetString()}:{w.GetProperty("appointmentCount").GetInt32()}:{w.GetProperty("onlineCount").GetInt32()}")];
+
+    // Özellik:kullanıyor:kurulu:sayı.
+    private static List<string> Features(JsonElement usage) =>
+        [.. usage.GetProperty("features").EnumerateArray().Select(f =>
+            $"{f.GetProperty("feature").GetString()}:{f.GetProperty("inUse").GetBoolean()}:{f.GetProperty("configured").GetBoolean()}:{f.GetProperty("count").GetInt32()}")];
+
+    private Task<int> MoveAsync(string appointmentId, string startUtc, string assignment) => _api.ScalarAsync<int>($"""
+        UPDATE scheduling.appointments SET start_utc = '{startUtc}', end_utc = '{startUtc}'::timestamptz + interval '45 minutes', {assignment}
+        WHERE id = '{appointmentId}' RETURNING 1
+        """);
+
+    private Task<int> SeedPaymentAsync(string brandId, bool isDeposit, string method, string paidUtc) => _api.ScalarAsync<int>($"""
+        INSERT INTO sales.payments (id, brand_id, branch_id, method, amount_minor, currency_code, is_deposit, status, refunded_amount_minor, paid_utc)
+        VALUES (gen_random_uuid(), '{brandId}', gen_random_uuid(), '{method}', 10000, 'TRY', {isDeposit}, 'Recorded', 0, '{paidUtc}')
+        RETURNING 1
+        """);
+
+    private Task<int> SeedMessageAsync(string brandId, string status, string? reason, string scheduledUtc) => _api.ScalarAsync<int>($$"""
+        INSERT INTO notifications.notification_outbox
+          (id, brand_id, event_code, category, recipient_type, recipient_phone, channel_plan, payload, rendered_body, scheduled_utc, status, attempt_count, credits_consumed, failure_reason, created_utc)
+        VALUES (gen_random_uuid(), '{{brandId}}', 'appointment.confirmed', 'Transactional', 'Phone', '+905321112233', '{Sms}', '{}', 'Gizli metin', '{{scheduledUtc}}', '{{status}}', 1, 0,
+          {{(reason is null ? "NULL" : $"'{reason}'")}}, '{{scheduledUtc}}')
+        RETURNING 1
+        """);
+
+    // Satılan ve devirle açılan paket, açık sadakat kuralı ve damga (biri düzeltme), satılan ve iptal edilen çek, ürün satışı.
+    private Task<int> SeedSalesFeaturesAsync() => _api.ScalarAsync<int>($"""
+        WITH p AS (INSERT INTO sales.packages (id, brand_id, name, price_minor, currency_code, validity_days, is_available_all_branches, is_active, created_utc)
+          VALUES ('0193a8f0-0000-7000-8000-0000000d1201', '{_defneBrand}', 'Bakım paketi', 100000, 'TRY', 90, true, true, '2026-11-01T09:00:00Z') RETURNING id)
+        SELECT count(*)::int FROM p;
+        INSERT INTO sales.customer_packages (id, brand_id, branch_id, brand_customer_id, package_id, package_name_snapshot, price_paid_minor, currency_code, is_available_all_branches, is_transferable, purchased_utc, expires_on, status)
+          VALUES ('0193a8f0-0000-7000-8000-0000000d1202', '{_defneBrand}', gen_random_uuid(), gen_random_uuid(), '0193a8f0-0000-7000-8000-0000000d1201', 'Bakım paketi', 100000, 'TRY', true, true, '2026-11-20T09:00:00Z', '2027-02-18', 'Active');
+        INSERT INTO sales.customer_packages (id, brand_id, branch_id, brand_customer_id, package_id, package_name_snapshot, price_paid_minor, currency_code, is_available_all_branches, is_transferable, purchased_utc, expires_on, status, transferred_from_customer_package_id, transferred_session_count)
+          VALUES (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), gen_random_uuid(), '0193a8f0-0000-7000-8000-0000000d1201', 'Bakım paketi', 100000, 'TRY', true, true, '2026-11-20T09:00:00Z', '2027-02-18', 'Active', '0193a8f0-0000-7000-8000-0000000d1202', 1);
+        INSERT INTO sales.loyalty_programs (id, brand_id, is_enabled, stamp_target, reward_service_id, eligible_scope, created_utc, eligible_service_ids)
+          VALUES (gen_random_uuid(), '{_defneBrand}', true, 5, gen_random_uuid(), 'AllServices', '2026-11-01T09:00:00Z', ARRAY[]::uuid[]);
+        INSERT INTO sales.loyalty_stamp_entries (id, brand_id, brand_customer_id, kind, delta, occurred_utc)
+          VALUES (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), 'Earned', 1, '2026-11-20T09:00:00Z'), (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), 'Adjusted', 2, '2026-11-20T09:00:00Z');
+        INSERT INTO sales.gift_vouchers (id, brand_id, branch_id, code, amount_minor, currency_code, sold_utc, expires_on, status, cancelled_utc)
+          VALUES (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), 'ABCD2345', 50000, 'TRY', '2026-11-20T09:00:00Z', '2027-11-20', 'Active', NULL),
+                 (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), 'ABCD2346', 50000, 'TRY', '2026-11-20T09:00:00Z', '2027-11-20', 'Cancelled', '2026-11-20T10:00:00Z');
+        INSERT INTO sales.product_sales (id, brand_id, branch_id, sold_utc, total_minor, currency_code, status)
+          VALUES (gen_random_uuid(), '{_defneBrand}', gen_random_uuid(), '2026-11-20T09:00:00Z', 20000, 'TRY', 'Recorded');
+        """);
 
     private static string Checklist(JsonElement onboarding)
     {
