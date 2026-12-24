@@ -205,7 +205,77 @@ export const brandDetailFixture: Schemas['AdminBrandDetail'] = {
   credits: { balance: 1240, estimatedDaysLeft: 26 },
   appointmentsThisMonth: { count: 412, onlinePercent: 61 },
   recentCreditTransactions: creditTransactions,
+  onboarding: null,
+  timeline: {
+    signedUpUtc: '2026-11-11T07:24:00Z',
+    firstServiceUtc: '2026-11-11T07:41:00Z',
+    firstAppointmentUtc: '2026-11-11T08:05:00Z',
+    firstOnlineAppointmentUtc: '2026-11-12T06:18:00Z',
+    firstSubscriptionPaymentUtc: null,
+  },
+  lastSignIn: { signedInUtc: '2026-11-20T06:12:00Z', fullName: 'Defne Kaya' },
+  attention: [],
   version: 'W/"5120"',
+};
+
+/** Yalnız kaydolmuş marka (PMarkaDetayKurulum). */
+export const newBrandPatch: Partial<Schemas['AdminBrandDetail']> = {
+  onboarding: {
+    checklist: {
+      completedCount: 1,
+      totalCount: 5,
+      steps: [
+        { key: 'BusinessCreated', done: true },
+        { key: 'WorkingHours', done: false },
+        { key: 'Services', done: false },
+        { key: 'Staff', done: false },
+        { key: 'ShareBookingLink', done: false },
+      ],
+    },
+    canTakeBookings: false,
+  },
+  timeline: {
+    signedUpUtc: '2026-11-16T19:35:00Z',
+    firstServiceUtc: null,
+    firstAppointmentUtc: null,
+    firstOnlineAppointmentUtc: null,
+    firstSubscriptionPaymentUtc: null,
+  },
+  appointmentsThisMonth: { count: 0, onlinePercent: null },
+  lastSignIn: { signedInUtc: '2026-11-16T19:36:00Z', fullName: 'Defne Kaya' },
+};
+
+/** Etkinlik sekmesi (PMarkaDetayEtkinlik). */
+export const sessionsFixture: Schemas['AdminBrandSessionPage'] = {
+  items: [
+    {
+      id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb102',
+      fullName: 'Defne Kaya',
+      role: 'Owner',
+      client: 'Web',
+      signedInUtc: '2026-11-20T06:12:00Z',
+      lastActiveUtc: '2026-11-20T06:48:00Z',
+      closedUtc: null,
+    },
+    {
+      id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb101',
+      fullName: 'Mert Demir',
+      role: 'BranchManager',
+      client: 'BusinessApp',
+      signedInUtc: '2026-11-19T05:55:00Z',
+      lastActiveUtc: '2026-11-19T16:03:00Z',
+      closedUtc: '2026-11-19T16:05:00Z',
+    },
+  ],
+  nextCursor: null,
+  devices: [
+    {
+      fullName: 'Mert Demir',
+      platform: 'iOS',
+      appVersion: '1.0.0',
+      lastSeenUtc: '2026-11-19T16:03:00Z',
+    },
+  ],
 };
 
 export interface FakeApiOptions {
@@ -220,6 +290,11 @@ export interface FakeApiOptions {
   brands?: Schemas['AdminBrandListItem'][];
   /** Marka listesi iki sayfa mı (imleç). */
   paged?: boolean;
+  /** Marka detayının değişen alanları. */
+  brand?: Partial<Schemas['AdminBrandDetail']>;
+  /** Etkinlik sekmesi; imleçli istekte ikinci sayfa. */
+  sessions?: Schemas['AdminBrandSessionPage'];
+  moreSessions?: Schemas['AdminBrandSessionPage'];
   /** Plan değişikliği yanıtı. */
   planError?: 'plan_limit_exceeded' | 'concurrency_conflict';
   /** Onay kuyruğu, bildirim, banka hareketleri, abonelik, denetim ve plan uçları (fake-platform.ts). */
@@ -247,6 +322,9 @@ export function fakeFetch({
   failures = {},
   brands = brandsFixture,
   paged = false,
+  brand = {},
+  sessions = sessionsFixture,
+  moreSessions = sessionsFixture,
   planError,
   platform = {},
   appVersions = {},
@@ -325,7 +403,9 @@ export function fakeFetch({
         });
       }
       case `GET /api/v1/admin/brands/${brandId}`:
-        return json(200, brandDetailFixture);
+        return json(200, { ...brandDetailFixture, ...brand });
+      case `GET /api/v1/admin/brands/${brandId}/sessions`:
+        return json(200, url.searchParams.has('cursor') ? moreSessions : sessions);
       case `GET /api/v1/admin/brands/${brandId}/credit-transactions`:
         return json(200, { items: creditTransactions, nextCursor: null });
       case `GET /api/v1/admin/brands/${brandId}/invoices`:

@@ -111,6 +111,8 @@ export async function brandsDemo(page: Page) {
 
 /** Prism örneği tasarımla aynı; yalnız dördüncü kontör satırı ("Onay ve hatırlatma") eklenir. */
 export async function brandDetailDemo(page: Page) {
+  // Ekran anı: 20 Kasım 2026 10:00 ("Son giriş: Bugün 09:12").
+  await page.clock.setFixedTime('2026-11-20T07:00:00Z');
   await page.route(`${api}/brands/${demoBrandId}`, async (route) => {
     if (route.request().method() !== 'GET') {
       await route.fallback();
@@ -139,5 +141,134 @@ export async function brandDetailDemo(page: Page) {
         ],
       },
     });
+  });
+}
+
+/** Kurulumu bitmemiş marka (PMarkaDetayKurulum). */
+export async function newBrandDemo(page: Page) {
+  await page.route(`${api}/brands/${demoBrandId}`, async (route) => {
+    const response = await route.fetch();
+    const detail = (await response.json()) as { subscription: object };
+    await route.fulfill({
+      response,
+      json: {
+        ...detail,
+        name: 'Berber Cem',
+        industryCode: 'barber',
+        city: null,
+        brandStatus: 'Onboarding',
+        createdUtc: '2026-11-16T19:35:00Z',
+        bookingUrl: 'https://omvila.com.tr/berber-cem',
+        owner: { fullName: 'Cem Arı', phoneMasked: '0555 *** ** 14' },
+        branches: [{ id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4f5a01', name: 'Merkez' }],
+        activeStaffCount: 1,
+        customerCount: 0,
+        googleCalendarConnectedStaffCount: 0,
+        subscription: {
+          ...detail.subscription,
+          planName: 'Salon Plus',
+          paymentMethod: null,
+          trialDaysLeft: 10,
+          transferCode: 'ABN-BC-2208',
+          pendingNoticeId: null,
+          pendingNoticeNotifiedUtc: null,
+        },
+        credits: { balance: 200, estimatedDaysLeft: null },
+        appointmentsThisMonth: { count: 0, onlinePercent: null },
+        recentCreditTransactions: [
+          {
+            id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fa306',
+            occurredUtc: '2026-11-16T19:35:00Z',
+            type: 'TrialGift',
+            credits: 200,
+            balanceAfter: 200,
+            note: null,
+          },
+        ],
+        onboarding: {
+          checklist: {
+            completedCount: 1,
+            totalCount: 5,
+            steps: ['BusinessCreated', 'WorkingHours', 'Services', 'Staff', 'ShareBookingLink'].map(
+              (key, index) => ({ key, done: index === 0 }),
+            ),
+          },
+          canTakeBookings: false,
+        },
+        timeline: {
+          signedUpUtc: '2026-11-16T19:35:00Z',
+          firstServiceUtc: null,
+          firstAppointmentUtc: null,
+          firstOnlineAppointmentUtc: null,
+          firstSubscriptionPaymentUtc: null,
+        },
+        lastSignIn: { signedInUtc: '2026-11-16T19:36:00Z', fullName: 'Cem Arı' },
+      },
+    });
+  });
+}
+
+const session = (
+  n: number,
+  fullName: string,
+  role: string,
+  client: string,
+  signedInUtc: string,
+  lastActiveUtc: string,
+  closedUtc: string | null,
+) => ({
+  id: `0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb10${String(n)}`,
+  fullName,
+  role,
+  client,
+  signedInUtc: `2026-11-${signedInUtc}:00Z`,
+  lastActiveUtc: `2026-11-${lastActiveUtc}:00Z`,
+  closedUtc: closedUtc ? `2026-11-${closedUtc}:00Z` : null,
+});
+
+/** Etkinlik sekmesi (PMarkaDetayEtkinlik): altı giriş, iki cihaz. */
+export async function sessionsDemo(page: Page) {
+  await respond(page, `/brands/${demoBrandId}/sessions*`, {
+    items: [
+      session(6, 'Defne Kaya', 'Owner', 'Web', '20T06:12', '20T06:48', null),
+      session(5, 'Mert Demir', 'BranchManager', 'Web', '19T05:55', '19T16:03', '19T16:03'),
+      session(4, 'Zeynep Aksoy', 'Staff', 'BusinessApp', '14T07:20', '20T05:41', null),
+      session(3, 'Defne Kaya', 'Owner', 'BusinessApp', '12T18:07', '19T19:15', null),
+      session(2, 'Mert Demir', 'BranchManager', 'Web', '12T05:49', '12T15:30', '12T15:32'),
+      session(1, 'Defne Kaya', 'Owner', 'Web', '11T07:24', '11T09:06', '11T09:06'),
+    ],
+    nextCursor: null,
+    devices: [
+      {
+        fullName: 'Defne Kaya',
+        platform: 'iOS',
+        appVersion: '1.0.0',
+        lastSeenUtc: '2026-11-19T19:15:00Z',
+      },
+      {
+        fullName: 'Zeynep Aksoy',
+        platform: 'Android',
+        appVersion: '1.0.0',
+        lastSeenUtc: '2026-11-20T05:41:00Z',
+      },
+    ],
+  });
+}
+
+export async function noSessionsDemo(page: Page) {
+  await page.route(`${api}/brands/${demoBrandId}`, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      json: {
+        ...((await response.json()) as object),
+        lastSignIn: { signedInUtc: '2026-10-14T09:00:00Z', fullName: 'Defne Kaya' },
+      },
+    });
+  });
+  await respond(page, `/brands/${demoBrandId}/sessions*`, {
+    items: [],
+    nextCursor: null,
+    devices: [],
   });
 }

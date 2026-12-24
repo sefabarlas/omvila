@@ -1,7 +1,7 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
-import { brandId, sessionFixture } from '@/test/fake-api';
+import { brandId, newBrandPatch, sessionFixture, sessionsFixture } from '@/test/fake-api';
 import { renderApp } from '@/test/render-app';
 
 // Kural: platform-paneli/PMarkalar ve PMarkaDetay (KK4, KK5): süzgeç, arama, imleç; Özet; "Bu görüntüleme denetim
@@ -96,6 +96,93 @@ describe('marka detayı', () => {
     expect(await within(panel).findByText('Deneme hediyesi')).toBeTruthy();
     await userEvent.click(screen.getByRole('tab', { name: 'Abonelik ve fatura' }));
     expect(await screen.findByRole('heading', { name: 'Henüz fatura yok' })).toBeTruthy();
+  });
+
+  // Dilim 12 KK1, KK3 (PMarkaDetay, PMarkaDetayKurulum).
+  it('Zaman çizelgesi ve son giriş; kurulumu bitmiş markada Kurulum kartı yok', async () => {
+    renderApp(`/markalar/${brandId}`);
+    const timeline = await screen.findByRole('region', { name: 'Zaman çizelgesi' });
+    expect(within(timeline).getByText('11 Kas 10:24')).toBeTruthy();
+    expect(within(timeline).getByText('12 Kas 09:18')).toBeTruthy();
+    expect(within(timeline).getAllByText('Henüz yok')).toHaveLength(1);
+    expect(screen.getByText('Bugün 09:12 · Defne Kaya')).toBeTruthy();
+    expect(screen.queryByRole('region', { name: 'Kurulum' })).toBeNull();
+  });
+
+  it('Kurulum kartı: adımlar, sayaç ve randevu alınamadığı', async () => {
+    renderApp(`/markalar/${brandId}`, { brand: newBrandPatch });
+    const setup = await screen.findByRole('region', { name: 'Kurulum' });
+    expect(within(setup).getByText('1/5 tamam')).toBeTruthy();
+    expect(within(setup).getAllByText('Eksik')).toHaveLength(4);
+    expect(
+      within(setup).getByText(
+        'Çalışma saatleri ve hizmet girilene kadar rezervasyon sayfasından randevu alınamaz.',
+      ),
+    ).toBeTruthy();
+    expect(screen.getByText('Henüz randevu yok')).toBeTruthy();
+    expect(screen.getByText('16 Kas 22:36 · Defne Kaya')).toBeTruthy();
+    expect(screen.getAllByText('Henüz yok')).toHaveLength(4);
+  });
+
+  it('randevu alınabiliyorsa Kurulum kartında uyarı yok; hiç girilmediyse son giriş çizgi', async () => {
+    const onboarding = newBrandPatch.onboarding;
+    renderApp(`/markalar/${brandId}`, {
+      brand: {
+        onboarding: onboarding ? { ...onboarding, canTakeBookings: true } : null,
+        lastSignIn: null,
+      },
+    });
+    await screen.findByRole('region', { name: 'Kurulum' });
+    expect(screen.queryByText(/randevu alınamaz/)).toBeNull();
+    expect(screen.getByText('Son giriş').nextElementSibling?.textContent).toBe('—');
+  });
+
+  // Dilim 12 KK2 (PMarkaDetayEtkinlik, PMarkaDetayEtkinlikBos).
+  it('Etkinlik: girişler, cihazlar ve denetim notu', async () => {
+    const { router } = renderApp(`/markalar/${brandId}`);
+    await userEvent.click(await screen.findByRole('tab', { name: 'Etkinlik' }));
+    expect(router.state.location.search).toEqual({ sekme: 'etkinlik' });
+    const table = await screen.findByRole('table', { name: 'Girişler' });
+    expect(screen.getByText('son 30 gün · 2 giriş')).toBeTruthy();
+    const [, owner, manager] = within(table).getAllByRole('row');
+    expect(owner?.textContent).toContain('İşletme sahibiWeb20 Kas 09:1220 Kas 09:48Açık');
+    expect(manager?.textContent).toContain(
+      'Şube yöneticisiİşletme uygulaması19 Kas 08:5519 Kas 19:03Kapandı · 19 Kas 19:05',
+    );
+    const devices = screen.getByRole('table', { name: 'İşletme uygulaması cihazları' });
+    expect(within(devices).getByText('iPhone')).toBeTruthy();
+    expect(within(devices).getByText('1.0.0')).toBeTruthy();
+    expect(screen.getByText('Bu görüntüleme denetim kaydına yazıldı.')).toBeTruthy();
+  });
+
+  it('Etkinlik: sonraki sayfa imleçle eklenir; toplam ancak hepsi yüklenince yazar', async () => {
+    const calls: Record<string, unknown[]> = {};
+    const [first, second] = sessionsFixture.items;
+    renderApp(`/markalar/${brandId}?sekme=etkinlik`, {
+      calls,
+      sessions: { ...sessionsFixture, items: first ? [first] : [], nextCursor: 'sayfa-2' },
+      moreSessions: { ...sessionsFixture, items: second ? [second] : [] },
+    });
+    await screen.findByRole('table', { name: 'Girişler' });
+    expect(screen.queryByText(/giriş$/)).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Daha fazla göster' }));
+    expect(await screen.findByText('son 30 gün · 2 giriş')).toBeTruthy();
+    expect(calls[`/api/v1/admin/brands/${brandId}/sessions`]?.at(-1)).toEqual({
+      limit: '25',
+      cursor: 'sayfa-2',
+    });
+  });
+
+  it('Etkinlik boş hâli son girişi yazar; uygulama cihazı yoksa tablosu görünmez', async () => {
+    renderApp(`/markalar/${brandId}?sekme=etkinlik`, {
+      brand: { lastSignIn: { signedInUtc: '2026-10-14T09:00:00Z', fullName: 'Kaan Er' } },
+      sessions: { items: [], nextCursor: null, devices: [] },
+    });
+    expect(await screen.findByRole('heading', { name: 'Son 30 günde giriş yok' })).toBeTruthy();
+    expect(
+      await screen.findByText('Son giriş 14 Ekim, Kaan Er. Daha eski oturum kayıtları silinir.'),
+    ).toBeTruthy();
+    expect(screen.queryByRole('table')).toBeNull();
   });
 
   it('Yönetici kontör ekler; neden ve miktar gönderilir', async () => {
