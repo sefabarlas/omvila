@@ -28,6 +28,7 @@ internal sealed class SubscriptionConfiguration : IEntityTypeConfiguration<Subsc
         builder.HasIndex(x => x.TransferCode).IsUnique().HasDatabaseName(TransferCodeIndex);
         builder.HasIndex(x => x.CreditTransferCode).IsUnique().HasDatabaseName(CreditTransferCodeIndex);
         builder.HasIndex(x => x.Status);
+        builder.HasOne<TrialCampaign>().WithMany().HasForeignKey(x => x.TrialCampaignId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Plan>().WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
     }
 }

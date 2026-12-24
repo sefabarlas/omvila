@@ -65,6 +65,15 @@ public sealed class PlatformOptions
     /// <summary>TrialCredits ([DENEME KONTÖRÜ]). Boşsa hediye yazılmaz.</summary>
     public int? TrialCredits { get; set; }
 
+    /// <summary>TrialCampaignMaxDays: deneme kampanyasında en uzun süre (T-188).</summary>
+    public int TrialCampaignMaxDays { get; set; }
+
+    /// <summary>TrialCampaignMaxCredits: deneme kampanyasında en çok hediye SMS (T-188).</summary>
+    public int TrialCampaignMaxCredits { get; set; }
+
+    /// <summary>TrialOfferCacheSeconds: publicGetTrialOffer önbellek süresi (T-188).</summary>
+    public int TrialOfferCacheSeconds { get; set; }
+
     /// <summary>Fatura KDV oranı (yüzde; S-14). Boşsa vergi 0 yazılır (T-118).</summary>
     public decimal? VatRatePercent { get; set; }
 
@@ -91,6 +100,7 @@ public sealed class PlatformOptions
         && StalledOnboardingDays > 0 && StalledOnboardingDigestHour is >= 0 and <= 23 && QueueStalledOnboardingDigestIntervalMinutes > 0
         && BankImportMaxBytes > 0 && BankImportMaxRows > 0 && LaunchNotificationMaxPerIpPerHour > 0
         && !string.IsNullOrWhiteSpace(TrialPlanCode) && TrialCredits is null or > 0
+        && TrialCampaignMaxDays >= TrialDays && TrialCampaignMaxCredits >= (TrialCredits ?? 0) && TrialOfferCacheSeconds > 0
         && VatRatePercent is null or (>= 0 and <= 100)
         && OmvilaBankAccount.IsEmptyOrValid()
         && AppVersions.IsValid()

@@ -61,7 +61,7 @@ internal sealed partial class AdvanceSubscriptionStatuses(
             subscription.MarkTrialEndingNotified(now);
             await outbox.EnqueueAsync(
                 new SubscriptionTrialEnding(
-                    subscription.BrandId, subscription.TrialEndsOn!.Value, plans[subscription.PlanId], settings.TrialDays, settings.PastDueGraceDays),
+                    subscription.BrandId, subscription.TrialEndsOn!.Value, plans[subscription.PlanId], subscription.TrialLengthDays(), settings.PastDueGraceDays),
                 ct);
         }
     }

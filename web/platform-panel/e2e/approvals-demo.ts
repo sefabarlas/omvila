@@ -377,8 +377,43 @@ const features = (on: boolean[]) => ({
   prioritySupport: on[4] ?? false,
 });
 
-export async function plansDemo(page: Page) {
+const openingCampaign = {
+  id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb801',
+  name: 'Açılış',
+  startsOn: '2026-12-26',
+  endsOn: '2027-01-31',
+  trialDays: 30,
+  trialCredits: 400,
+  siteText: '31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.',
+  status: 'Active',
+  signupCount: 18,
+  version: 'W/"511"',
+};
+
+const springCampaign = {
+  ...openingCampaign,
+  id: '0193a1b2-7c4d-7e8f-9a0b-1c2d3e4fb802',
+  name: 'Bahar',
+  startsOn: '2027-03-01',
+  endsOn: '2027-03-31',
+  trialDays: 21,
+  trialCredits: 300,
+  siteText: 'Mart boyunca kaydolun, 21 gün ücretsiz kullanın.',
+  status: 'Planned',
+  signupCount: 0,
+  version: 'W/"512"',
+};
+
+/** T-188: PPlanlar (iki kampanya), PKampanyaBitir (yalnız Açılış), PPlanlarKampanyaBos ve PKampanyaEkle (boş). */
+export async function plansDemo(page: Page, campaigns: 'all' | 'opening' | 'none' = 'all') {
   await fixedScreenClock(page);
+  await respond(page, '/trial-campaigns', {
+    items: { all: [springCampaign, openingCampaign], opening: [openingCampaign], none: [] }[
+      campaigns
+    ],
+    standardTrialDays: 14,
+    standardTrialCredits: 200,
+  });
   const plan = (
     code: string,
     name: string,

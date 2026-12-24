@@ -34,11 +34,14 @@ internal sealed class SubscriptionProvisioning(
         var today = now.InZone(zone).Date;
         var profile = await brands.GetProfileAsync(brandId, ct);
         var codes = await NewTransferCodesAsync(profile?.Name, ct);
-        var subscription = Subscription.StartTrial(ids.New(), brandId, plan.Id, today, settings.TrialDays, codes, now);
+        // T-188: süren kampanya varsa koşulları kayıt anında sabitlenir; kampanya günü faturalama takvimindedir.
+        var campaign = await db.TrialCampaigns.FindActiveAsync(BillingCalendar.Today(now), ct);
+        var subscription = Subscription.StartTrial(
+            ids.New(), brandId, plan.Id, today, campaign?.TrialDays ?? settings.TrialDays, codes, now, campaign?.Id);
         db.Subscriptions.Add(subscription);
         await db.SaveChangesAsync(ct);
 
-        if (settings.TrialCredits is { } trialCredits)
+        if ((campaign?.TrialCredits ?? settings.TrialCredits) is { } trialCredits and > 0)
         {
             await credits.GrantAsync(brandId, trialCredits, nameof(Subscription), subscription.Id, ct);
         }
