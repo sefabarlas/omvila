@@ -1,0 +1,20 @@
+name: Disk aç
+description: >
+  GitHub runner'ında işin kullanmadığı hazır araçları siler. Runner'ın boş diski az; dolunca iş
+  "No space left on device" ile günlük bırakmadan ölür. Boş alan önce ve sonra yazılır.
+inputs:
+  paths:
+    description: Silinecek klasörler (boşlukla ayrılmış)
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Kullanılmayan araçları sil
+      shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+      run: |
+        df -h /
+        # Klasörler boşlukla ayrılır; tırnaksız kullanım bilerek.
+        sudo rm -rf $PATHS
+        df -h /
