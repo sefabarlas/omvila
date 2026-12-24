@@ -89,6 +89,8 @@ enum ErrorCode {
   bankTransactionAlreadyMatched(r'bank_transaction_already_matched'),
   @JsonValue(r'bank_transaction_duplicate')
   bankTransactionDuplicate(r'bank_transaction_duplicate'),
+  @JsonValue(r'trial_campaign_overlap')
+  trialCampaignOverlap(r'trial_campaign_overlap'),
   @JsonValue(r'last_owner_required')
   lastOwnerRequired(r'last_owner_required'),
   @JsonValue(r'plan_limit_exceeded')

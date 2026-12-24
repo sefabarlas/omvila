@@ -69,6 +69,7 @@ const Map<ErrorCode, String> errorMessages = {
       'Bu banka hareketi başka bir bildirimle eşleştirildi. Sayfayı yenileyin.',
   ErrorCode.bankTransactionDuplicate:
       'Bu banka referansıyla kayıtlı bir hareket var.',
+  ErrorCode.trialCampaignOverlap: 'Bu tarihlerde başka bir kampanya var.',
   ErrorCode.lastOwnerRequired: 'İşletmede en az bir işletme sahibi kalmalı.',
   ErrorCode.planLimitExceeded:
       'Markanın personel veya şube sayısı bu planın sınırını aşıyor.',

@@ -69,6 +69,9 @@ import 'package:omvila_api/src/model/admin_subscription_list_item.dart';
 import 'package:omvila_api/src/model/admin_subscription_list_item_next_step.dart';
 import 'package:omvila_api/src/model/admin_subscription_page.dart';
 import 'package:omvila_api/src/model/admin_subscription_page_counts.dart';
+import 'package:omvila_api/src/model/admin_trial_campaign.dart';
+import 'package:omvila_api/src/model/admin_trial_campaign_input.dart';
+import 'package:omvila_api/src/model/admin_trial_campaign_list.dart';
 import 'package:omvila_api/src/model/admin_undelivered_message_group.dart';
 import 'package:omvila_api/src/model/app_version_policy.dart';
 import 'package:omvila_api/src/model/appointment_created.dart';
@@ -346,6 +349,8 @@ import 'package:omvila_api/src/model/public_review_invite_brand.dart';
 import 'package:omvila_api/src/model/public_review_invite_review.dart';
 import 'package:omvila_api/src/model/public_review_invite_staff.dart';
 import 'package:omvila_api/src/model/public_search_reschedule_slots_request.dart';
+import 'package:omvila_api/src/model/public_trial_campaign.dart';
+import 'package:omvila_api/src/model/public_trial_offer.dart';
 import 'package:omvila_api/src/model/public_waitlist_entry.dart';
 import 'package:omvila_api/src/model/public_waitlist_join.dart';
 import 'package:omvila_api/src/model/public_waitlist_offer.dart';
@@ -601,6 +606,12 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return AdminSubscriptionPage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminSubscriptionPageCounts':
           return AdminSubscriptionPageCounts.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminTrialCampaign':
+          return AdminTrialCampaign.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminTrialCampaignInput':
+          return AdminTrialCampaignInput.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'AdminTrialCampaignList':
+          return AdminTrialCampaignList.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUndeliveredMessageGroup':
           return AdminUndeliveredMessageGroup.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'AdminUndeliveredMessageReason':
@@ -1278,6 +1289,10 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return PublicReviewInviteStaff.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicSearchRescheduleSlotsRequest':
           return PublicSearchRescheduleSlotsRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicTrialCampaign':
+          return PublicTrialCampaign.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'PublicTrialOffer':
+          return PublicTrialOffer.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicWaitlistEntry':
           return PublicWaitlistEntry.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'PublicWaitlistJoin':
@@ -1430,6 +1445,9 @@ final _regMap = RegExp(r'^Map<String,(.*)>$');
           return TodayWorkingInterval.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'TokenPair':
           return TokenPair.fromJson(value as Map<String, dynamic>) as ReturnType;
+        case 'TrialCampaignStatus':
+          
+          
         case 'UndeliveredMessage':
           return UndeliveredMessage.fromJson(value as Map<String, dynamic>) as ReturnType;
         case 'UnreadNotificationCount':
