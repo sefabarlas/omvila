@@ -18,6 +18,7 @@ import {
   paymentNoticesQuery,
 } from './api';
 import { BrandActivityTab } from './BrandActivityTab';
+import { BrandUsageTab } from './BrandUsageTab';
 import { CreditTransactionsTable } from './CreditTransactionsTable';
 import { shortDateTime } from './labels';
 import type { BrandTab } from './labels';
@@ -45,6 +46,8 @@ export function BrandTabPanel({
   tab: Exclude<BrandTab, 'ozet'>;
 }) {
   switch (tab) {
+    case 'kullanim':
+      return <BrandUsageTab brandId={brandId} />;
     case 'etkinlik':
       return <BrandActivityTab brandId={brandId} />;
     case 'fatura':

@@ -16,10 +16,12 @@ import {
   brandDetailDemo,
   brandsDemo,
   demoBrandId,
+  emptyUsageDemo,
   newBrandDemo,
   noSessionsDemo,
   overviewDemo,
   sessionsDemo,
+  usageDemo,
 } from './platform-demo';
 import { asAdmin } from './support';
 
@@ -134,6 +136,33 @@ const screens: ScreenCase[] = [
     setup: noSessionsDemo,
     act: (page) =>
       expect(page.getByRole('heading', { name: 'Son 30 günde giriş yok' })).toBeVisible(),
+  },
+  // Dilim 12: "Dikkat isteyen" süzgeci ve Kullanım sekmesi.
+  ...[1440, 1199, 899].map((width) => ({
+    path: '/markalar?filtre=NeedsAttention',
+    name: width === 1440 ? 'PMarkalarDikkat' : `PMarkalarDikkat${String(width)}`,
+    heading: 'Markalar',
+    setup: brandsDemo,
+    act: async (page: Page) => {
+      await expect(page.getByText('Kurulum takıldı')).toBeVisible();
+      await expect(page.getByText('Spa Moda')).toHaveCount(0);
+    },
+    viewport: { width, height: 900 },
+  })),
+  ...[1440, 1199, 899].map((width) => ({
+    path: `/markalar/${demoBrandId}?sekme=kullanim`,
+    name: width === 1440 ? 'PMarkaDetayKullanim' : `PMarkaDetayKullanim${String(width)}`,
+    heading: 'Nail Studio Moda',
+    setup: usageDemo,
+    act: (page: Page) => expect(page.getByText("son 30 gün · 96 mesajın 17'si")).toBeVisible(),
+    viewport: { width, height: 900 },
+  })),
+  {
+    path: `/markalar/${demoBrandId}?sekme=kullanim`,
+    name: 'PMarkaDetayKullanimBos',
+    heading: 'Berber Cem',
+    setup: emptyUsageDemo,
+    act: (page) => expect(page.getByRole('heading', { name: 'Henüz randevu yok' })).toBeVisible(),
   },
   {
     path: '/onay',

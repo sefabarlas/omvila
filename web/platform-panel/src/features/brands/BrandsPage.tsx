@@ -8,6 +8,7 @@ import { useSession } from '@/app/session';
 import { Page } from '@/shared/Page';
 import { QueryState } from '@/shared/QueryState';
 import { brandsQuery } from './api';
+import { AttentionCell } from './BrandAttention';
 import { BrandBadge } from './BrandBadge';
 import { BrandCell } from './BrandCell';
 import styles from './Brands.module.css';
@@ -94,6 +95,11 @@ export function BrandsPage({ filter, q }: { filter: BrandFilter; q: string }) {
                 key: 'status',
                 label: 'Durum',
                 render: (brand) => <BrandBadge {...brandStatusBadge(brand)} />,
+              },
+              {
+                key: 'attention',
+                label: 'Dikkat',
+                render: (brand) => <AttentionCell signs={brand.attention ?? []} />,
               },
               {
                 key: 'branches',
