@@ -3,18 +3,20 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:omvila_api/src/model/admin_brand_suspension.dart';
 import 'package:omvila_api/src/model/sms_sender.dart';
-import 'package:omvila_api/src/model/admin_brand_attention.dart';
-import 'package:omvila_api/src/model/admin_brand_last_sign_in.dart';
-import 'package:omvila_api/src/model/industry_code.dart';
 import 'package:omvila_api/src/model/admin_brand_timeline.dart';
-import 'package:omvila_api/src/model/admin_credit_transaction.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_subscription.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_owner.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_appointments_this_month.dart';
 import 'package:omvila_api/src/model/admin_brand_detail_credits.dart';
 import 'package:omvila_api/src/model/admin_brand_onboarding.dart';
 import 'package:omvila_api/src/model/branch_ref.dart';
+import 'package:omvila_api/src/model/admin_brand_suspension_impact.dart';
+import 'package:omvila_api/src/model/admin_brand_attention.dart';
+import 'package:omvila_api/src/model/admin_brand_last_sign_in.dart';
+import 'package:omvila_api/src/model/industry_code.dart';
+import 'package:omvila_api/src/model/admin_credit_transaction.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 // ignore: unused_import
@@ -77,6 +79,12 @@ class AdminBrandDetail {
      this.lastSignIn,
 
      this.attention,
+
+     this.hasBrandEmail,
+
+     this.suspension,
+
+     this.suspensionImpact,
 
     required  this.version,
   });
@@ -365,6 +373,44 @@ class AdminBrandDetail {
 
 
 
+      /// İşletme e-postası kayıtlı mı. false ise askıya alma ve yeniden açma e-postası gitmez; pencere bunu söyler
+  @JsonKey(
+    
+    name: r'hasBrandEmail',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final bool? hasBrandEmail;
+
+
+
+      /// \"Marka durumu\" kartındaki askı bilgisi; marka askıda değilse null
+  @JsonKey(
+    
+    name: r'suspension',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminBrandSuspension? suspension;
+
+
+
+  @JsonKey(
+    
+    name: r'suspensionImpact',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final AdminBrandSuspensionImpact? suspensionImpact;
+
+
+
       /// Kaynak sürümü (ETag ile aynı değer)
   @JsonKey(
     
@@ -404,6 +450,9 @@ class AdminBrandDetail {
       other.timeline == timeline &&
       other.lastSignIn == lastSignIn &&
       other.attention == attention &&
+      other.hasBrandEmail == hasBrandEmail &&
+      other.suspension == suspension &&
+      other.suspensionImpact == suspensionImpact &&
       other.version == version;
 
     @override
@@ -430,6 +479,9 @@ class AdminBrandDetail {
         timeline.hashCode +
         (lastSignIn == null ? 0 : lastSignIn.hashCode) +
         attention.hashCode +
+        hasBrandEmail.hashCode +
+        (suspension == null ? 0 : suspension.hashCode) +
+        suspensionImpact.hashCode +
         version.hashCode;
 
   factory AdminBrandDetail.fromJson(Map<String, dynamic> json) => _$AdminBrandDetailFromJson(json);

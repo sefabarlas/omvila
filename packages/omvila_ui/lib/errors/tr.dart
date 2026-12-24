@@ -14,6 +14,9 @@ const Map<ErrorCode, String> errorMessages = {
   ErrorCode.bookingDisabled: 'Online randevu kapalı. Salonu arayın.',
   ErrorCode.subscriptionReadOnly:
       'Aboneliğiniz salt okunur. Değişiklik yapmak için ödemeyi tamamlayın.',
+  ErrorCode.brandSuspended:
+      'Hesabınız askıda. Bilgi için işletme sahibi OMVILA ile iletişime '
+      'geçebilir.',
   ErrorCode.customerBlocked: 'Randevu için salonu arayın.',
   ErrorCode.notFound: 'Aradığınız kayıt bulunamadı.',
   ErrorCode.accessCodeInvalid: 'Bu randevu bulunamadı.',

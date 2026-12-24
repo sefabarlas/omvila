@@ -6,6 +6,7 @@
 import 'package:omvila_api/src/model/manage_session_brand.dart';
 import 'package:omvila_api/src/model/manage_session_membership.dart';
 import 'package:omvila_api/src/model/subscription_banner.dart';
+import 'package:omvila_api/src/model/manage_suspension.dart';
 import 'package:omvila_api/src/model/message_channels.dart';
 import 'package:omvila_api/src/model/manage_session_user.dart';
 import 'package:omvila_api/src/model/branch_ref.dart';
@@ -32,6 +33,8 @@ class ManageSession {
     required  this.user,
 
     required  this.brand,
+
+     this.suspension,
 
      this.messageChannels,
 
@@ -69,6 +72,19 @@ class ManageSession {
 
 
   final ManageSessionBrand brand;
+
+
+
+      /// Askı bilgisi (\"Hesabınız askıda\" ekranı); marka askıda değilse null. Alan yoksa (eski sunucu) istemci brand.status'a bakar.
+  @JsonKey(
+    
+    name: r'suspension',
+    required: false,
+    includeIfNull: false,
+  )
+
+
+  final ManageSuspension? suspension;
 
 
 
@@ -164,6 +180,7 @@ class ManageSession {
     bool operator ==(Object other) => identical(this, other) || other is ManageSession &&
       other.user == user &&
       other.brand == brand &&
+      other.suspension == suspension &&
       other.messageChannels == messageChannels &&
       other.googleCalendarEnabled == googleCalendarEnabled &&
       other.membership == membership &&
@@ -176,6 +193,7 @@ class ManageSession {
     int get hashCode =>
         user.hashCode +
         brand.hashCode +
+        (suspension == null ? 0 : suspension.hashCode) +
         messageChannels.hashCode +
         googleCalendarEnabled.hashCode +
         membership.hashCode +

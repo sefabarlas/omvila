@@ -83,6 +83,8 @@ lib/src/model/admin_brand_ref.dart
 lib/src/model/admin_brand_session.dart
 lib/src/model/admin_brand_session_page.dart
 lib/src/model/admin_brand_status_change.dart
+lib/src/model/admin_brand_suspension.dart
+lib/src/model/admin_brand_suspension_impact.dart
 lib/src/model/admin_brand_timeline.dart
 lib/src/model/admin_brand_usage.dart
 lib/src/model/admin_brand_usage_undelivered_messages.dart
@@ -298,6 +300,7 @@ lib/src/model/manage_session_membership.dart
 lib/src/model/manage_session_sms_credits.dart
 lib/src/model/manage_session_user.dart
 lib/src/model/manage_set_staff_services_request.dart
+lib/src/model/manage_suspension.dart
 lib/src/model/manage_today.dart
 lib/src/model/manage_user.dart
 lib/src/model/manage_user_list.dart

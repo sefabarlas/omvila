@@ -73,6 +73,7 @@ RFC 9457 `application/problem+json`:
 | 403 | `forbidden` | İzin yok | "Bu sayfayı görme yetkiniz yok" |
 | 403 | `booking_disabled` | Salon online randevu almıyor (salt okunur abonelik veya kapalı) | "Online randevu kapalı · Salonu arayın" |
 | 403 | `subscription_read_only` | Salt okunur abonelikte yazma | Kırmızı şerit |
+| 403 | `brand_suspended` | Marka askıda; açık kalan uçlar dışındaki bütün `manage` uçları (T-189) | "Hesabınız askıda" tam ekranı |
 | 403 | `customer_blocked` | Engellenmiş müşteri online randevu almaya çalıştı | "Randevu için salonu arayın" |
 | 404 | `not_found` | Yok veya kapsam dışı | "Bulunamadı" |
 | 404 | `access_code_invalid` | SMS bağlantısı geçersiz veya süresi dolmuş | "Bu randevu bulunamadı" |
@@ -125,6 +126,13 @@ RFC 9457 `application/problem+json`:
 - Uygulama yüzeyden çıkar: `/manage` → `Business`, `/me` ve `/public` → `Customer`. Başlık yoksa (web paneli, rezervasyon sayfası) denetim yapılmaz.
 - Sürüm, `publicGetAppVersionPolicy`'deki `minimumVersion`'dan eskiyse istek işlenmeden `426 app_update_required` döner (`meta.minimumVersion`, `meta.storeUrl`). `publicGetAppVersionPolicy` bu denetimden muaftır.
 - Uygulama açılışta ve ön plana dönünce kuralı okur; okuyamazsa engel koymaz. Kurallar platform panelinde (`adminListAppVersionPolicies`, `adminUpdateAppVersionPolicy`) düzenlenir, kodda yazmaz.
+
+## Askıdaki marka (T-189)
+- Marka `Suspended` iken salon jetonuyla gelen her `manage` isteği, okuma dahil, `403 brand_suspended` döner. Durum her istekte veritabanından okunur; jetonun süresi beklenmez. Denetim ortak olduğu için işlemlerin yanıt listesinde tek tek yazılmaz.
+- Açık kalan uçlar: `manageGetSession`, `manageRefreshToken`, `manageLogout`; veri dışa aktarma (`manageRequestDataExport`, `manageGetLatestDataExport`); işletmeyi kapatma (`manageGetBrandClosureTerms`, `manageGetBrandClosureRequest`, `manageRequestBrandClosure`); hesap silme (`manageRequestAccountDeletionOtp`, `manageDeleteAccount`). Bu uçlarda rol ve izin kuralları değişmez. Jeton istemeyen giriş uçları da açıktır.
+- Yeni `manage` ucu askıda kendiliğinden kapalıdır; açık kalması gerekiyorsa bu listeye eklenir.
+- İstemci bu kodu alınca `manageGetSession`'ı yeniden okur ve "Hesabınız askıda" ekranını gösterir.
+- Public uçlar `brand_suspended` dönmez: yeni randevu ve müşterinin saat değişikliği `403 booking_disabled` alır; randevu görüntüleme ve iptal çalışır.
 
 ## Sürümleme
 - `/api/v1` içinde yalnız geriye uyumlu değişiklik: yeni isteğe bağlı alan, yeni uç, yeni enum değeri.

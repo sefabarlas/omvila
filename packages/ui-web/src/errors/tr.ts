@@ -12,6 +12,7 @@ export const errorMessages: Record<ErrorCode, string> = {
   forbidden: 'Bu sayfayı görme yetkiniz yok.',
   booking_disabled: 'Online randevu kapalı. Salonu arayın.',
   subscription_read_only: 'Aboneliğiniz salt okunur. Değişiklik yapmak için ödemeyi tamamlayın.',
+  brand_suspended: 'Hesabınız askıda. Bilgi için işletme sahibi OMVILA ile iletişime geçebilir.',
   customer_blocked: 'Randevu için salonu arayın.',
   not_found: 'Aradığınız kayıt bulunamadı.',
   access_code_invalid: 'Bu randevu bulunamadı.',

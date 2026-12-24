@@ -19,6 +19,8 @@ enum ErrorCode {
   bookingDisabled(r'booking_disabled'),
   @JsonValue(r'subscription_read_only')
   subscriptionReadOnly(r'subscription_read_only'),
+  @JsonValue(r'brand_suspended')
+  brandSuspended(r'brand_suspended'),
   @JsonValue(r'customer_blocked')
   customerBlocked(r'customer_blocked'),
   @JsonValue(r'not_found')

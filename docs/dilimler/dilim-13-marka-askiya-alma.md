@@ -1,6 +1,6 @@
 # Dilim 13: Markayı askıya alma
 
-> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sırada sözleşme var. Uygulama açılıştan (26 Aralık 2026) sonradır.
+> Kapsam ve K1–K6 ürün sahibince onaylandı (24 Aralık 2026). Bütün tasarımlar da onaylandı (24 Aralık 2026). Sözleşme ve alan belgeleri hazır (3. PR); sırada API var. Uygulama açılıştan (26 Aralık 2026) sonradır.
 
 ## Amaç
 OMVILA ekibi, kuralları ihlal eden veya sahte olan bir markanın kullanımını platform panelinden durdurur ve yeniden açar. Veri silinmez, müşterilerin var olan randevuları bozulmaz.
@@ -83,7 +83,7 @@ Eklemeler kırıcı değildir.
 - `ErrorCode`: `brand_suspended` (403; "Hesabınız askıda").
 - `AdminBrandStatusChange`: isteğe bağlı `messageToBrand` ve `noticeGiven`; `Suspended` isteğinde yoksa 400 `validation_failed`. Uç bugün hiçbir istemcide kullanılmaz.
 - `adminChangeBrandStatus` açıklaması: `Onboarding` da askıya alınır; "Identity modülü" ifadesi Tenancy olarak düzeltilir.
-- `adminGetBrand`: `suspension` (tarih, askıya alan, bildirim seçimi, salona not, iç neden, askıda saati geçen randevu sayısı) ve askıya alma penceresi için yaklaşan ve bekleyen randevu sayıları.
+- `adminGetBrand`: `suspension` (tarih, askıya alan, bildirim seçimi, salona not, iç neden, askıda saati geçen randevu sayısı), askıya alma penceresi için yaklaşan ve bekleyen randevu sayıları (`suspensionImpact`) ve işletme e-postasının olup olmadığı (`hasBrandEmail`).
 - `manageGetSession`: `suspension` (tarih; not yalnız Owner'a). `brand.status` zaten `Suspended` döner.
 
 Eski OMVILA İşletme sürümü yeni kodu tanımaz ve genel hata gösterir; erişim yine kapalıdır.

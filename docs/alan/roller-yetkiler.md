@@ -102,6 +102,9 @@ Yetki kontrolü **izin tabanlıdır**: uç nokta bir izin kodu ister (`.RequireP
 - Platform kullanıcısı marka verisini **değiştiremez**. Randevu, müşteri ve hizmet gibi kayıtları yalnız görüntüler. Değişiklik yalnız platform kavramlarında yapılır: plan, kontör, durum, eşleştirme.
 - Platform ekranlarında müşteri telefonu her zaman maskelidir.
 
+### Askıdaki marka (T-189)
+Marka `Suspended` iken salon rollerinin izinleri değişmez, ama açık kalan uçlar dışında bütün `manage` uçları `403 brand_suspended` döner. Owner oturum özetini ve OMVILA'nın notunu görür, verisini dışa aktarır, işletmeyi kapatma talebi gönderir. BranchManager ve Staff notu görmez, dışa aktaramaz; hesabını silebilir.
+
 ## Müşteri (`me` audience)
 - Yalnız kendi `Customer` kaydına bağlı verileri görür: randevular (tüm markalarda), paketler, ödemeler (salt okunur), değerlendirmeler, rızalar.
 - Bir markadaki `BrandCustomer.Notes`, etiketler, `StaffNote` ve sayaçlar müşteriye **asla** dönmez.
