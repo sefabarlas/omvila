@@ -152,7 +152,7 @@ public sealed class TrialCampaignTests(PostgresFixture db) : IAsyncLifetime
 
     private Task<ManageApi.Response> WriteAsync(HttpMethod method, string path, object? body, string token, string? ifMatch = null) =>
         _api.SendAsync(method, path, body, token, ifMatch is null
-            ? new Dictionary<string, string>(StringComparer.Ordinal) { ["Idempotency-Key"] = $"0193a8f0-0000-7000-8000-{Interlocked.Increment(ref _requests):D12}" }
+            ? new Dictionary<string, string>(StringComparer.Ordinal) { ["Idempotency-Key"] = $"0193a8f0-0000-7000-8188-{Interlocked.Increment(ref _requests):D12}" }
             : new Dictionary<string, string>(StringComparer.Ordinal) { ["If-Match"] = ifMatch });
 
     private Task<int> TrialDaysAsync(string brand) => _api.ScalarAsync<int>($"""
