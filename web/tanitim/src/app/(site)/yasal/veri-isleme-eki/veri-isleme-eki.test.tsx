@@ -40,7 +40,7 @@ describe('Veri işleme eki', () => {
   it('başlık, sürüm, bölümler ve bölüm listesi; sürüm kullanım koşullarıyla aynı', () => {
     renderPage();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Veri işleme eki');
-    expect(screen.getByText('Sürüm: 19 Aralık 2026')).toBeTruthy();
+    expect(screen.getByText('Sürüm: 24 Aralık 2026')).toBeTruthy();
     expect(dataProcessing.version).toBe(terms.version);
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual(dataProcessing.sections.map((s) => s.title));
