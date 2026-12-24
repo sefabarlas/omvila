@@ -277,10 +277,60 @@ const screens: ScreenCase[] = [
     path: '/planlar',
     name: 'PPlanlar',
     heading: 'Planlar ve fiyat',
-    setup: plansDemo,
+    setup: (page) => plansDemo(page),
     act: async (page) => {
       await expect(page.getByText('241 marka')).toBeVisible();
       await expect(page.getByRole('button', { name: 'Planı düzenle' })).toBeDisabled();
+    },
+  },
+  // T-188: deneme kampanyaları (Yönetici).
+  {
+    path: '/planlar',
+    name: 'PPlanlarKampanyaBos',
+    heading: 'Planlar ve fiyat',
+    setup: async (page) => {
+      await asAdmin(page);
+      await plansDemo(page, 'none');
+    },
+    act: (page) => expect(page.getByText('Kampanya yok')).toBeVisible(),
+    viewport: { width: 1440, height: 960 },
+  },
+  {
+    path: '/planlar',
+    name: 'PKampanyaEkle',
+    heading: 'Planlar ve fiyat',
+    setup: async (page) => {
+      await asAdmin(page);
+      await plansDemo(page, 'none');
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Kampanya ekle' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Kampanya ekle' });
+      await dialog.getByLabel('Kampanya adı').fill('Açılış');
+      await dialog.getByLabel('Başlangıç').fill('2026-12-26');
+      await dialog.getByLabel('Son kayıt günü').fill('2027-01-31');
+      await dialog.getByLabel('Deneme süresi (gün)').fill('30');
+      await dialog.getByLabel('Deneme hediyesi (SMS)').fill('400');
+      await dialog
+        .getByLabel('Sitede görünen metin')
+        .fill('31 Ocak’a kadar kaydolun, 30 gün ücretsiz kullanın.');
+      await settle(page);
+    },
+    viewport: { width: 1440, height: 960 },
+  },
+  {
+    path: '/planlar',
+    name: 'PKampanyaBitir',
+    heading: 'Planlar ve fiyat',
+    setup: async (page) => {
+      await asAdmin(page);
+      await plansDemo(page, 'opening');
+    },
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Bitir: Açılış' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Kampanyayı bitir' });
+      await expect(dialog.getByText(/18 markanın hakkı değişmez/)).toBeVisible();
+      await settle(page);
     },
   },
   // T-183: uygulama sürümleri (Yönetici; tasarımdaki gibi Düzenle açık).
