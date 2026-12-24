@@ -9,7 +9,7 @@ namespace Omvila.Infrastructure.Http;
 
 /// <summary>
 /// Veritabanı garantilerinden gelen hataları sözleşme kodlarına çevirir (kodlama-dotnet.md § Hata eşleme):
-/// eşzamanlılık → 412 concurrency_conflict, 23P01 (çakışma engeli) → 409 slot_taken,
+/// eşzamanlılık → 412 concurrency_conflict, 23P01 (çakışma engeli) → 409 slot_taken (kayıtlı kısıtta kendi kodu),
 /// 23505 (kayıtlı benzersiz indeks) → 409 indekse eşlenen kod. Diğerleri varsayılan 500'e düşer.
 /// </summary>
 internal sealed class DatabaseExceptionHandler(
@@ -45,6 +45,8 @@ internal sealed class DatabaseExceptionHandler(
         var postgres = exception as PostgresException ?? exception.InnerException as PostgresException;
         return postgres switch
         {
+            { SqlState: PostgresErrorCodes.ExclusionViolation, ConstraintName: { } name } when _uniqueCodes.TryGetValue(name, out var code)
+                => (StatusCodes.Status409Conflict, code),
             { SqlState: PostgresErrorCodes.ExclusionViolation } => (StatusCodes.Status409Conflict, ErrorCodes.SlotTaken),
             { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: { } name } when _uniqueCodes.TryGetValue(name, out var code)
                 => (StatusCodes.Status409Conflict, code),

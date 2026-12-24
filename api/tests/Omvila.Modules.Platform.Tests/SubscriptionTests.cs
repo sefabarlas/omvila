@@ -28,6 +28,10 @@ public sealed class SubscriptionTests
         subscription.PaymentMethod.ShouldBeNull();
     }
 
+    // Kural: T-188 — deneme bitiş e-postası süreyi genel ayardan değil abonelikten okur.
+    [Fact]
+    public void TrialLengthDays_ComesFromSubscription() => Trial().TrialLengthDays().ShouldBe(TrialDays);
+
     [Fact]
     public void MarkPastDue_TrialOver_StartsFirstPaidPeriodAtTrialEnd()
     {
