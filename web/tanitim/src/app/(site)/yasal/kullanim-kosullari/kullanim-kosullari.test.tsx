@@ -33,7 +33,11 @@ describe('Kullanım koşulları', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Kullanım koşulları');
     expect(screen.getByText('Sürüm: 24 Aralık 2026')).toBeTruthy();
     // Kural: T-188 — ilan edilen kampanya süresi standart denemenin önüne geçer.
-    expect(screen.getByText(/Kayıt olduğunuz gün daha uzun süreli bir deneme kampanyası ilan edilmişse o süre geçerlidir\./)).toBeTruthy();
+    expect(
+      screen.getByText(
+        /Kayıt olduğunuz gün daha uzun süreli bir deneme kampanyası ilan edilmişse o süre geçerlidir\./,
+      ),
+    ).toBeTruthy();
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual(terms.sections.map((s) => s.title));
     expect(titles).toContain('Ödemeler ve kapora');
