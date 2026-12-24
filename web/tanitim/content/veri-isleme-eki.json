@@ -1,6 +1,6 @@
 {
   "$comment": "Veri işleme eki (/yasal/veri-isleme-eki/, VeriIslemeEki.png). Kullanım koşullarının parçasıdır; sürümü kullanım koşullarıyla aynı tutulur (scripts/check_legal_versions.py). Gerekçe ve varsayımlar: docs/hukuk/veri-isleme-eki-taslak.md. {ARSIV_GUNU} site.json cancelledArchiveDays.",
-  "version": "2026-12-19",
+  "version": "2026-12-24",
   "title": "Veri işleme eki",
   "lead": "Salonların müşteri verilerini salon adına nasıl işlediğimizi anlatıyoruz. Bu ek kullanım koşullarının parçasıdır; işletme hesabı açılırken koşullarla birlikte kabul edilir.",
   "sections": [

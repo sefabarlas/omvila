@@ -1,6 +1,6 @@
 # Kullanım koşulları ve İletişim: gerekçe (inceleme için)
 
-Durum: **ürün sahibi onayladı** (T-155; 2026-12-19 sürümü H-07 ile). Sürüm 2026-12-19: salonun elle eklediği müşteriyi bilgilendirme yükümlülüğü (K3), [veri işleme eki](veri-isleme-eki-taslak.md) bağlantısı, doğrulama kodu ve bildirim kanallarında WhatsApp. Hukukçu incelemesinden geçmedi; mevzuat araştırmasıyla yazıldı. Metnin kendisi `web/tanitim/content/kullanim-kosullari.json`, İletişim sayfası `web/tanitim/src/app/(site)/yasal/iletisim/page.tsx`.
+Durum: **ürün sahibi onayladı** (T-155; 2026-12-19 sürümü H-07, 2026-12-24 sürümü T-188 ile). Sürüm 2026-12-19: salonun elle eklediği müşteriyi bilgilendirme yükümlülüğü (K3), [veri işleme eki](veri-isleme-eki-taslak.md) bağlantısı, doğrulama kodu ve bildirim kanallarında WhatsApp. Hukukçu incelemesinden geçmedi; mevzuat araştırmasıyla yazıldı. Metnin kendisi `web/tanitim/content/kullanim-kosullari.json`, İletişim sayfası `web/tanitim/src/app/(site)/yasal/iletisim/page.tsx`.
 
 Hizmet sağlayıcının kimliği depoda yazılmaz. `{AD_SOYAD}`, `{ADRES}`, `{EPOSTA}` KVKK metniyle aynı ortam değişkenlerinden (`NEXT_PUBLIC_VERI_SORUMLUSU_*`) derlemede dolar. İletişim sayfasındaki telefon (`NEXT_PUBLIC_ILETISIM_TELEFON`, E.164) ve vergi bilgisi (`NEXT_PUBLIC_ILETISIM_VERGI`) isteğe bağlıdır; boşsa satır çıkmaz. Şirket kurulunca ad yerine ticaret unvanı, vergi bilgisi yerine MERSİS no ve KEP adresi gelir.
 
@@ -31,6 +31,12 @@ Hizmet sağlayıcının kimliği depoda yazılmaz. `{AD_SOYAD}`, `{ADRES}`, `{EP
 - **Giriş kodu:** "SMS koduyla" yerine "WhatsApp veya SMS ile gelen doğrulama koduyla" (14.12.2026 kararı); rezervasyon sayfasında "doğrulama koduyla".
 - **Mesajlar ve bildirimler** (eski başlık "SMS, bildirim ve e-posta"): işlem mesajları uygulama bildirimi, WhatsApp, SMS veya e-postayla gider; WhatsApp mesajları Meta onaylı şablonla, kampanyasız (K2, ürün kuralı 3).
 - Koşullar 15 gün önceden bildirim taahhüdü içerir; bu sürüm canlıya çıkıştan (26.12.2026) önce, ücretli salon yokken yayımlandığı için bildirim yapılmaz. Sürüm kayıttaki kabule `Legal:TermsOfUseVersion` ile yazılır.
+
+## 2026-12-24 değişikliği (T-188; ürün sahibi onayı 2026-12-24)
+
+- **Deneme kampanyası** (Abonelik ve ücretler): "Kayıt olduğunuz gün daha uzun süreli bir deneme kampanyası ilan edilmişse o süre geçerlidir." Kampanyanın adı, süresi ve tarihi metne yazılmaz; platform panelinden değişir.
+- Veri işleme ekinin metni değişmedi; sürümü koşullarla aynı tutulduğu için yenilendi.
+- Canlıya çıkıştan (26.12.2026) önce yayımlanır; önceki sürümdeki gerekçeyle 15 günlük bildirim yapılmaz.
 
 ## Varsayımlar (ürün sahibi onayı gerekir)
 

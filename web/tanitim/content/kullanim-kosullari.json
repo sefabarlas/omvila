@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19",
+  "version": "2026-12-24",
   "title": "Kullanım koşulları",
   "lead": "OMVILA'yı işletmeniz için ya da bir işletmeden randevu almak için kullanırken geçerli olan kuralları anlatıyoruz. Hesap açtığınızda veya randevu talebi gönderdiğinizde bu koşulların o günkü sürümü geçerlidir.",
   "sections": [
@@ -71,7 +71,7 @@
       "blocks": [
         {
           "ul": [
-            "Yeni işletme hesabı {DENEME_GUNU} günlük ücretsiz denemeyle başlar. Deneme için ödeme bilgisi istenmez; deneme bitince plan seçmezseniz hesap kendiliğinden ücretli olmaz.",
+            "Yeni işletme hesabı {DENEME_GUNU} günlük ücretsiz denemeyle başlar. Kayıt olduğunuz gün daha uzun süreli bir deneme kampanyası ilan edilmişse o süre geçerlidir. Deneme için ödeme bilgisi istenmez; deneme bitince plan seçmezseniz hesap kendiliğinden ücretli olmaz.",
             "Plan ücretleri, plan sınırları ve SMS kontörü paketleri [Fiyatlar](/fiyatlar/) sayfasında yazar. Fiyatlara KDV dahil değildir.",
             "Ödeme, faturadaki açıklama koduyla OMVILA'nın banka hesabına havale veya EFT ile yapılır. Ödeme eşleşince fatura düzenlenir ve panelde görünür.",
             "Ödeme gününden sonra {GECIKME_GUNU} gün içinde ödeme yapılmazsa hesap salt okunur olur: veriler görünür ve dışa aktarılabilir, ancak online randevu, yeni randevu ve SMS gönderimi kapanır. Var olan randevuların hatırlatmaları gider. Ödeme yapılınca hesap yeniden açılır.",
