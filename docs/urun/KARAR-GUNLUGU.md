@@ -146,6 +146,10 @@ Hukukçu yokken ürün sahibi ve ajan birlikte verdi; mevzuat ve Meta'nın yayı
 - **K4. Aydınlatma metinleri güncellenir** ([aydinlatma-taslak.md](../hukuk/aydinlatma-taslak.md), sürüm 2026-12-17): OMVILA'nın metnine WhatsApp ile giden doğrulama kodu (veri sorumlusu OMVILA; salon kullanıcıları ve müşteri uygulaması) ve Meta yurt dışı aktarımı; iki metinde Meta'nın konumu "ABD ve hizmet verdiği diğer ülkeler", Meta'nın bazı verileri kendi şartlarına göre kendi amaçlarıyla da işleyebileceği, SMS seçeneği ve aktarımın dayanağı (standart sözleşme). "Kurum'a bildirildi" ifadesi bildirim yapılmadan yayımlanmaz.
 - **Kabul edilen riskler:** (1) Salon müşteri verisinde OMVILA veri işleyendir; doğru tür SS-3 (işleyenden işleyene) olabilir, Meta'nın eki yalnız SS-2'yi kurar. (2) WhatsApp LLC'nin imzası yok; Kurum'un ölçütüne göre sözleşme geçersiz sayılabilir, aktarım md. 9'a aykırı ve bildirim eksik görülebilir (md. 18 idari para cezası; şikâyet veya ihlalle açılır). Ürün sahibi bu riski 17.12.2026'da bilerek üstlendi (K1 (a)–(d)). (3) Formu göndermenin Meta'nın onay politikasına yettiği. (4) 12 Aralık'ta şartlar kabul edildikten sonra bildirim yapılana kadar giden test mesajları.
 
+### Markayı askıya alma kararları (24 Aralık 2026; T-189, [Dilim 13](../dilimler/dilim-13-marka-askiya-alma.md))
+
+Platform ekibi bir markanın kullanımını durdurabilir. Askıda salon paneli ve OMVILA İşletme tamamen kapanır; sahip yalnız verisini dışa aktarır, kapatma talebi gönderir veya hesabını siler. Salona ayrı bir not gösterilir, iç neden denetim kaydında kalır. Abonelik süresi durur. Onaylı randevular ve hatırlatmaları sürer; askıda saati geçen randevu otomatik "Gelmedi" olmaz. Üst süre yoktur.
+
 ## v2'ye ertelenenler
 
 Sıra, faz ve durum [yol-haritasi.md](yol-haritasi.md) dosyasındadır; burada kararlar ve gerekçeleri durur.

@@ -46,6 +46,8 @@ Proje: `web/salon-panel` · Klasör: `design/ekranlar/salon-paneli/`
 |---|---|---|---|---|
 | [Giris](ekranlar/salon-paneli/Giris.png) | Panele giriş (telefon) | 1 | manageRequestOtp | ✓ |
 | [GirisKod](ekranlar/salon-paneli/GirisKod.png) | Kod + 30 gün hatırla | 1 | manageVerifyOtp | ✓ |
+| [HesapAskida](ekranlar/salon-paneli/HesapAskida.png) | Hesabınız askıda (sahip): OMVILA notu, dışa aktarma | 13 | manageGetSession, manageRequestDataExport | ✓ |
+| [HesapAskidaPersonel](ekranlar/salon-paneli/HesapAskidaPersonel.png) | İşletme hesabı askıda (diğer roller, notsuz) | 13 | manageGetSession | ✓ |
 | [Kayit](ekranlar/salon-paneli/Kayit.png) | İşletmenizi oluşturun; "Kullanım koşullarını okudum, kabul ediyorum" (bağlantı yeni sekmede) ve altında aydınlatma bilgisi (T-156) | 1 | manageRequestOtp, manageSignup | ✓ |
 | [KayitKurulum](ekranlar/salon-paneli/KayitKurulum.png) | İlk randevuya 4 adım | 1 | manageGetOnboarding | ✓ |
 | [GenelBakis](ekranlar/salon-paneli/GenelBakis.png) | Genel bakış (bento, gün akışı, dikkat isteyenler ve tekrar zamanı satırı, doluluk) | 3 / 6 / C1 | manageGetOverview, manageListPendingApprovals | ✓ |
@@ -173,6 +175,9 @@ Proje: `web/platform-panel` · Klasör: `design/ekranlar/platform-paneli/`
 | [PMarkalarDikkat](ekranlar/platform-paneli/PMarkalarDikkat.png) | Markalar: "Dikkat isteyen" süzgeci | 12 | adminListBrands | ✓ |
 | [PMarkaDetay](ekranlar/platform-paneli/PMarkaDetay.png) | Marka detayı: zaman çizelgesi, son giriş, kontör hareketleri | 6, 12 | adminGetBrand, adminGrantCredits | ✓ |
 | [PMarkaDetayYonetici](ekranlar/platform-paneli/PMarkaDetayYonetici.png) | Marka detayı: Yönetici rolü | 6 | adminGetBrand | ✓ |
+| [PMarkaDetayAskiyaAl](ekranlar/platform-paneli/PMarkaDetayAskiyaAl.png) | Markayı askıya al penceresi: bildirim, salona not, iç neden | 13 | adminChangeBrandStatus | ✓ |
+| [PMarkaDetayAskida](ekranlar/platform-paneli/PMarkaDetayAskida.png) | Marka detayı: askıdaki marka, şerit ve Marka durumu kartı | 13 | adminGetBrand | ✓ |
+| [PMarkaDetayYenidenAc](ekranlar/platform-paneli/PMarkaDetayYenidenAc.png) | Markayı yeniden aç penceresi | 13 | adminChangeBrandStatus | ✓ |
 | [PMarkaDetayKontor](ekranlar/platform-paneli/PMarkaDetayKontor.png) | Marka detayı: Kontör sekmesi | 6 | adminListBrandCreditTransactions | ✓ |
 | [PMarkaDetayKurulum](ekranlar/platform-paneli/PMarkaDetayKurulum.png) | Marka detayı: kurulumu bitmemiş marka, Kurulum kartı ve dikkat şeridi | 12 | adminGetBrand | ✓ |
 | [PMarkaDetayEtkinlik](ekranlar/platform-paneli/PMarkaDetayEtkinlik.png) | Marka detayı: Etkinlik sekmesi (son 30 günün girişleri, uygulama cihazları) | 12 | adminListBrandSessions | ✓ |
@@ -300,6 +305,8 @@ Proje: `mobile/isletme` · Klasör: `design/ekranlar/isletme-uygulamasi/`
 | [HesapSilindi](ekranlar/isletme-uygulamasi/HesapSilindi.png) | Hesabınız silindi (personel; "Kapat" girişe döner) | D2 | — | ✓ |
 | [IsletmeKapat](ekranlar/isletme-uygulamasi/IsletmeKapat.png) | Hesabı sil (sahip): işletmeyi kapatma talebi, kapatılınca ne olur | D2 | manageRequestAccountDeletionOtp | ✓ |
 | [IsletmeKapatTalep](ekranlar/isletme-uygulamasi/IsletmeKapatTalep.png) | Kapatma talebi alındı (bekleyen talep varken Hesabı sil bu ekranı açar) | D2 | manageGetBrandClosureRequest | ✓ |
+| [HesapAskida](ekranlar/isletme-uygulamasi/HesapAskida.png) | Hesabınız askıda (sahip): OMVILA notu, dışa aktarma, Hesabı sil | 13 | manageGetSession, manageRequestDataExport | ✓ |
+| [HesapAskidaPersonel](ekranlar/isletme-uygulamasi/HesapAskidaPersonel.png) | İşletme hesabı askıda (diğer roller, notsuz) | 13 | manageGetSession | ✓ |
 | [BildirimAyar](ekranlar/isletme-uygulamasi/BildirimAyar.png) | Bildirim ayarları | 5 | manageGetMyNotificationPreferences | ✓ |
 | [IsletmeBilgileri](ekranlar/isletme-uygulamasi/IsletmeBilgileri.png) | İşletme bilgileri: ad, tür (7), seçili şubenin adı, adresi, ilçesi, ili, telefonu; "Şube ekle" (settings.manage; #492) | 10 | manageGetBrand, manageUpdateBrand, manageGetBranch, manageUpdateBranch | ✓ |
 | [SubeEkle](ekranlar/isletme-uygulamasi/SubeEkle.png) | Şube ekle: ad, adres, ilçe, il, telefon; saatleri ve fiyatları seçili şubeden kopyala veya sonra gir (#492) | 10 | manageCreateBranch | ✓ |
@@ -405,6 +412,8 @@ Proje: `api (Notifications) + mağaza` · Klasör: `design/ekranlar/bildirim-dag
 | [EpostaDeneme](ekranlar/bildirim-dagitim/EpostaDeneme.png) | Deneme bitiyor | 6 | — | — |
 | [EpostaKontor](ekranlar/bildirim-dagitim/EpostaKontor.png) | Kontör azaldı | 6 | — | — |
 | [EpostaOdemeHata](ekranlar/bildirim-dagitim/EpostaOdemeHata.png) | Ödeme alınamadı | 6 | — | — |
+| [EpostaAski](ekranlar/bildirim-dagitim/EpostaAski.png) | Hesap askıya alındı (OMVILA notuyla) | 13 | — | — |
+| [EpostaAskiKalkti](ekranlar/bildirim-dagitim/EpostaAskiKalkti.png) | Hesap yeniden açıldı | 13 | — | — |
 | [Ikonlar](ekranlar/bildirim-dagitim/Ikonlar.png) | Uygulama ikonları | 5 | — | — |
 | [MagazaIsletme](ekranlar/bildirim-dagitim/MagazaIsletme.png) | Mağaza: İşletme (10 görsel) | 5 | — | — |
 | [MagazaMusteri](ekranlar/bildirim-dagitim/MagazaMusteri.png) | Mağaza: müşteri (8 görsel) | 5 | — | — |

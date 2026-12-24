@@ -16,6 +16,7 @@ Her dilim, uçtan uca çalışan ve gösterilebilen bir parçadır: sözleşme +
 | 10 | [Salon yönetimi OMVILA İşletme'de (A8)](dilim-10-isletme-uygulamasi-yonetim.md) | isletme, salon-panel | Uygulandı (Parça 1–3, 12 Aralık 2026; [karşılaştırma kaydı](dilim-10-tasarim-karsilastirma.md)); ürün sahibi demosu bekliyor |
 | 11 | [Ürün satışı ve stok (C3)](dilim-11-urun-satisi-stok.md) | api, salon-panel | Uygulandı ([karşılaştırma kaydı](dilim-11-tasarim-karsilastirma.md)); tasarım ve varsayımlar (T-175) onaylandı (12 Aralık 2026); tamamlandı, ürün sahibi demosu yapıldı (19 Aralık 2026, test sunucusu) |
 | 12 | [Platform panelinde marka takibi](dilim-12-marka-takibi.md) | api, platform-panel | Uygulandı ([karşılaştırma kaydı](dilim-12-tasarim-karsilastirma.md)); tasarım ürün sahibince onaylandı (24 Aralık 2026); ürün sahibi demosu bekliyor, canlıya dağıtım 26 Aralık 2026'dan sonra |
+| 13 | [Markayı askıya alma](dilim-13-marka-askiya-alma.md) | api, platform-panel, salon-panel, isletme | Kapsam, kararlar ve tasarımlar onaylandı (24 Aralık 2026, T-189); uygulama 26 Aralık 2026'dan sonra |
 
 ## Bir dilime başlarken (ajan)
 1. Dilim belgesini, ilgili ekranları (`design/ekran-envanteri.md`) ve açık soruları okuyun.
