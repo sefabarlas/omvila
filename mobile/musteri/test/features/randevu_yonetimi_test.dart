@@ -195,6 +195,25 @@ void main() {
       expect(find.text('Saat değişikliği için geç kaldınız'), findsNothing);
     });
 
+    testWidgets('işletme askıdaysa geç kaldınız yazmaz (T-189)', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        const RandevuDetayEkrani(id: 'a1'),
+        FakeAppointmentsRepository(detail: detay(bookingClosed: true)),
+      );
+      await tester.tap(find.text('Saati değiştir'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Kuaför Defne şu an online randevu almıyor.'),
+        findsOneWidget,
+      );
+      expect(find.text('Randevu için salonu arayabilirsiniz.'), findsOneWidget);
+      expect(find.text('Saat değişikliği için geç kaldınız'), findsNothing);
+      expect(find.text('Randevuyu iptal et'), findsWidgets);
+    });
+
     testWidgets('saat değişikliği açıksa Ertele ekranı', (tester) async {
       await _pump(
         tester,

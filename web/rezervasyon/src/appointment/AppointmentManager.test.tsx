@@ -142,6 +142,22 @@ describe('Randevum (/r/[code])', () => {
     });
   });
 
+  it('işletme askıdaysa saat değişikliği kapalı, iptal açık; "süresi geçti" yazmaz (T-189)', async () => {
+    mockLink({
+      appointment: () =>
+        linkAppointmentFixture({ canReschedule: false, rescheduleDeadlineUtc: null }),
+    });
+    renderPage('reschedule');
+
+    await screen.findByRole('heading', { name: 'Plan değişti mi?' });
+    expect(
+      planCard().getByText(/Online randevu kapalı\. Yeni saat için salonu arayın\.$/),
+    ).toBeTruthy();
+    expect(planCard().queryByRole('button', { name: 'Saati değiştir' })).toBeNull();
+    expect(planCard().getByRole('button', { name: 'Randevuyu iptal et' })).toBeTruthy();
+    expect(planCard().getByRole('link', { name: 'Salonu ara' })).toBeTruthy();
+  });
+
   it('süre geçmişse butonların yerine "Salonu ara" (kriter 10)', async () => {
     mockLink({
       appointment: () =>
