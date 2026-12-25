@@ -4,6 +4,7 @@ using NodaTime;
 using Omvila.Infrastructure.Jobs;
 using Omvila.Infrastructure.Messaging;
 using Omvila.Infrastructure.Persistence;
+using Omvila.Infrastructure.Security;
 using Omvila.Modules.Scheduling.Contracts;
 using Omvila.Modules.Scheduling.Domain;
 using Omvila.Modules.Scheduling.Domain.Availability;
@@ -23,7 +24,7 @@ namespace Omvila.Modules.Scheduling.Jobs;
 /// Her yeni tekrar <see cref="AppointmentWriter"/> ile panel kipinde yazılır (kilit, çakışma, saat dışı ve izin denetimi);
 /// yazılamayan tarih atlanır (oluşturmadaki gibi). Kilit zaman aşımında seri o tarihte durur, ufku yalnız işlenen tarihe
 /// kadar ilerler ve sonraki çalışmada kaldığı yerden devam eder. Yazılan her tekrar için <see cref="AppointmentConfirmed"/>
-/// yayımlanır (onay SMS'i yok, hatırlatmalar planlanır). Atlanan tarihler için salona bildirim kanalı (panel bildirimi) D3'te
+/// yayımlanır (geçmiş tarihe randevu yazılmaz: uzun askıdan sonra geride kalan tekrarlar atlanır; onay SMS'i yok, hatırlatmalar planlanır). Atlanan tarihler için salona bildirim kanalı (panel bildirimi) D3'te
 /// (T-53); şimdilik yalnız sayısı günlüğe yazılır.
 /// </para>
 /// </summary>
@@ -33,6 +34,7 @@ internal sealed partial class ExtendRecurringSeries(
     AppointmentWriter writer,
     ITenantQueries tenants,
     IOutbox outbox,
+    IBrandSuspensionGate suspension,
     IClock clock,
     ILogger<ExtendRecurringSeries> logger) : IPeriodicJob
 {
@@ -51,6 +53,12 @@ internal sealed partial class ExtendRecurringSeries(
         foreach (var brand in candidates.GroupBy(c => c.BrandId))
         {
             await session.SetTenantAsync(TenantScope.ForBrand(brand.Key), ct);
+            // Kural: durum-makinesi.md § 10 Sistem işleri (askıda yeni randevu üretilmez; açılınca kaldığı günden sürer)
+            if (await suspension.IsSuspendedAsync(brand.Key, ct))
+            {
+                continue;
+            }
+
             foreach (var candidate in brand)
             {
                 await ExtendAsync(candidate.Id, now, ct);
@@ -83,7 +91,7 @@ internal sealed partial class ExtendRecurringSeries(
         var items = series.TemplateItems.Select(t => new RequestedItem(t.ServiceId, t.StaffId)).ToList();
         var generatedUntil = plan.GeneratedUntil;
         var skipped = 0;
-        foreach (var occurrence in plan.Planned)
+        foreach (var occurrence in plan.Planned.Where(o => o.StartUtc > now))
         {
             var slot = new SlotRequest(series.BranchId, occurrence.StartUtc, items, SameStaffForAll: false, AvailabilityMode.Panel, AllowOutsideWorkingHours: false);
             var written = await writer.CreateAsync(

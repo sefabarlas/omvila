@@ -160,6 +160,7 @@ export function plansQuery(api: Api) {
 
 export type CreditGrant = components['schemas']['AdminCreditGrant'];
 export type PlanChange = components['schemas']['AdminPlanChange'];
+export type StatusChange = components['schemas']['AdminBrandStatusChange'];
 
 /** "Kontör ekle" (adminGrantCredits; Idempotency-Key istemcide). Sonra özet ve kontör sekmesi tazelenir. */
 export function useGrantCredits(brandId: string) {
@@ -192,6 +193,26 @@ export function useChangePlan(brand: BrandDetail) {
     onSuccess: (detail) => {
       queryClient.setQueryData(queryKeys.brand(brand.id), detail);
       void queryClient.invalidateQueries({ queryKey: ['brands', 'list'] });
+    },
+  });
+}
+
+/** "Askıya al" / "Yeniden aç" (adminChangeBrandStatus; If-Match). Yanıt güncel detaydır; liste ve denetim sekmesi tazelenir. */
+export function useChangeStatus(brand: BrandDetail) {
+  const api = useApi();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: StatusChange) =>
+      unwrap(
+        api.POST('/api/v1/admin/brands/{brandId}/status', {
+          params: { path: { brandId: brand.id }, header: ifMatch(brand.version) },
+          body,
+        }),
+      ),
+    onSuccess: (detail) => {
+      queryClient.setQueryData(queryKeys.brand(brand.id), detail);
+      void queryClient.invalidateQueries({ queryKey: ['brands', 'list'] });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.brandTab(brand.id, 'denetim') });
     },
   });
 }

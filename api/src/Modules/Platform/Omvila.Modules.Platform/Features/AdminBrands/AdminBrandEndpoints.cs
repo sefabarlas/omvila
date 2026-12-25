@@ -184,7 +184,7 @@ internal static class AdminBrandEndpoints
 
     private static async Task<IResult> ChangeStatusAsync(
         Guid brandId, AdminBrandRequests.StatusChange body, HttpContext http, AdminBrandReader reader, IPlatformBrandDirectory brands,
-        IAuditLog audit, CancellationToken ct)
+        BrandSuspensionEffects effects, IAuditLog audit, CancellationToken ct)
     {
         if (ValidateStatusChange(body) is { Count: > 0 } errors)
         {
@@ -220,6 +220,9 @@ internal static class AdminBrandEndpoints
             changes["noticeGiven"] = body.NoticeGiven;
         }
 
+        await (suspend
+            ? effects.SuspendedAsync(brandId, body.MessageToBrand!.Trim(), ct)
+            : effects.ReopenedAsync(brandId, string.Equals(status, "Active", StringComparison.Ordinal), before.Detail.Suspension?.UnmarkedAppointmentCount ?? 0, ct));
         await audit.WriteAsync(Entry(http, brandId, AuditAction.Update, BrandEntity, brandId, changes), ct);
         return await DetailAsync(http, reader, brandId, ct);
     }

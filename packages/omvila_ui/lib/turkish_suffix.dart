@@ -81,3 +81,43 @@ String? withAblative(String name) {
   final consonant = _voiceless.contains(last) ? 't' : 'd';
   return "$trimmed'$consonant${'aıou'.contains(vowel) ? 'an' : 'en'}";
 }
+
+const _yearUnits = [
+  '',
+  'bir',
+  'iki',
+  'üç',
+  'dört',
+  'beş',
+  'altı',
+  'yedi',
+  'sekiz',
+  'dokuz',
+];
+const _yearTens = [
+  '',
+  'on',
+  'yirmi',
+  'otuz',
+  'kırk',
+  'elli',
+  'altmış',
+  'yetmiş',
+  'seksen',
+  'doksan',
+];
+
+/// Yılla biten metne ayrılma eki, yılın okunuşuna göre: "20 Kasım 2026" →
+/// "20 Kasım 2026'dan", "2027" → "2027'den" (web: `withYearSuffix`).
+String withYearAblative(String text) {
+  final year = int.parse(RegExp(r'\d{4}$').firstMatch(text)!.group(0)!);
+  final word = switch (year) {
+    _ when year % 10 != 0 => _yearUnits[year % 10],
+    _ when year % 100 != 0 => _yearTens[year % 100 ~/ 10],
+    _ when year % 1000 != 0 => 'yüz',
+    _ => 'bin',
+  };
+  final consonant = _voiceless.contains(word[word.length - 1]) ? 't' : 'd';
+  final back = 'aıou'.contains(_lastVowel(word)!);
+  return "$text'$consonant${back ? 'an' : 'en'}";
+}

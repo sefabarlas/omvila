@@ -136,20 +136,27 @@ class GecKaldinizSayfasi extends ConsumerWidget {
     final limit = iptal ? cancel : change;
     final left = a.startUtc.difference(ref.watch(clockProvider).now()).inHours;
     final phone = a.branch.phone;
+    // Askıdaki marka (T-189): saat değişikliği kapalı, son süre gelmez.
+    final closed =
+        !iptal && !a.canReschedule && a.rescheduleDeadlineUtc == null;
     return AltSayfa(
       ikon: LucideIcons.clockAlert,
       ikonZemin: r.uyariZemin,
       ikonRenk: r.uyari,
       baslik: iptal
           ? 'İptal için geç kaldınız'
+          : closed
+          ? '${a.brand.name} şu an online randevu almıyor.'
           : 'Saat değişikliği için geç kaldınız',
-      aciklama: [
-        if (limit != null) _kabulMetni(a.brand.name, limit, iptal: iptal),
-        if (left >= 1)
-          'Randevunuza $left saat kaldı.'
-        else
-          'Randevunuza bir saatten az kaldı.',
-      ].join(' '),
+      aciklama: closed
+          ? 'Randevu için salonu arayabilirsiniz.'
+          : [
+              if (limit != null) _kabulMetni(a.brand.name, limit, iptal: iptal),
+              if (left >= 1)
+                'Randevunuza $left saat kaldı.'
+              else
+                'Randevunuza bir saatten az kaldı.',
+            ].join(' '),
       children: [
         if (cancel != null || change != null)
           DecoratedBox(

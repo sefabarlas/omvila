@@ -7,6 +7,9 @@ export const defaultTimeZone = 'Europe/Istanbul';
 // appsettings.json ve tanıtım sitesindeki metinle eşleştiğini denetler (T-156).
 export const privacyNoticeVersion = '2026-12-19';
 
+// "OMVILA'ya yaz" (HesapAskida; dilim-13).
+export const supportEmail = 'info@omvila.com.tr';
+
 // Kayıt ekranındaki bağlantılar: tanıtım sitesindeki yayımlanan metinler, yeni sekmede açılır (T-156).
 export const termsOfUseUrl = 'https://omvila.com.tr/yasal/kullanim-kosullari/';
 export const privacyNoticeUrl = 'https://omvila.com.tr/yasal/kvkk/';

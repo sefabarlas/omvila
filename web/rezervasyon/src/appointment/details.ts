@@ -51,6 +51,8 @@ function hoursBefore(startUtc: string, deadlineUtc: string): number {
 export function planText(appointment: PublicAppointment): string {
   const { canCancel, canReschedule, cancelDeadlineUtc, rescheduleDeadlineUtc, startUtc } =
     appointment;
+  // Askıdaki marka (T-189): saat değişikliği kapalı, son süre gelmez; "süresi geçti" yazılmaz.
+  const rescheduleClosed = !canReschedule && !rescheduleDeadlineUtc;
   if (!canCancel && !canReschedule) {
     return 'Online değişiklik süresi geçti. Saati değiştirmek veya iptal etmek için salonu arayın.';
   }
@@ -66,6 +68,8 @@ export function planText(appointment: PublicAppointment): string {
     parts.push(
       `Saati değiştirmek için ${String(hoursBefore(startUtc, rescheduleDeadlineUtc))} saat öncesine kadar süreniz var.`,
     );
+  } else if (rescheduleClosed) {
+    parts.push('Online randevu kapalı. Yeni saat için salonu arayın.');
   } else if (!canReschedule) {
     parts.push('Saat değişikliği süresi geçti; yeni saat için salonu arayın.');
   }

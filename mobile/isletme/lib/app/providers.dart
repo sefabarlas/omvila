@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:omvila_api/omvila_api.dart';
 import 'package:omvila_isletme/features/app_update/app_update_controller.dart';
+import 'package:omvila_isletme/features/auth/data/auth_controller.dart';
 import 'package:omvila_isletme/features/auth/data/auth_tokens.dart';
 import 'package:omvila_isletme/features/push/data/push_service.dart';
+import 'package:omvila_isletme/features/suspension/data/suspension_repository.dart';
 import 'package:omvila_isletme/shared/external_launcher.dart';
 import 'package:omvila_isletme/shared/key_value_store.dart';
 import 'package:omvila_ui/omvila_ui.dart';
@@ -112,6 +116,12 @@ final apiProvider = Provider<OmvilaApi>((ref) {
     session: ref.watch(authTokensProvider),
     httpClientAdapter: ref.watch(httpAdapterProvider),
     appVersion: ref.watch(appVersionInterceptorProvider),
+  );
+  dio.interceptors.add(
+    BrandSuspendedInterceptor(
+      onSuspended: () =>
+          unawaited(ref.read(authControllerProvider.notifier).brandSuspended()),
+    ),
   );
   return createOmvilaApi(dio);
 });

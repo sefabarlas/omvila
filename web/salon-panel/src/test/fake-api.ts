@@ -105,6 +105,8 @@ export interface FakeApiOptions {
   /** Yenileme çerezi var mı (sayfa yenilendiğinde oturum sürer mi). */
   signedIn?: boolean;
   session?: ManageSession;
+  /** Marka askıda: oturum, yenileme ve çıkış dışındaki uçlar 403 `brand_suspended` (dilim-13); testte değişir. */
+  failing?: { suspended: boolean };
   /** Doğrulama sonucu: kayıtlı numara (SignedIn), kayıtsız (SignupRequired) veya hata kodu. */
   verify?: 'SignedIn' | 'SignupRequired' | 'otp_invalid' | 'otp_attempts_exceeded';
   /** İstek gövdeleri (yol → gövde listesi). */
@@ -455,6 +457,7 @@ const stepKeys = ['BusinessCreated', 'WorkingHours', 'Services', 'Staff', 'Share
 export function fakeFetch({
   signedIn = true,
   session = sessionFixture(),
+  failing,
   verify = 'SignedIn',
   calls = {},
   doneSteps = ['BusinessCreated'],
@@ -526,6 +529,10 @@ export function fakeFetch({
   const bumpBranchVersion = () => String(Number(branchState.version) + 1);
   return async (request: Request): Promise<Response> => {
     const path = new URL(request.url).pathname;
+    if (failing?.suspended && !/\/(session|auth\/[a-z/]+)$/.test(path)) {
+      return json(403, { code: 'brand_suspended' });
+    }
+
     if (request.method !== 'GET') {
       const ifMatch = request.headers.get('If-Match');
       if (ifMatch !== null) {

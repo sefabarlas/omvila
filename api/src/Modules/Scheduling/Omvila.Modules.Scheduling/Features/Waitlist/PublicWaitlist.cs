@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using NodaTime;
 using Omvila.Infrastructure.Http;
 using Omvila.Infrastructure.Messaging;
+using Omvila.Infrastructure.Security;
 using Omvila.Infrastructure.Persistence;
 using Omvila.Modules.Catalog.Contracts;
 using Omvila.Modules.Customers.Contracts;
@@ -29,6 +30,7 @@ internal sealed class PublicWaitlist(
     WaitlistInput input,
     WaitlistViewMapper mapper,
     WaitlistOfferEngine engine,
+    IBrandSuspensionGate suspension,
     AppointmentWriter writer,
     ICustomerDirectory customers,
     IServiceOffers offers,
@@ -164,9 +166,10 @@ internal sealed class PublicWaitlist(
 
     /// <summary>
     /// "Randevuyu al". Kabul edilmiş teklif tekrar gelirse aynı randevu döner. Süre dolmuşsa <c>hold_expired</c>; reddedilmiş
-    /// veya geri alınmışsa <c>invalid_state_transition</c>; engellenmiş müşteri 403 <c>customer_blocked</c>.
+    /// veya geri alınmışsa <c>invalid_state_transition</c>; engellenmiş müşteri 403 <c>customer_blocked</c>;
+    /// askıdaki marka 403 <c>booking_disabled</c> (yeni online randevu yok, T-189).
     /// </summary>
-    // Kural: durum-makinesi.md § 3 (Pending → Accepted), A1 online kuralları (W4)
+    // Kural: durum-makinesi.md § 3 (Pending → Accepted), § 10, A1 online kuralları (W4)
     public async Task<Result<(Appointment Appointment, string AccessCode)>> AcceptAsync(
         WaitlistEntry entry, WaitlistOffer offer, uint expectedVersion, ClientApp clientApp, CancellationToken ct)
     {
@@ -180,6 +183,11 @@ internal sealed class PublicWaitlist(
         if (!db.MatchesVersion(offer, offer.Version, expectedVersion))
         {
             return Error.PreconditionFailed();
+        }
+
+        if (await suspension.IsSuspendedAsync(entry.BrandId, ct))
+        {
+            return Error.Forbidden(ErrorCodes.BookingDisabled);
         }
 
         var now = clock.GetCurrentInstant();

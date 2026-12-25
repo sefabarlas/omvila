@@ -217,7 +217,24 @@ export const brandDetailFixture: Schemas['AdminBrandDetail'] = {
   },
   lastSignIn: { signedInUtc: '2026-11-20T06:12:00Z', fullName: 'Defne Kaya' },
   attention: [],
+  hasBrandEmail: true,
+  suspension: null,
+  suspensionImpact: { upcomingAppointmentCount: 18, pendingAppointmentCount: 3 },
   version: 'W/"5120"',
+};
+
+/** Askıdaki marka (PMarkaDetayAskida). */
+export const suspendedBrandPatch: Partial<Schemas['AdminBrandDetail']> = {
+  brandStatus: 'Suspended',
+  suspension: {
+    suspendedUtc: '2026-11-20T11:10:00Z',
+    suspendedByName: 'Kerem Öz',
+    noticeGiven: true,
+    messageToBrand:
+      'Kaporası alınan randevuların verilmediğine dair şikâyetler aldık. Görüşmek için bize yazın.',
+    reason: 'Üç müşteri şikâyeti; 18 Kasım’da telefonla uyarıldı.',
+    unmarkedAppointmentCount: 4,
+  },
 };
 
 /** Yalnız kaydolmuş marka (PMarkaDetayKurulum). */
@@ -355,6 +372,7 @@ export interface FakeApiOptions {
   usage?: Schemas['AdminBrandUsage'];
   /** Plan değişikliği yanıtı. */
   planError?: 'plan_limit_exceeded' | 'concurrency_conflict';
+  statusError?: 'invalid_state_transition' | 'concurrency_conflict';
   /** Onay kuyruğu, bildirim, banka hareketleri, abonelik, denetim ve plan uçları (fake-platform.ts). */
   platform?: PlatformFakeOptions;
   /** Sürüm kuralı uçları (fake-app-versions.ts). */
@@ -385,6 +403,7 @@ export function fakeFetch({
   moreSessions = sessionsFixture,
   usage = usageFixture,
   planError,
+  statusError,
   platform = {},
   appVersions = {},
 }: FakeApiOptions = {}) {
@@ -506,6 +525,18 @@ export function fakeFetch({
           },
           version: 'W/"5121"',
         });
+      case `POST /api/v1/admin/brands/${brandId}/status`: {
+        if (statusError !== undefined) {
+          return problem(statusError === 'concurrency_conflict' ? 412 : 409, statusError);
+        }
+
+        const { status } = (await request.clone().json()) as { status: string };
+        return json(200, {
+          ...brandDetailFixture,
+          ...(status === 'Suspended' ? suspendedBrandPatch : {}),
+          version: 'W/"5122"',
+        });
+      }
       default: {
         platform.brandsManage = session.permissions.includes('platform.brands.manage');
         const handled =

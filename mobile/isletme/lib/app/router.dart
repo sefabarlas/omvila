@@ -50,6 +50,8 @@ import 'package:omvila_isletme/features/setup/presentation/staff_services_screen
 import 'package:omvila_isletme/features/setup/presentation/working_hours_screen.dart';
 import 'package:omvila_isletme/features/shell/presentation/app_shell.dart';
 import 'package:omvila_isletme/features/shell/presentation/tabs.dart';
+import 'package:omvila_isletme/features/suspension/data/suspension_repository.dart';
+import 'package:omvila_isletme/features/suspension/presentation/brand_suspended_screen.dart';
 import 'package:omvila_isletme/features/today/presentation/today_screen.dart';
 import 'package:omvila_isletme/features/waitlist/presentation/waitlist_screen.dart';
 import 'package:omvila_isletme/features/walk_ins/presentation/walk_in_screen.dart';
@@ -231,6 +233,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             AccountDeletionCodeScreen(step: state.extra! as DeletionCodeStep),
       ),
       GoRoute(
+        path: Routes.suspended,
+        builder: (_, _) => const BrandSuspendedScreen(),
+      ),
+      GoRoute(
         path: Routes.accountDeleted,
         builder: (_, state) => AccountDeletedScreen(
           brandName: state.extra is String ? state.extra! as String : '',
@@ -287,7 +293,18 @@ String? redirectFor({
     return onLogin ? null : Routes.login;
   }
 
-  if (onLogin || location == Routes.splash) {
+  // Marka askıda: hangi ekran istenirse istensin HesapAskida; yalnız hesap
+  // silme (sahipte kapatma talebi) açılır (dilim-13).
+  if (session.isSuspended) {
+    const open = {
+      Routes.suspended,
+      Routes.accountDeletion,
+      Routes.accountDeletionCode,
+    };
+    return open.contains(location) ? null : Routes.suspended;
+  }
+
+  if (onLogin || location == Routes.splash || location == Routes.suspended) {
     return promptState.asked ? Routes.today : Routes.notificationPermission;
   }
 

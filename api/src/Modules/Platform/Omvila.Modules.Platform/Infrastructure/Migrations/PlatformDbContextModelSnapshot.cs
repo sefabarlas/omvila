@@ -690,6 +690,10 @@ namespace Omvila.Modules.Platform.Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("past_due_since");
 
+                    b.Property<LocalDate?>("PausedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("paused_on");
+
                     b.Property<string>("PaymentMethod")
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")

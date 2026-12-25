@@ -18,9 +18,12 @@ import { brandQuery } from './api';
 import { AuditNote } from './AuditNote';
 import { AttentionBanner } from './BrandAttention';
 import { OnboardingCard, TimelineCard } from './BrandProgressCards';
+import { BrandStatusCard, SuspensionBanner } from './BrandStatusCard';
+import type { StatusDialog } from './BrandStatusCard';
 import { BrandTabPanel } from './BrandTabs';
 import styles from './Brands.module.css';
 import { ChangePlanModal } from './ChangePlanModal';
+import { ReopenBrandModal, SuspendBrandModal } from './ChangeStatusModal';
 import { CreditTransactionsTable } from './CreditTransactionsTable';
 import { GrantCreditsModal } from './GrantCreditsModal';
 import { brandSubtitle, brandTabs, lastSignInText, subscriptionLabels } from './labels';
@@ -37,7 +40,10 @@ export function BrandDetailPage({ brandId, tab }: { brandId: string; tab: BrandT
   const navigate = useNavigate();
   const query = useQuery(brandQuery(api, brandId));
   const brand = query.data;
-  const [dialog, setDialog] = useState<'credits' | 'plan' | null>(null);
+  const [dialog, setDialog] = useState<'credits' | 'plan' | StatusDialog | null>(null);
+
+  const StatusModal =
+    dialog === 'suspend' ? SuspendBrandModal : dialog === 'reopen' ? ReopenBrandModal : null;
 
   return (
     <Page
@@ -89,6 +95,7 @@ export function BrandDetailPage({ brandId, tab }: { brandId: string; tab: BrandT
           })
         }
       />
+      <SuspensionBanner suspension={brand?.suspension} />
       <AttentionBanner signs={brand?.attention ?? []} />
       <div role="tabpanel" id={`marka-panel-${tab}`} aria-labelledby={`marka-tab-${tab}`}>
         {tab === 'ozet' ? (
@@ -96,7 +103,7 @@ export function BrandDetailPage({ brandId, tab }: { brandId: string; tab: BrandT
             query={query}
             loading={<Skeleton variant="block" height="calc(var(--bosluk-12) * 4)" />}
           >
-            {(detail) => <Summary brand={detail} />}
+            {(detail) => <Summary brand={detail} onOpenStatus={setDialog} />}
           </QueryState>
         ) : (
           <BrandTabPanel brandId={brandId} tab={tab} />
@@ -112,6 +119,15 @@ export function BrandDetailPage({ brandId, tab }: { brandId: string; tab: BrandT
       ) : null}
       {brand && dialog === 'plan' ? (
         <ChangePlanModal
+          brand={brand}
+          onRefresh={() => void query.refetch()}
+          onClose={() => {
+            setDialog(null);
+          }}
+        />
+      ) : null}
+      {brand && StatusModal ? (
+        <StatusModal
           brand={brand}
           onRefresh={() => void query.refetch()}
           onClose={() => {
@@ -147,10 +163,17 @@ function ManageButton({
   );
 }
 
-function Summary({ brand }: { brand: BrandDetail }) {
+function Summary({
+  brand,
+  onOpenStatus,
+}: {
+  brand: BrandDetail;
+  onOpenStatus: (dialog: StatusDialog) => void;
+}) {
   const { can } = useSession();
   const today = branchToday(useClock(), platformTimeZone);
   const { subscription, credits, appointmentsThisMonth } = brand;
+  const suspended = brand.brandStatus === 'Suspended';
   const editsLocked = !can('platform.brands.manage') || !can('platform.credits.grant');
   return (
     <div className={styles.side}>
@@ -159,16 +182,18 @@ function Summary({ brand }: { brand: BrandDetail }) {
           tone="marka"
           label="Abonelik"
           value={subscriptionLabels[subscription.status]}
-          sub={subscriptionSub(subscription)}
+          sub={`${subscriptionSub(subscription)}${suspended && subscription.status === 'Trialing' ? ', süre durdu' : ''}`}
         />
         <BentoBlock
           tone="kum"
           label="Kontör"
           value={formatCount(credits.balance)}
           sub={
-            credits.estimatedDaysLeft === null
-              ? 'SMS'
-              : `SMS · tahmini ${formatCount(credits.estimatedDaysLeft)} gün yeter`
+            suspended
+              ? 'SMS · yalnız hatırlatma gider'
+              : credits.estimatedDaysLeft === null
+                ? 'SMS'
+                : `SMS · tahmini ${formatCount(credits.estimatedDaysLeft)} gün yeter`
           }
         />
         <BentoBlock
@@ -219,6 +244,7 @@ function Summary({ brand }: { brand: BrandDetail }) {
               <Fact label="SMS gönderen adı">{smsSenderText(brand.smsSender)}</Fact>
             </dl>
           </section>
+          <BrandStatusCard brand={brand} onOpen={onOpenStatus} />
         </div>
         <div className={styles.side}>
           {brand.timeline ? <TimelineCard timeline={brand.timeline} /> : null}

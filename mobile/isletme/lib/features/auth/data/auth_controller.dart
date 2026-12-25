@@ -69,12 +69,32 @@ class AuthController extends AsyncNotifier<ManageSession?> {
   }
 
   /// Oturumu yeniden okur (Profilim'de ad, Ayarlar'da logo değişince).
-  /// Okunamazsa eldeki oturum kalır.
-  Future<void> reloadSession() async {
+  /// Okunamazsa eldeki oturum kalır (eski ad veya logo bir sonraki açılışta
+  /// düzelir) ve false döner.
+  Future<bool> reloadSession() async {
     try {
       state = AsyncData(await _loadSession());
+      return true;
     } on ApiProblem {
-      // Eski ad veya logo bir sonraki açılışta düzelir.
+      return false;
+    }
+  }
+
+  bool _checkingSuspension = false;
+
+  /// Bir istek 403 `brand_suspended` aldı (dilim-13): oturum bir kez yeniden
+  /// okunur; askı bilgisi gelince yönlendirme HesapAskida'yı açar.
+  Future<void> brandSuspended() async {
+    final session = state.value;
+    if (_checkingSuspension || session == null || session.suspension != null) {
+      return;
+    }
+
+    _checkingSuspension = true;
+    try {
+      await reloadSession();
+    } finally {
+      _checkingSuspension = false;
     }
   }
 

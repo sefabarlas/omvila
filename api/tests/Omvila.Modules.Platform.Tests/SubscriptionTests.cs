@@ -299,6 +299,54 @@ public sealed class SubscriptionTests
         return subscription;
     }
 
+    // Kural: K3 (T-189), dilim-13 kabul kriteri 7 — "9 günü kalan deneme, 5 gün askı, yine 9 gün".
+    [Fact]
+    public void PauseAndResume_Trial_KeepsRemainingDaysAndLength()
+    {
+        var subscription = Trial();
+        var suspended = TrialEnd.PlusDays(-9);
+
+        subscription.Pause(suspended);
+        subscription.Pause(suspended.PlusDays(2));
+        subscription.CountingDay(suspended.PlusDays(5)).ShouldBe(suspended, "askıda gün sayılmaz");
+        subscription.Resume(suspended.PlusDays(5));
+
+        subscription.PausedOn.ShouldBeNull();
+        subscription.TrialEndsOn.ShouldBe(TrialEnd.PlusDays(5));
+        Period.DaysBetween(subscription.CountingDay(suspended.PlusDays(5)), subscription.TrialEndsOn!.Value).ShouldBe(9);
+        subscription.TrialLengthDays().ShouldBe(TrialDays);
+        subscription.Resume(suspended.PlusDays(30));
+        subscription.TrialEndsOn.ShouldBe(TrialEnd.PlusDays(5), "süresi durmayan abonelik kaymaz");
+    }
+
+    [Fact]
+    public void PauseAndResume_PastDue_ShiftsGrace_KeepsInvoicedPeriodStart_PaidPeriodGetsTheDays()
+    {
+        var subscription = Trial();
+        subscription.MarkPastDue(TrialEnd);
+        var periodEnd = subscription.CurrentPeriodEnd;
+
+        subscription.Pause(TrialEnd.PlusDays(2));
+        subscription.Resume(TrialEnd.PlusDays(12));
+
+        subscription.ReadOnlyOn(Grace).ShouldBe(TrialEnd.PlusDays(Grace + 10));
+        subscription.CurrentPeriodStart.ShouldBe(TrialEnd, "fatura dönem başıyla eşleşir; kaysa ikinci fatura kesilirdi");
+        subscription.RecordPayment(subscription.CurrentPeriodStart, SubscriptionPaymentMethod.BankTransfer).IsSuccess.ShouldBeTrue();
+        subscription.CurrentPeriodEnd.ShouldBe(periodEnd.PlusDays(10));
+    }
+
+    [Fact]
+    public void CloseOnRequest_WhilePaused_CancelsAndCountsAgain()
+    {
+        var subscription = Trial();
+        subscription.Pause(SignupDay.PlusDays(1));
+
+        subscription.CloseOnRequest(SignupDay.PlusDays(3), Now).ShouldBeTrue();
+
+        subscription.PausedOn.ShouldBeNull();
+        subscription.IsDueForArchive(SignupDay.PlusDays(33), 30).ShouldBeTrue();
+    }
+
     private static Subscription ReadOnly()
     {
         var subscription = Trial();

@@ -49,6 +49,31 @@ void main() {
     );
   });
 
+  test('marka askıda: yalnız askı ve hesap silme açılır (dilim-13)', () {
+    final suspended = AsyncData(
+      session({
+        ...ownerSessionJson,
+        'suspension': {'suspendedUtc': '2026-11-20T11:10:00Z'},
+      }),
+    );
+    String? go(String location, AsyncValue<ManageSession?> auth) =>
+        redirectFor(location: location, auth: auth, prompt: asked);
+    for (final location in [
+      Routes.splash,
+      Routes.loginCode,
+      Routes.today,
+      Routes.reports,
+      Routes.appointment('1'),
+    ]) {
+      expect(go(location, suspended), Routes.suspended);
+    }
+
+    expect(go(Routes.suspended, suspended), isNull);
+    expect(go(Routes.accountDeletion, suspended), isNull);
+    expect(go(Routes.accountDeletionCode, suspended), isNull);
+    expect(go(Routes.suspended, owner), Routes.today);
+  });
+
   test('açılış hareketi bitmeden açılışta kalınır', () {
     expect(
       redirectFor(
