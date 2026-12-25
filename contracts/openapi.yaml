@@ -6200,6 +6200,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SlotSearchResult'
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
 
@@ -6212,7 +6213,7 @@ paths:
       summary: Saati değiştir (müşteri)
       description: |
         Erteleme son süresi geçtiyse 409 cutoff_passed. Salon onaylı çalışıyorsa randevu yeniden PendingApproval olur.
-        Alınmış kapora yeni saate aktarılır.
+        Alınmış kapora yeni saate aktarılır. Marka askıdaysa 403 booking_disabled (saat arama ucu da; T-189).
       parameters:
         - $ref: '#/components/parameters/IfMatch'
       requestBody:
@@ -6232,6 +6233,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PublicAppointment'
         '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
@@ -7135,6 +7137,7 @@ paths:
                 $ref: '#/components/schemas/SlotSearchResult'
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
 
@@ -7148,6 +7151,7 @@ paths:
       description: |
         publicRescheduleAppointment ile aynı kurallar (A14): erteleme son süresi geçtiyse 409 cutoff_passed, saat dolduysa 409 slot_taken + meta.alternatives.
         Salon onaylı çalışıyorsa randevu yeniden PendingApproval olur ("Salon onaylı çalışıyorsa yeni saat onaya düşer"); alınmış kapora yeni saate aktarılır.
+        Marka askıdaysa 403 booking_disabled (saat arama ucu da; T-189).
       security: [ { meBearer: [] } ]
       parameters:
         - $ref: '#/components/parameters/IfMatch'
@@ -7170,6 +7174,7 @@ paths:
                 $ref: '#/components/schemas/MeAppointment'
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
         '412': { $ref: '#/components/responses/PreconditionFailed' }
@@ -11770,7 +11775,9 @@ components:
                     instructions: { $ref: '#/components/schemas/DepositInstructions' }
         canCancel: { type: boolean }
         cancelDeadlineUtc: { type: [string, 'null'], format: date-time }
-        canReschedule: { type: boolean }
+        canReschedule:
+          type: boolean
+          description: Marka askıdaysa false ve rescheduleDeadlineUtc null (süre geçmedi, saat değişikliği kapalı; T-189).
         rescheduleDeadlineUtc: { type: [string, 'null'], format: date-time }
         preAppointmentNote: { type: [string, 'null'] }
         cancellation:
@@ -13388,7 +13395,9 @@ components:
                     instructions: { $ref: '#/components/schemas/DepositInstructions' }
         canCancel: { type: boolean }
         cancelDeadlineUtc: { type: [string, 'null'], format: date-time }
-        canReschedule: { type: boolean }
+        canReschedule:
+          type: boolean
+          description: Marka askıdaysa false ve rescheduleDeadlineUtc null (süre geçmedi, saat değişikliği kapalı; T-189).
         rescheduleDeadlineUtc: { type: [string, 'null'], format: date-time }
         canReview: { type: boolean }
         canRebook: { type: boolean }

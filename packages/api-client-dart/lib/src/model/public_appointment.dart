@@ -313,6 +313,7 @@ class PublicAppointment {
 
 
 
+      /// Marka askıdaysa false ve rescheduleDeadlineUtc null (süre geçmedi, saat değişikliği kapalı; T-189).
   @JsonKey(
     
     name: r'canReschedule',
