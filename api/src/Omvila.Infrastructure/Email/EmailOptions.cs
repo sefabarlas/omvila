@@ -21,6 +21,12 @@ public sealed class EmailOptions
     /// <summary>Gönderen adı (OMVILA).</summary>
     public string FromName { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Her e-postanın konusunun başına eklenir. Test sunucusunda "[Test]" (appsettings.Staging.json): oradan da gerçek
+    /// e-posta gider, canlıdakiyle karışmasın. Canlıda boştur.
+    /// </summary>
+    public string SubjectPrefix { get; set; } = string.Empty;
+
     /// <summary>E-postadaki panel bağlantılarının kökü (ör. https://salon.omvila.com.tr/).</summary>
     public string PanelBaseUrl { get; set; } = string.Empty;
 
