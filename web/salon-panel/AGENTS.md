@@ -31,6 +31,7 @@ Rota adları Türkçe URL'dir (`/takvim`, `/musteriler`, `/ayarlar/kapora`), bil
 - **Bento blokları:** her renkten en fazla bir blok; boşta `0` veya `—`.
 - **Kayıt formu (T-130):** alan sırası Adınız soyadınız (`autocomplete="name"`, zorunlu), İşletme adı, Ne tür bir işletme?, Cep telefonunuz, "Kullanım koşullarını okudum, kabul ediyorum" (bağlantı `config.ts` `termsOfUseUrl`, yeni sekme) ve altında ayrı aydınlatma satırı (`privacyNoticeUrl`; onay dili yok, T-156). `privacyNoticeVersion` sunucudakiyle aynı olmalı (`scripts/check_legal_versions.py`). Ad kuralları `@omvila/ui-web/format` `personNameError` / `normalizePersonName` (sunucudaki `PersonName` ile aynı); ad kod doğrulanana kadar formda bekler, `signup` isteğinde `ownerFullName` olarak gider. Kenar menü adı `session.user.fullName` (boşsa marka adı).
 - **Durum desenleri:** `design/ekranlar/salon-paneli/Durumlar.png` (kayıt çakışması, saat doldu, SMS kod sınırı, kontör az, 404, 403, ödeme gecikti, salt okunur, Google bağlantısı koptu, kapora alınamaz). Hepsi `Banner` veya `EmptyState` ile.
+- **Hesap askıda (Dilim 13, T-189):** `session.suspension` doluysa `_panel` rotası panelin yerine `app/BrandSuspendedPage.tsx` çizer (sahip: not, "OMVILA'ya yaz", dışa aktarma; diğer roller: "Yeniden dene"). Panel açıkken askıya alınırsa `app/suspension.ts` `watchBrandSuspension` ilk 403 `brand_suspended` yanıtında oturumu yeniden okur; pencereye dönünce yeniden bakılır, açılınca sayfa yeni giriş istemeden yüklenir.
 
 ## Komutlar
 ```bash
