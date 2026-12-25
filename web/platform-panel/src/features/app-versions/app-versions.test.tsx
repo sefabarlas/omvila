@@ -35,7 +35,7 @@ describe('uygulama sürümleri', () => {
   it('Destek rolünde Düzenle kilitli', async () => {
     renderApp('/surumler');
     await screen.findByRole('table', { name: 'Sürüm kuralları' });
-    const buttons = screen.getAllByRole('button', { name: 'Düzenle' });
+    const buttons = screen.getAllByRole('button', { name: /^Düzenle: ./ });
     expect(buttons).toHaveLength(4);
     for (const button of buttons) {
       expect((button as HTMLButtonElement).disabled).toBe(true);

@@ -29,7 +29,12 @@ export function PermissionButton({
   return (
     <span className={styles.end}>
       <Tooltip content={lockedHint}>
-        <Button size={button.size ?? 'md'} disabled icon={<Lock size={14} aria-hidden="true" />}>
+        <Button
+          size={button.size ?? 'md'}
+          disabled
+          icon={<Lock size={14} aria-hidden="true" />}
+          aria-label={button['aria-label']}
+        >
           {children}
         </Button>
       </Tooltip>

@@ -62,6 +62,14 @@ describe('deneme kampanyaları', () => {
     expect(add.disabled).toBe(true);
   });
 
+  it('Destekte satır butonları kilitli ve kampanyanın adıyla okunur', async () => {
+    renderApp('/planlar');
+    const rows = within(await table());
+    for (const name of ['Düzenle: Bahar', 'Bitir: Açılış']) {
+      expect(rows.getByRole<HTMLButtonElement>('button', { name }).disabled).toBe(true);
+    }
+  });
+
   it('standarttan kısa deneme kaydedilmez; geçerli kampanya kaydedilir', async () => {
     const calls: Record<string, unknown[]> = {};
     renderApp('/planlar', { ...finance, calls });
