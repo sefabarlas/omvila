@@ -153,7 +153,7 @@ stateDiagram-v2
 | `ReadOnly` | Online rezervasyon kapalı (public uçlar `403 booking_disabled`, sayfa "Online randevu kapalı · Salonu arayın"); yeni randevu, SMS ve kampanya kapalı; veriler görünür; kırmızı şerit. Var olan randevular durur, hatırlatmalar gider (işlem mesajı) |
 | `Cancelled` | Panel salt okunur kalır (ürün sahibi kararı, 2026-12-02; T-143): `ReadOnly` ile aynı kurallar (online rezervasyon, yeni randevu, SMS ve kampanya kapalı; `SubscriptionBannerInfo.BlocksNewWork`), veriler görünür ve **dışa aktarılabilir**. Ödemeyle geri açılmaz (ödeme yalnız `ReadOnly → Active`). Veri silinmez; `CancelledArchiveDays` (30) gün sonra arşiv (`Brand.Status = Archived`); arşivden 7 gün önce uyarı e-postası (`ArchiveNoticeDays`). Arşivden `ArchivedBrandDeletionDays` (90) gün sonra salonun müşteri ve personel verisi anonimleşir (`PurgeArchivedBrandData`; kisisel-veri-envanteri.md § 7 E5) |
 
-**Askıda süre durur (K3, T-189):** marka `Suspended` iken `AdvanceSubscriptionStatuses` aboneliği atlar; durum ilerlemez, abonelik e-postası gitmez. Yeniden açılınca deneme bitişi, dönem ve gecikme tarihleri askıda geçen gün kadar ileri kayar (9 günü kalan denemede yine 9 gün kalır). Kapatma talebinin onayı askıda da geçerlidir.
+**Askıda süre durur (K3, T-189):** marka `Suspended` iken `AdvanceSubscriptionStatuses` aboneliği atlar; durum ilerlemez, abonelik e-postası gitmez. Yeniden açılınca deneme bitişi, dönem ve gecikme tarihleri askıda geçen gün kadar ileri kayar (9 günü kalan denemede yine 9 gün kalır). Ücretli dönemin başı kaymaz (fatura dönem başıyla eşleşir); ödenmemiş dönemde askıda geçen gün, ödeme gelince dönem sonuna eklenir. Kapatma talebinin onayı askıda da geçerlidir.
 
 Not: Teknik kurallardaki eski tabloya göre ReadOnly'de salon elle randevu ekleyebiliyordu. Tasarım ("yeni randevu, online rezervasyon ve SMS kapalı") daha yeni olduğu için yeni randevu da kapalıdır. → `docs/acik-sorular.md` S-05.
 
@@ -195,9 +195,9 @@ Sistem işleri:
 |---|---|
 | `MarkNoShows` | Çalışmaz; başlangıcı ile Gelmedi anı arası askı süresine (`BrandSuspension`) değen randevuyu açıldıktan sonra da atlar |
 | `ExtendRecurringSeries` | Yeni randevu üretmez |
-| Bekleme listesi teklif motoru | Yeni teklif üretmez |
+| Bekleme listesi teklif motoru | Yeni teklif üretmez; bekleyen teklif de kabul edilemez (`403 booking_disabled`) |
 | `AdvanceSubscriptionStatuses` | Markayı atlar (§ 8) |
-| Personel ve sahip bildirimleri (push, gün sonu, haftalık özet) | Gitmez |
+| Personel ve sahip bildirimleri (push, gün sonu, haftalık özet, yanıtlanmayan talepler, kontör, Google Takvim koptu) | Gitmez; bekleyen push düşer. Panel kaydı yazılır, açılınca görünür. Salonun kendi işleminin yanıtı (havale bildirimi, gönderen adı, kapatma talebi, dışa aktarma) gider |
 | `ExpireAppointmentHolds`, `ExpireWaitlistOffers` | Çalışır; dolan teklif sıradakine geçmez |
 | `ExpireCustomerPackages`, `ExpireGiftVouchers`, `ExpireLoyaltyRewards` | Çalışır (müşterinin gördüğü tarih değişmez) |
 | KVKK silme talepleri, saklama süresi ve veri dışa aktarma işleri | Çalışır |
