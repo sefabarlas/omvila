@@ -19,7 +19,10 @@ const _appVersion = String.fromEnvironment(
 /// yenilenince. Aynı jeton sunucuda güncellenir (doğal anahtar).
 final deviceRegistrationProvider = Provider<void>((ref) {
   final signedIn = ref.watch(
-    authControllerProvider.select((s) => s.value != null),
+    // Askıdaki markada uç kapalı; yeniden açılınca kayıt yapılır (dilim-13).
+    authControllerProvider.select(
+      (s) => s.value != null && s.value?.suspension == null,
+    ),
   );
   final granted = ref.watch(
     pushPromptProvider.select(

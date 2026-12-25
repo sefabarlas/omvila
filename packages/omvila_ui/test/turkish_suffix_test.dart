@@ -61,4 +61,14 @@ void main() {
       });
     }
   });
+
+  test('withYearAblative yılın okunuşuna göre', () {
+    expect(withYearAblative('20 Kasım 2026'), "20 Kasım 2026'dan");
+    expect(withYearAblative('2027'), "2027'den");
+    expect(withYearAblative('2030'), "2030'dan");
+    expect(withYearAblative('2040'), "2040'tan");
+    expect(withYearAblative('2070'), "2070'ten");
+    expect(withYearAblative('2100'), "2100'den");
+    expect(withYearAblative('3000'), "3000'den");
+  });
 }

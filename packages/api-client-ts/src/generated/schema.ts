@@ -5596,7 +5596,7 @@ export interface components {
                 status: "Onboarding" | "Active" | "Suspended" | "Archived";
             };
             /** @description Askı bilgisi ("Hesabınız askıda" ekranı); marka askıda değilse null. Alan yoksa (eski sunucu) istemci brand.status'a bakar. */
-            suspension?: components["schemas"]["ManageSuspension"] | null;
+            suspension?: null | components["schemas"]["ManageSuspension"];
             messageChannels?: components["schemas"]["MessageChannels"];
             /**
              * @description Google Takvim sağlayıcısı açık mı (K7, T-181). false iken manageGetGoogleCalendarConnectUrl bağlantı adresi vermez; istemci Personel'deki
