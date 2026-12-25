@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Reels · Deneme</title>
-<!-- 1080×1920, 11,5 sn; seslendirme ses.mp3 (0,3 sn gecikmeli), altında efekt.py'nin efektleri. Sahneler cümle başlarına hizalı. Açılış sonrası (§ 2, 12): 14 gün ücretsiz deneme, kart gerekmez, 200 mesaj kontörü hediye
-     (TrialDays, TrialCredits; sureler-ve-ayarlar.md). Ekran: gorseller/isletme-kayit@3x.png (İşletme Kayıt goldeni, 3x;
+<!-- 1080×1920, 11,5 sn; seslendirme ses.mp3 (0,3 sn gecikmeli), altında efekt.py'nin efektleri. Sahneler cümle başlarına hizalı. Açılış sonrası (§ 2, 12): açılış kampanyası (kayıt 26 Aralık 2026 – 31 Ocak 2027): 30 gün ücretsiz deneme, kart gerekmez, 400 mesaj kontörü
+     hediye; metin sitedekiyle aynı. Ekran: gorseller/isletme-kayit@3x.png (İşletme Kayıt goldeni, 3x;
      başlığında "Ücretsiz deneme, kart gerekmez"). Kontör ve abonelik ekranları kullanılmadı: kontör ekranı WhatsApp'ı anar
      (kanal canlıda çalışmadan anılmaz), abonelik ekranında fatura tutarı ve IBAN var. Kart ve kontör çizimdir.
      Telefon ortak/telefon.css. Güvenli alan: üst ~220, alt ~380 px. -->
@@ -62,6 +62,7 @@
   .rozet { position: absolute; z-index: 3; width: 300px; padding: 30px 0 34px; border-radius: 36px; background: var(--vurgu); color: var(--metin-ters); text-align: center; }
   .rozet b { display: block; font-size: 120px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
   .rozet span { display: block; font-size: 38px; font-weight: 700; margin-top: 6px; }
+  .rozet small { display: block; font-size: 32px; font-weight: 700; margin-top: 8px; }
   .s2 { z-index: 2; animation: cik .45s cubic-bezier(.5,0,.8,.3) 6.05s both; }
 
   /* Sahne 3: kontör hediyesi */
@@ -100,11 +101,11 @@
   <div class="gerek"><span class="anim" style="animation-name:pop; animation-duration:.45s; animation-delay:2.2s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Gerek yok</span></div>
 </section>
 
-<!-- 2 · 2,75–6,5 sn: telefonla kaydolun, 14 gün ücretsiz -->
+<!-- 2 · 2,75–6,5 sn: telefonla kaydolun, 30 gün ücretsiz -->
 <section class="sahne s2">
   <h1 class="baslik">
     <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:3.1s">Telefonla kaydolun,</span>
-    <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:4.75s">14 gün ücretsiz.</span>
+    <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:4.75s">30 gün ücretsiz.</span>
   </h1>
   <div class="tel anim" style="--g:380px; left:120px; top:660px; animation-name:telefonGir; animation-duration:.9s; animation-delay:2.75s">
     <div class="ekran">
@@ -114,18 +115,18 @@
     <div class="halka anim" style="left:calc(14px + var(--g) * 195 / 390); top:calc(14px + var(--g) * (54 + 686) / 390); animation-name:dokun; animation-duration:.7s; animation-delay:3.9s; animation-timing-function:ease-out"></div>
     <div class="isaret anim" style="left:calc(14px + var(--g) * 18 / 390); top:calc(14px + var(--g) * (54 + 119) / 390); width:calc(var(--g) * 240 / 390); height:calc(var(--g) * 26 / 390); animation-name:pop; animation-duration:.45s; animation-delay:4.85s"></div>
   </div>
-  <div class="rozet anim" style="left:640px; top:900px; animation-name:hediye; animation-duration:.6s; animation-delay:5.1s"><b>14</b><span>gün ücretsiz</span></div>
+  <div class="rozet anim" style="left:640px; top:900px; animation-name:hediye; animation-duration:.6s; animation-delay:5.1s"><b>30</b><span>gün ücretsiz</span><small>31 Ocak’a kadar</small></div>
   <div class="rozet anim" style="left:640px; top:1180px; width:300px; padding:22px 0; background:var(--zemin-yukseltilmis); color:var(--metin); border:2px solid var(--cizgi); animation-name:pop; animation-duration:.45s; animation-delay:5.55s"><span style="margin:0">Kart gerekmez</span></div>
 </section>
 
-<!-- 3 · 6,35–8,45 sn: 200 mesaj kontörü hediye -->
+<!-- 3 · 6,35–8,45 sn: 400 mesaj kontörü hediye -->
 <h1 class="baslik">
   <span class="anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:6.35s">Mesaj kontörü de</span>
   <span class="anim marka" style="animation-name:yuksel; animation-duration:.6s; animation-delay:7.9s">bizden.</span>
 </h1>
 <div class="hediye anim" style="animation-name:hediye; animation-duration:.7s; animation-delay:6.45s">
   <i class="serit-d"></i><i class="serit-y"></i>
-  <div class="ic"><b>200</b><span>mesaj kontörü hediye</span></div>
+  <div class="ic"><b>400</b><span>mesaj kontörü hediye</span></div>
 </div>
 
 <!-- 4 · 8,45 sn: kapanış -->
@@ -139,7 +140,7 @@
     <span class="vu anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:9.94s"></span>
     <span class="on anim" style="animation-name:cizgi; animation-duration:.4s; animation-delay:10.02s"></span>
   </div>
-  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:10.1s"><strong>14 gün ücretsiz</strong> · omvila.com.tr</p>
+  <p class="adres anim" style="animation-name:yuksel; animation-duration:.6s; animation-delay:10.1s"><strong>31 Ocak’a kadar 30 gün ücretsiz</strong><br>omvila.com.tr</p>
 </section>
 
 </body>
