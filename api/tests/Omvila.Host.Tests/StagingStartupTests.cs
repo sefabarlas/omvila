@@ -1,6 +1,9 @@
 using System.Net;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+using Omvila.Infrastructure.Email;
 using Omvila.TestKit;
 
 namespace Omvila.Host.Tests;
@@ -20,6 +23,8 @@ public sealed class StagingStartupTests
         using var response = await client.GetAsync(new Uri("/health/live", UriKind.Relative), TestContext.Current.CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        // Test sunucusunun gerçek e-postaları konudan ayırt edilir.
+        factory.Services.GetRequiredService<IOptions<EmailOptions>>().Value.SubjectPrefix.ShouldBe("[Test]");
     }
 
     [Fact]
